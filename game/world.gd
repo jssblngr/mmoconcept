@@ -15,6 +15,7 @@ const Weather = preload("res://weather.gd")
 const Hands = preload("res://making/hands.gd")
 const Tides = preload("res://sea.gd")
 const Toll = preload("res://toll.gd")
+const Needs = preload("res://needs.gd")
 const DT := 1.0/60
 # Where travellers rest: the font marker on the tiles (world/map.gd).
 static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
@@ -469,6 +470,13 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			g.book.warn_full()
 		if haul.is_empty():
 			return {}
+	elif verb=="find":
+		# Something that somebody in Pebblewick is missing (needs.gd). It goes
+		# on lying there for everybody else.
+		var line := Needs.find(g.book,today(),f.motion.point,f.motion.storey)
+		if not line:
+			return {}
+		f.log_event(line)
 	elif verb=="reach" and key in ["on","off"] and id.length()<=10 and id.is_valid_int():
 		draw.reach(g,int(id),key=="on")
 	elif verb=="drop" and key in ["one","all"]:
@@ -526,7 +534,11 @@ func context(g: Guest) -> Dictionary:
 	for other in people.values():
 		if other!=g and other.peer and other.fight.player.health>0 and g.fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(g.fight.motion.point)<=COMPANY:
 			near += 1
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today()}
+
+# The day of the world, from midnight to midnight.
+func today() -> int:
+	return floori(clock.day)
 
 # Opening a conversation takes the nearest resident. One already open goes
 # on while they stay close, even if somebody else strolls nearer.
@@ -555,6 +567,15 @@ func rained_on(g: Guest):
 		g.changed = true
 		g.dirty = true
 
+# Yesterday's errands are over (needs.gd).
+func turned_over(g: Guest):
+	var over := Needs.tidy(g.book,today())
+	if over[0]:
+		g.changed = true
+		g.dirty = true
+	if over[1]:
+		g.fight.log_event(over[1])
+
 # Whoever is still out on a lake when its ice goes is brought to the shore, from
 # an island in it too. Not in the middle of a fight, if they have dry land.
 func thawed(g: Guest):
@@ -575,6 +596,7 @@ func live():
 		for g in people.values():
 			rained_on(g)
 			thawed(g)
+			turned_over(g)
 	if not folk.active:
 		return
 	var near := []

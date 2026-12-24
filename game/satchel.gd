@@ -489,6 +489,10 @@ func draw_satchel():
 		if id:
 			icon(id,rect.get_center(),32)
 		words(place,Vector2(rect.position.x-9,rect.end.y+13),66,12,MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+	# What somebody is missing and will have back (needs.gd). It takes no room.
+	var pocket: String = Wardrobe.Needs.pocket(book)
+	if pocket:
+		passage(pocket,Vector2(LEFT,HIGH-26),ACROSS,13,GOLD,2)
 
 # How many, on a dark tag so it reads over any picture.
 func tally(count: int,rect: Rect2):

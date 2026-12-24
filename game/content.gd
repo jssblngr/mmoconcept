@@ -7,13 +7,15 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
 # Residents' clothing styles, as traveler.gd names them.
 const KITS := ["spear","shield","bow"]
 const CUTS := ["","host","factor","care","loom","reed"]
+# What something that is missing can look like (needs_view.gd draws them).
+const LOOKS := ["lump","stool","spoon","cup","bundle","whistle","plumb","flag","arrow","letter","lace","stick","shears","pear"]
 # The madder-root errand starts from this question to Iri (services.gd).
 const ERRAND_TOPIC := "What makes that red?"
 # Ids the code refers to by name, so they cannot be removed in data alone.
@@ -177,6 +179,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"residents": return build_residents(c,source,raw("names",sources))
 		"teachers": return build_teachers(c,source,raw("residents",sources),raw("names",sources))
 		"routines": return build_routines(c,source,raw("residents",sources))
+		"needs": return build_needs(c,source,raw("residents",sources),raw("names",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -631,6 +634,71 @@ static func build_voices(c: Checker,source: Dictionary,residents,names,making) -
 			for word in told[kind]:
 				line = line.replace("<"+word+">","{"+word+"}")
 			return line)
+	return out
+
+# 0.61: the small things people in Pebblewick are missing (needs.gd).
+const NEED := ["thing","title","mutters","tell","give","thanks"]
+static func build_needs(c: Checker,source: Dictionary,residents,names) -> Dictionary:
+	c.only(source,["about","each_day","question","nothing","done","late","residents"],"the file")
+	var known := section(residents,"residents")
+	var places := section(names,"places")
+	var out := {"each_day":c.whole(source,"each_day","the file",1),"question":c.text(source,"question","the file"),"late":c.text(source,"late","the file"),"residents":{}}
+	for key in ["nothing","done"]:
+		out[key] = c.lines(source,key,"the file",LINE,places)
+	var things := []
+	var people: Dictionary = c.group(source,"residents","the file")
+	if people.size()<out.each_day:
+		c.say('"each_day" is %d, but only %d people are listed.' % [out.each_day,people.size()])
+	for id in people:
+		var where := 'resident "%s"' % id
+		if residents is Dictionary and not known.has(id):
+			c.say('%s: there is no resident with this id in residents.json.%s' % [where,c.guess(id,known.keys())])
+		var person: Dictionary = c.group(people,id,"residents")
+		c.only(person,["slips","needs"],where)
+		var made := {"slips":c.lines(person,"slips",where,LINE,places),"needs":[]}
+		if not person.get("needs") is Array or person.needs.is_empty():
+			c.say('%s: "needs" should be a list with at least one thing in it.' % where)
+			continue
+		for i in person.needs.size():
+			var at := "%s, need %d" % [where,i+1]
+			var n = person.needs[i]
+			if not n is Dictionary:
+				c.say("%s should be a group in { }." % at)
+				continue
+			var lies: bool = n.has("places")
+			c.only(n,NEED+(["look","color","places","found"] if lies else ["from","ask","handed"]),at)
+			var need := {}
+			for key in ["thing","title","tell","give"]+(["look","color","found"] if lies else ["from","ask","handed"]):
+				need[key] = c.fill(c.text(n,key,at),places,at)
+			need.mutters = c.lines(n,"mutters",at,SPOKEN,places)
+			need.thanks = c.lines(n,"thanks",at,LINE,places)
+			if need.thing in things:
+				c.say('%s: "%s" is used twice. Give every thing an id of its own.' % [at,need.thing])
+			things.append(need.thing)
+			if lies:
+				if not need.look in LOOKS:
+					c.wrong(at,"look","one of "+", ".join(LOOKS),need.look)
+				if not Color.html_is_valid(need.color):
+					c.wrong(at,"color",'a colour like "9a6a2c"',need.color)
+				need.places = []
+				if not n.places is Array or n.places.is_empty():
+					c.say('%s: "places" should be a list, each like [1291, 3925, "At the end of the pier."].' % at)
+				else:
+					for p in n.places:
+						if not p is Array or p.size()!=3 or not (p[0] is float or p[0] is int) or not (p[1] is float or p[1] is int) or not p[2] is String:
+							c.say('%s: each place should be like [1291, 3925, "At the end of the pier."].' % at)
+							continue
+						need.places.append([float(p[0]),float(p[1]),c.fill(p[2],places,at)])
+						if (need.tell+" "+p[2]).length()>LINE+30:
+							c.say('%s: "tell" and "%s…" together are too long to be read. Keep them under %d letters.' % [at,p[2].left(20),LINE+30])
+			elif not people.has(need.from) or need.from==id:
+				c.say('%s: "from" should be somebody else in this file.%s' % [at,c.guess(need.from,people.keys())])
+			for line in need.thanks:
+				for slip in made.slips:
+					if (line+" "+slip).length()>LINE+40:
+						c.say('%s: "%s…" and "%s…" are said together and are too long. Keep them under %d letters.' % [at,line.left(16),slip.left(16),LINE+40])
+			made.needs.append(need)
+		out.residents[id] = made
 	return out
 
 # Where things are made, and each activity's numbers (making/hands.gd). An

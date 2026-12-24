@@ -16,6 +16,7 @@ extends RefCounted
 const Residents = preload("res://residents.gd")
 const Content = preload("res://content.gd")
 const Voices = preload("res://voices.gd")
+const Needs = preload("res://needs.gd")
 const PACE := 1.45
 # As the old baked circle: their body .24 and the traveller's .28.
 const SOLID := .52
@@ -458,7 +459,8 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 		for other in lives.values():
 			if other!=life and not other.person.walking and not held.has(other.id) and other.person.place.distance_to(life.person.place)<4.2:
 				beside.append(other.id)
-		var lines: Array = Voices.exchange(life.id,beside,hour,rng)
+		var missing: Array = Needs.mutters(life.id,floori(motion.weather.day)) if motion.weather else []
+		var lines: Array = Voices.exchange(life.id,beside,hour,rng,missing)
 		var delay := 0.0
 		for line in lines:
 			_script.append([delay,line[0],line[1]])

@@ -9,6 +9,7 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | [teachers.json](../game/data/teachers.json) | Who teaches what, lessons per set, ledger slots, the Fitness cap, what one rank of each skill adds, the price of departing with its two log lines, (since 0.39) how combat standing is counted and how a kill's teaching fades, and (since 0.40) every teacher's remarks, conditions and caps, raising from a fall and untraining. See [Teachers, skills and remarks](#teachers-skills-and-remarks). |
 | [items.json](../game/data/items.json) | Every item's name, slot (since 0.46 also `Hand`, for either hand), note and colour, since 0.49.1 `"rare": true` for what is [drawn for](decisions.md#0491--the-draw) among those who fought instead of lying in the shared bundle, the starting clothes, `starting_bag` (what a new traveller carries, since 0.46 a torch), what each shop sells and for how much, what Nib pays for goods (including the creatures' drops), and Orris's first wage. Since 0.47 also how many of a good share a space (`stack`), the bags (`bags`: name, note, spaces up to 30, who sells it, price and any goods it needs) and the first one (`first_bag`). |
 | [creatures.json](../game/data/creatures.json) | Since 0.56, twenty-four kinds of creature (nine in 0.47), each with a habit, a shape, its numbers and two or three variants; and the log's words when one falls. Where they live is set by den markers on the world tiles (since 0.38c). See [Creatures](#creatures). |
+| [needs.json](../game/data/needs.json) | Since 0.61, the small things people in Pebblewick are missing: who, what, where it lies or who has it, and every word said about it. See [Small needs](#small-needs). |
 
 Each file starts with an `about` line that explains its fields.
 
@@ -108,6 +109,26 @@ Since 0.43 two more files shape the residents. Both are checked at start like th
 - **voices.json** — `greetings` by resident, `asides` said to nobody, `exchanges` between two people, and `news` about recent events. A line may be limited to a time of day (dawn, day, dusk, night) or a mood. Spoken bubbles hold 80 characters and the talking panel 200.
 
 After changing either, run `tests/content.gd` and `tests/folk.gd`.
+
+## Small needs
+
+Since 0.61. [needs.json](../game/data/needs.json) holds what people in Pebblewick can be missing. **Spoilers:** `slips` are what they let out about the lighthouse.
+
+Every day of the world, from midnight to midnight, a lot is drawn, the same for everybody. `each_day` of the people listed are each missing one thing. Nobody is told. They mutter about it, say it when you come by, or answer when asked `question`. There are fourteen people with two things each, so nobody is ever short of somebody to help.
+
+Each person under `residents` has:
+
+| Field | Meaning |
+| --- | --- |
+| `slips` | Odd things they let out once you have helped them, one each time, in this order, then again from the start. |
+| `needs` | The things they can be missing. The two take turns. |
+
+Each need has `thing` (an internal id, used once in the file), `title` (what the satchel calls it), `mutters`, `tell` (their answer when asked), `give` (what you say as you hand it over) and `thanks`. Then one of two kinds:
+
+- **It lies somewhere.** `places`, each `[metres east, metres north, "what they say about where"]`, one of them drawn by lot; `look`, its shape; `color`; and `found`, the line in the log as you pick it up. Shapes: `lump`, `stool`, `spoon`, `cup`, `bundle`, `whistle`, `plumb`, `flag`, `arrow`, `letter`, `lace`, `stick`, `shears`, `pear`.
+- **Somebody else has it.** `from`, their id; `ask`, what you say to them once you know; `handed`, what they answer.
+
+The content check tells you when a line is too long to be read. After moving a place, run `tests/needs.gd` from the `game` folder: it walks there from the font, half a metre at a time. `tests/needs_views.gd` takes a picture of every one.
 
 ## Guarded gates
 

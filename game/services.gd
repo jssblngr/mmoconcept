@@ -6,6 +6,7 @@ const Encounter = preload("res://encounter.gd")
 const Training = preload("res://training.gd")
 const Voices = preload("res://voices.gd")
 const Fishing = preload("res://making/fishing.gd")
+const Needs = preload("res://needs.gd")
 const ROD_TOPIC := "May I borrow a rod?"
 const Archery = preload("res://archery.gd")
 const ARCHER := "fletcher"      # who lends the practice bow, to anybody
@@ -94,10 +95,18 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	if id in book.visits:
 		# Guidance they still need is repeated as it stands. Otherwise a
 		# returning traveller hears something new (0.43, voices.gd).
-		message = Voices.greeting(book,id,message,context,chance) if message==person.hello else "Welcome back. "+message
+		# Whoever is missing something has that on their mind first (needs.gd).
+		var missed := Needs.on_their_mind(book,id,context.day,chance) if context.has("day") else ""
+		if message!=person.hello:
+			message = (missed if missed else "Welcome back.")+" "+message
+		else:
+			message = missed if missed else Voices.greeting(book,id,message,context,chance)
 	else:
 		book.visits.append(id)
-	return {"message":message,"offers":offers(book,id,context),"review":""}
+	return {"message":message,"offers":offers(book,id,context)+errands(book,id,context),"review":""}
+
+static func errands(book,id: String,context: Dictionary) -> Array:
+	return Needs.offers(book,id,context.day) if context.has("day") else []
 
 # Whoever has the practice bow gets its arrows for nothing, by saying hello.
 static func fill_quiver(book):
@@ -247,7 +256,7 @@ static func hand_over(book,id: String) -> Array:
 
 static func answer(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
 	var result := reply(book,id,key,safe,context)
-	result.offers = offers(book,id,context)
+	result.offers = offers(book,id,context)+errands(book,id,context)
 	if result.erase("drill"):
 		result.offers = [["cover","Stand close and hold my swing"],["rush","Spend my last Balance attacking"]]
 	return result
@@ -269,6 +278,14 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		return unpick(book,key)
 	book.reviewing = ""
 	result.review = ""
+	if Needs.is_ours(key) and context.has("day"):
+		var pocket := Needs.pocket(book)
+		var said := Needs.reply(book,id,key,context.day,chance)
+		if said:
+			result.message = said.message
+			if key.begins_with(Needs.FETCH) and Needs.pocket(book)!=pocket:
+				fight.log_event("You pocket %s." % Needs.need_by(book.errands.held.keys().back())[1].title)
+		return result
 	var gate := Toll.answer(book,id,key)
 	if gate:
 		result.merge(gate)

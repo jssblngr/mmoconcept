@@ -51,12 +51,14 @@ var burden := 0      # spaces in use when last looked at
 
 const Services = preload("res://services.gd")
 const Content = preload("res://content.gd")
+const Needs = preload("res://needs.gd")
 const Residents = preload("res://residents.gd")
 var neighbors := preload("res://neighbors.gd").new()
 # The lagoon (0.40): solo play runs it here; online the server sends it.
 const Lagoon = preload("res://lagoon.gd")
 var lagoon
 var lagoon_view
+var needs_view        # needs_view.gd, what somebody is missing. Not on the server.
 var lighthouse_view   # lighthouse_view.gd, its glass and its light. Not on the server.
 # Development, solo only (F10): a helper who stands where you leave them.
 var helper_level := 0
@@ -231,6 +233,10 @@ func _ready():
 		lighthouse_view.name = "Lighthouse"
 		add_child(lighthouse_view)
 		lighthouse_view.build(self)
+		needs_view = preload("res://needs_view.gd").new()
+		needs_view.name = "Lost"
+		add_child(needs_view)
+		needs_view.build(self)
 		ambient = preload("res://ambient.gd").new()
 		ambient.name = "Ambient"
 		add_child(ambient)
@@ -1036,6 +1042,11 @@ func _physics_process(dt: float):
 # and thawed do the same on the server).
 func weathered():
 	weather.follow(clock)
+	var over := Needs.tidy(book,today())
+	if over[1]:
+		fight.log_event(over[1])
+	if over[0]:
+		persist()
 	if get_tree().current_scene==self:
 		weather.new_stars.tidy(weather.day)
 		if weather.new_stars.changed:
@@ -1088,7 +1099,8 @@ func live(dt: float):
 		return
 	folk.step(dt,clock.hour,[motion.point] if fight.player.health>0 and motion.storey==0 else [],{talk.speaker:motion.point} if talk.visible else {})
 	for line in folk.said:
-		murmurs.say(line[0],line[1])
+		if not Needs.settled(book,line,today()):
+			murmurs.say(line[0],line[1])
 	folk.said.clear()
 
 # Online: where the server says the residents near us are. One who should be
@@ -1258,6 +1270,8 @@ func present(travel: Vector2, dt: float):
 	hud.queue_redraw()
 	if waymark:
 		waymark.advance(dt)
+	if needs_view:
+		needs_view.advance(dt)
 	if dt>0:
 		stage.advance(dt)
 	var speed := travel.length()/dt if dt>0 else 0.0
@@ -1734,6 +1748,8 @@ func interact():
 			talk.hide()
 		elif bundles.any(waiting):
 			gather()
+		elif lost_here():
+			pick_up()
 		elif find_here():
 			# A second press just after the first would take the hand back.
 			var b = find_here()
@@ -1765,6 +1781,8 @@ func interact():
 	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered()):
 		free_hands()
 		collect()
+	elif lost_here():
+		pick_up()
 	elif nearby_resident():
 		converse(nearby_resident())
 	elif stage.offered():
@@ -1812,6 +1830,8 @@ func update_actions(dt: float):
 		prompt = "E    "+stage.words if stage.words else "Esc    Stop"
 	elif bundles.any(waiting):
 		prompt = "E    Gather what lies here"
+	elif lost_here():
+		prompt = "E    Pick up "+lost_here().title
 	elif find_here():
 		prompt = find_prompt(find_here())
 	elif id and not tending and not threatened():
@@ -1845,7 +1865,27 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today()}
+
+# The day of the world. Online the day comes with the weather and the hour with
+# every snapshot, so round midnight the hour decides (star_signs.gd moment).
+func today() -> int:
+	return floori(preload("res://star_signs.gd").moment(weather.day,clock.hour)) if net else floori(clock.day)
+
+# Something lying at hand that somebody in Pebblewick is missing (needs.gd).
+func lost_here() -> Dictionary:
+	return Needs.near(book,today(),motion.point,motion.storey)
+
+func pick_up():
+	free_hands()
+	if net:
+		net.send("find")
+		return
+	var line := Needs.find(book,today(),motion.point,motion.storey)
+	if line:
+		fight.log_event(line)
+		refresh()
+		persist()
 
 func respond(key: String):
 	var id := talk.speaker

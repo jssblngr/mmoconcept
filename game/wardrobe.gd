@@ -2,6 +2,7 @@ extends RefCounted
 
 const Content = preload("res://content.gd")
 const Guise = preload("res://guise.gd")
+const Needs = preload("res://needs.gd")
 # Items, starting clothes, shop stock, selling prices and the first wage live
 # in data/items.json.
 static var GOODS: Dictionary = Content.data("items")
@@ -133,6 +134,11 @@ var reviewing := ""
 var heard := {}
 var greeted := {}
 var told := []
+# What they have fetched for people in Pebblewick and for whom, each with the
+# day of the world it was (0.61, needs.gd), and how many odd things each has
+# let slip to them.
+var errands := Needs.blank()
+var slips := {}
 var profession := "Traveller"
 var stone := false
 var hood := false
@@ -799,6 +805,10 @@ func record() -> Dictionary:
 		data["under"] = under
 	if guise!=Guise.PLAIN:
 		data["guise"] = guise
+	if not Needs.bare(errands):
+		data["errands"] = errands
+	if slips:
+		data["slips"] = slips
 	return data
 
 # Words for how far a set of materials has gone, in ledger order (0.40).
@@ -858,6 +868,7 @@ func view() -> Dictionary:
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max,"quick":p.quick}
 	return {"body":body,"guise":shown_guise(),"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
+		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
 
@@ -882,6 +893,12 @@ func restore_view(data: Dictionary):
 	focus = data.get("focus","")
 	exhausted = data.get("exhausted","")
 	paid = data.get("paid",false)
+	# Only today's, and without its day: enough to know what still lies about.
+	errands = Needs.blank()
+	var done: Dictionary = data.get("errands",{})
+	for key in ["held","helped"]:
+		for id in done.get(key,[]):
+			errands[key][id] = Needs.HERE
 	materials.clear()
 	for row in ledger_rows():
 		materials[row[0]] = 0
@@ -955,6 +972,12 @@ func restore_record(data):
 		seasoned = snappedf(Training.measure(seasoned),.01)
 	former_ranks = int(data.get("former_ranks",0))
 	tolls = data.get("tolls",[]).duplicate()
+	errands = Needs.read(data.get("errands"))
+	slips = {}
+	var let_slip = data.get("slips",{})
+	for id in let_slip if let_slip is Dictionary else {}:
+		if id is String and (let_slip[id] is float or let_slip[id] is int) and slips.size()<64:
+			slips[id] = clampi(int(let_slip[id]),0,999)
 	if data.get("version",1)<6:
 		reserve = practice if not focus else 0
 		for skill in LESSONS:

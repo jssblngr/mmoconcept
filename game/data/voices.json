@@ -1249,7 +1249,7 @@
 		}
 	},
 	"asides": {
-		"quay": ["Where did I put the wax?", "That’s not a tear. That’s a feature.", "Over, under, over, ow."],
+		"quay": ["That’s not a tear. That’s a feature.", "Over, under, over, ow."],
 		"ash": ["A bit more sun. Come on. A bit more.", "There. Now that’s a red."],
 		"care": ["No coins, please. It isn’t that sort of font.", "In you go, little pear.", "You’re humming again. No, not you. The water."],
 		"master": ["Boots. It’s always the boots.", "One more lap never hurt anybody. Well. Once."],
@@ -1257,7 +1257,7 @@
 		"captain": ["Crooked rail. Again.", "I could hear that stance from here."],
 		"spring": ["Out, then in. Out, then in.", "Deeper than yesterday."],
 		"hospice": ["Eleven, twelve. Where’s thirteen?", "I’ll sit down in a minute."],
-		"host": ["Who’s moved the short stool?", "Come on, you old kettle.", "That’s not rats. That’s atmosphere."],
+		"host": ["Come on, you old kettle.", "That’s not rats. That’s atmosphere."],
 		"factor": ["Carry the two. No. Drop the two.", "Barley, barley, that’s not barley."],
 		"loom": ["Beetles. It has to be beetles.", "Who hemmed this? Oh. I did."],
 		"reed": ["Not yet. A little longer in the salt.", "There it goes again."],

@@ -1081,3 +1081,28 @@ They are gone from today's files. The Git history still has them.
 - **A torch in hard rain** lasts 24 seconds on average, and half the light. Each try to light it there fails about six times in ten.
 
 **Proposals, not built.** A resident who swears by an old saying about the figure that opens winter. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Ice that creaks a while before it goes, so that people far out can turn back. Fine twigs on the bare trees of winter, as in spring.
+
+## 0.61 · The lighthouse and the small needs
+
+**Spoilers.** What the creator decided about the lighthouse, the ember and the needs is under [Earth, Sun and Moon](#24-december--earth-sun-and-moon). This section is what the building session chose on the way. All of it is open to change.
+
+**The lighthouse.**
+
+- **It stands at East 1066, North 4284,** on the bluff over the cove. From the pier's end and from the bay bench the view now lifts to the horizon, so that it can be seen from the town's side.
+- **On the gallery the view turns with you.** Everywhere else in the game it looks north. From a headland northwest of the town that would have shown the sea and never Pebblewick, so up there it follows you round the rail.
+- **From the gallery, far woods, houses and lamps are drawn** in a very plain form. Nothing else in the game looks that far, so nothing else pays for it.
+- **The lamp dims while you stand beside it,** so that the stars are clear from the gallery. From below, from the town and at sea it is as bright as ever.
+- **The band of yellow paint** round the tower is worn nearly away and nobody mentions it.
+
+**The small needs** ([how to change them](data-files.md#small-needs)).
+
+- **Fourteen people, two things each, eight people a day.** So most of the town is missing something and there is always somebody to help, but never everybody.
+- **Half of the things lie about. The other half somebody else has,** because half the fun of a village is who borrowed what from whom.
+- **It is never the same thing two days running** for anybody.
+- **What you find still lies there for everybody else.** Two people can help Tarn on the same day and neither spoils it for the other.
+- **Nothing can be earned.** Thanks, and one odd remark. No glints, experience, goods or standing, so there is nothing to milk. Only the coal will notice, and one evening is enough for that.
+- **A thing in your pocket** takes no room, can't be sold or dropped, and is still wanted after the first midnight. After the second, somebody has been round for it.
+- **They stop muttering to you** about what you have already brought them.
+- **Pressing E takes what lies there before it starts a conversation,** since people lose things beside other people.
+- **Tovin is not on the list.** He never asks.
+- **Questions can turn a page now,** as goods do, because Tarn and Ula had more to say than fits.
