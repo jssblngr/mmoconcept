@@ -500,7 +500,7 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 **Prototype tuning or engineering choices,** open to change.
 
 - **The phase is worked out from the server's clock, not saved.** It can't be lost, set back or differ between players. It is sent with every snapshot, and conversations and future systems can ask for it.
-- **Everyone has a torch and it never burns out.** Darkness is a reason to choose a hand, not to manage supplies.
+- **Everyone has a torch and it never burns out.** Darkness is a reason to choose a hand, not to manage supplies. *The creator changed this on 24 December: torches will [run out after a set time](crafting/goods.md#from-a-torch-to-a-glass-lantern). In the game they don't yet.*
 - **A hand costs something.** The left stows a Healer's moonstone, which ends any healing under way. The right puts the sword away, in looks only: striking is unchanged.
 - **Without a torch you still see a few steps** round your own feet, so a dark night slows you but never strands you.
 - **A torch doesn't draw creatures** or change what they notice.

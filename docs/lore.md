@@ -459,7 +459,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **Two things that aren't so today**
 - *Torches never burn out.* That was [decided with 0.46](decisions.md): "Darkness is a reason to choose a hand, not to manage supplies." Without a change there, nobody has a reason to take a lamp. *Proposed:* a torch lasts about one night, sputters for a while before it goes, and costs next to nothing. As now, nobody is ever quite blind without one.
-- *The first thing players will make for each other is a [lantern and the pitch for it](crafting/README.md).* Free lamps put those makers out of work. That's right for the story, and it hurts if it comes too soon. So the knight should arrive only after people have been selling lanterns for a while.
+- *Players will make their own light:* torches, which anybody can make, and lanterns "maybe as a higher level item", in the creator's words. [From a torch to a glass lantern](crafting/goods.md#from-a-torch-to-a-glass-lantern). So the free lamps take work from real people. That's right for the story, and it hurts if it comes too soon: the knight should arrive only after lanterns have been selling for a while. *Proposed:* a lamp takes a hand, as a torch does, and a lantern hangs at the belt. Then a good lantern is still worth having, and the makers are the first with a reason to ask questions.
 
 #### Proposals
 
