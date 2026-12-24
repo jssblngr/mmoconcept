@@ -97,7 +97,11 @@ func row(name_: String,y: float,items: Array,each: float):
 		var on: bool = item.size()>2 and item[2]
 		choices[rect] = item[1]
 		frame(rect,Color("4a5a34") if on else Color("384934") if over else Color("1d332e"),GOLD if over or on else Color("796844"))
-		words(item[0],Vector2(rect.position.x,y+19),rect.size.x,13,PAPER,HORIZONTAL_ALIGNMENT_CENTER)
+		# A long name is written smaller rather than cut off.
+		var fits := 13
+		while fits>10 and measure(item[0],fits)>rect.size.x-8:
+			fits -= 1
+		words(item[0],Vector2(rect.position.x,y+19),rect.size.x,fits,PAPER,HORIZONTAL_ALIGNMENT_CENTER)
 		x += each
 
 func _draw():

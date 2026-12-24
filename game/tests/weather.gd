@@ -60,6 +60,12 @@ func unix(said: String) -> float:
 func calendar():
 	check(Clock.SIGNS.size()>=4 and Clock.SIGNS.size()%4==0,"the figures divide into four seasons")
 	check(Clock.YEAR==Clock.MONTH*Clock.SIGNS.size(),"a year is one month for each figure")
+	for sign_ in Clock.SIGNS:
+		var joined := {}
+		for line in sign_.lines:
+			joined[int(line[0])] = true
+			joined[int(line[1])] = true
+		check(joined.size()==sign_.stars.size() and joined.keys().max()==sign_.stars.size()-1,sign_.name+" has every star on a line")
 	check(Clock.season(0)=="spring" and Clock.season(Clock.YEAR*.3)=="summer" and Clock.season(Clock.YEAR*.6)=="autumn" and Clock.season(Clock.YEAR-1)=="winter","four seasons, spring first")
 	# The months keep to the moon for good.
 	for n in [0,7,500,9000]:

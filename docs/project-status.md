@@ -25,17 +25,17 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 - **Bare lake ice** slides you 12 metres after you let go. On grass it is 1.6.
 - **Torches** go out in the rain, sooner in harder rain, and may not light again at once. Snow does them no harm.
 
-**The twelve figures are placeholders.** The Puddleopedia page could not be opened here. Clan Lord's names and order go into [zodiac.json](../game/data/zodiac.json) and nothing else changes, unless there are not twelve: a year is one month for each.
+**The twelve figures are Clan Lord's,** star for star and in its order, as the creator asked: Rat, Cat, Healer in spring; Foxweir, Rooster, Warrior in summer; Pig, Centaur, Mystic in autumn; Ruknee, Shredders, Ancient in winter. So **the Ruknee opens every winter.** They are in [zodiac.json](../game/data/zodiac.json). [What was found](puddleopedia.md#the-solar-zodiac)
 
 **The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
 
 **Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
 1. Choose this branch in GitHub Desktop, fetch and pull. Let Godot import, press **F5**, then **W**.
 2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
-3. *Lantern · autumn*, then walk into any wood. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
-4. *Wolf · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
+3. *Centaur · autumn*, then walk into any wood. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
+4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
 5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round.
-6. *Wolf · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
+6. *Ruknee · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
 
 **To judge.** The frame rate in a snowstorm. Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain? Do the rain, wind and snow steps sound right? Nobody has heard them.
 
