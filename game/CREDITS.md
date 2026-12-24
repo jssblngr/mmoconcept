@@ -193,6 +193,16 @@ fourteen characters in game/art/painted are the project's own, made from its own
 sheets and hand meshes. TRELLIS.2 (Microsoft, MIT licence) produced the first shapes on a local
 machine. No third-party model or texture is included and no attribution is required.
 
+### New faces (trial) · MakeHuman
+
+Courtesy credit; CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) and needs no
+attribution. The three heads in game/art/painted/faces begin from the hm08 base mesh and shape
+targets of MakeHuman (https://github.com/makehumancommunity/makehuman, commit a8bc2d54ff0a, Data
+Collection AB, Joel Palmius, Jonas Hauquier; sections C and D of its LICENSE.md). Changes: reshaped
+into three people, folds and pores sculpted by script, a new picture layout, thinned to about 4,300
+triangles. All skin, eye and hair painting is made by tools/looks/face_*.py, from no photograph and
+after no real person.
+
 ## Engine
 
 Made with Godot Engine (https://godotengine.org/license), MIT licence.
