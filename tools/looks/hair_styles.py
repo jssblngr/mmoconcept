@@ -25,9 +25,10 @@ FALLS = (.024, .056, .092, .128, .162, .190, .213, .236, .262, .294, .340, .420,
 
 def under(g, edge=True, shade=1., region=None, where=None):
     """The close dark layer nothing may show skin through, and the fine hairs at its rim."""
-    s = g.size
+    s = g.size; bare = "crown" in g.h.spec and not g.full
     g.cap("shade", lift=.0030 * s, shade=shade, fade=.012 * s, inset=.003 * s, region=region, cols=27 if g.full else 40)
     if edge: g.edging(where=where or (lambda a: abs(a) < 75 or abs(a) > 104))
+    if bare: g.stubble()
 
 
 def ring(g, gap, rho=None, lo=-180., hi=180., jitter=.22):
@@ -89,6 +90,10 @@ def draping(g, length, part=0., lift=None, odds=MIXED, wander=.25, per=.13, befo
     g.form(lift=rising if g.full else high, cling=cling, clear=.022)
     comb = lambda side: fall(g, side, wander=wander, per=per, before=before, over=over)
     if not g.full:
+        if g.body == "zo_m":          # his back is broad: a few wide locks lie under the rest, where it would part and show it
+            az = np.array([158., 170, 182, 194, 206]); az = np.where(az > 180, az - 360, az); r = np.array([float(g.top_line(q)) + .040 for q in az]) * s; far = g.h.C[0] + np.array([.046, .023, 0, -.023, -.046]) * s
+            down = lambda p, a, rho, d, N: np.stack([-6. * (p[:, 0] - far) / s * step(.16, .24, rho / s), 0 * a - 1, .25 * step(.16, .24, rho / s)], -1)
+            g.layer(g.comb_out(az, r, down, length * .92 * s, steps=30), .066, LOCKS[:3], off=-.0105, levels=FALLS, wide=3, tilt=0., least=.074 * s, shade=.90, emerge=.03)
         for j, (k, gap, off, wide, wid) in enumerate(((.72, .034, -.0095, 2, .040), (.40, .030, -.0050, 3, .040), (.06, .0225, .0, 3, .038))):
             az, r = ring(g, gap, lambda a, k=k: float(g.top_line(a)) + (line(a) - float(g.top_line(a))) * k + .001); side = np.sign(az)
             L = (length + g.rng.normal(0, .030, len(az)) * length / .5 - np.maximum(r - .03, 0) * .75) * s
@@ -225,7 +230,7 @@ def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=(
     for k, off in rows[::-1]:
         if k < 0:        # a Zo's hair begins in front with an upright edge: rows start there too
             at = next(q for q in range(50, 90) if g.line(q) / s - float(g.top_line(q)) > .045)
-            e = np.arange(float(g.top_line(at)) + .010, min(float(g.line(at)) / s - .004, .112), gap * .85); az = np.concatenate([np.full(len(e), at), np.full(len(e), -at)]).astype(float); r = np.tile(e, 2) * s
+            at += 5; e = np.arange(float(g.top_line(at)) + .014, min(float(g.line(at)) / s - .004, .112), gap * .85); az = np.concatenate([np.full(len(e), at), np.full(len(e), -at)]).astype(float); r = np.tile(e, 2) * s
         else: az, r = ring(g, gap, lambda a: float(g.top_line(a)) + (g.line(a) / s - float(g.top_line(a))) * k - (inset if k else -.002))
         if keep is not None:
             m = np.array([keep(a, q / s) for a, q in zip(az, r)], bool); az, r = az[m], r[m]
