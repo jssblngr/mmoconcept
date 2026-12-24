@@ -293,6 +293,10 @@ func graphics():
 	check(it.rate==60 and Engine.max_fps==it.limit(60,it.beat()),"no more than sixty frames")
 	await choose("rate",it.OWN)
 	check(Engine.max_fps==0,"as many as the display shows")
+	await choose("eases",false)
+	check(not it.eases,"full speed in the background")
+	await choose("eases",true)
+	check(it.eases,"or slower, as at first")
 	await choose("list")
 	check(system.listing,"the resolutions open")
 	await process_frame
@@ -342,6 +346,9 @@ func fits():
 	for level in it.LEVELS.values():
 		var font: Font = ThemeDB.fallback_font
 		check(font.get_multiline_string_size(level.about,HORIZONTAL_ALIGNMENT_LEFT,system.ACROSS,13).y<45,"two lines at most for %s" % level.name)
+	for slow in [false,true]:
+		it.eases = slow
+		check(system.measure(system.ease_note(it),11)<=system.ACROSS-system.PICK-10,"room for “%s”" % system.ease_note(it))
 	it.window = "window"
 	it.pixels = it.NATIVE
 	it.rate = it.OWN

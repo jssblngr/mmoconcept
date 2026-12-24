@@ -1,6 +1,6 @@
 extends RefCounted
 
-# What a traveller can do with one key (0.63): take something in hand, or one
+# What a traveller can do with one key: take something in hand, or one
 # of the few things there are to do at any time. The Abilities page
 # (satchel.gd) lists them and the bar (bar.gd) holds six. Nothing here decides
 # anything. Each asks coast.gd for what its own key always asked for, and

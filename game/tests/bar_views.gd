@@ -1,4 +1,4 @@
-# Renders the bar and the Abilities page (0.63), alone and in shared play.
+# Renders the bar and the Abilities page, alone and in shared play.
 # Server replies are injected, so no network is needed.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -s "-screen 0 1280x720x24" \
 #     godot --audio-driver Dummy --resolution 1280x720 -s tests/bar_views.gd [-- client]

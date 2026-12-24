@@ -1,6 +1,6 @@
 extends "res://vellum.gd"
 
-# Six things to do on the keys 1 to 6 (0.63), at the bottom of the screen. They
+# Six things to do on the keys 1 to 6, at the bottom of the screen. They
 # are the keys one hand reaches while the other steers. What goes on it is
 # chosen on the Abilities page (satchel.gd): drag it here, or point at it and
 # press the number. It is kept on this computer, for each traveller by

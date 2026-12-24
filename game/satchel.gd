@@ -3,7 +3,7 @@ extends "res://vellum.gd"
 # The traveller's own window at the right (0.47), one page at a time:
 #   character  who they are, what they wear, what they are learning
 #   satchel    what they carry and how much more fits
-#   abilities  what they can take in hand or do, and which key does it (0.63)
+#   abilities  what they can take in hand or do, and which key does it
 #   ledger     training materials
 #   map        the painted world and where they stand in it (0.55)
 #   travelers  who is in the world and who their friends are (shared play)

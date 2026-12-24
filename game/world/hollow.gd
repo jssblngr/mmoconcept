@@ -74,13 +74,47 @@ func _ready():
 	# The server never places tiles, and headless tests need no mesh.
 	if DisplayServer.get_name()=="headless":
 		return
-	_task = WorkerThreadPool.add_task(dig.bind(survey()),false,"hollow")
+	# It takes the best part of a second. Until 0.63 it went with the work that
+	# only a third of the threads take, and every model and tile that had to be
+	# loaded meanwhile waited behind it.
+	_task = WorkerThreadPool.add_task(dig.bind(survey()),true,"hollow")
 	set_process(true)
 
 # What the digging needs to know, read here because the map is this thread's.
 func survey() -> Dictionary:
 	made = load("res://world/pieces/hive.gd").MADE
 	var map = Map.shared()
+	var own = map.ensure_chunk(key)
+	var about := {}
+	var unread := []
+	for dy in [-1,0,1]:
+		for dx in [-1,0,1]:
+			var there := key+Vector2i(dx,dy)
+			if map.tiles.has(there):
+				about[Vector2i(dx,dy)] = map.tiles[there].kinds
+			elif map.has_chunk(there):
+				unread.append(Vector2i(dx,dy))
+	Ground.prime()
+	var corner := Map.origin(key)
+	var ways: Array = map.ways.filter(func(way): return not (way.a.x<corner.x-PAD or way.a.x>corner.x+TILE+PAD or way.a.y<corner.y-PAD or way.a.y>corner.y+TILE+PAD)).map(func(way): return [way.a-corner,way.b-corner])
+	var glows := []
+	for tile in get_parent().get_parent().get_children() if get_parent().get_parent() else [get_parent()]:
+		if tile.has_method("props"):
+			# By the map, not where it is drawn just now (doorway.gd).
+			var by := Vector3(tile.key.x-key.x,0,key.y-tile.key.y)*TILE
+			for prop in tile.props():
+				var glow = GLOWS.get(prop.scene_file_path.get_file().get_basename())
+				if glow:
+					var at: Vector3 = by+prop.position
+					glows.append([Vector2(at.x,at.z),glow[1],Color(glow[0]).srgb_to_linear()*glow[2]])
+	return {"about":about,"unread":unread,"folder":map.folder,"key":key,"ways":ways,"posts":own.posts,"glows":glows}
+
+# What is earth and what is open, on the digging thread (0.63).
+static func mark_out(work: Dictionary):
+	for way in work.unread:
+		var beside = Map.read_chunk(work.folder,work.key+way,[] as Array[String])
+		if beside:
+			work.about[way] = beside.kinds
 	var solid := PackedByteArray()
 	solid.resize(SIDE*SIDE)
 	solid.fill(1)
@@ -89,10 +123,9 @@ func survey() -> Dictionary:
 	kinds.fill(Ground.CLIFF)
 	for dy in [-1,0,1]:
 		for dx in [-1,0,1]:
-			var there := key+Vector2i(dx,dy)
-			var tile = map.ensure_chunk(there) if map.has_chunk(there) else null
-			if tile==null:
+			if not work.about.has(Vector2i(dx,dy)):
 				continue
+			var theirs: PackedByteArray = work.about[Vector2i(dx,dy)]
 			# Rows run north to south here, as in the pictures.
 			var x0 := maxi(PAD+dx*TILE,0)
 			var x1 := mini(PAD+dx*TILE+TILE,SIDE)
@@ -100,31 +133,19 @@ func survey() -> Dictionary:
 			var y1 := mini(PAD-dy*TILE+TILE,SIDE)
 			for y in range(y0,y1):
 				for x in range(x0,x1):
-					var k: int = tile.kinds[(y-PAD+dy*TILE)*TILE+x-PAD-dx*TILE]
+					var k: int = theirs[(y-PAD+dy*TILE)*TILE+x-PAD-dx*TILE]
 					kinds[y*SIDE+x] = k
 					solid[y*SIDE+x] = int(k==Ground.CLIFF)
 	# A concealed way shows as a crack no wider than a hand's reach.
-	var corner := Map.origin(key)
-	for way in map.ways:
-		if way.a.x<corner.x-PAD or way.a.x>corner.x+TILE+PAD or way.a.y<corner.y-PAD or way.a.y>corner.y+TILE+PAD:
-			continue
-		var steps := ceili(way.a.distance_to(way.b)*2)
+	for way in work.ways:
+		var steps := ceili(way[0].distance_to(way[1])*2)
 		for i in steps+1:
-			var p: Vector2 = way.a.lerp(way.b,float(i)/steps)-corner
+			var p: Vector2 = way[0].lerp(way[1],float(i)/steps)
 			var q := Vector2i(int(p.x)+PAD,TILE-1-int(p.y)+PAD)
 			if Rect2i(0,0,SIDE,SIDE).has_point(q) and solid[q.y*SIDE+q.x]==1:
 				solid[q.y*SIDE+q.x] = 2
-	var glows := []
-	for tile in get_parent().get_parent().get_children() if get_parent().get_parent() else [get_parent()]:
-		if tile.has_node("Props"):
-			# By the map, not where it is drawn just now (doorway.gd).
-			var by := Vector3(tile.key.x-key.x,0,key.y-tile.key.y)*TILE
-			for prop in tile.get_node("Props").get_children():
-				var glow = GLOWS.get(prop.scene_file_path.get_file().get_basename())
-				if glow:
-					var at: Vector3 = by+prop.position
-					glows.append([Vector2(at.x,at.z),glow[1],Color(glow[0]).srgb_to_linear()*glow[2]])
-	return {"solid":solid,"kinds":kinds,"posts":map.ensure_chunk(key).posts,"glows":glows}
+	work.solid = solid
+	work.kinds = kinds
 
 func _exit_tree():
 	if _task>=0:
@@ -277,6 +298,7 @@ static func at(field: PackedFloat32Array,x: float,z: float) -> float:
 	return (field[k]*(1-u)+field[k+1]*u)*(1-v)+(field[k+SIDE]*(1-u)+field[k+SIDE+1]*u)*v
 
 func dig(work: Dictionary):
+	mark_out(work)
 	var solid: PackedByteArray = work.solid
 	var soft := soften(solid)
 	var within := inwards(solid)

@@ -1,4 +1,4 @@
-# The bar on the keys 1 to 6 and the Abilities page (0.63): which hand things
+# The bar on the keys 1 to 6 and the Abilities page: which hand things
 # go to, what a press takes away, arranging it by key and by mouse, and what is
 # remembered. Real events go through the window, as in play.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/bar.gd

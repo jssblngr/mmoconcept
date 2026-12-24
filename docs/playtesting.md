@@ -1342,6 +1342,22 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## Mending after the fight
+
+balance.gd checks it under `afterwards`: eighteen ways to be mended or raised around one creature's fall, what each pays, and that old wounds are forgotten. evenings.gd measures and passes no judgement: `evening` for the first two hours of two Fighters and a Healer, `outing` for the same company at 20 to 400 ranks, `edge` and `hounds` for fights at the edge of what they can do.
+
+    XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/evenings.gd -- evening
+
+**Shut out.** training.gd signs 121 Healers out rested and in again (`rested`). On 0.62.0 twelve of them were refused.
+
+**Linux, Godot 4.7.2, isolated saves, before and after, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, content, wire, night, chunking, accounts, sharing, select, group, balance, hive, leaks and system. `sh tools/shared.sh` after. **Not tried:** on a Mac, or by people.
+
+**Joined to `main` on top of 0.63.0, 24 December.** 26 suites with 0 failures on Linux, among them the seven gameplay suites, life, shared, online, ember with two real clients, accounts, sharing, select and tiles.
+
+**The list of baked tiles was renewed with it** (`world/baked/stamps.json`). 0.63 had changed a prop's script, `pieces/stand.gd`, without it, so a fresh start built 904 tiles again, only to arrive at the files it already had. Whoever changes a file that props are made of should start the game once and commit that list.
+
+**When online.gd fails at "Sella greets",** look at the hour. Between about 17:30 and 21:30 in the world Ena may be standing at the font, on the way from the pier to Sella, and a conversation opens with whoever is nearest. The test then waits for the wrong person. It isn't the load on the machine, as was thought.
+
 ## 0.62 · The lighthouse, small needs and the ember
 
 **Spoilers in this section.**
@@ -1801,6 +1817,45 @@ The heaviest view is the same one as before and costs the same. New wood costs w
 
 **Still for the Mac:** the length of the draw, whether ranges can be learned, and the view levelling out on a hilltop.
 
+## 0.63 · Smoother roads
+
+**Change.** New land is made ready on another core and set down a little a frame, and the game slows down in the background. Protocol 56, archive 17 and the tile check are those of 0.62. [Status](project-status.md#063--smoother-roads--24-december) · [How it works](technical-architecture.md#063--tiles-made-on-another-core).
+
+**Linux, Godot 4.7.2, isolated saves.** One new suite and two longer ones, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/tiles.gd`, headless and with a display | Eight kinds of tile (fort, hive mouth, cave, town, lighthouse, fields, harbour, hive) made both ways and held against each other: every node, mesh, tree and stalk, and what blocks. Hurried and given up after each of many steps, with nothing left behind. A neighbour that loads meanwhile, a damaged file, a run past new tiles with none late, half made or two in a frame, and the far side of a doorway. Four mistakes put in on purpose were each found. |
+| `tests/display.gd` | What the game is held to behind another program and out of sight, that a lower limit stays, and that it is remembered. With a display, a window really minimised: 15 frames a second, the world still at 60 steps, and back. |
+| `tests/system.gd` | The new row on the Graphics page. |
+
+**Joined with 0.62 and run again, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, identity, doorway, indoors, workshop, chunking, voyage, guise, night, weather, thunder, accounts, sharing, hive, lagoon, leaks, roofs, hearths, water, outlook, smooth, lighthouse, needs, ember, moonstone, departure, landmarks, atlas, signs, tavern, mayors_house, wild, creatures, group and select, with `life.sh`, `shared.sh`, `online.sh`, `ember.sh` and `snow.sh`. `tests/relief.gd` fails the same 18 checks as in 0.61: like `tests/west.gd`, it describes the old, smaller map.
+
+**Found by running them.** Joining the two broke the far woods seen from the lighthouse, without a conflict in Git: `farland.gd` asked `stand.gd` for a tree in the old way. `shared.sh` and `ember.sh` caught it. The outside of the tower cost 64 ms as it came into range, and is now made once.
+
+**Not explained.** In two batches the server that `online.sh` starts took over 70 s to listen, and the script waits 40. After that it started in 9 to 14 s in 24 tries under the same load, 0.61 and 0.63 alike, and `online.sh` passed each time.
+
+**Entering new country.** Four runs at 24 m/s, four times a traveller's, frame by frame without drawing, on four cores:
+
+| Run | | Longest | Over 16 ms | Over 33 ms | Lost in long frames |
+| --- | --- | --- | --- | --- | --- |
+| North through the woods, 36 tiles | 0.61 | 47 ms | 29 | 3 | 220 ms |
+| | 0.63 | 23 ms | 4 | 0 | 12 ms |
+| To Fort Rostock, 15 tiles | 0.61 | 104 ms | 13 | 2 | 221 ms |
+| | 0.63 | 14 ms | 0 | 0 | 0 ms |
+| To the hive's mouth and past, 33 tiles | 0.61 | 454 ms | 36 | 11 | 998 ms |
+| | 0.63 | 23 ms | 5 | 0 | 23 ms |
+| To the lighthouse and past, 22 tiles | 0.62 | 123 ms | 23 | 8 | 444 ms |
+| | 0.63 | 16 ms | 0 | 0 | 0 ms |
+
+A run varies: 0.61 took 156 ms at the hive's mouth another time, and 88 at the fort. The frame in the middle took as long before as after, 2.1 and 2.2 ms side by side.
+
+**Looked at in renders,** 0.61 and 0.63 side by side after walking there: the well yard at Fort Rostock, the hive's mouth, the wood below Cedarhearth, a meadow, a marsh, the fields west of the farms and the pier at Pebblewick. The gallery of the lighthouse, by day and at dusk, against 0.62.
+
+**Left as it is.** Each floor of the lighthouse takes 40 to 55 ms to make, the first time somebody climbs to it.
+
+**Still for the Mac:** the longest frame while running, the first time each new material is drawn, whether anything appears late, and whether the background setting is felt in heat and battery.
+
 ## 0.61 · Graphics settings
 
 **Change.** System has a Graphics page, and tiles are set down in smaller steps. Protocol 55, archive 16 and the tile check are unchanged. [Status](project-status.md#061--graphics-settings--24-december) · [How it works](technical-architecture.md#061--the-window-and-the-level-of-detail).
@@ -2129,9 +2184,9 @@ Linux, Godot 4.7.2, 22 December 2026.
 | `tools/shared.sh` | A Healer mends with 5 and Mara puts her bow away with 4, both through the bar and answered by a real server. |
 | `tests/identity.gd`, `system.gd`, `satchel.gd`, `atlas.gd` | Changed where they pressed the old buttons or counted pages. |
 
-**0 failures on the finished change, with 0.62 merged in:** the seven gameplay suites, bar, system, satchel, atlas, identity, archery, stride, care, thunder, voyage, training, chat, night, display, landmarks, doorway, teachers, guise, ember, needs, lighthouse, accounts, sharing and select, with `life.sh`, `shared.sh`, `online.sh`, `hands.sh` and `ember.sh`. `ember.sh` exited 1 once beside another script, on the headless renderer's own leak, noted above, alone, and 0 by itself. The seven, `life.sh`, `shared.sh`, system, identity, archery, stride, satchel, care and thunder also passed before it, on 0.61.
+**0 failures on the finished change, with 0.63.0 merged in:** the seven gameplay suites, bar, system, satchel, atlas, identity, archery, stride, care, thunder, voyage, training, chat, night, display, landmarks, doorway, teachers, guise, ember, needs, lighthouse, evenings, tiles, chunking, accounts, sharing and select, with `life.sh`, `shared.sh`, `online.sh`, `hands.sh` and `ember.sh`. `ember.sh` exited 1 once beside another script, on the headless renderer's own leak, noted above, and 0 by itself. `online.sh` gave up once waiting for a server to start on a busy machine, and passed by itself. The seven, `life.sh`, `shared.sh`, system, identity, archery, stride, satchel, care and thunder also passed before it, on 0.61.
 
-**`tests/hands.gd` fails once, here and on `main` at 0.62.0 alike:** "with a busy snapshot it is one datagram (1400 bytes)". Not looked into. Its timing check can fail too on a busy machine.
+**`tests/hands.gd` fails once, here and on `main` alike, at 0.62.0 and at 0.63.0:** "with a busy snapshot it is one datagram (1400 bytes)". Not looked into. Its timing check can fail too on a busy machine.
 
 Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --resolution 1280x720 -s tests/bar_views.gd`, with `-- client` for shared play.
 
