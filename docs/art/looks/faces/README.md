@@ -126,6 +126,8 @@ The Dwarf men are bare-chinned until another session builds beards. All new head
 | Cheek above the beard | .680, .495 | 17, 7, 11 |
 | Throat | .500, .211 | 1, 8, 6 |
 
+[beard_roots.py](../../../../tools/looks/beard_roots.py) makes the picture and the numbers again and finds these places on any finished model, and [face_covered.py](../../../../tools/looks/face_covered.py) the covered one.
+
 These are on his left. On his right take one minus the first number. In the `.glb` the second number runs the other way, down from the top.
 
 **A beard session can count on this.**
@@ -190,6 +192,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **Asymmetry goes in the face** (`asym/...`, about .3), never in the skull.
 - **Cloth and skin by colour.** Where a neck touches its collar, no radius will part them.
 - **Freckles, spots and pores are drawn at 2048.** They all but vanish at 1024.
+- **A black speck at the corner of the mouth** is not a hole. The inner edge of the lips is painted dark and no light reaches it, and the small model stands a little open there and shows it. `finish` now keeps it no darker than a shadow (`corners` in face_build.py). Faces made before 24 December's last round still have it: `python3 face_build.py <face> finish game` puts it right where the cache is kept.
 - **Full builds from a copy.** They read their code when they start, so copy `tools/looks` aside before you go on editing.
 
 **Four bodies can't be done this way:** both Thoom and both Fen. There is no free anatomy to start from.

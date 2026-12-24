@@ -64,20 +64,20 @@ PEOPLE = {
     # The man of the painting as he would look shaved: about fifty, a brow that has frowned into a forge for thirty years.
     1: person(
         "The man of the painting, about 50",
-        "male", KIND, {"head/head-scale-horiz-incr": .35, "head/head-square": .5, "cheek/{}-cheek-bones-incr": 1.15, "cheek/{}-cheek-volume-incr": .0, "cheek/{}-cheek-volume-decr": .35, "cheek/{}-cheek-inner-decr": .4, "chin/chin-width-incr": .75, "chin/chin-bones-incr": 1.0, "chin/chin-cleft-incr": .6,
-                 "nose/nose-volume-incr": .65, "nose/nose-width1-decr": .1, "nose/nose-width2-incr": .5, "nose/nose-width3-incr": 1.1, "nose/nose-point-width-incr": .7, "nose/nose-scale-vert-decr": .85, "nose/nose-trans-up": 1.05, "nose/nose-point-up": 1.0, "nose/nose-hump-incr": .45, "nose/nose-greek-incr": .3, "nose/nose-flaring-incr": .55, "nose/nose-scale-depth-incr": .0,
+        "male", KIND, {"head/head-scale-horiz-incr": .35, "head/head-square": .5, "cheek/{}-cheek-bones-incr": 1.15, "cheek/{}-cheek-volume-incr": .0, "cheek/{}-cheek-volume-decr": .35, "cheek/{}-cheek-inner-decr": .4, "chin/chin-width-incr": .95, "chin/chin-bones-incr": 1.0, "chin/chin-prominent-incr": .85, "chin/chin-cleft-incr": .45,
+                 "nose/nose-volume-incr": .75, "nose/nose-width1-decr": .35, "nose/nose-width2-incr": .5, "nose/nose-width3-incr": 1.1, "nose/nose-point-width-incr": .7, "nose/nose-scale-vert-decr": .7, "nose/nose-trans-up": 1.05, "nose/nose-point-up": .45, "nose/nose-hump-incr": .85, "nose/nose-greek-incr": .3, "nose/nose-flaring-incr": .55, "nose/nose-scale-depth-incr": .0,
                  "eyes/{}-eye-bag-incr": .75, "eyes/{}-eye-eyefold-down": .75, "eyes/{}-eye-corner2-down": .1, "eyes/{}-eye-trans-out": .35, "mouth/mouth-trans-up": 1.2, "mouth/mouth-scale-horiz-incr": .65, "mouth/mouth-upperlip-volume-decr": .45, "mouth/mouth-lowerlip-volume-decr": .15, "mouth/mouth-angles-down": .4,
                  "eyebrows/eyebrows-angle-down": .35, "eyebrows/eyebrows-trans-down": .45, "eyebrows/eyebrows-trans-forward": .55,
-                 "asym/asym-brown-1-r": .35, "asym/asym-mouth-1-l": .3, "asym/asym-nose-3-l": .3, "asym/asym-eye-2-r": .3},
+                 "asym/asym-brown-1-r": .35, "asym/asym-mouth-1-l": .3, "asym/asym-nose-3-l": .3, "asym/asym-nose-1-l": .55, "asym/asym-eye-2-r": .3},
         {"eyebrows-{}-down": .6, "mouth-compression": .25},
-        [((5.9, 1.0, -.4), 1.7, (-.10, 0, -.10)), ((4.4, 4.6, .6), 1.9, (-.28, 0, -.35)), ((6.3, -2.9, -2.9), 1.9, (.95, 0, .1)), ((5.4, -8.0, -2.2), 1.9, (.40, -.1, .1)), ((4.7, -1.9, .1), 1.4, (.22, .05, .22)), ((4.6, -5.2, .4), 1.6, (-.16, 0, -.18)), ((0, -3.5, 4.4), .9, (0, .22, -.24)), ((0, 4.6, 1.2), 2.4, (0, 0, .2)), ((1.5, 1.6, 2.4), 1.0, (-.10, -.10, .18))],
+        [((5.9, 1.0, -.4), 1.7, (-.10, 0, -.10)), ((4.4, 4.6, .6), 1.9, (-.28, 0, -.35)), ((6.3, -2.9, -2.9), 1.9, (.95, 0, .1)), ((5.4, -8.0, -2.2), 1.9, (.40, -.1, .1)), ((4.7, -1.9, .1), 1.4, (.22, .05, .22)), ((4.6, -5.2, .4), 1.6, (-.16, 0, -.18)), ((0, -3.5, 4.4), .9, (0, .22, -.24)), ((0, 4.6, 1.2), 2.4, (0, 0, .2)), ((0, -10.0, 1.8), 1.7, (0, -.10, .28)), ((2.2, -9.7, .8), 1.5, (.14, -.05, .14)), ((1.5, 1.6, 2.4), 1.0, (-.10, -.10, .18))],
         [([(.62, .5), (.55, 1.4), (.66, 2.5), (.90, 3.3)], .15, .15), ([(1.05, 1.5), (1.10, 2.2), (1.35, 3.0)], .05, .12), ([(4.7, -.2), (5.3, -1.0), (5.5, -2.0)], .045, .10), ([(4.7, .1), (5.4, .5), (5.9, .9)], .040, .08),
          ([(-3.9, 3.5), (-2.0, 3.95), (0, 3.7), (2.0, 4.0), (3.9, 3.4)], .055, .13), ([(-3.6, 4.9), (-1.8, 5.25), (.1, 5.0), (1.9, 5.3), (3.5, 4.8)], .050, .13), ([(2.0, -1.9), (3.0, -2.5), (4.1, -2.4)], .045, .20), ([(3.5, -2.8), (4.1, -4.3), (4.2, -5.9), (3.8, -7.4)], .045, .22), ([(2.6, -7.5), (2.95, -8.4), (2.9, -9.3)], .05, .14)],
         people={"caucasian": 1.0}, age=.66, muscle=.9, weight=.45, drop=.1000, shut=.07, folds="middle", deep=1.75,
-        skin=dict(base=(.80, .53, .41), brow=(.80, .515, .405), jaw=(.775, .50, .385), flush=(.72, .335, .255), like="human_m_3", blush=1.0, hair=(.62, .30, .13), scalp=.35, stubble=(.44, .215, .12), beard=.9, crease=(.56, .36, .29), mottle=.075),
-        freckles=.15, spots=.55, brows=dict(like="human_m_3", col=(.58, .25, .095), vary=.11, n=1050, w=.019, long=1.1, soft=.36, tail=.95,
-                   low=[(.80, .95), (1.70, 1.40), (2.75, 1.50), (3.79, 1.42), (4.7, 1.20)], high=[(.85, 1.95), (1.77, 2.38), (2.83, 2.52), (3.89, 2.42), (5.05, 1.70)]), wiry=True, stubble=(15000, .17, .3), shadow=.26, shine=.45,
-        lash=(.24, .13, .08), iris=((.20, .25, .26), (.50, .57, .58)), white=(.74, .66, .58), glint=-.12, bright=.485, warm=((23, 26), (25, 29), (20, 24)), own=dict(style=17, tint="955832")),
+        skin=dict(base=(.80, .51, .395), brow=(.80, .485, .375), jaw=(.775, .49, .38), flush=(.73, .355, .265), like="human_m_3", blush=.95, hair=(.62, .30, .13), scalp=.35, stubble=(.44, .215, .12), beard=.9, crease=(.56, .36, .29), mottle=.09),
+        freckles=.15, spots=.8, brows=dict(like="human_m_3", col=(.58, .25, .095), vary=.11, n=1050, w=.019, long=1.1, soft=.36, tail=.95,
+                   low=[(.80, .95), (1.70, 1.40), (2.75, 1.50), (3.79, 1.42), (4.7, 1.20)], high=[(.85, 1.95), (1.77, 2.38), (2.83, 2.52), (3.89, 2.42), (5.05, 1.70)]), wiry=True, stubble=(15000, .17, .3), shadow=.32, shine=.45,
+        lash=(.24, .13, .08), iris=((.20, .25, .26), (.50, .57, .58)), white=(.74, .66, .58), glint=-.12, bright=.485, warm=((24, 26), (26, 29), (21, 24)), own=dict(style=17, tint="955832")),
     # Of African forebears, just past twenty: his first season at the big forge, and he can't believe his luck.
     2: person(
         "Of African forebears, about 22",
@@ -119,7 +119,7 @@ PEOPLE = {
         [([(.75, .7), (.62, 1.5), (.70, 2.3)], .045, .13), ([(-3.9, 3.3), (-3.6, 2.3), (-3.75, 1.2)], .05, .07), ([(-3.7, -1.3), (-3.9, -2.4), (-3.7, -3.6)], .045, .07)],
         people={"caucasian": .9, "asian": .1}, age=.18, muscle=.85, weight=.45, drop=.1030, shut=.06, folds="firm", deep=1.35, moles=True,
         skin=dict(base=(.665, .455, .32), like="human_m_2", blush=.75, jaw=(.60, .425, .315), hair=(.07, .055, .05), scalp=.6, stubble=(.12, .10, .095), beard=.75, crease=(.64, .46, .38), upper=(.52, .29, .24), lower=(.60, .35, .29), mottle=.055),
-        brows=dict(like="human_m_2", col=(.065, .047, .04), n=1150, soft=.45, vary=.045, long=.8, tail=.9, low=[(.55, 1.1), (1.5, 1.25), (2.8, 1.55), (4.1, 1.65), (5.2, 1.15)], high=[(.55, 2.05), (1.5, 2.4), (2.8, 2.6), (4.1, 2.35), (5.5, 1.3)]), stubble=(5200, .15, .3), shadow=.26, lid=.55,
+        brows=dict(like="human_m_2", col=(.135, .085, .06), n=1000, w=.016, soft=.30, vary=.05, long=.95, tail=.95, low=[(.55, 1.1), (1.5, 1.25), (2.8, 1.55), (4.1, 1.65), (5.2, 1.15)], high=[(.55, 2.05), (1.5, 2.4), (2.8, 2.6), (4.1, 2.35), (5.5, 1.3)]), stubble=(5200, .15, .3), shadow=.26, lid=.55,
         lash=(.045, .032, .028), lashes=1.3, iris=((.15, .085, .04), (.37, .23, .11)), white=(.77, .70, .63), glint=-.07, bright=.44, warm=WARM["brown"], own=dict(style=8, tint="1f1714")),
     # Of South Asian forebears, about sixty: heavy, comfortable, and first to laugh at his own jokes.
     5: person(
