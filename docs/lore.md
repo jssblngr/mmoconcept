@@ -589,7 +589,7 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 
 **The creator's direction, 24 December.** Somebody takes the supplies from the pier to Fort Rostock, on the road, with a cart. "He needs to be as deranged and eccentric as the rest of the world. If he somehow gets killed by a monster, a healer should be able to raise him so he can continue on his path. No need to build a wisp mechanic with him." *The colours session builds him: one way a day, and he sleeps where he ends up.*
 
-**Proposed: he thinks the goods are passengers.** He isn't carrying supplies. He's driving a coach. Thirty-one of them got on at the pier, very politely, and not one has asked him a thing. He pulls it himself, he announces the stops, and he worries about whether they're comfortable.
+**Decided the same day, "Yes, build Barrow": he thinks the goods are passengers.** He isn't carrying supplies. He's driving a coach. Thirty-one of them got on at the pier, very politely, and not one has asked him a thing. He pulls it himself, he announces the stops, and he worries about whether they're comfortable.
 
 **Barrow is a Knott,** broad, slow and gentle, and he never shortens a word. One of his people says aboard the Marigold: "We walk a long way and carry the ones who can't." He took that to heart. "They cannot walk. I looked. No legs."
 
