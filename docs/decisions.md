@@ -1020,12 +1020,12 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Our own origin story,** and the zodiac made out of it and out of what the world has already become.
 - **A sky full of debts.** Every other star is a debtor who has lived, sending light back until the debt is paid and the star goes out. The twelve of the zodiac are the first debtors, and burn forever.
 - **The twelve as they stand,** spring first: the Bear, the Swallow, the Two Stones; the Queen, the Late Arrow, the Heron; the Axe, the Lantern, the Bell; the Antlers, the Kettle, the Wolf.
-- **Whoever departs gets a new star** for two nights of the world, somewhere in a wide patch round the month's figure, a little brighter than the rest. Everybody sees the same one, and nobody ever says why. Every other star stays fixed, so that a new one can be noticed. Not built.
+- **Whoever departs gets a new star** for two nights of the world, somewhere in a wide patch round the month's figure, a little brighter than the rest. Everybody sees the same one, and nobody ever says why. Every other star stays fixed, so that a new one can be noticed. The fixed stars are built, the new one is on its way.
 - **Departing is Clan Lord's mechanic too,** and is to be talked over again.
 
 **Raised by the creator, not decided:** a web without a lock, where a healer can use a bow and a fighter some of a scholar's light. It would undo the permanent choice.
 
-Drafts, sketches and the list of what is still open are on the [lore page](lore.md), with spoilers. Nothing in the game has changed yet.
+Drafts, pictures and the list of what is still open are on the [lore page](lore.md), with spoilers. In the game so far: the twelve figures, and stars that stay put.
 
 ## 24 December · Clan Lord's own work taken out
 
@@ -1033,7 +1033,7 @@ Drafts, sketches and the list of what is still open are on the [lore page](lore.
 
 - **Two passages from its manual.** [Our notes on them, and links to the originals,](manual-inspiration.md) stay.
 - **Two maps by its players,** in `docs/maps`. [Credits and links](0.35-world-geography.md#credit-for-the-two-maps) stay.
-- **The twelve star patterns of its zodiac,** with their names and order. The months are numbered 1 to 12 and have no figures until the creator has new ones. The moon, seasons, weather and other stars are as they were. [Our picture of the winter sky](art/seasons.jpg) showed two of the patterns, so that part was drawn again.
+- **The twelve star patterns of its zodiac,** with their names and order. The months were numbered 1 to 12 and had no figures until the creator chose [new ones](#24-december--earth-sun-and-moon) later that day. The moon, seasons, weather and other stars are as they were. [Our picture of the winter sky](art/seasons.jpg) showed two of the patterns, so that part was drawn again.
 
 They are gone from today's files. The Git history still has them.
 

@@ -67,7 +67,7 @@ The words of the stories, the star patterns and whatever is called an idea below
 **Ideas that follow from it**
 - **How a scholar finds the twelve.** Ordinary stars go out, slowly, over the years. Lay an old star chart over tonight's sky, and whatever is still there is one of the twelve. It would need stars that really do go out in the game.
 - **People will name the figures by themselves.** To tell a friend where the new star is, you need a word for the shape beside it: "just left of the kettle thing".
-- **What spoiled it until now.** Four in ten of the ordinary stars came and went with the moonlight, and two kinds of computer might not have drawn the same ones. A new star would have been lost among them. Both are part of putting the twelve in the sky.
+- **The rest of the sky holds still.** Until 24 December four in ten of the ordinary stars came and went with the moonlight, and two kinds of computer might not have drawn the same ones. Now every star has [one place and one brightness](art/lore/steady.jpg), the same for everybody, and the moon only dims them.
 
 ## The Twelve Accounts
 
@@ -77,7 +77,9 @@ The words of the stories, the star patterns and whatever is called an idea below
 
 **The clues are already in the world.** Residents mention nearly all twelve today, and none of them knows it's a list. That is the way in for a scholar: hear enough people talk about bells, kettles and a lamp left lit, then look up.
 
-![First sketches of the twelve: a bear, a swallow, two lone stars, a crown, an arrow, a heron, an axe, a lantern on a post, a bell, a pair of antlers, a kettle and a howling wolf](art/lore/accounts.png)
+![The twelve as the game draws them: a bear, a swallow, two lone stars, a crown, an arrow, a heron, an axe, a lantern on a post, a bell, a pair of antlers, a kettle and a howling wolf](art/lore/sky.jpg)
+
+*As the game draws them, since 24 December. The [first sketches](art/lore/accounts.png) are kept for comparison.*
 
 | | Figure | Lender | The account | Who already talks about it |
 | ---: | --- | --- | --- | --- |
@@ -102,11 +104,11 @@ The words of the stories, the star patterns and whatever is called an idea below
 
 **Turned down by the creator:** the Boot, the Duck, the Leaner, Old Arrears and the Hare. The duck, the fish and whatever leans on Fort Rostock's wall are still in the game, just not in the sky. **Spares:** the Sheaf (one grain borrowed, a hundred brought back, and the Sun and the Earth each say it's the other's) and the Door (the third one the Nobody knocked on, left open for whoever is next).
 
-**Weak spots.** The Queen looks like a crown, so the hive has to be guessed. The Two Stones may be too easy to miss, which could also be the best thing about them. Our real sky has a bear and a wolf too. That makes them everybody's, but also the least surprising of the twelve.
+**Weak spots.** The Bear is the hardest to recognise. The Queen looks like a crown, so the hive has to be guessed. The Two Stones may be too easy to miss, which could also be the best thing about them. Our real sky has a bear and a wolf too. That makes them everybody's, but also the least surprising of the twelve.
 
 **A thirteenth?** Tovin already mutters "Eleven, twelve. Where's thirteen?", and Oda says of her humming stones, "Two notes. If you hear a third, that's you." There could be room in the sky for one more: the Nobody itself, in its hood, the first debt of all. Not as the twelfth, because Clan Lord's last sign is an ancient figure too.
 
-The star patterns are in [accounts.json](art/lore/accounts.json), in the same form as the game's [zodiac.json](../game/data/zodiac.json), so they can be tried in the game's own sky. None is in the game yet.
+The figures in the game are in [zodiac.json](../game/data/zodiac.json). To see them: solo play, **W**, a month, *Under the stars*, and stand still.
 
 ## When nobody comes
 
@@ -164,4 +166,4 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 2. **[When nobody comes](#when-nobody-comes):** what it costs, the older names, who refuses a statue, and what to build first.
 3. **What replaces the moonstone,** now that healers have the Sun. Moonpool, the Moonstone Shrine and Pip's "The moon is laying eggs" hang on it.
 4. **The lock.** Whether choosing fighter or healer stops being permanent, so that people lean and mix. The creator raised it. *Recommended:* yes, with "you only have two hands" as the limit. It would undo [an earlier decision](vision.md#character-identity).
-5. **The class pages** still describe the old arrangement and wait for 2 to 4.
+5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
