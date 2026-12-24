@@ -320,6 +320,15 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## Where a traveller has walked
+
+*Not in a version yet.* [walks.gd](../game/walks.gd) ticks each square of 32 m that somebody alive sets foot in, 36 to a tile. It is what [a wisp](project-status.md) will go by. `world.gd` ticks on the server, in the step that has just moved them, and `coast.gd` does the same in solo play. Nothing runs for whoever stands still.
+
+- **It is the traveller's own and secret.** It is in `record()`, which is saved, and not in `view()`, which is sent. No message reads or changes it, so a client can only walk.
+- **In the save** it is `walks`, one line of text: seven bytes for each tile they have been in, as base64. It is written out again only when a square is new. A road from Pebblewick to Fort Rostock is 216 characters, every square of the world 8,876.
+- **A save without it, or with a spoilt one,** opens as it is, with nowhere walked. So the archive's number stays, and 0.63 opens such a save too, but drops the line when it next saves.
+- **Being put somewhere** (F9, a font) ticks nothing until the next step.
+
 ## 0.62 · The lighthouse, the needs and the coal
 
 Protocol 56, archive 17. **Spoilers.**
