@@ -732,12 +732,18 @@ static func refresh(force:=false) -> Array[String]:
 	var ids := {}
 	var stamps := read_stamps()
 	var todo: Array[Vector2i] = []
+	var learned := false
 	for key in keys:
 		var tile := Map.tile_name(key)
 		if not force and not cache.has(tile) and vouched(key,stamps,manifest,sums,cache):
 			continue
 		var given = cache.get(tile,{})
 		if force or not given is Dictionary or not unchanged(key,given,manifest,sums,ids):
+			# Changed since this computer last baked it, but pulled together
+			# with its bake: there is nothing to do.
+			if not force and vouched(key,stamps,manifest,sums,cache):
+				learned = true
+				continue
 			todo.append(key)
 	if todo:
 		var present := {}
@@ -771,7 +777,7 @@ static func refresh(force:=false) -> Array[String]:
 				stamps.erase(Map.tile_name(key))
 	if todo:
 		write_stamps(stamps)
-	if todo or FileAccess.file_exists(STAMPS) and not FileAccess.file_exists(CACHE):
+	if todo or learned or FileAccess.file_exists(STAMPS) and not FileAccess.file_exists(CACHE):
 		write_cache(cache)
 	write_index()
 	Map.reread()

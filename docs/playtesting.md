@@ -1428,6 +1428,8 @@ To take pictures: `tests/residents_views.gd` and `tests/tibb_views.gd`. [How som
 
 **Linux, Godot 4.7.2, isolated saves, with the bar and 0.63 in it, before 0.64 was joined:** 0 failures in 59 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, bar, cast (2,740 checks), mayor, tibb, needs, lighthouse, ember, indoors, roads, toll, tiles and chunking.
 
+**Again with 0.64 joined, as it went to `main`:** 0 failures in 55 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, chunking, tiles, moonlight, walks, lagoon, lighthouse, tibb, mayor and cast, and `tools/moon.sh`. Two tests hung on chance and were mended. Now and then a crab stood in the way to the lighthouse. And Tibb had to be on the pier 2% of the time, where six runs gave 1.7 to 4.7%.
+
 **`hands` fails twice, and does so on `main` (0d6b5f4b) too.** Ten people together no longer fit in one message: 1,400 bytes, where the test allows 1,350. The server copes, because works get only the room that is left and take turns. And eight busy works add 0.4 ms to a tick here, where the test allows 0.3. Run side by side, both versions took about the same.
 
 **Looked at in renders** (software drawing): everybody at close range and most of them where they stand, Chum on the pier with Tibb and Tarn, Tolliver at the bar, and eleven places along the road.
