@@ -775,6 +775,7 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 
 - **The Frosk have three kinds of head:** common frog, bullfrog and horned frog. "Use all three kinds". One of the men keeps "the eyes pointing in different directions. I absolutely adore that detail".
 - **Crowns are for Frosk women only,** and chosen like a hairstyle. "I think that would make them more appealing for women and help differentiate a male and female frosk, and an added customizable feature". *How it is being built:* horns, skin fringes and rows of bumps in place of the old crests. The horned man gets blunt brow ridges instead of points.
+- **Hats, hoods and helmets come before ornaments.** To the session that made them: "need to be careful with some of these accessories that they don't impact hoods or other hats/helmets/headgear in the future." Whatever is worn in the hair goes away while anything is on the head.
 
 These names had a quick search each, not a trademark check. Players read them now. Files, code and saves keep `elf`, `zo`, `thoom` and `fen` until the faces are done.
 

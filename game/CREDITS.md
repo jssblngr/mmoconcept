@@ -207,6 +207,12 @@ their painted ears).
 | --- | --- | --- | --- |
 | [MakeHuman](https://github.com/makehumancommunity/makehuman) makehuman/data/3dobjs/base.obj | Data Collection AB, Joel Palmius, Jonas Hauquier | CC0 1.0 | skull curve and one ear (tools/looks/hair_skull.npz) |
 
+## Worn in the hair
+
+The flowers, circlets, combs, ribbons, beads, leaves, discs and feathers in
+game/art/painted/ornaments, and their pictures, are the project's own, made by
+tools/looks/hair_ornaments.py from no photograph and nobody's model.
+
 ## Beards
 
 The beards and their pictures in game/art/painted/beards are the project's own, painted and grown by
