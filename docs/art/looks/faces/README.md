@@ -10,6 +10,7 @@
 | Elf woman | 5, in the mirror | [Heads](elf_f.jpg) · [On the body](elf_f-worn.jpg) · [In every hairstyle](elf_f-hair.jpg) |
 | Elf man | 5, in the mirror | [Heads](elf_m.jpg) · [On the body](elf_m-worn.jpg) · [In every hairstyle](elf_m-hair.jpg) |
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
+| Dwarf man | 1 of 5, shaved. The rest are drafts | [Heads](dwarf_m.jpg) · [On the body](dwarf_m-worn.jpg) · [What lay under his beard](dwarf_m-mend.jpg) |
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 | Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
@@ -55,6 +56,7 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `dwarf_f_3` | Stern | Past 70 | Grey plait crown, pale blue eyes, a hooked nose, a mouth that waits for an answer |
 | `dwarf_f_4` | Jolly | From the eastern steppe, about 45 | Heavy and round, laughing already, two black plaits |
 | `dwarf_f_5` | Bold | From the southern passes, not yet 25 | Thick black brows, a proud nose, hazel eyes, shaved sides |
+| `dwarf_m_1` | Dour | The man of the painting as he would look shaved, about 50 | A heavy frowning russet brow, a short broad nose, cheeks red from the forge, pale eyes, a jaw like a doorstep |
 | `zo_m_1` | Craggy | The man of the painting, about 50 | A heavy level brow, a broad flat nose, a wide mouth, whiskers before the ears, a jaw as broad as his skull |
 | `zo_m_2` | Beaming | From the islands, not much past 20 | Broad as a door already, full cheeks, tight dark curls, a real smile |
 | `zo_m_3` | Gentle | Of African forebears, about 45 | Heavy and quiet, soft eyes under a big brow, half a smile, locs |
@@ -94,6 +96,12 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 5. **Light.** Lit in Blender with light that passes through skin, from the same upper side as the painted figures, and saved into the picture.
 6. **Brush.** Matched to the painted figures' warmth, then laid down again in broad and fine strokes.
 7. **Game model.** Thinned to about 4,370 triangles, and the neck carried on inside the clothes with a hundred more. The fine shape is kept as relief.
+
+## The Dwarf man's chest
+
+![As painted, with the beard cut away, and with new clothes in its place](dwarf_m-mend.jpg)
+
+His painted beard, its plaits and their gold rings are one skin with his tunic and cloak. [face_cut.py](../../../../tools/looks/face_cut.py) takes them off with the head and leaves a hole from throat to belly. [dwarf_mend.py](../../../../tools/looks/dwarf_mend.py) makes what the painting never showed, about 2,300 triangles: a tunic laced to the throat, a collar, and the cloak's edges turned in on both sides. Every dot of it is borrowed from his own picture, the lacing from lower down, the linen from his skirt, the collar from the knotwork of his hem, the cloak's edges from the great fold on his back. So it is dyed with the outfit and needs no picture. It moves with the chest in the middle and with the cloak towards the cloak, as the painted skin did, so neither comes through the other in a swing. Run it after every `face_cut.py dwarf_m`.
 
 ## Measured
 
@@ -149,7 +157,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **Freckles, spots and pores are drawn at 2048.** They all but vanish at 1024.
 - **Full builds from a copy.** They read their code when they start, so copy `tools/looks` aside before you go on editing.
 
-**Four bodies can't be done this way:** both Thoom and both Fen. There is no free anatomy to start from. The Dwarf man waits for the beard work, because his beard is part of his face.
+**Four bodies can't be done this way:** both Thoom and both Fen. There is no free anatomy to start from.
 
 **Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, their own hair stops hard at the temple, and there is a dark speck at the corner of face 1's mouth. The newer builder would give them the round neck, but they are as the creator approved them, so that waits for a word.
 

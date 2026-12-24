@@ -49,7 +49,7 @@
 
 		"elf_f": ["Steadfast", "Radiant", "Droll", "Ageless", "Blithe"],
 
-		"dwarf_m": [],
+		"dwarf_m": ["Dour"],
 
 		"dwarf_f": ["Steady", "Hearty", "Stern", "Jolly", "Bold"],
 
