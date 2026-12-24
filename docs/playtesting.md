@@ -32,6 +32,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58 · first ship | "It feels like a lot is cramped together in the current build." The ship was enlarged and the stores moved to an open hold below. Not yet seen by the creator. |
 | 0.58 · combat | "Currently every swing sounds like it wiffs and misses." Asked for a sound of the weapon connecting and a blood splatter. A hit has its own sound, blood and a flinch now. Not yet heard or seen by the creator. |
 | 0.58 · forest edges | "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins." The woods cross both lines raggedly since 0.58.1. Not yet seen by the creator. |
+| 0.58.1 · movement | "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying." No key stops a runner since 0.58.2, and P changes places at a run. Not yet tried by the creator. |
 
 ## Automated baseline
 
@@ -1336,6 +1337,34 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 **Expectations changed on purpose.** Health, Balance and Spirit after a first lesson, a trained Healer's swing, how soon small rats stop teaching, Varn's condition, who can beat the forest, archive 13 and protocol 21.
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
+
+## 0.58.2 · Keep running
+
+**Change.** No key ends a run, on the client or the server. Version 0.58.2, protocol 51. [Status](project-status.md#0582--keep-running--24-december) · [How it works](technical-architecture.md#0582--hands-and-feet).
+
+**New suite,** `tests/stride.gd` (101 checks, 15 s, isolated storage as below). With the old behaviour put back, 29 of them fail.
+
+| Part | What it checks |
+| --- | --- |
+| In the scene | Pages, Esc, torch, bow, camera, picking up, setting down and talking all leave a runner at full speed on the same line. A conversation closes between 6 and 6.2 m off. A click stops you and keeps it open. The pointer on the satchel holds the course, over the map it steers. Resting, the System window and leaving the game's window still stop you |
+| Aboard | The same for E, Esc, a click and walking off |
+| On the server | Gathering, setting down and speaking never slow a runner. A rest is not undone by steering sent before it |
+| Changing places | At a run past somebody standing, walking the same way, coming the other way, and pressed up against them. Whoever pressed P covers over 3.1 m in the next half second, and the other keeps their exact velocity |
+| What a client sees | With six ticks of delay each way and one packet in nine lost, the swap is the only correction and is never seen as a step back |
+
+**One old check was changed on purpose.** `tests/route.gd` said that **V** stops you. It now says that it doesn't.
+
+**A fault found by the new suite and mended.** Online, E at the font while running: with a single steering message still queued, the rest was cancelled at once and healed nothing. The untouched copy did the same.
+
+**Linux, Godot 4.7.2, isolated saves, 0 failures before and after:** route, combat, traveler, hunt, settlement, replay, respawn, system, atlas, archery, voyage, care, shared, satchel, folk, toll, landmarks, delivery, teachers, muse, accounts, sharing, select, chat, wire, smooth, granary, group, raising, felling, forge, `tools/life.sh`, `tools/shared.sh` and `tools/online.sh`. The seeded replay still matches. **After only, 0 failures:** content, chunking, draw, and `tools/shared.sh` over a poor link (`NETEM="40 10 0.01"`).
+
+**Failing before and after:** one speed limit in `tests/hands.gd`. Works in sight should add under 0.3 ms a tick. On this machine they add 0.57 ms before and 0.44 ms after, run alone. Everything else in it passes.
+
+**Load matters.** `shared.sh`, `online.sh` and `smooth.gd` each failed at least once here when other suites ran beside them, on the untouched copy too. Run one at a time, they pass.
+
+**Not run:** fishing (it ran out of time on the untouched copy), relief, walls, west and expedition.
+
+**Needs the Mac.** How all of it feels. The tests move the pointer in straight lines. Nobody has yet sorted a satchel at a run with a real mouse or trackpad, or run past a real friend. [Route](project-status.md#0582--keep-running--24-december).
 
 ## 0.58.1 · Woods without a ruler
 

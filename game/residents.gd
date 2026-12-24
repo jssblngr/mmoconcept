@@ -2,6 +2,9 @@ extends RefCounted
 
 const Content = preload("res://content.gd")
 const REACH := 2.65
+# How far off a conversation already open closes. Nobody is stopped for one
+# since 0.58.2, so this is about a second at a full run past whoever it is.
+const LEASH := 6.0
 const ERRAND_TOPIC := Content.ERRAND_TOPIC
 # Titles, greetings, topics, places, cuts and sizes live in data/residents.json.
 # A resident marker on a workshop tile (world/map.gd) sets where that
@@ -40,4 +43,4 @@ static func nearest(p: Vector2) -> String:
 
 # Close enough to go on talking, even when someone else has come nearer.
 static func within(p: Vector2,id: String) -> bool:
-	return PEOPLE.has(id) and p.distance_to(PEOPLE[id].place)<REACH+.4
+	return PEOPLE.has(id) and p.distance_to(PEOPLE[id].place)<LEASH

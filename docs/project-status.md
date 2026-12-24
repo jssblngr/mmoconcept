@@ -1,6 +1,31 @@
-# The Clearing · POC 0.58.1
+# The Clearing · POC 0.58.2
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.58.2 · Keep running · 24 December
+
+**Creator direction.** "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement." A conversation may close by itself when you stray, "and you keep moving". And "run up behind another player, pull them to swap positions, and keep right on truckin'!"
+
+**On the branch `claude/intelligent-pasteur-p0eh9o`,** not yet on `main`. Version `0.58.2`, protocol 51, tile check still `b6f69e722c06`, archive still 15. **Host and players update together,** because the server was stopping you too.
+
+- **No key stops you.** Pages, picking up, setting down, talking, torch, bow, moonstone and the camera angle all leave you running. A click stops you, and so does **Esc** with nothing open.
+- **E talks in passing.** The conversation closes by itself 6 metres off, a little over a second at a full run. Click once to stop and stay with them. Clicking on somebody stops you and speaks to them.
+- **P at a run.** You change places without losing any speed, and the other person goes on as they were.
+- **The pointer on an open page or a conversation doesn't steer.** You hold the way you were going until it comes off again. Over the map it still steers.
+- **Resting, working and the System window still stop you.** You do those standing.
+- **Mended on the way:** online, **E** at the font while still running often did nothing, because steering already on its way cancelled the rest.
+- **The same aboard the Marigold.**
+
+**Mac playtest route (about 6 minutes).** Solo first, then with a friend or a second window.
+1. In GitHub Desktop choose the branch, fetch and pull. Open Godot, let the import finish and press **F5**.
+2. Run along the street in Pebblewick. Press **I**, **C** and **L** on the way, then move the pointer onto the satchel and click something. Do you keep your line? Does the moment when the pointer crosses the screen bother you?
+3. Run past Nib and press **E**. Read what you can. Do it again and click once to stay.
+4. Kill a rat and press **E** as you run over what it left.
+5. Online, run up behind your friend and press **P**. Try it while they stand, while they walk the same way, and in a doorway.
+
+**To judge.** Is 6 metres right for a conversation? Is holding your course while you point at the satchel better than turning toward it? Is running past people with P friendly, or pushy?
+
+[Why](decisions.md#0582--keep-running) · [How it works](technical-architecture.md#0582--hands-and-feet) · [Checks](playtesting.md#0582--keep-running)
 
 ## 0.58.1 · Woods without a ruler · 24 December
 

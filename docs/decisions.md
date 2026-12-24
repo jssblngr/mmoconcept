@@ -764,6 +764,22 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
+## 0.58.2 · Keep running
+
+**Creator direction, 24 December.** "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying. If you're talking to someone and stray too far away from them, the dialog could auto close and you keep moving." And: "run up behind another player, pull them to swap positions, and keep right on truckin'!"
+
+**Choices made in answering it,** open to change.
+
+- **A click is what stops you.** While a conversation is open, the first click stops you and leaves it open, and the next closes it. Clicking on somebody stops you and speaks to them, so there are two ways to talk: **E** in passing, a click to stay.
+- **A conversation reaches 6 metres,** not 3. At a full run you are past somebody in under a second, too short to read a line. Now it lasts a little over a second. You still have to be within 2.65 metres to begin one.
+- **The pointer on an open page doesn't steer.** Otherwise pointing at a shirt would send you running at your satchel, which is a good reason to have stopped you before. You hold the course you were on a third of a second before the pointer got there, about when it set off. The map reaches almost to the middle of the screen, so there it still steers.
+- **Esc does one thing at a time:** it closes what is open, then stops you, then opens System. It used to close and stop at once.
+- **Still standing:** resting, having your wounds tended, starting a work, the System window, full screen.
+- **V too.** The view turns under you and you go on the same way across the screen, which is a new way across the land.
+- **What the hands were doing still ends** when you open a page, pick up or talk: a bow held up, mending yourself. Only the feet changed.
+
+**Open.** Changing places needs no consent, as since 0.32. It no longer slows the other person, which takes away most of the nuisance. Either of you must wait two seconds before the next. Does running past people through a doorway feel friendly, or pushy?
+
 ## Blows that land
 
 **Creator direction (23 December).** A hit should sound like the weapon connecting, with "a blood splatter. or some kind of feedback that your hit connected".
