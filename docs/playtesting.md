@@ -1379,6 +1379,8 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Joined with the five Dwarf men, on Linux.** 0 failures in guise (6,145 checks), hair (2,213), traveler, voyage, route, combat, hunt, settlement, respawn, replay, life, content, select, accounts, sharing, online, shared, wire, departure, raising and stride. Looked at in renders: all five from the front, three-quarter, the side and behind, and the mirror with the painted face and with a new one. The beard row goes away when he is shaved. **Nothing tried on a Mac.**
 
+**A tenth number in every look, on Linux,** for what is worn in the hair. Nothing can be chosen there yet, and a look saved with nine still opens. 0 failures in guise, hair, content, voyage, online, shared, select, traveler, accounts, wire and replay.
+
 **Mouths and brows, on Linux.** The black speck at the mouth's corners is now a soft brown shadow, seen only very close up, on the other forty-five faces. Gone with it is a thin orange line between the lips in dark skins. Brows no longer keep an edge of the old skin when a new one is chosen. 0 failures in online, guise, hair, traveler, voyage, content and select. Compared before and after in rendered close-ups: mouths on four faces in their own and in the darkest skin, brows on five.
 
 **With the ten Minou, on Linux.** 0 failures in the same 34 suites. `shared` failed once with four suites running at a time: the players took 16 seconds to load and its server waits 17. Alone they took 9, and it passed. Then the mirror's single page for Minou: 0 failures in guise, voyage, hair and content. Seen in rendered stills: all ten from the front and turned, two in the mirror. **Nothing tried on a Mac.**

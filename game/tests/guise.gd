@@ -61,21 +61,23 @@ func lists(bodies: Array):
 	check(Guise.offers("dwarf_m",Guise.BEARD_TONE).size()>=12 and Guise.offers("human_m",Guise.BEARD_TONE)==[0],"a beard's colour, for those with a beard")
 	check(bodies.all(func(b): return Guise.offers(b,Guise.HAIR).size()>=(1 if b.begins_with("fen") else 5)),"hair or crests for everybody but Fen")
 	check(Guise.offers("thoom_m",Guise.TONE).size()>=8,"a crest can have its colour on a Thoom man too")
-	check(not Guise.TONE in Guise.choices("thoom_m",Guise.PLAIN) and Guise.TONE in Guise.choices("thoom_m",[0,0,32,0,0,0,0,0,0]),"once he has one")
-	check(Guise.BEARD_TONE in Guise.choices("dwarf_m",Guise.PLAIN) and not Guise.BEARD_TONE in Guise.choices("dwarf_m",[1,0,0,0,0,0,0,0,0]),"a new face is shaven, until there are beards")
-	check(Guise.TONE in Guise.choices("thoom_f",Guise.PLAIN) and not Guise.TONE in Guise.choices("thoom_f",[0,0,30,0,0,0,0,0,0]),"and not on her without")
+	check(not Guise.TONE in Guise.choices("thoom_m",Guise.PLAIN) and Guise.TONE in Guise.choices("thoom_m",[0,0,32,0,0,0,0,0,0,0]),"once he has one")
+	check(Guise.BEARD_TONE in Guise.choices("dwarf_m",Guise.PLAIN) and not Guise.BEARD_TONE in Guise.choices("dwarf_m",[1,0,0,0,0,0,0,0,0,0]),"a new face is shaven, until there are beards")
+	check(Guise.TONE in Guise.choices("thoom_f",Guise.PLAIN) and not Guise.TONE in Guise.choices("thoom_f",[0,0,30,0,0,0,0,0,0,0]),"and not on her without")
 	check(Guise.choices("cloaked").is_empty(),"nobody under a hood has a choice")
 
 func sense(bodies: Array):
-	for wrong in [null,"",{},[],[1],[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0],["a","b","c","d","e","f","g","h","i"],
-			[0,-1,0,0,0,0,0,0,0],[0,999,0,0,0,0,0,0,0],[0,1.5,0,0,0,0,0,0,0],[0,NAN,0,0,0,0,0,0,0],[0,INF,0,0,0,0,0,0,0],[0,[1],0,0,0,0,0,0,0],[7,0,2,0,7,0,0,0,0],[0,0,32,0,0,0,0,0,0]]:
+	for wrong in [null,"",{},[],[1],[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0],["a","b","c","d","e","f","g","h","i","j"],
+			[0,-1,0,0,0,0,0,0,0,0],[0,999,0,0,0,0,0,0,0,0],[0,1.5,0,0,0,0,0,0,0,0],[0,NAN,0,0,0,0,0,0,0,0],[0,INF,0,0,0,0,0,0,0,0],[0,[1],0,0,0,0,0,0,0],[7,0,2,0,7,0,0,0,0,0],[0,0,32,0,0,0,0,0,0,0]]:
 		check(Guise.tidy("human_m",wrong)==Guise.PLAIN,"not a guise: %s" % [wrong])
-	check(Guise.tidy("human_m",[0,3.0,0,5.0,0,2.0,4.0,2.0,3.0])==[0,3,0,5,0,0,0,2,0],"a human has no beard to dye, pattern or markings yet")
-	check(Guise.tidy("fen_f",[0,3,0,5,0,2,4,2,3])==[0,3,0,0,0,0,4,0,3],"a Fen has no hair, and eyes of their own")
-	check(Guise.carry("human_f","dwarf_m",[0,3,0,5,0,0,0,2,0])==[0,3,0,5,0,0,0,2,0],"skin and hair go with somebody who thinks again")
-	check(Guise.carry("human_f","dwarf_f",[0,3,12,5,0,0,0,2,0])==[0,3,12,5,0,0,0,2,0],"and a hairstyle, where it is worn")
-	check(Guise.carry("human_f","dwarf_m",[0,3,12,5,0,0,0,2,0])[Guise.HAIR]==0 and Guise.carry("human_f","thoom_f",[0,0,7,5,0,0,0,0,0])==Guise.PLAIN,"and not where it is not")
-	check(Guise.carry("human_f","fen_f",[0,3,0,5,0,0,0,4,0])==[0,0,0,0,0,0,0,4,0],"but a skin is not a coat")
+	check(Guise.tidy("human_m",[0,3.0,0,5.0,0,2.0,4.0,2.0,3.0,0])==[0,3,0,5,0,0,0,2,0,0],"a human has no beard to dye, pattern or markings yet")
+	check(Guise.tidy("human_f",[0,3,12,5,0,0,0,2,0])==[0,3,12,5,0,0,0,2,0,0],"a look from before there was anything to wear in the hair")
+	check(Guise.tidy("human_m",[0,3,0,5,0,0,0,2,0,1])[Guise.ORNAMENT]==0 and Guise.offers("human_m",Guise.ORNAMENT)==[0],"and none for somebody it was not made to fit")
+	check(Guise.tidy("fen_f",[0,3,0,5,0,2,4,2,3,0])==[0,3,0,0,0,0,4,0,3,0],"a Fen has no hair, and eyes of their own")
+	check(Guise.carry("human_f","dwarf_m",[0,3,0,5,0,0,0,2,0,0])==[0,3,0,5,0,0,0,2,0,0],"skin and hair go with somebody who thinks again")
+	check(Guise.carry("human_f","dwarf_f",[0,3,12,5,0,0,0,2,0,0])==[0,3,12,5,0,0,0,2,0,0],"and a hairstyle, where it is worn")
+	check(Guise.carry("human_f","dwarf_m",[0,3,12,5,0,0,0,2,0,0])[Guise.HAIR]==0 and Guise.carry("human_f","thoom_f",[0,0,7,5,0,0,0,0,0,0])==Guise.PLAIN,"and not where it is not")
+	check(Guise.carry("human_f","fen_f",[0,3,0,5,0,0,0,4,0,0])==[0,0,0,0,0,0,0,4,0,0],"but a skin is not a coat")
 	check(Guise.carry("","elf_f",Guise.PLAIN)==Guise.PLAIN,"from nobody")
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 59
@@ -96,11 +98,11 @@ func saved():
 	b.bind(preload("res://encounter.gd").new(preload("res://motion.gd").new(),false))
 	b.restore("user://guise.json")
 	b.body = "fen_m"
-	b.guise = [0,9,0,0,0,0,3,11,0]
+	b.guise = [0,9,0,0,0,0,3,11,0,0]
 	check(b.save(),"written")
 	var combed = Wardrobe.new()
 	combed.body = "dwarf_m"
-	combed.guise = [0,4,17,7,0,9,0,6,0]
+	combed.guise = [0,4,17,7,0,9,0,6,0,0]
 	var kept = Wardrobe.new()
 	kept.restore_record(JSON.parse_string(JSON.stringify(combed.record())))
 	check(kept.guise==combed.guise,"a hairstyle is kept in a save")
@@ -116,7 +118,7 @@ func saved():
 	check(Archive.new().valid(older,Wardrobe.ITEMS,Wardrobe.LESSONS),"a save from 0.58 is still good")
 	copy.restore_record(older)
 	check(copy.guise==Guise.PLAIN,"somebody from before is as painted")
-	for spoilt in [[1,2],["x"],[0,900,0,0,0,0,0,0,0]]:
+	for spoilt in [[1,2],["x"],[0,900,0,0,0,0,0,0,0,0]]:
 		var bad: Dictionary = JSON.parse_string(text)
 		bad.guise = spoilt
 		check(Archive.new().valid(bad,Wardrobe.ITEMS,Wardrobe.LESSONS),"a spoilt guise spoils no save")
@@ -129,37 +131,37 @@ func saved():
 	check(b.shown_guise()==Guise.PLAIN and b.view().guise==Guise.PLAIN,"nothing shows under a hood")
 	copy = Wardrobe.new()
 	copy.restore_record(JSON.parse_string(JSON.stringify(b.record())))
-	check(copy.guise==[0,9,0,0,0,0,3,11,0] and copy.under=="fen_m","it is kept through one")
+	check(copy.guise==[0,9,0,0,0,0,3,11,0,0] and copy.under=="fen_m","it is kept through one")
 	copy.cloak(false)
-	check(copy.shown_guise()==[0,9,0,0,0,0,3,11,0],"and is there after")
+	check(copy.shown_guise()==[0,9,0,0,0,0,3,11,0,0],"and is there after")
 	# The bookmark aboard.
 	var at := Wardrobe.embark()
 	check(Wardrobe.passage({"stage":4,"sex":"f","people":"fen","rats":1}).guise==Guise.PLAIN,"a bookmark from 0.58")
-	at.merge({"stage":4,"sex":"f","people":"fen","guise":[0,2,0,0,0,0,1,0,0]},true)
+	at.merge({"stage":4,"sex":"f","people":"fen","guise":[0,2,0,0,0,0,1,0,0,0]},true)
 	check(Wardrobe.passage(JSON.parse_string(JSON.stringify(at)))==at,"a bookmark in colour")
-	at.guise = [0,200,0,3,0,0,1,0,0]
-	check(Wardrobe.passage(at).guise==[0,0,0,0,0,0,1,0,0],"with only what a Fen could have")
+	at.guise = [0,200,0,3,0,0,1,0,0,0]
+	check(Wardrobe.passage(at).guise==[0,0,0,0,0,0,1,0,0,0],"with only what a Fen could have")
 
 func sent():
 	# What a client says, through the same gate the server reads it by.
-	var mine := [0,9,0,0,0,0,3,11,2]
+	var mine := [0,9,0,0,0,0,3,11,2,0]
 	for say in [["land","fen_f",Guise.spell(mine)],["passage",3,"f","fen",0,Guise.spell(mine)]]:
 		var heard: Array = Protocol.read_json(Protocol.json_bytes(say))
 		check(not heard.is_empty() and Guise.read(heard[-1])==mine,"heard as said: %s" % [say])
-	for wrong in ["","0","0 9 0 0 0 0 3 11","0 9 0 0 0 0 3 11 2 1","0 9 0 0 0 0 3 11 x","0 9 0 0  0 3 11 2","0,9,0,0,0,0,3,11,2","1.5 0 0 0 0 0 0 0 0","9".repeat(200)]:
+	for wrong in ["","0","0 9 0 0 0 0 3 11 2","0 9 0 0 0 0 3 11 2 0 1","0 9 0 0 0 0 3 11 2 x","0 9 0 0  0 0 3 11 2","0,9,0,0,0,0,3,11,2,0","1.5 0 0 0 0 0 0 0 0 0","9".repeat(200)]:
 		check(Guise.read(wrong)==Guise.PLAIN,"not a guise: "+wrong.left(30))
-	for wrong in ["0 -9 0 0 0 0 0 0 0","0 99999999999999999999999 0 0 0 0 0 0 0"]:
+	for wrong in ["0 -9 0 0 0 0 0 0 0 0","0 99999999999999999999999 0 0 0 0 0 0 0 0"]:
 		check(Guise.tidy("fen_f",Guise.read(wrong))==Guise.PLAIN,"nor one a Fen could have: "+wrong)
 	var row := [Vector2(1,2),Vector2.ZERO,Vector2(0,1),100.0,100.0,0.0,Vector2(0,1),0.0,false,"","",0,-1,false,100.0,"Traveller",false,100.0,false,0.0,0.0,"flax","slate","hide",false,"fen_f",0,"","",false,-1.0,0,[],false,Guise.PLAIN]
 	var sizes := []
 	row[25] = "zo_f"
-	row[34] = [0,6,20,18,0,0,0,4,0]
+	row[34] = [0,6,20,18,0,0,0,4,0,0]
 	var braided := StreamPeerBuffer.new()
 	Protocol.put_row(braided,row,[])
 	braided.seek(0)
 	check(Protocol.get_row(braided,{})[34]==row[34],"a hairstyle is seen by others")
 	row[25] = "fen_f"
-	for guise in [Guise.PLAIN,[0,9,0,0,0,0,3,11,2]]:
+	for guise in [Guise.PLAIN,[0,9,0,0,0,0,3,11,2,0]]:
 		row[34] = guise
 		var s := StreamPeerBuffer.new()
 		Protocol.put_row(s,row,[])
@@ -167,8 +169,8 @@ func sent():
 		s.seek(0)
 		var back: Array = Protocol.get_row(s,{})
 		check(back[34]==guise and back[25]=="fen_f" and s.get_position()==s.get_size(),"seen by others as chosen: %s" % [guise])
-	check(sizes[1]-sizes[0]==9,"nine bytes, and none for the plain: %s" % [sizes])
-	row[34] = [255,255,255,255,255,255,255,255,255]
+	check(sizes[1]-sizes[0]==10,"ten bytes, and none for the plain: %s" % [sizes])
+	row[34] = [255,255,255,255,255,255,255,255,255,255]
 	var s := StreamPeerBuffer.new()
 	Protocol.put_row(s,row,[])
 	s.seek(0)
@@ -180,13 +182,13 @@ func landed():
 	var w = World.new(preload("res://motion.gd").new(),place)
 	check(w.create("Asha","acct"),"somebody new")
 	var g = w.passenger("Asha","acct")
-	check(w.sail_on(g,Wardrobe.passage({"stage":7,"sex":"f","people":"thoom","rats":5,"guise":[0,2,0,1,0,0,8,18,0]})),"a bookmark")
-	check(w.passenger("Asha","acct").book.voyage.guise==[0,2,0,1,0,0,8,18,0],"which remembers")
-	check(w.land(g,"thoom_f",[0,2,0,1,9,0,8,18,250.0]),"ashore")
+	check(w.sail_on(g,Wardrobe.passage({"stage":7,"sex":"f","people":"thoom","rats":5,"guise":[0,2,0,1,0,0,8,18,0,0]})),"a bookmark")
+	check(w.passenger("Asha","acct").book.voyage.guise==[0,2,0,1,0,0,8,18,0,0],"which remembers")
+	check(w.land(g,"thoom_f",[0,2,0,1,9,0,8,18,250.0,0]),"ashore")
 	check(w.join("Asha",2,"acct")=="","into the world")
-	check(w.snapshot()[1].Asha[34]==[0,2,0,1,0,0,8,18,0],"for everyone to see")
+	check(w.snapshot()[1].Asha[34]==[0,2,0,1,0,0,8,18,0,0],"for everyone to see")
 	var book = w.people.Asha.book
-	check( book.body=="thoom_f" and book.guise==[0,2,0,1,0,0,8,18,0],"as themselves, and nothing more: %s" % [book.guise])
+	check( book.body=="thoom_f" and book.guise==[0,2,0,1,0,0,8,18,0,0],"as themselves, and nothing more: %s" % [book.guise])
 	check(book.sail_again() and book.voyage.guise==book.guise,"and still themselves if they sail again")
 
 func worn(bodies: Array):
@@ -212,7 +214,7 @@ func worn(bodies: Array):
 		actor.set_guise(Guise.PLAIN)
 		check(outfit.material_override==null and coat.call() is StandardMaterial3D,body+" and back")
 	actor.set_body("fen_m")
-	actor.set_guise([0,2,0,0,0,0,0,6,0])
+	actor.set_guise([0,2,0,0,0,0,0,6,0,0])
 	check(actor.skeleton.get_node("Fen_Eye0").material_override!=null,"glass eyes too")
 	actor.set_body("human_m")
 	check(actor.guise.is_empty(),"somebody else starts again")
@@ -299,11 +301,11 @@ func combed(bodies: Array):
 		# A new face has a skull of its own, whichever way round they are chosen.
 		if Guise.offers(body,Guise.FACE).size()>1:
 			var own: int = Guise.offers(body,Guise.HAIR)[-1]          # one this body has: not everybody has the tied tail
-			for order in [[[0,0,own,0,0,0,0,0,0],[1,0,own,0,0,0,0,0,0]],[[1,0,0,0,0,0,0,0,0],[1,0,own,0,0,0,0,0,0]]]:
+			for order in [[[0,0,own,0,0,0,0,0,0,0],[1,0,own,0,0,0,0,0,0,0]],[[1,0,0,0,0,0,0,0,0,0],[1,0,own,0,0,0,0,0,0,0]]]:
 				for guise in order:
 					actor.set_guise(guise)
 				check(bones.get_node_or_null("Face")!=null and outfit.mesh.get_surface_count()==1,body+": no painted scalp under a new face")
-				actor.set_guise([0,0,own,0,0,0,0,0,0])
+				actor.set_guise([0,0,own,0,0,0,0,0,0,0])
 				check(bones.get_node_or_null("Face")==null and outfit.mesh.get_surface_count()==(1 if Hair.bald(body).is_empty() else 2),body+": and the painted one again with its hairstyle")
 				actor.set_guise(Guise.PLAIN)
 				check(outfit.mesh==before[0] and outfit.skin==before[1],body+": and just as painted")
@@ -315,7 +317,7 @@ func combed(bodies: Array):
 func faced():
 	var Face = Guise.Face
 	check(Guise.offers("human_m",Guise.FACE).size()>=4,"three new men beside the painted one")
-	check(Guise.carry("human_m","human_f",[2,3,0,5,0,0,0,2,0])[Guise.FACE]==0,"a face stays with its body")
+	check(Guise.carry("human_m","human_f",[2,3,0,5,0,0,0,2,0,0])[Guise.FACE]==0,"a face stays with its body")
 	check(Guise.offers("cloaked",Guise.FACE)==[0],"no faces where there are none")
 	var actor := Traveler.new()
 	root.add_child(actor)
@@ -436,7 +438,7 @@ func beastly(actor: Node3D,body: String,guise: Array,whole: Mesh):
 		chosen[Guise.PATTERN] = pattern
 		actor.set_guise(chosen)
 		check(["skin","mark","pale","eyes"].all(func(part): return look.call(head,part)==look.call(outfit,part)) and look.call(head,"pattern")!=look.call(outfit,"pattern") and look.call(head,"pattern")!=null,"%s in %s" % [name,Guise.named(body,Guise.PATTERN,pattern)])
-	check(Guise.full(body,chosen)[Guise.SKIN]==chosen[Guise.SKIN] and Guise.full(body,[guise[0],chosen[1],0,0,0,0,0,0,0])[Guise.MARK]==0,name+": what is chosen comes first")
+	check(Guise.full(body,chosen)[Guise.SKIN]==chosen[Guise.SKIN] and Guise.full(body,[guise[0],chosen[1],0,0,0,0,0,0,0,0])[Guise.MARK]==0,name+": what is chosen comes first")
 	for style in Guise.offers(body,Guise.HAIR):
 		chosen[Guise.HAIR] = style
 		actor.set_guise(chosen)
