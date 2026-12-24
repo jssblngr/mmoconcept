@@ -25,6 +25,9 @@ def cut(c, tint, head):
     _, p, t = meshes(Path(__file__).resolve().parents[3] / "game/art/painted/hair/zo_f_bald.glb")[0]
     plait = cKDTree(p[t].mean(1)).query(c)[0] > 1e-4
     az = np.degrees(np.arctan2(c[:, 0], -.005 - c[:, 2]))
+    # Ends of the front plait that still hang in the rip it leaves in the cloak (faces/zo_f_mend.glb covers that).
+    rip = (az > -56) & (az < -39) & (c[:, 1] > 1.64) & (c[:, 1] < 1.70)
+    plait |= rip & ((np.hypot(c[:, 0], c[:, 2] + .005) > .252) | (tint.max(1) < .28))
     line = np.interp(az, np.r_[-180, A], np.r_[Y[-1], Y])
     return plait | (c[:, 1] > line + .007) & (np.hypot(c[:, 0], c[:, 2] + .005) < .25)
 
