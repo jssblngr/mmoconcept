@@ -14,6 +14,8 @@ By the creator, 24 December 2026:
 - **The sky is full of debts.** "The other stars are the rest of the universe's debtors, sent to join the zodiac after taking what they can from each of their lives. They pay their debt back over time, by sending their light back to this star, and when their debt is paid, their star burns out and fades away."
 - **The twelve never go out.** "The zodiac, however, as the original debtors, burn forever."
 - **The Antlers and the Bear** are among the twelve, instead of a hare. Deer leave their antlers behind in winter, and bears wake in spring.
+- **Whoever departs gets a new star,** and nobody ever says so. "The star shouldn't last more than one or two evenings, but imagine the player who discovers the link between departing and a new star appearing." It must appear in the night sky of the current season.
+- **Every other star stays put,** "consistent and fixed so a new one could be observed".
 
 The words of the stories, the star patterns and whatever is called an idea below are **proposals** until the creator says otherwise.
 
@@ -64,7 +66,8 @@ The words of the stories, the star patterns and whatever is called an idea below
 
 **Ideas that follow from it**
 - **How a scholar finds the twelve.** Ordinary stars go out, slowly, over the years. Lay an old star chart over tonight's sky, and whatever is still there is one of the twelve. It would need stars that really do go out in the game.
-- **Your own star.** The game already keeps a hidden debt when you depart, and later pays it off. A faint new star could be lit when you owe it, and go out on the day you've paid. No word on the screen. To be weighed when departing is talked over.
+- **The new star, in detail** *(proposals)*. It stands in the empty dark beside the month's own figure, where people look. Everybody can see it, because it's one sky, and it goes out after the second night of the world, about three hours of real time. To tell a friend where it is, people will need a name for the figure next to it, so they'll start naming the figures by themselves.
+- **What spoiled it until now.** Four in ten of the ordinary stars came and went with the moonlight, and two kinds of computer might not have drawn the same ones. A new star would have been lost among them. Both are part of putting the twelve in the sky.
 
 ## The Twelve Accounts
 
@@ -107,8 +110,8 @@ The star patterns are in [accounts.json](art/lore/accounts.json), in the same fo
 
 ## Still to talk about
 
-1. **Putting the twelve in the game's sky,** and whether other stars should really go out.
-2. **Departing.** It is Clan Lord's mechanic. Creator, 24 December: revisit it here. What we have now is a hidden debt, asked by the font. See [your own star](#what-the-stars-are).
+1. **The new star:** who sees it, and for how long. Whether other stars should slowly go out over the years.
+2. **Departing.** It is Clan Lord's mechanic. Creator, 24 December: revisit it here. What we have now is a hidden debt, asked by the font. It gives you [a star](#what-the-stars-are) now. What it should cost, and what it should feel like, is open.
 3. **What replaces the moonstone,** now that healers have the Sun. Moonpool, the Moonstone Shrine and Pip's "The moon is laying eggs" hang on it.
 4. **The lock.** Whether choosing fighter or healer stops being permanent, so that people lean and mix. The creator raised it. *Recommended:* yes, with "you only have two hands" as the limit. It would undo [an earlier decision](vision.md#character-identity).
 5. **The class pages** still describe the old arrangement and wait for 2 to 4.

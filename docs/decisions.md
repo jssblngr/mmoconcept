@@ -1020,6 +1020,7 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Our own origin story,** and the zodiac made out of it and out of what the world has already become.
 - **A sky full of debts.** Every other star is a debtor who has lived, sending light back until the debt is paid and the star goes out. The twelve of the zodiac are the first debtors, and burn forever.
 - **The twelve as they stand,** spring first: the Bear, the Swallow, the Two Stones; the Queen, the Late Arrow, the Heron; the Axe, the Lantern, the Bell; the Antlers, the Kettle, the Wolf.
+- **Whoever departs gets a new star** for one or two evenings, in the current season's sky, and nobody ever says why. Every other star stays fixed, so that a new one can be noticed. Not built.
 - **Departing is Clan Lord's mechanic too,** and is to be talked over again.
 
 **Raised by the creator, not decided:** a web without a lock, where a healer can use a bow and a fighter some of a scholar's light. It would undo the permanent choice.
