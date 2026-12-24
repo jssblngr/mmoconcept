@@ -35,7 +35,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **To judge on the Mac.** Do they belong beside the painted people? Which of the fifty would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
 
-**The Dwarf man's new faces are clean-shaven** until beards, which come later in another session, can be chosen like hair. With his painted face he keeps his beard. All five had a second round on 24 December.
+**The Dwarf man's new faces are clean-shaven** until beards, which come later in another session, can be chosen like hair. With his painted face he keeps his beard. All five were worked over twice more on 24 December.
 
 **The Thoom and the Fen keep their painted faces for now.** The Fen's new ones are being made in a session of its own. The Thoom become the **Frosk**, a frog people ([decision](decisions.md#24-december--new-names-for-the-peoples)). Their name has changed in the game, their heads haven't yet. In dark coats a Fen's hairs show now, so that a black head has a shape. The Thoom sailor's hood and shirt no longer take the colour of his hide.
 
