@@ -29,7 +29,7 @@ Each link opens a full-resolution front and rear study. Compare both directions 
 | Dwarf | [Female](characters/dwarf-female.png) | [Male](characters/dwarf-male.png) | Broad shoulders, short legs, heavy belt, coiled hair or paired beard plaits |
 | Halfling | [Female](characters/halfling-female.png) | [Male](characters/halfling-male.png) | Light, compact build, abundant curls, cropped breeches and broad bare feet |
 | The People (Fen’Neko) | [Female](characters/fen-neko-female.png) | [Male](characters/fen-neko-male.png) | Feline face, expressive coat markings and a long ringed tail free of the tunic |
-| Thoom | [Female](characters/thoom-female.png) | [Male](characters/thoom-male.png) | Wide side eyes, sloping snout, webbed feet and a touch of humour. The scholar has a coral crest and the sailor stoops. |
+| Thoom, now becoming the [Frosk](../../decisions.md#24-december--the-frosk) | [Female](characters/thoom-female.png) | [Male](characters/thoom-male.png) | Wide side eyes, sloping snout, webbed feet and a touch of humour. The scholar has a coral crest and the sailor stoops. |
 | Ghorak Zo | [Female](characters/ghorak-zo-female.png) | [Male](characters/ghorak-zo-male.png) | Towering stature, powerful arms, broad hands and highland plaid |
 
 **Thoom likeness.** Follow the sheets above whenever a group painting differs. The low spotted crown, green irises with vertical pupils and long muzzle ending below the eyes give the face its curious expression. Keep those shapes visible as the character turns.

@@ -45,7 +45,7 @@ You wake aboard a ship, in a hooded cloak. Nobody can tell who you are yet. Clic
 4. See the captain on deck. She has a small job for you in the hold.
 5. Sleep in your bunk until you land.
 
-The mirror has two pages. On the first you choose a hairstyle and its colour, a beard's colour if you have one, and a face for the peoples who have several. On the second, your skin and eyes. Fen choose a coat and its pattern. Thoom choose a crest and its colour, a skin and its markings. Click what you like, or use the arrow keys. Drag the glass to turn round. F steps back, R surprises you, and E says that's me. The small picture shows how you look from the usual distance. Talk to the barber again to sit down once more.
+The mirror has two pages. On the first you choose a hairstyle and its colour, a beard's colour if you have one, and a face for the peoples who have several. On the second, your skin and eyes. Fen choose a coat and its pattern. Frosk choose a crest and its colour, a skin and its markings. Click what you like, or use the arrow keys. Drag the glass to turn round. F steps back, R surprises you, and E says that's me. The small picture shows how you look from the usual distance. Talk to the barber again to sit down once more.
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 
@@ -75,7 +75,7 @@ Playing together
 | M | Open your map. You are the gold arrowhead. |
 | B | Ask yourself where you are, and which way the nearest signpost is |
 | F7 | Solo play only: step to the next body, for looking at them. It is not kept. |
-| Shift+F7 | In solo play, cycle through Fern, Tide, male Zo, male Thoom, both Elves, both Dwarves, female Zo and female Thoom. Each has a concept look followed by your equipped gear. Press again to return to your own look. See the [preview controls](traveler.md#fern-traveller--solo-human-playtest). |
+| Shift+F7 | In solo play, cycle through Fern, Tide, male Zo, male Frosk, both Elves, both Dwarves, female Zo and female Frosk. Each has a concept look followed by your equipped gear. Press again to return to your own look. See the [preview controls](traveler.md#fern-traveller--solo-human-playtest). |
 | J / Shift+J | In solo play, step forward or back through the same bodies. G hides or draws the sword. H raises or lowers the hood where there is one. |
 | N | In solo play, sail in again and choose again who you are. You keep what you have. Aboard, it skips to the next step. |
 | Shift+C | In solo Elf and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |

@@ -182,7 +182,7 @@
 			}
 		},
 		"thoom": {
-			"one": "a Thoom",
+			"one": "a Frosk",
 			"build": "short",
 			"name": "Rill",
 			"title": "Going out for the ponds",
@@ -199,7 +199,8 @@
 			"back": "Hood’s up. Don’t blink. Let me see if I can do this again. Are you {people}?",
 			"talk": [
 				"Somebody new. Hold your breath and count. If they can do it longer, they’re ours.",
-				"I can smell fresh water already. A day off yet. Reeds, too."
+				"I can smell fresh water already. A day off yet. Reeds, too.",
+				"It smells a little Frosky in here, don’t you agree?"
 			],
 			"asks": {
 				"What are your people like?": "We like the edge of things. Banks, dusk, the end of a pier. We sing when it rains, and we’re usually right about when."

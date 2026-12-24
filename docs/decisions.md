@@ -764,6 +764,16 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
+## 24 December · The Frosk
+
+**Creator decisions.**
+- **The Thoom become a frog people, the Frosk.** This carries out [the decision of 17 December](#17-december--direction-after-037). The reason: the game is "evolving into it's own special world, and I don't want it to get handicapped or held up because of being accused of copying Clan Lord's work."
+- **Zo and Fen may change too.** The creator is "open to suggested name changes for Fen and Zo". Not chosen yet.
+
+**Recommended, not decided.** Not only the name: a real frog's head, smooth skin, and a trade other than sailor and scholar. The painted bodies stay. The painted heads go when the new ones are done.
+
+**Still Clan Lord's, in a public repository.** The [two manual passages](manual-inspiration.md), the [maps](maps/) and the twelve star patterns of the zodiac. *Recommended:* take out or redraw them before the game is shared widely. Taking them out of today's files leaves them in the Git history.
+
 ## 0.60 · Plash's mirror
 
 ### Creator direction
