@@ -33,10 +33,10 @@ def carried(g, pts, sway=1., soft=.045, rests=0.):
     return Hold()
 
 
-def under(g, edge=True, shade=1., region=None, where=None):
+def under(g, edge=True, shade=1., region=None, where=None, lift=.0030):
     """The close dark layer nothing may show skin through, and the fine hairs at its rim."""
     s = g.size; bare = "crown" in g.h.spec and not g.full
-    g.cap("shade", lift=.0030 * s, shade=shade, fade=.012 * s, inset=.003 * s, region=region, cols=27 if g.full else 40)
+    g.cap("shade", lift=lift * s, shade=shade, fade=.012 * s, inset=.003 * s, region=region, cols=27 if g.full else 40)
     if edge: g.edging(where=where or (lambda a: abs(a) < 75 or abs(a) > 104))
     if bare: g.stubble()
 
@@ -265,6 +265,54 @@ def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=(
     return goal
 
 
+def sorted_out(g, first=1, last=None, gap=.0007, rounds=12, most=.0045, floor=.0048, roots=(0, .12, .6, 1.)):
+    """Locks drawn tight cut through each other here and there, and in fair hair every piece that shows is a blotch. Of any
+    two that cross, the one that lies higher on the whole goes on top, and the other is pressed down until it is under it.
+    Roots stay as they are, more or less, and nothing goes below floor, where the dark layer on the scalp is."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    C = g.h.C; s = g.size; last = len(g.parts) if last is None else last
+    ids = [k for k in range(first, last) if k not in g.close]; V = {k: np.array(g.parts[k][0], float) for k in ids}; T = {k: np.array(g.parts[k][1], int) for k in ids}
+    # Where each is felt: its corners, the middle of its edges and of its faces.
+    W = {}
+    for k in ids:
+        n = len(V[k]); rows = [np.eye(n)]
+        for a, b in ((0, 1), (1, 2), (2, 0)): m = np.zeros((len(T[k]), n)); m[np.arange(len(m)), T[k][:, a]] = .5; m[np.arange(len(m)), T[k][:, b]] = .5; rows.append(m)
+        m = np.zeros((len(T[k]), n)); [np.add.at(m, (np.arange(len(m)), T[k][:, a]), 1 / 3) for a in range(3)]; rows.append(m); W[k] = np.vstack(rows)
+    skin = {k: sample(g.r, *(lambda f: (f[0], np.clip(f[1], 0, DEEP - .003)))(g.h.flat(V[k]))) for k in ids}
+    over = {}; low_ = {k: np.maximum(np.linalg.norm(V[k] - C, axis=1) - most * s * np.interp(np.arange(len(V[k])) // 3, [0, 1, 2, 3], roots), np.minimum(skin[k] + floor * s, np.linalg.norm(V[k] - C, axis=1))) for k in ids}
+    for go in range(rounds):
+        trees = {k: BVHTree.FromPolygons(V[k].tolist(), T[k].tolist()) for k in ids}; boxes = {}
+        P = {k: W[k] @ V[k] for k in ids}; R = {k: np.linalg.norm(P[k] - C, axis=1) for k in ids}; D = {k: (P[k] - C) / R[k][:, None] for k in ids}
+        mean = {k: unit(D[k].mean(0)) for k in ids}; wide = {k: np.degrees(np.arccos(np.clip(D[k] @ mean[k], -1, 1)).max()) for k in ids}
+        down = {k: np.zeros(len(V[k])) for k in ids}; lift = {k: np.zeros(len(V[k])) for k in ids}; worst = 0.
+        for i, k in enumerate(ids):
+            for j in ids[i + 1:]:
+                if np.degrees(np.arccos(np.clip(mean[k] @ mean[j], -1, 1))) > wide[k] + wide[j]: continue
+                if (k, j) in over and over[k, j] is None: continue
+                felt = []
+                for a, b in ((k, j), (j, k)):
+                    near = np.where(D[a] @ mean[b] > np.cos(np.radians(wide[b] + 1)))[0]
+                    for q in near:
+                        hit = trees[b].ray_cast(Vector(C), Vector(D[a][q]))
+                        if hit[0] is not None: felt.append((a, q, b, (hit[2], hit[0]), R[a][q] - hit[3]))          # how far a stands above b here
+                if not felt:
+                    over.setdefault((k, j), None); continue
+                if (k, j) not in over: h_ = np.median([d if a == k else -d for a, _, _, _, d in felt]); over[k, j] = k if h_ > 0 else j
+                top = over[k, j]
+                for a, q, b, t, d in felt:
+                    low = b if a == top else a; need = gap * s - (d if a == top else -d)
+                    if need <= 0 or need > .012 * s: continue          # so far apart they do not touch: a card behind the head
+                    worst = max(worst, need)
+                    if low == a: at = np.where(W[a][q] > 0)[0]; w = W[a][q][at]
+                    else: at = T[b][t[0]]; w = np.clip(np.linalg.lstsq(np.vstack([V[b][at].T, np.ones(3) * .1]), np.append(np.array(t[1]), .1), rcond=None)[0], 0, 1)
+                    down[low][at] = np.maximum(down[low][at], .7 * need * w / max((w ** 2).sum(), .3))
+        for k in ids: r = np.linalg.norm(V[k] - C, axis=1); V[k] = C + unit(V[k] - C) * np.maximum(r - down[k], np.minimum(low_[k], r))[:, None]
+        if worst < gap * s * .8: break
+    for k in ids: g.parts[k] = (V[k],) + tuple(g.parts[k][1:])
+    return worst
+
+
 # How far round (degrees) the hairline runs up before the ear and over it.
 EAR = 104
 
@@ -372,13 +420,13 @@ def rope(g, pts, radius, strip="plait", tie="cord", tip=.045, shade=1., every=.3
 
 def two_plaits(g, length=.36):
     """Parted down the middle and plaited behind each ear, brought forward over the shoulders."""
-    s = g.size; under(g)
+    s = g.size; under(g, lift=.0018)
     for side in (1., -1.):
-        to = (side * 118, .172); goal = drawn(g, to, keep=lambda a, r, side=side: a * side > 1.5 and abs(a) < 178, rows=((1., 0.), (.55, -.002)), slack=0.)
+        to = (side * 118, .172); was = len(g.parts); goal = drawn(g, to, keep=lambda a, r, side=side: a * side > 1.5 and abs(a) < 178, rows=((1., 0.), (.55, -.002)), slack=0.)
         # The parting (on a Zo, only below the bare crown): hair that grows along it is drawn down to the same plait.
         z = np.linspace(-(g.line(0.) / s - .002) if g.full else float(g.top_line(178.)) + .003, .205, 13); az = np.degrees(np.arctan2(np.full(13, side * .0025), -z)); r = np.hypot(.0025, z) * s; P = g.at(az, r); dist = np.linalg.norm(P - goal, axis=1)
         paths = g.comb_out(az, r, lambda p, a, rho, d, N: unit(goal - p) + np.array([side * .8, 0, 0]) * (1 - step(.02, .08, rho / s))[:, None], np.minimum(dist * 1.35, .30 * s), steps=22, keep=.3); paths = [stop(g, q, goal, .012 * s) for q in paths]
-        g.layer(paths, .038, ["slick"], off=.0012, segs=7, wide=3, tilt=.05 * side, bulge=.015, shade=.98, emerge=.012, meet=1.6, sway=0., early=0., hold=.001, cover=(.045, 1.))
+        g.layer(paths, .038, ["slick"], off=.0012, segs=7, wide=3, tilt=.05 * side, bulge=.015, shade=.98, emerge=.012, meet=1.6, sway=0., early=0., hold=.001, cover=(.045, 1.)); sorted_out(g, was, floor=.0030, roots=(0, .8, 1., 1.))
         n = g.out(to[0], to[1] * s)[0]
         line = g.hang(goal + n * .004 * s, n * .5 + np.array([side * .2, -1, -.1]), length * s, clear=.016, weight=20., pull=lambda p, d: np.array([-side * 10., 0, -30.]) * step(.02 * s, .06 * s, d) * step(-.085 * s, -.02 * s, p[2] - g.h.C[2]))
         rope(g, line, .0125 * s, sway=.16); g.mark("knot", line[1], n, DOWN, .0125 * s)

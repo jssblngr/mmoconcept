@@ -601,6 +601,7 @@ class Groom:
                 self.lock(q[:m], w, self.rng.choice(strips), segs=segs, shade=shade * sh * self.rng.uniform(.93, 1.07), normal=unit(o)[:m], wide=3 if ring_ else 2, taper=([0, .1, .4, 1], [.55, .8, 1., .9]), sway=sway, bulge=.10)
 
     soften, hollow = .45, .62          # how much all the hair takes light as one, and how dark it is within
+    flush = .0025                      # hair no further than this over other hair does not shade it: more where locks lie nearly flush, or they come out blotched
 
     def finish(self, path, hang=(.205, .30), sheen=.30):
         """Shade, weigh, tuck and write the piece."""
@@ -624,7 +625,7 @@ class Groom:
         D = unit(rng.normal(size=(40, 3))); D[:, 1] = np.abs(D[:, 1]) * 1.0 - .25; D = unit(D); O = unit(c)
         open_ = np.zeros(len(V))
         for i in range(len(V)):
-            o = V[i] + O[i] * .0025; hit = 0; tot = 0
+            o = V[i] + O[i] * self.flush; hit = 0; tot = 0
             for d in D:
                 w = d @ O[i]
                 if w < .05: continue

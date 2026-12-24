@@ -103,10 +103,15 @@ def tails(f, p, n, radius):
     for sd in (1, -1):
         q = p + n * .003
         for k in range(4):
-            was = q; q = q + np.array([0, -(.034 + .004 * (sd > 0)), 0]) + side * sd * (.016 if k == 0 else .007)
-            for _ in range(3):          # on to what it lies on, and no longer for lying over a shoulder
-                q = was + unit(q - was) * .036; az, rho, r = (float(v) for v in h.flat(q)); o, d = h.ray(np.array(az), np.array(rho))
-                if rho < .75: q = o + d * max(r, max(f.out(az + a, rho, cloth=True) for a in (-3, 0, 3)) + .005)
+            was = q; long_ = .036
+            while True:
+                q = was + np.array([0, -(.034 + .004 * (sd > 0)), 0]) + side * sd * (.016 if k == 0 else .005)
+                for _ in range(3):          # on to what it lies on
+                    q = was + unit(q - was) * long_; az, rho, r = (float(v) for v in h.flat(q)); o, d = h.ray(np.array(az), np.array(rho))
+                    if rho < .75: q = o + d * max(r, max(f.out(az + a, rho, cloth=True) for a in (-3, 0, 3)) + .005)
+                # It hangs: where that would carry it away along a shoulder, it is shorter instead.
+                if (was - q)[1] > .72 * np.linalg.norm(q - was) or long_ < .012: break
+                long_ *= .75
             P.append(q); N.append(unit(n * .4 + d * [1, .3, 1]))
     return np.array(P), unit(np.array(N))
 
@@ -141,6 +146,7 @@ def find(body, styles):
                         if ties:
                             if f is both[1]: p = p + held(both[0], g, p[None])[0][2]
                             if n[1] > .6: n, r = np.array([0, .25, 1.]), r * .8          # a tie that stands on the head is tied behind
+                            else: n = np.array(n, float) * [.70, .15, 1.] + [0, .05, .45]          # and one beside the neck looks back more than out
                         else: n = f.h.ray(np.array(180.), np.array(own[0]))[1]; p = f.h.solid(180., own[0], f.out(180., own[0]) + .001); r = 0.
                         A, B = tails(f, p, np.array(n, float), r); PP.append(A); NN.append(B)
                     sets.append((np.vstack(PP), np.vstack(NN)))

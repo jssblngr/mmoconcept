@@ -69,16 +69,17 @@ Two things are left for whoever makes the first hat. **The nape is ragged** belo
 - **Beads** can't be seen from behind when the plait hangs in front.
 - **Pixie** from in front is close to any pulled-back style at play size. From behind it is plain.
 - **Headscarf** in madder is close to red hair and to the Dwarf's cloak. Any other colour stands out.
-- **Shoulder plait** shows a faint line behind the lock along the Human's brow, from the side. The hole that was there is closed.
+- **Shoulder plait** shows a faint line behind the lock along the Human's brow, from the side.
 - **Ringlets, High cloud and Tight coils** lose their curls in black hair and read as one dark shape.
 - **Silver leaves** are partly hidden by Plait crown.
-- **Ribbon** tails sink a little into the Dwarf's cloak with Two plaits.
+- **Ribbon** tails touch the cloak with Two plaits, on the Dwarf most.
 - **Very close,** petals are flat from the side and the Cairn's knots look like folded cloth. The long loose styles, To the waist among them, are still strips.
 
 ### Mended on the way
 
 - Gold rings and cloth went grey at play size. They keep their colour now, on the men too.
 - The ties on plaits stayed behind when the plait swung. All 22 plaited pieces, men's and women's, were built again so that a plait and its ties move as one. At rest they are where they were.
+- Fair hair drawn tight came out blotched, because the locks cut through each other and pieces of the lower ones showed. `sorted_out()` in `hair_styles.py` settles which lies on top and presses the other under it. It is used for Two plaits, Shoulder plait, Two knots, Corded tail, Shield knot and Ear coils. Any other tight style that shows blotches can call it.
 
 **An idea for the Minou,** not made: a gold ring in the edge of one ear.
 

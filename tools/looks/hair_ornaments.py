@@ -101,8 +101,10 @@ def weave():
 
 
 def ribbon():
-    """Silk, sea blue, with a lighter edge and the light running down its folds."""
-    t = Tile("ribbon", 11); fold = np.sin(t.u * 4.2 + .8) * .5 + np.sin(t.u * 9 + t.v * 1.6) * .22; t.lay(np.ones_like(t.u), rgb("2a7f95") * (1 - step(.80, .90, np.abs(t.u)))[..., None] + rgb("8cc7c9") * step(.80, .90, np.abs(t.u))[..., None], .88 + .24 * fold + .04 * t.noise(6, 40)); return t
+    """Woven wool ribbon, a dull blue, its threads showing and a darker line along either edge."""
+    t = Tile("ribbon", 11); fold = np.sin(t.u * 4.2 + .8) * .5 + np.sin(t.u * 9 + t.v * 1.6) * .22; edge = step(.74, .80, np.abs(t.u)) * step(.96, .90, np.abs(t.u)); x, y = t.x / t.w * 96, t.v * 128
+    thread = .10 * np.sin(x * 2 * np.pi / 4.2) * np.sin(y * 2 * np.pi / 4.2) + .05 * np.sin(y * 2 * np.pi / 2.1 + np.sin(x * .8))
+    t.lay(np.ones_like(t.u), rgb("6a9fbd") * (1 - edge)[..., None] + rgb("3f6a86") * edge[..., None], .92 + .15 * fold + thread + .05 * t.noise(6, 40)); return t
 
 
 def comb():
@@ -119,7 +121,7 @@ def silver():
 def sprung():
     """A leaf beaten out of silver."""
     t = Tile("sprung", 14); v = 1 - t.v; wide = .86 * np.sin(np.clip(v * .96 + .02, 0, 1) ** .75 * np.pi) ** .8; d = wide - np.abs(t.u); vein = np.abs(((v * 6 - np.abs(t.u) * 1.8) % 1) - .5)
-    t.lay(t.edge(d), rgb("dbe4e8"), .66 + .30 * (t.u < 0) + .24 * vein - .08 + .10 * v); t.lay(t.edge(np.minimum(d, .07 - np.abs(t.u))), rgb("6f7d88"), 1.); return t
+    t.lay(t.edge(d), rgb("55636f"), 1.); t.lay(t.edge(d - .13), rgb("dbe4e8"), .66 + .30 * (t.u < 0) + .24 * vein - .08 + .10 * v); t.lay(t.edge(np.minimum(d, .08 - np.abs(t.u))), rgb("5f6d78"), 1.); return t
 
 
 def drop(name, seed, color, light):
@@ -235,17 +237,17 @@ def gem():
 
 
 def high_comb():
-    """The comb: 10 cm across, bent to the head, its teeth in the hair and its back standing up out of it."""
-    p = Piece(); p.grid(lambda a, b: (np.array([np.sin((a - .5) * 1.25) * .085, (b - .34) * .092, (np.cos((a - .5) * 1.25) - 1) * .085 - .010 * b]), np.array([np.sin((a - .5) * 1.25), .15, np.cos((a - .5) * 1.25)])), "comb", 6, 3); return p
+    """The comb: 10 cm across, bent to the head, its teeth in the hair and its back standing 3 cm out of it."""
+    p = Piece(); p.grid(lambda a, b: (np.array([np.sin((a - .5) * 1.25) * .088, (b - .40) * .070, (np.cos((a - .5) * 1.25) - 1) * .088 - .009 * b]), np.array([np.sin((a - .5) * 1.25), .15, np.cos((a - .5) * 1.25)])), "comb", 6, 3); p.pale = 1.; return p
 
 
 def loops():
-    """The two loops of a bow and the knot between them."""
+    """A flat bow: two loops lying to either side, each folded back under itself, and the knot between them."""
     p = Piece()
     for sd in (1., -1.):
-        def f(a, b): an = (b - .5) * 5.0; out = .030 + .030 * np.cos(an); y = .017 * np.sin(an) * (1.05 if sd > 0 else .95); return np.array([sd * out, y + sd * .0 - .004 + .10 * out * (1 if sd > 0 else .8), (a - .5) * .036 * (.55 + .45 * out / .06) + .014]), np.array([sd * np.cos(an), np.sin(an) * 1.2, .25 * (a - .5)])
-        p.grid(f, "ribbon", 2, 8, shade=lambda a, b: .82 + .28 * a)
-    p.grid(lambda a, b: (np.array([np.cos((a - .5) * 3.0 + np.pi / 2) * .0115, (b - .5) * .022, .012 + np.sin((a - .5) * 3.0 + np.pi / 2) * .012]), np.array([-(a - .5) * 1.6, 0, 1.])), "ribbon", 4, 1, shade=1.05); return p
+        def f(a, b): out = np.sin(b * np.pi) ** .85; fore = np.cos(b * np.pi); wide = .011 + .032 * out; return np.array([sd * .060 * out, (a - .5) * wide + .007 * out + .003 * fore * out, .0065 + .0055 * fore + .0030 * out]), np.array([sd * (.35 - .5 * out * (fore < 0)), (a - .5) * .9, 1. if fore > -.2 else -1.])
+        p.grid(f, "ribbon", 2, 8, shade=lambda a, b: (.62 + .40 * np.sin(b * np.pi)) * (1. if b < .55 else .72) * (1.04 - .16 * abs(2 * a - 1)))
+    p.grid(lambda a, b: (np.array([np.cos((a - .5) * 3.0 + np.pi / 2) * .0100, (b - .5) * .020, .006 + np.sin((a - .5) * 3.0 + np.pi / 2) * .0095]), np.array([-(a - .5) * 1.6, 0, 1.])), "ribbon", 4, 1, shade=1.02); return p
 
 
 def standing(tile, wide, tall, back=.0, bend=.0, m=2, n=3, shade=1.):
@@ -272,18 +274,18 @@ def bead(tile, long_=1., fat=1.18, sides=8):
 
 
 PIECES = {"poppy": poppy, "stem": stem, "white": lambda: small("white", .036), "blue": lambda: small("blue", .030), "pink": lambda: small("pink", .034), "sprig": sprig, "gem": gem, "comb": high_comb, "bow": loops,
-          "silver": lambda: standing("sprung", .021, .040, back=-.10, bend=.12, n=2), "drop": lambda: hanging("drop", .021, .029), "drop2": lambda: hanging("drop2", .018, .025), "boss": boss, "barley": lambda: standing("ear", .040, .105, bend=.12), "feather": lambda: standing("feather", .040, .200, bend=.24, n=5),
+          "silver": lambda: standing("sprung", .027, .048, back=.04, bend=-.34, n=3), "drop": lambda: hanging("drop", .021, .029), "drop2": lambda: hanging("drop2", .018, .025), "boss": boss, "barley": lambda: standing("ear", .040, .105, bend=.12), "feather": lambda: standing("feather", .040, .200, bend=.24, n=5),
           "berry": lambda: small("berry", .015), "daisy": lambda: small("white", .040), "bead": lambda: bead("bead", .85, 1.32), "ring": lambda: bead("ring", .62, 1.26)}
 
 
 def write(path):
-    """One mesh for each piece, by name. Vertex colour is its shade."""
+    """One mesh for each piece, by name. Vertex colour: red is its shade, green whether it takes light from above on either side."""
     out = bytearray(); views, accs, meshes, nodes = [], [], [], []
     def add(arr, kind, comp, target, norm=False, bounds=False):
         while len(out) % 4: out.append(0)
         views.append({"buffer": 0, "byteOffset": len(out), "byteLength": arr.nbytes, "target": target}); out.extend(arr.tobytes()); accs.append({"bufferView": len(views) - 1, "componentType": comp, "count": len(arr), "type": kind, **({"normalized": True} if norm else {}), **({"min": [float(x) for x in arr.min(0)], "max": [float(x) for x in arr.max(0)]} if bounds else {})}); return len(accs) - 1
     for name, make in PIECES.items():
-        V, N, U, S, T = make().arrays(); c = np.clip(S / 1.5, 0, 1); C = np.stack([c, c, c, np.ones_like(c)], 1); print("%-8s %3d triangles" % (name, len(T)))
+        p = make(); V, N, U, S, T = p.arrays(); c = np.clip(S / 1.5, 0, 1); C = np.stack([c, np.full_like(c, getattr(p, "pale", 0.)), 0 * c, np.ones_like(c)], 1); print("%-8s %3d triangles" % (name, len(T)))
         at = {"POSITION": add(V.astype("<f4"), "VEC3", 5126, 34962, bounds=True), "NORMAL": add(N.astype("<f4"), "VEC3", 5126, 34962), "TEXCOORD_0": add(U.astype("<f4"), "VEC2", 5126, 34962), "COLOR_0": add(np.round(C * 255).astype("u1"), "VEC4", 5121, 34962, norm=True)}
         meshes.append({"name": name, "primitives": [{"attributes": at, "indices": add(T.reshape(-1).astype("<u2"), "SCALAR", 5123, 34963)}]}); nodes.append({"name": name, "mesh": len(meshes) - 1})
     while len(out) % 4: out.append(0)

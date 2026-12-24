@@ -158,11 +158,11 @@ static func wreath(work: Work,at: Array,size: float):
 
 # A bow at each tie, and its two ends hanging down whatever is below.
 static func ribbon(work: Work,at: Array,size: float):
-	var small := .82 if at.size()>9 else 1.0
+	var small := .92 if at.size()>9 else 1.08
 	for k in range(0,at.size(),9):
 		work.put(pieces("bow"),stood(at[k],size*small),at[k])
 		for tail in 2:
-			work.strip([at[k]]+at.slice(k+1+tail*4,k+5+tail*4),"ribbon",[.006,.011,.013,.014,.015].map(func(w): return w*size*small))
+			work.strip([at[k]]+at.slice(k+1+tail*4,k+5+tail*4),"ribbon",[.007,.013,.016,.017,.018].map(func(w): return w*size*small))
 
 # Rings and glass beads on the plaits: a ring over the tie and a bead or two above it,
 # fewer on each where there are many plaits.
@@ -184,13 +184,15 @@ static func sea_glass(work: Work,at: Array,size: float):
 		var near := ahead(i,n,95.0)
 		work.put(pieces("drop" if i%2==0 else "drop2"),stood(at[i],size*(.78+.42*near),0.0,null,at[i].n*.0022),at[i])
 
-# A silver band with leaves standing up from it, tallest over the brow.
+# A silver band with leaves lying back over the hair from it, as in a laurel: the largest over the brow.
 static func silver(work: Work,at: Array,size: float):
 	var n := at.size()
 	work.band(at,"silver",4,func(_i): return .0045*size,func(_i): return .0045*size,.0018*size)
 	for i in range(n/2-6,n/2+7):
 		var off := i-n/2
-		work.put(pieces("silver"),stood(at[i],size*(.58+.60*ahead(i,n,42.0)),-.15*off,null,at[i].n*.0020),at[i])
+		# Every other one small, so that each can be told from the next.
+		var small := off%2!=0
+		work.put(pieces("silver"),stood(at[i],size*(.62+.38*ahead(i,n,42.0))*(.56 if small else 1.0),-.17*off,null,at[i].n*(.0022 if small else .0045),.14),at[i])
 
 # A gold disc over each ear.
 static func discs(work: Work,at: Array,size: float):
@@ -232,11 +234,11 @@ class Work:
 	var bones := PackedInt32Array()
 	var weights := PackedFloat32Array()
 
-	func point(p: Vector3,n: Vector3,uv: Vector2,shade: float,spot: Spot):
+	func point(p: Vector3,n: Vector3,uv: Vector2,shade: float,spot: Spot,pale := 0.0):
 		points.append(p)
 		normals.append(n.normalized())
 		uvs.append(uv)
-		shades.append(Color(shade,0,0,spot.sway))
+		shades.append(Color(shade,pale,0,spot.sway))
 		for k in 4:
 			bones.append(spot.hold[k][0] if k<spot.hold.size() else 0)
 			weights.append(spot.hold[k][1] if k<spot.hold.size() else 0.0)
@@ -245,7 +247,7 @@ class Work:
 		var first := points.size()
 		var turn := to.basis.inverse().transposed()
 		for i in from[Mesh.ARRAY_VERTEX].size():
-			point(to*from[Mesh.ARRAY_VERTEX][i],turn*from[Mesh.ARRAY_NORMAL][i],from[Mesh.ARRAY_TEX_UV][i],from[Mesh.ARRAY_COLOR][i].r,spot)
+			point(to*from[Mesh.ARRAY_VERTEX][i],turn*from[Mesh.ARRAY_NORMAL][i],from[Mesh.ARRAY_TEX_UV][i],from[Mesh.ARRAY_COLOR][i].r,spot,from[Mesh.ARRAY_COLOR][i].g)
 		for i in from[Mesh.ARRAY_INDEX]:
 			index.append(first+i)
 

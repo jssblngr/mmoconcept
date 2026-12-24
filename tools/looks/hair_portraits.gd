@@ -79,9 +79,9 @@ func run():
 		glass.queue_free()
 	quit()
 
-# What hangs behind is looked at from behind, a comb with room above it, beads where the plait ends:
+# What hangs behind is looked at from behind, a comb with room above it, beads close, where the plait ends:
 # how far they are turned, how much higher to look, in heads, and how much closer.
-const SEEN := {"ear": [2.3,0.0,.86], "brow": [2.3,.06,.86], "comb": [.95,.10,.92], "knot": [.62,-.06,1.05], "ends": [2.62,-.62,1.12], "feathers": [2.3,.14,1.05]}
+const SEEN := {"ear": [2.3,0.0,.86], "brow": [2.3,.06,.86], "comb": [.95,.10,.92], "knot": [.62,-.06,1.05], "ends": [2.62,.0,1.0], "feathers": [2.3,.14,1.05]}
 
 func strip(glass: SubViewport,sitter: Node3D,looks: Array,to: String,lens: Camera3D = null,head := 0.0):
 	var out := Image.create_empty(ONE*looks.size(),ONE,false,Image.FORMAT_RGB8)
@@ -93,6 +93,10 @@ func strip(glass: SubViewport,sitter: Node3D,looks: Array,to: String,lens: Camer
 			sitter.rotation.y = seen[0]
 			var skull: Vector3 = sitter.basis*heart
 			lens.position = Vector3(skull.x,stand.y+head*seen[1],stand.z*seen[2])
+			if n==7:
+				var ends: Array = Guise.Ornament.places(sitter_body(sitter.skeleton),looks[i][Guise.HAIR]).ends.map(func(row): return sitter.basis*Vector3(row[0],row[1],row[2]))
+				ends.sort_custom(func(a,b): return a.z>b.z)
+				lens.position = ends[0]+Vector3(0,head*.09,head*.36/tan(deg_to_rad(10)))
 		for n in 4:
 			await process_frame
 		var shot := glass.get_texture().get_image()
