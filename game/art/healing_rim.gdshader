@@ -4,6 +4,7 @@ uniform float strength = 1.0;
 uniform float water = 0.0;    // as in healing.gdshader
 uniform float own = 0.0;
 uniform float pulse = 0.0;
+#include "res://art/healing.gdshaderinc"
 
 void fragment() {
 	float beat = mix(0.5 + 0.5 * sin(TIME * 5.6), pulse, own);
@@ -14,5 +15,7 @@ void fragment() {
 	inner = mix(inner, vec3(0.16, 0.0, 0.0), own);
 	outer = mix(outer, vec3(1.0, 0.07, 0.04), own);
 	ALBEDO = mix(inner, outer, edge * edge) * strength * mix(0.55 + 0.4 * beat, 0.30 + 0.45 * beat, own);
+	// Brighter than the light about them, so that one can see who it is.
+	ALBEDO *= in_the_dark(0.5);
 	ALPHA = 1.0;
 }

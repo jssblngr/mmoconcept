@@ -1117,7 +1117,8 @@ func show_mending(remaining: float):
 		ring.rings = 28
 		ring.ring_segments = 5
 		ripple = ornament(ring,Vector3.UP*.08,Vector3.ONE,"ffd27a",self)
-		ripple.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		ripple.material_override = ShaderMaterial.new()
+		ripple.material_override.shader = preload("res://art/healing_ring.gdshader")
 		ripple.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		halo = MeshInstance3D.new()
 		var quad := QuadMesh.new()
@@ -1132,7 +1133,7 @@ func show_mending(remaining: float):
 		rim.shader = preload("res://art/healing_rim.gdshader")
 	if fed and from_water!=_watered:
 		_watered = from_water
-		ripple.material_override.albedo_color = WATER if _watered else GILT
+		ripple.material_override.set_shader_parameter("tint",WATER if _watered else GILT)
 		for look in [halo.material_override,rim]:
 			look.set_shader_parameter("water",float(_watered))
 	var strength := smoothstep(0,.21,remaining)
@@ -1181,7 +1182,7 @@ func show_giving(state,dt: float):
 		for look in [halo.material_override,rim]:
 			look.set_shader_parameter("own",giving)
 			look.set_shader_parameter("pulse",pulse)
-		ripple.material_override.albedo_color = GILT.lerp(Color("c81e14"),giving)
+		ripple.material_override.set_shader_parameter("tint",GILT.lerp(Color("c81e14"),giving))
 	if not _blanch:
 		_blanch = ShaderMaterial.new()
 		_blanch.shader = preload("res://art/pale.gdshader")

@@ -6,6 +6,8 @@
 #                                      the moment between two beats. hour: noon, dusk, night. who is a
 #                                      number, and stands for somebody else
 # mend:hour[:left[:zoom[:body]]]       the same two, while there is still Spirit
+# none: and torch: the same two again, nobody mending, and with a torch in place of the ember
+# at=east,north elsewhere than by the font   moon=0 to 30, 14 is full   bare: no onlookers and no words
 extends SceneTree
 
 const Guise = preload("res://guise.gd")
@@ -29,12 +31,21 @@ func _initialize():
 func run():
 	root.mode = Window.MODE_WINDOWED
 	var out := "user://"
+	var place := Vector2(1433.5,3926.5)
+	var moon := 14.0
+	var bare := false
 	var shots := []
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("out="):
 			out = arg.trim_prefix("out=")
 		elif arg.begins_with("size="):
 			root.size = Vector2i(int(arg.trim_prefix("size=").get_slice("x",0)),int(arg.get_slice("x",1)))
+		elif arg.begins_with("at="):
+			place = Vector2(float(arg.trim_prefix("at=").get_slice(",",0)),float(arg.get_slice(",",1)))
+		elif arg.begins_with("moon="):
+			moon = float(arg.trim_prefix("moon="))
+		elif arg=="bare":
+			bare = true
 		else:
 			shots.append(arg)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
@@ -45,9 +56,11 @@ func run():
 		await process_frame
 	scene.set_physics_process(false)
 	scene.hint.modulate.a = 0.0
+	if bare:
+		scene.survey(true)
 	var clock = scene.clock
 	clock.running = false
-	var at := Vector2(1433.5,3926.5)
+	var at := place
 	var there := at+Vector2(-.62,-.54)
 	var p = scene.fight.player
 	for shot in shots:
@@ -58,7 +71,8 @@ func run():
 		var own: bool = part[0]=="give"
 		var body: String = ask.call(4,"human_f")
 		scene.book.profession = "Healer"
-		scene.book.stone = true
+		scene.book.stone = part[0]!="torch"
+		scene.book.worn.Left = "torch" if part[0]=="torch" else ""
 		scene.book.dark = false
 		scene.play_as(body)
 		scene.book.body = body
@@ -68,10 +82,10 @@ func run():
 		p.vitality = 118.0
 		p.health = p.vitality*float(ask.call(2,"1"))
 		p.spirit = 0.0 if own else 46.0
-		p.mending = .24
+		p.mending = .24 if part[0] in ["give","mend"] else 0.0
 		p.giving = .24 if own else 0.0
 		clock.hour = hour
-		clock.moon = 14.0
+		clock.moon = moon
 		clock.day = floorf(clock.day)+hour/24.0
 		scene.weather.held = "clear"
 		if not scene.weather.running:
@@ -102,6 +116,9 @@ func run():
 		scene.light.advance(hour,1.0)
 		scene.lamps.advance(hour,scene.hero.position,3.0)
 		scene.hold_out(true)
+		if part[0]=="torch":
+			scene.hero.show_torch("Left")
+			scene.lamps.advance(hour,scene.hero.position,3.0)
 		scene.hero.set_guise(scene.book.guise)
 		scene.hero.hold("Moonstone",scene.hero.stone_wanted,true)
 		p.facing = Vector2(-.75,-.66)
@@ -109,14 +126,18 @@ func run():
 			scene.hero.pose(Vector2.ZERO,.05,p)
 		var hurt: Array = person(scene,"dwarf_m",there,(at-there).normalized(),3)
 		hurt[1].health = 40.0
-		hurt[1].mending = .24
+		hurt[1].mending = p.mending
 		# Two onlookers, one of them mended in the ordinary way.
 		var by: Array = person(scene,"halfling_f",at+Vector2(2.4,-.9),Vector2(-1,.2),8)
 		var far: Array = person(scene,"elf_m",at+Vector2(-3.2,2.2),Vector2(.7,-1),2)
+		by[0].visible = not bare
+		far[0].visible = not bare
 		for one in [hurt,by,far]:
 			for i in 30:
 				one[0].pose(Vector2.ZERO,.05,one[1],true)
 			one[0].reset_physics_interpolation()
+		for i in 12:      # until the eye is used to the dark
+			scene.lamps.advance(hour,scene.hero.position,3.0)
 		scene.neighbors.animate(at,.1)
 		if ask.call(5,"")!="rest":
 			p.beats += 1

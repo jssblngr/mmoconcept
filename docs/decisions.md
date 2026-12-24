@@ -1138,8 +1138,11 @@ They are gone from today's files. The Git history still has them.
 - **Only the two of them hear the heartbeat.** Everybody near sees the red light and the pale face.
 - **A face loses its own colour,** so a dark face turns ashen and never white.
 - **The friend's glow stays gold.** Red is the one who pays.
+- **How dark is dark.** With no moon about a quarter of the glow is left around the two of them, and half of the edge that shows who they are.
 - **Sella's hand is less hurt than it was,** twelve Health, so that trying the borrowed ember still takes about six seconds.
 - **Whoever had ranks in Spirit and Flow** still counts as many ranks for the captain at Chum's Toll as before.
+
+**Creator direction, the same evening, on the glow of mending:** it "should glow, but not be so bright as to make a moonglow spell or torches unnecessary". So it sinks with the light about it. By day it is as before, and in the dark it shows who mends whom and nothing of the way.
 
 **Not built:** a dim ember that wastes Spirit, the cold after a Moon art, anything the Moon teaches.
 

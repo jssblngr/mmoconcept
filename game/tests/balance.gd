@@ -846,11 +846,11 @@ func hunt(roles: Array,total: int,id: String,where: Array) -> Dictionary:
 		Training.apply(e.player,m[0],Duel.experience(m[1]))
 		lost += e.player.vitality*maxf(0,1-r.health)
 		if m[0]=="Healer":
-			heal += 5*e.player.ally_speed if members.size()>1 else 3*e.player.self_speed
+			heal += e.player.ally_rate if members.size()>1 else 3*e.player.self_speed
 			flow += e.player.spirit_rate
 	var rest := 0.0
 	if heal>0:
-		rest = lost/heal+lost*(1.2 if members.size()>1 else 1.6)/flow
+		rest = lost/heal+lost*(e.player.ally_cost if members.size()>1 else 1.6)/flow
 	else:
 		# Alone and hurt: back to the font whenever half their Health is gone.
 		rest = maxf(0,1-r.health)/.5*(2*middle[0]/PACE+20)
