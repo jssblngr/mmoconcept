@@ -25,12 +25,12 @@ Each link opens a full-resolution front and rear study. Compare both directions 
 | People | Female | Male | Details to preserve at play distance |
 | --- | --- | --- | --- |
 | Human | [Female](characters/human-female.png) | [Male](characters/human-male.png) | Natural stance, practical layers and a clear shoulder cape |
-| Elf | [Female](characters/elf-female.png) | [Male](characters/elf-male.png) | Tall narrow frame, sideways leaf ears and tied silver hair |
+| Elf, now the [Alder](../../decisions.md#24-december--new-names-for-the-peoples) | [Female](characters/elf-female.png) | [Male](characters/elf-male.png) | Tall narrow frame, sideways leaf ears and tied silver hair |
 | Dwarf | [Female](characters/dwarf-female.png) | [Male](characters/dwarf-male.png) | Broad shoulders, short legs, heavy belt, coiled hair or paired beard plaits |
 | Halfling | [Female](characters/halfling-female.png) | [Male](characters/halfling-male.png) | Light, compact build, abundant curls, cropped breeches and broad bare feet |
-| The People (Fen’Neko) | [Female](characters/fen-neko-female.png) | [Male](characters/fen-neko-male.png) | Feline face, expressive coat markings and a long ringed tail free of the tunic |
-| Thoom | [Female](characters/thoom-female.png) | [Male](characters/thoom-male.png) | Wide side eyes, sloping snout, webbed feet and a touch of humour. The scholar has a coral crest and the sailor stoops. |
-| Ghorak Zo | [Female](characters/ghorak-zo-female.png) | [Male](characters/ghorak-zo-male.png) | Towering stature, powerful arms, broad hands and highland plaid |
+| The People (Fen’Neko), now the [Minou](../../decisions.md#24-december--new-names-for-the-peoples) | [Female](characters/fen-neko-female.png) | [Male](characters/fen-neko-male.png) | Feline face, expressive coat markings and a long ringed tail free of the tunic |
+| Thoom, now becoming the [Frosk](../../decisions.md#24-december--new-names-for-the-peoples) | [Female](characters/thoom-female.png) | [Male](characters/thoom-male.png) | Wide side eyes, sloping snout, webbed feet and a touch of humour. The scholar has a coral crest and the sailor stoops. |
+| Ghorak Zo, now the [Knott](../../decisions.md#24-december--new-names-for-the-peoples) | [Female](characters/ghorak-zo-female.png) | [Male](characters/ghorak-zo-male.png) | Towering stature, powerful arms, broad hands and highland plaid |
 
 **Thoom likeness.** Follow the sheets above whenever a group painting differs. The low spotted crown, green irises with vertical pupils and long muzzle ending below the eyes give the face its curious expression. Keep those shapes visible as the character turns.
 
@@ -51,7 +51,7 @@ For camera, interface and healing behaviour follow the [art direction](../../art
 | [The Penobay Reach (labeled)](maps/penobay-reach.png) · [unlabeled base](maps/penobay-reach-unlabeled.jpg) | Regional world redesign: western frontier coast, Pebblewick, North/South Farms, Cedarhearth clearcut, Fort Rostock ringed by The Blackspruce, Tamarak marsh, Southern Forest, and the future 5-lake northern chain. Since 0.55 the unlabeled base is also the map in the game (a copy in `game/art/map`, made by `tools/atlas.py`). See [world & class direction](../../penobay-reach.md), and [the painting, the chart and the world as built](../../world-map.md). |
 | [Pebblewick local village map](maps/pebblewick.jpg) | Small ~10–12 structure fishing village layout replacing Tallowquay's dense placeholder city blocks: pier, green with Spring & Font, Salt and Lantern inn, unofficial mayor's house, adventurer tents, and starter Fighter/Healer yards. |
 | **Spoilers:** [The Redjaw Hive](maps/redjaw-hive.jpg) | The whole first dungeon as it is built: four floors, the Old Cut, both ways in, who lives where, and which doorway leads to which. It gives away the Queen and the hidden way in, so it is for design and not in the game. Drawn from the plans by [draw_hive_map.py](../../../tools/penobay/draw_hive_map.py). |
-| [Penobay Reach Class Web](maps/class-web.png) | Visual map of all 18 nodes (11 Fighter, 5 Healer, uncommitted Traveller, hidden Scholar), opposed Moonstone Shard branches, and Scholar/craft unlocks. See [class web & progression](../../class-web-progression.md). |
+| [Penobay Reach Class Web](maps/class-web.png) | Visual map of all 18 nodes (11 Fighter, 5 Healer, uncommitted Traveller, hidden Scholar), opposed Moonstone Shard branches, and Scholar/craft unlocks. Painted before 24 December, so Sun and Moon are the wrong way round in it: healers now have the Sun, scholars the Moon. See [class web & progression](../../class-web-progression.md). |
 
 ## Source and earlier studies
 

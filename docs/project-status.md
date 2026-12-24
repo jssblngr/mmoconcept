@@ -1,6 +1,80 @@
-# The Clearing · POC 0.59.2
+# The Clearing · POC 0.61.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.61 · Graphics settings · 24 December
+
+**Creator direction.** "We're finally hitting a wall with the M1 Air, where it stutters sometimes when encountering new areas/hitting a large scale load, or with a lot going on when it's at full retina resolution." Keep the unscaled game as a choice. Add full screen, borderless and windowed, a resolution, low to max detail, and a frame rate lock.
+
+**On `main` since 24 December, for playtest.** Built and tested on Linux, not yet tried on a Mac. Version `0.61.0`; protocol 55, archive 16 and tile check `d7baca502e52` are unchanged. **Host and players update together.**
+
+![The Graphics page](art/system/graphics.jpg)
+
+- **System has a Graphics page:** window, resolution, frame rate, level of detail, and how the game is running now. With nothing chosen the game is as it was.
+- **A lower resolution draws the world smaller and leaves words sharp.** On an M1 Air at its usual setting, 1920 × 1080 draws 1728 × 1080 of 2880 × 1800, 36% of the pixels.
+- **New land is set down one step a frame.** On the same walk past 40 tiles, frames over 33 ms went from 13 to 2 on a Linux PC, and the longest from 59 ms to 38.
+- **Also fixed:** "Lightning flashes off" was forgotten at every start.
+
+**Mac playtest route (about 10 minutes, solo).**
+1. In GitHub Desktop switch to `main`, pull, let the import finish and press **F5**. If the window choices are grey, turn off **Embed Game on Next Play** in the menu of Godot's Game tab and press F5 again.
+2. Run from Pebblewick into country you have not loaded yet, with **F3** on. Note the FPS and the longest frame.
+3. **Esc** twice, then **Graphics**: **Borderless**, **1920 × 1080**, **Max**. Run the same way again. Is it sharp enough? Is it smoother?
+4. If it still dips, try **High**, then **Medium**. Can you tell them apart at play zoom?
+5. Go between the three window choices and press **F11** a few times, quickly too. Switch to another app from borderless and come back.
+6. Quit and press **F5**. Is everything as you left it?
+
+**A frame rate lock cannot hide a loading hitch.** The lock leaves the Mac time in hand and keeps it cooler, but a hitch is one long frame of work. The Air's own screen already holds the game to 60. On a 75 Hz monitor a lock at 60 is uneven, so **Display** is better there.
+
+**Proposals, not built.** Build the ground of new tiles on another processor core, which is the next real step against the hitch. Slow the game down while it is in the background.
+
+[Checks](playtesting.md#061--graphics-settings) · [How it works](technical-architecture.md#061--the-window-and-the-level-of-detail) · [Decision](decisions.md#061--graphics-settings)
+
+## 0.60 · Plash's mirror · 24 December
+
+**Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
+
+**0.60.2 takes the painted faces out of the mirror.** The creator, having seen the new ones: "the painted ones are definitely out of place. lets remove the painted ones from the character creator." A traveller saved with a painted face now has the same person made anew, and keeps everything else they chose. Tested on Linux, not yet tried on a Mac. Residents and shipmates are still painted until the NPC builder has given them new looks. Protocol 55 and archive 16 are as in 0.60.1, but **host and players update together.**
+
+**0.60 is on `main` since 24 December, for playtest.** Built and tested on Linux, not yet tried on a Mac. It has the colours, patterns, markings, head sizes, hair, seventy new faces, beards, crowns for the Frosk women, more hair for women with things to wear in it, and the mirror to choose them in. Version `0.60.0`, protocol 54, archive 16, tile check `d7baca502e52`. **Host and players update together.** It follows 0.59.2 and keeps all of it: weather, running, the hidden outside, puddles and thunder. Once 0.60 has saved a traveller, 0.59 can't open them.
+
+![The mirror's two pages: a Dwarf, a Human and two Thoom](art/looks/hair/mirror.jpg)
+
+- **After the haircut you are turned to the mirror.** It shows you up close, and at the size others see you. Choose by clicking or with the arrow keys, **R** for a surprise, **E** when it is you. Until you go ashore you can sit down again.
+- **Hair by picture.** Nine styles from cropped to long for each man with hair (seven for the Knott), and the one they came with. [Fourteen for each woman](art/looks/hair/README.md#the-womens-hair). Human, Elf, Dwarf and Halfling men have a tenth, thinning on top, for older faces. Each takes any of 18 colours, goes under a hood, and [moves](art/looks/hair/travellers.jpg) when you walk.
+- **[Worn in the hair](art/looks/hair/women-ornaments.jpg)**, by women with hair: seven for all, such as a poppy, a wreath, a circlet and beads, and one of its own for each people. The mirror shows those that go with the hair she has. All of it goes away under a hood.
+- **[All seven peoples](art/looks/people.jpg)** choose skin and eyes, and hair colour if they have hair. A beard can differ in colour from the hair.
+- **[Beards](art/looks/beards/README.md)** on the five new faces of the Human, Alder, Halfling, Knott and Dwarf men. Nine are shared, from clean-shaven to the collarbone, one of them in tight curls. [Six more](art/looks/beards/dwarves.jpg) belong to Dwarves alone and reach the belly or the belt. They [swing](art/looks/beards/moving.jpg) when you run. The server refuses a Dwarf's beard on anybody else.
+- **[Fen](art/looks/patterns.jpg)** have 17 coats and eight patterns. **Frosk** have 15 skins, eight kinds of markings and a colour for those. The women also choose a [crown](art/looks/faces/thoom_f-crowns.jpg) and its colour: pearls, tall horns, a brow fringe, short horns, curled horns, or none.
+- **Bare skin takes the colour everywhere it shows,** down to the Zo man's open collar and both Zo's shoulders.
+- **Heads.** Thoom men 86% of what they were, both Fen 122%.
+- **[Every colour on a face](art/looks/swatches.jpg),** with its name.
+- **The [Halflings' faces](art/looks/halflings-level.jpg) are level.**
+- **Saved, and seen by everyone online.**
+- **Fixed on the way.** After landing, the figure in the satchel stayed somebody else until the game was restarted.
+
+**Mac playtest route (about 6 minutes, solo).**
+0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Without the copy that traveller can't go back to 0.59.
+1. In GitHub Desktop choose `main` and pull. It is a large update, about 140 MB. Open Godot, let the import finish and press **F5**.
+2. Press **N** to sail in again. Take a washroom, and tell somebody in the mess you are one of theirs.
+3. See Plash. Pick each new face, and look at the ones you like from the side. Try every row on both pages, the surprise, a drag round the back, and **F** to step back. Is the small picture enough to judge by?
+4. Talk to her again and sit down once more. Then put the cloak back on, become a Minou or a Frosk, and go back to her.
+5. Choose long hair. On deck, run, stop and turn, and raise your hood (**H**). Look at yourself at the usual distance and at the closest. Then land, and open the satchel (**I**).
+
+**To judge.** Which colours are too strong, or missing? Are the heads the right size? Is the first turn to the mirror quick, or is there a pause? Which hairstyles would you never pick, and which is missing? Does long hair move too much, or too little?
+
+**[New faces](art/looks/faces/README.md) are in the mirror**: [seventy](art/looks/faces/all.jpg), five for every body. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again; for the Human man it is number 4. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now. Then that the women's necks were "crooked": their heads now stand straight over the collar. Of the faces: "face quality is great though!!" The Dwarf women, the Elves, the Zo, the last two Human men and the Human women were made after that, overnight. The creator on seeing them: "you cooked, as the kids say!!" The Dwarf men and the Minou came after that.
+
+**To judge on the Mac.** Do they belong beside the painted people? Which of the seventy would you change? Is there a pause when one is picked, or a beard? Do Dour's orange plaits stand out enough from his orange tunic at play size? And should the painted Halfling faces still be offered?
+
+**The Dwarf man's new faces [arrive bearded](art/looks/beards/arrive.jpg),** each in another of the six. *Recommended, for the creator to change:* Dour the two plaits from the painting, Eager the door knocker, Canny white to the belt, Proud ring-bound, Jovial forked. With his painted face he keeps his painted beard. All five faces were worked over twice more on 24 December.
+
+**The Minou's ten** each bring a coat of their own, which gives way to whatever coat and pattern the player picks. The men have broad jaws, so that men and women can be told apart: the creator's request. A Minou has no hair to choose, so the mirror shows them everything on one page.
+
+**The Frosk are frogs now.** The Thoom became the **Frosk** ([decision](decisions.md#24-december--new-names-for-the-peoples)): [ten heads](art/looks/faces/README.md#the-frosk) of three kinds, common frog, bullfrog and horned frog. Gawky's eyes point two ways. The old painted head is set aside and shows nowhere in the game. A traveller saved with it gets the first new face. Plash is a Frosk of her own now, rosewater pink with pearls, and Rill in the mess is lagoon blue. Hands and feet are still the painted ones. In dark coats a Fen's hairs show now, so that a black head has a shape. The Thoom sailor's hood and shirt no longer take the colour of his hide.
+
+**Not in this step.** A barber ashore and villagers using the same colours come after the creator has looked.
+
+[Why](decisions.md#060--plashs-mirror) · [How it works](looks.md) · [Checks](playtesting.md#060--plashs-mirror)
 
 ## Inside, the outside is hidden · 24 December
 
@@ -69,7 +143,7 @@ Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar]
 5. Climb to the deck slowly the first time. Is it a moment?
 6. Clear the rats, report to the captain, press *Thank you, Captain* and watch. Too long, too short, or right?
 7. Sleep, and go ashore. Note the hour. Try it again with the clock at night (**T** ashore moves it on).
-8. **The snow.** Press **W**, then *Ruknee · winter*, *30 cm*, *Storm*, *Cedarhearth*. Go into the tavern at (3848, 6751) and stand on its porch. The market stall is at (3878, 6735). The logging camp's tents are 1 km southeast, at (4638, 6176).
+8. **The snow.** Press **W**, then *Antlers · winter*, *30 cm*, *Storm*, *Cedarhearth*. Go into the tavern at (3848, 6751) and stand on its porch. The market stall is at (3878, 6735). The logging camp's tents are 1 km southeast, at (4638, 6176).
 9. **Puddles and thunder.** Press **W**, then *Rooster · summer*, *Thunder*, *Midnight*. Walk the farm road at (1440, 3876) through the puddles, then into the tavern at (1474, 3978) and down to the mayor's cellar. Try **System → Lightning flashes** off. Then **W**, *Fair*, and see the puddles in the sun.
 10. Note the frame rate in the cellar, in the mess, at the sunset, and in both storms.
 
@@ -121,7 +195,7 @@ Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar]
 
 The world's first winter begins at 09:20 UTC on 24 December 2026.
 
-- **The sky** is one sphere turning about a fixed point in the north: 15° an hour, about 1° further each night, one figure further each month, and exactly back after a year. At midnight on a month's first night its figure stands upright in the usual view. The same one opens every winter. Seen from high ground that falls away to the north, on a dark clear night, by standing still.
+- **The sky** is one sphere turning about a fixed point in the north: 15° an hour, about 1° further each night, a twelfth of the way round each month, and exactly back after a year. Each month has a figure in it, upright in the usual view at midnight on the month's first night. Seen from high ground that falls away to the north, on a dark clear night, by standing still.
 - **Clouds** cast shadows that cross the land. Everyone sees the same ones.
 - **Leaves** turn and fall everywhere. Grass goes to straw. In spring the trees [bud before they leaf](art/spring.jpg): only buds in the first month, small bright leaves in the second, full leaf by the third. Spruce and pine stay green all year.
 - **Snow** slows, slides and shuts steep slopes. Roads are never closed.
@@ -129,7 +203,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 - **Bare lake ice** slides you 12 metres after you let go. On grass it is 1.6.
 - **Torches** go out in the rain, sooner in harder rain, and may not light again at once. Snow does them no harm.
 
-**The twelve figures are Clan Lord's,** star for star and in its order, as the creator asked: Rat, Cat, Healer in spring; Foxweir, Rooster, Warrior in summer; Pig, Centaur, Mystic in autumn; Ruknee, Shredders, Ancient in winter. So **the Ruknee opens every winter.** They are in [zodiac.json](../game/data/zodiac.json). [What was found](puddleopedia.md#the-solar-zodiac)
+**The sky has figures again, and they are ours.** The first twelve were Clan Lord's and were [taken out later on 24 December](decisions.md#24-december--clan-lords-own-work-taken-out). The creator has chosen [twelve of our own](decisions.md#24-december--earth-sun-and-moon), three to a season, in [zodiac.json](../game/data/zodiac.json). No player is told. **Every other star now stays put:** the same on every computer, never coming or going, only dimmed by dusk, haze and moonlight. The year, the moon, the seasons and the weather are as they were. The version is `0.60.1` and the protocol 55, so host and players update together. On `main` since 24 December, at the creator's word. Built and tested on Linux, not yet seen on a Mac.
 
 **The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
 
@@ -140,15 +214,15 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 **Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
 1. Pull in GitHub Desktop. Let Godot import, press **F5**, then **W**.
 2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
-3. *Rat · spring*, then **F9**, *The Southern Forest*: buds. *Cat · spring*: first leaves. *Centaur · autumn*: colours. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
-4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
+3. *Bear · spring*, then **F9**, *The Southern Forest*: buds. *Swallow · spring*: first leaves. *Lantern · autumn*: colours. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
+4. *Antlers · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
 5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round. Then *Break up the ice*, go far out and listen. It goes after two minutes: once run for the shore, once stay. Freeze it again and quit the game out there, then start it.
-6. *Ruknee · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
+6. *Antlers · winter*, *Under the stars*. Stand still a few seconds. Can you make out the figure? **T** moves the night on an hour; watch them turn. Then *Full moon*, *Midnight*: the faint stars are gone and the bright ones still there. Try the other months the same way.
 7. For a horizon by day: **F9**, *The bluff over the cove* or *The sea from the North Moor*, and stand still.
 
 **Played by the creator on the M1 Air,** 24 December: performance is "still great", and rain, wind and snow "all sound great". Spring had full-sized leaves too early, which is changed above and not yet seen by the creator.
 
-**Still to judge.** Do the ice's groans and cracks sound right? They were measured, not heard. Is the price of staying out there fair? Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain?
+**Still to judge.** Do the ice's groans and cracks sound right? They were measured, not heard. Is the price of staying out there fair? Is snow slow enough to matter and not a chore? Is the ice fun? Do the twelve read as what they are, and are the lines between their stars faint enough, or too faint?
 
 [Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
 
@@ -219,7 +293,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 - **The Marigold has three floors.** Deck, living deck and an open hold. There is more than three times the floor there was in the first build, and the rats are spread down a hold of 264 m².
 - **Your washroom makes you a man or a woman,** and you can swap in the other one until you leave the ship.
 - **Seven people at breakfast,** one of each people. Tell one of them you are theirs, and [confirm it](art/passage/people.jpg).
-- **The barber takes your hood down.** Hair and skin are listed there as *To come*.
+- **The barber takes your hood down.** Hair and skin were listed there as *To come* until [0.60](#060--plashs-mirror--24-december).
 - **The captain** gives you a dagger, and four glints when the hold is quiet. [On deck](art/passage/captain.jpg). Then you sleep, and wake in port.
 - **In port** the cabin glass asks if this is you. The other washroom and the cloak in the closet still work. The gangway warns you that it can't be undone.
 - **The fourteen painted figures are the travellers now,** solo and online, saved and shared. The original human and Human New are gone. Travellers from before become the nearest painted figure.

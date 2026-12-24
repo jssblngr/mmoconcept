@@ -2,6 +2,7 @@ extends Node3D
 
 const Character = preload("res://character.gd")
 const Painted = preload("res://painted.gd")
+const Guise = preload("res://guise.gd")
 const CLIPS = ["Idle","Walk","Run","Hit","Swing","Fall"]
 # Two kinds of figure. Travellers, and residents who are human, are painted
 # (painted.gd): one figure each, body and clothes together, with its own clips.
@@ -120,6 +121,7 @@ func mount():
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	tree.active = true
 	if painted:
+		Guise.wear(skeleton,painted,guise)
 		for item in held:
 			carry(held[item],item)
 	show_stone(stone)
@@ -200,6 +202,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 			mantle_cloth.advance(travel,rotation.y,dt)
 		if hood_cloth and hood_cloth.piece.visible:
 			hood_cloth.advance(travel,rotation.y,dt)
+		Guise.Hair.move(skeleton,travel,rotation.y,dt)
+		Guise.Beard.move(skeleton,travel,rotation.y,dt)
 		return
 	# The clips write human translations on every sample. Keep their rotations.
 	fit_arms()
@@ -344,6 +348,10 @@ func raise_hood(raised: bool):
 		var index := outfit.find_blend_shape_by_name("HoodTuck")
 		if index>=0:
 			outfit.set_blend_shape_value(index,1. if raised else 0.)
+	if painted:
+		# Only somebody with a hood to raise: hood_up is kept from one body to the next.
+		var under := raised and hood_cloth!=null
+		Guise.Face.tuck(skeleton,under)
 
 # Swing the arm between its empty and carrying clips. The prop appears as the
 # fingers close, so it never hangs in an open hand.
@@ -622,11 +630,23 @@ func set_body(next: String,plain := false):
 	var pieces: bool = Character.BODIES.has(next) and (plain or not Painted.CAST.has(next))
 	if (next==body and pieces==(painted=="") and not fern_preview) or not (pieces or Painted.CAST.has(next)):
 		return
+	# Somebody else, as painted until told otherwise.
+	guise = []
 	shape(next,pieces)
 	var again := attire
 	attire = []
 	if again.size():
 		dress.callv(again)
+
+# The colours and pattern they chose at the barber's (guise.gd), or as painted.
+var guise: Array = []
+
+func set_guise(next: Array):
+	if next==guise:
+		return
+	guise = next.duplicate()
+	if painted and skeleton and own_look(attire[0] if attire else "").is_empty():
+		Guise.wear(skeleton,painted,guise)
 
 func shape(next: String,plain := false):
 	var stone := holding_stone()
@@ -677,7 +697,11 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		hold("Sword",armed or busy,busy)
 		if armed and torch_hand!="Right":
 			wearing.append(weapon)
-		skeleton.get_node("Outfit").material_override = Painted.dyed(painted,resident) if resident else null
+		if resident:
+			Guise.wear(skeleton,painted,[])
+			skeleton.get_node("Outfit").material_override = Painted.dyed(painted,resident)
+		else:
+			Guise.wear(skeleton,painted,guise)
 		return
 	# The trial FBX includes its clothing. Keep the real equipment for the return trip.
 	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
@@ -1089,4 +1113,5 @@ func show_mending(remaining: float):
 	ripple.scale = Vector3.ONE*maxf(.01,strength)*lerpf(1,tall,.6)
 	halo.material_override.set_shader_parameter("strength",strength)
 	rim.set_shader_parameter("strength",strength)
-	skeleton.get_node("Outfit").material_overlay = rim if halo.visible else null
+	for part in Guise.Face.parts(skeleton):
+		part.material_overlay = rim if halo.visible else null

@@ -36,6 +36,7 @@ class Session:
 	var steer_budget := 120.0
 	var command_budget := 20.0
 	var strikes := 0
+	var sky := PackedByteArray()     # the last S_SKY they were sent
 	var befriended := -FRIEND_GAP
 	# Their traveller who has not landed yet (world.gd passenger), and when the
 	# passage was last written down.
@@ -140,6 +141,7 @@ func start(args):
 	world.clock.start(args)
 	# weather=, cold= and snow= are for a development server (weather.gd).
 	world.weather.start(world.clock,args if dev else [],vault.weather_seed())
+	world.weather.new_stars.restore(vault.sky())
 	log_line("Weather · "+world.weather.describe())
 	world.folk.start(world.clock.hour)
 	muse = Muse.new()
@@ -640,7 +642,7 @@ func handle(s: Session,msg: Array):
 		"passage":
 			sailed(s,msg)
 		"land":
-			land(s,text_arg(msg,1))
+			land(s,text_arg(msg,1),World.Wardrobe.Guise.read(text_arg(msg,2)))
 		"leave":
 			release(s)
 			s.gate_tick = world.tick
@@ -710,6 +712,8 @@ func enter(s: Session,who: String):
 	by_character[who] = s.peer
 	log_line("Arrive %s (%s) #%d" % [who,s.account.name,s.peer])
 	multiplayer.send_bytes(Protocol.weather_bytes(world.weather),s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
+	s.sky = Protocol.sky_bytes(world.weather)
+	multiplayer.send_bytes(s.sky,s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
 	send(s.peer,Protocol.S_ENTERED,{"name":who,"motd":settings.values.motd,"asking":muse.enabled})
 	send(s.peer,Protocol.S_RECORD,[world.people[who].book.view(),[],{},""])
 	herald(who)
@@ -722,8 +726,8 @@ func sailed(s: Session,msg: Array):
 	if not s.passenger:
 		return
 	var at := {}
-	if msg.size()==5:
-		at = World.Wardrobe.passage({"stage":msg[1],"sex":msg[2],"people":msg[3],"rats":msg[4]})
+	if msg.size()==6:
+		at = World.Wardrobe.passage({"stage":msg[1],"sex":msg[2],"people":msg[3],"rats":msg[4],"guise":World.Wardrobe.Guise.read(text_arg(msg,5))})
 	if not at:
 		return strike(s)
 	s.gate_tick = world.tick
@@ -731,14 +735,15 @@ func sailed(s: Session,msg: Array):
 		s.logged = world.tick
 
 # Down the gangway. Who they are is one of the bodies a traveller may have, once
-# and for good; what they carry ashore is the same for everyone.
-func land(s: Session,body: String):
+# and for good, in colours that body may have (guise.gd tidy); what they carry
+# ashore is the same for everyone.
+func land(s: Session,body: String,guise: Array):
 	if not s.passenger:
 		return
 	var who: String = s.passenger.who
 	if not World.Wardrobe.chosen(body):
 		return strike(s)
-	if not world.land(s.passenger,body):
+	if not world.land(s.passenger,body,guise):
 		send(s.peer,Protocol.S_NOTICE,["enter","The server could not save that traveler."])
 		return disembark(s)
 	log_line("Landed %s, %s" % [who,body])
@@ -802,6 +807,10 @@ func herald(who: String):
 		if s.who and s.who!=who and who in vault.friends_of(s.account):
 			world.tell(s.who,World.Sharing.MARK+who+" has arrived.")
 
+func keep_sky():
+	if world.weather.new_stars.changed:
+		world.weather.new_stars.changed = not vault.keep_sky(world.weather.new_stars.record())
+
 # ---------------------------------------------------------------- loop
 
 const WEATHER_EVERY := 120       # ticks between one word of the weather and the next
@@ -818,6 +827,15 @@ func _physics_process(_dt):
 		for s in sessions.values():
 			if (s.who or s.passenger) and reachable(s.peer):
 				multiplayer.send_bytes(sky,s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
+	if world.tick%WEATHER_EVERY==0:
+		world.weather.new_stars.tidy(world.weather.day)
+		var stars := Protocol.sky_bytes(world.weather)
+		for s in sessions.values():
+			if s.who and s.sky!=stars and reachable(s.peer):
+				s.sky = stars
+				multiplayer.send_bytes(stars,s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
+	if world.tick%60==0:
+		keep_sky()
 	if world.tick%TRAILS_EVERY==0:
 		for s in sessions.values():
 			if s.who and reachable(s.peer) and world.people.has(s.who):
@@ -924,6 +942,7 @@ func housekeeping():
 		backup("auto")
 
 func save_all():
+	keep_sky()
 	for g in world.people.values():
 		g.dirty = true
 		world.checkpoint(g)

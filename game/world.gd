@@ -208,10 +208,10 @@ func sail_on(g: Guest,at: Dictionary) -> bool:
 	return g.book.save()
 
 # Down the gangway and into the world, once.
-func land(g: Guest,body: String) -> bool:
+func land(g: Guest,body: String,guise = null) -> bool:
 	# What they are saved as decides, not what this session remembers: landing
 	# from an old session would bring back everything they had when it began.
-	if not passenger(g.who,g.book.owner) or not g.book.land(body):
+	if not passenger(g.who,g.book.owner) or not g.book.land(body,guise):
 		return false
 	var spot: Vector2 = preload("res://voyage/plan.gd").ASHORE
 	g.fight.motion.point = g.fight.motion.resume(spot)
@@ -439,6 +439,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	elif verb=="body" and dev and Wardrobe.chosen(key) and key!=g.book.body:
 		# Who somebody is was settled aboard ship (0.58). Only a development
 		# server lets them change it here.
+		g.book.guise = Wardrobe.Guise.carry(g.book.body,key,g.book.guise)
 		g.book.body = key
 	elif verb=="rest" and g.safe():
 		making.stop(g.who,"left")
@@ -1150,7 +1151,7 @@ func snapshot(viewer: Guest = null) -> Array:
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
 			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
-			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger"]
+			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise()]
 		if viewer and g!=viewer:
 			# Only whether there is an arrow on the string, and their last
 			# shot, which their own client has shown them already.

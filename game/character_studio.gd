@@ -8,13 +8,13 @@ const Painted = preload("res://painted.gd")
 const Player = preload("res://player.gd")
 const Map = preload("res://world/map.gd")
 const Motion = preload("res://motion.gd")
-const LABELS := {"Fern":"Human M","Tide":"Human F","Stars":"Elf M","Rust":"Elf F",
-	"Bracken":"Dwarf M","Aster":"Dwarf F","Zo":"Zo M","Thoom":"Thoom M",
-	"Cairn":"Zo F","Ripple":"Thoom F"}
+const LABELS := {"Fern":"Human M","Tide":"Human F","Stars":"Alder M","Rust":"Alder F",
+	"Bracken":"Dwarf M","Aster":"Dwarf F","Zo":"Knott M","Thoom":"Frosk M",
+	"Cairn":"Knott F","Ripple":"Frosk F"}
 const NAMES := {"Zo":"Flint","Thoom":"Reed"}
 var studies := []
-const ORIGINAL := {"elf":"Elf F","dwarf_m":"Dwarf M","dwarf_f":"Dwarf F",
-	"halfling_m":"Halfling M","halfling_f":"Halfling F","elf_m":"Elf M"}
+const ORIGINAL := {"elf":"Alder F","dwarf_m":"Dwarf M","dwarf_f":"Dwarf F",
+	"halfling_m":"Halfling M","halfling_f":"Halfling F","elf_m":"Alder M"}
 const ACTIONS := ["Idle","Walk","Run","Swing","Hit","Fall"]
 const DT := 1.0/60.0
 const GOLD := Color("efc584")

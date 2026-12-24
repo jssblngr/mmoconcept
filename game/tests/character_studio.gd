@@ -123,7 +123,7 @@ func run():
 		else:
 			check(not actor.body.begins_with("human"),"retired humans gone")
 			if actor.body=="elf":
-				check(studio.model.text=="Elf F  /  Original","female elf label")
+				check(studio.model.text=="Alder F  /  Original","female elf label")
 			check(studio.model.text==studio.ORIGINAL.get(actor.body,"")+"  /  Original","original matches label")
 		print(studio.model.text)
 		if actor.articulated_grip():

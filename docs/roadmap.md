@@ -52,7 +52,7 @@ These amend the accepted direction below.
 
 ## Geography reference for 0.38c
 
-Follow the [0.35 geography study](0.35-world-geography.md) and the two [saved maps](maps/). Keep the bones: a west-coast town with a west-facing dock, north, south, east and west quarters around a centre, farms on three sides, an east field in northern and southern halves, a river with distinct crossings and dense forest beyond. Every name is our own. The world is inspired by Clan Lord and is not set in it.
+Follow the [0.35 geography study](0.35-world-geography.md) and the two maps it [links to](0.35-world-geography.md#credit-for-the-two-maps). Keep the bones: a west-coast town with a west-facing dock, north, south, east and west quarters around a centre, farms on three sides, an east field in northern and southern halves, a river with distinct crossings and dense forest beyond. Every name is our own. The world is inspired by Clan Lord and is not set in it.
 
 ## Earlier milestones
 

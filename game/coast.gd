@@ -30,6 +30,7 @@ const Wardrobe = preload("res://wardrobe.gd")
 const Painted = preload("res://painted.gd")
 const World = preload("res://world.gd")
 const Vista = preload("res://vista.gd")
+const Vault = preload("res://server/vault.gd")
 const Draw = preload("res://server/draw.gd")
 const Ground = preload("res://world/ground.gd")
 const Hollow = preload("res://world/hollow.gd")
@@ -45,6 +46,7 @@ var mend := Button.new()
 var stone := Button.new()
 var dock := preload("res://dock.gd").new()
 var system := preload("res://system.gd").new()   # settings and keys
+var display      # display.gd, the window and how much is drawn in it. Not on the server.
 var placing := 0.0   # shared play: what was just set down is about to appear
 var reaching := 0.0  # seconds before another press counts at a rare find
 var burden := 0      # spaces in use when last looked at
@@ -121,6 +123,7 @@ func _ready():
 	if not net and get_tree().current_scene==self:
 		clock.start(args+OS.get_cmdline_args())
 		weather.start(clock,args+OS.get_cmdline_args())
+		weather.new_stars.restore(Vault.read_json("user://"+weather.new_stars.FILE))
 	if not (net and net.name=="Host"):
 		motion.weather = weather
 	# The world steps 60 times a second, but screens draw at their own rate
@@ -132,6 +135,10 @@ func _ready():
 	if not (net and net.name=="Host"):
 		get_tree().physics_interpolation = true
 		Engine.physics_jitter_fix = 0.0
+		display = preload("res://display.gd").new()
+		display.name = "Display"
+		display.coast = self
+		add_child(display)
 		recall_settings()
 	add_child(land)
 	land.build(motion)
@@ -223,6 +230,7 @@ func _ready():
 		ambient = preload("res://ambient.gd").new()
 		ambient.name = "Ambient"
 		add_child(ambient)
+		recall_looks()
 	for label in [hint,info]:
 		add_child(label)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -291,6 +299,7 @@ func _ready():
 		# Who they became on the way over (0.58).
 		for figure in [hero,panel.actor]:
 			figure.set_body(book.body)
+			figure.set_guise(book.guise)
 	hero.rotation.y = -atan2(fight.player.facing.x,fight.player.facing.y)
 	# Development: start solo play in another body, for example -- --halfling_f.
 	if not net:
@@ -379,11 +388,11 @@ func paid_off() -> bool:
 	return book.sailed and not net
 
 # Down the gangway. Online the server decides, and answers by letting them in.
-func land_as(body: String):
+func land_as(body: String,guise: Array):
 	if net:
-		net.land(body)
+		net.land(body,guise)
 		return
-	if not book.land(body):
+	if not book.land(body,guise):
 		return
 	disembark()
 	motion.storey = 0
@@ -405,7 +414,10 @@ func disembark():
 	voyage = null
 	ship.put_back()
 	hero.arm(book.blade)
-	hero.set_body(book.body)
+	# And the one in the satchel, who was somebody else until now.
+	for figure in [hero,panel.actor]:
+		figure.set_body(book.body)
+		figure.set_guise(book.shown_guise())
 
 func mend_self():
 	if not fight.care.equipped(book) or panel.visible or talk.visible or fight.player.health>=fight.player.vitality:
@@ -657,14 +669,14 @@ func _unhandled_input(event):
 				if event.shift_pressed and not net:
 					var previews := ["Painted traveler","Fern • G sword • H hood","Fern human • equipped gear",
 							"Tide • G sword • H hood","Tide human • equipped gear",
-							"Zo • G sword • H hood","Zo • equipped gear",
-							"Thoom • G sword • H hood","Thoom • equipped gear",
-							"Male Elf • Shift+C cloak • G sword • H hood","Male Elf • equipped gear • Shift+C cloak",
-							"Female Elf • Shift+C cloak • G sword • H hood","Female Elf • equipped gear • Shift+C cloak",
+							"Knott • G sword • H hood","Knott • equipped gear",
+							"Frosk • G sword • H hood","Frosk • equipped gear",
+							"Male Alder • Shift+C cloak • G sword • H hood","Male Alder • equipped gear • Shift+C cloak",
+							"Female Alder • Shift+C cloak • G sword • H hood","Female Alder • equipped gear • Shift+C cloak",
 							"Male Dwarf • Shift+C cloak • G sword • H hood","Male Dwarf • equipped gear • Shift+C cloak",
 							"Female Dwarf • Shift+C cloak • G sword • H hood","Female Dwarf • equipped gear • Shift+C cloak",
-							"Female Zo • G sword • H hood","Female Zo • equipped gear",
-							"Female Thoom • G sword • H hood","Female Thoom • equipped gear"]
+							"Female Knott • G sword • H hood","Female Knott • equipped gear",
+							"Female Frosk • G sword • H hood","Female Frosk • equipped gear"]
 					var mode: int = (hero.fern_preview+1)%previews.size()
 					hero.preview_fern(mode)
 					panel.actor.preview_fern(mode)
@@ -753,7 +765,7 @@ func turn_view():
 
 func toggle_fullscreen():
 	stop()
-	set_full_screen(not full_screen())
+	display.toggle()
 
 func set_view(index: int):
 	view_index = index
@@ -769,19 +781,6 @@ func set_lightning(on: bool):
 	skies.flashes = on
 	keep_setting("lightning",on)
 
-# A game shown inside the editor's own window cannot fill the screen.
-func may_fill_screen() -> bool:
-	return not Engine.is_embedded_in_editor()
-
-func full_screen() -> bool:
-	return get_window().mode in [Window.MODE_FULLSCREEN,Window.MODE_EXCLUSIVE_FULLSCREEN]
-
-func set_full_screen(on: bool):
-	if not may_fill_screen():
-		return
-	get_window().mode = Window.MODE_FULLSCREEN if on else Window.MODE_WINDOWED
-	keep_setting("full_screen",on)
-
 func keep_setting(key: String,value):
 	if get_tree().current_scene==self:
 		Profile.keep(net,"picture",{key:value})
@@ -793,10 +792,17 @@ func recall_settings():
 	file.load(Profile.FILE)
 	view_index = maxi(0,VIEWS.find(file.get_value("picture","view",VIEWS[view_index])))
 	debug = str(file.get_value("picture","readout",false))=="true"
-	if skies:
-		skies.flashes = str(file.get_value("picture","lightning",true))!="false"
-	if str(file.get_value("picture","full_screen",false))=="true" and may_fill_screen():
-		get_window().mode = Window.MODE_FULLSCREEN
+	display.recall(file)
+	recall_looks()
+
+# What has to wait until there is a sky and a meadow to tell it to.
+func recall_looks():
+	if get_tree().current_scene!=self or not skies:
+		return
+	var file := ConfigFile.new()
+	file.load(Profile.FILE)
+	skies.flashes = str(file.get_value("picture","lightning",true))!="false"
+	display.dress()
 
 func quit():
 	persist()
@@ -1019,6 +1025,10 @@ func _physics_process(dt: float):
 # and thawed do the same on the server).
 func weathered():
 	weather.follow(clock)
+	if get_tree().current_scene==self:
+		weather.new_stars.tidy(weather.day)
+		if weather.new_stars.changed:
+			weather.new_stars.changed = not Vault.write_json("user://"+weather.new_stars.FILE,weather.new_stars.record())
 	if fight.player.health>0 and book.holding(book.TORCH) and weather.douses(motion.rain(),World.WEATHER_TICKS*World.DT,randf()) and book.hold(book.TORCH,""):
 		refresh()
 		fight.log_event(weather.DOUSED)
@@ -1253,7 +1263,7 @@ func present(travel: Vector2, dt: float):
 		return
 	info.visible = debug
 	if debug:
-		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Height %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,hero.position.y,zoom,VIEWS[view_index]]
+		info.text = "%s    %.1f m/s    East %.1f    North %.1f    Height %.1f    Zoom %.1f    View %d°" % [display.reading() if display else "",speed,motion.point.x,motion.point.y,hero.position.y,zoom,VIEWS[view_index]]
 		info.text += "    Floor %d" % motion.storey
 		info.text += "\n%05.2f h    Moon %.1f of 28, %s    Moonlight %d%%    Overhead %d%%" % [clock.hour,clock.moon,clock.phase(clock.moon),roundi(clock.moonlight(clock.hour,clock.moon)*100),roundi(light.shelter*100) if light else 0]
 		if vista:
@@ -1323,6 +1333,8 @@ func _process(dt: float):
 		# once, as they came aboard, and keep their own count of it.
 		clock.advance()
 		voyage.frame(dt)
+		if voyage and skies:
+			skies.signs.advance(voyage.hour,clock.moon,skies.cloud,skies.fall,vista.lift,dt)
 		return
 	if light and not (net and net.name=="Host"):
 		if not net:
@@ -1406,8 +1418,11 @@ func go_under(now: bool):
 		motes.visible = now
 
 func play_as(body: String):
-	hero.set_body(body)
-	panel.actor.set_body(body)
+	for figure in [hero,panel.actor]:
+		figure.set_guise(Wardrobe.Guise.plain(body))
+		figure.set_body(body)
+		if body==book.body:
+			figure.set_guise(book.shown_guise())
 	panel.refresh(book)
 	if dev_bodies():
 		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
@@ -1420,6 +1435,9 @@ func dev_bodies() -> bool:
 func refresh():
 	if net and book.body!=hero.body:
 		play_as(book.body)
+	# A body tried on for a look (F7) looks as it would on arrival. Aboard, the voyage knows.
+	for figure in [panel.actor] if voyage else [hero,panel.actor]:
+		figure.set_guise(book.shown_guise() if figure.body==book.body else Wardrobe.Guise.plain(figure.body))
 	hero.show_stone(book.stone)
 	hero.arm(book.blade)
 	panel.actor.arm(book.blade)

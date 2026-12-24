@@ -34,6 +34,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58 · forest edges | "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins." The woods cross both lines raggedly since 0.58.1. Not yet seen by the creator. |
 | 0.58.1 · movement | "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying." No key stops a runner since 0.59.1, and P changes places at a run. Not yet tried by the creator. |
 | 0.59 · weather | On the M1 Air: "The performance is still great." "Rain, wind, and snow all sound great!" "Early spring trees should just have buds." Asked what becomes of somebody on a wide lake, or on an island in it, when the ice melts. Both are answered in the same version. Not yet seen by the creator. |
+| 0.60 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.60. Not yet confirmed on the Mac. |
 | 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." The steps were made again with a plosh and falling drops. Then: "The splash still sounds off. Almost musical. It should just be a splash, 'psh' sound. No 'ker plunk ker plunk' with it." Every bubble and tone was taken out. What is left measures no more tonal than plain noise. The creator has not reported on it yet. |
 
 ## Automated baseline
@@ -1340,6 +1341,72 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.60 · Plash's mirror
+
+**Change.** Colours, coats and markings chosen aboard ship, saved and seen by others. New head sizes, and level Halfling faces. Version 0.60.0, protocol 53, archive 16. [Status](project-status.md#060--plashs-mirror--24-december) · [How it works](looks.md).
+
+**Linux, Godot 4.7.2, isolated saves,** on the merge with 0.58.1:
+
+| Suite | Result |
+| --- | --- |
+| The seven core suites, `tools/life.sh` | Pass before and after. The seeded replay still matches 1440734 |
+| `tests/guise.gd` (new) | Pass, 3,308 checks. What each people is offered, nonsense refused from clients and saves, saving, a hood, the bookmark aboard, what others receive, landing, head sizes, and a click on everything in the mirror |
+| `tests/voyage.gd` | Pass. It now chooses at the mirror, and lands in a black coat with a white front |
+| `tools/online.sh`, `tools/shared.sh`, shared, accounts, sharing, select, wire | Pass. The online client now asks for colours a Zo can't have, and gets none of them |
+| content, chunking, night, departure, untraining, satchel, character_studio | Pass. Those that name the version, protocol or archive were brought up to date |
+
+**Two faults the tests found, both fixed.** The server refused the first form of the message, so nobody could have landed online. After landing, the figure in the satchel stayed somebody else until the next start, in 0.58 too.
+
+**Looked at in real renders** (software drawing, not the Mac): [the mirror](art/looks/mirror.jpg) for eight bodies, [every people](art/looks/people.jpg), [every pattern](art/looks/patterns.jpg), [every colour](art/looks/swatches.jpg), raised hoods on the Halflings, and everybody [on deck](art/looks/aboard.jpg) at both zooms.
+
+**Failing before this work too:** `tests/cost.gd` stops on an error of its own.
+
+**Not run:** the suites not named here, and exported Mac or Windows programs.
+
+**New faces, on `claude/looks-faces-human-m`,** with the weather and the hair joined in. The seven core suites, life, online, shared, accounts, sharing, content, voyage, hair and guise (now 4,886 checks) pass with [five new Human men, ten Halflings and five Dwarf women](art/looks/faces/README.md). Guise now checks that each new face hangs on the right bones, replaces the old head, comes with hair, takes every hairstyle and every colour, fits under a hood, and comes off again. Looked at in real renders of the game's own figure: every side, running, swinging, hooded, at both zooms, and in the mirror. **Known flaw:** with her hood up, a wisp of hair shows through on one side of the Halfling woman's.
+
+**Joined with the weather of 0.59, on Linux.** 0 failures in the seven core suites, life, online, shared, guise (3,378 checks), voyage, weather, accounts, sharing, select, wire, content, chunking, untraining, departure, night, character_studio, satchel, folk and blows. Looked at in renders: the three new men and five recoloured travellers in snow, by day and in a storm.
+
+**Joined with the hair and crests, the finished Halflings, and the spring buds and lake rescue from `main`, on Linux.** 0 failures in the seven core suites, life, online, shared, guise (4,713 checks), hair (1,883), voyage, weather, accounts, sharing, select, wire, content, chunking, untraining, departure, night, character_studio, satchel, folk, blows, raising and group. After the last faces, which changed only art, guise, hair, voyage, traveler and content ran again. `tools/shared.sh` failed once, on one refused connection while four programs shared the machine, with every check in it passed. By itself it passes. Looked at in renders: the mirror for four bodies, ten Halflings from the front, and eight travellers with new hair by the font at two zooms.
+
+**Joined with 0.59.1 from `main`, on Linux.** 0 failures in all of those again, and in `tests/stride.gd`. `main` had taken protocol 52, so this is 53. Plash stops a runner before she sits them down.
+
+**Joined with the Dwarf women, ears that fit under a hood, and the thinning hair, on Linux.** 0 failures in all of those once more (guise 4,952 checks, hair 1,952, 100 pieces of at most 3,481 triangles). Looked at in renders: the five Dwarf women from the front, from behind and hooded, Halflings hooded, the thinning style on four men, and both Zo in the palest and darkest skins from six sides. **Seen and not mended yet:** torn-looking threads at the left of the Dwarf women's collar. The new Elves' ears are straighter than the painted ones, which lift toward the tip.
+
+**Joined with the Human man's last two faces, on Linux.** 0 failures in the same 31 suites (guise 5,035 checks). Looked at in renders: both new men from the front, three-quarter, the side and behind.
+
+**Skin that follows its colour, and cloth that doesn't.** Bare necks, chests and shoulders of both Zo and both Humans are marked as skin wherever they show, and cloth under lifted hair stays cloth ([every body in the palest and darkest skin](art/looks/hair/skins.jpg)). Joined with the first Human woman, the Zo men, both Elves, all five Human women, the Zo women, hair that goes over the ear instead of through it, and hair cut to the new heads' even skulls: 0 failures in the 31 suites (guise 5,915 checks, hair 2,202).
+
+**Joined with the five Dwarf men, on Linux.** 0 failures in guise (6,145 checks), hair (2,213), traveler, voyage, route, combat, hunt, settlement, respawn, replay, life, content, select, accounts, sharing, online, shared, wire, departure, raising and stride. Looked at in renders: all five from the front, three-quarter, the side and behind, and the mirror with the painted face and with a new one. The beard row goes away when he is shaved. **Nothing tried on a Mac.**
+
+**The women's hair, joined, on Linux.** 0 failures in guise (18,654 checks), hair, traveler, voyage, content, select, accounts, sharing, leaks, stride, life, combat, route, replay and online. Shared failed once on "authority patrols away from players", which fails by chance now and then, and passed when run again. Looked at in renders: all 25 new pieces on new faces from the front and behind, four women in the mirror, and ten under a helm and a hood. A second round mended blotches on fair hair drawn back tight, the ribbon, the comb and the silver leaves. After it the same suites and hunt, settlement and respawn were run again, with 0 failures, shared among them. Nothing on a Mac.
+
+**The beards, second round, joined, on Linux.** Tight curls are new. Beards match the blackest hair, and the dark patch on the old Halfling's throat is gone. 0 failures in guise (10,988 checks), hair, traveler, voyage, content, select, accounts, sharing, leaks, life, online and shared. Looked at beside the hair on seven men, and in the mirror on three. Nothing on a Mac.
+
+**The ten Frosk and their crowns, joined, on Linux.** 0 failures in guise (10,683 checks), hair (2,145), traveler, voyage, content, select, accounts, sharing, life, online and shared. Looked at in renders: all ten from the front, three-quarter and side, every crown on every woman, the mirror, Plash and Rill. A look saved with the old painted head, or sent by a client, comes back with the first new face. Not looked at: a whole passage played through with them. Nothing on a Mac.
+
+**The beards, joined, on Linux.** 0 failures in guise (10,115 checks), hair (2,213), traveler, voyage, route, combat, hunt, settlement, respawn, replay, life, content, select, accounts, sharing, online, shared, leaks and stride. Looked at in renders: all fourteen on eleven faces, front and side, in the palest and darkest skin, on the move and in the mirror. *Seen, and mended in the second round:* a dark patch on an old Halfling's throat under side whiskers, and beards a little greyer than the blackest hair. Nothing on a Mac.
+
+**A tenth number in every look, on Linux,** for what is worn in the hair. Nothing can be chosen there yet, and a look saved with nine still opens. 0 failures in guise, hair, content, voyage, online, shared, select, traveler, accounts, wire and replay.
+
+**Mouths and brows, on Linux.** The black speck at the mouth's corners is now a soft brown shadow, seen only very close up, on the other forty-five faces. Gone with it is a thin orange line between the lips in dark skins. Brows no longer keep an edge of the old skin when a new one is chosen. 0 failures in online, guise, hair, traveler, voyage, content and select. Compared before and after in rendered close-ups: mouths on four faces in their own and in the darkest skin, brows on five.
+
+**With the ten Minou, on Linux.** 0 failures in the same 34 suites. `shared` failed once with four suites running at a time: the players took 16 seconds to load and its server waits 17. Alone they took 9, and it passed. Then the mirror's single page for Minou: 0 failures in guise, voyage, hair and content. Seen in rendered stills: all ten from the front and turned, two in the mirror. **Nothing tried on a Mac.**
+
+**With `main` (0.59.2) merged in, on Linux.** Version 0.60.0, protocol 54, archive 16. 0 failures in 34 suites: group, respawn, online, shared, hunt, voyage, life, content, combat, traveler, stride, guise, raising, replay, select, sharing, route, settlement, departure, accounts, wire, hair, chunking, indoors, roofs, thunder, mayors_house, weather, system, night, outlook, character_studio, leaks and untraining. Then the Dwarf men's third round: 0 failures again in guise, hair, traveler, voyage, content and online. **Nothing tried on a Mac.**
+
+**0.60.2, the painted faces out of the mirror, on Linux.** Before `main`'s 0.60.1 was joined, 0 failures: guise (18,785 checks), voyage, hair, chunking, traveler, content, combat, route, hunt, stride, settlement, respawn, replay, life, accounts, sharing, select, online, leaks, wire, raising, group and shared. Then with it joined, 0 failures in 26 suites, `new_stars` and `weather` among them. Shared failed three times in six and passed the other three: twice at "two travelers ready", when a player was not ready in time with other suites running, and once at "authority patrols away from players" (below). `main` without this change also failed once in two at "two travelers ready". Looked at: the mirror for a Dwarf man, Human man and woman, and Minou woman, and every small picture of hair.
+
+**The Dwarf men's second round, on Linux.** 0 failures in the same suites and in group: guise (6,161 checks), hair (2,213), traveler, voyage, route, combat, hunt, settlement, respawn, replay, life, content, select, accounts, sharing, online, shared, wire, departure, raising, group and stride. Looked at in renders: all five from the front and three-quarter, Dour from the side, behind and in the mirror. Known: a dark speck at the corners of the mouth, very close up, softened for the Dwarf men in the third round and for the other forty-five faces after that. Left: a small torn corner of trim at the widest swing. **Nothing tried on a Mac.**
+
+**What a new face costs, measured on Linux only.** The first new face put on a body took 21 to 39 ms, and changing to another 4 to 6 ms, on the bodies tried. (Changing took 13 ms for an Elf until the mended piece of cloak was kept between faces.) That is processor time in this container, not a frame rate. With a new face a Dwarf woman has 21,500 to 23,100 triangles (20,838 as painted), a Human man 21,300 to 23,300 (20,031), and a Halfling fewer than before: 15,000 to 16,500 (about 19,400). One face adds about 0.6 MB to the download, so five for each of nine bodies come to roughly 27 MB. **For the Mac:** is there a hitch the first time a face is picked, or when a stranger with one walks into view?
+
+**One check in `tests/shared.gd` fails by chance,** here and on `main` alike: "authority patrols away from players". If the den lands somewhere hemmed in, the creature can't stray 3 metres in the ten seconds the check allows. That was 2 of 368 fresh worlds here and 1 of 231 on `main`. Run it again if you see it.
+
+**Another in `tests/online.gd` fails now and then:** "Sella greets", and the two checks after it. Seen once in five runs and twice in seven, on two branches, with other suites running. 20 more runs, up to seven at a time, all passed: the traveller reached her each time after about 1,405 of the 1,800 steps allowed. So the cause is not known. It might be too little time, or a creature near enough to stop a conversation. The test now prints where the traveller stood when it fails.
+
+**Needs the Mac.** Whether the mirror opens without a pause, how long hair moves, the frame rate with many recoloured travellers, how the colours look on its screen, and dragging the glass with a trackpad.
+
 ## 0.59.1 · Keep running
 
 **Change.** No key ends a run, on the client or the server. Version 0.59.1, protocol 52. [Status](project-status.md#0591--keep-running--24-december) · [How it works](technical-architecture.md#0591--hands-and-feet).
@@ -1406,7 +1473,22 @@ All of that was run again after 0.58.1 was merged in.
 
 **Looked at in renders** (software drawing): autumn and bare woods, rain in town, snow at Cedarhearth and the logging camp, a snowstorm, cloud shadows, a frozen Talon Bend, a torch in rain and in snow, one line of prints and a trodden path, campfires and the lake shore in storms, the sky at midnight and two hours later, the W panel. To make more, run `tests/weather_views.gd`; its first lines say how.
 
-**Needs the Mac.** The frame rate in a snowstorm and in a snowy settlement. How snow, ice and paths feel. Every new sound: none has been heard. The figures in the sky on a real screen.
+**The first twelve figures taken out, later on 24 December.** [Why](decisions.md#24-december--clan-lords-own-work-taken-out). On Linux with Godot 4.7.2 and isolated saves, 0 failures before and after in the seven gameplay suites, `weather`, content, `sh tools/life.sh` and `sh tools/online.sh`, and after only in wire, outlook, night, system, leaks, chunking, `sh tools/shared.sh` and `sh tools/snow.sh`. The sky at the first midnight of winter and two hours later was drawn before and after and compared: only the figures and their lines are gone, and every other star is where it was. The solo panel lists *Month 1* to *Month 12*. `tests/weather.gd` now also accepts a month without a figure. **Nothing tried on a Mac.**
+
+**Twelve figures of our own, and stars that stay put, still 24 December.** [What changed](technical-architecture.md#059--seasons-and-weather). On Linux with Godot 4.7.2 and isolated saves, 0 failures before and after in the seven gameplay suites, `weather`, content, night and `sh tools/life.sh`, and after only in system, voyage, outlook, chunking, leaks, wire, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The seeded replay plays out as before.
+
+- **The old faults were real.** Between a new and a full moon the shader dropped about four in ten stars, whatever their brightness, and it chose them by a sum that graphics chips round differently.
+- **New checks in `tests/weather.gd`.** The numbers behind every star add up to one known sum. The stars are spread evenly, and none stands on a figure's own star. The drawing has nothing in it that could switch a star off at once. Dusk, dawn and the moon never change the sky by more than 3% in a minute of the world. Every figure keeps inside its box. The server's own words for the weather name no month.
+- **Measured on renders** (software drawing, 1280 × 720). Every bright star at midnight that was still in the picture an hour and a half later stood where the turning sky should have put it, to about a sixth of a pixel, and so did those in the same patch of sky under a full moon. None was missing. Over five patches there were 396 ordinary stars to count, and 434 in the old sky.
+- **All twelve were looked at** at midnight on their first night. Every name fits in the W panel.
+
+**Spoiler: the new star, 0.60.1.** `tests/new_stars.gd` is new (run it like the others): two nights and gone from any hour of departing, in the usual view for a while in every month at its start, middle and end, 300 at once, the same for two clients, a restart, damaged files and bad messages, and no word said to anybody. `sh tools/online.sh` now starts with stars in the sky and checks that two travellers are told the same ones, that one still to come isn't told, and that all survive a restart. After it, 0 failures in that and `weather`, the seven gameplay suites, content, night, system, voyage, outlook, chunking, leaks, wire, departure, care, raising, accounts, sharing, select, `sh tools/life.sh`, `sh tools/online.sh`, `sh tools/shared.sh` and `sh tools/snow.sh`. To render some, give `tests/weather_views.gd` `new=50`.
+
+**Brought to `main` on top of 0.60, 24 December.** Run again there, on Linux: 0 failures in `new_stars`, `weather`, the seven gameplay suites, content, night, thunder, system, voyage, outlook, chunking, leaks, wire, departure, care, raising, accounts, sharing, select, `sh tools/life.sh`, `sh tools/online.sh`, `sh tools/shared.sh` and `sh tools/snow.sh`. The first midnight of winter with one new star, and a flash of lightning under the stars, were drawn and looked at.
+
+**Nothing tried on a Mac or on Windows.**
+
+**Needs the Mac.** The frame rate in a snowstorm and in a snowy settlement. How snow, ice and paths feel. Every new sound: none has been heard. The night sky on a real screen.
 
 ## Inside, the outside is hidden
 
@@ -1680,6 +1762,45 @@ The heaviest view is the same one as before and costs the same. New wood costs w
 **A mistake in the first round, put right.** A headless window has no cursor: it always answers from the top left corner. The chase check therefore ran with the cursor there, and not ahead of the runner as this page implied. It now uses a cursor the test moves (`cursor` in [coast.gd](../game/coast.gd)), and passes.
 
 **Still for the Mac:** the length of the draw, whether ranges can be learned, and the view levelling out on a hilltop.
+
+## 0.61 · Graphics settings
+
+**Change.** System has a Graphics page, and tiles are set down in smaller steps. Protocol 55, archive 16 and the tile check are unchanged. [Status](project-status.md#061--graphics-settings--24-december) · [How it works](technical-architecture.md#061--the-window-and-the-level-of-detail).
+
+**Linux, Godot 4.7.2, isolated saves.** One new suite and one longer one, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/display.gd`, headless | The sums for resolution, window size and frame rate limits. Nonsense in the file is ignored. Each level reaches the sun, the meadow, the fires and the edges, and Max equals the project's own settings. A thinner meadow is the first part of the same one. Every choice, lightning too, is there after a real start. |
+| `tests/display.gd`, with a display | Real windows under Xvfb and openbox: full screen, borderless, a chosen size, any size, a dragged size remembered, F11 both ways, five changes at once, and a window changed by other means. |
+| `tests/system.gd` | The Graphics page: every choice, the list of resolutions opening over the page and closing, and room for every note. |
+
+**Also 0 failures on the finished change:** route, combat, traveler, hunt, replay, settlement, respawn, identity, doorway, indoors, workshop, chunking, voyage, guise, night, weather, thunder, accounts, sharing and select, with `life.sh`, `shared.sh` and `online.sh`. The seven gameplay suites, system, identity, doorway, indoors, workshop and `life.sh` also passed on 0.60.1 before it. `tests/west.gd` failed before the change too: it still describes the 361-tile map of 0.38.
+
+**What each thing costs.** Measured with software drawing at 640 × 360 in a wood by day, so only the shares mean anything:
+
+| Drawn | A frame |
+| --- | --- |
+| As it was | 1773 ms |
+| Sun's shadow map 2048 across instead of 4096 | 1052 ms |
+| 1024 across | 857 ms |
+| No edge smoothing | 1179 ms |
+| No meadow | 1650 ms |
+
+At night in town, the nearest fire's shadows were a third of the frame, and 100 of its 285 draw calls. A real graphics processor shares its time out differently.
+
+**Entering new country.** The same walk past 40 tiles, 3,300 frames, without drawing:
+
+| | Longest | Over 16 ms | Over 33 ms | Over 50 ms |
+| --- | --- | --- | --- | --- |
+| Before | 59 ms | 27 | 13 | 2 |
+| After | 38 ms | 23 | 2 | 0 |
+
+One tile still takes about 24 ms in the middle case: its ground 9 to 18 ms, its woods 2 to 20, reading it 3 to 13.
+
+**Looked at in renders:** the page at 1280 × 720 and 2880 × 1800, its list open and closed; the font on all four levels; and a tavern, the hive's mouth by torchlight and the font at night, drawn at full size and at 60%.
+
+**Still for the Mac:** every window choice, Retina sizes, whether the frame rate is steady, how much each choice gains, and whether 1920 × 1080 is sharp enough.
 
 ## 0.56 · The System window
 

@@ -51,7 +51,8 @@ The server still builds the scene headlessly to reuse deterministic collision pl
 | [wardrobe.gd](../game/wardrobe.gd) | Per-character item stacks, equipment, practice, independent loot rolls and local serialization. |
 | [satchel.gd](../game/satchel.gd) | The window and its pages, with a second traveler in an isolated SubViewport that renders only while shown. [Since 0.47](#047--the-interface) |
 | [dock.gd](../game/dock.gd) | The page buttons at the lower right |
-| [system.gd](../game/system.gd) | The System window: settings, the list of keys, leaving and quitting. [How it works](#056--the-system-window) |
+| [system.gd](../game/system.gd) | The System window: settings, graphics, the list of keys, leaving and quitting. [How it works](#056--the-system-window) |
+| [display.gd](../game/display.gd) | The window, resolution, frame rate and level of detail. [How it works](#061--the-window-and-the-level-of-detail) |
 | [hud.gd](../game/hud.gd) | Draws gauges, event messages and fallen prompt from the encounter reference. |
 
 ## Order matters
@@ -317,6 +318,23 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## 0.60 · Looks
+
+Protocol 53, archive 16. [Looks](looks.md) has the nine numbers, the pictures behind them and how to add a colour.
+
+| File | Role |
+| --- | --- |
+| [guise.gd](../game/guise.gd) | What each people may choose, what a guise means, and laying it over a painted figure |
+| [guises.json](../game/data/guises.json) | Every colour and pattern, its name, and who is offered it |
+| [painted_guise.gdshader](../game/art/painted_guise.gdshader) | The colours themselves. Only a figure that has chosen something uses it |
+| [mirror.gd](../game/voyage/mirror.gd) | The barber's mirror. `voyage.gd` opens it after the haircut |
+
+**What the server believes.** `passage` and `land` carry the guise as nine numbers in one line of text, because a client's message may hold no lists. `Guise.tidy` puts back to 0 whatever that body isn't offered. It reads clients, saves and bookmarks alike, so a spoilt guise costs somebody their colours and never their traveller.
+
+**What others receive.** The byte that says which body also says, by its highest bit, whether nine more follow. A traveller as painted costs nothing extra.
+
+**Order.** `Traveler.set_body` clears the guise, so call `set_guise` after it. A hooded traveller shows none and keeps their own.
+
 ## 0.59 · Seasons and weather
 
 Protocol 51, archive 15. A traveller's save says nothing about weather, except `ice` in its state while they are out over a frozen lake.
@@ -324,7 +342,7 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 | File | Role |
 | --- | --- |
 | [clock.gd](../game/clock.gd) | The hour, moon, month, season and `day`, a count of world days since 1970. Months begin at the new moon |
-| [zodiac.json](../game/data/zodiac.json) | The figures: names, stars and lines. How many there are sets the length of the year |
+| [zodiac.json](../game/data/zodiac.json) | The twelve months, and a figure for each: its stars and the lines between them. How many months are listed sets the length of the year |
 | [weather.gd](../game/weather.gd) | The weather itself, and every rule that depends on it: cold, snow, ice, torches, leaves |
 | [trails.gd](../game/trails.gd) | Snow trodden into paths |
 | [motion.gd](../game/motion.gd) | `underfoot`, `footing`, `frozen`: walking in it. `thaw`, `ashore`: being fetched from a lake |
@@ -348,13 +366,22 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 
 **Paths.** A byte for each square metre, in patches of 16 m, at most 3,000 of them. A walker's stride packs four cells. `news` lists what one traveller has yet to hear within two patches, and `S_TRAILS` sends that three times a second. What they leave behind is told as gone, so a client never keeps an old one. The server alone lays them.
 
-**Stars.** One sphere, turned by a single rotation about the pole: 337 turns in 336 days. The figures and the plain stars are fixed to it, so nothing can drift apart. `fixed(sign)` works backwards from where a figure should stand on its first midnight.
+**Stars.** One sphere, turned by a single rotation about the pole: 337 turns in 336 days. The figures and the plain stars are fixed to it, so nothing can drift apart. `fixed(sign)` works backwards from where a figure should stand on its first midnight. A month with no stars draws nothing.
+
+**The plain stars** are a list too, since 24 December: `ordinary()` in star_signs.gd, about 6,440 of them in one mesh, made at start in about 40 ms. Before, sky.gdshader worked them out for every pixel from a sum that graphics chips round differently. Now each star's place and brightness come from its own number through `lot()`, in whole numbers, on the processor, so everybody has the same ones and no star depends on another. [stars.gdshader](../game/art/stars.gdshader) can only dim them: by dusk and moonlight (`clearness()`), haze, cloud and the moon standing before them, the faint first. The sky and the stars read the same thin clouds from [high_cloud.gdshaderinc](../game/art/high_cloud.gdshaderinc). A star could be added later without moving any other. `tests/weather.gd` keeps the sum of all the numbers and fails if anybody's sky would change.
+
+**Spoiler: a new star for whoever departs** (0.60.1, protocol 55). [new_stars.gd](../game/new_stars.gd), lit from one line in `Services.depart`, so whatever departing becomes can light one the same way. Nothing in the game may ever say so: no log line, resident or player's page.
+- *What it is.* Three whole numbers: two for its place on the sphere and the minute of the world it comes out. After a departure by day that is dusk. By night it is 20 to 60 seconds later, over about 25 seconds. It goes at the dawn after its second night. A night with less than an hour or so left doesn't count.
+- *Where.* It crosses the usual view 5° to 17.5° up, within two hours of its first midnight, whatever the month. So each is in that view, in the dark, for an hour or more each night. New stars keep 1.5° apart, and closer once it is crowded; at most 400, oldest out first.
+- *Who knows.* The server keeps them in `sky.json` in world-data, without names. `S_SKY` holds eight bytes a star, all that are out, sorted by place, on arrival and when the list changes. A client hears of a star only once it is out. Somebody who reads the network at night could still notice that one follows a departure, as anybody looking up could. Solo play keeps its own `sky.json` beside the save.
+
+**Names of months** are for the solo panel. `Weather.describe()` numbers them, because the server's log and console use it.
 
 **Drawing.** Eight shader globals hold it all, set when it changes. Nothing reads the screen back. Rain and snow are one mesh of 2,600 cards moved in the shader. A path is a sheet laid over the ground, one mesh to a patch. Things with plain materials get snow as an overlay, only in tiles where some lies.
 
 **Haze on glowing things.** Rain and snow bring the haze up close. The renderer lays it over a whole card, clear parts too, so a surface that adds its light (flames, sparks, water) lays its own through [mist.gdshaderinc](../game/art/mist.gdshaderinc). Without it a campfire in a snowstorm was a white square. `tests/weather.gd` checks that new ones do the same.
 
-**Arguments** for solo play and a development server: `season=winter` or `season=wolf`, `weather=clear|fair|cloudy|drizzle|storm|thunder`, `snow=30` and `cold=8`. A production server ignores the last three, and nothing sent over the network can set any of them.
+**Arguments** for solo play and a development server: `season=winter` or `month=9` (the first of spring is 0), `weather=clear|fair|cloudy|drizzle|storm|thunder`, `snow=30` and `cold=8`. A production server ignores the last three, and nothing sent over the network can set any of them.
 
 ## 0.59.2 · Puddles and thunder
 
@@ -399,7 +426,7 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **Three floors.** `HOLD` 0, `BELOW` 1 and `ABOVE` 2 in the plan. Creatures live on the lowest floor of any building, so the hold is the lowest. To move a wall, change the plan: the ship and `tests/voyage.gd` follow it. The test also measures the open floor of every room and fails if one becomes cramped again.
 
-**What the server believes.** `passage` carries four values: stage, sex, people, rats. `Wardrobe.passage` checks them for sense and they are kept as a bookmark. `land` names a body. The server accepts it only from a traveller still at sea and only if it is one of the fourteen, then gives the fixed reward if they never had it (`sailed`). Everything else aboard has no effect ashore.
+**What the server believes.** `passage` carries five values: stage, sex, people, rats and, since 0.60, the [guise](#060--looks). `Wardrobe.passage` checks them for sense and they are kept as a bookmark. `land` names a body. The server accepts it only from a traveller still at sea and only if it is one of the fourteen, then gives the fixed reward if they never had it (`sailed`). Everything else aboard has no effect ashore.
 
 **Bodies.** `Wardrobe.BODIES` lists the painted figures and `cloaked`. A snapshot sends a place in that list, so only add to its end. `FORMER` says what older bodies become. `Wardrobe.chosen` keeps `cloaked` out of a player's hands; only [admin.gd](../game/server/admin.gd) gives it. `frame.glb` holds the skeleton and clips the older resident bodies still need from the retired human.
 
@@ -435,11 +462,25 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 ## 0.56 · The System window
 
-**It asks, others do.** [system.gd](../game/system.gd) draws the window and calls the same functions as the keys: `set_view`, `set_readout`, `set_full_screen` and `quit` in [coast.gd](../game/coast.gd), `set_muted` and `set_volume` in [soundscape.gd](../game/audio/soundscape.gd). It reads their state each frame it is open, so a key and the window can't disagree. `coast.open_page("system")` opens it. It is not a tab of the traveller’s window, because six words do not fit across that, but only one of the two is ever open.
+**It asks, others do.** [system.gd](../game/system.gd) draws the window and calls the same functions as the keys: `set_view`, `set_readout` and `quit` in [coast.gd](../game/coast.gd), `set_window` and the rest in [display.gd](#061--the-window-and-the-level-of-detail), `set_muted` and `set_volume` in [soundscape.gd](../game/audio/soundscape.gd). It reads their state each frame it is open, so a key and the window can't disagree. `coast.open_page("system")` opens it. It is not a tab of the traveller’s window, because six words do not fit across that, but only one of the two is ever open.
 
 **What is kept** goes to `user://client.cfg`, `[picture]` beside `[sound]`, through `keep` in [profile.gd](../game/client/profile.gd). An online session holds its own copy of that file, so `keep` writes to both. Only the scene the game itself runs reads or writes `[picture]`: a scene built by a test does neither.
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
+
+## 0.61 · The window and the level of detail
+
+**[display.gd](../game/display.gd)** is a child of the scene, on clients only. It holds the four choices of the Graphics page and keeps them through `coast.keep_setting` under `[picture]`: `window`, `pixels`, `rate`, `detail`, and the last free window's `size` and `filled`. The old `full_screen` key is still read.
+
+**Resolution.** Godot does not change a screen's own mode. Where the game fills the screen, `share_of` works out a `scaling_3d_scale` for the main viewport. The renderer in use (`gl_compatibility`) stretches that with a plain bilinear filter; FSR and MetalFX need another renderer. The interface is drawn afterwards at full size. In a window, the choice is the window's real size in pixels.
+
+**Changing the window** goes through `arrange()`, one change at a time, and only the last wish counts. A Mac takes about a second to slide into full screen, and a window changed during the slide can be left broken. On Windows, *Borderless* is Godot's `MODE_FULLSCREEN` and *Full screen* is `MODE_EXCLUSIVE_FULLSCREEN`. Elsewhere *Borderless* is a bare window as large as the screen.
+
+**Frame rate.** Vertical sync stays on except for *No limit*. Where the display can show the chosen rate evenly, `limit()` sets the engine's own cap slightly above it and lets the display do the holding. Two clocks at the same rate drift, and lose a frame now and then.
+
+**Levels** are the table `LEVELS`. To add something to them, measure it first. The sun's shadow map costs the same at every resolution, so it is the first to go. `meadow.share` lays the first part of the same plants, and `lamps.casts` lets the nearest fire throw shadows. Levels must not hide anything a player needs to see.
+
+**Tiles in hand.** In [stream.gd](../game/world/stream.gd) a tile nearer than `MUST` is still placed at once. One with time to spare has its ground read in one frame and is placed in the next, and only one such step is taken per frame.
 
 ## 0.56 · One world
 

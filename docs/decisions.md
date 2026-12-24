@@ -165,7 +165,7 @@ Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine
 
 ## 17 December · Direction after 0.37
 
-**Creator decisions.** Stop spending on character and enemy models for now. The current models are good enough for development. Catch up on character progression, enemies, exploration and the world. The current world layout is unsatisfactory. Rebuild it more in line with the Clan Lord maps in [docs/maps](maps/), especially the area around the main settlement, without making an exact copy.
+**Creator decisions.** Stop spending on character and enemy models for now. The current models are good enough for development. Catch up on character progression, enemies, exploration and the world. The current world layout is unsatisfactory. Rebuild it more in line with the Clan Lord maps in `docs/maps` ([taken out since](#24-december--clan-lords-own-work-taken-out)), especially the area around the main settlement, without making an exact copy.
 
 **Creator idea, not yet a decision.** Set the game in the same world or island chain as Clan Lord, hundreds of years earlier, building on Puddleopedia's lore as a prequel.
 
@@ -764,6 +764,57 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
+## 24 December · The painted faces retire
+
+**Creator decision, 24 December.** "The new face models are so good that the painted ones are definitely out of place. lets remove the painted ones from the character creator." Built in 0.60.2.
+
+**Travellers who already had one** were not mentioned. They get the new face made after the same painting, and keep everything else they chose, so that nobody is left with a face nobody can pick. The host can send anyone back aboard to choose again.
+
+**The residents and shipmates** get new models too, whose looks their builder chooses. Not built yet.
+
+## 24 December · New names for the peoples
+
+**Creator decisions.**
+- **The Thoom become a frog people, the Frosk.** This carries out [the decision of 17 December](#17-december--direction-after-037). The reason: the game is "evolving into it's own special world, and I don't want it to get handicapped or held up because of being accused of copying Clan Lord's work."
+- **The Zo become the Knott.** "I like Knott. The confusion adds so much flavor and fun dialog. These are strong characters, but not always the brightest." The creator's own lines are aboard the Marigold: "Are you a Knott or not?", "You've been Knotty!!!!" and "You smell like a mountain. Not a compliment."
+- **The Fen become the Minou,** French for a kitty. In French it is also casual slang for a woman's private parts. The creator knows, and prefers it "despite the reference. It may end up working in our favor, and used as both the actual name of the race, and a slang term to demean them as being weak?" So **Minou** is the people and **minou** is an insult for somebody weak. *Recommended:* the insult is heard from others, mostly said to each other, and the Minou take it as a compliment. The game never makes the French joke.
+- **The Elves become the Alder.** One Alder, two Alders. *Where it comes from:* Danish *elle* can mean both elf and alder tree, which is how an old elf king is usually said to have become [the "Alder King"](https://en.wikipedia.org/wiki/Erlking).
+- **Human, Dwarf and Halfling stay.** The creator asked about Hume, and thought Dwarf "too iconic to change" and Halfling likely the same. Hume was set aside because Final Fantasy XI and Tactics Advance use it.
+
+- **The Frosk have three kinds of head:** common frog, bullfrog and horned frog. "Use all three kinds". One of the men keeps "the eyes pointing in different directions. I absolutely adore that detail".
+- **Crowns are for Frosk women only,** and chosen like a hairstyle. "I think that would make them more appealing for women and help differentiate a male and female frosk, and an added customizable feature". *How it is being built:* horns, skin fringes and rows of bumps in place of the old crests. The horned man gets blunt brow ridges instead of points.
+- **Hats, hoods and helmets come before ornaments.** To the session that made them: "need to be careful with some of these accessories that they don't impact hoods or other hats/helmets/headgear in the future." Whatever is worn in the hair goes away while anything is on the head.
+
+These names had a quick search each, not a trademark check. Players read them now. Files, code and saves keep `elf`, `zo`, `thoom` and `fen` until the faces are done.
+
+**Recommended, not decided.** Not only the name: a real frog's head, smooth skin, and a trade other than sailor and scholar. The painted bodies stay. The painted heads go when the new ones are done.
+
+**Clan Lord's own work was still in the repository** when this was written: two manual passages, two maps and the star patterns of the zodiac. It was [taken out later the same day](#24-december--clan-lords-own-work-taken-out).
+
+## 0.60 · Plash's mirror
+
+### Creator direction
+
+- You choose your looks in the first talk with the barber aboard ship. [The full list](looks.md) covers skin, hair, beards, faces, furs and patterns.
+- Thoom men's heads smaller, both Fen heads larger, and the Halflings' faces level.
+- Reshaped faces were "the most disappointing". New ones are tried for the Human man only before deciding.
+
+### Choices made in answering it (prototype tuning)
+
+- **Chosen colours, not a colour wheel.** [Every one was looked at on a figure](art/looks/swatches.jpg) and keeps the painted look. Nobody can turn up neon.
+- **Hair in green, teal, indigo, plum and rose** is open to everyone. Stone greys are only for Dwarves and Zo. Moonlit, birch and dusk are only for Elves.
+- **Thoom get markings and a crest colour** in place of hair.
+- **Everyone gets eye colour, a surprise, and a view at play size.** A human head is about 13 pixels tall at the usual zoom, so what looks good up close can vanish.
+- **Whoever thinks again keeps what still fits.** Skin and hair go from a Human to a Dwarf. A skin doesn't become a coat.
+- **Looks are only a picture.** They change nothing a traveller can do.
+- **Heads at 86% and 122%.** Chosen from [four sizes each](art/looks/head-sizes.jpg).
+
+### Proposals, not built
+
+- Face and skin for good once ashore. A barber in Pebblewick changes hair, beard and crest for a few glints.
+- Fen men choose cheek ruffs where others choose beards.
+- Villagers use the same colours, so that they stop sharing two faces.
+
 ## Inside, the outside is hidden
 
 **Creator direction (24 December).** Nobody inside a building should see outside. Light comes in at the windows, and the change is smooth, as at the cave. This replaces the tavern's earlier rule that the street stays visible through both exits. The tavern was the trial.
@@ -864,7 +915,7 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 
 ### Proposals, not built
 
-- Hair and skin at the barber. The painted figures carry both in one picture, so each needs its own mask first. One figure would show what it takes.
+- Hair and skin at the barber. *Colours are built in [0.60](#060--plashs-mirror).*
 - Clothes that show on painted figures. The smallest experiment is one figure with a removable cape or shirt.
 - A weaker dagger, and the first sword as something to earn.
 
@@ -1020,6 +1071,45 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
 - **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.
 
+## 24 December · Earth, Sun and Moon
+
+**Creator decisions.**
+- **Keep the three:** Earth, Sun and Moon stay under everything, though Clan Lord has them too. What they mean becomes ours.
+- **Everyone is born in debt.** Your body is on loan from the Earth, your warmth from the Sun, your dreams from the Moon. "Pretty good as a base concept. Lets keep that."
+- **Sun and Moon change places.** Fighters lean on the Earth, healers on the **Sun**, scholars on the **Moon**.
+- **Our own origin story,** and the zodiac made out of it and out of what the world has already become.
+- **A sky full of debts.** Every other star is a debtor who has lived, sending light back until the debt is paid and the star goes out. The twelve of the zodiac are the first debtors, and burn forever.
+- **The twelve as they stand,** spring first: the Bear, the Swallow, the Two Stones; the Queen, the Late Arrow, the Heron; the Axe, the Lantern, the Bell; the Antlers, the Kettle, the Wolf.
+- **Whoever departs gets a new star** for two nights of the world, somewhere in a wide patch round the month's figure, a little brighter than the rest. Everybody sees the same one, and nobody ever says why. Every other star stays fixed, so that a new one can be noticed. Both are built (0.60.1).
+- **Departing is Clan Lord's mechanic too,** and is to be talked over again.
+
+- **The lock between fighter and healer goes.** A healer may use a bow, and a fighter may carry an ember. This undoes the permanent choice of the first healer. Trainers [pull ranks across](lore.md#trainers-that-pull) from the other sides, so nothing lies idle, and a class is an area where trainers gather. Numbers are being worked out. Not built.
+
+Drafts, pictures and the list of what is still open are on the [lore page](lore.md), with spoilers. In the game so far: the twelve figures, stars that stay put, and the new star.
+
+## 24 December · Clan Lord's own work taken out
+
+**Creator decision.** The game should not be "accused of copying Clan Lord's work". Three things had been in this public repository, and the third in the game since 0.59. They were taken out on 24 December 2026:
+
+- **Two passages from its manual.** [Our notes on them, and links to the originals,](manual-inspiration.md) stay.
+- **Two maps by its players,** in `docs/maps`. [Credits and links](0.35-world-geography.md#credit-for-the-two-maps) stay.
+- **The twelve star patterns of its zodiac,** with their names and order. The months were numbered 1 to 12 and had no figures until the creator chose [new ones](#24-december--earth-sun-and-moon) later that day. The moon, seasons, weather and other stars are as they were. [Our picture of the winter sky](art/seasons.jpg) showed two of the patterns, so that part was drawn again.
+
+They are gone from today's files. The Git history still has them.
+
+## 0.61 · Graphics settings
+
+**Creator decision, 24 December.** The game may no longer fit the M1 Air at its full Retina resolution, so players choose. The unscaled game stays, as Max at the display's own resolution. Window, resolution, detail from low to max, and a frame rate lock are separate choices.
+
+**Made while building, open to change:**
+
+- **Nothing changes until somebody chooses.** The game does not guess a level from the computer.
+- **A lower resolution leaves words sharp.** Only the world is drawn smaller.
+- **Levels follow what was measured.** Each leaves out what costs most and shows least. Distance, creatures and people are the same on every level, so nobody sees danger later than a friend does.
+- **The page says what it cannot do.** A loading hitch is not cured by a frame rate lock, and a lock that would look uneven on the screen in use says so.
+
+**Proposals, not built.** Building new ground on another processor core. A lower frame rate while the game is in the background. A sharper stretch than bilinear, which needs a different renderer and new measurements on the Air.
+
 ## 0.59 · Seasons, weather and the turning sky
 
 **Creator decisions, 23 and 24 December.**
@@ -1040,13 +1130,17 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 | Before a thaw | "Add a creaking warning before it melts." A penalty was to be considered. The small one below went to `main` with it, at the creator's word, to be tried. |
 | Wind | Left to the engineer, but it shouldn’t affect movement or play. Here it only slants what falls. |
 
-**Nobody tells players any of this.** No page, resident or guide names a month or mentions the figures. The solo panel does, because it is a tool for testing. Keep it out of shared play.
+**The first figures were Clan Lord's** and were [taken out](#24-december--clan-lords-own-work-taken-out) later on 24 December. The sky has twelve again, and [they are ours](#24-december--earth-sun-and-moon). What this section says of the Rat, the Ruknee and the first patterns is how it was in between.
+
+**The other stars stay put** (creator decision, 24 December): "consistent and fixed so a new one could be observed". About four in ten used to come and go with the moonlight, and two kinds of computer might not have drawn the same ones. Now there is one list of them, worked out in whole numbers, the same everywhere. *Prototype choices:* a full moon at its highest leaves the sky 65% as clear as a dark night, so the faint ones fade and the bright ones only dim. It counts only while the moon is up. No ordinary star stands within 0.8° of a figure's own. Their places changed once, on that day.
+
+**Nobody tells players any of this.** No page, resident or guide names a month or mentions the figures. The solo panel does, because it is a tool for testing. Keep it out of shared play. The server's log and console number the months, so that whoever hosts isn't told either.
 
 **Prototype choices, open to change.**
 
 - **The Rat opens spring.** Clan Lord counts its twelve from the Rat to the Ancient and doesn't tie them to seasons, as far as its page says. Counting from spring puts the Ruknee at the start of winter. Another start is a change of order in one file.
 - **The month's figure is seen at midnight.** In Clan Lord the signs rise with the Sun, so each would be lost in daylight in its own month. Here it has to be seen.
-- **Only the star patterns and the kinds of figure** come from Clan Lord. Its personal names, stories and pictures are left out, because the repository is public. Before a wide release, ask its makers or redraw the patterns: only `zodiac.json` changes.
+- **Only the star patterns and the kinds of figure** come from Clan Lord. Its personal names, stories and pictures are left out, because the repository is public. The patterns were taken out on 24 December, and ours stand in `zodiac.json` instead.
 - **Which moment counts.** At midnight on the first night of a month, a new moon, its figure stands upright where the usual view looks, 30° west of north. Two hours later the next one stands there. A scholar has to compare the same hour, as real ones did.
 - **The pole stands 58° up,** as from northern Scotland. The figures circle it and never set. Each is lowest in the north, where the views look, and highest behind the traveller.
 - **Lines between the stars** are very faint. They can go, if finding the figures unaided is better.
@@ -1063,4 +1157,4 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Buds take the first 28 days of spring.** Leaves open over the next month, a tree at a time, so a wood is mixed for a while.
 - **A torch in hard rain** lasts 24 seconds on average, and half the light. Each try to light it there fails about six times in ten.
 
-**Proposals, not built.** A resident who swears by an old saying about the Ruknee. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Fine twigs on the bare trees of winter, as in spring.
+**Proposals, not built.** A resident who swears by an old saying about the figure that opens winter. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Fine twigs on the bare trees of winter, as in spring.

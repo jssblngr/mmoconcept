@@ -14,6 +14,7 @@ var pem := ""
 const Residents = preload("res://residents.gd")
 const Clock = preload("res://clock.gd")
 const Weather = preload("res://weather.gd")
+const NewStars = preload("res://new_stars.gd")
 var serial := 0
 
 class Conn:
@@ -39,7 +40,7 @@ class Conn:
 		mp.connected_to_server.connect(func(): state = "connected")
 		mp.connection_failed.connect(func(): state = "failed")
 		mp.server_disconnected.connect(func(): state = "closed")
-		mp.peer_packet.connect(func(_id,b): packets.append([b[0],b if b[0] in [Protocol.S_SNAPSHOT,Protocol.S_WEATHER] else Protocol.read_message(b)]))
+		mp.peer_packet.connect(func(_id,b): packets.append([b[0],b if b[0] in [Protocol.S_SNAPSHOT,Protocol.S_WEATHER,Protocol.S_SKY] else Protocol.read_message(b)]))
 		var peer := ENetMultiplayerPeer.new()
 		peer.create_client("127.0.0.1",port)
 		if dtls:
@@ -139,11 +140,11 @@ func sign_in(account: String,password: String) -> Conn:
 func passage(c: Conn):
 	# Not aboard yet: nothing to say and nowhere to land.
 	c.json(["land","zo_f"])
-	c.json(["passage",7,"f","zo",5])
+	c.json(["passage",7,"f","zo",5,"0 0 0 0 0 0 0 0 0 0"])
 	c.json(["enter","Ember"])
 	await wait(func(): return c.of(Protocol.S_VOYAGE).size()>0)
 	var berth: Dictionary = c.of(Protocol.S_VOYAGE).back()
-	check(berth.name=="Ember" and berth.voyage=={"stage":0,"sex":"","people":"","rats":0},"a new traveler starts at sea")
+	check(berth.name=="Ember" and berth.voyage=={"stage":0,"sex":"","people":"","rats":0,"guise":[0,0,0,0,0,0,0,0,0,0]},"a new traveler starts at sea")
 	check(berth.get("hour") is float and berth.hour>=0 and berth.hour<24 and berth.get("moon") is float,"and is told the hour ashore, for when they land")
 	await create_timer(.4).timeout
 	check(c.of(Protocol.S_ENTERED).is_empty() and c.of(Protocol.S_SNAPSHOT).is_empty(),"and is told nothing of the world")
@@ -151,23 +152,25 @@ func passage(c: Conn):
 	for body in ["cloaked","giant"]:
 		c.json(["land",body])
 		await create_timer(.2).timeout
-	c.json(["passage",7,"","zo",5])
-	c.json(["passage",3,"f","zo",0])
+	c.json(["passage",7,"","zo",5,""])
+	c.json(["passage",3,"f","zo",0,"0 3 0 4 0 0 2 900 7 0"])
 	# Written down at once, and there when they come back.
 	await wait(func(): return saved("Ember").get("voyage",{}).get("stage",0)==3)
 	check(saved("Ember").voyage.people=="zo" and saved("Ember").body=="human_m","only the bookmark is written")
+	check(saved("Ember").voyage.guise.map(func(n): return int(n))==[1,3,0,4,0,0,0,0,0,0],"with the colours a zo could have, and no others: %s" % [saved("Ember").voyage.guise])
 	check(c.of(Protocol.S_ENTERED).is_empty(),"a bookmark is not a landing")
 	# The pier has the world's weather, so they are told that much aboard.
 	await wait(func(): return c.of(Protocol.S_WEATHER).size()>0,4)
 	check(c.of(Protocol.S_WEATHER).size()>0,"and the weather ashore, before they land")
-	c.json(["land","zo_f"])
+	c.json(["land","zo_f","0 3 0 4 0 5 0 2 7 0"])
 	await wait(func(): return c.of(Protocol.S_ENTERED).size()>0)
-	c.json(["land","elf_m"])
-	c.json(["passage",0,"","",0])
+	c.json(["land","elf_m","0 1 0 1 0 0 0 1 0 0"])
+	c.json(["passage",0,"","",0,""])
 	await wait(func(): return c.of(Protocol.S_RECORD).size()>0)
 	await create_timer(.4).timeout
 	var after := saved("Ember")
 	check(after.body=="zo_f" and not after.has("voyage") and after.blade=="Dagger" and after.glints==4 and after.sailed,"landed once, with a dagger and four glints: %s" % [[after.body,after.get("voyage"),after.get("blade"),after.glints]])
+	check(after.guise.map(func(n): return int(n))==[1,3,0,4,0,0,0,2,0,0],"in colours a zo may have: %s" % [after.guise])
 
 # One weather for everyone (0.59). The server alone works it out, from a number
 # that stays with it, and says it to each on the way in and every two seconds.
@@ -186,6 +189,9 @@ func weathers(one: Conn,other: Conn):
 	await wait(func(): return other.of(Protocol.S_WEATHER).size()>words,4)
 	check(other.state=="connected" and one.state=="connected","saying it back does no harm")
 	forecast(other,"and nobody makes the weather but the server")
+	one_sky(one,"one traveler's sky")
+	one_sky(other,"another's")
+	check(one.of(Protocol.S_SKY).back()==other.of(Protocol.S_SKY).back(),"the same byte for byte")
 
 # What the server said last, worked out again here from the number on its disk.
 func forecast(c: Conn,label: String):
@@ -197,6 +203,17 @@ func forecast(c: Conn,label: String):
 	made.run(told.day)
 	check(made.pack()==told.pack(),label+": "+told.describe())
 	check(c.packets.all(func(p): return not number in str(p[1])) and c.auths.all(func(a): return not number in str(a)),"and the number is never told")
+
+# One sky for everyone: the stars that are out, and nothing of those to come.
+func one_sky(c: Conn,label: String):
+	check(c.of(Protocol.S_SKY).size()>0,label+": told")
+	if c.of(Protocol.S_SKY).is_empty():
+		return
+	var told: PackedByteArray = c.of(Protocol.S_SKY).back()
+	var kept: Array = JSON.parse_string(FileAccess.get_file_as_string(data+"/sky.json")).stars
+	var sky := NewStars.new()
+	check(told.size()==17 and sky.take(told.slice(1)),label+": two stars of the three, in 17 bytes, not %d" % told.size())
+	check(kept.size()==3 and sky.lit.all(func(s): return kept.any(func(k): return k.map(func(n): return int(n))==s)),label+": as they are on the server's disk")
 
 func saved(who: String) -> Dictionary:
 	var found = JSON.parse_string(FileAccess.get_file_as_string("%s/characters/%s.json" % [data,who]))
@@ -511,7 +528,9 @@ func ask(c: Conn):
 	# Walk to them from the pier: travelers arrive a little apart, so steer by the
 	# snapshot.
 	var number := 1.0
+	var steps := 0
 	for i in 1800:
+		steps = i
 		var away: Vector2 = Residents.PEOPLE[WHO].place-place(c.of(Protocol.S_SNAPSHOT).back(),"Ember")
 		if away.length()<Residents.REACH-.4:
 			break
@@ -521,7 +540,11 @@ func ask(c: Conn):
 		number += 1
 		c.json(["act",number,verb,WHO,""])
 	await wait(func(): return c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]==WHO))
-	check(c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]==WHO),"Sella greets")
+	var greeted: bool = c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]==WHO)
+	if not greeted:
+		# This has failed now and then on a busy machine (24 December) and nobody knows why yet.
+		print("After %d steps at %s; Sella is at %s" % [steps,place(c.of(Protocol.S_SNAPSHOT).back(),"Ember"),Residents.PEOPLE[WHO].place])
+	check(greeted,"Sella greets")
 	c.json(["act",number+1,"ask",WHO,"Is Ember a good name?"])
 	await wait(func(): return service.is_connection_available())
 	var body := await answer(service,"It keeps a night warm.")
@@ -572,4 +595,5 @@ func second():
 	c.json(["enter","Ember"])
 	await wait(func(): return c.of(Protocol.S_ENTERED).size()>0)
 	forecast(c,"the same weather after a restart")
+	one_sky(c,"the sky after a restart")
 	c.shut()
