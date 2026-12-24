@@ -3,7 +3,7 @@ extends RefCounted
 # SPOILERS (docs/teachers.md). The light the Moon lends: a cold blue that stands
 # on somebody and lights the way for them and everybody near. It takes no hand,
 # and it runs out. The first of it comes from the pool on the hill
-# (moonpool.gd), once a night, the same for whoever gets in.
+# (moonpool.gd), the same for whoever gets in, and again once it has worn off.
 #
 # What a traveller has of it lives in book.moon and is only ever changed where
 # the record lives. Nobody else is told more than anybody could see: how far up
@@ -17,7 +17,7 @@ static var POOL: Dictionary = DATA.pool
 static var GIFT: Dictionary = DATA.gift
 const NEVER := -1
 
-# night: the last one on which the pool gave them any. left: seconds of it they
+# night: the last one on which the pool gave them any, or NEVER. left: seconds of it they
 # still have, counted only while they are in the world. told: whether the keeper
 # has had their say about it, which happens once.
 static func blank() -> Dictionary:
@@ -52,8 +52,12 @@ static func empty_handed(book) -> bool:
 static func warm(book) -> bool:
 	return book.holding(book.TORCH)!="" or book.profession=="Healer" and book.stone and book.ember()>0
 
-static func due(book,day: float) -> bool:
-	return book.moon.night!=night_of(day)
+# Whether the pool has anything for them: not while they still have some.
+static func due(book) -> bool:
+	return book.moon.left<=0
+
+static func tonight(book,day: float) -> bool:
+	return book.moon.night==night_of(day)
 
 static func give(book,day: float):
 	book.moon.night = night_of(day)
@@ -66,7 +70,7 @@ static func wane(book,seconds: float,hour: float,day: float) -> bool:
 	if book.moon.left<=0:
 		return false
 	book.moon.left = maxf(0.0,book.moon.left-seconds)
-	if due(book,day) or Clock.dark(hour)<=0:
+	if not tonight(book,day) or Clock.dark(hour)<=0:
 		book.moon.left = 0.0
 	return book.moon.left<=0
 
@@ -92,7 +96,7 @@ static func falls_on(p: Vector2,bearers: Array) -> bool:
 
 # What the keeper says the next time they talk that same night, or nothing.
 static func scolding(book,id: String,context: Dictionary) -> String:
-	if id!=POOL.keeper or book.moon.told or not context.has("day") or due(book,context.day+context.get("hour",0.0)/24.0):
+	if id!=POOL.keeper or book.moon.told or not context.has("day") or not tonight(book,context.day+context.get("hour",0.0)/24.0):
 		return ""
 	book.moon.told = true
 	return POOL.scolds

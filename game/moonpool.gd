@@ -33,8 +33,8 @@ func within(p: Vector2,metres: float) -> bool:
 
 # night: whether this is a night for it. people: [who, where, may, warm] for
 # everybody on the ground near the pool. may: they are alive, their hands are
-# empty and it has given them nothing tonight. warm: they carry a light of their
-# own. Returns whoever has just been given some.
+# empty and nothing of its light is left on them. warm: they carry a light of
+# their own. Returns whoever has just been given some.
 func advance(dt: float,night: bool,people: Array) -> Array:
 	var given := []
 	var dim := not people.any(func(p): return p[3] and within(p[1],Moonlight.POOL.spoils))

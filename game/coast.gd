@@ -1184,7 +1184,7 @@ func shine(dt: float):
 var pool
 func steep(dt: float):
 	if pool.busy() or steps%World.LOOK_ROUND==0 and pool.within(motion.point,Moonlight.POOL.near):
-		var may: bool = fight.player.health>0 and Moonlight.empty_handed(book) and Moonlight.due(book,clock.day)
+		var may: bool = fight.player.health>0 and Moonlight.empty_handed(book) and Moonlight.due(book)
 		if pool.advance(dt,Moonlight.moonlit_night(clock.hour,clock.moon),[["you",motion.point,may,Moonlight.warm(book)]] if motion.storey==0 else []):
 			Moonlight.give(book,clock.day)
 			persist()

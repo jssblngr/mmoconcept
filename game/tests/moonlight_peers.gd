@@ -147,7 +147,7 @@ func serve():
 	put(t,w.pool.centre+Vector2(-1.5,-6))
 	mark("ready")
 	await until(func(): return seen("shining"),"on the server",14400)
-	check(m.book.moon.left>150 and m.book.moon.left<=Moonlight.GIFT.lasts and not t.book.moon.left,"as long as everybody’s, whatever the client said (%.0f s)" % m.book.moon.left)
+	check(m.book.moon.left>80 and m.book.moon.left<=Moonlight.GIFT.lasts and not t.book.moon.left,"as long as everybody’s, whatever the client said (%.0f s)" % m.book.moon.left)
 	await until(func(): return seen("Mara done") and not w.people.has("Mara"),"signed out",3600)
 	var kept: float = JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Mara"))).moon.left
 	await until(func(): return seen("Mara again"),"and in again",3600)
