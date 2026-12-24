@@ -36,7 +36,7 @@
 **Made for it here,** by [gear.py](../tools/looks/gear.py) from that branch's files:
 - The old heads are taken off. Where a painted plait or throat was one piece with the shirt, the shirt is mended and painted over.
 - Hands, arms, legs and tails take the colours and markings of today's faces.
-- The Halfling woman has a new neck, by the creator's direction: "Put the male halfling neck in its place but slimmer", "just a straight cylinder and then modeled to look like a neck". Her head sits 3.6 cm lower, on her shoulders. In the painted outfit she is as she was. [Her neck now](art/clothing/halfling-neck.jpg).
+- The Halfling woman has a new neck, by the creator's direction: "Put the male halfling neck in its place but slimmer", "just a straight cylinder and then modeled to look like a neck". Her head sits 3.6 cm lower, on her shoulders. The broad jaw shadow painted on her skin made it look bent still, so over a shirt her neck has one even tone. Her shoulders were lopsided, one of them under a kerchief that is gone: the good one is now copied to the other side. In the painted outfit she is as she was. [Her neck now](art/clothing/halfling-neck.jpg).
 - The circlet is fitted to today's skulls.
 
 ### Known flaws

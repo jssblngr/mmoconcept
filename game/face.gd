@@ -49,7 +49,9 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,inks: Array,style :
 	var name := "%s_%d" % [body,face]
 	beard = Beard.worn(body,face,beard)
 	var dye: Color = tint(body,face,inks[1] if chin==null else chin)
-	skeleton.get_node("Face").material_override = paint(name,inks,beard,dye if inks[1]!=null or chin!=null or beard>0 else null)
+	# A new neck (NECKS) has a picture of its own, without the shadow of a deep collar.
+	var neck := "_neck" if skeleton.has_meta("gear") and NECKS.has(body) else ""
+	skeleton.get_node("Face").material_override = paint(name,neck,inks,beard,dye if inks[1]!=null or chin!=null or beard>0 else null)
 	groom(skeleton,body,face,inks[1],style)
 	# Of the hair's own colour, it has to look like the hair that is beside it.
 	var hair := Hair.fitting(body,style) if Hair.fitting(body,style) else int(known(body,face).get("style",0))
@@ -349,18 +351,18 @@ static func kept(key: Array) -> Material:
 
 # One material for everybody with the same face in the same colours. beard is the style
 # worn, or 0 for the stubble it was made with, and dye is what shows of it in the skin.
-static func paint(name: String,inks: Array,beard := 0,dye = null) -> Material:
-	var key := [name,beard,dye]+inks
+static func paint(name: String,neck: String,inks: Array,beard := 0,dye = null) -> Material:
+	var key := [name,neck,beard,dye]+inks
 	var m := kept(key)
 	if m:
 		return m
 	var was: Dictionary = facts(name)
 	if inks==[null,null,null] and beard==0 and not was.has("stubble"):
-		return plain(name)
+		return plain(name,neck)
 	else:
 		var dyed := ShaderMaterial.new()
 		dyed.shader = load("res://art/painted_face.gdshader")
-		dyed.set_shader_parameter("picture",load(FACES+name+"_color.jpg"))
+		dyed.set_shader_parameter("picture",load(FACES+name+neck+"_color.jpg"))
 		dyed.set_shader_parameter("relief",load(FACES+name+"_relief.jpg"))
 		dyed.set_shader_parameter("look",load(FACES+name+"_look.png"))
 		for i in 3:
@@ -382,18 +384,18 @@ static func paint(name: String,inks: Array,beard := 0,dye = null) -> Material:
 	return m
 
 # A new head just as it was made.
-static func plain(name: String) -> Material:
-	var was := kept([name,"plain"])
+static func plain(name: String,neck := "") -> Material:
+	var was := kept([name,neck,"plain"])
 	if was:
 		return was
 	var m := StandardMaterial3D.new()
-	m.albedo_texture = load(FACES+name+"_color.jpg")
+	m.albedo_texture = load(FACES+name+neck+"_color.jpg")
 	m.normal_enabled = true
 	m.normal_texture = load(FACES+name+"_relief.jpg")
 	m.roughness = .85
 	m.metallic_specular = 0.0          # see painted_face.gdshader
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_paints[[name,"plain"]] = weakref(m)
+	_paints[[name,neck,"plain"]] = weakref(m)
 	return m
 
 static func strands(name: String,ink) -> Material:

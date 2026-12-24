@@ -7,6 +7,8 @@ fill the collar. Cutting all that away leaves holes, so only what stands free is
     the old throat          pressed a little way inside every one of the five new ones
     the collar              eased a little way outside them
 """
+from pathlib import Path
+
 import cv2
 import numpy as np
 from scipy import ndimage
@@ -26,7 +28,7 @@ ODD = {
     "human_f": dict(wide=.060),
     "zo_f": dict(wide=.075, hair=.50),
     "halfling_m": dict(cover=.035, reach=.040),
-    "halfling_f": dict(cover=.045, reach=.045, also=[((.0, .80, .0), (.12, .95, .2))]),
+    "halfling_f": dict(cover=.045, reach=.045, also=[((.0, .80, .0), (.12, .95, .2)), ((-.10, .79, .015), (.0, .92, .2))]),
 }
 # As in game/face.gd NECKS, which says what they are.
 NECKS = {"halfling_f": dict(start=.940, join=.862, to=.788, top=(.045, .061, .050), collar=(.034, .068, .064), x=.006, z=.0, low=.036)}
@@ -104,6 +106,43 @@ class Body:
         path.write_bytes(d)
 
 
+# Whose upper body is lopsided, and which side is the good one (-1: x below 0). A scarf lay on the other.
+EVEN = {"halfling_f": -1}
+FACING = .03                                             # how many metres off a place that faces quite another way counts
+
+
+def side_by_side(body, p):
+    """How much of each place on the bad side takes after the good one: the shoulder and the chest, not the arm or belt."""
+    x = -EVEN[body] * p[:, 0]
+    return smooth(.62, .70, p[:, 1]) * (1 - smooth(.125, .175, x)) * (1 - smooth(.030, .065, p[:, 2])) * (x > 0)
+
+
+def mirrored(p):
+    return p * (-1, 1, 1)
+
+
+def level(b, body, gone, at):
+    """The bad shoulder drawn onto the good one's mirror image."""
+    good = ~gone & (EVEN[body] * at[b.faces].mean(1)[:, 0] > -.01)
+    w = np.random.default_rng(1).dirichlet((1, 1, 1), 24)
+    q = np.einsum("kc,tcu->tku", w, at[b.faces[good]]).reshape(-1, 3)
+    # Outer cloth goes to outer cloth: which way a place faces counts too.
+    old = b.p
+    b.move(at)
+    face = b.normals()
+    b.p = old
+    at_face = np.zeros((b.n, 3))
+    at_face[b.key] = face
+    m = np.einsum("kc,tcu->tku", w, at_face[b.faces[good]]).reshape(-1, 3)
+    much = side_by_side(body, at)
+    i = np.nonzero(much > 0)[0]
+    d, k = cKDTree(np.c_[mirrored(q), mirrored(m) * FACING]).query(np.c_[at[i], at_face[i] * FACING])
+    much = np.where(d < .06, much[i], 0)[:, None]
+    out = at.copy()
+    out[i] += (mirrored(q[k]) - at[i]) * much
+    return out
+
+
 def smooth(a, b, x):
     t = np.clip((x - a) / (b - a), 0, 1)
     return t * t * (3 - 2 * t)
@@ -111,7 +150,7 @@ def smooth(a, b, x):
 
 def let_out(p, held, start, join, to, top, collar, x, z, low):
     """A new neck over a shirt, a shaped tube (game/face.gd let_out()). held: how much of each place follows the chest."""
-    neck = np.maximum(held, smooth(start + .012, start - .022, p[:, 1]) * smooth(z - .030, z + .004, p[:, 2]))[:, None]
+    neck = neckness(p, held, start, z)[:, None]
     much = smooth(start, to, p[:, 1])
     wide = np.array(top) + (np.array(collar) - top) * much[:, None]
     wide = wide * (1 - .45 * smooth(to, to - .030, p[:, 1]))[:, None]
@@ -291,6 +330,8 @@ def mend(body, src, colours, tone, pic, garment):
     for _ in range(14):
         at[edge] += .5 * ((line @ at) / np.maximum(count, 1)[:, None] - at)[edge]
     at = was + eased(b, edge, at - was, 3)
+    if body in EVEN:
+        at = level(b, body, gone, at)
     changed = np.linalg.norm(at - b.at, axis=1) > 1e-6
     b.move(at)
     return b, gone, lay, changed[b.key], again, rule
@@ -305,6 +346,72 @@ def sides(faces):
     out.setdiag(0)
     out.eliminate_zeros()
     return out
+
+
+def match(b, body, gone, spread, picture, relief, garment, tone):
+    """The bad shoulder painted as the good one's mirror image, dyes and all."""
+    size = garment.shape[0]
+    m = corners(spread, b, gone.astype(float), size)
+    n = len(b.tris)
+    way = spread(b.uv[b.tris].reshape(-1, 2), np.arange(3 * n).reshape(-1, 3), b.normals()[b.tris].reshape(-1, 3), size)
+    on, p = (m[..., 3] > 0) & (m[..., 4] < .1), m[..., :3]
+    much = np.zeros((size, size), np.float32)
+    much[on] = side_by_side(body, p[on])
+    want, good = on & (much > 0), on & (EVEN[body] * p[..., 0] > -.004)
+    d, i = cKDTree(np.c_[mirrored(p[good]), mirrored(way[good]) * FACING]).query(np.c_[p[want], way[want] * FACING], k=4)
+    w = 1 / np.maximum(d, .0008) ** 2
+    w = (w / w.sum(1, keepdims=True))[..., None]
+    a = much[want][:, None]
+    soft = cv2.resize(picture, (size, size), interpolation=cv2.INTER_AREA)
+    near = ndimage.distance_transform_edt(~on, return_distances=False, return_indices=True)
+    out = []
+    for x in (soft, garment, tone):
+        y = x.astype(np.float32)
+        y[want] = y[want] * (1 - a) + (x[good].astype(np.float32)[i] * w).sum(1) * a
+        out.append(y[near[0], near[1]])
+    held = np.where(want, much, 0)[near[0], near[1]]
+    big = picture.shape[0]
+    a = cv2.resize(held, (big, big), interpolation=cv2.INTER_LINEAR)[..., None]
+    a = np.minimum(1, a * 4)
+    picture = (picture * (1 - a) + cv2.resize(out[0], (big, big), interpolation=cv2.INTER_CUBIC) * a).clip(0, 255).round().astype(np.uint8)
+    a = cv2.resize(held, relief.shape[:2], interpolation=cv2.INTER_LINEAR)[..., None]
+    relief = (relief * (1 - a) + np.array([255, 128, 128], np.float32) * a).clip(0, 255).round().astype(np.uint8)
+    k = held[..., None] > 0
+    return picture, relief, np.where(k, out[1], garment).round().astype(np.uint8), np.where(k, out[2], tone).round().astype(np.uint8)
+
+
+def even_necks(body, spread):
+    """A picture of each new face for over a shirt. Its own has a broad shadow painted under the jaw, for a neck in a
+    deep collar: on a bare one that is a dark sash. Here the neck is one tone, darker only close under the jaw."""
+    from face_bodies import BODIES
+    n = NECKS[body]
+    y0 = BODIES[body]["rest"]["Head"][1]
+    for face in range(1, 6):
+        name = A / "faces" / ("%s_%d" % (body, face))
+        p, tris, uv = surfaces(Path(str(name) + ".glb"))[0]
+        im = cv2.imread(str(name) + "_color.jpg").astype(np.float32)
+        size = im.shape[0]
+        held = np.clip((y0 + .013 - p[:, 1]) / .026, 0, 1)
+        neck = neckness(p, held, n["start"], n["z"])
+        m = spread(uv, tris, np.column_stack([neck, p[:, 1], np.ones(len(p))]), size)
+        on = m[..., 2] > 0
+        # Between shapes in the picture there is nothing to weigh.
+        a = np.where(on, m[..., 0], 0).astype(np.float32)
+        a = cv2.GaussianBlur(a, (0, 0), 5)
+        clean = on & (m[..., 0] > .9) & (m[..., 1] > n["to"] + .005) & (m[..., 1] < n["to"] + .035)
+        skin = np.median(im[clean], 0)
+        w = on.astype(np.float32)
+        low = cv2.GaussianBlur(im * w[..., None], (0, 0), 12) / np.maximum(cv2.GaussianBlur(w, (0, 0), 12), 1e-3)[..., None]
+        under = 1 - .20 * smooth(n["join"] - .035, n["join"] + .012, m[..., 1])
+        want = skin * under[..., None]
+        new = want + (im - low) * .8
+        out = im * (1 - a[..., None]) + new * a[..., None]
+        cv2.imwrite(str(name) + "_neck_color.jpg", out.clip(0, 255).round().astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 88])
+
+
+def neckness(p, held, start, z):
+    """How much of each place is neck: what follows the chest, and the nape and the sides below the ears."""
+    return np.maximum(held, smooth(start + .012, start - .022, p[:, 1]) * smooth(z - .030, z + .004, p[:, 2]))
 
 
 def repaint(b, lay, gone, rule, spread, picture, relief, garment, tone):

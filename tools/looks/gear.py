@@ -10,6 +10,7 @@ the game. This writes, into game/art/painted:
     <body>_gear_look.png        green for bare skin or fur. On Thoom and Fen the fourth channel is the skin's own light with
                                 the painted markings lifted out, brought over from <body>_look.png
     <body>_gear_<pattern>.jpg   a Thoom's or Fen's markings, brought over the same way
+    faces/<body>_<n>_neck_color.jpg   for a body with a new neck: its faces with that neck in one tone
     <body>_crown.glb            the circlet, fitted to the heads of today (gear_crown.py)
     faces/<body>_gear_cut.png   which triangles are the old head and neck (face_cut.py says how it is read)
 """
@@ -25,7 +26,7 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from face_cut import colours, dots
 from gear_crown import fit
-from gear_mend import mend, repaint
+from gear_mend import EVEN, NECKS, even_necks, match, mend, repaint
 from lib import A, pic, pm
 
 SIZE = 1024
@@ -103,7 +104,11 @@ def one(job):
     b, gone, lay, moved, again, rule = mend(body, src, colours, tone / 255., None, garment[..., :3] / 255.)
     b.save(A / (name + ".glb"), moved, again)
     picture, relief, garment, tone = repaint(b, lay, gone, rule, spread, picture, relief, garment, tone.copy())
-    if lay.any():
+    if body in EVEN:
+        picture, relief, garment, tone = match(b, body, gone, spread, picture, relief, garment, tone)
+    if body in NECKS:
+        even_necks(body, spread)
+    if lay.any() or body in EVEN:
         cv2.imwrite(str(A / (name + "_color.jpg")), picture, [cv2.IMWRITE_JPEG_QUALITY, 90])
         cv2.imwrite(str(A / (name + "_relief.jpg")), relief, [cv2.IMWRITE_JPEG_QUALITY, 88])
         cv2.imwrite(str(A / (name + "_dye.png")), cv2.cvtColor(garment, cv2.COLOR_RGBA2BGRA), [cv2.IMWRITE_PNG_COMPRESSION, 9])
