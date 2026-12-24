@@ -47,13 +47,18 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 
 **Room it takes.** A figure somebody has recoloured needs one more picture of 1.4 MB on the graphics card, and 0.7 MB for a pattern. They load when first shown. The files are about 16 MB in all.
 
-**Who does what while three sessions work.** They meet on the branch `claude/zealous-hamilton-fny8lc`, which also has the weather from `main`. Merge it into your own before you wire anything. Nothing goes to `main` until the creator says so.
+**Who does what while several sessions work.** They meet on the branch `claude/zealous-hamilton-fny8lc`, which also has the weather from `main`. Nothing goes to `main` until the creator says so. On 24 December the creator found the first new Halfling "promising" and asked for two or three more sessions, each on its own people, using the same method.
 
 | Session | Does | Files it may change |
 | --- | --- | --- |
 | Colours and mirror | Joins the branches, tests the whole, reviews the others' work and recommends | Protocol, version, archive, server, wardrobe, the painted shader and masks |
-| Hair and crests | The pieces, then wiring them to the mirror and to `traveler.gd` | `game/hair.gd`, `game/art/painted/hair`, `tools/looks/hair*`, and for the wiring `guise.gd`, `guises.json` and `mirror.gd` |
-| Faces | Five for every body: both Halflings, then the creator looks, then the rest. Thoom and Fen last | `game/face.gd`, `game/art/painted/faces`, `tools/looks/face*`, and the `faces` list in `guises.json` |
+| Hair and crests | The pieces, crests, hair on the painted heads, the hairstyle row in the mirror | `game/hair.gd`, `game/art/painted/hair`, `tools/looks/hair*`, `mirror.gd` |
+| Faces, the lead | The builder. Both Halflings, the Dwarf woman, the rest of the Human men. Hair on the new faces | `game/face.gd`, `game/art/painted_face.gdshader`, `tools/looks/face*`, its own bodies' files |
+| Faces: Human woman | Five faces | Only that body's own files |
+| Faces: Elves | Five for each | Only those bodies' own files |
+| Faces: Zo | Five for each | Only those bodies' own files |
+
+The Dwarf man's faces wait for the beards. Thoom and Fen need another approach, because there is no free anatomy to start them from. **Each new session makes one face and has it looked at before the other four.** A fault in the builder goes to the lead, so that nobody works from a builder of their own.
 
 **What the creator thinks of the painted faces,** 24 December: "they're detailed, but yes - editing them made them poor. Lets see how the new method with the new face dev does." So don't cut or patch the painted heads any further. New faces are built from anatomy, as the first three men were, and aim for the painting's detail. Whether the painted faces are ever retired waits until the creator has seen the new ones. *Recommended:* make one of each body's five the painted person remade.
 
