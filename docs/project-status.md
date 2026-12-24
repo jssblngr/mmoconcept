@@ -41,6 +41,8 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 
 [Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
 
+In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
 ## Blows that land · 23 December
 
 **Creator direction.** "Add feedback when you hit an enemy, so it sounds like the weapon connecting. Currently every swing sounds like it wiffs and misses. Also a blood splatter."
