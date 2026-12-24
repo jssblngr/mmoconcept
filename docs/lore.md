@@ -377,17 +377,22 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 3. **They may be the main force that makes soldiers and knights,** who venture into the Blackspruce, towards the mountains and further inland.
 4. **Most of Pebblewick doesn't want to be linked with them,** and so nobody there says what the lighthouse is.
 5. **The deeper into the Blackspruce, the likelier you meet a wisp of one of the Sun's knights.** Nobody ever says whose wisps they are, but it's "hard not to figure it out with the talk of those crusader like knights dying in those woods".
-6. **Not "Early Risers".** The name should go deeper and fit our world.
+6. **They are the Requited.** "They do feel they are loved in return, by the sun. But Requited sounds more like an order of knights."
+7. **"She's quit"** is what they say when one of them falls. They might ask you: "Are you Requited?" And jokes may be made of it: "I quit the Requits. Things got... strange."
 
 ### Proposals
 
-*Name, proposed: the **Quittance**.* An old word, in English since the 14th century, for being released from a debt, and also for the receipt that proves it. Further back it comes from the Latin for a quieting. So it grows colder the longer you look, as they do.
-- *In Pebblewick:* "the Quits". "Oh, them. They're quits with the Sun. Lovely people. We've a lighthouse."
-- *They themselves:* the Quittance, and somebody who has given it all back "is quit". They say it smiling.
-- *Nobody ever explains the last meaning.* It's there for whoever looks it up.
-- *Also possible:* **the Requited**, since to requite is to pay back, and it sounds like being loved in return. **The Unowing**, plainer. A quick search found no game or book with a people called the Quittance or the Requited. It wasn't a thorough one.
+**What the name does.** To requite is to pay back, and also to love in return. They mean both.
+- *Everybody else is unrequited.* They say it with real pity. "Oh, you poor unrequited thing. Come in, come in."
+- *"Are you Requited?"* is how they greet you, and it sounds like a question about your love life. Pebblewick has a few answers ready. Nib: "Not since the harvest dance."
+- *In Pebblewick* they're "the Requits". "Oh, them. Lovely people. We've a lighthouse."
+- *Somebody who got out,* working idea: a man at Mab's fire, wearing three blankets, who won't sit by the door. "I quit the Requits. Things got... strange." How strange? "Are you going to finish that tea?"
 
-**What they believe.** Your warmth is on loan from the Sun. Everybody else gives it back a little every evening, and the rest when they die. The Quittance thinks that's rude. They'd like to give it all back now, and they'd love to help you do the same.
+**The saddest thing about them** is in the story that every child knows. When the Nobody came to borrow, the Sun said: "A little back every evening will do." She never asked for all of it. She doesn't know they're coming. So of everybody on the island they are the ones who aren't requited. *No one says this either.* It's there for whoever puts the two together.
+
+*Turned down:* Early Risers, the Quittance. A quick search found no game or book with a people called the Requited. It wasn't a thorough one.
+
+**What they believe.** Your warmth is on loan from the Sun. Everybody else gives it back a little every evening, and the rest when they die. The Requited think that's rude. They'd like to give it all back now, and they'd love to help you do the same.
 
 **Why they go inland.** The Sun comes up behind the mountains, on the far side of the Blackspruce. So that's where she lives, and somebody ought to go and hand it back at the door. In between lies the darkest forest on the island, full of trees that take her light and keep it. Nobody has ever come back from the mountains. "Well, no," they say, delighted. "Would you?"
 
@@ -400,11 +405,11 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 | **When you look closer** | Behind the outpost some of them sit in a row, facing east, in the frost, in their shirts. They don't shiver. "They're nearly quit. Don't they look well? Don't put anything round them, please" |
 | **At the bottom** | They refuse the Earth's statue, so their fallen have nowhere to come back to. **The wisps in the Blackspruce are their own knights,** and there are more of them the deeper you go. They come towards you and shy away again because they've forgotten what they wanted. The outpost knows. Nobody says so |
 
-**What they do with Paladins.** Everybody on the island asks a price. The Quittance doesn't. Plate, amber, training: "Oh, we don't *lend*." In a world where all things are on loan that should be the first warning. Then come small favours: leave your blanket here, give up your supper, stand the dawn watch, don't let the healer fuss. None of it is unreasonable. It's only that each is a little more than the last.
+**What they do with Paladins.** Everybody on the island asks a price. The Requited don't. Plate, amber, training: "Oh, we don't *lend*." In a world where all things are on loan that should be the first warning. Then come small favours: leave your blanket here, give up your supper, stand the dawn watch, don't let the healer fuss. None of it is unreasonable. It's only that each is a little more than the last.
 - **A Paladin needn't believe a word of it.** You can take the plate and keep your blanket. They're never angry. They're disappointed, warmly.
 - **One of them has doubts,** an old knight, the only old one there. *Working name Osric.* He sleeps with a blanket and asks you not to mention it. He's the one who trains you well enough to come home.
 
-**Healers aren't theirs,** though both belong to the Sun. A healer keeps people warm and here. To the Quittance that only makes the debt longer: "You had him so nearly quit, dear." Raise one of them and they thank you very politely, and are sad all day.
+**Healers aren't theirs,** though both belong to the Sun. A healer keeps people warm and here. To the Requited that only makes the debt longer: "You had him so nearly quit, dear." Raise one of them and they thank you very politely, and are sad all day.
 
 **The free lights.** The one in Pebblewick's lighthouse is the first. They'd like to give one to every settlement, for nothing. No more dark, isn't that kind? But the Moon lends dreams, and he only comes round at night. Cobb gets up in the night and stands looking at the lamp. He thinks it's his knees. *He hasn't had a dream since they put it in.* That can be the long story between the Sun's followers and the scholars, and nobody needs to see it coming.
 
@@ -431,9 +436,11 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 A new resident who seems to be autistic and doesn't talk with anybody, but mumbles about the time, the season or the zodiac. It's random, and you can't interact with him. He says innocent and endearing things and wanders about without any aim. He lives in Chum's house.
 
+He's always right, and may have the most to say of anybody in the game, though at random. A few people here and there may call him **Saint Tibb**.
+
 ### Proposals
 
-*Working name: **Tibb**. "Saint Tib's Eve" is an old way of saying a day that isn't in any calendar. Chum's younger brother, and a dwarf like him.*
+*His name is **Tibb**, which the creator likes. "Saint Tib's Eve" is an old way of saying a day that isn't in any calendar. Chum's younger brother, and a dwarf like him.*
 
 **He is always right.** Nobody on the island has a clock. He doesn't need one. What he mumbles is drawn at random, but only from what is true just then: the hour, the moon, the season, the figure in the sky. Nobody in the world remarks on it. Somebody who sits by the river long enough will.
 
@@ -455,6 +462,11 @@ A new resident who seems to be autistic and doesn't talk with anybody, but mumbl
 - Edda, who stops everybody: "He goes through. He's never once asked and I've never once minded."
 - Gil: "Sat with him a whole night, my first week back from the fort. Best company I've had."
 - Chum again: "He says the duck's paid. So the duck's paid. I've crossed it out."
+
+**Saint Tibb.** Said in passing, by people far from the bridge who have only met him once or heard of him. Never by Chum, who'd be embarrassed. Nobody means that he works wonders. They mean that you feel better after standing next to him.
+- Mab: "Bring a coat. Saint Tibb was on about the river."
+- Corrie: "I'll do it on Saint Tibb's day." Which day is that? "Ask him. He'll know."
+- Marra: "My mother swore by Saint Tibb. I said he's thirty, Mother. She said that proves it."
 
 **Open: the new star.** When somebody has gone to ground and their star is up, he could say "One more tonight." Nothing else. It would be the only hint anywhere in the game.
 
@@ -483,6 +495,6 @@ A new resident who seems to be autistic and doesn't talk with anybody, but mumbl
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **[The Sun's followers](#the-suns-followers):** their name, and the free lights.
+3. **[The Sun's followers](#the-suns-followers):** the free lights, and who got out.
 4. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
