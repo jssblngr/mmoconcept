@@ -1374,7 +1374,7 @@ balance.gd checks it under `afterwards`: eighteen ways to be mended or raised ar
 
 To take pictures: `tests/residents_views.gd` and `tests/tibb_views.gd`. [How somebody's look is written](data-files.md).
 
-**Linux, Godot 4.7.2, isolated saves, with the bar and 0.63 from `main` in it:** 0 failures in 55 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, bar, cast (2,740 checks), mayor, tibb, needs, lighthouse, ember, indoors, roads, toll, tiles and chunking.
+**Linux, Godot 4.7.2, isolated saves, with the bar and 0.63 from `main` in it:** 0 failures in 58 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, bar, cast (2,740 checks), mayor, tibb, needs, lighthouse, ember, indoors, roads, toll, tiles and chunking.
 
 **`hands` fails twice, and does so on `main` (0d6b5f4b) too.** Ten people together no longer fit in one message: 1,400 bytes, where the test allows 1,350. The server copes, because works get only the room that is left and take turns. And eight busy works add 0.4 ms to a tick here, where the test allows 0.3. Run side by side, both versions took about the same.
 
