@@ -53,7 +53,7 @@ The words of the stories, the star patterns and whatever is called an idea below
 **Rock or cheese.** Halflings are quite sure. *In the game on this branch:*
 - Tam, on his tower, under a full moon: "That's a rock. That's a rock. That's cheese."
 - Mab: "It's a cheese, you know. Up there." The monk: "It's a rock. I've been a good deal nearer to it than you." Mab: "Did you take a knife?"
-- *A draft for Pip,* who is a halfling and looks after the eggs: "It's laying again. ... Cheese doesn't lay eggs. I've thought about that a good deal."
+- Pip, who is a halfling and ought to know, isn't sure: "People say they're rocks. Well, so's the moon. Unless it's cheese." *(The ending is the creator's.)*
 
 ## What the stars are
 
@@ -924,7 +924,7 @@ On his way back to the pier it's the same, the other way round.
 
 **The way to Pip,** by the creator's word on 24 December. "There's some faint rocks under the water creating a path to Pip, but only when there's some moonlight. You can't cross the water there during the day, and you can't cross during a new moon. The rocks remain faint, even during a full moon, but are visible for exploring players." So the Moon lends the way as well, and takes it back every morning. The two flat stones on the shore no longer do anything. They stay, because they're older than whoever forgot what they were for.
 - *A torch doesn't hide the rocks.* Asked and agreed with the creator on 24 December, who had just crossed on their Mac with one in hand: "it's fine as long as you agree". A torch is only fire. A [lamp of the Requited](#the-free-lamps) is the Sun's own light, and that does drown them, as long as you're holding it. The pool itself still wants empty hands.
-- *What Pip does all night.* The eggs aren't for healers any more, so they needn't "learn the sound of a heartbeat". From the next version on: "Shh. The moon is laying eggs. I turn each one in this pool, so both sides get some moon. It's like toast, only colder." And now and then: "People say they're rocks. Well, so's the moon." The creator: "Pip turning rocks over in a pool of water is the most wacky insane stuff ever, I love it lol."
+- *What Pip does all night.* The eggs aren't for healers any more, so they needn't "learn the sound of a heartbeat". From the next version on: "Shh. The moon is laying eggs. I turn each one in this pool, so both sides get some moon. It's like toast, only colder." And now and then: "People say they're rocks. Well, so's the moon. Unless it's cheese." The creator: "Pip turning rocks over in a pool of water is the most wacky insane stuff ever, I love it lol."
 - *What stays, by the creator's wish:* asked for one, Pip says "They used to go to anybody with a kind face, and that was a mistake." So the old moonstones have happened, and something about them went wrong. Nobody says what. *It's a loose thread on purpose, for a scholar to pull at some day.*
 - *In the pool* you glow for a few minutes, and may get in again when it has worn off. Players may joke that it's radioactive. That's fine.
 - *The first nine ranks* with Pip only make it last longer, five minutes at most. "The first who train this may think that's all it does." At the tenth it's yours.
