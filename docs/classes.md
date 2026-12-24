@@ -1354,7 +1354,7 @@ Everything below that isn't in these words is proposed.
 
 **What you're told.** Never a number, and no bar that fills.
 - Early on a line every few minutes. Later about once an evening, or the last steps would be silent for weeks: the hundredth alone is 22 hours.
-- *Drafts, for the lore session:* "That went better. You couldn't say why." · "You reached for the right one without looking." · "You've stopped counting." · "Somebody's watching your hands."
+- **The lines are written,** by the lore session: ten for any craft, two for each of the seven, and those for the thresholds. They're in [the lore](lore.md), "What you notice when you get better at a craft". Beside them: "That went better. You couldn't say why." · "You reached for the right one without looking." · "You've stopped counting." · "Somebody's watching your hands."
 
 **At a Hand and at a Maker you have to go and see somebody.** "You've got as far as you'll get by yourself." The teacher wants **one piece, made by your own hand while they look on.** That's what a masterpiece used to be. If it isn't good enough, you've lost the iron and an evening.
 
@@ -1377,7 +1377,7 @@ Everything below that isn't in these words is proposed.
 **More than half of what's made has nowhere to go.** By [the plan's own budget](crafting/trade.md#a-first-budget) the field uses up 31% of all work and the towns 14%. The rest was meant for tools and gear that lasts. With a grind far more is made, and nobody needs four hundred axe heads. So:
 
 1. **Practice is made of things the island eats:** nails, boards, charcoal, rope, salt, soap, lamp oil. Not daggers. Each craft needs one such thing at every depth.
-2. **Great works are the big mouth.** In a world of 20 people about 20 hours of work a week are left over. A pier, a road, a palisade can swallow 160 hours in two months, and then it stands there with everybody's name on it. *A grind that builds something.*
+2. **Great works are the big mouth.** In a world of 20 people about 20 hours of work a week are left over. A pier, a road, a palisade can swallow 160 hours in two months, and then it stands there with everybody's name on it. *A grind that builds something.* **A first one waits in the lore,** from the creator's own story: hauling wood to keep Cobb's old fire burning, once the free lamps go dark.
 3. **The town's shelf pays less as it fills,** so nobody lives off selling nails to a resident.
 4. **Whoever buys their wood gets there sooner.** So somebody who only fells trees can live off those who want to be Masters.
 
