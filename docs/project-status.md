@@ -87,7 +87,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 The world's first winter begins at 09:20 UTC on 24 December 2026.
 
-- **The sky** is one sphere turning about a fixed point in the north: 15° an hour, about 1° further each night, one figure further each month, and exactly back after a year. At midnight on a month's first night its figure stands upright in the usual view. The same one opens every winter. Seen from high ground that falls away to the north, on a dark clear night, by standing still.
+- **The sky** is one sphere turning about a fixed point in the north: 15° an hour, about 1° further each night, a twelfth of the way round each month, and exactly back after a year. There is a place in it for a figure to each month, upright in the usual view at midnight on the month's first night. Those places are empty now. Seen from high ground that falls away to the north, on a dark clear night, by standing still.
 - **Clouds** cast shadows that cross the land. Everyone sees the same ones.
 - **Leaves** turn and fall everywhere. Grass goes to straw. In spring the trees [bud before they leaf](art/spring.jpg): only buds in the first month, small bright leaves in the second, full leaf by the third. Spruce and pine stay green all year.
 - **Snow** slows, slides and shuts steep slopes. Roads are never closed.
@@ -95,7 +95,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 - **Bare lake ice** slides you 12 metres after you let go. On grass it is 1.6.
 - **Torches** go out in the rain, sooner in harder rain, and may not light again at once. Snow does them no harm.
 
-**The twelve figures are Clan Lord's,** star for star and in its order, as the creator asked: Rat, Cat, Healer in spring; Foxweir, Rooster, Warrior in summer; Pig, Centaur, Mystic in autumn; Ruknee, Shredders, Ancient in winter. So **the Ruknee opens every winter.** They are in [zodiac.json](../game/data/zodiac.json). [What was found](puddleopedia.md#the-solar-zodiac)
+**The sky has no figures now.** The first twelve were Clan Lord's, star for star and in its order. They were [taken out later on 24 December](decisions.md#24-december--clan-lords-own-work-taken-out) at the creator's wish, and new ones are the creator's to choose. Until then the months are numbered 1 to 12 in [zodiac.json](../game/data/zodiac.json), three to a season, spring first. Nothing else changed: the year, the moon, the seasons, the weather and the other stars are the same, and so are the version and protocol.
 
 **The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
 
@@ -104,15 +104,15 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 **Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
 1. Pull in GitHub Desktop. Let Godot import, press **F5**, then **W**.
 2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
-3. *Rat · spring*, then **F9**, *The Southern Forest*: buds. *Cat · spring*: first leaves. *Centaur · autumn*: colours. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
-4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
+3. *Month 1 · spring*, then **F9**, *The Southern Forest*: buds. *Month 2 · spring*: first leaves. *Month 8 · autumn*: colours. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
+4. *Month 10 · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
 5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round. Far out, choose *Cold: As it comes*. Do it again and quit the game out there instead, then start it.
-6. *Ruknee · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
+6. *Month 10 · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
 7. For a horizon by day: **F9**, *The bluff over the cove* or *The sea from the North Moor*, and stand still.
 
 **Played by the creator on the M1 Air,** 24 December: performance is "still great", and rain, wind and snow "all sound great". Spring had full-sized leaves too early, which is changed above and not yet seen by the creator.
 
-**Still to judge.** Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain?
+**Still to judge.** Is snow slow enough to matter and not a chore? Is the ice fun? How plain the lines between the stars should be waits for new figures.
 
 [Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
 

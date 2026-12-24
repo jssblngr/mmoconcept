@@ -58,14 +58,21 @@ func unix(said: String) -> float:
 	return Time.get_unix_time_from_datetime_string(said)
 
 func calendar():
-	check(Clock.SIGNS.size()>=4 and Clock.SIGNS.size()%4==0,"the figures divide into four seasons")
-	check(Clock.YEAR==Clock.MONTH*Clock.SIGNS.size(),"a year is one month for each figure")
+	check(Clock.SIGNS.size()>=4 and Clock.SIGNS.size()%4==0,"the months divide into four seasons")
+	check(Clock.YEAR==Clock.MONTH*Clock.SIGNS.size(),"a year is every month once")
+	var drawn := 0
 	for sign_ in Clock.SIGNS:
+		# A month without a figure has no stars and no lines.
+		if sign_.stars.is_empty():
+			check(sign_.lines.is_empty(),sign_.name+" has no lines without stars")
+			continue
+		drawn += 1
 		var joined := {}
 		for line in sign_.lines:
 			joined[int(line[0])] = true
 			joined[int(line[1])] = true
 		check(joined.size()==sign_.stars.size() and joined.keys().max()==sign_.stars.size()-1,sign_.name+" has every star on a line")
+	check(Signs.drawn().get_surface_count()==(1 if drawn else 0),"only the figures there are get drawn")
 	check(Clock.season(0)=="spring" and Clock.season(Clock.YEAR*.3)=="summer" and Clock.season(Clock.YEAR*.6)=="autumn" and Clock.season(Clock.YEAR-1)=="winter","four seasons, spring first")
 	# The months keep to the moon for good.
 	for n in [0,7,500,9000]:

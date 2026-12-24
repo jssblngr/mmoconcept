@@ -165,7 +165,7 @@ Prototype tuning gives Kest five, Orla six, Bram seven, Ena eight and Tovin nine
 
 ## 17 December · Direction after 0.37
 
-**Creator decisions.** Stop spending on character and enemy models for now. The current models are good enough for development. Catch up on character progression, enemies, exploration and the world. The current world layout is unsatisfactory. Rebuild it more in line with the Clan Lord maps in [docs/maps](maps/), especially the area around the main settlement, without making an exact copy.
+**Creator decisions.** Stop spending on character and enemy models for now. The current models are good enough for development. Catch up on character progression, enemies, exploration and the world. The current world layout is unsatisfactory. Rebuild it more in line with the Clan Lord maps in `docs/maps` ([taken out since](#24-december--clan-lords-own-work-taken-out)), especially the area around the main settlement, without making an exact copy.
 
 **Creator idea, not yet a decision.** Set the game in the same world or island chain as Clan Lord, hundreds of years earlier, building on Puddleopedia's lore as a prequel.
 
@@ -777,7 +777,7 @@ These names had a quick search each, not a trademark check. Players read them no
 
 **Recommended, not decided.** Not only the name: a real frog's head, smooth skin, and a trade other than sailor and scholar. The painted bodies stay. The painted heads go when the new ones are done.
 
-**Still Clan Lord's, in a public repository.** The [two manual passages](manual-inspiration.md), the [maps](maps/) and the twelve star patterns of the zodiac. *Recommended:* take out or redraw them before the game is shared widely. Taking them out of today's files leaves them in the Git history.
+**Clan Lord's own work was still in the repository** when this was written: two manual passages, two maps and the star patterns of the zodiac. It was [taken out later the same day](#24-december--clan-lords-own-work-taken-out).
 
 ## 0.60 · Plash's mirror
 
@@ -1011,6 +1011,16 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
 - **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.
 
+## 24 December · Clan Lord's own work taken out
+
+**Creator decision.** The game should not be "accused of copying Clan Lord's work". Three things had been in this public repository, and the third in the game since 0.59. They were taken out on 24 December 2026:
+
+- **Two passages from its manual.** [Our notes on them, and links to the originals,](manual-inspiration.md) stay.
+- **Two maps by its players,** in `docs/maps`. [Credits and links](0.35-world-geography.md#credit-for-the-two-maps) stay.
+- **The twelve star patterns of its zodiac,** with their names and order. The months are numbered 1 to 12 and have no figures until the creator has new ones. The moon, seasons, weather and other stars are as they were. [Our picture of the winter sky](art/seasons.jpg) showed two of the patterns, so that part was drawn again.
+
+They are gone from today's files. The Git history still has them.
+
 ## 0.59 · Seasons, weather and the turning sky
 
 **Creator decisions, 23 and 24 December.**
@@ -1030,13 +1040,15 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 | A thaw under somebody | They are moved to the nearest shore, "rescued by a mysterious force". It must hold for very large lakes, and for whoever logs off on the ice or on an island in it. |
 | Wind | Left to the engineer, but it shouldn’t affect movement or play. Here it only slants what falls. |
 
+**The figures are gone since later on 24 December,** at [the creator's wish](#24-december--clan-lords-own-work-taken-out), because they were Clan Lord's. New ones are the creator's to choose. What this section says of the Rat, the Ruknee and the star patterns is how it was until then.
+
 **Nobody tells players any of this.** No page, resident or guide names a month or mentions the figures. The solo panel does, because it is a tool for testing. Keep it out of shared play.
 
 **Prototype choices, open to change.**
 
 - **The Rat opens spring.** Clan Lord counts its twelve from the Rat to the Ancient and doesn't tie them to seasons, as far as its page says. Counting from spring puts the Ruknee at the start of winter. Another start is a change of order in one file.
 - **The month's figure is seen at midnight.** In Clan Lord the signs rise with the Sun, so each would be lost in daylight in its own month. Here it has to be seen.
-- **Only the star patterns and the kinds of figure** come from Clan Lord. Its personal names, stories and pictures are left out, because the repository is public. Before a wide release, ask its makers or redraw the patterns: only `zodiac.json` changes.
+- **Only the star patterns and the kinds of figure** come from Clan Lord. Its personal names, stories and pictures are left out, because the repository is public. The patterns were taken out on 24 December. New ones change only `zodiac.json`.
 - **Which moment counts.** At midnight on the first night of a month, a new moon, its figure stands upright where the usual view looks, 30° west of north. Two hours later the next one stands there. A scholar has to compare the same hour, as real ones did.
 - **The pole stands 58° up,** as from northern Scotland. The figures circle it and never set. Each is lowest in the north, where the views look, and highest behind the traveller.
 - **Lines between the stars** are very faint. They can go, if finding the figures unaided is better.
@@ -1050,4 +1062,4 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Buds take the first 28 days of spring.** Leaves open over the next month, a tree at a time, so a wood is mixed for a while.
 - **A torch in hard rain** lasts 24 seconds on average, and half the light. Each try to light it there fails about six times in ten.
 
-**Proposals, not built.** A resident who swears by an old saying about the Ruknee. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Ice that creaks a while before it goes, so that people far out can turn back. Fine twigs on the bare trees of winter, as in spring.
+**Proposals, not built.** A resident who swears by an old saying about the figure that opens winter. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Ice that creaks a while before it goes, so that people far out can turn back. Fine twigs on the bare trees of winter, as in spring.

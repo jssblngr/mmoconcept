@@ -1,6 +1,9 @@
 extends Node3D
 
 # The stars, and the figures of the year among them (0.59, data/zodiac.json).
+# There are no figures now. The first twelve were taken out on 24 December 2026
+# (docs/decisions.md), and what follows about them waits for the creator's own.
+# The other stars are the sky's (sky.gdshader) and turn as they did.
 #
 # The sky turns as a real one does (creator decision: as accurate as we can
 # make it). All of its stars are fixed to one sphere, which goes round a pole in
