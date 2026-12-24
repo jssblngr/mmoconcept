@@ -364,6 +364,7 @@ def mesh(cell=.12, of=None):
     t = t[~low]
     use, back = np.unique(t, return_inverse=True)
     p, t = p[use], back.reshape(-1, 3)
+    p, t = welded(p, t, cell * .22)
     p = eased(p, t)
     # Mirror and sew.
     k = len(p)
@@ -372,6 +373,27 @@ def mesh(cell=.12, of=None):
     p = np.r_[p, p[~on] * [-1, 1, 1]]
     t = np.r_[t, other[t][:, ::-1]]
     return p, t
+
+
+def welded(p, t, short):
+    """The grid leaves slivers where the surface passes close by one of its corners. They catch the light wrongly as soon
+    as a face is moved, so the shortest edges are drawn together."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    for _ in range(3):
+        e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]])
+        e = e[np.linalg.norm(p[e[:, 0]] - p[e[:, 1]], axis=1) < short]
+        if not len(e):
+            break
+        n, of = connected_components(coo_matrix((np.ones(len(e)), e.T), (len(p),) * 2), False)
+        count = np.bincount(of, minlength=n)
+        q = np.stack([np.bincount(of, p[:, k], n) for k in range(3)], 1) / count[:, None]
+        q[np.unique(of[p[:, 0] == 0]), 0] = 0                       # what is on the middle line stays on it
+        t = of[t]
+        t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 2] != t[:, 0])]
+        p = q
+    use, back = np.unique(t, return_inverse=True)
+    return p[use], back.reshape(-1, 3)
 
 
 def eased(p, t, rounds=20):

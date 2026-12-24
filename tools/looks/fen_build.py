@@ -100,8 +100,7 @@ def form(name):
     # The eyeballs go through the same moves, so that the lids stay close on them.
     eb, _, ef = ball()
     eyes = np.concatenate([eb, eb * [-1, 1, 1]])
-    en = np.concatenate([eb - A.EYE, (eb - A.EYE) * [-1, 1, 1]]) / A.EYE_R
-    p = person(name, np.r_[c, eyes], np.r_[ear, np.zeros(len(eyes))], np.r_[n, en])
+    p = person(name, np.r_[c, eyes], np.r_[ear, np.zeros(len(eyes))], np.r_[n, eyes * 0])
     p, eyes = p[:len(c)], p[len(c):]
     p = collared(name, p, c)
     d = A.CACHE / name
@@ -581,8 +580,7 @@ def game(name):
         base[0] += len(v)
     eb, flat2, ef = ball(4, 18, 64)
     q = np.concatenate([eb, eb * [-1, 1, 1]])
-    en = np.concatenate([eb - A.EYE, (eb - A.EYE) * [-1, 1, 1]]) / A.EYE_R
-    eye = person(name, np.r_[c[:1], q], np.zeros(len(q) + 1), np.r_[fine_n[:1], en])[1:] if not who["shape"] else moved_eyes(name, q, en)
+    eye = moved_eyes(name, q)
     for i, side in enumerate((1, -1)):
         v = eye[i * len(eb):(i + 1) * len(eb)]
         # Both eyes keep the painted glint on the same side: the right one is not a mirror image.
@@ -601,7 +599,7 @@ def game(name):
             j = tree.query([8.05 * side, 2.35, -9.9])[1]
             o = np.array([.80 * side, -.10, .55])
             for v, ff, uu, n_ in gem(p[j] + o / np.linalg.norm(o) * .30, o, kind):
-                add(v, ff if side > 0 else ff, uu, n_, .3, side, 1.)
+                add(v, ff, uu, n_, .105, side, 1.)                    # goes half the way with a twitching ear, or it would slip into the skull
     v, f = np.concatenate(V), np.concatenate(F)
     at, side, on = (np.concatenate([e[i] for e in E]) for i in range(3))
     cu, nn, tan = np.concatenate(U), np.concatenate(NN), np.concatenate(TT).copy()
@@ -618,7 +616,7 @@ def game(name):
     say("%d triangles, %d corners in all" % (m, n))
 
 
-def moved_eyes(name, q, normal):
+def moved_eyes(name, q):
     """The small eyeballs through the same moves as the fine ones: carried by the nearest fine places."""
     z = np.load(A.CACHE / name / "form.npz")
     eb = ball()[0]

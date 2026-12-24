@@ -104,7 +104,7 @@ class Head:
         share = q[:, 3] if q.shape[1] > 3 else np.ones(len(q))
         d, i = cKDTree(q[:, :3]).query(np.c_[np.abs(self.c[:, 0]), self.c[:, 1:]] if not side else self.c * [side, 1, 1], workers=-1)
         go = np.array([0, 0, 1.]) * .35 + self.n                          # the walls of lids and lips go with the skin about them
-        self.p += go / np.linalg.norm(go, axis=1)[:, None] * (np.exp(-(d / reach) ** 2) * share[i] * much)[:, None] * (1 - self.ear)[:, None]
+        self.p += go / np.linalg.norm(go, axis=1)[:, None] * (np.exp(-(d / reach) ** 2) * share[i] * much)[:, None] * (1 - self.ear)[:, None] * (np.abs(self.n).sum(1) > 0)[:, None]        # an eyeball has no skin (no normal) and stays
 
     def skull(self, much, side=0):
         w = step(self.c[:, 2], 1.5, -6) * step(self.c[:, 1], -9.5, -3)

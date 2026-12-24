@@ -112,8 +112,8 @@ def finish(k, t, pale=.95, ear=.0):
     t = lay(t, .5 + .8 * (pale - .5), .62 * k.brow)
     t = lay(t, .5 + .8 * (pale - .5), .60 * k.pouch)
     # Ears: dark behind with their pale eye, pale within, a dark line round the rim.
-    ring = np.hypot((k.at - .47) / .155, (k.s - .04) / .47) + .10 * k.rough
-    back = lay(np.full(len(t), ear), .96, step(ring, 1.12, .92) * step(ring, .42, .58))
+    ring = np.hypot((k.at - .46) / .180, (k.s - .02) / .55) + .10 * k.rough
+    back = lay(np.full(len(t), ear), .96, step(ring, 1.12, .92) * step(ring, .40, .54))
     t = np.where(k.back, lay(back, t, .75 * step(k.at + .06 * k.rough, .12, -.06)), t)
     edge = np.maximum(step(np.abs(k.s) + .05 * k.rough, .80, .96), step(k.at + .04 * k.rough, .84, .93))
     hollow = np.exp(-((k.s - .22 + .12 * k.rough) / .24) ** 2 - ((k.at - .47 + .03 * k.rough) / .13) ** 2)
@@ -159,9 +159,9 @@ def coats(k):
         for hx in zs:
             dots = np.maximum(dots, step(k.near([(hx, hy, float(np.interp(hx, [1.5, 3.8], [4.3, 1.9])))]), .15, .07))
     behind = step(z + .4 * k.big, -4.6, -6.4) * ~k.ear * step(k.throat, .5, .2)
-    a, d = spots(k, 2.6, 1.15, 5, behind, .22, .18, .25)
-    hole = step(d + .2 * k.rough, .68, .48)
-    broken = step(noise(k.c, 1.0, 8), -.55, -.15)
+    a, d = spots(k, 3.0, 1.42, 5, behind, .20, .18, .25)
+    hole = step(d + .2 * k.rough, .60, .44)
+    broken = step(noise(k.c, 1.2, 8), -.50, -.20)
     t = lay(t, .0, np.maximum.reduce([scroll, cheek, .8 * dots]) * np.maximum(open_, .9 * dots))
     t = lay(t, .0, a * (1 - hole) * broken)
     out["rosettes"] = finish(k, lay(t, .34, a * hole))

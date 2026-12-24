@@ -13,6 +13,7 @@
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 | Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
+| Fen woman | 1 of 5, waiting to be looked at | [Beside the painting, in other coats, at play size](fen_f.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
@@ -75,6 +76,7 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `zo_f_3` | Stately | Of African forebears, about 45 | High cheekbones, heavy-lidded eyes, a full closed mouth, cornrows, used to being listened to |
 | `zo_f_4` | Motherly | An island grandmother, about 70 | Round and rosy, lined with laughing, two white plaits |
 | `zo_f_5` | Wily | An East Asian wrestler, about 30 | A nose set by an amateur, a smile on one side, one brow up, long loose black hair |
+| `fen_f_1` | Regal | The woman of the painting, about 30 | Level eyes, a straight broad bridge, the ocelot coat of the figure as painted, garnets in both ears |
 
 ## In the game
 
@@ -150,6 +152,26 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **Full builds from a copy.** They read their code when they start, so copy `tools/looks` aside before you go on editing.
 
 **Four bodies can't be done this way:** both Thoom and both Fen. There is no free anatomy to start from. The Dwarf man waits for the beard work, because his beard is part of his face.
+
+## The Fen'Neko
+
+**Creator direction, 24 December.** "Lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female." So all five men start from the same bones (`MAN` in [fen_people.py](../../../../tools/looks/fen_people.py)): a square jaw as wide as the cheekbones, a heavy chin and muzzle, a strong brow and a thick neck.
+
+There is no free anatomy of a cat person, so they have one of their own, made by script and measured against the painted woman. No surface of a painted head is in it, and nothing by anybody else.
+
+| Step | Command, from `tools/looks`, with `FEN_CACHE=<scratch>` | Takes |
+| --- | --- | --- |
+| 1. The shared head, its picture layout, its hair, its coats | `python3 fen_form.py; python3 fen_layout.py; python3 fen_fur.py; python3 fen_coats.py` | 1 min, once |
+| 2. The old head off | `python3 face_cut.py fen_f` | 2 s, once |
+| 3. One face | `python3 fen_build.py fen_f_1` | 20 s |
+| 4. The coats for a body | `python3 fen_build.py fen_f` | 1 s |
+
+Besides the packages above it needs `pip install scikit-image meshoptimizer scikit-learn`. Then import and look as for the others. `form` and `light` alone are enough for bones. A face is a list of moves (fen_shape.py), a coat, and a few words about nose, eyes and whiskers.
+
+- **The fur is drawn hair by hair:** 450,000 strokes that lie the way a cat's coat does and gather into locks. Stripes and spots end in those hairs. All faces share them, so any coat fits any face.
+- **A face costs** about 4,120 triangles and 1.6 MB of files. The eight patterns are 0.4 MB for each body.
+- **Face 1 brings no coat from the list.** She wears the painted one, so that head, hands and tail stay as in the painting.
+- **Known flaws.** In black coats the head's shape is hard to see, because the coat's colour is only multiplied. Whiskers break up into dots at play size. The tail, hands and arms keep the painting's softer brushwork.
 
 **Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, their own hair stops hard at the temple, and there is a dark speck at the corner of face 1's mouth. The newer builder would give them the round neck, but they are as the creator approved them, so that waits for a word.
 
