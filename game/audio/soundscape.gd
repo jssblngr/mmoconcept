@@ -83,7 +83,7 @@ const WEATHER := {
 	"bed_rain":[["bed_rain"],-17.0,0.0,"bed"],
 	"bed_blow":[["bed_blow"],-19.0,0.0,"bed"],
 	"step_snow":[["step_snow_1","step_snow_2","step_snow_3","step_snow_4"],-22.0,1.2,"step"],
-	"step_wet":[["step_wet_1","step_wet_2","step_wet_3","step_wet_4","step_wet_5","step_wet_6"],-22.0,1.5,"step"],
+	"step_wet":[["step_wet_1","step_wet_2","step_wet_3","step_wet_4","step_wet_5","step_wet_6"],-20.0,1.5,"step"],
 	"thunder_near":[["thunder_near_1","thunder_near_2"],-5.0,1.0,"spot"],
 	"thunder_far":[["thunder_far_1","thunder_far_2","thunder_far_3"],-9.0,1.5,"spot"],
 	"ice_groan":[["ice_groan_1","ice_groan_2","ice_groan_3"],-16.0,1.5,"place"],

@@ -180,36 +180,23 @@ def gives():
 
 
 def wet_step(k):
-    """A boot in a puddle: the hollow plosh as it goes in, a bright sheet of
-    water thrown up, and the drops of it pattering down again."""
-    long = .95
+    """A boot in a puddle: psh. One rush of water and nothing else. There is no
+    note anywhere in it: bubbles and a hollow plosh were tried, and a run
+    through a puddle turned into a tune."""
+    long = .55
     s = t(long)
-    x = np.zeros(len(s))
-    # In: water shoved aside, and the pocket of air behind the heel closing.
-    x += noise(long, 130, 900) * np.minimum(s / .008, 1) * np.exp(-s * 17) * 1.1
-    for at, low, loud in [(.012, rng.uniform(170, 230), 1.5), (.055, rng.uniform(290, 400), 1.0)]:
-        n = int(RATE * .11)
-        u = np.arange(n) / RATE
-        put(x, np.sin(2 * np.pi * (low * u + low * 3.2 * u * u)) * np.sin(np.pi * np.arange(n) / n) ** 1.5, at, loud)
-    # Up: the spray, never smooth, a flutter of a hundred little sheets.
-    flutter = .35 + np.interp(s, np.linspace(0, long, 170), rng.random(170) ** 2) * 1.5
-    rise = np.minimum(s / .028, 1) ** 1.5
-    x += noise(long, 1500, 8500) * rise * np.exp(-s * 10.5) * flutter * 1.15
-    x += noise(long, 700, 3200) * rise * np.exp(-s * 13) * flutter * .9
-    # Down: each drop a tick on the water and the small bubble it leaves.
-    for at in np.sort(.09 + rng.gamma(2.0, .105, 34 + 4 * (k % 3))):
-        if at > long - .12:
-            continue
-        loud = rng.uniform(.25, 1.) * np.exp(-(at - .09) * 2.4)
-        tick = noise(.0095, 2500, 9500) * np.exp(-t(.0095) * 520)
-        put(x, tick, at, loud * .8)
-        n = int(RATE * rng.uniform(.012, .034))
-        u = np.arange(n) / n
-        high = rng.uniform(900, 2600)
-        put(x, np.sin(2 * np.pi * np.cumsum(high * (1 + .7 * u)) / RATE) * np.sin(np.pi * u) ** 2, at + .004, loud * .85)
-    x[-int(RATE * .15):] *= np.linspace(1, 0, int(RATE * .15))
-    x[:24] *= np.linspace(0, 1, 24)
-    return np.tanh(x * .25)
+    opens = rng.uniform(.012, .022)
+    dies = rng.uniform(10.5, 13.5)
+    rise = np.minimum(s / opens, 1) ** 1.3
+    # Water is never smooth: fast, uneven flutter, too quick to hear as a beat.
+    flutter = .55 + np.interp(s, np.linspace(0, long, 150), rng.random(150)) * .9
+    x = noise(long, 1100, 7500) * rise * np.exp(-s * dies) * flutter
+    x += noise(long, 450, 2400) * rise * np.exp(-s * dies * 1.5) * .75
+    x += noise(long, 200, 700) * rise * np.exp(-s * 30) * .35
+    # The finest of the spray hangs on a little longer.
+    x += noise(long, 3000, 10000) * np.minimum(s / .05, 1) * np.exp(-s * 7.5) * flutter * .22
+    x[-int(RATE * .12):] *= np.linspace(1, 0, int(RATE * .12)) ** 2
+    return x
 
 
 def roll(long, high, starts, dies):

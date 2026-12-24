@@ -31,7 +31,7 @@
 | A hard storm, rain or snow | `bed_blow`, a low rush of wind | The same |
 | A lake about to thaw, for whoever is out on it | `ice_groan` every 6 to 15 seconds, then `ice_crack` every 1 to 3 in the last 75. `ice_break` when it goes. They come from round about on the lake | The server's own lines (`GROANS`, `CRACKS` in `weather.gd`) |
 | Walking in snow | `step_snow`, a dry crunch, instead of the ground under it | `motion.underfoot` |
-| Stepping in a puddle | `step_wet`: a hollow plosh, a sheet of spray, and drops pattering down for half a second. The first ones, a slap and a few bubbles, were not splashy enough for the creator | `skies.puddle_at` |
+| Stepping in a puddle | `step_wet`: "psh", one rush of water with no note in it. A slap with a few bubbles was not splashy enough for the creator, and a plosh with falling drops was "almost musical" | `skies.puddle_at` |
 | Thunder, in some summer storms | `thunder_near`, a crack and then a roll, within 700 m. `thunder_far`, a roll alone, beyond. Three seconds after the flash for each kilometre, quieter with distance, and quieter again indoors, in a cellar and most of all in a cave | `skies.claps()` |
 | Falling | A soft body thud | Health reaching zero |
 | Moonstone care | A low, slow *wub, wub, wub*, almost a hum, a little more than one a second, with something faint and far off drifting over it. It swells while the blue glow lasts and fades after | The care glow on you or on a companion within 14 m |
