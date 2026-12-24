@@ -2,6 +2,22 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## Mending after the fight · 24 December
+
+**Creator direction.** The class session's rules for healers, accepted whole. This is the smallest of them, and stands by itself.
+
+- **A wound can still teach a Healer** for a minute after the creature that made it has fallen, for two thirds of its lesson.
+- **A new Healer with two Fighters has 25 ranks after two hours,** where it was 10. *Measured with bots.* The Fighters learn as much as before.
+- **Nobody can farm it.** One creature never teaches anybody more than one lesson. [Rule, numbers and what was tried](economy.md#what-mending-after-the-fight-teaches).
+
+No change to saves, the protocol or the version, 0.62.0. The server decides it, so only the host needs it. Built and tested on Linux, not yet tried on a Mac.
+
+**Mac playtest route (5 minutes, with a Healer and a friend).**
+1. Pull, let the import finish, and start your server again. Sign in, one as a Healer and one as anybody else, both still new.
+2. Go to the mill. Let the friend take a few bites. The Healer waits until the last rat is down.
+3. Press into the friend at once. After a moment the log says "You learn by mending them."
+4. Do it once more, and wait more than a minute before you press. They are mended, and nothing is said.
+
 ## 0.62 · The lighthouse, small needs and the ember · 24 December
 
 Healers move from the moonstone to a sun ember, by the creator’s decision. **How they come by one is a secret for players to find out.** It is on [the spoiler page](teachers.md#the-coal-and-the-lighthouse-062), with a [route for the Mac](teachers.md#a-playtest-route), and not on this one.

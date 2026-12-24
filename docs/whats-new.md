@@ -4,6 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## Healers learn after the fight too · 24 December 2026
+
+- **Mending counts once the fight is over.** Close a wound soon after the creature that made it has fallen, and you learn from it. In the fight you learn more. New Healers in a group no longer come home empty-handed.
+- The version is still 0.62.0, but the server decides this, so it begins when your host has updated.
+
 ## 0.62 · The lighthouse · 24 December 2026
 
 ![The bay from the lighthouse gallery](art/lighthouse/deck-town.jpg)

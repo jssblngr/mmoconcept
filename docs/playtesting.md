@@ -1342,6 +1342,14 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## Mending after the fight
+
+balance.gd checks it under `afterwards`: eighteen ways to be mended or raised around one creature's fall, what each pays, and that old wounds are forgotten. evenings.gd measures and passes no judgement: `evening` for the first two hours of two Fighters and a Healer, `outing` for the same company at 20 to 400 ranks, `edge` and `hounds` for fights at the edge of what they can do.
+
+    XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/evenings.gd -- evening
+
+**Linux, Godot 4.7.2, isolated saves, before and after, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, content, wire, night, chunking, accounts, sharing, select, group, balance, hive, leaks and system. `sh tools/shared.sh` after. **Not tried:** on a Mac, or by people.
+
 ## 0.62 · The lighthouse, small needs and the ember
 
 **Spoilers in this section.**
