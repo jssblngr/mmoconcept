@@ -97,7 +97,7 @@ Rows from the top: three new Human men, a new Halfling man, two new Halfling wom
 
 **The painted shaders.** `Hair.scalp()` copies whatever material the figure wears and sets `picture`, `relief`, `look` or `mask`, and `pattern` by name. If those names change, it needs to know. If a figure's own `_look.png` or a marking changes, run step 1 again for the Thoom woman, whose maps are made from hers.
 
-**Even heads.** The painted skulls are lopsided and the new faces are not. Turning the hair to match is enough for most, but on the Zo man it stood up to 8 mm off one side, and on the Halfling man it sank in and let skin through. Pieces for those two have a second shape, `Even`, worked out from the faces themselves. `Hair.piece()` puts it on and `Hair.wear()`, for the painted head, leaves it off. When a body gets its first new face, or its faces' skull changes, build its hair again (step 2 below): the builder decides whether it is needed, and `UNEVEN` in `tests/hair.gd` says which have it.
+**Even heads.** The painted skulls are lopsided and the new faces are not. Turning the hair to match is enough for some, but it stood up to 8 mm off one side of the Zo man, 11 of the Human woman and 16 of the Elf woman, and on the Halfling man it sank in and let skin through. Pieces for those four have a second shape, `Even`, worked out from the faces themselves. `Hair.piece()` puts it on and `Hair.wear()`, for the painted head, leaves it off. When a body gets its first new face, or its faces' skull changes, build its hair again (step 2 below): the builder decides whether it is needed, and `UNEVEN` in `tests/hair.gd` says which have it.
 
 ![All five Zo men, and a Halfling man cropped: both sides, front and back](even-heads.jpg)
 
@@ -125,8 +125,8 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 | Pieces | 93 of hair, 864 to 3,481 triangles, and 8 crests, 104 to 680 |
 | Pictures | one 1024 sheet of locks shared by all hair, one 512 sheet shared by all crests, one 1024 scalp for each body |
 | Draws | two more than the painted figure: the scalp and the hair |
-| Files in the repository | 33 MB |
-| Added to a Mac download | about 26 MB zipped |
+| Files in the repository | 34 MB |
+| Added to a Mac download | about 27 MB zipped |
 
 | Body | Triangles as painted | With the clean head | With its heaviest style |
 | --- | --- | --- | --- |

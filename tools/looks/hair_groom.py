@@ -660,7 +660,7 @@ class Groom:
                 if q[0] is not None: far[i] = (.06 - q[3]) / h.scale
             got.append(far)
         if not got: return None
-        far = np.nanmedian(got, 0); ear = h.spec.get("ear", (88, .168, 1.05)); a = np.abs(AZ)
+        far = np.nanmedian(got, 0); ear = h.spec.get("ear", (98, .155, 1.2)); a = np.abs(AZ)
         known = ~np.isnan(far) & (np.abs(far) < .025) & ~((np.abs(a - ear[0] - 4) < 24 * ear[2]) & (np.abs(RHO - ear[1]) < .050 * ear[2])) & (RHO < np.array([[self.line(q) for q in row] for row in AZ]) + .004)
         if known.sum() < 100: return None
         # Smooth, and carried on over the ears and the brow, where the faces go their own way.
