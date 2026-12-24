@@ -293,11 +293,12 @@ func combed(bodies: Array):
 				who.queue_free()
 		# A new face has a skull of its own, whichever way round they are chosen.
 		if Guise.offers(body,Guise.FACE).size()>1:
-			for order in [[[0,0,8,0,0,0,0,0,0],[1,0,8,0,0,0,0,0,0]],[[1,0,0,0,0,0,0,0,0],[1,0,8,0,0,0,0,0,0]]]:
+			var own: int = Guise.offers(body,Guise.HAIR)[-1]          # one this body has: not everybody has the tied tail
+			for order in [[[0,0,own,0,0,0,0,0,0],[1,0,own,0,0,0,0,0,0]],[[1,0,0,0,0,0,0,0,0],[1,0,own,0,0,0,0,0,0]]]:
 				for guise in order:
 					actor.set_guise(guise)
 				check(bones.get_node_or_null("Face")!=null and outfit.mesh.get_surface_count()==1,body+": no painted scalp under a new face")
-				actor.set_guise([0,0,8,0,0,0,0,0,0])
+				actor.set_guise([0,0,own,0,0,0,0,0,0])
 				check(bones.get_node_or_null("Face")==null and outfit.mesh.get_surface_count()==2,body+": and the painted one again with its hairstyle")
 				actor.set_guise(Guise.PLAIN)
 				check(outfit.mesh==before[0] and outfit.skin==before[1],body+": and just as painted")
