@@ -31,7 +31,7 @@
 | A hard storm, rain or snow | `bed_blow`, a low rush of wind | The same |
 | Walking in snow | `step_snow`, a dry crunch, instead of the ground under it | `motion.underfoot` |
 | Falling | A soft body thud | Health reaching zero |
-| An ember mending somebody | A low, slow *wub, wub, wub*, almost a hum, a little more than one a second, with something faint and far off drifting over it. It swells while the blue glow lasts and fades after | The care glow on you or on a companion within 14 m |
+| An ember mending somebody | A low, slow *wub, wub, wub*, almost a hum, a little more than one a second, with something faint and far off drifting over it. It swells while the gold glow lasts and fades after | The care glow on you or on a companion within 14 m |
 | A traveller is raised by an ember | The same voice climbing an octave in three wubs, once, whether one Healer raised them or several pressing together | Health returning while the glow is on. A Healer who cannot reach ("Nearly…") plays nothing |
 | Something being lit in the lighthouse (0.61) | The same hum, a little lower and barely there, from the warm spot on the floor. It grows as the light does its work | `lighthouse_view.gd being_lit`, for whoever is in the hall. Light on the floor alone is silent |
 | Satchel, ledger, conversation | Leather for the satchel, a book opening and closing for the ledger, one page turn when a conversation starts (any resident, teacher or Ommet) | The panels opening and closing |

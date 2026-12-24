@@ -1125,7 +1125,7 @@ They are gone from today's files. The Git history still has them.
 
 - **It is a lump of coal that glows,** gold with a white heart. It breathes a little and never flickers, because flickering is what makes a flame.
 - **An ember hums low while it heals and is silent otherwise,** as the creator asked. That is the hum healing already had. The warm spot in the lighthouse hums too while something is being lit there, and barely.
-- **The healing glow is still blue.** Healing was to stay as it was. A gold glow would suit an ember better. That is for the creator to say.
+- **Healing glows gold,** on whoever mends and whoever is mended, one or several, and on somebody being raised. [Before and after](art/lighthouse/healing-glow.jpg). It is smooth and wide where a torch is small and red. Blue belongs to the Moon from now on. Resting at the font still glows blue, because that is the water.
 - **The Moonstone Shrine is the Linen Porch.** One of the Fighters says Pebblewick has no shrine, and now that is true, as far as anybody admits.
 - **Pip keeps moon eggs,** and says they used to go to anybody with a kind face, which was a mistake.
 

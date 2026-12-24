@@ -3,11 +3,30 @@
 # XDG_DATA_HOME=$(mktemp -d) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \
 #   --rendering-driver opengl3 --audio-driver Dummy -s tests/ember_views.gd -- out=/tmp/ember size=960x640 hall:.5 ring:.5 healer:noon
 # dark:hour (a Healer whose ember is out, on the pale round), hall:heat[:along], done (just lit), ring:heat, bay:hour (seen from the pier as one is lit),
-# healer:hour[:body[:zoom[:torch]]] by the font.
+# healer:hour[:body[:zoom[:torch]]] by the font, mend:hour[:zoom] on the grass.
 extends SceneTree
 
 const Lighthouse = preload("res://world/pieces/lighthouse.gd")
 const Sunglass = preload("res://sunglass.gd")
+
+func company(scene,at: Vector2):
+	var state := preload("res://player.gd").new()
+	for one in [["human_f",Vector2(-1.1,.5),true,false,false],["dwarf_m",Vector2(-2.6,-.6),true,false,false],["halfling_f",Vector2(-2.0,1.7),true,false,false],
+			["human_m",Vector2(3.0,-.4),false,true,false],["human_f",Vector2(5.2,4.6),true,false,true]]:
+		var who = preload("res://traveler.gd").new()
+		scene.add_child(who)
+		who.set_body(one[0])
+		var p: Vector2 = at+one[1]
+		who.position = scene.land.at(p.x,p.y)
+		if one[3]:
+			who.show_torch("Right")
+		if one[4] and "from_water" in who:
+			who.from_water = true
+		state.mending = .24 if one[2] else 0.0
+		state.facing = Vector2(.6,-1)
+		for i in 20:
+			who.pose(Vector2.ZERO,.05,state,true)
+		who.reset_physics_interpolation()
 
 func _initialize():
 	run.call_deferred()
@@ -81,6 +100,15 @@ func run():
 				hour = float(ask.call(1,"12"))
 				view.glass_state = [1.0,180.0,180.0,along,0.0,1.0]
 				at = Vector2(1289.5,3928)
+			"mend":
+				# A Healer and whom they mend on the grass, two more mended with
+				# them, somebody with a torch, and somebody resting at the font.
+				hour = {"noon":12.0,"dusk":19.6,"night":0.0}.get(ask.call(1,"noon"),12.0)
+				zoom = float(ask.call(2,"18"))
+				at = Vector2(1433.5,3926.5)
+				scene.book.profession = "Healer"
+				scene.book.stone = true
+				scene.fight.player.mending = .24
 			"healer":
 				hour = {"noon":12.0,"dusk":19.6,"night":0.0}.get(ask.call(1,"noon"),12.0)
 				zoom = float(ask.call(3,"18"))
@@ -129,10 +157,12 @@ func run():
 		view.advance(0.0)
 		scene.hold_out(true)
 		scene.hero.hold("Moonstone",scene.hero.stone_wanted,true)
-		scene.fight.player.facing = Vector2(-.75,-.66) if part[0] in ["healer","hall","done"] else Vector2(0,1)
+		scene.fight.player.facing = Vector2(-.75,-.66) if part[0] in ["healer","mend","hall","done"] else Vector2(0,1)
 		for i in 30:
 			scene.hero.pose(Vector2.ZERO,.05,scene.fight.player)
 		scene.neighbors.animate(at,.1)
+		if part[0]=="mend":
+			company(scene,at)
 		scene.hero.reset_physics_interpolation()
 		await create_timer(.5).timeout
 		RenderingServer.render_loop_enabled = true

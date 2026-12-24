@@ -1337,6 +1337,7 @@ func present(travel: Vector2, dt: float):
 	age += dt
 	hero.bow_drawn = fight.archery.shown()
 	hero.bow_loaded = fight.archery.arrows>0
+	hero.from_water = tending
 	hero.pose(travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	sync_view()

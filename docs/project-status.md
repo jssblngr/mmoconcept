@@ -14,7 +14,7 @@ Healers move from the moonstone to a sun ember, by the creator’s decision. **H
 
 - **A lighthouse on the bluff** northwest of the town: six floors, and a gallery where the view turns with you. The lamp doesn’t spoil the stars for whoever is up there.
 - **[Small needs](art/needs/needs.jpg).** Eight people in Pebblewick are missing something each day of the world. You hear about it, find it or fetch it, and hand it over. Nothing is counted and nothing can be earned.
-- **The sun ember** is gold and white, in the palm of the left hand. Healing is exactly as it was.
+- **The sun ember** is gold and white, in the palm of the left hand. Healing works exactly as it did, and [glows gold](art/lighthouse/healing-glow.jpg) now, not blue.
 - **It goes dark when its Healer departs,** until it is lit again. Another Healer can light it from theirs.
 - **A new way to become a Healer.** It begins with Sella, takes about half an hour, and can be done alone or with a friend.
 - **Nobody is stuck.** Healers keep everything. Whoever was half way through the old trial asks Sella and loses nothing.
@@ -27,7 +27,7 @@ Healers move from the moonstone to a sun ember, by the creator’s decision. **H
 3. Walk to the lighthouse from the signpost on the North Beach road, or press **F9**. Climb to the gallery and walk round the rail, by day and at night (**T** skips an hour).
 4. Load an old Healer. Is anything missing? Heal somebody.
 
-**To judge.** Is finding things a chore, or a reason to look about? Is the ember too small to see at your usual distance? The healing glow is still blue: should it be gold? How is the frame rate on the gallery, by day and at dusk?
+**To judge.** Is finding things a chore, or a reason to look about? Is the ember too small to see at your usual distance? Can you see the gold glow well enough on sunny grass? How is the frame rate on the gallery, by day and at dusk?
 
 ## 0.60 · Plash's mirror · 24 December
 
