@@ -39,6 +39,8 @@ var guise: Array = []
 var words_said := ""
 var portraits: Texture2D     # one likeness after another, if this body has faces
 var styles: Texture2D        # and one hairstyle or crest after another
+var trinkets: Texture2D      # and one thing worn in the hair after another
+var fancy := 0               # what they last chose of those, for when their hair can take it again
 var hover := Vector2(-1,-1)
 var spots := {}              # what is where: Rect2 -> what it does
 var row := 0                 # which choice the arrow keys are on
@@ -95,6 +97,8 @@ func open(who: String,now: Array,said: String):
 	words_said = said
 	portraits = load(Guise.Face.FACES+body+"_portraits.jpg") if Guise.offers(body,Guise.FACE).size()>1 else null
 	styles = load(Guise.Hair.PIECES+body+"_styles.jpg") if Guise.offers(body,Guise.HAIR).size()>1 else null
+	trinkets = load(Guise.Ornament.FOLDER+body+".jpg") if Guise.offers(body,Guise.ORNAMENT).size()>1 else null
+	fancy = guise[Guise.ORNAMENT]
 	row = 0
 	turn = NEAR_TURN
 	away = 0.0
@@ -181,6 +185,11 @@ func choose(field: int,value: int):
 	if guise[field]==value:
 		return
 	guise[field] = value
+	if field==Guise.ORNAMENT:
+		fancy = value
+	elif field in [Guise.FACE,Guise.HAIR]:
+		# It comes out when the new hair has no place for it, and goes back in when one has.
+		guise[Guise.ORNAMENT] = fancy if fancy in Guise.offers(body,Guise.ORNAMENT,guise) else 0
 	settle()
 
 func settle():
@@ -192,13 +201,14 @@ func settle():
 
 func shift(by: int):
 	var field: int = rows()[row]
-	var among := Guise.offers(body,field)
+	var among := Guise.offers(body,field,guise)
 	choose(field,among[posmod(among.find(guise[field])+by,among.size())])
 
 # Stay on the page they are looking at, whatever the change does to its rows.
 func become(next: Array):
 	var field: int = rows()[row]
 	guise = next
+	fancy = guise[Guise.ORNAMENT]
 	row = maxi(rows().find(field),0)
 	settle()
 
@@ -322,14 +332,14 @@ func draw_tabs(all: Array,here: int):
 	draw_rect(Rect2(RIGHT,TOP-12,ACROSS,1),Color("4b553f"))
 
 func lines(field: int,wide: float) -> int:
-	return ceili(Guise.offers(body,field).size()/floorf((ACROSS+GAP)/(wide+GAP)))
+	return ceili(Guise.offers(body,field,guise).size()/floorf((ACROSS+GAP)/(wide+GAP)))
 
 # The largest pictures of hairstyles that leave room for the rest of the page.
 func lock_size(fields: Array) -> float:
 	for wide in LOCKS:
 		var low := TOP
 		for field in fields:
-			var one: float = wide if field==Guise.HAIR else PORTRAIT if field==Guise.FACE else SWATCH
+			var one: float = wide if field==Guise.HAIR else PORTRAIT if field in [Guise.FACE,Guise.ORNAMENT] else SWATCH
 			low += 38+lines(field,one)*(one+GAP)-GAP
 		if low-16<=FOOT:
 			return wide
@@ -339,7 +349,7 @@ func lock_size(fields: Array) -> float:
 # strip, and where on it. Hair as it came is the painted head's, or that of the new
 # face being worn, since each of those comes with hair of its own.
 func likeness_of(field: int,place: int) -> Array:
-	var strip := portraits if field==Guise.FACE else styles
+	var strip: Texture2D = {Guise.FACE:portraits,Guise.HAIR:styles,Guise.ORNAMENT:trinkets}[field]
 	if field==Guise.HAIR and place==0 and portraits and guise[Guise.FACE]>0:
 		strip = portraits
 		place = maxi(Guise.offers(body,Guise.FACE).find(guise[Guise.FACE]),0)
@@ -358,11 +368,11 @@ func draw_choice(field: int,y: float,here: bool,picture: float) -> float:
 	var named := Guise.list_of(body,field).ends_with("patterns")
 	# A face or a hairstyle is chosen by its likeness (tools/looks/face_portraits.gd
 	# and hair_portraits.gd).
-	var likeness: Texture2D = {Guise.FACE:portraits,Guise.HAIR:styles}.get(field)
+	var likeness: Texture2D = {Guise.FACE:portraits,Guise.HAIR:styles,Guise.ORNAMENT:trinkets}.get(field)
 	var tall := picture if field==Guise.HAIR else PORTRAIT if likeness else 28.0 if named else SWATCH
-	var place := -1
-	for value in Guise.offers(body,field):
-		place += 1
+	var all := Guise.offers(body,field)
+	for value in Guise.offers(body,field,guise):
+		var place := all.find(value)
 		var label := Guise.named(body,field,value)
 		var wide := tall if likeness else measure(label,14)+20 if named else SWATCH
 		if at.x+wide>RIGHT+ACROSS:

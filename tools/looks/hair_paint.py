@@ -283,6 +283,26 @@ def cloth(w, h, seed, color, weave=2.2):
     return np.clip(v, 0, 1), a
 
 
+def woven(w, h, seed):
+    """A headscarf's cloth, along the way it is wound: saffron, a madder border with a dark line in it, and
+    small dyed marks between. Folds run along the band. Repeats down the sheet."""
+    rng = np.random.default_rng(seed); H, W = h * UP, w * UP
+    y, x = np.mgrid[0:H, 0:W].astype(float); u = (x + .5) / W; t = y / H
+    ground, madder, dark, pale = (np.array(c) for c in ((.635, .425, .195), (.47, .165, .125), (.17, .19, .23), (.80, .68, .45)))
+    c = np.broadcast_to(ground, (H, W, 3)).copy(); wob = .010 * np.sin(2 * np.pi * t * 2) + .006 * np.sin(2 * np.pi * t * 5 + 1)
+    def lay(where, color, much=1.): c[:] = c * (1 - where[..., None] * much) + color * where[..., None] * much
+    bar = lambda a, b: step(a - .012, a, u + wob) * (1 - step(b, b + .012, u + wob))
+    lay(bar(.70, .90), madder); lay(bar(.755, .785), dark); lay(bar(.815, .845), pale, .8); lay(bar(.055, .10), madder, .9)
+    n = 12          # marks: small lozenges, printed by hand and not quite level
+    for k in range(n):
+        for row, (cu, size) in enumerate(((.27, .052), (.50, .052))):
+            cy = (k + .5 * row + .06 * rng.normal()) / n; d = np.abs(u + wob - cu - .006 * rng.normal()) / size + np.abs((t - cy + .5) % 1 - .5) * h / w / size
+            lay(np.clip((1 - d) * 5, 0, 1), madder if row else dark, .62); lay(np.clip((.42 - d) * 7, 0, 1), pale, .55)
+    fold = noise(rng, W, W * .055) * .55 + noise(rng, W, W * .02) * .25; slow = ndimage.gaussian_filter(rng.normal(size=(H, W)), (H * .10, W * .05), mode="wrap"); slow /= slow.std()
+    thread = .035 * np.sin(y / UP * 2.4) * np.sin(x / UP * 2.4); light = .86 + .15 * fold + .08 * slow + thread
+    return np.clip(c * np.clip(light, .35, 1.25)[..., None], 0, 1), np.ones((H, W))
+
+
 def cord(w, h, seed, color, turns=16):
     rng = np.random.default_rng(seed); H, W = h * UP, w * UP
     y, x = np.mgrid[0:H, 0:W].astype(float); u = (x + .5) / W * 2 - 1; ph = (y / H * turns + u * .35) % 1 * 2 - 1
@@ -326,7 +346,7 @@ def paint():
     put("slick", *slick(*s("slick"), 41)); put("loc", *loc(*s("loc"), 51)); put("plait", *plait(*s("plait"), 61)); put("twist", *twist(*s("twist"), 71))
     put("curl0", *ringlets(*s("curl0"), 81, 80, 17, 4.6, .40)); put("curl1", *ringlets(*s("curl1"), 82, 60, 21, 5.2, .36))
     put("coil", *ringlets(*s("coil"), 83, 190, 19., 5.2, .45)); put("curls", *ringlets(*s("curls"), 84, 260, 11.5, 3.3, wrap=True)); put("crop", *crop(*s("crop"), 91))
-    put("cloth", *cloth(*s("cloth"), 101, (.36, .53, .52))); put("cord", *cord(*s("cord"), 102, (.45, .27, .15)))
+    put("cloth", *woven(*s("cloth"), 101)); put("cord", *cord(*s("cord"), 102, (.45, .27, .15)))
     put("gold", *metal(*s("gold"), 103, (.80, .64, .34), True)); put("bead", *metal(*s("bead"), 104, (.84, .66, .34))); put("wood", *metal(*s("wood"), 105, (.46, .30, .18)))
     x, y, w, h = SHEET["shade"]; rng = np.random.default_rng(5)
     n = ndimage.gaussian_filter(rng.normal(size=(h, w)), (10, .9), mode="wrap"); sheet[y:y + h, x:x + w, :3] = np.clip(.25 + .07 * n / n.std(), .08, .5)[..., None]; sheet[y:y + h, x:x + w, 3] = 1

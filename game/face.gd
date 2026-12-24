@@ -7,9 +7,10 @@
 extends RefCounted
 
 const Hair = preload("res://hair.gd")
+const Ornament = preload("res://ornament.gd")
 const FOLDER := "res://art/painted/"
 const FACES := "res://art/painted/faces/"
-const PIECES := ["Face","FaceHair","Hair","Back","Mend"]
+const PIECES := ["Face","FaceHair","Hair","Back","Mend","Ornament"]
 static var _known := {}
 static var _bodies := {}
 static var _paints := {}
@@ -90,6 +91,7 @@ static func beast(skeleton: Skeleton3D,body: String,face: int,hide: Material,sty
 static func tuck(skeleton: Skeleton3D,away: bool):
 	skeleton.set_meta("hooded",away)
 	Hair.tuck(skeleton,away)
+	Ornament.tuck(skeleton,away)
 	var head: MeshInstance3D = skeleton.get_node_or_null("Face")
 	if head and head.get_blend_shape_count()>0:
 		head.set_blend_shape_value(0,1.0 if away else 0.0)

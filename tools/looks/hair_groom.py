@@ -49,6 +49,7 @@ class Groom:
         self.solid_tris = self.T[~(arm[self.T].any(1)) & high[self.T].all(1)]
         self.tree = BVHTree.FromPolygons(self.P.tolist(), self.solid_tris.tolist())
         self.rng = np.random.default_rng(seed)
+        self.whole = []          # what hangs as one: from which part to which, along what line, how evenly it is carried, and how freely its end swings
         self.parts = []; self.close = {}          # close: which of them lie on the skin, under the rest, and whether they rise away from a bare crown
         line = np.array(h.spec["line"], float)              # az, rho all the way round
         a = np.concatenate([line[:, 0] - 360, line[:, 0], line[:, 0] + 360]); b = np.tile(line[:, 1], 3); o = np.argsort(a)
@@ -645,6 +646,13 @@ class Groom:
             loose = step(.03, .10, d[0]); free = np.zeros(nb); free[chest] = .75; free[hb] = .25
             follow = follow * (1 - loose) + free * loose
             WT[i] = WT[i] * (1 - k[i]) + follow * k[i]
+        # What hangs as one, a plait with its tie and its brush, is carried as one: evenly along its own line,
+        # so that no part of it goes with a fold of the cape while the next stays behind.
+        starts = np.concatenate([[0], np.cumsum([len(p[0]) for p in self.parts])])
+        for a, b, pts, soft, free in self.whole:
+            i = np.arange(starts[a], starts[b]); at = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]); d, j = cKDTree(pts).query(V[i]); t = at[j]; u = np.arange(0, at[-1] + .005, .005)
+            k = np.exp(-((u[:, None] - t[None]) / (soft * self.size)) ** 2 / 2); even = (k @ WT[i]) / np.maximum(k.sum(1, keepdims=True), 1e-9)
+            WT[i] = np.stack([np.interp(t, u, even[:, q]) for q in range(nb)], 1); Y[i] = free * (t / at[-1]) ** 1.5          # and swings as one
         tuck = self.tucked(V, az, rho, rad)
         col = np.stack([np.clip(S / 1.5, 0, 1), F, M, np.clip(Y, 0, 1)], 1)
         write_piece(h, V, T, N, U, WT, col, tuck, path, self.evened(V, az, rho, rad))
@@ -712,7 +720,8 @@ class Groom:
         base = sample(self.r, az, np.clip(r2, 0, DEEP - .002))
         base = base * (1 - .70 * step(.185, .212, rho))          # whatever hangs goes inside the neck
         # The close dark layer goes down furthest, so the strands still lie over it.
-        near = self.h.solid(az, r2, base + np.where(lift < .0045, lift * .30, .0034 + (lift - .0045) * .10))
+        under = np.concatenate([np.full(len(p[0]), k in self.close) for k, p in enumerate(self.parts)]); low = np.where(under, lift * .30, .0011 + np.minimum(lift, .0045) * .62)
+        near = self.h.solid(az, r2, base + np.where(lift < .0045, low, .0034 + .0005 * ~under + np.clip(lift - .0045, 0, .008) * .35 + (lift - .0125).clip(0) * .10))
         # Behind the ears no one sees in: there it goes right inside the skull, clear of the tightest cloth.
         edge = -.040 if self.body == "halfling_f" else 0.          # her hood sits far back
         gone = step(edge, edge + .030, near[:, 2] - self.h.C[2])[:, None]

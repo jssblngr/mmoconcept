@@ -9,6 +9,7 @@ extends RefCounted
 const Content = preload("res://content.gd")
 const Face = preload("res://face.gd")
 const Hair = preload("res://hair.gd")
+const Ornament = preload("res://ornament.gd")
 const FOLDER := "res://art/painted/"
 const FIELDS := ["face","skin","hair","tone","beard","beard_tone","pattern","eyes","mark","ornament"]
 const PLAIN := [0,0,0,0,0,0,0,0,0,0]
@@ -49,9 +50,14 @@ static func list_of(body: String,field: int) -> String:
 		ORNAMENT: return "ornaments" if LISTS.adorned.has(body) else ""
 	return ""
 
+# The hairstyle really worn: the one chosen, or the one a new face comes with.
+static func hair_on(body: String,guise: Array) -> int:
+	return guise[HAIR] if guise[HAIR]>0 or guise[FACE]==0 else int(Face.known(body,guise[FACE]).get("style",0))
+
 # The numbers this body may have for a field, in the order to show them. 0, as
-# painted, comes first and is always allowed.
-static func offers(body: String,field: int) -> Array:
+# painted, comes first and is always allowed. With a guise, only the ornaments that
+# go with the hair it has (Ornament.goes()): tidy() and the mirror both ask here.
+static func offers(body: String,field: int,guise := []) -> Array:
 	var list := list_of(body,field)
 	if list=="":
 		return [0]
@@ -60,7 +66,8 @@ static func offers(body: String,field: int) -> Array:
 	if field==HAIR:
 		return Hair.styles(body)
 	if field==ORNAMENT:
-		return [0]+LISTS.adorned[body]
+		var all: Array = [0]+LISTS.adorned[body]
+		return all if guise.is_empty() else all.filter(func(n): return Ornament.goes(body,hair_on(body,guise),int(n)))
 	var key: String = "tone" if field==BEARD_TONE else FIELDS[field]
 	return [0]+LISTS.offers[people(body)].get(key,[])
 
@@ -69,7 +76,7 @@ static func offers(body: String,field: int) -> Array:
 # it: a Thoom without a crest has none to colour.
 static func choices(body: String,guise := []) -> Array:
 	return [FACE,HAIR,TONE,ORNAMENT,BEARD,BEARD_TONE,SKIN,PATTERN,MARK,EYES].filter(func(field):
-		if offers(body,field).size()<2:
+		if offers(body,field,guise).size()<2:
 			return false
 		# The new faces are shaven until there are beards to choose.
 		if field==BEARD_TONE:
@@ -117,6 +124,9 @@ static func tidy(body: String,guise) -> Array:
 			var value = guise[field]
 			if (value is int or value is float) and value==floorf(value) and int(value) in offers(body,field):
 				out[field] = int(value)
+	# Last, because it hangs on the hair.
+	if out[ORNAMENT]>0 and not Ornament.goes(body,hair_on(body,out),out[ORNAMENT]):
+		out[ORNAMENT] = 0
 	return out
 
 # Somebody has become someone else: what means the same on both comes along.
@@ -164,7 +174,7 @@ static func named(body: String,field: int,value: int) -> String:
 static func chance(body: String,dice: RandomNumberGenerator) -> Array:
 	var out := PLAIN.duplicate()
 	for field in choices(body):
-		var among := offers(body,field)
+		var among := offers(body,field,out if field==ORNAMENT else [])
 		out[field] = among[dice.randi_range(0,among.size()-1)]
 	# Beards mostly match, and markings mostly go with the skin they are on.
 	if dice.randf()<.7:
@@ -212,9 +222,13 @@ static func swatch(body: String,field: int,value: int,guise: Array) -> Array:
 # The figure's own paint, as chosen. Null when everything is as painted, which
 # costs nothing. One material for everybody who looks the same.
 static func material(body: String,guise: Array) -> ShaderMaterial:
-	if guise.is_empty() or guise==PLAIN or not painted().has(body):
+	if guise.is_empty() or not painted().has(body):
 		return null
 	var all := full(body,guise)
+	# Something in the hair is no paint, and asks for none.
+	all[ORNAMENT] = 0
+	if all==PLAIN:
+		return null
 	# The hands go with a person's face. A Thoom or a Fen wears what theirs brought.
 	var kind := kind_of(body)
 	if kind and all.slice(1)==PLAIN.slice(1):
@@ -317,6 +331,7 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 		skeleton.get_node("Mend").material_override = paint
 	if style:
 		Hair.wear(skeleton,body,style,Color(entry(body,TONE,guise[TONE])[1]) if guise[TONE]>0 else Hair.NATURAL[body],paint)
+	Ornament.wear(skeleton,body,hair_on(body,guise),guise[ORNAMENT],guise[FACE],func(skin): return Face.fitted(skin,Face.known(body,guise[FACE]).get("hang",[])) if guise[FACE]>0 else skin)
 	# The Fen man's eyes are two glass beads with a picture of their own. A new
 	# head has eyes and whiskers itself.
 	for bead in ["Fen_Eye0","Fen_Eye1","Fen_Whiskers"]:

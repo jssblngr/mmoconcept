@@ -48,8 +48,8 @@ func lists(bodies: Array):
 			var offers := Guise.offers(body,field)
 			check(offers[0]==0 and offers.size()==offers.reduce(func(seen,v): return seen if v in seen else seen+[v],[]).size(),"%s: as painted first, and no %s twice" % [body,Guise.FIELDS[field]])
 			for value in offers:
-				if field in [Guise.FACE,Guise.HAIR]:
-					# A face or a hairstyle is shown by its likeness (faced, combed).
+				if field in [Guise.FACE,Guise.HAIR,Guise.ORNAMENT]:
+					# A face, a hairstyle or an ornament is shown by its likeness (faced, combed, adorned).
 					check(Guise.named(body,field,value)!="","%s %s %d has a name" % [body,Guise.FIELDS[field],value])
 				elif field in fields:
 					check(Guise.named(body,field,value)!="" and not Guise.swatch(body,field,value,Guise.PLAIN).is_empty() if not Guise.list_of(body,field).ends_with("patterns") else true,"%s %s %d can be shown" % [body,Guise.FIELDS[field],value])

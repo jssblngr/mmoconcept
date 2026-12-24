@@ -20,6 +20,13 @@ void vertex() {
 
 void fragment() {
 	vec4 paint = texture(sheet,UV);
+	vec2 span = fwidth(UV)*1024.0;
+	float small = clamp(log2(max(max(span.x,span.y),1.0)),0.0,4.0);
+	// Cloth, cord and gold keep their colour however small they are: the smallest
+	// pictures of the sheet have hair mixed into them.
+	if (COLOR.b>.5 && small>2.5) {
+		paint = textureLod(sheet,UV,2.5);
+	}
 	float lit = dot(paint.rgb,vec3(.299,.587,.114));
 	float shade = COLOR.r*1.5;
 	float light = mix(1.0,lit/dot(painted,vec3(.299,.587,.114)),detail)*shade;
@@ -37,8 +44,6 @@ void fragment() {
 	locks += black*(vec3(.012,.012,.014)+vec3(.060,.064,.074)*smoothstep(.55,1.5,light));
 	ALBEDO = clamp(mix(locks,paint.rgb*shade,step(.5,COLOR.b)),0.0,1.0);
 	// Seen small, thin tips average away; give them back a little of their cover.
-	vec2 span = fwidth(UV)*1024.0;
-	float small = clamp(log2(max(max(span.x,span.y),1.0)),0.0,4.0);
 	ALPHA = clamp(paint.a*COLOR.g*(1.0+.28*small),0.0,1.0);
 	ALPHA_SCISSOR_THRESHOLD = .42;
 	// Light it by the shape of the head from either side of a lock.

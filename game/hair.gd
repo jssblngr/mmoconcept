@@ -9,7 +9,7 @@ extends RefCounted
 const FOLDER := "res://art/painted/"
 const PIECES := "res://art/painted/hair/"
 const NO_CREST := 30             # The bald figure and nothing on it.
-const CRESTS := 31               # From here on they are crests, painted on a sheet of their own.
+const CRESTS := [31,32,33,34]    # Crests, not hair: painted on a sheet of their own.
 
 # Append only: the number is what is saved. bodies are offered it. faces are bodies
 # that are not, but have a new face that comes with it.
@@ -35,6 +35,9 @@ const STYLES := {
 	19: {"title": "Kerchief", "length": "medium", "bodies": ["halfling_f"]},
 	20: {"title": "Mountain plait", "length": "long", "bodies": ["zo_m", "zo_f"]},
 	21: {"title": "Thinning", "length": "short", "bodies": ["human_m", "elf_m", "dwarf_m", "halfling_m"]},
+	22: {"title": "Pixie", "length": "short", "bodies": ["human_f", "halfling_f"]},
+	24: {"title": "Shoulder plait", "length": "long", "bodies": ["human_f", "halfling_f"]},
+	36: {"title": "Headscarf", "length": "short", "bodies": ["human_f", "halfling_f"]},
 	30: {"title": "No crest", "length": "none", "bodies": ["thoom_f"]},
 	31: {"title": "Low ridge", "length": "short", "bodies": ["thoom_m", "thoom_f"]},
 	32: {"title": "Sail", "length": "medium", "bodies": ["thoom_m", "thoom_f"]},
@@ -203,7 +206,7 @@ static func even(hair: MeshInstance3D, on: bool):
 
 # One material for everybody with hair of this colour. Never change it: ask for another.
 static func strands(style: int, color: Color) -> Material:
-	var sheet := "crest.png" if style>=CRESTS else "locks.png"
+	var sheet := "crest.png" if style in CRESTS else "locks.png"
 	var key := [sheet,color]
 	var had = kept(key)
 	if had:
@@ -211,7 +214,7 @@ static func strands(style: int, color: Color) -> Material:
 	var paint := ShaderMaterial.new()
 	paint.shader = load(PIECES+"hair.gdshader")
 	paint.set_shader_parameter("sheet",load(PIECES+sheet))
-	if style>=CRESTS:
+	if style in CRESTS:
 		paint.set_shader_parameter("painted",Color(.43,.43,.43))
 	paint.set_shader_parameter("tint",color)
 	return keep(key,paint)

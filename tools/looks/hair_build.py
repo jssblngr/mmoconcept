@@ -1,6 +1,7 @@
 """Makes hairstyles: python3 tools/looks/hair_build.py human_m:1,7 elf_f ..."""
 import sys, time
 from hair_styles import *
+from hair_styles_women import *
 
 
 def build(body, only=None):
