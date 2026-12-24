@@ -1327,6 +1327,8 @@ func _process(dt: float):
 		# once, as they came aboard, and keep their own count of it.
 		clock.advance()
 		voyage.frame(dt)
+		if voyage and skies:
+			skies.signs.advance(voyage.hour,clock.moon,skies.cloud,skies.fall,vista.lift,dt)
 		return
 	if light and not (net and net.name=="Host"):
 		if not net:
