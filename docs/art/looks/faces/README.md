@@ -216,7 +216,8 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **Asymmetry goes in the face** (`asym/...`, about .3), never in the skull.
 - **Cloth and skin by colour.** Where a neck touches its collar, no radius will part them.
 - **Freckles, spots and pores are drawn at 2048.** They all but vanish at 1024.
-- **A black speck at the corner of the mouth** is not a hole. The inner edge of the lips is painted dark and no light reaches it, and the small model stands a little open there and shows it. `finish` now keeps it no darker than a shadow (`corners` in face_build.py). Faces made before 24 December's last round still have it: `python3 face_build.py <face> finish game` puts it right where the cache is kept.
+- **A black speck at the corner of the mouth** is not a hole. The inner edge of the lips is painted dark and no light reaches it, and the small model stands a little open there and shows it. `finish` now keeps it no darker than a shadow (`corners` in face_build.py). All fifty have the cure now; the older ones got it laid over their finished pictures (`face_corners.py`).
+- **Look at a mouth in the darkest and the palest skin.** The lips' inner edge was not marked as skin and kept its old colour: a pale orange line between the lips in a dark skin, and a pale dot where the corners had been lightened. What is light there takes the new skin now, and what is nearly black stays black, or a pale skin would wash the mouth away (`as_skin`). `"mouth": true` in a `face_worn.sh` job looks straight at it.
 - **Full builds from a copy.** They read their code when they start, so copy `tools/looks` aside before you go on editing.
 
 **Four bodies can't be done this way:** both Frosk and both Minou, because there is no free anatomy to start from. They have their own ways, below.
@@ -320,6 +321,6 @@ Besides the packages above it needs `pip install scikit-image meshoptimizer scik
 - **The men have a set of patterns of their own,** the same eight, with less dark about the eyes: a line drawn out past the corner looked like paint on them.
 - **Build several at once if you like,** but not the same face twice: each keeps its working files in a folder of its own.
 
-**Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, their own hair stops hard at the temple, and there is a dark speck at the corner of face 1's mouth. The newer builder would give them the round neck, but they are as the creator approved them, so that waits for a word.
+**Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, and their own hair stops hard at the temple. The newer builder would give them the round neck, but they are as the creator approved them, so that waits for a word.
 
 Licence and source: [CREDITS.md](../../../../game/CREDITS.md). Checksums: [face_sources.json](../../../../tools/looks/face_sources.json).

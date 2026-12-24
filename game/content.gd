@@ -284,7 +284,7 @@ const GUISE_LISTS := {"skin":{"thoom":"hides","fen":"coats","":"skins"},"tone":{
 	"pattern":{"thoom":"hide_patterns","fen":"coat_patterns"},"mark":{"thoom":"markings","fen":"markings"}}
 
 static func build_guises(c: Checker,source: Dictionary) -> Dictionary:
-	c.only(source,["about","offers","faces"]+GUISES.keys(),"the file")
+	c.only(source,["about","offers","faces","ornaments","adorned"]+GUISES.keys(),"the file")
 	var out := {}
 	for list in GUISES:
 		out[list] = []
@@ -318,6 +318,23 @@ static func build_guises(c: Checker,source: Dictionary) -> Dictionary:
 			c.say("faces %s: should be a list of up to 255 names." % body)
 		elif rows:
 			out.faces[body] = rows
+	# What is worn in the hair: a list of names, and who has which by number.
+	out["ornaments"] = []
+	var names = source.get("ornaments")
+	if not names is Array or names.size()>255 or not names.all(func(name): return name is String and name!=""):
+		c.say("ornaments should be a list of up to 255 names.")
+	else:
+		out.ornaments = names.map(func(name): return [name])
+	out["adorned"] = {}
+	var adorned: Dictionary = c.group(source,"adorned","the file")
+	for body in adorned:
+		var good: bool = adorned[body] is Array and adorned[body].all(func(n): return (n is int or n is float) and n==floorf(n) and n>=1 and n<=out.ornaments.size())
+		if not (body.get_slice("_",0) in VOYAGERS and body.get_slice("_",1) in ["m","f"] and body.get_slice_count("_")==2):
+			c.say("adorned: there is nobody called %s." % body)
+		elif not good:
+			c.say("adorned %s: should be numbers from the list of ornaments." % body)
+		elif adorned[body]:
+			out.adorned[body] = adorned[body].map(func(n): return int(n))
 	var offers: Dictionary = c.group(source,"offers","the file")
 	c.only(offers,VOYAGERS,"offers")
 	out["offers"] = {}

@@ -1,6 +1,7 @@
 extends SceneTree
 # Pictures of new faces as the game itself wears them (game/traveler.gd). Run by face_worn.sh.
-# jobs {cols, cell, items:[{body, guise:[nine numbers], turn, pitch, wide, full, hood, headless, clip, at, style}]}
+# jobs {cols, cell, items:[{body, guise:[ten numbers], turn, pitch, wide, full, hood, headless, clip, at, style}]}
+# mouth: looks at the mouth of a new face, wherever the pose has it.
 # headless: the figure as face_cut.py leaves it, with no face on. wide: how many heads across. style: a hairstyle (game/hair.gd) on a new face.
 const Traveler = preload("res://traveler.gd")
 const Painted = preload("res://painted.gd")
@@ -45,7 +46,7 @@ func go():
 		glass.add_child(s)
 		s.dress("","","flax")
 		s.arm("")
-		s.set_guise(Array(w.get("guise",[0,0,0,0,0,0,0,0,0])).map(func(n): return int(n)))
+		s.set_guise(Array(w.get("guise",[0,0,0,0,0,0,0,0,0,0])).map(func(n): return int(n)))
 		var bones: Skeleton3D = s.skeleton
 		if w.get("headless",false):
 			var outfit: MeshInstance3D = bones.get_node("Outfit")
@@ -71,6 +72,8 @@ func go():
 		if w.get("full",false):
 			across = tall*1.15
 			mid = Vector3(0,tall*.5,0)
+		if w.get("mouth",false):
+			mid = mouth(bones)
 		var t := deg_to_rad(w.get("turn",0))
 		var p := deg_to_rad(w.get("pitch",0))
 		lens.position = mid+Vector3(sin(t)*cos(p),sin(p),cos(t)*cos(p))*across*.5/tan(deg_to_rad(10))
@@ -84,3 +87,16 @@ func go():
 		s.free()
 	sheet.save_png(a[1])
 	quit()
+
+# The middle of the dark strip behind the lips (face_build.py MOUTH_AT), as the Head bone carries it now.
+func mouth(bones: Skeleton3D) -> Vector3:
+	var arrays: Array = bones.get_node("Face").mesh.surface_get_arrays(0)
+	var sum := Vector3.ZERO
+	var n := 0
+	for i in arrays[Mesh.ARRAY_VERTEX].size():
+		var uv: Vector2 = arrays[Mesh.ARRAY_TEX_UV][i]
+		if absf(uv.x-.5)<.012 and absf(uv.y-.98)<.012:
+			sum += arrays[Mesh.ARRAY_VERTEX][i]
+			n += 1
+	var bone := bones.find_bone("Head")
+	return bones.global_transform*bones.get_bone_global_pose(bone)*bones.get_bone_global_rest(bone).affine_inverse()*(sum/maxi(n,1))

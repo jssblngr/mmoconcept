@@ -369,7 +369,7 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	s.put_u32(row[11])
 	# The creature this traveller is engaged with, by id; 0 for none.
 	s.put_u32(roster[row[12]].id if row[12]>=0 and row[12]<roster.size() else 0)
-	# A traveller in colours of their own (0.60) has nine numbers after the row.
+	# A traveller in colours of their own (0.60) has ten numbers after the row.
 	var guised: bool = row.size()>34 and row[34]!=Guise.PLAIN
 	s.put_u8(maxi(0,BODIES.find(row[25]))|(128 if guised else 0))
 	s.put_8(row[26])

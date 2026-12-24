@@ -18,7 +18,7 @@
 
 ## The shared contract
 
-A traveller's looks are nine small whole numbers, in this order, saved and sent together. **0 always means "as painted"**, so everyone from before looks as they did. The lists are append only.
+A traveller's looks are ten small whole numbers, in this order, saved and sent together. **0 always means "as painted"**, so everyone from before looks as they did. The lists are append only.
 
 | Field | What it picks |
 | --- | --- |
@@ -31,6 +31,7 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 | pattern | A Fen's coat pattern, a Thoom's markings |
 | eyes | Eye colour |
 | mark | The colour of a Fen's or Thoom's markings. 0 matches the coat or skin |
+| ornament | Something worn in the hair. `adorned` in guises.json says which bodies have which. A look saved with nine numbers gets a 0 here |
 
 **Files.** Everything is beside the figure it belongs to in `game/art/painted`, named from the body: `<body>_look.png` red for hair or crest, green for skin or fur, blue for the iris. Its fourth channel is the beard on the Dwarf man. On Thoom and Fen it is the skin's or fur's own light with the painted markings lifted out. `<body>_<pattern>.jpg` is dark for a marking, mid grey for the coat, white for its pale parts. `looks.json` holds each part's painted colour. (The older `human_?_mask.png` belong to the residents.) Hairstyles go in `game/art/painted/hair`, faces in `game/art/painted/faces`: `<body>_<n>` for the head, `<body>_<n>_hair` for its own hair (the first three men only), `<body>_cut.png` for what of the painted figure it replaces, `<body>_portraits.jpg` for the mirror, and `<body>.json` for each one's colours and hair.
 
@@ -53,6 +54,8 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 - The painted Fen man's glass eyes and whiskers are hidden under a new head, which has its own.
 
 **Room it takes.** A figure somebody has recoloured needs one more picture of 1.4 MB on the graphics card, and 0.7 MB for a pattern. They load when first shown. The files are about 16 MB in all.
+
+**When the branches meet.** The lore session's branch, `claude/lore`, is also at protocol 54, for other reasons (stars that everyone shares, message 114, a new `sky.json` in the world's data). Whoever joins the two takes 55. It began before `main`'s 0.59.2 and has none of the new faces.
 
 **Who does what while several sessions work.** They meet on the branch `claude/zealous-hamilton-fny8lc`, which also has the weather from `main`. Nothing goes to `main` until the creator says so. On 24 December the creator found the first new Halfling "promising" and asked for two or three more sessions, each on its own people, using the same method.
 
@@ -77,11 +80,15 @@ The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pu
 
 **So far.** The Dwarf man's five are joined, with the mended clothes and hair fitted to his shaved head. The ten Fen are joined too ([how they are made](art/looks/faces/README.md#the-minou)). Ten Thoom were finished and are set aside, for the reason below. While the Fen were being shaped the creator asked: "lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female". All five new men have it. The painted man keeps his jaw unless the creator says otherwise.
 
-**The Thoom become the Frosk, a frog people.** The creator, 24 December: "I don't want it to get handicapped or held up because of being accused of copying Clan Lord's work." Then, on the name: "I think I prefer Frosk. 'It smells a little Frosky in here, don't you agree?' Lets go with that." [The decision](decisions.md#24-december--new-names-for-the-peoples). The Zo become the Knott too, the Fen the Minou and the Elves the Alder. Players already read the new names. Files, code and older notes still say `thoom`, `zo`, `fen` and `elf`, until the heads are done and everything is renamed at once. Three rough heads were drawn, different in kind: a common frog, a bullfrog and a horned frog. **The creator, the same day: "Use all three kinds".** The ten are being built. *Proposed:* the kinds are families and never mean rank or trade.
+**The Thoom become the Frosk, a frog people.** The creator, 24 December: "I don't want it to get handicapped or held up because of being accused of copying Clan Lord's work." Then, on the name: "I think I prefer Frosk. 'It smells a little Frosky in here, don't you agree?' Lets go with that." [The decision](decisions.md#24-december--new-names-for-the-peoples). The Zo become the Knott too, the Fen the Minou and the Elves the Alder. Players already read the new names. Files, code and older notes still say `thoom`, `zo`, `fen` and `elf`, until the heads are done and everything is renamed at once. Three rough heads were drawn, different in kind: a common frog, a bullfrog and a horned frog. **The creator, the same day: "Use all three kinds".** The ten heads are finished on `claude/looks-faces-thoom`. Horns and crests become [crowns, for women only](decisions.md#24-december--new-names-for-the-peoples), before the Frosk are joined. That branch carries heavy files in its history, so only the finished Frosk files are brought over. *Proposed:* the kinds are families and never mean rank or trade.
 
 **Must keep.** On the young deckhand among the set-aside Thoom, whose eyes look two ways: "keep the one male face with the eyes pointing in different directions. I absolutely adore that detail". One of the Frosk men has it.
 
 *For whoever draws them:* [Clan Lord's manual](https://deltatao.com/clanlord/manual/what_to_do.html) gives its Thoom wide-set eyes, slack wrinkled green or brown skin and throat sacs, names them for the noise they make, and makes them sailors and scholars. So a new name isn't enough. *Recommended:* a real frog's flat head and wide mouth, eyes on top, smooth damp skin, no snout, and a trade of their own.
+
+**Beards.** The creator, 24 December: "Dwarves get special dwarf beards, but the other races can probably share some generic beard options?" A session of its own started on them that day, on the branch `claude/looks-beards`. They go on the new faces of the Human, Alder, Halfling, Knott and Dwarf men. *Recommended:* about eight shared ones, none lower than the collarbone, and about six long ones for Dwarves alone. All fourteen are built there, eight shared and six for Dwarves, and chosen in the mirror. Not joined yet: small corrections and a tightly curled one are still to come.
+
+**For women.** The creator asked what women should get where men get beards, and thought of makeup, more hairstyles or breast size, while "the game camera is so small". *Recommended:* more hairstyles and things worn in the hair (beads, flowers, combs, scarves, circlets), since hair shows best from the game's camera. **The creator chose to start on that** the same day. A session of its own does, on the branch `claude/looks-womens-hair`. Not breast size: it would hardly show, and every painted outfit would have to be fitted again. A slimmer or sturdier build for everybody could be tried later.
 
 **For the beard session.** [Where a beard may take root](art/looks/faces/README.md) names ten places in the picture layout that all the new heads share. The chest is whole under a beard of any length.
 
