@@ -61,7 +61,7 @@ def collar(body, p, tris):
     w = np.random.default_rng(0).dirichlet((1, 1, 1), 60)
     s = np.einsum("kc,tcu->tku", w, p[tris]).reshape(-1, 3)
     r = np.hypot(s[:, 0] - x, s[:, 2] - z)
-    top = BODIES[body]["scraps"] + .13
+    top = BODIES[body].get("top") or BODIES[body]["scraps"] + .13
     s, r = s[(r < .16) & (s[:, 1] < top)], r[(r < .16) & (s[:, 1] < top)]
     turn = np.degrees(np.arctan2(s[:, 0] - x, -(s[:, 2] - z)))
     out = np.full((104, 72), .20)                       # 3 mm of height, 5 degrees

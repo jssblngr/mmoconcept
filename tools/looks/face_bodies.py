@@ -6,6 +6,7 @@ middle of the skull. So one set of measures serves every body. BODY says, in met
     eyes    the point between the eyeballs on the worked head
     neck    the middle of the neck in the collar (x, z), and how thick it is, on the figure itself
     over    where across the figure the head stands (x), if not where the painted one does
+    top     where the cloth of the collar ends, if not 13 cm above scraps
     swell   how far an even skull may stand out past the hair on its smaller side, if not what suits most (face_skull.py)
     slide   how far an ear may move to meet the hair, if not 12 mm. leaf: long ears (face_ears.py). ear: their place, if the
             hair tools give none

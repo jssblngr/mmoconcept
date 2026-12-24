@@ -4,7 +4,7 @@
 
 | Body | Faces | Pictures |
 | --- | --- | --- |
-| Human man | 3, in the mirror | [Heads](human_m.jpg) · [On the body](human_m-worn.jpg) · [With the new hairstyles](human_m-hair.jpg) |
+| Human man | 5, in the mirror | [Heads](human_m.jpg) · [On the body](human_m-worn.jpg) · [With the new hairstyles](human_m-hair.jpg) |
 | Halfling man | 5, in the mirror | [Heads](halfling_m.jpg) · [On the body](halfling_m-worn.jpg) |
 | Halfling woman | 5, in the mirror | [Heads](halfling_f.jpg) · [On the body](halfling_f-worn.jpg) |
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
@@ -17,13 +17,15 @@
 
 ## Who they are
 
-None is taken from a real person or a photograph. Number 1 of the Halflings and Dwarf women is the person in the painting, made again.
+None is taken from a real person or a photograph. Number 1 of the Halflings and Dwarf women, and number 4 of the Human men, is the person in the painting, made again.
 
 | File | In the mirror | Who | What sets them apart |
 | --- | --- | --- | --- |
 | `human_m_1` | Genial | West African, about 35 | Broad forehead, high round cheekbones, wide soft nose, full lips, close beard shadow, a warm half smile |
 | `human_m_2` | Watchful | East Asian, about 45 | Wide cheekbones over leaner cheeks, square jaw, straight nose, folded lids, first lines at eyes and brow, a mole on the chin, a low knot |
 | `human_m_3` | Weathered | A fisherman from the cold north, past 70 | Long bones, hooked nose, hooded pale eyes over bags, jowls, slack neck, long ears, age spots, wiry white brows |
+| `human_m_4` | Roguish | The man of the painting, about 35 | Lean cheeks, strong brows, two days' beard, an easy half smile, hair swept back until his tousled curls are made |
+| `human_m_5` | Stalwart | From the southern islands, about 50 | Big and broad, a wide nose, heavy jaw, calm eyes, long loose black hair |
 | `halfling_m_1` | Merry | The man of the painting, about 50 | A fine big nose, deep laughing cheeks, tufted brows, russet curls |
 | `halfling_m_2` | Freckled | Ginger, not yet 25 | Freckled all over, snub nose, green eyes, ears he hasn't grown into |
 | `halfling_m_3` | Hearty | Of African forebears, about 40 | Heavy and round, broad cheeks, a great smile, short coils |
@@ -111,6 +113,6 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 
 **Four bodies can't be done this way:** both Thoom and both Fen. There is no free anatomy to start from. The Dwarf man waits for the beard work, because his beard is part of his face.
 
-**Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, their own hair stops hard at the temple, and there is a dark speck at the corner of face 1's mouth. They get the newer builder when the Human man's last two are made.
+**Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, their own hair stops hard at the temple, and there is a dark speck at the corner of face 1's mouth. The newer builder would give them the round neck, but they are as the creator approved them, so that waits for a word.
 
 Licence and source: [CREDITS.md](../../../../game/CREDITS.md). Checksums: [face_sources.json](../../../../tools/looks/face_sources.json).
