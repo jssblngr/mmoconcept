@@ -84,6 +84,8 @@ func animate(coast,dt):
 		tag.position.y = 2.15*lerpf(stature(),1,.25)
 	if row.size()>=34:
 		arm("Dagger" if row[33] else "Sword")
+	if row.size()>=35:
+		set_guise(row[34])
 	var outfit := [row[9],row[10]]
 	if row.size()>=25:
 		outfit.append_array(row.slice(21,25))

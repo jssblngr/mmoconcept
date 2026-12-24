@@ -272,6 +272,7 @@ func _ready():
 		# Who they became on the way over (0.58).
 		for figure in [hero,panel.actor]:
 			figure.set_body(book.body)
+			figure.set_guise(book.guise)
 	hero.rotation.y = -atan2(fight.player.facing.x,fight.player.facing.y)
 	# Development: start solo play in another body, for example -- --halfling_f.
 	if not net:
@@ -359,11 +360,11 @@ func paid_off() -> bool:
 	return book.sailed and not net
 
 # Down the gangway. Online the server decides, and answers by letting them in.
-func land_as(body: String):
+func land_as(body: String,guise: Array):
 	if net:
-		net.land(body)
+		net.land(body,guise)
 		return
-	if not book.land(body):
+	if not book.land(body,guise):
 		return
 	disembark()
 	motion.storey = 0
@@ -385,7 +386,10 @@ func disembark():
 	voyage = null
 	ship.put_back()
 	hero.arm(book.blade)
-	hero.set_body(book.body)
+	# And the one in the satchel, who was somebody else until now.
+	for figure in [hero,panel.actor]:
+		figure.set_body(book.body)
+		figure.set_guise(book.shown_guise())
 
 func mend_self():
 	if not fight.care.equipped(book) or panel.visible or talk.visible or fight.player.health>=fight.player.vitality:
@@ -1272,8 +1276,10 @@ func go_under(now: bool):
 		motes.visible = now
 
 func play_as(body: String):
-	hero.set_body(body)
-	panel.actor.set_body(body)
+	for figure in [hero,panel.actor]:
+		figure.set_guise([])
+		figure.set_body(body)
+		figure.set_guise(book.shown_guise() if body==book.body else [])
 	panel.refresh(book)
 	if dev_bodies():
 		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
@@ -1286,6 +1292,9 @@ func dev_bodies() -> bool:
 func refresh():
 	if net and book.body!=hero.body:
 		play_as(book.body)
+	# A body tried on for a look (F7) is as painted. Aboard, the voyage knows.
+	for figure in [panel.actor] if voyage else [hero,panel.actor]:
+		figure.set_guise(book.shown_guise() if figure.body==book.body else [])
 	hero.show_stone(book.stone)
 	hero.arm(book.blade)
 	panel.actor.arm(book.blade)

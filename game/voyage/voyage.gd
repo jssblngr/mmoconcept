@@ -21,6 +21,8 @@ const Plan = preload("res://voyage/plan.gd")
 const Ship = preload("res://voyage/ship.gd")
 const Manners = preload("res://voyage/manners.gd")
 const Parley = preload("res://voyage/parley.gd")
+const Mirror = preload("res://voyage/mirror.gd")
+const Guise = preload("res://guise.gd")
 const Speech = preload("res://speech.gd")
 const Motion = preload("res://motion.gd")
 const Encounter = preload("res://encounter.gd")
@@ -78,6 +80,8 @@ var people := {}             # id -> {actor, at (aboard), storey, faces, manners
 var rats := {}               # place -> model
 var stable := []
 var parley := Parley.new()
+var mirror := Mirror.new()
+var first_look := false      # the mirror they sit down at as the hood comes off
 var screen := CanvasLayer.new()
 var veil := ColorRect.new()
 var dream := Control.new()
@@ -227,6 +231,7 @@ func heading_of(id: String) -> Vector2:
 func show_self():
 	var hero = coast.hero
 	hero.set_body(body())
+	hero.set_guise([] if hooded() else trip.guise)
 	hero.arm("Dagger" if trip.stage>=RATS else "")
 	hero.show_torch("")
 	hero.show_stone(false)
@@ -254,7 +259,7 @@ func keep():
 # Whichever washroom they use is who they are, as often as they like until they
 # go ashore (creator).
 func wash(sex: String):
-	trip.sex = sex
+	become(sex,trip.people)
 	muster()
 	if trip.stage==WAKE:
 		reach_stage(MESS)
@@ -262,8 +267,15 @@ func wash(sex: String):
 		show_self()
 		keep()
 
-func settle_on(people_: String):
+# Whatever colours still mean the same on who they are now come along.
+func become(sex: String,people_: String):
+	var before := Wardrobe.choice(trip)
+	trip.sex = sex
 	trip.people = people_
+	trip.guise = Guise.carry(before,Wardrobe.choice(trip),trip.guise)
+
+func settle_on(people_: String):
+	become(trip.sex,people_)
 	if trip.stage==MESS:
 		reach_stage(BARBER)
 	elif revealed():
@@ -425,7 +437,7 @@ func go_ashore():
 	busy = true
 	var tween := create_tween()
 	tween.tween_property(veil,"color:a",1.0,.6)
-	tween.tween_callback(func(): coast.land_as(Wardrobe.choice(trip)))
+	tween.tween_callback(func(): coast.land_as(Wardrobe.choice(trip),trip.guise))
 
 # The server could not be asked just now. Nothing has been settled.
 func stay():
@@ -451,7 +463,7 @@ func put_back():
 			people[id].actor.queue_free()
 	for model in rats.values():
 		model.queue_free()
-	for thing in [parley,banner,whisper,dream]:
+	for thing in [parley,mirror,banner,whisper,dream]:
 		thing.queue_free()
 	for id in bubbles:
 		bubbles[id].queue_free()
@@ -509,7 +521,7 @@ func room() -> String:
 func watch(dt: float):
 	if parley.visible and speaking and not near(speaking,.8):
 		close()
-	if ported() and not reviewed and not busy and not parley.visible and room()=="lobby":
+	if ported() and not reviewed and not busy and not engaged() and room()=="lobby":
 		coast.stop()
 		reviewed = true
 		talk("review")
@@ -529,7 +541,7 @@ func watch(dt: float):
 				tell(says.washroom[id])
 	nudged = at_door
 	whisper.modulate.a = minf(1,hushed*2)
-	whisper.visible = hushed>0 and not parley.visible
+	whisper.visible = hushed>0 and not engaged()
 	for id in ship.doors:
 		if id!="gangway":
 			ship.open_door(id,not plan.shut.has(id) and opened_by(id))
@@ -541,13 +553,17 @@ func beside(id: String) -> bool:
 func opened_by(id: String) -> bool:
 	return motion.storey==Plan.BELOW and plan.beside(motion.point,id,2.0)
 
+# Somebody, or something, has their attention.
+func engaged() -> bool:
+	return parley.visible or mirror.visible
+
 func tell(line: String):
 	whisper.text = line
 	hushed = clampf(line.length()*.07,3,7)
 
 # Breakfast talk, and what they make of the stranger in the hood.
 func chatter(dt: float):
-	if room()!="mess" or parley.visible or busy or trip.sex=="":
+	if room()!="mess" or engaged() or busy or trip.sex=="":
 		return
 	next_words -= dt
 	if next_words>0:
@@ -605,10 +621,10 @@ func present(travel: Vector2,dt: float):
 		coast.folk.said.clear()
 	coast.hud.queue_redraw()
 	var word := prompt()
-	coast.action.visible = word!="" and not parley.visible and not busy and not coast.surveying
+	coast.action.visible = word!="" and not engaged() and not busy and not coast.surveying
 	coast.action.text = "E    "+word
 	banner.text = "Aboard the %s\n%s" % [says.ship,errand()]
-	banner.visible = not coast.surveying and not parley.visible and not busy and not coast.system.visible
+	banner.visible = not coast.surveying and not engaged() and not busy and not coast.system.visible
 	coast.info.visible = coast.debug
 	if coast.debug:
 		var at := plan.local(motion.point)
@@ -634,7 +650,7 @@ func show_people(dt: float):
 			continue
 		var m: Manners = who.manners
 		var away: float = here.distance_to(who.at)
-		var talking: bool = speaking==id and parley.visible
+		var talking: bool = speaking==id and engaged()
 		var curious: bool = away<(4.2 if id in ["captain","barber"] else 3.4)
 		var face: Vector2 = heading_of(id)
 		if talking or (curious and id in ["captain","barber"]):
@@ -760,6 +776,9 @@ func named(id: String) -> String:
 func interact():
 	if busy or ended:
 		return
+	if mirror.visible:
+		mirror.close()
+		return
 	if parley.visible:
 		close()
 		return
@@ -805,22 +824,28 @@ func own_face(actor):
 	actor.set_body(body())
 	if actor.painted==Wardrobe.HOODED:
 		actor.hood_up = true
+	else:
+		actor.set_guise(trip.guise)
+
+# Which picture that is: a new one whenever they look any different.
+func likeness() -> String:
+	return "self "+body()+str(trip.guise)
 
 # Which washroom it is says the rest. The other one is always next door.
 func at_the_glass(id: String,text: String):
 	var d: Dictionary = says.washroom
 	var mine: bool = trip.sex==Plan.WASHROOMS[id]
 	var rows := [] if mine else [row("wash",d.wash,"character")]
-	show_page(id,d[id],"",text if text else d.again if mine else d.other if trip.sex else d.hello,rows,d.leave,own_face,"self "+body()+trip.sex)
+	show_page(id,d[id],"",text if text else d.again if mine else d.other if trip.sex else d.hello,rows,d.leave,own_face,likeness())
 
 func at_the_closet():
 	var d: Dictionary = says.closet
 	var rows := [] if not revealed() else [row("hang",d.hang,"character")] if cloaked else [row("wear",d.wear,"character")]
-	show_page("closet",d.title,"",d.empty if not revealed() else d.worn if cloaked else d.hello,rows,d.leave,own_face,"self "+body())
+	show_page("closet",d.title,"",d.empty if not revealed() else d.worn if cloaked else d.hello,rows,d.leave,own_face,likeness())
 
 func at_the_bunk():
 	var d: Dictionary = says.bunk
-	show_page("bunk",d.title,"",d.hello,[row("sleep",d.sleep,"leave")],d.stay,own_face,"self "+body())
+	show_page("bunk",d.title,"",d.hello,[row("sleep",d.sleep,"leave")],d.stay,own_face,likeness())
 
 func who_am_i() -> String:
 	var title: String = Content.names().peoples[Wardrobe.choice(trip)]
@@ -829,7 +854,7 @@ func who_am_i() -> String:
 func in_the_mirror(text: String):
 	var d: Dictionary = says.review
 	var rows := [row("yes",d.yes,"character"),row("change",d.change,"ledger")] if not text else []
-	show_page("review",d.title,upper(who_am_i()),text if text else d.hello,rows,"Go on",own_face,"self "+body())
+	show_page("review",d.title,upper(who_am_i()),text if text else d.hello,rows,"Go on",own_face,likeness())
 
 static func upper(line: String) -> String:
 	return line.left(1).to_upper()+line.substr(1)
@@ -838,7 +863,9 @@ func at_the_gangway():
 	var d: Dictionary = says.gangway
 	# The cloak stays with the ship: it is who they are underneath that lands.
 	show_page("gangway",d.title,upper(who_am_i()),d.hello,[row("yes",d.yes.replace("<who>",who_am_i()),"character","",true)],d.no,
-		func(a): a.set_body(Wardrobe.choice(trip)),Wardrobe.choice(trip),d.warning)
+		func(a):
+			a.set_body(Wardrobe.choice(trip))
+			a.set_guise(trip.guise),"ashore "+likeness(),d.warning)
 
 func with_barber(text: String):
 	var d: Dictionary = says.barber
@@ -847,12 +874,34 @@ func with_barber(text: String):
 		text = d.hooded
 	if trip.stage==BARBER:
 		rows.append(row("trim",d.trim,"character"))
-	var styles := row("style",d.style,"character",d.later)
-	styles["dead"] = true
-	rows.append(styles)
+	elif revealed() and not cloaked:
+		rows.append(row("style",d.style,"character"))
 	rows.append_array(asks(d))
-	show_page("barber",d.name,d.title,text if text else d.hello if trip.stage==BARBER else d.again if revealed() else d.early,rows,says.choices.bye,
+	var known: String = d.fresh if trip.guise==Guise.PLAIN else d.again
+	show_page("barber",d.name,d.title,text if text else d.hello if trip.stage==BARBER else known if revealed() else d.early,rows,says.choices.bye,
 		func(a): dress_up(a,d.body),"barber")
+
+# In the chair, in front of the glass. What they pick shows at once and is
+# written down when they get up.
+func sit_down(first:=false):
+	coast.stop()
+	speaking = "barber"
+	first_look = first
+	var who := Wardrobe.choice(trip)
+	var kind := Guise.people(who)
+	parley.hide()
+	coast.dock.hide()
+	mirror.open(who,trip.guise,says.barber.mirror[kind if says.barber.mirror.has(kind) else "hair"])
+
+func dressed(next: Array):
+	trip.guise = next
+	coast.hero.set_guise(next)
+
+func get_up():
+	coast.dock.show()
+	keep()
+	var d: Dictionary = says.barber
+	talk("barber",d.done.replace("<joke>",remark(d)) if first_look else d.suits)
 
 func with_captain(text: String):
 	var d: Dictionary = says.captain
@@ -939,7 +988,9 @@ func answer(key: String):
 				close()
 				curtain(func():
 					reach_stage(CAPTAIN)
-					talk("barber",says.barber.done.replace("<joke>",remark(says.barber))))
+					sit_down(true))
+		["barber","style"]:
+			sit_down()
 		["captain","how"]:
 			talk(id,says.captain.learn)
 		["captain","yes"]:
@@ -972,6 +1023,14 @@ func answer(key: String):
 # Everything pressed or clicked while aboard comes here first (coast.gd).
 func input(event):
 	if ended:
+		return
+	if mirror.visible:
+		# Everything belongs to the mirror until they get up.
+		if event is InputEventKey and event.pressed and not busy:
+			if event.keycode==KEY_F11 and not event.echo:
+				coast.toggle_fullscreen()
+			elif not event.echo or event.keycode in [KEY_LEFT,KEY_RIGHT]:
+				mirror.key(event.keycode)
 		return
 	if event is InputEventMouseButton and event.pressed:
 		match event.button_index:
@@ -1061,6 +1120,9 @@ func build_screen():
 	whisper.hide()
 	screen.add_child(parley)
 	parley.picked.connect(answer)
+	screen.add_child(mirror)
+	mirror.changed.connect(dressed)
+	mirror.finished.connect(get_up)
 	for sheet in [veil,dream]:
 		screen.add_child(sheet)
 		sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

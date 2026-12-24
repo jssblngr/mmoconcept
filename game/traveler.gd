@@ -2,6 +2,7 @@ extends Node3D
 
 const Character = preload("res://character.gd")
 const Painted = preload("res://painted.gd")
+const Guise = preload("res://guise.gd")
 const CLIPS = ["Idle","Walk","Run","Hit","Swing","Fall"]
 # Two kinds of figure. Travellers, and residents who are human, are painted
 # (painted.gd): one figure each, body and clothes together, with its own clips.
@@ -120,6 +121,7 @@ func mount():
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	tree.active = true
 	if painted:
+		Guise.wear(skeleton,painted,guise)
 		for item in held:
 			carry(held[item],item)
 	show_stone(stone)
@@ -622,11 +624,23 @@ func set_body(next: String,plain := false):
 	var pieces: bool = Character.BODIES.has(next) and (plain or not Painted.CAST.has(next))
 	if (next==body and pieces==(painted=="") and not fern_preview) or not (pieces or Painted.CAST.has(next)):
 		return
+	# Somebody else, as painted until told otherwise.
+	guise = []
 	shape(next,pieces)
 	var again := attire
 	attire = []
 	if again.size():
 		dress.callv(again)
+
+# The colours and pattern they chose at the barber's (guise.gd), or as painted.
+var guise: Array = []
+
+func set_guise(next: Array):
+	if next==guise:
+		return
+	guise = next.duplicate()
+	if painted and skeleton and own_look(attire[0] if attire else "").is_empty():
+		Guise.wear(skeleton,painted,guise)
 
 func shape(next: String,plain := false):
 	var stone := holding_stone()
@@ -677,7 +691,10 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		hold("Sword",armed or busy,busy)
 		if armed and torch_hand!="Right":
 			wearing.append(weapon)
-		skeleton.get_node("Outfit").material_override = Painted.dyed(painted,resident) if resident else null
+		if resident:
+			skeleton.get_node("Outfit").material_override = Painted.dyed(painted,resident)
+		else:
+			Guise.wear(skeleton,painted,guise)
 		return
 	# The trial FBX includes its clothing. Keep the real equipment for the return trip.
 	var outfit: MeshInstance3D = skeleton.get_node("Outfit")

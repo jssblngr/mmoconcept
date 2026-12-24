@@ -764,6 +764,30 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
+## 0.59 · Plash's mirror
+
+### Creator direction
+
+- You choose your looks in the first talk with the barber aboard ship. [The full list](looks.md) covers skin, hair, beards, faces, furs and patterns.
+- Thoom men's heads smaller, both Fen heads larger, and the Halflings' faces level.
+- Reshaped faces were "the most disappointing". New ones are tried for the Human man only before deciding.
+
+### Choices made in answering it (prototype tuning)
+
+- **Chosen colours, not a colour wheel.** [Every one was looked at on a figure](art/looks/swatches.jpg) and keeps the painted look. Nobody can turn up neon.
+- **Hair in green, teal, indigo, plum and rose** is open to everyone. Stone greys are only for Dwarves and Zo. Moonlit, birch and dusk are only for Elves.
+- **Thoom get markings and a crest colour** in place of hair.
+- **Everyone gets eye colour, a surprise, and a view at play size.** A human head is about 13 pixels tall at the usual zoom, so what looks good up close can vanish.
+- **Whoever thinks again keeps what still fits.** Skin and hair go from a Human to a Dwarf. A skin doesn't become a coat.
+- **Looks are only a picture.** They change nothing a traveller can do.
+- **Heads at 86% and 122%.** Chosen from [four sizes each](art/looks/head-sizes.jpg).
+
+### Proposals, not built
+
+- Face and skin for good once ashore. A barber in Pebblewick changes hair, beard and crest for a few glints.
+- Fen men choose cheek ruffs where others choose beards.
+- Villagers use the same colours, so that they stop sharing two faces.
+
 ## Blows that land
 
 **Creator direction (23 December).** A hit should sound like the weapon connecting, with "a blood splatter. or some kind of feedback that your hit connected".
@@ -800,7 +824,7 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 
 ### Proposals, not built
 
-- Hair and skin at the barber. The painted figures carry both in one picture, so each needs its own mask first. One figure would show what it takes.
+- Hair and skin at the barber. *Colours are built in [0.59](#059--plashs-mirror).*
 - Clothes that show on painted figures. The smallest experiment is one figure with a removable cape or shirt.
 - A weaker dagger, and the first sword as something to earn.
 

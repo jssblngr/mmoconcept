@@ -260,6 +260,40 @@ def near_old():
     return ease(40,260,distance_transform_edt(~old)*CELL),old
 
 
+def blend():
+    """Where the frontier's planting gives way to the first corner's own (0.58.1).
+
+    reach is 1 out in the frontier and 0 well inside the first corner. It
+    crosses the old border in tongues and draws back from it in bays, so that
+    no wood ends along a tile. broad and spruce are country()'s woods as far as
+    that: bent near the border so that their own edges wander too, broken into
+    copses and glades where they thin, with a few copses standing out in front.
+    """
+    x,n = grid()
+    _,old = near_old()
+    # West of the first corner lies only sea.
+    beyond = ~old & ~((x<960) & (n>9*TILE))
+    inside = np.where(old,distance_transform_edt(~beyond),-distance_transform_edt(~old))*CELL
+    line = 80+(fbm(x,n,400,451,2)-.5)*760+(fbm(x,n,150,452,2)-.5)*330
+    depth = 90+260*fbm(x,n,260,453,2)
+    deepest = 1-ease(300,440,inside)
+    reach = (1-ease(0,1,(inside-line)/depth+.5))*deepest
+    broken = fbm(x,n,64,454,2)
+    wood = ease(0,.45,1.45*reach-broken)
+    by_border = ease(-330,-60,inside)
+    bend = [(fbm(x,n,360,455+k,2)-.5)*480*by_border/CELL for k in (0,1)]
+    f = country()
+    j,i = np.mgrid[0:ROWS,0:COLS]
+    planted = []
+    for k,kind in enumerate(("broad","spruce")):
+        bent = map_coordinates(f[kind],[j+bend[0],i+bend[1]],order=1,mode="nearest")
+        # Near a wood it takes little for a copse to stand, far off a lot.
+        by = gaussian_filter(bent,12)
+        copse = ease(.62,.70,fbm(x,n,150,457+k,3)+.4*(by-.25))*ease(.02,.12,by)
+        planted.append(np.maximum(bent*wood,.8*copse*ease(.75,.45,broken)*deepest*by_border))
+    return reach,*planted
+
+
 def walkable():
     """Inside the border, whose line wanders like a real tree line."""
     x,n = grid()
@@ -426,7 +460,6 @@ def biome_picture():
     red leaf litter, green needles, blue marsh, alpha heath, 8 m a pixel."""
     f = country()
     x,n = grid()
-    broad,spruce = f["broad"],f["spruce"]
     # The first corner's own stands (build_world.py WOODS).
     from build_world import WOODS
     stand = np.zeros((ROWS,COLS))
@@ -435,8 +468,9 @@ def biome_picture():
     fresh,_ = near_old()
     stand *= 1-fresh
     leafy = (n>2750)&(n<3800)
-    broad = np.maximum(broad*fresh,stand*np.where(leafy,.95,.35))
-    spruce = np.maximum(spruce*fresh,stand*np.where(leafy,.2,.85))
+    _,broad,spruce = blend()
+    broad = np.maximum(broad,stand*np.where(leafy,.95,.35))
+    spruce = np.maximum(spruce,stand*np.where(leafy,.2,.85))
     layers = np.stack([broad,spruce,f["marsh"],np.maximum(f["heath"],.55*f["felled"])],-1)
     layers = np.stack([gaussian_filter(layers[...,k],1.1) for k in range(4)],-1)
     return Image.fromarray(np.uint8(np.clip(layers[::-1],0,1)*255),"RGBA")

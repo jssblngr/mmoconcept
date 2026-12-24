@@ -1,10 +1,10 @@
 # The Penobay Reach · World & Class Direction
 
-*Design direction established 19–20 December 2026. This page records creator worldbuilding decisions and class-web proposals. Built so far: the surface of the western Reach (0.42) and the open frontier with its settlements, crossings, two lakes and wildlife (0.48, [project status](project-status.md)). Not built: the classes and guilds, the hive underground, and the three northern lakes.*
+*Design direction established 19–20 December 2026. This page records creator worldbuilding decisions and class-web proposals. Built so far: the surface of the western Reach (0.42), the open frontier with its settlements, crossings, two lakes and wildlife (0.48), and the Redjaw Hive (0.54, [project status](project-status.md)). Not built: the classes and guilds, and the three northern lakes. [The painting beside the world as it stands](world-map.md).*
 
 ![The Penobay Reach regional concept map](art/concepts/maps/penobay-reach.png)
 
-[Regional map (labeled)](art/concepts/maps/penobay-reach.png) · [Regional map (clean text-free base)](art/concepts/maps/penobay-reach-unlabeled.jpg) · [Pebblewick village map](art/concepts/maps/pebblewick.jpg) · [Concept gallery](art/concepts/README.md)
+[Regional map (labeled)](art/concepts/maps/penobay-reach.png) · [Regional map (clean text-free base)](art/concepts/maps/penobay-reach-unlabeled.jpg) · [Chart to scale](art/penobay-overview.png) · [Pebblewick village map](art/concepts/maps/pebblewick.jpg) · [Concept gallery](art/concepts/README.md)
 
 ---
 

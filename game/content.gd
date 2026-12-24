@@ -7,7 +7,7 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -186,13 +186,14 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"landmarks": return build_landmarks(c,source,raw("names",sources))
 		"maps": return build_maps(c,source,raw("residents",sources),raw("names",sources),raw("items",sources))
 		"voyage": return build_voyage(c,source,raw("names",sources))
+		"guises": return build_guises(c,source)
 	problems.append("%s: no such data file." % path(file))
 	return {}
 
 # The passage from the mainland (0.58): words, how many rats and what the
 # captain pays. Everything the game says must be there; names are filled in.
 const VOYAGE := {"captain":["name","title","look","early","task","yes","how","learn","given","waiting","done","thanks","rest","port","hooded","jokes","asks"],
-	"barber":["name","title","body","early","hello","trim","style","later","done","again","hooded","jokes","asks"],
+	"barber":["name","title","body","early","hello","trim","style","mirror","fresh","suits","done","again","hooded","jokes","asks"],
 	"choices":["yes","switch","sure","unsure","wonder","closet","bye"],"washroom":["men","women","hello","wash","done","again","other","leave"],
 	"closet":["title","empty","hello","wear","on","worn","hang","off","leave"],
 	"bunk":["title","hello","sleep","stay","early"],"review":["title","hello","yes","change","how"],
@@ -232,6 +233,9 @@ static func build_voyage(c: Checker,source: Dictionary,names) -> Dictionary:
 		var own: Dictionary = known.duplicate()
 		own["people"] = person.get("one","")
 		out.people[id] = filled(c,person,own,"people "+id)
+	for kind in ["hair","thoom","fen"]:
+		if not out.barber.get("mirror") is Dictionary or not out.barber.mirror.get(kind) is String:
+			c.say("barber: mirror needs a line for %s." % kind)
 	for part in [out.captain,out.barber]+out.people.values():
 		var jokes = part.get("jokes")
 		if not jokes is Dictionary or not BUILDS.all(func(build): return jokes.get(build) is String):
@@ -267,6 +271,52 @@ static func section(other,key: String) -> Dictionary:
 	if other is Dictionary and other.get(key) is Dictionary:
 		return other[key]
 	return {}
+
+# The colours and patterns a traveller may choose (guise.gd). Each list keeps its
+# order for good: a saved traveller remembers a place in it.
+const GUISES := {"skins":1,"hides":3,"coats":3,"hairs":1,"crests":1,"eyes":1,"markings":1,"coat_patterns":0,"hide_patterns":0}
+const GUISE_LISTS := {"skin":{"thoom":"hides","fen":"coats","":"skins"},"tone":{"thoom":"crests","":"hairs"},"eyes":{"":"eyes"},
+	"pattern":{"thoom":"hide_patterns","fen":"coat_patterns"},"mark":{"thoom":"markings","fen":"markings"}}
+
+static func build_guises(c: Checker,source: Dictionary) -> Dictionary:
+	c.only(source,["about","offers"]+GUISES.keys(),"the file")
+	var out := {}
+	for list in GUISES:
+		out[list] = []
+		var rows = source.get(list)
+		if not rows is Array or rows.is_empty() or rows.size()>255:
+			c.say("%s should be a list of up to 255." % list)
+			continue
+		for i in rows.size():
+			var row = rows[i]
+			var tints: int = GUISES[list]
+			var good: bool = row is Array and row.size()==1+maxi(tints,1) and row.all(func(v): return v is String and v!="")
+			if good and tints>0:
+				good = row.slice(1).all(func(v): return v.length()==6 and v.is_valid_hex_number())
+			if not good:
+				c.say("%s, number %d: should be a name and %s." % [list,i+1,"the name of its picture" if tints==0 else "a colour like \"b5501f\"" if tints==1 else "three colours like \"b5501f\""])
+				row = ["?","808080"] if tints<2 else ["?","808080","808080","808080"]
+			out[list].append(row)
+	var offers: Dictionary = c.group(source,"offers","the file")
+	c.only(offers,VOYAGERS,"offers")
+	out["offers"] = {}
+	for who in VOYAGERS:
+		var wants: Dictionary = c.group(offers,who,"offers")
+		out.offers[who] = {}
+		for field in wants:
+			var lists: Dictionary = GUISE_LISTS.get(field,{})
+			var list: String = lists.get(who,lists.get("",""))
+			if list=="":
+				c.say("offers %s: there is no %s to choose." % [who,field])
+				continue
+			var chosen := []
+			for value in wants[field] if wants[field] is Array else []:
+				if not value is float or value!=floorf(value) or value<1 or value>out[list].size() or int(value) in chosen:
+					c.say("offers %s, %s: %s is not a number from 1 to %d, or is there twice." % [who,field,value,out[list].size()])
+				else:
+					chosen.append(int(value))
+			out.offers[who][field] = chosen
+	return out
 
 static func build_names(c: Checker,source: Dictionary) -> Dictionary:
 	c.only(source,["about","places","regions","peoples","creatures"],"the file")

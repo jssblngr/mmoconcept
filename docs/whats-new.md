@@ -1,0 +1,95 @@
+# What's new
+
+What changed for players in each version, newest first. The [project status](project-status.md) has the full account of each one, with test routes and what is still unproven.
+
+Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
+
+## 0.58.1 · Woods without a ruler · 24 December 2026
+
+- **The woods no longer end in straight lines** east of the farms and south of South Farms. They thin out into copses and glades.
+- **Orris and Ula tell you the right key** for the map: **M**.
+
+## 0.58 · The passage to Pebblewick · 23 December 2026
+
+![At breakfast aboard the Marigold](art/passage/mess.jpg)
+
+- **You arrive by ship.** A new traveller wakes hooded aboard the Marigold, with nobody able to tell who they are. You find out room by room, then step ashore for good.
+- **Fourteen painted travellers:** seven peoples, a woman and a man of each. They replace the old bodies everywhere.
+- **Blows that land.** A hit has its own sound, draws blood and makes the creature flinch. A miss is only air. Wolves, bears, foxes and marmots have voices.
+
+## 0.57 · The archery yard · 23 December
+
+![A target ringed in orange in the Fighter's Yard](art/bow/yard.jpg)
+
+- **Linnet lends a bow** to anybody in the Fighter's Yard, with four straw targets and free blunt arrows that barely hurt a real creature.
+- **Hold the right button to aim.** You stop and turn your back on the pointer. Pull further for a longer shot. An orange ring marks what you would hit.
+- **It works online.** The server decides every shot.
+- **Bristlebacks, stoats, striders, hounds, mossbacks and vicious rats** notice you from further off.
+
+## 0.56 · One world · 23 December
+
+- **The frontier opens.** Four times the land, with Cedarhearth, Tamarak and Fort Rostock 10 to 11 minutes from Pebblewick, a guarded toll bridge and two great lakes.
+- **5,151 creatures of 24 kinds,** each in its own country.
+- **A System window** on **Esc**: sound, screen, camera, every key, and quit. **5** mends you. **M** opens the map.
+
+## 0.55 · A map with fog on it · 23 December
+
+![The map in the game](art/map/page.jpg)
+
+- **The painted map** shows where you are. Fog covers whatever you have no map of. Buy maps or earn them.
+- **Signposts** say where each road goes and how many minutes it takes.
+
+## 0.54 · The Redjaw Hive · 23 December
+
+- **The first large dungeon:** four floors of maze under the North Farms, 79 chambers, nine castes and a Queen who needs an organised group.
+- **You can see through its doorways** to the floor ahead.
+- **Clear water** everywhere, with a bed you can see, fish, ripples and the moon's reflection.
+
+## 0.50 to 0.53 · Making things · 23 December
+
+- **[Fishing](crafting/fishing.md)** from the beach by the West Pier.
+- **[Felling and splitting](crafting/felling.md)** ash trees behind the tavern.
+- **[The forge](crafting/forge.md)** in the Fighter's Yard, where a bar becomes an axe head.
+
+## 0.48 · Growing over years · 22 December
+
+- **Every rank helps, each a little less,** so there is no best build and no wall.
+- **You learn from the part of a fight that people at your level fought.** A strong friend can guard you but not carry you.
+- **Raising the fallen teaches.** Healers can also grow alone for longer.
+
+## 0.47 · A new interface · 22 December
+
+![The four pages](art/interface/pages.jpg)
+
+- **One window, four pages:** Character, Satchel, Ledger and Travelers.
+- **A satchel with a limit,** and larger packs to buy.
+- **A friends list,** and conversations with live portraits.
+
+## 0.43 to 0.46 · A living world · 22 December
+
+- **Day and night** in 100 real minutes, a moon with phases, nights dark enough to need a torch, and a cave.
+- **Residents who keep hours,** walk about, and remember how well they know you.
+- **Rivers, surf and tides** that rise and fall.
+- **Fire that moves and gives light,** cliffs, and views that open at the edge of high ground.
+
+## 0.42 · The Penobay Reach · 20 to 22 December
+
+- **The present world begins:** Pebblewick, North and South Farms, the beaches, Moonpool Basin and Smuggler's Rest.
+- **Buildings you can walk into,** with stairs, upper floors and cellars.
+- **Danger grows with distance** from home.
+
+## Before the Reach · to 20 December
+
+| Version | What it brought |
+| --- | --- |
+| 0.41 | Hills and valleys. Slopes change your pace. |
+| 0.40 | Teachers to find, ways only a pathfinder can take, and a discovery nobody can open alone |
+| 0.39 | Creatures with habits: packs, ambushers, cowards and sentinels |
+| 0.38 | A world built from tiles that can be edited without code |
+| [0.36.3](releases/0.36.3.md) | The Training Ledger |
+| [0.36.2](releases/0.36.2.md) | Choosing a body online |
+| 0.36 | One persistent world over the internet, with accounts |
+
+---
+
+*Keeping this page: when `config/version` changes, or something players will notice reaches `main`, add it at the top in a few plain lines, then refresh "What's new" and the version in the [README](../README.md). If the land changed, redraw the [travel map](world-map.md).*

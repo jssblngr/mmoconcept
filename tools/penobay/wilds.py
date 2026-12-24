@@ -217,6 +217,27 @@ def model(kind):
     return _known[kind]
 
 
+def tree_chance(f, wet, reach=1.):
+    """How likely each place is to hold a tree. reach fades what is not wood:
+    single trees, and the alders of the marsh and the banks."""
+    wood = np.maximum(f["broad"],f["spruce"])
+    chance = np.maximum(.016*reach,.86*np.clip(wood*1.25-.12,0,1))
+    chance = np.maximum(chance,.17*f["marsh"]*reach)
+    chance = np.where(f["heath"]>.4,np.maximum(.02*reach,.86*np.clip(wood*1.25-.3,0,1)),chance)
+    chance = np.where(f["felled"]>.4,.006*reach,chance)
+    # Alder and willow follow the water.
+    chance = np.where((wet>8)&(wet<20),np.maximum(chance,.17*reach),chance)
+    return np.where(wet<5,0,chance)
+
+
+def under_chance(f, reach=1.):
+    """The same for logs, ferns and stones, with the country each belongs to."""
+    share = np.stack([f[k] for k in ("broad","spruce","marsh","heath","felled")])
+    top = share.argmax(0); high = share.max(0)
+    chance = np.where(high>.3,np.array([.30,.24,.34,.40,.16])[top],.05)
+    return np.where((high>.3)&(top<2),chance,chance*reach),top,high
+
+
 def grow(builders, land, roads):
     ground = np.asarray(land.ground)
     clear = Image.new("L",land.ground.size)
@@ -243,12 +264,21 @@ def grow(builders, land, roads):
     clear = np.asarray(clear)
     water = distance_transform_edt(ground[::2,::2]!=WATER)*2
     _,signed = frontier.walkable()
+    reach,broad,spruce = frontier.blend()
+    _,first = frontier.near_old()
+    touched = np.where(first,np.maximum(reach,np.maximum(broad,spruce)),np.maximum(abs(broad-F["broad"]),abs(spruce-F["spruce"])))>.01
+    near = lambda field,x,n: map_coordinates(field,[np.asarray(n)/8-.5,np.asarray(x)/8-.5],order=1,mode="nearest")
+    def blended(f, x, n):
+        """The frontier's woods as far as they reach here (blend())."""
+        return {**f,"broad":near(broad,x,n),"spruce":near(spruce,x,n)}
     total = 0
     for (gx,gy),b in sorted(builders.items()):
         rng = np.random.default_rng(777000+gy*100+gx)
         old = (gx,gy) in OLD
         ox,oy = b.ox,b.oy
         rows = []
+        here = np.s_[max(oy//8-1,0):(oy+TILE)//8+1,max(ox//8-1,0):(ox+TILE)//8+1]
+        crossing = False                # planting blend()'s woods among what already grows
         def scatter(cell, choose, soft_only=False):
             m = int(TILE//cell)
             v,u = np.mgrid[0:m,0:m]
@@ -261,7 +291,9 @@ def grow(builders, land, roads):
             edge = signed[j//8,i//8] if not old else np.full(x.shape,99.)
             free = clear[j,i]==0
             f = {name:at(name,x,n) for name in ("broad","spruce","marsh","heath","felled","glade")}
-            if old:
+            if crossing:
+                f = {**blended(f,x,n),"before":f}
+            elif old:
                 e = np.array([old_wood(a,c) for a,c in zip(x,n)])
                 leafy = (n>2750)&(n<3800)
                 f["broad"] = e*np.where(leafy,.95,.3); f["spruce"] = e*np.where(leafy,.15,.9)
@@ -272,20 +304,21 @@ def grow(builders, land, roads):
         def pick(table):
             w = np.array([t[1] for t in table]); return table[rng.choice(len(table),p=w/w.sum())][0]
         spots = []
+        def apart(x, n, clear):
+            taken = np.array(spots) if spots else np.full((1,2),-1e9)
+            return np.hypot(taken[:,:1]-x,taken[:,1:]-n).min(0)>=clear
         def trees(x,n,kind,edge,free,f,wet,p,q):
             open_ = (kind==GRASS)&free&(edge>=0)
             wood = np.maximum(f["broad"],f["spruce"])
-            chance = np.maximum(.016,.86*np.clip(wood*1.25-.12,0,1))
-            chance = np.maximum(chance,.17*f["marsh"])
-            chance = np.where(f["heath"]>.4,np.maximum(.02,.86*np.clip(wood*1.25-.3,0,1)),chance)
-            chance = np.where(f["felled"]>.4,.006,chance)
-            # Alder and willow follow the water.
-            chance = np.where((wet>8)&(wet<20),np.maximum(chance,.17),chance)
-            chance = np.where(wet<5,0,chance)
-            if old:
+            chance = tree_chance(f,wet,near(reach,x,n) if crossing else 1.)
+            if crossing:
+                open_ &= apart(x,n,2.6)
+                if not old:
+                    chance = chance-tree_chance(f["before"],wet)
+            elif old:
                 chance = np.where(wood<.3,.004,chance*.62)
             # The tangle past the border: too thick to walk into.
-            wall = (kind==CLIFF)&(edge<0)&(edge>-46)&(wet>5)
+            wall = (kind==CLIFF)&(edge<0)&(edge>-46)&(wet>5)&(not crossing)
             for k in np.flatnonzero((open_&(p<chance))|(wall&(p<.62))):
                 a = f["broad"][k]; c = f["spruce"][k]
                 table = (HEATH if f["heath"][k]>.4 and wood[k]<.3 else MARSH if f["marsh"][k]>.4 or (wet[k]<20 and wood[k]<.5) else
@@ -301,19 +334,39 @@ def grow(builders, land, roads):
         scatter(6.4 if not old else 6.8,trees)
         def under(x,n,kind,edge,free,f,wet,p,q):
             open_ = (kind==GRASS)&free&(edge>=-6)
-            share = np.stack([f[k] for k in ("broad","spruce","marsh","heath","felled")])
-            top = share.argmax(0); high = share.max(0)
-            chance = np.where(high>.3,np.array([.30,.24,.34,.40,.16])[top],.05)*(.35 if old else 1)
-            taken = np.array(spots) if spots else np.zeros((0,2))
-            for k in np.flatnonzero(open_&(p<chance)):
-                if len(taken) and np.hypot(taken[:,0]-x[k],taken[:,1]-n[k]).min()<1.9:
-                    continue
+            chance,top,high = under_chance(f,near(reach,x,n) if crossing else 1.)
+            if crossing and not old:
+                chance = chance-under_chance(f["before"])[0]
+            elif old and not crossing:
+                chance = chance*.35
+            for k in np.flatnonzero(open_&(p<chance)&apart(x,n,1.9)):
                 name = ("broad","spruce","marsh","heath","felled")[top[k]] if high[k]>.3 else "meadow"
                 add(pick(UNDER[name]),x[k],n[k],rng.uniform(.8,1.5))
+            if crossing:
+                return
             # Reeds in the shallows and rocks along the lake shores.
             for k in np.flatnonzero((kind==SAND)&free&(wet<8)&(x>1800)&(p<.42)):
                 add(pick([("plants/cattails_a",4),("plants/sedge_a",3),("plants/marsh_reeds",3),("rocks/mossy_rock_e",1.2),("rocks/glacial_b",.5)]),x[k],n[k],rng.uniform(.8,1.4))
+        many = len(rows)
         scatter(7.2,under)
+        # Both sides of the old border (0.58.1). What grew before keeps its
+        # place: the first corner only gains, the frontier also thins.
+        rng = np.random.default_rng(581000+gy*100+gx)
+        if not old and touched[here].any() and rows:
+            x = np.array([r[1] for r in rows]); n = np.array([r[2] for r in rows])
+            i,j = x.astype(int),n.astype(int)
+            f = {name:at(name,x,n) for name in ("broad","spruce","marsh","heath","felled")}
+            thin = blended(f,x,n)
+            wet = water[j//2,i//2]
+            left = np.where(np.arange(len(rows))<many,tree_chance(thin,wet)/np.maximum(tree_chance(f,wet),1e-9),
+                            under_chance(thin)[0]/under_chance(f)[0])
+            stay = (ground[j,i]!=GRASS)|(rng.random(len(rows))<left)
+            rows = [r for r,keep in zip(rows,stay) if keep]
+            spots = [s for s,keep in zip(spots,stay) if keep]
+        if touched[here].any():
+            crossing = True
+            scatter(6.4,trees)
+            scatter(7.2,under)
         if not rows:
             continue
         kinds = sorted({r[0] for r in rows})
