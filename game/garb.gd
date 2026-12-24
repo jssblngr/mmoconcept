@@ -4,7 +4,8 @@
 # the one under it (tunic or dress) and the third (breeches, or the Minou man's sash). A
 # colour left out stays as painted, and so do leather, metal, thread, linen sleeves and
 # fur. "hands" is for whoever has theirs in a dye vat or a charcoal heap all day, "apron"
-# gives them one, "scars" are Varn's, and "hat" is a kind of headgear.gd's, its colour and its band's.
+# gives them one, "scars" are Varn's, "stains" and "mends" are the two brothers', and "hat" is a kind of
+# headgear.gd's, its colour and its band's.
 #
 # There are 47 of them and hardly two have a picture in common, so theirs are half the
 # size of a traveller's (tools/looks/folk_small.py). Nobody sees them closer than across a
@@ -20,8 +21,13 @@ const Hair = preload("res://hair.gd")
 const Beard = preload("res://beard.gd")
 const Ornament = preload("res://ornament.gd")
 const Headgear = preload("res://headgear.gd")
+const Painted = preload("res://painted.gd")
 const FOLK := "res://art/painted/folk/"
 const CLOTHS := ["outer","under","third"]
+# Heads made for one person, which the barber doesn't have (tools/looks/people/folk_m.py): the family
+# of faces each is in, its number there, and the number of its own hair (hair_brothers.py).
+# content.gd HEADS says whose body it goes on.
+const HEADS := {"chum": ["folk_m",1,1], "tibb": ["child_m",1,2]}
 static var _was := {}
 static var _made := {}
 
@@ -33,10 +39,14 @@ static func painted() -> Dictionary:
 
 # Somebody with a new face, their hair, beard and all, in cloth of their own.
 static func wear(skeleton: Skeleton3D,body: String,guise: Array,cloth: Dictionary):
+	# The child's clothes, hair and colours are the Human man's.
+	body = Painted.clothes(body)
 	var face: int = guise[Guise.FACE]
 	var all := Guise.full(body,guise)
 	var ink := func(field: int): return Guise.ink(Guise.entry(body,field,guise[field])[1]) if guise[field]>0 else null
-	Face.swap(skeleton,body,face)
+	# Whose face it is. Hair and all else stay the body's.
+	var own: Array = HEADS.get(cloth.get("head",""),[body,face])
+	Face.swap(skeleton,own[0],own[1])
 	var head: MeshInstance3D = skeleton.get_node("Face")
 	var scarf = null
 	if Guise.kind_of(body):
@@ -56,9 +66,12 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array,cloth: Dictionar
 			tone = null
 		var chin = ink.call(Guise.BEARD_TONE)
 		var beard := Beard.worn(body,face,guise[Guise.BEARD])
-		var dye: Color = Face.tint(body,face,tone if chin==null else chin)
-		head.material_override = skin(body,face,[ink.call(Guise.SKIN),tone,ink.call(Guise.EYES)],beard,dye)
-		Face.groom(skeleton,body,face,tone,guise[Guise.HAIR])
+		var dye: Color = Face.tint(own[0],own[1],tone if chin==null else chin)
+		head.material_override = skin(own[0],own[1],[ink.call(Guise.SKIN),tone,ink.call(Guise.EYES)],beard,dye)
+		if cloth.has("head"):
+			crop(skeleton,body,own,guise[Guise.HAIR],dye)
+		else:
+			Face.groom(skeleton,body,face,tone,guise[Guise.HAIR])
 		Beard.wear(skeleton,body,face,beard,dye,Beard.depth(Guise.hair_on(body,guise)) if chin==null else Beard.depth(-1))
 	Hair.dye(skeleton,scarf)
 	Ornament.wear(skeleton,body,Guise.hair_on(body,guise),guise[Guise.ORNAMENT],face,func(s): return Face.fitted(s,Face.known(body,face).get("hang",[])))
@@ -77,6 +90,20 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array,cloth: Dictionar
 	apron(skeleton,body,cloth.get("apron",""))
 	if cloth.has("hat") and not skeleton.has_node("Headgear"):
 		Headgear.wear(skeleton,body,cloth.hat[0],cloth.hat.slice(1))
+
+# Hair on a head that is not one of the body's own, as Face.top() has it: what it comes with, or
+# another style cut for the body.
+static func crop(skeleton: Skeleton3D,body: String,own: Array,style: int,tint: Color):
+	var was := Face.known(own[0],own[1])
+	style = Hair.fitting(body,style)
+	for piece in ["FaceHair","Hair"]:
+		Face.drop(skeleton,piece)
+	var hair := Hair.piece(body,style,tint) if style>0 else Hair.piece("folk_m",own[2],tint)
+	hair.set_meta("style",style)
+	hair.layers = skeleton.get_node("Outfit").layers
+	hair.skin = Face.fitted(hair.skin,was.hang)
+	skeleton.add_child(hair)
+	Hair.tuck(skeleton,skeleton.get_meta("hooded",false))
 
 # Tucked under the belt (tools/looks/aprons.py).
 static func apron(skeleton: Skeleton3D,body: String,colour: String):
@@ -107,6 +134,13 @@ static func outfit(body: String,all: Array,cloth: Dictionary) -> ShaderMaterial:
 	m.set_shader_parameter("cloth",load(FOLK+body+"_cloth.png"))
 	if cloth.has("scars"):
 		m.set_shader_parameter("scars",load(FOLK+body+"_scars.png"))
+	for wear in ["stains","mends"]:
+		if cloth.has(wear):
+			m.set_shader_parameter("wear",load(FOLK+body+"_"+wear+".png"))
+	if cloth.has("head"):
+		# Their hands go with the head they have.
+		var own: Array = HEADS[cloth.head]
+		m.set_shader_parameter("skin",Guise.colour(Face.known(own[0],own[1]).hands))
 	dye(m,body,cloth)
 	return keep(key,m)
 

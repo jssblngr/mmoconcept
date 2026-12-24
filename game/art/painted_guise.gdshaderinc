@@ -50,6 +50,8 @@ uniform vec3 third_was = vec3(.3);
 uniform vec4 stain = vec4(0.0);
 // Old scars on bare arms: red where they healed pale, green the drawn edge.
 uniform sampler2D scars : filter_linear_mipmap, repeat_enable, hint_default_black;
+// What a shirt has been through: red dirt, green a patch of other cloth, blue its thread.
+uniform sampler2D wear : filter_linear_mipmap, repeat_enable, hint_default_black;
 #endif
 
 float lightness(vec3 c) {
@@ -143,6 +145,13 @@ void fragment() {
 	now = mix(now,worsted(third,was,light,third_was),worn.b*dyed.z);
 	vec2 healed = texture(scars,UV).rg;
 	now = mix(now*(1.0-.42*healed.g),now*1.25+vec3(.17,.10,.085),healed.r*.85);
+	vec3 use = texture(wear,UV).rgb;
+	now *= mix(vec3(1.0),vec3(.50,.43,.35),use.r);
+	// Mended with what was left over: the breeches' cloth on a cloak, the cloak's on all else.
+	vec3 below = worn.r>.5 ? outer_was : (worn.g>.5 ? under_was : third_was);
+	vec3 patched = worsted(worn.r>.5 ? third : outer,vec3(light),light,vec3(lightness(below)));
+	now = mix(now,patched,use.g);
+	now = mix(now,patched*.45+vec3(.26,.21,.14),use.b*.8);
 	now = mix(now,stain.rgb*(.35+.65*light/lightness(skin_was)),worn.a*stain.a);
 #endif
 	now = clamp(now,0.0,1.0);

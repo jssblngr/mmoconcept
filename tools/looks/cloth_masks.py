@@ -335,6 +335,54 @@ def scars(s):
     return np.stack([pale, dark * (1 - pale), np.zeros_like(pale)], 2)
 
 
+def mottled(s, size, seed):
+    """Unevenness that runs through the figure and not over its picture, so that no seam shows: -1 to 1."""
+    grid = np.random.default_rng(seed).uniform(-1, 1, (24, 48, 24))
+    out = 0
+    for k, part in ((1, .65), (2.1, .35)):
+        at = [np.mod(q / size * k + 7.3 * k, n) for q, n in ((s.x, 24), (s.y, 48), (s.z, 24))]
+        out = out + part * ndimage.map_coordinates(grid, at, order=1, mode="grid-wrap")
+    return out
+
+
+# Who has not changed his shirt, and who has had his mended (garb.gd). Places on the Human man's figure; the child wears
+# the same picture. Red: dirt. Green: a patch of another cloth. Blue: the thread that holds it.
+SPILT = [(.012, 1.365, .040), (-.022, 1.270, .030), (.045, 1.215, .024), (-.060, 1.035, .034), (.030, .935, .046), (-.095, .880, .030)]
+PATCHES = [(-.072, .905, .030, .034, 9, "front"), (.078, .610, .030, .038, -7, "front"), (.10, 1.30, .036, .032, 12, "back")]
+
+
+def stains(s):
+    cloth = 1 - step(.25, .6, s.flesh)
+    fine, wide = mottled(s, .016, 5), mottled(s, .07, 6)
+    out = np.zeros((N, N))
+    for x, y, r in SPILT:
+        far = np.hypot(s.x - x, (s.y - y) * .85) / r + .55 * fine + .35 * wide
+        # Dried from the middle out, so the edge is the darkest of it.
+        out = np.maximum(out, s.front * (.42 * step(1.05, .75, far) + .30 * np.exp(-((far - .88) / .13) ** 2)))
+    hem = step(.90, .80, s.y + .03 * wide) * (s.d["leg"] < .6) * .45
+    wiped = np.exp(-((np.abs(s.x) - .135) / .035) ** 2 - ((s.y - .985) / .075) ** 2) * step(-.35, .45, fine) * .62
+    knees = np.exp(-((s.y - .535) / .055) ** 2) * s.front * step(-.4, .5, fine + .4 * wide) * .60
+    mud = step(.30, .06, s.y + .09 * wide) * step(-.55, .25, fine) * .80
+    neck = step(1.45, 1.52, s.y) * step(-.3, .6, fine) * .30
+    dull = .16 * step(-.5, .7, wide)
+    return np.stack([np.clip(np.maximum.reduce([out, hem * step(-.5, .5, fine), wiped, knees, mud, neck]) + dull, 0, 1) * cloth, out * 0, out * 0], 2)
+
+
+def mends(s):
+    patch, thread = np.zeros((N, N)), np.zeros((N, N))
+    for x, y, w, h, lean, side in PATCHES:
+        a = np.radians(lean)
+        u, v = (s.x if side == "front" else -s.x) - x, s.y - y
+        u, v = u * np.cos(a) + v * np.sin(a), v * np.cos(a) - u * np.sin(a)
+        here = (s.front if side == "front" else ~s.front) * (1 - step(.4, .7, s.d["hand"]))
+        edge = np.maximum(np.abs(u) / w, np.abs(v) / h) + .04 * mottled(s, .02, 8)
+        patch = np.maximum(patch, here * step(1.03, .97, edge))
+        along = np.where(np.abs(u) / w > np.abs(v) / h, v, u)
+        thread = np.maximum(thread, here * np.exp(-((edge - .94) / .055) ** 2) * (np.abs((along / .0085) % 1 - .5) < .22))
+    return np.stack([patch * 0, patch, thread], 2)
+
+
+WORN = {"human_m": {"stains": stains, "mends": mends}}
 RULES = {f.__name__: f for f in [human_m, human_f, elf_m, elf_f, dwarf_m, dwarf_f, halfling_m, halfling_f,
                                  zo_m, zo_f, thoom_m, thoom_f, fen_m, fen_f]}
 
@@ -400,6 +448,9 @@ def main():
         if body in SCARS:
             image = Image.fromarray((np.clip(ndimage.gaussian_filter(scars(s), (.5, .5, 0)), 0, 1) * 255).astype(np.uint8))
             image.save(FOLDER / "folk" / (body + "_scars.png"), optimize=True)
+        for name, how in WORN.get(body, {}).items():
+            image = Image.fromarray((np.clip(ndimage.gaussian_filter(how(s), (.6, .6, 0)), 0, 1) * 255).astype(np.uint8))
+            image.save(FOLDER / "folk" / (body + "_" + name + ".png"), optimize=True)
         # The middling colour of each cloth, in the picture's own space.
         facts[body] = [[round(float((s.rgb[..., k] / 255 * m[..., i]).sum() / max(m[..., i].sum(), 1)), 3) for k in range(3)] for i in range(3)]
         print(body, facts[body], ["%.0f%%" % (m[..., i].mean() * 100) for i in range(3)])

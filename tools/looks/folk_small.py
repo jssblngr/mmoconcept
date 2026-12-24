@@ -19,9 +19,10 @@ HERE = Path(__file__).resolve().parents[2] / "game/art/painted"
 OUT = HERE / "folk"
 
 
-def half(name, size):
+def half(name, size, to=None, like=None):
+    """to and like, for a picture from elsewhere: where it goes, and whose import settings it has."""
     source = HERE / name
-    to = OUT / Path(name).name
+    to = to or OUT / Path(name).name
     image = Image.open(source)
     if image.width <= size:
         size = image.width
@@ -44,7 +45,7 @@ def half(name, size):
         Image.merge(image.mode, bands).save(to, optimize=True)
     else:
         image.save(to, quality=80 if "_relief" in name else 84)
-    settings(source, to)
+    settings(like or source, to)
 
 
 def settings(source, to):

@@ -285,7 +285,7 @@
 		"boatwright": {
 			"title": "Isk  ·  Boatwright",
 			"size": [0.96, 1.05, 0.96],
-			"look": {"body": "thoom_m", "face": 3, "cloth": {"outer": "ab8b62", "third": "463b30"}},
+			"look": {"body": "thoom_m", "face": 1, "cloth": {"outer": "ab8b62", "third": "463b30"}},
 			"hello": "Tide doesn’t come this far in, but the marsh breathes all the same. Everything here stands on legs, me included.",
 			"topics": {
 				"Can I walk across the marsh?": "Where it’s pale, yes. Where it’s dark, only if someone taught you. Where it’s glowing, no.",
@@ -313,8 +313,9 @@
 			}
 		},
 		"tollkeeper": {
-			"title": "Chum  ·  Tollkeeper",
-			"look": {"body": "thoom_m", "face": 1, "cloth": {"outer": "97702f", "third": "452f25"}},
+			"title": "Tolliver  ·  Tollkeeper",
+			"size": [1.08, 1.05, 1.08],
+			"look": {"body": "zo_m", "face": 4, "beard": 6, "cloth": {"outer": "17181c", "under": "8c8a84", "third": "1b1a1c"}},
 			"hello": "Welcome to {tollboard}. If Captain Edda likes the look of you, it’s free. If she doesn’t, it’s me you talk to, and I’m very reasonable.",
 			"topics": {
 				"What’s that across the river?": "The timber mill. Logs came down from the camp above Cedarhearth and Greta’s people hooked them out on that bank. That’s {fort_rostock}, that is, the whole of it, wet and in the wrong order.",
@@ -333,7 +334,7 @@
 			}
 		},
 		"fortbow": {
-			"title": "Hale  ·  Drill yard",
+			"title": "Lorne  ·  Drill yard",
 			"look": {"body": "elf_m", "face": 1, "cloth": {"outer": "682722", "under": "474039", "third": "2c2724"}},
 			"kit": "bow",
 			"hello": "Edda let you over, did she? Then stand up straight. She’ll ask me about it.",
@@ -415,6 +416,16 @@
 				"You live out here?": "Someone has to sit with the fire. It’s good company. It’s warm, it never repeats itself, and it needs me.",
 				"Seen the big bear?": "Old Marrow. West of here, under the crags. If he stands up, stop. If he huffs, back away. If he comes on and pulls up short, that was the polite one."
 			}
+		},
+		"chum": {
+			"title": "Chum",
+			"waiting": true,
+			"look": {"body": "human_m", "head": "chum", "stains": true, "cloth": {"outer": "5b5546", "under": "7d735c", "third": "443e35"}}
+		},
+		"tibb": {
+			"title": "Tibb",
+			"waiting": true,
+			"look": {"body": "child_m", "head": "tibb", "mends": true, "cloth": {"outer": "46545a", "under": "8f7a5a", "third": "4b4037"}}
 		}
 	}
 }

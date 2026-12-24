@@ -847,7 +847,7 @@ told(GLINT, "glint")
 
 # ---- the game's model ---------------------------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "game/art/painted/faces"
+OUT = Path(os.environ.get("FACES_OUT", ROOT / "game/art/painted/faces"))
 BUDGET = 4150                       # skin triangles, before the eyes
 
 
@@ -929,6 +929,7 @@ def covered(name, g):
     does not count: from above one looks down between it and the neck."""
     import face_cut as C
     body = body_of(name)
+    body = BODIES[body].get("figure", body)
     uv, _, _, tris, _, p = C.pm.load(C.A / (body + ".glb"))
     gone = cv2.imread(str(C.A / "faces" / (body + "_cut.png")), 0)
     at = (uv[tris].mean(1) * gone.shape[0]).astype(int).clip(0, gone.shape[0] - 1)

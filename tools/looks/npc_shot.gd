@@ -2,6 +2,8 @@ extends SceneTree
 # Pictures of residents as the game draws them (neighbors.gd, garb.gd). Run by npc_shot.sh.
 # args: jobs.json out.png. jobs.json: {"cols": 6, "wide": 320, "tall": 400, "items": [jobs]}. A job:
 #   {"id": a resident, or "aboard": "captain", "barber" or "zo m", or "body": a figure with "guise": [ten numbers],
+#   or "look": what residents.json would say, or the id of somebody waiting there, with "size",
+#   and "beside": more jobs, for people to stand in a row to the right of the first, "apart" metres from each other,
 #   "view": "fit" (all of them), "full" (all, at one scale), "waist", "head" ("span" metres of it, .5) or "play",
 #   "turn": degrees round from the front, "pitch": degrees from above, "clip": "Walk" or "Run"}.
 # Only the first of these is needed.
@@ -11,6 +13,38 @@ const Residents = preload("res://residents.gd")
 
 func _init():
 	go()
+
+# Whoever a job is about, dressed and standing in the picture.
+func person(vp: Node,it: Dictionary) -> Traveler:
+	var actor := Traveler.new()
+	if it.has("id"):
+		Neighbors.likeness(actor,it.id)
+		vp.add_child(actor)
+		Neighbors.figure(actor,it.id)
+	elif it.has("look"):
+		# As it would be written in residents.json, for trying one out. The two who wait there are looked up by name.
+		var content := preload("res://content.gd")
+		var problems: Array[String] = []
+		var as_built: Dictionary = content.data("residents")[it.look].look if it.look is String else content.build_look(content.Checker.new("residents",problems),{"look":it.look},"job")
+		for line in problems:
+			printerr(line)
+		actor.play(as_built)
+		vp.add_child(actor)
+		actor.dress("","","npc")
+		var size: Array = it.get("size",[1,1,1])
+		actor.scale = Vector3(size[0],size[1],size[2])
+	elif it.has("aboard"):
+		# "captain", "barber", or one of the seven as a man or a woman: "zo m".
+		var says: Dictionary = preload("res://content.gd").data("voyage")
+		var who: String = it.aboard
+		actor.play(says[who].look if says.has(who) else says.people[who.get_slice(" ",0)].look[who.get_slice(" ",1)])
+		vp.add_child(actor)
+	else:
+		actor.set_body(it.body)
+		actor.guise = it.get("guise",[]).map(func(n): return int(n))
+		vp.add_child(actor)
+		actor.dress("","","npc")
+	return actor
 
 func go():
 	await process_frame
@@ -44,22 +78,7 @@ func go():
 	var sheet := Image.create_empty(cols*wide,ceili(d.items.size()/float(cols))*tall,false,Image.FORMAT_RGB8)
 	var k := 0
 	for it in d.items:
-		var actor := Traveler.new()
-		if it.has("id"):
-			Neighbors.likeness(actor,it.id)
-			vp.add_child(actor)
-			Neighbors.figure(actor,it.id)
-		elif it.has("aboard"):
-			# "captain", "barber", or one of the seven as a man or a woman: "zo m".
-			var says: Dictionary = preload("res://content.gd").data("voyage")
-			var who: String = it.aboard
-			actor.play(says[who].look if says.has(who) else says.people[who.get_slice(" ",0)].look[who.get_slice(" ",1)])
-			vp.add_child(actor)
-		else:
-			actor.set_body(it.body)
-			actor.guise = it.get("guise",[]).map(func(n): return int(n))
-			vp.add_child(actor)
-			actor.dress("","","npc")
+		var actor := person(vp,it)
 		actor.time = float(it.get("time",.4))
 		actor.pose(Vector2.ZERO,.02,still,false)
 		if it.has("clip"):
@@ -69,6 +88,16 @@ func go():
 				actor.pose(Vector2(0,1)*speed/60.0,1/60.0,still,false)
 		var high: float = actor.stature()*1.8*actor.scale.y
 		var view: String = it.get("view","full")
+		var others := []
+		for more in it.get("beside",[]):
+			var other = person(vp,more)
+			others.append(other)
+			# They face as the camera does, so a row is square to it.
+			var along := -Vector3(cos(deg_to_rad(float(it.get("turn",25)))),0,sin(deg_to_rad(float(it.get("turn",25)))))
+			other.position = along*float(it.get("apart",.9))*others.size()
+			other.time = .4+.37*others.size()
+			other.pose(Vector2.ZERO,.02,still,false)
+			other.rotation.y = 0.0
 		var t := deg_to_rad(float(it.get("turn",25)))
 		var mid := Vector3(0,high*.5,0)
 		var span := 2.45
@@ -88,7 +117,9 @@ func go():
 		if view=="play":
 			# The game's own camera, coast.gd.
 			pitch = deg_to_rad(30)
-			span = 4.0
+			span = float(it.get("span",4.0))
+		if others.size():
+			mid += others[-1].position*.5
 		var back := span*.5/tan(deg_to_rad(12))
 		actor.rotation.y = 0.0
 		cam.position = mid+Vector3(sin(t)*cos(pitch),sin(pitch),-cos(t)*cos(pitch))*back
@@ -99,7 +130,8 @@ func go():
 		im.convert(Image.FORMAT_RGB8)
 		sheet.blit_rect(im,Rect2i(0,0,wide,tall),Vector2i((k%cols)*wide,(k/cols)*tall))
 		k += 1
-		vp.remove_child(actor)
-		actor.free()
+		for gone in [actor]+others:
+			vp.remove_child(gone)
+			gone.free()
 	sheet.save_png(a[1])
 	quit()

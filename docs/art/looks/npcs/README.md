@@ -10,13 +10,15 @@ Everyone in the world now has a head, hair and beard from the barber's mirror, o
 
 ## Who they are
 
-What each one says came first. Many had already said what they are. Nobody's name, voice, trade or home has changed. Four lines had to:
+What each one says came first. Many had already said what they are. Nobody's voice, trade or home has changed. Four lines had to, and later the creator changed two names:
 
 | Where | Was | Is |
 | --- | --- | --- |
 | Gil, "Were you at the fort?" | "You sleep in your boots." | "You sleep in your helmet." He is a barefoot Halfling |
 | The first hint on the screen (hints.json) | "tell Varn in the red cloak, by the yard" | "tell Varn, the giant in the red plaid, by the yard" |
 | The player guide, twice, and the front page | Varn "in his red cloak" | "in his red plaid" |
+| The tollkeeper | Chum | Tolliver. **His words are still the old ones** |
+| The archer at the fort | Hale, as the drillmaster in Pebblewick is | Lorne |
 
 ### Pebblewick and the shore
 
@@ -65,7 +67,7 @@ What each one says came first. Many had already said what they are. Nobody's nam
 | **Aldous**, bridge warden | Frosk, past 90. The green has gone out of him: chalk pale, three scars | "The river never stops talking. I've only just caught up to last spring." |
 | **Mab**, halfway fire | Halfling, a grandmother of 75. White knot, barley and berries in it, an apron | A halfling at Halfway |
 | **Wynn**, charcoal burner | Human, about 21. Fair topknot, black wool, **black hands** | "I'm clean under this. I checked in the spring." |
-| **Isk**, boatwright | Frosk, about 30. Leaf green, long and lean, a canvas shirt | "Everything here stands on legs, me included." |
+| **Isk**, boatwright | Frosk, about 20. Moss green and speckled, a canvas shirt. **His eyes look two ways** | "Look where you're putting your feet, not where they're putting theirs." He can watch both. The creator liked this face at the toll, before Tolliver |
 | **Nettie**, herbwife | Halfling, about 20. Strawberry plaits, a wreath, berry and moss | Cheerful about stings. She really must label them |
 | **Dov**, eel catcher | Minou, 19. All ears and neck, spotted, a straw hat his ears come through | A long-legged marsh cat who learned fishing from a heron |
 
@@ -79,15 +81,30 @@ One troop: the same red, the same dark wool, the same helm.
 | **Gil**, spear | Halfling, not yet 25. Freckles under too much helmet | Edda once "waved through a halfling". The spear is "heavier than it looks" |
 | **Ansel**, shield | Dwarf, about 22. Black locs, a door-knocker beard, a smile he can't put away | Turned back three times and came again |
 | **Wen**, archer | Minou, about 40. Blue eyes in a dark mask, ears through the helm | "Stand still a moment. No. All right. You can move." |
-| **Chum**, tollkeeper | Frosk, about 20. **His eyes look two ways**, so he can watch both ends of the bridge | The creator's favourite face, where everybody has to pass it |
+| **Tolliver**, tollkeeper | Knott, past 70 and bigger than any other. A close white beard, a nose somebody broke once, black wool over clean white linen | The creator: "an imposing Knott", and "it's not quite clear who's profiting off those tolls or why". Somebody pays him well. Nothing he wears says who |
 | **Greta**, millwright | Human, about 30. Strong level brows, a mustard headscarf, a leather apron | "We don't lose fingers here, but only because I shout" |
 | **Rook**, gate sergeant | Dwarf, about 50. Orange plaits, a frown | "Every trunk taller than it needs to be. I asked for that." |
 | **Brin**, east gate, shield | Knott, about 20. Freckled, copper plaits, laughing | Something leans on the wall at night. She leans back |
-| **Hale**, drill yard, bow | Alder. A silver tail, a look that hasn't decided about you | "Then stand up straight" |
+| **Lorne**, drill yard, bow | Alder. A silver tail, a look that hasn't decided about you | "Then stand up straight" |
 | **Petra**, armourer | Dwarf, about 40. Copper forge plaits, a leather apron | She has a dry smile and talks to coals |
 | **Oswin**, quartermaster | Human, about 45. Watchful, a neat knot, olive drab | "I'm trying not to be suspicious" |
 
-That is seven each of Humans, Alder, Halflings, Knott and Minou, six Dwarves and six Frosk, 24 women and 23 men, from 18 to past 90. No two of the 47 have the same head.
+That is eight Knott, seven each of Humans, Alder, Halflings and Minou, six Dwarves and five Frosk, 24 women and 23 men, from 18 to past 90. No two of the 47 have the same head.
+
+### Two brothers who wait
+
+![Chum, Tibb, and Wick and Sella for scale](brothers.jpg)
+
+They are made and not in the world yet: `"waiting": true` in residents.json. Where they stand and what Chum says come later.
+
+| Who | Now | Why |
+| --- | --- | --- |
+| **Chum** | Human, thirty-odd, middling in everything. Hair nobody combed, stubble that never grew in evenly, a shirt that was once some colour, with ale and fish on it | The creator: "the most generic human man in existence", and "a lout, dirty, unkept, lazy". His face is the average of every people the head tools know, with next to nothing done to it |
+| **Tibb** | His brother, about ten, 1.36 m. The same face made young, the same hair combed, clean clothes mended with cloth from his own cloak | The creator: "child sized", and "he would stand out a lot". Sella sees to him |
+
+**Tibb is a child and not a small man.** His head is nearly a man's size, his limbs short and slight, his shoulders narrow. He is a head taller than a Halfling, and has boots on. He stands, walks and runs. Nobody in the game sits down yet, so he can't be seen sitting.
+
+**Nobody can choose either face.** The barber doesn't have them, and no traveller can be a child.
 
 ### Aboard the Marigold
 
@@ -112,7 +129,7 @@ Seven shipmates, each as a man and as a woman, because they are who the travelle
 [cast.gd](../../../../game/tests/cast.gd) checks them every time.
 
 - **Everyone has a new head.**
-- **Every look could have been chosen at the barber's.** A resident is never something a player can't be.
+- **Every look could have been chosen at the barber's,** but for the two brothers'. A resident is never something a player can't be.
 - **No two residents share a face,** and two who ever stand within 40 m of each other wear different cloth, but for the soldiers.
 - **All seven peoples in every village,** or as many as it has room for. There is a Frosk drillmaster and a Frosk grandmother, a Knott captain and a Knott who sits on tables. No people is anybody's servants or villains, and no frog kind or fur means a rank or a trade.
 - **The soldiers are one troop:** the same red, the same dark wool, the same helm.
@@ -134,6 +151,8 @@ Open [residents.json](../../../../game/data/residents.json), find the person, ch
 | `hands`, `apron` (inside `cloth`) | The colour of a dyer's hands, and of an apron |
 | `hat` | `["straw", "b08d50", "5a3d2a"]`: `straw`, `cap`, `felt` or `circlet`, its colour and its band's. Not for a Frosk, who has eyes there |
 
+`"scars": true` is for Varn's figure (`zo_m`), `"stains": true` for a dirty Human man, `"mends": true` for him or the child. `"head": "chum"` or `"tibb"`, on `human_m` and `child_m`, takes the place of `face`.
+
 Whatever you leave out is as the face came. The easiest way to choose is to sit in the barber's mirror in a new game.
 
 | Body | Faces |
@@ -153,7 +172,7 @@ Whatever you leave out is as the face came. The easiest way to choose is to sit 
 | `fen_f` | 1 Regal · 2 Nimble · 3 Venerable · 4 Bountiful · 5 Sardonic |
 | `fen_m` | 1 Unhurried · 2 Gangly · 3 Grim · 4 Burly · 5 Furtive |
 
-Still free ashore: `human_m` 1 and 4, `human_f` 5, `elf_m` 3 and 5, `elf_f` 4, `dwarf_m` 3, `dwarf_f` 2, 4 and 5, `halfling_m` 1 and 3, `halfling_f` 5, `zo_m` 2, 4 and 5, `thoom_f` 1, 3 and 4, `thoom_m` 5, `fen_f` 2 and 3, `fen_m` 4. The captain and the shipmates have some of them. They are in [voyage.json](../../../../game/data/voyage.json), written the same way.
+Still free ashore: `human_m` 1 and 4, `human_f` 5, `elf_m` 3 and 5, `elf_f` 4, `dwarf_m` 3, `dwarf_f` 2, 4 and 5, `halfling_m` 1 and 3, `halfling_f` 5, `zo_m` 2 and 5, `thoom_f` 1, 3 and 4, `thoom_m` 3 and 5, `fen_f` 2 and 3, `fen_m` 4. The captain and the shipmates have some of them. They are in [voyage.json](../../../../game/data/voyage.json), written the same way.
 
 To see it without walking there: `sh tools/looks/npc_shot.sh jobs.json out.png` ([what a job may say](../../../../tools/looks/npc_shot.gd)).
 
@@ -162,6 +181,8 @@ To see it without walking there: `sh tools/looks/npc_shot.sh jobs.json out.png` 
 - [garb.gd](../../../../game/garb.gd) dresses a resident: the new head, hair and beard as a traveller has them, the outfit in their own cloth, an apron. [headgear.gd](../../../../game/headgear.gd) makes hats and the helm from a few rings. Neither changes anything a player chooses, saves or sends.
 - **Cloth.** [cloth_masks.py](../../../../tools/looks/cloth_masks.py) says where the three cloths are on each painted figure, by place and colour. The shader keeps the painter's folds, weave, gold thread and turns of colour, and puts the dye under them. Varn's scars are painted by the same script.
 - **Under a hat** the hair draws in only down to the rim ([the nape used to be ragged](../hair/README.md#hoods-hats-and-helms)). Below it plaits, tails and beards hang as they were. It works for every hairstyle, with no new files, so a traveller could wear a hat one day: `Headgear.wear(skeleton, body, "straw", ["b08d50", "5a3d2a"])`.
+- **The child** is the Human man's figure on a ten-year-old's bones ([child.py](../../../../tools/looks/child.py)). Every bone has a length, breadth and depth of its own, and the clothes go along. The same walk and run play on them, and he shares the man's pictures.
+- **The brothers' heads** come from the same tool as the barber's ([folk_m.py](../../../../tools/looks/people/folk_m.py)), one set of bones at two ages. No real person, no photograph. Their hair is cut by [hair_brothers.py](../../../../tools/looks/hair_brothers.py).
 - **Aprons** are a sheet of 264 triangles laid over the front of each figure and tucked under the belt ([aprons.py](../../../../tools/looks/aprons.py)).
 - **Smaller pictures.** Residents have the same pictures as travellers at half the size ([folk_small.py](../../../../tools/looks/folk_small.py)). Run it again if a face or a figure is made anew.
 
@@ -199,7 +220,6 @@ Linux with software drawing, each run alone. **Nothing has been tried on a Mac, 
 - **Sunlight painted into the cloth stays warm,** so a pale cloak has a yellow edge where the painting had one.
 - **Old faces have young hands,** and nobody's mouth moves, as on travellers.
 - **Eleven residents have the face a body starts with,** which a traveller who never chose has too, in other colours and cloth.
-- **The two Hales** share a name, as they did before. They are nothing alike.
 
 ## No longer used
 

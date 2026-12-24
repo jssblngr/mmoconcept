@@ -54,6 +54,10 @@ const RANKS := {
 # The cloth somebody the game has made up may have in a colour of their own (garb.gd).
 const CLOTH := ["outer","under","third","hands","apron"]
 const HATS := ["straw","cap","felt","circlet"]
+# What their clothes have been through (tools/looks/cloth_masks.py), and whose figure it is painted for.
+const WEAR := {"scars":["zo_m"],"stains":["human_m"],"mends":["human_m","child_m"]}
+# Heads the barber doesn't have (garb.gd), and the body each was made for. They bring their own hair.
+const HEADS := {"chum":"human_m","tibb":"child_m"}
 # What a hidden teacher may ask before teaching (services.gd allowed()).
 const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks"]
 # Creature settings every kind has, and those each habit adds. The habits
@@ -413,9 +417,11 @@ static func build_look(c: Checker,d: Dictionary,where: String) -> Dictionary:
 	var Guise = load("res://guise.gd")
 	var look: Dictionary = c.group(d,"look",where)
 	where += " look"
-	c.only(look,["body","cloth","hat","scars"]+Guise.FIELDS,where)
+	c.only(look,["body","head","cloth","hat"]+WEAR.keys()+Guise.FIELDS,where)
 	var body := c.text(look,"body",where)
 	var bodies: Array = data("guises").faces.keys()
+	if look.has("head"):
+		return build_head(c,look,body,where)
 	if body not in bodies:
 		if look.has("body"):
 			c.say('%s: body "%s" should be one of %s.' % [where,body,", ".join(bodies)])
@@ -429,18 +435,7 @@ static func build_look(c: Checker,d: Dictionary,where: String) -> Dictionary:
 	for i in guise.size():
 		if worn[i]!=guise[i]:
 			c.say("%s: %s %d does not go with this body, face or hair (docs/looks.md)." % [where,Guise.FIELDS[i],guise[i]])
-	var cloth: Dictionary = c.texts(look,"cloth",where)
-	c.only(cloth,CLOTH,where+" cloth")
-	c.missing(cloth,"outer",where+" cloth")
-	for part in cloth:
-		if not Color.html_is_valid(cloth[part]):
-			c.say('%s cloth: "%s" should be a colour like "a55836".' % [where,part])
-	# Only the Knott man's bare arms have any (tools/looks/cloth_masks.py SCARS).
-	if look.get("scars",false)==true:
-		if body!="zo_m":
-			c.say("%s: scars are only painted for zo_m." % where)
-		else:
-			cloth["scars"] = true
+	var cloth := build_cloth(c,look,body,where)
 	# A kind of hat, its colour and its band's.
 	if look.has("hat"):
 		var hat = look.hat
@@ -451,6 +446,43 @@ static func build_look(c: Checker,d: Dictionary,where: String) -> Dictionary:
 		else:
 			cloth["hat"] = hat
 	return {"body":body,"guise":worn,"cloth":cloth}
+
+# Somebody with a head of their own. Their guise is only what else is known of them, as of a Human man.
+static func build_head(c: Checker,look: Dictionary,body: String,where: String) -> Dictionary:
+	var Guise = load("res://guise.gd")
+	var head := c.text(look,"head",where)
+	if not HEADS.has(head):
+		c.say('%s: head "%s" should be one of %s.' % [where,head,", ".join(HEADS.keys())])
+		return {"body":"human_m","guise":Guise.plain("human_m"),"cloth":{"outer":"555555"}}
+	if body!=HEADS[head]:
+		c.say('%s: the head "%s" goes on the body %s.' % [where,head,HEADS[head]])
+	c.only(look,["body","head","hair","tone","cloth"]+WEAR.keys(),where)
+	var cloth := build_cloth(c,look,HEADS[head],where)
+	cloth["head"] = head
+	# Another hairstyle or colour than they come with, of those a Human man may have.
+	var guise: Array = Guise.plain("human_m")
+	for field in [Guise.HAIR,Guise.TONE]:
+		var wanted: int = c.whole(look,Guise.FIELDS[field],where) if look.has(Guise.FIELDS[field]) else 0
+		if wanted in Guise.offers("human_m",field) or field==Guise.HAIR and Guise.Hair.fitting("human_m",wanted)>0:
+			guise[field] = wanted
+		else:
+			c.say("%s: %s %d does not go with this head (docs/looks.md)." % [where,Guise.FIELDS[field],wanted])
+	return {"body":HEADS[head],"guise":guise,"cloth":cloth}
+
+static func build_cloth(c: Checker,look: Dictionary,body: String,where: String) -> Dictionary:
+	var cloth: Dictionary = c.texts(look,"cloth",where)
+	c.only(cloth,CLOTH,where+" cloth")
+	c.missing(cloth,"outer",where+" cloth")
+	for part in cloth:
+		if not Color.html_is_valid(cloth[part]):
+			c.say('%s cloth: "%s" should be a colour like "a55836".' % [where,part])
+	for wear in WEAR:
+		if look.get(wear,false)==true:
+			if body not in WEAR[wear]:
+				c.say("%s: %s are only painted for %s." % [where,wear," and ".join(WEAR[wear])])
+			else:
+				cloth[wear] = true
+	return cloth
 
 static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 	c.only(source,["about","residents"],"the file")
@@ -463,9 +495,15 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","place","size","hello","topics","look","wears","kit"],where)
+		c.only(d,["title","place","size","hello","topics","look","wears","kit","waiting"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
+		# Made, but not in the world yet: no place and nothing to say (residents.gd placed()).
+		if d.get("waiting",false)==true:
+			c.only(d,["title","look","waiting"],where)
+			person["look"] = build_look(c,d,where)
+			out[id] = person
+			continue
 		# A resident marker on a workshop tile can give the place instead.
 		if d.has("place") or not placed_on_tile(id):
 			person["place"] = c.point(d,"place",where)

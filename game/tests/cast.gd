@@ -32,6 +32,7 @@ func run():
 		for sex in ["m","f"]:
 			aboard[id+" "+sex] = trip.people[id].look[sex]
 	who_they_are(aboard)
+	who_is_waiting()
 	who_stands_together()
 	what_they_wear()
 	await how_they_are_made(aboard)
@@ -67,6 +68,30 @@ func who_they_are(aboard: Dictionary):
 			if who in ["captain","barber"] or who.ends_with(" "+sex):
 				faces[aboard[who].body+str(aboard[who].guise[Guise.FACE])] = who
 		check(faces.size()==9,"nine faces aboard, when they are "+sex)
+
+# Made, and not in the world yet. Chum and his brother have heads that are theirs alone.
+var waiting := {}
+func who_is_waiting():
+	var people: Dictionary = Content.data("residents")
+	for id in people:
+		if people[id].has("place") or Residents.PEOPLE.has(id):
+			continue
+		waiting[id] = people[id].look
+	check(waiting.keys()==["chum","tibb"],"two brothers wait: %s" % [waiting.keys()])
+	for id in waiting:
+		var look: Dictionary = waiting[id]
+		check(look.cloth.get("head","")==id and Garb.HEADS.has(id),id+" has a head of his own")
+	check(Garb.HEADS.keys()==Content.HEADS.keys(),"whoever has a head of their own has a body for it")
+	for id in Garb.HEADS:
+		var own: Array = Garb.HEADS[id]
+		check(not Guise.LISTS.faces.has(own[0]),"nobody can choose the face of "+id)
+		check(ResourceLoader.exists(Guise.Hair.PIECES+"folk_m_%d.glb" % own[2]),id+" has hair")
+	check(waiting.chum.cloth.has("stains") and not waiting.tibb.cloth.has("stains") and waiting.tibb.cloth.has("mends"),"one is dirty, and the other is looked after")
+	# A child is no choice of a traveller's, and no Halfling.
+	var Wardrobe = preload("res://wardrobe.gd")
+	var child: Dictionary = Traveler.Painted.CAST.child_m
+	check(not Wardrobe.chosen("child_m") and "child_m" not in Wardrobe.BODIES and not Guise.LISTS.faces.has("child_m"),"nobody can choose to be a child")
+	check(child.height>Traveler.Painted.CAST.halfling_m.height+.2 and child.height<Traveler.Painted.CAST.dwarf_m.height,"he is taller than a Halfling")
 
 # Everywhere each may stand: their home, and the spots of their day.
 func who_stands_together():
@@ -118,6 +143,9 @@ func what_they_wear():
 			troop[cloth.outer+cloth.third] = true
 			check(not cloth.has("hat") and not Headgear.skull(person.look.body,person.look.guise[Guise.FACE]).is_empty(),id+" can wear the helm")
 	check(Residents.PEOPLE.hollow.look.cloth.has("scars"),"Varn has Agatha, Bernard and Gertrude")
+	# Nobody knows who pays him, so nothing he wears may say it.
+	var pay: Dictionary = Residents.PEOPLE.tollkeeper.look.cloth
+	check(not Residents.PEOPLE.tollkeeper.has("kit") and pay.outer!=Residents.PEOPLE.tollcaptain.look.cloth.outer and Color(pay.outer).v<.2,"the tollkeeper is no soldier")
 	check(troop.size()==1,"the soldiers are dressed as one troop")
 
 func how_they_are_made(aboard: Dictionary):
@@ -126,6 +154,7 @@ func how_they_are_made(aboard: Dictionary):
 	for id in Residents.PEOPLE:
 		everyone[id] = Residents.PEOPLE[id].look
 	everyone.merge(aboard)
+	everyone.merge(waiting)
 	var state := preload("res://player.gd").new()
 	for id in everyone:
 		var actor := Traveler.new()
@@ -138,7 +167,8 @@ func how_they_are_made(aboard: Dictionary):
 			root.add_child(actor)
 		var look: Dictionary = everyone[id]
 		var bones: Skeleton3D = actor.skeleton
-		check(actor.painted==look.body and Guise.Face.worn(bones)==look.guise[Guise.FACE],id+" is who they should be")
+		var face: int = Garb.HEADS[look.cloth.head][1] if look.cloth.has("head") else look.guise[Guise.FACE]
+		check(actor.painted==look.body and Guise.Face.worn(bones)==face,id+" is who they should be")
 		var figure: MeshInstance3D = bones.get_node("Outfit")
 		var paint: ShaderMaterial = figure.get_surface_override_material(0)
 		check(paint and figure.material_override==null and paint.shader.resource_path.ends_with("painted_garb.gdshader"),id+" wears cloth of their own")
@@ -211,8 +241,45 @@ func in_the_street():
 		check(live.size()<=Neighbors.FEW and id in live,"by %s, %d capes are live" % [id,live.size()])
 	village.free()
 
+# The Human man's clothes on a child's bones: he stands on the ground, his feet keep to it as he
+# goes, and his head is the size of a child's.
+func child():
+	var state := preload("res://player.gd").new()
+	var tall := {}
+	for id in ["chum","tibb"]:
+		var actor := Traveler.new()
+		actor.play(waiting[id])
+		root.add_child(actor)
+		var bones: Skeleton3D = actor.skeleton
+		var height: float = Traveler.Painted.CAST[actor.painted].height
+		var neck: float = bones.get_bone_global_rest(bones.find_bone("Head")).origin.y
+		var knee: float = bones.get_bone_global_rest(bones.find_bone("ShinL")).origin.y
+		var arm: float = bones.get_bone_global_rest(bones.find_bone("ArmL")).origin.x-bones.get_bone_global_rest(bones.find_bone("ArmR")).origin.x
+		tall[id] = [height,(height-neck)/height,absf(arm)/height]
+		for pace in [0.0,1.4,3.6]:
+			var least := INF
+			var most := -INF
+			for i in 150:
+				actor.pose(Vector2(0,1)*pace/60.0,1/60.0,state,false)
+				if i<60:
+					continue
+				var low := INF
+				for foot in ["BootL","BootR"]:
+					# The ankle: a boot's sole lies as far under it as it does at rest.
+					var at := bones.get_bone_global_pose(bones.find_bone(foot)).origin.y-bones.get_bone_global_rest(bones.find_bone(foot)).origin.y
+					low = minf(low,at)
+				least = minf(least,low)
+				most = maxf(most,low)
+			check(least>-.05*height and most<.13*height,"%s keeps his feet on the ground at %.1f m/s (%.3f to %.3f)" % [id,pace,least,most])
+		check(knee>0 and actor.stature()==height/1.8,id+" stands")
+		check(absf(bones.get_bone_global_pose(bones.find_bone("Head")).origin.y-neck)<.1*height,id+" holds his head up")
+		actor.free()
+	check(tall.tibb[1]>tall.chum[1]*1.15,"a child's head is large for him (%.3f, a man's %.3f)" % [tall.tibb[1],tall.chum[1]])
+	check(tall.tibb[2]<tall.chum[2]*1.02,"and his shoulders are narrow")
+
 # Every hat goes over every skull, and over the hair drawn in beneath it.
 func hats():
+	child()
 	for body in Guise.LISTS.faces:
 		if Guise.people(body)=="thoom":
 			check(Headgear.skull(body,1).is_empty(),"a Frosk has eyes where a hat would go")

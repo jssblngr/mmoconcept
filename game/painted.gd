@@ -28,6 +28,9 @@ const CAST := {
 	"thoom_f": {"title": "Frosk F", "height": 1.52, "gait": [0.950, 2.776, 1.85, 4.6], "hand": 0.84},
 	"fen_m": {"title": "Minou M", "height": 1.85, "gait": [1.206, 2.752, 1.85, 4.6], "hand": 1.00, "head": 1.22},
 	"fen_f": {"title": "Minou F", "height": 1.80, "gait": [1.245, 2.842, 1.85, 4.6], "hand": 0.92, "head": 1.22},
+	# Nobody's choice, and in no traveller's list (wardrobe.gd BODIES): the Human man's figure and clothes
+	# on a ten-year-old's bones (0.60.3, tools/looks/child.py). clothes: whose pictures are his.
+	"child_m": {"title": "Child M", "height": 1.36, "gait": [0.932, 2.126, 1.6, 4.1], "hand": 0.72, "clothes": "human_m"},
 	"cloaked": {"title": "Hooded Traveller", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00},
 }
 # The arm that carries each prop. Its clips replace only that arm.
@@ -58,6 +61,10 @@ static func left_fist(figure: Node3D):
 			var q := clip.rotation_track_interpolate(track,0)
 			rig.set_bone_pose_rotation(other,Quaternion(q.x,-q.y,-q.z,q.w))
 
+# Whose pictures a figure's clothes are in: its own, but for the child.
+static func clothes(id: String) -> String:
+	return CAST[id].get("clothes",id)
+
 static func stature(id: String) -> float:
 	return CAST[id].height/1.8
 
@@ -72,9 +79,9 @@ static func figure(id: String,as_painted := true) -> Node3D:
 	if not as_painted:
 		return model
 	var skin := StandardMaterial3D.new()
-	skin.albedo_texture = load(FOLDER+id+"_color.jpg")
+	skin.albedo_texture = load(FOLDER+clothes(id)+"_color.jpg")
 	skin.normal_enabled = true
-	skin.normal_texture = load(FOLDER+id+"_relief.jpg")
+	skin.normal_texture = load(FOLDER+clothes(id)+"_relief.jpg")
 	skin.roughness = .85
 	skin.metallic_specular = .3
 	skin.cull_mode = BaseMaterial3D.CULL_DISABLED
