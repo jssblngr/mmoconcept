@@ -1047,6 +1047,7 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 - **Training decides which weapons you can use.** You should need enough strength to lift a two-handed axe: "a halfling scholar with no strength training shouldn't even be able to swing it, or maybe even equip it?" To be planned before a session of its own begins on weapons, equipment and armour. [Plan](arms.md)
 - **New characters start with the dagger the boat's captain gave them,** "and not much else".
 - **The first real sword is bought or crafted, never given.** "Crafters are locked behind the bigger settlements so new characters don't even know about crafters until later." *Open:* what that means for the forge, which stands in Pebblewick today.
+- **New healers begin by fighting too.** "We expect that new healers will probably fight and kill rats or low level creatures that they can still hit in order to get their first few dozen ranks anyway, so they should keep up with fighters in early game while they can still fight and gain ranks against easy monsters. Only after they outgrow the lowest level of monsters do they need to start working in groups, which should align with monsters scaling and fighters wanting to bring healers along for more organized hunts anyway."
 - **Some residents who pay attention to the shrines notice how far you lean,** and talk to you differently. [Drafts](lore.md#who-notices-how-you-lean)
 
 ## 24 December · Clan Lord's own work taken out

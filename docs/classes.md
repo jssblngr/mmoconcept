@@ -7,7 +7,7 @@
 | Part | What it settles | State |
 | --- | --- | --- |
 | [A. The peoples](#a-the-peoples) | What it means to be born a Knott or a Halfling | Drafted and measured. One question open |
-| [B. Spirit](#b-spirit) | The Sun's way and the Moon's way, and what a new healer does all evening | **Accepted by the creator, 24 December** |
+| [B. Spirit](#b-spirit) | The Sun's way and the Moon's way, and what a new healer does all evening | **Accepted by the creator, 24 December.** Being built on `claude/lore-spirit` |
 | [C. Trainers](#c-trainers) | Who teaches what, and how hard they pull | Drafted. Two new skills measured |
 | D. When they open | Doors along the way | Next |
 | E. Abilities on the number keys | One, two or none | |
@@ -306,6 +306,8 @@ Everything below was proposed by me and accepted as a whole on 24 December. The 
 
 ## What really holds a new healer back
 
+*Read this with the creator's later word in mind: new healers will mostly [fight rats alone](#everybody-begins-with-rats) for their first few dozen ranks, and that goes as well as for Fighters. What follows is about those who go in a group from the first evening, and it still holds from about 60 ranks on, when healers need company.*
+
 I let the same three hunt den after den, at every quarter whatever taught the three most, with one rule changed at a time.
 
 | Rules | Healer's ranks after two hours | Fighters' | In the hardest fight at 20 ranks all came home |
@@ -402,7 +404,7 @@ A new healer has 33 Health to give out of Spirit. If a friend is still going dow
 - **Their ember turns** from gold to a deep red while it lasts, and the Health bar flashes with each beat. The mark on the Spirit bar is empty all the while.
 - **The one being mended hears it too,** softer. They should know what it costs.
 - **Everybody near sees it:** the red light, and the healer's face growing pale. Ten metres away you should be able to tell that somebody is doing something foolish and kind.
-- **One line in the log,** once each time: "This part's yours."
+- **One line in the log,** once each time: "That warmth is your own."
 - **At a quarter of your Health** the beats come double. That's the only warning there is.
 
 **In the Blackspruce,** where an ember [mustn't be held for long](lore.md): at 150 ranks five seconds are 37 Health, at 400 they're 52, and with all of Maud's Surge a friend near death gets about 85 in three seconds, which is the whole pool. Then the hand goes away and Spirit is back within a quarter of a minute. So short breaths work, and a small pool that fills fast is just the thing for it. *Calculated.*
@@ -557,6 +559,24 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 
 *So the healer with a bow, whom the creator asked for, can stay one for good.*
 
+## Everybody begins with rats
+
+*Direction from the creator, passed on by the lore session:* "New healers will probably fight and kill rats or low level creatures that they can still hit in order to get their first few dozen ranks anyway, so they should keep up with fighters in early game while they can still fight." Only after they outgrow the lowest creatures do they need a group.
+
+- **What you need against rats counts for no side.** Fitness, Renewal and Endurance are Bram's and Ena's, stand in the middle, are never pulled and dim no ember. Nothing near home is harder to hit for somebody without Force and Aim. A Healer alone gets as many ranks in the first two hours as a Fighter alone, 31 each on [my reckoning](#a-the-peoples), and as many with the new Spirit rules.
+- **Whoever went to the yard first** and then turns to healing has a dim ember for an evening or so, not for months. *Calculated:*
+
+| Lessons taken in the yard first | The ember after 5 healing lessons | After 10 | After 20 |
+| ---: | ---: | ---: | ---: |
+| none | 100% | 100% | 100% |
+| 10 | 75% | 100% | 100% |
+| 20 | 50% | 76% | 100% |
+| 40 | 31% | 51% | 76% |
+
+- **The hand-over** comes when the rats run dry: grey ones teach until 60 ranks, brown ones until 80. From there a healer needs company, and a company starts to want a healer. With the accepted Spirit rules a healer in a three then learns 93% of a Fighter's part, where it's 70% today. *Measured at 60 ranks.* So the step holds.
+- **For scholars the same goes.** They begin with rats too, and nothing they learned from Bram stands in their way.
+- **Somebody should say it.** At the hand-over Ena or Sella tells a healer that it's time to find company. That's the first door of part D.
+
 ## Everybody who teaches
 
 *The places are a proposal. "Takes" is how many old ranks of the purest skill of a side one lesson takes, at most.*
@@ -664,7 +684,7 @@ So today a dodger is weaker than everybody else, and with this one skill they're
 - **Brunna:** "There's something soft in you. I'll have that out."
 
 **The ones who leave you as you are**
-- **Mab:** "You can stay halfway as long as you like. People think you have to arrive."
+- **Mab:** "You can stay halfway as long as you like. People think you have to arrive." *She would never call it training. She just has a kettle on, and you find you can do more afterwards.*
 - **Hale:** "Come as you are. I only need you to stand there."
 - **Linnet:** "It's for anybody, a bow. Healers hold their breath better, as it happens."
 
