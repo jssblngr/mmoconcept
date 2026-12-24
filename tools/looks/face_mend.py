@@ -23,10 +23,18 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import face_join as J
 from face_bodies import BODIES
+from face_cut import colours
 from lib import A, doc, pic, pm
 
 BODY = "zo_f"
-FINE = .007                     # how far apart the corners of the new cloth are, in metres
+FINE, WIDE = .007, .013         # how far apart the corners of the new cloth are, in metres: in a small ring, in a big one
+# Her back, in metres: the cloak's lower edge (across, height), one peak of the zigzag, and dots of the kilt to a metre.
+REAR = [(-.146, 1.667), (-.097, 1.628), (-.049, 1.613), (.015, 1.600), (.070, 1.593), (.122, 1.590), (.170, 1.603)]
+REAR_PEAK, REAR_AT, REAR_SCALE = 533.75, -.008, 400
+# The opening there runs in under the cloak at its foot. The new cloth hangs free instead, from one corner to the other.
+FROM, FOOT, TO = (-.027, 1.615, .177), [(-.012, 1.606, .179), (.015, 1.600, .181), (.043, 1.596, .183), (.071, 1.593, .184), (.095, 1.592, .184)], (.108, 1.599, .181)
+# Her skirt behind: clean linen lies between these two lines across it, and below this height the belt does not reach.
+LINEN, HIGHEST = (-.130, -.045), 1.285
 BROOCH = (36, 90, 1.655, 1.83)  # where the two small holes are: from, to (degrees round), from, to (height)
 LEFT, RIGHT, LOW, HIGH, TURN, STEP = -110, 20, 1.60, 1.80, .25, .001
 # The cloak's upper and lower edge, read off by eye: (degrees round, height).
@@ -104,10 +112,11 @@ def sewn(ring, q, load, near):
     lo, hi = e.min(0), e.max(0)
     line = (e * 1e5).astype(np.float32)
     inside = lambda z: np.array([cv2.pointPolygonTest(line, (float(a), float(b)), True) for a, b in z * 1e5]) / 1e5
-    gx, gy = np.meshgrid(np.arange(lo[0], hi[0], FINE), np.arange(lo[1], hi[1], FINE * .866))
-    gx[1::2] += FINE / 2
+    step = WIDE if len(ring) > 16 and np.ptp(e, 0).min() > .14 else FINE
+    gx, gy = np.meshgrid(np.arange(lo[0], hi[0], step), np.arange(lo[1], hi[1], step * .866))
+    gx[1::2] += step / 2
     g = np.stack([gx, gy], -1).reshape(-1, 2)
-    g = g[inside(g) > FINE * .45]
+    g = g[inside(g) > step * .45]
     for go in range(7):
         n, at = len(e), np.concatenate([e, g])
         f = Delaunay(at).simplices
@@ -187,6 +196,30 @@ def panel(x, y):
     return np.stack([x, HEM_Y - np.abs((y + TALL) % (2 * TALL) - TALL)], -1) / 1024
 
 
+def linen(v):
+    """Where on the clean side of her skirt to look for each place (across, height): back and forth between two lines, and
+    not in the belt."""
+    a, b = LINEN
+    x = b - np.abs((b - v[..., 0]) % (2 * (b - a)))
+    return np.stack([np.where(x < a, 2 * a - x, x), HIGHEST - np.abs(v[..., 1] - HIGHEST)], -1)
+
+
+def stamped(v, there, uv, tint):
+    """Places in the picture for new triangles, taken from the painted cloth beside them, as a stamp tool does."""
+    c = there.mean(1)
+    ok = (tint.max(1) > .66) & (c[:, 2] > .08) & (c[:, 1] < 1.32) & (c[:, 0] > LINEN[0] - .02) & (c[:, 0] < LINEN[1] + .01)
+    there, uv = there[ok][..., :2], uv[ok]
+    w = np.random.default_rng(1).dirichlet((1, 1, 1), 60)
+    to = linen(v)
+    i = cKDTree(np.einsum("kc,tcu->tku", w, there).reshape(-1, 2)).query(to.mean(1))[1] // len(w)
+    a, b = there[i, 1] - there[i, 0], there[i, 2] - there[i, 0]
+    d = to - there[i, :1]
+    area = (a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0])[:, None]
+    s = (d[..., 0] * b[:, 1:] - d[..., 1] * b[:, :1]) / area
+    t = (a[:, :1] * d[..., 1] - a[:, 1:] * d[..., 0]) / area
+    return uv[i, :1] + s[..., None] * (uv[i, 1] - uv[i, 0])[:, None] + t[..., None] * (uv[i, 2] - uv[i, 0])[:, None]
+
+
 def main():
     uv, joints, weights, tris, bones, p = pm.load(A / (BODY + ".glb"))
     dots = cv2.imread(str(A / "faces" / (BODY + "_cut.png")), 0)
@@ -198,23 +231,55 @@ def main():
     table, up, top = height(p, tris[keep])
     tree = cKDTree(table)
     V, F, T, N, W = [], [], [], [], []
+    clean = keep & (p[tris].mean(1)[:, 1] < 1.75)
+
+    def lay(v, n, w, t):
+        """Triangles with a place in the picture each to itself."""
+        F.append(np.arange(3 * len(v)).reshape(-1, 3) + sum(map(len, V)))
+        V.append(v.reshape(-1, 3)), N.append(n.reshape(-1, 3)), W.append(w.reshape(-1, w.shape[-1])), T.append(t.reshape(-1, 2))
+
     for ring in rings(key, keep):
         az, r, _ = J.around(BODY, q[ring])
         y = q[ring][:, 1]
         rip = az.min() > -80 and az.max() < -30 and y.max() < 1.80
         a, b, low, high = BROOCH
-        if not rip and not (az.min() > a and az.max() < b and y.min() > low and y.max() < high):
+        brooch = az.min() > a and az.max() < b and y.min() > low and y.max() < high
+        rear = q[ring][:, 2].min() > .06 and y.min() > 1.5
+        skirt = q[ring][:, 2].min() > (.10 if len(ring) > 8 else .15) and y.min() > 1.12 and y.max() < 1.42
+        if not rip and not brooch and not rear and not skirt:
             continue
+        if rear:
+            i, j = (int(np.linalg.norm(q[ring] - k, axis=1).argmin()) for k in (FROM, TO))
+            run = ring[i:] + ring[:i]                      # from the left corner round
+            j = (j - i) % len(ring)
+            foot = q[run[1:j]][:, 1].max() < 1.70          # which way round the foot lies
+            rest = run[j:] + run[:1] if foot else run[:j + 1]
+            new = FOOT if foot else FOOT[::-1]
+            d, i = cKDTree(q[ring]).query(new, k=4)
+            share = (1 / (d + .002))[..., None]
+            held = np.concatenate([held, (held[np.array(ring)[i]] * share).sum(1) / share.sum(1)])
+            q = np.concatenate([q, new])
+            ring = rest + list(range(len(q) - len(FOOT), len(q)))
+            az, r, _ = J.around(BODY, q[ring])
+            y = q[ring][:, 1]
         near = keep & np.isin(key, ring).any(1)
         near = keep & np.isin(key, np.unique(key[near])).any(1)
         # Its place in the pattern is set along the edge and runs smoothly across, as the weights do.
         d, i = tree.query(q[ring], k=6)
         near_by = 1 / (d + .002)
-        high_up = ((up[i] + np.where(top[i], d, 0)) * near_by).sum(1) / near_by.sum(1) if rip else y - y.min() + .055
+        if rear:
+            # Up from the edge along the cloth: it leans in towards the neck.
+            hem = PchipInterpolator(*np.array(REAR).T)(q[ring][:, 0].clip(-.146, .17))
+            high_up = np.hypot(y - hem, np.maximum(.178 - q[ring][:, 2], 0) * (y > 1.70))
+        else:
+            high_up = ((up[i] + np.where(top[i], d, 0)) * near_by).sum(1) / near_by.sum(1) if rip else y - y.min() + .055
         load = np.concatenate([held[ring], az[:, None], high_up[:, None]], 1)
         f, v, load = sewn(ring, q, load, key[near])
         w = load[:, :-2]
-        t = panel(PEAK_X + PER_DEGREE * (load[:, -2] - (PEAK_AT if rip else 0)), load[:, -1] * PER_METRE)
+        if rear:
+            t = panel(REAR_PEAK + (v[:, 0] - REAR_AT) * REAR_SCALE, load[:, -1] * REAR_SCALE)
+        else:
+            t = panel(PEAK_X + PER_DEGREE * (load[:, -2] - (PEAK_AT if rip else 0)), load[:, -1] * PER_METRE)
         n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
         # The same side out as the cloth beside it.
         side = np.cross(q[key[near][:, 1]] - q[key[near][:, 0]], q[key[near][:, 2]] - q[key[near][:, 0]]).sum(0)
@@ -223,32 +288,34 @@ def main():
         normal = np.zeros_like(v)
         for k in range(3):
             np.add.at(normal, f[:, k], n)
+        normal /= np.maximum(np.linalg.norm(normal, axis=1), 1e-12)[:, None]
+        if skirt:
+            lay(v[f], normal[f], w[f], stamped(v[f], p[tris[clean]], uv[tris[clean]], colours(pic(BODY), uv[tris[clean]])))
+            continue
         F.append(f + sum(map(len, V)))
-        V.append(v), T.append(t), W.append(w), N.append(normal / np.maximum(np.linalg.norm(normal, axis=1), 1e-12)[:, None])
-    # Black in the picture itself, just under the new hem: the same triangles again, a hair further out, with a place in
-    # the picture close by where the tunic is clean.
+        V.append(v), T.append(t), W.append(w), N.append(normal)
+    # The painting never saw her tunic behind the plait in front, and left it black under the new hem: the same triangles
+    # again, a hair further out, with a clean place in the picture from close by.
+    drops = np.random.default_rng(0).dirichlet((1, 1, 1), 200)
     picture = pic(BODY)
     size = len(picture) - 1
-    drops = np.random.default_rng(0).dirichlet((1, 1, 1), 200)
-    seen = lambda t, move=0, picture=picture: picture[tuple((np.einsum("kc,tcu->tku", drops, t + move).reshape(-1, 2) * size).astype(int).clip(0, size).T[::-1])].reshape(len(t), len(drops), 3)
+    skin = cv2.resize(cv2.imread(str(A / (BODY + "_look.png")))[..., 1], (size + 1, size + 1)) / 255
+
+    def seen(t, move, of=picture):
+        k = ((np.einsum("kc,tcu->tku", drops, t) + move) * size).astype(int).clip(0, size)
+        return of[k[..., 1], k[..., 0]]
     c = p[tris].mean(1)
     az = J.around(BODY, c)[0]
-    black = np.nonzero(keep & (az > -60) & (az < -44) & (c[:, 1] > 1.63) & (c[:, 1] < 1.70))[0]
-    black = black[(seen(uv[tris[black]]).max(2) < .13).mean(1) > .01]
+    i = np.nonzero(keep & (az > -60) & (az < -44) & (c[:, 1] > 1.63) & (c[:, 1] < 1.70))[0]
+    i = i[(seen(uv[tris[i]], 0).max(2) < .13).mean(1) > .01]
+    t = uv[tris[i]]
+    fair = np.median(seen(t, 0)[seen(t, 0).max(2) > .4], 0)
     moves = [np.array([x, y]) / size for x in range(-60, 61, 4) for y in range(-60, 61, 4)]
-    skin = cv2.imread(str(A / (BODY + "_look.png")))[..., 1] / 255
-    skin = np.repeat(cv2.resize(skin, (size + 1, size + 1))[..., None], 3, 2)
-    fair = np.median(seen(uv[tris[black]])[seen(uv[tris[black]]).max(2) > .4], 0)
-    best = min(moves, key=lambda k: np.abs(seen(uv[tris[black]], k) - fair).mean() + 4 * (seen(uv[tris[black]], k).max(2) < .3).mean() + 4 * seen(uv[tris[black]], k, skin).mean())
-    print("   %d black triangles of her tunic covered, %s dots away" % (len(black), (best * size).round().astype(int)))
-    f, i = np.unique(tris[black], return_inverse=True)
-    n = np.zeros((len(f), 3))
-    i = i.reshape(-1, 3)
-    for k in range(3):
-        np.add.at(n, i[:, k], np.cross(p[tris[black]][:, 1] - p[tris[black]][:, 0], p[tris[black]][:, 2] - p[tris[black]][:, 0]))
-    n /= np.linalg.norm(n, axis=1)[:, None]
-    F.append(i + sum(map(len, V)))
-    V.append(p[f] + n * .0008), T.append(uv[f] + best), N.append(n), W.append(np.stack([(weights[f] * (joints[f] == b)).sum(1) for b in range(len(bones))], 1))
+    best = min(moves, key=lambda k: np.abs(seen(t, k) - fair).mean() + 4 * (seen(t, k).max(2) < .3).mean() + 4 * seen(t, k, skin).mean())
+    n = np.cross(p[tris[i]][:, 1] - p[tris[i]][:, 0], p[tris[i]][:, 2] - p[tris[i]][:, 0])
+    n = np.repeat((n / np.linalg.norm(n, axis=1)[:, None])[:, None], 3, 1)
+    lay(p[tris[i]] + n * .0008, n, np.stack([(weights[tris[i]] * (joints[tris[i]] == b)).sum(2) for b in range(len(bones))], 2), t + best)
+    print("   %d black triangles of her tunic covered" % len(i))
     W = np.concatenate(W)
     use = np.nonzero(W.max(0) > .004)[0]
     W = W[:, use]
