@@ -54,6 +54,9 @@ func beside(id: String) -> Vector2:
 	return scene.motion.resume(place+Vector2(0,1.25))
 
 func speak(id,key):
+	# Something somebody has lost may lie at their feet, and comes first (0.61).
+	if scene.lost_here():
+		scene.interact()
 	scene.interact()
 	check(scene.talk.visible and scene.talk.speaker==id,"conversation "+id)
 	scene.respond(key)
