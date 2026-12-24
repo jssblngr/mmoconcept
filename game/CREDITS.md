@@ -184,6 +184,7 @@ and so are the ten fishing sounds (tools/fishing_sounds.py), the nine of the for
 | [4 Metal Dings/Rings](https://opengameart.org/content/4-metal-dingsrings) | StarNinjas | lesson |
 | [tree chop fall thud](https://opengameart.org/content/tree-chop-fall-thud) | kheetor | felling (tools/felling_sounds.py) |
 | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | felling and splitting (tools/felling_sounds.py) |
+| [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) | rubberduck | steps in puddles (tools/puddle_sounds.py) |
 | [Blacksmith's Hammer](https://opengameart.org/content/blacksmiths-hammer) | VishwaJai | town_hammer |
 
 The sounds of rain, a snowstorm and steps in snow are the project's own, made from noise by

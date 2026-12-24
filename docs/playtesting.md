@@ -35,7 +35,8 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58.1 · movement | "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying." No key stops a runner since 0.59.1, and P changes places at a run. Not yet tried by the creator. |
 | 0.59 · weather | On the M1 Air: "The performance is still great." "Rain, wind, and snow all sound great!" "Early spring trees should just have buds." Asked what becomes of somebody on a wide lake, or on an island in it, when the ice melts. Both are answered in the same version. Not yet seen by the creator. |
 | 0.60 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.60. Not yet confirmed on the Mac. |
-| 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." The steps were made again: longer, brighter, about 5 dB louder, six instead of four. Measured, not yet heard in the game by the creator. |
+| 0.60.2 · running arms | "When running, with almost all races - they have a bug where their forearm and wrist point down." Of the ways to treat the sword hand: "same fix as the empty hand looks better". [Corrected for every body](#running-arms). Chosen from renders, not yet seen on the Mac. |
+| 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." Then: "Almost musical. It should just be a splash, 'psh' sound. No 'ker plunk ker plunk' with it." Then, of plain noise: "more like running through crunchy snow. Need to sound a bit more wet." It did measure almost the same as the step in snow. The steps are now cut from recorded splashes, in three versions. The creator chose the light one from clips. Not yet reported on in the game. |
 
 ## Automated baseline
 
@@ -1773,6 +1774,45 @@ The heaviest view is the same one as before and costs the same. New wood costs w
 
 **Still for the Mac:** the length of the draw, whether ranges can be learned, and the view levelling out on a hilltop.
 
+## 0.61 · Graphics settings
+
+**Change.** System has a Graphics page, and tiles are set down in smaller steps. Protocol 55, archive 16 and the tile check are unchanged. [Status](project-status.md#061--graphics-settings--24-december) · [How it works](technical-architecture.md#061--the-window-and-the-level-of-detail).
+
+**Linux, Godot 4.7.2, isolated saves.** One new suite and one longer one, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/display.gd`, headless | The sums for resolution, window size and frame rate limits. Nonsense in the file is ignored. Each level reaches the sun, the meadow, the fires and the edges, and Max equals the project's own settings. A thinner meadow is the first part of the same one. Every choice, lightning too, is there after a real start. |
+| `tests/display.gd`, with a display | Real windows under Xvfb and openbox: full screen, borderless, a chosen size, any size, a dragged size remembered, F11 both ways, five changes at once, and a window changed by other means. |
+| `tests/system.gd` | The Graphics page: every choice, the list of resolutions opening over the page and closing, and room for every note. |
+
+**Also 0 failures on the finished change:** route, combat, traveler, hunt, replay, settlement, respawn, identity, doorway, indoors, workshop, chunking, voyage, guise, night, weather, thunder, accounts, sharing and select, with `life.sh`, `shared.sh` and `online.sh`. The seven gameplay suites, system, identity, doorway, indoors, workshop and `life.sh` also passed on 0.60.1 before it. `tests/west.gd` failed before the change too: it still describes the 361-tile map of 0.38.
+
+**What each thing costs.** Measured with software drawing at 640 × 360 in a wood by day, so only the shares mean anything:
+
+| Drawn | A frame |
+| --- | --- |
+| As it was | 1773 ms |
+| Sun's shadow map 2048 across instead of 4096 | 1052 ms |
+| 1024 across | 857 ms |
+| No edge smoothing | 1179 ms |
+| No meadow | 1650 ms |
+
+At night in town, the nearest fire's shadows were a third of the frame, and 100 of its 285 draw calls. A real graphics processor shares its time out differently.
+
+**Entering new country.** The same walk past 40 tiles, 3,300 frames, without drawing:
+
+| | Longest | Over 16 ms | Over 33 ms | Over 50 ms |
+| --- | --- | --- | --- | --- |
+| Before | 59 ms | 27 | 13 | 2 |
+| After | 38 ms | 23 | 2 | 0 |
+
+One tile still takes about 24 ms in the middle case: its ground 9 to 18 ms, its woods 2 to 20, reading it 3 to 13.
+
+**Looked at in renders:** the page at 1280 × 720 and 2880 × 1800, its list open and closed; the font on all four levels; and a tavern, the hive's mouth by torchlight and the font at night, drawn at full size and at 60%.
+
+**Still for the Mac:** every window choice, Retina sizes, whether the frame rate is steady, how much each choice gains, and whether 1920 × 1080 is sharp enough.
+
 ## 0.56 · The System window
 
 **Change.** Esc or a cog opens System, with settings and a list of every key. Self-heal is on **5** and the map on **M**. The version, protocol and tile check are unchanged. [Status](project-status.md) · [How it works](technical-architecture.md#056--the-system-window).
@@ -2035,3 +2075,16 @@ Linux, Godot 4.7.2, 22 December 2026.
 
 **Not confirmed.** Mac appearance and frame pacing. On the Mac, press N to the male Elf, run, turn hard and stop, then press H and repeat. Do the same with a Dwarf and a Halfling, and swing at a rat with the hood up.
 
+## Running arms
+
+**The cause.** The Run clip was made for a hand that always holds a sword (`gait` in [characters.py](../tools/characters.py)). The wrist bends down about 40° to cancel the shoulder and elbow and keep the blade level. All fourteen painted figures and the hooded traveller were given that same hand motion, to a tenth of a degree, whether or not they hold anything. The body's lean and the far backswing also left the forearm 30 to 40° below level on average.
+
+**The correction** is `raise_run` in [painted.gd](../game/painted.gd), once for each figure as it loads. `roll_bow` in [traveler.gd](../game/traveler.gd) turns a carried bow 25° outward at a run.
+
+**Linux, Godot 4.7.2, 24 December 2026.** 0 failures before and after in route, combat, traveler, hunt, replay, settlement, respawn, life, night, guise and character studio, and after it in archery and shared. Shared failed once at “two travelers ready” with eleven suites running beside it, and passed alone. Character studio has new checks for the wrist, the forearm and the bow on every figure. They fail on the old run. After joining 0.61.0, 0 failures again in all of these but hands, and in system, display and chunking. The hands suite fails one check with or without this change: a busy snapshot is 1,399 bytes, too big for one datagram.
+
+**Measured over a run, on all fifteen figures.** The largest angle between forearm and hand was 42 to 58° and is 10°. The sword comes no nearer the head than 4 cm. Without the outward roll the bow touched nine heads. With it, two near-touches (under 1.5 cm) remain, both on the Frosk woman, against fifteen on the torso and legs before any of this.
+
+**Looked at in rendered stills:** all fifteen from the side and both quarters with empty hands, three of them with sword, torch, moonstone and bow, and a film at the game's camera angle.
+
+**Needs the Mac.** How it looks in motion at the usual distance, and in a fight.

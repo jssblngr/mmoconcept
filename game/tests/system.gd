@@ -275,10 +275,46 @@ func settings():
 	await process_frame
 	await process_frame
 	check(system.controls.find_key(["travelers",null])==null,"no other travelers alone")
-	click(system.tab(1).get_center())
+	click(system.tab(2).get_center())
 	check(system.page=="keys","the other tab")
+	await graphics()
 	click(system.CLOSE.get_center())
 	check(not system.visible,"the cross closes it")
+
+# What the Graphics page asks of display.gd (tests/display.gd has the rest).
+func graphics():
+	click(system.tab(1).get_center())
+	check(system.page=="graphics","and the one between")
+	var it = scene.display
+	await choose("level","low")
+	check(it.level=="low" and is_equal_approx(scene.meadow.share,.35) and not scene.lamps.casts,"a level of detail")
+	await choose("level","max")
+	check(it.level=="max" and scene.meadow.share==1.0 and scene.lamps.casts,"and all of it back")
+	await choose("rate",60)
+	check(it.rate==60 and Engine.max_fps==it.limit(60,it.beat()),"no more than sixty frames")
+	await choose("rate",it.OWN)
+	check(Engine.max_fps==0,"as many as the display shows")
+	await choose("list")
+	check(system.listing,"the resolutions open")
+	await process_frame
+	await process_frame
+	check(system.controls.find_key(["level","low"])==null,"over what lies behind them")
+	click(Vector2(30,300))
+	check(not system.listing and it.level=="max","and close if you click elsewhere")
+	await choose("list")
+	it.pixels = Vector2i(1280,720)
+	await choose("pixels",it.NATIVE)
+	check(it.pixels==it.NATIVE and not system.listing,"or when one is chosen")
+	it.window = "window"
+	scene.following = true
+	await choose("window","borderless")
+	check(it.window=="borderless" and not scene.following,"a borderless window, standing still")
+	key(KEY_F11)
+	check(it.window=="full","F11 is full screen")
+	key(KEY_F11)
+	check(it.window=="borderless","and back to what it was")
+	it.set_window("window")
+	system.open("keys")
 
 # Every line fits its column at a size that can be read.
 func fits():
@@ -293,6 +329,23 @@ func fits():
 				check(system.measure(System.spelled(entry[0]),12)+12<=system.CAPS,"room for the key %s" % entry[0])
 				check(system.measure(entry[1],12)<=wide-system.CAPS-6,"room for “%s”" % entry[1])
 		check(y-21<=system.HIGH-28,"a column ends above the last line (%d)" % (y-21))
+	# And every note beside a choice.
+	var it = scene.display
+	for kind in ["window","borderless"]:
+		it.window = kind
+		for size in [it.NATIVE,Vector2i(1920,1080)]:
+			it.pixels = size
+			check(system.measure(system.size_note(it),11)<=system.ACROSS-system.PICK-10,"room for “%s”" % system.size_note(it))
+			check(system.measure(it.name_of(size),14)<=system.PICK-50,"room for %s" % it.name_of(size))
+	for times in it.RATES:
+		it.rate = times
+		check(system.measure(system.rate_note(it),11)<=system.ACROSS-system.PICK-10,"room for “%s”" % system.rate_note(it))
+	for level in it.LEVELS.values():
+		var font: Font = ThemeDB.fallback_font
+		check(font.get_multiline_string_size(level.about,HORIZONTAL_ALIGNMENT_LEFT,system.ACROSS,13).y<45,"two lines at most for %s" % level.name)
+	it.window = "window"
+	it.pixels = it.NATIVE
+	it.rate = it.OWN
 	for size in [Vector2(1280,720),Vector2(1280,800),Vector2(1720,720)]:
 		scene.get_window().size = size
 		await process_frame

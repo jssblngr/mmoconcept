@@ -55,7 +55,7 @@ A traveller's looks are ten small whole numbers, in this order, saved and sent t
 
 **Room it takes.** A figure somebody has recoloured needs one more picture of 1.4 MB on the graphics card, and 0.7 MB for a pattern. They load when first shown. The files are about 16 MB in all.
 
-**When the branches meet.** The lore session's work (stars that everyone shares) is on `main` as 0.60.1, protocol 55. Protocol 56, archive 17 and version 0.61.0 are spoken for by the ember, on `claude/lore-ember`. The next free numbers are protocol 57 and archive 18.
+**When the branches meet.** The lore session's work (stars that everyone shares) is on `main` as 0.60.1, protocol 55. Protocol 56 and archive 17 are spoken for by the ember, on `claude/lore-ember`, which will be 0.62.0, since 0.61.0 became the graphics settings. The next free numbers are protocol 57 and archive 18.
 
 **Who does what while several sessions work.** They met on the branch `claude/zealous-hamilton-fny8lc`. On 24 December the creator said "Put it on main", and it went there as one commit, because the branches hold about 420 MB of drafts and the finished files are 143 MB. **Never merge a `claude/looks-*` branch, or a branch made from one, into `main`:** the drafts would come along. Bring its changes over instead. On 24 December the creator found the first new Halfling "promising" and asked for two or three more sessions, each on its own people, using the same method.
 

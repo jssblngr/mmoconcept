@@ -69,6 +69,44 @@ func painted(studio):
 				low = minf(low,rig.get_bone_global_pose(rig.find_bone(bone)).origin.y)
 			var tall: float = studio.Painted.CAST[actor.painted].height
 			check(low>0. and low<tall*.17,"%s feet %s %d at %.3f"%[actor.painted,studio.clip.text,frame,low])
+	running(studio)
+
+# At a run each hand goes on in the line of its forearm, sword or no sword, and
+# the forearm in front comes up past level.
+func running(studio):
+	var actor = studio.actor
+	var rig: Skeleton3D = actor.skeleton
+	studio.set_playing(false)
+	studio.stone.button_pressed = false
+	for armed in [true,false]:
+		studio.sword.button_pressed = armed
+		studio.choose_clip(2)
+		for side in ["L","R"]:
+			var bend := 0.0
+			var top := -90.0
+			for frame in range(0,studio.length,2):
+				studio.seek(frame)
+				var hand := rig.get_bone_global_pose(rig.find_bone("Hand"+side)).origin
+				var forearm := hand-rig.get_bone_global_pose(rig.find_bone("Elbow"+side)).origin
+				var palm := rig.get_bone_global_pose(rig.find_bone("Middle1"+side)).origin-hand
+				bend = maxf(bend,rad_to_deg(palm.angle_to(forearm)))
+				top = maxf(top,rad_to_deg(asin(forearm.normalized().y)))
+			var label := "%s runs with %s %s" % [actor.painted,"a sword," if armed else "empty hands,",side]
+			check(bend<12.,label+" wrist straight (%.1f)" % bend)
+			check(top>12. and top<50.,label+" forearm up (%.1f)" % top)
+	# A bow in that hand leans away from the face as the arm comes forward.
+	actor.show_bow(true)
+	var lean := INF
+	for frame in range(0,studio.length,2):
+		studio.seek(frame)
+		var grip: Transform3D = rig.get_bone_global_pose(rig.find_bone("HandL"))*actor.bow.transform
+		var tip: Vector3 = grip*Vector3(0,actor.bow.BACK,-actor.bow.HALF)
+		if tip.y>rig.get_bone_global_pose(rig.find_bone("Head")).origin.y:
+			lean = minf(lean,-tip.x/actor.stature())
+	check(lean>.05,"%s runs with the bow clear of the face (%.2f)" % [actor.painted,lean])
+	actor.show_bow(false)
+	studio.stone.button_pressed = true
+	studio.sword.button_pressed = true
 
 # Live cloth trails a run, never leaves the body, and comes to rest.
 func cloth(actor):

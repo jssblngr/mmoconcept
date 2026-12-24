@@ -79,6 +79,7 @@ func update(p: Vector2,quick:=false):
 	var previous_loads := loads
 	var keys := shown.keys()
 	var previous_size := keys.size()
+	var worked := false
 	# What lies beyond a seam close by must be there before it is crossed (0.49).
 	var places: Array = [p]+map.beyond_seams(p,SEAM)
 	var span := ceili((LOAD+far)/Map.TILE)
@@ -112,7 +113,14 @@ func update(p: Vector2,quick:=false):
 			asked[key] = path
 			continue
 		var status := ResourceLoader.load_threaded_get_status(path)
-		if status==ResourceLoader.THREAD_LOAD_LOADED or d<MUST:
+		if d<MUST or status==ResourceLoader.THREAD_LOAD_LOADED and not worked:
+			# With time in hand, one thing a frame (0.61): the ground is read, and
+			# the next frame the tile is placed. Crossing a corner used to put two
+			# or three in at once, and the picture stood still for it.
+			if d>=MUST:
+				worked = true
+				if not map.tiles.has(key) and map.ensure_chunk(key):
+					continue
 			asked.erase(key)
 			place(key,ResourceLoader.load_threaded_get(path))
 		elif status==ResourceLoader.THREAD_LOAD_FAILED or status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
