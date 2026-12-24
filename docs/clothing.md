@@ -40,6 +40,7 @@
 - The circlet is fitted to today's skulls.
 
 ### Known flaws
+- **The Halfling woman isn't finished.** The creator on her neck and shoulders, 24 December: "kind of better. Still not perfect but it'll do for now." Come back to her.
 - Up close some shirt collars are ragged, the Halfling man's and the Knott woman's most. At play zoom it doesn't show.
 - Thick hair covers part of the circlet, and long hair may pass through a cloak.
 - A hood can't be raised over your own clothes yet. The button is there and does nothing you can see.
