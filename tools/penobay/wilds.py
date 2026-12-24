@@ -277,8 +277,8 @@ def grow(builders, land, roads):
         old = (gx,gy) in OLD
         ox,oy = b.ox,b.oy
         rows = []
-        here = np.s_[oy//8-1:(oy+TILE)//8+1,max(ox//8-1,0):(ox+TILE)//8+1]
-        crossing = False                # planting the frontier's woods in the first corner
+        here = np.s_[max(oy//8-1,0):(oy+TILE)//8+1,max(ox//8-1,0):(ox+TILE)//8+1]
+        crossing = False                # planting blend()'s woods among what already grows
         def scatter(cell, choose, soft_only=False):
             m = int(TILE//cell)
             v,u = np.mgrid[0:m,0:m]
@@ -318,7 +318,7 @@ def grow(builders, land, roads):
             elif old:
                 chance = np.where(wood<.3,.004,chance*.62)
             # The tangle past the border: too thick to walk into.
-            wall = (kind==CLIFF)&(edge<0)&(edge>-46)&(wet>5)
+            wall = (kind==CLIFF)&(edge<0)&(edge>-46)&(wet>5)&(not crossing)
             for k in np.flatnonzero((open_&(p<chance))|(wall&(p<.62))):
                 a = f["broad"][k]; c = f["spruce"][k]
                 table = (HEATH if f["heath"][k]>.4 and wood[k]<.3 else MARSH if f["marsh"][k]>.4 or (wet[k]<20 and wood[k]<.5) else
