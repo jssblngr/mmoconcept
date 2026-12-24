@@ -13,6 +13,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
+**Since 0.62.0.** Healers go on learning from the wounds they mend for a little while after a fight. A rested Healer is no longer turned away at sign-in.
+
 **0.62 · The lighthouse.** Climb it for the view. People in Pebblewick lose things and are glad to have them back. Healers carry a sun ember now, and there is a new way to become one: ask Sella.
 
 **0.61 · Graphics settings.** System (Esc) has a Graphics page: full screen, borderless or a window, a resolution, a frame rate limit, and Low to Max detail. Entering new country hitches less. Wrists no longer droop at a run.
