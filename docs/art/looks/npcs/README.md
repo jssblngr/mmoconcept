@@ -205,6 +205,8 @@ Linux with software drawing, each run alone. **Nothing has been tried on a Mac, 
 | Sella's well, five | 189 → 214 | 419k → 440k | 257 → 248 MB | 0.63 → 0.61 ms |
 | The fort's gate, two | 137 → 149 | 327k → 351k | 242 → 233 MB | 0.24 → 0.24 ms |
 
+- **Starting.** The world came up in 5.7 to 7.0 seconds before and 5.5 to 8.2 now, three runs each, taken in turn: 6.3 and 6.9 on average. They overlap too much to say more.
+- **With 0.61's graphics settings** the residents look the same on Low as on Max. Only their shadows and edges are rougher. Everybody runs with their arms up, as travellers do. The table is from just before 0.61 was joined.
 - **Where the room went.** At full size everybody's pictures took 312 MB. At half size they take 68. Then the old bodies made of pieces, which only residents still wore, turned out to be read at every start: 70 MB, and nearly half a second. They load now only when the character studio asks for them ([character.gd](../../../../game/character.gd)).
 - **Capes.** Only the four nearest residents, within 11 m of you, have live capes and hair (`LIVE` and `FEW` in [neighbors.gd](../../../../game/neighbors.gd)). Everybody else's goes where the chest goes.
 - **A resident** has 4.8 surfaces and 21 thousand triangles on average, 29 at most. Before it was 2.4 and 16.
