@@ -205,6 +205,16 @@ Collection AB, Joel Palmius, Jonas Hauquier; sections C and D of its LICENSE.md)
 into new people, folds and pores sculpted by script, a new picture layout, thinned to about 4,300
 triangles. All skin, eye and hair painting is made by tools/looks/face_*.py, from no photograph and
 after no real person.
+## Hair for the painted travellers
+
+The hair, crests, bald heads and their pictures in game/art/painted/hair are the project's
+own, made by tools/looks/hair*.py. Two shapes in them start from the MakeHuman base mesh:
+the curve of the skull under the hair, and one ear, reshaped for each people (the elves keep
+their painted ears).
+
+| Source | Author | Licence | Used for |
+| --- | --- | --- | --- |
+| [MakeHuman](https://github.com/makehumancommunity/makehuman) makehuman/data/3dobjs/base.obj | Data Collection AB, Joel Palmius, Jonas Hauquier | CC0 1.0 | skull curve and one ear (tools/looks/hair_skull.npz) |
 
 ## Engine
 
