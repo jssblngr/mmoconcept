@@ -28,14 +28,27 @@ def cut(c, tint, head):
     # Ends of the front plait that still hang in the rip it leaves in the cloak (faces/zo_f_mend.glb covers that).
     rip = (az > -56) & (az < -39) & (c[:, 1] > 1.64) & (c[:, 1] < 1.70)
     plait |= rip & ((np.hypot(c[:, 0], c[:, 2] + .005) > .252) | (tint.max(1) < .28))
+    # The same of the other one, hanging out below her brooch.
+    plait |= (az > 38) & (az < 57) & (c[:, 1] > 1.65) & (c[:, 1] < 1.699) & (tint.max(1) < .28) & (np.hypot(c[:, 0], c[:, 2] + .005) < .253)
     line = np.interp(az, np.r_[-180, A], np.r_[Y[-1], Y])
+    # Three corners of old skin in the plait's shadow, whose tips came through the new neck.
+    plait |= (az > 78) & (az < 103) & (c[:, 1] > 1.808) & (c[:, 1] < 1.84) & (np.hypot(c[:, 0], c[:, 2] + .005) < .112)
     return plait | (c[:, 1] > line + .007) & (np.hypot(c[:, 0], c[:, 2] + .005) < .25)
 
 
 def back(c, tint):
-    """The cloth to take from the hair tools: between her shoulder blades, where the two long plaits lay. Not what they
-    made in front, which is the colour of skin."""
-    return (c[:, 2] > .05) & (c[:, 1] < 1.86)
+    """The cloth the hair tools made between her shoulder blades, where the long plaits lay. Not the skin they put behind
+    her neck, which shares the picture (its map says which is which): the new neck needs none. Nor their patch in front:
+    faces/zo_f_mend.glb is sewn to the edges there."""
+    import cv2
+    from face_glb import surfaces
+    from scipy.spatial import cKDTree
+    hair = Path(__file__).resolve().parents[3] / "game/art/painted/hair"
+    p, t, uv = surfaces(hair / "zo_f_bald.glb")[1]
+    skin = cv2.imread(str(hair / "zo_f_scalp_look.png"))[..., 1] > 127
+    x, y = (uv[t].mean(1) * len(skin)).astype(int).clip(0, len(skin) - 1).T
+    m = p[t].mean(1)
+    return cKDTree(m[~skin[y, x] & (m[:, 2] > .05)]).query(c)[0] < 1e-6
 
 
 BODY = dict(
