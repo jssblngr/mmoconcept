@@ -17,6 +17,7 @@ def person(who, sex, kind, shape, mood, push=(), lines=(), **more):
       freckles, spots (of age), moles, hoary (white hair), dusk (dark skin), wiry (brows);
       brows, lash, lashes, stubble (how many, how long, how curled), shadow (under shaved skin),
       burns (whiskers before the ears: how many, how long);
+      lid (a brown upper lid, 0 to 1: without it a woman may look tired), shine (light on moist skin, 0 to 1);
       iris (dark, light), white, glint (its height), bright (the face in the picture), warm;
       slim (the neck in the collar, 1.06 of the body's own);
       own: the hairstyle it comes with and its colour; even=False keeps the painting's lopsided skull."""

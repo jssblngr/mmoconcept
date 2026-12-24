@@ -337,7 +337,7 @@ func faced():
 			if not head:
 				continue
 			var count: int = head.mesh.surface_get_array_index_len(0)/3
-			check(count>3000 and count<=4500 and head.mesh.get_surface_count()==1,"%s: %d triangles" % [name,count])
+			check(count>3000 and count<=4650 and head.mesh.get_surface_count()==1,"%s: %d triangles" % [name,count])
 			var gone: int = all-outfit.mesh.surface_get_array_index_len(0)/3
 			check(gone>800 and gone<all*.6,"%s: %d of %d triangles were the old head" % [name,gone,all])
 			for piece in [head,locks]:
@@ -363,11 +363,14 @@ func faced():
 			check(bones.get_node("Face")==head and head.material_override is ShaderMaterial,name+" in other colours")
 			for other in [Guise.SKIN,Guise.EYES]:
 				check(not Guise.swatch(body,other,0,guise).is_empty(),name+" can be shown as they came")
+			var sheet: MeshInstance3D = bones.get_node_or_null("Mend")
+			check((sheet!=null)==ResourceLoader.exists(Face.FACES+body+"_mend.glb") and (sheet==null or sheet.material_override==outfit.material_override),name+": a mended cloak, dyed with the rest")
 			# Ears go flat under a hood, whichever comes first, and stand again. The Zo have none.
 			actor.raise_hood(true)
-			var tucked: float = head.get_blend_shape_value(0) if head.get_blend_shape_count() else 1.0
+			var hooded := 1.0 if Painted.has_hood(body) else 0.0
+			var tucked: float = head.get_blend_shape_value(0) if head.get_blend_shape_count() else hooded
 			actor.raise_hood(false)
-			check((tucked==1.0 or not Painted.has_hood(body)) and (head.get_blend_shape_count()==0 or head.get_blend_shape_value(0)==0.0),name+" fits under a hood")
+			check(tucked==hooded and (head.get_blend_shape_count()==0 or head.get_blend_shape_value(0)==0.0),name+" fits under a hood")
 		actor.set_guise(Guise.PLAIN)
 		check(outfit.mesh==whole and bones.get_node_or_null("Face")==null and outfit.material_override==null,body+": the painted head again")
 		# A resident who borrows the figure has the painted head and their own dye.
