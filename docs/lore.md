@@ -116,7 +116,7 @@ The figures in the game are in [zodiac.json](../game/data/zodiac.json). To see t
 
 > Now and then somebody falls and nobody comes. The Earth takes the body back, which is her right, and the Moon hangs up a star. Then the Earth has a look at what she's got, thinks there's some wear left in it, and grows it again.
 >
-> But the star's already up, and the Moon is careful with his books. It takes him two nights to cross it out. Till he does you're owing for two bodies, and you feel it.
+> But the star's already up, and the Moon is careful with his books. It takes him two nights to cross it out. Till he does she's watching you, and she wants more for the next one.
 
 ### The creator's direction
 
@@ -130,22 +130,29 @@ The figures in the game are in [zodiac.json](../game/data/zodiac.json). To see t
 6. **A wisp is not a scout.** It may choose which settlement to look for help in, but not explore or find secrets. A faint warm glow could point the way, as the blue one does.
 7. **It goes three times as fast as a runner,** and no terrain slows it.
 8. **The fall keeps getting deeper while you're out, only much more slowly,** up to a limit after a couple of hours. It stops while you're logged off.
-9. **The cost is a good part of the way to the next rank,** and it can go below nothing. It gets worse with every further fall, by less each time, up to about ten hours of play at the highest levels. Somebody of high rank pays more, "since there's more of you to rebuild".
+9. **The cost is a good part of the way to the next rank,** and it can go below nothing. It gets worse with every further fall, by less each time, up to about ten hours of play at the highest levels. Nothing is crossed off: going to ground ten times is "a conscious choice". Somebody of high rank pays more, "since there's more of you to rebuild".
 10. **The wisps in the marsh are lost souls,** long parted from their bodies. They can be struck, and a person's wisp can't. But they are "incredibly" good at dodging, "very hard to hit even for high level fighter classes". That is how you tell them apart, if you can catch one.
-11. **Leading people into trouble as a wisp** "is a feature, not a bug!"
+11. **Where you have walked is kept on the server,** so that nobody can cheat about where their wisp may go. A few lost souls will turn up in other places later, the Blackspruce for one.
+12. **Leading people into trouble as a wisp** "is a feature, not a bug!"
 
 What the creator hopes to see: ten wisps drifting into town while people are chatting, and everyone knowing how big a rescue that means. And somebody who leads people into trouble with their wisp once too often.
 
 ### Proposals
 
+**Say it before they choose.** Numbers stay hidden, so the words must carry it, or it isn't a conscious choice. When you ask to go to ground: "She'll want something for it." The second time: "She'll want a good deal more this time." After that: "You're deep in her book already. Go to ground anyway?"
+
 **What the marsh wisps have wanted all along.** In the game they keep just ahead of you, wait if you stop, and lead you into bad ground. They aren't trying to drown you. They're taking you to their bodies, and that's where the bodies are. Players have been selling pieces of them to Nib as *wisplight*. *Idea:* follow one all the way, with a healer who reaches deep enough, and it can go to ground at last. A star comes up that night.
 
 **You can't dream of a place you've never been.** The wisp can only drift over ground you have walked alive, so it can't find anything new. It sees only what is warm: people, fires, lit windows, and your thread. The rest is mist. From one settlement to another it needs three or four minutes instead of ten.
 - *In practice:* the land is marked off in squares of about 32 metres, and the game ticks each one you walk into. A road you ran once is a lane through the mist. Country you roamed is open. At the edge the mist simply thickens and the wisp goes no further. Rivers and cliffs don't stop it if you've been on both sides.
+- *Who decides?* The server, as with everything else. It keeps the squares, moves the wisp and stops it at the mist. It should also not send a wisp's player the people and creatures out in the mist, or a changed game could show them. The land itself is in everybody's game files, so somebody set on it can look at that today, wisp or no wisp.
 - *Can it be built?* Yes, and it's the easy part: at most 7 KB for each traveller. The larger work is the wisp itself: moving it, showing it to others, and hiding all but the warm things.
 - *Start early.* Nobody's walks are remembered today. If the game began to keep them well before there are wisps, everyone would have a past by then.
 
-**A warm glow for each settlement you know,** the nearest one brightest. You pick one and go. It points to people rather than to the Earth's statue, because you can go to ground from anywhere, but help has to be found.
+**A warm glow for each settlement you have been to,** the nearest one brightest. You pick one and go. It points to people rather than to the Earth's statue, because you can go to ground from anywhere, but help has to be found.
+- *It leads along ground you know,* back the way you came, and doesn't point straight through the mist. There always is such a way, because you walked to where you fell.
+- *A settlement you've never been to has no glow,* even if it's the nearest. You can't dream of it. So it pays to walk in at the gate when you pass, and touch the statue.
+- *Travellers from before the squares were kept* have no past. They need a fair start, for example the roads on the maps they own.
 
 **Lost souls beyond the marsh.** Today's wisps keep within 46 metres of one spot, in the marsh, at night. Anywhere else a small light would always be a person. A few should drift further, along the edge of the Blackspruce above all. Brannoch: "the crews in the Blackspruce stopped coming back for supper." Those are the crews.
 
@@ -171,18 +178,18 @@ What the creator hopes to see: ten wisps drifting into town while people are cha
 
 Rough minutes of play for somebody mostly in company, from [the projection](economy.md#ranks-over-years-of-play), at 7, 33 and 60 minutes a rank. Somebody always alone, or with thousands of ranks, needs two hours or more for one, so the ten hours should be a limit in time as well as in ranks.
 
-**What happens when the star goes out** *(open)*. Two nights without another fall, and the next one counts as a first again. But ten hours owed is two weeks for somebody who plays five hours a week, which is the day that makes people quit. *Recommended:* as the star goes out, the Moon crosses off half of what's still owed. It fits the story, where a star goes out because the debt is settled.
+**When the star goes out,** after two nights without another fall, the next one counts as a first again. What you owe, you still owe. In practice most people stop after two or three, which is one and a half to two and a half hours for somebody with years behind them.
 
 **The risk.** Being raised is free, so the harshness rests on there being somebody to raise you. With three friends online, a wisp may find nobody. Watch that before making it any harder.
 
 An explorer who doesn't care about ranks pays mostly in walking, so it matters where the statues are.
 
-**Turned down on the way:** half of what you learn for two nights, never more, and a limit of a rank and a half. Both made further falls too cheap.
+**Turned down on the way:** half of what you learn for two nights, never more, and a limit of a rank and a half. Both made further falls too cheap. Also the Moon crossing off half of what is owed.
 
 ## Still to talk about
 
 1. **Whether other stars should slowly go out** over the years.
-2. **[When nobody comes](#when-nobody-comes):** what it costs, the older names, who refuses a statue, and what to build first.
+2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
 3. **What replaces the moonstone,** now that healers have the Sun. Moonpool, the Moonstone Shrine and Pip's "The moon is laying eggs" hang on it.
 4. **The lock.** Whether choosing fighter or healer stops being permanent, so that people lean and mix. The creator raised it. *Recommended:* yes, with "you only have two hands" as the limit. It would undo [an earlier decision](vision.md#character-identity).
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
