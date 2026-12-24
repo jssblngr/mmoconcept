@@ -319,7 +319,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 ## 0.59 · Seasons and weather
 
-Protocol 51, archive 15. Nothing about weather is in a traveller's save.
+Protocol 51, archive 15. A traveller's save says nothing about weather, except `ice` in its state while they are out over a frozen lake.
 
 | File | Role |
 | --- | --- |
@@ -327,7 +327,7 @@ Protocol 51, archive 15. Nothing about weather is in a traveller's save.
 | [zodiac.json](../game/data/zodiac.json) | The figures: names, stars and lines. How many there are sets the length of the year |
 | [weather.gd](../game/weather.gd) | The weather itself, and every rule that depends on it: cold, snow, ice, torches, leaves |
 | [trails.gd](../game/trails.gd) | Snow trodden into paths |
-| [motion.gd](../game/motion.gd) | `underfoot`, `footing`, `frozen`, `adrift`: walking in it |
+| [motion.gd](../game/motion.gd) | `underfoot`, `footing`, `frozen`: walking in it. `thaw`, `ashore`: being fetched from a lake |
 | [skies.gd](../game/skies.gd), [star_signs.gd](../game/star_signs.gd) | What it looks like. Clients only, and they decide nothing |
 | [weather.gdshaderinc](../game/art/weather.gdshaderinc) | The same sums for every shader |
 | [forecast.gd](../game/forecast.gd) | The W panel. Built only in solo play |
@@ -339,6 +339,10 @@ Protocol 51, archive 15. Nothing about weather is in a traveller's save.
 **An hour at a time.** Each hour adds what falls as snow, melts by the degrees above freezing, washes away in rain and settles. Ice follows the cold of the past six days. Going back or far ahead plays the year again from midsummer, when nothing lies.
 
 **Walking.** `footing` returns how much pace is kept, how slippery it is and any slide downhill. With no snow it returns nothing and movement is the same to the bit, which the seeded replay confirms. Creatures use it too. A lake is `frozen` only if its water is still and its ice bears, so rivers and the sea never are.
+
+**The thaw.** `thaw()` runs once a second for each traveller, in solo play and on the server. `ashore` looks along 96 lines and leaps as far as the water chart allows, so the widest lake takes about a millisecond and 20 at the very most. `mainland` floods the chart from a place until it is 240 m away, and keeps the answer. `crossed` is set by a step on ice and cleared on the mainland, or by a door. `resume` does the same at login.
+
+**Spring.** `Weather.leaves` gives leaves turned and leaves gone. Gone but not turned means spring, and [flora.gdshader](../game/art/flora.gdshader) then draws the same sprays from [buds.png](../game/art/flora/buds.png) until each is due its leaves. No extra draws, and fewer sprays than in summer.
 
 **Paths.** A byte for each square metre, in patches of 16 m, at most 3,000 of them. A walker's stride packs four cells. `news` lists what one traveller has yet to hear within two patches, and `S_TRAILS` sends that three times a second. What they leave behind is told as gone, so a client never keeps an old one. The server alone lays them.
 

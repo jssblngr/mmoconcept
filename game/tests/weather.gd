@@ -208,7 +208,11 @@ func years():
 	w.shift = -6.0
 	check(w._next(state,clock.day).snow[0]>20.5,"and a cold storm lays more")
 	var leaf := Weather.leaves(Clock.YEAR*.4)
-	check(leaf==Vector2.ZERO and Weather.leaves(Clock.YEAR*.6).x>.5 and Weather.leaves(Clock.YEAR*.9)==Vector2.ONE and Weather.leaves(Clock.YEAR*.15)==Vector2.ZERO,"leaves turn, fall and come again")
+	check(leaf==Vector2.ZERO and Weather.leaves(Clock.YEAR*.6).x>.5 and Weather.leaves(Clock.YEAR*.9)==Vector2.ONE and Weather.leaves(Clock.YEAR*.2)==Vector2.ZERO,"leaves turn, fall and come again")
+	# flora.gdshader reads spring as leaves gone that never turned, and opens
+	# the first of them when half are back.
+	var first := Weather.leaves(Clock.MONTH*.98)
+	check(first.x==0 and first.y>.5 and Weather.leaves(Clock.MONTH*1.9).y<.2,"trees are only in bud all the first month of spring")
 
 # ------------------------------------------------------------ one weather for all
 
@@ -439,6 +443,7 @@ func lakes():
 	check(out.adrift() and not out.frozen(out.point),"and then it goes")
 	var safe: Vector2 = out.ashore(out.point)
 	check(out.map.kind_at(safe)!=Ground.WATER and safe.distance_to(out.point)<200,"to the nearest shore")
+	rescues(w)
 	# Penobay's causeway, shut behind somebody, is a way to wade back along
 	# and no broken ice.
 	var way_ = m.map.ways.filter(func(x): return x.site!="")[0]
@@ -457,6 +462,98 @@ func lakes():
 			rivers += 1
 			check(not m.frozen(p),"moving water never freezes")
 	check(rivers>0,"there is a river to look at")
+
+# From all over the two wide lakes, and never onto an islet.
+func rescues(w):
+	var m = walker(w,CEDAR)
+	var tried := 0
+	var widest := 0.0
+	var slowest := 0
+	var islets := 0
+	for over in [Rect2(4850,5450,1150,900),Rect2(5250,6500,750,650)]:
+		for n in range(int(over.position.y),int(over.end.y),75):
+			for e in range(int(over.position.x),int(over.end.x),75):
+				var p := Vector2(e,n)
+				if not m.open_lake(p) or Ground.from_shore(p.x,p.y)<4:
+					islets += int(m.map.covers(p) and Ground.from_shore(p.x,p.y)<0 and not m.mainland(p))
+					continue
+				tried += 1
+				var began := Time.get_ticks_usec()
+				var shore: Vector2 = m.ashore(p)
+				slowest = maxi(slowest,Time.get_ticks_usec()-began)
+				widest = maxf(widest,shore.distance_to(p))
+				check(m.map.kind_at(shore)!=Ground.WATER and m.clear_spot(shore,0) and m.mainland(shore),"%s is brought to land that leads somewhere, %s" % [p,shore])
+				if tried%12==0:
+					# Nobody nearer: every place on a ring a little closer in.
+					var near: float = shore.distance_to(p)*.94-6.0
+					for i in 180:
+						var q := p+Vector2.from_angle(i*TAU/180)*near
+						check(near<=0 or not m.map.covers(q) or not m.clear_spot(q,0) or not m.mainland(q),"%s has no nearer shore than %s: %s" % [p,shore,q])
+	print("Rescues from %d places, up to %.0f m, %.1f ms at most, %d on islets" % [tried,widest,slowest/1000.0,islets])
+	check(tried>60 and widest>150,"far out on wide lakes")
+	check(Weather.rescue(6)==Weather.THAWED and Weather.rescue(180)==Weather.SAVED,"a few strides are scrambled, a long way is a mystery")
+	# Lying down on the ice and waking after the thaw, or before it.
+	var deep := Vector2(5064,6260)
+	check(m.open_lake(deep),"the middle of Talon Bend")
+	var stood: Vector2 = m.point
+	var woke: Vector2 = m.resume(deep)
+	check(m.point==stood,"asking where somebody would wake moves nobody")
+	check(m.rescued==Weather.WASHED_UP and m.map.kind_at(woke)!=Ground.WATER and woke.distance_to(deep)>50,"who slept on the ice wakes on the shore, %.0f m off" % woke.distance_to(deep))
+	w.shift = -12.0
+	w.still_waters()
+	check(m.resume(deep)==deep and m.rescued=="","or where they lay, if it still bears")
+	w.shift = 0.0
+	w.still_waters()
+	check(m.resume(CEDAR).distance_to(CEDAR)<8 and m.rescued=="","and nobody else is moved")
+	stranded(w)
+
+# Walk out to an island in Talon Bend over the ice, and have it melt.
+const ISLAND := Vector2(5467,6206)
+const POOL := Vector2(1440,6120)           # the grower's island by Pebblewick, with its causeway
+func stranded(w):
+	w.shift = -12.0
+	w.still_waters()
+	var m = walker(w,ISLAND)
+	var isle: Vector2 = m.point
+	check(not m.mainland(isle) and Ground.from_shore(isle.x,isle.y)<0,"an island at %s" % isle)
+	var shore: Vector2 = m.ashore(isle)
+	check(m.mainland(shore),"and the mainland, %.0f m from it" % shore.distance_to(isle))
+	# Out from the mainland, over the ice and up onto it.
+	m.point = shore
+	check(not m.crossed and m.thaw()=="","nobody has crossed anything yet")
+	var landed := false
+	for i in 9000:
+		m.step(m.point.direction_to(isle),true,DT)
+		if i%60==0:
+			check(m.thaw()=="","nobody is moved while it bears")
+		if m.crossed and Ground.from_shore(m.point.x,m.point.y)<-2 and not m.mainland(m.point):
+			landed = true
+			break
+	check(landed,"over the ice to the island: %s" % m.point)
+	var out: Vector2 = m.point
+	check(m.crossed and not m.marooned() and m.thaw()=="","where they may stay as long as the ice does")
+	check(m.resume(out,0,true)==out and m.rescued=="" and m.crossed,"and sleep")
+	w.shift = 0.0
+	w.still_waters()
+	var home: Vector2 = m.resume(out,0,true)
+	check(m.rescued==Weather.CARRIED and m.mainland(home) and m.clear_spot(home,0) and not m.crossed,"who sleeps through the thaw there wakes on the mainland")
+	m.point = out
+	m.crossed = true
+	check(m.marooned() and m.thaw()==Weather.MAROONED and m.mainland(m.point) and not m.crossed,"and who is awake for it is brought there")
+	check(m.thaw()=="","once")
+	# Any other way onto an island is a way off it.
+	m.point = out
+	check(not m.marooned() and m.resume(out).distance_to(out)<1 and m.rescued=="","whoever never crossed any ice is left where they are")
+	for seam in m.map.seams:
+		if seam.shift!=Vector2.ZERO:
+			m.point = seam.at-seam["in"]*.1
+			m.crossed = true
+			m.move_to(seam.at+seam["in"]*.1)
+			check(not m.crossed,"nor whoever came by a door, which leads back")
+			break
+	m.crossed = false
+	var pool = walker(w,POOL)
+	check(not pool.mainland(pool.point) and pool.thaw()=="" and pool.resume(pool.point)==pool.point,"such as everyone on Moonpool's island")
 
 # Seconds to walk so far along a line at full pace, leaving a trail.
 func along(m,from: Vector2,way: Vector2,metres: float,who:="Mara") -> float:
@@ -647,6 +744,35 @@ func shared_play():
 	b.fight.motion.point = ICE
 	w.thawed(b)
 	check(b.fight.motion.map.kind_at(b.fight.motion.point)!=Ground.WATER,"nobody is left out on open water")
+	check(Weather.SAVED in b.fight.events,"and is told as much as anyone knows")
+	# Somebody leaves the world out there and comes back after the thaw.
+	b.fight.motion.point = ICE
+	b.dirty = true
+	w.checkpoint(b)
+	w.people.erase(b.who)
+	check(w.join(b.who,77)=="","back again")
+	var back = w.people[b.who]
+	check(back.fight.motion.map.kind_at(back.fight.motion.point)!=Ground.WATER and back.fight.motion.point.distance_to(ICE)>50,"on the shore")
+	check(Weather.WASHED_UP in back.fight.events,"with something to wonder about")
+	w.checkpoint(back)
+	w.people.erase(b.who)
+	check(w.join(b.who,77)=="" and w.people[b.who].fight.events.is_empty(),"and only once")
+	b = w.people[b.who]
+	# The same from an island, which is remembered in the save.
+	b.fight.motion.point = ISLAND
+	b.fight.motion.point = b.fight.motion.free_spot(ISLAND)
+	b.fight.motion.crossed = true
+	b.dirty = true
+	w.checkpoint(b)
+	w.people.erase(b.who)
+	check(w.join(b.who,77)=="","back to the island")
+	b = w.people[b.who]
+	check(Weather.CARRIED in b.fight.events and b.fight.motion.mainland(b.fight.motion.point),"and carried off it")
+	b.fight.motion.point = b.fight.motion.free_spot(ISLAND)
+	b.fight.motion.crossed = true
+	b.fight.events.clear()
+	w.thawed(b)
+	check(Weather.MAROONED in b.fight.events and b.fight.motion.mainland(b.fight.motion.point),"awake or asleep")
 	# Two walk one after the other: the server packs the snow and tells them both.
 	w.weather.held = "clear"
 	w.weather.lay(0)

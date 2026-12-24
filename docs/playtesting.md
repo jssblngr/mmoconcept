@@ -32,6 +32,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58 · first ship | "It feels like a lot is cramped together in the current build." The ship was enlarged and the stores moved to an open hold below. Not yet seen by the creator. |
 | 0.58 · combat | "Currently every swing sounds like it wiffs and misses." Asked for a sound of the weapon connecting and a blood splatter. A hit has its own sound, blood and a flinch now. Not yet heard or seen by the creator. |
 | 0.58 · forest edges | "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins." The woods cross both lines raggedly since 0.58.1. Not yet seen by the creator. |
+| 0.59 · weather | On the M1 Air: "The performance is still great." "Rain, wind, and snow all sound great!" "Early spring trees should just have buds." Asked what becomes of somebody on a wide lake, or on an island in it, when the ice melts. Both are answered in the same version. Not yet seen by the creator. |
 
 ## Automated baseline
 
@@ -1345,7 +1346,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 | Run | What it covers |
 | --- | --- |
-| `tests/weather.gd`, from `game/` as the others | **Sky:** the pole stands still, 15° an hour, about 1° a night, a figure a month, exactly back after 1, 3 and 40 years, all twelve upright at midnight on their first night. **Climate:** twelve winters in three worlds; no snow south of the bridge or in summer, snow for three quarters of winter or more at Crosswind, Talon Bend and Keg Lake never bearing. **Walking:** deeper is slower, slides, shut slopes, ice, thaw, paths. **Sharing:** a client holds the server's bytes exactly, and bad bytes change nothing. Shader and world use the same numbers |
+| `tests/weather.gd`, from `game/` as the others | **Sky:** the pole stands still, 15° an hour, about 1° a night, a figure a month, exactly back after 1, 3 and 40 years, all twelve upright at midnight on their first night. **Climate:** twelve winters in three worlds; no snow south of the bridge or in summer, snow for three quarters of winter or more at Crosswind, Talon Bend and Keg Lake never bearing. **Walking:** deeper is slower, slides, shut slopes, ice, paths. **Thaw:** brought ashore from 108 places on Talon Bend and Keg Lake, up to 278 m, always to mainland that can be stood on, and nobody has a nearer one; asleep or awake, on the ice or on an island walked to over it; nobody is moved off Moonpool's island. **Sharing:** a client holds the server's bytes exactly, and bad bytes change nothing. Shader and world use the same numbers |
 | `sh tools/snow.sh` | A real server and two real clients in winter. One treads a path and the other has it. In snow and over ice, clients were put right by about 1 cm, and by 3.4 cm once. Run it by itself: on a crowded computer steps are skipped, and each costs 7 cm on ice, or 11 on grass |
 | `sh tools/online.sh`, extended | Two players are told the same weather byte for byte. It follows from the number on the server's disk, survives a restart, and that number is never sent. A client that sends weather changes nothing |
 
@@ -1357,7 +1358,9 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 All of that was run again after 0.58.1 was merged in.
 
-**Seen once.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer.
+**Buds and the thaw, later on 24 December.** 0 failures in the seven gameplay suites, `weather`, landmarks, chunking, system, lagoon, ways, respawn, night, water, outlook, voyage, wild, creatures, landscape, accounts, sharing, select, leaks, wire, felling, forge and moonstone, and in `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The seeded replay plays out as before; it caught a rescue that moved whoever asked for a free place, since put right. The last changes to the rescue were followed by a shorter run: the seven, `weather`, ways, hive, lagoon, accounts and wire. Spring was looked at in real renders at four woods, and spruce and pine in midwinter, which keep every needle.
+
+**Seen twice.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, and later `Initializing already initialized RID`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer.
 
 **Failing as on `main`, with the same lines:** `relief` (18), `walls` (5), `west` (1,682) and `expedition` (9). They describe retired maps.
 

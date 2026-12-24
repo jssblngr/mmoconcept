@@ -281,6 +281,8 @@ func _ready():
 		save_path = Wardrobe.SAVE
 		if not book.restore(save_path):
 			fight.log_event("Unreadable save. Saving off.")
+		if motion.rescued:
+			fight.log_event(motion.rescued)
 		if "--ashore" in args+OS.get_cmdline_args():
 			book.voyage = {}
 		elif book.fresh:
@@ -967,10 +969,14 @@ func weathered():
 		refresh()
 		fight.log_event(weather.DOUSED)
 		persist()
-	if motion.adrift():
+	if fight.engaged!=null and not motion.adrift():
+		return
+	var line: String = motion.thaw()
+	if line:
 		stop()
-		motion.point = motion.ashore(motion.point)
-		fight.log_event(weather.THAWED)
+		if stream:
+			stream.update(motion.point)
+		fight.log_event(line)
 		persist()
 
 # Solo: whatever the hero has their hands on. Told to the stage as a client
