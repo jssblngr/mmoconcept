@@ -1,4 +1,4 @@
-# Who the residents are, and everybody aboard (0.61: data/residents.json, voyage.json, garb.gd,
+# Who the residents are, and everybody aboard (0.60.3: data/residents.json, voyage.json, garb.gd,
 # headgear.gd). From game: godot --headless -s tests/cast.gd
 extends SceneTree
 
@@ -36,6 +36,7 @@ func run():
 	what_they_wear()
 	await how_they_are_made(aboard)
 	hats()
+	in_the_street()
 	await process_frame
 	print("Cast checks, ",checks," in all, failures = ",failures)
 	quit(1 if failures else 0)
@@ -193,6 +194,22 @@ func how_they_are_made(aboard: Dictionary):
 	var skin = one.skeleton.get_node("Outfit").get_surface_override_material(0)
 	check(one.garb.is_empty() and skin is StandardMaterial3D and skin.albedo_texture.get_width()==2048,"a traveller keeps the painter's colours and the large pictures")
 	one.free()
+
+# Only the nearest few have a live cape, whoever they are, and the one you stand by always has.
+func in_the_street():
+	var land := GDScript.new()
+	land.source_code = "extends RefCounted\nfunc at(x,y): return Vector3(x,0,-y)\n"
+	land.reload()
+	var village := Neighbors.new()
+	root.add_child(village)
+	village.populate(land.new())
+	for id in ["hollow","care","tollcaptain","watchman"]:
+		var at: Vector2 = Residents.PEOPLE[id].place+Vector2(.4,-1.2)
+		for i in 14:
+			village.animate(at,1/60.0)
+		var live: Array = village.actors.keys().filter(func(who): return village.actors[who].visible and not village.actors[who].distant)
+		check(live.size()<=Neighbors.FEW and id in live,"by %s, %d capes are live" % [id,live.size()])
+	village.free()
 
 # Every hat goes over every skull, and over the hair drawn in beneath it.
 func hats():

@@ -1,4 +1,4 @@
-# 0.61: the residents where they stand, through the game's own camera, and what they cost.
+# 0.60.3: the residents where they stand, through the game's own camera, and what they cost.
 # Needs a display (Xvfb works). Somebody looks at the pictures and reads the numbers.
 #   XDG_DATA_HOME=$(mktemp -d) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \
 #     --rendering-driver opengl3 -s res://tests/residents_views.gd -- --ashore out=/tmp/folk care host:20:11 fort@2262,3672:12:18

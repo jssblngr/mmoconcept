@@ -16,10 +16,12 @@ var last := {}      # the place last heard of, and how long ago
 var since := {}
 var walked := {}    # ground covered and time passed since their last pose
 var owed := {}
+var few := []       # who they are just now
 const Folk = preload("res://folk.gd")
 const SIGHT := 30.0
 const FACING := 3.4     # a resident standing still turns to you this near
-const LIVE := 11.0      # and this near, their cape and hair are worked out
+const LIVE := 11.0      # and this near, the capes and hair of the nearest few are worked out
+const FEW := 4
 
 # Who it is, before the actor joins the tree.
 static func likeness(actor,id: String):
@@ -91,6 +93,10 @@ func populate(land,visuals:=true):
 func animate(point: Vector2,dt: float,stream: Node=null):
 	clock += dt
 	beat += 1
+	if beat%12==1:
+		var near := actors.keys().filter(func(id): return point.distance_squared_to(drawn[id])<LIVE*LIVE)
+		near.sort_custom(func(a,b): return point.distance_squared_to(drawn[a])<point.distance_squared_to(drawn[b]))
+		few = near.slice(0,FEW)
 	for id in actors:
 		var actor = actors[id]
 		var person: Dictionary = Residents.PEOPLE[id]
@@ -134,7 +140,7 @@ func animate(point: Vector2,dt: float,stream: Node=null):
 			angle = -atan2(look.x,look.y) if distance<FACING else angle+sin(clock*.68+id.hash()%64)*.3
 		actor.rotation.y = angle if jumped else lerp_angle(actor.rotation.y,angle,1.0-exp(-owed[id]*(5.5 if still else 9.0)))
 		state.mending = sella_glow if id=="care" else 0.0
-		actor.distant = distance>LIVE
+		actor.distant = id not in few
 		actor.pose(walked[id],owed[id],state,false)
 		if still:
 			var rig: Skeleton3D = actor.skeleton

@@ -81,7 +81,7 @@ func check_ears(face: Array,hood: Array,dressed: Array,label: String):
 				break
 		check(covered,"cloth outside ear on "+label)
 
-# The bodies made of pieces, which only the character studio still wears (0.61).
+# The bodies made of pieces, which only the character studio still wears (0.60.3).
 func check_cut(cut: String, body := "elf"):
 	var actor := Traveler.new()
 	root.add_child(actor)

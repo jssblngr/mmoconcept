@@ -95,7 +95,7 @@
 		"factor": {
 			"title": "Nib  ·  Malt factor",
 			"size": [1.06, 1, 1.06],
-			"look": {"body": "halfling_m", "face": 5, "hair": 8, "beard": 3, "cloth": {"outer": "a27c2d", "under": "543126", "third": "3d2f22"}, "hat": ["felt", "4a3a2c", "a8862f"]},
+			"look": {"body": "halfling_m", "face": 5, "hair": 8, "beard": 3, "cloth": {"outer": "a27c2d", "under": "543126", "third": "3d2f22"}, "hat": ["felt", "4f4030", "3b2f24"]},
 			"hello": "Barley for the kettle. Silk for the sieve. If you fancy a little brasswork, I make that too.",
 			"topics": {}
 		},
@@ -357,7 +357,7 @@
 			"kit": "spear",
 			"hello": "Talk to the captain. I just hold this up. It’s heavier than it looks and it looks heavy.",
 			"topics": {
-				"Were you at the fort?": "Two winters. You sleep in your boots. Then you come here and wake up at every duck."
+				"Were you at the fort?": "Two winters. You sleep in your helmet. Then you come here and wake up at every duck."
 			}
 		},
 		"tollshield": {

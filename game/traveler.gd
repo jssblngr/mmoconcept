@@ -77,7 +77,7 @@ func mount():
 	if painted:
 		model = Painted.figure(painted,garb.is_empty())
 	else:
-		model = Character.BODIES[rig].instantiate()
+		model = Character.scene(rig).instantiate()
 		model.scale = Vector3.ONE*Character.DRAW[body]
 	add_child(model)
 	player = model.get_node("AnimationPlayer")

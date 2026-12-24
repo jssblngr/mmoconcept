@@ -1,4 +1,4 @@
-# Who the residents are and what they wear (0.61). A resident is made of what a traveller
+# Who the residents are and what they wear (0.60.3). A resident is made of what a traveller
 # can choose at the barber's (guise.gd), in one of the fourteen painted outfits, dyed in
 # colours of their own: the outer cloth (cloak, shawl, plaid, or the Frosk man's shirt),
 # the one under it (tunic or dress) and the third (breeches, or the Minou man's sash). A

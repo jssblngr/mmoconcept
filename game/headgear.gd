@@ -1,4 +1,4 @@
-# What goes on a head (0.61): the soldiers' kettle helm, a straw hat, a knitted cap, a felt
+# What goes on a head (0.60.3): the soldiers' kettle helm, a straw hat, a knitted cap, a felt
 # one and the champion's circlet. Made in code from a few rings each and one small picture they all share
 # (tools/looks/wear_paint.py). Residents wear them. Nothing here is about residents, so a
 # traveller could too, one day.
@@ -45,15 +45,19 @@ const HATS := {
 	"cap": {"rim": .080, "tilt": .20, "sides": 24, "rings": [
 		[.0,-.040,"knit",null,1.05],[.34,-.038,"knit",null,1.05],[.70,-.022,"knit",null,1.0],[.94,.006,"knit",null,1.0],[1.02,.040,"knit",null,.92],
 		[1.03,.042,"knit",null,.6],[1.15,.046,"knit",null,1.08],[1.18,.064,"knit",null,1.05],[1.14,.082,"knit",null,.95],[1.0,.084,"knit",null,.5]]},
-	"felt": {"rim": .074, "tilt": .08, "sides": 26, "rings": [
-		[.0,-.026,"cloth",null,.80],[.30,-.030,"cloth",null,.86],[.62,-.040,"cloth",null,1.05],[.86,-.030,"cloth",null,1.05],[.98,.008,"cloth",null,1.0],[1.03,.048,"cloth",null,.92],
-		[1.06,.049,"cloth","band",1.0],[1.07,.074,"cloth","band",.9],[1.05,.076,"cloth",null,.6],
-		[1.24,.080,"cloth",null,.95],[1.50,.074,"cloth",null,1.0],[1.64,.058,"cloth",null,1.1],[1.65,.064,"cloth",null,.75],[1.48,.082,"cloth",null,.5],[1.0,.086,"cloth",null,.35]]},
+	"felt": {"rim": .070, "tilt": .12, "sides": 32, "droop": .030, "turned": .062, "rings": [
+		[.0,.004,"cloth",null,1.08],[.36,.0,"cloth",null,1.05],[.66,.004,"cloth",null,1.0],[.86,.018,"cloth",null,.98],[.97,.040,"cloth",null,.92],[1.01,.060,"cloth",null,.84],
+		[1.03,.064,"cloth","band",.9],[1.03,.071,"cloth","band",.8],[1.02,.073,"cloth",null,.70],
+		[1.13,.076,"cloth",null,.92],[1.30,.078,"cloth",null,1.02],[1.48,.080,"cloth",null,1.12],[1.49,.085,"cloth",null,.85],[1.30,.086,"cloth",null,.62],[1.0,.083,"cloth",null,.42]]},
 	# Worn over the hair, which stays as it is. Leather between two wires, as the
 	# bristle circlet is.
 	"circlet": {"rim": .092, "tilt": .10, "sides": 40, "over": true, "rings": [
 		[.94,.082,"cloth","band",.6],[1.0,.082,"cloth","band",1.4],[1.005,.087,"cloth","band",1.3],[.985,.088,"cloth",null,1.0],[.99,.104,"cloth",null,1.05],[1.01,.105,"cloth","band",1.4],[1.005,.110,"cloth","band",1.3],[.94,.111,"cloth","band",.5]]},
 }
+# A Minou's brow is high and their ears are where the crown goes: a narrower brim, pushed
+# further back, or it hides their eyes from above. A Halfling's hat is a size smaller. How
+# wide the brim is, how much further back it sits, and how much higher.
+const FIT := {"fen": [.56,.27,.004], "halfling": [.80,.07,.010]}
 static var _made := {}
 static var _paint: ShaderMaterial
 
@@ -76,7 +80,7 @@ static func wear(skeleton: Skeleton3D,body: String,hat: String,colours := []) ->
 	skeleton.add_child(seat)
 	seat.bone_name = "Head"
 	var piece := MeshInstance3D.new()
-	piece.mesh = made(bone,hat,colours)
+	piece.mesh = made(bone,hat,colours,FIT.get(body.get_slice("_",0),[1.0,.0,.0]))
 	seat.add_child(piece)
 	piece.transform = skeleton.get_bone_global_rest(skeleton.find_bone("Head")).affine_inverse()
 	piece.layers = skeleton.get_node("Outfit").layers
@@ -92,24 +96,26 @@ static func paint() -> ShaderMaterial:
 	return _paint
 
 # One mesh for everybody with the same skull and hat, where it sits on the resting figure.
-static func made(bone: Array,hat: String,colours: Array) -> ArrayMesh:
-	var key := [bone,hat]+colours
+static func made(bone: Array,hat: String,colours: Array,fit := [1.0,.0,.0]) -> ArrayMesh:
+	var key := [bone,hat,fit]+colours
 	var kept: WeakRef = _made.get(key)
 	if kept and kept.get_ref():
 		return kept.get_ref()
-	var out := turned(bone,HATS[hat],colours)
+	var out := turned(bone,HATS[hat],colours,fit)
 	_made[key] = weakref(out)
 	return out
 
-static func turned(bone: Array,hat: Dictionary,colours: Array) -> ArrayMesh:
+static func turned(bone: Array,hat: Dictionary,colours: Array,fit: Array) -> ArrayMesh:
 	var batch := SurfaceTool.new()
 	batch.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var sides: int = hat.sides
 	var rings: Array = hat.rings
 	# The skull is pushed back with the hat, about the brow.
 	var middle := Vector3(bone[0],bone[1]-.05,bone[2])
-	var lean := Transform3D(Basis(Vector3.RIGHT,hat.tilt),middle)*Transform3D(Basis.IDENTITY,-middle)
+	var lean := Transform3D(Basis(Vector3.RIGHT,hat.tilt+fit[1]),middle)*Transform3D(Basis.IDENTITY,-middle)
 	var around := Vector2(bone[3]+ROOM,bone[4]+ROOM)
+	var droop: float = hat.get("droop",0.0)
+	var turned_up: float = hat.get("turned",0.0)
 	var down := 0.0
 	for i in rings.size():
 		var ring: Array = rings[i]
@@ -120,13 +126,17 @@ static func turned(bone: Array,hat: Dictionary,colours: Array) -> ArrayMesh:
 		for s in sides+1:
 			var way := s*TAU/sides
 			# Past the skull a brim is as wide all round, not as long as the head is.
-			var out := Vector2(sin(way),cos(way))*minf(ring[0],1.0)*around+Vector2(sin(way),cos(way))*maxf(ring[0]-1.0,0.0)*(around.x+around.y)*.5
+			var brim: float = maxf(ring[0]-1.0,0.0)*fit[0]
+			var out: Vector2 = Vector2(sin(way),cos(way))*(minf(ring[0],1.0)*around+Vector2.ONE*brim*(around.x+around.y)*.5)
+			# An old felt has gone soft: it sags here and lifts there.
+			# Its brim is turned up behind, and soft in front.
+			var sag: float = -turned_up*brim*2.0*smoothstep(-.35,.95,cos(way))+droop*(brim*2.0*(.55+.45*sin(way*2.0+.8)+.35*sin(way*3.0-1.1))+(.22*sin(way*2.0-.6) if ring[0]>.3 and ring[0]<1.0 else 0.0))
 			batch.set_color(Color(tint.r,tint.g,tint.b)*(ring[4]*.5))
 			# Twice round the square and back, so that no seam shows.
 			var u := absf(fposmod(s*4.0/sides,2.0)-1.0)
 			batch.set_uv((STUFF[ring[2]]+Vector2(.02+.96*u,.02+.96*absf(fposmod(down/.13,2.0)-1.0)))*.5)
 			batch.set_smooth_group(0)
-			batch.add_vertex(lean*Vector3(bone[0]+out.x,bone[1]+ROOM-ring[1],bone[2]+out.y))
+			batch.add_vertex(lean*Vector3(bone[0]+out.x,bone[1]+ROOM+fit[2]-ring[1]-sag,bone[2]+out.y))
 	for i in rings.size()-1:
 		for s in sides:
 			var a := i*(sides+1)+s

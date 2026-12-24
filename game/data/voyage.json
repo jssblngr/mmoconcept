@@ -6,7 +6,7 @@
 	"captain": {
 		"name": "Hesper Rudd",
 		"title": "Master of the {ship}",
-		"look": {"body": "human_f", "face": 5, "hair": 15, "cloth": {"outer": "2a3d54", "under": "a08a6c", "third": "2f3138"}, "hat": ["felt", "2a3442", "a8862f"]},
+		"look": {"body": "human_f", "face": 5, "hair": 15, "cloth": {"outer": "2a3d54", "under": "a08a6c", "third": "2f3138"}, "hat": ["felt", "2c3745", "212a35"]},
 
 		"early": "Morning. You’ll have salt in your eyes and wool in your mouth, I expect. Get yourself seen to below first: washroom, breakfast, barber. Then come and find me.",
 		"task": "There you are. A face, at last. <joke> I’m Hesper Rudd, and this is the {ship}, and she’ll get you to the islands. Now. Something has got into the hold, where we keep the food. It has whiskers and it is eating your supper. Can you use a blade?",

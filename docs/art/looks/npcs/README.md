@@ -10,7 +10,13 @@ Everyone in the world now has a head, hair and beard from the barber's mirror, o
 
 ## Who they are
 
-What each one says came first. Many had already said what they are. Nobody's name, voice, trade or home has changed. One line had to: the first hint on the screen sent new players to "Varn in the red cloak", and says "the giant in the red plaid" now. The player guide and the front page say so too.
+What each one says came first. Many had already said what they are. Nobody's name, voice, trade or home has changed. Four lines had to:
+
+| Where | Was | Is |
+| --- | --- | --- |
+| Gil, "Were you at the fort?" | "You sleep in your boots." | "You sleep in your helmet." He is a barefoot Halfling |
+| The first hint on the screen (hints.json) | "tell Varn in the red cloak, by the yard" | "tell Varn, the giant in the red plaid, by the yard" |
+| The player guide, twice, and the front page | Varn "in his red cloak" | "in his red plaid" |
 
 ### Pebblewick and the shore
 
@@ -26,7 +32,7 @@ What each one says came first. Many had already said what they are. Nobody's nam
 | **Ena**, healer reserves | Frosk, past 70. Orange gone pale, the longest smile there is | She teaches breath and depth, and hears how deep the water is |
 | **Tovin**, healer practice | Alder, about 50. Heavy brows, dark waves going grey, linen over sage | Tired and kind. The face is called Patient, and he says he isn't one |
 | **Maud**, bonesetter | Dwarf, past 70. Grey plait crown, pale eyes, a hooked nose, an apron | "Don't shrug at me. I can hear your shoulder from here." |
-| **Nib**, malt factor | Halfling, about 30. Black tail, a great moustache, a felt hat, a cape like barley | "Hale, you're standing on my foot." It is bare |
+| **Nib**, malt factor | Halfling, about 30. Black tail, a great moustache, an old soft felt, a cape like barley | "Hale, you're standing on my foot." It is bare |
 | **Vey**, clothier | Minou, about 30. An ocelot with garnets in both ears, in teal and orange | A cat who can't leave a thread. "I can't. I'm sorry. I really can't." |
 | **Linnet**, fletcher | Alder, about 25. Copper plaits with beads, leaf green | Named for a small bird, talks to arrows, always about to laugh |
 | **Tarn**, sailmaker | Human, past 70, from the cold north. White beard, a red knitted cap, sea blue | The first face on the pier should be a sailor's |
@@ -105,7 +111,7 @@ Seven shipmates, each as a man and as a woman, because they are who the travelle
 
 [cast.gd](../../../../game/tests/cast.gd) checks them every time.
 
-- **Everyone has a new head.** The painted ones belong to nobody but a traveller who still has one.
+- **Everyone has a new head.**
 - **Every look could have been chosen at the barber's.** A resident is never something a player can't be.
 - **No two residents share a face,** and two who ever stand within 40 m of each other wear different cloth, but for the soldiers.
 - **All seven peoples in every village,** or as many as it has room for. There is a Frosk drillmaster and a Frosk grandmother, a Knott captain and a Knott who sits on tables. No people is anybody's servants or villains, and no frog kind or fur means a rank or a trade.
@@ -167,3 +173,38 @@ To see it without walking there: `sh tools/looks/npc_shot.sh jobs.json out.png` 
 | The sheet for hats and aprons | `python3 tools/looks/wear_paint.py` |
 
 They need NumPy, SciPy, Pillow and OpenCV. Everything is drawn by these scripts from the project's own paintings.
+
+## Measured
+
+Linux with software drawing, each run alone. **Nothing has been tried on a Mac, and frame rate is not measured.**
+
+| At midday, from the game's own camera | Draw calls | Triangles | Pictures | Moving everybody |
+| --- | --- | --- | --- | --- |
+| Varn's gate in Pebblewick, eight residents | 156 → 200 | 423k → 490k | 257 → 248 MB | 1.08 → 0.38 ms |
+| Sella's well, five | 189 → 214 | 419k → 440k | 257 → 248 MB | 0.63 → 0.61 ms |
+| The fort's gate, two | 137 → 149 | 327k → 351k | 242 → 233 MB | 0.24 → 0.24 ms |
+
+- **Where the room went.** At full size everybody's pictures took 312 MB. At half size they take 68. Then the old bodies made of pieces, which only residents still wore, turned out to be read at every start: 70 MB, and nearly half a second. They load now only when the character studio asks for them ([character.gd](../../../../game/character.gd)).
+- **Capes.** Only the four nearest residents, within 11 m of you, have live capes and hair (`LIVE` and `FEW` in [neighbors.gd](../../../../game/neighbors.gd)). Everybody else's goes where the chest goes.
+- **A resident** has 4.8 surfaces and 21 thousand triangles on average, 29 at most. Before it was 2.4 and 16.
+- **In the repository** the smaller pictures, masks and aprons are 20 MB.
+
+## What is still wrong
+
+- **They all wear the traveller's cut.** Only the colours, aprons and hats differ. New clothes for a trade would be the next step.
+- **Spears, shields and bows are the old blocky ones,** and stand beside the soldiers more than in their hands, as before.
+- **Orris shows from the chest up behind his bar.** You can see him and talk to him. A box to stand on would suit him.
+- **From straight above, a hat hides a face.** The Minou's sit far back so that their eyes show from the game's angle.
+- **Aprons are one sheet,** flat from the side.
+- **Sunlight painted into the cloth stays warm,** so a pale cloak has a yellow edge where the painting had one.
+- **Old faces have young hands,** and nobody's mouth moves, as on travellers.
+- **Eleven residents have the face a body starts with,** which a traveller who never chose has too, in other colours and cloth.
+- **The two Hales** share a name, as they did before. They are nothing alike.
+
+## No longer used
+
+*For whoever tidies up. Nothing here has been deleted.*
+
+- `dyed()`, `DYED` and `AS_PAINTED` in painted.gd, `painted_dyed.gdshader`, `human_m_mask.png` and `human_f_mask.png`, and the two `_scalp_mask.png` in `hair/`. Only `tools/looks/hair_shot.gd` and a check in `tests/hair.gd` still ask for them. In `tools/painted_masks.py`, `load`, `spread` and `step` are still needed by three other tools.
+- **The painted heads,** now that no traveller, resident or shipmate has one: the path for an empty guise in guise.gd `wear()`, `Hair.wear()`, `bare()` and `scalp()`, `HoodTuck` on the fourteen figures, `_scalp_look.png`, and most `_scalp.jpg` and `_bald.glb`. The two elves' are needed for the cloth under a lifted plait, and the hair tools start from the bald heads.
+- **The bodies made of pieces** (elf, two dwarves, two halflings) in `art/character`, with `LOOKS` and the second half of `dress()` in traveler.gd. Only the character studio and four tests use them.
