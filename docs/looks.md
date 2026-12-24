@@ -88,7 +88,9 @@ The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pu
 
 **Beards.** The creator, 24 December: "Dwarves get special dwarf beards, but the other races can probably share some generic beard options?" A session of its own started on them that day, on the branch `claude/looks-beards`. They go on the new faces of the Human, Alder, Halfling, Knott and Dwarf men. *Recommended:* about eight shared ones, none lower than the collarbone, and about six long ones for Dwarves alone. All fifteen are built, joined and [listed](art/looks/beards/README.md), nine shared and six for Dwarves. The ninth has tight curls, for men with coiled hair.
 
-**For women.** The creator asked what women should get where men get beards, and thought of makeup, more hairstyles or breast size, while "the game camera is so small". *Recommended:* more hairstyles and things worn in the hair (beads, flowers, combs, scarves, circlets), since hair shows best from the game's camera. **The creator chose to start on that** the same day. A session of its own does, on the branch `claude/looks-womens-hair`. Not breast size: it would hardly show, and every painted outfit would have to be fitted again. A slimmer or sturdier build for everybody could be tried later.
+**For women.** The creator asked what women should get where men get beards, and thought of makeup, more hairstyles or breast size, while "the game camera is so small". Hair shows best from there, so the creator chose more hairstyles and things worn in the hair. They are [built and joined](art/looks/hair/README.md#the-womens-hair): fourteen hairstyles for each woman with hair, and twelve ornaments, eight for each. A look has a tenth number for the ornament, and `Ornament.goes` decides which goes with which hair. *Being polished:* blotches on fair hair drawn back tight, the ribbon, the comb and the silver leaves. *Open:* whether more of the Knott women's styles should cover the bare crown. Tight coils, Cornrows and Headscarf do. *Not recommended:* breast size, which would hardly show, and every painted outfit would have to be fitted again. A slimmer or sturdier build for everybody could be tried later.
+
+**Nothing worn in the hair may get in the way of a hood or a hat.** The creator, 24 December, to the session that made them: "need to be careful with some of these accessories that they don't impact hoods or other hats/helmets/headgear in the future." Every ornament goes away whole while something is on the head, and all hair draws in to 13 mm or less. Tests hold both. Whoever makes the first hat calls `Face.tuck(skeleton, true)`, keeps it true while a hood or a hat is on (`raise_hood` in traveler.gd knows only the hood), makes a second tuck shape so that hair below the rim isn't ragged at the nape, and tries the Frosk women's crowns under it.
 
 **For the beard session.** [Where a beard may take root](art/looks/faces/README.md) names ten places in the picture layout that all the new heads share. The chest is whole under a beard of any length.
 
@@ -108,8 +110,8 @@ The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pu
 
 - Dwarf man: his beard's colour runs onto the cloak at one shoulder, as his painted beard does.
 - Dwarf woman, one loose strand, and Halfling man, some curls by the jaw: they take the skin's colour.
-- Halfling woman: her kerchief takes the hair's colour.
 - Elf woman, the braid at her neck, and Human woman, a patch on the bun: they stay partly as painted.
+- Halfling woman: her painted kerchief takes the hair's colour.
 - Dwarf man, new faces: his hairstyles' small pictures show him painted, with his beard. Close up, a dark speck shows at the corners of some mouths, as on other new faces.
 - Frosk: hands and feet are still the painted ones, in the new skin.
 
