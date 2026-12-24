@@ -687,6 +687,41 @@ On his way back to the pier it's the same, the other way round.
 
 **The first thing the Moon lends** is light: a blue glow on you, in dark places. It is the same blue as the thread that ties a wisp to its body, and nobody says so. It's borrowed, so it runs out. **And it leaves you cold,** by the creator's decision: for a good while afterwards your Spirit hardly comes back. So a healer may learn it, and pays for using it. It's also why whoever carries the blue light draws none of [them](#them). *Suggestion:* the moonwell is Moonpool, which has belonged to the Moon since healers went over to the Sun, and has Seren, the two stones and the tide already.
 
+## Where he writes
+
+*The class session has found that a scholar could learn from things that show only in blue light, and left it to this page to say what they are. All of it is proposed.*
+
+**The answer is in the story every child knows.** "The Moon said nothing, and started writing it down. He's still writing. Nobody's ever asked him where." *Here.* On stones, under benches, on the backs of things, all over the island. It can only be read by his own light, and nobody but a scholar has that. Nobody in the game ever says so. Somebody will remember the story, one night, and sit down.
+
+**What it looks like.** Small cold dots on a stone, joined by hair-thin lines, as if a bit of sky had been pressed there. No word, no name, no sign for a number. **Each of the twelve is drawn just as it stands in the sky,** star for star. The place says what it is, and the shape says where to look for it. That is the whole key to the zodiac, in twelve pieces.
+
+| | Whose | Where it's written |
+| ---: | --- | --- |
+| 1 | The Bear | Cedarhearth, inside the bottom step of the watchtower, where Tam comes down in the morning |
+| 2 | The Swallow | Under Saint Jonn's Bridge, on the side out of the wind |
+| 3 | The Two Stones | On the two stones at the lagoon, one dot on each. *The only one that's in two places* |
+| 4 | The Queen | On the rock where Corrie sits to count, on the side she can't see |
+| 5 | The Late Arrow | The back of the farthest straw target in the Fighter's Yard. Nobody has ever hit it, so nobody has ever walked round it |
+| 6 | The Heron | Tamarak, on a post in the shallows. You have to stand in the water, and stand still |
+| 7 | The Axe | Cedarhearth, on the one old tree in ten that Hob left standing |
+| 8 | The Lantern | Under the broken arch, on the stone that Hesk's lamp stands on. It shows when the lamp goes out |
+| 9 | The Bell | On the sunken floor of the malt house, where "there's no cellar" |
+| 10 | The Antlers | At the edge of the Blackspruce, on the rock the stags rub against |
+| 11 | The Kettle | Under Mab's bench. You have to lie down |
+| 12 | The Wolf | Behind Marra's shed at the logging camp, on the side towards the woods |
+
+**What the log says.** The first time: "Somebody has been keeping count." The second time: "It's the same hand." After that nothing. The last of the twelve: "That's all of them. It isn't all of it."
+
+**It isn't all of it.** There's room for as many more as anybody wants to make. The twelve are the great debts. The small ones are ours.
+- On the pier, under the forty-first board: a very short column, all crossed off. *Tibb owes nobody anything.*
+- In the tavern, on the back of the door: a long one. Orris has never sent anybody away.
+- On the font: one line, crossed out, and written again.
+- On the door of the big house where Chum lives: a mark that isn't in the Moon's hand. *Nobody is told whose. We aren't either.*
+- At the outpost of the Requited: nothing at all, on any stone. He has never written them down. They've paid the Sun and never owed him a dream they kept.
+- *And one that's new:* when somebody goes to ground, a small mark appears on the nearest statue of the Earth, for as long as their star is up. The same two nights. That's the second thread to the same secret.
+
+**What to take care of.** No marker, no sound, no list of what's been found. It mustn't be a collection. Each place should be worth lying down for in the dark even if there were nothing there.
+
 ## Still to talk about
 
 1. **Whether other stars should slowly go out** over the years.
