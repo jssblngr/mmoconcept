@@ -14,18 +14,18 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **The two buttons under the Spirit bar are gone.** Mending is still on 5. F, Q, P and B still work.
 - **Unchanged:** the protocol, saves, the version and what any of it does in a fight. Somebody with this can play with anybody on 0.63.0. The bar is kept on your computer.
 
-**On the branch `claude/peaceful-dirac-sbgfq6`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. It has all of 0.63 in it, with the ember and mending after the fight.
+**On `main` since 24 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Only the players' side changed, so hosts needn't update for it.
 
 **Mac playtest route (about 5 minutes, solo).**
 0. If this traveller hasn't been in 0.62 or 0.63 yet, copy `clearing-v1.json` first, as [below](#062--the-lighthouse-small-needs-and-the-ember--24-december).
-1. In GitHub Desktop fetch, choose the branch `claude/peaceful-dirac-sbgfq6` and pull. Press **F5**.
+1. In GitHub Desktop choose `main`, pull, let the import finish and press **F5**.
 2. Run about and press **2**, **1**, **2**, **Shift+2**, **1** without stopping. Borrow Linnet's bow and go between **4**, **1** and **2**.
 3. As a Healer, press **3**, **2**, **1**, get hurt, and press **5**.
 4. Press **A**. Drag things about with the trackpad, then point and press numbers. Drag one off. Quit and start again. Is it as you left it?
 
 *To judge:* does each key put the thing in the hand you expected? Is the bar in the way when you run south? Can you see what's in your hands at a glance? Can your left hand find 5 and 6 without looking?
 
-[The rules, and what comes next](abilities.md) · [Checks](playtesting.md#the-bar-and-the-abilities-page)
+[The rules, and what comes next](abilities.md), with spoilers · [Checks](playtesting.md#the-bar-and-the-abilities-page)
 
 ## Mending after the fight · 24 December
 

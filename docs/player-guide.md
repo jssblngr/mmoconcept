@@ -97,17 +97,6 @@ The same pages open from the buttons at the lower right. Only one is open at a t
 - **In a conversation,** click to stop and stay. If you run on instead, it closes by itself after a few steps. Clicking on somebody stops you and speaks to them.
 - **With the pointer on an open page or a conversation,** you keep going the way you were. Move it off and it steers again. The map is the exception: the pointer steers over it too.
 
-### Your bar
-
-The six places at the bottom of the screen are on the keys 1 to 6. Press one for what you want in your hand, and again to put it away. Whatever is in the way goes away by itself.
-
-- **Which hand.** The sword is always in the right, a Healer's ember in the left, and a bow takes both. A torch goes in the left, or in the right if an ember has the left. Your sword is put away then. Shift and the number put it in the other hand.
-- **What you hold is lit,** with an L or an R for the hand.
-- **To change it,** press A. Drag something to the bar, or point at it and press a number. Drag it off to clear a place. The two small torches, L and R, are for one hand only.
-- **In a conversation** the numbers choose an answer, and the bar is away.
-
-It is kept on your computer, for each traveler by themselves.
-
 **System** (Esc, or the cog at the lower right) has three pages. **Settings** holds sound, volume, the camera angle, the frame rate readout and lightning flashes, and the ways out: back to your travelers, or quit. **Graphics** is described below. Your choices are kept on your computer. **Keys** lists every key. Grey ones do nothing where you are, solo or online. The world goes on while it is open.
 
 **If the game stutters or runs hot,** open **Graphics** and change one thing at a time. The page shows the frame rate and the longest frame of the last five seconds, so you can see what helped.
@@ -119,6 +108,17 @@ It is kept on your computer, for each traveler by themselves.
 - **In the background.** *Slow down* draws the game less often while another program is in front, and seldom while it can't be seen, which saves heat and battery. The world goes on as usual. *Full speed* is for running two travelers side by side.
 - **Window.** *Full screen* is its own space on a Mac. *Borderless* covers the screen without one. On a Mac, a borderless game hides while you use another app and comes back when you click it in the Dock.
 - **Playing from the Godot editor:** the window choices are grey while the game runs inside the editor's Game tab. In that tab's menu, turn off **Embed Game on Next Play**, then start the game again.
+
+### Your bar
+
+The six places at the bottom of the screen are on the keys 1 to 6. Press one for what you want in your hand, and again to put it away. Whatever is in the way goes away by itself.
+
+- **Which hand.** The sword is always in the right, a Healer's ember in the left, and a bow takes both. A torch goes in the left, or in the right if an ember has the left. Your sword is put away then. Shift and the number put it in the other hand.
+- **What you hold is lit,** with an L or an R for the hand.
+- **To change it,** press A. Drag something to the bar, or point at it and press a number. Drag it off to clear a place. The two small torches, L and R, are for one hand only.
+- **In a conversation** the numbers choose an answer, and the bar is away.
+
+It is kept on your computer, for each traveler by themselves.
 
 Finding your way
 ----------------

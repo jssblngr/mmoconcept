@@ -1,6 +1,6 @@
 # The bar and the Abilities page
 
-*24 December 2026, on the branch `claude/peaceful-dirac-sbgfq6`, not on `main`. What is above [Proposed](#proposed-not-built) is **built**. **Spoilers:** this page is for the creator and whoever builds it. Don't link it from anything players read.*
+*24 December 2026, on `main` since the same day, at the creator's word, before anybody had played it. What is above [Proposed](#proposed-not-built) is **built**. **Spoilers:** this page is for the creator and whoever builds it. Don't link it from anything players read.*
 
 **Creator direction.** "Should be able to hotkey items to swap them. That way I can quickly equip a torch or a sword or my solar ember as needed without taking my mouse away from movement." Customizable, with actions and skills on it. "Some current actions should be moved to an actions or abilities pane anyway, to make the way for other abilities." And the question: "How do you determine which hand the item gets equipped to?"
 
@@ -48,7 +48,7 @@ These are the rules the game had already. The torch was on F, the bow on Q, and 
 **For the classes.** Agreed with the session that works on them. The proposals are its own, and the creator has decided none of them yet. Its spec is `docs/classes.md` on the branch `claude/lore-classes`.
 
 - **Six is enough.** Nobody it foresees needs more than two abilities, and most need none. The sixth place is empty, and any other can be given up too.
-- **An ability is switched on and lasts,** such as the blue light, until it's switched off or Spirit runs out. One meant for somebody goes where you're steering, as mending does. So a press is always enough. Things to throw are taken in hand from the bar and aimed like the bow.
+- **An ability is switched on and lasts** until it's switched off or Spirit runs out. One meant for somebody goes where you're steering, as mending does. So a press is always enough. Things to throw are taken in hand from the bar and aimed like the bow.
 - **The page is the "book of spells or abilities"** the creator spoke of. Nothing planned needs a book in the world.
 - **No cost or countdown on the bar.** A place has three looks: ready, on, and can't be used now, with the reason in words.
 - **Nothing hints at what's to come.** The empty place has no label, and no page for players says that anything may go there.

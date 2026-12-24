@@ -1254,7 +1254,7 @@ They are gone from today's files. The Git history still has them.
 
 ## 24 December · The bar and the Abilities page
 
-*[The spec](abilities.md). Built on a branch, not on `main`.*
+*[The spec](abilities.md), with spoilers. On `main` since the same day, at the creator's word, to be judged in play.*
 
 **Creator direction.** Items on keys, "without taking my mouse away from movement": a torch, a sword, the solar ember. A bar that can be arranged, with actions and skills on it. Some of today's actions go to "an actions or abilities pane", to make way for others. Open to suggestions, which hand among them.
 
