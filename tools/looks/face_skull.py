@@ -46,7 +46,7 @@ class Skull:
         z = measured(body)
         self.C, self.R, self.line, self.ear = (z[k] for k in ("c", "r", "line", "ear"))
         self.scale, self.yaw = z.get("set", (1., 0.))
-        self.move = np.eye(3, 4)
+        self.move, self.own = np.eye(3, 4), self.R
         if even:
             self.R, self.move = z["even"], z["move"]
 
@@ -59,6 +59,22 @@ class Skull:
         """Centimetres into the hair for places on the head, where the hair is once it is moved."""
         q = (np.asarray(P) - self.C - self.move[:, 3]) @ np.linalg.inv(self.move[:, :3]).T + self.C
         return self.inside(*flat(q, self.C)[:2])
+
+    def edge(self, P, crown):
+        """For places on a head with a bare crown: how far in centimetres from the nearest hair.
+        crown: how far down from the top the hair begins, all round, as (degrees, metres); the hair tools' own line."""
+        from scipy.spatial import cKDTree
+        az, rho = (v.ravel() for v in np.meshgrid(-180 + (np.arange(NA) + .5) * 360 / NA, np.arange(.02, .24, .0015)))
+        c = np.array(crown, float)
+        c = np.concatenate([np.c_[-c[::-1, 0], c[::-1, 1]], c])
+        hair = (self.inside(az, rho) > 0) & (np.abs(az) >= c[c[:, 0] > 0][0, 0]) & (rho > np.interp(az, c[:, 0], c[:, 1]))
+        o, d = ray(az[hair], rho[hair], self.C)
+        x = (az[hair] + 180) / 360 * NA - .5
+        from scipy.ndimage import map_coordinates
+        own = map_coordinates(self.own, [np.clip(rho[hair] / DEEP * NR - .5, 0, NR - 1), x], order=1, mode="grid-wrap")
+        Q = o + d * own[:, None] - self.C
+        Q = Q @ self.move[:, :3].T + self.move[:, 3] + self.C
+        return cKDTree(Q).query(np.asarray(P), workers=-1)[0] * 100
 
     def inside(self, az, rho):
         """Centimetres into the hair from the hairline; negative on the face and neck."""
