@@ -425,17 +425,38 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 >
 > *Memoirs of a fallen monk*
 
-**So it is true from now on that** the Requited have monks and a monastery in the mountains beyond the Blackspruce; something keeps everybody from reaching it; the monks don't speak, they hum; a solar ember hums in the same way; and those who have finished their studies climb to the peak and lie down in the snow.
+**So it is true from now on that** the Requited have monks and a monastery in the mountains beyond the Blackspruce; something keeps everybody from reaching it; the monks don't speak, they hum; a solar ember hums in the same way, but only while it heals somebody; and those who have finished their studies climb to the peak and lie down in the snow.
 
-**What it ties together** *(proposals from here on)*
-- **He calls them the *Un*requited.** Nobody else in the game does. He's the one person who has understood it.
-- **"I heard." "Someone else told me."** He was a monk himself. He writes as if it were hearsay because he can't bring himself to write *I*. He climbed up, lay down, and got cold. Then he came back down, and that's what makes him fallen.
+**Settled since, with the creator**
+- **He calls them the *Un*requited.** It was a slip, and it stays: "sometimes those things happen magically". Nobody else in the game does it. He's the one person who has understood.
+- **"I heard." "Someone else told me."** He is writing about himself and can't bring himself to write *I*. He climbed up, lay down, and got cold. Then he came back down, and that's what makes him fallen.
 - **He is the man in three blankets at Mab's fire,** who quit the Requits. The pages turn up here and there. Nobody says that they're his.
-- **The hum.** Cobb already says of the warm spot on his floor: "I don't go in there. It hums." The knights' wisps in the Blackspruce could hum it too, very low. Somebody who has carried an ember will know the sound before they know why.
+- **An ember hums only while it heals,** not all the time. Some of the wisps in the Blackspruce hum too. So a hum among the trees is a healer at work, or it isn't.
+
+**Still proposals**
 - **Seen from the fort,** on a clear night, the highest peak has a faint shine. "Snow," say the soldiers. That is where all the lights are going.
 - **They paid the wrong one.** They give the Sun her warmth, and leave the Earth's body lying in the snow, where she can't reach it. So no star ever comes up for any of them.
+- **The man himself.** He won't give a name: "I gave it back." So Mab calls him Three, on account of the blankets. And Oswin at the fort, who counts everything: "Forty blankets. I sent for forty. Thirty-seven came."
 
-**The threat, one idea.** *Something in there finds you by your warmth.* It would explain why nobody gets through and why the monks live there in peace: they've given theirs away, and it doesn't notice them. A torch, a campfire or a healer's ember is the brightest thing for miles. Then the one safe light is a cold one, and only scholars have that: the Moon's blue glow. So the way through needs all three: a fighter, a healer willing to go dark, and somebody the Moon has taught. Nobody would be told. *It needn't be decided or built for a long time.* Until then people only mumble about it.
+### Them
+
+**Decided, 24 December.** What keeps everybody from the monastery finds you *by your warmth*. A healer needn't let their ember go dark, "they just can't be holding it for very long or it'll attract 'them'". The one light that doesn't draw them is a cold one: the scholars' blue glow.
+
+**They're in the game already, and nobody noticed.** *(Proposals from here on.)* These lines are older than the idea:
+- Tam, on the watchtower: "Something at night that only leans. It leans for about an hour. Then it goes home."
+- Greta, who mends the fort's walls: "They lean on the walls, we send another trunk. I'd like to know what's that heavy."
+- Brannoch: "The crews in the Blackspruce stopped coming back for supper." Supper means a fire.
+
+They lean on Fort Rostock because it's the only warm thing in the forest. They aren't angry, and they aren't hunting. *They're cold.* They would like to be nearer, and they are very heavy.
+
+**How it might play**
+- *Warmth gathers while you hold it and fades when you put it away.* A torch gathers steadily, a campfire quickly, an ember while it's in the hand. The blue glow gathers none.
+- *So every mending is a wager.* Heal quickly, put it away, move on. A healer who takes their time brings them.
+- *Before they come it gets quiet.* No birds, no wind in the needles. Then a tree creaks that isn't in the wind. You never see one whole.
+- *The monks and the lost knights are safe from them,* since they have no warmth left. A wisp that shies away from nothing at all is a warning.
+- *A company needs all three:* somebody to fight, somebody to heal in short breaths, and somebody whom the Moon has taught to be a light.
+
+**Never named.** People say "them", or stop talking. No picture, no name over a head, no entry anywhere. At the fort there are rules that nobody explains: no fires on the east wall, and no singing after dark. The Requited sing.
 
 **What others say**
 - A soldier at the fort: "They go in singing. We count them. We've stopped telling them the number."
@@ -519,6 +540,6 @@ He's always right, and may have the most to say of anybody in the game, though a
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **[The Sun's followers](#the-suns-followers):** the free lights, who got out, and what keeps everybody from the monastery.
+3. **[The Sun's followers](#the-suns-followers):** the free lights, and what is still a proposal about [them](#them).
 4. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
