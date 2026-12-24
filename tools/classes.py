@@ -6,6 +6,7 @@ rank effects from game/data/teachers.json. Nothing in the game uses it.
     python3 tools/classes.py turn       a fighter who becomes a healer
     python3 tools/classes.py mix        half and half, and dabblers
     python3 tools/classes.py spirit     two ways with Spirit, today's and the proposal's
+    python3 tools/classes.py arms       what weapons and armour ask for, and when somebody gets there
     python3 tools/classes.py born       how the gap between the peoples closes (tools/peoples.json)
 
 It assumes that ranks lie evenly in six fighting and five healing skills, and
@@ -207,6 +208,51 @@ def pour(pool, back, speed, price, seconds):
             if quiet == 0: spirit = min(pool, spirit+back*.1)
     return done
 
+# docs/arms.md. One skill for each thing, with what Fitness, Vanguard, blends and birth add to it.
+NEEDS = [('longsword', 'Force', 5), ("woodcutter's axe", 'Force', 8), ('yew longbow', 'Force', 25), ('battle axe, maul', 'Force', 40),
+         ('shortbow', 'Aim', 3), ('rapier', 'Aim', 25), ('shield', 'Poise', 12), ('ash pike', 'Poise', 25),
+         ('gambeson', 'Poise', 1), ('hide, chitin', 'Poise', 15), ('hauberk', 'Poise', 40), ('plate', 'Poise', 70)]
+BUILDS = {'even fighter': {'Endurance': 1, 'Poise': 1, 'Footwork': 1, 'Dodge': 1, 'Aim': .5, 'Force': 1, 'Vanguard': 1, 'Tidewalking': .7},
+          'striker': {'Endurance': .6, 'Poise': .3, 'Footwork': 1.4, 'Dodge': .2, 'Aim': 1, 'Force': 2, 'Vanguard': 1},
+          'guard': {'Endurance': 2, 'Poise': 1.2, 'Footwork': .8, 'Dodge': 1.6, 'Force': .3, 'Vanguard': 1, 'Tidewalking': .5},
+          'healer': {'Endurance': 1, 'Kindling': 1.5, 'Mending': 1.1, 'Solace': .4, 'Stewardship': .7},
+          'wayfarer': {'Endurance': 1.8, 'Kindling': 1.2, 'Solace': 1.6, 'Mending': .2, 'Tidewalking': 1.8}}
+
+def measure(build, total, what, people=None):
+    core = dict(BUILDS[build])
+    if total < 150: core.pop('Tidewalking', 0)
+    if total < 30: core.pop('Vanguard', 0)
+    fit = min(7, total/4); left = total-fit; at = {}
+    for skill, weight in core.items():
+        n = left*weight/sum(core.values())
+        for part, share in RANKS.get(skill, {}).items() if skill in ('Tidewalking', 'Stewardship') else [(skill, 1)]: at[part] = at.get(part, 0)+share*n
+    each = (fit+1.05*at.get('Vanguard', 0))/6
+    return at.get(what, 0)+each+(BORN[people].get(what, 0) if people else 0)
+
+def reached(build, what, need, people=None):
+    if measure(build, 0, what, people) >= need: return 0
+    for n in range(1, 4001):
+        if measure(build, n, what, people) >= need: return n
+    return None
+
+def hours(n):
+    if n is None: return 'never'
+    spent = 0; before = 0
+    for h, r in HOURS:
+        if n <= r: return f'{before+(h-before)*(paid(n, FIGHTING)-paid(spent, FIGHTING))/(paid(r, FIGHTING)-paid(spent, FIGHTING)):.0f} h'
+        spent, before = r, h
+    return f'over {HOURS[-1][0]} h'
+
+def show_arms():
+    print('Ranks in all until it sits right (and until it can be taken up at all, at half of that), hours of play in a regular three for the even fighter')
+    print(f"  {'':18}{'asks for':>10}"+''.join(f'{b:>14}' for b in BUILDS)+f"{'hours':>8}   even fighters: "+', '.join(BORN))
+    for name, what, need in NEEDS:
+        row = [(reached(b, what, need), reached(b, what, need/2)) for b in BUILDS]
+        cell = lambda n: 'never' if n is None else str(n)
+        print(f"  {name:18}{what+' '+str(need):>10}"+''.join(f'{cell(n)+" ("+cell(h)+")":>14}' for n, h in row)+f"{hours(row[0][0]):>8}   "
+              +', '.join(cell(reached('even fighter', what, need, p)) for p in BORN))
+    print('After 1,000 ranks, Force, Aim and Poise: '+', '.join(f"{b} {'/'.join(str(round(measure(b, 1000, w))) for w in ('Force', 'Aim', 'Poise'))}" for b in BUILDS))
+
 if __name__ == '__main__':
-    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born, 'spirit': show_spirit}
+    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born, 'spirit': show_spirit, 'arms': show_arms}
     for name in sys.argv[1:] or tables: tables[name](); print()

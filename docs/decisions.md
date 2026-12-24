@@ -1042,7 +1042,10 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 - **First steps towards the Moon.** A trainer at the moonwell might teach you to glow blue in dark places, so that you need no torch. It goes into a book of spells or abilities, from which you put it on a key. It costs Spirit, and runs out.
 - **Two opposite ways with Spirit.** Scholars get a large pool, and may learn to meditate: it comes back slightly faster, but you must sit still and are open to attack. Healers get a small pool that fills by itself and much faster.
 - **For somebody new, Spirit comes back incredibly slowly.** The people matters here too: a Frosk begins with a lot of it, a Knott with very little.
-- **A Moon art could cost its caster their return of Spirit** for a long time, so that healers stay useful and powerful. It doesn't add up, and a trainer may make you more resistant. A scholar never regains Spirit as a healer does. *An idea, 24 December.* [Worked out](classes.md#the-cold)
+- **A Moon art costs its caster their return of Spirit** for a long time, so that healers stay useful and powerful. It doesn't add up, and a trainer may make you more resistant. A scholar never regains Spirit as a healer does. [Worked out](classes.md#the-cold), and accepted with the rest of the Spirit part.
+- **A healer who is out of Spirit may go on with their own Health.** "Love a healer continuing with their own health." It needs feedback, "such as a sound indicating they're taking damage". The rest of [the Spirit part](classes.md#b-spirit) "sounds great".
+- **Training decides which weapons you can use.** You should need enough strength to lift a two-handed axe: "a halfling scholar with no strength training shouldn't even be able to swing it, or maybe even equip it?" To be planned before a session of its own begins on weapons, equipment and armour. [Plan](arms.md)
+- **New characters start with the dagger the boat's captain gave them,** "and not much else".
 - **Some residents who pay attention to the shrines notice how far you lean,** and talk to you differently. [Drafts](lore.md#who-notices-how-you-lean)
 
 ## 24 December · Clan Lord's own work taken out

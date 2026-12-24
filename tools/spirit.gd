@@ -2,8 +2,8 @@
 # and the healer's Spirit has to last: fights in the game's own server code,
 # then mending what's left, then the walk to the next den.
 #
-# Most of the rules tried here aren't in the game. spirit.sh lays them on a copy
-# of it (spirit.patch) and runs this there. SPIRIT holds the rules to try.
+# Most of the rules tried here aren't in the game. trial.sh lays them on a copy
+# of it (trial.patch) and runs this there. SPIRIT holds the rules to try.
 #
 # evening  the first two hours of a healer with two Fighters
 # outing   the same company at 20, 60, 150 and 400 ranks

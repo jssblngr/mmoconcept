@@ -7,13 +7,14 @@
 | Part | What it settles | State |
 | --- | --- | --- |
 | [A. The peoples](#a-the-peoples) | What it means to be born a Knott or a Halfling | Drafted and measured. One question open |
-| [B. Spirit](#b-spirit) | The Sun's way and the Moon's way, and what a new healer does all evening | Drafted and measured. One question open |
+| [B. Spirit](#b-spirit) | The Sun's way and the Moon's way, and what a new healer does all evening | **Accepted by the creator, 24 December** |
 | C. Trainers | Who teaches what, and how hard they pull | Next |
 | D. When they open | Doors along the way | |
 | E. Abilities on the number keys | One, two or none | |
 | F. First steps to the Moon | The glow, the book, meditation | |
 | G. Crafts | How many, without guilds | |
 | H. Who notices | When the remarks come | |
+| [What it takes to carry it](arms.md) | Which training weapons and armour ask for, and what a newcomer starts with. A page of its own, for the equipment session | Planned |
 
 Three words are used strictly here. **Decided** is the creator's. **Proposed** is mine, or another session's where it says so. For numbers, **measured** comes from fights in the game's own code, **calculated** from its formulas, and **guessed** means nobody has checked.
 
@@ -290,7 +291,7 @@ At least three for every area, and the Human for all of them.
 
 **What has to give:** a company with a new healer hunts between half and two thirds as fast as today at first, and waits more.
 
-**The question:** may a healer who is out of Spirit go on with their own Health?
+**Accepted by the creator on 24 December,** all of it. Going on with your own Health needs feedback, such as a sound. [How that could be](#hearing-and-seeing-it)
 
 ## What the creator said
 
@@ -301,7 +302,7 @@ At least three for every area, and the Human for all of them.
 - [A new healer is fairly limited](lore.md#trainers-that-pull), above all with somebody who has trained their Health.
 - On keeping healers "useful and powerful": scholar skills such as the light could "cause a debuff to the caster that makes their mana regen very slowly after use", for a long time. "The debuff doesn't stack from multiple uses, and maybe there's a trainer that makes you more resistant to that debuff? Though a scholar would never regen mana like a healer would."
 
-Everything below is proposed.
+Everything below was proposed by me and accepted as a whole on 24 December. The numbers are still for tuning.
 
 ## What really holds a new healer back
 
@@ -393,6 +394,17 @@ A new healer has 33 Health to give out of Spirit. If a friend is still going dow
 - **It's dangerous in the right way.** Whoever gives until they're pale falls to the next bite, and then nobody is left to raise anybody.
 - **It's our story without a word of it.** Your warmth is on loan from the Sun, and here you hand some on. *The Requited would find it beautiful. That should worry people.*
 
+### Hearing and seeing it
+
+*Decided: it needs feedback, "such as a sound indicating they're taking damage". How is proposed.*
+
+- **The healer hears a heartbeat.** One low beat for every five of their own Health that goes, so about one and a half a second, and each a little louder as they grow pale. It stops the moment they let go. It isn't the sound of being bitten, or they'd look round for the creature.
+- **Their ember turns** from gold to a deep red while it lasts, and the Health bar flashes with each beat. The mark on the Spirit bar is empty all the while.
+- **The one being mended hears it too,** softer. They should know what it costs.
+- **Everybody near sees it:** the red light, and the healer's face growing pale. Ten metres away you should be able to tell that somebody is doing something foolish and kind.
+- **One line in the log,** once each time: "This part's yours."
+- **At a quarter of your Health** the beats come double. That's the only warning there is.
+
 **In the Blackspruce,** where an ember [mustn't be held for long](lore.md): at 150 ranks five seconds are 37 Health, at 400 they're 52, and with all of Maud's Surge a friend near death gets about 85 in three seconds, which is the whole pool. Then the hand goes away and Spirit is back within a quarter of a minute. So short breaths work, and a small pool that fills fast is just the thing for it. *Calculated.*
 
 ## The cold
@@ -466,7 +478,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 
 ## What it costs to build
 
-**Middling.** The numbers and the lesson are data. Rules 5 to 8 are small changes in the server's healing and learning code. All but 7 already exist as an experiment ([spirit.patch](../tools/spirit.patch)). What takes work: turning old ranks into Kindling safely (a new save version), the words, the pose of somebody giving, and the tests. Sitting still is separate and can wait for part F. It touches `care.gd` and `world.gd`, which the ember's branch is changing just now, so it comes after that.
+**Middling.** The numbers and the lesson are data. Rules 5 to 8 are small changes in the server's healing and learning code. All but 7 already exist as an experiment ([trial.patch](../tools/trial.patch)). What takes work: turning old ranks into Kindling safely (a new save version), the words, the pose of somebody giving, and the tests. Sitting still is separate and can wait for part F. It touches `care.gd` and `world.gd`, which the ember's branch is changing just now, so it comes after that.
 
 **The smallest experiment:** rule 5 alone. It's a few lines, it helps every healer in today's game, and nothing else has to change with it. If only one thing is built from this page, I'd build that one.
 
@@ -479,7 +491,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 
 ## How it was measured
 
-- **Fights and evenings:** `sh tools/spirit.sh today evening`, or `proposed`, with `edge` or `outing`. `cold` is a healer just after a Moon art. It lays the experiment on a copy of the game and runs it there. The game itself is untouched. The Queen: the hive's own test with the same rules, three fights each.
+- **Fights and evenings:** `sh tools/trial.sh today evening`, or `proposed`, with `edge` or `outing`. `cold` is a healer just after a Moon art. It lays the experiment on a copy of the game and runs it there. The game itself is untouched. The Queen: the hive's own test with the same rules, three fights each.
 - **Arithmetic:** `python3 tools/classes.py spirit`.
 - **These evenings aren't part A's.** There the healer waited beside the font's nearest dens only, and nobody mended after a fight. Compare within a table.
 - **Guessed:** that a healer presses on with their own Health below 45% of a friend's, and stops at a third of their own. That a company goes on when everybody has three quarters of their Health. The bots never step back.
