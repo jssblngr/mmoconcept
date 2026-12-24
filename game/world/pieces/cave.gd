@@ -83,6 +83,20 @@ static func rough(p: Vector2,wide: float) -> float:
 func plan() -> Dictionary:
 	return BURROW if dug=="burrow" else WICKLESS
 
+# Dry all through (roofs.gd): a square about each room, and a strip along each
+# passage. The way in only from under the arch.
+func dry_boxes() -> Array:
+	var out := []
+	for r in plan().rooms:
+		out.append([r[0],r[1],r[2],r[2],12.0])
+	for i in plan().passages.size():
+		var w: Array = plan().passages[i]
+		var a := Vector2(w[0],w[1])
+		var b: Vector2 = MOUTH if i==0 else Vector2(w[2],w[3])
+		var mid := (a+b)*.5
+		out.append([mid.x,mid.y,a.distance_to(b)*.5,w[4],12.0,-(b-a).angle()])
+	return out
+
 # Below 0 in the open space inside: how far from its walls.
 static func open_space(p: Vector2,plan_:=WICKLESS) -> float:
 	var near := 1e6

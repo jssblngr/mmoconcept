@@ -1,5 +1,5 @@
 {
-	"about": "The passage from the mainland (0.58): what everyone aboard the Marigold says, and what a new traveller is asked to do. {ship}, {captain}, {barber}, {rats} and {pay} are filled in from here, {people} is that person’s own one (\"a human\"), and place names such as {netting} work too. In choices and gangway the game puts whom it is about where <people> and <who> stand. rats: how many the captain wants dealt with. pay: the glints the captain hands over. people: who is eating in the mess, one for each people a traveller can be. one: what you would call one of them. hello is said to a stranger in a hood, sure when you say you are one of theirs, knew once you have chosen them, again once your own face is showing. To everyone else, once it is showing, they say one of their jokes and then wish. jokes is what they make of your height: build says how each people turns out against the cloak, short, even or tall, and the captain and the barber have theirs too, put where <joke> stands. back is for when you have put the cloak on again. talk is what they say aloud to one another, in turn. asks: a question (left) and its answer (right). steps: the line at the top of the screen for each stage.",
+	"about": "The passage from the mainland (0.58): what everyone aboard the Marigold says, and what a new traveller is asked to do. {ship}, {captain}, {barber}, {rats} and {pay} are filled in from here, {people} is that person’s own one (\"a human\"), and place names such as {netting} work too. In choices and gangway the game puts whom it is about where <people> and <who> stand. rats: how many the captain wants dealt with. pay: the glints the captain hands over. people: who is eating in the mess, one for each people a traveller can be. one: what you would call one of them. hello is said to a stranger in a hood, sure when you say you are one of theirs, knew once you have chosen them, again once your own face is showing. To everyone else, once it is showing, they say one of their jokes and then wish. jokes is what they make of your height: build says how each people turns out against the cloak, short, even or tall, and the captain and the barber have theirs too, put where <joke> stands. back is for when you have put the cloak on again. talk is what they say aloud to one another, in turn. asks: a question (left) and its answer (right). steps: the line at the top of the screen for each stage. sunset: the four things the captain says at the rail, in order. deck: what the first breath of sea air is like. Nobody aboard may say what hour it will be on landing: that is the world’s own, day or night.",
 	"ship": "Marigold",
 	"rats": 5,
 	"pay": 4,
@@ -13,14 +13,20 @@
 			"skin": "b98362"
 		},
 		"early": "Morning. You’ll have salt in your eyes and wool in your mouth, I expect. Get yourself seen to below first: washroom, breakfast, barber. Then come and find me.",
-		"task": "There you are. A face, at last. <joke> I’m Hesper Rudd, and this is the {ship}, and we’ll raise the islands before dark. Now. Something has got into the hold, where we keep the food. It has whiskers and it is eating your supper. Can you use a blade?",
+		"task": "There you are. A face, at last. <joke> I’m Hesper Rudd, and this is the {ship}, and she’ll get you to the islands. Now. Something has got into the hold, where we keep the food. It has whiskers and it is eating your supper. Can you use a blade?",
 		"yes": "I’ll see to them",
 		"how": "I’ve never held one",
 		"learn": "Nobody has, until they do. Walk at the thing you want to hit and keep walking. Your arm does the rest. Mind your balance: swing yourself silly and you’ll have nothing left to stand up with.",
 		"given": "Take this. It was my mother’s letter opener. {rats} of them, down in the hold. Go forward past the barber until you run out of ship, and take the stair down. Come back when it’s quiet.",
 		"waiting": "The hold’s right at the bottom of her. Below, forward past the barber, and down again. Follow the squeaking. {rats} rats, and I’ll want to hear nothing at all when you’re done.",
-		"done": "I heard. Or I stopped hearing, which is better. Here, {pay} glints, and keep the dagger. You’ll want both where you’re going. Now get your head down. I’ll have us alongside by the time you’re up.",
+		"done": "I heard. Or I stopped hearing, which is better. Here, {pay} glints, and keep the dagger. You’ll want both where you’re going. You’ve been down there the whole day, you know. Bed next. But stand here a minute first.",
 		"thanks": "Thank you, Captain",
+		"sunset": [
+			"There. Look at that.",
+			"Thirty years I’ve had of those. I’m not used to it yet.",
+			"And that’s the islands, off the bow. They’ll keep till you’re up.",
+			"Go on. Bunk. I’ll wake you when there’s a rope on the pier."
+		],
 		"rest": "Bunk. Below. You’re asleep on your feet, and I need this deck clear to bring her in.",
 		"port": "{netting}, as promised. Mind the plank, it’s older than I am. And look at yourself in a glass before you go. What the islands see when you step off is what they’ll remember.",
 		"hooded": "Hood down on my deck, whoever you are this time. I like to see who I’m giving orders to. Settle on a face and bring it up here.",
@@ -30,6 +36,7 @@
 			"tall": "And that cloak hid how tall you were. Mind the rigging."
 		},
 		"asks": {
+			"When do we land?": "When we land. She gets there when she gets there. Noon or midnight, the plank’s the same width.",
 			"What are the islands like?": "Small, green, and fuller than they look. Start in the town. Talk to people. Somebody will teach you something, and somebody will feed you, and it’s often the same somebody."
 		}
 	},
@@ -38,7 +45,7 @@
 		"title": "Barber",
 		"body": "thoom_f",
 		"early": "Not yet, dear. I cut what’s there, and you haven’t decided what’s there. Go and have your breakfast.",
-		"hello": "Sit, sit. The islands by evening, and you with a head like a gull’s nest. I assume. Hood down, please. I’ve never had a hair in my life, which is why I’m so careful with other people’s.",
+		"hello": "Sit, sit. The islands next, and you with a head like a gull’s nest. I assume. Hood down, please. I’ve never had a hair in my life, which is why I’m so careful with other people’s.",
 		"trim": "Tidy me up",
 		"style": "Sit down at the mirror again",
 		"mirror": {
@@ -103,7 +110,7 @@
 			"wish": "I’m sorry it’s back on its peg. If you could only put it on again. I was almost certain I’d heard ears under there, and I’m not often wrong about ears.",
 			"back": "Hood up. Good. I listen better when there’s less to see. Say something, and I’ll tell you if it’s an Alder who said it.",
 			"talk": [
-				"The one in the hood is listening to us. Good evening, one in the hood.",
+				"The one in the hood is listening to us. Good day to you, one in the hood.",
 				"Hear that? The ship has stopped arguing with the wind."
 			],
 			"asks": {
@@ -201,7 +208,7 @@
 			"back": "Hood’s up. Don’t blink. Let me see if I can do this again. Are you {people}?",
 			"talk": [
 				"Somebody new. Hold your breath and count. If they can do it longer, they’re ours.",
-				"I can smell fresh water already. A day off yet. Reeds, too.",
+				"I can smell fresh water already. Far off yet. Reeds, too.",
 				"It smells a little Frosky in here, don’t you agree?"
 			],
 			"asks": {
@@ -249,8 +256,8 @@
 		"women": "The women’s washroom",
 		"hello": "Cold water, with salt round the edges. The glass has steamed over. You push your hood back an inch and wipe it with your sleeve.",
 		"wash": "Freshen up",
-		"done": "That’s right. That’s who it was. You smell of soap now, and of somebody’s breakfast, coming through the wall.",
-		"again": "The glass is clear this morning. Still you. If it ever isn’t, there’s another washroom next door.",
+		"done": "That’s right. That’s who it was. You smell of soap now, and of somebody’s cooking, coming through the wall.",
+		"again": "The glass is clear now. Still you. If it ever isn’t, there’s another washroom next door.",
 		"other": "This glass has steamed over as well. Wipe it, and somebody a little different might look back.",
 		"leave": "Dry your hands"
 	},
@@ -267,7 +274,7 @@
 	},
 	"bunk": {
 		"title": "Your bunk",
-		"hello": "The blanket is still warm. Up on deck they’re shortening sail.",
+		"hello": "The blanket has gone cold since this morning. Up on deck they’re shortening sail.",
 		"sleep": "Sleep until we land",
 		"stay": "Not yet",
 		"early": "You’ve only just got up."
@@ -295,6 +302,7 @@
 		"stair": "You can’t go on deck looking like that. The barber’s door is open.",
 		"stores": "The hatch to the hold is barred. Something down there stops chewing to listen."
 	},
+	"deck": "Wind. Salt. Water, all the way to the edge of everything.",
 	"steps": {
 		"wake": "Freshen up. The washrooms are next door: the men’s, then the women’s.",
 		"mess": "Find your own people in the mess.",

@@ -44,6 +44,32 @@ static func depart(book):
 	if book.owe()>0:
 		fight.log_event(Wardrobe.Training.DEPARTURE.on_depart)
 
+# A lake and whoever is out on it, once a second: what its ice says before it
+# goes, and when it does, the shore (motion.gd). Busy is in the middle of a fight,
+# which nobody is taken out of while they have dry land. The line to tell them.
+static func ice(book,busy: bool) -> String:
+	var motion = book.fight.motion
+	var line := ""
+	if not busy or motion.adrift():
+		line = motion.thaw()
+		if motion.swept>0:
+			soak(book,motion.swept,motion.dared)
+	return line if line else motion.listen()
+
+# What the water takes. A torch goes out in it, always. Whoever heard the ice and
+# stayed out there all the same comes ashore winded and hurt, the worse the
+# further out they were, but on their feet. Prototype tuning (docs/decisions.md).
+const CHILL := Vector2(.1,.5)        # of their health, near the shore and far out
+const FAR := 150.0                   # metres
+const SPARED := 20.0                 # health the cold never takes
+static func soak(book,metres: float,dared: bool):
+	book.hold(Wardrobe.TORCH,"")
+	var p = book.fight.player
+	if not dared or p.health<=0:
+		return
+	p.balance = 0
+	p.health = maxf(minf(p.health,SPARED),p.health-p.vitality*lerpf(CHILL.x,CHILL.y,clampf(metres/FAR,0,1)))
+
 static func recover(fight,tending: bool,following: bool,safe: bool,dt: float) -> bool:
 	if not tending:
 		return false

@@ -43,6 +43,10 @@ const CLEAR := [100.0,3560.0]
 const MOONLIT := [16.0,2200.0]
 const MOONLESS := [2.0,46.0]
 const UNDER := [3.0,30.0]
+# Indoors (0.58). The roof itself stops the sun (world/pieces/walk_in.gd). This
+# is what the walls give back of the sky: the colour it leans to and how far,
+# the share of it left, and the least and most there is of it.
+const ROOFED := ["d9b48c",.55,.62,.09,.43]
 # Where the lamp stands: hour, pitch, yaw. The sun rises east, passes the
 # south and sets north-west, where the fixed camera looks from high ground
 # (vista.gd). It never drops below 19 degrees, so shadows stay on screen.
@@ -61,12 +65,14 @@ var sky: ShaderMaterial     # set by vista.gd
 var hour := -1.0
 var moon := Clock.FULL
 var shelter := 0.0         # how much rock is overhead, 0 to 1 (coast.gd)
+var housed := 0.0          # how far indoors, 0 to 1 (world/stream.gd)
 var back := 40.6           # how far the camera stands off (coast.gd)
 var now := {}
 var weather                # skies.gd, in a scene that has any
 var _clock := STEP
-var _shown := Vector3(-1,-1,-1)
+var _shown := Vector4(-1,-1,-1,-1)
 var _under := Vector4(-1,0,0,0)
+var _lit := 0.0
 
 # Still scenes (the studio, the prop shelf) only want the lamp at CALM.
 static func build(parent: Node, camera: Camera3D) -> DirectionalLight3D:
@@ -139,6 +145,14 @@ static func beneath(out: Dictionary,shelter_: float) -> Dictionary:
 	out.far = lerpf(out.far,minf(out.far,UNDER[1]),shelter_)
 	return out
 
+# What a roof overhead leaves of it, 0 in the street to 1 well inside.
+static func inside(out: Dictionary,housed_: float) -> Dictionary:
+	if housed_<=0:
+		return out
+	out.fill = out.fill.lerp(out.fill.lerp(Color(ROOFED[0]),ROOFED[1]),housed_)
+	out.fill_energy = lerpf(out.fill_energy,clampf(out.fill_energy*ROOFED[2],ROOFED[3],ROOFED[4]),housed_)
+	return out
+
 # What cloud makes of it (0.59). cover how much of the sky it hides, shade how
 # deep in one cloud's shadow the traveller is, falls and white the rain and how
 # much of it is snow. A whole sky of cloud leaves a flat grey light that comes
@@ -169,6 +183,21 @@ static func clouded(out: Dictionary,cover: float,shade: float,falls: float,white
 	out.far = out.far*pow(minf(far/out.far,1.0),thick)
 	return out
 
+# A flash of lightning (thunder.gd), 0 to 1. It comes from the sky, so a roof
+# lets it in at the windows only, and rock not at all.
+const BOLT := ["bccbff",.34,.13]
+static func struck(out: Dictionary,flash: float) -> Dictionary:
+	if flash<=0:
+		return out
+	var white := Color(BOLT[0])
+	out.light = out.light.lerp(white,flash*.85)
+	out.energy += BOLT[1]*flash
+	out.fill = out.fill.lerp(white,flash*.6)
+	out.fill_energy += BOLT[2]*flash
+	out.haze = out.haze.lerp(white,flash*.42)
+	out.zenith = out.zenith.lerp(white,flash*.42)
+	return out
+
 static func angle(h: float,age := Clock.FULL) -> Vector3:
 	var night := h<SUN_UP or h>=SUN_DOWN
 	return track(MOON,Clock.moon_angle(h,age)) if night else track(SUN,h)
@@ -192,7 +221,9 @@ func advance(h: float,dt: float):
 func same() -> bool:
 	if weather and (sky_now()-_under).abs()[(sky_now()-_under).abs().max_axis_index()]>.006:
 		return false
-	return absf(moon-_shown.x)<.02 and absf(shelter-_shown.y)<.004 and absf(back-_shown.z)<.02
+	if weather and absf(weather.flash-_lit)>.008:
+		return false
+	return absf(moon-_shown.x)<.02 and absf(shelter-_shown.y)<.004 and absf(back-_shown.z)<.02 and absf(housed-_shown.w)<.004
 
 func sky_now() -> Vector4:
 	return Vector4(weather.cloud,weather.shade*weather.contrast(),weather.fall,weather.white) if weather else Vector4.ZERO
@@ -202,15 +233,18 @@ func show_hour(h: float):
 	if is_equal_approx(h,hour) and same():
 		return
 	hour = h
-	_shown = Vector3(moon,shelter,back)
+	_shown = Vector4(moon,shelter,back,housed)
 	now = under(h,moon)
 	_under = sky_now()
-	now = clouded(now,_under.x,_under.y*(weather.DARK if weather else 0.0),_under.z,_under.w)
+	# No rain or snow hangs in the air of a room.
+	now = clouded(now,_under.x,_under.y*(weather.DARK if weather else 0.0),_under.z*(1.0-housed),_under.w)
 	if weather:
 		weather.cast(now.sun_part)
+		_lit = weather.flash
+		now = struck(now,_lit)
 	# What the sky gives to the first steps of a cave (art/cave.gdshader).
 	var fill: Color = now.fill.srgb_to_linear()*now.fill_energy+now.light.srgb_to_linear()*now.energy*.35
-	now = beneath(now,shelter)
+	now = beneath(inside(now,housed),shelter)
 	sun.rotation_degrees = angle(h,moon)
 	sun.light_color = now.light
 	sun.light_energy = now.energy

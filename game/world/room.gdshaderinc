@@ -7,6 +7,8 @@ bool over_room(vec3 surface_point, vec3 eye) {
 	if (room_bounds.z <= 0.0) return false;
 	// Cut the ground over the well. On lower levels also clear the
 	// near lip wherever the camera ray would strike the cellar floor.
+	// Nor does any of it show over the top of the far wall.
+	if (all(lessThan(abs(surface_point.xz - room_bounds.xy), room_bounds.zw + .15))) return true;
 	vec3 ray = surface_point - eye;
 	vec2 below = surface_point.xz + ray.xz * (room_floor - surface_point.y) / min(ray.y, -0.001);
 	float rim = min(room_floor + 2.28, surface_point.y);

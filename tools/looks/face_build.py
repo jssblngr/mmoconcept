@@ -717,6 +717,23 @@ def shine(name, pic, d, c):
     return pic + (np.array([1, .86, .72], np.float32) - pic) * np.clip(w * .55, 0, .6)
 
 
+def corners(pic, d, c):
+    """The inner edge of the lips is painted dark and no light reaches it. The small model stands a little open at the corners
+    of the mouth and shows it there as a black speck: there it is no darker than a shadow on the skin beside it."""
+    ring = rim((0, -7.2, 2.4), 3.2)
+    far = cKDTree(np.concatenate([ring + (np.roll(ring, -1, 0) - ring) * t for t in np.linspace(0, 1, 8, False)])).query(c, workers=-1)[0]
+    x, v = np.abs(c[:, 0]), d.take(pic)
+    out = v.copy()
+    for side in (1, -1):
+        mine = c[:, 0] * side > 0
+        skin = np.median(v[mine & (far > .30) & (far < .60) & (x > 2.35) & (c[:, 2] > -1)], 0)
+        w = F.step(x, 1.75, 2.35) * F.step(-far, -.55, -.30) * mine
+        out += (np.maximum(v, skin * [.60, .50, .47]) - v) * w[:, None]
+    pic = pic.copy()
+    pic[d.hit] = out
+    return pic
+
+
 def finish(name):
     """The game's colour picture: calm the grain, set the brightness, brush it, and light the eyes."""
     z = M.build()
@@ -745,6 +762,7 @@ def finish(name):
     pic = grade(name, pic, where, d.hit)
     pic = shine(name, pic, d, c).astype(np.float32)
     pic = painted(pic, .14 if "neck" not in BODIES[body_of(name)] else .24)
+    pic = corners(pic, d, c)
     # The eyes: their own light, then the glints that make them alive.
     y, x = np.mgrid[0:PAGE, 0:PAGE]
     u, v = (x + .5) / PAGE, 1 - (y + .5) / PAGE

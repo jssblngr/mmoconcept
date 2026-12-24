@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://d3fy0bdfshp2w"
+path="res://.godot/imported/fen_f_cut.png-33c8dc74e2402db3f9f68b38faaec572.image"
+
+[deps]
+
+source_file="res://art/painted/faces/fen_f_cut.png"
+dest_files=["res://.godot/imported/fen_f_cut.png-33c8dc74e2402db3f9f68b38faaec572.image"]
+
+[params]
+

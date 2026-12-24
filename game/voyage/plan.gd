@@ -25,8 +25,10 @@ const LOWER := BILGE+RISE
 const DECK := LOWER+RISE
 const POOP := .92            # how far the quarterdeck stands above the deck
 
-# Open water, on tiles that hold nothing else, and alongside the West Pier.
-const AT_SEA := Vector2(1056,3936)
+# Open water, on tiles that hold nothing else, and alongside the West Pier. Out
+# there the last of the sun goes down beside her sails, with the first of the
+# islands off the bow, and the edge of the world is out of sight.
+const AT_SEA := Vector2(1040,3990)
 const IN_PORT := Vector2(1280.2,3929.2)
 const GANGWAY := -6.2        # how far north of her middle the rail opens
 const ASHORE := Vector2(1289.4,3928)
@@ -270,6 +272,10 @@ static func climb(p: Vector2) -> float:
 		if absf(p.x-ladder)<=LADDER+.1:
 			return clampf(1.0-(p.y-BREAK)/STEPS,0,1)
 	return 0.0
+
+# Her decks are not the shore's. What is shut in below, ship.gd knows.
+func roofed(p: Vector2) -> bool:
+	return not covers(p) and shore.roofed(p)
 
 func height(p: Vector2,storey:=0) -> float:
 	if not covers(p):

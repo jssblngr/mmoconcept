@@ -44,6 +44,12 @@ func on_porch(local: Vector3,margin: float) -> bool:
 
 func _ready():
 	$Model.mesh = exterior()
+	# Inside, the garden is hidden. From the cellar it looked as if the house slid.
+	doors = [[Vector2(-DOOR,HALF.y),Vector2(DOOR,HALF.y)]]
+	low = 3.9
+	lintel = 2.75
+	bar = .055
+	thick = Vector3(.2,.2,6.6)
 	prepare_levels(HALF,10.7,UPPER)
 
 func porch():

@@ -773,6 +773,8 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 - **The Elves become the Alder.** One Alder, two Alders. *Where it comes from:* Danish *elle* can mean both elf and alder tree, which is how an old elf king is usually said to have become [the "Alder King"](https://en.wikipedia.org/wiki/Erlking).
 - **Human, Dwarf and Halfling stay.** The creator asked about Hume, and thought Dwarf "too iconic to change" and Halfling likely the same. Hume was set aside because Final Fantasy XI and Tactics Advance use it.
 
+- **The Frosk have three kinds of head:** common frog, bullfrog and horned frog. "Use all three kinds". One of the men keeps "the eyes pointing in different directions. I absolutely adore that detail".
+
 These names had a quick search each, not a trademark check. Players read them now. Files, code and saves keep `elf`, `zo`, `thoom` and `fen` until the faces are done.
 
 **Recommended, not decided.** Not only the name: a real frog's head, smooth skin, and a trade other than sailor and scholar. The painted bodies stay. The painted heads go when the new ones are done.
@@ -802,6 +804,54 @@ These names had a quick search each, not a trademark check. Players read them no
 - Face and skin for good once ashore. A barber in Pebblewick changes hair, beard and crest for a few glints.
 - Fen men choose cheek ruffs where others choose beards.
 - Villagers use the same colours, so that they stop sharing two faces.
+
+## Inside, the outside is hidden
+
+**Creator direction (24 December).** Nobody inside a building should see outside. Light comes in at the windows, and the change is smooth, as at the cave. This replaces the tavern's earlier rule that the street stays visible through both exits. The tavern was the trial.
+
+**Choices made in answering it (prototype tuning).**
+
+- **A warm dark, not black.** The cave is meant to frighten. A tavern should feel like shelter.
+- **The dark follows the traveller's place, not a timer.** At a full run the room takes about a second and a half to cross. A timed fade would blink.
+- **Three metres of street stay visible at each door.** It shows the way out in a dark screen, and who or what is coming in.
+- **Real light through the real windows.** The roof still stops the sun, and the openings are where the model has glass. The first idea was light painted on the floor. This way it moves with the hour, falls on people too, and uses the shadow the game already draws.
+- **The awnings throw no shade while the roof is lifted.** Otherwise the doorways would be dark all day.
+- **People and creatures in the street can be heard, not seen.** Nothing about the rules changes. A creature can still come in, and shows from the doorstep.
+
+**Where it came from (creator, 24 December).** A playtester thought the building moved while in its basement. It was the perspective: the street stays drawn around the cellar at its own height. The creator likes losing sight of the surroundings for its own sake, for being "immersed inside the building", and wants buildings made this way from now on. It also spares a large, castle-like building the question of how the ground shows above or below its floors.
+
+**To decide.** Whether losing sight of the street is worth it when a friend waits outside or something follows you.
+
+**The mayor's house and the Marigold (creator, 24 December).** "Do both the mayors house and then boat together next." The boat was the creator's idea: hide the sea below, so that stepping out on deck the first time gives "a bit of a 'wow' moment", and have the traveller look out at a sunset before they are sent back to bed.
+
+**Nobody aboard says when they will land (creator).** The crossing may be scripted, but the arrival is at the server's hour, so the captain "shouldn't estimate when we arrive what the time will look like". `tests/voyage.gd` looks for such promises in everything said aboard.
+
+**Choices made in answering it (prototype tuning).**
+
+- **On stairs the dark follows the climb, not a timer.** Half way up, where one floor gives way to the next, only the traveller is lit. On the ship the deck and the sea then come up together over the last steps.
+- **They still know they are at sea.** The view rolls a little more below than on deck, the light from the portholes slides about the floor, timbers creak.
+- **The day passes in the hold,** where there is no daylight to see it by. The captain says so.
+- **The sunset is not a stage of the crossing.** By the time it plays, the save already says they are off to bed. The server has nothing new to check, and leaving in the middle loses only the view.
+- **The camera is taken for the sunset, and only then.** It is the outlook camera from the bluffs, turned to the sun from any of the three views. Any key that closes a window gives it back.
+- **The first land shows off the bow at the sunset.** The ship was moved some 50 m north for it. From the old spot the edge of the world's tiles showed on the water.
+- **Newcomers may now land at night.** That follows from landing at the server's hour. The deck lanterns and the pier's lights meet them.
+
+**Snow and rain stop at a roof (creator, 24 December).** "Fix the snow falling inside buildings and other things (tents, etc)."
+
+- **It is a rule, not a picture (prototype tuning).** Hiding the flakes would have been cheaper, but a torch would still have gone out inside a tavern. So the server knows the roofs too, which is why host and players update together.
+- **Boxes written by hand, not worked out from the models.** Measuring each roof triangle by triangle would call every eave and branch a shelter. A test measures them instead, and asks for a line when a new prop has room underneath.
+- **It is always fair at sea.** Newcomers are promised a sunset. The world's weather meets them at the pier.
+
+**Puddles and summer thunder (creator, 24 December).** "What if rain added some random mud puddles in some places?" And "lightning flashes and thunder for some summer storm systems". The answer, agreed before it was built:
+
+- **Puddles** in the same places for everyone, mostly in road ruts and hollows, filling as it rains and drying after. 0.59 already drew some, but they looked like dark stains. Looks and a splash underfoot only. They slow nobody.
+- **Thunder** in some summer storms, not all. Everyone sees the same flash, worked out from the shared clock, and thunder follows by distance. It shows at the windows indoors. Lightning hurts nobody. Flashes are soft and single, with a setting to turn them off, because flashing light can harm some players.
+- **They show more sky than real puddles would (prototype tuning).** Seen from so high up, true water is nearly black, and looked like tar.
+- **A flash stays under half of daylight (prototype tuning).** The first try turned midnight into noon. The nearest strike now gives a blue dusk for a moment, and most are fainter.
+- **No bolt is drawn in the sky.** The camera looks down, so it would hardly ever be seen.
+- **Thunder needed the server, puddles did not.** Which storms have it follows from the number the server keeps to itself. That one byte is why host and players update together again.
+
+**To decide.** Whether a first landing at midnight is worth having. If not, the gentlest fix is more light on the pier, not another clock.
 
 ## 0.59.1 · Keep running
 
@@ -1028,6 +1078,7 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 | Weather | Random. Some winters have little snow, some several storms, and summers can be dry or wet. The server decides it for everyone. |
 | Spring | "Early spring trees should just have buds." Evergreens keep their needles all winter. |
 | A thaw under somebody | They are moved to the nearest shore, "rescued by a mysterious force". It must hold for very large lakes, and for whoever logs off on the ice or on an island in it. |
+| Before a thaw | "Add a creaking warning before it melts." A penalty was to be considered. The small one below went to `main` with it, at the creator's word, to be tried. |
 | Wind | Left to the engineer, but it shouldn’t affect movement or play. Here it only slants what falls. |
 
 **Nobody tells players any of this.** No page, resident or guide names a month or mentions the figures. The solo panel does, because it is a tool for testing. Keep it out of shared play.
@@ -1045,9 +1096,12 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Roads** hold at most 10 cm and carry nobody downhill. Snow can't cut anywhere off: every spot that can be reached in summer can be left in deep snow.
 - **Only travellers tread paths.** Creatures leave prints and are quicker on a path, but don't make one.
 - **Paths are not saved.** A quiet one lasts a play session. Twenty minutes of heavy snow fill more than half of it. A restart clears them all.
-- **When the ice goes,** whoever is out on it is brought to the nearest mainland, unhurt. Within 15 m they scramble there themselves. Further out the game doesn't say who helped. An islet is passed over, because nobody could leave it before next winter.
+- **When the ice goes,** whoever is out on it is brought to the nearest mainland. Within 15 m they scramble there themselves. Further out the game doesn't say who helped. An islet is passed over, because nobody could leave it before next winter.
 - **An island reached over the ice** gives its visitors back in the same way, at once if they are awake and not in a fight. The game remembers who crossed ice, so nobody who came by a causeway or a door is moved. Any land more than 240 m across counts as mainland. A bigger island needs its own way off when the north is built.
+- **The warning is the truth.** Weather is worked out ahead, so the ice groans exactly when a lake has an hour of the world left, 4 minutes 10, and cracks at 75 seconds. From the first groan there is time to walk ashore from the middle of Talon Bend in 40 cm of snow. From the cracks there is time to run, on bare ice.
+- **A small price for staying,** to try out. The aim is that the warning means something, without anybody losing a journey to a lake. So it costs what a Healer or a font can give back, a tenth of Health by the shore and up to half from 150 m out, never the last 20, and all Balance. Only for those who had at least 45 seconds of warning and were on the ice. Not chosen: dropped or ruined belongings, because a slow connection could cost somebody a thing they earned; a lasting chill that slows them, because it needs a new protocol and is a chore; hidden debt as after departing, because nothing tells the player about it. Without a price the dark water would be the quickest way ashore.
+- **The last 4 m of any bank can be climbed** in any snow. Otherwise one way in five off a snowy lake ended at a bank too slippery to get up.
 - **Buds take the first 28 days of spring.** Leaves open over the next month, a tree at a time, so a wood is mixed for a while.
 - **A torch in hard rain** lasts 24 seconds on average, and half the light. Each try to light it there fails about six times in ten.
 
-**Proposals, not built.** A resident who swears by an old saying about the Ruknee. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Ice that creaks a while before it goes, so that people far out can turn back. Fine twigs on the bare trees of winter, as in spring.
+**Proposals, not built.** A resident who swears by an old saying about the Ruknee. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Fine twigs on the bare trees of winter, as in spring.

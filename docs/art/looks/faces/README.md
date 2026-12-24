@@ -14,8 +14,8 @@
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 | Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
-| Thoom woman | 5, **set aside**: her people become the Frosk | [Heads](thoom_f.jpg) · [On the body](thoom_f-worn.jpg) · [Every marking](thoom_f-hides.jpg) · [Every crest](thoom_f-crests.jpg) |
-| Thoom man | 5, **set aside**: his people become the Frosk | [Heads](thoom_m.jpg) · [On the body](thoom_m-worn.jpg) · [Every marking](thoom_m-hides.jpg) · [Every crest](thoom_m-crests.jpg) |
+| Minou woman (`fen_f`) | 5, in the mirror | [Heads](fen_f.jpg) · [On the body](fen_f-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the men](fen-pair.jpg) |
+| Minou man (`fen_m`) | 5, in the mirror | [Heads](fen_m.jpg) · [On the body](fen_m-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the women](fen-pair.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
@@ -58,11 +58,11 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `dwarf_f_3` | Stern | Past 70 | Grey plait crown, pale blue eyes, a hooked nose, a mouth that waits for an answer |
 | `dwarf_f_4` | Jolly | From the eastern steppe, about 45 | Heavy and round, laughing already, two black plaits |
 | `dwarf_f_5` | Bold | From the southern passes, not yet 25 | Thick black brows, a proud nose, hazel eyes, shaved sides |
-| `dwarf_m_1` | Dour | The man of the painting as he would look shaved, about 50 | A heavy frowning russet brow, a short broad nose, cheeks red from the forge, pale eyes, a jaw like a doorstep |
-| `dwarf_m_2` | Eager | Of African forebears, about 22 | A round open face, large eyes, a broad soft nose, full lips, a smile he can't put away, black locs |
-| `dwarf_m_3` | Canny | From the eastern heights, past 70 | Wide wind-burnt cheekbones, folded lids over bags, white brows that droop, one of them raised, a white topknot |
-| `dwarf_m_4` | Proud | From the southern mountains, about 35 | A great hooked nose, thick level black brows, a small scar through one and on the cheek below it, black hair tied back |
-| `dwarf_m_5` | Jovial | Of South Asian forebears, about 60 | Heavy and round, bushy grey brows lifted in the middle, a fleshy nose, bags from laughing, grey hair going thin |
+| `dwarf_m_1` | Dour | The man of the painting as he would look shaved, about 50 | Ragged russet brows pulled down over two deep furrows, hollow cheeks under wide bones, broken red all over, pale eyes, a hard square jaw with a cleft, forge plaits |
+| `dwarf_m_2` | Eager | Of African forebears, about 22 | High full cheeks and a round smooth jaw, large eyes, a broad soft nose, full lips, a smile he can't put away, black locs |
+| `dwarf_m_3` | Canny | From the eastern heights, past 70 | Cheekbones the widest of the five over hollow cheeks, folded lids over bags, white brows that droop, one of them raised, a white topknot |
+| `dwarf_m_4` | Proud | From the southern mountains, about 35 | A long flat-cheeked face and the hardest corner of jaw, a great hooked nose, level black brows, a small scar through one and on the cheek below it, black hair tied back |
+| `dwarf_m_5` | Jovial | Of South Asian forebears, about 60 | A pear of a face, widest at the jowls, a small chin on a soft one, bushy grey brows lifted in the middle, a fleshy nose, grey hair going thin |
 | `zo_m_1` | Craggy | The man of the painting, about 50 | A heavy level brow, a broad flat nose, a wide mouth, whiskers before the ears, a jaw as broad as his skull |
 | `zo_m_2` | Beaming | From the islands, not much past 20 | Broad as a door already, full cheeks, tight dark curls, a real smile |
 | `zo_m_3` | Gentle | Of African forebears, about 45 | Heavy and quiet, soft eyes under a big brow, half a smile, locs |
@@ -83,16 +83,16 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `zo_f_3` | Stately | Of African forebears, about 45 | High cheekbones, heavy-lidded eyes, a full closed mouth, cornrows, used to being listened to |
 | `zo_f_4` | Motherly | An island grandmother, about 70 | Round and rosy, lined with laughing, two white plaits |
 | `zo_f_5` | Wily | An East Asian wrestler, about 30 | A nose set by an amateur, a smile on one side, one brow up, long loose black hair |
-| `thoom_f_1` | Curious | The scholar of the painting | Sage hide with dark leaves on the crown and neck, round green eyes in soft lids, a smile a little higher on one side, a swept-back crest |
-| `thoom_f_2` | Perky | A pond girl, just 18 | Hardly out of the egg: gold eyes far too big for her, a short nose turned up, a thin neck. Lagoon with dark speckles, spines |
-| `thoom_f_3` | Venerable | A keeper of tide tables, past 90 | A long sunk snout gone white, heavy lids over bags, a throat of loose cords. Mossy green, amber eyes, a low white ridge |
-| `thoom_f_4` | Cheery | A ferry cook, about 50 | Broad and heavy, a grin from side to side, a double chin. Newt brown with rings, lime eyes, a sail |
-| `thoom_f_5` | Haughty | A pilot of the outer reefs, about 40 | Narrow as a blade, low slanting lids, looks down all of her nose at you. Plum with a bone stripe, copper eyes, a violet sail |
-| `thoom_m_1` | Salty | The sailor of the painting | High crown, lower brow than the scholar, deep jaw, a stoop. Sage hide with small spots, green eyes, no crest |
-| `thoom_m_2` | Gawky | A deckhand of 18 who has never been told no | Turquoise eyes that look two ways at once, a small jaw, a neck like a stalk. Mustard with dark bands, orange spines |
-| `thoom_m_3` | Crusty | A net mender, past 90 | A hooked snout, sunk pearl eyes, a hanging throat, warts and crust. Storm blue, a low white ridge |
-| `thoom_m_4` | Hefty | A harpooner built like a barrel, about 45 | Broad as a boat, a huge pale jaw, stern lids. Salamander black and yellow, an orange sail |
-| `thoom_m_5` | Slippery | A card player, about 35 | Long, lean and red, half-shut gold eyes, a smile on one side only. A black stripe down the nose, a dark swept-back crest |
+| `fen_f_1` | Regal | The woman of the painting, about 30 | Level eyes, a straight broad bridge, the ocelot coat of the figure as painted, garnets in both ears |
+| `fen_f_2` | Nimble | Not yet 20, from the dunes | A small short face, great round curious green eyes, one brow up, ears she has not grown into, a sand cat's faint bars |
+| `fen_f_3` | Venerable | From the snow line, past 70 | A low skull with hollow temples, a bitten ear, drooping lids, a loose lip, a lynx's ruff and tufts, silver smoke gone white at the muzzle |
+| `fen_f_4` | Bountiful | An innkeeper, about 45 | Broad and round, small ears set wide apart, a flat nose, glad to see you, white and rust patches |
+| `fen_f_5` | Sardonic | From the red hills, about 40 | A long narrow wedge of a face, eyes set aslant, a caracal's tall dark ears, half a smile |
+| `fen_m_1` | Unhurried | The man of the painting, about 35 | Tiger stripes, green eyes half shut under a heavy brow, a long lean cheek |
+| `fen_m_2` | Gangly | From the tall grass, 19 | All ears and neck, wide startled yellow eyes, a serval's spots and a cheetah's tear lines |
+| `fen_m_3` | Grim | A mountain guide, past 70 | A massive snow leopard with a short flat broken nose, a bony jaw, one ear hanging, grey eyes almost shut |
+| `fen_m_4` | Burly | A ferryman, about 50 | As wide as he is deep, a small round ear at each corner, black with a white blaze, amber eyes, a slow smile |
+| `fen_m_5` | Furtive | Nobody knows where from, about 40 | Lean, a long narrow muzzle and chin, blue eyes close together in a dark mask, one brow that knows better |
 
 ## In the game
 
@@ -117,7 +117,7 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 
 ![As painted, with the beard cut away, and with new clothes in its place](dwarf_m-mend.jpg)
 
-His painted beard, its plaits and their gold rings are one skin with his tunic and cloak. [face_cut.py](../../../../tools/looks/face_cut.py) takes them off with the head and leaves a hole from throat to belly. [dwarf_mend.py](../../../../tools/looks/dwarf_mend.py) makes what the painting never showed, about 2,300 triangles: a tunic laced to the throat, a collar, and the cloak's edges turned in on both sides. Every dot of it is borrowed from his own picture, the lacing from lower down, the linen from his skirt, the collar from the knotwork of his hem, the cloak's edges from the great fold on his back. So it is dyed with the outfit and needs no picture. It moves with the chest in the middle and with the cloak towards the cloak, as the painted skin did, so neither comes through the other in a swing. Run it after every `face_cut.py dwarf_m`.
+His painted beard, its plaits and their gold rings are one skin with his tunic and cloak. [face_cut.py](../../../../tools/looks/face_cut.py) takes them off with the head and leaves a hole from throat to belly. [dwarf_mend.py](../../../../tools/looks/dwarf_mend.py) makes what the painting never showed, about 2,650 triangles: a tunic laced to the throat, a collar with linen inside it, and the cloak's edges turned in on both sides and sewn to the edge the cut left. Every dot of it is borrowed from his own picture, the lacing from lower down, the linen from his skirt, the collar from the knotwork of his hem, the cloak's edges from the great fold on his back. So it is dyed with the outfit and needs no picture. It moves with the chest in the middle and with the cloak towards the cloak, as the painted skin did, so neither comes through the other in a swing. Run it after every `face_cut.py dwarf_m`.
 
 ## Where a beard may take root
 
@@ -127,24 +127,26 @@ The Dwarf men are bare-chinned until another session builds beards. All new head
 
 | Place | Across, up in the picture (0 to 1) | How far it moves among the five Dwarves: across, up, deep (mm) |
 | --- | --- | --- |
-| Middle of the upper lip | .500, .468 | 0, 6, 13 |
-| Corner of the mouth | .602, .425 | 6, 12, 10 |
-| Below the lip | .500, .366 | 0, 10, 16 |
-| Chin | .500, .324 | 2, 4, 11 |
-| Under the chin | .500, .280 | 0, 5, 8 |
-| Jaw, half way | .683, .376 | 7, 4, 6 |
-| Corner of the jaw | .788, .502 | 10, 9, 5 |
-| Before the ear | .749, .665 | 2, 4, 4 |
-| Cheek above the beard | .680, .495 | 11, 7, 6 |
-| Throat | .500, .211 | 0, 11, 5 |
+| Middle of the upper lip | .500, .468 | 0, 5, 13 |
+| Corner of the mouth | .602, .425 | 9, 10, 10 |
+| Below the lip | .500, .366 | 0, 8, 16 |
+| Chin | .500, .324 | 1, 2, 12 |
+| Under the chin | .500, .280 | 0, 4, 8 |
+| Jaw, half way | .683, .376 | 10, 7, 7 |
+| Corner of the jaw | .788, .502 | 15, 18, 7 |
+| Before the ear | .749, .665 | 2, 4, 5 |
+| Cheek above the beard | .680, .495 | 17, 7, 11 |
+| Throat | .500, .211 | 1, 8, 6 |
+
+[beard_roots.py](../../../../tools/looks/beard_roots.py) makes the picture and the numbers again and finds these places on any finished model, and [face_covered.py](../../../../tools/looks/face_covered.py) the covered one.
 
 These are on his left. On his right take one minus the first number. In the `.glb` the second number runs the other way, down from the top.
 
 **A beard session can count on this.**
 
-- **Root by layout, not by height.** Find the triangle that holds the place, and take the point from it. Moved that way, one beard follows all five jaws. Held at one spot in the air it would sink in or stand off by up to 16 mm.
-- **There is room.** The chin is at 1.193 to 1.197 m on all five, the collar's edge in front at 1.147 m.
-- **They are 61 to 73 mm across the mouth and 134 to 153 mm across the jaw.** Jovial is the widest at both.
+- **Root by layout, not by height.** Find the triangle that holds the place, and take the point from it. Moved that way, one beard follows all five jaws. Held at one spot in the air it would sink in or stand off by up to 2 cm.
+- **There is room.** The chin is at 1.193 to 1.195 m on all five, the collar's edge in front at 1.147 m.
+- **They are 56 to 71 mm across the mouth and 119 to 147 mm across the jaw.** Canny's jaw is the narrowest and Jovial's the widest.
 - **His chest is whole beneath any beard,** so a short one is as good as a long one. The painted plaits ended at 0.90 m.
 - **Stubble is only in the look picture's fourth channel.** Nothing of a beard is painted into the skin.
 - **They stay five different men with a beard on:** see [the lower half covered](dwarf_m-covered.jpg).
@@ -157,7 +159,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 
 - **Mouths, very close.** The line between the lips is a little ragged when a face fills the screen.
 - **They are cleaner than the painted figures,** whose faces have the loose brushwork of a real painting. Theirs is regular when you look for it, most of all across foreheads and cheeks.
-- **The Dwarf man's new clothes, very close.** The seams on either side of the lacing are straight lines, and in the widest part of a swing the cloak's turned edge parts a little from the yellow trim. The red that his painted hair left on the collar behind his neck is still there.
+- **The Dwarf man's new clothes, very close.** The seams on either side of the lacing are straight lines, and in the widest part of a swing the top of the yellow trim at his left shows a torn corner. The red that his painted hair left on the collar behind his neck is still there.
 - **The old man's hands are young,** and so is his posture. Only the head and neck change.
 - **One expression each.** There is no jaw or eyelid bone, the same as the painted figures.
 - **Their own hair is simple,** with a hard edge at the temple. The hairstyles are better.
@@ -202,44 +204,40 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **Asymmetry goes in the face** (`asym/...`, about .3), never in the skull.
 - **Cloth and skin by colour.** Where a neck touches its collar, no radius will part them.
 - **Freckles, spots and pores are drawn at 2048.** They all but vanish at 1024.
+- **A black speck at the corner of the mouth** is not a hole. The inner edge of the lips is painted dark and no light reaches it, and the small model stands a little open there and shows it. `finish` now keeps it no darker than a shadow (`corners` in face_build.py). Faces made before 24 December's last round still have it: `python3 face_build.py <face> finish game` puts it right where the cache is kept.
 - **Full builds from a copy.** They read their code when they start, so copy `tools/looks` aside before you go on editing.
 
-**Four bodies can't be done this way:** both Thoom and both Fen. There is no free anatomy to start from. [The Thoom](#the-thoom) have a way of their own.
+**Four bodies can't be done this way:** both Thoom and both Fen, because there is no free anatomy to start from. The Fen, now the Minou, have their own way, below.
 
-## The Frosk
+## The Minou
 
-![Three kinds of head, beside the painted ones](frosk-rough.jpg)
+The files still call them `fen`.
 
-**Rough shapes to choose a kind of head from, not in the game.** One flat colour each: a common frog's head for a woman, a bullfrog's for a man, and a horned frog's as far from both as it goes. No snout, no teeth, eyes on top of a flat skull, a mouth that runs back past them, pupils lying level.
+**Creator direction, 24 December.** "Lets make the male fen's jaw wider, or some way to be able to visually differentiate between male and female." So all five men start from the same bones (`man()` in [fen_people.py](../../../../tools/looks/fen_people.py)): a wide jaw, a strong chin and brow, and a thick neck. The jaw is then shaped for each: round on Burly, bony on Grim, light and high on Gangly, running down to a long chin on Furtive. At its height the men are 13.2 to 17.9 cm wide, which is 83 to 88% of their cheekbones. Four of the women are 9.9 to 13.4 cm, 63 to 70%. Venerable is wider, 14.5 cm and 81%, because of her ruff.
 
-**Creator decision, 24 December.** On the young Thoom deckhand, whose eyes look two ways: "keep the one male face with the eyes pointing in different directions. I absolutely adore that detail". So one of the Frosk men has it. The rough man wears it already.
+![Women and men, at the same scale](fen-pair.jpg)
 
-- **Men and women, in the bones.** The men are broader and heavier in the jaw, with an eardrum as large as the eye, as male bullfrogs have. The women are finer, with a small eardrum.
-- **The painted bodies carry them.** The webbed hands and feet fit. The same cut and collar are used. The man no longer hangs his head far ahead of him.
-- **Made by** `python3 thoom_frog.py clay`, `game`, then `board`, from [tools/looks](../../../../tools/looks/thoom_frog.py). `game` borrows face numbers 6 and up for the picture. Take those files out again afterwards.
+There is no free anatomy of a cat person, so they have one of their own, made by script and measured against the painted woman. No surface of a painted head is in it, and nothing by anybody else.
 
-## The Thoom
-
-**Set aside on 24 December.** All ten were built and tested when the Thoom became the Frosk, a frog people. They aren't for the game. They are kept because the way of building carries over: a head from nothing, the shared layout, hides, markings, eyes, the cut and the collar.
-
-There is no free anatomy of a lizard to start from, so theirs was made for them. Nothing in it is taken from the painted head but its proportions.
-
-1. **Form.** [thoom_shape.py](../../../../tools/looks/thoom_shape.py) draws a head as smooth forms joined together: an outline from the side and from above, a jaw, eyeballs in sleeves of skin, a neck. Every one of these may be any length, width or slope, so no two people need be cousins. It is even left and right.
-2. **Grid.** [thoom_mesh.py](../../../../tools/looks/thoom_mesh.py) lays one grid over any such head, in rings from the lips back to the neck, with rings of their own round eyes and nostrils. Both bodies and all their faces share it, and so one picture layout and one set of eight markings.
-3. **Skin.** [thoom_skin.py](../../../../tools/looks/thoom_skin.py) sculpts folds, creases, pebbles and warts, and paints the bare hide. It asks how far a place is from this one's own lids, lips and collar, so folds go where they belong on any face.
-4. **Light, brush, game.** [thoom_build.py](../../../../tools/looks/thoom_build.py) uses the human heads' own studio and brush. The hide's light is kept apart from its colour, so every hide and marking in the mirror can be laid on.
-
-The neck ends where the painted one met the collar, on each side, and hangs on the same bones there. So it stays inside the clothes in a run and a swing. Every crown keeps the painted ridge line. The painted heads look aside, by 13 degrees and by 19, so the crests are turned straight again and stand on the middle of the new ones. Their roots miss the crown by about a millimetre (one in twenty by 2.7 on her, 5 on him).
-
-Each face comes with a hide, markings, eyes and a crest of its own, by number, and any of them can be changed in the mirror. Only the two people of the painting come in painted colours, so that their hands match without a choice. The men are told apart from the women by a higher crown, a lower brow, a deeper jaw and a thick neck that comes forward out of the hood.
-
-| Step | Command, from `tools/looks` | Takes |
+| Step | Command, from `tools/looks`, with `FEN_CACHE=<scratch>` | Takes |
 | --- | --- | --- |
-| Once for all ten | `python3 thoom_mesh.py` lays the picture layout out. **Don't run it again:** every finished face depends on it | 5 s |
-| Once a body | `python3 face_cut.py thoom_f`, `python3 thoom_marks.py thoom_f` | 20 s |
-| A face | `python3 thoom_build.py thoom_f_1`. People are in `people/thoom_f.py` | 2 to 3 min |
-| The mirror's likenesses | `thoom_portraits.gd`, once the project is imported. The common one cuts the man's far eye off | 10 s |
-| Boards | `python3 thoom_board.py thoom_f` | 1 min each |
+| 1. The shared head, its picture layout, its hair, its coats | `python3 fen_form.py; python3 fen_layout.py; python3 fen_fur.py; python3 fen_coats.py` | 1 min, once |
+| 2. The old heads off | `python3 face_cut.py fen_f fen_m` | 4 s, once |
+| 3. One face | `python3 fen_build.py fen_f_1` | 20 s |
+| 4. The coats for a body | `python3 fen_build.py fen_f` | 1 s |
+| 5. The mirror's likenesses, after an import | `face_portraits.gd -- fen_f` and `fen_portraits.gd -- fen_m` | 5 s |
+| 6. These pictures | `python3 fen_board.py` | 1½ min |
+
+Besides the packages above it needs `pip install scikit-image meshoptimizer scikit-learn`. A face is a list of moves (fen_shape.py), a coat, and a few words about nose, eyes and whiskers.
+
+![The ten in bare bones, and as black shapes](fen-bones.jpg)
+
+- **The fur is drawn hair by hair:** 450,000 strokes that lie the way a cat's coat does and gather into locks. Stripes and spots end in those hairs. All ten faces share them, so any coat fits any face.
+- **A face costs** 4,620 triangles and about 1.6 MB of files. The eight patterns are 0.4 MB for each body.
+- **Face 1 of each body brings no coat from the list.** It wears the painted one, so that head, hands and tail stay as in the painting. The other eight each bring their own, no two alike.
+- **Known flaws.** Whiskers break up into dots at play size. The tail, hands and arms keep the painting's softer brushwork. The old woman reads as old by her ear, lids, hollows and grey more than by wrinkles, because fur hides them. The old man's hanging ear shows a plain dark back. The edge of the open collar is made of the painted figure's own coarse triangles, so close up it is a little angular, and in a white coat a trace of white shows on the cloth beside it.
+- **The men have a set of patterns of their own,** the same eight, with less dark about the eyes: a line drawn out past the corner looked like paint on them.
+- **Build several at once if you like,** but not the same face twice: each keeps its working files in a folder of its own.
 
 **Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, their own hair stops hard at the temple, and there is a dark speck at the corner of face 1's mouth. The newer builder would give them the round neck, but they are as the creator approved them, so that waits for a word.
 

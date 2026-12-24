@@ -12,6 +12,8 @@ const World = preload("res://world.gd")
 const Painted = preload("res://painted.gd")
 const Voyage = preload("res://voyage/voyage.gd")
 const Guise = preload("res://guise.gd")
+const Ship = preload("res://voyage/ship.gd")
+const Clock = preload("res://clock.gd")
 const Soundscape = preload("res://audio/soundscape.gd")
 # Through each door, aboard.
 const LOBBY := Vector2(0,-10.4)
@@ -38,6 +40,7 @@ func check(ok: bool,label: String):
 
 func run():
 	plans()
+	hours()
 	claims()
 	served()
 	await solo()
@@ -47,6 +50,20 @@ func run():
 # ---------------------------------------------------------------- the ship
 
 func plans():
+	# Nobody below sees the water, and it opens as they climb out into it.
+	for storey in [Plan.HOLD,Plan.BELOW]:
+		check(Ship.shut(storey,Plan.DECK)==1.0,"shut in on floor %d" % storey)
+	check(Ship.shut(Plan.ABOVE,Plan.DECK)==0.0 and Ship.shut(Plan.ABOVE,Plan.DECK+Plan.POOP)==0.0,"open on deck")
+	check(Ship.shut(Plan.ABOVE,Plan.DECK-Plan.RISE*.5)==1.0,"still shut half way up")
+	# Where the room gives way to the deck neither can be seen, so there is no flash.
+	for from in [Plan.BILGE,Plan.LOWER]:
+		check(Ship.dip(from+Plan.RISE*.49)==1.0 and Ship.dip(from+Plan.RISE*.51)==1.0,"dark on both sides of the change")
+	for level in [Plan.BILGE,Plan.LOWER,Plan.DECK,Plan.DECK+Plan.POOP]:
+		check(Ship.dip(level)==0.0,"and on no floor")
+	# Nobody aboard can know what hour it will be ashore (creator).
+	for line in lines(Voyage.Content.data("voyage")):
+		for word in ["islands by","before dark","by dark","by morning","by noon","tonight","tomorrow","by nightfall","before night","by sundown"]:
+			check(not word in line.to_lower(),"a promise nobody can keep: "+line)
 	var plan := Plan.new()
 	var saw := {}
 	for stage in Voyage.RESUME.size():
@@ -78,6 +95,33 @@ func plans():
 		check(plan.decks.clear(plan.place(spot),Plan.HOLD),"a rat fits at %s" % spot)
 	var shore = preload("res://world/map.gd").shared()
 	check(not shore.blocked(Plan.ASHORE) and shore.kind_at(Plan.ASHORE)!=shore.Ground.WATER,"the gangway comes down on the pier")
+
+func lines(thing) -> Array:
+	var out := []
+	if thing is String:
+		out.append(thing)
+	elif thing is Array or thing is Dictionary:
+		for part in thing if thing is Array else thing.keys()+thing.values():
+			out.append_array(lines(part))
+	return out
+
+# The server's clock, as told to somebody who is still at sea.
+func hours():
+	var now := Time.get_unix_time_from_system()
+	for case in [0.0,2.5,-7.0]:
+		var there := Clock.new()
+		there.running = true
+		there.ahead = case*Clock.DAY
+		there.advance()
+		var here := Clock.new()
+		here.follow(there.hour,there.moon)
+		check(here.running and absf(here.hour-there.hour)<.01 and absf(here.moon-there.moon)<.01,"the world's hour, %.1f days on" % case)
+		check(absf(fposmod(now+here.ahead,Clock.DAY)/Clock.DAY*24.0-there.hour)<.05,"which goes on from there")
+	# A server held at an hour (development) stays there.
+	var held_ := Clock.new()
+	held_.follow(22.0,14.0)
+	held_.advance()
+	check(not held_.running and held_.hour==22.0 and held_.moon==14.0,"a held clock is held")
 
 # ---------------------------------------------------------------- who to believe
 
@@ -227,7 +271,18 @@ func solo():
 	check(scene.motion==v.motion and scene.fight==v.fight and scene.motion!=home,"the ship stands in for the coast")
 	check(scene.hero.body=="cloaked" and scene.hero.painted=="cloaked" and scene.hero.dagger==null or not scene.hero.dagger.visible,"hooded, empty-handed")
 	check(v.room()=="cabin" and v.motion.storey==Plan.BELOW,"in their quarters")
+	# It is always fair on the way over, whatever the day is ashore.
+	scene.weather.running = false
+	scene.weather.cloud = 1.0
+	scene.weather.fall = 1.0
+	v.frame(DT)
+	check(scene.skies.cloud==0.0 and scene.skies.fall==0.0 and not scene.skies._air.any(func(a): return a.visible),"fair at sea")
 	check(v.people.keys()==["barber","captain"],"the mess waits to know which mess it is")
+
+	v.frame(DT)
+	check(v.ship.closed==1.0 and v.ship.curtain.visible and not v.ship.foam.visible,"and no sea to be seen from it")
+	check(v.ship.shafts.visible and v.ship.roofing.material_override.get_shader_parameter("windows")==v.ship.openings[0].size() and v.ship.openings[0].size()<=28,"only the light of the portholes")
+	check(scene.light.housed>.5 and ears.bed_gains(v.motion.point).bed_coast<.5,"dim, and quieter than on deck")
 
 	# An empty peg, while the cloak is on.
 	check(not v.ship.cloak.visible,"nothing hangs in the closet yet")
@@ -322,8 +377,26 @@ func solo():
 	# Up the companion stair, to the captain at the wheel.
 	go([SHOP,Vector2(-.6,6.4)]+FORWARD,"out of the shop and forward",900)
 	held("stores",FORWARD[3],Vector2(2.65,13.5),"the hold is none of their business yet")
-	go([FORWARD[2],FORWARD[1],FORWARD[0],Vector2(-2.6,4.5),Vector2(-4.7,4.5),Vector2(-4.7,11.2)],"up the stair",900)
-	check(v.motion.storey==Plan.ABOVE,"on deck")
+	go([FORWARD[2],FORWARD[1],FORWARD[0],Vector2(-2.6,4.5),Vector2(-4.7,4.5)],"to the foot of the stair",900)
+	check(v.ship.closed==1.0 and not v.greeted,"nothing of the sea yet")
+	var shut := 1.0
+	var steepest := 0.0
+	for i in 400:
+		if v.plan.local(v.motion.point).y>11.1: break
+		step(Vector2(-4.7,11.2))
+		check(v.ship.closed<=shut+.0001,"it only opens on the way up")
+		steepest = maxf(steepest,shut-v.ship.closed)
+		shut = v.ship.closed
+	scene.stop()
+	check(v.motion.storey==Plan.ABOVE and shut==0.0 and not v.ship.curtain.visible and v.ship.foam.visible,"on deck, with the whole sea to look at")
+	check(steepest<.12,"which came by degrees (%.3f a step)" % steepest)
+	check(v.greeted and v.whisper.text==v.says.deck,"and the wind to meet them")
+	var close_: float = scene.zoom
+	for i in 300: v.make_room(DT)
+	check(scene.zoom>close_+1 and scene.zoom<=Voyage.OPEN,"the view stands back")
+	scene.zoom = 12.0
+	for i in 60: v.make_room(DT)
+	check(scene.zoom==12.0,"unless they set it themselves")
 	check(v.room()=="deck","in the open")
 	go([Vector2(-2.6,11.0),Vector2(-2.6,1.0),Vector2(-4.1,-8.2),Vector2(-4.1,-11.4),Vector2(-1.5,-13.2),Vector2(1.3,-13.2),WHEEL],"up to the wheel",900)
 	check(v.room()=="poop" and v.at_hand()=="captain","by the captain")
@@ -340,6 +413,7 @@ func solo():
 	check(v.motion.storey==Plan.HOLD and v.room()=="stores","in the hold")
 	check(v.ship.hold.visible and not v.ship.under.visible and not v.ship.above.visible,"which is all they see of her")
 	check(v.fight.actors.size()==v.says.rats,"five rats")
+	check(not v.ship.shafts.visible and v.ship.roofing.material_override.get_shader_parameter("windows")==0,"and no daylight")
 	# Leaving in the middle keeps the count.
 	await hunt(2)
 	# One good swing can take two.
@@ -371,13 +445,52 @@ func solo():
 	# And up out of it by the same stair.
 	v.put_at(HOLD,Plan.HOLD)
 	go([FORWARD[3],FORWARD[2]],"up from the hold",900)
+	check(is_equal_approx(v.hour,Voyage.HOURS[Voyage.REPORT]),"and the day has gone by meanwhile: %.1f" % v.hour)
 	check(v.motion.storey==Plan.BELOW and v.room()=="passage","among the hammocks")
 	v.put_at(WHEEL,Plan.ABOVE)
 	v.advance(Vector2.ZERO,DT)
 	scene.interact()
+	scene.set_view(0)
 	pick("thanks","the captain")
-	check(v.stage()==Voyage.BUNK,"off to bed")
+	# The end of the day, from the rail (creator). It is written down already.
+	saved = JSON.parse_string(FileAccess.get_file_as_string(Wardrobe.SAVE))
+	check(v.stage()==Voyage.BUNK and saved.voyage.stage==Voyage.BUNK,"off to bed, and whoever leaves now only misses the view")
+	check(v.looking>=0 and v.busy and not v.parley.visible,"but first a look at the sun going down")
+	var heard := {}
+	var stood_at: Vector2 = v.motion.point
+	for i in int(Voyage.LOOKS/DT)+5:
+		if v.looking<0: break
+		step(Vector2(3,5))
+		v.frame(DT)
+		if v.bubbles.has("captain"): heard[v.bubbles.captain.text] = true
+		if v.looking>6.0 and v.looking<6.0+DT:
+			check(scene.vista.lift>.9 and absf(scene.VIEWS[0]+scene.swing-Voyage.WEST)<1.0,"the camera has found it from any view: %.2f, %.1f" % [scene.vista.lift,scene.swing])
+			check(not v.banner.visible and not scene.action.visible,"with nothing written over it")
+			check(v.fight.player.facing.y>.7 and v.fight.player.facing.x<0,"and the traveller looks that way")
+	check(v.looking<0 and not v.busy,"which ends by itself")
+	check(v.motion.point==stood_at,"where they stood")
+	check(heard.size()==4,"four things she says: %s" % [heard.keys()])
+	check(v.hour>20.0 and v.hour<=Voyage.HOURS[Voyage.BUNK],"and it is dusk: %.2f" % v.hour)
+	for i in 400: v.frame(DT)
+	check(scene.swing==0.0 and scene.vista.invited==0.0 and scene.vista.lift<.1,"the camera comes back")
+	# Or as soon as they have seen enough.
+	scene.steer(true)
+	v.motion.velocity = Vector2(3,0)
+	v.watch_sunset()
+	check(not scene.following and v.motion.velocity==Vector2.ZERO,"it is watched standing still, even by whoever came at a run")
+	step(WHEEL)
+	scene.interact()
+	check(v.looking<0 and not v.busy,"E ends it")
+	v.watch_sunset()
+	var esc := InputEventKey.new()
+	esc.keycode = KEY_ESCAPE
+	esc.pressed = true
+	v.input(esc)
+	check(v.looking<0 and not scene.system.visible,"and so does Esc, which does nothing else")
+	scene.interact()
+	check(v.speaking=="captain" and v.parley.page.text==v.says.captain.rest,"she sends them to bed")
 	v.close()
+	scene.set_view(1)
 	v.put_at(Voyage.BEDSIDE,Plan.BELOW)
 	v.advance(Vector2.ZERO,DT)
 	check(v.at_hand()=="bunk","the bunk is at hand")
@@ -385,7 +498,21 @@ func solo():
 	pick("sleep","the bunk")
 	check(v.busy,"asleep")
 	await settled("the night")
+	check(v.hour==scene.clock.hour,"at whatever hour it is ashore")
 	check(v.stage()==Voyage.PORT and v.ported() and v.plan.at==Plan.IN_PORT and v.room()=="cabin","awake in port")
+
+	# It rains in Pebblewick today, on the deck and not in the cabin.
+	for i in 40:
+		v.frame(DT)
+	check(scene.skies.cloud==1.0 and scene.skies.fall==1.0,"the world's own weather in port")
+	check(not scene.skies._air[0].visible,"which stays out of the cabin")
+	v.put_at(Vector2(1,-6.2),Plan.ABOVE)
+	for i in 40:
+		v.advance(Vector2.ZERO,DT)
+		v.frame(DT)
+	check(scene.skies._air[0].visible,"and is met on deck")
+	v.put_at(Voyage.RESUME[Voyage.PORT],Plan.BELOW)
+	v.advance(Vector2.ZERO,DT)
 
 	# Out of the door they are asked whether this is who they are.
 	go([OUT.cabin[0],OUT.cabin[1]],"out of the cabin")
@@ -402,6 +529,13 @@ func solo():
 	v.close()
 	await change_to("dwarf")
 	check(scene.hero.body=="dwarf_m" and v.stage()==Voyage.PORT,"no, a dwarf")
+	# Whoever comes in at night finds the deck lit, and by day the lanterns are out.
+	for h in [[23.0,true],[12.0,false]]:
+		scene.clock.hour = h[0]
+		v.put_at(Vector2(1,-6.2),Plan.ABOVE)
+		v.advance(Vector2.ZERO,DT)
+		var lanterns: Array = v.ship.lamps.filter(func(l): return l[2]==Plan.ABOVE)
+		check(lanterns.size()==4 and lanterns.all(func(l): return l[0].visible==h[1] and (l[0].light_energy>1.5 or not h[1])),"the deck lanterns at %d o'clock" % h[0])
 	# In the cloak again and on the way out: it is who they are that lands.
 	v.put_at(CLOSET,Plan.BELOW)
 	v.talk("closet")
@@ -429,6 +563,7 @@ func solo():
 		if scene.voyage==null: break
 		await process_frame
 	check(scene.voyage==null and scene.motion==home and scene.fight==fight,"ashore")
+	check(scene.swing==0.0 and scene.vista.invited==0.0 and scene.light.housed==0.0 and scene.camera.rotation.z==0.0,"and the camera and the light with them")
 	check(scene.book.body=="dwarf_m" and scene.hero.body=="dwarf_m" and scene.book.voyage.is_empty(),"as a dwarf")
 	check(scene.book.blade=="Dagger" and scene.hero.weapon=="Dagger" and scene.book.glints==Wardrobe.CAPTAINS_PAY,"with a dagger and the captain's pay")
 	check(home.point.distance_to(Plan.ASHORE)<3 and home.storey==0,"on the pier")
