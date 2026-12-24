@@ -67,7 +67,7 @@ def main(body):
     row = lambda **a: shoot([dict(body=body, guise=[k] + [0] * 8, **a) for k in range(n)], n, C)
     OUT.mkdir(parents=True, exist_ok=True)
     board(OUT / (body + ".jpg"), "New faces for %s, beside the painted one" % who, names,
-          [(c, row(turn=t, pitch=p, wide=1.4)) for c, t, p in (("Front", 180, 0), ("Three-quarter", 215, 0), ("Side", 270, 0), ("Back", 0, 0), ("From above", 205, 50))])
+          [(c, row(turn=t, pitch=p, wide=1.62 if "leaf" in BODIES[body] else 1.4)) for c, t, p in (("Front", 180, 0), ("Three-quarter", 215, 0), ("Side", 270, 0), ("Back", 0, 0), ("From above", 205, 50))])
     rows = [("On the full body, standing", row(turn=200, full=True)), ("Running", row(turn=215, full=True, clip="Run", at=.2)),
             ("Swinging", row(turn=215, wide=2.2, up=.2, clip="Swing", at=.35)), ("With the painted hood raised", row(turn=195, hood=True, wide=1.7))]
     for z in (18, 11):

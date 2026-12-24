@@ -19,6 +19,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 import face_field as F
+import face_fold as Fold
 import face_join as J
 import face_men as H
 import face_mesh as M
@@ -764,10 +765,16 @@ def finish(name):
     pic = np.where((d.hit | on_eyes())[..., None], pic, spread(pic, d.hit))
     dab = (np.abs(u - MOUTH_AT[0]) < .012) & (np.abs(v - MOUTH_AT[1]) < .012)
     pic[dab] = np.array([.33, .15, .12]) * (.8 if H.trait(name, "dusk", name == "human_m_1") else 1)
+    fold = BODIES[body_of(name)].get("fold")
+    if fold:
+        where_, wool = Fold.cloth(body_of(name), fold, PAGE)
+        pic[where_] = wool
     cv2.imwrite(str(M.CACHE / name / "color.png"), (np.clip(pic, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8))
     parts = cv2.resize(cv2.imread(str(M.CACHE / name / "parts.png")), (PAGE, PAGE), interpolation=cv2.INTER_AREA)[..., ::-1].astype(np.float32) / 255
     on = on_eyes()
     parts[on] = 0
+    if fold:
+        parts[where_] = 0
     iris = np.zeros((PAGE, PAGE), np.float32)
     for a, b in EYES_AT:
         rr = np.hypot(u - a, v - b) / EYE_HALF * 1.45
@@ -1098,6 +1105,13 @@ def game(name):
         uv, (nor, tan) = np.concatenate([uv, at]), (np.concatenate([k, k.reshape(-1, k.shape[2])[of]]) for k in (nor, tan))
     tan = tan.copy()
     tan[..., :3] *= turn
+    if "fold" in BODIES[body_of(name)]:                 # the cloak's own, so it stays with the chest
+        fp, ff, fu, fn = Fold.around(body_of(name), BODIES[body_of(name)]["fold"])
+        ft, fn = tangents(fp, ff, fu, fn)
+        f, P = np.concatenate([f, ff + len(P)]), np.concatenate([P, fp])
+        uv, nor, tan = np.concatenate([uv, fu]), np.concatenate([nor, fn * turn]), np.concatenate([tan, ft])
+        head, tuck = np.r_[head, np.zeros(len(fp))], np.concatenate([tuck, fp * 0])
+        relief[Fold.cloth(body_of(name), BODIES[body_of(name)]["fold"], PAGE)[0]] = (.5, .5, 1)
     OUT.mkdir(parents=True, exist_ok=True)
     write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head, BODIES[body_of(name)]["rest"], tuck)
     cv2.imwrite(str(OUT / (name + "_relief.jpg")), (np.clip(relief, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])

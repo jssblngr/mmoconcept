@@ -100,7 +100,7 @@ PEOPLE = {
         # Traced from the painting (face_trace.py): thick, straight and low.
         brows=dict(like="human_m_2", low=[(1.0, 1.15), (2.1, 1.36), (3.1, 1.6), (4.2, 1.62), (5.0, 1.2)], high=[(1.0, 2.0), (2.1, 2.48), (3.2, 2.68), (4.3, 2.52), (5.4, 1.4)],
                    col=(.17, .11, .08), vary=.05, n=1700, soft=.55, long=.75), stubble=(19000, .21, .5), shadow=.30, lid=.5, shine=.5,
-        lash=(.09, .055, .045), iris=((.17, .15, .09), (.38, .34, .20)), white=(.77, .71, .64), glint=-.07, bright=.485, warm=((16, 22), (22, 29), (19, 27)), own=dict(style=4, tint="402a1c")),
+        lash=(.09, .055, .045), iris=((.17, .15, .09), (.38, .34, .20)), white=(.77, .71, .64), glint=-.07, bright=.485, warm=((16, 22), (22, 29), (19, 27)), own=dict(style=2, tint="402a1c")),
     # A big man from the southern islands, about fifty: broad in every way, slow to speak, impossible to dislike.
     5: person(
         "From the southern islands, about 50",
