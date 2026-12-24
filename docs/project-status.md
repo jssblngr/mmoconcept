@@ -373,7 +373,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 
 **To decide.**
 1. **Painted outfits are fixed.** Shirts, dyes, the circlet and the Healer's white can still be owned and worn but no longer show on a traveller. Cutting one figure into pieces is the smallest experiment.
-2. **The captain is a woman,** Hesper Rudd. You wrote "he". Her name, words and looks are in [voyage.json](../game/data/voyage.json).
+2. **Settled: the captain is a woman,** Hesper Rudd. The creator, on 24 December: "no, absolutely not. Captain Hesper Rudd is the strongest woman I know." Her name, words and looks are in [voyage.json](../game/data/voyage.json).
 3. **All names aboard are placeholders.**
 
 [Decisions](decisions.md#058--the-passage-to-pebblewick) · [How it works](technical-architecture.md#058--the-passage) · [Checks](playtesting.md#058--the-passage)
