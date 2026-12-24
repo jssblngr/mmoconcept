@@ -59,7 +59,9 @@
 
 		"zo_m": ["Craggy", "Beaming", "Gentle", "Gruff", "Flinty"],
 
-		"zo_f": ["Assured", "Ruddy", "Stately", "Motherly", "Wily"]
+		"zo_f": ["Assured", "Ruddy", "Stately", "Motherly", "Wily"],
+
+		"thoom_f": ["Curious"]
 	},
 	"offers": {
 		"human": {"skin": [1,2,3,4,5,6,7,8,9,10,11,12], "tone": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18], "eyes": [1,2,3,4,5,6,7,8,9]},

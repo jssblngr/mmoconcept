@@ -13,6 +13,7 @@
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 | Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
+| Thoom woman | 1 of 5, to be looked at | [The first, beside the painted head](thoom_f-first.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
@@ -75,6 +76,7 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `zo_f_3` | Stately | Of African forebears, about 45 | High cheekbones, heavy-lidded eyes, a full closed mouth, cornrows, used to being listened to |
 | `zo_f_4` | Motherly | An island grandmother, about 70 | Round and rosy, lined with laughing, two white plaits |
 | `zo_f_5` | Wily | An East Asian wrestler, about 30 | A nose set by an amateur, a smile on one side, one brow up, long loose black hair |
+| `thoom_f_1` | Curious | The scholar of the painting | Sage hide with dark leaves on the crown, creased round the eyes, a toothy smile a little higher on one side, coral sail |
 
 ## In the game
 
@@ -149,7 +151,25 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **Freckles, spots and pores are drawn at 2048.** They all but vanish at 1024.
 - **Full builds from a copy.** They read their code when they start, so copy `tools/looks` aside before you go on editing.
 
-**Four bodies can't be done this way:** both Thoom and both Fen. There is no free anatomy to start from. The Dwarf man waits for the beard work, because his beard is part of his face.
+**Four bodies can't be done this way:** both Thoom and both Fen. There is no free anatomy to start from. [The Thoom](#the-thoom) have a way of their own. The Dwarf man waits for the beard work, because his beard is part of his face.
+
+## The Thoom
+
+There is no free anatomy of a lizard to start from, so theirs was made for them. Nothing in it is taken from the painted head but its proportions.
+
+1. **Form.** [thoom_shape.py](../../../../tools/looks/thoom_shape.py) draws a head as smooth forms joined together: an outline from the side and from above, a jaw, eyeballs in sleeves of skin, a neck. Every one of these may be any length, width or slope, so no two people need be cousins. It is even left and right.
+2. **Grid.** [thoom_mesh.py](../../../../tools/looks/thoom_mesh.py) lays one grid over any such head, in rings from the lips back to the neck, with rings of their own round eyes and nostrils. Both bodies and all their faces share it, and so one picture layout and one set of eight markings.
+3. **Skin.** [thoom_skin.py](../../../../tools/looks/thoom_skin.py) sculpts folds, creases, pebbles and warts, and paints the bare hide. It asks how far a place is from this one's own lids, lips and collar, so folds go where they belong on any face.
+4. **Light, brush, game.** [thoom_build.py](../../../../tools/looks/thoom_build.py) uses the human heads' own studio and brush. The hide's light is kept apart from its colour, so every hide and marking in the mirror can be laid on.
+
+The neck ends where the painted one met the collar, on each side, and hangs on the same bones there. So it stays inside the clothes in a run and a swing. The crests need only a turn: their roots miss the new crown by 0.6 mm (one in twenty by 1.7).
+
+| Step | Command, from `tools/looks` | Takes |
+| --- | --- | --- |
+| Once for all ten | `python3 thoom_mesh.py` lays the picture layout out. **Don't run it again:** every finished face depends on it | 5 s |
+| Once a body | `python3 face_cut.py thoom_f`, `python3 thoom_marks.py thoom_f` | 20 s |
+| A face | `python3 thoom_build.py thoom_f_1`. People are in `people/thoom_f.py` | 75 s |
+| Boards | `python3 thoom_board.py thoom_f` | 1 min each |
 
 **Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, their own hair stops hard at the temple, and there is a dark speck at the corner of face 1's mouth. The newer builder would give them the round neck, but they are as the creator approved them, so that waits for a word.
 
