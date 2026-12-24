@@ -276,7 +276,10 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 **Decided by the creator in the clothing session, 24 December:** clothes take five dyes, white is impossible, and blue is "the rare one", exceedingly rare to make.
 
-*Proposed.* Blue is the colour of dreams and moonlight. Woad gives it and won't hold it: it washes out in the rain. What fixes it is **wisplight.** A wisp is somebody's dream that has lost its body, so whoever wears blue is wearing a bit of somebody. *Nobody ever says so.*
+**It comes from wisplight,** also by the creator: "a rare drop from enemy wisps", which are "not aggressive, run away from you when you approach at the same speed you run, and are incredibly hard to hit except for the most experienced fighters, and even then, it's like rolling a dice to hit one."
+
+*Proposed.* Blue is the colour of dreams and moonlight. A wisp is somebody's dream that has lost its body, so whoever wears blue is wearing a bit of somebody. *Nobody ever says so.*
+- **Two ways to end the same chase.** Strike it down: there's wisplight, and for a moment it's warm in the hand. Or follow it instead of chasing it, all the way to where it wants to go, with a healer who reaches deep enough. Then it goes to ground at last, a star comes up that night, and there's nothing to sell. The game doesn't comment on either.
 - **The patient way,** which nobody tells you either: hang the wet cloth in the open for a whole night under a full moon. That holds as well, and nobody was harmed. The two blues look alike. In a scholar's moonlight they don't: one of them moves a little.
 - *Nettie:* "Lovely colour. Comes out in the rain. Everything does, that colour." *An alchemist:* "It holds now. Don't ask me why it minds less." *Marra:* "That's a sad sort of colour. Suits you."
 - **White can't be made** because it can only be kept. A healer's linen is bleached by the Sun. The Requited's cream is what comes of trying.
