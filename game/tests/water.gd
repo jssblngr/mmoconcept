@@ -141,7 +141,12 @@ func feet(scene):
 	check(sea.footing(Vector2(1441,3932),4.0)==0,"feet stay on dry ground")
 	var ford: float = sea.footing(NARROWS,-.45)
 	check(ford<-.25 and ford>-.45,"a traveller wades the ford (%.2f)" % ford)
-	check(sea.footing(Vector2(1440,6020),-.45)==0,"and walks on top of the causeway's bar")
+	# In the lagoon they stand on the rocks while those are there, and wade home without.
+	scene.lagoon.open = true
+	var rocks: float = sea.footing(Vector2(1440,6020),-.45)
+	scene.lagoon.open = false
+	var home: float = sea.footing(Vector2(1440,6020),-.45)
+	check(rocks<-.1 and rocks>-.3 and home<rocks-.05 and home>-.45,"shallower on the rocks in the lagoon than without them (%.2f, %.2f)" % [rocks,home])
 	sea.advance(15.0,0.0)
 	var before: float = scene.motion.map.height(OFFSHORE)
 	sea.advance(9.0,1.0)
