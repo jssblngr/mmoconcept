@@ -26,7 +26,7 @@ FALLS = (.024, .056, .092, .128, .162, .190, .213, .236, .262, .294, .340, .420,
 def under(g, edge=True, shade=1., region=None, where=None):
     """The close dark layer nothing may show skin through, and the fine hairs at its rim."""
     s = g.size
-    g.cap("shade", lift=.0030 * s, shade=shade, fade=.012 * s, inset=.003 * s, region=region)
+    g.cap("shade", lift=.0030 * s, shade=shade, fade=.012 * s, inset=.003 * s, region=region, cols=27 if g.full else 40)
     if edge: g.edging(where=where or (lambda a: abs(a) < 75 or abs(a) > 104))
 
 
@@ -164,6 +164,7 @@ def swept_back(g):
 
 def tousled(g):
     """Short and unruly, falling where it likes."""
+    if g.body == "human_m": return short_curls(g)
     s = g.size; under(g, edge=False); g.edging(where=lambda a: 58 < abs(a) < 80); g.form(lift=lambda A, R: .012 + .006 * (1 - step(.05, .11, R)) - .004 * step(.15, .21, R) - .004 * step(56, 70, np.abs(A)) * (1 - step(108, 124, np.abs(A))) * step(.08, .11, R), cling=.45, clear=-1, ears=False)
     pts = np.array(g.roots(.0245 * s, inset=.002 * s)); rim = ring(g, .024, lambda a: g.line(a) / s - .003); az = np.concatenate([pts[:, 0], rim[0]]); r = np.concatenate([pts[:, 1], rim[1]])
     order = np.argsort(-r); az, r = az[order], r[order]; seed = g.rng.uniform(0, 6.3, 3); bins = np.array_split(np.arange(len(az)), 5)
@@ -237,9 +238,20 @@ def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=(
             return f * (1 - over) + np.stack([-(p[:, 0] - g.h.C[0]) / s * 2.5, 0 * d, 0 * d + 1.], -1) * over
         # As far as the tie and no further: length along the head, not through it.
         paths = g.comb_out(az, r, go, np.minimum(dist * 1.02 + (dist / (.18 * s)) ** 3 * .10 * s, .36 * s), steps=22, keep=.12)
-        paths = [stop(g, q, goal, tie * s) for q in paths]
-        g.layer(paths, width * g.rng.uniform(.9, 1.15, len(az)), list(strips), off=off + g.rng.uniform(0, .0006, len(az)), segs=7, wide=3, tilt=.05, bulge=.015, shade=shade * (.96 + g.rng.normal(0, .05, len(az))), emerge=.018, meet=1.55, sway=0., early=0., rim=inset if k == 1. else None, crown=.003 if k == 0. else None, hold=.001)
+        paths = [over_ears(g, stop(g, q, goal, tie * s)) for q in paths]
+        g.layer(paths, width * g.rng.uniform(.9, 1.15, len(az)), list(strips), off=off + g.rng.uniform(0, .0006, len(az)), segs=7, wide=3, tilt=.05, bulge=.015, shade=shade * (.96 + g.rng.normal(0, .05, len(az))), emerge=.018, meet=1.55, sway=0., early=0., rim=inset if k == 1. else None, crown=.003 if k == 0. else None, hold=.001, brow=EAR)
     return goal
+
+
+# How far round (degrees) the hairline runs up before the ear and over it.
+EAR = 104
+
+
+def over_ears(g, path):
+    """Hair drawn back goes up in front of the ear and over the top, never through it."""
+    t = np.linspace(0, 1, len(path)); most = np.array([min(g.line(a + q) for q in ((-7, 0, 7) if abs(a) > 72 else (0,))) for a in path[:, 0]]) - (.002 + .013 * step(0, .30, t)) * g.size; near = np.abs(path[:, 0]) < EAR
+    out = path.copy(); out[:, 1] = np.where(near, np.minimum(path[:, 1], most), path[:, 1]); soft = ndimage.gaussian_filter1d(out[:, 1], 1.2, mode="nearest"); out[1:-1, 1] = np.where(near, np.minimum(soft, most), soft)[1:-1]
+    return out
 
 
 def stop(g, path, goal, near):
@@ -416,8 +428,8 @@ def forge_plaits(g):
         az, r = ring(g, .024, lambda a: line(a) - .002, *((30., 178.) if sd > 0 else (-178., -30.))); goal = side_goal[sd]
         for k, off in ((.34, -.0035), (.66, -.0018), (1., 0.)):
             rr = np.maximum(r * k, .020 * s); P = g.at(az, rr); d_ = np.linalg.norm(P - goal, axis=1)
-            ps = [stop(g, q, goal, .012 * s) for q in g.comb_out(az, rr, lambda p, a, rho, d, N: unit(goal - p), np.minimum(d_ * 1.15 + .01 * s, .34 * s), steps=22, keep=.12)]
-            g.layer(ps, .036, ["slick"], off=off, segs=6, wide=3, tilt=.05, bulge=.015, meet=1.55, sway=0., early=0., rim=.002 if k == 1. else None, hold=.001, emerge=.016, shade=.95)
+            ps = [over_ears(g, stop(g, q, goal, .012 * s)) for q in g.comb_out(az, rr, lambda p, a, rho, d, N: unit(goal - p), np.minimum(d_ * 1.15 + .01 * s, .34 * s), steps=22, keep=.12)]
+            g.layer(ps, .036, ["slick"], off=off, segs=6, wide=3, tilt=.05, bulge=.015, meet=1.55, sway=0., early=0., rim=.002 if k == 1. else None, hold=.001, brow=EAR, emerge=.016, shade=.95)
         n = g.out(sd * 140, .172 * s)[0]; tail = g.hang(goal + n * .004 * s, n * .4 + DOWN + np.array([sd * .1, 0, .1]), .34 * s, clear=.020, weight=18.); rope(g, tail, .0165 * s, bead=True)
         for t in (.30, .62): i = int(len(tail) * t); binding(g, tail[i], tail[i + 1] - tail[i - 1], .0170 * s, .012 * s, "bead")
     # The middle one starts at the brow and rides the crown.
@@ -427,22 +439,35 @@ def forge_plaits(g):
     for t in (.62, .80): i = int(len(whole) * t); binding(g, whole[i], whole[i + 1] - whole[i - 1], .0205 * s, .013 * s, "bead")
 
 
-def mop(g, band=False):
+def short_curls(g):
+    """The Human man's own, from his painting: a close mop, with a lock or two down over the brow."""
+    s = g.size; mop(g, tall=.62, long_=.76, tight=.78, nape=.200); seed = g.rng.uniform(0, 6.3, 3)
+    az = np.array([-24., -15, -6, 3, 12, 21, 30]) + g.rng.normal(0, 2., 7); r = np.array([.070, .060, .068, .058, .068, .062, .072]) * s; curl = np.array([1., -1, 1, 1, -1, 1, -1])
+    def go(p, a, rho, d, N):
+        w = curl * (d / (.020 * s)) + .5 * curl; t = np.radians(a); side = np.stack([np.cos(t), 0 * t, np.sin(t)], -1); return np.stack([0 * a, 0 * a - .9, 0 * a - 1.], -1) + side * (.75 * np.sin(w))[:, None]
+    g.form(lift=lambda A, R: .010 + .006 * step(.05, .085, R), cling=.5, clear=-1, ears=False)
+    g.layer(g.comb_out(az, r, go, np.array([.040, .052, .062, .050, .066, .054, .036]) * s, steps=16, keep=.35), .021 * g.rng.uniform(.85, 1.2, 7), ["lock1", "lock2", "wave0"], off=.002 + .0015 * np.arange(7) % .004, segs=7, wide=3, tilt=.12 * curl, shade=1.02 + g.rng.normal(0, .06, 7), emerge=.012, early=0., sway=.2,
+            lifts=lambda d: .007 * np.sin(np.clip(d / .06, 0, 1) * 3.1))
+
+
+def mop(g, band=False, tall=1., long_=1., tight=1., nape=None):
     """A mop of loose curls, every one going its own way."""
     s = g.size; under(g, edge=False, shade=.9); g.edging(deep=.016, shade=.9); line = lambda a: g.line(a) / s
-    g.form(lift=lambda A, R: .018 + .012 * step(.13, .04, R) - .008 * step(58, 38, np.abs(A)) * step(.05, .085, R), cling=.55, clear=.012, ears=True, smooth=2.)
-    g.shell(lambda a: line(a) + .004 - .028 * (54 < abs(a) < 108), "curls", off=-.007, shade=.80, patch=.115)
+    g.form(lift=lambda A, R: (.018 + .012 * step(.13, .04, R) - .008 * step(58, 38, np.abs(A)) * step(.05, .085, R)) * tall, cling=.55, clear=-1 if nape else .012, ears=True, smooth=2.)
+    g.shell(lambda a: line(a) + .004 - .028 * (54 < abs(a) < 108), "curls", off=-.007 * tall, shade=.80, patch=.115)
     pts = np.array(g.roots(.0235 * s, inset=-.002 * s, jitter=.4)); order = np.argsort(-pts[:, 1]); pts = pts[order]
     # Ringlets: short locks bent into hooks, lying every way over the body of it.
     for b, k in enumerate(np.array_split(np.arange(len(pts)), 4)):
         az, r = pts[k].T; m = ~((np.abs(az) < 60) & (r > .100 * s)) & ~((np.abs(az) > 46) & (np.abs(az) < 106) & (r > .105 * s)); az, r = az[m], r[m]; turn = g.rng.normal(0, 1.1, len(az)); curl = g.rng.choice([-1., 1.], len(az)) * g.rng.uniform(.5, 1., len(az))
+        if nape: m = r < nape * s; az, r, turn, curl = az[m], r[m], turn[m], curl[m]
         def go(p, a_, rho, d, N):
-            t = np.radians(a_); out = np.stack([np.sin(t), 0 * t, -np.cos(t)], -1); side = np.stack([np.cos(t), 0 * t, np.sin(t)], -1); w = turn + curl * d / (.013 * s)
+            t = np.radians(a_); out = np.stack([np.sin(t), 0 * t, -np.cos(t)], -1); side = np.stack([np.cos(t), 0 * t, np.sin(t)], -1); w = turn + curl * d / (.013 * tight * s)
             return out * (.5 + np.cos(w) * .8)[:, None] + side * (np.sin(w) * 1.0)[:, None] + DOWN * (step(.03, .10, rho / s) * (.6 + .7 * np.cos(w)))[:, None]
-        ps = g.comb_out(az, r, go, .062 * s * g.rng.uniform(.8, 1.25, len(az)), steps=16, keep=.25)
+        ps = g.comb_out(az, r, go, .062 * long_ * s * g.rng.uniform(.8, 1.25, len(az)) * (1 - .45 * step(.11, .17, r / s) * bool(nape)), steps=16, keep=.25)
         g.layer(ps, .0165 * g.rng.uniform(.8, 1.25, len(az)), ["lock1", "lock2", "wave0"], off=-.003 + .003 * b + g.rng.uniform(-.002, .003, len(az)), segs=6, wide=2, tilt=.25 * curl, shade=(.92 + .05 * b) * g.rng.uniform(.86, 1.14, len(az)), emerge=.010, early=0., sway=.25, loose=.004,
                 lifts=lambda d: .009 * np.sin(np.clip(d / .06, 0, 1) * 3.1))
     for a, r in pts[::3]:
+        if nape and r > nape * s: continue
         if (abs(a) < 62 and r > .088 * s) or (50 < abs(a) < 105 and r > .118 * s): continue
         P, N = g.frame(np.array([a]), np.array([r])); sz = g.rng.uniform(.030, .046) * s
         g.card(P[0] + N[0] * g.rng.uniform(-.004, .004) * s, unit(N[0] + g.rng.normal(0, .4, 3)), unit(g.rng.normal(0, 1, 3)), sz * .72, sz * 1.3, g.rng.choice(["curl0", "curl1"]), shade=g.rng.uniform(.98, 1.18), bend=.18, sway=.25)
