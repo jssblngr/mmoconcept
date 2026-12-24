@@ -97,7 +97,7 @@ Seven shipmates, each as a man and as a woman, because they are who the travelle
 | --- | --- |
 | **Hesper Rudd**, captain | Human, past 70. White hair in a knot under a navy felt hat, lines from thirty years of sunsets |
 | **Plash**, barber | As she was, rosewater pink with pearls, now in plum with an apron |
-| **Wren** (Human) | The man of the painting, or a freckled woman with a chestnut plait |
+| **Wren** (Human) | Curly brown hair and the face called Roguish, or a freckled woman with a chestnut plait |
 | **Ilen** (Alder) | Past 80, a silver topknot or a silver plait crown. Going out to listen |
 | **Keth** (Dwarf) | White to the belt, or two black plaits and laughing already |
 | **Tansy** (Halfling) | Round with a great smile, or dark ringlets and a poppy |
