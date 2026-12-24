@@ -479,7 +479,10 @@ func quest_hint() -> String:
 		return "Show Sella your ember, at the font"
 	if CALLED in visits:
 		return "Ask Sella about healing, at the font"
-	return ""
+	var pocketed := coal_title()
+	if pocketed==Coal.DATA.coal[-1].title:
+		return "The coal is awake. Sella may know what it wants"
+	return "People in Pebblewick are always missing something" if pocketed else ""
 
 # What the coal in the pocket is called, wherever the record lives.
 func coal_title() -> String:

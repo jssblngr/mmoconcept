@@ -170,7 +170,7 @@ func lie_low(point: Vector2):
 		if spots.size()<LOW/2:
 			spots.append(Vector4(b.point.x,-b.point.y,LOW_WIDE*.7,0))
 	for lost in coast.needs_view.things.values() if coast.needs_view else []:
-		if spots.size()<LOW-4:
+		if spots.size()<LOW-4 and Vector2(lost.position.x,-lost.position.z).distance_squared_to(point)<900.0:
 			spots.append(Vector4(lost.position.x,lost.position.z,LOW_WIDE*.7,0))
 	for c in near_by:
 		if spots.size()<LOW:

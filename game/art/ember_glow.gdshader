@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled;
+render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 // The soft light about an ember in the hand (ember.gd). Always faces the
 // viewer. Small and even: a torch's light belongs to lamps.gd.
 uniform float heat = 1.0;

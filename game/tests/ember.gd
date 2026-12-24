@@ -162,6 +162,7 @@ func waking():
 	check(given.message==Coal.DATA.sella.gives and given.review=="trial" and g.book.coal==0,"she gives a coal")
 	check(Coal.DATA.coal[0].title in Needs.pocket(g.book),"which is in the pocket: "+Needs.pocket(g.book))
 	check(act(g,"answer","care","Healer").message==Coal.DATA.sella.waits[0] and g.book.coal==0,"one is enough")
+	check("missing" in g.book.quest_hint(),"the hint says what people are like, and no more")
 	act(g,"answer","care","pledge Healer")
 	check(g.book.profession=="Traveller","a cold coal makes nobody a Healer")
 	# Everyone they help warms it, today's or tomorrow's, until it is awake.
@@ -189,6 +190,7 @@ func waking():
 	check(Coal.awake(g.book),"five people wake it")
 	check(Coal.DATA.sella.ready in meet(g,"care").message,"Sella says so, and doesn’t say where")
 	check(Coal.warm(g.book)=="" and g.book.coal==Coal.enough(),"it can’t be more than awake")
+	check("Sella" in g.book.quest_hint() and "lighthouse" not in g.book.quest_hint().to_lower(),"and the hint is to ask her")
 	for step in Coal.DATA.coal:
 		check(not digits.search(step.title+step.feels),"never a figure: "+step.title)
 	for line in Coal.DATA.sella.values().filter(func(x): return x is String)+Coal.DATA.sella.waits:
@@ -254,6 +256,7 @@ func together():
 		t += DT
 	check(Coal.lit(g.book),"two people light it")
 	check(t>55 and t<150,"in a minute or two (%.0f s)" % t)
+	print("  two people took %.0f s" % t)
 	check(g.book.coal==Coal.NONE and Coal.title(g.book)=="","and the coal is one no longer")
 	check(not Coal.lit(b.book) and b.book.profession=="Fighter","whoever helps has nothing but the thanks")
 	var lines := said_since(mark)

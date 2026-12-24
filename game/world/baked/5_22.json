@@ -583,7 +583,7 @@
 		{"name":"Beach5_22u","creature":"piper","count":7,"at":[1046.5,4409.5],"variant":"shore_piper"}
 	],
 	"residents": [
-		{"name":"Merrin","resident":"keeper","at":[1062.14,4283.46]}
+		{"name":"Merrin","resident":"keeper","at":[1062.55,4283.5]}
 	],
 	"regions": [
 		{"name":"LighthouseRegion","region":"lighthouse","at":[1066.0,4272.0]}

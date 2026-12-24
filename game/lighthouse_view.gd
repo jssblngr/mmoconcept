@@ -182,7 +182,7 @@ func build_day():
 	shaft.material_override = air
 	pool = patch(.95,1.0)
 	pool.name = "Pool"
-	gleam = arc(2.30,3.12,11.0)
+	gleam = arc(2.22,3.20,13.0)
 	finger = MeshInstance3D.new()
 	finger.name = "Finger"
 	finger.mesh = cone(.10,.42,1.0)
@@ -259,7 +259,7 @@ func by_day(dt: float,there: bool,within: bool):
 	finger.visible = gleam.visible
 	if gleam.visible:
 		gleam.rotation.y = -deg_to_rad(_gleam)
-		gleam.material_override.set_shader_parameter("strength",clear*(1.5+.25*sin(_time*2.1)))
+		gleam.material_override.set_shader_parameter("strength",clear*(2.1+.3*sin(_time*2.1)))
 		gleam.material_override.set_shader_parameter("heat",heat)
 		var falls := Lighthouse.spot(_gleam,2.71,gleam.position.y)
 		var glint := Lighthouse.spot(_gleam,1.15,LAMP+.15)

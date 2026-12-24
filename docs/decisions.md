@@ -1100,9 +1100,29 @@ They are gone from today's files. The Git history still has them.
 - **Half of the things lie about. The other half somebody else has,** because half the fun of a village is who borrowed what from whom.
 - **It is never the same thing two days running** for anybody.
 - **What you find still lies there for everybody else.** Two people can help Tarn on the same day and neither spoils it for the other.
-- **Nothing can be earned.** Thanks, and one odd remark. No glints, experience, goods or standing, so there is nothing to milk. Only the coal will notice, and one evening is enough for that.
+- **Nothing can be earned.** Thanks, and one odd remark. No glints, experience, goods or standing, so there is nothing to milk. Only the coal notices, and one evening is enough for that.
 - **A thing in your pocket** takes no room, can't be sold or dropped, and is still wanted after the first midnight. After the second, somebody has been round for it.
 - **They stop muttering to you** about what you have already brought them.
 - **Pressing E takes what lies there before it starts a conversation,** since people lose things beside other people.
 - **Tovin is not on the list.** He never asks.
 - **Questions can turn a page now,** as goods do, because Tarn and Ula had more to say than fits.
+
+**The coal and the lighting** ([the whole of it](teachers.md#the-coal-and-the-lighthouse-061)).
+
+- **Any five times will do.** Five different people, or the same one five days running. It is the handing over that counts.
+- **Sella says where only by not saying.** "Nobody here can keep a secret. What did they tell you?" It sends people back to what they heard while they were helping.
+- **The two jobs look alike and feel different.** Both are walking, because walking is what the game does well. Up there you go round in a ring with the wind and the view. Down there you creep after a light on the floor. What one of you does wrong, the other sees.
+- **The gleam wanders** about 24 degrees to either side of the Sun. Otherwise whoever was up there could stand still for the whole of it.
+- **The keeper is worse at it than a friend.** A hundred seconds and not sixty. Nobody is kept out, and company is still worth finding.
+- **A cloud costs time and nothing else.** It is the same cloud that you see passing over the grass.
+- **It never fails for good.** The coal may go dull, and it stays awake.
+- **Lighting it is not the pledge.** Sella still asks, and it is still permanent. That was not ours to change.
+- **Everybody can try the glass.** Two people without a coal between them can find out what it does. That is how the secret should come out.
+- **The keeper is called Merrin.** An old Elf, sunburnt, in a grey cloak. Nobody says *he* or *she* of Merrin yet, so nor do we.
+
+**The ember.**
+
+- **It is a lump of coal that glows,** gold with a white heart. It breathes a little and never flickers, because flickering is what makes a flame.
+- **The healing glow is still blue, and the hum is the same.** Healing was to stay as it was. A gold glow would suit an ember better. That is for the creator to say.
+- **The Moonstone Shrine is the Linen Porch.** One of the Fighters says Pebblewick has no shrine, and now that is true, as far as anybody admits.
+- **Pip keeps moon eggs,** and says they used to go to anybody with a kind face, which was a mistake.

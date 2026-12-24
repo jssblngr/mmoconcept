@@ -10,6 +10,7 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | [items.json](../game/data/items.json) | Every item's name, slot (since 0.46 also `Hand`, for either hand), note and colour, since 0.49.1 `"rare": true` for what is [drawn for](decisions.md#0491--the-draw) among those who fought instead of lying in the shared bundle, the starting clothes, `starting_bag` (what a new traveller carries, since 0.46 a torch), what each shop sells and for how much, what Nib pays for goods (including the creatures' drops), and Orris's first wage. Since 0.47 also how many of a good share a space (`stack`), the bags (`bags`: name, note, spaces up to 30, who sells it, price and any goods it needs) and the first one (`first_bag`). |
 | [creatures.json](../game/data/creatures.json) | Since 0.56, twenty-four kinds of creature (nine in 0.47), each with a habit, a shape, its numbers and two or three variants; and the log's words when one falls. Where they live is set by den markers on the world tiles (since 0.38c). See [Creatures](#creatures). |
 | [needs.json](../game/data/needs.json) | Since 0.61, the small things people in Pebblewick are missing: who, what, where it lies or who has it, and every word said about it. See [Small needs](#small-needs). |
+| [ember.json](../game/data/ember.json) | **Spoilers.** Since 0.61, how a Traveller becomes a Healer: what is said at every step of it, and by whom. `enough` is how many people have to be helped. See [The coal](teachers.md#the-coal-and-the-lighthouse-061). |
 
 Each file starts with an `about` line that explains its fields.
 
@@ -112,7 +113,7 @@ After changing either, run `tests/content.gd` and `tests/folk.gd`.
 
 ## Small needs
 
-Since 0.61. [needs.json](../game/data/needs.json) holds what people in Pebblewick can be missing. **Spoilers:** `slips` are what they let out about the lighthouse.
+Since 0.61. [needs.json](../game/data/needs.json) holds what people in Pebblewick can be missing. **Spoilers.** Players should hear these words, not read them here.
 
 Every day of the world, from midnight to midnight, a lot is drawn, the same for everybody. `each_day` of the people listed are each missing one thing. Nobody is told. They mutter about it, say it when you come by, or answer when asked `question`. There are fourteen people with two things each, so nobody is ever short of somebody to help.
 
@@ -127,6 +128,8 @@ Each need has `thing` (an internal id, used once in the file), `title` (what the
 
 - **It lies somewhere.** `places`, each `[metres east, metres north, "what they say about where"]`, one of them drawn by lot; `look`, its shape; `color`; and `found`, the line in the log as you pick it up. Shapes: `lump`, `stool`, `spoon`, `cup`, `bundle`, `whistle`, `plumb`, `flag`, `arrow`, `letter`, `lace`, `stick`, `shears`, `pear`.
 - **Somebody else has it.** `from`, their id; `ask`, what you say to them once you know; `handed`, what they answer.
+
+`quiet` is Tovin, who never says that he needs anything. Once a traveller has helped people as many times as `after` says, somebody else (`from`) thinks of him. `sits` is how many seconds he sits down for.
 
 The content check tells you when a line is too long to be read. After moving a place, run `tests/needs.gd` from the `game` folder: it walks there from the font, half a metre at a time. `tests/needs_views.gd` takes a picture of every one.
 

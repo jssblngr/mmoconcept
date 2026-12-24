@@ -1340,6 +1340,25 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.61 · The lighthouse, small needs and the ember
+
+**Change.** The lighthouse, what people are missing, the coal, the lighting, and the ember in place of the moonstone. Protocol 56, archive 17. [Status and route](project-status.md#061--the-lighthouse-small-needs-and-the-ember--24-december).
+
+**New checks.** Run them from `game/` like the others. **Spoilers in all of them.**
+
+| Run | What it covers |
+| --- | --- |
+| `tests/lighthouse.gd` | Every floor and stair walked, up and down. The gallery’s view and steering. The lamp and the stars |
+| `tests/needs.gd` | The lot over 400 days: eight a day, everybody’s turn, never the same thing twice running. Every place walked to from the font. Two travellers doing the same good turn. A client asking for what it may not have. Midnight, twice. Old and damaged saves. Every line short enough to read |
+| `tests/ember.gd` | The coal from cold to awake. The lighting by two people who really walk it, a little late, and by one with the keeper. Straying, cloud, rain and night. A cold coal, no coal, two coals, the fallen and the gone. Old saves half way through the old trial. What a client is told |
+| `tests/moonstone.gd`, rewritten | The two stones, the tide and Pip’s hill work, and make nobody anything |
+
+To take pictures: `tests/lighthouse_views.gd`, `tests/needs_views.gd` and `tests/ember_views.gd`.
+
+**Measured.** Two people took 63 seconds to light a coal, walking with a delay of 0.4 s. On a fair day the glass was covered 24% of the time, for 90 s at the longest. Over the years the Sun reaches it in 67% of the usable hours.
+
+RESULTS
+
 ## 0.60 · Plash's mirror
 
 **Change.** Colours, coats and markings chosen aboard ship, saved and seen by others. New head sizes, and level Halfling faces. Version 0.60.0, protocol 53, archive 16. [Status](project-status.md#060--plashs-mirror--24-december) · [How it works](looks.md).
