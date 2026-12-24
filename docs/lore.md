@@ -51,14 +51,14 @@ Everything below is a **proposal** until the creator says otherwise.
 
 **The Moon writes on the sky.** Each figure is a debt so odd that he didn't want to forget it. Each season has one for the Earth, one for the Sun and one for the Moon.
 
-**The clues are already in the world.** Residents mention nearly all twelve today, and none of them knows it's a list. That is the way in for a scholar: hear enough people grumble about ducks, boots and kettles, then look up.
+**The clues are already in the world.** Residents mention nearly all twelve today, and none of them knows it's a list. That is the way in for a scholar: hear enough people talk about bells, kettles and a lamp left lit, then look up.
 
-![First sketches of the twelve: a boot, a swallow, two lone stars, a crown, an arrow, a heron, an axe, a duck, a bell, somebody leaning on a wall, a kettle and a fish](art/lore/accounts.png)
+![First sketches of the twelve: a hare, a swallow, two lone stars, a crown, an arrow, a heron, an axe, a lantern on a post, a bell, a bear, a kettle and a howling wolf](art/lore/accounts.png)
 
 | | Figure | Lender | The account | Who already talks about it |
 | ---: | --- | --- | --- | --- |
 | | **Spring** | | | |
-| 1 | **The Boot** | Earth | Borrowed a firm step. The Earth took the boot back in the first thaw, and has kept it. | Nettie: "The marsh takes a boot from everybody. Call it rent." Bram has lost both |
+| 1 | **The Hare** *(second round)* | Earth | Borrowed a head start. Has been running from the Earth ever since, in a ring, and is always surprised to meet her. | Nobody yet. The hares do it themselves, on the farms and in the dunes. One line from Corrie would do |
 | 2 | **The Swallow** | Sun | Borrows a summer and brings it back every year, on the day. The only honest account of the twelve. | Ula's stitched tails, "so the swallows know you're kin". Aldous's bridge |
 | 3 | **The Two Stones** | Moon | Two friends borrowed one dream between them. Neither can pay it back alone. Only two stars, far apart. | The lagoon that never listened to one person. Ula went alone "and stood there like a post" |
 | | **Summer** | | | |
@@ -67,26 +67,35 @@ Everything below is a **proposal** until the creator says otherwise.
 | 6 | **The Heron** | Moon | Borrowed one quiet hour and is still in it. The Moon is too polite to mention it. | Dov: "He was here first and he's better at it" |
 | | **Autumn** | | | |
 | 7 | **The Axe** | Earth | Borrowed a forest. Left one tree in ten standing, as interest. | Hob's rule. Jonn, who wouldn't go round. Two thousand trunks in Fort Rostock's wall |
-| 8 | **The Duck** | Sun | Borrowed some warmth, said "back in a minute", and left with it. The only one who ever got away. | Chum: "A duck went under this morning without paying. I've got a description." |
+| 8 | **The Lantern** *(second round)* | Sun | Borrowed a light, to see somebody home. It's still up, because they haven't come. | Hesk: "I keep one lamp lit. Someone who has fallen a long way needs a thing to climb toward." |
 | 9 | **The Bell** | Moon | Borrowed a voice and mislaid it. It rings for whoever is next, and everyone is sure it's for somebody else. | The bell under Orris's floor, or out past the breakers. Ula: "it's ringing for somebody else" |
 | | **Winter** | | | |
-| 10 | **The Leaner** | Earth | Not a borrower. The Earth said she'd wait, and she did, and then she sent someone to lean on the door. | Fort Rostock's wall. Brin: "It leans for about an hour. Then it goes home." |
+| 10 | **The Bear** *(second round)* | Earth | Lies down every winter to pay the Earth back, and gets up every spring. The Earth says it doesn't count if you get up. | Tam: "She stood up, so I sat down, and we both felt better." Dov's bear "with a scar and a name" |
 | 11 | **The Kettle** | Sun | Borrowed one fire, to get through one night. Has been paying it back in tea ever since, to whoever comes in. | Mab's kettle, Orris's copper, and Petra's third helmet |
-| 12 | **Old Arrears** | Moon | Swallowed the purse with everybody's payments in it. So nobody is ever quite settled up, and the year ends owing. | Tarn's fish: "A debt like that is worth more alive." |
+| 12 | **The Wolf** *(second round)* | Moon | Borrowed a song, and sings it back to him every night to show it's being looked after. It's the wrong song. He's never said. | Marra: "Wolves are singing. They’re not very good, but they do mean it." |
 
-**The Leaner opens every winter,** the one you asked to come back at the same time each year. The Kettle keeps people going through the middle of it. Old Arrears is what's left over when the books close.
+**The Bear would open every winter,** the one you asked to come back at the same time each year. *Idea:* let the real bears keep the same date, and be gone from the woods while it stands there. Then somebody who watches bears can learn to read the sky.
 
-**Spares:** the Lantern (Hesk's lamp, for someone who has fallen a long way), the Old Bear (pays the Earth back by lying down all winter), the Moose, the Spoon (Ommet).
+**First round, 24 December.** The creator didn't like the Boot, the Duck, Old Arrears or the Leaner. The other eight stand for now, not confirmed one by one. The four that went were the most like jokes or riddles. What stayed is plain, old and a little sad, so the new four try to be that. The duck, the fish and whatever leans on Fort Rostock's wall are still in the game, just not in the sky.
 
-**Weak spots.** Three birds may be one too many. The Queen looks like a crown, so the hive has to be guessed. The Two Stones may be too easy to miss, which could also be the best thing about them.
+**Runners-up for the four places**
 
-**A thirteenth?** Tovin already mutters "Eleven, twelve. Where's thirteen?", and Oda says of her humming stones, "Two notes. If you hear a third, that's you." There could be room in the sky for one more account, with no figure in it: yours.
+| Place | Instead of | Other ideas |
+| --- | --- | --- |
+| Earth, spring | the Hare | **The Antlers:** the stag hands them back every winter and borrows a bigger pair every spring |
+| Sun, autumn | the Lantern | **The Sheaf:** borrowed one grain, brought back a hundred. The Sun says it's the Earth's, the Earth says it's the Sun's |
+| Earth, opening winter | the Bear | **The Antlers,** on the day they're handed back |
+| Moon, end of winter | the Wolf | **The Door:** the third one the Nobody knocked on, left open for whoever is next |
+
+**Weak spots.** The Queen looks like a crown, so the hive has to be guessed. The Two Stones may be too easy to miss, which could also be the best thing about them. Bear, wolf and hare are in real skies too. That makes them everybody's, but also the least surprising of the twelve.
+
+**A thirteenth?** Tovin already mutters "Eleven, twelve. Where's thirteen?", and Oda says of her humming stones, "Two notes. If you hear a third, that's you." There could be room in the sky for one more: the Nobody itself, in its hood, the first debt of all. Not as the twelfth, because Clan Lord's last sign is an ancient figure too.
 
 The sketches are in [accounts.json](art/lore/accounts.json), in the same form as the game's [zodiac.json](../game/data/zodiac.json), so a figure can be tried in the real sky once it's chosen. None is in the game.
 
 ## Still to talk about
 
-1. **The twelve figures.** Which stay, which go, and in what order.
+1. **The twelve figures.** Four were replaced once. Which stay, which go, and in what order.
 2. **Departing.** It is Clan Lord's mechanic. Creator, 24 December: revisit it here. What we have now is a hidden debt, asked by the font.
 3. **What replaces the moonstone,** now that healers have the Sun. Moonpool, the Moonstone Shrine and Pip's "The moon is laying eggs" hang on it.
 4. **The lock.** Whether choosing fighter or healer stops being permanent, so that people lean and mix. The creator raised it. *Recommended:* yes, with "you only have two hands" as the limit. It would undo [an earlier decision](vision.md#character-identity).
