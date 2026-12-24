@@ -145,8 +145,7 @@ func take_in() -> int:
 func unpack() -> int:
 	if not hurried and ResourceLoader.load_threaded_get_status(path)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		return WAIT
-	var scene = ResourceLoader.load_threaded_get(path)
-	stream.asked.erase(key)
+	var scene = ResourceLoader.load_threaded_get(path) if stream.asked.erase(key) else load(path)
 	if not scene is PackedScene:
 		push_error("Could not load workshop tile "+path)
 		failed = true

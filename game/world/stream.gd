@@ -164,6 +164,10 @@ func _exit_tree():
 	asked.clear()
 
 func place(key: Vector2i,scene):
+	if maker and maker.key==key:      # half made already (the picture tools)
+		maker.hurry()
+		settle()
+		return
 	if not scene is PackedScene:
 		push_error("Workshop tile %s is missing from this build." % Map.scene_path(key))
 		return

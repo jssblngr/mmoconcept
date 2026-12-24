@@ -15,7 +15,9 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.63 · Smoother roads.** The land ahead is made ready on another processor core, so entering new country hardly hitches. The game slows down while you use another program, to save heat and battery.
 
-**0.61 · Graphics settings.** System (Esc) has a Graphics page: full screen, borderless or a window, a resolution, a frame rate limit, and Low to Max detail. Entering new country hitches less.
+**0.62 · The lighthouse.** Climb it for the view. People in Pebblewick lose things and are glad to have them back. Healers carry a sun ember now, and there is a new way to become one: ask Sella.
+
+**0.61 · Graphics settings.** System (Esc) has a Graphics page: full screen, borderless or a window, a resolution, a frame rate limit, and Low to Max detail. Entering new country hitches less. Wrists no longer droop at a run.
 
 **0.60.2 · Only the new faces.** The painted faces have left the mirror. Whoever had one now has the same person, made anew.
 

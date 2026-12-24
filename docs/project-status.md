@@ -6,23 +6,68 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Begin the fix to build new ground on a second core, and slow the game down in the background."
 
-**On the branch `claude/affectionate-tesla-o6c6hl`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.63.0`; protocol 55, archive 16 and tile check `d7baca502e52` are unchanged. **Host and players update together.**
+**On the branch `claude/affectionate-tesla-o6c6hl`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. It includes all of 0.62. Version `0.63.0`; protocol 56, archive 17 and tile check `dc21e5a5193d` are those of 0.62. **Host and players update together.**
 
 - **New land is reckoned on another core and set down a few milliseconds a frame.** It stays out of sight until it is whole, and comes out the same as before.
 - **It was more than the ground.** The longest hitches were a cave's rock, the timbers of Fort Rostock, models loaded for the first time, and the hive's walls holding up every other load.
-- **Longest frame on three runs,** on a Linux PC without drawing: 47 ms to 22, 104 to 19, and 454 to 23.
+- **Longest frame on four runs,** on a Linux PC without drawing: 47 ms to 23, 104 to 14, 454 to 23, and 123 to 16 on the way to the lighthouse.
 - **In the background** it draws 30 times a second, or 15 when it can't be seen. The Graphics page can turn that off.
 
 **Mac playtest route (about 8 minutes, solo).**
+0. If you haven’t played 0.62 yet, copy your traveller first, [as described there](#062--the-lighthouse-small-needs-and-the-ember--24-december): 0.61 can’t open one that 0.62 or 0.63 has saved.
 1. In GitHub Desktop choose the branch, pull, let the import finish and press **F5**.
 2. Turn on **F3**. Press **F9**, choose **The Rostock timber mill**, let it settle, then run east along the road to Fort Rostock. Note the longest frame, and how it felt against 0.61.
 3. **F9** to **Ryebarrow**, run to the hive's mouth, go in and come out. Does the doorway hold still?
 4. Look at the edges of the view while you run. Does anything appear late?
 5. Click on another app for a while with the game still in sight, then cover it. Is the Mac cooler or quieter? Come back: is it smooth at once?
 
-**Two hitches are left on purpose.** A jump with F9, and an arrival, still load everything there at once. **Still to prove on the Mac:** the first time a new material is drawn, the graphics driver prepares it, and that can hitch too. It can't be measured here.
+**Hitches that are left.** A jump with F9, and an arrival, still load everything there at once. Each floor of the lighthouse costs about 50 ms the first time you climb to it. **Still to prove on the Mac:** the first time a new material is drawn, the graphics driver prepares it, and that can hitch too. It can't be measured here.
 
 [Checks](playtesting.md#063--smoother-roads) · [How it works](technical-architecture.md#063--tiles-made-on-another-core) · [Decision](decisions.md#063--smoother-roads)
+
+## 0.62 · The lighthouse, small needs and the ember · 24 December
+
+Healers move from the moonstone to a sun ember, by the creator’s decision. **How they come by one is a secret for players to find out.** It is on [the spoiler page](teachers.md#the-coal-and-the-lighthouse-062), with a [route for the Mac](teachers.md#a-playtest-route), and not on this one.
+
+**On `main` since 24 December, at the creator’s word.** Built and tested on Linux. Version `0.62.0`, protocol 56, archive 17, tile check `dc21e5a5193d`. **Host and players update together.** Once 0.62 has saved a traveller, 0.61 can’t open them. Nothing was tried on a Mac.
+
+| | |
+| --- | --- |
+| ![The bay from the gallery](art/lighthouse/deck-town.jpg) | ![The stars from the gallery](art/lighthouse/deck-stars.jpg) |
+
+- **A lighthouse on the bluff** northwest of the town: six floors, and a gallery where the view turns with you. The lamp doesn’t spoil the stars for whoever is up there. Inside, the land outside is out of sight, as in every house, until the last stair.
+- **[Small needs](art/needs/needs.jpg).** Eight people in Pebblewick are missing something each day of the world. You hear about it, find it or fetch it, and hand it over. Nothing is counted and nothing can be earned.
+- **The sun ember** is gold and white, in the palm of the left hand. Healing works exactly as it did, and [glows gold](art/lighthouse/healing-glow.jpg) now, not blue.
+- **It goes dark when its Healer departs,** until it is lit again. Another Healer can light it from theirs.
+- **A new way to become a Healer.** It begins with Sella, takes about half an hour, and can be done alone or with a friend.
+- **Nobody is stuck.** Healers keep everything. Whoever was half way through the old trial asks Sella and loses nothing.
+- **Moonpool** is all still there, and nobody needs it to become a Healer.
+
+**Mac playtest route (about 8 minutes, solo).** The longer one, with the secret in it, is on the spoiler page.
+0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Without the copy that traveller can’t go back to 0.61.
+1. In GitHub Desktop pull `main`. Open Godot, let the import finish and press **F5**.
+2. Stand about in the town and listen. Find one thing, fetch another from somebody, and hand both over. The bottom of the satchel (**I**) says what you have.
+3. Walk to the lighthouse from the signpost on the North Beach road, or press **F9**. Climb to the gallery and walk round the rail, by day and at night (**T** skips an hour).
+4. Load an old Healer. Is anything missing? Heal somebody.
+
+**To judge.** Is finding things a chore, or a reason to look about? Is the ember too small to see at your usual distance? Can you see the gold glow well enough on sunny grass? How is the frame rate on the gallery, by day and at dusk?
+
+## Running arms · 24 December
+
+**Creator direction.** "When running, with almost all races - they have a bug where their forearm and wrist point down. We need to straighten that to make it look more natural." Shown three ways to treat the sword hand: "same fix as the empty hand looks better".
+
+![Everybody running, before and after](art/characters/running-arms.jpg)
+
+- **Hands go on in the line of the forearm** at a run, for all fourteen painted bodies and the hooded traveller. The forearm in front comes up past level.
+- **The sword arm too,** so the blade stands upright as that arm comes forward.
+- **A bow leans outward** at a run. It would have crossed the face otherwise.
+- **Unchanged:** walking, standing, fighting, the torch and the moonstone. So are saves, the protocol and the version, 0.61.0: anybody already on 0.61.0 can play with anybody who has this.
+
+**On `main` since 24 December, for playtest.** Built and tested on Linux, not yet tried on a Mac.
+
+**Mac playtest route (2 minutes, solo).** Run with the sword drawn, then press **G** and run without it. Turn hard and stop. Do the same as a Dwarf, a Knott and a Frosk, then with the practice bow in the archery yard. *To judge:* is the sword too upright? Do the arms swing enough, or too much? The walk still has a milder droop, about 20 to 35°. Should it go too?
+
+[Cause and checks](playtesting.md#running-arms)
 
 ## 0.61 · Graphics settings · 24 December
 

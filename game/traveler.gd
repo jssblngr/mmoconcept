@@ -86,6 +86,8 @@ func mount():
 	hood_cloth = null
 	mantle_cloth = null
 	if painted:
+		ember = Ember.put_in(skeleton.get_node("Moonstone"))
+		Ember.warm(ember,ember_heat)
 		if Painted.has_cape(painted):
 			cape_cloth = Painted.cape(painted,skeleton)
 		if Painted.has_hood(painted):
@@ -190,6 +192,7 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		if tool:
 			raise_tool(dt)
 		if bow:
+			roll_bow(run*moving)
 			raise_bow(dt)
 			Painted.left_fist(self)
 		if acting:
@@ -327,6 +330,16 @@ func stature() -> float:
 
 func strides() -> Array:
 	return Painted.CAST[painted].gait if painted else Character.GAIT[body]
+
+# What is in the palm: an ember, or for a Traveller on the way to one the coal
+# it is lit from (ember.gd). heat 0 a black coal, 1 an ember.
+const Ember = preload("res://ember.gd")
+var ember := []              # its looks
+var ember_heat := 1.0
+func warm_ember(heat: float):
+	if absf(heat-ember_heat)>.004 or (heat!=ember_heat and heat in [0.0,1.0]):
+		ember_heat = heat
+		Ember.warm(ember,heat)
 
 func holding_stone() -> bool:
 	return stone_wanted if painted else stone_hand!=null and stone_hand.visible
@@ -838,16 +851,8 @@ func fit_stone():
 		size *= .50
 	palm.scale = Vector3.ONE*size
 	palm.visible = not fern_preview or Fern.can_show("Moonstone",grip.L)
-	var mount_ring: MeshInstance3D = palm.get_child(0)
-	mount_ring.rotation.x = item.tilt if fern_preview else 1.05
-	mount_ring.mesh.inner_radius = (item.band_mm-item.wire_mm)*.002 if fern_preview else .049
-	mount_ring.mesh.outer_radius = (item.band_mm+item.wire_mm)*.002 if fern_preview else .063
-	var gem: MeshInstance3D = palm.get_child(1)
-	gem.scale = Vector3.ONE*(item.radius_mm*.004 if fern_preview else .09)
-	gem.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL if fern_preview else BaseMaterial3D.SHADING_MODE_UNSHADED
-	gem.material_override.emission_enabled = fern_preview
-	gem.material_override.emission = Color("227e88")
-	gem.material_override.roughness = .23
+	var gem: MeshInstance3D = palm.get_child(0)
+	gem.scale = Vector3.ONE*(item.radius_mm*.002/.05 if fern_preview else 1.0)
 
 func show_stone(equipped: bool):
 	if painted:
@@ -867,13 +872,13 @@ func show_stone(equipped: bool):
 	# The stone is sized to the hand that holds it.
 	var palm := Node3D.new()
 	stone_hand.add_child(palm)
-	var ring := TorusMesh.new()
-	ring.inner_radius = .049
-	ring.outer_radius = .063
-	ring.rings = 20
-	ring.ring_segments = 6
-	ornament(ring,Vector3.ZERO,Vector3.ONE,"ffc665",palm).rotation.x = 1.05
-	ornament(SphereMesh.new(),Vector3.ZERO,Vector3.ONE*.09,"73fff3",palm)
+	var gem := MeshInstance3D.new()
+	gem.mesh = Ember.bare(.05)
+	gem.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ember = Ember.looks(ember_heat)
+	for i in 2:
+		gem.set_surface_override_material(i,ember[i])
+	palm.add_child(gem)
 	fit_stone()
 
 # ------------------------------------------------------------ a torch in hand
@@ -1067,6 +1072,18 @@ func raise_bow(dt: float):
 	var fingers: Vector3 = (left*bow.transform).affine_inverse()*(right*fist())
 	bow.draw_to(fingers,amount if bow_drawn>=0 else 0.0,bow_loaded)
 
+# At a run the forearm rolls outward, so that the bow leans away from the face
+# as that arm swings forward. Most of the turn is the elbow's, as in roll_arm.
+const BOW_ROLL := 25.0         # degrees
+
+func roll_bow(amount: float):
+	var hand := skeleton.find_bone("HandL")
+	var elbow := skeleton.get_bone_parent(hand)
+	var forearm := -skeleton.get_bone_rest(hand).origin.normalized()
+	var turn := deg_to_rad(BOW_ROLL)*amount
+	skeleton.set_bone_pose_rotation(elbow,skeleton.get_bone_pose_rotation(elbow)*Quaternion(forearm,turn*.6))
+	skeleton.set_bone_pose_rotation(hand,Quaternion(forearm,turn*.4)*skeleton.get_bone_pose_rotation(hand))
+
 func turn_bone(bone: int,to: Quaternion,amount: float):
 	skeleton.set_bone_pose_rotation(bone,skeleton.get_bone_pose_rotation(bone).slerp(to.normalized(),amount))
 
@@ -1080,14 +1097,24 @@ var halo: MeshInstance3D
 var rim: ShaderMaterial
 var glow_strength := 0.0
 
+# An ember's healing is gold, the font's water is blue (0.62). Whoever poses the
+# figure says which it is; a glow that is only fading keeps its colour.
+const GILT := Color("ffd27a")
+const WATER := Color("62dfff")
+var from_water := false
+var _watered := false
+var _mending := 0.0
+
 func show_mending(remaining: float):
+	var fed := remaining>0 and remaining>=_mending
+	_mending = remaining
 	if not ripple:
 		var ring := TorusMesh.new()
 		ring.inner_radius = .43
 		ring.outer_radius = .475
 		ring.rings = 28
 		ring.ring_segments = 5
-		ripple = ornament(ring,Vector3.UP*.08,Vector3.ONE,"62dfff",self)
+		ripple = ornament(ring,Vector3.UP*.08,Vector3.ONE,"ffd27a",self)
 		ripple.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		ripple.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		halo = MeshInstance3D.new()
@@ -1101,6 +1128,11 @@ func show_mending(remaining: float):
 		add_child(halo)
 		rim = ShaderMaterial.new()
 		rim.shader = preload("res://art/healing_rim.gdshader")
+	if fed and from_water!=_watered:
+		_watered = from_water
+		ripple.material_override.albedo_color = WATER if _watered else GILT
+		for look in [halo.material_override,rim]:
+			look.set_shader_parameter("water",float(_watered))
 	var strength := smoothstep(0,.21,remaining)
 	var tall := stature()
 	halo.scale = Vector3(lerpf(1,tall,.6),tall,1)

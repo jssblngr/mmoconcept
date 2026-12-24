@@ -35,7 +35,8 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58.1 · movement | "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying." No key stops a runner since 0.59.1, and P changes places at a run. Not yet tried by the creator. |
 | 0.59 · weather | On the M1 Air: "The performance is still great." "Rain, wind, and snow all sound great!" "Early spring trees should just have buds." Asked what becomes of somebody on a wide lake, or on an island in it, when the ice melts. Both are answered in the same version. Not yet seen by the creator. |
 | 0.60 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.60. Not yet confirmed on the Mac. |
-| 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." The steps were made again: longer, brighter, about 5 dB louder, six instead of four. Measured, not yet heard in the game by the creator. |
+| 0.60.2 · running arms | "When running, with almost all races - they have a bug where their forearm and wrist point down." Of the ways to treat the sword hand: "same fix as the empty hand looks better". [Corrected for every body](#running-arms). Chosen from renders, not yet seen on the Mac. |
+| 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." Then: "Almost musical. It should just be a splash, 'psh' sound. No 'ker plunk ker plunk' with it." Then, of plain noise: "more like running through crunchy snow. Need to sound a bit more wet." It did measure almost the same as the step in snow. The steps are now cut from recorded splashes, in three versions. The creator chose the light one from clips. Not yet reported on in the game. |
 
 ## Automated baseline
 
@@ -1341,6 +1342,43 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.62 · The lighthouse, small needs and the ember
+
+**Spoilers in this section.**
+
+**Change.** The lighthouse, what people are missing, the coal, the lighting, and the ember in place of the moonstone. Protocol 56, archive 17. [Status and route](project-status.md#062--the-lighthouse-small-needs-and-the-ember--24-december).
+
+**New checks.** Run them from `game/` like the others. **Spoilers in all of them.**
+
+| Run | What it covers |
+| --- | --- |
+| `tests/lighthouse.gd` | Every floor and stair walked, up and down. The gallery’s view and steering. The lamp and the stars |
+| `tests/needs.gd` | The lot over 400 days: eight a day, everybody’s turn, never the same thing twice running. Every place walked to from the font. Two travellers doing the same good turn. A client asking for what it may not have. Midnight, twice. Old and damaged saves. Every line short enough to read |
+| `tests/ember.gd` | The coal from cold to awake. The lighting by two people who really walk it, a little late, and by one with the keeper. Straying, cloud, rain and night. A cold coal, no coal, two coals, the fallen and the gone. Old saves half way through the old trial. What a client is told |
+| `tests/moonstone.gd`, rewritten | The two stones, the tide and Pip’s hill work, and make nobody anything |
+| `sh tools/ember.sh` | A real server and two real clients: one stands in the light, the other holds the glass, each going only by what their own client is told. Then an ember that goes dark and is lit from another’s. About 80 seconds. `NETEM="90 30 0.03"` for a bad line |
+| `tests/indoors.gd`, more of it | The five rooms of the tower are shut in like any house’s, and the gallery isn’t |
+
+To take pictures: `tests/lighthouse_views.gd`, `tests/needs_views.gd` and `tests/ember_views.gd`.
+
+**Measured.** Two people took 63 seconds to light a coal, walking with a delay of 0.4 s. On a fair day the glass was covered 24% of the time, for 90 s at the longest. Over the years the Sun reaches it in 67% of the usable hours.
+
+**Linux, Godot 4.7.2, isolated saves, 0 failures at the end:** lighthouse, needs, ember, moonstone, the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), content, weather, care, raising, training, teachers, first ranks, untraining, lagoon, mayors_house, tavern, folk, night, new_stars, satchel, guise, wire, atlas, signs, landmarks, chunking, departure, identity, pace, outlook, leaks, workshop, accounts, sharing, select, chat, archery, system, voyage, delivery, facing, toll, ways, creatures, wild, danger, hive, group, balance, fishing, felling, forge, muse, landscape, blows, doorway, granary, stride, water, roads, hearths, hands, smooth, character_studio, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/snow.sh`. The seeded replay plays out as before.
+
+**Failing before and after, in the same words:** walls, relief, expedition and west. They look for things in the land of before 0.42.
+
+**Found by the suites and mended.** The keeper stood too near the bench to be walked up to from the north. Lost things took the places in the grass that are kept for creatures. The ember’s glow would have shown as a pale square in driving snow. The life test pressed **E** beside Orris and picked up what was lying there.
+
+**The world was generated twice** from the same source and came out the same, but for `7_20`, whose parts are numbered differently each time.
+
+**Joined to `main` on top of 0.61, 24 December.** 58 suites with 0 failures on Linux, among them the seven gameplay suites, life, shared, online, snow, group and balance, and after the last bake the 16 it touches once more. Two real clients lit the coal in 63 seconds with `sh tools/ember.sh`, on the branch also with 90 ms of delay, 30 ms of jitter and 3% of messages lost.
+
+**New since the branch.** The tower's rooms are shut in like those of every other house, and the dark lifts on the last stair, where the sea opens up. The hall counts as under a roof, the gallery doesn't. The [travel map](world-map.md) is drawn again, with the lighthouse on it.
+
+**Not tested.** Nobody has walked any of this with a mouse.
+
+**Nothing tried on a Mac or on Windows.** Software drawing in 1280 × 720 needed 365 to 424 draws and 0.8 to 0.9 million triangles on the gallery facing the town. The hall of the tower needs 119 and 0.29 million, so the gallery is the place to watch the frame rate.
+
 ## 0.60 · Plash's mirror
 
 **Change.** Colours, coats and markings chosen aboard ship, saved and seen by others. New head sizes, and level Halfling faces. Version 0.60.0, protocol 53, archive 16. [Status](project-status.md#060--plashs-mirror--24-december) · [How it works](looks.md).
@@ -1765,32 +1803,40 @@ The heaviest view is the same one as before and costs the same. New wood costs w
 
 ## 0.63 · Smoother roads
 
-**Change.** New land is made ready on another core and set down a little a frame, and the game slows down in the background. Protocol 55, archive 16 and the tile check are unchanged. [Status](project-status.md#063--smoother-roads--24-december) · [How it works](technical-architecture.md#063--tiles-made-on-another-core).
+**Change.** New land is made ready on another core and set down a little a frame, and the game slows down in the background. Protocol 56, archive 17 and the tile check are those of 0.62. [Status](project-status.md#063--smoother-roads--24-december) · [How it works](technical-architecture.md#063--tiles-made-on-another-core).
 
 **Linux, Godot 4.7.2, isolated saves.** One new suite and two longer ones, 0 failures:
 
 | Suite | Checks |
 | --- | --- |
-| `tests/tiles.gd`, headless and with a display | Seven kinds of tile (fort, hive mouth, cave, town, fields, harbour, hive) made both ways and held against each other: every node, mesh, tree and stalk, and what blocks. Hurried and given up after each of many steps, with nothing left behind. A neighbour that loads meanwhile, a damaged file, a run past new tiles with none late, half made or two in a frame, and the far side of a doorway. Four mistakes put in on purpose were each found. |
+| `tests/tiles.gd`, headless and with a display | Eight kinds of tile (fort, hive mouth, cave, town, lighthouse, fields, harbour, hive) made both ways and held against each other: every node, mesh, tree and stalk, and what blocks. Hurried and given up after each of many steps, with nothing left behind. A neighbour that loads meanwhile, a damaged file, a run past new tiles with none late, half made or two in a frame, and the far side of a doorway. Four mistakes put in on purpose were each found. |
 | `tests/display.gd` | What the game is held to behind another program and out of sight, that a lower limit stays, and that it is remembered. With a display, a window really minimised: 15 frames a second, the world still at 60 steps, and back. |
 | `tests/system.gd` | The new row on the Graphics page. |
 
-**Also 0 failures on the finished change:** route, combat, traveler, hunt, replay, settlement, respawn, identity, doorway, indoors, workshop, chunking, voyage, guise, night, weather, thunder, accounts, sharing, select, hive, lagoon, leaks, roofs, hearths, water, outlook and smooth, with `life.sh`, `shared.sh` and `online.sh`. `online.sh` gave up once while three other suites ran, because the server took 41 s to start and it waits 40. The server starts as fast as before, in 10 s. `tests/relief.gd` fails the same 18 checks before and after: like `tests/west.gd`, it describes the old, smaller map.
+**Joined with 0.62 and run again, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, identity, doorway, indoors, workshop, chunking, voyage, guise, night, weather, thunder, accounts, sharing, hive, lagoon, leaks, roofs, hearths, water, outlook, smooth, lighthouse, needs, ember, moonstone, departure, landmarks, atlas, signs, tavern, mayors_house, wild, creatures, group and select, with `life.sh`, `shared.sh`, `online.sh`, `ember.sh` and `snow.sh`. `tests/relief.gd` fails the same 18 checks as in 0.61: like `tests/west.gd`, it describes the old, smaller map.
 
-**Entering new country.** Three runs at 24 m/s, four times a traveller's, frame by frame without drawing, on four cores:
+**Found by running them.** Joining the two broke the far woods seen from the lighthouse, without a conflict in Git: `farland.gd` asked `stand.gd` for a tree in the old way. `shared.sh` and `ember.sh` caught it. The outside of the tower cost 64 ms as it came into range, and is now made once.
+
+**Not explained.** In two batches the server that `online.sh` starts took over 70 s to listen, and the script waits 40. After that it started in 9 to 14 s in 24 tries under the same load, 0.61 and 0.63 alike, and `online.sh` passed each time.
+
+**Entering new country.** Four runs at 24 m/s, four times a traveller's, frame by frame without drawing, on four cores:
 
 | Run | | Longest | Over 16 ms | Over 33 ms | Lost in long frames |
 | --- | --- | --- | --- | --- | --- |
 | North through the woods, 36 tiles | 0.61 | 47 ms | 29 | 3 | 220 ms |
-| | 0.63 | 22 ms | 7 | 0 | 23 ms |
+| | 0.63 | 23 ms | 4 | 0 | 12 ms |
 | To Fort Rostock, 15 tiles | 0.61 | 104 ms | 13 | 2 | 221 ms |
-| | 0.63 | 19 ms | 3 | 0 | 6 ms |
+| | 0.63 | 14 ms | 0 | 0 | 0 ms |
 | To the hive's mouth and past, 33 tiles | 0.61 | 454 ms | 36 | 11 | 998 ms |
-| | 0.63 | 23 ms | 4 | 0 | 11 ms |
+| | 0.63 | 23 ms | 5 | 0 | 23 ms |
+| To the lighthouse and past, 22 tiles | 0.62 | 123 ms | 23 | 8 | 444 ms |
+| | 0.63 | 16 ms | 0 | 0 | 0 ms |
 
 A run varies: 0.61 took 156 ms at the hive's mouth another time, and 88 at the fort. The frame in the middle took as long before as after, 2.1 and 2.2 ms side by side.
 
-**Looked at in renders,** 0.61 and 0.63 side by side after walking there: the well yard at Fort Rostock, the hive's mouth, the wood below Cedarhearth, a meadow, a marsh, the fields west of the farms and the pier at Pebblewick.
+**Looked at in renders,** 0.61 and 0.63 side by side after walking there: the well yard at Fort Rostock, the hive's mouth, the wood below Cedarhearth, a meadow, a marsh, the fields west of the farms and the pier at Pebblewick. The gallery of the lighthouse, by day and at dusk, against 0.62.
+
+**Left as it is.** Each floor of the lighthouse takes 40 to 55 ms to make, the first time somebody climbs to it.
 
 **Still for the Mac:** the longest frame while running, the first time each new material is drawn, whether anything appears late, and whether the background setting is felt in heat and battery.
 
@@ -2095,3 +2141,16 @@ Linux, Godot 4.7.2, 22 December 2026.
 
 **Not confirmed.** Mac appearance and frame pacing. On the Mac, press N to the male Elf, run, turn hard and stop, then press H and repeat. Do the same with a Dwarf and a Halfling, and swing at a rat with the hood up.
 
+## Running arms
+
+**The cause.** The Run clip was made for a hand that always holds a sword (`gait` in [characters.py](../tools/characters.py)). The wrist bends down about 40° to cancel the shoulder and elbow and keep the blade level. All fourteen painted figures and the hooded traveller were given that same hand motion, to a tenth of a degree, whether or not they hold anything. The body's lean and the far backswing also left the forearm 30 to 40° below level on average.
+
+**The correction** is `raise_run` in [painted.gd](../game/painted.gd), once for each figure as it loads. `roll_bow` in [traveler.gd](../game/traveler.gd) turns a carried bow 25° outward at a run.
+
+**Linux, Godot 4.7.2, 24 December 2026.** 0 failures before and after in route, combat, traveler, hunt, replay, settlement, respawn, life, night, guise and character studio, and after it in archery and shared. Shared failed once at “two travelers ready” with eleven suites running beside it, and passed alone. Character studio has new checks for the wrist, the forearm and the bow on every figure. They fail on the old run. After joining 0.61.0, 0 failures again in all of these but hands, and in system, display and chunking. The hands suite fails one check with or without this change: a busy snapshot is 1,399 bytes, too big for one datagram.
+
+**Measured over a run, on all fifteen figures.** The largest angle between forearm and hand was 42 to 58° and is 10°. The sword comes no nearer the head than 4 cm. Without the outward roll the bow touched nine heads. With it, two near-touches (under 1.5 cm) remain, both on the Frosk woman, against fifteen on the torso and legs before any of this.
+
+**Looked at in rendered stills:** all fifteen from the side and both quarters with empty hands, three of them with sword, torch, moonstone and bow, and a film at the game's camera angle.
+
+**Needs the Mac.** How it looks in motion at the usual distance, and in a fight.

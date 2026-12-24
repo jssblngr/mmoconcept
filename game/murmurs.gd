@@ -16,6 +16,10 @@ func build(owner_coast):
 func say(id: String,line: String):
 	if not coast.neighbors.actors.has(id):
 		return
+	# Called up through the floors of the lighthouse (sunglass.gd).
+	if coast.motion.storey>0 and id==coast.Coal.DATA.keeper.resident:
+		coast.fight.log_event("From below: “%s”" % line)
+		return
 	if not bubbles.has(id):
 		var bubble := Speech.new()
 		add_child(bubble)

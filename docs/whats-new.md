@@ -11,6 +11,17 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **You can turn that off.** On the Graphics page, set **In the background** to **Full speed**, for example to run two travelers side by side.
 - **Host and players update together.**
 
+## 0.62 · The lighthouse · 24 December 2026
+
+![The bay from the lighthouse gallery](art/lighthouse/deck-town.jpg)
+
+- **A lighthouse stands northwest of Pebblewick.** Climb it. The view from the top turns with you as you walk round, and by night there is nothing between you and the stars.
+- **People in Pebblewick lose things.** Listen, or ask, and bring them what they are missing. It is something else every day, and everybody can help.
+- **Healers carry a sun ember** in the palm of the left hand. It mends exactly as the moonstone did, in gold light and no longer blue. Healers you already have keep everything.
+- **Depart, and it goes dark** until it is lit again. Another Healer can do that by pressing close. Being raised doesn’t put it out.
+- **There is a new way to become a Healer.** Ask Sella. It no longer takes three of you.
+- **Moonpool is still there,** and so is whatever it does.
+
 ## 0.61 · Graphics settings · 24 December 2026
 
 ![The Graphics page of the System window](art/system/graphics.jpg)
@@ -21,6 +32,8 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Frame rate.** Hold it to 30 or 60, follow your display, or set no limit.
 - **Level of detail.** Low, Medium, High or Max. Max is the game as it was.
 - **Fewer hitches as you enter new country.** The land ahead is now set down in smaller steps.
+- **Everybody runs better.** Wrists no longer droop, and the forearms swing up in front, with or without a sword or a bow.
+- **Puddles sound like water,** and no longer like a tune.
 - **Lightning flashes stay off** if you turned them off. They used to come back at the next start.
 - **Host and players update together.**
 

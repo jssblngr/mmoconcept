@@ -1,5 +1,5 @@
 {
- "about": "Recipe for game/audio. The moonstone sounds (care, raise) are synthesised; every other source is CC0 1.0 as shown on its own OpenGameArt page (checked 2026-12-17). Rebuild with: python3 tools/sounds.py. Originals are cached outside the repository.",
+ "about": "Recipe for game/audio. The ember's sounds (care, raise) are synthesised; every other source is CC0 1.0 as shown on its own OpenGameArt page (checked 2026-12-17). Rebuild with: python3 tools/sounds.py. Originals are cached outside the repository.",
  "fetched": "2026-12-17",
  "sources": {
   "park_wind": {
@@ -1178,7 +1178,7 @@
    "channels": 1,
    "volume_db": -17,
    "pitch": 0,
-   "describe": "Moonstone care in progress: a low, slow wub-wub-wub, almost a hum, with something far off drifting over it.",
+   "describe": "An ember mending somebody: a low, slow wub-wub-wub, almost a hum, with something far off drifting over it.",
    "loudness": "integrated",
    "target_lufs": -20,
    "files": [
@@ -1218,7 +1218,7 @@
    "channels": 1,
    "volume_db": -15,
    "pitch": 0,
-   "describe": "A fallen traveller rises by moonstone: the same voice in three widening wubs that climb an octave.",
+   "describe": "A fallen traveller is raised by an ember: the same voice in three widening wubs that climb an octave.",
    "loudness": "momentary",
    "target_lufs": -16,
    "files": [

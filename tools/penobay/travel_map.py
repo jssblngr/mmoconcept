@@ -312,6 +312,7 @@ def annotate(world, data, walked, size, secrets):
     text((4640,6170),"Logging camp",anchor="rm",dx=-20)
     text((1620,4520),"North Farms")
     text((1640,3330),"South Farms")
+    text((1066,4284),"Lighthouse",28,dy=-34)
     text((1440,6070),"Moonpool Basin",30,(200,232,255),dy=-74,face="Serif-Bold")
     text((5560,7050),"Keg Lake",32,(200,232,255),face="Serif-Bold")
     text((5350,6060),"Talon Bend",32,(200,232,255),face="Serif-Bold")

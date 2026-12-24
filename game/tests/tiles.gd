@@ -21,7 +21,7 @@ class Fake extends Node:
 	var vista = null
 
 # A fort, the way into the hive, the cave of the Wickless, fields, a harbour, a town, and down in the hive.
-const PLACES := {"fort":Vector2i(28,21),"hive mouth":Vector2i(9,25),"cave":Vector2i(7,21),"town":Vector2i(7,20)}
+const PLACES := {"fort":Vector2i(28,21),"hive mouth":Vector2i(9,25),"cave":Vector2i(7,21),"town":Vector2i(7,20),"lighthouse":Vector2i(5,22)}
 
 var failures := 0
 var drawn := DisplayServer.get_name()!="headless"
@@ -327,6 +327,19 @@ func on_the_way():
 	await process_frame
 	check(stream.get_child_count()==0,"nor stays")
 	stream.coverage_changed.disconnect(told_of)
+	# Somebody else (the picture tools) puts down the very tile that is half made.
+	fake.motion.point = from
+	stream.update(from)
+	while stream.maker==null or stream.maker.tile==null:
+		stream.update(from)
+		await process_frame
+	var key: Vector2i = stream.maker.key
+	stream.place(key,load(Map.scene_path(key)))
+	check(stream.maker==null and stream.shown.has(key) and stream.shown[key].visible,"put down by another hand, it is finished")
+	check(stream.get_child_count()==stream.shown.size(),"and is there once")
+	fake.motion.point = far
+	stream.update(far)
+	await process_frame
 	# Leaving the game with one half made.
 	fake.motion.point = from
 	stream.update(from)

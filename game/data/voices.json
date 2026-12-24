@@ -163,7 +163,7 @@
 		"spring": {
 			"any": [
 				"Breathe out first. Everyone forgets that half.",
-				"I was listening to the pipe under the shrine. It was saying something rude, I think.",
+				"I was listening to the pipe under the porch. It was saying something rude, I think.",
 				"You have more left than you believe. You’re also spending it faster than you believe."
 			],
 			"dawn": [
@@ -182,6 +182,20 @@
 			"hurt": [
 				"You’re running on the bottom of the jug. Mend first. Learn after."
 			]
+		},
+		"keeper": {
+			"any": [
+				"I’ve done the wood. It’s by the door. It’s also behind the door, and round the side.",
+				"It’s never once gone out. That isn’t natural. Everything goes out.",
+				"They said it looks after itself. So does a cat, and I wouldn’t leave a cat in charge of ships.",
+				"You might bring me a log, if you’re passing one. There’s only the stove to burn it in, and that’s hardly a fire. I’d just like to hold it.",
+				"It was the fire that kept me young. You’d not think I was ever young. I was, right up until they took it out."
+			],
+			"dawn": ["I got up in the night to feed it. It doesn’t need feeding. I stand there. We look at each other."],
+			"day": ["It’s eating. You can tell. The floor goes warm.", "I’ve chopped today’s. I’ve chopped tomorrow’s. I might just do a little of next week’s."],
+			"dusk": ["Here it comes. Nobody’s lit it. Nobody’s touched it. Look at that. Horrible."],
+			"night": ["I came down to see to the fire. There isn’t one. I come down every night.", "Listen. Nothing. A fire talks to you. That thing just looks."],
+			"hurt": ["You’re bleeding on my floor. Sella’s across the bay. The warm spot’s good for knees, but you’ll want more than that."]
 		},
 		"hospice": {
 			"any": [
@@ -1087,7 +1101,7 @@
 		},
 		"master": {
 			"Where are the specialists?": [
-				"Kest and Orla drill Fighters in the yard. Ena and Tovin keep Healers near the shrine. In the evening you’ll find most of them warm somewhere."
+				"Kest and Orla drill Fighters in the yard. Ena and Tovin keep Healers by {bellward}. In the evening you’ll find most of them warm somewhere."
 			]
 		},
 		"guard": {
@@ -1144,7 +1158,7 @@
 			]
 		},
 		"moonwright": {
-			"How do you grow a stone?": [
+			"How do you hatch a moon egg?": [
 				"You start with a small dark and keep it company. Salt helps. Singing helps, if it’s bad enough. One day it hums back."
 			]
 		},
@@ -1249,15 +1263,16 @@
 		}
 	},
 	"asides": {
-		"quay": ["Where did I put the wax?", "That’s not a tear. That’s a feature.", "Over, under, over, ow."],
+		"quay": ["That’s not a tear. That’s a feature.", "Over, under, over, ow."],
 		"ash": ["A bit more sun. Come on. A bit more.", "There. Now that’s a red."],
 		"care": ["No coins, please. It isn’t that sort of font.", "In you go, little pear.", "You’re humming again. No, not you. The water."],
 		"master": ["Boots. It’s always the boots.", "One more lap never hurt anybody. Well. Once."],
 		"guard": ["Lamp. Gate. Lane.", "Who left that open?", "Heel, then toe."],
 		"captain": ["Crooked rail. Again.", "I could hear that stance from here."],
 		"spring": ["Out, then in. Out, then in.", "Deeper than yesterday."],
+		"keeper": ["It’s too easy. That’s what’s wrong with it.", "Up. Down. Up. Forty years.", "I’ll just do a few more logs.", "Somebody’s paying."],
 		"hospice": ["Eleven, twelve. Where’s thirteen?", "I’ll sit down in a minute."],
-		"host": ["Who’s moved the short stool?", "Come on, you old kettle.", "That’s not rats. That’s atmosphere."],
+		"host": ["Come on, you old kettle.", "That’s not rats. That’s atmosphere."],
 		"factor": ["Carry the two. No. Drop the two.", "Barley, barley, that’s not barley."],
 		"loom": ["Beetles. It has to be beetles.", "Who hemmed this? Oh. I did."],
 		"reed": ["Not yet. A little longer in the salt.", "There it goes again."],
