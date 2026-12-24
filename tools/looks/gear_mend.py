@@ -29,8 +29,7 @@ ODD = {
     "halfling_f": dict(cover=.045, reach=.045, also=[((.0, .80, .0), (.12, .95, .2))]),
 }
 # As in game/face.gd NECKS, which says what they are.
-NECKS = {"halfling_f": dict(top=.858, to=.788, front=-.040, back=.080, side=.062, x=.006, z=.0, low=.012)}
-RINGS = 14
+NECKS = {"halfling_f": dict(start=.940, join=.862, to=.788, top=(.045, .061, .050), collar=(.034, .068, .064), x=.006, z=.0, low=.036)}
 TURNS = 48                                               # how finely heights are told round the neck
 
 
@@ -110,30 +109,21 @@ def smooth(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-def let_out(p, held, top, to, front, back, side, x, z, low):
-    """A neck's outline drawn anew over a shirt (game/face.gd let_out()). held: how much of each place follows the chest."""
-    tall = (top - to) / (RINGS - 1)
-    ring = np.floor((p[:, 1] - to) / tall + .5).astype(int)
-    ok = (held >= .5) & (ring >= 0) & (ring < RINGS)
-    a, c = np.abs(p[:, 0] - x), p[:, 2] - z
-    reach = np.zeros((RINGS, 3))
-    near = ok & (a < .022)
-    np.maximum.at(reach[:, 0], ring[near], -c[near])
-    np.maximum.at(reach[:, 1], ring[near], c[near])
-    np.maximum.at(reach[:, 2], ring[ok], a[ok])
-    for way in range(3):
-        for r in [*range(1, RINGS), *range(RINGS - 2, -1, -1)]:
-            if reach[r, way] < .012:
-                reach[r, way] = max(reach[r - 1, way] if r else 0, reach[min(r + 1, RINGS - 1), way])
-    collar, jaw = np.array([z - front, back - z, side]), reach[-1]
-    much = smooth(top, to, p[:, 1])
-    up = np.clip((p[:, 1] - to) / tall, 0, RINGS - 1.001)
-    r = up.astype(int)
-    was = np.maximum(reach[r] + (reach[r + 1] - reach[r]) * (up - r)[:, None], .012)
-    out = 1 + ((jaw + (collar - jaw) * much[:, None]) / was - 1) * (held * smooth(top + .012, top - .006, p[:, 1]))[:, None]
-    under = 1 - .45 * smooth(to, to - .030, p[:, 1]) * held
-    deep = np.where(p[:, 2] < z, out[:, 0], out[:, 1]) * under
-    return np.stack([x + (p[:, 0] - x) * out[:, 2] * under, p[:, 1] - low * held * (1 - much) - low * (1 - held), z + c * deep], 1)
+def let_out(p, held, start, join, to, top, collar, x, z, low):
+    """A new neck over a shirt, a shaped tube (game/face.gd let_out()). held: how much of each place follows the chest."""
+    neck = np.maximum(held, smooth(start + .012, start - .022, p[:, 1]) * smooth(z - .030, z + .004, p[:, 2]))[:, None]
+    much = smooth(start, to, p[:, 1])
+    wide = np.array(top) + (np.array(collar) - top) * much[:, None]
+    wide = wide * (1 - .45 * smooth(to, to - .030, p[:, 1]))[:, None]
+    way = p[:, [0, 2]] - (x, z)
+    way = way / np.maximum(np.linalg.norm(way, axis=1), 1e-9)[:, None]
+    deep = np.where(way[:, 1] < 0, wide[:, 0], wide[:, 1])
+    r = 1 / np.sqrt((way[:, 0] / wide[:, 2]) ** 2 + (way[:, 1] / deep) ** 2)
+    r = np.maximum(r, np.hypot(p[:, 0] - x, p[:, 2] - z)) * (1 - held) + r * held
+    new = np.stack([x + way[:, 0] * r, p[:, 1], z + way[:, 1] * r], 1)
+    out = p + (new - p) * neck
+    out[:, 1] -= low * held * smooth(to, join, p[:, 1]) + low * (1 - held)
+    return out
 
 
 def necks(body):

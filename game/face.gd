@@ -182,14 +182,14 @@ static func seat(skeleton: Skeleton3D,piece: MeshInstance3D):
 			skin.set_bind_pose(i,skeleton.get_bone_global_rest(skeleton.find_bone("Chest")).affine_inverse())
 	piece.skin = skin
 
-# A neck made to vanish in the thick collar of the painted cloak has a jut in the throat and a dent
-# in the nape, and is a stalk over a shirt. In the clothes they wear its outline is drawn anew: even
-# lines at the front, the back and the sides, from what it is under the jaw to the collar of the
-# shirt. from and to: heights of those two. front, back, side: where it is at the collar, about the
+# The Halfling woman's neck was made to vanish in the thick collar of the painted cloak. Over a
+# shirt it was a thin bent pipe with her head floating on it. In the clothes they wear it is thrown
+# away for a new one: a straight round tube, shaped like the Halfling man's but slimmer, and her
+# head sits on her shoulders as his does. from and to: heights where it meets the skull and the
+# shirt, and join where it stops following the chest. top and collar: how far it reaches there to the front, the back and the sides, about the
 # middle (x, z). low: how much lower the head sits.
 # tools/looks/gear_mend.py has the same numbers and the same sum, to cut the shirt.
-const NECKS := {"halfling_f": {"from": .858, "to": .788, "front": -.040, "back": .080, "side": .062, "x": .006, "z": .0, "low": .012}}
-const RINGS := 14        # heights at which the old outline is measured
+const NECKS := {"halfling_f": {"from": .940, "join": .862, "to": .788, "top": Vector3(.045,.061,.050), "collar": Vector3(.034,.068,.064), "x": .006, "z": .0, "low": .036}}
 
 static func broaden(skeleton: Skeleton3D,name: String,body: String):
 	if not NECKS.has(body):
@@ -212,48 +212,29 @@ static func let_out(whole: ArrayMesh,skin: Skin,by: Dictionary) -> ArrayMesh:
 	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
 	var n := bones.size()/at.size()
 	var moved := {}
-	var held := PackedFloat32Array()
-	held.resize(at.size())
-	# How far the old outline reaches at each height: front, back, side.
-	var reach := range(RINGS).map(func(_r): return [0.0,0.0,0.0])
-	var tall: float = (by.from-by.to)/(RINGS-1)
 	for i in at.size():
+		var held := 0.0
 		for k in n:
 			if bones[i*n+k] in chest:
-				held[i] += weights[i*n+k]
-		var ring := roundi((at[i].y-by.to)/tall)
-		if held[i]<.5 or ring<0 or ring>=RINGS:
-			continue
-		var x := absf(at[i].x-by.x)
-		var z: float = at[i].z-by.z
-		if x<.022:
-			reach[ring][0] = maxf(reach[ring][0],-z)
-			reach[ring][1] = maxf(reach[ring][1],z)
-		reach[ring][2] = maxf(reach[ring][2],x)
-	# A height with nothing at it is as the one below it, or above.
-	for way in 3:
-		for ring in range(1,RINGS)+range(RINGS-2,-1,-1):
-			if reach[ring][way]<.012:
-				reach[ring][way] = maxf(reach[ring-1][way] if ring else 0.0,reach[mini(ring+1,RINGS-1)][way])
-	var collar := [-by.front+by.z,by.back-by.z,by.side]
-	var jaw: Array = reach[RINGS-1]
-	for i in at.size():
-		if held[i]<.001:
-			continue
+				held += weights[i*n+k]
 		var p := at[i]
+		# All that follows the chest is neck, and the nape and the sides below the ears, but
+		# nothing of the jaw.
+		var neck := maxf(held,smoothstep(by.from+.012,by.from-.022,p.y)*smoothstep(by.z-.030,by.z+.004,p.z))
+		if neck<.001:
+			continue
 		var much := smoothstep(by.from,by.to,p.y)
-		var up := clampf((p.y-by.to)/tall,0.0,RINGS-1.001)
-		var ring := int(up)
-		var out := []
-		for way in 3:
-			var was := maxf(lerpf(reach[ring][way],reach[ring+1][way],up-ring),.012)
-			out.append(lerpf(1.0,lerpf(jaw[way],collar[way],much)/was,held[i]*smoothstep(by.from+.012,by.from-.006,p.y)))
+		var wide: Vector3 = by.top.lerp(by.collar,much)
 		# What hangs on below, to close the collar, is drawn in under the shirt.
-		var under := 1.0-.45*smoothstep(by.to,by.to-.030,p.y)*held[i]
-		var side: float = out[2]*under
-		var deep: float = out[0 if p.z<by.z else 1]*under
-		at[i] = Vector3(by.x+(p.x-by.x)*side,p.y-by.low*held[i]*(1.0-much),by.z+(p.z-by.z)*deep)
-		normals[i] = (normals[i]*Vector3(1.0/side,1,1.0/deep)).normalized()
+		wide *= 1.0-.45*smoothstep(by.to,by.to-.030,p.y)
+		var way := Vector2(p.x-by.x,p.z-by.z).normalized()
+		var deep := wide.x if way.y<0.0 else wide.y
+		var round := 1.0/sqrt(way.x*way.x/(wide.z*wide.z)+way.y*way.y/(deep*deep))
+		# Under the skull it only fills the hollow.
+		round = lerpf(maxf(round,Vector2(p.x-by.x,p.z-by.z).length()),round,held)
+		# The head sits lower by itself. What follows the chest closes up to it.
+		at[i] = p.lerp(Vector3(by.x+way.x*round,p.y,by.z+way.y*round),neck)+Vector3.DOWN*by.low*held*smoothstep(by.to,by.join,p.y)
+		normals[i] = normals[i].lerp(Vector3(way.x/(wide.z*wide.z),0,way.y/(deep*deep)).normalized(),neck).normalized()
 		moved[i] = at[i]-p
 	arrays[Mesh.ARRAY_VERTEX] = at
 	arrays[Mesh.ARRAY_NORMAL] = normals
