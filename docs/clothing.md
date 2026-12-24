@@ -8,6 +8,7 @@
 
 - **Your people decides some of what you can wear.** "Race dictates some equipment choices: Halflings and Frosk can't wear shoes or boots, for instance." *24 December.*
 - **A newcomer steps ashore in their own plain clothes,** not in the painted outfit. *24 December.*
+- **About five named dyes, dipped and mixed.** "Dying a piece of clothing uses a whole dye, but only dyes it a certain level. Applying multiple dyes moves it across a spectrum. Getting to black is incredibly difficult. Getting to white is impossible." *24 December, in place of the twelve fixed colours agreed just before.*
 - **Outfits swap, and alchemists can make clothing dyes.** *23 December.*
 - **A short, horizontal list.** No treadmill. Real armour is rare and worn for good. Numbers stay hidden. *20 December.*
 - **Training decides which weapons you can use,** a new character starts with the captain's dagger, and the first real sword is bought or crafted. *24 December, with the class session.*
@@ -69,7 +70,23 @@ The looks session has dyes of its own for the *painted* outfits, on `claude/zeal
 
 *To be agreed with the creator, a question or two at a time.*
 
-1. **How free is colour?** *I suggest named dyes only, about twelve,* each from something in the world: madder red, whelk purple, lichen gold, blackcap grey. No colour wheel. A colour then says where you've been, and some can be hard to come by.
+1. **Five dyes and how they mix.** *A trial on shirts, nothing in the game yet. The rule and its numbers are in [dyes.py](../tools/dyes.py).*
+
+   ![Five dyes, mixes and the road to black](art/clothing/five-dyes.jpg)
+
+   | Dye | From | How hard to come by |
+   | --- | --- | --- |
+   | Madder | madder root, Iri's plot | Easy |
+   | Hemlock | hemlock bark | Easy |
+   | Gale | sweetgale, the marsh edge | Some walking |
+   | Woad | woad. *A new plant: the Surf boots are said to be dyed with it, but it grows nowhere yet* | Some walking |
+   | Whelk | dye whelk on Ebbrock, at low water | Hard |
+
+   - **Each dip soaks in less than the last,** because the cloth fills up. The first dips decide the colour, and a mistake can hardly be put right.
+   - **Dye only ever darkens.** So white can't be reached, and the Healer's linen stays theirs alone.
+   - **Black** takes at least twelve pots in the right shares, mostly woad and madder. Madder, gale and woad in turn never quite get there: it stays a very dark brown. *Weak point:* on cloth many things look nearly black after about twelve dips. If that's too easy, a cloth can be made to hold less.
+   - **The mixes are for players to find.** The game would name what they get, and never print the recipe.
+   - **What it costs to build:** a garment then has a colour of its own, so clothes have to be kept one by one, each with its colour, in the satchel, in saves and to other players. Today a shirt is only an item in a pile. The held branch `claude/making-goods` already keeps made things one by one.
 2. **A garment and its colour come apart.** A tailor makes the shirt, an alchemist the dye. Any garment can be dyed again. Today "Madder shirt" is one thing.
 3. **One cut for all seven peoples.** A garment is one item and every body has its own fit, as the cloaks have now. New shapes cost fourteen fittings each, so few cuts and many colours.
 4. **The starting shirt** is sea green today, so it is already dyed. *I suggest undyed linen,* and sea green becomes a colour to come by. Clothes people already have keep theirs.
