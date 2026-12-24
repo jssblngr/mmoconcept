@@ -42,7 +42,6 @@ func lazy_boot():
 	check(map.digest.length()==64 and Protocol.map_digest()==map.digest,"digest matches index")
 	check(Protocol.PROTOCOL==57,"protocol 57")
 	check(Protocol.version()=="0.65.0","version 0.65.0")
-	check(Protocol.version()=="0.64.0","version 0.64.0")
 
 func server_chunk_lifecycle():
 	Map.reread()
