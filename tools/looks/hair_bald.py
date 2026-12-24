@@ -330,6 +330,26 @@ def mend(h, keep, gone, P, N, WT, UV, pic):
     return out
 
 
+def backing(h, r, R0, cover, P, WT, used, reach):
+    """Skin a few millimetres behind the join down the sides of a neck. Where a plait hung there the
+    figure is open, its edges are ragged, and a chink would show the dark inside."""
+    a0, a1, r0, r1 = h.spec["behind"]; AZ, RHO = h.grid(); wrap = ("nearest", "wrap")
+    near = ndimage.gaussian_filter(ndimage.binary_dilation(np.concatenate([~cover] * 3, 1), structure=np.ones((21, 41)))[:, cover.shape[1]:2 * cover.shape[1]].astype(float), 1.)
+    deep = ndimage.gaussian_filter(ndimage.minimum_filter(np.minimum(r, R0), 9, mode=wrap), 2., mode=wrap) - .0025
+    out = []
+    for side in (-1, 1):
+        a = side * np.arange(a0, a1 + .1, 8.); q = np.arange(r0, r1 + .001, .0165); A, Q = np.meshgrid(a, q); n, m = A.shape; on = sample(near, A.ravel(), Q.ravel()).reshape(n, m) > .1
+        V = h.solid(A.ravel(), Q.ravel(), sample(deep, A.ravel(), Q.ravel())); i = np.arange(n * m).reshape(n, m)
+        cell = (on[:-1, :-1] | on[1:, :-1] | on[:-1, 1:] | on[1:, 1:]).ravel(); a_, b_, c_, d_ = (x.ravel()[cell] for x in (i[:-1, :-1], i[:-1, 1:], i[1:, :-1], i[1:, 1:]))
+        T = np.vstack([np.stack([a_, c_, d_], -1), np.stack([a_, d_, b_], -1)]); c3 = V[T].mean(1); nn = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]])
+        flip = (nn * (c3 - h.axis(c3[:, 1]))).sum(1) < 0; T[flip] = T[flip][:, ::-1]
+        far, who = cKDTree(P[used]).query(V, k=6); w = 1 / (far + .004) ** 2; w /= w.sum(1, keepdims=True); we = (WT[used][who] * w[..., None]).sum(1)
+        use, inv = np.unique(T, return_inverse=True); T = inv.reshape(-1, 3); V = V[use]
+        out.append((V, T, normals(V, T), .5 + disc(A.ravel(), Q.ravel())[use] / reach * .5, we[use], np.zeros_like(V)))
+    print("   backed the sides of the neck, %d triangles" % sum(len(x[1]) for x in out))
+    return out
+
+
 def cut(h, sd):
     """Take off every triangle outside the outline, splitting those across it.
     Returns points (as mixes of old vertices), triangles and the cut's edges."""
@@ -610,6 +630,7 @@ def bald(body):
                 near_i = ndimage.distance_transform_edt(~(ok & box), return_distances=False, return_indices=True)
                 painted = got[near_i[0], near_i[1]]
                 pic[box] = painted[box]
+    if "behind" in h.spec: sets += backing(h, r, R0, cover, P, WT, np.unique(keep), reach)
     if len(h.away): sets += mend(h, keep, h.away, P, N, WT, UV, pic)
     dark = h.spec.get("dim", 1.)
     OUT.mkdir(exist_ok=True)

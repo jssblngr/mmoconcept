@@ -293,11 +293,12 @@ func combed(bodies: Array):
 				who.queue_free()
 		# A new face has a skull of its own, whichever way round they are chosen.
 		if Guise.offers(body,Guise.FACE).size()>1:
-			for order in [[[0,0,8,0,0,0,0,0,0],[1,0,8,0,0,0,0,0,0]],[[1,0,0,0,0,0,0,0,0],[1,0,8,0,0,0,0,0,0]]]:
+			var own: int = Guise.offers(body,Guise.HAIR)[-1]          # one this body has: not everybody has the tied tail
+			for order in [[[0,0,own,0,0,0,0,0,0],[1,0,own,0,0,0,0,0,0]],[[1,0,0,0,0,0,0,0,0],[1,0,own,0,0,0,0,0,0]]]:
 				for guise in order:
 					actor.set_guise(guise)
 				check(bones.get_node_or_null("Face")!=null and outfit.mesh.get_surface_count()==1,body+": no painted scalp under a new face")
-				actor.set_guise([0,0,8,0,0,0,0,0,0])
+				actor.set_guise([0,0,own,0,0,0,0,0,0])
 				check(bones.get_node_or_null("Face")==null and outfit.mesh.get_surface_count()==2,body+": and the painted one again with its hairstyle")
 				actor.set_guise(Guise.PLAIN)
 				check(outfit.mesh==before[0] and outfit.skin==before[1],body+": and just as painted")
@@ -406,6 +407,13 @@ func mirrored(bodies: Array):
 					check(rect.end.x<=Mirror.WIDE-20,"%s: nothing runs off the page" % body)
 			check(low>150 and low<Mirror.TALL-62,"%s: page %d fits above the buttons, %.0f" % [body,which,low])
 		check(Guise.choices(body,Guise.PLAIN).all(func(field): return field in fields),body+": everything is on one page or another")
+		# Hair as it came is the painted head's, or the new face's own.
+		if Guise.Hair.styles(body).size()>1:
+			check(mirror.likeness_of(Guise.HAIR,0)==[mirror.styles,Rect2(0,0,mirror.styles.get_height(),mirror.styles.get_height())],body+": hair as painted")
+			for face in Guise.offers(body,Guise.FACE).slice(1):
+				mirror.guise[Guise.FACE] = face
+				check(mirror.likeness_of(Guise.HAIR,0)==mirror.likeness_of(Guise.FACE,Guise.offers(body,Guise.FACE).find(face)) and mirror.likeness_of(Guise.HAIR,1)[0]==mirror.styles,"%s: hair as face %d came" % [body,face])
+			mirror.guise[Guise.FACE] = 0
 		mirror.turn_to(0)
 		heard.clear()
 		var first: int = Guise.choices(body,Guise.PLAIN)[0]
