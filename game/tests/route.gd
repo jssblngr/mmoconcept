@@ -62,7 +62,8 @@ func _initialize():
 	for angle in [45,0,30]:
 		scene.following = true
 		scene._unhandled_input(view_key)
-		check(scene.VIEWS[scene.view_index]==angle and not scene.following,"view selection and stop")
+		check(scene.VIEWS[scene.view_index]==angle and scene.following,"view selection, without stopping")
+		scene.following = false
 		for offset in [Vector2(0,-150),Vector2(110,80),Vector2(-145,0)]:
 			var aim: Vector2 = scene.screen_heading(offset,720)
 			var cursor = scene.camera.unproject_position(scene.hero.position+Vector3.UP*.85+Vector3(aim.x,0,-aim.y))

@@ -373,10 +373,12 @@ def cornrows(g, rows=9, length=.17):
         binding(g, P[-3], P[-1] - P[-4], rad * .95, .018 * s, "bead", sides=6)
 
 
-def bun(g, c, out_, size, strip="plait", turns=2.1, pin=True, every=.22):
+def bun(g, c, out_, size, strip="plait", turns=2.1, pin=True, every=.22, snug=False):
     """A plait coiled flat against the back of the head, with a pin through it."""
     s = g.size; out_ = unit(out_); up = unit(np.array([0, 1., 0]) - out_ * out_[1]); side = np.cross(up, out_); t = np.linspace(0, 1, 60); an = t * turns * 2 * np.pi + .8
     r = size * (.86 - .72 * t); pts = c + side * (np.cos(an) * r)[:, None] + up * (np.sin(an) * r)[:, None] + out_ * (size * (.10 + .62 * t ** 1.3))[:, None]
+    if snug:        # in until its rim rests on the hair behind it
+        off = np.percentile([g.near(p)[0] for p in pts[:26]], 35) - (.26 * size + .0065 * s); pts = pts - out_ * off; c = c - out_ * off
     face = unit(out_ * .9 + (side * np.cos(an)[:, None] + up * np.sin(an)[:, None]) * .75)
     g.tube(pts, ([0, .1, .85, 1], [.22 * size, .33 * size, .31 * size, .16 * size]), strip, sides=6, segs=26, normal=face, every=every * s, shade=1.02, squash=.8)
     if pin:
@@ -386,7 +388,7 @@ def bun(g, c, out_, size, strip="plait", turns=2.1, pin=True, every=.22):
 
 def low_knot(g):
     """Drawn back to a plaited knot at the nape, pinned."""
-    s = g.size; under(g); to = (180., .165); goal = drawn(g, to, puff=.004); n = g.out(*to)[0]; bun(g, goal + n * .008 * s, unit(n + [0, -.12, 0]), .040 * s); temple_wisps(g, .11)
+    s = g.size; under(g); to = (180., .165); goal = drawn(g, to, puff=.004); n = g.out(*to)[0]; bun(g, goal + n * .008 * s, unit(n + [0, -.12, 0]), .040 * s, snug=True); temple_wisps(g, .11)
 
 
 def side_braid(g, start, to, radius=.0065, lift=.004, sag=.3, segs=14, every=.17):
@@ -460,7 +462,7 @@ def kerchief(g):
         for q in range(2): T += [[n + q, n + q + 3, n + q + 4], [n + q, n + q + 4, n + q + 1]]
     g.add(V, T, Q, U, shade=np.full(len(V), 1.05), sway=np.zeros(len(V)), mask=1.)
     c = P[0] + N[0] * .012 * s; g.tube(np.stack([c + across[0] * .012 * s, c, c - across[0] * .012 * s]), .013 * s, "band", sides=6, segs=2, normal=N[0], mask=1.)
-    for sd in (1., -1.): g.lock(g.hang(c, N[0] * .5 + DOWN + np.array([sd * .25, 0, 0]), .15 * s * (1 if sd > 0 else .8), clear=.012, weight=20.), .034 * s, "band", segs=5, normal=None, bulge=.12, sway=1.); g.parts[-1] = g.parts[-1][:6] + (np.ones(len(g.parts[-1][0])),) + g.parts[-1][7:]
+    for sd in (1., -1.): g.lock(g.hang(c, N[0] * .5 + DOWN + np.array([sd * .25, 0, 0]), .15 * s * (1 if sd > 0 else .8), clear=.026, weight=20., pull=lambda p, d: np.array([0, 0, -34.]) * step(.004 * s, .035 * s, d)), .034 * s, "band", segs=5, normal=None, bulge=.12, sway=1.); g.parts[-1] = g.parts[-1][:6] + (np.ones(len(g.parts[-1][0])),) + g.parts[-1][7:]
 
 
 def mountain_plait(g):

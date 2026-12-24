@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
 
-**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It has the colours, patterns, markings, head sizes, hair and crests, the first thirteen new faces, and the mirror to choose them in. Beards and the other faces come next. Version `0.60.0`, protocol 52, archive 16, tile check `b6f69e722c06`. **Host and players update together.** It includes the weather of 0.59. Once 0.60 has saved a traveller, 0.59 can't open them.
+**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It has the colours, patterns, markings, head sizes, hair and crests, the first thirteen new faces, and the mirror to choose them in. Beards and the other faces come next. Version `0.60.0`, protocol 53, archive 16, tile check `b6f69e722c06`. **Host and players update together.** It includes the weather of 0.59 and the running of 0.59.1. Once 0.60 has saved a traveller, 0.59 can't open them.
 
 ![The mirror's two pages: a Dwarf, a Human and two Thoom](art/looks/hair/mirror.jpg)
 
@@ -39,6 +39,31 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 **Not in this step.** Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 
 [Why](decisions.md#060--plashs-mirror) · [How it works](looks.md) · [Checks](playtesting.md#060--plashs-mirror)
+
+## 0.59.1 · Keep running · 24 December
+
+**Creator direction.** "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement." A conversation may close by itself when you stray, "and you keep moving". And "run up behind another player, pull them to swap positions, and keep right on truckin'!"
+
+**On `main` for playtest** since 24 December, at the creator's word, before anybody had played it. Version `0.59.1`, protocol 52, tile check still `b6f69e722c06`, archive still 15. **Host and players update together,** because the server was stopping you too.
+
+- **No key stops you.** Pages, picking up, setting down, talking, torch, bow, moonstone and the camera angle all leave you running. A click stops you, and so does **Esc** with nothing open.
+- **E talks in passing.** The conversation closes by itself 6 metres off, a little over a second at a full run. Click once to stop and stay with them. Clicking on somebody stops you and speaks to them.
+- **P at a run.** You change places without losing any speed, and the other person goes on as they were.
+- **The pointer on an open page or a conversation doesn't steer.** You hold the way you were going until it comes off again. Over the map it still steers.
+- **Resting, working and the System window still stop you.** You do those standing. So do the two solo test panels, **F9** and **W**.
+- **Mended on the way:** online, **E** at the font while still running often did nothing, because steering already on its way cancelled the rest.
+- **The same aboard the Marigold.**
+
+**Mac playtest route (about 6 minutes).** Solo first, then with a friend or a second window.
+1. Pull `main` in GitHub Desktop. Open Godot, let the import finish and press **F5**.
+2. Run along the street in Pebblewick. Press **I**, **C** and **L** on the way, then move the pointer onto the satchel and click something. Do you keep your line? Does the moment when the pointer crosses the screen bother you?
+3. Run past Nib and press **E**. Read what you can. Do it again and click once to stay.
+4. Kill a rat and press **E** as you run over what it left.
+5. Online, run up behind your friend and press **P**. Try it while they stand, while they walk the same way, and in a doorway.
+
+**To judge.** Is 6 metres right for a conversation? Is holding your course while you point at the satchel better than turning toward it? Is running past people with P friendly, or pushy?
+
+[Why](decisions.md#0591--keep-running) · [How it works](technical-architecture.md#0591--hands-and-feet) · [Checks](playtesting.md#0591--keep-running)
 
 ## 0.59 · Seasons, weather and the turning sky · 24 December
 
