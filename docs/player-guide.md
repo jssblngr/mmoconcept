@@ -61,7 +61,7 @@ Playing together
 | E | Talk to someone, pick something up or use what is in front of you |
 | C | Your character: what you wear and what you are learning |
 | I | Open your satchel |
-| 1 to 6 | Your bar: sword, torch, moonstone, bow, mend yourself, and one to spare. [More below](#your-bar) |
+| 1 to 6 | Your bar: sword, torch, ember, bow, mend yourself, and one to spare. [More below](#your-bar) |
 | A | Abilities: what you can take in hand or do. Change your bar here. |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
 | Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. |
@@ -101,7 +101,7 @@ The same pages open from the buttons at the lower right. Only one is open at a t
 
 The six places at the bottom of the screen are on the keys 1 to 6. Press one for what you want in your hand, and again to put it away. Whatever is in the way goes away by itself.
 
-- **Which hand.** The sword is always in the right, a moonstone in the left, and a bow takes both. A torch goes in the left, or in the right if a moonstone has the left. Your sword is put away then. Shift and the number put it in the other hand.
+- **Which hand.** The sword is always in the right, a Healer's ember in the left, and a bow takes both. A torch goes in the left, or in the right if an ember has the left. Your sword is put away then. Shift and the number put it in the other hand.
 - **What you hold is lit,** with an L or an R for the hand.
 - **To change it,** press A. Drag something to the bar, or point at it and press a number. Drag it off to clear a place. The two small torches, L and R, are for one hand only.
 - **In a conversation** the numbers choose an answer, and the bar is away.
@@ -160,7 +160,7 @@ Stop for a moment at the edge of high ground. If there is a view, it opens. It c
 
 Nights are dark, and how dark depends on the moon. It goes from new to full and back in 28 of the world's days, a little under two of yours. Under a full moon you can find your way without help. Under a new moon you see only a few steps, so light your torch with F. It never burns out. You can also choose a hand for it in your satchel or on your character page. It hangs at your belt and takes no space.
 
-In your left hand it leaves your sword out, but a Healer's moonstone is put by. In your right hand your sword is put away.
+In your left hand it leaves your sword out, but a Healer's ember is put by. In your right hand your sword is put away.
 
 There is a cave north of Pebblewick. Bring your torch.
 
@@ -193,6 +193,10 @@ Some hosts let you ask residents questions of your own. If so, a box under the c
 In Pebblewick
 -------------
 
+People there are forever losing things. Stand about and listen, or ask somebody whether they are missing anything. Some of it is lying where they left it, and some of it a neighbour has. Bring it back and they will be glad, and that is all there is to it. What you have in your pocket is written at the bottom of your satchel. Tomorrow it will be something else.
+
+The lighthouse stands on the bluff northwest of the town. Follow the signpost from the North Beach road. Anybody may go up. It is a good many stairs, and at the top the view turns with you as you walk round the rail.
+
 Walk northeast from the font to Orris. Approach the tavern straight on and keep steering through the porch. The roof lifts out of your view, and the carpet leads to the other door. Everyone shares the same room. Each person sees the roof open independently.
 
 Take the northwest fork from the font. Pass the notice board and walk through the teal doors of the mayor’s house. Facing in, the **left staircase** leads up to the study. The **right staircase** leads down to the cellar. Each connects to the main hall, so retrace your steps to return. Walk normally and the view follows you. Press **V** to change the angle. You can save on the stairs.
@@ -204,16 +208,19 @@ At Nib, **More goods** shows the next things you can sell. You can keep a hide f
 Training
 --------
 
-Varn makes Fighters. He stands in his red cloak where the lane from the font reaches the yard, and will talk you through guarding a friend. Hunt, and train with Bram and Ena for half an hour or so, and he will take you; until then he tells you how you are coming along. Sella makes Healers, at the font. Try a borrowed moonstone on her hand. You can also keep training as a Traveller. Only the pledge is permanent.
+Varn makes Fighters. He stands in his red cloak where the lane from the font reaches the yard, and will talk you through guarding a friend. Hunt, and train with Bram and Ena for half an hour or so, and he will take you; until then he tells you how you are coming along. Sella makes Healers, at the font. Try a borrowed ember on her hand. You can also keep training as a Traveller. Only the pledge is permanent.
 
 ### Becoming a Healer
 
-1. Bring two other players up the north beach to Moonpool in shared play. Any path can help.
-2. Stand at the spring while your companions stand on separate shore stones. Hold all three places together for two seconds. Wait for the spring to sing. If the bridge was already open, you still need to do this together.
-3. Cross the stepping stones. Follow the lanterns uphill past Seren. Speak to Pip beside the little pool and choose **Lift a moonstone from the pool**. Only the person who stood at the spring can claim that stone. Swap places for another candidate.
-4. Return to Sella in Pebblewick, ask about the Healer and confirm your pledge. Your stone becomes usable then. The satchel remembers your next step if you sign out along the way.
+Ask Sella at the font about the Healer. She gives you something to carry, and it isn’t much to look at. She can also tell you how you are getting on, so go back to her whenever you wonder what comes next.
 
-You can always walk back to the mainland, even if the water rises. Solo practice and an earlier hunt cannot complete this trial. Existing Healers keep their stones.
+People in Pebblewick can help you with it, if you help them first. Listen to what they say, and to what they let slip. One part goes more easily with a friend, though nobody needs one.
+
+When it is done, Sella asks once more. Confirm your pledge and you are a Healer. The world remembers how far you were if you sign out along the way.
+
+If you depart, your ember goes dark, and mends nobody until it is lit again. Being raised doesn’t put it out. Another Healer can light it from theirs by pressing close to you. If there is nobody about, ask Sella.
+
+Healers from before have an ember where their stone was, and everything else they had. If you were half way through the trial at Moonpool, ask Sella: nothing you did there is lost.
 
 ### Lessons
 

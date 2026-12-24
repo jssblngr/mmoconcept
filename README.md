@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.61.0, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.62.0, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -12,6 +12,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**0.62 · The lighthouse.** Climb it for the view. People in Pebblewick lose things and are glad to have them back. Healers carry a sun ember now, and there is a new way to become one: ask Sella.
 
 **0.61 · Graphics settings.** System (Esc) has a Graphics page: full screen, borderless or a window, a resolution, a frame rate limit, and Low to Max detail. Entering new country hitches less. Wrists no longer droop at a run.
 

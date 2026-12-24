@@ -11,7 +11,7 @@ const Profile = preload("res://client/profile.gd")
 const SLOTS := 6
 const ACROSS := 44.0
 const GAP := 6.0
-# Somebody without a moonstone or a bow sees an empty place there, and the
+# Somebody without an ember or a bow sees an empty place there, and the
 # thing itself on the day they get one. The sixth is left for what comes.
 const FIRST := ["sword","torch","stone","bow","mend",""]
 var coast
@@ -49,7 +49,7 @@ func _process(dt):
 	fading = maxf(0,fading-dt)
 	var now := [hover,struck if fading>0 else -1,arranging(),coast.fight.player.health>0]
 	for id in layout:
-		now.append([id,Deeds.lit(coast,id),Deeds.hand(coast,id),Deeds.refusal(coast,id)] if shown(id) else [])
+		now.append([id,Deeds.lit(coast,id),Deeds.hand(coast,id),Deeds.refusal(coast,id),Deeds.dull(coast,id)] if shown(id) else [])
 	if now!=face:
 		face = now
 		queue_redraw()
@@ -209,7 +209,7 @@ func _get_tooltip(point: Vector2) -> String:
 	if i<0 or not shown(layout[i]):
 		return ""
 	var about: Dictionary = Deeds.ALL[Deeds.plain(layout[i])]
-	return Deeds.title(coast,layout[i])+"  ·  %d" % (i+1)+("  or  "+about.key if about.has("key") else "")+"\n"+about.note+("\n"+about.more if about.has("more") else "")
+	return Deeds.title(coast,layout[i])+"  ·  %d" % (i+1)+("  or  "+about.key if about.has("key") else "")+"\n"+Deeds.note(coast,layout[i])+("\n"+about.more if about.has("more") else "")
 
 # ---------------------------------------------------------------- drawing
 
@@ -229,7 +229,7 @@ func _draw():
 		frame(rect,Color("4d6048") if now else Color("354334") if on else Color("2b3f35") if i==hover else Color("152724ef"),GOLD if on or now or i==hover else Color("a98d58"))
 		if on:
 			draw_rect(Rect2(rect.position+Vector2(8,ACROSS-4),Vector2(ACROSS-16,2)),GOLD)
-		emblem(id,rect.get_center()+Vector2(1,1),28,1.0 if able else .35)
+		emblem(id,rect.get_center()+Vector2(1,1),28,1.0 if able else .35,Deeds.dull(coast,id))
 		words(str(i+1),rect.position+Vector2(5,13),20,11,PAPER if on else MUTED)
 		var side := Deeds.hand(coast,id)
 		if side:

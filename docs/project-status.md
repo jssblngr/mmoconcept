@@ -1,4 +1,4 @@
-# The Clearing · POC 0.61.0
+# The Clearing · POC 0.62.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
@@ -6,17 +6,18 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Should be able to hotkey items to swap them. That way I can quickly equip a torch or a sword or my solar ember as needed without taking my mouse away from movement." Some of today's actions go to an actions or abilities pane, to make way for others.
 
-![A Healer's bar, with a torch in the right hand and the moonstone in the left](art/interface/bar.jpg)
+![A Healer's bar, with a torch in the right hand and the ember in the left](art/interface/bar.jpg)
 
-- **Six places on 1 to 6:** sword, torch, moonstone, bow, mend yourself, and one to spare. Press for what you want in your hand, and whatever is in the way goes away.
+- **Six places on 1 to 6:** sword, torch, ember, bow, mend yourself, and one to spare. Press for what you want in your hand, and whatever is in the way goes away.
 - **Each thing has its own hand.** Shift and the number for the other. The bar shows an L or an R for what you hold.
 - **An Abilities page (A)** lists what you have. Drag from it to the bar, or point and press a number.
 - **The two buttons under the Spirit bar are gone.** Mending is still on 5. F, Q, P and B still work.
-- **Unchanged:** the protocol, saves, the version and what any of it does in a fight. Somebody with this can play with anybody on 0.61.0. The bar is kept on your computer.
+- **Unchanged:** the protocol, saves, the version and what any of it does in a fight. Somebody with this can play with anybody on 0.62.0. The bar is kept on your computer.
 
-**On the branch `claude/peaceful-dirac-sbgfq6`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. The ember of 0.62 isn't in it yet, so it says moonstone.
+**On the branch `claude/peaceful-dirac-sbgfq6`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. It has 0.62 in it, the lighthouse and the ember.
 
 **Mac playtest route (about 5 minutes, solo).**
+0. If this traveller hasn't been in 0.62 yet, copy `clearing-v1.json` first, as [below](#062--the-lighthouse-small-needs-and-the-ember--24-december).
 1. In GitHub Desktop fetch, choose the branch `claude/peaceful-dirac-sbgfq6` and pull. Press **F5**.
 2. Run about and press **2**, **1**, **2**, **Shift+2**, **1** without stopping. Borrow Linnet's bow and go between **4**, **1** and **2**.
 3. As a Healer, press **3**, **2**, **1**, get hurt, and press **5**.
@@ -25,6 +26,33 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 *To judge:* does each key put the thing in the hand you expected? Is the bar in the way when you run south? Can you see what's in your hands at a glance? Can your left hand find 5 and 6 without looking?
 
 [The rules, and what comes next](abilities.md) · [Checks](playtesting.md#the-bar-and-the-abilities-page)
+
+## 0.62 · The lighthouse, small needs and the ember · 24 December
+
+Healers move from the moonstone to a sun ember, by the creator’s decision. **How they come by one is a secret for players to find out.** It is on [the spoiler page](teachers.md#the-coal-and-the-lighthouse-062), with a [route for the Mac](teachers.md#a-playtest-route), and not on this one.
+
+**On `main` since 24 December, at the creator’s word.** Built and tested on Linux. Version `0.62.0`, protocol 56, archive 17, tile check `dc21e5a5193d`. **Host and players update together.** Once 0.62 has saved a traveller, 0.61 can’t open them. Nothing was tried on a Mac.
+
+| | |
+| --- | --- |
+| ![The bay from the gallery](art/lighthouse/deck-town.jpg) | ![The stars from the gallery](art/lighthouse/deck-stars.jpg) |
+
+- **A lighthouse on the bluff** northwest of the town: six floors, and a gallery where the view turns with you. The lamp doesn’t spoil the stars for whoever is up there. Inside, the land outside is out of sight, as in every house, until the last stair.
+- **[Small needs](art/needs/needs.jpg).** Eight people in Pebblewick are missing something each day of the world. You hear about it, find it or fetch it, and hand it over. Nothing is counted and nothing can be earned.
+- **The sun ember** is gold and white, in the palm of the left hand. Healing works exactly as it did, and [glows gold](art/lighthouse/healing-glow.jpg) now, not blue.
+- **It goes dark when its Healer departs,** until it is lit again. Another Healer can light it from theirs.
+- **A new way to become a Healer.** It begins with Sella, takes about half an hour, and can be done alone or with a friend.
+- **Nobody is stuck.** Healers keep everything. Whoever was half way through the old trial asks Sella and loses nothing.
+- **Moonpool** is all still there, and nobody needs it to become a Healer.
+
+**Mac playtest route (about 8 minutes, solo).** The longer one, with the secret in it, is on the spoiler page.
+0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Without the copy that traveller can’t go back to 0.61.
+1. In GitHub Desktop pull `main`. Open Godot, let the import finish and press **F5**.
+2. Stand about in the town and listen. Find one thing, fetch another from somebody, and hand both over. The bottom of the satchel (**I**) says what you have.
+3. Walk to the lighthouse from the signpost on the North Beach road, or press **F9**. Climb to the gallery and walk round the rail, by day and at night (**T** skips an hour).
+4. Load an old Healer. Is anything missing? Heal somebody.
+
+**To judge.** Is finding things a chore, or a reason to look about? Is the ember too small to see at your usual distance? Can you see the gold glow well enough on sunny grass? How is the frame rate on the gallery, by day and at dusk?
 
 ## Running arms · 24 December
 

@@ -45,7 +45,7 @@ func practice():
 	release()
 
 static func equipped(book) -> bool:
-	return book.profession=="Healer" and book.stone and book.fight.player.health>0
+	return book.profession=="Healer" and book.stone and book.ember()>0 and book.fight.player.health>0
 
 func advance(p,dt):
 	if practice_patient:
@@ -183,7 +183,7 @@ func transfer(f,patient,dt: float) -> bool:
 	ally.glow()
 	if raising:
 		f.log_event("Raised · Health & Spirit spent")
-		patient.log_event("You rise by moonstone.")
+		patient.log_event("An ember’s warmth puts you back on your feet.")
 	elif not flowing:
 		f.log_event("Sharing Health and Spirit.")
 		patient.log_event("A healer shares their strength.")

@@ -1342,6 +1342,43 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.62 · The lighthouse, small needs and the ember
+
+**Spoilers in this section.**
+
+**Change.** The lighthouse, what people are missing, the coal, the lighting, and the ember in place of the moonstone. Protocol 56, archive 17. [Status and route](project-status.md#062--the-lighthouse-small-needs-and-the-ember--24-december).
+
+**New checks.** Run them from `game/` like the others. **Spoilers in all of them.**
+
+| Run | What it covers |
+| --- | --- |
+| `tests/lighthouse.gd` | Every floor and stair walked, up and down. The gallery’s view and steering. The lamp and the stars |
+| `tests/needs.gd` | The lot over 400 days: eight a day, everybody’s turn, never the same thing twice running. Every place walked to from the font. Two travellers doing the same good turn. A client asking for what it may not have. Midnight, twice. Old and damaged saves. Every line short enough to read |
+| `tests/ember.gd` | The coal from cold to awake. The lighting by two people who really walk it, a little late, and by one with the keeper. Straying, cloud, rain and night. A cold coal, no coal, two coals, the fallen and the gone. Old saves half way through the old trial. What a client is told |
+| `tests/moonstone.gd`, rewritten | The two stones, the tide and Pip’s hill work, and make nobody anything |
+| `sh tools/ember.sh` | A real server and two real clients: one stands in the light, the other holds the glass, each going only by what their own client is told. Then an ember that goes dark and is lit from another’s. About 80 seconds. `NETEM="90 30 0.03"` for a bad line |
+| `tests/indoors.gd`, more of it | The five rooms of the tower are shut in like any house’s, and the gallery isn’t |
+
+To take pictures: `tests/lighthouse_views.gd`, `tests/needs_views.gd` and `tests/ember_views.gd`.
+
+**Measured.** Two people took 63 seconds to light a coal, walking with a delay of 0.4 s. On a fair day the glass was covered 24% of the time, for 90 s at the longest. Over the years the Sun reaches it in 67% of the usable hours.
+
+**Linux, Godot 4.7.2, isolated saves, 0 failures at the end:** lighthouse, needs, ember, moonstone, the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), content, weather, care, raising, training, teachers, first ranks, untraining, lagoon, mayors_house, tavern, folk, night, new_stars, satchel, guise, wire, atlas, signs, landmarks, chunking, departure, identity, pace, outlook, leaks, workshop, accounts, sharing, select, chat, archery, system, voyage, delivery, facing, toll, ways, creatures, wild, danger, hive, group, balance, fishing, felling, forge, muse, landscape, blows, doorway, granary, stride, water, roads, hearths, hands, smooth, character_studio, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/snow.sh`. The seeded replay plays out as before.
+
+**Failing before and after, in the same words:** walls, relief, expedition and west. They look for things in the land of before 0.42.
+
+**Found by the suites and mended.** The keeper stood too near the bench to be walked up to from the north. Lost things took the places in the grass that are kept for creatures. The ember’s glow would have shown as a pale square in driving snow. The life test pressed **E** beside Orris and picked up what was lying there.
+
+**The world was generated twice** from the same source and came out the same, but for `7_20`, whose parts are numbered differently each time.
+
+**Joined to `main` on top of 0.61, 24 December.** 58 suites with 0 failures on Linux, among them the seven gameplay suites, life, shared, online, snow, group and balance, and after the last bake the 16 it touches once more. Two real clients lit the coal in 63 seconds with `sh tools/ember.sh`, on the branch also with 90 ms of delay, 30 ms of jitter and 3% of messages lost.
+
+**New since the branch.** The tower's rooms are shut in like those of every other house, and the dark lifts on the last stair, where the sea opens up. The hall counts as under a roof, the gallery doesn't. The [travel map](world-map.md) is drawn again, with the lighthouse on it.
+
+**Not tested.** Nobody has walked any of this with a mouse.
+
+**Nothing tried on a Mac or on Windows.** Software drawing in 1280 × 720 needed 365 to 424 draws and 0.8 to 0.9 million triangles on the gallery facing the town. The hall of the tower needs 119 and 0.29 million, so the gallery is the place to watch the frame rate.
+
 ## 0.60 · Plash's mirror
 
 **Change.** Colours, coats and markings chosen aboard ship, saved and seen by others. New head sizes, and level Halfling faces. Version 0.60.0, protocol 53, archive 16. [Status](project-status.md#060--plashs-mirror--24-december) · [How it works](looks.md).
@@ -2087,14 +2124,14 @@ Linux, Godot 4.7.2, 22 December 2026.
 
 | Suite | Checks |
 | --- | --- |
-| `tests/bar.gd`, headless | New. Fourteen changes of hands, from what is held to what is held after. A torch for one hand only. What a Traveller, a Healer and somebody with a bow see. Reasons in words. Numbers answer in a conversation. No key stops a runner. Arranging by pointing, and as it was at first. What is kept, for each traveller by themselves, and nonsense in the file. A click on an empty place steers, and the aiming button goes through the bar. Room for six tabs. |
+| `tests/bar.gd`, headless | New. Fourteen changes of hands, from what is held to what is held after. A torch for one hand only. What a Traveller, a Healer and somebody with a bow see. Reasons in words, a dark ember's too. Numbers answer in a conversation. No key stops a runner. Arranging by pointing, and as it was at first. What is kept, for each traveller by themselves, and nonsense in the file. A click on an empty place steers, and the aiming button goes through the bar. Room for six tabs. |
 | `tests/bar.gd`, with a display | The same, dropping things with a real pointer (`xvfb-run`). Headless there is none, so there the drop is handed to the bar. |
 | `tools/shared.sh` | A Healer mends with 5 and Mara puts her bow away with 4, both through the bar and answered by a real server. |
 | `tests/identity.gd`, `system.gd`, `satchel.gd`, `atlas.gd` | Changed where they pressed the old buttons or counted pages. |
 
-**0 failures on the finished change:** the seven gameplay suites, bar, system, satchel, atlas, identity, archery, stride, care, thunder, voyage, training, chat, night, display, landmarks, doorway, teachers, guise, accounts, sharing and select, with `life.sh`, `shared.sh` and `online.sh`. The seven, `life.sh`, `shared.sh`, system, identity, archery, stride, satchel, care and thunder also passed before it.
+**0 failures on the finished change, with 0.62 merged in:** the seven gameplay suites, bar, system, satchel, atlas, identity, archery, stride, care, thunder, voyage, training, chat, night, display, landmarks, doorway, teachers, guise, ember, needs, lighthouse, accounts, sharing and select, with `life.sh`, `shared.sh`, `online.sh`, `hands.sh` and `ember.sh`. `ember.sh` exited 1 once beside another script, on the headless renderer's own leak, noted above, alone, and 0 by itself. The seven, `life.sh`, `shared.sh`, system, identity, archery, stride, satchel, care and thunder also passed before it, on 0.61.
 
-**`tests/hands.gd` fails twice, with and without this change:** "with a busy snapshot it is one datagram (1399 bytes)" and "the page has its example". Not looked into.
+**`tests/hands.gd` fails once, here and on `main` at 0.62.0 alike:** "with a busy snapshot it is one datagram (1400 bytes)". Not looked into. Its timing check can fail too on a busy machine.
 
 Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --resolution 1280x720 -s tests/bar_views.gd`, with `-- client` for shared play.
 

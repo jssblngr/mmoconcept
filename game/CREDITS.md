@@ -162,7 +162,7 @@ and recoloured by tools/props.py; every change is listed in tools/props_sources.
 Courtesy credit; these are CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
 and need no attribution. Trimmed, filtered, levelled and encoded as Ogg Vorbis
 by tools/sounds.py; per-sound changes are in game/audio/sounds.json. The two
-moonstone sounds (care, raise) are synthesised for this game and use no recording,
+Healer's sounds (care, raise) are synthesised for this game and use no recording,
 and so are the ten fishing sounds (tools/fishing_sounds.py), the nine of the forge
 (tools/forge_sounds.py) and the creaks, knocks and leaves of felling.
 

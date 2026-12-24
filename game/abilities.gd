@@ -9,14 +9,15 @@ extends RefCounted
 #
 # "torch:Left" and "torch:Right" are the torch for one hand only.
 
+const Coal = preload("res://coal.gd")
 const ALL := {
 	"sword":{"title":"Sword","group":"hands","hand":"Right","picture":"sword","tint":"d8d4c4","note":"Whatever else is in that hand goes away."},
 	"torch":{"title":"Torch","group":"hands","hand":"","picture":"torch","tint":"ffa64a","note":"In whichever hand is free.",
 		"more":"With Shift, in the other.","key":"F"},
-	"stone":{"title":"Moonstone","group":"hands","hand":"Left","picture":"stone","tint":"8fe6dd","note":"Hold it to offer care. A torch changes hands.",
+	"stone":{"title":"Sun ember","group":"hands","hand":"Left","picture":"stone","tint":"ffd98a","note":"Hold it to offer care. A torch changes hands.",
 		"more":"Keep Spirit above the notch to raise a lightly fallen companion."},
 	"bow":{"title":"Practice bow","group":"hands","hand":"Both","picture":"bow","tint":"d9b27c","note":"Takes both hands.","key":"Q"},
-	"mend":{"title":"Mend yourself","group":"deeds","picture":"Mending","tint":"8fe6dd","note":"Until you are well, or you press it again.",
+	"mend":{"title":"Mend yourself","group":"deeds","picture":"Mending","tint":"ffd98a","note":"Until you are well, or you press it again.",
 		"more":"Healing somebody else at the same time costs double the Health."},
 	"places":{"title":"Change places","group":"deeds","picture":"Footwork","tint":"fff1cc","note":"Past whoever is in your way.","key":"P"},
 	"where":{"title":"Where am I?","group":"deeds","picture":"where","tint":"fff1cc","note":"The place, and the nearest signpost.","key":"B"},
@@ -48,8 +49,15 @@ static func listed(coast,group: String) -> Array:
 	return ALL.keys().filter(func(id): return ALL[id].group==group and has(coast,id))
 
 static func title(coast,id: String) -> String:
-	var name_: String = coast.book.blade if id=="sword" else ALL[plain(id)].title
+	var name_: String = coast.book.blade if id=="sword" else "Dark ember" if id=="stone" and coast.book.dark else ALL[plain(id)].title
 	return name_+(", %s hand" % pinned(id).to_lower() if pinned(id) else "")
+
+static func note(coast,id: String) -> String:
+	return "It has to be lit again. Ask Sella." if id=="stone" and coast.book.dark else ALL[plain(id)].note
+
+# An ember gone out (coal.gd) can be held, and has no colour.
+static func dull(coast,id: String) -> bool:
+	return id=="stone" and coast.book.dark
 
 # In hand now, or going on now.
 static func lit(coast,id: String) -> bool:
@@ -75,8 +83,10 @@ static func hand(coast,id: String) -> String:
 # Why it cannot be done just now, in words, or "".
 static func refusal(coast,id: String) -> String:
 	if plain(id)=="mend" and not coast.fight.care.self_active:
+		if Coal.dark(coast.book):
+			return Coal.DATA.again.cold
 		if not coast.book.stone:
-			return "Hold your %s first." % ALL.stone.title.to_lower()
+			return "Hold your ember first."
 		if coast.fight.player.health>=coast.fight.player.vitality:
 			return "You are not hurt."
 	return ""

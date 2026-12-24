@@ -128,7 +128,7 @@ func who_has_what():
 		key(code)
 	check(hands()=="- sword" and scene.fight.events.size()==before,"and an empty place says and does nothing")
 	bare("Healer")
-	check(Deeds.listed(scene,"hands")==["sword","torch","stone"] and "mend" in Deeds.listed(scene,"deeds"),"a Healer has a stone and can mend")
+	check(Deeds.listed(scene,"hands")==["sword","torch","stone"] and "mend" in Deeds.listed(scene,"deeds"),"a Healer has an ember and can mend")
 	key(KEY_3)
 	check(hands()=="stone sword","and finds it on 3 the same day")
 	book.visits.append(scene.fight.archery.LOAN)
@@ -185,12 +185,18 @@ func while_busy():
 	bare("Healer")
 	scene.fight.player.health = 40
 	key(KEY_5)
-	check(not scene.fight.care.self_active and "moonstone" in str(scene.fight.events.back()),"told why it cannot be done")
+	check(not scene.fight.care.self_active and "ember" in str(scene.fight.events.back()),"told why it cannot be done")
 	key(KEY_3)
 	key(KEY_5)
 	check(scene.fight.care.self_active,"5 still mends")
 	key(KEY_5)
 	check(not scene.fight.care.self_active,"and stops")
+	# An ember gone dark is held all the same, and mends nobody.
+	book.dark = true
+	var said: String = Deeds.refusal(scene,"mend")
+	key(KEY_5)
+	check(not scene.fight.care.self_active and said==str(scene.fight.events.back()) and Deeds.title(scene,"stone")=="Dark ember","a dark ember says so")
+	book.dark = false
 	# The numbers answer whoever is spoken to.
 	scene.talk.begin("care",book)
 	await frames()

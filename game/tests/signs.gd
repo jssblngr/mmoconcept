@@ -13,7 +13,7 @@ const POST := "res://props/village/fingerpost.tscn"
 const GOALS := {
 	"pebblewick":Vector2(1440,3916),"netting":Vector2(1345,3928),"kilnside":Vector2(1471,3963),"threadmarket":Vector2(1480,3928),
 	"ryebarrow":Vector2(1680,4560),"sorrelmead":Vector2(1560,3480),"north_beach":Vector2(1101,4598),"south_beach":Vector2(1200,3420),
-	"moonpool":Vector2(1412,5844),
+	"moonpool":Vector2(1412,5844),"lighthouse":Vector2(1076,4272),
 	# Past the old roadblocks (0.56).
 	"heron_steps":Vector2(3090,5176),"cedarhearth":Vector2(3860,6700),
 	"tollboard":Vector2(4636,3850),"fort_rostock":Vector2(5476,4180),"tamarak":Vector2(4400,1764)}

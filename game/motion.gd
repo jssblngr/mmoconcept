@@ -496,7 +496,10 @@ func rain() -> float:
 	return weather.rain_at(point,map.height(point))
 
 func open_sky() -> bool:
-	return storey==0 and not Ground.under(point) and map.building_at(point)==null and not map.roofed(point)
+	var plan = map.building_at(point)
+	if plan:
+		return storey==plan.open
+	return storey==0 and not Ground.under(point) and not map.roofed(point)
 
 # By such a lake or on it, where its shore is no longer an edge.
 func by_ice(p: Vector2) -> bool:

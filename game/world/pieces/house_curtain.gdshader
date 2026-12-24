@@ -20,6 +20,7 @@ uniform float base = 0.;   // and their floor
 uniform vec2 down = vec2(1.4, 4.2);  // metres under them: clear, and gone
 uniform float whole : hint_range(0., 1.) = 0.;  // all but the traveller, from one floor to the next
 uniform vec3 stands = vec3(0.);
+uniform float ring = 0.;   // a round house, from its middle to its wall (lighthouse.gd)
 uniform vec4 hull = vec4(0.);  // a ship's stern, bow, half her beam, and how far in her bow begins
 uniform vec3 close_by : source_color = vec3(.165, .112, .076);
 uniform vec3 far_off : source_color = vec3(.052, .036, .028);
@@ -43,6 +44,9 @@ float to_door(vec2 at) {
 
 // Metres outside the walls, less than nothing within.
 float outside(vec2 at) {
+	if (ring > 0.) {
+		return (length(at) - ring) * unit;
+	}
 	if (hull.z == 0.) {
 		vec2 past = abs(at) - inside;
 		return (length(max(past, vec2(0.))) + min(max(past.x, past.y), 0.)) * unit;

@@ -29,6 +29,7 @@ const TABS := {"character":"Character","satchel":"Satchel","abilities":"Abilitie
 const KEYS := {"character":"C","satchel":"I","abilities":"A","ledger":"L","map":"M","travelers":"O"}
 const HEAD := 50.0           # below the tabs
 const STEEL := Color("d8d4c4")
+const EMBER := Color("ffd98a")
 var page := "character"
 # Older callers ask only whether the ledger is showing.
 var ledger: bool:
@@ -362,7 +363,7 @@ func draw_character():
 					if book.worn.Left:
 						icon(book.worn.Left,rect.get_center(),32)
 					elif book.profession=="Healer":
-						glyph("stone",rect.get_center(),32,Color("8fe6dd") if book.stone else Color("8fe6dd55"))
+						glyph("stone",rect.get_center(),32,MUTED if book.dark else EMBER if book.stone else Color(EMBER,.33))
 				"Bag": icon(book.pack,rect.get_center(),32)
 				_:
 					if book.worn[place]:
@@ -417,7 +418,7 @@ func draw_part(y: float):
 	words(name_tag,Vector2(LEFT,y+66),ACROSS,16,PAPER)
 	snug(note,Vector2(LEFT,y+83),ACROSS,13,MUTED)
 
-# What can be in the hand chosen: the sword at the right, a moonstone or
+# What can be in the hand chosen: the sword at the right, an ember or
 # nothing at the left, and a torch in either. Returns what to say of the one
 # held, or of the one under the pointer.
 func draw_hand(y: float) -> Array:
@@ -432,13 +433,13 @@ func draw_hand(y: float) -> Array:
 	else:
 		var stowed: bool = healer and not book.stone
 		choices.append(["close",book.worn.Left=="" and not book.stone,["","stone" if book.stone else "hold"],"Empty hand",
-			"Your moonstone is stowed. Hold it to offer care." if stowed else "Your moonstone would be stowed." if healer else "Healers hold a moonstone in this hand."])
+			"Your ember is stowed."+("" if book.dark else " Hold it to offer care.") if stowed else "Your ember would be stowed." if healer else "Healers hold a sun ember in this hand."])
 		if healer:
-			choices.append(["stone",book.stone,["","stone"],"Moonstone","In your hand, ready to mend." if book.stone else "Hold it to offer care."])
+			choices.append(["stone",book.stone,["","stone"],"Dark ember" if book.dark else "Sun ember","It has to be lit again. Ask Sella." if book.dark else "In your palm, ready to mend." if book.stone else "Hold it to offer care."])
 	for id in Wardrobe.ITEMS:
 		if Wardrobe.ITEMS[id].slot=="Hand" and (book.bag.has(id) or book.holding(id)):
 			choices.append([id,book.worn[hand]==id,[hand,"hold"],Wardrobe.ITEMS[id].title,
-				"Your sword is put away while you hold it here." if right else "Your moonstone is stowed while you hold it here." if healer else "Your sword stays out."])
+				"Your sword is put away while you hold it here." if right else "Your ember is stowed while you hold it here." if healer else "Your sword stays out."])
 	var told := ["",""]
 	for i in choices.size():
 		var c: Array = choices[i]
@@ -449,7 +450,7 @@ func draw_hand(y: float) -> Array:
 		socket(rect,c[1])
 		match c[0]:
 			"sword": glyph("sword",rect.get_center(),32,STEEL)
-			"stone": glyph("stone",rect.get_center(),32,Color("8fe6dd"))
+			"stone": glyph("stone",rect.get_center(),32,MUTED if book.dark else EMBER)
 			"close": glyph("close",rect.get_center(),16,MUTED)
 			_: icon(c[0],rect.get_center(),32)
 		if under or (c[1] and not told[0]):
@@ -523,6 +524,10 @@ func draw_satchel():
 		if id:
 			icon(id,rect.get_center(),32)
 		words(place,Vector2(rect.position.x-9,rect.end.y+13),66,12,MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+	# What somebody is missing and will have back (needs.gd). It takes no room.
+	var pocket: String = Wardrobe.Needs.pocket(book)
+	if pocket:
+		passage(pocket,Vector2(LEFT,HIGH-26),ACROSS,13,GOLD,2)
 
 # How many, on a dark tag so it reads over any picture.
 func tally(count: int,rect: Rect2):
@@ -572,7 +577,6 @@ func draw_abilities():
 	button(Rect2(LEFT+ACROSS-132,HIGH-38,132,26),"","over","As it was at first",coast.bar.layout!=coast.bar.FIRST)
 
 func draw_ability(id: String,y: float):
-	var about: Dictionary = Deeds.ALL[id]
 	var row := Rect2(LEFT-4,y,ACROSS+8,50)
 	var here := source_drawn(row,id)
 	if here:
@@ -589,7 +593,7 @@ func draw_ability(id: String,y: float):
 			socketed(small,one,20)
 			words(["L","R"][i],small.position+Vector2(4,small.size.y-4),20,10,MUTED)
 	words(Deeds.title(coast,id),Vector2(LEFT+54,y+21),room,16,GOLD if Deeds.lit(coast,id) else PAPER)
-	snug(about.note,Vector2(LEFT+54,y+39),room,13,MUTED)
+	snug(Deeds.note(coast,id),Vector2(LEFT+54,y+39),room,13,MUTED)
 
 # Something that can be pointed at or dragged. True when it is pointed at.
 func source_drawn(rect: Rect2,id: String) -> bool:
@@ -600,7 +604,7 @@ func source_drawn(rect: Rect2,id: String) -> bool:
 # With the number that does it, if it is on the bar.
 func socketed(rect: Rect2,id: String,across: float):
 	frame(rect,Color("354334") if Deeds.lit(coast,id) else DARK,GOLD if source(hover)==id or Deeds.lit(coast,id) else Color("786440"))
-	emblem(id,rect.get_center(),across)
+	emblem(id,rect.get_center(),across,1.0,Deeds.dull(coast,id))
 	var n: int = coast.bar.key_of(id)
 	if n>0:
 		var tag := Rect2(rect.end-Vector2(15,15),Vector2(14,14))

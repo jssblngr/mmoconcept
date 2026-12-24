@@ -10,6 +10,7 @@ var rise: float
 var walls := {}
 var stairs := []
 var entrances := []
+var open := -129           # a floor out under the sky (0.62), if there is one
 
 class Flight:
 	var low: int
@@ -49,6 +50,7 @@ func _init(data: Dictionary,body: float):
 	centre = Vector2(data.at[0],data.at[1])
 	base = data.at[2]
 	rise = data.rise
+	open = int(data.get("open",open))
 	var half := Vector2(data.half[0],data.half[1])
 	bounds = Rect2(centre-half,half*2)
 	for storey in range(int(data.bottom),int(data.top)+1):

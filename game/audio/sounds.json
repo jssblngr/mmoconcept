@@ -568,7 +568,7 @@
    "loop": true,
    "volume_db": -17,
    "pitch_semitones": 0,
-   "describe": "Moonstone care in progress: a low, slow wub-wub-wub, almost a hum, with something far off drifting over it.",
+   "describe": "An ember mending somebody: a low, slow wub-wub-wub, almost a hum, with something far off drifting over it.",
    "files": [
     "res://audio/care.ogg"
    ],
@@ -588,7 +588,7 @@
    "loop": false,
    "volume_db": -15,
    "pitch_semitones": 0,
-   "describe": "A fallen traveller rises by moonstone: the same voice in three widening wubs that climb an octave.",
+   "describe": "A fallen traveller is raised by an ember: the same voice in three widening wubs that climb an octave.",
    "files": [
     "res://audio/raise.ogg"
    ],

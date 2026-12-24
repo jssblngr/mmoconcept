@@ -66,7 +66,7 @@ const PICTURES := {
 	"venison":"food/meat","antler":"creatures/deer","fox_pelt":"creatures/fox","feather":"materials/feather","tusk":"creatures/bristleback",
 	"bear_hide":"materials/hide","wolf_pelt":"creatures/wolf","seal_oil":"tools/remedy","toad_gland":"creatures/frog",
 	"wisplight":"materials/pearl",
-	"glints":"goods/glints","stone":"goods/moonstone","sword":"goods/sword","shield":"goods/shield",
+	"glints":"goods/glints","stone":"own/ember","sword":"goods/sword","shield":"goods/shield",
 	"Fitness":"skills/fitness","Renewal":"skills/renewal","Poise":"skills/poise","Footwork":"skills/footwork","Dodge":"skills/dodge",
 	"Aim":"skills/aim","Force":"skills/force","Endurance":"skills/endurance","Vanguard":"skills/vanguard","Flow":"skills/flow",
 	"Mending":"skills/mending","Solace":"skills/solace","Stewardship":"skills/stewardship","Spirit":"hud/spirit",
@@ -123,9 +123,9 @@ func icon(id: String,center: Vector2,across:=36.0,fade:=1.0):
 		glyph("satchel",center,across,Color(BAG_TINTS[mini(Wardrobe.BAGS.keys().find(id),BAG_TINTS.size()-1)],fade))
 
 # Something from abilities.gd, for a hand or to do.
-func emblem(id: String,center: Vector2,across: float,fade:=1.0):
+func emblem(id: String,center: Vector2,across: float,fade:=1.0,dull:=false):
 	var about: Dictionary = Deeds.ALL[Deeds.plain(id)]
-	var tint := Color(Color(about.tint),fade)
+	var tint := Color(MUTED if dull else Color(about.tint),fade)
 	if about.picture=="bow":
 		draw_bow(center,across,tint)
 	else:

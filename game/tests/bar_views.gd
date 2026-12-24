@@ -62,4 +62,8 @@ func run():
 	b.take_bow(true)
 	settle()
 	await shot("abilities-bow")
+	b.take_bow(false)
+	b.dark = true
+	settle()
+	await shot("abilities-dark")
 	quit()

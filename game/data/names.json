@@ -5,7 +5,7 @@
 		"pebblewick": "Pebblewick",
 		"brassring": "the Village Green",
 		"netting": "the West Pier",
-		"bellward": "the Moonstone Shrine",
+		"bellward": "the Linen Porch",
 		"threadmarket": "the Fighter's Yard",
 		"kilnside": "the Salt and Lantern",
 		"east_gate": "the East Road",
@@ -32,7 +32,8 @@
 		"tamarak": "Tamarak",
 		"longreach": "Longreach",
 		"talon": "Talon Bend",
-		"keg": "Keg Lake"
+		"keg": "Keg Lake",
+		"lighthouse": "the Lighthouse"
 	},
 	"regions": {
 		"square": "on {brassring}, by {font} of {pebblewick}",
@@ -42,6 +43,7 @@
 		"kilnside": "near {kilnside} in {pebblewick}",
 		"ryebarrow": "among {ryebarrow}, north of {pebblewick}",
 		"wickless": "by {wickless}, north of {pebblewick}",
+		"lighthouse": "by {lighthouse}, northwest of {pebblewick}",
 		"north_farms": "among {ryebarrow}, north of {pebblewick}",
 		"lowfold": "along {east_gate}, east of {pebblewick}",
 		"sorrelmead": "among {sorrelmead}, south of {pebblewick}",

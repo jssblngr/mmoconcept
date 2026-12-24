@@ -51,13 +51,13 @@ func _process(dt: float):
 		return
 	if doors and curtain.visible:
 		var here: Vector2 = stream.focus()
-		curtain.material_override.set_shader_parameter("whole",dip(absf(climbed())/spacing)*reveal)
+		curtain.material_override.set_shader_parameter("whole",dip(fposmod(absf(climbed())/spacing,1.0))*reveal)
 		curtain.material_override.set_shader_parameter("stands",to_local(Vector3(here.x,global_position.y+climbed()+.9,-here.y)))
 	var level := 0
 	if room.visible:
 		var p: Vector2 = stream.focus()
 		var local := to_local(Vector3(p.x,global_position.y,-p.y))
-		if absf(local.x)<extent.x and absf(local.z)<extent.y:
+		if within(local,0.0):
 			level = stream.focus_storey()
 		room.material_override.set_shader_parameter("feet",Vector3(p.x,stream.map.height(p,level),-p.y))
 	if cut!=room.visible or level!=shown_level:
