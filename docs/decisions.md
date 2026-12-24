@@ -1027,6 +1027,23 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 
 Drafts, pictures and the list of what is still open are on the [lore page](lore.md), with spoilers. In the game so far: the twelve figures, stars that stay put, and the new star.
 
+## 24 December · Classes without a lock
+
+*A session of its own works this out, on the branch `claude/lore-classes`. Nothing here is built. The rule about trainers and the numbers so far are on the [lore page](lore.md#trainers-that-pull), with spoilers.*
+
+**Creator direction.**
+- **A trainer halfway between Earth and Sun leaves both alone,** and somebody half and half heals about half as well as a healer. A fighter who dabbles heals only minimally.
+- **Find out which trainers fit each class,** those we have and new ones. Archery needs trainers, and so do things that are thrown, darts and perhaps poisons, and whatever else gives a class its feel.
+- **Specialized, powerful trainers open by ranks in their own direction.** When and how is to be worked out.
+- **Abilities of a class on the number keys** may come, "one or two maybe at best, if any at all".
+- **A people should make a measurable difference, above all early.** "This doesn't mean a halfling can't make an excellent end game mauler." A Halfling may begin with much Balance and dodging, low to the ground and nimble, but with very low damage, accuracy and Health. Some peoples suit some roles better, especially early. After 1,000 ranks or more "that divide is almost impossible to notice".
+- **Travellers stand right in the middle,** and are still a class.
+- **The limits on crafts need rethinking,** since they hung on the guilds.
+- **First steps towards the Moon.** A trainer at the moonwell might teach you to glow blue in dark places, so that you need no torch. It goes into a book of spells or abilities, from which you put it on a key. It costs Spirit, and runs out.
+- **Two opposite ways with Spirit.** Scholars get a large pool, and may learn to meditate: it comes back slightly faster, but you must sit still and are open to attack. Healers get a small pool that fills by itself and much faster.
+- **For somebody new, Spirit comes back incredibly slowly.** The people matters here too: a Frosk begins with a lot of it, a Knott with very little.
+- **Some residents who pay attention to the shrines notice how far you lean,** and talk to you differently. [Drafts](lore.md#who-notices-how-you-lean)
+
 ## 24 December · Clan Lord's own work taken out
 
 **Creator decision.** The game should not be "accused of copying Clan Lord's work". Three things had been in this public repository, and the third in the game since 0.59. They were taken out on 24 December 2026:

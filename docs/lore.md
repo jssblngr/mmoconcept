@@ -368,6 +368,25 @@ It also stops every fighter from carrying an ember instead of bringing a healer.
 
 Figures use today's rank costs, six fighting skills and five healing ones, and the hours in [the projection](economy.md#ranks-over-years-of-play) for a regular three. The places on the map are a first guess.
 
+## Who notices how you lean
+
+*The creator's direction, 24 December: training more fully towards one side changes what some residents say, those who pay attention to the shrines. "A moon shrine attendant might comment about how bright and bolsterous you are as a pure healer." The lines below are drafts. Nothing is built.*
+
+**Why it matters more than it seems.** The game shows no numbers. These people are then the only mirror a player has: the one way to find out how far they've gone, and that they've gone at all. So a remark should change a few times along the way, and never say how much.
+
+**Each side sees the other two as slightly rude.** Nobody is unkind about it.
+
+| | To somebody of the Earth | To somebody of the Sun | To somebody of the Moon | To a Traveller in the middle |
+| --- | --- | --- | --- | --- |
+| **At the Moon's water** *(Seren)* | "You land heavily. The shells have moved over." | "You're very bright. Could you be bright over there? You're waking the water." | "Oh. I didn't hear you come. Good." | "The tide can't decide about you. It keeps starting." |
+| **The lighthouse keeper** *(Cobb)* | "Now that's a back for carrying wood." | "You're glowing. Don't. It's four in the morning." | "You look rested. How? When?" | "You'd do. I couldn't say for what." |
+| **The Sun's followers** | "All that warmth, and you spend it on hitting." | "You're nearly paid up! Isn't it lovely? You look terrible." | "We've heard you sleep. On purpose." | "It isn't too late for you! It's never too late! It's quite late." |
+| **Whoever sweeps the Earth's statue** | "It likes you. It hasn't said so. It's a stone." | "You hardly leave a footprint. It notices that sort of thing." | "Both feet on the floor, please." | "It doesn't mind you. That's more than most get." |
+
+**Two ways with Spirit, in the story's words.** The Sun pays out a little every morning, so a healer never has much and always has some. The Moon keeps a well: deep, slow to fill, and you have to sit by it and wait. That is why a healer's Spirit comes back by itself, and a scholar's comes back to somebody who sits still in the dark with their eyes shut, while things with teeth walk about.
+
+**The first thing the Moon lends** is light: a blue glow on you, in dark places. It is the same blue as the thread that ties a wisp to its body, and nobody says so. It's borrowed, so it runs out. *Suggestion:* the moonwell is Moonpool, which has belonged to the Moon since healers went over to the Sun, and has Seren, the two stones and the tide already.
+
 ## Still to talk about
 
 1. **Whether other stars should slowly go out** over the years.
