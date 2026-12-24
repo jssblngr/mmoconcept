@@ -16,7 +16,7 @@
 | [H. Who notices](#h-who-notices) | When the remarks come | **Cobb and Seren decided by the creator, 24 December.** Not built. The rest drafted |
 | [What it takes to carry it](arms.md) | Which training weapons and armour ask for, and what a newcomer starts with. A page of its own, for the equipment session | Planned |
 
-**All eight parts are written.** What comes next, in this order: Spirit *(being built)*, [Mab and a Fighter's coal](#the-first-build-mab-and-a-fighters-coal) *(decided)*, the peoples *(accepted)*, then [the pull](#the-pull-exactly), which is the big one, and the doors after it. Two small things need nobody to wait for them: [Cobb and Seren](#who), and that the first crafts [remember the hours](#g-crafts).
+**All eight parts are written.** What comes next, in this order: Spirit *(being built)*, [Mab and a Fighter's coal](#the-first-build-mab-and-a-fighters-coal) *(decided)*, the peoples *(accepted)*, then [the pull](#the-pull-exactly), which is the big one and has [a plan of its own](pull.md), and the doors after it. Two small things need nobody to wait for them: [Cobb and Seren](#who), and that the first crafts [remember the hours](#g-crafts).
 
 **Open with the creator**
 1. [Crafts:](#g-crafts) all seven for the middle and for scholars, two fully for everybody else. If somebody from the middle then turns to a side, do the other five wait until they come back?
@@ -594,6 +594,8 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 
 ## The pull, exactly
 
+*How to build it in small steps, and how nobody ever loses a rank by mistake: [a page of its own](pull.md).*
+
 *Decided: the further out, the harder they pull. The purest takes one and a third. Halfway between two sides leaves both alone. What is forgotten pays only what it cost. Proposed: how that works for every lesson, and not only for the three corners.*
 
 1. **Every lesson has a place** between Earth, Sun and Moon. It belongs to the lesson, not to the person: Orla and Ena both teach Endurance, and it stands in the middle whoever teaches it.
@@ -826,7 +828,7 @@ Today a dodger is weaker than everybody else, and this brings them most of the w
 
 | Piece | Cost | Waits for |
 | --- | --- | --- |
-| The pull, a place for every lesson, and the lean | **The largest part.** Lessons and saves change, everything about Fighters and Healers has to be looked through, and it must never lose somebody's ranks | the creator's yes to the whole |
+| The pull, a place for every lesson, and the lean | **The largest part,** in [eight small steps](pull.md). The heart of it is written and tried outside the game | Spirit and the first build |
 | Keeping watch, Tending, Redjawlore | next to nothing | their words. They work in today's game too |
 | Drawing | small | |
 | Answer | small. About ten lines, tried in [trial.patch](../tools/trial.patch) | light weapons, and Moth, who needs a Minou's body among the residents |
