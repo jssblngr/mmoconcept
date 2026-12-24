@@ -14,6 +14,8 @@
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 | Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
+| Frosk woman (`thoom_f`) | 5, in the mirror | [Heads](thoom_f.jpg) · [On the body](thoom_f-worn.jpg) · [In every marking](thoom_f-hides.jpg) |
+| Frosk man (`thoom_m`) | 5, in the mirror | [Heads](thoom_m.jpg) · [On the body](thoom_m-worn.jpg) · [In every marking](thoom_m-hides.jpg) |
 | Minou woman (`fen_f`) | 5, in the mirror | [Heads](fen_f.jpg) · [On the body](fen_f-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the men](fen-pair.jpg) |
 | Minou man (`fen_m`) | 5, in the mirror | [Heads](fen_m.jpg) · [On the body](fen_m-worn.jpg) · [In every pattern](fen-coats.jpg) · [Beside the women](fen-pair.jpg) |
 
@@ -83,6 +85,16 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `zo_f_3` | Stately | Of African forebears, about 45 | High cheekbones, heavy-lidded eyes, a full closed mouth, cornrows, used to being listened to |
 | `zo_f_4` | Motherly | An island grandmother, about 70 | Round and rosy, lined with laughing, two white plaits |
 | `zo_f_5` | Wily | An East Asian wrestler, about 30 | A nose set by an amateur, a smile on one side, one brow up, long loose black hair |
+| `thoom_f_1` | Astute | A common frog, about 35 | Gold with a dark mask, copper eyes, a fine-boned blunt muzzle, one corner of the smile higher: she is a step ahead of you |
+| `thoom_f_2` | Perky | A common frog, just 18 | Nearly all of her is eyes. Blue with black speckles, a short muzzle, no idea of danger |
+| `thoom_f_3` | Imperious | A horned frog, past 60 | Black and yellow, long points over heavy lids, pearl eyes. Used to being waited for |
+| `thoom_f_4` | Feisty | A horned frog, about 28 | Tomato red and bumpy, broad as a door, wide gold eyes over a mouth that turns down. Ready to be cross with you, and to share her dinner |
+| `thoom_f_5` | Mellow | A bullfrog, past 70 | Orange gone pale, a rusty muzzle, lids half down, the longest smile of the ten |
+| `thoom_m_1` | Gawky | A bullfrog, about 20 | **His eyes look two ways**, one up and in, one out to the side. Moss green and speckled, glad to see you |
+| `thoom_m_2` | Brawny | A bullfrog, about 50 | Slate blue with dark bars, ruby eyes under a hard brow, a jaw like a chest of drawers. A wall with opinions |
+| `thoom_m_3` | Lanky | A common frog, about 30 | Leaf green with a dark mask, long and lean, gold eyes half shut, a smile on one side. Up to something |
+| `thoom_m_4` | Hoary | A common frog, past 90 | So old that the green has gone out of him: chalk pale, age spots, three scars, kind heavy lids, hollow temples |
+| `thoom_m_5` | Surly | A horned frog, about 45 | Bark brown and blotched, bumps like gravel, lime eyes, the broadest and grumpiest mouth of all |
 | `fen_f_1` | Regal | The woman of the painting, about 30 | Level eyes, a straight broad bridge, the ocelot coat of the figure as painted, garnets in both ears |
 | `fen_f_2` | Nimble | Not yet 20, from the dunes | A small short face, great round curious green eyes, one brow up, ears she has not grown into, a sand cat's faint bars |
 | `fen_f_3` | Venerable | From the snow line, past 70 | A low skull with hollow temples, a bitten ear, drooping lids, a loose lip, a lynx's ruff and tufts, silver smoke gone white at the muzzle |
@@ -207,7 +219,41 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **A black speck at the corner of the mouth** is not a hole. The inner edge of the lips is painted dark and no light reaches it, and the small model stands a little open there and shows it. `finish` now keeps it no darker than a shadow (`corners` in face_build.py). Faces made before 24 December's last round still have it: `python3 face_build.py <face> finish game` puts it right where the cache is kept.
 - **Full builds from a copy.** They read their code when they start, so copy `tools/looks` aside before you go on editing.
 
-**Four bodies can't be done this way:** both Thoom and both Fen, because there is no free anatomy to start from. The Fen, now the Minou, have their own way, below.
+**Four bodies can't be done this way:** both Frosk and both Minou, because there is no free anatomy to start from. They have their own ways, below.
+
+## The Frosk
+
+The files still call them `thoom`.
+
+**Creator decisions, 24 December.** The Thoom become a frog people. "Use all three kinds" of head: the common frog, the bullfrog and the horned frog. And on the young deckhand of the earlier Thoom: "keep the one male face with the eyes pointing in different directions. I absolutely adore that detail". Gawky has it, and nobody else.
+
+The three kinds are families, not ranks, trades or places.
+
+- **Common frogs** (Astute, Perky, Lanky, Hoary): fine-boned, a longer muzzle, a ridge running back from each eye.
+- **Bullfrogs** (Mellow, Gawky, Brawny): broad and low, heavy in the jaw, thick lids.
+- **Horned frogs** (Imperious, Feisty, Surly): broad as a door, a soft point of skin over each eye, bumps, a mouth that turns down.
+
+**Men and women differ in the bones.** The men have a broad heavy jaw, a thick neck and an eardrum nearly as large as the eye, as real bullfrog males do. The women have a finer jaw, a slim neck and a small eardrum.
+
+**What keeps them apart from Clan Lord's Thoom:** no snout, no teeth, no gums, no slack or wrinkled skin, no throat sac, eyes on top of the skull. Age shows in paler skin, heavier lids, spots and scars. Their pupils lie level.
+
+| Step | Command, from `tools/looks` | Takes |
+| --- | --- | --- |
+| Once for all ten | `python3 frosk_mesh.py` lays the picture layout out. **Don't run it again:** every finished face depends on it | 5 s |
+| Once a body | `python3 face_cut.py thoom_f`, `python3 frosk_marks.py thoom_f` | 20 s |
+| A face | `FACES_CACHE=<scratch> python3 frosk_build.py thoom_f_1`. The people are in `people/thoom_f.py` | 2 to 3 min |
+| The mirror's likenesses, after an import | `frosk_portraits.gd -- thoom_f thoom_m` | 10 s |
+| These pictures | `GODOT=<4.7.2> python3 frosk_board.py thoom_f` | 2 min |
+
+1. **Form.** [frosk_shape.py](../../../../tools/looks/frosk_shape.py) draws a head as smooth forms joined together: a flat skull split by its mouth, eyes in sleeves of skin on top, a neck. Every measure can be changed for one person. Nothing is taken from the painted heads, a photograph or anybody's design.
+2. **Grid.** [frosk_mesh.py](../../../../tools/looks/frosk_mesh.py) lays one grid over any such head. It flattens the skin onto the grid first and reads the crossings back, because a grid evened out on a round head slips forward over the mouth. All ten share it, and so one picture layout and one set of eight markings for each body.
+3. **Skin, light, game.** [frosk_skin.py](../../../../tools/looks/frosk_skin.py) and [frosk_build.py](../../../../tools/looks/frosk_build.py). The hide's light is kept apart from its colour, so every hide and marking in the mirror can be laid on. The studio and the brush are the human heads' own.
+
+![Every marking on the men](thoom_m-hides.jpg)
+
+- **Hides that suit a frog best:** Duckweed, Mossy stone, Newt, Mustard, Poppy, Persimmon, Storm, Cornflower, Salamander, Chalk. Foxglove, Plum, Rosewater, Lagoon and Mint are for fun.
+- **Markings:** all eight work. Stripe is a frog's dark mask here, and Bands are bars on crown and lips. Net looks more like a lizard's scales than a frog's skin, so none of the ten comes with it.
+- **A face** has about 4,330 triangles, eyes included.
 
 ## The Minou
 

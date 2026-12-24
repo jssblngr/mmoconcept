@@ -217,8 +217,7 @@ BULL = dict(wide=12.2, long=10.7, back=8.8, high=5.8, tip=3.9, deep=5.4, chin=3.
             mouth=dict(corner=-3.4, arch=1.4, sag=.15, peak=-.30), eye=dict(at=(7.0, 6.4, 1.7), r=3.5, lid=.60, melt=1.7), nose=(1.9, 8.7), nostril=(.52, .30),
             bars=[([(8.2, 7.0, -1.4), (9.2, 5.0, -4.8), (6.8, 1.2, -6.8)], (.65, .65, .35), 1.6)])
 HORNED = dict(wide=15.2, long=9.8, back=9.0, high=7.3, tip=4.9, deep=6.0, chin=4.8, blunt=2.3, lips=3.2, cheek=1.45,
-              mouth=dict(corner=-3.0, arch=-1.7, sag=.25, peak=.75), eye=dict(at=(7.0, 7.7, 2.8), r=2.95, lid=.62, out=42, melt=1.6), nose=(1.55, 7.9), nostril=(.50, .28),
-              horns=[((7.9, 11.1, 2.0), (2.1, 2.9, -1.0), 2.2)])
+              mouth=dict(corner=-3.0, arch=-1.7, sag=.25, peak=.75), eye=dict(at=(7.0, 7.7, 2.8), r=2.95, lid=.62, out=42, melt=1.6), nose=(1.55, 7.9), nostril=(.50, .28))
 
 
 def vary(base, **own):

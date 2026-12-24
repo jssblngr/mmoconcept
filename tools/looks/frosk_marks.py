@@ -37,7 +37,8 @@ def tones(name_or_body, k, only=None):
     under = step(k.F.parting(z) - y + .25 * wobble, .3, 2.2) * step(z, -5, 0)       # the jaw below the lips
     throat = step(-y, 3.8, 6.0) * step(z, -3.5, 0)
     belly = np.maximum(under, throat) * .48
-    base = .5 + .5 * belly
+    # The throat is pale, and pale in clouds.
+    base = .5 + .5 * np.clip(belly * (1 + .34 * noise(p, .020, 38) + .18 * noise(p, .007, 39)), 0, 1)
     r = np.random.default_rng(3)
 
     def spots(gap, size, seed, spread_=.35, soft=.18, thin=None):

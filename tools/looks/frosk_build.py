@@ -110,8 +110,9 @@ def form(name):
     skin = np.array([.60, .56, .43]) * light[:, None] * turn
     gum = np.array([.33, .205, .175]) * (1 + .15 * noise(d.c, .7, 5, 2))[:, None]
     skin = skin * (1 - inner[:, None]) + gum * inner[:, None]
-    # The pits of the nose are dark.
-    pit = step(1 - d.hem, .2, .9) * (d.nose < 2)
+    # The pits of the nose are dark, and on a short muzzle the lips are close by.
+    nostril = d.nose < min(2, .62 * np.linalg.norm(F.lips(200).reshape(-1, 3) - F.nose()[0], axis=1).min())
+    pit = step(1 - d.hem, .2, .9) * nostril
     skin *= (1 - .45 * pit)[:, None]                # deep, but still of the hide's own colour
     cv2.imwrite(str(out / "skin.png"), (np.clip(dots.picture(skin.astype(np.float32)), 0, 1)[..., ::-1] * 65535).astype(np.uint16))
     cv2.imwrite(str(out / "height.png"), (np.clip(dots.picture(g.astype(np.float32)) / .4 + .4, 0, 1) * 65535).astype(np.uint16))
@@ -121,7 +122,7 @@ def form(name):
     cv2.imwrite(str(out / "marks.png"), (np.clip(dots.picture((light * (1 - inner) * (1 - .6 * pit)).astype(np.float32)) / 2, 0, 1) * 65535).astype(np.uint16))
     cv2.imwrite(str(out / "lids.png"), (np.clip(dots.picture((np.exp(-(np.maximum(d.past, 0) / .55) ** 2) * (d.off < 1.1)).astype(np.float32)), 0, 1) * 255 + .5).astype(np.uint8))
     cv2.imwrite(str(out / "hide.png"), (np.clip(dots.picture((1 - np.maximum(inner, .0)).astype(np.float32)), 0, 1) * 255 + .5).astype(np.uint8))
-    cv2.imwrite(str(out / "pit.png"), (dots.picture(((d.hem < .98) & (d.nose < 2)).astype(np.float32)) * 255).astype(np.uint8))
+    cv2.imwrite(str(out / "pit.png"), (dots.picture(((d.hem < .98) & nostril).astype(np.float32)) * 255).astype(np.uint8))
     say("form done")
 
 
@@ -561,70 +562,6 @@ def to_game(body, p):
     return p * np.array([-1, 1, -1]) * .01 * body.get("size", 1.0) + np.array(body["at"])
 
 
-def crown(body):
-    """Where the crests' roots are on the painted head, and how deep in it each is, for the crests of this body."""
-    from scipy.spatial import cKDTree
-    from face_glb import meshes
-    from lib import A, pm
-    path = A / "hair" / (body + "_bald.glb")
-    if path.exists():
-        skull = [(p, t) for _, p, t in meshes(path)]
-    else:
-        _, _, _, t, _, p = pm.load(A / (body + ".glb"))
-        skull = [(p, t)]
-    P, Nn = [], []
-    w = np.random.default_rng(0).dirichlet((1, 1, 1), 12)
-    for p, t in skull:
-        n = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
-        P.append(np.einsum("kc,tcu->tku", w, p[t]).reshape(-1, 3)), Nn.append(np.repeat(n / np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None], 12, 0))
-    P, Nn = np.concatenate(P), np.concatenate(Nn)
-    tree = cKDTree(P)
-    out = []
-    for k in (31, 32, 33, 34):
-        v = np.unique(meshes(A / "hair" / ("%s_%d.glb" % (body, k)))[0][1].round(5), axis=0)
-        d, i = tree.query(v)
-        deep = ((v - P[i]) * Nn[i]).sum(1)
-        ok = (np.abs(deep) < .006) & (d < .008)
-        out.append(np.c_[v[ok], deep[ok]])
-    return np.concatenate(out)
-
-
-def hang(F, body, name):
-    """The small move that brings every crest from the painted crown, which looks aside, to this even one: three rows of four."""
-    from scipy.optimize import least_squares
-    roots = crown(name)
-    v, deep = roots[:, :3], roots[:, 3]
-    at_, size = np.array(body["at"]), .01 * body.get("size", 1.0)
-    mid = v.mean(0)
-
-    def move(x):
-        a, b, c = x[:3]
-        ry = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
-        rx = np.array([[1, 0, 0], [0, np.cos(b), -np.sin(b)], [0, np.sin(b), np.cos(b)]])
-        rz = np.array([[np.cos(c), -np.sin(c), 0], [np.sin(c), np.cos(c), 0], [0, 0, 1]])
-        m = ry @ rx @ rz * (1 + x[6])
-        return m, mid + x[3:6] - m @ mid
-
-    def miss(x):
-        m, t = move(x)
-        q = (v @ m.T + t - at_) / size * np.array([-1, 1, -1])
-        # On the skin, and upright along the middle of the head: a round crown alone would let them turn any way they like.
-        flat = m @ thin
-        return np.r_[(F.inside(q) * size * 100 - deep * 100), flat[1:] * 3000, (m @ heart + t - at_)[0] * 1e5, x[6] * 200, x[1] * 6]
-    # A crest is thin: across which way, says how far aside it runs and leans.
-    from face_glb import meshes
-    from lib import A
-    fins = [np.unique(np.concatenate([p for _, p, _ in meshes(A / "hair" / ("%s_%d.glb" % (name, k)))]).round(5), axis=0) for k in (32, 33, 34)]
-    heart = np.mean([p.mean(0) for p in fins], 0)
-    thin = np.linalg.eigh(sum(np.cov((p - p.mean(0)).T) for p in fins))[1][:, 0]
-    thin *= np.sign(thin[0])
-    x = least_squares(miss, np.r_[np.arctan2(thin[2], thin[0]), 0, 0, at_[0] - mid[0], 0, 0, 0], loss="soft_l1").x
-    m, t = move(x)
-    left = miss(x)[:len(v)]
-    say("crests turned %.0f degrees, %.1f %% larger; their roots miss the crown by %.1f mm (middle one), %.1f (one in twenty)" % (np.degrees(x[0]), x[6] * 100, np.median(np.abs(left)) * 10, np.percentile(np.abs(left), 95) * 10))
-    return np.c_[m, t]
-
-
 def small(name):
     """The fine head brought down to the budget: places, triangles, picture corners."""
     import bpy
@@ -809,7 +746,7 @@ def game(name):
     turn_ = np.degrees(np.arctan2(np.abs(P[:, 0] - x_), P[:, 2] - z_))
     low = np.interp(turn_, *np.array(body["foot"]).T[:2])
     first = np.interp(turn_, *np.array(body["foot"]).T[[0, 3]])
-    head = first + (1 - first) * step(P[:, 1], low, body["follow"])
+    head = first + (1 - first) * step(P[:, 1], low + body.get("still", 0), body["follow"])
     head[skin:] = 1
     OUT.mkdir(parents=True, exist_ok=True)
     write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head, body["rest"])
@@ -817,11 +754,12 @@ def game(name):
     cv2.imwrite(str(OUT / (name + "_color.jpg")), cv2.imread(str(CACHE / name / "color.png")), [cv2.IMWRITE_JPEG_QUALITY, 93])
     cv2.imwrite(str(OUT / (name + "_look.png")), cv2.imread(str(CACHE / name / "parts.png"), -1), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     was = json.loads((CACHE / name / "was.json").read_text())
+    from frosk_crest import fit
     comes = dict(who.get("comes", {}))
     for field, key, mine in (("skin", "hides", "hide"), ("pattern", "hide_patterns", "pattern"), ("mark", "markings", "mark"), ("eyes", "eyes", "eyes"), ("tone", "crests", "tone")):
         if who.get(mine):
             comes[field] = entry(key, who[mine]) + 1
-    known(name, dict(was, comes=comes, hang=hang(F, body, body_of(name)).round(5).ravel().tolist()))
+    known(name, dict(was, comes=comes, hang=fit(F, body, body_of(name)).round(5).ravel().tolist()))
     say("%d triangles in all, %d of them skin" % (len(f), len(FF[0])))
 
 

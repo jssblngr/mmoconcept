@@ -2,7 +2,7 @@
 
     GODOT=<4.7.2> python3 tools/looks/frosk_board.py thoom_f [heads worn hides]
 
-heads: every face from every side, and as outlines. worn: standing, running, swinging and at play size. hides: every marking and
+heads: every face from every side, and as outlines. worn: standing, running and at play size (swinging: frosk_moves.gd). hides: every marking and
 many hides, on every face. They go to docs/art/looks/faces/<body>[-<board>].jpg. Needs the faces built and the project imported.
 """
 import sys
@@ -56,7 +56,7 @@ def main(body, which):
         board(OUT / (body + ".jpg"), "New faces for %s, beside the painted one" % title, names, seen + [("The same in outline, from the front and the side", black(seen[0][1])), ("", black(seen[2][1]))])
     if "worn" in which:
         rows = [("On the full body, standing", row(turn=200, full=True)), ("Running", row(turn=215, full=True, clip="Run", at=.2)),
-                ("Swinging", row(turn=215, wide=2.2, up=.2, clip="Swing", at=.35)), ("From behind, running", row(turn=20, pitch=25, wide=2.2, up=.2, clip="Run", at=.4))]
+                ("From behind, running", row(turn=20, pitch=25, wide=2.2, up=.2, clip="Run", at=.4))]
         rows += [("At play zoom %d on a 1080 line window: true size, then the same dots %s times larger" % (z, "three" if m == 3 else "two"), small(body, n, z, m)) for z, m in ((18, 3), (11, 2))]
         board(OUT / (body + "-worn.jpg"), "The same faces on the body, and as small as they are in play", names, rows)
     if "hides" in which:

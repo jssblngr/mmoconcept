@@ -45,15 +45,15 @@ BODY = dict(
 )
 
 # A man's bones, whatever his kind: a broad heavy jaw, a thick neck, an eardrum as large as his eye.
-HIM = dict(neck=[(2, -3.6, 6.0, 5.6), (-5, -4.2, 6.2, 6.0), (-9, -4.7, 6.2, 6.1), (-16, -4.8, 5.5, 5.3)], drum=dict(at=(2.0, -4.8), r=2.6), nape=4.0)
+HIM = dict(neck=[(2, -2.8, 8.4, 7.4), (-4, -3.4, 8.0, 7.6), (-8, -4.3, 6.9, 6.8), (-12, -4.7, 6.2, 6.0), (-16, -4.8, 5.5, 5.3)], drum=dict(at=(2.0, -4.8), r=2.6), nape=5.5)
 
 PEOPLE = {
     # His eyes look two ways. The creator adores that, 24 December: exactly one of the ten has it.
-    1: dict(who="A bullfrog, about 20", form=vary(vary(BULL, **HIM), eye=dict(r=3.8, at=(7.2, 6.7, 1.8), high=2, low=6, wide=72)), gazes={1: (14, 17), -1: (44, -1)}, age=.1, smile=.7, lift=.2, seed=11,
+    1: dict(who="A bullfrog, about 20", form=vary(vary(BULL, **HIM), eye=dict(r=3.9, at=(7.2, 7.1, 1.9), high=0, low=2, wide=74)), gazes={1: (47, -13), -1: (9, 21)}, age=.1, smile=.7, lift=.2, seed=11,
             hide="Mossy stone", pattern="Speckles", eyes="Copper", comes={}),
     # A wall with opinions.
-    2: dict(who="A bullfrog, about 50", form=vary(vary(BULL, **HIM), wide=13.4, long=10.2, deep=6.4, chin=4.4, high=5.6, mouth=dict(arch=-.6, sag=.15, peak=.40),
-                                             eye=dict(high=28, low=12, tilt=9, lid=.85, r=3.2, gaze=(30, -2))), age=.5, smile=0, seed=12,
+    2: dict(who="A bullfrog, about 50", form=vary(vary(BULL, **HIM), wide=14.8, long=10.0, back=9.2, deep=7.2, chin=5.3, high=5.1, blunt=2.6, cheek=1.6, mouth=dict(arch=-.6, sag=.15, peak=.40),
+                                             eye=dict(at=(7.6, 6.0, 1.9), high=30, low=10, tilt=10, lid=.80, r=3.35, gaze=(30, 5))), age=.5, smile=0, seed=12,
             hide="Storm", pattern="Bands", eyes="Ruby", comes={}),
     # Long, lean, and up to something.
     3: dict(who="A common frog, about 30", form=vary(vary(COMMON, **HIM), wide=9.9, long=12.8, back=8.2, high=5.6, tip=3.3, deep=3.9, chin=2.5, blunt=1.95, drum=dict(r=2.2),
@@ -65,6 +65,8 @@ PEOPLE = {
             age=1.0, smile=.3, seed=14, level=.84, hide="Chalk", pattern="Plain", eyes="Amber",
             scars=[((-3.4, 5.6, 7.6), (-6.6, 3.4, 6.6), .13), ((-4.6, 5.2, 7.4), (-5.6, 3.2, 7.4), .10), ((5.4, 6.4, -4.4), (8.2, 4.4, -5.6), .14)], comes={}),
     # As broad as a door, and as talkative.
-    5: dict(who="A horned frog, about 45", form=vary(vary(HORNED, **HIM), drum=dict(r=1.9, at=(1.2, -5.6)), eye=dict(high=20, low=14, tilt=8, gaze=(32, -2))),
+    5: dict(who="A horned frog, about 45", form=vary(vary(HORNED, **HIM), drum=dict(r=1.9, at=(1.2, -5.6)), eye=dict(high=22, low=14, tilt=9, gaze=(32, -2)),
+                                             # No points: two heavy blunt brows.
+                                             also=dict(bars=[([(4.0, 9.7, 4.7), (6.4, 11.3, 3.9), (9.0, 11.3, 2.5), (10.9, 9.3, .2)], (.70, 1.20, 1.20, .60), .9)])),
             age=.45, smile=0, seed=15, bumps=1.0, size=1.7, hide="Newt", pattern="Blotches", eyes="Lime", comes={}),
 }

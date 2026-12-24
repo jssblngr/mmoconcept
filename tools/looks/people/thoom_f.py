@@ -39,6 +39,7 @@ BODY = dict(
     foot=((0, 1.228, .044, .33), (45, 1.224, .044, .33), (90, 1.206, .047, .18), (125, 1.187, .048, .06), (155, 1.168, .050, 0), (180, 1.156, .056, 0)),
     deep=[(70, 155)],                      # where her collar stands off and one can look down past the neck
     spread=(95, 125),                      # and where, in front, the skin of her throat spreads out to the linen
+    still=.022,                            # so much above its end it stays with her chest, as her collar does
     flare=.030,                            # from this high up her neck widens towards the linen
     follow=1.262,                          # from this height up the neck goes with the head alone
     cut=cut, scraps=1.13, top=1.26, tall=1.44,
@@ -57,11 +58,11 @@ PEOPLE = {
             hide="Cornflower", pattern="Speckles", mark="Ink", eyes="Gold", comes={}),
     # Used to being waited for.
     3: dict(who="A horned frog, past 60", form=vary(vary(HORNED, **HER), wide=13.6, long=10.2, high=7.4, deep=5.2, drum=dict(r=0), mouth=dict(arch=-.9, sag=.15, peak=.45),
-                                             eye=dict(high=30, low=8, tilt=5, gaze=(30, -4)), horns=[((7.7, 11.2, 1.9), (2.9, 4.2, -2.4), 2.5)]),
+                                             eye=dict(high=30, low=8, tilt=5, gaze=(30, -4))),
             age=.65, smile=.1, seed=3, bumps=.7, size=1.4, hide="Salamander", pattern="Blotches", eyes="Pearl", comes={}),
     # Ready to be cross with you, and to share her dinner.
-    4: dict(who="A horned frog, about 28", form=vary(vary(HORNED, **HER), wide=14.6, long=9.2, deep=5.8, drum=dict(r=0), eye=dict(r=3.3, high=5, low=14, tilt=-9, gaze=(28, 4)), horns=[((7.9, 11.4, 1.9), (1.7, 2.2, -.7), 2.0)]),
-            age=.2, smile=0, seed=4, bumps=1.0, size=1.6, hide="Poppy", pattern="Plain", eyes="Gold", comes={}),
+    4: dict(who="A horned frog, about 28", form=vary(vary(HORNED, **HER), wide=14.6, long=9.2, deep=5.8, drum=dict(r=0), eye=dict(r=3.3, high=5, low=14, tilt=-9, gaze=(28, 4))),
+            age=.2, smile=0, seed=4, bumps=1.0, size=1.6, flecks=.55, hide="Poppy", pattern="Plain", eyes="Gold", comes={}),
     # Has seen it all and slept through some of it.
     5: dict(who="A bullfrog, past 70", form=vary(vary(BULL, **HER), wide=12.6, high=5.5, deep=5.6, drum=dict(r=1.6), mouth=dict(arch=2.4, sag=.15, peak=-.55),
                                              eye=dict(high=34, low=22, tilt=-7, lid=.85, gaze=(28, -4))), age=.85, smile=.9, seed=5,

@@ -182,6 +182,7 @@ def paint(k, who, deep, gaps, bright):
     c, p, old = k.c, k.p, who.get("age", .3)
     m = 1 + .050 * noise(c, 2.6, 101, 3) + .045 * noise(c, .30, 102, 2)
     m *= 1 - .30 * deep - .30 * gaps + .10 * bright
+    m *= 1 + step(-p[:, 1], 2.5, 5) * (.10 * noise(c, 1.3, 110, 2) + .05 * noise(c, .5, 111, 2))
     spot = flecks(k, who)
     m *= 1 - .34 * spot
     m *= 1 - .20 * np.exp(-(k.nose / .80) ** 3)

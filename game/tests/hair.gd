@@ -9,6 +9,7 @@ const Guise = preload("res://guise.gd")
 const BODIES := ["human_m","human_f","elf_m","elf_f","dwarf_m","dwarf_f","halfling_m","halfling_f","zo_m","zo_f","thoom_m","thoom_f"]
 const MENDED := ["human_f","elf_m","elf_f","dwarf_f","halfling_f","zo_f"]     # Cloth was made good under their painted hair.
 const UNEVEN := ["dwarf_m","zo_m","zo_f","halfling_m","human_f","elf_f","dwarf_f"]     # Painted heads too lopsided for their hair to fit a new face as it is.
+const FROSK := [31,33,34]     # Crests with a second shape, for the crowns of the Frosk (tools/looks/frosk_crest.py).
 const MOST := 3500          # Triangles in one piece.
 const FAR := {"short": .30, "medium": .50, "long": .95, "none": 0.}     # How far below the head it may reach, in metres.
 var checks := 0
@@ -80,7 +81,7 @@ func run():
 			check(fits(hair.skin,rig),name+" fits its skeleton")
 			check(hair.mesh.get_blend_shape_name(0)=="HoodTuck",name+" can tuck")
 			var even := hair.find_blend_shape_by_name("Even")
-			check((even>=0)==(body in UNEVEN) and (even<0 or hair.get_blend_shape_value(even)==1.),name+" lies on an even skull where the painted one is not")
+			check((even>=0)==(body in UNEVEN or style in FROSK) and (even<0 or hair.get_blend_shape_value(even)==1.),name+" lies on an even skull where the painted one is not")
 			check(hair.get_node_or_null(hair.skeleton)==rig,name+" hangs on the figure")
 			var box := hair.mesh.get_aabb()
 			var head := (rig.get_bone_global_rest(rig.find_bone("Head"))).origin
