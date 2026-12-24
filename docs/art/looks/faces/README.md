@@ -8,7 +8,7 @@
 | Halfling man | 5, in the mirror | [Heads](halfling_m.jpg) · [On the body](halfling_m-worn.jpg) |
 | Halfling woman | 5, in the mirror | [Heads](halfling_f.jpg) · [On the body](halfling_f-worn.jpg) |
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
-| Zo man | 1, for review. Four more are drafted | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) |
+| Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
@@ -42,7 +42,11 @@ None is taken from a real person or a photograph. Number 1 of the Halflings and 
 | `dwarf_f_3` | Stern | Past 70 | Grey plait crown, pale blue eyes, a hooked nose, a mouth that waits for an answer |
 | `dwarf_f_4` | Jolly | From the eastern steppe, about 45 | Heavy and round, laughing already, two black plaits |
 | `dwarf_f_5` | Bold | From the southern passes, not yet 25 | Thick black brows, a proud nose, hazel eyes, shaved sides |
-| `zo_m_1` | Craggy | The man of the painting, about 50 | Heavy level brows and a deep frown, a broad flat nose, a wide mouth, a jaw as broad as his skull |
+| `zo_m_1` | Craggy | The man of the painting, about 50 | A heavy level brow, a broad flat nose, a wide mouth, whiskers before the ears, a jaw as broad as his skull |
+| `zo_m_2` | Beaming | From the islands, not much past 20 | Broad as a door already, full cheeks, tight dark curls, a real smile |
+| `zo_m_3` | Gentle | Of African forebears, about 45 | Heavy and quiet, soft eyes under a big brow, half a smile, locs |
+| `zo_m_4` | Gruff | A quarryman from the cold north, past 70 | A great broken nose, bags and jowls, pale eyes, one brow up, white hair tied back |
+| `zo_m_5` | Flinty | A herdsman of the high steppe, about 35 | Wide cheekbones, level dark eyes, a shut mouth, black mountain plaits |
 
 ## In the game
 
