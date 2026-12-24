@@ -5,53 +5,10 @@
  
  import face_field as F
 +import face_fold as Fold
+ import face_join as J
  import face_men as H
  import face_mesh as M
- import face_paint as K
-@@ -119,6 +120,8 @@
-     k = Skull(body_of(name))
-     g = on_body(name, to_game(name, p, s))
-     under = F.step(-c[:, 1], 9.0, 14.5)                  # the neck and what is below it, never the jaw
-+    if body.get("chin"):                                 # nor the chin, where it hangs far out over a high collar
-+        under = under * (1 - F.step(c[:, 2], -3.2, -.6) * F.step(c[:, 1], -13.0, -11.6))
-     # Its middle first: over the collar's own middle by the time it is inside.
-     neck = (np.abs(c[:, 1] + 15) < 1)
-     off = np.array([x, z]) - g[neck][:, [0, 2]].mean(0)
-@@ -655,6 +658,24 @@
-     return np.clip(cv2.cvtColor(lab.astype(np.float32), cv2.COLOR_LAB2RGB), 0, 1)
- 
- 
-+def through_ears(light):
-+    """A long ear is thin all over. Light that gets through it comes out blue on one side and white at the rim, with specks
-+    it never reached: there only how bright it is counts, and its colour is that of the ear's thicker parts."""
-+    y, x = np.mgrid[0:PAGE, 0:PAGE] / PAGE
-+    for left, low, right, high in M.EARS:
-+        m = (x > left - .006) & (x < right + .006) & (y > 1 - high - .006) & (y < 1 - low + .006)
-+        box = np.ix_(np.nonzero(m.any(1))[0], np.nonzero(m.any(0))[0])
-+        q = light[box].copy()
-+        much = q @ np.float32([.3, .59, .11])
-+        mid = np.median(much)
-+        lost = cv2.dilate((much < .22 * mid).astype(np.uint8), np.ones((5, 5), np.uint8))
-+        much = cv2.inpaint(np.clip(much / mid * 90, 0, 255).astype(np.uint8), lost, 5, cv2.INPAINT_TELEA).astype(np.float32) * mid / 90
-+        much = mid * np.where(much > mid, 1 + .55 * np.tanh((much / mid - 1) / .8), much / mid)
-+        hue = np.median(q / np.maximum(q @ np.float32([.3, .59, .11]), 1e-4)[..., None], (0, 1))
-+        light[box] = .85 * much[..., None] * hue + .15 * np.minimum(q, much[..., None] * 1.3 * hue)
-+    return light
-+
-+
- def finish(name):
-     """The game's colour picture: calm the grain, set the brightness, brush it, and light the eyes."""
-     z = M.build()
-@@ -665,6 +686,8 @@
-     lit = np.load(M.CACHE / name / "lit.npy")[..., :3].astype(np.float32)
-     light = np.minimum(lit / np.maximum(skin, .004), 6)
-     light = spread(light, d.hit)
-+    if "leaf" in BODIES[body_of(name)]:
-+        light = through_ears(light)
-     # Light through thin skin is red, but not a lamp.
-     g = light[..., 1:2]
-     light[..., 0:1] = np.minimum(light[..., 0:1], g * 1.45 + .06)
-@@ -700,10 +723,16 @@
+@@ -741,10 +742,16 @@
      pic = np.where((d.hit | on_eyes())[..., None], pic, spread(pic, d.hit))
      dab = (np.abs(u - MOUTH_AT[0]) < .012) & (np.abs(v - MOUTH_AT[1]) < .012)
      pic[dab] = np.array([.33, .15, .12]) * (.8 if H.trait(name, "dusk", name == "human_m_1") else 1)
@@ -68,8 +25,8 @@
      iris = np.zeros((PAGE, PAGE), np.float32)
      for a, b in EYES_AT:
          rr = np.hypot(u - a, v - b) / EYE_HALF * 1.45
-@@ -891,8 +920,16 @@
-     head = F.step(canon_y[:, 1], -15.2, -11.2)
+@@ -951,8 +958,16 @@
+         head[:n] = J.follow(body_of(name), P[:n], head[:n])
      tan = tan.copy()
      tan[..., :3] *= turn
 +    tuck = tucked(name, v, len(V[0]), z["p"], s)
@@ -86,32 +43,12 @@
      cv2.imwrite(str(OUT / (name + "_relief.jpg")), (np.clip(relief, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
      cv2.imwrite(str(OUT / (name + "_color.jpg")), cv2.imread(str(M.CACHE / name / "color.png")), [cv2.IMWRITE_JPEG_QUALITY, 93])
      was = json.loads((M.CACHE / name / "was.json").read_text())
---- a/tools/looks/face_paint.py
-+++ b/tools/looks/face_paint.py
-@@ -1,6 +1,7 @@
- """The colour of each one's skin, and the hairs that lie on it."""
- import numpy as np
- 
-+from face_bodies import BODIES
- from face_field import bump, cells, noise, spline, step
- from face_men import MEN, trait
- from face_skin import Hairs, beard_area, ellipse, front, grow, hairline, lip_edges, lips
-@@ -56,6 +57,8 @@
-         + .35 * e((0, -10.0), (1.4, 1.0), False) * f + .3 * e((0, 1.0), (1.0, .8), False) * f + .30 * e((2.9, .55), (1.3, .35))
-     red = np.clip(red, 0, 1) * (.65 + .6 * wander)
-     ear = step(a, 6.9, 7.7) * step(z, -10.2, -9) * step(-5.6 - z, 0, .8) * step(y, -5.4, -4.6) * step(1.2 - y, 0, .6)
-+    if "leaf" in BODIES[name.rsplit("_", 1)[0]]:       # a long ear's rim is most of it
-+        ear = step(a, 6.9, 7.3) * step(z, -11.4, -10.6) * step(-5.6 - z, 0, .8) * step(y, -5.8, -5.0) * step(1.6 - y, 0, .6)
-     p = over(p, k["flush"], k["blush"] * (.62 * red + .38 * ear * (.7 + .5 * wander)))
-     # Blue and brown round the eyes, and the thin red skin of the lids.
-     under = e((2.75, -1.15), (1.35, .55)) + .8 * e((1.45, -.35), (.45, .6))
 --- a/tools/looks/face_bodies.py
 +++ b/tools/looks/face_bodies.py
-@@ -9,6 +9,8 @@
-     swell   how far an even skull may stand out past the hair on its smaller side, if not what suits most (face_skull.py)
-     slide   how far an ear may move to meet the hair, if not 12 mm. leaf: long ears (face_ears.py). ear: their place, if the
+@@ -13,6 +13,7 @@
              hair tools give none
-+    chin    true if it hangs far out over a high collar, so that the neck does not pull it in
+     chin    true if it hangs far out over a high collar, so that the neck does not pull it in
+     flesh   which kept triangles are bare skin and no collar, so that the new neck may stand out past them (face_cut.py)
 +    fold    the inner fold of the cloak at the nape, where the painted tail left a gap (face_fold.py)
      mended  where a painted tail was one piece with the cloak: which cloth to take from the hair tools (face_cut.py)
      rest    where the figure's two bones rest

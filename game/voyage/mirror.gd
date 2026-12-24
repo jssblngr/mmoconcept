@@ -330,6 +330,17 @@ func lock_size(fields: Array) -> float:
 			return wide
 	return LOCKS[-1]
 
+# The picture for one face or hairstyle, by its place among those offered: which
+# strip, and where on it. Hair as it came is the painted head's, or that of the new
+# face being worn, since each of those comes with hair of its own.
+func likeness_of(field: int,place: int) -> Array:
+	var strip := portraits if field==Guise.FACE else styles
+	if field==Guise.HAIR and place==0 and portraits and guise[Guise.FACE]>0:
+		strip = portraits
+		place = maxi(Guise.offers(body,Guise.FACE).find(guise[Guise.FACE]),0)
+	var one := strip.get_height()
+	return [strip,Rect2(place*one,0,one,one)]
+
 # One choice: what it is, what it is now, and everything it could be. Returns
 # where the next begins.
 func draw_choice(field: int,y: float,here: bool,picture: float) -> float:
@@ -360,8 +371,8 @@ func draw_choice(field: int,y: float,here: bool,picture: float) -> float:
 		var on: bool = guise[field]==value
 		if likeness:
 			frame(rect.grow(3 if on or hot else 0),Color("0b1414"),GOLD if on else MUTED if hot else Color("0b1414"))
-			var one := likeness.get_height()
-			draw_texture_rect_region(likeness,rect,Rect2(place*one,0,one,one))
+			var seen := likeness_of(field,place)
+			draw_texture_rect_region(seen[0],rect,seen[1])
 		elif named:
 			frame(rect,Color("4a3a24") if on else Color("2f473a") if hot else Color("1a2e29"),GOLD if on or hot else Color("4b553f"))
 			words(label,Vector2(rect.position.x,rect.get_center().y+5),wide,14,PAPER,HORIZONTAL_ALIGNMENT_CENTER)

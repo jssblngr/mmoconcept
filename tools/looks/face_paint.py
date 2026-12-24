@@ -1,6 +1,7 @@
 """The colour of each one's skin, and the hairs that lie on it."""
 import numpy as np
 
+from face_bodies import BODIES
 from face_field import bump, cells, noise, spline, step
 from face_men import MEN, trait
 from face_skin import Hairs, beard_area, ellipse, front, grow, hairline, lip_edges, lips
@@ -56,6 +57,8 @@ def paint(name, c, d):
         + .35 * e((0, -10.0), (1.4, 1.0), False) * f + .3 * e((0, 1.0), (1.0, .8), False) * f + .30 * e((2.9, .55), (1.3, .35))
     red = np.clip(red, 0, 1) * (.65 + .6 * wander)
     ear = step(a, 6.9, 7.7) * step(z, -10.2, -9) * step(-5.6 - z, 0, .8) * step(y, -5.4, -4.6) * step(1.2 - y, 0, .6)
+    if "leaf" in BODIES[name.rsplit("_", 1)[0]]:       # a long ear's rim is most of it
+        ear = step(a, 6.9, 7.3) * step(z, -11.4, -10.6) * step(-5.6 - z, 0, .8) * step(y, -5.8, -5.0) * step(1.6 - y, 0, .6)
     p = over(p, k["flush"], k["blush"] * (.62 * red + .38 * ear * (.7 + .5 * wander)))
     # Blue and brown round the eyes, and the thin red skin of the lids.
     under = e((2.75, -1.15), (1.35, .55)) + .8 * e((1.45, -.35), (.45, .6))
@@ -81,7 +84,8 @@ def paint(name, c, d):
         spot = step(size * 1.15 + .16 * noise(c, .3, 47, 3) - q, -.08, .13) * (size > 0)
         where = np.clip(step(y, 1.5, 4) + step(a, 4.4, 5.6) * .8 + .15, 0, 1) * (1 - step(-y, 11, 13) * .5)
         p = over(p, p * [.84, .73, .63], .42 * aged * spot * where * (.35 + .9 * np.clip(.5 + noise(c, 1.7, 52, 2), 0, 1)))
-        p = over(p, rgb(.86, .74, .66), .25 * step(noise(c, .5, 48, 2), .1, .6) * step(y, 6, 9))
+        # A paler patch here and there on the crown, as pale as the skin itself allows.
+        p = over(p, np.clip(p * [1.02, 1.15, 1.25], 0, .95), .25 * aged * step(noise(c, .5, 48, 2), .1, .6) * step(y, 6, 9))
     much = trait(name, "freckles", 0)
     if much:
         # Freckles: many, small and uneven, thickest over nose and cheekbones, on the brow too.
@@ -211,6 +215,23 @@ def stubble(name, surface, hairs, c, r):
     if trait(name, "hoary", name == "human_m_3"):
         col = np.where(r.random((len(i), 1)) < .15, rgb(.45, .38, .33), col)
     hairs.draw(paths, .017, col, r.uniform(.25, .75, len(i)) * k["beard"], .006)
+    many, long = trait(name, "burns", (0, 0))
+    if many:
+        # Whiskers down in front of the ears: longer, darker and closer than the rest.
+        w = sideburns(c)
+        i = r.choice(len(c), many, p=w / w.sum())
+        side = np.sign(c[i, 0])
+        way = np.stack([side * .1, np.full(many, -1.), np.full(many, .35)], 1) + r.normal(0, .3, (many, 3))
+        paths = grow(surface, r, c[i], way, long * r.uniform(.5, 1.3, many), r.normal(0, coil + .4, many), 5)
+        hairs.draw(paths, .020, np.clip(k["stubble"] * r.uniform(.6, 1.1, (many, 1)), 0, 1), r.uniform(.45, .9, many), .010)
+
+
+def sideburns(c):
+    """In front of the ear, from the hair above it down to the corner of the jaw, narrowing upward."""
+    x, y, z = np.abs(c[:, 0]), c[:, 1], c[:, 2]
+    ang = np.degrees(np.arctan2(x, z + 7.5))
+    fore = np.interp(y, [-8.5, -6.5, -3, 1.2], [44, 46, 50, 54])
+    return step(ang - fore, -2, 5) * step(np.interp(y, [-8.5, -3], [72, 66]) - ang, 0, 7) * step(y, -8.4, -6.0) * step(-.2 - y, 0, 1.6) * np.clip(.7 + .7 * noise(c, .6, 73, 2), .05, 1.4)
 
 
 def shadow_of_beard(name, c):
@@ -220,7 +241,8 @@ def shadow_of_beard(name, c):
     w = beard_area(c) * (1 - lips(c)[0]) * (.75 + .35 * noise(c, .5, 72, 2))
     if name == "human_m_2":
         w = w * (.35 + .8 * ellipse(c, (0, -9.5), (2.6, 2.2), False) + .7 * ellipse(c, (1.2, -5.9), (1.4, .8)))
-    return np.clip(w * trait(name, "shadow", {"human_m_1": .34, "human_m_2": .16, "human_m_3": .06}.get(name, .12)), 0, 1)
+    w = np.clip(w * trait(name, "shadow", {"human_m_1": .34, "human_m_2": .16, "human_m_3": .06}.get(name, .12)), 0, 1)
+    return np.clip(np.maximum(w, .36 * sideburns(c)) if trait(name, "burns") else w, 0, 1)
 
 
 def rim_distance(c, rings):
