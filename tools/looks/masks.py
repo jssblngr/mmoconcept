@@ -295,7 +295,10 @@ def make(n):
     if n == "human_f":
         # The sides of her neck are wider than heads.NECK; wool and linen beside them are greyer than skin.
         yellow = (soft[..., 1] - soft[..., 2]) / np.maximum(soft[..., 0], .05)
-        skin = np.where((away < .085) & (P[..., 1] > 1.42) & (P[..., 1] < 1.60) & alike & (rgb2hsv(soft)[1] > .42) & (yellow > .17)
+        # Then all of the open collar, but not the brooch, whose brass is much the same colour.
+        throat = (np.hypot(P[..., 0], P[..., 2] + .026) < .125) & (P[..., 1] > 1.36) & (P[..., 1] < 1.56) & (P[..., 2] < .06)
+        throat &= (P[..., 0] < .045) | (P[..., 1] > 1.485)
+        skin = np.where(((away < .085) & (P[..., 1] > 1.42) & (P[..., 1] < 1.60) | throat) & alike & (rgb2hsv(soft)[1] > .42) & (yellow > .17)
             & (soft @ LIGHT > .27) & (hair < .3) & (B["head"] < .95), 1, skin)
     if n in heads.BARE:
         mixed = traced(m, heads.MIXED.get(n, {})) & alike & (light > .3)
