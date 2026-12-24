@@ -197,8 +197,9 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 3. **Then it has to be lit, in a sun shrine:** a tall building with a glass that gathers the sunlight to one point inside. You lay the coal there for a set time and it becomes a solar ember.
 4. **The sun shrine is the lighthouse in Pebblewick, and hardly anybody says so.** Players find it out from the residents they help. The town hides it, because most of Pebblewick doesn't want to be taken for the overzealous followers of the Sun, who live elsewhere on the island. Perhaps a small outpost at Fort Rostock.
 5. **It stands northwest of the town,** and its deck should offer an impressive view.
-6. **Two people working the glass together** is worth the trouble of building.
-7. **It is used for healing,** and can't be traded.
+6. **The keeper is an odd, eccentric old man,** "just like everyone on this strange island". In the good old days he fed the fire with fresh wood, and that kept him young. The new light charges with the sun by day and shines all night by itself. He doesn't trust it. It's too easy, and he doesn't trust things that are easy.
+7. **Two people working the glass together** is worth the trouble of building.
+8. **It is used for healing,** and can't be traded.
 
 ### Proposals
 
@@ -210,9 +211,9 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 **How the secret comes out.** Everyone you help lets one odd thing slip about the lighthouse. Nobody says it outright.
 - Tarn: "It's for the boats. We've not many boats. It's a very good lighthouse."
-- Nib: "I sell them lamp oil. One barrel, four years ago. It's still full."
+- Nib: "He used to take a cartload of wood a week off me. Not a stick in four years. Light's never once gone out."
 - Ula: "The glass looks up. I've drawn it twice. You'd think it would look out."
-- Kest: "Up there polishing at noon. Who cleans a lamp at noon?"
+- Kest: "He goes up at noon and shouts at it. Who shouts at a lamp?"
 - Orris: "Warmest floor in town. I left a coat to dry on it once. Lovely coat."
 - Sella: "That? That's the lighthouse." She says it very fast.
 
@@ -220,7 +221,18 @@ Knowing isn't locked. If a friend has told you, walk straight in, but the coal h
 
 **The lighthouse.** The bluff over the cove, near (1050, 4270), is the headland northwest of Pebblewick: 32 metres high, sea on three sides, and the whole bay and town in view across the water. It is about 520 metres from the font, some 80 seconds' run. The usual view of the night sky looks northwest too, so its deck would be the place to see the figures and the new stars.
 
-By day its glass gathers the sunlight in. By night it gives the light back, out to sea. It borrows by day and pays at night. It would be the first thing anyone sees from the Marigold, the way home after dark, and the warm glow a wisp steers by. *The keeper* could be somebody who left the zealots, and polishes the glass because the glass was never the trouble.
+By day its glass gathers the sunlight in. By night it gives the light back, out to sea. It borrows by day and pays at night. It would be the first thing anyone sees from the Marigold, the way home after dark, and the warm glow a wisp steers by.
+
+**The keeper.** *Working name Cobb.* He still chops wood every morning and stacks it by the door, for the day the thing goes wrong. The pile is enormous. Bringing him a log is a kindness, though he has nowhere to burn it. Things he might say:
+- "Forty years I carried wood up those stairs. Look at these knees. Lovely knees. Now I've nothing to do and they've started to hurt."
+- "It eats sunshine. All day it sits there eating, and all night it shines. And who's paying for that? Somebody's paying."
+- "I don't trust it. A fire tells you when it's hungry."
+- "They put it in for nothing. Very cheerful people. Wouldn't even take tea. I've never trusted a man who won't take tea."
+- "I still get up at three to feed it. It doesn't need feeding. I stand there. We look at each other."
+- "What folk do with that warm spot on my floor is their affair. I don't go in there. It hums."
+- Turning the glass for somebody who comes alone: "I'll hold it. I'm not saying I agree with it."
+
+*What it tells a careful listener:* the followers of the Sun put the light in, for nothing, and were very cheerful. That is why the town goes quiet about it. "Somebody's paying" is the whole of our lore in the mouth of a man who doesn't know it.
 
 **Lighting it, made buildable.** Two jobs that need no typing. One person is up on the gallery and keeps the glass turned to the Sun. The other is below with the coal, and keeps it in the spot of light, which creeps across the floor. If either slips, it cools. A cloud makes both of them wait. A minute or two is enough. The two flat stones at the lagoon already work this way: two people, two places, at the same time. Alone, the keeper turns the glass for you.
 
@@ -236,12 +248,12 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 **What it does to the lock.** If a coal wakes for anyone who helps, then being a healer is something you show, not something you pick. Varn asks whether you can take it. The coal asks whether you'll help.
 
-**Turned down on the way:** an ordinary ember, lit at Oda's ring and carried home. Also a bead of amber, and an empty hand.
+**Turned down on the way:** a keeper who had left the zealots. An ordinary ember, lit at Oda's ring and carried home. Also a bead of amber, and an empty hand.
 
 ## Still to talk about
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **[What healers carry](#what-healers-carry):** who the followers of the Sun are, and the lighthouse keeper.
+3. **[What healers carry](#what-healers-carry):** who the followers of the Sun are, and whether the ember goes dark when its healer goes to ground.
 4. **The lock.** Whether choosing fighter or healer stops being permanent, so that people lean and mix. The creator raised it. *Recommended:* yes, with "you only have two hands" as the limit. It would undo [an earlier decision](vision.md#character-identity).
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
