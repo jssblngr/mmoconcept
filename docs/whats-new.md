@@ -4,6 +4,18 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.60 · Plash's mirror · 24 December 2026
+
+![One man and one woman of each of the seven peoples, with new faces, hair, beards and ornaments](art/looks/peoples.jpg)
+
+- **The barber aboard the Marigold turns you to the mirror.** Choose how you look, up close and at the size others see you. **R** is a surprise. Until you go ashore you can sit down again.
+- **Five new faces for every man and woman of every people,** young and old, seventy in all.
+- **Hair from cropped to the waist,** in 18 colors. Women have fourteen styles and can wear flowers, a circlet, beads and more in it. All of it goes away under a hood.
+- **Beards** for Human, Alder, Dwarf, Halfling and Knott men. Six of the longest belong to Dwarves alone.
+- **Skins, furs, markings and eyes.** The cat people have 17 coats and eight patterns, the frog people 15 skins and eight markings. Their women can grow horns.
+- **New names for four peoples.** The Elves are the Alder, the Zo the Knott, the Fen the Minou, and the Thoom are frogs now, called the Frosk.
+- **Travelers from before look as they did,** but for the Frosk, who all have new heads. Alone, press **N** to sail in again and sit down with Plash. Online, only new travelers meet her for now.
+
 ## 0.59.2 · Indoors, puddles and thunder · 24 December 2026
 
 ![Rain on the farm road, sun after it, and lightning by night outside and in the tavern](art/indoors/thunder.jpg)
