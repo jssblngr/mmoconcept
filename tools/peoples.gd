@@ -59,7 +59,12 @@ static func bear(p,xp: Dictionary,role: String,born: Dictionary):
 	p.spirit_max = 100+lean(e.Spirit.spirit,e.Spirit.spirit_limit,at.get("Spirit",0.0))
 	# On top of whatever the game gives, so that spirit.gd can try other rules.
 	p.spirit_rate = maxf(.3,p.spirit_rate+more(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at,born,"Flow"))
-	p.ally_speed += more(e.Mending.heal_others,e.Mending.heal_others_limit,at,born,"Mending")
+	# Under the accepted Spirit rules a rank of Mending is worth more at first.
+	var tried = (Training as GDScript).get("TRY")
+	if tried is Dictionary and tried.has("heal"):
+		p.ally_speed += more(.184,12.3,at,born,"Mending")/5.0
+	else:
+		p.ally_speed += more(e.Mending.heal_others,e.Mending.heal_others_limit,at,born,"Mending")
 	p.self_speed = 1+lean(e.Solace.heal_self,e.Solace.heal_self_limit,at.get("Solace",0.0))
 	p.health = p.vitality
 	p.balance = p.capacity

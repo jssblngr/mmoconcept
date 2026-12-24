@@ -6,12 +6,12 @@
 
 | Part | What it settles | State |
 | --- | --- | --- |
-| [A. The peoples](#a-the-peoples) | What it means to be born a Knott or a Halfling | Drafted and measured. One question open |
+| [A. The peoples](#a-the-peoples) | What it means to be born a Knott or a Halfling | **Accepted by the creator, 24 December.** To be built after Spirit |
 | [B. Spirit](#b-spirit) | The Sun's way and the Moon's way, and what a new healer does all evening | **Accepted by the creator, 24 December.** Being built on `claude/lore-spirit` |
 | [C. Trainers](#c-trainers) | Who teaches what, and how hard they pull | Drafted. Two new skills measured |
 | [D. When they open](#d-when-they-open) | Doors along the way | Drafted. A first build specified |
-| E. Abilities on the number keys | One, two or none | Next |
-| F. First steps to the Moon | The glow, the book, meditation | |
+| [E. Abilities on the number keys](#e-abilities-on-the-number-keys) | One, two or none | Drafted: mostly none |
+| F. First steps to the Moon | The glow, the book, meditation | Next |
 | G. Crafts | How many, without guilds | |
 | H. Who notices | When the remarks come | |
 | [What it takes to carry it](arms.md) | Which training weapons and armour ask for, and what a newcomer starts with. A page of its own, for the equipment session | Planned |
@@ -33,7 +33,7 @@ Three words are used strictly here. **Decided** is the creator's. **Proposed** i
 | **Human** | Nothing in particular. That's the point | 106 | 100% | Anything |
 | **Halfling** | Hard to hit, slow to tire. Blows are light and often miss | 75 | 77% | Dodgers, throwers |
 | **Dwarf** | Can keep swinging. Never gets out of the way | 128 | 115% | Holding a line |
-| **Alder** | Upright and sure of aim, with Spirit to spare. Bruises | 78 | 81% | Bows, healing, scholars |
+| **Alder** | Upright and sure of aim, with Spirit to spare. Bruises | 78 | 82% | Bows, healing, scholars |
 | **Knott** | Hits hard, takes a beating. Next to no Spirit | 139 | 119% | Hard hitters, holding a line |
 | **Minou** | Quick, sure, gone again. Short of breath | 81 | 77% | Dodgers, bows, the Sun's way of healing |
 | **Frosk** | A deep pond of Spirit that fills slowly. Light blows | 85 | 79% | Healing, scholars |
@@ -51,13 +51,13 @@ Three words are used strictly here. **Decided** is the creator's. **Proposed** i
 - Whoever arrived before this existed may sail in once more and choose again.
 - The seven aboard the Marigold tell a newcomer what they're good at, before anything is settled.
 
-**My recommendation: this size.** Half as strong and hardly anybody would notice. Half as strong again and a Halfling loses to one vicious rat nearly every third time, and to a bristleback every second.
+**Accepted by the creator on 24 December,** passed on by the lore session: "Yes, I agree with that scaling." Half as strong and hardly anybody would notice. Half as strong again and a Halfling loses to one vicious rat nearly every third time, and to a bristleback every second.
 
-**The question:** alone on the first evening, a Halfling is about a third weaker than a Knott. In a regular group of three, two thirds of that gap are gone after five weeks, and nearly all of it after a year. Is that the size you want?
+**[For whoever builds it](#for-whoever-builds-it)**
 
 ## The rule, exactly
 
-*Proposed. The first version came from the lore session: the same small number of ranks for everybody, laid in different skills.*
+*Accepted. The first version came from the lore session: the same small number of ranks for everybody, laid in different skills.*
 
 1. **Born ranks work like trained ones,** and count on top of them. A Knott with no lessons in Endurance has the Health of somebody with 14.
 2. **A shortfall is ranks below nothing.** A Halfling starts eight ranks of Endurance short, and is level with today's newcomer after eight lessons. The same formula simply runs on below zero.
@@ -78,7 +78,7 @@ Three words are used strictly here. **Decided** is the creator's. **Proposed** i
 | **Human** | 2 each in Endurance, Poise, Footwork, Aim, Dodge, Force, Spirit, Flow, Mending, Solace | none | "Nobody expects anything in particular of us, and that's the best part" |
 | **Halfling** | Dodge 26, Poise 10, Footwork 4 | Endurance 8, Force 8, Aim 4 | *Creator.* "Small, quick and hard to keep out of a kitchen" |
 | **Dwarf** | Poise 15, Footwork 15, Endurance 10 | Dodge 14, Spirit 6 | "We finish things. We can't sleep otherwise" |
-| **Alder** | Aim 14, Spirit 14, Mending 6, Poise 6 | Endurance 7, Solace 7, Force 6 | "Patient, until we aren't. We're not as tall as we stand" |
+| **Alder** | Aim 14, Spirit 14, Poise 7, Footwork 3, Mending 2 | Endurance 7, Solace 7, Force 6 | "Patient, until we aren't. We're not as tall as we stand" |
 | **Knott** | Force 16, Endurance 14, Renewal 10 | Spirit 12, Dodge 5, Aim 3 | *Creator, for the Spirit and the strength.* "Large. We walk a long way and carry the ones who can't" |
 | **Minou** | Dodge 14, Aim 10, Flow 10, Footwork 6 | Endurance 6, Poise 6, Force 4, Solace 4 | "Quiet, warm, and nobody's." On the docks the word means weak, "and we kept the claws" |
 | **Frosk** | Spirit 24, Dodge 10, Renewal 6 | Solace 6, Force 5, Endurance 5, Flow 4 | *Creator, for the Spirit.* "We like the edge of things. Banks, dusk, the end of a pier" |
@@ -93,7 +93,7 @@ The numbers are in [peoples.json](../tools/peoples.json), so that both tools rea
 | Human | 106 | 104 | 12.2 | 93% | 2% | 11% | 107 | 4.2 |
 | Halfling | 75 | 119 | 12.5 | 77% | 0 | 18% | 100 | 4.0 |
 | Dwarf | 128 | 127 | 13.6 | 92% | 0 | 3% | 78 | 4.0 |
-| Alder | 78 | 112 | 12.0 | 89% | 0 | 9% | 146 | 4.0 |
+| Alder | 78 | 113 | 12.4 | 89% | 0 | 9% | 146 | 4.0 |
 | Knott | 139 | 100 | 12.0 | 89% | 16% | 8% | 56 | 4.0 |
 | Minou | 81 | 88 | 12.7 | 91% | 0 | 15% | 100 | 4.9 |
 | Frosk | 85 | 100 | 12.0 | 86% | 0 | 13% | 177 | 3.6 |
@@ -112,7 +112,7 @@ Sixty fights each, no training, standing and pressing, alone. *Won, and Health l
 | Human | 100%, 74% | 82%, 28% | 100%, 71% | 100%, 64% | 23% |
 | Halfling | 100%, 64% | 58%, 13% | 95%, 49% | 78%, 37% | 5% |
 | Dwarf | 100%, 79% | 100%, 43% | 100%, 74% | 100%, 75% | 43% |
-| Alder | 100%, 66% | 57%, 14% | 100%, 57% | 93%, 46% | 8% |
+| Alder | 100%, 66% | 57%, 15% | 100%, 57% | 90%, 50% | 10% |
 | Knott | 100%, 84% | 87%, 46% | 100%, 81% | 100%, 73% | 52% |
 | Minou | 98%, 68% | 57%, 14% | 95%, 59% | 90%, 37% | 8% |
 | Frosk | 100%, 68% | 47%, 14% | 92%, 56% | 90%, 42% | 3% |
@@ -144,7 +144,7 @@ Two Human Fighters and one of each people, 36 fights a row at the edge of what t
 | Human | 56% | 61% | 50% |
 | Halfling | 47% | 56% | 47% |
 | Dwarf | 58% | 56% | 53% |
-| Alder | 75% | 61% | 47% |
+| Alder | 72% | 61% | 47% |
 | Knott | 53% | 58% | 58% |
 | Minou | 50% | 56% | 47% |
 | Frosk | 83% | 67% | 47% |
@@ -161,12 +161,12 @@ Fighting alone, ranks spread evenly, beside a Human with the same training. Meas
 
 | Ranks trained | Halfling | Dwarf | Alder | Knott | Minou | Frosk |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 | 77% | 115% | 81% | 119% | 77% | 79% |
-| 20 | 80% | 118% | 82% | 124% | 81% | 80% |
-| 50 | 88% | 113% | 89% | 116% | 86% | 86% |
-| 100 | 86% | 109% | 84% | 113% | 86% | 86% |
-| 300 | 96% | 104% | 93% | 109% | 94% | 93% |
-| 1,000 | 99% | 103% | 98% | 103% | 98% | 99% |
+| 0 | 77% | 115% | 82% | 119% | 77% | 79% |
+| 20 | 80% | 118% | 84% | 124% | 81% | 80% |
+| 50 | 88% | 113% | 90% | 116% | 86% | 86% |
+| 100 | 86% | 109% | 86% | 113% | 86% | 86% |
+| 300 | 96% | 104% | 94% | 109% | 94% | 93% |
+| 1,000 | 99% | 103% | 99% | 103% | 98% | 99% |
 
 Health, calculated:
 
@@ -241,7 +241,38 @@ At least three for every area, and the Human for all of them.
 
 **Small.** One table in the data files, about 20 lines where training is applied, the words above, and tests. The bars and everything else read the results already, so nothing new crosses the network, but the rules change, so client and server need a new version together. It touches `training.gd` and `wardrobe.gd`, and the second is in use on the ember's branch, so it waits for that to land.
 
-**The smallest experiment:** solo play, where **F7** steps through the bodies. Five minutes at the mill as a Knott, then as a Halfling, would tell you more than this page.
+**The smallest experiment,** once it's built: solo play, where **F7** steps through the bodies. Five minutes at the mill as a Knott, then as a Halfling, would tell you more than this page.
+
+## For whoever builds it
+
+*Start from `main` once the Spirit rules are in: the last points below depend on them.*
+
+**The numbers** are in [peoples.json](../tools/peoples.json). In the game's own words Alder are `elf`, Knott `zo`, Minou `fen` and Frosk `thoom`. Somebody aboard who hasn't chosen yet, and the hooded figure of a game master, are born with nothing. For a cloaked one, look at who is `under` it.
+
+**What a born rank does**
+1. Add it to the *effective* ranks in `Training.apply` and `raise_depth`, after Fitness and the blends. Never to `lessons`.
+2. The formula for what a rank gives, `limit × step × ranks ÷ (limit + step × ranks)`, simply runs on below nothing. `mellow` cuts off at 0 today, so it needs to stop doing that.
+3. **Below nothing in Force:** that part of the blows that land does nothing. It has its own line, "It hardly noticed." It must not count as a miss, nor as a hit that teaches.
+4. **Floors:** Renewal never below 0. The return of Spirit never below 0.3 a second. Where Aim divides something (`evade` in `miss_chance`), use at least 0.
+5. **Leave alone:** `hand`, `standing`, `ranks_in`, `ranks_with`, the toll, what a rank costs, what Ommet takes, and later the pull, the lean and the doors.
+
+**Two traps**
+- **The archive** refuses more Spirit than `Training.spirit_max(lessons)`. A Frosk has more. It has to know the people.
+- **`apply_training`** runs again at every lesson, at the toll and on loading. Birth has to be in there and nowhere else, or it's lost at the first lesson or laid on twice.
+
+**With the new Spirit rules** a rank of Mending or of return is worth several times what it was. The table is made for them: an Alder starts with 2.4 Health a second where others have 2, a Minou gets 1.7 Spirit a second and a Frosk 0.4, where others have 0.8. If the Spirit build changes what one rank of Flow or Mending gives, tell the class session, and the table changes with it.
+
+**Travellers who exist** are offered the crossing once, the next time they sign in. `sail_again()` does the rest. It needs one saved mark, that they've been asked, so a new save version. *Draft:* "The Marigold's in, and Hesper Rudd says you left in a hurry. She'd have you back aboard for one crossing. You keep everything." *Yes, take me back* or *I know who I am.* Whoever stays gets the birth of the body they have.
+
+**The words aboard:** [the seven lines above](#what-follows-from-it) go under `asks` in `voyage.json`, as "What are we good at?" for one's own people and "What are your people good at?" for everybody else.
+
+**Tests**
+- Somebody born with nothing is exactly as before, in all 15 values (`sure` in [peoples.gd](../tools/peoples.gd) shows how).
+- All seven beat one mill rat nearly always and a bristleback at least seven times in ten, untrained.
+- At 1,000 ranks nobody is more than a tenth ahead of anybody.
+- Two travellers with the same lessons and different peoples learn the same from the same creature.
+- A save of a Frosk with full Spirit opens again. An old save opens and is asked once.
+- Balance, pace and training suites as before.
 
 ## What I would challenge
 
@@ -895,3 +926,83 @@ No numbers, no marks on the map, nothing in the ledger. Four voices:
 - `python3 tools/classes.py doors` for ranks, hours and the cheap way round, calculated.
 - The hours come from [the projection](economy.md#ranks-over-years-of-play), for a Fighter in a regular three. A healer's are taken as the same.
 - **Guessed:** what each door asks for. **Nobody has played it.**
+
+---
+
+# E. Abilities on the number keys
+
+## In two minutes
+
+**Most classes need none, and I'd leave it at that.** What makes them feel different happens in the steering: whom you press against, where you stand, when you stop. A key you press whenever it lights up again takes the eyes off all that.
+
+**Two things can't work without a key,** and both are the Moon's: the light, and sitting still.
+
+**Two more are worth trying one day,** behind the last doors, for people who have played for a year: the Anchor's shout and the Beacon's flare. One key each, never more.
+
+| | On a key |
+| --- | --- |
+| Everybody | What you hold: sword, torch, ember, bow. *Being built by another session* |
+| Healers | Mend yourself, as today |
+| Scholars | The light. Sitting still |
+| Anchor, Beacon, at the last door | One art each, to be tried |
+| Mauler, Fencer, Strider, Ranger, Viper, Warden, Paladin, Lifecaller, Wayfarer, Conduit | None |
+| Travellers | None |
+
+**Changing what's in your hand should take a moment:** about as long as half a swing. Putting something away takes none. Otherwise a torch costs nobody a hand any more, and the scholar's light loses most of its worth.
+
+**The creator said** "one or two maybe at best, if any at all". This keeps to it.
+
+## What an art on a key has to be
+
+Five questions. If one answer is no, it isn't a key.
+
+1. **Would a good player sometimes leave it alone,** though it's ready? If not, the game may as well do it by itself.
+2. **Does it cost something you have to earn back,** Balance, Spirit or Health? No waiting times. A clock that runs down in the corner is a rotation with extra steps.
+3. **Does it go where you're already steering?** The mouse is busy.
+4. **Can everybody near see it?** Then friends can answer to it.
+5. **Is it worth a place on six keys** that already hold sword, torch, ember and bow?
+
+## Each area
+
+| Area | Why no key |
+| --- | --- |
+| **Mauler** | Fury asks whether you dare to stay hurt. That's the decision, and it lasts the whole fight |
+| **Fencer** | Answer comes when they miss. Your part is to press at the right moment |
+| **Strider** | It's all in where you go |
+| **Ranger, Viper** | Aiming is an action already, with the right button. Darts are taken in hand like a bow |
+| **Warden** | Knowing isn't doing |
+| **Paladin** | Where you stand decides |
+| **Lifecaller** | Letting go and pressing again, with your own Health, is the strongest decision in the game. It needs no key |
+| **Wayfarer, Conduit** | A bit of this, a bit of that, and no more buttons than others |
+
+**The two to try at the last door**
+
+| | What happens | What it costs | Why somebody would leave it alone |
+| --- | --- | --- | --- |
+| **The Anchor's shout** | Everything within eight steps turns to you, whoever it was after, for a few breaths | Two swings' worth of Balance, so you stand there with little guard | You get all of it at once |
+| **The Beacon's flare** | The whole pool in one burst of warmth, shared among all who stand close | Everything. Your ember is low for a few breaths | Nothing is left for whoever falls next. And in the Blackspruce it can be seen from far away |
+
+*Both are guessed, not measured.* They're a year of play away from anybody, so there's time to try them with real people.
+
+## Taking something in hand
+
+*For the bar on keys 1 to 6, which another session is building. Proposed.*
+
+- **Taking up takes a moment,** 0.6 seconds, in which you don't strike and don't mend. That's about two thirds of a swing. Whoever flicks from sword to torch and back twice in a fight of ten seconds gives away about a quarter of their blows. *Calculated.*
+- **Putting away takes none.** An ember has to be gone at once when something comes that is drawn by warmth.
+- **Today nothing takes any time,** and it matters little, because a torch in the right hand only puts the sword away in the picture. It starts to matter with real weapons, so it belongs to that build.
+- **The light needs no hand and no moment.** That's its worth.
+- **Giving up the bow for a second art** is everybody's own choice. Every slot can be changed.
+
+## The strongest build a min-maxer would find
+
+- **A program that presses the key whenever it's ready.** Nothing to gain. What an art costs has to be earned back, and spending it at the wrong moment is worse than not spending it.
+- **All the arts of all the areas on six keys.** There are at most four in the game, and [what you hold decides which one works](#the-new-lessons).
+- **Flicking weapons for each blow,** the heavy one for the opening and the light one after. The moment of 0.6 seconds costs more than the opening brings. To be checked when weapons exist.
+
+## What it costs to build
+
+- **The bar and the page** are being built by the hotkey session. An entry there asks: does somebody have it, is it on, can it be used now and if not why, and what does pressing do. An art fits in as one more entry and one more order to the server.
+- **The moment for changing hands:** a few lines, with the weapons.
+- **The light and sitting still:** part F.
+- **Shout and flare:** small to middling, not before somebody stands at the last door.
