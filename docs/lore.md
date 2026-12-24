@@ -188,31 +188,43 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 ## What healers carry
 
-*Proposals only, 24 December. The creator asked what should replace the moonstone. A stone that heals by touch, given after a trial, is Clan Lord's, and healers belong to the Sun now. Not "sunstone" either: Clan Lord has one.*
+*In place of the moonstone. Being worked out with the creator since 24 December. Nothing is built. Not "sunstone": Clan Lord has one.*
 
-**Recommended: an ember.** A live coal, small and steady, in the palm of the left hand. It doesn't burn you, because it was lent to you. You lay it to somebody and lend them some of the warmth, which is why it costs you your own Health.
+### The creator's direction
 
-- **It was half there already.** Hesk: "Some come back at dawn. I couldn't tell you why. The light seems to know where to look."
-- **It goes out when you go to ground.** Another healer can light it again from theirs, or somebody at a hearth in town, so nobody is stuck. Every healer's fire was once part of another's.
-- **How to tell it from a torch:** no flame. A torch is tall and flickers, an ember is low and still.
+1. **A solar ember,** not an ordinary one, to tie healers to the Sun.
+2. **It starts as a special coal.** You get it, or wake it, in Pebblewick by showing the values of a healer: helping others, being selfless, giving of yourself.
+3. **Then it has to be lit, in a sun shrine:** a tall building with a glass that gathers the sunlight to one point inside. You lay the coal there for a set time and it becomes a solar ember.
+4. **It is used for healing,** and can't be traded.
 
-**The first journey: bring the fire home.** Oda's ring on the Highsward stands about three and a half minutes' run north of Pebblewick, and she won't deal with anyone who comes alone. She says of her stones, "The tall one catches the sun first and the rest sulk until it's shared."
-1. By day, with two friends. They stand at the stones and pass the sunlight round to you in the middle, until there is an ember in your hand.
-2. Carry it home to Sella, cupped in both hands, so you can't fight. Your friends keep the teeth off you, and in the rain somebody walks close and shelters it.
-3. If it goes out, you go back up. A healer's first lesson is what it is like to be the one looked after.
+### Proposals
 
-**Nothing is wasted.** Moonpool, the two stones, the tide and Pip belong to the Moon, and become the first thing a scholar might find. Pip already says "the moon is laying eggs", so hers are *moon eggs*. Pebblewick's Moonstone Shrine becomes the Sun's, with a hearth in it.
+**Why coal.** Coal is old sunlight. The Earth took it in long ago, sat on it, and never gave it back. So a lump of coal is the oldest unpaid debt there is, and a healer is somebody who starts paying it.
+
+**Waking the coal.** Sella puts it in your hand at the start, black and cold. It counts only what you can't get back: food, glints or a catch given away, a torch held for somebody in the dark, a bite taken that was meant for another. Not the same person twice, and nothing done for pay. No list and no number. It gets warm in your hand, and a red thread shows in the cracks.
+- *The last one nobody asks for.* Tovin looks after everyone, counts them, and never sits down. "I'll sit down in a minute." "I've told myself I'll sit by a fire tonight like an ordinary person. We'll see." Bring him a cup, and get him to sit. A healer is somebody who notices the one who doesn't ask.
+
+**The sun shrine is a lighthouse.** By day its great glass gathers the sunlight in. By night it gives the light back, out to sea. It borrows by day and pays at night. It would be the first thing anyone sees from the Marigold, the way home after dark, and the warm glow a wisp steers by. It would take over from the small stone shrine on the green. Cedarhearth, the Sun's people, would have one too.
+
+**Lighting it takes two.** The glass has to be turned to follow the Sun. Whoever turns it, up on the gallery, can't see the coal. Whoever stands by the coal can't see the Sun. So they call to each other for a few minutes and keep the point of light where it belongs. That keeps the creator's earlier wish that a healer's first step depends on others. Alone, come at noon, when the keeper turns it.
+- *Why not just wait:* the Sun is up for about 52 of every 100 minutes, and clouds come. Standing about is dull, and turning the glass isn't.
+
+**It can go out.** When you go to ground your ember goes dark. The coal stays yours, and another healer can light it again from theirs, or the shrine can. So every healer's fire was once part of another's.
+
+**How it looks.** In the palm of the left hand, gold-white, low and steady, with no flame, so that nobody takes it for a torch. People would say *sun ember*. "Solar" sounds like another century.
+
+**Nothing is wasted.** Moonpool, the two stones, the tide and Pip belong to the Moon, and become the first thing a scholar might find. Pip already says "the moon is laying eggs", so hers are *moon eggs*.
 
 **Paladins and Blightblades** can't keep an ember alive, but they can wear caught sunlight: **amber**. Clear amber for the Paladin. For the Blightblade the Queen's, which is "warm to the touch" and "something in it still moves". That also answers what the Queen's amber is for, open since 0.49.
 
-**Other ideas:** a bead of amber for healers as well (the smallest change, but still a magic stone), or nothing at all, only a warm empty hand (the plainest, but there is nothing to see, to fetch or to lose).
+**What it does to the lock.** If a coal wakes for anyone who gives, then being a healer is something you show, not something you pick. Varn asks whether you can take it. The coal asks whether you can give.
 
-**Weak spots.** It has to look unlike a torch at play size. "Ember" is already the name of a mantle and a coat of fur. The new first journey is a good deal more work than changing the stone.
+**Turned down on the way:** an ordinary ember, lit at Oda's ring and carried home. Also a bead of amber, and an empty hand.
 
 ## Still to talk about
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **[What healers carry](#what-healers-carry)** in place of the moonstone.
+3. **[What healers carry](#what-healers-carry):** how the coal wakes, and the shrine.
 4. **The lock.** Whether choosing fighter or healer stops being permanent, so that people lean and mix. The creator raised it. *Recommended:* yes, with "you only have two hands" as the limit. It would undo [an earlier decision](vision.md#character-identity).
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
