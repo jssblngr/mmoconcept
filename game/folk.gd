@@ -27,6 +27,7 @@ const PACE := 1.45
 const SOLID := .52
 const WATCHED := 110.0     # with nobody this near they simply arrive
 const STEP := .75          # path grid
+const AROUND := [Vector2i(-1,-1),Vector2i(0,-1),Vector2i(1,-1),Vector2i(-1,0),Vector2i(1,0),Vector2i(-1,1),Vector2i(0,1),Vector2i(1,1)]
 const EFFORT := 24         # grid posts examined each tick, for everyone together
 const GIVE_UP := 12000
 const LOOK := 9             # posts ahead to try walking straight to
@@ -60,6 +61,7 @@ class Life:
 	var nearest := INF           # how near the next post they have come, and
 	var baffled := 0.0           # how long ago that was
 	var from := ""               # the spot they set off from, "" when between two
+	var began := Vector2.ZERO    # the very place this walk began
 	var off := false             # beside the way, round somebody
 
 var motion
@@ -250,16 +252,17 @@ func pausing(life: Life,people: Array) -> bool:
 		turn_back(life)
 	return was
 
-# On second thoughts, back the way they came.
+# On second thoughts, back the way they came. Once: whoever turned again would
+# end up halfway and take it for the spot.
 func turn_back(life: Life):
 	if life.from=="":
 		return
 	var back := life.path.slice(0,life.leg)
 	back.reverse()
-	back.append(at(life.from,life))
-	var to := life.spot
+	back.append(life.began)
+	life.began = life.person.place
 	life.spot = life.from
-	life.from = to
+	life.from = ""
 	life.path = back
 	life.leg = 0
 	life.nearest = INF
@@ -409,6 +412,7 @@ func key(life: Life,name: String) -> String:
 
 func depart(life: Life,path: PackedVector2Array):
 	life.path = path
+	life.began = life.person.place
 	life.leg = 0
 	life.waiting = 0.0
 	life.nearest = INF
@@ -619,6 +623,8 @@ func advance(s: Search,effort: int) -> int:
 		if post==Vector2i.ZERO:
 			return 1
 		var here := s.goal+Vector2(post)*STEP
+		# A way that is kept is worth looking at closely where it is tight.
+		var tight := s.straight and AROUND.any(func(d): return not seen_open(s,post*2+d))
 		for dx in [-1,0,1]:
 			for dy in [-1,0,1]:
 				var next := post+Vector2i(dx,dy)
@@ -626,6 +632,8 @@ func advance(s: Search,effort: int) -> int:
 					continue
 				var p := s.goal+Vector2(next)*STEP
 				if not seen_open(s,next*2) or not seen_open(s,post+next):
+					continue
+				if tight and not clear_line(here,p):
 					continue
 				var total: float = s.cost[post]+here.distance_to(p)*(1.0 if s.straight else footing(p))
 				if total<s.cost.get(next,INF):

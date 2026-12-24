@@ -327,9 +327,7 @@ func wandering(motion):
 			faults["jumped"] = [before,p]
 		still = still+dt if went==0 else 0.0
 		longest = maxf(longest,still)
-		# A step of the path grid is looked at every 38 cm or more, so it may shave
-		# the round of a barrel by a few centimetres, as anybody's does.
-		if went and not motion.clear_spot(p,0) and not [Vector2.UP,Vector2.DOWN,Vector2.LEFT,Vector2.RIGHT].any(func(d): return motion.clear_spot(p+d*.07,0)):
+		if went and not motion.clear_spot(p,0) and not range(8).any(func(k): return motion.clear_spot(p+Vector2.from_angle(k*TAU/8)*.02,0)):
 			faults["walked through something"] = p
 		if not GROUNDS.any(func(g): return g.has_point(p)):
 			faults["left his ground"] = p
