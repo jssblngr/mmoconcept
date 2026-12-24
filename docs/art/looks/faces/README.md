@@ -97,6 +97,8 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 
 **Tune in this order.** The cut. Where the eyes are. The bones, bald and from the side as well as the front. Folds and age. Skin, brows, freckles. Then, in the game and with hair, how bright and how warm.
 
+**When a neck won't sit in its collar.** Most just need `neck` and `over`. Three things in `BODY` are for the rest: `join` where the new neck meets bare painted skin and no cloth (both Zo), `flesh` where shoulders show inside an open collar (the Human woman), and `chin` where the chin hangs out over a high collar (the Elf man).
+
 **What went wrong before, so that it needn't again.**
 
 - **Measure how far apart the painting's eyes are** (about 66 mm on the Dwarf woman) and set `drop` so that yours match. Set by eye, her face came out a quarter too large and she read as a boy.

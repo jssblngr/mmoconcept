@@ -33,7 +33,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **[New faces](art/looks/faces/README.md) are in the mirror**: five each for the Human man, both Halflings and the Dwarf woman. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now. Then that the women's necks were "crooked": their heads now stand straight over the collar. Of the faces: "face quality is great though!!" The Dwarf women and the last two Human men were made after that, overnight, and the creator has not seen them.
 
-**To judge on the Mac.** Do they belong beside the painted people? Which of the fifteen would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
+**To judge on the Mac.** Do they belong beside the painted people? Which of the twenty would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
 
 **Being made now,** each in a session of its own: faces for the Human woman, the Elves and the Zo.
 
