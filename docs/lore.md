@@ -437,7 +437,38 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 **Still proposals**
 - **Seen from the fort,** on a clear night, the highest peak has a faint shine. "Snow," say the soldiers. That is where all the lights are going.
 - **They paid the wrong one.** They give the Sun her warmth, and leave the Earth's body lying in the snow, where she can't reach it. So no star ever comes up for any of them.
-- **The man himself.** He won't give a name: "I gave it back." So Mab calls him Three, on account of the blankets. And Oswin at the fort, who counts everything: "Forty blankets. I sent for forty. Thirty-seven came."
+
+### The shivering monk
+
+**To be built,** by the creator's word on 24 December. *Everything below is a draft.* He sits at Mab's fire on the East Road, in three blankets, shivering. He's friendly, a little too quick, and about to change the subject. The monks don't speak. He didn't for four winters, and is catching up.
+
+- **First words:** "Shut the door, would you? ... There isn't one. That's what's wrong with this place."
+- **Later:** "Oh, it's you. Good. Sit there. No, there. You're keeping the wind off." · "Say something. Anything. I like it when people just say things."
+- **At dawn:** "There she is. Don't clap." · "Don't wave. She can't see you."
+- **At night:** "Put another log on. Not for me. For the fire. ... For me."
+- **To somebody hurt:** "You're pale. Sit closer. Closer than that. Don't be polite about it."
+- **To a healer:** "That's an ember. No, don't put it away. Mend something with it. I like to hear it be useful."
+
+| He's asked | He says |
+| --- | --- |
+| **Are you cold?** | "Since the mountains. Before that I was very good at not being." |
+| **What's your name?** | "I gave it back. They were ever so pleased. Mab says Three. I count them every night, and she's still right." |
+| **Were you one of the Requited?** | "I quit the Requits. Things got... strange." And the next time: "How strange? Are you going to finish that tea?" |
+| **What's up there?** | "A very good view of where she comes up. You think you'll be warmer. Everybody thinks so. It's the last thing they think." |
+| **What are you writing?** | "Nothing. It's about somebody else. I'm only putting down what I was told." |
+
+**To himself:** "One. Two. Three. Good." · "Mm-mm-mm. No. Stop that." *(He has caught himself humming.)* · "I heard. Somebody told me. I wasn't there." · "Up, up, up, and then you lie down. No." · "Lovely fire. Don't thank it. It'll want to give you more."
+
+**With Mab**
+- Mab: "That's your fourth cup." He: "It's the same one. I keep finding it full."
+- He: "You don't ask for anything." Mab: "It's tea." He: "That's how it starts." Mab: "It's tea, love."
+- He: "I don't know what I owe you." Mab: "Shift your feet. That'll do it."
+
+**Others about him**
+- Mab, asked who that is: "That's Three. On account of the blankets. He came down the road with none, in the snow, smiling. So I gave him one. Then I gave him one."
+- Oswin at the fort: "Forty blankets. I sent for forty. Thirty-seven came. The cart stops at Mab's."
+
+**What he never says:** what became of the others, whose lights those are, what is in the forest, or that the pages are his. If he's asked he's suddenly very interested in your tea. *The pages of his memoir come later,* when there are things to find and read.
 
 ### Them
 
