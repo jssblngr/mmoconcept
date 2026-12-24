@@ -14,6 +14,8 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Frame rate.** Hold it to 30 or 60, follow your display, or set no limit.
 - **Level of detail.** Low, Medium, High or Max. Max is the game as it was.
 - **Fewer hitches as you enter new country.** The land ahead is now set down in smaller steps.
+- **Everybody runs better.** Wrists no longer droop, and the forearms swing up in front, with or without a sword or a bow.
+- **Puddles sound like water,** and no longer like a tune.
 - **Lightning flashes stay off** if you turned them off. They used to come back at the next start.
 - **Host and players update together.**
 

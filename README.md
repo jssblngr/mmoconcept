@@ -13,7 +13,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**0.61 · Graphics settings.** System (Esc) has a Graphics page: full screen, borderless or a window, a resolution, a frame rate limit, and Low to Max detail. Entering new country hitches less.
+**0.61 · Graphics settings.** System (Esc) has a Graphics page: full screen, borderless or a window, a resolution, a frame rate limit, and Low to Max detail. Entering new country hitches less. Wrists no longer droop at a run.
 
 **0.60.2 · Only the new faces.** The painted faces have left the mirror. Whoever had one now has the same person, made anew.
 
