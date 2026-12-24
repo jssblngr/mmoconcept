@@ -278,7 +278,7 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 ![A map of trainers between Earth, Sun and Moon](art/lore/trainers-map.png)
 
-**One rule: the further out a trainer stands, the harder they pull.** In the middle nobody pulls, and what they teach is everyone's. At a corner, every rank you earn takes one and a third ranks from the far sides. It takes from what lies furthest from that trainer first.
+**One rule: the further out a trainer stands, the harder they pull.** In the middle nobody pulls, and what they teach is everyone's. At a corner, every rank you earn takes one and a third ranks from the far sides. It takes from what lies furthest from that trainer first. *Refined by the class session:* every lesson has a place on the map, and a trainer takes only from what has little in common with their own lesson. So a Viper's venom, half the Moon's, survives a hundred plain lessons with Orla, and every class can train all it needs without losing anything. Only the purest of two sides at once costs one and a third. What everybody learns first, from Bram, counts for no side and is never pulled.
 
 **The rule, step by step.** You earn a healing rank by hunting, and you have it whole. You forget one and a third fighting ranks. What they once cost you isn't lost: it is kept at the back of your head, and pays for up to one and a third more healing ranks. Ten fighting ranks:
 
@@ -338,7 +338,7 @@ It also stops every fighter from carrying an ember instead of bringing a healer.
 
 **What the map shows.** Hardly anyone stands between the corners today: only Bram is in the middle, and Hale alone between Earth and Sun. Somebody who wants to be both can only stay both by training with people who stand between. So the healer with a bow exists on the day there is a trainer for it, and how many of those there are decides how many mixed characters there will be.
 
-**Halfway, and what it opens.** A trainer halfway between two corners would pull only from the third: between Earth and Sun, from the Moon's side. The other two pairs would work the same way. Hale stands nearest to that spot today and still leans to the Earth, so nobody stands on it yet.
+**Halfway, and what it opens.** A trainer halfway between two corners would pull only from the third: between Earth and Sun, from the Moon's side. The other two pairs would work the same way. Hale stands nearest to that spot today and still leans to the Earth, so nobody stands on it yet. *Proposed:* **Mab,** at the Halfway fire. "You can stay halfway as long as you like. People think you have to arrive." She'd never call it training.
 
 **Why the ember has to know how you lean.** First ranks are cheap, and later ones give less and less, so two halves come to far more than one whole. By today's formulas somebody half and half would heal 90% as fast as a healer who trained just as long, and fight 90% as hard as such a fighter. A fighter of 1,000 would heal 63% as fast after ten hours with a halfway trainer, and lose nothing.
 
