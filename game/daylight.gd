@@ -222,7 +222,7 @@ func show_hour(h: float):
 	env.fog_light_color = now.haze
 	reach(back+now.near,back+now.far)
 	var disc := toward(track(SUN,clampf(h,SUN_UP,SUN_DOWN)),h)
-	var glow := smoothstep(17.0,19.4,h)*(1.0-smoothstep(20.4,21.6,h))+smoothstep(4.6,5.6,h)*(1.0-smoothstep(6.4,8.0,h))
+	var glow := glowing(h)
 	var clear := 1.0-smoothstep(.35,.85,_under.x)
 	# The sea shows the same sky (art/sea.gdshaderinc).
 	# As the screen shows them: the renderer works in those terms, and adds a
@@ -239,7 +239,7 @@ func show_hour(h: float):
 	RenderingServer.global_shader_parameter_set("air_dim",Vector3(dim.r,dim.g,dim.b))
 	RenderingServer.global_shader_parameter_set("air_lamp",Vector3(lamp.r,lamp.g,lamp.b))
 	RenderingServer.global_shader_parameter_set("air_toward",sun.basis.z)
-	var dark := Clock.dark(h)*(1.0-glow)
+	var dark := night(h)
 	var seen := moon_seen(Clock.moon_angle(h,moon))
 	RenderingServer.global_shader_parameter_set("air_sun",disc if glow>dark and h>12.0 else seen)
 	RenderingServer.global_shader_parameter_set("air_road",ROAD*glow*clear*float(h>12.0) if glow>dark else MOON_ROAD*dark*Clock.moonlight(h,moon)*clear)
@@ -260,6 +260,12 @@ func reach(from: float,to: float):
 	env.fog_depth_begin = from
 	env.fog_depth_end = to
 	RenderingServer.global_shader_parameter_set("air_reach",Vector3(from,to,0) if env.fog_enabled else Vector3(1e5,2e5,0))
+
+# How far the low sun colours the sky, and how far night has taken it: 0 to 1.
+static func glowing(h: float) -> float:
+	return smoothstep(17.0,19.4,h)*(1.0-smoothstep(20.4,21.6,h))+smoothstep(4.6,5.6,h)*(1.0-smoothstep(6.4,8.0,h))
+static func night(h: float) -> float:
+	return Clock.dark(h)*(1.0-glowing(h))
 
 # The painted moon crosses the lens from right to left in the hours it is up,
 # rising out of the horizon and going back into it. A real one would climb out

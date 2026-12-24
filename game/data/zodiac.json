@@ -1,17 +1,17 @@
 {
-"about": "The twelve months of the year, the first month of spring first. Each is one turn of the moon (clock.gd), and the year is as long as this list, so keep twelve. A month may have a figure in the night sky. Its stars are [across, up, brightness 0 to 1] in a box from -1 to 1, east to the right as it is seen; lines join stars by their place in the list. No month has one now: the first figures were taken out on 24 December 2026 (docs/decisions.md) and wait for the creator's own. The names are only numbers for the solo panel. Nothing in the game tells a player any of this.",
+"about": "The twelve months of the year, the first month of spring first, and the figure each has in the night sky. The figures are our own, chosen by the creator on 24 December 2026 (docs/lore.md, with spoilers). Each month is one turn of the moon (clock.gd), and the year is as long as this list, so keep twelve. Stars are [across, up, brightness 0 to 1] in a box from -1 to 1, east to the right as it is seen; lines join stars by their place in the list. The lender is for the lore and nothing reads it. The names are only for the solo panel: nothing in the game tells a player any of this.",
 "signs": [
-{"name": "Month 1", "stars": [], "lines": []},
-{"name": "Month 2", "stars": [], "lines": []},
-{"name": "Month 3", "stars": [], "lines": []},
-{"name": "Month 4", "stars": [], "lines": []},
-{"name": "Month 5", "stars": [], "lines": []},
-{"name": "Month 6", "stars": [], "lines": []},
-{"name": "Month 7", "stars": [], "lines": []},
-{"name": "Month 8", "stars": [], "lines": []},
-{"name": "Month 9", "stars": [], "lines": []},
-{"name": "Month 10", "stars": [], "lines": []},
-{"name": "Month 11", "stars": [], "lines": []},
-{"name": "Month 12", "stars": [], "lines": []}
+{"name": "The Bear", "lender": "Earth", "stars": [[-0.98, -0.18, 0.85], [-0.7, 0.25, 0.8], [-0.2, 0.6, 1], [0.68, 0.42, 0.95], [0.9, -0.72, 0.9], [0.3, -0.15, 0.8], [-0.12, -0.74, 0.9], [-0.45, -0.2, 0.8]], "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0]]},
+{"name": "The Swallow", "lender": "Sun", "stars": [[0.88, 0.8, 0.85], [0.42, 0.36, 1], [-0.6, 0.86, 0.9], [0.86, -0.6, 0.9], [-0.08, -0.13, 0.85], [-0.95, -0.52, 0.8], [-0.53, -0.95, 0.8]], "lines": [[0, 1], [1, 2], [1, 3], [1, 4], [4, 5], [4, 6]]},
+{"name": "The Two Stones", "lender": "Moon", "stars": [[-0.95, -0.12, 1], [0.95, 0.12, 1]], "lines": [[0, 1]]},
+{"name": "The Queen", "lender": "Earth", "stars": [[-0.7, -0.65, 0.9], [-0.95, 0.55, 0.85], [-0.4, 0.0, 0.8], [0, 0.9, 1], [0.4, 0.0, 0.8], [0.95, 0.55, 0.85], [0.7, -0.65, 0.9]], "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0]]},
+{"name": "The Late Arrow", "lender": "Sun", "stars": [[-0.9, -0.95, 0.8], [-0.1, -0.1, 0.8], [0.8, 0.85, 1], [0.2, 0.78, 0.85], [0.75, 0.25, 0.85]], "lines": [[0, 1], [1, 2], [2, 3], [2, 4]]},
+{"name": "The Heron", "lender": "Moon", "stars": [[0.95, 0.6, 0.8], [0.45, 0.85, 0.95], [0.3, 0.2, 0.85], [-0.3, 0.0, 1], [-0.95, -0.2, 0.8], [-0.2, -0.95, 0.85]], "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5]]},
+{"name": "The Axe", "lender": "Earth", "stars": [[-0.5, -0.95, 0.85], [-0.08, 0.3, 0.85], [0.12, 0.9, 0.9], [0.85, 0.95, 0.95], [0.7, 0.1, 1]], "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 1]]},
+{"name": "The Lantern", "lender": "Sun", "stars": [[-0.8, -0.98, 0.8], [-0.7, 0.9, 0.85], [0.37, 0.95, 0.85], [0.33, 0.42, 0.8], [-0.02, 0, 0.9], [0.72, -0.03, 0.9], [0.36, -0.5, 1]], "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 6], [6, 5], [5, 3]]},
+{"name": "The Bell", "lender": "Moon", "stars": [[0, 0.95, 1], [-0.4, 0.55, 0.85], [0.4, 0.55, 0.85], [-0.5, -0.3, 0.8], [0.5, -0.3, 0.8], [-0.9, -0.8, 0.95], [0.9, -0.73, 0.95]], "lines": [[0, 1], [0, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 6]]},
+{"name": "The Antlers", "lender": "Earth", "stars": [[0, -0.95, 0.95], [-0.32, -0.3, 0.85], [-0.2, 0.42, 0.8], [-0.72, 0.1, 0.9], [-0.98, 0.6, 0.8], [-0.56, 0.95, 0.85], [0.32, -0.3, 0.85], [0.2, 0.42, 0.8], [0.72, 0.1, 0.9], [0.98, 0.6, 0.8], [0.56, 0.95, 0.85]], "lines": [[0, 1], [1, 2], [1, 3], [3, 4], [3, 5], [0, 6], [6, 7], [6, 8], [8, 9], [8, 10]]},
+{"name": "The Kettle", "lender": "Sun", "stars": [[-0.3, 0.12, 0.9], [0.52, 0.15, 0.9], [0.95, -0.75, 1], [-0.5, -0.82, 1], [-0.98, 0.24, 0.85], [-0.15, 0.68, 0.85], [0.42, 0.71, 0.85]], "lines": [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [3, 4], [0, 5], [5, 6], [6, 1]]},
+{"name": "The Wolf", "lender": "Moon", "stars": [[0.65, 0.98, 1], [-0.05, 0.7, 0.9], [-0.3, 0.08, 0.85], [-0.5, -0.85, 0.9], [-0.98, -0.55, 0.8], [0.42, -0.88, 0.9], [0.45, -0.12, 0.85], [0.22, 0.36, 0.8]], "lines": [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5], [5, 6], [6, 7], [7, 0]]}
 ]
 }
