@@ -154,7 +154,7 @@ What the creator hopes to see: ten wisps drifting into town while people are cha
 - *A settlement you've never been to has no glow,* even if it's the nearest. You can't dream of it. So it pays to walk in at the gate when you pass, and touch the statue.
 - *Travellers from before the squares were kept* have no past. They need a fair start, for example the roads on the maps they own.
 
-**Lost souls beyond the marsh.** Today's wisps keep within 46 metres of one spot, in the marsh, at night. Anywhere else a small light would always be a person. A few should drift further, along the edge of the Blackspruce above all. Brannoch: "the crews in the Blackspruce stopped coming back for supper." Those are the crews, and perhaps [the Sun's own knights](#the-suns-followers).
+**Lost souls beyond the marsh.** Today's wisps keep within 46 metres of one spot, in the marsh, at night. Anywhere else a small light would always be a person. A few should drift further, along the edge of the Blackspruce above all. Brannoch: "the crews in the Blackspruce stopped coming back for supper." Those are the crews, and [the Sun's own knights](#the-suns-followers): decided on 24 December, and never said aloud. The deeper in, the more of them.
 
 **How a fall gets deeper.** Today it gets worse by 4 a minute, up to 60, so a light fall is as deep as it can be after 12 minutes. *Proposal:* as today for the first two minutes, so that a healer in the fight still has to hurry, and then ten times slower. A light fall of 14 is then 27 after a quarter of an hour, 45 after an hour, and 60 after two. It should be the same whether or not you leave your body, or everyone would get up as a wisp at once just to slow it. A new healer reaches 14, one with all of Hesk's Raising about 54, and several together reach deeper.
 
@@ -376,12 +376,18 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 2. **Paladins rely on them.**
 3. **They may be the main force that makes soldiers and knights,** who venture into the Blackspruce, towards the mountains and further inland.
 4. **Most of Pebblewick doesn't want to be linked with them,** and so nobody there says what the lighthouse is.
+5. **The deeper into the Blackspruce, the likelier you meet a wisp of one of the Sun's knights.** Nobody ever says whose wisps they are, but it's "hard not to figure it out with the talk of those crusader like knights dying in those woods".
+6. **Not "Early Risers".** The name should go deeper and fit our world.
 
 ### Proposals
 
-*Working name: the **Early Risers**. It's a joke at first. They get up before dawn and clap when the Sun appears. Later you learn that what they do early is pay.*
+*Name, proposed: the **Quittance**.* An old word, in English since the 14th century, for being released from a debt, and also for the receipt that proves it. Further back it comes from the Latin for a quieting. So it grows colder the longer you look, as they do.
+- *In Pebblewick:* "the Quits". "Oh, them. They're quits with the Sun. Lovely people. We've a lighthouse."
+- *They themselves:* the Quittance, and somebody who has given it all back "is quit". They say it smiling.
+- *Nobody ever explains the last meaning.* It's there for whoever looks it up.
+- *Also possible:* **the Requited**, since to requite is to pay back, and it sounds like being loved in return. **The Unowing**, plainer. A quick search found no game or book with a people called the Quittance or the Requited. It wasn't a thorough one.
 
-**What they believe.** Your warmth is on loan from the Sun. Everybody else gives it back a little every evening, and the rest when they die. The Early Risers think that's rude. They'd like to give it all back now, and they'd love to help you do the same.
+**What they believe.** Your warmth is on loan from the Sun. Everybody else gives it back a little every evening, and the rest when they die. The Quittance thinks that's rude. They'd like to give it all back now, and they'd love to help you do the same.
 
 **Why they go inland.** The Sun comes up behind the mountains, on the far side of the Blackspruce. So that's where she lives, and somebody ought to go and hand it back at the door. In between lies the darkest forest on the island, full of trees that take her light and keep it. Nobody has ever come back from the mountains. "Well, no," they say, delighted. "Would you?"
 
@@ -390,27 +396,67 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 | | What you notice |
 | --- | --- |
 | **At first glance** | They sleep without blankets. They won't take tea, since then they'd owe you. They give things away and are thrilled about it. They're the nicest people on the island |
-| **After a while** | Their hands are cold. There's nobody old among them. They say "paid up" where others say "died", and they say it smiling |
-| **When you look closer** | Behind the outpost some of them sit in a row, facing east, in the frost, in their shirts. They don't shiver. "They're nearly paid up. Don't they look well? Don't put anything round them, please" |
-| **At the bottom** | They refuse the Earth's statue, so their fallen have nowhere to come back to. **The lost souls drifting along the Blackspruce are their own knights.** They follow you and shy away again because they've forgotten what they wanted. And the outpost knows |
+| **After a while** | Their hands are cold. There's nobody old among them. They say "quit" where others say "died", and they say it smiling |
+| **When you look closer** | Behind the outpost some of them sit in a row, facing east, in the frost, in their shirts. They don't shiver. "They're nearly quit. Don't they look well? Don't put anything round them, please" |
+| **At the bottom** | They refuse the Earth's statue, so their fallen have nowhere to come back to. **The wisps in the Blackspruce are their own knights,** and there are more of them the deeper you go. They come towards you and shy away again because they've forgotten what they wanted. The outpost knows. Nobody says so |
 
-**What they do with Paladins.** Everybody on the island asks a price. The Early Risers don't. Plate, amber, training: "Oh, we don't *lend*." In a world where all things are on loan that should be the first warning. Then come small favours: leave your blanket here, give up your supper, stand the dawn watch, don't let the healer fuss. None of it is unreasonable. It's only that each is a little more than the last.
+**What they do with Paladins.** Everybody on the island asks a price. The Quittance doesn't. Plate, amber, training: "Oh, we don't *lend*." In a world where all things are on loan that should be the first warning. Then come small favours: leave your blanket here, give up your supper, stand the dawn watch, don't let the healer fuss. None of it is unreasonable. It's only that each is a little more than the last.
 - **A Paladin needn't believe a word of it.** You can take the plate and keep your blanket. They're never angry. They're disappointed, warmly.
 - **One of them has doubts,** an old knight, the only old one there. *Working name Osric.* He sleeps with a blanket and asks you not to mention it. He's the one who trains you well enough to come home.
 
-**Healers aren't theirs,** though both belong to the Sun. A healer keeps people warm and here. To an Early Riser that only makes the debt longer: "You had him so nearly paid up, dear." Raise one of them and they thank you very politely, and are sad all day.
+**Healers aren't theirs,** though both belong to the Sun. A healer keeps people warm and here. To the Quittance that only makes the debt longer: "You had him so nearly quit, dear." Raise one of them and they thank you very politely, and are sad all day.
 
 **The free lights.** The one in Pebblewick's lighthouse is the first. They'd like to give one to every settlement, for nothing. No more dark, isn't that kind? But the Moon lends dreams, and he only comes round at night. Cobb gets up in the night and stands looking at the lamp. He thinks it's his knees. *He hasn't had a dream since they put it in.* That can be the long story between the Sun's followers and the scholars, and nobody needs to see it coming.
 
 **What others say**
 - A soldier at the fort: "They go in singing. We count them. We've stopped telling them the number."
 - Marra: "They bring the cup back washed, and full. I've never felt so insulted."
-- An Early Riser at the door: "Come in, come in! It's just as cold inside!"
+- One of them at the door: "Come in, come in! It's just as cold inside!"
 - Another, at a wisp: "Ooh, look. Somebody's lamp." And then she goes indoors rather quickly.
+
+**Leaving it unsaid, and still findable.** Each of these is harmless by itself.
+- They wave a company off through the east gate, singing. You never see one come in.
+- The rows of plate in the outpost are polished every day, and there's more plate than people.
+- The further into the trees you go, the more lights there are. The edge has one now and then. Where the old loggers' tracks give out there may be a dozen, all moving the same way: east.
+- They shy from a torch and gather, at a distance, round an ember.
+- Strike one down, which is hard, and what it leaves is warm for a moment.
 
 **Where.** Just outside the east gate of Fort Rostock, the last roof before the trees. The fort is for people who mean to come back. The outpost isn't.
 
-**What to take care of.** They are never stupid, never cruel and never shout. Nobody explains them. Each layer is something you see or overhear, not a speech. It must stay possible to like them.
+**What to take care of.** They're never stupid, never cruel and never shout. Nobody explains them. Each layer is something you see or overhear, not a speech. It must stay possible to like them.
+
+## The man at Chum's
+
+### The creator's direction
+
+A new resident who seems to be autistic and doesn't talk with anybody, but mumbles about the time, the season or the zodiac. It's random, and you can't interact with him. He says innocent and endearing things and wanders about without any aim. He lives in Chum's house.
+
+### Proposals
+
+*Working name: **Tibb**. "Saint Tib's Eve" is an old way of saying a day that isn't in any calendar. Chum's younger brother, and a dwarf like him.*
+
+**He is always right.** Nobody on the island has a clock. He doesn't need one. What he mumbles is drawn at random, but only from what is true just then: the hour, the moon, the season, the figure in the sky. Nobody in the world remarks on it. Somebody who sits by the river long enough will.
+
+**He never names a figure as a figure.** He only sounds like a man talking about his supper. "Kettle's on. Everybody in." He says that in the Kettle's month and in no other. So he is the best clue to the twelve there is, and no player is told.
+
+| | What he might mumble |
+| --- | --- |
+| **The hour** | "Here she comes. Here she comes. Morning." · "Shadow's under my boots." · "Lamps. One, two. Lamps." · "This is the middle. This is the middle of it." |
+| **The moon** | "None of him tonight." · "Bit more. Bit more every time." · "All of him. Look." · "He's late. He's always later." |
+| **The season** | "Smells green." · "Long one. Long, long one." · "Leaves are going home." · "River's hard at the edges. Don't." |
+| **Spring's three** | "She's up. Doesn't count, though." · "On the day. Always on the day." · "Two. Not one. Two." |
+| **Summer's three** | "All those. All hers." · "Still up there. Still up." · "Shh. He's standing." |
+| **Autumn's three** | "One in ten. Leave one in ten." · "Leave it on. Leave it on for them." · "Not for us, that one." |
+| **Winter's three** | "Put them down, put them down. Bigger ones." · "Kettle's on. Everybody in." · "Wrong song. Nice, though." |
+| **His own things** | "Good plank." · "Forty-one. Forty-one. Good." · "Duck paid." · "Warm stone. Warm stone. Mine." |
+
+**He isn't only a clue.** He has things he likes: one plank of the bridge, one warm stone, the duck. He carries on whether anybody is there or not. He steps round you, and doesn't look at you. The game never gives him a label, nobody laughs at him and nobody explains him. Those who live there are simply used to him, and fond of him:
+- Chum: "That's my brother. He's busy."
+- Edda, who stops everybody: "He goes through. He's never once asked and I've never once minded."
+- Gil: "Sat with him a whole night, my first week back from the fort. Best company I've had."
+- Chum again: "He says the duck's paid. So the duck's paid. I've crossed it out."
+
+**Open: the new star.** When somebody has gone to ground and their star is up, he could say "One more tonight." Nothing else. It would be the only hint anywhere in the game.
 
 ## Who notices how you lean
 
@@ -426,7 +472,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 | --- | --- | --- | --- | --- |
 | **At the Moon's water** *(Seren)* | "You land heavily. The shells have moved over." | "You're very bright. Could you be bright over there? You're waking the water." | "Oh. I didn't hear you come. Good." | "The tide can't decide about you. It keeps starting." |
 | **The lighthouse keeper** *(Cobb)* | "Now that's a back for carrying wood." | "You're glowing. Don't. It's the middle of the night." | "You look rested. How? When?" | "You'd do. I couldn't say for what." |
-| **The Sun's followers** | "All that warmth, and you spend it on hitting." | "You're nearly paid up! Isn't it lovely? You look terrible." | "We've heard you sleep. On purpose." | "It isn't too late for you! It's never too late! It's quite late." |
+| **The Sun's followers** | "All that warmth, and you spend it on hitting." | "You're nearly quit! Isn't it lovely? You look terrible." | "We've heard you sleep. On purpose." | "It isn't too late for you! It's never too late! It's quite late." |
 | **Whoever sweeps the Earth's statue** | "It likes you. It hasn't said so. It's a stone." | "You hardly leave a footprint. It notices that sort of thing." | "Both feet on the floor, please." | "It doesn't mind you. That's more than most get." |
 
 **Two ways with Spirit, in the story's words.** The Sun pays out a little every morning, so a healer never has much and always has some. The Moon keeps a well: deep, slow to fill, and you have to sit by it and wait. That is why a healer's Spirit comes back by itself, and a scholar's comes back to somebody who sits still in the dark with their eyes shut, while things with teeth walk about.
@@ -437,6 +483,6 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **[The Sun's followers](#the-suns-followers):** whether the lost souls are their knights, the free lights, and their name.
+3. **[The Sun's followers](#the-suns-followers):** their name, and the free lights.
 4. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
