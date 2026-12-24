@@ -1,52 +1,4 @@
-# The Clearing · POC 0.59.0
-
-## 0.59 · Seasons, weather and the turning sky · 24 December
-
-**Creator direction.** Months measured by the moon, each with its zodiac figure, as in Clan Lord. The figures stand in the night sky, never explained, for a scholar to work out. Snow north of Saint Jonn's Bridge and not south of it, lying all winter from Crosswind north and on high ground. Snow is slow, slides, and shuts the steepest slopes. Rain is bad for torches and snow isn't. Northern lakes freeze over for a short time. Weather is random, the server's, and the same for everyone. Then: the stars "as accurate as possible" by the hour, month and year; footprints; snow that packs down where people walk; lakes "super slippery with lots of inertia".
-
-**On `main` for playtest** since 24 December, at the creator's word, before anybody had played it. Version `0.59.0`, protocol 51, archive 15, tile check `b6f69e722c06`. Host and players update together. Saves don't change.
-
-**Later the same day,** after the creator had played it: spring buds, the rescue when a lake thaws, and two horizon stops on F9. Still 0.59.0 and protocol 51, so it plays with any other 0.59.0. A server needs it for the rescue.
-
-![Autumn, a snowstorm by Cedarhearth, a path trodden in the snow, and the first midnight of winter](art/seasons.jpg)
-
-| | World time | Real time |
-| --- | --- | --- |
-| Day | 24 hours | 100 minutes |
-| Month | 28 days, one moon | 46 hours 40 minutes |
-| Season | 3 months | 5 days 20 hours |
-| Year | 12 months, 336 days | 23 days 8 hours |
-
-The world's first winter begins at 09:20 UTC on 24 December 2026.
-
-- **The sky** is one sphere turning about a fixed point in the north: 15° an hour, about 1° further each night, one figure further each month, and exactly back after a year. At midnight on a month's first night its figure stands upright in the usual view. The same one opens every winter. Seen from high ground that falls away to the north, on a dark clear night, by standing still.
-- **Clouds** cast shadows that cross the land. Everyone sees the same ones.
-- **Leaves** turn and fall everywhere. Grass goes to straw. In spring the trees [bud before they leaf](art/spring.jpg): only buds in the first month, small bright leaves in the second, full leaf by the third. Spruce and pine stay green all year.
-- **Snow** slows, slides and shuts steep slopes. Roads are never closed.
-- **Footprints** last about four minutes. Walking the same line packs the snow, and a trodden path is nearly a fifth quicker at 40 cm. Everybody shares it. New snow fills it.
-- **Bare lake ice** slides you 12 metres after you let go. On grass it is 1.6.
-- **Torches** go out in the rain, sooner in harder rain, and may not light again at once. Snow does them no harm.
-
-**The twelve figures are Clan Lord's,** star for star and in its order, as the creator asked: Rat, Cat, Healer in spring; Foxweir, Rooster, Warrior in summer; Pig, Centaur, Mystic in autumn; Ruknee, Shredders, Ancient in winter. So **the Ruknee opens every winter.** They are in [zodiac.json](../game/data/zodiac.json). [What was found](puddleopedia.md#the-solar-zodiac)
-
-**The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
-
-**When a lake thaws,** whoever is out on it is brought to the nearest mainland, never an islet, however wide the lake. Whoever walked to an island over the ice is brought off it too. Both work awake, or at the next login, with a line that doesn't say who did it.
-
-**Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
-1. Pull in GitHub Desktop. Let Godot import, press **F5**, then **W**.
-2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
-3. *Rat · spring*, then **F9**, *The Southern Forest*: buds. *Cat · spring*: first leaves. *Centaur · autumn*: colours. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
-4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
-5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round. Far out, choose *Cold: As it comes*. Do it again and quit the game out there instead, then start it.
-6. *Ruknee · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
-7. For a horizon by day: **F9**, *The bluff over the cove* or *The sea from the North Moor*, and stand still.
-
-**Played by the creator on the M1 Air,** 24 December: performance is "still great", and rain, wind and snow "all sound great". Spring had full-sized leaves too early, which is changed above and not yet seen by the creator.
-
-**Still to judge.** Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain?
-
-[Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
+# The Clearing · POC 0.59.2
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
@@ -58,7 +10,7 @@ After seeing snow on the tavern's tables: "Fix the snow falling inside buildings
 
 Then: "what if rain added some random mud puddles in some places? also lightning flashes and thunder for some summer storm systems?"
 
-**A trial on the branch `claude/gifted-keller-m4knbi`, not on `main`.** It has everything in 0.59.0 from `main`. Version `0.59.2`, protocol 53, archive still 15, tile check `d7baca502e52`. **Host and players update together.** Saves don't change.
+**A trial on the branch `claude/gifted-keller-m4knbi`, not on `main`.** It has everything in 0.59.1 from `main`, *Keep running* included. An earlier build of this branch was also called 0.59.1; it is not the one on `main`. Version `0.59.2`, protocol 53, archive still 15, tile check `d7baca502e52`. **Host and players update together.** Saves don't change.
 
 | First steps on deck | The end of the day |
 | --- | --- |
@@ -124,6 +76,79 @@ Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar]
 **To judge.** Is it too dark below deck? Is the light on the floor enough of a sign of the sea? Do the captain's four lines suit the captain? The picture shown while they sleep still has a golden evening in it, whatever hour they wake to. Is arriving at midnight a good first look at Pebblewick, or should new travellers be spared it? Does the bare ground under a tent look natural, or too neatly cut? Are the puddles too many or too few, and do they look like water at your screen's size? Is the lightning strong enough to feel, and gentle enough to live with? Does the thunder sound like thunder on the Mac's own speakers?
 
 **Not tested here.** How any of it feels or sounds, and the M1 Air's frame rate. [Why](decisions.md#inside-the-outside-is-hidden) · [How it works](workshop.md#indoors) · [Checks](playtesting.md#inside-the-outside-is-hidden)
+
+## 0.59.1 · Keep running · 24 December
+
+**Creator direction.** "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement." A conversation may close by itself when you stray, "and you keep moving". And "run up behind another player, pull them to swap positions, and keep right on truckin'!"
+
+**On `main` for playtest** since 24 December, at the creator's word, before anybody had played it. Version `0.59.1`, protocol 52, tile check still `b6f69e722c06`, archive still 15. **Host and players update together,** because the server was stopping you too.
+
+- **No key stops you.** Pages, picking up, setting down, talking, torch, bow, moonstone and the camera angle all leave you running. A click stops you, and so does **Esc** with nothing open.
+- **E talks in passing.** The conversation closes by itself 6 metres off, a little over a second at a full run. Click once to stop and stay with them. Clicking on somebody stops you and speaks to them.
+- **P at a run.** You change places without losing any speed, and the other person goes on as they were.
+- **The pointer on an open page or a conversation doesn't steer.** You hold the way you were going until it comes off again. Over the map it still steers.
+- **Resting, working and the System window still stop you.** You do those standing. So do the two solo test panels, **F9** and **W**.
+- **Mended on the way:** online, **E** at the font while still running often did nothing, because steering already on its way cancelled the rest.
+- **The same aboard the Marigold.**
+
+**Mac playtest route (about 6 minutes).** Solo first, then with a friend or a second window.
+1. Pull `main` in GitHub Desktop. Open Godot, let the import finish and press **F5**.
+2. Run along the street in Pebblewick. Press **I**, **C** and **L** on the way, then move the pointer onto the satchel and click something. Do you keep your line? Does the moment when the pointer crosses the screen bother you?
+3. Run past Nib and press **E**. Read what you can. Do it again and click once to stay.
+4. Kill a rat and press **E** as you run over what it left.
+5. Online, run up behind your friend and press **P**. Try it while they stand, while they walk the same way, and in a doorway.
+
+**To judge.** Is 6 metres right for a conversation? Is holding your course while you point at the satchel better than turning toward it? Is running past people with P friendly, or pushy?
+
+[Why](decisions.md#0591--keep-running) · [How it works](technical-architecture.md#0591--hands-and-feet) · [Checks](playtesting.md#0591--keep-running)
+
+## 0.59 · Seasons, weather and the turning sky · 24 December
+
+**Creator direction.** Months measured by the moon, each with its zodiac figure, as in Clan Lord. The figures stand in the night sky, never explained, for a scholar to work out. Snow north of Saint Jonn's Bridge and not south of it, lying all winter from Crosswind north and on high ground. Snow is slow, slides, and shuts the steepest slopes. Rain is bad for torches and snow isn't. Northern lakes freeze over for a short time. Weather is random, the server's, and the same for everyone. Then: the stars "as accurate as possible" by the hour, month and year; footprints; snow that packs down where people walk; lakes "super slippery with lots of inertia".
+
+**On `main` for playtest** since 24 December, at the creator's word, before anybody had played it. Version `0.59.0`, protocol 51, archive 15, tile check `b6f69e722c06`. Host and players update together. Saves don't change.
+
+**Later the same day,** after the creator had played it: spring buds, the rescue when a lake thaws, and two horizon stops on F9. Still 0.59.0 and protocol 51, so it plays with any other 0.59.0. A server needs it for the rescue.
+
+![Autumn, a snowstorm by Cedarhearth, a path trodden in the snow, and the first midnight of winter](art/seasons.jpg)
+
+| | World time | Real time |
+| --- | --- | --- |
+| Day | 24 hours | 100 minutes |
+| Month | 28 days, one moon | 46 hours 40 minutes |
+| Season | 3 months | 5 days 20 hours |
+| Year | 12 months, 336 days | 23 days 8 hours |
+
+The world's first winter begins at 09:20 UTC on 24 December 2026.
+
+- **The sky** is one sphere turning about a fixed point in the north: 15° an hour, about 1° further each night, one figure further each month, and exactly back after a year. At midnight on a month's first night its figure stands upright in the usual view. The same one opens every winter. Seen from high ground that falls away to the north, on a dark clear night, by standing still.
+- **Clouds** cast shadows that cross the land. Everyone sees the same ones.
+- **Leaves** turn and fall everywhere. Grass goes to straw. In spring the trees [bud before they leaf](art/spring.jpg): only buds in the first month, small bright leaves in the second, full leaf by the third. Spruce and pine stay green all year.
+- **Snow** slows, slides and shuts steep slopes. Roads are never closed.
+- **Footprints** last about four minutes. Walking the same line packs the snow, and a trodden path is nearly a fifth quicker at 40 cm. Everybody shares it. New snow fills it.
+- **Bare lake ice** slides you 12 metres after you let go. On grass it is 1.6.
+- **Torches** go out in the rain, sooner in harder rain, and may not light again at once. Snow does them no harm.
+
+**The twelve figures are Clan Lord's,** star for star and in its order, as the creator asked: Rat, Cat, Healer in spring; Foxweir, Rooster, Warrior in summer; Pig, Centaur, Mystic in autumn; Ruknee, Shredders, Ancient in winter. So **the Ruknee opens every winter.** They are in [zodiac.json](../game/data/zodiac.json). [What was found](puddleopedia.md#the-solar-zodiac)
+
+**The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
+
+**When a lake thaws,** whoever is out on it is brought to the nearest mainland, never an islet, however wide the lake. Whoever walked to an island over the ice is brought off it too. Both work awake, or at the next login, with a line that doesn't say who did it.
+
+**Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
+1. Pull in GitHub Desktop. Let Godot import, press **F5**, then **W**.
+2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
+3. *Rat · spring*, then **F9**, *The Southern Forest*: buds. *Cat · spring*: first leaves. *Centaur · autumn*: colours. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
+4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
+5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round. Far out, choose *Cold: As it comes*. Do it again and quit the game out there instead, then start it.
+6. *Ruknee · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
+7. For a horizon by day: **F9**, *The bluff over the cove* or *The sea from the North Moor*, and stand still.
+
+**Played by the creator on the M1 Air,** 24 December: performance is "still great", and rain, wind and snow "all sound great". Spring had full-sized leaves too early, which is changed above and not yet seen by the creator.
+
+**Still to judge.** Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain?
+
+[Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
 
 ## 0.58.1 · Woods without a ruler · 24 December
 

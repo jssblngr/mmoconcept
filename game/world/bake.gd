@@ -313,7 +313,7 @@ static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dict
 			var entry := [corner.x+t.origin.x,corner.y-t.origin.z,across.normalized().x,across.normalized().y,
 				along.normalized().x,along.normalized().y,ramp[1]*across.length(),ramp[2]*along.length(),t.origin.y,ramp[3]*t.basis.y.length()]
 			data.ramps.append(entry.map(func(v): return snappedf(v,.001)))
-	# Where neither rain nor snow comes (0.59.1, roofs.gd).
+	# Where neither rain nor snow comes (0.59.2, roofs.gd).
 	if found.roofs:
 		data["roofs"] = found.roofs
 	return {"data":data,"problems":problems,"used":found.used}

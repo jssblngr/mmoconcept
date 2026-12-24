@@ -463,7 +463,10 @@ func solo():
 	for i in 400: v.frame(DT)
 	check(scene.swing==0.0 and scene.vista.invited==0.0 and scene.vista.lift<.1,"the camera comes back")
 	# Or as soon as they have seen enough.
+	scene.steer(true)
+	v.motion.velocity = Vector2(3,0)
 	v.watch_sunset()
+	check(not scene.following and v.motion.velocity==Vector2.ZERO,"it is watched standing still, even by whoever came at a run")
 	step(WHEEL)
 	scene.interact()
 	check(v.looking<0 and not v.busy,"E ends it")

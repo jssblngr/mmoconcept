@@ -303,9 +303,9 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.59.2 build uses protocol 53, so the server and every player must update together. Saves stay at archive 15. The server now also decides which summer storms bring thunder, and `weather` in the server window says when one does. Nothing needs setting up.
+The 0.59.2 build uses protocol 53, so the server and every player must update together. Saves stay at archive 15. The server now knows where there is a roof, so torches stay lit and no snow lies there. New travelers come ashore at the world’s own hour. Some summer storms bring thunder, and `weather` in the server window says when one does. Nothing needs setting up.
 
-The 0.59.1 build uses protocol 52, so the server and every player must update together. Saves stay at archive 15. The server now knows where there is a roof, so torches stay lit and no snow lies there, and new travelers come ashore at the world’s own hour. Nothing needs setting up.
+The 0.59.1 build uses protocol 52, so the server and every player must update together. The server no longer stops a traveler who picks something up, speaks to somebody or changes places. The world and the saves are as they were, at archive 15. Nothing needs setting up.
 
 The 0.59.0 build uses protocol 51, so the server and every player must update together. Saves stay at archive 15. It adds seasons and weather, which the server decides for everyone. On its first start it writes `weather.json` in world-data and keeps it in every backup. It holds the number that all the weather follows from, so don’t share it: whoever has it could work out every storm to come. If it is lost, the world simply gets other weather. Nothing needs setting up. `weather` in the server window tells you the season, the sky and how much snow lies.
 

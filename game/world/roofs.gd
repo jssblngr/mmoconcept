@@ -1,6 +1,6 @@
 extends RefCounted
 
-# What stands under a roof stays dry (0.59.1). Each box is a piece of a prop
+# What stands under a roof stays dry (0.59.2). Each box is a piece of a prop
 # where neither rain nor snow comes: under a tent, an awning, a porch, or
 # inside a house. The bake turns them into world places (a tile's "roofs"), so
 # the server and every client agree on them:

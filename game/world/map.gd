@@ -691,7 +691,7 @@ func height(p: Vector2,storey:=0) -> float:
 	var corner := origin(tile.key)
 	return Ground.height(tile.posts,p.x-corner.x,p.y-corner.y)
 
-# Whether there is a roof over p: no rain and no snow (0.59.1, roofs.gd).
+# Whether there is a roof over p: no rain and no snow (0.59.2, roofs.gd).
 func roofed(p: Vector2) -> bool:
 	var tile: Tile = ensure_chunk(key_at(p))
 	return tile!=null and tile.data.has("roofs") and Roofs.over(tile.data.roofs,p)

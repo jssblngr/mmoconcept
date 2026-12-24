@@ -53,9 +53,9 @@ Playing together
 
 | Do this | To |
 | --- | --- |
-| Click and hold | Walk toward the pointer |
+| Click | Walk toward the pointer. Click again to stop. |
 | Enter | Speak to people nearby |
-| E | Talk to someone or use something in front of you |
+| E | Talk to someone, pick something up or use what is in front of you |
 | C | Your character: what you wear and what you are learning |
 | I | Open your satchel |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
@@ -67,6 +67,7 @@ Playing together
 | O | Show who is online, and your friends |
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
+| P | Change places with the traveler closest to you. Run up behind someone, press it, and run on past them. |
 | V | Change the camera angle |
 | M | Open your map. You are the gold arrowhead. |
 | B | Ask yourself where you are, and which way the nearest signpost is |
@@ -81,11 +82,16 @@ Playing together
 | F6 | Return to your traveler list |
 | F11 | Full screen |
 | F8, F1, F2 | Sound on or off, quieter, louder |
-| Esc | Stop, or close what is open. With nothing left to close, it opens System. |
+| Esc | Close what is open. With nothing open, stop. Standing still, it opens System. |
 
 You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`, `/unfriend Name` or `/who` into speech.
 
 The same pages open from the buttons at the lower right. Only one is open at a time. Press its key again, or Escape, to close it.
+
+**Keys don't stop you.** You can open a page, pick something up or speak to somebody while running. A click stops you, and so does Esc when nothing is open. Resting, starting a piece of work and the System window stop you too, because you do those standing.
+
+- **In a conversation,** click to stop and stay. If you run on instead, it closes by itself after a few steps. Clicking on somebody stops you and speaks to them.
+- **With the pointer on an open page or a conversation,** you keep going the way you were. Move it off and it steers again. The map is the exception: the pointer steers over it too.
 
 **System** (Esc, or the cog at the lower right) has two pages. **Settings** holds sound, volume, full screen, the camera angle, the frame rate readout and lightning flashes, and the ways out: back to your travelers, or quit. Your choices are kept on your computer. **Keys** lists every key. Grey ones do nothing where you are, solo or online. The world goes on while it is open.
 

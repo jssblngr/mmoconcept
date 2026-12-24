@@ -32,6 +32,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58 · first ship | "It feels like a lot is cramped together in the current build." The ship was enlarged and the stores moved to an open hold below. Not yet seen by the creator. |
 | 0.58 · combat | "Currently every swing sounds like it wiffs and misses." Asked for a sound of the weapon connecting and a blood splatter. A hit has its own sound, blood and a flinch now. Not yet heard or seen by the creator. |
 | 0.58 · forest edges | "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins." The woods cross both lines raggedly since 0.58.1. Not yet seen by the creator. |
+| 0.58.1 · movement | "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying." No key stops a runner since 0.59.1, and P changes places at a run. Not yet tried by the creator. |
 | 0.59 · weather | On the M1 Air: "The performance is still great." "Rain, wind, and snow all sound great!" "Early spring trees should just have buds." Asked what becomes of somebody on a wide lake, or on an island in it, when the ice melts. Both are answered in the same version. Not yet seen by the creator. |
 
 ## Automated baseline
@@ -1338,6 +1339,40 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.59.1 · Keep running
+
+**Change.** No key ends a run, on the client or the server. Version 0.59.1, protocol 52. [Status](project-status.md#0591--keep-running--24-december) · [How it works](technical-architecture.md#0591--hands-and-feet).
+
+**New suite,** `tests/stride.gd` (101 checks, 15 s, isolated storage as below). With the old behaviour put back, 29 of them fail.
+
+| Part | What it checks |
+| --- | --- |
+| In the scene | Pages, Esc, torch, bow, camera, picking up, setting down and talking all leave a runner at full speed on the same line. A conversation closes between 6 and 6.2 m off. A click stops you and keeps it open. The pointer on the satchel holds the course, over the map it steers. Resting, the System window and leaving the game's window still stop you |
+| Aboard | The same for E, Esc, a click and walking off |
+| On the server | Gathering, setting down and speaking never slow a runner. A rest is not undone by steering sent before it |
+| Changing places | At a run past somebody standing, walking the same way, coming the other way, and pressed up against them. Whoever pressed P covers over 3.1 m in the next half second, and the other keeps their exact velocity |
+| What a client sees | With six ticks of delay each way and one packet in nine lost, the swap is the only correction and is never seen as a step back |
+
+**One old check was changed on purpose.** `tests/route.gd` said that **V** stops you. It now says that it doesn't.
+
+**A fault found by the new suite and mended.** Online, E at the font while running: with a single steering message still queued, the rest was cancelled at once and healed nothing. The untouched copy did the same.
+
+**This was built on 0.58.1 while 0.59 was being finished,** so “before” means 0.58.1, and “after” this change on top of it. The two were then merged.
+
+**Linux, Godot 4.7.2, isolated saves, 0 failures before and after:** route, combat, traveler, hunt, settlement, replay, respawn, system, atlas, archery, voyage, care, shared, satchel, folk, toll, landmarks, delivery, teachers, muse, accounts, sharing, select, chat, wire, smooth, granary, group, raising, felling, forge, `tools/life.sh`, `tools/shared.sh` and `tools/online.sh`. The seeded replay still matches. **After only, 0 failures:** content, chunking, draw, and `tools/shared.sh` over a poor link (`NETEM="40 10 0.01"`).
+
+**Failing before and after:** one speed limit in `tests/hands.gd`. Works in sight should add under 0.3 ms a tick. On this machine they add 0.57 ms before and 0.44 ms after, run alone. Everything else in it passes.
+
+**Run again on the merged 0.59.1, 0 failures:** stride, all of the suites named above, 0.59's weather, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/snow.sh`. `tests/hands.gd` was not run again. When spring buds and the lake rescue reached `main` the same day, they were merged too, and these ran once more, 0 failures: stride, the seven gameplay suites, system, atlas, archery, voyage, care, chunking, wire, select, accounts, sharing, weather, satchel, content, landmarks, delivery, shared, smooth and all four `tools/` runs.
+
+**`tools/shared.sh` can fail on a message that isn't the game's.** Over a poor link every check passed in all 5 runs, but 2 of them exited 1, on “1 RID allocations of type … DummyMesh” (or DummyTexture) “were leaked at exit”. The 0.59 on `main` did not show it in 4 runs. The cause is in Godot's stand-in renderer for `--headless`: making meshes and textures while a tile loads in the background loses a few. A small script doing only that, on the 0.59 from `main`, lost some in 5 of 5 runs, and in 0 of 5 with nothing loading in the background. A run that fails on that line alone, with every check passed, can be run again.
+
+**Load matters.** `shared.sh`, `online.sh` and `smooth.gd` each failed at least once here when other suites ran beside them, on the untouched copy too. Run one at a time, they pass.
+
+**Not run:** fishing (it ran out of time on the untouched copy), relief, walls, west and expedition.
+
+**Needs the Mac.** How all of it feels. The tests move the pointer in straight lines. Nobody has yet sorted a satchel at a run with a real mouse or trackpad, or run past a real friend. [Route](project-status.md#0591--keep-running--24-december).
+
 ## 0.59 · Seasons and weather
 
 **Change.** Calendar, turning sky, weather, snow, ice, trodden paths, torches in rain, cloud shadows. Protocol 51. [Status](project-status.md#059--seasons-weather-and-the-turning-sky--24-december)
@@ -1376,16 +1411,19 @@ All of that was run again after 0.58.1 was merged in.
 
 ### Puddles and summer thunder (0.59.2)
 
-**Linux, Godot 4.7.2, isolated saves.** Version 0.59.2, protocol 53, tile check still `d7baca502e52`.
+**Linux, Godot 4.7.2, isolated saves, with *Keep running* from `main` merged in.** Version 0.59.2, protocol 53, tile check still `d7baca502e52`.
 
 | Suite | Result |
 | --- | --- |
 | `tests/thunder.gd` (new) | Pass. In 40 made-up summers 265 of 581 storms had thunder, about ten world hours each, and no other season had any. Two people together see the same strikes. No two flashes are within 5.5 seconds, and each brightens once and fades once. The sound comes when it has had time to. Switched off, it thunders and never flashes. None in a cellar, under rock or at sea. Puddles are drawn and stepped in by the same sums, none lie under a roof, and nobody is slowed |
-@@REST@@
+| The seven gameplay suites, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh`, `tools/snow.sh`, accounts, sharing, select, chat, group, draw, smooth, stride | Pass |
+| weather, roofs, indoors, voyage, system, tavern, mayors_house, night, hearths, folk, chunking, content, landscape, water, leaks, outlook, care, doorway, facing, blows, wire, workshop, training, teachers, untraining, creatures, wild, pace, archery, departure, forge, landmarks, lagoon, felling, danger, delivery, signs, identity, raising, satchel, balance, ways, roads, toll, moonstone, muse, granary, hive, hive_fights, fauna_art, hands | Pass |
+
+Before the merge two failed once on a busy machine: `hands` on a limit in microseconds, and one check in `tools/online.sh` that waits for a villager's answer. Both passed when run again.
 
 With thunder let into every season, left out of the message, let into the cellar, strikes let closer together, the switch ignored, roofs ignored and one number of the puddles changed on one side only, the new suite fails on each.
 
-@@COST@@
+**Cost on this Linux container,** drawing in software at 1280 × 720, before and now: the farm road in a storm 887 and 887 ms, the village green in a storm 1,132 and 1,131, and on a clear day 1,105 and 1,093. One more draw call when it is wet.
 
 **Looked at in real renders** (software drawing): the farm road and the village green in rain, half dry, nearly dry, in sun and by moonlight. Lightning by day and night outdoors, in the tavern, the mayor's study and the cellar. The puddles took four tries: none at all, tar, too white in the sun, then this. The first flash turned midnight into noon and is now less than half as strong.
 
@@ -1393,9 +1431,9 @@ With thunder let into every season, left out of the message, let into the cellar
 
 **Needs the Mac.** How thunder and splashes sound, how a flash feels in motion, and the frame rate in a thunderstorm on the farm road.
 
-### Snow and rain stop at a roof (0.59.1)
+### Snow and rain stop at a roof (0.59.2)
 
-**Linux, Godot 4.7.2, isolated saves, with 0.59.0 merged in.** Version 0.59.1, protocol 52, tile check `d7baca502e52`. A rebake changed 23 of 951 tiles, each with a roof on it.
+**Linux, Godot 4.7.2, isolated saves, with 0.59.0 merged in.** The branch then called itself 0.59.1, protocol 52, tile check `d7baca502e52`. A rebake changed 23 of 951 tiles, each with a roof on it.
 
 | Suite | Result |
 | --- | --- |
@@ -1474,7 +1512,7 @@ The table above is from 0.58.0. After merging 0.58.1 from `main`, all of these s
 
 **Looked at in real renders** (software drawing, not the Mac), at play zoom: noon, 9, 14, 16 and 19:12, full and new moon, all three views, the closest and widest zoom, a torch in hand, eight steps through the south door, all three taverns, and [a film of walking in and out](art/indoors/walk.mp4).
 
-**Found on the way.** At Cedarhearth and Fort Rostock the tavern stands level with the ground, so grass covers its floorboards. It did before this change too. Fixed in 0.59.1.
+**Found on the way.** At Cedarhearth and Fort Rostock the tavern stands level with the ground, so grass covers its floorboards. It did before this change too. Fixed in 0.59.2.
 
 **Needs the Mac.** Whether it feels cosy or cramped, whether running through blinks, and the frame rate in the doorway and inside.
 

@@ -1,6 +1,6 @@
 extends SceneTree
 
-# 0.59.1: nothing falls or lies under a roof (world/roofs.gd). The rule is the
+# 0.59.2: nothing falls or lies under a roof (world/roofs.gd). The rule is the
 # same for the server and every client, so most of this needs no picture. How
 # it looks still needs eyes (tests/weather_views.gd, tests/indoors_views.gd).
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/roofs.gd
