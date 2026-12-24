@@ -12,7 +12,8 @@ const DWARVES := ["dwarf_m"]
 const SHAVEN := 1
 const STUBBLE := 2
 
-# Append only: the number is what is saved. 0 is what a face comes with. under is
+# Append only: the number is what is saved, and they are offered in the order they stand
+# here. 0 is what a face comes with. under is
 # how much shows in the skin beneath: on the lip, the chin, the jaw and the throat.
 const STYLES := {
 	1: {"title": "Clean-shaven", "bodies": MEN, "under": Color(0,0,0,0)},
@@ -23,6 +24,7 @@ const STYLES := {
 	6: {"title": "Trimmed", "bodies": MEN, "under": Color(.95,.95,.95,.85)},
 	7: {"title": "Full", "bodies": MEN, "under": Color(.9,.9,.95,.8)},
 	8: {"title": "Long", "bodies": MEN, "under": Color(.9,.9,.95,.8)},
+	15: {"title": "Tight curls", "bodies": MEN, "under": Color(.95,.95,.95,.85)},
 	9: {"title": "Two plaits", "bodies": DWARVES, "under": Color(.9,.9,.95,.8)},
 	10: {"title": "Great plait", "bodies": DWARVES, "under": Color(.9,.9,.95,.8)},
 	11: {"title": "Forked", "bodies": DWARVES, "under": Color(.9,.9,.95,.8)},
@@ -44,6 +46,13 @@ static func worn(body: String,face: int,style: int) -> int:
 		return style if style>0 else COMES[body][face-1] if COMES.has(body) else 0
 	return 0
 
+# Coils and locs lie deep in their own shadow, and loose hair in some. A beard of the same
+# colour beside them has to be as dark, by the hairstyle's number (hair.gd). Measured from pictures.
+const DEPTH := {0: 0.0, 6: .62, 7: .60, 10: 1.0, 11: .98, 16: .35, 20: .62, 21: 0.0}
+
+static func depth(hairstyle: int) -> float:
+	return DEPTH.get(hairstyle,.18)
+
 static func drop(rig: Skeleton3D):
 	var old: MeshInstance3D = rig.get_node_or_null("Beard")
 	if old:
@@ -56,7 +65,7 @@ static func grown(style: int) -> bool:
 	return style>STUBBLE and STYLES.has(style)
 
 # The beard on this face, in this colour, ready to hang under the figure's Skeleton3D.
-static func piece(body: String,face: int,style: int,color: Color) -> MeshInstance3D:
+static func piece(body: String,face: int,style: int,color: Color,deep := 0.0) -> MeshInstance3D:
 	var source: Node3D = load(PIECES+"%s_%d.glb" % [body,style]).instantiate()
 	var found: MeshInstance3D = source.find_children("*","MeshInstance3D",true,false)[0]
 	var beard := MeshInstance3D.new()
@@ -65,7 +74,7 @@ static func piece(body: String,face: int,style: int,color: Color) -> MeshInstanc
 	beard.skin = found.skin
 	source.free()
 	beard.skeleton = NodePath("..")
-	beard.set_surface_override_material(0,strands(color))
+	beard.set_surface_override_material(0,strands(color,deep))
 	beard.set_blend_shape_value(beard.find_blend_shape_by_name("Face%d" % face),1.0)
 	beard.set_meta("cut",[body,face,style])
 	return beard
@@ -73,28 +82,29 @@ static func piece(body: String,face: int,style: int,color: Color) -> MeshInstanc
 static var _shared := {}
 
 # One material for everybody with a beard of this colour. Never change it: ask for another.
-static func strands(color: Color) -> Material:
-	var old: WeakRef = _shared.get(color)
+static func strands(color: Color,deep := 0.0) -> Material:
+	var old: WeakRef = _shared.get([color,deep])
 	if old and old.get_ref():
 		return old.get_ref()
 	var paint := ShaderMaterial.new()
 	paint.shader = load(PIECES+"beard.gdshader")
 	paint.set_shader_parameter("sheet",load(PIECES+"beard.png"))
 	paint.set_shader_parameter("tint",color)
-	_shared[color] = weakref(paint)
+	paint.set_shader_parameter("hollow",deep)
+	_shared[[color,deep]] = weakref(paint)
 	return paint
 
 # Puts a beard on a new face or takes it off. It goes with the figure's other pieces.
-static func wear(rig: Skeleton3D,body: String,face: int,style: int,color: Color):
+static func wear(rig: Skeleton3D,body: String,face: int,style: int,color: Color,deep := 0.0):
 	if not grown(style) or face==0:
 		drop(rig)
 		return
 	var beard: MeshInstance3D = rig.get_node_or_null("Beard")
 	if beard and beard.get_meta("cut")==[body,face,style]:
-		beard.set_surface_override_material(0,strands(color))
+		beard.set_surface_override_material(0,strands(color,deep))
 		return
 	drop(rig)
-	beard = piece(body,face,style,color)
+	beard = piece(body,face,style,color,deep)
 	beard.layers = rig.get_node("Outfit").layers
 	rig.add_child(beard)
 	tuck(rig,rig.get_meta("hooded",false))

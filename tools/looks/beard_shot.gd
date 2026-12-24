@@ -3,6 +3,7 @@ extends SceneTree
 # jobs {cols, cell, items: [{body, guise: [ten numbers], beard, tint, turn, pitch, wide, up, full, hood, do, at}]}
 # beard and tint: a style and colour put on past the guise. do: run, walk, swing, fall, turn, look (over his shoulder), nod, lean, drink or
 # draw (a bow), played for at seconds as in the game, so that the cloak and the beard hang as they would. wide: how many heads across.
+# mask: hair and beard in flat green and red, on black, to measure the one against the other.
 const Traveler = preload("res://traveler.gd")
 const Painted = preload("res://painted.gd")
 
@@ -63,6 +64,13 @@ func go():
 		for i in 20:
 			s.pose(Vector2.ZERO,1.0/60,man)
 		act(s,man,w.get("do",""),float(w.get("at",0)))
+		if w.get("mask",false):
+			for part in bones.find_children("*","MeshInstance3D",true,false):
+				var flat := StandardMaterial3D.new()
+				flat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				flat.cull_mode = BaseMaterial3D.CULL_DISABLED
+				flat.albedo_color = {"Hair":Color.GREEN,"FaceHair":Color.GREEN,"Beard":Color.RED}.get(String(part.name),Color.BLACK)
+				part.material_override = flat
 		var yaw: float = s.rotation.y
 		var tall: float = Painted.CAST[body].height
 		var chin: Vector3 = bones.get_bone_global_rest(bones.find_bone("Head")).origin

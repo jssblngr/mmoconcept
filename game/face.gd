@@ -50,7 +50,9 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,inks: Array,style :
 	var dye: Color = tint(body,face,inks[1] if chin==null else chin)
 	skeleton.get_node("Face").material_override = paint(name,inks,beard,dye if inks[1]!=null or chin!=null or beard>0 else null)
 	groom(skeleton,body,face,inks[1],style)
-	Beard.wear(skeleton,body,face,beard,dye)
+	# Of the hair's own colour, it has to look like the hair that is beside it.
+	var hair := Hair.fitting(body,style) if Hair.fitting(body,style) else int(known(body,face).get("style",0))
+	Beard.wear(skeleton,body,face,beard,dye,Beard.depth(hair) if dye==tint(body,face,inks[1]) else Beard.depth(-1))
 
 # The colour of the hair they have on: the one chosen, or the face's own.
 static func tint(body: String,face: int,ink) -> Color:

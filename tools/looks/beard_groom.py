@@ -187,21 +187,33 @@ class Beard:
             C[:, 0] = self.c.mid
         self.ribbon(C, N, width * s, strip, both=not middle, **k)
 
-    def body(self, cols=10, rows=5, off=-.0024, shade=.74, top=.026, tile=.052, end=.95, low=.72, bare=0.):
+    def laps(self, n, length, tile, shift=0):
+        """Where n+1 lines along a sheet of hair, length metres long, fall in a picture tile metres wide that is mirrored to go on. The
+        picture always turns on a line and never between two, where both would get the same hair."""
+        k = max(int(round(n * tile / max(length, 1e-6))), 1)
+        return np.abs(((np.arange(n + 1) + shift) / k + 1) % 2 - 1)
+
+    def across(self, t):
+        """How long the beard is from the middle to the ear, halfway down."""
+        return np.linalg.norm(np.diff(self.on(t, np.interp(t, self.t, self.L) * .6)[0], axis=0), axis=1).sum()
+
+    def body(self, cols=10, rows=5, off=-.0024, shade=.74, top=.026, tile=.052, end=.95, low=.72, bare=0., strip="bed", bumps=0.):
         """The dark inside: a closed shape, so that a beard has no holes and shows no neck through it."""
         s = self.s
         t = np.linspace(0, 1, cols)
         V, N, U, S, F = [], [], [], [], []
-        x, y, w, h = SHEET["bed"]
-        fold = lambda v: np.abs((np.asarray(v) + 1) % 2 - 1)
-        run = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(self.on(t, np.interp(t, self.t, self.L) * .6)[0], axis=0), axis=1))]) / (tile * s)
+        run, long_ = self.laps(cols - 1, self.across(t), tile * s), self.L.max()
         for i, q in enumerate(t):
+            fall = self.laps(rows + 2, long_ * (rows + 2) / rows, tile * s / 2)
             L = np.interp(q, self.t, self.L)
             a = np.linspace(min(.010 * s / L, .5), 1, rows + 1) * L * end
             p, n = self.on(np.full(rows + 1, q), a, off * s * step(0, .012 * s, a))
             p[0] = self.c.at(self.uv_at(q, a[0]))[0] - n[0] * .001 * s
+            if bumps:
+                w = 170 / s
+                p[1:] += n[1:] * (bumps * s * np.sin(p[1:, 0] * w + 2 * np.sin(p[1:, 1] * w * .6)) * np.sin(p[1:, 1] * w * .9 + 1 + 2 * np.sin(p[1:, 2] * w * .5)))[:, None]
             V.append(p), N.append(n)
-            U.append(self.uv("bed", np.full(rows + 1, fold(run[i])), fold(a / (tile * s) * 2)))
+            U.append(self.uv(strip, np.full(rows + 1, run[i]), fall[:rows + 1]))
             S.append(np.full(rows + 1, shade)), F.append(np.full(rows + 1, 1.) if L > .02 * s else np.zeros(rows + 1))
             # Under, back to the throat.
             r, m = self.c.at(curve(self.throat, np.array(q)))
@@ -210,7 +222,7 @@ class Beard:
             sag = (e + r) / 2 + DOWN * min(np.linalg.norm(e - r) * .10, .008 * s)
             for z, g in ((sag, .5), (r, 1.)):
                 V[-1], N[-1] = np.vstack([V[-1], z]), np.vstack([N[-1], unit(DOWN + n[-1] * (1 - g) * .6)])
-                U[-1] = np.vstack([U[-1], self.uv("bed", fold(run[i]), fold(a[-1] / (tile * s) * 2 + g))])
+                U[-1] = np.vstack([U[-1], self.uv(strip, run[i], fall[rows + (1 if g < 1 else 2)])])
                 S[-1], F[-1] = np.append(S[-1], shade * low), np.append(F[-1], F[-1][-1])
         k = rows + 3
         T = [q for i in range(cols - 1) for j in range(k - 1) for q in ([i * k + j, i * k + j + 1, (i + 1) * k + j], [i * k + j + 1, (i + 1) * k + j + 1, (i + 1) * k + j])]
@@ -233,18 +245,33 @@ class Beard:
         per = np.linalg.norm(self.c.at(j)[0] - self.c.at(e)[0]) / max(np.linalg.norm(j - e), 1e-6)
         return e + unit(j - e) * a / per
 
-    def shell(self, lift, strip="short", cols=10, rows=5, shade=1., tile=.060, start=.0, end=1., soft=.010, thin=1., shift=0.):
+    def clump(self, p, n, size, strip, turn=0., shade=1., bend=.22, both=True, lie=None):
+        """A knot of tight curls: a square card on the skin or the form, domed, so that its edge breaks the outline."""
+        s = self.s
+        n = unit(np.asarray(n, float))
+        b = unit(np.cross(np.array([.2, 1., .1]), n))
+        u = np.cross(n, b)
+        b, u = b * np.cos(turn) + u * np.sin(turn), u * np.cos(turn) - b * np.sin(turn)
+        V, N, U = [], [], []
+        for j in (-1, 0, 1):
+            for i in (-1, 0, 1):
+                V.append(p + (b * i + u * j) * size * s / 2 - n * bend * size * s * (i * i + j * j) * .5)
+                N.append(n + (b * i + u * j) * .55)
+                U.append(self.uv(strip, (i + 1) / 2, (j + 1) / 2))
+        T = [q for j in range(2) for i in range(2) for q in ([j * 3 + i, j * 3 + i + 1, j * 3 + i + 3], [j * 3 + i + 1, j * 3 + i + 4, j * 3 + i + 3])]
+        self.add(V, T, N, U, shade=shade, both=both, lie=lie)
+
+    def shell(self, lift, strip="short", cols=10, rows=5, shade=1., tile=.060, start=.0, end=1., soft=.010, thin=1., shift=0):
         """A close coat of short hair, lift off the skin at the jaw, that ends softly all round. It is only as wide as the form."""
         s = self.s
         t = np.linspace(0, 1, cols)
-        run = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(self.on(t, np.interp(t, self.t, self.L) * .6)[0], axis=0), axis=1))]) / (tile * s) + shift
-        fold = lambda v: np.abs((np.asarray(v) + 1) % 2 - 1)
+        run, fall = self.laps(cols - 1, self.across(t), tile * s, shift), self.laps(rows, self.L.max(), tile * s, shift)
         V, N, U, F = [], [], [], []
         for i, q in enumerate(t):
             L = np.interp(q, self.t, self.L)
             a = np.concatenate([[start * s], np.linspace(max(start * s + soft * s, .10 * L), L * end, rows)])
             p, n = self.on(np.full(rows + 1, q), a, lift * s * np.clip(a / (.02 * s), .25, 1))
-            V.append(p), N.append(n), U.append(self.uv(strip, np.full(rows + 1, fold(run[i])), fold(a / (tile * s) + shift)))
+            V.append(p), N.append(n), U.append(self.uv(strip, np.full(rows + 1, run[i]), fall))
             f = np.full(rows + 1, thin)
             f[0] = .3 * thin
             F.append(f * (1 if q < .995 else .55))
@@ -485,6 +512,10 @@ class Beard:
         whole = V - np.stack([np.full(len(V), mid[0]), np.minimum(V[:, 1] + .010, c.chin[1] + .02), np.where(V[:, 1] < c.chin[1] - .05 * s, V[:, 2] + .07 * s, mid[2])], 1)
         soft = np.where(M > .5, .1, self.soften)[:, None]
         N = unit(N * (1 - soft) + unit(whole) * soft)
+        # Light goes through hair: what faces the ground is not black for it.
+        down = (M < .5) & (N[:, 1] < -.22)
+        N[down, 1] = -.22
+        N = unit(N)
         tree = BVHTree.FromPolygons(V.tolist(), T.tolist())
         rng = np.random.default_rng(9)
         D = rng.normal(size=(44, 3))

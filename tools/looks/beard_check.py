@@ -15,6 +15,16 @@ from beard_styles import STYLES
 DEEP = .002         # metres
 
 
+def seen(part):
+    """Which points of a piece should show: the middle and the tip of a tuft, and the middle of a knot of curls."""
+    n = len(part[0])
+    if n == 9:
+        return np.arange(9) == 4
+    if n % 3 == 0 and 12 <= n <= 30 and part[9].max() == 0:
+        return np.arange(n) >= 6
+    return np.zeros(n, bool)
+
+
 def main(bodies):
     import bpy  # noqa: brings mathutils
     from mathutils import Vector
@@ -26,10 +36,11 @@ def main(bodies):
         for n in wears(body):
             b = Beard(c, seed=n * 31 + 5)
             STYLES[n](b)
-            # What finish() does with them, and which points are the middle or the tip of a tuft: five or more rows of three.
+            # What finish() does with them.
             V = np.concatenate([p[0] for p in b.parts])
             lie = np.concatenate([p[8] for p in b.parts])
-            tuft = np.concatenate([(np.arange(len(p[0])) >= 6) if len(p[0]) % 3 == 0 and 12 <= len(p[0]) <= 30 and p[9].max() == 0 else np.zeros(len(p[0]), bool) for p in b.parts])
+            tuft = np.concatenate([seen(p) for p in b.parts])
+            assert tuft.sum() > 20, "nothing to measure"
             _, k = b.weigh(V, (.030, .150))
             row = []
             for f in range(1, 6):

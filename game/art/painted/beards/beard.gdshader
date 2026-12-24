@@ -10,6 +10,8 @@ uniform vec3 tint : source_color = vec3(.25,.17,.11);
 // How bright the hair on the sheet is on the whole (tools/looks/beard_paint.py).
 uniform vec3 painted : source_color = vec3(.480);
 uniform float detail = .64;
+// How much deeper the hair beside it lies in its own shadow than a beard does (beard.gd DEPTH).
+uniform float hollow = 0.0;
 instance uniform vec3 swing = vec3(0.0);
 
 void vertex() {
@@ -37,6 +39,8 @@ void fragment() {
 	vec3 locks = light*mix(deep,bright,smoothstep(.6,1.6,light));
 	float black = 1.0-smoothstep(.06,.24,dot(tint,vec3(.299,.587,.114)));
 	locks += black*(vec3(.012,.012,.014)+vec3(.060,.064,.074)*smoothstep(.55,1.5,light));
+	// Black hair loses most in its own shadow, and white hardly any.
+	locks *= 1.0-hollow*(.46-.40*dot(tint,vec3(.299,.587,.114)));
 	ALBEDO = clamp(mix(locks,paint.rgb*shade,step(.5,COLOR.b)),0.0,1.0);
 	// Seen small, thin tips average away; give them back a little of their cover.
 	float small = clamp(grain,0.0,4.0);
