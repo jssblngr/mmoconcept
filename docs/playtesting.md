@@ -1482,6 +1482,8 @@ All of that was run again after 0.58.1 was merged in.
 
 **Spoiler: the new star, 0.60.1.** `tests/new_stars.gd` is new (run it like the others): two nights and gone from any hour of departing, in the usual view for a while in every month at its start, middle and end, 300 at once, the same for two clients, a restart, damaged files and bad messages, and no word said to anybody. `sh tools/online.sh` now starts with stars in the sky and checks that two travellers are told the same ones, that one still to come isn't told, and that all survive a restart. After it, 0 failures in that and `weather`, the seven gameplay suites, content, night, system, voyage, outlook, chunking, leaks, wire, departure, care, raising, accounts, sharing, select, `sh tools/life.sh`, `sh tools/online.sh`, `sh tools/shared.sh` and `sh tools/snow.sh`. To render some, give `tests/weather_views.gd` `new=50`.
 
+**Brought to `main` on top of 0.60, 24 December.** Run again there, on Linux: 0 failures in `new_stars`, `weather`, the seven gameplay suites, content, night, thunder, system, voyage, outlook, chunking, leaks, wire, departure, care, raising, accounts, sharing, select, `sh tools/life.sh`, `sh tools/online.sh`, `sh tools/shared.sh` and `sh tools/snow.sh`. The first midnight of winter with one new star, and a flash of lightning under the stars, were drawn and looked at.
+
 **Nothing tried on a Mac or on Windows.**
 
 **Needs the Mac.** The frame rate in a snowstorm and in a snowy settlement. How snow, ice and paths feel. Every new sound: none has been heard. The night sky on a real screen.
