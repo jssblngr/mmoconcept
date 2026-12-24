@@ -269,6 +269,7 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 7. **Untraining is the short cut,** and costs ranks.
 8. **Classes are areas, not boxes.** Trainers stand somewhere between Earth, Sun and Moon. Where trainers of a kind gather, there is a class. It gives you an identity and locks nobody in.
 9. **A new healer is fairly limited,** above all with somebody who has trained their Health.
+10. **It stays fair.** What you forget pays only what it once cost you. So a fighter of 600 who earns 450 healing ranks ends as a healer of 863, not 1,050, which is where the same hours of healing alone would have led.
 
 ### Proposals
 
