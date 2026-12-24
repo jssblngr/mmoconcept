@@ -712,6 +712,28 @@ On his way back to the pier it's the same, the other way round.
 - *In the middle:* "I can't tell a thing from those boots. Been everywhere, have they?" · "One boot says one thing and the other says another. I like that in a boot."
 - *The Moon:* "Not a mark on my floor. Did you come in by the door?" · "I swept up after you. There wasn't anything."
 
+**Marra, when there are no boots.** *The creator, 24 December: "have to make sure she doesn't do that to a halfling or frock :)"* Halflings and Frosk go barefoot. Everybody else wears boots, the Minou and the Knott too. So the line follows whose feet they are, never what the satchel says. The lines above about knees, tables and the floor suit everybody.
+
+| | To a Halfling, whose feet she can read | To a Frosk, whose prints she can follow |
+| --- | --- | --- |
+| **Fighter, first** | "No boots. Good. I can read a foot. That one's stopped running away from things." | "You leave a good deep print. Straight to the bar, too." |
+| **Then** | "You've worn the toes hard and left the heels soft. That's somebody who goes forward." | "I followed your prints back. You don't go round things. You went over the table." |
+| **Last** | "I've put you by the wall. It isn't the feet. It's what gets dropped on them." | "I've put you by the wall. It isn't you. It's the puddle." |
+| **Healer, first** | "Mud on the knees and none on the toes. You've been kneeling by somebody." | "You came in, went round by the one with the bad arm, and then to the bar. I can see it. It's all over my floor." |
+| **Then** | "That flagstone's warm where you stood. There's a queue for it." | "Your prints are dry before you've sat down. That's new." |
+| **Last** | *as above: people sit nearer the table you're at* | "I used to mop after you. Now I only have to wait." |
+| **In the middle** | "One foot says one thing and the other says another. I'd let them settle it." | "You've been to every table and back. I can't tell a thing from that." |
+| **The Moon** | "Not a mark on my floor. Did you come in by the door?" | "Wet day, wet feet, dry floor. Did you come in by the door?" |
+
+*Four lines in the game today have the same trouble. Each needs a second version for bare feet:*
+
+| Who | Today | To bare feet |
+| --- | --- | --- |
+| **Marra,** hello | "Boots off if they're wet, on if they're not. You've walked from the coast? ..." | "No boots? Then I've nothing to shout about. You've walked from the coast? ..." |
+| **Marra,** passing | "You've got moor on your boots. That's two days' sweeping, that is." | "You've got moor between your toes. That's two days' sweeping, that is." |
+| **Mab,** at dawn | "Dew's in everything. Shake your boots out first. I had a shrew once." | "Dew's in everything. You'll have noticed. No boots, no shrews. I envy that." |
+| **The boatwright,** on wisps | "Stop. Look at your boots. Then look at where it wanted them." | "Stop. Look at your feet. Then look at where it wanted them." |
+
 **Aldous,** who belongs nowhere and watches people cross his bridge
 
 - *Fighter:* "The middle plank said something when you crossed. It doesn't, for most." · "I felt you coming. I was holding the rail." · "I walked behind you, to check. No harm done. But I did walk behind you."
