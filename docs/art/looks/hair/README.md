@@ -45,6 +45,10 @@ The number is what gets saved. 0 is always the figure exactly as painted. The li
 
 Ten for the Human, Elf, Dwarf and Halfling men, nine for the women, seven for the Zo man. The Zo keep their bald crown in every style but Tight coils and Cornrows.
 
+**One more, that is not in the mirror's row.** The Human man's own curls from his painting are number 2 on his body. They are for the new face made from him, which can come with them (`"faces"` in `STYLES`). His list stays at ten.
+
+![His curls on the new face, beside the painting, then still, running and hooded](curls.jpg)
+
 | | Crest | Thoom man | Thoom woman |
 | --- | --- | --- | --- |
 | 30 | No crest | that is style 0 for him | yes |
@@ -112,7 +116,7 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 
 | | |
 | --- | --- |
-| Pieces | 92 of hair, 864 to 3,481 triangles, and 8 crests, 104 to 680 |
+| Pieces | 93 of hair, 864 to 3,481 triangles, and 8 crests, 104 to 680 |
 | Pictures | one 1024 sheet of locks shared by all hair, one 512 sheet shared by all crests, one 1024 scalp for each body |
 | Draws | two more than the painted figure: the scalp and the hair |
 | Files in the repository | 31 MB |
@@ -134,12 +138,13 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 
 The halflings get cheaper even in their heaviest style. The others cost up to about a quarter more, the elf and Zo women most, because the cloth and skin under their long plaits had to be made.
 
-`godot --headless -s tests/hair.gd` from `game` passes: 2,006 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, that 0 leaves the figure alone, and that no mended cloth counts as skin. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
+`godot --headless -s tests/hair.gd` from `game` passes: 2,022 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, that 0 leaves the figure alone, and that no mended cloth counts as skin. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
 
 ## Known flaws
 
 - **Long and loose, Loose waves and Bob** are still the weakest, though much better than at first: the light now rolls over the whole head and the ends fall in points. Seen close they are still strips, plainest at the temples and where the Zo man's hair turns over his shoulders.
 - **Tight coils on the elf woman** in her pale colour look like wool. In dark colours they are among the best.
+- **The elves' own ears** stop short in front, where painted hair covered them. Pulled-back styles show it from the side.
 - **Mid-swing,** a sliver of the human woman's folded hood shows through her long hair.
 - **At the collar** of both elves, the Dwarf woman, the halflings and the human woman there are small ragged edges where a painted tail was lifted off. Short styles show them from behind, close up. Scraps of her painted ribbon are left on the human woman's hood. The mended shawl on the Zo woman's back is softer than the cloth round it, and a small gap shows inside her shawl in front. Her neck was open under her painted plaits: it now has skin behind the join, and the join itself can still be seen close up.
 - **On the human woman's neck** there are a few tiny chips where a dark smudge was painted out.
