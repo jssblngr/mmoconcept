@@ -229,7 +229,7 @@ class Groom:
             i = np.clip((o + d * q - lo) / cell, 0, n - 1.001); inside = ndimage.map_coordinates(sd, [i[..., 0], i[..., 1], i[..., 2]], order=1) < 0
             cloth = np.where(inside & (R > .19), q, cloth)
         if clear < 0: cloth = np.zeros(A.shape); clear = 0.          # short hair takes no notice of the clothes
-        else: cloth = np.maximum(cloth, self.folds() - clear * s + .008 * s)
+        else: cloth = np.maximum(cloth, self.folds() - clear * s + .013 * s)
         if ears and "ear" in h.spec:
             e = h.spec["ear"]
             for side in (1, -1):
@@ -262,7 +262,7 @@ class Groom:
                 for j in range(self.RA):
                     hit = self.tree.ray_cast(Vector(o[j] + d[j] * .34), Vector(-d[j]), .34)
                     if hit[0] is not None: F[i, j] = .34 - hit[3]
-            F = ndimage.maximum_filter(F, (9, 5), mode=("nearest", "wrap")); self._folds = np.where(F > .30, 0, ndimage.gaussian_filter(F, (1.5, 1.5), mode=("nearest", "wrap")))
+            F = ndimage.maximum_filter(F, (13, 5), mode=("nearest", "wrap")); self._folds = np.where(F > .30, 0, ndimage.gaussian_filter(F, (1.5, 1.5), mode=("nearest", "wrap")))
         return self._folds
 
     def at(self, az, rho, off=0.):
@@ -293,7 +293,7 @@ class Groom:
             a, r, _r = self.h.flat(q); r = np.clip(r, 1e-4, .78 * self.size); Q, N2 = self.frame(a, r); last = unit(Q - P); P, N = Q, N2; az, rho = a, r; path.append((az, rho))
         return np.array([[p[0], p[1]] for p in path]).transpose(2, 0, 1)      # lock, step, (az, rho)
 
-    def layer(self, paths, width, strips, off=0., segs=7, wide=3, tilt=.085, shade=1., bulge=.02, sway=1., taper=None, emerge=.030, odds=None, cover=(0., 1.), loose=0., lifts=None, early=.8, levels=None, along=None, rim=None, meet=0., hold=None, crown=None):
+    def layer(self, paths, width, strips, off=0., segs=7, wide=3, tilt=.085, shade=1., bulge=.02, sway=1., taper=None, emerge=.030, odds=None, cover=(0., 1.), loose=0., lifts=None, early=.8, levels=None, along=None, rim=None, meet=0., hold=None, crown=None, least=0.):
         """Cards along combed paths. off: how far outside (or, negative, inside) the form this ring lies.
         tilt lays each card's one edge over its neighbour, like tiles, so they never cut through."""
         s = self.size
@@ -310,7 +310,11 @@ class Groom:
                 C = self.at(path[:, 0], path[:, 1]); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]); pts.append(np.stack([np.interp(even, L / L[-1], C[:, c]) for c in range(3)], 1))
             pts = np.array(pts); near = np.linalg.norm(pts[:, None, :, None] - pts[None, :, None, :], axis=-1).min(3)      # lock, other, along
             near[np.arange(len(pts)), np.arange(len(pts))] = 9; two = np.sort(near, 1)[:, :2].mean(1) if len(pts) > 2 else np.full((len(pts), 24), .03 * s)
-            spans = np.clip(ndimage.gaussian_filter1d(two, 2., axis=1, mode="nearest") * meet, .012 * s, .062 * s)
+            top = .062
+            if len(pts) > 4 and self.full:        # where hair parts to its tie, the next one round is not the nearest: reach it
+                row = np.arange(len(pts)); far = np.maximum(*[np.where(near[row, (row + q) % len(pts)] < .070 * s, near[row, (row + q) % len(pts)], 0) for q in (1, -1)])
+                two = np.where(far > two * 1.45, two + (far - two) * step(.10, .30, even)[None], two); top = .074
+            spans = np.clip(ndimage.gaussian_filter1d(two, 2., axis=1, mode="nearest") * meet, .012 * s, top * s)
         for k, path in enumerate(paths):
             C = self.at(path[:, 0], path[:, 1]); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]); total = L[-1]
             pick_ = lambda v: v[k] if isinstance(v, (list, np.ndarray)) else v
@@ -324,6 +328,7 @@ class Groom:
             segs = len(t) - 1; az = np.interp(t * total, L, np.degrees(np.unwrap(np.radians(path[:, 0])))); rho = np.interp(t * total, L, path[:, 1])
             C, N = self.frame(az, rho); D = unit(np.gradient(C, axis=0)); B = unit(np.cross(D, N)); w = w0 * (np.ones(segs + 1) if taper is None else np.interp(t, *taper))
             if spans is not None: w = np.interp(t, even, spans[k])
+            if least: w = w + (least - w).clip(0) * step(.150 * s, .260 * s, rho)          # an under layer spreads as it falls, to close the gaps in the one above
             strip = self.rng.choice(strips, p=odds); x, y, pw, ph_ = SHEET[strip]; flip = self.rng.random() < .5; o = pick_(off) * s
             # Long flat steps cut the corner of a round head: push the bends out to meet it.
             chord = np.zeros(segs + 1); seg = np.linalg.norm(np.diff(C, axis=0), axis=1); turn = np.linalg.norm(np.diff(N, axis=0), axis=1) * np.sign(((np.diff(N, axis=0)) * np.diff(C, axis=0)).sum(1))
@@ -546,7 +551,9 @@ class Groom:
                 cut = self.rng.uniform(.86, 1.) if ring_ else self.rng.uniform(.75, .95); m = int(len(q) * cut)
                 self.lock(q[:m], w, self.rng.choice(strips), segs=segs, shade=shade * sh * self.rng.uniform(.93, 1.07), normal=unit(o)[:m], wide=3 if ring_ else 2, taper=([0, .1, .4, 1], [.55, .8, 1., .9]), sway=sway, bulge=.10)
 
-    def finish(self, path, hollow=.62, soften=.45, hang=(.205, .30), sheen=.30):
+    soften, hollow = .45, .62          # how much all the hair takes light as one, and how dark it is within
+
+    def finish(self, path, hang=(.205, .30), sheen=.30):
         """Shade, weigh, tuck and write the piece."""
         from mathutils import Vector
         from mathutils.bvhtree import BVHTree
@@ -557,7 +564,10 @@ class Groom:
         h = self.h
         # Light as on a head of hair, not on so many paper strips.
         c = V - np.where(V[:, 1:2] > h.C[1], h.C[None], h.axis(np.minimum(V[:, 1], h.C[1])))
-        N = unit(N * (1 - soften) + unit(c) * soften)
+        whole = unit(c)
+        if hasattr(self, "E"):         # the way the form itself faces, shoulders and all
+            fa, fr, _ = h.flat(V); whole = unit(self.frame(fa, np.clip(fr, 1e-3, .76 * self.size))[1] * .75 + whole * .25)
+        N = unit(N * (1 - self.soften) + whole * self.soften)
         # Hair is dark where other hair covers it.
         tree = BVHTree.FromPolygons(V.tolist(), T.tolist()); rng = np.random.default_rng(9)
         D = unit(rng.normal(size=(40, 3))); D[:, 1] = np.abs(D[:, 1]) * 1.0 - .25; D = unit(D); O = unit(c)
@@ -570,7 +580,7 @@ class Groom:
                 tot += w; q = tree.ray_cast(Vector(o), Vector(d), .05)
                 if q[0] is not None: hit += w * (1 - q[3] / .05 * .6)
             open_[i] = 1 - hit / max(tot, 1e-6)
-        lit = 1 - hollow * (1 - np.clip(open_ * 1.25, 0, 1)) ** 1.1
+        lit = 1 - self.hollow * (1 - np.clip(open_ * 1.25, 0, 1)) ** 1.1
         # The painters' light: a soft band round the head where hair turns over, deeper below.
         az, rho, rad = h.flat(V); s = self.size
         band = np.exp(-((rho / s - .078) / .038) ** 2); up = np.clip(N[:, 1], -1, 1)

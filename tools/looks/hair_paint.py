@@ -255,12 +255,20 @@ def crop(w, h, seed, strokes=5200):
 
 
 def fringe(w, h, seed):
-    """Fine hairs growing out of the skin along a hairline. Repeats across."""
+    """Fine hairs growing out of the skin along a hairline: in tufts, no two starting level, with a
+    few short ones that lie across the skin on their own. Repeats across."""
     rng = np.random.default_rng(seed); c = Canvas(w, h); H, W = c.h, c.w; t = np.arange(H) / H
-    for i in range(270):
-        x0 = rng.random() * W; s = np.clip(abs(rng.normal(0, .22)), 0, .75); lean = rng.normal(.04, .05) * H
+    tuft = rng.uniform(0, 1, 34); ahead = np.clip(rng.normal(.17, .13, 34), .02, .42); lean_ = rng.normal(.05, .09, 34)
+    def draw(x0, s, lean, thick, v, bend, e=1.):
+        q = np.clip((t - s) / max(e - s, .05), 0, 1)
         for off in (-W, 0, W):
-            c.stroke(off + x0 + lean * t + W * .003 * noise(rng, H, H * .3), UP * rng.uniform(.35, 1.0) * step(s, s + .25, t) + .15, .34 * (1 + rng.normal(0, .18)) * (.75 + .4 * t), int(s * H), H, opacity=.95)
+            c.stroke(off + x0 + lean * H * t + bend * W * .02 * np.sin(q * 3.0) + W * .003 * noise(rng, H, H * .3), UP * thick * step(0, .35, q) * (1 - step(.8, 1, q) * (e < 1)) + .12, v * (.75 + .4 * t), int(s * H), int(e * H), opacity=.95)
+    for i in range(330):
+        if i % 5: k = rng.integers(34); x0 = (tuft[k] + rng.normal(0, .010)) * W; s = np.clip(ahead[k] + abs(rng.normal(0, .15)), .01, .8); lean = lean_[k] + rng.normal(0, .03)
+        else: x0 = rng.random() * W; s = np.clip(.18 + abs(rng.normal(0, .25)), .1, .85); lean = rng.normal(.04, .07)
+        draw(x0, s, lean, rng.uniform(.30, .95), .34 * (1 + rng.normal(0, .18)), rng.normal(0, .5))
+    for i in range(26):          # the small ones
+        s = rng.uniform(.0, .22); draw(rng.random() * W, s, rng.normal(.10, .28), rng.uniform(.22, .42), .30, rng.normal(0, 1.4), min(s + rng.uniform(.22, .5), 1.))
     return c.done()
 
 

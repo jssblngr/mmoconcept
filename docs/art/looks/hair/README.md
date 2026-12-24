@@ -1,6 +1,6 @@
 # Hair and crests
 
-**For the creator's review, 24 December.** Hairstyles for the ten haired travellers and crests for both Thoom. Nothing is chosen in the game yet: the pieces are ready for the barber's mirror to use. Beards are not part of this.
+**For the creator's review, 24 December, second round.** Hairstyles for the ten haired travellers and crests for both Thoom. Nothing is chosen in the game yet: the pieces are ready for the barber's mirror to use. Beards are not part of this.
 
 Every style on every body, from the front, three-quarter, side, back and above, with the painted figure first:
 
@@ -87,7 +87,13 @@ Hair.move(skeleton, travel, yaw, delta)
 
 It is one spring for the whole head, so it can be skipped for anyone far off. Without it the hair still follows the head and, below the nape, the cape.
 
-**If the painted shader changes.** `Hair.scalp()` copies whatever material the figure wears and sets `picture`, `relief` and `mask` by those names. The scalp's mask is one blue dot: all skin. The bald mesh has two surfaces, the painted figure and the scalp. The separate calls behind `wear()` are `Hair.bald(body)`, which gives the mesh, skin and scalp picture, and `Hair.piece(body, style, colour)`.
+**Colours.** `colour` is meant to come from the same lists as the painted hair: `hairs` and `crests` in `data/guises.json` on the mirror's branch. All eighteen hair colours were set beside the painted hair on the human and elf men and were close, but for silver and white, which were too warm. Those were cooled, and seven colours set side by side again on the human man and both elves now sit well together. 0 is `Hair.NATURAL[body]`.
+
+**The painted shader.** `Hair.scalp()` copies whatever material the figure wears and sets `picture` and `relief` by name, and the map that says what is skin: `mask` for the residents' shader, `look` for the mirror's. If those names change, it needs to know.
+
+**With one of the new faces on.** A new face brings its own skull, so use only `Hair.piece(body, style, colour)` and leave the bald figure out. `wear()` is for the painted face. The two both swap the `Outfit` mesh, so they must not be used together. The faces are fitted to each body's clean head: please rebuild them if `c`, `line` or `ear` in `hair_heads.py` ever changes.
+
+**The Halflings' clean heads are cut from their levelled faces** (`ae971949`, on the mirror's branch). This branch still has the older, tilted figures, so on it alone a new hairstyle also levels the face. Joining the branches puts that right. To rebuild those two heads, use the levelled files.
 
 ## How they are made
 
@@ -114,14 +120,14 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 
 | Body | Triangles as painted | With the clean head | With its heaviest style |
 | --- | --- | --- | --- |
-| Human man | 20,031 | 19,516 | 22,965 (+15%) |
-| Human woman | 19,784 | 17,075 | 20,508 (+4%) |
-| Elf man | 20,027 | 19,369 | 22,808 (+14%) |
-| Elf woman | 19,657 | 20,795 | 24,264 (+23%) |
+| Human man | 20,031 | 19,524 | 22,999 (+15%) |
+| Human woman | 19,784 | 17,241 | 20,560 (+4%) |
+| Elf man | 20,027 | 19,369 | 22,816 (+14%) |
+| Elf woman | 19,657 | 20,833 | 24,186 (+23%) |
 | Dwarf man | 20,112 | 19,884 | 23,365 (+16%) |
-| Dwarf woman | 19,194 | 17,193 | 20,542 (+7%) |
-| Halfling man | 19,347 | 12,947 | 16,380 (-15%) |
-| Halfling woman | 19,551 | 12,450 | 15,595 (-20%) |
+| Dwarf woman | 19,194 | 17,224 | 20,503 (+7%) |
+| Halfling man | 19,347 | 12,952 | 16,385 (-15%) |
+| Halfling woman | 19,551 | 12,485 | 15,630 (-20%) |
 | Zo man | 19,502 | 20,432 | 22,812 (+17%) |
 | Zo woman | 19,369 | 20,898 | 23,590 (+22%) |
 | Thoom woman | 19,459 | 18,330 | 19,010 (-2%) |
@@ -132,11 +138,12 @@ The halflings get cheaper even in their heaviest style. The others cost up to ab
 
 ## Known flaws
 
-- **Long and loose, Loose waves and Bob** are the weakest. Seen close, the locks are flat strips with hard bends, most of all where they reach the shoulders. They are good at the size of play.
+- **Long and loose, Loose waves and Bob** are still the weakest, though much better than at first: the light now rolls over the whole head and the ends fall in points. Seen close they are still strips, plainest at the temples and where the Zo man's hair turns over his shoulders.
 - **Tight coils on the elf woman** in her pale colour look like wool. In dark colours they are among the best.
-- **At the collar** of both elves, the halflings and the human woman there are small ragged edges where a painted tail was lifted off. Short styles show them from behind, close up. The mended shawl on the Zo woman's back is softer than the cloth round it.
+- **Mid-swing,** a sliver of the human woman's folded hood shows through her long hair.
+- **At the collar** of both elves, the halflings and the human woman there are small ragged edges where a painted tail was lifted off. Short styles show them from behind, close up. Scraps of her painted ribbon are left on the human woman's hood. The mended shawl on the Zo woman's back is softer than the cloth round it.
+- **On the human woman's neck** there are a few tiny chips where a dark smudge was painted out.
 - **The kerchief** goes under the curls in places.
-- **Hairlines** are clean but even. Nobody has baby hairs, a widow's peak or grey at the temples.
 - Hair does not collide with anything as it swings. In a hard turn a tail can pass through a raised arm.
 - On today's painted human woman, her ponytail comes through the back of the raised hood. That is as it was and has not been touched. Her new styles do not.
 
