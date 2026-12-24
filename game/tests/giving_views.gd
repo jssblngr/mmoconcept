@@ -1,4 +1,4 @@
-# 0.63: renders of a Healer who has run out of Spirit and gives their own Health.
+# 0.64: renders of a Healer who has run out of Spirit and gives their own Health.
 # Needs a display (Xvfb works). Not a pass/fail suite.
 # XDG_DATA_HOME=$(mktemp -d) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \
 #   --rendering-driver opengl3 --audio-driver Dummy -s tests/giving_views.gd -- out=/tmp/giving size=1280x720 give:noon:.5 give:night:.2

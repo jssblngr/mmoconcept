@@ -18,7 +18,7 @@ func panel(rect: Rect2):
 func text_at(pos: Vector2, value: String, color:=PAPER):
 	draw_string(ThemeDB.fallback_font,pos,value,HORIZONTAL_ALIGNMENT_LEFT,-1,15,color)
 
-# Each heartbeat of a Healer giving their own Health (0.63, care.gd) is seen on
+# Each heartbeat of a Healer giving their own Health (0.64, care.gd) is seen on
 # the bar it comes from.
 var beats := -1
 var beat_at := -9000

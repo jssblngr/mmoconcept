@@ -211,6 +211,16 @@ If you depart, your ember goes dark, and mends nobody until it is lit again. Bei
 
 Healers from before have an ember where their stone was, and everything else they had. If you were half way through the trial at Moonpool, ask Sella: nothing you did there is lost.
 
+### Mending, and what to do when Spirit runs out
+
+Press into a hurt friend to mend them. It costs Spirit, and a little of your own Health. **M** mends you. A new Healer mends slowly and has to wait between patients, so see Ena first: with her lessons Spirit comes back sooner and sooner. Tovin’s make your hands quicker.
+
+When your Spirit is out, your hand lets go. You can rest. Or let go of the mouse too, and press into your friend again: then you go on with your own Health. It helps them at once, and it costs you more than it gives. You can raise somebody that way too, when your Spirit falls short of it.
+
+You will know when you are doing it. You hear a heartbeat, and each beat is a part of you. It grows louder as you grow pale, and comes double when little is left. Your ember burns deep red, and anybody near can see it. Let go, and it stops. You can’t give the last of it, but the next bite may take that.
+
+Your friend hears the heartbeat too, softly. If it is you who hears it, somebody is paying for you.
+
 ### Lessons
 
 Find Bram in the training yard southeast of the font. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from its button at the lower right. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When a set runs out, new earnings go to waste until you start another set. Saved practice that did not fit stays available. A mastered set has taught you all it can. You can switch to materials you already carry or return to the named teacher for more.
@@ -224,7 +234,7 @@ Carry up to five sets. Switching preserves your unfinished work. To make room, c
 | Bram | Everyone | Fitness improves six physical skills over seven lessons. Renewal restores Health very slowly. |
 | Kest | Fighters | Poise for maximum Balance, Footwork for Balance recovery and Dodge |
 | Orla | Fighters | Aim, Force, Endurance for Health and Vanguard for all six skills after completing Fitness |
-| Ena | Travellers and Healers | Endurance for Health. Healers can also study Spirit and Flow |
+| Ena | Travellers and Healers | Endurance for Health. For Healers also Kindling, the first lesson to take: Spirit that comes back sooner, and kinder hands |
 | Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 
 Fighters train in the yard, east of the font and just past Varn in his red cloak. Ena and Tovin teach Healers by the green. Talk to Varn now and then: he notices how far you’ve come. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.

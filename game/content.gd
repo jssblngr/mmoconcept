@@ -1078,7 +1078,7 @@ static func build_mending(c: Checker,source: Dictionary) -> Dictionary:
 		c.say('mending: "learned" should not show numbers.')
 	return out
 
-# A Healer who goes on with their own Health (0.63, care.gd).
+# A Healer who goes on with their own Health (0.64, care.gd).
 static func build_giving(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"giving","the file")
 	c.only(d,["about","least","cost","beat","pale","spent","yours"],"giving")

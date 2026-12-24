@@ -91,12 +91,12 @@ const WEATHER := {
 	"ice_crack":[["ice_crack_1","ice_crack_2","ice_crack_3","ice_crack_4"],-14.0,2.0,"place"],
 	"ice_break":[["ice_break"],-13.0,0.0,"place"],
 }
-# A Healer giving their own Health (0.63, care.gd): a heartbeat for every so much
+# A Healer giving their own Health (0.64, care.gd): a heartbeat for every so much
 # of it that goes, made by tools/heart_sound.py. They hear it themselves, louder
 # as they grow pale, and whoever they give to hears it softer. Nobody else does.
-const HEART := [["heart_1","heart_2"],-9.0,.35,"voice"]
-const HEARTS := [-5.0,4.0,-9.0]     # dB: in full health, near the end, and for the other
-const UNDER := .3                   # what is left of the ember's hum beneath it
+const HEART := [["heart_1","heart_2"],-15.0,.35,"voice"]
+const HEARTS := [-5.0,3.0,-7.0]     # dB: in full health, near the end, and for the other
+const UNDER := .1                   # what is left of the ember’s hum beneath it, itself a slow, low beat
 const CLOSE := 700.0        # metres within which thunder cracks before it rolls
 # A lake's ice before it goes. The server's words start it (weather.gd GROANS and
 # CRACKS): only it knows. [seconds it goes on for, between one sound and the next]
@@ -725,13 +725,13 @@ func update_care(dt: float):
 	var part := 1.0
 	if coast.fight.player.mending>0:
 		glowing = coast.hero
-		part = UNDER if coast.fight.player.giving>0 else 1.0
 	else:
 		for pair in travellers():
 			if pair[1].mending>0 and coast.motion.point.distance_to(position_of(pair[0]))<14:
 				glowing = pair[0]
-				part = UNDER if pair[1].giving>0 and pair[1].for_me else 1.0
 				break
+	if coast.fight.player.giving>0 or travellers().any(func(pair): return pair[1].giving>0 and pair[1].for_me):
+		part = UNDER
 	note("care",care.at(glowing.global_position+Vector3.UP*1.0 if glowing else null,part,dt),care)
 	# The warm spot in the lighthouse, for whoever is in the hall with it,
 	# while something is being lit there. A little lower, and barely.

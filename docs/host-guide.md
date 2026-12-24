@@ -303,6 +303,8 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
+The 0.64.0 build uses protocol 57 and traveler archive 18, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.63 and earlier refuse a traveler saved by 0.64. Healers keep everything they have learned. Their ranks in Spirit and Flow become Kindling the first time they sign in, for exactly what they cost. Some may notice that their Spirit bar holds less and fills faster: that is meant. Nothing needs setting up.
+
 The 0.63.0 build still uses protocol 56 and traveler archive 17, and the server and every player must update together. Players’ computers make new land ready on another processor core and slow down in the background. The world, the saves and the server’s work are as they were in 0.62. Coming from 0.61 or earlier, back up world-data first, as below. Nothing needs setting up.
 
 The 0.62.0 build uses protocol 56 and traveler archive 17, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.61 and earlier refuse a traveler saved by 0.62. Healers keep everything. A Healer’s trial no longer needs three players at once. Whoever was half way through the old one should ask Sella. Nothing needs setting up.

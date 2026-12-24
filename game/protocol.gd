@@ -193,7 +193,7 @@ static func token(code: String) -> int:
 # bow is drawn, the arrows left, and for a moment after a shot where it left
 # from, which way and how far it was sent. The last field is whether they carry
 # a dagger rather than a sword (0.58), a bit of the flags. A Healer giving
-# their own Health (0.63) has one more byte at the very end, the count of
+# their own Health (0.64) has one more byte at the very end, the count of
 # heartbeats it has taken. Creatures
 # travel by their stable id (encounter.gd), never by their place in the
 # roster; roster is the server's creature list, to look the ids up.
@@ -387,7 +387,7 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	s.put_u8(flags)
 	# The highest bit of what they are says that a Healer's ember is dark (0.62).
 	# The same bit of their mantle says that a Healer is giving their own Health,
-	# and of their head that it is to whoever is told (0.63).
+	# and of their head that it is to whoever is told (0.64).
 	var giving: int = row[36] if row.size()>37 else 0
 	for k in [9,10,15,21,22,23]:
 		s.put_u8(token(row[k])|(128 if k==15 and row.size()>35 and row[35] or k==9 and giving>0 or k==10 and giving>1 else 0))

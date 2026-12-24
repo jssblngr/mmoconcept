@@ -503,6 +503,10 @@ func stage_hunt():
 	b.fight.player.balance = 100
 	a.fight.player.cooldown = 0
 	b.fight.player.health = 80
+	# As quick as after some lessons, to close a wound while the fight lasts
+	# (0.64: a new Healer's hand is slower than that).
+	b.fight.player.ally_rate = 5.0
+	b.fight.player.ally_cost = 1.2
 	await until(func():return seen("Marapair") and seen("Thornpair"),"support earned")
 	await settle()
 	if b.fight.player.balance<100 or b.fight.player.spirit>=100:

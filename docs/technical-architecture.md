@@ -501,6 +501,13 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
 
+## 0.64 · Giving of oneself
+
+- **Decided in one place.** [care.gd](../game/care.gd) `contact` and `transfer`, for solo play and the server alike. `refused` is set when the hand lets go for want of Spirit, `free` when the Healer then stops steering, `chosen` at their next press, and `giving` holds whom it is for. `release()`, which everything that stops a hand calls, forgets all four, so whatever interrupts a Healer makes them choose again. So do five seconds (`ASKED`) in which nothing is given, or an old yes could be spent on the next one who falls.
+- **On the wire.** A row has two more entries: whether they are giving, and to whoever is told, and the count of heartbeats. The first two are spare bits of the mantle's and the head's bytes, the count one byte at the end, sent only while it lasts.
+- **Seen.** `traveler.gd` `show_giving` colours the ember, the halo and the rim by two uniforms, `own` and `pulse`, and lays `pale.gdshader` over the face alone, in a drained version of that person's own skin. It touches no material of the figure.
+- **Old saves.** `wardrobe.gd` `melt`, for archives before 18. `archive.gd` still reads Spirit and Flow by the rules they were issued under (`training.gd` `MELTED`).
+
 ## 0.63 · Tiles made on another core
 
 **[tile_maker.gd](../game/world/tile_maker.gd)** makes one tile at a time for [stream.gd](../game/world/stream.gd), clients only. It is a list of steps; `work(until)` goes on with them until a time, and `hurry()` finishes them at once.

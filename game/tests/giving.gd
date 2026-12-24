@@ -1,4 +1,4 @@
-# A Healer who goes on with their own Health once Spirit is out (0.63, care.gd):
+# A Healer who goes on with their own Health once Spirit is out (0.64, care.gd):
 # always a choice, never the last of it, and what others are told of it.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/giving.gd
 extends SceneTree
@@ -33,13 +33,13 @@ func _initialize():
 	one_choice()
 	raising()
 	spirit_first()
+	not_for_ever()
 	not_everybody()
 	told()
 	cheats()
 	teaches()
 	stopped()
-	print("Giving failures ",failures)
-	quit(1 if failures else 0)
+	alone.call_deferred()
 
 # A Healer with this much Spirit west of a hurt friend, and another friend north.
 func scene(spirit: float,ranks:={}):
@@ -198,6 +198,7 @@ func raising():
 	press(Care.WINDUP+.05)
 	check(down.health==20 and p.spirit==0 and absf(p.health-(100-5-22))<.2,"let go and pressed again, their own Health makes up the rest (%.1f)" % p.health)
 	check(said(Training.GIVING.yours)==1 and p.beats==1,"with a heartbeat")
+	check(w.snapshot(friend)[1][healer.who][36]==2 and w.snapshot(other)[1][healer.who][36]==1,"which is heard by whoever it raised")
 	var hp: float = p.health
 	press(2)
 	check(p.health==hp and down.health==20,"and the hand lets go there")
@@ -224,6 +225,38 @@ func spirit_first():
 	var hp: float = p.health
 	run_dry()
 	check(hp-p.health<2 and p.beats==0 and said(Training.GIVING.spent)==2,"Spirit goes first, and then they are asked again (%.2f)" % (hp-p.health))
+
+# An old yes is worth nothing to the next one who needs something.
+func not_for_ever():
+	for case in ["at once","later","a long walk"]:
+		scene(0)
+		run_dry()
+		press(.1,false)
+		var p = healer.fight.player
+		var down = other.fight.player
+		down.health = 0
+		down.blow = 10
+		other.last_health = 0
+		p.quiet = 3
+		match case:
+			"later":
+				press(Care.ASKED,false)
+			"a long walk":
+				# One press all the way, over open ground, back to where they were.
+				for way in [Vector2.LEFT,Vector2.RIGHT]:
+					for i in 160:
+						w.steer(healer,healer.sequence+1,way*.5,true)
+						healer.fight.motion.point.y = Places.OPEN.y-2
+						w.step()
+				healer.fight.motion.point = Places.OPEN
+		p.spirit = 20
+		healer.fight.events.clear()
+		var hp: float = p.health
+		press(1,true,Vector2.DOWN)
+		if case=="at once":
+			check(down.health>0 and p.beats>0,"asked and answered: it goes to whoever needs it most")
+		else:
+			check(down.health==0 and p.health==hp and p.beats==0 and said(Training.GIVING.spent)==1,"asked again: %s" % case)
 
 func not_everybody():
 	# Sella's hand is only for practice.
@@ -297,7 +330,9 @@ func cheats():
 		w.step()
 	check(p.beats==0 and p.health>99.5 and friend.fight.player.health<32,"a flickering hand gives nothing of their own")
 	# Several inputs in one tick count once.
+	press(1)
 	press(.2,false)
+	p.spirit = 0
 	var hp: float = p.health
 	var had: float = friend.fight.player.health
 	for i in 60*2:
@@ -351,3 +386,35 @@ func stopped():
 	hp = healer.fight.player.health
 	press(1.5)
 	check(healer.fight.player.health==hp and hp>1,"as pale as they left, and nothing goes on by itself")
+
+# Solo, with the development helper (Shift+F10).
+func alone():
+	var coast = load("res://coast.tscn").instantiate()
+	root.add_child(coast)
+	coast.set_physics_process(false)
+	var f = coast.fight
+	coast.motion.ensure_at(Places.OPEN)
+	coast.motion.point = Places.OPEN
+	coast.hurt_helper()
+	check(coast.helper==null,"only for a Healer")
+	coast.book.profession = "Healer"
+	coast.book.show_stone(true)
+	coast.hurt_helper()
+	check(coast.patients().size()==1 and coast.helper_at.distance_to(coast.motion.point)>1.2 and f.player.spirit==0,"a hurt helper in front, and no Spirit")
+	var go := func(seconds: float,active: bool):
+		for i in roundi(seconds*60):
+			var before: Vector2 = coast.motion.point
+			var way: Vector2 = before.direction_to(coast.helper_at)
+			f.step(way if active else Vector2.ZERO,active,1.0/60)
+			coast.motion.block(before,[coast.helper_at])
+			f.care.press(coast.book,way,active,coast.patients(),1.0/60)
+			coast.helper_hurt.care.advance(coast.helper_state,1.0/60)
+	go.call(2.0,true)
+	check(f.player.beats==0 and Training.GIVING.spent in f.events,"the hand lets go")
+	go.call(.2,false)
+	go.call(2.0,true)
+	check(f.player.beats>=2 and coast.helper_state.health>25 and coast.helper_state.mending>0,"pressed again, it goes on (%d beats)" % f.player.beats)
+	coast.place_helper()
+	check(coast.helper==null and coast.patients().is_empty(),"F10 beside them sends them away, as ever")
+	print("Giving failures ",failures)
+	quit(1 if failures else 0)

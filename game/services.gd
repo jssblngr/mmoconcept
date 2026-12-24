@@ -306,7 +306,7 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 	var path: String = {varn.resident:"Fighter","care":"Healer"}.get(id,"")
 	if path and key=="pledge "+path:
 		if book.choose(path):
-			result.message = varn.welcome if path=="Fighter" else "White linen for you. Press into a hurt friend or practise on my hand. M mends you too. Both double the Health cost."
+			result.message = varn.welcome if path=="Fighter" else "White linen for you. Press into a hurt friend or practise on my hand. M mends you too. Both double the Health cost. Then see Ena, by the green. She’ll tell you to breathe out. Do."
 			fight.log_event(varn.joined if path=="Fighter" else "You are a Healer.")
 		result.review = ""
 		return result

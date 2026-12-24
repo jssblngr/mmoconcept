@@ -15,7 +15,6 @@ class Hearth extends "res://tests/party.gd":
 	# as long as they have this much themselves: in a fight, and after it.
 	const FOR := [.45,.6]
 	const WHILE := [.35,.6]
-	var gives := true
 	var between := false     # nothing left to fight
 	var helpless := 0.0      # seconds somebody was hurt and the Healer couldn't help
 	var idle := 0.0          # seconds of a fight in which the Healer mended nobody

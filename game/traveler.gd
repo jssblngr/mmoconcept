@@ -1149,7 +1149,7 @@ func show_mending(remaining: float):
 	rim.set_shader_parameter("strength",strength)
 	overlay()
 
-# A Healer giving their own Health (0.63, care.gd). The ember and the light about
+# A Healer giving their own Health (0.64, care.gd). The ember and the light about
 # them turn deep red, it beats, and the colour goes out of their face the less
 # they have left. A little of that stays when they stop.
 const PALE := .6             # how much of its colour a face can lose

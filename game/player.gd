@@ -41,6 +41,7 @@ var quiet := 0.0
 # how many heartbeats it has taken, which others are told so that they hear
 # the same ones.
 var giving := 0.0
+var given_to := 0         # whom it was for, as long as it shows
 var beats := 0
 var for_me := false       # on a client: this one gives to whoever is at it
 var drawn := 0.0          # Health given since the last beat

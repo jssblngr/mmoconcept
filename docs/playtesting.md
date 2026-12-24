@@ -1342,6 +1342,30 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.64 · Healers give of themselves
+
+**Change.** Kindling, the slow return of Spirit, a new Healer's weaker hand, giving of oneself. Protocol 57, archive 18. [Numbers](economy.md#064--a-new-healer-begins-small) · [Status and route](project-status.md#064--healers-give-of-themselves--24-december)
+
+| Run from `game/` | What it covers |
+| --- | --- |
+| `tests/kindling.gd` | Seventeen travellers saved by the 0.62 game itself (`saves_062.json`): focused, exhausted, half-finished, full ledger, finished and removed, untrained, veteran, in debt with a dark ember, back at sea, a Fighter, a Traveller. Each opens, every point is accounted for, what isn't training is as it was, it saves the same twice, and lessons go on. The same as archives 6 to 16. Ommet afterwards. Spoiled and forged records refused. How long Spirit takes at each lesson. The name changed in one place. Signing in from an old file on the server |
+| `tests/giving.gd` | Nothing slides: pressing on, jostling, a dropped line, a wavering hand, the next friend, Spirit that came back, an old yes carried to somebody else. The price, the beats, the double beats, down to one and no further. Raising. Practice, a dark or stowed ember, other paths, Circle. What each client is told, over the wire and back. A client that flickers, floods or asks for what there isn't. That it teaches once. Signing out in the middle. The solo helper |
+| `sh tools/ember.sh` | At its end, two real clients: one runs out, presses on for nothing, lets go, presses again and gives. The other is told so and feels it |
+| `audio/trace.gd` | A heartbeat for each the server counts, for the two of them and nobody else, and no sound of being hurt |
+| `tests/evenings.gd -- hounds never` | What a group does with a Healer who never gives |
+
+To take pictures: `tests/giving_views.gd`. To try it alone: hold an ember in solo play and press **Shift+F10**. It puts a badly hurt helper in front of you and empties your Spirit.
+
+**Linux, Godot 4.7.2, isolated saves, 0 failures at the end:** the seven gameplay suites and life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, content, wire, night, chunking, accounts, sharing, select, group, balance, hive with its fights, leaks, system, giving, kindling, identity, departure, needs, guise, hair, folk, lagoon, weather, archery, felling, forge, fishing, signs, mayors_house, tavern, delivery, danger, blows, thunder, new_stars, indoors, crowd, first_steps, granary, hearths, atlas, landmarks, toll, satchel, lighthouse, pace, display and voyage, and `audio/trace.gd`. `shared.sh`, `online.sh`, `snow.sh` and `ember.sh`, each by itself. The first list ran before as well, on 0.62.
+
+**Failing before and after, in the same words:** hands (three checks on its datagram, its time and its picture). Not run: walls, relief and expedition, known to fail.
+
+**Broken on purpose, to see that the tests notice:** a conversion that drops what is left over (80 failures), one that forgets the captain's count, and a yes that never goes stale.
+
+**Older tests changed,** because their exact figures were the old rates: care, identity, training, teachers, group, balance, pace and the pair in peers.gd, whose Healer now has the hand of some lessons.
+
+**Not tried:** on a Mac, by people, with headphones or speakers, three Healers giving to each other, long journeys.
+
 ## Mending after the fight
 
 balance.gd checks it under `afterwards`: eighteen ways to be mended or raised around one creature's fall, what each pays, and that old wounds are forgotten. evenings.gd measures and passes no judgement: `evening` for the first two hours of two Fighters and a Healer, `outing` for the same company at 20 to 400 ranks, `edge` and `hounds` for fights at the edge of what they can do.

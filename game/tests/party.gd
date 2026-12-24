@@ -18,7 +18,7 @@ var request := 0
 # How hurt a companion is before the Healer turns to them.
 var mend_below := .75
 # Healers go on with their own Health when Spirit is out and somebody is badly
-# hurt (0.63), so they need keep no Spirit back for a raise.
+# hurt (0.64), so they need keep no Spirit back for a raise.
 var gives := true
 # Healers who only fight, to see what their blows are worth.
 var healers_strike := false

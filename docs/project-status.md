@@ -1,6 +1,38 @@
-# The Clearing · POC 0.63.0
+# The Clearing · POC 0.64.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.64 · Healers give of themselves · 24 December
+
+**Creator direction.** The class session's rules for healers, accepted whole: "love a healer continuing with their own health", with feedback, "such as a sound indicating they're taking damage", and the rest "sounds great".
+
+**On the branch `claude/lore-spirit`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.64.0`, protocol 57, archive 18, tile check `dc21e5a5193d`. **Host and players update together.** Once 0.64 has saved a traveller, 0.63 can’t open them.
+
+| By day | By night |
+| --- | --- |
+| ![A Healer in red light gives her own Health to a hurt friend in gold](art/healing/giving-day.jpg) | ![The same at midnight](art/healing/giving-night.jpg) |
+
+- **Out of Spirit, let go and press again,** and a Healer goes on with their own Health. For raising too. It is always a choice.
+- **You hear what it costs you:** a heartbeat. Your friend hears it softly. The ember turns deep red, the Health bar beats, and your face loses its colour.
+- **Spirit comes back slowly for everybody new,** and Ena's one lesson, **Kindling** (working name), mends that. After one it takes 73 seconds instead of 125, after seven 25.
+- **A new Healer mends less and pays more,** until some 20 to 60 ranks of Mending.
+- **Healers who exist keep every point** they earned. Spirit and Flow became Kindling. Tested with seventeen saves made by 0.62 itself.
+- **In a hard fight giving is worth a lot:** a group of twenty ranks each comes home 69% of the time, as before 0.64, and 42% if their Healer won't give. *Bots.*
+- **The archer at Fort Rostock is Quill now.** The drillmaster stays Hale.
+
+**What I would watch: the middle of the first evening.** A new Healer with two Fighters has 15 ranks after two hours, where it was 10 in 0.62. But from about 25 minutes to an hour and a half, one den to the next takes 101 seconds and not 66, and for 15 of them somebody is hurt while the Healer has nothing to give. The Fighters learn a third less in that stretch. If it bores people, let a new Healer mend 3 Health a second and not 2: that is one number, `first` in teachers.json, and it takes nearly all of the waiting away. [All the numbers](economy.md#the-first-evening)
+
+**Mac playtest route (about 10 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Pull, let the import finish, press **F5**, with a traveller who is a Healer. Turn the sound up.
+2. Is anything missing? Look at your training (**L**) and at how fast the Spirit bar fills.
+3. Ember in hand, press **Shift+F10**. A badly hurt helper stands in front of you, and your Spirit is out. Press into them. Your hand lets go. Go on pressing: nothing more happens.
+4. Let go of the mouse, then press again, and listen. Go on until hardly anything is left. Once on the Mac's own speakers and once with headphones.
+5. **T** until it is night, and the same again. Step back to your usual distance.
+6. With a friend, both new: half an hour at the mill, a Healer and a Fighter. Is there too much standing about?
+
+**To judge.** Is it a heart, or a drum? Can you hear it on the speakers at all? Does it worry you enough near the end, and is it ever a nuisance? Would you know from ten metres away what somebody is doing? Does anybody begin it by accident?
+
+[Checks](playtesting.md#064--healers-give-of-themselves) · [How it works](technical-architecture.md#064--giving-of-oneself) · [Decision](decisions.md#064--healers-give-of-themselves)
 
 ## Mending after the fight · 24 December
 

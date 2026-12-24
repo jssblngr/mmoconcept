@@ -411,7 +411,7 @@ var debt := 0
 var unlearned := 0
 var seasoned := 0.0
 var former_ranks := 0
-# How many ranks fewer they have since Spirit and Flow became Kindling (0.63).
+# How many ranks fewer they have since Spirit and Flow became Kindling (0.64).
 # The captain at the toll still counts them.
 var melted := 0
 # Guarded gates (toll.gd): tolls paid and not yet used, and which keepers have
@@ -545,7 +545,7 @@ func reconcile_lessons():
 	if focus and reserve>0:
 		absorb(0)
 
-# Before 0.63 Ena taught Spirit and Flow, each by itself. What those ranks cost
+# Before 0.64 Ena taught Spirit and Flow, each by itself. What those ranks cost
 # buys Kindling, exactly: all of it counts, begun lessons too. A set they were
 # part way through goes on as a set of Kindling. What is left over when there
 # is none is saved practice.

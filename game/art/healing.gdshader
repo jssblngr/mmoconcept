@@ -4,7 +4,7 @@ uniform float strength = 1.0;
 // What does the healing: an ember is gold, with a white heart (0.62), and the
 // water of the font is blue as it always was.
 uniform float water = 0.0;
-// Somebody giving their own Health (0.63): red, and it beats like a heart
+// Somebody giving their own Health (0.64): red, and it beats like a heart
 // instead of breathing.
 uniform float own = 0.0;
 uniform float pulse = 0.0;

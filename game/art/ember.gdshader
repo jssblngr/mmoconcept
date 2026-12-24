@@ -3,7 +3,7 @@ shader_type spatial;
 // a red thread in every crack, 1 is gold with a white heart and a dark crust
 // here and there. It breathes a little and never flickers: a flame does that.
 uniform float heat = 1.0;
-// A Healer giving their own Health (0.63): deep red, from the heart out, and
+// A Healer giving their own Health (0.64): deep red, from the heart out, and
 // brighter for a moment with each beat of it.
 uniform float own = 0.0;
 uniform float pulse = 0.0;

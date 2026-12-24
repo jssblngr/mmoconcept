@@ -17,6 +17,73 @@ All numbers are prototype values. Since 0.38a they live in plain text: [creature
 
 A glint is a stamped brass flake. New purse starts empty. Nib buys one unit per click. Stock is infinite, wearables unique and nonrefundable. No creature coins. Expected gross income per kill after the initial payment is 0.18 or 0.88 glints assuming every bundle is collected and sold. Five rats have about a 62% chance of no barley. Deliberately test that dry run. Depositing one reward per ordinary kill would undermine scarcity. The payment covers old travelers too, counting only kills since migration. No crafting, recurring stipend, player exchange, floor persistence or harvesting skill yet. Test player demand before adding stronger currency sources.
 
+## 0.64 · A new Healer begins small
+
+*The class session's rules for healers, accepted whole by the creator on 24 December 2026. The numbers are for tuning. They are in teachers.json under `spirit`, `mending`, `giving` and `ranks`.*
+
+**Spirit comes back slowly until you learn to call it.** 0.8 a second for everybody untrained, where it was 4. As before it waits three seconds after you last used it.
+
+**Kindling** *(working name)* is Ena's one lesson in place of Spirit and Flow. A rank is worth 6 of Flow, 0.4 of Mending and 0.2 of Solace. It leans toward the same limit as Flow does, so it slows down by itself. *Calculated:*
+
+| Lessons in Kindling | 0 | 1 | 4 | 7 | 20 | 60 | Before 0.64, untrained |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Empty to full, seconds | 125 | 73 | 35 | 25 | 14 | 9 | 25 |
+
+**A new Healer mends 2 Health a second and pays 3 Spirit for each,** where it was 5 and 1.2. Mending adds 0.184 a rank, leaning toward 12.3 more. They spend 6 Spirit a second whatever they mend, until it is as cheap as before, at about 22 ranks of Mending. At 60 it is as fast as before. Mending yourself hasn't changed.
+
+**Nobody in Pebblewick teaches the size of the pool.** Stewardship and Wellspring still add a little to it.
+
+### Giving of yourself
+
+**The hand lets go when Spirit runs out, as it always did.** If the Healer lets go too, and presses again, they go on with their own Health: at least 5 Health a second, or as fast as they mend if that is faster, and one and a half of their own for each. A raise takes what is missing of its Spirit as Health, one for one. They can't give the last one.
+
+**Nobody slides into it.** It takes a refusal, a real letting go, and a new press. Being pushed off a friend and back, a line that drops, the cursor over your own feet, a swap, a second friend beside the first, some Spirit that has come back, or five seconds without an answer: all of these ask again. After a raise that cost Health the hand lets go too.
+
+**A heartbeat for every five Health that go,** and for every two and a half below a quarter of all they have. The server counts them, so both hear the same ones.
+
+**What it is worth,** measured with [evenings.gd](../game/tests/evenings.gd). Two Fighters and a Healer of 20 ranks each against four Holt hounds, 48 times. *7 points either way are chance.*
+
+| | Everybody came home |
+| --- | ---: |
+| Before 0.64 | 69% |
+| 0.64, by a Healer who never gives of themselves | 42% |
+| 0.64 | **69%** |
+
+### The first evening
+
+Two Fighters and a Healer, all new, for two hours. *Measured, bots.*
+
+| | Before | Mending counts after the fight | 0.64 |
+| --- | ---: | ---: | ---: |
+| Healer's ranks | 10 | 25 | **15** |
+| Fighters' ranks | 42 | 39 | 36 |
+| From one den to the next, after the first half-hour | 66 s | 66 s | 101 s |
+| of it somebody is hurt and the Healer has nothing to give | 0 s | 0 s | 15 s |
+
+**The dull part is the middle of that evening,** from about 25 minutes to an hour and a half. At the mill a fight takes four seconds. Then the Healer mends for 23, can only stand by for 15, and half the time they all walk back to the well. The Fighters learn a third less an hour than before while it lasts. Giving of oneself hardly comes into it there, because nobody is badly hurt.
+
+**If that bores people, soften the first mending:** `first` in teachers.json from 2 to 3 Health a second, and keep the slow Spirit. *Measured:* 76 seconds a den and soon 67, standing by for 5 and soon for none, and 19 ranks for the Healer after two hours. The hard fight stays as it is, 71%.
+
+### Later
+
+*Measured. 16 tries for the fights, so 12 points either way are chance.*
+
+| | Before | 0.64 |
+| --- | ---: | ---: |
+| 60 ranks, three black bristlebacks: came home | 56% | 63% |
+| 150 ranks, three gloam hounds | 81% | 81% |
+| 400 ranks, three lichen mossbacks | 19% | 19% |
+| The Queen, five Fighters and three Healers of 550 | won 3 of 3 | won 3 of 3 |
+| The Queen, four Fighters and one Healer of 600 | won 1 of 3 | won 2 of 3 |
+| The Queen, three Fighters and two Healers of 400 | won 0 of 3 | won 0 of 3 |
+| A Healer's part of what a Fighter learns, at 20, 60, 150 and 400 ranks | 27, 70, 103, 83% | 52, 93, 110, 111% |
+
+*The Queen's figures from before are the class session's.*
+
+### Healers from before
+
+Ranks in Spirit and Flow become Kindling for exactly what they cost, begun lessons included. Ten and ten become fourteen, and what is left over goes on in an open set, into the lesson they are at, or into saved practice. A set they were part way through goes on as one of Kindling. The captain at Chum's Toll goes on counting the ranks they had (`melted` in the save), so nobody is turned back there.
+
 ## 0.49 · The Redjaw Hive
 
 What a party needs in each part, from `tests/hive_fights.gd`: scripted parties on the live server rules, in the hive's own chambers. F is a Fighter, H a Healer, everyone evenly trained. "Come home" is the share of the party still standing or raised at the end. The bots steer well, never tire and never have a clever idea.
@@ -86,7 +153,7 @@ Most skills now follow `limit × step × ranks ÷ (limit + step × ranks)`. The 
 | Force, chance of a double blow | 10%, already easing off | 1.2% | 90% |
 | Spirit | 8 | 3.5 | 900 |
 | Flow, Spirit a second | 0.25 | 0.1 | 14 |
-| Mending, others faster | 8%, up to 300% | 1.2% | 250% |
+| Mending, others faster ([changed in 0.64](#064--a-new-healer-begins-small)) | 8%, up to 300% | 1.2% | 250% |
 | Solace, yourself faster | 8% | 3% | 400% |
 | Renewal, Health a second | 0.01 up to 0.25 | 0.02 | 0.5 |
 
@@ -416,6 +483,8 @@ The next lesson at rank r costs 40 × (r + 1). Examples: training a first Fitnes
 The [server](multiplayer.md) reuses these prices and lessons. Each eligible participant learns independently at the existing diminishing rate. Roll for one shared bundle per kill. The first valid gather takes it, regardless of who struck the last blow. The wage remains once per character. Floor bundles last 90 seconds or until server shutdown.
 
 ## 0.34 · Continuous moonstone care
+
+**The Spirit, the rates and the first eight Health of a new Healer changed in 0.64,** see [a new Healer begins small](#064--a-new-healer-begins-small). How the hand works did not.
 
 These rates are prototype tuning. Press toward an injured companion within 0.92 m for 0.38 seconds. Active steering must reach 18% and point within about 31°. Coasting ends ally care. Click Mend self or press 5 to independently toggle self-care until full or out of Spirit.
 

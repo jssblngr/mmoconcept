@@ -25,14 +25,18 @@ var raised := false
 var lifted := []
 var holding := false
 var practice_patient
-# Giving of oneself (0.63). When Spirit runs out the hand lets go, and nobody
+# Giving of oneself (0.64). When Spirit runs out the hand lets go, and nobody
 # ever slides from Spirit into their own Health. Only a Healer who lets go too,
 # and then presses again, goes on with that.
 #   refused  the hand has let go for want of Spirit, and none has come back
 #   free     and so has the Healer, since
 #   chosen   so this press is a choice, for one patient
 #   giving   whose, once they have begun
+#   asked    seconds in which to answer. After that they are asked again, so
+#            that nobody walks off with an old yes and spends it on the next
 const NEARLY_OUT := .5       # seconds of mending left: as good as none
+const ASKED := 5.0
+var asked := 0.0
 var refused := false
 var free := false
 var chosen := false
@@ -103,6 +107,12 @@ func press(book,heading: Vector2,active: bool,patients: Array,dt: float):
 	return patient
 
 func contact(f,heading: Vector2,active: bool,patients: Array,dt: float):
+	asked = maxf(0,asked-dt)
+	if asked<=0:
+		refused = false
+		free = false
+		chosen = false
+		giving = 0
 	if not active:
 		free = refused
 		chosen = false
@@ -132,6 +142,7 @@ func contact(f,heading: Vector2,active: bool,patients: Array,dt: float):
 		# to go on is another choice.
 		blocked = giving!=0
 		refused = blocked
+		asked = ASKED
 		chosen = false
 		giving = 0
 	if not raised:
@@ -226,6 +237,7 @@ func transfer(f,patient,dt: float) -> bool:
 		# Whether there is still something else to give, if they choose to.
 		refused = dry and patient!=practice_patient and p.health>1+(5.0+cost-p.spirit if raising else GIVING.cost)
 		chosen = false
+		asked = ASKED
 		f.log_event(GIVING.spent if refused else "Low Spirit. Rest and retry." if dry else "Too weak. Seek Sella.")
 		patient.log_event("Your healer needs rest.")
 		return false
@@ -235,6 +247,8 @@ func transfer(f,patient,dt: float) -> bool:
 			f.log_event(GIVING.yours)
 			p.drawn = GIVING.beat      # the first is felt at once
 		heartbeat(p,own)
+		p.given_to = patient.get_instance_id()
+		asked = ASKED
 	toll += own
 	last_amount = amount
 	raised = raising
