@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.65.0, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.67.0, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -13,7 +13,9 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**0.65 · Faces in the village.** Everybody in the world has a new face of their own, and no two are alike. Tarn sends newcomers to see the mayor. The road from Pebblewick to Fort Rostock is wide and clear.
+**0.67 · Faces in the village.** Everybody in the world has a new face of their own, and no two are alike. Tarn sends newcomers to see the mayor. The road from Pebblewick to Fort Rostock is wide and clear.
+
+**0.66 · Gawky and the bar.** A loading screen with a face on it, and you sign in beside him. What the hive needs is made ready while the bar runs, so that walking in no longer stops the game.
 
 **0.64 · Quiet at the lagoon.** The two flat stones at Moonpool don’t do anything any more. The server keeps a note of the land each traveler has walked, which nobody else can see.
 

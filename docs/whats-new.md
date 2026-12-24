@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.65 · Faces in the village · 24 December 2026
+## 0.67 · Faces in the village · 24 December 2026
 
 ![Chum on his keg at the end of the pier](art/looks/npcs/chum.jpg)
 
@@ -14,6 +14,16 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Tolliver keeps the toll now** as a Knott, and a large one. Ask him where the money goes.
 - **The road to Fort Rostock is a road.** It is wider and clear all the way from Pebblewick, with carts and their loads beside it. Dens no longer lie in the middle of it. Things still wander across.
 - **Host and players update together.** Travelers are untouched.
+
+## 0.66 · Gawky and the bar · 24 December 2026
+
+![The loading screen, and signing in](art/online/loading.jpg)
+
+- **Gawky keeps you company while the game loads.** One eye is on you. A bar shows how far it has come.
+- **The game no longer looks over all its files at every start,** only when one has changed. The first start after an update is still the longest.
+- **Walking into the hive should no longer stop the game** the first time. What it needs is made ready while the bar runs.
+- **You sign in and choose your traveler beside him.**
+- **Host and players update together.**
 
 ## 0.64 · Quiet at the lagoon · 24 December 2026
 
@@ -29,7 +39,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Each thing has its own hand.** The sword is in the right, the ember in the left, and a bow takes both. A torch goes in the left, or the right if an ember has the left. Shift and the number for the other. The bar shows an L or an R for what you hold.
 - **A new Abilities page (A)** lists what you have. Drag something to the bar, or point at it and press a number. Your computer keeps the arrangement, for each traveler by themselves.
 - **The ember and mending have moved** from under the Spirit bar to the new one. Mending is still on **5**, and **F** and **Q** still work.
-- It came to `main` between 0.63 and 0.64.
+- This came without a new version of its own. From 0.64 on, you and your host need the same one again.
 
 ## Healers learn after the fight too · 24 December 2026
 

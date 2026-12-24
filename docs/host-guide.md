@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.65.0. The server uses protocol 57 and should report tile check `d70f2497040b`. Existing saves still work and are kept as archive 17 from then on, so **back up world-data first**: 0.61 and earlier cannot read a traveler saved since 0.62. Keep your world-data folder when updating.
+Update players and host together to 0.67.0. The server uses protocol 57 and should report tile check `d70f2497040b`. Existing saves still work and are kept as archive 17 from then on, so **back up world-data first**: 0.61 and earlier cannot read a traveler saved since 0.62. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -303,7 +303,9 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.65.0 build still uses protocol 57 and traveler archive 17, and the server and every player must update together, because the land has changed along the road to Fort Rostock and two residents are new. Saves are as they were. Nothing needs setting up.
+The 0.67.0 build still uses protocol 57 and traveler archive 17, and the server and every player must update together, because the land has changed along the road to Fort Rostock and two residents are new. Saves are as they were. Nothing needs setting up.
+
+The 0.66.0 build still uses protocol 57 and traveler archive 17, and the server and every player must update together. It adds a loading screen on each player’s computer. The server looks its files over at every start, as before. The world, the saves and the server’s work are as they were. Nothing needs setting up.
 
 The 0.64.0 build uses protocol 57 and traveler archive 17, so the server and every player must update together; a player on 0.63.0 is refused with a message asking for the new version. Saves open as before. The server now keeps a note of the land each traveler has walked, in squares of 32 m, with their save and at most 9 KB for each. Nothing needs setting up.
 
