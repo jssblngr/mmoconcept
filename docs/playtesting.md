@@ -1348,6 +1348,8 @@ balance.gd checks it under `afterwards`: eighteen ways to be mended or raised ar
 
     XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/evenings.gd -- evening
 
+**Shut out.** training.gd signs 121 Healers out rested and in again (`rested`). On 0.62.0 twelve of them were refused.
+
 **Linux, Godot 4.7.2, isolated saves, before and after, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, content, wire, night, chunking, accounts, sharing, select, group, balance, hive, leaks and system. `sh tools/shared.sh` after. **Not tried:** on a Mac, or by people.
 
 ## 0.62 · The lighthouse, small needs and the ember

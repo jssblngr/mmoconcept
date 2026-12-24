@@ -7,7 +7,8 @@ Versions come quickly while the game is taking shape. They are played from `main
 ## Healers learn after the fight too · 24 December 2026
 
 - **Mending counts once the fight is over.** Close a wound soon after the creature that made it has fallen, and you learn from it. In the fight you learn more. New Healers in a group no longer come home empty-handed.
-- The version is still 0.62.0, but the server decides this, so it begins when your host has updated.
+- **Fixed: a rested Healer could be shut out.** With some amounts of training, a Healer who signed out with all their Spirit was told “Cannot open this traveler.” Nothing was lost, and they can sign in again.
+- The version is still 0.62.0, but the server decides both, so they begin when your host has updated.
 
 ## 0.62 · The lighthouse · 24 December 2026
 

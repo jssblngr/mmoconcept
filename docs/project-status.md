@@ -10,6 +10,8 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **A new Healer with two Fighters has 25 ranks after two hours,** where it was 10. *Measured with bots.* The Fighters learn as much as before.
 - **Nobody can farm it.** One creature never teaches anybody more than one lesson. [Rule, numbers and what was tried](economy.md#what-mending-after-the-fight-teaches).
 
+**Also fixed: a rested Healer could be shut out.** About one Healer in ten who signed out with all their Spirit was told “Cannot open this traveler.” It depended on their exact training: eight ranks of Spirit, one full set from Ena, was one of the unlucky numbers. A number read back from a file came out a hair larger than the most they may have, and the save was taken for a forged one. Nothing was lost. Those travellers open again as they are.
+
 No change to saves, the protocol or the version, 0.62.0. The server decides it, so only the host needs it. Built and tested on Linux, not yet tried on a Mac.
 
 **Mac playtest route (5 minutes, with a Healer and a friend).**
