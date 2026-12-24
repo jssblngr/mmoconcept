@@ -4,7 +4,7 @@
 
 | Body | Faces | Pictures |
 | --- | --- | --- |
-| Human man | 3, in the game | [Heads](human_m.jpg) · [On the body](human_m-worn.jpg) |
+| Human man | 3, in the game | [Heads](human_m.jpg) · [On the body](human_m-worn.jpg) · [With the new hairstyles](human_m-hair.jpg) |
 
 ![The painted Human man and the three new ones](human_m.jpg)
 
