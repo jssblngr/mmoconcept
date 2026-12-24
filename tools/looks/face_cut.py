@@ -114,7 +114,10 @@ def cut(body):
     gone = agree(p, tris, BODIES[body]["cut"](p[tris].mean(1), colours(pic(body), uv[tris]), head), body)
     if "mended" in BODIES[body]:
         gone |= mended(body, p, tris, uv, BODIES[body]["mended"])
-    if "neck" in BODIES[body]:
+    if "join" in BODIES[body]:
+        import face_join
+        face_join.measure_skin(body, p, tris, uv, (weights * (joints == bones.index("Head"))).sum(1), pic(body))
+    elif "neck" in BODIES[body]:
         collar(body, p, tris[~gone])
     dots(A / "faces" / (body + "_cut.png"), uv[tris].mean(1), gone)
 
