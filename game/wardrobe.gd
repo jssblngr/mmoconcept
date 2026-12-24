@@ -104,6 +104,8 @@ func land(as_body: String,as_guise = null) -> bool:
 	if not sailed:
 		blade = "Dagger"
 		glints += CAPTAINS_PAY
+		# A newcomer is seen in their own plain clothes (the creator, 24 December).
+		geared = true
 	sailed = true
 	voyage = {}
 	return true

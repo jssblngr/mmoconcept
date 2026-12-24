@@ -146,10 +146,13 @@ func claims():
 	check(not b.land("cloaked") and not b.land("giant") and b.voyage,"nobody lands as nobody")
 	check(b.land("elf_f") and b.body=="elf_f" and b.voyage.is_empty() and b.blade=="Dagger","ashore as an elf with a dagger")
 	check(b.glints==had+Wardrobe.CAPTAINS_PAY and b.sailed,"paid off")
+	check(b.geared,"a newcomer is seen in their own clothes")
+	b.geared = false
 	check(not b.land("zo_m") and b.body=="elf_f","and that is that")
 	# The host may send somebody round again, to choose again, not to be paid again.
 	check(b.sail_again() and b.voyage.stage==Wardrobe.STAGES.size()-1 and Wardrobe.choice(b.voyage)=="elf_f","in port, as they were")
 	check(b.land("zo_m") and b.body=="zo_m" and b.glints==had+Wardrobe.CAPTAINS_PAY,"another choice, no more pay")
+	check(not b.geared,"and somebody who showed the painted outfit still does")
 	# Kept in a record, and older records read well.
 	b.voyage = {"stage":4,"sex":"f","people":"fen","rats":3,"guise":[3,2,0,0,0,0,5,0,0,0]}
 	var copy := Wardrobe.new()

@@ -7,6 +7,7 @@
 ## Decided by the creator
 
 - **Your people decides some of what you can wear.** "Race dictates some equipment choices: Halflings and Frosk can't wear shoes or boots, for instance." *24 December.*
+- **A newcomer steps ashore in their own plain clothes,** not in the painted outfit. *24 December.*
 - **Outfits swap, and alchemists can make clothing dyes.** *23 December.*
 - **A short, horizontal list.** No treadmill. Real armour is rare and worn for good. Numbers stay hidden. *20 December.*
 - **Training decides which weapons you can use,** a new character starts with the captain's dagger, and the first real sword is bought or crafted. *24 December, with the class session.*
@@ -26,7 +27,7 @@
 | ![In the town at play zoom](art/clothing/town.jpg) | ![Standing, from behind, running and swinging](art/clothing/moving.jpg) |
 
 - **What you wear is what everyone sees:** shirt, trousers, boots, four cloaks, the circlet and the Healer's white, on all fourteen bodies, with every face, hair, beard, hide and coat from Plash's mirror.
-- **Two looks, one switch.** Your people's painted outfit is kept whole. **Shift+G**, or the button under your figure on the character page, changes between it and your own clothes. Changing a garment shows it by itself. Everybody starts as painted.
+- **Two looks, one switch.** Your people's painted outfit is kept whole. **Shift+G**, or the button under your figure on the character page, changes between it and your own clothes. Changing a garment shows it by itself. A newcomer is in their own clothes from the moment the hood comes off, at the mirror and on deck too. Travellers from before stay in the painted outfit until they change something.
 - **A dye is only a colour.** The paint keeps its folds, weave and stitching. A new one is one line in [tailoring.gd](../game/tailoring.gd).
 - **Saved and shared.** One bit a traveller on the wire, protocol 59, version 0.66.0 for now. Other branches use 57 to 59 too, so the numbers are settled when this joins `main`. Saves stay archive 17.
 
@@ -67,10 +68,10 @@ The looks session has dyes of its own for the *painted* outfits, on `claude/zeal
 
 *To be agreed with the creator, a question or two at a time.*
 
-1. **What does a newcomer look like?** *I suggest their own plain clothes,* so the first dyed shirt or cloak changes something everybody can see. The painted outfit stays as a free second look.
-2. **How free is colour?** *I suggest named dyes only, about twelve,* each from something in the world: madder red, whelk purple, lichen gold, blackcap grey. No colour wheel. A colour then says where you've been, and some can be hard to come by.
-3. **A garment and its colour come apart.** A tailor makes the shirt, an alchemist the dye. Any garment can be dyed again. Today "Madder shirt" is one thing.
-4. **One cut for all seven peoples.** A garment is one item and every body has its own fit, as the cloaks have now. New shapes cost fourteen fittings each, so few cuts and many colours.
+1. **How free is colour?** *I suggest named dyes only, about twelve,* each from something in the world: madder red, whelk purple, lichen gold, blackcap grey. No colour wheel. A colour then says where you've been, and some can be hard to come by.
+2. **A garment and its colour come apart.** A tailor makes the shirt, an alchemist the dye. Any garment can be dyed again. Today "Madder shirt" is one thing.
+3. **One cut for all seven peoples.** A garment is one item and every body has its own fit, as the cloaks have now. New shapes cost fourteen fittings each, so few cuts and many colours.
+4. **The starting shirt** is sea green today, so it is already dyed. *I suggest undyed linen,* and sea green becomes a colour to come by. Clothes people already have keep theirs.
 5. **Vey, Ula, Iri and Tarn** go on selling the plain things. Makers sell what's better or rarer.
 
 ## Later: equipment
