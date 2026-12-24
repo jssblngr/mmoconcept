@@ -10,6 +10,8 @@ rank effects from game/data/teachers.json. Nothing in the game uses it.
     python3 tools/classes.py places     where every lesson stands, and who pulls on what
     python3 tools/classes.py doors      when each trainer opens, in several lives
     python3 tools/classes.py moon       the blue light, and what a scholar learns by
+    python3 tools/classes.py crafts     how long the crafts take, by how far out you lean
+    python3 tools/classes.py notices    when somebody remarks on how you lean
     python3 tools/classes.py map        the picture of it, as SVG
     python3 tools/classes.py born       how the gap between the peoples closes (tools/peoples.json)
 
@@ -17,7 +19,7 @@ It assumes that ranks lie evenly in six fighting and five healing skills, and
 that experience comes in as in docs/economy.md "Ranks over years of play", a
 Fighter in a regular three. Playing well, walking, falling and gear are not in
 it. Change the numbers at the top to try something else."""
-import json, math, os, sys
+import json, math, os, random, sys
 
 FIGHTING, HEALING = 6, 5
 PULL = 4/3          # old ranks forgotten for each one earned with the purest trainer
@@ -423,6 +425,85 @@ def show_moon():
         print(f'  {name:44}'+', '.join(row))
     print('  a find worth one lesson each: forty of them for somebody of 100 ranks are 40 more, whatever their hours')
 
+# docs/classes.md, part G. Ranks at which a craft gets deeper (docs/crafting/making.md), and hours of making until then: as fighting in mixed company (docs/economy.md).
+DEPTHS = {'Hand': 15, 'Maker': 90, 'Master': 210}
+WANTED = {'Hand': 1.5, 'Maker': 25, 'Master': 130}      # the hours part G proposes instead
+MIXED = [(2, 68), (10, 146), (25, 229), (50, 331), (130, 543), (260, 777), (520, 1106), (780, 1354)]
+CRAFTS, FULL, SLOWEST = 7, 2, 1/3       # how many there are, how many go at full pace for anybody, and the pace of the others furthest out
+
+def making(rank):
+    """Hours of making until somebody has this many ranks in one craft, at full pace."""
+    before = (0, 0)
+    for h, r in MIXED:
+        if rank <= r: return before[0]+(h-before[0])*(paid(rank, FIGHTING)-paid(before[1], FIGHTING))/(paid(r, FIGHTING)-paid(before[1], FIGHTING))
+        before = (h, r)
+
+def outward(life, total, crafts=0.):
+    """Which part of all they have learned lies in the direction they lean most, making included. Crafts and Bram's lessons lie in the middle."""
+    known = lived(life, total) if life else {'Fitness': 7, 'Renewal': (total-7)/2, 'Endurance': (total-7)/2}
+    side = [sum(paid(n, 1)*counts(k)[way] for k, n in known.items()) for way in range(3)]
+    return max(side)/(sum(paid(n, 1) for n in known.values())+crafts)
+
+def room(out): return max(SLOWEST, 1-out)
+
+def alone(hours_, slow, full=FULL):
+    """Hours until one person has all seven crafts, if one takes this long."""
+    return hours_*(full+(CRAFTS-full)/slow)
+
+def town(people, weeks, rule, hours_, tries=400, seed=1):
+    """A third of the people make things in earnest, three hours a week, one craft after the other, chosen without a plan.
+    How many of the seven guilds have nobody this deep, how many crafts such a person has, and which part of them has all seven."""
+    luck = random.Random(seed); empty = whole = held_ = makers = 0
+    for _ in range(tries):
+        held = set()
+        for _ in range(round(people/3)):
+            kind = luck.random(); slow = {'no limit': 1, 'two and no more': 1 if kind > .85 else 0, 'by lean': 1 if kind > .85 else .7 if kind > .7 else .44}[rule]
+            left = 3*weeks*luck.uniform(.5, 1.5); done = 0
+            for n, craft in enumerate(luck.sample(range(CRAFTS), CRAFTS)):
+                if n >= FULL and not slow: break
+                left -= hours_/(1 if n < FULL else slow)
+                if left < 0: break
+                held.add(craft); done += 1
+            whole += done == CRAFTS; held_ += done; makers += 1
+        empty += CRAFTS-len(held)
+    return empty/tries, held_/makers, whole/makers
+
+def show_crafts():
+    print('Hours of making until one craft is this deep, at full pace: '+', '.join(f'{d} {making(n):.1f}' for d, n in DEPTHS.items()))
+    print('How far out somebody is, and how fast a third craft goes. Making is this part of all they do: none, a tenth, a third, half')
+    for name, life, total in (('even fighter', 'even fighter', 300), ('guard', 'guard', 300), ('healer', 'healer', 300), ('halfway', 'halfway', 300), ('traveller', None, 60)):
+        whole = sum(paid(n, 1) for n in (lived(life, total) if life else {'Fitness': 7, 'Renewal': 26.5, 'Endurance': 26.5}).values())
+        print(f'  {name:14}'+', '.join(f'{outward(life, total, whole*part/(1-part)):.0%} out {room(outward(life, total, whole*part/(1-part))):.0%}' for part in (0, .1, 1/3, .5)))
+    print('Hours of making until one person has all seven, alone: with the ranks on paper, and with the hours proposed ('+', '.join(f'{d} {h}' for d, h in WANTED.items())+')')
+    for name, slow in (('no limit, or the middle', 1), ('halfway, makes a third of the time', .7), ('a fighter who makes a third of the time', .44), ('furthest out', SLOWEST)):
+        print(f'  {name:42}'+', '.join(f'{d} {alone(making(DEPTHS[d]), slow):.0f} and {alone(WANTED[d], slow):.0f}' for d in ('Maker', 'Master')))
+    print('A third of a world makes in earnest, three hours a week. Guilds without a Maker / crafts a maker has at that depth / makers who have all seven')
+    for name, hours_ in (('on paper', making(DEPTHS['Maker'])), ('proposed', WANTED['Maker'])):
+        for people in (10, 20, 50):
+            for weeks in (13, 26, 52, 104):
+                print(f'  {name:9}{people:3d} people, {weeks:3d} weeks: '+'; '.join(f'{rule} '+'{:.1f} / {:.1f} / {:.0%}'.format(*town(people, weeks, rule, hours_)) for rule in ('no limit', 'two and no more', 'by lean')))
+
+# docs/classes.md, part H. Ranks towards a side, and how much of what counts must lie there, until somebody remarks on it.
+STEPS = [(25, 1/3), (100, 1/2), (320, 2/3), (950, 2/3)]
+EARLY, LATE = .6, 1.4       # whoever belongs to that side notices sooner, the others later
+MIDDLE_STEPS = [60, 300]    # for those who lean nowhere: all their hours, as an even fighter's ranks, with no side above a quarter
+LIVES['scholar'] = {'Borrowed light': 1, 'the deep pool': 1, 'sitting still': 1, 'Tidewalking': .7, 'Pathfinding': .01}
+LIVES['traveller'] = {'Endurance': 1.5, 'Renewal': 1, 'Draw': .5, 'Throwing': .5, 'Tidewalking': .5, 'Keeping watch': .5}
+
+def show_notices():
+    print('Ranks in all, and hours in a regular three, until somebody remarks on it: one who belongs to that side, and one who doesn\'t')
+    for life, side in (('even fighter', 0), ('guard', 0), ('healer', 1), ('scholar', 2), ('halfway', 0), ('halfway', 1)):
+        row = []
+        for need, share in STEPS:
+            pair = []
+            for sooner in (EARLY, LATE):
+                pair.append(next((n for n in range(1, 3001) if towards(lived(life, n), side)[0] >= need*sooner and towards(lived(life, n), side)[1] >= share), None))
+            row.append(' and '.join(f'{n} ({hours(n)})' if n else 'never' for n in pair))
+        print(f"  {life:13}{('Earth', 'Sun', 'Moon')[side]:6}"+'; '.join(row))
+    for life in ('traveller', 'halfway', 'even fighter'):
+        n = next((n for n in range(1, 3001) if ranks(sum(paid(v, 1) for v in lived(life, n).values()), 6) >= MIDDLE_STEPS[0]), None)
+        print(f'  {life:13}most of what they know lies {outward(life, 100):.0%} one way at 100 ranks, {outward(life, 300):.0%} at 300. In the middle from a quarter down')
+
 if __name__ == '__main__':
-    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born, 'spirit': show_spirit, 'arms': show_arms, 'places': show_places, 'doors': show_doors, 'moon': show_moon, 'map': show_map}
+    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born, 'spirit': show_spirit, 'arms': show_arms, 'places': show_places, 'doors': show_doors, 'moon': show_moon, 'crafts': show_crafts, 'notices': show_notices, 'map': show_map}
     for name in sys.argv[1:] or [t for t in tables if t != 'map']: tables[name](); print()

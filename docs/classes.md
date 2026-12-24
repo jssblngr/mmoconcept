@@ -12,7 +12,7 @@
 | [D. When they open](#d-when-they-open) | Doors along the way | **The first build is decided:** "Yes, build that first." After Spirit, before the peoples. The doors are drafted |
 | [E. Abilities on the number keys](#e-abilities-on-the-number-keys) | One, two or none | Drafted: mostly none |
 | [F. First steps to the Moon](#f-first-steps-to-the-moon) | The glow, the book, meditation | Drafted. A tiny first experiment |
-| G. Crafts | How many, without guilds | Next |
+| [G. Crafts](#g-crafts) | How many, without guilds | Drafted. Nothing to build before there's a third craft |
 | H. Who notices | When the remarks come | |
 | [What it takes to carry it](arms.md) | Which training weapons and armour ask for, and what a newcomer starts with. A page of its own, for the equipment session | Planned |
 
@@ -1173,3 +1173,157 @@ The creator wants a book of what you've learned, from which you put things on a 
 
 - `python3 tools/classes.py moon`, calculated, with the hours of a fighter in a regular three. Nights from `daylight.gd`, a torch from `lamps.gd`.
 - **Guessed:** every number of the light, and that forty finds can be made. **Nobody has played it.**
+
+---
+
+# G. Crafts
+
+## In two minutes
+
+**Two crafts go at full pace for everybody. The rest go slower the further out you lean. In the middle, all seven go at full pace.**
+
+| Somebody who makes things a third of the time | A third craft goes at |
+| --- | ---: |
+| A Traveller in the middle | full pace |
+| Halfway, with Mab | about two thirds |
+| A Fighter or a healer | a little under half |
+| The furthest out there is | a third, never less |
+
+**Nobody chooses, pays or waits.** The two are simply the ones you know best. There's no list of active crafts, no fee for changing and no weeks to wait. Nothing you've learned goes to sleep when you turn towards a side.
+
+**So the middle is worth something.** Without the lock, a Traveller has nothing that others lack. This gives them their own thing: hands with room in them.
+
+**But the number of crafts isn't what makes people need each other. The time is.** By the depths on paper today, a craft worth trading takes less than four hours of making. After half a year nearly everybody who makes things in earnest would know all seven, whether their lean slows them down or not. So I propose that it takes about two months to become a Maker and most of a year to become a Master:
+
+| A maker in earnest, three hours of making a week, after | Crafts, no limit | Crafts, by lean | Who has all seven, no limit | by lean |
+| --- | ---: | ---: | ---: | ---: |
+| Half a year, as on paper today | 7.0 | 6.9 | 100% | 90% |
+| Half a year, slower | 2.5 | 2.1 | 0% | 0% |
+| One year, slower | 5.4 | 3.8 | 35% | 6% |
+| Two years, slower | 6.9 | 6.0 | 94% | 52% |
+
+**Nothing has to be built for this yet.** The first proof has two crafts, and two go at full pace for everybody. The limit can't be felt before there's a third. Only one thing has to be right from the first day: that the save remembers how long somebody has worked at each craft.
+
+**The question:** should those who stay in the middle be the ones who can learn every craft?
+
+## What the creator said
+
+- "The limits on crafts need rethinking", since they hung on the guilds. [Decided on 24 December.](decisions.md#24-december--classes-without-a-lock)
+- [On 20 December](crafting-and-equipment.md#focus-rules--traveller-advantage): Fighters and Healers have two crafts at full pace and others slowly, Travellers all seven. A change costs a steep fee and two to four weeks. *That needs somebody to be a Fighter for good, and nobody is any more.*
+- "Crafters are locked behind the bigger settlements so new characters don't even know about crafters until later."
+- [Taken as agreed on 23 December](crafting/README.md#decisions): gear kept for life needs work from three different accounts, everybody may have the same small number of pieces under way, and a Traveller holds three specialities out of 21.
+
+## The rule, exactly
+
+1. **Your two best-known crafts go at full pace.** While you know fewer than two, whatever you begin does.
+2. **Any other goes as fast as you are near the middle.** Look at everything somebody has ever learned, making included, in hours. The part of it that lies in the direction they lean most is what slows them. With half of it fighting, a third craft goes at half pace. It never goes slower than a third.
+3. **Making counts as the middle.** So do Bram's lessons. A smith who can hold a sword is a smith.
+4. **Crafts pull on nothing and nothing pulls on them.** They dim no ember, open no trainer's door, and Ommet leaves them alone. [Creatures don't mind them either](crafting/making.md#learning-a-craft).
+5. **What you've learned, you have.** Whoever turns to a side later only learns *new* crafts more slowly.
+6. **Three specialities for everybody,** one for each craft at Maker's depth. Until now it was two for Fighters and Healers and three for Travellers. The third takes longer out there anyway, so it needs no rule of its own.
+
+*Calculated: how fast a third craft goes, by how much of their time somebody spends on making.*
+
+| | Hardly any | A tenth | A third | Half |
+| --- | ---: | ---: | ---: | ---: |
+| An even Fighter | 33% | 33% | 44% | 58% |
+| A Fighter with a lot of Health | 41% | 47% | 61% | 71% |
+| A healer | 33% | 33% | 47% | 60% |
+| Halfway, with Mab | 56% | 60% | 70% | 78% |
+| A Traveller | 100% | 100% | 100% | 100% |
+
+**How a player learns it.** Whoever teaches the third craft says it once, before the first lesson, as the trainers do when they pull. *Drafts for the lore session:*
+- To a Fighter: "You've got a fist for a hand. It'll open. It takes a while."
+- To a healer: "You keep stopping to ask if it hurts. It's a plank. We'll go slowly."
+- To a Traveller: "Nothing in your hands at all? Good. That's where it goes."
+
+## How long a craft should take
+
+*The largest thing I found, and it's the crafting plan's to settle, not mine.*
+
+[On paper](crafting/making.md#learning-a-craft), a Hand has 15 ranks, a Maker 90 and a Master 210. If making teaches about as fast as fighting does, that is very little:
+
+| | Hours of making, as on paper | Proposed | At three hours a week |
+| --- | ---: | ---: | --- |
+| **Hand** | minutes | 1.5 | the first week |
+| **Maker** | 3.7 | **25** | two months |
+| **Master** | 21 | **130** | ten months |
+| *All seven at Maker's depth: in the middle* | 26 | 175 | a year and a bit |
+| *the same, a Fighter* | 49 | 334 | two years |
+| *the same, furthest out* | 63 | 425 | nearly three |
+
+- **It fits the work.** [A yew longbow is five hours of work, a hauberk 25 and plate 80.](crafting/trade.md#a-first-budget) Somebody shouldn't be able to make a hauberk after less practice than there is work in one.
+- **It fits the doors.** A Maker's craft comes about when [the trainers' doors grow rare](#all-the-doors), and a Master's near the last door.
+- **It isn't harder at the start.** The first evening still makes you a Hand in one craft, with something useful to show for it.
+- **Two dials do the same:** more ranks for each depth, or fewer lessons from each piece. *I'd take the second,* and measure it with the first two crafts. Nobody knows yet how many axes somebody makes in an hour.
+
+**How it looks for a small world.** *Simulated, with crafts chosen without any plan and a third of the people making in earnest.*
+
+| | Guilds without a Maker, no limit | Two and no more | By lean |
+| --- | ---: | ---: | ---: |
+| 10 people, after half a year | 1.8 | 2.6 | 2.4 |
+| 10 people, after a year | 0.1 | 1.9 | 0.7 |
+| 20 people, after half a year | 0.3 | 0.7 | 0.6 |
+| 20 people, after a year | 0 | 0.3 | 0 |
+
+A hard limit of two would leave a small server without some guilds for good. That's why I wouldn't lock anything here either.
+
+## What still makes people need each other
+
+Not the limit. These four do, and three of them are agreed already:
+- **Three accounts** behind anything that's kept for life.
+- **A few pieces under way,** the same few for everybody.
+- **Three specialities out of 21.** Even somebody with all seven crafts lacks 18 of them.
+- **Hours and distance.** Whoever makes everything themselves makes a seventh of each. The iron is in one town and the leather in another.
+
+## Where a newcomer meets it
+
+*The creator's decision that newcomers don't know about crafters changes three things in the crafting plan.*
+
+1. **No common bench in Pebblewick.** The plan puts one in every settlement, because [three of the four guild towns weren't built](crafting/README.md#changes-to-the-20-december-map) then. All four stand today. So the benches go to Cedarhearth, Tamarak and Fort Rostock.
+2. **The forge moves to Fort Rostock.** *Still open with the creator.* Petra already lives there: "If it's dented, I can fix it." Fishing and firewood stay by the sea as pastimes that teach no craft.
+3. **The cooks are in Pebblewick,** in the tavern, and that's the one guild that doesn't fit. *My suggestion:* leave them there, and let them keep quiet. Anybody may stir the pot, as anybody may fish. Only somebody who has eaten in another town hears: "You've been out. You've had something I didn't cook. Sit down." It's a door that asks for a deed, like [Grell's and Moth's](#everybody-who-teaches).
+
+**When that is.** The way to Cedarhearth is 3.7 km, and most people first go at around a hundred ranks, after two or three evenings. *Guessed.* That's just when the doors begin to lie further apart, so there's something new to find.
+
+**Who teaches** is for the guild sessions. As with the trainers, I'd ask first who's already there: Brannoch for wood, Petra for iron, Nettie for the strange things in jars.
+
+## Crafts and areas
+
+The old plan let crafts open classes: wood and stone the Geomancer, leather the Warden, alchemy the Viper. Classes don't open any more, trainers do. *Proposed:* **a trainer may ask for a thing, and never for a craft.** Nettie wants a toad's gland, a Geomancer's teacher will want a cairn stone, and nobody asks who cut it.
+- So nobody who only wants to fight is made to sew.
+- And every trainer who asks for something made is a customer for those who make it.
+
+## The strongest build a min-maxer would find
+
+| Tried | What it gives | What stops it |
+| --- | --- | --- |
+| **Learn all seven first, then the first fighting lesson** | All Makers in 175 hours of making instead of 334 | Nothing. That's more than a year of being hard to take along. A carpenter who takes up the sword late is somebody I'd like to meet |
+| **A second character who only makes** | Everything at full pace, as with a Traveller today | Three accounts behind everything that lasts. And it's the same evening: whoever plays the smith isn't hunting |
+| **Train Earth, Sun and Moon at once, to look like the middle** | At best halfway between two, about two thirds pace | The trainers pull it out of each other |
+| **Bram's lessons only:** much Health, no side | Full pace in everything, and hard to kill | They hit like a newcomer. That *is* a Traveller |
+| **Pad it with easy making** | Hours of making count as the middle, so the third craft goes faster | The padding takes longer than it saves |
+| **Have Ommet take out everything, and stand in the middle again** | Full pace | He keeps nearly a third of all you've learned, and more each time |
+
+## What it costs to build
+
+| Piece | Cost | When |
+| --- | --- | --- |
+| **The save remembers hours for each craft** | part of what the first two crafts need anyway | with the first two crafts. Don't leave it out |
+| The slower third craft | small. One function, and it needs the lean from [the pull](#the-pull-exactly) | with the third craft |
+| What the teachers say | their words | the same |
+| Moving the forge | small. Its place is in `making.json` | when the creator has decided |
+
+**The smallest experiment** is to do nothing about the limit, and to count. When two people make axes and lanterns in the first proof, write down how many pieces come out of an hour. Then the pace can be set from something real.
+
+## What I would challenge
+
+- **Is a limit needed at all?** With the slower pace, time does most of the work: hardly anybody has all seven before the second year. I'd keep the lean in it for one reason only, and it's not the economy: it makes staying in the middle a choice with something in it.
+- **"The two you know best" is stubborn.** Whoever is a Maker in two crafts and falls in love with a third learns it slowly until it has caught up, 57 hours instead of 25 for a Fighter. The old plan allowed a change for a fee. I left that out, because by changing again and again anybody could have all seven at full pace. If it hurts in play, let a guild's head take a craft off your hands, as Ommet does with lessons.
+- **A Traveller's gift is a slow one.** On the first evening it's worth nothing, since crafts come later. Somebody has to tell them, once they meet the first crafter.
+
+## How it was measured
+
+- `python3 tools/classes.py crafts`. The pace is calculated. The worlds are simulated 400 times each, with people split 70, 15 and 15% into Fighters and healers, those who are halfway, and Travellers. That split is guessed.
+- **Assumed:** making teaches about as much an hour as fighting in mixed company. [The hours of that](economy.md#ranks-over-years-of-play) are a projection too.
+- **Guessed:** 25 and 130 hours. **Nobody has played it.**
