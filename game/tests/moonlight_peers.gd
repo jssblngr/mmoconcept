@@ -1,11 +1,15 @@
-# SPOILERS (docs/teachers.md). The pool on the hill in shared play: a real
-# server and two real clients (tools/moon.sh). Mara wades in and stands still.
+# SPOILERS (docs/teachers.md). The lagoon and the pool on the hill in shared
+# play: a real server and two real clients (tools/moon.sh). Mara walks over the
+# water by night, up the hill and into the pool, and stands still.
 # Thorn stands by with a torch at first, puts it out, and sees all of it. Then
 # Mara signs out with the light on her and comes back. Each goes only by what
 # their own client is told.
 extends SceneTree
 
 const Moonlight = preload("res://moonlight.gd")
+const Places = preload("res://tests/places.gd")
+const SHORE := Vector2(1440,5998.5)
+const ISLET := Vector2(1440,6041.5)
 var coast
 var net
 var root_path := ""
@@ -84,8 +88,12 @@ func said(line: String) -> bool:
 	return coast.fight.events.any(func(e): return line in str(e))
 
 func mara():
-	await until(func(): return seen("ready") and coast.motion.point.distance_to(pool())<6,"on the hill")
-	check(not coast.hero.moon and coast.pool_view.eggs==0.0,"nothing is to be seen yet")
+	await until(func(): return seen("ready") and coast.motion.point.distance_to(SHORE)<3 and coast.lagoon.open,"on the shore, and told that there is a way")
+	await until(func(): return coast.motion.point.distance_to(ISLET)<.5,"over the water alone",1500,func(): return toward(ISLET))
+	check(coast.lagoon_view.rocks.visible,"with the rocks to be seen")
+	for spot in Places.route(coast.motion,coast.motion.point,pool()+Vector2(0,-3.5),20.0):
+		await until(func(): return coast.motion.point.distance_to(spot)<.5,"up the hill",1500,func(): return toward(spot))
+	check(not coast.hero.moon and coast.pool_view.eggs==0.0,"nothing is to be seen of the pool yet")
 	await until(func(): return coast.motion.point.distance_to(pool())<.2,"wading in",900,func(): return toward(pool()))
 	coast.following = false
 	mark("in")
@@ -112,7 +120,7 @@ func thorn():
 	coast.following = false
 	net.send("wear","torch","left")
 	await until(func(): return coast.book.holding("torch")=="Left","with a torch")
-	await until(func(): return seen("in"),"somebody wades in",1800)
+	await until(func(): return seen("in"),"somebody wades in",7200)
 	for i in 480:
 		net.play(Vector2.ZERO,1./60)
 		await physics_frame
@@ -143,7 +151,7 @@ func serve():
 	await until(func(): return seen("Mara") and seen("Thorn"),"two joined",7200)
 	var m = w.people.Mara
 	var t = w.people.Thorn
-	put(m,w.pool.centre+Vector2(0,-4))
+	put(m,SHORE)
 	put(t,w.pool.centre+Vector2(-1.5,-6))
 	mark("ready")
 	await until(func(): return seen("shining"),"on the server",14400)

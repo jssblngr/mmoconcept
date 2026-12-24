@@ -1046,27 +1046,11 @@ func paid(g: Guest):
 		g.changed = true
 		g.dirty = true
 
-# The lagoon (0.40, lagoon.gd): only living, connected travellers press its
-# stones or touch its spring; the server alone decides when the way opens.
+# The way over the lagoon (lagoon.gd): the Moon alone decides, for everybody.
 var lagoon
 func tide():
-	if not lagoon.present():
-		return
-	var near := []
-	for g in people.values():
-		var f = g.fight
-		if not g.peer or f.player.health<=0:
-			continue
-		near.append([f.motion.point,Lagoon.touching(f.care.equipped(g.book),g.active,f.motion.point,g.direction,lagoon.spring)])
-	var was: bool = lagoon.open
-	lagoon.advance(DT,near)
-	if lagoon.open and not was:
-		remember("tide",{})
-	var sites: Dictionary = habitat.motion.map.open_sites
-	if lagoon.open:
-		sites[Lagoon.SITE] = true
-	else:
-		sites.erase(Lagoon.SITE)
+	if tick%LOOK_ROUND==0:
+		lagoon.look(habitat.motion.map,clock.hour,clock.moon)
 
 # The glass on the lighthouse (0.62, sunglass.gd): who is up at it, who has a
 # coal below, and the hour and the cloud over it. Only living, connected
@@ -1357,7 +1341,7 @@ func snapshot(viewer: Guest = null) -> Array:
 		var r: Dictionary = Residents.PEOPLE[id]
 		if not viewer or r.place.distance_squared_to(centre)<=reach:
 			residents.append([id,r.place,r.heading,r.walking,r.solid,r.get("seated",false)])
-	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon,finds,shown,
+	return [tick,players,beasts,piles,sella_glow,present,lagoon.open,clock.hour,residents,clock.moon,finds,shown,
 		glass.state() if glass.present() and (not viewer or glass.centre.distance_squared_to(centre)<Sunglass.SEEN*Sunglass.SEEN) and glass.busy() else [],
 		pool.eggs if pool.eggs>0 and (not viewer or pool.within(centre,INTEREST)) else 0.0]
 

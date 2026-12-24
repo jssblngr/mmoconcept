@@ -60,7 +60,7 @@ const Moonlight = preload("res://moonlight.gd")
 const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
 var neighbors := preload("res://neighbors.gd").new()
-# The lagoon (0.40): solo play runs it here; online the server sends it.
+# The way over the lagoon: solo play works it out, online the server says.
 const Lagoon = preload("res://lagoon.gd")
 var lagoon
 var lagoon_view
@@ -1051,7 +1051,7 @@ func _physics_process(dt: float):
 	else:
 		fight.step(Vector2.ZERO,false,dt)
 		make(Vector2.ZERO)
-	tide(heading,dt)
+	tide()
 	shine(dt)
 	steep(dt)
 	live(dt)
@@ -1227,29 +1227,10 @@ func set_glass(state: Array):
 	if lighthouse_view:
 		lighthouse_view.glass_state = state
 
-# Solo: the hero (and the development helper) at the lagoon.
-func tide(heading: Vector2,dt: float):
-	if not lagoon.present():
-		return
-	var near := []
-	if fight.player.health>0:
-		near.append([motion.point,Lagoon.touching(fight.care.equipped(book),following,motion.point,heading,lagoon.spring)])
-	if helper_at.is_finite():
-		near.append([helper_at,false])
-	lagoon.advance(dt,near)
-	set_tide(lagoon.state())
-
-# The lagoon's state, from the solo game or the server's snapshot: the way
-# opens for prediction as it does on the server, and the place shows it.
-func set_tide(state: Array):
-	if state.size()!=4:
-		return
-	if state[2]:
-		motion.map.open_sites[Lagoon.SITE] = true
-	else:
-		motion.map.open_sites.erase(Lagoon.SITE)
-	if lagoon_view:
-		lagoon_view.show_state(state,get_physics_process_delta_time())
+# Solo: whether there is a way over the lagoon (world.gd tide).
+func tide():
+	if steps%World.LOOK_ROUND==0:
+		lagoon.look(motion.map,clock.hour,clock.moon)
 
 # Development, solo only: F10 leaves a helper standing where you are, or
 # moves them there; F10 beside them sends them away. They press whatever
@@ -1379,6 +1360,7 @@ func present(travel: Vector2, dt: float):
 		needs_view.advance(dt)
 	if pool_view:
 		pool_view.advance(motion.point,dt)
+		lagoon_view.advance(motion.point,lagoon.open,Lagoon.shine(clock.hour,clock.moon),skies.cloud if skies else 0.0,dt)
 	if dt>0:
 		stage.advance(dt)
 	var speed := travel.length()/dt if dt>0 else 0.0

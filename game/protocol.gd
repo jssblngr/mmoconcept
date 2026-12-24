@@ -183,7 +183,7 @@ static func token(code: String) -> int:
 # Snapshot layout, little endian:
 # u8 kind, u32 tick, f32 sella glow, u8 players { u8 name length, name, row },
 # u16 creatures { u32 creature id, 21 bytes (put_beast) }, u8 piles { u32 serial, 2 × f32 },
-# the lagoon, f32 hour, f32 moon, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags },
+# u8 whether there is a way over the lagoon (lagoon.gd), f32 hour, f32 moon, u8 residents { u8 index, 2 × f32, u8 heading, u8 flags },
 # u8 finds { u32 serial of its pile, u8 item, u8 state, u8 seconds, u8 hands } (0.49.1, server/draw.gd),
 # u8 whether the lighthouse's glass is at work, and if so { u8 strength, u16 glass, u16 gleam,
 # u16 how far the light has crept, u8 heat, u8 flash } (0.62, sunglass.gd state). The
@@ -229,13 +229,7 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 		s.put_u32(n)
 		s.put_float(frame[3][n].x)
 		s.put_float(frame[3][n].y)
-	# The lagoon (0.40): pressed stones and spring, water level, open, set.
-	var site: Array = frame[6] if frame.size()>6 else []
-	s.put_u8(1 if site.size()==4 else 0)
-	if site.size()==4:
-		s.put_u8(int(site[0]))
-		s.put_float(site[1])
-		s.put_u8(int(site[2])|int(site[3])<<1)
+	s.put_u8(int(frame.size()>6 and frame[6]))
 	# The hour, the moon's age in days (0.46), and the residents near enough to see (0.43): their place in
 	# the sorted list of ids, where they are, which way they face, and
 	# whether they walk or stand in the way.
@@ -344,12 +338,7 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 	for i in s.get_u8():
 		var n := s.get_u32()
 		piles[n] = Vector2(s.get_float(),s.get_float())
-	var site := []
-	if s.get_u8()==1:
-		var held := s.get_u8()
-		var level := s.get_float()
-		var flags := s.get_u8()
-		site = [held,level,flags&1!=0,flags&2!=0]
+	var way := s.get_u8()==1
 	var hour := s.get_float()
 	var moon := s.get_float()
 	var folk := []
@@ -377,7 +366,7 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 	var eggs := s.get_u8()/255.0 if lit&2 else 0.0
 	if s.get_position()!=s.get_size():
 		return []
-	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon,finds,shown,glass,eggs]
+	return [tick,players,beasts,piles,glow,present,way,hour,folk,moon,finds,shown,glass,eggs]
 
 static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	for v in [row[0],row[1],row[2]]:

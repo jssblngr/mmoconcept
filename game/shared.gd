@@ -622,7 +622,7 @@ func snapshot(frame: Array):
 		send_json(["roster"])
 	coast.neighbors.sella_glow = frame[4] if frame.size()>4 else 0.0
 	if frame.size()>6:
-		coast.set_tide(frame[6])
+		coast.lagoon.heed(coast.motion.map,frame[6])
 	if frame.size()>8:
 		coast.clock.hour = frame[7]
 		coast.clock.moon = frame[9]

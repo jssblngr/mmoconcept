@@ -7,6 +7,7 @@
 #   hill     walking down towards the lagoon with the light on them, so many seconds of it left
 #   friend   the same, with somebody beside them who carries a torch
 #   torch    the same place with a torch and none of it, to compare
+#   shore    on the south shore of the lagoon    over   half way across it
 extends SceneTree
 
 func _initialize():
@@ -49,6 +50,11 @@ func run():
 			"beside": at = pool+Vector2(.4,-2.6)
 			"pool": scene.pool.bathing = {"you":[seconds,pool,9.0]}
 			"given": scene.book.moon.left = 200.0
+			"shore": at = Vector2(1440.5,6001.5)
+			"over":
+				at = Vector2(1440.4,6019)
+				going = Vector2(.05,1).normalized()*1.6
+				scene.book.moon.left = seconds
 			"hill","friend","torch":
 				at = pool+Vector2(-3.2,-20)
 				going = Vector2(-.12,-1).normalized()*1.6
@@ -59,7 +65,10 @@ func run():
 		scene.zoom = float(part[3]) if part.size()>3 and part[3] else 18.0
 		if part.size()>5:
 			scene.play_as(part[5])
+		scene.lagoon.look(scene.motion.map,hour,float(part[2]))
 		settle(scene,at,hour,float(part[2]))
+		scene.lagoon_view.there = float(scene.lagoon.open)
+		scene.lagoon_view.advance(at,scene.lagoon.open,scene.Lagoon.shine(hour,float(part[2])),scene.skies.cloud,.01)
 		for thing in extras:
 			thing.queue_free()
 		extras.clear()
@@ -75,7 +84,7 @@ func run():
 			scene.set_moonlight(scene.Moonlight.shown(scene.book,scene.pool.climbed("you")),eggs)
 			if going:
 				scene.motion.point = at+going*(i-179)/60.0
-			scene.hero.position = scene.land.at(scene.motion.point.x,scene.motion.point.y)-Vector3.UP*scene.pool_view.depth(scene.motion.point)
+			scene.sync_view()
 			scene.hero.pose(going/60.0,1.0/60,scene.fight.player)
 			scene.pool_view.advance(scene.motion.point,1.0/60)
 		scene.sync_view()

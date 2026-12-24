@@ -581,7 +581,7 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 const PERIODS := ["dawn","day","dusk","night"]
 const MOODS := ["any","dawn","day","dusk","night","hurt","Fighter","Healer"]
 # What the world remembers of what travellers did, and the words each may use.
-const NEWS := {"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"],"tide":[]}
+const NEWS := {"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"]}
 const LINE := 200          # letters that fit the conversation panel
 const SPOKEN := 80         # and a speech bubble
 
@@ -795,7 +795,7 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 
 # The pool on the hill and the light it lends (moonlight.gd). Spoilers.
 static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","pool","gift"],"the file")
+	c.only(source,["about","way","pool","gift"],"the file")
 	var known := section(residents,"residents")
 	var places := section(names,"places")
 	var pool: Dictionary = c.group(source,"pool","the file")
@@ -814,6 +814,9 @@ static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Di
 		c.say('pool: "brightens" should be less than "waits": the blue has to climb as well.')
 	if out.pool.near<out.pool.spoils+4:
 		c.say('pool: "near" should be at least four metres more than "spoils", or somebody running up with a torch is seen too late.')
+	var way: Dictionary = c.group(source,"way","the file")
+	c.only(way,["light"],"way")
+	out["way"] = {"light":c.number(way,"light","way",.001,1)}
 	var gift: Dictionary = c.group(source,"gift","the file")
 	c.only(gift,["lasts","reach","fades"],"gift")
 	for key in ["lasts","reach","fades"]:
