@@ -455,7 +455,8 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 5. **Pip's pool destroys a lamp.** The rocks on the way there show as long as you aren't *holding* one, "that way people can be told to just go there and put it out. They still have to go during moonlight."
 6. **The world counts:** how many were given out, how many went into the pool, and how many were dropped or lost some other way.
 7. **It gets worse by numbers and better by shares.** From 20 given out the effects begin, and they grow up to 60 and more. Once over half of all lamps are destroyed some effects go. **Over three quarters, and the knight leaves,** "leaving behind a note saying that no one appreciated his gift".
-8. **Players get no dream for it.** *(One had been proposed.)*
+8. **When the knight leaves, every lamp that's left goes dark.** "After the knight leaves, following the 75% threshold, all of the lamps go dark."
+9. **Players get no dream for it.** *(One had been proposed.)*
 
 **What it takes from everybody.** The Moon lends dreams, and he only comes round at night. Where a lamp burns all night he can't get in. Cobb gets up in the night and stands looking at the one in the lighthouse. He thinks it's his knees. *He hasn't had a dream since they put it in.*
 
@@ -476,7 +477,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 | **40** | People run out of ideas. Nib's prices don't change. Tarn sews the same sail twice. More things get lost |
 | **60** | Over the town you can hardly make out the twelve figures, and a new star not at all. So nobody there notices when somebody has gone to ground. The rocks to Pip are fainter, though they carry you as before. *And Tibb has stopped talking* |
 | **Over half destroyed** | Tibb talks again. The figures are back, and so are the ideas. What's left is what 20 does |
-| **Over three quarters** | People dream, the small stars are back, and Clement is gone |
+| **Over three quarters** | People dream, the small stars are back, Clement is gone, and every lamp is dark |
 
 *In a world with fewer than forty regular players twenty would hardly ever be reached, so there it should begin at about half of them.*
 
@@ -507,8 +508,8 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 >
 > *Clement*
 
-- *Proposed: the lamps that are left go out one after the other* over the next few nights. He took the light with him. Then torches and lanterns are worth something again.
-- *Proposed: the lamp in the lighthouse goes out too,* and Cobb lights his old wood fire. "It's not the light I minded. It's that nobody had to get up for it." From then on there's smoke over the lighthouse and a warmer light on the water, for good. He looks ten years younger. *The glass that lights the embers is something else and stays.* A host who likes may make an evening of it, with everybody hauling wood.
+- **Every lamp there still is goes dark that same night,** in hands and in satchels. He took the light with him. So nobody has to chase the last quarter, and torches and lanterns are worth something again. It's still a pretty lamp. It just doesn't do anything. *Nobody who was out with one stands there blind:* they still see a few steps, as always, and it happens towards morning.
+- **The one in the lighthouse too.** *(Told to the creator as part of it.)* So Cobb lights his old wood fire. "It's not the light I minded. It's that nobody had to get up for it." From then on there's smoke over the lighthouse and a warmer light on the water, for good. He looks ten years younger. *The glass that lights the embers is something else and stays.* A host who likes may make an evening of it, with everybody hauling wood.
 - *And later* somebody mentions that they're giving away lamps in Tamarak.
 - *If nobody bothers,* it stays as it is. That's an ending as well.
 
