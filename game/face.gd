@@ -9,7 +9,7 @@ extends RefCounted
 const Hair = preload("res://hair.gd")
 const FOLDER := "res://art/painted/"
 const FACES := "res://art/painted/faces/"
-const PIECES := ["Face","FaceHair","Hair","Back"]
+const PIECES := ["Face","FaceHair","Hair","Back","Mend"]
 static var _known := {}
 static var _bodies := {}
 static var _paints := {}
@@ -59,6 +59,10 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,inks: Array,style :
 		if face:
 			hang(skeleton,"%s%s_%d" % [FACES,body,face],"Face")
 			mend(skeleton,body)
+			# A sheet under a rip that a painted plait left in the cloak: of the figure's own cloth, in its colours.
+			if ResourceLoader.exists(FACES+body+"_mend.glb"):
+				hang(skeleton,FACES+body+"_mend","Mend")
+				skeleton.get_node("Mend").set_surface_override_material(0,paint)
 			tuck(skeleton,skeleton.get_meta("hooded",false))
 	if face==0:
 		return

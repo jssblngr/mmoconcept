@@ -32,7 +32,7 @@ None is taken from a real person or a photograph. Number 1 of the Halflings, Dwa
 | `human_m_1` | Genial | West African, about 35 | Broad forehead, high round cheekbones, wide soft nose, full lips, close beard shadow, a warm half smile |
 | `human_m_2` | Watchful | East Asian, about 45 | Wide cheekbones over leaner cheeks, square jaw, straight nose, folded lids, first lines at eyes and brow, a mole on the chin, a low knot |
 | `human_m_3` | Weathered | A fisherman from the cold north, past 70 | Long bones, hooked nose, hooded pale eyes over bags, jowls, slack neck, long ears, age spots, wiry white brows |
-| `human_m_4` | Roguish | The man of the painting, about 35 | Lean cheeks, strong brows, two days' beard, an easy half smile, hair swept back until his tousled curls are made |
+| `human_m_4` | Roguish | The man of the painting, about 35 | Broad jaw, short straight nose, thick low brows, two days' beard, an easy half smile. His hair is swept to one side until his tousled curls are made |
 | `human_m_5` | Stalwart | From the southern islands, about 50 | Big and broad, a wide nose, heavy jaw, calm eyes, long loose black hair |
 | `halfling_m_1` | Merry | The man of the painting, about 50 | A fine big nose, deep laughing cheeks, tufted brows, russet curls |
 | `halfling_m_2` | Freckled | Ginger, not yet 25 | Freckled all over, snub nose, green eyes, ears he hasn't grown into |
@@ -82,11 +82,11 @@ None is taken from a real person or a photograph. Number 1 of the Halflings, Dwa
 4. **Skin.** Painted by script: blood in the cheeks, nose and ears, the yellower brow and greyer jaw, spots, veins, lips, thousands of single brow, lash and beard hairs.
 5. **Light.** Lit in Blender with light that passes through skin, from the same upper side as the painted figures, and saved into the picture.
 6. **Brush.** Matched to the painted figures' warmth, then laid down again in broad and fine strokes.
-7. **Game model.** Thinned to about 4,300 triangles. The fine shape is kept as relief.
+7. **Game model.** Thinned to about 4,370 triangles, and the neck carried on inside the clothes with a hundred more. The fine shape is kept as relief.
 
 ## Measured
 
-A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). It has about 4,370 triangles and takes away the painted head: 3,913 on the Human man, about 10,200 and 11,300 on the Halflings, whose painted curls are heavy. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
+A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). It has about 4,480 triangles and takes away the painted head: 3,917 on the Human man, about 10,200 and 11,300 on the Halflings, whose painted curls are heavy. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
 
 ## What is still wrong
 
@@ -113,7 +113,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 | 2. Cut the old head off | `python3 face_cut.py <body>`, then look at it with `"headless": true` in a `face_worn.sh` job. Do this before any face | 5 s a try |
 | 3. Bones, folds, skin | `python3 face_build.py <body>_1 form look`, then look at `look.png` in the cache. `FACES_SIZE=1024` is enough here | 45 s a try |
 | 4. The real thing | `python3 face_build.py <body>_1` (`form bake finish game`) | 4 to 5 min, four at once |
-| 5. Colour only | `python3 face_build.py <body>_1 finish game` | 40 s |
+| 5. Only how bright or warm | `python3 face_build.py <body>_1 finish game`. A colour under `skin` needs `form bake` too: `finish` divides the old light by the new colour, and most of the change cancels out | 40 s |
 | 6. Into the game | `python3 face_imports.py`, then `godot --headless --import --path ../../game` | 20 s |
 | 7. Look | `sh face_worn.sh jobs.json out.png` shows it as the game wears it, beside face 0 | 1 s a picture |
 | 8. Finish | `face_portraits.gd` for the mirror, `face_board.py <body>`, `tests/guise.gd` | 2 min |
@@ -125,6 +125,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 **What went wrong before, so that it needn't again.**
 
 - **Measure how far apart the painting's eyes are** (about 66 mm on the Dwarf woman) and set `drop` so that yours match. Set by eye, her face came out a quarter too large and she read as a boy.
+- **Trace a likeness, don't judge it.** `python3 face_trace.py <body>_1 out.png` lays the painted face and yours side by side on a centimetre grid. The first man of the painting had his nose and mouth more than a centimetre too low, and brows too high, thin and arched. Every likeness so far has come out with such brows. Bones first, brows last.
 - **A woman's jaw is not greyer than her cheek.** `like` one of the first three men brings his shaved jaw along: give `jaw` a colour near the base.
 - **Look at a picture under a new file name.** A viewer may show you the old one.
 - **Measure the painting's colour, don't judge it.** Painted faces are darker and yellower than they seem: `bright` .43 to .47 for tan skin, `warm` near (16, 25), (21, 30), (19, 30).
