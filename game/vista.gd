@@ -43,6 +43,7 @@ const REST := 34.0
 const BOOM := 13.0
 const GAZE := 6.5
 const PULL := 1.15          # how much further back at full lift
+const CLOSE := .92          # but nearer at the rail of the gallery
 const EASE := 1.4           # per second
 # On a clear night whoever stands still up here looks a little further up, to
 # the stars (0.59, star_signs.gd): this many degrees, so slowly that it seems to
@@ -52,6 +53,18 @@ const STARWARD := 8.2
 const LENS := 25.0          # degrees from top to bottom, everywhere else
 const WIDER := 9.0
 const DWELL := 2.5          # seconds of standing still first
+# High up out of doors (the lighthouse gallery, 0.62) the view goes round with
+# you: at the rail it looks the way you do, out from the middle. In by the
+# glass it is the usual view again. RAILS is how far from the middle the rail’s
+# part begins, and where it ends once it has begun.
+const RAILS := [3.75,3.35]
+# Where the land gives no height but there is something to look up at: the end
+# of the West Pier and the bench above the beach, with the lighthouse across
+# the bay. Stand still there and the view rises, as at the edge of a cliff.
+# [east, north, how near, how far it looks down when it has].
+const BENCHES := [[1288.9,3928.0,6.5,2.6],[1341.0,3951.5,3.4,2.6]]
+const TURNS := 2.4          # how briskly it comes round, per second
+const SWIFTEST := 115.0     # degrees a second at the very most
 const SINK := 1.0
 const STEP := 48.0
 const HAZE := Color("c3d3da")
@@ -68,6 +81,9 @@ var fall := 0.0             # how far the land ahead drops away, m
 var rested := 0.0           # seconds stood still
 var invited := 0.0          # a scene asks for it: how far (voyage/voyage.gd)
 var starward := 0.0         # how far the gaze has gone up to the stars, 0 to 1
+var facing := 0.0           # which way the gallery's view looks, as VIEWS counts
+var low := GAZE             # how far down it looks when it has risen
+var swung := 0.0            # and how far it has taken over, 0 to 1
 var _seen := Vector2(-1e6,0)
 var far_land: MeshInstance3D
 var _clock := 1.0
@@ -160,8 +176,8 @@ func build(owner_):
 
 # ------------------------------------------------------------ the camera
 
-func measure(p: Vector2) -> float:
-	var here: float = map.height(p)
+func measure(p: Vector2,storey:=0) -> float:
+	var here: float = map.height(p,storey)
 	var total := 0.0
 	var count := 0
 	for ring in [30.0,60.0,100.0]:
@@ -177,7 +193,7 @@ func measure(p: Vector2) -> float:
 # region's relief picture is close enough, and reading it loads no tiles.
 func outlook(p: Vector2) -> float:
 	var here := Ground.relief_at(p.x,p.y)
-	var turn: float = coast.VIEWS[coast.view_index] if coast.get("view_index")!=null else 0.0
+	var turn: float = coast.turn() if coast.has_method("turn") else 0.0
 	var total := 0.0
 	for a in FAN:
 		# A camera turned by a positive angle looks west of north.
@@ -213,7 +229,8 @@ func update(p: Vector2,dt: float):
 	_clock += dt
 	if _clock>=.1:
 		_clock = 0.0
-		prominence = measure(p)
+		prominence = measure(p,storey() if gallery(p) else 0)
+	come_round(p,dt)
 	rested = rested+dt if resting() else 0.0
 	if rested>PAUSE and p.distance_squared_to(_seen)>1.0:
 		_seen = p
@@ -221,9 +238,17 @@ func update(p: Vector2,dt: float):
 	var goal := smoothstep(RISE_FROM,RISE_FULL,prominence)
 	if fighting():
 		goal = 0.0
-	if rested>PAUSE:
+	if gallery(p):
+		goal = 1.0
+	elif map.building_at(p)!=null:
+		goal = 0.0
+	elif rested>PAUSE and bench(p):
+		goal = 1.0
+	elif rested>PAUSE:
 		goal = maxf(goal,smoothstep(FALL_FROM,FALL_FULL,fall))
 	goal = maxf(goal,invited)
+	var here := bench(p)
+	low = move_toward(low,here[3] if here and not gallery(p) else GAZE,dt*4.0)
 	lift = lerpf(lift,goal,1.0-exp(-dt*EASE))
 	if absf(lift-goal)<.0005:
 		lift = goal
@@ -232,16 +257,63 @@ func update(p: Vector2,dt: float):
 	if coast.stream:
 		coast.stream.far = REACH*lift
 
+func storey() -> int:
+	return coast.motion.storey
+
+# Whether this is a floor under the open sky at the top of something.
+func gallery(p: Vector2) -> bool:
+	if storey()==0:
+		return false
+	var plan = map.building_at(p)
+	return plan!=null and plan.open==storey()
+
+# Whether the traveller stands where far woods and houses show (farland.gd), or
+# is on the stairs up to it, so that they are there in time.
+func sees_far(p: Vector2) -> bool:
+	if not map:
+		return false
+	if storey()==0:
+		return not bench(p).is_empty()
+	var plan = map.building_at(p)
+	return plan!=null and plan.open>=0 and storey()>0
+
+# Round the gallery the view follows, always outward from the middle.
+func come_round(p: Vector2,dt: float):
+	var out := false
+	if gallery(p):
+		var from: Vector2 = p-map.building_at(p).centre
+		out = from.length()>RAILS[1 if swung>0 else 0]
+		if out:
+			var way := rad_to_deg(atan2(-from.x,from.y))
+			if swung<=0:
+				facing = coast.usual()
+			var short := wrapf(way-facing,-180.0,180.0)
+			facing += clampf(short*(1.0-exp(-dt*TURNS)),-SWIFTEST*dt,SWIFTEST*dt)
+	if swung>0 and not out:
+		# Back to the usual view, the short way round.
+		var home := wrapf(coast.usual()-facing,-180.0,180.0)
+		facing += clampf(home*(1.0-exp(-dt*TURNS*1.4)),-SWIFTEST*dt,SWIFTEST*dt)
+		if absf(home)<.2:
+			swung = 0.0
+	elif out:
+		swung = 1.0
+
+func bench(p: Vector2) -> Array:
+	for b in BENCHES:
+		if p.distance_squared_to(Vector2(b[0],b[1]))<b[2]*b[2]:
+			return b
+	return []
+
 func boom() -> float:
 	return lerpf(REST,BOOM,eased())
 func gaze() -> float:
-	return lerpf(REST,GAZE,eased())-STARWARD*upward()
+	return lerpf(REST,low,eased())-STARWARD*upward()
 func lens() -> float:
 	return LENS+WIDER*upward()
 func upward() -> float:
 	return starward*starward*(3.0-2.0*starward)*lift
 func pull() -> float:
-	return lerpf(1.0,PULL,eased())
+	return lerpf(1.0,CLOSE if swung>0 else PULL,eased())
 func eased() -> float:
 	return lift*lift*(3.0-2.0*lift)
 

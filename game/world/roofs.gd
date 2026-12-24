@@ -30,6 +30,8 @@ const BOXES := {
 	"buildings/blockhouse":[[0,0,4.0,4.0,2.7]],
 	"buildings/thatched_cottage":[[5.4,-.2,1.3,2.1,1.7]],
 	"buildings/watchtower":[[0,0,1.4,1.4,3.6]],
+	# Round, so three boxes across each other, up to the boards of the gallery.
+	"buildings/lighthouse":[[0,0,5.5,2.3,22.6],[0,0,4.2,4.2,22.6],[0,0,2.3,5.5,22.6]],
 }
 # Room overhead, but only a strip along the eaves, a beam or a gateway.
 const OPEN := ["buildings/cottage_a","buildings/cottage_b","buildings/stilt_hut","buildings/stockade_gate",
