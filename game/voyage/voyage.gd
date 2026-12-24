@@ -54,6 +54,7 @@ const CHAIR := Vector2(3.9,7.15)
 const WHEEL := Vector2(.0,-15.27)
 const BEDSIDE := Vector2(-3.2,-18.2)
 const REACH := 1.95          # how near you speak to somebody
+const LEASH := 3.0           # and how much further off they still hear you
 const SOLID := .50
 # All down the hold, so that clearing it means crossing it.
 const RATS_AT := [Vector2(1.0,6.0),Vector2(-2.6,2.4),Vector2(3.8,-1.6),Vector2(-3.8,-5.0),Vector2(2.8,-8.0),Vector2(-1.0,12.6),
@@ -476,7 +477,7 @@ func step(dt: float):
 	if ended:
 		return
 	var size := get_viewport().get_visible_rect().size
-	advance(coast.screen_heading(get_viewport().get_mouse_position()-size*.5,size.y),dt)
+	advance(coast.screen_heading(coast.pointer()-size*.5,size.y),dt)
 
 func advance(heading: Vector2,dt: float):
 	clock += dt
@@ -507,7 +508,7 @@ func room() -> String:
 
 # What the ship does about where they are.
 func watch(dt: float):
-	if parley.visible and speaking and not near(speaking,.8):
+	if parley.visible and speaking and not near(speaking,LEASH if people.has(speaking) else .8):
 		close()
 	if ported() and not reviewed and not busy and not parley.visible and room()=="lobby":
 		coast.stop()
@@ -763,7 +764,6 @@ func interact():
 	if parley.visible:
 		close()
 		return
-	coast.stop()
 	var id := at_hand()
 	if id:
 		talk(id)
@@ -784,7 +784,6 @@ func asks(d: Dictionary) -> Array:
 # Someone, or something, has their attention. text is what has just been said.
 func talk(id: String,text:=""):
 	speaking = id
-	coast.stop()
 	coast.system.hide()
 	for speaker in bubbles:
 		bubbles[speaker].remaining = 0.0
@@ -978,15 +977,19 @@ func input(event):
 			MOUSE_BUTTON_LEFT:
 				if busy:
 					return
+				# As ashore: a click ends a run first, and then a conversation.
 				if parley.visible:
-					close()
+					if coast.following:
+						coast.steer(false)
+					else:
+						close()
 					return
 				var id := clicked(event.position)
 				if id:
+					coast.stop()
 					talk(id)
 					return
-				coast.following = not coast.following
-				Input.set_default_cursor_shape(Input.CURSOR_CROSS if coast.following else Input.CURSOR_ARROW)
+				coast.steer(not coast.following)
 			MOUSE_BUTTON_WHEEL_UP: coast.zoom -= event.factor
 			MOUSE_BUTTON_WHEEL_DOWN: coast.zoom += event.factor
 	if event is InputEventMagnifyGesture:
@@ -994,12 +997,13 @@ func input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_ESCAPE:
-				# As ashore: whatever is open or under way ends, then System.
-				var idle: bool = not (parley.visible or coast.system.visible or coast.following or busy or motion.velocity.length()>.3)
-				close()
-				coast.stop()
-				coast.system.hide()
-				if idle:
+				# As ashore: what is open closes, then you stop, then System.
+				if parley.visible or coast.system.visible:
+					close()
+					coast.system.hide()
+				elif coast.under_way():
+					coast.stop()
+				elif not busy:
 					coast.open_page("system")
 			KEY_E: interact()
 			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9:

@@ -496,6 +496,15 @@ Solo play has no draw: the amber lies in the traveller's own bundle.
 **Cost, measured on Linux.** Ten travellers running through the Warrens with 18 creatures after them: 2.1 ms a world step at the middle, 3.0 ms at the 95th percentile and 19 ms at worst, against a budget of 16.7. The worst is a new scent field in a large room and happens now and then; if it is ever felt, the cure is to spread one flood over several steps.
 
 **Known limits.** Numbers that far east are exact to about a millimetre. Respawn times are not saved, so a restart brings the Queen back.
+## 0.59.1 · Hands and feet
+
+**Protocol 52.** No message changed. The server's rules did, and a client that expects the old ones would drop conversations early.
+
+- **`free_hands()` and `stop()`** in [coast.gd](../game/coast.gd), `free_hands()` and `halt()` in [world.gd](../game/world.gd). The first ends care and lowers a bow. The second also ends the run. Gathering, setting down, speaking, reaching for a find and changing places use the first on both sides, so a client's prediction holds. A new action should too, unless it is done standing.
+- **`halt()` also stills the steering still queued.** A client's last few steps arrive with, or just ahead of, the action that stops them. They used to be walked afterwards, and one was enough to end a rest that had just begun.
+- **`pointer()`** in coast.gd is where the cursor steers from, ashore and aboard. It keeps the last 20 ticks of the cursor and answers with the oldest of them while the cursor is over a page or a conversation. Aiming reads the cursor itself.
+- **`LEASH`** in [residents.gd](../game/residents.gd) is how far a conversation reaches, for the client that closes it and the server that answers.
+
 ## 0.48 · The open frontier
 
 **Protocol 21 on its branch, 47 since [0.56](#056--one-world).** The snapshot carries new poses for the new creatures, and a traveller's own view lists the gates open to them, beside the hidden ways they know. `gates` is a new list in each baked tile.

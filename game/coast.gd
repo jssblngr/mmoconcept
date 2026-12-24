@@ -419,7 +419,7 @@ func mend_self():
 func toggle_stone():
 	if book.profession!="Healer" or fight.player.health<=0:
 		return
-	stop()
+	free_hands()
 	if net:
 		net.send("stone","","off" if book.stone else "on")
 	else:
@@ -448,7 +448,7 @@ func take_torch(hand: String):
 		return
 	if book.hold(book.TORCH,hand):
 		if ready_ and not book.stone:
-			stop()
+			free_hands()
 		refresh()
 		fight.log_event(book.torch_line())
 		persist()
@@ -468,10 +468,14 @@ func toggle_bow():
 	var ready_: bool = book.stone
 	if book.take_bow(out):
 		if ready_ and not book.stone:
-			stop()
+			free_hands()
 		refresh()
 		fight.log_event(book.bow_line())
 		persist()
+
+func steer(on: bool):
+	following = on
+	Input.set_default_cursor_shape(Input.CURSOR_CROSS if on else Input.CURSOR_ARROW)
 
 # The right button or Space, held: stop dead and turn away from the cursor.
 # Steering stays on, so whoever was running runs on when it is let go.
@@ -486,15 +490,29 @@ func let_go():
 	if fight.archery:
 		fight.archery.release(fight)
 
-func stop():
+# Whatever the hands are at ends: a bow held up, a moonstone. The feet go on.
+# Opening a page, picking something up and speaking to somebody come here and
+# not to stop(), so that nobody who is running is ever stopped by a key (0.59.1).
+func free_hands():
 	if fight.archery:
 		fight.archery.lower()
 	if net and net.online and fight.care.self_active:
-		net.send("halt")
+		net.send("mend","","off")
 	fight.care.release()
+
+# Dead still. For Esc, for what is done standing (resting, a work, the System
+# window), and for being put somewhere else.
+func stop():
+	if net and net.online and fight.care.self_active:
+		net.send("halt")
+		fight.care.release()
+	free_hands()
 	following = false
 	motion.velocity = Vector2.ZERO
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+func under_way() -> bool:
+	return following or fight.care.self_active or motion.velocity.length()>.3 or (fight.archery!=null and fight.archery.aiming)
 
 func _notification(what):
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
@@ -531,7 +549,11 @@ func _unhandled_input(event):
 					net.select_at(event.position)
 					return
 				if talk.visible and not typing:
-					talk.hide()
+					# Still running: the click stops you, and they go on talking.
+					if following:
+						steer(false)
+					else:
+						talk.hide()
 					return
 				if landmarks and landmarks.visible:
 					landmarks.hide()
@@ -543,10 +565,11 @@ func _unhandled_input(event):
 				if not typing and id and fight.player.health>0:
 					var target: Vector2 = camera.unproject_position(neighbors.actors[id].position+Vector3.UP)
 					if target.distance_to(event.position)<get_viewport().get_visible_rect().size.y*.85/zoom:
+						# A click always ends a run, on somebody or not. E does not.
+						stop()
 						converse(id)
 						return
-				following = not following and fight.player.health>0
-				Input.set_default_cursor_shape(Input.CURSOR_CROSS if following else Input.CURSOR_ARROW)
+				steer(not following and fight.player.health>0)
 			MOUSE_BUTTON_RIGHT: take_aim()
 			MOUSE_BUTTON_WHEEL_UP: zoom -= event.factor
 			MOUSE_BUTTON_WHEEL_DOWN: zoom += event.factor
@@ -557,23 +580,23 @@ func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_ESCAPE:
-				# Whatever is open or under way ends. With nothing left to end,
-				# it is the way to the System window.
-				var idle: bool = not (stage.at_it or talk.visible or panel.visible or system.visible or following
-					or (landmarks and landmarks.visible) or (forecast and forecast.visible) or fight.care.self_active or motion.velocity.length()>.3
-					or (fight.archery and fight.archery.aiming))
-				if stage.at_it and not talk.visible and not panel.visible and not system.visible:
-					work("leave")
-				talk.hide()
-				stop()
-				if panel.visible:
-					panel.toggle()
-				if landmarks:
-					landmarks.hide()
-				if forecast:
-					forecast.hide()
-				system.hide()
-				if idle:
+				# First whatever is open closes, and whoever is running runs
+				# on. Then it stops you. With nothing left to end, it is the
+				# way to the System window.
+				if talk.visible or panel.visible or system.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
+					talk.hide()
+					if panel.visible:
+						panel.toggle()
+					if landmarks:
+						landmarks.hide()
+					if forecast:
+						forecast.hide()
+					system.hide()
+				elif stage.at_it or under_way():
+					if stage.at_it:
+						work("leave")
+					stop()
+				else:
 					open_page("system")
 			KEY_I: open_page("satchel")
 			KEY_L: open_page("ledger")
@@ -702,8 +725,8 @@ func _unhandled_input(event):
 				if not net:
 					reset(event.shift_pressed and event.ctrl_pressed)
 			KEY_P:
+				# Past whoever is in the way without breaking stride (world.gd).
 				if net:
-					stop()
 					net.send("pull")
 			KEY_EQUAL, KEY_PLUS: zoom -= 1
 			KEY_MINUS: zoom += 1
@@ -732,7 +755,6 @@ func toggle_fullscreen():
 	set_full_screen(not full_screen())
 
 func set_view(index: int):
-	stop()
 	view_index = index
 	camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
 	sync_view()
@@ -905,6 +927,31 @@ func screen_heading(offset: Vector2,height: float) -> Vector2:
 func cursor() -> Vector2:
 	return get_viewport().get_mouse_position()
 
+# Where the cursor steers from. Over an open page or a conversation it is
+# picking something there, not pointing the way: whoever runs holds the course
+# they were on GLANCE ticks before it got there, which is about when it set
+# off. The map reaches almost to the middle of the screen, and still steers.
+const GLANCE := 20
+var trail: Array[Vector2] = []
+
+func pointer() -> Vector2:
+	var at := cursor()
+	if not following or (fight.archery and fight.archery.aiming):
+		trail.clear()
+		return at
+	if trail and over_window(at):
+		return trail[0]
+	trail.append(at)
+	if trail.size()>GLANCE:
+		trail.pop_front()
+	return at
+
+func over_window(at: Vector2) -> bool:
+	for window in [panel if panel.page!="map" else null,talk,voyage.parley if voyage else null]:
+		if window and window.visible and window.get_global_rect().has_point(at):
+			return true
+	return false
+
 # How far the cursor is from the traveller on the screen. They stand at its
 # middle, except where the view is lifted (vista.gd).
 func from_hero() -> float:
@@ -916,7 +963,7 @@ func _physics_process(dt: float):
 		return
 	var viewport := get_viewport()
 	var size := viewport.get_visible_rect().size
-	var offset := cursor()-size*.5
+	var offset := pointer()-size*.5
 	var before: Vector2 = motion.point
 	var heading := screen_heading(offset,size.y)
 	if net:
@@ -1418,9 +1465,8 @@ func open_page(page: String):
 			system.open()
 		return
 	system.hide()
-	# Neither a friend nor the map need break your stride.
 	if page not in ["map","travelers"]:
-		stop()
+		free_hands()
 	if panel.visible and panel.page==page:
 		panel.toggle()
 	else:
@@ -1560,7 +1606,8 @@ func find_prompt(b) -> String:
 func nearby_resident() -> String:
 	return Residents.nearest(motion.point) if motion.storey==0 else ""
 
-# Still near enough to whoever is speaking, though they may shift about.
+# Still near enough to whoever is speaking (residents.gd LEASH). Further off
+# than that, the conversation closes by itself and you go on your way.
 func in_talk(id: String) -> bool:
 	return motion.storey==0 and Residents.within(motion.point,id)
 
@@ -1611,7 +1658,7 @@ func set_down(id: String,every: bool):
 	var items: Array = book.set_down(id,every)
 	if items.is_empty():
 		return
-	stop()
+	free_hands()
 	var beside: Array = bundles.filter(func(b): return b.mine and b.point.distance_to(motion.point)<1.5)
 	if beside:
 		beside[0].items = beside[0].items+items
@@ -1643,8 +1690,8 @@ func interact():
 		if stage.at_it and fight.player.health>0 and not talk.visible:
 			work("press")
 			return
-		stop()
 		if fight.player.health<=0:
+			stop()
 			net.send("return")
 		elif talk.visible:
 			talk.hide()
@@ -1661,8 +1708,10 @@ func interact():
 		elif nearby_resident():
 			converse(nearby_resident())
 		elif stage.offered():
+			stop()
 			work("begin")
-		else:
+		elif safe() and fight.player.health<fight.player.vitality:
+			stop()
 			net.send("rest")
 		return
 	if stage.at_it and fight.player.health>0 and not talk.visible:
@@ -1677,7 +1726,7 @@ func interact():
 	elif talk.visible:
 		talk.hide()
 	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered()):
-		stop()
+		free_hands()
 		collect()
 	elif nearby_resident():
 		converse(nearby_resident())
@@ -1689,6 +1738,7 @@ func interact():
 		tending = true
 
 func gather():
+	free_hands()
 	net.send("gather")
 	for b in bundles:
 		b.passed = b.passed or loose(b)
@@ -1745,7 +1795,7 @@ func converse(id: String):
 	survey(false)
 	if not id or nearby_resident()!=id or threatened() or fight.player.health<=0:
 		return
-	stop()
+	free_hands()
 	if panel.visible:
 		panel.toggle()
 	system.hide()
@@ -1765,6 +1815,9 @@ func respond(key: String):
 	if not talk.visible or key=="leave" or not in_talk(id) or threatened() or fight.player.health<=0:
 		talk.hide()
 		return
+	if key=="aid":
+		# Having your wounds tended is done sitting down.
+		stop()
 	if net:
 		net.send("answer",id,key)
 		return

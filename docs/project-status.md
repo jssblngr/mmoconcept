@@ -1,4 +1,31 @@
-# The Clearing · POC 0.59.0
+# The Clearing · POC 0.59.1
+
+In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.59.1 · Keep running · 24 December
+
+**Creator direction.** "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement." A conversation may close by itself when you stray, "and you keep moving". And "run up behind another player, pull them to swap positions, and keep right on truckin'!"
+
+**On `main` for playtest** since 24 December, at the creator's word, before anybody had played it. Version `0.59.1`, protocol 52, tile check still `b6f69e722c06`, archive still 15. **Host and players update together,** because the server was stopping you too.
+
+- **No key stops you.** Pages, picking up, setting down, talking, torch, bow, moonstone and the camera angle all leave you running. A click stops you, and so does **Esc** with nothing open.
+- **E talks in passing.** The conversation closes by itself 6 metres off, a little over a second at a full run. Click once to stop and stay with them. Clicking on somebody stops you and speaks to them.
+- **P at a run.** You change places without losing any speed, and the other person goes on as they were.
+- **The pointer on an open page or a conversation doesn't steer.** You hold the way you were going until it comes off again. Over the map it still steers.
+- **Resting, working and the System window still stop you.** You do those standing. So do the two solo test panels, **F9** and **W**.
+- **Mended on the way:** online, **E** at the font while still running often did nothing, because steering already on its way cancelled the rest.
+- **The same aboard the Marigold.**
+
+**Mac playtest route (about 6 minutes).** Solo first, then with a friend or a second window.
+1. Pull `main` in GitHub Desktop. Open Godot, let the import finish and press **F5**.
+2. Run along the street in Pebblewick. Press **I**, **C** and **L** on the way, then move the pointer onto the satchel and click something. Do you keep your line? Does the moment when the pointer crosses the screen bother you?
+3. Run past Nib and press **E**. Read what you can. Do it again and click once to stay.
+4. Kill a rat and press **E** as you run over what it left.
+5. Online, run up behind your friend and press **P**. Try it while they stand, while they walk the same way, and in a doorway.
+
+**To judge.** Is 6 metres right for a conversation? Is holding your course while you point at the satchel better than turning toward it? Is running past people with P friendly, or pushy?
+
+[Why](decisions.md#0591--keep-running) · [How it works](technical-architecture.md#0591--hands-and-feet) · [Checks](playtesting.md#0591--keep-running)
 
 ## 0.59 · Seasons, weather and the turning sky · 24 December
 
@@ -6,7 +33,7 @@
 
 **On `main` for playtest** since 24 December, at the creator's word, before anybody had played it. Version `0.59.0`, protocol 51, archive 15, tile check `b6f69e722c06`. Host and players update together. Saves don't change.
 
-**Later the same day,** after the creator had played it: spring buds, the rescue when a lake thaws, and two horizon stops on F9. Still 0.59.0 and protocol 51, so it plays with any other 0.59.0. A server needs it for the rescue.
+**Later the same day,** after the creator had played it: spring buds, the rescue when a lake thaws, and two horizon stops on F9. A server needs it for the rescue. **After 0.59.1:** the ice is heard before it goes, and staying out there has a price. Still 0.59.1 and protocol 52, so it plays with any other 0.59.1. The server needs it, and players need it to hear the ice.
 
 ![Autumn, a snowstorm by Cedarhearth, a path trodden in the snow, and the first midnight of winter](art/seasons.jpg)
 
@@ -49,8 +76,6 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 **Still to judge.** Do the ice's groans and cracks sound right? They were measured, not heard. Is the price of staying out there fair? Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain?
 
 [Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
-
-In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
 ## 0.58.1 · Woods without a ruler · 24 December
 

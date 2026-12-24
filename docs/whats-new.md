@@ -4,6 +4,15 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.59.1 · Keep running · 24 December 2026
+
+- **No key stops you any more.** Open your satchel, pick something up, change the camera or speak to somebody, and you run on. A click or **Esc** stops you.
+- **Talk in passing.** Go too far from whoever is speaking and the conversation closes by itself. Click to stop and stay with them.
+- **Run past a friend.** Come up behind them, press **P** to change places, and keep going. They aren't slowed either.
+- **Point at your satchel without turning.** While the pointer is on an open page or a conversation, you keep the way you were going. The map still steers.
+- **E at the font** on the run now always sits you down to rest online.
+- **A frozen lake groans before it melts,** then cracks. Whoever stays out on it comes ashore the worse for it.
+
 ## 0.59 · Seasons and weather · 24 December 2026
 
 ![Autumn in the woods, and a snowstorm by Cedarhearth](art/snowfall.jpg)
@@ -12,7 +21,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Weather comes and goes,** and everyone shares it: sun, cloud, rain, storms and snow. Clouds cast shadows as they pass.
 - **Snow in the north.** It slows you, makes you slide and shuts the steepest slopes. You leave footprints, and a path people keep walking gets quicker.
 - **Rain is hard on a torch.** Snow isn't.
-- **Lakes in the far north freeze over** in the coldest weeks. Ice is very slippery. It groans before it melts, and it's wise to listen.
+- **Lakes in the far north freeze over** in the coldest weeks. Ice is very slippery. Nobody is left behind when it melts.
 
 ## 0.58.1 · Woods without a ruler · 24 December 2026
 
