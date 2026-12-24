@@ -37,7 +37,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.60 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.60. Not yet confirmed on the Mac. |
 | 0.60.2 · running arms | "When running, with almost all races - they have a bug where their forearm and wrist point down." Of the ways to treat the sword hand: "same fix as the empty hand looks better". [Corrected for every body](#running-arms). Chosen from renders, not yet seen on the Mac. |
 | 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." Then: "Almost musical. It should just be a splash, 'psh' sound. No 'ker plunk ker plunk' with it." Then, of plain noise: "more like running through crunchy snow. Need to sound a bit more wet." It did measure almost the same as the step in snow. The steps are now cut from recorded splashes, in three versions. The creator chose the light one from clips. Not yet reported on in the game. |
-| 0.63 · smoother roads | On the M1 Air: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." "First time loading takes a long time also." "still definitely a 2 second hiccup when loading into the hive the first time, however loading in from the crack in south farms was pretty quick". The crack was used after the mouth, so the hive was ready by then. The start and the hive are answered in [0.64](#064--gawky-and-the-bar). Not yet seen by the creator. |
+| 0.63 · smoother roads | On the M1 Air: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." "First time loading takes a long time also." "still definitely a 2 second hiccup when loading into the hive the first time, however loading in from the crack in south farms was pretty quick". The crack was used after the mouth, so the hive was ready by then. The start and the hive are answered in [0.66](#066--gawky-and-the-bar). Not yet seen by the creator. |
 
 ## Automated baseline
 
@@ -1343,6 +1343,58 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## The way over the lagoon, and the pool on the hill
+
+**Spoilers in this section.** What they are: [the way](teachers.md#the-way-over-the-lagoon), [the pool](teachers.md#the-pool-on-the-hill) · [How they work](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both)
+
+**Change.** Rocks under the lagoon carry people over by moonlight, in place of the two stones for two people. The pool beyond gives light to whoever stands still in it at night. Version 0.64.0, protocol 57, archive as before. No tile was changed and nothing baked.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/lagoon.gd`, rewritten | A whole month by the minute: 20 nights of 28, never by day or under a new moon. One alone walks from a far stone over the water into the pool and back, every step steered, and a client foresees each of them exactly. At seven hours without enough moon nobody gets over. Home from Pip by day and under a new moon. Dawn half way over, signing out on the rocks and coming back at noon, two people and an ember on the old stones, clouds, creatures, forged messages, the one byte that is sent, the words, and what is drawn |
+| `tests/moonstone.gd`, rewritten | Seren, Pip and the way make nobody anything |
+| `tests/moonlight.gd` | 282 checks in 45 seconds. Every condition of the pool by itself: where, nine hours, ten ages of the moon, what is in each hand, standing still, alive, on that floor. Others’ torches and embers, two at once, midnight, again once it has worn off and not before, signing out and in, the server stopping, old saves and eleven spoilt ones, a client that asks for it, sends too much or fiddles with a torch, every byte that is sent, Pip’s one line, and the same rules solo |
+| `sh tools/moon.sh` | A real server and two real clients. One walks over the water, up the hill and into the pool. The other spoils it with a torch, puts it out and sees all of it. Then the first signs out in the light and comes back with what was left. About two minutes. `NETEM="90 30 0.03"` for a bad line |
+| `tests/moonlight_views.gd` | Takes the pictures |
+
+**Measured on this Linux computer.** With twenty travellers in the town and nobody near, the pool takes one to two millionths of a second a tick. A traveller with the light costs two bytes in a snapshot, a waking pool one, nobody nothing. The lagoon costs one byte where it cost seven.
+
+**Worked out from the weather itself.** The lagoon froze over on none of 1,008 days in three different winters, while a lake further north did on 34 to 49 days of each year.
+
+**Results.** The seven suites and `life` pass, before and after. So do `lagoon`, `moonstone`, `night`, `care`, `content`, `wire`, `weather`, `teachers`, `training`, `needs`, `ember`, `leaks`, `chunking`, `folk`, `water`, `ways`, `tiles`, `identity`, `departure`, `untraining`, `raising`, `new_stars`, `satchel`, `bar`, `system`, `display`, `character_studio`, `landmarks`, `indoors`, `muse`, `accounts`, `sharing`, `select`, `moonlight`, `shared.sh`, `online.sh` and `moon.sh`. `shared.sh` fails when three other suites run beside it, because its two clients then need longer to start than it waits. Alone it passes. `hands` fails two checks. One, the size of a busy snapshot, fails on `main` in the same way. The other, the time a busy scene takes, fails only on a busy computer.
+
+**Expectations changed on purpose.** `folk` no longer has the news about the way over, and `water` finds the rocks where it found the bar.
+
+**Looked at in real renders** (software drawing, not the Mac), by day, under a thin, a half and a full moon, and with none in the sky.
+
+**Guessed:** how plain the rocks are, a minute of standing still, nine metres, and how strong the light is. **Not tested:** the frame rate. The ripples on the ground are the thing to watch, because they are worked out for each point of the screen near whoever has the light.
+
+**Nothing was tried on a Mac.** Nobody has walked there with a mouse.
+
+**Joined to `main` on top of 0.63.0 and the bar,** with [where you have walked](#a-wisps-speed-and-where-you-have-walked): 28 runs of the way and the pool, then 13 with the walks as well, 0 failures on Linux.
+
+**`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. *From reading Godot's code by memory: the renderers that draw do allow it.*
+
+## A wisp's speed, and where you have walked
+
+**Can the land keep up with a wisp?** `tests/swift.gd` carries somebody through the whole solo game at a given speed and times each frame's own work. Linux, four cores, without drawing, 60 frames a second:
+
+| Way | Speed | Tiles | Middle | 99 in 100 under | Longest | Over 33 ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| Chum's Toll to Fort Rostock, 900 m | 19.5 m/s | 14 | 2.7 ms | 6.0 ms | 15 ms | 0 |
+| The same, 350 m | 6.5 m/s | 6 | 2.6 ms | 4.6 ms | 17 ms | 0 |
+| Pebblewick to the north farms, 661 m | 19.5 m/s | 9 | 3.0 ms | 5.8 ms | 62 ms | 1 |
+| The same, 350 m | 6.5 m/s | 3 | 2.9 ms | 5.1 ms | 58 ms | 1 |
+| To Cedarhearth, 483 m | 19.5 m/s | 6 | 3.2 ms | 5.8 ms | 11 ms | 0 |
+| Past the hive's mouth, 404 m | 19.5 m/s | 6 | 3.0 ms | 5.5 ms | 127 ms | 1 |
+| The same, 200 m | 6.5 m/s | 2 | 2.2 ms | 7.2 ms | 141 ms | 1 |
+
+**So three times a runner's speed is no harder on it than a run.** The two hitches come at the same two places at either speed. The one in Pebblewick is not land being loaded: no tile was being made. The one by the hive's mouth comes while that tile is made. Neither is explained yet. `tests/tiles.gd` runs at 24 m/s and finds no tile late: `stream.gd` puts one down at once at 80 m if it has to. **Not measured:** the graphics driver's part, and anything on a Mac.
+
+**Where you have walked** (`tests/walks.gd`, 0 failures): every square of three tiles ticked and only that one; four ways walked in the shared world, against the squares counted beside it; nothing for the fallen or for whoever stands; a changed client trying fourteen verbs, long texts and impossible steering; not in the view, the snapshot or the log; sixteen kinds of spoilt text, and old and spoilt saves that lose nothing else; a restart; solo play and a fresh traveller. Each save takes 0.02 to 0.13 ms longer for somebody who has been everywhere, 9,475 bytes in place of 588.
+
+**Also run with it, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, care, raising, training, teachers, content, wire, weather, needs, ember, bar, leaks, chunking, tiles, accounts, sharing, select, departure, voyage, `life.sh`, `shared.sh`, `online.sh` and `ember.sh`. All but voyage and the last three were run on `main` first as well. Nothing was tried on a Mac.
+
 ## Mending after the fight
 
 balance.gd checks it under `afterwards`: eighteen ways to be mended or raised around one creature's fall, what each pays, and that old wounds are forgotten. evenings.gd measures and passes no judgement: `evening` for the first two hours of two Fighters and a Healer, `outing` for the same company at 20 to 400 ranks, `edge` and `hounds` for fights at the edge of what they can do.
@@ -1818,9 +1870,9 @@ The heaviest view is the same one as before and costs the same. New wood costs w
 
 **Still for the Mac:** the length of the draw, whether ranges can be learned, and the view levelling out on a hilltop.
 
-## 0.64 · Gawky and the bar
+## 0.66 · Gawky and the bar
 
-**Change.** A loading screen, a start that looks over only what has changed, and the hive's shaders made ready behind the bar. Protocol 56, archive 17 and the tile check are those of 0.62. [Status](project-status.md#064--gawky-and-the-bar--24-december) · [How it works](technical-architecture.md#064--the-loading-screen).
+**Change.** A loading screen, a start that looks over only what has changed, and the hive's shaders made ready behind the bar. Protocol 57, archive 17 and the tile check are those of 0.64. [Status](project-status.md#066--gawky-and-the-bar--24-december) · [How it works](technical-architecture.md#066--the-loading-screen).
 
 **Linux, Godot 4.7.2, isolated saves.** One new suite, 0 failures:
 
@@ -1830,7 +1882,7 @@ The heaviest view is the same one as before and costs the same. New wood costs w
 
 **Run on the final code, 0 failures:** replay, system, hunt, route, combat, guise, settlement, workshop, traveler, display, identity, indoors, doorway, night, voyage, thunder, accounts, weather, sharing, hive, leaks, respawn, lagoon, roofs, water, outlook, hearths, lighthouse, smooth, moonstone, needs, departure, landmarks, ember, tavern, mayors_house, atlas, signs, wild, tiles, creatures, group, chunking and select, display with real windows, and `life.sh`, `shared.sh`, `online.sh`, `ember.sh` and `snow.sh`. The title Frog Lord came after them, and was looked at in renders of both screens. `tests/relief.gd` and `tests/west.gd` test the old map and failed before this as well.
 
-**Joined with the bar on 1 to 6 and run again:** all of these, with bar, satchel and archery, 0 failures, and the way into the hive measured again by both doors, the same as below. `snow.sh` failed once, beside five other programs: one of its two clients was put right by 8 cm in deep snow, where 1 cm is usual. Alone it passed twice, at 1 cm. Taken for the load on the machine, not proven.
+**Joined with 0.64.0 (the bar on 1 to 6, the lagoon and the hill) and run again:** all of these, with bar, satchel, archery, moonlight, walks, wire, folk and `moon.sh`, 0 failures in the end, and the way into the hive measured again by both doors. Two scripts with real clients failed once beside other programs and passed alone: `snow.sh`, where one client was put right by 8 cm in deep snow and 1 cm is usual, and `moon.sh`, which says itself that it wants the computer to itself.
 
 **Mistakes still stop the world.** In a copy of the game with everything in order and remembered: a comma missing from `creatures.json`, and a den with a creature that doesn't exist. Each was told of at two starts running, and the mended file went straight through.
 
@@ -1859,8 +1911,8 @@ Fewer programs were not enough. Drawn on plain boxes beforehand they were all ma
 | | |
 | --- | --- |
 | 0.63, every time | 10.1, 10.8, 10.6 s |
-| 0.64, nothing changed | 5.8, 5.7, 5.7 s |
-| 0.64, after a change, once | 12.7 s |
+| 0.66, nothing changed | 5.8, 5.7, 5.7 s |
+| 0.66, after a change, once | 12.7 s |
 
 
 **Left as it is.** 34 to 44 m before the mouth, and wherever else something is first drawn, there is still a hitch: 3 to 23 programs at each of the two in this test, which starts at the font and jumps there. These are a likely source of the "occasional loading hiccup". Only the hive is seen to so far.

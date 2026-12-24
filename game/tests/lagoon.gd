@@ -1,7 +1,9 @@
-# 0.40 the lagoon, a shared discovery: two travellers pressing both stones
-# at once open the causeway; one alone never can; a Healer's touch on the
-# spring sets the tide for everyone; disconnects, falls, resets, forged
-# messages, late joiners and creatures. All decided by the server.
+# SPOILERS (docs/teachers.md). The way over the lagoon: rocks under the water
+# that are there while the Moon shines on it. Every hour of a whole month, one
+# alone walking over and back by night, nobody over by day, the way closing on
+# somebody half way, home by day from the islet, two old stones that do nothing,
+# clouds, creatures, forged messages, signing out on the rocks, what is sent and
+# what is drawn. Every step is steered.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/lagoon.gd
 extends SceneTree
 
@@ -11,13 +13,17 @@ const Lagoon = preload("res://lagoon.gd")
 const Protocol = preload("res://protocol.gd")
 const Encounter = preload("res://encounter.gd")
 const Places = preload("res://tests/places.gd")
+const Residents = preload("res://residents.gd")
+const Clock = preload("res://clock.gd")
+const Voices = preload("res://voices.gd")
 const DT := 1.0/60
 
 var failures := 0
 var w
 var way: Dictionary
+var beach: Vector2
+var islet: Vector2
 var request := 0
-var scene_no := 0
 
 func check(ok,label):
 	if not ok:
@@ -31,243 +37,75 @@ func _initialize():
 	run_all.call_deferred()
 
 func run_all():
+	hours()
+	var m := Motion.new()
+	m.index_map()
+	w = World.new(m,"user://lagoon")
 	place()
-	alone()
-	two()
-	three()
-	partial()
-	disconnects()
+	stones()
+	over()
+	by_day()
+	closing()
+	signed_out()
+	sky()
 	forged()
-	late()
 	creatures()
-	walked()
+	sent()
+	words()
 	await solo()
 	print("Lagoon failures ",failures)
 	quit(1 if failures else 0)
 
-# indexed: the server's motion knows the whole map, as on a real server
-# (host.gd hands the world the scene's indexed motion): prop circles, shore
-# circles and the straight runs of shore. A plain Motion.new() holds none
-# of them, so ground edges are only the painted pixels.
-var indexed_map: Motion
-func fresh(indexed:=false) -> Array:
-	scene_no += 1
-	var m := Motion.new()
-	if indexed:
-		if not indexed_map:
-			indexed_map = Motion.new()
-			indexed_map.index_map()
-		m.share_map(indexed_map)
-	w = World.new(m,"user://lagoon-%d" % scene_no)
-	var names := []
-	for who in ["Aster","Briar","Cress"]:
-		var name: String = who+"abcdefghijklmnop"[scene_no].to_lower()
-		names.append(name)
-	return names
+# When there is a way, over every night of a month, looked at every minute.
+func hours():
+	var nights := 0
+	var by_night := []
+	for night in 28:
+		var minutes := 0
+		for i in 24*60:
+			var h := 12.0+i/60.0
+			var age := fposmod(night+h/24.0,28.0)
+			if Lagoon.there(fposmod(h,24.0),age):
+				minutes += 1
+				check(Clock.dark(fposmod(h,24.0))>.5,"never by day (%.1f h, moon %.1f)" % [fposmod(h,24.0),age])
+				check(Clock.phase(age)!="new moon","nor under a new moon (%.1f)" % age)
+		by_night.append(minutes*250.0/3600.0)
+		nights += int(minutes>0)
+	print("A way over on %d nights of 28, in minutes of play: %s" % [nights,", ".join(by_night.map(func(m): return "%.0f" % m))])
+	check(nights>=19 and nights<=22,"most nights have one (%d)" % nights)
+	check(by_night[14]>34,"a full moon the whole night long (%.0f)" % by_night[14])
+	check(by_night.any(func(m): return m>0 and m<8),"a thin one only for a little while")
 
-func join(who: String,at: Vector2):
-	check(w.join(who,w.people.size()+2)=="","join "+who)
-	var g = w.people[who]
-	g.fight.motion.point = at
-	g.halt()
-	return g
-
-func hold(g,at: Vector2):
-	g.fight.motion.point = at
-	g.halt()
-
-func run(seconds: float,steering:={}):
-	for i in int(seconds*60):
-		for g in steering:
-			w.steer(g,g.sequence+1,steering[g].call(),true)
+func at(hour: float,moon:=14.0):
+	w.clock.hour = hour
+	w.clock.moon = moon
+	w.clock.day = 400.0+hour/24.0
+	for i in 31:
 		w.step()
 
 func open() -> bool:
-	return w.lagoon.open
+	return w.lagoon.open and w.habitat.motion.map.open_sites.has(Lagoon.SITE)
 
-func shore_of(stone: Vector2) -> Vector2:
-	return stone
+func join(who: String,to: Vector2):
+	check(w.join(who,w.people.size()+2)=="","join "+who)
+	var g = w.people[who]
+	put(g,to)
+	return g
 
-# Where everything is.
-func place():
-	fresh()
-	var l = w.lagoon
-	check(l.present(),"the lagoon has two stones and a spring")
-	var ways: Array = w.habitat.motion.map.ways.filter(func(x): return x.site==Lagoon.SITE)
-	check(ways.size()==1,"one causeway belongs to the lagoon")
-	way = ways[0]
-	check(l.stones[0].distance_to(l.stones[1])>2*Lagoon.HOLD+20,"the stones lie far apart (%.0f m)" % l.stones[0].distance_to(l.stones[1]))
-	check(l.stones[0].distance_to(l.stones[1])/6.5>Lagoon.LINGER,"too far to run between before the water returns")
-	for at in l.stones+[l.spring]:
-		check(w.habitat.motion.clear_spot(at),"each part stands on open ground")
-	check(not w.habitat.motion.map.open_sites.has(Lagoon.SITE),"closed at first")
+func put(g,to: Vector2):
+	g.fight.motion.storey = 0
+	g.fight.motion.point = to
+	g.halt()
 
-# One traveller, anywhere, never opens it: a long random run that jumps
-# between every part, the causeway and the shore, pressing toward the
-# spring as a Healer.
-func alone():
-	var names := fresh()
-	var l = w.lagoon
-	var g = join(names[0],l.stones[0])
-	g.book.profession = "Healer"
-	g.book.stone = true
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 40
-	var spots: Array = l.stones+[l.spring,way.a,way.b,(way.a+way.b)*.5]
-	var opened := false
-	for step in 60*60*8:
-		if step%45==0:
-			var at: Vector2 = spots[rng.randi()%spots.size()]+Vector2(rng.randf_range(-1,1),rng.randf_range(-1,1))
-			hold(g,w.habitat.motion.resume(at))
-		var heading: Vector2 = Vector2.from_angle(rng.randf()*TAU) if rng.randf()<.7 else g.fight.motion.point.direction_to(l.spring)
-		w.steer(g,g.sequence+1,heading,rng.randf()<.8)
-		w.step()
-		opened = opened or open() or l.held&3==3
-	check(not opened,"one traveller alone never opens the lagoon in eight minutes of trying")
-	# And cannot walk the causeway out while it is shut.
-	hold(g,way.a)
-	run(6,{g:func(): return way.a.direction_to(way.b)})
-	# The causeway starts on the beach; they stop where the water begins.
-	var stop: Vector2 = g.fight.motion.point
-	check(stop.distance_to(way.b)>8 and not w.habitat.motion.map.blocked(stop),"the shut causeway does not let them out (stopped %.1f m short of the islet)" % stop.distance_to(way.b))
-
-# Two: both stones at once open it; one holds while the other crosses; it
-# closes after the last steps off, and the islet can always be left.
-func two():
-	var names := fresh()
-	var l = w.lagoon
-	var a = join(names[0],l.stones[0])
-	var b = join(names[1],l.stones[1])
-	run(1.0)
-	check(l.held==3 and not open(),"both pressed: not yet")
-	run(1.2)
-	check(open() and w.habitat.motion.map.open_sites.has(Lagoon.SITE),"both pressed together for a moment opens the way")
-	# B leaves the stone and crosses while A holds.
-	hold(b,way.a)
-	run(8,{b:func(): return b.fight.motion.point.direction_to(way.b)})
-	check(b.fight.motion.point.distance_to(way.b)<1.5,"one crosses to the islet while the other holds (%.1f m short)" % b.fight.motion.point.distance_to(way.b))
-	check(open(),"still open while a stone is held")
-	# A steps off: the water returns.
-	hold(a,l.stones[0]+Vector2(0,-6))
-	run(Lagoon.LINGER+.5)
-	check(not open() and not w.habitat.motion.map.open_sites.has(Lagoon.SITE),"it closes a little after the last steps off")
-	run(4)
-	check(l.level<.1,"the water comes back")
-	# The islet is never a trap: the causeway can be walked toward shore.
-	run(8,{b:func(): return b.fight.motion.point.direction_to(way.a)})
-	check(b.fight.motion.point.distance_to(way.a)<1.5,"the causeway always leads back to shore (%.1f m short)" % b.fight.motion.point.distance_to(way.a))
-	# Seren is there to be found.
-	var seren: Vector2 = preload("res://residents.gd").PEOPLE.tidekeeper.place
-	check(seren.distance_to(way.b)<8,"the tidekeeper waits beyond")
-
-# Three: a Healer's touch on the spring while it is open sets the tide, so
-# all can go with no one on the stones.
-func three():
-	var names := fresh()
-	var l = w.lagoon
-	var a = join(names[0],l.stones[0])
-	var b = join(names[1],l.stones[1])
-	var c = join(names[2],l.spring+Vector2(0,-1.0))
-	c.book.profession = "Healer"
-	c.book.stone = true
-	run(2.2)
-	check(open(),"open")
-	run(1.0,{c:func(): return c.fight.motion.point.direction_to(l.spring)})
-	check(l.set_left>0 and l.state()[3],"a Healer's touch on the spring sets the tide")
-	for g in [a,b,c]:
-		hold(g,way.a+Vector2(0,-3))
-	run(60)
-	check(open(),"a set tide stays open with nobody on the stones")
-	run(Lagoon.SET_FOR-60+Lagoon.LINGER+1)
-	check(not open(),"and closes in time")
-	# A touch while shut only makes the spring answer.
-	hold(c,l.spring+Vector2(0,-1.0))
-	run(1.0,{c:func(): return c.fight.motion.point.direction_to(l.spring)})
-	check(l.held==4 and not open() and l.set_left==0,"touching the spring alone lights it and nothing more")
-
-# Each step shows: one stone sinks, both stir the water, open bares it.
-func partial():
-	var names := fresh()
-	var l = w.lagoon
-	var a = join(names[0],l.stones[0])
-	run(1)
-	check(l.held==1 and l.level==0,"one stone pressed: only it answers")
-	var b = join(names[1],l.stones[1])
-	run(1)
-	check(l.level>0 and l.level<=.2 and not open(),"both pressed: the water stirs")
-	run(4)
-	check(open() and l.level>.9,"open: the water draws back")
-	var frame: Array = w.snapshot(a)
-	check(frame[6]==[3,l.level,true,false],"what a client is sent: %s" % [frame[6]])
-
-# Disconnects and falls: only living, connected travellers hold a stone.
-func disconnects():
-	var names := fresh()
-	var l = w.lagoon
-	var a = join(names[0],l.stones[0])
-	var b = join(names[1],l.stones[1])
-	run(1.0)
-	w.leave(b.who)
-	run(2.0)
-	check(not open() and l.together==0,"a traveller who drops out mid-way holds nothing")
-	b = join(names[1],l.stones[1])
-	run(2.2)
-	check(open(),"back again, it opens")
-	b.fight.player.health = 0
-	w.leave(a.who)
-	run(Lagoon.LINGER+.5)
-	check(not open(),"a fallen traveller holds nothing either; the way closes")
-
-# Nothing a client can send opens it: no verb, no steering trick.
-func forged():
-	var names := fresh()
-	var l = w.lagoon
-	var a = join(names[0],l.stones[0])
-	for verb in ["lagoon","tide","open","site","stone","answer","meet"]:
-		request += 1
-		w.action(a,request,verb,"lagoon","on")
-	request += 1
-	w.action(a,request,"meet","tidekeeper","")
-	w.steer(a,a.sequence+1,Vector2(50,50),true)
-	run(3)
-	check(not open() and l.together==0,"no message opens the lagoon")
-	check(w.action(a,request+1,"stone","","on").is_empty() or not a.book.stone,"a non-Healer cannot take up a moonstone to touch the spring")
-
-# A late joiner sees the lagoon as it is, through the real encoding.
-func late():
-	var names := fresh()
-	var l = w.lagoon
-	join(names[0],l.stones[0])
-	join(names[1],l.stones[1])
-	run(4)
-	var c = join(names[2],way.a+Vector2(0,-4))
-	var frame: Array = w.snapshot(c)
-	var bytes := Protocol.encode_snapshot(frame,w.habitat.actors)
-	var seen := Protocol.decode_snapshot(bytes,w.habitat.actors)
-	check(seen.size()>=7 and seen[6][0]==3 and seen[6][2]==true and is_equal_approx(seen[6][1],l.level),"a late joiner is told the lagoon is open (%s)" % [seen[6] if seen.size()>6 else []])
-	check(Protocol.decode_snapshot(Protocol.encode_snapshot(frame.slice(0,6),w.habitat.actors),w.habitat.actors)[6]==[],"a frame without the lagoon carries none")
-
-# Creatures never take the causeway, open or not.
-func creatures():
-	fresh()
-	var m = w.habitat.motion
-	m.map.open_sites[Lagoon.SITE] = true
-	var walker = Motion.new()
-	# Out in the water, part way along.
-	var from: Vector2 = way.a.lerp(way.b,.6)
-	var to: Vector2 = way.a.lerp(way.b,.65)
-	check(m.map.blocked(from) and m.map.blocked(to),"the middle of the causeway is water")
-	check(walker.constrain(from,to,true)==to,"a traveller may step along the open causeway")
-	check(walker.constrain(from,to,false)==from,"a creature may not")
-	m.map.open_sites.erase(Lagoon.SITE)
-	check(walker.constrain(from,to,true)==from,"shut: the traveller may not step out along it")
-	check(walker.constrain(to,from,true)==from,"but may always step back toward shore")
+func gone(who: String):
+	w.leave(who)
+	w.people.erase(who)
 
 # Steer g toward each point in turn, one server tick at a time; a client
 # predicting the same inputs (if given) must stay with the server exactly.
 # Returns how far short of the last point g stopped.
-func steer_through(g,points: Array,client=null,prediction=null) -> float:
-	for target in points:
+func walk(g,points: Array,client=null,prediction=null) -> float:
+	for target: Vector2 in points:
 		for i in 60*20:
 			if g.fight.motion.point.distance_to(target)<.4:
 				break
@@ -277,117 +115,224 @@ func steer_through(g,points: Array,client=null,prediction=null) -> float:
 			if client:
 				prediction.move(client,heading,true)
 				if client.motion.point!=g.fight.motion.point:
-					check(false,"the client predicts every step on the causeway exactly (%s against %s)" % [client.motion.point,g.fight.motion.point])
+					check(false,"the client foresees every step exactly (%s against %s)" % [client.motion.point,g.fight.motion.point])
 					client = null
 		if g.fight.motion.point.distance_to(target)>=.4:
 			return g.fight.motion.point.distance_to(target)
 	return 0.0
 
-# 0.40.1: on a server whose motion knows the whole map, one traveller holds
-# a stone while the other walks from the far stone round to the beach, out
-# along the open causeway to the islet and back, every step steered. Before
-# 0.40.1 the runs of shore stopped them 10 m out (two() above, on a plain
-# motion with no runs, crossed).
-func walked():
-	var names := fresh(true)
-	var l = w.lagoon
-	var a = join(names[0],l.stones[0])
-	var b = join(names[1],l.stones[1])
-	run(2.2)
-	check(open(),"indexed: both stones open the way")
+func place():
+	var ways: Array = w.habitat.motion.map.ways.filter(func(x): return x.site==Lagoon.SITE)
+	check(ways.size()==1,"one way belongs to the lagoon")
+	way = ways[0]
+	beach = way.a+Vector2(0,-1.5)
+	islet = way.b+Vector2(0,1.5)
+	check(w.lagoon.stones.size()==2 and w.lagoon.stones.all(w.habitat.motion.clear_spot),"the two old stones lie on open ground")
+	check(Residents.PEOPLE.tidekeeper.place.distance_to(way.b)<8,"the tidekeeper waits beyond")
+	check(Places.route(w.habitat.motion,beach,islet,90.0).is_empty(),"and there is no other way round to the islet")
+
+# Two people on the two stones, a Healer among them, for as long as they like.
+func stones():
+	at(12.0)
+	var a = join("Aster",w.lagoon.stones[0])
+	var b = join("Briar",w.lagoon.stones[1])
+	a.book.profession = "Healer"
+	a.book.show_stone(true)
+	var news: int = w.news.size()
+	for i in 60*20:
+		w.steer(a,a.sequence+1,Vector2.ZERO,true)
+		w.step()
+	check(not open() and w.news.size()==news,"by day two people on two stones move nothing, and nobody hears of it")
+	at(23.0,0.0)
+	for i in 60*10:
+		w.step()
+	check(not open(),"nor under a new moon")
+	gone("Aster")
+	gone("Briar")
+
+# One alone, at night: from the beach over the rocks, up to Pip, and back.
+func over():
+	at(23.0)
+	check(open(),"under a full moon the way is there")
+	var g = join("Cress",w.lagoon.stones[1])
 	var client = Encounter.new(Motion.new())
 	client.motion.share_map(w.habitat.motion)
 	var prediction = load("res://prediction.gd").new()
-	var beach: Vector2 = way.a+Vector2(0,-1.5)
-	var islet: Vector2 = way.b+Vector2(0,1.5)
-	var route: Array = Places.route(w.habitat.motion,b.fight.motion.point,beach)
-	check(not route.is_empty() and steer_through(b,route)==0.0,"from the far stone round to the beach on foot (at %s)" % b.fight.motion.point)
-	client.motion.point = b.fight.motion.point
-	client.motion.velocity = b.fight.motion.velocity
-	var short := steer_through(b,[islet],client,prediction)
-	check(short==0.0,"indexed: out along the open causeway to the islet, step by step (%.1f m short, at %s)" % [short,b.fight.motion.point])
-	check(open(),"still open while a stone is held")
-	short = steer_through(b,[beach],client,prediction)
-	check(short==0.0,"indexed: and back to the beach (%.1f m short, at %s)" % [short,b.fight.motion.point])
-	# A little off the line: the causeway's side slides like a wall.
-	steer_through(b,[way.a.lerp(way.b,.6)])
-	var frozen := 0
-	var heading := Vector2(0,1).rotated(deg_to_rad(-30))  # north (map y), 30° off
+	var there := Places.route(w.habitat.motion,g.fight.motion.point,beach)
+	check(not there.is_empty() and walk(g,there)==0.0,"to the beach on foot")
+	client.motion.point = g.fight.motion.point
+	client.motion.velocity = g.fight.motion.velocity
+	var short := walk(g,[islet],client,prediction)
+	check(short==0.0,"one alone walks over (%.1f m short, at %s)" % [short,g.fight.motion.point])
+	var pool: Vector2 = w.pool.centre
+	var up := Places.route(w.habitat.motion,g.fight.motion.point,pool,20.0)
+	check(not up.is_empty() and walk(g,up)==0.0,"and up the hill, into the pool")
+	var down := Places.route(w.habitat.motion,g.fight.motion.point,islet,20.0)
+	check(walk(g,down)==0.0 and walk(g,[beach])==0.0,"and back again")
+	# Off the line the side slides like a wall, and nobody falls in.
+	walk(g,[way.a.lerp(way.b,.6)])
+	var stuck := 0
 	for i in 180:
-		var before: Vector2 = b.fight.motion.point
-		w.steer(b,b.sequence+1,heading,true)
+		var before: Vector2 = g.fight.motion.point
+		w.steer(g,g.sequence+1,Vector2(0,1).rotated(deg_to_rad(-30)),true)
 		w.step()
-		if b.fight.motion.point==before:
-			frozen += 1
-		if b.fight.motion.point.y>way.b.y:
+		stuck += int(g.fight.motion.point==before)
+		if g.fight.motion.point.y>way.b.y:
 			break
-	check(frozen==0 and b.fight.motion.point.y>way.b.y-.5,"steering 30° off the causeway slides along its side to the islet (%d ticks stuck, at %s)" % [frozen,b.fight.motion.point])
-	# Out on the islet, A steps off: it closes, and the causeway still leads
-	# back, now only toward shore.
-	steer_through(b,[islet])
-	hold(a,l.stones[0]+Vector2(0,-6))
-	run(Lagoon.LINGER+4.5)
-	check(not open() and l.level<.1,"indexed: it closes after the last steps off")
-	var mid: Vector2 = way.a.lerp(way.b,.5)
-	check(steer_through(b,[way.a.lerp(way.b,.8)])==0.0,"shut: back onto the causeway toward shore")
-	var out_from: Vector2 = b.fight.motion.point
-	steer_through(b,[islet+Vector2(0,1)])
-	check(b.fight.motion.point.distance_to(way.a)<=out_from.distance_to(way.a)+1e-6,"shut: no step back out toward the islet (%.2f m)" % (b.fight.motion.point.distance_to(way.a)-out_from.distance_to(way.a)))
-	short = steer_through(b,[mid,beach])
-	check(short==0.0,"shut: the causeway leads all the way back to the beach, step by step (%.1f m short, at %s)" % [short,b.fight.motion.point])
-	# Creatures never step onto it, on the indexed map either.
-	w.habitat.motion.map.open_sites[Lagoon.SITE] = true
-	var p: Vector2 = beach
-	for i in 600:
-		p = w.habitat.motion.constrain(p,p+Vector2(0,.06),false)
-	check(p.y<way.a.lerp(way.b,.6).y-2 and not w.habitat.motion.map.blocked(p),"a creature cannot walk out along the open causeway (stopped at %s)" % p)
-	w.habitat.motion.map.open_sites.erase(Lagoon.SITE)
+	check(stuck==0 and g.fight.motion.point.y>way.b.y-.5,"a little askew they slide along its side (%d ticks stuck)" % stuck)
+	gone("Cress")
 
-# Solo play cannot open it; the development helper (F10, solo only) can
-# stand on the other stone, and counts as company.
+func by_day():
+	var g = join("Dale",beach)
+	for time in [[12.0,14.0],[17.0,7.0],[5.6,14.0],[19.8,14.0],[23.0,0.0],[1.0,27.6],[23.0,2.0]]:
+		at(time[0],time[1])
+		check(not open(),"no way at %.1f with a moon of %.1f days" % time)
+		put(g,beach)
+		var short := walk(g,[islet])
+		check(short>20 and not w.habitat.motion.map.blocked(g.fight.motion.point),"and nobody gets over (%.0f m short)" % short)
+	# Whoever is over there comes home at any hour, also in the middle of the day.
+	for time in [[12.0,14.0],[23.0,0.0]]:
+		at(time[0],time[1])
+		put(g,Residents.PEOPLE.moonwright.home+Vector2(0,-2))
+		var down := Places.route(w.habitat.motion,g.fight.motion.point,islet,20.0)
+		check(walk(g,down)==0.0 and walk(g,[beach])==0.0,"from Pip back to the shore at %.0f (at %s)" % [time[0],g.fight.motion.point])
+	gone("Dale")
+
+# Dawn finds somebody half way over.
+func closing():
+	at(4.9)
+	var g = join("Ember",beach)
+	check(open() and walk(g,[way.a.lerp(way.b,.5)])==0.0,"half way over before dawn")
+	g.halt()
+	at(5.5)
+	check(not open(),"and the way is gone")
+	var from: Vector2 = g.fight.motion.point
+	check(from.distance_to(way.a.lerp(way.b,.5))<.6,"they stand where they stood")
+	walk(g,[islet])
+	check(g.fight.motion.point.distance_to(way.a)<=from.distance_to(way.a)+1e-4,"no step further out")
+	check(walk(g,[beach])==0.0,"but every step back")
+	gone("Ember")
+
+# Somebody signs out on the rocks at night and comes back at noon.
+func signed_out():
+	at(23.0)
+	var g = join("Fern",beach)
+	walk(g,[way.a.lerp(way.b,.7)])
+	gone("Fern")
+	at(12.0)
+	check(w.join("Fern",2)=="","back at noon")
+	g = w.people.Fern
+	check(walk(g,[beach])==0.0,"and ashore from wherever that is (%s)" % g.fight.motion.point)
+	gone("Fern")
+
+# Whatever the clouds do.
+func sky():
+	w.weather.held = "storm" if "storm" in w.weather.get_script().get_script_constant_map().get("HELD",{}) else "rain"
+	at(23.0)
+	w.weather.cloud = 1.0
+	w.weather.fall = 1.0
+	for i in 31:
+		w.step()
+	check(open(),"a clouded moon carries as well as a clear one")
+	w.weather.cloud = 0.0
+	w.weather.fall = 0.0
+	w.weather.held = ""
+
+func forged():
+	at(12.0)
+	var g = join("Sly",beach)
+	for verb in ["lagoon","tide","open","site","stone","answer","meet","work","find"]:
+		request += 1
+		w.action(g,request,verb,"lagoon","on")
+	w.steer(g,g.sequence+1,Vector2(50,50),true)
+	for i in 120:
+		w.step()
+	check(not open(),"no message brings the rocks")
+	# A client that lets itself over is alone with that.
+	for i in 60*8:
+		w.steer(g,g.sequence+1,Vector2(0,1),true)
+		w.step()
+	check(g.fight.motion.point.distance_to(way.a)<9,"and steering at the water gets nobody into it (%.1f m)" % g.fight.motion.point.distance_to(way.a))
+	gone("Sly")
+
+func creatures():
+	at(23.0)
+	var m = w.habitat.motion
+	var from: Vector2 = way.a.lerp(way.b,.6)
+	var to: Vector2 = way.a.lerp(way.b,.65)
+	check(m.map.blocked(from) and m.constrain(from,to,true)==to and m.constrain(from,to,false)==from,"creatures never take it")
+
+func sent():
+	at(23.0)
+	var g = join("Gale",beach)
+	var bytes := Protocol.encode_snapshot(w.snapshot(g),w.habitat.actors)
+	check(Protocol.decode_snapshot(bytes,w.habitat.actors)[6]==true,"a client is told that there is a way")
+	var frame: Array = w.snapshot(g)
+	frame[6] = false
+	var other := Protocol.encode_snapshot(frame,w.habitat.actors)
+	check(Protocol.decode_snapshot(other,w.habitat.actors)[6]==false and other.size()==bytes.size(),"or that there isn’t, in one byte")
+	gone("Gale")
+
+# Nobody sends two people to stand on two stones any more.
+func words():
+	check(not Voices.VOICES.news.has("tide"),"no news of it")
+	for id in Residents.PEOPLE:
+		var person: Dictionary = Residents.PEOPLE[id]
+		var all: Array = [person.hello]+person.topics.values()
+		for list in Voices.VOICES.get("topics",{}).get(id,{}).values()+Voices.VOICES.greetings.get(id,{}).values():
+			all.append_array(list)
+		for line: String in all:
+			for old in ["both of them or neither","Bring friends","hold the sea back","ask the sea to wait"]:
+				check(not line.contains(old),"%s no longer explains the old way (%s)" % [id,line])
+	check(Residents.PEOPLE.reed.topics["The northern lagoon"].contains("Two flat stones"),"but the stones are remembered")
+
 func solo():
 	w.habitat.motion.map.open_sites.erase(Lagoon.SITE)
 	var scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	await process_frame
-	var l = scene.lagoon
-	scene.motion.point = l.stones[0]
-	for i in 240:
-		scene.tide(Vector2.ZERO,DT)
-	check(not l.open and l.held==1,"solo, alone on a stone: nothing opens")
-	scene.place_helper()
-	check(scene.helper_at==l.stones[0] and scene.context().company==1,"the helper stands where left, and is company")
-	scene.motion.point = l.stones[1]
-	check(scene.context().company==0,"not company from across the lagoon")
-	for i in 240:
-		scene.tide(Vector2.ZERO,DT)
-	check(l.open and scene.motion.map.open_sites.has(Lagoon.SITE),"with the helper on the other stone it opens")
-	# 0.40.1: and the hero can cross it, walking from the stone round to the
-	# beach, out to the islet and back, steered every frame as in play
-	# (before 0.40.1 the runs of shore stopped them 10 m out, at 973.6 m).
-	var beach: Vector2 = way.a+Vector2(0,-1.5)
-	var islet: Vector2 = way.b+Vector2(0,1.5)
-	for leg in [[Places.route(scene.motion,scene.motion.point,beach),"solo: from the stone round to the beach"],[[islet],"solo: across the open causeway to the islet with the helper"],[[beach],"solo: and back to the beach"]]:
-		var target: Vector2
-		for t in leg[0]:
-			target = t
-			for i in 60*20:
-				if scene.motion.point.distance_to(target)<.4:
-					break
-				var heading: Vector2 = scene.motion.point.direction_to(target)
-				scene.fight.step(heading,true,DT)
-				scene.tide(heading,DT)
-		check(scene.motion.point.distance_to(target)<.4,"%s (%.1f m short, at %s)" % [leg[1],scene.motion.point.distance_to(target),scene.motion.point])
-	check(l.open,"the helper holds it open all the while")
-	scene.motion.point = l.stones[0]
-	scene.place_helper()
-	check(not scene.helper_at.is_finite(),"F10 beside the helper sends them away")
-	scene.net = Node.new()
-	scene.place_helper()
-	check(not scene.helper_at.is_finite(),"never online")
-	scene.net.free()
-	scene.net = null
+	var view = scene.lagoon_view
+	var step := func(seconds: float,cloud:=0.0):
+		for i in int(seconds*60):
+			scene.steps += 1
+			scene.tide()
+			view.advance(scene.motion.point,scene.lagoon.open,Lagoon.shine(scene.clock.hour,scene.clock.moon),cloud,DT)
+	check(view.stones.size()==2,"the old stones are still to be seen")
+	scene.motion.point = beach
+	scene.clock.hour = 12.0
+	scene.clock.moon = 14.0
+	step.call(2.0)
+	check(not scene.lagoon.open and not view.rocks.visible,"solo: by day there is nothing in the water")
+	scene.clock.hour = 23.0
+	step.call(9.0)
+	var full: float = view.look.get_shader_parameter("light")
+	check(scene.lagoon.open and view.rocks.visible and full>.9,"solo: at night the rocks come (%.2f)" % full)
+	var p: Vector2 = way.a.lerp(way.b,.5)
+	check(absf(scene.sea.footing(p,scene.motion.height_at(p))+scene.sea.SHOAL.w)<.25,"solo: whoever walks there stands on them (%.2f)" % scene.sea.footing(p,scene.motion.height_at(p)))
+	step.call(2.0,1.0)
+	var clouded: float = view.look.get_shader_parameter("light")
+	check(clouded<full*.6 and clouded>.15,"solo: a cloud makes them hard to see, and never nothing (%.2f)" % clouded)
+	scene.clock.hour = 21.5
+	scene.clock.moon = 5.0
+	step.call(2.0)
+	var thin: float = view.look.get_shader_parameter("light")
+	check(scene.lagoon.open and thin<full*.75 and thin>.25,"solo: fainter under a thin moon (%.2f)" % thin)
+	scene.clock.hour = 12.0
+	step.call(9.0)
+	check(not view.rocks.visible,"solo: and gone with it")
+	scene.motion.point = beach+Vector2(400,0)
+	scene.clock.hour = 23.0
+	scene.clock.moon = 14.0
+	step.call(9.0)
+	check(not view.rocks.visible,"solo: nothing is drawn for somebody far away")
+	# Steered over, as in play.
+	scene.motion.point = beach
+	for i in 60*12:
+		if scene.motion.point.distance_to(islet)<.4:
+			break
+		scene.fight.step(scene.motion.point.direction_to(islet),true,DT)
+	check(scene.motion.point.distance_to(islet)<.4,"solo: one walks over alone (at %s)" % scene.motion.point)
 	scene.queue_free()
 	await process_frame
-	w.habitat.motion.map.open_sites.erase(Lagoon.SITE)
+	scene = null

@@ -1,14 +1,14 @@
-# The Clearing · POC 0.64.0
+# The Clearing · POC 0.66.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.64 · Gawky and the bar · 24 December
+## 0.66 · Gawky and the bar · 24 December
 
 ![The loading screen, and signing in](art/online/loading.jpg)
 
 **Creator direction.** On 0.63, on the Mac: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." Then: "First time loading takes a long time also. Should we add a splash screen and loading bar", with "a weird awkward portrait of one of the Frock's with eyes looking in different directions", the version, and perhaps account and character selection there. And: "still definitely a 2 second hiccup when loading into the hive the first time".
 
-**On the branch `claude/affectionate-tesla-o6c6hl`.** Built and tested on Linux, not yet tried on a Mac. Version `0.64.0`; protocol 56, archive 17 and tile check `dc21e5a5193d` are those of 0.62. **Host and players update together.**
+**On the branch `claude/affectionate-tesla-o6c6hl`.** Built and tested on Linux, not yet tried on a Mac. Version `0.66.0`; protocol 57, archive 17 and tile check `dc21e5a5193d` are those of 0.64. **Host and players update together.**
 
 - **Gawky, the version and a bar,** from the moment the window opens until the world is drawn. The bar moves when something is done. Solo, the world waits behind him.
 - **The hive hitch is the graphics driver,** as far as can be measured here. The first time, it had to work out 67 ways of drawing things in the last 10 metres before the mouth. That now happens behind the bar, and **none are left at either doorway.** By the crack one is left, further in.
@@ -27,7 +27,19 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **To decide.** Should solo play have several travellers to choose from as well? It would need more than one save.
 
-[Checks](playtesting.md#064--gawky-and-the-bar) · [How it works](technical-architecture.md#064--the-loading-screen) · [Decision](decisions.md#064--gawky-and-the-bar)
+[Checks](playtesting.md#066--gawky-and-the-bar) · [How it works](technical-architecture.md#066--the-loading-screen) · [Decision](decisions.md#066--gawky-and-the-bar)
+
+## 0.64 · Quiet at the lagoon · 24 December
+
+**Creator direction.** Two things players should find out by themselves, so they stand [on the spoiler page](teachers.md#the-way-over-the-lagoon) and not here. And a beginning of something larger: the world remembers where each traveler has walked.
+
+**On `main` since 24 December, at the creator’s word.** Version `0.64.0`, protocol 57, archive 17, tile check `dc21e5a5193d`. No tile was baked. **Host and players update together.** Saves open as before. A 0.63 game opens a newer save too, and forgets what's new in it when it saves.
+
+- **The two stones at Moonpool do nothing any more.**
+- **Where somebody has walked** is kept with them in squares of 32 m, by the server, or by the solo game in its own save. No message can change it, and nobody is told of it. It's for something that is still being built. [How it works](technical-architecture.md)
+- **Built and tested on Linux.** Not yet tried on a Mac, and the frame rate at the lagoon by night hasn't been measured.
+
+**Mac playtest route:** [with spoilers](teachers.md#a-playtest-route-for-both), about five minutes, solo.
 
 ## The bar on 1 to 6 and the Abilities page · 24 December
 
@@ -91,7 +103,7 @@ No change to saves, the protocol or the version, 0.63.0. The server decides it, 
 4. Look at the edges of the view while you run. Does anything appear late?
 5. Click on another app for a while with the game still in sight, then cover it. Is the Mac cooler or quieter? Come back: is it smooth at once?
 
-**Hitches that are left.** A jump with F9, and an arrival, still load everything there at once. Each floor of the lighthouse costs about 50 ms the first time you climb to it. **The first time something is drawn** the graphics driver prepares it, and that hitches too: 2 seconds at the hive on the Mac. [0.64](#064--gawky-and-the-bar--24-december) sees to the hive.
+**Hitches that are left.** A jump with F9, and an arrival, still load everything there at once. Each floor of the lighthouse costs about 50 ms the first time you climb to it. **The first time something is drawn** the graphics driver prepares it, and that hitches too: 2 seconds at the hive on the Mac. [0.66](#066--gawky-and-the-bar--24-december) sees to the hive.
 
 [Checks](playtesting.md#063--smoother-roads) · [How it works](technical-architecture.md#063--tiles-made-on-another-core) · [Decision](decisions.md#063--smoother-roads)
 

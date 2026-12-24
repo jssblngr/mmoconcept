@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-# The loading screen (0.64): Gawky, the version and a bar. The engine shows the
+# The loading screen (0.66): Gawky, the version and a bar. The engine shows the
 # same picture while it starts (project.godot), so he is there from the moment
 # the window opens until the world behind him is built and drawn.
 #
@@ -58,7 +58,7 @@ var Firsts                           # firsts.gd, once the world is there: it br
 static func wanted(args: PackedStringArray) -> bool:
 	return DisplayServer.get_name()!="headless" and not "server" in args and not "admin" in args and not OS.has_feature("server_package")
 
-# "v0.64", or "v0.64.1" if there has been a second try at it.
+# "v0.66", or "v0.66.1" if there has been a second try at it.
 static func number() -> String:
 	var version := str(ProjectSettings.get_setting("application/config/version"))
 	return "v"+(version.trim_suffix(".0") if version.count(".")>1 else version)

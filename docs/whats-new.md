@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.64 · Gawky and the bar · 24 December 2026
+## 0.66 · Gawky and the bar · 24 December 2026
 
 ![The loading screen, and signing in](art/online/loading.jpg)
 
@@ -12,6 +12,12 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **The game no longer looks over all its files at every start,** only when one has changed. The first start after an update is still the longest.
 - **Walking into the hive should no longer stop the game** the first time. What it needs is made ready while the bar runs.
 - **You sign in and choose your traveler beside him.**
+- **Host and players update together.**
+
+## 0.64 · Quiet at the lagoon · 24 December 2026
+
+- **The two flat stones at Moonpool have gone quiet.** Standing on them does nothing any more, however many of you there are.
+- **The server keeps a note of the land each traveler has walked.** Nothing comes of it yet, and nobody else can see it. In solo play it stays on your computer.
 - **Host and players update together.**
 
 ## A bar for your hands · 24 December 2026

@@ -23,8 +23,9 @@ const FLOOD := 6.5
 const RUNUP := 3.2
 const SHELF := .03
 const WADE := .34            # how deep a traveller stands in open water
-# Where a sandbar carries the way across instead: Seren's causeway. x, n, radius.
-const BAR := Vector3(1440,6020,34)
+# Where rocks just under the surface carry the way across: the lagoon. x, n, radius,
+# and how deep they stand on those.
+const SHOAL := Vector4(1440,6020,34,.20)
 # The wind's waves (0.54, art/waves.gdshader): how many, the metres one picture
 # of them covers, their longest and shortest, and how steep they are together.
 const SIZE := 256
@@ -65,11 +66,6 @@ func build(owner_):
 	add_child(fish)
 	fish.build(self)
 	raise_wind()
-	var lagoon = coast.lagoon_view
-	if lagoon and lagoon.bar:
-		# Seren's sandbar and its stones come up through the water.
-		for part in [lagoon.bar]+lagoon.steps:
-			sink(part,part,Vector2(part.position.x,-part.position.z))
 
 # Boats on the water near by. One drawn up on the sand stays where it is.
 func gather():
@@ -359,10 +355,11 @@ func height(p: Vector2) -> float:
 # crossing water by a way they know. Then they wade, deeper toward the middle,
 # and rise and fall with the sea.
 func footing(p: Vector2,ground: float) -> float:
-	if ground>-.05 or p.distance_to(Vector2(BAR.x,BAR.y))<BAR.z:
+	if ground>-.05:
 		return 0.0
 	var w := chart_at(p)
-	return rise(p,ground)-WADE*smoothstep(0.0,5.0,w.z)
+	var deep := SHOAL.w if coast.lagoon.open and p.distance_to(Vector2(SHOAL.x,SHOAL.y))<SHOAL.z else WADE
+	return rise(p,ground)-deep*smoothstep(0.0,2.0 if deep<WADE else 5.0,w.z)
 
 # How far the bed lies under still water, as bed_drop in water.gdshaderinc.
 static func bed(w: Vector4) -> float:

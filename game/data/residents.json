@@ -90,7 +90,7 @@
 			"size": [1, 1, 1],
 			"hello": "Deepen your reserves or learn to fill them faster. Press L to train. Come back when you finish.",
 			"topics": {
-				"Where does the water come from?": "Deep down, and from the west. There’s a spring above the lagoon that tastes the same. Old healers swore a light hand on it would hold the sea back a good while, if the sea was already listening."
+				"Where does the water come from?": "Deep down, and from the west. There’s a spring above the lagoon that tastes the same. People used to go over there at night. I never asked how."
 			}
 		},
 		"hospice": {
@@ -137,7 +137,7 @@
 			"topics": {
 				"The bell below the kiln": "You heard it too? How odd. It’s hanging out beyond the breakers.",
 				"How do you make a map?": "I walk until I’m lost, then I go home and draw the last place I was sure of. The rest is fog, and I leave it as fog. A map that guesses is a story. I sell stories too, but not to people with boots on.",
-				"The northern lagoon": "It keeps its own counsel. Two flat stones on its shore, a long run apart, and the water minds both of them or neither. My mother said it never once listened to one person."
+				"The northern lagoon": "Two flat stones on the shore, a long run apart. They did something once, if two people agreed on it. Nobody’s agreed on it in years."
 			}
 		},
 		"warden": {
@@ -261,7 +261,7 @@
 			"cut": "loom",
 			"size": [0.95, 1.05, 0.95],
 			"look": {"body": "elf", "wool": "3f7f8c", "hair": "20303a", "skin": "d9a98a"},
-			"hello": "I teach the walk of the shallows. If you hear humming, that’s Pip, on the hill. Follow the lanterns north. Don’t hum back.",
+			"hello": "You came over the water. Everybody does. Hardly anybody looks down. I teach the walk of the shallows. If you hear humming, that’s Pip, on the hill. Follow the lanterns north. Don’t hum back.",
 			"topics": {}
 		},
 		"unweaver": {

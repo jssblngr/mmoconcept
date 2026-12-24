@@ -1,6 +1,6 @@
 extends SubViewport
 
-# What would otherwise be drawn for the first time in the middle of play (0.64).
+# What would otherwise be drawn for the first time in the middle of play (0.66).
 #
 # The renderer works out how to draw a kind of thing when it is first drawn, in
 # one go that cannot be cut up or done elsewhere, and once for every sort of

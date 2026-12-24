@@ -1,5 +1,5 @@
 #!/bin/sh
-# What still has to be worked out the first time somebody walks into the hive (docs/playtesting.md, 0.64).
+# What still has to be worked out the first time somebody walks into the hive (docs/playtesting.md, 0.66).
 #   sh tools/firsts.sh [mouth|crack] [bare]
 # Linux with Mesa only: its driver writes down every program it makes. Nothing is remembered between runs.
 # Metres are from the line: at the mouth itself there should be next to none.

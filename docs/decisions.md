@@ -1124,7 +1124,7 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
-## 0.64 · Gawky and the bar
+## 0.66 · Gawky and the bar
 
 **Creator decision, 24 December.** "Instead of kettlewick, call it Frog Lord. It'll be an inside joke with my friends and test group", and "just for the title screen tho". So the heading over the sign-in and the characters says Frog Lord. The town, the server's name and the loading screen keep theirs.
 
