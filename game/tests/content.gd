@@ -47,9 +47,7 @@ func _initialize():
 	# Data agrees with what the code can draw and wear.
 	var Traveler = load("res://traveler.gd")
 	for id in Residents.PEOPLE:
-		check(Traveler.CUTS.has(Residents.PEOPLE[id].cut),"resident cut drawable "+id)
-	for cut in Content.CUTS:
-		check(Traveler.CUTS.has(cut),"known cut "+cut)
+		check(Traveler.Painted.CAST.has(Residents.PEOPLE[id].look.body),"resident drawable "+id)
 	for body in Wardrobe.BODIES:
 		check(Content.names().peoples.has(body),"people name for "+body)
 
@@ -202,6 +200,19 @@ func _initialize():
 	caught(resident_problems,['data/residents.json','resident "quay"','"{netings}"','Did you mean "netting"'],"unknown place")
 	caught(resident_problems,['resident "ash"',Content.ERRAND_TOPIC],"errand topic")
 	caught(resident_problems,['resident "newcomer"','"place" is missing'],"missing place")
+	# Who they are and what they wear (0.61).
+	people.residents.care.look = {"body":"human_g","face":3,"cloth":{"outer":"b99f7d"}}
+	people.residents.host.look = {"body":"human_f","face":2,"beard":7,"cloth":{"outer":"beige","hat":"7a4a26"}}
+	people.residents.loom.look = {"body":"fen_f","cloth":{}}
+	people.residents.guard.erase("look")
+	resident_problems = Content.problems_in("residents",people)
+	caught(resident_problems,['resident "care" look','"human_g"',"halfling_m"],"a body nobody has")
+	caught(resident_problems,['resident "host" look',"beard 7 does not go with this body"],"a beard on a woman")
+	caught(resident_problems,['resident "host" look cloth','"outer" should be a colour'],"a colour in words")
+	caught(resident_problems,['resident "host" look cloth','"hat"'],"cloth that isn't there")
+	caught(resident_problems,['resident "loom" look: face is missing'],"a painted head")
+	caught(resident_problems,['resident "loom" look cloth: "outer" is missing'],"no colour at all")
+	caught(resident_problems,['resident "guard": "look" is missing'],"nobody in particular")
 
 	# Renaming a place reaches residents' words through one edit.
 	var names := raw("names")

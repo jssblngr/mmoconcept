@@ -64,8 +64,13 @@ static func stature(id: String) -> float:
 static func tip(id: String) -> Vector3:
 	return Vector3(-.001,-.082,-.812)*CAST[id].hand
 
-static func figure(id: String) -> Node3D:
+# as_painted is false for a resident, who has pictures of their own (garb.gd).
+static func figure(id: String,as_painted := true) -> Node3D:
 	var model: Node3D = load(FOLDER+id+".glb").instantiate()
+	var bones: Skeleton3D = model.get_node("Traveler/Skeleton3D")
+	bones.set_bone_pose_scale(bones.find_bone("Head"),Vector3.ONE*CAST[id].get("head",1.0))
+	if not as_painted:
+		return model
 	var skin := StandardMaterial3D.new()
 	skin.albedo_texture = load(FOLDER+id+"_color.jpg")
 	skin.normal_enabled = true
@@ -73,9 +78,7 @@ static func figure(id: String) -> Node3D:
 	skin.roughness = .85
 	skin.metallic_specular = .3
 	skin.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var bones: Skeleton3D = model.get_node("Traveler/Skeleton3D")
 	bones.get_node("Outfit").set_surface_override_material(0,skin)
-	bones.set_bone_pose_scale(bones.find_bone("Head"),Vector3.ONE*CAST[id].get("head",1.0))
 	return model
 
 # The figure's own picture with a resident's wool, hair and skin (0.58). look is

@@ -19,20 +19,16 @@ const Folk = preload("res://folk.gd")
 const SIGHT := 30.0
 const FACING := 3.4     # a resident standing still turns to you this near
 
-# Whose body it is, before the actor joins the tree.
+# Who it is, before the actor joins the tree.
 static func likeness(actor,id: String):
-	var person: Dictionary = Residents.PEOPLE[id]
-	actor.look = person.get("look",[])
-	actor.suit(person.cut)
+	actor.play(Residents.PEOPLE[id].look)
 
 # How a resident looks, here and in the conversation window alike. The actor
 # must already be in the tree.
 static func figure(actor,id: String):
 	var person: Dictionary = Residents.PEOPLE[id]
-	actor.beard = id in ["host","master"]
-	actor.look = person.get("look",[])
 	var wears: Dictionary = person.get("wears",{})
-	actor.dress(person.cut,wears.get("Head",""),wears.get("Shirt","npc"),wears.get("Pants",""),wears.get("Boots",""))
+	actor.dress("",wears.get("Head",""),wears.get("Shirt","npc"),wears.get("Pants",""),wears.get("Boots",""))
 	if person.get("kit",""):
 		Kit.equip(actor,person.kit)
 	actor.scale = person.size

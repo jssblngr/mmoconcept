@@ -3,12 +3,13 @@ extends Node3D
 const Character = preload("res://character.gd")
 const Painted = preload("res://painted.gd")
 const Guise = preload("res://guise.gd")
+const Garb = preload("res://garb.gd")
 const CLIPS = ["Idle","Walk","Run","Hit","Swing","Fall"]
-# Two kinds of figure. Travellers, and residents who are human, are painted
-# (painted.gd): one figure each, body and clothes together, with its own clips.
-# The other residents are dressed from pieces (character.gd): a body is bound to
-# one skeleton, and the model of that skeleton carries its clips (RIGS). An elf
-# is that rig drawn taller; halflings and dwarves have their own.
+# Two kinds of figure. Travellers and residents are painted (painted.gd): one
+# figure each, body and clothes together, with its own clips. The character studio
+# still has those dressed from pieces (character.gd): a body is bound to one
+# skeleton, and the model of that skeleton carries its clips (RIGS). An elf is that
+# rig drawn taller; halflings and dwarves have their own.
 const PERSON := "human_m"    # who a figure is until told otherwise
 var model: Node3D
 var body := PERSON
@@ -74,7 +75,7 @@ func mount():
 		glow_strength = 0.0
 	rig = "" if painted else Character.RIGS[body]
 	if painted:
-		model = Painted.figure(painted)
+		model = Painted.figure(painted,garb.is_empty())
 	else:
 		model = Character.BODIES[rig].instantiate()
 		model.scale = Vector3.ONE*Character.DRAW[body]
@@ -88,7 +89,8 @@ func mount():
 	if painted:
 		if Painted.has_cape(painted):
 			cape_cloth = Painted.cape(painted,skeleton)
-		if Painted.has_hood(painted):
+		# Residents never raise theirs, so nothing is loaded for it.
+		if garb.is_empty() and Painted.has_hood(painted):
 			hood_cloth = Painted.hood(painted,skeleton)
 		if Painted.has_mantle(painted):
 			mantle_cloth = Painted.mantle(painted,skeleton)
@@ -121,7 +123,7 @@ func mount():
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	tree.active = true
 	if painted:
-		Guise.wear(skeleton,painted,guise)
+		colour_in()
 		for item in held:
 			carry(held[item],item)
 	show_stone(stone)
@@ -410,9 +412,8 @@ func show_dagger(shown: bool):
 			blade.layers = 2
 	dagger.visible = shown
 
-# Wearable cuts by mantle id. Residents' own cuts keep their names for the map.
-const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide",
-	"host": "", "factor": "", "care": "Fern", "loom": "Tide", "reed": "Dusk"}
+# Wearable cuts by mantle id.
+const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide"}
 # Mantle wool and trim. A hood is cut from the same cloth.
 const MANTLES = {"Bracken":["413824","c78635"], "Aster":["4c2928","cea061"],
 	"Stars":["4b2c34","dba453"], "Rust":["994721","e7ad67"],
@@ -422,10 +423,7 @@ const MANTLES = {"Bracken":["413824","c78635"], "Aster":["4c2928","cea061"],
 	"Dusk": ["59387c","f9d390"], "Tide": ["247f8b","e3ad50"]}
 # The Healer's white is unbleached well linen: pale, never paper white.
 const LINEN := "eee7d6"
-# Residents: wool, hair, skin, and body.
-const RESIDENTS = {"host": ["994229","dbb384","a55836","human_m"], "loom": ["974160","332023","864528","human_f"],
-	"reed": ["343149","b9b6ac","d9b494","elf"], "factor": ["be8732","734329","d79158","human_m"],
-	"care": ["d4c990","c5bda4","ad6241","human_f"]}
+# Skin and hair of the bodies made of pieces.
 const LOOKS = {"elf": {"skin":"d9a98a","hair":"aaa49a"},
 	"halfling_m": {"skin":"d39a76","hair":"7a4a26"}, "halfling_f": {"skin":"e0ab8c","hair":"a8552a"},
 	"dwarf_m":{"skin":"c48a68","hair":"78361e"}, "dwarf_f":{"skin":"b87656","hair":"472330"}}
@@ -614,11 +612,8 @@ func preview_fern(mode: int):
 # What the character is wearing, by piece. Tests and the healing glow read this.
 var wearing: Array = []
 var hooded := false
-# Residents may wear a beard; a character creator would set this too.
-var beard := false
-# A resident's own colours and body ([wool, hair, skin, body]), from
-# residents.json look (0.40). Empty: the cut's usual colours.
-var look: Array = []
+# The cloth a resident wears, in colours of their own (garb.gd). Empty for a traveller.
+var garb := {}
 
 func outfit_from(book):
 	var w = book.worn
@@ -632,6 +627,7 @@ func set_body(next: String,plain := false):
 		return
 	# Somebody else, as painted until told otherwise.
 	guise = []
+	garb = {}
 	shape(next,pieces)
 	var again := attire
 	attire = []
@@ -645,7 +641,22 @@ func set_guise(next: Array):
 	if next==guise:
 		return
 	guise = next.duplicate()
-	if painted and skeleton and own_look(attire[0] if attire else "").is_empty():
+	if painted and skeleton:
+		colour_in()
+
+# Somebody the game has made up (content.gd build_look): their body, who they are and
+# what they wear. Best before they join the tree, so that nothing is loaded twice.
+func play(look: Dictionary):
+	set_body(look.body)
+	guise = look.guise.duplicate()
+	garb = look.cloth
+	if painted and skeleton:
+		colour_in()
+
+func colour_in():
+	if garb:
+		Garb.wear(skeleton,painted,guise,garb)
+	else:
 		Guise.wear(skeleton,painted,guise)
 
 func shape(next: String,plain := false):
@@ -666,28 +677,11 @@ func shape(next: String,plain := false):
 			show_stone(stone)
 			fit_stone()
 
-func own_look(cut: String) -> Array:
-	return look if look and cut!="" else RESIDENTS.get(cut,[])
-
-# The body a resident's cut calls for. Before they are in the tree this saves
-# bringing in a model only to change it. Those who are not human are still made
-# of pieces.
-func suit(cut: String):
-	var resident := own_look(cut)
-	if not resident:
-		return
-	var plain: bool = Character.BODIES.has(resident[3])
-	if body!=resident[3] or plain!=(painted==""):
-		shape(resident[3],plain)
-
 func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=false, explicit_dyes:=false):
 	var next := [cut,head,shirt,pants,boots,hood,explicit_dyes]
 	if attire==next:
 		return
 	attire = next
-	var resident := own_look(cut)
-	if resident and not fern_preview:
-		suit(cut)
 	if painted:
 		wearing = ["Painted"]
 		hooded = false
@@ -697,11 +691,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		hold("Sword",armed or busy,busy)
 		if armed and torch_hand!="Right":
 			wearing.append(weapon)
-		if resident:
-			Guise.wear(skeleton,painted,[])
-			skeleton.get_node("Outfit").material_override = Painted.dyed(painted,resident)
-		else:
-			Guise.wear(skeleton,painted,guise)
+		colour_in()
 		return
 	# The trial FBX includes its clothing. Keep the real equipment for the return trip.
 	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
@@ -747,21 +737,13 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		names.append(mantle)
 		palette.mantle = MANTLES[mantle][0]
 		palette.mantle_trim = MANTLES[mantle][1]
-	if resident:
-		# Residents wear their own wool: the mantle if they have one, else the shirt.
-		if mantle:
-			palette.mantle = resident[0]
-		else:
-			top = Color(resident[0])
-		palette.hair = resident[1]
-		palette.skin = resident[2]
 	hooded = (hood or (trial_hood and cut=="")) and mantle!=""
 	if hood_motion and not hooded:
 		hood_motion.active=false
 	names.append("Hood" if hooded else "Hair")
 	if style in ["Zo","Cairn"] and preview_cuffs:
 		names.append("Cuffs")
-	if style=="Bracken" or (beard or body=="dwarf_m") and Character.has_piece(body,"Beard"):
+	if style=="Bracken" or body=="dwarf_m" and Character.has_piece(body,"Beard"):
 		names.append("Beard")
 	if shirt!="npc" and torch_hand!="Right" and not tool and not bow and not blade_stowed and not drawing_blade and (not fern_preview or Fern.can_show("Sword",1.0)):
 		names.append("Sword")

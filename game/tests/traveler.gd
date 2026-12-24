@@ -24,10 +24,7 @@ func run():
 		check_fern(mode)
 	for cut in Traveler.CUTS:
 		print("Garment ",cut)
-		if cut in ["host","loom","factor","care"]:
-			check_neighbor(cut)
-		else:
-			check_cut(cut)
+		check_cut(cut)
 	for body in ["halfling_m","halfling_f"]:
 		for cut in ["","ember","dusk"]:
 			print(body," garment ",cut)
@@ -84,33 +81,13 @@ func check_ears(face: Array,hood: Array,dressed: Array,label: String):
 				break
 		check(covered,"cloth outside ear on "+label)
 
-# A human resident is one of the two painted figures in their own colours.
-func check_neighbor(cut: String):
-	var actor := Traveler.new()
-	root.add_child(actor)
-	actor.dress(cut,"")
-	var colours: Array = Traveler.RESIDENTS[cut]
-	check(actor.painted==colours[3] and actor.wearing==["Painted"],"painted neighbor "+cut)
-	var paint = actor.skeleton.get_node("Outfit").material_override
-	check(paint is ShaderMaterial and paint.get_shader_parameter("wool").is_equal_approx(Color(colours[0])),"own colours "+cut)
-	var other := Traveler.new()
-	root.add_child(other)
-	other.dress(cut,"")
-	check(other.skeleton.get_node("Outfit").material_override==paint,"one paint between two "+cut)
-	other.free()
-	for clip in Traveler.CLIPS:
-		check(actor.player.has_animation(clip),clip)
-	actor.dress("","","flax")
-	check(actor.skeleton.get_node("Outfit").material_override==null,"a traveller keeps the painter's colours")
-	actor.free()
-
-# Residents who are not human are the only ones still dressed in pieces (0.58).
+# The bodies made of pieces, which only the character studio still wears (0.61).
 func check_cut(cut: String, body := "elf"):
 	var actor := Traveler.new()
 	root.add_child(actor)
 	actor.set_body(body,true)
 	actor.dress(cut,"")
-	check(actor.body==("elf" if cut=="reed" else body),"body")
+	check(actor.body==body,"body")
 	if cut in ["","ember","fern","tide","dusk"]:
 		actor.dress(cut,"crown","white","oat","surf",cut!="")
 		check(("Circlet" in actor.wearing)==(cut=="") and actor.hooded==(cut!=""),"headwear")

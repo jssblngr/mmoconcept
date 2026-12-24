@@ -1,0 +1,223 @@
+# Who the residents are, and everybody aboard (0.61: data/residents.json, voyage.json, garb.gd,
+# headgear.gd). From game: godot --headless -s tests/cast.gd
+extends SceneTree
+
+const Residents = preload("res://residents.gd")
+const Neighbors = preload("res://neighbors.gd")
+const Traveler = preload("res://traveler.gd")
+const Content = preload("res://content.gd")
+const Guise = preload("res://guise.gd")
+const Garb = preload("res://garb.gd")
+const Headgear = preload("res://headgear.gd")
+const PEOPLES := ["human","elf","dwarf","halfling","zo","thoom","fen"]
+const NEAR := 40.0        # two who may stand this near each other never share a face
+var checks := 0
+var failures := 0
+
+func _initialize():
+	run.call_deferred()
+
+func check(ok: bool,label: String):
+	checks += 1
+	if not ok:
+		failures += 1
+		printerr("FAIL ",label)
+
+func run():
+	var aboard := {}
+	var trip: Dictionary = Content.data("voyage")
+	aboard["captain"] = trip.captain.look
+	aboard["barber"] = trip.barber.look
+	for id in trip.people:
+		for sex in ["m","f"]:
+			aboard[id+" "+sex] = trip.people[id].look[sex]
+	who_they_are(aboard)
+	who_stands_together()
+	what_they_wear()
+	await how_they_are_made(aboard)
+	hats()
+	await process_frame
+	print("Cast checks, ",checks," in all, failures = ",failures)
+	quit(1 if failures else 0)
+
+func who_they_are(aboard: Dictionary):
+	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/residents.json")).residents
+	var count := {}
+	var women := 0
+	for id in Residents.PEOPLE:
+		var look: Dictionary = Residents.PEOPLE[id].look
+		check(raw[id].look.has("face") and look.guise[Guise.FACE]>0,id+" has a new head")
+		check(Guise.tidy(look.body,look.guise)==look.guise,id+" could have been chosen at the barber's")
+		for i in Guise.FIELDS.size():
+			check(look.guise[i]==int(raw[id].look.get(Guise.FIELDS[i],0)),"%s: %s is as written" % [id,Guise.FIELDS[i]])
+		var size: Vector3 = Residents.PEOPLE[id].size
+		check(size.x>=.9 and size.x<=1.12 and size.y>=.94 and size.y<=1.06,id+" is no stretched figure")
+		count[Guise.people(look.body)] = count.get(Guise.people(look.body),0)+1
+		women += int(look.body.ends_with("_f"))
+	print("Residents by people ",count,", women ",women," of ",Residents.PEOPLE.size())
+	for people in PEOPLES:
+		check(count.get(people,0)>=5 and count.get(people,0)<=9,"a fair share are "+people)
+	check(absi(women*2-Residents.PEOPLE.size())<=5,"about as many women as men")
+	for who in aboard:
+		check(aboard[who].guise[Guise.FACE]>0 and Guise.tidy(aboard[who].body,aboard[who].guise)==aboard[who].guise,"aboard, "+who+" has a new head")
+	for sex in ["m","f"]:
+		var faces := {}
+		for who in aboard:
+			if who in ["captain","barber"] or who.ends_with(" "+sex):
+				faces[aboard[who].body+str(aboard[who].guise[Guise.FACE])] = who
+		check(faces.size()==9,"nine faces aboard, when they are "+sex)
+
+# Everywhere each may stand: their home, and the spots of their day.
+func who_stands_together():
+	var routines: Dictionary = Content.data("routines")
+	var places := {}
+	for id in Residents.PEOPLE:
+		places[id] = [Residents.PEOPLE[id].home]
+	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/routines.json"))
+	for id in raw.residents:
+		for stretch in raw.residents[id]:
+			for spot in stretch.at:
+				if spot!="home":
+					places[id].append(Vector2(raw.spots[spot][0],raw.spots[spot][1]))
+	check(not routines.is_empty() and not places.is_empty(),"their days are known")
+	var ids: Array = Residents.PEOPLE.keys()
+	var heads := {}
+	var pairs := 0
+	for i in ids.size():
+		var a: Dictionary = Residents.PEOPLE[ids[i]].look
+		var head: String = a.body+str(a.guise[Guise.FACE])
+		check(not heads.has(head),"nobody anywhere has the face of %s, but %s has" % [ids[i],heads.get(head,"")])
+		heads[head] = ids[i]
+		for j in range(i+1,ids.size()):
+			if not places[ids[i]].any(func(p): return places[ids[j]].any(func(q): return p.distance_to(q)<NEAR)):
+				continue
+			pairs += 1
+			var b: Dictionary = Residents.PEOPLE[ids[j]].look
+			check(a.body!=b.body or a.guise[Guise.FACE]!=b.guise[Guise.FACE],"%s and %s stand together and share a face" % [ids[i],ids[j]])
+			var troop: bool = Residents.PEOPLE[ids[i]].has("kit") and Residents.PEOPLE[ids[j]].has("kit")
+			check(troop or a.cloth.outer!=b.cloth.outer,"%s and %s stand together in the same cloth" % [ids[i],ids[j]])
+	print(pairs," pairs of residents may meet")
+	# Every village has most of the seven peoples in it.
+	for village in {"Pebblewick":["care","master","guard","captain","spring","hospice","host","factor","loom","bonesetter","drillmaster","hollow","fletcher"],
+			"the toll":["tollkeeper","tollcaptain","tollspear","tollshield","tollbow","millwright"],"the fort":["sergeant","armourer","quartermaster","fortshield","fortbow"],
+			"Cedarhearth":["sawyer","alewife","watchman","logboss"]}.values():
+		var kinds := {}
+		for id in village:
+			kinds[Guise.people(Residents.PEOPLE[id].look.body)] = true
+		check(kinds.size()>=mini(village.size()-1,6),"a mix of peoples among "+", ".join(village))
+
+func what_they_wear():
+	var troop := {}
+	for id in Residents.PEOPLE:
+		var person: Dictionary = Residents.PEOPLE[id]
+		var cloth: Dictionary = person.look.cloth
+		var was: Array = Garb.painted()[person.look.body]
+		check(cloth.has("outer") and Color(cloth.outer).to_html(false)!=Color(was[0][0],was[0][1],was[0][2]).to_html(false),id+" does not wear a traveller's colours")
+		if person.has("kit"):
+			troop[cloth.outer+cloth.third] = true
+			check(not cloth.has("hat") and not Headgear.skull(person.look.body,person.look.guise[Guise.FACE]).is_empty(),id+" can wear the helm")
+	check(troop.size()==1,"the soldiers are dressed as one troop")
+
+func how_they_are_made(aboard: Dictionary):
+	var most := 0
+	var everyone := {}
+	for id in Residents.PEOPLE:
+		everyone[id] = Residents.PEOPLE[id].look
+	everyone.merge(aboard)
+	var state := preload("res://player.gd").new()
+	for id in everyone:
+		var actor := Traveler.new()
+		if Residents.PEOPLE.has(id):
+			Neighbors.likeness(actor,id)
+			root.add_child(actor)
+			Neighbors.figure(actor,id)
+		else:
+			actor.play(everyone[id])
+			root.add_child(actor)
+		var look: Dictionary = everyone[id]
+		var bones: Skeleton3D = actor.skeleton
+		check(actor.painted==look.body and Guise.Face.worn(bones)==look.guise[Guise.FACE],id+" is who they should be")
+		var figure: MeshInstance3D = bones.get_node("Outfit")
+		var paint: ShaderMaterial = figure.get_surface_override_material(0)
+		check(paint and figure.material_override==null and paint.shader.resource_path.ends_with("painted_garb.gdshader"),id+" wears cloth of their own")
+		check(actor.hood_cloth==null,id+" has no hood nobody will raise")
+		# Theirs are the small pictures. The hair and beard sheets are everybody's.
+		for piece in ["Outfit","Face","Mend"]:
+			var part: MeshInstance3D = bones.get_node_or_null(piece)
+			if not part:
+				continue
+			var m: ShaderMaterial = part.material_override if part.material_override else part.get_surface_override_material(0)
+			for uniform in ["picture","relief","look","pattern","cloth"]:
+				var picture = m.get_shader_parameter(uniform)
+				check(picture==null or picture.resource_path.begins_with(Garb.FOLK),"%s: the small %s on their %s" % [id,uniform,piece])
+		var triangles := 0
+		for part in actor.find_children("*","MeshInstance3D",true,false):
+			if part.is_visible_in_tree() and part.mesh:
+				for s in part.mesh.get_surface_count():
+					var index = part.mesh.surface_get_arrays(s)[Mesh.ARRAY_INDEX]
+					triangles += (index.size() if index else part.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX].size())/3
+		most = maxi(most,triangles)
+		check(triangles<30000,"%s has %d triangles" % [id,triangles])
+		var hatted: bool = look.cloth.has("hat") or Residents.PEOPLE.has(id) and Residents.PEOPLE[id].has("kit")
+		check(bones.has_node("Headgear")==hatted,id+" has a hat only if they should")
+		check(bones.has_node("Apron")==look.cloth.has("apron"),id+" has an apron only if they should")
+		if hatted:
+			var hair: MeshInstance3D = bones.get_node_or_null("Hair")
+			check(hair==null or hair.get_blend_shape_value(0)==1.0 and hair.mesh.has_meta("rim"),id+" has hair under the hat, and as it was below the rim")
+			var jewel = bones.get_node_or_null("Ornament")
+			check(jewel==null or not jewel.is_visible_in_tree(),id+" has nothing in the hair under it")
+		# Again, as the conversation window has them, for nothing.
+		if id in ["care","moonwright","alewife","sergeant"]:
+			var twin := Traveler.new()
+			Neighbors.likeness(twin,id)
+			root.add_child(twin)
+			Neighbors.figure(twin,id)
+			check(twin.skeleton.get_node("Outfit").get_surface_override_material(0)==paint,id+" is the same picture in the window")
+			check(twin.skeleton.get_node("Face").material_override==bones.get_node("Face").material_override,id+" has the same face there")
+			twin.free()
+		# They walk, turn, are mended and put what they hold away.
+		for i in 6:
+			actor.pose(Vector2(.02,.02),1/60.0,state,false)
+		check(bones.get_bone_global_pose(bones.find_bone("Head")).is_finite(),id+" walks")
+		actor.free()
+	print("The most triangles on one of them ",most)
+	await process_frame
+	# A traveller after a resident on the same figure is as painted, at full size.
+	var one := Traveler.new()
+	one.play(Residents.PEOPLE.care.look)
+	root.add_child(one)
+	one.set_body("human_f")
+	one.play(Residents.PEOPLE.host.look)
+	one.set_body("human_f")
+	var skin = one.skeleton.get_node("Outfit").get_surface_override_material(0)
+	check(one.garb.is_empty() and skin is StandardMaterial3D and skin.albedo_texture.get_width()==2048,"a traveller keeps the painter's colours and the large pictures")
+	one.free()
+
+# Every hat goes over every skull, and over the hair drawn in beneath it.
+func hats():
+	for body in Guise.LISTS.faces:
+		if Guise.people(body)=="thoom":
+			check(Headgear.skull(body,1).is_empty(),"a Frosk has eyes where a hat would go")
+			continue
+		for face in range(1,Guise.LISTS.faces[body].size()+1):
+			var skull: Array = Headgear.skull(body,face)
+			var source: Node3D = load(Guise.Face.FACES+"%s_%d.glb" % [body,face]).instantiate()
+			var head: MeshInstance3D = source.find_children("*","MeshInstance3D",true,false)[0]
+			var arrays := head.mesh.surface_get_arrays(0)
+			var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var each: int = arrays[Mesh.ARRAY_BONES].size()/points.size()
+			var ears := range(head.skin.get_bind_count()).filter(func(i): return head.skin.get_bind_name(i).begins_with("Ear"))
+			var out := 0.0
+			for i in points.size():
+				var p := points[i]
+				# A Minou's ears stand up through the crown. An Alder's go through the brim, below this.
+				if p.y<=skull[1]-.06 or range(each).any(func(k): return arrays[Mesh.ARRAY_WEIGHTS][i*each+k]>.01 and arrays[Mesh.ARRAY_BONES][i*each+k] in ears):
+					continue
+				out = maxf(out,Vector2((p.x-skull[0])/(skull[3]+Headgear.ROOM),(p.z-skull[2])/(skull[4]+Headgear.ROOM)).length())
+				out = maxf(out,1.0+(p.y-skull[1]-Headgear.ROOM)*10.0 if p.y>skull[1]+Headgear.ROOM else 0.0)
+			check(out<=1.0,"%s %d fits into a hat (%.2f)" % [body,face,out])
+			source.free()
+			for hat in Headgear.HATS:
+				var made: ArrayMesh = Headgear.made(skull,hat,["8a7a60","7a2f26"])
+				check(made.get_surface_count()==1 and made.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()/3<900,"%s, %s is small" % [body,hat])
+

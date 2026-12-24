@@ -1,0 +1,97 @@
+extends SceneTree
+# Pictures of residents as the game draws them (neighbors.gd, garb.gd). Run by npc_shot.sh.
+# args: jobs.json out.png. A job: {"id": a resident, "body": or a body, "guise": [ten numbers],
+#   "cloth": {...}, "over": [...], "kit": "spear", "turn": 200, "view": "full", "head", "talk" or "play",
+#   "clip": "Walk", "at": .3, "bare": true for a figure as painted}. Everything but id or body is optional.
+const Traveler = preload("res://traveler.gd")
+const Neighbors = preload("res://neighbors.gd")
+const Residents = preload("res://residents.gd")
+
+func _init():
+	go()
+
+func go():
+	await process_frame
+	var a := OS.get_cmdline_user_args()
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(a[0]))
+	var wide := int(d.get("wide",d.get("cell",400)))
+	var tall := int(d.get("tall",d.get("cell",400)))
+	var cols := int(d.get("cols",5))
+	var vp := SubViewport.new()
+	vp.size = Vector2i(wide,tall)
+	vp.own_world_3d = true
+	vp.msaa_3d = Viewport.MSAA_4X
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(vp)
+	var env := WorldEnvironment.new()
+	env.environment = Environment.new()
+	env.environment.background_mode = Environment.BG_COLOR
+	env.environment.background_color = Color(d.get("back","33474a"))
+	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.environment.ambient_light_color = Color("dfe6ee")
+	env.environment.ambient_light_energy = .75
+	vp.add_child(env)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-35,25,0)
+	sun.light_energy = .9
+	vp.add_child(sun)
+	var cam := Camera3D.new()
+	vp.add_child(cam)
+	cam.current = true
+	var still = preload("res://player.gd").new()
+	var sheet := Image.create_empty(cols*wide,ceili(d.items.size()/float(cols))*tall,false,Image.FORMAT_RGB8)
+	var k := 0
+	for it in d.items:
+		var actor := Traveler.new()
+		if it.has("id"):
+			Neighbors.likeness(actor,it.id)
+			vp.add_child(actor)
+			Neighbors.figure(actor,it.id)
+		else:
+			actor.set_body(it.body)
+			actor.guise = it.get("guise",[]).map(func(n): return int(n))
+			vp.add_child(actor)
+			actor.dress("","","npc")
+		actor.time = float(it.get("time",.4))
+		actor.pose(Vector2.ZERO,.02,still,false)
+		if it.has("clip"):
+			# A few steps, so that hair and cloth have settled into the stride.
+			var speed: float = {"Walk":1.55,"Run":5.2}.get(it.clip,0.0)
+			for i in 90:
+				actor.pose(Vector2(0,1)*speed/60.0,1/60.0,still,false)
+		var high: float = actor.stature()*1.8*actor.scale.y
+		var view: String = it.get("view","full")
+		var t := deg_to_rad(float(it.get("turn",25)))
+		var mid := Vector3(0,high*.5,0)
+		var span := 2.45
+		var pitch := deg_to_rad(float(it.get("pitch",4)))
+		if view=="fit":
+			span = high*1.22
+			mid.y = high*.53
+		elif view=="head":
+			var head: Transform3D = actor.skeleton.get_bone_global_pose(actor.skeleton.find_bone("Head"))
+			mid = actor.skeleton.global_transform*head.origin
+			mid.y += .10*float(it.get("lift",1.0))
+			span = float(it.get("span",.50))
+		elif view=="waist":
+			mid.y = high*.72
+			span = high*.62
+		cam.fov = 24
+		if view=="play":
+			# The game's own camera, coast.gd.
+			pitch = deg_to_rad(30)
+			span = 4.0
+		var back := span*.5/tan(deg_to_rad(12))
+		actor.rotation.y = 0.0
+		cam.position = mid+Vector3(sin(t)*cos(pitch),sin(pitch),-cos(t)*cos(pitch))*back
+		cam.look_at(mid)
+		await process_frame
+		await process_frame
+		var im := vp.get_texture().get_image()
+		im.convert(Image.FORMAT_RGB8)
+		sheet.blit_rect(im,Rect2i(0,0,wide,tall),Vector2i((k%cols)*wide,(k/cols)*tall))
+		k += 1
+		vp.remove_child(actor)
+		actor.free()
+	sheet.save_png(a[1])
+	quit()
