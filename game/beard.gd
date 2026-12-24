@@ -16,13 +16,23 @@ const STUBBLE := 2
 # how much shows in the skin beneath: on the lip, the chin, the jaw and the throat.
 const STYLES := {
 	1: {"title": "Clean-shaven", "bodies": MEN, "under": Color(0,0,0,0)},
-	2: {"title": "Stubble", "bodies": MEN, "under": Color(.62,.62,.58,.40)},
+	2: {"title": "Stubble", "bodies": MEN, "under": Color(.85,.85,.80,.55)},
+	3: {"title": "Moustache", "bodies": MEN, "under": Color(.9,0,0,0)},
+	4: {"title": "Goatee", "bodies": MEN, "under": Color(.9,.9,0,0)},
+	5: {"title": "Side whiskers", "bodies": MEN, "under": Color(0,0,.95,.3)},
+	6: {"title": "Trimmed", "bodies": MEN, "under": Color(.95,.95,.95,.85)},
 	7: {"title": "Full", "bodies": MEN, "under": Color(.9,.9,.95,.8)},
+	8: {"title": "Long", "bodies": MEN, "under": Color(.9,.9,.95,.8)},
 	9: {"title": "Two plaits", "bodies": DWARVES, "under": Color(.9,.9,.95,.8)},
+	10: {"title": "Great plait", "bodies": DWARVES, "under": Color(.9,.9,.95,.8)},
+	11: {"title": "Forked", "bodies": DWARVES, "under": Color(.9,.9,.95,.8)},
+	12: {"title": "To the belt", "bodies": DWARVES, "under": Color(.9,.9,.95,.8)},
+	13: {"title": "Ring-bound", "bodies": DWARVES, "under": Color(.9,.9,.95,.8)},
+	14: {"title": "Door knocker", "bodies": DWARVES, "under": Color(.9,.9,.95,.8)},
 }
 
 # What each face arrives with, 1 to 5. The other peoples come as their faces were made.
-const COMES := {}
+const COMES := {"dwarf_m": [9,14,12,13,11]}
 
 # The styles a body can choose, in the order to offer them. 0 is always first.
 static func styles(body: String) -> Array:
@@ -89,7 +99,38 @@ static func wear(rig: Skeleton3D,body: String,face: int,style: int,color: Color)
 	rig.add_child(beard)
 	tuck(rig,rig.get_meta("hooded",false))
 
+# Under a raised hood its sides draw in, so that the cloth can close over them.
 static func tuck(rig: Skeleton3D,away: bool):
 	var beard: MeshInstance3D = rig.get_node_or_null("Beard")
 	if beard:
 		beard.set_blend_shape_value(beard.find_blend_shape_by_name("HoodTuck"),1.0 if away else 0.0)
+
+# A long beard lags behind the head, once a frame after the clip is sampled, as hair does
+# (hair.gd move()). It swings to the sides and lifts off the chest, and never goes into it.
+const STIFF := 120.0
+const DAMP := 11.0
+const REACH := 0.045
+
+static func move(rig: Skeleton3D,travel: Vector2,yaw: float,dt: float):
+	var beard: MeshInstance3D = rig.get_node_or_null("Beard")
+	if beard==null:
+		return
+	var was: Dictionary = beard.get_meta("motion",{})
+	var at := rig.get_bone_global_pose(rig.find_bone("Head"))*Vector3(0,-.05,-.08)
+	if was.is_empty() or dt<=0. or dt>.16 or travel.length()>dt*12.:
+		beard.set_meta("motion",{"at": at,"yaw": yaw,"speed": Vector3.ZERO,"off": Vector3.ZERO,"rate": Vector3.ZERO})
+		beard.set_instance_shader_parameter("swing",Vector3.ZERO)
+		return
+	var turn := clampf(angle_difference(was.yaw,yaw)/dt,-7.,7.)
+	var speed: Vector3 = Vector3(travel.x,0,-travel.y).rotated(Vector3.UP,-yaw)/dt+(at-was.at)/dt+Vector3(at.z,0,-at.x)*turn
+	speed = was.speed.lerp(speed,1.-exp(-dt*24.))
+	var pull: Vector3 = (((speed-was.speed)/dt).limit_length(22.)*.55+speed*.9)*Vector3(1,.35,1)
+	var off: Vector3 = was.off
+	var rate: Vector3 = was.rate
+	var steps := ceili(dt*120.)
+	for i in steps:
+		rate += (-pull-off*STIFF-rate*DAMP)*(dt/steps)
+		off = (off+rate*(dt/steps)).limit_length(REACH)
+	off.z = minf(off.z,.002)
+	beard.set_meta("motion",{"at": at,"yaw": yaw,"speed": speed,"off": off,"rate": rate})
+	beard.set_instance_shader_parameter("swing",off)

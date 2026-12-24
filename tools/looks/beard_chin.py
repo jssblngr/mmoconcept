@@ -152,13 +152,19 @@ class Chin:
         p, t = self.cloth["p"], self.cloth["t"]
         self.tree = BVHTree.FromPolygons(p.tolist(), t.tolist())
         chin = self.mean[int(.324 * G), G // 2, :3]
+        # And whichever of the five has the thickest neck.
+        q, f, n = [p], [t], len(p)
+        for hp, ht in self.heads:
+            q.append(hp), f.append(ht[(hp[ht][..., 1] < chin[1] - .022).all(1)] + n)
+            n += len(hp)
+        chest = BVHTree.FromPolygons(np.vstack(q).tolist(), np.vstack(f).tolist())
         self.cell = .005
         self.x0, self.y0 = self.mid - .20, chin[1] - .55
         nx, ny = 81, 124
         z = np.full((ny, nx), np.nan)
         for i in range(ny):
             for j in range(nx):
-                hit = self.tree.ray_cast(Vector((self.x0 + j * self.cell, self.y0 + i * self.cell, chin[2] - .5)), Vector((0, 0, 1)), 1.)
+                hit = chest.ray_cast(Vector((self.x0 + j * self.cell, self.y0 + i * self.cell, chin[2] - .5)), Vector((0, 0, 1)), 1.)
                 if hit[0] is not None:
                     z[i, j] = hit[0].z
         gone = np.isnan(z)
