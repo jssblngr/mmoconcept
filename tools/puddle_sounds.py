@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the steps in a puddle, game/audio/weather/step_wet_*.ogg.
 
-    python3 tools/puddle_sounds.py          the kit the game uses
-    python3 tools/puddle_sounds.py light    or light, full or deep
+    python3 tools/puddle_sounds.py          the light kit, which the game uses
+    python3 tools/puddle_sounds.py full     or another: light, full or deep
 
 Real splashes, cut into single footsteps. Three sets made from noise came
 before: a slap that did not splash, one that played a tune, and one that sounded
@@ -92,4 +92,4 @@ def main(kit):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "full")
+    main(sys.argv[1] if len(sys.argv) > 1 else "light")
