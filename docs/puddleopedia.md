@@ -52,6 +52,7 @@ Read on 24 December 2026 at the creator's request: [Zodiac Symbols](https://pudd
 - **Verified.** Twelve constellations divide the year. In order: Rat, Cat, Healer, Foxweir, Rooster, Warrior, Pig, Centaur, Mystic, Ruknee, Shredders, Ancient. Each page numbers its figure, gives it an opposite six places on, and shows a small chart of its stars and the lines between them. A foxweir is a red fox-like creature, a ruknee looks like a shaggy maned beast, and shredders are biting fish.
 - **Not stated.** How long each lasts, which season it falls in, or how the real sky moves. The pages say that the signs rise with the Sun, and mention rumours of lost lunar and terrestrial zodiacs.
 - **No longer in the game.** For part of 24 December 2026 the order and the star charts, measured from those pictures, were in [zodiac.json](../game/data/zodiac.json). They were [taken out the same day](decisions.md#24-december--clan-lords-own-work-taken-out) at the creator's wish. The personal names, stories and pictures were never copied. [Choices](decisions.md#059--seasons-weather-and-the-turning-sky)
+- **What is there now is ours.** The creator chose [twelve others](decisions.md#24-december--earth-sun-and-moon) the same day, with their own patterns, order and stories. They stand in the seasons, which Clan Lord's page doesn't mention.
 
 ## Obtaining a private reading copy
 
