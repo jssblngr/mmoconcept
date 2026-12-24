@@ -341,7 +341,7 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 | File | Role |
 | --- | --- |
 | [clock.gd](../game/clock.gd) | The hour, moon, month, season and `day`, a count of world days since 1970. Months begin at the new moon |
-| [zodiac.json](../game/data/zodiac.json) | The figures: names, stars and lines. How many there are sets the length of the year |
+| [zodiac.json](../game/data/zodiac.json) | The twelve months, and a figure for each: its stars and the lines between them. How many months are listed sets the length of the year |
 | [weather.gd](../game/weather.gd) | The weather itself, and every rule that depends on it: cold, snow, ice, torches, leaves |
 | [trails.gd](../game/trails.gd) | Snow trodden into paths |
 | [motion.gd](../game/motion.gd) | `underfoot`, `footing`, `frozen`: walking in it. `thaw`, `ashore`: being fetched from a lake |
@@ -365,13 +365,22 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 
 **Paths.** A byte for each square metre, in patches of 16 m, at most 3,000 of them. A walker's stride packs four cells. `news` lists what one traveller has yet to hear within two patches, and `S_TRAILS` sends that three times a second. What they leave behind is told as gone, so a client never keeps an old one. The server alone lays them.
 
-**Stars.** One sphere, turned by a single rotation about the pole: 337 turns in 336 days. The figures and the plain stars are fixed to it, so nothing can drift apart. `fixed(sign)` works backwards from where a figure should stand on its first midnight.
+**Stars.** One sphere, turned by a single rotation about the pole: 337 turns in 336 days. The figures and the plain stars are fixed to it, so nothing can drift apart. `fixed(sign)` works backwards from where a figure should stand on its first midnight. A month with no stars draws nothing.
+
+**The plain stars** are a list too, since 24 December: `ordinary()` in star_signs.gd, about 6,440 of them in one mesh, made at start in about 40 ms. Before, sky.gdshader worked them out for every pixel from a sum that graphics chips round differently. Now each star's place and brightness come from its own number through `lot()`, in whole numbers, on the processor, so everybody has the same ones and no star depends on another. [stars.gdshader](../game/art/stars.gdshader) can only dim them: by dusk and moonlight (`clearness()`), haze, cloud and the moon standing before them, the faint first. The sky and the stars read the same thin clouds from [high_cloud.gdshaderinc](../game/art/high_cloud.gdshaderinc). A star could be added later without moving any other. `tests/weather.gd` keeps the sum of all the numbers and fails if anybody's sky would change.
+
+**Spoiler: a new star for whoever departs** (0.60.1, protocol 55). [new_stars.gd](../game/new_stars.gd), lit from one line in `Services.depart`, so whatever departing becomes can light one the same way. Nothing in the game may ever say so: no log line, resident or player's page.
+- *What it is.* Three whole numbers: two for its place on the sphere and the minute of the world it comes out. After a departure by day that is dusk. By night it is 20 to 60 seconds later, over about 25 seconds. It goes at the dawn after its second night. A night with less than an hour or so left doesn't count.
+- *Where.* It crosses the usual view 5° to 17.5° up, within two hours of its first midnight, whatever the month. So each is in that view, in the dark, for an hour or more each night. New stars keep 1.5° apart, and closer once it is crowded; at most 400, oldest out first.
+- *Who knows.* The server keeps them in `sky.json` in world-data, without names. `S_SKY` holds eight bytes a star, all that are out, sorted by place, on arrival and when the list changes. A client hears of a star only once it is out. Somebody who reads the network at night could still notice that one follows a departure, as anybody looking up could. Solo play keeps its own `sky.json` beside the save.
+
+**Names of months** are for the solo panel. `Weather.describe()` numbers them, because the server's log and console use it.
 
 **Drawing.** Eight shader globals hold it all, set when it changes. Nothing reads the screen back. Rain and snow are one mesh of 2,600 cards moved in the shader. A path is a sheet laid over the ground, one mesh to a patch. Things with plain materials get snow as an overlay, only in tiles where some lies.
 
 **Haze on glowing things.** Rain and snow bring the haze up close. The renderer lays it over a whole card, clear parts too, so a surface that adds its light (flames, sparks, water) lays its own through [mist.gdshaderinc](../game/art/mist.gdshaderinc). Without it a campfire in a snowstorm was a white square. `tests/weather.gd` checks that new ones do the same.
 
-**Arguments** for solo play and a development server: `season=winter` or `season=wolf`, `weather=clear|fair|cloudy|drizzle|storm|thunder`, `snow=30` and `cold=8`. A production server ignores the last three, and nothing sent over the network can set any of them.
+**Arguments** for solo play and a development server: `season=winter` or `month=9` (the first of spring is 0), `weather=clear|fair|cloudy|drizzle|storm|thunder`, `snow=30` and `cold=8`. A production server ignores the last three, and nothing sent over the network can set any of them.
 
 ## 0.59.2 · Puddles and thunder
 

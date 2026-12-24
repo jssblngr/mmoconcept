@@ -151,7 +151,7 @@ func claims():
 	check(b.sail_again() and b.voyage.stage==Wardrobe.STAGES.size()-1 and Wardrobe.choice(b.voyage)=="elf_f","in port, as they were")
 	check(b.land("zo_m") and b.body=="zo_m" and b.glints==had+Wardrobe.CAPTAINS_PAY,"another choice, no more pay")
 	# Kept in a record, and older records read well.
-	b.voyage = {"stage":4,"sex":"f","people":"fen","rats":3,"guise":[0,2,0,0,0,0,5,0,0,0]}
+	b.voyage = {"stage":4,"sex":"f","people":"fen","rats":3,"guise":[3,2,0,0,0,0,5,0,0,0]}
 	var copy := Wardrobe.new()
 	copy.restore_record(bytes_to_var(var_to_bytes(b.record())))
 	check(copy.voyage==b.voyage and copy.blade=="Dagger" and copy.sailed,"kept in a record")
@@ -363,7 +363,7 @@ func solo():
 	check(v.mirror.visible and v.mirror.body=="elf_f" and not v.parley.visible and v.engaged(),"in front of the glass")
 	v.mirror.choose(Guise.SKIN,13)
 	v.mirror.choose(Guise.TONE,11)
-	check(scene.hero.guise==[0,13,0,11,0,0,0,0,0,0] and v.trip.guise==scene.hero.guise,"what they pick is what they are")
+	check(scene.hero.guise==[1,13,0,11,0,0,0,0,0,0] and v.trip.guise==scene.hero.guise,"what they pick is what they are")
 	var press := InputEventKey.new()
 	press.pressed = true
 	press.keycode = KEY_E
@@ -598,9 +598,9 @@ func solo():
 	scene.refresh()
 	for i in 20: await physics_frame
 	check(scene.hero.body=="cloaked","hooded again")
-	scene.land_as("fen_f",[0,9,0,0,0,0,3,11,0,0])
+	scene.land_as("fen_f",[2,9,0,0,0,0,3,11,0,0])
 	check(scene.voyage==null and scene.book.body=="fen_f" and scene.hero.painted=="fen_f" and scene.book.glints==purse,"ashore as a fen, not paid twice")
-	check(scene.book.guise==[0,9,0,0,0,0,3,11,0,0] and scene.hero.guise==scene.book.guise and scene.panel.actor.guise==scene.book.guise and scene.panel.actor.body=="fen_f","in a black coat with a white front")
+	check(scene.book.guise==[2,9,0,0,0,0,3,11,0,0] and scene.hero.guise==scene.book.guise and scene.panel.actor.guise==scene.book.guise and scene.panel.actor.body=="fen_f","in a black coat with a white front")
 	check(not scene.fight.archery.bow and scene.fight.archery.LOAN in scene.book.visits,"the bow still theirs to take up")
 	v = null
 	Engine.time_scale = 1

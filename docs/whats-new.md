@@ -4,6 +4,18 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.60.2 · Only the new faces · 24 December 2026
+
+- **The painted faces are gone from the mirror.** Everybody picks from the five new ones.
+- **A traveler who still had a painted face now has a new one:** the same person, made again. Colors, furs and hairstyle stay as they were chosen. To pick another, see the end of 0.60 below.
+- **The mirror's small pictures of hair** are on new faces too.
+- **Host and players update together.**
+
+## 0.60.1 · Steadier stars · 24 December 2026
+
+- **The stars keep their places.** Everybody sees the same sky, wherever they play. A bright moon only dims it.
+- **Host and players update together.**
+
 ## 0.60 · Plash's mirror · 24 December 2026
 
 ![One man and one woman of each of the seven peoples, with new faces, hair, beards and ornaments](art/looks/peoples.jpg)
@@ -14,7 +26,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Beards** for Human, Alder, Dwarf, Halfling and Knott men. Six of the longest belong to Dwarves alone.
 - **Skins, furs, markings and eyes.** The cat people have 17 coats and eight patterns, the frog people 15 skins and eight markings. Their women can grow horns.
 - **New names for four peoples.** The Elves are the Alder, the Zo the Knott, the Fen the Minou, and the Thoom are frogs now, called the Frosk.
-- **Travelers from before look as they did,** but for the Frosk, who all have new heads. Alone, press **N** to sail in again and sit down with Plash. Online, ask your host, who can send you back to sea with `sail NAME`.
+- **To choose again with a traveler you already have:** alone, press **N** to sail in again and sit down with Plash. Online, ask your host, who can send you back to sea with `sail NAME`.
 
 ## 0.59.2 · Indoors, puddles and thunder · 24 December 2026
 

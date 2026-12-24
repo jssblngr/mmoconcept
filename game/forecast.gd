@@ -123,7 +123,7 @@ func _draw():
 	var weather = coast.weather
 	var clock = coast.clock
 	var y := 78.0
-	var told: String = weather.describe()
+	var told: String = weather.describe(Clock.SIGNS[Clock.month_of(weather.day)].name)
 	var cut := told.find(" · snow")
 	title(told.left(cut),int(y)+6,14,PAPER,0,WIDE)
 	var p: Vector2 = coast.motion.point

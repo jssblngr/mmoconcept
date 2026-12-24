@@ -1,7 +1,7 @@
 # What a traveller has chosen to look like (0.60): a hairstyle or a crown, colours,
 # a coat's pattern, a Thoom's markings, something in the hair. Ten small whole numbers in the order of FIELDS, saved and
-# sent together. 0 is always "as painted", so everyone from before looks as they
-# did. The colours are in data/guises.json. The server asks fits() before it
+# sent together. 0 is "as they came", and there is no face 0 to choose: everyone from before
+# has a new face. The colours are in data/guises.json. The server asks tidy() before it
 # keeps a choice; the picture is painted_guise.gdshader over the masks and
 # patterns that tools/looks makes. docs/looks.md has the whole of it.
 extends RefCounted
@@ -17,9 +17,10 @@ const PLAIN := [0,0,0,0,0,0,0,0,0,0]
 enum { FACE, SKIN, HAIR, TONE, BEARD, BEARD_TONE, PATTERN, EYES, MARK, ORNAMENT }
 # Whose painted face has a beard to colour. The new faces of five peoples have a choice of them.
 const BEARDED := ["dwarf_m"]
-# Whose painted head is set aside: the Thoom became the Frosk, a frog people (docs/decisions.md,
-# 24 December). They always have a new face, the first until they choose.
-const SET_ASIDE := ["thoom_m","thoom_f"]
+# The painted heads are set aside (docs/decisions.md, 24 December): nobody is offered face 0, and
+# a traveller saved with one has a new face. Until they choose, it is the person of the painting
+# made again: the first of the five, but for the Human man.
+const FIRST := {"human_m": 4}
 static var LISTS: Dictionary = Content.data("guises")
 static var _painted := {}
 static var _made := {}
@@ -67,11 +68,12 @@ static func scarfed(body: String,guise: Array) -> bool:
 # How this body looks until somebody chooses.
 static func plain(body: String) -> Array:
 	var out := PLAIN.duplicate()
-	out[FACE] = int(body in SET_ASIDE)
+	if LISTS.faces.has(body):
+		out[FACE] = FIRST.get(body,1)
 	return out
 
-# The numbers this body may have for a field, in the order to show them. 0, as
-# painted, comes first and is always allowed, but for the faces of those above. With
+# The numbers this body may have for a field, in the order to show them. 0, as they
+# came, comes first and is always allowed, but for a face. With
 # a guise, only the ornaments that go with the hair it has (Ornament.goes()): tidy()
 # and the mirror both ask here.
 static func offers(body: String,field: int,guise := []) -> Array:
@@ -79,7 +81,7 @@ static func offers(body: String,field: int,guise := []) -> Array:
 	if list=="":
 		return [0]
 	if field==FACE:
-		return range(int(body in SET_ASIDE),LISTS.faces[body].size()+1)
+		return range(1,LISTS.faces[body].size()+1)
 	if field==HAIR:
 		return Hair.styles(body)
 	if field==BEARD:
@@ -343,9 +345,10 @@ static func dyed(files: String,marks: String,was: Dictionary,body: String,guise:
 	_made[key] = weakref(m)
 	return m
 
-# Lay a guise over a painted figure's own surfaces.
+# Lay a guise over a painted figure's own surfaces. No guise at all is the figure as it was painted,
+# head and all, which only the residents and shipmates still are. The Frosk have no such head.
 static func wear(skeleton: Skeleton3D,body: String,guise: Array):
-	guise = tidy(body,guise)
+	guise = PLAIN.duplicate() if guise.is_empty() and people(body)!="thoom" else tidy(body,guise)
 	# With a headscarf on, the colour chosen is the cloth's, and the hair and brows are her own.
 	var cloth = null
 	if scarfed(body,guise):

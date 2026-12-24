@@ -1,6 +1,8 @@
 extends Node3D
 
 # The stars, and the figures of the year among them (0.59, data/zodiac.json).
+# The first twelve figures were Clan Lord's and were taken out on 24 December 2026
+# (docs/decisions.md). These are the creator's own (docs/lore.md, with spoilers).
 #
 # The sky turns as a real one does (creator decision: as accurate as we can
 # make it). All of its stars are fixed to one sphere, which goes round a pole in
@@ -27,17 +29,36 @@ extends Node3D
 # Their stars are a little brighter than the others, with a thread between them
 # that shows only once the eye has had time to settle. Cloud hides them and a
 # bright moon washes them out, as it does all stars.
+#
+# The other stars stay put as well (creator decision: "consistent and fixed so a
+# new one could be observed"). Each has its place and brightness worked out from
+# its number in whole-number sums, so every computer has the same sky, and no
+# star depends on another. STARS, KEEP and lot() are that sky: change one and it
+# is a different one for good. A star too near a figure's own is left out.
 
 const Clock = preload("res://clock.gd")
+const Daylight = preload("res://daylight.gd")
 # How high the pole stands: as far north as a midsummer sun 55 degrees up at
 # noon, which is how the world is painted (daylight.gd SUN), would have it.
 const LATITUDE := 58.0
 const FACES := -30.0         # degrees from north, west below 0: the usual view (coast.gd VIEWS)
 const HIGH := 8.0            # degrees up, the middle of the month's figure at its hour
 const WIDE := 4.4            # degrees from the middle of a figure to its edge
+const STARS := 7760          # numbers dealt out, over the whole sphere
+const CELL := 1/210.0        # the size of an ordinary star, radians across
+const KEEP := .42            # the most a star is cut off its middle: more and it can't be seen
+const NEAR := .8             # degrees round a figure's star that others keep out of
+const NEW := Vector3(1.12,.98,.78)   # a new star: a little brighter than any of them, and warmer
+const NEW_SIZE := 1.12
+const MOONLIT := .65         # what a full moon at its highest leaves of a dark sky
 
 var coast
 var look: ShaderMaterial
+var plain_look: ShaderMaterial
+var figures: MeshInstance3D
+var others: MeshInstance3D
+var newest: MeshInstance3D   # new_stars.gd
+var _new := []               # as they were last drawn
 var settled := 0.0           # how long the eye has rested on the sky, 0 to 1
 var shown := 0.0             # how plain they are to see just now, 0 to 1
 
@@ -45,15 +66,26 @@ func build(owner_):
 	coast = owner_
 	look = ShaderMaterial.new()
 	look.shader = preload("res://art/star_signs.gdshader")
-	look.render_priority = 1
-	var figures := MeshInstance3D.new()
-	figures.name = "Figures"
-	figures.mesh = drawn()
-	figures.material_override = look
-	figures.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	figures.custom_aabb = AABB(Vector3(-2e4,-2e4,-2e4),Vector3(4e4,4e4,4e4))
-	add_child(figures)
+	plain_look = ShaderMaterial.new()
+	plain_look.shader = preload("res://art/stars.gdshader")
+	figures = hung("Figures",drawn(),look)
+	others = hung("Stars",strewn(),plain_look)
+	var new_look := ShaderMaterial.new()
+	new_look.shader = plain_look.shader
+	new_look.set_shader_parameter("tint",NEW)
+	newest = hung("New",null,new_look)
 	hide()
+
+func hung(name_: String,mesh: Mesh,with: ShaderMaterial) -> MeshInstance3D:
+	var it := MeshInstance3D.new()
+	it.name = name_
+	it.mesh = mesh
+	with.render_priority = 1
+	it.material_override = with
+	it.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	it.custom_aabb = AABB(Vector3(-2e4,-2e4,-2e4),Vector3(4e4,4e4,4e4))
+	add_child(it)
+	return it
 
 # ------------------------------------------------------------ how the sky turns
 
@@ -101,16 +133,92 @@ static func drawn() -> ArrayMesh:
 			n = square(st,at,n,corners.map(func(c): return Vector2(star[0],star[1])*WIDE+c*size),corners,Vector2(star[2],0))
 	return st.commit()
 
+# So many degrees across and up from the middle of a figure.
+static func toward(at: Basis,off: Vector2) -> Vector3:
+	return (at*Vector3(tan(deg_to_rad(off.x)),tan(deg_to_rad(off.y)),-1)).normalized()
+
 static func square(st: SurfaceTool,at: Basis,n: int,places: Array,corners: Array,what: Vector2) -> int:
 	for i in 4:
 		st.set_uv(corners[i])
 		st.set_uv2(what)
-		st.add_vertex((at*Vector3(tan(deg_to_rad(places[i].x)),tan(deg_to_rad(places[i].y)),-1)).normalized())
+		st.add_vertex(toward(at,places[i]))
 	for k in [0,1,2,0,2,3]:
 		st.add_index(n+k)
 	return n+4
 
-# How plain the stars are: dark, clear, and not outshone.
+# ------------------------------------------------------------ the other stars
+
+# A number from 0 to 4294967295 for each n, always the same one.
+static func lot(n: int) -> int:
+	n = ((n^(n>>16))*0x45d9f3b)&0xffffffff
+	n = ((n^(n>>16))*0x45d9f3b)&0xffffffff
+	return n^(n>>16)
+
+# Every ordinary star there is: [where on the sphere, how bright 0 to 1, how far
+# off its middle it is cut, which makes it smaller].
+static func ordinary() -> Array:
+	var kept := []
+	for k in Clock.SIGNS.size():
+		var at := fixed(k)
+		kept.append([at*Vector3.FORWARD,Clock.SIGNS[k].stars.map(func(s): return toward(at,Vector2(s[0],s[1])*WIDE))])
+	var out := []
+	for i in STARS:
+		var cut := absf(lot(i*4+3)/4294967296.0-.5)
+		if cut>KEEP:
+			continue
+		var up := 1.0-lot(i*4+1)/2147483648.0
+		var round_ := lot(i*4+2)/4294967296.0*TAU
+		var way := Vector3(sqrt(1.0-up*up)*cos(round_),up,sqrt(1.0-up*up)*sin(round_))
+		if crowds(way,kept):
+			continue
+		out.append([way,(.4+.6*lot(i*4+4)/4294967296.0)*(1.0-smoothstep(.1,.5,cut)),cut])
+	return out
+
+static func crowds(way: Vector3,kept: Array) -> bool:
+	for one in kept:
+		if way.dot(one[0])>cos(deg_to_rad(WIDE*1.5+NEAR)):
+			for star in one[1]:
+				if way.dot(star)>cos(deg_to_rad(NEAR)):
+					return true
+	return false
+
+static func strewn() -> ArrayMesh:
+	return laid(ordinary(),CELL)
+
+static func laid(stars: Array,cell: float) -> ArrayMesh:
+	var places := PackedVector3Array()
+	var corners := PackedVector2Array()
+	var own := PackedVector2Array()
+	var order := PackedInt32Array()
+	for star in stars:
+		var way: Vector3 = star[0]
+		var side := way.cross(Vector3.UP if absf(way.y)<.9 else Vector3.RIGHT).normalized()
+		var up := side.cross(way)
+		var wide := sqrt(.25-star[2]*star[2])
+		var n := places.size()
+		for c in [Vector2(-wide,-wide),Vector2(-wide,wide),Vector2(wide,wide),Vector2(wide,-wide)]:
+			places.append((way+(side*c.x+up*c.y)*cell).normalized())
+			corners.append(c)
+			own.append(Vector2(star[1],star[2]))
+		for k in [0,1,2,0,2,3]:
+			order.append(n+k)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = places
+	arrays[Mesh.ARRAY_TEX_UV] = corners
+	arrays[Mesh.ARRAY_TEX_UV2] = own
+	arrays[Mesh.ARRAY_INDEX] = order
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return mesh
+
+# How dark the sky is for them, before haze and cloud: 1 in a moonless night.
+static func clearness(hour: float,moon: float) -> float:
+	return Daylight.night(hour)*(1.0-(1.0-MOONLIT)*Clock.moonlight(hour,moon))
+
+# ------------------------------------------------------------ how they show
+
+# How plain the figures are: dark, clear, and not outshone.
 static func plain(hour: float,moon: float,cloud: float) -> float:
 	return smoothstep(.55,.95,Clock.dark(hour))*(1.0-smoothstep(.22,.62,cloud))*(1.0-.55*Clock.moonlight(hour,moon))
 
@@ -126,15 +234,27 @@ static func moment(day: float,hour: float) -> float:
 
 func advance(hour: float,moon: float,cloud: float,fall: float,lift: float,dt: float):
 	shown = plain(hour,moon,cloud)*(1.0-smoothstep(.02,.15,fall))
-	visible = shown>.01 and lift>.05
-	settled = move_toward(settled,1.0 if visible and lift>.7 else 0.0,dt/9.0)
-	if Clock.dark(hour)<=0 or lift<=0:
+	var clear := clearness(hour,moon)
+	visible = clear>.01 and lift>.05
+	figures.visible = shown>.01
+	settled = move_toward(settled,1.0 if visible and shown>.01 and lift>.7 else 0.0,dt/9.0)
+	if not visible:
 		return
-	var way := turned(moment(coast.weather.day,hour))
-	# The loose stars of the sky itself hang on the same sphere.
-	if coast.light and coast.light.sky:
-		coast.light.sky.set_shader_parameter("heavens",way.inverse())
-	if visible:
-		transform = Transform3D(way,Vector3.ZERO)
-		look.set_shader_parameter("shown",shown)
-		look.set_shader_parameter("threads",shown*settled*settled)
+	var now := moment(coast.weather.day,hour)
+	transform = Transform3D(turned(now),Vector3.ZERO)
+	show_new(coast.weather.new_stars.shown(now))
+	var disc := Daylight.moon_seen(Clock.moon_angle(hour,moon))
+	look.set_shader_parameter("shown",shown)
+	look.set_shader_parameter("threads",shown*settled*settled)
+	look.set_shader_parameter("moon",disc)
+	for of in [plain_look,newest.material_override]:
+		of.set_shader_parameter("clear",clear)
+		of.set_shader_parameter("cover",cloud)
+		of.set_shader_parameter("moon",disc)
+
+# Few, and seldom any different: laid again only while one is coming out.
+func show_new(stars: Array):
+	if stars==_new:
+		return
+	_new = stars
+	newest.mesh = laid(stars,CELL*NEW_SIZE) if stars else null

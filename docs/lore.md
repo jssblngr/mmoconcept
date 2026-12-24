@@ -1,0 +1,348 @@
+# Lore of The Clearing
+
+**Spoilers. This page is for the creator and whoever builds the world.** It gives away what a scholar is meant to work out alone. Don't link it from anything players read.
+
+[What is decided](#decided) · [The origin story](#the-nobody-and-the-three-doors) · [What the stars are](#what-the-stars-are) · [The twelve figures](#the-twelve-accounts) · [When nobody comes](#when-nobody-comes) · [What healers carry](#what-healers-carry) · [Trainers that pull](#trainers-that-pull) · [Still to talk about](#still-to-talk-about)
+
+## Decided
+
+By the creator, 24 December 2026:
+
+- **Everyone is born in debt.** Your body is on loan from the **Earth**, your warmth from the **Sun**, your dreams from the **Moon**.
+- **Fighters lean on the Earth, healers on the Sun, scholars on the Moon.** Healers had the Moon and scholars the Sun until now.
+- **We tell our own story** of the three, and the figures in the night sky grow out of it.
+- **The sky is full of debts.** "The other stars are the rest of the universe's debtors, sent to join the zodiac after taking what they can from each of their lives. They pay their debt back over time, by sending their light back to this star, and when their debt is paid, their star burns out and fades away."
+- **The twelve never go out.** "The zodiac, however, as the original debtors, burn forever."
+- **The Antlers and the Bear** are among the twelve, instead of a hare. Deer leave their antlers behind in winter, and bears wake in spring.
+- **Whoever departs gets a new star,** and nobody ever says so. "The star shouldn't last more than one or two evenings, but imagine the player who discovers the link between departing and a new star appearing." Everybody sees it, in the same place. It stands somewhere in a wide patch of sky round the month's figure, with room for hundreds, lasts two nights of the world, and is a little brighter than the ordinary stars or slightly different. Clouds may hide it. [Built](art/lore/new-star.jpg) on 24 December.
+- **Every other star stays put,** "consistent and fixed so a new one could be observed".
+
+The words of the stories, the star patterns and whatever is called an idea below are **proposals** until the creator says otherwise.
+
+## The Nobody and the Three Doors
+
+*First draft. This is the half that anybody in Pebblewick might tell you.*
+
+> Before there was anybody, there was a Nobody. It had no hands, no supper and nowhere to be, and it was tired of it. So it went knocking.
+>
+> The Earth opened first. She never throws anything away, and her house was full to the roof. “I’d like to be somewhere,” said the Nobody. “Then you’ll want a body,” said the Earth. “I can lend you one. Bring it back when you’re done. I don’t mind a bit of wear.”
+>
+> The Sun was next. She had every window open and something on the stove. “I’ve a body, and it’s cold,” said the Nobody. So the Sun lent it some warmth. “A little back every evening will do,” she said.
+>
+> The Moon was already awake. He always is. “I’ve a body, and it’s warm,” said the Nobody, “and I can’t think what to do with it.” So the Moon lent it a dream. “Back by morning,” he said, and that’s why you can’t find them after breakfast.
+>
+> Then the Nobody was somebody, and it told the others. By the end of the week there was a queue: herons, hares, toads, us. Every people will tell you theirs was first in it. The rats didn’t queue. They went round the back.
+>
+> It was a good while before anyone asked what happens if you can’t pay. The Earth said she’d wait. The Sun said it would all come right. The Moon said nothing, and started writing it down.
+>
+> He’s still writing. Nobody’s ever asked him where.
+
+**What it explains, in rules the game already has**
+
+| In play | In the story |
+| --- | --- |
+| You begin the voyage in a hood, as nobody, and leave it as somebody | So did the first of us |
+| You fall | The Earth thinks you've come to give it back |
+| Healing costs the healer some of their own Health | They lend you their warmth, and they had it on loan themselves |
+| You depart, and [owe a hidden debt](economy.md#038a--departure) | You settled up early, and it cost you |
+| Fighters get up again | The Earth's favourites. They bring so much back to her, mostly lying down |
+| Scholars | The ones who kept hold of a dream past breakfast |
+
+**How it differs from Clan Lord's story.** Theirs is about three who long to talk to each other, and the children they make. Ours is about lending, and the borrower comes knocking first. Our Sun is a *she* and our Moon a *he*, the other way round. **What is old in it:** Hindu texts say that everyone is [born with three debts](https://hindupedia.com/en/%E1%B9%9A%E1%B9%87atraya_(%E2%80%98three_debts%E2%80%99)), to gods, sages and ancestors, and bodies made of earth are found all over the world. A quick search found no story with these three lenders. It was not a thorough one.
+
+## What the stars are
+
+*First draft, from the creator's idea. People might say this at a graveside.*
+
+> When you've had all you can get out of a life, it has to go back. The Earth takes the body there and then. The Moon has his dreams in by morning. But warmth only goes back a little at a time, so they hang you up in the dark, where there's room, and you send it home to the Sun of an evening.
+>
+> That's what stars are. Everybody who ever was, here and everywhere else, paying up.
+>
+> And when one goes out, you needn't be sad. That's somebody who doesn't owe anybody anything.
+
+"This star" is read here as the Sun, who lent the warmth.
+
+**What nobody says:** twelve of those debts can never be paid off, so twelve sets of stars never go out. They were there first and they'll be there last. Everyone knows the story of the three doors, and everyone knows what the stars are. Nobody has put the two together.
+
+**Ideas that follow from it**
+- **How a scholar finds the twelve.** Ordinary stars go out, slowly, over the years. Lay an old star chart over tonight's sky, and whatever is still there is one of the twelve. It would need stars that really do go out in the game.
+- **People will name the figures by themselves.** To tell a friend where the new star is, you need a word for the shape beside it: "just left of the kettle thing".
+- **The rest of the sky holds still.** Until 24 December four in ten of the ordinary stars came and went with the moonlight, and two kinds of computer might not have drawn the same ones. Now every star has [one place and one brightness](art/lore/steady.jpg), the same for everybody, and the moon only dims them.
+
+## The Twelve Accounts
+
+*The twelve as they stand after three rounds with the creator on 24 December. This is the half that nobody tells.*
+
+**The first twelve who borrowed.** Each found a way of owing that never ends: the wrong thing given back, or the same thing borrowed again. That is why they burn forever. The Moon keeps the accounts, and the sky is where he keeps them. Each season has one for the Earth, one for the Sun and one for the Moon.
+
+**The clues are already in the world.** Residents mention nearly all twelve today, and none of them knows it's a list. That is the way in for a scholar: hear enough people talk about bells, kettles and a lamp left lit, then look up.
+
+![The twelve as the game draws them: a bear, a swallow, two lone stars, a crown, an arrow, a heron, an axe, a lantern on a post, a bell, a pair of antlers, a kettle and a howling wolf](art/lore/sky.jpg)
+
+*As the game draws them, since 24 December. The [first sketches](art/lore/accounts.png) are kept for comparison.*
+
+| | Figure | Lender | The account | Who already talks about it |
+| ---: | --- | --- | --- | --- |
+| | **Spring** | | | |
+| 1 | **The Bear** | Earth | Lay down all winter to pay the Earth back, and then got up. The Earth says it doesn't count if you get up. | Tam: "She stood up, so I sat down, and we both felt better." Dov's bear "with a scar and a name" |
+| 2 | **The Swallow** | Sun | Borrows a summer and brings it back every year, on the day. Then asks for another. | Ula's stitched tails, "so the swallows know you're kin". Aldous's bridge |
+| 3 | **The Two Stones** | Moon | Two friends borrowed one dream between them. Neither can pay it back alone. Only two stars, far apart. | The lagoon that never listened to one person. Ula went alone "and stood there like a post" |
+| | **Summer** | | | |
+| 4 | **The Queen** | Earth | Borrowed one body, then ten thousand more, and has paid for none of them. | The Redjaw Queen. Corrie counts what comes out |
+| 5 | **The Late Arrow** | Sun | Shot straight up at noon on the longest day, to ask for a little more. It hasn't come down. | Linnet, of Gerald: "none is ever lost, only late" |
+| 6 | **The Heron** | Moon | Borrowed one quiet hour and is still in it. The Moon is too polite to mention it. | Dov: "He was here first and he's better at it" |
+| | **Autumn** | | | |
+| 7 | **The Axe** | Earth | Borrowed a forest. Leaves one tree in ten standing, and that's only the interest. | Hob's rule. Jonn, who wouldn't go round. Two thousand trunks in Fort Rostock's wall |
+| 8 | **The Lantern** | Sun | Borrowed a light, to see somebody home. It's still up, because they haven't come. | Hesk: "I keep one lamp lit. Someone who has fallen a long way needs a thing to climb toward." |
+| 9 | **The Bell** | Moon | Borrowed a voice and mislaid it. It rings for whoever is next, and everyone is sure it's for somebody else. | The bell under Orris's floor, or out past the breakers. Ula: "it's ringing for somebody else" |
+| | **Winter** | | | |
+| 10 | **The Antlers** | Earth | The stag hands them back every winter, and borrows a bigger pair. | Nobody yet. The stags wear them, and the ones felled drop them. One line from a hunter would do |
+| 11 | **The Kettle** | Sun | Borrowed one fire, to get through one night. Has been paying it back in tea ever since, to whoever comes in. She lent fire, and tea isn't fire. | Mab's kettle, Orris's copper, and Petra's third helmet |
+| 12 | **The Wolf** | Moon | Borrowed a song, and sings it back to him every night to show it's being looked after. It's the wrong song. He's never said. | Marra: "Wolves are singing. They’re not very good, but they do mean it." |
+
+**The Antlers open every winter, the Bear every spring.** *Idea:* let the animals keep the same dates. Stags go bare-headed when the Antlers stand at midnight. Bears are gone all winter, and the first one back comes with the Bear. Then somebody who watches the woods can learn to read the sky.
+
+**Turned down by the creator:** the Boot, the Duck, the Leaner, Old Arrears and the Hare. The duck, the fish and whatever leans on Fort Rostock's wall are still in the game, just not in the sky. **Spares:** the Sheaf (one grain borrowed, a hundred brought back, and the Sun and the Earth each say it's the other's) and the Door (the third one the Nobody knocked on, left open for whoever is next).
+
+**Weak spots.** The Bear is the hardest to recognise. The Queen looks like a crown, so the hive has to be guessed. The Two Stones may be too easy to miss, which could also be the best thing about them. Our real sky has a bear and a wolf too. That makes them everybody's, but also the least surprising of the twelve.
+
+**A thirteenth?** Tovin already mutters "Eleven, twelve. Where's thirteen?", and Oda says of her humming stones, "Two notes. If you hear a third, that's you." There could be room in the sky for one more: the Nobody itself, in its hood, the first debt of all. Not as the twelfth, because Clan Lord's last sign is an ancient figure too.
+
+The figures in the game are in [zodiac.json](../game/data/zodiac.json). To see them: solo play, **W**, a month, *Under the stars*, and stand still.
+
+## When nobody comes
+
+*Being worked out with the creator since 24 December. It replaces Clan Lord's departing, with its shrine to attune to and its purgatory. Nothing here is built except [the star](art/lore/new-star.jpg), which lights for today's departing.*
+
+> Now and then somebody falls and nobody comes. The Earth takes the body back, which is her right, and the Moon hangs up a star. Then the Earth has a look at what she's got, thinks there's some wear left in it, and grows it again.
+>
+> But the star's already up, and the Moon is careful with his books. It takes him two nights to cross it out. Till he does she's watching you, and she wants more for the next one.
+
+### The creator's direction
+
+"I LOVE your system."
+
+1. **You fall,** and lie there. A healer can raise you, and that costs you nothing.
+2. **Your dream gets up as a wisp,** a small light. It can lead people to your body. It can't speak, and there is no way in the game to talk to anyone. Nobody has to follow.
+3. **Only you see the way back:** a thread of blue moonlight wafting from the wisp toward your body.
+4. **Nobody can tell whose wisp it is** until they reach the body. A scholar may learn to, later.
+5. **You go to ground when you choose, from anywhere** the wisp has got to. The Earth takes your body and gives it back at a statue or shrine of hers. Some settlements have one, and some may refuse.
+6. **A wisp is not a scout.** It may choose which settlement to look for help in, but not explore or find secrets. A faint warm glow could point the way, as the blue one does.
+7. **It goes three times as fast as a runner,** and no terrain slows it.
+8. **The fall keeps getting deeper while you're out, only much more slowly,** up to a limit after a couple of hours. It stops while you're logged off.
+9. **The cost is a good part of the way to the next rank,** and it can go below nothing. It gets worse with every further fall, by less each time, up to about ten hours of play at the highest levels. Nothing is crossed off: going to ground ten times is "a conscious choice". Somebody of high rank pays more, "since there's more of you to rebuild".
+10. **The wisps in the marsh are lost souls,** long parted from their bodies. They can be struck, and a person's wisp can't. But they are "incredibly" good at dodging, "very hard to hit even for high level fighter classes". That is how you tell them apart, if you can catch one.
+11. **Where you have walked is kept on the server,** so that nobody can cheat about where their wisp may go. A few lost souls will turn up in other places later, the Blackspruce for one.
+12. **Leading people into trouble as a wisp** "is a feature, not a bug!"
+
+What the creator hopes to see: ten wisps drifting into town while people are chatting, and everyone knowing how big a rescue that means. And somebody who leads people into trouble with their wisp once too often.
+
+### Proposals
+
+**Say it before they choose.** Numbers stay hidden, so the words must carry it, or it isn't a conscious choice. When you ask to go to ground: "She'll want something for it." The second time: "She'll want a good deal more this time." After that: "You're deep in her book already. Go to ground anyway?"
+
+**What the marsh wisps have wanted all along.** In the game they keep just ahead of you, wait if you stop, and lead you into bad ground. They aren't trying to drown you. They're taking you to their bodies, and that's where the bodies are. Players have been selling pieces of them to Nib as *wisplight*. *Idea:* follow one all the way, with a healer who reaches deep enough, and it can go to ground at last. A star comes up that night.
+
+**You can't dream of a place you've never been.** The wisp can only drift over ground you have walked alive, so it can't find anything new. It sees only what is warm: people, fires, lit windows, and your thread. The rest is mist. From one settlement to another it needs three or four minutes instead of ten.
+- *In practice:* the land is marked off in squares of about 32 metres, and the game ticks each one you walk into. A road you ran once is a lane through the mist. Country you roamed is open. At the edge the mist simply thickens and the wisp goes no further. Rivers and cliffs don't stop it if you've been on both sides.
+- *Who decides?* The server, as with everything else. It keeps the squares, moves the wisp and stops it at the mist. It should also not send a wisp's player the people and creatures out in the mist, or a changed game could show them. The land itself is in everybody's game files, so somebody set on it can look at that today, wisp or no wisp.
+- *Can it be built?* Yes, and it's the easy part: at most 7 KB for each traveller. The larger work is the wisp itself: moving it, showing it to others, and hiding all but the warm things.
+- *Start early.* Nobody's walks are remembered today. If the game began to keep them well before there are wisps, everyone would have a past by then.
+
+**A warm glow for each settlement you have been to,** the nearest one brightest. You pick one and go. It points to people rather than to the Earth's statue, because you can go to ground from anywhere, but help has to be found.
+- *It leads along ground you know,* back the way you came, and doesn't point straight through the mist. There always is such a way, because you walked to where you fell.
+- *A settlement you've never been to has no glow,* even if it's the nearest. You can't dream of it. So it pays to walk in at the gate when you pass, and touch the statue.
+- *Travellers from before the squares were kept* have no past. They need a fair start, for example the roads on the maps they own.
+
+**Lost souls beyond the marsh.** Today's wisps keep within 46 metres of one spot, in the marsh, at night. Anywhere else a small light would always be a person. A few should drift further, along the edge of the Blackspruce above all. Brannoch: "the crews in the Blackspruce stopped coming back for supper." Those are the crews.
+
+**How a fall gets deeper.** Today it gets worse by 4 a minute, up to 60, so a light fall is as deep as it can be after 12 minutes. *Proposal:* as today for the first two minutes, so that a healer in the fight still has to hurry, and then ten times slower. A light fall of 14 is then 27 after a quarter of an hour, 45 after an hour, and 60 after two. It should be the same whether or not you leave your body, or everyone would get up as a wisp at once just to slow it. A new healer reaches 14, one with all of Hesk's Raising about 54, and several together reach deeper.
+
+**The Earth's statue.** An old woman in rough stone, sitting, with her hands open and a lap full of dark earth. You come up out of her lap, muddy. She gives you back at the nearest one you have ever touched, so nobody chooses or attunes. Finding a lonely one in the wild is then worth something. It also keeps a newcomer from waking behind Chum's Toll.
+
+**Who refuses one.** Cedarhearth, out of guilt. They cut down her forest, and they'd rather she didn't look at them. The Sun's zealots near Fort Rostock refuse one out of pride. Fall near Cedarhearth and you wake eight to ten minutes' run away.
+
+**Names. Unfinished, to come back to.** The creator is not set on any. The idea: everybody says the Earth, the Sun and the Moon, and older names turn up in oaths and old books. First tries were **Marl** (dark, rich soil), **Glede** (an old word for a live coal) and **Tally** (he keeps the count). Not checked against other games.
+
+**The cost, second try.** One rule for everybody: half a rank for the first fall, a whole one for the second, and each one after that a tenth less than the one before. Never more than ten ranks. High ranks take longer to earn, so it grows with you by itself. You owe it, and everything you learn pays it off first. Finished ranks are never taken.
+
+| Gone to ground while your star is up | Owed, in ranks | Newcomer | After a year | After years |
+| --- | ---: | ---: | ---: | ---: |
+| once | 0.5 | 4 min | 16 min | 30 min |
+| twice | 1.5 | 10 min | 50 min | 1½ h |
+| three times | 2.4 | 17 min | 1 h 20 | 2½ h |
+| five times | 3.9 | 27 min | 2 h | 4 h |
+| ten times | 6.5 | 46 min | 3½ h | 6½ h |
+| twenty times | 8.9 | 1 h | 5 h | 9 h |
+| the most | 10 | 70 min | 5½ h | 10 h |
+
+Rough minutes of play for somebody mostly in company, from [the projection](economy.md#ranks-over-years-of-play), at 7, 33 and 60 minutes a rank. Somebody always alone, or with thousands of ranks, needs two hours or more for one, so the ten hours should be a limit in time as well as in ranks.
+
+**When the star goes out,** after two nights without another fall, the next one counts as a first again. What you owe, you still owe. In practice most people stop after two or three, which is one and a half to two and a half hours for somebody with years behind them.
+
+**The risk.** Being raised is free, so the harshness rests on there being somebody to raise you. With three friends online, a wisp may find nobody. Watch that before making it any harder.
+
+An explorer who doesn't care about ranks pays mostly in walking, so it matters where the statues are.
+
+**Turned down on the way:** half of what you learn for two nights, never more, and a limit of a rank and a half. Both made further falls too cheap. Also the Moon crossing off half of what is owed.
+
+## What healers carry
+
+*In place of the moonstone. Worked out with the creator on 24 December, and being built since. Not "sunstone": Clan Lord has one.*
+
+### The creator's direction
+
+1. **A solar ember,** not an ordinary one, to tie healers to the Sun.
+2. **It starts as a special coal,** which wakes when you help people in Pebblewick. The people you help are residents, not players, and the helping is "simple and repeatable".
+3. **Then it has to be lit, in a sun shrine:** a tall building with a glass that gathers the sunlight to one point inside. You lay the coal there for a set time and it becomes a solar ember.
+4. **The sun shrine is the lighthouse in Pebblewick, and hardly anybody says so.** Players find it out from the residents they help. The town hides it, because most of Pebblewick doesn't want to be taken for the overzealous followers of the Sun, who live elsewhere on the island. Perhaps a small outpost at Fort Rostock.
+5. **It stands northwest of the town,** and its deck should offer an impressive view.
+6. **The keeper is an odd, eccentric old man,** "just like everyone on this strange island". In the good old days he fed the fire with fresh wood, and that kept him young. The new light charges with the sun by day and shines all night by itself. He doesn't trust it. It's too easy, and he doesn't trust things that are easy.
+7. **Two people working the glass together** is worth the trouble of building.
+8. **It is used for healing,** and can't be traded.
+9. **It goes dark when its healer goes to ground,** until it is lit again. "An added inconvenience! :)"
+
+### Proposals
+
+**Why coal.** Coal is old sunlight. The Earth took it in long ago, sat on it, and never gave it back. So a lump of coal is the oldest unpaid debt there is, and a healer is somebody who starts paying it.
+
+**Waking the coal.** Sella puts it in your hand at the start, black and cold. One simple thing, again and again: *a resident is missing something, and you bring it.* Each has one such need a day of the world, drawn by lot. They already mutter theirs aloud: "Where did I put the wax?" (Tarn), "Who's moved the short stool?" (Orris), "Who's eaten my lunch?" (Maud). You listen, look about, and hand it over. The coal gets a little warmer each time, and a red thread shows in the cracks. No list and no number. About five of them, half an hour or so, as long as Varn asks of a Fighter.
+- It stays there afterwards for anybody, for thanks and a bit of gossip.
+- *The last one could be Tovin,* who never asks. "I'll sit down in a minute." Bring him a cup, and he sits.
+
+**How the secret comes out.** Everyone you help lets one odd thing slip about the lighthouse. Nobody says it outright.
+- Tarn: "It's for the boats. We've not many boats. It's a very good lighthouse."
+- Nib: "He used to take a cartload of wood a week off me. Not a stick in four years. Light's never once gone out."
+- Ula: "The glass looks up. I've drawn it twice. You'd think it would look out."
+- Kest: "He goes up at noon and shouts at it. Who shouts at a lamp?"
+- Orris: "Warmest floor in town. I left a coat to dry on it once. Lovely coat."
+- Sella: "That? That's the lighthouse." She says it very fast.
+
+Knowing isn't locked. If a friend has told you, walk straight in, but the coal has to be warm.
+
+**The lighthouse.** The bluff over the cove, near (1050, 4270), is the headland northwest of Pebblewick: 32 metres high, sea on three sides, and the whole bay and town in view across the water. It is about 520 metres from the font, some 80 seconds' run. The usual view of the night sky looks northwest too, so its deck would be the place to see the figures and the new stars.
+
+By day its glass gathers the sunlight in. By night it gives the light back, out to sea. It borrows by day and pays at night. It would be the first thing anyone sees from the Marigold, the way home after dark, and the warm glow a wisp steers by.
+
+**The keeper.** *Working name Cobb.* He still chops wood every morning and stacks it by the door, for the day the thing goes wrong. The pile is enormous. Bringing him a log is a kindness, though he has nowhere to burn it. Things he might say:
+- "Forty years I carried wood up those stairs. Look at these knees. Lovely knees. Now I've nothing to do and they've started to hurt."
+- "It eats sunshine. All day it sits there eating, and all night it shines. And who's paying for that? Somebody's paying."
+- "I don't trust it. A fire tells you when it's hungry."
+- "They put it in for nothing. Very cheerful people. Wouldn't even take tea. I've never trusted a man who won't take tea."
+- "I still get up at three to feed it. It doesn't need feeding. I stand there. We look at each other."
+- "What folk do with that warm spot on my floor is their affair. I don't go in there. It hums."
+- Turning the glass for somebody who comes alone: "I'll hold it. I'm not saying I agree with it."
+
+*What it tells a careful listener:* the followers of the Sun put the light in, for nothing, and were very cheerful. That is why the town goes quiet about it. "Somebody's paying" is the whole of our lore in the mouth of a man who doesn't know it.
+
+**Lighting it, made buildable.** Two jobs that need no typing. One person is up on the gallery and keeps the glass turned to the Sun. The other is below with the coal, and keeps it in the spot of light, which creeps across the floor. If either slips, it cools. A cloud makes both of them wait. A minute or two is enough. The two flat stones at the lagoon already work this way: two people, two places, at the same time. Alone, the keeper turns the glass for you.
+
+**The followers of the Sun.** They think that a debt should be paid early, and they are very cheerful about it. They sleep without blankets, to give the warmth back. They would gladly help you pay yours. A small outpost outside Fort Rostock suits them: the Paladins are to be trained there, in heavy plate, with the Sun's amber. They refuse the Earth's statue out of pride. The fort itself has one, since that's where people fall.
+
+**Lighting it again.** The coal stays yours and stays awake. Being raised doesn't put it out, only going to ground does. Until it burns again you can't heal.
+- *Another healer* can light it from theirs, anywhere and at any hour. So every healer's fire was once part of another's, and two healers travel more safely than one.
+- *The lighthouse* can, also at night: its lamp has been drinking sunlight all day, and that's enough for a coal that has burned before. Only the first lighting needs the Sun itself.
+- So a healer who falls alone in the Blackspruce has a long, careful walk home. That's the inconvenience.
+
+**How it looks.** In the palm of the left hand, gold-white, low and steady, with no flame, so that nobody takes it for a torch. People would say *sun ember*. "Solar" sounds like another century.
+
+**Nothing is wasted.** Moonpool, the two stones, the tide and Pip belong to the Moon, and become the first thing a scholar might find. Pip already says "the moon is laying eggs", so hers are *moon eggs*.
+
+**Paladins and Blightblades** can't keep an ember alive, but they can wear caught sunlight: **amber**. Clear amber for the Paladin. For the Blightblade the Queen's, which is "warm to the touch" and "something in it still moves". That also answers what the Queen's amber is for, open since 0.49.
+
+**What it does to the lock.** If a coal wakes for anyone who helps, then being a healer is something you show, not something you pick. Varn asks whether you can take it. The coal asks whether you'll help.
+
+**Turned down on the way:** a keeper who had left the zealots. An ordinary ember, lit at Oda's ring and carried home. Also a bead of amber, and an empty hand.
+
+## Trainers that pull
+
+*In place of the lock between fighter and healer. Being worked out with the creator since 24 December. Nothing is built.*
+
+### The creator's direction
+
+1. **The lock goes.** Nobody is stuck with what they first chose.
+2. **Nothing you trained lies idle.** Training with a pure healer pulls some of your old fighting ranks over and turns them into healing, and the other way round. So it feels as if you were learning faster, but you are only shifting. Old ranks that do nothing would still make creatures judge you as stronger than you are.
+3. **Some trainers pull harder than others.** It is the same for all three: a fighter may later give their life to scholarship.
+4. **Every lesson from the purest healer gives a whole healing rank, and a bit more,** because you forget some fighting and it goes into your healing. It takes long, above all for somebody highly trained. *Example:* a fighter of 1,000 ranks would have to earn 750 healing ranks to bring everything over.
+5. **The middle is hard.** Every healing rank makes you a worse fighter, and you are still a poor healer. Creatures judge you by all your ranks, as if they lay at one end, so it gets no easier to learn.
+6. **Turning around takes longer than getting there did.** A year to become a pure fighter of 1,000 ranks, a year and a half to become a pure healer from there. One and a third old ranks for each one earned.
+7. **Untraining is the short cut,** and costs ranks.
+8. **Classes are areas, not boxes.** Trainers stand somewhere between Earth, Sun and Moon. Where trainers of a kind gather, there is a class. It gives you an identity and locks nobody in.
+9. **A new healer is fairly limited,** above all with somebody who has trained their Health.
+10. **It stays fair.** What you forget pays only what it once cost you. So a fighter of 600 who earns 450 healing ranks ends as a healer of 863, not 1,050, which is where the same hours of healing alone would have led.
+
+### Proposals
+
+![A map of trainers between Earth, Sun and Moon](art/lore/trainers-map.png)
+
+**One rule: the further out a trainer stands, the harder they pull.** In the middle nobody pulls, and what they teach is everyone's. At a corner, every rank you earn takes one and a third ranks from the far sides. It takes from what lies furthest from that trainer first.
+
+**The rule, step by step.** You earn a healing rank by hunting, and you have it whole. You forget one and a third fighting ranks. What they once cost you isn't lost: it is kept at the back of your head, and pays for up to one and a third more healing ranks. Ten fighting ranks:
+
+| Healing lessons | Fighting | Healing |
+| ---: | ---: | ---: |
+| 0 | 10 | 0 |
+| 1 | 8.67 | 2.33 |
+| 2 | 7.33 | 4.67 |
+| 3 | 6 | 7 |
+| 5 | 3.33 | 11.67 |
+| 8 | 0 | 15.3 |
+
+**One and a third, not three quarters.** The creator's two examples use different rates. 9.25 and 1.75 after the first lesson means three quarters of a rank for each one earned. A fighter of 1,000 would then have to earn 1,333, in about 890 hours. 750 for 1,000 means one and a third.
+
+| Fighting ranks | Healing ranks to earn | Time | At five hours a week | You end as a healer of | Ommet, on the spot |
+| ---: | ---: | ---: | --- | ---: | ---: |
+| 100 | 75 | 5 h | a week | 144 | 76 |
+| 300 | 225 | 34 h | seven weeks | 432 | 229 |
+| 600 | 450 | 134 h | half a year | 863 | 458 |
+| 1,000 | 750 | 382 h | a year and a half | 1,438 | 764 |
+
+**The one loophole, and how it closes.** If ranks simply moved one for one, the fighter of 1,000 would end at 1,750, and that is 19% more than somebody who had healed from the first day for just as long. The best healers would all begin as fighters. It comes from the last part: a low fighting rank costs little, a high healing rank costs a lot, and one would buy the other. Paying from what the forgotten ranks really cost closes it. You end exactly where you'd be if you had spent the same hours healing all along: never ahead, never behind. The first lessons are the same either way. Only the end differs.
+
+**Why 600 and 450 don't make 1,050.** Ranks aren't all the same size. In one skill the first costs 40, the 10th 400, the 100th 4,000. In the table of ten, the last fighting rank to go is the very first one, worth 40, and it would have to pay for the 17th healing rank, which costs 680. So the early lessons add up exactly and the last ones don't. Nobody would ever see it, because the game shows no numbers. If it had to add up and be fair as well, 600 would take nearly a year instead of half of one, and 1,000 two years and eight months.
+
+**The middle, for the fighter of 1,000**
+
+| Hours of healing lessons | Fighting | Healing | Had you stayed one thing: a fighter of, or a healer of | Creatures judge you like a fighter of |
+| ---: | ---: | ---: | --- | ---: |
+| 0 | 1,000 | 0 | 1,000 or 913 | 1,000 |
+| 10 | 844 | 273 | 1,019 or 931 | 1,039 |
+| 50 | 650 | 613 | 1,093 or 998 | 1,088 |
+| 100 | 504 | 868 | 1,178 or 1,076 | 1,124 |
+| 200 | 297 | 1,186 | 1,333 or 1,217 | 1,144 |
+| 382 | 0 | 1,438 | 1,575 or 1,438 | 1,028 |
+
+After 50 hours you fight like somebody of 650, heal like somebody of 613, and creatures treat you as somebody of nearly 1,100. That is the hard middle the creator wants.
+
+**The dial.** At two ranks for each one earned, the fighter of 1,000 needs 221 hours and ends at 1,245. At three, 133 hours and 1,124. Whatever the rate, nobody ends ahead.
+
+**Dabbling costs.** A Mauler of 300 with 40 healing ranks keeps some of them through about 30 lessons, four or five hours of hunting. No ranks need to be safe from the pull, as was suggested earlier.
+
+**Say it first.** A trainer who pulls tells you before your first lesson. Brunna: "There's something soft in you. I'll have that out." Nothing is ever pulled while you are out hunting for somebody else's lesson.
+
+**The outermost trainers take only those who already stand near them:** "Come back when you're closer." That replaces the active discipline, dormant skills, the second study at half depth and the formal switch on the class pages. People simply start calling you a Mauler.
+
+**A new healer, weaker.** From 5 Health a second to 2, growing faster with Mending, and as strong as today from about 60 ranks of it.
+
+| | Today | Proposed |
+| --- | ---: | ---: |
+| Mended with one full Spirit, untrained | 83 | 33 |
+| That is, of a newcomer's 100 Health | 83% | 33% |
+| Of a trained fighter's 215 | 39% | 16% |
+| A second, at 0, 10, 20, 40 and 60 ranks of Mending | 5, 5.6, 6.1, 7, 7.8 | 2, 3.6, 4.8, 6.6, 7.8 |
+
+It also stops every fighter from carrying an ember instead of bringing a healer. The ember burns as bright as you have trained to heal, so anybody can see it. *Careful:* healers already learn slowest at first, about 16 ranks on the first evening in a group of three, where a Fighter gets 73. If they heal less they must learn quicker, or nobody stays one.
+
+**What the map shows.** Hardly anyone stands between the corners today: only Bram is in the middle, and Hale alone between Earth and Sun. Somebody who wants to be both can only stay both by training with people who stand between. So the healer with a bow exists on the day there is a trainer for it, and how many of those there are decides how many mixed characters there will be.
+
+**Turned down on the way:** ranks that fade when you lean the other way. Moving them is better, since nothing lies idle. Also moving only the experience: a fighter of 1,000 would have had 282 healing ranks after ten hours, and lost only 30 fighting ones.
+
+Figures use today's rank costs, six fighting skills and five healing ones, and the hours in [the projection](economy.md#ranks-over-years-of-play) for a regular three. The places on the map are a first guess.
+
+## Still to talk about
+
+1. **Whether other stars should slowly go out** over the years.
+2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
+3. **[What healers carry](#what-healers-carry):** who the followers of the Sun are.
+4. **[Trainers that pull](#trainers-that-pull):** how hard, what is safe from it, and who stands between the corners.
+5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.

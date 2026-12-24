@@ -1,4 +1,4 @@
-# The Clearing · POC 0.60.0
+# The Clearing · POC 0.60.2
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
@@ -6,7 +6,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
 
-**On `main` since 24 December, for playtest.** Built and tested on Linux, not yet tried on a Mac. It has the colours, patterns, markings, head sizes, hair, seventy new faces, beards, crowns for the Frosk women, more hair for women with things to wear in it, and the mirror to choose them in. Version `0.60.0`, protocol 54, archive 16, tile check `d7baca502e52`. **Host and players update together.** It follows 0.59.2 and keeps all of it: weather, running, the hidden outside, puddles and thunder. Once 0.60 has saved a traveller, 0.59 can't open them.
+**0.60.2 takes the painted faces out of the mirror.** The creator, having seen the new ones: "the painted ones are definitely out of place. lets remove the painted ones from the character creator." A traveller saved with a painted face now has the same person made anew, and keeps everything else they chose. Tested on Linux, not yet tried on a Mac. Residents and shipmates are still painted until the NPC builder has given them new looks. Protocol 55 and archive 16 are as in 0.60.1, but **host and players update together.**
+
+**0.60 is on `main` since 24 December, for playtest.** Built and tested on Linux, not yet tried on a Mac. It has the colours, patterns, markings, head sizes, hair, seventy new faces, beards, crowns for the Frosk women, more hair for women with things to wear in it, and the mirror to choose them in. Version `0.60.0`, protocol 54, archive 16, tile check `d7baca502e52`. **Host and players update together.** It follows 0.59.2 and keeps all of it: weather, running, the hidden outside, puddles and thunder. Once 0.60 has saved a traveller, 0.59 can't open them.
 
 ![The mirror's two pages: a Dwarf, a Human and two Thoom](art/looks/hair/mirror.jpg)
 
@@ -20,7 +22,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Heads.** Thoom men 86% of what they were, both Fen 122%.
 - **[Every colour on a face](art/looks/swatches.jpg),** with its name.
 - **The [Halflings' faces](art/looks/halflings-level.jpg) are level.**
-- **Saved, and seen by everyone online.** Travellers from before look exactly as they did.
+- **Saved, and seen by everyone online.**
 - **Fixed on the way.** After landing, the figure in the satchel stayed somebody else until the game was restarted.
 
 **Mac playtest route (about 6 minutes, solo).**
@@ -114,7 +116,7 @@ Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar]
 5. Climb to the deck slowly the first time. Is it a moment?
 6. Clear the rats, report to the captain, press *Thank you, Captain* and watch. Too long, too short, or right?
 7. Sleep, and go ashore. Note the hour. Try it again with the clock at night (**T** ashore moves it on).
-8. **The snow.** Press **W**, then *Ruknee · winter*, *30 cm*, *Storm*, *Cedarhearth*. Go into the tavern at (3848, 6751) and stand on its porch. The market stall is at (3878, 6735). The logging camp's tents are 1 km southeast, at (4638, 6176).
+8. **The snow.** Press **W**, then *Antlers · winter*, *30 cm*, *Storm*, *Cedarhearth*. Go into the tavern at (3848, 6751) and stand on its porch. The market stall is at (3878, 6735). The logging camp's tents are 1 km southeast, at (4638, 6176).
 9. **Puddles and thunder.** Press **W**, then *Rooster · summer*, *Thunder*, *Midnight*. Walk the farm road at (1440, 3876) through the puddles, then into the tavern at (1474, 3978) and down to the mayor's cellar. Try **System → Lightning flashes** off. Then **W**, *Fair*, and see the puddles in the sun.
 10. Note the frame rate in the cellar, in the mess, at the sunset, and in both storms.
 
@@ -166,7 +168,7 @@ Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar]
 
 The world's first winter begins at 09:20 UTC on 24 December 2026.
 
-- **The sky** is one sphere turning about a fixed point in the north: 15° an hour, about 1° further each night, one figure further each month, and exactly back after a year. At midnight on a month's first night its figure stands upright in the usual view. The same one opens every winter. Seen from high ground that falls away to the north, on a dark clear night, by standing still.
+- **The sky** is one sphere turning about a fixed point in the north: 15° an hour, about 1° further each night, a twelfth of the way round each month, and exactly back after a year. Each month has a figure in it, upright in the usual view at midnight on the month's first night. Seen from high ground that falls away to the north, on a dark clear night, by standing still.
 - **Clouds** cast shadows that cross the land. Everyone sees the same ones.
 - **Leaves** turn and fall everywhere. Grass goes to straw. In spring the trees [bud before they leaf](art/spring.jpg): only buds in the first month, small bright leaves in the second, full leaf by the third. Spruce and pine stay green all year.
 - **Snow** slows, slides and shuts steep slopes. Roads are never closed.
@@ -174,7 +176,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 - **Bare lake ice** slides you 12 metres after you let go. On grass it is 1.6.
 - **Torches** go out in the rain, sooner in harder rain, and may not light again at once. Snow does them no harm.
 
-**The twelve figures are Clan Lord's,** star for star and in its order, as the creator asked: Rat, Cat, Healer in spring; Foxweir, Rooster, Warrior in summer; Pig, Centaur, Mystic in autumn; Ruknee, Shredders, Ancient in winter. So **the Ruknee opens every winter.** They are in [zodiac.json](../game/data/zodiac.json). [What was found](puddleopedia.md#the-solar-zodiac)
+**The sky has figures again, and they are ours.** The first twelve were Clan Lord's and were [taken out later on 24 December](decisions.md#24-december--clan-lords-own-work-taken-out). The creator has chosen [twelve of our own](decisions.md#24-december--earth-sun-and-moon), three to a season, in [zodiac.json](../game/data/zodiac.json). No player is told. **Every other star now stays put:** the same on every computer, never coming or going, only dimmed by dusk, haze and moonlight. The year, the moon, the seasons and the weather are as they were. The version is `0.60.1` and the protocol 55, so host and players update together. On `main` since 24 December, at the creator's word. Built and tested on Linux, not yet seen on a Mac.
 
 **The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
 
@@ -185,15 +187,15 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 **Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
 1. Pull in GitHub Desktop. Let Godot import, press **F5**, then **W**.
 2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
-3. *Rat · spring*, then **F9**, *The Southern Forest*: buds. *Cat · spring*: first leaves. *Centaur · autumn*: colours. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
-4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
+3. *Bear · spring*, then **F9**, *The Southern Forest*: buds. *Swallow · spring*: first leaves. *Lantern · autumn*: colours. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
+4. *Antlers · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
 5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round. Then *Break up the ice*, go far out and listen. It goes after two minutes: once run for the shore, once stay. Freeze it again and quit the game out there, then start it.
-6. *Ruknee · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
+6. *Antlers · winter*, *Under the stars*. Stand still a few seconds. Can you make out the figure? **T** moves the night on an hour; watch them turn. Then *Full moon*, *Midnight*: the faint stars are gone and the bright ones still there. Try the other months the same way.
 7. For a horizon by day: **F9**, *The bluff over the cove* or *The sea from the North Moor*, and stand still.
 
 **Played by the creator on the M1 Air,** 24 December: performance is "still great", and rain, wind and snow "all sound great". Spring had full-sized leaves too early, which is changed above and not yet seen by the creator.
 
-**Still to judge.** Do the ice's groans and cracks sound right? They were measured, not heard. Is the price of staying out there fair? Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain?
+**Still to judge.** Do the ice's groans and cracks sound right? They were measured, not heard. Is the price of staying out there fair? Is snow slow enough to matter and not a chore? Is the ice fun? Do the twelve read as what they are, and are the lines between their stars faint enough, or too faint?
 
 [Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
 

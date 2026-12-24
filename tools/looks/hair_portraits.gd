@@ -1,6 +1,7 @@
 extends SceneTree
 # The small pictures of hairstyles and crests in the barber's mirror (game/voyage/mirror.gd): one strip a
-# body, in the order they are offered, as painted first, and one of what can be worn in the hair, bare first.
+# body, in the order they are offered, and one of what can be worn in the hair, bare first. All are on the face
+# that body starts with. The first of the hairstyles only keeps the count: the mirror shows the face being worn.
 # Import once before and once after.
 #   cd game; xvfb-run -a godot --rendering-driver opengl3 -s ../tools/looks/hair_portraits.gd -- [human_m ...]
 const Traveler = preload("res://traveler.gd")
@@ -62,7 +63,7 @@ func run():
 		stand = lens.position
 		var looks := []
 		for style in Guise.offers(body,Guise.HAIR):
-			looks.append(Guise.PLAIN.duplicate())
+			looks.append(Guise.plain(body))
 			looks[-1][Guise.HAIR] = style
 		await strip(glass,sitter,looks,Hair.PIECES+body+"_styles.jpg")
 		var worn := Guise.offers(body,Guise.ORNAMENT)
@@ -72,7 +73,7 @@ func run():
 			hair = [15,8,13,24].filter(func(style): return style in hair)+hair
 			looks = []
 			for n in worn:
-				looks.append(Guise.PLAIN.duplicate())
+				looks.append(Guise.plain(body))
 				looks[-1][Guise.HAIR] = hair.filter(func(style): return Guise.Ornament.goes(body,style,n))[0]
 				looks[-1][Guise.ORNAMENT] = n
 			await strip(glass,sitter,looks,Guise.Ornament.FOLDER+body+".jpg",lens,head)

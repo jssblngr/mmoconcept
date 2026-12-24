@@ -30,6 +30,7 @@ const Wardrobe = preload("res://wardrobe.gd")
 const Painted = preload("res://painted.gd")
 const World = preload("res://world.gd")
 const Vista = preload("res://vista.gd")
+const Vault = preload("res://server/vault.gd")
 const Draw = preload("res://server/draw.gd")
 const Ground = preload("res://world/ground.gd")
 const Hollow = preload("res://world/hollow.gd")
@@ -121,6 +122,7 @@ func _ready():
 	if not net and get_tree().current_scene==self:
 		clock.start(args+OS.get_cmdline_args())
 		weather.start(clock,args+OS.get_cmdline_args())
+		weather.new_stars.restore(Vault.read_json("user://"+weather.new_stars.FILE))
 	if not (net and net.name=="Host"):
 		motion.weather = weather
 	# The world steps 60 times a second, but screens draw at their own rate
@@ -1023,6 +1025,10 @@ func _physics_process(dt: float):
 # and thawed do the same on the server).
 func weathered():
 	weather.follow(clock)
+	if get_tree().current_scene==self:
+		weather.new_stars.tidy(weather.day)
+		if weather.new_stars.changed:
+			weather.new_stars.changed = not Vault.write_json("user://"+weather.new_stars.FILE,weather.new_stars.record())
 	if fight.player.health>0 and book.holding(book.TORCH) and weather.douses(motion.rain(),World.WEATHER_TICKS*World.DT,randf()) and book.hold(book.TORCH,""):
 		refresh()
 		fight.log_event(weather.DOUSED)
@@ -1327,6 +1333,8 @@ func _process(dt: float):
 		# once, as they came aboard, and keep their own count of it.
 		clock.advance()
 		voyage.frame(dt)
+		if voyage and skies:
+			skies.signs.advance(voyage.hour,clock.moon,skies.cloud,skies.fall,vista.lift,dt)
 		return
 	if light and not (net and net.name=="Host"):
 		if not net:
@@ -1411,9 +1419,10 @@ func go_under(now: bool):
 
 func play_as(body: String):
 	for figure in [hero,panel.actor]:
-		figure.set_guise([])
+		figure.set_guise(Wardrobe.Guise.plain(body))
 		figure.set_body(body)
-		figure.set_guise(book.shown_guise() if body==book.body else [])
+		if body==book.body:
+			figure.set_guise(book.shown_guise())
 	panel.refresh(book)
 	if dev_bodies():
 		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
@@ -1426,9 +1435,9 @@ func dev_bodies() -> bool:
 func refresh():
 	if net and book.body!=hero.body:
 		play_as(book.body)
-	# A body tried on for a look (F7) is as painted. Aboard, the voyage knows.
+	# A body tried on for a look (F7) looks as it would on arrival. Aboard, the voyage knows.
 	for figure in [panel.actor] if voyage else [hero,panel.actor]:
-		figure.set_guise(book.shown_guise() if figure.body==book.body else [])
+		figure.set_guise(book.shown_guise() if figure.body==book.body else Wardrobe.Guise.plain(figure.body))
 	hero.show_stone(book.stone)
 	hero.arm(book.blade)
 	panel.actor.arm(book.blade)
