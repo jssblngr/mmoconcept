@@ -1,0 +1,156 @@
+# Every hairstyle and crest loads, fits its figure and stays in budget. Run after import:
+#   godot --headless -s tests/hair.gd
+# Pictures are judged by eye: see docs/art/looks/hair.
+extends SceneTree
+
+const Hair = preload("res://hair.gd")
+const Painted = preload("res://painted.gd")
+const BODIES := ["human_m","human_f","elf_m","elf_f","dwarf_m","dwarf_f","halfling_m","halfling_f","zo_m","zo_f","thoom_m","thoom_f"]
+const MOST := 3500          # Triangles in one piece.
+const FAR := {"short": .30, "medium": .50, "long": .95, "none": 0.}     # How far below the head it may reach, in metres.
+var checks := 0
+var failures := 0
+
+func _initialize():
+	run.call_deferred()
+
+func check(ok: bool, what: String):
+	checks += 1
+	if not ok:
+		failures += 1
+		printerr("FAILED ",what)
+
+func triangles(mesh: Mesh) -> int:
+	var n := 0
+	for i in mesh.get_surface_count():
+		n += mesh.surface_get_array_index_len(i)/3
+	return n
+
+func fits(skin: Skin, rig: Skeleton3D) -> bool:
+	for i in skin.get_bind_count():
+		var bone := rig.find_bone(skin.get_bind_name(i)) if skin.get_bind_name(i) else skin.get_bind_bone(i)
+		if bone<0 or bone>=rig.get_bone_count():
+			return false
+	return skin.get_bind_count()>0
+
+func run():
+	catalogue()
+	var pieces := 0
+	var most := 0
+	for body in BODIES:
+		var figure: Node3D = Painted.figure(body)
+		root.add_child(figure)
+		var rig: Skeleton3D = figure.find_children("*","Skeleton3D",true,false)[0]
+		var outfit: MeshInstance3D = rig.get_node("Outfit")
+		var before := triangles(outfit.mesh)
+		var bare := Hair.bald(body)
+		if body=="thoom_m":
+			check(bare.is_empty(),"the Thoom man has nothing to take off")
+		else:
+			check(bare.mesh.get_surface_count()==2,body+" bald is the figure and its scalp")
+			check(fits(bare.skin,rig),body+" bald fits its skeleton")
+			check(ResourceLoader.exists(bare.scalp),body+" has a scalp picture")
+			check(bare.mesh.get_blend_shape_count()==outfit.mesh.get_blend_shape_count(),body+" bald keeps its hood shape")
+			# Same person, same size: only the head has changed.
+			var was := outfit.mesh.get_aabb()
+			var now: AABB = bare.mesh.get_aabb()
+			check(absf(was.position.y-now.position.y)<.01 and absf(was.size.x-now.size.x)<.02,body+" bald stands where it stood")
+			check(now.end.y<was.end.y+.01 and now.end.y>was.end.y-.16*was.size.y,body+" bald is no taller")
+			print("%-11s painted %5d triangles, bald %5d"%[body,before,triangles(bare.mesh)])
+		var offered := Hair.styles(body)
+		check(offered[0]==0,body+" is offered as painted first")
+		check(offered.size()-1>=4,body+" has a real choice")
+		for style in offered.slice(1):
+			var name := "%s %s"%[body,Hair.STYLES[style].title]
+			var hair := Hair.piece(body,style,Hair.NATURAL[body])
+			if style==Hair.NO_CREST:
+				check(hair==null,name+" hangs nothing")
+				continue
+			rig.add_child(hair)
+			pieces += 1
+			var n := triangles(hair.mesh)
+			most = maxi(most,n)
+			check(n>=60 and n<=MOST,"%s has %d triangles"%[name,n])
+			check(hair.mesh.get_surface_count()==1,name+" is one draw")
+			check(fits(hair.skin,rig),name+" fits its skeleton")
+			check(hair.mesh.get_blend_shape_count()==1,name+" can tuck")
+			check(hair.get_node_or_null(hair.skeleton)==rig,name+" hangs on the figure")
+			var box := hair.mesh.get_aabb()
+			var head := (rig.get_bone_global_rest(rig.find_bone("Head"))).origin
+			check(box.end.y>head.y and box.end.y<head.y+.45,name+" sits on the head")
+			check(box.position.y>head.y-FAR[Hair.STYLES[style].length],"%s hangs %.2f m"%[name,head.y-box.position.y])
+			var paint: ShaderMaterial = hair.get_surface_override_material(0)
+			check(paint and paint.get_shader_parameter("sheet") is Texture2D and paint.get_shader_parameter("tint")==Hair.NATURAL[body],name+" is tinted")
+			whole(hair.mesh,name)
+			Hair.tuck(rig,true)
+			check(hair.get_blend_shape_value(0)==1.,name+" tucks")
+			Hair.tuck(rig,false)
+			swings(rig,hair,name)
+			hair.free()
+		dressed(rig,body,offered)
+		figure.free()
+	print("Hair: %d pieces, at most %d triangles. %d checks, %d failures"%[pieces,most,checks,failures])
+	quit(1 if failures else 0)
+
+func catalogue():
+	for style in Hair.STYLES:
+		var entry: Dictionary = Hair.STYLES[style]
+		check(style>0 and entry.title!="" and entry.length in FAR,"style %d is described"%style)
+		for body in entry.bodies:
+			check(body in BODIES,"style %d is for a real body"%style)
+			check(Hair.fitting(body,style)==style,"%s may wear %d"%[body,style])
+	for body in BODIES:
+		check(Hair.fitting(body,0)==0 and Hair.fitting(body,999)==0 and Hair.fitting(body,-1)==0,body+" falls back to as painted")
+	check(Hair.fitting("zo_m",19)==0 and Hair.fitting("human_m",32)==0,"no one wears another people's style")
+
+# Numbers a graphics card can take: nothing missing, nothing unweighted.
+func whole(mesh: ArrayMesh, name: String):
+	var arrays := mesh.surface_get_arrays(0)
+	var fine := true
+	for p in arrays[Mesh.ARRAY_VERTEX]:
+		fine = fine and p.is_finite()
+	for n in arrays[Mesh.ARRAY_NORMAL]:
+		fine = fine and n.is_finite() and n.length()>.5
+	check(fine,name+" has whole numbers")
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var points: int = arrays[Mesh.ARRAY_VERTEX].size()
+	var per := weights.size()/points
+	var held := true
+	for i in points:
+		var sum := 0.
+		for k in per:
+			sum += weights[i*per+k]
+		held = held and absf(sum-1.)<.02
+	check(held,name+" is held everywhere")
+	check(arrays[Mesh.ARRAY_COLOR]!=null and arrays[Mesh.ARRAY_COLOR].size()==points,name+" carries its shade")
+
+# The spring stays small, settles, and rests while tucked away.
+func swings(rig: Skeleton3D, hair: MeshInstance3D, name: String):
+	var far := 0.
+	for i in 90:
+		Hair.move(rig,Vector2(0,-4.6/60.),0.,1./60.)
+		far = maxf(far,(hair.get_meta("motion").off as Vector3).length())
+	check(far>.004 and far<=Hair.REACH+.001,"%s swings %.3f m"%[name,far])
+	for i in 180:
+		Hair.move(rig,Vector2.ZERO,0.,1./60.)
+	check((hair.get_meta("motion").off as Vector3).length()<.002,name+" comes to rest")
+	Hair.tuck(rig,true)
+	Hair.move(rig,Vector2(0,-4.6/60.),0.,1./60.)
+	check(hair.get_meta("motion").off==Vector3.ZERO,name+" is still under a hood")
+	Hair.tuck(rig,false)
+
+# The one call the game makes: from as painted to a style, to another, on one figure.
+func dressed(rig: Skeleton3D, body: String, offered: Array):
+	var outfit: MeshInstance3D = rig.get_node("Outfit")
+	var mesh := outfit.mesh
+	var own := outfit.get_surface_override_material(0)
+	check(Hair.wear(rig,body,0,Color.RED)==null and outfit.mesh==mesh and rig.get_node_or_null("Hair")==null,body+" as painted is left alone")
+	check(Hair.wear(rig,body,999,Color.RED)==null and outfit.mesh==mesh,body+" ignores a style it has not got")
+	for style in [offered[1],offered[-1]]:
+		var hair := Hair.wear(rig,body,style,Color("336699"))
+		check((hair==null)==(style==Hair.NO_CREST),"%s wears %d"%[body,style])
+		check(rig.find_children("Hair*","MeshInstance3D",true,false).size()==(0 if hair==null else 1),"%s wears one at a time"%body)
+	check(outfit.get_surface_override_material(0)==own,body+" keeps its own colours")
+	if body!="thoom_m":
+		var skin: Material = outfit.get_surface_override_material(1)
+		check(skin!=null and skin!=own,body+" has skin on its skull")

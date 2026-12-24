@@ -9,23 +9,43 @@ extends RefCounted
 const FOLDER := "res://art/painted/"
 const PIECES := "res://art/painted/hair/"
 const SCALP := Color(0,0,1)      # The scalp's mask: all skin.
+const NO_CREST := 30             # The bald figure and nothing on it.
+const CRESTS := 31               # From here on they are crests, painted on a sheet of their own.
 
 # Append only: the number is what is saved.
 const STYLES := {
-	1: {"title": "Cropped", "length": "short", "bodies": ["human_m"]},
-	2: {"title": "Tousled", "length": "short", "bodies": []},
-	3: {"title": "Swept back", "length": "short", "bodies": ["human_m"]},
-	4: {"title": "Shaved sides", "length": "short", "bodies": ["human_m"]},
-	5: {"title": "Bob", "length": "medium", "bodies": []},
-	6: {"title": "Loose waves", "length": "medium", "bodies": ["human_m"]},
-	7: {"title": "Long and loose", "length": "long", "bodies": ["human_m"]},
-	8: {"title": "Tied tail", "length": "long", "bodies": ["human_m"]},
-	9: {"title": "Topknot", "length": "medium", "bodies": []},
-	10: {"title": "Tight coils", "length": "medium", "bodies": ["human_m"]},
-	11: {"title": "Locs", "length": "long", "bodies": ["human_m"]},
-	12: {"title": "Plait crown", "length": "long", "bodies": []},
-	13: {"title": "Two plaits", "length": "long", "bodies": []},
-	14: {"title": "Cornrows", "length": "long", "bodies": ["human_m"]},
+	1: {"title": "Cropped", "length": "short", "bodies": ["human_m", "elf_m", "dwarf_m", "halfling_m", "zo_m", "zo_f"]},
+	2: {"title": "Tousled", "length": "short", "bodies": ["dwarf_m", "halfling_m"]},
+	3: {"title": "Swept back", "length": "short", "bodies": ["human_m", "elf_m", "halfling_m"]},
+	4: {"title": "Shaved sides", "length": "short", "bodies": ["human_m", "elf_m", "dwarf_m", "dwarf_f"]},
+	5: {"title": "Bob", "length": "medium", "bodies": ["human_f", "elf_f", "dwarf_f", "halfling_f"]},
+	6: {"title": "Loose waves", "length": "medium", "bodies": ["human_m", "human_f", "elf_m", "elf_f", "dwarf_m", "dwarf_f", "halfling_m", "halfling_f"]},
+	7: {"title": "Long and loose", "length": "long", "bodies": ["human_m", "human_f", "elf_m", "elf_f", "dwarf_m", "dwarf_f", "zo_m", "zo_f"]},
+	8: {"title": "Tied tail", "length": "long", "bodies": ["human_m", "elf_m", "dwarf_m", "dwarf_f", "halfling_m", "halfling_f", "zo_m", "zo_f"]},
+	9: {"title": "Topknot", "length": "medium", "bodies": ["human_f", "elf_m", "elf_f", "dwarf_m"]},
+	10: {"title": "Tight coils", "length": "medium", "bodies": ["human_m", "human_f", "elf_f", "dwarf_f", "halfling_m", "halfling_f", "zo_m", "zo_f"]},
+	11: {"title": "Locs", "length": "long", "bodies": ["human_m", "human_f", "elf_m", "dwarf_m", "halfling_m", "zo_m", "zo_f"]},
+	12: {"title": "Plait crown", "length": "long", "bodies": ["human_f", "elf_f", "dwarf_f", "halfling_f"]},
+	13: {"title": "Two plaits", "length": "long", "bodies": ["elf_f", "dwarf_f", "halfling_f", "zo_f"]},
+	14: {"title": "Cornrows", "length": "long", "bodies": ["human_m", "human_f", "halfling_m", "zo_m", "zo_f"]},
+	15: {"title": "Low knot", "length": "long", "bodies": ["human_f", "elf_f", "halfling_f", "zo_f"]},
+	16: {"title": "Half up", "length": "long", "bodies": ["elf_m", "elf_f"]},
+	17: {"title": "Forge plaits", "length": "long", "bodies": ["dwarf_m", "dwarf_f"]},
+	18: {"title": "Mop of curls", "length": "medium", "bodies": ["halfling_m", "halfling_f"]},
+	19: {"title": "Kerchief", "length": "medium", "bodies": ["halfling_f"]},
+	20: {"title": "Mountain plait", "length": "long", "bodies": ["zo_m", "zo_f"]},
+	30: {"title": "No crest", "length": "none", "bodies": ["thoom_f"]},
+	31: {"title": "Low ridge", "length": "short", "bodies": ["thoom_m", "thoom_f"]},
+	32: {"title": "Sail", "length": "medium", "bodies": ["thoom_m", "thoom_f"]},
+	33: {"title": "Spines", "length": "medium", "bodies": ["thoom_m", "thoom_f"]},
+	34: {"title": "Swept back", "length": "long", "bodies": ["thoom_m", "thoom_f"]},
+}
+
+# Each figure's own hair colour, as its painting has it: what tint gives "as painted".
+const NATURAL := {
+	"human_m": Color("583f2d"), "human_f": Color("4a3a2e"), "elf_m": Color("a3917f"), "elf_f": Color("a89a90"),
+	"dwarf_m": Color("98562e"), "dwarf_f": Color("6d402c"), "halfling_m": Color("774a2c"), "halfling_f": Color("5d402a"),
+	"zo_m": Color("412f23"), "zo_f": Color("45362a"), "thoom_m": Color("a9564c"), "thoom_f": Color("a9564c"),
 }
 
 # The styles a body can choose, in the order to offer them. 0 is always first.
@@ -42,16 +62,62 @@ static func fitting(body: String, style: int) -> int:
 
 # The figure with its hair off. mesh and skin replace those of its Outfit. The
 # mesh has two surfaces: the painted figure with its own pictures, and the scalp
-# and ears, which are skin all over (mask SCALP) and have no relief.
+# and ears, which are skin all over (mask SCALP) and have no relief. The Thoom man
+# has nothing to take off: for him this is empty and the figure stays as it is.
 static func bald(body: String) -> Dictionary:
+	if body=="thoom_m":
+		return {}
 	var source: Node3D = load(PIECES+body+"_bald.glb").instantiate()
 	var outfit: MeshInstance3D = source.find_child("Outfit",true,false)
 	var out := {"mesh": outfit.mesh, "skin": outfit.skin, "scalp": PIECES+body+"_scalp.jpg"}
 	source.free()
 	return out
 
-# The hair itself, ready to hang under the figure's Skeleton3D.
+# Everything at once, on a figure fresh from Painted.figure(): the clean skull, its
+# skin and the piece. rig is the figure's Skeleton3D, with its own material already
+# on. Style 0 changes nothing. Calling it again changes the style or the colour; to
+# go back to 0, make the figure again. Returns the piece, or null when there is none.
+static func wear(rig: Skeleton3D, body: String, style: int, color: Color) -> MeshInstance3D:
+	style = fitting(body,style)
+	if style==0:
+		return null
+	var old := rig.get_node_or_null("Hair")
+	if old:
+		rig.remove_child(old)
+		old.queue_free()
+	var outfit: MeshInstance3D = rig.get_node("Outfit")
+	if not outfit.has_meta("bald"):
+		var made := bald(body)
+		if made:
+			var own: Material = outfit.get_surface_override_material(0)
+			outfit.mesh = made.mesh
+			outfit.skin = made.skin
+			outfit.set_surface_override_material(0,own)
+			outfit.set_surface_override_material(1,scalp(own,made.scalp))
+		outfit.set_meta("bald",true)
+	var hair := piece(body,style,color)
+	if hair:
+		rig.add_child(hair)
+	return hair
+
+# The figure's own material, dyed or plain, with the scalp's picture in it.
+static func scalp(own: Material, picture: String) -> Material:
+	var skin := own.duplicate()
+	if skin is StandardMaterial3D:
+		skin.albedo_texture = load(picture)
+		skin.normal_enabled = false
+	elif skin is ShaderMaterial:
+		var all := Image.create_empty(1,1,false,Image.FORMAT_RGB8)
+		all.fill(SCALP)
+		skin.set_shader_parameter("picture",load(picture))
+		skin.set_shader_parameter("mask",ImageTexture.create_from_image(all))
+		skin.set_shader_parameter("relief",null)
+	return skin
+
+# The hair itself, ready to hang under the figure's Skeleton3D. Null for NO_CREST.
 static func piece(body: String, style: int, color: Color) -> MeshInstance3D:
+	if style==NO_CREST:
+		return null
 	var source: Node3D = load(PIECES+"%s_%d.glb"%[body,style]).instantiate()
 	var found: MeshInstance3D = source.find_children("*","MeshInstance3D",true,false)[0]
 	var hair := MeshInstance3D.new()
@@ -61,7 +127,9 @@ static func piece(body: String, style: int, color: Color) -> MeshInstance3D:
 	source.free()
 	var paint := ShaderMaterial.new()
 	paint.shader = load(PIECES+"hair.gdshader")
-	paint.set_shader_parameter("sheet",load(PIECES+"locks.png"))
+	paint.set_shader_parameter("sheet",load(PIECES+("crest.png" if style>=CRESTS else "locks.png")))
+	if style>=CRESTS:
+		paint.set_shader_parameter("painted",Color(.43,.43,.43))
 	paint.set_shader_parameter("tint",color)
 	hair.set_surface_override_material(0,paint)
 	hair.skeleton = NodePath("..")

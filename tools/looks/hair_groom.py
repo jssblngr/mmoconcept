@@ -41,8 +41,8 @@ class Groom:
         from mathutils.bvhtree import BVHTree
         self.h = h = Head(body); self.body = body
         z = np.load(CACHE / ("hair_%s_skull.npz" % body)); self.r = z["r"]
-        self.size = h.spec.get("scale", 1.)
-        self.P, self.T, self.J, self.W, self.names, part = read_glb(OUT / (body + "_bald.glb"))
+        self.size = 1.          # every head is worked at human size: see hair_head.py
+        self.P, self.T, self.J, self.W, self.names, part = read_glb(OUT / (body + "_bald.glb")); self.P = h.C + (self.P - h.C) @ h.R.T / h.scale
         far = [i for i, b in enumerate(self.names) if b.startswith(("Elbow", "Hand", "Roll", "Thumb", "Index", "Middle", "Ring", "Little", "Thigh", "Shin", "Boot"))]
         arm = (self.W * np.isin(self.J, far)).sum(1) > .5
         high = self.P[:, 1] > h.C[1] - 1.0 * self.size
@@ -53,7 +53,18 @@ class Groom:
         line = np.array(h.spec["line"], float)              # az, rho all the way round
         a = np.concatenate([line[:, 0] - 360, line[:, 0], line[:, 0] + 360]); b = np.tile(line[:, 1], 3); o = np.argsort(a)
         fine = np.interp(np.arange(-540, 540.), a[o], b[o]); fine = ndimage.gaussian_filter1d(fine, 3.)
+        # The Zo keep a bald crown: their hair starts again below this second line, except where a style is full.
+        self.full = "crown" not in h.spec; self.top_line = lambda az: np.zeros(np.shape(az))
+        if not self.full:
+            c = np.array(h.spec["crown"], float); ca = np.concatenate([c[:, 0] - 360, c[:, 0], c[:, 0] + 360]); cb = np.tile(c[:, 1], 3); o2 = np.argsort(ca)
+            crown_ = ndimage.gaussian_filter1d(np.interp(np.arange(-540, 540.), ca[o2], cb[o2]), 3.)
+            self.top_line = lambda az: np.interp(np.mod(np.asarray(az, float) + 180, 360) - 180, np.arange(-540, 540.), crown_)
         self.line = lambda az: np.interp(np.mod(np.asarray(az, float) + 180, 360) - 180, np.arange(-540, 540.), fine)
+
+    def grows(self, az, rho):
+        """Whether hair grows here at all: 1, or 0 on a bald crown, soft between."""
+        if self.full: return np.ones(np.shape(np.asarray(az) + np.asarray(rho)))
+        return step(self.top_line(az) - .003, self.top_line(az) + .009, rho) * step(44, 50, np.abs(np.mod(np.asarray(az, float) + 180, 360) - 180))
 
     # ---- places
     def spot(self, az, rho, lift=0.):
@@ -217,13 +228,15 @@ class Groom:
         for q in reach:
             i = np.clip((o + d * q - lo) / cell, 0, n - 1.001); inside = ndimage.map_coordinates(sd, [i[..., 0], i[..., 1], i[..., 2]], order=1) < 0
             cloth = np.where(inside & (R > .19), q, cloth)
+        if clear < 0: cloth = np.zeros(A.shape); clear = 0.          # short hair takes no notice of the clothes
+        else: cloth = np.maximum(cloth, self.folds() - clear * s + .008 * s)
         if ears and "ear" in h.spec:
             e = h.spec["ear"]
             for side in (1, -1):
                 q = np.hypot((A - side * (e[0] + 5)) / 57.3 * .08 * s / (.021 * e[2] * s), (R * s - e[1]) / (.036 * e[2] * s)); bump = .017 * e[2] * e[3] * s * np.clip(1.25 - q, 0, 1) ** .7
                 skull = np.maximum(skull, skull + bump)
         up = lift(A, R) if callable(lift) else np.full(A.shape, lift)
-        base = np.maximum(skull + up * s, cloth + clear * s)
+        base = np.maximum(skull + up * s, cloth + clear * s * (cloth > 0))
         E = base.copy()
         for i in range(1, self.RR):
             if rho[i] <= TURN: continue
@@ -233,10 +246,24 @@ class Groom:
         soft = ndimage.gaussian_filter(pad(E), (smooth, smooth * 1.4), mode="nearest")[:, 12:-12]
         low = R > .10; E = np.where(low, np.maximum(soft, ndimage.gaussian_filter(pad(base), (1., 1.4), mode="nearest")[:, 12:-12]), soft)
         # No hard bend where it meets the shoulders.
-        ease = ndimage.gaussian_filter(np.pad(pad(E), ((0, 20), (0, 0)), mode="edge"), (5., 2.), mode="nearest")[:-20, 12:-12]
+        ease = ndimage.gaussian_filter(np.pad(pad(E), ((0, 20), (0, 0)), mode="edge"), (8., 2.), mode="nearest")[:-20, 12:-12]
         k = step(.13, .18, R); E = E * (1 - k) + np.maximum(E, ease) * k
         E[0] = E[0].mean(); self.E, self.base = E, base
         return self
+
+    def folds(self):
+        """How far out the real clothes reach at each place on the form's map, widened a little, so a
+        cape's edge never shows through between two bends of the hair lying over it."""
+        if not hasattr(self, "_folds"):
+            from mathutils import Vector
+            az = -180 + 2. * np.arange(self.RA); rho = (np.arange(self.RR) + .5) * .004; F = np.zeros((self.RR, self.RA))
+            for i in np.where((rho > .20) & (rho < .72))[0][::2]:
+                o, d = self.h.ray(az, np.full(len(az), rho[i] * self.size))
+                for j in range(self.RA):
+                    hit = self.tree.ray_cast(Vector(o[j] + d[j] * .34), Vector(-d[j]), .34)
+                    if hit[0] is not None: F[i, j] = .34 - hit[3]
+            F = ndimage.maximum_filter(F, (9, 5), mode=("nearest", "wrap")); self._folds = np.where(F > .30, 0, ndimage.gaussian_filter(F, (1.5, 1.5), mode=("nearest", "wrap")))
+        return self._folds
 
     def at(self, az, rho, off=0.):
         """Points on the form, off metres outside it. rho as on this head."""
@@ -266,7 +293,7 @@ class Groom:
             a, r, _r = self.h.flat(q); r = np.clip(r, 1e-4, .78 * self.size); Q, N2 = self.frame(a, r); last = unit(Q - P); P, N = Q, N2; az, rho = a, r; path.append((az, rho))
         return np.array([[p[0], p[1]] for p in path]).transpose(2, 0, 1)      # lock, step, (az, rho)
 
-    def layer(self, paths, width, strips, off=0., segs=7, wide=3, tilt=.085, shade=1., bulge=.02, sway=1., taper=None, emerge=.030, odds=None, cover=(0., 1.), loose=0., lifts=None, early=.8, levels=None, along=None, rim=None, meet=0., hold=None):
+    def layer(self, paths, width, strips, off=0., segs=7, wide=3, tilt=.085, shade=1., bulge=.02, sway=1., taper=None, emerge=.030, odds=None, cover=(0., 1.), loose=0., lifts=None, early=.8, levels=None, along=None, rim=None, meet=0., hold=None, crown=None):
         """Cards along combed paths. off: how far outside (or, negative, inside) the form this ring lies.
         tilt lays each card's one edge over its neighbour, like tiles, so they never cut through."""
         s = self.size
@@ -292,6 +319,8 @@ class Groom:
                 # The same bends for every ring: where the lock crosses each level (rho, unless along says).
                 v = np.maximum.accumulate(path[:, 1] / s if along is None else along(path[:, 0], path[:, 1] / s)); v = v + np.arange(len(v)) * 1e-7
                 lv = [q for q in levels if v[0] + .006 < q < v[-1] - .012]; t = np.concatenate([[0], np.interp(lv, v, L / total), [1]])
+                # A lock that runs round the head crosses few levels: bend it often enough all the same.
+                t = np.concatenate([np.linspace(p_, q_, max(int(np.ceil((q_ - p_) * total / (.043 * s))) if p_ * total < .17 * s else 1, 1), endpoint=False) for p_, q_ in zip(t[:-1], t[1:])] + [[1]])
             segs = len(t) - 1; az = np.interp(t * total, L, np.degrees(np.unwrap(np.radians(path[:, 0])))); rho = np.interp(t * total, L, path[:, 1])
             C, N = self.frame(az, rho); D = unit(np.gradient(C, axis=0)); B = unit(np.cross(D, N)); w = w0 * (np.ones(segs + 1) if taper is None else np.interp(t, *taper))
             if spans is not None: w = np.interp(t, even, spans[k])
@@ -309,6 +338,8 @@ class Groom:
                     e = C[i] + B[i] * a * w[i] / 2; ea, er, _ = self.h.flat(e)
                     if rim is not None and i == 0:      # begin along the hairline, not square across it
                         er = float(np.clip(self.line(ea) - rim * s, er - .022 * s, er + .022 * s))
+                    if crown is not None and i == 0 and not self.full:      # or along the edge of a bald crown
+                        er = float(np.clip((float(self.top_line(ea)) + crown) * s, er - .030 * s, er + .030 * s))
                     if hold is not None and abs(ea) < 72:      # drawn-back hair never strays over the brow
                         er = float(min(er, self.line(ea) - hold * s))
                     p = self.at(ea, er) + N[i] * chord[i] if rho[i] > .012 * s else e
@@ -360,9 +391,10 @@ class Groom:
         first = .042 if top is None else top
         def keep(a, r):
             edge = self.line(a) - inset - r; f = np.clip(edge / fade, 0, 1)
+            if not self.full: b = abs((a + 180) % 360 - 180); f *= np.clip((r - float(self.top_line(a))) / (fade * 1.5), 0, 1) * np.clip((b - 46.) / 7., 0, 1)
             return f if region is None else f * region(a, r)
         # Over the crown: one flat patch. Down the sides: sheets that meet at their edges.
-        k = cols
+        k = cols if self.full else 0
         for i in range(k):
             a0, a1 = -180 + 360 * i / k, -180 + 360 * (i + 1) / k
             f = lambda a, r: (.5 + .5 * np.sin(np.radians(a)) * r / first, .5 - .5 * np.cos(np.radians(a)) * r / first)
@@ -370,13 +402,14 @@ class Groom:
             n = len(V); V.extend([self.spot(0., 1e-4, lift), self.spot(a0, first * .5, lift), self.spot(a1, first * .5, lift)]); Q.extend([self.out(0., 1e-3)[0], self.out(a0, first * .5)[0], self.out(a1, first * .5)[0]])
             U.extend([((x + pw * q[0]) / SHEET_SIZE, (y + ph_ * q[1]) / SHEET_SIZE) for q in (f(0, 0), f(a0, first * .5), f(a1, first * .5))]); F.extend([keep(0, 0), keep(a0, first * .5), keep(a1, first * .5)]); T.append([n, n + 1, n + 2])
         for i in range(cols):
-            a0, a1 = -180 + 360 * i / cols, -180 + 360 * (i + 1) / cols
+            a0, a1 = (-180 + 360 * i / cols, -180 + 360 * (i + 1) / cols) if self.full else (46 + 268 * i / cols, 46 + 268 * (i + 1) / cols)
+            t_ = (first, first) if self.full else (float(self.top_line(a0)), float(self.top_line(a1)))
             per = 3; u0, u1 = (i % per) / per, (i % per + 1) / per
             e0, e1 = self.line(a0) - inset, self.line(a1) - inset
             for j in range(rows):
                 t0, t1 = j / rows, (j + 1) / rows
-                r = lambda e, t: first + (max(e, first + .001) - first) * t
-                q = [(a0, r(e0, t0)), (a0, r(e0, t1)), (a1, r(e1, t1)), (a1, r(e1, t0))]
+                r = lambda e, t, f: f + (max(e, f + .001) - f) * t
+                q = [(a0, r(e0, t0, t_[0])), (a0, r(e0, t1, t_[0])), (a1, r(e1, t1, t_[1])), (a1, r(e1, t0, t_[1]))]
                 mid = first + (max((e0 + e1) / 2, first + .001) - first) * (t0 + t1) / 2
                 base = np.floor((mid - first) / patch) * patch + first
                 uv = [(u, np.clip((rr - base) / patch, 0, 1)) for u, (_, rr) in zip((u0, u0, u1, u1), q)]
@@ -418,13 +451,27 @@ class Groom:
             p0, p1 = self.spot(a0, r0), self.spot(a1, r1); long_ = np.linalg.norm(p1 - p0)
             u0 = run % 1; u1 = u0 + long_ / span; run += long_ / span
             if u1 > 1: u0, u1, run = 0., long_ / span, long_ / span
-            if where is not None and not where(m): continue
+            if (where is not None and not where(m)) or (not self.full and abs(m) < 48): continue
             n = len(V)
             for a, r, u in ((a0, r0, u0), (a1, r1, u1)):
                 for v in (0., .5, 1.):
                     rr = max(r - deep * v, .01); V.append(self.spot(a, rr, lift + .0014 * v)); Q.append(self.out(a, rr)[0])
                     U.append(((x + 1 + (pw - 2) * u) / SHEET_SIZE, (y + 1 + (ph_ - 2) * (start + (1 - start) * v)) / SHEET_SIZE))
             for k in range(2): T += [[n + k, n + k + 1, n + k + 4], [n + k, n + k + 4, n + k + 3]]
+        if not self.full:
+            # And round the bald crown: along its rim, and down the front where the hair begins.
+            across = deep / .08 * 57.3; rims = []
+            for sd in (1, -1):
+                a = np.linspace(47 if self.line(48.) > float(self.top_line(48.)) else 55, 181, 20) * sd; t = self.top_line(a); rims += [(((p, u - .004), (p, u + deep * 1.2)), ((q, v - .004), (q, v + deep * 1.2))) for p, q, u, v in zip(a[:-1], a[1:], t[:-1], t[1:])]
+                ys = np.linspace(float(self.top_line(48.)) + .002, float(self.line(48.)) - .002, 5) if self.line(48.) - float(self.top_line(48.)) > .02 else []; rims += [(((sd * 45.5, u), (sd * (45.5 + across), u + .004)), ((sd * 45.5, v), (sd * (45.5 + across), v + .004))) for u, v in zip(ys[:-1], ys[1:])]
+            for (p0, p1), (q0, q1) in rims:
+                long_ = np.linalg.norm(self.spot(*p0) - self.spot(*q0)); u0 = run % 1; u1 = u0 + long_ / span; run += long_ / span
+                if u1 > 1: u0, u1, run = 0., long_ / span, long_ / span
+                n = len(V)
+                for b, e, u in ((p0, p1, u0), (q0, q1, u1)):
+                    for v in (0., .5, 1.):
+                        a, rr = b[0] + (e[0] - b[0]) * v, b[1] + (e[1] - b[1]) * v; V.append(self.spot(a, rr, lift + .0014 * v)); Q.append(self.out(a, rr)[0]); U.append(((x + 1 + (pw - 2) * u) / SHEET_SIZE, (y + 1 + (ph_ - 2) * (start + (1 - start) * v)) / SHEET_SIZE))
+                for k in range(2): T += [[n + k, n + k + 1, n + k + 4], [n + k, n + k + 4, n + k + 3]]
         self.add(V, T, Q, U, shade=np.full(len(V), shade), sway=np.zeros(len(V)))
 
     def roots(self, gap, keep=None, inset=.004, jitter=.25, top=.0):
@@ -436,7 +483,7 @@ class Groom:
                 az, rho = undisc(p)
                 # The flat map opens out below the ears, so roots thin there to match.
                 if rho > .10 and self.rng.random() > np.clip(np.linalg.norm((self.spot(az, rho) - self.h.axis(np.array(self.spot(az, rho)[1])))[[0, 2]]) / rho * 1.05, .3, 1): continue
-                if top < rho < self.line(az) - inset and (keep is None or keep(az, rho)): pts.append((float(az), float(rho)))
+                if top < rho < self.line(az) - inset and self.grows(az, rho) > .9 and (keep is None or keep(az, rho)): pts.append((float(az), float(rho)))
         return sorted(pts, key=lambda q: -q[1])
 
     def card(self, c, n, up, w, h, strip, shade=1., bend=.12, sway=0., fade=1., mask=0.):
@@ -546,7 +593,7 @@ class Groom:
         tuck = self.tucked(V, az, rho, rad)
         col = np.stack([np.clip(S / 1.5, 0, 1), F, M, np.clip(Y, 0, 1)], 1)
         write_piece(h, V, T, N, U, WT, col, tuck, path)
-        return dict(tris=len(T), verts=len(V), kb=path.stat().st_size / 1024, top=V[:, 1].max(), low=V[:, 1].min())
+        return dict(tris=len(T), verts=len(V), kb=path.stat().st_size / 1024, top=self.h.back(V)[:, 1].max(), low=V[:, 1].min())
 
     def tucked(self, V, az, rho, rad):
         """Where each point goes under a raised hood: close to the skull, and the length inside the collar."""
@@ -576,6 +623,7 @@ def write_piece(h, V, T, N, U, W, col, tuck, path):
         accs.append({"bufferView": len(views) - 1, "componentType": comp, "count": len(arr), "type": kind, **({"normalized": True} if norm else {}),
                      **({"min": [float(x) for x in arr.min(0)], "max": [float(x) for x in arr.max(0)]} if bounds else {})}); return len(accs) - 1
     n8 = np.zeros((len(N), 4), "i1"); n8[:, :3] = np.round(N * 127)
+    V, N, tuck = h.back(V), h.way(N), h.way(tuck) * h.scale
     at = {"POSITION": add(V.astype("<f4"), "VEC3", 5126, 34962, bounds=True), "NORMAL": add(N.astype("<f4"), "VEC3", 5126, 34962), "TEXCOORD_0": add(U.astype("<f4"), "VEC2", 5126, 34962),
           "COLOR_0": add(np.round(col * 255).astype("u1"), "VEC4", 5121, 34962, norm=True), "JOINTS_0": add(jj.astype("u1"), "VEC4", 5121, 34962), "WEIGHTS_0": add(w8.astype("u1"), "VEC4", 5121, 34962, norm=True)}
     prim = {"attributes": at, "indices": add(T.reshape(-1).astype("<u2"), "SCALAR", 5123, 34963), "targets": [{"POSITION": add(tuck.astype("<f4"), "VEC3", 5126, 34962, bounds=True)}]}

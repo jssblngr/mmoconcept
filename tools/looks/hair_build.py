@@ -7,7 +7,7 @@ def build(body, only=None):
     from hair_list import WEARS
     for style in only or WEARS[body]:
         t = time.time(); g = Groom(body, seed=style * 101 + 7)
-        fn = STYLES[style]; fn(g)
+        g.full |= style in FULL; fn = STYLES[style]; fn(g)
         info = g.finish(OUT / ("%s_%d.glb" % (body, style)))
         print("%s %2d %-14s %4d triangles, %4d points, %3.0f KB, top %.3f (%.1fs)" % (body, style, fn.__name__, info["tris"], info["verts"], info["kb"], info["top"], time.time() - t), flush=True)
 

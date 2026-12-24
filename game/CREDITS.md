@@ -193,6 +193,17 @@ fourteen characters in game/art/painted are the project's own, made from its own
 sheets and hand meshes. TRELLIS.2 (Microsoft, MIT licence) produced the first shapes on a local
 machine. No third-party model or texture is included and no attribution is required.
 
+## Hair for the painted travellers
+
+The hair, crests, bald heads and their pictures in game/art/painted/hair are the project's
+own, made by tools/looks/hair*.py. Two shapes in them start from the MakeHuman base mesh:
+the curve of the skull under the hair, and one ear, reshaped for each people (the elves keep
+their painted ears).
+
+| Source | Author | Licence | Used for |
+| --- | --- | --- | --- |
+| [MakeHuman](https://github.com/makehumancommunity/makehuman) makehuman/data/3dobjs/base.obj | Data Collection AB, Joel Palmius, Jonas Hauquier | CC0 1.0 | skull curve and one ear (tools/looks/hair_skull.npz) |
+
 ## Engine
 
 Made with Godot Engine (https://godotengine.org/license), MIT licence.

@@ -10,7 +10,7 @@ uniform sampler2D sheet : source_color, filter_linear_mipmap_anisotropic, repeat
 uniform vec3 tint : source_color = vec3(.25,.17,.11);
 // How bright the hair on the sheet is on the whole (tools/looks/hair_paint.py).
 uniform vec3 painted : source_color = vec3(.560);
-uniform float detail = .88;
+uniform float detail = .72;
 instance uniform vec3 swing = vec3(0.0);
 
 void vertex() {
@@ -23,8 +23,12 @@ void fragment() {
 	float lit = dot(paint.rgb,vec3(.299,.587,.114));
 	float shade = COLOR.r*1.5;
 	float light = mix(1.0,lit/dot(painted,vec3(.299,.587,.114)),detail)*shade;
-	// Sunlit strands run a little warm, as they do on the painted heads.
-	vec3 locks = tint*light*mix(vec3(.97,1.0,1.05),vec3(1.05,1.0,.90),smoothstep(.6,1.7,light));
+	// Fair hair has little shadow in it, and what there is keeps its warmth.
+	float fair = smoothstep(.32,.72,dot(tint,vec3(.299,.587,.114)));
+	light = mix(light,1.0+(light-1.0)*.62,fair);
+	vec3 deep = tint*mix(vec3(1.0),vec3(1.06,.98,.86),fair);
+	vec3 bright = tint*mix(vec3(1.05,1.0,.90),vec3(1.0,.985,.95),fair);
+	vec3 locks = light*mix(deep,bright,smoothstep(.6,1.6,light));
 	ALBEDO = clamp(mix(locks,paint.rgb*shade,step(.5,COLOR.b)),0.0,1.0);
 	// Seen small, thin tips average away; give them back a little of their cover.
 	vec2 span = fwidth(UV)*1024.0;

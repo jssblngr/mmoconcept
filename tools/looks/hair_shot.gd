@@ -69,12 +69,12 @@ func go():
 
 func dress(rig: Skeleton3D, it: Dictionary):
 	var outfit: MeshInstance3D = rig.get_node("Outfit")
-	var made: Dictionary = H.bald(it.id)
-	var first: StandardMaterial3D = outfit.get_surface_override_material(0)
-	outfit.mesh = made.mesh; outfit.skin = made.skin
-	outfit.set_surface_override_material(0,first)
-	var scalp: StandardMaterial3D = first.duplicate()
-	scalp.albedo_texture = load(made.scalp); scalp.normal_enabled = false
-	outfit.set_surface_override_material(1,scalp)
+	if it.has("dye"): outfit.set_surface_override_material(0,P.dyed(it.id,it.dye))
 	if int(it.get("style",0))>0:
-		rig.add_child(H.piece(it.id,int(it.style),Color(it.get("tint","4a3020"))))
+		H.wear(rig,it.id,int(it.style),Color(it.get("tint",H.NATURAL[it.id].to_html(false))))
+		return
+	var made: Dictionary = H.bald(it.id)
+	if made:
+		var own: Material = outfit.get_surface_override_material(0)
+		outfit.mesh = made.mesh; outfit.skin = made.skin
+		outfit.set_surface_override_material(0,own); outfit.set_surface_override_material(1,H.scalp(own,made.scalp))

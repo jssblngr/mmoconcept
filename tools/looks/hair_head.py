@@ -43,9 +43,21 @@ class Head:
         self.uv, self.J, self.W, self.tris, self.bones, self.P = pm.load(ART / (body + ".glb"))
         self.pic = np.asarray(Image.open(ART / (body + "_color.jpg")).convert("RGB")).astype(np.float32) / 255
         self.C = np.array(s["c"], float)
+        # Every head is worked on facing straight ahead and as big as a human's, then put back.
+        a = np.radians(s.get("yaw", 0.)); self.scale = s.get("scale", 1.)
+        self.R = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+        self.P = self.C + (self.P - self.C) @ self.R.T / self.scale
         self.lean = s.get("lean", .25)
-        self.N, self.tuck, self.has_tuck = extras(body, len(self.P))
+        self.N, self.tuck, self.has_tuck = extras(body, len(self.P)); self.N = self.N @ self.R.T; self.tuck = self.tuck @ self.R.T / self.scale
         self.head = (self.W * (self.J == self.bones.index("Head"))).sum(1)
+
+    def back(self, P):
+        """Points of the worked head, put back on the figure."""
+        return self.C + (np.asarray(P) - self.C) @ self.R * self.scale
+
+    def way(self, V):
+        """Directions, likewise."""
+        return np.asarray(V) @ self.R
 
     # ---- flat coordinates
     def axis(self, y):
@@ -86,14 +98,14 @@ class Head:
         rho = DEEP * (np.arange(NR) + .5) / NR
         return np.meshgrid(az, rho)
 
-    def scan(self, P=None, tris=None):
-        """Outermost surface on the map: colour (for the figure itself), radius, NaN where nothing is."""
+    def scan(self, P=None, tris=None, uv=None):
+        """Outermost surface on the map: colour (given uv, or for the figure itself), radius, NaN where nothing is."""
         import bpy
         from mathutils import Vector
         from mathutils.bvhtree import BVHTree
-        own = P is None
-        if own:
-            P, tris = self.P, self.tris[self.head[self.tris].mean(1) > .02]
+        if P is None:
+            P, uv, tris = self.P, self.uv, self.tris[self.head[self.tris].mean(1) > .02]
+        own = uv is not None
         tree = BVHTree.FromPolygons(P.tolist(), tris.tolist())
         AZ, RHO = self.grid()
         o, d = self.ray(AZ, RHO)
@@ -107,7 +119,7 @@ class Head:
                 R[i, j] = far - hit[3]
                 if own:
                     f = tris[hit[2]]
-                    UV[i, j] = bary(np.array(hit[0]), P[f]) @ self.uv[f]
+                    UV[i, j] = bary(np.array(hit[0]), P[f]) @ uv[f]
         if not own:
             return R
         color = look(self.pic, UV)
