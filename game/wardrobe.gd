@@ -415,6 +415,8 @@ var debt := 0
 var unlearned := 0
 var seasoned := 0.0
 var former_ranks := 0
+# Where they have walked (walks.gd). Whoever keeps the save knows it, nobody else.
+var walks := preload("res://walks.gd").new()
 # Guarded gates (toll.gd): tolls paid and not yet used, and which keepers have
 # already spoken this visit (never saved or sent).
 const Toll = preload("res://toll.gd")
@@ -844,6 +846,8 @@ func record() -> Dictionary:
 		data["dark"] = true
 	if not Moonlight.bare(moon):
 		data["moon"] = moon
+	if walks.tiles:
+		data["walks"] = walks.text()
 	return data
 
 # Words for how far a set of materials has gone, in ledger order (0.40).
@@ -1015,6 +1019,7 @@ func restore_record(data):
 	for id in let_slip if let_slip is Dictionary else {}:
 		if id is String and (let_slip[id] is float or let_slip[id] is int) and slips.size()<64:
 			slips[id] = clampi(int(let_slip[id]),0,999)
+	walks.read(data.get("walks",""))
 	var out = data.get("dark",false)
 	dark = profession=="Healer" and out is bool and out
 	moon = Moonlight.read(data.get("moon"))
