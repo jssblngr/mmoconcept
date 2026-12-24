@@ -37,7 +37,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **The Dwarf man's new faces are clean-shaven** until beards, which come later in another session, can be chosen like hair. With his painted face he keeps his beard. The first new one, Dour, will be made once more.
 
-**The Thoom and the Fen keep their painted faces for now.** The Fen's new ones are being made in a session of its own. The Thoom become the **Frosk**, a frog people ([decision](decisions.md#24-december--the-frosk-and-the-knott)). Their name has changed in the game, their heads haven't yet. In dark coats a Fen's hairs show now, so that a black head has a shape. The Thoom sailor's hood and shirt no longer take the colour of his hide.
+**The Thoom and the Fen keep their painted faces for now.** The Fen's new ones are being made in a session of its own. The Thoom become the **Frosk**, a frog people ([decision](decisions.md#24-december--the-frosk-the-knott-and-the-minou)). Their name has changed in the game, their heads haven't yet. In dark coats a Fen's hairs show now, so that a black head has a shape. The Thoom sailor's hood and shirt no longer take the colour of his hide.
 
 **Not in this step.** Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 

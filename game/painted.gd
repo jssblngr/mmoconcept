@@ -26,8 +26,8 @@ const CAST := {
 	"zo_f": {"title": "Knott F", "height": 2.09, "gait": [1.335, 3.046, 1.85, 4.6], "hand": 1.24},
 	"thoom_m": {"title": "Frosk M", "height": 1.44, "gait": [0.674, 2.153, 1.85, 4.6], "hand": 1.00, "head": 0.86},
 	"thoom_f": {"title": "Frosk F", "height": 1.52, "gait": [0.950, 2.776, 1.85, 4.6], "hand": 0.84},
-	"fen_m": {"title": "Fen M", "height": 1.85, "gait": [1.206, 2.752, 1.85, 4.6], "hand": 1.00, "head": 1.22},
-	"fen_f": {"title": "Fen F", "height": 1.80, "gait": [1.245, 2.842, 1.85, 4.6], "hand": 0.92, "head": 1.22},
+	"fen_m": {"title": "Minou M", "height": 1.85, "gait": [1.206, 2.752, 1.85, 4.6], "hand": 1.00, "head": 1.22},
+	"fen_f": {"title": "Minou F", "height": 1.80, "gait": [1.245, 2.842, 1.85, 4.6], "hand": 0.92, "head": 1.22},
 	"cloaked": {"title": "Hooded Traveller", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00},
 }
 # The arm that carries each prop. Its clips replace only that arm.

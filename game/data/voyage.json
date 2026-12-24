@@ -127,7 +127,8 @@
 			"back": "Cloak’s back on! Nobody touch the wager. The wager’s live. Now then. Dwarf, are you?",
 			"talk": [
 				"Look at the boots on that one. You can’t hide boots. That’s a dwarf, that is.",
-				"Bread’s stale. I like it stale. You know where you are with it."
+				"Bread’s stale. I like it stale. You know where you are with it.",
+				"It’s a bit of weather. Don’t be such a minou."
 			],
 			"asks": {
 				"What are your people like?": "We finish things. It’s not a gift, it’s just that we can’t sleep otherwise. You’ll never want for a wall, or an opinion."
@@ -207,7 +208,7 @@
 			}
 		},
 		"fen": {
-			"one": "a Fen",
+			"one": "a Minou",
 			"build": "even",
 			"name": "Sedge",
 			"title": "Going out, that’s all",
@@ -228,7 +229,8 @@
 				"There were rats in the wall last night. I counted five. I was comfortable, so I left them."
 			],
 			"asks": {
-				"What are your people like?": "Quiet, warm, and nobody’s. We’ll sit with you as long as you like, provided you don’t point it out."
+				"What are your people like?": "Quiet, warm, and nobody’s. We’ll sit with you as long as you like, provided you don’t point it out.",
+				"Isn’t ‘minou’ an insult?": "On the docks it means weak. Soft as a kitten. They say it to each other. I notice nobody says it to me. We had the word first, and we kept the claws."
 			}
 		}
 	},
