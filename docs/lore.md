@@ -328,6 +328,36 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 | Tidewalking | "You look at the water, and it's only water." |
 | *The last of anything* | "You had the trick of that. You can't think how it went." |
 
+**What you notice when you get better at a craft.** *Drafts, for [the crafts](crafting/README.md) as the creator wants them since the evening of 24 December: learned by doing, with "a vague skill up".* Never a number and never praise. It's always something you notice yourself, or somebody else does.
+
+| Any craft, from early to late |
+| --- |
+| "That took less swearing than last time." |
+| "You reached for it, and it was already in your hand." |
+| "You stopped before it was too late. You didn't use to." |
+| "You threw one away that you'd have kept once." |
+| "You didn't look at your hands." |
+| "You can hear when it's right." |
+| "Somebody asked you how. You had to think." |
+| "It's begun to look like one of yours." |
+| "You did it the way you always do. When did that start?" |
+| "The first one you ever made is still about somewhere. You'd rather it wasn't." |
+
+| Craft | Its own |
+| --- | --- |
+| **Woodworking** | "You look at a tree and see which way it wants to split." · "You ran your thumb along it. No splinter." |
+| **Blacksmithing** | "You know the colour now. You couldn't tell anybody which one it is." · "The hammer's doing more of it than you are." |
+| **Cooking** | "You put the salt in, and then you tasted it. The other way round used to be safer." · "Somebody's scraping the bowl." |
+| **Stonecraft** | "You tap it, and it tells you where." · "One blow. You'd brought your lunch." |
+| **Alchemy** | "It went the right colour, and nobody had to leave the room." · "You smelled it before it turned." |
+| **Leatherworking** | "You've stopped noticing the smell. Other people haven't." · "It bends where you meant it to." |
+| **Tailoring** | "You can't find where you began. That's the idea." · "You threaded it without licking the end." |
+
+- *When a teacher has to see it first:* "You've got as far as you'll get by yourself."
+- *When a craft that isn't one of your two can go no further:* "That's as far as this goes, while you're busy being something else."
+- *When you've turned to a side and reach for something you used to make:* "You know how it's done. Your hands would rather not."
+- *A trainer who pulls, before the first lesson:* "And you'll put down that needle. I'm not asking."
+
 **The one loophole, and how it closes.** If ranks simply moved one for one, the fighter of 1,000 would end at 1,750, and that is 19% more than somebody who had healed from the first day for just as long. The best healers would all begin as fighters. It comes from the last part: a low fighting rank costs little, a high healing rank costs a lot, and one would buy the other. Paying from what the forgotten ranks really cost closes it. You end exactly where you'd be if you had spent the same hours healing all along: never ahead, never behind. The first lessons are the same either way. Only the end differs.
 
 **Why 600 and 450 don't make 1,050.** Ranks aren't all the same size. In one skill the first costs 40, the 10th 400, the 100th 4,000. In the table of ten, the last fighting rank to go is the very first one, worth 40, and it would have to pay for the 17th healing rank, which costs 680. So the early lessons add up exactly and the last ones don't. Nobody would ever see it, because the game shows no numbers. If it had to add up and be fair as well, 600 would take nearly a year instead of half of one, and 1,000 two years and eight months.
