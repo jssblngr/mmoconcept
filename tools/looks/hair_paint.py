@@ -321,7 +321,8 @@ def metal(w, h, seed, color, star=False):
         s = s + .22 * np.clip(-(u + v) * .5, -1, 1)
     else:
         s = .42 + .62 * np.exp(-((u + .30) / .22) ** 2) + .18 * np.exp(-((u - .55) / .16) ** 2) - .30 * (np.abs(np.abs(v) - .80) < .05) - .22 * (np.abs(v) < .035)
-    return np.clip(ndimage.gaussian_filter(s * (1 + .10 * n), 1)[..., None] * np.array(color), 0, 1), np.ones((H, W))
+    # A pin's head is round.
+    return np.clip(ndimage.gaussian_filter(s * (1 + .10 * n), 1)[..., None] * np.array(color), 0, 1), np.clip((.97 - np.hypot(u, v)) * W / 6 + .5, 0, 1) if star else np.ones((H, W))
 
 
 def oil(v, a, amount=1.):

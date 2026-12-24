@@ -1,5 +1,6 @@
 # What a woman wears in her hair (guise.gd ORNAMENT, the barber's mirror). A hairstyle
-# gives places: "brow" a ring round the head, "ear" a spot over one ear. places.json
+# gives places: "brow" a ring round the head, "ear" a spot over each ear, "comb" where
+# one stands, "knot" where a ribbon is tied, "ends" the ends of its plaits. places.json
 # has them for every style, as it lies on the painted skull and on the even one of the
 # new faces, measured from the hair itself (tools/looks/hair_places.py). An ornament
 # hangs at one of those places and is put together here from a few small pieces
@@ -8,7 +9,8 @@ extends RefCounted
 
 const FOLDER := "res://art/painted/ornaments/"
 # By number, as in "ornaments" in data/guises.json: where each one hangs.
-const HANGS := {1: "ear", 2: "brow", 3: "brow"}
+const HANGS := {1: "ear", 2: "brow", 3: "brow", 4: "comb", 5: "knot", 6: "brow", 7: "ends",
+	8: "brow", 9: "brow", 10: "ear", 11: "ear", 12: "ear"}
 
 static var _places := {}
 static var _pieces := {}
@@ -43,8 +45,8 @@ static func wear(skeleton: Skeleton3D,body: String,style: int,ornament: int,face
 	piece.set_meta("cut",key)
 	piece.mesh = shaped(body,style,ornament,face>0)
 	var skin := Skin.new()
-	var head := skeleton.find_bone("Head")
-	skin.add_named_bind("Head",skeleton.get_bone_global_rest(head).affine_inverse())
+	for bone in _places[body].bones:
+		skin.add_named_bind(bone,skeleton.get_bone_global_rest(skeleton.find_bone(bone)).affine_inverse())
 	piece.skin = hang.call(skin)
 	piece.set_surface_override_material(0,paint())
 	piece.layers = skeleton.get_node("Outfit").layers
@@ -77,50 +79,132 @@ static func shaped(body: String,style: int,ornament: int,even: bool) -> ArrayMes
 	if kept and kept.get_ref():
 		return kept.get_ref()
 	var size: float = _places[body].size
-	var at := []
-	for row in places(body,style)[HANGS[ornament]]:
-		var i := 6 if even else 0
-		at.append([Vector3(row[i],row[i+1],row[i+2]),Vector3(row[i+3],row[i+4],row[i+5]).normalized()])
+	var at: Array = places(body,style)[HANGS[ornament]].map(func(row): return Spot.new(row,even))
 	var work := Work.new()
 	match ornament:
 		1: poppy(work,at,size)
 		2: circlet(work,at,size)
 		3: wreath(work,at,size)
+		4: work.put(pieces("comb"),stood(at[0],size,0.0,null,Vector3.DOWN*.007),at[0])
+		5: ribbon(work,at,size)
+		6: work.band(at,"weave",2,func(_i): return .0135*size,func(_i): return .0135*size,.0030*size)
+		7: beads(work,at,size)
+		8: sea_glass(work,at,size)
+		9: silver(work,at,size)
+		10: discs(work,at,size)
+		11: barley(work,at,size)
+		12: feathers(work,at,size)
 	var out := work.mesh()
 	_made[key] = weakref(out)
 	return out
 
+# Where something hangs: the point, the way out from the hair, and for what doesn't rest
+# on the head the way it hangs, how thick the plait is, and what carries it.
+class Spot:
+	var p: Vector3
+	var n: Vector3
+	var along := Vector3.DOWN
+	var thick := 0.0
+	var sway := 0.0
+	var hold := [[0,1.0]]
+
+	func _init(row: Array,even: bool):
+		var i := 6 if even else 0
+		p = Vector3(row[i],row[i+1],row[i+2])
+		n = Vector3(row[i+3],row[i+4],row[i+5]).normalized()
+		if row.size()>12:
+			sway = row[12]
+			along = Vector3(row[13],row[14],row[15])
+			thick = row[16]
+			hold = range(17,row.size(),2).map(func(k): return [int(row[k]),float(row[k+1])])
+
 # A place to stand a piece: looking out, upright, turned a little if asked.
-static func stood(spot: Array,size: float,turn := 0.0,along = null) -> Transform3D:
-	var z: Vector3 = spot[1]
+static func stood(spot: Spot,size: float,turn := 0.0,along = null,off := Vector3.ZERO) -> Transform3D:
+	var z := spot.n
 	var x := (along as Vector3 if along!=null else Vector3.UP.cross(z)).slide(z).normalized()
-	return Transform3D(Basis(x,z.cross(x),z)*Basis(Vector3.BACK,turn)*Basis.from_scale(Vector3.ONE*size),spot[0])
+	return Transform3D(Basis(x,z.cross(x),z)*Basis(Vector3.BACK,turn)*Basis.from_scale(Vector3.ONE*size),spot.p+off*size)
 
 # A poppy tucked in over the ear, its leaves lying back along the head.
 static func poppy(work: Work,at: Array,size: float):
-	work.put(pieces("poppy"),stood(at[0],size))
-	work.put(pieces("stem"),stood(at[1],size,0.0,Vector3.BACK))
+	work.put(pieces("poppy"),stood(at[0],size),at[0])
+	work.put(pieces("stem"),stood(at[1],size,0.0,Vector3.BACK),at[1])
+
+# How near the front of the ring a place is: 1 over the brow, falling away to either side.
+static func ahead(i: int,n: int,wide: float) -> float:
+	return exp(-pow((360.0*i/n-180.0)/wide,2.0))
 
 # A band of gold, rising to a stone over the brow.
 static func circlet(work: Work,at: Array,size: float):
 	var n := at.size()
-	var rise := func(i: int) -> float:
-		var round := absf(360.0*i/n-180.0)
-		return exp(-pow(round/17.0,2.0))
-	work.band(at,"gold",7,func(i): return .0075*size,func(i): return (.0075+.0170*rise.call(i))*size,.0024*size)
-	var front: Array = at[n/2]
-	work.put(pieces("gem"),stood([front[0]+front[1]*.0030*size+Vector3.UP*.0050*size,front[1]],size))
+	work.band(at,"gold",7,func(_i): return .0075*size,func(i): return (.0075+.0170*ahead(i,n,17.0))*size,.0024*size)
+	var front: Spot = at[n/2]
+	work.put(pieces("gem"),stood(front,size,0.0,null,front.n*.0030+Vector3.UP*.0050),front)
 
 # Small flowers and leaves, all the way round.
 static func wreath(work: Work,at: Array,size: float):
 	var n := at.size()
 	var order := ["white","pink","white","blue","white","pink","blue"]
 	for i in n:
-		var on: Vector3 = at[(i+1)%n][0]-at[posmod(i-1,n)][0]
 		if i%2:
-			work.put(pieces(order[(i/2)%order.size()]),stood([at[i][0]+at[i][1]*.004*size+Vector3.UP*.004*size*(1 if i%4==1 else -1),at[i][1]],size*(1.0+.12*sin(i*2.1)),i*1.3))
+			work.put(pieces(order[(i/2)%order.size()]),stood(at[i],size*(1.0+.12*sin(i*2.1)),i*1.3,null,at[i].n*.004+Vector3.UP*.004*(1 if i%4==1 else -1)),at[i])
 		else:
-			work.put(pieces("sprig"),stood(at[i],size,.25*sin(i*1.7),on))
+			work.put(pieces("sprig"),stood(at[i],size,.25*sin(i*1.7),at[(i+1)%n].p-at[posmod(i-1,n)].p),at[i])
+
+# A bow at each tie, and its two ends hanging down whatever is below.
+static func ribbon(work: Work,at: Array,size: float):
+	var small := .82 if at.size()>9 else 1.0
+	for k in range(0,at.size(),9):
+		work.put(pieces("bow"),stood(at[k],size*small),at[k])
+		for tail in 2:
+			work.strip([at[k]]+at.slice(k+1+tail*4,k+5+tail*4),"ribbon",[.006,.011,.013,.014,.015].map(func(w): return w*size*small))
+
+# Rings and glass beads on the plaits: a ring over the tie and a bead or two above it,
+# fewer on each where there are many plaits.
+static func beads(work: Work,at: Array,size: float):
+	var row := [["ring",0.0],["bead",-.021],["ring",-.040]] if at.size()<=2 else [["ring",0.0],["bead",-.021]] if at.size()<=4 else [["bead",-.008]]
+	for spot in at:
+		# Never so thin that it is lost.
+		var fat: float = maxf(spot.thick,.0085*size)
+		var y: Vector3 = spot.along
+		var x: Vector3 = y.cross(spot.n).normalized()
+		for one in row:
+			work.put(pieces(one[0]),Transform3D(Basis(x*fat,y*.010*size,x.cross(y)*fat),spot.p+y*one[1]*size),spot)
+
+# Drops of sea glass on a cord of gold, smaller toward the sides.
+static func sea_glass(work: Work,at: Array,size: float):
+	var n := at.size()
+	work.band(at,"gold",7,func(_i): return .0026*size,func(_i): return .0026*size,.0010*size)
+	for i in n:
+		var near := ahead(i,n,95.0)
+		work.put(pieces("drop" if i%2==0 else "drop2"),stood(at[i],size*(.78+.42*near),0.0,null,at[i].n*.0022),at[i])
+
+# A silver band with leaves standing up from it, tallest over the brow.
+static func silver(work: Work,at: Array,size: float):
+	var n := at.size()
+	work.band(at,"silver",4,func(_i): return .0045*size,func(_i): return .0045*size,.0018*size)
+	for i in range(n/2-6,n/2+7):
+		var off := i-n/2
+		work.put(pieces("silver"),stood(at[i],size*(.62+.72*ahead(i,n,42.0)),-.13*off,null,at[i].n*.0020),at[i])
+
+# A gold disc over each ear.
+static func discs(work: Work,at: Array,size: float):
+	for spot in [at[1],at[2]]:
+		work.put(pieces("boss"),stood(spot,size*1.12,0.0,null,spot.n*.006),spot)
+
+# Barley put in behind the ear, leaning back, with a daisy and berries at its foot.
+static func barley(work: Work,at: Array,size: float):
+	var side: Spot = at[1]
+	for one in [[-.35,1.0,.0],[-.80,1.08,.003],[-1.22,.92,.001]]:
+		work.put(pieces("barley"),stood(side,size*one[1],one[0]*signf(side.p.x)*-1.0,null,side.n*(.004+one[2])),side)
+	work.put(pieces("daisy"),stood(at[0],size,0.0,null,at[0].n*.012),at[0])
+	for one in [[-.022,-.012],[-.014,-.024],[.020,-.016],[.004,-.026]]:
+		work.put(pieces("berry"),stood(at[0],size,0.0,null,at[0].n*.010+Vector3.UP.cross(at[0].n)*one[0]+Vector3.UP*one[1]),at[0])
+
+# Three long pheasant's feathers over the ear, swept back.
+static func feathers(work: Work,at: Array,size: float):
+	var side: Spot = at[1]
+	for one in [[-.60,.88,.0],[-.95,1.0,.004],[-1.30,.80,.002]]:
+		work.put(pieces("feather"),stood(side,size*one[1],one[0]*signf(side.p.x)*-1.0,null,side.n*(.004+one[2])),side)
 
 static func pieces(name: String) -> Array:
 	if _pieces.is_empty():
@@ -131,7 +215,7 @@ static func pieces(name: String) -> Array:
 	return _pieces[name]
 
 # Where strips lie on the sheet (hair_ornaments.py SHEET), of 512 dots.
-const STRIPS := {"gold": Rect2(0,480,512,32)}
+const STRIPS := {"gold": Rect2(0,480,512,32), "weave": Rect2(0,440,512,40), "silver": Rect2(0,416,512,24), "ribbon": Rect2(416,0,96,128)}
 
 class Work:
 	var points := PackedVector3Array()
@@ -139,41 +223,62 @@ class Work:
 	var uvs := PackedVector2Array()
 	var shades := PackedColorArray()
 	var index := PackedInt32Array()
+	var bones := PackedInt32Array()
+	var weights := PackedFloat32Array()
 
-	func put(from: Array,to: Transform3D):
+	func point(p: Vector3,n: Vector3,uv: Vector2,shade: float,spot: Spot):
+		points.append(p)
+		normals.append(n.normalized())
+		uvs.append(uv)
+		shades.append(Color(shade,0,0,spot.sway))
+		for k in 4:
+			bones.append(spot.hold[k][0] if k<spot.hold.size() else 0)
+			weights.append(spot.hold[k][1] if k<spot.hold.size() else 0.0)
+
+	func put(from: Array,to: Transform3D,spot: Spot):
 		var first := points.size()
-		var turn := to.basis.orthonormalized()
+		var turn := to.basis.inverse().transposed()
 		for i in from[Mesh.ARRAY_VERTEX].size():
-			points.append(to*from[Mesh.ARRAY_VERTEX][i])
-			normals.append(turn*from[Mesh.ARRAY_NORMAL][i])
-			uvs.append(from[Mesh.ARRAY_TEX_UV][i])
-			shades.append(Color(from[Mesh.ARRAY_COLOR][i].r,0,0,0))
+			point(to*from[Mesh.ARRAY_VERTEX][i],turn*from[Mesh.ARRAY_NORMAL][i],from[Mesh.ARRAY_TEX_UV][i],from[Mesh.ARRAY_COLOR][i].r,spot)
 		for i in from[Mesh.ARRAY_INDEX]:
 			index.append(first+i)
 
 	# A band round a ring of places: so far below it and above it, a little rounded, its strip
 	# repeated so many times.
-	func band(at: Array,strip: String,times: int,below: Callable,above: Callable,puff: float):
+	func band(at: Array,name: String,times: int,below: Callable,above: Callable,puff: float):
 		var n := at.size()
-		var r: Rect2 = STRIPS[strip]
+		var r: Rect2 = STRIPS[name]
 		for i in n:
 			var u := fposmod(float(i)*times/n,1.0)
 			for side in 2:
 				var j := (i+side)%n
-				var on: Vector3 = (at[(j+1)%n][0]-at[posmod(j-1,n)][0]).normalized()
-				var out: Vector3 = at[j][1]
-				var up := on.cross(out).normalized()
+				var out: Vector3 = at[j].n
+				var up: Vector3 = (at[(j+1)%n].p-at[posmod(j-1,n)].p).cross(out).normalized()
 				up *= signf(up.y)
 				for k in 3:
 					var h: float = [-below.call(j),(above.call(j)-below.call(j))*.5,above.call(j)][k]
-					points.append(at[j][0]+up*h+out*(puff if k==1 else 0.0))
-					normals.append((out+up*(k-1)*.7).normalized())
-					uvs.append((r.position+Vector2((u+float(side)*times/n)*r.size.x,(1.0-k*.5)*(r.size.y-2.0)+1.0))/512.0)
-					shades.append(Color(.667,0,0,0))
-			var a := points.size()-6
-			for k in 2:
-				for t in [a+k,a+k+3,a+k+4,a+k,a+k+4,a+k+1]:
-					index.append(t)
+					point(at[j].p+up*h+out*(puff if k==1 else 0.0),out+up*(k-1)*.7,(r.position+Vector2((u+float(side)*times/n)*r.size.x,(1.0-k*.5)*(r.size.y-2.0)+1.0))/512.0,.667,at[j])
+			quads(points.size()-6)
+
+	# A ribbon laid along places, so wide at each.
+	func strip(at: Array,name: String,wide: Array):
+		var r: Rect2 = STRIPS[name]
+		var n := at.size()
+		for i in n:
+			var on: Vector3 = (at[mini(i+1,n-1)].p-at[maxi(i-1,0)].p).normalized()
+			var side: Vector3 = on.cross(at[i].n).normalized()
+			for k in 3:
+				# The end is cut to a swallow's tail.
+				var cut: float = .012*absf(k-1) if i==n-1 else 0.0
+				point(at[i].p+side*(k-1)*wide[i]+on*cut+at[i].n*(.0016 if k==1 else 0.0),at[i].n+side*(k-1)*.5,(r.position+Vector2(1.0+(r.size.x-2.0)*k*.5,1.0+(r.size.y-2.0)*i/(n-1)))/512.0,.62+.05*(i%2),at[i])
+			if i>0:
+				quads(points.size()-6)
+
+	# Two squares between the last two rows of three.
+	func quads(a: int):
+		for k in 2:
+			for t in [a+k,a+k+3,a+k+4,a+k,a+k+4,a+k+1]:
+				index.append(t)
 
 	func mesh() -> ArrayMesh:
 		var arrays := []
@@ -183,12 +288,6 @@ class Work:
 		arrays[Mesh.ARRAY_TEX_UV] = uvs
 		arrays[Mesh.ARRAY_COLOR] = shades
 		arrays[Mesh.ARRAY_INDEX] = index
-		var bones := PackedInt32Array()
-		var weights := PackedFloat32Array()
-		bones.resize(points.size()*4)
-		weights.resize(points.size()*4)
-		for i in points.size():
-			weights[i*4] = 1.0
 		arrays[Mesh.ARRAY_BONES] = bones
 		arrays[Mesh.ARRAY_WEIGHTS] = weights
 		var out := ArrayMesh.new()

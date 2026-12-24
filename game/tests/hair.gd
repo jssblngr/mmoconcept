@@ -10,7 +10,7 @@ const BODIES := ["human_m","human_f","elf_m","elf_f","dwarf_m","dwarf_f","halfli
 const MENDED := ["human_f","elf_m","elf_f","dwarf_f","halfling_f","zo_f"]     # Cloth was made good under their painted hair.
 const UNEVEN := ["dwarf_m","zo_m","zo_f","halfling_m","human_f","elf_f","dwarf_f"]     # Painted heads too lopsided for their hair to fit a new face as it is.
 const MOST := 3500          # Triangles in one piece.
-const FAR := {"short": .30, "medium": .50, "long": .95, "none": 0.}     # How far below the head it may reach, in metres.
+const FAR := {"short": .30, "medium": .50, "long": .95, "waist": .95, "none": 0.}     # How far below the head it may reach, in metres.
 var checks := 0
 var failures := 0
 

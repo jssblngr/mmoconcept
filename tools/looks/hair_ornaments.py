@@ -15,7 +15,8 @@ from scipy import ndimage
 OUT = Path(__file__).resolve().parents[2] / "game/art/painted/ornaments"
 SIZE, UP = 512, 4
 SHEET = {"petal": (0, 0, 96, 128), "heart": (96, 0, 64, 64), "white": (160, 0, 64, 64), "blue": (224, 0, 64, 64), "pink": (288, 0, 64, 64), "leaf": (96, 64, 64, 128), "leaves": (160, 64, 128, 96),
-         "gold": (0, 480, 512, 32), "stone": (352, 0, 64, 64)}
+         "gold": (0, 480, 512, 32), "stone": (352, 0, 64, 64), "weave": (0, 440, 512, 40), "ribbon": (416, 0, 96, 128), "comb": (288, 64, 128, 128), "silver": (0, 416, 512, 24),
+         "drop": (0, 192, 48, 64), "drop2": (48, 192, 48, 64), "sprung": (96, 192, 48, 96), "disc": (144, 192, 96, 96), "ear": (240, 192, 64, 160), "feather": (304, 192, 72, 216), "berry": (376, 192, 32, 32), "bead": (408, 192, 64, 32), "ring": (408, 224, 64, 32)}
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 rgb = lambda h: np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)]) / 255.
 
@@ -92,9 +93,77 @@ def stone():
     t.lay(t.edge(.70 - r), rgb("2f8f86"), .62 + .55 * step(-.6, .9, X * .5 + Y)); t.lay(t.edge(.17 - np.hypot(X + .26, Y + .32)) * .9, rgb("effff8"), 1.); return t
 
 
+def weave():
+    """A woven headband: madder, with a cream zigzag between two gold lines. Repeats along."""
+    t = Tile("weave", 10); v = t.v * 2 - 1; n = 24; ph = (t.x / t.w * n) % 1; zig = np.abs(np.abs(ph - .5) * 2 - .5) * 1.0; c = np.broadcast_to(rgb("9c2f2a"), (t.h, t.w, 3)).copy(); d = np.abs(v - (zig * 1.5 - .37)); lay = lambda k, col: c.__setitem__(slice(None), c * (1 - k[..., None]) + rgb(col) * k[..., None])
+    lay(step(.17, .11, d), "ecdcb4"); lay(step(.09, .05, np.abs(np.abs(v) - .68)), "dca63c"); lay(step(.88, .93, np.abs(v)), "5a1a1c"); thread = .90 + .10 * np.sin(t.x * .9) * np.sin(t.y * .9) + .04 * t.noise(3) - .10 * v * v
+    t.lay(np.ones_like(v), c, thread); return t
+
+
+def ribbon():
+    """Silk, sea blue, with a lighter edge and the light running down its folds."""
+    t = Tile("ribbon", 11); fold = np.sin(t.u * 4.2 + .8) * .5 + np.sin(t.u * 9 + t.v * 1.6) * .22; t.lay(np.ones_like(t.u), rgb("2a7f95") * (1 - step(.80, .90, np.abs(t.u)))[..., None] + rgb("8cc7c9") * step(.80, .90, np.abs(t.u))[..., None], .88 + .24 * fold + .04 * t.noise(6, 40)); return t
+
+
+def comb():
+    """Carved from bone: a high back of three waves with a round window in each, over a row of teeth."""
+    t = Tile("comb", 12); x, y = t.u, 1 - t.v; crest = .60 + .32 * np.exp(-(x / .30) ** 2) + .20 * np.exp(-((np.abs(x) - .58) / .20) ** 2); d = np.minimum(crest - y, .96 - np.abs(x)); teeth = (np.abs((x * 6.5) % 1 - .5) < .27) & (np.abs(x) < .90); inside = np.where(y < .30, np.where(teeth, .3, -.3), d)
+    holes = np.minimum.reduce([np.hypot(x - cx, y - cy) - r for cx, cy, r in ((0, .70, .12), (-.56, .58, .085), (.56, .58, .085), (-.28, .52, .055), (.28, .52, .055))]); inside = np.minimum(inside, holes)
+    line = np.exp(-((d - .10) / .022) ** 2) + np.exp(-((holes - .055) / .018) ** 2) + np.exp(-((y - .34) / .014) ** 2); t.lay(t.edge(inside), rgb("efe2c0"), .96 - .34 * np.clip(line, 0, 1) + .07 * np.clip(-(x * .3 - y + .6), -1, 1) + .035 * t.noise(5, 30)); return t
+
+
+def silver():
+    t = Tile("silver", 13); v = t.v * 2 - 1; t.lay(np.ones_like(v), rgb("d5dde2"), .52 + .46 * np.exp(-((v + .30) / .25) ** 2) - .20 * step(.4, .9, v) + .10 * np.sin(t.x / t.w * 2 * np.pi * 64 + v * 3)); return t
+
+
+def sprung():
+    """A leaf beaten out of silver."""
+    t = Tile("sprung", 14); v = 1 - t.v; wide = .86 * np.sin(np.clip(v * .96 + .02, 0, 1) ** .75 * np.pi) ** .8; d = wide - np.abs(t.u); vein = np.abs(((v * 6 - np.abs(t.u) * 1.8) % 1) - .5)
+    t.lay(t.edge(d), rgb("dbe4e8"), .66 + .30 * (t.u < 0) + .24 * vein - .08 + .10 * v); t.lay(t.edge(np.minimum(d, .07 - np.abs(t.u))), rgb("6f7d88"), 1.); return t
+
+
+def drop(name, seed, color, light):
+    """Sea glass, worn soft, in a loop of wire."""
+    t = Tile(name, seed); X, Y = t.u, (t.v * 2 - 1) * t.h / t.w; r = np.hypot(X, (Y - .30) * (1 - .22 * np.clip(-(Y - .3), 0, 1))); t.lay(t.edge(.14 - np.abs(np.hypot(X, Y + .98) - .20)), rgb("e3b45a"), 1.); d = .90 - r
+    t.lay(t.edge(d), rgb(color), .62 + .60 * step(-.7, 1.1, X * .4 + Y)); t.lay(t.edge(.26 - np.hypot(X + .30, (Y - .02) * .8)) * .75, rgb(light), 1.); return t
+
+
+def disc():
+    """A gold boss like the brooch at the shoulder: a wheel of eight, hammered, in a corded rim."""
+    t = Tile("disc", 17); X, Y = t.u, t.v * 2 - 1; r = np.hypot(X, Y); th = np.arctan2(Y, X); s = .60 + .28 * (np.abs(r - .86) < .085) * (.55 + .45 * np.sin(th * 40)) - .30 * np.exp(-((r - .74) / .03) ** 2) + .40 * (np.cos(th * 8) * .5 + .5) ** 5 * (r < .70) * step(.16, .26, r) + .34 * step(.20, .14, r) - .3 * np.exp(-((r - .22) / .025) ** 2)
+    t.lay(t.edge(.97 - r), rgb("e6b858"), s + .20 * np.clip(-(X + Y) * .7, -1, 1) + .05 * t.noise(5)); return t
+
+
+def ear():
+    """An ear of barley, its beard spread at the top."""
+    t = Tile("ear", 18); v = 1 - t.v; H = t.h / t.w
+    for k in range(-6, 7): x = t.u - (k / 6) * .82 * step(.36, 1.0, v) - k * .012; t.lay(t.edge(np.minimum(.030 * (1.15 - v) + .012, .03) - np.abs(x)) * (v > .34) * (v < 1 - .010 * k * k * .5), rgb("e3c478"), .92)
+    t.lay(t.edge(.05 - np.abs(t.u)) * (v < .30), rgb("a99a4e"), .95)
+    for i in range(9):
+        for sd in (-1, 1, 0):
+            cy = .16 + i * .050 + .022 * (sd == 0); cx = sd * .27 * (1 - .07 * i); a = -sd * .5; X, Y = t.u - cx, (v - cy) * H * 2; p, q = X * np.cos(a) - Y * np.sin(a), X * np.sin(a) + Y * np.cos(a); d = 1 - np.hypot(p / .19, q / .20); t.lay(np.clip(d * 6, 0, 1), rgb("dba942"), .70 + .42 * np.clip(d, 0, 1) + .14 * (p < 0))
+    return t
+
+
+def feather():
+    """A cock pheasant's, from the tail: long, russet and gold, barred with dark brown. Its foot is bound in green."""
+    t = Tile("feather", 19); v = 1 - t.v; x = t.u + .10 * np.sin(v * 2.6); wide = np.interp(v, [0, .12, .22, .60, .86, 1.], [.05, .06, .46, .62, .40, .02]); nick = .10 * (np.sin(v * 41 + np.sign(x) * 2) > .93); d = wide * (1 - nick) - np.abs(x); barb = .92 + .09 * np.sin((v * 1.0 - np.abs(x) * .22) * 190)
+    dark = np.clip(.92 * step(.55, .85, np.sin((v - np.abs(x) * .10) * 52)) * (v > .22), 0, 1); gold_ = step(.30, .0, np.abs(x))[..., None]; t.lay(t.edge(d), (rgb("b8602a") * (1 - gold_) + rgb("e0a850") * gold_) * (1 - dark)[..., None] + rgb("3a2218") * dark[..., None], barb - .10 * (x > 0)); t.lay(t.edge(.05 - np.abs(x)) * (v < .95), rgb("f0d8a0"), 1.); t.lay(t.edge(.17 - np.abs(x)) * (v > .03) * (v < .17), rgb("3f7a3c"), .75 + .3 * np.sin(v * 230)); return t
+
+
+def berry():
+    t = Tile("berry", 20); X, Y = t.u, t.v * 2 - 1; r = np.hypot(X, Y); t.lay(t.edge(.92 - r), rgb("c22a26"), .62 + .55 * np.clip(-(X + Y) * .7 + .2, -.5, 1)); t.lay(t.edge(.18 - np.hypot(X + .3, Y + .35)), rgb("ffd9c8"), 1.); return t
+
+
+def band_of(name, seed, color, lines=0):
+    """What goes round a bead or a ring: light from above, dark at its ends."""
+    t = Tile(name, seed); v = t.v * 2 - 1; s = .58 + .52 * np.exp(-((v + .30) / .24) ** 2) - .30 * step(.45, 1., np.abs(v)); s = s - .28 * np.exp(-((np.abs(v) - .55) / .06) ** 2) * lines; t.lay(np.ones_like(v), rgb(color), s + .04 * t.noise(4)); return t
+
+
 def paint():
     sheet = np.zeros((SIZE, SIZE, 4))
-    for t in (petal(), heart(), round_flower("white", 2, 9, "e9e2cc", "fbf6e6", "e2a62c"), round_flower("blue", 3, 5, "4a63b8", "7f9ae0", "f0d060", notch=.10, fat=1.1), round_flower("pink", 4, 6, "c8487c", "ef9ab8", "f3dc7a", notch=.06), leaf(), leaves(), gold(), stone()): t.onto(sheet)
+    for t in (petal(), heart(), round_flower("white", 2, 9, "e9e2cc", "fbf6e6", "e2a62c"), round_flower("blue", 3, 5, "4a63b8", "7f9ae0", "f0d060", notch=.10, fat=1.1), round_flower("pink", 4, 6, "c8487c", "ef9ab8", "f3dc7a", notch=.06), leaf(), leaves(), gold(), stone(), weave(), ribbon(), comb(), silver(), sprung(),
+              drop("drop", 15, "3fa39a", "e8fff8"), drop("drop2", 16, "3a6fa8", "e2f0ff"), disc(), ear(), feather(), berry(), band_of("bead", 21, "2f7fc0"), band_of("ring", 22, "ecc060", 1)): t.onto(sheet)
     OUT.mkdir(parents=True, exist_ok=True); Image.fromarray((np.clip(sheet, 0, 1) * 255 + .5).astype(np.uint8), "RGBA").save(OUT / "sheet.png", optimize=True); print("sheet.png %.0f KB" % ((OUT / "sheet.png").stat().st_size / 1024))
 
 
@@ -165,7 +234,46 @@ def gem():
     return p
 
 
-PIECES = {"poppy": poppy, "stem": stem, "white": lambda: small("white", .036), "blue": lambda: small("blue", .030), "pink": lambda: small("pink", .034), "sprig": sprig, "gem": gem}
+def high_comb():
+    """The comb: 10 cm across, bent to the head, its teeth in the hair and its back standing up out of it."""
+    p = Piece(); p.grid(lambda a, b: (np.array([np.sin((a - .5) * 1.25) * .085, (b - .34) * .092, (np.cos((a - .5) * 1.25) - 1) * .085 - .010 * b]), np.array([np.sin((a - .5) * 1.25), .15, np.cos((a - .5) * 1.25)])), "comb", 6, 3); return p
+
+
+def loops():
+    """The two loops of a bow and the knot between them."""
+    p = Piece()
+    for sd in (1., -1.):
+        def f(a, b): an = (b - .5) * 5.0; out = .030 + .030 * np.cos(an); y = .017 * np.sin(an) * (1.05 if sd > 0 else .95); return np.array([sd * out, y + sd * .0 - .004 + .10 * out * (1 if sd > 0 else .8), (a - .5) * .036 * (.55 + .45 * out / .06) + .014]), np.array([sd * np.cos(an), np.sin(an) * 1.2, .25 * (a - .5)])
+        p.grid(f, "ribbon", 2, 8, shade=lambda a, b: .82 + .28 * a)
+    p.grid(lambda a, b: (np.array([np.cos((a - .5) * 3.0 + np.pi / 2) * .0115, (b - .5) * .022, .012 + np.sin((a - .5) * 3.0 + np.pi / 2) * .012]), np.array([-(a - .5) * 1.6, 0, 1.])), "ribbon", 4, 1, shade=1.05); return p
+
+
+def standing(tile, wide, tall, back=.0, bend=.0, m=2, n=3, shade=1.):
+    """Something that stands up from its foot: a leaf, a feather, an ear of barley."""
+    p = Piece(); p.grid(lambda a, b: (np.array([(a - .5) * wide, b * tall, back * b * tall + bend * b * b * tall - .10 * wide * (2 * a - 1) ** 2]), np.array([(a - .5) * .9, .1, 1.])), tile, m, n, shade); return p
+
+
+def hanging(tile, wide, tall):
+    p = Piece(); p.grid(lambda a, b: (np.array([(a - .5) * wide, (b - 1) * tall, .10 * wide * (1 - (2 * a - 1) ** 2) + .002]), np.array([(a - .5) * 1.1, .1, 1.])), tile, 2, 1); return p
+
+
+def boss():
+    """A domed gold disc, 5 cm across."""
+    p = Piece(); R = .026; m = 5
+    def f(a, b): x, y = (a - .5) * 2, (b - .5) * 2; k = max(abs(x), abs(y)); q = np.hypot(x, y); u, w = (x * k / q, y * k / q) if q else (0., 0.); return np.array([u * R, w * R, .012 * (1 - k * k) - .002]), np.array([u * .9, w * .9, .8])
+    p.grid(f, "disc", m, m); x, y, w, h = SHEET["disc"]
+    for i, v in enumerate(p.V): p.U[i] = ((x + w * (.5 + v[0] / R * .485)) / SIZE, (y + h * (.5 - v[1] / R * .485)) / SIZE)
+    return p
+
+
+def bead(tile, long_=1., fat=1.18, sides=8):
+    """A bead round a plait of radius 1, which is along y: put() stretches it to fit."""
+    p = Piece(); p.grid(lambda a, b: (np.array([np.sin(a * 2 * np.pi) * fat * (1 - .16 * (2 * b - 1) ** 2), (b - .5) * 2 * long_, np.cos(a * 2 * np.pi) * fat * (1 - .16 * (2 * b - 1) ** 2)]), np.array([np.sin(a * 2 * np.pi), (b - .5) * .8, np.cos(a * 2 * np.pi)])), tile, sides, 2); return p
+
+
+PIECES = {"poppy": poppy, "stem": stem, "white": lambda: small("white", .036), "blue": lambda: small("blue", .030), "pink": lambda: small("pink", .034), "sprig": sprig, "gem": gem, "comb": high_comb, "bow": loops,
+          "silver": lambda: standing("sprung", .021, .040, back=-.10, bend=.12, n=2), "drop": lambda: hanging("drop", .021, .029), "drop2": lambda: hanging("drop2", .018, .025), "boss": boss, "barley": lambda: standing("ear", .040, .105, bend=.12), "feather": lambda: standing("feather", .040, .200, bend=.24, n=5),
+          "berry": lambda: small("berry", .015), "daisy": lambda: small("white", .040), "bead": lambda: bead("bead", .85, 1.32), "ring": lambda: bead("ring", .62, 1.26)}
 
 
 def write(path):

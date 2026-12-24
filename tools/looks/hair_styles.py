@@ -23,6 +23,16 @@ FALLS = (.024, .056, .092, .128, .162, .190, .213, .236, .262, .294, .340, .420,
 
 # ---- what styles share
 
+def carried(g, pts, sway=1., soft=.045, rests=0.):
+    """Everything laid while this is open hangs as one, along pts: a plait, its ties and its brush. sway: how
+    freely its end swings. Little for what lies before the shoulder: hair flies back as she runs, and that
+    would be into her. rests: how much of the line lies on the head and doesn't swing."""
+    class Hold:
+        def __enter__(self): self.a = len(g.parts)
+        def __exit__(self, *_): g.whole.append((self.a, len(g.parts), pts, soft, sway, rests))
+    return Hold()
+
+
 def under(g, edge=True, shade=1., region=None, where=None):
     """The close dark layer nothing may show skin through, and the fine hairs at its rim."""
     s = g.size; bare = "crown" in g.h.spec and not g.full
@@ -226,10 +236,10 @@ def long_loose(g):
     under(g); draping(g, .50); strays(g, 3, .40)
 
 
-def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=("slick",), rows=((1., 0.), (.62, -.0022), (.30, -.0034)), keep=None, slack=.0, shade=1., puff=.0, taper=.42, where=None, sag=0.):
+def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=("slick",), rows=((1., 0.), (.62, -.0022), (.30, -.0034)), keep=None, slack=.0, shade=1., puff=.0, taper=.42, where=None, sag=0., round_=None):
     """All of it drawn close to the head toward one gathering point (az, rho)."""
     s = g.size; g.form(lift=lift or (lambda A, R: .0062 + puff * step(.02, .08, R)), cling=.5, clear=.010, ears=False)
-    goal = g.at(to[0], to[1] * s)
+    goal = g.at(to[0], to[1] * s); via = None if round_ is None else g.at(180., round_ * s)          # round_: hair from the far side goes round behind the head at this height, not over it
     if not g.full: rows = ((1., 0.), (-1, .0006), (.0, .0012))
     for k, off in rows[::-1]:
         if k < 0:        # a Zo's hair begins in front with an upright edge: rows start there too
@@ -239,9 +249,12 @@ def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=(
         if keep is not None:
             m = np.array([keep(a, q / s) for a, q in zip(az, r)], bool); az, r = az[m], r[m]
         if not g.full: m = ~((np.abs(az) > 55) & (np.abs(az) < 113) & (r > .112 * s)); az, r = az[m], r[m]          # the hair before his ears is short
-        P = g.at(az, r); dist = np.linalg.norm(P - goal, axis=1)
+        P = g.at(az, r); dist = np.linalg.norm(P - goal, axis=1); far = np.sign(az) != np.sign(to[0])
+        if via is not None: dist = np.where(far, np.linalg.norm(P - via, axis=1) + np.linalg.norm(via - goal), dist)
         def go(p, az_, rho, d, N):
-            f = unit(goal - p); f[:, 1] -= sag * np.minimum(np.linalg.norm(goal - p, axis=1) / (.1 * s), 1.)
+            f = unit(goal - p)
+            if via is not None: k = (step(168, 150, np.abs(az_)) * (np.sign(az_) != np.sign(to[0])))[:, None]; f = unit(unit(via - p) * k + f * (1 - k))
+            f[:, 1] -= sag * np.minimum(np.linalg.norm(goal - p, axis=1) / (.1 * s), 1.)
             # From the brow it goes back over the crown, not round it.
             over = step(.055, -.02, (p[:, 2] - g.h.C[2]) / s) * step(76, 40, np.abs(az_)) * float(abs(to[0]) > 150); over = over[:, None]
             return f * (1 - over) + np.stack([-(p[:, 0] - g.h.C[0]) / s * 2.5, 0 * d, 0 * d + 1.], -1) * over
@@ -280,7 +293,7 @@ def tied_tail(g, length=.34):
     if g.body == "dwarf_m": g.tidy = "flat"
     s = g.size; under(g); goal = drawn(g, (180., .158)); n = g.out(180., .158 * s)[0]
     start = goal + n * .006 * s; line = g.hang(start, n + np.array([0, -.5, 0]), length * s, clear=.020, weight=16.)
-    binding(g, line[1], line[3] - line[0], .0125 * s, .020 * s)
+    binding(g, line[1], line[3] - line[0], .0125 * s, .020 * s); g.mark("knot", line[1], n, DOWN, .0125 * s)
     g.tail(line[1:], .026 * s, around=7, segs=8)
 
 
@@ -303,6 +316,7 @@ def knot(g, c, up, size, strip="twist", turns=2.4, tie=True):
     r = size * (1. - .62 * t); h = size * (-.30 + 1.25 * t ** .8); pts = c + side * (np.cos(an) * r)[:, None] + fwd * (np.sin(an) * r)[:, None] + up * h[:, None]
     out = unit(side * np.cos(an)[:, None] + fwd * np.sin(an)[:, None] + up * (.25 + .9 * t)[:, None])
     g.tube(pts, ([0, .15, .8, 1], [.30 * size, .52 * size, .50 * size, .30 * size]), strip, sides=6, segs=22, normal=out, every=.16 * s, shade=1.02, squash=.85)
+    g.mark("knot", c - up * size * .52, up, up, size * .56)
     if tie: binding(g, c - up * size * .52, up, size * .56, size * .34)
 
 
@@ -338,18 +352,22 @@ def locs(g, length=.36, n_gap=.0385):
             sk = np.linalg.norm(P - g.h.solid(q[:, 0], inner, sample(g.r, q[:, 0], inner)), axis=1)
             up = step(0, .030 * s, d); P = P + N * ((-sk + .003 * s) * (1 - up) + off * s * up)[:, None]; rad = g.rng.uniform(.0070, .0088) * s
             g.tube(P, ([0, .06, .9, 1.], [rad * .8, rad, rad * .95, rad * .45]), "loc", sides=4, segs=6 if g.full else 7, normal=N, even=False, every=.30 * s, begin=g.rng.random() * .4, shade=(.90 + .03 * j) * g.rng.uniform(.92, 1.08), sway=.8)
+            if j > 2 and len(g.parts) % 5 == 0: g.mark("end", P[-3], N[-3], P[-1] - P[-4], rad)
             if j > 2 and g.rng.random() < .22:
-                m = int(len(P) * g.rng.uniform(.62, .80)); binding(g, P[m], P[m + 1] - P[m - 1], rad * 1.3, .016 * s, "bead", sides=6)
+                g.whole.append((len(g.parts) - 1, len(g.parts) + 1, P, .045, .8, 0.)); m = int(len(P) * g.rng.uniform(.62, .80)); binding(g, P[m], P[m + 1] - P[m - 1], rad * 1.3, .016 * s, "bead", sides=6)
 
 
-def rope(g, pts, radius, strip="plait", tie="cord", tip=.045, shade=1., every=.30, N=None, sway=1., segs=None, squash=.8, sides=6, bead=False):
+def rope(g, pts, radius, strip="plait", tie="cord", tip=.045, shade=1., every=.30, N=None, sway=1., segs=None, squash=.8, sides=6, bead=False, rests=0., rings=()):
     """A finished plait: fat at the top, tied off, with a brush of loose hair at the end."""
     s = g.size; L = np.linalg.norm(np.diff(pts, axis=0), axis=1).sum(); cut = max(int(len(pts) * (1 - tip * s / L)), 4) if tip else len(pts) - 1; q = pts[:cut + 1]; nn = None if N is None else N[:cut + 1]
-    g.tube(q, ([0, .10, .55, 1.], [radius * .80, radius, radius * .92, radius * .60]), strip, sides=sides, segs=segs or max(int(L / s / .030), 5), normal=nn, even=False, every=every * s, shade=shade, squash=squash, sway=sway)
-    if tip:
-        end = pts[cut:]; binding(g, pts[cut], pts[cut] - pts[cut - 2], radius * .74, .016 * s, "bead" if bead else tie)
-        run = np.stack([np.interp(np.linspace(0, 1, 7), np.linspace(0, 1, len(end)), end[:, k]) for k in range(3)], 1) if len(end) > 2 else np.array([pts[cut] + (pts[cut] - pts[cut - 2]) * t for t in np.linspace(0, 1, 7)])
-        g.tail(run, radius * 1.0, around=4, segs=3, inner=False, sway=sway, width=1.8, strips=("lock1", "lock2"))
+    g.mark("end", pts[cut], g.facing(pts)[cut] if N is None else N[cut], pts[cut] - pts[cut - 2], radius * .74)
+    with carried(g, pts, sway, rests=rests):
+        g.tube(q, ([0, .10, .55, 1.], [radius * .80, radius, radius * .92, radius * .60]), strip, sides=sides, segs=segs or max(int(L / s / .030), 5), normal=nn, even=False, every=every * s, shade=shade, squash=squash, sway=sway)
+        if tip:
+            end = pts[cut:]; binding(g, pts[cut], pts[cut] - pts[cut - 2], radius * .74, .016 * s, "bead" if bead else tie)
+            run = np.stack([np.interp(np.linspace(0, 1, 7), np.linspace(0, 1, len(end)), end[:, k]) for k in range(3)], 1) if len(end) > 2 else np.array([pts[cut] + (pts[cut] - pts[cut - 2]) * t for t in np.linspace(0, 1, 7)])
+            g.tail(run, radius * 1.0, around=4, segs=3, inner=False, sway=sway, width=1.8, strips=("lock1", "lock2"))
+        for at, long_, how in rings: i = max(int(len(pts) * at), 1); binding(g, pts[i], pts[i + 1] - pts[i - 1], radius * how, long_ * s, "bead")
 
 
 def two_plaits(g, length=.36):
@@ -363,7 +381,7 @@ def two_plaits(g, length=.36):
         g.layer(paths, .038, ["slick"], off=.0012, segs=7, wide=3, tilt=.05 * side, bulge=.015, shade=.98, emerge=.012, meet=1.6, sway=0., early=0., hold=.001, cover=(.045, 1.))
         n = g.out(to[0], to[1] * s)[0]
         line = g.hang(goal + n * .004 * s, n * .5 + np.array([side * .2, -1, -.1]), length * s, clear=.016, weight=20., pull=lambda p, d: np.array([-side * 10., 0, -30.]) * step(.02 * s, .06 * s, d) * step(-.085 * s, -.02 * s, p[2] - g.h.C[2]))
-        rope(g, line, .0125 * s)
+        rope(g, line, .0125 * s, sway=.16); g.mark("knot", line[1], n, DOWN, .0125 * s)
 
 
 def plait_crown(g):
@@ -393,17 +411,18 @@ def cornrows(g, rows=9, length=.17):
         q = q[:max(int(np.argmax(q[:, 1] > (.302 + g.rng.uniform(-.010, .010)) * s)), 20)] if (q[:, 1] > .312 * s).any() else q          # all to one height, near enough
         P, N = g.frame(q[:, 0], q[:, 1]); P = P + N * .002 * s; rad = .0088 * s
         g.tube(P, ([0, .06, .55, .94, 1.], [rad * .5, rad, rad, rad * .72, rad * .6]), "plait", sides=6 if i % 2 == 0 else 6, segs=15, normal=N, even=False, every=.22 * s, shade=g.rng.uniform(.96, 1.06), squash=.72, sway=.5)
-        binding(g, P[-3], P[-1] - P[-4], rad * .95, .018 * s, "bead", sides=6)
+        g.whole.append((len(g.parts) - 1, len(g.parts) + 1, P, .045, .5, .24 * s)); binding(g, P[-3], P[-1] - P[-4], rad * .95, .018 * s, "bead", sides=6)
 
 
-def bun(g, c, out_, size, strip="plait", turns=2.1, pin=True, every=.22, snug=False):
+def bun(g, c, out_, size, strip="plait", turns=2.1, pin=True, every=.22, snug=False, dome=1., segs=26, sides=6):
     """A plait coiled flat against the back of the head, with a pin through it."""
     s = g.size; out_ = unit(out_); up = unit(np.array([0, 1., 0]) - out_ * out_[1]); side = np.cross(up, out_); t = np.linspace(0, 1, 60); an = t * turns * 2 * np.pi + .8
-    r = size * (.86 - .72 * t); pts = c + side * (np.cos(an) * r)[:, None] + up * (np.sin(an) * r)[:, None] + out_ * (size * (.10 + .62 * t ** 1.3))[:, None]
+    r = size * (.86 - .72 * t); pts = c + side * (np.cos(an) * r)[:, None] + up * (np.sin(an) * r)[:, None] + out_ * (size * (.10 + .62 * dome * t ** 1.3))[:, None]
     if snug:        # in until its rim rests on the hair behind it
         off = np.percentile([g.near(p)[0] for p in pts[:26]], 35) - (.26 * size + .0065 * s); pts = pts - out_ * off; c = c - out_ * off
+    g.mark("knot", c, out_, up, size)
     face = unit(out_ * .9 + (side * np.cos(an)[:, None] + up * np.sin(an)[:, None]) * .75)
-    g.tube(pts, ([0, .1, .85, 1], [.22 * size, .33 * size, .31 * size, .16 * size]), strip, sides=6, segs=26, normal=face, every=every * s, shade=1.02, squash=.8)
+    g.tube(pts, ([0, .1, .85, 1], [.22 * size, .33 * size, .31 * size, .16 * size]), strip, sides=sides, segs=segs, normal=face, every=every * s, shade=1.02, squash=.8)
     if pin:
         a, b = c + (side * .95 + up * .42) * size + out_ * size * .62, c - (side * .92 + up * .30) * size + out_ * size * .52
         g.tube(np.linspace(a, b, 5), size * .040, "bead", sides=4, segs=1, normal=out_, mask=1.); g.card(a + (a - b) * .06, unit(unit(a - b) * .55 + out_ * .8), up, size * .46, size * .46, "gold", mask=1., bend=.05, shade=1.1)
@@ -427,7 +446,7 @@ def half_up(g):
     for side in (1., -1.):
         for a, r in ((38, .072), (56, .098)): end, n = side_braid(g, (side * a, r), (side * 178, .098), radius=.0068, segs=11)
     start = g.at(180., .098 * s) + g.out(180., .098 * s)[0] * .007 * s; n = g.out(180., .1 * s)[0]; line = g.hang(start, n * .3 + DOWN, .26 * s, clear=.026, weight=14.)
-    binding(g, line[1], line[3] - line[0], .0095 * s, .022 * s); rope(g, line[1:], .0088 * s)
+    binding(g, line[1], line[3] - line[0], .0095 * s, .022 * s); g.mark("knot", line[1], n, DOWN, .0095 * s); rope(g, line[1:], .0088 * s)
 
 
 def forge_plaits(g):
@@ -440,13 +459,11 @@ def forge_plaits(g):
             rr = np.maximum(r * k, .020 * s); P = g.at(az, rr); d_ = np.linalg.norm(P - goal, axis=1)
             ps = [over_ears(g, stop(g, q, goal, .012 * s)) for q in g.comb_out(az, rr, lambda p, a, rho, d, N: unit(goal - p), np.minimum(d_ * 1.15 + .01 * s, .34 * s), steps=22, keep=.12)]
             g.layer(ps, .036, ["slick"], off=off, segs=6, wide=3, tilt=.05, bulge=.015, meet=1.55, sway=0., early=0., rim=.002 if k == 1. else None, hold=.001, brow=EAR, emerge=.016, shade=.95)
-        n = g.out(sd * 140, .172 * s)[0]; tail = g.hang(goal + n * .004 * s, n * .4 + DOWN + np.array([sd * .1, 0, .1]), .34 * s, clear=.020, weight=18.); rope(g, tail, .0165 * s, bead=True)
-        for t in (.30, .62): i = int(len(tail) * t); binding(g, tail[i], tail[i + 1] - tail[i - 1], .0170 * s, .012 * s, "bead")
+        n = g.out(sd * 140, .172 * s)[0]; tail = g.hang(goal + n * .004 * s, n * .4 + DOWN + np.array([sd * .1, 0, .1]), .34 * s, clear=.020, weight=18.); rope(g, tail, .0165 * s, bead=True, rings=((.30, .012, .0170 / .0165), (.62, .012, .0170 / .0165)))
     # The middle one starts at the brow and rides the crown.
     q = g.comb_out([0.], [(line(0.) - .004) * s], lambda p, a, rho, d, N: np.stack([-(p[:, 0] - g.h.C[0]) / s * 9, -1.2 * step(.02, .08, (p[:, 2] - g.h.C[2]) / s), 0 * a + 1.], -1), np.array([.245 * s]), steps=40, keep=.5)[0]
     P, N = g.frame(q[:, 0], q[:, 1]); P = P + N * .010 * s; n = N[-1]; low = g.hang(P[-1], unit(P[-1] - P[-3]), .30 * s, clear=.024, weight=16.); whole = np.vstack([P, low[1:]]); Nn = np.vstack([N, g.facing(low[1:])])
-    rope(g, whole, .0205 * s, N=Nn, segs=20, bead=True, every=.34)
-    for t in (.62, .80): i = int(len(whole) * t); binding(g, whole[i], whole[i + 1] - whole[i - 1], .0205 * s, .013 * s, "bead")
+    rope(g, whole, .0205 * s, N=Nn, segs=20, bead=True, every=.34, rests=.245 * s, rings=((.62, .013, 1.), (.80, .013, 1.)))
 
 
 def short_curls(g):
@@ -504,11 +521,10 @@ def kerchief(g):
 def mountain_plait(g):
     """One great plait from the back of the head, ringed, and a thin one before each ear."""
     s = g.size; under(g); to = (180., .172); goal = drawn(g, to, keep=lambda a, r: abs(a) > 64 or not g.full); n = g.out(*to)[0]
-    line = g.hang(goal + n * .006 * s, n * .7 + DOWN * .6, .50 * s, clear=.026, weight=16.); rope(g, line, .0215 * s, bead=True, every=.36, tip=.075)
-    for t in (.03, .34, .66): i = max(int(len(line) * t), 1); binding(g, line[i], line[i + 1] - line[i - 1], .0205 * s, .016 * s, "bead")
+    line = g.hang(goal + n * .006 * s, n * .7 + DOWN * .6, .50 * s, clear=.026, weight=16.); rope(g, line, .0215 * s, bead=True, every=.36, tip=.075, rings=[(q, .016, .0205 / .0215) for q in (.03, .34, .66)]); g.mark("knot", line[1], n, DOWN, .0205 * s)
     for sd in (1., -1.):
         a = sd * 60.; r = (g.line(a) - .024 * s); p = g.at(a, r); nn = g.out(a, r)[0]
-        q = g.hang(p, nn * .25 + DOWN + np.array([0, 0, -.1]), .24 * s, clear=.012, weight=30., pull=lambda p, d: np.array([-sd * 3., 0, -4.]) * step(.10 * s, .16 * s, d)); rope(g, q, .0098 * s, bead=True, tip=.034, every=.20)
+        q = g.hang(p, nn * .25 + DOWN + np.array([0, 0, -.1]), .24 * s, clear=.012, weight=30., pull=lambda p, d: np.array([-sd * 3., 0, -4.]) * step(.10 * s, .16 * s, d)); rope(g, q, .0098 * s, bead=True, tip=.034, every=.20, sway=.35)
 
 
 def thinning(g):

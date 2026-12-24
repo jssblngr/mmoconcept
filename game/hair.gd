@@ -35,9 +35,21 @@ const STYLES := {
 	19: {"title": "Kerchief", "length": "medium", "bodies": ["halfling_f"]},
 	20: {"title": "Mountain plait", "length": "long", "bodies": ["zo_m", "zo_f"]},
 	21: {"title": "Thinning", "length": "short", "bodies": ["human_m", "elf_m", "dwarf_m", "halfling_m"]},
-	22: {"title": "Pixie", "length": "short", "bodies": ["human_f", "halfling_f"]},
-	24: {"title": "Shoulder plait", "length": "long", "bodies": ["human_f", "halfling_f"]},
-	36: {"title": "Headscarf", "length": "short", "bodies": ["human_f", "halfling_f"]},
+	# From here on they are the women's.
+	22: {"title": "Pixie", "length": "short", "bodies": ["human_f", "elf_f", "halfling_f"]},
+	23: {"title": "Shorn side", "length": "medium", "bodies": ["human_f"]},
+	24: {"title": "Shoulder plait", "length": "long", "bodies": ["human_f", "halfling_f", "zo_f"]},
+	25: {"title": "Two knots", "length": "medium", "bodies": ["dwarf_f", "halfling_f"]},
+	26: {"title": "Ringlets", "length": "medium", "bodies": ["halfling_f"]},
+	27: {"title": "High cloud", "length": "medium", "bodies": ["elf_f", "dwarf_f", "zo_f"]},
+	28: {"title": "To the waist", "length": "waist", "bodies": ["elf_f"]},
+	29: {"title": "Fine plaits", "length": "long", "bodies": ["elf_f", "zo_f"]},
+	35: {"title": "Cairn", "length": "medium", "bodies": ["zo_f"]},
+	36: {"title": "Headscarf", "length": "short", "bodies": ["human_f", "dwarf_f", "halfling_f", "zo_f"]},
+	37: {"title": "Bound curls", "length": "medium", "bodies": ["human_f"]},
+	38: {"title": "Corded tail", "length": "long", "bodies": ["elf_f"]},
+	39: {"title": "Shield knot", "length": "medium", "bodies": ["dwarf_f"]},
+	40: {"title": "Ear coils", "length": "medium", "bodies": ["dwarf_f"]},
 	30: {"title": "No crest", "length": "none", "bodies": ["thoom_f"]},
 	31: {"title": "Low ridge", "length": "short", "bodies": ["thoom_m", "thoom_f"]},
 	32: {"title": "Sail", "length": "medium", "bodies": ["thoom_m", "thoom_f"]},
@@ -241,7 +253,7 @@ static func move(rig: Skeleton3D, travel: Vector2, yaw: float, dt: float):
 	var at := rig.get_bone_global_pose(rig.find_bone("Head"))*Vector3(0,.05,.08)
 	if was.is_empty() or dt<=0. or dt>.16 or travel.length()>dt*12. or hair.get_blend_shape_value(0)>.5:
 		hair.set_meta("motion",{"at": at, "yaw": yaw, "speed": Vector3.ZERO, "off": Vector3.ZERO, "rate": Vector3.ZERO})
-		hair.set_instance_shader_parameter("swing",Vector3.ZERO)
+		sway(rig,Vector3.ZERO)
 		return
 	var turn := clampf(angle_difference(was.yaw,yaw)/dt,-7.,7.)
 	var speed: Vector3 = Vector3(travel.x,0,-travel.y).rotated(Vector3.UP,-yaw)/dt+(at-was.at)/dt+Vector3(at.z,0,-at.x)*turn
@@ -256,4 +268,11 @@ static func move(rig: Skeleton3D, travel: Vector2, yaw: float, dt: float):
 	# It may fly back, and barely forward into the face or down into the neck.
 	off.z = maxf(off.z,-.012)
 	hair.set_meta("motion",{"at": at, "yaw": yaw, "speed": speed, "off": off, "rate": rate})
-	hair.set_instance_shader_parameter("swing",off)
+	sway(rig,off)
+
+# The hair, and whatever is tied into it.
+static func sway(rig: Skeleton3D, off: Vector3):
+	for name in ["Hair","Ornament"]:
+		var piece: MeshInstance3D = rig.get_node_or_null(name)
+		if piece:
+			piece.set_instance_shader_parameter("swing",off)

@@ -34,6 +34,7 @@ func run():
 	await worn(bodies)
 	await combed(bodies)
 	await faced()
+	await adorned()
 	await mirrored(bodies)
 	print("Guise: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)
@@ -309,6 +310,91 @@ func combed(bodies: Array):
 				check(bones.get_node_or_null("Face")==null and outfit.mesh.get_surface_count()==(1 if Hair.bald(body).is_empty() else 2),body+": and the painted one again with its hairstyle")
 				actor.set_guise(Guise.PLAIN)
 				check(outfit.mesh==before[0] and outfit.skin==before[1],body+": and just as painted")
+	actor.queue_free()
+	await process_frame
+
+# What women wear in their hair (game/ornament.gd): every one that goes with a style is
+# there and whole, light enough, and held by bones they have. What doesn't go is offered
+# by nobody: the mirror and the gate give the same answer.
+func adorned():
+	var Ornament = Guise.Ornament
+	var Hair = Guise.Hair
+	check(Guise.LISTS.ornaments.size()==Ornament.HANGS.size(),"every ornament has a place to hang")
+	check(Guise.LISTS.adorned.keys().all(func(b): return b.ends_with("_f") and not Guise.kind_of(b)),"for the women with hair")
+	var actor := Traveler.new()
+	root.add_child(actor)
+	actor.dress("","","flax")
+	var most := 0
+	for body in Guise.LISTS.adorned:
+		var all: Array = Guise.LISTS.adorned[body]
+		check(all.size()==8,body+" has eight to choose from")
+		var strip: Texture2D = load(Ornament.FOLDER+body+".jpg")
+		check(strip.get_width()==strip.get_height()*(all.size()+1),body+" has a likeness for each ornament")
+		check(Hair.styles(body).size()==15,body+" has fourteen hairstyles")
+		actor.set_body(body)
+		var bones: Skeleton3D = actor.skeleton
+		var coat: Material = null
+		for style in Hair.styles(body).slice(1):
+			var takes := all.filter(func(n): return Ornament.goes(body,style,n))
+			check(takes.size()>=2,"%s %d takes something" % [body,style])
+			for ornament in all:
+				var name := "%s %d, %s" % [body,style,Guise.LISTS.ornaments[ornament-1][0]]
+				var goes: bool = ornament in takes
+				for face in [0,1]:
+					var guise := [face,0,style,0,0,0,0,0,0,ornament]
+					check((ornament in Guise.offers(body,Guise.ORNAMENT,guise))==goes and (Guise.tidy(body,guise)[Guise.ORNAMENT]==ornament)==goes,name+": the mirror and the gate agree")
+					actor.set_guise(guise)
+					var piece: MeshInstance3D = bones.get_node_or_null("Ornament")
+					check((piece!=null)==goes and bones.find_children("Ornament*","",true,false).size()==int(goes),name+(" is worn" if goes else " is not"))
+					if not piece:
+						continue
+					var arrays: Array = piece.mesh.surface_get_arrays(0)
+					var n: int = arrays[Mesh.ARRAY_INDEX].size()/3
+					most = maxi(most,n)
+					check(n<=300 and piece.mesh.get_surface_count()==1,"%s: %d triangles" % [name,n])
+					check(range(piece.skin.get_bind_count()).all(func(i): return bones.find_bone(piece.skin.get_bind_name(i))>=0),name+" is held by bones they have")
+					var head: float = bones.get_bone_global_rest(bones.find_bone("Head")).origin.y
+					var box := piece.mesh.get_aabb()
+					check(box.position.is_finite() and box.position.y>head-.85 and box.end.y<head+.6 and box.size.x<.6,name+" hangs where they are")
+					var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+					var held := true
+					for i in range(0,weights.size(),4):
+						held = held and absf(weights[i]+weights[i+1]+weights[i+2]+weights[i+3]-1.0)<.02
+					check(held and Array(arrays[Mesh.ARRAY_VERTEX]).all(func(p): return p.is_finite()),name+" is held everywhere")
+					var paint: Material = piece.get_surface_override_material(0)
+					check(paint is ShaderMaterial and (coat==null or coat==paint),name+" shares one paint")
+					coat = paint
+		# As a new face comes, with nothing chosen but the ornament.
+		for face in Guise.offers(body,Guise.FACE).slice(1):
+			var guise := Guise.PLAIN.duplicate()
+			guise[Guise.FACE] = face
+			check(Guise.hair_on(body,guise)==int(Guise.Face.known(body,face).style) and Guise.offers(body,Guise.ORNAMENT,guise).size()>2,"%s %d can wear something in the hair she comes with" % [body,face])
+		# Painted hair has no places, so it has no row of its own to choose from.
+		check(not Guise.ORNAMENT in Guise.choices(body,Guise.PLAIN),body+": nothing for painted hair")
+		# Under a hood it goes, and comes back. It is no paint, and costs none.
+		var own: int = Hair.styles(body).slice(1).filter(func(s): return Ornament.goes(body,s,1))[0]
+		actor.set_guise([1,0,own,0,0,0,0,0,0,1])
+		actor.raise_hood(true)
+		check(bones.get_node("Ornament").visible!=Painted.has_hood(body),body+": away under a hood")
+		actor.set_guise([1,0,own,0,0,0,0,0,0,3])
+		check(bones.get_node("Ornament").visible!=Painted.has_hood(body),body+": and one put on under it stays under it")
+		actor.raise_hood(false)
+		check(bones.get_node("Ornament").visible,body+": and out again")
+		check(Guise.material(body,[1,0,own,0,0,0,0,0,0,3])==Guise.material(body,[1,0,own,0,0,0,0,0,0,0]),body+": it is no paint")
+		for i in 20:
+			actor.pose(Vector2(.0,.09),1/60.,preload("res://player.gd").new())
+		check(bones.get_node("Ornament").get_instance_shader_parameter("swing")==bones.get_node("Hair").get_instance_shader_parameter("swing"),body+": it swings with the hair")
+		actor.set_guise(Guise.PLAIN)
+		check(bones.get_node_or_null("Ornament")==null,body+": and nothing is left of it")
+		check(Guise.carry(body,"human_m",[0,0,own,0,0,0,0,0,0,1])[Guise.ORNAMENT]==0,body+": and none for a man")
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 8
+	var worn := 0
+	for i in 300:
+		var guise := Guise.chance(Guise.LISTS.adorned.keys()[i%5],dice)
+		worn += int(guise[Guise.ORNAMENT]>0)
+	check(worn>50 and worn<200,"surprises wear something now and then: %d of 300" % worn)
+	print("Ornaments: at most %d triangles" % most)
 	actor.queue_free()
 	await process_frame
 

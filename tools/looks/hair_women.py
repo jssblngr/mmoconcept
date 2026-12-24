@@ -69,7 +69,7 @@ def play(who, picks, zoom=18, up=4, turns=(35, 205), cell=112):
     """As many dots as there are in the game on a window 1080 lines tall, at the usual zoom (18) or the closest (11): beside each
     other as they are, and the same enlarged. picks: (style, ornament)."""
     cell = cell * 18 // zoom // 2 * 2; many = [(b, f, t) for b, f in who for t in turns]; im = shoot([dict(body=b, guise=guise(f, s, o), turn=t, pitch=36, zoom=zoom) for b, f, t in many for s, o in picks], len(picks), cell)
-    from_ = {"human_f": .12, "elf_f": .10, "zo_f": .10, "dwarf_f": .18, "halfling_f": .20}; w, h = int(cell * .42), int(cell * .36); f = font(15); bar = 26; o = Image.new("RGB", (len(picks) * w * up, len(many) * (h * up + 4) + bar), "#1e2a2d"); d = ImageDraw.Draw(o)
+    from_ = {"human_f": .12, "elf_f": .09, "zo_f": .02, "dwarf_f": .17, "halfling_f": .20}; w, h = int(cell * .42), int(cell * .36); f = font(15); bar = 26; o = Image.new("RGB", (len(picks) * w * up, len(many) * (h * up + 4) + bar), "#1e2a2d"); d = ImageDraw.Draw(o)
     for c, (s, orn) in enumerate(picks): d.text((c * w * up + 8, 5), STYLES[s][0] if not orn else LISTS["ornaments"][orn - 1], fill="#f0c878", font=f)
     for r, (b, *_) in enumerate(many):
         for c in range(len(picks)):

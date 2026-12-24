@@ -49,7 +49,8 @@ class Groom:
         self.solid_tris = self.T[~(arm[self.T].any(1)) & high[self.T].all(1)]
         self.tree = BVHTree.FromPolygons(self.P.tolist(), self.solid_tris.tolist())
         self.rng = np.random.default_rng(seed)
-        self.whole = []          # what hangs as one: from which part to which, along what line, how evenly it is carried, and how freely its end swings
+        self.marks = {}          # where something could be worn: "knot" and "end", for hair_places.py
+        self.whole = []          # what hangs as one: from which part to which, along what line, how evenly it is carried, how freely its end swings, and how much of it rests on the head
         self.parts = []; self.close = {}          # close: which of them lie on the skin, under the rest, and whether they rise away from a bare crown
         line = np.array(h.spec["line"], float)              # az, rho all the way round
         a = np.concatenate([line[:, 0] - 360, line[:, 0], line[:, 0] + 360]); b = np.tile(line[:, 1], 3); o = np.argsort(a)
@@ -555,6 +556,10 @@ class Groom:
         self.parts.append((np.array(V, float), np.array(T, int), np.array(N, float), np.array(U, float), np.asarray(shade, float),
                            np.ones(n) if fade is None else np.asarray(fade, float), np.full(n, float(mask)), np.asarray(sway, float) * np.ones(n)))
 
+    def mark(self, name, at, out, along, radius):
+        """Somewhere an ornament could hang: a point, the way out from the hair, the way it hangs, how thick it is there."""
+        self.marks.setdefault(name, []).append((np.array(at, float), unit(np.array(out, float)), unit(np.array(along, float)), float(radius)))
+
     # ---- finishing
     def count(self):
         return sum(len(p[1]) for p in self.parts)
@@ -649,10 +654,10 @@ class Groom:
         # What hangs as one, a plait with its tie and its brush, is carried as one: evenly along its own line,
         # so that no part of it goes with a fold of the cape while the next stays behind.
         starts = np.concatenate([[0], np.cumsum([len(p[0]) for p in self.parts])])
-        for a, b, pts, soft, free in self.whole:
+        for a, b, pts, soft, free, rests in self.whole:
             i = np.arange(starts[a], starts[b]); at = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]); d, j = cKDTree(pts).query(V[i]); t = at[j]; u = np.arange(0, at[-1] + .005, .005)
             k = np.exp(-((u[:, None] - t[None]) / (soft * self.size)) ** 2 / 2); even = (k @ WT[i]) / np.maximum(k.sum(1, keepdims=True), 1e-9)
-            WT[i] = np.stack([np.interp(t, u, even[:, q]) for q in range(nb)], 1); Y[i] = free * (t / at[-1]) ** 1.5          # and swings as one
+            WT[i] = np.stack([np.interp(t, u, even[:, q]) for q in range(nb)], 1); Y[i] = free * ((t - rests) / (at[-1] - rests)).clip(0) ** 1.5          # and swings as one
         tuck = self.tucked(V, az, rho, rad)
         col = np.stack([np.clip(S / 1.5, 0, 1), F, M, np.clip(Y, 0, 1)], 1)
         write_piece(h, V, T, N, U, WT, col, tuck, path, self.evened(V, az, rho, rad))
