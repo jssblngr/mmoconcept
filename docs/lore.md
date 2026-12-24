@@ -14,7 +14,7 @@ By the creator, 24 December 2026:
 - **The sky is full of debts.** "The other stars are the rest of the universe's debtors, sent to join the zodiac after taking what they can from each of their lives. They pay their debt back over time, by sending their light back to this star, and when their debt is paid, their star burns out and fades away."
 - **The twelve never go out.** "The zodiac, however, as the original debtors, burn forever."
 - **The Antlers and the Bear** are among the twelve, instead of a hare. Deer leave their antlers behind in winter, and bears wake in spring.
-- **Whoever departs gets a new star,** and nobody ever says so. "The star shouldn't last more than one or two evenings, but imagine the player who discovers the link between departing and a new star appearing." Everybody sees it, in the same place. It stands somewhere in a wide patch of sky round the month's figure, with room for hundreds, lasts two nights of the world, and is a little brighter than the ordinary stars or slightly different. Clouds may hide it.
+- **Whoever departs gets a new star,** and nobody ever says so. "The star shouldn't last more than one or two evenings, but imagine the player who discovers the link between departing and a new star appearing." Everybody sees it, in the same place. It stands somewhere in a wide patch of sky round the month's figure, with room for hundreds, lasts two nights of the world, and is a little brighter than the ordinary stars or slightly different. Clouds may hide it. [Built](art/lore/new-star.jpg) on 24 December.
 - **Every other star stays put,** "consistent and fixed so a new one could be observed".
 
 The words of the stories, the star patterns and whatever is called an idea below are **proposals** until the creator says otherwise.
@@ -112,7 +112,7 @@ The figures in the game are in [zodiac.json](../game/data/zodiac.json). To see t
 
 ## When nobody comes
 
-*Being worked out with the creator since 24 December. It replaces Clan Lord's departing, with its shrine to attune to and its purgatory. Nothing here is built except the star, which is under way.*
+*Being worked out with the creator since 24 December. It replaces Clan Lord's departing, with its shrine to attune to and its purgatory. Nothing here is built except [the star](art/lore/new-star.jpg), which lights for today's departing.*
 
 > Now and then somebody falls and nobody comes. The Earth takes the body back, which is her right, and the Moon hangs up a star. Then the Earth has a look at what she's got, thinks there's some wear left in it, and grows it again.
 >

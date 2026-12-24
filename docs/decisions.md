@@ -1020,12 +1020,12 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Our own origin story,** and the zodiac made out of it and out of what the world has already become.
 - **A sky full of debts.** Every other star is a debtor who has lived, sending light back until the debt is paid and the star goes out. The twelve of the zodiac are the first debtors, and burn forever.
 - **The twelve as they stand,** spring first: the Bear, the Swallow, the Two Stones; the Queen, the Late Arrow, the Heron; the Axe, the Lantern, the Bell; the Antlers, the Kettle, the Wolf.
-- **Whoever departs gets a new star** for two nights of the world, somewhere in a wide patch round the month's figure, a little brighter than the rest. Everybody sees the same one, and nobody ever says why. Every other star stays fixed, so that a new one can be noticed. The fixed stars are built, the new one is on its way.
+- **Whoever departs gets a new star** for two nights of the world, somewhere in a wide patch round the month's figure, a little brighter than the rest. Everybody sees the same one, and nobody ever says why. Every other star stays fixed, so that a new one can be noticed. Both are built (0.60.1).
 - **Departing is Clan Lord's mechanic too,** and is to be talked over again.
 
 **Raised by the creator, not decided:** a web without a lock, where a healer can use a bow and a fighter some of a scholar's light. It would undo the permanent choice.
 
-Drafts, pictures and the list of what is still open are on the [lore page](lore.md), with spoilers. In the game so far: the twelve figures, and stars that stay put.
+Drafts, pictures and the list of what is still open are on the [lore page](lore.md), with spoilers. In the game so far: the twelve figures, stars that stay put, and the new star.
 
 ## 24 December · Clan Lord's own work taken out
 
