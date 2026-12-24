@@ -1029,7 +1029,7 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 ## 24 December · Classes without a lock
 
-*A session of its own works this out, on the branch `claude/lore-classes`. Nothing here is built. The rule about trainers and the numbers so far are on the [lore page](lore.md#trainers-that-pull), with spoilers.*
+*A session of its own works this out, on the branch `claude/lore-classes`: [the spec, part by part](classes.md). Nothing here is built. The rule about trainers and the numbers so far are on the [lore page](lore.md#trainers-that-pull), with spoilers.*
 
 **Creator direction.**
 - **A trainer halfway between Earth and Sun leaves both alone,** and somebody half and half heals about half as well as a healer. A fighter who dabbles heals only minimally.

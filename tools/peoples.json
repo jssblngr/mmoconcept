@@ -1,0 +1,10 @@
+{
+	"about": "Draft for docs/classes.md, part A. Nothing in the game reads it. Born ranks for each people: above nothing a gift, below it a shortfall. Everybody has the same number in all, twenty.",
+	"Human": {"Endurance": 2, "Poise": 2, "Footwork": 2, "Aim": 2, "Dodge": 2, "Force": 2, "Spirit": 2, "Flow": 2, "Mending": 2, "Solace": 2},
+	"Halfling": {"Dodge": 26, "Poise": 10, "Footwork": 4, "Endurance": -8, "Force": -8, "Aim": -4},
+	"Dwarf": {"Poise": 15, "Footwork": 15, "Endurance": 10, "Dodge": -14, "Spirit": -6},
+	"Alder": {"Aim": 14, "Spirit": 14, "Mending": 6, "Poise": 6, "Endurance": -7, "Solace": -7, "Force": -6},
+	"Knott": {"Force": 16, "Endurance": 14, "Renewal": 10, "Spirit": -12, "Dodge": -5, "Aim": -3},
+	"Minou": {"Dodge": 14, "Aim": 10, "Flow": 10, "Footwork": 6, "Endurance": -6, "Poise": -6, "Force": -4, "Solace": -4},
+	"Frosk": {"Spirit": 24, "Dodge": 10, "Renewal": 6, "Flow": -10, "Force": -5, "Endurance": -5}
+}

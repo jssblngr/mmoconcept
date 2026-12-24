@@ -1,0 +1,254 @@
+# Classes without a lock · the spec
+
+*Started 24 December 2026, version 0.60.1. **Spoilers:** this page is for the creator and whoever builds it. Don't link it from anything players read.*
+
+*It works out [the creator's direction](decisions.md#24-december--classes-without-a-lock) and rests on [Trainers that pull](lore.md#trainers-that-pull). **Nothing here is built.** Building starts part by part, when the creator has said yes to one.*
+
+| Part | What it settles | State |
+| --- | --- | --- |
+| [A. The peoples](#a-the-peoples) | What it means to be born a Knott or a Halfling | Drafted and measured. One question open |
+| B. Spirit | The Sun's way and the Moon's way | Next |
+| C. Trainers | Who teaches what, and how hard they pull | |
+| D. When they open | Doors along the way | |
+| E. Abilities on the number keys | One, two or none | |
+| F. First steps to the Moon | The glow, the book, meditation | |
+| G. Crafts | How many, without guilds | |
+| H. Who notices | When the remarks come | |
+
+Three words are used strictly here. **Decided** is the creator's. **Proposed** is mine, or another session's where it says so. For numbers, **measured** comes from fights in the game's own code, **calculated** from its formulas, and **guessed** means nobody has checked.
+
+---
+
+# A. The peoples
+
+## In two minutes
+
+**One rule.** Every people is born with a few ranks already, and lacks a few in other things. Everybody gets the same number: 40 ranks of gifts, 20 of shortfalls. The Human gets 20 spread evenly and lacks nothing.
+
+**What a first evening feels like**
+
+| | You notice | Health | Alone, beside a Human | Suits early |
+| --- | --- | ---: | ---: | --- |
+| **Human** | Nothing in particular. That's the point | 106 | 100% | Anything |
+| **Halfling** | Hard to hit, slow to tire. Blows are light and often miss | 75 | 77% | Dodgers, throwers |
+| **Dwarf** | Can keep swinging. Never gets out of the way | 128 | 115% | Holding a line |
+| **Alder** | Upright and sure of aim, with Spirit to spare. Bruises | 78 | 81% | Bows, healing, scholars |
+| **Knott** | Hits hard, takes a beating. Next to no Spirit | 139 | 119% | Hard hitters, holding a line |
+| **Minou** | Quick, sure, gone again. Short of breath | 81 | 77% | Dodgers, bows, the Sun's way of healing |
+| **Frosk** | A deep pond of Spirit that fills slowly. Light blows | 85 | 79% | Healing, scholars |
+
+**It closes by itself,** because every later rank gives a little less. The strongest and the weakest people, fighting alone:
+
+| Ranks trained | 0 | 50 | 100 | 300 | 1,000 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| The best, beside the worst | 1.55 times | 1.35 | 1.35 | 1.17 | 1.05, hardly more than the error of the measurement |
+
+**By these numbers nobody's first evening is miserable.** Alone, all seven beat one mill rat (98 to 100%), and a bristleback 78 to 100% of the time. After two hours everybody has 29 to 33 ranks.
+
+**What follows from it**
+- Your people stays final once you step ashore, as it is today. The mirror only changes looks.
+- Whoever arrived before this existed may sail in once more and choose again.
+- The seven aboard the Marigold tell a newcomer what they're good at, before anything is settled.
+
+**My recommendation: this size.** Half as strong and hardly anybody would notice. Half as strong again and a Halfling loses to one vicious rat nearly every third time, and to a bristleback every second.
+
+**The question:** alone on the first evening, a Halfling is about a third weaker than a Knott. In a regular group of three, two thirds of that gap are gone after five weeks, and nearly all of it after a year. Is that the size you want?
+
+## The rule, exactly
+
+*Proposed. The first version came from the lore session: the same small number of ranks for everybody, laid in different skills.*
+
+1. **Born ranks work like trained ones,** and count on top of them. A Knott with no lessons in Endurance has the Health of somebody with 14.
+2. **A shortfall is ranks below nothing.** A Halfling starts eight ranks of Endurance short, and is level with today's newcomer after eight lessons. The same formula simply runs on below zero.
+3. **They never make a lesson dearer.** A Knott's first lesson in Force costs what everybody's costs. If it counted as the seventeenth, a people would be worst at learning what it's best at.
+4. **Creatures don't see them.** How they judge you, and how sure your hand is against dangerous ones far from home, depends only on what you have trained. So nobody is judged for how they were born, and nobody outgrows the rats sooner.
+5. **They don't move you.** They count neither as Earth nor as Sun nor as Moon. They open no trainer's door, no trainer can pull them out, and Ommet can't spoon them out either.
+
+**Why a shortfall as well as a gift.** Gifts alone don't make a Halfling "very low" in anything. Everybody would start at least as strong as today, and one lucky blow in six isn't felt when most things near home fall in two or three. With shortfalls, Health runs from 75 to 139, and the Knott does a third more damage a blow than the Halfling. That is felt.
+
+**In the lore it's the same sentence as everything else.** Everyone is born in debt, and the three didn't lend everybody the same. The Earth was generous to the Knott and careful with the Halfling. *Nobody in the game needs to say it.*
+
+## The seven
+
+*The gifts of the Halfling and the Spirit of Frosk and Knott are the creator's. The rest is proposed, out of what they say of themselves aboard the Marigold.*
+
+| | Gifts | Shortfalls | Why |
+| --- | --- | --- | --- |
+| **Human** | 2 each in Endurance, Poise, Footwork, Aim, Dodge, Force, Spirit, Flow, Mending, Solace | none | "Nobody expects anything in particular of us, and that's the best part" |
+| **Halfling** | Dodge 26, Poise 10, Footwork 4 | Endurance 8, Force 8, Aim 4 | *Creator.* "Small, quick and hard to keep out of a kitchen" |
+| **Dwarf** | Poise 15, Footwork 15, Endurance 10 | Dodge 14, Spirit 6 | "We finish things. We can't sleep otherwise" |
+| **Alder** | Aim 14, Spirit 14, Mending 6, Poise 6 | Endurance 7, Solace 7, Force 6 | "Patient, until we aren't. We're not as tall as we stand" |
+| **Knott** | Force 16, Endurance 14, Renewal 10 | Spirit 12, Dodge 5, Aim 3 | *Creator, for the Spirit and the strength.* "Large. We walk a long way and carry the ones who can't" |
+| **Minou** | Dodge 14, Aim 10, Flow 10, Footwork 6 | Endurance 6, Poise 6, Force 4, Solace 4 | "Quiet, warm, and nobody's." On the docks the word means weak, "and we kept the claws" |
+| **Frosk** | Spirit 24, Dodge 10, Renewal 6 | Flow 10, Force 5, Endurance 5 | *Creator, for the Spirit.* "We like the edge of things. Banks, dusk, the end of a pier" |
+
+The numbers are in [peoples.json](../tools/peoples.json), so that both tools read the same ones.
+
+**A newcomer's body,** measured in the game's code. *Today* is what everybody gets now.
+
+| | Health | Balance | It returns, a second | Blows that count | Blows that count double | Bites that miss you | Spirit | It returns, a second |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| *Today* | 100 | 100 | 12.0 | 92% | 0 | 9% | 100 | 4.0 |
+| Human | 106 | 104 | 12.2 | 93% | 2% | 11% | 107 | 4.2 |
+| Halfling | 75 | 119 | 12.5 | 77% | 0 | 18% | 100 | 4.0 |
+| Dwarf | 128 | 127 | 13.6 | 92% | 0 | 3% | 78 | 4.0 |
+| Alder | 78 | 112 | 12.0 | 89% | 0 | 9% | 146 | 4.0 |
+| Knott | 139 | 100 | 12.0 | 89% | 16% | 8% | 56 | 4.0 |
+| Minou | 81 | 88 | 12.7 | 91% | 0 | 15% | 100 | 4.9 |
+| Frosk | 85 | 100 | 12.0 | 86% | 0 | 13% | 177 | 2.9 |
+
+*The two Spirit columns move when part B changes Spirit for everybody. The order of the peoples stays.*
+
+**The Frosk and the Minou are the two ways of Spirit in small.** A Frosk is born with the Moon's: a lot, slow to fill. A Minou is born with the Sun's: not much, soon back. A cat lying in the sun needs no explaining.
+
+## The first evening, measured
+
+Sixty fights each, no training, standing and pressing, alone. *Won, and Health left on average.*
+
+| | One mill rat | Two mill rats | A vicious rat | A bristleback | A Holt hound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| *Today* | 100%, 74% | 85%, 25% | 100%, 66% | 100%, 51% | 15% |
+| Human | 100%, 74% | 82%, 28% | 100%, 71% | 100%, 64% | 23% |
+| Halfling | 100%, 64% | 58%, 13% | 95%, 49% | 78%, 37% | 5% |
+| Dwarf | 100%, 79% | 100%, 43% | 100%, 74% | 100%, 75% | 43% |
+| Alder | 100%, 66% | 57%, 14% | 100%, 57% | 93%, 46% | 8% |
+| Knott | 100%, 84% | 87%, 46% | 100%, 81% | 100%, 73% | 52% |
+| Minou | 98%, 68% | 57%, 14% | 95%, 59% | 90%, 37% | 8% |
+| Frosk | 100%, 68% | 47%, 14% | 92%, 56% | 90%, 42% | 3% |
+
+So a small people learns on the first evening not to take on two at once, and a large one learns it a day later. That seems a fair difference and not a wall. These bots never step back. A person who does will manage better, and it helps the frail ones most.
+
+**Ranks after the first two hours.** Same reckoning as [the projection](economy.md#ranks-over-years-of-play), but only with dens within 1,300 m of the font. That makes every number lower than there (31 instead of 55 for a Fighter alone), so compare within this table only.
+
+| | Fighter alone | Healer alone | Fighter in a three | Healer in a three |
+| --- | ---: | ---: | ---: | ---: |
+| *Today* | 31 | 31 | 51 | 9 |
+| Human | 32 | 32 | 52 | 9 |
+| Halfling | 29 | 30 | 46 | 7 |
+| Dwarf | 33 | 33 | 52 | 9 |
+| Alder | 30 | 30 | 50 | 9 |
+| Knott | 33 | 32 | 51 | 9 |
+| Minou | 30 | 30 | 51 | 10 |
+| Frosk | 30 | 29 | 47 | 8 |
+
+**The weak spot is the last column, and it isn't the peoples' doing.** A new healer in a group learns a fifth of what the Fighters do, whoever they are. That is for part B.
+
+## In company
+
+Two Human Fighters and one of each people, 36 fights a row at the edge of what they can do. *How often everyone came home.* One time in twelve either way is chance.
+
+| | As the healer, against four Holt hounds, 20 ranks each | As the healer, against three black bristlebacks, 60 ranks each | As the third Fighter, against the hounds |
+| --- | ---: | ---: | ---: |
+| *Today* | 53% | 61% | 42% |
+| Human | 56% | 61% | 50% |
+| Halfling | 47% | 56% | 47% |
+| Dwarf | 58% | 56% | 53% |
+| Alder | 75% | 61% | 47% |
+| Knott | 53% | 58% | 58% |
+| Minou | 50% | 56% | 47% |
+| Frosk | 81% | 67% | 47% |
+
+- **No people is a burden to a group.** The largest step down from today is within chance.
+- **A Frosk or an Alder is plainly the better healer early,** and by 60 ranks hardly anybody could tell. As a Fighter in company, people matter least of all.
+- **A Knott can heal.** Their Spirit runs dry first, so it's a stubborn choice, not a foolish one.
+- **Everybody learns the same.** A healer's part of what the Fighters learn is 56 to 66% in the first fight and 88 to 94% in the second, whatever their people.
+
+## How the gap closes
+
+Fighting alone, ranks spread evenly, beside a Human with the same training. Measured: at least 120 long fights a figure below 100 ranks, 48 at 100 and 300, 18 at 1,000. At 1,000 read 3% either way as nothing.
+
+| Ranks trained | Halfling | Dwarf | Alder | Knott | Minou | Frosk |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 77% | 115% | 81% | 119% | 77% | 79% |
+| 20 | 80% | 118% | 82% | 124% | 81% | 80% |
+| 50 | 88% | 113% | 89% | 116% | 86% | 86% |
+| 100 | 86% | 109% | 84% | 113% | 86% | 86% |
+| 300 | 96% | 104% | 93% | 109% | 94% | 93% |
+| 1,000 | 99% | 103% | 98% | 103% | 98% | 99% |
+
+Health, calculated:
+
+| Ranks trained | Human | Halfling | Dwarf | Alder | Knott | Minou | Frosk |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 106 | 75 | 128 | 78 | 139 | 81 | 85 |
+| 50 | 129 | 101 | 150 | 104 | 159 | 107 | 110 |
+| 300 | 219 | 201 | 232 | 203 | 239 | 204 | 206 |
+| 1,000 | 351 | 344 | 357 | 345 | 360 | 345 | 346 |
+
+**A Halfling Mauler works.** At 1,000 ranks of a striker's training, a Halfling measures 104% of somebody born with nothing, and a Knott 105%.
+
+**The one thing that doesn't close: what you never train.** A Halfling who heals for a year and never touches Force or Aim still swings like a Halfling on the first day. I think that's right. It's also cheap to mend, since the first few lessons are the cheapest there are.
+
+## Which people for which role, early
+
+At least three for every area, and the Human for all of them.
+
+| Area | Early, it comes easily to | And hard to |
+| --- | --- | --- |
+| Holding the line | Dwarf, Knott, Human | Minou, Alder |
+| Hitting hard | Knott, Dwarf, Human | Halfling, Frosk |
+| Dodging and flanking | Halfling, Minou, Human | Dwarf |
+| Bows, darts, things thrown | Alder, Minou, Halfling | Knott |
+| Healing | Frosk, Alder, Minou, Human | Knott |
+| The Moon's things | Frosk, Alder, Human | Knott |
+
+**Why a Halfling throws well.** [An arrow is aimed by hand](decisions.md#056--a-bow-to-try) and doesn't roll to miss, so a poor Aim only slows the draw, by a tenth. Every shot costs Balance, and a Halfling has plenty. *Calculated, not tried.* It should be measured once darts exist (part C).
+
+## The strongest build a min-maxer would find
+
+- **The best birth for a fighter is a Knott.** All the gifts help, and the largest shortfall is Spirit, which a fighter never uses. That's 32 useful ranks, against 20 for a Halfling and 6 for a Frosk.
+- **What it's worth for good:** about 17 hours of the 260 that 1,000 ranks take. The Frosk gets 3. So choosing a people for its numbers saves at most 14 hours once in a year of play, about 5%. *Calculated.*
+- **What stops it from mattering more:** born ranks are few, they sit at the steep beginning where everyone else catches up cheaply, and nothing multiplies them.
+- **No way round it.** You can't change your people ashore, you can't sell them, forget them, or have them pulled into something else. An account may hold four travellers, so some will make one of each. That's fine.
+
+## What follows from it
+
+**Until now a people was only a look.** That was said on purpose in [0.60](decisions.md#060--plashs-mirror): "They change nothing a traveller can do." This replaces it for the people. Colours, hair and the choice between man and woman still change nothing.
+
+**Can it be changed?**
+
+| | Today | Proposed |
+| --- | --- | --- |
+| Aboard, before the gangway | As often as you like: put the cloak back on and speak to somebody else | The same |
+| At Plash's mirror | Hair, colours and faces, never the people | The same |
+| Ashore | No. "This is who you are, for good" | The same |
+| The host's `sail NAME` | Puts somebody back aboard | The same, sparingly |
+
+**Travellers who already exist.** They chose a face, not a fate, so it would be unfair to hand them a shortfall unasked. *Proposed:* the next time they sign in they may take the crossing once more, with everything they own and know, or say no and stay. For somebody with 300 ranks it's a difference of a few hundredths either way.
+
+**Nothing has to be saved.** What a traveller is born with follows from the people already in their record. No archive changes, and whoever sails again leaves nothing behind.
+
+**How a newcomer finds out, without a number.** Three things, in this order:
+
+1. **They're told, before it's settled.** Every one of the seven already answers "What are your people like?" Each gets one more question. *Drafts for the lore session to put right:*
+
+| | "What are we good at?" |
+| --- | --- |
+| Wren, Human | "A bit of everything. Nobody ever shouts, 'Quick, fetch a human!' But nobody's ever sent one back." |
+| Tansy, Halfling | "Not being there when it lands. Don't ask us to lift anything. And don't get hit. I mean that kindly." |
+| Keth, Dwarf | "Standing. You'd be amazed how much of a fight is only standing there longer. We don't duck. It never comes up." |
+| Ilen, Alder | "Seeing it first. We're not made for being hit. We remember every bruise, and who." |
+| Oru, Knott | "Lifting. Being hit. Hitting it back. There was a fourth. It'll come to me." |
+| Rill, Frosk | "Holding a great deal, very still. It takes an age to fill. We're no use in a scuffle." |
+| Sedge, Minou | "Short bursts. Then a lie-down. I don't miss. I also don't stay." |
+
+2. **They feel it in the hold.** Five rats, and falling to them costs nothing. A Halfling's blow that lands and does nothing needs its own words, so that it doesn't read as a miss: "It hardly noticed."
+3. **They could see it, if you like.** All three bars have the same length for everybody today, so a Knott's 139 Health looks exactly like a Halfling's 75. *Small experiment:* let a bar grow a little with what it holds. No number, and it would show training as well. It changes the interface for everybody, so it's a choice of its own.
+
+## What it costs to build
+
+**Small.** One table in the data files, about 20 lines where training is applied, the words above, and tests. The bars and everything else read the results already, so nothing new crosses the network, but the rules change, so client and server need a new version together. It touches `training.gd` and `wardrobe.gd`, and the second is in use on the ember's branch, so it waits for that to land.
+
+**The smallest experiment:** solo play, where **F7** steps through the bodies. Five minutes at the mill as a Knott, then as a Halfling, would tell you more than this page.
+
+## What I would challenge
+
+- **People choose by looks.** Somebody who falls in love with a Minou and wants to stand in front has a harder first month. That's the price of a people that matters. It's why the shortfall can't be larger, and why Sedge should say it aloud first.
+- **"Measurable" and "not noticeable after 1,000" pull against each other in the middle.** At 300 ranks, about five weeks for somebody in a regular group of three, a Knott is still 17% ahead of the weakest. I think that's what you described. If it should go sooner, fewer born ranks do it, at the price of a duller first evening.
+- **Running speed stays the same for everybody.** I left it out on purpose. A Halfling who could outrun hounds, or a Knott who couldn't keep up with friends, would change every fight and every journey, and it would never fade.
+
+## How it was measured
+
+- **Fights:** [peoples.gd](../tools/peoples.gd), the game's own combat, server, healing and learning code, with a birth laid on top. How to run it is at its head. For somebody born with nothing it gives exactly what the game gives today, checked for 15 values in 12 builds.
+- **Arithmetic:** `python3 tools/classes.py born`.
+- **Guessed:** that people play about as well as the bots do beside each other, and that a difference of a fifth is felt. **Nobody has played it,** and nothing was tried on a Mac.

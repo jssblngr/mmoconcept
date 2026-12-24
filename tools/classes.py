@@ -5,7 +5,7 @@ rank effects from game/data/teachers.json. Nothing in the game uses it.
     python3 tools/classes.py            every table
     python3 tools/classes.py turn       a fighter who becomes a healer
     python3 tools/classes.py mix        half and half, and dabblers
-    python3 tools/classes.py born       peoples born with a few ranks
+    python3 tools/classes.py born       how the gap between the peoples closes (tools/peoples.json)
 
 It assumes that ranks lie evenly in six fighting and five healing skills, and
 that experience comes in as in docs/economy.md "Ranks over years of play", a
@@ -17,7 +17,9 @@ FIGHTING, HEALING = 6, 5
 PULL = 4/3          # old ranks forgotten for each one earned with the purest trainer
 GLOW = .8           # an ember burns as bright as (healing share) ** GLOW
 HOURS = [(2, 73), (10, 166), (25, 288), (50, 427), (130, 707), (260, 1002), (520, 1402), (780, 1688)]
-RANKS = json.load(open(os.path.join(os.path.dirname(__file__), '../game/data/teachers.json')))['ranks']
+HERE = os.path.dirname(os.path.abspath(__file__))
+RANKS = json.load(open(os.path.join(HERE, '../game/data/teachers.json')))['ranks']
+BORN = {k: v for k, v in json.load(open(os.path.join(HERE, 'peoples.json'))).items() if k != 'about'}
 
 def paid(ranks, skills):
     """Experience in this many ranks spread over this many skills."""
@@ -94,17 +96,32 @@ def show_mix():
         more = pace(1000)*hours; h, pure = ranks(more, HEALING), ranks(paid(1000, FIGHTING)+more, HEALING)
         print(f'  fighter of 1,000 after {hours:2d} h with a halfway trainer: +{h:.0f} healing ranks, heals {glow(h, 1000)*heals(h)/heals(pure):.0%}')
 
-def show_born(born=24):
-    print(f'Two peoples born with {born} ranks each: one in Poise and Dodge, one in Endurance and Force')
-    r = RANKS; q = born/2
+def lean(step, limit, at): return limit*step*at/(limit+step*at)     # also below nothing
+
+def born(people, skill, trained, step, limit):
+    """What a skill gives somebody of a people who has trained it this far."""
+    return lean(RANKS[skill][step], RANKS[skill][limit], trained+BORN[people].get(skill, 0))
+
+def show_born():
+    r = RANKS
+    print('How the gap closes, ranks spread evenly over six fighting skills. Fights are in tools/peoples.gd.')
+    print('  Health           '+''.join(f'{p:>10}' for p in BORN))
     for n in (0, 20, 50, 100, 300, 1000, 2000):
-        k = n/FIGHTING
-        health = [100+mellow(r['Endurance']['health'], r['Endurance']['health_limit'], k+x) for x in (0, q)]
-        balance = [100+mellow(r['Poise']['balance'], r['Poise']['balance_limit'], k+x) for x in (q, 0)]
-        damage = [1+mellow(r['Force']['extra_damage'], r['Force']['extra_damage_limit'], k+x) for x in (0, q)]
-        dodge = [mellow(r['Dodge']['evasion'], r['Dodge']['evasion_limit'], k+x) for x in (q, 0)]
-        print(f'  {n:5d} trained: the strong one has {health[1]/health[0]-1:4.0%} more Health and {damage[1]/damage[0]-1:4.0%} more damage,'
-              f' the nimble one {balance[0]/balance[1]-1:4.0%} more Balance and dodges {dodge[0]:.1%} against {dodge[1]:.1%}')
+        print(f'  {n:5d} trained    '+''.join(f"{100+born(p, 'Endurance', n/FIGHTING, 'health', 'health_limit'):10.0f}" for p in BORN))
+    print('  Balance')
+    for n in (0, 50, 300, 1000):
+        print(f'  {n:5d} trained    '+''.join(f"{100+born(p, 'Poise', n/FIGHTING, 'balance', 'balance_limit'):10.0f}" for p in BORN))
+    print('  Damage of a hundred swings at something easy')
+    for n in (0, 50, 300, 1000):
+        print(f'  {n:5d} trained    '+''.join(f"{100*(1-.08/(1+r['Aim']['accuracy']*(n/FIGHTING+BORN[p].get('Aim', 0))))*(1+born(p, 'Force', n/FIGHTING, 'extra_damage', 'extra_damage_limit')):10.0f}" for p in BORN))
+    print('  Spirit, ranks spread over five healing skills')
+    for n in (0, 50, 300, 1000):
+        print(f'  {n:5d} trained    '+''.join(f"{100+born(p, 'Spirit', n/HEALING, 'spirit', 'spirit_limit'):10.0f}" for p in BORN))
+    print('  What a birth is worth for good: the ranks that help a fighter, against 1,000 ranks')
+    useful = ('Endurance', 'Poise', 'Footwork', 'Aim', 'Dodge', 'Force', 'Renewal')
+    for p in BORN:
+        n = sum(BORN[p].get(k, 0) for k in useful)
+        print(f'    {p:9} {n:+3d} ranks, about {paid(1000+n, FIGHTING)/pace(1000)-paid(1000, FIGHTING)/pace(1000):+4.0f} h of the {HOURS[5][0]} it takes')
 
 if __name__ == '__main__':
     tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born}
