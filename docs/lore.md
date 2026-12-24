@@ -358,6 +358,7 @@ It also stops every fighter from carrying an ember instead of bringing a healer.
 - **It makes turning around as hard as it was meant to be.** The fighter of 1,000 who goes over to healing heals 23% as well after 10 hours, 49% after 50, 65% after 100 and 83% after 200.
 - **What is learned in the middle counts for no side.** Everybody trains with Bram first. A new healer's ember must not be dim because of it.
 - **How deep a fall you can raise somebody from should follow the glow as well.** A light fall anybody with a lit ember can mend, a deep one only a true healer.
+- **A dim ember also gives less for the same Spirit.** Small pools that fill quickly would otherwise let somebody half and half mend without a pause, and be nearly as good as a healer again.
 - No rank is lost, none lies idle, and an ember's glow can be seen by all, so nobody has to be told the rule.
 
 **The same for the Earth.** The quicker breath and lighter swing that the Fighter's guild gives today would come from how far you lean to the Earth. Somebody half and half then fights about three quarters as hard as a fighter and stands 85% as much. *Open:* whether that is little enough. A suggestion is to leave it: nobody can fight and heal at the same moment, and somebody at half in both would be wanted by nobody.
@@ -572,7 +573,7 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 
 **Two ways with Spirit, in the story's words.** The Sun pays out a little every morning, so a healer never has much and always has some. The Moon keeps a well: deep, slow to fill, and you have to sit by it and wait. That is why a healer's Spirit comes back by itself, and a scholar's comes back to somebody who sits still in the dark with their eyes shut, while things with teeth walk about.
 
-**The first thing the Moon lends** is light: a blue glow on you, in dark places. It is the same blue as the thread that ties a wisp to its body, and nobody says so. It's borrowed, so it runs out. *Suggestion:* the moonwell is Moonpool, which has belonged to the Moon since healers went over to the Sun, and has Seren, the two stones and the tide already.
+**The first thing the Moon lends** is light: a blue glow on you, in dark places. It is the same blue as the thread that ties a wisp to its body, and nobody says so. It's borrowed, so it runs out. **And it leaves you cold,** by the creator's decision: for a good while afterwards your Spirit hardly comes back. So a healer may learn it, and pays for using it. It's also why whoever carries the blue light draws none of [them](#them). *Suggestion:* the moonwell is Moonpool, which has belonged to the Moon since healers went over to the Sun, and has Seren, the two stones and the tide already.
 
 ## Still to talk about
 
