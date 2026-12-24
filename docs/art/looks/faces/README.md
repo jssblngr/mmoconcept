@@ -10,7 +10,7 @@
 | Elf woman | 5, in the mirror | [Heads](elf_f.jpg) · [On the body](elf_f-worn.jpg) · [In every hairstyle](elf_f-hair.jpg) |
 | Elf man | 5, in the mirror | [Heads](elf_m.jpg) · [On the body](elf_m-worn.jpg) · [In every hairstyle](elf_m-hair.jpg) |
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
-| Human woman | 1 of 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
+| Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 
 ![The Halfling men](halfling_m.jpg)

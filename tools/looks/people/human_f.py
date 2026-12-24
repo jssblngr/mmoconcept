@@ -11,6 +11,11 @@ from face_person import WARM, person
 STUBS = (((-.015, 1.480, .094), .030), ((.092, 1.476, .112), .042))
 
 
+def pit(c):
+    """Three triangles of her own throat, right of the middle, that stay: from her left one could see in behind them."""
+    return np.linalg.norm(c - (-.011, 1.484, -.0595), axis=1) < .0105
+
+
 def cut(c, tint, head):
     """Her neck stands clear of the hood, and her tied hair hangs behind it without touching. Only in the open throat
     are skin and shirt told apart by colour."""
@@ -27,7 +32,7 @@ def cut(c, tint, head):
     ahead = np.abs(x) < -(z + .026) * .70
     side = ~ahead & (np.abs(x) > .018) & (z > -.070) & (y < np.where(z < -.045, 1.5025, np.where(x > 0, 1.533, 1.522))) & (y > 1.45) & (out > .030)
     throat = (y > 1.448) & (out < np.where(ahead, .095, .046)) & skin
-    return (y > 1.562) | tail | ((y > 1.50) & (out < .050) | throat) & ~side
+    return (y > 1.562) | tail | ((y > 1.50) & (out < .050) | throat) & ~side & ~pit(c)
 
 
 BODY = dict(
@@ -38,7 +43,7 @@ BODY = dict(
     rest={"Chest": (0, 1.07641792, .00268702), "Head": (0, 1.53321183, .06618281)},
     cut=cut,
     # Her shoulders are no collar. Below this height they are treated as one, so that the new neck's edge dips under them.
-    flesh=lambda c, tint, head: (tint[:, 2] / tint[:, 0] < .56) & (tint[:, 0] > .35) & (np.hypot(c[:, 0], c[:, 2] + .026) < .10) & (c[:, 1] > np.where(c[:, 0] > 0, 1.487, 1.497)),
+    flesh=lambda c, tint, head: (tint[:, 2] / tint[:, 0] < .56) & (tint[:, 0] > .35) & (np.hypot(c[:, 0], c[:, 2] + .026) < .10) & ((c[:, 1] > np.where(c[:, 0] > 0, 1.487, 1.497)) | pit(c)),
     scraps=1.43,
     tall=1.76,
 )
