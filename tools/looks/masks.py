@@ -223,8 +223,8 @@ def make(n):
             for x0, x1, y0, y1, z0, z1 in TAIL[n]:
                 box |= (P[..., 0] > x0) & (P[..., 0] < x1) & (P[..., 1] > y0) & (P[..., 1] < y1) & (P[..., 2] > z0) & (P[..., 2] < z1)
             box &= ~head
-            if n == "zo_f":
-                # Her cloak and the shadow at her armholes are as dark as her plaits, so only what lies along one counts.
+            if n in ("zo_f", "human_f"):
+                # Their cloaks, and the shadow at the Zo woman's armholes, are as dark as the hair: only what lies along a tail counts.
                 from scipy.spatial import cKDTree
                 from hair_bald import TRACED
                 near = np.zeros(box.shape, bool)
