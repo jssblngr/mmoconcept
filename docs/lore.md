@@ -230,7 +230,7 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 - "It eats sunshine. All day it sits there eating, and all night it shines. And who's paying for that? Somebody's paying."
 - "I don't trust it. A fire tells you when it's hungry."
 - "They put it in for nothing. Very cheerful people. Wouldn't even take tea. I've never trusted a man who won't take tea."
-- "I still get up at three to feed it. It doesn't need feeding. I stand there. We look at each other."
+- "I still get up in the night to feed it. It doesn't need feeding. I stand there. We look at each other."
 - "What folk do with that warm spot on my floor is their affair. I don't go in there. It hums."
 - Turning the glass for somebody who comes alone: "I'll hold it. I'm not saying I agree with it."
 
@@ -374,12 +374,14 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **Why it matters more than it seems.** The game shows no numbers. These people are then the only mirror a player has: the one way to find out how far they've gone, and that they've gone at all. So a remark should change a few times along the way, and never say how much.
 
+**Nobody has a clock** *(the creator, 24 December: "they don't have clocks or watches, probably")*. People go by the sun, the moon, the tide, meals and tired legs. No o'clock, and no roads measured in minutes. "Give it a minute" is only a manner of speaking and may stay.
+
 **Each side sees the other two as slightly rude.** Nobody is unkind about it.
 
 | | To somebody of the Earth | To somebody of the Sun | To somebody of the Moon | To a Traveller in the middle |
 | --- | --- | --- | --- | --- |
 | **At the Moon's water** *(Seren)* | "You land heavily. The shells have moved over." | "You're very bright. Could you be bright over there? You're waking the water." | "Oh. I didn't hear you come. Good." | "The tide can't decide about you. It keeps starting." |
-| **The lighthouse keeper** *(Cobb)* | "Now that's a back for carrying wood." | "You're glowing. Don't. It's four in the morning." | "You look rested. How? When?" | "You'd do. I couldn't say for what." |
+| **The lighthouse keeper** *(Cobb)* | "Now that's a back for carrying wood." | "You're glowing. Don't. It's the middle of the night." | "You look rested. How? When?" | "You'd do. I couldn't say for what." |
 | **The Sun's followers** | "All that warmth, and you spend it on hitting." | "You're nearly paid up! Isn't it lovely? You look terrible." | "We've heard you sleep. On purpose." | "It isn't too late for you! It's never too late! It's quite late." |
 | **Whoever sweeps the Earth's statue** | "It likes you. It hasn't said so. It's a stone." | "You hardly leave a footprint. It notices that sort of thing." | "Both feet on the floor, please." | "It doesn't mind you. That's more than most get." |
 
