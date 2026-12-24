@@ -32,6 +32,7 @@ func run():
 	bodies()
 	await wardrobe()
 	await approach()
+	unseen()
 	the_day()
 	# From here on there are thousands.
 	costs()
@@ -173,6 +174,42 @@ func approach():
 	await process_frame
 	check(village.get_child_count()==0,"nor of their figures (%d)" % village.get_child_count())
 	village.free()
+
+# Somebody speaks who has no figure, or whose figure is put away while they speak: the
+# server says who speaks, and knows nothing of figures (murmurs.gd).
+func unseen():
+	var stage := GDScript.new()
+	stage.source_code = """extends Node3D
+const Residents = preload("res://residents.gd")
+const Coal = preload("res://coal.gd")
+var neighbors
+var camera
+var motion = {"point":Vector2.ZERO,"storey":0}
+var talk = {"visible":false,"speaker":""}
+"""
+	stage.reload()
+	var coast = stage.new()
+	root.add_child(coast)
+	coast.motion.point = Residents.PEOPLE.quay.place
+	coast.camera = Camera3D.new()
+	coast.add_child(coast.camera)
+	coast.neighbors = {"actors":{}}
+	var murmurs = preload("res://murmurs.gd").new()
+	coast.add_child(murmurs)
+	murmurs.set_process(false)
+	murmurs.build(coast)
+	murmurs.say("quay","Mind the gangway.")
+	murmurs.say("nobody","Mind the gangway.")
+	var there = murmurs.bubbles.get("quay")
+	check(there!=null and murmurs.bubbles.size()==1,"what somebody says is kept until they have a figure")
+	if there:
+		var left: float = there.remaining
+		for i in 3:
+			murmurs._process(.1)
+		check(is_equal_approx(left-there.remaining,.3) and not there.visible,"and shown over nobody meanwhile")
+		murmurs._process(100.0)
+		check(murmurs.bubbles.is_empty(),"nor kept for ever")
+	coast.free()
 
 # Nobody sees them, and still everybody is where the hour has them.
 func the_day():

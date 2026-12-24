@@ -18,12 +18,15 @@ func build(owner_coast):
 	layer = -1      # over the world, under the panels
 
 func say(id: String,line: String):
-	if not coast.neighbors.actors.has(id):
+	if not coast.Residents.PEOPLE.has(id):
 		return
+	# They may have no figure just now (neighbors.gd). What they say is kept, and shown
+	# over them once they have one.
+	var actor = coast.neighbors.actors.get(id)
 	if line.begins_with(HUM) and coming.is_empty():
 		var sounds = coast.get_node_or_null("Soundscape")
-		if sounds and coast.motion.point.distance_to(coast.Residents.PEOPLE[id].place)<NEAR:
-			sounds.hum_to_himself(coast.neighbors.actors[id],HUMMED)
+		if sounds and actor and coast.motion.point.distance_to(coast.Residents.PEOPLE[id].place)<NEAR:
+			sounds.hum_to_himself(actor,HUMMED)
 		coming.append([HUMMED,id,line])
 		return
 	# Called up through the floors of the lighthouse (sunglass.gd).
@@ -69,6 +72,6 @@ func _process(dt):
 			bubbles.erase(id)
 			bubble.queue_free()
 			continue
-		var actor = coast.neighbors.actors[id]
+		var actor = coast.neighbors.actors.get(id)
 		var near: bool = coast.motion.point.distance_to(coast.Residents.PEOPLE[id].place)<NEAR
 		bubble.follow(actor if near and not (coast.talk.visible and coast.talk.speaker==id) else null,coast.camera,occupied)
