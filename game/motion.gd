@@ -316,6 +316,7 @@ func step(heading: Vector2, active: bool, dt: float):
 	if weather!=null and not weather.bare:
 		var foot := footing(point,heading,rising,storey)
 		if foot:
+			crossed = crossed or (map.kind_at(point)==Ground.WATER and frozen(point))
 			goal = goal*foot[0].x+foot[1]
 			# Letting go and stopping short lose the most to it.
 			rate *= maxf(1.0-foot[0].y*(.9 if rate==acceleration else 1.1 if rate==brake else 1.25),LEAST)
@@ -327,7 +328,10 @@ func step(heading: Vector2, active: bool, dt: float):
 # over a seam (0.49) comes out on its other side, with the same heading.
 func move_to(p: Vector2):
 	if map.seams:
-		p = map.through(point,p)
+		var beyond: Vector2 = map.through(point,p)
+		if beyond!=p:
+			crossed = false     # by a door, which leads back again
+		p = beyond
 	point = p
 	var plan = map.building_at(p)
 	if plan:
@@ -475,7 +479,10 @@ static func still(p: Vector2) -> bool:
 # Out on a lake with nothing left to stand on. A way across it is no ice: on a
 # shared one (Penobay's causeway) people wade back to shore after it has shut.
 func adrift() -> bool:
-	return point.y>Weather.BRIDGE and storey==0 and map.covers(point) and map.kind_at(point)==Ground.WATER and not frozen(point) and still(point) and not on_way(point)
+	return storey==0 and open_lake(point)
+
+func open_lake(p: Vector2) -> bool:
+	return p.y>Weather.BRIDGE and map.covers(p) and map.kind_at(p)==Ground.WATER and not frozen(p) and still(p) and not on_way(p)
 
 func on_way(p: Vector2) -> bool:
 	return map.ways.any(func(way): return (way.site or passes.has(way.name)) and p.distance_to(Geometry2D.get_closest_point_to_segment(p,way.a,way.b))<=way.r)
@@ -496,14 +503,93 @@ func by_ice(p: Vector2) -> bool:
 		return false
 	return frozen(p) or frozen(p+Vector2(1,0)) or frozen(p-Vector2(1,0)) or frozen(p+Vector2(0,1)) or frozen(p-Vector2(0,1))
 
+# On an island that was walked to over ice, with none left to walk back on.
+# Whoever came by a causeway or a door never crossed, and is left alone.
+var crossed := false         # over a frozen lake, and not yet back on the mainland
+func marooned(p:=point) -> bool:
+	if not crossed or storey!=0 or p.y<=Weather.BRIDGE or not map.covers(p) or Ground.from_shore(p.x,p.y)>=0 or mainland(p):
+		return false
+	for i in 12:
+		var way := Vector2.from_angle(i*TAU/12)
+		for r in range(4,int(ISLET),4):
+			var q := p+way*r
+			if Ground.from_shore(q.x,q.y)>=6:
+				if frozen(q):
+					return false
+				break
+	return true
+
+# Once a second, for whoever may be out there: a lake that no longer bears gives
+# them back to its shore. Solo play and the server both come here. The line to
+# tell them, or nothing.
+func thaw() -> String:
+	var from := point
+	if adrift():
+		come_ashore()
+		return Weather.rescue(from.distance_to(point))
+	if crossed and (point.y<=Weather.BRIDGE or (storey==0 and map.kind_at(point)!=Ground.WATER and mainland(point))):
+		crossed = false
+	elif marooned():
+		come_ashore()
+		return Weather.MAROONED
+	return ""
+
+func come_ashore():
+	point = ashore(point)
+	velocity = Vector2.ZERO
+	crossed = false
+
 # The nearest place on land to somebody on a lake, for when its ice is gone.
+# Lakes are wide (a quarter of a kilometre to the nearest land, at worst), so
+# this looks along lines and leaps as far as the chart says there is water. An
+# islet is no rescue: whoever is put there can't leave before next winter.
+const LINES := 96
+const WIDEST := 900.0
 func ashore(p: Vector2) -> Vector2:
-	for ring in range(1,400):
-		for i in 24:
-			var candidate := p+Vector2.from_angle(i*TAU/24)*ring*1.5
-			if Ground.from_shore(candidate.x,candidate.y)<0 and map.covers(candidate) and clear_spot(candidate,0):
-				return candidate
-	return START
+	var best := WIDEST
+	var found := Vector2.INF
+	for i in LINES:
+		# All round first and closer together later, so that most lines are short.
+		var way := Vector2.from_angle(i*37%LINES*TAU/LINES)
+		var r := .5
+		while r<best:
+			var q := p+way*r
+			var out := Ground.from_shore(q.x,q.y)
+			if out>=0:
+				r += maxf(out-4.0,1.5)
+			elif map.covers(q) and mainland(q) and clear_spot(q,0):
+				best = r
+				found = q
+			else:
+				r += clampf(-out*.5,1.5,8.0)
+	return found if found.is_finite() else return_point(p)
+
+# Whether the land here goes on for a good way, or is only an islet. By the
+# chart, in steps of its own size. What has been found out is kept: it is the
+# same land for everyone, and never changes.
+const ISLET := 240.0
+const PATCH := 4.0
+static var _wide := {}
+func mainland(p: Vector2) -> bool:
+	var start := Vector2i((p/PATCH).floor())
+	if _wide.has(start):
+		return _wide[start]
+	var seen := {start:true}
+	var open := [start]
+	var wide := false
+	while open and not wide:
+		var at: Vector2i = open.pop_back()
+		for by in [Vector2i.LEFT,Vector2i.DOWN,Vector2i.UP,Vector2i.RIGHT]:
+			var next: Vector2i = at+by
+			var centre := (Vector2(next)+Vector2(.5,.5))*PATCH
+			if seen.has(next) or not map.covers(centre) or Ground.from_shore(centre.x,centre.y)>=0:
+				continue
+			seen[next] = true
+			open.append(next)
+			wide = wide or Vector2(next-start).length()*PATCH>ISLET
+	for cell in seen:
+		_wide[cell] = wide
+	return wide
 
 func find_way(origin: Vector2, next: Vector2, walker:=true) -> Vector2:
 	if walker and (opening(next,origin) or by_ice(next)):
@@ -598,15 +684,26 @@ func clear_spot(p: Vector2,level:=storey) -> bool:
 			return false
 	return true
 
-func resume(p: Vector2,level:=0) -> Vector2:
+# Where somebody is who was last seen at p, and whether they had come there over
+# ice. If that has melted since, `rescued` is the line to tell them.
+var rescued := ""
+func resume(p: Vector2,level:=0,iced:=false) -> Vector2:
 	storey = level
+	crossed = iced
+	rescued = ""
 	if storey!=0:
 		var plan = map.building_at(p)
 		if not plan or not plan.walls.has(storey):
 			storey = 0
+	# This only answers, and moves nobody: others ask it for a free place too.
+	var wet: bool = storey==0 and open_lake(p) and not clear_spot(p,0)
+	if wet or marooned(p):
+		rescued = Weather.WASHED_UP if wet else Weather.CARRIED
+		crossed = false
+		return ashore(p)
 	var found := free_spot(p,storey)
-	if found==START and p.y>Weather.BRIDGE and map.covers(p) and not Ground.under(p) and map.kind_at(p)==Ground.WATER and still(p):
-		found = ashore(p)       # they lay down on ice that has since melted
+	if found==START and p.y>Weather.BRIDGE and map.covers(p) and map.kind_at(p)==Ground.WATER and still(p):
+		found = ashore(p)       # wading a way that has shut since
 	if found==START:
 		storey = 0
 	return found

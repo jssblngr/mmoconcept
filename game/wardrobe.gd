@@ -757,6 +757,8 @@ func save() -> bool:
 			"spirit":p.spirit,"quiet":p.quiet,"pulse":0.0,"blow":Care.depth(p) if p.health<=0 else p.blow,
 			"hp":p.health,"balance":p.balance,"cooldown":p.cooldown,
 			"sx":p.swing_direction.x,"sn":p.swing_direction.y}
+		if fight.motion.crossed:
+			checkpoint.ice = true       # out over a frozen lake (motion.gd marooned)
 	return archive.write(file,record())
 
 func record() -> Dictionary:
@@ -970,7 +972,7 @@ func restore_record(data):
 		# wake at Pebblewick's font with everything else kept.
 		if data.version<11:
 			spot = fight.motion.START
-		fight.motion.point = fight.motion.resume(spot,int(c.get("storey",0)) if data.version>=11 else 0)
+		fight.motion.point = fight.motion.resume(spot,int(c.get("storey",0)) if data.version>=11 else 0,c.get("ice",false))
 		var p = fight.player
 		p.health = minf(c.hp,p.vitality)
 		p.balance = minf(c.balance,p.capacity)

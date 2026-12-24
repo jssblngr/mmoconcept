@@ -801,6 +801,11 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 - **Boxes written by hand, not worked out from the models.** Measuring each roof triangle by triangle would call every eave and branch a shelter. A test measures them instead, and asks for a line when a new prop has room underneath.
 - **It is always fair at sea.** Newcomers are promised a sunset. The world's weather meets them at the pier.
 
+**Idea, not built (creator, 24 December).** "What if rain added some random mud puddles in some places?" And "lightning flashes and thunder for some summer storm systems". Proposed answer:
+
+- **Puddles** in the same places for everyone, mostly in road ruts and hollows, filling as it rains and drying after. 0.59 already draws some, but they look like dark stains. Looks and a splash underfoot only, at first. They would not slow anybody.
+- **Thunder** in some summer storms, not all. Everyone sees the same flash, worked out from the shared clock, and thunder follows by distance. It would show at the windows indoors. Lightning hurts nobody. Flashes are soft and single, with a setting to turn them off, because flashing light can harm some players.
+
 **To decide.** Whether a first landing at midnight is worth having. If not, the gentlest fix is more light on the pier, not another clock.
 
 ## Blows that land
@@ -1010,6 +1015,8 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 | Lakes | Talon Bend and Keg Lake stay open, with ice at the edges. Northern lakes freeze end to end for a short time. Ice is "super slippery with lots of inertia". Snow lies on them too. |
 | Torches | Hard to keep lit in rain and poor in it. Fine in snow. |
 | Weather | Random. Some winters have little snow, some several storms, and summers can be dry or wet. The server decides it for everyone. |
+| Spring | "Early spring trees should just have buds." Evergreens keep their needles all winter. |
+| A thaw under somebody | They are moved to the nearest shore, "rescued by a mysterious force". It must hold for very large lakes, and for whoever logs off on the ice or on an island in it. |
 | Wind | Left to the engineer, but it shouldn’t affect movement or play. Here it only slants what falls. |
 
 **Nobody tells players any of this.** No page, resident or guide names a month or mentions the figures. The solo panel does, because it is a tool for testing. Keep it out of shared play.
@@ -1027,8 +1034,10 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Roads** hold at most 10 cm and carry nobody downhill. Snow can't cut anywhere off: every spot that can be reached in summer can be left in deep snow.
 - **Only travellers tread paths.** Creatures leave prints and are quicker on a path, but don't make one.
 - **Paths are not saved.** A quiet one lasts a play session. Twenty minutes of heavy snow fill more than half of it. A restart clears them all.
-- **When the ice goes,** whoever is out on it scrambles to the nearest shore, unhurt.
+- **When the ice goes,** whoever is out on it is brought to the nearest mainland, unhurt. Within 15 m they scramble there themselves. Further out the game doesn't say who helped. An islet is passed over, because nobody could leave it before next winter.
+- **An island reached over the ice** gives its visitors back in the same way, at once if they are awake and not in a fight. The game remembers who crossed ice, so nobody who came by a causeway or a door is moved. Any land more than 240 m across counts as mainland. A bigger island needs its own way off when the north is built.
+- **Buds take the first 28 days of spring.** Leaves open over the next month, a tree at a time, so a wood is mixed for a while.
 - **A torch in hard rain** lasts 24 seconds on average, and half the light. Each try to light it there fails about six times in ten.
 
-**Proposals, not built.** A resident who swears by an old saying about the Ruknee. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints.
+**Proposals, not built.** A resident who swears by an old saying about the Ruknee. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Ice that creaks a while before it goes, so that people far out can turn back. Fine twigs on the bare trees of winter, as in spring.
 

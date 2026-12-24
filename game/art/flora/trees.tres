@@ -3,9 +3,11 @@
 [ext_resource type="Shader" path="res://art/flora.gdshader" id="1_flora"]
 [ext_resource type="Texture2D" path="res://art/flora/trees.png" id="2_sheet"]
 [ext_resource type="Texture2D" path="res://world/grain.tres" id="3_grain"]
+[ext_resource type="Texture2D" path="res://art/flora/buds.png" id="4_buds"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_flora")
 shader_parameter/atlas = ExtResource("2_sheet")
+shader_parameter/buds = ExtResource("4_buds")
 shader_parameter/grain = ExtResource("3_grain")
