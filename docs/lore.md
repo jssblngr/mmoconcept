@@ -110,34 +110,58 @@ The star patterns are in [accounts.json](art/lore/accounts.json), in the same fo
 
 ## When nobody comes
 
-*Being talked over since 24 December. Nothing here is decided except what the creator says in the first list.*
-
-**What the creator wants**
-- A different name and idea from Clan Lord's departing. There you attune to a shrine, and wander a purgatory until you happen to leave it.
-- A cost in experience. "I want it to be discouraged strongly, but not so punishing as someone's entire day is ruined and they quit the game."
-- A debt that takes two nights to repair, like the star.
-- Ideas thrown in: a ghost running back to its body, a cost that depends on how far you are from a healing pool, or the Earth taking your body back and rebuilding it at a place that honours her.
-
-**What the game does today.** You wake at the spring of the nearest settlement with 25 Health, owing half a lesson that nobody mentions. There is no attuning.
-
-**Proposal: you go to ground.** Each lender does their own part.
-1. **You fall.** The Earth has hold of you but hasn't closed her hand. A healer can still argue with her. Being raised costs nothing, as now.
-2. **The Moon's part, your dream, may get up and walk.** A small pale light, quick and mute. It can't raise you. It can find somebody and lead them back. *The catch:* marsh wisps are small pale lights too, and they lead people into bad ground. "Back by morning" is its limit.
-3. **If nobody comes, or you've had enough, you go to ground.** The Earth takes the body, thinks there's some wear left in it, and grows it again in the nearest settlement, in a bed of good dark earth that somebody rakes. You come up muddy, like a potato.
-4. **The star goes up,** and for two nights you owe for two bodies: half of what you learn goes to pay for the second. Then the star goes out and you're square. Falling again starts the two nights over. It never costs more than half.
+*Being worked out with the creator since 24 December. It replaces Clan Lord's departing, with its shrine to attune to and its purgatory. Nothing here is built except the star, which is under way.*
 
 > Now and then somebody falls and nobody comes. The Earth takes the body back, which is her right, and the Moon hangs up a star. Then the Earth has a look at what she's got, thinks there's some wear left in it, and grows it again.
 >
 > But the star's already up, and the Moon is careful with his books. It takes him two nights to cross it out. Till he does you're owing for two bodies, and you feel it.
 
-**Why not the others as they stand.** A run back to your own body means that nobody needs a rescuer, and rescue is the heart of the game. A cost by distance punishes explorers, who already have the longest walk home. A purgatory is Clan Lord's.
+### The creator's direction
 
-**Weak spots.** Somebody who logs off for the evening misses most of the cost. The walking dream is the expensive part, and could be a free scout into dangerous places unless it sees very little. Try the ground and the star first, and the dream on its own later.
+"I LOVE your system."
+
+1. **You fall,** and lie there. A healer can raise you, and that costs you nothing.
+2. **Your dream gets up as a wisp,** a small light. It can lead people to your body. It can't speak, and there is no way in the game to talk to anyone. Nobody has to follow.
+3. **Only you see the way back:** a thread of blue moonlight wafting from the wisp toward your body.
+4. **Nobody can tell whose wisp it is** until they reach the body. A scholar may learn to, later.
+5. **You go to ground when you choose, from anywhere** the wisp has got to. The Earth takes your body and gives it back at a statue or shrine of hers. Some settlements have one, and some may refuse.
+6. **A wisp is not a scout.** It may choose which settlement to look for help in, but not explore or find secrets.
+7. **The cost is a good part of the way to the next rank,** and it can go below nothing. Falling, going to ground and trying again and again must not be nearly free.
+8. **The wisps in the marsh are lost souls,** long parted from their bodies.
+
+What the creator hopes to see: ten wisps drifting into town while people are chatting, and everyone knowing how big a rescue that means. And somebody who leads people into trouble with their wisp once too often.
+
+### Proposals
+
+**What the marsh wisps have wanted all along.** In the game they keep just ahead of you, wait if you stop, and lead you into bad ground. They aren't trying to drown you. They're taking you to their bodies, and that's where the bodies are. Players have been selling pieces of them to Nib as *wisplight*. *Idea:* follow one all the way, with a healer who reaches deep enough, and it can go to ground at last. A star comes up that night.
+
+**You can't dream of a place you've never been.** The wisp can only drift over ground you have walked alive, so it can't find anything new. It sees only what is warm: people, fires, lit windows, and your thread. The rest is mist. It is quick alone, about three times a run, so three or four minutes between settlements instead of ten.
+
+**The thread holds.** A light fall is as deep as it gets after 12 minutes today, sooner than anyone could be fetched from another settlement. While the wisp is out, the fall should not get deeper.
+
+**The Earth's statue.** An old woman in rough stone, sitting, with her hands open and a lap full of dark earth. You come up out of her lap, muddy. She gives you back at the nearest one you have ever touched, so nobody chooses or attunes. Finding a lonely one in the wild is then worth something. It also keeps a newcomer from waking behind Chum's Toll.
+
+**Who refuses one.** Cedarhearth. They cut down her forest, and they'd rather she didn't look at them. It is also the only place in those woods where the Sun reaches the ground, so they are the Sun's people. Fall near there and you wake eight to ten minutes' run away.
+
+**Names.** Everybody says the Earth, the Sun and the Moon. Older names turn up in oaths and old books: **Marl** (dark, rich soil), **Glede** (an old word for a live coal) and **Tally** (he keeps the count). "Marl's lap!" Not checked against other games.
+
+**The cost, first try.**
+
+| | Owed | For a newcomer | After a year | After years |
+| --- | --- | --- | --- | --- |
+| First time | half a rank | 3 to 5 minutes | about 15 to 20 | about half an hour |
+| Again while a star of yours is up | a whole rank more | 10 to 15 minutes in all | about an hour | an hour and a half or so |
+
+It never goes below a rank and a half. Everything you learn pays it off first. The star goes out after two nights whether you've paid or not, and then a fall is a first fall again. Minutes are for somebody who mostly plays in company, from [the projection](economy.md#ranks-over-years-of-play). Somebody who has always played alone for years needs two or three hours for a rank, and wants a gentler limit.
+
+An explorer who doesn't care about ranks pays mostly in walking, so it matters where the statues are.
+
+**Turned down on the way:** half of what you learn for two nights, never more. The second fall would have been nearly free, as the creator saw.
 
 ## Still to talk about
 
 1. **Whether other stars should slowly go out** over the years.
-2. **[When nobody comes](#when-nobody-comes):** its name, its cost and where you wake.
+2. **[When nobody comes](#when-nobody-comes):** what it costs, the older names, who refuses a statue, and what to build first.
 3. **What replaces the moonstone,** now that healers have the Sun. Moonpool, the Moonstone Shrine and Pip's "The moon is laying eggs" hang on it.
 4. **The lock.** Whether choosing fighter or healer stops being permanent, so that people lean and mix. The creator raised it. *Recommended:* yes, with "you only have two hands" as the limit. It would undo [an earlier decision](vision.md#character-identity).
 5. **The class pages** still describe the old arrangement and wait for 2 to 4.
