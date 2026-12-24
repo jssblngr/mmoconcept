@@ -97,7 +97,11 @@ Rows from the top: three new Human men, a new Halfling man, two new Halfling wom
 
 **The painted shaders.** `Hair.scalp()` copies whatever material the figure wears and sets `picture`, `relief`, `look` or `mask`, and `pattern` by name. If those names change, it needs to know. If a figure's own `_look.png` or a marking changes, run step 1 again for the Thoom woman, whose maps are made from hers.
 
-**Even heads.** The painted skulls are lopsided and the new faces are not. Turning the hair to match is enough for some, but it stood up to 8 mm off one side of the Zo man, 11 of the Human woman and 16 of the Elf woman, and on the Halfling man it sank in and let skin through. Pieces for those four have a second shape, `Even`, worked out from the faces themselves. `Hair.piece()` puts it on and `Hair.wear()`, for the painted head, leaves it off. When a body gets its first new face, or its faces' skull changes, build its hair again (step 2 below): the builder decides whether it is needed, and `UNEVEN` in `tests/hair.gd` says which have it.
+**Even heads.** The painted skulls are lopsided and the new faces are not. Turning the hair to match is enough for some, but it stood up to 8 mm off one side of the Zo man, 11 of the Human woman and 16 of the Elf woman, and on the Halfling man it sank in and let skin through. The Dwarf man, Dwarf woman and Zo woman are even on top, but the painted neck is wider or narrower behind one ear, by 7 to 9 mm. Pieces for those seven have a second shape, `Even`, worked out from the faces themselves. `Hair.piece()` puts it on and `Hair.wear()`, for the painted head, leaves it off. When a body gets its first new face, or its faces' skull changes, build its hair again (step 2 below): the builder decides whether it is needed, on top and behind the ears, and `UNEVEN` in `tests/hair.gd` says which have it. It needs the body's face files to be there: built without them, a piece loses the shape and the test says so.
+
+That shape also tidies two styles for the Dwarf man's shaved faces. In Tousled a loose curl lay on the painted beard. On a bare cheek it was a stray, so it goes away under the hair. In Tied tail the locks at the temple lie flatter. The painted head keeps both as they were.
+
+![The first new Dwarf man in all ten styles, then a Dwarf woman and a Zo woman](dwarf-heads.jpg)
 
 ![All five Zo men, and a Halfling man cropped: both sides, front and back](even-heads.jpg)
 
@@ -127,8 +131,8 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 | Pieces | 93 of hair, 864 to 3,481 triangles, and 8 crests, 104 to 680 |
 | Pictures | one 1024 sheet of locks shared by all hair, one 512 sheet shared by all crests, one 1024 scalp for each body |
 | Draws | two more than the painted figure: the scalp and the hair |
-| Files in the repository | 34 MB |
-| Added to a Mac download | about 27 MB zipped |
+| Files in the repository | 35 MB |
+| Added to a Mac download | about 29 MB zipped |
 
 | Body | Triangles as painted | With the clean head | With its heaviest style |
 | --- | --- | --- | --- |
@@ -146,7 +150,7 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 
 The halflings get cheaper even in their heaviest style. The others cost up to about a quarter more, the elf and Zo women most, because the cloth and skin under their long plaits had to be made.
 
-`godot --headless -s tests/hair.gd` from `game` passes: 2,202 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, that 0 leaves the figure alone, that no mended cloth counts as skin, and that plaits and locs stay round. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
+`godot --headless -s tests/hair.gd` from `game` passes: 2,213 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, that 0 leaves the figure alone, that no mended cloth counts as skin, and that plaits and locs stay round. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
 
 ## Known flaws
 

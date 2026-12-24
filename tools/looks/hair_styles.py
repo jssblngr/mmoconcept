@@ -173,6 +173,7 @@ def swept_back(g):
 def tousled(g):
     """Short and unruly, falling where it likes."""
     if g.body == "human_m": return short_curls(g)
+    if g.body == "dwarf_m": g.tidy = "strays"
     s = g.size; under(g, edge=False); g.edging(where=lambda a: 58 < abs(a) < 80); g.form(lift=lambda A, R: .012 + .006 * (1 - step(.05, .11, R)) - .004 * step(.15, .21, R) - .004 * step(56, 70, np.abs(A)) * (1 - step(108, 124, np.abs(A))) * step(.08, .11, R), cling=.45, clear=-1, ears=False)
     pts = np.array(g.roots(.0245 * s, inset=.002 * s)); rim = ring(g, .024, lambda a: g.line(a) / s - .003); az = np.concatenate([pts[:, 0], rim[0]]); r = np.concatenate([pts[:, 1], rim[1]])
     order = np.argsort(-r); az, r = az[order], r[order]; seed = g.rng.uniform(0, 6.3, 3); bins = np.array_split(np.arange(len(az)), 5)
@@ -276,6 +277,7 @@ def binding(g, c, axis, radius, long_, strip="cord", sides=8):
 
 def tied_tail(g, length=.34):
     """Drawn back and tied at the nape with a cord, the tail lying down the back."""
+    if g.body == "dwarf_m": g.tidy = "flat"
     s = g.size; under(g); goal = drawn(g, (180., .158)); n = g.out(180., .158 * s)[0]
     start = goal + n * .006 * s; line = g.hang(start, n + np.array([0, -.5, 0]), length * s, clear=.020, weight=16.)
     binding(g, line[1], line[3] - line[0], .0125 * s, .020 * s)
