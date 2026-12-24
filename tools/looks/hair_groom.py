@@ -658,30 +658,51 @@ class Groom:
         from mathutils.bvhtree import BVHTree
         where = ART / "faces" / (self.body + ".json"); h = self.h
         if not where.exists(): return None
-        AZ, RHO = np.meshgrid(np.arange(-180, 180, 6.), np.arange(.004, .236, .008)); o, d = h.ray(AZ, RHO); S = h.solid(AZ, RHO, sample(self.r, AZ, RHO)); got = []
+        AZ, RHO = np.meshgrid(np.arange(-180, 180, 6.), np.arange(.004, .236, .008)); o, d = h.ray(AZ, RHO); S = h.solid(AZ, RHO, sample(self.r, AZ, RHO)); got = []; within = []
         for n, was in json.loads(where.read_text()).items():
             if "hang" not in was: continue
             m = np.array(was["hang"]).reshape(3, 4); X = h.back(S) @ m[:, :3].T + m[:, 3]; D = unit(h.way(d) @ m[:, :3].T); P, T, *_ = read_glb(ART / "faces" / ("%s_%s.glb" % (self.body, n))); tree = BVHTree.FromPolygons(P.tolist(), T.tolist()); far = np.full(AZ.shape, np.nan)
             for i in np.ndindex(AZ.shape):
                 q = tree.ray_cast(Vector(X[i] + D[i] * .06), Vector(-D[i]), .12)
                 if q[0] is not None: far[i] = (.06 - q[3]) / h.scale
-            got.append(far)
+            got.append(far); far = np.full(AZ.shape, np.nan); within.append(far)          # and from inside the head, where no ear is in the way
+            for i in np.ndindex(AZ.shape):
+                q = tree.ray_cast(Vector(X[i] - D[i] * .035), Vector(D[i]), .07)
+                if q[0] is not None: far[i] = (q[3] - .035) / h.scale
         if not got: return None
-        far = np.nanmedian(got, 0); ear = h.spec.get("ear", (98, .155, 1.2)); a = np.abs(AZ)
-        known = ~np.isnan(far) & (np.abs(far) < .025) & ~((np.abs(a - ear[0] - 4) < 24 * ear[2]) & (np.abs(RHO - ear[1]) < .050 * ear[2])) & (RHO < np.array([[self.line(q) for q in row] for row in AZ]) + .004)
+        far = np.nanmedian(got, 0); ear = h.spec.get("ear", (98, .155, 1.2)); a = np.abs(AZ); line = np.array([[self.line(q) for q in row] for row in AZ])
+        known = ~np.isnan(far) & (np.abs(far) < .025) & ~((np.abs(a - ear[0] - 4) < 24 * ear[2]) & (np.abs(RHO - ear[1]) < .050 * ear[2])) & (RHO < line + .004)
         if known.sum() < 100: return None
-        # Smooth, and carried on over the ears and the brow, where the faces go their own way.
-        wrap = ("nearest", "wrap"); w = known.astype(float); v = np.where(known, far, 0); out = np.zeros(AZ.shape); done = np.zeros(AZ.shape)
+        out = self.carried(far, known); self.uneven = float(np.percentile(np.abs(out[known]), 90))
+        if self.uneven > .0045: return out
+        # Even on top, a head can still have a narrower neck behind one ear than behind the other.
+        far = np.nanmedian(within, 0); known = ~np.isnan(far) & (np.abs(far) < .025) & (RHO < line + .004); behind = (a > 104) & (RHO > .10) & (RHO < line); self.behind = float(np.nanpercentile(np.abs(far[behind]), 97))
+        if self.behind <= .006: return None
+        out = self.carried(far, known); near = np.where(known, far + .0014 * (far > 0), -1.)
+        out = ndimage.gaussian_filter(np.maximum(out, near), (.5, .5), mode=("nearest", "wrap")); out = np.maximum(out, near)          # never under the skin
+        return out * step(86, 100, a) * step(.085, .125, RHO)          # the rest of the head is well enough as it is
+
+    def carried(self, far, known):
+        """A map smoothed, and carried on over the ears and the brow, where the faces go their own way."""
+        wrap = ("nearest", "wrap"); w = known.astype(float); v = np.where(known, far, 0); out = np.zeros(far.shape); done = np.zeros(far.shape)
         for size in (.8, 1.6, 3.2, 6.4, 12.8):
             sw = ndimage.gaussian_filter(w, size, mode=wrap); k = np.clip(sw / .5, 0, 1) * (1 - done); out += k * ndimage.gaussian_filter(v, size, mode=wrap) / np.maximum(sw, 1e-6); done += k
-        out = out / np.maximum(done, 1e-6); self.uneven = float(np.percentile(np.abs(out[known]), 90)); return out if self.uneven > .0045 else None
+        return out / np.maximum(done, 1e-6)
 
     def evened(self, V, az, rho, rad):
         """Where each point goes on an even skull, from where it is on the painted one."""
         far = self.level()
         if far is None: return None
         i = np.clip((rho - .004) / .008, 0, far.shape[0] - 1); j = np.mod(az + 180, 360) / 6.; wide = np.concatenate([far, far[:, :1]], 1); d = ndimage.map_coordinates(wide, [i, j], order=1) * (1 - step(.17, .27, rho)); on = rho < .28
-        out = np.zeros_like(V); out[on] = self.h.solid(az[on], rho[on], rad[on] + d[on]) - V[on]; return out
+        to, up = rho.copy(), rad + d
+        if hasattr(self, "tidy"):          # what passes in a painted beard's shadow is a stray beside a bare cheek (the style says which)
+            a = np.abs(az); line = np.array([self.line(q) for q in az]); skin = sample(self.r, az, np.minimum(rho, DEEP - .002)); n = 0
+            for k, part in enumerate(self.parts):
+                q = slice(n, n + len(part[0])); n = q.stop
+                if k in self.close: continue
+                if self.tidy == "strays" and (((rho[q] > line[q] + .003) & (a[q] > 46) & (a[q] < 84)).mean() > .25 or ((rho[q] > line[q] + .010) & (a[q] > 80) & (a[q] < 102)).mean() > .15): to[q] = np.minimum(rho[q], line[q] - .014); up[q] = (skin + d)[q] + .0008          # away under the rest
+                if self.tidy == "flat": w = step(.034, .010, line[q] - rho[q]) * step(44, 52, a[q]) * step(84, 74, a[q]); up[q] -= np.maximum(rad[q] - skin[q] - .0036, 0) * .75 * w
+        out = np.zeros_like(V); out[on] = self.h.solid(az[on], to[on], up[on]) - V[on]; return out
 
     def tucked(self, V, az, rho, rad):
         """Where each point goes under a raised hood: close to the skull, and the length inside the collar."""
