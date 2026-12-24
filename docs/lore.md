@@ -188,7 +188,7 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 ## What healers carry
 
-*In place of the moonstone. Being worked out with the creator since 24 December. Nothing is built. Not "sunstone": Clan Lord has one.*
+*In place of the moonstone. Worked out with the creator on 24 December, and being built since. Not "sunstone": Clan Lord has one.*
 
 ### The creator's direction
 
@@ -196,8 +196,9 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 2. **It starts as a special coal,** which wakes when you help people in Pebblewick. The people you help are residents, not players, and the helping is "simple and repeatable".
 3. **Then it has to be lit, in a sun shrine:** a tall building with a glass that gathers the sunlight to one point inside. You lay the coal there for a set time and it becomes a solar ember.
 4. **The sun shrine is the lighthouse in Pebblewick, and hardly anybody says so.** Players find it out from the residents they help. The town hides it, because most of Pebblewick doesn't want to be taken for the overzealous followers of the Sun, who live elsewhere on the island. Perhaps a small outpost at Fort Rostock.
-5. **Two people working the glass together** is worth the trouble of building.
-6. **It is used for healing,** and can't be traded.
+5. **It stands northwest of the town,** and its deck should offer an impressive view.
+6. **Two people working the glass together** is worth the trouble of building.
+7. **It is used for healing,** and can't be traded.
 
 ### Proposals
 
@@ -217,7 +218,9 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 Knowing isn't locked. If a friend has told you, walk straight in, but the coal has to be warm.
 
-**The lighthouse.** By day its glass gathers the sunlight in. By night it gives the light back, out to sea. It borrows by day and pays at night. It would be the first thing anyone sees from the Marigold, the way home after dark, and the warm glow a wisp steers by. *The keeper* could be somebody who left the zealots, and polishes the glass because the glass was never the trouble.
+**The lighthouse.** The bluff over the cove, near (1050, 4270), is the headland northwest of Pebblewick: 32 metres high, sea on three sides, and the whole bay and town in view across the water. It is about 520 metres from the font, some 80 seconds' run. The usual view of the night sky looks northwest too, so its deck would be the place to see the figures and the new stars.
+
+By day its glass gathers the sunlight in. By night it gives the light back, out to sea. It borrows by day and pays at night. It would be the first thing anyone sees from the Marigold, the way home after dark, and the warm glow a wisp steers by. *The keeper* could be somebody who left the zealots, and polishes the glass because the glass was never the trouble.
 
 **Lighting it, made buildable.** Two jobs that need no typing. One person is up on the gallery and keeps the glass turned to the Sun. The other is below with the coal, and keeps it in the spot of light, which creeps across the floor. If either slips, it cools. A cloud makes both of them wait. A minute or two is enough. The two flat stones at the lagoon already work this way: two people, two places, at the same time. Alone, the keeper turns the glass for you.
 
