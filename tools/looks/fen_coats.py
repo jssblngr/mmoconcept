@@ -1,0 +1,227 @@
+"""The eight coat patterns on the new Fen heads, and where every face is pale, dark or bare (24 December).
+
+    python3 tools/looks/fen_coats.py fen_f ...     # after fen_fur.py; writes <body>_face_<pattern>.jpg
+
+As on the body (patterns.py): black where the markings are, mid grey for the coat's own colour, white for its pale parts.
+They are drawn on the shared head, so the five faces of a body can use the same eight. Every edge is laid down hair by
+hair (fen_fur.py), so a stripe ends in fur and not in a line. Whatever the pattern, a Fen has pale brushes over the
+eyes, a pale muzzle and throat, and dark backs to the ears, each with its pale eye spot.
+"""
+import sys
+
+import numpy as np
+from scipy.spatial import cKDTree
+
+import fen_form as A
+import fen_fur as G
+import fen_layout as L
+from face_field import noise, spline, step
+
+COATS = ["plain", "points", "shirtfront", "rosettes", "tiger", "spots", "patches", "smoke"]
+_head = {}
+
+
+def head():
+    if not _head:
+        p, t, uv, label = L.load()
+        _head.update(p=p, tree=cKDTree(p))
+    return _head
+
+
+def on(points):
+    """Places given roughly, brought to the skin."""
+    h = head()
+    return h["p"][h["tree"].query(np.array(points, float))[1]]
+
+
+def far(c, points, both=True):
+    """How far from a smooth line on the skin, and how far along it (0 to 1)."""
+    q = spline(on(points), 160) if len(points) > 1 else on(points)
+    if len(q) > 1:
+        q = on(q)
+    out = cKDTree(q).query(np.c_[np.abs(c[:, 0]), c[:, 1:]] if both else c, workers=-1)
+    return out[0], out[1] / max(len(q) - 1, 1)
+
+
+class Skin:
+    """What every pattern asks of a place on the head."""
+    def __init__(self, c, label):
+        self.c, self.label = c, label
+        self.rough = noise(c, .8, 1, 2)
+        self.big = noise(c, 4, 2) + .4 * noise(c, 1.6, 3)
+        x, y, z = np.abs(c[:, 0]), c[:, 1], c[:, 2]
+        self.x, self.y, self.z = x, y, z
+        _, self.at, self.s, _ = A.sheet(c)
+        self.inside, self.back = np.isin(label, (1, 3)), np.isin(label, (2, 4))
+        self.ear = self.inside | self.back
+        self.eye = np.linalg.norm((np.c_[x, y, z] - [3.6, -.05, -.2]) / [1.35, 1., 1.6], axis=1) + 9 * self.ear
+        w = .22 * self.rough
+        e = lambda at, r: 1 - step(np.linalg.norm((np.c_[x, y, z] - at) / r, axis=1) + w * .5, .50, 1.30)
+        bare = ~self.ear
+        self.muzzle = np.maximum(e([1.15, -5.65, 3.7], [2.1, 1.25, 2.6]), e([0, -7.6, 3.0], [2.7, 2.2, 2.6])) * bare
+        self.throat = step(z + .25 * self.rough, -8.2, -5.2) * step(y + .35 * self.rough, -8.4, -9.6) * (1 - step(x + .5 * self.rough, 2.6, 4.4)) * bare
+        self.under = np.maximum(self.throat, step(y + .3 * self.rough, -8.2, -9.2) * step(z, -5, -3) * (1 - step(x, 3.2, 5.0)) * bare)
+        self.brow = self.line([(1.75, .55, 1.1), (2.6, 1.35, .7), (3.8, 1.50, .2), (5.0, 1.20, -.9)], .34, .55)
+        self.pouch = self.line([(1.95, -1.55, 1.7), (3.0, -1.65, .9), (4.2, -1.5, .2), (5.2, -.95, -.7)], .34, .28)
+        self.pale = np.maximum.reduce([self.muzzle, self.under, .85 * self.brow, .75 * self.pouch])
+        # The dark round the eyes: along the rim, down beside the nose, out at the corner. It is there in every coat.
+        r = G.rim(c)[1]
+        self.liner = np.maximum.reduce([step(r, np.where(y > np.interp(x, A.SLIT_X, (A.SLIT_UP + A.SLIT_LOW) / 2), .28, .11), .02) * bare, self.line([(2.10, -.82, .9), (1.86, -1.05, 1.5), (1.80, -1.6, 2.1), (1.9, -2.1, 2.4)], .19, .14, taper=.7),
+                                        self.line([(5.05, .36, -.6), (5.7, .56, -1.4), (6.5, .55, -2.6)], .21, .14, taper=.7)])
+        self.lips = step(self.near([(0, -5.5, 4.9), (0, -6.05, 4.7), (.7, -6.35, 4.5), (1.5, -6.55, 4.1), (2.4, -6.55, 3.1), (3.1, -6.25, 2.1)]), .17, .05) * bare
+
+    def near(self, points):
+        return far(self.c, points)[0]
+
+    def line(self, points, wide, soft=.16, taper=0., rough=.10):
+        """1 on a line, fading over `soft` at its edges. taper: how much narrower it is at its end."""
+        d, t = far(self.c, points)
+        w = wide * (1 - taper * t ** 1.5) + rough * self.rough
+        return step(w - d, -soft / 2, soft / 2) * ~self.ear
+
+
+def lay(under, over, how):
+    return under * (1 - how) + over * how
+
+
+def scatter(c, gap, seed, tries=50000):
+    r = np.random.default_rng(seed)
+    some = c[r.permutation(len(c))[:tries]]
+    taken, out = np.ones(len(some), bool), []
+    tree = cKDTree(some)
+    for i in range(len(some)):
+        if taken[i]:
+            out.append(some[i])
+            taken[tree.query_ball_point(some[i], gap)] = False
+    return np.array(out)
+
+
+def spots(k, gap, size, seed, where, soft=.30, spread=.25, apart=.0):
+    at = scatter(k.c[where > .5], gap, seed)
+    if apart:                                                       # both sides alike, but not quite
+        r = np.random.default_rng(seed + 1)
+        half = at[at[:, 0] > 0]
+        at = np.r_[half, half * [-1, 1, 1] + apart * r.standard_normal(half.shape)]
+    d, i = cKDTree(at).query(k.c, workers=-1)
+    r = size * np.clip(1 + spread * np.random.default_rng(seed).standard_normal(len(at)), .5, 1.6)[i]
+    return step(d / r + .25 * k.rough, 1 + soft, 1 - soft) * where, d / r
+
+
+def finish(k, t, pale=.95, ear=.0):
+    """What every Fen has, over any pattern."""
+    t = lay(t, .5 + .8 * (pale - .5), .62 * k.brow)
+    t = lay(t, .5 + .8 * (pale - .5), .60 * k.pouch)
+    # Ears: dark behind with their pale eye, pale within, a dark line round the rim.
+    ring = np.hypot((k.at - .47) / .155, (k.s - .04) / .47) + .10 * k.rough
+    back = lay(np.full(len(t), ear), .96, step(ring, 1.12, .92) * step(ring, .42, .58))
+    t = np.where(k.back, lay(back, t, .75 * step(k.at + .06 * k.rough, .12, -.06)), t)
+    edge = np.maximum(step(np.abs(k.s) + .05 * k.rough, .80, .96), step(k.at + .04 * k.rough, .84, .93))
+    hollow = np.exp(-((k.s - .22 + .12 * k.rough) / .24) ** 2 - ((k.at - .47 + .03 * k.rough) / .13) ** 2)
+    t = np.where(k.inside, lay(lay(.84 - .20 * step(k.at, .55, .85) - .62 * hollow, .5, .5 * step(k.at, .12, -.05)), ear + .04, .9 * edge), t)
+    return lay(t, .0, np.maximum(k.liner, .9 * k.lips))
+
+
+def coats(k):
+    x, y, z = k.x, k.y, k.z
+    n = len(x)
+    base = np.full(n, .5)
+    open_ = (1 - k.muzzle) * (1 - k.under) * step(k.eye, 1.45, 1.8) * ~k.ear
+    out = {}
+    soft = lay(base, .86, .85 * np.maximum(k.muzzle, k.under))
+    out["plain"] = finish(k, soft + .05 * k.big * open_, ear=.10)
+    # Points: a dark mask that fades up the brow and out over the cheeks, dark ears.
+    mask = step(np.linalg.norm((np.c_[x, y, z] - [0, -3.2, 3.0]) / [5.0, 5.4, 6.5], axis=1) + .10 * k.rough, 1.18, .55) * ~k.ear
+    out["points"] = finish(k, lay(np.full(n, .62), .02, mask), .72)
+    # Shirtfront: near black, a white blaze up the nose, white muzzle, chin and throat.
+    blaze = step(x + .16 * k.rough, 1, .75 * 0 + .6) * 0 + step((x + .18 * k.rough) / np.interp(y, [-4, -2.5, 0, 2.5, 5.2, 6.2], [2.0, 1.25, .75, .62, .30, .01]), 1.12, .88) * (z > -4) * ~k.ear
+    white = np.maximum.reduce([step(k.muzzle, .15, .6), step(k.under, .15, .6), blaze])
+    t = lay(np.full(n, .10), 1.0, white)
+    q = finish(k, t, .5)
+    out["shirtfront"] = np.where(white > .5, np.maximum(q, t * (1 - np.maximum(k.liner, .9 * k.lips))), q)
+    # Rosettes: the painted woman's own. Scrolls over the brow, bars on the cheek, broken rings behind.
+    t = lay(base, .88, .9 * np.maximum(k.muzzle, .85 * k.under))
+    scroll = np.maximum.reduce([
+        k.line([(.42, 2.5, .9), (.62, 3.4, .4), (.40, 4.3, -.3), (.62, 5.1, -.9)], .27, taper=.2),                              # beside the middle, up the brow
+        k.line([(.62, 5.0, -.8), (1.3, 5.7, -1.6), (2.15, 5.3, -1.6), (2.25, 4.4, -.9), (1.75, 3.8, -.2)], .31, taper=.35),      # and over in a scroll
+        k.line([(.25, 5.7, -1.4), (.35, 6.5, -2.8), (.95, 6.9, -4.2)], .26, taper=.3),
+        k.line([(1.5, 2.2, .9), (1.72, 3.0, .3)], .22, taper=.3),
+        k.line([(2.55, 2.5, .3), (2.75, 3.3, -.2), (3.15, 4.0, -.8)], .34, taper=.45),
+        k.line([(3.9, 2.35, -.1), (4.75, 2.75, -1.0), (5.3, 2.4, -1.7)], .30, taper=.4), k.line([(4.1, 3.6, -1.1), (4.5, 4.4, -2.0)], .27, taper=.5),
+        k.line([(2.0, 6.3, -3.0), (2.3, 6.8, -4.6)], .30, taper=.4)])
+    cheek = np.maximum.reduce([
+        k.line([(5.2, .38, -.9), (6.2, .50, -2.1), (7.2, -.1, -3.6), (7.7, -1.1, -4.6), (7.6, -2.1, -4.6)], .38, taper=.35),      # from the corner of the eye round the cheekbone
+        k.line([(4.8, -1.75, -.1), (5.7, -2.15, -1.1), (6.4, -1.7, -2.0), (6.5, -1.1, -2.4)], .30, taper=.4),
+        k.line([(5.0, -3.0, -.3), (6.1, -3.35, -1.7), (7.0, -3.1, -3.2)], .29, taper=.45),
+        k.line([(5.4, -4.5, -1.1), (6.3, -4.7, -2.7), (6.9, -4.3, -4.2)], .29, taper=.5),
+        k.line([(6.6, -5.6, -5.0), (6.6, -4.6, -6.6), (7.2, -3.6, -7.6)], .34, taper=.4)])
+    dots = np.zeros(n)
+    for hy, zs in ((-4.72, (1.75, 2.3, 2.85, 3.4)), (-5.15, (1.5, 2.05, 2.6, 3.2, 3.75)), (-5.58, (1.7, 2.3, 2.9, 3.5))):       # where the whiskers grow
+        for hx in zs:
+            dots = np.maximum(dots, step(k.near([(hx, hy, float(np.interp(hx, [1.5, 3.8], [4.3, 1.9])))]), .15, .07))
+    behind = step(z + .4 * k.big, -4.6, -6.4) * ~k.ear * step(k.throat, .5, .2)
+    a, d = spots(k, 2.6, 1.15, 5, behind, .22, .18, .25)
+    hole = step(d + .2 * k.rough, .68, .48)
+    broken = step(noise(k.c, 1.0, 8), -.55, -.15)
+    t = lay(t, .0, np.maximum.reduce([scroll, cheek, .8 * dots]) * np.maximum(open_, .9 * dots))
+    t = lay(t, .0, a * (1 - hole) * broken)
+    out["rosettes"] = finish(k, lay(t, .34, a * hole))
+    # Tiger: bars in from the sides over cheek, crown and neck, three lines up the brow.
+    bars = [[(.0, 2.6, .8), (.0, 4.2, -.2), (.0, 6.2, -2.2), (0, 7.2, -5.5)], [(1.0, 2.0, 1.1), (1.25, 3.4, .3), (1.0, 5.0, -.8), (1.35, 6.4, -3)],
+            [(2.3, 2.4, .4), (2.9, 3.6, -.3), (2.9, 5.0, -1.5), (3.0, 6.1, -3.4)], [(3.6, 2.4, .0), (4.6, 3.4, -1.1), (4.7, 4.7, -2.4)], [(5.2, 1.9, -1.2), (6.1, 2.7, -2.9), (6.0, 3.9, -4.0)],
+            [(5.6, -.5, -.9), (6.8, -1.0, -2.6), (7.9, -.8, -5.0), (7.9, -1.6, -7.6)], [(4.9, -2.2, -.2), (6.3, -3.0, -1.8), (7.5, -2.9, -4.4), (7.4, -3.8, -7.0)],
+            [(5.0, -4.0, -.4), (6.2, -5.0, -2.4), (6.6, -5.6, -5.0), (6.0, -6.2, -7.6)], [(4.6, -6.0, -.6), (5.2, -7.0, -3.2), (4.9, -8.0, -5.6)]]
+    tig = np.maximum.reduce([k.line(b, .34, .18, taper=.55, rough=.13) for b in bars])
+    band = (y - .55 * x) / 2.35 + .22 * noise(k.c, 3, 9)
+    rear = step(np.abs((band % 1) - .5) * 2 + .10 * k.rough, .60, .42) * step(z + .3 * k.big, -7.4, -9.0) * step(x, .55, .9)
+    spine = step(x + .12 * k.rough, .55, .30) * step(z, -9, -11)
+    neck = step(np.abs((((y + .25 * x) / 2.6 + .2 * noise(k.c, 3, 10)) % 1) - .5) * 2 + .1 * k.rough, .58, .40) * step(y, -9.0, -10.0) * step(x + .5 * k.rough, 1.9, 3.0)
+    t = lay(soft, .95, .9 * np.maximum(k.muzzle, k.under))
+    out["tiger"] = finish(k, lay(t, .0, np.maximum.reduce([tig * open_, rear * ~k.ear, spine * ~k.ear, neck * ~k.ear, .8 * dots])))
+    # Spots: small and round all over, and a cheetah's tear lines from eye to mouth.
+    some = step(k.eye, 1.6, 1.9) * step(k.muzzle, .5, .3) * ~k.ear
+    small, _ = spots(k, 1.25, .36, 11, some * step(z + .4 * k.rough, -1.5, -2.6) * (1 - .9 * step(k.under, .3, .7)), .25, .22, .12)
+    fine, _ = spots(k, .82, .20, 12, some * step(z, -2.6, -1.6) * step(y, -4.4, -3.6), .30, .2, .06)
+    tear = k.line([(1.78, -.95, 1.5), (1.95, -2.3, 2.5), (2.6, -3.7, 2.7), (3.3, -5.2, 2.2), (3.3, -6.2, 1.9)], .24, .14, taper=.2)
+    out["spots"] = finish(k, lay(lay(base, .88, np.maximum(k.muzzle, k.under)), .0, np.maximum.reduce([small, .9 * fine, tear, .8 * dots])))
+    # Patchwork: a white face with one patch over an eye, one over the crown and an ear, in two colours.
+    a = noise(k.c, 5.0, 23) + .25 * np.sign(k.c[:, 0]) * step(y, -4, 1) + .10 * k.rough
+    b = noise(k.c, 4.6, 26) - .10 * np.sign(k.c[:, 0]) + .10 * k.rough
+    under = np.maximum(k.muzzle, k.under)
+    t = lay(base, 1.0, np.maximum(step(a, -.02, .08), under))
+    out["patches"] = finish(k, lay(t, .0, step(b, .26, .36) * (1 - under * .9)), .8)
+    # Smoke: dark at the crown and along the spine, clearing toward the face.
+    shade = step(np.linalg.norm((np.c_[x, y, z] - [0, -4.5, 3.5]) / [10.5, 11, 15], axis=1) + .06 * k.big, 1.05, .30)
+    out["smoke"] = finish(k, lay(.04 + .62 * shade, .96, under))
+    return {name: np.clip(v, 0, 1) for name, v in out.items()}
+
+
+def neck(body, tones, c, label):
+    """At the collar a pattern takes over what the painted body has there (fen_fit.py says where that is)."""
+    return tones
+
+
+def hairs(root, d, tone):
+    """Each dot shows the tone of the place its topmost hair is rooted in."""
+    flat = np.zeros(d.size ** 2, np.float32)
+    flat[d.y * d.size + d.x] = tone
+    return flat[d.take(root)]
+
+
+def make():
+    p, t, uv, label = L.load()
+    d = G.Dots(t, uv)
+    c, lab = d.of(p), label[d.tri[d.hit]]
+    k = Skin(c, lab)
+    root = np.load(A.CACHE / "groom.npz")["root"]
+    # Long hair would carry a mark a long way from its place and smear it: there less of the edge is the hairs' own.
+    own = .88 - .42 * step(G.long(c, lab), .8, 1.6)
+    out = {name: hairs(root, d, v).astype(np.float32) * own.astype(np.float32) + (1 - own.astype(np.float32)) * v.astype(np.float32) for name, v in coats(k).items()}
+    # Bare rims and lips are not hair.
+    for v in out.values():
+        v[...] = v * (1 - G.rim(c)[0])
+    np.savez(A.CACHE / "coats.npz", **{n: (d.picture(v) * 255 + .5).astype(np.uint8) for n, v in out.items()})
+    return d, out
+
+
+if __name__ == "__main__":
+    make()
