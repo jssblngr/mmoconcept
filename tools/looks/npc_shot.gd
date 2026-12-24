@@ -5,7 +5,7 @@ extends SceneTree
 #   or "look": what residents.json would say, or the id of somebody waiting there, with "size",
 #   and "beside": more jobs, for people to stand in a row to the right of the first, "apart" metres from each other,
 #   "view": "fit" (all of them), "full" (all, at one scale), "waist", "head" ("span" metres of it, .5) or "play",
-#   "turn": degrees round from the front, "pitch": degrees from above, "clip": "Walk" or "Run"}.
+#   "turn": degrees round from the front, "pitch": degrees from above, "clip": "Walk" or "Run", "tip": how far the head is back, in radians}.
 # Only the first of these is needed.
 const Traveler = preload("res://traveler.gd")
 const Neighbors = preload("res://neighbors.gd")
@@ -86,6 +86,10 @@ func go():
 			var speed: float = {"Walk":1.55,"Run":5.2}.get(it.clip,0.0)
 			for i in 90:
 				actor.pose(Vector2(0,1)*speed/60.0,1/60.0,still,false)
+		if it.has("tip"):
+			# Looking up, as neighbors.gd has them do.
+			var neck: int = actor.skeleton.find_bone("Head")
+			actor.skeleton.set_bone_pose_rotation(neck,actor.skeleton.get_bone_pose_rotation(neck)*Quaternion(Vector3.RIGHT,float(it.tip)))
 		var high: float = actor.stature()*1.8*actor.scale.y
 		var view: String = it.get("view","full")
 		var others := []

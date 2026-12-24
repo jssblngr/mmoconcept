@@ -105,7 +105,7 @@ They are made and not in the world yet: `chum`, `tibb` and `carrier` in resident
 | **Tibb** | His brother, about ten, 1.36 m. The same face made young, the same hair combed, clean clothes mended with cloth from his own cloak | The creator: "child sized", and "he would stand out a lot". Sella sees to him |
 | **Barrow**, who drives the coach | Knott, broad, browned by the road. A straw hat, a curly beard round a smile, a mustard plaid like a coachman's, patches on both knees and dust to the shins | [Lore](../../../lore.md): he pulls the fort's supply cart and thinks the goods are passengers. Rough where Tolliver is well kept, open where he is still |
 
-**Tibb is a child and not a small man.** His head is nearly a man's size, his limbs short and slight, his shoulders narrow. He is a head taller than a Halfling, and has boots on. He stands, walks and runs. Nobody in the game sits down yet, so he can't be seen sitting.
+**Tibb is a child and not a small man.** His head is nearly a man's size, his limbs short and slight, his shoulders narrow. He is a head taller than a Halfling, and has boots on. He stands, walks, runs and looks up at the sky. Nobody in the game sits down yet, so he can't be seen sitting.
 
 **Nobody can choose the brothers' faces.** The barber doesn't have them, and no traveller can be a child. Barrow has a face the barber does have.
 
@@ -175,7 +175,7 @@ Whatever you leave out is as the face came. The easiest way to choose is to sit 
 | `fen_f` | 1 Regal · 2 Nimble · 3 Venerable · 4 Bountiful · 5 Sardonic |
 | `fen_m` | 1 Unhurried · 2 Gangly · 3 Grim · 4 Burly · 5 Furtive |
 
-Still free ashore: `human_m` 1 and 4, `human_f` 5, `elf_m` 3 and 5, `elf_f` 4, `dwarf_m` 3, `dwarf_f` 2, 4 and 5, `halfling_m` 1 and 3, `halfling_f` 5, `zo_m` 5 (Barrow has 2), `thoom_f` 1, 3 and 4, `thoom_m` 3 and 5, `fen_f` 2 and 3, `fen_m` 4. The captain and the shipmates have some of them. They are in [voyage.json](../../../../game/data/voyage.json), written the same way.
+Still free ashore: `human_m` 4 (Cobb, the lighthouse keeper, has 1), `human_f` 5, `elf_m` 3 and 5, `elf_f` 4, `dwarf_m` 3, `dwarf_f` 2, 4 and 5, `halfling_m` 1 and 3, `halfling_f` 5, `zo_m` 5 (Barrow has 2), `thoom_f` 1, 3 and 4, `thoom_m` 3 and 5, `fen_f` 2 and 3, `fen_m` 4. The captain and the shipmates have some of them. They are in [voyage.json](../../../../game/data/voyage.json), written the same way.
 
 To see it without walking there: `sh tools/looks/npc_shot.sh jobs.json out.png` ([what a job may say](../../../../tools/looks/npc_shot.gd)).
 
