@@ -24,6 +24,8 @@ static func glints(count: int) -> String:
 static func depart(book):
 	var fight = book.fight
 	var motion = fight.motion
+	if motion.weather:
+		motion.weather.new_stars.light(motion.weather.day)
 	# The font nearest to where they fell (0.48), not always the first.
 	motion.storey = 0
 	motion.point = motion.return_point(motion.point)

@@ -75,6 +75,7 @@ var snow := none()                   # centimetres lying
 var drifts := none()                 # centimetres lying on a frozen lake
 var ice := none()                    # centimetres of ice along a lake's shore
 var bare := true                     # nothing lies and nothing is frozen anywhere
+var new_stars := preload("res://new_stars.gd").new()   # told apart too, in S_SKY
 var trails := Trails.new()           # where the snow is trodden down. Told apart, in S_TRAILS
 # How the last of the sums went, for tests and the development panel.
 var told := 0                        # counts up whenever anything changed

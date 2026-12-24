@@ -1,4 +1,4 @@
-# The Clearing · POC 0.60.0
+# The Clearing · POC 0.60.1
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
@@ -95,7 +95,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 - **Bare lake ice** slides you 12 metres after you let go. On grass it is 1.6.
 - **Torches** go out in the rain, sooner in harder rain, and may not light again at once. Snow does them no harm.
 
-**The sky has figures again, and they are ours.** The first twelve were Clan Lord's and were [taken out later on 24 December](decisions.md#24-december--clan-lords-own-work-taken-out). The creator has chosen [twelve of our own](decisions.md#24-december--earth-sun-and-moon), three to a season, in [zodiac.json](../game/data/zodiac.json). No player is told. **Every other star now stays put:** the same on every computer, never coming or going, only dimmed by dusk, haze and moonlight. The year, the moon, the seasons and the weather are as they were, and so are the version and protocol. Built and tested on Linux on the branch `claude/lore-sky`, not on `main`, and not yet seen on a Mac.
+**The sky has figures again, and they are ours.** The first twelve were Clan Lord's and were [taken out later on 24 December](decisions.md#24-december--clan-lords-own-work-taken-out). The creator has chosen [twelve of our own](decisions.md#24-december--earth-sun-and-moon), three to a season, in [zodiac.json](../game/data/zodiac.json). No player is told. **Every other star now stays put:** the same on every computer, never coming or going, only dimmed by dusk, haze and moonlight. The year, the moon, the seasons and the weather are as they were. The version is `0.60.1` and the protocol 54, so host and players update together. Built and tested on Linux on the branch `claude/lore-sky`, not on `main`, and not yet seen on a Mac.
 
 **The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
 

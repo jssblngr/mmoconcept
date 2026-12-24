@@ -9,7 +9,7 @@
 # cold in degrees (which freezes the lakes as weeks of it would), and wait the
 # seconds stood there before the picture is taken. trail=N has somebody walk
 # past there N times first, and date=N is the day of the month (or else the
-# moon's age tells it).
+# moon's age tells it). new=N puts out that many new stars (new_stars.gd).
 extends SceneTree
 
 func _initialize():
@@ -23,6 +23,7 @@ func run():
 	var view := -1
 	var walks := 0
 	var date := 0
+	var fresh := 0
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("out="):
 			out = arg.trim_prefix("out=")
@@ -34,6 +35,8 @@ func run():
 			walks = int(arg.trim_prefix("trail="))
 		elif arg.begins_with("date="):
 			date = int(arg.trim_prefix("date="))
+		elif arg.begins_with("new="):
+			fresh = int(arg.trim_prefix("new="))
 		elif ":" in arg:
 			shots.append(arg.split(":"))
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
@@ -71,6 +74,10 @@ func run():
 			weather.lay(0)
 			weather.lay(float(shot[6]))
 		weather.tell(clock.day)
+		weather.new_stars.lit = []
+		weather.new_stars.chance.seed = 7
+		for n in fresh:
+			weather.new_stars.light(weather.day-.02)
 		scene.skies._begun = false
 		scene.zoom = float(shot[8]) if shot.size()>8 and shot[8] else 18.0
 		scene.book.worn.Left = "torch" if shot.size()>9 and shot[9]=="left" else ""
