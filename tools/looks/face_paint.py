@@ -1,6 +1,7 @@
 """The colour of each one's skin, and the hairs that lie on it."""
 import numpy as np
 
+from face_bodies import BODIES
 from face_field import bump, cells, noise, spline, step
 from face_men import MEN, trait
 from face_skin import Hairs, beard_area, ellipse, front, grow, hairline, lip_edges, lips
@@ -56,6 +57,8 @@ def paint(name, c, d):
         + .35 * e((0, -10.0), (1.4, 1.0), False) * f + .3 * e((0, 1.0), (1.0, .8), False) * f + .30 * e((2.9, .55), (1.3, .35))
     red = np.clip(red, 0, 1) * (.65 + .6 * wander)
     ear = step(a, 6.9, 7.7) * step(z, -10.2, -9) * step(-5.6 - z, 0, .8) * step(y, -5.4, -4.6) * step(1.2 - y, 0, .6)
+    if "leaf" in BODIES[name.rsplit("_", 1)[0]]:       # a long ear's rim is most of it
+        ear = step(a, 6.9, 7.3) * step(z, -11.4, -10.6) * step(-5.6 - z, 0, .8) * step(y, -5.8, -5.0) * step(1.6 - y, 0, .6)
     p = over(p, k["flush"], k["blush"] * (.62 * red + .38 * ear * (.7 + .5 * wander)))
     # Blue and brown round the eyes, and the thin red skin of the lids.
     under = e((2.75, -1.15), (1.35, .55)) + .8 * e((1.45, -.35), (.45, .6))

@@ -10,6 +10,7 @@ middle of the skull. So one set of measures serves every body. BODY says, in met
     swell   how far an even skull may stand out past the hair on its smaller side, if not what suits most (face_skull.py)
     slide   how far an ear may move to meet the hair, if not 12 mm. leaf: long ears (face_ears.py). ear: their place, if the
             hair tools give none
+    chin    true if it hangs far out over a high collar, so that the neck does not pull it in
     mended  where a painted tail was one piece with the cloak: which cloth to take from the hair tools (face_cut.py)
     rest    where the figure's two bones rest
     cut     which triangles of the painted figure are its old head (face_cut.py), and scraps, the height above which

@@ -119,6 +119,8 @@ def collared(name, p, c, s):
     k = Skull(body_of(name))
     g = on_body(name, to_game(name, p, s))
     under = F.step(-c[:, 1], 9.0, 14.5)                  # the neck and what is below it, never the jaw
+    if body.get("chin"):                                 # nor the chin, where it hangs far out over a high collar
+        under = under * (1 - F.step(c[:, 2], -3.2, -.6) * F.step(c[:, 1], -13.0, -11.6))
     # Its middle first: over the collar's own middle by the time it is inside.
     neck = (np.abs(c[:, 1] + 15) < 1)
     off = np.array([x, z]) - g[neck][:, [0, 2]].mean(0)
@@ -655,6 +657,24 @@ def grade(name, pic, face, hit):
     return np.clip(cv2.cvtColor(lab.astype(np.float32), cv2.COLOR_LAB2RGB), 0, 1)
 
 
+def through_ears(light):
+    """A long ear is thin all over. Light that gets through it comes out blue on one side and white at the rim, with specks
+    it never reached: there only how bright it is counts, and its colour is that of the ear's thicker parts."""
+    y, x = np.mgrid[0:PAGE, 0:PAGE] / PAGE
+    for left, low, right, high in M.EARS:
+        m = (x > left - .006) & (x < right + .006) & (y > 1 - high - .006) & (y < 1 - low + .006)
+        box = np.ix_(np.nonzero(m.any(1))[0], np.nonzero(m.any(0))[0])
+        q = light[box].copy()
+        much = q @ np.float32([.3, .59, .11])
+        mid = np.median(much)
+        lost = cv2.dilate((much < .22 * mid).astype(np.uint8), np.ones((5, 5), np.uint8))
+        much = cv2.inpaint(np.clip(much / mid * 90, 0, 255).astype(np.uint8), lost, 5, cv2.INPAINT_TELEA).astype(np.float32) * mid / 90
+        much = mid * np.where(much > mid, 1 + .55 * np.tanh((much / mid - 1) / .8), much / mid)
+        hue = np.median(q / np.maximum(q @ np.float32([.3, .59, .11]), 1e-4)[..., None], (0, 1))
+        light[box] = .85 * much[..., None] * hue + .15 * np.minimum(q, much[..., None] * 1.3 * hue)
+    return light
+
+
 def finish(name):
     """The game's colour picture: calm the grain, set the brightness, brush it, and light the eyes."""
     z = M.build()
@@ -665,6 +685,8 @@ def finish(name):
     lit = np.load(M.CACHE / name / "lit.npy")[..., :3].astype(np.float32)
     light = np.minimum(lit / np.maximum(skin, .004), 6)
     light = spread(light, d.hit)
+    if "leaf" in BODIES[body_of(name)]:
+        light = through_ears(light)
     # Light through thin skin is red, but not a lamp.
     g = light[..., 1:2]
     light[..., 0:1] = np.minimum(light[..., 0:1], g * 1.45 + .06)
