@@ -1342,27 +1342,29 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
-## The pool on the hill
+## The way over the lagoon, and the pool on the hill
 
-**Spoilers in this section.** [What it is](teachers.md#the-pool-on-the-hill) · [How it works](technical-architecture.md#the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-it)
+**Spoilers in this section.** What they are: [the way](teachers.md#the-way-over-the-lagoon), [the pool](teachers.md#the-pool-on-the-hill) · [How they work](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both)
 
-**Change.** The pool gives light to whoever stands still in it at night. Protocol 58 on the branch `claude/lore-moon`, archive as before. No tile was changed and nothing baked: the pool could be waded into already.
+**Change.** Rocks under the lagoon carry people over by moonlight, in place of the two stones for two people. The pool beyond gives light to whoever stands still in it at night. Protocol 58 on the branch `claude/lore-moon`, archive as before. No tile was changed and nothing baked.
 
 | Run | What it covers |
 | --- | --- |
-| `tests/moonlight.gd` | 284 checks in 47 seconds. Every condition by itself: where, nine hours, ten ages of the moon, what is in each hand, standing still, alive, on that floor. Others’ torches and embers, two at once, midnight, twice a night, signing out and in, the server stopping, old saves and eleven spoilt ones, a client that asks for it, sends too much or fiddles with a torch, every byte that is sent, Pip’s one line, and the same rules solo |
-| `sh tools/moon.sh` | A real server and two real clients. One wades in, the other spoils it with a torch, puts it out and sees all of it. Then the first signs out in the light and comes back with what was left. About 110 seconds. `NETEM="90 30 0.03"` for a bad line |
+| `tests/lagoon.gd`, rewritten | A whole month by the minute: 20 nights of 28, never by day or under a new moon. One alone walks from a far stone over the water into the pool and back, every step steered, and a client foresees each of them exactly. At seven hours without enough moon nobody gets over. Home from Pip by day and under a new moon. Dawn half way over, signing out on the rocks and coming back at noon, two people and an ember on the old stones, clouds, creatures, forged messages, the one byte that is sent, the words, and what is drawn |
+| `tests/moonstone.gd`, rewritten | Seren, Pip and the way make nobody anything |
+| `tests/moonlight.gd` | 282 checks in 45 seconds. Every condition of the pool by itself: where, nine hours, ten ages of the moon, what is in each hand, standing still, alive, on that floor. Others’ torches and embers, two at once, midnight, again once it has worn off and not before, signing out and in, the server stopping, old saves and eleven spoilt ones, a client that asks for it, sends too much or fiddles with a torch, every byte that is sent, Pip’s one line, and the same rules solo |
+| `sh tools/moon.sh` | A real server and two real clients. One walks over the water, up the hill and into the pool. The other spoils it with a torch, puts it out and sees all of it. Then the first signs out in the light and comes back with what was left. About two minutes. `NETEM="90 30 0.03"` for a bad line |
 | `tests/moonlight_views.gd` | Takes the pictures |
 
-**Measured on this Linux computer.** With twenty travellers in the town and nobody near, the pool takes 1.2 millionths of a second a tick. A traveller with the light costs two bytes in a snapshot, a waking pool one, nobody nothing.
+**Measured on this Linux computer.** With twenty travellers in the town and nobody near, the pool takes one to two millionths of a second a tick. A traveller with the light costs two bytes in a snapshot, a waking pool one, nobody nothing. The lagoon costs one byte where it cost seven.
 
-**Linux, Godot 4.7.2, isolated saves.** Before, on `main`, and after, 0 failures: the seven headless suites (route, combat, traveler, hunt, replay, settlement, respawn), `tools/life.sh`, lagoon, moonstone, night, care, content, wire, weather, teachers, training, needs, ember, leaks, chunking, folk, identity, departure, untraining, raising, thunder, new_stars, satchel, `tools/shared.sh` and `tools/online.sh`. After it also character_studio, system, display, lighthouse, indoors, water, landmarks, guise, first_ranks, group, archery and muse.
+**Worked out from the weather itself.** The lagoon froze over on none of 1,008 days in three different winters, while a lake further north did on 34 to 49 days of each year.
 
-**Failing before and after, in the same words:** hands, because a busy snapshot is 1,400 bytes and too big for one datagram. On a busy computer it also misses a time limit, with or without this. Walls, relief and expedition were known to fail and weren’t run.
+RESULTS
 
-**Looked at in real renders** (software drawing, not the Mac), by day, under a half moon, a full one and none.
+**Looked at in real renders** (software drawing, not the Mac), by day, under a thin, a half and a full moon, and with none in the sky.
 
-**Guessed:** a minute of standing still, four minutes of light, nine metres, and how strong it is. **Not tested:** the frame rate. The ripples on the ground are the thing to watch, because they are worked out for each point of the screen near whoever has the light.
+**Guessed:** how plain the rocks are, a minute of standing still, nine metres, and how strong the light is. **Not tested:** the frame rate. The ripples on the ground are the thing to watch, because they are worked out for each point of the screen near whoever has the light.
 
 **Nothing was tried on a Mac.** Nobody has walked there with a mouse.
 
