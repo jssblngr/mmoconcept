@@ -1,10 +1,11 @@
 extends RefCounted
 
-# SPOILERS (docs/teachers.md). The light the Moon lends: a cold blue that stands
-# on somebody and lights the way for them and everybody near. It takes no hand,
-# and it runs out. The first of it comes from the pool on the hill
-# (moonpool.gd), the same for whoever gets in, and again once it has worn off. Then
-# its keeper teaches standing still, and says nothing of that before.
+# SPOILERS (docs/teachers.md). A cold blue light that stands on somebody and
+# lights the way for them and everybody near. It takes no hand, and it runs out.
+# At first it comes from the pool on the hill (moonpool.gd), the same for whoever
+# gets in, and again once it has worn off. Then the keeper of the pool teaches
+# standing still, and says nothing of that before. After ten lessons somebody has
+# a light of their own.
 #
 # What a traveller has of it lives in book.moon and is only ever changed where
 # the record lives. Nobody else is told more than anybody could see: how far up

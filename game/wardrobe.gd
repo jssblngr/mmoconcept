@@ -147,7 +147,7 @@ var coal := Coal.NONE
 var coal_called := ""
 # Whether their ember is out (0.62, coal.gd put_out).
 var dark := false
-# What the Moon has lent them (moonlight.gd). view() tells a client nothing of it
+# What moonlight they have (moonlight.gd). view() tells a client nothing of it
 # until they can call it up themselves, and then only whether it is on and whether
 # they are cold.
 var moon := Moonlight.blank()

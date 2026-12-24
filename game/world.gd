@@ -1062,7 +1062,7 @@ func paid(g: Guest):
 		g.changed = true
 		g.dirty = true
 
-# The way over the lagoon (lagoon.gd): the Moon alone decides, for everybody.
+# The way over the lagoon (lagoon.gd): only the hour and the moon count, the same for everybody.
 var lagoon
 func tide():
 	if tick%LOOK_ROUND==0:

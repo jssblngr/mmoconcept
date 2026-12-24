@@ -795,7 +795,7 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 		out.keeper.calls[key] = c.lines(calls,key,"keeper calls",SPOKEN,places)
 	return out
 
-# The pool on the hill and the light it lends (moonlight.gd). Spoilers.
+# The pool on the hill and the light that comes off it (moonlight.gd). Spoilers.
 const THREE := ["earth","sun","moon"]
 static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Dictionary:
 	c.only(source,["about","way","pool","gift","lesson","own","cold","town"],"the file")
