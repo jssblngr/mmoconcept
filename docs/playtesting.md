@@ -1352,6 +1352,12 @@ balance.gd checks it under `afterwards`: eighteen ways to be mended or raised ar
 
 **Linux, Godot 4.7.2, isolated saves, before and after, 0 failures:** the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, content, wire, night, chunking, accounts, sharing, select, group, balance, hive, leaks and system. `sh tools/shared.sh` after. **Not tried:** on a Mac, or by people.
 
+**Joined to `main` on top of 0.63.0, 24 December.** 26 suites with 0 failures on Linux, among them the seven gameplay suites, life, shared, online, ember with two real clients, accounts, sharing, select and tiles.
+
+**The list of baked tiles was renewed with it** (`world/baked/stamps.json`). 0.63 had changed a prop's script, `pieces/stand.gd`, without it, so a fresh start built 904 tiles again, only to arrive at the files it already had. Whoever changes a file that props are made of should start the game once and commit that list.
+
+**When online.gd fails at "Sella greets",** look at the hour. Between about 17:30 and 21:30 in the world Ena may be standing at the font, on the way from the pier to Sella, and a conversation opens with whoever is nearest. The test then waits for the wrong person. It isn't the load on the machine, as was thought.
+
 ## 0.62 · The lighthouse, small needs and the ember
 
 **Spoilers in this section.**
