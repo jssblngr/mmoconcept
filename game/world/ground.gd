@@ -310,9 +310,7 @@ static func weave(sx: int,sy: int) -> Array:
 	_weave[key] = [uvs,indices,rim]
 	return _weave[key]
 
-static func sub_mesh(posts_: PackedFloat32Array,sx: int,sy: int,vertices:=PackedVector3Array()) -> ArrayMesh:
-	if vertices.is_empty():
-		vertices = sub_posts(posts_,sx,sy)
+static func sub_arrays(posts_: PackedFloat32Array,sx: int,sy: int,vertices: PackedVector3Array) -> Array:
 	vertices = vertices.duplicate()   # the skirts below are this mesh's own
 	var same := weave(sx,sy)
 	var i0 := sx*(SUB_POSTS-1)
@@ -338,6 +336,9 @@ static func sub_mesh(posts_: PackedFloat32Array,sx: int,sy: int,vertices:=Packed
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_TEX_UV] = same[0]
 	arrays[Mesh.ARRAY_INDEX] = same[1]
+	return arrays
+
+static func made(arrays: Array) -> ArrayMesh:
 	var out := ArrayMesh.new()
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	return out
@@ -381,12 +382,12 @@ static func mesh(posts_: PackedFloat32Array) -> ArrayMesh:
 	return out
 
 # Ground kinds as a small texture the shader reads pixel by pixel.
-static func texture(kinds: PackedByteArray) -> ImageTexture:
+static func picture(kinds: PackedByteArray) -> Image:
 	var data := PackedByteArray()
 	data.resize(kinds.size())
 	for k in kinds.size():
 		data[k] = kinds[k]*40
-	return ImageTexture.create_from_image(Image.create_from_data(PIXELS,PIXELS,false,Image.FORMAT_R8,data))
+	return Image.create_from_data(PIXELS,PIXELS,false,Image.FORMAT_R8,data)
 
 # The picture below for the whole region, at four metres a pixel (0.48).
 static func water_far() -> Texture2D:
@@ -413,7 +414,7 @@ static func biome_map() -> Texture2D:
 
 # The bare earth of a tile, blurred over about 3 m. The shader finds the
 # middle of a lane in it, for wheel ruts and the grass between them.
-static func lanes(kinds: PackedByteArray) -> ImageTexture:
+static func lanes(kinds: PackedByteArray) -> Image:
 	var data := PackedByteArray()
 	data.resize(kinds.size())
 	var at := kinds.find(EARTH)
@@ -423,7 +424,7 @@ static func lanes(kinds: PackedByteArray) -> ImageTexture:
 	var image := Image.create_from_data(PIXELS,PIXELS,false,Image.FORMAT_R8,data)
 	image.resize(PIXELS/3,PIXELS/3,Image.INTERPOLATE_LANCZOS)
 	image.resize(PIXELS,PIXELS,Image.INTERPOLATE_CUBIC)
-	return ImageTexture.create_from_image(image)
+	return image
 
 static var _material: ShaderMaterial
 static var _surface: ShaderMaterial
@@ -459,10 +460,10 @@ static func stir(waves: Texture2D,glare: Texture2D):
 	material_base().set_shader_parameter("glare",glare)
 	surface().set_shader_parameter("waves",waves)
 
-static func material(kinds: PackedByteArray,dim:=1.0) -> ShaderMaterial:
+static func material(kinds: Image,lanes_: Image,dim:=1.0) -> ShaderMaterial:
 	var mat := material_base().duplicate() as ShaderMaterial
-	mat.set_shader_parameter("kinds",texture(kinds))
-	mat.set_shader_parameter("lanes",lanes(kinds))
+	mat.set_shader_parameter("kinds",ImageTexture.create_from_image(kinds))
+	mat.set_shader_parameter("lanes",ImageTexture.create_from_image(lanes_))
 	mat.set_shader_parameter("dim",dim)
 	mat.set_shader_parameter("pixel_size",PIXEL)
 	return mat
@@ -519,7 +520,7 @@ static func from_shore(east: float,north: float) -> float:
 const REACH := 13.0
 static var _squares := []
 static var _paint := PackedColorArray()
-static func water_mesh(vertices: PackedVector3Array,kinds: PackedByteArray,key: Vector2i,sx: int,sy: int) -> ArrayMesh:
+static func _init_water():
 	var step := SUB_POSTS-1
 	if _squares.is_empty():
 		# The posts of each square four metres wide, and each kind's colour.
@@ -532,6 +533,9 @@ static func water_mesh(vertices: PackedVector3Array,kinds: PackedByteArray,key: 
 				_squares.append(square)
 		for kind in NAMES.size():
 			_paint.append(Color(1.0 if kind==WATER or kind==DECK else 0.0,1.0 if kind==CLIFF else 0.0,0))
+
+static func water_arrays(vertices: PackedVector3Array,kinds: PackedByteArray,key: Vector2i,sx: int,sy: int) -> Array:
+	var step := SUB_POSTS-1
 	var west := key.x*TILE+sx*step*POST_STEP
 	var north := (key.y+1)*TILE-sy*step*POST_STEP
 	var indices := PackedInt32Array()
@@ -548,7 +552,7 @@ static func water_mesh(vertices: PackedVector3Array,kinds: PackedByteArray,key: 
 				indices.append_array(_squares[n])
 			n += 1
 	if indices.is_empty():
-		return null
+		return []
 	var colours := PackedColorArray()
 	colours.resize(vertices.size())
 	n = 0
@@ -562,36 +566,60 @@ static func water_mesh(vertices: PackedVector3Array,kinds: PackedByteArray,key: 
 	arrays[Mesh.ARRAY_VERTEX] = vertices
 	arrays[Mesh.ARRAY_COLOR] = colours
 	arrays[Mesh.ARRAY_INDEX] = indices
-	var out := ArrayMesh.new()
-	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-	return out
+	return arrays
 
-# Returns a Node3D holding a 3 x 3 grid of 64 m x 64 m ground sub-meshes, and
-# the water's surface over those that have any.
-static func node(posts_: PackedFloat32Array,kinds: PackedByteArray,dim:=1.0,key:=Vector2i(-1,-1)) -> Node3D:
-	var holder := Node3D.new()
-	holder.name = "Ground"
-	var mat := material(kinds,dim)
+# What survey() and Map.read_chunk() look up, made once and only read from
+# then on. On the main thread, before another is asked to do either.
+static func prime():
+	_init_tables()
+	_init_water()
 	for sy in SUB_TILES:
 		for sx in SUB_TILES:
-			var patch := MeshInstance3D.new()
-			patch.name = "Patch_%d_%d" % [sx,sy]
+			weave(sx,sy)
+	if _charts.is_empty():
+		water_here(Vector2.ZERO)
+	if not _relief_read:
+		load_relief()
+
+# A tile's ground as far as it is only reckoning, which any thread can do
+# (0.63): the 3 x 3 grid of 64 m x 64 m patches, the water's surface over those
+# that have any, and the two pictures the shader reads.
+static func survey(posts_: PackedFloat32Array,kinds: PackedByteArray,key:=Vector2i(-1,-1)) -> Dictionary:
+	var patches := []
+	for sy in SUB_TILES:
+		for sx in SUB_TILES:
 			var stand := sub_posts(posts_,sx,sy)
-			patch.mesh = sub_mesh(posts_,sx,sy,stand)
-			patch.material_override = mat
-			# The shader lowers the sea bed, which a high deck looks down on from
-			# further off than the mesh says it can be seen.
-			patch.extra_cull_margin = 5.0
-			holder.add_child(patch)
-			var water := water_mesh(stand,kinds,key,sx,sy)
-			if water:
-				var skin := MeshInstance3D.new()
-				skin.name = "Water_%d_%d" % [sx,sy]
-				skin.mesh = water
-				skin.material_override = surface()
-				skin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				holder.add_child(skin)
+			var water := water_arrays(stand,kinds,key,sx,sy)
+			patches.append({"at":"%d_%d" % [sx,sy],"land":made(sub_arrays(posts_,sx,sy,stand)),"water":made(water) if water else null})
+	return {"patches":patches,"kinds":picture(kinds),"lanes":lanes(kinds)}
+
+# And the Node3D that holds it. Main thread.
+static func raise(land: Dictionary,dim:=1.0) -> Node3D:
+	var holder := Node3D.new()
+	holder.name = "Ground"
+	var mat := material(land.kinds,land.lanes,dim)
+	for part in land.patches:
+		var patch := MeshInstance3D.new()
+		patch.name = "Patch_"+part.at
+		patch.mesh = part.land
+		patch.material_override = mat
+		# The shader lowers the sea bed, which a high deck looks down on from
+		# further off than the mesh says it can be seen.
+		patch.extra_cull_margin = 5.0
+		holder.add_child(patch)
+		if part.water:
+			var skin := MeshInstance3D.new()
+			skin.name = "Water_"+part.at
+			skin.mesh = part.water
+			skin.material_override = surface()
+			skin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			holder.add_child(skin)
 	return holder
+
+# Both, here and now.
+static func node(posts_: PackedFloat32Array,kinds: PackedByteArray,dim:=1.0,key:=Vector2i(-1,-1)) -> Node3D:
+	prime()
+	return raise(survey(posts_,kinds,key),dim)
 
 # Baked rows of letters, north row first, back to kinds.
 static func read_rows(rows: Array) -> PackedByteArray:

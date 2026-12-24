@@ -321,10 +321,9 @@ func eased() -> float:
 # distant ground. The mask uses the same north-at-top UVs as the paint.
 func sync_ground():
 	_coverage.fill(Color.BLACK)
-	var edges := SurfaceTool.new()
-	edges.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var places := PackedVector3Array()
+	var uvs := PackedVector2Array()
 	var shown: Dictionary = coast.stream.shown
-	var count := 0
 	for key in shown:
 		var tile = map.tiles.get(key)
 		if not tile or Ground.deep(key):
@@ -332,40 +331,75 @@ func sync_ground():
 		var corner := Map.origin(key)
 		var cell := Vector2i((corner-_vista_extent.position)/Map.TILE)
 		_coverage.set_pixel(cell.x,_coverage.get_height()-1-cell.y,Color.WHITE)
-		for side in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+		for side in SIDES:
 			if not shown.has(key+side):
-				join_edge(edges,tile.posts,corner,side,count)
-				count += 2*Ground.POSTS
+				if tile.rims.is_empty():
+					tile.rims = rims(tile.posts,key,_vista_extent)
+				places.append_array(tile.rims[side][0])
+				uvs.append_array(tile.rims[side][1])
 	_mask.update(_coverage)
-	_edges.mesh = edges.commit() if count>0 else null
+	if places.is_empty():
+		_edges.mesh = null
+		return
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = places
+	var up := PackedVector3Array()
+	up.resize(places.size())
+	up.fill(Vector3.UP)
+	arrays[Mesh.ARRAY_NORMAL] = up
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = laces(places.size()/(2*Ground.POSTS))
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	_edges.mesh = mesh
 
-# Close the vertical gap at the perimeter. Each coarse edge spans 24
-# detailed segments. Interpolate its actual endpoints, since the relief
-# between them may be several metres above or below the straight line.
-func join_edge(edges: SurfaceTool,posts: PackedFloat32Array,corner: Vector2,side: Vector2i,base: int):
-	var start := Vector2(maxi(side.x,0),maxi(side.y,0))*Map.TILE
-	var along := Vector2(abs(side.y),abs(side.x))
-	var low := 0.0
-	var high := 0.0
-	var stride := int(STEP/Ground.POST_STEP)
-	for i in Ground.POSTS:
-		var local := start+along*i*Ground.POST_STEP
-		var p := corner+local
-		if i%stride==0:
-			low = Ground.relief_at(p.x,p.y)-SINK
-			var next := p+along*STEP
-			high = Ground.relief_at(next.x,next.y)-SINK
-		var coarse := lerpf(low,high,float(i%stride)/stride)
-		var detail := Ground.height(posts,local.x,local.y)
-		var uv := (p-_vista_extent.position)/_vista_extent.size
-		edges.set_uv(Vector2(uv.x,1.0-uv.y))
-		edges.set_normal(Vector3.UP)
-		var index := base+2*i
-		edges.add_vertex(Vector3(p.x,minf(detail,coarse),-p.y))
-		edges.add_vertex(Vector3(p.x,maxf(detail,coarse),-p.y))
-		if i>0:
+const SIDES := [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]
+var _laces := PackedInt32Array()
+
+# The triangles of so many edges in a row.
+func laces(count: int) -> PackedInt32Array:
+	var each := (Ground.POSTS-1)*6
+	for edge in range(_laces.size()/each,count):
+		for i in range(1,Ground.POSTS):
 			for offset in [-2,-1,0,0,-1,1]:
-				edges.add_index(index+offset)
+				_laces.append((edge*Ground.POSTS+i)*2+offset)
+	return _laces.slice(0,count*each)
+
+func extent() -> Rect2:
+	return _vista_extent
+
+# What closes the vertical gap at each side of a tile: [places, picture places].
+# Each coarse edge spans 24 detailed segments. Interpolate its actual endpoints,
+# since the relief between them may be several metres above or below the
+# straight line. Any thread (world/tile_maker.gd), once Ground is primed.
+static func rims(posts: PackedFloat32Array,key: Vector2i,area: Rect2) -> Dictionary:
+	var out := {}
+	var corner := Map.origin(key)
+	var stride := int(STEP/Ground.POST_STEP)
+	for side in SIDES:
+		var start := Vector2(maxi(side.x,0),maxi(side.y,0))*Map.TILE
+		var along := Vector2(abs(side.y),abs(side.x))
+		var low := 0.0
+		var high := 0.0
+		var places := PackedVector3Array()
+		var uvs := PackedVector2Array()
+		for i in Ground.POSTS:
+			var local := start+along*i*Ground.POST_STEP
+			var p := corner+local
+			if i%stride==0:
+				low = Ground.relief_at(p.x,p.y)-SINK
+				var next := p+along*STEP
+				high = Ground.relief_at(next.x,next.y)-SINK
+			var coarse := lerpf(low,high,float(i%stride)/stride)
+			var detail := Ground.height(posts,local.x,local.y)
+			var uv := (p-area.position)/area.size
+			places.append(Vector3(p.x,minf(detail,coarse),-p.y))
+			places.append(Vector3(p.x,maxf(detail,coarse),-p.y))
+			uvs.append(Vector2(uv.x,1.0-uv.y))
+			uvs.append(Vector2(uv.x,1.0-uv.y))
+		out[side] = [places,uvs]
+	return out
 
 func heading(cursor: Vector2,feet: Vector3,view_height: float) -> Vector2:
 	var camera: Camera3D = coast.camera

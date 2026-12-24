@@ -58,6 +58,12 @@
 		"learned": "You learn by helping.",
 		"wasted": "They would learn more from their own blows."
 	},
+	"mending": {
+		"about": "What a Healer learns by mending someone once the fight is over. A wound left by a creature that has fallen still counts for within seconds: closing it teaches after of what the creature would have taught in the fight. It has to be less than one, or it would pay to leave friends hurt until the end. A creature never teaches anybody more than one lesson in all, whether for blows, mending or raising. learned is the line in the message log, without numbers.",
+		"after": 0.67,
+		"within": 60,
+		"learned": "You learn by mending them."
+	},
 	"landing": {
 		"about": "How much harder a dangerous creature is to hit. A traveller's hand is scale times the natural logarithm of (1 + (base + aim times their Aim + force times their Force) divided by knee), counting what Fitness and Vanguard add to both. Fighters add fighter to the base from the day they choose, so new ones can work at the forest edge. A creature whose lesson (creatures.json) is no higher than the hand is no harder to hit than any other. Above it, swings miss more: with a gap of half, they lose half of most, and most is never quite reached. Fighters train Aim and Force and hardly notice; Healers only get what Fitness gives, so farther country grows hard for them to fight in. Nothing here is shown to players beyond the swings that miss.",
 		"base": 4.6,
