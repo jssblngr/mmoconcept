@@ -91,13 +91,19 @@ def hang(name):
     a = np.radians(k.yaw)
     turn = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
     m = k.move[:, :3] @ turn
-    return np.c_[m, k.C + k.move[:, 3] * k.scale - m @ k.C]
+    return np.c_[m, k.C + aside(name) + k.move[:, 3] * k.scale - m @ k.C]
+
+
+def aside(name):
+    """How far the head is moved from the painted one's place, to stand straight over its collar."""
+    body = BODIES[body_of(name)]
+    return np.array([body["over"] - Skull(body_of(name)).C[0], 0, 0]) if "over" in body else np.zeros(3)
 
 
 def on_body(name, g):
     """From the worked head to its place on the figure."""
     k = Skull(body_of(name))
-    return k.C + (g - k.C) * k.scale
+    return k.C + aside(name) + (g - k.C) * k.scale
 
 
 def collared(name, p, c, s):
@@ -127,7 +133,7 @@ def collared(name, p, c, s):
     new = np.where(r > lim - soft, lim - soft * np.exp(-(r - lim + soft) / soft), r)
     g[:, [0, 2]] = [x, z] + d * (1 + (new / np.maximum(r, 1e-6) - 1) * under)[:, None]
     print("neck moved %.1f mm across, %.1f back; drawn in by up to %.1f mm" % (off[0] * 1000, off[1] * 1000, ((r - new) * under).max() * 1000))
-    g = k.C + (g - k.C) / k.scale
+    g = k.C + (g - aside(name) - k.C) / k.scale
     return (g - np.array(body["eyes"])) / (s * np.array([-1, 1, -1.]))
 
 

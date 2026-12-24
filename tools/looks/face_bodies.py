@@ -5,6 +5,7 @@ middle of the skull. So one set of measures serves every body. BODY says, in met
     title   for the boards
     eyes    the point between the eyeballs on the worked head
     neck    the middle of the neck in the collar (x, z), and how thick it is, on the figure itself
+    over    where across the figure the head stands (x), if not where the painted one does
     rest    where the figure's two bones rest
     cut     which triangles of the painted figure are its old head (face_cut.py), and scraps, the height above which
             a loose piece of cloth goes too

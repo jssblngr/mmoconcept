@@ -233,9 +233,10 @@ func faced():
 			for piece in [head,locks]:
 				for i in piece.skin.get_bind_count():
 					var bone := bones.find_bone(piece.skin.get_bind_name(i))
-					# Hair may be turned on the head, but only turned.
+					# Hair is moved to fit an even head that looks straight ahead: a little, and hardly stretched.
 					var off: Transform3D = bones.get_bone_global_rest(bone)*piece.skin.get_bind_pose(i) if bone>=0 else Transform3D(Basis(),Vector3.ONE)
-					check(off.origin.length()<(.0005 if piece==head else .02) and off.basis.y.is_equal_approx(Vector3.UP),"%s hangs true on %s" % [name,piece.skin.get_bind_name(i)])
+					var middle := bones.get_bone_global_rest(bones.find_bone("Head")).origin+Vector3(0,.09,0)
+					check((off*middle-middle).length()<(.0005 if piece==head else .02) and absf(off.basis.determinant()-1.)<.05,"%s hangs true on %s" % [name,piece.skin.get_bind_name(i)])
 			# Any hairstyle of this body goes on, over the head and not beside the other hair.
 			for style in Face.Hair.styles(body).slice(1):
 				Face.wear(bones,body,face,[null,null,null],style)

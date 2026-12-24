@@ -10,9 +10,10 @@ KIND = {"ears/{}-ear-shape-pointed": .9, "ears/{}-ear-scale-incr": .55, "ears/{}
 BODY = dict(
     title="the Halfling woman",
     eyes=(.016, .9776, -.075),           # between the eyeballs, on the worked head
-    neck=(.004, -.003, .046),            # middle of the collar (x, z) and how thick the neck is, on the figure
+    neck=(.006, -.003, .046),            # middle of the collar (x, z) and how thick the neck is, on the figure
+    over=.008,                           # the head stands over it; the painted one is 8 mm to the side, and its neck leans
     rest={"Chest": (0, .56729, .00196), "Head": (0, .86685, .03271)},
-    cut=by_colour((.004, -.003, .046), .860, .795, .72),
+    cut=by_colour((.006, -.003, .046), .860, .795, .72),
     scraps=.72,
     tall=1.10,
 )

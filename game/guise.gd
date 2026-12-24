@@ -152,7 +152,7 @@ static func swatch(body: String,field: int,value: int,guise: Array) -> Array:
 	var plain := func(part: String): return Color(was[part][0],was[part][1],was[part][2])
 	match field:
 		SKIN: return ["mark","skin","pale"].map(plain) if was.has("mark") else [plain.call("skin")]
-		TONE: return [plain.call("hair")]
+		TONE: return [Color(was.tint) if was.has("tint") else plain.call("hair")]
 		BEARD_TONE: return swatch(body,TONE,guise[TONE],guise) if guise[TONE]>0 else [plain.call("beard")]
 		MARK: return [swatch(body,SKIN,guise[SKIN],guise)[0]]
 	return [plain.call("eyes")]

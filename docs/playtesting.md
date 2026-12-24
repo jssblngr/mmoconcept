@@ -1360,7 +1360,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Not run:** the suites not named here, and exported Mac or Windows programs.
 
-**New faces, on `claude/looks-faces-human-m`.** The seven core suites, life, online, shared, accounts, sharing, select, content, voyage and guise (now 3,378 checks) pass with three [new Human men](art/looks/faces/README.md). Guise now checks that each new face hangs on the right bones, replaces the old head, takes every colour and comes off again. Looked at in real renders of the game's own figure: every side, running, swinging, hooded, at both zooms, and in the mirror.
+**New faces, on `claude/looks-faces-human-m`,** with the weather and the hair joined in. The seven core suites, life, online, shared, accounts, sharing, content, voyage, hair and guise (now 3,797 checks) pass with three [new Human men and ten new Halflings](art/looks/faces/README.md). Guise now checks that each new face hangs on the right bones, replaces the old head, comes with hair, takes every hairstyle and every colour, and comes off again. Looked at in real renders of the game's own figure: every side, running, swinging, hooded, at both zooms, and in the mirror. **Known flaws:** a few pale scraps of the old collar show inside the Halfling woman's cloak at the throat, and small notches at the back of the man's.
 
 **Joined with the weather of 0.59, on Linux.** 0 failures in the seven core suites, life, online, shared, guise (3,378 checks), voyage, weather, accounts, sharing, select, wire, content, chunking, untraining, departure, night, character_studio, satchel, folk and blows. Looked at in renders: the three new men and five recoloured travellers in snow, by day and in a storm.
 

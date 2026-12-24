@@ -82,7 +82,7 @@ PEOPLE = {
         {"mouth-corner-puller": .42, "eye-{}-slit": .12},
         [((4.6, -2.0, .3), 1.4, (.12, .08, .2)), ((3.2, 1.7, 1.6), 1.5, (0, -.15, .18))],
         people={"asian": .6, "caucasian": .4}, age=.08, muscle=.65, weight=.48, drop=.1125, shut=.07, folds="firm", deep=1.0,
-        skin=dict(base=(.695, .475, .325), like="human_m_2", blush=.6, hair=(.09, .075, .07), beard=.7, stubble=(.15, .12, .11)),
+        skin=dict(base=(.695, .475, .325), like="human_m_2", blush=.6, hair=(.09, .075, .07), scalp=.75, beard=.7, stubble=(.15, .12, .11)),
         brows=dict(like="human_m_2", col=(.085, .06, .05), n=980, soft=.5, thick=1.15, long=.7), stubble=(3400, .16, .3), shadow=.16,
         lash=(.06, .04, .035), iris=((.13, .07, .04), (0.32, 0.18, 0.10)), white=(0.77, 0.70, 0.63), glint=-.05, bright=.455, warm=WARM["brown"], own=dict(style=6, tint="1f1713")),
 }

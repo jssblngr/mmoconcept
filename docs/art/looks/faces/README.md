@@ -53,7 +53,7 @@ None is taken from a real person or a photograph. Number 1 of each Halfling five
 
 ## Measured
 
-A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). It has 4,334 triangles and takes away the painted head: 3,913 on the Human man, about 10,200 and 11,300 on the Halflings, whose painted curls are heavy. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
+A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). It has about 4,370 triangles and takes away the painted head: 3,913 on the Human man, about 10,200 and 11,300 on the Halflings, whose painted curls are heavy. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
 
 ## What is still wrong
 
@@ -93,6 +93,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **Measure the painting's colour, don't judge it.** Painted faces are darker and yellower than they seem: `bright` .43 to .47 for tan skin, `warm` near (16, 25), (21, 30), (19, 30).
 - **Reshape bones, not the finished surface.** Fitting ears point by point crumples them. The builder moves each ear whole.
 - **Age needs three things at once:** `age`, less `weight`, and deeper folds. With one alone a woman of 45 came out 30 and boyish.
+- **Stand the head over its collar** (`over`). The painted one may be to the side, and then every neck leans. The creator saw that too.
 - **Asymmetry goes in the face** (`asym/...`, about .3), never in the skull.
 - **Cloth and skin by colour.** Where a neck touches its collar, no radius will part them.
 - **Freckles, spots and pores are drawn at 2048.** They all but vanish at 1024.
