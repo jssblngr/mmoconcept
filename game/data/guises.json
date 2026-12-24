@@ -45,9 +45,9 @@
 
 		"human_f": ["Poised"],
 
-		"elf_m": [],
+		"elf_m": ["Aloof", "Sunny", "Shrewd", "Patient", "Restless"],
 
-		"elf_f": [],
+		"elf_f": ["Steadfast", "Radiant", "Droll", "Ageless", "Blithe"],
 
 		"dwarf_m": [],
 
