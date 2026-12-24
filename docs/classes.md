@@ -1226,7 +1226,7 @@ The creator wants a book of what you've learned, from which you put things on a 
 | half: caves, the Blackspruce | 151 | 225 | 529 |
 | always | 215 | 319 | 748 |
 
-**3. Finds.** *The lore session has found where: "The Moon said nothing, and started writing it down. Nobody's ever asked him where."* Here, on stones, in cold dots joined by thin lines, readable only by his own light. [Where he writes](lore.md)
+**3. Finds.** *The lore session has found where, in the story every child knows: "The Moon said nothing. But there was a mark on it that hadn't been there the night before."* There are marks here too, on stones, in cold dots joined by thin lines. They show only in moonlight that somebody carries, and nobody ever says who makes them. More in [the lore](lore.md), "Where it's written down".
 
 - **The first twelve** are the twelve figures of the sky, star for star, each near whoever talks about it without knowing. They can be drawn from the same data as the sky.
 - **Each is worth one whole lesson, whatever you know already,** once for each traveller, **and only towards what Pip and Seren teach.** Otherwise a Fighter of 500 with ten lessons of moonlight could pick up twelve dear lessons in a night. Somebody who studies with neither gets the sight and the line in the log.

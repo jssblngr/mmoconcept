@@ -1019,6 +1019,7 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Sun and Moon change places.** Fighters lean on the Earth, healers on the **Sun**, scholars on the **Moon**.
 - **Our own origin story,** and the zodiac made out of it and out of what the world has already become.
 - **A sky full of debts.** Every other star is a debtor who has lived, sending light back until the debt is paid and the star goes out. The twelve of the zodiac are the first debtors, and burn forever.
+- **The Sun is a she, the Earth is a he, and the Moon is a moon.** "Looks like a rock. Or cheese, according to the halflings." It isn't a person and never says anything.
 - **The twelve as they stand,** spring first: the Bear, the Swallow, the Two Stones; the Queen, the Late Arrow, the Heron; the Axe, the Lantern, the Bell; the Antlers, the Kettle, the Wolf.
 - **Whoever departs gets a new star** for two nights of the world, somewhere in a wide patch round the month's figure, a little brighter than the rest. Everybody sees the same one, and nobody ever says why. Every other star stays fixed, so that a new one can be noticed. Both are built (0.60.1).
 - **Departing is Clan Lord's mechanic too,** and is to be talked over again.
