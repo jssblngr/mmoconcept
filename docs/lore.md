@@ -260,6 +260,18 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 **Turned down on the way:** a keeper who had left the zealots. An ordinary ember, lit at Oda's ring and carried home. Also a bead of amber, and an empty hand.
 
+### Why healers wear white
+
+**The creator, 24 December:** "Healers wear white shirts because white represents the purest form of light, uncorrupted." The game has had the shirt for a long time (Well linen, for healers only). Now it has a reason.
+
+- *Tovin,* who makes them: "White. That's what light looks like before anybody's had a hand in it."
+- *Kest,* seeing one go by: "White. In this mud. That's faith, that is."
+- *Sella,* giving somebody their first: "It'll get dirty. That's not what makes it stop being white."
+
+**And the Requited** *(proposed).* Their tabards look just as pure. They aren't: they're *cream,* with gold round the edge. Something has been added. Put one beside a healer's shirt and you'd see it, and nobody has ever said so. Clement, to a healer: "What a lovely shirt. Doesn't it want something on it?"
+
+**One thing to settle with the classes** *(proposed).* Today only a healer may own the shirt, and the save refuses it to anybody else. Once nobody is locked in, it should go by how somebody leans. Whoever turns away needn't lose it. It just isn't as white as it was.
+
 ## Trainers that pull
 
 *In place of the lock between fighter and healer. Being worked out with the creator since 24 December. Nothing is built.*
@@ -915,7 +927,7 @@ On his way back to the pier it's the same, the other way round.
 - *The first nine ranks* with Pip only make it last longer, five minutes at most. "The first who train this may think that's all it does." At the tenth it's yours.
 - *Proposed:* on a night without a moon, somebody's own moonlight shows the rocks and carries whoever walks in it.
 - Ula: "I drew the lagoon by day and there was nothing in it. I drew it by night and had to start again."
-- *Built* on `claude/lore-moon` and reviewed on the evening of 24 December: [by moonlight](https://github.com/jssblngr/mmoconcept/blob/claude/lore-moon/docs/art/moonlight/way-over.jpg). There's a way on 20 of 28 nights, for a few minutes after a thin crescent and for the whole night at full moon.
+- *On `main` since 0.64.0, the evening of 24 December:* [by moonlight](https://github.com/jssblngr/mmoconcept/blob/main/docs/art/moonlight/way-over.jpg). There's a way on 20 of 28 nights, for a few minutes after a thin crescent and for the whole night at full moon.
 
 **Two ways with Spirit, in the story's words.** The Sun pays out a little every morning, so a healer never has much and always has some. The Moon keeps a well: deep, slow to fill, and you have to sit by it and wait. That is why a healer's Spirit comes back by itself, and a scholar's comes back to somebody who sits still in the dark with their eyes shut, while things with teeth walk about.
 

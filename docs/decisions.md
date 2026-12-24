@@ -1014,6 +1014,7 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 ## 24 December · Earth, Sun and Moon
 
 - **The Sun is a she, the Earth is a he, and the Moon is a moon.** "Looks like a rock. Or cheese, according to the halflings." It isn't a person and never says anything. So the Earth's statue is an old man.
+- **Healers wear white** because it's "the purest form of light, uncorrupted". [More](lore.md#why-healers-wear-white)
 
 **Creator decisions.**
 - **Keep the three:** Earth, Sun and Moon stay under everything, though Clan Lord has them too. What they mean becomes ours.
