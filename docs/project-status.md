@@ -1,6 +1,81 @@
-# The Clearing · POC 0.59.1
+# The Clearing · POC 0.59.2
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## Inside, the outside is hidden · 24 December
+
+**Creator direction.** "You can't see outside when you enter a building. There should be light that enters from windows, but the outside should be blocked. Just like when you enter a cave, with a smooth transition." The tavern came first. Then: "do both the mayors house and then boat together next", with a sunset before bed, and nobody aboard saying what time of day it will be on landing, because the arrival is at the server's hour.
+
+After seeing snow on the tavern's tables: "Fix the snow falling inside buildings and other things (tents, etc)".
+
+Then: "what if rain added some random mud puddles in some places? also lightning flashes and thunder for some summer storm systems?"
+
+**On `main` for playtest** since 24 December, at the creator's word. How it plays on the Mac has not been reported yet. Version `0.59.2`, protocol 53, archive still 15, tile check `d7baca502e52`. **Host and players update together.** Saves don't change.
+
+| First steps on deck | The end of the day |
+| --- | --- |
+| ![On deck](art/indoors/deck.jpg) | ![Sunset](art/indoors/sunset.jpg) |
+| **The mayor's cellar** | **Before: the garden round the cellar** |
+| ![Cellar](art/indoors/cellar.jpg) | ![Before](art/indoors/cellar_before.jpg) |
+
+Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar](art/indoors/cellar.mp4) · [the sunset](art/indoors/sunset.mp4) · [in and out of the tavern](art/indoors/walk.mp4).
+
+**Puddles and summer thunder**
+
+![Rain on the farm road, sun after it, and lightning by night outside and in the tavern](art/indoors/thunder.jpg)
+
+- **Rain leaves puddles** in the roads above all, a few between the cobbles and on the grass. They fill from the deepest spot outward, mirror the sky, and shrink as the ground dries. They lie in the same places for everyone, every time. None under a roof.
+- **They splash underfoot,** for you, others and creatures, with a sound of their own. They slow nobody.
+- **Some summer storms are thunderstorms,** a bit under half. That is about one a day of real time through the summer, with roughly 40 minutes of thunder in it. The server decides which.
+- **Everyone sees the same lightning,** and hears it three seconds later for each kilometre. Close by it cracks, far off it only rolls. It hurts nobody.
+- **Indoors it shows at the windows,** and the thunder is quieter. In a cave or a cellar there is no light and little sound. There is none on the crossing.
+- **Flashes are soft and single,** never two within five seconds, because flashing light can bring on a seizure in some people. **System → Lightning flashes** turns them off and leaves the thunder.
+- **To try it,** the solo weather panel (**W**) has a new sky, *Thunder*, and wets the ground at once.
+
+**Snow and rain stop at a roof**
+
+![Above, before. Below, now: a tent, a market stall and the sawmill's lean-to](art/indoors/roofs.jpg)
+
+- **Nothing falls, lies or puddles** in the three taverns and the mayor's house, or under tents, market stalls, porches, the gazebo in Pebblewick, the mill's and sawmill's sheds, the smithy's wing, the archery shelter, the watchtowers and blockhouses.
+- **It is the rule, not only the picture.** Under any of them a torch stays lit in the rain, and no snow slows you or takes your footprints.
+- **From under a tent or a porch you still see it coming down all round.** Inside a house you don't.
+- **Tavern roofs now carry snow.** They stayed red while every other roof was white.
+- At Cedarhearth and Fort Rostock the ground no longer covers the tavern's floorboards.
+- Left out: the few centimetres under ordinary eaves, trees, gateways, stone arches and bridges.
+
+**The mayor's house**
+- **The garden is hidden on all three floors.** In the cellar it used to show all round, level with the floor, which is why the house seemed to slide.
+- **The street closes in at the door only.** Going up or down stairs never opens it again. Half way, where one floor gives way to the next, only you are lit, so the change no longer jumps.
+- **The hall and the study each get daylight from their own windows.** The cellar gets none, and its lanterns burn by day.
+- **Whatever stands outside is taken away once the dark is whole,** in the taverns as well. Trees and lamp posts used to stand against it as black shapes.
+
+**The Marigold**
+- **Nobody below sees the sea.** Daylight comes in at the portholes and slides about the floor as she rolls. Her timbers creak, and the surf is quieter than on deck.
+- **The sea comes up with the light over the last steps of the stair,** just after the barber takes the hood down. The camera stands back a little, unless you have set the zoom yourself.
+- **The day passes while you hunt the rats.** You come up to a low sun.
+- **Before bed the captain has you look at the sunset,** about 17 seconds, with the first of the islands off the bow. Click, **E** or **Esc** ends it early. Leaving in the middle loses nothing but the view.
+- **You land at the world's hour, day or night.** Online it was always 10:00 before. The captain, the barber and the others no longer promise a time. Asked when you'll land, the captain says "Noon or midnight, the plank's the same width."
+- **Her deck lanterns light at night.** They never had. Nobody saw it, because everyone came in by day.
+- She now sails a little further north, where the sunset has open water beside it and land off the bow.
+- **The crossing is always in fair weather,** so there is a sunset to see. At the pier you come up into the world's own weather.
+
+**The taverns** are as before: a few steps of street show at each door, daylight falls in at the dormers, and the hearth and candles burn for whoever is inside.
+
+**Mac playtest route (about 20 minutes, solo).** **F3** shows position and frame rate.
+1. In GitHub Desktop choose `main`, fetch and pull. Open Godot, let the import finish and press **F5**.
+2. **The mayor's house** at (1424, 3982). Walk in from the south, go down to the cellar, then up to the study. Does the house still seem to move?
+3. Press **N** to sail again. It doesn't touch your purse. Play it through from the bunk, or press **N** aboard to skip to the next part.
+4. Below deck: can you tell you're at sea before you've seen it?
+5. Climb to the deck slowly the first time. Is it a moment?
+6. Clear the rats, report to the captain, press *Thank you, Captain* and watch. Too long, too short, or right?
+7. Sleep, and go ashore. Note the hour. Try it again with the clock at night (**T** ashore moves it on).
+8. **The snow.** Press **W**, then *Ruknee · winter*, *30 cm*, *Storm*, *Cedarhearth*. Go into the tavern at (3848, 6751) and stand on its porch. The market stall is at (3878, 6735). The logging camp's tents are 1 km southeast, at (4638, 6176).
+9. **Puddles and thunder.** Press **W**, then *Rooster · summer*, *Thunder*, *Midnight*. Walk the farm road at (1440, 3876) through the puddles, then into the tavern at (1474, 3978) and down to the mayor's cellar. Try **System → Lightning flashes** off. Then **W**, *Fair*, and see the puddles in the sun.
+10. Note the frame rate in the cellar, in the mess, at the sunset, and in both storms.
+
+**To judge.** Is it too dark below deck? Is the light on the floor enough of a sign of the sea? Do the captain's four lines suit the captain? The picture shown while they sleep still has a golden evening in it, whatever hour they wake to. Is arriving at midnight a good first look at Pebblewick, or should new travellers be spared it? Does the bare ground under a tent look natural, or too neatly cut? Are the puddles too many or too few, and do they look like water at your screen's size? Is the lightning strong enough to feel, and gentle enough to live with? Does the thunder sound like thunder on the Mac's own speakers?
+
+**Not tested here.** How any of it feels or sounds, and the M1 Air's frame rate. [Why](decisions.md#inside-the-outside-is-hidden) · [How it works](workshop.md#indoors) · [Checks](playtesting.md#inside-the-outside-is-hidden)
 
 ## 0.59.1 · Keep running · 24 December
 
@@ -33,7 +108,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **On `main` for playtest** since 24 December, at the creator's word, before anybody had played it. Version `0.59.0`, protocol 51, archive 15, tile check `b6f69e722c06`. Host and players update together. Saves don't change.
 
-**Later the same day,** after the creator had played it: spring buds, the rescue when a lake thaws, and two horizon stops on F9. A server needs it for the rescue. **After 0.59.1:** the ice is heard before it goes, and staying out there has a price. Still 0.59.1 and protocol 52, so it plays with any other 0.59.1. The server needs it, and players need it to hear the ice.
+**Later the same day,** after the creator had played it: spring buds, the rescue when a lake thaws, and two horizon stops on F9. A server needs it for the rescue. **Then, on 0.59.2:** the ice is heard before it goes, and staying out there has a price. The creator put both on `main` to try. It is still 0.59.2 and protocol 53, so it plays with any other 0.59.2. The server needs it, and players need it to hear the ice.
 
 ![Autumn, a snowstorm by Cedarhearth, a path trodden in the snow, and the first midnight of winter](art/seasons.jpg)
 

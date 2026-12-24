@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 52
+const PROTOCOL := 53
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -30,8 +30,9 @@ const S_ENTERED := 108
 const S_MURMUR := 109
 # What is being done nearby (making/hands.gd): works in sight and one's own.
 const S_WORK := 110
-# This traveller is still at sea (0.58): {name, voyage}. The passage is played on
-# their own machine; "passage" messages say how far they are and "land" ends it.
+# This traveller is still at sea (0.58): {name, voyage, hour, moon}. The passage is
+# played on their own machine; "passage" messages say how far they are and "land"
+# ends it. The hour is the world's, which is what they wake to in port.
 const S_VOYAGE := 111
 # The weather (0.59): the bytes of weather.gd pack(), as they are. The same for
 # everyone, every couple of seconds. Clients draw it and walk by it, and never

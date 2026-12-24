@@ -332,7 +332,7 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 | [weather.gdshaderinc](../game/art/weather.gdshaderinc) | The same sums for every shader |
 | [forecast.gd](../game/forecast.gd) | The W panel. Built only in solo play |
 
-**The server works it out, clients are told.** The server draws a random number once and keeps it in `weather.json` in world-data. All weather follows from that number and the day, so a restart finds the same storm. The number is never sent, because it foretells every storm. `S_WEATHER` is 63 bytes, on arrival and every two seconds. A client takes the rounded values as they are, and so does the server, so prediction walks through exactly the server's snow. Solo play runs the same code itself.
+**The server works it out, clients are told.** The server draws a random number once and keeps it in `weather.json` in world-data. All weather follows from that number and the day, so a restart finds the same storm. The number is never sent, because it foretells every storm. `S_WEATHER` is 64 bytes (63 before 0.59.2), on arrival and every two seconds. A client takes the rounded values as they are, and so does the server, so prediction walks through exactly the server's snow. Solo play runs the same code itself.
 
 **One number for cold.** `coldness(place, height)` grows northward and uphill. Snow, drifts on lakes and ice are kept for eight coldnesses, two degrees apart, and any place reads between them. That is 24 numbers for the whole world. `COLDER` is written twice, in weather.gd and in the shader, and `tests/weather.gd` fails if they differ.
 
@@ -354,7 +354,36 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 
 **Haze on glowing things.** Rain and snow bring the haze up close. The renderer lays it over a whole card, clear parts too, so a surface that adds its light (flames, sparks, water) lays its own through [mist.gdshaderinc](../game/art/mist.gdshaderinc). Without it a campfire in a snowstorm was a white square. `tests/weather.gd` checks that new ones do the same.
 
-**Arguments** for solo play and a development server: `season=winter` or `season=wolf`, `weather=clear|fair|cloudy|drizzle|storm`, `snow=30` and `cold=8`. A production server ignores the last three, and nothing sent over the network can set any of them.
+**Arguments** for solo play and a development server: `season=winter` or `season=wolf`, `weather=clear|fair|cloudy|drizzle|storm|thunder`, `snow=30` and `cold=8`. A production server ignores the last three, and nothing sent over the network can set any of them.
+
+## 0.59.2 · Puddles and thunder
+
+Protocol 53, archive still 15, no tile changed. `S_WEATHER` ends with one more byte, how thundery it is.
+
+- **Which storms.** `storm_in()` in [weather.gd](../game/weather.gd) marks some of the stronger summer storms, and `sky()` lets the thunder come and go in them by the hour. Clients are told only the present moment.
+- **Which strikes.** [thunder.gd](../game/thunder.gd) cuts the shared clock into stretches of 11 seconds. Each has at most one strike, in its first half, so no two are within 5.5 seconds. Moment and place come from a public sum of the stretch's number. Clients agree without a message, and nothing is given away about later storms. Places repeat every 3 km, so there is always one within hearing.
+- **The flash.** `skies.flash` is one swell and one fading. `daylight.gd` `struck()` adds it to the sky's light before a roof or rock takes its share. [shafts.gdshader](../game/world/pieces/shafts.gdshader) lets it in at every window, whichever way the sun stands. `picture/lightning` in the profile turns it off.
+- **Puddles.** `puddle_bed` and `puddle_edge` are written twice, in [weather.gdshaderinc](../game/art/weather.gdshaderinc) for the ground and in [skies.gd](../game/skies.gd) for feet, and `tests/thunder.gd` fails if they differ. They use the whole-number pattern the cloud shadows do, so a card and the code agree. The mirror is the sky's own colours (`mirrored_sky`), not the screen read back.
+- **Splashes.** One MultiMesh of 48, moved in [splash.gdshader](../game/art/splash.gdshader), laid by the same strides that leave prints in snow.
+
+## 0.59.2 · What stands under a roof
+
+Protocol 53, archive still 15. 0.59 only knew one roof, the mayor's house, because `open_sky` asked for a floor plan. Now [roofs.gd](../game/world/roofs.gd) lists dry boxes for every prop with room to stand under it. [How to add one](workshop.md#under-a-roof).
+
+- **Baked.** Each tile that has any gets a `roofs` list in world places: `[east, north, width axis east, north, half width, half length, dry below]`. 23 of 951 tiles do. It is part of the tile check, so server and clients agree. A prop's entry is one of the tile's inputs, so changing it rebakes only the tiles that use it.
+- **The rule.** `map.roofed(place)`. Through it `motion.gd` `open_sky()` keeps rain off torches, and `snowed()` returns nothing, so there is no wading, no sliding, no prints and no path. Prediction stays exact, since both ends read the same boxes.
+- **The picture.** [roofed.gdshaderinc](../game/art/roofed.gdshaderinc) is shared by the ground, the snow on things and what falls. The first two are told only of their own tile's boxes. What falls is told of the nearest within 40 m, again every 4 m. A tile without any keeps the shared snow material and skips the loop.
+- **Two numbers where there was one.** `skies.open` is whether they are under the sky, for sound and torches. `skies.air` is how much of what falls is seen: all of it from under a tent, none from inside a house, a cave or below deck.
+
+## 0.58 · Inside, the outside is hidden
+
+Client only, in the taverns, the mayor's house and aboard the Marigold. One message says a little more (below). [How to use it](workshop.md#indoors).
+
+- [walk_in.gd](../game/world/pieces/walk_in.gd) turns the traveller's place into `amount`, 0 in the street to 1 inside, and registers with the stream as `stream.house` while it is above nothing. It clears itself if its tile is freed.
+- `coast.gd` hands that on each frame: to `daylight.gd` and `lamps.gd` as `housed`, and to `ambient.gd`. Creatures, residents and other travellers ask `stream.hides(place)` before they are drawn. The server is not told and decides everything as before.
+- The sun is stopped by a second copy of the house that casts shadow and is never seen. Its shader leaves out whatever lies between the sun and a window or door, using the `air_toward` direction `daylight.gd` already shares. The room adds no lamp with shadows.
+- **Aboard,** `voyage.gd` does the coast's part: `ship.closed` stands in for `housed`. The hour at sea is the ship's own (`HOURS`, `due()`). It catches up with the story in the hold and as the sun goes down.
+- **The hour ashore.** `S_VOYAGE` now also carries the world's `hour` and `moon`, since nobody at sea gets snapshots. `clock.gd` `follow()` keeps time from there. Someone still aboard is also sent the weather, for the hour in port.
 
 ## 0.58 · The passage
 

@@ -23,6 +23,7 @@ var age := 0.0
 var zoom := 18.0
 # Rotate only presentation and steering. Saved positions and facing stay in world space.
 const VIEWS := [0,30,45]
+var swing := 0.0          # degrees the camera is turned besides, for a scene (voyage/voyage.gd)
 var view_index := 1
 
 const Wardrobe = preload("res://wardrobe.gd")
@@ -764,6 +765,10 @@ func set_readout(on: bool):
 	debug = on
 	keep_setting("readout",on)
 
+func set_lightning(on: bool):
+	skies.flashes = on
+	keep_setting("lightning",on)
+
 # A game shown inside the editor's own window cannot fill the screen.
 func may_fill_screen() -> bool:
 	return not Engine.is_embedded_in_editor()
@@ -788,6 +793,8 @@ func recall_settings():
 	file.load(Profile.FILE)
 	view_index = maxi(0,VIEWS.find(file.get_value("picture","view",VIEWS[view_index])))
 	debug = str(file.get_value("picture","readout",false))=="true"
+	if skies:
+		skies.flashes = str(file.get_value("picture","lightning",true))!="false"
 	if str(file.get_value("picture","full_screen",false))=="true" and may_fill_screen():
 		get_window().mode = Window.MODE_FULLSCREEN
 
@@ -1139,7 +1146,7 @@ func show_creatures(dt: float):
 		return
 	var seen := {}
 	for animal in in_sight():
-		if animal.hidden or motion.point.distance_squared_to(doorway.seen(animal.point) if doorway else animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
+		if animal.hidden or stream and stream.hides(animal.point) or motion.point.distance_squared_to(doorway.seen(animal.point) if doorway else animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
 			continue
 		if animal.health<=0 and animal.dead_time>=1.0:
 			continue
@@ -1217,7 +1224,7 @@ func present(travel: Vector2, dt: float):
 	if not net:
 		var patient = fight.care.practice_patient
 		neighbors.sella_glow = patient.player.mending if patient else 0.0
-	neighbors.animate(motion.point,dt)
+	neighbors.animate(motion.point,dt,stream)
 	for b in bundles:
 		b.marker.visible = motion.storey==0
 	if helper:
@@ -1303,17 +1310,18 @@ func place_camera(focus: Vector3):
 	if vista and vista.lift>0:
 		# On high ground the camera sits lower behind the traveller and
 		# looks further up, toward the horizon (vista.gd).
-		camera.rotation_degrees = Vector3(-vista.gaze(),VIEWS[view_index],0)
-		var boom := Basis.from_euler(Vector3(deg_to_rad(-vista.boom()),deg_to_rad(VIEWS[view_index]),0))
+		camera.rotation_degrees = Vector3(-vista.gaze(),VIEWS[view_index]+swing,0)
+		var boom := Basis.from_euler(Vector3(deg_to_rad(-vista.boom()),deg_to_rad(VIEWS[view_index]+swing),0))
 		camera.position = focus + Vector3.UP*.85 + boom.z * back * vista.pull()
 	else:
-		camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
+		camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index]+swing,0)
 		camera.position = focus + Vector3.UP*.85 + camera.basis.z * back
 
 func _process(dt: float):
 	if voyage:
-		if not net:
-			clock.advance()
+		# Online nobody at sea is told the hour as others are. They were told it
+		# once, as they came aboard, and keep their own count of it.
+		clock.advance()
 		voyage.frame(dt)
 		return
 	if light and not (net and net.name=="Host"):
@@ -1332,6 +1340,9 @@ func _process(dt: float):
 			light.shelter = 1.0
 		light.shelter = move_toward(light.shelter,roof,dt*1.5)
 		lamps.shelter = light.shelter
+		light.housed = stream.housed() if stream else 0.0
+		lamps.housed = light.housed
+		lamps.house = stream.house if stream else null
 		skies.advance(dt)
 		skies.signs.advance(clock.hour,clock.moon,skies.cloud,skies.fall,vista.lift if not below else 0.0,dt)
 		light.advance(clock.hour,dt)
@@ -1343,6 +1354,7 @@ func _process(dt: float):
 		lamps.advance(clock.hour,hero.position,dt)
 		if not closed:
 			meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
+			ambient.house = lamps.house
 			ambient.turned = weather.leaves(weather.day)
 			ambient.cold = weather.warmth<9.0 or skies.fall>.05
 			ambient.advance(motion.point,clock.hour,dt)
@@ -1604,7 +1616,9 @@ func find_prompt(b) -> String:
 	return "%s   ·   for those who fought   ·   %d s" % [title,b.find[2]]
 
 func nearby_resident() -> String:
-	return Residents.nearest(motion.point) if motion.storey==0 else ""
+	var id := Residents.nearest(motion.point) if motion.storey==0 else ""
+	# Nobody indoors speaks to someone hidden behind the wall.
+	return "" if id and stream and stream.hides(Residents.PEOPLE[id].place) else id
 
 # Still near enough to whoever is speaking (residents.gd LEASH). Further off
 # than that, the conversation closes by itself and you go on your way.

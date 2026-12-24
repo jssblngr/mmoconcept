@@ -83,10 +83,14 @@ const WEATHER := {
 	"bed_rain":[["bed_rain"],-17.0,0.0,"bed"],
 	"bed_blow":[["bed_blow"],-19.0,0.0,"bed"],
 	"step_snow":[["step_snow_1","step_snow_2","step_snow_3","step_snow_4"],-22.0,1.2,"step"],
+	"step_wet":[["step_wet_1","step_wet_2","step_wet_3","step_wet_4"],-21.0,1.5,"step"],
+	"thunder_near":[["thunder_near_1","thunder_near_2"],-5.0,1.0,"spot"],
+	"thunder_far":[["thunder_far_1","thunder_far_2","thunder_far_3"],-9.0,1.5,"spot"],
 	"ice_groan":[["ice_groan_1","ice_groan_2","ice_groan_3"],-16.0,1.5,"place"],
 	"ice_crack":[["ice_crack_1","ice_crack_2","ice_crack_3","ice_crack_4"],-14.0,2.0,"place"],
 	"ice_break":[["ice_break"],-13.0,0.0,"place"],
 }
+const CLOSE := 700.0        # metres within which thunder cracks before it rolls
 # A lake's ice before it goes. The server's words start it (weather.gd GROANS and
 # CRACKS): only it knows. [seconds it goes on for, between one sound and the next]
 const Weather = preload("res://weather.gd")
@@ -303,6 +307,8 @@ func surface(p: Vector2) -> String:
 		return "snow"
 	if map.on_boards(p):
 		return "wood"
+	if coast.get("skies") and coast.skies.puddle_at(p,coast.motion.storey)>0:
+		return "wet"
 	match map.kind_at(p):
 		Ground.COBBLES: return "stone"
 		Ground.DECK: return "wood"
@@ -362,10 +368,21 @@ func weathered(gains: Dictionary) -> Dictionary:
 	gains.bed_country *= 1.0-.5*snow
 	return gains
 
-# Under rock the open country is left at the mouth.
+# Thunder, when it gets here: less the farther off it struck, and less again
+# through walls, below deck and under rock.
+func thunder():
+	if not coast.get("skies"):
+		return
+	for far in coast.skies.claps():
+		var walls: float = 6.0*(1.0-coast.skies.open)+22.0*under_rock()+(7.0 if coast.motion.storey<0 else 0.0)
+		play("thunder_near" if far<CLOSE else "thunder_far",null,-11.0*clampf((far-100.0)/2000.0,0,1)-walls)
+
+# Under rock the open country is left at the mouth, and most of the sea on deck.
 func muffled(gains: Dictionary) -> Dictionary:
 	for id in gains:
 		gains[id] *= 1.0-.9*under_rock()
+		if coast.voyage and coast.voyage.ship:
+			gains[id] *= 1.0-.65*coast.voyage.ship.closed
 	return gains
 
 # How much rock is over the listener, 0 to 1.
@@ -440,6 +457,7 @@ func place_listener():
 
 func observe(dt: float):
 	frame += 1
+	thunder()
 	var f = coast.fight
 	# The ship's while aboard, the world's once ashore (voyage.gd swaps them).
 	map = coast.motion.map

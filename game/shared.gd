@@ -368,6 +368,11 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			phase = "voyage"
 			timeout = 0
 			sailing = data.voyage
+			if data.has("hour") and data.has("moon"):
+				coast.clock.follow(float(data.hour),float(data.moon))
+			else:
+				# A server from before it said. Its clock is this one's, as a rule.
+				coast.clock.running = true
 			told = 0.0
 			gate.hide_gate()
 			lobby.status("")

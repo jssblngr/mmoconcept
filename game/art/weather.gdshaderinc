@@ -96,6 +96,23 @@ float drips(vec2 p, float rain) {
 	return smoothstep(.055, .0, ring) * (1. - age) * step(cloud_draw(cell + floor(turn)), rain * 1.1);
 }
 
+// ------------------------------------------------------------ puddles
+
+// How low the ground lies, for water to stand in: hollows a few strides wide,
+// more of them in some places than in others. No height tells of them, they are
+// made up here and in skies.gd the same way, so that a foot splashes where the
+// water is seen. Turned, or their edges would follow the grid of the noise.
+float puddle_bed(vec2 xz) {
+	vec2 p = vec2(xz.x * .82 + xz.y * .57, xz.y * .82 - xz.x * .57);
+	return cloud_noise(p / 2.9) * .52 + cloud_noise(p / 1.3 + 31.) * .20 + cloud_noise(p / 26. + 7.) * .28;
+}
+
+// Where the water comes to: the wetter the lower, so they fill from the middle
+// and dry from the edge, and the last are the deepest.
+float puddle_edge(float wet_) {
+	return mix(.84, .635, pow(clamp(wet_ * 1.06 - .06, 0., 1.), .6));
+}
+
 // ------------------------------------------------------------ ice
 
 global uniform vec4 ice_low;     // centimetres of ice along the shore of a lake

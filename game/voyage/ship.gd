@@ -10,6 +10,10 @@ extends Node3D
 # lifted away as roofs are ashore, the walls between the eye and the room drop to
 # knee height, and lamps do most of the lighting. show_from() decides, from where
 # the traveller stands.
+#
+# Nobody below sees the water (creator): it is there to be come up to. The rooms
+# are shut in by a dark as houses ashore are (world/pieces/walk_in.gd), and what
+# daylight there is falls in at the portholes. The hold has none.
 
 const Plan = preload("res://voyage/plan.gd")
 const Forge = preload("res://world/pieces/forge.gd")
@@ -17,6 +21,7 @@ const Jetty = preload("res://world/pieces/jetty.gd")
 const SHIP := preload("res://voyage/ship.gdshader")
 const SAIL := preload("res://voyage/sail.gdshader")
 const GRAIN := preload("res://world/grain.tres")
+const WalkIn = preload("res://world/pieces/walk_in.gd")
 
 const DECK := Plan.DECK
 const LOWER := Plan.LOWER
@@ -63,6 +68,14 @@ var wash: ShaderMaterial
 var bell: Node3D
 var wheel: Node3D
 var way := 1.0               # 1 under way, 0 at her berth
+var foam: MeshInstance3D
+var closed := 0.0            # how far the water is hidden, 0 to 1
+var lean := 0.0              # how far she rolls just now: the light slides about the floor
+var curtain: MeshInstance3D
+var roofing: MeshInstance3D  # her shut hull, drawn into the shadows only
+var shafts: MeshInstance3D
+var panes: StandardMaterial3D # the portholes from inside
+var openings := []           # and where the light comes in at them
 
 static func at(e: float,n: float,y: float) -> Vector3:
 	return Vector3(e,y,-n)
@@ -94,11 +107,13 @@ func build(plan_: Plan):
 	berths()
 	hang_up()
 	lights()
+	shut_in()
 	set_way(1.0)
 
 func place(plan_: Plan):
 	plan = plan_
 	position = Vector3(plan.at.x,0,-plan.at.y)
+	curtain.material_override.set_shader_parameter("to_house",Projection(Transform3D(Basis.IDENTITY,position).affine_inverse()))
 
 # ---------------------------------------------------------------- small helpers
 
@@ -393,6 +408,7 @@ func white_water():
 	wash.render_priority = 1
 	var m := MeshInstance3D.new()
 	m.name = "WhiteWater"
+	foam = m
 	m.mesh = f.commit()
 	m.material_override = wash
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -756,10 +772,13 @@ const ROSE := [Color("c49a88"),Color("bb917f"),Color("cda593")]
 # The two washrooms are told apart by their doors, their mats and their walls.
 const LEAVES := {"men": Color("2c5068"), "women": Color("8a4660")}
 
+# How far along her the portholes of the middle floor are, seen from inside.
+const PORTHOLES := [-18.2,-14.6,-10.2,-6.4,-3.4,-.4,11.6,15.0]
+
 func below_decks():
 	# From stern to bow on the middle floor: how each space is lined.
 	var spaces := [[Plan.AFT,Plan.CABINS,TEAL],[Plan.CABINS,Plan.LOBBY,BARE],[Plan.LOBBY,Plan.MESS,OCHRE],[Plan.MESS,Plan.FORE,BARE]]
-	line_with(spaces,LOWER,under,[-18.2,-14.6,-10.2,-6.4,-3.4,-.4,11.6,15.0],[Plan.HATCH])
+	line_with(spaces,LOWER,under,PORTHOLES,[Plan.HATCH])
 	line_with([[Plan.HOLD_AFT,-.5,ROUGH],[-.5,9.0,ROUGH],[9.0,Plan.FORE,ROUGH]],BILGE,hold,[],[])
 	# Each wall across, by what its south face looks into.
 	wall("aft","n",Plan.AFT,[],[[-5.1,5.1,ROUGH]])
@@ -820,7 +839,8 @@ func line_with(spaces: Array,floor_: float,parent: Node3D,holes: Array,wells: Ar
 				porthole(lining,lit,Vector3(-inner(hole,floor_)+.09,floor_+1.52,-hole),Vector3.RIGHT)
 		put(lining,parent,null,"Lining")
 	if holes:
-		put(lit,parent,shine(Color("bfe3ea"),.62),"Portholes")
+		panes = shine(Color("bfe3ea"),.62)
+		put(lit,parent,panes,"Portholes")
 	# The near side of the hull is only ever seen cut down.
 	var near = forge(54)
 	var last: float = spaces.back()[1]
@@ -1484,6 +1504,97 @@ func lamp(p: Vector3,strength: float,reach: float,floor_: int):
 	add_child(l)
 	lamps.append([l,strength,floor_])
 
+# ---------------------------------------------------------------- shut in
+
+# A plain hull with its deck on, for the sun to be kept out by: whatever stands
+# between the light and a porthole is left out of it (roofing.gdshader).
+func shut_in():
+	var mesh := SurfaceTool.new()
+	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var quad := func(a: Vector3,b: Vector3,c: Vector3,d: Vector3):
+		for p in [a,b,c,a,c,d]:
+			mesh.add_vertex(p)
+	var rim := func(n: float,y: float) -> float: return side(n,y)+.06
+	var top_ := DECK+.05
+	for i in 40:
+		var a := lerpf(Plan.STERN-.1,Plan.BOW+.6,i/40.0)
+		var b := lerpf(Plan.STERN-.1,Plan.BOW+.6,(i+1)/40.0)
+		quad.call(at(-rim.call(a,top_),a,top_),at(-rim.call(b,top_),b,top_),at(rim.call(b,top_),b,top_),at(rim.call(a,top_),a,top_))
+		for which in [-1,1]:
+			for h in [[-.5,LOWER],[LOWER,top_]]:
+				quad.call(at(which*rim.call(a,h[0]),a,h[0]),at(which*rim.call(b,h[0]),b,h[0]),at(which*rim.call(b,h[1]),b,h[1]),at(which*rim.call(a,h[1]),a,h[1]))
+	var aft := Plan.STERN-.1
+	quad.call(at(-rim.call(aft,LOWER),aft,-.5),at(rim.call(aft,LOWER),aft,-.5),at(rim.call(aft,LOWER),aft,top_),at(-rim.call(aft,LOWER),aft,top_))
+	var places := PackedVector4Array()
+	var sizes := PackedVector4Array()
+	for which in [-1,1]:
+		# One for the barber as well, who has a wall of glass where the others are.
+		for n in PORTHOLES+([6.0] if which==1 else []):
+			places.append(Vector4(which*(side(n,LOWER+1.5)+.06),LOWER+1.52,-n,1))
+			# Drawn a little larger than life, or they would hardly tell.
+			sizes.append(Vector4(.32,.32,.32,1))
+	for i in 5:
+		places.append(Vector4((i-2)*1.72,LOWER+1.72,-aft,0))
+		sizes.append(Vector4(.50,.48,.48,0))
+	openings = [places,sizes]
+	roofing = MeshInstance3D.new()
+	roofing.name = "Roofing"
+	roofing.mesh = mesh.commit()
+	roofing.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	roofing.material_override = WalkIn.made("res://world/pieces/roofing.gdshader",{"window_at":places,"window_size":sizes,"bar":.0,"thick":Vector3(0,0,-1000)})
+	add_child(roofing)
+	shafts = MeshInstance3D.new()
+	shafts.name = "Shafts"
+	shafts.mesh = WalkIn.shaft_mesh(openings,LOWER)
+	shafts.position.y = LOWER
+	shafts.material_override = WalkIn.made("res://world/pieces/shafts.gdshader",{"inside":Vector2(Plan.BEAM,-Plan.STERN),"gain":.26,"amount":1.0})
+	shafts.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shafts.custom_aabb = AABB(Vector3(-8,0,-24),Vector3(16,4,48))
+	add_child(shafts)
+	curtain = MeshInstance3D.new()
+	curtain.name = "Curtain"
+	curtain.mesh = QuadMesh.new()
+	curtain.mesh.size = Vector2(2,2)
+	curtain.custom_aabb = AABB(Vector3.ONE*-200,Vector3.ONE*400)
+	curtain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	curtain.material_override = WalkIn.made("res://world/pieces/house_curtain.gdshader",{"hull":Vector4(Plan.STERN,Plan.BOW+.6,Plan.BEAM,6.0),"inside":Vector2(.15,.10),"door_count":0,"ajar":0.0})
+	curtain.material_override.render_priority = 127
+	add_child(curtain)
+	place(plan)
+
+# How far the water is hidden from someone on this floor, whose feet are this
+# high. It opens over the last steps of the stair, as they climb out into it.
+static func shut(storey: int,height: float) -> float:
+	return smoothstep(DECK-.12,DECK-Plan.RISE*.5,height) if storey==Plan.ABOVE else 1.0
+
+# From a dim room to a deck in the sun in one step would be a flash (walk_in.gd
+# dip). From the middle floor to the hold it is only one dim room to another, but
+# goes the same way.
+static func dip(height: float) -> float:
+	return WalkIn.dip(clampf((height-(LOWER if height>LOWER else BILGE))/Plan.RISE,0.0,1.0))
+
+func shade(storey: int,height: float,at_: Vector2):
+	closed = shut(storey,height)
+	curtain.visible = closed>0
+	foam.visible = closed<1
+	roofing.visible = storey!=Plan.ABOVE
+	shafts.visible = storey==Plan.BELOW
+	var veil: ShaderMaterial = curtain.material_override
+	veil.set_shader_parameter("amount",closed)
+	veil.set_shader_parameter("whole",dip(height))
+	veil.set_shader_parameter("stands",Vector3(at_.x,height+.9,-at_.y))
+	veil.set_shader_parameter("feet",height)
+	veil.set_shader_parameter("base",[BILGE,LOWER,DECK][storey])
+	roofing.material_override.set_shader_parameter("windows",openings[0].size() if storey==Plan.BELOW else 0)
+	for look in [roofing.material_override,shafts.material_override]:
+		look.set_shader_parameter("sway",Vector2(lean,0))
+
+# The portholes show the sky there is, and none at night.
+func glaze(sky: Color,dark: float):
+	panes.emission = sky.lerp(Color("bfe3ea"),.35*(1.0-dark))
+	panes.albedo_color = panes.emission.darkened(.45)
+	panes.emission_energy_multiplier = lerpf(.62,.22,dark)
+
 # ---------------------------------------------------------------- each frame
 
 func hang_cloak(there: bool):
@@ -1517,6 +1628,7 @@ func show_from(p: Vector2,height: float,storey: int,dark: float,dt: float):
 	downward.visible = storey!=Plan.ABOVE
 	# Seen down the hatch by whoever is near it.
 	hold.visible = storey==Plan.HOLD or storey==Plan.BELOW and q.y>Plan.MESS
+	shade(storey,height,q)
 	var down := storey!=Plan.ABOVE
 	var feet := Vector3(p.x,height,-p.y)
 	for look in soft:
@@ -1539,7 +1651,7 @@ func show_from(p: Vector2,height: float,storey: int,dark: float,dt: float):
 	for l in lamps:
 		l[0].visible = l[2]==storey and (down or dark>.03)
 		if l[0].visible:
-			l[0].light_energy = l[1]*(1.0 if down else dark)*(1.0+.04*sin(Time.get_ticks_msec()*.004+l[0].position.z*3.0))
+			l[0].light_energy = l[1]*(1.3 if down else dark)*(1.0+.04*sin(Time.get_ticks_msec()*.004+l[0].position.z*3.0))
 	var t := Time.get_ticks_msec()*.001
 	bell.rotation.z = .10*sin(t*1.1)*way
 	wheel.rotation.z = (.35*sin(t*.31)+.16*sin(t*.83))*way

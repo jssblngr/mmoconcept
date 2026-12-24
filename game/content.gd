@@ -191,7 +191,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 
 # The passage from the mainland (0.58): words, how many rats and what the
 # captain pays. Everything the game says must be there; names are filled in.
-const VOYAGE := {"captain":["name","title","look","early","task","yes","how","learn","given","waiting","done","thanks","rest","port","hooded","jokes","asks"],
+const VOYAGE := {"captain":["name","title","look","early","task","yes","how","learn","given","waiting","done","thanks","sunset","rest","port","hooded","jokes","asks"],
 	"barber":["name","title","body","early","hello","trim","style","later","done","again","hooded","jokes","asks"],
 	"choices":["yes","switch","sure","unsure","wonder","closet","bye"],"washroom":["men","women","hello","wash","done","again","other","leave"],
 	"closet":["title","empty","hello","wear","on","worn","hang","off","leave"],
@@ -205,7 +205,7 @@ const VOYAGERS := ["human","elf","dwarf","halfling","zo","thoom","fen"]
 const NUMBERS := ["no","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"]
 
 static func build_voyage(c: Checker,source: Dictionary,names) -> Dictionary:
-	c.only(source,["about","ship","rats","pay","people","sleep","welcome"]+VOYAGE.keys(),"the file")
+	c.only(source,["about","ship","rats","pay","people","deck","sleep","welcome"]+VOYAGE.keys(),"the file")
 	var out := {"ship":c.text(source,"ship","the file"),"rats":clampi(c.whole(source,"rats","the file",1),1,12),"pay":c.whole(source,"pay","the file",0)}
 	if source.get("rats") is float and source.rats>12:
 		c.say("rats: twelve is plenty.")
@@ -236,6 +236,11 @@ static func build_voyage(c: Checker,source: Dictionary,names) -> Dictionary:
 		var jokes = part.get("jokes")
 		if not jokes is Dictionary or not BUILDS.all(func(build): return jokes.get(build) is String):
 			c.say("%s: jokes needs a line each for %s." % [part.get("name","someone"),", ".join(BUILDS)])
+	# What the captain says at the rail is timed, a line to each quarter of it.
+	if not out.captain.get("sunset") is Array or out.captain.sunset.size()!=4 or not out.captain.sunset.all(func(line): return line is String):
+		c.say("captain: sunset needs four lines.")
+		out.captain.sunset = ["","","",""]
+	out["deck"] = filled(c,c.text(source,"deck","the file"),known,"deck")
 	out["sleep"] = filled(c,source.get("sleep",[]),known,"sleep")
 	out["welcome"] = filled(c,c.text(source,"welcome","the file"),known,"welcome")
 	return out

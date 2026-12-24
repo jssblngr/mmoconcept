@@ -53,6 +53,7 @@ func sky(which: String):
 	coast.weather.held = which
 	coast.weather.follow(coast.clock)
 	coast.weather.tell(coast.weather.day)
+	coast.weather.soak()
 
 func snow(deep: float):
 	coast.weather.lay(deep)
@@ -139,9 +140,9 @@ func _draw():
 		row("Month" if half==0 else "",y,items,each)
 		y += 34
 	y += 8
-	each = float(WIDE-LEFT*2-NAMES)/6
+	each = float(WIDE-LEFT*2-NAMES)/7
 	row("Sky",y,[["As it comes",sky.bind(""),weather.held==""],["Clear",sky.bind("clear"),weather.held=="clear"],["Fair",sky.bind("fair"),weather.held=="fair"],
-		["Cloudy",sky.bind("cloudy"),weather.held=="cloudy"],["Drizzle",sky.bind("drizzle"),weather.held=="drizzle"],["Storm",sky.bind("storm"),weather.held=="storm"]],each)
+		["Cloudy",sky.bind("cloudy"),weather.held=="cloudy"],["Drizzle",sky.bind("drizzle"),weather.held=="drizzle"],["Storm",sky.bind("storm"),weather.held=="storm"],["Thunder",sky.bind("thunder"),weather.held=="thunder"]],each)
 	y += 42
 	each = float(WIDE-LEFT*2-NAMES)/4
 	row("Snow lying",y,[["Sweep it away",snow.bind(0.0)],["10 cm",snow.bind(10.0)],["30 cm",snow.bind(30.0)],["60 cm",snow.bind(60.0)]],each)

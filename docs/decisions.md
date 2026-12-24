@@ -764,6 +764,54 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
+## Inside, the outside is hidden
+
+**Creator direction (24 December).** Nobody inside a building should see outside. Light comes in at the windows, and the change is smooth, as at the cave. This replaces the tavern's earlier rule that the street stays visible through both exits. The tavern was the trial.
+
+**Choices made in answering it (prototype tuning).**
+
+- **A warm dark, not black.** The cave is meant to frighten. A tavern should feel like shelter.
+- **The dark follows the traveller's place, not a timer.** At a full run the room takes about a second and a half to cross. A timed fade would blink.
+- **Three metres of street stay visible at each door.** It shows the way out in a dark screen, and who or what is coming in.
+- **Real light through the real windows.** The roof still stops the sun, and the openings are where the model has glass. The first idea was light painted on the floor. This way it moves with the hour, falls on people too, and uses the shadow the game already draws.
+- **The awnings throw no shade while the roof is lifted.** Otherwise the doorways would be dark all day.
+- **People and creatures in the street can be heard, not seen.** Nothing about the rules changes. A creature can still come in, and shows from the doorstep.
+
+**Where it came from (creator, 24 December).** A playtester thought the building moved while in its basement. It was the perspective: the street stays drawn around the cellar at its own height. The creator likes losing sight of the surroundings for its own sake, for being "immersed inside the building", and wants buildings made this way from now on. It also spares a large, castle-like building the question of how the ground shows above or below its floors.
+
+**To decide.** Whether losing sight of the street is worth it when a friend waits outside or something follows you.
+
+**The mayor's house and the Marigold (creator, 24 December).** "Do both the mayors house and then boat together next." The boat was the creator's idea: hide the sea below, so that stepping out on deck the first time gives "a bit of a 'wow' moment", and have the traveller look out at a sunset before they are sent back to bed.
+
+**Nobody aboard says when they will land (creator).** The crossing may be scripted, but the arrival is at the server's hour, so the captain "shouldn't estimate when we arrive what the time will look like". `tests/voyage.gd` looks for such promises in everything said aboard.
+
+**Choices made in answering it (prototype tuning).**
+
+- **On stairs the dark follows the climb, not a timer.** Half way up, where one floor gives way to the next, only the traveller is lit. On the ship the deck and the sea then come up together over the last steps.
+- **They still know they are at sea.** The view rolls a little more below than on deck, the light from the portholes slides about the floor, timbers creak.
+- **The day passes in the hold,** where there is no daylight to see it by. The captain says so.
+- **The sunset is not a stage of the crossing.** By the time it plays, the save already says they are off to bed. The server has nothing new to check, and leaving in the middle loses only the view.
+- **The camera is taken for the sunset, and only then.** It is the outlook camera from the bluffs, turned to the sun from any of the three views. Any key that closes a window gives it back.
+- **The first land shows off the bow at the sunset.** The ship was moved some 50 m north for it. From the old spot the edge of the world's tiles showed on the water.
+- **Newcomers may now land at night.** That follows from landing at the server's hour. The deck lanterns and the pier's lights meet them.
+
+**Snow and rain stop at a roof (creator, 24 December).** "Fix the snow falling inside buildings and other things (tents, etc)."
+
+- **It is a rule, not a picture (prototype tuning).** Hiding the flakes would have been cheaper, but a torch would still have gone out inside a tavern. So the server knows the roofs too, which is why host and players update together.
+- **Boxes written by hand, not worked out from the models.** Measuring each roof triangle by triangle would call every eave and branch a shelter. A test measures them instead, and asks for a line when a new prop has room underneath.
+- **It is always fair at sea.** Newcomers are promised a sunset. The world's weather meets them at the pier.
+
+**Puddles and summer thunder (creator, 24 December).** "What if rain added some random mud puddles in some places?" And "lightning flashes and thunder for some summer storm systems". The answer, agreed before it was built:
+
+- **Puddles** in the same places for everyone, mostly in road ruts and hollows, filling as it rains and drying after. 0.59 already drew some, but they looked like dark stains. Looks and a splash underfoot only. They slow nobody.
+- **Thunder** in some summer storms, not all. Everyone sees the same flash, worked out from the shared clock, and thunder follows by distance. It shows at the windows indoors. Lightning hurts nobody. Flashes are soft and single, with a setting to turn them off, because flashing light can harm some players.
+- **They show more sky than real puddles would (prototype tuning).** Seen from so high up, true water is nearly black, and looked like tar.
+- **A flash stays under half of daylight (prototype tuning).** The first try turned midnight into noon. The nearest strike now gives a blue dusk for a moment, and most are fainter.
+- **No bolt is drawn in the sky.** The camera looks down, so it would hardly ever be seen.
+- **Thunder needed the server, puddles did not.** Which storms have it follows from the number the server keeps to itself. That one byte is why host and players update together again.
+
+**To decide.** Whether a first landing at midnight is worth having. If not, the gentlest fix is more light on the pier, not another clock.
+
 ## 0.59.1 · Keep running
 
 **Creator direction, 24 December.** "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying. If you're talking to someone and stray too far away from them, the dialog could auto close and you keep moving." And: "run up behind another player, pull them to swap positions, and keep right on truckin'!"
@@ -989,7 +1037,7 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 | Weather | Random. Some winters have little snow, some several storms, and summers can be dry or wet. The server decides it for everyone. |
 | Spring | "Early spring trees should just have buds." Evergreens keep their needles all winter. |
 | A thaw under somebody | They are moved to the nearest shore, "rescued by a mysterious force". It must hold for very large lakes, and for whoever logs off on the ice or on an island in it. |
-| Before a thaw | "Add a creaking warning before it melts." To consider: a penalty. |
+| Before a thaw | "Add a creaking warning before it melts." A penalty was to be considered. The small one below went to `main` with it, at the creator's word, to be tried. |
 | Wind | Left to the engineer, but it shouldn’t affect movement or play. Here it only slants what falls. |
 
 **Nobody tells players any of this.** No page, resident or guide names a month or mentions the figures. The solo panel does, because it is a tool for testing. Keep it out of shared play.

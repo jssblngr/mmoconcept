@@ -9,6 +9,7 @@ const NORTH := Vector2(0,1)
 class Viewer extends Node3D:
 	var point: Vector2
 	var level := 0
+	var house
 	func focus_storey() -> int:
 		return level
 	var map

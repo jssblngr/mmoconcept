@@ -154,6 +154,7 @@ func act(pair: Array):
 		"screen": coast.set_full_screen(pair[1])
 		"view": coast.set_view(pair[1])
 		"readout": coast.set_readout(pair[1])
+		"lightning": coast.set_lightning(pair[1])
 		"travelers": coast.net.return_to_select()
 		"quit":
 			if asked:
@@ -221,8 +222,10 @@ func draw_settings():
 	choice(254,"view",[[0,"North up"],[1,"30°"],[2,"45°"]],coast.view_index)
 	row(300,"Frame rate and position","F3")
 	choice(300,"readout",SWITCH,coast.debug)
-	caption("Leaving",LEFT,370,ACROSS)
-	var y := 378.0
+	row(346,"Lightning flashes","Off leaves the thunder")
+	choice(346,"lightning",SWITCH,coast.skies.flashes)
+	caption("Leaving",LEFT,416,ACROSS)
+	var y := 424.0
 	var where := Rect2(WIDE-LEFT-PICK,0,PICK-6,30)
 	if coast.net:
 		row(y,"Another traveler","F6")

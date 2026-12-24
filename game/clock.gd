@@ -85,6 +85,19 @@ func advance():
 		moon = moon_at(now)
 		day = day_at(now)
 
+# Keep time with another machine's clock, which has just said what hour it is and
+# how old the moon (0.58). The moon's age has the hour in it. Where the two do
+# not agree, that clock is being held, and so is this one.
+func follow(h: float,age: float):
+	var told := fposmod(age,1.0)*24.0
+	running = absf(fposmod(h-told+12.0,24.0)-12.0)<.1
+	hour = h
+	moon = age
+	if running:
+		# The nearest way round: a second behind is not a month ahead.
+		ahead = wrapf(age-moon_at(Time.get_unix_time_from_system()),-MONTH*.5,MONTH*.5)*DAY
+		advance()
+
 func skip(hours: float):
 	if running:
 		ahead += hours/24.0*DAY

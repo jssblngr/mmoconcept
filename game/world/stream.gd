@@ -31,6 +31,9 @@ var far := 0.0
 # Rock over the traveller's head, by the cave it belongs to: 0 to 1
 # (world/pieces/cave.gd). daylight.gd and lamps.gd go by the most of them.
 var roofs := {}
+# The house the viewer is inside of, or in the doorway of (world/pieces/
+# walk_in.gd), if it is one that hides the street.
+var house: Node3D
 var _clock := 0.0
 
 func _ready():
@@ -48,6 +51,15 @@ func focus() -> Vector2:
 
 func focus_storey() -> int:
 	return coast.motion.storey
+
+# How far indoors the viewer is, 0 to 1.
+func housed() -> float:
+	return house.amount if is_instance_valid(house) else 0.0
+
+# Whether whoever stands there is out in the street that cannot be seen. They
+# go once the dark has covered them, and come back before it lifts.
+func hides(p: Vector2) -> bool:
+	return housed()>.98 and not house.shows(p)
 
 static func reach(p: Vector2,key: Vector2i) -> float:
 	var area := Rect2(Map.origin(key),Vector2.ONE*Map.TILE)
