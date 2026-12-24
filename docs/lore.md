@@ -112,7 +112,7 @@ The figures in the game are in [zodiac.json](../game/data/zodiac.json). To see t
 
 ## When nobody comes
 
-*Being worked out with the creator since 24 December. It replaces Clan Lord's departing, with its shrine to attune to and its purgatory. Nothing here is built except [the star](art/lore/new-star.jpg), which lights for today's departing.*
+*Being worked out with the creator since 24 December. It replaces Clan Lord's departing, with its shrine to attune to and its purgatory. Nothing here is on `main` except [the star](art/lore/new-star.jpg), which lights for today's departing. **Being built since the evening of 24 December** on `claude/lore-wisp`, by the creator's word: "Excited to test that. It requires the record of where you walked also. Don't worry about legacy data from existing characters, there are none that matter."*
 
 > Now and then somebody falls and nobody comes. The Earth takes the body back, which is her right, and the Moon hangs up a star. Then the Earth has a look at what she's got, thinks there's some wear left in it, and grows it again.
 >
@@ -152,7 +152,7 @@ What the creator hopes to see: ten wisps drifting into town while people are cha
 **A warm glow for each settlement you have been to,** the nearest one brightest. You pick one and go. It points to people rather than to the Earth's statue, because you can go to ground from anywhere, but help has to be found.
 - *It leads along ground you know,* back the way you came, and doesn't point straight through the mist. There always is such a way, because you walked to where you fell.
 - *A settlement you've never been to has no glow,* even if it's the nearest. You can't dream of it. So it pays to walk in at the gate when you pass, and touch the statue.
-- *Travellers from before the squares were kept* have no past. They need a fair start, for example the roads on the maps they own.
+- *Travellers from before the squares were kept* have no past, and need no fair start: "there are none that matter", says the creator.
 
 **Lost souls beyond the marsh.** Today's wisps keep within 46 metres of one spot, in the marsh, at night. Anywhere else a small light would always be a person. A few should drift further, along the edge of the Blackspruce above all. Brannoch: "the crews in the Blackspruce stopped coming back for supper." Those are the crews, and [the Sun's own knights](#the-suns-followers): decided on 24 December, and never said aloud. The deeper in, the more of them.
 
