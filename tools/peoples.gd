@@ -64,7 +64,8 @@ static func bear(p,xp: Dictionary,role: String,born: Dictionary):
 	if "ally_rate" in p:
 		# Since 0.63 the game has them.
 		p.ally_rate += more(e.Mending.heal_others,e.Mending.heal_others_limit,at,born,"Mending")
-		p.ally_cost = maxf(Training.MENDING.cheapest,Training.MENDING.spends/p.ally_rate)
+		var now: Dictionary = (Training as GDScript).get("MENDING")
+		p.ally_cost = maxf(now.cheapest,now.spends/p.ally_rate)
 	elif tried is Dictionary and tried.has("heal"):
 		p.ally_speed += more(.184,12.3,at,born,"Mending")/5.0
 	else:

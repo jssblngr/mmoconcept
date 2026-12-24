@@ -469,23 +469,23 @@ A new healer has 33 Health to give out of Spirit. If a friend is still going dow
 
 ## The cold
 
-*The creator's idea, worked out. The numbers are proposed.*
+*The creator's idea, worked out. How cold it is was decided on 24 December: "Yes, make it colder." The other numbers are proposed.*
 
 1. **Whoever uses a Moon art is cold,** for as long as it lasts and for ten minutes after. That's a tenth of a day.
-2. **While you're cold, what you learned about calling Spirit back does nothing.** It returns 0.8 a second, as on your first day. *Since anybody may learn moonlight now, I propose 0.25 instead. [Why](#moonlight)* The three seconds' wait stays.
+2. **While you're cold, what you learned about calling Spirit back does nothing.** It returns 0.25 a second, a third of what it was on your first day. *Decided. It was 0.8 at first, and then somebody who never learned to call Spirit would have lost nothing. [Why](#moonlight)* The three seconds' wait stays.
 3. **It never adds up.** Using an art again only starts the ten minutes over.
 4. **Lessons against it make it shorter,** never weaker: 9½ minutes after the first, about 6½ after 15, 4½ after 50, and never less than three. If they made it weaker, a mix would have its fast return back.
-5. **Sitting still works through it.** That's the Moon's own way back.
+5. **Sitting still works through it,** as if there were no cold. That's the Moon's own way back.
 6. **It's yours alone.** Standing in somebody's blue light makes nobody else cold. Otherwise one scholar could ruin every healer in the tavern.
 
 **What it means for a healer.** The pool you have is still yours. So one fight goes as well as ever, and then you're dry.
 
 | A healer who lit the light a moment ago | |
 | --- | --- |
-| Four hard fights, each begun with a full pool | At 60 and 150 ranks as many groups come home as before (63 and 88%). At 20 ranks 56% instead of 71, at 400 13% instead of 31. Without any healer: 0 to 6% |
+| Four hard fights, each begun with a full pool | At 60 and 150 ranks as many groups come home as before (63 and 88%). At 20 ranks 56% instead of 71, at 400 13% instead of 31. Without any healer: 0 to 6%. *Measured at 0.8. At 0.25 it came out the same, but for one fight in sixteen* |
 | Hunting den after den | A company of 20 ranks learns less than half as fast, one of 400 a third slower. At 60 and 150 there's no difference, since they rest that long anyway |
-| Somebody hurt and nothing left to give | 35 to 66 seconds a den instead of 2 to 12 |
-| Mended over the ten minutes, calculated | 32% of the usual at 20 ranks, 22% at 400 |
+| Somebody hurt and nothing left to give | 48 to 75 seconds a den instead of 2 to 12 |
+| Mended over the ten minutes, calculated | about 14% of the usual at 20 ranks, 11% at 400 |
 
 So it hurts and doesn't cripple, and nobody is sent home for it. A whole evening lost would be too much, and ten minutes aren't that. *Smallest experiment:* the number of minutes sits in the data files. Try five, ten and twenty.
 
@@ -502,7 +502,7 @@ So it hurts and doesn't cripple, and nobody is sent home for it. A whole evening
 ## The Moon's way
 
 - **The pool** grows as Spirit does today: 134 after ten lessons, 247 after 50, 432 after 150, 648 after 400.
-- **Walking about it hardly returns,** 0.8 a second for ever. 432 takes nine minutes.
+- **Walking about it hardly returns,** 0.8 a second for ever, and 0.25 while cold. 432 takes nine minutes, or half an hour.
 - **Sitting still.** You stop, sit down and shut your eyes. After three seconds it returns two to four times as fast, depending on how well you've learned it: 432 in a little over two minutes.
 - **What it costs.** Your screen goes dark but for what you can hear. You have no guard, so a bite lands as if from behind. It wakes you, and you begin again.
 - **Together beats alone.** Somebody has to stand by a scholar who sits. That's a reason to bring one along, and a reason to be nice to them.
@@ -1117,7 +1117,7 @@ Five questions. If one answer is no, it isn't a key.
 
 **So torches stay.** And a scholar is somebody else altogether: a deep pool, the art of sitting still, a wider light, and eyes for what's written in it.
 
-**One thing has to change for that:** the cold must be colder. As accepted, it gives you back the Spirit of your first day. Whoever never learned to call Spirit loses nothing by that, and would have light for more than half of every night. I propose a quarter of a point a second instead of 0.8.
+**For that the cold had to get colder.** *Decided by the creator, 24 December: "Yes, make it colder."* At first it gave you back the Spirit of your first day. Whoever never learned to call Spirit loses nothing by that, and would have light for more than half of every night. Now it's a quarter of a point a second instead of 0.8.
 
 **Being built** on `claude/lore-moon`: the way over the water, the pool, and Pip.
 
@@ -1175,9 +1175,9 @@ Everything else below is proposed.
 
 | Spirit comes back, while cold | Light | Then dark | Of a night, lit |
 | --- | ---: | ---: | ---: |
-| 0.8 a second, as accepted | 3.3 min | 2.1 min | 62% |
+| 0.8 a second, as it was at first | 3.3 min | 2.1 min | 62% |
 | 0.4 | 3.3 | 4.2 | 44% |
-| **0.25** | 3.3 | 6.7 | **33%** |
+| **0.25, decided** | 3.3 | 6.7 | **33%** |
 
 With 62% every company would learn it and forget what a torch is. With a third it's what you use when both hands are full, when it pours, or when something is out there that you'd rather not light a fire for.
 
