@@ -206,8 +206,9 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 **Why coal.** Coal is old sunlight. The Earth took it in long ago, sat on it, and never gave it back. So a lump of coal is the oldest unpaid debt there is, and a healer is somebody who starts paying it.
 
-**Waking the coal.** Sella puts it in your hand at the start, black and cold. One simple thing, again and again: *a resident is missing something, and you bring it.* Each has one such need a day of the world, drawn by lot. They already mutter theirs aloud: "Where did I put the wax?" (Tarn), "Who's moved the short stool?" (Orris), "Who's eaten my lunch?" (Maud). You listen, look about, and hand it over. The coal gets a little warmer each time, and a red thread shows in the cracks. No list and no number. About five of them, half an hour or so, as long as Varn asks of a Fighter.
+**Waking the coal.** Sella puts it in your hand at the start, black and cold. One simple thing, again and again: *a resident is missing something, and you bring it.* Each has one such need a day of the world, drawn by lot. They already mutter theirs aloud: "Where did I put the wax?" (Tarn), "Who's moved the short stool?" (Orris), "Who's walked off with my lunch?" (Maud). You listen, look about, and hand it over. The coal gets a little warmer each time, and a red thread shows in the cracks. No list and no number. About five of them, half an hour or so, as long as Varn asks of a Fighter.
 - It stays there afterwards for anybody, for thanks and a bit of gossip.
+- *Built on the ember's branch, not on `main`:* fourteen people with two things each, and eight of them missing one on any day, the same for everybody. Half of the things lie about in the open, half somebody else has. All the words are in `game/data/needs.json`. The coal itself isn't in yet.
 - *The last one could be Tovin,* who never asks. "I'll sit down in a minute." Bring him a cup, and he sits.
 
 **How the secret comes out.** Everyone you help lets one odd thing slip about the lighthouse. Nobody says it outright.
@@ -271,6 +272,7 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 9. **A new healer is fairly limited,** above all with somebody who has trained their Health.
 10. **It stays fair.** What you forget pays only what it once cost you. So a fighter of 600 who earns 450 healing ranks ends as a healer of 863, not 1,050, which is where the same hours of healing alone would have led.
 11. **A trainer halfway between Earth and Sun leaves both alone.** They pull neither your fighting nor your healing. So a healer with a bow can stay one for good.
+12. **A mix heals about half as well as a healer,** somebody half and half, like a paladin. Otherwise everybody would want them instead of a healer. A fighter who only dabbles heals "minimally". *(The words were "at least half". Read here as about half and no more, because of the reason given.)*
 
 ### Proposals
 
@@ -338,22 +340,29 @@ It also stops every fighter from carrying an ember instead of bringing a healer.
 
 **Halfway, and what it opens.** A trainer halfway between two corners would pull only from the third: between Earth and Sun, from the Moon's side. The other two pairs would work the same way. Hale stands nearest to that spot today and still leans to the Earth, so nobody stands on it yet.
 
-**Nobody pulled means a mix is too good.** First ranks are cheap, and later ones give less and less. So two halves come to far more than one whole. Worked out with today's ranks and effects, each beside a specialist who has trained for just as long:
+**Why the ember has to know how you lean.** First ranks are cheap, and later ones give less and less, so two halves come to far more than one whole. By today's formulas somebody half and half would heal 90% as fast as a healer who trained just as long, and fight 90% as hard as such a fighter. A fighter of 1,000 would heal 63% as fast after ten hours with a halfway trainer, and lose nothing.
 
-| | Today's effects | With the lean (below) |
-| --- | --- | --- |
-| Half and half, at 300 ranks or at 1,000: heals | 90% as fast | 71% |
-| ... fights | 90% as hard, stands 85% as much | 76%, stands 85% |
-| A fighter of 1,000 after ten hours with a halfway trainer: heals | 63% as fast | 33% |
-| ... fights | 100% | 95% |
+**So the ember burns as bright as you lean.** It counts how much of all you know lies on the Sun's side, and not only how well you've trained. Compared with a healer who has trained for just as long:
 
-Three such mixes would do nearly everything two fighters and a healer do, and none of them would be missed when they fell. And every old fighter would pick up healing in two weeks, for nothing.
+| | Of all they know, on the Sun's side | They heal |
+| --- | ---: | ---: |
+| A pure healer | all | 100% |
+| Three quarters of the hours spent on healing | 61% | 65% |
+| **Half and half** | 48% | **50%** |
+| A quarter of the hours | 34% | 35% |
+| A fighter of 1,000, after 50 hours of dabbling | 29% | 28% |
+| **... after ten hours** | 15% | **14%** |
+| ... after two hours | 7% | 7% |
 
-**Proposed guard: the ember burns as bright as you lean.** Not only as bright as you've trained: it also counts how much of all you know lies on the Sun's side. A pure healer's burns whole, somebody half and half has about four fifths of it, and a fighter who dabbles about half. The Earth does the same for fighters: the quicker breath and lighter swing that the Fighter's guild gives today would come from how far you lean to the Earth. No rank is lost or lies idle, everybody can see an ember's glow, and it needs no rule told to anyone.
+- **In a company of three** two paladins would have to do nothing but heal to do what one healer does. That leaves one to fight, and not a whole fighter. Two fighters and a healer are plainly better.
+- **It makes turning around as hard as it was meant to be.** The fighter of 1,000 who goes over to healing heals 23% as well after 10 hours, 49% after 50, 65% after 100 and 83% after 200.
+- **What is learned in the middle counts for no side.** Everybody trains with Bram first. A new healer's ember must not be dim because of it.
+- **How deep a fall you can raise somebody from should follow the glow as well.** A light fall anybody with a lit ember can mend, a deep one only a true healer.
+- No rank is lost, none lies idle, and an ember's glow can be seen by all, so nobody has to be told the rule.
 
-A mix is then about three quarters of a specialist in each. That is a fair price in a company, and the best there is for somebody who walks alone. *Not chosen:* making every rank cost by all you know. It cures the same thing, but every price and every year in the economy would have to be worked out again.
+**The same for the Earth.** The quicker breath and lighter swing that the Fighter's guild gives today would come from how far you lean to the Earth. Somebody half and half then fights about three quarters as hard as a fighter and stands 85% as much. *Open:* whether that is little enough. A suggestion is to leave it: nobody can fight and heal at the same moment, and somebody at half in both would be wanted by nobody.
 
-*How it was worked out:* six fighting skills and five healing ones trained evenly, equal experience, today's formulas in training.gd and care.gd, and a glow of the cube root of the healing share. Nobody has played it. Only one thing can be done at a time, and that isn't counted.
+*How it was worked out:* six fighting skills and five healing ones trained evenly, equal experience, today's formulas in training.gd and care.gd, and a glow of the healing share to the power of 0.8. An earlier, gentler curve left a mix at 71% and a dabbler at 33%, and was turned down by the creator. *Not chosen:* making every rank cost by all you know, because every price and every year in the economy would have to be worked out again. Nobody has played any of this.
 
 **Turned down on the way:** ranks that fade when you lean the other way. Moving them is better, since nothing lies idle. Also moving only the experience: a fighter of 1,000 would have had 282 healing ranks after ten hours, and lost only 30 fighting ones.
 
@@ -364,5 +373,5 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
 3. **[What healers carry](#what-healers-carry):** who the followers of the Sun are.
-4. **[Trainers that pull](#trainers-that-pull):** whether a mix is three quarters of a specialist, how the trainers just off a corner pull, and who stands between the corners.
+4. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
