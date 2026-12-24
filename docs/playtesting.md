@@ -1380,7 +1380,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **One check in `tests/shared.gd` fails by chance,** here and on `main` alike: "authority patrols away from players". If the den lands somewhere hemmed in, the creature can't stray 3 metres in the ten seconds the check allows. That was 2 of 368 fresh worlds here and 1 of 231 on `main`. Run it again if you see it.
 
-**Another in `tests/online.gd` failed once in five runs** on a busy machine: "Sella greets", and the two checks after it. The test walks a traveller to her within a set number of steps, and that time she was not reached. It passed when run again by itself. I have not looked into why.
+**Another in `tests/online.gd` fails now and then:** "Sella greets", and the two checks after it. Seen once in five runs and twice in seven, on two branches, with other suites running. 20 more runs, up to seven at a time, all passed: the traveller reached her each time after about 1,405 of the 1,800 steps allowed. So the cause is not known. It might be too little time, or a creature near enough to stop a conversation. The test now prints where the traveller stood when it fails.
 
 **Needs the Mac.** Whether the mirror opens without a pause, how long hair moves, the frame rate with many recoloured travellers, how the colours look on its screen, and dragging the glass with a trackpad.
 
