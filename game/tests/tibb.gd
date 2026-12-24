@@ -29,6 +29,7 @@ func _initialize():
 
 func run():
 	words()
+	boards()
 	truth()
 	flow()
 	data()
@@ -52,6 +53,28 @@ static func said(one) -> String:
 	return one if one is String else one.say
 
 # ------------------------------------------------------------ what he says
+
+# He says how many boards the pier has, and he is always right. Somebody will
+# count them, so this does it first, as jetty.gd lays them.
+class Tally extends RefCounted:
+	var count := 0
+	var rng := RandomNumberGenerator.new()
+	var u_axis := Vector3.ZERO
+	var v_axis := Vector3.ZERO
+	func box(_at,size: Vector3,_colour=null,_turn=null,_a=null,_b=null):
+		if size.x>3.9:     # not the battens to climb by
+			count += 1
+
+func boards():
+	var tally := Tally.new()
+	var tile := FileAccess.get_file_as_string("res://world/tiles/6_20.tscn")
+	for part in ["WestPierDeck","WestPierLanding"]:
+		var rows := tile.get_slice('name="%s"' % part,1).get_slice("[node",0)
+		var number := func(key: String): return float(rows.get_slice("\n%s = " % key,1)) if "\n%s = " % key in rows else 0.0
+		var long: float = number.call("length")
+		check(long>0,"the pier still has its "+part)
+		preload("res://world/pieces/jetty.gd").boards(tally,number.call("width"),long,long*.5-number.call("gangway"),number.call("above"))
+	check(tally.count==154,"the pier has %d boards, and he says 154 (voices.json, and so does Tarn)" % tally.count)
 
 func words():
 	check(Residents.PEOPLE.has(WHO) and Residents.PEOPLE[WHO].apart,"he lives here, and keeps to himself")
@@ -315,9 +338,12 @@ func wandering(motion):
 		var hour := fposmod(6.0+24.0*i*dt/Clock.DAY,24.0)
 		var before: Vector2 = person.place
 		folk.step(dt,hour,watchers,{})
-		spoken += folk.said.filter(func(l): return l[0]==WHO).size()
-		folk.said.clear()
 		var p: Vector2 = person.place
+		# A long walk may take him past one of the watchers, who then hears him.
+		var heard: bool = watchers.any(func(w): return w.distance_to(p)<Folk.EARSHOT)
+		if not heard:
+			spoken += folk.said.filter(func(l): return l[0]==WHO).size()
+		folk.said.clear()
 		var went := p.distance_to(before)
 		walked += went
 		if went>Folk.PACE*dt+.01:
@@ -359,7 +385,6 @@ func wandering(motion):
 	check(time.pier>steps*.02 and time.beach>steps*.02 and time.town>steps*.3,"on the pier, the beach and in the town (%s)" % time)
 	check(home_at_night>night*.93,"near the house at night (%.2f)" % [home_at_night/float(night)])
 	check(walked>4000,"he does wander (%d m)" % walked)
-	# The watchers stand too far off to hear him.
 	check(spoken==0,"mutterings nobody could hear are not sent (%d)" % spoken)
 	check(not life.recent.is_empty(),"though he mutters all the same")
 	print("three days · %d m · stops %d · longest stand %.0f s · near home at night %.2f · time %s" % [walked,stops,longest,home_at_night/float(night),time])

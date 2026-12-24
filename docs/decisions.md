@@ -500,7 +500,7 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 **Prototype tuning or engineering choices,** open to change.
 
 - **The phase is worked out from the server's clock, not saved.** It can't be lost, set back or differ between players. It is sent with every snapshot, and conversations and future systems can ask for it.
-- **Everyone has a torch and it never burns out.** Darkness is a reason to choose a hand, not to manage supplies.
+- **Everyone has a torch and it never burns out.** Darkness is a reason to choose a hand, not to manage supplies. *The creator changed this on 24 December: a torch will [last about one night](crafting/goods.md#from-a-torch-to-a-glass-lantern). In the game it still burns for ever.*
 - **A hand costs something.** The left stows a Healer's moonstone, which ends any healing under way. The right puts the sword away, in looks only: striking is unchanged.
 - **Without a torch you still see a few steps** round your own feet, so a dark night slows you but never strands you.
 - **A torch doesn't draw creatures** or change what they notice.
@@ -1037,6 +1037,7 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **The lock between fighter and healer goes.** A healer may use a bow, and a fighter may carry an ember. This undoes the permanent choice of the first healer. Trainers [pull ranks across](lore.md#trainers-that-pull) from the other sides, so nothing lies idle, and a class is an area where trainers gather. Numbers are being worked out. Not built.
 
 Drafts, pictures and the list of what is still open are on the [lore page](lore.md), with spoilers. In the game so far: the twelve figures, stars that stay put, and the new star.
+- **The Requited give lamps away.** A knight with a sun on the tabard hands them to players for nothing. They shine like a torch and last for ever, and a torch will last about one night. Once 20 or more players have one, the world begins to change. Scholars have to find out why, over a long time. *Nothing of it is built.* **Spoilers:** [the free lamps](lore.md#the-free-lamps)
 
 ## 24 December · Classes without a lock
 
@@ -1054,6 +1055,7 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 - **Two opposite ways with Spirit.** Scholars get a large pool, and may learn to meditate: it comes back slightly faster, but you must sit still and are open to attack. Healers get a small pool that fills by itself and much faster.
 - **New healers fight their own way up.** They gain their first 50 ranks "as fast or faster than fighters": both kill easy creatures alone, "and healers can keep their own health up between fights". Measured in today's rules, alone, server fights with worked-out walks: a healer has 50 ranks after about 102 minutes of hunting and a Fighter after about 160, because a Fighter goes back to the well after four fights in ten and a healer hardly ever. The slower Spirit must not undo that. [How it was measured](measured/climb.gd.txt)
 - **Pip is the first trainer towards the Moon,** and the way in is his pool. Lighting your own moonlight stands "pretty close to the center", needs "a good 10 ranks or so", hardly pulls, and leaves you with the Spirit debuff. A fighter or a healer has to commit to it.
+- **The cold after moonlight is stronger than first agreed.** Spirit comes back at about a third of the first figure (0.25 a second, not 0.8), so a Fighter who learns the light has it for about a third of a night. Torches stay useful, and scholars stay special.
 - **The way over the water to Pip is made of moonlight.** Faint rocks under the water, there only while the moon shines on it: not by day, not under a new moon. No more cooperative stones. The pool's glow lasts a few minutes, five at most, and can be had again. [More](lore.md#who-notices-how-you-lean)
 - **At 100 to 150 ranks both paths should meet "resistance that encourages them to start grouping up".** Until then a small lead for healers is fine, and fighters "have a longer landing strip for their ability to solo".
 - **For somebody new, Spirit comes back incredibly slowly.** The people matters here too: a Frosk begins with a lot of it, a Knott with very little.

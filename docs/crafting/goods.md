@@ -12,6 +12,7 @@ What each weapon and armour *does* is in the [equipment list of 20 December](../
 | **Hearth meals** | Cooking | game or fish, garden stuff or cattail, sweetgale, sea salt | 1 | Everyone present at the hearth |
 | **Feast platters** | Cooking | game, fish, garden stuff, honey, strong spirit, crocks and crucibles | 4 | Groups staging at Fort Rostock |
 | **Lantern oil, by the flask** | Cooking | lamp oil, glass | 3 | Anyone out at night or underground |
+| **Torches** | Anybody, no craft | a stick, a rag, spruce pitch | 0 | Everyone, by night. Lasts about one |
 | **Pitch cakes** | Woodworking | pitch | 1 | Anyone with a cage lantern |
 | **Arrows** | Woodworking | shafts and hafts, points and heads, strider quill, hide glue | 4 | Ranger |
 | **Throwing darts** | Woodworking | shafts and hafts, bristle spine, points and heads, hide glue | 4 | Viper |
@@ -80,7 +81,21 @@ What each weapon and armour *does* is in the [equipment list of 20 December](../
 
 **Moonstones are not on this list.** A Healer earns one, as now. Stonecraft only makes the setting for a shard.
 
-**Torches stay free and never burn out.** A lantern is a choice, not a tax: both hands stay free, but the light is smaller than a torch's and needs feeding.
+### From a torch to a glass lantern
+
+**The creator, 24 December:** torches run out after a set time ("torches can last about one night. I think that's fair"), and "players will be able to craft torches, or maybe lanterns as a higher level item? :)" *Everything else about how each of them works is proposed.*
+
+| Light | Who makes it | Hand | How long | What it can't do |
+| --- | --- | --- | --- | --- |
+| **Torch** | Anybody, at any fire, without a craft: a stick, a rag and spruce pitch. Or a glint at Nib's | one | about a night | Hates the rain |
+| **Cage lantern** | A smith | none, it hangs at the belt | as long as you feed it pitch cakes | Its light is smaller than a torch's, and it smokes |
+| **Glass lantern** | A smith, with five other guilds behind it | none | as long as there's oil | Nothing. It's what you save up for |
+| **Moonlight** | Nobody. You learn it | none | minutes, then you're cold | Reach as far as a torch, until you're a scholar |
+| **A lamp of the Requited** | Nobody knows. It's a present | one | for ever | Be put out |
+
+- **A torch never needs a crafter,** because crafters live in the bigger settlements and newcomers aren't meant to know about them yet. A night is about 35 real minutes of dark. *Proposed:* it burns down only while it's lit, sputters before it goes, and without one you still see a few steps.
+- **A lantern is a choice, not a tax:** both hands stay free, but the light needs feeding. The glass one is the piece worth saving up for.
+- **The free lamp takes a hand.** So whoever fights with both hands still wants a lantern, and the makers don't lose everybody. *Why that matters: [the free lamps](../lore.md#the-free-lamps), spoilers.*
 
 **Food, tea and bandages work only at rest,** and never raise the fallen. A meal makes recovery steadier for a while. It does not add Health.
 

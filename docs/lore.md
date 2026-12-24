@@ -270,7 +270,7 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 7. **Untraining is the short cut,** and costs ranks.
 8. **Classes are areas, not boxes.** Trainers stand somewhere between Earth, Sun and Moon. Where trainers of a kind gather, there is a class. It gives you an identity and locks nobody in.
 9. **A new healer is fairly limited,** above all with somebody who has trained their Health.
-10. **It stays fair.** What you forget pays only what it once cost you. So a fighter of 600 who earns 450 healing ranks ends as a healer of 863, not 1,050, which is where the same hours of healing alone would have led.
+10. **It stays fair.** What you forget pays only what it once cost you. So a fighter of 600 who earns 450 healing ranks ends as a healer of 835, not 1,050, which is where the same hours of healing alone would have led.
 11. **A trainer halfway between Earth and Sun leaves both alone.** They pull neither your fighting nor your healing. So a healer with a bow can stay one for good.
 12. **A mix heals about half as well as a healer,** somebody half and half, like a paladin. Otherwise everybody would want them instead of a healer. A fighter who only dabbles heals "minimally". *(The words were "at least half". Read here as about half and no more, because of the reason given.)*
 
@@ -295,10 +295,38 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 | Fighting ranks | Healing ranks to earn | Time | At five hours a week | You end as a healer of | Ommet, on the spot |
 | ---: | ---: | ---: | --- | ---: | ---: |
-| 100 | 75 | 5 h | a week | 144 | 76 |
-| 300 | 225 | 34 h | seven weeks | 432 | 229 |
-| 600 | 450 | 134 h | half a year | 863 | 458 |
-| 1,000 | 750 | 382 h | a year and a half | 1,438 | 764 |
+| 100 | 76 | 5 h | a week | 138 | 76 |
+| 300 | 226 | 34 h | seven weeks | 417 | 229 |
+| 600 | 451 | 134 h | half a year | 835 | 458 |
+| 1,000 | 751 | 382 h | a year and a half | 1,393 | 764 |
+
+*Lessons and healers are counted with the game's own lesson book, by the class session's [prototype](pull.md) on `claude/lore-classes`. My first figures (144, 432, 863 and 1,438) were reckoned in fractions of a rank and came out 3 to 4% too high. So do the last rows of the table about the middle, below. It's as fair as before: whoever heals from the first day for just as long ends at the same place.*
+
+**What you notice when something goes.** *Drafts, for [step 4 of the plan](pull.md) on `claude/lore-classes`.* One quiet line in the log, once for a lesson, and none when only a part of a rank went. It says what it feels like, never what it was called, never a side and never a number. The four that belong to everybody (Fitness, Renewal, Endurance, Pathfinding) never go, so they have none.
+
+| What goes | What the log says |
+| --- | --- |
+| Force | "The sword's a little heavier than it was." |
+| Aim | "You aren't sure where that last one would have landed." |
+| Vanguard | "You'd have gone in first, once. You wait to see who else is going." |
+| Fury | "You try to get angry. You have to think of something." |
+| Poise | "A good shove would find you now." |
+| Footwork | "Your feet ask each other who goes first." |
+| Dodge | "You'd have stepped out of the way of that, a while ago." |
+| Challenge | "You clear your throat. Nothing looks round." |
+| Mending | "Your hands take a moment to remember where to press." |
+| Solace | "You used to be better at looking after yourself." |
+| Stewardship | "You forget to look round and count everybody." |
+| Raising | "You'd still kneel down. You're less sure what comes next." |
+| Spirit | "The well isn't as deep as you left it." |
+| Flow | "It comes back more slowly. You notice the wait." |
+| Reach | "They'd have to come a step closer now." |
+| Surge | "You were quicker once, when it was bad." |
+| Circle | "You could warm one of them. You'd have to think about the rest." |
+| Wellspring | "Something that used to fill by itself has to be asked." |
+| Houndlore | "The hound looks at you, and you can't tell what it means by it." |
+| Tidewalking | "You look at the water, and it's only water." |
+| *The last of anything* | "You had the trick of that. You can't think how it went." |
 
 **The one loophole, and how it closes.** If ranks simply moved one for one, the fighter of 1,000 would end at 1,750, and that is 19% more than somebody who had healed from the first day for just as long. The best healers would all begin as fighters. It comes from the last part: a low fighting rank costs little, a high healing rank costs a lot, and one would buy the other. Paying from what the forgotten ranks really cost closes it. You end exactly where you'd be if you had spent the same hours healing all along: never ahead, never behind. The first lessons are the same either way. Only the end differs.
 
@@ -412,7 +440,90 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **Healers aren't theirs,** though both belong to the Sun. A healer keeps people warm and here. To the Requited that only makes the debt longer: "You had him so nearly quit, dear." Raise one of them and they thank you very politely, and are sad all day.
 
-**The free lights.** The one in Pebblewick's lighthouse is the first. They'd like to give one to every settlement, for nothing. No more dark, isn't that kind? But the Moon lends dreams, and he only comes round at night. Cobb gets up in the night and stands looking at the lamp. He thinks it's his knees. *He hasn't had a dream since they put it in.* That can be the long story between the Sun's followers and the scholars, and nobody needs to see it coming.
+**The free lamps.** The one in Pebblewick's lighthouse was the first. Now they'd like everybody to have one, for nothing. No more dark, isn't that kind? [The whole story](#the-free-lamps)
+
+### The free lamps
+
+![A knight of the Requited, the sun on the tabard, and the lamp](art/lore/requited-knight.png)
+
+**The creator's direction, 24 December**
+
+1. Players take the lamps themselves, **for nothing, from a knight of the Requited** with a sun on the tabard.
+2. **They replace torches.** A torch runs out after a set time. A lamp gives the same light, costs nothing and lasts for ever.
+3. **It only begins to show once 20 or more players have taken one.**
+4. **It's a long quest for scholars to investigate, and it changes the actual world.**
+
+**What it takes from everybody.** The Moon lends dreams, and he only comes round at night. Where a lamp burns all night he can't get in. Cobb gets up in the night and stands looking at the one in the lighthouse. He thinks it's his knees. *He hasn't had a dream since they put it in.*
+
+**Why it's a good trap.** For each player by themselves the lamp is simply better. Only all of them together do any harm, and nobody can see whose fault it is. There's no villain in it, and nobody who takes one did anything wrong.
+
+**Two things that aren't so today**
+- *Torches never burn out.* That was [decided with 0.46](decisions.md): "Darkness is a reason to choose a hand, not to manage supplies." Without a change there, nobody has a reason to take a lamp. **Decided by the creator:** a torch lasts about one night. *Proposed:* it burns down only while it's lit, sputters for a while before it goes, and costs next to nothing. As now, nobody is ever quite blind without one.
+- *Players will make their own light:* torches, which anybody can make, and lanterns "maybe as a higher level item", in the creator's words. [From a torch to a glass lantern](crafting/goods.md#from-a-torch-to-a-glass-lantern). So the free lamps take work from real people. That's right for the story, and it hurts if it comes too soon: the knight should arrive only after lanterns have been selling for a while. *Proposed:* a lamp takes a hand, as a torch does, and a lantern hangs at the belt. Then a good lantern is still worth having, and the makers are the first with a reason to ask questions.
+
+#### Proposals
+
+**The lamp has one fault, and it sounds like a virtue: it can't be put out.** Not in the rain, not in the satchel, not when you'd like to be alone. "Why would you want to?" In the Blackspruce you would. A lamp is warm, wisps gather round it, and [them](#them) too.
+
+**What counts is how many lamps there are now,** not how many were ever handed out. So it can get better again. One for each player and not for each of their travellers. The number stands in one place in a file. *In a world with fewer than forty regular players twenty would hardly ever be reached, so there it should be about half of them.*
+
+| Lamps out | What changes in the world |
+| --- | --- |
+| Under 20 | Nothing, except for Cobb |
+| **20** | Nobody in Pebblewick dreams any more. A few small stars are missing above the town, and only there |
+| **40** | People run out of ideas. Nib's prices don't change. Tarn sews the same sail twice. More things get lost |
+| **60** | Over the town you can hardly make out the twelve figures, and a new star not at all. So nobody there notices when somebody has gone to ground. The rocks to Pip are fainter, though they carry you as before. *And Tibb has stopped talking* |
+
+**Nothing is ever taken from a player:** no rank, no way, no door. It gets quieter and poorer, and it's sad. That's enough.
+
+**How a scholar finds out.** No entry in a book of quests, and nobody who sends you.
+1. *Listen.* In town everybody sleeps splendidly and is tired. Mab, out at her fire, tells you what she dreamt, whether you ask or not.
+2. *Count.* The same evening, the same patch of sky, once from the green and once from Mab's fire. Someone who has been drawing the sky for weeks is the first to know.
+3. *Look underneath.* In blue light there are strokes on the bottom of every lamp, in the Moon's hand: one for each night it has burned. It was never a present. Somebody owes for it, and it isn't you. It's whoever sleeps nearby.
+4. *Try to put it out.* Water won't, wind won't. Pip's pool does, by night, while the Moon is in it. The lamp goes dark and something small and blue goes up.
+5. *Next morning somebody in Pebblewick has had a dream,* and has to tell it to everyone. One lamp, one dream.
+
+**And then the hard part:** persuading everybody else to give theirs up. No resident will do that for them.
+
+**Getting rid of a lamp** *(the creator, 24 December: "GM intervention and a story event, or do we get players to dispose of lanterns somehow with a scripted mechanism?" What follows is my proposal: the world does the work, and the host may choose the evening.)*
+- *Only Pip's pool puts one out,* and getting there with a lamp is a riddle of its own. Beside a lamp the moonlight on the water is drowned, so whoever carries one can't see the rocks. They still carry you, but somebody without a lamp has to walk ahead.
+- *You can hand yours to somebody else.* So a scholar may collect a dozen and carry them over, lit up like a fair, with every wisp in the neighbourhood behind them. It keeps the pool a secret from those who don't want to know. It also means trusting somebody with a present.
+- *Each lamp gives something back.* In town somebody has had a dream. And whoever gave the lamp up dreams as well, the next time they come into the world: one line, true, about something hidden that they haven't found. That's worth more than a light, and only those who gave one up will ever know.
+- *Nobody can block it by staying away.* A lamp counts only while its owner still plays. And it needn't be the last one: under ten, the town is well enough for the rest.
+
+**How it ends.** The first lamp is the one in the lighthouse, and it's too big to carry. The ships need a light. So the town has to keep Cobb's old wood fire burning again, for one whole night, with everybody hauling. If the fire holds until morning, the lamp isn't needed any more. If it doesn't, they may try again another night. "I told them," Cobb says, "it's not the light I minded. It's that nobody had to get up for it." *The glass that lights the embers is something else and stays.*
+- *It gets ready by itself* once fewer than ten lamps are left. Cobb begins to stack wood.
+- *The host chooses the evening,* so that many can be there, and may play it up with the weather and a notice to everyone, both of which exist. If the host does nothing for a couple of weeks, Cobb lights it himself.
+- *It happens once, and it stays.* Smoke over the lighthouse for good, a different light on the water, and the names of those who carried wood scratched into the stair. Cobb looks ten years younger.
+- *Clemence isn't beaten.* "You've been so kind to try. I'll see whether they'd like some in Tamarak." So the story can go on somewhere else, and those who come later get a part of it too.
+- *And if nobody bothers,* it stays as it is. That's an ending as well.
+
+**The knight.** Working name **Clemence,** as in clement weather. Comes down the road in the morning, stands by the green, never sits, never drinks tea. Kind, patient and entirely sincere. Bare hands, blue at the fingertips. *On the tabard the rays of the sun point inward.* From a distance nobody notices.
+
+- *Hello:* "You've been carrying that torch a long time. Here. Put it down. Have this."
+- *What does it cost?* "Nothing! People always ask. Isn't it awful, that they have to ask?"
+- *Is it a loan?* "Oh, we don't lend."
+- *How do I put it out?* "Why would you?" And if you ask again: "No, really. Why?"
+- *Giving it back:* "It was a present. I couldn't. I'd owe you."
+- *At night:* "Isn't it lovely? You can't even tell it's late."
+- *About the stars:* "Oh, those. We don't look at those. They haven't paid."
+
+**What the town says**
+
+| | At 20 | At 40 | At 60 |
+| --- | --- | --- | --- |
+| **Sella** | "Everybody's sleeping beautifully." | "I've never seen so many tired people sleep so well." | "I went to wake somebody. He was awake. He'd been awake. He said it was very restful." |
+| **Marra** | "Nobody's told me a dream all week. I used to get them with the porridge." | "I asked for a song last night. They sang me the one from the night before." | "It's very quiet for a full house." |
+| **Nib** | "Slept like a stone. Feel like one." | "I had an idea for a price this morning. It was the same price." | "It's whatever it says. I don't mind." |
+| **Tarn** | "Can't fault the light. I can see every stitch." | "I've sewn this one already. I thought it was going well." | "It's a sail. It's got sides." |
+| **Tibb** | "Too bright for him." | "Nobody's come round. Nobody." | *Nothing.* He stands by the house at night with his head back |
+| **The first dream back** | Nib, to everybody: "There was a goose, and it was my landlord! I've put the soap up to four!" | | |
+
+**What to take care of**
+- *A knight who gives things away will be liked,* and should be. Nobody in the game ever says the lamps are bad. Players will say it to each other.
+- *A newcomer who takes a lamp on their first evening* has done nothing wrong and must not be scolded for it by anybody.
+- *One player with many accounts* could tip the scale. Lamps should count only for those who have really played lately.
+- *It has to be slow.* Weeks, not evenings, and no message when a step is reached.
 
 ### The monks in the mountains
 
@@ -569,12 +680,12 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 | **Summer's three** | "All those. All hers." · "Still up there. Still up." · "Shh. He's standing." |
 | **Autumn's three** | "One in ten. Leave one in ten." · "Leave it on. Leave it on for them." · "Not for us, that one." |
 | **Winter's three** | "Put them down, put them down. Bigger ones." · "Kettle's on. Everybody in." · "Wrong song. Nice, though." |
-| **His own things** | "Good board." · "Forty-one. Forty-one. Good." · "Duck's back." · "Warm stone. Warm stone. Mine." |
+| **His own things** | "Good board." · "Hundred and fifty-four. Good." · "Duck's back." · "Warm stone. Warm stone. Mine." |
 
-**He isn't only a clue.** He has things he likes: the forty-one boards of the pier, one warm stone on the green, a duck. He carries on whether anybody is there or not. He steps round you, and doesn't look at you. The game never gives him a label, nobody laughs at him and nobody explains him. Pebblewick simply looks after him, without making anything of it:
+**He isn't only a clue.** He has things he likes: the hundred and fifty-four boards of the pier *(counted: 117 along it and 37 across the end)*, one warm stone on the green, a duck. He carries on whether anybody is there or not. He steps round you, and doesn't look at you. The game never gives him a label, nobody laughs at him and nobody explains him. Pebblewick simply looks after him, without making anything of it:
 - Chum: "That's my brother. He's busy."
 - Sella: "He's eaten. He won't have noticed. I notice for him."
-- Tarn: "Forty-one boards. I laid them, and I'd have said forty. I went and counted."
+- Tarn: "Tibb says a hundred and fifty-four boards in the pier. I laid them. I'd have said a hundred and fifty. I went and counted."
 - Varn: "He came and stood beside me once. A whole afternoon. I didn't move. My foot went to sleep. Best afternoon I've had."
 - Vey: "I sew his pockets double. He carries stones. They're good stones."
 
@@ -792,7 +903,7 @@ On his way back to the pier it's the same, the other way round.
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **[The Sun's followers](#the-suns-followers):** the free lights, and what is still a proposal about [them](#them).
+3. **[The Sun's followers](#the-suns-followers):** what happens at each step of [the free lamps](#the-free-lamps), and what is still a proposal about [them](#them).
 4. **Who gets the toll at Chum's bridge.** Not the Requited. Nothing else is settled, on purpose.
 5. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
 6. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
