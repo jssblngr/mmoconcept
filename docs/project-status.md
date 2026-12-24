@@ -35,7 +35,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **To judge on the Mac.** Do they belong beside the painted people? Which of the forty-five would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
 
-**The Dwarf man keeps his painted face for now.** His beard is one piece with his cheeks and jaw, so new faces for him have to come together with the beards.
+**The Dwarf man, the Thoom and the Fen keep their painted faces for now.** New ones are being made in three sessions of their own, opened on 24 December. The Dwarf man's will be clean-shaven until beards, which come later in another session, can be chosen like hair.
 
 **Not in this step.** Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 

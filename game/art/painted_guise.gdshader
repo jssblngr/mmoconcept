@@ -37,6 +37,8 @@ uniform bool bearded = false;
 uniform bool patterned = false;
 // Fen: how light the painted stripes, coat and chin are. Thoom: x is the skin.
 uniform vec3 tones = vec3(.2,.4,.7);
+// None on a new head (painted_face.gdshader says why).
+uniform float sheen = .3;
 
 float lightness(vec3 c) {
 	return dot(c,vec3(.299,.587,.114));
@@ -112,5 +114,5 @@ void fragment() {
 	ALBEDO = OUTPUT_IS_SRGB ? now : pow(now,vec3(2.2));
 	NORMAL_MAP = texture(relief,UV).rgb;
 	ROUGHNESS = .85;
-	SPECULAR = .3;
+	SPECULAR = sheen;
 }
