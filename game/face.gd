@@ -42,6 +42,8 @@ static func parts(skeleton: Skeleton3D) -> Array:
 static func wear(skeleton: Skeleton3D,body: String,face: int,inks: Array,style := 0):
 	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
 	if worn(skeleton)!=face:
+		# Held until the next face is on, or mend() must cut the cloth out again.
+		var _cloth := parts(skeleton).filter(func(p): return p.name in ["Back","Mend"]).map(func(p): return p.mesh)
 		for n in PIECES:
 			drop(skeleton,n)
 		if not skeleton.has_meta("painted_mesh"):

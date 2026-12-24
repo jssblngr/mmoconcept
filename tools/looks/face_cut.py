@@ -82,12 +82,13 @@ def mended(body, p, tris, uv, where):
     painted figure they took from there, and where their cloth lies, as dots in the scalp's picture for face.gd."""
     from scipy.spatial import cKDTree
     from face_glb import surfaces
+    lay, take = where if isinstance(where, tuple) else (where, where)       # the new cloth may lie under a little of the old
     left, new = surfaces(A / "hair" / (body + "_bald.glb"))[:2]
     c = p[tris].mean(1)
     far = cKDTree(left[0][left[1]].mean(1)).query(c)[0]
     tint = colours(cv2.imread(str(A / "hair" / (body + "_scalp.jpg")))[..., ::-1] / 255, new[2][new[1]])
-    dots(A / "faces" / (body + "_back_cut.png"), new[2][new[1]].mean(1), where(new[0][new[1]].mean(1), tint))
-    return (far > .0004) & where(c, colours(pic(body), uv[tris]))
+    dots(A / "faces" / (body + "_back_cut.png"), new[2][new[1]].mean(1), lay(new[0][new[1]].mean(1), tint))
+    return (far > .0004) & take(c, colours(pic(body), uv[tris]))
 
 
 def dots(path, uv, gone):

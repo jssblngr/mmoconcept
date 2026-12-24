@@ -11,10 +11,11 @@ const PIECES := "res://art/painted/hair/"
 const NO_CREST := 30             # The bald figure and nothing on it.
 const CRESTS := 31               # From here on they are crests, painted on a sheet of their own.
 
-# Append only: the number is what is saved.
+# Append only: the number is what is saved. bodies are offered it. faces are bodies
+# that are not, but have a new face that comes with it.
 const STYLES := {
 	1: {"title": "Cropped", "length": "short", "bodies": ["human_m", "elf_m", "dwarf_m", "halfling_m", "zo_m", "zo_f"]},
-	2: {"title": "Tousled", "length": "short", "bodies": ["dwarf_m", "halfling_m"]},
+	2: {"title": "Tousled", "length": "short", "bodies": ["dwarf_m", "halfling_m"], "faces": ["human_m"]},
 	3: {"title": "Swept back", "length": "short", "bodies": ["human_m", "elf_m", "halfling_m"]},
 	4: {"title": "Shaved sides", "length": "short", "bodies": ["human_m", "elf_m", "dwarf_m", "dwarf_f"]},
 	5: {"title": "Bob", "length": "medium", "bodies": ["human_f", "elf_f", "dwarf_f", "halfling_f"]},
@@ -61,9 +62,10 @@ static func styles(body: String) -> Array:
 			out.append(id)
 	return out
 
-# What a saved choice means on this body: itself, or 0 where it is not offered.
+# What a style means on this body: itself, or 0 where nothing is made for it.
 static func fitting(body: String, style: int) -> int:
-	return style if STYLES.has(style) and body in STYLES[style].bodies else 0
+	var made: Dictionary = STYLES.get(style,{})
+	return style if body in made.get("bodies",[])+made.get("faces",[]) else 0
 
 # The figure with its hair off. mesh and skin replace those of its Outfit. The
 # mesh has two surfaces: the painted figure with its own pictures, and the scalp,
