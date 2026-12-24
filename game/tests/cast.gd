@@ -208,6 +208,8 @@ func how_they_are_made(aboard: Dictionary):
 			check(twin.skeleton.get_node("Outfit").get_surface_override_material(0)==paint,id+" is the same picture in the window")
 			check(twin.skeleton.get_node("Face").material_override==bones.get_node("Face").material_override,id+" has the same face there")
 			twin.free()
+		# Their arms go as a traveller's do at a run (painted.gd raise_run).
+		check(actor.player.get_animation("Run").has_meta("raised"),id+" runs with their arms up")
 		# They walk, turn, are mended and put what they hold away.
 		for i in 6:
 			actor.pose(Vector2(.02,.02),1/60.0,state,false)

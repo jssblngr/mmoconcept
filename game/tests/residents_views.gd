@@ -4,6 +4,7 @@
 #     --rendering-driver opengl3 -s res://tests/residents_views.gd -- --ashore out=/tmp/folk care host:20:11 fort@2262,3672:12:18
 # A shot is a resident, or name@east,north, then :hour, :zoom and :talk for the conversation window.
 # host>behind the bar first puts somebody at one of the places of their day (data/routines.json).
+# detail=low draws them as that graphics setting does (display.gd).
 # With "cost" it only makes everybody and says how long that took and how much room it takes.
 extends SceneTree
 
@@ -27,10 +28,13 @@ func run():
 		return
 	var out := "user://"
 	var shots := []
+	var detail := ""
 	var put := {}
 	for word in words:
 		if word.begins_with("out="):
 			out = word.trim_prefix("out=")
+		elif word.begins_with("detail="):
+			detail = word.trim_prefix("detail=")
 		elif ">" in word:
 			put[word.get_slice(">",0)] = word.get_slice(">",1)
 		elif not word.begins_with("-"):
@@ -40,6 +44,8 @@ func run():
 	var scene: Node = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
 	print("The world came up in %d ms" % (Time.get_ticks_msec()-began))
+	if detail:
+		scene.display.set_level(detail)
 	for i in 3:
 		await process_frame
 	var spots: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/routines.json")).spots

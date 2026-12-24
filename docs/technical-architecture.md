@@ -51,7 +51,8 @@ The server still builds the scene headlessly to reuse deterministic collision pl
 | [wardrobe.gd](../game/wardrobe.gd) | Per-character item stacks, equipment, practice, independent loot rolls and local serialization. |
 | [satchel.gd](../game/satchel.gd) | The window and its pages, with a second traveler in an isolated SubViewport that renders only while shown. [Since 0.47](#047--the-interface) |
 | [dock.gd](../game/dock.gd) | The page buttons at the lower right |
-| [system.gd](../game/system.gd) | The System window: settings, the list of keys, leaving and quitting. [How it works](#056--the-system-window) |
+| [system.gd](../game/system.gd) | The System window: settings, graphics, the list of keys, leaving and quitting. [How it works](#056--the-system-window) |
+| [display.gd](../game/display.gd) | The window, resolution, frame rate and level of detail. [How it works](#061--the-window-and-the-level-of-detail) |
 | [hud.gd](../game/hud.gd) | Draws gauges, event messages and fallen prompt from the encounter reference. |
 
 ## Order matters
@@ -461,11 +462,25 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 ## 0.56 · The System window
 
-**It asks, others do.** [system.gd](../game/system.gd) draws the window and calls the same functions as the keys: `set_view`, `set_readout`, `set_full_screen` and `quit` in [coast.gd](../game/coast.gd), `set_muted` and `set_volume` in [soundscape.gd](../game/audio/soundscape.gd). It reads their state each frame it is open, so a key and the window can't disagree. `coast.open_page("system")` opens it. It is not a tab of the traveller’s window, because six words do not fit across that, but only one of the two is ever open.
+**It asks, others do.** [system.gd](../game/system.gd) draws the window and calls the same functions as the keys: `set_view`, `set_readout` and `quit` in [coast.gd](../game/coast.gd), `set_window` and the rest in [display.gd](#061--the-window-and-the-level-of-detail), `set_muted` and `set_volume` in [soundscape.gd](../game/audio/soundscape.gd). It reads their state each frame it is open, so a key and the window can't disagree. `coast.open_page("system")` opens it. It is not a tab of the traveller’s window, because six words do not fit across that, but only one of the two is ever open.
 
 **What is kept** goes to `user://client.cfg`, `[picture]` beside `[sound]`, through `keep` in [profile.gd](../game/client/profile.gd). An online session holds its own copy of that file, so `keep` writes to both. Only the scene the game itself runs reads or writes `[picture]`: a scene built by a test does neither.
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
+
+## 0.61 · The window and the level of detail
+
+**[display.gd](../game/display.gd)** is a child of the scene, on clients only. It holds the four choices of the Graphics page and keeps them through `coast.keep_setting` under `[picture]`: `window`, `pixels`, `rate`, `detail`, and the last free window's `size` and `filled`. The old `full_screen` key is still read.
+
+**Resolution.** Godot does not change a screen's own mode. Where the game fills the screen, `share_of` works out a `scaling_3d_scale` for the main viewport. The renderer in use (`gl_compatibility`) stretches that with a plain bilinear filter; FSR and MetalFX need another renderer. The interface is drawn afterwards at full size. In a window, the choice is the window's real size in pixels.
+
+**Changing the window** goes through `arrange()`, one change at a time, and only the last wish counts. A Mac takes about a second to slide into full screen, and a window changed during the slide can be left broken. On Windows, *Borderless* is Godot's `MODE_FULLSCREEN` and *Full screen* is `MODE_EXCLUSIVE_FULLSCREEN`. Elsewhere *Borderless* is a bare window as large as the screen.
+
+**Frame rate.** Vertical sync stays on except for *No limit*. Where the display can show the chosen rate evenly, `limit()` sets the engine's own cap slightly above it and lets the display do the holding. Two clocks at the same rate drift, and lose a frame now and then.
+
+**Levels** are the table `LEVELS`. To add something to them, measure it first. The sun's shadow map costs the same at every resolution, so it is the first to go. `meadow.share` lays the first part of the same plants, and `lamps.casts` lets the nearest fire throw shadows. Levels must not hide anything a player needs to see.
+
+**Tiles in hand.** In [stream.gd](../game/world/stream.gd) a tile nearer than `MUST` is still placed at once. One with time to spare has its ground read in one frame and is placed in the next, and only one such step is taken per frame.
 
 ## 0.56 · One world
 

@@ -1,5 +1,5 @@
 # One skinned mesh per character, merged from named pieces and dyed by palette.
-# Travellers are painted instead since 0.58 (painted.gd), and residents since 0.60.3 (garb.gd).
+# Travellers are painted instead since 0.58 (painted.gd), and so are residents (garb.gd).
 # Only the character studio still makes anybody this way.
 # tools/characters.py builds the pieces. Each vertex carries its colour slot
 # and a shade in UV2, so skin, hair and every dye are separate colours.
@@ -11,7 +11,7 @@ const SLOTS := {"fixed":0,"skin":1,"hair":2,"eyes":3,"shirt":4,"shirt_trim":5,"p
 # circlet and mantles the concept previews borrow (fern.gd). The person who used
 # to be on it is gone (tools/retire_human.py).
 # Only the names of the files are here, and scene() reads one when somebody is made of it.
-# Together they are 70 MB of pictures, and nobody in the world has worn them since 0.60.3.
+# Together they are 70 MB of pictures, and nobody in the world wears them now.
 const FRAME := "human"
 const BODIES := {"human":"res://art/character/frame.glb","elf":"res://art/character/elf.glb",
 	"dwarf_m":"res://art/character/dwarf_m.glb","dwarf_f":"res://art/character/dwarf_f.glb",

@@ -46,6 +46,7 @@ var mend := Button.new()
 var stone := Button.new()
 var dock := preload("res://dock.gd").new()
 var system := preload("res://system.gd").new()   # settings and keys
+var display      # display.gd, the window and how much is drawn in it. Not on the server.
 var placing := 0.0   # shared play: what was just set down is about to appear
 var reaching := 0.0  # seconds before another press counts at a rare find
 var burden := 0      # spaces in use when last looked at
@@ -134,6 +135,10 @@ func _ready():
 	if not (net and net.name=="Host"):
 		get_tree().physics_interpolation = true
 		Engine.physics_jitter_fix = 0.0
+		display = preload("res://display.gd").new()
+		display.name = "Display"
+		display.coast = self
+		add_child(display)
 		recall_settings()
 	add_child(land)
 	land.build(motion)
@@ -225,6 +230,7 @@ func _ready():
 		ambient = preload("res://ambient.gd").new()
 		ambient.name = "Ambient"
 		add_child(ambient)
+		recall_looks()
 	for label in [hint,info]:
 		add_child(label)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -759,7 +765,7 @@ func turn_view():
 
 func toggle_fullscreen():
 	stop()
-	set_full_screen(not full_screen())
+	display.toggle()
 
 func set_view(index: int):
 	view_index = index
@@ -775,19 +781,6 @@ func set_lightning(on: bool):
 	skies.flashes = on
 	keep_setting("lightning",on)
 
-# A game shown inside the editor's own window cannot fill the screen.
-func may_fill_screen() -> bool:
-	return not Engine.is_embedded_in_editor()
-
-func full_screen() -> bool:
-	return get_window().mode in [Window.MODE_FULLSCREEN,Window.MODE_EXCLUSIVE_FULLSCREEN]
-
-func set_full_screen(on: bool):
-	if not may_fill_screen():
-		return
-	get_window().mode = Window.MODE_FULLSCREEN if on else Window.MODE_WINDOWED
-	keep_setting("full_screen",on)
-
 func keep_setting(key: String,value):
 	if get_tree().current_scene==self:
 		Profile.keep(net,"picture",{key:value})
@@ -799,10 +792,17 @@ func recall_settings():
 	file.load(Profile.FILE)
 	view_index = maxi(0,VIEWS.find(file.get_value("picture","view",VIEWS[view_index])))
 	debug = str(file.get_value("picture","readout",false))=="true"
-	if skies:
-		skies.flashes = str(file.get_value("picture","lightning",true))!="false"
-	if str(file.get_value("picture","full_screen",false))=="true" and may_fill_screen():
-		get_window().mode = Window.MODE_FULLSCREEN
+	display.recall(file)
+	recall_looks()
+
+# What has to wait until there is a sky and a meadow to tell it to.
+func recall_looks():
+	if get_tree().current_scene!=self or not skies:
+		return
+	var file := ConfigFile.new()
+	file.load(Profile.FILE)
+	skies.flashes = str(file.get_value("picture","lightning",true))!="false"
+	display.dress()
 
 func quit():
 	persist()
@@ -1263,7 +1263,7 @@ func present(travel: Vector2, dt: float):
 		return
 	info.visible = debug
 	if debug:
-		info.text = "%d FPS    %.1f m/s    East %.1f    North %.1f    Height %.1f    Zoom %.1f    View %d°" % [Engine.get_frames_per_second(),speed,motion.point.x,motion.point.y,hero.position.y,zoom,VIEWS[view_index]]
+		info.text = "%s    %.1f m/s    East %.1f    North %.1f    Height %.1f    Zoom %.1f    View %d°" % [display.reading() if display else "",speed,motion.point.x,motion.point.y,hero.position.y,zoom,VIEWS[view_index]]
 		info.text += "    Floor %d" % motion.storey
 		info.text += "\n%05.2f h    Moon %.1f of 28, %s    Moonlight %d%%    Overhead %d%%" % [clock.hour,clock.moon,clock.phase(clock.moon),roundi(clock.moonlight(clock.hour,clock.moon)*100),roundi(light.shelter*100) if light else 0]
 		if vista:

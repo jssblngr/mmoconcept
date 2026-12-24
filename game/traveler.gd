@@ -195,6 +195,7 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		if tool:
 			raise_tool(dt)
 		if bow:
+			roll_bow(run*moving)
 			raise_bow(dt)
 			Painted.left_fist(self)
 		if acting:
@@ -1056,6 +1057,18 @@ func raise_bow(dt: float):
 	var right := skeleton.get_bone_global_pose(skeleton.find_bone("HandR"))
 	var fingers: Vector3 = (left*bow.transform).affine_inverse()*(right*fist())
 	bow.draw_to(fingers,amount if bow_drawn>=0 else 0.0,bow_loaded)
+
+# At a run the forearm rolls outward, so that the bow leans away from the face
+# as that arm swings forward. Most of the turn is the elbow's, as in roll_arm.
+const BOW_ROLL := 25.0         # degrees
+
+func roll_bow(amount: float):
+	var hand := skeleton.find_bone("HandL")
+	var elbow := skeleton.get_bone_parent(hand)
+	var forearm := -skeleton.get_bone_rest(hand).origin.normalized()
+	var turn := deg_to_rad(BOW_ROLL)*amount
+	skeleton.set_bone_pose_rotation(elbow,skeleton.get_bone_pose_rotation(elbow)*Quaternion(forearm,turn*.6))
+	skeleton.set_bone_pose_rotation(hand,Quaternion(forearm,turn*.4)*skeleton.get_bone_pose_rotation(hand))
 
 func turn_bone(bone: int,to: Quaternion,amount: float):
 	skeleton.set_bone_pose_rotation(bone,skeleton.get_bone_pose_rotation(bone).slerp(to.normalized(),amount))
