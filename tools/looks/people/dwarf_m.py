@@ -74,7 +74,7 @@ PEOPLE = {
         skin=dict(base=(.80, .545, .42), like="human_m_3", blush=1.3, hair=(.62, .30, .13), scalp=.35, stubble=(.56, .30, .17), beard=.6, crease=(.64, .42, .34), mottle=.07),
         brows=dict(like="human_m_3", col=(.60, .30, .14), vary=.07, n=1500, w=.021, long=.90, soft=.45, tail=.75,
                    low=[(.64, 1.15), (1.55, 1.42), (2.7, 1.52), (3.65, 1.60), (4.5, 1.45)], high=[(.66, 2.1), (1.47, 2.62), (2.75, 2.85), (3.8, 2.75), (4.7, 1.75)]), wiry=True, spots=.3, stubble=(6500, .14, .3), shadow=.10,
-        lash=(.30, .16, .10), iris=((.22, .27, .29), (.52, .60, .62)), white=(.77, .70, .63), glint=-.10, bright=.505, warm=((20, 26), (22, 29), (18, 26)), own=dict(style=2, tint="955832")),
+        lash=(.30, .16, .10), iris=((.22, .27, .29), (.52, .60, .62)), white=(.77, .70, .63), glint=-.10, bright=.49, warm=((22, 26), (24, 30), (20, 26)), own=dict(style=2, tint="955832")),
     # Of African forebears, just past twenty: his first season at the big forge, and he can't believe his luck.
     2: person(
         "Of African forebears, about 22",
@@ -97,12 +97,12 @@ PEOPLE = {
                  "eyes/{}-eye-epicanthus-in": .35, "eyes/{}-eye-eyefold-convex": .4, "eyes/{}-eye-eyefold-down": .5, "eyes/{}-eye-bag-incr": .75, "eyes/{}-eye-corner2-down": .2, "eyes/{}-eye-scale-incr": .3, "eyebrows/eyebrows-trans-down": .05, "eyebrows/eyebrows-trans-forward": .25, "eyebrows/eyebrows-angle-up": .1,
                  "mouth/mouth-trans-up": .8, "mouth/mouth-upperlip-volume-decr": .3, "mouth/mouth-scale-horiz-incr": .5, "neck/neck-double-incr": .15, "ears/{}-ear-lobe-incr": .5, "ears/{}-ear-scale-vert-incr": .4,
                  "asym/asym-brown-1-l": .6, "asym/asym-mouth-1-r": .5, "asym/asym-nose-2-l": .3, "asym/asym-eye-3-l": .3},
-        {"mouth-corner-puller": .75, "eye-{}-slit": .18, "eyebrows-left-up": .35, "eyebrows-{}-inner-up": .2},
+        {"mouth-corner-puller": .62, "eye-{}-slit": .18, "eyebrows-left-up": .35, "eyebrows-{}-inner-up": .2},
         TEMPLES + JAW + [((4.4, -2.1, .4), 1.5, (.16, .14, .26)), ((0, 4.6, 1.2), 2.4, (0, 0, .12))],
         people={"asian": 1.0}, age=.95, muscle=.65, weight=.48, drop=.1015, shut=.10, folds="old", deep=.75, spots=.6, hoary=True,
         skin=dict(base=(.72, .505, .355), like="human_m_3", blush=.95, brow=(.72, .505, .36), jaw=(.70, .50, .365), hair=(.86, .84, .80), scalp=.12, stubble=(.86, .84, .80), beard=.7, crease=(.64, .46, .37), upper=(.56, .335, .27), lower=(.62, .385, .315), mottle=.08),
         brows=dict(like="human_m_3", n=560, long=1.7, thick=.95, up=.05), wiry=True, stubble=(3000, .20, .3), shadow=.04,
-        lash=(.16, .11, .09), iris=((.12, .07, .04), (.31, .18, .10)), white=(.75, .68, .61), glint=-.13, bright=.455, warm=WARM["tan"], own=dict(style=9, tint="c9c5bb")),
+        lash=(.16, .11, .09), iris=((.12, .07, .04), (.31, .18, .10)), white=(.75, .68, .61), glint=-.13, bright=.47, warm=((19, 24), (22, 29), (20, 28)), own=dict(style=9, tint="c9c5bb")),
     # From the dry mountains of the south, about thirty-five: a nose to split stone with, and he doesn't say things twice.
     4: person(
         "From the southern mountains, about 35",
@@ -118,7 +118,7 @@ PEOPLE = {
         skin=dict(base=(.665, .455, .32), like="human_m_2", blush=.75, jaw=(.60, .425, .315), hair=(.07, .055, .05), scalp=.6, stubble=(.12, .10, .095), beard=.75, crease=(.64, .46, .38), upper=(.52, .29, .24), lower=(.60, .35, .29), mottle=.055),
         brows=dict(like="human_m_2", col=(.065, .047, .04), n=2300, soft=.7, long=.8, tail=.8, low=[(.45, 1.1), (1.5, 1.25), (2.8, 1.5), (4.1, 1.55), (5.2, 1.0)], high=[(.45, 2.0), (1.5, 2.4), (2.8, 2.7), (4.1, 2.45), (5.5, 1.2)]), stubble=(5200, .15, .3), shadow=.26, lid=.55,
         lash=(.045, .032, .028), lashes=1.3, iris=((.15, .085, .04), (.37, .23, .11)), white=(.77, .70, .63), glint=-.07, bright=.44, warm=WARM["brown"], own=dict(style=8, tint="1f1714")),
-    # Of South Asian forebears, about sixty: round as an anvil block is not, and first to laugh at it.
+    # Of South Asian forebears, about sixty: heavy, comfortable, and first to laugh at his own jokes.
     5: person(
         "Of South Asian forebears, about 60",
         "male", KIND, {"head/head-round": .7, "head/head-square": .15, "head/head-fat-incr": .7, "cheek/{}-cheek-bones-incr": .5, "cheek/{}-cheek-volume-incr": .85, "chin/chin-width-incr": .7, "chin/chin-bones-incr": .3, "chin/chin-prominent-incr": .5,
