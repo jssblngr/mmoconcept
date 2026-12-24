@@ -186,7 +186,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"needs": return build_needs(c,source,raw("residents",sources),raw("names",sources))
 		"ember": return build_ember(c,source,raw("residents",sources),raw("names",sources))
 		"wisp": return build_wisp(c,source)
-		"earth": return build_earth(c,source)
+		"earth": return build_earth(c,source,raw("residents",sources))
 		"moonlight": return build_moonlight(c,source,raw("residents",sources),raw("names",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
@@ -1252,8 +1252,8 @@ static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 # Going to ground, and what it costs (earth.gd).
-static func build_earth(c: Checker,source: Dictionary) -> Dictionary:
-	c.only(source,["about","statues","touch","price","health","mud","words"],"the file")
+static func build_earth(c: Checker,source: Dictionary,residents) -> Dictionary:
+	c.only(source,["about","statues","reminders","touch","price","health","mud","words"],"the file")
 	var out := {"statues":[],"price":{},"words":{"ask":[]}}
 	out["touch"] = c.number(source,"touch","the file",1.0,10.0)
 	out["health"] = c.number(source,"health","the file",1.0,100.0)
@@ -1270,12 +1270,20 @@ static func build_earth(c: Checker,source: Dictionary) -> Dictionary:
 		if not s is Dictionary:
 			c.say("each of the statues should be a group in { }.")
 			continue
-		c.only(s,["id","at","faces"],"statues")
+		c.only(s,["id","at","faces","broken"],"statues")
 		var id := c.text(s,"id","statues")
 		if id in ids:
 			c.say('statues: "%s" is there twice.' % id)
 		ids.append(id)
-		out.statues.append({"id":id,"at":c.point(s,"at","statue "+id),"faces":c.number(s,"faces","statue "+id,-360.0,360.0)})
+		out.statues.append({"id":id,"at":c.point(s,"at","statue "+id),"faces":c.number(s,"faces","statue "+id,-360.0,360.0),"broken":c.text(s,"broken","statue "+id) if s.has("broken") else ""})
+	if out.statues and out.statues[0].broken:
+		c.say('"statues": the first is where everybody comes up, so it can’t be broken.')
+	out["reminders"] = {}
+	var reminders: Dictionary = c.group(source,"reminders","the file")
+	for id in reminders:
+		if residents is Dictionary and not section(residents,"residents").has(id):
+			c.say('reminders: there is no resident "%s" in residents.json.' % id)
+		out.reminders[id] = c.text(reminders,id,"reminders")
 	var words: Dictionary = c.group(source,"words","the file")
 	var said := ["yes","no","offer","touched","up","owed","paid"]
 	c.only(words,said+["ask"],"words")
@@ -1284,7 +1292,7 @@ static func build_earth(c: Checker,source: Dictionary) -> Dictionary:
 	out.words.ask = c.lines(words,"ask","words",LINE,{})
 	if out.words.ask.size()!=3:
 		c.say('words: "ask" should have 3 lines: the first time, the second, and after that.')
-	for line in out.words.ask+said.map(func(key): return out.words[key]):
+	for line in out.words.ask+out.reminders.values()+said.map(func(key): return out.words[key]):
 		if digits.search(line):
 			c.say('words: "%s" should not show numbers.' % line)
 	return out

@@ -43,6 +43,7 @@ func run():
 	time()
 	paying()
 	statues()
+	broken()
 	saves()
 	shared()
 	data()
@@ -135,7 +136,7 @@ func statues():
 		m.point = m.resume(Earth.lap(s))
 		check(m.point.distance_to(Earth.lap(s))<1.5,"%s has room in front of him (%.1f m)" % [s.id,m.point.distance_to(Earth.lap(s))])
 		for gate in map.gates:
-			check(s.at.x<gate.at.x,"%s is on this side of the gate" % s.id)
+			check(s.at.x<gate.at.x or s.broken,"%s is on this side of the gate" % s.id)
 	var book := fresh()
 	var far: Dictionary = Earth.STATUES[2]
 	check(Earth.nearest(book,far.at).id==Earth.STATUES[0].id,"whoever has touched none comes up at the first")
@@ -143,6 +144,24 @@ func statues():
 	check(Earth.touch(book,far.at+Vector2(2,0),0)==Earth.WORDS.touched and Earth.touch(book,far.at+Vector2(2,0),0)=="","touched once")
 	check(Earth.nearest(book,far.at+Vector2(300,0)).id==far.id,"the nearest they have touched")
 	check(Earth.nearest(book,Earth.STATUES[0].at).id==far.id,"which may be far off")
+
+func broken():
+	var book := fresh()
+	var bad: Dictionary = Earth.STATUES.filter(func(s): return s.broken)[0]
+	check(Earth.touch(book,bad.at,0)=="It’s cold. Nobody’s in." and Earth.touch(book,bad.at,0)=="","the broken one says so, once")
+	check(Earth.nearest(book,bad.at).id==Earth.STATUES[0].id,"and gives nobody back")
+	check(not Earth.known(book),"nor does it count")
+	# People in town bring it up, each of them once.
+	for who in Earth.DATA.reminders:
+		var line: String = Earth.DATA.reminders[who]
+		var said: String = Services.greet(book,who).message
+		check(said.begins_with(line) and said.length()>line.length()+5,"%s says it before anything else" % who)
+		check(not line in Services.greet(book,who).message,"and never again")
+	check(not Services.greet(book,"loom").message.contains("shrine"),"others don't")
+	var other := fresh()
+	Earth.touch(other,Earth.STATUES[2].at,0)
+	for who in Earth.DATA.reminders:
+		check(not Earth.DATA.reminders[who] in Services.greet(other,who).message,"nor to somebody who has been to any of them")
 
 func saves():
 	var book := fresh()

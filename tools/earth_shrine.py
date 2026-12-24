@@ -1,6 +1,8 @@
-"""Rough sketches of the Earth's shrine: capstone or tree."""
+"""Rough sketches of the Earth's shrine, for the creator to choose from.
+
+    python tools/earth_shrine.py cap out.glb      # or tree; libraries as in earth_statue.py
+"""
 import sys, numpy as np, trimesh, fast_simplification
-sys.path.insert(0,'/home/user/mmoconcept/tools')
 from skimage.measure import marching_cubes
 from earth_statue import ball,limb,join,cut,noise,stone,norm
 kind,out=sys.argv[1],sys.argv[2]

@@ -167,6 +167,10 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	var scolding := Moonlight.scolding(book,id,context)
 	if scolding:
 		message = scolding
+	else:
+		var reminded := Earth.reminder(book,id)
+		if reminded:
+			message = reminded+" "+message
 	return {"message":message,"offers":offers(book,id,context)+errands(book,id,context),"review":""}
 
 static func errands(book,id: String,context: Dictionary) -> Array:

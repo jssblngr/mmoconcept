@@ -276,7 +276,8 @@
 			"hello": "Gate’s open while the sun is. Walk in, don’t run in. The lads on the step shoot at running.",
 			"topics": {
 				"Tell me about the walls.": "Cedarhearth pine. Floated down two rivers, sawn at the mill by {tollboard}, carted here with an escort. Every trunk taller than it needs to be. I asked for that.",
-				"What’s past the east gate?": "The Blackspruce, and then the mountains. There’s boar on the edge, wolves further in, and something red that digs. Go in company."
+				"What’s past the east gate?": "The Blackspruce, and then the mountains. There’s boar on the edge, wolves further in, and something red that digs. Go in company.",
+				"Is there a shrine here?": "There’s one out by the toll. That’s near enough. I don’t like how it looks into your soul with its cold stone eyes."
 			}
 		},
 		"armourer": {

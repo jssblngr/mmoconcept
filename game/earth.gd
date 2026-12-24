@@ -22,7 +22,7 @@ const RESTS := 60.0             # seconds of doing nothing at all, and it isn't 
 # owed when it was last asked for and the seconds of play until that is over,
 # the statues they have touched, and the seconds of mud still on them.
 static func blank() -> Dictionary:
-	return {"times":0,"until":0,"from":0,"due":0.0,"touched":[],"mud":0.0}
+	return {"times":0,"until":0,"from":0,"due":0.0,"touched":[],"mud":0.0,"reminded":[]}
 
 static func bare(e: Dictionary) -> bool:
 	return e==blank()
@@ -40,6 +40,10 @@ static func read(d) -> Dictionary:
 		for id in d.touched:
 			if id is String and STATUES.any(func(s): return s.id==id) and not id in e.touched:
 				e.touched.append(id)
+	if d.get("reminded") is Array:
+		for id in d.reminded:
+			if id is String and DATA.reminders.has(id) and not id in e.reminded:
+				e.reminded.append(id)
 	return e
 
 static func number(n,most: float) -> float:
@@ -54,17 +58,28 @@ static func touch(book,p: Vector2,storey: int) -> String:
 	for s in STATUES:
 		if p.distance_squared_to(s.at)<DATA.touch*DATA.touch and not s.id in book.earth.touched:
 			book.earth.touched.append(s.id)
-			return WORDS.touched
+			return s.broken if s.broken else WORDS.touched
 	return ""
 
 static func nearest(book,p: Vector2) -> Dictionary:
 	var best: Dictionary = STATUES[0]
 	var near := INF
 	for s in STATUES:
-		if s.id in book.earth.touched and p.distance_to(s.at)<near:
+		if s.id in book.earth.touched and not s.broken and p.distance_to(s.at)<near:
 			near = p.distance_to(s.at)
 			best = s
 	return best
+
+# Whether they have ever laid a hand on one that is whole.
+static func known(book) -> bool:
+	return STATUES.any(func(s): return not s.broken and s.id in book.earth.touched)
+
+# What somebody in town has to say about it, once and never again.
+static func reminder(book,who: String) -> String:
+	if not DATA.reminders.has(who) or who in book.earth.reminded or known(book):
+		return ""
+	book.earth.reminded.append(who)
+	return DATA.reminders[who]
 
 # In front of his lap.
 static func lap(s: Dictionary) -> Vector2:
