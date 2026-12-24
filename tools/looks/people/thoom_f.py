@@ -3,7 +3,12 @@ A person here is not a mix of a human anatomy's controls: "form" changes the out
 thoom_skin.py sculpts and paints."""
 from pathlib import Path
 
+import sys
+
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from thoom_shape import vary
 
 
 def hide(body):
@@ -41,4 +46,23 @@ PEOPLE = {
     # Curious, and pleased about it. In the painting's own sage and olive, so her hands stay as they were painted.
     1: dict(who="The scholar of the painting", form=dict(eye=dict(high=3, low=2, tilt=-2)), age=.3, slack=.25, smile=.8, seed=1, scales=.8, warts=.10,
             painted="scholar", coat=((.345, .35, .15), (.585, .588, .390), (.80, .765, .555)), iris=(.47, .555, .12), part=.52, lift=.35, level=.97, comes=dict(hair=32)),
+    # Hardly out of the egg: all eyes, a short nose turned up, and no idea of danger. A gecko among Thoom.
+    2: dict(who="A pond girl, not yet 16", form=vary({}, snout=.66, droop=-1.6, broad=1.06, tipped=1.22, deep=.86, hump=-.9, hump_at=12.5, jaw=.80, arch=.5, skull=.95, thick=.88,
+                                             eye=dict(r=5.15, at=(10.0, -1.4, 8.2), iris=46, wide=88, gaze=(17, 5))),
+            age=.05, slack=.1, smile=.7, seed=2, scales=.45, creases=.55, warts=0, hide="Lagoon", pattern="speckles", eyes="Gold", part=0, comes=dict(hair=33)),
+    # Very old. The snout has sunk and hooks over the lower lip, the lids are half down, the throat hangs. She has read everything.
+    3: dict(who="A keeper of tide tables, past 90", form=vary({}, snout=1.08, droop=2.6, broad=.92, tipped=.86, deep=1.04, hump=.9, hump_at=15, jaw=.92, hang=1.6, arch=-.6, skull=.97, thick=.9,
+                                             eye=dict(r=4.55, at=(9.5, -1.9, 8.2), high=46, low=20, tilt=6, wide=80, lid=.62, iris=39, gaze=(24, -6)),
+                                             grow=[((0, -17.6, 5.0), (1.5, 2.6, 4.2), 1.5)]),
+            age=1.0, slack=1.0, smile=.35, seed=3, scales=1.0, creases=1.35, warts=.6, crust=.8, hide="Mossy stone", pattern="blotches", eyes="Amber", part=0, comes=dict(hair=31)),
+    # Broad and heavy, a mouth from ear to ear if she had ears. Feeds everybody.
+    4: dict(who="A ferry cook, about 50", form=vary({}, snout=.80, droop=.2, broad=1.30, tipped=1.50, deep=.90, jaw=1.30, hang=2.2, arch=.9, flare=.8, skull=1.10, thick=1.22, blunt=1.2,
+                                             eye=dict(r=4.6, at=(10.6, -.9, 8.2), high=18, low=27, tilt=-5, wide=82, iris=42, gaze=(20, 0)),
+                                             grow=[((7.6, -10.2, 5.5), (2.8, 2.6, 3.6), 1.3), ((0, -16.4, 7.0), (4.5, 2.4, 5.0), 1.2)]),
+            age=.5, slack=.7, smile=1.0, seed=4, scales=.8, warts=.5, hide="Persimmon", pattern="rings", eyes="Lime", part=.62, comes=dict(hair=32, tone=1)),
+    # Lean and long, narrow as a blade, looks down all of it at you. A monitor's head.
+    5: dict(who="A pilot of the outer reefs, about 40", form=vary({}, snout=1.20, droop=.9, broad=.80, tipped=.62, deep=.80, hump=.35, hump_at=12, jaw=.74, arch=-.2, skull=.90, thick=.90,
+                                             eye=dict(r=4.4, at=(9.0, -1.3, 8.0), high=45, low=14, tilt=11, wide=82, iris=40, gaze=(24, -3)),
+                                             grow=[((8.4, 3.6, 9.0), (2.2, 1.1, 3.2), .7)]),
+            age=.35, slack=.2, smile=.15, seed=5, scales=1.0, warts=.1, hide="Plum", pattern="stripe", mark="Bone", eyes="Copper", part=0, comes=dict(hair=34, tone=5)),
 }

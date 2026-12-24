@@ -45,6 +45,7 @@ BASE = dict(
     sack=(3.0, 1.6), join=2.6,                  # the flesh behind the eyeball: how far it reaches in, and how far the join is filled
     # Where the neck meets the collar: degrees round from the nape to the throat, height, distance from the middle of it.
     foot=((0, -18.0, 4.3), (45, -18.3, 4.4), (90, -20.3, 4.7), (125, -22.0, 4.9), (155, -24.2, 5.2), (180, -25.0, 5.6)), foot_mid=-1.2,
+    shoulder=(-14.0, -16.4),                    # how high the neck proper begins, at the nape and at the throat
     # A hollow before each eye, a soft ridge above it down the snout, and the cheek under the eye.
     grow=[((5.6, -3.4, 14.2), (1.5, 2.2, 2.8), -.55), ((2.9, 1.6, 14.0), (1.1, 1.3, 4.0), .22), ((7.4, -8.0, 7.6), (1.9, 1.5, 2.6), .45), ((0, -4.5, 20.6), (2.6, 2.6, 2.2), .25)],
 )
@@ -210,3 +211,48 @@ class Form:
             lo, hi = (lo, m) if self.inside(np.array([[x, y, m]]))[0] > 0 else (m, hi)
         c = np.array([[x, y, m]])
         return c[0], unit(self.slope(c))[0]
+
+
+def vary(base, snout=1.0, droop=0.0, broad=1.0, tipped=1.0, deep=1.0, jaw=1.0, hang=0.0, chin=0.0, hump=0.0, hump_at=14.0, arch=0.0, skull=1.0, thick=1.0, flare=0.0, blunt=1.0, eye=None, **own):
+    """One person's form from their body's, by plain controls. The crown's ridge never changes, so that crests fit.
+        snout   how long it is; droop how far its tip hangs lower (less than 0: turned up); broad, tipped how wide it is and how
+                wide at the tip; deep how high its bridge stands; hump a rise on the bridge at hump_at (less than 0: a dip); blunt
+                how rounded the end is
+        jaw     how deep the lower jaw is; hang how far its flesh hangs under the throat; chin how far it stands out
+        arch    how far the corners of the mouth turn up; flare how far the lips stand out sideways
+        skull   how wide the skull is behind the eyes; thick how thick the neck is
+        eye     changes to the eye. Anything else replaces the body's own."""
+    d = {**BASE, **base}
+    z0 = 8.0
+    far = lambda z: np.maximum(np.asarray(z, float) - z0, 0)
+    go = lambda z: np.asarray(z, float) + far(z) * (snout - 1)
+    low = lambda z: droop * (far(z) / 13.0) ** 1.35
+    width = lambda z: 1 + (broad - 1) * step(far(z), 0, 5) + (tipped - broad) * step(far(z), 7, 14)
+    top = []
+    for z, t, m, b, w in d["crown"]:
+        t = m + (t - m) * (1 + (deep - 1) * step(z, 8, 12)) + hump * np.exp(-((z - hump_at) / 2.8) ** 2)
+        wide = w * width(z) * (1 + (skull - 1) * step(-z, -9, -3))
+        top.append((float(go(z)), t - low(z), m - low(z), b - low(z), wide * (1 + flare * .1 * step(z, 9, 13))))
+    under = []
+    for z, t, m, b, w in d["jaw"]:
+        b = m + (b - m) * jaw - hang * np.exp(-((z - 6) / 6.0) ** 2)
+        under.append((float(go(z)) + chin * float(step(z, 10, 16)), t - low(z), m - low(z), b - low(z), w * width(z) * (1 + .25 * (jaw - 1))))
+    ends = max(z for z, _ in d["mouth"])
+    out = dict(d, crown=top, jaw=under)
+    out["mouth"] = [(float(go(z)), y - low(z) + arch * float(step(-z, -(d["corner"] + 4.5), -(d["corner"] - .5)))) for z, y in d["mouth"]]
+    out["corner"] = float(go(d["corner"]))
+    out["tip"] = (float(go(d["tip"][0])) - (blunt - 1) * -1.0, d["tip"][1] * (.55 + .45 * snout) / blunt)
+    out["chin"] = (float(go(d["chin"][0])) + chin, d["chin"][1] * (.55 + .45 * snout))
+    x, y, a, b = d["nostril"]
+    out["nostril"] = (x * tipped, y - low(d["tip"][0] + 4), a, b)
+    # However thick the neck is, it ends in the same collar.
+    fat = lambda y: 1 + (thick - 1) * float(step(y, d["shoulder"][1] - 1.5, d["shoulder"][0] + 1))
+    out["neck"] = [(y, c, rx * fat(y), rz * (1 + (fat(y) - 1) * .8)) for y, c, rx, rz in d["neck"]]
+    out["grow"] = [((x * (width(z) if z > 9 else 1), y - low(z), float(go(z))), s, h) for (x, y, z), s, h in d["grow"]]
+    out["eye"] = {**d["eye"], **(eye or {})}
+    more = own.pop("grow", [])
+    out.update(own)
+    out["grow"] = out["grow"] + list(more)
+    for k in ("foot", "foot_mid"):               # where the neck ends is the body's to say (thoom_build.py form_of)
+        out.pop(k, None)
+    return out

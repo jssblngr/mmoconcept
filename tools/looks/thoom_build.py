@@ -769,7 +769,7 @@ def to_linen(body, name, P, ring):
     want = np.stack([np.interp(turn, np.r_[at_, 180], np.r_[edge[:, k], edge[0, k]]) for k in (0, 1)], 1)
     foot = np.array(body["foot"])
     was = np.stack([np.interp(np.abs(turn), foot[:, 0], foot[:, k]) for k in (1, 2)], 1)
-    w = step(ring, 50, 59.5)
+    w = step(ring, 50, 59.5) * step(np.abs(turn), *body.get("meet", (-2, -1)))
     P = P.copy()
     P[:, 1] += (want[:, 0] - .005 - was[:, 0]) * w
     P[:, [0, 2]] += d / np.maximum(r, 1e-6)[:, None] * ((want[:, 1] + .0015 - was[:, 1]) * w)[:, None]

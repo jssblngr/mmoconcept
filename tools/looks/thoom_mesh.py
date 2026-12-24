@@ -190,7 +190,8 @@ def lay(F, turns=26):
     from thoom_shape import at
     a = np.pi * c / LINES
     foot, s = F.foot(a), np.clip((r - SHOULDER) / (RINGS - SHOULDER), 0, 1)
-    y = (-15.2 + 1.2 * np.cos(a)) * (1 - s) + foot[:, 1] * s
+    nape, throat = F.d["shoulder"]
+    y = ((nape + throat) / 2 + (nape - throat) / 2 * np.cos(a)) * (1 - s) + foot[:, 1] * s
     mid, rx, rz = at(F.column, y).T
     ring = np.c_[np.sin(a) * rx, y, mid - np.cos(a) * rz]
     ring += (foot - ring) * step(s, .5, 1)[:, None]
