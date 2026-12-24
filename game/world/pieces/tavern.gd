@@ -28,6 +28,7 @@ func automatic() -> Array:
 	return out
 
 func _ready():
+	doors = [[Vector2(-DOOR,HALF.y),Vector2(DOOR,HALF.y)],[Vector2(-DOOR,-HALF.y),Vector2(DOOR,-HALF.y)]]
 	prepare(HALF,5.4)
 
 func on_porch(local: Vector3,margin: float) -> bool:

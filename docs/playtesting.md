@@ -1336,6 +1336,29 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## Inside the tavern
+
+**Change.** From inside a tavern the street is hidden, and daylight falls in at its doors and windows. Clients only. [Status](project-status.md#inside-the-tavern-the-street-is-hidden--24-december) · [How it works](workshop.md#indoors).
+
+**Linux, Godot 4.7.2, isolated saves.**
+
+| Suite | Result |
+| --- | --- |
+| route, combat, traveler, hunt, replay, settlement, respawn, tavern, mayors_house, night, hearths, folk, leaks, outlook, `tools/life.sh`, `tools/shared.sh` | Pass before and after |
+| `tests/indoors.gd` (new) | Pass. The dark only closes in on the way in, never by more than 6% in a frame at a full run, and holds still for whoever stands in the doorway. Nothing is hidden behind or beside the house. People in the street are hidden, those on the doorstep are not, and nobody talks through a wall. The day outside is unchanged after leaving. With the rule broken on purpose, 16 checks fail |
+| care, chunking, landscape, doorway, voyage, content, workshop, smooth, facing, group | Pass after |
+| `tools/online.sh`, accounts, sharing | Pass after |
+
+**Not run:** select and chat, which need a server started for them, and the remaining suites. Nothing in networking, accounts or storage changed.
+
+**Cost on this Linux container,** drawing in software at 1280 × 720, median frame before and after: street 1,423 and 1,347 ms, doorway 1,275 and 1,276 ms, inside 1,313 and 1,308 ms. Draw calls differ by three at most. The differences are noise. The curtain reads the depth of the whole screen, as the cave's does, and a real graphics chip may feel that where this one doesn't.
+
+**Looked at in real renders** (software drawing, not the Mac), at play zoom: noon, 9, 14, 16 and 19:12, full and new moon, all three views, the closest and widest zoom, a torch in hand, eight steps through the south door, all three taverns, and [a film of walking in and out](art/indoors/walk.mp4).
+
+**Found on the way, not changed.** At Cedarhearth and Fort Rostock the tavern stands level with the ground, so grass covers its floorboards. It did before this change too.
+
+**Needs the Mac.** The [route](project-status.md#inside-the-tavern-the-street-is-hidden--24-december). Whether it feels cosy or cramped, whether running through blinks, and the frame rate in the doorway and inside.
+
 ## Blows that land
 
 **Change.** A sound, drops and a flinch when a blade lands, voices for four creatures, and the ship's sound fault. Clients only. [Status](project-status.md#blows-that-land--23-december) · [Sound measurements](sound.md#what-was-verified-linux-godot-472).

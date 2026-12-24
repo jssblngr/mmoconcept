@@ -317,6 +317,14 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## 0.58 · Inside, the street is hidden
+
+Client only, tried on the tavern. No protocol, save or bake change. [How to use it](workshop.md#indoors).
+
+- [walk_in.gd](../game/world/pieces/walk_in.gd) turns the traveller's place into `amount`, 0 in the street to 1 inside, and registers with the stream as `stream.house` while it is above nothing. It clears itself if its tile is freed.
+- `coast.gd` hands that on each frame: to `daylight.gd` and `lamps.gd` as `housed`, and to `ambient.gd`. Creatures, residents and other travellers ask `stream.hides(place)` before they are drawn. The server is not told and decides everything as before.
+- The sun is stopped by a second copy of the house that casts shadow and is never seen. Its shader leaves out whatever lies between the sun and a window or door, using the `air_toward` direction `daylight.gd` already shares. The room adds no lamp with shadows.
+
 ## 0.58 · The passage
 
 Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the shared world until they go ashore.

@@ -1023,7 +1023,7 @@ func show_creatures(dt: float):
 		return
 	var seen := {}
 	for animal in in_sight():
-		if animal.hidden or motion.point.distance_squared_to(doorway.seen(animal.point) if doorway else animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
+		if animal.hidden or stream and stream.hides(animal.point) or motion.point.distance_squared_to(doorway.seen(animal.point) if doorway else animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
 			continue
 		if animal.health<=0 and animal.dead_time>=1.0:
 			continue
@@ -1101,7 +1101,7 @@ func present(travel: Vector2, dt: float):
 	if not net:
 		var patient = fight.care.practice_patient
 		neighbors.sella_glow = patient.player.mending if patient else 0.0
-	neighbors.animate(motion.point,dt)
+	neighbors.animate(motion.point,dt,stream)
 	for b in bundles:
 		b.marker.visible = motion.storey==0
 	if helper:
@@ -1215,6 +1215,9 @@ func _process(dt: float):
 			light.shelter = 1.0
 		light.shelter = move_toward(light.shelter,roof,dt*1.5)
 		lamps.shelter = light.shelter
+		light.housed = stream.housed() if stream else 0.0
+		lamps.housed = light.housed
+		lamps.house = stream.house if stream else null
 		light.advance(clock.hour,dt)
 		hang_about(dt)
 		if below:
@@ -1223,6 +1226,7 @@ func _process(dt: float):
 		lamps.advance(clock.hour,hero.position,dt)
 		if not closed:
 			meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
+			ambient.house = lamps.house
 			ambient.advance(motion.point,clock.hour,dt)
 			sea.advance(clock.hour,dt)
 	if vista:
@@ -1481,7 +1485,9 @@ func find_prompt(b) -> String:
 	return "%s   ·   for those who fought   ·   %d s" % [title,b.find[2]]
 
 func nearby_resident() -> String:
-	return Residents.nearest(motion.point) if motion.storey==0 else ""
+	var id := Residents.nearest(motion.point) if motion.storey==0 else ""
+	# Nobody indoors speaks to someone hidden behind the wall.
+	return "" if id and stream and stream.hides(Residents.PEOPLE[id].place) else id
 
 # Still near enough to whoever is speaking, though they may shift about.
 func in_talk(id: String) -> bool:

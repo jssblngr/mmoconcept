@@ -764,6 +764,25 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
+## Inside, the street is hidden
+
+**Creator direction (24 December).** Nobody inside a building should see outside. Light comes in at the windows, and the change is smooth, as at the cave. This replaces the tavern's earlier rule that the street stays visible through both exits. The tavern is the trial.
+
+**Choices made in answering it (prototype tuning).**
+
+- **A warm dark, not black.** The cave is meant to frighten. A tavern should feel like shelter.
+- **The dark follows the traveller's place, not a timer.** At a full run the room takes about a second and a half to cross. A timed fade would blink.
+- **Three metres of street stay visible at each door.** It shows the way out in a dark screen, and who or what is coming in.
+- **Real light through the real windows.** The roof still stops the sun, and the openings are where the model has glass. The first idea was light painted on the floor. This way it moves with the hour, falls on people too, and uses the shadow the game already draws.
+- **The awnings throw no shade while the roof is lifted.** Otherwise the doorways would be dark all day.
+- **People and creatures in the street can be heard, not seen.** Nothing about the rules changes. A creature can still come in, and shows from the doorstep.
+
+**Where it came from (creator, 24 December).** A playtester thought the building moved while in its basement. It was the perspective: the street stays drawn around the cellar at its own height. The creator likes losing sight of the surroundings for its own sake, for being "immersed inside the building", and wants buildings made this way from now on. It also spares a large, castle-like building the question of how the ground shows above or below its floors.
+
+**To decide.** Whether losing sight of the street is worth it when a friend waits outside or something follows you. The mayor's house, which has the cellar, is the natural next one. Houses with floors have not been tried.
+
+**Ideas for the Marigold (creator's, not built).** Hide the sea below deck, so that stepping out on deck the first time is a moment of its own. Before the traveller is sent to bed, have them look out at a sunset on the horizon. As things stand they first come on deck at 10:00, just after the barber takes the hood down, and report to the captain at 12:36. Two things to settle: a newcomer must still know they are at sea before then (sound, sway, light through the portholes), and the hour would have to pass while they are in the hold. The low outlook camera already shows a sunset from the bluffs ashore ([picture](art/alive/viewpoint-sunset.jpg)). It has not been tried aboard.
+
 ## Blows that land
 
 **Creator direction (23 December).** A hit should sound like the weapon connecting, with "a blood splatter. or some kind of feedback that your hit connected".

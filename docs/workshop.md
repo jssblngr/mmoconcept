@@ -189,10 +189,22 @@ The tile scene is only for you and the game's drawing. The bake turns each tile 
 
 ## Walk-in buildings
 
-The tavern beside Orris in Pebblewick is the first working example. Compare the [approach](art/penobay/tavern_porch.jpg) and the [room](art/penobay/tavern_room.jpg). The whole room fits inside the existing footprint. The street stays visible through both exits. Orris keeps his place outside so new arrivals can still find work.
+The tavern beside Orris in Pebblewick is the first working example. Compare the [approach](art/penobay/tavern_porch.jpg) and the [room](art/penobay/tavern_room.jpg). The whole room fits inside the existing footprint. From inside, the street is hidden but for a few steps at each door ([Indoors](#indoors)). Orris keeps his place outside so new arrivals can still find work.
 
 - **Movement.** [The tavern script](../game/world/pieces/tavern.gd) supplies a level platform and rows of blockers in the prop’s local coordinates. They bake into the tile with its scale and rotation. Keep the aisle and the openings free. Normal steering, collision, saving, prediction and server movement work on the same ground. There is no room transition or extra interaction key.
 - **View.** [Both buildings](../game/world/pieces/walk_in.gd) use the local camera’s focus. The tavern opens on either porch. A second check holds it open while the roof would hide the traveller behind it. A wider exit margin keeps the cutaway steady near the threshold. [The shader](../game/world/pieces/cutaway.gdshader) clips the exterior down over a fifth of a second. The interior is built once per loaded tile on first use, batched into a single mesh, and hidden again on exit. The server has no door state to synchronize.
+
+### Indoors
+
+A walk-in house that fills in `doors` before it calls `prepare()` hides the street from whoever is inside. So far that is the [tavern](../game/world/pieces/tavern.gd). Each door is a pair of points, its two ends, in the prop's own metres. Everything else is worked out in [walk_in.gd](../game/world/pieces/walk_in.gd), on the player's machine only.
+
+- **How far in.** `amount` runs from 0 to 1 with the distance through the nearest door (`NEAR_DOOR`). Opening the roof for someone behind the house does not count. The stream keeps the house as `stream.house`, and `stream.hides(place)` says whether someone standing there is out of sight.
+- **The dark** is [house_curtain.gdshader](../game/world/pieces/house_curtain.gdshader), drawn last over the whole view as the cave's is. `STREET` is how much shows round a door.
+- **The light.** [roofing.gdshader](../game/world/pieces/roofing.gdshader) draws the closed house into the sun's shadow and nowhere else, leaving out whatever stands between the sun and a window or door. The windows are the `panes` listed for the prop in [lamps.gd](../game/lamps.gd), the same ones that glow at night. [shafts.gdshader](../game/world/pieces/shafts.gdshader) adds the faint beams.
+- **The room's own light.** `ROOFED` in [daylight.gd](../game/daylight.gd) is how much of the sky's fill is left indoors. Lights listed as `within` in lamps.gd burn only for someone inside.
+- **For another house:** list its doors and panes. A door has to be in a wall that faces the prop's ±z. Houses with floors ([stacked.gd](../game/world/pieces/stacked.gd)) have not been tried.
+
+Run `tests/indoors.gd`, and look with `tests/indoors_views.gd`.
 
 ### Stacked floors
 

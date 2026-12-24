@@ -84,7 +84,7 @@ func populate(land,visuals:=true):
 
 # Called every step. Walkers are posed every other step and the rest every
 # third, which reads the same and costs half as much.
-func animate(point: Vector2,dt: float):
+func animate(point: Vector2,dt: float,stream: Node=null):
 	clock += dt
 	beat += 1
 	for id in actors:
@@ -96,7 +96,7 @@ func animate(point: Vector2,dt: float):
 			since[id] = 0.0
 		else:
 			since[id] += dt
-		if point.distance_to(place)>=SIGHT:
+		if point.distance_to(place)>=SIGHT or stream and stream.hides(place):
 			if actor.visible:
 				actor.visible = false
 			drawn[id] = place

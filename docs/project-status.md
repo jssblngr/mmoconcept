@@ -2,6 +2,38 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## Inside the tavern, the street is hidden · 24 December
+
+**Creator direction.** "You can't see outside when you enter a building. There should be light that enters from windows, but the outside should be blocked. Just like when you enter a cave, with a smooth transition." Asked to try it on the tavern first.
+
+**A trial on the branch `claude/gifted-keller-m4knbi`, not on `main`.** Still `0.58.0` and protocol 49. Only what a player sees changes, so it plays with any other 0.58.0 and the server needs no update.
+
+| Noon | Full moon |
+| --- | --- |
+| ![Noon](art/indoors/noon.jpg) | ![Full moon](art/indoors/moon.jpg) |
+| **In the doorway** | **Before** |
+| ![Doorway](art/indoors/doorway.jpg) | ![Before](art/indoors/before.jpg) |
+
+[Film: walking in and out](art/indoors/walk.mp4), eight seconds.
+
+- **The street closes in as you walk through the door** and opens again as you leave. It follows your feet, not a clock: stop in the doorway and it stops too.
+- **A few steps of the street stay in sight at each door,** so you can see the way out and whoever is in it. Everyone else out there is hidden, along with their names. You can still hear creatures, and chat still reaches the log. You can't talk to a villager through the wall.
+- **Daylight falls in where the tavern has windows:** six dormers and a round one in each gable, all high up. Each lays a small lit window on the floor that moves with the hour. The moon does the same.
+- **The hearth and candles burn at noon** for whoever is inside.
+- **The house keeps its shadow** when its roof lifts. It used to vanish.
+- All three taverns have it: Pebblewick, Cedarhearth and Fort Rostock. The mayor's house and the Marigold are as they were.
+
+**Mac playtest route (about 5 minutes, solo).** **F3** shows position and frame rate.
+1. In GitHub Desktop fetch, then choose the branch `claude/gifted-keller-m4knbi`. Open Godot, let the import finish and press **F5**.
+2. Go to the tavern at (1474, 3978). Walk in slowly from the south. Stop in the doorway, turn back, go in again.
+3. Run straight through and out of the other door. Is the dark a comfort or a blink?
+4. Stand in the middle and press **T** a few times. Watch the light cross the floor, then look at night.
+5. Note the frame rate in the street, in the doorway and inside.
+
+**To judge.** Cosy or cramped? Is the dark too dark? Do you miss seeing the street? Should more or less of it show at the doors? If it feels right, the mayor's house and its cellar are next. Ideas for the ship are in the [decisions](decisions.md#inside-the-street-is-hidden).
+
+**Not tested here.** How it feels, and the M1 Air's frame rate. [Why](decisions.md#inside-the-street-is-hidden) · [How it works](workshop.md#indoors) · [Checks](playtesting.md#inside-the-tavern)
+
 ## Blows that land · 23 December
 
 **Creator direction.** "Add feedback when you hit an enemy, so it sounds like the weapon connecting. Currently every swing sounds like it wiffs and misses. Also a blood splatter."

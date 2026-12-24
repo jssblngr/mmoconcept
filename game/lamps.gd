@@ -43,6 +43,8 @@ const KINDS := {
 		[Vector3(1.5,1.2,-.9),EMBER,3.0,9.0,.10,.35],
 		[Vector3(0,1.75,3.9),LAMP,4.2,12.0,.02,0.0],
 		[Vector3(0,1.75,-3.9),LAMP,2.6,9.0,.02,0.0]],
+		# Only for whoever is in the room (0.58): the candles on the tables.
+		"within":[[Vector3(-.2,2.2,1.5),LAMP,2.3,8.0,.03,0.0]],
 		"panes":[["+z",-2.34,4.7,2.582,"tall"],["+z",.045,4.7,2.582,"tall"],["+z",2.43,4.7,2.582,"tall"],
 			["-z",2.44,4.7,2.582,"tall"],["-z",.045,4.7,2.582,"tall"],["-z",-2.34,4.7,2.582,"tall"],
 			["+x",0.0,4.75,3.534,"round"],["-x",0.0,4.75,3.558,"round"]]},
@@ -101,6 +103,8 @@ var _glass := {}
 var dark := 0.0
 var shelter := 0.0         # rock overhead, 0 to 1 (coast.gd)
 var gloom := 0.0           # no moon either (clock.gd)
+var housed := 0.0          # how far indoors, 0 to 1 (coast.gd)
+var house: Node3D          # and in which house (world/stream.gd)
 var carried := []          # places in travellers' hands: {at, look, fire, lit, by}
 var eye: OmniLight3D
 var _clock := 1.0
@@ -163,7 +167,9 @@ func gather():
 				if frame:
 					frame.layers = OWN
 			for look in kind.get("lights",[]):
-				places.append({"at":prop.global_transform*look[0],"look":look,"fire":fire,"lit":lit,"under":Ground.deep(tile.key)})
+				places.append({"at":prop.global_transform*look[0],"look":look,"fire":fire,"lit":lit,"under":Ground.deep(tile.key),"prop":prop})
+			for look in kind.get("within",[]):
+				places.append({"at":prop.global_transform*look[0],"look":look,"fire":false,"lit":0.0,"prop":prop,"within":true})
 			if kind.has("panes") and not prop.has_meta("glazed"):
 				prop.set_meta("glazed",true)
 				glaze(prop,kind.panes)
@@ -259,8 +265,10 @@ func advance(hour: float,point: Vector3,dt: float):
 				if is_instance_valid(holder):
 					holder.visible = dark>.02
 	# Under rock a flame shows as it does at night, whatever the hour.
-	if absf(maxf(dark,shelter)-_told)>.004:
-		_told = maxf(dark,shelter)
+	# So does one on a hearth, for whoever is in the room with it.
+	var gloomy := maxf(maxf(dark,shelter),housed*.7)
+	if absf(gloomy-_told)>.004:
+		_told = gloomy
 		for fire in fires:
 			if is_instance_valid(fire.node):
 				fire.node.burn(burning(fire.lit))
@@ -279,6 +287,10 @@ func advance(hour: float,point: Vector3,dt: float):
 			# Under the ground a lantern is lit at noon as well.
 			if place.has("by") or place.get("under",false):
 				goal = maxf(goal,shelter)
+			if housed>0 and is_same(place.get("prop"),house):
+				goal = maxf(goal,housed)
+			elif place.get("within",false):
+				goal = 0.0
 		slot.level = move_toward(slot.level,goal,dt*1.6)
 		var lamp: OmniLight3D = slot.lamp
 		if slot.level<=.004:
@@ -365,7 +377,7 @@ func burning(lit: float) -> float:
 	return smoothstep(lit,lit+.14,dark) if lit>0 else 1.0
 
 func choose(point: Vector3):
-	var ranked := places.filter(func(p): return p.at.distance_to(point)<NEAR and (p.get("under",false) or (burning(p.lit) if p.lit>0 else maxf(dark,p.look[5]))>.01))
+	var ranked := places.filter(func(p): return p.at.distance_to(point)<NEAR and (not p.get("within",false) or housed>0 and is_same(p.prop,house)) and (p.get("under",false) or housed>0 and is_same(p.get("prop"),house) or (burning(p.lit) if p.lit>0 else maxf(dark,p.look[5]))>.01))
 	ranked.append_array(carried.filter(func(p): return not p.own and p.at.distance_to(point)<NEAR))
 	ranked.sort_custom(func(a,b): return a.at.distance_squared_to(point)<b.at.distance_squared_to(point))
 	ranked = carried.filter(func(p): return p.own)+ranked

@@ -43,6 +43,10 @@ const CLEAR := [100.0,3560.0]
 const MOONLIT := [16.0,2200.0]
 const MOONLESS := [2.0,46.0]
 const UNDER := [3.0,30.0]
+# Indoors (0.58). The roof itself stops the sun (world/pieces/walk_in.gd). This
+# is what the walls give back of the sky: the colour it leans to and how far,
+# the share of it left, and the least and most there is of it.
+const ROOFED := ["d9b48c",.55,.62,.09,.43]
 # Where the lamp stands: hour, pitch, yaw. The sun rises east, passes the
 # south and sets north-west, where the fixed camera looks from high ground
 # (vista.gd). It never drops below 19 degrees, so shadows stay on screen.
@@ -61,10 +65,11 @@ var sky: ShaderMaterial     # set by vista.gd
 var hour := -1.0
 var moon := Clock.FULL
 var shelter := 0.0         # how much rock is overhead, 0 to 1 (coast.gd)
+var housed := 0.0          # how far indoors, 0 to 1 (world/stream.gd)
 var back := 40.6           # how far the camera stands off (coast.gd)
 var now := {}
 var _clock := STEP
-var _shown := Vector3(-1,-1,-1)
+var _shown := Vector4(-1,-1,-1,-1)
 
 # Still scenes (the studio, the prop shelf) only want the lamp at CALM.
 static func build(parent: Node, camera: Camera3D) -> DirectionalLight3D:
@@ -137,6 +142,14 @@ static func beneath(out: Dictionary,shelter_: float) -> Dictionary:
 	out.far = lerpf(out.far,minf(out.far,UNDER[1]),shelter_)
 	return out
 
+# What a roof overhead leaves of it, 0 in the street to 1 well inside.
+static func inside(out: Dictionary,housed_: float) -> Dictionary:
+	if housed_<=0:
+		return out
+	out.fill = out.fill.lerp(out.fill.lerp(Color(ROOFED[0]),ROOFED[1]),housed_)
+	out.fill_energy = lerpf(out.fill_energy,clampf(out.fill_energy*ROOFED[2],ROOFED[3],ROOFED[4]),housed_)
+	return out
+
 static func angle(h: float,age := Clock.FULL) -> Vector3:
 	var night := h<SUN_UP or h>=SUN_DOWN
 	return track(MOON,Clock.moon_angle(h,age)) if night else track(SUN,h)
@@ -158,18 +171,18 @@ func advance(h: float,dt: float):
 
 # Whether all but the hour is as it was last shown.
 func same() -> bool:
-	return absf(moon-_shown.x)<.02 and absf(shelter-_shown.y)<.004 and absf(back-_shown.z)<.02
+	return absf(moon-_shown.x)<.02 and absf(shelter-_shown.y)<.004 and absf(back-_shown.z)<.02 and absf(housed-_shown.w)<.004
 
 func show_hour(h: float):
 	_clock = 0.0
 	if is_equal_approx(h,hour) and same():
 		return
 	hour = h
-	_shown = Vector3(moon,shelter,back)
+	_shown = Vector4(moon,shelter,back,housed)
 	now = under(h,moon)
 	# What the sky gives to the first steps of a cave (art/cave.gdshader).
 	var fill: Color = now.fill.srgb_to_linear()*now.fill_energy+now.light.srgb_to_linear()*now.energy*.35
-	now = beneath(now,shelter)
+	now = beneath(inside(now,housed),shelter)
 	sun.rotation_degrees = angle(h,moon)
 	sun.light_color = now.light
 	sun.light_energy = now.energy

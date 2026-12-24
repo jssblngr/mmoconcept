@@ -164,6 +164,10 @@ func fly(m: Mote,walker: Vector3,dt: float):
 	if Vector2(step.x,step.z).length()>.002:
 		m.yaw = lerp_angle(m.yaw,atan2(-step.x,-step.z),minf(dt*6.0,1.0))
 
+# Whoever is indoors sees no butterflies in the room: with the walls closed
+# they were never in it (world/pieces/walk_in.gd).
+var house: Node3D
+
 func advance(centre: Vector2, hour: float, dt: float):
 	if idle:
 		return
@@ -189,6 +193,8 @@ func advance(centre: Vector2, hour: float, dt: float):
 			continue
 		fly(m,walker,dt)
 		var size: float = [.30,.38,.23,.46][m.kind]*smoothstep(0.0,.8,m.age)*smoothstep(0.0,.8,m.life-m.age)
+		if is_instance_valid(house) and house.holds(m.at):
+			size *= 1.0-house.amount
 		var turn := Basis(Vector3.UP,m.yaw)
 		if m.kind==LEAF:
 			# Rocking as it falls, flat once it is down.
