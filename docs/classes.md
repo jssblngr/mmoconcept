@@ -11,8 +11,8 @@
 | [C. Trainers](#c-trainers) | Who teaches what, and how hard they pull | Drafted. Two new skills measured |
 | [D. When they open](#d-when-they-open) | Doors along the way | Drafted. A first build specified |
 | [E. Abilities on the number keys](#e-abilities-on-the-number-keys) | One, two or none | Drafted: mostly none |
-| F. First steps to the Moon | The glow, the book, meditation | Next |
-| G. Crafts | How many, without guilds | |
+| [F. First steps to the Moon](#f-first-steps-to-the-moon) | The glow, the book, meditation | Drafted. A tiny first experiment |
+| G. Crafts | How many, without guilds | Next |
 | H. Who notices | When the remarks come | |
 | [What it takes to carry it](arms.md) | Which training weapons and armour ask for, and what a newcomer starts with. A page of its own, for the equipment session | Planned |
 
@@ -536,7 +536,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 
 ## In two minutes
 
-![The trainers between Earth, Sun and Moon. Three new people, seven who are here already and would teach something new](art/classes/trainers.jpg)
+![The trainers between Earth, Sun and Moon. Three new people, eight who are here already and would teach something new](art/classes/trainers.jpg)
 
 **Three new people are enough for now.** Everybody else is on the island already and only waits to be asked.
 
@@ -554,7 +554,8 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 | **Corrie** at the hive's mouth, who counts the red ones | How a Redjaw thinks, as Grell teaches hounds |
 | **Ena** | *Kindling*, [accepted with part B](#b-spirit) |
 | **Oda** | Lessons against the cold |
-| **Seren** | The deep pool and sitting still. That's part F |
+| **Pip,** who keeps the moon eggs | The borrowed light. [Part F](#f-first-steps-to-the-moon) |
+| **Seren** | The deep pool and sitting still. Part F as well |
 
 **One rule for the pull: a trainer takes only from what has little in common with their own lesson.** It turns out that every class can then train everything it needs and loses nothing. Only somebody who wants the purest of two sides at once pays for it.
 
@@ -629,7 +630,8 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 | **Corrie** | the hive's mouth, 1.1 km | **Redjawlore** | the same | Sun 0.93 | 4 | something of theirs | begins to teach |
 | **Brunna** | the Reedsward, 1.2 km | Fury | the Earth's corner | Sun and Moon 1.33 | 4 | Varn's word | as today |
 | **Oda** | the stone ring, 1.3 km | Circle, Wellspring, **against the cold** | Sun, towards the Moon | Earth 1.13 to 1.33 | 5 | a companion | one lesson more |
-| **Seren** | the lagoon, 2.1 km | Tidewalking, *more in part F* | towards the Moon | Earth and Sun 0.33 | 5 | reaching her | |
+| **Seren** | the lagoon's islet, 2.1 km | Tidewalking, **the deep pool, sitting still** | towards the Moon, up to its corner | Earth and Sun 0.33 to 1.33 | 5 | reaching her | two lessons more |
+| **Pip** | the hill above the lagoon, 2.1 km | **Borrowed light** | the Moon's corner | Earth and Sun 1.13 | 4 | having been in the pool | begins to teach |
 | **Mab** | the Halfway fire, 2.3 km | **Keeping watch, Tending** | halfway, Earth and Sun | Moon 1.33 | 8 | nothing | begins to teach |
 | **Moth** *(new)* | Cedarhearth, 3.7 km | **Answer, Flank** | well out to the Earth | Sun 1.13, Moon 0.73 | 5 | coming up behind her unheard | |
 | **Nettie** | Tamarak, 3.7 km | **Venom** | between Earth and Moon | Sun 1.13 | 5 | a toad's gland | with darts |
@@ -742,7 +744,7 @@ Today a dodger is weaker than everybody else, and this brings them most of the w
 
 - **Mab is six minutes' run from the font, and she's the only one of her kind.** Everybody who wants to be both has to walk to her. I like that. If it turns out that nobody does, put a second halfway trainer in Fort Rostock before moving her.
 - **Moth sleeps wherever the sun is.** So you have to look for her, and at night she isn't there. It's charming once. After the tenth book it's a chore, so she stays on one wall, and moves only along it. *Agreed with the lore session.*
-- **Twenty people teach.** That's plenty for one island. I'd rather give the next area to somebody who's already there, as with Mab, than invent another.
+- **Twenty-one people teach.** That's plenty for one island. I'd rather give the next area to somebody who's already there, as with Mab, than invent another.
 
 ## What it costs to build
 
@@ -1006,3 +1008,167 @@ Five questions. If one answer is no, it isn't a key.
 - **The moment for changing hands:** a few lines, with the weapons.
 - **The light and sitting still:** part F.
 - **Shout and flare:** small to middling, not before somebody stands at the last door.
+
+---
+
+# F. First steps to the Moon
+
+*More of a spoiler than anything else on this page. **No page a player reads may explain it.** Not the guide, not What's new, not a tooltip.*
+
+## In two minutes
+
+**The way in is already in the game, and nobody has noticed.** Pip keeps moon eggs in a pool on the hill above the lagoon. At night Pip says: "Look! Look at them! Oh, you should see it from inside the pool. Don't get in the pool."
+
+**So: get in the pool.** At night, with your torch out and your ember put away, and stand still. After a while the water's blue climbs up you, and when you step out you're still glowing. That's all. Nobody told you.
+
+1. **The first time it's a gift.** It lights your way for a few minutes and then it's gone.
+2. **Pip teaches the borrowed light** to whoever has been in the pool. Alone, no friend needed.
+3. **Seren, on the islet,** teaches the deep pool of Spirit and sitting still. Reaching her takes two people and the tide, as today.
+
+| | A torch | The borrowed light |
+| --- | --- | --- |
+| **Reaches** | 12 metres, at once | 5 metres at first, a torch's after about 100 ranks, 16 after 300 |
+| **Lasts** | for ever | 3 minutes at first, 9 after 150 ranks, 20 after 1,000. Then you sit |
+| **Hands** | one | none |
+| **Leaves you** | as you were | [cold](#the-cold) |
+| **For whom** | everybody | it burns as bright as you lean to the Moon. A fighter's is hardly a glimmer |
+
+**What earns a scholar their ranks?** Rats, like everybody, for the first few dozen. Then two things nobody else gets: **lighting the way** for a company in the dark, and **finding** what only shows in blue light.
+
+**It's a slow road.** Somebody who lights the way at night gets about four ranks where a fighter gets ten. That suits a path that should be rare. It mustn't feel like a punishment, so the finds have to be good.
+
+**The smallest experiment is tiny:** the pool alone. No lesson, no save, no new word. It answers whether anybody gets in.
+
+## What the creator said
+
+- "The moonwell might be for a trainer that teaches you to glow blue in dark places, making a torch unnecessary. This will need to go into a spell or ability book that you can assign to hotkeys. But it costs spirit/mana and runs out."
+- Scholars learn total mana, and to meditate: a little faster, sitting still, open to attacks.
+- Using a scholar's skill leaves the caster [cold](#the-cold). *Accepted.*
+- In the Blackspruce the cold light is the only one that doesn't draw what mustn't be named. *Passed on by the lore session.*
+
+Everything below is proposed.
+
+## Where it is
+
+**Moonpool Basin,** two kilometres up the north beach, some five to eight minutes on foot. It has belonged to the Moon since healers went over to the Sun, and nobody needs it for anything now.
+
+| | Who can get there | What's there |
+| --- | --- | --- |
+| **Pip's pool,** on the hill | anybody, alone, along a row of lanterns | The first step |
+| **Seren's islet,** in the lagoon | two people who work out the two stones, and the tide | The second |
+
+**The signposts are people, and most of them stand already.**
+- Ena, asked where the water comes from: "There's a spring above the lagoon that tastes the same."
+- Seren: "If you hear humming, that's Pip, on the hill. Follow the lanterns north. Don't hum back."
+- Ula has maps of that beach, and stories about the lagoon.
+- Pip, at night, as above. And: "When the moon's on the water I can't tell which ones I grew and which ones just came to visit."
+
+**I wouldn't add a single hint.** If in a month nobody has got in, give one line to somebody who saw it happen once: "There was a girl who used to come down from there in the dark without a lamp. You could see her for miles."
+
+## The pool
+
+- **When:** any hour of the night, except when there's no moon at all.
+- **How:** wade in, no torch and no ember in the hand, and stand still for about as long as it takes to get bored. Around twenty breaths. A light somebody else holds nearby spoils it.
+- **What you see:** the eggs brighten first. Then the blue comes up from your knees. Your bar of Spirit appears, if you've never had one, and stays as long as the glow does.
+- **What you're told:** in the log, "It's cold, and it isn't yours." From Pip, the next time you talk: "I *said* don't. … Well. It likes you. It doesn't like everybody. It didn't like the goose."
+- **How often:** once a night. It's a gift, and it's the same for everybody whatever they've trained.
+
+## The borrowed light
+
+1. **You light it yourself,** a soft blue all round you, from a key. No hand, no moment to take it up, nothing carried.
+2. **It works only in the dark.** By day and beside a fire you'd see nothing of it, and it doesn't come.
+3. **It spends half a point of Spirit a second** and nothing returns meanwhile. When Spirit is out, it goes out.
+4. **It reaches everybody near.** Friends see by it as they would by a torch. It makes only its owner cold.
+5. **It burns as bright as you lean to the Moon,** by the same rule as an ember. *This is what keeps torches alive.* Without it every fighter would take one lesson, have light for more than half of every night and never miss the Spirit.
+6. **It draws nothing** in the Blackspruce.
+
+| Lessons of it | A newcomer who only knows Bram | A fighter of 100 | A fighter of 300 | A healer of 300 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 5.4 m | nothing | nothing | nothing |
+| 10 | 8.1 | 3.8 | 2.2 | 2.3 |
+| 40 | 12.5 | 10.2 | 6.5 | 6.7 |
+| 100 | 15.4 | 15.4 | 11.6 | 11.8 |
+
+*Calculated. Without a torch or a moon anybody sees a few steps, about 4 to 8 metres.*
+
+So a healer can have it. A useful light takes them forty lessons, a dimmer ember, and the cold each time. That's a choice.
+
+**A scholar's night.** A night lasts 36 minutes of play. After 150 ranks the light holds for nine and a little over one of sitting fills the pool again. So a grown scholar lights 86% of a night, in stretches, with a company standing round them in between. *That's the game in it:* when to stop, and where.
+
+**Torches, lanterns and other people's fires keep their worth.** A torch is free, warm, bright from the first day, and never has to sit down. A lantern leaves the hands free without any Moon in you. The blue light is best exactly where the others are worst: on long trips through the dark, for a company with full hands, and where nothing warm should burn.
+
+## The book
+
+The creator wants a book of what you've learned, from which you put things on a key. **The hotkey session has built that page:** it lists what you have and nothing you don't. The light and sitting still are two more entries. The page never says that there might be more.
+
+*I'd have no book as a thing in the world.* If one is wanted, Pip's could be the one: "It's mostly recipes. The last page isn't."
+
+## Sitting still
+
+[As in part B.](#the-moons-way) From a key, or by standing still long enough with nothing in your hands. You sit, your eyes close, and the screen goes dark but for what you can hear. Any step or bite ends it.
+
+- **From Seren,** because the tide taught her. "Sit. No, further out. It'll come up to you. It always has, so far."
+- **It's better with company.** Somebody has to watch. That's worth something to them, too: guarding a sitting scholar could count as [helping](economy.md#who-learns-from-a-kill) does today.
+
+## What earns a scholar their ranks
+
+**1. Rats.** The first few dozen, like everybody. What you need for that counts for no side.
+
+**2. Lighting the way.** When a creature falls in the dark, whoever held the blue light over the fight learns from it, two thirds of what it would teach them, once for each creature. It's the healers' rule for [mending after a fight](#the-rules-exactly), with light for warmth.
+
+- It pays only at night, in caves and under the Blackspruce, only while the light is lit, and only for creatures that still have something to teach.
+- **What it comes to,** in the same company and the same hours: *calculated*
+
+| Of the time, it's dark | After 25 hours | After 50 | After 260, a year |
+| --- | ---: | ---: | ---: |
+| a third: ordinary nights | 122 ranks, a fighter 288 | 182, 427 | 429, 1,002 |
+| half: caves, the Blackspruce | 151 | 225 | 529 |
+| always | 215 | 319 | 748 |
+
+**3. Finds.** Some things show only in blue light: a mark on a stone, writing under a bridge, a flower that's grey by day. Each one is worth **one whole lesson, whatever you know already,** once for each traveller. So forty finds are forty ranks, for somebody with 20 as for somebody with 500.
+
+- **The first twelve suggest themselves:** one mark for each of [the twelve figures](lore.md), hidden near whoever talks about it without knowing. A kettle scratched under Mab's bench. A bell beneath Orris's floor. Whoever finds two begins to look up. *Where each one goes is the lore session's.*
+- **They can be told,** and will be. That's all right. Being shown the kettle by a friend in the middle of the night is a good evening too.
+
+**4. Not sitting.** Sitting still teaches nothing, or scholars would be found asleep in every tavern.
+
+## Keeping it a discovery
+
+- **Nothing says "scholar".** Not the ledger, not Bram, not the page of abilities. The first person to use the word is somebody else's friend.
+- **Lessons have plain names** in the ledger: *Borrowed light, The deep pool, Sitting still.* They sound like manners.
+- **It isn't locked, only unsaid.** The older plan gave each traveller their own hidden trail so that no guide could spoil it. With twenty people on the island that's a great deal of work against very few guides. *Keep it in the drawer.*
+- **It stays rare by itself:** it's slow, it's cold, it hits nothing, and it needs friends who want it along.
+
+## The strongest build a min-maxer would find
+
+| Tried | What it gives | What stops it |
+| --- | --- | --- |
+| **Every fighter takes one lesson of light** | Three minutes of light at a time, for Spirit they never use | It burns as bright as they lean. One lesson beside a hundred of fighting is nothing |
+| **A newcomer takes the light first of all,** before the yard | A real light on the first night, and both hands free | Pip is two kilometres off, and every lesson with Orla takes it away again. If somebody walks there in their first hour, they've earned it |
+| **Stand in the dark beside a company, lit, and do nothing** | Two thirds of each lesson | You do pay for it in Spirit and in sitting. A healer who only mends does the same. *Watch it* |
+| **Two scholars take turns,** one sits while the other shines | Light all night | Nothing. Bravo |
+| **A healer with the light** | Both, for one fight | The cold, and a dimmer ember |
+| **Collect all the finds with a list from a friend** | As many ranks as there are marks, twelve at first | They're worth one lesson each and run out |
+
+## What it costs to build
+
+| Piece | Cost | Waits for |
+| --- | --- | --- |
+| **The pool,** as a gift once a night | **Small.** A place, a wait, a blue light that friends see, two lines | nothing. The lamps know lights that walk with people already, since torches |
+| Borrowed light as a lesson, with key, Spirit and cold | middling | the hotkey page on `main`, the Spirit rules, the lean |
+| Sitting still | small to middling: a pose, the dark screen, the return | the Spirit rules |
+| Learning by lighting | small | the borrowed light |
+| Finds | small for the rule, steady work for the marks | the borrowed light |
+
+**The smallest experiment** is the first row, and it needs none of the others. *It should go in without a word to the players.* If I may choose, leave it out of What's new and see how long it takes.
+
+## What I would challenge
+
+- **The islet needs two people, and a scholar's path runs through it.** I like that, since nobody becomes a scholar without a friend. But if only one person on the server is awake at night, they wait. The first step doesn't depend on it, and that's enough.
+- **Nights are a third of the time.** A scholar by day is a poor fighter with a deep blue bar. They need something to do in the sun: maps, crafts, reading old stones. That's a design of its own, and the finds are only its beginning.
+- **A slow class in a game with few people** may simply have nobody in it. That would be sad and not a failure. The light is still worth meeting.
+
+## How it was measured
+
+- `python3 tools/classes.py moon`, calculated, with the hours of a fighter in a regular three. Nights from `daylight.gd`, a torch from `lamps.gd`.
+- **Guessed:** every number of the light, and that forty finds can be made. **Nobody has played it.**

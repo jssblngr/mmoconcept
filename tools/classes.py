@@ -9,6 +9,7 @@ rank effects from game/data/teachers.json. Nothing in the game uses it.
     python3 tools/classes.py arms       what weapons and armour ask for, and when somebody gets there
     python3 tools/classes.py places     where every lesson stands, and who pulls on what
     python3 tools/classes.py doors      when each trainer opens, in several lives
+    python3 tools/classes.py moon       the blue light, and what a scholar learns by
     python3 tools/classes.py map        the picture of it, as SVG
     python3 tools/classes.py born       how the gap between the peoples closes (tools/peoples.json)
 
@@ -269,7 +270,7 @@ PLACES = {
     'Kindling': ('Ena', (.1, .8, .1)), 'Mending': ('Tovin', (0, 1, 0)), 'Solace': ('Tovin', (0, 1, 0)), 'Stewardship': ('Tovin', (0, 1, 0)),
     'Reach': ('Maud', (.3, .65, .05)), 'Surge': ('Maud', (.3, .65, .05)), 'Raising': ('Hesk', (0, 1, 0)), 'Circle': ('Oda', (.05, .65, .3)),
     'Wellspring': ('Oda', (0, .5, .5)), 'Warmth kept': ('Oda', (0, .5, .5)),
-    'Tidewalking': ('Seren', (.25, .25, .5)), 'the deep pool': ('Seren', (0, .1, .9)), 'sitting still': ('Seren', (0, 0, 1)),
+    'Borrowed light': ('Pip', (.05, .05, .9)), 'Tidewalking': ('Seren', (.25, .25, .5)), 'the deep pool': ('Seren', (0, .1, .9)), 'sitting still': ('Seren', (0, 0, 1)),
 }
 
 def pulls(on, by):
@@ -329,10 +330,10 @@ def show_map():
     who = {'Bram': ((1/3, 1/3, 1/3), 'now', 14, 6), 'Wick': ((.29, .29, .42), 'now', 14, 6), 'Orla': ((.90, .07, .03), 'now', 14, 6), 'Brunna': ((.90, .015, .085), 'now', 14, 6),
            'Kest': ((.71, .13, .16), 'now', 14, 6), 'Hale': ((.575, .355, .07), 'now', 14, 6), 'Grell': ((.47, .13, .40), 'now', 14, 6), 'Tovin': ((.05, .92, .03), 'now', -72, 6),
            'Hesk': ((.03, .88, .09), 'now', -70, 6), 'Maud': ((.25, .68, .07), 'now', 14, 6), 'Oda': ((.03, .55, .42), 'more', 16, 6), 'Ena': ((.11, .77, .12), 'more', -60, 6),
-           'Seren': ((.07, .11, .82), 'more', 22, 6), 'Linnet': ((.42, .34, .24), 'more', 14, 6), 'Mab': ((.485, .485, .03), 'more', 14, 6), 'Nettie': ((.49, .03, .48), 'more', -90, 6),
+           'Seren': ((.10, .12, .78), 'more', 24, 6), 'Pip': ((.02, .05, .93), 'more', 40, 6), 'Linnet': ((.42, .34, .24), 'more', 14, 6), 'Mab': ((.485, .485, .03), 'more', 14, 6), 'Nettie': ((.49, .03, .48), 'more', -90, 6),
            'Corrie': ((.56, .05, .39), 'more', -86, 6), 'Moth': ((.80, .02, .18), 'new', -76, 6), 'Posy': ((.45, .22, .33), 'new', 16, 6), 'Osric': ((.66, .31, .03), 'new', 14, 6)}
     areas = {'MAULER': (315, 1075), 'FENCER · STRIDER': (440, 925), 'ANCHOR': (560, 1015), 'RANGER': (640, 925), 'VIPER': (590, 645), 'WARDEN': (590, 700),
-             'PALADIN': (705, 1018), 'WAYFARER': (905, 1050), 'LIFECALLER': (1262, 1066), 'BEACON': (1140, 925), 'CONDUIT': (1030, 760), 'SCHOLAR': (800, 235)}
+             'PALADIN': (705, 1018), 'WAYFARER': (905, 1050), 'LIFECALLER': (1262, 1066), 'BEACON': (1140, 925), 'CONDUIT': (1030, 760), 'SCHOLAR': (800, 262)}
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="Verdana, DejaVu Sans, sans-serif">',
            '<defs>']
     for name, (x, y), colour in (('e', E, '#c4714f'), ('s', S, '#d9a743'), ('m', M, '#5f7fb8')):
@@ -400,6 +401,28 @@ def show_doors():
         way, part = towards(now, 'Answer')
         print(f'  {lessons:3d} plain lessons: {way:.0f} towards Moth, {part:.0%} of what counts, {lost:.0f} healing ranks gone')
 
+# docs/classes.md, part F.
+LIGHT, SPENDS, TORCH, NIGHT = (.4, 14), .5, 12.5, 100*(24-20.5+5.2)/24     # metres a rank adds, Spirit a second, a torch's metres, minutes from dusk to dawn
+
+def reach_of(rank, lean): return (5+mellow(*LIGHT, rank))*min(1, lean/.5)**.5 if lean > .03 else 0
+
+def show_moon():
+    print(f'The blue light. A torch reaches {TORCH} m for ever, and a night lasts {NIGHT:.0f} minutes')
+    for total in (1, 10, 50, 150, 300, 1000):
+        pool, sit, light = (0, 0, 1) if total == 1 else (total*.4, total*.2, total*.4)
+        size = 100+mellow(3.5, 900, pool); lit = size/SPENDS; rest = size/(BACK+mellow(*SIT, sit))
+        print(f'  {total:5d} Moon ranks: {reach_of(light, 1):4.1f} m for {lit/60:4.1f} min, then {rest/60:.1f} min of sitting. {lit/(lit+rest):.0%} of a night')
+    print('One lesson of it for somebody else: how far it reaches')
+    for who, own in (('a newcomer with only Bram\'s lessons', 0), ('a fighter of 100', 80), ('a fighter of 300', 250), ('a healer of 300', 240)):
+        print(f'  {who:38}'+', '.join(f'{n} lessons {reach_of(n, n/(n+own)):.1f} m' for n in (1, 10, 40, 100)))
+    print('What a scholar learns by, beside a fighter in the same company: ranks after')
+    for name, part in (('lighting the way, a third of the time dark', .33*.67), ('half of it dark: caves, the Blackspruce', .5*.67), ('always in the dark', .67)):
+        row = []
+        for hours_, reached in HOURS[1:6]:
+            row.append(f'{hours_} h {ranks(paid(reached, FIGHTING)*part, 5):.0f} of {reached}')
+        print(f'  {name:44}'+', '.join(row))
+    print('  a find worth one lesson each: forty of them for somebody of 100 ranks are 40 more, whatever their hours')
+
 if __name__ == '__main__':
-    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born, 'spirit': show_spirit, 'arms': show_arms, 'places': show_places, 'doors': show_doors, 'map': show_map}
+    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born, 'spirit': show_spirit, 'arms': show_arms, 'places': show_places, 'doors': show_doors, 'moon': show_moon, 'map': show_map}
     for name in sys.argv[1:] or [t for t in tables if t != 'map']: tables[name](); print()
