@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The sounds of the weather (game/audio/soundscape.gd): rain, a hard wind,
-thunder, steps in snow and puddles, and a lake's ice before it goes, made here
-from noise. Nothing is recorded or downloaded. Needs
-NumPy and ffmpeg:
+thunder, steps in snow, and a lake's ice before it goes, made here from noise.
+Nothing is recorded or downloaded. Steps in puddles are real water and have
+their own script, puddle_sounds.py. Needs NumPy and ffmpeg:
 
     python3 tools/weather_sounds.py      writes game/audio/weather/*.ogg
 """
@@ -179,26 +179,6 @@ def gives():
     return ends(shores(x, .7, .2))
 
 
-def wet_step(k):
-    """A boot in a puddle: psh. One rush of water and nothing else. There is no
-    note anywhere in it: bubbles and a hollow plosh were tried, and a run
-    through a puddle turned into a tune."""
-    long = .55
-    s = t(long)
-    opens = rng.uniform(.012, .022)
-    dies = rng.uniform(10.5, 13.5)
-    rise = np.minimum(s / opens, 1) ** 1.3
-    # Water is never smooth: fast, uneven flutter, too quick to hear as a beat.
-    flutter = .55 + np.interp(s, np.linspace(0, long, 150), rng.random(150)) * .9
-    x = noise(long, 1100, 7500) * rise * np.exp(-s * dies) * flutter
-    x += noise(long, 450, 2400) * rise * np.exp(-s * dies * 1.5) * .75
-    x += noise(long, 200, 700) * rise * np.exp(-s * 30) * .35
-    # The finest of the spray hangs on a little longer.
-    x += noise(long, 3000, 10000) * np.minimum(s / .05, 1) * np.exp(-s * 7.5) * flutter * .22
-    x[-int(RATE * .12):] *= np.linspace(1, 0, int(RATE * .12)) ** 2
-    return x
-
-
 def roll(long, high, starts, dies):
     """Thunder on its way through the hills: many claps from along the bolt,
     each lower and duller than the last. Enough of it lies above 100 hertz for
@@ -247,7 +227,7 @@ def main():
     for k in range(4):
         save("step_snow_%d" % (k + 1), step(k), .6)
     before = rng.bit_generator.state
-    rng.bit_generator.advance(110060)       # where the thunder that was approved began
+    rng.bit_generator.advance(110060)       # where the thunder began when it was first heard
     for k in range(2):
         save("thunder_near_%d" % (k + 1), near(k), .8)
     for k in range(3):
@@ -259,9 +239,6 @@ def main():
     for k in range(4):
         save("ice_crack_%d" % (k + 1), crack(k), .75)
     save("ice_break", gives(), .8)
-    rng.bit_generator.state = np.random.default_rng(592).bit_generator.state
-    for k in range(6):
-        save("step_wet_%d" % (k + 1), wet_step(k), .7)
 
 
 if __name__ == "__main__":
