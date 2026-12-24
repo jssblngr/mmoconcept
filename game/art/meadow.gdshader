@@ -13,7 +13,11 @@ uniform float reach = 40.;
 uniform vec4 low[16];
 varying vec2 world_xz;
 varying float height;
+varying float light;
+varying float lying;
+varying float heath;
 #include "res://art/patches.gdshaderinc"
+#include "res://art/weather.gdshaderinc"
 #include "res://world/room.gdshaderinc"
 
 void vertex() {
@@ -33,6 +37,15 @@ void vertex() {
 	}
 	world_xz = root.xz;
 	height = VERTEX.y;
+	light = cloud_light(root.xz);
+	lying = snow_lying(root);
+	// Flowers are over by the end of autumn.
+	bool bloom = (INSTANCE_CUSTOM.y < .5 && INSTANCE_CUSTOM.x > 3.5) || (INSTANCE_CUSTOM.y > .5 && INSTANCE_CUSTOM.y < 1.5 && INSTANCE_CUSTOM.x < 2.5);
+	if (bloom) tall *= 1. - smoothstep(own * .6, own * .6 + .3, year_state.z);
+	heath = INSTANCE_CUSTOM.y > 2.5 && INSTANCE_CUSTOM.x < .5 ? 1. : 0.;
+	// Snow buries the low ones and leaves the tall ones standing in it.
+	root.y -= lying * mix(.011, .020, own);
+	if (bloom && tall < .02) wide = 0.;
 	vec3 right = normalize(vec3(INV_VIEW_MATRIX[0].x, 0., INV_VIEW_MATRIX[0].z));
 	vec3 up = normalize(vec3(0., 1., 0.) + INV_VIEW_MATRIX[1].xyz * .7);
 	// Shrink away at the edge of the scattered ground, so nothing pops in.
@@ -67,7 +80,10 @@ void fragment() {
 	vec2 px = UV * vec2(2048., 1024.);
 	float level = max(0., .5 * log2(max(dot(dFdx(px), dFdx(px)), dot(dFdy(px), dFdy(px)))));
 	// Dark at the root, where the ground is, and lit toward the tips.
-	ALBEDO = ink.rgb * COLOR.rgb * patch_tint(world_xz) * mix(.66, .98, height);
+	vec3 color = ink.rgb * COLOR.rgb;
+	color = mix(color, vec3(dot(color, vec3(.40, .52, .08))) * vec3(1.32, 1.06, .60), max(smoothstep(.0, .10, color.g - color.b), heath) * year_state.z * mix(.68, .85, heath));
+	color *= patch_tint(world_xz) * mix(.66, .98, height);
+	ALBEDO = mix(color, snow_color(.8), smoothstep(.35, .9, height) * smoothstep(1., 12., lying) * .62) * light;
 	ALPHA = ink.a * (1. + level * .28);
 	ALPHA_SCISSOR_THRESHOLD = .4;
 	ROUGHNESS = 1.;

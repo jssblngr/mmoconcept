@@ -1,5 +1,5 @@
 shader_type spatial;
-// A painted traveller in colours of their own choosing (0.59). The figure's
+// A painted traveller in colours of their own choosing (0.60). The figure's
 // picture keeps its light, folds and wear. Its look (tools/looks/masks.py) says
 // where each part is: red hair or crest, green skin or fur, blue the iris. The
 // fourth channel is the beard, or on Thoom and Fen the skin's own light with

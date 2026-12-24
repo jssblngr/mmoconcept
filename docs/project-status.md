@@ -1,12 +1,12 @@
-# The Clearing · POC 0.59.0
+# The Clearing · POC 0.60.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.59 · Plash's mirror · 24 December
+## 0.60 · Plash's mirror · 24 December
 
 **Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
 
-**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** This is the first of four steps: colours, patterns, markings, head sizes and the mirror. Version `0.59.0`, protocol 51, archive 16, tile check `b6f69e722c06`. **Host and players update together.** It includes 0.58.1. Once 0.59 has saved a traveller, 0.58 can't open them.
+**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** This is the first of four steps: colours, patterns, markings, head sizes and the mirror. Version `0.60.0`, protocol 52, archive 16, tile check `b6f69e722c06`. **Host and players update together.** It includes the weather of 0.59. Once 0.60 has saved a traveller, 0.59 can't open them.
 
 ![Four of the mirror's pages](art/looks/mirror.jpg)
 
@@ -29,11 +29,52 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **To judge.** Which colours are too strong, or missing? Are the heads the right size? Is the first turn to the mirror quick, or is there a pause?
 
-**Three [new faces for the Human man](art/looks/faces/README.md) are in the mirror**, on the branch `claude/looks-faces-human-m`, which includes all of the above. To judge: do they belong beside the painted man on the Mac's screen? Is there a pause when one is picked? Five for each Halfling are next.
+**Three [new faces for the Human man](art/looks/faces/README.md) are in the mirror** too. To judge: do they belong beside the painted man on the Mac's screen? Is there a pause when one is picked? Five for each Halfling are next.
 
 **Not in this step.** Hairstyles and crests are being made in a session of their own. Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 
-[Why](decisions.md#059--plashs-mirror) · [How it works](looks.md) · [Checks](playtesting.md#059--plashs-mirror)
+[Why](decisions.md#060--plashs-mirror) · [How it works](looks.md) · [Checks](playtesting.md#060--plashs-mirror)
+
+## 0.59 · Seasons, weather and the turning sky · 24 December
+
+**Creator direction.** Months measured by the moon, each with its zodiac figure, as in Clan Lord. The figures stand in the night sky, never explained, for a scholar to work out. Snow north of Saint Jonn's Bridge and not south of it, lying all winter from Crosswind north and on high ground. Snow is slow, slides, and shuts the steepest slopes. Rain is bad for torches and snow isn't. Northern lakes freeze over for a short time. Weather is random, the server's, and the same for everyone. Then: the stars "as accurate as possible" by the hour, month and year; footprints; snow that packs down where people walk; lakes "super slippery with lots of inertia".
+
+**On `main` for playtest** since 24 December, at the creator's word, before anybody had played it. Version `0.59.0`, protocol 51, archive 15, tile check `b6f69e722c06`. Host and players update together. Saves don't change.
+
+![Autumn, a snowstorm by Cedarhearth, a path trodden in the snow, and the first midnight of winter](art/seasons.jpg)
+
+| | World time | Real time |
+| --- | --- | --- |
+| Day | 24 hours | 100 minutes |
+| Month | 28 days, one moon | 46 hours 40 minutes |
+| Season | 3 months | 5 days 20 hours |
+| Year | 12 months, 336 days | 23 days 8 hours |
+
+The world's first winter begins at 09:20 UTC on 24 December 2026.
+
+- **The sky** is one sphere turning about a fixed point in the north: 15° an hour, about 1° further each night, one figure further each month, and exactly back after a year. At midnight on a month's first night its figure stands upright in the usual view. The same one opens every winter. Seen from high ground that falls away to the north, on a dark clear night, by standing still.
+- **Clouds** cast shadows that cross the land. Everyone sees the same ones.
+- **Leaves** turn and fall everywhere. Grass goes to straw.
+- **Snow** slows, slides and shuts steep slopes. Roads are never closed.
+- **Footprints** last about four minutes. Walking the same line packs the snow, and a trodden path is nearly a fifth quicker at 40 cm. Everybody shares it. New snow fills it.
+- **Bare lake ice** slides you 12 metres after you let go. On grass it is 1.6.
+- **Torches** go out in the rain, sooner in harder rain, and may not light again at once. Snow does them no harm.
+
+**The twelve figures are Clan Lord's,** star for star and in its order, as the creator asked: Rat, Cat, Healer in spring; Foxweir, Rooster, Warrior in summer; Pig, Centaur, Mystic in autumn; Ruknee, Shredders, Ancient in winter. So **the Ruknee opens every winter.** They are in [zodiac.json](../game/data/zodiac.json). [What was found](puddleopedia.md#the-solar-zodiac)
+
+**The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
+
+**Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
+1. Pull `main` in GitHub Desktop. Let Godot import, press **F5**, then **W**.
+2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
+3. *Centaur · autumn*, then walk into any wood. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
+4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
+5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round.
+6. *Ruknee · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
+
+**To judge.** The frame rate in a snowstorm. Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain? Do the rain, wind and snow steps sound right? Nobody has heard them.
+
+[Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
 
 ## 0.58.1 · Woods without a ruler · 24 December
 
@@ -102,7 +143,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **The Marigold has three floors.** Deck, living deck and an open hold. There is more than three times the floor there was in the first build, and the rats are spread down a hold of 264 m².
 - **Your washroom makes you a man or a woman,** and you can swap in the other one until you leave the ship.
 - **Seven people at breakfast,** one of each people. Tell one of them you are theirs, and [confirm it](art/passage/people.jpg).
-- **The barber takes your hood down.** Hair and skin were listed there as *To come* until [0.59](#059--plashs-mirror--24-december).
+- **The barber takes your hood down.** Hair and skin were listed there as *To come* until [0.60](#060--plashs-mirror--24-december).
 - **The captain** gives you a dagger, and four glints when the hold is quiet. [On deck](art/passage/captain.jpg). Then you sleep, and wake in port.
 - **In port** the cabin glass asks if this is you. The other washroom and the cloak in the closet still work. The gangway warns you that it can't be undone.
 - **The fourteen painted figures are the travellers now,** solo and online, saved and shared. The original human and Human New are gone. Travellers from before become the nearest painted figure.

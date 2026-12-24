@@ -2,9 +2,9 @@
 
 **Creator direction, 24 December.** The barber aboard the Marigold lets you choose. Skin colour, hair style, hair colour, and beard and its colour for men. Thoom may have odd skin colours. Fen have a wide range of furs and different fur patterns, and Thoom something of their own. Five faces for every people and sex, and 5 to 10 hairstyles from short to long. Dwarves have extra long beards nobody else can match. Male Thoom heads a bit smaller, both Fen heads larger.
 
-**Built so far.** Step 1, in 0.59: [status and playtest route](project-status.md#059--plashs-mirror--24-december). Steps 2 and 4 are being tried in their own sessions.
+**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Three new faces for the Human man are in the mirror too. Five for every other body are being made, Halflings first. Hair and crests are made and being improved, and aren't in the mirror yet.
 
-**Agreed order.** 1. Colours, patterns, markings, head sizes and the barber's mirror. 2. Hair and crests. 3. Beards. 4. Faces, if the trial of new ones is good enough. Then a barber ashore.
+**Agreed order.** 1. Colours, patterns, markings, head sizes and the barber's mirror. 2. Hair and crests. 3. Beards. 4. Faces. Then a barber ashore. The creator saw the first three new faces on 24 December, found them "better than I expected", and asked for five for each body. So faces go ahead beside hair, and beards come after both.
 
 ## What the first tests showed
 
@@ -47,13 +47,17 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 
 **Room it takes.** A figure somebody has recoloured needs one more picture of 1.4 MB on the graphics card, and 0.7 MB for a pattern. They load when first shown. The files are about 16 MB in all.
 
-**Who owns what while three sessions work.**
+**Who does what while three sessions work.** They meet on the branch `claude/zealous-hamilton-fny8lc`, which also has the weather from `main`. Merge it into your own before you wire anything. Nothing goes to `main` until the creator says so.
 
-| Session | Owns |
-| --- | --- |
-| Colours, patterns, head sizes, mirror | `game/guise.gd`, `game/data/guises.json`, the painted shader and masks, wardrobe, archive, protocol, server, voyage |
-| Hair and crests | `game/hair.gd`, `game/art/painted/hair`, `tools/looks/hair*` |
-| Faces | `game/face.gd`, `game/art/painted/faces`, `tools/looks/face*` |
+| Session | Does | Files it may change |
+| --- | --- | --- |
+| Colours and mirror | Joins the branches, tests the whole, reviews the others' work and recommends | Protocol, version, archive, server, wardrobe, the painted shader and masks |
+| Hair and crests | The pieces, then wiring them to the mirror and to `traveler.gd` | `game/hair.gd`, `game/art/painted/hair`, `tools/looks/hair*`, and for the wiring `guise.gd`, `guises.json` and `mirror.gd` |
+| Faces | Five for every body: both Halflings, then the creator looks, then the rest. Thoom and Fen last | `game/face.gd`, `game/art/painted/faces`, `tools/looks/face*`, and the `faces` list in `guises.json` |
+
+**What the creator thinks of the painted faces,** 24 December: "they're detailed, but yes - editing them made them poor. Lets see how the new method with the new face dev does." So don't cut or patch the painted heads any further. New faces are built from anatomy, as the first three men were, and aim for the painting's detail. Whether the painted faces are ever retired waits until the creator has seen the new ones. *Recommended:* make one of each body's five the painted person remade.
+
+**Recommended, not yet built.** A new face should arrive in one of the shared hairstyles, not in hair of its own. Hair of its own is half of the 1.25 MB each face takes, and there will be sixty faces. Stubble should be a layer of its own, so that a beard can replace it.
 
 ## Tools
 

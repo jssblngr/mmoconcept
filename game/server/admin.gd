@@ -18,6 +18,7 @@ const HELP := """Commands
   say MESSAGE                  Notice to everyone online
   sail NAME                    Put a traveler back aboard ship, to choose again who they are
   cloak NAME                   Hood a game master as the cloaked figure, or unhood them
+  weather                      The season, the sky and how much snow lies
   practice [NAME]              Set down a practice amber by a traveler, to try the draw
   backup                       Save everyone and write a backup now
   legacy                       Find 0.32–0.35 travelers on this computer
@@ -75,6 +76,8 @@ static func run(host,vault,line: String) -> String:
 			else:
 				lines.append("Server not running.")
 			return "\n".join(lines)
+		"weather":
+			return host.world.weather.describe() if live else "Server not running."
 		"invite":
 			var uses := int(rest[0]) if rest.size()>0 and rest[0].is_valid_int() else 1
 			var days := float(rest[1]) if rest.size()>1 and rest[1].is_valid_float() else 7.0

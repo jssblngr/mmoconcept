@@ -304,7 +304,7 @@ func solo():
 	pick("trim","the barber")
 	await settled("the haircut")
 	check(v.stage()==Voyage.CAPTAIN and scene.hero.body=="elf_f","themselves at last")
-	# And straight to the mirror (0.59), to say what colour that is.
+	# And straight to the mirror (0.60), to say what colour that is.
 	check(v.mirror.visible and v.mirror.body=="elf_f" and not v.parley.visible and v.engaged(),"in front of the glass")
 	v.mirror.choose(Guise.SKIN,13)
 	v.mirror.choose(Guise.TONE,11)

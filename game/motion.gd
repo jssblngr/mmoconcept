@@ -1,6 +1,9 @@
 extends RefCounted
 
 # Map coordinates are east and north. Obstacles are circles expanded by body radius.
+const Weather = preload("res://weather.gd")
+const Ground = preload("res://world/ground.gd")
+const Trails = preload("res://trails.gd")
 const PITCH := 34.0
 # Where a fresh or departing traveller appears: the arrival marker beside the
 # font (world/map.gd).
@@ -38,6 +41,9 @@ var bodies: Array = []
 # What works put in the way (making/solids.gd), by cell: a standing tree, a
 # log. Shared by everyone in the world, like bodies.
 var made := {}
+# The snow and ice underfoot (weather.gd), one for everyone in the world. null
+# or a bare one changes nothing about walking.
+var weather
 
 func cell_at(p: Vector2) -> Vector2i:
 	return Vector2i(floori(p.x/CELL),floori(p.y/CELL))
@@ -166,6 +172,7 @@ func share_map(other):
 	fallback = other.fallback
 	bodies = other.bodies
 	made = other.made
+	weather = other.weather
 
 func near(p: Vector2) -> Array:
 	ensure_at(p)
@@ -212,16 +219,106 @@ func grade(p: Vector2,direction: Vector2,level:=0) -> float:
 			return 0.0
 	return (map.height(probe,level)-map.height(p,level))/PROBE
 
+# Snow and ice (0.59). Deep snow drags at every step, and what little of it
+# hides the ground is slippery: whoever walks there gathers speed, turns and
+# stops slowly. A slope as steep as SLIPS gives no foothold under snow, so
+# nobody climbs it, and whoever stands on one slides down until it eases.
+# Roads are trodden: thinner snow and a better hold, so none is ever closed.
+# Boards, stairs and floors are swept. The same for travellers and creatures,
+# on the server and in each client's prediction. Prototype tuning
+# (docs/decisions.md): 10 cm is walked at .9 of the pace, 30 cm at .74 and
+# 60 cm at .59.
+const DRAG := .0115          # for each centimetre
+const SLICK := .5            # how slippery snow is, once COVERS centimetres deep
+const COVERS := 12.0
+const GLASS := .93           # and bare ice
+const ICED := .6             # and snow with ice under it
+const LEAST := .13           # of the usual hold is left on the worst of it
+const SLIPS := Vector2(.15,.21)  # a slope this steep is hard to climb, and cannot be
+const KEEPS := .04           # and by so much steeper before it carries off whoever stands
+const SLIDE := 2.6           # metres a second down such a slope
+const TRODDEN := .4          # how much of the snow is left lying on a road
+const TRACK := 10.0          # and the most there ever is, in centimetres
+const HOLDS := .35           # a road's slope counts for this much less
+
+# What is underfoot at p: x centimetres of snow to wade through, y how slippery
+# it is, 0 to 1. Where others have trodden it down there is less of it, but it
+# holds no better, so a path never opens a slope that snow has closed.
+func underfoot(p: Vector2,level:=0) -> Vector2:
+	var under := snowed(p,level)
+	if under.x>0 and not weather.trails.patches.is_empty():
+		under.x *= 1.0-Trails.FIRMS*weather.trails.at(p)
+	return under
+
+# Whether steps at p leave a path: snow deep enough, and no road.
+func holds_trail(p: Vector2) -> bool:
+	return map.covers(p) and not map.kind_at(p) in [Ground.EARTH,Ground.COBBLES] and snowed(p,storey).x>=Trails.SHALLOW
+
+# The snow as it fell.
+func snowed(p: Vector2,level:=0) -> Vector2:
+	if weather==null or weather.bare or level!=0 or p.y<=Weather.BRIDGE or Ground.under(p):
+		return Vector2.ZERO
+	var kind: int = map.kind_at(p)
+	if kind==Ground.DECK or map.building_at(p) or map.on_stair(p):
+		return Vector2.ZERO
+	var c: float = Weather.coldness(p,map.height(p))
+	if kind==Ground.WATER:
+		var on := Weather.look(weather.drifts,c)
+		return Vector2(on,lerpf(GLASS,ICED,smoothstep(0.0,COVERS,on)))
+	var deep := Weather.look(weather.snow,c)
+	if kind==Ground.EARTH or kind==Ground.COBBLES:
+		deep = minf(deep*TRODDEN,TRACK)
+	return Vector2(deep,SLICK*smoothstep(0.0,COVERS,deep))
+
+static func wade(deep: float) -> float:
+	return 1.0/(1.0+deep*DRAG)
+
+# How surely a slope this steep slides, when it is this slippery.
+static func slides(steep: float,slip: float) -> float:
+	return smoothstep(SLIPS.x,SLIPS.y,steep)*minf(slip/SLICK,1.0)
+
+# Rise per metre at p, and the way it rises.
+func slope_at(p: Vector2) -> Vector2:
+	const REACH := 1.0
+	return Vector2(map.height(p+Vector2(REACH,0))-map.height(p-Vector2(REACH,0)),
+		map.height(p+Vector2(0,REACH))-map.height(p-Vector2(0,REACH)))/(2.0*REACH)
+
+# The part of a step that snow leaves, and what it adds of its own: x how much
+# of the pace is kept, y how slippery, and in the second the slide downhill.
+func footing(p: Vector2,heading: Vector2,rising: float,level:=0) -> Array:
+	var under := underfoot(p,level)
+	if under.y<=0 and under.x<=0:
+		return []
+	var kind: int = map.kind_at(p)
+	var road := kind==Ground.EARTH or kind==Ground.COBBLES
+	var ease := wade(under.x)
+	var slip := Vector2.ZERO
+	var tilt := slope_at(p)
+	var steep := tilt.length()-(HOLDS if road else 0.0)
+	var loose := slides(steep-KEEPS,under.y)
+	if loose>0:
+		slip = -tilt.normalized()*SLIDE*loose
+	if rising>0 and not heading.is_zero_approx():
+		ease *= 1.0-slides(rising-(HOLDS if road else 0.0),under.y)
+	return [Vector2(ease,under.y),slip]
+
 func step(heading: Vector2, active: bool, dt: float):
 	var rate := acceleration if active else friction
 	if active and heading.is_zero_approx():
 		rate = brake
 	var goal := Vector2.ZERO
+	var rising := grade(point,heading,storey) if active else 0.0
 	if active:
-		var ease := pace(grade(point,heading,storey))
+		var ease := pace(rising)
 		if ease<STAIR and (map.on_stair(point) or map.building_at(point)!=null):
 			ease = STAIR
 		goal = heading*max_speed*ease
+	if weather!=null and not weather.bare:
+		var foot := footing(point,heading,rising,storey)
+		if foot:
+			goal = goal*foot[0].x+foot[1]
+			# Letting go and stopping short lose the most to it.
+			rate *= maxf(1.0-foot[0].y*(.9 if rate==acceleration else 1.1 if rate==brake else 1.25),LEAST)
 	velocity = velocity.move_toward(goal, rate*dt)
 	move_to(constrain(point, point + velocity*dt))
 
@@ -364,8 +461,52 @@ func hold_gates(origin: Vector2,next: Vector2) -> Vector2:
 			next -= gate.along*(to-maxf(from,-BAR))
 	return next
 
+# A lake frozen from end to end carries travellers (0.59): still water, neither
+# river nor sea, under ice that bears. Creatures stay off it.
+func frozen(p: Vector2) -> bool:
+	if weather==null or weather.bare or p.y<=Weather.BRIDGE or Ground.under(p):
+		return false
+	return map.kind_at(p)==Ground.WATER and weather.bears(p,map.height(p)) and still(p)
+
+static func still(p: Vector2) -> bool:
+	var w := Ground.water_here(p)
+	return w.x*w.x+w.y*w.y<.04 and absf(w.w)<.05
+
+# Out on a lake with nothing left to stand on. A way across it is no ice: on a
+# shared one (Penobay's causeway) people wade back to shore after it has shut.
+func adrift() -> bool:
+	return point.y>Weather.BRIDGE and storey==0 and map.covers(point) and map.kind_at(point)==Ground.WATER and not frozen(point) and still(point) and not on_way(point)
+
+func on_way(p: Vector2) -> bool:
+	return map.ways.any(func(way): return (way.site or passes.has(way.name)) and p.distance_to(Geometry2D.get_closest_point_to_segment(p,way.a,way.b))<=way.r)
+
+# How hard it rains on this traveller: 0 under a roof, under the ground and
+# wherever it falls as snow.
+func rain() -> float:
+	if weather==null or weather.fall<=0 or not open_sky():
+		return 0.0
+	return weather.rain_at(point,map.height(point))
+
+func open_sky() -> bool:
+	return storey==0 and not Ground.under(point) and map.building_at(point)==null
+
+# By such a lake or on it, where its shore is no longer an edge.
+func by_ice(p: Vector2) -> bool:
+	if weather==null or weather.bare or p.y<=Weather.BRIDGE or not weather.bears(p,map.height(p)):
+		return false
+	return frozen(p) or frozen(p+Vector2(1,0)) or frozen(p-Vector2(1,0)) or frozen(p+Vector2(0,1)) or frozen(p-Vector2(0,1))
+
+# The nearest place on land to somebody on a lake, for when its ice is gone.
+func ashore(p: Vector2) -> Vector2:
+	for ring in range(1,400):
+		for i in 24:
+			var candidate := p+Vector2.from_angle(i*TAU/24)*ring*1.5
+			if Ground.from_shore(candidate.x,candidate.y)<0 and map.covers(candidate) and clear_spot(candidate,0):
+				return candidate
+	return START
+
 func find_way(origin: Vector2, next: Vector2, walker:=true) -> Vector2:
-	if walker and opening(next,origin):
+	if walker and (opening(next,origin) or by_ice(next)):
 		return along_way(origin,next)
 	var kept := ground(origin,next)
 	var plan = map.building_at(origin)
@@ -402,7 +543,7 @@ func along_way(origin: Vector2,next: Vector2) -> Vector2:
 	for wall in walls:
 		if wall.has_point(next):
 			return origin
-	if not map.covers(next) or (map.blocked(next) and not opening(next,origin)):
+	if not map.covers(next) or (map.blocked(next) and not opening(next,origin) and not frozen(next)):
 		return origin
 	return next
 
@@ -441,6 +582,8 @@ func clear_spot(p: Vector2,level:=storey) -> bool:
 			return false
 	elif level!=0:
 		return false
+	if level==0 and frozen(p):
+		return not props.get(cell_at(p),[]).any(func(o): return p.distance_to(Vector2(o.x,o.y))<o.z-.001)
 	if not map.covers(p) or map.blocked(p):
 		return false
 	ensure_at(p)
@@ -462,6 +605,8 @@ func resume(p: Vector2,level:=0) -> Vector2:
 		if not plan or not plan.walls.has(storey):
 			storey = 0
 	var found := free_spot(p,storey)
+	if found==START and p.y>Weather.BRIDGE and map.covers(p) and not Ground.under(p) and map.kind_at(p)==Ground.WATER and still(p):
+		found = ashore(p)       # they lay down on ice that has since melted
 	if found==START:
 		storey = 0
 	return found

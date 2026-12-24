@@ -1,4 +1,4 @@
-# What a traveller has chosen to look like (0.59): colours, a coat's pattern, a
+# What a traveller has chosen to look like (0.60): colours, a coat's pattern, a
 # Thoom's markings. Nine small whole numbers in the order of FIELDS, saved and
 # sent together. 0 is always "as painted", so everyone from before looks as they
 # did. The colours are in data/guises.json. The server asks fits() before it

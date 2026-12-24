@@ -1,4 +1,4 @@
-# Travellers in colours of their own (0.59): what each people may choose, that
+# Travellers in colours of their own (0.60): what each people may choose, that
 # nothing else gets through from a client or a file, what is saved and sent,
 # and the barber's mirror. Headless, with its own XDG_DATA_HOME.
 extends SceneTree

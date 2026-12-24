@@ -11,7 +11,7 @@ const FOLDER := "res://art/painted/"
 const CLIPS := ["Idle","Walk","Run","Hit","Swing","Fall"]
 # Metres tall, ground covered by a walk and a run cycle with the speeds between
 # which one hands over to the other, and the size of the hand and what it holds.
-# head (0.59): how large the head is drawn beside the painting's, where the
+# head (0.60): how large the head is drawn beside the painting's, where the
 # creator asked for another size. No clip touches a head's size, so it stays.
 const CAST := {
 	"human_m": {"title": "Human M", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00},

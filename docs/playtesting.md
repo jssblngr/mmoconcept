@@ -32,7 +32,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58 · first ship | "It feels like a lot is cramped together in the current build." The ship was enlarged and the stores moved to an open hold below. Not yet seen by the creator. |
 | 0.58 · combat | "Currently every swing sounds like it wiffs and misses." Asked for a sound of the weapon connecting and a blood splatter. A hit has its own sound, blood and a flinch now. Not yet heard or seen by the creator. |
 | 0.58 · forest edges | "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins." The woods cross both lines raggedly since 0.58.1. Not yet seen by the creator. |
-| 0.59 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.59. Not yet confirmed on the Mac. |
+| 0.60 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.60. Not yet confirmed on the Mac. |
 
 ## Automated baseline
 
@@ -1338,9 +1338,9 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
-## 0.59 · Plash's mirror
+## 0.60 · Plash's mirror
 
-**Change.** Colours, coats and markings chosen aboard ship, saved and seen by others. New head sizes, and level Halfling faces. Version 0.59.0, protocol 51, archive 16. [Status](project-status.md#059--plashs-mirror--24-december) · [How it works](looks.md).
+**Change.** Colours, coats and markings chosen aboard ship, saved and seen by others. New head sizes, and level Halfling faces. Version 0.60.0, protocol 52, archive 16. [Status](project-status.md#060--plashs-mirror--24-december) · [How it works](looks.md).
 
 **Linux, Godot 4.7.2, isolated saves,** on the merge with 0.58.1:
 
@@ -1362,7 +1362,39 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **New faces, on `claude/looks-faces-human-m`.** The seven core suites, life, online, shared, accounts, sharing, select, content, voyage and guise (now 3,378 checks) pass with three [new Human men](art/looks/faces/README.md). Guise now checks that each new face hangs on the right bones, replaces the old head, takes every colour and comes off again. Looked at in real renders of the game's own figure: every side, running, swinging, hooded, at both zooms, and in the mirror.
 
+**Joined with the weather of 0.59, on Linux.** 0 failures in the seven core suites, life, online, shared, guise (3,378 checks), voyage, weather, accounts, sharing, select, wire, content, chunking, untraining, departure, night, character_studio, satchel, folk and blows. Looked at in renders: the three new men and five recoloured travellers in snow, by day and in a storm.
+
 **Needs the Mac.** Whether the mirror opens without a pause, the frame rate with many recoloured travellers, how the colours look on its screen, and dragging the glass with a trackpad.
+
+## 0.59 · Seasons and weather
+
+**Change.** Calendar, turning sky, weather, snow, ice, trodden paths, torches in rain, cloud shadows. Protocol 51. [Status](project-status.md#059--seasons-weather-and-the-turning-sky--24-december)
+
+**New checks.**
+
+| Run | What it covers |
+| --- | --- |
+| `tests/weather.gd`, from `game/` as the others | **Sky:** the pole stands still, 15° an hour, about 1° a night, a figure a month, exactly back after 1, 3 and 40 years, all twelve upright at midnight on their first night. **Climate:** twelve winters in three worlds; no snow south of the bridge or in summer, snow for three quarters of winter or more at Crosswind, Talon Bend and Keg Lake never bearing. **Walking:** deeper is slower, slides, shut slopes, ice, thaw, paths. **Sharing:** a client holds the server's bytes exactly, and bad bytes change nothing. Shader and world use the same numbers |
+| `sh tools/snow.sh` | A real server and two real clients in winter. One treads a path and the other has it. In snow and over ice, clients were put right by about 1 cm, and by 3.4 cm once. Run it by itself: on a crowded computer steps are skipped, and each costs 7 cm on ice, or 11 on grass |
+| `sh tools/online.sh`, extended | Two players are told the same weather byte for byte. It follows from the number on the server's disk, survives a restart, and that number is never sent. A client that sends weather changes nothing |
+
+**Measured over 18 winters.** Days of snow at Cedarhearth: 17 to 97, in 3 to 11 spells. At Crosswind: 94 to 162. Lakes that bear at Crosswind: 24 to 50 days, 1.7 to 3.5 real ones. Winters had 5 to 25 storms, summers 8 to 21 spells of rain.
+
+**Nobody gets stuck.** On a 3 m grid over the snow country that can be walked today, about a million cells, every place that can be reached in deep snow can also be left. About 35 steep cells can't be climbed to. Measured with the woods of 0.58.1.
+
+**Linux, Godot 4.7.2, isolated saves.** 0 failures in the seven gameplay suites, `weather`, accounts, sharing, select, respawn, wire, night, water, pace, landmarks, content, chunking, system, lagoon, leaks, ways, wild, creatures, folk, roads, toll, archery, blows, care, balance, danger, departure, doorway, facing, hands, felling, forge, fishing, voyage, tavern, teachers, training, untraining, moonstone, muse, granary, group, hearths, hive, hive_fights, identity, landscape, mayors_house, outlook, raising, satchel, signs, smooth, delivery, fauna_art, workshop and `audio/trace.gd`, and in `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The seeded replay plays out as before.
+
+All of that was run again after 0.58.1 was merged in.
+
+**Seen once.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer.
+
+**Failing as on `main`, with the same lines:** `relief` (18), `walls` (5), `west` (1,682) and `expedition` (9). They describe retired maps.
+
+**Cost.** In this container's software renderer, snow adds about 9% to a frame at Cedarhearth and 64 draw calls, and a storm 2 to 5% more. That says little about an M1 Air.
+
+**Looked at in renders** (software drawing): autumn and bare woods, rain in town, snow at Cedarhearth and the logging camp, a snowstorm, cloud shadows, a frozen Talon Bend, a torch in rain and in snow, one line of prints and a trodden path, campfires and the lake shore in storms, the sky at midnight and two hours later, the W panel. To make more, run `tests/weather_views.gd`; its first lines say how.
+
+**Needs the Mac.** The frame rate in a snowstorm and in a snowy settlement. How snow, ice and paths feel. Every new sound: none has been heard. The figures in the sky on a real screen.
 
 ## 0.58.1 · Woods without a ruler
 

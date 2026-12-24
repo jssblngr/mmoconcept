@@ -46,7 +46,7 @@ static func chosen(id) -> bool:
 #   sex    "", "m" or "f", from the washroom
 #   people "", or human, elf, dwarf, halfling, zo, thoom, fen, from the mess
 #   rats   how many are dealt with
-#   guise  their colours and pattern, from the barber's mirror (0.59, guise.gd)
+#   guise  their colours and pattern, from the barber's mirror (0.60, guise.gd)
 const STAGES := ["wake","mess","barber","captain","rats","report","bunk","port"]
 const PEOPLES := ["human","elf","dwarf","halfling","zo","thoom","fen"]
 static var PASSAGE: Dictionary = Content.data("voyage")
@@ -60,7 +60,7 @@ var blade := "Sword"
 const BLADES := ["Sword","Dagger"]
 # Who a hooded game master is underneath.
 var under := ""
-# The colours and pattern chosen at the barber's mirror (0.59, guise.gd). Like
+# The colours and pattern chosen at the barber's mirror (0.60, guise.gd). Like
 # the body it is only a picture. It stays with them under a hood.
 var guise: Array = Guise.PLAIN.duplicate()
 

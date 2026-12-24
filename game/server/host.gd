@@ -138,6 +138,9 @@ func start(args):
 	world = World.new(coast.motion,vault.characters_dir())
 	world.dev = dev
 	world.clock.start(args)
+	# weather=, cold= and snow= are for a development server (weather.gd).
+	world.weather.start(world.clock,args if dev else [],vault.weather_seed())
+	log_line("Weather · "+world.weather.describe())
 	world.folk.start(world.clock.hour)
 	muse = Muse.new()
 	add_child(muse)
@@ -706,6 +709,7 @@ func enter(s: Session,who: String):
 	s.who = who
 	by_character[who] = s.peer
 	log_line("Arrive %s (%s) #%d" % [who,s.account.name,s.peer])
+	multiplayer.send_bytes(Protocol.weather_bytes(world.weather),s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
 	send(s.peer,Protocol.S_ENTERED,{"name":who,"motd":settings.values.motd,"asking":muse.enabled})
 	send(s.peer,Protocol.S_RECORD,[world.people[who].book.view(),[],{},""])
 	herald(who)
@@ -801,12 +805,27 @@ func herald(who: String):
 
 # ---------------------------------------------------------------- loop
 
+const WEATHER_EVERY := 120       # ticks between one word of the weather and the next
+const TRAILS_EVERY := 20         # and of the snow trodden down about each traveller
+
 func _physics_process(_dt):
 	if not started:
 		return
 	pump_jobs()
 	world.step()
 	poll_admin()
+	if world.tick%WEATHER_EVERY==0 and by_character:
+		var sky := Protocol.weather_bytes(world.weather)
+		for s in sessions.values():
+			if s.who and reachable(s.peer):
+				multiplayer.send_bytes(sky,s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
+	if world.tick%TRAILS_EVERY==0:
+		for s in sessions.values():
+			if s.who and reachable(s.peer) and world.people.has(s.who):
+				var g = world.people[s.who]
+				var about: Array = world.weather.trails.news(g.fight.motion.point,g.paths)
+				if about:
+					multiplayer.send_bytes(PackedByteArray([Protocol.S_TRAILS])+world.weather.trails.pack(about),s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
 	for line in world.folk.said:
 		var from: Vector2 = World.Residents.PEOPLE[line[0]].place
 		for listener in world.people.values():
