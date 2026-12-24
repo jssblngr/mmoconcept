@@ -7,7 +7,7 @@
 | Human man | 3, in the mirror | [Heads](human_m.jpg) · [On the body](human_m-worn.jpg) · [With the new hairstyles](human_m-hair.jpg) |
 | Halfling man | 5, in the mirror | [Heads](halfling_m.jpg) · [On the body](halfling_m-worn.jpg) |
 | Halfling woman | 5, in the mirror | [Heads](halfling_f.jpg) · [On the body](halfling_f-worn.jpg) |
-| Elf woman | 1, the woman of the painting, for review | [Head](elf_f.jpg) · [Hood and movement](elf_f-worn.jpg) |
+| Elf woman | 1, the woman of the painting, for review | [Head](elf_f.jpg) · [Hood and movement](elf_f-worn.jpg) · [In every hairstyle](elf_f-hair.jpg) |
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
