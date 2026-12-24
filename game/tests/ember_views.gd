@@ -1,4 +1,4 @@
-# 0.61: renders of the lighting in the lighthouse and of the ember in the hand.
+# 0.62: renders of the lighting in the lighthouse and of the ember in the hand.
 # SPOILERS. Needs a display (Xvfb works). Not a pass/fail suite.
 # XDG_DATA_HOME=$(mktemp -d) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \
 #   --rendering-driver opengl3 --audio-driver Dummy -s tests/ember_views.gd -- out=/tmp/ember size=960x640 hall:.5 ring:.5 healer:noon

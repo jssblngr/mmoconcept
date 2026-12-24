@@ -1,6 +1,6 @@
 extends Node3D
 
-# What moves and shines at the lighthouse (0.61): the glass, the lamp at night
+# What moves and shines at the lighthouse (0.62): the glass, the lamp at night
 # and its two beams, the light it lets in by day, and the whole tower from so
 # far away that its tile isn't there. Client only. It shows what lighthouse.gd
 # says and decides nothing.

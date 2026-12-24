@@ -1,7 +1,7 @@
 @tool
 extends "res://world/pieces/stacked.gd"
 
-# Pebblewick's lighthouse (0.61). Six floors one above the other: the hall,
+# Pebblewick's lighthouse (0.62). Six floors one above the other: the hall,
 # the store, the keeper's room, the glass room, the works and the gallery,
 # which is out in the open. A stair winds up the wall and changes sides on
 # every floor. Down the middle of them all goes a well, wider the lower it

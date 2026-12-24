@@ -221,7 +221,7 @@ def glide(points, t):
 
 
 def build_moonstone(sources, spec, channels):
-    """The voice of a Healer's ember (a moonstone until 0.61), made from nothing but sines.
+    """The voice of a Healer's ember (a moonstone until 0.62), made from nothing but sines.
 
     Three detuned, hollow hums at a low root run through a low-pass that opens
     and closes once per wub. Over them, far back in a long echo, ghost voices

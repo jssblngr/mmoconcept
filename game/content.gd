@@ -637,7 +637,7 @@ static func build_voices(c: Checker,source: Dictionary,residents,names,making) -
 			return line)
 	return out
 
-# 0.61: the small things people in Pebblewick are missing (needs.gd).
+# 0.62: the small things people in Pebblewick are missing (needs.gd).
 const NEED := ["thing","title","mutters","tell","give","thanks"]
 static func build_needs(c: Checker,source: Dictionary,residents,names) -> Dictionary:
 	c.only(source,["about","each_day","question","nothing","done","late","residents","quiet"],"the file")
@@ -721,7 +721,7 @@ static func build_needs(c: Checker,source: Dictionary,residents,names) -> Dictio
 	out["quiet"] = quiet
 	return out
 
-# 0.61: the coal, and what is said while it is lit (coal.gd, sunglass.gd).
+# 0.62: the coal, and what is said while it is lit (coal.gd, sunglass.gd).
 const CALLS := ["begin","cloud","clear","up","down","half","nearly","lit","cold","night"]
 static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictionary:
 	c.only(source,["about","enough","coal","sella","keeper","done","helped","dulled","again"],"the file")

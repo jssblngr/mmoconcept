@@ -136,15 +136,15 @@ var heard := {}
 var greeted := {}
 var told := []
 # What they have fetched for people in Pebblewick and for whom, each with the
-# day of the world it was (0.61, needs.gd), and how many odd things each has
+# day of the world it was (0.62, needs.gd), and how many odd things each has
 # let slip to them.
 var errands := Needs.blank()
 var slips := {}
-# How far their coal has woken (0.61, coal.gd), or -1 without one. A client
+# How far their coal has woken (0.62, coal.gd), or -1 without one. A client
 # is told only what to call it.
 var coal := Coal.NONE
 var coal_called := ""
-# Whether their ember is out (0.61, coal.gd put_out).
+# Whether their ember is out (0.62, coal.gd put_out).
 var dark := false
 
 # How bright a Healer's ember burns, 0 to 1: how it looks in the hand and

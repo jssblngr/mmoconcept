@@ -363,7 +363,7 @@ func run():
 	check(since(mark).has("care_end") and not sound.care.playing,"care loop fades out when the glow ends")
 
 	# An ember in the hand is silent, and so is the lighthouse, until something
-	# is being lit there (0.61).
+	# is being lit there (0.62).
 	mark = sound.frame
 	scene.hold_out(true)
 	idle(240)

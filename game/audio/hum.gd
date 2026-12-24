@@ -1,6 +1,6 @@
 extends AudioStreamPlayer3D
 
-# The low hum of an ember at work (0.61): one endless sound that swells while
+# The low hum of an ember at work (0.62): one endless sound that swells while
 # something gives it a place to come from, and dies away after. An ember in a
 # hand is silent. It hums while it is mending somebody, and so does the warm
 # spot in the lighthouse while something is being lit there (soundscape.gd).

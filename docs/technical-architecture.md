@@ -317,7 +317,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
-## 0.61 · The lighthouse, the needs and the coal
+## 0.62 · The lighthouse, the needs and the coal
 
 Protocol 56, archive 17. **Spoilers.**
 

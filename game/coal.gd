@@ -1,6 +1,6 @@
 extends RefCounted
 
-# The coal a Traveller carries on the way to becoming a Healer (0.61). Sella
+# The coal a Traveller carries on the way to becoming a Healer (0.62). Sella
 # puts it in their hand, black and cold. It wakes a little each time they
 # bring somebody in Pebblewick what they were missing (needs.gd), and when it
 # is wide awake it can be lit in the lighthouse (sunglass.gd). Then Sella

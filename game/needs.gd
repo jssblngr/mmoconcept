@@ -1,6 +1,6 @@
 extends RefCounted
 
-# What people in Pebblewick are missing (0.61). The words live in
+# What people in Pebblewick are missing (0.62). The words live in
 # data/needs.json; this draws the day's lot and keeps what each traveller has
 # done about it.
 #

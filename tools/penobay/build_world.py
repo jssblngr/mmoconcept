@@ -114,7 +114,7 @@ HIVE = (1752, 4968)
 HIVE_PATH = [(1720,4950),(1741,4938),(1756,4942),(1760,4950)]
 HIVE_CRACK = (1846, 2960)
 CAVE_PATH = [(1454.5,4077),(1437,4080),(1421,4084),(1411,4090),(1407.5,4097)]
-# Pebblewick's lighthouse (0.61), on the flat crown of the bluff over the cove.
+# Pebblewick's lighthouse (0.62), on the flat crown of the bluff over the cove.
 # From the pier's end it stands where the usual view looks, and the view over
 # the cove (landscape.py CLIFFS) keeps clear of it.
 LIGHTHOUSE = (1066, 4284)

@@ -53,7 +53,7 @@ const STARWARD := 8.2
 const LENS := 25.0          # degrees from top to bottom, everywhere else
 const WIDER := 9.0
 const DWELL := 2.5          # seconds of standing still first
-# High up out of doors (the lighthouse gallery, 0.61) the view goes round with
+# High up out of doors (the lighthouse gallery, 0.62) the view goes round with
 # you: at the rail it looks the way you do, out from the middle. In by the
 # glass it is the usual view again. RAILS is how far from the middle the rail’s
 # part begins, and where it ends once it has begun.

@@ -1132,7 +1132,7 @@ func settle_folk(rows: Array):
 			Residents.PEOPLE[id].place = folk.AWAY
 			Residents.PEOPLE[id].walking = false
 
-# Solo: the glass on the lighthouse (0.61, sunglass.gd; world.gd shine does
+# Solo: the glass on the lighthouse (0.62, sunglass.gd; world.gd shine does
 # the same on the server). The development helper can stand at it too.
 var glass
 func shine(dt: float):

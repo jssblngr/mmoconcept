@@ -1,4 +1,4 @@
-# The small things people in Pebblewick are missing (0.61, needs.gd): the day's
+# The small things people in Pebblewick are missing (0.62, needs.gd): the day's
 # lot, where things lie, two travellers doing the same good turn, what a client
 # may not do, midnight, old and damaged saves, and that it all fits on screen.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/needs.gd

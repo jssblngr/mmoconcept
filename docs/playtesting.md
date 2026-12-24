@@ -1340,11 +1340,11 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
-## 0.61 · The lighthouse, small needs and the ember
+## 0.62 · The lighthouse, small needs and the ember
 
 **Spoilers in this section.**
 
-**Change.** The lighthouse, what people are missing, the coal, the lighting, and the ember in place of the moonstone. Protocol 56, archive 17. [Status and route](project-status.md#061--the-lighthouse-small-needs-and-the-ember--24-december).
+**Change.** The lighthouse, what people are missing, the coal, the lighting, and the ember in place of the moonstone. Protocol 56, archive 17. [Status and route](project-status.md#062--the-lighthouse-small-needs-and-the-ember--24-december).
 
 **New checks.** Run them from `game/` like the others. **Spoilers in all of them.**
 

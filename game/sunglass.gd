@@ -1,6 +1,6 @@
 extends RefCounted
 
-# What the glass on top of the lighthouse does by day (0.61): it takes the Sun
+# What the glass on top of the lighthouse does by day (0.62): it takes the Sun
 # in and sends it down through all the floors, to a spot of light that creeps
 # along the brass line in the hall. A coal that is awake (coal.gd) and is held
 # in that light for a minute or so is lit.
@@ -14,7 +14,7 @@ extends RefCounted
 #
 # Decided where the world lives: the server (world.gd) or the solo game
 # (coast.gd), never a client. Its site is the marker "lighthouse" (world/
-# markers/site.gd). Numbers are prototype tuning (docs/decisions.md 0.61).
+# markers/site.gd). Numbers are prototype tuning (docs/decisions.md 0.62).
 
 const Lighthouse = preload("res://world/pieces/lighthouse.gd")
 const Daylight = preload("res://daylight.gd")

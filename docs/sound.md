@@ -33,7 +33,7 @@
 | Falling | A soft body thud | Health reaching zero |
 | An ember mending somebody | A low, slow *wub, wub, wub*, almost a hum, a little more than one a second, with something faint and far off drifting over it. It swells while the gold glow lasts and fades after | The care glow on you or on a companion within 14 m |
 | A traveller is raised by an ember | The same voice climbing an octave in three wubs, once, whether one Healer raised them or several pressing together | Health returning while the glow is on. A Healer who cannot reach ("Nearly…") plays nothing |
-| Something being lit in the lighthouse (0.61) | The same hum, a little lower and barely there, from the warm spot on the floor. It grows as the light does its work | `lighthouse_view.gd being_lit`, for whoever is in the hall. Light on the floor alone is silent |
+| Something being lit in the lighthouse (0.62) | The same hum, a little lower and barely there, from the warm spot on the floor. It grows as the light does its work | `lighthouse_view.gd being_lit`, for whoever is in the hall. Light on the floor alone is silent |
 | Satchel, ledger, conversation | Leather for the satchel, a book opening and closing for the ledger, one page turn when a conversation starts (any resident, teacher or Ommet) | The panels opening and closing |
 | A lesson completes | One soft low ring, no fanfare, nothing to count | The ledger's line "… lesson completed." in the message log, solo or from the server |
 | Untraining | Nothing beyond Ommet's page turn. Losing lessons does not chime; the walk home is silent | |
@@ -255,7 +255,7 @@ Two passes gave: 13 stone footfalls across the green; the hammer 4 and 6 times i
 
 **Moonstone hum, 22 December.** Two builds gave identical files. In `audio/trace.gd` the care loop starts and fades with the glow and the raise plays once; the listening room plays both.
 
-**An ember’s hum, 24 December (0.61).** In `audio/trace.gd` a held ember is silent, mending hums and stops, light on the lighthouse floor alone is silent, the warm spot hums while a coal is being lit and can’t be heard outside. It is 6 to 13 dB quieter than mending. Nobody has heard it yet: is the warm spot loud enough to notice at all?
+**An ember’s hum, 24 December (0.62).** In `audio/trace.gd` a held ember is silent, mending hums and stops, light on the lighthouse floor alone is silent, the warm spot hums while a coal is being lit and can’t be heard outside. It is 6 to 13 dB quieter than mending. Nobody has heard it yet: is the warm spot loud enough to notice at all?
 
 **Not verified.** None of this was heard while it was built, and the new fit to the Reach has not been heard since. No Mac, Apple audio or Windows run. Companion footsteps, companion care and a real online raise or lesson were not exercised (the trace is solo; the server's lesson line was emulated by calling the same `log_event`). CPU cost was measured only on Linux; the node uses at most 18 positional and 6 flat voices, the care loop and three streaming beds, and about 300 ground lookups four times a second.
 

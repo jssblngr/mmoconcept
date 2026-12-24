@@ -260,7 +260,7 @@ func groups() -> Array:
 	return out
 
 # With more to sell and say than fits, the goods wait on further pages, and
-# then the questions, so nothing ever hides behind the Farewell (0.55, 0.61).
+# then the questions, so nothing ever hides behind the Farewell (0.55, 0.62).
 func shelve(out: Array):
 	sale_page = turn(out,"For sale","ware","next_goods",sale_page)
 	ask_page = turn(out,"Ask","plain","next_asks",ask_page)

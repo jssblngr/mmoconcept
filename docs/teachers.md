@@ -109,9 +109,9 @@ The fallen see "A healer near could still reach you." or "No one near could reac
 
 Ask "Take my lessons out". He warns that some practice slops away forever, more each time, and that the materials go too. Choose "Open me up, and lose what spills" or "I’ll keep my head shut". All lesson experience returns as saved experience, less 30% the first time, 40% the second, 50% the third and 60% from then on; 15 glints each time. Teachers stay known, path and gear stay, departure debt stays. Creatures go on judging you by the standing you had before. Then the font calls you home.
 
-## The coal and the lighthouse (0.61)
+## The coal and the lighthouse (0.62)
 
-**How a Traveller becomes a Healer.** [Decided by the creator](decisions.md#24-december--earth-sun-and-moon) and [built like this](decisions.md#061--the-lighthouse-and-the-small-needs). All the words are in [ember.json](../game/data/ember.json) and [needs.json](../game/data/needs.json).
+**How a Traveller becomes a Healer.** [Decided by the creator](decisions.md#24-december--earth-sun-and-moon) and [built like this](decisions.md#062--the-lighthouse-and-the-small-needs). All the words are in [ember.json](../game/data/ember.json) and [needs.json](../game/data/needs.json).
 
 1. **Ask Sella about the Healer.** She puts a black, cold coal in your hand.
 2. **Help five people in Pebblewick.** Eight of fourteen are missing something each day of the world. The coal gets warmer each time. The log says how it feels, the bottom of the satchel says what it is, and Sella has a line for every step. Nothing says how many.
@@ -141,17 +141,17 @@ Ask "Take my lessons out". He warns that some practice slops away forever, more 
 - *Another Healer* lights it from theirs, anywhere and at any hour, by pressing close as in mending, for 1.6 s. Theirs must be out, lit and in their hand.
 - *The lighthouse* does it too, at any hour: stand on the pale round in the hall for 4 s. The light comes to you. Nobody has to turn anything.
 - Sella says it without saying it: "Ask about for the warmest floor in town."
-- Nobody’s ember was dark when 0.61 came. It begins with their next departing.
+- Nobody’s ember was dark when 0.62 came. It begins with their next departing.
 
 ![Lit again, in the middle of the night](art/lighthouse/lit-again-at-night.jpg)
 
 **Solo testing.** **F10** on the brass ring leaves a helper at the glass, and it holds the glass as long as the gleam stays near them. **T** skips an hour. The solo panel’s weather holds a clear sky.
 
-**Somebody from before 0.61.** Healers keep everything and hold an ember. A Traveller the spring had answered gets a coal from Sella that is awake already. A Traveller with Pip’s unbound stone has an ember, and only has to go to Sella.
+**Somebody from before 0.62.** Healers keep everything and hold an ember. A Traveller the spring had answered gets a coal from Sella that is awake already. A Traveller with Pip’s unbound stone has an ember, and only has to go to Sella.
 
 ### A playtest route
 
-About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-status.md#061--the-lighthouse-small-needs-and-the-ember--24-december) says.
+About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-status.md#062--the-lighthouse-small-needs-and-the-ember--24-december) says.
 
 | | |
 | --- | --- |
@@ -170,7 +170,7 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 ## The lagoon (tile 2_15)
 
-*Since 0.61 nobody needs the lagoon to become a Healer. It all still works, and Pip’s stones are moon eggs that aren’t given to anybody for now.*
+*Since 0.62 nobody needs the lagoon to become a Healer. It all still works, and Pip’s stones are moon eggs that aren’t given to anybody for now.*
 
 
 **What is there.** Two flat stones on the shore (west at about (142, 997), east at about (183, 990), 41 m apart), a spring to the north (about (162, 1011)), Seren on the islet in the middle, and a causeway hidden under the bed from the beach (162, 963.5) to the islet (162, 986.5).
