@@ -35,6 +35,9 @@ func tread(p: Vector2) -> bool:
 	if s==_at:
 		return false
 	_at = s
+	return add(s)
+
+func add(s: Vector2i) -> bool:
 	var key := tile_of(s)
 	if absi(key.x)>127 or absi(key.y)>127:
 		return false

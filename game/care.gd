@@ -190,12 +190,19 @@ func transfer(f,patient,dt: float) -> bool:
 	flowing = true
 	return true
 
+# How much deeper a fall has got after so many seconds: quickly at first, so
+# that a Healer in the fight has to hurry, and then slowly.
+static func deepened(lain: float) -> float:
+	var minutes := lain/60.0
+	var hurry: float = RAISING.hurry_minutes
+	return RAISING.deepen_per_minute*(minf(minutes,hurry)+maxf(0,minutes-hurry)*RAISING.then_slower)
+
 # Raising (0.40). A fall's depth is the blow that felled them, deepening
 # the longer they lie, up to the deepest.
 static func depth(p) -> float:
 	if p.health>0:
 		return 0.0
-	return minf(RAISING.deepest,p.blow+RAISING.deepen_per_minute*p.lain/60.0)
+	return minf(RAISING.deepest,p.blow+deepened(p.lain))
 
 # How much of a creature's lesson raising someone it felled is worth: the
 # harder the blow, the more. How long they lay is left out, so that nobody

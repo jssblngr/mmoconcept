@@ -28,6 +28,7 @@ const Sharing = preload("res://server/sharing.gd")
 const Draw = preload("res://server/draw.gd")
 const REST: float = preload("res://world/map.gd").REST
 const Archery = preload("res://archery.gd")
+const Wisp = preload("res://wisp.gd")
 # How near whoever fought a creature must be when it falls to learn from it:
 # as far as a bow reaches, and a few steps more.
 const CREDIT := 12.0
@@ -47,6 +48,7 @@ var habitat
 var people := {}
 var dev := false      # a development server (host.gd): F7 changes bodies
 var drops := {}
+var adrift := {}      # who is a small light just now (wisp.gd): who -> Guest
 var serial := 0
 var tick := 0
 var writes := 0
@@ -108,6 +110,8 @@ class Guest:
 	# The part of a helper's lesson too small to give yet.
 	var helping := 0.0
 	var hinted := -36000
+	# The small light they are while their body lies there (wisp.gd), or null.
+	var light
 	# Seconds there and back to them, as the server measures it (host.gd).
 	var delay := 0.0
 
@@ -118,6 +122,10 @@ class Guest:
 	func free_hands():
 		fight.care.release()
 		fight.archery.lower()
+
+	# Where they see and hear from.
+	func eye() -> Vector2:
+		return light.point if light else fight.motion.point
 
 	func halt():
 		free_hands()
@@ -306,6 +314,7 @@ func leave(who: String):
 	g.peer = 0
 	g.kindled = 0.0
 	g.tending = false
+	Wisp.end(self,g)
 	g.expires = tick+480
 	checkpoint(g)
 	if not g.threatened():
@@ -382,9 +391,13 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	var f = g.fight
 	var result := {}
 	if f.player.health<=0:
+		if verb=="wisp":
+			Wisp.ask(self,g,key)
+			return {}
 		if verb!="return":
 			return {}
 		interrupt(g)
+		Wisp.end(self,g)
 		Services.depart(g.book)
 		make_room(f.motion,g)
 		g.last_health = f.player.health
@@ -803,6 +816,7 @@ func credit_raise(helpers: Array,patient: Guest):
 # On their feet, raised or home by the font: no longer anyone's to raise.
 func up_again(g: Guest):
 	g.fall = {}
+	Wisp.end(self,g)
 	for s in g.fight.spiders:
 		s.felled.erase(g.who)
 
@@ -905,6 +919,8 @@ func step():
 			g.fight.care.release()
 			g.fight.archery.lower()
 		if g.fight.player.health<=0:
+			if g.light:
+				g.light.drift(g.fight.motion.map,g.direction,g.active and tick-g.received<=20,DT)
 			g.active = false
 			g.fight.archery.drop()
 			g.fight.player.lain += DT
@@ -1122,7 +1138,8 @@ func helpers():
 				reaches.append(other.fight.player.raise_depth)
 		p.help = Care.combined(reaches)
 		var band: int = Care.band(p)
-		if band!=p.fall and g.peer:
+		# Far from their body they learn nothing of who has come to it.
+		if band!=p.fall and g.peer and not g.light:
 			g.fight.log_event(Care.RAISING.wait if band==1 else Care.RAISING.alone)
 		p.fall = band
 
@@ -1246,13 +1263,15 @@ func snapshot(viewer: Guest = null) -> Array:
 	beasts.resize(habitat.actors.size()*width)
 	var present := PackedByteArray()
 	present.resize(habitat.actors.size())
-	var centre: Vector2 = viewer.fight.motion.point if viewer else Vector2.ZERO
+	var centre: Vector2 = viewer.eye() if viewer else Vector2.ZERO
 	var reach := INTEREST*INTEREST
 	# By a doorway of the hive also what is on its other side, which can be
 	# seen from here (world/doorway.gd).
 	var beyond: Array = viewer.fight.motion.map.beyond_seams(centre,DOORWAY) if viewer else []
 	var shown := []
-	if viewer:
+	if viewer and viewer.light:
+		pass                     # no beast is warm enough to show in the mist
+	elif viewer:
 		# Whoever is about to be seen has to be settled first.
 		for place: Vector2 in [centre]+beyond:
 			for i in habitat.about(place,INTEREST):
@@ -1312,8 +1331,15 @@ func snapshot(viewer: Guest = null) -> Array:
 		var r: Dictionary = Residents.PEOPLE[id]
 		if not viewer or r.place.distance_squared_to(centre)<=reach:
 			residents.append([id,r.place,r.heading,r.walking,r.solid,r.get("seated",false)])
-	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon,finds,shown,
+	var frame := [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon,finds,shown,
 		glass.state() if glass.present() and (not viewer or glass.centre.distance_squared_to(centre)<Sunglass.SEEN*Sunglass.SEEN) and glass.busy() else []]
+	if viewer and viewer.light:
+		return Wisp.veil(self,viewer,frame)
+	frame.append({"lights":Wisp.about(self,viewer,centre,reach_of(viewer))} if adrift else {})
+	return frame
+
+static func reach_of(viewer: Guest) -> float:
+	return INTEREST if viewer else INF
 
 static func near_any(p: Vector2,places: Array) -> bool:
 	for there: Vector2 in places:

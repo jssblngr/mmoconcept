@@ -801,6 +801,8 @@ func save() -> bool:
 			"spirit":p.spirit,"quiet":p.quiet,"pulse":0.0,"blow":Care.depth(p) if p.health<=0 else p.blow,
 			"hp":p.health,"balance":p.balance,"cooldown":p.cooldown,
 			"sx":p.swing_direction.x,"sn":p.swing_direction.y}
+		if p.health<=0 and p.lain>0:
+			checkpoint.lain = p.lain
 		if fight.motion.crossed:
 			checkpoint.ice = true       # out over a frozen lake (motion.gd marooned)
 	return archive.write(file,record())
@@ -1060,6 +1062,11 @@ func restore_record(data):
 		p.spirit = minf(c.get("spirit",100),p.spirit_max)
 		p.quiet = c.get("quiet",0)
 		p.blow = c.get("blow",0)
+		# How long they had lain, so that a fall doesn't begin to hurry again.
+		var lain = c.get("lain",0.0)
+		if p.health<=0 and (lain is float or lain is int) and is_finite(lain) and lain>0:
+			p.lain = minf(lain,1e7)
+			p.blow = maxf(0,p.blow-Care.deepened(p.lain))
 		p.facing = Vector2(c.dx,c.dn).normalized()
 		p.swing_direction = Vector2(c.sx,c.sn).normalized()
 	return true

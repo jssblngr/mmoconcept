@@ -39,7 +39,7 @@ func band(storey: int) -> Vector2:
 
 # Metres up or down from the hall, for whoever is within the walls.
 func climbed() -> float:
-	var p: Vector2 = stream.focus()
+	var p: Vector2 = stream.steps_in()
 	var local := to_local(Vector3(p.x,global_position.y,-p.y))
 	if absf(local.x)>=extent.x or absf(local.z)>=extent.y:
 		return 0.0
@@ -50,12 +50,12 @@ func _process(dt: float):
 	if not room or not room.material_override:
 		return
 	if doors and curtain.visible:
-		var here: Vector2 = stream.focus()
+		var here: Vector2 = stream.steps_in()
 		curtain.material_override.set_shader_parameter("whole",dip(fposmod(absf(climbed())/spacing,1.0))*reveal)
 		curtain.material_override.set_shader_parameter("stands",to_local(Vector3(here.x,global_position.y+climbed()+.9,-here.y)))
 	var level := 0
 	if room.visible:
-		var p: Vector2 = stream.focus()
+		var p: Vector2 = stream.steps_in()
 		var local := to_local(Vector3(p.x,global_position.y,-p.y))
 		if within(local,0.0):
 			level = stream.focus_storey()

@@ -2,6 +2,32 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## Getting up as a light · 24 December
+
+**On the branch `claude/lore-wisp`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Protocol 59 there. The game remembers where each traveller has walked, and whoever falls may get up as a small light and go for help.
+
+![The town as a light sees it, and the light as the town sees it](art/wisp/town.jpg)
+
+- **Space, a moment after you fall.** Your body stays. The light goes three times as fast as you run, over water and walls, but only where you have walked.
+- **It sees what is warm:** people, fires and lit windows. The rest is mist. Only you see the blue thread back to your body.
+- **Others see a small light without a name.** It can't speak, share or sense.
+- **Raised, you are back at once,** wherever the light was.
+- **A fall gets deeper** as before for two minutes, and then ten times slower.
+
+![The thread, and the edge of the mist](art/wisp/mist.jpg)
+
+**Mac playtest route (about 6 minutes, solo).**
+1. In GitHub Desktop choose `claude/lore-wisp`, pull, let the import finish and press **F5**. Press **F3** for the frame rate.
+2. By the font press **F10**: a friend waits there. Then run out of town for a minute or more, over a bridge if you like. Only what you walk from now on counts.
+3. Press **X** to fall. After a moment press **Space**. Click to steer, as when you run.
+4. Drift about. Try to leave the way you came by. Then go back to town and stop beside your friend.
+5. Lead them to your body, slowly enough for a runner. Wait there.
+6. Do it again at night (**T** skips an hour).
+
+*To judge:* is the thread the most beautiful thing there? Can you find your way? Is it too fast to steer, or too slow? Does coming back feel good? Does it stay smooth?
+
+[How it works](technical-architecture.md#getting-up-as-a-light) · [Checks](playtesting.md#getting-up-as-a-light)
+
 ## The bar on 1 to 6 and the Abilities page · 24 December
 
 **Creator direction.** "Should be able to hotkey items to swap them. That way I can quickly equip a torch or a sword or my solar ember as needed without taking my mouse away from movement." Some of today's actions go to an actions or abilities pane, to make way for others.

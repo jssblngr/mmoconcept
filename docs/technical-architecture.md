@@ -329,6 +329,20 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **A save without it, or with a spoilt one,** opens as it is, with nowhere walked. So the archive's number stays, and 0.63 opens such a save too, but drops the line when it next saves.
 - **Being put somewhere** (F9, a font) ticks nothing until the next step.
 
+## Getting up as a light
+
+*Not in a version yet. Protocol 59 on its branch.* Whoever has fallen may leave their body as a wisp. [wisp.gd](../game/wisp.gd) holds the rules and the one step that moves it, for the server, solo play and a client's prediction. [wisp_view.gd](../game/wisp_view.gd) draws it. The numbers and words are in [wisp.json](../game/data/wisp.json).
+
+- **The body stays a traveller like any other,** where it fell, with health, save and all. The light is `Guest.light`, a place and a speed, and `world.adrift` lists who has one. No creature, blade, resident, gate or traveller looks there, so nothing touches it and it wakes no land.
+- **Where it may go** is `walks.gd`, asked on the server every step. Close to unknown ground the mist holds it more and more. The square they lie in is always open. The doorways of the hive work for it as they do for a walker.
+- **What its owner is sent** is their own row, moved to the light, and people within 34 m who stand on ground they know. No beasts, goods, finds or works, and no voice from the mist. So a changed client has nothing to show. The land itself is in everybody's files.
+- **What others are sent** is a number, new each time, and where it is: 4 bytes a light, at the end of the snapshot. Without lights near there is not one byte. Beasts have rows of their own, so a changed client could tell a person's light from the marsh's, but never whose it is.
+- **Its owner is told 16 bytes more:** where they lie and the 7 by 7 squares round the light, which is all that a client ever knows of its walks. It guesses its own way with them.
+- **It has no voice.** The server refuses speech, sharing, unsharing and sensing. Those who share with somebody are still told when they fall; `bonds_know` in wisp.json turns that off.
+- **A fall gets deeper** as before for two minutes and then ten times slower (`care.gd deepened`), whether or not they have left the body. The seconds they have lain are saved as `state.lain`, so that it doesn't start to hurry again after signing in. Without it a save opens as before, so the archive keeps its number.
+- **The picture:** the mist is one quad over the whole view that reads the depth of what was drawn, clears round warm things (up to 24) and closes on unknown ground. Grass, beasts, weather and what floats in the air aren't drawn meanwhile. The thread is one mesh laid out in its vertex shader. Both are made the first time somebody needs them. The tiles about the body stay loaded, so coming home loads nothing.
+- **Solo play** has a friend for it: the helper of F10 follows the light and raises you ([friend.gd](../game/friend.gd)). X falls at will.
+
 ## 0.62 · The lighthouse, the needs and the coal
 
 Protocol 56, archive 17. **Spoilers.**

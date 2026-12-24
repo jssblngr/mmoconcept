@@ -11,6 +11,10 @@ var correction := 0.0
 var solids := preload("res://making/solids.gd").new()
 var tow := Vector2.ZERO
 var heard := {}      # work -> the tick it was last told of
+# The light this traveller is while they lie somewhere (wisp.gd), or null, and
+# all it knows of where they have walked: what the server has told of lately.
+const Wisp = preload("res://wisp.gd")
+var light
 const FORGET := 90   # ticks without a word, and it is out of sight
 
 static func pose(p,row):
@@ -30,6 +34,11 @@ static func pose(p,row):
 # tick is the one on which the server will take this step. planted: aiming a
 # bow or only turning on the spot (archery.gd), away from the cursor.
 func move(f,heading: Vector2,active: bool,tick:=-1,planted:=false):
+	if light:
+		light.drift(f.motion.map,heading,active and not planted,DT)
+		f.motion.point = light.point
+		f.motion.velocity = light.velocity
+		return
 	if f.player.health<=0:
 		return
 	if planted:
@@ -94,13 +103,25 @@ func accept(f,frame,who) -> bool:
 	f.motion.storey = row[26]
 	f.motion.velocity = row[1]
 	f.engaged = f.actors[row[12]] if row[12]>=0 else null
+	var was = light
+	var wisps: Dictionary = frame[13] if frame.size()>13 else {}
+	if wisps.has("own"):
+		if not light:
+			light = Wisp.new(row[0],0,Wisp.Walks.new())
+		light.home = wisps.own[0]
+		light.level = wisps.own[1]
+		Wisp.learn(light.walks,row[0],wisps.own[2])
+		light.point = row[0]
+		light.velocity = row[1]
+	else:
+		light = null
 	while history and history[0][0]<=row[11]:
 		history.pop_front()
 	for i in history.size():
 		move(f,history[i][1],history[i][2],frame[0]+1+i,history[i][3])
 	f.player.exhausted = row[8]
 	correction = before.distance_to(f.motion.point)
-	if previous_level!=f.motion.storey or last_tick<0 or correction>2.5 or f.player.health<=0:
+	if previous_level!=f.motion.storey or last_tick<0 or correction>2.5 or (f.player.health<=0 and not light) or was!=light:
 		offset = Vector2.ZERO
 	else:
 		offset = (offset+before-f.motion.point).limit_length(2.5)

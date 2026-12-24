@@ -456,7 +456,7 @@ func _process(_dt: float):
 
 func place_listener():
 	if listener and coast.camera:
-		var focus: Vector3 = coast.hero.get_global_transform_interpolated().origin if coast.hero.is_inside_tree() else coast.hero.position
+		var focus: Vector3 = coast.centre_stage() if coast.hero.is_inside_tree() else coast.hero.position
 		listener.global_transform = Transform3D(coast.camera.global_transform.basis,focus+Vector3.UP*1.6)
 
 func observe(dt: float):

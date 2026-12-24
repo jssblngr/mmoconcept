@@ -57,6 +57,13 @@ func focus() -> Vector2:
 		p += coast.net.prediction.offset
 	return p
 
+# Who is in a house, and has it opened for them: not a light going by.
+func steps_in() -> Vector2:
+	return Vector2(-1e5,0) if away() else focus()
+
+func away() -> bool:
+	return coast.get("drift")!=null and coast.drift.out()
+
 func focus_storey() -> int:
 	return coast.motion.storey
 
@@ -90,6 +97,10 @@ func update(p: Vector2,quick:=false):
 	# What lies beyond a seam close by must be there before it is crossed (0.49).
 	var places: Array = [p]+map.beyond_seams(p,SOON)
 	var must: Array = map.beyond_seams(p,SEAM)
+	# Where the body lies, so that all is there when they come back to it.
+	if away():
+		places.append(coast.drift.light.home)
+		must.append(coast.drift.light.home)
 	var span := ceili((LOAD+far)/Map.TILE)
 	for there in places:
 		var here := Map.key_at(there)

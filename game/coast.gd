@@ -72,6 +72,8 @@ var helper_state = preload("res://player.gd").new()
 var talk := preload("res://conversation.gd").new()
 var landmarks                    # F9's list; solo play only (landmarks.gd)
 var sights       # archery_view.gd, a bow's line and everybody's arrows
+var drift        # wisp_view.gd, whoever gets up as a small light. Not on the server.
+var friend       # friend.gd, solo development only: F10's helper follows such a light
 var blows        # blows.gd, what a blow that lands looks like
 
 var net
@@ -270,6 +272,10 @@ func _ready():
 	blows.coast = self
 	add_child(blows)
 	if not serving:
+		drift = preload("res://wisp_view.gd").new()
+		drift.name = "Drift"
+		drift.coast = self
+		add_child(drift)
 		waymark = preload("res://waymark.gd").new()
 		waymark.coast = self
 		add_child(waymark)
@@ -597,7 +603,7 @@ func _unhandled_input(event):
 						stop()
 						converse(id)
 						return
-				steer(not following and fight.player.health>0)
+				steer(not following and (fight.player.health>0 or drift.out()))
 			MOUSE_BUTTON_RIGHT: take_aim()
 			MOUSE_BUTTON_WHEEL_UP: zoom -= event.factor
 			MOUSE_BUTTON_WHEEL_DOWN: zoom += event.factor
@@ -641,7 +647,15 @@ func _unhandled_input(event):
 				if not event.is_command_or_control_pressed():
 					open_page("abilities")
 			KEY_E: interact()
-			KEY_SPACE: take_aim()
+			KEY_SPACE:
+				if fight.player.health<=0:
+					drift.ask()
+				else:
+					take_aim()
+			KEY_X:
+				# Development, solo only: fall where you stand.
+				if not net and not event.is_command_or_control_pressed():
+					friend_here().fell()
 			KEY_Q:
 				if not event.is_command_or_control_pressed():
 					toggle_bow()
@@ -1003,6 +1017,8 @@ func _physics_process(dt: float):
 	var viewport := get_viewport()
 	var size := viewport.get_visible_rect().size
 	var offset := pointer()-size*.5
+	if drift and drift.own and fight.player.health>0:
+		drift.end()
 	var before: Vector2 = motion.point
 	var heading := screen_heading(offset,size.y)
 	if net:
@@ -1040,6 +1056,11 @@ func _physics_process(dt: float):
 	else:
 		fight.step(Vector2.ZERO,false,dt)
 		make(Vector2.ZERO)
+		if drift.own:
+			drift.drift(heading,following,dt)
+			save_clock += dt
+	if friend:
+		friend.advance(dt)
 	tide(heading,dt)
 	shine(dt)
 	live(dt)
@@ -1215,7 +1236,7 @@ func set_tide(state: Array):
 # moves them there; F10 beside them sends them away. They press whatever
 # they stand on and count as company. Never online.
 func place_helper():
-	if net:
+	if net or fight.player.health<=0:
 		return
 	if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<1.6:
 		helper_at = Vector2.INF
@@ -1231,13 +1252,20 @@ func place_helper():
 		add_child(helper)
 		helper.dress("guard","")
 	helper.position = Vector3(helper_at.x,motion.height_at(helper_at),-helper_at.y)
-	fight.log_event("A helper waits here. F10 beside them sends them away.")
+	friend_here().stay()
+	fight.log_event("A helper waits here, and will follow a wandering light. F10 beside them sends them away.")
+
+func friend_here():
+	if not friend:
+		friend = preload("res://friend.gd").new()
+		friend.coast = self
+	return friend
 
 # Models only for the creatures in sight: the region holds thousands. Beyond
 # the farthest corner at full zoom they go on living without being posed.
 const SIGHT := 46.0
 func show_creatures(dt: float):
-	if serving:
+	if serving or drift and drift.out():
 		return
 	var seen := {}
 	for animal in in_sight():
@@ -1323,8 +1351,9 @@ func present(travel: Vector2, dt: float):
 	for b in bundles:
 		b.marker.visible = motion.storey==0
 	if helper:
-		helper.visible = helper_level==motion.storey
-		helper.pose(Vector2.ZERO,dt,helper_state,false)
+		helper.visible = helper_level==motion.storey and drift.shows(helper_at)
+		if not friend or not friend.walks(dt):
+			helper.pose(Vector2.ZERO,dt,helper_state,false)
 	update_actions(dt)
 	blows.advance(dt)
 	show_creatures(dt)
@@ -1344,8 +1373,10 @@ func present(travel: Vector2, dt: float):
 	hero.bow_drawn = fight.archery.shown()
 	hero.bow_loaded = fight.archery.arrows>0
 	hero.from_water = tending
-	hero.pose(travel,dt,fight.player)
+	hero.pose(Vector2.ZERO if drift and drift.out() else travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
+	if drift:
+		drift.advance(dt)
 	sync_view()
 	if surveying:
 		for control in [hint,info,action]:
@@ -1368,6 +1399,11 @@ func present(travel: Vector2, dt: float):
 		hint.text = book.quest_hint() if book.quest_hint() else (Content.hint("choose_path") if book.learned() else Content.hint("first_steps"))
 
 func sync_view():
+	if drift and drift.out():
+		lie_there()
+		place_camera(drift.focus())
+		return
+	hero.visible = true
 	var point: Vector2 = motion.point
 	if net and net.get("prediction"):
 		point += net.prediction.offset
@@ -1385,6 +1421,23 @@ func sync_view():
 	place_camera(hero.position)
 	if sights:
 		sights.advance(fight,camera,zoom)
+
+# The body, while whoever it belongs to is a light somewhere else.
+func lie_there():
+	var at: Vector2 = drift.light.home
+	hero.visible = at.distance_to(motion.point)<60 and Ground.under(at)==Ground.under(motion.point)
+	if not hero.visible:
+		return
+	var ground: float = motion.map.height(at,drift.light.level)
+	var spot := Vector3(at.x,ground+(sea.footing(at,ground) if sea and drift.light.level==0 else 0.0),-at.y)
+	var jumped := hero.position.distance_squared_to(spot)>.01
+	hero.position = spot
+	if jumped:
+		hero.reset_physics_interpolation()
+
+# Where the view and the sound are.
+func centre_stage() -> Vector3:
+	return drift.focus() if drift and drift.out() and drift.glim else hero.get_global_transform_interpolated().origin
 
 # A word as the last light goes, so a dark night is no surprise.
 const NIGHTFALL := 20.4
@@ -1453,11 +1506,12 @@ func _process(dt: float):
 			motes.advance(hero.position,Hollow.deck(motion.map.key_at(motion.point)),dt)
 		lamps.gloom = light.now.get("gloom",0.0)
 		lamps.rain = skies.fall*(1.0-skies.white)*skies.open if skies else 0.0
-		lamps.advance(clock.hour,hero.position,dt)
+		lamps.advance(clock.hour,centre_stage() if drift.out() else hero.position,dt)
 		lighthouse_view.visible = not closed
 		if not closed:
 			lighthouse_view.advance(dt)
-			meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
+			if not drift.out():
+				meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
 			ambient.house = lamps.house
 			ambient.turned = weather.leaves(weather.day)
 			ambient.cold = weather.warmth<9.0 or skies.fall>.05
@@ -1469,7 +1523,7 @@ func _process(dt: float):
 			at += net.prediction.offset
 		vista.update(at,dt)
 		farland.advance(at,vista.sees_far(at),dt)
-	place_camera(hero.get_global_transform_interpolated().origin)
+	place_camera(centre_stage())
 
 # Each deck of the hive has its own light about it (world/hollow.gd). The eye
 # goes from one to the next in the time it takes to walk through a doorway.
@@ -1549,7 +1603,7 @@ func refresh():
 func persist():
 	save_clock = 0
 	dirty = false
-	if not book.save():
+	if not (drift.at_the_body(book.save) if drift else book.save()):
 		dirty = true
 		fight.log_event("Could not save your journey.")
 
@@ -1600,6 +1654,7 @@ func open_bag(training:=false):
 
 func reset(wipe: bool):
 	disembark()
+	drift.end()
 	talk.hide()
 	stop()
 	system.hide()
@@ -1846,6 +1901,7 @@ func interact():
 		return
 	if fight.player.health<=0:
 		stop()
+		drift.end()
 		Services.depart(book)
 		persist()
 		fight.engaged = null
@@ -1894,7 +1950,7 @@ func update_actions(dt: float):
 		talk.hide()
 	var prompt := ""
 	if fight.player.health<=0:
-		prompt = "E    Return to the font"
+		prompt = drift.prompt()+"E    Return to the font"
 	elif stage.at_it:
 		prompt = "E    "+stage.words if stage.words else "Esc    Stop"
 	elif bundles.any(waiting):

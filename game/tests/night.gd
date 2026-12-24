@@ -162,6 +162,8 @@ class Viewer extends Node3D:
 	var map
 	func focus() -> Vector2:
 		return at
+	func steps_in() -> Vector2:
+		return at
 
 # From the first step under the arch the outside is gone, day or night, and
 # it is back on the way out (creator, 0.46).

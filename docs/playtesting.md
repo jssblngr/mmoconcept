@@ -1342,6 +1342,21 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## Getting up as a light
+
+**Linux, Godot 4.7.2, isolated saves.** Two new suites, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/wisp.gd` | Three times a runner, and no faster for a client that sends more; over what stops a runner; 100 s of wild steering that never leaves known ground, the end of a lane and a corner; what the owner is sent and what others are; seventeen things it may not do; hearing; the depth of a fall at seven times; raised while far away; signing out and in; spoilt saves; prediction against the server, edges and all; down and up the hive; ten lights among ten travellers. Then solo play with the friend, from X to standing again. |
+| `sh tools/wisp.sh` | A server and two real clients. One falls 300 m off and drifts into town in 15 s, never corrected. The other sees a light without a name, speaks to it and is heard, and is told nothing of what it says or shares. He raises her while she is in town. |
+
+**Measured.** One of ten travellers together is sent 1,153 bytes; with ten lights among them 1,194. One of those lights is sent 1,255. A light costs the server about 10 to 60 microseconds a step (timings vary that much from run to run), and nothing when there is none.
+
+**Also run after it, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, care, raising, training, teachers, content, wire, weather, needs, ember, bar, leaks, chunking, tiles, accounts, sharing, select, departure, night, mayors_house, tavern, lighthouse, voyage, balance, group, walks, `life.sh`, `shared.sh`, `ember.sh` and `online.sh`. `online.sh` failed once at "Sella greets", at eight in the evening of the world, [as it may](#mending-after-the-fight), and passed at ten. `tests/hands.gd` fails "one datagram" as on `main`, and its time per tick by chance on both. Two checks changed with the rule: `raising.gd` now waits four hours for the deepest fall, and reads the depth across a restart.
+
+**Looked at in renders** (`tests/wisp_views.gd`): the thread, the edge of the mist, a town from both sides and coming home, by night and by day. **Not measured:** what the mist costs a Mac to draw, and how any of it feels.
+
 ## A wisp's speed, and where you have walked
 
 **Can the land keep up with a wisp?** `tests/swift.gd` carries somebody through the whole solo game at a given speed and times each frame's own work. Linux, four cores, without drawing, 60 frames a second:

@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 56
+const PROTOCOL := 59
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -195,6 +195,10 @@ static func token(code: String) -> int:
 # a dagger rather than a sword (0.58), a bit of the flags. Creatures
 # travel by their stable id (encounter.gd), never by their place in the
 # roster; roster is the server's creature list, to look the ids up.
+# Last, and only when somebody near is a small light (wisp.gd) or the viewer is
+# one: u8 lights { u8 number, 3 bytes: where, seen from the viewer }, and for
+# whoever is one { 2 x f32 where they lie, i8 storey, 7 bytes: the squares they
+# know round about }. Nothing in it says whose a light is.
 # Numbers per creature: Encounter.Creature.WIDTH (the last two are its variant and pose).
 const BEAST := 11
 
@@ -263,7 +267,49 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 		s.put_u16(roundi(fposmod(glass[3],1.0)*65535))
 		s.put_u8(roundi(clampf(glass[4],0,1)*255))
 		s.put_u8(roundi(clampf(glass[5],0,1)*255))
+	var wisps: Dictionary = frame[13] if frame.size()>13 else {}
+	if wisps.get("lights",[]) or wisps.has("own"):
+		put_lights(s,wisps.lights,wisps.get("own",[]))
 	return s.data_array
+
+# Where a light is, to a fortieth of a metre: twelve bits each way from the
+# viewer, whose own row says where that is.
+const GRAIN := .025
+static func put_lights(s: StreamPeerBuffer,lights: Array,own: Array):
+	lights = lights.slice(0,255)
+	s.put_u8(lights.size())
+	for l in lights:
+		var e := clampi(roundi(l[1].x/GRAIN)+2048,0,4095)
+		var n := clampi(roundi(l[1].y/GRAIN)+2048,0,4095)
+		s.put_u8(l[0])
+		s.put_u8(e&255)
+		s.put_u8(e>>8|(n&15)<<4)
+		s.put_u8(n>>4)
+	if own:
+		s.put_float(own[0].x)
+		s.put_float(own[0].y)
+		s.put_8(own[1])
+		s.put_data(own[2])
+
+static func get_lights(s: StreamPeerBuffer) -> Dictionary:
+	if s.get_available_bytes()<1:
+		return {}
+	var lights := []
+	var count := s.get_u8()
+	if s.get_available_bytes()<maxi(count*4,1):
+		return {"cut":true}
+	for i in count:
+		var n := s.get_u8()
+		var a := s.get_u8()
+		var b := s.get_u8()
+		var c := s.get_u8()
+		lights.append([n,Vector2((a|(b&15)<<8)-2048,(b>>4|c<<4)-2048)*GRAIN])
+	var out := {"lights":lights}
+	if s.get_available_bytes()>0:
+		if s.get_available_bytes()!=16:
+			return {"cut":true}
+		out.own = [Vector2(s.get_float(),s.get_float()),s.get_8(),s.get_data(7)[1]]
+	return out
 
 # One creature in 21 bytes instead of 44 (0.56): more of them live near any
 # one place now, and a busy moment still has to fit one datagram. Where it is
@@ -367,9 +413,10 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 		glass = [s.get_u8()/255.0,s.get_u16()/100.0]
 		var gleam := s.get_u16()
 		glass.append_array([-1.0 if gleam==65535 else gleam/100.0,s.get_u16()/65535.0,s.get_u8()/255.0,s.get_u8()/255.0])
-	if s.get_position()!=s.get_size():
+	var wisps := get_lights(s)
+	if s.get_position()!=s.get_size() or wisps.has("cut"):
 		return []
-	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon,finds,shown,glass]
+	return [tick,players,beasts,piles,glow,present,site,hour,folk,moon,finds,shown,glass,wisps]
 
 static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	for v in [row[0],row[1],row[2]]:

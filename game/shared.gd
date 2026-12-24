@@ -453,6 +453,8 @@ func teardown_world():
 	if coast.murmurs:
 		coast.murmurs.clear()
 	coast.stage.clear()
+	if coast.drift:
+		coast.drift.clear()
 	coast.motion.made = {}
 	lobby.leave()
 	prediction = Prediction.new()
@@ -631,7 +633,8 @@ func snapshot(frame: Array):
 	coast.tending = row[13]
 	f.care.self_active = row[18]
 	if row[3]<=0:
-		coast.stop()
+		if not prediction.light:
+			coast.stop()
 	elif coast.hero.fallen>0:
 		coast.hero.pose(Vector2.ZERO,0,f.player)
 	for b in coast.bundles.duplicate():
@@ -659,6 +662,10 @@ func snapshot(frame: Array):
 			actor.set_selected(name_tag==selected)
 			others[name_tag] = actor
 		others[name_tag].receive(data,frame[0])
+
+	var wisps: Dictionary = frame[13] if frame.size()>13 else {}
+	if coast.drift and (wisps.get("lights",[]) or coast.drift.others):
+		coast.drift.receive(wisps.get("lights",[]).map(func(l): return [l[0],row[0]+l[1]]),frame[0])
 
 func play(heading: Vector2,dt: float):
 	if not online:

@@ -7,7 +7,7 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","wisp"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -181,6 +181,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"routines": return build_routines(c,source,raw("residents",sources))
 		"needs": return build_needs(c,source,raw("residents",sources),raw("names",sources))
 		"ember": return build_ember(c,source,raw("residents",sources),raw("names",sources))
+		"wisp": return build_wisp(c,source)
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -1077,7 +1078,7 @@ static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
 static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"raising","the file")
 	var where := "raising"
-	var numbers := ["light","per_mending","deepen_per_minute","deepest","helpers","together","cost","cost_per_depth","learn_whole"]
+	var numbers := ["light","per_mending","deepen_per_minute","hurry_minutes","then_slower","deepest","helpers","together","cost","cost_per_depth","learn_whole"]
 	var lines := ["beyond","almost","wait","alone","depart","learned"]
 	c.only(d,["about","learn_light"]+numbers+lines,where)
 	var out := {}
@@ -1089,6 +1090,24 @@ static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 		out[key] = c.text(d,key,where)
 		if digits.search(out[key]):
 			c.say('raising: "%s" should not show numbers.' % key)
+	return out
+
+# Somebody who has fallen and gets up as a small light (wisp.gd).
+static func build_wisp(c: Checker,source: Dictionary) -> Dictionary:
+	var numbers := {"faster":[1.0,4.0],"gathers":[5.0,400.0],"settles":[5.0,400.0],"thickens":[1.0,30.0],"sees":[8.0,50.0],"rejoins":[1.0,20.0],"catches_breath":[0.0,10.0]}
+	var said := ["rise","lie","risen","lain","mute"]
+	c.only(source,["about","words","bonds_know"]+numbers.keys(),"the file")
+	var out := {"words":{},"bonds_know":source.get("bonds_know")==true}
+	if not source.get("bonds_know") is bool:
+		c.wrong("the file","bonds_know","true or false",source.get("bonds_know"))
+	for key in numbers:
+		out[key] = c.number(source,key,"the file",numbers[key][0],numbers[key][1])
+	var words: Dictionary = c.group(source,"words","the file")
+	c.only(words,said,"words")
+	for key in said:
+		out.words[key] = c.text(words,key,"words")
+		if digits.search(out.words[key]):
+			c.say('words: "%s" should not show numbers.' % key)
 	return out
 
 # The unteacher (0.40, wardrobe.gd unlearn).

@@ -97,7 +97,7 @@ func hides(local: Vector3,margin: float) -> bool:
 func _process(dt: float):
 	if not stream:
 		return
-	var p: Vector2 = stream.focus()
+	var p: Vector2 = stream.steps_in()
 	var local := to_local(Vector3(p.x,global_position.y,-p.y))
 	# Open on approach before the awning can cover the player. A
 	# wider exit margin prevents flicker when steering near the threshold.
