@@ -25,7 +25,7 @@ const GAP := 5.0
 const PORTRAIT := 58.0
 # Two pages, when there is more to choose than one holds. The arrow keys run on
 # from the last of one to the first of the next.
-const PAGES := [[Guise.FACE,Guise.HAIR,Guise.TONE,Guise.BEARD,Guise.BEARD_TONE],[Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
+const PAGES := [[Guise.FACE,Guise.HAIR,Guise.TONE,Guise.ORNAMENT,Guise.BEARD,Guise.BEARD_TONE],[Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
 # A Minou has no hair to choose, so everything fits on one.
 const FUR_PAGES := [[Guise.FACE,Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
 const TOP := 126.0            # where the choices begin

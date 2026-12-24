@@ -84,7 +84,7 @@ def titles():
 
 
 def guise(face, beard=0, skin=0, tone=0, chin=0):
-    return [face, skin, 0, tone, beard, chin, 0, 0, 0]
+    return [face, skin, 0, tone, beard, chin, 0, 0, 0, 0]
 
 
 def shared():
@@ -172,7 +172,7 @@ def first():
     men = [("human_m", 2, 7), ("human_m", 3, 7), ("zo_m", 2, 7), ("dwarf_m", 1, 9), ("dwarf_m", 5, 9)]
     items, tiny = [], []
     for body, face, n in men:
-        g = [face, 0, 0, 0, 0, 0, 0, 0, 0]
+        g = guise(face)
         near = dict(wide=2.3, up=-.30) if n == 9 else dict(wide=1.75, up=.22)
         for t in (180, 215, 270):
             items.append(dict(body=body, guise=g, beard=n, turn=t, **near))

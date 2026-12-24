@@ -1,5 +1,5 @@
 # What a traveller has chosen to look like (0.60): a hairstyle or a crest, colours,
-# a coat's pattern, a Thoom's markings. Nine small whole numbers in the order of FIELDS, saved and
+# a coat's pattern, a Thoom's markings, something in the hair. Ten small whole numbers in the order of FIELDS, saved and
 # sent together. 0 is always "as painted", so everyone from before looks as they
 # did. The colours are in data/guises.json. The server asks fits() before it
 # keeps a choice; the picture is painted_guise.gdshader over the masks and
@@ -11,9 +11,9 @@ const Face = preload("res://face.gd")
 const Hair = preload("res://hair.gd")
 const Beard = preload("res://beard.gd")
 const FOLDER := "res://art/painted/"
-const FIELDS := ["face","skin","hair","tone","beard","beard_tone","pattern","eyes","mark"]
-const PLAIN := [0,0,0,0,0,0,0,0,0]
-enum { FACE, SKIN, HAIR, TONE, BEARD, BEARD_TONE, PATTERN, EYES, MARK }
+const FIELDS := ["face","skin","hair","tone","beard","beard_tone","pattern","eyes","mark","ornament"]
+const PLAIN := [0,0,0,0,0,0,0,0,0,0]
+enum { FACE, SKIN, HAIR, TONE, BEARD, BEARD_TONE, PATTERN, EYES, MARK, ORNAMENT }
 # Whose painted face has a beard to colour. The new faces of five peoples have a choice of them.
 const BEARDED := ["dwarf_m"]
 static var LISTS: Dictionary = Content.data("guises")
@@ -48,6 +48,8 @@ static func list_of(body: String,field: int) -> String:
 		PATTERN: return {"thoom":"hide_patterns","fen":"coat_patterns"}.get(who,"")
 		EYES: return "eyes"
 		MARK: return "markings" if who in ["thoom","fen"] else ""
+		# What is worn in the hair, for the bodies it was made to fit.
+		ORNAMENT: return "ornaments" if LISTS.adorned.has(body) else ""
 	return ""
 
 # The numbers this body may have for a field, in the order to show them. 0, as
@@ -62,6 +64,8 @@ static func offers(body: String,field: int) -> Array:
 		return Hair.styles(body)
 	if field==BEARD:
 		return Beard.styles(body)
+	if field==ORNAMENT:
+		return [0]+LISTS.adorned[body]
 	var key: String = "tone" if field==BEARD_TONE else FIELDS[field]
 	return [0]+LISTS.offers[people(body)].get(key,[])
 
@@ -69,7 +73,7 @@ static func offers(body: String,field: int) -> Array:
 # them: the head first, then the skin. With a guise, only those that would show on
 # it: a Thoom without a crest has none to colour.
 static func choices(body: String,guise := []) -> Array:
-	return [FACE,HAIR,TONE,BEARD,BEARD_TONE,SKIN,PATTERN,MARK,EYES].filter(func(field):
+	return [FACE,HAIR,TONE,ORNAMENT,BEARD,BEARD_TONE,SKIN,PATTERN,MARK,EYES].filter(func(field):
 		if offers(body,field).size()<2:
 			return false
 		if field in [BEARD,BEARD_TONE] and not guise.is_empty():
@@ -116,6 +120,9 @@ static func read(text: String) -> Array:
 # of anything that comes from a client or a file.
 static func tidy(body: String,guise) -> Array:
 	var out := PLAIN.duplicate()
+	# A look saved before there was anything to wear in the hair has nine.
+	if guise is Array and guise.size()==FIELDS.size()-1:
+		guise = guise+[0]
 	if guise is Array and guise.size()==FIELDS.size():
 		for field in FIELDS.size():
 			var value = guise[field]
@@ -161,12 +168,13 @@ static func title(body: String,field: int) -> String:
 		PATTERN: return "Markings" if who=="thoom" else "Pattern"
 		EYES: return "Eyes"
 		MARK: return "Marking colour"
+		ORNAMENT: return "In the hair"
 	return ""
 
 static func named(body: String,field: int,value: int) -> String:
 	if value>0:
 		return entry(body,field,value)[0]
-	return "Like the hair" if field==BEARD_TONE else "To match" if field==MARK else "As you came"
+	return "Like the hair" if field==BEARD_TONE else "To match" if field==MARK else "Nothing" if field==ORNAMENT else "As you came"
 
 static func chance(body: String,dice: RandomNumberGenerator) -> Array:
 	var out := PLAIN.duplicate()
@@ -178,6 +186,8 @@ static func chance(body: String,dice: RandomNumberGenerator) -> Array:
 		out[BEARD_TONE] = 0
 	if dice.randf()<.55:
 		out[MARK] = 0
+	if dice.randf()<.6:
+		out[ORNAMENT] = 0
 	return tidy(body,out)
 
 static func colour(parts: Array) -> Vector3:

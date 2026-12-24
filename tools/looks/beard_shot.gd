@@ -1,6 +1,6 @@
 extends SceneTree
 # Pictures of beards as the game wears them (game/traveler.gd). Run by beard_shot.sh.
-# jobs {cols, cell, items: [{body, guise: [nine numbers], beard, tint, turn, pitch, wide, up, full, hood, do, at}]}
+# jobs {cols, cell, items: [{body, guise: [ten numbers], beard, tint, turn, pitch, wide, up, full, hood, do, at}]}
 # beard and tint: a style and colour put on past the guise. do: run, walk, swing, fall, turn, look (over his shoulder), nod, lean, drink or
 # draw (a bow), played for at seconds as in the game, so that the cloak and the beard hang as they would. wide: how many heads across.
 const Traveler = preload("res://traveler.gd")
@@ -45,7 +45,7 @@ func go():
 		glass.add_child(s)
 		s.dress("","","flax")
 		s.arm("")
-		s.set_guise(Array(w.get("guise",[0,0,0,0,0,0,0,0,0])).map(func(n): return int(n)))
+		s.set_guise(Array(w.get("guise",[0,0,0,0,0,0,0,0,0,0])).map(func(n): return int(n)))
 		var bones: Skeleton3D = s.skeleton
 		if w.has("beard"):
 			var dye = null
