@@ -55,11 +55,11 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## Maps
 
-| The world as painted | How far you can walk today |
-| --- | --- |
-| <a href="docs/art/concepts/maps/penobay-reach.png"><img src="docs/art/concepts/maps/penobay-reach.png" width="390" alt="The Penobay Reach, concept painting"></a> | <a href="docs/art/travel-map.jpg"><img src="docs/art/travel-map.jpg" width="525" alt="Everywhere a traveller can walk, drawn by the game"></a> |
+| The world as painted | The lie of the land | How far you can walk today |
+| --- | --- | --- |
+| <a href="docs/art/concepts/maps/penobay-reach.png"><img src="docs/art/concepts/maps/penobay-reach.png" width="240" alt="The Penobay Reach, concept painting"></a> | <a href="docs/art/penobay-overview.png"><img src="docs/art/penobay-overview.png" width="257" alt="Chart of the whole region with lake sizes and a scale"></a> | <a href="docs/art/travel-map.jpg"><img src="docs/art/travel-map.jpg" width="324" alt="Everywhere a traveller can walk, drawn by the game"></a> |
 
-The painting is where the world is going, and isn't to scale. The second is the game itself seen from above: everything bright inside the gold line is open on your first day. [About both, and more maps](docs/world-map.md).
+The painting is where the world is going, and isn't to scale. The chart is, and includes the northern lakes and other country still to be built. The last is the game itself seen from above: everything bright inside the gold line is open on your first day. [About all three, and more maps](docs/world-map.md).
 
 ## Play
 

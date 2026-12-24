@@ -6,6 +6,16 @@
 
 The newest drawn map of the world, and the look to aim for. The [unlabelled painting](art/concepts/maps/penobay-reach-unlabeled.jpg) is the map players open with **M** in the game, under fog. It is not to scale: the painting gives places room by how much they matter. It also shows country that isn't built yet. [What each place is meant to be](penobay-reach.md).
 
+## The lie of the land
+
+[![Chart of the whole region](art/penobay-overview.png)](art/penobay-overview.png)
+
+The whole region to scale, for judging sizes and distances. It shows the shape of the land, rivers, roads and forest, and how large each lake is.
+
+- **The faint grid** marks what is built. Each square is a tile 192 m across.
+- **Outside the grid** is drawn at its true size but can't be reached yet: Crosswind, Mudpool and Longreach, the rock in the east, and the far south.
+- **It keeps itself up to date.** Every full build of the world (`tools/penobay/build_world.py`) draws it again.
+
 ## How far you can go today
 
 [![Everywhere a traveller can walk](art/travel-map.jpg)](art/travel-map.jpg)
@@ -39,5 +49,4 @@ These show hidden ways and how to open them. Players may want to find those for 
 ## Closer in, and earlier
 
 - [Pebblewick](art/concepts/maps/pebblewick.jpg), the village as painted, and [as built](art/penobay/pebblewick_plan.jpg).
-- [The whole region](art/frontier/map.jpg) with the northern lakes at the size they will be.
 - [The world's design in the concept gallery](art/concepts/README.md#world-and-village-maps).
