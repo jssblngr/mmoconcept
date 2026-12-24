@@ -27,6 +27,8 @@ const WIDE := 1.6            # a stair, and how far it runs
 const RUN := 4.6
 const DOOR := 1.2
 const STAIRS := [45.0,285.0]            # which side the even and the odd ones are on
+# Firewood along the wall, on either side of the door: from, to, how high.
+const PILES := [[200.0,254.0,2.0],[106.0,160.0,1.55]]
 const TALL := RISE*GALLERY+4.9          # to the top of everything
 
 const LIME := Color("e9dfc9")
@@ -40,6 +42,8 @@ const BRASS_ := Color("cfa65a")
 const GREEN := Color("7da596")          # old copper
 const BLUE := Color("56818a")           # the door, once
 const RED := Color("8c4035")
+const SOOT := Color("25211e")
+const RUST := Color("7a4a30")
 const LINEN := Color("d9ccae")
 
 # What a face is made of (lighthouse.gdshader).
@@ -103,10 +107,10 @@ func floor_plan() -> Dictionary:
 func furniture() -> Array:
 	var out := []
 	for item in [[0,232.0,5.0,292.0,5.0,.32],[0,318.0,4.95,336.0,4.95,.4],
-			[1,196.0,4.35,222.0,4.35,.5],[1,106.0,4.45,106.0,4.45,.5],[1,128.0,4.4,150.0,4.4,.36],
+			[1,196.0,4.35,222.0,4.35,.5],[1,106.0,4.45,106.0,4.45,.5],[1,126.0,4.55,152.0,4.55,.42],
 			[2,160.0,4.05,188.0,4.05,.5],[2,340.0,4.0,341.0,4.0,.55],[2,118.0,3.75,118.0,3.75,.55],
 			[3,152.0,3.95,196.0,3.95,.42],[3,104.0,4.0,128.0,4.0,.32],
-			[4,152.0,3.45,178.0,3.45,.55],[4,336.0,3.7,336.0,3.7,.4]]:
+			[4,152.0,3.45,178.0,3.45,.55],[4,336.0,3.7,336.0,3.7,.4],[4,214.0,3.6,214.0,3.6,.55]]:
 		var a := way(item[1],item[2])
 		var b := way(item[3],item[4])
 		out.append([item[0],snappedf(a.x,.001),snappedf(a.y,.001),snappedf(b.x+(.02 if a==b else 0.0),.001),snappedf(b.y,.001),item[5]])
@@ -125,6 +129,13 @@ func automatic() -> Array:
 		var next := way(lerpf(180.0+gap,540.0-gap,i/24.0),6.35)
 		row(out,Vector2(last.x,-last.y),Vector2(next.x,-next.y))
 		last = next
+	# And the wood stacked along it.
+	for part in PILES:
+		last = way(part[0]+1.5,6.80)
+		for i in range(1,7):
+			var next := way(lerpf(part[0]+1.5,part[1]-1.5,i/6.0),6.80)
+			row(out,Vector2(last.x,-last.y),Vector2(next.x,-next.y))
+			last = next
 	return out
 
 # ------------------------------------------------------------ who sees what
@@ -387,6 +398,8 @@ func exterior() -> ArrayMesh:
 # The terrace, the foot and the wall as far up as asked, with its windows.
 func outside(height: float,walls:=true):
 	terrace()
+	for part in PILES:
+		firewood(part[0],part[1],6.54,7.08,0.0,part[2])
 	if not walls:
 		return
 	hoop(5.4,6.52,0,.72,ROCK,STONE_,180+13.5,540-13.5,7.5,.08)
@@ -494,8 +507,9 @@ func lantern():
 	loop(DRUM-.06,y+2.2,.022,IRON,METAL,24)
 	curve(2.22,1.72,y+3.28,y+3.62,0,360,GREEN,PLAIN,1.0,15.0,.10)
 	curve(1.72,1.16,y+3.62,y+4.22,0,360,GREEN.darkened(.05),PLAIN,1.0,15.0,.10)
-	curve(1.16,1.72,y+4.20,y+3.60,0,360,GREEN.darkened(.5),PLAIN,-1.0,15.0)
-	curve(1.72,2.22,y+3.60,y+3.26,0,360,GREEN.darkened(.5),PLAIN,-1.0,15.0)
+	# Inside it is black yet, from the fire there used to be.
+	curve(1.16,1.72,y+4.20,y+3.60,0,360,SOOT,PLAIN,-1.0,15.0,.2)
+	curve(1.72,2.22,y+3.60,y+3.26,0,360,SOOT,PLAIN,-1.0,15.0,.2)
 	loop(1.16,y+4.22,.06,BRASS_,METAL,20)
 	for i in 8:
 		bar(spot(i*45.0+22.5,2.24,y+3.29),spot(i*45.0+22.5,1.17,y+4.25),.03,.03,GREEN.lightened(.15),PLAIN,4)
@@ -551,11 +565,13 @@ func below(level: int):
 func round_wall(level: int,r: float,y: float):
 	var gap := rad_to_deg(asin(DOOR/r)) if level==0 else 0.0
 	var edge := girth(y)+.015
+	# The old fire has blackened what is nearest the top.
+	var lime := LIME.darkened([0.0,0.0,.04,.12,.28][level])
 	for part in [[236.0,436.0,2.75],[180.0+gap,236.0,.5],[76.0,180.0-gap,.5]]:
 		var from: float = part[0]
 		var to: float = part[1]
 		var high: float = part[2]
-		curve(r,r,y,y+high,from,to,LIME,LIMED,-1.0,6.0)
+		curve(r,r,y,y+high,from,to,lime,LIMED,-1.0,6.0)
 		flat(r,edge,y+high,from,to,ROCK.lightened(.05),STONE_,1.0,6.0,.05)
 		curve(edge,edge,y-.05,y+high,from,to,LIME,LIMED,1.0,6.0)
 	for end in [236.0,76.0]:
@@ -584,6 +600,8 @@ func stair(k: int):
 		var at := foot.lerp(head,t)
 		block(at+Vector3.UP*(RISE/n*.5-.05),Vector3(WIDE,.09,RUN/n+.10),DEAL.lightened(.04),WOOD,turn,.14)
 		block(at+Vector3.UP*(-.10)+turn*Vector3(0,0,-RUN/n*.5),Vector3(WIDE-.1,RISE/n,.04),OAK_.darkened(.25),WOOD,turn)
+		# Worn pale in the middle by forty years of somebody with an armful.
+		block(at+Vector3.UP*(RISE/n*.5-.004)+turn*Vector3((rng.randf()-.5)*.10,0,-.03),Vector3(.66,.012,RUN/n*.80),DEAL.lightened(.19),WOOD,turn,.10)
 	var slope := Basis(turn.x,-atan2(RISE,RUN))*turn
 	for s in [-1,1]:
 		var side: Vector3 = turn*Vector3(s*WIDE*.5,0,0)
@@ -671,6 +689,36 @@ func lamp(a: float,r: float,y: float):
 	block(spot(a,r-.30,y),Vector3(.20,.30,.20),Color("ffcf86"),PANE,turn,0)
 	block(spot(a,r-.30,y+.18),Vector3(.27,.06,.27),IRON,METAL,turn)
 
+# Split logs in rows along a round wall, highest in the middle, with their cut
+# ends out (out 1) or into the room (-1). For the day the new lamp goes wrong.
+func firewood(from: float,to: float,r0: float,r1: float,y: float,high: float,out:=1.0):
+	var each := rad_to_deg(.215/r1)
+	var face_r := r1 if out>0 else r0
+	for j in ceili(high/.175):
+		var a := from+each*(.5 if j%2 else 0.0)
+		while a<=to:
+			var along := (a-from)/(to-from)
+			if j*.175<high*pow(sin(PI*clampf(along,0.0,1.0)),.42)+(rng.randf()-.5)*.12:
+				var tone: Color = shade([OAK_.lightened(.12),DEAL,OAK_,Color("a8937a")][rng.randi()%4],.18)
+				var thick := rng.randf_range(.082,.104)
+				var turn := a+(rng.randf()-.5)*1.2
+				var poke := rng.randf()*.07*out
+				var middle := y+.10+j*.175
+				bar(spot(turn,r0,middle),spot(turn,r1,middle),thick,thick,tone,WOOD,6)
+				# The cut end, paler.
+				var end := spot(turn,face_r+poke,middle)
+				var side := turned(turn)
+				var cut := Color("cdb084").darkened(rng.randf()*.22)
+				if poke*out>0:
+					bar(spot(turn,face_r-.02*out,middle),end,thick,thick,tone,WOOD,6)
+				var n := spot(turn,out)
+				for i in 6:
+					var p := side*Vector3(cos(i*TAU/6),sin(i*TAU/6),0)*thick
+					var q := side*Vector3(cos((i+1)*TAU/6),sin((i+1)*TAU/6),0)*thick
+					for v in ([end,end+q,end+p] if out>0 else [end,end+p,end+q]):
+						corner(v,n,Vector2((v-end).x,(v-end).y)*3.0,cut,PLAIN)
+			a += each
+
 # One barrel of lamp oil, full, and everything that gets put upstairs.
 func store(y: float,_r: float):
 	for i in 3:
@@ -681,8 +729,7 @@ func store(y: float,_r: float):
 	block(spot(203.0,4.4,y+1.06),Vector3(.70,.52,.60),DEAL.darkened(.1),WOOD,turned(196.0))
 	barrel(spot(106.0,4.45,y),1.3,Color("7d5c40"))
 	block(spot(106.0,4.45,y+1.19),Vector3(.34,.03,.34),Color("cdc4b1"),PLAIN,Basis(Vector3.UP,.4))       # dust
-	for a in [129.0,139.0,149.0]:
-		tub(spot(a,4.4,y),.30,.24,.52,LINEN.darkened(.14),PLAIN,8)
+	firewood(124.0,154.0,4.74,5.16,y,1.35,-1.0)
 	coil(spot(166.0,4.4,y),.34)
 	# An oar, a boat hook, a rolled sail.
 	for i in 3:
@@ -783,6 +830,19 @@ func works(y: float,r: float):
 	# The weight on its chain, down through the floor by the well.
 	for i in 10:
 		bar(spot(165.0,1.02,y+.2+i*.26),spot(165.0+2.0*(i%2),1.02,y+.44+i*.26),.03,.03,BRASS_.darkened(.1),METAL,4)
+	# The basket the old fire burned in, brought down out of the way, with the
+	# last of it still in the bottom.
+	var basket := spot(214.0,3.6,y)
+	for i in 10:
+		var d := i*36.0
+		bar(basket+spot(d,.26,.12),basket+spot(d,.46,.98),.032,.026,RUST,METAL,5)
+	for h in [[.14,.27],[.52,.37],[.96,.46]]:
+		for i in 12:
+			bar(basket+spot(i*30.0,h[1],h[0]),basket+spot(i*30.0+30.0,h[1],h[0]),.03,.03,RUST.darkened(.15),METAL,4)
+	for i in 3:
+		bar(basket+spot(i*120.0,.20,0),basket+spot(i*120.0,.24,.16),.04,.04,RUST.darkened(.3),METAL,5)
+	for i in 6:
+		bar(basket+spot(i*63.0,.18,.20+.05*(i%3)),basket+spot(i*63.0+150.0,.20,.24+.05*(i%2)),.05,.045,SOOT,WOOD,5)
 	# A stool, a book of figures on a stand, and a spyglass at the window.
 	var stand := spot(336.0,3.7,y)
 	bar(stand,stand+Vector3.UP*1.0,.09,.06,OAK_,WOOD,7)

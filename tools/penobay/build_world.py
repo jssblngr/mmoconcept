@@ -526,10 +526,13 @@ def populate_world(builders, land):
     high = land.elevation(lx, ln)
     prop("res://props/buildings/lighthouse.tscn", lx, ln, 0, 1.0, "Lighthouse", y=round(high+.18,2))
     marker("site", lx, ln, "LighthouseGlass", 0, {"site": "lighthouse", "part": "glass"})
-    marker("resident", lx-3.45, ln-.5, "Merrin", 0, {"resident": "keeper"})
+    marker("resident", lx-3.45, ln-.5, "Cobb", 0, {"resident": "keeper"})
     marker("region", lx, ln-12, "LighthouseRegion", 0, {"region": "lighthouse"})
     prop("res://props/village/bench.tscn", lx-9.6, ln+6.4, 130, 1.45, "LighthouseBench")
-    prop("res://props/wood/log_stack.tscn", lx+8.0, ln+1.2, 88, 1.25, "LighthouseLogs")
+    # What he chops every morning, for the day the new lamp goes wrong.
+    for i, (x, z, yaw) in enumerate([(8.0,1.2,88),(-8.3,-2.6,92),(-8.4,.6,86),(-10.9,-1.4,94)]):
+        prop("res://props/wood/log_stack.tscn", lx+x, ln+z, yaw, 1.25, f"LighthouseLogs{i+1}")
+    prop("res://props/wood/stump_a.tscn", lx-7.4, ln-9.4, 30, .8, "ChoppingBlock")
     prop("res://props/goods/barrel_a.tscn", lx+7.6, ln-3.4, 20, 1.2)
     prop("res://props/goods/bucket_a.tscn", lx+7.4, ln-4.7, 80, 1.1)
     prop("res://props/village/drying_line.tscn", lx+13.5, ln-5.5, -24, 1.0, "LighthouseLine")

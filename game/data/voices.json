@@ -184,12 +184,18 @@
 			]
 		},
 		"keeper": {
-			"any": ["It’s a lighthouse. I expect somebody told you.", "Don’t mind the ladder. It isn’t doing anything today.", "I’ve been polishing. You can never have a lamp too clean. That’s all it is, a clean lamp.", "Was that you on the stairs, or was it the stairs?"],
-			"dawn": ["Up already? So am I. I’m always up for it. For no reason. I like mornings.", "I used to sleep without a blanket, you know. I’ve got four now. I’m not going back."],
-			"day": ["Lovely light today. I mean weather. Lovely weather.", "You’ve caught me at the busy time. Nothing’s happening. That’s what I’m busy with."],
-			"dusk": ["That’s my day done. Yes, I know. At a lighthouse. People do point it out.", "She’s nearly down. The evening, I mean."],
-			"night": ["It does the nights by itself. It’s very good at nights. I was asleep.", "The lamp? It lights when it’s dark. I’ve never asked it how."],
-			"hurt": ["You’re bleeding on the decoration. Sella’s across the bay, and she’s better at it than I am."]
+			"any": [
+				"I’ve done the wood. It’s by the door. It’s also behind the door, and round the side.",
+				"It’s never once gone out. That isn’t natural. Everything goes out.",
+				"They said it looks after itself. So does a cat, and I wouldn’t leave a cat in charge of ships.",
+				"You might bring me a log, if you’re passing one. There’s only the stove to burn it in, and that’s hardly a fire. I’d just like to hold it.",
+				"It was the fire that kept me young. You’d not think I was ever young. I was, right up until they took it out."
+			],
+			"dawn": ["I got up in the night to feed it. It doesn’t need feeding. I stand there. We look at each other."],
+			"day": ["It’s eating. You can tell. The floor goes warm.", "I’ve chopped today’s. I’ve chopped tomorrow’s. I might just do a little of next week’s."],
+			"dusk": ["Here it comes. Nobody’s lit it. Nobody’s touched it. Look at that. Horrible."],
+			"night": ["I came down to see to the fire. There isn’t one. I come down every night.", "Listen. Nothing. A fire talks to you. That thing just looks."],
+			"hurt": ["You’re bleeding on my floor. Sella’s across the bay. The warm spot’s good for knees, but you’ll want more than that."]
 		},
 		"hospice": {
 			"any": [
@@ -1264,7 +1270,7 @@
 		"guard": ["Lamp. Gate. Lane.", "Who left that open?", "Heel, then toe."],
 		"captain": ["Crooked rail. Again.", "I could hear that stance from here."],
 		"spring": ["Out, then in. Out, then in.", "Deeper than yesterday."],
-		"keeper": ["It’s a lighthouse.", "Who left the door open? I did. It’s noon.", "Up at five for no reason at all.", "Four blankets. Four."],
+		"keeper": ["It’s too easy. That’s what’s wrong with it.", "Up. Down. Up. Forty years.", "I’ll just do a few more logs.", "Somebody’s paying."],
 		"hospice": ["Eleven, twelve. Where’s thirteen?", "I’ll sit down in a minute."],
 		"host": ["Come on, you old kettle.", "That’s not rats. That’s atmosphere."],
 		"factor": ["Carry the two. No. Drop the two.", "Barley, barley, that’s not barley."],

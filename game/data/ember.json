@@ -1,13 +1,31 @@
 {
-	"about": "The coal and the lighting (0.61, coal.gd and sunglass.gd). SPOILERS: this file gives the lighthouse away. enough is how many people a traveller must have helped before the coal is awake; players are never told. coal is one entry for each step from cold to awake, so there must be one more of them than enough: title is what the satchel calls it, and feels is the line in the log as it gets there. sella is what she says about it: gives with the coal, waits while it warms (one line for each step), ready when it is awake, spring to somebody who had answered the spring before there were embers, lit when they come back with it, and terms before the vow. gave is the line in the log. keeper is Merrin in the lighthouse: ask and how are what you can say, the rest are answers. calls are called out while the two of you are at it, 80 letters at most: begin, cloud, clear, up (whoever is at the glass has strayed), down (whoever has the coal has strayed), half, nearly, lit, cold (the coal isn’t awake) and night. done is the line in the log for whoever held the coal, helped for whoever turned the glass, and dulled when it has cooled right down. Nobody but the coal itself may say outright what the lighthouse is.",
+	"about": "The coal and the lighting (0.61, coal.gd and sunglass.gd). SPOILERS: this file gives the lighthouse away. enough is how many people a traveller must have helped before the coal is awake; players are never told. coal is one entry for each step from cold to awake, so there must be one more of them than enough: title is what the satchel calls it, and feels is the line in the log as it gets there. sella is what she says about it: gives with the coal, waits while it warms (one line for each step), ready when it is awake, spring to somebody who had answered the spring before there were embers, lit when they come back with it, and terms before the vow. gave is the line in the log. keeper is Cobb in the lighthouse, who remembers the wood fire, doesn’t trust the light and would never say what the place is: ask and how are what you can say, the rest are answers. calls are called out while the two of you are at it, 80 letters at most: begin, cloud, clear, up (whoever is at the glass has strayed), down (whoever has the coal has strayed), half, nearly, lit, cold (the coal isn’t awake) and night. done is the line in the log for whoever held the coal, helped for whoever turned the glass, and dulled when it has cooled right down. Nobody but the coal itself may say outright what the lighthouse is.",
 	"enough": 5,
 	"coal": [
-		{"title": "a black coal, cold as a key", "feels": "Sella gives you a black coal. It’s as cold as a key."},
-		{"title": "a black coal, not quite so cold", "feels": "The coal isn’t quite so cold."},
-		{"title": "a coal, warm as a pebble", "feels": "The coal has taken the chill off your pocket."},
-		{"title": "a coal, warm as an egg", "feels": "The coal is as warm as an egg from under the hen."},
-		{"title": "a coal with a red thread in it", "feels": "The coal is warm right through. There’s a red thread in it, if you cup your hands."},
-		{"title": "a coal, wide awake", "feels": "The coal is awake. It ticks like a stove. It wants something."}
+		{
+			"title": "a black coal, cold as a key",
+			"feels": "Sella gives you a black coal. It’s as cold as a key."
+		},
+		{
+			"title": "a black coal, not quite so cold",
+			"feels": "The coal isn’t quite so cold."
+		},
+		{
+			"title": "a coal, warm as a pebble",
+			"feels": "The coal has taken the chill off your pocket."
+		},
+		{
+			"title": "a coal, warm as an egg",
+			"feels": "The coal is as warm as an egg from under the hen."
+		},
+		{
+			"title": "a coal with a red thread in it",
+			"feels": "The coal is warm right through. There’s a red thread in it, if you cup your hands."
+		},
+		{
+			"title": "a coal, wide awake",
+			"feels": "The coal is awake. It ticks like a stove. It wants something."
+		}
 	],
 	"sella": {
 		"gives": "Hold out your left hand. It’s only coal. It won’t light, everybody tries. Keep it on you, and be some use to people here. They’re forever losing things. It notices.",
@@ -25,28 +43,53 @@
 	},
 	"keeper": {
 		"resident": "keeper",
-		"warm": "Ah. That’s warm. I can feel it from here. Shut the door. It’s shut? Shut it again.",
-		"chilly": "What have you got there? Coal. Cold coal. Well, I can’t help you with that, I don’t know what you mean, and come back when it’s warm.",
-		"golden": "Put that in your pocket. No, keep it out. I like to look at them. Sella will want to see it. You were never here, and it was lovely having you.",
+		"warm": "That thing’s ticking. I can hear it from here. No, don’t tell me. I don’t ask what folk do on my floor. Mind the warm spot.",
+		"chilly": "What’s that, coal? Cold coal. I’ve no fire to put it in. Don’t look at me like that. I’d love a fire.",
+		"golden": "There, it’s gone yellow. I hope you’re pleased. A fire would have done it in half the time, and you’d have had your tea.",
 		"how": "How is it done?",
-		"told": "One of you up top, on the brass ring, with the gleam always in front. One of you down here with the coal, standing in the light. When the light walks, walk. If either of you wanders off, it sulks.",
-		"ask": "Would you turn the glass for me?",
-		"cold": "On that? You might as well light a stone. It has to be awake first. Somebody in the town will have told you. No? Then I haven’t either.",
-		"night": "There’s nothing up there to catch. Come back when the Sun’s well up. Not at breakfast. After breakfast.",
-		"cloud": "I will, but that’s cloud up there. We’ll wait. Stay down here with it, and don’t go anywhere interesting.",
-		"busy": "Somebody’s up there already, look. Better them than me and my rope. Get in the light.",
-		"yes": "I’ve a rope for it. Hold the coal out and stand in the light. When it walks, you walk. It’s quicker with a friend up top, mind. My arms aren’t what they were.",
+		"told": "How should I know? One goes up and walks the brass ring, and keeps the shiny bit in front. One stands in the warm spot down here, and when it wanders off, they go after it. Ridiculous.",
+		"ask": "Would you hold the glass for me?",
+		"cold": "On that? I’ve tried it on cold coal. Twice. It just lies there. It wants waking up first, they say. I don’t know who they are.",
+		"night": "It doesn’t do that at night. At night it only shines. Come back when it’s eating. By day, when you can see your own feet.",
+		"cloud": "I’ll hold it. But that’s cloud up there, and it won’t eat cloud. Fussy. A fire would burn anything. Wait down here.",
+		"busy": "There’s somebody up there with it already. Good. Let them. My knees are having a lovely time.",
+		"yes": "I’ll hold it. I’m not saying I agree with it. I’ve a rope. Stand in the warm spot, and when it wanders, go after it. It’s quicker if you bring somebody. I’m old.",
 		"calls": {
-			"begin": ["Here it comes. Don’t look up. Everybody looks up.", "There. Get in the light. Mind your feet."],
-			"cloud": ["Cloud. Nobody move. This is when I have my tea.", "Wait for it. It’s only a cloud. They’re mostly passing."],
-			"clear": ["There she is. Where were we?", "Back again. Go on, go on."],
-			"up": ["You up there! Round the ring! Follow the gleam!", "It’s wandering! It’s looking at somebody’s washing!"],
-			"down": ["In the light! It’s moved and you haven’t!", "Walk with it! Slower than that! Faster than that!"],
-			"half": ["It’s going orange. I’ve never got used to that."],
-			"nearly": ["Nearly. Don’t breathe on it. No, do breathe."],
-			"lit": ["There. Well. Look at that. You saw nothing, and nor did I."],
-			"cold": ["That’s stone cold, that is. You could stand there till supper."],
-			"night": ["That’s the Sun gone. We’ll finish it another day."]
+			"begin": [
+				"There it goes. Don’t thank me, thank my shoulder.",
+				"Warm spot’s moving. Off you go."
+			],
+			"cloud": [
+				"Cloud. It’s sulking. A fire never sulked.",
+				"Wait. It’ll be back. It always comes back. I don’t like that either."
+			],
+			"clear": [
+				"There. It’s eating again.",
+				"Back again. Nobody asked it."
+			],
+			"up": [
+				"You! Up top! The shiny bit’s getting away from you!",
+				"It’s looking out to sea! It never looks out to sea!"
+			],
+			"down": [
+				"It’s moved! It does that! Go after it!",
+				"You’re standing in the cold! The warm’s over there!"
+			],
+			"half": [
+				"It’s going red. That I like. That’s what a fire does."
+			],
+			"nearly": [
+				"Any moment. Don’t blow on it. I always want to blow on it."
+			],
+			"lit": [
+				"Yellow. They always go yellow. Well. Good for you."
+			],
+			"cold": [
+				"That’s cold coal, that is. You might as well stand there with a potato."
+			],
+			"night": [
+				"That’s it done eating for today. Come back tomorrow."
+			]
 		}
 	},
 	"done": "The coal opens like an eye. It’s gold inside, and it doesn’t burn you. Sella will want to see this.",
