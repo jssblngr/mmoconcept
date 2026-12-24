@@ -1,6 +1,6 @@
 # One skinned mesh per character, merged from named pieces and dyed by palette.
-# Since 0.58 only residents who are not human are made this way: travellers, and
-# human residents, are painted (painted.gd).
+# Travellers are painted instead since 0.58 (painted.gd), and so are residents (garb.gd).
+# Only the character studio still makes anybody this way.
 # tools/characters.py builds the pieces. Each vertex carries its colour slot
 # and a shade in UV2, so skin, hair and every dye are separate colours.
 extends RefCounted
@@ -10,18 +10,20 @@ const SLOTS := {"fixed":0,"skin":1,"hair":2,"eyes":3,"shirt":4,"shirt_trim":5,"p
 # FRAME is nobody: the skeleton and clips the elves move by, with the sword,
 # circlet and mantles the concept previews borrow (fern.gd). The person who used
 # to be on it is gone (tools/retire_human.py).
+# Only the names of the files are here, and scene() reads one when somebody is made of it.
+# Together they are 70 MB of pictures, and nobody in the world wears them now.
 const FRAME := "human"
-const BODIES := {"human":preload("res://art/character/frame.glb"),"elf":preload("res://art/character/elf.glb"),
-	"dwarf_m":preload("res://art/character/dwarf_m.glb"),"dwarf_f":preload("res://art/character/dwarf_f.glb"),
-	"halfling_m":preload("res://art/character/halfling_m.glb"),"halfling_f":preload("res://art/character/halfling_f.glb"),
-	"elf_m":preload("res://art/character/fine/elf_m.glb")}
+const BODIES := {"human":"res://art/character/frame.glb","elf":"res://art/character/elf.glb",
+	"dwarf_m":"res://art/character/dwarf_m.glb","dwarf_f":"res://art/character/dwarf_f.glb",
+	"halfling_m":"res://art/character/halfling_m.glb","halfling_f":"res://art/character/halfling_f.glb",
+	"elf_m":"res://art/character/fine/elf_m.glb"}
 # The fine-detail trial (tools/fine.py): a body that is one fixed outfit with
 # its own painted maps instead of dyed pieces. Colour, then normal/roughness/metal.
-const FINE := {"elf_m":[preload("res://art/character/fine/elf_m_albedo.png"),preload("res://art/character/fine/elf_m_normal.png")]}
+const FINE := {"elf_m":["res://art/character/fine/elf_m_albedo.png","res://art/character/fine/elf_m_normal.png"]}
 const FINE_SHADER := preload("res://art/character_fine.gdshader")
-const SKINS := {"human":preload("res://art/character/elf_skin.png"),"elf":preload("res://art/character/elf_skin.png"),
-	"dwarf_m":preload("res://art/character/dwarf_m_skin.png"),"dwarf_f":preload("res://art/character/dwarf_f_skin.png"),
-	"halfling_m":preload("res://art/character/halfling_m_skin.png"),"halfling_f":preload("res://art/character/halfling_f_skin.png")}
+const SKINS := {"human":"res://art/character/elf_skin.png","elf":"res://art/character/elf_skin.png",
+	"dwarf_m":"res://art/character/dwarf_m_skin.png","dwarf_f":"res://art/character/dwarf_f_skin.png",
+	"halfling_m":"res://art/character/halfling_m_skin.png","halfling_f":"res://art/character/halfling_f_skin.png"}
 # Each body is bound to a skeleton, and the body named here carries its clips.
 const RIGS := {"human":"human","elf":"human","dwarf_m":"dwarf_m","dwarf_f":"dwarf_m",
 	"halfling_m":"halfling_m","halfling_f":"halfling_m","elf_m":"human"}
@@ -46,7 +48,7 @@ const BASE := {"fixed":"ffffff","skin":"c98a68","hair":"3b2a20","eyes":"ffffff",
 	"shirt_trim":"6b5a40","pants":"332723","boots":"30241e","mantle":"5a4a3c","mantle_trim":"b08a4a",
 	"metal":"c99a4e","leather":"4a3322","dark":"2a1e19","accent":"e05328"}
 const SHADER := preload("res://art/character.gdshader")
-const DETAIL := preload("res://art/character/fabric.png")
+const DETAIL := "res://art/character/fabric.png"
 # Surface kinds in character.gdshader, by slot. Pieces can refine it below.
 # Fixed is the eyes' painted texture (and the sword blade, below); accent is gems.
 const KINDS := {"skin":0,"eyes":8,"dark":0,"hair":6,"shirt":2,"shirt_trim":2,"pants":3,
@@ -55,15 +57,18 @@ static var parts := {}
 static var meshes := {}
 static var materials := {}
 
+static func scene(body: String) -> PackedScene:
+	return load(BODIES[body])
+
 static func pieces(body: String) -> Dictionary:
 	if not parts.has(body):
-		var scene: Node = BODIES[body].instantiate()
+		var model: Node = scene(body).instantiate()
 		var found := {}
-		for child in scene.get_node("Traveler/Skeleton3D").get_children():
+		for child in model.get_node("Traveler/Skeleton3D").get_children():
 			if child is MeshInstance3D:
 				found[String(child.name)] = child.mesh.surface_get_arrays(0)
 				found["@skin"] = child.skin
-		preload("res://hands.gd").mend(found,found["@skin"],scene.get_node("Traveler/Skeleton3D"))
+		preload("res://hands.gd").mend(found,found["@skin"],model.get_node("Traveler/Skeleton3D"))
 		if found.has("Skin") and found.has("Hood"):
 			var fit := {"skin":found["@skin"],"parts":{"Face":found.Skin,"Hood":found.Hood}}
 			preload("res://hood_motion.gd").prepare(fit,false,.015,body)
@@ -73,7 +78,7 @@ static func pieces(body: String) -> Dictionary:
 					found["@tucked"] = fit.tucked
 				found["@hood_skin"] = fit.hood_skin
 		parts[body] = found
-		scene.free()
+		model.free()
 	return parts[body]
 
 static func has_piece(body: String, piece: String) -> bool:
@@ -94,12 +99,12 @@ static func material(body: String) -> ShaderMaterial:
 		m.resource_name = "Character"
 		if FINE.has(body):
 			m.shader = FINE_SHADER
-			m.set_shader_parameter("albedo",FINE[body][0])
-			m.set_shader_parameter("detail",FINE[body][1])
+			m.set_shader_parameter("albedo",load(FINE[body][0]))
+			m.set_shader_parameter("detail",load(FINE[body][1]))
 		else:
 			m.shader = SHADER
-			m.set_shader_parameter("atlas",SKINS[body])
-			m.set_shader_parameter("detail",DETAIL)
+			m.set_shader_parameter("atlas",load(SKINS[body]))
+			m.set_shader_parameter("detail",load(DETAIL))
 		materials[body] = m
 	return materials[body]
 

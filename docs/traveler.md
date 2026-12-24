@@ -17,7 +17,7 @@ For a regression check run `godot --headless --path game -s tests/character_stud
 
 ## Painted travellers · everyone's body since 0.58
 
-**Since 0.58** these fourteen are the bodies travellers choose from [aboard ship](technical-architecture.md#058--the-passage). They are saved and shared, and human residents wear the two human figures in their own colours. The bodies made of pieces remain only for residents of other peoples and for the solo previews on **Shift+F7**. The notes below about the preview stand as history where they say otherwise.
+**Since 0.58** these fourteen are the bodies travellers choose from [aboard ship](technical-architecture.md#058--the-passage). They are saved and shared, and residents wear them in cloth of their own. The bodies made of pieces remain only for the solo previews on **Shift+F7**. The notes below about the preview stand as history where they say otherwise.
 
 **The hooded traveller** (`cloaked`) is the fifteenth: a long wool cloak with the hood up over a face in shadow, made for this project by [tools/cloaked.py](../tools/cloaked.py) in Blender. 27,020 triangles against the human man's 23,159, with the same sizes of picture and the same clips. Its cloak and hood move as the other capes do. The figure stands 1.80 m, so that short and tall peoples both come as a surprise.
 
@@ -27,7 +27,7 @@ For a regression check run `godot --headless --path game -s tests/character_stud
 
 **Heads.** `head` in [painted.gd](../game/painted.gd) resizes the Head bone: Thoom man .86, both Fen 1.22. The clips never scale a bone, so it lasts through every one. The Halflings' faces were turned level in their models by [straighten.py](../tools/looks/straighten.py).
 
-**Colours for residents.** [painted_masks.py](../tools/painted_masks.py) marks wool, hair and skin on the two human figures. [painted_dyed.gdshader](../game/art/painted_dyed.gdshader) recolours them from each resident's `look`.
+**Residents** are made from what a traveller can choose, in cloth of their own: [who they are and how it is done](art/looks/npcs/README.md). The earlier way of recolouring the two painted humans ([painted_masks.py](../tools/painted_masks.py), `painted_dyed.gdshader`) is no longer used in the game.
 
 
 [Fourteen fixed-outfit characters](art/painted-cast.jpg), a man and a woman of each of the seven peoples, built directly from the [character sheets](art/concepts/README.md#character-sheets). The Fen appear in the game for the first time. The first pass was accepted on 22 December 2026. They sit alongside the wardrobe models and change nothing about the existing bodies, saves, accounts, protocol or shared play.

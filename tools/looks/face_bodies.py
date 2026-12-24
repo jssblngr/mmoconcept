@@ -3,6 +3,7 @@
 A head is made the size of a Human's and facing straight ahead ("worked"), then put on its body: made smaller about the
 middle of the skull. So one set of measures serves every body. BODY says, in metres, as the game has it (facing -z):
     title   for the boards
+    figure  whose painted figure the head goes on, if not that of its own name
     eyes    the point between the eyeballs on the worked head
     neck    the middle of the neck in the collar (x, z), and how thick it is, on the figure itself
     over    where across the figure the head stands (x), if not where the painted one does

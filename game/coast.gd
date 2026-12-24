@@ -1230,8 +1230,8 @@ func place_helper():
 	helper_at = motion.point
 	if not helper:
 		helper = preload("res://traveler.gd").new()
+		helper.play({"body":"human_m","guise":[1,0,0,0,7,0,0,0,0,0],"cloth":{"outer":"4a4f58","under":"8a7b5e"}})
 		add_child(helper)
-		helper.dress("guard","")
 	helper.position = Vector3(helper_at.x,motion.height_at(helper_at),-helper_at.y)
 	fight.log_event("A helper waits here. F10 beside them sends them away.")
 

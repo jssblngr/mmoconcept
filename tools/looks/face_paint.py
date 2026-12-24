@@ -110,6 +110,13 @@ def paint(name, c, d):
         spot = step(.22 * (big > .5) * big - q.ravel(), -.06, .08)
         p = over(p, rgb(.60, .39, .26), .30 * spot * np.clip(e((3.7, -1.9), (1.9, 1.1)) + .6 * e((0, -1.5), (1.3, 1.4), False), 0, 1))
         p = over(p, rgb(.24, .15, .12), .9 * bump(np.sqrt((x + 2.15) ** 2 + (y + 8.95) ** 2 + (z - 1.5) ** 2 * .1), .11))
+    dirt = trait(name, "grime", 0)
+    if dirt:
+        # Smudges where a hand has wiped a face, more on one side, and a neck that is a shade darker than it should be.
+        rub = step(noise(c * [.7, 1.2, 1], 2.1, 56, 2) + .18 * noise(c * [.5, 1.4, 1], .5, 57, 2), -.35, .75)
+        where = .85 * e((3.3, -4.4), (2.1, 2.1), False) + .5 * e((-3.0, 4.6), (2.4, 1.4), False) + .55 * e((-1.8, -9.4), (2.0, 1.3), False) + .3 * e((0, -3.2, 3), (.9, 1.4, 2), False)
+        p = over(p, p * [.50, .49, .47], dirt * .62 * rub * np.clip(where, 0, 1) * f)
+        p = over(p, p * [.66, .64, .60], dirt * .40 * step(-y, 11.5, 14.5) * (.6 + .4 * rub))
     # Lips: darker above, fuller colour below, a moist line, soft edges broken by the skin's own creases.
     on, s, near = lips(c)
     t = noise(c * [1, .2, .4], .16, 51, 2)
@@ -203,6 +210,8 @@ def stubble(name, surface, hairs, c, r):
         # Sparse on the cheek, thicker on lip and chin.
         w = w * (.22 + .9 * ellipse(c, (0, -10.2), (2.2, 1.9), False) + .8 * ellipse(c, (1.2, -5.9), (1.3, .7)))
     w = w * (1 - lips(c)[0]) * np.clip(.7 + .6 * noise(c, .7, 71, 2), .1, 1.4)
+    if trait(name, "patchy", 0):            # it never did grow in evenly
+        w = w * (1 - trait(name, "patchy", 0) * (1 - .06 - .94 * step(noise(c, 1.5, 74, 2), -.22, .28)))
     i = r.choice(len(c), want, p=w / w.sum())
     roots = c[i]
     side = np.sign(roots[:, 0])

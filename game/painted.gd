@@ -2,7 +2,7 @@
 # Since 0.58 these are the bodies travellers have (wardrobe.gd BODIES), saved and
 # shared. "cloaked" is the hooded traveller: who everyone is until they have
 # chosen (voyage/voyage.gd), and what the host may give a game master.
-# Human residents use the two human figures in their own colours (dyed).
+# Residents wear these figures in cloth of their own (garb.gd).
 # A figure and its two pictures load when it is chosen and are released after.
 extends RefCounted
 
@@ -30,6 +30,12 @@ const CAST := {
 	"fen_f": {"title": "Minou F", "height": 1.80, "gait": [1.245, 2.842, 1.85, 4.6], "hand": 0.92, "head": 1.22},
 	"cloaked": {"title": "Hooded Traveller", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00},
 }
+# Figures no traveller can have, so they are not in CAST, which is wardrobe.gd BODIES over again.
+# The child is the Human man's figure and clothes on a ten-year-old's bones (tools/looks/child.py).
+# clothes: whose pictures are his.
+const OTHERS := {
+	"child_m": {"title": "Child M", "height": 1.36, "gait": [0.932, 2.126, 1.6, 4.1], "hand": 0.72, "clothes": "human_m"},
+}
 # The arm that carries each prop. Its clips replace only that arm.
 const ARMS := {"Sword": "R", "Moonstone": "L"}
 const LAYER := {"Sword": "_Sword", "Moonstone": "_Stone"}
@@ -37,9 +43,15 @@ const LIMB := ["Arm","Elbow","Roll","Hand","Thumb","Index","Middle","Ring","Litt
 
 const HOLDS := {"Sword": "Right", "Moonstone": "Left"}
 
+static func has(id: String) -> bool:
+	return CAST.has(id) or OTHERS.has(id)
+
+static func of(id: String) -> Dictionary:
+	return CAST[id] if CAST.has(id) else OTHERS[id]
+
 # Where a stick goes through the closed fist, from the wrist.
 static func grip(id: String) -> Vector3:
-	return Vector3(-.001,-.082,0)*CAST[id].hand
+	return Vector3(-.001,-.082,0)*of(id).hand
 
 # The painted clips close the right hand round a sword and cup the left under a
 # moonstone. A torch in the left takes the right hand's fist, mirrored.
@@ -58,25 +70,32 @@ static func left_fist(figure: Node3D):
 			var q := clip.rotation_track_interpolate(track,0)
 			rig.set_bone_pose_rotation(other,Quaternion(q.x,-q.y,-q.z,q.w))
 
+# Whose pictures a figure's clothes are in: its own, but for the child.
+static func clothes(id: String) -> String:
+	return of(id).get("clothes",id)
+
 static func stature(id: String) -> float:
-	return CAST[id].height/1.8
+	return of(id).height/1.8
 
 static func tip(id: String) -> Vector3:
-	return Vector3(-.001,-.082,-.812)*CAST[id].hand
+	return Vector3(-.001,-.082,-.812)*of(id).hand
 
-static func figure(id: String) -> Node3D:
+# as_painted is false for a resident, who has pictures of their own (garb.gd).
+static func figure(id: String,as_painted := true) -> Node3D:
 	var model: Node3D = load(FOLDER+id+".glb").instantiate()
+	var bones: Skeleton3D = model.get_node("Traveler/Skeleton3D")
+	bones.set_bone_pose_scale(bones.find_bone("Head"),Vector3.ONE*of(id).get("head",1.0))
+	raise_run(bones,model.get_node("AnimationPlayer"))
+	if not as_painted:
+		return model
 	var skin := StandardMaterial3D.new()
-	skin.albedo_texture = load(FOLDER+id+"_color.jpg")
+	skin.albedo_texture = load(FOLDER+clothes(id)+"_color.jpg")
 	skin.normal_enabled = true
-	skin.normal_texture = load(FOLDER+id+"_relief.jpg")
+	skin.normal_texture = load(FOLDER+clothes(id)+"_relief.jpg")
 	skin.roughness = .85
 	skin.metallic_specular = .3
 	skin.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var bones: Skeleton3D = model.get_node("Traveler/Skeleton3D")
 	bones.get_node("Outfit").set_surface_override_material(0,skin)
-	bones.set_bone_pose_scale(bones.find_bone("Head"),Vector3.ONE*CAST[id].get("head",1.0))
-	raise_run(bones,model.get_node("AnimationPlayer"))
 	return model
 
 # The run was first made for a hand that always holds a sword. Its wrist bends
@@ -115,9 +134,8 @@ static func raise_run(bones: Skeleton3D, player: AnimationPlayer):
 							q = Quaternion.IDENTITY.slerp(Quaternion(palm,forearm),1.0-keep/bend)*q
 					run.track_set_key_value(track,key,q)
 
-# The figure's own picture with a resident's wool, hair and skin (0.58). look is
-# their row in traveler.gd RESIDENTS or their look in data/residents.json. One
-# material per person, shared by the street and the conversation window.
+# The figure's own picture in another wool, hair and skin (0.58), for the two humans. It was
+# the residents' until garb.gd. Only tools/looks/hair_shot.gd asks for it now. look is the three.
 const DYED := preload("res://art/painted_dyed.gdshader")
 # How bright the cloak, hair and skin are as painted (tools/painted_masks.py), as
 # the greys of a colour: the renderer then treats them as it does the picture.

@@ -275,6 +275,8 @@ func solo():
 	scene.weather.running = false
 	scene.weather.cloud = 1.0
 	scene.weather.fall = 1.0
+	# Rain and not snow, whatever the season is today.
+	scene.weather.warmth = 14.0
 	v.frame(DT)
 	check(scene.skies.cloud==0.0 and scene.skies.fall==0.0 and not scene.skies._air.any(func(a): return a.visible),"fair at sea")
 	check(v.people.keys()==["barber","captain"],"the mess waits to know which mess it is")
