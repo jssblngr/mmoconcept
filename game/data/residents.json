@@ -1,11 +1,9 @@
 {
-	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. cut is the clothing style: one of host, factor, care, loom, reed, or empty. size stretches the body: width, height, depth, where 1 is normal. Write {tallowquay} or another id from names.json to use a place name. look (optional) dresses a resident in their own colours on one of the existing bodies: body is human_m, human_f, elf, dwarf_m, dwarf_f, halfling_m or halfling_f; wool, hair and skin are colours like \"a55836\". wears (optional) gives a resident things a traveller can own, by slot (Head, Shirt, Pants, Boots) and item id; anyone with a shirt of their own also carries a sword.",
+	"about": "The people who live in the world. Each entry starts with an internal id (leave it as it is). title is the name shown above the conversation. hello is the first thing they say. topics are questions you can ask (left) and their answers (right). Where each one stands is set by their resident marker on a workshop tile (world/tiles); a place written here (east and north in metres, as F3 shows it) is only used for someone without a marker. Write {tallowquay} or another id from names.json to use a place name. look is who they are and what they wear. body is one of the fourteen figures: human, elf, dwarf, halfling, zo, thoom or fen, then _m or _f. face, skin, hair, tone, beard, beard_tone, pattern, eyes, mark and ornament are the numbers a traveller picks at the barber’s: docs/art/looks/npcs/README.md says where each list is. face is needed, and what is left out is as the face came. cloth dyes their outfit: outer (cloak, shawl or plaid, or the Frosk man’s shirt), under (tunic or dress), third (breeches, or the Minou man’s sash), hands (for a dyer’s), and apron gives them one. Colours are like \"a55836\", best a little dull: the light in the painting brightens them. hat (optional) is straw, cap, felt or circlet, its colour and its band’s. size (optional) stretches the body: width, height, depth, where 1 is normal; stay close to 1. wears (optional) gives a resident things a traveller can own, by slot (Head, Shirt, Pants, Boots) and item id; anyone with a shirt of their own also carries a sword. kit is what a soldier carries (spear, shield or bow), and comes with the helm. apart (optional, true) is for somebody nobody can speak to: they need no hello or topics.",
 	"residents": {
 		"fletcher": {
 			"title": "Linnet  ·  Fletcher",
-			"cut": "reed",
-			"size": [0.95, 0.98, 0.95],
-			"look": {"body": "elf", "wool": "4f6b3c", "hair": "b8763a", "skin": "e2b48e"},
+			"look": {"body": "elf_f", "face": 5, "tone": 6, "ornament": 7, "cloth": {"outer": "496133", "under": "ac8c65", "third": "463b29"}},
 			"hello": "Mind your feet, that’s where Gerald lands. Gerald’s an arrow. I name them all, so none is ever lost, only late. Would you like to borrow a bow? Anybody may. The straw doesn’t mind who you are.",
 			"topics": {
 				"May I borrow a bow?": "There. Bow, and a full quiver. Hold the right mouse button, or Space, and you’ll turn your back on the cursor, as if you were pulling the string toward it. Pull further for a longer shot. Wait for the bright line to grow, then let go. Q puts the bow away and takes it up again.",
@@ -16,20 +14,20 @@
 		},
 		"quay": {
 			"title": "Tarn  ·  Sailmaker",
-			"cut": "host",
-			"size": [1, 1, 1],
-			"hello": "Welcome to {netting}. One pier, three good shirts between us. The carriers are out east again. Some take {tollboard}, some {shingle_ford}.",
+			"look": {"body": "human_m", "face": 3, "hair": 21, "beard": 7, "cloth": {"outer": "31475d", "under": "aa8e6c", "third": "3d3b37"}, "hat": ["cap", "7a2f26"]},
+			"hello": "Welcome to {netting}. One pier, three good shirts between us. New, are you? You’ll want to see the mayor, then. Everybody does.",
 			"topics": {
+				"Where do I find the mayor?": "Ask anybody. They’ll all point somewhere.",
 				"Anywhere worth seeing?": "Ask Ula. She’s just down the shore, she’s purple, and she sells maps. I’ve only heard things. South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others.",
 				"May I borrow a rod?": "Take the ash one. Walk up to the water softly, on the pier or the beach. Point where you want the line and press E. Bread’s in the reel box. If a fish runs, pull across it, never against it. And if you break the rod I’ll cry, and you’ll have to watch.",
+				"Where do the carts go?": "Out east, to {fort_rostock}. What comes in by sea goes up that road. It’s over {tollboard}, or through {shingle_ford} if you don’t mind wet boots.",
 				"What’s biting?": "Mackerel along the beach at dawn and dusk. Flounder on the sand while the tide’s coming in. Pollock under these boards at high water, and high water is three o’clock, both of them. For trout and chub go to {wend}: three rocks close to the near bank. Eels there after dark.",
 				"Who owes you money?": "Old Arrears. Big as a door. It lies off the end of this pier when the tide’s in. Don’t offer it bread, it never took bread in its life. It takes the small fish you’ve already caught. That’s how it got my purse. I’d only just caught the purse."
 			}
 		},
 		"ash": {
 			"title": "Iri  ·  Keeper of the drying frames",
-			"cut": "reed",
-			"size": [1, 1, 1],
+			"look": {"body": "zo_f", "face": 4, "cloth": {"outer": "842a23", "under": "b59975", "third": "3a2f28", "hands": "6b2721"}},
 			"hello": "I hang red wool where the light gets through. Vey still thinks I use beetles. Will you take a little secret home?",
 			"topics": {
 				"What makes that red?": "Madder roots. Tell Vey in {tallowquay}. And for a quiet way back, look for twin white stones in the thorn bank. Keep south of the nests.",
@@ -38,8 +36,7 @@
 		},
 		"care": {
 			"title": "Sella  ·  Well tender",
-			"cut": "care",
-			"size": [0.96, 0.94, 0.96],
+			"look": {"body": "human_f", "face": 3, "hair": 24, "ornament": 8, "cloth": {"outer": "b99f7d", "under": "436569", "third": "3b3834"}},
 			"hello": "A moment by the water? You look as though you’ve been somewhere with teeth.",
 			"topics": {
 				"Who lives here?": "West for {netting} and the quay, and work at the inn across {brassring}. Bram teaches beside {threadmarket}, straight east of here. Or ask a signpost. They never change the subject.",
@@ -48,8 +45,8 @@
 		},
 		"master": {
 			"title": "Bram  ·  Road guard",
-			"cut": "",
-			"size": [1.19, 1.08, 1.19],
+			"size": [1.05, 1.03, 1.05],
+			"look": {"body": "human_m", "face": 5, "tone": 11, "beard": 7, "cloth": {"outer": "4a443a", "under": "72664f", "third": "302a24"}},
 			"hello": "I teach Fitness and Renewal. Press L to train. Try the old grain sheds northeast of here. Ena teaches Endurance even before you choose a path.",
 			"topics": {
 				"Where are the specialists?": "Fighters go to the yard, just east of the font: Kest, Orla and Hale. Healers want Ena and Tovin, by the green. If you’re neither yet, Varn at the yard gate makes Fighters and Sella makes Healers."
@@ -57,8 +54,7 @@
 		},
 		"guard": {
 			"title": "Kest  ·  Fighter drills",
-			"cut": "factor",
-			"size": [1, 1, 1],
+			"look": {"body": "fen_m", "face": 1, "cloth": {"outer": "313c4a", "under": "4b453d", "third": "906c2d"}},
 			"hello": "Keep your feet under you. Take these materials and press L to start. Come back when you finish.",
 			"topics": {
 				"Is there harder training?": "Brunna, in a hollow out on {reedsward}. She hits a stone. She only bothers with Fighters who’ve been flattened a few times. I asked twice. She said my knees were too clean."
@@ -66,16 +62,14 @@
 		},
 		"captain": {
 			"title": "Orla  ·  Fighter captain",
-			"cut": "reed",
-			"size": [1, 1, 1],
+			"look": {"body": "elf_f", "face": 1, "cloth": {"outer": "32343c", "under": "682b28", "third": "252323"}},
 			"hello": "Vanguard trains Balance, recovery, aim, damage, dodge and Health together. Finish Bram’s Fitness first. Press L to train.",
 			"topics": {}
 		},
 		"keeper": {
 			"title": "Cobb  ·  Lighthouse keeper",
-			"cut": "factor",
-			"size": [1.0, 0.94, 1.02],
-			"look": {"body": "human_m", "wool": "6a5a48", "hair": "dcd8cf", "skin": "b9805f"},
+			"size": [0.98, 0.97, 0.98],
+			"look": {"body": "human_m", "face": 1, "tone": 13, "beard": 7, "cloth": {"outer": "57483a", "under": "8a7656", "third": "3a322a"}},
 			"hello": "Mind the woodpile. It’s for when that thing upstairs goes wrong. It hasn’t yet. Four years. It’s only a matter of time.",
 			"topics": {
 				"What’s wrong with the light?": "It eats sunshine. All day it sits there eating, and all night it shines. And who’s paying for that? Somebody’s paying. I don’t trust it. A fire tells you when it’s hungry.",
@@ -86,8 +80,8 @@
 		},
 		"spring": {
 			"title": "Ena  ·  Healer’s breath",
-			"cut": "loom",
-			"size": [1, 1, 1],
+			"size": [1.04, 1, 1.04],
+			"look": {"body": "thoom_f", "face": 5, "cloth": {"outer": "376167", "under": "b19673", "third": "45443e"}},
 			"hello": "Breathe out. No, all of it. Warmth comes back sooner to an open hand than a closed one. That’s most of what I teach. Press L to train.",
 			"topics": {
 				"Where does the water come from?": "Deep down, and from the west. There’s a spring above the lagoon that tastes the same. People used to go over there at night. I never asked how."
@@ -95,8 +89,7 @@
 		},
 		"hospice": {
 			"title": "Tovin  ·  Healer practice",
-			"cut": "care",
-			"size": [1, 1, 1],
+			"look": {"body": "elf_m", "face": 4, "cloth": {"outer": "ac977c", "under": "586556", "third": "3b3b37"}},
 			"hello": "Stewardship favours Spirit and its recovery, with a little Mending and Health. Press L to begin.",
 			"topics": {
 				"Can every fall be mended?": "Not by me. Some fall too far. There’s talk of someone under a broken arch out among the farms who reaches deeper. You’d want steady hands before you go looking."
@@ -104,8 +97,8 @@
 		},
 		"host": {
 			"title": "Orris  ·  The Copper Kettle",
-			"cut": "host",
-			"size": [1.29, 0.97, 1.24],
+			"size": [1.06, 1, 1.06],
+			"look": {"body": "dwarf_m", "face": 5, "tone": 5, "cloth": {"outer": "743e24", "under": "af916b", "third": "392b21", "apron": "b09a7c"}},
 			"hello": "Pull up a stool. The short one’s mine. The shorter one used to be mine.",
 			"topics": {
 				"Any work?": "Three rats for three glints, once. I’ll throw in a map. North-east of here, past the malt yard, the old grain sheds crawl with grey rats. Watch the brown ones. They chase you.",
@@ -115,15 +108,14 @@
 		},
 		"factor": {
 			"title": "Nib  ·  Malt factor",
-			"cut": "factor",
-			"size": [1.13, 0.89, 1.13],
+			"size": [1.06, 1, 1.06],
+			"look": {"body": "halfling_m", "face": 5, "hair": 8, "beard": 3, "cloth": {"outer": "a27c2d", "under": "543126", "third": "3d2f22"}, "hat": ["felt", "4f4030", "3b2f24"]},
 			"hello": "Barley for the kettle. Silk for the sieve. If you fancy a little brasswork, I make that too.",
 			"topics": {}
 		},
 		"loom": {
 			"title": "Vey  ·  Clothier",
-			"cut": "loom",
-			"size": [0.94, 1.05, 0.94],
+			"look": {"body": "fen_f", "face": 1, "cloth": {"outer": "27555d", "under": "a05433", "third": "24222a"}},
 			"hello": "I cut mantles for Iri’s carriers. Look for red wool beyond {wend}. Follow {east_gate} far enough and you’ll come to {tollboard}.",
 			"topics": {
 				"What’s a glint?": "A brass flake stamped with the font’s ring. Orris pays in them. So does Nib, if you have barley or silk."
@@ -131,8 +123,7 @@
 		},
 		"reed": {
 			"title": "Ula  ·  Salt dyer",
-			"cut": "reed",
-			"size": [0.96, 1.1, 0.96],
+			"look": {"body": "elf_f", "face": 2, "tone": 17, "cloth": {"outer": "563365", "under": "78598c", "third": "302538", "hands": "492a57"}},
 			"hello": "Salt sets the purple. The wind takes the smell. The tails? Those are so the swallows know you’re kin.",
 			"topics": {
 				"The bell below the kiln": "You heard it too? How odd. It’s hanging out beyond the breakers.",
@@ -142,8 +133,7 @@
 		},
 		"warden": {
 			"title": "Wenna  ·  Field warden",
-			"cut": "loom",
-			"size": [0.98, 0.97, 0.98],
+			"look": {"body": "halfling_f", "face": 3, "ornament": 6, "cloth": {"outer": "6d6538", "under": "41533f", "third": "45382b"}},
 			"hello": "North of the dyke is {highsward}, dry and high. South is {reedsward}, wet and low. Nothing out here is finished yet, so mind the edges.",
 			"topics": {
 				"What is this place?": "Open ground between the farms and {wend}. Rocks move overnight here, and so do paths.",
@@ -153,49 +143,38 @@
 		},
 		"bonesetter": {
 			"title": "Maud  ·  Bonesetter",
-			"cut": "care",
-			"size": [1.06, 0.93, 1.06],
-			"look": {"body": "dwarf_f", "wool": "c7b9a0", "hair": "8a8378", "skin": "c98a68"},
+			"look": {"body": "dwarf_f", "face": 3, "cloth": {"outer": "93826b", "under": "4b5861", "third": "3a3631", "apron": "b5a48a"}},
 			"hello": "Sit. No, not there, that’s my lunch. I set bones, and I teach Healers to reach a little further than their arms.",
 			"topics": {}
 		},
 		"drillmaster": {
 			"title": "Hale  ·  Drillmaster",
-			"cut": "factor",
-			"size": [1.12, 1.04, 1.12],
-			"look": {"body": "human_m", "wool": "6d3b2a", "hair": "2a1c14", "skin": "a86a4a"},
+			"size": [1.06, 1.04, 1.06],
+			"look": {"body": "thoom_m", "face": 2, "cloth": {"outer": "84482a", "third": "2f2f33"}},
 			"hello": "Anyone can swing. I teach you to be the one they swing at, so your friends don’t have to be.",
 			"topics": {}
 		},
 		"pathfinder": {
 			"title": "Wick  ·  Cove walker",
-			"cut": "reed",
-			"size": [0.9, 0.95, 0.9],
-			"look": {"body": "halfling_f", "wool": "5b7d6e", "hair": "d9c49a", "skin": "e0ab8c"},
+			"look": {"body": "halfling_f", "face": 1, "cloth": {"outer": "4c6b63", "under": "957f57", "third": "524839"}},
 			"hello": "You came in by the cut. Most do. There are other ways in and out of places, if your feet know how to ask.",
 			"topics": {}
 		},
 		"raiser": {
 			"title": "Hesk  ·  Under the arch",
-			"cut": "care",
-			"size": [0.98, 1.07, 0.98],
-			"look": {"body": "elf", "wool": "3d3a48", "hair": "e8e4dc", "skin": "d9a98a"},
+			"look": {"body": "fen_m", "face": 3, "cloth": {"outer": "312f3a", "under": "4b4954", "third": "a18057"}},
 			"hello": "You smell of Tovin’s linen. I teach what to do when someone has fallen further than a touch can reach.",
 			"topics": {}
 		},
 		"ringkeeper": {
 			"title": "Oda  ·  Keeper of the ring",
-			"cut": "loom",
-			"size": [0.92, 1.02, 0.92],
-			"look": {"body": "human_f", "wool": "7f6aa3", "hair": "5a3d2b", "skin": "c98a68"},
+			"look": {"body": "zo_f", "face": 3, "ornament": 2, "cloth": {"outer": "625280", "under": "9987ac", "third": "3c3745"}},
 			"hello": "Two of you. Good. The stones listen better to more than one. I teach Healers to let a touch spill over.",
 			"topics": {}
 		},
 		"hollow": {
 			"title": "Varn  ·  Champion of Pebblewick",
-			"cut": "reed",
-			"size": [1.24, 1.14, 1.24],
-			"look": {"body": "dwarf_m", "wool": "a2301f", "hair": "3a2418", "skin": "b87656"},
+			"look": {"body": "zo_m", "face": 3, "beard": 7, "beard_tone": 11, "cloth": {"outer": "86281e", "under": "2a5c53", "third": "3a3d43"}, "hat": ["circlet", "33241b", "a07c3c"], "scars": true},
 			"wears": {"Head": "crown", "Shirt": "flax", "Pants": "slate", "Boots": "hide"},
 			"hello": "Varn. Yes, that one. This scar’s Agatha. A rat gave her to me when I was as new as you. Same shirt, too. Everyone in my guild began with a rat.",
 			"topics": {
@@ -205,9 +184,8 @@
 		},
 		"mauler": {
 			"title": "Brunna  ·  Of the hollow",
-			"cut": "reed",
-			"size": [1.24, 1.18, 1.24],
-			"look": {"body": "dwarf_f", "wool": "40302a", "hair": "8f8478", "skin": "a5694c"},
+			"size": [1.03, 1, 1.03],
+			"look": {"body": "zo_f", "face": 5, "hair": 8, "cloth": {"outer": "493b2e", "under": "746859", "third": "2d2723"}},
 			"hello": "Hush. This stone and I are talking. I hit it every morning, same spot, and it’s very close to saying something.",
 			"topics": {
 				"What does the stone say?": "Nothing yet. But it used to say nothing much louder, so we’re nearly there. Put your ear here. It’s warm, isn’t it? That’s how you know it’s listening.",
@@ -216,26 +194,13 @@
 		},
 		"houndwife": {
 			"title": "Grell  ·  Houndwife",
-			"cut": "host",
-			"size": [1.08, 0.98, 1.08],
-			"look": {"body": "human_f", "wool": "6b5a3e", "hair": "9a9a9a", "skin": "c48a68"},
+			"look": {"body": "fen_f", "face": 5, "cloth": {"outer": "554a36", "under": "6c3328", "third": "2d2821"}},
 			"hello": "That hide. Took it yourself? Then sit. I’ll teach you how a hound thinks, which is mostly about you.",
 			"topics": {}
 		},
 		"moonwright": {
 			"title": "Pip  ·  Moon egg keeper",
-			"cut": "loom",
-			"size": [
-				1.09,
-				1.05,
-				1.09
-			],
-			"look": {
-				"body": "halfling_f",
-				"wool": "6447a4",
-				"skin": "ba785e",
-				"hair": "9de5d5"
-			},
+			"look": {"body": "thoom_f", "face": 2, "hair": 31, "tone": 9, "cloth": {"outer": "523f7d", "under": "665cae", "third": "332d4a"}},
 			"hello": "Shh. The moon is laying eggs. I turn each one in this pool until it learns the sound of a heartbeat.",
 			"topics": {
 				"How do you hatch a moon egg?": "A pinch of salt, a spoonful of moonlight, then I sing it a very bad lullaby. A good one puts it back to sleep.",
@@ -244,9 +209,7 @@
 		},
 		"holewatch": {
 			"title": "Corrie  ·  Whose field this was",
-			"cut": "loom",
-			"size": [1.02, 0.97, 1.02],
-			"look": {"body": "human_f", "wool": "8a7a3c", "hair": "6b4a2c", "skin": "bd8560"},
+			"look": {"body": "human_f", "face": 4, "cloth": {"outer": "7a6b39", "under": "5e493a", "third": "3a322a"}, "hat": ["straw", "b08d50", "5a3d2a"]},
 			"hello": "That was barley, that hill. I come up and count what goes in and what comes out. The red ones always match. The travellers don’t.",
 			"topics": {
 				"Can I walk past them?": "The little ones, easily. They hardly see beyond their own jaws, and you’re quicker. Get close and they’ll take it personally. The further down you go, the further off they see you, and then you’re not quicker.",
@@ -258,25 +221,19 @@
 		},
 		"tidekeeper": {
 			"title": "Seren  ·  Tidekeeper",
-			"cut": "loom",
-			"size": [0.95, 1.05, 0.95],
-			"look": {"body": "elf", "wool": "3f7f8c", "hair": "20303a", "skin": "d9a98a"},
+			"look": {"body": "elf_f", "face": 3, "hair": 28, "ornament": 9, "cloth": {"outer": "37626b", "under": "749d8f", "third": "283a42"}},
 			"hello": "You came over the water. Everybody does. Hardly anybody looks down. I teach the walk of the shallows. If you hear humming, that’s Pip, on the hill. Follow the lanterns north. Don’t hum back.",
 			"topics": {}
 		},
 		"unweaver": {
 			"title": "Ommet  ·  Brain surgeon, self-taught",
-			"cut": "host",
-			"size": [0.94, 1.1, 0.94],
-			"look": {"body": "halfling_m", "wool": "cfd8cb", "hair": "f3efe2", "skin": "d39a76"},
+			"look": {"body": "halfling_m", "face": 4, "beard": 5, "cloth": {"outer": "96a88e", "under": "627362", "third": "474742"}},
 			"hello": "Sit! Mind the jars. Every lesson you ever learned is a wet little lump, and I have a spoon. I only drop some of it.",
 			"topics": {}
 		},
 		"sawyer": {
 			"title": "Hob  ·  Sawyer",
-			"cut": "reed",
-			"size": [1.12, 1.02, 1.12],
-			"look": {"body": "human_m", "wool": "6f5a3a", "hair": "5a3420", "skin": "c48a68"},
+			"look": {"body": "zo_m", "face": 1, "beard": 5, "cloth": {"outer": "3c5233", "under": "9e703c", "third": "392e24", "apron": "5a4028"}},
 			"hello": "Mind the ruts. Every tree that stood on this hill went down it, one at a time, and I know where most of them ended up.",
 			"topics": {
 				"Where did the trees go?": "Down the slope to Brannoch’s camp, into Saint Jonn’s River, then Aroo’s, and out again at {tollboard}. They were {fort_rostock} by the end of the summer.",
@@ -285,9 +242,8 @@
 		},
 		"alewife": {
 			"title": "Marra  ·  Alewife",
-			"cut": "host",
-			"size": [1.08, 0.96, 1.08],
-			"look": {"body": "dwarf_f", "wool": "8a4a32", "hair": "b5532a", "skin": "d9a17c"},
+			"size": [1.08, 1, 1.08],
+			"look": {"body": "fen_f", "face": 4, "cloth": {"outer": "743f2d", "under": "9e7d55", "third": "3a2f28", "apron": "a8927a"}},
 			"hello": "Boots off if they’re wet, on if they’re not. You’ve walked from the coast? Then the first cup is on the house and the second is on your conscience.",
 			"topics": {
 				"What’s out in the woods?": "Wolves, in the deep spruce. They’ll walk round you a good while before they try you. Stand where you can see them all, and don’t run. Running is how they decide.",
@@ -296,9 +252,7 @@
 		},
 		"watchman": {
 			"title": "Tam  ·  Tower watch",
-			"cut": "factor",
-			"size": [0.94, 1.04, 0.94],
-			"look": {"body": "halfling_m", "wool": "45566b", "hair": "3a2a1c", "skin": "d3a27e"},
+			"look": {"body": "elf_m", "face": 2, "cloth": {"outer": "3b4d60", "under": "757c71", "third": "2f3337"}},
 			"hello": "Shh. Hear that whistle on the moor? Marmots. They saw something before I did. They always do.",
 			"topics": {
 				"What do you watch for?": "Smoke, mostly. A bear once. She stood up, so I sat down, and we both felt better.",
@@ -307,9 +261,8 @@
 		},
 		"logboss": {
 			"title": "Brannoch  ·  Log boss",
-			"cut": "host",
-			"size": [1.2, 1.06, 1.2],
-			"look": {"body": "dwarf_m", "wool": "7a3426", "hair": "7b3b1e", "skin": "c98a68"},
+			"size": [1.05, 1, 1.05],
+			"look": {"body": "dwarf_m", "face": 4, "cloth": {"outer": "5c2d24", "under": "4d4d40", "third": "322b24"}},
 			"hello": "You’re standing where {fort_rostock} started. We rolled her into the river here, one trunk after another, and let the water do the walking.",
 			"topics": {
 				"How did you float the logs?": "Snowmelt. Chain them up, shout, and get out of the way. Down Saint Jonn’s River, then Aroo’s. Greta’s people caught them on the east bank above {tollboard}.",
@@ -318,9 +271,7 @@
 		},
 		"sergeant": {
 			"title": "Rook  ·  Gate sergeant",
-			"cut": "factor",
-			"size": [1.14, 1.06, 1.14],
-			"look": {"body": "human_m", "wool": "6b2b26", "hair": "22201e", "skin": "8a5a3e"},
+			"look": {"body": "dwarf_m", "face": 1, "cloth": {"outer": "682722", "under": "474039", "third": "2c2724"}},
 			"kit": "spear",
 			"hello": "Gate’s open while the sun is. Walk in, don’t run in. The lads on the step shoot at running.",
 			"topics": {
@@ -330,9 +281,7 @@
 		},
 		"armourer": {
 			"title": "Petra  ·  Armourer",
-			"cut": "reed",
-			"size": [1.1, 0.98, 1.1],
-			"look": {"body": "dwarf_f", "wool": "3e3a38", "hair": "d8a24a", "skin": "b9805e"},
+			"look": {"body": "dwarf_f", "face": 1, "cloth": {"outer": "312f2d", "under": "704228", "third": "2c2722", "apron": "4a3526"}},
 			"hello": "If it’s dented, I can fix it. If it’s bitten through, tell me what did it and how big its mouth was.",
 			"topics": {
 				"What does the damage here?": "Boar. They only know one direction. Step aside at the last moment and let them meet a tree. Then you hit them.",
@@ -341,9 +290,7 @@
 		},
 		"quartermaster": {
 			"title": "Oswin  ·  Quartermaster",
-			"cut": "loom",
-			"size": [1.02, 0.97, 1.02],
-			"look": {"body": "halfling_m", "wool": "6a6a48", "hair": "8b8b86", "skin": "d9a98a"},
+			"look": {"body": "human_m", "face": 2, "cloth": {"outer": "54543a", "under": "8b7b55", "third": "3a342b"}},
 			"hello": "Rope, pitch, salt pork, blankets. Everything here arrived on somebody’s back, so I count it twice.",
 			"topics": {
 				"Why four blockhouses?": "So that every wall has two of them looking along it. The top floor leans out so you can see your own feet, and whatever is chewing on them.",
@@ -352,9 +299,8 @@
 		},
 		"boatwright": {
 			"title": "Isk  ·  Boatwright",
-			"cut": "reed",
 			"size": [0.96, 1.05, 0.96],
-			"look": {"body": "elf", "wool": "4c6a5c", "hair": "2c241c", "skin": "c99a72"},
+			"look": {"body": "thoom_m", "face": 1, "cloth": {"outer": "ab8b62", "third": "463b30"}},
 			"hello": "Tide doesn’t come this far in, but the marsh breathes all the same. Everything here stands on legs, me included.",
 			"topics": {
 				"Can I walk across the marsh?": "Where it’s pale, yes. Where it’s dark, only if someone taught you. Where it’s glowing, no.",
@@ -364,9 +310,7 @@
 		},
 		"herbwife": {
 			"title": "Nettie  ·  Herbwife",
-			"cut": "care",
-			"size": [0.98, 0.95, 0.98],
-			"look": {"body": "halfling_f", "wool": "6c7d3f", "hair": "c4b49a", "skin": "e0ab8c"},
+			"look": {"body": "halfling_f", "face": 2, "ornament": 3, "cloth": {"outer": "576538", "under": "6d374b", "third": "393025", "apron": "8f8a5e"}},
 			"hello": "Sit up on the boards. The mud has toads in it, and the toads have opinions.",
 			"topics": {
 				"How do I handle the toads?": "They crouch before they jump. When you see it crouch, be somewhere else. After, it sits there wondering where you went.",
@@ -375,9 +319,8 @@
 		},
 		"eelcatcher": {
 			"title": "Dov  ·  Eel catcher",
-			"cut": "reed",
-			"size": [1.0, 1.0, 1.0],
-			"look": {"body": "human_m", "wool": "4a4f58", "hair": "6a5a48", "skin": "a8734f"},
+			"size": [0.97, 1, 0.97],
+			"look": {"body": "fen_m", "face": 2, "cloth": {"outer": "3f454e", "under": "5c644d", "third": "695434"}, "hat": ["straw", "a3854e", "3f5560"]},
 			"hello": "Don’t mind the heron. He was here first and he’s better at it.",
 			"topics": {
 				"Any tips?": "Stand still. Then stand stiller. Walk soft and half of what lives here won’t trouble to leave.",
@@ -385,23 +328,21 @@
 			}
 		},
 		"tollkeeper": {
-			"title": "Chum  ·  Tollkeeper",
-			"cut": "host",
-			"size": [1.22, 0.94, 1.22],
-			"look": {"body": "dwarf_m", "wool": "77643a", "hair": "9a9088", "skin": "d08f6a"},
+			"title": "Tolliver  ·  Tollkeeper",
+			"size": [1.08, 1.05, 1.08],
+			"look": {"body": "zo_m", "face": 4, "beard": 6, "cloth": {"outer": "17181c", "under": "8c8a84", "third": "1b1a1c"}},
 			"hello": "Welcome to {tollboard}. If Captain Edda likes the look of you, it’s free. If she doesn’t, it’s me you talk to, and I’m very reasonable.",
 			"topics": {
 				"What’s that across the river?": "The timber mill. Logs came down from the camp above Cedarhearth and Greta’s people hooked them out on that bank. That’s {fort_rostock}, that is, the whole of it, wet and in the wrong order.",
 				"Why is it guarded?": "{fort_rostock} kept getting visitors who couldn’t lift the gate, never mind hold it. Brave ones. So now somebody looks at you first. It’s kinder than it sounds.",
-				"Where does the toll go?": "Rope, pitch and bandages. Oswin sends me a receipt. I’ve framed one.",
+				"Where does the toll go?": "It goes to the mayor.",
+				"Have you met the mayor?": "No.",
 				"Is there another way over?": "Not here, there isn’t. I hear there’s a log bridge up past the camp, and a wet way round by {tamarak}. I didn’t say either of those are a good idea."
 			}
 		},
 		"fortshield": {
 			"title": "Brin  ·  East gate",
-			"cut": "factor",
-			"size": [1.04, 1.02, 1.04],
-			"look": {"body": "human_f", "wool": "6b2b26", "hair": "b0703a", "skin": "d6a07c"},
+			"look": {"body": "zo_f", "face": 2, "cloth": {"outer": "682722", "under": "474039", "third": "2c2724"}},
 			"kit": "shield",
 			"hello": "That side of the gate’s the interesting side. I’d finish your dinner first.",
 			"topics": {
@@ -409,10 +350,8 @@
 			}
 		},
 		"fortbow": {
-			"title": "Quill  ·  Drill yard",
-			"cut": "factor",
-			"size": [0.98, 1.0, 0.98],
-			"look": {"body": "elf", "wool": "6b2b26", "hair": "5b4432", "skin": "c48f6c"},
+			"title": "Lorne  ·  Drill yard",
+			"look": {"body": "elf_m", "face": 1, "cloth": {"outer": "682722", "under": "474039", "third": "2c2724"}},
 			"kit": "bow",
 			"hello": "Edda let you over, did she? Then stand up straight. She’ll ask me about it.",
 			"topics": {
@@ -421,9 +360,7 @@
 		},
 		"tollcaptain": {
 			"title": "Edda  ·  Captain of the toll",
-			"cut": "factor",
-			"size": [1.08, 1.08, 1.08],
-			"look": {"body": "human_f", "wool": "6b2b26", "hair": "8f8b84", "skin": "b9805c"},
+			"look": {"body": "zo_f", "face": 1, "hair": 20, "cloth": {"outer": "682722", "under": "b29774", "third": "2c2724"}},
 			"kit": "spear",
 			"hello": "Stop there a moment. Hands where I can see them. Good hands. Now, what have they done?",
 			"topics": {
@@ -433,20 +370,16 @@
 		},
 		"tollspear": {
 			"title": "Gil  ·  Soldier",
-			"cut": "factor",
-			"size": [1.02, 1.0, 1.02],
-			"look": {"body": "human_m", "wool": "6b2b26", "hair": "3a2415", "skin": "8f5c3f"},
+			"look": {"body": "halfling_m", "face": 2, "cloth": {"outer": "682722", "under": "474039", "third": "2c2724"}},
 			"kit": "spear",
 			"hello": "Talk to the captain. I just hold this up. It’s heavier than it looks and it looks heavy.",
 			"topics": {
-				"Were you at the fort?": "Two winters. You sleep in your boots. Then you come here and wake up at every duck."
+				"Were you at the fort?": "Two winters. You sleep in your helmet. Then you come here and wake up at every duck."
 			}
 		},
 		"tollshield": {
 			"title": "Ansel  ·  Soldier",
-			"cut": "factor",
-			"size": [1.1, 1.0, 1.1],
-			"look": {"body": "dwarf_m", "wool": "6b2b26", "hair": "a4562a", "skin": "c98c68"},
+			"look": {"body": "dwarf_m", "face": 2, "cloth": {"outer": "682722", "under": "474039", "third": "2c2724"}},
 			"kit": "shield",
 			"hello": "No hard feelings. I was turned back here myself. Three times. Now I do the turning.",
 			"topics": {
@@ -455,9 +388,7 @@
 		},
 		"tollbow": {
 			"title": "Wen  ·  Archer",
-			"cut": "factor",
-			"size": [0.96, 1.02, 0.96],
-			"look": {"body": "elf", "wool": "6b2b26", "hair": "c9b27a", "skin": "dcae8c"},
+			"look": {"body": "fen_m", "face": 5, "cloth": {"outer": "682722", "under": "474039", "third": "2c2724"}},
 			"kit": "bow",
 			"hello": "You’re across, then. Good. Keep left of the mill, and keep your voice down past the second marker.",
 			"topics": {
@@ -466,9 +397,8 @@
 		},
 		"millwright": {
 			"title": "Greta  ·  Millwright",
-			"cut": "reed",
-			"size": [1.06, 1.03, 1.06],
-			"look": {"body": "human_f", "wool": "8a5b34", "hair": "c79a55", "skin": "d3a07a"},
+			"size": [1.03, 1, 1.03],
+			"look": {"body": "human_f", "face": 1, "hair": 36, "tone": 8, "cloth": {"outer": "69492f", "under": "a6855c", "third": "3d332a", "apron": "6a4a30"}},
 			"hello": "Stand clear of the skids. We don’t lose fingers here, but only because I shout.",
 			"topics": {
 				"What was this place for?": "One thing. Brannoch’s crew sent the trees down two rivers. We pulled them out at this bend, dried them, squared them, and carted them up the road to be {fort_rostock}.",
@@ -478,9 +408,7 @@
 		},
 		"bridgewarden": {
 			"title": "Aldous  ·  Bridge warden",
-			"cut": "care",
-			"size": [0.95, 1.06, 0.95],
-			"look": {"body": "elf", "wool": "55606a", "hair": "d8d2c4", "skin": "d9a98a"},
+			"look": {"body": "thoom_m", "face": 4, "cloth": {"outer": "465361", "third": "54544f"}},
 			"hello": "This is {heron_steps}. Jonn wasn’t a saint. He was a lumberjack who wouldn’t go round.",
 			"topics": {
 				"Tell me about Jonn.": "They told him the river couldn’t be bridged here. He said he’d heard that about rivers. Then he helped raise {fort_rostock}, and wouldn’t go round that either.",
@@ -489,9 +417,7 @@
 		},
 		"halfway": {
 			"title": "Mab  ·  Halfway fire",
-			"cut": "host",
-			"size": [1.04, 0.92, 1.04],
-			"look": {"body": "halfling_f", "wool": "9a5a3a", "hair": "5b3a26", "skin": "c98a68"},
+			"look": {"body": "halfling_f", "face": 4, "ornament": 11, "cloth": {"outer": "7c4c34", "under": "4b5967", "third": "46382c", "apron": "9c8a6c"}},
 			"hello": "Halfway to anywhere, this is. I keep the kettle on for people who’ve just realised how far it is.",
 			"topics": {
 				"How far to the river?": "Two minutes to {tollboard}. Four more to {fort_rostock}, with the mill on your left as you come off the bridge.",
@@ -500,14 +426,39 @@
 		},
 		"collier": {
 			"title": "Wynn  ·  Charcoal burner",
-			"cut": "reed",
-			"size": [0.92, 1.03, 0.92],
-			"look": {"body": "human_f", "wool": "2f2c2a", "hair": "1d1a18", "skin": "9a6a4c"},
+			"look": {"body": "human_f", "face": 2, "cloth": {"outer": "292725", "under": "4f4841", "third": "21201f", "hands": "211d1c"}},
 			"hello": "Smoke keeps the wolves thinking. I don’t mind what it keeps you.",
 			"topics": {
 				"You live out here?": "Someone has to sit with the fire. It’s good company. It’s warm, it never repeats itself, and it needs me.",
 				"Seen the big bear?": "Old Marrow. West of here, under the crags. If he stands up, stop. If he huffs, back away. If he comes on and pulls up short, that was the polite one."
 			}
+		},
+		"chum": {
+			"title": "Chum  ·  Mayor, so they say",
+			"place": [1424.2, 3984.6],
+			"size": [1.05, 1.0, 1.05],
+			"look": {"body": "heavy_m", "head": "chum", "stains": true, "cloth": {"outer": "5b5546", "under": "7d735c", "third": "443e35"}},
+			"hello": "Shh. The mayor’s working.",
+			"topics": {
+				"Are you the mayor?": "So they tell me. There’s no hat. I asked about a hat.",
+				"Is the big house yours?": "Three floors. I’ve seen most of it. There’s a study. I’ve never studied in it.",
+				"Who was your father?": "Royalty. On the mainland. Is that a bite?",
+				"Who’s the boy?": "That’s my brother. He’s busy.",
+				"Catching anything?": "He tells me when, and I throw. I’ve never gone home with an empty bucket. I’m a very good fisherman.",
+				"What’s the toll for?": "What toll?"
+			}
+		},
+		"tibb": {
+			"title": "Tibb  ·  Of Pebblewick",
+			"apart": true,
+			"place": [1421.8, 3972.6],
+			"look": {"body": "child_m", "head": "tibb", "mends": true, "cloth": {"outer": "46545a", "under": "8f7a5a", "third": "4b4037"}}
+		},
+		"carrier": {
+			"title": "Barrow  ·  Drives the coach",
+			"waiting": true,
+			"size": [1.06, 1.0, 1.08],
+			"look": {"body": "zo_m", "face": 2, "skin": 7, "tone": 3, "beard": 15, "stains": true, "mends": true, "cloth": {"outer": "8a6a2c", "under": "5a6468", "third": "4c4133"}, "hat": ["straw", "a98c50", "5a3d2a"]}
 		}
 	}
 }

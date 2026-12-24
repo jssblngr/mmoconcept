@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.68 · Healers give of themselves.** A new Healer begins with little, and Ena has one new lesson to begin with. When Spirit runs out, a Healer can let go, press again, and go on with their own Health. You will hear it.
 
+**0.67 · Faces in the village.** Everybody in the world has a new face of their own, and no two are alike. Tarn sends newcomers to see the mayor. The road from Pebblewick to Fort Rostock is wide and clear.
+
 **0.66 · Gawky and the bar.** A loading screen with a face on it, and you sign in beside him. What the hive needs is made ready while the bar runs, so that walking in no longer stops the game.
 
 **0.64 · Quiet at the lagoon.** The two flat stones at Moonpool don’t do anything any more. The server keeps a note of the land each traveler has walked, which nobody else can see.
@@ -98,7 +100,7 @@ You need the standard [Godot 4.7.2 editor](https://godotengine.org/download/arch
 2. In Godot, import `game/project.godot` and wait for the import bar to finish.
 3. Press **F5**. You wake aboard a ship. The line at the top of the screen says what is next.
 
-Once ashore, the malt yard northeast of the font has rats for a first fight. Varn, in the red cloak by the yard, makes Fighters. Sella, at the font, makes Healers, which takes two friends online.
+Once ashore, the malt yard northeast of the font has rats for a first fight. Varn, in the red plaid by the yard, makes Fighters. Sella, at the font, makes Healers, which takes two friends online.
 
 ### Together
 

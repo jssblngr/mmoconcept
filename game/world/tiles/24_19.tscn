@@ -12,7 +12,7 @@ script = ExtResource("1_r1")
 [node name="Props" type="Node3D" parent="." unique_id=1577859691]
 
 [node name="MarketStall1" type="Node3D" parent="Props" unique_id=43879922 instance=ExtResource("2_r2")]
-transform = Transform3D(-1.22160, 0, 0.44463, 0, 1.30000, 0, -0.44463, 0, -1.22160, 12.00, 0.03, -191.00)
+transform = Transform3D(-1.22160, 0, 0.44463, 0, 1.30000, 0, -0.44463, 0, -1.22160, 12.00, 0.02, -189.50)
 
 [node name="StumpA1" type="Node3D" parent="Props" unique_id=1868018918 instance=ExtResource("3_r3")]
 transform = Transform3D(0.27362, 0, 0.75175, 0, 0.80000, 0, -0.75175, 0, 0.27362, 31.17, 0.00, -191.35)

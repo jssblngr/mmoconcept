@@ -209,7 +209,7 @@ At Nib, **More goods** shows the next things you can sell. You can keep a hide f
 Training
 --------
 
-Varn makes Fighters. He stands in his red cloak where the lane from the font reaches the yard, and will talk you through guarding a friend. Hunt, and train with Bram and Ena for half an hour or so, and he will take you; until then he tells you how you are coming along. Sella makes Healers, at the font. Try a borrowed ember on her hand. You can also keep training as a Traveller. Only the pledge is permanent.
+Varn makes Fighters. He stands in his red plaid, taller than anybody, where the lane from the font reaches the yard, and will talk you through guarding a friend. Hunt, and train with Bram and Ena for half an hour or so, and he will take you; until then he tells you how you are coming along. Sella makes Healers, at the font. Try a borrowed ember on her hand. You can also keep training as a Traveller. Only the pledge is permanent.
 
 ### Becoming a Healer
 
@@ -249,7 +249,7 @@ Carry up to five sets. Switching preserves your unfinished work. To make room, c
 | Ena | Travellers and Healers | Endurance for Health. For Healers also Kindling, the first lesson to take: Spirit that comes back sooner, and kinder hands |
 | Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 
-Fighters train in the yard, east of the font and just past Varn in his red cloak. Ena and Tovin teach Healers by the green. Talk to Varn now and then: he notices how far you’ve come. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
+Fighters train in the yard, east of the font and just past Varn in his red plaid. Ena and Tovin teach Healers by the green. Talk to Varn now and then: he notices how far you’ve come. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
 
 These five are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on.
 
@@ -275,7 +275,7 @@ The old roadblocks are gone and three roads lead out: north to the loggers of Ce
 
 Each settlement has a spring of its own. If you fall in that country and choose to return, you wake beside the nearest one.
 
-Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the captain. She will tell you what she thinks of your chances, and Chum takes a toll from anyone who means to try all the same. Coming back is free.
+Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the captain. She will tell you what she thinks of your chances, and Tolliver takes a toll from anyone who means to try all the same. Coming back is free.
 
 Creatures
 ---------
