@@ -74,6 +74,15 @@
 		"within": 60,
 		"learned": "You learn by mending them."
 	},
+	"giving": {
+		"about": "What a Healer can still do when their Spirit is out. The hand lets go, as it always does, and says spent. If they let go too and press again, that is a choice: they go on with their own Health, least Health a second or as fast as they mend if that is faster, and each costs them cost of their own. A raise takes what is missing of its Spirit as Health, one for one. They can't give the last one. yours is said each time they begin. A heartbeat is heard for every beat Health that goes, and for every half of that once they are down to pale of all they have. No numbers in the lines.",
+		"least": 5.0,
+		"cost": 1.5,
+		"beat": 5.0,
+		"pale": 0.25,
+		"spent": "Your Spirit is out. Let go, then press again to give of yourself.",
+		"yours": "That warmth is your own."
+	},
 	"landing": {
 		"about": "How much harder a dangerous creature is to hit. A traveller's hand is scale times the natural logarithm of (1 + (base + aim times their Aim + force times their Force) divided by knee), counting what Fitness and Vanguard add to both. Fighters add fighter to the base from the day they choose, so new ones can work at the forest edge. A creature whose lesson (creatures.json) is no higher than the hand is no harder to hit than any other. Above it, swings miss more: with a gap of half, they lose half of most, and most is never quite reached. Fighters train Aim and Force and hardly notice; Healers only get what Fitness gives, so farther country grows hard for them to fight in. Nothing here is shown to players beyond the swings that miss.",
 		"base": 4.6,

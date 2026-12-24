@@ -37,6 +37,13 @@ var self_speed := 1.0
 var spirit := 100.0
 var mending := 0.0
 var quiet := 0.0
+# Giving of oneself (care.gd): how long it still shows, as with mending, and
+# how many heartbeats it has taken, which others are told so that they hear
+# the same ones.
+var giving := 0.0
+var beats := 0
+var for_me := false       # on a client: this one gives to whoever is at it
+var drawn := 0.0          # Health given since the last beat
 var blow := 0.0
 # 0.40 raising: seconds lain since falling; Healers' hands on the fallen
 # (instance id -> [lain when pressed, their reach]); help is the combined

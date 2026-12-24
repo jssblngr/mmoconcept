@@ -837,7 +837,7 @@ static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","titles","spirit","mending","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","titles","spirit","mending","giving","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
@@ -869,6 +869,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 		"waits":c.number(spirit,"waits","spirit",0.0,3.0),
 	}
 	out["mending"] = build_mending(c,source)
+	out["giving"] = build_giving(c,source)
 	out["landing"] = build_landing(c,source)
 	out["raising"] = build_raising(c,source)
 	out["untraining"] = build_untraining(c,source,known)
@@ -1075,6 +1076,22 @@ static func build_mending(c: Checker,source: Dictionary) -> Dictionary:
 	out.learned = c.text(d,"learned",where)
 	if digits.search(out.learned):
 		c.say('mending: "learned" should not show numbers.')
+	return out
+
+# A Healer who goes on with their own Health (0.63, care.gd).
+static func build_giving(c: Checker,source: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"giving","the file")
+	c.only(d,["about","least","cost","beat","pale","spent","yours"],"giving")
+	var out := {}
+	out.least = c.number(d,"least","giving",0.1,100.0)
+	# At one for one or less, Health would only be a second Spirit.
+	out.cost = c.number(d,"cost","giving",1.0,100.0)
+	out.beat = c.number(d,"beat","giving",0.5,100.0)
+	out.pale = c.number(d,"pale","giving",0.0,1.0)
+	for key in ["spent","yours"]:
+		out[key] = c.text(d,key,"giving")
+		if digits.search(out[key]):
+			c.say('giving: "%s" should not show numbers.' % key)
 	return out
 
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).

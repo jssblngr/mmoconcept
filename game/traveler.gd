@@ -151,6 +151,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	time += dt
 	if state.mending>0 or ripple:
 		show_mending(state.mending)
+	if state.giving>0 or giving>0 or pale>0:
+		show_giving(state,dt)
 	var elapsed: float = state.INTERVAL - state.cooldown
 	# Corrections and collision slides move the feet but must never steer
 	# the character. Only the opening swing briefly faces its strike.
@@ -1145,5 +1147,63 @@ func show_mending(remaining: float):
 	ripple.scale = Vector3.ONE*maxf(.01,strength)*lerpf(1,tall,.6)
 	halo.material_override.set_shader_parameter("strength",strength)
 	rim.set_shader_parameter("strength",strength)
+	overlay()
+
+# A Healer giving their own Health (0.63, care.gd). The ember and the light about
+# them turn deep red, it beats, and the colour goes out of their face the less
+# they have left. A little of that stays when they stop.
+const PALE := .6             # how much of its colour a face can lose
+var giving := 0.0            # 0 to 1
+var pale := 0.0
+var _beats := -1
+var _since := 9.0            # seconds since the last heartbeat
+var _blanch: ShaderMaterial
+var _blanch_of := []
+
+# Two thumps, as heard: how much of them is left this long after the first.
+static func throb(since: float) -> float:
+	return clampf(exp(-since*9.0)+(.62*exp(-(since-.19)*10.0) if since>.19 else 0.0),0,1)
+
+func show_giving(state,dt: float):
+	var on: bool = state.giving>0 and state.health>0
+	if on and (state.beats!=_beats or giving<=0):
+		_since = 0.0
+	_beats = state.beats if on else -1
+	_since += dt
+	giving = move_toward(giving,float(on),dt*(5.0 if on else 3.0)) if dt>0 else float(on)
+	var left: float = clampf(state.health/state.vitality,0,1)
+	# The first quarter hardly shows. After that anybody can see it.
+	var wanted := PALE*smoothstep(1.0,.12,left) if on else 0.0
+	pale = move_toward(pale,wanted,dt*(.6 if wanted>pale else .16)) if dt>0 else wanted
+	var pulse := throb(_since)
+	Ember.bleed(ember,giving,pulse)
+	if rim:
+		for look in [halo.material_override,rim]:
+			look.set_shader_parameter("own",giving)
+			look.set_shader_parameter("pulse",pulse)
+		ripple.material_override.albedo_color = GILT.lerp(Color("c81e14"),giving)
+	if not _blanch:
+		_blanch = ShaderMaterial.new()
+		_blanch.shader = preload("res://art/pale.gdshader")
+		_blanch_of = []
+	if _blanch_of!=[painted,guise]:
+		_blanch_of = [painted,guise.duplicate()]
+		_blanch.set_shader_parameter("ashen",drained(Guise.swatch(painted,Guise.SKIN,guise[Guise.SKIN],guise)[0]) if guise.size()>Guise.SKIN and Guise.painted().has(painted) else Color(.6,.6,.6))
+	_blanch.set_shader_parameter("pale",pale)
+	overlay()
+
+# A colour with the blood gone out of it: greyer, a little lighter, a little cold.
+static func drained(skin: Color) -> Color:
+	var grey := skin.get_luminance()
+	var out := skin.lerp(Color(grey,grey,grey),.8)
+	return Color(clampf(out.r*1.18+.035,0,1),clampf(out.g*1.22+.045,0,1),clampf(out.b*1.28+.06,0,1))
+
+# What lies over the figure: the light of mending, and paleness on the face.
+func overlay():
+	var light: Material = rim if halo and halo.visible else null
 	for part in Guise.Face.parts(skeleton):
-		part.material_overlay = rim if halo.visible else null
+		part.material_overlay = light
+	var face = skeleton.get_node_or_null("Face")
+	if face and pale>.004:
+		_blanch.next_pass = light
+		face.material_overlay = _blanch

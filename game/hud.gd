@@ -18,6 +18,20 @@ func panel(rect: Rect2):
 func text_at(pos: Vector2, value: String, color:=PAPER):
 	draw_string(ThemeDB.fallback_font,pos,value,HORIZONTAL_ALIGNMENT_LEFT,-1,15,color)
 
+# Each heartbeat of a Healer giving their own Health (0.63, care.gd) is seen on
+# the bar it comes from.
+var beats := -1
+var beat_at := -9000
+func throb() -> float:
+	var p = fight.player
+	if p.giving>0:
+		if beats!=p.beats:
+			beats = p.beats
+			beat_at = Time.get_ticks_msec()
+	else:
+		beats = -1
+	return preload("res://traveler.gd").throb((Time.get_ticks_msec()-beat_at)/1000.0)
+
 func gauge(y: float, title: String, amount: float, maximum: float, color: Color):
 	panel(Rect2(20,y,248,29))
 	text_at(Vector2(32,y+20),title)
@@ -60,6 +74,11 @@ func _draw():
 		return
 	gauge(20,"Invincible" if fight.invincible else "Health",fight.player.health,
 		fight.player.vitality,GOLD if fight.invincible else Color("c85342"))
+	var beat := throb()
+	if beat>.02:
+		var bar := Rect2(108,29,147*fight.player.health/fight.player.vitality,11)
+		draw_rect(bar,Color(1,.93,.86,.85*beat))
+		draw_rect(Rect2(104,25,155,19),Color(1,.32,.22,.9*beat),false,2.0)
 	gauge(54,"Balance",fight.player.balance,fight.player.capacity,Color("dfa343"))
 	draw_rect(Rect2(108+147*fight.player.swing_cost/fight.player.capacity,61,2,15),PAPER)
 	if healer:
