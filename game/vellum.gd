@@ -67,7 +67,7 @@ const PICTURES := {
 	"wisplight":"materials/pearl",
 	"glints":"goods/glints","stone":"own/ember","sword":"goods/sword","shield":"goods/shield",
 	"Fitness":"skills/fitness","Renewal":"skills/renewal","Poise":"skills/poise","Footwork":"skills/footwork","Dodge":"skills/dodge",
-	"Aim":"skills/aim","Force":"skills/force","Endurance":"skills/endurance","Vanguard":"skills/vanguard","Flow":"skills/flow",
+	"Aim":"skills/aim","Force":"skills/force","Endurance":"skills/endurance","Vanguard":"skills/vanguard","Flow":"skills/flow","Kindling":"skills/flow",
 	"Mending":"skills/mending","Solace":"skills/solace","Stewardship":"skills/stewardship","Spirit":"hud/spirit",
 	"Raising":"care/raise","Houndlore":"creatures/wolf","Pathfinding":"markers/signpost","Challenge":"goods/shield",
 	"Traveller":"professions/traveller","Fighter":"professions/fighter","Healer":"professions/healer",

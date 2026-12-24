@@ -25,9 +25,9 @@ const SPREADS := {
 		"guard":{"Endurance":2,"Poise":1.2,"Footwork":.8,"Dodge":1.6,"Force":.3,"Vanguard":1,"Tidewalking":.5},
 	},
 	"Healer":{
-		"even":{"Endurance":1,"Spirit":1,"Flow":1,"Mending":1,"Solace":.7,"Stewardship":1,"Wellspring":.8,"Raising":.8},
-		"wayfarer":{"Endurance":1.8,"Spirit":1,"Flow":.4,"Mending":.2,"Solace":1.6,"Stewardship":.5,"Tidewalking":1.8},
-		"mender":{"Endurance":.6,"Spirit":1.2,"Flow":1.2,"Mending":2,"Solace":.2,"Stewardship":1.4,"Wellspring":1},
+		"even":{"Kindling":1.5,"Endurance":1.0,"Mending":1.1,"Solace":.4,"Stewardship":.7,"Raising":.8,"Wellspring":.3},
+		"wayfarer":{"Kindling":1.2,"Endurance":1.8,"Solace":1.6,"Mending":.2,"Tidewalking":1.8},
+		"mender":{"Kindling":2,"Endurance":.6,"Mending":2,"Solace":.2,"Stewardship":1.4,"Wellspring":1},
 	},
 }
 # The strongest builds a search found for standing alone, for the same
@@ -38,8 +38,8 @@ const SHARPEST := {
 		[250000,{"Endurance":58,"Force":42,"Tidewalking":42,"Vanguard":41,"Footwork":40,"Dodge":28,"Poise":24,"Aim":16,"Renewal":8,"Fitness":7}],
 	],
 	"Healer":[
-		[50000,{"Endurance":35,"Stewardship":24,"Solace":13,"Spirit":12,"Fitness":7,"Renewal":7,"Tidewalking":7,"Wellspring":2}],
-		[250000,{"Endurance":65,"Tidewalking":54,"Stewardship":39,"Spirit":32,"Solace":32,"Flow":23,"Wellspring":20,"Renewal":15,"Fitness":7}],
+		[50000,{"Endurance":35,"Stewardship":24,"Solace":13,"Kindling":12,"Fitness":7,"Renewal":7,"Tidewalking":7,"Wellspring":2}],
+		[250000,{"Endurance":65,"Tidewalking":54,"Stewardship":39,"Kindling":39,"Solace":32,"Wellspring":20,"Renewal":15,"Fitness":7}],
 	],
 }
 
@@ -219,7 +219,7 @@ func limits():
 			var e := Encounter.new(Duel.arena(),false)
 			Training.apply(e.player,"Healer" if skill in ["Spirit","Flow","Mending","Solace"] else "Fighter",Duel.experience({skill:rank}))
 			var p = e.player
-			var now: float = {"Endurance":p.vitality,"Poise":p.capacity,"Footwork":p.recovery,"Dodge":p.dodge,"Force":p.bonus_hit,"Spirit":p.spirit_max,"Flow":p.spirit_rate,"Mending":p.ally_speed,"Solace":p.self_speed}[skill]
+			var now: float = {"Endurance":p.vitality,"Poise":p.capacity,"Footwork":p.recovery,"Dodge":p.dodge,"Force":p.bonus_hit,"Spirit":p.spirit_max,"Flow":p.spirit_rate,"Mending":p.ally_rate,"Solace":p.self_speed}[skill]
 			check(now>last,"%s is never finished (rank %d)" % [skill,rank])
 			last = now
 	for ranks in [{"Footwork":3000},{"Footwork":3000,"Tidewalking":3000,"Fitness":7,"Vanguard":3000},{"Footwork":3000,"Poise":3000}]:
@@ -692,7 +692,7 @@ func afterwards():
 # The endless loop: a Fighter who stands and is bitten for five minutes while
 # a Healer mends. Nothing for either until it falls, then one lesson each.
 func no_farming():
-	var at := yard("bristleback",{"Kit":["Fighter",VETERAN],"Orla":["Healer",{"Fitness":5,"Mending":3,"Spirit":4,"Flow":4}]})
+	var at := yard("bristleback",{"Kit":["Fighter",VETERAN],"Orla":["Healer",{"Fitness":5,"Mending":3,"Kindling":5}]})
 	var w = at.w
 	var s = at.s
 	var kit = w.people.Kit

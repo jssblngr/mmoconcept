@@ -41,6 +41,7 @@ const RANKS := {
 	"Solace":["heal_self","heal_self_limit"],
 	"Fitness":["physical"],
 	"Vanguard":["physical"],
+	"Kindling":["Flow","Mending","Solace"],
 	"Stewardship":["Spirit","Flow","Mending","Endurance"],
 	# 0.40 (training.gd apply, care.gd, encounter.gd, world.gd, motion.gd)
 	"Reach":["reach","reach_limit"],
@@ -836,7 +837,7 @@ static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","mending","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","titles","spirit","mending","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
@@ -855,6 +856,18 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 			c.say('departure: "%s" should not show numbers. Progress stays hidden.' % key)
 	out["standing"] = build_standing(c,source)
 	out["helping"] = build_helping(c,source)
+	out["titles"] = c.texts(source,"titles","the file")
+	for skill in out.titles:
+		if skill not in RANKS:
+			c.say('titles: "%s" is not a skill.%s' % [skill,c.guess(skill,RANKS.keys())])
+		if digits.search(out.titles[skill]) or out.titles[skill].length()<3 or out.titles[skill].length()>14:
+			c.say('titles: "%s" should be a word of 3 to 14 letters.' % skill)
+	var spirit: Dictionary = c.group(source,"spirit","the file")
+	c.only(spirit,["about","returns","waits"],"spirit")
+	out["spirit"] = {
+		"returns":c.number(spirit,"returns","spirit",0.0,100.0),
+		"waits":c.number(spirit,"waits","spirit",0.0,3.0),
+	}
 	out["mending"] = build_mending(c,source)
 	out["landing"] = build_landing(c,source)
 	out["raising"] = build_raising(c,source)
@@ -1046,12 +1059,16 @@ static func build_helping(c: Checker,source: Dictionary) -> Dictionary:
 			c.say('helping: "%s" should not show numbers.' % key)
 	return out
 
-# Mending once the creature has fallen (world.gd credit_sores).
+# How a new Healer mends (care.gd), and what mending teaches once the creature
+# has fallen (world.gd credit_sores).
 static func build_mending(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"mending","the file")
 	var where := "mending"
-	c.only(d,["about","after","within","learned"],where)
+	c.only(d,["about","first","spends","cheapest","after","within","learned"],where)
 	var out := {}
+	out.first = c.number(d,"first",where,0.1,100.0)
+	out.spends = c.number(d,"spends",where,0.0,100.0)
+	out.cheapest = c.number(d,"cheapest",where,0.1,100.0)
 	# As much as in the fight, or more, and leaving friends hurt would pay.
 	out.after = c.number(d,"after",where,0.0,0.9)
 	out.within = c.number(d,"within",where,0.0,600.0)

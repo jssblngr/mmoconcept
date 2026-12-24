@@ -238,7 +238,7 @@ static func offers(book,id: String,context:={}) -> Array:
 			label = "Nothing more"
 		elif skill in book.materials:
 			label = "In ledger" if book.materials[skill]>book.level(skill) else "Renew materials"
-		list.append([skill,skill+"  ·  "+label])
+		list.append([skill,Training.title(skill)+"  ·  "+label])
 	if id=="master":
 		list.append(["hilt","Return the heavy hilt" if "weighted_hilt" in book.visits else "Borrow heavy hilt  ·  Costs more Balance"])
 	if list and course.role in ["",book.profession]:

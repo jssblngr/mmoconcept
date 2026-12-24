@@ -2,9 +2,7 @@ extends RefCounted
 
 const REACH := .92
 const WINDUP := .38
-const ALLY_RATE := 5.0
 const SELF_RATE := 3.0
-const SPIRIT_PER_HP := 1.2
 const SELF_SPIRIT_PER_HP := 1.6
 const HEALTH_PER_HP := .1
 const Training = preload("res://training.gd")
@@ -13,6 +11,8 @@ static var RAISING: Dictionary = Training.RAISING
 static var LIGHT_BLOW: float = RAISING.light
 static var RAISE_COST: float = RAISING.cost
 const MIN_SUPPORT := 8.0
+# How hurt Sella's hand is, to practise on.
+const PRACTICE := 12.0
 var target := 0
 var held := 0.0
 var blocked := false
@@ -41,7 +41,7 @@ func end_contact():
 func practice():
 	practice_patient = load("res://encounter.gd").new(preload("res://motion.gd").new(),false)
 	practice_patient.motion.point = preload("res://residents.gd").PEOPLE.care.place
-	practice_patient.player.health = 76
+	practice_patient.player.health = practice_patient.player.vitality-PRACTICE
 	release()
 
 static func equipped(book) -> bool:
@@ -153,8 +153,8 @@ func transfer(f,patient,dt: float) -> bool:
 			return false
 	var missing: float = ally.vitality-ally.health
 	# Surge (0.40): quicker on someone badly hurt, at a higher Spirit price.
-	var rate: float = ALLY_RATE*p.ally_speed
-	var per_hp := SPIRIT_PER_HP
+	var rate: float = p.ally_rate
+	var per_hp: float = p.ally_cost
 	if not raising and p.surge>0 and ally.health<ally.vitality*p.surge_below:
 		rate *= 1+p.surge
 		per_hp *= 1+p.surge_spirit
@@ -174,7 +174,7 @@ func transfer(f,patient,dt: float) -> bool:
 	raised = raising
 	p.spirit = maxf(0,p.spirit-cost)
 	p.health = maxf(1,p.health-toll)
-	p.quiet = 3.0
+	p.quiet = Training.SPIRIT.waits
 	ally.health = ally.vitality if missing-amount<1e-9 else ally.health+amount
 	ally.blow = 0
 	ally.lain = 0
@@ -259,10 +259,10 @@ func spread(f,patient,patients: Array,amount: float):
 		if o.health<=0 or o.health>=o.vitality or other.motion.point.distance_to(patient.motion.point)>p.circle_radius:
 			continue
 		var give := minf(o.vitality-o.health,amount*p.circle_share)
-		give = minf(give,p.spirit/SPIRIT_PER_HP)
+		give = minf(give,p.spirit/p.ally_cost)
 		if give<=1e-9:
 			break
-		p.spirit -= give*SPIRIT_PER_HP
+		p.spirit -= give*p.ally_cost
 		o.health = o.vitality if o.vitality-o.health-give<1e-9 else o.health+give
 		o.glow()
 		spread_amount += give
@@ -278,7 +278,7 @@ func mend_self(f,dt: float):
 		return
 	# Double the ally toll only during overlap. A partial last tick can
 	# end either stream early. A raise has its own fixed cost.
-	var ally_rate: float = ALLY_RATE*p.ally_speed
+	var ally_rate: float = p.ally_rate
 	var self_rate: float = SELF_RATE*p.self_speed
 	var overlap := 0.0 if raised else last_amount/ally_rate
 	var extra_rate := ally_rate*HEALTH_PER_HP
@@ -287,7 +287,7 @@ func mend_self(f,dt: float):
 	seconds = minf(seconds,(missing+overlap*extra_rate)/self_rate)
 	p.spirit = maxf(0,p.spirit-seconds*self_rate*SELF_SPIRIT_PER_HP)
 	p.health += seconds*self_rate-minf(seconds,overlap)*extra_rate
-	p.quiet = 3.0
+	p.quiet = Training.SPIRIT.waits
 	p.glow()
 	if p.vitality-p.health<1e-9:
 		p.health = p.vitality

@@ -1,5 +1,5 @@
 {
-	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Stewardship adds a share of a rank to each skill it names. A value with a _limit beside it is what the first rank gives; later ranks give a little less each, always approaching the limit and never reaching it, so there is always something left to learn. Skills with a cap reach their limit at the cap instead. A new skill name needs a programmer, because the game must be told what it does (see docs/data-files.md). caps: the most ranks a skill can ever reach with this teacher's materials. requires: what a hidden teacher asks before they teach (company: how many other travellers must stand near; standing: hidden combat standing; carrying: an item id from items.json; trained_with and trained_ranks: ranks completed with another teacher). remarks: what the teacher says when asked how you are doing, as [ranks completed in this teacher's skills, words], at least four, starting at 0, in uneven steps and never with numbers. lines: fresh (said with a remark when a set of theirs is spent), done (when every skill they teach is at its cap) and refuse (a hidden teacher whose condition is not met; hint, never state the rule). progress: the question a traveller asks every teacher. departure: the price of choosing to return to the font instead of waiting for a Healer. It is owed from experience you earn afterwards, before anything counts toward a lesson or saved practice, and finished lessons are never lost. fraction_of_next_lesson: how much of the next lesson in the skill you are training (or your most advanced skill) one departure costs. untrained: the experience owed by a traveller with nothing trained yet. cap_in_lessons: the most that can be owed, measured in that next lesson. 0 in fraction_of_next_lesson or cap_in_lessons turns the price off. on_depart and on_cleared are the lines the player sees in the message log; keep them short and never put numbers in them.",
+	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Kindling, Stewardship, Wellspring and Tidewalking add a share of a rank to each skill they name. Mending is in Health a second. Nobody teaches Spirit or Flow by themselves; other lessons give them. titles: what players see in place of a skill's id, if it is to be called something else. Rename a skill there and nowhere else, because saves keep the id. A value with a _limit beside it is what the first rank gives; later ranks give a little less each, always approaching the limit and never reaching it, so there is always something left to learn. Skills with a cap reach their limit at the cap instead. A new skill name needs a programmer, because the game must be told what it does (see docs/data-files.md). caps: the most ranks a skill can ever reach with this teacher's materials. requires: what a hidden teacher asks before they teach (company: how many other travellers must stand near; standing: hidden combat standing; carrying: an item id from items.json; trained_with and trained_ranks: ranks completed with another teacher). remarks: what the teacher says when asked how you are doing, as [ranks completed in this teacher's skills, words], at least four, starting at 0, in uneven steps and never with numbers. lines: fresh (said with a remark when a set of theirs is spent), done (when every skill they teach is at its cap) and refuse (a hidden teacher whose condition is not met; hint, never state the rule). progress: the question a traveller asks every teacher. departure: the price of choosing to return to the font instead of waiting for a Healer. It is owed from experience you earn afterwards, before anything counts toward a lesson or saved practice, and finished lessons are never lost. fraction_of_next_lesson: how much of the next lesson in the skill you are training (or your most advanced skill) one departure costs. untrained: the experience owed by a traveller with nothing trained yet. cap_in_lessons: the most that can be owed, measured in that next lesson. 0 in fraction_of_next_lesson or cap_in_lessons turns the price off. on_depart and on_cleared are the lines the player sees in the message log; keep them short and never put numbers in them.",
 	"ledger_slots": 5,
 	"fitness_cap": 7,
 	"progress": "How am I doing?",
@@ -26,6 +26,7 @@
 			"Houndlore": 0.6,
 			"Challenge": 0.4,
 			"Mending": 0.5,
+			"Kindling": 0.5,
 			"Spirit": 0.5,
 			"Flow": 0.5,
 			"Solace": 0.5,
@@ -58,8 +59,17 @@
 		"learned": "You learn by helping.",
 		"wasted": "They would learn more from their own blows."
 	},
+	"titles": {"Kindling": "Kindling"},
+	"spirit": {
+		"about": "How Spirit comes back by itself. returns is how much a second for anybody who has trained nothing; Flow, which Kindling, Stewardship and Wellspring give, adds to it (ranks). It waits this many seconds, three at most, after it was last used.",
+		"returns": 0.8,
+		"waits": 3.0
+	},
 	"mending": {
-		"about": "What a Healer learns by mending someone once the fight is over. A wound left by a creature that has fallen still counts for within seconds: closing it teaches after of what the creature would have taught in the fight. It has to be less than one, or it would pay to leave friends hurt until the end. A creature never teaches anybody more than one lesson in all, whether for blows, mending or raising. learned is the line in the message log, without numbers.",
+		"about": "How a new Healer mends somebody else. first is how much Health a second; Mending adds to it (ranks). They spend spends Spirit a second whatever they mend, so the first Health costs the most, until it is down to cheapest for each Health. The rest is what a Healer learns by mending someone once the fight is over. A wound left by a creature that has fallen still counts for within seconds: closing it teaches after of what the creature would have taught in the fight. It has to be less than one, or it would pay to leave friends hurt until the end. A creature never teaches anybody more than one lesson in all, whether for blows, mending or raising. learned is the line in the message log, without numbers.",
+		"first": 2.0,
+		"spends": 6.0,
+		"cheapest": 1.2,
 		"after": 0.67,
 		"within": 60,
 		"learned": "You learn by mending them."
@@ -200,17 +210,17 @@
 			"name": "Ena",
 			"role": "Healer",
 			"lessons": 8,
-			"skills": {"Spirit": "Maximum Spirit", "Flow": "Spirit recovery", "Endurance": "Maximum Health"},
+			"skills": {"Kindling": "Quicker Spirit, steadier hands", "Endurance": "Maximum Health"},
 			"remarks": [
-				[0, "The well’s barely wet. Give it time."],
-				[2, "You’ve a little more to give than you did."],
-				[3, "Your reserves are filling in nicely."],
-				[7, "Deep water now. Don’t waste it."],
-				[12, "You hold more than I ever could."]
+				[0, "You’re holding it in. Nearly everybody does."],
+				[2, "There. You let go, and it came back. It does that."],
+				[3, "You’ve stopped waiting for it. That’s when it hurries."],
+				[7, "Out, and back before I’ve turned round. Don’t let it make you careless."],
+				[12, "You give it away like somebody who knows there’s more. I was years getting there."]
 			],
 			"lines": {
-				"fresh": "That set’s run dry. Come back for more.",
-				"done": "Rest. There’s nothing more I can pour into you just now."
+				"fresh": "That set’s spent. Breathe, then ask me for another.",
+				"done": "Rest. You’ve nothing left to let go of."
 			}
 		},
 		"hospice": {
@@ -220,7 +230,7 @@
 			"skills": {
 				"Mending": "Heal others faster",
 				"Solace": "Heal yourself faster",
-				"Stewardship": "Spirit, Flow, Mending and Health"
+				"Stewardship": "Spirit, its return, Mending, Health"
 			},
 			"remarks": [
 				[0, "Your hands are kind but slow."],
@@ -412,7 +422,8 @@
 		"Renewal": {"health_per_second": 0.02, "health_per_second_limit": 0.5},
 		"Spirit": {"spirit": 3.5, "spirit_limit": 900},
 		"Flow": {"spirit_per_second": 0.1, "spirit_per_second_limit": 14},
-		"Mending": {"heal_others": 0.012, "heal_others_limit": 2.5},
+		"Kindling": {"Flow": 6, "Mending": 0.4, "Solace": 0.2},
+		"Mending": {"heal_others": 0.184, "heal_others_limit": 12.3},
 		"Solace": {"heal_self": 0.03, "heal_self_limit": 4},
 		"Fitness": {"physical": 1},
 		"Vanguard": {"physical": 1.05},

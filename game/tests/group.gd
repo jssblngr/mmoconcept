@@ -15,8 +15,8 @@ const DT := 1.0/60
 
 const SEEDS := 40
 const FIGHTER := {"Fitness":6}
-const HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2,"Raising":4,"Mending":3}
-const PLAIN_HEALER := {"Fitness":2,"Renewal":3,"Spirit":2,"Reach":2,"Mending":3}
+const HEALER := {"Fitness":2,"Renewal":3,"Kindling":2,"Reach":2,"Raising":4,"Mending":3}
+const PLAIN_HEALER := {"Fitness":2,"Renewal":3,"Kindling":2,"Reach":2,"Mending":3}
 # The markers' names are older than what lives there now: "GloamHounds" holds
 # the three Holt hounds nearest town, "HoltEast" two gloam hounds close by.
 const FIGHTS := [["the Holt hounds","GloamHounds"],["a plain mossback","TollboardGuard"]]
