@@ -8,6 +8,7 @@
 | Halfling man | 5, in the mirror | [Heads](halfling_m.jpg) · [On the body](halfling_m-worn.jpg) |
 | Halfling woman | 5, in the mirror | [Heads](halfling_f.jpg) · [On the body](halfling_f-worn.jpg) |
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
+| Human woman | 1 of 5, waiting to be looked at | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
