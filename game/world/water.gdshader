@@ -15,6 +15,7 @@ uniform sampler2D wake : filter_linear, repeat_disable; // ripples.gd
 uniform vec4 wake_area;       // west and north corner, metres across, 1 if there is one
 varying vec3 world;
 #include "res://art/water.gdshaderinc"
+#include "res://art/weather.gdshaderinc"
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.)).xyz;
@@ -144,6 +145,32 @@ void fragment() {
 		vec3 sea = mix(deep_sea(p, from, span, rough), lather * daylit(vec3(0., 1., 0.)), white);
 		light = mix(light, sea, far);
 		solid = mix(solid, 1., far);
+	}
+	// Rain rings, near enough to be seen.
+	if (sky_state.y > .02 && span < .05) light += air_dim * drips(p, sky_state.y) * .22;
+	// The shadow of a cloud dulls what the water shows as well.
+	light *= mix(1., cloud_light(p), .55);
+	// Ice, on water that neither runs nor feels the tide (0.59).
+	if (ice_high.w > .5 && tide <= 0. && river < .5) {
+		float c = coldness(world.z, world.y);
+		float ice = by_cold(ice_low, ice_high, c);
+		float over = ice_over(ice, still, torn.x * .6 + torn.y * .4) * (1. - smoothstep(.0, .5, river));
+		if (over > .01) {
+			float bears = smoothstep(21., 25., ice);
+			// Grey and glassy, whiter with age, with long cracks through it.
+			float cloudy = texture(foam, p * .031).a * .6 + texture(foam, p * .11 + .2).b * .4;
+			float seam = abs(texture(foam, p * .017 + .1).a - .5) + abs(texture(foam, p * .052).b - .5) * .35;
+			float crack = smoothstep(.030, .004, seam) * (1. - smoothstep(.05, .25, span));
+			vec3 floor_ = mix(vec3(.17, .29, .35), vec3(.47, .57, .63), clamp(cloudy * .75 + bears * .22, 0., 1.));
+			floor_ = mix(floor_, vec3(.74, .80, .84), crack * .75);
+			float drift = by_cold(drift_low, drift_high, c);
+			floor_ = mix(floor_, snow_color(.6 + .5 * (torn.x - .4)), snow_cover(drift * 1.3, cloudy, 1.));
+			vec3 seen = floor_ * daylit(vec3(0., 1., 0.)) * cloud_light(p);
+			seen += mirrored_sky(reflect(from, vec3(0., 1., 0.)), 2.) * mirror(vec3(0., 1., 0.), from, .6) * .55 * (1. - snow_cover(drift * 1.3, cloudy, 1.));
+			light = mix(light, seen, over);
+			solid = mix(solid, mix(.80, 1., bears), over);
+			wet = max(wet, over);
+		}
 	}
 	ALBEDO = light * wet;
 	ALPHA = clamp(solid * wet, 0., 1.);

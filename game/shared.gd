@@ -336,6 +336,12 @@ func on_packet(_id: int,bytes: PackedByteArray):
 				prediction.learn(works)
 				coast.stage.receive(works)
 		return
+	if bytes[0]==Protocol.S_WEATHER:
+		Protocol.read_weather(bytes,coast.weather)
+		return
+	if bytes[0]==Protocol.S_TRAILS:
+		coast.weather.trails.take(bytes.slice(1))
+		return
 	var data = Protocol.read_message(bytes)
 	match bytes[0]:
 		Protocol.S_CHARACTERS:
@@ -376,6 +382,7 @@ func on_packet(_id: int,bytes: PackedByteArray):
 				coast.sail(coast.Wardrobe.passage(sailing))
 		Protocol.S_ENTERED:
 			coast.disembark()
+			coast.weather.trails.clear()
 			who = data.name
 			character = who
 			phase = "world"

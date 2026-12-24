@@ -3,6 +3,7 @@ shader_type spatial;
 // sea where the vertex alpha is 0.
 varying vec3 world;
 #include "res://art/sea.gdshaderinc"
+#include "res://art/weather.gdshaderinc"
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -10,6 +11,9 @@ void vertex() {
 
 void fragment() {
 	vec3 color = COLOR.rgb;
+	float lying = snow_lying(world);
+	if (lying > .05) color = mix(color, snow_color(.78), snow_cover(lying, cloud_noise(world.xz * .021), 1.) * .85);
+	color *= cloud_light(world.xz);
 	float wet = 1. - smoothstep(.0, .5, COLOR.a);
 	if (wet > .01) {
 		vec2 p = world.xz;

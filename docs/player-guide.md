@@ -76,6 +76,7 @@ Playing together
 | N | In solo play, sail in again and choose again who you are. You keep what you have. Aboard, it skips to the next step. |
 | Shift+C | In solo Elf and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
+| W | Solo play only: choose any month, weather, depth of snow and hour, to try them. It is not kept. |
 | F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
 | F6 | Return to your traveler list |
 | F11 | Full screen |
@@ -141,6 +142,16 @@ Something has been digging under the North Farms, too. Corrie, who used to farm 
 - Deeper is harder, every time. The lowest floor is for an organised group.
 
 In solo play, T skips an hour ahead and Shift+T goes back. Y moves to the moon's next phase and Shift+Y goes back.
+
+Seasons and weather
+-------------------
+
+The seasons turn, and everyone shares the same weather. A season lasts nearly six of your days.
+
+- **Rain** is hard on a torch. It gives less light, goes out sooner or later, and may take a few tries to light again. A roof helps. Snow does it no harm.
+- **Snow** falls in the north in winter. It slows you, and you slide a little when you stop. Steep slopes get too slippery to climb, so look for a way round. Roads stay open.
+- **Where people walk, it packs down.** Following somebody's path is quicker than making your own.
+- **Ice** carries you only where a whole lake has frozen over. You start slowly and stop very slowly.
 
 Your own words
 --------------

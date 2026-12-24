@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 49
+const PROTOCOL := 50
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -33,6 +33,13 @@ const S_WORK := 110
 # This traveller is still at sea (0.58): {name, voyage}. The passage is played on
 # their own machine; "passage" messages say how far they are and "land" ends it.
 const S_VOYAGE := 111
+# The weather (0.59): the bytes of weather.gd pack(), as they are. The same for
+# everyone, every couple of seconds. Clients draw it and walk by it, and never
+# work any of it out.
+const S_WEATHER := 112
+# Paths trodden in the snow about this traveller (0.59): the bytes of trails.gd
+# pack(), only what has changed since they were last told.
+const S_TRAILS := 113
 
 const CH_RELIABLE := 0
 const CH_STEER := 1
@@ -411,6 +418,14 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	if flags&64:
 		row[32] = [s.get_u8(),Vector2(s.get_float(),s.get_float()),Vector2.from_angle(s.get_u16()/65536.0*TAU),s.get_u16()/1000.0]
 	return row
+
+# ---------------------------------------------------------------- weather
+
+static func weather_bytes(weather) -> PackedByteArray:
+	return PackedByteArray([S_WEATHER])+weather.pack()
+
+static func read_weather(bytes: PackedByteArray,weather) -> bool:
+	return bytes.size()>0 and bytes[0]==S_WEATHER and weather.take(bytes.slice(1))
 
 # ---------------------------------------------------------------- works
 

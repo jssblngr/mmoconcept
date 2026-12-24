@@ -1,4 +1,45 @@
-# The Clearing · POC 0.58.0
+# The Clearing · POC 0.59.0
+
+## 0.59 · Seasons, weather and the turning sky · 24 December
+
+**Creator direction.** Months measured by the moon, each with its zodiac figure, as in Clan Lord. The figures stand in the night sky, never explained, for a scholar to work out. Snow north of Saint Jonn's Bridge and not south of it, lying all winter from Crosswind north and on high ground. Snow is slow, slides, and shuts the steepest slopes. Rain is bad for torches and snow isn't. Northern lakes freeze over for a short time. Weather is random, the server's, and the same for everyone. Then: the stars "as accurate as possible" by the hour, month and year; footprints; snow that packs down where people walk; lakes "super slippery with lots of inertia".
+
+**On branch `claude/affectionate-johnson-78l9ct`, not on `main`.** Version `0.59.0`, protocol 50, archive 15, tile check `0c6bdbd8ccd5`. Host and players update together. Saves don't change.
+
+![Autumn, a snowstorm by Cedarhearth, a path trodden in the snow, and the first midnight of winter](art/seasons.jpg)
+
+| | World time | Real time |
+| --- | --- | --- |
+| Day | 24 hours | 100 minutes |
+| Month | 28 days, one moon | 46 hours 40 minutes |
+| Season | 3 months | 5 days 20 hours |
+| Year | 12 months, 336 days | 23 days 8 hours |
+
+The world's first winter begins at 09:20 UTC on 24 December 2026.
+
+- **The sky** is one sphere turning about a fixed point in the north: 15° an hour, about 1° further each night, one figure further each month, and exactly back after a year. At midnight on a month's first night its figure stands upright in the usual view. The same one opens every winter. Seen from high ground that falls away to the north, on a dark clear night, by standing still.
+- **Clouds** cast shadows that cross the land. Everyone sees the same ones.
+- **Leaves** turn and fall everywhere. Grass goes to straw.
+- **Snow** slows, slides and shuts steep slopes. Roads are never closed.
+- **Footprints** last about four minutes. Walking the same line packs the snow, and a trodden path is nearly a fifth quicker at 40 cm. Everybody shares it. New snow fills it.
+- **Bare lake ice** slides you 12 metres after you let go. On grass it is 1.6.
+- **Torches** go out in the rain, sooner in harder rain, and may not light again at once. Snow does them no harm.
+
+**The twelve figures are placeholders.** The Puddleopedia page could not be opened here. Clan Lord's names and order go into [zodiac.json](../game/data/zodiac.json) and nothing else changes, unless there are not twelve: a year is one month for each.
+
+**The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
+
+**Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
+1. Choose this branch in GitHub Desktop, fetch and pull. Let Godot import, press **F5**, then **W**.
+2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
+3. *Lantern · autumn*, then walk into any wood. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
+4. *Wolf · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
+5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round.
+6. *Wolf · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
+
+**To judge.** The frame rate in a snowstorm. Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain? Do the rain, wind and snow steps sound right? Nobody has heard them.
+
+[Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
 
 ## Blows that land · 23 December
 
