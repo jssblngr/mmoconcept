@@ -77,16 +77,14 @@ func who_is_waiting():
 		if people[id].has("place") or Residents.PEOPLE.has(id):
 			continue
 		waiting[id] = people[id].look
-	check(waiting.keys()==["chum","tibb"],"two brothers wait: %s" % [waiting.keys()])
-	for id in waiting:
-		var look: Dictionary = waiting[id]
-		check(look.cloth.get("head","")==id and Garb.HEADS.has(id),id+" has a head of his own")
+	check(waiting.keys()==["chum","tollbrother"],"two brothers wait: %s" % [waiting.keys()])
+	check(waiting.chum.cloth.get("head","")=="chum" and waiting.tollbrother.cloth.get("head","")=="tibb","each with a head of his own")
 	check(Garb.HEADS.keys()==Content.HEADS.keys(),"whoever has a head of their own has a body for it")
 	for id in Garb.HEADS:
 		var own: Array = Garb.HEADS[id]
 		check(not Guise.LISTS.faces.has(own[0]),"nobody can choose the face of "+id)
 		check(ResourceLoader.exists(Guise.Hair.PIECES+"folk_m_%d.glb" % own[2]),id+" has hair")
-	check(waiting.chum.cloth.has("stains") and not waiting.tibb.cloth.has("stains") and waiting.tibb.cloth.has("mends"),"one is dirty, and the other is looked after")
+	check(waiting.chum.cloth.has("stains") and not waiting.tollbrother.cloth.has("stains") and waiting.tollbrother.cloth.has("mends"),"one is dirty, and the other is looked after")
 	# A child is no choice of a traveller's, and no Halfling.
 	var Wardrobe = preload("res://wardrobe.gd")
 	var child: Dictionary = Traveler.Painted.OTHERS.child_m
@@ -249,7 +247,7 @@ func in_the_street():
 func child():
 	var state := preload("res://player.gd").new()
 	var tall := {}
-	for id in ["chum","tibb"]:
+	for id in ["chum","tollbrother"]:
 		var actor := Traveler.new()
 		actor.play(waiting[id])
 		root.add_child(actor)
@@ -277,8 +275,8 @@ func child():
 		check(knee>0 and actor.stature()==height/1.8,id+" stands")
 		check(absf(bones.get_bone_global_pose(bones.find_bone("Head")).origin.y-neck)<.1*height,id+" holds his head up")
 		actor.free()
-	check(tall.tibb[1]>tall.chum[1]*1.15,"a child's head is large for him (%.3f, a man's %.3f)" % [tall.tibb[1],tall.chum[1]])
-	check(tall.tibb[2]<tall.chum[2]*1.02,"and his shoulders are narrow")
+	check(tall.tollbrother[1]>tall.chum[1]*1.15,"a child's head is large for him (%.3f, a man's %.3f)" % [tall.tollbrother[1],tall.chum[1]])
+	check(tall.tollbrother[2]<tall.chum[2]*1.02,"and his shoulders are narrow")
 
 # Every hat goes over every skull, and over the hair drawn in beneath it.
 func hats():

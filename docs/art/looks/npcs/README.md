@@ -95,7 +95,7 @@ That is eight Knott, seven each of Humans, Alder, Halflings and Minou, six Dwarv
 
 ![Chum, Tibb, and Wick and Sella for scale](brothers.jpg)
 
-They are made and not in the world yet: `"waiting": true` in residents.json. Where they stand and what Chum says come later.
+They are made and not in the world yet: `chum` and `tollbrother` in residents.json, with `"waiting": true`. Where they stand and what Chum says come later.
 
 | Who | Now | Why |
 | --- | --- | --- |
@@ -217,6 +217,7 @@ Linux with software drawing, each run alone. **Nothing has been tried on a Mac, 
 - **Orris shows from the chest up behind his bar.** You can see him and talk to him. A box to stand on would suit him.
 - **From straight above, a hat hides a face.** The Minou's sit far back so that their eyes show from the game's angle.
 - **Aprons are one sheet,** flat from the side.
+- **At a run a hand would go through the shield.** The soldiers stand guard and never run.
 - **Sunlight painted into the cloth stays warm,** so a pale cloak has a yellow edge where the painting had one.
 - **Old faces have young hands,** and nobody's mouth moves, as on travellers.
 - **Eleven residents have the face a body starts with,** which a traveller who never chose has too, in other colours and cloth.

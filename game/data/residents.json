@@ -422,8 +422,8 @@
 			"waiting": true,
 			"look": {"body": "human_m", "head": "chum", "stains": true, "cloth": {"outer": "5b5546", "under": "7d735c", "third": "443e35"}}
 		},
-		"tibb": {
-			"title": "Tibb",
+		"tollbrother": {
+			"title": "Tibb  ·  Chum’s brother",
 			"waiting": true,
 			"look": {"body": "child_m", "head": "tibb", "mends": true, "cloth": {"outer": "46545a", "under": "8f7a5a", "third": "4b4037"}}
 		}
