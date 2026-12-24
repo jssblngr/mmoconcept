@@ -23,11 +23,12 @@ def mended(c, tint):
 BODY = dict(
     title="the Elf man",
     eyes=(.0, 1.775, -.132),             # between the eyeballs, on the worked head
-    neck=(.0, -.027, .049),              # middle of the collar (x, z) and how thick the neck is, on the figure
+    neck=(.0, -.040, .044),              # middle of the collar (x, z) and how thick the neck is, on the figure
     over=.0,
     rest={"Chest": (0, 1.14123, .00287), "Head": (0, 1.64562, .02337)},
     cut=cut,
     mended=mended,
+    fold=dict(turns=(84, 276), low=1.602, top=1.655, out=.010, wool=(1, (-.055, -.005), (1.14, 1.21))),
     scraps=1.60,
     tall=1.88,
     ear=(93, .142, .92, .9, 0),          # the painted ears' root, which the hair is cut round (hair_heads.py gives none)
@@ -37,7 +38,7 @@ BODY = dict(
 )
 
 # His skull is broad at the temples, where every face must meet it, and his neck comes forward out of a high collar.
-MEET = [((6.0, 1.3, -3.4), 1.9, (.55, 0, .2)), ((0, -13.0, -13.0), 3.2, (0, 0, 1.6)), ((3.5, -13.0, -11.5), 2.6, (-.3, 0, 1.0))]
+MEET = [((6.0, 1.3, -3.4), 1.9, (.55, 0, .2)), ((0, -13.0, -13.0), 3.2, (0, 0, 1.6)), ((3.5, -13.0, -11.5), 2.6, (-.3, 0, 1.0)), ((0, -18.6, -13), 4.0, (0, -2.6, 0))]
 
 # Red and yellow (Lab a, b) in the dark, middle and light parts of the painted Elf man's face.
 GOLD = ((14, 21), (18, 26), (15, 22))
@@ -46,17 +47,17 @@ PEOPLE = {
     # The man of the painting, set upright: straight dark brows, hollow cheeks, and a look that has not decided about you.
     1: person(
         "The man of the painting",
-        "male", KIND, {"head/head-oval": .1, "head/head-rectangular": .15, "cheek/{}-cheek-bones-incr": 1.0, "cheek/{}-cheek-volume-decr": .4, "cheek/{}-cheek-inner-decr": .3, "chin/chin-prominent-incr": .5, "chin/chin-width-decr": .05, "chin/chin-bones-incr": .4, "chin/chin-height-decr": .55, "head/head-scale-vert-decr": .15,
-                 "nose/nose-scale-vert-decr": .25, "nose/nose-trans-up": .2, "mouth/mouth-trans-up": .35, "nose/nose-width2-decr": .2, "nose/nose-width3-decr": .25, "nose/nose-point-width-decr": .2, "nose/nose-hump-incr": .3, "nose/nose-scale-depth-incr": .35,
-                 "eyes/{}-eye-scale-incr": .3, "eyes/{}-eye-trans-out": .2, "eyes/{}-eye-corner2-up": .25, "eyes/{}-eye-eyefold-down": .5, "eyebrows/eyebrows-trans-down": .55, "eyebrows/eyebrows-trans-forward": .2,
-                 "mouth/mouth-upperlip-volume-decr": .05, "mouth/mouth-lowerlip-volume-incr": .1, "mouth/mouth-cupidsbow-incr": .5, "mouth/mouth-scale-horiz-incr": .05,
+        "male", KIND, {"head/head-oval": .4, "cheek/{}-cheek-bones-incr": 1.0, "cheek/{}-cheek-volume-decr": .1, "cheek/{}-cheek-inner-decr": .1, "chin/chin-prominent-incr": .5, "chin/chin-width-decr": .7, "chin/chin-triangle": .2, "chin/chin-bones-incr": .15, "chin/chin-height-decr": .05, "head/head-scale-vert-decr": .15,
+                 "nose/nose-scale-vert-decr": .25, "nose/nose-trans-up": .2, "mouth/mouth-trans-up": .35, "nose/nose-width1-decr": .15, "nose/nose-width2-decr": .35, "nose/nose-width3-decr": .5, "nose/nose-point-width-decr": .55, "nose/nose-volume-decr": .35, "nose/nose-hump-incr": .25, "nose/nose-scale-depth-incr": .15,
+                 "eyes/{}-eye-scale-incr": .75, "eyes/{}-eye-trans-out": .3, "eyes/{}-eye-corner2-up": .25, "eyes/{}-eye-eyefold-down": .5, "eyebrows/eyebrows-trans-down": .55, "eyebrows/eyebrows-trans-forward": .2,
+                 "mouth/mouth-upperlip-volume-decr": .05, "mouth/mouth-lowerlip-volume-incr": .3, "mouth/mouth-cupidsbow-incr": .5, "mouth/mouth-scale-horiz-decr": .05,
                  "asym/asym-brown-1-r": .3, "asym/asym-mouth-1-l": .25, "asym/asym-nose-3-l": .25, "asym/asym-eye-2-r": .25},
-        {"mouth-corner-puller": .05, "eye-{}-slit": .28, "eyebrows-{}-down": .15},
-        MEET + [((4.6, -5.9, -.4), 1.8, (-.3, 0, -.15)), ((4.7, -7.4, -1.6), 2.0, (-.3, 0, 0))],
-        people={"caucasian": 1.0}, age=.15, muscle=.62, weight=.32, drop=.1040, shut=.05, folds="firm", deep=1.1,
-        skin=dict(base=(.80, .585, .45), like="human_m_3", blush=.75, hair=(.70, .67, .62), scalp=.30, stubble=(.45, .37, .31), crease=(.70, .50, .42), upper=(.60, .345, .29), lower=(.69, .42, .36), wet=(.68, .36, .32), mottle=.04),
-        brows=dict(like="human_m_2", col=(.16, .115, .09), vary=.04, n=1150, thick=1.05, up=-.32, soft=.65, long=.65), stubble=(3000, .11, .3), shadow=.05,
-        lash=(.09, .06, .045), iris=((.16, .15, .09), (.44, .42, .27)), white=(.75, .70, .64), glint=-.06, bright=.515, warm=GOLD, own=dict(style=3, tint="a59c92")),
+        {"mouth-corner-puller": .16, "eye-{}-slit": .18, "eyebrows-{}-down": .1},
+        MEET + [((4.7, -7.2, -1.6), 3.0, (-.6, 0, 0))],
+        people={"caucasian": 1.0}, age=.06, muscle=.56, weight=.32, drop=.1090, shut=.05, folds="young", deep=1.6,
+        skin=dict(base=(.80, .585, .45), like="human_m_3", blush=.6, hair=(.70, .67, .62), scalp=.30, stubble=(.45, .37, .31), crease=(.70, .50, .42), upper=(.60, .345, .29), lower=(.69, .42, .36), wet=(.68, .36, .32), mottle=.03),
+        brows=dict(like="human_m_2", col=(.27, .185, .145), vary=.04, n=1150, thick=.9, up=-.22, soft=.65, long=.65), stubble=(3000, .11, .3), shadow=.05,
+        lash=(.09, .06, .045), iris=((.20, .20, .13), (.54, .55, .38)), white=(.75, .70, .64), glint=-.06, bright=.515, warm=GOLD, own=dict(style=8, tint="a0958a")),
     # Of West African forebears, twenty or so, long as a heron, with a smile that arrives before he does.
     2: person(
         "Of African forebears, about 20",
@@ -83,7 +84,7 @@ PEOPLE = {
         people={"asian": 1.0}, age=.92, muscle=.48, weight=.22, drop=.1130, shut=.10, folds="old", deep=.72, spots=.5, hoary=True, slim=.96,
         skin=dict(base=(.80, .605, .45), like="human_m_2", blush=.55, hair=(.84, .82, .78), stubble=(.82, .80, .77), scalp=.12, beard=.5, crease=(.68, .49, .41), mottle=.05),
         brows=dict(like="human_m_3", col=(.66, .63, .58), n=620, long=1.15, thick=.85, soft=.2), wiry=True, stubble=(1500, .18, .3), shadow=.02,
-        lash=(.17, .12, .10), iris=((.12, .075, .045), (.31, .19, .11)), white=(.78, .73, .66), glint=-.10, bright=.495, warm=WARM["tan"], own=dict(style=9, tint="c9c5bd")),
+        lash=(.17, .12, .10), iris=((.12, .075, .045), (.31, .19, .11)), white=(.78, .73, .66), glint=-.10, bright=.495, warm=WARM["tan"], own=dict(style=9, tint="aaa69e")),
     # Of South Asian forebears, about fifty: broader than most Elves, grey at the temples, patient and kind.
     4: person(
         "Of South Asian forebears, about 50",
