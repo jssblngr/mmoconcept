@@ -31,6 +31,7 @@ static func placed(people: Dictionary) -> Dictionary:
 			person.walking = false
 			person.solid = true
 			person.seated = person.sits
+			person.fallen = false     # only ever Barrow (coach.gd)
 			out[id] = person
 	return out
 
@@ -79,7 +80,7 @@ static func nearest(p: Vector2) -> String:
 	var best := REACH
 	var result := ""
 	for id in near(p,REACH):
-		if PEOPLE[id].apart:
+		if PEOPLE[id].apart or PEOPLE[id].fallen:
 			continue
 		var distance := p.distance_to(PEOPLE[id].place)
 		if distance<best:
@@ -89,4 +90,4 @@ static func nearest(p: Vector2) -> String:
 
 # Close enough to go on talking, even when someone else has come nearer.
 static func within(p: Vector2,id: String) -> bool:
-	return PEOPLE.has(id) and not PEOPLE[id].apart and p.distance_to(PEOPLE[id].place)<LEASH
+	return PEOPLE.has(id) and not PEOPLE[id].apart and not PEOPLE[id].fallen and p.distance_to(PEOPLE[id].place)<LEASH

@@ -11,6 +11,7 @@ static var HELPING: Dictionary = Care.Training.HELPING
 static var MENDING: Dictionary = Care.Training.MENDING
 const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
+const Coach = preload("res://coach.gd")
 const Clock = preload("res://clock.gd")
 const Weather = preload("res://weather.gd")
 const Hands = preload("res://making/hands.gd")
@@ -60,6 +61,7 @@ var clock := Clock.new()
 # is fine and nothing lies on the ground.
 var weather := Weather.new()
 var folk
+var coach                    # Barrow, who is no traveller but may be bitten and raised like one
 # What travellers did lately, for residents to gossip about (voices.gd).
 # Kept in memory only, and only things the whole village could have seen.
 var news := []
@@ -159,6 +161,7 @@ func _init(map,place=false):
 	folk = Folk.new(habitat.motion)
 	folk.clock = clock
 	folk.weather = weather
+	coach = Coach.new(habitat,folk,weather)
 	making = Hands.new(habitat.motion)
 	# Not self: the runner holding the world that holds it would leak both.
 	var here: WeakRef = weakref(self)
@@ -642,6 +645,7 @@ func live():
 		if g.speaker:
 			held[g.speaker] = p
 	folk.step(DT,clock.hour,near,held)
+	coach.step(DT,clock.day,near,held)
 	if tick%3600==0:
 		news = news.filter(func(n): return tick-n.tick<NEWS_TICKS)
 
@@ -674,6 +678,9 @@ func advance(s):
 		if seems<nearest and Encounter.heeds(s,p,f.motion.velocity.length()):
 			nearest = seems
 			choice = who
+	# Barrow is there to be bitten too, but nothing stays up for his sake.
+	if coach.fight and closest>0 and coach.draws(s,nearest):
+		choice = Coach.WHO
 	# Far from every traveller (or with none in the world): asleep.
 	s.asleep = Encounter.sleeps(s,closest)
 	if s.asleep:
@@ -683,15 +690,19 @@ func advance(s):
 	if not s.alert or s.quarry!=choice or tick>s.intercept_until:
 		s.intercept = ""
 	if taunter:
-		if choice and choice==s.quarry and taunter!=choice and people[choice].peer:
+		if choice and choice==s.quarry and taunter!=choice and soul(choice).peer:
 			s.intercept = taunter
 			s.intercept_until = tick+180
 		choice = taunter
 	s.quarry = choice
-	var owner = habitat if choice=="" else people[choice].fight
+	var owner = habitat if choice=="" else soul(choice).fight
 	owner.advance_creature(s,DT)
 	if owner.cries:
 		pass_on(owner)
+
+# A traveller, or Barrow while he is about. Null for anybody else.
+func soul(who: String):
+	return coach if who==Coach.WHO and coach.fight else people.get(who)
 
 # What was heard by more than whoever a creature is after (encounter.gd cries).
 func pass_on(owner):
@@ -752,13 +763,15 @@ func award(s,finisher):
 	for who in had:
 		gains[who] = roundi(people[who].book.gain_for(s.definition)*taught*had[who])
 	for who in s.felled:
-		if people.has(who) and people[who].fight.player.health<=0:
-			people[who].fall = {"kind":s.definition,"taught":taught,"blow":s.felled[who],"had":had}
+		var g = soul(who)
+		if g and g.fight.player.health<=0:
+			g.fall = {"kind":s.definition,"taught":taught,"blow":s.felled[who],"had":had}
 	for who in s.bites:
-		if people.has(who) and people[who].fight.player.health>0 and tick-s.bites[who].tick<=600:
-			var kept: Array = people[who].sores.filter(fresh_sore)
+		var g = soul(who)
+		if g and g.fight.player.health>0 and tick-s.bites[who].tick<=600:
+			var kept: Array = g.sores.filter(fresh_sore)
 			kept.append({"kind":s.definition,"taught":taught,"had":had,"aid":s.bites[who].aid.duplicate(),"tick":tick})
-			people[who].sores = kept
+			g.sores = kept
 	for who in s.efforts:
 		if not people.has(who):
 			continue
@@ -795,7 +808,7 @@ func award(s,finisher):
 static func raise_part(g: Guest,kind: Dictionary,blow: float) -> float:
 	return Care.raise_worth(blow)*(1.0 if g.fight.player.raise_depth+1e-9>=blow else g.book.grasp_of(kind))
 
-func credit_raise(helpers: Array,patient: Guest):
+func credit_raise(helpers: Array,patient):
 	for s in patient.fight.spiders:
 		if s.health>0 and s.felled.has(patient.who):
 			for g in helpers:
@@ -990,9 +1003,11 @@ func step():
 			if hp>f.player.health:
 				g.dirty = true
 				draw.note(who,f.motion.point)
+	coach.suffer(tick,awake)
 	for s in awake:
 		if s.swept:
 			s.swept = false
+			coach.brushed(s,tick)
 			for who in people:
 				var hp: float = people[who].fight.player.health
 				people[who].fight.brushed(s,who,tick)
@@ -1143,21 +1158,27 @@ func kindle():
 # together, and the band the fallen (and those near) are shown.
 const HELP_NEAR := 24.0
 func helpers():
+	if coach.fight and coach.lies():
+		coach.fight.player.help = Care.combined(hands_near(coach.fight))
 	for g in people.values():
 		var p = g.fight.player
 		if p.health>0:
 			p.help = 0.0
 			p.fall = 0
 			continue
-		var reaches := []
-		for other in people.values():
-			if other!=g and other.peer and other.fight.care.equipped(other.book) and g.fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(g.fight.motion.point)<=HELP_NEAR:
-				reaches.append(other.fight.player.raise_depth)
-		p.help = Care.combined(reaches)
+		p.help = Care.combined(hands_near(g.fight))
 		var band: int = Care.band(p)
 		if band!=p.fall and g.peer:
 			g.fight.log_event(Care.RAISING.wait if band==1 else Care.RAISING.alone)
 		p.fall = band
+
+# How deep each Healer near somebody who lies there could reach.
+func hands_near(fight) -> Array:
+	var reaches := []
+	for other in people.values():
+		if other.fight!=fight and other.peer and other.fight.care.equipped(other.book) and fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(fight.motion.point)<=HELP_NEAR:
+			reaches.append(other.fight.player.raise_depth)
+	return reaches
 
 func offer(g: Guest):
 	var f = g.fight
@@ -1165,6 +1186,8 @@ func offer(g: Guest):
 	for other in people.values():
 		if other!=g and other.peer:
 			patients.append(other.fight)
+	if coach.fight:
+		patients.append(coach.fight)
 	if f.care.practice_patient:
 		patients.append(f.care.practice_patient)
 	var patient = f.care.press(g.book,g.direction,g.active,patients,DT)
@@ -1174,11 +1197,11 @@ func offer(g: Guest):
 	# Save both sides of a raise immediately.
 	var raised: bool = f.care.raised
 	g.dirty = g.dirty or raised
-	for other in people.values():
+	for other in people.values()+([coach] if coach.fight else []):
 		if other.fight==patient:
 			other.dirty = other.dirty or raised
 			if raised:
-				remember("raised",{"who":other.who,"helper":g.who})
+				remember("raised",{"who":Coach.NAME if other==coach else other.who,"helper":g.who})
 				var lifters := people.values().filter(func(h): return h.peer and h.fight.get_instance_id() in f.care.lifted)
 				for h in lifters:
 					draw.note(h.who,other.fight.motion.point)
@@ -1191,7 +1214,7 @@ func offer(g: Guest):
 
 # Spend each point restored once. Close a substantial wound after eight
 # effective Health, crediting each helper who supplied at least half.
-func credit_aid(helper: Guest,patient: Guest,amount: float):
+func credit_aid(helper: Guest,patient,amount: float):
 	if amount>0:
 		draw.note(helper.who,patient.fight.motion.point)
 	var note: Array = helper.mended.get(patient.who,[tick,0.0])
@@ -1232,7 +1255,7 @@ func fresh_sore(sore: Dictionary) -> bool:
 # friend hurt. The rest is as in a fight and as with a raise: eight Health
 # close a wound, each point counts once, and a creature never pays anybody
 # more than one lesson in all, whether for blows, mending or raising.
-func credit_sores(patient: Guest,helper: Guest,amount: float,full: bool):
+func credit_sores(patient,helper: Guest,amount: float,full: bool):
 	var learned := {}
 	for sore in patient.sores.duplicate():
 		if not fresh_sore(sore):
@@ -1343,7 +1366,7 @@ func snapshot(viewer: Guest = null) -> Array:
 	var residents := []
 	for id in Residents.near(centre,sqrt(reach)) if viewer else Residents.PEOPLE.keys():
 		var r: Dictionary = Residents.PEOPLE[id]
-		residents.append([id,r.place,r.heading,r.walking,r.solid,r.get("seated",false)])
+		residents.append([id,r.place,r.heading,r.walking,r.solid,r.get("seated",false),r.get("fallen",false),r.get("hurt",false),r.get("mending",false)])
 	return [tick,players,beasts,piles,sella_glow,present,lagoon.open,clock.hour,residents,clock.moon,finds,shown,
 		glass.state() if glass.present() and (not viewer or glass.centre.distance_squared_to(centre)<Sunglass.SEEN*Sunglass.SEEN) and glass.busy() else [],
 		pool.eggs if pool.eggs>0 and (not viewer or pool.within(centre,INTEREST)) else 0.0]

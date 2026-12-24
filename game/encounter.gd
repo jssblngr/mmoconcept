@@ -308,6 +308,9 @@ var invincible := false
 # Turning on the spot, and a bow (archery.gd). Null for the habitat's own, and
 # in tests that do not ask for one.
 var archery
+# Solo only: Barrow (coach.gd), whom a creature may take for a traveller. The server
+# chooses for each creature itself (world.gd advance).
+var ward = null
 var motion: Motion
 var engaged: Creature
 var events: Array[String] = []
@@ -1326,6 +1329,20 @@ func step(heading: Vector2, active: bool, dt: float):
 		archery.advance(self,dt)
 	strike()
 	retaliate()
+	if ward:
+		ward.suffer(0)
+
+# Whom a creature is about: the hero, or Barrow.
+func minded(s: Creature):
+	var here := motion.storey==0
+	var mine: bool = here and s.alert and s.quarry!=ward.WHO and keeps(s,motion.point)
+	var near := s.point.distance_to(motion.point) if here and heeds(s,motion.point,motion.velocity.length()) else INF
+	if not mine and ward.draws(s,near):
+		s.quarry = ward.WHO
+		return ward.fight
+	if s.quarry==ward.WHO:
+		s.quarry = ""
+	return self
 
 func prepare(heading: Vector2,active: bool,dt: float) -> Vector2:
 	_move(heading,active,dt)
@@ -1363,7 +1380,11 @@ func contact(intent: Vector2,dt: float,advance:=false,nearby=null):
 			s.asleep = sleeps(s,direction.length())
 			if s.asleep:
 				continue
-			advance_creature(s,dt)
+			var owner = minded(s) if ward and ward.fight else self
+			owner.advance_creature(s,dt)
+			if owner!=self and owner.cries:
+				cries.append_array(owner.cries)
+				owner.cries.clear()
 			direction = s.point-motion.point
 		if motion.storey!=0:
 			continue
@@ -1419,8 +1440,8 @@ func strike(who:="",tick:=0):
 		else:
 			if who:
 				target.contributors[who] = tick
-				if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
-					target.quarry = who
+			if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
+				target.quarry = who
 			var damage := 2 if opening or rng_double(target) else 1
 			target.health = maxi(0,target.health-damage)
 			target.flash = .16

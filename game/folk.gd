@@ -101,6 +101,8 @@ var _seen_from := []
 # places for ever, and looking for a long way costs far more than walking it.
 var ways := {}
 var told := {}               # how a talk began -> seconds until it may come again
+# Whatever else stands about (coach.gd), as circles.
+var extra: Array[Vector3] = []
 var _script := []             # lines of an exchange still to come: [delay, id, line]
 
 func _init(map):
@@ -108,6 +110,8 @@ func _init(map):
 	rng.randomize()
 	spots = ROUTINES.get("spots",{})
 	for id in Residents.PEOPLE:
+		if Residents.PEOPLE[id].drives:
+			continue             # he has a way of his own (coach.gd)
 		var life := Life.new()
 		life.id = id
 		life.person = Residents.PEOPLE[id]
@@ -449,6 +453,7 @@ func solidify():
 			life.person.solid = true
 		if life.person.solid:
 			motion.bodies.append(Vector3(life.person.place.x,life.person.place.y,SOLID))
+	motion.bodies.append_array(extra)
 
 func set_off(life: Life):
 	var routine: Dictionary = life.hours[life.hour_entry] if life.hour_entry>=0 else {}

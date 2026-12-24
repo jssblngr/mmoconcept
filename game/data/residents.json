@@ -472,9 +472,17 @@
 		},
 		"carrier": {
 			"title": "Barrow  ·  Drives the coach",
-			"waiting": true,
+			"drives": true,
+			"place": [1338, 3928],
 			"size": [1.06, 1.0, 1.08],
-			"look": {"body": "zo_m", "face": 2, "skin": 7, "tone": 3, "beard": 15, "stains": true, "mends": true, "cloth": {"outer": "8a6a2c", "under": "5a6468", "third": "4c4133"}, "hat": ["straw", "a98c50", "5a3d2a"]}
+			"look": {"body": "zo_m", "face": 2, "skin": 7, "tone": 3, "beard": 15, "stains": true, "mends": true, "cloth": {"outer": "8a6a2c", "under": "5a6468", "third": "4c4133"}, "hat": ["straw", "a98c50", "5a3d2a"]},
+			"hello": "You may get on if there is room. There is not. That is a barrel’s seat.",
+			"topics": {
+				"What are you carrying?": "I am not carrying. I am driving. They got on at the pier. It is a long way for somebody with no legs.",
+				"Isn’t that rope?": "That is a family of rope. They are travelling together.",
+				"Does anybody come back?": "One did. He lay down the whole way. He was very tired. The others must be happy there. I would like one of them to say so.",
+				"Where’s your horse?": "I had one. It kept looking at them. They did not like it."
+			}
 		}
 	}
 }

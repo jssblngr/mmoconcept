@@ -60,6 +60,8 @@ const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
+const Coach = preload("res://coach.gd")
+const Haul = preload("res://haul.gd")
 var neighbors := preload("res://neighbors.gd").new()
 # The way over the lagoon: solo play works it out, online the server says.
 const Lagoon = preload("res://lagoon.gd")
@@ -101,6 +103,7 @@ var sea          # sea.gd, tide, swell and what floats. Not on the server.
 # places the server sends. The server has its own (world.gd).
 var folk
 var muse         # muse.gd, open questions in solo play. Online the server asks.
+var coach        # coach.gd, Barrow. Solo only: online the server has him
 var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
 # The passage from the mainland (0.58, voyage/voyage.gd): while a new traveller
 # is aboard ship it stands in for everything below. Never on the server.
@@ -171,6 +174,11 @@ func _ready():
 		folk.weather = weather
 		if not net and get_tree().current_scene==self:
 			folk.start(clock.hour)
+		if not net:
+			coach = Coach.new(fight,folk,weather)
+			fight.ward = coach
+			if get_tree().current_scene==self:
+				coach.short = Haul.read(Vault.read_json("user://"+Coach.FILE))
 		murmurs = preload("res://murmurs.gd").new()
 		add_child(murmurs)
 		murmurs.build(self)
@@ -1060,9 +1068,9 @@ func _physics_process(dt: float):
 		if motion.point!=before:
 			book.walks.tread(motion.point)
 		var damaged: bool = hp>fight.player.health
-		if fight.care.self_active or fight.care.practice_patient:
-			var patient = fight.care.practice_patient
-			fight.care.press(book,heading,following,[patient] if patient else [],dt)
+		var patients := [fight.care.practice_patient,coach.fight if coach else null].filter(func(f): return f!=null)
+		if fight.care.self_active or patients:
+			fight.care.press(book,heading,following,patients,dt)
 		recover(dt)
 		save_clock += dt
 		dirty = dirty or spirit!=fight.player.spirit or before!=motion.point or hp!=fight.player.health or balance!=fight.player.balance or facing!=fight.player.facing
@@ -1146,7 +1154,12 @@ func work(key: String):
 func live(dt: float):
 	if not folk or not folk.active:
 		return
-	folk.step(dt,clock.hour,[motion.point] if fight.player.health>0 and motion.storey==0 else [],{talk.speaker:motion.point} if talk.visible else {})
+	var near := [motion.point] if fight.player.health>0 and motion.storey==0 else []
+	var held := {talk.speaker:motion.point} if talk.visible else {}
+	folk.step(dt,clock.hour,near,held)
+	coach.step(dt,clock.day,near,held)
+	if coach.changed and get_tree().current_scene==self:
+		coach.changed = not Vault.write_json("user://"+Coach.FILE,coach.short)
 	for line in folk.said:
 		if not Needs.settled(book,line,today()):
 			murmurs.say(line[0],line[1])
@@ -1167,7 +1180,13 @@ func settle_folk(rows: Array):
 		person.walking = r[3]
 		person.solid = r[4]
 		person["seated"] = r.size()>5 and r[5]
-		if r[4]:
+		if person.drives:
+			person["fallen"] = r.size()>6 and r[6]
+			person["hurt"] = r.size()>7 and r[7]
+			person["mending"] = r.size()>8 and r[8]
+			if r[4]:
+				motion.bodies.append_array(Haul.bulk(r[1],r[2]))
+		elif r[4]:
 			motion.bodies.append(Vector3(r[1].x,r[1].y,folk.SOLID))
 	for id in Residents.near(motion.point,World.INTEREST-5):
 		if not seen.has(id):

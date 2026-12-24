@@ -501,7 +501,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","place","size","hello","topics","look","wears","kit","waiting","apart","sits","shivers"],where)
+		c.only(d,["title","place","size","hello","topics","look","wears","kit","waiting","apart","sits","shivers","drives"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
 		# Made, but not in the world yet: no place and nothing to say (residents.gd placed()).
@@ -517,7 +517,8 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 			person["place"] = c.point(d,"place",where)
 		var size: Array = c.numbers(d,"size",3,where) if d.has("size") else [1,1,1]
 		person["size"] = Vector3(size[0],size[1],size[2]) if size.size()==3 else Vector3.ONE
-		for key in ["sits","shivers"]:
+		# drives: on the road by the clock, and none of folk.gd's (coach.gd).
+		for key in ["sits","shivers","drives"]:
 			person[key] = d.get(key,false)
 			if not person[key] is bool:
 				c.wrong(where,key,"true or false",person[key])

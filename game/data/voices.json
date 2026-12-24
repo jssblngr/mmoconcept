@@ -15,6 +15,10 @@
 		"Say that again another day. I wasn’t listening, and I’m sorry."
 	],
 	"greetings": {
+		"carrier": {
+			"any": ["Walk beside us, if you like. They enjoy a new face.", "You again. They have been asking after you. One of them. Nearly.", "Good. Somebody who talks back."],
+			"hurt": ["You are bleeding. Not on the blankets, please. She is new.", "Sit down. Not there. That is taken."]
+		},
 		"chum": {
 			"any": [
 				"Come about the position? It’s taken. It’s me.",
