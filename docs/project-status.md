@@ -6,11 +6,12 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
 
-**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** This is the first of four steps: colours, patterns, markings, head sizes and the mirror. Version `0.60.0`, protocol 52, archive 16, tile check `b6f69e722c06`. **Host and players update together.** It includes the weather of 0.59. Once 0.60 has saved a traveller, 0.59 can't open them.
+**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It has the colours, patterns, markings, head sizes, hair and crests, the first eighteen new faces, and the mirror to choose them in. Beards and the other faces come next. Version `0.60.0`, protocol 53, archive 16, tile check `b6f69e722c06`. **Host and players update together.** It includes the weather of 0.59 and the running of 0.59.1. Once 0.60 has saved a traveller, 0.59 can't open them.
 
-![Four of the mirror's pages](art/looks/mirror.jpg)
+![The mirror's two pages: a Dwarf, a Human and two Thoom](art/looks/hair/mirror.jpg)
 
 - **After the haircut you are turned to the mirror.** It shows you up close, and at the size others see you. Choose by clicking or with the arrow keys, **R** for a surprise, **E** when it is you. Until you go ashore you can sit down again.
+- **Hair by picture.** Nine styles from cropped to long for each people and sex with hair (seven for the Zo man), and the one they came with. Each takes any of 18 colours, goes under a hood, and [moves](art/looks/hair/travellers.jpg) when you walk. **Thoom** choose a crest, or none.
 - **[All seven peoples](art/looks/people.jpg)** choose skin and eyes, and hair colour if they have hair. The Dwarf man's beard can differ from his hair.
 - **[Fen](art/looks/patterns.jpg)** have 17 coats and eight patterns. **Thoom** have 15 skins, eight kinds of markings, a colour for those and one for the crest.
 - **Heads.** Thoom men 86% of what they were, both Fen 122%.
@@ -23,25 +24,54 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Without the copy that traveller can't go back to `main`.
 1. In GitHub Desktop fetch, choose the branch `claude/zealous-hamilton-fny8lc` and pull. Open Godot, let the import finish and press **F5**.
 2. Press **N** to sail in again. Take a washroom, and tell somebody in the mess you are one of theirs.
-3. See Plash. Try every row, the surprise, a drag round the back, and **F** to step back. Is the small picture enough to judge by?
+3. See Plash. Try every row on both pages, the surprise, a drag round the back, and **F** to step back. Is the small picture enough to judge by?
 4. Talk to her again and sit down once more. Then put the cloak back on, become a Fen or a Thoom, and go back to her.
-5. On deck, look at yourself at the usual distance and at the closest. Then land, and open the satchel (**I**).
+5. Choose long hair. On deck, run, stop and turn, and raise your hood (**H**). Look at yourself at the usual distance and at the closest. Then land, and open the satchel (**I**).
 
-**To judge.** Which colours are too strong, or missing? Are the heads the right size? Is the first turn to the mirror quick, or is there a pause?
+**To judge.** Which colours are too strong, or missing? Are the heads the right size? Is the first turn to the mirror quick, or is there a pause? Which hairstyles would you never pick, and which is missing? Does long hair move too much, or too little?
 
-**[New faces](art/looks/faces/README.md) are in the mirror**, on the branch `claude/looks-faces-human-m`, which includes all of the above: three for the Human man, and five each for the Halfling man and woman. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now. Then that the women's necks were "crooked": their heads now stand straight over the collar. Of the faces: "face quality is great though!!"
+**[New faces](art/looks/faces/README.md) are in the mirror**: three for the Human man, and five each for the Halfling man, the Halfling woman and the Dwarf woman. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now. Then that the women's necks were "crooked": their heads now stand straight over the collar. Of the faces: "face quality is great though!!" The Dwarf women were made after that, overnight, and the creator has not seen them.
 
 **To judge on the Mac.** Do they belong beside the painted people? Which of the ten would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
 
-**Not in this step.** Hairstyles and crests are being made in a session of their own. Beards, a barber ashore and villagers using the same colours come after the creator has looked.
+**Being made now,** each in a session of its own: faces for the Human woman, the Elves and the Zo, then the Human man's last two.
+
+**Not in this step.** Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 
 [Why](decisions.md#060--plashs-mirror) · [How it works](looks.md) · [Checks](playtesting.md#060--plashs-mirror)
+
+## 0.59.1 · Keep running · 24 December
+
+**Creator direction.** "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement." A conversation may close by itself when you stray, "and you keep moving". And "run up behind another player, pull them to swap positions, and keep right on truckin'!"
+
+**On `main` for playtest** since 24 December, at the creator's word, before anybody had played it. Version `0.59.1`, protocol 52, tile check still `b6f69e722c06`, archive still 15. **Host and players update together,** because the server was stopping you too.
+
+- **No key stops you.** Pages, picking up, setting down, talking, torch, bow, moonstone and the camera angle all leave you running. A click stops you, and so does **Esc** with nothing open.
+- **E talks in passing.** The conversation closes by itself 6 metres off, a little over a second at a full run. Click once to stop and stay with them. Clicking on somebody stops you and speaks to them.
+- **P at a run.** You change places without losing any speed, and the other person goes on as they were.
+- **The pointer on an open page or a conversation doesn't steer.** You hold the way you were going until it comes off again. Over the map it still steers.
+- **Resting, working and the System window still stop you.** You do those standing. So do the two solo test panels, **F9** and **W**.
+- **Mended on the way:** online, **E** at the font while still running often did nothing, because steering already on its way cancelled the rest.
+- **The same aboard the Marigold.**
+
+**Mac playtest route (about 6 minutes).** Solo first, then with a friend or a second window.
+1. Pull `main` in GitHub Desktop. Open Godot, let the import finish and press **F5**.
+2. Run along the street in Pebblewick. Press **I**, **C** and **L** on the way, then move the pointer onto the satchel and click something. Do you keep your line? Does the moment when the pointer crosses the screen bother you?
+3. Run past Nib and press **E**. Read what you can. Do it again and click once to stay.
+4. Kill a rat and press **E** as you run over what it left.
+5. Online, run up behind your friend and press **P**. Try it while they stand, while they walk the same way, and in a doorway.
+
+**To judge.** Is 6 metres right for a conversation? Is holding your course while you point at the satchel better than turning toward it? Is running past people with P friendly, or pushy?
+
+[Why](decisions.md#0591--keep-running) · [How it works](technical-architecture.md#0591--hands-and-feet) · [Checks](playtesting.md#0591--keep-running)
 
 ## 0.59 · Seasons, weather and the turning sky · 24 December
 
 **Creator direction.** Months measured by the moon, each with its zodiac figure, as in Clan Lord. The figures stand in the night sky, never explained, for a scholar to work out. Snow north of Saint Jonn's Bridge and not south of it, lying all winter from Crosswind north and on high ground. Snow is slow, slides, and shuts the steepest slopes. Rain is bad for torches and snow isn't. Northern lakes freeze over for a short time. Weather is random, the server's, and the same for everyone. Then: the stars "as accurate as possible" by the hour, month and year; footprints; snow that packs down where people walk; lakes "super slippery with lots of inertia".
 
 **On `main` for playtest** since 24 December, at the creator's word, before anybody had played it. Version `0.59.0`, protocol 51, archive 15, tile check `b6f69e722c06`. Host and players update together. Saves don't change.
+
+**Later the same day,** after the creator had played it: spring buds, the rescue when a lake thaws, and two horizon stops on F9. Still 0.59.0 and protocol 51, so it plays with any other 0.59.0. A server needs it for the rescue.
 
 ![Autumn, a snowstorm by Cedarhearth, a path trodden in the snow, and the first midnight of winter](art/seasons.jpg)
 
@@ -56,7 +86,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 
 - **The sky** is one sphere turning about a fixed point in the north: 15° an hour, about 1° further each night, one figure further each month, and exactly back after a year. At midnight on a month's first night its figure stands upright in the usual view. The same one opens every winter. Seen from high ground that falls away to the north, on a dark clear night, by standing still.
 - **Clouds** cast shadows that cross the land. Everyone sees the same ones.
-- **Leaves** turn and fall everywhere. Grass goes to straw.
+- **Leaves** turn and fall everywhere. Grass goes to straw. In spring the trees [bud before they leaf](art/spring.jpg): only buds in the first month, small bright leaves in the second, full leaf by the third. Spruce and pine stay green all year.
 - **Snow** slows, slides and shuts steep slopes. Roads are never closed.
 - **Footprints** last about four minutes. Walking the same line packs the snow, and a trodden path is nearly a fifth quicker at 40 cm. Everybody shares it. New snow fills it.
 - **Bare lake ice** slides you 12 metres after you let go. On grass it is 1.6.
@@ -66,15 +96,20 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 
 **The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
 
-**Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
-1. Pull `main` in GitHub Desktop. Let Godot import, press **F5**, then **W**.
-2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
-3. *Centaur · autumn*, then walk into any wood. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
-4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
-5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round.
-6. *Ruknee · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
+**When a lake thaws,** whoever is out on it is brought to the nearest mainland, never an islet, however wide the lake. Whoever walked to an island over the ice is brought off it too. Both work awake, or at the next login, with a line that doesn't say who did it.
 
-**To judge.** The frame rate in a snowstorm. Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain? Do the rain, wind and snow steps sound right? Nobody has heard them.
+**Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
+1. Pull in GitHub Desktop. Let Godot import, press **F5**, then **W**.
+2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
+3. *Rat · spring*, then **F9**, *The Southern Forest*: buds. *Cat · spring*: first leaves. *Centaur · autumn*: colours. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
+4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
+5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round. Far out, choose *Cold: As it comes*. Do it again and quit the game out there instead, then start it.
+6. *Ruknee · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
+7. For a horizon by day: **F9**, *The bluff over the cove* or *The sea from the North Moor*, and stand still.
+
+**Played by the creator on the M1 Air,** 24 December: performance is "still great", and rain, wind and snow "all sound great". Spring had full-sized leaves too early, which is changed above and not yet seen by the creator.
+
+**Still to judge.** Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain?
 
 [Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
 

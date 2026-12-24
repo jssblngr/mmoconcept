@@ -24,6 +24,7 @@ import face_mesh as M
 import face_paint as K
 import face_shape as S
 from face_bodies import BODIES, body_of, measured
+from face_ears import leaf
 from face_skin import Surface
 from face_skull import TURN, Skull, axis, flat, ray
 from scipy.spatial import cKDTree
@@ -151,7 +152,7 @@ def eased(name, coarse, s):
     move = way * (skull.radius(az, rho) - .0004 - r)[:, None]
     hair = (into > .1) & (ear > 1.3)
     face = (c[:, 2] > -3.6) & (c[:, 1] < 1.2) | (c[:, 1] < -9.5) & ~hair
-    whole = np.zeros(n, bool)
+    whole, most = np.zeros(n, bool), BODIES[body_of(name)].get("slide", .012)       # how far an ear may go to meet the hair
     for side in (-1, 1):
         mine = (ear < .12) & (np.sign(g[:, 0] - skull.C[0]) == side)
         root = mine & (ear > .02) if (mine & (ear > .02)).sum() > 6 else mine
@@ -162,7 +163,7 @@ def eased(name, coarse, s):
         turn = np.radians(skull.ear[0] + EAR_BACK)
         rr = np.hypot(at[0] + across - goal[0], at[2] - goal[2])
         goal = goal + rr * np.array([np.sin(turn) * side, 0, -np.cos(turn)])
-        slide = np.clip(goal - at, -.012, .012) * [0, 1, 1]
+        slide = np.clip(goal - at, -most, most) * [0, 1, 1]
         print("ear moves in %.1f mm, slides %.1f up, %.1f back" % (-across * side * 1000, slide[1] * 1000, slide[2] * 1000))
         move[mine] = slide + [across, 0, 0]
         whole |= mine
@@ -175,7 +176,19 @@ def eased(name, coarse, s):
     free = np.nonzero(~held)[0]
     held = np.nonzero(held)[0]
     move[free] = spsolve(a[free][:, free].tocsc(), -(a[free][:, held] @ move[held]))
-    return coarse + move / (s * np.array([-1, 1, -1.]))
+    return long_ears(name, coarse + move / (s * np.array([-1, 1, -1.])))
+
+
+def long_ears(name, p):
+    """A body whose ears are long like a leaf ("leaf" in BODY, or a person's own) has them drawn out where they stand."""
+    how = {**BODIES[body_of(name)].get("leaf", {}), **H.trait(name, "leaf", {})}
+    if not how:
+        return p
+    L, e = M.build(), np.zeros(20000)
+    for side in "lr":
+        i, d = S.target("ears/%s-ear-wing-incr" % side)
+        e[i] = np.linalg.norm(d, axis=1)
+    return leaf(L["canon"], L["quads"], p, e[L["use"]] > .012, **how)
 
 
 def seat(name, p, c, s):
@@ -879,7 +892,7 @@ def game(name):
     tan = tan.copy()
     tan[..., :3] *= turn
     OUT.mkdir(parents=True, exist_ok=True)
-    write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head, BODIES[body_of(name)]["rest"])
+    write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head, BODIES[body_of(name)]["rest"], tucked(name, v, len(V[0]), z["p"], s))
     cv2.imwrite(str(OUT / (name + "_relief.jpg")), (np.clip(relief, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
     cv2.imwrite(str(OUT / (name + "_color.jpg")), cv2.imread(str(M.CACHE / name / "color.png")), [cv2.IMWRITE_JPEG_QUALITY, 93])
     was = json.loads((M.CACHE / name / "was.json").read_text())
@@ -888,6 +901,21 @@ def game(name):
     known(name, dict(was, hands=was["skin"], **H.trait(name, "own", {}), **({"hang": hang(name).round(5).ravel().tolist()} if "neck" in BODIES[body_of(name)] else {})))
     cv2.imwrite(str(OUT / (name + "_look.png")), cv2.imread(str(M.CACHE / name / "parts_small.png"), -1), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     say("%d triangles in all" % len(f))
+
+
+def tucked(name, v, skin, fine, s):
+    """How far each place goes when a hood is raised: the ears lie flat against the head, and the scalp draws in."""
+    k = skull_of(name)
+    g = to_game(name, v, s)
+    az, rho, r = flat(g, k.C)
+    o, way = ray(az, rho, k.C)
+    flat_ = k.radius(az, rho) + .002
+    c = nearest(v[:skin], fine, F.fine(M.build()["canon"], "canon")[0])
+    ear = ears(c)
+    on = np.r_[1 - F.step(ear, 0, .9), np.zeros(len(v) - skin)]
+    # The scalp gives a little too, and the skin above and behind the ear with it.
+    give = .008 * np.maximum(F.step(k.under(g), -.3, 1.2), np.r_[F.step(2.6 - ear, 0, 1.2) * F.step(c[:, 1], -1.5, 1), np.zeros(len(v) - skin)])
+    return -way * ((np.maximum(r - flat_, 0) * .85 * on + give * (1 - .5 * on)) * k.scale)[:, None]
 
 
 def known(name, more):

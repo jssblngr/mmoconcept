@@ -163,7 +163,7 @@ func reach(g,number: int,on: bool):
 	if turns[0]>=TURNS or world.tick-turns[1]<TURN_GAP:
 		return
 	d.turns[g.who] = [turns[0]+1,world.tick]
-	g.halt()
+	g.free_hands()
 	if on:
 		d.reached.append(g.who)
 	else:

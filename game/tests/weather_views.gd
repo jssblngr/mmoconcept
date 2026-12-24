@@ -8,7 +8,8 @@
 # The sky is one of weather.gd SKIES or - for as it comes, snow in centimetres,
 # cold in degrees (which freezes the lakes as weeks of it would), and wait the
 # seconds stood there before the picture is taken. trail=N has somebody walk
-# past there N times first.
+# past there N times first, and date=N is the day of the month (or else the
+# moon's age tells it).
 extends SceneTree
 
 func _initialize():
@@ -21,6 +22,7 @@ func run():
 	var shots := []
 	var view := -1
 	var walks := 0
+	var date := 0
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("out="):
 			out = arg.trim_prefix("out=")
@@ -30,6 +32,8 @@ func run():
 			view = int(arg.trim_prefix("view="))
 		elif arg.begins_with("trail="):
 			walks = int(arg.trim_prefix("trail="))
+		elif arg.begins_with("date="):
+			date = int(arg.trim_prefix("date="))
 		elif ":" in arg:
 			shots.append(arg.split(":"))
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
@@ -54,7 +58,7 @@ func run():
 		clock.hour = float(shot[2])
 		clock.moon = float(shot[3])
 		clock.go_to(clock.month_named(shot[4]))
-		clock.day = floorf(clock.day/clock.MONTH)*clock.MONTH+floorf(clock.moon)+clock.hour/24.0
+		clock.day = floorf(clock.day/clock.MONTH)*clock.MONTH+(date-1 if date else floorf(clock.moon))+clock.hour/24.0
 		var weather = scene.weather
 		if not weather.running:
 			weather.start(clock,[])

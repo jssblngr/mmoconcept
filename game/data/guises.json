@@ -51,7 +51,7 @@
 
 		"dwarf_m": [],
 
-		"dwarf_f": [],
+		"dwarf_f": ["Steady", "Hearty", "Stern", "Jolly", "Bold"],
 
 		"halfling_m": ["Merry", "Freckled", "Hearty", "Grizzled", "Keen"],
 
