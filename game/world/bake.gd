@@ -604,6 +604,9 @@ static func vouched(key: Vector2i,stamps: Dictionary,manifest: Dictionary,sums: 
 	var stamp = stamps.get(Map.tile_name(key))
 	if not stamp is Dictionary or not FileAccess.file_exists(baked_path(key)):
 		return false
+	# The bake itself too: a tile may have been put back and its bake forgotten.
+	if stamp.get("baked","")!=FileAccess.get_md5(baked_path(key)):
+		return false
 	var given := inputs(key,stamp.props.map(func(p): return PROPS+p),manifest,sums)
 	if seal(given)!=stamp.sum:
 		return false
@@ -771,7 +774,7 @@ static func refresh(force:=false,told:=Callable()) -> Array[String]:
 				continue
 			write_if_changed(baked_path(key),result.text)
 			cache[Map.tile_name(key)] = result.inputs
-			stamps[Map.tile_name(key)] = {"props":result.used.map(func(p): return p.trim_prefix(PROPS)),"sum":seal(result.inputs)}
+			stamps[Map.tile_name(key)] = {"props":result.used.map(func(p): return p.trim_prefix(PROPS)),"sum":seal(result.inputs),"baked":result.text.md5_text()}
 	# A deleted tile's bake goes too (never all of them at once: an empty
 	# list more likely means the folder could not be read).
 	if keys:

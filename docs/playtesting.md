@@ -1429,7 +1429,13 @@ To take pictures: `tests/residents_views.gd` and `tests/tibb_views.gd`. [How som
 
 **Linux, Godot 4.7.2, isolated saves, with the bar and 0.63 in it, before 0.64 was joined:** 0 failures in 59 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, bar, cast (2,740 checks), mayor, tibb, needs, lighthouse, ember, indoors, roads, toll, tiles and chunking.
 
-**Again with 0.64 joined:** 0 failures in 59 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, chunking, tiles, moonlight, walks, lagoon, lighthouse, tibb, mayor and cast, and `tools/moon.sh`. Two tests hung on chance and were mended. Now and then a crab stood in the way to the lighthouse. And Tibb had to be on the pier 2% of the time, where six runs gave 1.7 to 4.7%.
+**Again with 0.64 joined:** 0 failures in 59 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, chunking, tiles, moonlight, walks, lagoon, lighthouse, tibb, mayor and cast, and `tools/moon.sh`. 
+
+**And with 0.66 joined, as it went to `main`:** 0 failures in FINAL. The real start, from Gawky to the cabin aboard ship, was looked at in a render.
+
+**A start after pulling changed land.** A computer that had played before used to bake every changed tile again, although its bake came with it. Now it believes the one it was given, if what went into it and the bake itself are what `stamps.json` says. With the road's 29 tiles that is 7 s here instead of 14, of which every such start takes 7 anyway. A wrong bake is still found and made again.
+
+**Three tests hung on chance and were mended.** Tarn's distance was measured after he had walked on. Now and then a crab stood in the way to the lighthouse. And Tibb had to be on the pier 2% of the time, where six runs gave 1.7 to 4.7%.
 
 **`hands` fails twice, and does so on `main` (0d6b5f4b) too.** Ten people together no longer fit in one message: 1,400 bytes, where the test allows 1,350. The server copes, because works get only the room that is left and take turns. And eight busy works add 0.4 ms to a tick here, where the test allows 0.3. Run side by side, both versions took about the same.
 

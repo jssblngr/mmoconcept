@@ -106,22 +106,25 @@ func the_errand(scene):
 
 func off_the_boat(scene):
 	var folk = scene.folk
+	var off := []      # how far off Tarn was when he said it
 	var heard := func(seconds: float,hour: float,people: Array) -> Array:
 		var lines := []
 		for i in int(seconds/DT):
 			folk.step(DT,hour,people,{})
+			if folk.said.any(func(l): return l[1]==Content.hint("mayor_first")):
+				off.append(Residents.PEOPLE.quay.place.distance_to(Plan.ASHORE))
 			lines.append_array(folk.said)
 			folk.said.clear()
 		return lines
 	for where in ["pier end","pier middle","pier foot"]:
 		folk.start(12.0)
-		var tarn: Dictionary = Residents.PEOPLE.quay
 		folk.lives.quay.spot = where
 		folk.settle(folk.lives.quay,folk.spots[where].at,Vector2.DOWN)
 		folk.welcome()
+		off.clear()
 		var lines: Array = heard.call(50.0,12.0,[Plan.ASHORE])
 		check(lines.any(func(l): return l==["quay",Content.hint("mayor_first")]),"from the %s he comes and says it" % where)
-		check(tarn.place.distance_to(Plan.ASHORE)<Folk.GREETS+.5,"within hearing")
+		check(off and off[0]<Folk.GREETS+.5,"within hearing (%s)" % [off])
 		check(lines.filter(func(l): return l[1]==Content.hint("mayor_first")).size()==1,"once")
 	# In the tavern of an evening he leaves them be.
 	folk.start(21.0)
