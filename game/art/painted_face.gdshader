@@ -50,7 +50,12 @@ void fragment() {
 		vec3 flush = (was/max(light,.02))/(skin_was/lightness(skin_was));
 		now = mix(now,lit(skin,light,lightness(skin_was))*mix(vec3(1.0),clamp(flush,.6,1.6),.6),max(part.g,part.r));
 	}
-	now = mix(now,own_hair ? lit(hair,light,lightness(hair_was)) : was,strand);
+	// Where a hair is finer than a dot, the picture has it mixed with the old skin.
+	// Under a new skin only the hair's own colour may stay, or black brows get a pale edge.
+	float own = lightness(hair_was);
+	float bright = own_skin ? mix(light,min(light,own*1.25),smoothstep(.08,.2,gap)) : light;
+	vec3 kept = own_skin ? hair_was*bright/max(own,.02) : was;
+	now = mix(now,own_hair ? lit(hair,bright,own) : kept,strand);
 	if (own_eyes) {
 		now = mix(now,eyes*min(pow(light/max(lightness(eyes_was),.02),.9),1.45)*.82,part.b);
 	}
