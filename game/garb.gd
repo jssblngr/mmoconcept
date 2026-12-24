@@ -56,11 +56,11 @@ static func files(look: Dictionary) -> Array:
 	var own: Array = HEADS.get(cloth.get("head",""),[body,guise[Guise.FACE]])
 	var head := "%s_%d" % [own[0],own[1]]
 	var out := [Painted.FOLDER+figure+".glb",Painted.FOLDER+figure+"_cape_net.json",Painted.FOLDER+figure+"_mantle_net.json",
-		Painted.FOLDER+figure+"_mantle.glb",Face.FACES+head+".glb",Face.FACES+own[0]+".json",Face.FACES+own[0]+"_cut.png",Face.FACES+own[0]+"_mend.glb",
+		Painted.FOLDER+figure+"_mantle.glb",Face.FACES+head+".glb",Face.FACES+own[0]+".json",Face.FACES+own[0]+"_bare.res",Face.FACES+own[0]+"_mend.glb",
 		FOLK+"cloth.json",FOLK+body+"_cloth.png",FOLK+body+"_color.jpg",FOLK+body+"_relief.jpg",FOLK+body+"_look.png",
 		FOLK+head+"_color.jpg",FOLK+head+"_relief.jpg",FOLK+head+"_look.png"]
-	if ResourceLoader.exists(Face.FACES+own[0]+"_back_cut.png"):
-		out.append_array([Face.FACES+own[0]+"_back_cut.png",Hair.PIECES+own[0]+"_bald.glb",Hair.PIECES+own[0]+"_scalp.jpg"])
+	if ResourceLoader.exists(Face.FACES+own[0]+"_back_bare.res"):
+		out.append_array([Face.FACES+own[0]+"_back_bare.res",Hair.PIECES+own[0]+"_scalp.jpg"])
 	for wear in ["scars","stains","mends"]:
 		if cloth.has(wear):
 			out.append(FOLK+body+"_"+wear+".png")

@@ -7,6 +7,7 @@ const Neighbors = preload("res://neighbors.gd")
 const Traveler = preload("res://traveler.gd")
 const Folk = preload("res://folk.gd")
 const Garb = preload("res://garb.gd")
+const Face = preload("res://face.gd")
 const Firsts = preload("res://firsts.gd")
 const Motion = preload("res://motion.gd")
 const Clock = preload("res://clock.gd")
@@ -28,6 +29,7 @@ func _initialize():
 
 func run():
 	squares()
+	bodies()
 	await wardrobe()
 	await approach()
 	the_day()
@@ -91,6 +93,23 @@ func wardrobe():
 		for kind in kinds[id]:
 			check(shown.has(kind),"%s has on something drawn like nothing behind the loading screen (firsts.gd PEOPLE): %s" % [id,kind])
 	stage.free()
+
+# The bodies without their heads are cut beforehand. Are they still those of the figures?
+func bodies():
+	for file in DirAccess.get_files_at(Face.FACES):
+		if not file.ends_with("_bare.res"):
+			continue
+		var body: String = file.trim_suffix("_bare.res")
+		var now: ArrayMesh = Face.cut_back(body.trim_suffix("_back")) if body.ends_with("_back") else Face.cut_head(body)
+		var kept: ArrayMesh = load(Face.FACES+file)
+		var same := now.get_blend_shape_count()==kept.get_blend_shape_count() and now.surface_get_format(0)==kept.surface_get_format(0)
+		for kind in [Mesh.ARRAY_VERTEX,Mesh.ARRAY_TEX_UV,Mesh.ARRAY_BONES,Mesh.ARRAY_INDEX]:
+			same = same and now.surface_get_arrays(0)[kind]==kept.surface_get_arrays(0)[kind]
+		check(same,"%s is not what its figure is now: run tools/looks/bare.gd" % file)
+	for file in DirAccess.get_files_at(Face.FACES):
+		file = file.trim_suffix(".import")
+		if file.ends_with("_cut.png"):
+			check(ResourceLoader.exists(Face.FACES+file.replace("_cut.png","_bare.res")),file+" has been cut")
 
 func pictures(folder: String) -> Array:
 	var out := []
