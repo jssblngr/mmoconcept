@@ -1,4 +1,4 @@
-# Hairstyles for the painted travellers and crests for the Thoom.
+# Hairstyles for the painted travellers and crowns for the Frosk women.
 #
 # Style 0 is the figure exactly as painted: nothing here is loaded for it. Every
 # other style takes the bald figure (the painted one with a clean skull under its
@@ -9,7 +9,7 @@ extends RefCounted
 const FOLDER := "res://art/painted/"
 const PIECES := "res://art/painted/hair/"
 const NO_CREST := 30             # The bald figure and nothing on it.
-const CRESTS := 31               # From here on they are crests, painted on a sheet of their own.
+const CRESTS := 31               # From here on they are crowns, painted on a sheet of their own.
 
 # Append only: the number is what is saved. bodies are offered it. faces are bodies
 # that are not, but have a new face that comes with it.
@@ -35,11 +35,12 @@ const STYLES := {
 	19: {"title": "Kerchief", "length": "medium", "bodies": ["halfling_f"]},
 	20: {"title": "Mountain plait", "length": "long", "bodies": ["zo_m", "zo_f"]},
 	21: {"title": "Thinning", "length": "short", "bodies": ["human_m", "elf_m", "dwarf_m", "halfling_m"]},
-	30: {"title": "No crest", "length": "none", "bodies": ["thoom_f"]},
-	31: {"title": "Low ridge", "length": "short", "bodies": ["thoom_m", "thoom_f"]},
-	32: {"title": "Sail", "length": "medium", "bodies": ["thoom_m", "thoom_f"]},
-	33: {"title": "Spines", "length": "medium", "bodies": ["thoom_m", "thoom_f"]},
-	34: {"title": "Swept back", "length": "long", "bodies": ["thoom_m", "thoom_f"]},
+	30: {"title": "No crown", "length": "none", "bodies": ["thoom_f"]},
+	31: {"title": "Pearls", "length": "short", "bodies": ["thoom_f"]},
+	32: {"title": "Tall horns", "length": "medium", "bodies": ["thoom_f"]},
+	33: {"title": "Brow fringe", "length": "short", "bodies": ["thoom_f"]},
+	34: {"title": "Short horns", "length": "short", "bodies": ["thoom_f"]},
+	35: {"title": "Curled horns", "length": "medium", "bodies": ["thoom_f"]},
 }
 
 # Each figure's own hair colour, as its painting has it: what tint gives "as painted".
@@ -49,7 +50,7 @@ const NATURAL := {
 	"zo_m": Color("412f23"), "zo_f": Color("45362a"), "thoom_m": Color("a9564c"), "thoom_f": Color("a9564c"),
 }
 
-# Whether this style has any hair or crest to colour. 0 is the painted head, and
+# Whether this style has any hair or crown to colour. 0 is the painted head, and
 # the Thoom man came without a crest.
 static func coloured(body: String, style: int) -> bool:
 	return style!=NO_CREST and not (style==0 and body=="thoom_m")

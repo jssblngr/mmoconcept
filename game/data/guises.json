@@ -61,6 +61,10 @@
 
 		"zo_f": ["Assured", "Ruddy", "Stately", "Motherly", "Wily"],
 
+		"thoom_f": ["Astute", "Perky", "Imperious", "Feisty", "Mellow"],
+
+		"thoom_m": ["Gawky", "Brawny", "Lanky", "Hoary", "Surly"],
+
 		"fen_f": ["Regal", "Nimble", "Venerable", "Bountiful", "Sardonic"],
 
 		"fen_m": ["Unhurried", "Gangly", "Grim", "Burly", "Furtive"]

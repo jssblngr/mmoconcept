@@ -89,7 +89,7 @@ static func swap(skeleton: Skeleton3D,body: String,face: int):
 			tuck(skeleton,skeleton.get_meta("hooded",false))
 
 # The same for a Thoom or a Fen, whose colours are the whole figure's business
-# (guise.gd hide()): hide is the head's paint, or null for as made. style is the crest
+# (guise.gd hide()): hide is the head's paint, or null for as made. style is the crown
 # worn, or 0 for a bare head.
 static func beast(skeleton: Skeleton3D,body: String,face: int,hide: Material,style: int,crest: Color):
 	swap(skeleton,body,face)
@@ -131,7 +131,7 @@ static func groom(skeleton: Skeleton3D,body: String,face: int,ink,style: int):
 	drop(skeleton,"FaceHair")
 	top(skeleton,body,face,style,tint(body,face,ink))
 
-# One of the shared hairstyles or crests, moved to sit on this face's skull.
+# One of the shared hairstyles or crowns, moved to sit on this face's skull.
 static func top(skeleton: Skeleton3D,body: String,face: int,style: int,tint: Color):
 	var hair: MeshInstance3D = skeleton.get_node_or_null("Hair")
 	if hair==null or hair.get_meta("style")!=style:

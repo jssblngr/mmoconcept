@@ -47,7 +47,7 @@ func lists(bodies: Array):
 		check(Guise.SKIN in fields and Guise.EYES in fields,body+" has skin and eyes to choose")
 		for field in range(Guise.FIELDS.size()):
 			var offers := Guise.offers(body,field)
-			check(offers[0]==0 and offers.size()==offers.reduce(func(seen,v): return seen if v in seen else seen+[v],[]).size(),"%s: as painted first, and no %s twice" % [body,Guise.FIELDS[field]])
+			check(offers[0]==Guise.plain(body)[field] and offers.size()==offers.reduce(func(seen,v): return seen if v in seen else seen+[v],[]).size(),"%s: as they come first, and no %s twice" % [body,Guise.FIELDS[field]])
 			for value in offers:
 				if field in [Guise.FACE,Guise.HAIR,Guise.BEARD]:
 					# A face, a hairstyle or a beard is shown by its likeness (faced, combed, bearded).
@@ -58,11 +58,15 @@ func lists(bodies: Array):
 					check(ResourceLoader.exists(Guise.FOLDER+body+"_"+Guise.entry(body,field,value)[1]+".jpg"),"%s has its %s" % [body,Guise.named(body,field,value)])
 	# What the creator asked for.
 	check(Guise.offers("fen_f",Guise.PATTERN).size()>=8 and Guise.offers("fen_m",Guise.SKIN).size()>=15,"Fen: many coats and patterns")
-	check(Guise.offers("thoom_m",Guise.PATTERN).size()>=8 and Guise.offers("thoom_f",Guise.TONE).size()>=8,"Thoom: markings, and a crest where there is one")
+	check(Guise.offers("thoom_m",Guise.PATTERN).size()>=8 and Guise.offers("thoom_f",Guise.TONE).size()>=8,"Frosk: markings, and a crown where there is one")
 	check(Guise.offers("dwarf_m",Guise.BEARD_TONE).size()>=12 and Guise.offers("human_m",Guise.BEARD_TONE).size()>=12 and Guise.offers("human_f",Guise.BEARD_TONE)==[0],"a beard's colour, for those with a beard")
-	check(bodies.all(func(b): return Guise.offers(b,Guise.HAIR).size()>=(1 if b.begins_with("fen") else 5)),"hair or crests for everybody but Fen")
-	check(Guise.offers("thoom_m",Guise.TONE).size()>=8,"a crest can have its colour on a Thoom man too")
-	check(not Guise.TONE in Guise.choices("thoom_m",Guise.PLAIN) and Guise.TONE in Guise.choices("thoom_m",[0,0,32,0,0,0,0,0,0,0]),"once he has one")
+	check(bodies.all(func(b): return Guise.offers(b,Guise.HAIR).size()>=(1 if b.begins_with("fen") or b=="thoom_m" else 5)),"hair for everybody but Fen, and crowns for the Frosk women alone")
+	check(not Guise.HAIR in Guise.choices("thoom_m",Guise.plain("thoom_m")) and not Guise.TONE in Guise.choices("thoom_m",Guise.plain("thoom_m")),"a Frosk man has no crown to choose")
+	for style in range(30,36):
+		check(Guise.tidy("thoom_m",[1,0,style,0,0,0,0,0,0,0])[Guise.HAIR]==0 and Guise.tidy("thoom_f",[1,0,style,0,0,0,0,0,0,0])[Guise.HAIR]==style,"crown %d is for women" % style)
+	for body in Guise.SET_ASIDE:
+		check(not 0 in Guise.offers(body,Guise.FACE) and Guise.tidy(body,Guise.PLAIN)[Guise.FACE]==1 and Guise.tidy(body,null)==Guise.plain(body),body+": the painted head is set aside")
+	check([3,4].all(func(face): return Guise.TONE in Guise.choices("thoom_f",[face,0,0,0,0,0,0,0,0,0])),"two come with a crown")
 	# Beards: eight for the men of five peoples, and more that only Dwarves may have.
 	for body in bodies:
 		var men: bool = body in ["human_m","elf_m","halfling_m","zo_m","dwarf_m"]
@@ -74,7 +78,7 @@ func lists(bodies: Array):
 	check(Guise.BEARD_TONE in Guise.choices("dwarf_m",[1,0,0,0,0,0,0,0,0,0]) and not Guise.BEARD_TONE in Guise.choices("dwarf_m",[1,0,0,0,1,0,0,0,0,0]),"a Dwarf comes with a beard")
 	for body in Guise.Beard.COMES:
 		check(Guise.Beard.COMES[body].size()==Guise.LISTS.faces[body].size() and Guise.Beard.COMES[body].all(func(n): return n in Guise.Beard.styles(body)),body+": each face has a beard it comes with")
-	check(Guise.TONE in Guise.choices("thoom_f",Guise.PLAIN) and not Guise.TONE in Guise.choices("thoom_f",[0,0,30,0,0,0,0,0,0,0]),"and not on her without")
+	check(Guise.TONE in Guise.choices("thoom_f",[1,0,32,0,0,0,0,0,0,0]) and not Guise.TONE in Guise.choices("thoom_f",[3,0,30,0,0,0,0,0,0,0]) and not Guise.TONE in Guise.choices("thoom_f",Guise.plain("thoom_f")),"a crown has a colour, and not on her without")
 	check(Guise.choices("cloaked").is_empty(),"nobody under a hood has a choice")
 
 func sense(bodies: Array):
@@ -87,7 +91,7 @@ func sense(bodies: Array):
 	check(Guise.tidy("fen_f",[0,3,0,5,0,2,4,2,3,0])==[0,3,0,0,0,0,4,0,3,0],"a Fen has no hair, and eyes of their own")
 	check(Guise.carry("human_f","dwarf_m",[0,3,0,5,0,0,0,2,0,0])==[0,3,0,5,0,0,0,2,0,0],"skin and hair go with somebody who thinks again")
 	check(Guise.carry("human_f","dwarf_f",[0,3,12,5,0,0,0,2,0,0])==[0,3,12,5,0,0,0,2,0,0],"and a hairstyle, where it is worn")
-	check(Guise.carry("human_f","dwarf_m",[0,3,12,5,0,0,0,2,0,0])[Guise.HAIR]==0 and Guise.carry("human_f","thoom_f",[0,0,7,5,0,0,0,0,0,0])==Guise.PLAIN,"and not where it is not")
+	check(Guise.carry("human_f","dwarf_m",[0,3,12,5,0,0,0,2,0,0])[Guise.HAIR]==0 and Guise.carry("human_f","thoom_f",[0,0,7,5,0,0,0,0,0,0])==Guise.plain("thoom_f"),"and not where it is not")
 	check(Guise.carry("human_f","fen_f",[0,3,0,5,0,0,0,4,0,0])==[0,0,0,0,0,0,0,4,0,0],"but a skin is not a coat")
 	check(Guise.carry("","elf_f",Guise.PLAIN)==Guise.PLAIN,"from nobody")
 	check(Guise.carry("dwarf_m","human_m",[1,3,0,5,12,2,0,2,0,0])==[0,3,0,5,0,0,0,2,0,0] and Guise.carry("human_m","human_f",[1,0,0,0,7,2,0,0,0,0])==Guise.PLAIN,"a beard stays with the face it grew on")
@@ -198,13 +202,16 @@ func landed():
 	check(w.create("Asha","acct"),"somebody new")
 	var g = w.passenger("Asha","acct")
 	check(w.sail_on(g,Wardrobe.passage({"stage":7,"sex":"f","people":"thoom","rats":5,"guise":[0,2,0,1,0,0,8,18,0,0]})),"a bookmark")
-	check(w.passenger("Asha","acct").book.voyage.guise==[0,2,0,1,0,0,8,18,0,0],"which remembers")
+	check(w.passenger("Asha","acct").book.voyage.guise==[1,2,0,1,0,0,8,18,0,0],"which remembers")
 	check(w.land(g,"thoom_f",[0,2,0,1,9,0,8,18,250.0,0]),"ashore")
 	check(w.join("Asha",2,"acct")=="","into the world")
-	check(w.snapshot()[1].Asha[34]==[0,2,0,1,0,0,8,18,0,0],"for everyone to see")
+	check(w.snapshot()[1].Asha[34]==[1,2,0,1,0,0,8,18,0,0],"for everyone to see")
 	var book = w.people.Asha.book
-	check( book.body=="thoom_f" and book.guise==[0,2,0,1,0,0,8,18,0,0],"as themselves, and nothing more: %s" % [book.guise])
+	check( book.body=="thoom_f" and book.guise==[1,2,0,1,0,0,8,18,0,0],"as themselves, and nothing more: %s" % [book.guise])
 	check(book.sail_again() and book.voyage.guise==book.guise,"and still themselves if they sail again")
+
+func bones_face(actor: Node3D) -> Node:
+	return actor.skeleton.get_node_or_null("Face")
 
 func worn(bodies: Array):
 	var actor := Traveler.new()
@@ -213,21 +220,22 @@ func worn(bodies: Array):
 	for body in bodies:
 		actor.set_body(body)
 		var outfit: MeshInstance3D = actor.skeleton.get_node("Outfit")
-		check(outfit.material_override==null and actor.guise.is_empty(),body+" comes as painted")
-		var guise := Guise.PLAIN.duplicate()
+		var aside: bool = body in Guise.SET_ASIDE
+		check((bones_face(actor)!=null)==aside and (aside or outfit.material_override==null) and actor.guise.is_empty(),body+" comes as painted, or with a new head if that one is set aside")
+		var guise := Guise.plain(body)
 		for field in Guise.choices(body):
 			guise[field] = Guise.offers(body,field)[-1]
 		actor.set_guise(guise)
 		var coat := func(): return outfit.material_override if outfit.material_override else outfit.get_surface_override_material(0)
 		check(coat.call()==Guise.material(body,guise) and coat.call() is ShaderMaterial,body+" in colour")
-		if guise[Guise.TONE]>0 and Guise.offers(body,Guise.FACE).size()>1:
+		if guise[Guise.TONE]>0 and Guise.offers(body,Guise.FACE).size()>1 and not aside:
 			# Dye goes on painted hair, never on the cloth it hid from a new face.
 			var dyed := func(face): return Guise.material(body,[face]+guise.slice(1)).get_shader_parameter("own_hair")==true
 			check(dyed.call(0) and not dyed.call(1),body+": dye stays off the clothes")
 		actor.dress("ember","","rust")
 		check(coat.call() is ShaderMaterial,body+" keeps it through a change of clothes")
 		actor.set_guise(Guise.PLAIN)
-		check(outfit.material_override==null and coat.call() is StandardMaterial3D,body+" and back")
+		check(outfit.material_override==Guise.material(body,Guise.plain(body)) and (aside or coat.call() is StandardMaterial3D),body+" and back")
 	actor.set_body("fen_m")
 	actor.set_guise([0,2,0,0,0,0,0,6,0,0])
 	check(actor.skeleton.get_node("Fen_Eye0").material_override!=null,"glass eyes too")
@@ -255,6 +263,9 @@ func combed(bodies: Array):
 			continue
 		var strip: Texture2D = load(Hair.PIECES+body+"_styles.jpg")
 		check(strip.get_width()==strip.get_height()*offers.size(),body+" has a likeness for each style")
+		if body in Guise.SET_ASIDE:
+			crowns(actor,body,offers)
+			continue
 		actor.set_body(body)
 		var bones: Skeleton3D = actor.skeleton
 		var outfit: MeshInstance3D = bones.get_node("Outfit")
@@ -327,6 +338,31 @@ func combed(bodies: Array):
 	actor.queue_free()
 	await process_frame
 
+# The Frosk women's crowns: every one on every head, in the hide's colour or another.
+func crowns(actor: Node3D,body: String,offers: Array):
+	actor.set_body(body)
+	var bones: Skeleton3D = actor.skeleton
+	for face in Guise.offers(body,Guise.FACE):
+		var comes := int(Guise.Face.known(body,face).get("comes",{}).get("hair",0))
+		for style in offers:
+			var guise := Guise.PLAIN.duplicate()
+			guise[Guise.FACE] = face
+			guise[Guise.HAIR] = style
+			var wants: int = style if style else comes
+			var name := "%s_%d, crown %d" % [body,face,style]
+			var tint := func(): return bones.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint")
+			actor.set_guise(guise)
+			check(heads_of_hair(bones)==int(wants>0 and wants!=Guise.Hair.NO_CREST),name+" is worn, or none")
+			if heads_of_hair(bones)==0:
+				continue
+			check(tint.call()==Color(Guise.entry(body,Guise.SKIN,Guise.full(body,guise)[Guise.SKIN])[2]) and tint.call()==Guise.swatch(body,Guise.TONE,0,guise)[0],name+" goes with the hide, and the mirror says so")
+			guise[Guise.SKIN] = 5
+			actor.set_guise(guise)
+			check(tint.call()==Color(Guise.entry(body,Guise.SKIN,5)[2]),name+" goes with another hide")
+			guise[Guise.TONE] = 9
+			actor.set_guise(guise)
+			check(tint.call()==Color(Guise.entry(body,Guise.TONE,9)[1]),name+" in a colour of its own")
+
 # Faces of their own (game/face.gd): every one there and whole, hung on the body
 # and taken off again, with hands and hair to go with it.
 func faced():
@@ -341,10 +377,10 @@ func faced():
 		actor.set_body(body)
 		var bones: Skeleton3D = actor.skeleton
 		var outfit: MeshInstance3D = bones.get_node("Outfit")
-		var whole: Mesh = outfit.mesh
+		var whole: Mesh = bones.get_meta("painted_mesh",outfit.mesh)
 		var all: int = whole.surface_get_array_index_len(0)/3
 		check(load(Face.FACES+body+"_portraits.jpg").get_width()==load(Face.FACES+body+"_portraits.jpg").get_height()*Guise.offers(body,Guise.FACE).size(),body+" has a likeness for each face")
-		for face in Guise.offers(body,Guise.FACE).slice(1):
+		for face in Guise.offers(body,Guise.FACE).filter(func(n): return n>0):
 			var name := "%s_%d" % [body,face]
 			var known: Dictionary = Face.known(body,face)
 			var guise := Guise.PLAIN.duplicate()
@@ -397,7 +433,7 @@ func faced():
 			actor.raise_hood(false)
 			check(tucked==hooded and (head.get_blend_shape_count()==0 or head.get_blend_shape_value(0)==0.0),name+" fits under a hood")
 		actor.set_guise(Guise.PLAIN)
-		check(outfit.mesh==whole and bones.get_node_or_null("Face")==null and outfit.material_override==null,body+": the painted head again")
+		check(Face.worn(bones)==1 if body in Guise.SET_ASIDE else outfit.mesh==whole and bones.get_node_or_null("Face")==null and outfit.material_override==null,body+": the head they started with again")
 		# A resident who borrows the figure has the painted head and their own dye.
 		var one := Guise.PLAIN.duplicate()
 		one[Guise.FACE] = 1
@@ -566,7 +602,7 @@ func mirrored(bodies: Array):
 			mirror.turn_to(which)
 			await process_frame
 			await process_frame
-			check(mirror.page()==which and mirror.guise==Guise.PLAIN,"%s: page %d, and nothing changed by looking" % [body,which])
+			check(mirror.page()==which and mirror.guise==Guise.plain(body),"%s: page %d, and nothing changed by looking" % [body,which])
 			var low := 0.0
 			for rect in mirror.spots:
 				if mirror.spots[rect] is Array:
@@ -574,16 +610,16 @@ func mirrored(bodies: Array):
 					fields.append(mirror.spots[rect][0])
 					check(rect.end.x<=Mirror.WIDE-20,"%s: nothing runs off the page" % body)
 			check(low>150 and low<Mirror.TALL-62,"%s: page %d fits above the buttons, %.0f" % [body,which,low])
-		check(Guise.choices(body,Guise.PLAIN).all(func(field): return field in fields),body+": everything is on one page or another")
+		check(Guise.choices(body,Guise.plain(body)).all(func(field): return field in fields),body+": everything is on one page or another")
 		# Hair as it came is the painted head's, or the new face's own.
 		if Guise.Hair.styles(body).size()>1:
-			check(mirror.likeness_of(Guise.HAIR,0)==[mirror.styles,Rect2(0,0,mirror.styles.get_height(),mirror.styles.get_height())],body+": hair as painted")
-			for face in Guise.offers(body,Guise.FACE).slice(1):
+			check(body in Guise.SET_ASIDE or mirror.likeness_of(Guise.HAIR,0)==[mirror.styles,Rect2(0,0,mirror.styles.get_height(),mirror.styles.get_height())],body+": hair as painted")
+			for face in Guise.offers(body,Guise.FACE).filter(func(n): return n>0):
 				mirror.guise[Guise.FACE] = face
 				check(mirror.likeness_of(Guise.HAIR,0)==mirror.likeness_of(Guise.FACE,Guise.offers(body,Guise.FACE).find(face)) and mirror.likeness_of(Guise.HAIR,1)[0]==mirror.styles,"%s: hair as face %d came" % [body,face])
-			mirror.guise[Guise.FACE] = 0
+			mirror.guise[Guise.FACE] = Guise.plain(body)[Guise.FACE]
 		# With a new face on there may be beards to choose as well, and it all has to fit.
-		for face in Guise.offers(body,Guise.FACE).slice(1):
+		for face in Guise.offers(body,Guise.FACE).filter(func(n): return n>0):
 			for beard in ([0,1,7] if Guise.offers(body,Guise.BEARD).size()>1 else [0]):
 				mirror.guise = Guise.tidy(body,[face,0,0,0,beard,0,0,0,0,0])
 				mirror.settle()
@@ -606,11 +642,11 @@ func mirrored(bodies: Array):
 		await process_frame
 		mirror.turn_to(0)
 		heard.clear()
-		var first: int = Guise.choices(body,Guise.PLAIN)[0]
+		var first: int = Guise.choices(body,Guise.plain(body))[0]
 		mirror.key(KEY_RIGHT)
 		check(heard.size()==1 and heard[0][first]==Guise.offers(body,first)[1],body+": an arrow key tries the next one")
 		mirror.key(KEY_LEFT)
-		check(mirror.guise==Guise.PLAIN,"and back")
+		check(mirror.guise==Guise.plain(body),"and back")
 		mirror.key(KEY_LEFT)
 		check(mirror.guise[first]==Guise.offers(body,first)[-1],"round to the end")
 		mirror.key(KEY_UP)
@@ -618,7 +654,7 @@ func mirrored(bodies: Array):
 		mirror.surprise()
 		check(Guise.tidy(body,mirror.guise)==mirror.guise and mirror.sitter.guise==mirror.guise,"a surprise shows")
 		mirror.undo()
-		check(mirror.guise==Guise.PLAIN,"as they came")
+		check(mirror.guise==Guise.plain(body),"as they came")
 		# A click on every last thing there is, on every page.
 		for which in mirror.pages().size():
 			for tab in mirror.spots.keys():
