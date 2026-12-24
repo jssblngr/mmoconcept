@@ -1341,10 +1341,9 @@ func snapshot(viewer: Guest = null) -> Array:
 		if drops[n].has("draw"):
 			finds[n] = draw.shown(drops[n],viewer)
 	var residents := []
-	for id in Residents.PEOPLE:
+	for id in Residents.near(centre,sqrt(reach)) if viewer else Residents.PEOPLE.keys():
 		var r: Dictionary = Residents.PEOPLE[id]
-		if not viewer or r.place.distance_squared_to(centre)<=reach:
-			residents.append([id,r.place,r.heading,r.walking,r.solid,r.get("seated",false)])
+		residents.append([id,r.place,r.heading,r.walking,r.solid,r.get("seated",false)])
 	return [tick,players,beasts,piles,sella_glow,present,lagoon.open,clock.hour,residents,clock.moon,finds,shown,
 		glass.state() if glass.present() and (not viewer or glass.centre.distance_squared_to(centre)<Sunglass.SEEN*Sunglass.SEEN) and glass.busy() else [],
 		pool.eggs if pool.eggs>0 and (not viewer or pool.within(centre,INTEREST)) else 0.0]

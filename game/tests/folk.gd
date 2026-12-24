@@ -271,7 +271,7 @@ func shared_play():
 	# Upstairs and in the cellar nobody meets the people of the street.
 	var hall := Vector2(1424,3982)
 	var m = a.fight.motion
-	orris.place = hall
+	Residents.put("host",hall)
 	m.point = hall+Vector2(1.2,0)
 	for level in [-1,0,1]:
 		m.storey = level

@@ -1162,16 +1162,16 @@ func settle_folk(rows: Array):
 		if person.is_empty():
 			continue
 		seen[r[0]] = true
-		person.place = r[1]
+		Residents.put(r[0],r[1])
 		person.heading = r[2]
 		person.walking = r[3]
 		person.solid = r[4]
 		person["seated"] = r.size()>5 and r[5]
 		if r[4]:
 			motion.bodies.append(Vector3(r[1].x,r[1].y,folk.SOLID))
-	for id in Residents.PEOPLE:
-		if not seen.has(id) and Residents.PEOPLE[id].place.distance_to(motion.point)<World.INTEREST-5:
-			Residents.PEOPLE[id].place = folk.AWAY
+	for id in Residents.near(motion.point,World.INTEREST-5):
+		if not seen.has(id):
+			Residents.put(id,folk.AWAY)
 			Residents.PEOPLE[id].walking = false
 
 # Solo: the glass on the lighthouse (0.62, sunglass.gd; world.gd shine does
@@ -1361,6 +1361,7 @@ func present(travel: Vector2, dt: float):
 		doorway.look(seen_at())
 	if not net:
 		var patient = fight.care.practice_patient
+		neighbors.dark = clock.dark(clock.hour)
 		neighbors.sella_glow = patient.player.mending if patient else 0.0
 	neighbors.animate(motion.point,dt,stream)
 	for b in bundles:

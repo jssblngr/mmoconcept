@@ -1,4 +1,4 @@
-# Pictures of Tibb at play zoom: xvfb-run -a -s "-screen 0 1920x1080x24"
+# Pictures of Tibb, and of Three by Mab's fire, at play zoom: xvfb-run -a -s "-screen 0 1920x1080x24"
 #   godot --path game --rendering-driver opengl3 -s tests/tibb_views.gd -- out=/tmp/x [day] [night] [sky]
 # sky raises the view as a hilltop would. Nobody sees that in the town.
 extends SceneTree
@@ -8,6 +8,8 @@ const WHO := "tibb"
 const SHOTS := {
 	"day": ["the good board",15.0,9.0,1,Vector2(-3.0,-1.2),"Good board."],
 	"night": ["stars by the house",22.5,11.0,10,Vector2(-2.8,-1.2),"Kettle’s on. Everybody in."],
+	"three-day": ["by Mab’s fire",13.0,9.0,10,Vector2(-2.4,-1.4),"Lovely fire. Don’t thank it. It’ll want to give you more."],
+	"three-night": ["by Mab’s fire",23.0,16.0,10,Vector2(-2.4,-1.4),"One. Two. Three. Good."],
 	"sky": ["stars on the path",.2,0.0,10,Vector2(-2.6,-2.0),""],
 }
 
@@ -28,15 +30,16 @@ func run():
 	root.add_child(scene)
 	for i in 3:
 		await process_frame
-	var he: Dictionary = scene.Residents.PEOPLE[WHO]
 	for shot in SHOTS:
 		if wanted and shot not in wanted:
 			continue
 		var s: Array = SHOTS[shot]
+		var who := "three" if shot.begins_with("three") else WHO
+		var he: Dictionary = scene.Residents.PEOPLE[who]
 		var spot: Dictionary = scene.folk.spots[s[0]]
 		scene.clock.start(["hour=%s" % s[1],"moon=%s" % s[2],"month=%d" % s[3]])
 		scene.weather.start(scene.clock,["weather=clear"])
-		he.place = spot.at
+		scene.Residents.put(who,spot.at)
 		he.heading = spot.at.direction_to(spot.face)
 		var at: Vector2 = spot.at+s[4]
 		scene.motion.point = at
@@ -55,11 +58,11 @@ func run():
 				scene.vista.starward = 1.0
 				scene.skies.signs.settled = 1.0
 			if i==6 and s[5]:
-				scene.murmurs.say(WHO,s[5])
+				scene.murmurs.say(who,s[5])
 				# Drawing in software takes longer than he speaks.
-				scene.murmurs.bubbles[WHO].remaining = 60.0
+				scene.murmurs.bubbles[who].remaining = 60.0
 			await process_frame
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_jpg(out.path_join("tibb-%s.jpg" % shot),.9)
+		root.get_texture().get_image().save_jpg(out.path_join("%s.jpg" % (shot if who=="three" else "tibb-"+shot)),.9)
 		print("Rendered ",shot)
 	quit()

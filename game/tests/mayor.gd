@@ -83,7 +83,7 @@ func his_line(scene):
 	check(tip.y>actor.global_position.y+.3 and Vector2(tip.x,-tip.z).distance_to(face)<chum.place.distance_to(face)-1.2,"the rod is out over the water (%s)" % tip)
 	# Off home: he gets up, and nothing is left behind on the pier.
 	folk.start(23.0)
-	chum.place = Folk.ROUTINES.spots["mayor’s keg"].at+Vector2(1.0,-1.0)
+	Residents.put("chum",Folk.ROUTINES.spots["mayor’s keg"].at+Vector2(1.0,-1.0))
 	for i in 240:
 		scene.neighbors.animate(chum.place+Vector2(1,0),DT)
 	check(actor.acting==null and actor.tool==null,"on his feet he has put it all away")

@@ -49,6 +49,7 @@
 		"pier foot": [1328.0, 3927.0, 1318, 3928],
 		"quay road": [1346.0, 3921.0, 1356, 3920],
 		"salt pans": [1334.0, 3860.0, 1328, 3862],
+		"by Mab’s fire": [3764.6, 3879, 3764, 3876],
 		"mayor’s hedge": [1412.4, 3983],
 		"mayor’s birch": [1433.8, 3980.5],
 		"by the notice board": [1415.6, 3969.5],
@@ -176,6 +177,9 @@
 			{"from": 0, "at": ["home"], "linger": [120, 300]},
 			{"from": 6.5, "at": ["mayor’s keg"], "linger": [200, 400]},
 			{"from": 20, "at": ["home"], "linger": [120, 300]}
+		],
+		"three": [
+			{"from": 0, "at": ["by Mab’s fire"], "linger": [120, 180]}
 		],
 		"tibb": [
 			{"from": 0, "at": ["home", "mayor’s birch", "by the notice board", "stars by the house", "stars by the birch", "stars on the path"], "linger": [15, 160], "stray": 2},

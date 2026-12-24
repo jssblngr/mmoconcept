@@ -112,6 +112,8 @@ var flats: Array[AudioStreamPlayer] = []
 var beds := {}
 var care: Hum
 var warm_spot: Hum
+var somebody: Hum            # a person humming to himself (murmurs.gd)
+var hums := [null,0.0]       # who, and for how much longer
 var volume_db := 0.0
 var muted := false
 var trace: Array = []
@@ -210,6 +212,11 @@ func start():
 		warm_spot.rises = 2.5
 		warm_spot.fades = 2.0
 		add_child(warm_spot)
+		somebody = Hum.new()
+		somebody.voice(library.care,9.0,1.35,14.0)
+		somebody.rises = .9
+		somebody.fades = .25
+		add_child(somebody)
 	for spot in SPOTS:
 		spot_clocks.append(rng.randf_range(spot.every[0]*.3,spot.every[1]))
 		spot_places.append(place_of(spot))
@@ -723,6 +730,12 @@ func update_care(dt: float):
 	var heat: float = tower.being_lit() if tower else 0.0
 	var inside: bool = heat>0 and coast.in_the_hall(coast.motion.point,coast.motion.storey)
 	note("warm_spot",warm_spot.at(tower.spot_place() if inside else null,.45+.55*heat,dt),warm_spot)
+
+	hums[1] = maxf(0.0,hums[1]-dt)
+	note("somebody",somebody.at(hums[0].global_position+Vector3.UP*.8 if hums[1]>0 and is_instance_valid(hums[0]) else null,1.0,dt),somebody)
+
+func hum_to_himself(who: Node3D,seconds: float):
+	hums = [who,seconds]
 
 func note(id: String,said: String,from: Node3D):
 	if said=="begins":

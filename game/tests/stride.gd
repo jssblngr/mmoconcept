@@ -137,7 +137,7 @@ func talking():
 	var nib: Dictionary = Residents.PEOPLE.factor
 	var home: Vector2 = nib.place
 	off()
-	nib.place = game.motion.point+Vector2(-2.2,1.3)
+	Residents.put("factor",game.motion.point+Vector2(-2.2,1.3))
 	key(KEY_E)
 	check(game.talk.visible and game.talk.speaker=="factor","E speaks to somebody")
 	running("in passing")
@@ -152,7 +152,7 @@ func talking():
 	running("and you run on when it closes")
 	# A click stops you beside them, and they go on talking.
 	off()
-	nib.place = game.motion.point+Vector2(-2.2,1.3)
+	Residents.put("factor",game.motion.point+Vector2(-2.2,1.3))
 	key(KEY_E)
 	click(Vector2(200,600))
 	check(not game.following and game.talk.visible,"a click stops you, still talking")
@@ -163,14 +163,14 @@ func talking():
 	check(not game.talk.visible and not game.following,"a second click ends the talk, and does not set you off")
 	# Clicking on somebody is a click: it stops you and speaks to them.
 	off()
-	nib.place = game.motion.point+Vector2(-1.5,1.0)
+	Residents.put("factor",game.motion.point+Vector2(-1.5,1.0))
 	game.neighbors.actors.factor.position = Vector3(nib.place.x,game.motion.height_at(nib.place),-nib.place.y)
 	game.sync_view()
 	click(game.camera.unproject_position(game.neighbors.actors.factor.position+Vector3.UP))
 	check(game.talk.visible and not game.following and game.motion.velocity==Vector2.ZERO,"a click on somebody stops you to talk")
 	key(KEY_E)
 	check(not game.talk.visible,"E ends it")
-	nib.place = home
+	Residents.put("factor",home)
 
 # The pointer in a window is busy there. The way you were going holds.
 func pointing():
@@ -311,16 +311,16 @@ func served():
 	check(server.drops.size()==1,"and takes it back")
 	slowest = minf(slowest,m.velocity.length())
 	tick(server,{"Mara":Vector2.LEFT})
-	nib.place = m.point+Vector2(-1.5,1.3)
+	Residents.put("factor",m.point+Vector2(-1.5,1.3))
 	var hello: Dictionary = server.action(g,3,"meet","factor","")
 	check(hello.has("message") and g.speaker=="factor","somebody answers in passing")
 	slowest = minf(slowest,m.velocity.length())
-	nib.place = m.point+Vector2(4.5,0)
+	Residents.put("factor",m.point+Vector2(4.5,0))
 	check(server.in_talk(g,"factor"),"and still hears you a little way off")
-	nib.place = m.point+Vector2(Residents.LEASH+.1,0)
+	Residents.put("factor",m.point+Vector2(Residents.LEASH+.1,0))
 	check(server.action(g,4,"answer","factor","leave").is_empty(),"but not from further")
 	check(slowest>FULL,"and the server never slows you (%.2f m/s)" % slowest)
-	nib.place = home
+	Residents.put("factor",home)
 	# Resting: steering sent before E and still on its way does not undo it.
 	m.point = m.resume(m.map.font_point()+Vector2(1.6,0))
 	g.fight.player.health = 40
