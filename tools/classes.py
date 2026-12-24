@@ -10,7 +10,7 @@ rank effects from game/data/teachers.json. Nothing in the game uses it.
     python3 tools/classes.py places     where every lesson stands, and who pulls on what
     python3 tools/classes.py doors      when each trainer opens, in several lives
     python3 tools/classes.py moon       the blue light, and what a scholar learns by
-    python3 tools/classes.py crafts     how long the crafts take, by how far out you lean
+    python3 tools/classes.py crafts     how long the crafts take, and who has room for how many
     python3 tools/classes.py notices    when somebody remarks on how you lean
     python3 tools/classes.py map        the picture of it, as SVG
     python3 tools/classes.py born       how the gap between the peoples closes (tools/peoples.json)
@@ -272,7 +272,7 @@ PLACES = {
     'Kindling': ('Ena', (.1, .8, .1)), 'Mending': ('Tovin', (0, 1, 0)), 'Solace': ('Tovin', (0, 1, 0)), 'Stewardship': ('Tovin', (0, 1, 0)),
     'Reach': ('Maud', (.3, .65, .05)), 'Surge': ('Maud', (.3, .65, .05)), 'Raising': ('Hesk', (0, 1, 0)), 'Circle': ('Oda', (.05, .65, .3)),
     'Wellspring': ('Oda', (0, .5, .5)), 'Warmth kept': ('Oda', (0, .5, .5)),
-    'Borrowed light': ('Pip', (.05, .05, .9)), 'Tidewalking': ('Seren', (.25, .25, .5)), 'the deep pool': ('Seren', (0, .1, .9)), 'sitting still': ('Seren', (0, 0, 1)),
+    'Moonlight': ('Pip', (.28, .28, .44)), 'Tidewalking': ('Seren', (.25, .25, .5)), 'the deep pool': ('Seren', (0, .1, .9)), 'sitting still': ('Seren', (0, 0, 1)),
 }
 
 def pulls(on, by):
@@ -332,7 +332,7 @@ def show_map():
     who = {'Bram': ((1/3, 1/3, 1/3), 'now', 14, 6), 'Wick': ((.29, .29, .42), 'now', 14, 6), 'Orla': ((.90, .07, .03), 'now', 14, 6), 'Brunna': ((.90, .015, .085), 'now', 14, 6),
            'Kest': ((.71, .13, .16), 'now', 14, 6), 'Hale': ((.575, .355, .07), 'now', 14, 6), 'Grell': ((.47, .13, .40), 'now', 14, 6), 'Tovin': ((.05, .92, .03), 'now', -72, 6),
            'Hesk': ((.03, .88, .09), 'now', -70, 6), 'Maud': ((.25, .68, .07), 'now', 14, 6), 'Oda': ((.03, .55, .42), 'more', 16, 6), 'Ena': ((.11, .77, .12), 'more', -60, 6),
-           'Seren': ((.10, .12, .78), 'more', 24, 6), 'Pip': ((.02, .05, .93), 'more', 40, 6), 'Linnet': ((.42, .34, .24), 'more', 14, 6), 'Mab': ((.485, .485, .03), 'more', 14, 6), 'Nettie': ((.49, .03, .48), 'more', -90, 6),
+           'Seren': ((.10, .12, .78), 'more', 24, 6), 'Pip': ((.255, .265, .48), 'more', -52, 6), 'Linnet': ((.42, .34, .24), 'more', 14, 6), 'Mab': ((.485, .485, .03), 'more', 14, 6), 'Nettie': ((.49, .03, .48), 'more', -90, 6),
            'Corrie': ((.56, .05, .39), 'more', -86, 6), 'Moth': ((.80, .02, .18), 'new', -76, 6), 'Posy': ((.45, .22, .33), 'new', 16, 6), 'Osric': ((.66, .31, .03), 'new', 14, 6)}
     areas = {'MAULER': (315, 1075), 'FENCER · STRIDER': (440, 925), 'ANCHOR': (560, 1015), 'RANGER': (640, 925), 'VIPER': (590, 645), 'WARDEN': (590, 700),
              'PALADIN': (705, 1018), 'WAYFARER': (905, 1050), 'LIFECALLER': (1262, 1066), 'BEACON': (1140, 925), 'CONDUIT': (1030, 760), 'SCHOLAR': (800, 262)}
@@ -406,17 +406,18 @@ def show_doors():
 # docs/classes.md, part F.
 LIGHT, SPENDS, TORCH, NIGHT = (.4, 14), .5, 12.5, 100*(24-20.5+5.2)/24     # metres a rank adds, Spirit a second, a torch's metres, minutes from dusk to dawn
 
-def reach_of(rank, lean): return (5+mellow(*LIGHT, rank))*min(1, lean/.5)**.5 if lean > .03 else 0
+def reach_of(rank): return 5+mellow(*LIGHT, rank)
 
 def show_moon():
-    print(f'The blue light. A torch reaches {TORCH} m for ever, and a night lasts {NIGHT:.0f} minutes')
-    for total in (1, 10, 50, 150, 300, 1000):
-        pool, sit, light = (0, 0, 1) if total == 1 else (total*.4, total*.2, total*.4)
+    print(f'Moonlight. A torch reaches {TORCH} m for ever, and a night lasts {NIGHT:.0f} minutes. After 10, 20, 40, 100 and 300 lessons it reaches '+', '.join(f'{reach_of(n):.1f}' for n in (10, 20, 40, 100, 300))+' m')
+    print('Somebody who studies the Moon: two fifths into the pool, two into the light, one into sitting')
+    for total in (50, 150, 300, 1000):
+        pool, sit, light = total*.4, total*.2, total*.4
         size = 100+mellow(3.5, 900, pool); lit = size/SPENDS; rest = size/(BACK+mellow(*SIT, sit))
-        print(f'  {total:5d} Moon ranks: {reach_of(light, 1):4.1f} m for {lit/60:4.1f} min, then {rest/60:.1f} min of sitting. {lit/(lit+rest):.0%} of a night')
-    print('One lesson of it for somebody else: how far it reaches')
-    for who, own in (('a newcomer with only Bram\'s lessons', 0), ('a fighter of 100', 80), ('a fighter of 300', 250), ('a healer of 300', 240)):
-        print(f'  {who:38}'+', '.join(f'{n} lessons {reach_of(n, n/(n+own)):.1f} m' for n in (1, 10, 40, 100)))
+        print(f'  {total:5d} Moon ranks: {reach_of(light):4.1f} m for {lit/60:4.1f} min, then {rest/60:.1f} min of sitting. {lit/(lit+rest):.0%} of a night')
+    print('Anybody else with a pool of 100 and ten lessons, by how much Spirit comes back a second while cold')
+    for back in (.8, .4, .25): print(f'  {back:4}: {100/SPENDS/60:.1f} min of light, {100/back/60:.1f} dark, {(100/SPENDS)/(100/SPENDS+100/back):.0%} of a night')
+    print(f"Ten lessons cost {paid(10, 1)} experience: "+', '.join(f'{60*paid(10, 1)/pace(at):.0f} min for a fighter of {at}' for at in (50, 100, 300))+f". One takes {pulls('Force', 'Moonlight'):.2f} of a rank of Force and counts {counts('Moonlight')[2]:.2f} towards the Moon")
     print('What a scholar learns by, beside a fighter in the same company: ranks after')
     for name, part in (('lighting the way, a third of the time dark', .33*.67), ('half of it dark: caves, the Blackspruce', .5*.67), ('always in the dark', .67)):
         row = []
@@ -429,7 +430,7 @@ def show_moon():
 DEPTHS = {'Hand': 15, 'Maker': 90, 'Master': 210}
 WANTED = {'Hand': 1.5, 'Maker': 25, 'Master': 130}      # the hours part G proposes instead
 MIXED = [(2, 68), (10, 146), (25, 229), (50, 331), (130, 543), (260, 777), (520, 1106), (780, 1354)]
-CRAFTS, FULL, SLOWEST = 7, 2, 1/3       # how many there are, how many go at full pace for anybody, and the pace of the others furthest out
+CRAFTS, FULL = 7, 2        # how many there are, and how many everybody has room for
 
 def making(rank):
     """Hours of making until somebody has this many ranks in one craft, at full pace."""
@@ -438,57 +439,58 @@ def making(rank):
         if rank <= r: return before[0]+(h-before[0])*(paid(rank, FIGHTING)-paid(before[1], FIGHTING))/(paid(r, FIGHTING)-paid(before[1], FIGHTING))
         before = (h, r)
 
-def outward(life, total, crafts=0.):
-    """Which part of all they have learned lies in the direction they lean most, making included. Crafts and Bram's lessons lie in the middle."""
-    known = lived(life, total) if life else {'Fitness': 7, 'Renewal': (total-7)/2, 'Endurance': (total-7)/2}
-    side = [sum(paid(n, 1)*counts(k)[way] for k, n in known.items()) for way in range(3)]
-    return max(side)/(sum(paid(n, 1) for n in known.values())+crafts)
+def tug(life, total):
+    """How much of all somebody has learned lies more towards the Earth than the Sun, or the other way round. The Moon doesn't count."""
+    known = lived(life, total)
+    side = [sum(paid(n, 1)*counts(k)[way] for k, n in known.items()) for way in (0, 1)]
+    return abs(side[0]-side[1])/sum(paid(n, 1) for n in known.values())
 
-def room(out): return max(SLOWEST, 1-out)
+def room(pull): return round(FULL+(CRAFTS-FULL)*min(1, max(0, (.5-pull)/.25)))
 
-def alone(hours_, slow, full=FULL):
-    """Hours until one person has all seven crafts, if one takes this long."""
-    return hours_*(full+(CRAFTS-full)/slow)
-
-def town(people, weeks, rule, hours_, tries=400, seed=1):
+def town(people, weeks, others, hours_, tries=1500, seed=3):
     """A third of the people make things in earnest, three hours a week, one craft after the other, chosen without a plan.
-    How many of the seven guilds have nobody this deep, how many crafts such a person has, and which part of them has all seven."""
-    luck = random.Random(seed); empty = whole = held_ = makers = 0
+    70% lean far to the Earth or the Sun, and for them a third craft goes at this pace. The rest stand in the middle or with the Moon.
+    How many of the seven guilds have nobody this deep, how many crafts each sort has, and which part has all seven."""
+    luck = random.Random(seed); empty = whole = 0; crafts, n_ = [0, 0], [0, 0]
     for _ in range(tries):
         held = set()
-        for _ in range(round(people/3)):
-            kind = luck.random(); slow = {'no limit': 1, 'two and no more': 1 if kind > .85 else 0, 'by lean': 1 if kind > .85 else .7 if kind > .7 else .44}[rule]
+        for _ in range(max(1, round(people/3))):
+            middle = luck.random() > .7; slow = 1 if middle else others
             left = 3*weeks*luck.uniform(.5, 1.5); done = 0
             for n, craft in enumerate(luck.sample(range(CRAFTS), CRAFTS)):
                 if n >= FULL and not slow: break
                 left -= hours_/(1 if n < FULL else slow)
                 if left < 0: break
                 held.add(craft); done += 1
-            whole += done == CRAFTS; held_ += done; makers += 1
+            whole += done == CRAFTS; crafts[middle] += done; n_[middle] += 1
         empty += CRAFTS-len(held)
-    return empty/tries, held_/makers, whole/makers
+    return empty/tries, crafts[0]/n_[0], crafts[1]/n_[1], whole/sum(n_)
 
 def show_crafts():
-    print('Hours of making until one craft is this deep, at full pace: '+', '.join(f'{d} {making(n):.1f}' for d, n in DEPTHS.items()))
-    print('How far out somebody is, and how fast a third craft goes. Making is this part of all they do: none, a tenth, a third, half')
-    for name, life, total in (('even fighter', 'even fighter', 300), ('guard', 'guard', 300), ('healer', 'healer', 300), ('halfway', 'halfway', 300), ('traveller', None, 60)):
-        whole = sum(paid(n, 1) for n in (lived(life, total) if life else {'Fitness': 7, 'Renewal': 26.5, 'Endurance': 26.5}).values())
-        print(f'  {name:14}'+', '.join(f'{outward(life, total, whole*part/(1-part)):.0%} out {room(outward(life, total, whole*part/(1-part))):.0%}' for part in (0, .1, 1/3, .5)))
-    print('Hours of making until one person has all seven, alone: with the ranks on paper, and with the hours proposed ('+', '.join(f'{d} {h}' for d, h in WANTED.items())+')')
-    for name, slow in (('no limit, or the middle', 1), ('halfway, makes a third of the time', .7), ('a fighter who makes a third of the time', .44), ('furthest out', SLOWEST)):
-        print(f'  {name:42}'+', '.join(f'{d} {alone(making(DEPTHS[d]), slow):.0f} and {alone(WANTED[d], slow):.0f}' for d in ('Maker', 'Master')))
-    print('A third of a world makes in earnest, three hours a week. Guilds without a Maker / crafts a maker has at that depth / makers who have all seven')
-    for name, hours_ in (('on paper', making(DEPTHS['Maker'])), ('proposed', WANTED['Maker'])):
-        for people in (10, 20, 50):
-            for weeks in (13, 26, 52, 104):
-                print(f'  {name:9}{people:3d} people, {weeks:3d} weeks: '+'; '.join(f'{rule} '+'{:.1f} / {:.1f} / {:.0%}'.format(*town(people, weeks, rule, hours_)) for rule in ('no limit', 'two and no more', 'by lean')))
+    print('Hours of making until one craft is this deep: on paper '+', '.join(f'{d} {making(n):.1f}' for d, n in DEPTHS.items())+'. Proposed '+', '.join(f'{d} {h}' for d, h in WANTED.items()))
+    print('The tug between Earth and Sun, and how many crafts somebody has full room for')
+    for life in LIVES: print(f'  {life:20}'+', '.join(f'{n} ranks {tug(life, n):.0%} {room(tug(life, n))}' for n in (60, 150, 400)))
+    print('Guilds without a Maker / crafts of somebody far out / of somebody in the middle / makers who have all seven')
+    for people in (10, 20, 50):
+        for weeks in (26, 52, 104):
+            print(f'  {people:3d} people, {weeks:3d} weeks: '+'; '.join(f'{name} '+'{:.1f} / {:.1f} / {:.1f} / {:.0%}'.format(*town(people, weeks, others, WANTED['Maker'])) for name, others in (('no limit', 1), ('slower, a third', 1/3), ('two fully', 0))))
 
 # docs/classes.md, part H. Ranks towards a side, and how much of what counts must lie there, until somebody remarks on it.
 STEPS = [(25, 1/3), (100, 1/2), (320, 2/3), (950, 2/3)]
 EARLY, LATE = .6, 1.4       # whoever belongs to that side notices sooner, the others later
 MIDDLE_STEPS = [60, 300]    # for those who lean nowhere: all their hours, as an even fighter's ranks, with no side above a quarter
-LIVES['scholar'] = {'Borrowed light': 1, 'the deep pool': 1, 'sitting still': 1, 'Tidewalking': .7, 'Pathfinding': .01}
+LIVES['scholar'] = {'Moonlight': 1, 'the deep pool': 1, 'sitting still': 1, 'Tidewalking': .7, 'Pathfinding': .01}
+LIVES.update({
+    'mauler': {'Force': 1.5, 'Fury': .3, 'Endurance': 1.2, 'Vanguard': 1, 'Footwork': 1}, 'ranger': {'Aim': 1, 'Draw': 1, 'Force': 1, 'Footwork': 1, 'Endurance': 1},
+    'viper': {'Throwing': 1, 'Venom': 1, 'Flank': 1, 'Dodge': 1, 'Endurance': 1}, 'warden': {'Houndlore': 1, 'Challenge': 1, 'Poise': 1, 'Endurance': 1},
+    'paladin': {'Amber': .6, 'Challenge': 1, 'Keeping watch': 1, 'Tending': 1, 'Endurance': 1.2}, 'beacon': {'Kindling': 1.5, 'Mending': 1, 'Reach': 1, 'Circle': 1, 'Endurance': 1},
+    'conduit': {'Wellspring': 1, 'Circle': 1, 'Kindling': 1, 'Warmth kept': .7, 'Endurance': .7}, 'healer with a bow': {'Kindling': 1.5, 'Mending': 1, 'Draw': 1, 'Reach': 1, 'Endurance': 1}})
 LIVES['traveller'] = {'Endurance': 1.5, 'Renewal': 1, 'Draw': .5, 'Throwing': .5, 'Tidewalking': .5, 'Keeping watch': .5}
+
+def most(life, total):
+    """The part of all they know that lies on the side they lean to most."""
+    known = lived(life, total)
+    return max(sum(paid(n, 1)*counts(k)[way] for k, n in known.items()) for way in range(3))/sum(paid(n, 1) for n in known.values())
 
 def show_notices():
     print('Ranks in all, and hours in a regular three, until somebody remarks on it: one who belongs to that side, and one who doesn\'t')
@@ -502,7 +504,7 @@ def show_notices():
         print(f"  {life:13}{('Earth', 'Sun', 'Moon')[side]:6}"+'; '.join(row))
     for life in ('traveller', 'halfway', 'even fighter'):
         n = next((n for n in range(1, 3001) if ranks(sum(paid(v, 1) for v in lived(life, n).values()), 6) >= MIDDLE_STEPS[0]), None)
-        print(f'  {life:13}most of what they know lies {outward(life, 100):.0%} one way at 100 ranks, {outward(life, 300):.0%} at 300. In the middle from a quarter down')
+        print(f'  {life:13}most of what they know lies {most(life, 100):.0%} one way at 100 ranks, {most(life, 300):.0%} at 300. In the middle from a quarter down')
 
 if __name__ == '__main__':
     tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born, 'spirit': show_spirit, 'arms': show_arms, 'places': show_places, 'doors': show_doors, 'moon': show_moon, 'crafts': show_crafts, 'notices': show_notices, 'map': show_map}

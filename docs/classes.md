@@ -11,18 +11,18 @@
 | [C. Trainers](#c-trainers) | Who teaches what, and how hard they pull | **Moth, Posy and Osric accepted by the creator, 24 December.** The rest drafted, two new skills measured |
 | [D. When they open](#d-when-they-open) | Doors along the way | **The first build is decided:** "Yes, build that first." After Spirit, before the peoples. The doors are drafted |
 | [E. Abilities on the number keys](#e-abilities-on-the-number-keys) | One, two or none | Drafted: mostly none |
-| [F. First steps to the Moon](#f-first-steps-to-the-moon) | The glow, the book, meditation | Drafted. A tiny first experiment |
-| [G. Crafts](#g-crafts) | How many, without guilds | Drafted. Nothing to build before there's a third craft |
-| [H. Who notices](#h-who-notices) | When the remarks come | Drafted. A small first experiment with two people who are here already |
+| [F. First steps to the Moon](#f-first-steps-to-the-moon) | The pool, moonlight, sitting still | **The pool, the way to it and ten lessons decided by the creator, 24 December.** Being built on `claude/lore-moon`. The rest drafted |
+| [G. Crafts](#g-crafts) | How many, without guilds | **Being talked over.** Nothing to build before there's a third craft |
+| [H. Who notices](#h-who-notices) | When the remarks come | **Cobb and Seren decided by the creator, 24 December.** Not built. The rest drafted |
 | [What it takes to carry it](arms.md) | Which training weapons and armour ask for, and what a newcomer starts with. A page of its own, for the equipment session | Planned |
 
-**All eight parts are written.** What comes next, in this order: Spirit *(being built)*, [Mab and a Fighter's coal](#the-first-build-mab-and-a-fighters-coal) *(decided)*, the peoples *(accepted)*, then [the pull](#the-pull-exactly), which is the big one, and the doors after it. Three small things need nobody to wait for them: [Pip's pool](#the-pool), [Cobb and Seren](#who), and that the first crafts [remember the hours](#g-crafts).
+**All eight parts are written.** What comes next, in this order: Spirit *(being built)*, [Mab and a Fighter's coal](#the-first-build-mab-and-a-fighters-coal) *(decided)*, the peoples *(accepted)*, then [the pull](#the-pull-exactly), which is the big one, and the doors after it. Two small things need nobody to wait for them: [Cobb and Seren](#who), and that the first crafts [remember the hours](#g-crafts).
 
 **Open with the creator**
-1. Does [the forge](#where-a-newcomer-meets-it) leave Pebblewick for Fort Rostock?
-2. May [Pip's pool](#the-pool) go in as a secret, without a word to the players?
-3. Should those who [stay in the middle](#g-crafts) be the ones who can learn every craft?
-4. May [Cobb and Seren](#h-who-notices) begin to notice?
+1. [Crafts:](#g-crafts) all seven for the middle and for scholars, two fully for everybody else. If somebody from the middle then turns to a side, do the other five wait until they come back?
+2. Fighters keep [only the plain lessons](#what-stays-in-pebblewick) in Pebblewick. Do the healers' later lessons move out as well?
+
+**Settled on 24 December:** the forge goes to Fort Rostock. Pip's pool is a secret and being built. Cobb and Seren may begin to notice.
 
 Three words are used strictly here. **Decided** is the creator's. **Proposed** is mine, or another session's where it says so. For numbers, **measured** comes from fights in the game's own code, **calculated** from its formulas, and **guessed** means nobody has checked.
 
@@ -140,7 +140,24 @@ So a small people learns on the first evening not to take on two at once, and a 
 | Minou | 30 | 30 | 51 | 10 |
 | Frosk | 30 | 29 | 47 | 9 |
 
-**The weak spot is the last column, and it isn't the peoples' doing.** A new healer in a group learns a fifth of what the Fighters do, whoever they are. [Part B](#what-really-holds-a-new-healer-back) finds out why.
+**The healer alone is the one to look at,** since [that's how a healer's first evening goes](#everybody-begins-with-rats): they strike for themselves and mend themselves. *Measured again with the accepted Spirit rules, experience in an hour of hunting. Twelve dens each, so a fifth either way is chance.*
+
+| | From the start | At 20 ranks | At 50 |
+| --- | ---: | ---: | ---: |
+| *A Fighter alone, today* | 2,500 | 3,700 | 4,000 |
+| Human healer | 3,500 | 4,300 | 4,700 |
+| Halfling | 2,700 | 4,300 | 4,300 |
+| Dwarf | 3,300 | 4,500 | 5,400 |
+| Alder | 3,800 | 5,500 | 5,800 |
+| Knott | 3,700 | 4,300 | 4,500 |
+| Minou | 5,700 | 5,900 | 5,900 |
+| Frosk | 3,700 | 4,100 | 4,200 |
+
+- **Healers of every people stay ahead of a Fighter,** as the creator wants it.
+- **The Minou is the best at it,** because they're hard to hit *and* their Spirit comes back fast. If that turns out to be more than chance in play, take four ranks of their Flow away.
+- **A Frosk's deep pond helps them less here** than one might think. Alone it's the return that counts. In company they're [among the best](#in-company).
+
+*The last column of the table above is a healer who goes in a company from the very first evening. They learn a fifth of what the Fighters do, whoever they are, and [part B](#what-really-holds-a-new-healer-back) mends that. But nobody has to begin that way.*
 
 ## In company
 
@@ -318,6 +335,8 @@ At least three for every area, and the Human for all of them.
 1. **Mending after the fight counts too,** for two thirds of the lesson, if the creature that left the wound has fallen. Raising works that way already.
 2. **Out of Spirit, a healer can press on with their own Health.** Let go and press again: that is the choice. One and a half of yours for each one of theirs. It works for raising as well.
 
+*This is about a healer who goes in a company from the very first evening. Hardly anybody will: [alone they learn faster](#everybody-begins-with-rats), and faster than a Fighter.*
+
 | Two Fighters and a new healer | Today | Slow and weak, nothing else | With the lesson and both rules |
 | --- | ---: | ---: | ---: |
 | Healer's ranks after two hours | 10 | 4 | **15** |
@@ -328,7 +347,7 @@ At least three for every area, and the Human for all of them.
 
 **The big rescue stays, and gets a price.** A small pool can't save two friends at once any more. The healer's own Health can. That's a better moment than a full blue bar: you see somebody grow pale for you.
 
-**What has to give:** a company with a new healer hunts between half and two thirds as fast as today at first, and waits more.
+**What has to give:** a company that brings a *new* healer hunts between half and two thirds as fast as today at first, and waits more.
 
 **Accepted by the creator on 24 December,** all of it. Going on with your own Health needs feedback, such as a sound. [How that could be](#hearing-and-seeing-it)
 
@@ -345,7 +364,7 @@ Everything below was proposed by me and accepted as a whole on 24 December. The 
 
 ## What really holds a new healer back
 
-*Read this with the creator's later word in mind: new healers will mostly [fight rats alone](#everybody-begins-with-rats) for their first few dozen ranks, and that goes as well as for Fighters. What follows is about those who go in a group from the first evening, and it still holds from about 60 ranks on, when healers need company.*
+*Read this with the creator's later word in mind: new healers will mostly [fight rats alone](#everybody-begins-with-rats) for their first few dozen ranks, and [that goes better than for Fighters](#everybody-begins-with-rats). What follows is only about those who go in a group from the first evening.*
 
 I let the same three hunt den after den, at every quarter whatever taught the three most, with one rule changed at a time.
 
@@ -453,7 +472,7 @@ A new healer has 33 Health to give out of Spirit. If a friend is still going dow
 *The creator's idea, worked out. The numbers are proposed.*
 
 1. **Whoever uses a Moon art is cold,** for as long as it lasts and for ten minutes after. That's a tenth of a day.
-2. **While you're cold, what you learned about calling Spirit back does nothing.** It returns 0.8 a second, as on your first day. The three seconds' wait stays.
+2. **While you're cold, what you learned about calling Spirit back does nothing.** It returns 0.8 a second, as on your first day. *Since anybody may learn moonlight now, I propose 0.25 instead. [Why](#moonlight)* The three seconds' wait stays.
 3. **It never adds up.** Using an art again only starts the ten minutes over.
 4. **Lessons against it make it shorter,** never weaker: 9½ minutes after the first, about 6½ after 15, 4½ after 50, and never less than three. If they made it weaker, a mix would have its fast return back.
 5. **Sitting still works through it.** That's the Moon's own way back.
@@ -514,7 +533,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 ## What follows
 
 - **Healers who exist already** have ranks in Spirit and Flow. *Proposed:* both turn into Kindling, for exactly what they cost. Nothing is lost.
-- **A healer alone** gets as far on the first evening as today: 31 ranks. Alone they walk back to Sella's well anyway.
+- **A healer alone** is slowed at first and still ahead of a Fighter: 3,300 an hour against 2,500 on the first evening, 4,600 against 4,000 at 50 ranks. [All of it](#everybody-begins-with-rats)
 - **Only healers see a Spirit bar today.** Somebody the Moon has taught needs one too, and for everybody else it stays hidden. So a Frosk who fights never learns how deep their pond is, unless somebody tells them. I rather like that.
 
 ## What it costs to build
@@ -562,7 +581,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 | **Corrie** at the hive's mouth, who counts the red ones | How a Redjaw thinks, as Grell teaches hounds |
 | **Ena** | *Kindling*, [accepted with part B](#b-spirit) |
 | **Oda** | Lessons against the cold |
-| **Pip,** who keeps the moon eggs | The borrowed light. [Part F](#f-first-steps-to-the-moon) |
+| **Pip,** who keeps the moon eggs | Moonlight. [Part F](#f-first-steps-to-the-moon) |
 | **Seren** | The deep pool and sitting still. Part F as well |
 
 **One rule for the pull: a trainer takes only from what has little in common with their own lesson.** It turns out that every class can then train everything it needs and loses nothing. Only somebody who wants the purest of two sides at once pays for it.
@@ -603,7 +622,9 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 
 *Direction from the creator, passed on by the lore session:* "New healers will probably fight and kill rats or low level creatures that they can still hit in order to get their first few dozen ranks anyway, so they should keep up with fighters in early game while they can still fight." Only after they outgrow the lowest creatures do they need a group.
 
-- **What you need against rats counts for no side.** Fitness, Renewal and Endurance are Bram's and Ena's, stand in the middle, are never pulled and dim no ember. Nothing near home is harder to hit for somebody without Force and Aim. A Healer alone gets as many ranks in the first two hours as a Fighter alone, 31 each on [my reckoning](#a-the-peoples), and as many with the new Spirit rules.
+*And on being shown that healers alone are ahead at first, 24 December:* "I'm actually ok with that. It makes healers a little better to start, but the fighters have a longer landing strip for their ability to solo, especially depending how they train, etc. By around 100-150 total ranks, both should start meeting resistance that encourages them to start grouping up to make gaining experience more viable."
+
+- **What you need against rats counts for no side.** Fitness, Renewal and Endurance are Bram's and Ena's, stand in the middle, are never pulled and dim no ember. Nothing near home is harder to hit for somebody without Force and Aim. **A healer alone is even a little ahead:** they strike for themselves and mend themselves between fights, where a Fighter walks back to the well. Measured by the lore session on today's game: 50 ranks after about 100 minutes of hunting, and 160 for a Fighter.
 - **Whoever went to the yard first** and then turns to healing has a dim ember for an evening or so, not for months. *Calculated:*
 
 | Lessons taken in the yard first | The ember after 5 healing lessons | After 10 | After 20 |
@@ -613,9 +634,26 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 | 20 | 50% | 76% | 100% |
 | 40 | 31% | 51% | 76% |
 
-- **The hand-over** comes when the rats run dry: grey ones teach until 60 ranks, brown ones until 80. From there a healer needs company, and a company starts to want a healer. With the accepted Spirit rules a healer in a three then learns 93% of a Fighter's part, where it's 70% today. *Measured at 60 ranks.* So the step holds.
+- **Company begins to pay at 100 to 150 ranks,** for both, as the creator wants it. *Measured with the accepted Spirit rules: experience in an hour of hunting, for each person.*
+
+| Ranks | A Fighter alone | A healer alone | Each in a company of three |
+| ---: | ---: | ---: | ---: |
+| 0 | 2,500 | 3,300 | 2,200 |
+| 20 | 3,700 | 4,300 | 2,600 |
+| 50 | 4,000 | 4,600 | 3,600 |
+| 75 | 3,200 to 3,700 | 3,800 | 2,500 |
+| **100** | **1,800** | **2,000** | **2,400** |
+| **150** | 2,200 | 2,100 | **5,200** |
+| 200 | 2,600 | 1,100 | 4,500 |
+
+  *Each figure is twelve dens of the best prey, so a fifth either way is chance. The redjaws are left out: two scouts on an empty field are easy, and at home nine others come.*
+
+  - **Until 75 ranks everybody is better off alone.** What lives near home is enough for one and too little for three.
+  - **At 100 the good prey runs dry.** At 150 a company learns more than twice as much.
+  - **A Fighter can go on alone longer,** if they've learned Renewal from Bram. By 200 they learn more than twice what a healer alone does. Without Renewal they walk home after every fight and get half as much from 100 on. *So somebody should tell a Fighter about Renewal.*
+  - **A new healer stays ahead with the new Spirit rules,** by a third on the first evening and by 15% at 50 ranks. So Spirit needs no change for this.
 - **For scholars the same goes.** They begin with rats too, and nothing they learned from Bram stands in their way.
-- **Somebody should say it.** At the hand-over Ena or Sella tells a healer that it's time to find company. That's the first door of part D.
+- **Somebody should say it,** to a healer and to a Fighter, at about 110 ranks. [The words are in part D.](#how-a-player-learns-that-a-door-is-near)
 
 ## Everybody who teaches
 
@@ -638,8 +676,8 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 | **Corrie** | the hive's mouth, 1.1 km | **Redjawlore** | the same | Sun 0.93 | 4 | something of theirs | begins to teach |
 | **Brunna** | the Reedsward, 1.2 km | Fury | the Earth's corner | Sun and Moon 1.33 | 4 | Varn's word | as today |
 | **Oda** | the stone ring, 1.3 km | Circle, Wellspring, **against the cold** | Sun, towards the Moon | Earth 1.13 to 1.33 | 5 | a companion | one lesson more |
-| **Seren** | the lagoon's islet, 2.1 km | Tidewalking, **the deep pool, sitting still** | towards the Moon, up to its corner | Earth and Sun 0.33 to 1.33 | 5 | reaching her | two lessons more |
-| **Pip** | the hill above the lagoon, 2.1 km | **Borrowed light** | the Moon's corner | Earth and Sun 1.13 | 4 | having been in the pool | begins to teach |
+| **Seren** | the lagoon's islet, 2.1 km | Tidewalking, **the deep pool, sitting still** | towards the Moon, up to its corner | Earth and Sun 0.33 to 1.33 | 5 | the way over the water, on a night with a moon | two lessons more |
+| **Pip** | the lagoon's islet, 2.1 km | **Moonlight** | close to the middle, a little towards the Moon | Earth and Sun 0.21 | 4 | having been in the pool | begins to teach. *The creator's word* |
 | **Mab** | the Halfway fire, 2.3 km | **Keeping watch, Tending** | halfway, Earth and Sun | Moon 1.33 | 8 | nothing | begins to teach |
 | **Moth** *(new)* | Cedarhearth, 3.7 km | **Answer, Flank** | well out to the Earth | Sun 1.13, Moon 0.73 | 5 | coming up behind her unheard | |
 | **Nettie** | Tamarak, 3.7 km | **Venom** | between Earth and Moon | Sun 1.13 | 5 | a toad's gland | with darts |
@@ -650,6 +688,36 @@ Later, when there is something to hold: **Gil** at the toll for the pike ("It's 
 **Books.** Those in town hold a little more than today. At three hundred ranks a lesson takes some ten minutes of play, so a book of five is gone within the hour, and nobody wants to run back that often. The further out somebody lives, the thinner the book. You've come all that way to see *them*.
 
 **What becomes of "for Fighters" and "for Healers".** With the lock gone, a healer may ask Orla. She warns them, and teaches. Healing lessons still ask for a lit ember, since there's nothing to practise with otherwise.
+
+## What stays in Pebblewick
+
+*Decided, 24 December: "Just the most basic of fighter training in Pebblewick." Which lessons those are, and where the others go, is proposed.*
+
+**The five plain lessons are enough for as long as people stay there.** Fighters who may only learn Health, Balance, its return, aim and force, beside an even Fighter of the same hours, alone. *Measured:*
+
+| Hours of a Fighter with | Only the five plain ones | and Dodge | and Vanguard |
+| ---: | ---: | ---: | ---: |
+| 50 ranks | 95% | 93% | 98% |
+| 100 | 98% | 97% | 101% |
+| 200 | 91% | 90% | 94% |
+| 400 | 86% | 89% | 90% |
+
+Up to about 100 ranks nobody misses anything. After that it begins to matter, and that's just when [company begins to pay](#everybody-begins-with-rats) and people set out anyway.
+
+| | Teaches | Where |
+| --- | --- | --- |
+| **Bram** | Fitness, Renewal | stays |
+| **Orla** | Force, Aim, Endurance | stays |
+| **Kest** | Poise, Footwork | stays |
+| **Linnet** | lends a bow to anybody | stays |
+| **Varn** | takes people into his guild, and points the way | stays |
+| **Dodge** | goes from Kest to **Moth**, who teaches everything about not being there | Cedarhearth |
+| **Hale** | Challenge, and Vanguard from Orla | **Chum's Toll, on the near side of the bar,** among the soldiers |
+| **Drawing** | goes to **Lorne** | Fort Rostock |
+
+- **Why Hale at the toll and not at the fort.** The fort lets nobody in free below 500 ranks, and the lesson he has is for a company of 150. "Anyone can swing. I teach you to be the one they swing at." The soldiers there have heard it before.
+- **Whoever has these lessons keeps them.** They only fetch the next book somewhere else.
+- **It could pull companies apart.** If the Fighters' books are at the toll and the healers' in Pebblewick, one of them is always walking the wrong way. *So the same should go for healers:* Ena and Tovin stay with Kindling, Mending and Solace. Maud goes where Hale goes, with Reach, Surge and Stewardship. **To be settled with the creator.**
 
 ## What makes each area feel like itself
 
@@ -808,7 +876,7 @@ Today a dodger is weaker than everybody else, and this brings them most of the w
 
 - "We need to figure out when and how those advanced trainers open up - should be gated by ranks in that direction in order to open up specialized and powerful trainers."
 - [Decided](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks): disciplines open at about 1,000 to 1,500 ranks, and the pace over the years stays as it is.
-- New healers [begin with rats](#everybody-begins-with-rats) and need company once those run dry.
+- New healers [begin with rats](#everybody-begins-with-rats). Both paths should want company from about 100 to 150 ranks on.
 
 ## The rule, exactly
 
@@ -864,7 +932,9 @@ No numbers, no marks on the map, nothing in the ledger. Four voices:
 
 1. **Somebody you know sends you.** A little before a door opens, the trainer you fetch your books from says so. *Drafts:*
    - **Bram,** early: "One at a time. They don't queue, so you'll have to."
-   - **Sella,** to a healer when the rats run dry: "The rats have started to look relieved when they see you. That's not a good sign. Go and find somebody who's bigger than you, and keep them standing." *(The lore session's.)*
+   - **Sella,** to a healer at about 110 ranks, when [company begins to pay](#everybody-begins-with-rats): "The rats have started to look relieved when they see you. That's not a good sign. Go and find somebody who's bigger than you, and keep them standing." *(The lore session's.)*
+   - **Varn,** to a Fighter at about the same time: "You've beaten everything round here that's any good at losing! Take two people and go further. One of them should be able to put you back together." *Draft.*
+   - **Bram,** to a Fighter who keeps walking back to the well: "You could learn to mend on your feet, you know. It's slow. So's walking." *Draft. That's Renewal.*
    - **Kest,** of Moth: "There's a Minou up in Cedarhearth who sleeps all day. Things keep missing her. It's annoying. Go and see how it's done." *(Corrected by the lore session: Kest never praises.)*
    - **Tovin,** of Hesk: he already says that somebody under a broken arch reaches deeper.
    - **Ena,** of Oda: "There's a ring of stones up on the Highsward, and a woman who won't talk to one person. Take somebody."
@@ -1022,95 +1092,113 @@ Five questions. If one answer is no, it isn't a key.
 
 # F. First steps to the Moon
 
-*More of a spoiler than anything else on this page. **No page a player reads may explain it.** Not the guide, not What's new, not a tooltip.*
+*More of a spoiler than anything else on this page. **No page a player reads may explain it.** Not the guide, not What's new, not a tooltip, and not a commit message either.*
 
 ## In two minutes
 
-**The way in is already in the game, and nobody has noticed.** Pip keeps moon eggs in a pool on the hill above the lagoon. At night Pip says: "Look! Look at them! Oh, you should see it from inside the pool. Don't get in the pool."
+**The way in is Pip's pool, and nobody says so.** Pip keeps moon eggs in it, and says at night: "Look! Look at them! Oh, you should see it from inside the pool. Don't get in the pool."
 
-**So: get in the pool.** At night, with your torch out and your ember put away, and stand still. After a while the water's blue climbs up you, and when you step out you're still glowing. That's all. Nobody told you.
+1. **The way over is made of moonlight.** Faint rocks lie under the water, and only while the moon shines on it. Not by day, not under a new moon. You can go alone.
+2. **So you get in the pool,** stand still, and the blue climbs up you. When you step out, you glow for a couple of minutes. When it has worn off you may get in again.
+3. **Pip teaches.** Each lesson makes the pool's glow last longer, up to five minutes. Whoever learns this will think that's all there is to it.
+4. **With the tenth lesson it's yours.** You light it yourself, anywhere, from a key. The creator calls it **moonlight.**
 
-1. **The first time it's a gift.** It lights your way for a few minutes and then it's gone.
-2. **Pip teaches the borrowed light** to whoever has been in the pool. Alone, no friend needed.
-3. **Seren, on the islet,** teaches the deep pool of Spirit and sitting still. Reaching her takes two people and the tide, as today.
+**It's for anybody who commits to it.** The lesson stands close to the middle and takes next to nothing away: about two ranks of a Fighter's for all ten. The price is the [cold](#the-cold).
 
-| | A torch | The borrowed light |
-| --- | --- | --- |
-| **Reaches** | 12 metres, at once | 5 metres at first, a torch's after about 100 ranks, 16 after 300 |
-| **Lasts** | for ever | 3 minutes at first, 9 after 150 ranks, 20 after 1,000. Then you sit |
-| **Hands** | one | none |
-| **Leaves you** | as you were | [cold](#the-cold) |
-| **For whom** | everybody | it burns as bright as you lean to the Moon. A fighter's is hardly a glimmer |
+| | A torch | A Fighter's moonlight, ten lessons | A scholar's, 150 ranks for the Moon |
+| --- | --- | --- | --- |
+| **Reaches** | 12½ metres | 8 | 14 |
+| **Lasts** | for ever | a little over 3 minutes, then about 7 in the dark | 9 minutes, then a little over 1 of sitting |
+| **Of a night, it's lit** | all of it, unless it rains | a third | six sevenths |
+| **Hands** | one | none | none |
+| **Leaves you** | as you were | cold | cold, and it doesn't matter to them |
 
-**What earns a scholar their ranks?** Rats, like everybody, for the first few dozen. Then two things nobody else gets: **lighting the way** for a company in the dark, and **finding** what only shows in blue light.
+**So torches stay.** And a scholar is somebody else altogether: a deep pool, the art of sitting still, a wider light, and eyes for what's written in it.
 
-**It's a slow road.** Somebody who lights the way at night gets about four ranks where a fighter gets ten. That suits a path that should be rare. It mustn't feel like a punishment, so the finds have to be good.
+**One thing has to change for that:** the cold must be colder. As accepted, it gives you back the Spirit of your first day. Whoever never learned to call Spirit loses nothing by that, and would have light for more than half of every night. I propose a quarter of a point a second instead of 0.8.
 
-**The smallest experiment is tiny:** the pool alone. No lesson, no save, no new word. It answers whether anybody gets in.
+**Being built** on `claude/lore-moon`: the way over the water, the pool, and Pip.
 
 ## What the creator said
 
+*24 December. Most of it said to the lore session and passed on.*
+
 - "The moonwell might be for a trainer that teaches you to glow blue in dark places, making a torch unnecessary. This will need to go into a spell or ability book that you can assign to hotkeys. But it costs spirit/mana and runs out."
-- Scholars learn total mana, and to meditate: a little faster, sitting still, open to attacks.
-- Using a scholar's skill leaves the caster [cold](#the-cold). *Accepted.*
+- "Lets spin up a new session to start that with pip's pool. He's the first scholar focused trainer, but creating a scholar light (moonlight?) is pretty close to the center of our class venn diagram, but should require a good 10 ranks or so in order to learn the spell, so something a fighter or healer would have to commit to doing, even if it doesn't pull much ranks the other way. however, it does have the spirit debuff we discussed."
+- "We should rebuild that bridge. No need for cooperative platforms. But it requires moonlight... There's some faint rocks under the water creating a path to Pip, but only when there's some moonlight. You can't cross the water there during the day, and you can't cross during a new moon. The rocks remain faint, even during a full moon, but are visible for exploring players."
+- "A max of maybe 5 minutes total for the pool effect? The first who train this may think that's all it does, until they get the 10th rank and unlock the spell?"
+- **Pip's pool is a secret.** Asked here, and yes.
+- Using a scholar's skill leaves the caster [cold](#the-cold). *Accepted with part B.*
 - In the Blackspruce the cold light is the only one that doesn't draw what mustn't be named. *Passed on by the lore session.*
 
-Everything below is proposed.
+Everything else below is proposed.
 
 ## Where it is
 
-**Moonpool Basin,** two kilometres up the north beach, some five to eight minutes on foot. It has belonged to the Moon since healers went over to the Sun, and nobody needs it for anything now.
-
-| | Who can get there | What's there |
-| --- | --- | --- |
-| **Pip's pool,** on the hill | anybody, alone, along a row of lanterns | The first step |
-| **Seren's islet,** in the lagoon | two people who work out the two stones, and the tide | The second |
+**Moonpool,** two kilometres up the north beach. Pip and Seren are both on the islet. The two flat stones on the shore stay as something old that does nothing.
 
 **The signposts are people, and most of them stand already.**
 - Ena, asked where the water comes from: "There's a spring above the lagoon that tastes the same."
 - Seren: "If you hear humming, that's Pip, on the hill. Follow the lanterns north. Don't hum back."
-- Ula has maps of that beach, and stories about the lagoon.
+- Ula: "I drew the lagoon by day and there was nothing in it. I drew it by night and had to start again." *The lore session's.*
 - Pip, at night, as above. And: "When the moon's on the water I can't tell which ones I grew and which ones just came to visit."
 
 **I wouldn't add a single hint.** If in a month nobody has got in, give one line to somebody who saw it happen once: "There was a girl who used to come down from there in the dark without a lamp. You could see her for miles."
 
 ## The pool
 
-- **When:** any hour of the night, except when there's no moon at all.
 - **How:** wade in, no torch and no ember in the hand, and stand still for about as long as it takes to get bored. Around twenty breaths. A light somebody else holds nearby spoils it.
-- **What you see:** the eggs brighten first. Then the blue comes up from your knees. Your bar of Spirit appears, if you've never had one, and stays as long as the glow does.
+- **What you see:** the eggs brighten first. Then the blue comes up from your knees.
 - **What you're told:** in the log, "It's cold, and it isn't yours." From Pip, the next time you talk: "I *said* don't. … Well. It likes you. It doesn't like everybody. It didn't like the goose."
-- **How often:** once a night. It's a gift, and it's the same for everybody whatever they've trained.
+- **How long:** two minutes untaught, and twenty seconds more for each lesson, so five after nine. It costs no Spirit and leaves nobody cold.
+- **How often:** again as soon as it has worn off.
 
-## The borrowed light
+## Ten lessons
+
+- **Where the lesson stands:** close to the middle, a little towards the Moon. It takes a fifth of a rank from a Fighter's or a healer's purest skill, and nothing at all from anybody near the middle. It counts for a third of a Moon rank.
+- **What it costs:** as much experience as a Fighter of 100 ranks gathers in a quarter of an hour in good company, or in an hour alone. *That's no commitment by itself.*
+- **What makes it one is the way.** With four lessons in a book, ten take three visits, and each visit needs a night with a moon. So it's three evenings, on purpose, for something you believe is only a nicer bath. **Keep the book thin.**
+- **Nobody says what the tenth will do.** Pip, after the second book: "It stays on you longer. It's getting used to you. I don't know what happens after that. I never needed to know." *Draft.*
+
+## Moonlight
 
 1. **You light it yourself,** a soft blue all round you, from a key. No hand, no moment to take it up, nothing carried.
 2. **It works only in the dark.** By day and beside a fire you'd see nothing of it, and it doesn't come.
-3. **It spends half a point of Spirit a second** and nothing returns meanwhile. When Spirit is out, it goes out.
+3. **It spends half a point of Spirit a second** and nothing returns meanwhile. When Spirit is out, it goes out. It takes at least ten to light.
 4. **It reaches everybody near.** Friends see by it as they would by a torch. It makes only its owner cold.
-5. **It burns as bright as you lean to the Moon,** by the same rule as an ember. *This is what keeps torches alive.* Without it every fighter would take one lesson, have light for more than half of every night and never miss the Spirit.
-6. **It draws nothing** in the Blackspruce.
+5. **It's as bright for a Fighter as for anybody** with the same lessons. *Changed: it used to burn only as bright as you lean.* 8 metres with ten, a torch's with 40, 15 with 100.
+6. **Rain doesn't touch it,** and it draws nothing in the Blackspruce.
 
-| Lessons of it | A newcomer who only knows Bram | A fighter of 100 | A fighter of 300 | A healer of 300 |
-| ---: | ---: | ---: | ---: | ---: |
-| 1 | 5.4 m | nothing | nothing | nothing |
-| 10 | 8.1 | 3.8 | 2.2 | 2.3 |
-| 40 | 12.5 | 10.2 | 6.5 | 6.7 |
-| 100 | 15.4 | 15.4 | 11.6 | 11.8 |
+**What the cold has to be.** *Calculated for a full pool of 100, which is what everybody has who never trained it.*
 
-*Calculated. Without a torch or a moon anybody sees a few steps, about 4 to 8 metres.*
+| Spirit comes back, while cold | Light | Then dark | Of a night, lit |
+| --- | ---: | ---: | ---: |
+| 0.8 a second, as accepted | 3.3 min | 2.1 min | 62% |
+| 0.4 | 3.3 | 4.2 | 44% |
+| **0.25** | 3.3 | 6.7 | **33%** |
 
-So a healer can have it. A useful light takes them forty lessons, a dimmer ember, and the cold each time. That's a choice.
+With 62% every company would learn it and forget what a torch is. With a third it's what you use when both hands are full, when it pours, or when something is out there that you'd rather not light a fire for.
 
-**A scholar's night.** A night lasts 36 minutes of play. After 150 ranks the light holds for nine and a little over one of sitting fills the pool again. So a grown scholar lights 86% of a night, in stretches, with a company standing round them in between. *That's the game in it:* when to stop, and where.
+**For a healer** it hardly matters in the next hard fight: begun with a full pool, as many companies come home as with the accepted cold. *Measured, 16 fights each: 44, 63, 75 and 13% at 20, 60, 150 and 400 ranks, against 44, 63, 88 and 13%.* It matters afterwards. In the ten minutes a new healer's 100 Spirit gets 150 more instead of 480, so they have less than half as much to give. That's a real price, and it's meant to be one.
 
-**Torches, lanterns and other people's fires keep their worth.** A torch is free, warm, bright from the first day, and never has to sit down. A lantern leaves the hands free without any Moon in you. The blue light is best exactly where the others are worst: on long trips through the dark, for a company with full hands, and where nothing warm should burn.
+**Three Fighters with ten lessons each** can light a whole night, one after the other. Good. That's three people who came to the pool on three nights each.
+
+## What makes a scholar, then
+
+*Everybody can have moonlight. These four are the scholar's.*
+
+| | Whose lesson | What it does |
+| --- | --- | --- |
+| **The deep pool** | Seren | Up to four times the Spirit, so 9 minutes of light after 150 ranks and 20 after 1,000 |
+| **Sitting still** | Seren | The pool back in one and a half to three minutes, straight through the cold. A Fighter waits seven for a quarter of that |
+| **A wider light** | more from Pip | Past a torch's, up to 18 metres |
+| **Reading** | nobody | [What's written in it](#what-earns-a-scholar-their-ranks) teaches only somebody who studies the Moon |
+
+Seren's two lessons stand at the Moon's corner and pull hard, more than a rank for each. **That's where the path really parts,** and not at Pip's.
 
 ## The book
 
-The creator wants a book of what you've learned, from which you put things on a key. **The hotkey session has built that page:** it lists what you have and nothing you don't. The light and sitting still are two more entries. The page never says that there might be more.
-
-*I'd have no book as a thing in the world.* If one is wanted, Pip's could be the one: "It's mostly recipes. The last page isn't."
+The creator wants a book of what you've learned, from which you put things on a key. **The hotkey session has built that page:** it lists what you have and nothing you don't. Moonlight and sitting still are two more entries. The page never says that there might be more.
 
 ## Sitting still
 
@@ -1123,7 +1211,7 @@ The creator wants a book of what you've learned, from which you put things on a 
 
 **1. Rats.** The first few dozen, like everybody. What you need for that counts for no side.
 
-**2. Lighting the way.** When a creature falls in the dark, whoever held the blue light over the fight learns from it, two thirds of what it would teach them, once for each creature. It's the healers' rule for [mending after a fight](#the-rules-exactly), with light for warmth.
+**2. Lighting the way.** When a creature falls in the dark, whoever held the moonlight over the fight learns from it, two thirds of what it would teach them, once for each creature, and never more than one whole lesson together with what they did in the fight. It's the healers' rule for [mending after a fight](#the-rules-exactly), with light for warmth.
 
 - It pays only at night, in caves and under the Blackspruce, only while the light is lit, and only for creatures that still have something to teach.
 - **What it comes to,** in the same company and the same hours: *calculated*
@@ -1134,53 +1222,57 @@ The creator wants a book of what you've learned, from which you put things on a 
 | half: caves, the Blackspruce | 151 | 225 | 529 |
 | always | 215 | 319 | 748 |
 
-**3. Finds.** Some things show only in blue light: a mark on a stone, writing under a bridge, a flower that's grey by day. Each one is worth **one whole lesson, whatever you know already,** once for each traveller. So forty finds are forty ranks, for somebody with 20 as for somebody with 500.
+**3. Finds.** *The lore session has found where: "The Moon said nothing, and started writing it down. Nobody's ever asked him where."* Here, on stones, in cold dots joined by thin lines, readable only by his own light. [Where he writes](lore.md)
 
-- **The first twelve suggest themselves:** one mark for each of [the twelve figures](lore.md), hidden near whoever talks about it without knowing. A kettle scratched under Mab's bench. A bell beneath Orris's floor. Whoever finds two begins to look up. *Where each one goes is the lore session's.*
-- **They can be told,** and will be. That's all right. Being shown the kettle by a friend in the middle of the night is a good evening too.
+- **The first twelve** are the twelve figures of the sky, star for star, each near whoever talks about it without knowing. They can be drawn from the same data as the sky.
+- **Each is worth one whole lesson, whatever you know already,** once for each traveller, **and only towards what Pip and Seren teach.** Otherwise a Fighter of 500 with ten lessons of moonlight could pick up twelve dear lessons in a night. Somebody who studies with neither gets the sight and the line in the log.
+- **A light spoils it.** The Lantern stands on the stone under Hesk's lamp, and she keeps that one lit. So somebody has to ask her to turn it down.
+- **The Two Stones are two marks and one find.** They're close enough to the pool that its glow might show them. *That may well be the first one anybody sees.*
+- **No list, no count,** not even on the page of abilities.
 
 **4. Not sitting.** Sitting still teaches nothing, or scholars would be found asleep in every tavern.
 
 ## Keeping it a discovery
 
 - **Nothing says "scholar".** Not the ledger, not Bram, not the page of abilities. The first person to use the word is somebody else's friend.
-- **Lessons have plain names** in the ledger: *Borrowed light, The deep pool, Sitting still.* They sound like manners.
-- **It isn't locked, only unsaid.** The older plan gave each traveller their own hidden trail so that no guide could spoil it. With twenty people on the island that's a great deal of work against very few guides. *Keep it in the drawer.*
-- **It stays rare by itself:** it's slow, it's cold, it hits nothing, and it needs friends who want it along.
+- **Lessons have plain names** in the ledger. They sound like manners.
+- **It isn't locked, only unsaid.**
+- **Moonlight will become known,** and that's fine. By then it hides something better: that it's only the beginning.
 
 ## The strongest build a min-maxer would find
 
 | Tried | What it gives | What stops it |
 | --- | --- | --- |
-| **Every fighter takes one lesson of light** | Three minutes of light at a time, for Spirit they never use | It burns as bright as they lean. One lesson beside a hundred of fighting is nothing |
-| **A newcomer takes the light first of all,** before the yard | A real light on the first night, and both hands free | Pip is two kilometres off, and every lesson with Orla takes it away again. If somebody walks there in their first hour, they've earned it |
+| **Every Fighter takes ten lessons** | Light for a third of a night, both hands free | Nothing, and nothing has to. Torches reach half as far again and never go out |
+| **Ten lessons and Seren's deep pool** | Longer light | She pulls more than a rank of fighting for each lesson. And without sitting still a deeper pool only takes longer to fill |
 | **Stand in the dark beside a company, lit, and do nothing** | Two thirds of each lesson | You do pay for it in Spirit and in sitting. A healer who only mends does the same. *Watch it* |
 | **Two scholars take turns,** one sits while the other shines | Light all night | Nothing. Bravo |
-| **A healer with the light** | Both, for one fight | The cold, and a dimmer ember |
-| **Collect all the finds with a list from a friend** | As many ranks as there are marks, twelve at first | They're worth one lesson each and run out |
+| **A healer with moonlight** | Both, for one fight | The cold |
+| **A Fighter who collects the finds** | Twelve lessons of light at most | They count only towards Pip's and Seren's |
+| **Sign out to get warm** | | The time left is kept with the traveller |
 
 ## What it costs to build
 
 | Piece | Cost | Waits for |
 | --- | --- | --- |
-| **The pool,** as a gift once a night | **Small.** A place, a wait, a blue light that friends see, two lines | nothing. The lamps know lights that walk with people already, since torches |
-| Borrowed light as a lesson, with key, Spirit and cold | middling | the hotkey page on `main`, the Spirit rules, the lean |
-| Sitting still | small to middling: a pose, the dark screen, the return | the Spirit rules |
-| Learning by lighting | small | the borrowed light |
-| Finds | small for the rule, steady work for the marks | the borrowed light |
+| **The rocks, the pool, Pip's first nine lessons** | small to middling. **Being built** | nothing |
+| Moonlight on a key, with Spirit and cold | middling | the hotkey page on `main`, the Spirit rules |
+| Seren's two lessons | small to middling: a pose, the dark screen, the return | the Spirit rules, and [the pull](#the-pull-exactly) |
+| Learning by lighting | small | moonlight |
+| Finds | small for the rule, steady work for the marks | moonlight |
 
-**The smallest experiment** is the first row, and it needs none of the others. *It should go in without a word to the players.* If I may choose, leave it out of What's new and see how long it takes.
+**What the first piece mustn't give away:** that there's a tenth lesson to wait for. If moonlight isn't ready when somebody gets there, Pip has only nine to teach for now.
 
 ## What I would challenge
 
-- **The islet needs two people, and a scholar's path runs through it.** I like that, since nobody becomes a scholar without a friend. But if only one person on the server is awake at night, they wait. The first step doesn't depend on it, and that's enough.
-- **Nights are a third of the time.** A scholar by day is a poor fighter with a deep blue bar. They need something to do in the sun: maps, crafts, reading old stones. That's a design of its own, and the finds are only its beginning.
+- **A quarter of a point a second is slow.** Somebody who lights it by mistake is without Spirit for ten minutes. For a Fighter that's nothing. For a healer it's an evening's lesson, and Pip has to say so first: "It'll leave you cold. I don't mean a little."
+- **Nights are a third of the time.** A scholar by day is a poor fighter with a deep blue bar. [All seven crafts](#g-crafts) are one answer, old stones and maps another.
 - **A slow class in a game with few people** may simply have nobody in it. That would be sad and not a failure. The light is still worth meeting.
 
 ## How it was measured
 
 - `python3 tools/classes.py moon`, calculated, with the hours of a fighter in a regular three. Nights from `daylight.gd`, a torch from `lamps.gd`.
-- **Guessed:** every number of the light, and that forty finds can be made. **Nobody has played it.**
+- **Guessed:** every number of the light. **Nobody has played it.**
 
 ---
 
@@ -1188,153 +1280,156 @@ The creator wants a book of what you've learned, from which you put things on a 
 
 ## In two minutes
 
-**Two crafts go at full pace for everybody. The rest go slower the further out you lean. In the middle, all seven go at full pace.**
+*Written again on 24 December, after the creator's proposal. The first version let everybody learn everything, only more slowly.*
 
-| Somebody who makes things a third of the time | A third craft goes at |
-| --- | ---: |
-| A Traveller in the middle | full pace |
-| Halfway, with Mab | about two thirds |
-| A Fighter or a healer | a little under half |
-| The furthest out there is | a third, never less |
+**The creator's proposal:** "Maybe centrist fighter/healers and scholars can train all, and everyone else can fully train two?" **I think it's better than mine,** and here is what it does.
 
-**Nobody chooses, pays or waits.** The two are simply the ones you know best. There's no list of active crafts, no fee for changing and no weeks to wait. Nothing you've learned goes to sleep when you turn towards a side.
+| Who | Fully | The other five |
+| --- | ---: | --- |
+| Somebody in the middle: Travellers, those who stay halfway between Earth and Sun, Paladins | all seven | |
+| Scholars, however far out | all seven | |
+| Fighters and healers of every other kind | two | *Proposed:* everyday things only, up to a [Hand](crafting/making.md#learning-a-craft) |
 
-**So the middle is worth something.** Without the lock, a Traveller has nothing that others lack. This gives them their own thing: hands with room in them.
+**One rule covers all of it: what counts is how hard Earth and Sun pull you to one side.** The Moon doesn't count. So scholars are free by themselves, and nobody needs a list of classes.
 
-**But the number of crafts isn't what makes people need each other. The time is.** By the depths on paper today, a craft worth trading takes less than four hours of making. After half a year nearly everybody who makes things in earnest would know all seven, whether their lean slows them down or not. So I propose that it takes about two months to become a Maker and most of a year to become a Master:
+**What it does to the world.** *Simulated. A third of the people make things in earnest, and three in ten of those stand in the middle or with the Moon.*
 
-| A maker in earnest, three hours of making a week, after | Crafts, no limit | Crafts, by lean | Who has all seven, no limit | by lean |
-| --- | ---: | ---: | ---: | ---: |
-| Half a year, as on paper today | 7.0 | 6.9 | 100% | 90% |
-| Half a year, slower | 2.5 | 2.1 | 0% | 0% |
-| One year, slower | 5.4 | 3.8 | 35% | 6% |
-| Two years, slower | 6.9 | 6.0 | 94% | 52% |
+| | No limit | My first idea: slower | **The creator's: two fully** |
+| --- | ---: | ---: | ---: |
+| Crafts a Fighter has mastered enough to trade, after a year | 5.5 | 2.9 | **2** |
+| after two years | 6.9 | 5.0 | **2** |
+| The same for somebody in the middle, after two years | 6.9 | 6.9 | **6.9** |
+| Makers who need nobody, after two years | 94% | 38% | **28%** |
+| Of seven crafts, without a Maker after a year: 10 people | 0.1 | 0.7 | **1.3** |
+| 20 people | 0 | 0 | **0.1** |
+| 50 people | 0 | 0 | **0** |
 
-**Nothing has to be built for this yet.** The first proof has two crafts, and two go at full pace for everybody. The limit can't be felt before there's a third. Only one thing has to be right from the first day: that the save remembers how long somebody has worked at each craft.
+- **It keeps the middle special for good.** With mine, a Fighter had five crafts after two years, and the Traveller's gift was gone.
+- **It costs little,** except in a very small world, where a craft or two may lack a Maker. [Residents already stand in for those](crafting/trade.md#when-few-people-play), plainer and dearer.
+- **It has one trap:** somebody could learn all seven first and turn Fighter afterwards. Then the best advice for every newcomer would be not to learn fighting for a year. So I propose that **what counts is where you stand today.** Whoever turns to a side has room for two, and the other five wait. Nothing is forgotten, and it's all there on the day they come back.
 
-**The question:** should those who stay in the middle be the ones who can learn every craft?
+**The question:** should the other five wait like that, when somebody from the middle becomes a full Fighter or healer?
 
 ## What the creator said
 
-- "The limits on crafts need rethinking", since they hung on the guilds. [Decided on 24 December.](decisions.md#24-december--classes-without-a-lock)
-- [On 20 December](crafting-and-equipment.md#focus-rules--traveller-advantage): Fighters and Healers have two crafts at full pace and others slowly, Travellers all seven. A change costs a steep fee and two to four weeks. *That needs somebody to be a Fighter for good, and nobody is any more.*
+- "Maybe centrist fighter/healers and scholars can train all, and everyone else can fully train two?" *Still being talked over.*
+- **The forge moves to Fort Rostock.** *Decided, 24 December.*
 - "Crafters are locked behind the bigger settlements so new characters don't even know about crafters until later."
+- [On 20 December](crafting-and-equipment.md#focus-rules--traveller-advantage): Fighters and Healers have two crafts at full pace and others slowly, Travellers all seven. A change costs a steep fee and two to four weeks.
 - [Taken as agreed on 23 December](crafting/README.md#decisions): gear kept for life needs work from three different accounts, everybody may have the same small number of pieces under way, and a Traveller holds three specialities out of 21.
 
 ## The rule, exactly
 
-1. **Your two best-known crafts go at full pace.** While you know fewer than two, whatever you begin does.
-2. **Any other goes as fast as you are near the middle.** Look at everything somebody has ever learned, making included, in hours. The part of it that lies in the direction they lean most is what slows them. With half of it fighting, a third craft goes at half pace. It never goes slower than a third.
-3. **Making counts as the middle.** So do Bram's lessons. A smith who can hold a sword is a smith.
-4. **Crafts pull on nothing and nothing pulls on them.** They dim no ember, open no trainer's door, and Ommet leaves them alone. [Creatures don't mind them either](crafting/making.md#learning-a-craft).
-5. **What you've learned, you have.** Whoever turns to a side later only learns *new* crafts more slowly.
-6. **Three specialities for everybody,** one for each craft at Maker's depth. Until now it was two for Fighters and Healers and three for Travellers. The third takes longer out there anyway, so it needs no rule of its own.
+*Proposed, built on the creator's.*
 
-*Calculated: how fast a third craft goes, by how much of their time somebody spends on making.*
+1. **The tug.** Take everything somebody has learned from trainers, in hours. How much of it lies towards the Earth, how much towards the Sun? The difference is the tug.
+2. **Half or more: two crafts fully. A quarter or less: all seven.** In between, one fewer at a time, so there's no edge to fall off.
+3. **Which two?** The two you know best. Nobody chooses from a list, pays a fee or waits for weeks.
+4. **The others go as far as a Hand.** You can make your own soup, bandages and pitch cakes, and mend a strap. Nothing for others that lasts.
+5. **It goes by where you stand today.** A Traveller with seven crafts who becomes a Mauler works as a Hand in five of them. The hands remember. They're only busy. A piece already under way may be finished.
+6. **Making doesn't move you,** and nothing pulls on a craft. Crafts dim no ember, open no trainer's door, and Ommet leaves them alone. [Creatures don't mind them either.](crafting/making.md#learning-a-craft)
+7. **Three specialities for those with all seven, two for the rest,** as agreed before.
 
-| | Hardly any | A tenth | A third | Half |
-| --- | ---: | ---: | ---: | ---: |
-| An even Fighter | 33% | 33% | 44% | 58% |
-| A Fighter with a lot of Health | 41% | 47% | 61% | 71% |
-| A healer | 33% | 33% | 47% | 60% |
-| Halfway, with Mab | 56% | 60% | 70% | 78% |
-| A Traveller | 100% | 100% | 100% | 100% |
+*Calculated: who has how much room. Bram's lessons and Health count for no side, so they loosen the tug.*
 
-**How a player learns it.** Whoever teaches the third craft says it once, before the first lesson, as the trainers do when they pull. *Drafts for the lore session:*
+| | Tug at 150 ranks | Crafts fully |
+| --- | ---: | ---: |
+| Even Fighter, healer, Mauler | 74 to 83% | 2 |
+| Beacon, Conduit, Ranger, Viper, Anchor | 57 to 69% | 2 |
+| A healer who also trains the bow | 55% | 2 |
+| Warden | 46% | 3 |
+| Paladin | 8% | 7 |
+| Halfway, with Mab | 0% | 7 |
+| Traveller, scholar | 3 to 4% | 7 |
+
+**How a player learns it.** Whoever teaches the craft says it once. *The lore session's yes is on these:*
 - To a Fighter: "You've got a fist for a hand. It'll open. It takes a while."
 - To a healer: "You keep stopping to ask if it hurts. It's a plank. We'll go slowly."
-- To a Traveller: "Nothing in your hands at all? Good. That's where it goes."
+- To somebody in the middle: "Nothing in your hands at all? Good. That's where it goes."
+- *New, to somebody who has turned away:* "You still know how. I can see you knowing. But look at how you're holding it."
+
+## Closed, a Hand, or only slower
+
+*Three ways to read "everyone else can fully train two". All three keep the middle and the scholars free.*
+
+| For the other five | Good | Bad |
+| --- | --- | --- |
+| **Closed.** You can't begin them | Simple | A Fighter can't boil their own soup. And a door in your face is what we've just taken out of the classes |
+| **Up to a Hand** *(my pick)* | You look after yourself and still need others for anything good. Two *fully*, as the creator said | One more thing to explain |
+| **Slower, without an end** | Nobody is ever stopped | After two years a Fighter knows five, and the middle has lost its gift |
 
 ## How long a craft should take
 
-*The largest thing I found, and it's the crafting plan's to settle, not mine.*
+*The other half of the question, and it matters just as much. [A page of its own](crafting/pace.md) is there for whoever takes up crafting.*
 
-[On paper](crafting/making.md#learning-a-craft), a Hand has 15 ranks, a Maker 90 and a Master 210. If making teaches about as fast as fighting does, that is very little:
+By the depths on paper, a craft worth trading takes less than four hours of making. Then everybody in the middle would have all seven within a season. *Proposed:*
 
 | | Hours of making, as on paper | Proposed | At three hours a week |
 | --- | ---: | ---: | --- |
 | **Hand** | minutes | 1.5 | the first week |
 | **Maker** | 3.7 | **25** | two months |
 | **Master** | 21 | **130** | ten months |
-| *All seven at Maker's depth: in the middle* | 26 | 175 | a year and a bit |
-| *the same, a Fighter* | 49 | 334 | two years |
-| *the same, furthest out* | 63 | 425 | nearly three |
+| *All seven at Maker's depth* | 26 | 175 | a year and a bit |
 
-- **It fits the work.** [A yew longbow is five hours of work, a hauberk 25 and plate 80.](crafting/trade.md#a-first-budget) Somebody shouldn't be able to make a hauberk after less practice than there is work in one.
-- **It fits the doors.** A Maker's craft comes about when [the trainers' doors grow rare](#all-the-doors), and a Master's near the last door.
-- **It isn't harder at the start.** The first evening still makes you a Hand in one craft, with something useful to show for it.
-- **Two dials do the same:** more ranks for each depth, or fewer lessons from each piece. *I'd take the second,* and measure it with the first two crafts. Nobody knows yet how many axes somebody makes in an hour.
-
-**How it looks for a small world.** *Simulated, with crafts chosen without any plan and a third of the people making in earnest.*
-
-| | Guilds without a Maker, no limit | Two and no more | By lean |
-| --- | ---: | ---: | ---: |
-| 10 people, after half a year | 1.8 | 2.6 | 2.4 |
-| 10 people, after a year | 0.1 | 1.9 | 0.7 |
-| 20 people, after half a year | 0.3 | 0.7 | 0.6 |
-| 20 people, after a year | 0 | 0.3 | 0 |
-
-A hard limit of two would leave a small server without some guilds for good. That's why I wouldn't lock anything here either.
+All the numbers in this part use the proposed hours.
 
 ## What still makes people need each other
 
-Not the limit. These four do, and three of them are agreed already:
-- **Three accounts** behind anything that's kept for life.
+- **Two crafts** for most people.
+- **Three accounts** behind anything that's kept for life. *That's what stops one person with several characters.*
 - **A few pieces under way,** the same few for everybody.
-- **Three specialities out of 21.** Even somebody with all seven crafts lacks 18 of them.
-- **Hours and distance.** Whoever makes everything themselves makes a seventh of each. The iron is in one town and the leather in another.
+- **Specialities.** Even somebody with all seven crafts lacks 18 of the 21.
+- **Distance.** The iron is in one town and the leather in another.
 
 ## Where a newcomer meets it
 
-*The creator's decision that newcomers don't know about crafters changes three things in the crafting plan.*
-
 1. **No common bench in Pebblewick.** The plan puts one in every settlement, because [three of the four guild towns weren't built](crafting/README.md#changes-to-the-20-december-map) then. All four stand today. So the benches go to Cedarhearth, Tamarak and Fort Rostock.
-2. **The forge moves to Fort Rostock.** *Still open with the creator.* Petra already lives there: "If it's dented, I can fix it." Fishing and firewood stay by the sea as pastimes that teach no craft.
-3. **The cooks are in Pebblewick,** in the tavern, and that's the one guild that doesn't fit. *My suggestion:* leave them there, and let them keep quiet. Anybody may stir the pot, as anybody may fish. Only somebody who has eaten in another town hears: "You've been out. You've had something I didn't cook. Sit down." It's a door that asks for a deed, like [Grell's and Moth's](#everybody-who-teaches).
+2. **The forge moves to Fort Rostock.** *Decided.* Petra already lives there: "If it's dented, I can fix it." Fishing and firewood stay by the sea as pastimes that teach no craft.
+   - *What that means:* the straight road costs [twelve glints at Chum's Toll](../game/data/gates.json) for everybody below 500 ranks. The [timber road](world-map.md) by way of Cedarhearth is free and takes about three minutes longer at a full run. So a smith is somebody who has been about a bit. I like that.
+   - *What it needs:* the [first proof](crafting/README.md#decisions) was to be an axe made by two people in Pebblewick. Its wood is now cut in Cedarhearth and its head forged at the fort. That's a longer way for a first test, and a better story.
+3. **The cooks are in Pebblewick,** in the tavern. *Suggested, with the lore session's yes:* they stay and keep quiet. Anybody may stir the pot, as anybody may fish. Only somebody who has eaten in another town hears: "You've been out. You've had something I didn't cook. Sit down."
 
-**When that is.** The way to Cedarhearth is 3.7 km, and most people first go at around a hundred ranks, after two or three evenings. *Guessed.* That's just when the doors begin to lie further apart, so there's something new to find.
-
-**Who teaches** is for the guild sessions. As with the trainers, I'd ask first who's already there: Brannoch for wood, Petra for iron, Nettie for the strange things in jars.
+**Who teaches** is for the guild sessions. I'd ask first who's already there: Brannoch for wood, Petra for iron, Nettie for the strange things in jars.
 
 ## Crafts and areas
 
-The old plan let crafts open classes: wood and stone the Geomancer, leather the Warden, alchemy the Viper. Classes don't open any more, trainers do. *Proposed:* **a trainer may ask for a thing, and never for a craft.** Nettie wants a toad's gland, a Geomancer's teacher will want a cairn stone, and nobody asks who cut it.
+The old plan let crafts open classes: wood and stone the Geomancer, leather the Warden, alchemy the Viper. *Proposed:* **a trainer may ask for a thing, and never for a craft.** Nettie wants a toad's gland, a Geomancer's teacher will want a cairn stone, and nobody asks who cut it.
 - So nobody who only wants to fight is made to sew.
 - And every trainer who asks for something made is a customer for those who make it.
+
+**For scholars it's more than a gift.** Two thirds of the time it's day, and [they have little to do then](#what-i-would-challenge-5). Seven crafts are the answer to that.
 
 ## The strongest build a min-maxer would find
 
 | Tried | What it gives | What stops it |
 | --- | --- | --- |
-| **Learn all seven first, then the first fighting lesson** | All Makers in 175 hours of making instead of 334 | Nothing. That's more than a year of being hard to take along. A carpenter who takes up the sword late is somebody I'd like to meet |
-| **A second character who only makes** | Everything at full pace, as with a Traveller today | Three accounts behind everything that lasts. And it's the same evening: whoever plays the smith isn't hunting |
-| **Train Earth, Sun and Moon at once, to look like the middle** | At best halfway between two, about two thirds pace | The trainers pull it out of each other |
-| **Bram's lessons only:** much Health, no side | Full pace in everything, and hard to kill | They hit like a newcomer. That *is* a Traveller |
-| **Pad it with easy making** | Hours of making count as the middle, so the third craft goes faster | The padding takes longer than it saves |
-| **Have Ommet take out everything, and stand in the middle again** | Full pace | He keeps nearly a third of all you've learned, and more each time |
+| **Learn all seven first, then turn Fighter** | All seven for ever | Five wait for as long as you stay out there |
+| **A second character in the middle who only makes** | Everything | Three accounts behind everything that lasts, and only one of the two can be out hunting. *This is the real cost of the creator's rule: the stricter it is, the more people will keep a maker on the side.* Watch how many do |
+| **Pad with Health and Bram's lessons** until the tug is under a half | A third craft, perhaps a fourth | Those hours hit nothing. A stout smith is welcome |
+| **Go halfway for the crafts** | All seven | You fight at about 70% and heal at 40%. That's the price of the middle, and now it buys something |
+| **Ten lessons of moonlight, to look like a scholar** | Nothing | The Moon doesn't count, for or against |
 
 ## What it costs to build
 
 | Piece | Cost | When |
 | --- | --- | --- |
 | **The save remembers hours for each craft** | part of what the first two crafts need anyway | with the first two crafts. Don't leave it out |
-| The slower third craft | small. One function, and it needs the lean from [the pull](#the-pull-exactly) | with the third craft |
-| What the teachers say | their words | the same |
-| Moving the forge | small. Its place is in `making.json` | when the creator has decided |
+| The tug, and room for two to seven | small. One function beside the lean from [the pull](#the-pull-exactly) | with the third craft. Two crafts can't show it |
+| What the teachers say | written | the same |
+| Moving the forge | small. Its place is on a tile and in `making.json` | with the equipment session |
 
-**The smallest experiment** is to do nothing about the limit, and to count. When two people make axes and lanterns in the first proof, write down how many pieces come out of an hour. Then the pace can be set from something real.
+**The smallest experiment** is still to do nothing about the limit and to count: how many axes and lanterns come out of an hour. Then the hours can be set from something real.
 
 ## What I would challenge
 
-- **Is a limit needed at all?** With the slower pace, time does most of the work: hardly anybody has all seven before the second year. I'd keep the lean in it for one reason only, and it's not the economy: it makes staying in the middle a choice with something in it.
-- **"The two you know best" is stubborn.** Whoever is a Maker in two crafts and falls in love with a third learns it slowly until it has caught up, 57 hours instead of 25 for a Fighter. The old plan allowed a change for a fee. I left that out, because by changing again and again anybody could have all seven at full pace. If it hurts in play, let a guild's head take a craft off your hands, as Ommet does with lessons.
-- **A Traveller's gift is a slow one.** On the first evening it's worth nothing, since crafts come later. Somebody has to tell them, once they meet the first crafter.
+- **"Wait" is close to the dormant skills we've just thrown out.** For fighting and healing nothing lies idle, because a trainer pulls it across. A craft can't become a sword lesson, so here it has to wait or be lost. Waiting is the kinder one.
+- **Very small worlds.** With ten people a craft or two has no Maker. If residents standing in feels poor, let three crafts be full instead of two until there are more people. It's one number.
 
 ## How it was measured
 
-- `python3 tools/classes.py crafts`. The pace is calculated. The worlds are simulated 400 times each, with people split 70, 15 and 15% into Fighters and healers, those who are halfway, and Travellers. That split is guessed.
+- `python3 tools/classes.py crafts`. The tug is calculated. The worlds are simulated 1,500 times each, with people split 70, 15 and 15% into Fighters and healers, those who are halfway, and Travellers and scholars. That split is guessed.
 - **Assumed:** making teaches about as much an hour as fighting in mixed company. [The hours of that](economy.md#ranks-over-years-of-play) are a projection too.
-- **Guessed:** 25 and 130 hours. **Nobody has played it.**
+- **Guessed:** 1.5, 25 and 130 hours. **Nobody has played it.**
 
 ---
 
@@ -1350,20 +1445,20 @@ The old plan let crafts open classes: wood and stone the Geomancer, leather the 
 | --- | --- | --- | --- |
 | **First** | in the first hour, about 20 ranks | after about 1 hour, 40 to 50 | "Something's different about you" |
 | **Second** | after about 2 hours, 60 to 80 | after 6 to 11, 130 to 170 | They're sure now |
-| **Third** | after 11 to 17, 170 to 230 | after 45 to 75, 390 to 540 | They treat you as one |
-| **Fourth** | after 65 to 120, 500 to 680 | after 340 to 670, 1,150 to 1,570 | A little in awe, or a little worried |
+| **Third** | after 12 to 17, 190 to 230 | after 50 to 75, 430 to 540 | They treat you as one |
+| **Fourth** | after 80 to 120, 550 to 680 | after 420 to 670, 1,270 to 1,570 | A little in awe, or a little worried |
 | **A name** | at the [last door](#all-the-doors) | | "There goes the Mauler" |
 
 **Three rules keep it a mirror and not a meter.**
 1. **You're only told about a side you already lean to.** Nobody ever hears that there's another one. So the Moon stays hidden from everybody who hasn't found it.
-2. **They notice at different times.** Whoever belongs to a side sees it early, the others late. Two people never agree, so nobody can count ranks by them.
+2. **They notice at different times.** Whoever belongs to a side sees it early, the others late. So two people seldom agree, and nobody can count ranks by them.
 3. **Once each, and then it's only one of the things they say.** The first time it goes before the gossip. After that it comes up now and then.
 
 **Whoever stands between two sides hears both,** and they contradict each other. Cobb sees a back for carrying wood. Seren asks you to be bright over there. That's right.
 
 **The smallest experiment needs nothing new:** Cobb and Seren, for today's Fighters and healers, three remarks each. Both are in the game, and residents can already say different things to a Fighter and to a healer.
 
-**The question:** may Cobb and Seren begin?
+**Decided by the creator, 24 December: yes, Cobb and Seren may begin.** Not built yet.
 
 ## What the creator said
 
@@ -1371,7 +1466,7 @@ The old plan let crafts open classes: wood and stone the Geomancer, leather the 
 - No numbers are ever shown.
 - "They don't have clocks or watches, probably."
 
-The words are [the lore session's](lore.md#who-notices-how-you-lean). This part only says when they come and how they are kept.
+The words are [the lore session's](lore.md#who-notices-how-you-lean), and those for Cobb, Seren, Marra and Aldous are written, step by step. This part only says when they come and how they are kept.
 
 ## The rule, exactly
 
@@ -1380,7 +1475,8 @@ The words are [the lore session's](lore.md#who-notices-how-you-lean). This part 
 3. **Everybody has their own eye.** Whoever belongs to that side notices at 0.6 of the step, everybody else at 1.4.
 4. **In the middle** stands somebody who knows as much as a Fighter of 60 ranks, with no more than a quarter of it on any one side. A second step comes at 300. Somebody who has learned next to nothing hears nothing. Nobody looks twice at a newcomer.
 5. **It follows you back.** Whoever turns away hears the lower remark again, or the other side's. No memory is needed for that, they simply say what they see. *What a trainer says to somebody who has turned away is [in part D](#the-rule-exactly-1).*
-6. **What goes first when you walk up:** that you're badly hurt, that you were here a moment ago, then a new remark about you, then gossip, then anything else.
+6. **It has to fit the body.** *The creator, about Marra and boots:* "Have to make sure she doesn't do that to a halfling or frock :)" Halflings and Frosk go barefoot, everybody else wears boots. So a line may say whose feet it is for, and there's another for the rest. It goes by the people, never by what's in the satchel: every newcomer is given hide boots there, a Halfling as well. The same goes for hair, beards and tails.
+7. **What goes first when you walk up:** that you're badly hurt, that you were here a moment ago, then a new remark about you, then gossip, then anything else.
 
 ## Who
 
@@ -1393,7 +1489,7 @@ The words are [the lore session's](lore.md#who-notices-how-you-lean). This part 
 | **Whoever sweeps the Earth's statue** | the Earth | comes with [going to ground](lore.md#when-nobody-comes) |
 | **The Sun's followers** | the Sun | come with their story |
 | **Mab,** at the Halfway fire | the middle | here, with the first build |
-| **Two or three who belong to nobody:** Marra, who looks at people's boots, and Aldous, who watches them cross his bridge | none, so the middle eye | here. *My suggestion* |
+| **Two who belong to nobody:** Marra, who looks at people's feet, and Aldous, who watches them cross his bridge | none, so the middle eye | here. Their words are written |
 
 - **Trainers aren't among them.** They already say how you're coming along with *them*.
 - **Never Pip.** Pip is the way in, and has to know nothing about it.
@@ -1410,9 +1506,9 @@ The words are [the lore session's](lore.md#who-notices-how-you-lean). This part 
 
 ## A mirror without words
 
-*A suggestion, for later.* The three sides could show without anybody saying a thing. Two do already, or will:
+*A suggestion, for later.* The sides could show without anybody saying a thing.
 - **The Sun:** your ember burns as bright as you lean. Everybody sees it.
-- **The Moon:** [the borrowed light](#the-borrowed-light) reaches as far as you lean.
+- **The Moon:** nothing, since [moonlight](#moonlight) is for everybody now. A scholar shows by how long it lasts, and that's enough.
 - **The Earth has nothing.** It could be your step: a little heavier and duller underfoot the further you go. "You land heavily," says Seren, and she'd be right. It costs one number for each player on the way to the others, and an evening with the footstep sounds.
 
 ## The strongest build a min-maxer would find
@@ -1442,19 +1538,19 @@ The words are [the lore session's](lore.md#who-notices-how-you-lean). This part 
 }
 ```
 
-   A list for each step, with one line or several. Whoever has fewer steps goes on saying the last one.
+   A list for each step, with one line or several. Whoever has fewer steps goes on saying the last one. A line that only fits some is written as `{"for": ["halfling", "thoom"], "say": "…"}`, with the peoples' ids as they are in the files.
 2. **One function** beside `ember()` in `wardrobe.gd` says how far somebody leans to each side. The first build and the doors need the same one. The steps stand in `teachers.json`.
 3. **`Voices.greeting`** gets some fifteen lines. What has been heard is kept for the session, like everything residents say. So nothing is added to the save except the name.
 4. **It is decided on the server.** The client gets the finished sentence, and never learns how far anybody leans.
 5. **`content.gd` checks** what it checks for teachers: no digits, and at least one line for each step. *Besides:* no o'clock.
-6. **Tests:** a newcomer hears none. Somebody who leans to one side never hears a line about another. A remark comes once before it joins the rest. Nothing about it is sent to a client. Old lines are still said.
+6. **Tests:** a newcomer hears none. Somebody who leans to one side never hears a line about another. A remark comes once before it joins the rest. Nothing about it is sent to a client. Old lines are still said. Nobody barefoot hears about boots, for every people, and `content.gd` refuses a step with nothing left to say to one of them.
 
 **The first experiment, without the pull:** a Fighter counts as leaning to the Earth and a healer to the Sun, with the ranks they have today. No line for the Moon goes in yet, not even in the file.
 
 ## What it costs to build
 
 - **The code:** small. A few hours with tests. *Guessed.*
-- **The words are the work.** About ten lines for each person: four for their own side, two for each of the others, two for the middle. Eight people make eighty lines, and the table in the lore has sixteen of them. The experiment needs twelve.
+- **The words are the work.** About ten lines for each person: four for their own side, two for each of the others, two for the middle. Eight people make eighty lines, and about half are written. The experiment needs sixteen, four each for a Fighter and a healer from Cobb and from Seren, and they are there.
 - **The name:** small, and one more thing in the save. It can wait a year, until somebody gets there.
 
 ## What I would challenge

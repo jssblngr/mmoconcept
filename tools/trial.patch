@@ -1,6 +1,6 @@
 diff -ru a/game/care.gd b/game/care.gd
 --- a/game/care.gd	2026-12-24 19:44:54.330048318 +0000
-+++ b/game/care.gd	2026-12-24 19:44:54.333086312 +0000
++++ b/game/care.gd	2026-12-24 21:00:45.035990987 +0000
 @@ -24,6 +24,12 @@
  var lifted := []
  var holding := false
@@ -71,15 +71,27 @@ diff -ru a/game/care.gd b/game/care.gd
  		o.health = o.vitality if o.vitality-o.health-give<1e-9 else o.health+give
  		o.glow()
  		spread_amount += give
-@@ -287,7 +305,7 @@
+@@ -282,13 +300,17 @@
+ 	var self_rate: float = SELF_RATE*p.self_speed
+ 	var overlap := 0.0 if raised else last_amount/ally_rate
+ 	var extra_rate := ally_rate*HEALTH_PER_HP
+-	var seconds := minf(dt,p.spirit/(self_rate*SELF_SPIRIT_PER_HP))
++	var seconds := minf(dt,p.spirit/(self_rate*own_cost()))
+ 	seconds = minf(seconds,missing/(self_rate-extra_rate))
  	seconds = minf(seconds,(missing+overlap*extra_rate)/self_rate)
- 	p.spirit = maxf(0,p.spirit-seconds*self_rate*SELF_SPIRIT_PER_HP)
+-	p.spirit = maxf(0,p.spirit-seconds*self_rate*SELF_SPIRIT_PER_HP)
++	p.spirit = maxf(0,p.spirit-seconds*self_rate*own_cost())
  	p.health += seconds*self_rate-minf(seconds,overlap)*extra_rate
 -	p.quiet = 3.0
 +	p.quiet = Training.TRY.get("quiet",3.0)
  	p.glow()
  	if p.vitality-p.health<1e-9:
  		p.health = p.vitality
+ 		self_active = false
++
++# EXPERIMENT (part D): what mending yourself costs, a Health.
++static func own_cost() -> float:
++	return Training.TRY.get("own",SELF_SPIRIT_PER_HP)
 diff -ru a/game/content.gd b/game/content.gd
 --- a/game/content.gd	2026-12-24 19:44:54.350086482 +0000
 +++ b/game/content.gd	2026-12-24 20:17:00.242931206 +0000
@@ -237,7 +249,7 @@ diff -ru a/game/tests/party.gd b/game/tests/party.gd
  		if patient:
 diff -ru a/game/training.gd b/game/training.gd
 --- a/game/training.gd	2026-12-24 19:44:54.321201650 +0000
-+++ b/game/training.gd	2026-12-24 20:25:38.174847648 +0000
++++ b/game/training.gd	2026-12-24 21:00:45.038301171 +0000
 @@ -1,6 +1,8 @@
  extends RefCounted
  
@@ -271,7 +283,7 @@ diff -ru a/game/training.gd b/game/training.gd
 +	p.spirit_rate = TRY.get("base",4.0)+mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))
 +	# Cold from a Moon art (part B): what was trained doesn't return.
 +	if TRY.get("cold",false):
-+		p.spirit_rate = TRY.get("base",4.0)
++		p.spirit_rate = TRY.get("cold_base",TRY.get("base",4.0))
  	p.ally_speed = 1+mellow(e.Mending.heal_others,e.Mending.heal_others_limit,at.get("Mending",0.0))
 +	if TRY.has("heal"):
 +		p.ally_speed = (TRY.heal+mellow(.184,12.3,at.get("Mending",0.0)))/5.0

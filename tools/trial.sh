@@ -8,8 +8,11 @@
 #
 #   sh tools/trial.sh today weapons
 #   sh tools/trial.sh today dagger Halfling
+#   sh tools/trial.sh proposed climb Healer Minou 0 20 50
+#   sh tools/trial.sh today climb Fighter renewal 100 150
+#   sh tools/trial.sh proposed climb three 100
 #
-# The words are those of spirit.gd, arms.gd and arts.gd, and a people if you like. Needs
+# The words are those of spirit.gd, arms.gd, arts.gd and climb.gd, and a people if you like. Needs
 # Godot 4.7.2 on PATH or in GODOT. Takes about a minute. The game itself is
 # never touched: trial.patch holds the rules that are only an experiment.
 #   base      Spirit a second for somebody untrained
@@ -21,6 +24,8 @@
 #   give_cost and what each costs you
 #   quiet     seconds until Spirit returns
 #   cold      the healer has just used a Moon art
+#   cold_base Spirit a second while cold, if not the same as base
+#   own       Spirit for each Health a healer mends of their own, 1.6 today
 #   nobody    no healer at all (edge)
 set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -41,5 +46,5 @@ patch -s -d "$copy" -p1 < "$here/trial.patch"
 export NAME="$name" SPIRIT="$rules" PEOPLES="$here/peoples.json"
 XDG_DATA_HOME="$(mktemp -d /tmp/shared.XXXXXXXX)"; export XDG_DATA_HOME
 script=spirit.gd
-case " $* " in *" dagger "*|*" weapons "*) script=arms.gd ;; *" answer "*|*" flank "*|*" collect "*) script=arts.gd ;; esac
+case " $* " in *" dagger "*|*" weapons "*) script=arms.gd ;; *" answer "*|*" flank "*|*" collect "*) script=arts.gd ;; *" climb "*) script=climb.gd ;; esac
 cd "$copy/game" && "${GODOT:-godot}" --headless -s "$here/$script" -- "$@"

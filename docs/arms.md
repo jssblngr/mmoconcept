@@ -74,7 +74,7 @@ So it's short already. The one thing that isn't honest is the dagger.
 
 **Healers** can stay with the dagger. A stave is a better friend to them and asks for nothing.
 
-**Something already built speaks against this.** Three crafts can be tried in Pebblewick today: fishing, felling behind the tavern, and the forge in the Fighter's Yard. The [crafting plan](crafting/README.md) puts them there on purpose, so that a newcomer needn't walk a quarter of an hour to try one. If new characters aren't to know about crafters, then the forge at least, where the very smith stands who could make a sword, has to move or keep its mouth shut. *My suggestion:* fishing and firewood stay as pastimes anybody has. The forge moves to Fort Rostock, its guild's home, when the equipment session needs it. **To be settled with the creator.**
+**The forge leaves Pebblewick.** *Decided by the creator, 24 December.* It stands in the Fighter's Yard today, with the very smith who could make a sword. It goes to Fort Rostock, where Petra already mends armour. Fishing and felling stay by the sea as pastimes anybody has. [More on that](classes.md#where-a-newcomer-meets-it)
 
 ## What each thing asks for
 
@@ -157,7 +157,7 @@ The axe wastes its weight on small things and is at its best against one big one
 2. **What makes a weapon more than its numbers.** The pike that suffers when something gets close, the axe that cracks shells. One such thing each, no more.
 3. **Two hands.** A battle axe, a pike and a bow leave no hand for a torch or an ember. Today a torch in the right hand only puts the sword away in the picture, and you go on striking as if it were there.
 4. **What armour takes in,** and what it costs in Dodge, Balance and Spirit.
-5. **Where the forge stands,** now that newcomers aren't to know about crafters. [Above.](#the-first-sword)
+5. ~~Where the forge stands.~~ **Decided, 24 December: it moves to Fort Rostock.** Moving it falls to whoever builds the first made weapon.
 6. **What today's sword becomes.** It hits like a longsword. Everybody who has it can use it, so it had better stay "the sword you came with" and ask for nothing.
 
 ## What it costs to build
