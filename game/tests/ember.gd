@@ -52,6 +52,7 @@ func run():
 	strangers()
 	saves()
 	wire()
+	await solo()
 	print("Ember failures ",failures)
 	quit(1 if failures else 0)
 
@@ -553,3 +554,66 @@ func wire():
 	client.bind(Encounter.new())
 	client.restore_view(view)
 	check(client.coal==Coal.NONE and client.coal_title()==view.coal and view.coal in Needs.pocket(client),"which the satchel shows")
+
+# ------------------------------------------------------------ the solo game
+
+# The same from beginning to end where the client decides for itself.
+func solo():
+	var scene = load("res://coast.tscn").instantiate()
+	root.add_child(scene)
+	scene.set_physics_process(false)
+	await process_frame
+	scene.clock.running = false
+	scene.clock.hour = 11.0
+	scene.clock.day = floorf(scene.clock.day)+11/24.0
+	scene.weather.start(scene.clock,["weather=clear"])
+	scene.weather.follow(scene.clock)
+	var talk := func(id: String,key: String) -> String:
+		scene.talk.hide()
+		var at: Vector2 = Residents.PEOPLE[id].place+Vector2(1.25,0)
+		scene.motion.ensure_at(at)
+		scene.motion.point = at
+		scene.motion.storey = 0
+		scene.converse(id)
+		scene.respond(key)
+		return scene.talk.message
+	check(talk.call("care","Healer")==Coal.DATA.sella.gives and scene.book.coal==0,"solo: Sella gives a coal")
+	scene.book.coal = Coal.enough()-1
+	scene.book.slips = {"quay":4}
+	talk.call("host",Needs.FETCH+"hospice")
+	talk.call("hospice",Needs.GIVE)
+	check(Residents.PEOPLE.hospice.get("seated",false) and Coal.awake(scene.book),"solo: Tovin sits")
+	# The game's own step works out the sky over the glass.
+	scene.set_physics_process(true)
+	for i in 4:
+		await physics_frame
+	scene.set_physics_process(false)
+	check(scene.glass.sky=="fine","solo: a clear morning over the glass")
+	check(talk.call("keeper","glass")==Coal.DATA.keeper.yes and scene.glass.asked=="you","solo: the keeper takes the rope")
+	scene.talk.hide()
+	var t := 0.0
+	var hot := 0.0
+	while t<200 and not Coal.lit(scene.book):
+		scene.motion.point = scene.glass.centre+scene.glass.spot()
+		scene.shine(1/60.0)
+		scene.lighthouse_view.advance(1/60.0)
+		hot = maxf(hot,scene.coal_heat(scene.motion.point))
+		t += 1/60.0
+	check(Coal.lit(scene.book) and t<140,"solo: it is lit (%.0f s)" % t)
+	check(hot>.8,"and could be seen getting hotter (%.2f)" % hot)
+	scene.hold_out(true)
+	talk.call("care","Healer")
+	scene.respond("pledge Healer")
+	check(scene.book.profession=="Healer" and scene.hero.holding_stone() and scene.hero.ember_heat==1.0,"solo: a Healer with an ember in hand")
+	# A helper left on the ring (F10) holds the glass while the gleam is near.
+	scene.book.profession = "Traveller"
+	scene.book.stone = false
+	scene.book.coal = Coal.enough()
+	scene.helper_at = scene.glass.centre+Lighthouse.way(scene.glass.gleam,2.7)
+	scene.helper_level = Lighthouse.GALLERY
+	for i in 120:
+		scene.motion.point = scene.glass.centre+scene.glass.spot()
+		scene.shine(1/60.0)
+	check(scene.glass.turner=="helper" and scene.glass.heat>0,"solo: a helper can stand at the glass")
+	scene.queue_free()
+	await process_frame
