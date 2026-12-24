@@ -2,7 +2,7 @@
 
 **Spoilers. This page is for the creator and whoever builds the world.** It gives away what a scholar is meant to work out alone. Don't link it from anything players read.
 
-[What is decided](#decided) · [The origin story](#the-nobody-and-the-three-doors) · [What the stars are](#what-the-stars-are) · [The twelve figures](#the-twelve-accounts) · [Still to talk about](#still-to-talk-about)
+[What is decided](#decided) · [The origin story](#the-nobody-and-the-three-doors) · [What the stars are](#what-the-stars-are) · [The twelve figures](#the-twelve-accounts) · [When nobody comes](#when-nobody-comes) · [Still to talk about](#still-to-talk-about)
 
 ## Decided
 
@@ -14,7 +14,7 @@ By the creator, 24 December 2026:
 - **The sky is full of debts.** "The other stars are the rest of the universe's debtors, sent to join the zodiac after taking what they can from each of their lives. They pay their debt back over time, by sending their light back to this star, and when their debt is paid, their star burns out and fades away."
 - **The twelve never go out.** "The zodiac, however, as the original debtors, burn forever."
 - **The Antlers and the Bear** are among the twelve, instead of a hare. Deer leave their antlers behind in winter, and bears wake in spring.
-- **Whoever departs gets a new star,** and nobody ever says so. "The star shouldn't last more than one or two evenings, but imagine the player who discovers the link between departing and a new star appearing." It must appear in the night sky of the current season.
+- **Whoever departs gets a new star,** and nobody ever says so. "The star shouldn't last more than one or two evenings, but imagine the player who discovers the link between departing and a new star appearing." Everybody sees it, in the same place. It stands somewhere in a wide patch of sky round the month's figure, with room for hundreds, lasts two nights of the world, and is a little brighter than the ordinary stars or slightly different. Clouds may hide it.
 - **Every other star stays put,** "consistent and fixed so a new one could be observed".
 
 The words of the stories, the star patterns and whatever is called an idea below are **proposals** until the creator says otherwise.
@@ -66,7 +66,7 @@ The words of the stories, the star patterns and whatever is called an idea below
 
 **Ideas that follow from it**
 - **How a scholar finds the twelve.** Ordinary stars go out, slowly, over the years. Lay an old star chart over tonight's sky, and whatever is still there is one of the twelve. It would need stars that really do go out in the game.
-- **The new star, in detail** *(proposals)*. It stands in the empty dark beside the month's own figure, where people look. Everybody can see it, because it's one sky, and it goes out after the second night of the world, about three hours of real time. To tell a friend where it is, people will need a name for the figure next to it, so they'll start naming the figures by themselves.
+- **People will name the figures by themselves.** To tell a friend where the new star is, you need a word for the shape beside it: "just left of the kettle thing".
 - **What spoiled it until now.** Four in ten of the ordinary stars came and went with the moonlight, and two kinds of computer might not have drawn the same ones. A new star would have been lost among them. Both are part of putting the twelve in the sky.
 
 ## The Twelve Accounts
@@ -108,10 +108,36 @@ The words of the stories, the star patterns and whatever is called an idea below
 
 The star patterns are in [accounts.json](art/lore/accounts.json), in the same form as the game's [zodiac.json](../game/data/zodiac.json), so they can be tried in the game's own sky. None is in the game yet.
 
+## When nobody comes
+
+*Being talked over since 24 December. Nothing here is decided except what the creator says in the first list.*
+
+**What the creator wants**
+- A different name and idea from Clan Lord's departing. There you attune to a shrine, and wander a purgatory until you happen to leave it.
+- A cost in experience. "I want it to be discouraged strongly, but not so punishing as someone's entire day is ruined and they quit the game."
+- A debt that takes two nights to repair, like the star.
+- Ideas thrown in: a ghost running back to its body, a cost that depends on how far you are from a healing pool, or the Earth taking your body back and rebuilding it at a place that honours her.
+
+**What the game does today.** You wake at the spring of the nearest settlement with 25 Health, owing half a lesson that nobody mentions. There is no attuning.
+
+**Proposal: you go to ground.** Each lender does their own part.
+1. **You fall.** The Earth has hold of you but hasn't closed her hand. A healer can still argue with her. Being raised costs nothing, as now.
+2. **The Moon's part, your dream, may get up and walk.** A small pale light, quick and mute. It can't raise you. It can find somebody and lead them back. *The catch:* marsh wisps are small pale lights too, and they lead people into bad ground. "Back by morning" is its limit.
+3. **If nobody comes, or you've had enough, you go to ground.** The Earth takes the body, thinks there's some wear left in it, and grows it again in the nearest settlement, in a bed of good dark earth that somebody rakes. You come up muddy, like a potato.
+4. **The star goes up,** and for two nights you owe for two bodies: half of what you learn goes to pay for the second. Then the star goes out and you're square. Falling again starts the two nights over. It never costs more than half.
+
+> Now and then somebody falls and nobody comes. The Earth takes the body back, which is her right, and the Moon hangs up a star. Then the Earth has a look at what she's got, thinks there's some wear left in it, and grows it again.
+>
+> But the star's already up, and the Moon is careful with his books. It takes him two nights to cross it out. Till he does you're owing for two bodies, and you feel it.
+
+**Why not the others as they stand.** A run back to your own body means that nobody needs a rescuer, and rescue is the heart of the game. A cost by distance punishes explorers, who already have the longest walk home. A purgatory is Clan Lord's.
+
+**Weak spots.** Somebody who logs off for the evening misses most of the cost. The walking dream is the expensive part, and could be a free scout into dangerous places unless it sees very little. Try the ground and the star first, and the dream on its own later.
+
 ## Still to talk about
 
-1. **The new star:** who sees it, and for how long. Whether other stars should slowly go out over the years.
-2. **Departing.** It is Clan Lord's mechanic. Creator, 24 December: revisit it here. What we have now is a hidden debt, asked by the font. It gives you [a star](#what-the-stars-are) now. What it should cost, and what it should feel like, is open.
+1. **Whether other stars should slowly go out** over the years.
+2. **[When nobody comes](#when-nobody-comes):** its name, its cost and where you wake.
 3. **What replaces the moonstone,** now that healers have the Sun. Moonpool, the Moonstone Shrine and Pip's "The moon is laying eggs" hang on it.
 4. **The lock.** Whether choosing fighter or healer stops being permanent, so that people lean and mix. The creator raised it. *Recommended:* yes, with "you only have two hands" as the limit. It would undo [an earlier decision](vision.md#character-identity).
 5. **The class pages** still describe the old arrangement and wait for 2 to 4.
