@@ -51,7 +51,7 @@ def tones(name_or_body, k, only=None):
     if want("plain"):
         out["plain"] = base
     if want("bands"):
-        ahead = (cm[:, 2] * -1 + .55 * cm[:, 1]) / 3.6
+        ahead = (cm[:, 2] * -1 + .55 * cm[:, 1]) / 3.6 + .5            # so that no band ends as a patch on the tip of the nose
         behind = (cm[:, 1] + .7 * cm[:, 2]) / 4.0
         over = behind + (ahead - behind) * step(z, -3, 7) + .28 * big
         line = np.abs((over % 1) - .5) * 2

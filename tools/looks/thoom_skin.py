@@ -225,7 +225,7 @@ def flecks(k, who):
     d, i = d.reshape(len(c), -1)[:, 0], np.asarray(i).reshape(len(c), -1)[:, 0]
     lot = np.random.default_rng(9).random((i.max() + 1, 2))[i]
     size = (.05 + .16 * lot[:, 0] ** 2)
-    here = lot[:, 1] < who.get("flecks", .30) * np.clip(.5 + .9 * noise(c, 3.2, 132, 2), 0, 1.4)
+    here = lot[:, 1] < who.get("flecks", .30) * np.clip(.5 + .9 * noise(c, 3.2, 132, 2), 0, 1.4) * (k.nose > 2.6)
     return here * step(size * 1.25 - d - .03 * noise(c, .15, 133), 0, .05) * (.45 + .5 * lot[:, 0])
 
 

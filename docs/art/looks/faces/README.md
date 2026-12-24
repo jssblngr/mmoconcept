@@ -13,7 +13,8 @@
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
 | Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
-| Thoom woman | 1 of 5, to be looked at | [The first, beside the painted head](thoom_f-first.jpg) |
+| Thoom woman | 5, **set aside**: her people become the Frosk | [Heads](thoom_f.jpg) · [On the body](thoom_f-worn.jpg) · [Every marking](thoom_f-hides.jpg) · [Every crest](thoom_f-crests.jpg) |
+| Thoom man | 5, **set aside**: his people become the Frosk | [Heads](thoom_m.jpg) · [On the body](thoom_m-worn.jpg) · [Every marking](thoom_m-hides.jpg) · [Every crest](thoom_m-crests.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
@@ -76,7 +77,16 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `zo_f_3` | Stately | Of African forebears, about 45 | High cheekbones, heavy-lidded eyes, a full closed mouth, cornrows, used to being listened to |
 | `zo_f_4` | Motherly | An island grandmother, about 70 | Round and rosy, lined with laughing, two white plaits |
 | `zo_f_5` | Wily | An East Asian wrestler, about 30 | A nose set by an amateur, a smile on one side, one brow up, long loose black hair |
-| `thoom_f_1` | Curious | The scholar of the painting | Sage hide with dark leaves on the crown, creased round the eyes, a toothy smile a little higher on one side, coral sail |
+| `thoom_f_1` | Curious | The scholar of the painting | Sage hide with dark leaves on the crown and neck, round green eyes in soft lids, a smile a little higher on one side, a swept-back crest |
+| `thoom_f_2` | Perky | A pond girl, just 18 | Hardly out of the egg: gold eyes far too big for her, a short nose turned up, a thin neck. Lagoon with dark speckles, spines |
+| `thoom_f_3` | Venerable | A keeper of tide tables, past 90 | A long sunk snout gone white, heavy lids over bags, a throat of loose cords. Mossy green, amber eyes, a low white ridge |
+| `thoom_f_4` | Cheery | A ferry cook, about 50 | Broad and heavy, a grin from side to side, a double chin. Newt brown with rings, lime eyes, a sail |
+| `thoom_f_5` | Haughty | A pilot of the outer reefs, about 40 | Narrow as a blade, low slanting lids, looks down all of her nose at you. Plum with a bone stripe, copper eyes, a violet sail |
+| `thoom_m_1` | Salty | The sailor of the painting | High crown, lower brow than the scholar, deep jaw, a stoop. Sage hide with small spots, green eyes, no crest |
+| `thoom_m_2` | Gawky | A deckhand of 18 who has never been told no | Turquoise eyes that look two ways at once, a small jaw, a neck like a stalk. Mustard with dark bands, orange spines |
+| `thoom_m_3` | Crusty | A net mender, past 90 | A hooked snout, sunk pearl eyes, a hanging throat, warts and crust. Storm blue, a low white ridge |
+| `thoom_m_4` | Hefty | A harpooner built like a barrel, about 45 | Broad as a boat, a huge pale jaw, stern lids. Salamander black and yellow, an orange sail |
+| `thoom_m_5` | Slippery | A card player, about 35 | Long, lean and red, half-shut gold eyes, a smile on one side only. A black stripe down the nose, a dark swept-back crest |
 
 ## In the game
 
@@ -155,6 +165,8 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 
 ## The Thoom
 
+**Set aside on 24 December.** All ten were built and tested when the Thoom became the Frosk, a frog people. They aren't for the game. They are kept because the way of building carries over: a head from nothing, the shared layout, hides, markings, eyes, the cut and the collar.
+
 There is no free anatomy of a lizard to start from, so theirs was made for them. Nothing in it is taken from the painted head but its proportions.
 
 1. **Form.** [thoom_shape.py](../../../../tools/looks/thoom_shape.py) draws a head as smooth forms joined together: an outline from the side and from above, a jaw, eyeballs in sleeves of skin, a neck. Every one of these may be any length, width or slope, so no two people need be cousins. It is even left and right.
@@ -162,13 +174,16 @@ There is no free anatomy of a lizard to start from, so theirs was made for them.
 3. **Skin.** [thoom_skin.py](../../../../tools/looks/thoom_skin.py) sculpts folds, creases, pebbles and warts, and paints the bare hide. It asks how far a place is from this one's own lids, lips and collar, so folds go where they belong on any face.
 4. **Light, brush, game.** [thoom_build.py](../../../../tools/looks/thoom_build.py) uses the human heads' own studio and brush. The hide's light is kept apart from its colour, so every hide and marking in the mirror can be laid on.
 
-The neck ends where the painted one met the collar, on each side, and hangs on the same bones there. So it stays inside the clothes in a run and a swing. The crests need only a turn: their roots miss the new crown by 0.6 mm (one in twenty by 1.7).
+The neck ends where the painted one met the collar, on each side, and hangs on the same bones there. So it stays inside the clothes in a run and a swing. Every crown keeps the painted ridge line. The painted heads look aside, by 13 degrees and by 19, so the crests are turned straight again and stand on the middle of the new ones. Their roots miss the crown by about a millimetre (one in twenty by 2.7 on her, 5 on him).
+
+Each face comes with a hide, markings, eyes and a crest of its own, by number, and any of them can be changed in the mirror. Only the two people of the painting come in painted colours, so that their hands match without a choice. The men are told apart from the women by a higher crown, a lower brow, a deeper jaw and a thick neck that comes forward out of the hood.
 
 | Step | Command, from `tools/looks` | Takes |
 | --- | --- | --- |
 | Once for all ten | `python3 thoom_mesh.py` lays the picture layout out. **Don't run it again:** every finished face depends on it | 5 s |
 | Once a body | `python3 face_cut.py thoom_f`, `python3 thoom_marks.py thoom_f` | 20 s |
-| A face | `python3 thoom_build.py thoom_f_1`. People are in `people/thoom_f.py` | 75 s |
+| A face | `python3 thoom_build.py thoom_f_1`. People are in `people/thoom_f.py` | 2 to 3 min |
+| The mirror's likenesses | `thoom_portraits.gd`, once the project is imported. The common one cuts the man's far eye off | 10 s |
 | Boards | `python3 thoom_board.py thoom_f` | 1 min each |
 
 **Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, their own hair stops hard at the temple, and there is a dark speck at the corner of face 1's mouth. The newer builder would give them the round neck, but they are as the creator approved them, so that waits for a word.

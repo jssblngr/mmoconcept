@@ -253,6 +253,17 @@ def lay(F, turns=26):
     p = unfolded(F, p)
     p[free] = F.onto(p[free], 4)
     p[mids, 0] = 0
+    # In the crease behind the corner of the mouth "onto the skin" jumps from one wall to the other. There it is evened out freely.
+    a, b = np.nonzero(GRID >= 0)
+    crease = np.exp(-((b - CORNER) / 7.0) ** 2) * step(a, 7, 11) * (1 - step(a, 40, 50))
+    w = near().tocsr()
+    w = diags(1 / np.asarray(w.sum(1)).ravel()) @ w
+    here = GRID[a, b][free[GRID[a, b]]]
+    much = np.zeros(N)
+    much[GRID[a, b]] = crease
+    for _ in range(14 if F.d.get("even") else 0):              # only for one who needs it
+        p[here] += ((w @ p)[here] - p[here]) * (.6 * much[here])[:, None]
+    p[mids, 0] = 0
     return turned_in(F, p)
 
 

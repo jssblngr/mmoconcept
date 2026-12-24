@@ -65,7 +65,7 @@ def fine_uv(uv, face, spot):
 
 
 def parted(F, v, line, ring, who):
-    """The lips drawn a little apart, so that teeth show: widest between the middle and the corner."""
+    """The lips drawn a little apart, so that teeth show: widest a little to each side of the middle."""
     much = who.get("part", 0)
     if not much:
         return v
@@ -73,7 +73,7 @@ def parted(F, v, line, ring, who):
     lips = F.lips(80)
     d, i = cKDTree(lips).query(np.c_[np.abs(v[:, 0]), v[:, 1:]])
     s = i / 80
-    wide = np.interp(s, who.get("grin", ((0, .35, .60, .82, .95, 1), (.55, .85, 1, .6, .12, 0)))[0], who.get("grin", ((0, .35, .60, .82, .95, 1), (.55, .85, 1, .6, .12, 0)))[1])
+    wide = np.interp(s, *who.get("grin", ((0, .20, .33, .46, .65, .85, 1), (.85, 1, .72, .38, .17, .05, 0))))
     d = np.where(ring < 0, 0, d)
     up = line < M.CORNER
     v = v.copy()
@@ -138,7 +138,14 @@ def form(name):
     cv2.imwrite(str(out / "marks.png"), (np.clip(dots.picture((light * (1 - inner) * (1 - .6 * pit)).astype(np.float32)) / 2, 0, 1) * 65535).astype(np.uint16))
     cv2.imwrite(str(out / "lids.png"), (np.clip(dots.picture((np.exp(-(np.maximum(d.past, 0) / .55) ** 2) * (d.off < 1.1)).astype(np.float32)), 0, 1) * 255 + .5).astype(np.uint8))
     cv2.imwrite(str(out / "hide.png"), (np.clip(dots.picture((1 - np.maximum(inner, .0)).astype(np.float32)), 0, 1) * 255 + .5).astype(np.uint8))
+    cv2.imwrite(str(out / "pit.png"), (dots.picture(((d.hem < .98) & (d.nose < 2)).astype(np.float32)) * 255).astype(np.uint8))
     say("form done")
+
+
+def pits(name):
+    """The nostrils in the game's picture, a little past their edge and soft: on the steep edge itself every dot is a long streak."""
+    m = cv2.resize(cv2.imread(str(CACHE / name / "pit.png"), 0), (PAGE, PAGE), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    return cv2.GaussianBlur(cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))), (0, 0), 1.3)[..., None]
 
 
 # ---- eyes and teeth ------------------------------------------------------------------------------------------------
@@ -526,7 +533,10 @@ def finish(name):
     for wide, much in ((26, .35), (6, .40)):
         d = np.clip(L - cv2.GaussianBlur(L, (0, 0), wide), -.10, .16)
         pic = np.clip(pic * (1 + much * d / np.maximum(L, .08))[..., None], 0, 1)
-    pic = healed(z, dots, painted(pic.astype(np.float32), .42))
+    # The brush drags the dark out of so small a thing as a nostril.
+    nose = np.linalg.norm(dots.of(z["p"]) * [1, 1, 1] - F.nose()[0] * np.where(dots.of(z["p"])[:, :1] < 0, [[-1, 1, 1]], [[1, 1, 1]]), axis=1)
+    here = dots.picture(np.exp(-(nose / 1.5) ** 4).astype(np.float32))[..., None]
+    pic = healed(z, dots, pic * here + painted(pic.astype(np.float32), .42) * (1 - here))
     L = lightness(pic)
     grain = L / np.median(L[on]) * who.get("level", 1.0)
     fine = small("marks.png", -1).astype(np.float32) / 65535
@@ -534,6 +544,12 @@ def finish(name):
     grain = grain * np.clip(fine, .55, 1.35) ** who.get("bite", .75)
     grain = np.where(grain < 1, grain, 1 + (grain - 1) * .50)          # as far from dark to bright as the painted heads go
     grain = np.clip(grain, .32, 1.98)
+    if who.get("calm"):             # a white marking in the sun has no room left to be brighter
+        from thoom_marks import common, tones
+        cd, ck = common(PAGE)
+        kind = dict(lists()["hide_patterns"])[who["pattern"]]
+        white = 1 - step(cd.picture(tones(body_of(name), ck, (kind,))[kind].astype(np.float32)), .15, .5)
+        grain = grain * (1 - who["calm"] * white)
     turn = (pic / np.maximum(L, .02)[..., None]) / (BARE / lightness(BARE))
     turn = cv2.GaussianBlur(np.clip(1 + (turn - 1) * who.get("hues", .85), .6, 1.6).astype(np.float32), (0, 0), 1.6)
     # Light comes through a thin lid the colour of a lamp. A little of that is enough.
@@ -543,6 +559,8 @@ def finish(name):
     # Cream in the light, a cooler green in the shade.
     lean = np.clip((grain - 1) / .4, -1, 1)[..., None]
     turn = turn * (1 + lean * np.array([.035, .008, .02]) * np.where(lean > 0, 1.0, .8) - np.maximum(-lean, 0) * np.array([.03, -.015, 0]))
+    pit = pits(name)
+    grain, turn = grain * (1 - pit[..., 0]) + .33 * pit[..., 0], turn * (1 - pit) + np.array([.97, 1.03, .92]) * pit
     # Hide and markings.
     mark, skin, pale = coat_of(who, body_of(name))
     from thoom_marks import common
@@ -555,6 +573,7 @@ def finish(name):
     coat = np.where(tone < .5, mark + (skin - mark) * np.clip(tone * 2, 0, 1), skin + (pale - skin) * np.clip(tone * 2 - 1, 0, 1))
     out = np.clip(lit(coat, grain) * turn, 0, 1)
     inner = pic / np.median(L[on]) * who.get("level", 1.0) * .50
+    inner = np.maximum(inner, (.17, .085, .07))                         # no mouth is so dark that it is a hole
     out = out * hide[..., None] + inner * (1 - hide[..., None])
     look = np.zeros((PAGE, PAGE, 4), np.float32)
     look[..., 1], look[..., 3] = hide, grain / 2
@@ -602,7 +621,7 @@ def finish(name):
     m = (np.abs(x) < (right - left) / 2 + .004) & (np.abs(y) < (high - low) / 2 + .004)
     teeth = to_picture(lit_ * gain * 1.2)
     hit = teeth.max(2) > .004
-    teeth = spread(teeth, hit | ~m)
+    teeth = np.maximum(spread(teeth, hit | ~m), (.17, .085, .07))
     out[m], look[m] = teeth[m], (0, 0, 0, .5)
     known_ = dots.hit | m | (look[..., 2] > 0) | np.any([(np.hypot(*square(e_, M.EYE_HALF)) < 1.03) for e_ in M.EYES], 0)
     out = spread(out.astype(np.float32), known_)
@@ -670,10 +689,17 @@ def hang(F, body, name):
     def miss(x):
         m, t = move(x)
         q = (v @ m.T + t - at_) / size * np.array([-1, 1, -1])
-        return np.r_[(F.inside(q) * size * 100 - deep * 100), (q[:, 0].mean()) * 20, x[6] * 60, x[1] * 6]
-    # How far aside the crest runs says how far to turn it.
-    side = np.polyfit(v[:, 2], v[:, 0], 1)[0]
-    x = least_squares(miss, np.r_[-np.arctan(side), 0, 0, at_[0] - mid[0], 0, 0, 0], loss="soft_l1").x
+        # On the skin, and upright along the middle of the head: a round crown alone would let them turn any way they like.
+        flat = m @ thin
+        return np.r_[(F.inside(q) * size * 100 - deep * 100), flat[1:] * 3000, (m @ heart + t - at_)[0] * 1e5, x[6] * 200, x[1] * 6]
+    # A crest is thin: across which way, says how far aside it runs and leans.
+    from face_glb import meshes
+    from lib import A
+    fins = [np.unique(np.concatenate([p for _, p, _ in meshes(A / "hair" / ("%s_%d.glb" % (name, k)))]).round(5), axis=0) for k in (32, 33, 34)]
+    heart = np.mean([p.mean(0) for p in fins], 0)
+    thin = np.linalg.eigh(sum(np.cov((p - p.mean(0)).T) for p in fins))[1][:, 0]
+    thin *= np.sign(thin[0])
+    x = least_squares(miss, np.r_[np.arctan2(thin[2], thin[0]), 0, 0, at_[0] - mid[0], 0, 0, 0], loss="soft_l1").x
     m, t = move(x)
     left = miss(x)[:len(v)]
     say("crests turned %.0f degrees, %.1f %% larger; their roots miss the crown by %.1f mm (middle one), %.1f (one in twenty)" % (np.degrees(x[0]), x[6] * 100, np.median(np.abs(left)) * 10, np.percentile(np.abs(left), 95) * 10))
@@ -763,6 +789,8 @@ def relief_of(name, v, f, uv, tan, nor):
     out[hit] = r * .5 + .5
     from face_build import spread
     out = spread(out, hit)
+    pit = pits(name)
+    out = out * (1 - pit) + np.array([.5, .5, 1]) * pit
     for e in M.EYES:
         out[np.hypot(*square(e, M.EYE_HALF)) < 1.03] = (.5, .5, 1)
     left, low, right, high = M.TEETH
@@ -816,10 +844,19 @@ def to_linen(body, name, P, ring):
     want = np.stack([np.interp(turn, np.r_[at_, 180], np.r_[edge[:, k], edge[0, k]]) for k in (0, 1)], 1)
     foot = np.array(body["foot"])
     was = np.stack([np.interp(np.abs(turn), foot[:, 0], foot[:, k]) for k in (1, 2)], 1)
+    if body.get("most"):            # an open hood stands off at the sides: the neck leans that way, but not up over its edge
+        side = 1 - step(np.abs(turn), 105, 135)
+        for k, far in enumerate(body["most"]):
+            want[:, k] += (np.minimum(want[:, k], was[:, k] + far) - want[:, k]) * side
     w = step(ring, 50, 59.5) * step(np.abs(turn), *body.get("meet", (-2, -1)))
     P = P.copy()
     P[:, 1] += (want[:, 0] - .005 - was[:, 0]) * w
     P[:, [0, 2]] += d / np.maximum(r, 1e-6)[:, None] * ((want[:, 1] + .0015 - was[:, 1]) * w)[:, None]
+    if body.get("flare"):           # and widens towards it from a little way up, or one looks down a slit beside it
+        d = P[:, [0, 2]] - [x, z]
+        r = np.maximum(np.hypot(*d.T), 1e-6)
+        k = 1 - step(P[:, 1] - want[:, 0], .003, body["flare"])
+        P[:, [0, 2]] += d / r[:, None] * (np.maximum(want[:, 1] - .001 - r, 0) * k * (ring > 34) * .92)[:, None]
     say("the neck's end moved up to %.0f mm to meet the collar" % (np.abs((want - was) * w[:, None]).max() * 1000))
     return P
 

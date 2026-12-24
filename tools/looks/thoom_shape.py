@@ -107,7 +107,8 @@ class Form:
         over = np.maximum(q[:, 1] + 7.0, 0) / 8.0              # it ends in a dome inside the skull
         n = np.sqrt(np.maximum(n / np.minimum(rx, rz) + 1, 0) ** 2 + over ** 2) * np.minimum(rx, rz) - np.minimum(rx, rz)
         f = soft(f, n, d.get("nape", 5.0))                      # how softly the skull runs over into it
-        f = soft(f, loft(q, self.under, d["hinge"], d["chin"], (3.0, 2.2), (3.0, 2.0), (-20, -19)), .7 + 5.3 * step(q[:, 2], 12, 5))
+        crease = d.get("crease", (12, 5, 6.0))                 # from where to where back the jaw melts into the cheek, and how softly
+        f = soft(f, loft(q, self.under, d["hinge"], d["chin"], (3.0, 2.2), (3.0, 2.0), (-20, -19)), .7 + (crease[2] - .7) * step(q[:, 2], *crease[:2]))
         # The eyeball in its sleeve of skin, and the flesh that carries it.
         e, r = self.eye, self.r + d["eye"]["lid"]
         ball = np.linalg.norm(q - e, axis=1) - r
