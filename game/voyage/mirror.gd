@@ -1,7 +1,7 @@
 extends "res://vellum.gd"
 
 # The barber's mirror (0.60): a new traveller sees themselves and chooses their
-# hair or crest, colours and pattern (guise.gd). It knows nothing of the ship. voyage.gd opens
+# hair or crown, colours and pattern (guise.gd). It knows nothing of the ship. voyage.gd opens
 # it with who they are and what they chose before, hears every change, and is
 # told when they are done.
 
@@ -26,8 +26,8 @@ const PORTRAIT := 58.0
 # Two pages, when there is more to choose than one holds. The arrow keys run on
 # from the last of one to the first of the next.
 const PAGES := [[Guise.FACE,Guise.HAIR,Guise.TONE,Guise.ORNAMENT,Guise.BEARD,Guise.BEARD_TONE],[Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
-# A Minou has no hair to choose, so everything fits on one.
-const FUR_PAGES := [[Guise.FACE,Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
+# A Minou and a Frosk man have no hair to choose, so everything fits on one.
+const BARE_PAGES := [[Guise.FACE,Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
 const TOP := 126.0            # where the choices begin
 const FOOT := TALL-66.0       # and must have ended
 # Pictures of hairstyles and beards are as large as the page has room for, and colours a
@@ -40,7 +40,7 @@ var body := ""
 var guise: Array = []
 var words_said := ""
 var portraits: Texture2D     # one likeness after another, if this body has faces
-var styles: Texture2D        # one hairstyle or crest after another
+var styles: Texture2D        # one hairstyle or crown after another
 var beards: Texture2D        # and one beard after another, a row for each new face
 var hover := Vector2(-1,-1)
 var spots := {}              # what is where: Rect2 -> what it does
@@ -95,7 +95,7 @@ func watch(on: bool):
 
 func open(who: String,now: Array,said: String):
 	body = who
-	guise = now.duplicate()
+	guise = Guise.tidy(who,now)
 	words_said = said
 	portraits = load(Guise.Face.FACES+body+"_portraits.jpg") if Guise.offers(body,Guise.FACE).size()>1 else null
 	styles = load(Guise.Hair.PIECES+body+"_styles.jpg") if Guise.offers(body,Guise.HAIR).size()>1 else null
@@ -166,7 +166,7 @@ func rows() -> Array:
 # The pages this body needs, each with what is on it.
 func pages() -> Array:
 	var all := rows()
-	return (FUR_PAGES if Guise.people(body)=="fen" else PAGES).map(func(page): return page.filter(func(field): return field in all)).filter(func(page): return page.size()>0)
+	return (BARE_PAGES if Guise.offers(body,Guise.HAIR).size()<2 else PAGES).map(func(page): return page.filter(func(field): return field in all)).filter(func(page): return page.size()>0)
 
 func page() -> int:
 	var field: int = rows()[row]
@@ -185,7 +185,7 @@ func beard_shown() -> bool:
 func page_title(which: Array) -> String:
 	if Guise.SKIN in which:
 		return "Skin and eyes"
-	var top: String = {"thoom":"crest"}.get(Guise.people(body),"hair")
+	var top: String = {"thoom":"crown"}.get(Guise.people(body),"hair")
 	if Guise.FACE in which:
 		return "Face, hair and beard" if Guise.BEARD in which else "Face and "+top
 	return top.capitalize()
@@ -198,7 +198,7 @@ func choose(field: int,value: int):
 
 func settle():
 	sitter.set_guise(guise)
-	# A colour for the crest comes and goes with the crest.
+	# A colour for the crown comes and goes with the crown.
 	row = clampi(row,0,rows().size()-1)
 	changed.emit(guise.duplicate())
 	queue_redraw()
@@ -219,7 +219,7 @@ func surprise():
 	become(Guise.chance(body,dice))
 
 func undo():
-	become(Guise.PLAIN.duplicate())
+	become(Guise.plain(body))
 
 # Any key while it is open comes here first (voyage.gd input).
 func key(code: int):
@@ -290,7 +290,7 @@ func _draw():
 		y = draw_choice(field,y,field==rows()[row],sizes.x,sizes.y)
 	var foot := TALL-52
 	button(Rect2(RIGHT,foot,170,34),"R","Surprise me","surprise")
-	button(Rect2(RIGHT+180,foot,170,34),"","As you came","undo",guise!=Guise.PLAIN)
+	button(Rect2(RIGHT+180,foot,170,34),"","As you came","undo",guise!=Guise.plain(body))
 	button(Rect2(WIDE-24-212,foot,212,34),"E","That’s me","close",true,true)
 	words("Arrow keys choose. Drag the glass to turn round.",Vector2(24,TALL-18),392,12,MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 

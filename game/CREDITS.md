@@ -223,6 +223,9 @@ into new people, folds and pores sculpted by script, a new picture layout, thinn
 triangles. All skin, eye and hair painting is made by tools/looks/face_*.py, from no photograph and
 after no real person.
 
+The Frosk heads (thoom_* in the same folder) begin from no one's mesh, scan or photograph. Their
+shape, hide, eyes and crowns are drawn by tools/looks/frosk_*.py.
+
 ## Engine
 
 Made with Godot Engine (https://godotengine.org/license), MIT licence.

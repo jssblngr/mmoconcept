@@ -1,5 +1,7 @@
 # Hair and crests
 
+> **The crests are gone.** The Thoom became the Frosk. Their women choose [crowns](../faces/README.md#the-frosk) with the same numbers, and the men have none. What is said of crests below is how it was.
+
 **For the creator's review, 24 December, second round.** Hairstyles for the ten haired travellers and crests for both Thoom. They can be chosen in the barber's mirror. Beards are not part of this.
 
 Every style on every body, from the front, three-quarter, side, back and above, with the painted figure first:
