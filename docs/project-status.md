@@ -1,5 +1,7 @@
 # The Clearing · POC 0.58.0
 
+In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
 ## Blows that land · 23 December
 
 **Creator direction.** "Add feedback when you hit an enemy, so it sounds like the weapon connecting. Currently every swing sounds like it wiffs and misses. Also a blood splatter."
