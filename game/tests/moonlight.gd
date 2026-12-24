@@ -670,13 +670,18 @@ func ten_together():
 	for i in 10:
 		crowd.append(master("Moth"+"abcdefghij"[i]))
 		put(crowd[i],pool+Vector2(0,-30)+Vector2(-2,0).rotated(i*.6)*(1+.04*i))
-	wait(1)
-	var dark_: int = size_of(crowd[0])
 	for g in crowd:
 		act(g,"light","","on")
 	wait(1)
+	check(crowd.all(on),"ten lights")
+	# The very same moment with and without them: others come and go.
 	var bright: int = size_of(crowd[0])
-	check(crowd.all(on) and bright-dark_==20,"two bytes each (%d)" % (bright-dark_))
+	for g in crowd:
+		g.book.moon.on = false
+	var dark_: int = size_of(crowd[0])
+	for g in crowd:
+		g.book.moon.on = true
+	check(bright-dark_==20,"two bytes each (%d)" % (bright-dark_))
 	print("Ten together: ",dark_," bytes, all of them alight ",bright)
 	for g in crowd:
 		gone(g.who)
