@@ -447,6 +447,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		# server lets them change it here.
 		g.book.guise = Wardrobe.Guise.carry(g.book.body,key,g.book.guise)
 		g.book.body = key
+	elif verb=="outfit" and key in ["gear","painted"] and g.book.geared!=(key=="gear"):
+		g.book.geared = key=="gear"
+		f.log_event(Wardrobe.outfit_line(g.book.geared))
 	elif verb=="rest" and g.safe():
 		making.stop(g.who,"left")
 		g.halt()
@@ -1219,7 +1222,7 @@ func snapshot(viewer: Guest = null) -> Array:
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
 			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
-			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book)]
+			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book),g.book.geared and g.book.body!=Wardrobe.HOODED]
 		if viewer and g!=viewer:
 			# Only whether there is an arrow on the string, and their last
 			# shot, which their own client has shown them already.

@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 56
+const PROTOCOL := 57
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -383,9 +383,10 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 		s.put_float(row[k])
 	var flags := int(row[8])|int(row[13])<<1|int(row[16])<<2|int(row[18])<<3|int(row[24])<<4|int(row[29])<<5|int(not row[32].is_empty())<<6|int(row.size()>33 and row[33])<<7
 	s.put_u8(flags)
-	# The highest bit of what they are says that a Healer's ember is dark (0.62).
+	# The highest bit of what they are says that a Healer's ember is dark (0.62), and
+	# that of the cloak that they show the clothes they wear (0.63).
 	for k in [9,10,15,21,22,23]:
-		s.put_u8(token(row[k])|(128 if k==15 and row.size()>35 and row[35] else 0))
+		s.put_u8(token(row[k])|(128 if (k==15 and row.size()>35 and row[35]) or (k==9 and row.size()>36 and row[36]) else 0))
 	s.put_u32(row[11])
 	# The creature this traveller is engaged with, by id; 0 for none.
 	s.put_u32(roster[row[12]].id if row[12]>=0 and row[12]<roster.size() else 0)
@@ -410,7 +411,7 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(36)
+	row.resize(37)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -429,8 +430,8 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[33] = flags&128!=0
 	for k in [9,10,15,21,22,23]:
 		var n := s.get_u8()
-		if k==15:
-			row[35] = n&128!=0
+		if k in [9,15]:
+			row[36 if k==9 else 35] = n&128!=0
 			n &= 127
 		row[k] = STRINGS[n] if n<STRINGS.size() else ""
 	row[11] = s.get_u32()

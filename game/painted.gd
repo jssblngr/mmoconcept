@@ -1,4 +1,6 @@
-# Painted travellers: one fixed outfit each, modelled from the race paintings.
+# Painted travellers, modelled from the race paintings. Each has two looks: the
+# outfit they were painted in, and the clothes they wear (docs/clothing.md), which
+# is the same person in shirt sleeves with dyes, a cloak and a circlet put on.
 # Since 0.58 these are the bodies travellers have (wardrobe.gd BODIES), saved and
 # shared. "cloaked" is the hooded traveller: who everyone is until they have
 # chosen (voyage/voyage.gd), and what the host may give a game master.
@@ -7,6 +9,7 @@
 extends RefCounted
 
 const Cloth = preload("res://drape_cloth.gd")
+const Tailoring = preload("res://tailoring.gd")
 const FOLDER := "res://art/painted/"
 const CLIPS := ["Idle","Walk","Run","Hit","Swing","Fall"]
 # Metres tall, ground covered by a walk and a run cycle with the speeds between
@@ -30,6 +33,40 @@ const CAST := {
 	"fen_f": {"title": "Minou F", "height": 1.80, "gait": [1.245, 2.842, 1.85, 4.6], "hand": 0.92, "head": 1.22},
 	"cloaked": {"title": "Hooded Traveller", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00},
 }
+# How bright the painted shirt, trousers and boots are, so a dye keeps the folds.
+# Whoever is listed here has gear to wear.
+# No boots: the halflings and Thoom go barefoot.
+const LIGHT := {
+	"human_m": Vector3(.498,.234,.282),
+	"human_f": Vector3(.515,.214,.282),
+	"elf_m": Vector3(.288,.212,.273),
+	"elf_f": Vector3(.242,.227,.286),
+	"dwarf_m": Vector3(.415,.230,.285),
+	"dwarf_f": Vector3(.255,.209,.266),
+	"halfling_m": Vector3(.220,.230,0),
+	"halfling_f": Vector3(.282,.225,0),
+	"zo_m": Vector3(.439,.236,.263),
+	"zo_f": Vector3(.407,.221,.272),
+	"thoom_m": Vector3(.284,.263,0),
+	"thoom_f": Vector3(.223,.195,0),
+	"fen_m": Vector3(.240,.221,.274),
+	"fen_f": Vector3(.294,.213,.245),
+}
+# The bare skin of the same pictures, for people. A Thoom's or Fen's is as on the painted outfit.
+const BARE := {
+	"human_m": Vector3(.599,.403,.284),
+	"human_f": Vector3(.567,.363,.243),
+	"elf_m": Vector3(.624,.421,.302),
+	"elf_f": Vector3(.685,.484,.386),
+	"dwarf_m": Vector3(.706,.459,.343),
+	"dwarf_f": Vector3(.643,.415,.298),
+	"halfling_m": Vector3(.665,.429,.276),
+	"halfling_f": Vector3(.623,.385,.248),
+	"zo_m": Vector3(.542,.351,.224),
+	"zo_f": Vector3(.584,.364,.227),
+}
+# Which cut each cloak has. Every body has its own fit of the three cuts.
+const CLOAKS := {"fern": "short", "tide": "short", "ember": "long", "dusk": "tails"}
 # The arm that carries each prop. Its clips replace only that arm.
 const ARMS := {"Sword": "R", "Moonstone": "L"}
 const LAYER := {"Sword": "_Sword", "Moonstone": "_Stone"}
@@ -64,20 +101,68 @@ static func stature(id: String) -> float:
 static func tip(id: String) -> Vector3:
 	return Vector3(-.001,-.082,-.812)*CAST[id].hand
 
-static func figure(id: String) -> Node3D:
-	var model: Node3D = load(FOLDER+id+".glb").instantiate()
-	var skin := StandardMaterial3D.new()
-	skin.albedo_texture = load(FOLDER+id+"_color.jpg")
-	skin.normal_enabled = true
-	skin.normal_texture = load(FOLDER+id+"_relief.jpg")
-	skin.roughness = .85
-	skin.metallic_specular = .3
-	skin.cull_mode = BaseMaterial3D.CULL_DISABLED
+static func figure(id: String, geared := false) -> Node3D:
+	var path := FOLDER+id+("_gear" if geared else "")
+	var model: Node3D = load(path+".glb").instantiate()
 	var bones: Skeleton3D = model.get_node("Traveler/Skeleton3D")
-	bones.get_node("Outfit").set_surface_override_material(0,skin)
+	if geared:
+		# guise.gd paints this one: the dyes and the skin beside them are one material.
+		dye(bones,"","","",false)
+	else:
+		bones.get_node("Outfit").set_surface_override_material(0,cloth_paint(path,.85,.3))
 	bones.set_bone_pose_scale(bones.find_bone("Head"),Vector3.ONE*CAST[id].get("head",1.0))
 	raise_run(bones,model.get_node("AnimationPlayer"))
 	return model
+
+static func cloth_paint(path: String, rough: float, shine: float) -> StandardMaterial3D:
+	var skin := StandardMaterial3D.new()
+	skin.albedo_texture = load(path+"_color.jpg")
+	skin.normal_enabled = true
+	skin.normal_texture = load(path+"_relief.jpg")
+	skin.roughness = rough
+	skin.metallic_specular = shine
+	skin.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return skin
+
+# Which dyes the shirt, trousers and boots have, for Guise.wear() to paint. An empty
+# slot keeps the painted cloth. Kept on the skeleton, as what else it wears is.
+static func dye(bones: Skeleton3D,shirt: String,pants: String,boots: String,cloaked: bool):
+	bones.set_meta("gear",[shirt,pants,boots,cloaked])
+
+# A cloak hangs on the same live cloth as the painted capes. Its shoulders ride
+# the sleeves and sway. A long back is a second piece that swings free.
+static func cloak(id: String, item: String, rig: Skeleton3D) -> Array[Cloth]:
+	var pieces: Array[Cloth] = []
+	for part in ["cloak","fall"]:
+		var path: String = FOLDER+id+"_"+part+"_"+CLOAKS[item]
+		if not ResourceLoader.exists(path+".glb"):
+			continue
+		var source: Node3D = load(path+".glb").instantiate()
+		var shape: MeshInstance3D = source.find_children("*","MeshInstance3D",true,false)[0]
+		var cloth := Cloth.new(rig,shape.mesh,shape.skin,load(path+".json").data,part.capitalize())
+		source.free()
+		cloth.piece.name = part.capitalize()
+		cloth.piece.set_surface_override_material(0,cloth_paint(FOLDER+"cloak_"+item,.92,.2))
+		pieces.append(cloth)
+	return pieces
+
+static func crown(id: String, rig: Skeleton3D) -> Node3D:
+	var source: Node3D = load(FOLDER+id+"_crown.glb").instantiate()
+	var band := MeshInstance3D.new()
+	band.mesh = source.find_children("*","MeshInstance3D",true,false)[0].mesh
+	source.free()
+	var gold := StandardMaterial3D.new()
+	gold.albedo_color = Color("d9a441")
+	gold.metallic = .55
+	gold.roughness = .34
+	band.set_surface_override_material(0,gold)
+	var mount := BoneAttachment3D.new()
+	mount.name = "Crown"
+	rig.add_child(mount)
+	mount.bone_name = "Head"
+	band.transform = rig.get_bone_global_rest(rig.find_bone("Head")).affine_inverse()
+	mount.add_child(band)
+	return mount
 
 # The run was first made for a hand that always holds a sword. Its wrist bends
 # down some 40 degrees to keep the blade level, and the forearm hangs. All the
@@ -153,14 +238,7 @@ static func hood(id: String, rig: Skeleton3D) -> Cloth:
 	var cloth := Cloth.new(rig,shape.mesh,shape.skin,load(path+"_net.json").data,"Hood")
 	source.free()
 	cloth.piece.name = "Hood"
-	var skin := StandardMaterial3D.new()
-	skin.albedo_texture = load(path+"_color.jpg")
-	skin.normal_enabled = true
-	skin.normal_texture = load(path+"_relief.jpg")
-	skin.roughness = .92
-	skin.metallic_specular = .2
-	skin.cull_mode = BaseMaterial3D.CULL_DISABLED
-	cloth.piece.set_surface_override_material(0,skin)
+	cloth.piece.set_surface_override_material(0,cloth_paint(path,.92,.2))
 	return cloth
 
 # A cape that is part of the painted figure, carried by the same live cloth.

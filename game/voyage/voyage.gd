@@ -257,6 +257,7 @@ func heading_of(id: String) -> Vector2:
 
 func show_self():
 	var hero = coast.hero
+	hero.wear_gear(false)
 	hero.set_body(body())
 	hero.set_guise([] if hooded() else trip.guise)
 	hero.arm("Dagger" if trip.stage>=RATS else "")

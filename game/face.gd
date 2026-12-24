@@ -75,16 +75,21 @@ static func swap(skeleton: Skeleton3D,body: String,face: int):
 		var whole: ArrayMesh = skeleton.get_meta("painted_mesh")
 		var tucks := range(outfit.get_blend_shape_count()).map(func(i): return outfit.get_blend_shape_value(i))
 		var paint := outfit.get_surface_override_material(0)
-		outfit.mesh = headless(body,whole) if face else whole
+		# In the clothes they wear the figure is another one, with no cloak of its own to mend.
+		var geared := skeleton.has_meta("gear")
+		outfit.mesh = headless(body+("_gear" if geared else ""),whole) if face else whole
 		outfit.set_surface_override_material(0,paint)
 		for i in tucks.size():
 			outfit.set_blend_shape_value(i,tucks[i])
 		skeleton.set_meta("face",face)
 		if face:
 			hang(skeleton,"%s%s_%d" % [FACES,body,face],"Face")
-			mend(skeleton,body)
+			if geared:
+				unfold(skeleton,"%s_%d" % [body,face],body)
+			else:
+				mend(skeleton,body)
 			# A sheet under a rip that a painted plait left in the cloak: of the figure's own cloth, in its colours.
-			if ResourceLoader.exists(FACES+body+"_mend.glb"):
+			if not geared and ResourceLoader.exists(FACES+body+"_mend.glb"):
 				hang(skeleton,FACES+body+"_mend","Mend")
 				skeleton.get_node("Mend").set_surface_override_material(0,paint)
 			tuck(skeleton,skeleton.get_meta("hooded",false))
@@ -145,6 +150,7 @@ static func top(skeleton: Skeleton3D,body: String,face: int,style: int,tint: Col
 		hair.set_meta("style",style)
 		hair.layers = skeleton.get_node("Outfit").layers
 		hair.skin = fitted(hair.skin,known(body,face).get("hang",[]))
+		seat(skeleton,hair)
 		skeleton.add_child(hair)
 		Hair.tuck(skeleton,skeleton.get_meta("hooded",false))
 	hair.get_surface_override_material(0).set_shader_parameter("tint",tint)
@@ -163,6 +169,18 @@ static func fitted(skin: Skin,move: Array) -> Skin:
 			out.set_bind_pose(i,out.get_bind_pose(i)*to)
 	return out
 
+# Long hair and beards lie on the painted cloak and move with its cloth. In the clothes they
+# wear there is no such cloak, so there it lies on the shoulders.
+static func seat(skeleton: Skeleton3D,piece: MeshInstance3D):
+	if not skeleton.has_meta("gear"):
+		return
+	var skin: Skin = piece.skin.duplicate()
+	for i in skin.get_bind_count():
+		if skeleton.find_bone(skin.get_bind_name(i))<0:
+			skin.set_bind_name(i,"Chest")
+			skin.set_bind_pose(i,skeleton.get_bone_global_rest(skeleton.find_bone("Chest")).affine_inverse())
+	piece.skin = skin
+
 static func hang(skeleton: Skeleton3D,path: String,name: String):
 	var source: Node3D = load(path+".glb").instantiate()
 	var from: MeshInstance3D = source.find_children("*","MeshInstance3D",true,false)[0]
@@ -172,6 +190,7 @@ static func hang(skeleton: Skeleton3D,path: String,name: String):
 	piece.skin = from.skin
 	source.free()
 	piece.layers = skeleton.get_node("Outfit").layers
+	seat(skeleton,piece)
 	skeleton.add_child(piece)
 	piece.skeleton = NodePath("..")
 
@@ -185,6 +204,24 @@ static func headless(body: String,whole: ArrayMesh) -> ArrayMesh:
 	var out := cut(whole,0,load(FACES+body+"_cut.png"),false)
 	_bodies[body] = weakref(out)
 	return out
+
+# The Alder faces bring the inner fold of the painted cloak with them (tools/looks/face_fold.py),
+# in one corner of their picture. A shirt has a collar of its own.
+const FOLDED := ["elf_m","elf_f"]
+const FOLD := Rect2i(43,118,20,10)     # of 128
+
+static func unfold(skeleton: Skeleton3D,name: String,body: String):
+	if body not in FOLDED:
+		return
+	var head: MeshInstance3D = skeleton.get_node("Face")
+	var was: WeakRef = _bodies.get(name+"_unfolded")
+	var bare: ArrayMesh = was.get_ref() if was else null
+	if bare==null:
+		var dots := Image.create_empty(128,128,false,Image.FORMAT_L8)
+		dots.fill_rect(FOLD,Color.WHITE)
+		bare = cut(head.mesh,0,dots,false)
+		_bodies[name+"_unfolded"] = weakref(bare)
+	head.mesh = bare
 
 # A tail painted over a cloak was one piece with it. The hair session took those off
 # and made the cloth beneath: only that cloth, on the cloak's own bones.

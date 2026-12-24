@@ -51,6 +51,7 @@ const COLUMNS := [
 	[
 		["View and sound",[
 			["V","Camera angle"],
+			["Shift + G","Show your own clothes"],
 			["Scroll, +, −","Zoom"],
 			["F11","Full screen"],
 			["F4","Hide the interface"],

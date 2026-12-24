@@ -91,6 +91,9 @@ func valid(d,items,subjects) -> bool:
 	# means nothing to them is left out (guise.gd tidy).
 	if d.has("guise") and not d.guise is Array:
 		return false
+	# Whether their clothes show (0.63). Missing means their people's own outfit.
+	if d.has("geared") and not d.geared is bool:
+		return false
 	# The larger bag (0.47). Missing means the one everyone starts with. How
 	# full it is never makes a save invalid.
 	if d.has("pack") and not d.pack is String:

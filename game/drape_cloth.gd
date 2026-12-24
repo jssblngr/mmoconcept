@@ -39,6 +39,8 @@ var aim: Array[Quaternion] = []
 var limbs := []
 var room := []
 var follow := {}
+var cut_to_fit := false   # A tailored cloak over the shirt body: kept off the sleeves and hips.
+var behind := PackedFloat32Array()  # How firmly each point of a long fall stays behind the hips.
 var _waist := Vector3.ZERO
 var settled := false
 var last_velocity := Vector3.ZERO
@@ -84,10 +86,15 @@ func _init(skeleton: Skeleton3D, shape: Mesh, bind: Skin, net: Dictionary, label
 		elif (i/rows)%strand==strand-1:
 			beside = -1  # A hood has a left and a right half.
 		across.append(rest[i].distance_to(rest[beside]) if beside>=0 else -1.0)
-	for name in ["Chest","Head","ArmR","ArmL"]:
+	cut_to_fit = shape!=null and label in ["Cloak","Fall"]
+	for name in ["Chest","Head","ArmR","ArmL","Hips"]:
 		follow[name] = [rig.find_bone(name),rig.get_bone_global_rest(rig.find_bone(name)).affine_inverse()]
 	_waist = rig.get_bone_global_rest(follow.Chest[0]).origin
 	size = net.get("scale",1.)
+	if label=="Fall":
+		var seat := rig.get_bone_global_rest(follow.Hips[0]).origin.y
+		for p in rest:
+			behind.append(smoothstep(_waist.y+.06*size,seat,p.y))
 	for shares in net.get("rides",[]):
 		var held := []
 		for share in shares:
@@ -112,7 +119,9 @@ func _init(skeleton: Skeleton3D, shape: Mesh, bind: Skin, net: Dictionary, label
 	var skin := Skin.new()
 	for i in bind.get_bind_count():
 		var name := String(bind.get_bind_name(i))
-		var bone := rig.find_bone(name if name=="Chest" or name=="Head" else label+name.substr(1))
+		var bone := rig.find_bone(name)
+		if bone<0:
+			bone = rig.find_bone(label+name.substr(1))
 		skin.add_bind(bone,rig.get_bone_global_rest(bone).affine_inverse())
 	piece = MeshInstance3D.new()
 	piece.mesh = shape
@@ -166,6 +175,8 @@ func advance(travel: Vector2, yaw: float, dt: float):
 	var wind := (-velocity*AIR-pull*HEFT)*(.4 if worn else 1.)
 	var grip := STIFF*(2.2 if worn else 1.)
 	var middle := chest*_waist
+	var hips := _ride("Hips")
+	var from_hips := hips.affine_inverse()
 	var middle_of_head := skull*core if core.is_finite() else Vector3.ZERO
 	var still := exp(-DAMP*h)
 	for step in steps:
@@ -195,6 +206,11 @@ func advance(travel: Vector2, yaw: float, dt: float):
 				var least := rest[i].distance_to(core)*.955
 				if out.length_squared()<least*least:
 					p = middle_of_head+out.normalized()*least
+			if not behind.is_empty() and behind[i]>0.:
+				# A leaning back must not leave the hem of the shirt outside.
+				var seat := from_hips*p
+				seat.z += maxf(rest[i].z-seat.z,0.)*behind[i]
+				p = hips*seat
 			p.y = maxf(p.y,.012)
 			# Woven cloth hardly stretches: hold the fall, then the neighbours.
 			var up := at[i-1]
@@ -295,14 +311,28 @@ func sway(travel: Vector2, yaw: float, dt: float):
 					var gap := (at[j]-at[i])*.12
 					at[i] += gap
 					at[j] -= gap
+	var spots := PackedVector3Array()
+	for i in count:
+		spots.append(goal[i]+at[i])
+	if cut_to_fit:
+		for k in limbs.size():
+			var from := rig.get_bone_global_pose(limbs[k][0]).origin
+			var to := rig.get_bone_global_pose(limbs[k][1]).origin
+			for i in count:
+				if i%rows==0 or room[k][i]<=0.:
+					continue
+				var near: Vector3 = Geometry3D.get_closest_point_to_segment(spots[i],from,to)
+				var gap := spots[i]-near
+				if gap.length()<room[k][i] and gap.length_squared()>1e-8:
+					spots[i] = near+gap.normalized()*room[k][i]
 	for i in count:
 		var turn := aim[i]
 		if i%rows:
 			var cut := goal[i]-goal[i-1]
-			var hang := cut+at[i]-at[i-1]
+			var hang := spots[i]-spots[i-1]
 			if cut.length_squared()>1e-8 and hang.length_squared()>1e-8:
 				turn = Quaternion(cut.normalized(),hang.normalized())*turn
-		rig.set_bone_pose_position(bones[i],goal[i]+at[i])
+		rig.set_bone_pose_position(bones[i],spots[i])
 		rig.set_bone_pose_rotation(bones[i],turn)
 
 func _ride(name: String) -> Transform3D:

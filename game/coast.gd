@@ -296,6 +296,7 @@ func _ready():
 		add_child(forecast)
 	panel.request_drop.connect(set_down)
 	panel.request_stone.connect(toggle_stone)
+	panel.request_outfit.connect(show_gear)
 	system.coast = self
 	add_child(system)
 	add_child(dock)
@@ -437,6 +438,7 @@ func disembark():
 	for figure in [hero,panel.actor]:
 		figure.set_body(book.body)
 		figure.set_guise(book.shown_guise())
+		figure.outfit_from(book)
 
 func mend_self():
 	if Coal.dark(book) and not panel.visible and not talk.visible and fight.player.health>0:
@@ -676,7 +678,9 @@ func _unhandled_input(event):
 					var pair: Array = hero.cloak_pair()
 					fight.log_event(["Outfit cloak",pair[0]+" cloak",pair[1]+" cloak","No cloak"][hero.cloak_cut])
 			KEY_G:
-				if not net and (hero.fern_preview or hero.painted):
+				if event.shift_pressed:
+					show_gear(not book.geared)
+				elif not net and (hero.fern_preview or hero.painted):
 					var stow: bool = not hero.blade_stowed
 					hero.preview_blade(stow)
 					panel.actor.preview_blade(stow)
@@ -1511,6 +1515,19 @@ func go_under(now: bool):
 		add_child(motes)
 	if motes:
 		motes.visible = now
+
+# The clothes they wear, or the outfit their people are painted in. Anyone may
+# choose, and others see it.
+func show_gear(on: bool):
+	if voyage:
+		return
+	if net:
+		net.send("outfit","","gear" if on else "painted")
+		return
+	book.geared = on
+	refresh()
+	persist()
+	fight.log_event(Wardrobe.outfit_line(on))
 
 func play_as(body: String):
 	for figure in [hero,panel.actor]:

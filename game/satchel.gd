@@ -13,6 +13,7 @@ extends "res://vellum.gd"
 signal request_change(id: String,remove: bool)
 signal request_drop(id: String,every: bool)
 signal request_stone
+signal request_outfit(show: bool)
 # Something for the hands (0.46) goes to Left or Right, or away with "".
 signal request_hold(hand: String)
 signal ledger_action(skill: String,action: String)
@@ -237,6 +238,7 @@ func act(pair: Array):
 		"wear": ask(pair[0],false)
 		"bare": ask(pair[0],true)
 		"hood": ask("hood",book.hood)
+		"outfit": request_outfit.emit(not book.geared)
 		"stone": request_stone.emit()
 		"hold": request_hold.emit(pair[0])
 		"page": open(pair[0])
@@ -335,10 +337,15 @@ func draw_character():
 					if book.worn[place]:
 						icon(book.worn[place],rect.get_center(),34)
 			words(place,Vector2(rect.position.x-14,rect.end.y+13),76,12,GOLD if place==part else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
-	button(Rect2(94,360,34,26),".6","turn","‹")
-	button(Rect2(244,360,34,26),"-.6","turn","›")
+	button(Rect2(94,330,34,26),".6","turn","‹")
+	button(Rect2(244,330,34,26),"-.6","turn","›")
+	# What others see: the clothes in these slots, or the outfit their people are painted in.
+	var look := "People’s outfit" if book.geared else "Own clothes"
 	if book.worn.Mantle:
-		button(Rect2(134,360,104,26),"","hood","Lower hood" if book.hood else "Raise hood")
+		button(Rect2(82,362,104,26),"","outfit",look)
+		button(Rect2(190,362,100,26),"","hood","Lower hood" if book.hood else "Raise hood")
+	else:
+		button(Rect2(126,362,120,26),"","outfit",look)
 	caption(part,LEFT,406,ACROSS)
 	draw_part(414)
 	caption("Learning",LEFT,524,ACROSS)

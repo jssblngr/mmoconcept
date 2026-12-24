@@ -11,6 +11,7 @@ const Face = preload("res://face.gd")
 const Hair = preload("res://hair.gd")
 const Ornament = preload("res://ornament.gd")
 const Beard = preload("res://beard.gd")
+const Tailoring = preload("res://tailoring.gd")
 const FOLDER := "res://art/painted/"
 const FIELDS := ["face","skin","hair","tone","beard","beard_tone","pattern","eyes","mark","ornament"]
 const PLAIN := [0,0,0,0,0,0,0,0,0,0]
@@ -270,6 +271,23 @@ static func material(body: String,guise: Array) -> ShaderMaterial:
 		return null
 	return dyed(FOLDER+body,FOLDER+body,painted()[body],body,all)
 
+# Only drawing asks for the figures: a server never loads them.
+static func figures() -> GDScript:
+	return load("res://painted.gd")
+
+# The same for the figure in the clothes they wear: gear is Painted.dye()'s, and the dyes
+# and the skin beside them are one material.
+static func geared(body: String,guise: Array,gear: Array) -> ShaderMaterial:
+	var all := full(body,guise)
+	all[ORNAMENT] = 0
+	var was: Dictionary = painted()[body]
+	var Painted := figures()
+	if Painted.BARE.has(body):
+		var bare: Vector3 = Painted.BARE[body]
+		was = {"skin": [bare.x,bare.y,bare.z], "hair": was.hair, "eyes": was.eyes}
+	# The Minou man's two bodies are laid out alike, so his markings serve both.
+	return dyed(FOLDER+body+"_gear",FOLDER+body+("" if body=="fen_m" else "_gear"),was,body,all,gear)
+
 # A Thoom's or a Fen's new head, in the same colours by the same shader as the
 # figure it is on. Its own pictures are beside it, and its markings are shared by
 # every face of that body. Null when it is just as made.
@@ -287,13 +305,21 @@ static func kind_of(body: String) -> int:
 
 # files are the pictures to colour, marks the start of the names of its markings,
 # and was how it is coloured as made.
-static func dyed(files: String,marks: String,was: Dictionary,body: String,guise: Array) -> ShaderMaterial:
-	var key := [files]+guise
+static func dyed(files: String,marks: String,was: Dictionary,body: String,guise: Array,gear := []) -> ShaderMaterial:
+	var key := [files]+guise+gear
 	var kept: WeakRef = _made.get(key)
 	if kept and kept.get_ref():
 		return kept.get_ref()
 	var m := ShaderMaterial.new()
-	m.shader = load("res://art/painted_guise.gdshader")
+	m.shader = load("res://art/painted_gear.gdshader" if gear else "res://art/painted_guise.gdshader")
+	if gear:
+		var Painted := figures()
+		m.set_shader_parameter("garments",load(files+"_dye.png"))
+		m.set_shader_parameter("usual",Painted.LIGHT[body])
+		m.set_shader_parameter("tuck",.028*Painted.stature(body) if gear[3] else 0.0)
+		for i in 3:
+			if Tailoring.DYES.has(gear[i]):
+				m.set_shader_parameter(["shirt","trousers","boots"][i],Tailoring.DYES[gear[i]])
 	m.set_shader_parameter("picture",load(files+"_color.jpg"))
 	m.set_shader_parameter("relief",load(files+"_relief.jpg"))
 	m.set_shader_parameter("look",load(files+"_look.png"))
@@ -348,7 +374,9 @@ static func dyed(files: String,marks: String,was: Dictionary,body: String,guise:
 # Lay a guise over a painted figure's own surfaces. No guise at all is the figure as it was painted,
 # head and all, which only the residents and shipmates still are. The Frosk have no such head.
 static func wear(skeleton: Skeleton3D,body: String,guise: Array):
-	guise = PLAIN.duplicate() if guise.is_empty() and people(body)!="thoom" else tidy(body,guise)
+	var gear: Array = skeleton.get_meta("gear",[])
+	# Nobody wears the clothes of today on a painted head.
+	guise = PLAIN.duplicate() if guise.is_empty() and people(body)!="thoom" and not gear else tidy(body,guise)
 	# With a headscarf on, the colour chosen is the cloth's, and the hair and brows are her own.
 	var cloth = null
 	if scarfed(body,guise):
@@ -356,7 +384,7 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 		guise[TONE] = 0
 	var all := full(body,guise)
 	var inks := [SKIN,TONE,EYES].map(func(field): return ink(entry(body,field,guise[field])[1]) if guise[field]>0 else null)
-	var paint := material(body,guise)
+	var paint := geared(body,guise,gear) if gear else material(body,guise)
 	var style: int = guise[HAIR] if guise[FACE]==0 else 0
 	# A new face takes the painted head away, so that goes back first.
 	if style==0:

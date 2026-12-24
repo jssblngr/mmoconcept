@@ -128,6 +128,9 @@ func cloak(on: bool) -> bool:
 		body = under if chosen(under) else PERSON
 		under = ""
 	return true
+static func outfit_line(gear: bool) -> String:
+	return "You show the clothes you wear." if gear else "You show your people’s own outfit."
+
 # Session only. Entry, leaving the well and other replies cancel a review.
 var reviewing := ""
 # Also session only: what residents have already said to this traveller
@@ -156,6 +159,9 @@ var profession := "Traveller"
 var stone := false
 var hood := false
 var body := PERSON
+# Whether others see the clothes they wear, or the outfit their people are painted
+# in (0.63, docs/clothing.md). Changing a garment shows it.
+var geared := false
 # Left and Right are the hands (0.46). An item whose slot is Hand goes in
 # either. The sword is always at the right hip and is put away while something
 # else is in that hand; a Healer's ember needs the left.
@@ -194,6 +200,7 @@ func change(id: String, remove: bool) -> bool:
 	if worn[slot] != "":
 		add(worn[slot])
 	worn[slot] = "" if remove else id
+	geared = true
 	if slot=="Mantle" and remove:
 		hood = false
 	if not remove:
@@ -830,6 +837,8 @@ func record() -> Dictionary:
 		data["under"] = under
 	if guise!=Guise.PLAIN:
 		data["guise"] = guise
+	if geared:
+		data["geared"] = true
 	if not Needs.bare(errands):
 		data["errands"] = errands
 	if slips:
@@ -895,7 +904,7 @@ func view() -> Dictionary:
 	if fight:
 		var p = fight.player
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max,"quick":p.quick}
-	return {"body":body,"guise":shown_guise(),"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
+	return {"body":body,"geared":geared,"guise":shown_guise(),"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},"coal":Coal.title(self),"dark":dark,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
@@ -910,6 +919,7 @@ func restore_view(data: Dictionary):
 	hood = data.get("hood",false)
 	body = body_of(data.get("body"))
 	guise = Guise.tidy(body,data.get("guise"))
+	geared = data.get("geared",false)
 	blade = data.get("blade") if data.get("blade") in BLADES else "Sword"
 	worn = data.get("worn",worn).duplicate()
 	bag = data.get("bag",{}).duplicate()
@@ -977,6 +987,7 @@ func restore_record(data):
 		if profession=="Healer":
 			add("white")
 			change("white",false)
+	geared = data.get("geared",false)
 	if data.get("version",1)<12:
 		# Before 0.46 nobody had hands to hold things in, or a torch.
 		worn.merge({"Left":"","Right":""})

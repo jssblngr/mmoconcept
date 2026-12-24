@@ -90,6 +90,8 @@ func animate(coast,dt):
 		arm("Dagger" if row[33] else "Sword")
 	if row.size()>=35:
 		set_guise(row[34])
+	if row.size()>=37:
+		wear_gear(row[36])
 	var outfit := [row[9],row[10]]
 	if row.size()>=25:
 		outfit.append_array(row.slice(21,25))
