@@ -13,6 +13,7 @@ uniform vec3 thick : source_color = vec3(.44, .52, .64);
 uniform vec3 fire : source_color = vec3(1., .62, .30);
 uniform float amount : hint_range(0., 1.) = 0.;
 uniform float opened = 0.;   // metres round the body that have cleared again
+uniform float dense = 0.;    // 1: earth over everything, not mist
 uniform float gold : hint_range(0., 1.) = 0.;
 uniform vec4 warm[24];       // where, and how much
 uniform int warms = 0;
@@ -57,6 +58,7 @@ void fragment() {
 	// Where nothing was drawn to tell how far off it is, there is nothing.
 	bank = max(bank, smoothstep(55., 80., away));
 	veil = max(veil, bank * .997);
+	veil = max(veil, dense);
 	vec3 mist = mix(thin, thick, clamp(wave * .55 + bank * .65, 0., 1.));
 	float glow = 0.;
 	float shows = 0.;
@@ -83,7 +85,7 @@ void fragment() {
 	mist = mix(mist, hearth, far_glow * .62);
 	veil = max(veil, far_glow * .80);
 	// Home again: warmth goes out from the body and the mist with it.
-	float rim = opened > 0. ? exp(-pow((away - opened) / 9., 2.)) : 0.;
+	float rim = opened > 0. && dense < .5 ? exp(-pow((away - opened) / 9., 2.)) : 0.;
 	veil *= opened > 0. ? smoothstep(opened - 9., opened + 8., away) : 1.;
 	ALBEDO = mix(mist, vec3(1., .74, .36), max(rim * .85, gold * exp(-away / 9.)));
 	ALPHA = clamp(max(veil * amount, max(rim * .30 * gold, gold * (.12 + .62 * exp(-away / 5.))) * amount), 0., 1.);

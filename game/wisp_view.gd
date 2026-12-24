@@ -11,6 +11,8 @@ const Encounter = preload("res://encounter.gd")
 const Ground = preload("res://world/ground.gd")
 const Residents = preload("res://residents.gd")
 const Clock = preload("res://clock.gd")
+const Earth = preload("res://earth.gd")
+const Mud = preload("res://mud.gd")
 const WARMS := 24
 const FINE := 8               # points of the map of known ground to a square
 const LONG := 24.0            # metres of the thread that are drawn
@@ -19,6 +21,8 @@ const SEGMENTS := 72
 const MOTES := 34
 const MIST := 100             # drawn after everything else,
 const OVER := 110             # and these after the mist
+const SOIL := [Color("2a1b11"),Color("4b3422")]
+const UPWARD := 2.2           # and for the earth to fall away from somebody who comes up
 const HOMEWARD := 1.1         # seconds for the mist to go again
 # By night and by day.
 const THIN := [Color("1b2740"),Color("7d8da3")]
@@ -40,6 +44,11 @@ var amount := 0.0
 var down := 0.0               # seconds they have been seen to lie there
 var home := 0.0               # seconds since coming back, while it still shows
 var _was = null
+var _lay := Vector2.ZERO      # where they lie, or last lay
+var risen := 0.0              # seconds until they are all the way up out of the ground
+var earthy := false           # whether there is any earth on them,
+var muddy := 0.0              # and how much of it still shows
+var soiled := false           # whether what clears is earth and not mist
 var _mid := Vector2i(1<<30,0)
 var _bits := PackedByteArray()
 var _map: ImageTexture
@@ -54,11 +63,41 @@ func out() -> bool:
 # ------------------------------------------------------------ what one can do
 
 func prompt() -> String:
+	if question:
+		return question+"      "+Earth.WORDS.yes+"      ·      "+Earth.WORDS.no
 	if down<Wisp.DATA.catches_breath:
 		return ""
-	if not out():
-		return Wisp.WORDS.rise+"      ·      "
-	return Wisp.WORDS.lie+"      ·      " if light.at_home() else ""
+	var other: String = "" if out() and not light.at_home() else (Wisp.WORDS.lie if out() else Wisp.WORDS.rise)+"      ·      "
+	return other+Earth.WORDS.offer
+
+# E, for whoever has fallen. What he'll want is told first, and only a second E
+# is the choice (earth.gd).
+var question := ""
+var asked := 0.0              # seconds since it was put to them
+func ground():
+	if question:
+		if asked<.5:
+			return
+		question = ""
+		if coast.net:
+			coast.net.send("return")
+		else:
+			coast.go_to_ground()
+	elif down>=Wisp.DATA.catches_breath:
+		if coast.net:
+			coast.net.send("ground")
+		else:
+			put(Earth.ask(coast.book,coast.weather.day))
+
+func put(line: String):
+	if coast.fight.player.health<=0:
+		question = line
+		asked = 0.0
+
+func not_yet() -> bool:
+	var was := question!=""
+	question = ""
+	return was
 
 # Space, for whoever has fallen.
 func ask():
@@ -181,7 +220,25 @@ func clear():
 
 # After the figures are posed (coast.gd present).
 func advance(dt: float):
-	down = down+dt if coast.fight.player.health<=0 else 0.0
+	if coast.fight.player.health<=0:
+		down += dt
+		asked += dt
+		if asked>15:
+			question = ""
+		_lay = light.home if out() else coast.motion.point
+	else:
+		question = ""
+		if down>0:
+			# On their feet again, whoever or whatever put them there.
+			coast.hero.pose(Vector2.ZERO,0,coast.fight.player)
+		if down>0 and coast.motion.point.distance_to(_lay)>5:
+			come_up()
+		down = 0.0
+	if not coast.net:
+		earthy = coast.book.earth.mud>0
+	muddy = Mud.fade(muddy,earthy,dt)
+	Mud.advance(coast.hero,muddy)
+	risen = maxf(0,risen-dt)
 	if others:
 		follow(dt)
 	if out():
@@ -202,7 +259,7 @@ func advance(dt: float):
 		home = 0.0
 	elif home>0:
 		home += dt
-		if home>=HOMEWARD:
+		if home>=(UPWARD if soiled else HOMEWARD):
 			home = 0.0
 			amount = 0.0
 			settle()
@@ -225,8 +282,30 @@ func rise():
 	above(glim)
 	hide_all(true)
 
+# Somewhere else entirely, by the Earth's leave: dark at first, and then the
+# soil falls away.
+func come_up():
+	if not mist:
+		build()
+	if glim:
+		glim.lift.visible = false
+	thread.visible = false
+	mist.visible = true
+	amount = 1.0
+	home = .001
+	soiled = true
+	risen = UPWARD*.75
+	if _was!=null:
+		hide_all(false)
+		_was = null
+
+# How far below where they stand they are still seen, in metres.
+func sunk() -> float:
+	return smoothstep(0.0,UPWARD*.75,risen)*1.0
+
 # Back in the body: at once, and with a wave of warmth going out from it.
 func come_home():
+	soiled = false
 	if glim:
 		glim.lift.visible = false
 	thread.visible = false
@@ -319,10 +398,20 @@ func draw(dt: float):
 	look.set_shader_parameter("thin",THIN[1].lerp(THIN[0],night))
 	look.set_shader_parameter("thick",THICK[1].lerp(THICK[0],night))
 	if not out():
-		var t := home/HOMEWARD
+		var t := home/(UPWARD if soiled else HOMEWARD)
+		if soiled:
+			look.set_shader_parameter("thin",SOIL[0])
+			look.set_shader_parameter("thick",SOIL[1])
+			look.set_shader_parameter("dense",1.0)
+			look.set_shader_parameter("opened",.01+maxf(0,t-.18)*maxf(0,t-.18)*60.0)
+			look.set_shader_parameter("gold",0.0)
+			look.set_shader_parameter("warms",0)
+			look.set_shader_parameter("calls",0)
+			return
 		look.set_shader_parameter("opened",.01+t*t*70.0)
 		look.set_shader_parameter("gold",pow(1.0-t,1.5))
 		return
+	look.set_shader_parameter("dense",0.0)
 	look.set_shader_parameter("opened",0.0)
 	look.set_shader_parameter("gold",0.0)
 	chart(look)

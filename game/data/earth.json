@@ -1,0 +1,23 @@
+{
+	"about": "Going to ground (earth.gd): what somebody who has fallen can choose when nobody comes. The Earth takes the body and gives it back at the nearest of his statues they have ever touched. All of it is a first try. statues: id, where the middle of the statue is (east, north) and which way he faces, in degrees clockwise from south. The first is where everybody comes up who has touched none. Saves remember the ids, so never rename one. touch: how near counts as having touched him, in metres. price: the first time costs first of a rank, the second second, and each one after that less of the one before. A rank is the next lesson in what they train, or in what they know best, and at least newcomer experience. Never more than most ranks are owed, and never for more than hours of play: what is left wears off by itself until then. Finished lessons are never taken. It counts as the first time again once the star has gone out (new_stars.gd). health: what they come up with. mud: seconds until it has dried and fallen off. words: ask holds what is said before they choose, the first time, the second and after that. Never a number in any of them.",
+	"statues": [
+		{"id": "pebblewick", "at": [1452, 3985], "faces": -25},
+		{"id": "chums_toll", "at": [4597, 3865], "faces": -25},
+		{"id": "tamarak", "at": [4341, 1790], "faces": -25},
+		{"id": "south_wood", "at": [2650, 1700], "faces": -25}
+	],
+	"touch": 3.5,
+	"price": {"first": 0.5, "second": 1.0, "less": 0.9, "most": 10, "hours": 10, "newcomer": 40},
+	"health": 25,
+	"mud": 150,
+	"words": {
+		"ask": ["He’ll want something for it.", "He’ll want a good deal more this time.", "You’re deep in his debt already. Go to ground anyway?"],
+		"yes": "E    Go to ground",
+		"no": "Esc    Not yet",
+		"offer": "E    Go to ground",
+		"touched": "His hands are warm. He’ll know you now.",
+		"up": "You come up out of his lap with earth in your hair.",
+		"owed": "The Earth wants something back for you. What you learn next is his.",
+		"paid": "The Earth has had his share. What you learn is yours again."
+	}
+}

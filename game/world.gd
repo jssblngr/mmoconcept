@@ -402,6 +402,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if verb=="wisp":
 			Wisp.ask(self,g,key)
 			return {}
+		if verb=="ground":
+			# Said before they choose (earth.gd). "return" is the choice.
+			return {"ground":Services.Earth.ask(g.book,weather.day)}
 		if verb!="return":
 			return {}
 		interrupt(g)
@@ -605,6 +608,12 @@ func rained_on(g: Guest):
 
 # Yesterday's errands are over (needs.gd).
 func turned_over(g: Guest):
+	var muddy: bool = g.book.earth.mud>0
+	if Services.grounded(g.book,WEATHER_TICKS*DT,tick-g.idle_tick<Services.Earth.RESTS*60):
+		g.dirty = true
+	if g.book.earth.mud>0 and g.fight.motion.rain()>.3:
+		g.book.earth.mud = maxf(.1,g.book.earth.mud-9.0*WEATHER_TICKS*DT)
+	g.dirty = g.dirty or muddy!=(g.book.earth.mud>0)
 	var over := Needs.tidy(g.book,today())
 	if over[0]:
 		g.changed = true
@@ -1331,7 +1340,7 @@ func snapshot(viewer: Guest = null) -> Array:
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
 			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
-			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book),Moonlight.shown(g.book,pool.climbed(who))]
+			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book),Moonlight.shown(g.book,pool.climbed(who)),g.book.earth.mud>0]
 		if viewer and g!=viewer:
 			# Only whether there is an arrow on the string, and their last
 			# shot, which their own client has shown them already.

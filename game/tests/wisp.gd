@@ -704,7 +704,7 @@ func alone():
 		if steps%60==0:
 			await process_frame
 	check(coast.fight.player.health>0,"led back, the friend raises you (after %.0f s)" % (steps/60.0))
-	check(not coast.drift.out() and coast.motion.point.distance_to(body)<1.5,"and you are in your body")
+	check(not coast.drift.out() and coast.motion.point.distance_to(body)<1.5 and coast.hero.fallen==0,"and you are in your body, on your feet")
 	for i in 90:
 		coast._physics_process(World.DT)
 	check(coast.drift.amount==0 and coast.drift.home==0 and not coast.drift.mist.visible and coast.meadow.visible and coast.hero.visible,"the mist is gone and all is there again")
@@ -715,7 +715,10 @@ func alone():
 	check(coast.drift.out(),"up again")
 	coast._physics_process(World.DT)
 	coast.interact()
-	check(coast.fight.player.health>0 and not coast.drift.out(),"E still takes you home")
+	for i in 40:
+		coast._physics_process(World.DT)
+	coast.interact()
+	check(coast.fight.player.health>0 and not coast.drift.out(),"to ground from wherever the light is")
 	coast._physics_process(World.DT)
 	tap(coast,KEY_X)
 	breathe(coast)

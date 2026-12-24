@@ -555,6 +555,9 @@ func update_record(record: Dictionary,events: Array,result: Dictionary,id: Strin
 		coast.talk.queue_redraw()
 	for event in events:
 		coast.fight.log_event(event)
+	if result and result.has("ground"):
+		coast.drift.put(str(result.ground))
+		return
 	if result and coast.talk.visible and coast.talk.speaker==id:
 		coast.apply_answer(result)
 
@@ -607,6 +610,8 @@ func snapshot(frame: Array):
 		return
 	var row = frame[1][who]
 	timeout = 6
+	if coast.drift and row.size()>37:
+		coast.drift.earthy = row[37]
 	if not online:
 		online = true
 		previous = f.motion.point

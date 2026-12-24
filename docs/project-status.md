@@ -14,6 +14,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Others see a small light without a name.** It can't speak, share or sense.
 - **Raised, you are back at once,** wherever the light was.
 - **A fall gets deeper** as before for two minutes, and then ten times slower.
+- **E goes to ground,** from anywhere, in place of returning to the font. What the Earth wants for it is said first, without numbers. His shrines aren’t standing yet.
 
 ![The thread, and the edge of the mist](art/wisp/mist.jpg)
 
@@ -26,6 +27,8 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 4. Drift about. Try to leave the way you came by. Then follow the warm glow back to town and stop beside your friend.
 5. Lead them to your body, slowly enough for a runner. Wait there.
 6. Do it again at night (**T** skips an hour).
+
+7. Fall once more and press **E**. Read what is said, then **Esc** or **E**. You come up north of the font, muddy.
 
 *To judge:* is the thread the most beautiful thing there? Can you find your way? Is it too fast to steer, or too slow? Does coming back feel good? Does it stay smooth?
 

@@ -380,6 +380,16 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **The picture:** the mist is one quad over the whole view that reads the depth of what was drawn, clears round warm things (up to 24) and closes on unknown ground. Grass, beasts, weather and what floats in the air aren't drawn meanwhile. The thread is one mesh laid out in its vertex shader. Both are made the first time somebody needs them. The tiles about the body stay loaded, so coming home loads nothing.
 - **Solo play** has a friend for it: the helper of F10 follows the light and raises you ([friend.gd](../game/friend.gd)). X falls at will.
 
+## Going to ground
+
+*Not in a version yet.* [earth.gd](../game/earth.gd) has the rules, for the server and solo play alike, [earth.json](../game/data/earth.json) every number and word, and `Services.depart` does it.
+
+- **Asked first.** "ground" only answers with what he'll want, by how often they have gone while their star was up. "return" is the choice. The client asks for a second press.
+- **Where.** `statues` in the file. Once a second whoever is alive and within `touch` metres of one has touched it. They come up at the nearest of those, or at the first in the list. **Nothing stands on the tiles yet.**
+- **What is owed** is `debt`, as before. The hours run in `Earth.wear`, once a second of play.
+- **In the save** it is `earth`: how often and until when, what was owed and for how long, the shrines touched, the mud. It is read with care, so a spoilt one costs nothing but itself, and the archive keeps its number.
+- **Mud** is one bit of the byte for what is on their head. Each client lets it fade by itself ([mud.gd](../game/mud.gd)).
+
 ## 0.62 · The lighthouse, the needs and the coal
 
 Protocol 56, archive 17. **Spoilers.**

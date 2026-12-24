@@ -399,17 +399,19 @@ Prototype tuning, replacing the fixed practice limit with the creator's original
 
 Experience 40, 120 and 240 buy the first three Fitness ranks.
 
-## 0.38a · Departure
+## Going to ground
 
-Prototype tuning. Departing (E while fallen) adds hidden debt. A Healer's raise adds none. Later gains pay the debt before anything reaches a lesson, saved practice or the exhausted-set waste. Paying it does not advance practice (which since 0.39 is only a record). Completed lessons are never touched.
+Prototype tuning, in [earth.json](../game/data/earth.json) `price`. It takes the place of the font's price of 0.38a. A Healer's raise costs nothing. Going to ground adds hidden debt, and every later gain pays that first, before a lesson or saved practice. Finished lessons are never taken.
 
-| Value in [teachers.json](../game/data/teachers.json) `departure` | Now | Meaning |
+| Value | Now | Meaning |
 | --- | ---: | --- |
-| `fraction_of_next_lesson` | 0.5 | One departure owes this share of the next lesson in the skill in training, or in the most advanced skill. 0 turns the cost off. |
-| `untrained` | 12 | Owed by a traveller with nothing trained and nothing in training. Also their cap. 0 makes it free for them. |
-| `cap_in_lessons` | 1 | The most that can be owed, in next lessons. 0 turns the cost off. |
+| `first` | 0.5 | Ranks owed for the first time |
+| `second`, `less` | 1, 0.9 | For the second, and each one after it a tenth less than the one before |
+| `most` | 10 | The most that can be owed at once |
+| `hours` | 10 | Hours of play until whatever is left has worn off, however little is learned. They begin again each time. A minute without doing anything isn't play |
+| `newcomer` | 40 | The least a rank counts as, for somebody with nothing trained |
 
-The next lesson at rank r costs 40 × (r + 1). Examples: training a first Fitness lesson, one departure owes 20 (about two fresh rats) and the cap is 40. At rank 4 it owes 100 (two and a half fresh bristlebacks) and the cap is 200. The amount is rounded to a whole number. A departure never lowers an existing debt. Shares come from the earner's gross gain; an incoming share pays the recipient's debt first. The player sees one line on departing and another once the debt is paid, never a number.
+A rank is the next lesson in what they train, or in what they know best: 40 × (r + 1) at rank r. So it grows with them. *Calculated, in ranks:* once 0.5, twice 1.5, three times 2.4, five times 3.9, ten times 6.6, twenty times 9.1. It counts as the first time again when the star has gone out, after two nights. What is owed stays owed.
 
 ## 0.32 · Shared ownership
 

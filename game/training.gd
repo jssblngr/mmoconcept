@@ -7,8 +7,6 @@ static var SLOTS: int = DATA.slots
 static var FITNESS_CAP: int = DATA.fitness_cap
 static var COURSES: Dictionary = DATA.courses
 static var RANKS: Dictionary = DATA.ranks
-# The price of departing. See wardrobe.gd owe() and docs/economy.md.
-static var DEPARTURE: Dictionary = DATA.departure
 # Combat standing and the fading of what creatures teach (0.39). Hidden:
 # computed and used on the server only, never sent. docs/economy.md.
 static var STANDING: Dictionary = DATA.standing

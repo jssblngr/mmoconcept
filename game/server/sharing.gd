@@ -133,7 +133,7 @@ func fallen(who: String):
 
 func risen(who: String,returned: bool):
 	for sharer in incoming(who):
-		world.tell(sharer,MARK+who+(" has returned to the font." if returned else " is back on their feet."),true)
+		world.tell(sharer,MARK+who+(" has gone to ground, and come up again." if returned else " is back on their feet."),true)
 
 func sense(sharer: String,recipient: String) -> String:
 	if not links.get(sharer,{}).has(recipient):

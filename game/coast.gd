@@ -649,7 +649,9 @@ func _unhandled_input(event):
 				# First whatever is open closes, and whoever is running runs
 				# on. Then it stops you. With nothing left to end, it is the
 				# way to the System window.
-				if talk.visible or panel.visible or system.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
+				if drift.not_yet():
+					pass
+				elif talk.visible or panel.visible or system.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
 					talk.hide()
 					if panel.visible:
 						panel.toggle()
@@ -1112,7 +1114,7 @@ func weathered():
 	var over := Needs.tidy(book,today())
 	if over[1]:
 		fight.log_event(over[1])
-	if over[0]:
+	if Services.grounded(book,World.WEATHER_TICKS*World.DT,motion.velocity.length()>.1 or fight.engaged!=null or stage.at_it) or over[0]:
 		persist()
 	if Moonlight.wane(book,World.WEATHER_TICKS*World.DT,clock.hour,clock.day):
 		persist()
@@ -1402,6 +1404,7 @@ func present(travel: Vector2, dt: float):
 	show_creatures(dt)
 	if motion.map.gates:
 		work_bars(dt)
+	hud.adrift = drift!=null and drift.out()
 	hud.queue_redraw()
 	if waymark:
 		waymark.advance(dt)
@@ -1460,6 +1463,8 @@ func sync_view():
 		spot.y += sea.footing(point,ground)-pool_view.depth(point)
 		sea.wade(hero,point,ground)
 	var jumped := hero.position.distance_squared_to(spot)>2.25
+	if drift:
+		spot.y -= drift.sunk()
 	hero.position = spot
 	if jumped:
 		# Arriving, respawning or travelling: appear there rather than slide.
@@ -1701,6 +1706,7 @@ func open_bag(training:=false):
 func reset(wipe: bool):
 	disembark()
 	drift.end()
+	drift.down = 0.0
 	talk.hide()
 	stop()
 	system.hide()
@@ -1917,8 +1923,7 @@ func interact():
 			work("press")
 			return
 		if fight.player.health<=0:
-			stop()
-			net.send("return")
+			drift.ground()
 		elif talk.visible:
 			talk.hide()
 		elif bundles.any(waiting):
@@ -1946,12 +1951,7 @@ func interact():
 		work("press")
 		return
 	if fight.player.health<=0:
-		stop()
-		drift.end()
-		Services.depart(book)
-		persist()
-		fight.engaged = null
-		present(Vector2.ZERO,0)
+		drift.ground()
 	elif talk.visible:
 		talk.hide()
 	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered()):
@@ -1967,6 +1967,17 @@ func interact():
 	elif safe() and fight.player.health<fight.player.vitality:
 		stop()
 		tending = true
+
+# Solo: the choice is made (wisp_view.gd ground).
+func go_to_ground():
+	stop()
+	drift.end()
+	Services.depart(book)
+	fight.engaged = null
+	if stream:
+		stream.update(motion.point)
+	refresh()
+	persist()
 
 func gather():
 	free_hands()
@@ -1996,7 +2007,7 @@ func update_actions(dt: float):
 		talk.hide()
 	var prompt := ""
 	if fight.player.health<=0:
-		prompt = drift.prompt()+"E    Return to the font"
+		prompt = drift.prompt()
 	elif stage.at_it:
 		prompt = "E    "+stage.words if stage.words else "Esc    Stop"
 	elif bundles.any(waiting):

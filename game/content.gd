@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -186,6 +186,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"needs": return build_needs(c,source,raw("residents",sources),raw("names",sources))
 		"ember": return build_ember(c,source,raw("residents",sources),raw("names",sources))
 		"wisp": return build_wisp(c,source)
+		"earth": return build_earth(c,source)
 		"moonlight": return build_moonlight(c,source,raw("residents",sources),raw("names",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
@@ -1007,23 +1008,11 @@ static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","mending","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","standing","helping","mending","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
 	out["fitness_cap"] = c.whole(source,"fitness_cap","the file",1)
-	var leaving: Dictionary = c.group(source,"departure","the file")
-	c.only(leaving,["fraction_of_next_lesson","untrained","cap_in_lessons","on_depart","on_cleared"],"departure")
-	out["departure"] = {
-		"fraction":c.number(leaving,"fraction_of_next_lesson","departure",0.0,10.0),
-		"untrained":c.whole(leaving,"untrained","departure",0),
-		"cap":c.number(leaving,"cap_in_lessons","departure",0.0,100.0),
-		"on_depart":c.text(leaving,"on_depart","departure"),
-		"on_cleared":c.text(leaving,"on_cleared","departure"),
-	}
-	for key in ["on_depart","on_cleared"]:
-		if RegEx.create_from_string("[0-9]").search(out.departure[key]):
-			c.say('departure: "%s" should not show numbers. Progress stays hidden.' % key)
 	out["standing"] = build_standing(c,source)
 	out["helping"] = build_helping(c,source)
 	out["mending"] = build_mending(c,source)
@@ -1260,6 +1249,44 @@ static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 		out[key] = c.text(d,key,where)
 		if digits.search(out[key]):
 			c.say('raising: "%s" should not show numbers.' % key)
+	return out
+
+# Going to ground, and what it costs (earth.gd).
+static func build_earth(c: Checker,source: Dictionary) -> Dictionary:
+	c.only(source,["about","statues","touch","price","health","mud","words"],"the file")
+	var out := {"statues":[],"price":{},"words":{"ask":[]}}
+	out["touch"] = c.number(source,"touch","the file",1.0,10.0)
+	out["health"] = c.number(source,"health","the file",1.0,100.0)
+	out["mud"] = c.number(source,"mud","the file",0.0,3600.0)
+	var price: Dictionary = c.group(source,"price","the file")
+	var kept := {"first":[0.0,20.0],"second":[0.0,20.0],"less":[0.0,1.0],"most":[0.0,20.0],"hours":[0.1,100.0],"newcomer":[0.0,1000.0]}
+	c.only(price,kept.keys(),"price")
+	for key in kept:
+		out.price[key] = c.number(price,key,"price",kept[key][0],kept[key][1])
+	var ids := []
+	if not source.get("statues") is Array or source.statues.is_empty():
+		c.say('"statues" should be a list with at least one in it.')
+	for s in source.statues if source.get("statues") is Array else []:
+		if not s is Dictionary:
+			c.say("each of the statues should be a group in { }.")
+			continue
+		c.only(s,["id","at","faces"],"statues")
+		var id := c.text(s,"id","statues")
+		if id in ids:
+			c.say('statues: "%s" is there twice.' % id)
+		ids.append(id)
+		out.statues.append({"id":id,"at":c.point(s,"at","statue "+id),"faces":c.number(s,"faces","statue "+id,-360.0,360.0)})
+	var words: Dictionary = c.group(source,"words","the file")
+	var said := ["yes","no","offer","touched","up","owed","paid"]
+	c.only(words,said+["ask"],"words")
+	for key in said:
+		out.words[key] = c.text(words,key,"words")
+	out.words.ask = c.lines(words,"ask","words",LINE,{})
+	if out.words.ask.size()!=3:
+		c.say('words: "ask" should have 3 lines: the first time, the second, and after that.')
+	for line in out.words.ask+said.map(func(key): return out.words[key]):
+		if digits.search(line):
+			c.say('words: "%s" should not show numbers.' % line)
 	return out
 
 # Somebody who has fallen and gets up as a small light (wisp.gd).
