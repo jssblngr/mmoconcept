@@ -50,6 +50,7 @@ func go():
 		if w.get("headless",false):
 			var outfit: MeshInstance3D = bones.get_node("Outfit")
 			outfit.mesh = load("res://face.gd").headless(body,outfit.mesh)
+			load("res://face.gd").mend(bones,body)
 		if w.has("style"):
 			load("res://face.gd").groom(bones,body,int(w.guise[0]),null,int(w.style))
 		if w.get("hood",false):
