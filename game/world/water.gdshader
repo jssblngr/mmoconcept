@@ -16,6 +16,7 @@ uniform vec4 wake_area;       // west and north corner, metres across, 1 if ther
 varying vec3 world;
 #include "res://art/water.gdshaderinc"
 #include "res://art/weather.gdshaderinc"
+#include "res://art/mist.gdshaderinc"
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.)).xyz;
@@ -174,4 +175,5 @@ void fragment() {
 	}
 	ALBEDO = light * wet;
 	ALPHA = clamp(solid * wet, 0., 1.);
+	FOG = misted(VERTEX, ALPHA);
 }

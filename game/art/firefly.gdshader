@@ -3,6 +3,8 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabl
 // Fireflies (ambient.gd): a small warm light with a glow about it that comes
 // on, lingers and goes out, each to its own time.
 varying float lit;
+global uniform vec3 air_haze;
+#include "res://art/mist.gdshaderinc"
 
 void vertex() {
 	float beat = fract(TIME * .23 + INSTANCE_CUSTOM.y * .37);
@@ -21,4 +23,5 @@ void fragment() {
 	// firefly became a bright square.
 	ALBEDO = COLOR.rgb * COLOR.rgb * clamp(glow * lit, 0., 1.);
 	ALPHA = 1.;
+	FOG = misted(VERTEX, 0.);
 }

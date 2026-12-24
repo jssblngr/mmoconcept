@@ -1363,7 +1363,7 @@ All of that was run again after 0.58.1 was merged in.
 
 **Cost.** In this container's software renderer, snow adds about 9% to a frame at Cedarhearth and 64 draw calls, and a storm 2 to 5% more. That says little about an M1 Air.
 
-**Looked at in renders** (software drawing): autumn and bare woods, rain in town, snow at Cedarhearth and the logging camp, a snowstorm, cloud shadows, a frozen Talon Bend, a torch in rain and in snow, one line of prints and a trodden path, the sky at midnight and two hours later, the W panel. To make more, run `tests/weather_views.gd`; its first lines say how.
+**Looked at in renders** (software drawing): autumn and bare woods, rain in town, snow at Cedarhearth and the logging camp, a snowstorm, cloud shadows, a frozen Talon Bend, a torch in rain and in snow, one line of prints and a trodden path, campfires and the lake shore in storms, the sky at midnight and two hours later, the W panel. To make more, run `tests/weather_views.gd`; its first lines say how.
 
 **Needs the Mac.** The frame rate in a snowstorm and in a snowy settlement. How snow, ice and paths feel. Every new sound: none has been heard. The figures in the sky on a real screen.
 

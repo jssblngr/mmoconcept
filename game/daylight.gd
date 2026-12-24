@@ -220,8 +220,7 @@ func show_hour(h: float):
 	env.adjustment_saturation = now.saturation
 	env.adjustment_contrast = now.contrast
 	env.fog_light_color = now.haze
-	env.fog_depth_begin = back+now.near
-	env.fog_depth_end = back+now.far
+	reach(back+now.near,back+now.far)
 	var disc := toward(track(SUN,clampf(h,SUN_UP,SUN_DOWN)),h)
 	var glow := smoothstep(17.0,19.4,h)*(1.0-smoothstep(20.4,21.6,h))+smoothstep(4.6,5.6,h)*(1.0-smoothstep(6.4,8.0,h))
 	var clear := 1.0-smoothstep(.35,.85,_under.x)
@@ -254,6 +253,13 @@ func show_hour(h: float):
 		sky.set_shader_parameter("moonlight",Clock.lit_face(moon))
 		sky.set_shader_parameter("glow",glow*clear)
 		sky.set_shader_parameter("cover",_under.x)
+
+# Where haze begins and is whole, metres from the camera: for the renderer, and
+# for what has to lay its own (art/mist.gdshaderinc).
+func reach(from: float,to: float):
+	env.fog_depth_begin = from
+	env.fog_depth_end = to
+	RenderingServer.global_shader_parameter_set("air_reach",Vector3(from,to,0) if env.fog_enabled else Vector3(1e5,2e5,0))
 
 # The painted moon crosses the lens from right to left in the hours it is up,
 # rising out of the horizon and going back into it. A real one would climb out

@@ -137,6 +137,14 @@ func places():
 		var row := shader.get_slice("const float COLDER_%s[7] = float[7](" % ["N","C"][column],1).get_slice(")",0).split_floats(",")
 		for i in Weather.COLDER.size():
 			check(absf(row[i]-Weather.COLDER[i][column])<.001,"the shader's coldness is the world's")
+	# Whatever adds its light to what is behind it lays its own haze, or in driving
+	# snow its clear parts show: a campfire was once a white square.
+	for folder in ["res://art","res://world","res://making","res://voyage"]:
+		for file in DirAccess.get_files_at(folder):
+			if file.ends_with(".gdshader"):
+				var said := FileAccess.get_file_as_string(folder+"/"+file)
+				if "blend_add" in said or "blend_premul_alpha" in said:
+					check("fog_disabled" in said or "FOG = misted(" in said,file+" lays its own haze")
 	check("max(high_ - 20., 0.) / 14." in shader and Weather.LOW==20 and is_equal_approx(Weather.LAPSE,1/14.0),"and its hills")
 
 # Winters over a dozen years, by three worlds. The bounds are wide: they hold

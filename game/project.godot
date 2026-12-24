@@ -35,6 +35,10 @@ anti_aliasing/quality/msaa_3d=1
 
 [shader_globals]
 
+air_reach={
+"type": "vec3",
+"value": Vector3(100000, 200000, 0)
+}
 air_haze={
 "type": "vec3",
 "value": Vector3(0.76, 0.83, 0.85)

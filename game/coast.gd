@@ -1316,7 +1316,7 @@ func hang_about(dt: float):
 	deep = move_toward(deep,1.0 if below else 0.0,dt*1.2)
 	light.env.ambient_light_color = light.now.fill.lerp(hanging[0],deep)
 	light.env.ambient_light_energy = lerpf(light.now.fill_energy,hanging[1],deep)
-	light.env.fog_depth_end = light.back+lerpf(light.now.far,42.0,deep)
+	light.reach(light.back+light.now.near,light.back+lerpf(light.now.far,42.0,deep))
 
 # Under the ground there is no sky, sea or grass, only what is dug out. In the
 # mouth of the hive, near the way down, it is the same.

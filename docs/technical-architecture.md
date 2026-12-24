@@ -346,6 +346,8 @@ Protocol 51, archive 15. Nothing about weather is in a traveller's save.
 
 **Drawing.** Eight shader globals hold it all, set when it changes. Nothing reads the screen back. Rain and snow are one mesh of 2,600 cards moved in the shader. A path is a sheet laid over the ground, one mesh to a patch. Things with plain materials get snow as an overlay, only in tiles where some lies.
 
+**Haze on glowing things.** Rain and snow bring the haze up close. The renderer lays it over a whole card, clear parts too, so a surface that adds its light (flames, sparks, water) lays its own through [mist.gdshaderinc](../game/art/mist.gdshaderinc). Without it a campfire in a snowstorm was a white square. `tests/weather.gd` checks that new ones do the same.
+
 **Arguments** for solo play and a development server: `season=winter` or `season=wolf`, `weather=clear|fair|cloudy|drizzle|storm`, `snow=30` and `cold=8`. A production server ignores the last three, and nothing sent over the network can set any of them.
 
 ## 0.58 · The passage
