@@ -56,12 +56,15 @@ const Content = preload("res://content.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
+const Moonlight = preload("res://moonlight.gd")
+const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
 var neighbors := preload("res://neighbors.gd").new()
 # The lagoon (0.40): solo play runs it here; online the server sends it.
 const Lagoon = preload("res://lagoon.gd")
 var lagoon
 var lagoon_view
+var pool_view         # moonpool_view.gd, the pool on the hill. Not on the server.
 var needs_view        # needs_view.gd, what somebody is missing. Not on the server.
 var lighthouse_view   # lighthouse_view.gd, its glass and its light. Not on the server.
 # Development, solo only (F10): a helper who stands where you leave them.
@@ -154,6 +157,7 @@ func _ready():
 	motion.index_map()
 	lagoon = Lagoon.new(motion.map)
 	glass = Sunglass.new(motion.map)
+	pool = Moonpool.new(motion.map)
 	motion.map.open_sites.erase(Lagoon.SITE)
 	if not serving:
 		folk = preload("res://folk.gd").new(motion)
@@ -173,6 +177,10 @@ func _ready():
 		lagoon_view = preload("res://lagoon_view.gd").new()
 		add_child(lagoon_view)
 		lagoon_view.build(motion.map,land)
+		pool_view = preload("res://moonpool_view.gd").new()
+		pool_view.name = "Pool"
+		add_child(pool_view)
+		pool_view.build(motion.map,land)
 	if not net:
 		making = Hands.new(motion)
 		making.threat = func(_who): return threatened()
@@ -231,6 +239,7 @@ func _ready():
 		sea.build(self)
 		meadow = preload("res://meadow.gd").new()
 		meadow.name = "Meadow"
+		meadow.ponds = pool_view.ponds
 		add_child(meadow)
 		meadow.build(self)
 		skies = preload("res://skies.gd").new()
@@ -1044,6 +1053,7 @@ func _physics_process(dt: float):
 		make(Vector2.ZERO)
 	tide(heading,dt)
 	shine(dt)
+	steep(dt)
 	live(dt)
 	if fight.player.health>0 and not weather.bare:
 		weather.trails.walk("",motion.point,motion)
@@ -1060,6 +1070,8 @@ func weathered():
 	if over[1]:
 		fight.log_event(over[1])
 	if over[0]:
+		persist()
+	if Moonlight.wane(book,World.WEATHER_TICKS*World.DT,clock.hour,clock.day):
 		persist()
 	if get_tree().current_scene==self:
 		weather.new_stars.tidy(weather.day)
@@ -1166,6 +1178,32 @@ func shine(dt: float):
 				fight.log_event(Coal.DATA[event[0]])
 			refresh()
 	set_glass(glass.state() if glass.busy() else [])
+
+# Solo: the pool on the hill (moonpool.gd; world.gd steep does the same on the
+# server), and what the traveller has of its light.
+var pool
+func steep(dt: float):
+	if pool.busy() or steps%World.LOOK_ROUND==0 and pool.within(motion.point,Moonlight.POOL.near):
+		var may: bool = fight.player.health>0 and Moonlight.empty_handed(book) and Moonlight.due(book,clock.day)
+		if pool.advance(dt,Moonlight.moonlit_night(clock.hour,clock.moon),[["you",motion.point,may,Moonlight.warm(book)]] if motion.storey==0 else []):
+			Moonlight.give(book,clock.day)
+			persist()
+	set_moonlight(Moonlight.shown(book,pool.climbed("you")),pool.eggs)
+
+# How far up the traveller the blue stands and how bright the eggs are, from the
+# solo game or the server's snapshot.
+func set_moonlight(shown: Array,eggs: float):
+	hero.moonlit(shown)
+	if pool_view:
+		pool_view.eggs = eggs
+
+# Whether a place is lit by moonlight, for whatever only shows in it.
+func moonlit(p: Vector2,storey:=0) -> bool:
+	var bearers := []
+	for actor in [hero]+(net.others.values() if net else []):
+		if actor.moon and motion.map.connected(p,storey,motion.point if actor==hero else actor.point,motion.storey):
+			bearers.append([motion.point if actor==hero else actor.point,actor.moon.shown])
+	return Moonlight.falls_on(p,bearers)
 
 # A Healer's ember in the palm. In the hall of the lighthouse a Traveller's
 # coal is out as well, as warm as it is by now.
@@ -1339,6 +1377,8 @@ func present(travel: Vector2, dt: float):
 			hold_out()
 	if needs_view:
 		needs_view.advance(dt)
+	if pool_view:
+		pool_view.advance(motion.point,dt)
 	if dt>0:
 		stage.advance(dt)
 	var speed := travel.length()/dt if dt>0 else 0.0
@@ -1377,7 +1417,7 @@ func sync_view():
 	var spot := Vector3(point.x,ground,-point.y)
 	if sea and motion.storey==0:
 		# Up with the water where a known way crosses it (sea.gd).
-		spot.y += sea.footing(point,ground)
+		spot.y += sea.footing(point,ground)-pool_view.depth(point)
 		sea.wade(hero,point,ground)
 	var jumped := hero.position.distance_squared_to(spot)>2.25
 	hero.position = spot

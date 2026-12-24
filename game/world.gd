@@ -18,6 +18,8 @@ const Toll = preload("res://toll.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
+const Moonlight = preload("res://moonlight.gd")
+const Moonpool = preload("res://moonpool.gd")
 const DT := 1.0/60
 # Where travellers rest: the font marker on the tiles (world/map.gd).
 static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
@@ -149,6 +151,7 @@ func _init(map,place=false):
 	draw = Draw.new(self)
 	lagoon = Lagoon.new(habitat.motion.map)
 	glass = Sunglass.new(habitat.motion.map)
+	pool = Moonpool.new(habitat.motion.map)
 	folk = Folk.new(habitat.motion)
 	making = Hands.new(habitat.motion)
 	# Not self: the runner holding the world that holds it would leak both.
@@ -303,6 +306,8 @@ func leave(who: String):
 	g.kindled = 0.0
 	g.tending = false
 	g.expires = tick+480
+	# What is left of the Moon's light goes with them.
+	g.dirty = g.dirty or g.book.moon.left>0
 	checkpoint(g)
 	if not g.threatened():
 		people.erase(who)
@@ -586,6 +591,14 @@ func turned_over(g: Guest):
 	if over[1]:
 		g.fight.log_event(over[1])
 
+# The Moon's light on them runs down (moonlight.gd), while they are here.
+const KEEPS_COUNT := 15      # seconds of it a crash could give back
+func waned(g: Guest):
+	if g.book.moon.left<=0 or not g.peer:
+		return
+	if Moonlight.wane(g.book,WEATHER_TICKS*DT,clock.hour,clock.day) or fposmod(g.book.moon.left,KEEPS_COUNT)<WEATHER_TICKS*DT:
+		g.dirty = true
+
 # A lake whose ice is going, and whoever is out on it or on an island in it.
 func thawed(g: Guest):
 	var from: Vector2 = g.fight.motion.point
@@ -607,6 +620,7 @@ func live():
 			rained_on(g)
 			thawed(g)
 			turned_over(g)
+			waned(g)
 	if not folk.active:
 		return
 	var near := []
@@ -918,6 +932,7 @@ func step():
 	tide()
 	shine()
 	kindle()
+	steep()
 	# Only creatures near somebody are up (encounter.gd waken). Keep the
 	# precise distance check in advance and the roster order.
 	habitat.roster.hour = clock.hour
@@ -1075,6 +1090,37 @@ func shine():
 			g.fight.log_event(Coal.DATA[event[0]])
 		g.dirty = true
 
+# The pool on the hill (moonpool.gd). Twice a second it is asked who has come
+# near. As long as nobody has, that is all there is to do.
+const LOOK_ROUND := 30
+var pool
+var bathers: Array = []
+func steep():
+	if tick%LOOK_ROUND==0:
+		bathers = people.keys().filter(func(who): return pool.within(people[who].fight.motion.point,Moonlight.POOL.near))
+	if bathers.is_empty() and not pool.busy():
+		return
+	var near := []
+	for who in bathers:
+		var g: Guest = people.get(who)
+		if g and g.fight.motion.storey==0:
+			var may: bool = g.peer!=0 and g.fight.player.health>0 and Moonlight.empty_handed(g.book) and Moonlight.due(g.book,clock.day)
+			near.append([who,g.fight.motion.point,may,Moonlight.warm(g.book)])
+	for who in pool.advance(DT,Moonlight.moonlit_night(clock.hour,clock.moon),near):
+		var g: Guest = people[who]
+		Moonlight.give(g.book,clock.day)
+		g.changed = true
+		g.dirty = true
+		checkpoint(g)
+
+# Whether a place is lit by moonlight, for whatever only shows in it.
+func moonlit(p: Vector2,storey:=0) -> bool:
+	var bearers := []
+	for g in people.values():
+		if g.book.moon.left>0 and g.fight.motion.map.connected(p,storey,g.fight.motion.point,g.fight.motion.storey):
+			bearers.append([g.fight.motion.point,Moonlight.shown(g.book)])
+	return Moonlight.falls_on(p,bearers)
+
 # One Healer lights another's ember from their own (0.62, coal.gd).
 func kindle():
 	for g in people.values():
@@ -1219,7 +1265,7 @@ func snapshot(viewer: Guest = null) -> Array:
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
 			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
-			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book)]
+			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book),Moonlight.shown(g.book,pool.climbed(who))]
 		if viewer and g!=viewer:
 			# Only whether there is an arrow on the string, and their last
 			# shot, which their own client has shown them already.
@@ -1253,7 +1299,8 @@ func snapshot(viewer: Guest = null) -> Array:
 		if not viewer or r.place.distance_squared_to(centre)<=reach:
 			residents.append([id,r.place,r.heading,r.walking,r.solid,r.get("seated",false)])
 	return [tick,players,beasts,piles,sella_glow,present,lagoon.state() if lagoon.present() else [],clock.hour,residents,clock.moon,finds,shown,
-		glass.state() if glass.present() and (not viewer or glass.centre.distance_squared_to(centre)<Sunglass.SEEN*Sunglass.SEEN) and glass.busy() else []]
+		glass.state() if glass.present() and (not viewer or glass.centre.distance_squared_to(centre)<Sunglass.SEEN*Sunglass.SEEN) and glass.busy() else [],
+		pool.eggs if pool.eggs>0 and (not viewer or pool.within(centre,INTEREST)) else 0.0]
 
 static func near_any(p: Vector2,places: Array) -> bool:
 	for there: Vector2 in places:

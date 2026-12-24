@@ -30,8 +30,6 @@ func build(map,ground):
 	var lagoon := Lagoon.new(map)
 	if not lagoon.present():
 		return false
-	if map.residents.has("moonwright"):
-		growing_pool(map.residents.moonwright.at+Vector2(1.75,.5))
 	var rock := material(Color("8d8a7e"))
 	for at in lagoon.stones:
 		var stone := disc(at,1.15,.32,rock)
@@ -110,40 +108,6 @@ func build(map,ground):
 		ring.position = land.at(centre.x,centre.y,.02)
 		add_child(ring)
 	return true
-
-# A shallow spring on the summit. The traveller can wade up to Pip.
-func growing_pool(at: Vector2):
-	var rim := material(Color("655766"))
-	var pale := material(Color("ad9e91"))
-	var water := material(Color("2197ac"))
-	water.emission_enabled = true
-	water.emission = Color("0d6466")
-	water.emission_energy_multiplier = .48
-	var basin := disc(at,1.52,.18,rim)
-	var level := basin.position.y+.115
-	var surface := disc(at,1.38,.04,water)
-	surface.position.y = level
-	for i in 19:
-		var offset := Vector2.from_angle(i*TAU/19)*1.48
-		var rock := disc(at+offset,.27+.07*sin(i*13),.26,pale if i%3 else rim)
-		rock.position.y = level-.08+.035*sin(i*5)
-		rock.rotation.y = i*.85
-	var bright := material(Color("ecfdfc"))
-	bright.emission_enabled = true
-	bright.emission = Color("a7edff")
-	bright.emission_energy_multiplier = 1.1
-	for i in 5:
-		var p := at+Vector2.from_angle(i*2.4)*(.25+.17*i)
-		var ring := disc(p,.24,.01,material(Color("71ded6")))
-		ring.position.y = level+.025
-		var gem := MeshInstance3D.new()
-		var shape := PrismMesh.new()
-		shape.size = Vector3(.28,.42,.26)
-		gem.mesh = shape
-		gem.material_override = bright
-		gem.position = ring.position+Vector3.UP*.15
-		gem.rotation = Vector3(.14,i*.9,.25*sin(i))
-		add_child(gem)
 
 func material(color: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()

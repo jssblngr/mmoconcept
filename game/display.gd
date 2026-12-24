@@ -329,6 +329,7 @@ func dress():
 		coast.meadow.share = now_.plants
 	if coast.lamps:
 		coast.lamps.casts = now_.fires
+	preload("res://moonglow.gd").ripples = level!="low"
 
 # ---------------------------------------------------------------- how it goes
 

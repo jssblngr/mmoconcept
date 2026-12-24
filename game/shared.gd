@@ -628,6 +628,7 @@ func snapshot(frame: Array):
 		coast.clock.moon = frame[9]
 		coast.settle_folk(frame[8])
 	coast.set_glass(frame[12] if frame.size()>12 else [])
+	coast.set_moonlight(row[36] if row.size()>36 else [],frame[13] if frame.size()>13 else 0.0)
 	coast.hero.show_bow(f.archery.bow)
 	coast.tending = row[13]
 	f.care.self_active = row[18]
