@@ -26,12 +26,11 @@ const LATE := 4.0            # a night with less than this left of it doesn't co
 const SOON := [5,14]         # minutes of the world, about 20 to 60 seconds
 const COMES := 6.0           # and as many to come out in full, 25 seconds
 # Where: anywhere that crosses the usual view, at one of these heights, within
-# HOURS of the month's own figure. By the month's end the figure is there two
-# hours earlier, soon after dark, so nothing is put ahead of it any more and some
-# a little further behind. So each is easy to see for a while, in every month.
+# HOURS of that night's midnight. So each is easy to see for a while, whatever the
+# month, beside whichever figures people are looking at.
 const LOW := 5.0             # degrees up, as it crosses the middle of that view
 const HIGH := 17.5
-const HOURS := 2.0           # before the figure or after it
+const HOURS := 2.0           # before midnight or after it
 const APART := [1.5,1.0,.6]  # degrees from one another: closer when it is crowded
 const TRIES := 60            # for each of those
 const OWN := 1.2             # degrees from a figure's stars
@@ -113,11 +112,10 @@ func place(day: float) -> Array:
 				return star
 	return star
 
-# The month's figure stands in the usual view at midnight on its first night.
-# That view, a while before or after.
+# The usual view, a while before or after the middle of its first night.
 func somewhere(day: float) -> Array:
-	var gone := fposmod(day,Clock.MONTH)/Clock.MONTH
-	var when := Clock.month_of(day)*Clock.MONTH+chance.randf_range(HOURS*(gone-1.0),HOURS+gone)/24.0
+	var midnight := floorf(day)+float(fposmod(day,1.0)*24.0>=LATE)
+	var when := midnight+chance.randf_range(-HOURS,HOURS)/24.0
 	var view := Basis.from_euler(Vector3(deg_to_rad(chance.randf_range(LOW,HIGH)),deg_to_rad(-Signs.FACES),0))*Vector3.FORWARD
 	var at: Vector3 = Signs.turned(when).inverse()*view
 	return [clampi(roundi((at.y+1.0)*32767.5),0,65535),posmod(roundi(atan2(at.z,at.x)/TAU*65536.0),65536)]
