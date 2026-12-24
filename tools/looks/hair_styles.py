@@ -90,6 +90,10 @@ def draping(g, length, part=0., lift=None, odds=MIXED, wander=.25, per=.13, befo
     g.form(lift=rising if g.full else high, cling=cling, clear=.022)
     comb = lambda side: fall(g, side, wander=wander, per=per, before=before, over=over)
     if not g.full:
+        if g.body == "zo_m":          # his back is broad: a few wide locks lie under the rest, where it would part and show it
+            az = np.array([158., 170, 182, 194, 206]); az = np.where(az > 180, az - 360, az); r = np.array([float(g.top_line(q)) + .040 for q in az]) * s; far = g.h.C[0] + np.array([.046, .023, 0, -.023, -.046]) * s
+            down = lambda p, a, rho, d, N: np.stack([-6. * (p[:, 0] - far) / s * step(.16, .24, rho / s), 0 * a - 1, .25 * step(.16, .24, rho / s)], -1)
+            g.layer(g.comb_out(az, r, down, length * .92 * s, steps=30), .066, LOCKS[:3], off=-.0105, levels=FALLS, wide=3, tilt=0., least=.074 * s, shade=.90, emerge=.03)
         for j, (k, gap, off, wide, wid) in enumerate(((.72, .034, -.0095, 2, .040), (.40, .030, -.0050, 3, .040), (.06, .0225, .0, 3, .038))):
             az, r = ring(g, gap, lambda a, k=k: float(g.top_line(a)) + (line(a) - float(g.top_line(a))) * k + .001); side = np.sign(az)
             L = (length + g.rng.normal(0, .030, len(az)) * length / .5 - np.maximum(r - .03, 0) * .75) * s

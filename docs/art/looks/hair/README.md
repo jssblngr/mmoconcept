@@ -101,7 +101,9 @@ Rows from the top: three new Human men, a new Halfling man, two new Halfling wom
 
 ![All five Zo men, and a Halfling man cropped: both sides, front and back](even-heads.jpg)
 
-**The Zo's bare crown.** Near its rim the hair lies on the skin and rises over about five centimetres, and a band of stubble thins out beyond it.
+**The Zo's bare crown.** Near its rim the hair lies on the skin and rises over about five centimetres, and a band of stubble thins out beyond it. Only hair on the head above the ears is laid down: plaits that hang from the temples are left alone.
+
+![Both Zo in every style, down to the chest](zo-to-the-chest.jpg)
 
 **The clean heads are shared.** Every new face is fitted to its body's `_bald.glb`. If `c`, `line` or `ear` in `hair_heads.py` changes, the faces have to be made again. `neck` only moves the skin below the hairline: the skull that hair is shaped on stays as it was. The Halflings' are cut from their levelled faces.
 
@@ -112,7 +114,7 @@ Rows from the top: three new Human men, a new Halfling man, two new Halfling wom
 1. **The clean head.** `python3 hair_head.py bald <body>` cuts the painted hair away along an outline drawn by hand for each head, and closes it with one smooth skull. The skin round the edge is carried on across it. Eight get a new ear; the elves keep theirs. Tails, plaits and ribbons painted over the clothes are taken off and the cloth beneath is made from the cloth to either side.
 2. **The hair.** `python3 hair_build.py human_m:1,7` grows a style on a body. Each style is a form the hair makes as a whole, then rings of locks combed along it, the last over the ones before. The form comes from that body's skull, ears, shoulders and cape, so one description fits every people. `hair_paint.py` paints the sheet of locks.
 3. **The crests.** `python3 hair_crest.py thoom_m thoom_f`, along the middle line of the head.
-4. **Pictures.** `python3 hair_board.py out.jpg human_m --styles 1,7`, and `python3 hair_review.py` for the four boards that compare them.
+4. **Pictures.** `python3 hair_board.py out.jpg human_m --styles 1,7`, and `python3 hair_review.py` for the four boards that compare them. The boards only show the head: look at long styles down to the chest as well, front and back.
 
 Step 1 leaves a map of each skull in `/tmp` that steps 2 and 3 read, so on a fresh machine run it first. Then import once with `godot --headless --path game --import`.
 
@@ -138,13 +140,13 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 | Dwarf woman | 19,194 | 17,687 | 20,966 (+9%) |
 | Halfling man | 19,347 | 13,470 | 16,903 (-13%) |
 | Halfling woman | 19,551 | 13,231 | 16,376 (-16%) |
-| Zo man | 19,502 | 20,432 | 23,196 (+19%) |
+| Zo man | 19,502 | 20,432 | 23,386 (+20%) |
 | Zo woman | 19,369 | 21,192 | 24,436 (+26%) |
 | Thoom woman | 19,459 | 18,330 | 19,010 (-2%) |
 
 The halflings get cheaper even in their heaviest style. The others cost up to about a quarter more, the elf and Zo women most, because the cloth and skin under their long plaits had to be made.
 
-`godot --headless -s tests/hair.gd` from `game` passes: 2,147 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, that 0 leaves the figure alone, and that no mended cloth counts as skin. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
+`godot --headless -s tests/hair.gd` from `game` passes: 2,202 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, that 0 leaves the figure alone, that no mended cloth counts as skin, and that plaits and locs stay round. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
 
 ## Known flaws
 

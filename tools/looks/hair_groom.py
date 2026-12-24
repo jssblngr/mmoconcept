@@ -512,7 +512,9 @@ class Groom:
         """Down on to the skin toward the rim of a bare crown, so that hair seems to grow there and not to start."""
         rims = np.vstack([p for p, _ in self.rim()]); outs = np.vstack([o for _, o in self.rim()]); az, rho, rad = self.h.flat(V); on = rho < DEEP - .012
         flat = disc(az, rho); far, i = cKDTree(rims).query(flat); side = ((flat - rims[i]) * outs[i]).sum(1) > 0
-        k = .12 + .88 * step(.0, .048, np.where(side, 0, far)); skin = sample(self.r, az[on], rho[on]); over = rad[on] - skin - low
+        k = .12 + .88 * step(.0, .048, np.where(side, np.maximum(far - .025, 0), far)); skin = sample(self.r, az[on], rho[on]); over = rad[on] - skin - low
+        # Only what lies on the head above the ears. A plait that hangs past the rim is left as it hangs.
+        hangs = np.maximum(step(.105, .140, rho[on]), step(.018, .032, over)); k[on] = k[on] + (1 - k[on]) * hangs
         rad = rad.copy(); rad[on] = skin + low + np.where(over > 0, over * k[on], over * step(.01, .05, far[on])); W = V.copy(); W[on] = self.h.solid(az[on], rho[on], rad[on]); return W
 
     def roots(self, gap, keep=None, inset=.004, jitter=.25, top=.0):

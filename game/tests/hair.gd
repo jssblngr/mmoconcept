@@ -89,6 +89,7 @@ func run():
 			var paint: ShaderMaterial = hair.get_surface_override_material(0)
 			check(paint and paint.get_shader_parameter("sheet") is Texture2D and paint.get_shader_parameter("tint")==Hair.NATURAL[body],name+" is tinted")
 			whole(hair.mesh,name)
+			round_plaits(hair.mesh,name)
 			Hair.tuck(rig,true)
 			check(hair.get_blend_shape_value(0)==1.,name+" tucks")
 			Hair.tuck(rig,false)
@@ -171,6 +172,37 @@ func told(body: String, bare: Dictionary):
 			check(marks!=null and marks!=own.get_shader_parameter("pattern"),"%s: marking %d runs on over the skull" % [body,pattern])
 	if ResourceLoader.exists("res://art/painted/"+body+"_mask.png"):
 		check(ResourceLoader.exists(bare.scalp.replace(".jpg","_mask.png")),body+" and one for the residents' colours")
+
+# Plaits and locs are tubes: rings of points, joined. Where something has squashed or
+# dragged one, a ring is far wider than the rest. As cut, and as fitted to an even head.
+func round_plaits(mesh: ArrayMesh, name: String):
+	var arrays := mesh.surface_get_arrays(0)
+	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var shapes := [arrays[Mesh.ARRAY_VERTEX]]
+	var even := range(mesh.get_blend_shape_count()).filter(func(i): return mesh.get_blend_shape_name(i)=="Even")
+	if even:
+		var moved: PackedVector3Array = mesh.surface_get_blend_shape_arrays(0)[even[0]][Mesh.ARRAY_VERTEX]
+		if mesh.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_RELATIVE:
+			for i in moved.size():
+				moved[i] += shapes[0][i]
+		shapes.append(moved)
+	for points in shapes:
+		var across := []
+		for i in range(0,index.size(),3):
+			var three := [index[i],index[i+1],index[i+2]]
+			# Where loc, plait and twist are on the sheet (tools/looks/hair_paint.py).
+			if three.any(func(p): return uv[p].x<832./1024. or uv[p].y>641./1024.):
+				continue
+			for k in 3:
+				var a: int = three[k]
+				var b: int = three[(k+1)%3]
+				if absf(uv[a].y-uv[b].y)<.0001:
+					across.append(points[a].distance_to(points[b]))
+		if across.is_empty():
+			return
+		across.sort()
+		check(across[-1]<across[across.size()/2]*2.,"%s: its plaits stay round, widest %.1f times the usual"%[name,across[-1]/across[across.size()/2]])
 
 # The spring stays small, settles, and rests while tucked away.
 func swings(rig: Skeleton3D, hair: MeshInstance3D, name: String):
