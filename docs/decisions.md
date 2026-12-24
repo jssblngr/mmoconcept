@@ -774,6 +774,7 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 - **Human, Dwarf and Halfling stay.** The creator asked about Hume, and thought Dwarf "too iconic to change" and Halfling likely the same. Hume was set aside because Final Fantasy XI and Tactics Advance use it.
 
 - **The Frosk have three kinds of head:** common frog, bullfrog and horned frog. "Use all three kinds". One of the men keeps "the eyes pointing in different directions. I absolutely adore that detail".
+- **Crowns are for Frosk women only,** and chosen like a hairstyle. "I think that would make them more appealing for women and help differentiate a male and female frosk, and an added customizable feature". *How it is being built:* horns, skin fringes and rows of bumps in place of the old crests. The horned man gets blunt brow ridges instead of points.
 
 These names had a quick search each, not a trademark check. Players read them now. Files, code and saves keep `elf`, `zo`, `thoom` and `fen` until the faces are done.
 

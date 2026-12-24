@@ -207,6 +207,12 @@ their painted ears).
 | --- | --- | --- | --- |
 | [MakeHuman](https://github.com/makehumancommunity/makehuman) makehuman/data/3dobjs/base.obj | Data Collection AB, Joel Palmius, Jonas Hauquier | CC0 1.0 | skull curve and one ear (tools/looks/hair_skull.npz) |
 
+## Beards
+
+The beards and their pictures in game/art/painted/beards are the project's own, painted and grown by
+tools/looks/beard_*.py from no photograph and no painting. They are fitted to the new faces below, and
+no part of a MakeHuman mesh is in them.
+
 ### New faces · MakeHuman
 
 Courtesy credit; CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) and needs no
@@ -216,6 +222,9 @@ Collection AB, Joel Palmius, Jonas Hauquier; sections C and D of its LICENSE.md)
 into new people, folds and pores sculpted by script, a new picture layout, thinned to about 4,300
 triangles. All skin, eye and hair painting is made by tools/looks/face_*.py, from no photograph and
 after no real person.
+
+The Frosk heads (thoom_* in the same folder) begin from no one's mesh, scan or photograph. Their
+shape, hide, eyes and crowns are drawn by tools/looks/frosk_*.py.
 
 ## Engine
 

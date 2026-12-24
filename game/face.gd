@@ -8,9 +8,10 @@ extends RefCounted
 
 const Hair = preload("res://hair.gd")
 const Ornament = preload("res://ornament.gd")
+const Beard = preload("res://beard.gd")
 const FOLDER := "res://art/painted/"
 const FACES := "res://art/painted/faces/"
-const PIECES := ["Face","FaceHair","Hair","Back","Mend","Ornament"]
+const PIECES := ["Face","FaceHair","Hair","Beard","Back","Mend","Ornament"]
 static var _known := {}
 static var _bodies := {}
 static var _paints := {}
@@ -39,14 +40,27 @@ static func parts(skeleton: Skeleton3D) -> Array:
 
 # Puts a face on a painted figure, or gives it back its own. inks are the colours
 # chosen for skin, hair and eyes, or null for as made. style is the hair chosen,
-# or 0 for the hair the face comes with.
-static func wear(skeleton: Skeleton3D,body: String,face: int,inks: Array,style := 0):
+# or 0 for the hair the face comes with. beard is the same, and chin its colour, or
+# null for the hair's.
+static func wear(skeleton: Skeleton3D,body: String,face: int,inks: Array,style := 0,beard := 0,chin = null):
 	swap(skeleton,body,face)
 	if face==0:
 		return
 	var name := "%s_%d" % [body,face]
-	skeleton.get_node("Face").material_override = paint(name,inks)
+	beard = Beard.worn(body,face,beard)
+	var dye: Color = tint(body,face,inks[1] if chin==null else chin)
+	skeleton.get_node("Face").material_override = paint(name,inks,beard,dye if inks[1]!=null or chin!=null or beard>0 else null)
 	groom(skeleton,body,face,inks[1],style)
+	# Of the hair's own colour, it has to look like the hair that is beside it.
+	var hair := Hair.fitting(body,style) if Hair.fitting(body,style) else int(known(body,face).get("style",0))
+	Beard.wear(skeleton,body,face,beard,dye,Beard.depth(hair) if dye==tint(body,face,inks[1]) else Beard.depth(-1))
+
+# The colour of the hair they have on: the one chosen, or the face's own.
+static func tint(body: String,face: int,ink) -> Color:
+	if ink!=null:
+		return Color(ink.x,ink.y,ink.z)
+	var was := known(body,face)
+	return Color(was.tint) if was.has("tint") else Color(was.locks[0],was.locks[1],was.locks[2])
 
 # The head itself: the painted one off and a new one on, or back.
 static func swap(skeleton: Skeleton3D,body: String,face: int):
@@ -76,7 +90,7 @@ static func swap(skeleton: Skeleton3D,body: String,face: int):
 			tuck(skeleton,skeleton.get_meta("hooded",false))
 
 # The same for a Thoom or a Fen, whose colours are the whole figure's business
-# (guise.gd hide()): hide is the head's paint, or null for as made. style is the crest
+# (guise.gd hide()): hide is the head's paint, or null for as made. style is the crown
 # worn, or 0 for a bare head.
 static func beast(skeleton: Skeleton3D,body: String,face: int,hide: Material,style: int,crest: Color):
 	swap(skeleton,body,face)
@@ -91,6 +105,7 @@ static func beast(skeleton: Skeleton3D,body: String,face: int,hide: Material,sty
 static func tuck(skeleton: Skeleton3D,away: bool):
 	skeleton.set_meta("hooded",away)
 	Hair.tuck(skeleton,away)
+	Beard.tuck(skeleton,away)
 	Ornament.tuck(skeleton,away)
 	var head: MeshInstance3D = skeleton.get_node_or_null("Face")
 	if head and head.get_blend_shape_count()>0:
@@ -116,10 +131,9 @@ static func groom(skeleton: Skeleton3D,body: String,face: int,ink,style: int):
 		skeleton.get_node("FaceHair").material_override = strands("%s_%d" % [body,face],ink)
 		return
 	drop(skeleton,"FaceHair")
-	var tint: Color = Color(ink.x,ink.y,ink.z) if ink!=null else Color(was.tint) if was.has("tint") else Color(was.locks[0],was.locks[1],was.locks[2])
-	top(skeleton,body,face,style,tint)
+	top(skeleton,body,face,style,tint(body,face,ink))
 
-# One of the shared hairstyles or crests, moved to sit on this face's skull.
+# One of the shared hairstyles or crowns, moved to sit on this face's skull.
 static func top(skeleton: Skeleton3D,body: String,face: int,style: int,tint: Color):
 	var hair: MeshInstance3D = skeleton.get_node_or_null("Hair")
 	if hair==null or hair.get_meta("style")!=style:
@@ -223,14 +237,15 @@ static func kept(key: Array) -> Material:
 	var old: WeakRef = _paints.get(key)
 	return old.get_ref() if old else null
 
-# One material for everybody with the same face in the same colours.
-static func paint(name: String,inks: Array) -> Material:
-	var key := [name]+inks
+# One material for everybody with the same face in the same colours. beard is the style
+# worn, or 0 for the stubble it was made with, and dye is what shows of it in the skin.
+static func paint(name: String,inks: Array,beard := 0,dye = null) -> Material:
+	var key := [name,beard,dye]+inks
 	var m := kept(key)
 	if m:
 		return m
 	var was: Dictionary = facts(name)
-	if inks==[null,null,null] and not was.has("stubble"):
+	if inks==[null,null,null] and beard==0 and not was.has("stubble"):
 		return plain(name)
 	else:
 		var dyed := ShaderMaterial.new()
@@ -244,9 +259,14 @@ static func paint(name: String,inks: Array) -> Material:
 			if inks[i]!=null:
 				dyed.set_shader_parameter("own_"+part,true)
 				dyed.set_shader_parameter(part,inks[i])
-		if was.has("stubble"):
+		if beard>0:
+			var under: Color = Beard.STYLES[beard].under
+			dyed.set_shader_parameter("under",Vector4(under.r,under.g,under.b,under.a))
+			dyed.set_shader_parameter("undergrowth",load(Beard.PIECES+"undergrowth.png"))
+			dyed.set_shader_parameter("stubble",Vector3(dye.r,dye.g,dye.b)*.8)
+		elif was.has("stubble"):
 			dyed.set_shader_parameter("bristly",1.0)
-			dyed.set_shader_parameter("stubble",colour(was.stubble) if inks[1]==null else inks[1]*.8)
+			dyed.set_shader_parameter("stubble",colour(was.stubble) if dye==null else Vector3(dye.r,dye.g,dye.b)*.8)
 		m = dyed
 	_paints[key] = weakref(m)
 	return m

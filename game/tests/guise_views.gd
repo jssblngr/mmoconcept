@@ -7,7 +7,7 @@ extends SceneTree
 const Guise = preload("res://guise.gd")
 const Plan = preload("res://voyage/plan.gd")
 const Traveler = preload("res://traveler.gd")
-const SEATS := {"human_m":[3,0,0,0,0,0,0,0,0,0],"human_f":[4,0,24,0,0,0,0,0,0,1],"dwarf_m":[0,4,17,7,0,9,0,6,0,0],"elf_m":[0,13,16,16,0,0,0,10,0,0],"zo_f":[2,0,35,0,0,0,0,0,0,12],
+const SEATS := {"human_m":[3,0,0,0,0,0,0,0,0,0],"human_f":[4,0,24,0,0,0,0,0,0,1],"dwarf_m":[0,4,17,7,0,9,0,6,0,0],"elf_m":[0,13,16,16,0,0,0,10,0,0],"zo_f":[2,0,41,0,0,0,0,0,0,12],
 	"dwarf_f":[1,0,39,0,0,0,0,0,0,10],"elf_f":[1,0,28,0,0,0,0,0,0,9],"halfling_m":[1,0,0,0,0,0,0,0,0,0],"halfling_f":[2,0,26,0,0,0,0,0,0,11],
 	"thoom_m":[0,6,32,1,0,0,5,11,0,0],"thoom_f":[0,2,34,10,0,0,8,18,0,0],"fen_m":[0,12,0,0,0,0,5,9,0,0],"fen_f":[0,9,0,0,0,0,3,11,0,0]}
 var folder := OS.get_environment("VIEWS") if OS.get_environment("VIEWS") else "user://views"

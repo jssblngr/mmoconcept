@@ -1,7 +1,7 @@
 extends "res://vellum.gd"
 
 # The barber's mirror (0.60): a new traveller sees themselves and chooses their
-# hair or crest, colours and pattern (guise.gd). It knows nothing of the ship. voyage.gd opens
+# hair or crown, colours and pattern (guise.gd). It knows nothing of the ship. voyage.gd opens
 # it with who they are and what they chose before, hears every change, and is
 # told when they are done.
 
@@ -26,19 +26,22 @@ const PORTRAIT := 58.0
 # Two pages, when there is more to choose than one holds. The arrow keys run on
 # from the last of one to the first of the next.
 const PAGES := [[Guise.FACE,Guise.HAIR,Guise.TONE,Guise.ORNAMENT,Guise.BEARD,Guise.BEARD_TONE],[Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
-# A Minou has no hair to choose, so everything fits on one.
-const FUR_PAGES := [[Guise.FACE,Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
+# A Minou and a Frosk man have no hair to choose, so everything fits on one.
+const BARE_PAGES := [[Guise.FACE,Guise.SKIN,Guise.PATTERN,Guise.MARK,Guise.EYES]]
 const TOP := 126.0            # where the choices begin
 const FOOT := TALL-66.0       # and must have ended
-# Pictures of hairstyles are as large as the page has room for.
-const LOCKS := [78.0,70.0,62.0,PORTRAIT,52.0]
+# Pictures of hairstyles and beards are as large as the page has room for, and colours a
+# little smaller if that makes room.
+const LOCKS := [78.0,70.0,62.0,PORTRAIT,52.0,47.0]
+const DABS := [SWATCH,25.0]
 const NEAR_TURN := 2.72
 
 var body := ""
 var guise: Array = []
 var words_said := ""
 var portraits: Texture2D     # one likeness after another, if this body has faces
-var styles: Texture2D        # and one hairstyle or crest after another
+var styles: Texture2D        # one hairstyle or crown after another
+var beards: Texture2D        # and one beard after another, a row for each new face
 var trinkets: Texture2D      # and one thing worn in the hair after another
 var fancy := 0               # what they last chose of those, for when their hair can take it again
 var hover := Vector2(-1,-1)
@@ -47,6 +50,7 @@ var row := 0                 # which choice the arrow keys are on
 var turn := NEAR_TURN
 var away := 0.0              # 0 close to the glass, 1 far enough to see their feet
 var step_back := false
+var low := 0.0               # 1 to see all of a Dwarf’s beard
 var dragging := false
 var dice := RandomNumberGenerator.new()
 var sitter
@@ -93,15 +97,17 @@ func watch(on: bool):
 
 func open(who: String,now: Array,said: String):
 	body = who
-	guise = now.duplicate()
+	guise = Guise.tidy(who,now)
 	words_said = said
 	portraits = load(Guise.Face.FACES+body+"_portraits.jpg") if Guise.offers(body,Guise.FACE).size()>1 else null
 	styles = load(Guise.Hair.PIECES+body+"_styles.jpg") if Guise.offers(body,Guise.HAIR).size()>1 else null
 	trinkets = load(Guise.Ornament.FOLDER+body+".jpg") if Guise.offers(body,Guise.ORNAMENT).size()>1 else null
 	fancy = guise[Guise.ORNAMENT]
+	beards = load(Guise.Beard.PIECES+body+"_beards.jpg") if Guise.offers(body,Guise.BEARD).size()>1 else null
 	row = 0
 	turn = NEAR_TURN
 	away = 0.0
+	low = 0.0
 	step_back = false
 	dragging = false
 	if sitter:
@@ -134,6 +140,7 @@ func _process(dt):
 		return
 	centre()
 	away = move_toward(away,1.0 if step_back else 0.0,dt*2.6)
+	low = move_toward(low,1.0 if beard_shown() else 0.0,dt*2.6)
 	sitter.rotation.y = turn
 	sitter.pose(Vector2.ZERO,dt,manner,false)
 	place_lens()
@@ -144,10 +151,11 @@ func place_lens():
 	var high: float = Painted.CAST[body].height
 	var head: float = (high-chin.y)*Painted.CAST[body].get("head",1.0)
 	# A Thoom is mostly nose, so they stand a little further off.
-	var close_up := head*(3.2 if Guise.people(body)=="thoom" else 2.6)
+	var down := smoothstep(0.0,1.0,low)
+	var close_up := head*lerpf(3.2 if Guise.people(body)=="thoom" else 2.6,3.7,down)
 	var ease := smoothstep(0.0,1.0,away)
 	var across := lerpf(close_up,high*1.16,ease)
-	var middle := lerpf(chin.y+head*.18,high*.5,ease)
+	var middle := lerpf(chin.y+head*lerpf(.18,-.38,down),high*.5,ease)
 	var back := across*.5/tan(deg_to_rad(lens.fov*.5))
 	lens.position = Vector3(0,middle,back)
 	spyglass.rotation_degrees = Vector3(-Motion.PITCH,0,0)
@@ -162,7 +170,7 @@ func rows() -> Array:
 # The pages this body needs, each with what is on it.
 func pages() -> Array:
 	var all := rows()
-	return (FUR_PAGES if Guise.people(body)=="fen" else PAGES).map(func(page): return page.filter(func(field): return field in all)).filter(func(page): return page.size()>0)
+	return (BARE_PAGES if Guise.offers(body,Guise.HAIR).size()<2 else PAGES).map(func(page): return page.filter(func(field): return field in all)).filter(func(page): return page.size()>0)
 
 func page() -> int:
 	var field: int = rows()[row]
@@ -173,12 +181,17 @@ func turn_to(which: int):
 		row = rows().find(pages()[which][0])
 	queue_redraw()
 
+# Whether they are choosing among beards longer than the glass shows up close.
+func beard_shown() -> bool:
+	var beard := Guise.Beard.worn(body,guise[Guise.FACE],guise[Guise.BEARD])
+	return rows()[row] in [Guise.BEARD,Guise.BEARD_TONE] and Guise.Beard.STYLES.get(beard,{}).get("bodies",[])==Guise.Beard.DWARVES
+
 func page_title(which: Array) -> String:
 	if Guise.SKIN in which:
 		return "Skin and eyes"
-	var top: String = {"thoom":"crest"}.get(Guise.people(body),"hair")
+	var top: String = {"thoom":"crown"}.get(Guise.people(body),"hair")
 	if Guise.FACE in which:
-		return "Face and "+top
+		return "Face, hair and beard" if Guise.BEARD in which else "Face and "+top
 	return top.capitalize()
 
 func choose(field: int,value: int):
@@ -194,7 +207,7 @@ func choose(field: int,value: int):
 
 func settle():
 	sitter.set_guise(guise)
-	# A colour for the crest comes and goes with the crest.
+	# A colour for the crown comes and goes with the crown.
 	row = clampi(row,0,rows().size()-1)
 	changed.emit(guise.duplicate())
 	queue_redraw()
@@ -216,7 +229,7 @@ func surprise():
 	become(Guise.chance(body,dice))
 
 func undo():
-	become(Guise.PLAIN.duplicate())
+	become(Guise.plain(body))
 
 # Any key while it is open comes here first (voyage.gd input).
 func key(code: int):
@@ -282,13 +295,13 @@ func _draw():
 	if all.size()>1:
 		draw_tabs(all,here)
 	var y := TOP
-	var picture := lock_size(all[here])
+	var sizes := room(all[here])
 	for field in all[here]:
-		y = draw_choice(field,y,field==rows()[row],picture)
-	var low := TALL-52
-	button(Rect2(RIGHT,low,170,34),"R","Surprise me","surprise")
-	button(Rect2(RIGHT+180,low,170,34),"","As you came","undo",guise!=Guise.PLAIN)
-	button(Rect2(WIDE-24-212,low,212,34),"E","That’s me","close",true,true)
+		y = draw_choice(field,y,field==rows()[row],sizes.x,sizes.y)
+	var foot := TALL-52
+	button(Rect2(RIGHT,foot,170,34),"R","Surprise me","surprise")
+	button(Rect2(RIGHT+180,foot,170,34),"","As you came","undo",guise!=Guise.plain(body))
+	button(Rect2(WIDE-24-212,foot,212,34),"E","That’s me","close",true,true)
 	words("Arrow keys choose. Drag the glass to turn round.",Vector2(24,TALL-18),392,12,MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 
 func draw_glass():
@@ -334,21 +347,27 @@ func draw_tabs(all: Array,here: int):
 func lines(field: int,wide: float) -> int:
 	return ceili(Guise.offers(body,field,guise).size()/floorf((ACROSS+GAP)/(wide+GAP)))
 
-# The largest pictures of hairstyles that leave room for the rest of the page.
-func lock_size(fields: Array) -> float:
+# How large pictures of hairstyles and beards may be, and dabs of colour, for everything
+# to fit on the page.
+func room(fields: Array) -> Vector2:
 	for wide in LOCKS:
-		var low := TOP
-		for field in fields:
-			var one: float = wide if field==Guise.HAIR else PORTRAIT if field in [Guise.FACE,Guise.ORNAMENT] else SWATCH
-			low += 38+lines(field,one)*(one+GAP)-GAP
-		if low-16<=FOOT:
-			return wide
-	return LOCKS[-1]
+		for dab in DABS:
+			var end := TOP
+			for field in fields:
+				var one: float = wide if field in [Guise.HAIR,Guise.BEARD] else PORTRAIT if field in [Guise.FACE,Guise.ORNAMENT] else dab
+				end += 38+lines(field,one)*(one+GAP)-GAP
+			if end-16<=FOOT:
+				return Vector2(wide,dab)
+	return Vector2(LOCKS[-1],DABS[-1])
 
 # The picture for one face or hairstyle, by its place among those offered: which
 # strip, and where on it. Hair as it came is the painted head's, or that of the new
 # face being worn, since each of those comes with hair of its own.
 func likeness_of(field: int,place: int) -> Array:
+	if field==Guise.BEARD:
+		# On the very face they are wearing.
+		var of := beards.get_width()/float(Guise.offers(body,field).size())
+		return [beards,Rect2(place*of,(maxi(guise[Guise.FACE],1)-1)*of,of,of)]
 	var strip: Texture2D = {Guise.FACE:portraits,Guise.HAIR:styles,Guise.ORNAMENT:trinkets}[field]
 	if field==Guise.HAIR and place==0 and portraits and guise[Guise.FACE]>0:
 		strip = portraits
@@ -358,7 +377,7 @@ func likeness_of(field: int,place: int) -> Array:
 
 # One choice: what it is, what it is now, and everything it could be. Returns
 # where the next begins.
-func draw_choice(field: int,y: float,here: bool,picture: float) -> float:
+func draw_choice(field: int,y: float,here: bool,picture: float,dab: float) -> float:
 	var title := Guise.title(body,field)
 	words(title,Vector2(RIGHT,y+12),300,15,GOLD if here else PAPER)
 	var from := RIGHT+measure(title,15)+10
@@ -367,16 +386,16 @@ func draw_choice(field: int,y: float,here: bool,picture: float) -> float:
 	var at := Vector2(RIGHT,y+22)
 	var named := Guise.list_of(body,field).ends_with("patterns")
 	# A face or a hairstyle is chosen by its likeness (tools/looks/face_portraits.gd
-	# and hair_portraits.gd).
-	var likeness: Texture2D = {Guise.FACE:portraits,Guise.HAIR:styles,Guise.ORNAMENT:trinkets}.get(field)
-	var tall := picture if field==Guise.HAIR else PORTRAIT if likeness else 28.0 if named else SWATCH
+	# hair_portraits.gd and beard_portraits.gd).
+	var likeness: Texture2D = {Guise.FACE:portraits,Guise.HAIR:styles,Guise.BEARD:beards,Guise.ORNAMENT:trinkets}.get(field)
+	var tall := picture if field in [Guise.HAIR,Guise.BEARD] else PORTRAIT if likeness else 28.0 if named else dab
 	var all := Guise.offers(body,field)
 	for value in Guise.offers(body,field,guise):
 		var place := all.find(value)
 		var label := Guise.named(body,field,value)
-		var wide := tall if likeness else measure(label,14)+20 if named else SWATCH
+		var wide := tall if likeness else measure(label,14)+20 if named else dab
 		if at.x+wide>RIGHT+ACROSS:
-			at = Vector2(RIGHT,at.y+maxf(tall,SWATCH)+GAP)
+			at = Vector2(RIGHT,at.y+tall+GAP)
 		var rect := Rect2(at,Vector2(wide,tall))
 		spots[rect] = [field,value]
 		var hot := rect.has_point(hover)

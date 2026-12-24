@@ -203,6 +203,7 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		if hood_cloth and hood_cloth.piece.visible:
 			hood_cloth.advance(travel,rotation.y,dt)
 		Guise.Hair.move(skeleton,travel,rotation.y,dt)
+		Guise.Beard.move(skeleton,travel,rotation.y,dt)
 		return
 	# The clips write human translations on every sample. Keep their rotations.
 	fit_arms()

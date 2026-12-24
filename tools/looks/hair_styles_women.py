@@ -342,6 +342,6 @@ def ear_coils(g):
     g.marks.pop("knot")          # a ribbon goes behind, not on one side
 
 
-WOMEN = {22: pixie, 23: shorn_side, 24: shoulder_plait, 25: two_knots, 26: ringlets, 27: high_cloud, 28: to_the_waist, 29: fine_plaits, 35: cairn, 36: headwrap, 37: bound_curls, 38: corded_tail, 39: shield_knot, 40: ear_coils}
+WOMEN = {22: pixie, 23: shorn_side, 24: shoulder_plait, 25: two_knots, 26: ringlets, 27: high_cloud, 28: to_the_waist, 29: fine_plaits, 41: cairn, 36: headwrap, 37: bound_curls, 38: corded_tail, 39: shield_knot, 40: ear_coils}
 STYLES.update(WOMEN)
 FULL = FULL + (36,)
