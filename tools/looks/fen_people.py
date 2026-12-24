@@ -6,6 +6,7 @@ What a person holds:
     comes       coat, pattern, marking colour and eyes, by their names in game/data/guises.json (mark None: the coat's own)
     nose, inner the bare leather of the nose, and the skin inside the ears
     pupil       half its width and half its height, centimetres; iris: its radius
+    gaze        how far the eyes look aside, centimetres to the right as you see them, and up
     lid         how far the upper lid's shadow falls over the eye
     whiskers    how long, and how far they droop; tufts: longer hair at cheek, chin and ear tip, as shares of the usual
     grey        a frosted muzzle and brows, 0 to 1; age: folds about the eyes and hollows, 0 to 1
@@ -16,13 +17,23 @@ What a person holds:
 
 
 def fen(who, name, comes, shape=(), nose=(.60, .33, .27), inner=(.70, .47, .38), pupil=(.42, .47), iris=1.02, lid=0., whiskers=(1., 0.), tufts=(1., 1., 1.), grey=0., age=0.,
-        rings=(None, None), light=1., own=None):
+        rings=(None, None), light=1., own=None, gaze=(0., 0.)):
     return dict(locals())
 
 
 # The hollow between chin and jaw, filled on everybody: from in front the chin stood before it with an edge, and side light
 # made a crease of that from the corner of the mouth down.
 SOFT = [("line", [(3.5, -6.5, 1.2), (3.5, -7.2, .6), (3.3, -7.9, .2)], 1.05, .42)]
+
+
+def eyes(upper=0., lower=0., outer=0.):
+    """How far up the upper lid, the lower lid and the outer corner go."""
+    return [("move", (3.5, .75, .2), (2.0, .60, 1.6), (0, upper, .04)), ("move", (3.6, -.95, .2), (2.0, .60, 1.6), (0, lower, .06)), ("move", (5.2, .35, -.8), (1.4, 1.0, 1.8), (0, outer, 0))]
+
+
+def brow(inner=0., middle=0., outer=0.):
+    """The set of the brow: up at its inner end is worry or wonder, down is a frown."""
+    return [("move", (1.6, 1.75, .8), (1.1, 1.1, 1.6), (0, inner, 0)), ("move", (3.4, 2.1, .3), (1.4, 1.2, 1.6), (0, middle, 0)), ("move", (5.2, 1.8, -.9), (1.3, 1.2, 1.8), (0, outer, 0))]
 
 
 # Creator direction, 24 December: "lets make the male fen's jaw wider, or some way to be able to visually differentiate
@@ -48,19 +59,19 @@ PEOPLE = {
     "fen_f_1": fen("The woman of the painting, about 30", "Regal", ("Barley", "rosettes", None, "Gold"), rings=("garnet", "garnet"), nose=(.50, .30, .235), inner=(.62, .43, .33), iris=1.17, pupil=(.40, .45), lid=.14, shape=SOFT,
                    own=((.205, .145, .100), (.615, .430, .245), (.830, .745, .640), (.50, .385, .165))),
     # Not yet grown into her ears: a small short face, great round eyes, a pointed chin, sand cat and serval.
-    "fen_f_2": fen("Not yet 20, from the dunes", "Nimble", ("Sand", "tiger", None, "Green"), SOFT + [
+    "fen_f_2": fen("Not yet 20, from the dunes", "Nimble", ("Sand", "tiger", None, "Green"), pupil=(.50, .54), lid=-.12, shape=SOFT + eyes(.34, -.06, -.10) + brow(.22, .30, .05) + [("one", 1, m) for m in brow(.05, .28, .12)] + [
         ("skull", (-.05, .0, -.05)), ("grow", (0, -5.0, 2.6), (3.6, 3.2, 3.4), (-.20, -.08, -.12)), ("move", (0, -4.9, 4.0), (3.6, 3.4, 3.6), (0, .45, -1.75)), ("move", (0, 4.6, -.8), (5.0, 3.0, 3.6), (0, .45, .55)), ("move", (0, -8.4, 2.6), (2.8, 1.8, 2.6), (0, .75, -.45)),
         ("move", (5.0, -6.2, -4.0), (3.0, 2.6, 4.0), (-.85, .45, .0)), ("grow", (3.5, -.1, .0), (2.4, 1.9, 2.4), (.20, .34, .06)), ("move", (3.5, .0, .0), (2.4, 1.9, 2.6), (.18, .05, .10)),
         ("neck", -.12), ("ear", dict(long=.24, wide=.22, out=9, twist=6, apart=.15))]),
     # Past seventy: hollow temples, a bitten ear, a long sagging ruff, a lynx's tufts, and every opinion she ever had.
-    "fen_f_3": fen("From the snow line, past 70", "Venerable", ("Silver", "smoke", None, "Ice"), SOFT + [
-        ("line", [(5.9, 2.9, -3.0), (6.9, 1.8, -5.6)], 1.7, -.70), ("line", [(3.2, -3.4, 1.3), (5.0, -3.9, -.8), (6.4, -4.2, -3.4)], 1.0, -.60), ("line", [(3.0, -2.2, .8), (4.9, -1.8, -.8), (6.8, -1.1, -3.6)], .8, .34),
+    "fen_f_3": fen("From the snow line, past 70", "Venerable", ("Silver", "smoke", None, "Ice"), SOFT + eyes(-.12, -.08, -.22) + [
+        ("line", [(5.9, 2.9, -3.0), (6.9, 1.8, -5.6)], 1.7, -.70), ("line", [(3.2, -3.4, 1.3), (5.0, -3.9, -.8), (6.4, -4.2, -3.4)], 1.1, -.88), ("line", [(3.0, -2.2, .8), (4.9, -1.8, -.8), (6.8, -1.1, -3.6)], .8, .34),
         ("line", [(1.2, 1.35, .5), (2.8, 1.9, .3), (4.6, 1.8, -.8)], .7, .26), ("move", (3.6, .75, .2), (1.9, .55, 1.6), (0, -.30, .05)), ("move", (5.2, .8, -.6), (1.5, 1.0, 1.8), (.05, -.42, .0)), ("line", [(2.4, -1.2, 1.4), (3.4, -1.75, .8), (4.7, -1.5, -.1)], .5, .16), ("line", [(1.5, .3, 1.5), (1.35, 1.6, 1.0), (1.2, 2.6, .6)], .35, -.18), ("move", (5.4, -5.6, -4.6), (2.8, 2.6, 3.6), (.10, -.95, .0)), ("move", (6.8, -3.6, -6.0), (2.4, 2.6, 2.8), (1.15, -.75, .0)), ("move", (0, 5.2, -2.0), (6.0, 2.8, 4.2), (0, -.75, -.10)), ("move", (4.6, 4.0, -2.0), (2.4, 2.0, 2.4), (-.35, -.20, .0)),
         ("line", [(2.2, -1.4, 1.4), (3.2, -1.65, .8), (4.4, -1.4, .0)], .40, -.18), ("move", (3.2, -6.4, 1.8), (1.4, 1.2, 1.8), (.1, -.45, .0)), ("grow", (0, -3.8, 4.4), (2.0, 1.6, 2.2), (.12, .08, .06)),
         ("line", [(0, -.6, 3.0), (0, -2.0, 4.2)], .9, .42), ("move", (0, -4.8, 4.4), (2.6, 1.6, 2.4), (0, -.45, .20)), ("move", (2.0, -6.0, 3.2), (1.7, 1.0, 2.0), (.12, -.60, -.10)), ("grow", (0, -6.6, 3.6), (3.6, 1.6, 3.0), (-.12, .0, .0)), ("move", (0, -6.6, 3.8), (3.0, 1.2, 2.4), (0, .0, -.65)), ("move", (0, -8.1, 3.0), (2.6, 1.6, 2.4), (0, .15, .85)),
         ("neck", -.06), ("ear", dict(long=-.04, wide=-.04, out=12, ahead=-5)), ("nick", -1, .55, 1, 1.3, 1.25)], grey=.8, age=1., tufts=(1.6, 1.3, 2.2), nose=(.34, .245, .235), inner=(.58, .47, .45), pupil=(.34, .38), lid=.18, light=.80),
     # Broad, round and well fed: small ears set wide apart, a wide flat nose, and glad to see you.
-    "fen_f_4": fen("An innkeeper, about 45", "Bountiful", ("Cream", "patches", "Rust", "Gold"), SOFT + [
+    "fen_f_4": fen("An innkeeper, about 45", "Bountiful", ("Cream", "patches", "Rust", "Gold"), pupil=(.46, .50), shape=SOFT + eyes(.10, .30, -.16) + brow(.28, .16, -.10) + [
         ("skull", (.12, -.02, .02)), ("grow", (4.8, -3.4, -4.4), (4.4, 4.2, 5.0), (.0, .05, .0)), ("move", (6.4, -3.6, -3.6), (3.2, 3.0, 4.0), (1.15, -.10, .35)), ("move", (3.6, -8.0, -1.6), (3.4, 2.0, 3.6), (.55, -.45, .15)),
         ("grow", (0, -4.0, 4.0), (2.6, 2.0, 2.6), (.42, -.10, -.04)), ("move", (0, -4.6, 4.2), (3.6, 3.4, 3.4), (0, .35, -1.85)), ("grow", (1.4, -5.3, 2.8), (3.2, 2.0, 3.2), (.32, .12, .0)),
         ("move", (3.2, -6.3, 1.8), (1.5, 1.2, 2.0), (.30, .42, -.05)), ("move", (3.5, -.1, .0), (2.4, 1.6, 2.4), (.34, .0, .0)), ("neck", .16), ("ear", dict(long=-.24, wide=-.04, out=11, apart=.75, up=-.45, round=.6))], tufts=(1., 1., .6)),
@@ -74,11 +85,11 @@ PEOPLE = {
 
     # The man of the painting: a tiger's stripes, green eyes half shut, in no hurry at all.
     "fen_m_1": fen("The man of the painting, about 35", "Unhurried", ("Russet", "tiger", None, "Green"), nose=(.42, .235, .17), inner=(.56, .39, .30), iris=1.12, pupil=(.27, .46), lid=.24, whiskers=(1.1, .1),
-                   own=((.150, .112, .092), (.485, .300, .178), (.735, .620, .490), (.40, .46, .22)), shape=man(chin=.34, muzzle=.06) + [
+                   own=((.150, .112, .092), (.485, .300, .178), (.735, .620, .490), (.40, .46, .22)), shape=man(chin=.34, muzzle=.06) + eyes(.0, .0, -.26) + brow(.26, .06, -.20) + [
         ("skull", (-.05, .0, .02)), ("line", [(3.4, -3.8, 1.3), (5.2, -4.2, -.8), (6.6, -4.2, -3.4)], 1.1, -.40), ("move", (3.6, .55, .2), (2.0, .5, 1.6), (0, -.08, .0)),
         ("line", [(3.0, -2.2, .8), (4.9, -1.8, -.8), (6.8, -1.1, -3.6)], .8, .22), ("ear", dict(long=-.17, wide=-.02, out=2, round=.30))]),
     # All ears, neck and elbows: a serval of nineteen, with a jaw he has only just been given.
-    "fen_m_2": fen("From the tall grass, 19", "Gangly", ("Barley", "spots", "Bark", "Gold"), nose=(.44, .25, .20), shape=man(corner=(5.4, -4.6, -5.0), reach=(2.8, 2.2, 4.0), jaw=.85, drop=.05, edge=.55, chin=.18, long=.10, muzzle=.10, brow=.30, neck=.10) + [
+    "fen_m_2": fen("From the tall grass, 19", "Gangly", ("Barley", "spots", "Bark", "Gold"), nose=(.44, .25, .20), pupil=(.50, .54), lid=-.14, shape=man(corner=(5.4, -4.6, -5.0), reach=(2.8, 2.2, 4.0), jaw=.85, drop=.05, edge=.55, chin=.18, long=.10, muzzle=.10, brow=.30, neck=.10) + eyes(.42, -.14, -.16) + brow(.46, .42, .10) + [
         ("skull", (-.08, .02, .0)), ("grow", (0, -5.0, 2.6), (3.4, 3.0, 3.4), (-.12, .0, .0)), ("move", (0, -4.9, 4.0), (3.4, 3.2, 3.4), (0, .25, -.90)), ("grow", (3.5, -.1, .0), (2.3, 1.7, 2.4), (.12, .28, .0)),
         ("neck", -.10), ("ear", dict(long=.36, wide=.20, out=-3, twist=-4, up=.2))]),
     # A snow leopard who has been hit by most things: a flat broken nose, one ear hanging, no wish to discuss it.
@@ -90,11 +101,11 @@ PEOPLE = {
         ("move", (6.0, -6.8, -5.2), (2.6, 2.4, 3.2), (.30, -.35, .0)), ("move", (3.2, -6.4, 1.8), (1.5, 1.2, 1.8), (.10, -.55, .0)), ("ear", dict(long=-.22, wide=.0, out=10, round=.35)), ("fold", 1, .58, 125)],
         grey=.7, age=1., tufts=(1., 1.3, .8)),
     # A jaguar of a man, as wide as he is deep, with a small ear at each corner and a slow warm smile.
-    "fen_m_4": fen("A ferryman, about 50", "Burly", ("Midnight", "shirtfront", None, "Amber"), nose=(.36, .215, .20), inner=(.50, .37, .35), shape=man(corner=(5.4, -6.2, -4.0), reach=(4.2, 3.4, 5.0), jaw=.85, drop=.12, edge=.75, chin=.46, long=.20, muzzle=.26, neck=.20) + [
+    "fen_m_4": fen("A ferryman, about 50", "Burly", ("Midnight", "shirtfront", None, "Amber"), nose=(.36, .215, .20), inner=(.50, .37, .35), shape=man(corner=(5.4, -6.2, -4.0), reach=(4.2, 3.4, 5.0), jaw=.85, drop=.12, edge=.75, chin=.46, long=.20, muzzle=.26, neck=.20) + eyes(.08, .24, -.20) + brow(.32, .12, -.12) + [
         ("skull", (.16, .0, .04)), ("move", (6.6, -4.0, -4.0), (3.4, 3.6, 4.4), (1.15, -.15, .3)), ("move", (4.6, -7.4, -3.8), (3.4, 3.2, 4.4), (.60, -.10, .1)), ("grow", (0, -5.4, 3.0), (3.8, 3.6, 3.6), (.26, .18, .0)), ("move", (0, -4.6, 4.2), (3.6, 3.8, 3.4), (0, .15, -.85)), ("grow", (0, -4.0, 4.2), (2.2, 1.4, 2.2), (.18, -.08, .0)), ("move", (0, 4.6, -.6), (5.0, 3.0, 3.4), (0, -.45, -.85)),
         ("move", (3.3, -6.3, 1.8), (1.6, 1.2, 2.0), (.30, .50, .0)), ("grow", (3.5, -.1, .0), (2.4, 1.5, 2.4), (-.08, -.04, .0)), ("move", (0, -8.7, 3.8), (3.4, 1.9, 2.4), (0, .50, -1.15)), ("neck", .10), ("ear", dict(long=-.30, wide=-.04, out=12, apart=.95, up=-.55, round=.9))], tufts=(1., 1.2, .5)),
     # A puma: a long level profile, a small high head on a long neck, and one brow that knows better.
-    "fen_m_5": fen("Nobody knows where from, about 40", "Furtive", ("Bark", "points", None, "Blue"), nose=(.215, .150, .140), shape=man(corner=(5.4, -4.4, -5.6), reach=(2.7, 2.4, 3.8), jaw=1.05, drop=.10, edge=.60, chin=.10, long=.95, muzzle=.0, neck=.14) + [
+    "fen_m_5": fen("Nobody knows where from, about 40", "Furtive", ("Bark", "points", None, "Blue"), nose=(.215, .150, .140), gaze=(.20, .0), shape=man(corner=(5.4, -4.4, -5.6), reach=(2.7, 2.4, 3.8), jaw=1.05, drop=.10, edge=.60, chin=.10, long=.95, muzzle=.0, neck=.14) + [
         ("skull", (-.10, -.04, .06)), ("move", (6.0, -2.4, -4.2), (3.2, 3.2, 4.4), (-.75, .05, .0)), ("move", (0, -4.4, 4.2), (3.4, 3.6, 3.8), (0, -.55, 1.75)), ("move", (0, 4.8, -1.0), (5.0, 2.8, 3.6), (0, -.45, -.40)), ("grow", (0, -3.6, 3.2), (3.4, 4.0, 3.4), (-.20, .04, .0)), ("move", (3.5, .0, .0), (2.4, 1.8, 2.4), (-.28, .0, .10)),
         ("line", [(3.2, -1.9, .7), (5.0, -1.5, -.8), (6.8, -.8, -3.4)], .8, .42), ("move", (5.2, .35, -.8), (1.5, 1.1, 1.8), (.08, .30, .0)), ("one", 1, ("move", (3.8, 1.8, .2), (2.0, .9, 1.6), (0, .38, .05))),
         ("grow", (3.5, -.1, .0), (2.2, 1.3, 2.4), (.02, -.14, .0)), ("neck", -.12), ("ear", dict(long=-.02, wide=-.18, out=-6, ahead=-6))]),

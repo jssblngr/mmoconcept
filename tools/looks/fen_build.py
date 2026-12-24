@@ -30,7 +30,8 @@ T0 = time.time()
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "game/art/painted/faces"
 PAGE = 1024
-BUDGET = 3850                                               # skin triangles; eyes, whiskers and loose hair come on top
+FULL = 4620                                                 # triangles a head, with eyes, whiskers and loose hair
+LID = 14
 EYE_HALF_CM = 1.80                                          # half of an eye's patch of the picture
 LISTS = json.loads((ROOT / "game/data/guises.json").read_text())
 
@@ -220,7 +221,7 @@ def eye_picture(name, n):
     """One eye seen from in front, unlit but for what makes it wet: its colours, how much of it is iris, and its glints."""
     who = PEOPLE[name]
     y, x = np.mgrid[0:n, 0:n]
-    x, y = ((x + .5) / n * 2 - 1) * EYE_HALF_CM, (1 - (y + .5) / n * 2) * EYE_HALF_CM
+    x, y = ((x + .5) / n * 2 - 1) * EYE_HALF_CM - who["gaze"][0], (1 - (y + .5) / n * 2) * EYE_HALF_CM - who["gaze"][1]
     r, a = np.hypot(x, y), np.arctan2(y, x)
     R = who["iris"]
     t = r / R
@@ -268,7 +269,7 @@ def paint(name):
     q, lab = d.of(c), label[d.tri[d.hit]]
     groom = np.load(A.CACHE / "groom.npz")
     hair = small_(groom["bright"])
-    k = C.Skin(q, lab)
+    k = C.Skin(q, lab, body_of(name) == "fen_m")
     ear_in = k.inside
     # What is bare: nose, lids, lips; and some skin shows through the thin hair inside the ears.
     nose, (rim, out), lip = G.leather(q), G.rim(q), G.lip(q)
@@ -289,9 +290,12 @@ def paint(name):
     face = (q[:, 2] > -5) & (lab == 0) & (nose < .1)
     where = d.picture(face.astype(np.float32), False) > .5
     shade = np.clip(lit / np.median(lit[where]), .12, 2.2) ** (.52 + .22 * who["age"])                                  # an old face is all folds
-    shade = np.clip(shade * who["light"], .50, 1.32)
+    # Under the chin the throat lies in shadow, which pale fur would not show by itself.
+    under = d.picture(k.under.astype(np.float32))
+    deep = d.picture((k.under * step(q[:, 1], -13.5, -9.0) * step(q[:, 2], -9.5, -5.0)).astype(np.float32))
+    shade = np.clip(shade * who["light"] * (1 - .10 * under) * (1 - .24 * deep), .50, 1.32)
     mark, coat, pale, eyes = coat_of(name)
-    tone = small_(np.load(A.CACHE / "coats.npz")[who["comes"][1]] / 255.)
+    tone = small_(np.load(A.CACHE / ("coats_%s.npz" % body_of(name)))[who["comes"][1]] / 255.)
     # Pale fur has not much room left above it: there the light stops short, so that its hairs still show.
     lum_ = lambda v: float(np.dot(v, [.299, .587, .114]))
     fair = step(np.where(tone < .5, lum_(mark) + (lum_(coat) - lum_(mark)) * tone * 2, lum_(coat) + (lum_(pale) - lum_(coat)) * (tone * 2 - 1)), .55, .85)
@@ -399,7 +403,7 @@ def simplified(index, places, attributes, count):
     return out[:n]
 
 
-def thinned(p, t, uv, label, ear):
+def thinned(p, t, uv, label, ear, budget):
     """The fine head brought down to the budget. Every corner that is left is one of the fine head's own, so its place in
     the picture stays true; and the patches' seams stay closed."""
     corner = np.c_[t.ravel(), np.round(uv.reshape(-1, 2), 6)]
@@ -416,9 +420,16 @@ def thinned(p, t, uv, label, ear):
     much = .22 + 2.6 * e([3.5, 0, .2], [2.1, 1.25, 2]) + .8 * e([.8, -4.3, 5], [1.5, 1.5, 1.8]) + .7 * e([1.4, -6.4, 4], [2.2, .7, 2]) + .35 * step(z, -6, -1)
     much = np.where(y < -12.5, .05, much)
     idx = at.reshape(-1, 3).astype(np.uint32).ravel()
-    q = v.astype(np.float32)
-    attr = np.c_[n * much[:, None], u * 2.5].astype(np.float32)             # their place in the picture counts too, or an edge would cut a corner
-    out = simplified(idx, np.ascontiguousarray(q), np.ascontiguousarray(attr), BUDGET * 3)
+    q = (v * [1.35, 1.1, 1]).astype(np.float32)                             # across counts more: cheeks and jaw are outline from in front
+    # Their place in the picture counts too, or an edge would cut a corner; most of all at the lids, where the dark rim
+    # would come out ragged. Two and a half everywhere, and more about the middle of each eye.
+    lid = e([3.6, .35, .1], [2.3, 1.1, 1.8])
+    here = u * 2.5
+    for one_ in (c[:, 0] > 0, c[:, 0] <= 0):
+        mid = (u * (lid * one_)[:, None]).sum(0) / (lid * one_).sum()
+        here[one_] += ((u - mid) * (LID * lid)[:, None])[one_]
+    attr = np.c_[n * much[:, None], here].astype(np.float32)
+    out = simplified(idx, np.ascontiguousarray(q), np.ascontiguousarray(attr), budget * 3)
     f = out.reshape(-1, 3).astype(int)
     use, back = np.unique(f, return_inverse=True)
     return t.ravel()[first][use], back.reshape(-1, 3), u[use]
@@ -543,7 +554,7 @@ def tucked(name, p, on, at, side):
     return -(u * flat) * (h * .93)[:, None] - (n * flat) * (.6 * on * step(at, .0, .5))[:, None]
 
 
-def game(name):
+def game(name, budget=3850):
     import face_build as B
     from fen_glb import write
     c, t, uv, label = L.load()
@@ -551,7 +562,7 @@ def game(name):
     p, ear = z["p"], z["ear"]
     r = np.random.default_rng(int(name[-1]))
     who = PEOPLE[name]
-    ids, f, u = thinned(p, t, uv, label, ear)
+    ids, f, u = thinned(p, t, uv, label, ear, budget)
     say("%d skin triangles" % len(f))
     fine_n = A.normals(p, t)
     # Smooth over seams: corners at one place share one normal.
@@ -619,6 +630,8 @@ def game(name):
             for v, ff, uu, n_ in gem(p[j] + o / np.linalg.norm(o) * .30, o, kind):
                 add(v, ff, uu, n_, .105, side, 1.)                    # goes half the way with a twitching ear, or it would slip into the skull
     v, f = np.concatenate(V), np.concatenate(F)
+    if budget == 3850:
+        return game(name, budget + FULL - len(f))                           # what whiskers and loose hair leave over goes to the skin
     at, side, on = (np.concatenate([e[i] for e in E]) for i in range(3))
     cu, nn, tan = np.concatenate(U), np.concatenate(NN), np.concatenate(TT).copy()
     turn_ = np.array([-1, 1, -1.])
@@ -644,7 +657,7 @@ def moved_eyes(name, q):
 
 def coats(body):
     """The eight patterns as this body's faces share them."""
-    z = np.load(A.CACHE / "coats.npz")
+    z = np.load(A.CACHE / ("coats_%s.npz" % body))
     for n in C.COATS:
         cv2.imwrite(str(OUT / ("%s_face_%s.jpg" % (body, n))), cv2.resize(z[n], (512, 512), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 88])
     say("coats of", body)

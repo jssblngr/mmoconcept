@@ -84,12 +84,12 @@ None is taken from a real person or a photograph. Number 1 of each five is the p
 | `zo_f_4` | Motherly | An island grandmother, about 70 | Round and rosy, lined with laughing, two white plaits |
 | `zo_f_5` | Wily | An East Asian wrestler, about 30 | A nose set by an amateur, a smile on one side, one brow up, long loose black hair |
 | `fen_f_1` | Regal | The woman of the painting, about 30 | Level eyes, a straight broad bridge, the ocelot coat of the figure as painted, garnets in both ears |
-| `fen_f_2` | Nimble | Not yet 20, from the dunes | A small short face, great round green eyes, ears she has not grown into, a sand cat's faint bars |
+| `fen_f_2` | Nimble | Not yet 20, from the dunes | A small short face, great round curious green eyes, one brow up, ears she has not grown into, a sand cat's faint bars |
 | `fen_f_3` | Venerable | From the snow line, past 70 | A low skull with hollow temples, a bitten ear, drooping lids, a loose lip, a lynx's ruff and tufts, silver smoke gone white at the muzzle |
 | `fen_f_4` | Bountiful | An innkeeper, about 45 | Broad and round, small ears set wide apart, a flat nose, glad to see you, white and rust patches |
 | `fen_f_5` | Sardonic | From the red hills, about 40 | A long narrow wedge of a face, eyes set aslant, a caracal's tall dark ears, half a smile |
 | `fen_m_1` | Unhurried | The man of the painting, about 35 | Tiger stripes, green eyes half shut under a heavy brow, a long lean cheek |
-| `fen_m_2` | Gangly | From the tall grass, 19 | All ears and neck, wide yellow eyes, a serval's spots and a cheetah's tear lines |
+| `fen_m_2` | Gangly | From the tall grass, 19 | All ears and neck, wide startled yellow eyes, a serval's spots and a cheetah's tear lines |
 | `fen_m_3` | Grim | A mountain guide, past 70 | A massive snow leopard with a short flat broken nose, a bony jaw, one ear hanging, grey eyes almost shut |
 | `fen_m_4` | Burly | A ferryman, about 50 | As wide as he is deep, a small round ear at each corner, black with a white blaze, amber eyes, a slow smile |
 | `fen_m_5` | Furtive | Nobody knows where from, about 40 | Lean, a long narrow muzzle and chin, blue eyes close together in a dark mask, one brow that knows better |
@@ -230,9 +230,11 @@ Besides the packages above it needs `pip install scikit-image meshoptimizer scik
 ![The ten in bare bones, and as black shapes](fen-bones.jpg)
 
 - **The fur is drawn hair by hair:** 450,000 strokes that lie the way a cat's coat does and gather into locks. Stripes and spots end in those hairs. All ten faces share them, so any coat fits any face.
-- **A face costs** 4,390 to 4,550 triangles and about 1.6 MB of files. The eight patterns are 0.4 MB for each body.
+- **A face costs** 4,620 triangles and about 1.6 MB of files. The eight patterns are 0.4 MB for each body.
 - **Face 1 of each body brings no coat from the list.** It wears the painted one, so that head, hands and tail stay as in the painting. The other eight each bring their own, no two alike.
-- **Known flaws.** Whiskers break up into dots at play size. The tail, hands and arms keep the painting's softer brushwork. The old woman reads as old by her ear, lids and grey more than by wrinkles, because fur hides them. The old man's hanging ear shows a plain dark back. Under a heavy brow the men's upper lids are a little ragged close up.
+- **Known flaws.** Whiskers break up into dots at play size. The tail, hands and arms keep the painting's softer brushwork. The old woman reads as old by her ear, lids, hollows and grey more than by wrinkles, because fur hides them. The old man's hanging ear shows a plain dark back. The edge of the open collar is made of the painted figure's own coarse triangles, so close up it is a little angular, and in a white coat a trace of white shows on the cloth beside it.
+- **The men have a set of patterns of their own,** the same eight, with less dark about the eyes: a line drawn out past the corner looked like paint on them.
+- **Build several at once if you like,** but not the same face twice: each keeps its working files in a folder of its own.
 
 **Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, their own hair stops hard at the temple, and there is a dark speck at the corner of face 1's mouth. The newer builder would give them the round neck, but they are as the creator approved them, so that waits for a word.
 

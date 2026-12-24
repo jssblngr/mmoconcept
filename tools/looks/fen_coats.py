@@ -1,6 +1,6 @@
 """The eight coat patterns on the new Fen heads, and where every face is pale, dark or bare (24 December).
 
-    python3 tools/looks/fen_coats.py fen_f ...     # after fen_fur.py; writes <body>_face_<pattern>.jpg
+    python3 tools/looks/fen_coats.py [fen_f fen_m]     # after fen_fur.py; one set for each body, coats_<body>.npz
 
 As on the body (patterns.py): black where the markings are, mid grey for the coat's own colour, white for its pale parts.
 They are drawn on the shared head, so the five faces of a body can use the same eight. Every edge is laid down hair by
@@ -45,8 +45,9 @@ def far(c, points, both=True):
 
 class Skin:
     """What every pattern asks of a place on the head."""
-    def __init__(self, c, label):
-        self.c, self.label = c, label
+    def __init__(self, c, label, man=False):
+        """man: less dark about his eyes, and none drawn out past the corner, where it looked like paint."""
+        self.c, self.label, self.man = c, label, man
         self.rough = noise(c, .8, 1, 2)
         self.big = noise(c, 4, 2) + .4 * noise(c, 1.6, 3)
         x, y, z = np.abs(c[:, 0]), c[:, 1], c[:, 2]
@@ -70,8 +71,8 @@ class Skin:
         self.pale = np.maximum.reduce([self.muzzle, self.under, .85 * self.brow, .75 * self.pouch])
         # The dark round the eyes: along the rim, down beside the nose, out at the corner. It is there in every coat.
         r = G.rim(c)[1]
-        self.liner = np.maximum.reduce([step(r, np.where(y > np.interp(x, A.SLIT_X, (A.SLIT_UP + A.SLIT_LOW) / 2), .25, .12), .03) * bare, self.line([(1.98, -.86, .9), (1.80, -1.2, 1.6), (1.78, -1.8, 2.2), (1.92, -2.4, 2.6)], .17, .20, taper=.95, rough=.03),
-                                        self.line([(5.30, .46, -.8), (6.0, .72, -1.7), (7.0, .78, -3.1)], .25, .18, taper=.85, rough=.04)])
+        self.liner = np.maximum.reduce([step(r, np.where(y > np.interp(x, A.SLIT_X, (A.SLIT_UP + A.SLIT_LOW) / 2), .13 if man else .25, .12), .03) * bare, self.line([(1.98, -.86, .9), (1.80, -1.2, 1.6), (1.78, -1.8, 2.2), (1.92, -2.4, 2.6)], .17, .20, taper=.95, rough=.03),
+                                        self.line([(5.30, .46, -.8), (6.0, .72, -1.7), (7.0, .78, -3.1)], .25, .18, taper=.85, rough=.04) if not man else .7 * self.line([(5.25, .40, -.7), (5.75, .50, -1.4)], .12, .22, taper=.9, rough=.03)])
         self.lips = step(self.near([(0, -5.6, 4.8), (0, -6.22, 4.6), (.7, -6.45, 4.5), (1.5, -6.62, 4.1), (2.4, -6.58, 3.1), (3.2, -6.30, 2.1)]), .17, .05) * bare
 
     def near(self, points):
@@ -153,7 +154,7 @@ def coats(k):
         k.line([(3.9, 2.35, -.1), (4.75, 2.75, -1.0), (5.3, 2.4, -1.7)], .30, taper=.4), k.line([(4.1, 3.6, -1.1), (4.5, 4.4, -2.0)], .27, taper=.5),
         k.line([(2.0, 6.3, -3.0), (2.3, 6.8, -4.6)], .30, taper=.4)])
     cheek = np.maximum.reduce([
-        k.line([(5.4, .46, -.9), (6.3, .66, -2.1), (7.3, .1, -3.6), (7.7, -1.1, -4.6), (7.6, -2.1, -4.6)], .38, taper=.35),      # from the corner of the eye round the cheekbone
+        k.line([(5.4, .46, -.9)][k.man:] + [(6.3, .66, -2.1), (7.3, .1, -3.6), (7.7, -1.1, -4.6), (7.6, -2.1, -4.6)], .38, taper=.35),      # from the corner of the eye round the cheekbone
         k.line([(4.8, -1.75, -.1), (5.7, -2.15, -1.1), (6.4, -1.7, -2.0), (6.5, -1.1, -2.4)], .30, taper=.4),
         k.line([(5.0, -3.0, -.3), (6.1, -3.35, -1.7), (7.0, -3.1, -3.2)], .29, taper=.45),
         k.line([(5.4, -4.5, -1.1), (6.3, -4.7, -2.7), (6.9, -4.3, -4.2)], .29, taper=.5),
@@ -172,7 +173,7 @@ def coats(k):
     # Tiger: bars in from the sides over cheek, crown and neck, three lines up the brow.
     bars = [(.40, [(0, 2.2, 1.0), (0, 3.8, .1), (0, 5.6, -1.5), (0, 7.2, -5)]), (.46, [(.95, 1.9, 1.1), (1.3, 3.2, .4), (2.3, 4.5, -.8), (3.0, 5.8, -2.8)]),
             (.48, [(2.2, 2.3, .5), (3.2, 3.2, -.3), (4.5, 3.9, -1.9), (5.2, 4.6, -3.4)]), (.38, [(3.8, 2.2, .0), (4.9, 2.6, -1.2), (6.1, 2.7, -3.0)]), (.30, [(.75, 4.9, -.8), (1.3, 5.8, -1.8), (1.6, 6.7, -3.6)]),
-            (.40, [(5.6, .5, -1.0), (6.6, .4, -2.6), (7.6, .5, -4.8), (7.9, 1.0, -6.8)]), (.48, [(5.2, -1.0, -.5), (6.5, -1.4, -2.2), (7.9, -1.2, -4.8), (8.1, -1.8, -7.4)]), (.28, [(6.4, -.4, -2.2), (7.4, -.4, -4.0)]),
+            (.40, [(5.6, .5, -1.0)][k.man:] + [(6.6, .4, -2.6), (7.6, .5, -4.8), (7.9, 1.0, -6.8)]), (.48, [(5.2, -1.0, -.5), (6.5, -1.4, -2.2), (7.9, -1.2, -4.8), (8.1, -1.8, -7.4)]), (.28, [(6.4, -.4, -2.2), (7.4, -.4, -4.0)]),
             (.47, [(4.9, -2.5, -.2), (6.2, -3.1, -1.9), (7.4, -3.0, -4.4), (7.5, -3.6, -7.0)]), (.45, [(5.6, -4.3, -1.6), (6.5, -4.9, -3.4), (6.6, -5.2, -5.6), (6.4, -5.6, -7.4)]), (.36, [(4.6, -6.2, -1.0), (5.2, -6.9, -3.2), (5.0, -7.6, -5.6)])]
     tig = np.maximum.reduce([k.line(q, w, .18, taper=.5, rough=.15) for w, q in bars])
     band = (y - .55 * x) / 2.35 + .22 * noise(k.c, 3, 9)
@@ -225,11 +226,11 @@ def strayed(d, root, px, label):
     return np.where(same, ny * n + nx, home), (r.random(n * n).astype(np.float32) ** 2)[home]
 
 
-def make():
+def make(body):
     p, t, uv, label = L.load()
     d = G.Dots(t, uv)
     c, lab = d.of(p), label[d.tri[d.hit]]
-    k = Skin(c, lab)
+    k = Skin(c, lab, body == "fen_m")
     groom = np.load(A.CACHE / "groom.npz")
     root, faint = strayed(d, groom["root"], groom["px"], label)
     # Long hair would carry a mark a long way from its place and smear it: there less of the edge is the hairs' own.
@@ -242,9 +243,14 @@ def make():
     # Bare rims and lips are not hair.
     for v in out.values():
         v[...] = v * (1 - G.rim(c)[0])
-    np.savez(A.CACHE / "coats.npz", **{n: (d.picture(v) * 255 + .5).astype(np.uint8) for n, v in out.items()})
+    # The pale fur of throat and chest is off-white, a little uneven, and lighter down the middle.
+    soft = k.under * (1 - k.muzzle) * step(np.abs(c[:, 0]) + .8 * k.rough, .5, 4.5)
+    for v in out.values():
+        v[...] = np.where(v > .5, v - (v - .5) * (.12 * k.under + .22 * soft + .10 * k.under * noise(c, 1.3, 61, 2)).clip(0, .5), v)
+    np.savez(A.CACHE / ("coats_%s.npz" % body), **{n: (d.picture(v) * 255 + .5).astype(np.uint8) for n, v in out.items()})
     return d, out
 
 
 if __name__ == "__main__":
-    make()
+    for b in sys.argv[1:] or ("fen_f", "fen_m"):
+        make(b)

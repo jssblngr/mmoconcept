@@ -21,6 +21,9 @@ def cut(c, tint, head):
     r, g, b = tint.T
     pale = (tint.min(1) > .30) & (r - b < .32)
     gone |= pale & ahead & (x < np.interp(y, [-24, -23, -22, -20, -18, -16, -14], [1.95, 1.75, 1.95, 2.95, 3.9, 4.55, 4.9])) & (y > -24.1) & (x > -6.5)
+    # Two tatters of linen at the shoulders, and the rag at the point of the V.
+    gone |= (tint.min(1) > .26) & (g / np.maximum(r, .01) > .68) & (y > -15.4) & (np.abs(x) > 3.3) & (np.abs(x) < 8)
+    gone |= ahead & (x > .8) & (x < 2.45) & (y < -22.1) & (y > -24.6)
     top = (p[tris][..., 1].max(1) - 1.669) * 100
     return gone | ((y > -14.75) | (top > -14.2)) & (np.abs(c[:, 0]) < .10) & (g / np.maximum(r, .01) > .60)
 
