@@ -160,7 +160,7 @@ What the creator hopes to see: ten wisps drifting into town while people are cha
 
 **The Earth's statue.** An old woman in rough stone, sitting, with her hands open and a lap full of dark earth. You come up out of her lap, muddy. She gives you back at the nearest one you have ever touched, so nobody chooses or attunes. Finding a lonely one in the wild is then worth something. It also keeps a newcomer from waking behind Chum's Toll.
 
-**Who refuses one.** Cedarhearth. They cut down her forest, and they'd rather she didn't look at them. It is also the only place in those woods where the Sun reaches the ground, so they are the Sun's people. Fall near there and you wake eight to ten minutes' run away.
+**Who refuses one.** Cedarhearth, out of guilt. They cut down her forest, and they'd rather she didn't look at them. The Sun's zealots near Fort Rostock refuse one out of pride. Fall near Cedarhearth and you wake eight to ten minutes' run away.
 
 **Names. Unfinished, to come back to.** The creator is not set on any. The idea: everybody says the Earth, the Sun and the Moon, and older names turn up in oaths and old books. First tries were **Marl** (dark, rich soil), **Glede** (an old word for a live coal) and **Tally** (he keeps the count). Not checked against other games.
 
@@ -193,21 +193,35 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 ### The creator's direction
 
 1. **A solar ember,** not an ordinary one, to tie healers to the Sun.
-2. **It starts as a special coal.** You get it, or wake it, in Pebblewick by showing the values of a healer: helping others, being selfless, giving of yourself.
+2. **It starts as a special coal,** which wakes when you help people in Pebblewick. The people you help are residents, not players, and the helping is "simple and repeatable".
 3. **Then it has to be lit, in a sun shrine:** a tall building with a glass that gathers the sunlight to one point inside. You lay the coal there for a set time and it becomes a solar ember.
-4. **It is used for healing,** and can't be traded.
+4. **The sun shrine is the lighthouse in Pebblewick, and hardly anybody says so.** Players find it out from the residents they help. The town hides it, because most of Pebblewick doesn't want to be taken for the overzealous followers of the Sun, who live elsewhere on the island. Perhaps a small outpost at Fort Rostock.
+5. **Two people working the glass together** is worth the trouble of building.
+6. **It is used for healing,** and can't be traded.
 
 ### Proposals
 
 **Why coal.** Coal is old sunlight. The Earth took it in long ago, sat on it, and never gave it back. So a lump of coal is the oldest unpaid debt there is, and a healer is somebody who starts paying it.
 
-**Waking the coal.** Sella puts it in your hand at the start, black and cold. It counts only what you can't get back: food, glints or a catch given away, a torch held for somebody in the dark, a bite taken that was meant for another. Not the same person twice, and nothing done for pay. No list and no number. It gets warm in your hand, and a red thread shows in the cracks.
-- *The last one nobody asks for.* Tovin looks after everyone, counts them, and never sits down. "I'll sit down in a minute." "I've told myself I'll sit by a fire tonight like an ordinary person. We'll see." Bring him a cup, and get him to sit. A healer is somebody who notices the one who doesn't ask.
+**Waking the coal.** Sella puts it in your hand at the start, black and cold. One simple thing, again and again: *a resident is missing something, and you bring it.* Each has one such need a day of the world, drawn by lot. They already mutter theirs aloud: "Where did I put the wax?" "Who's moved the short stool?" "Who's had the good rope?" "Whose boots are these?" You listen, look about, and hand it over. The coal gets a little warmer each time, and a red thread shows in the cracks. No list and no number. About five of them, half an hour or so, as long as Varn asks of a Fighter.
+- It stays there afterwards for anybody, for thanks and a bit of gossip.
+- *The last one could be Tovin,* who never asks. "I'll sit down in a minute." Bring him a cup, and he sits.
 
-**The sun shrine is a lighthouse.** By day its great glass gathers the sunlight in. By night it gives the light back, out to sea. It borrows by day and pays at night. It would be the first thing anyone sees from the Marigold, the way home after dark, and the warm glow a wisp steers by. It would take over from the small stone shrine on the green. Cedarhearth, the Sun's people, would have one too.
+**How the secret comes out.** Everyone you help lets one odd thing slip about the lighthouse. Nobody says it outright.
+- Tarn: "It's for the boats. We've not many boats. It's a very good lighthouse."
+- Nib: "I sell them lamp oil. One barrel, four years ago. It's still full."
+- Ula: "The glass looks up. I've drawn it twice. You'd think it would look out."
+- Kest: "Up there polishing at noon. Who cleans a lamp at noon?"
+- Orris: "Warmest floor in town. I left a coat to dry on it once. Lovely coat."
+- Sella: "That? That's the lighthouse." She says it very fast.
 
-**Lighting it takes two.** The glass has to be turned to follow the Sun. Whoever turns it, up on the gallery, can't see the coal. Whoever stands by the coal can't see the Sun. So they call to each other for a few minutes and keep the point of light where it belongs. That keeps the creator's earlier wish that a healer's first step depends on others. Alone, come at noon, when the keeper turns it.
-- *Why not just wait:* the Sun is up for about 52 of every 100 minutes, and clouds come. Standing about is dull, and turning the glass isn't.
+Knowing isn't locked. If a friend has told you, walk straight in, but the coal has to be warm.
+
+**The lighthouse.** By day its glass gathers the sunlight in. By night it gives the light back, out to sea. It borrows by day and pays at night. It would be the first thing anyone sees from the Marigold, the way home after dark, and the warm glow a wisp steers by. *The keeper* could be somebody who left the zealots, and polishes the glass because the glass was never the trouble.
+
+**Lighting it, made buildable.** Two jobs that need no typing. One person is up on the gallery and keeps the glass turned to the Sun. The other is below with the coal, and keeps it in the spot of light, which creeps across the floor. If either slips, it cools. A cloud makes both of them wait. A minute or two is enough. The two flat stones at the lagoon already work this way: two people, two places, at the same time. Alone, the keeper turns the glass for you.
+
+**The followers of the Sun.** They think that a debt should be paid early, and they are very cheerful about it. They sleep without blankets, to give the warmth back. They would gladly help you pay yours. A small outpost outside Fort Rostock suits them: the Paladins are to be trained there, in heavy plate, with the Sun's amber. They refuse the Earth's statue out of pride. The fort itself has one, since that's where people fall.
 
 **It can go out.** When you go to ground your ember goes dark. The coal stays yours, and another healer can light it again from theirs, or the shrine can. So every healer's fire was once part of another's.
 
@@ -217,7 +231,7 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 **Paladins and Blightblades** can't keep an ember alive, but they can wear caught sunlight: **amber**. Clear amber for the Paladin. For the Blightblade the Queen's, which is "warm to the touch" and "something in it still moves". That also answers what the Queen's amber is for, open since 0.49.
 
-**What it does to the lock.** If a coal wakes for anyone who gives, then being a healer is something you show, not something you pick. Varn asks whether you can take it. The coal asks whether you can give.
+**What it does to the lock.** If a coal wakes for anyone who helps, then being a healer is something you show, not something you pick. Varn asks whether you can take it. The coal asks whether you'll help.
 
 **Turned down on the way:** an ordinary ember, lit at Oda's ring and carried home. Also a bead of amber, and an empty hand.
 
@@ -225,6 +239,6 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **[What healers carry](#what-healers-carry):** how the coal wakes, and the shrine.
+3. **[What healers carry](#what-healers-carry):** who the followers of the Sun are, and the lighthouse keeper.
 4. **The lock.** Whether choosing fighter or healer stops being permanent, so that people lean and mix. The creator raised it. *Recommended:* yes, with "you only have two hands" as the limit. It would undo [an earlier decision](vision.md#character-identity).
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
