@@ -1,6 +1,7 @@
 #!/bin/sh
 # Snow, trodden paths and a frozen lake in shared play: a real headless server
 # and two clients in the depth of winter, in disposable storage. About a minute.
+# Run it by itself: a crowded computer skips steps, and that looks like a fault.
 # NETEM="delay_ms jitter_ms loss" sends the clients through tools/netem.py.
 set -eu
 cd "$(dirname "$0")/../game"

@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.59.0. The server uses protocol 50 and should report tile check `0c6bdbd8ccd5`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 15 from then on, so **back up world-data first**: 0.57 and earlier cannot read a traveler saved since 0.58. Keep your world-data folder when updating.
+Update players and host together to 0.59.0. The server uses protocol 51 and should report tile check `b6f69e722c06`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 15 from then on, so **back up world-data first**: 0.57 and earlier cannot read a traveler saved since 0.58. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -303,7 +303,9 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.59.0 build uses protocol 50, so the server and every player must update together. Saves stay at archive 15. It adds seasons and weather, which the server decides for everyone. On its first start it writes `weather.json` in world-data and keeps it in every backup. It holds the number that all the weather follows from, so don’t share it: whoever has it could work out every storm to come. If it is lost, the world simply gets other weather. Nothing needs setting up. `weather` in the server window tells you the season, the sky and how much snow lies.
+The 0.59.0 build uses protocol 51, so the server and every player must update together. Saves stay at archive 15. It adds seasons and weather, which the server decides for everyone. On its first start it writes `weather.json` in world-data and keeps it in every backup. It holds the number that all the weather follows from, so don’t share it: whoever has it could work out every storm to come. If it is lost, the world simply gets other weather. Nothing needs setting up. `weather` in the server window tells you the season, the sky and how much snow lies.
+
+The 0.58.1 build uses protocol 50, so the server and every player must update together. Woods near the farms have changed shape, and trees block the way. Saves stay at archive 15. Nothing needs setting up, and a traveler left where a tree now stands wakes a step beside it.
 
 The 0.58.0 build uses protocol 49 and traveler archive 15, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.57 and earlier refuse a traveler saved by 0.58. New travelers now begin aboard a ship and appear in the world when they step ashore. Travelers you already have stay where they are and keep everything, but look like the nearest of the fourteen painted people. Use `sail NAME` for anyone who would like to choose. Players can no longer change their people with F7.
 

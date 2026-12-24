@@ -4,7 +4,7 @@
 
 **Creator direction.** Months measured by the moon, each with its zodiac figure, as in Clan Lord. The figures stand in the night sky, never explained, for a scholar to work out. Snow north of Saint Jonn's Bridge and not south of it, lying all winter from Crosswind north and on high ground. Snow is slow, slides, and shuts the steepest slopes. Rain is bad for torches and snow isn't. Northern lakes freeze over for a short time. Weather is random, the server's, and the same for everyone. Then: the stars "as accurate as possible" by the hour, month and year; footprints; snow that packs down where people walk; lakes "super slippery with lots of inertia".
 
-**On branch `claude/affectionate-johnson-78l9ct`, not on `main`.** Version `0.59.0`, protocol 50, archive 15, tile check `0c6bdbd8ccd5`. Host and players update together. Saves don't change.
+**On branch `claude/affectionate-johnson-78l9ct`, not on `main`.** Version `0.59.0`, protocol 51, archive 15, tile check `b6f69e722c06`. Host and players update together. Saves don't change.
 
 ![Autumn, a snowstorm by Cedarhearth, a path trodden in the snow, and the first midnight of winter](art/seasons.jpg)
 
@@ -42,6 +42,32 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 [Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.58.1 · Woods without a ruler · 24 December
+
+**Creator direction.** "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins."
+
+**On `main` for playtest** since 24 December, at the creator's word. Version `0.58.1`, protocol 50, tile check `b6f69e722c06`, archive still 15. **Host and players update together,** because trees block the way. It includes the blows and the passage below. Saves carry forward, and nobody wakes inside a tree.
+
+![Both old lines from above, before and after](art/forest-edges.jpg)
+
+- **Both lines are gone:** east 2688, from the southern woods to the North Road, and north 1728, below South Farms. The woods cross in tongues, draw back into bays, and break up into copses and glades. The other sides of the old land got the same treatment.
+- **The leaf litter follows the trees.** It used to stop short of the line too.
+- **Nothing else moved.** No tree was taken out of the older land, only added. Dens, residents, roads, signposts, lakes and the timber road are as they were.
+- **The land east of North Farms is woodier.** The frontier always had a spruce wood there. Only its eastern edge was showing.
+- **The [travel map](world-map.md) is redrawn,** and every running time on it stayed the same.
+- **Orris and Ula say M for the map.** They still said N, which has put you back aboard the ship since 0.58.
+
+**Mac playtest route (about 6 minutes, solo).** **F3** shows position and frame rate, **K** keeps creatures from hurting you.
+1. In GitHub Desktop choose `main`, fetch and pull. Open Godot, let the import finish and press **F5**.
+2. Press **F9** and choose **The Southern Forest**. Walk due north for a minute, past North 1728. Can you tell where the line was?
+3. **F9**, The Southern Forest again. Follow the footpath east, then north to the South Road. It runs along both old lines. Watch the frame rate near (2420, 1730), the busiest of the places that changed.
+4. Cross the road and keep north to (2688, 3300), where the wall of trees was plainest.
+5. Buy a map from Ula, on the shore by the West Pier (four glints), and read what she says. Then press **M**.
+
+**To judge.** Does any edge still look drawn? Is there now too much wood, or too little open ground, east of the farms?
+
+[How it works](technical-architecture.md#048--the-open-frontier) · [Checks](playtesting.md#0581--woods-without-a-ruler)
 
 ## Blows that land · 23 December
 

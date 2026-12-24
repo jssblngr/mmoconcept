@@ -31,6 +31,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.54 · hive | Going from the entrance into the hive, and between its floors, the whole screen went black with a torch lit: "disorienting and confusing. I thought it was a bug." The next floor is now drawn through every doorway. |
 | 0.58 · first ship | "It feels like a lot is cramped together in the current build." The ship was enlarged and the stores moved to an open hold below. Not yet seen by the creator. |
 | 0.58 · combat | "Currently every swing sounds like it wiffs and misses." Asked for a sound of the weapon connecting and a blood splatter. A hit has its own sound, blood and a flinch now. Not yet heard or seen by the creator. |
+| 0.58 · forest edges | "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins." The woods cross both lines raggedly since 0.58.1. Not yet seen by the creator. |
 
 ## Automated baseline
 
@@ -1338,21 +1339,23 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 ## 0.59 · Seasons and weather
 
-**Change.** Calendar, turning sky, weather, snow, ice, trodden paths, torches in rain, cloud shadows. Protocol 50. [Status](project-status.md#059--seasons-weather-and-the-turning-sky--24-december)
+**Change.** Calendar, turning sky, weather, snow, ice, trodden paths, torches in rain, cloud shadows. Protocol 51. [Status](project-status.md#059--seasons-weather-and-the-turning-sky--24-december)
 
 **New checks.**
 
 | Run | What it covers |
 | --- | --- |
 | `tests/weather.gd`, from `game/` as the others | **Sky:** the pole stands still, 15° an hour, about 1° a night, a figure a month, exactly back after 1, 3 and 40 years, all twelve upright at midnight on their first night. **Climate:** twelve winters in three worlds; no snow south of the bridge or in summer, snow for three quarters of winter or more at Crosswind, Talon Bend and Keg Lake never bearing. **Walking:** deeper is slower, slides, shut slopes, ice, thaw, paths. **Sharing:** a client holds the server's bytes exactly, and bad bytes change nothing. Shader and world use the same numbers |
-| `sh tools/snow.sh` | A real server and two real clients in winter. One treads a path and the other has it. In snow and over ice, clients were put right by 8 mm at most |
+| `sh tools/snow.sh` | A real server and two real clients in winter. One treads a path and the other has it. In snow and over ice, clients were put right by 8 mm at most. Run it by itself: on a crowded computer steps are skipped, and each costs 7 cm on ice, or 11 on grass |
 | `sh tools/online.sh`, extended | Two players are told the same weather byte for byte. It follows from the number on the server's disk, survives a restart, and that number is never sent. A client that sends weather changes nothing |
 
 **Measured over 18 winters.** Days of snow at Cedarhearth: 17 to 97, in 3 to 11 spells. At Crosswind: 94 to 162. Lakes that bear at Crosswind: 24 to 50 days, 1.7 to 3.5 real ones. Winters had 5 to 25 storms, summers 8 to 21 spells of rain.
 
-**Nobody gets stuck.** On a 3 m grid over the snow country that can be walked today, about a million cells, every place that can be reached in deep snow can also be left. About 26 steep cells can't be climbed to.
+**Nobody gets stuck.** On a 3 m grid over the snow country that can be walked today, about a million cells, every place that can be reached in deep snow can also be left. About 35 steep cells can't be climbed to. Measured with the woods of 0.58.1.
 
 **Linux, Godot 4.7.2, isolated saves.** 0 failures in the seven gameplay suites, `weather`, accounts, sharing, select, respawn, wire, night, water, pace, landmarks, content, chunking, system, lagoon, leaks, ways, wild, creatures, folk, roads, toll, archery, blows, care, balance, danger, departure, doorway, facing, hands, felling, forge, fishing, voyage, tavern, teachers, training, untraining, moonstone, muse, granary, group, hearths, hive, hive_fights, identity, landscape, mayors_house, outlook, raising, satchel, signs, smooth, delivery, fauna_art, workshop and `audio/trace.gd`, and in `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The seeded replay plays out as before.
+
+All of that was run again after 0.58.1 was merged in, except `fishing`, `select` and `audio/trace.gd`.
 
 **Failing as on `main`, with the same lines:** `relief` (18), `walls` (5), `west` (1,682) and `expedition` (9). They describe retired maps.
 
@@ -1361,6 +1364,64 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 **Looked at in renders** (software drawing): autumn and bare woods, rain in town, snow at Cedarhearth and the logging camp, a snowstorm, cloud shadows, a frozen Talon Bend, a torch in rain and in snow, one line of prints and a trodden path, the sky at midnight and two hours later, the W panel. To make more, run `tests/weather_views.gd`; its first lines say how.
 
 **Needs the Mac.** The frame rate in a snowstorm and in a snowy settlement. How snow, ice and paths feel. Every new sound: none has been heard. The figures in the sky on a real screen.
+
+## 0.58.1 · Woods without a ruler
+
+**Change.** Woods cross the border of the 0.42 land instead of ending on it, and three speeches name the right key for the map. Version 0.58.1, protocol 50, tile check `b6f69e722c06`. [Status](project-status.md#0581--woods-without-a-ruler--24-december) · [How it works](technical-architecture.md#048--the-open-frontier).
+
+**The generator was checked first.** On unchanged source it gave back all 934 tiles but `7_20`, which differs only in how its parts are numbered and was left as committed. After the change 119 tiles differ, and in the baked ones only trunks and stones do: ground, heights, dens and residents are identical. 8,482 things were added and 3,506 taken out, all of those on the frontier's side.
+
+**Obstacles within 48 m of each line,** from the game's own collision, shore left out:
+
+| East 2688, west side / east side | Before | After |
+| --- | --- | --- |
+| Row 9 (north 1728) | 13 / 74 | 147 / 141 |
+| Row 10 | 8 / 148 | 77 / 32 |
+| Row 11 | 10 / 60 | 94 / 88 |
+| Row 15 (north 2880) | 13 / 95 | 15 / 46 |
+| Row 16 | 11 / 109 | 111 / 154 |
+| Row 17 | 12 / 201 | 67 / 106 |
+| Row 18 | 12 / 166 | 127 / 160 |
+| Row 19 | 9 / 100 | 78 / 94 |
+| Row 20 | 5 / 70 | 64 / 35 |
+| Row 22 (north 4224) | 14 / 77 | 73 / 21 |
+| Row 23 | 8 / 127 | 161 / 110 |
+| Row 24 | 1 / 61 | 106 / 99 |
+
+| North 1728, south side / north side | Before | After |
+| --- | --- | --- |
+| Column 6 (east 1152) | 148 / 10 | 29 / 12 |
+| Column 7 | 101 / 9 | 19 / 13 |
+| Column 8 | 123 / 16 | 163 / 112 |
+| Column 9 | 142 / 17 | 188 / 216 |
+| Column 10 | 175 / 12 | 190 / 174 |
+| Column 11 | 196 / 8 | 159 / 106 |
+| Column 12 | 142 / 28 | 70 / 155 |
+| Column 13 | 189 / 5 | 156 / 142 |
+
+The other borders of that land, at north 5184, east 2112 and north 6528, had no wall of trees. Their thinner heather and single trees are blended too.
+
+**Linux, Godot 4.7.2, isolated saves, 0 failures before and after:** route, combat, traveler, hunt, replay, settlement, respawn, content, chunking, roads, signs, wild, creatures, landmarks, landscape, atlas, `tools/life.sh`, `tools/shared.sh` and `tools/online.sh`. The seeded replay still matches. **After only, 0 failures:** accounts, sharing, select, wire, ways, water, night, outlook, folk, system, voyage and leaks. `reach.py` finds all 1,772 markers within reach. A traveller saved on any of 3,450 trunks near the border woke within 2.3 m of it. `relief`, `walls`, `west` and `expedition` were already failing and were not run.
+
+**Looked at in real renders** (software drawing, not the Mac), before and after: 15 places at play zoom along both lines and [both lines from above](art/forest-edges.jpg).
+
+**Cost at play zoom, zoom 22, noon, software renderer.** Draws and thousands of primitives:
+
+| Place | Before | After |
+| --- | ---: | ---: |
+| In the southern wood, unchanged, (2980, 1540) | 168 · 846 | 168 · 846 |
+| On the south line, (2420, 1730) | 111 · 425 | 161 · 570 |
+| On the south line, (1720, 1732) | 104 · 329 | 152 · 625 |
+| New wood by the South Road, (2620, 2100) | 84 · 224 | 158 · 534 |
+| Where the lines meet, (2700, 1780) | 94 · 284 | 143 · 622 |
+| The plainest place on the east line, (2688, 3300) | 103 · 507 | 122 · 392 |
+| New spruce, east of North Farms, (2686, 4540) | 90 · 255 | 131 · 332 |
+| On the south line, now a meadow, (1240, 1722) | 102 · 384 | 83 · 226 |
+| Middle of all 22 views | 104 · 407 | 140 · 552 |
+
+The heaviest view is the same one as before and costs the same. New wood costs what the wood beside it already did.
+
+**Needs the Mac.** Frame rate at the busiest places above, and whether the edges look natural to the creator. [Route](project-status.md#0581--woods-without-a-ruler--24-december).
 
 ## Blows that land
 

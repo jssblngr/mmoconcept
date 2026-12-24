@@ -319,7 +319,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 ## 0.59 · Seasons and weather
 
-Protocol 50, archive 15. Nothing about weather is in a traveller's save.
+Protocol 51, archive 15. Nothing about weather is in a traveller's save.
 
 | File | Role |
 | --- | --- |
@@ -493,6 +493,8 @@ Solo play has no draw: the amber lies in the traveller's own bundle.
 **Protocol 21 on its branch, 47 since [0.56](#056--one-world).** The snapshot carries new poses for the new creatures, and a traveller's own view lists the gates open to them, beside the hidden ways they know. `gates` is a new list in each baked tile.
 
 **How the land is made.** [frontier.py](../tools/penobay/frontier.py) holds the outlines: lakes, rivers, roads, settlements and what country each place is. [places.py](../tools/penobay/places.py) builds what people made. [wilds.py](../tools/penobay/wilds.py) puts animals in the right country and plants the woods round them. `build_world.py --force` writes all 934 tiles (about 90 seconds), then `rebake.gd` bakes them (about 80). Then run [reach.py](../tools/penobay/reach.py) (3 seconds): it floods the finished map from the font and names any resident, spring, den or landmark nobody could walk to. Something placed exactly on a tile seam is moved half a metre inside; before that it was silently lost, and Cedarhearth's spring was.
+
+**Where the first corner meets the frontier (0.58.1).** The land of 0.42 is planted by its own rule and the rest by region. `blend()` in frontier.py says how far the region's woods reach over that border. Its depth wanders by hundreds of metres, so that it is not a second line. `grow()` then adds to the older land without moving a tree there, and thins or fills the frontier's side. The dice of each tile are its own, so tiles away from the border come out exactly the same. `biome.png` reads the same function, so the forest floor, the undergrowth and the falling leaves agree with the trees. **Generating gives back every committed tile but one:** `7_20`, Pebblewick, was last saved by hand and differs only in how it numbers its parts. Restore it with Git after `--force`.
 
 **A thousand trees, a few numbers.** Trees are not scene nodes. Each tile has one [Stand](../game/world/pieces/stand.gd) with a row of numbers for each tree. It draws them in batches, thins them with distance and gives each a trunk to walk round.
 

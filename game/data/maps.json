@@ -12,7 +12,7 @@
 			"note": "Drawn on the back of a bill. The ring is from a mug.",
 			"color": "#6fa04a",
 			"given_by": "host",
-			"handed": "And take this. It’s {ryebarrow}, on the back of a bill. The ring is from a mug. It isn’t a lake. Press N to look at it."
+			"handed": "And take this. It’s {ryebarrow}, on the back of a bill. The ring is from a mug. It isn’t a lake. Press M to look at it."
 		},
 		"south_farms": {
 			"title": "Map of South Farms",
@@ -20,7 +20,7 @@
 			"color": "#a8553a",
 			"seller": "reed",
 			"price": 4,
-			"handed": "{sorrelmead}. I walked every lane of it and was shouted at in most. Press N to unfold it."
+			"handed": "{sorrelmead}. I walked every lane of it and was shouted at in most. Press M to unfold it."
 		},
 		"moonpool": {
 			"title": "Map of the North Beach",
@@ -28,7 +28,7 @@
 			"color": "#3f7fa6",
 			"seller": "reed",
 			"price": 8,
-			"handed": "{north_beach}, all the way up to {moonpool}. I drew it with sea water, so it’s a little damp at high tide. Press N to unfold it."
+			"handed": "{north_beach}, all the way up to {moonpool}. I drew it with sea water, so it’s a little damp at high tide. Press M to unfold it."
 		}
 	},
 	"labels": [
