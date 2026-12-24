@@ -154,7 +154,7 @@ What the creator hopes to see: ten wisps drifting into town while people are cha
 - *A settlement you've never been to has no glow,* even if it's the nearest. You can't dream of it. So it pays to walk in at the gate when you pass, and touch the statue.
 - *Travellers from before the squares were kept* have no past. They need a fair start, for example the roads on the maps they own.
 
-**Lost souls beyond the marsh.** Today's wisps keep within 46 metres of one spot, in the marsh, at night. Anywhere else a small light would always be a person. A few should drift further, along the edge of the Blackspruce above all. Brannoch: "the crews in the Blackspruce stopped coming back for supper." Those are the crews.
+**Lost souls beyond the marsh.** Today's wisps keep within 46 metres of one spot, in the marsh, at night. Anywhere else a small light would always be a person. A few should drift further, along the edge of the Blackspruce above all. Brannoch: "the crews in the Blackspruce stopped coming back for supper." Those are the crews, and perhaps [the Sun's own knights](#the-suns-followers).
 
 **How a fall gets deeper.** Today it gets worse by 4 a minute, up to 60, so a light fall is as deep as it can be after 12 minutes. *Proposal:* as today for the first two minutes, so that a healer in the fight still has to hurry, and then ten times slower. A light fall of 14 is then 27 after a quarter of an hour, 45 after an hour, and 60 after two. It should be the same whether or not you leave your body, or everyone would get up as a wisp at once just to slow it. A new healer reaches 14, one with all of Hesk's Raising about 54, and several together reach deeper.
 
@@ -238,7 +238,7 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 **Lighting it, made buildable.** Two jobs that need no typing. One person is up on the gallery and keeps the glass turned to the Sun. The other is below with the coal, and keeps it in the spot of light, which creeps across the floor. If either slips, it cools. A cloud makes both of them wait. A minute or two is enough. The two flat stones at the lagoon already work this way: two people, two places, at the same time. Alone, the keeper turns the glass for you.
 
-**The followers of the Sun.** They think that a debt should be paid early, and they are very cheerful about it. They sleep without blankets, to give the warmth back. They would gladly help you pay yours. A small outpost outside Fort Rostock suits them: the Paladins are to be trained there, in heavy plate, with the Sun's amber. They refuse the Earth's statue out of pride. The fort itself has one, since that's where people fall.
+**The followers of the Sun** have [a section of their own](#the-suns-followers).
 
 **Lighting it again.** The coal stays yours and stays awake. Being raised doesn't put it out, only going to ground does. Until it burns again you can't heal.
 - *Another healer* can light it from theirs, anywhere and at any hour. So every healer's fire was once part of another's, and two healers travel more safely than one.
@@ -368,6 +368,50 @@ It also stops every fighter from carrying an ember instead of bringing a healer.
 
 Figures use today's rank costs, six fighting skills and five healing ones, and the hours in [the projection](economy.md#ranks-over-years-of-play) for a regular three. The places on the map are a first guess.
 
+## The Sun's followers
+
+### The creator's direction
+
+1. **Funny and harmless at first glance.** "But the deeper you learn about them, the more unsettling they become - like most fanatics."
+2. **Paladins rely on them.**
+3. **They may be the main force that makes soldiers and knights,** who venture into the Blackspruce, towards the mountains and further inland.
+4. **Most of Pebblewick doesn't want to be linked with them,** and so nobody there says what the lighthouse is.
+
+### Proposals
+
+*Working name: the **Early Risers**. It's a joke at first. They get up before dawn and clap when the Sun appears. Later you learn that what they do early is pay.*
+
+**What they believe.** Your warmth is on loan from the Sun. Everybody else gives it back a little every evening, and the rest when they die. The Early Risers think that's rude. They'd like to give it all back now, and they'd love to help you do the same.
+
+**Why they go inland.** The Sun comes up behind the mountains, on the far side of the Blackspruce. So that's where she lives, and somebody ought to go and hand it back at the door. In between lies the darkest forest on the island, full of trees that take her light and keep it. Nobody has ever come back from the mountains. "Well, no," they say, delighted. "Would you?"
+
+**Four layers, each a little colder than the last**
+
+| | What you notice |
+| --- | --- |
+| **At first glance** | They sleep without blankets. They won't take tea, since then they'd owe you. They give things away and are thrilled about it. They're the nicest people on the island |
+| **After a while** | Their hands are cold. There's nobody old among them. They say "paid up" where others say "died", and they say it smiling |
+| **When you look closer** | Behind the outpost some of them sit in a row, facing east, in the frost, in their shirts. They don't shiver. "They're nearly paid up. Don't they look well? Don't put anything round them, please" |
+| **At the bottom** | They refuse the Earth's statue, so their fallen have nowhere to come back to. **The lost souls drifting along the Blackspruce are their own knights.** They follow you and shy away again because they've forgotten what they wanted. And the outpost knows |
+
+**What they do with Paladins.** Everybody on the island asks a price. The Early Risers don't. Plate, amber, training: "Oh, we don't *lend*." In a world where all things are on loan that should be the first warning. Then come small favours: leave your blanket here, give up your supper, stand the dawn watch, don't let the healer fuss. None of it is unreasonable. It's only that each is a little more than the last.
+- **A Paladin needn't believe a word of it.** You can take the plate and keep your blanket. They're never angry. They're disappointed, warmly.
+- **One of them has doubts,** an old knight, the only old one there. *Working name Osric.* He sleeps with a blanket and asks you not to mention it. He's the one who trains you well enough to come home.
+
+**Healers aren't theirs,** though both belong to the Sun. A healer keeps people warm and here. To an Early Riser that only makes the debt longer: "You had him so nearly paid up, dear." Raise one of them and they thank you very politely, and are sad all day.
+
+**The free lights.** The one in Pebblewick's lighthouse is the first. They'd like to give one to every settlement, for nothing. No more dark, isn't that kind? But the Moon lends dreams, and he only comes round at night. Cobb gets up in the night and stands looking at the lamp. He thinks it's his knees. *He hasn't had a dream since they put it in.* That can be the long story between the Sun's followers and the scholars, and nobody needs to see it coming.
+
+**What others say**
+- A soldier at the fort: "They go in singing. We count them. We've stopped telling them the number."
+- Marra: "They bring the cup back washed, and full. I've never felt so insulted."
+- An Early Riser at the door: "Come in, come in! It's just as cold inside!"
+- Another, at a wisp: "Ooh, look. Somebody's lamp." And then she goes indoors rather quickly.
+
+**Where.** Just outside the east gate of Fort Rostock, the last roof before the trees. The fort is for people who mean to come back. The outpost isn't.
+
+**What to take care of.** They are never stupid, never cruel and never shout. Nobody explains them. Each layer is something you see or overhear, not a speech. It must stay possible to like them.
+
 ## Who notices how you lean
 
 *The creator's direction, 24 December: training more fully towards one side changes what some residents say, those who pay attention to the shrines. "A moon shrine attendant might comment about how bright and bolsterous you are as a pure healer." The lines below are drafts. Nothing is built.*
@@ -393,6 +437,6 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **[What healers carry](#what-healers-carry):** who the followers of the Sun are.
+3. **[The Sun's followers](#the-suns-followers):** whether the lost souls are their knights, the free lights, and their name.
 4. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
