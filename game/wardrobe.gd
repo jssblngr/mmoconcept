@@ -850,6 +850,8 @@ func record() -> Dictionary:
 		data["moon"] = moon
 	if walks.tiles:
 		data["walks"] = walks.text()
+	if walks.found:
+		data["found"] = walks.found
 	return data
 
 # Words for how far a set of materials has gone, in ledger order (0.40).
@@ -1021,7 +1023,7 @@ func restore_record(data):
 	for id in let_slip if let_slip is Dictionary else {}:
 		if id is String and (let_slip[id] is float or let_slip[id] is int) and slips.size()<64:
 			slips[id] = clampi(int(let_slip[id]),0,999)
-	walks.read(data.get("walks",""))
+	walks.read(data.get("walks",""),data.get("found",0))
 	var out = data.get("dark",false)
 	dark = profession=="Healer" and out is bool and out
 	moon = Moonlight.read(data.get("moon"))

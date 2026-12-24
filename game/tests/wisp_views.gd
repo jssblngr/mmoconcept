@@ -36,6 +36,8 @@ func run():
 			["far_night",23.0,road+Vector2(300,60),road,"all"],
 			["town_own_night",22.0,road,square+Vector2(-6,-6),"all"],["town_own_day",13.0,road,square+Vector2(-6,-6),"all"],
 			["edge_night",23.0,road+Vector2(0,-200),road,"lane"],["edge_day",13.0,road+Vector2(0,-200),road,"lane"],
+			["ways_night",23.0,Vector2(3000,4000),Vector2(3000,4010),"roads"],["ways_day",13.0,Vector2(3000,4000),Vector2(3000,4010),"roads"],
+			["shore_day",13.0,Vector2(1440,5990),Vector2(1452,6014),"all"],
 			["home_night",22.0,road,road+Vector2(-13,10),"all",.35]]:
 		if not wanted(shot[0]):
 			continue
@@ -45,11 +47,19 @@ func run():
 		for x in range(-40,41):
 			for y in range(-40,41):
 				if shot[4]=="all" or Walks.square(shot[3]).x==Walks.square(shot[3]).x+x:
-					scene.book.walks.tread(shot[3]+Vector2(x,y)*32)
+					scene.book.walks.add(Walks.square(shot[3])+Vector2i(x,y))
+		if shot[4]=="roads":
+			for haven in scene.drift.Wisp.DATA.havens:
+				var p: Vector2 = shot[2]
+				while p!=haven:
+					p = p.move_toward(haven,3)
+					scene.book.walks.tread(p)
 		place(shot[2])
 		scene.drift.down = 9.0
 		scene.drift.ask()
 		scene.drift.own.point = shot[3]
+		scene.drift.own.way.spread(1000000)
+		scene.drift.own.way.advance()
 		if shot[4]=="lane":
 			scene.drift.own.point.x = (Walks.square(shot[3]).x+.72)*32
 		at = scene.drift.own.point

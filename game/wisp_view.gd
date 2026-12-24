@@ -14,6 +14,7 @@ const Clock = preload("res://clock.gd")
 const WARMS := 24
 const FINE := 8               # points of the map of known ground to a square
 const LONG := 24.0            # metres of the thread that are drawn
+const GLOW := 17.0            # metres off that the glow of a settlement hangs
 const SEGMENTS := 72
 const MOTES := 34
 const MIST := 100             # drawn after everything else,
@@ -42,6 +43,7 @@ var _was = null
 var _mid := Vector2i(1<<30,0)
 var _bits := PackedByteArray()
 var _map: ImageTexture
+var _calls := {}              # settlement -> [direction, how bright], easing
 var _lit := []                # the lamps near enough to show
 var _clock := 1.0
 var _time := 0.0
@@ -66,7 +68,7 @@ func ask():
 		coast.net.send("wisp","","off" if out() else "on")
 	elif not out():
 		own = Wisp.new(coast.motion.point,coast.motion.storey,coast.book.walks)
-		own.landed = Wisp.been_over(coast.book.walks)
+		own.look_for_help(coast.motion.map)
 		coast.motion.storey = 0
 		coast.fight.log_event(Wisp.WORDS.risen)
 	elif own.at_home():
@@ -217,6 +219,7 @@ func rise():
 	mist.visible = true
 	thread.visible = true
 	home = 0.0
+	_calls.clear()
 	amount = maxf(amount,.01)
 	_mid = Vector2i(1<<30,0)
 	above(glim)
@@ -336,7 +339,30 @@ func draw(dt: float):
 	look.set_shader_parameter("warms",warm.size())
 	warm.resize(WARMS)
 	look.set_shader_parameter("warm",warm)
+	call_out(at,dt,look)
 	wind(at)
+
+# A warm glow in the mist for each settlement they have been to, the nearest one
+# the brightest, on the way they know (wisp_way.gd).
+func call_out(at: Vector3,dt: float,look: ShaderMaterial):
+	var told := {}
+	for g in light.glows:
+		told[g[0]] = g
+		if not _calls.has(g[0]):
+			_calls[g[0]] = [g[1],0.0]
+	var out_ := PackedVector4Array()
+	for id in _calls.keys():
+		var c: Array = _calls[id]
+		if told.has(id):
+			c[0] = Vector2.from_angle(lerp_angle(c[0].angle(),told[id][1].angle(),1.0-exp(-dt*2.2)))
+		c[1] = move_toward(c[1],told[id][2] if told.has(id) else 0.0,dt*.5)
+		if c[1]<=0 and not told.has(id):
+			_calls.erase(id)
+			continue
+		out_.append(Vector4(at.x+c[0].x*GLOW,-at.z+c[0].y*GLOW,c[1]*(.86+.14*sin(_time*1.3+id*2.1)),0))
+	look.set_shader_parameter("calls",mini(out_.size(),8))
+	out_.resize(8)
+	look.set_shader_parameter("calling",out_)
 
 # The ground its owner knows, round about, as the mist reads it.
 func chart(look: ShaderMaterial):
@@ -354,6 +380,7 @@ func chart(look: ShaderMaterial):
 		var i: int = y*Wisp.WIDE+x
 		return bits[i>>3]>>(i&7)&1==1
 	var step := Walks.SIDE/FINE
+	var close := range(Walks.UNFOUND.size()).filter(func(i): return light.walks.found>>i&1==0 and Vector2(Walks.UNFOUND[i].x,Walks.UNFOUND[i].y).distance_to(light.point)<Walks.UNFOUND[i].z+200)
 	for sy in Wisp.WIDE:
 		for sx in Wisp.WIDE:
 			if not known.call(sx,sy):
@@ -367,6 +394,10 @@ func chart(look: ShaderMaterial):
 				for fx in FINE:
 					var p := (Vector2(fx,fy)+Vector2(.5,.5))*step
 					var near := 12.0
+					var there := Vector2(mid+Vector2i(sx-Wisp.ROUND,sy-Wisp.ROUND))*Walks.SIDE+p
+					for i in close:
+						var o: Vector3 = Walks.UNFOUND[i]
+						near = clampf(there.distance_to(Vector2(o.x,o.y))-minf(o.z,light.home.distance_to(Vector2(o.x,o.y))),0,near)
 					for s: Vector2 in shut:
 						var gap := Vector2(0.0 if s.x==0 else p.x if s.x<0 else Walks.SIDE-p.x,0.0 if s.y==0 else p.y if s.y<0 else Walks.SIDE-p.y)
 						near = minf(near,gap.length())
@@ -409,7 +440,7 @@ func people(at: Vector3) -> Array:
 
 # The rule the server keeps online (wisp.gd veil), for solo play.
 func shows(p: Vector2) -> bool:
-	return not out() or p.distance_squared_to(light.point)<=Wisp.DATA.sees*Wisp.DATA.sees and light.open(Walks.square(p))
+	return not out() or p.distance_squared_to(light.point)<=Wisp.DATA.sees*Wisp.DATA.sees and light.may(p)
 
 # ------------------------------------------------------------ the thread
 

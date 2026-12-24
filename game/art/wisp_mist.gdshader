@@ -16,6 +16,9 @@ uniform float opened = 0.;   // metres round the body that have cleared again
 uniform float gold : hint_range(0., 1.) = 0.;
 uniform vec4 warm[24];       // where, and how much
 uniform int warms = 0;
+uniform vec4 calling[8];     // a settlement: east, north, how bright
+uniform int calls = 0;
+uniform vec3 hearth : source_color = vec3(1., .66, .36);
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 1., 1.);
@@ -51,7 +54,9 @@ void fragment() {
 	vec2 uv = vec2(p.x - box.x, box.y - p.y) / box.z;
 	float mine = texture(known, uv).r;
 	float bank = 1. - smoothstep(.0, .85, mine + (wave - .5) * .5 * step(.001, mine));
-	veil = max(veil, bank * .992);
+	// Where nothing was drawn to tell how far off it is, there is nothing.
+	bank = max(bank, smoothstep(55., 80., away));
+	veil = max(veil, bank * .997);
 	vec3 mist = mix(thin, thick, clamp(wave * .55 + bank * .65, 0., 1.));
 	float glow = 0.;
 	float shows = 0.;
@@ -66,6 +71,17 @@ void fragment() {
 	glow = min(glow, 1.) * (1. - bank);
 	veil *= 1. - .80 * min(shows, 1.) * (1. - bank);
 	mist = mix(mist, fire, glow * .80);
+	float far_glow = 0.;
+	for (int i = 0; i < calls; i++) {
+		vec2 c = vec2(calling[i].x, -calling[i].y) - at.xz;
+		vec2 line = normalize(c);
+		// Long towards the place and narrow across, as a light at the end of a lane.
+		vec2 d = vec2(dot(off - c, line), dot(off - c, vec2(-line.y, line.x)));
+		far_glow += calling[i].z * exp(-(max(d.x, 0.) * max(d.x, 0.) / 160. + min(d.x, 0.) * min(d.x, 0.) / 60. + d.y * d.y / 34.)) * (.75 + .5 * wave);
+	}
+	far_glow = min(far_glow, 1.);
+	mist = mix(mist, hearth, far_glow * .62);
+	veil = max(veil, far_glow * .80);
 	// Home again: warmth goes out from the body and the mist with it.
 	float rim = opened > 0. ? exp(-pow((away - opened) / 9., 2.)) : 0.;
 	veil *= opened > 0. ? smoothstep(opened - 9., opened + 8., away) : 1.;

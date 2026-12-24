@@ -111,6 +111,8 @@ func accept(f,frame,who) -> bool:
 		light.home = wisps.own[0]
 		light.level = wisps.own[1]
 		Wisp.learn(light.walks,row[0],wisps.own[2])
+		light.glows = wisps.own[3]
+		light.walks.found = wisps.own[4]
 		light.point = row[0]
 		light.velocity = row[1]
 	else:

@@ -50,6 +50,7 @@ func run():
 	predicted()
 	hive()
 	islet()
+	help()
 	crowd()
 	await alone()
 	print("Wisp failures ",failures)
@@ -467,7 +468,11 @@ func islet():
 		if shore.knows_square(Walks.square(Vector2(c))):
 			both[Walks.square(Vector2(c))] = true
 	check(both.size()>=2,"squares lie on both sides of the water (%d)" % both.size())
-	check(not Wisp.been_over(shore),"none of that is being there")
+	for e in range(1340,1560,2):
+		for n in range(5980,6034,2):
+			if not isle.has(Vector2i(e,n)) and (dry.call(Vector2(e,n)) or absf(e-1440)<2.1):
+				shore.tread(Vector2(e,n))
+	check(shore.found==0,"none of that is being there")
 	for hour in [13.0,0.5]:
 		w.clock.hour = hour
 		w.habitat.motion.map.open_sites["lagoon"] = hour<1
@@ -483,15 +488,15 @@ func islet():
 				var target := Vector2(1350+fposmod(i*37.0,190.0),6120)
 				w.steer(a,a.sequence+1,a.light.point.direction_to(target) if i%600<450 else a.light.point.direction_to(target).rotated(PI),true)
 				w.step()
-				on += int(isle.has(Vector2i(a.light.point.round())) or a.light.point.y>6034)
+				on += int(isle.has(Vector2i(a.light.point.round())))
 				if i%50==0:
 					var told := read(a)
 					var mid := Walks.square(told[1].Mara[0])
 					var bits: PackedByteArray = told[14].own[2]
 					for k in 49:
-						if bits[k>>3]>>(k&7)&1 and mid.y+k/7-3>=188:
+						if bits[k>>3]>>(k&7)&1 and mid.y+k/7-3>188:
 							shown += 1
-					shown += told[8].filter(func(r): return isle.has(Vector2i(r[1].round()))).size()+int(told[6])
+					shown += told[8].filter(func(r): return isle.has(Vector2i(r[1].round()))).size()+int(told[6])+told[14].own[4]
 			check(on==0,"never on the islet from %s at %d (%d)" % [body,hour,on])
 			check(shown==0,"nor told of a square of it, a soul on it or the way (%d)" % shown)
 			# And they can always get away from there.
@@ -502,10 +507,11 @@ func islet():
 			raised(a)
 	w.habitat.motion.map.open_sites.erase("lagoon")
 	# Somebody who has been there.
-	for n in range(6034,6124,4):
-		shore.add(Walks.square(Vector2(1440,n)))
-	check(Wisp.been_over(shore),"over there, once")
+	for n in range(6000,6124):
+		shore.tread(Vector2(1440,n))
+	check(shore.found==1,"over there, once")
 	a.book.walks.tiles = shore.tiles.duplicate()
+	a.book.walks.found = shore.found
 	w.clock.hour = 13.0
 	a.fight.motion.point = Vector2(1440,5990)
 	fall(a)
@@ -515,6 +521,92 @@ func islet():
 		w.step()
 	check(a.light.point.distance_to(Vector2(1440,6110))<8,"back to Pip by day, over the water")
 	raised(a)
+	# The cove under the cliff on the south shore, from the top of it.
+	a.book.walks.found = 0
+	a.book.walks.read("")
+	for e in range(860,980,2):
+		for n in range(1960,2003,2):
+			if dry.call(Vector2(e,n)):
+				a.book.walks.tread(Vector2(e,n))
+	check(a.book.walks.found==0 and a.book.walks.knows(Vector2(912,2012)),"the cliff shares a square with the cove")
+	a.fight.motion.point = Vector2(910,1990)
+	fall(a)
+	a.fight.motion.point = Vector2(910,1990)
+	act(a,"wisp","","on")
+	var inside := 0
+	for i in 900:
+		w.steer(a,a.sequence+1,a.light.point.direction_to(Vector2(900+i%60,2038)),true)
+		w.step()
+		inside += int(a.light.point.distance_to(Vector2(913,2037))<33.9)
+	check(inside==0 and read(a)[8].is_empty(),"and shows neither it nor who lives there")
+	raised(a)
+	a.book.walks.tread(Vector2(912,2030))
+	check(a.book.walks.found==2,"standing in it is finding it")
+	know(a,TOWN,8)
+	put(a,TOWN)
+
+# The glow of each settlement one has been to, along ground one knows.
+func help():
+	var havens: Array = Wisp.DATA.havens
+	var town: Vector2 = havens[0]
+	a.book.walks.read("")
+	# From town a road east, then north, then back west: help is not the way the
+	# bird flies.
+	var p := town
+	for to in [town+Vector2(400,0),town+Vector2(400,300),town+Vector2(40,300)]:
+		while p!=to:
+			p = p.move_toward(to,2)
+			a.book.walks.tread(p)
+	a.fight.motion.point = p
+	fall(a)
+	a.fight.motion.point = p
+	act(a,"wisp","","on")
+	go(a,Vector2.ZERO,3,false)
+	check(a.light.glows.size()==1 and a.light.glows[0][0]==0,"one they have been to, one glow")
+	check(a.light.glows[0][1].x>.9,"which leads back the way they came (%s)" % a.light.glows[0][1])
+	var told: Array = read(a)[14].own[3]
+	check(told.size()==1 and told[0][1].distance_to(a.light.glows[0][1])<.03,"and is told to them")
+	check(not read(b)[14].has("own"),"and to nobody else")
+	var steps := 0
+	while a.light.glows and steps<4000:
+		go(a,a.light.glows[0][1],1)
+		steps += 1
+	check(a.light.point.distance_to(town)<45,"whoever follows it gets there (%.0f m in %.0f s)" % [a.light.point.distance_to(town),steps/60.0])
+	check(a.light.glows.is_empty(),"and it goes out by the real lights")
+	raised(a)
+	# Two of them, and one never visited however near.
+	a.book.walks.read("")
+	for haven in [havens[1],havens[2]]:
+		p = Vector2(4900,3900)
+		while p!=haven:
+			p = p.move_toward(haven,2)
+			a.book.walks.tread(p)
+	a.fight.motion.point = Vector2(4900,3900)
+	fall(a)
+	a.fight.motion.point = Vector2(4900,3900)
+	act(a,"wisp","","on")
+	go(a,Vector2.ZERO,10,false)
+	check(a.light.glows.map(func(g): return g[0])==[1,2] and a.light.glows[0][2]>a.light.glows[1][2],"the nearest is the brightest %s" % [a.light.glows])
+	raised(a)
+	# Somebody who has been everywhere.
+	a.book.walks.read("")
+	for key in w.habitat.motion.map.tile_keys:
+		a.book.walks.tiles[key] = Walks.EVERY
+	fall(a)
+	act(a,"wisp","","on")
+	var worst := 0
+	var all := 0
+	var ticks := 0
+	while not a.light.way.done() and ticks<20000:
+		var t := Time.get_ticks_usec()
+		a.light.way.spread()
+		worst = maxi(worst,Time.get_ticks_usec()-t)
+		all += Time.get_ticks_usec()-t
+		ticks += 1
+	print("Everywhere: %d ways worked out in %.0f s, %d us a tick, at most %d" % [a.light.way.fields.size(),ticks/60.0,all/ticks,worst])
+	check(a.light.way.fields.size()==havens.size(),"every settlement")
+	raised(a)
+	check(a.light==null,"gone with the light")
 	know(a,TOWN,8)
 	put(a,TOWN)
 

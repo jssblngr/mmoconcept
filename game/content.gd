@@ -1129,12 +1129,26 @@ static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 static func build_wisp(c: Checker,source: Dictionary) -> Dictionary:
 	var numbers := {"faster":[1.0,4.0],"gathers":[5.0,400.0],"settles":[5.0,400.0],"thickens":[1.0,30.0],"sees":[8.0,50.0],"rejoins":[1.0,20.0],"catches_breath":[0.0,10.0]}
 	var said := ["rise","lie","risen","lain","mute"]
-	c.only(source,["about","words","bonds_know"]+numbers.keys(),"the file")
+	c.only(source,["about","words","bonds_know","havens","unfound"]+numbers.keys(),"the file")
 	var out := {"words":{},"bonds_know":source.get("bonds_know")==true}
 	if not source.get("bonds_know") is bool:
 		c.wrong("the file","bonds_know","true or false",source.get("bonds_know"))
 	for key in numbers:
 		out[key] = c.number(source,key,"the file",numbers[key][0],numbers[key][1])
+	out["unfound"] = []
+	var unfound = source.get("unfound")
+	if not unfound is Array or unfound.size()>30 or unfound.any(func(h): return not h is Array or h.size()!=3 or h.any(func(n): return not n is float)):
+		c.wrong("the file","unfound","a list of at most 30 places like [1443, 6118, 97]",unfound)
+	else:
+		for h in unfound:
+			out.unfound.append(Vector3(h[0],h[1],h[2]))
+	out["havens"] = []
+	var havens = source.get("havens")
+	if not havens is Array or havens.size()>12 or havens.any(func(h): return not h is Array or h.size()!=2 or h.any(func(n): return not n is float)):
+		c.wrong("the file","havens","a list of at most 12 places like [1440, 3936]",havens)
+	else:
+		for h in havens:
+			out.havens.append(Vector2(h[0],h[1]))
 	var words: Dictionary = c.group(source,"words","the file")
 	c.only(words,said,"words")
 	for key in said:

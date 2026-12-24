@@ -10,17 +10,20 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 - **Space, a moment after you fall.** Your body stays. The light goes three times as fast as you run, over water and walls, but only where you have walked.
 - **It sees what is warm:** people, fires and lit windows. The rest is mist. Only you see the blue thread back to your body.
+- **A warm glow in the mist leads to each settlement you have been to,** the way you know. The nearest is the brightest.
 - **Others see a small light without a name.** It can't speak, share or sense.
 - **Raised, you are back at once,** wherever the light was.
 - **A fall gets deeper** as before for two minutes, and then ten times slower.
 
 ![The thread, and the edge of the mist](art/wisp/mist.jpg)
 
+![Two settlements, far off, by night and by day](art/wisp/ways.jpg)
+
 **Mac playtest route (about 6 minutes, solo).**
 1. In GitHub Desktop choose `claude/lore-wisp`, pull, let the import finish and press **F5**. Press **F3** for the frame rate.
 2. By the font press **F10**: a friend waits there. Then run out of town for a minute or more, over a bridge if you like. Only what you walk from now on counts.
 3. Press **X** to fall. After a moment press **Space**. Click to steer, as when you run.
-4. Drift about. Try to leave the way you came by. Then go back to town and stop beside your friend.
+4. Drift about. Try to leave the way you came by. Then follow the warm glow back to town and stop beside your friend.
 5. Lead them to your body, slowly enough for a runner. Wait there.
 6. Do it again at night (**T** skips an hour).
 

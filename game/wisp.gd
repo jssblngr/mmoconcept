@@ -28,7 +28,8 @@ var velocity := Vector2.ZERO
 var home: Vector2                     # where they lie
 var level := 0                        # and on which floor
 var walks                             # walks.gd: where it may go
-var landed := true                    # whether they have been where only a hidden way leads
+var way                               # wisp_way.gd: where help is, while it is out
+var glows := []                       # and what is shown of that: [which, a unit vector, 0 to 1]
 var number := 0                       # what others tell it from another light by, new each time
 
 func _init(at: Vector2,floor_: int,known,n:=0):
@@ -38,50 +39,25 @@ func _init(at: Vector2,floor_: int,known,n:=0):
 	walks = known
 	number = n
 
+# The square they lie in is always theirs, however they came to be there.
 func open(s: Vector2i) -> bool:
-	if hidden().has(s):
-		return landed and walks.knows_square(s)
-	# The square they lie in is always theirs, however they came to be there.
 	return walks.knows_square(s) or s==Walks.square(home)
 
+# As exactly as it has to be: not into a place they have never found.
 func may(p: Vector2) -> bool:
-	var s := Walks.square(p)
-	if open(s):
-		return true
-	# Out of such a square again, but no further over than they lie.
-	var way = hidden().get(s)
-	return way!=null and s==Walks.square(home) and (p-home).dot(way[1])<=.5
+	return open(Walks.square(p)) and shut(p)<0
 
-# SPOILERS (docs/teachers.md). A square is 32 m wide, and one on this shore may
-# reach over to a place that only a hidden way leads to (map.ways, those with a
-# site). Such squares, and all beyond them, are shut to whoever has never been
-# over there, alive, so that a light never shows them what they haven't found.
-# Whoever falls in one can go back the way they came.
-const OVER := 200.0           # metres past the end of such a way that count as over there
-static var _hidden: Dictionary = {}
-static var _looked := false
-static func hidden() -> Dictionary:
-	if not _looked:
-		_looked = true
-		for way in preload("res://world/map.gd").shared().ways:
-			if not way.site:
-				continue
-			var along: Vector2 = way.a.direction_to(way.b)
-			var from: Vector2 = way.a.lerp(way.b,.75)
-			var mid := Walks.square(way.b)
-			var r := ceili(OVER/Walks.SIDE)
-			for y in range(-r,r+1):
-				for x in range(-r,r+1):
-					var s := mid+Vector2i(x,y)
-					var middle := (Vector2(s)+Vector2(.5,.5))*Walks.SIDE
-					var reach := (absf(along.x)+absf(along.y))*Walks.SIDE*.5
-					if (middle-from).dot(along)+reach>0 and middle.distance_to(way.b)<OVER:
-						# Whether a step in it can only be a step over there.
-						_hidden[s] = [(middle-way.b).dot(along)>0,along]
-	return _hidden
-
-static func been_over(known) -> bool:
-	return hidden().keys().any(func(s): return hidden()[s][0] and known.knows_square(s))
+# SPOILERS (data/wisp.json unfound). Which such place p lies in, or -1. Whoever
+# lies just inside its edge can get out again, but no further in.
+func shut(p: Vector2) -> int:
+	for i in Walks.UNFOUND.size():
+		if walks.found>>i&1:
+			continue
+		var o: Vector3 = Walks.UNFOUND[i]
+		var middle := Vector2(o.x,o.y)
+		if p.distance_squared_to(middle)<o.z*o.z and p.distance_to(middle)<home.distance_to(middle)-.01:
+			return i
+	return -1
 
 # How fast it may still go that way: the mist holds it more the nearer it is to
 # ground its owner has never walked.
@@ -95,7 +71,14 @@ func held(along: int,by: float) -> float:
 	var left := maxf(0,absf(edge-point[along])-1.0)
 	return signf(by)*minf(absf(by),TOP*left/DATA.thickens)
 
+# Where the light lives (the server, or solo play), once it is up.
+func look_for_help(map):
+	way = preload("res://wisp_way.gd").new(self,map,DATA.havens)
+	glows = way.glows
+
 func drift(map,heading: Vector2,active: bool,dt: float):
+	if way:
+		way.advance()
 	var goal := heading.limit_length()*TOP if active else Vector2.ZERO
 	velocity = velocity.move_toward(goal,(DATA.gathers if active else DATA.settles)*dt)
 	if velocity.is_zero_approx():
@@ -104,6 +87,12 @@ func drift(map,heading: Vector2,active: bool,dt: float):
 		if velocity[along]!=0:
 			velocity[along] = held(along,velocity[along])
 	var next := point+velocity*dt
+	# Round the outside of a place they haven't found.
+	var kept := shut(next)
+	if kept>=0:
+		var o: Vector3 = Walks.UNFOUND[kept]
+		var middle := Vector2(o.x,o.y)
+		next = middle+middle.direction_to(next)*(minf(o.z,home.distance_to(middle))+.01)
 	# Two known squares that meet at a corner only are not a way through.
 	if not may(next):
 		var east := Vector2(next.x,point.y)
@@ -118,7 +107,7 @@ func drift(map,heading: Vector2,active: bool,dt: float):
 
 # A voice out of the mist would say who stands in it.
 func hears(from: Vector2) -> bool:
-	return from.distance_to(point)<=16 and open(Walks.square(from))
+	return from.distance_to(point)<=16 and may(from)
 
 func at_home() -> bool:
 	return point.distance_to(home)<=DATA.rejoins
@@ -132,7 +121,7 @@ static func ask(world,g,key: String):
 		while world.adrift.values().any(func(o): return o.light.number==n) and world.adrift.size()<256:
 			n = randi()%256
 		g.light = new(g.fight.motion.point,g.fight.motion.storey,g.book.walks,n)
-		g.light.landed = been_over(g.book.walks)
+		g.light.look_for_help(g.fight.motion.map)
 		world.adrift[g.who] = g
 		g.fight.log_event(WORDS.risen)
 	elif key=="off" and g.light and g.light.at_home():
@@ -162,7 +151,7 @@ static func about(world,viewer,centre: Vector2,reach: float) -> Array:
 static func veil(world,viewer,frame: Array) -> Array:
 	var light = viewer.light
 	var seen := func(p: Vector2) -> bool:
-		return p.distance_squared_to(light.point)<=DATA.sees*DATA.sees and light.open(Walks.square(p))
+		return p.distance_squared_to(light.point)<=DATA.sees*DATA.sees and light.may(p)
 	var players := {}
 	for who in frame[1]:
 		if who==viewer.who or (frame[1][who][26]==0 and seen.call(frame[1][who][0])):
@@ -181,7 +170,7 @@ static func veil(world,viewer,frame: Array) -> Array:
 	frame[10] = {}
 	frame[12] = []
 	frame[13] = 0.0
-	frame.append({"lights":about(world,viewer,light.point,DATA.sees).filter(func(l): return seen.call(light.point+l[1])),"own":[light.home,light.level,light.squares()]})
+	frame.append({"lights":about(world,viewer,light.point,DATA.sees).filter(func(l): return seen.call(light.point+l[1])),"own":[light.home,light.level,light.squares(),light.glows,light.walks.found]})
 	return frame
 
 # The squares round the light, a bit each, from the south-west.

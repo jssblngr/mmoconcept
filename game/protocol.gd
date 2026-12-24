@@ -201,7 +201,7 @@ static func token(code: String) -> int:
 # Last, and only when somebody near is a small light (wisp.gd) or the viewer is
 # one: u8 lights { u8 number, 3 bytes: where, seen from the viewer }, and for
 # whoever is one { 2 x f32 where they lie, i8 storey, 7 bytes: the squares they
-# know round about }. Nothing in it says whose a light is.
+# know round about, u32 which hidden places they have found, u8 settlements they have been to { u8 which, u8 direction, u8 brightness } }. Nothing in it says whose a light is.
 # Numbers per creature: Encounter.Creature.WIDTH (the last two are its variant and pose).
 const BEAST := 11
 
@@ -290,6 +290,12 @@ static func put_lights(s: StreamPeerBuffer,lights: Array,own: Array):
 		s.put_float(own[0].y)
 		s.put_8(own[1])
 		s.put_data(own[2])
+		s.put_u32(own[4])
+		s.put_u8(own[3].size())
+		for glow in own[3]:
+			s.put_u8(glow[0])
+			s.put_u8(roundi(fposmod(glow[1].angle(),TAU)/TAU*256.0)%256)
+			s.put_u8(roundi(clampf(glow[2],0,1)*255))
 
 static func get_lights(s: StreamPeerBuffer) -> Dictionary:
 	if s.get_available_bytes()<1:
@@ -306,9 +312,14 @@ static func get_lights(s: StreamPeerBuffer) -> Dictionary:
 		lights.append([n,Vector2((a|(b&15)<<8)-2048,(b>>4|c<<4)-2048)*GRAIN])
 	var out := {"lights":lights}
 	if s.get_available_bytes()>0:
-		if s.get_available_bytes()!=16:
+		if s.get_available_bytes()<21:
 			return {"cut":true}
-		out.own = [Vector2(s.get_float(),s.get_float()),s.get_8(),s.get_data(7)[1]]
+		out.own = [Vector2(s.get_float(),s.get_float()),s.get_8(),s.get_data(7)[1],[],s.get_u32()]
+		var glowing := s.get_u8()
+		if s.get_available_bytes()!=glowing*3:
+			return {"cut":true}
+		for i in glowing:
+			out.own[3].append([s.get_u8(),Vector2.from_angle(s.get_u8()/256.0*TAU),s.get_u8()/255.0])
 	return out
 
 # One creature in 21 bytes instead of 44 (0.56): more of them live near any
