@@ -409,7 +409,7 @@
 			}
 		},
 		"fortbow": {
-			"title": "Hale  ·  Drill yard",
+			"title": "Quill  ·  Drill yard",
 			"cut": "factor",
 			"size": [0.98, 1.0, 0.98],
 			"look": {"body": "elf", "wool": "6b2b26", "hair": "5b4432", "skin": "c48f6c"},
