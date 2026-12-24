@@ -365,7 +365,7 @@ func faced():
 				check(not Guise.swatch(body,other,0,guise).is_empty(),name+" can be shown as they came")
 			var sheet: MeshInstance3D = bones.get_node_or_null("Mend")
 			check((sheet!=null)==ResourceLoader.exists(Face.FACES+body+"_mend.glb") and (sheet==null or sheet.material_override==outfit.material_override),name+": a mended cloak, dyed with the rest")
-			# Ears go flat under a hood, whichever comes first, and stand again.
+			# Ears go flat under a hood, whichever comes first, and stand again. The Zo have none.
 			actor.raise_hood(true)
 			var hooded := 1.0 if Painted.has_hood(body) else 0.0
 			var tucked: float = head.get_blend_shape_value(0) if head.get_blend_shape_count() else hooded

@@ -43,7 +43,7 @@
 	"faces": {
 		"human_m": ["Genial", "Watchful", "Weathered", "Roguish", "Stalwart"],
 
-		"human_f": ["Poised"],
+		"human_f": ["Poised", "Bright", "Welcoming", "Knowing", "Unbowed"],
 
 		"elf_m": ["Aloof", "Sunny", "Shrewd", "Patient", "Restless"],
 
@@ -57,7 +57,7 @@
 
 		"halfling_f": ["Wry", "Rosy", "Serene", "Kindly", "Bold"],
 
-		"zo_m": [],
+		"zo_m": ["Craggy", "Beaming", "Gentle", "Gruff", "Flinty"],
 
 		"zo_f": []
 	},

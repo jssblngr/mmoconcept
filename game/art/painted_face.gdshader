@@ -42,14 +42,15 @@ void fragment() {
 	vec3 was = seen(texture(picture,UV).rgb,OUTPUT_IS_SRGB);
 	float light = lightness(was);
 	vec3 now = was;
+	// Between the hairs of a brow there is skin, and it takes the skin's colour.
+	float gap = lightness(skin_was)-lightness(hair_was);
+	float strand = part.r*mix(1.0,clamp((lightness(skin_was)*.95-light)/max(gap,.05)*1.4,0.0,1.0),smoothstep(.08,.2,gap));
 	if (own_skin) {
 		// It keeps its own flush: where it was redder it still is.
 		vec3 flush = (was/max(light,.02))/(skin_was/lightness(skin_was));
-		now = mix(now,lit(skin,light,lightness(skin_was))*mix(vec3(1.0),clamp(flush,.6,1.6),.6),part.g);
+		now = mix(now,lit(skin,light,lightness(skin_was))*mix(vec3(1.0),clamp(flush,.6,1.6),.6),max(part.g,part.r));
 	}
-	if (own_hair) {
-		now = mix(now,lit(hair,light,lightness(hair_was)),part.r);
-	}
+	now = mix(now,own_hair ? lit(hair,light,lightness(hair_was)) : was,strand);
 	if (own_eyes) {
 		now = mix(now,eyes*min(pow(light/max(lightness(eyes_was),.02),.9),1.45)*.82,part.b);
 	}

@@ -16,9 +16,9 @@ def cut(c, tint, head):
     low = (c[:, 1] < 1.505) & front
     cloth = ~((tint[:, 0] > .42) & (tint[:, 0] / tint[:, 1] > 1.2))
     kept = cloth & (c[:, 1] < 1.505) & ~((out < .0755) & (c[:, 1] > 1.492))
-    # Four bits of collar stand up into the neck, a dark notch in the middle of the opening.
-    stray = (np.abs(c - (.0215, 1.4675, -.127)) < (.0115, .0035, .006)).all(1)
-    return np.where(top, out < .16, (c[:, 1] > 1.452) & (out < np.where(low, .088, .0795)) & ~kept) | stray
+    # A spike of the collar's lining leans into the neck, a dark notch in the middle of the opening: three triangles.
+    spike = (np.abs(c - (-.0015, 1.4895, -.0577)) < (.0045, .0025, .0040)).all(1)
+    return np.where(top, out < .16, (c[:, 1] > 1.452) & (out < np.where(low, .088, .0795)) & ~kept) | spike
 
 
 BODY = dict(
@@ -87,7 +87,7 @@ PEOPLE = {
     # The man of the painting, made again: about thirty-five, dark curls, two days' beard, and up to something.
     4: person(
         "The man of the painting, about 35",
-        "male", {}, {"head/head-oval": .25, "head/head-square": .15, "cheek/{}-cheek-bones-incr": .7, "cheek/{}-cheek-volume-decr": .35, "cheek/{}-cheek-inner-decr": .2, "chin/chin-width-incr": .1, "chin/chin-height-decr": .45, "chin/chin-prominent-incr": .5, "chin/chin-bones-incr": .55, "chin/chin-cleft-incr": .35,
+        "male", {}, {"head/head-oval": .25, "head/head-square": .15, "cheek/{}-cheek-bones-incr": .7, "cheek/{}-cheek-volume-decr": .5, "cheek/{}-cheek-inner-decr": .3, "chin/chin-width-incr": .1, "chin/chin-height-decr": .3, "chin/chin-prominent-incr": .5, "chin/chin-bones-incr": .55, "chin/chin-cleft-incr": .35,
                      "nose/nose-scale-vert-decr": .8, "nose/nose-trans-up": .2, "nose/nose-scale-horiz-incr": .15, "nose/nose-hump-incr": .25, "nose/nose-width1-decr": .2, "nose/nose-width2-decr": .15, "nose/nose-point-width-decr": .15, "nose/nose-scale-depth-incr": .25, "nose/nose-point-up": .15,
                      "eyes/{}-eye-trans-out": .4, "eyes/{}-eye-scale-incr": 1.0, "eyes/{}-eye-height2-incr": .35, "eyes/{}-eye-bag-incr": .15, "eyes/{}-eye-corner2-up": .1, "mouth/mouth-scale-horiz-incr": .65, "mouth/mouth-trans-up": .65, "mouth/mouth-upperlip-volume-decr": .1, "mouth/mouth-cupidsbow-incr": .3,
                      "eyebrows/eyebrows-trans-down": .4, "eyebrows/eyebrows-trans-forward": .25, "ears/{}-ear-scale-incr": .15, "neck/neck-scale-horiz-incr": .4,
@@ -95,12 +95,12 @@ PEOPLE = {
         {"mouth-corner-puller": .72},
         [((3.6, -2.9, .7), 1.6, (.05, .12, .18)), ((3.2, 1.7, 1.6), 1.5, (0, -.04, .16))],
         [([(3.5, -2.8), (4.0, -4.2), (4.1, -5.6), (3.8, -6.8)], .012, .20)],
-        people={"caucasian": 1.0}, age=.17, muscle=.78, weight=.31, drop=.1050, shut=.06, folds="middle", deep=.6,
-        skin=dict(base=(.785, .565, .43), like="human_m_3", blush=.95, hair=(.24, .155, .105), scalp=.5, stubble=(.20, .145, .12), beard=.95, jaw=(.72, .515, .395), crease=(.66, .45, .37), mottle=.05),
+        people={"caucasian": 1.0}, age=.17, muscle=.78, weight=.31, drop=.1050, shut=.06, folds="middle", deep=.75,
+        skin=dict(base=(.765, .54, .405), like="human_m_3", blush=1.0, hair=(.24, .155, .105), scalp=.5, stubble=(.20, .145, .12), beard=.95, jaw=(.71, .50, .38), crease=(.66, .45, .37), mottle=.05),
         # Traced from the painting (face_trace.py): thick, straight and low.
-        brows=dict(like="human_m_2", low=[(1.0, 1.15), (2.1, 1.36), (3.1, 1.6), (4.2, 1.62), (5.0, 1.2)], high=[(1.0, 2.0), (2.1, 2.48), (3.2, 2.68), (4.3, 2.52), (5.4, 1.4)],
-                   col=(.17, .11, .08), vary=.05, n=1700, soft=.55, long=.75), stubble=(19000, .21, .5), shadow=.30, lid=.5, shine=.5,
-        lash=(.09, .055, .045), iris=((.17, .15, .09), (.38, .34, .20)), white=(.77, .71, .64), glint=-.07, bright=.485, warm=((16, 22), (22, 29), (19, 27)), own=dict(style=4, tint="402a1c")),
+        brows=dict(like="human_m_2", low=[(1.0, 1.15), (2.1, 1.36), (3.1, 1.6), (4.2, 1.62), (5.0, 1.2)], high=[(1.0, 1.95), (2.1, 2.38), (3.2, 2.56), (4.3, 2.38), (5.4, 1.4)],
+                   col=(.205, .135, .105), vary=.07, n=1500, soft=.45, long=.80, tail=.85), stubble=(19000, .21, .5), shadow=.26, fade=1, lid=.5, shine=.5,
+        lash=(.09, .055, .045), iris=((.17, .15, .09), (.38, .34, .20)), white=(.77, .71, .64), glint=-.07, bright=.475, warm=((16, 21), (22, 28), (20, 26)), own=dict(style=2, tint="402a1c")),
     # A big man from the southern islands, about fifty: broad in every way, slow to speak, impossible to dislike.
     5: person(
         "From the southern islands, about 50",

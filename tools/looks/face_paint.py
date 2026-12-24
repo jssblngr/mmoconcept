@@ -168,7 +168,7 @@ def brows(name, surface, hairs, r):
         t = r.beta(1.7, 1.5, n)
         lo, hi = field(k["low"], x), field(k["high"], x)
         y = lo + (hi - lo) * t + r.normal(0, .06, n)
-        edge = step(x, k["low"][0][0] - .1, k["low"][0][0] + 1.1) * (1 - .6 * step(x, 4.6, 5.6))
+        edge = step(x, k["low"][0][0] - .1, k["low"][0][0] + 1.1) * (1 - k.get("tail", .6) * step(x, 4.6 - 1.6 * (k.get("tail", .6) > .6), 5.6))
         keep = r.random(n) < .30 + .70 * edge
         x, y, t = x[keep] + r.normal(0, .05, keep.sum()), y[keep], t[keep]
         roots = surface.lay(np.stack([x * side, y], 1))
@@ -197,7 +197,7 @@ def stubble(name, surface, hairs, c, r):
     k = SKIN[name]
     if name not in STUBBLE:
         return
-    w = beard_area(c)
+    w = beard_area(c, trait(name, "fade", 0))
     want, long, coil = STUBBLE[name]
     if name == "human_m_2":
         # Sparse on the cheek, thicker on lip and chin.
@@ -238,7 +238,7 @@ def shadow_of_beard(name, c):
     """How much of the stubble's colour shows through shaved skin."""
     if name not in STUBBLE:
         return np.zeros(len(c))
-    w = beard_area(c) * (1 - lips(c)[0]) * (.75 + .35 * noise(c, .5, 72, 2))
+    w = beard_area(c, trait(name, "fade", 0)) * (1 - lips(c)[0]) * (.75 + .35 * noise(c, .5, 72, 2))
     if name == "human_m_2":
         w = w * (.35 + .8 * ellipse(c, (0, -9.5), (2.6, 2.2), False) + .7 * ellipse(c, (1.2, -5.9), (1.4, .8)))
     w = np.clip(w * trait(name, "shadow", {"human_m_1": .34, "human_m_2": .16, "human_m_3": .06}.get(name, .12)), 0, 1)
