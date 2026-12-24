@@ -1026,7 +1026,11 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **The Requited have monks,** in a monastery high in the mountains beyond the Blackspruce that nobody can reach. They don't speak, they hum, as a solar ember does while it heals. Those who have finished climb to the peak and make their bed in the snow. [The creator's text](lore.md#the-monks-in-the-mountains)
 - **What keeps everybody from the monastery finds you by your warmth.** A healer can't hold an ember there for very long "or it'll attract 'them'". The scholars' blue glow is cold and safe. [More](lore.md#them)
 - **The wisps in the Blackspruce are those knights.** The deeper in, the likelier you meet one. Nobody ever says whose they are.
-- **A new resident lives in Chum's house,** Tibb, who talks with nobody and mumbles about the time, the season and the zodiac as he wanders about. He's always right, and some people call him Saint Tibb. [More](lore.md#the-man-at-chums)
+- **Chum is a lout who fishes all day,** Human, "the most generic human man in existence", and lives in the mayor's house in Pebblewick. There is no mayor. That he is one is everybody's joke. Nobody knows about his father, how he came by the house, or why Sella is so kind to him.
+- **His brother Tibb is child sized,** talks with nobody and mumbles about the time, the season and the zodiac as he wanders about. He's always right, and some people call him Saint Tibb. Children are exceedingly rare in this game. [More](lore.md#chum-and-tibb)
+- **The bridge stays Chum's Toll,** with Tolliver, an imposing Knott, taking the tolls. Who profits is an open mystery, and it isn't the Requited.
+- **Pebblewick is the only port.** Supplies for Fort Rostock come by sea and go over the bridge, on a clear and well travelled road.
+- **The days of the week aren't called what we call them.**
 - **Nobody on the island has a clock,** probably. People go by the sun, the moon, the tide and their legs.
 
 - **The lock between fighter and healer goes.** A healer may use a bow, and a fighter may carry an ember. This undoes the permanent choice of the first healer. Trainers [pull ranks across](lore.md#trainers-that-pull) from the other sides, so nothing lies idle, and a class is an area where trainers gather. Numbers are being worked out. Not built.

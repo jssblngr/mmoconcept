@@ -475,21 +475,58 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 
 **What to take care of.** They're never stupid, never cruel and never shout. Nobody explains them. Each layer is something you see or overhear, not a speech. It must stay possible to like them.
 
-## The man at Chum's
+## Chum and Tibb
 
 ### The creator's direction
 
-A new resident who seems to be autistic and doesn't talk with anybody, but mumbles about the time, the season or the zodiac. It's random, and you can't interact with him. He says innocent and endearing things and wanders about without any aim. He lives in Chum's house.
+**Chum,** 24 December: "Chum needs to be the most generic human man in existence." "He's a lout, dirty, unkept, lazy. He claims his father was some kind of royalty on the mainland, but never elaborates. He spends his days fishing and doing not much else. No one is sure why he has such a big house, or why Sella is so kind to him, arranging to have his house cleaned and that he and his brother are fed. Maybe she just feels bad for them?"
 
-He's always right, and may have the most to say of anybody in the game, though at random. A few people here and there may call him **Saint Tibb**.
+**The mayor.** "Pebblewick doesn't have a mayor. If there were one, it'd probably be Sella. Or Varn. Or anyone but Chum. [...] So the idea that Chum is the mayor is a tongue-in-cheek joke to everyone. Chum plays along, and may make some mayoral proclamations while fishing by himself, but it's so obvious that you have a hard time believing he doesn't know the truth of it, either." Early errands may send you to see the mayor, with no details. He lives in the mayor's house.
 
-### Proposals
+**His brother Tibb** "can look just like him, maybe with different clothes. Also, maybe a custom model where he's child sized. Children will be exceedingly rare to see in this game, so he would stand out a lot." He seems to be autistic and doesn't talk with anybody, but mumbles about the time, the season or the zodiac. It's random, and you can't interact with him. He says innocent and endearing things and wanders about without any aim. He's always right, and may have the most to say of anybody in the game. A few people here and there may call him **Saint Tibb**.
 
-*His name is **Tibb**, which the creator likes. "Saint Tib's Eve" is an old way of saying a day that isn't in any calendar. Chum's younger brother, and a dwarf like him.*
+**The bridge is still Chum's Toll,** "a compounded joke that the tolls they collect go to the fake mayor... which of course they don't. It's not the Requited taking the tolls, so it's not quite clear who's profiting off those tolls or why." The tollkeeper is **Tolliver,** "an imposing Knott".
 
-**He is always right.** Nobody on the island has a clock. He doesn't need one. What he mumbles is drawn at random, but only from what is true just then: the hour, the moon, the season, the figure in the sky. Nobody in the world remarks on it. Somebody who sits by the river long enough will.
+**Pebblewick is the only port.** Supplies for Fort Rostock come in by sea and go over the bridge, on a road that is "clear and well travelled".
 
-**He never names a figure as a figure.** He only sounds like a man talking about his supper. "Kettle's on. Everybody in." He says that in the Kettle's month and in no other. So he is the best clue to the twelve there is, and no player is told.
+**The days have no names we know.** "We aren't calling days of the week the same here. Maybe he declares it a fishing holiday and then returns to his fishing?"
+
+*The colours session builds Chum, his house, Tolliver and the road. Tibb is being built on `claude/lore-tibb`. We read "child sized" as a real child of nine or ten.*
+
+### Three things nobody knows
+
+*Proposal:* the father, the house and Sella's kindness are never answered, and neither is a fourth, who gets the toll. People have theories, and no two agree.
+
+| | What they say |
+| --- | --- |
+| **The father** | Orris: "He told me a prince. He told Vey a prince's cousin. It gets further away every time." · Tarn: "I asked him what of. He looked at his float for the rest of the afternoon." |
+| **The house** | Orla: "Somebody built that properly. Three floors, a study, two staircases. He sleeps in the hall, with his boots on." · Ula: "It's on the oldest map I have. It says 'mayor' there too. I don't like that at all." |
+| **Sella** | Ena: "I asked her once. She told me about the weather." · Kest: "She takes the basket over at dusk. She stays till it's empty. I look the other way. It's a good way to look." |
+| **The toll** | Tolliver: "It goes to the mayor." Have you met the mayor? "No." · Oswin at the fort, who counts everything: "Rope, pitch, salt pork, blankets. I've never had a toll." |
+
+### The mayor, to his float
+
+*Drafts, muttered now and then while he fishes, whether or not anybody is there.*
+
+- "I hereby declare a fishing holiday." And, after a while: "Carried."
+- "By order of me."
+- "The mayor isn't in. Try the pier." *(He's on the pier.)*
+- "All those against? Nobody. There's never anybody."
+- "I've a meeting. It's with a mackerel."
+- "Taxes are put off. Something's nibbling."
+- "Let it be known. No. I've lost it. Let it not be known."
+- "My father would've had a man for this."
+- *Sent to him by somebody who told you to see the mayor:* "You've found him! What's it about? No, don't tell me. Approved."
+
+**What he won't say about his brother.** "He tells me when, and I throw. I've never gone home with an empty bucket. I'm a very good fisherman." He half believes it. It's the one thing he does all day that he does for somebody else: he fishes where Tibb can see him.
+
+### Tibb
+
+*"Saint Tib's Eve" is an old way of saying a day that isn't in any calendar.*
+
+**He is always right.** Nobody on the island has a clock. He doesn't need one. What he mumbles is drawn at random, but only from what is true just then: the hour, the moon, the season, the figure in the sky. Nobody in the world remarks on it. Somebody who sits on the pier long enough will.
+
+**He never names a figure as a figure.** He only sounds like a boy thinking about his supper. "Kettle's on. Everybody in." He says that in the Kettle's month and in no other. So he is the best clue to the twelve there is, and no player is told.
 
 | | What he might mumble |
 | --- | --- |
@@ -500,18 +537,19 @@ He's always right, and may have the most to say of anybody in the game, though a
 | **Summer's three** | "All those. All hers." · "Still up there. Still up." · "Shh. He's standing." |
 | **Autumn's three** | "One in ten. Leave one in ten." · "Leave it on. Leave it on for them." · "Not for us, that one." |
 | **Winter's three** | "Put them down, put them down. Bigger ones." · "Kettle's on. Everybody in." · "Wrong song. Nice, though." |
-| **His own things** | "Good plank." · "Forty-one. Forty-one. Good." · "Duck paid." · "Warm stone. Warm stone. Mine." |
+| **His own things** | "Good board." · "Forty-one. Forty-one. Good." · "Duck's back." · "Warm stone. Warm stone. Mine." |
 
-**He isn't only a clue.** He has things he likes: one plank of the bridge, one warm stone, the duck. He carries on whether anybody is there or not. He steps round you, and doesn't look at you. The game never gives him a label, nobody laughs at him and nobody explains him. Those who live there are simply used to him, and fond of him:
+**He isn't only a clue.** He has things he likes: the forty-one boards of the pier, one warm stone on the green, a duck. He carries on whether anybody is there or not. He steps round you, and doesn't look at you. The game never gives him a label, nobody laughs at him and nobody explains him. Pebblewick simply looks after him, without making anything of it:
 - Chum: "That's my brother. He's busy."
-- Edda, who stops everybody: "He goes through. He's never once asked and I've never once minded."
-- Gil: "Sat with him a whole night, my first week back from the fort. Best company I've had."
-- Chum again: "He says the duck's paid. So the duck's paid. I've crossed it out."
+- Sella: "He's eaten. He won't have noticed. I notice for him."
+- Tarn: "Forty-one boards. I laid them, and I'd have said forty. I went and counted."
+- Varn: "He came and stood beside me once. A whole afternoon. I didn't move. My foot went to sleep. Best afternoon I've had."
+- Vey: "I sew his pockets double. He carries stones. They're good stones."
 
-**Saint Tibb.** Said in passing, by people far from the bridge who have only met him once or heard of him. Never by Chum, who'd be embarrassed. Nobody means that he works wonders. They mean that you feel better after standing next to him.
+**Saint Tibb.** Said in passing, by people far from Pebblewick who have only met him once or heard of him. Never by Chum, who'd be embarrassed. Nobody means that he works wonders. They mean that you feel better after standing next to him.
 - Mab: "Bring a coat. Saint Tibb was on about the river."
 - Corrie: "I'll do it on Saint Tibb's day." Which day is that? "Ask him. He'll know."
-- Marra: "My mother swore by Saint Tibb. I said he's thirty, Mother. She said that proves it."
+- Marra: "My mother swears by Saint Tibb. I said he's nine, Mother. She said that proves it."
 
 **Open: the new star.** When somebody has gone to ground and their star is up, he could say "One more tonight." Nothing else. It would be the only hint anywhere in the game.
 
@@ -521,7 +559,7 @@ He's always right, and may have the most to say of anybody in the game, though a
 
 **Why it matters more than it seems.** The game shows no numbers. These people are then the only mirror a player has: the one way to find out how far they've gone, and that they've gone at all. So a remark should change a few times along the way, and never say how much.
 
-**Nobody has a clock** *(the creator, 24 December: "they don't have clocks or watches, probably")*. People go by the sun, the moon, the tide, meals and tired legs. No o'clock, and no roads measured in minutes. "Give it a minute" is only a manner of speaking and may stay.
+**Nobody has a clock** *(the creator, 24 December: "they don't have clocks or watches, probably")*. People go by the sun, the moon, the tide, meals and tired legs. No o'clock, and no roads measured in minutes. The days of the week have no names we know either. "Give it a minute" is only a manner of speaking and may stay.
 
 **Each side sees the other two as slightly rude.** Nobody is unkind about it.
 
@@ -541,5 +579,6 @@ He's always right, and may have the most to say of anybody in the game, though a
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
 3. **[The Sun's followers](#the-suns-followers):** the free lights, and what is still a proposal about [them](#them).
-4. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
-5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
+4. **Who gets the toll at Chum's bridge.** Not the Requited. Nothing else is settled, on purpose.
+5. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
+6. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
