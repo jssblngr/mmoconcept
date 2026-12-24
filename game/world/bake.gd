@@ -713,8 +713,9 @@ static func parse(text_: String) -> Dictionary:
 # Bake every tile that changed (all when forced), remove bakes of deleted
 # tiles and read the world again. Returns problems in plain words. Only the
 # changed tiles and their neighbours' pictures are read, so a start with
-# nothing changed stays quick however large the world grows.
-static func refresh(force:=false) -> Array[String]:
+# nothing changed stays quick however large the world grows. told, if given, is
+# called with how much of it is done, 0 to 1 (boot.gd).
+static func refresh(force:=false,told:=Callable()) -> Array[String]:
 	var problems: Array[String] = []
 	# Only in a source checkout: an exported game has project.binary instead
 	# (and an exported pack run from inside a checkout must not write to it).
@@ -724,8 +725,12 @@ static func refresh(force:=false) -> Array[String]:
 	problems.append_array(broken_scripts())
 	if problems:
 		return problems
+	if told:
+		told.call(.3)
 	problems.append_array(strays())
 	var manifest := refresh_manifest(problems)
+	if told:
+		told.call(.6)
 	var keys := tile_keys()
 	var cache := read_cache()
 	var sums := {}
@@ -773,6 +778,8 @@ static func refresh(force:=false) -> Array[String]:
 		write_stamps(stamps)
 	if todo or FileAccess.file_exists(STAMPS) and not FileAccess.file_exists(CACHE):
 		write_cache(cache)
+	if told:
+		told.call(.8)
 	write_index()
 	Map.reread()
 	return problems

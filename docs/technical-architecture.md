@@ -501,6 +501,31 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
 
+## 0.64 · The loading screen
+
+**[splash.gd](../game/splash.gd)** is a layer on the root of the tree, over everything. [boot.gd](../game/boot.gd) adds it before anything else, except without a display, for a server and for the admin tool. The engine shows the same picture (`boot_splash` in project.godot) until then. A test that builds its own scene never has it.
+
+| The bar | What is done |
+| --- | --- |
+| Before 0, only when a file has changed | `bake.refresh`, every tile, `Content.check`. It takes `LOOKING` (45%) of the bar and the rest shares what is left. |
+| `CHECKED` to `READ` | The game's own scripts, a dozen pieces, so that the bar can move between them (`PIECES`). |
+| `READ` to `BUILT` | `_ready` in [coast.gd](../game/coast.gd), which calls `told(share)` as it goes. That draws a frame there and then. Nothing else of the world is drawn yet, so it takes 1 or 2 ms. |
+| `BUILT` to `LAID` | The tiles nearest the traveller, one a frame (`stream.wanting`). |
+| `LAID` to `READIED` | What the hive is drawn with ([firsts.gd](../game/firsts.gd)). |
+| `READIED` to `SEEN` | The world itself, drawn small behind the picture, one kind of thing after another (`sight`). |
+
+**The window takes its shape first.** [display.gd](../game/display.gd) is made by boot.gd now and lives on the root. coast.gd takes it over, or makes its own in a test.
+
+**If something goes wrong** while it is up, it gives up after 12 seconds in which nothing moved, and lets the world go on.
+
+**Drawing something for the first time.** The renderer compiles a shader when it is first drawn, once for every sort of light it is seen in, in one go on the main thread. `gl_compatibility` can't do that ahead or elsewhere, and Godot's own shader cache only holds the versions nobody uses. Drivers then do a second part, which depends on how the mesh lies in memory and on the smoothing of edges. So `firsts.gd` draws each thing once on a stage 32 pixels wide, with the game's own meshes, materials, haze and edges: by day, without the sun, near a lamp and away from one.
+
+**When you add a shader to the hive,** add it to `hive()` in firsts.gd and run `sh tools/firsts.sh mouth`, then `crack`. It lists what was still new at each distance from the line. There should be none from -22 m on.
+
+**[world/checked.gd](../game/world/checked.gd)** keeps one fingerprint of every file in the project, in `.godot` beside what Godot imported, or in the player's own folder in an exported game. Scripts, scenes and data, and all of `world` and `props`, are read whole; for the rest the time of the last change will do. It takes 0.25 s. It is written only after everything was found in order. A server never uses it.
+
+**All 951 tiles used to stay in memory** after that check, solo and online. They are now read as they are needed, which is what the tests always did.
+
 ## 0.63 · Tiles made on another core
 
 **[tile_maker.gd](../game/world/tile_maker.gd)** makes one tile at a time for [stream.gd](../game/world/stream.gd), clients only. It is a list of steps; `work(until)` goes on with them until a time, and `hurry()` finishes them at once.

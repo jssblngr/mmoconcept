@@ -4,6 +4,16 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.64 · Gawky and the bar · 24 December 2026
+
+![The loading screen, and signing in](art/online/loading.jpg)
+
+- **Gawky keeps you company while the game loads.** One eye is on you. A bar shows how far it has come.
+- **The game no longer looks over all its files at every start,** only when one has changed. The first start after an update is still the longest.
+- **Walking into the hive should no longer stop the game** the first time. What it needs is made ready while the bar runs.
+- **You sign in and choose your traveler beside him.**
+- **Host and players update together.**
+
 ## Healers learn after the fight too · 24 December 2026
 
 - **Mending counts once the fight is over.** Close a wound soon after the creature that made it has fallen, and you learn from it. In the fight you learn more. New Healers in a group no longer come home empty-handed.

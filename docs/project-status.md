@@ -1,6 +1,33 @@
-# The Clearing · POC 0.63.0
+# The Clearing · POC 0.64.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.64 · Gawky and the bar · 24 December
+
+![The loading screen, and signing in](art/online/loading.jpg)
+
+**Creator direction.** On 0.63, on the Mac: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." Then: "First time loading takes a long time also. Should we add a splash screen and loading bar", with "a weird awkward portrait of one of the Frock's with eyes looking in different directions", the version, and perhaps account and character selection there. And: "still definitely a 2 second hiccup when loading into the hive the first time".
+
+**On the branch `claude/affectionate-tesla-o6c6hl`.** Built and tested on Linux, not yet tried on a Mac. Version `0.64.0`; protocol 56, archive 17 and tile check `dc21e5a5193d` are those of 0.62. **Host and players update together.**
+
+- **Gawky, the version and a bar,** from the moment the window opens until the world is drawn. The bar moves when something is done. Solo, the world waits behind him.
+- **The hive hitch is the graphics driver,** as far as can be measured here. The first time, it had to work out 67 ways of drawing things in the last 10 metres before the mouth. That now happens behind the bar, and **none are left at either doorway.** By the crack one is left, further in.
+- **An ordinary start no longer looks over every file,** only one after something has changed. Until the world stood it took 10.5 seconds here, and now 5.7. A mistake in a data file still stops the world.
+- **Signing in and choosing a character** happen beside him, online. Those screens were there already; solo play has one traveller and no such choice.
+- **The title there is Frog Lord,** a joke of the creator's for friends and testers. The town and the world are still Kettlewick.
+
+**The first start after an update is still the long one,** a little longer than before: 12.7 seconds here. Making the hive ready comes on top of all these figures: 3 to 4 seconds on the Mac, *a guess from what the hitch cost there*. Whether later starts pay that again depends on whether the Mac keeps it. If it doesn't, they may hardly be shorter than in 0.63.
+
+**Mac playtest route (about 6 minutes, solo).**
+1. Pull the branch in GitHub Desktop, let the import finish and press **F5**. Time it from Gawky to the world.
+2. Quit and press **F5** again. Time that too. This is the start you will usually see.
+3. **F3**, then **F9** to **Ryebarrow**. Run to the hive's mouth and in. What is the longest frame?
+4. Quit, start again, and go in by the crack in the South Farms first.
+5. In full screen: does the picture hold still while the Mac slides into it?
+
+**To decide.** Should solo play have several travellers to choose from as well? It would need more than one save.
+
+[Checks](playtesting.md#064--gawky-and-the-bar) · [How it works](technical-architecture.md#064--the-loading-screen) · [Decision](decisions.md#064--gawky-and-the-bar)
 
 ## Mending after the fight · 24 December
 
@@ -24,7 +51,7 @@ No change to saves, the protocol or the version, 0.63.0. The server decides it, 
 
 **Creator direction.** "Begin the fix to build new ground on a second core, and slow the game down in the background."
 
-**On `main` since 24 December, at the creator’s word, for playtest.** Built and tested on Linux, not yet tried on a Mac. It includes all of 0.62. Version `0.63.0`; protocol 56, archive 17 and tile check `dc21e5a5193d` are those of 0.62. **Host and players update together.**
+**On `main` since 24 December, at the creator’s word.** On the Mac: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." It includes all of 0.62. Version `0.63.0`; protocol 56, archive 17 and tile check `dc21e5a5193d` are those of 0.62. **Host and players update together.**
 
 - **New land is reckoned on another core and set down a few milliseconds a frame.** It stays out of sight until it is whole, and comes out the same as before.
 - **It was more than the ground.** The longest hitches were a cave's rock, the timbers of Fort Rostock, models loaded for the first time, and the hive's walls holding up every other load.
@@ -39,7 +66,7 @@ No change to saves, the protocol or the version, 0.63.0. The server decides it, 
 4. Look at the edges of the view while you run. Does anything appear late?
 5. Click on another app for a while with the game still in sight, then cover it. Is the Mac cooler or quieter? Come back: is it smooth at once?
 
-**Hitches that are left.** A jump with F9, and an arrival, still load everything there at once. Each floor of the lighthouse costs about 50 ms the first time you climb to it. **Still to prove on the Mac:** the first time a new material is drawn, the graphics driver prepares it, and that can hitch too. It can't be measured here.
+**Hitches that are left.** A jump with F9, and an arrival, still load everything there at once. Each floor of the lighthouse costs about 50 ms the first time you climb to it. **The first time something is drawn** the graphics driver prepares it, and that hitches too: 2 seconds at the hive on the Mac. [0.64](#064--gawky-and-the-bar--24-december) sees to the hive.
 
 [Checks](playtesting.md#063--smoother-roads) · [How it works](technical-architecture.md#063--tiles-made-on-another-core) · [Decision](decisions.md#063--smoother-roads)
 

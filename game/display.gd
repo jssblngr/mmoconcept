@@ -55,6 +55,7 @@ var level := "max"
 var eases := true                    # slows down in the background
 var free := Vector2i.ZERO            # how big the player last made the window
 var filled := false                  # or whether it was zoomed to fill the desktop
+var recalled := false                # the loading screen saw to it (boot.gd)
 var _before := "window"              # what F11 goes back to
 var _busy := false
 var _again := false
@@ -112,10 +113,14 @@ func set_level(name_: String):
 		dress()
 
 func keep(key: String,value):
-	coast.keep_setting(key,value)
+	if coast:
+		coast.keep_setting(key,value)
+	else:
+		Profile.keep(null,"picture",{key:value})
 
 # As they were left. Anything that makes no sense in the file is passed over.
 func recall(file: ConfigFile):
+	recalled = true
 	window = str(file.get_value("picture","window",""))
 	if not WINDOWS.has(window):
 		# Until 0.61 it was full screen or not. What Windows was given then is

@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.63.0. The server uses protocol 56 and should report tile check `dc21e5a5193d`. Existing saves still work and are kept as archive 17 from then on, so **back up world-data first**: 0.61 and earlier cannot read a traveler saved since 0.62. Keep your world-data folder when updating.
+Update players and host together to 0.64.0. The server uses protocol 56 and should report tile check `dc21e5a5193d`. Existing saves still work and are kept as archive 17 from then on, so **back up world-data first**: 0.61 and earlier cannot read a traveler saved since 0.62. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -302,6 +302,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.64.0 build still uses protocol 56 and traveler archive 17, and the server and every player must update together. It adds a loading screen on each player’s computer. The server looks its files over at every start, as before. The world, the saves and the server’s work are as they were. Nothing needs setting up.
 
 The 0.63.0 build still uses protocol 56 and traveler archive 17, and the server and every player must update together. Players’ computers make new land ready on another processor core and slow down in the background. The world, the saves and the server’s work are as they were in 0.62. Coming from 0.61 or earlier, back up world-data first, as below. Nothing needs setting up.
 
