@@ -16,6 +16,7 @@ middle of the skull. So one set of measures serves every body. BODY says, in met
     chin    true if it hangs far out over a high collar, so that the neck does not pull it in
     flesh   which kept triangles are bare skin and no collar, so that the new neck may stand out past them (face_cut.py)
     fold    the inner fold of the cloak at the nape, where the painted tail left a gap (face_fold.py)
+    hem     False where the collar stands so wide open that the strip hung from the neck's edge (face_build.py) would show
     mended  where a painted tail was one piece with the cloak: which cloth to take from the hair tools (face_cut.py), or a pair:
             that, and which painted cloth goes
     rest    where the figure's two bones rest

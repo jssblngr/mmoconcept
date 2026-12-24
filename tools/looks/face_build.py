@@ -1097,7 +1097,7 @@ def game(name):
         n = len(V[0])
         head[:n] = J.follow(body_of(name), P[:n], head[:n])
     tuck = tucked(name, v, len(V[0]), z["p"], s)
-    if "neck" in BODIES[body_of(name)] and not J.bare(body_of(name)):
+    if "neck" in BODIES[body_of(name)] and not J.bare(body_of(name)) and BODIES[body_of(name)].get("hem", True):
         P = drawn_in(name, P, len(V[0]))
         more, rim, tri, of, at = hem(name, P, f, uv, nor * turn, len(FF[0]))
         f = np.concatenate([f, tri])
