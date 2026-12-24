@@ -153,6 +153,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		show_mending(state.mending)
 	if state.giving>0 or giving>0 or pale>0:
 		show_giving(state,dt)
+	if moon:
+		moon.advance(self,dt)
 	var elapsed: float = state.INTERVAL - state.cooldown
 	# Corrections and collision slides move the feet but must never steer
 	# the character. Only the opening swing briefly faces its strike.
@@ -1150,7 +1152,7 @@ func show_mending(remaining: float):
 	rim.set_shader_parameter("strength",strength)
 	overlay()
 
-# A Healer giving their own Health (0.64, care.gd). The ember and the light about
+# A Healer giving their own Health (0.65, care.gd). The ember and the light about
 # them turn deep red, it beats, and the colour goes out of their face the less
 # they have left. A little of that stays when they stop.
 const PALE := .6             # how much of its colour a face can lose
@@ -1208,3 +1210,14 @@ func overlay():
 	if face and pale>.004:
 		_blanch.next_pass = light
 		face.material_overlay = _blanch
+
+# The Moon's light on them, as moonlight.gd shown() has it: how far up them it
+# stands and how far it reaches, or nothing.
+var moon                     # moonglow.gd
+func moonlit(shown: Array):
+	if not moon and not shown:
+		return
+	if not moon:
+		moon = preload("res://moonglow.gd").new()
+		add_child(moon)
+	moon.shown = shown

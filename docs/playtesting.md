@@ -1342,9 +1342,9 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
-## 0.64 · Healers give of themselves
+## 0.65 · Healers give of themselves
 
-**Change.** Kindling, the slow return of Spirit, a new Healer's weaker hand, giving of oneself. Protocol 57, archive 18. [Numbers](economy.md#064--a-new-healer-begins-small) · [Status and route](project-status.md#064--healers-give-of-themselves--24-december)
+**Change.** Kindling, the slow return of Spirit, a new Healer's weaker hand, giving of oneself. Protocol 58, archive 18. [Numbers](economy.md#065--a-new-healer-begins-small) · [Status and route](project-status.md#065--healers-give-of-themselves--24-december)
 
 | Run from `game/` | What it covers |
 | --- | --- |
@@ -1365,6 +1365,58 @@ To take pictures: `tests/giving_views.gd`. To try it alone: hold an ember in sol
 **Older tests changed,** because their exact figures were the old rates: care, identity, training, teachers, group, balance, pace and the pair in peers.gd, whose Healer now has the hand of some lessons.
 
 **Not tried:** on a Mac, by people, with headphones or speakers, three Healers giving to each other, long journeys.
+
+## The way over the lagoon, and the pool on the hill
+
+**Spoilers in this section.** What they are: [the way](teachers.md#the-way-over-the-lagoon), [the pool](teachers.md#the-pool-on-the-hill) · [How they work](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both)
+
+**Change.** Rocks under the lagoon carry people over by moonlight, in place of the two stones for two people. The pool beyond gives light to whoever stands still in it at night. Version 0.64.0, protocol 57, archive as before. No tile was changed and nothing baked.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/lagoon.gd`, rewritten | A whole month by the minute: 20 nights of 28, never by day or under a new moon. One alone walks from a far stone over the water into the pool and back, every step steered, and a client foresees each of them exactly. At seven hours without enough moon nobody gets over. Home from Pip by day and under a new moon. Dawn half way over, signing out on the rocks and coming back at noon, two people and an ember on the old stones, clouds, creatures, forged messages, the one byte that is sent, the words, and what is drawn |
+| `tests/moonstone.gd`, rewritten | Seren, Pip and the way make nobody anything |
+| `tests/moonlight.gd` | 282 checks in 45 seconds. Every condition of the pool by itself: where, nine hours, ten ages of the moon, what is in each hand, standing still, alive, on that floor. Others’ torches and embers, two at once, midnight, again once it has worn off and not before, signing out and in, the server stopping, old saves and eleven spoilt ones, a client that asks for it, sends too much or fiddles with a torch, every byte that is sent, Pip’s one line, and the same rules solo |
+| `sh tools/moon.sh` | A real server and two real clients. One walks over the water, up the hill and into the pool. The other spoils it with a torch, puts it out and sees all of it. Then the first signs out in the light and comes back with what was left. About two minutes. `NETEM="90 30 0.03"` for a bad line |
+| `tests/moonlight_views.gd` | Takes the pictures |
+
+**Measured on this Linux computer.** With twenty travellers in the town and nobody near, the pool takes one to two millionths of a second a tick. A traveller with the light costs two bytes in a snapshot, a waking pool one, nobody nothing. The lagoon costs one byte where it cost seven.
+
+**Worked out from the weather itself.** The lagoon froze over on none of 1,008 days in three different winters, while a lake further north did on 34 to 49 days of each year.
+
+**Results.** The seven suites and `life` pass, before and after. So do `lagoon`, `moonstone`, `night`, `care`, `content`, `wire`, `weather`, `teachers`, `training`, `needs`, `ember`, `leaks`, `chunking`, `folk`, `water`, `ways`, `tiles`, `identity`, `departure`, `untraining`, `raising`, `new_stars`, `satchel`, `bar`, `system`, `display`, `character_studio`, `landmarks`, `indoors`, `muse`, `accounts`, `sharing`, `select`, `moonlight`, `shared.sh`, `online.sh` and `moon.sh`. `shared.sh` fails when three other suites run beside it, because its two clients then need longer to start than it waits. Alone it passes. `hands` fails two checks. One, the size of a busy snapshot, fails on `main` in the same way. The other, the time a busy scene takes, fails only on a busy computer.
+
+**Expectations changed on purpose.** `folk` no longer has the news about the way over, and `water` finds the rocks where it found the bar.
+
+**Looked at in real renders** (software drawing, not the Mac), by day, under a thin, a half and a full moon, and with none in the sky.
+
+**Guessed:** how plain the rocks are, a minute of standing still, nine metres, and how strong the light is. **Not tested:** the frame rate. The ripples on the ground are the thing to watch, because they are worked out for each point of the screen near whoever has the light.
+
+**Nothing was tried on a Mac.** Nobody has walked there with a mouse.
+
+**Joined to `main` on top of 0.63.0 and the bar,** with [where you have walked](#a-wisps-speed-and-where-you-have-walked): 28 runs of the way and the pool, then 13 with the walks as well, 0 failures on Linux.
+
+**`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. *From reading Godot's code by memory: the renderers that draw do allow it.*
+
+## A wisp's speed, and where you have walked
+
+**Can the land keep up with a wisp?** `tests/swift.gd` carries somebody through the whole solo game at a given speed and times each frame's own work. Linux, four cores, without drawing, 60 frames a second:
+
+| Way | Speed | Tiles | Middle | 99 in 100 under | Longest | Over 33 ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| Chum's Toll to Fort Rostock, 900 m | 19.5 m/s | 14 | 2.7 ms | 6.0 ms | 15 ms | 0 |
+| The same, 350 m | 6.5 m/s | 6 | 2.6 ms | 4.6 ms | 17 ms | 0 |
+| Pebblewick to the north farms, 661 m | 19.5 m/s | 9 | 3.0 ms | 5.8 ms | 62 ms | 1 |
+| The same, 350 m | 6.5 m/s | 3 | 2.9 ms | 5.1 ms | 58 ms | 1 |
+| To Cedarhearth, 483 m | 19.5 m/s | 6 | 3.2 ms | 5.8 ms | 11 ms | 0 |
+| Past the hive's mouth, 404 m | 19.5 m/s | 6 | 3.0 ms | 5.5 ms | 127 ms | 1 |
+| The same, 200 m | 6.5 m/s | 2 | 2.2 ms | 7.2 ms | 141 ms | 1 |
+
+**So three times a runner's speed is no harder on it than a run.** The two hitches come at the same two places at either speed. The one in Pebblewick is not land being loaded: no tile was being made. The one by the hive's mouth comes while that tile is made. Neither is explained yet. `tests/tiles.gd` runs at 24 m/s and finds no tile late: `stream.gd` puts one down at once at 80 m if it has to. **Not measured:** the graphics driver's part, and anything on a Mac.
+
+**Where you have walked** (`tests/walks.gd`, 0 failures): every square of three tiles ticked and only that one; four ways walked in the shared world, against the squares counted beside it; nothing for the fallen or for whoever stands; a changed client trying fourteen verbs, long texts and impossible steering; not in the view, the snapshot or the log; sixteen kinds of spoilt text, and old and spoilt saves that lose nothing else; a restart; solo play and a fresh traveller. Each save takes 0.02 to 0.13 ms longer for somebody who has been everywhere, 9,475 bytes in place of 588.
+
+**Also run with it, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, care, raising, training, teachers, content, wire, weather, needs, ember, bar, leaks, chunking, tiles, accounts, sharing, select, departure, voyage, `life.sh`, `shared.sh`, `online.sh` and `ember.sh`. All but voyage and the last three were run on `main` first as well. Nothing was tried on a Mac.
 
 ## Mending after the fight
 

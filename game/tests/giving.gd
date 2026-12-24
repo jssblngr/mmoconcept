@@ -1,4 +1,4 @@
-# A Healer who goes on with their own Health once Spirit is out (0.64, care.gd):
+# A Healer who goes on with their own Health once Spirit is out (0.65, care.gd):
 # always a choice, never the last of it, and what others are told of it.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/giving.gd
 extends SceneTree
@@ -198,7 +198,7 @@ func raising():
 	press(Care.WINDUP+.05)
 	check(down.health==20 and p.spirit==0 and absf(p.health-(100-5-22))<.2,"let go and pressed again, their own Health makes up the rest (%.1f)" % p.health)
 	check(said(Training.GIVING.yours)==1 and p.beats==1,"with a heartbeat")
-	check(w.snapshot(friend)[1][healer.who][36]==2 and w.snapshot(other)[1][healer.who][36]==1,"which is heard by whoever it raised")
+	check(w.snapshot(friend)[1][healer.who][37]==2 and w.snapshot(other)[1][healer.who][37]==1,"which is heard by whoever it raised")
 	var hp: float = p.health
 	press(2)
 	check(p.health==hp and down.health==20,"and the hand lets go there")
@@ -295,7 +295,7 @@ func told():
 	press(1)
 	var plain := Protocol.encode_snapshot(w.snapshot(other),roster).size()
 	var row: Array = w.snapshot(other)[1][healer.who]
-	check(row[36]==0 and row[37]==0,"nothing to tell")
+	check(row[37]==0 and row[38]==0,"nothing to tell")
 	press(.1,false)
 	press(1)
 	var p = healer.fight.player
@@ -304,9 +304,9 @@ func told():
 		var back := Protocol.decode_snapshot(bytes,roster)
 		check(back.size()>0,"decoded")
 		var seen: Array = back[1][healer.who]
-		check(seen[36]==viewer[1] and seen[37]==p.beats,"whose warmth it is: %s" % viewer[0].who)
+		check(seen[37]==viewer[1] and seen[38]==p.beats,"whose warmth it is: %s" % viewer[0].who)
 		check(seen[9]==healer.book.worn.Mantle and seen[10]==healer.book.worn.Head and seen[15]=="Healer","and their clothes are still theirs")
-		check(back[1][friend.who][36]==0,"nobody else gives")
+		check(back[1][friend.who][37]==0,"nobody else gives")
 		var state = preload("res://player.gd").new()
 		Prediction.pose(state,seen)
 		check(state.giving>0 and state.for_me==(viewer[1]==2) and state.beats==p.beats,"as their screen has it")
@@ -315,9 +315,15 @@ func told():
 	healer.book.worn.Mantle = "ember"
 	healer.book.worn.Head = "crown"
 	var back := Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(friend),roster),roster)
-	check(back[1][healer.who][9]=="ember" and back[1][healer.who][10]=="crown" and back[1][healer.who][36]==2,"dressed or not")
+	check(back[1][healer.who][9]=="ember" and back[1][healer.who][10]=="crown" and back[1][healer.who][37]==2,"dressed or not")
+	# And with the Moon's light on them, which has a bit and two bytes of its own.
+	var lit: Array = w.snapshot(friend)
+	lit[1][healer.who][36] = [1.0,9.0]
+	back = Protocol.decode_snapshot(Protocol.encode_snapshot(lit,roster),roster)
+	var both: Array = back[1][healer.who]
+	check(both[36]==[1.0,9.0] and both[37]==2 and both[38]==p.beats and both[9]=="ember" and both[10]=="crown","moonlit or not")
 	press(.5,false)
-	check(w.snapshot(other)[1][healer.who][36]==0,"and it ends when they let go")
+	check(w.snapshot(other)[1][healer.who][37]==0,"and it ends when they let go")
 
 # A client can only steer. Whatever it does with that, it pays the same.
 func cheats():

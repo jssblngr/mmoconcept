@@ -1,6 +1,8 @@
 {
 	"about": "Where the residents go through the day. spots are places in the world: [east, north], as F3 shows them, and optionally a second point to look toward while standing there. Each resident has a list of hours, early to late: from is the hour (0 to 24), at lists the spots they drift between, linger is the shortest and longest stay in seconds. home always means their own marker on the tile. potter lets someone take a few steps about their marker, up to that many metres. Anyone left out stands at their marker all day (Sella does, because the font’s care works beside it). Everyone can be spoken to wherever they are, so keep teachers within an easy walk of their usual ground.",
 	"spots": {
+		"moon eggs north": [1443.8, 6125.3, 1445.75, 6124.5],
+		"moon eggs south": [1444.5, 6122.8, 1445.75, 6124.5],
 		"behind the bar": [1472.1, 3982.1, 1471.2, 3978.7],
 		"bar end": [1474.1, 3980.5, 1471.9, 3981.1],
 		"bar front": [1471.2, 3979.8, 1471.8, 3982.0],
@@ -141,7 +143,7 @@
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 3}
 		],
 		"moonwright": [
-			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2.5}
+			{"from": 0, "at": ["home", "moon eggs north", "moon eggs south"], "linger": [20, 50]}
 		],
 		"tidekeeper": [
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 3.5}

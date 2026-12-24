@@ -26,7 +26,7 @@ static var SPIRIT: Dictionary = DATA.spirit
 # How a new Healer mends, and what mending teaches once the fight is over
 # (care.gd, world.gd credit_sores).
 static var MENDING: Dictionary = DATA.mending
-# What a Healer can still do when Spirit is out (0.64, care.gd).
+# What a Healer can still do when Spirit is out (0.65, care.gd).
 static var GIVING: Dictionary = DATA.giving
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).
 static var LANDING: Dictionary = DATA.landing

@@ -126,13 +126,13 @@ func valid(d,items,subjects) -> bool:
 		return false
 	# What they have fetched and for whom, and how warm their coal is (0.62),
 	# are read with care instead (wardrobe.gd restore_record): a spoiled pocket
-	# empties itself and never loses the traveller.
+	# empties itself and never loses the traveller. So is moon (moonlight.gd).
 	# Untraining, from version 10: times unpicked and the standing kept.
 	if d.version>=10 and (not count(d.get("unlearned")) or d.unlearned>1000 or not number(d.get("seasoned"),0,1000)):
 		return false
 	if d.has("former_ranks") and not count(d.former_ranks):
 		return false
-	# Ranks that went into fewer, larger ones (0.64, wardrobe.gd melt).
+	# Ranks that went into fewer, larger ones (0.65, wardrobe.gd melt).
 	if d.has("melted") and not count(d.melted):
 		return false
 	# Tolls paid but not yet used (0.48).

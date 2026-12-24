@@ -22,7 +22,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Oda**, keeper of the ring | the stone ring on the Highsward, tile 12_14 | Healers | 5 | Circle, Wellspring | Circle 10 | another living traveller within 6 m of you |
 | **Brunna**, of the hollow | the hollow on the Reedsward, tile 10_14 at (1980, 2860) | Fighters | 4 | Fury | 5 | combat standing 5 or more (hidden; about 50 ranks for a Fighter). Varn sends Fighters to her at the same moment |
 | **Grell**, houndwife | beside the Holt hounds in Gloamholt, tile 16_10 | everyone | 4 | Houndlore | 8 | a hound hide in your satchel |
-| **Seren**, tidekeeper | on the lagoon islet, tile 2_15 | everyone | 5 | Tidewalking | — | reaching her (the lagoon needs two people; see below) |
+| **Seren**, tidekeeper | on the islet in Moonpool Basin, tile 7_31 | everyone | 5 | Tidewalking | — | reaching her, [by moonlight](#the-way-over-the-lagoon) |
 | **Ommet**, brain surgeon | the low-tide islet off the Netting, tile 1_9 | everyone | — | takes out every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
 
 **Varn** (0.48) teaches nothing himself. He stands at the Fighter’s Yard gate and [makes Fighters](decisions.md#creator-direction-varn-is-someone-to-look-up-to), as Sella makes Healers. He takes a Traveller at ten completed ranks in any skills, and his words to them change at 0, 4 and 10. What he tells a Fighter changes at combat standing 0, 2, 4, 5 (go to Brunna) and 9, once a session each. His words are under `champion` in teachers.json.
@@ -37,7 +37,7 @@ A teacher who will not teach yet says so in character, and never names the rule:
 | Grell | "You smell of town. Bring me something of theirs, and we'll talk." |
 | Hesk, Oda, Brunna to someone of the other path | the town teachers' line: "I teach Healers (or Fighters). Bram teaches everyone in the yard…" (out of character for a hidden teacher; a candidate for their own line) |
 
-**Hints in town.** No markers, no log. Tarn (sailmaker) mentions a cove with one way in and a woman who says there are always others (Wick). Sella (well tender) names Maud and Hale and says "others keep to themselves". Kest mentions Brunna, who hits a stone in a hollow on the Reedsward and only bothers with Fighters who've been flattened a few times. Tovin mentions someone under a broken arch among the farms who reaches deeper, and says you'd want steady hands first (Hesk). Wenna (field warden) mentions the ring on the Highsward where nobody sits alone (Oda). Iri (dye frames) says a woman keeps the hounds' company and won't speak to anyone who smells only of town (Grell). Ula and Ena have the lagoon lines below.
+**Hints in town.** No markers, no log. Tarn (sailmaker) mentions a cove with one way in and a woman who says there are always others (Wick). Sella (well tender) names Maud and Hale and says "others keep to themselves". Kest mentions Brunna, who hits a stone in a hollow on the Reedsward and only bothers with Fighters who've been flattened a few times. Tovin mentions someone under a broken arch among the farms who reaches deeper, and says you'd want steady hands first (Hesk). Wenna (field warden) mentions the ring on the Highsward where nobody sits alone (Oda). Iri (dye frames) says a woman keeps the hounds' company and won't speak to anyone who smells only of town (Grell). Ula, Ena and Tarn have [lines about the lagoon](#the-way-over-the-lagoon).
 
 ## What the new skills do
 
@@ -45,7 +45,7 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 
 | Skill | Teacher | What it does on the server | Numbers |
 |---|---|---|---|
-| **Kindling** (working name, 0.64) | Ena | A blend, and the first lesson for a Healer: Spirit comes back much sooner, with a little Mending and Solace. It replaced Spirit and Flow. The name players see is one line in teachers.json, `titles`. | per rank: 6 Flow, 0.4 Mending, 0.2 Solace |
+| **Kindling** (working name, 0.65) | Ena | A blend, and the first lesson for a Healer: Spirit comes back much sooner, with a little Mending and Solace. It replaced Spirit and Flow. The name players see is one line in teachers.json, `titles`. | per rank: 6 Flow, 0.4 Mending, 0.2 Solace |
 | **Reach** | Maud | A Healer's touch carries further than arm's length, for healing and raising. | +0.1 m per rank, at most +1.2 m |
 | **Surge** | Maud | Heals someone below 40% Health much faster, at a higher Spirit price per point healed. | +15% speed per rank (at most +200%), Spirit per point × (1 + 0.6) |
 | **Circle** | Oda | Others close beside your patient who are hurt get part of each moment's healing, paid only in Spirit (no support credit). | radius 1.6 m + 0.15 per rank (at most 3.2 m); share 20% + 4% per rank (at most 60%) |
@@ -57,7 +57,7 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 | **Houndlore** | Grell | Evade hounds more often and land more double blows on them. | evasion +1.2% per rank (at most 10%); double blow +5% per rank (at most 40%) |
 | **Tidewalking** | Seren | A blend: Balance recovery, Health recovery, a little Health, a little Pathfinding. | per rank: 0.4 Footwork, 0.3 Renewal, 0.3 Endurance, 0.25 Pathfinding |
 
-**Overlaps, on purpose.** Spirit comes back sooner through Ena (Kindling), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Since 0.64 nobody teaches the size of the pool by itself. Only those last two still add a little to it. Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
+**Overlaps, on purpose.** Spirit comes back sooner through Ena (Kindling), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Since 0.65 nobody teaches the size of the pool by itself. Only those last two still add a little to it. Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
 
 **Combat standing weights** (hidden, 0.48): Fury 1; Tidewalking and Houndlore 0.6; Wellspring and Kindling 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
 
@@ -89,7 +89,7 @@ The ledger shows *Fresh materials, Begun, Well along, Last lesson, Spent* (and *
 |---|---|---|---|
 | **The Wend reed gap** | tile 14_10, north of Tollboard Bridge, about (928, 700) to (958, 700) | Pathfinding 1 | a second crossing of the Wend into Gloamholt |
 | **The low-tide path** | tile 1_9, from the Netting shore out to the tower-stub islet | Pathfinding 2 | leads to Ommet |
-| **The causeway** | tile 2_15, lagoon shore to Seren's islet | the lagoon open (see below) | Pathfinding does not open it |
+| **The rocks in the lagoon** | tile 7_31, from the south shore to Seren’s islet | [moonlight](#the-way-over-the-lagoon) | Pathfinding does not open it |
 
 Inside a way, water and shore don't stop someone who may use it; walls and the region's edge still do. The server decides per traveller; others see them walk across the water. Creatures never enter a way, even chasing. Every way can always be walked back toward its shore end, so nobody is ever stranded on an islet (if you lose the skill by unpicking at Ommet, the font calls you home).
 
@@ -169,22 +169,69 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 **To judge.** Would you have worked out where the coal had to go, and when? Was a minute and a half in the light too long? Is it clear up on the ring what to do? Does Cobb say too much? Is a dark ember a fair price for departing, or only a nuisance?
 
-## The lagoon (tile 2_15)
+## The way over the lagoon
 
-*Since 0.62 nobody needs the lagoon to become a Healer. It all still works, and Pip’s stones are moon eggs that aren’t given to anybody for now.*
+*By the creator, 24 December: “There’s some faint rocks under the water creating a path to Pip, but only when there’s some moonlight. You can’t cross the water there during the day, and you can’t cross during a new moon.”* Until then two people had to stand on two flat stones together.
 
+**Seren and Pip live on an islet in Moonpool Basin,** and there is one way to it. Rocks lie under the water, from the south shore straight north, and they are only there while the Moon shines on them. Nothing says so.
 
-**What is there.** Two flat stones on the shore (west at about (142, 997), east at about (183, 990), 41 m apart), a spring to the north (about (162, 1011)), Seren on the islet in the middle, and a causeway hidden under the bed from the beach (162, 963.5) to the islet (162, 986.5).
+| | |
+| --- | --- |
+| ![The rocks under a full moon](art/moonlight/way-over.jpg) | ![The same place by day](art/moonlight/way-over-by-day.jpg) |
+| ![Under a thin moon, just before it sets](art/moonlight/way-over-thin.jpg) | ![On the rocks, with the pool’s light on them](art/moonlight/on-the-way-lit.jpg) |
 
-| Step | What it takes | What you see |
-|---|---|---|
-| One stone held | stand on it (alive, connected) | that stone sinks a little |
-| Both held | both stones at once | foam rings the islet, the water starts drawing back |
-| Open | both held together for 2 s | a sandbar and stepping stones rise; the causeway can be walked |
-| Stays open | anyone still on a stone; closes 3 s after the last steps off | sandbar sinks again |
-| Spring touched | a Healer with the ember presses the spring | the spring lights |
-| Set | spring touched while open | open for 90 s with nobody on the stones; spring stays lit |
+- **When.** On 20 of 28 nights. The whole night round the full moon, about 37 minutes of play. Around the half moon some 18, before the middle of the night while the moon grows and after it while it shrinks. At the thinnest crescent that counts, five. Never by day, and never for the eight nights round the new moon.
+- **The same for everybody.** The server goes by the hour and the moon and nothing else.
+- **Clouds** make the rocks hard to see. They still carry.
+- **Nobody is ever stranded.** Wading back to the south shore works at any hour, by day as well.
+- **They stay faint,** also under a full moon, and never stand out of the water. Whoever walks on them stands in it up to the ankles.
+- **No ice.** The lagoon didn’t freeze over in three winters that were worked out, so nobody walks round the secret in the cold months.
+- **The two old stones** still lie on the shore, 56 m apart, and do nothing. The well between them is gone.
 
-One traveller can't do it: by the time they have run 41 m to the other stone, the first has let go. Two can: one holds while the other crosses, then they swap, or both cross while it is set. Three can all cross together. Nothing in the interface mentions it. Ula: "Two flat stones on its shore, a long run apart, and the water minds both of them or neither." Ena: "a light hand on [the spring] would hold the sea back a good while, if the sea was already listening."
+**Who talks about it.** Ula remembers the stones, and drew the lagoon once by day and once by night. Ena knows that people used to go over there at night. Tarn showed Vey some rocks that weren’t there. Seren says it to whoever has come: “You came over the water. Everybody does. Hardly anybody looks down.”
 
-**Solo testing.** F10 in solo play leaves a development helper standing where you are; F10 again beside them sends them away. The helper holds whatever stone they stand on and counts as company for Oda. It never works online.
+## The pool on the hill
+
+**The biggest secret in the game so far. No page a player reads may give it away:** not What’s new, not the guide, no hint, no tooltip, no line in the log that explains. The way in has been in the game all along. At night Pip says: “Oh, you should see it from inside the pool. Don’t get in the pool.”
+
+**So get in the pool.** At night, with nothing burning in your hands, and stand still. After about twenty breaths the eggs are bright, then the blue climbs up you from the knees, and you walk out with moonlight on you.
+
+| | |
+| --- | --- |
+| ![Asleep](art/moonlight/before.jpg) | ![The blue is up to the chest](art/moonlight/during.jpg) |
+| ![It is on them](art/moonlight/after.jpg) | ![Down the hill](art/moonlight/hill.jpg) |
+| ![With somebody who carries a torch](art/moonlight/torch.jpg) | ![The same walk once the moon has set](art/moonlight/hill-dark.jpg) |
+
+| What it takes | Exactly |
+| --- | --- |
+| Night | from the hour Pip begins to say that line until first light, 21 to 5 |
+| A moon | any night but those of the new moon, which are three and a half of twenty-eight. It needn’t have risen, but without it nobody new gets over the water |
+| In the water | within 1.3 m of the middle |
+| Empty hands | no torch, no ember, not even a dark one. In the satchel they don’t matter |
+| Standing still | 60 seconds: 34 in which only the eggs brighten, 26 in which the blue climbs. A step to the side costs six of them |
+| Nobody’s light close by | a torch or a burning ember within 9 m makes it sink again. The lantern beside the pool doesn’t, nor does the same light on somebody else. So two can stand in it together |
+| None of it left on you | once it has worn off, get in again, as often as you like |
+
+**What it gives.** A light of your own for 2 minutes that takes no hand. It reaches 9 m, where a torch reaches 12.5, and everybody near sees by it. For the last 15 seconds it sinks back down. Every step leaves a ring in the grass, as on water. It costs nothing.
+- **The log says one thing:** “It’s cold, and it isn’t yours.”
+- **Pip says one thing,** if you talk that same night, and once in a life: “I said don’t. … Well. It likes you. It doesn’t like everybody. It didn’t like the goose.”
+- **Signing out** stops the clock. By the next day it’s gone.
+- **By day** nothing of it shows, and nothing is left of it.
+
+**Two small changes round it.** The grass used to grow through the pool, so that it could hardly be seen. Now it lies open, with a rim of stones, and whoever wades in stands in it up to their knees. And Pip used to wander about in it, which made the warning odd. Now they walk round it.
+
+**Is this place lit by moonlight?** One question, `moonlit` in world.gd and coast.gd, for whatever is only ever to show in it. Nothing asks yet.
+
+### A playtest route for both
+
+Solo, about five minutes.
+
+1. Press **F9** and choose Moonpool Basin. Walk north to the water. By day there is nothing there.
+2. Press **T**, an hour at a time, until it is night. If the log says “New moon” or a crescent, press **Y** until it says “Full moon”. Look at the water, and walk over.
+3. Follow the lanterns up the hill to Pip. Put your torch out (**F**) or your ember away, step into the pool and stand still for a minute.
+4. Walk down the hill and back over the water. Light a torch on the way, put it out again, and compare. When the light has gone, get in once more.
+5. Talk to Pip. Then press **T** until morning and wade home.
+
+**To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Is a minute too long, are two minutes of light too short? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
+
+**Solo testing.** F10 in solo play leaves a development helper standing where you are; F10 again beside them sends them away. They can stand at the lighthouse’s glass and count as company for Oda. It never works online.

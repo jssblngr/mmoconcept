@@ -141,7 +141,12 @@ func feet(scene):
 	check(sea.footing(Vector2(1441,3932),4.0)==0,"feet stay on dry ground")
 	var ford: float = sea.footing(NARROWS,-.45)
 	check(ford<-.25 and ford>-.45,"a traveller wades the ford (%.2f)" % ford)
-	check(sea.footing(Vector2(1440,6020),-.45)==0,"and walks on top of the causeway's bar")
+	# In the lagoon they stand on the rocks while those are there, and wade home without.
+	scene.lagoon.open = true
+	var rocks: float = sea.footing(Vector2(1440,6020),-.45)
+	scene.lagoon.open = false
+	var home: float = sea.footing(Vector2(1440,6020),-.45)
+	check(rocks<-.1 and rocks>-.3 and home<rocks-.05 and home>-.45,"shallower on the rocks in the lagoon than without them (%.2f, %.2f)" % [rocks,home])
 	sea.advance(15.0,0.0)
 	var before: float = scene.motion.map.height(OFFSHORE)
 	sea.advance(9.0,1.0)
@@ -236,18 +241,14 @@ func surface(scene):
 			wet += int(node.get_node("Built").material_overlay!=null)
 	check(wet==2,"the pier's piles fade with depth (%d)" % wet)
 
-# The water is clear now, and Moonpool's causeway must still be a secret.
+# The water is clear now, and what lies in Moonpool must still be a secret by day.
 func secret(scene):
 	var view = scene.lagoon_view
-	view.show_state([0,0.0,false,false],.1)
-	var parts: Array = [view.bar]+view.steps
-	check(parts.all(func(part): return not part.visible),"a shut causeway cannot be seen by looking down")
-	view.show_state([3,.1,false,false],.1)
-	var top: float = view.bar.position.y+.2
-	check(view.bar.visible and top<view.surface-1.25,"it starts from under the bed (%.2f m down)" % (view.surface-top))
-	view.show_state([3,1.0,true,false],.1)
-	check(absf(view.bar.position.y+.02-view.surface)<.001,"and stands where it always stood once open")
-	view.show_state([0,0.0,false,false],.1)
+	view.advance(view.middle,false,0.0,0.0,20.0)
+	check(not view.rocks.visible,"nothing can be seen in the lagoon by looking down by day")
+	view.advance(view.middle,true,1.0,0.0,20.0)
+	check(view.rocks.visible and view.rocks.position.y<view.surface-.1,"and by night it lies under the surface")
+	view.advance(view.middle,false,0.0,0.0,20.0)
 
 # The moon in the water is inside the ordinary view at its highest, whichever
 # way the view is turned, and follows the clock.

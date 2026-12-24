@@ -1124,11 +1124,11 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
-## 0.64 · Healers give of themselves
+## 0.65 · Healers give of themselves
 
 **Creator decision, 24 December.** The rules for healers that the class session worked out are accepted whole. "Love a healer continuing with their own health", with feedback, "such as a sound indicating they're taking damage". The rest "sounds great". From the direction above: healers have a small pool that comes back by itself and fast, and for somebody new it comes back incredibly slowly.
 
-**Built, with [numbers](economy.md#064--a-new-healer-begins-small):** slow return for everybody untrained; Ena's one combined lesson, Kindling (working name); a new Healer who mends less and pays more; no lessons in the size of the pool from Healers' trainers; mending that counts after the fight; giving of oneself.
+**Built, with [numbers](economy.md#065--a-new-healer-begins-small):** slow return for everybody untrained; Ena's one combined lesson, Kindling (working name); a new Healer who mends less and pays more; no lessons in the size of the pool from Healers' trainers; mending that counts after the fight; giving of oneself.
 
 **Chosen while building, open to change:**
 

@@ -41,7 +41,7 @@ The game's own movement code ran each of these, slopes included, with no creatur
 
 These show hidden ways and how to open them. Players may want to find those for themselves.
 
-- [How far you can go, with the secrets](art/travel-map-secrets.jpg): what Pathfinding and a second pair of feet open, and every floor of the hive.
+- [How far you can go, with the secrets](art/travel-map-secrets.jpg): what Pathfinding opens, what opens only now and then, and every floor of the hive.
 - [The Redjaw Hive](art/concepts/maps/redjaw-hive.jpg), painted: chambers, creatures and doorways.
 - [The hive as a plan](art/hive/plan.jpg): who is where.
 

@@ -1,12 +1,12 @@
-# The Clearing · POC 0.64.0
+# The Clearing · POC 0.65.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.64 · Healers give of themselves · 24 December
+## 0.65 · Healers give of themselves · 24 December
 
 **Creator direction.** The class session's rules for healers, accepted whole: "love a healer continuing with their own health", with feedback, "such as a sound indicating they're taking damage", and the rest "sounds great".
 
-**On the branch `claude/lore-spirit`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.64.0`, protocol 57, archive 18, tile check `dc21e5a5193d`. **Host and players update together.** Once 0.64 has saved a traveller, 0.63 can’t open them.
+**On the branch `claude/lore-spirit`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.65.0`, protocol 58, archive 18, tile check `dc21e5a5193d`. **Host and players update together.** Once 0.65 has saved a traveller, 0.64 can’t open them.
 
 | By day | By night |
 | --- | --- |
@@ -14,10 +14,11 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 - **Out of Spirit, let go and press again,** and a Healer goes on with their own Health. For raising too. It is always a choice.
 - **You hear what it costs you:** a heartbeat. Your friend hears it softly. The ember turns deep red, the Health bar beats, and your face loses its colour.
+- **The glow of mending sinks with the light about it,** gold or red. In the dark it shows who mends whom, and nothing of the way. A torch is worth as much as before. [Picture](art/healing/glow-in-the-dark.jpg): gold and red with no moon, red under a full moon, and a torch.
 - **Spirit comes back slowly for everybody new,** and Ena's one lesson, **Kindling** (working name), mends that. After one it takes 73 seconds instead of 125, after seven 25.
 - **A new Healer mends less and pays more,** until some 20 to 60 ranks of Mending.
 - **Healers who exist keep every point** they earned. Spirit and Flow became Kindling. Tested with seventeen saves made by 0.62 itself.
-- **In a hard fight giving is worth a lot:** a group of twenty ranks each comes home 69% of the time, as before 0.64, and 42% if their Healer won't give. *Bots.*
+- **In a hard fight giving is worth a lot:** a group of twenty ranks each comes home 69% of the time, as before 0.65, and 42% if their Healer won't give. *Bots.*
 - **The archer at Fort Rostock is Quill now.** The drillmaster stays Hale.
 
 **What I would watch: the middle of the first evening.** A new Healer with two Fighters has 15 ranks after two hours, where it was 10 in 0.62. But from about 25 minutes to an hour and a half, one den to the next takes 101 seconds and not 66, and for 15 of them somebody is hurt while the Healer has nothing to give. The Fighters learn a third less in that stretch. If it bores people, let a new Healer mend 3 Health a second and not 2: that is one number, `first` in teachers.json, and it takes nearly all of the waiting away. [All the numbers](economy.md#the-first-evening)
@@ -27,12 +28,24 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 2. Is anything missing? Look at your training (**L**) and at how fast the Spirit bar fills.
 3. Take your ember in hand (**3**) and press **Shift+F10**. A badly hurt helper stands in front of you, and your Spirit is out. Press into them. Your hand lets go. Go on pressing: nothing more happens.
 4. Let go of the mouse, then press again, and listen. Go on until hardly anything is left. Once on the Mac's own speakers and once with headphones.
-5. **T** until it is night, and the same again. Step back to your usual distance.
+5. **T** until it is night, and the same again, away from the town's lamps. Step back to your usual distance. Then take the torch (**2**) and compare.
 6. With a friend, both new: half an hour at the mill, a Healer and a Fighter. Is there too much standing about?
 
-**To judge.** Is it a heart, or a drum? Can you hear it on the speakers at all? Does it worry you enough near the end, and is it ever a nuisance? Would you know from ten metres away what somebody is doing? Does anybody begin it by accident?
+**To judge.** Is it a heart, or a drum? Can you hear it on the speakers at all? Does it worry you enough near the end, and is it ever a nuisance? Would you know from ten metres away what somebody is doing? In the dark, is the glow plain enough, and still no use for finding your way? Does anybody begin it by accident?
 
-[Checks](playtesting.md#064--healers-give-of-themselves) · [How it works](technical-architecture.md#064--giving-of-oneself) · [Decision](decisions.md#064--healers-give-of-themselves)
+[Checks](playtesting.md#065--healers-give-of-themselves) · [How it works](technical-architecture.md#065--giving-of-oneself) · [Decision](decisions.md#065--healers-give-of-themselves)
+
+## 0.64 · Quiet at the lagoon · 24 December
+
+**Creator direction.** Two things players should find out by themselves, so they stand [on the spoiler page](teachers.md#the-way-over-the-lagoon) and not here. And a beginning of something larger: the world remembers where each traveler has walked.
+
+**On `main` since 24 December, at the creator’s word.** Version `0.64.0`, protocol 57, archive 17, tile check `dc21e5a5193d`. No tile was baked. **Host and players update together.** Saves open as before. A 0.63 game opens a newer save too, and forgets what's new in it when it saves.
+
+- **The two stones at Moonpool do nothing any more.**
+- **Where somebody has walked** is kept with them in squares of 32 m, by the server, or by the solo game in its own save. No message can change it, and nobody is told of it. It's for something that is still being built. [How it works](technical-architecture.md)
+- **Built and tested on Linux.** Not yet tried on a Mac, and the frame rate at the lagoon by night hasn't been measured.
+
+**Mac playtest route:** [with spoilers](teachers.md#a-playtest-route-for-both), about five minutes, solo.
 
 ## The bar on 1 to 6 and the Abilities page · 24 December
 

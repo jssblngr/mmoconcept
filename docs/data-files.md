@@ -67,11 +67,11 @@ In teachers.json, `standing` holds how much each skill counts toward a traveller
 
 `helping` (0.48) holds what a traveller learns by helping in easier country: `part` of what their companion learned, within `near` metres, having mended within `lately` seconds, and the two log lines (no digits). See [who learns from a kill](economy.md#who-learns-from-a-kill).
 
-`titles` (0.64) is what players see in place of a skill's id. To rename Kindling, change it there and nowhere else: saves, pictures and the rest of the file go by the id.
+`titles` (0.65) is what players see in place of a skill's id. To rename Kindling, change it there and nowhere else: saves, pictures and the rest of the file go by the id.
 
-`spirit` (0.64) holds how much Spirit `returns` a second to anybody untrained and how long it `waits` after use (three seconds at most). `mending` holds how a new Healer mends: `first` Health a second, `spends` Spirit a second until each Health is down to `cheapest`. The skill's numbers under `ranks` are Health a second, added to `first`.
+`spirit` (0.65) holds how much Spirit `returns` a second to anybody untrained and how long it `waits` after use (three seconds at most). `mending` holds how a new Healer mends: `first` Health a second, `spends` Spirit a second until each Health is down to `cheapest`. The skill's numbers under `ranks` are Health a second, added to `first`.
 
-`giving` (0.64) holds what a Healer can still do without Spirit: `least` Health a second for `cost` of their own each, a heartbeat for every `beat` Health that goes, twice as many below `pale` of all they have, and two log lines, `spent` when the hand lets go and `yours` when they begin (no digits). See [giving of yourself](economy.md#giving-of-yourself).
+`giving` (0.65) holds what a Healer can still do without Spirit: `least` Health a second for `cost` of their own each, a heartbeat for every `beat` Health that goes, twice as many below `pale` of all they have, and two log lines, `spent` when the hand lets go and `yours` when they begin (no digits). See [giving of yourself](economy.md#giving-of-yourself).
 
 `mending` also holds what a Healer learns by mending once the creature has fallen: `after`, the part of its lesson (at most 0.9, or it would pay to leave friends hurt), for `within` seconds, and the log line `learned` (no digits). See [mending after the fight](economy.md#what-mending-after-the-fight-teaches).
 

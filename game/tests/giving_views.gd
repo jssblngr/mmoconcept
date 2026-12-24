@@ -1,4 +1,4 @@
-# 0.64: renders of a Healer who has run out of Spirit and gives their own Health.
+# 0.65: renders of a Healer who has run out of Spirit and gives their own Health.
 # Needs a display (Xvfb works). Not a pass/fail suite.
 # XDG_DATA_HOME=$(mktemp -d) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \
 #   --rendering-driver opengl3 --audio-driver Dummy -s tests/giving_views.gd -- out=/tmp/giving size=1280x720 give:noon:.5 give:night:.2
@@ -6,7 +6,8 @@
 #                                      the moment between two beats. hour: noon, dusk, night. who is a
 #                                      number, and stands for somebody else
 # mend:hour[:left[:zoom[:body]]]       the same two, while there is still Spirit
-# none: and torch: the same two again, nobody mending, and with a torch in place of the ember
+# none:, torch: and lit: the same two again, nobody mending, with a torch in place of the ember, and
+#                                      with the Moon's light on whoever would mend
 # at=east,north elsewhere than by the font   moon=0 to 30, 14 is full   bare: no onlookers and no words
 extends SceneTree
 
@@ -119,6 +120,7 @@ func run():
 		if part[0]=="torch":
 			scene.hero.show_torch("Left")
 			scene.lamps.advance(hour,scene.hero.position,3.0)
+		scene.hero.moonlit([1.0,preload("res://moonlight.gd").GIFT.reach] if part[0]=="lit" else [])
 		scene.hero.set_guise(scene.book.guise)
 		scene.hero.hold("Moonstone",scene.hero.stone_wanted,true)
 		p.facing = Vector2(-.75,-.66)

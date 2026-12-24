@@ -7,7 +7,7 @@ extends RefCounted
 # and tests/content.gd runs the same check headless.
 
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -182,6 +182,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"routines": return build_routines(c,source,raw("residents",sources))
 		"needs": return build_needs(c,source,raw("residents",sources),raw("names",sources))
 		"ember": return build_ember(c,source,raw("residents",sources),raw("names",sources))
+		"moonlight": return build_moonlight(c,source,raw("residents",sources),raw("names",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -581,7 +582,7 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 const PERIODS := ["dawn","day","dusk","night"]
 const MOODS := ["any","dawn","day","dusk","night","hurt","Fighter","Healer"]
 # What the world remembers of what travellers did, and the words each may use.
-const NEWS := {"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"],"tide":[]}
+const NEWS := {"joined":["who"],"raised":["who","helper"],"fell":["who"],"hunt":["who","beast"],"pledge":["who","role"]}
 const LINE := 200          # letters that fit the conversation panel
 const SPOKEN := 80         # and a speech bubble
 
@@ -791,6 +792,38 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 	out.keeper["calls"] = {}
 	for key in CALLS:
 		out.keeper.calls[key] = c.lines(calls,key,"keeper calls",SPOKEN,places)
+	return out
+
+# The pool on the hill and the light it lends (moonlight.gd). Spoilers.
+static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Dictionary:
+	c.only(source,["about","way","pool","gift"],"the file")
+	var known := section(residents,"residents")
+	var places := section(names,"places")
+	var pool: Dictionary = c.group(source,"pool","the file")
+	c.only(pool,["keeper","beside","reach","near","waits","brightens","spoils","given","scolds"],"pool")
+	var out := {"pool":{"keeper":c.text(pool,"keeper","pool"),"beside":[0.0,0.0]},"gift":{}}
+	if residents is Dictionary and not known.has(out.pool.keeper):
+		c.say('pool: there is no resident "%s" in residents.json.%s' % [out.pool.keeper,c.guess(out.pool.keeper,known.keys())])
+	var beside := c.numbers(pool,"beside",2,"pool")
+	if beside:
+		out.pool.beside = beside
+	for key in ["reach","near","waits","brightens","spoils"]:
+		out.pool[key] = c.number(pool,key,"pool",.1)
+	for key in ["given","scolds"]:
+		out.pool[key] = c.fill(c.text(pool,key,"pool"),places,"pool")
+	if out.pool.brightens>=out.pool.waits:
+		c.say('pool: "brightens" should be less than "waits": the blue has to climb as well.')
+	if out.pool.near<out.pool.spoils+4:
+		c.say('pool: "near" should be at least four metres more than "spoils", or somebody running up with a torch is seen too late.')
+	var way: Dictionary = c.group(source,"way","the file")
+	c.only(way,["light"],"way")
+	out["way"] = {"light":c.number(way,"light","way",.001,1)}
+	var gift: Dictionary = c.group(source,"gift","the file")
+	c.only(gift,["lasts","reach","fades"],"gift")
+	for key in ["lasts","reach","fades"]:
+		out.gift[key] = c.number(gift,key,"gift",.1)
+	if out.gift.fades>out.gift.lasts or out.gift.reach>25:
+		c.say('gift: "fades" is part of "lasts", and "reach" can be 25 metres at the most.')
 	return out
 
 # Where things are made, and each activity's numbers (making/hands.gd). An
@@ -1078,7 +1111,7 @@ static func build_mending(c: Checker,source: Dictionary) -> Dictionary:
 		c.say('mending: "learned" should not show numbers.')
 	return out
 
-# A Healer who goes on with their own Health (0.64, care.gd).
+# A Healer who goes on with their own Health (0.65, care.gd).
 static func build_giving(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"giving","the file")
 	c.only(d,["about","least","cost","beat","pale","spent","yours"],"giving")
