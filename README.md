@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.58.1, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.59.0, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -12,6 +12,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**0.59 · Seasons and weather.** Leaves turn and fall, and snow lies in the north. It slows you, and well-walked paths get quicker. Rain puts out torches. Clouds cast shadows, and everybody shares one weather.
 
 **0.58.1 · Woods without a ruler.** The woods east of the farms and south of South Farms no longer end in straight lines.
 
@@ -23,8 +25,6 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.55 · A map with fog on it.** The painted map opens on M. Buy or earn the parts you don't have. Signposts point the way.
 
-**0.54 · The Redjaw Hive.** The first large dungeon: four floors under the North Farms. Clear water everywhere.
-
 [Every version, with pictures](docs/whats-new.md)
 
 ## What's in the game
@@ -35,6 +35,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 - Four settlements: Pebblewick, where you land, and Cedarhearth, Tamarak and Fort Rostock, each ten or eleven minutes' run from it.
 - Buildings with stairs, upper floors and cellars. A dark cave. A dungeon that gets harder with every floor.
 - A 100-minute day, a moon with phases, tides that rise and fall, and nights that need a torch.
+- Four seasons, with rain, storms, and snow in the north. A year takes 23 days.
 - Forty-seven residents to talk to. About half keep their own hours.
 
 ### You

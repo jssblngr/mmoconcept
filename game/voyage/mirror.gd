@@ -1,6 +1,6 @@
 extends "res://vellum.gd"
 
-# The barber's mirror (0.59): a new traveller sees themselves and chooses their
+# The barber's mirror (0.60): a new traveller sees themselves and chooses their
 # colours and pattern (guise.gd). It knows nothing of the ship. voyage.gd opens
 # it with who they are and what they chose before, hears every change, and is
 # told when they are done.

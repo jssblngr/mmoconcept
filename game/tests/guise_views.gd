@@ -1,4 +1,4 @@
-# Pictures of the barber's mirror (0.59, voyage/mirror.gd) and of travellers in
+# Pictures of the barber's mirror (0.60, voyage/mirror.gd) and of travellers in
 # colours of their own, at play zoom. Not a test: somebody looks at them.
 #   XDG_DATA_HOME=$(mktemp -d) xvfb-run -a godot --path game -s res://tests/guise_views.gd
 # Images go to user://views/, or to the folder in VIEWS. ONLY=mirror or =deck.

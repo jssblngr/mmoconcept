@@ -87,7 +87,7 @@ func valid(d,items,subjects) -> bool:
 		return false
 	if (d.has("blade") and not d.blade is String) or (d.has("under") and not d.under is String):
 		return false
-	# What they look like (0.59). Missing means as painted, and a number that
+	# What they look like (0.60). Missing means as painted, and a number that
 	# means nothing to them is left out (guise.gd tidy).
 	if d.has("guise") and not d.guise is Array:
 		return false
