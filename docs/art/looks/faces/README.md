@@ -288,7 +288,7 @@ The broadest and the leanest of either body, six moments of a run and a swing, w
 - **Mouths don't open** and eyes don't blink.
 - **Gawky at play size:** his two-way eyes are only a few dots there. They show in the mirror, in its small picture and in a close view.
 - **Blotches and Net** run a little coarse on the men's throats.
-- **Crowns at play size:** the tall and the curled horns read from a distance. The short horns, the fringe and the pearls hardly show there in the hide's own colour ([sheet](frosk-crowns.jpg)); another colour helps them.
+- **Crowns at play size:** the tall and the curled horns read from a distance. The short horns, the fringe and the pearls hardly show there in the hide's own colour ([sheet](frosk-crowns.jpg)). A contrasting colour may help; that has not been tried.
 - **Crowns on the painted head** (number 0) are placed by eye and sit less well than on the five.
 - **Not tested on the M1 Air.** All pictures are from Linux with software drawing.
 
