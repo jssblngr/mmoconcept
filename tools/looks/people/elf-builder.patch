@@ -8,7 +8,7 @@
  import face_join as J
  import face_men as H
  import face_mesh as M
-@@ -741,10 +742,16 @@
+@@ -764,10 +765,16 @@
      pic = np.where((d.hit | on_eyes())[..., None], pic, spread(pic, d.hit))
      dab = (np.abs(u - MOUTH_AT[0]) < .012) & (np.abs(v - MOUTH_AT[1]) < .012)
      pic[dab] = np.array([.33, .15, .12]) * (.8 if H.trait(name, "dusk", name == "human_m_1") else 1)
@@ -25,11 +25,19 @@
      iris = np.zeros((PAGE, PAGE), np.float32)
      for a, b in EYES_AT:
          rr = np.hypot(u - a, v - b) / EYE_HALF * 1.45
-@@ -951,8 +958,16 @@
+@@ -1090,7 +1097,7 @@
+         n = len(V[0])
          head[:n] = J.follow(body_of(name), P[:n], head[:n])
+     tuck = tucked(name, v, len(V[0]), z["p"], s)
+-    if "neck" in BODIES[body_of(name)] and not J.bare(body_of(name)):
++    if "neck" in BODIES[body_of(name)] and not J.bare(body_of(name)) and BODIES[body_of(name)].get("hem", True):
+         P = drawn_in(name, P, len(V[0]))
+         more, rim, tri, of, at = hem(name, P, f, uv, nor * turn, len(FF[0]))
+         f = np.concatenate([f, tri])
+@@ -1098,6 +1105,13 @@
+         uv, (nor, tan) = np.concatenate([uv, at]), (np.concatenate([k, k.reshape(-1, k.shape[2])[of]]) for k in (nor, tan))
      tan = tan.copy()
      tan[..., :3] *= turn
-+    tuck = tucked(name, v, len(V[0]), z["p"], s)
 +    if "fold" in BODIES[body_of(name)]:                 # the cloak's own, so it stays with the chest
 +        fp, ff, fu, fn = Fold.around(body_of(name), BODIES[body_of(name)]["fold"])
 +        ft, fn = tangents(fp, ff, fu, fn)
@@ -38,19 +46,17 @@
 +        head, tuck = np.r_[head, np.zeros(len(fp))], np.concatenate([tuck, fp * 0])
 +        relief[Fold.cloth(body_of(name), BODIES[body_of(name)]["fold"], PAGE)[0]] = (.5, .5, 1)
      OUT.mkdir(parents=True, exist_ok=True)
--    write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head, BODIES[body_of(name)]["rest"], tucked(name, v, len(V[0]), z["p"], s))
-+    write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head, BODIES[body_of(name)]["rest"], tuck)
+     write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head, BODIES[body_of(name)]["rest"], tuck)
      cv2.imwrite(str(OUT / (name + "_relief.jpg")), (np.clip(relief, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
-     cv2.imwrite(str(OUT / (name + "_color.jpg")), cv2.imread(str(M.CACHE / name / "color.png")), [cv2.IMWRITE_JPEG_QUALITY, 93])
-     was = json.loads((M.CACHE / name / "was.json").read_text())
 --- a/tools/looks/face_bodies.py
 +++ b/tools/looks/face_bodies.py
-@@ -13,7 +13,9 @@
+@@ -15,7 +15,10 @@
              hair tools give none
      chin    true if it hangs far out over a high collar, so that the neck does not pull it in
      flesh   which kept triangles are bare skin and no collar, so that the new neck may stand out past them (face_cut.py)
 -    mended  where a painted tail was one piece with the cloak: which cloth to take from the hair tools (face_cut.py)
 +    fold    the inner fold of the cloak at the nape, where the painted tail left a gap (face_fold.py)
++    hem     False where the collar stands so wide open that the strip hung from the neck's edge (face_build.py) would show
 +    mended  where a painted tail was one piece with the cloak: which cloth to take from the hair tools (face_cut.py), or a pair:
 +            that, and which painted cloth goes
      rest    where the figure's two bones rest
@@ -85,6 +91,37 @@
  
  
  def dots(path, uv, gone):
+--- a/tools/looks/face_ears.py
++++ b/tools/looks/face_ears.py
+@@ -2,10 +2,12 @@
+ import numpy as np
+ 
+ 
+-def leaf(c, q, p, ear, tip=(16.5, -1.6, -13.0), high=5.0, belly=.55, cup=.7, thin=1.35, pull=1., thick=.15):
++def leaf(c, q, p, ear, tip=(16.5, -1.6, -13.0), high=5.0, belly=.55, cup=.7, thin=1.35, pull=1., thick=.15, sag=0., hang=1., bow=0.):
+     """p with both ears drawn out to a point. c: the average man's places, q: quads, ear: which places are ears'.
+     tip: where the point is, from between the eyes (centimetres: outward, up, forward). high: how tall it is where it
+-    leaves the head. thin: how soon it narrows. cup: how hollow it is. Its rim is put on that outline, its root stays
++    leaves the head. thin: how soon it narrows. cup: how hollow it is.
++    sag: how far its middle dips before it rises to the point. hang: how much of it is under that line, to one part over it.
++    bow: how far it bends back on the way out. Its rim is put on that outline, its root stays
+     where it was, and the skin between is bent as little as can be, so the folds inside are stretched along with it."""
+     from collections import defaultdict
+     from scipy.sparse import coo_matrix, diags
+@@ -51,10 +53,11 @@
+             a, b = at[-1], np.array(tip)
+             t0 = np.clip(((a - foot) @ out_) / long, 0, .3)
+             u = t0 + (1 - t0) * t
+-            wide = high / 2 * ((1 - u) ** thin * (1 + belly * u * 2.2))
+-            mid = foot[1] + (tip[1] - foot[1]) * u
++            wide = high * (1 if up > 0 else hang) / (1 + hang) * ((1 - u) ** thin * (1 + belly * u * 2.2))
++            mid = foot[1] + (tip[1] - foot[1]) * u - sag * np.sin(np.pi * u)
+             g = foot + out_ * (long * u)[:, None]
+             g[:, 1] = mid + up * wide
++            g -= face * (bow * np.sin(np.pi * u))[:, None]
+             g += face * (cup * np.sin(np.pi * np.clip(u, 0, 1) ** .7) * (1 - .4 * u))[:, None]
+             w = np.clip(t / .25, 0, 1)[:, None]                # it leaves the head where it did
+             g = at * (1 - w) + g * w
 --- /dev/null	2026-12-23 02:54:28.903357460 +0000
 +++ b/tools/looks/face_fold.py
 @@ -0,0 +1,78 @@
