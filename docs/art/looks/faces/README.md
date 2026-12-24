@@ -7,6 +7,7 @@
 | Human man | 3, in the mirror | [Heads](human_m.jpg) · [On the body](human_m-worn.jpg) · [With the new hairstyles](human_m-hair.jpg) |
 | Halfling man | 5, in the mirror | [Heads](halfling_m.jpg) · [On the body](halfling_m-worn.jpg) |
 | Halfling woman | 5, in the mirror | [Heads](halfling_f.jpg) · [On the body](halfling_f-worn.jpg) |
+| Zo man | 1, for review. Four more are drafted | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
@@ -31,6 +32,7 @@ None is taken from a real person or a photograph. Number 1 of each Halfling five
 | `halfling_f_3` | Serene | Of African forebears, about 35 | High smooth cheeks, full mouth, a level amused look, coils |
 | `halfling_f_4` | Kindly | East Asian grandmother, about 75 | Every line of it from smiling, white hair in a low knot |
 | `halfling_f_5` | Bold | Dark and proud, about 30 | Strong dark brows, a long nose, large brown eyes, black waves |
+| `zo_m_1` | Craggy | The man of the painting, about 50 | Heavy level brows and a deep frown, a broad flat nose, a wide mouth, a jaw as broad as his skull |
 
 ## In the game
 
