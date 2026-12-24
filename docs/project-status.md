@@ -4,7 +4,7 @@
 
 **Creator direction.** Months measured by the moon, each with its zodiac figure, as in Clan Lord. The figures stand in the night sky, never explained, for a scholar to work out. Snow north of Saint Jonn's Bridge and not south of it, lying all winter from Crosswind north and on high ground. Snow is slow, slides, and shuts the steepest slopes. Rain is bad for torches and snow isn't. Northern lakes freeze over for a short time. Weather is random, the server's, and the same for everyone. Then: the stars "as accurate as possible" by the hour, month and year; footprints; snow that packs down where people walk; lakes "super slippery with lots of inertia".
 
-**On branch `claude/affectionate-johnson-78l9ct`, not on `main`.** Version `0.59.0`, protocol 51, archive 15, tile check `b6f69e722c06`. Host and players update together. Saves don't change.
+**On `main` for playtest** since 24 December, at the creator's word, before anybody had played it. Version `0.59.0`, protocol 51, archive 15, tile check `b6f69e722c06`. Host and players update together. Saves don't change.
 
 ![Autumn, a snowstorm by Cedarhearth, a path trodden in the snow, and the first midnight of winter](art/seasons.jpg)
 
@@ -30,7 +30,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 **The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
 
 **Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
-1. Choose this branch in GitHub Desktop, fetch and pull. Let Godot import, press **F5**, then **W**.
+1. Pull `main` in GitHub Desktop. Let Godot import, press **F5**, then **W**.
 2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
 3. *Centaur · autumn*, then walk into any wood. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
 4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
