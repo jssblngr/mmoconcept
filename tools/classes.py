@@ -5,6 +5,7 @@ rank effects from game/data/teachers.json. Nothing in the game uses it.
     python3 tools/classes.py            every table
     python3 tools/classes.py turn       a fighter who becomes a healer
     python3 tools/classes.py mix        half and half, and dabblers
+    python3 tools/classes.py spirit     two ways with Spirit, today's and the proposal's
     python3 tools/classes.py born       how the gap between the peoples closes (tools/peoples.json)
 
 It assumes that ranks lie evenly in six fighting and five healing skills, and
@@ -123,6 +124,59 @@ def show_born():
         n = sum(BORN[p].get(k, 0) for k in useful)
         print(f'    {p:9} {n:+3d} ranks, about {paid(1000+n, FIGHTING)/pace(1000)-paid(1000, FIGHTING)/pace(1000):+4.0f} h of the {HOURS[5][0]} it takes')
 
+# The proposal of docs/classes.md, part B.
+BACK, KINDLING, QUIET = .8, {'Flow': 6, 'Mending': .4, 'Solace': .2}, 3
+SIT = (.35, 3)             # what sitting still adds a second: the first rank, the limit
+GIVE, GIVE_COST = 5, 1.5  # Health a second out of your own, and what it costs you
+
+def way(today, total):
+    """Pool, return, Health a second, Spirit for each of a healer with this many ranks."""
+    core = ({'Endurance': 1, 'Spirit': 1, 'Flow': 1, 'Mending': 1, 'Solace': .7, 'Stewardship': 1, 'Wellspring': .8} if today else
+            {'Kindling': 1.5, 'Endurance': 1, 'Mending': 1.1, 'Solace': .4, 'Stewardship': .7})
+    if total <= 4: core = {'Spirit': 1, 'Mending': 1} if today else {'Kindling': 1}
+    left = max(0, total-min(7, total//5)-(10 if total >= 100 else 0)); at = {}
+    for skill, weight in core.items():
+        n = left*weight/sum(core.values())
+        parts = {'Kindling': KINDLING, 'Stewardship': RANKS['Stewardship'], 'Wellspring': RANKS['Wellspring']}.get(skill, {skill: 1})
+        for part, share in parts.items(): at[part] = at.get(part, 0)+share*n
+    pool = 100+mellow(3.5, 900, at.get('Spirit', 0))
+    if today: return pool, 4+mellow(.1, 14, at.get('Flow', 0)), 5*(1+mellow(.012, 2.5, at.get('Mending', 0))), 1.2
+    speed = 2+mellow(.184, 12.3, at.get('Mending', 0))
+    return pool, BACK+mellow(.1, 14, at.get('Flow', 0)), speed, max(1.2, 6/speed)
+
+def show_spirit():
+    print('A healer: the pool, seconds until it is full again, Health mended a second, with one full pool, and in a fight of a minute')
+    for n in (0, 4, 10, 20, 60, 150, 400, 1000):
+        row = []
+        for today in (True, False):
+            pool, back, speed, price = way(today, n)
+            # A minute: mend whenever a third of the pool is there, wait for it otherwise.
+            spirit, done, quiet, on = pool, 0., 0., True
+            for _ in range(600):
+                if on and spirit >= speed*price*.1: spirit -= speed*price*.1; done += speed*.1; quiet = QUIET
+                else:
+                    on = spirit > pool/3; quiet = max(0, quiet-.1)
+                    if quiet == 0: spirit = min(pool, spirit+back*.1)
+            row.append(f'{pool:4.0f}, {pool/back:4.0f} s, {speed:4.1f}, {pool/price:4.0f}, {done:4.0f}')
+        print(f'  {n:5d} ranks   today {row[0]}   proposed {row[1]}')
+    health = 100
+    print(f'  Out of your own Health: a newcomer who stops at 40 gives {(health-40)/GIVE_COST:.0f} in {(health-40)/GIVE_COST/GIVE:.0f} s')
+    print('The Moon\'s way: ranks in the pool and in sitting still, seconds until full walking about and sitting')
+    for pool, sit in ((0, 0), (10, 3), (50, 15), (150, 50), (400, 130)):
+        size = 100+mellow(3.5, 900, pool)
+        print(f'  {pool:3d} and {sit:3d}   pool {size:4.0f}   {size/BACK:5.0f} s and {size/(BACK+mellow(*SIT, sit)):4.0f} s')
+    print('Both at once? Spirit for a minute of fighting (the pool and forty seconds of return), 300 ranks in all, 40% of each half in its own Spirit')
+    for lean in (True, False):
+        row = []
+        for sun in (1, .75, .5, .25, 0):
+            total = paid(300, HEALING); a, b = ranks(total*sun, HEALING), ranks(total*(1-sun), HEALING)
+            share = a/(a+b); s_, m_ = (share**GLOW, (1-share)**GLOW) if lean else (1, 1)
+            row.append(100+mellow(3.5, 900, .4*b)*m_+40*(BACK+mellow(.6, 14, .4*a)*s_))
+        print(f"  {'with the lean' if lean else 'without it  '}  all Sun {row[0]:.0f}, three quarters {row[1]:.0f}, half {row[2]:.0f}, a quarter {row[3]:.0f}, all Moon {row[4]:.0f}")
+    print('A fighter of 1,000 who takes seven lessons in Kindling')
+    n = 7/1007
+    print(f'  Spirit returns {BACK+mellow(.6, 14, 7):.1f} a second without the lean, {BACK+mellow(.6, 14, 7)*n**GLOW:.2f} with it')
+
 if __name__ == '__main__':
-    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born}
+    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born, 'spirit': show_spirit}
     for name in sys.argv[1:] or tables: tables[name](); print()

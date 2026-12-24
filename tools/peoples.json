@@ -6,5 +6,5 @@
 	"Alder": {"Aim": 14, "Spirit": 14, "Mending": 6, "Poise": 6, "Endurance": -7, "Solace": -7, "Force": -6},
 	"Knott": {"Force": 16, "Endurance": 14, "Renewal": 10, "Spirit": -12, "Dodge": -5, "Aim": -3},
 	"Minou": {"Dodge": 14, "Aim": 10, "Flow": 10, "Footwork": 6, "Endurance": -6, "Poise": -6, "Force": -4, "Solace": -4},
-	"Frosk": {"Spirit": 24, "Dodge": 10, "Renewal": 6, "Flow": -10, "Force": -5, "Endurance": -5}
+	"Frosk": {"Spirit": 24, "Dodge": 10, "Renewal": 6, "Solace": -6, "Force": -5, "Endurance": -5, "Flow": -4}
 }

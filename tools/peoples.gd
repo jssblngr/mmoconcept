@@ -33,6 +33,9 @@ static func born() -> Dictionary:
 static func lean(step: float,limit: float,ranks: float) -> float:
 	return limit*step*ranks/(limit+step*ranks)
 
+static func more(step: float,limit: float,at: Dictionary,born: Dictionary,skill: String) -> float:
+	return lean(step,limit,at.get(skill,0.0))-lean(step,limit,at.get(skill,0.0)-born.get(skill,0))
+
 # Lay a birth on a traveller whose training has just been applied.
 static func bear(p,xp: Dictionary,role: String,born: Dictionary):
 	var e: Dictionary = Training.RANKS
@@ -54,8 +57,9 @@ static func bear(p,xp: Dictionary,role: String,born: Dictionary):
 		p.miss = 1-(1-p.miss)*(1+force)
 	p.regen = clampf(e.Renewal.health_per_second*at.get("Renewal",0.0),0,e.Renewal.health_per_second_limit)
 	p.spirit_max = 100+lean(e.Spirit.spirit,e.Spirit.spirit_limit,at.get("Spirit",0.0))
-	p.spirit_rate = 4+lean(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))
-	p.ally_speed = 1+lean(e.Mending.heal_others,e.Mending.heal_others_limit,at.get("Mending",0.0))
+	# On top of whatever the game gives, so that spirit.gd can try other rules.
+	p.spirit_rate = maxf(.3,p.spirit_rate+more(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at,born,"Flow"))
+	p.ally_speed += more(e.Mending.heal_others,e.Mending.heal_others_limit,at,born,"Mending")
 	p.self_speed = 1+lean(e.Solace.heal_self,e.Solace.heal_self_limit,at.get("Solace",0.0))
 	p.health = p.vitality
 	p.balance = p.capacity

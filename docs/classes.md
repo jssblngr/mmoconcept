@@ -7,8 +7,8 @@
 | Part | What it settles | State |
 | --- | --- | --- |
 | [A. The peoples](#a-the-peoples) | What it means to be born a Knott or a Halfling | Drafted and measured. One question open |
-| B. Spirit | The Sun's way and the Moon's way | Next |
-| C. Trainers | Who teaches what, and how hard they pull | |
+| [B. Spirit](#b-spirit) | The Sun's way and the Moon's way, and what a new healer does all evening | Drafted and measured. One question open |
+| C. Trainers | Who teaches what, and how hard they pull | Next |
 | D. When they open | Doors along the way | |
 | E. Abilities on the number keys | One, two or none | |
 | F. First steps to the Moon | The glow, the book, meditation | |
@@ -80,7 +80,7 @@ Three words are used strictly here. **Decided** is the creator's. **Proposed** i
 | **Alder** | Aim 14, Spirit 14, Mending 6, Poise 6 | Endurance 7, Solace 7, Force 6 | "Patient, until we aren't. We're not as tall as we stand" |
 | **Knott** | Force 16, Endurance 14, Renewal 10 | Spirit 12, Dodge 5, Aim 3 | *Creator, for the Spirit and the strength.* "Large. We walk a long way and carry the ones who can't" |
 | **Minou** | Dodge 14, Aim 10, Flow 10, Footwork 6 | Endurance 6, Poise 6, Force 4, Solace 4 | "Quiet, warm, and nobody's." On the docks the word means weak, "and we kept the claws" |
-| **Frosk** | Spirit 24, Dodge 10, Renewal 6 | Flow 10, Force 5, Endurance 5 | *Creator, for the Spirit.* "We like the edge of things. Banks, dusk, the end of a pier" |
+| **Frosk** | Spirit 24, Dodge 10, Renewal 6 | Solace 6, Force 5, Endurance 5, Flow 4 | *Creator, for the Spirit.* "We like the edge of things. Banks, dusk, the end of a pier" |
 
 The numbers are in [peoples.json](../tools/peoples.json), so that both tools read the same ones.
 
@@ -95,9 +95,9 @@ The numbers are in [peoples.json](../tools/peoples.json), so that both tools rea
 | Alder | 78 | 112 | 12.0 | 89% | 0 | 9% | 146 | 4.0 |
 | Knott | 139 | 100 | 12.0 | 89% | 16% | 8% | 56 | 4.0 |
 | Minou | 81 | 88 | 12.7 | 91% | 0 | 15% | 100 | 4.9 |
-| Frosk | 85 | 100 | 12.0 | 86% | 0 | 13% | 177 | 2.9 |
+| Frosk | 85 | 100 | 12.0 | 86% | 0 | 13% | 177 | 3.6 |
 
-*The two Spirit columns move when part B changes Spirit for everybody. The order of the peoples stays.*
+*The last two columns are today's rules. Under [part B](#b-spirit) everybody starts with a return of 0.8 a second: a Frosk with about 0.4, a Minou with 1.7.*
 
 **The Frosk and the Minou are the two ways of Spirit in small.** A Frosk is born with the Moon's: a lot, slow to fill. A Minou is born with the Sun's: not much, soon back. A cat lying in the sun needs no explaining.
 
@@ -129,9 +129,9 @@ So a small people learns on the first evening not to take on two at once, and a 
 | Alder | 30 | 30 | 50 | 9 |
 | Knott | 33 | 32 | 51 | 9 |
 | Minou | 30 | 30 | 51 | 10 |
-| Frosk | 30 | 29 | 47 | 8 |
+| Frosk | 30 | 29 | 47 | 9 |
 
-**The weak spot is the last column, and it isn't the peoples' doing.** A new healer in a group learns a fifth of what the Fighters do, whoever they are. That is for part B.
+**The weak spot is the last column, and it isn't the peoples' doing.** A new healer in a group learns a fifth of what the Fighters do, whoever they are. [Part B](#what-really-holds-a-new-healer-back) finds out why.
 
 ## In company
 
@@ -146,7 +146,7 @@ Two Human Fighters and one of each people, 36 fights a row at the edge of what t
 | Alder | 75% | 61% | 47% |
 | Knott | 53% | 58% | 58% |
 | Minou | 50% | 56% | 47% |
-| Frosk | 81% | 67% | 47% |
+| Frosk | 83% | 67% | 47% |
 
 - **No people is a burden to a group.** The largest step down from today is within chance.
 - **A Frosk or an Alder is plainly the better healer early,** and by 60 ranks hardly anybody could tell. As a Fighter in company, people matter least of all.
@@ -252,3 +252,183 @@ At least three for every area, and the Human for all of them.
 - **Fights:** [peoples.gd](../tools/peoples.gd), the game's own combat, server, healing and learning code, with a birth laid on top. How to run it is at its head. For somebody born with nothing it gives exactly what the game gives today, checked for 15 values in 12 builds.
 - **Arithmetic:** `python3 tools/classes.py born`.
 - **Guessed:** that people play about as well as the bots do beside each other, and that a difference of a fifth is felt. **Nobody has played it,** and nothing was tried on a Mac.
+
+---
+
+# B. Spirit
+
+## In two minutes
+
+**Two ways that don't mix**
+
+| | The Sun's way, healers | The Moon's way, scholars |
+| --- | --- | --- |
+| **How much** | A small pool | A large one, up to four times the size |
+| **How it comes back** | By itself, fast. Empty to full in about a quarter of a minute | Hardly at all while you walk about, some 5 to 13 minutes |
+| **How to hurry it** | You don't | Sit still with your eyes shut: one and a half to three minutes. Anything that finds you there bites hard |
+| **What it suits** | Short bursts, again and again | One long, steady thing |
+
+**Somebody new has neither.** Empty to full takes two minutes, five times as long as today.
+
+**The creator's idea works.** A new healer's first trainer teaches one combined lesson that is mostly return. After one lesson the wait is down from 125 seconds to 73, after four to 35, after seven it's the 25 of today. The first costs a rat or two. So a new healer is slow for minutes and feels each lesson. Nobody else gets out of being slow.
+
+**But Spirit was never what held new healers back.** Today, two Fighters and a healer at the mill: the healer learns *nothing*. The rats die before the first eight Health are mended, and what is mended afterwards doesn't count. So I propose two small rules besides:
+
+1. **Mending after the fight counts too,** for two thirds of the lesson, if the creature that left the wound has fallen. Raising works that way already.
+2. **Out of Spirit, a healer can press on with their own Health.** Let go and press again: that is the choice. One and a half of yours for each one of theirs. It works for raising as well.
+
+| Two Fighters and a new healer | Today | Slow and weak, nothing else | With the lesson and both rules |
+| --- | ---: | ---: | ---: |
+| Healer's ranks after two hours | 10 | 4 | **15** |
+| Fighters' ranks after two hours | 42 | 36 | 36 |
+| Everyone came home from four Holt hounds, 20 ranks each | 69% | 25% | **81%** |
+
+**The big rescue stays, and gets a price.** A small pool can't save two friends at once any more. The healer's own Health can. That's a better moment than a full blue bar: you see somebody grow pale for you.
+
+**What has to give:** a company with a new healer hunts between half and two thirds as fast as today at first, and waits more.
+
+**The question:** may a healer who is out of Spirit go on with their own Health?
+
+## What the creator said
+
+- "Healers learn spirit/mana regen that happens naturally and much faster, but have a small total pool."
+- Scholars get "more on total mana and maybe teach a recovery technique where you can meditate to regain mana slightly faster, but you have to sit still and it opens you up to attacks".
+- "Spirit/mana should regen incredibly slow for new players (race impacts this also)."
+- "What if the first healer trainer available to them is a combo trainer that contains a high amount of spirit regen?" *(Passed on by the lore session.)*
+- [A new healer is fairly limited](lore.md#trainers-that-pull), above all with somebody who has trained their Health.
+
+Everything below is proposed.
+
+## What really holds a new healer back
+
+I let the same three hunt den after den, at every quarter whatever taught the three most, with one rule changed at a time.
+
+| Rules | Healer's ranks after two hours | Fighters' | In the hardest fight at 20 ranks all came home |
+| --- | ---: | ---: | ---: |
+| Today | 10 | 42 | 69% |
+| Slower return and weaker first mending | 4 | 36 | 25% |
+| ... and the combined lesson | 3 | 36 | 25% |
+| ... and mending after the fight counts, two thirds | 15 | 36 | 25% |
+| ... and own Health when Spirit is out | **15** | 36 | **81%** |
+
+*Hardest fight: four Holt hounds, 16 tries, so one time in eight either way is chance.*
+
+- **The combined lesson fixes the waiting, not the learning.** What teaches a healer is a wound closed, and near home the fights are over before one is.
+- **Why it still matters:** at the mill a new healer stands beside a hurt friend, unable to help, for about 15 seconds a den. That's down to 11 by the end of the evening and to 4 at 20 ranks. Without the lesson it stays at 16, and is 36 at 20 ranks.
+- **The peoples don't change it much.** Frosk 16 ranks, Minou 13, Knott and Halfling 11, measured with the payment at one half.
+
+## The rules, exactly
+
+1. **Spirit returns 0.8 a second for everybody untrained,** where it's 4 today. As now, it waits three seconds after you last used it.
+2. **Kindling** *(working name)*: the healers' first lesson. A rank is worth 6 ranks of today's Flow, 0.4 of Mending and 0.2 of Solace. It leans toward the same limit as Flow does today, so it slows down by itself.
+3. **A new healer mends 2 Health a second** instead of 5, and pays 3 Spirit for each instead of 1.2. From about 60 ranks of Mending on it's as today. *From [the lore page](lore.md#trainers-that-pull), taken over unchanged.*
+4. **The size of the pool leaves the healers' trainers** and goes to the Moon's.
+5. **Mending after the fight** pays two thirds of what the creature would have taught, at most one lesson of each creature, within a minute.
+6. **Giving of yourself.** At least 5 Health a second, for one and a half of your own. Raising takes what's missing of its Spirit as Health, one for one. You can't give the last one.
+7. **Both ways follow how you lean,** exactly as [the ember's glow](lore.md#trainers-that-pull) does. Your trained return counts as far as you lean to the Sun, your trained pool as far as you lean to the Moon.
+
+**A healer over the years,** calculated.
+
+| Ranks | | The pool | Empty to full | Health a second | Mended with one full pool | In a fight of a minute |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | today | 100 | 25 s | 5.0 | 83 | 139 |
+| | proposed | 100 | 125 s | 2.0 | 33 | 33 |
+| 20 | today | 114 | 26 s | 5.2 | 95 | 159 |
+| | proposed | 103 | 31 s | 3.1 | 52 | 87 |
+| 60 | today | 146 | 28 s | 5.6 | 122 | 197 |
+| | proposed | 110 | 16 s | 4.9 | 90 | 171 |
+| 150 | today | 208 | 30 s | 6.3 | 173 | 232 |
+| | proposed | 124 | 12 s | 7.4 | 103 | 233 |
+| 400 | today | 353 | 36 s | 8.2 | 294 | 369 |
+| | proposed | 165 | 13 s | 10.5 | 137 | 322 |
+| 1,000 | today | 551 | 42 s | 10.8 | 459 | 465 |
+| | proposed | 250 | 18 s | 12.5 | 208 | 412 |
+
+So a grown healer mends about as much in a minute as today, but in more and smaller breaths. A new one mends a quarter to a half as much, and that is meant.
+
+**Older healers and the Queen,** measured.
+
+| | Today | Proposed |
+| --- | ---: | ---: |
+| 60 ranks, three black bristlebacks: came home | 56% | 63% |
+| 150 ranks, three gloam hounds | 81% | 88% |
+| 400 ranks, three lichen mossbacks | 19% | 31% |
+| The Queen, five Fighters and three healers of 550 | won 3 of 3 | won 3 of 3 |
+| The Queen, four Fighters and one healer of 600 | won 1 of 3 | won 2 of 3 |
+| The Queen, three Fighters and two healers of 400 | won 0 of 3 | won 0 of 3 |
+
+Nothing got harder for them, and nothing became easy.
+
+**Learning, a healer's part of what a Fighter learns in the same hours**
+
+| Ranks | 20 | 60 | 150 | 400 |
+| --- | ---: | ---: | ---: | ---: |
+| Today | 27% | 70% | 103% | 83% |
+| Proposed | 51% | 93% | 110% | 111% |
+
+At the full lesson instead of two thirds it would be 121% at 400 ranks. At one half, 11 ranks on the first evening instead of 15. Two thirds keeps the two paths level.
+
+## The big rescue
+
+A new healer has 33 Health to give out of Spirit. If a friend is still going down, they press again and give their own: 40 Health in eight seconds, and are down to 40 themselves. Together that's 73, against 83 today. A raise costs 32 Spirit. With 10 left it takes the 10, and 22 of your Health.
+
+- **It's always a choice.** The hand lets go when Spirit runs out, as it does today. Pressing again is the decision.
+- **It's dangerous in the right way.** Whoever gives until they're pale falls to the next bite, and then nobody is left to raise anybody.
+- **It's our story without a word of it.** Your warmth is on loan from the Sun, and here you hand some on. *The Requited would find it beautiful. That should worry people.*
+
+**In the Blackspruce,** where an ember [mustn't be held for long](lore.md): at 150 ranks five seconds are 37 Health, at 400 they're 52, and with all of Maud's Surge a friend near death gets about 85 in three seconds, which is the whole pool. Then the hand goes away and Spirit is back within a quarter of a minute. So short breaths work, and a small pool that fills fast is just the thing for it. *Calculated.*
+
+## The Moon's way
+
+- **The pool** grows as Spirit does today: 134 after ten lessons, 247 after 50, 432 after 150, 648 after 400.
+- **Walking about it hardly returns,** 0.8 a second for ever. 432 takes nine minutes.
+- **Sitting still.** You stop, sit down and shut your eyes. After three seconds it returns two to four times as fast, depending on how well you've learned it: 432 in a little over two minutes.
+- **What it costs.** Your screen goes dark but for what you can hear. You have no guard, so a bite lands as if from behind. It wakes you, and you begin again.
+- **Together beats alone.** Somebody has to stand by a scholar who sits. That's a reason to bring one along, and a reason to be nice to them.
+
+What the pool is for belongs to part F. A Moon's way that also mended would be the strongest thing in the game, so nothing the Moon teaches should ever mend.
+
+## Who teaches it
+
+- **Ena** teaches Kindling in place of Flow and Spirit, and Endurance as now. Her manner is breathing out, not holding.
+- **Whoever wants a deeper well** gets her old answer about [a spring above the lagoon](../game/data/residents.json). She thinks she's talking about water.
+- **Seren** at Moonpool would teach the pool, and sitting still. More in parts C and F.
+- **Oda** stands between Sun and Moon. Her Wellspring gives a little of both today, and is the one lesson that may.
+- **Tovin's** Stewardship gives a little pool as well. I left it in the numbers above. That is why a healer's pool still grows from 100 to 250 over the years. If that feels too large, take it there.
+
+## The strongest build a min-maxer would find
+
+| Tried | What it gives | What stops it |
+| --- | --- | --- |
+| **A large pool and a fast return,** half Sun, half Moon | Without rule 7, a third more Spirit for a minute's fight than either pure way. With it, a sixth less than pure Sun | The lean |
+| **A fighter of 1,000 takes seven cheap lessons** | 4 Spirit a second without rule 7. With it 0.86, where somebody untrained has 0.8 | The lean |
+| **Give your Health, mend yourself, give again** | For the first few lessons of Mending a fifth cheaper than mending straight away, afterwards dearer | The price of one and a half |
+| **Leave a friend hurt until the fight is over** | Nothing. It pays two thirds of what mending in the fight would, and never both | Rule 5 |
+| **Let a weak creature bite somebody for an hour** | One lesson of one creature | The creature pays, never the wound, as since 0.48 |
+| **A stout healer as a second pool** | True: a healer with a lot of Endurance can give more. It costs lessons that don't mend | Fair enough. That's a kind of healer I'd like to meet |
+
+## What follows
+
+- **Healers who exist already** have ranks in Spirit and Flow. *Proposed:* both turn into Kindling, for exactly what they cost. Nothing is lost.
+- **A healer alone** gets as far on the first evening as today: 31 ranks. Alone they walk back to Sella's well anyway.
+- **Only healers see a Spirit bar today.** Somebody the Moon has taught needs one too, and for everybody else it stays hidden. So a Frosk who fights never learns how deep their pond is, unless somebody tells them. I rather like that.
+
+## What it costs to build
+
+**Middling.** The numbers and the lesson are data. Rules 5 and 6 are small changes in the server's healing and learning code, and all of them already exist as an experiment ([spirit.patch](../tools/spirit.patch)). What takes work: turning old ranks into Kindling safely (a new save version), the words, the pose of somebody giving, and the tests. Sitting still is separate and can wait for part F. It touches `care.gd` and `world.gd`, which the ember's branch is changing just now, so it comes after that.
+
+**The smallest experiment:** rule 5 alone. It's a few lines, it helps every healer in today's game, and nothing else has to change with it. If only one thing is built from this page, I'd build that one.
+
+## What I would challenge
+
+- **Three things make a new healer weaker at once:** slower Spirit, slower mending, dearer mending. Together they cost the Fighters beside them a seventh of their first evening, and a den takes nearly twice as long. If that annoys people, soften the mending first (3 Health a second instead of 2), and keep the slow Spirit, since that's what the first lesson is there to mend.
+- **"Slightly faster" is three times as fast here.** With less, a scholar's pool would take five minutes of sitting in the dark. Nobody would do it twice.
+- **One Spirit for two trades.** If the Moon's arts and the Sun's draw on the same pool, a half-and-half will always feel short. That's intended. It should still be said kindly by whoever teaches both.
+
+## How it was measured
+
+- **Fights and evenings:** `sh tools/spirit.sh today evening`, or `proposed`, with `edge` or `outing`. It lays the experiment on a copy of the game and runs it there. The game itself is untouched. The Queen: the hive's own test with the same rules, three fights each.
+- **Arithmetic:** `python3 tools/classes.py spirit`.
+- **These evenings aren't part A's.** There the healer waited beside the font's nearest dens only, and nobody mended after a fight. Compare within a table.
+- **Guessed:** that a healer presses on with their own Health below 45% of a friend's, and stops at a third of their own. That a company goes on when everybody has three quarters of their Health. The bots never step back.
+- **Not checked:** three healers together, giving to each other in the hive, long journeys, a slow connection. **Nobody has played it,** and nothing was tried on a Mac.

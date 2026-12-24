@@ -1,0 +1,238 @@
+diff -ru a/game/care.gd b/game/care.gd
+--- a/game/care.gd	2026-12-24 19:44:54.330048318 +0000
++++ b/game/care.gd	2026-12-24 19:44:54.333086312 +0000
+@@ -24,6 +24,12 @@
+ var lifted := []
+ var holding := false
+ var practice_patient
++# EXPERIMENT: this Healer presses on though their Spirit is out.
++var giving := false
++
++static func price(p) -> float:
++	var t: Dictionary = Training.TRY
++	return maxf(SPIRIT_PER_HP,t.spend/(ALLY_RATE*p.ally_speed)) if t.has("spend") else SPIRIT_PER_HP
+ 
+ func release():
+ 	if practice_patient:
+@@ -154,18 +160,30 @@
+ 	var missing: float = ally.vitality-ally.health
+ 	# Surge (0.40): quicker on someone badly hurt, at a higher Spirit price.
+ 	var rate: float = ALLY_RATE*p.ally_speed
+-	var per_hp := SPIRIT_PER_HP
++	var per_hp := price(p)
+ 	if not raising and p.surge>0 and ally.health<ally.vitality*p.surge_below:
+ 		rate *= 1+p.surge
+ 		per_hp *= 1+p.surge_spirit
+-	var amount := minf(missing,rate*dt)
+-	amount = minf(amount,p.spirit/per_hp)
+-	amount = minf(amount,(p.health-1)/HEALTH_PER_HP)
++	var t: Dictionary = Training.TRY
++	var own: bool = giving and t.has("give")
++	var bare: bool = own and not raising and p.spirit<per_hp*rate*dt
++	var amount := minf(missing,(maxf(rate,t.give) if bare else rate)*dt)
++	if bare:
++		amount = minf(amount,(p.health-1)/t.give_cost)
++	else:
++		amount = minf(amount,p.spirit/per_hp)
++		amount = minf(amount,(p.health-1)/HEALTH_PER_HP)
+ 	if raising:
+ 		amount = 20
+ 		lifted = [f.get_instance_id()] if p.raise_depth+1e-9>=depth(ally) else ally.hands.keys()
+ 	var cost := cost_of_raise if raising else amount*per_hp
+ 	var toll := 5.0 if raising else amount*HEALTH_PER_HP
++	if bare:
++		cost = 0.0
++		toll = amount*t.give_cost
++	elif own and raising and p.spirit<cost:
++		toll += cost-p.spirit
++		cost = p.spirit
+ 	if amount<=1e-9 or p.spirit+1e-9<cost or p.health-toll<1-1e-9:
+ 		f.log_event("Low Spirit. Rest and retry." if p.spirit<cost or p.spirit<1e-9 else "Too weak. Seek Sella.")
+ 		patient.log_event("Your healer needs rest.")
+@@ -174,7 +192,7 @@
+ 	raised = raising
+ 	p.spirit = maxf(0,p.spirit-cost)
+ 	p.health = maxf(1,p.health-toll)
+-	p.quiet = 3.0
++	p.quiet = Training.TRY.get("quiet",3.0)
+ 	ally.health = ally.vitality if missing-amount<1e-9 else ally.health+amount
+ 	ally.blow = 0
+ 	ally.lain = 0
+@@ -259,10 +277,10 @@
+ 		if o.health<=0 or o.health>=o.vitality or other.motion.point.distance_to(patient.motion.point)>p.circle_radius:
+ 			continue
+ 		var give := minf(o.vitality-o.health,amount*p.circle_share)
+-		give = minf(give,p.spirit/SPIRIT_PER_HP)
++		give = minf(give,p.spirit/price(p))
+ 		if give<=1e-9:
+ 			break
+-		p.spirit -= give*SPIRIT_PER_HP
++		p.spirit -= give*price(p)
+ 		o.health = o.vitality if o.vitality-o.health-give<1e-9 else o.health+give
+ 		o.glow()
+ 		spread_amount += give
+@@ -287,7 +305,7 @@
+ 	seconds = minf(seconds,(missing+overlap*extra_rate)/self_rate)
+ 	p.spirit = maxf(0,p.spirit-seconds*self_rate*SELF_SPIRIT_PER_HP)
+ 	p.health += seconds*self_rate-minf(seconds,overlap)*extra_rate
+-	p.quiet = 3.0
++	p.quiet = Training.TRY.get("quiet",3.0)
+ 	p.glow()
+ 	if p.vitality-p.health<1e-9:
+ 		p.health = p.vitality
+diff -ru a/game/content.gd b/game/content.gd
+--- a/game/content.gd	2026-12-24 19:44:54.350086482 +0000
++++ b/game/content.gd	2026-12-24 19:44:54.352396855 +0000
+@@ -46,6 +46,7 @@
+ 	"Circle":["radius","radius_per_rank","radius_limit","share","share_per_rank","share_limit"],
+ 	"Raising":["depth"],
+ 	"Wellspring":["Spirit","Flow","Raising"],
++	"Kindling":["Flow","Mending","Solace"],
+ 	"Challenge":["pull","pull_limit","taunt","taunt_per_rank","taunt_limit"],
+ 	"Fury":["extra_damage","extra_damage_limit","below","health"],
+ 	"Pathfinding":["ways"],
+diff -ru a/game/data/teachers.json b/game/data/teachers.json
+--- a/game/data/teachers.json	2026-12-24 19:44:54.360297553 +0000
++++ b/game/data/teachers.json	2026-12-24 19:44:54.361979767 +0000
+@@ -26,6 +26,7 @@
+ 			"Houndlore": 0.6,
+ 			"Challenge": 0.4,
+ 			"Mending": 0.5,
++			"Kindling": 0.5,
+ 			"Spirit": 0.5,
+ 			"Flow": 0.5,
+ 			"Solace": 0.5,
+@@ -407,6 +408,7 @@
+ 		"Spirit": {"spirit": 3.5, "spirit_limit": 900},
+ 		"Flow": {"spirit_per_second": 0.1, "spirit_per_second_limit": 14},
+ 		"Mending": {"heal_others": 0.012, "heal_others_limit": 2.5},
++		"Kindling": {"Flow": 6, "Mending": 0.4, "Solace": 0.2},
+ 		"Solace": {"heal_self": 0.03, "heal_self_limit": 4},
+ 		"Fitness": {"physical": 1},
+ 		"Vanguard": {"physical": 1.05},
+diff -ru a/game/tests/balance.gd b/game/tests/balance.gd
+--- a/game/tests/balance.gd	2026-12-24 19:44:54.369448503 +0000
++++ b/game/tests/balance.gd	2026-12-24 19:44:54.371085423 +0000
+@@ -86,6 +86,10 @@
+ 
+ static func spread(role: String,kind: String,total: int) -> Dictionary:
+ 	var core: Dictionary = SPREADS[role][kind].duplicate()
++	if role=="Healer" and Training.TRY.has("kindling"):
++		core = {"Kindling":1.5,"Endurance":1.0,"Mending":1.1,"Solace":.4,"Stewardship":.7,"Raising":.8,"Wellspring":.3}
++	if role=="Healer" and kind=="wayfarer" and Training.TRY.has("kindling"):
++		core = {"Kindling":1.2,"Endurance":1.8,"Solace":1.6,"Mending":.2,"Tidewalking":1.8}
+ 	var ranks := {}
+ 	if total>0:
+ 		ranks.Fitness = mini(7,maxi(1,total/4))
+diff -ru a/game/tests/party.gd b/game/tests/party.gd
+--- a/game/tests/party.gd	2026-12-24 19:44:54.379403916 +0000
++++ b/game/tests/party.gd	2026-12-24 19:44:54.381195559 +0000
+@@ -134,9 +134,10 @@
+ 			if hp<=0:
+ 				patient = o
+ 				break
+-			if hp<mend_below and p.spirit>Care.raise_cost(25)+8 and (patient==null or hp<patient.fight.player.health/patient.fight.player.vitality):
++			if hp<mend_below and (p.spirit>Care.raise_cost(25)+8 or (Training.TRY.has("give") and (p.spirit>8 or (hp<.45 and p.health>p.vitality*.4)))) and (patient==null or hp<patient.fight.player.health/patient.fight.player.vitality):
+ 				patient = o
+-		if patient and patient.fight.player.health<=0 and p.spirit<Care.raise_cost(Care.depth(patient.fight.player))+1:
++		f.care.giving = Training.TRY.has("give") and patient!=null and p.health>p.vitality*.4 and patient.fight.player.health<patient.fight.player.vitality*.45
++		if patient and patient.fight.player.health<=0 and not f.care.giving and p.spirit<Care.raise_cost(Care.depth(patient.fight.player))+1:
+ 			w.steer(g,g.sequence+1,Vector2.ZERO,false)
+ 			return true
+ 		if patient:
+diff -ru a/game/training.gd b/game/training.gd
+--- a/game/training.gd	2026-12-24 19:44:54.321201650 +0000
++++ b/game/training.gd	2026-12-24 19:44:54.323327609 +0000
+@@ -1,6 +1,8 @@
+ extends RefCounted
+ 
+ const Content = preload("res://content.gd")
++# EXPERIMENT (docs/classes.md, part B): rules to try, from the environment.
++static var TRY: Dictionary = JSON.parse_string(OS.get_environment("SPIRIT")) if OS.get_environment("SPIRIT") else {}
+ # Teachers, ledger size and what each rank gives live in data/teachers.json.
+ static var DATA: Dictionary = Content.data("teachers")
+ static var SLOTS: int = DATA.slots
+@@ -147,7 +149,7 @@
+ const PHYSICAL := ["Endurance","Poise","Footwork","Aim","Dodge","Force"]
+ # Skills that add a share of a rank to other skills (their ranks entry names
+ # skills). Since 0.40 any number of them, in data.
+-const BLENDS := ["Stewardship","Wellspring","Tidewalking"]
++const BLENDS := ["Stewardship","Wellspring","Tidewalking","Kindling"]
+ # A creature study and the kind of creature it is about (creatures.json).
+ const LORE := {"Houndlore":"hound"}
+ 
+@@ -225,8 +227,10 @@
+ 	p.bonus_hit = mellow(e.Force.extra_damage,e.Force.extra_damage_limit,at.Force)
+ 	p.regen = minf(e.Renewal.health_per_second_limit,e.Renewal.health_per_second*at.get("Renewal",0.0))
+ 	p.spirit_max = 100+mellow(e.Spirit.spirit,e.Spirit.spirit_limit,at.get("Spirit",0.0))
+-	p.spirit_rate = 4+mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))
++	p.spirit_rate = TRY.get("base",4.0)+mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))
+ 	p.ally_speed = 1+mellow(e.Mending.heal_others,e.Mending.heal_others_limit,at.get("Mending",0.0))
++	if TRY.has("heal"):
++		p.ally_speed = (TRY.heal+mellow(.184,12.3,at.get("Mending",0.0)))/5.0
+ 	p.self_speed = 1+mellow(e.Solace.heal_self,e.Solace.heal_self_limit,at.get("Solace",0.0))
+ 	# 0.40 skills. Each is 0 until trained.
+ 	p.reach = minf(e.Reach.reach_limit,e.Reach.reach*at.get("Reach",0.0))
+diff -ru a/game/world.gd b/game/world.gd
+--- a/game/world.gd	2026-12-24 19:44:54.341036423 +0000
++++ b/game/world.gd	2026-12-24 19:44:54.342869159 +0000
+@@ -66,6 +66,7 @@
+ const PILES_SEEN := 40       # the nearest piles sent to each traveller
+ 
+ class Guest:
++	var sores := []          # EXPERIMENT
+ 	var fight = Encounter.new(preload("res://motion.gd").new(),false)
+ 	var book = preload("res://wardrobe.gd").new()
+ 	var who := ""
+@@ -725,6 +726,11 @@
+ 	if items:
+ 		serial += 1
+ 		drops[serial] = {"point":s.point,"items":items,"until":tick+PILE_TICKS}
++	# EXPERIMENT: a wound this creature leaves behind still waits to be mended.
++	if Care.Training.TRY.get("after",0.0)>0:
++		for who in s.bites:
++			if people.has(who) and tick-s.bites[who].tick<=600 and people[who].fight.player.health>0:
++				people[who].sores.append({"kind":s.definition,"taught":taught,"had":had,"aid":s.bites[who].aid.duplicate(),"tick":tick})
+ 	s.forget_fight()
+ 
+ # Raising teaches as mending does (0.48). The creature that felled them pays,
+@@ -1108,6 +1114,39 @@
+ 			s.bites.erase(patient.who)
+ 		if amount<=0 and not full:
+ 			break
++	if patient.sores:
++		tend(patient,helper,amount,full)
++
++# EXPERIMENT: mending what a fallen creature left, one lesson of it at most.
++func tend(patient: Guest,helper: Guest,amount: float,full: bool):
++	for sore in patient.sores.duplicate():
++		if tick-sore.tick>3600:
++			patient.sores.erase(sore)
++			continue
++		var total := 0.0
++		for hp in sore.aid.values():
++			total += hp
++		var given := minf(amount,Care.MIN_SUPPORT-total)
++		if given>0:
++			sore.aid[helper.who] = sore.aid.get(helper.who,0.0)+given
++			amount -= given
++			total += given
++		if total+1e-9>=Care.MIN_SUPPORT or full:
++			patient.sores.erase(sore)
++		if total+1e-9<Care.MIN_SUPPORT:
++			continue
++		for who in sore.aid:
++			if sore.aid[who]+1e-9<Care.MIN_SUPPORT*.5 or not people.has(who):
++				continue
++			var g: Guest = people[who]
++			var part: float = g.book.grasp_of(sore.kind)*Care.Training.TRY.after
++			var more: float = part-sore.had.get(who,0.0)
++			if more<=0:
++				continue
++			sore.had[who] = part
++			g.book.absorb(sharing.divert(who,sore.kind,roundi(g.book.gain_for(sore.kind)*sore.taught*more)))
++			g.changed = true
++			g.dirty = true
+ 
+ # Without a viewer, everything is included for in-process fixtures. With one,
+ # only nearby travelers, creatures and bundles are sent. frame[5] marks which
