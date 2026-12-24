@@ -43,6 +43,8 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **On `main` for playtest** since 24 December, at the creator's word, before anybody had played it. Version `0.59.0`, protocol 51, archive 15, tile check `b6f69e722c06`. Host and players update together. Saves don't change.
 
+**Later the same day,** after the creator had played it: spring buds, the rescue when a lake thaws, and two horizon stops on F9. Still 0.59.0 and protocol 51, so it plays with any other 0.59.0. A server needs it for the rescue.
+
 ![Autumn, a snowstorm by Cedarhearth, a path trodden in the snow, and the first midnight of winter](art/seasons.jpg)
 
 | | World time | Real time |
@@ -56,7 +58,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 
 - **The sky** is one sphere turning about a fixed point in the north: 15° an hour, about 1° further each night, one figure further each month, and exactly back after a year. At midnight on a month's first night its figure stands upright in the usual view. The same one opens every winter. Seen from high ground that falls away to the north, on a dark clear night, by standing still.
 - **Clouds** cast shadows that cross the land. Everyone sees the same ones.
-- **Leaves** turn and fall everywhere. Grass goes to straw.
+- **Leaves** turn and fall everywhere. Grass goes to straw. In spring the trees [bud before they leaf](art/spring.jpg): only buds in the first month, small bright leaves in the second, full leaf by the third. Spruce and pine stay green all year.
 - **Snow** slows, slides and shuts steep slopes. Roads are never closed.
 - **Footprints** last about four minutes. Walking the same line packs the snow, and a trodden path is nearly a fifth quicker at 40 cm. Everybody shares it. New snow fills it.
 - **Bare lake ice** slides you 12 metres after you let go. On grass it is 1.6.
@@ -66,15 +68,20 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 
 **The lakes that freeze by themselves lie past the edge of today's world.** You can walk to about 7,680 north, and they begin at Crosswind. Until the world grows, only the solo panel shows a frozen lake you can walk on.
 
-**Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
-1. Pull `main` in GitHub Desktop. Let Godot import, press **F5**, then **W**.
-2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
-3. *Centaur · autumn*, then walk into any wood. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
-4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
-5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round.
-6. *Ruknee · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
+**When a lake thaws,** whoever is out on it is brought to the nearest mainland, never an islet, however wide the lake. Whoever walked to an island over the ice is brought off it too. Both work awake, or at the next login, with a line that doesn't say who did it.
 
-**To judge.** The frame rate in a snowstorm. Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain? Do the rain, wind and snow steps sound right? Nobody has heard them.
+**Mac playtest route (about 10 minutes, solo).** **W** opens a panel with every month, sky, depth of snow and hour. Nothing in it is saved.
+1. Pull in GitHub Desktop. Let Godot import, press **F5**, then **W**.
+2. *Sky: Fair.* Close the panel and watch the shadows cross the fields.
+3. *Rat · spring*, then **F9**, *The Southern Forest*: buds. *Cat · spring*: first leaves. *Centaur · autumn*: colours. Then *Storm* in summer with a torch in hand (**F**), at *Midnight*.
+4. *Ruknee · winter*, *30 cm*, *Cedarhearth*. Walk back and forth on one line ten times. Then *A steep hill*, and try to climb it.
+5. *Freeze every lake*, *Lake shore*, and walk north onto the ice. Run, let go, turn round. Far out, choose *Cold: As it comes*. Do it again and quit the game out there instead, then start it.
+6. *Ruknee · winter*, *Under the stars*. Stand still a few seconds. **T** moves the night on an hour; watch them turn.
+7. For a horizon by day: **F9**, *The bluff over the cove* or *The sea from the North Moor*, and stand still.
+
+**Played by the creator on the M1 Air,** 24 December: performance is "still great", and rain, wind and snow "all sound great". Spring had full-sized leaves too early, which is changed above and not yet seen by the creator.
+
+**Still to judge.** Is snow slow enough to matter and not a chore? Is the ice fun? Are the lines between the stars too faint, or too plain?
 
 [Why](decisions.md#059--seasons-weather-and-the-turning-sky) · [How](technical-architecture.md#059--seasons-and-weather) · [Checks](playtesting.md#059--seasons-and-weather)
 
