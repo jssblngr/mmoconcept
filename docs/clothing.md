@@ -8,7 +8,7 @@
 
 - **Your people decides some of what you can wear.** "Race dictates some equipment choices: Halflings and Frosk can't wear shoes or boots, for instance." *24 December.*
 - **A newcomer steps ashore in their own plain clothes,** not in the painted outfit. *24 December.*
-- **About five named dyes, dipped and mixed.** "Dying a piece of clothing uses a whole dye, but only dyes it a certain level. Applying multiple dyes moves it across a spectrum. Getting to black is incredibly difficult. Getting to white is impossible." *24 December, in place of the twelve fixed colours agreed just before.*
+- **About five named dyes, dipped and mixed.** "Dying a piece of clothing uses a whole dye, but only dyes it a certain level. Applying multiple dyes moves it across a spectrum. Getting to black is incredibly difficult. Getting to white is impossible." *24 December, in place of the twelve fixed colours agreed just before.* **The five** are madder, gale, woad, hemlock and whelk: "love it!" One of them should be "exceedingly rare to craft", "either red or blue". *Which one is open.*
 - **Outfits swap, and alchemists can make clothing dyes.** *23 December.*
 - **A short, horizontal list.** No treadmill. Real armour is rare and worn for good. Numbers stay hidden. *20 December.*
 - **Training decides which weapons you can use,** a new character starts with the captain's dagger, and the first real sword is bought or crafted. *24 December, with the class session.*
@@ -85,9 +85,22 @@ The looks session has dyes of its own for the *painted* outfits, on `claude/zeal
    - **Each dip soaks in less than the last,** because the cloth fills up. The first dips decide the colour, and a mistake can hardly be put right.
    - **Dye only ever darkens.** So white can't be reached, and the Healer's linen stays theirs alone. The lore session reports why it is white, in the creator's words: "white represents the purest form of light, uncorrupted". Undyed linen is therefore cream, and nothing sold or made for others may be as white.
    - **Black** takes at least twelve pots in the right shares, mostly woad and madder. Madder, gale and woad in turn never quite get there: it stays a very dark brown. *Weak point:* on cloth many things look nearly black after about twelve dips. If that's too easy, a cloth can be made to hold less.
+   - **The rare one:** *I suggest blue.* Calculated with the same rule: without woad no number of pots gives black (24 pots end at a dark plum), and black takes six blue ones among twelve. So a rare blue makes blue, green, teal, slate and black rare, while red, rose, orange, gold and brown stay open to everybody. A rare red would close the warm half and leave black to blue and bark: 24 pots without any madder get there.
+   - **Where a rare blue comes from:** *proposed.* Woad grows deep in Tamarak, and its colour washes out unless wisplight holds it. Marsh wisps drop that already, one in four, after dark. Blue light is the Moon's in the lore, so ask the lore session first.
+   - **Then today's cheap blues have to go from the shops:** the Surf boots cost 1 glint, and the sea green starting shirt has blue in it. Whoever has them keeps them.
    - **The mixes are for players to find.** The game would name what they get, and never print the recipe.
    - **What it costs to build:** a garment then has a colour of its own, so clothes have to be kept one by one, each with its colour, in the satchel, in saves and to other players. Today a shirt is only an item in a pile. The held branch `claude/making-goods` already keeps made things one by one.
-2. **A garment and its colour come apart.** A tailor makes the shirt, an alchemist the dye. Any garment can be dyed again. Today "Madder shirt" is one thing.
+2. **A garment and its colour come apart.** *How it fits the crafts, proposed:*
+
+   | Step | Who |
+   | --- | --- |
+   | Find the root, leaf, bark or shell | Anybody |
+   | Boil it to a pot of dye, with vinegar and sea salt to make it stay | **Alchemy**, the Assayer's steady work. The rare one is a recipe to find |
+   | Weave the linen and cut the shirt, undyed | **Tailoring** |
+   | Dip it: one pot, one dip | Anybody with a pot and a shirt |
+   | See beforehand what a dip will do, dye borders apart from the cloth, patterns | **The Dyer,** Tailoring's third speciality |
+
+   So no one needs a guild to colour a shirt, but black, or a colour hit exactly, is worth paying a Dyer for.
 3. **One cut for all seven peoples.** A garment is one item and every body has its own fit, as the cloaks have now. New shapes cost fourteen fittings each, so few cuts and many colours.
 4. **The starting shirt** is sea green today, so it is already dyed. *I suggest undyed linen,* and sea green becomes a colour to come by. Clothes people already have keep theirs.
 5. **Vey, Ula, Iri and Tarn** go on selling the plain things. Makers sell what's better or rarer.
