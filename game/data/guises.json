@@ -41,7 +41,7 @@
 	"coat_patterns": [["Plain", "plain"], ["Points", "points"], ["Shirtfront", "shirtfront"], ["Rosettes", "rosettes"], ["Tiger", "tiger"], ["Spots", "spots"], ["Patchwork", "patches"], ["Smoke", "smoke"]],
 	"hide_patterns": [["Plain", "plain"], ["Bands", "bands"], ["Speckles", "speckles"], ["Blotches", "blotches"], ["Stripe", "stripe"], ["Net", "net"], ["Dipped", "dipped"], ["Rings", "rings"]],
 	"faces": {
-		"human_m": ["Genial", "Watchful", "Weathered"],
+		"human_m": ["Genial", "Watchful", "Weathered", "Roguish", "Stalwart"],
 
 		"human_f": ["Poised"],
 
