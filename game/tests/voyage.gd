@@ -11,6 +11,7 @@ const Plan = preload("res://voyage/plan.gd")
 const World = preload("res://world.gd")
 const Painted = preload("res://painted.gd")
 const Voyage = preload("res://voyage/voyage.gd")
+const Guise = preload("res://guise.gd")
 const Soundscape = preload("res://audio/soundscape.gd")
 # Through each door, aboard.
 const LOBBY := Vector2(0,-10.4)
@@ -106,7 +107,7 @@ func claims():
 	check(b.sail_again() and b.voyage.stage==Wardrobe.STAGES.size()-1 and Wardrobe.choice(b.voyage)=="elf_f","in port, as they were")
 	check(b.land("zo_m") and b.body=="zo_m" and b.glints==had+Wardrobe.CAPTAINS_PAY,"another choice, no more pay")
 	# Kept in a record, and older records read well.
-	b.voyage = {"stage":4,"sex":"f","people":"fen","rats":3}
+	b.voyage = {"stage":4,"sex":"f","people":"fen","rats":3,"guise":[0,2,0,0,0,0,5,0,0]}
 	var copy := Wardrobe.new()
 	copy.restore_record(bytes_to_var(var_to_bytes(b.record())))
 	check(copy.voyage==b.voyage and copy.blade=="Dagger" and copy.sailed,"kept in a record")
@@ -299,11 +300,21 @@ func solo():
 	go([HALL,Vector2(-.6,6.4),SHOP],"to the barber")
 	check(v.room()=="barber" and v.at_hand()=="barber","in the barber's")
 	scene.interact()
-	var style: Dictionary = v.parley.page.rows.filter(func(r): return r.key=="style")[0]
-	check(style.get("dead",false) and not "style" in v.parley.live(),"hair and skin are still to come")
+	check(not "style" in v.parley.live(),"nothing to see in the mirror while the hood is up")
 	pick("trim","the barber")
 	await settled("the haircut")
 	check(v.stage()==Voyage.CAPTAIN and scene.hero.body=="elf_f","themselves at last")
+	# And straight to the mirror (0.59), to say what colour that is.
+	check(v.mirror.visible and v.mirror.body=="elf_f" and not v.parley.visible and v.engaged(),"in front of the glass")
+	v.mirror.choose(Guise.SKIN,13)
+	v.mirror.choose(Guise.TONE,11)
+	check(scene.hero.guise==[0,13,0,11,0,0,0,0,0] and v.trip.guise==scene.hero.guise,"what they pick is what they are")
+	var press := InputEventKey.new()
+	press.pressed = true
+	press.keycode = KEY_E
+	v.input(press)
+	check(not v.mirror.visible and v.parley.visible and v.speaking=="barber","up out of the chair")
+	check(Wardrobe.passage(JSON.parse_string(FileAccess.get_file_as_string(Wardrobe.SAVE)).voyage).guise==v.trip.guise,"written down")
 	check(v.says.barber.jokes.tall in v.parley.page.text,"the barber looks up at them")
 	v.close()
 	await closet_and_back()
@@ -452,8 +463,9 @@ func solo():
 	scene.refresh()
 	for i in 20: await physics_frame
 	check(scene.hero.body=="cloaked","hooded again")
-	scene.land_as("fen_f")
+	scene.land_as("fen_f",[0,9,0,0,0,0,3,11,0])
 	check(scene.voyage==null and scene.book.body=="fen_f" and scene.hero.painted=="fen_f" and scene.book.glints==purse,"ashore as a fen, not paid twice")
+	check(scene.book.guise==[0,9,0,0,0,0,3,11,0] and scene.hero.guise==scene.book.guise and scene.panel.actor.guise==scene.book.guise and scene.panel.actor.body=="fen_f","in a black coat with a white front")
 	check(not scene.fight.archery.bow and scene.fight.archery.LOAN in scene.book.visits,"the bow still theirs to take up")
 	v = null
 	Engine.time_scale = 1

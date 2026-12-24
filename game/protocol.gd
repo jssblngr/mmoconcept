@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 49
+const PROTOCOL := 50
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -57,6 +57,7 @@ static func pem(cert: X509Certificate) -> String:
 
 # Item and profession tables for packed rows. Append only.
 const BODIES: Array = preload("res://wardrobe.gd").BODIES
+const Guise = preload("res://guise.gd")
 const STRINGS := ["","flax","white","rust","slate","oat","hide","surf","ember","fern","dusk","tide","crown","npc","Traveller","Fighter","Healer","torch"]
 
 # While the right button or Space is held (archery.gd) the heading is where the
@@ -360,7 +361,9 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	s.put_u32(row[11])
 	# The creature this traveller is engaged with, by id; 0 for none.
 	s.put_u32(roster[row[12]].id if row[12]>=0 and row[12]<roster.size() else 0)
-	s.put_u8(maxi(0,BODIES.find(row[25])))
+	# A traveller in colours of their own (0.59) has nine numbers after the row.
+	var guised: bool = row.size()>34 and row[34]!=Guise.PLAIN
+	s.put_u8(maxi(0,BODIES.find(row[25]))|(128 if guised else 0))
 	s.put_8(row[26])
 	s.put_u8(token(row[27]))
 	s.put_u8(token(row[28]))
@@ -373,10 +376,13 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 		s.put_float(shot[1].y)
 		s.put_u16(roundi(fposmod(shot[2].angle(),TAU)/TAU*65536.0)%65536)
 		s.put_u16(roundi(shot[3]*1000))
+	if guised:
+		for n in row[34]:
+			s.put_u8(n)
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(34)
+	row.resize(35)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -399,6 +405,8 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[11] = s.get_u32()
 	row[12] = places.get(s.get_u32(),-1)
 	var body := s.get_u8()
+	var guised := body&128!=0
+	body &= 127
 	row[25] = BODIES[body] if body<BODIES.size() else BODIES[0]
 	row[26] = s.get_8()
 	for k in [27,28]:
@@ -410,6 +418,9 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[32] = []
 	if flags&64:
 		row[32] = [s.get_u8(),Vector2(s.get_float(),s.get_float()),Vector2.from_angle(s.get_u16()/65536.0*TAU),s.get_u16()/1000.0]
+	row[34] = Guise.PLAIN
+	if guised:
+		row[34] = Guise.tidy(row[25],range(Guise.FIELDS.size()).map(func(_n): return s.get_u8()))
 	return row
 
 # ---------------------------------------------------------------- works

@@ -637,7 +637,7 @@ func handle(s: Session,msg: Array):
 		"passage":
 			sailed(s,msg)
 		"land":
-			land(s,text_arg(msg,1))
+			land(s,text_arg(msg,1),World.Wardrobe.Guise.read(text_arg(msg,2)))
 		"leave":
 			release(s)
 			s.gate_tick = world.tick
@@ -718,8 +718,8 @@ func sailed(s: Session,msg: Array):
 	if not s.passenger:
 		return
 	var at := {}
-	if msg.size()==5:
-		at = World.Wardrobe.passage({"stage":msg[1],"sex":msg[2],"people":msg[3],"rats":msg[4]})
+	if msg.size()==6:
+		at = World.Wardrobe.passage({"stage":msg[1],"sex":msg[2],"people":msg[3],"rats":msg[4],"guise":World.Wardrobe.Guise.read(text_arg(msg,5))})
 	if not at:
 		return strike(s)
 	s.gate_tick = world.tick
@@ -727,14 +727,15 @@ func sailed(s: Session,msg: Array):
 		s.logged = world.tick
 
 # Down the gangway. Who they are is one of the bodies a traveller may have, once
-# and for good; what they carry ashore is the same for everyone.
-func land(s: Session,body: String):
+# and for good, in colours that body may have (guise.gd tidy); what they carry
+# ashore is the same for everyone.
+func land(s: Session,body: String,guise: Array):
 	if not s.passenger:
 		return
 	var who: String = s.passenger.who
 	if not World.Wardrobe.chosen(body):
 		return strike(s)
-	if not world.land(s.passenger,body):
+	if not world.land(s.passenger,body,guise):
 		send(s.peer,Protocol.S_NOTICE,["enter","The server could not save that traveler."])
 		return disembark(s)
 	log_line("Landed %s, %s" % [who,body])

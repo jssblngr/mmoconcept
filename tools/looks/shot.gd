@@ -1,7 +1,8 @@
 extends SceneTree
 # Run by shot.sh, which says what a job may hold.
-# args: jobs.json out.png ; jobs {cols, cell, items:[{id, turn, pitch, full, picture, glb}]}
+# args: jobs.json out.png ; jobs {cols, cell, items:[{id, turn, pitch, full, picture, glb, guise}]}
 const P = preload("res://painted.gd")
+var G   # guise.gd, on a build that has it
 func _init(): go()
 func go():
 	await process_frame
@@ -24,7 +25,7 @@ func go():
 		var f: Node3D = P.figure(it.id)
 		var rig: Skeleton3D = f.get_node("Traveler/Skeleton3D")
 		for c in rig.get_children():
-			if c.name!="Outfit": c.visible = false
+			if c.name!="Outfit" and not String(c.name).begins_with("Fen_"): c.visible = false
 		vp.add_child(f)
 		if it.get("mesh",""):
 			var gd := GLTFDocument.new(); var gs := GLTFState.new(); gd.append_from_file(it.mesh,gs); var src := gd.generate_scene(gs)
@@ -42,6 +43,9 @@ func go():
 			vp.add_child(s); s.name = "extra"
 			if it.get("only",false): f.visible = false
 		var ap: AnimationPlayer = f.find_children("*","AnimationPlayer",true,false)[0]
+		if it.has("guise"):
+			if not G: G = load("res://guise.gd")
+			G.wear(rig,it.id,it.guise)
 		if it.get("full",false): ap.play("Idle"); ap.seek(.1,true); ap.pause()
 		var head := rig.get_bone_global_rest(rig.find_bone("Head")).origin
 		var top: float = P.CAST[it.id].height

@@ -14,7 +14,7 @@ const Residents = preload("res://residents.gd")
 const Map = preload("res://world/map.gd")
 
 # Every key the owner's client may receive, and the numbers allowed in it.
-const ALLOWED := ["body","blade","hood","profession","stone","worn","bag","pack","charts","glints","visits","focus","exhausted","paid","learned","known","wage","rows","stats","ways"]
+const ALLOWED := ["body","guise","blade","hood","profession","stone","worn","bag","pack","charts","glints","visits","focus","exhausted","paid","learned","known","wage","rows","stats","ways"]
 const HIDDEN := ["practice","reserve","lessons","materials","starts","debt","rats","standing","state","owner","version","unlearned","seasoned","former_ranks","lain"]
 
 var failures := 0

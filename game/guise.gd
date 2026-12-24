@@ -1,0 +1,222 @@
+# What a traveller has chosen to look like (0.59): colours, a coat's pattern, a
+# Thoom's markings. Nine small whole numbers in the order of FIELDS, saved and
+# sent together. 0 is always "as painted", so everyone from before looks as they
+# did. The colours are in data/guises.json. The server asks fits() before it
+# keeps a choice; the picture is painted_guise.gdshader over the masks and
+# patterns that tools/looks makes. docs/looks.md has the whole of it.
+extends RefCounted
+
+const Content = preload("res://content.gd")
+const FOLDER := "res://art/painted/"
+const FIELDS := ["face","skin","hair","tone","beard","beard_tone","pattern","eyes","mark"]
+const PLAIN := [0,0,0,0,0,0,0,0,0]
+enum { FACE, SKIN, HAIR, TONE, BEARD, BEARD_TONE, PATTERN, EYES, MARK }
+# Who has a beard to colour, and a crest, as painted.
+const BEARDED := ["dwarf_m"]
+const CRESTED := ["thoom_f"]
+static var LISTS: Dictionary = Content.data("guises")
+static var _painted := {}
+static var _made := {}
+
+# How each part is coloured in the paintings (tools/looks/masks.py). Only
+# drawing asks: a server never has to.
+static func painted() -> Dictionary:
+	if _painted.is_empty():
+		_painted = load(FOLDER+"looks.json").data
+	return _painted
+
+static func people(body: String) -> String:
+	return body.get_slice("_",0)
+
+# Which list a field picks from on this body, or "" if it has no such choice.
+static func list_of(body: String,field: int) -> String:
+	var who := people(body)
+	if not LISTS.offers.has(who):
+		return ""
+	match field:
+		SKIN: return {"thoom":"hides","fen":"coats"}.get(who,"skins")
+		TONE:
+			if who=="fen" or (who=="thoom" and not body in CRESTED):
+				return ""
+			return "crests" if who=="thoom" else "hairs"
+		BEARD_TONE: return "hairs" if body in BEARDED else ""
+		PATTERN: return {"thoom":"hide_patterns","fen":"coat_patterns"}.get(who,"")
+		EYES: return "eyes"
+		MARK: return "markings" if who in ["thoom","fen"] else ""
+	return ""
+
+# The numbers this body may have for a field, in the order to show them. 0, as
+# painted, comes first and is always allowed.
+static func offers(body: String,field: int) -> Array:
+	var list := list_of(body,field)
+	if list=="":
+		return [0]
+	var key: String = "tone" if field==BEARD_TONE else FIELDS[field]
+	return [0]+LISTS.offers[people(body)].get(key,[])
+
+# The fields a barber can do something about for this body, as the mirror shows
+# them.
+static func choices(body: String) -> Array:
+	return [FACE,SKIN,PATTERN,MARK,HAIR,TONE,BEARD,BEARD_TONE,EYES].filter(func(field): return offers(body,field).size()>1)
+
+static func entry(body: String,field: int,value: int) -> Array:
+	return LISTS[list_of(body,field)][value-1] if value>0 else []
+
+# As one line of text, because a client's message holds no lists
+# (protocol.gd read_json).
+static func spell(guise: Array) -> String:
+	return " ".join(guise.map(func(n): return str(int(n))))
+
+# And back, from somebody who may say anything. tidy() still has the last word.
+static func read(text: String) -> Array:
+	var parts := text.split(" ")
+	if text.length()>40 or parts.size()!=FIELDS.size():
+		return PLAIN.duplicate()
+	for part in parts:
+		if not part.is_valid_int():
+			return PLAIN.duplicate()
+	return Array(parts).map(func(part): return part.to_int())
+
+# A choice with whatever this body could not have chosen left as painted. Asked
+# of anything that comes from a client or a file.
+static func tidy(body: String,guise) -> Array:
+	var out := PLAIN.duplicate()
+	if guise is Array and guise.size()==FIELDS.size():
+		for field in FIELDS.size():
+			var value = guise[field]
+			if (value is int or value is float) and value==floorf(value) and int(value) in offers(body,field):
+				out[field] = int(value)
+	return out
+
+# Somebody has become someone else: what means the same on both comes along.
+static func carry(from: String,to: String,guise: Array) -> Array:
+	var out := guise.duplicate()
+	for field in FIELDS.size():
+		if list_of(from,field)!=list_of(to,field):
+			out[field] = 0
+	return tidy(to,out)
+
+# What the mirror calls each choice, and each choice's name.
+static func title(body: String,field: int) -> String:
+	var who := people(body)
+	match field:
+		SKIN: return "Coat" if who=="fen" else "Skin"
+		TONE: return "Crest" if who=="thoom" else "Hair"
+		BEARD_TONE: return "Beard"
+		PATTERN: return "Markings" if who=="thoom" else "Pattern"
+		EYES: return "Eyes"
+		MARK: return "Marking colour"
+	return ""
+
+static func named(body: String,field: int,value: int) -> String:
+	if value>0:
+		return entry(body,field,value)[0]
+	return "Like the hair" if field==BEARD_TONE else "To match" if field==MARK else "As you came"
+
+static func chance(body: String,dice: RandomNumberGenerator) -> Array:
+	var out := PLAIN.duplicate()
+	for field in choices(body):
+		var among := offers(body,field)
+		out[field] = among[dice.randi_range(0,among.size()-1)]
+	# Beards mostly match, and markings mostly go with the skin they are on.
+	if dice.randf()<.7:
+		out[BEARD_TONE] = 0
+	if dice.randf()<.55:
+		out[MARK] = 0
+	return out
+
+static func colour(parts: Array) -> Vector3:
+	return Vector3(parts[0],parts[1],parts[2])
+
+static func ink(hex: String) -> Vector3:
+	var c := Color(hex)
+	return Vector3(c.r,c.g,c.b)
+
+# What to show for a choice on the page: one colour, or a hide's or coat's
+# three, markings first. guise says what the rest is, for whatever matches it.
+static func swatch(body: String,field: int,value: int,guise: Array) -> Array:
+	if value>0:
+		return entry(body,field,value).slice(1).map(func(hex): return Color(hex))
+	var was: Dictionary = painted()[body]
+	var plain := func(part: String): return Color(was[part][0],was[part][1],was[part][2])
+	match field:
+		SKIN: return ["mark","skin","pale"].map(plain) if was.has("mark") else [plain.call("skin")]
+		TONE: return [plain.call("hair")]
+		BEARD_TONE: return swatch(body,TONE,guise[TONE],guise) if guise[TONE]>0 else [plain.call("beard")]
+		MARK: return [swatch(body,SKIN,guise[SKIN],guise)[0]]
+	return [plain.call("eyes")]
+
+# The figure's own paint, as chosen. Null when everything is as painted, which
+# costs nothing. One material for everybody who looks the same.
+static func material(body: String,guise: Array) -> ShaderMaterial:
+	if guise.is_empty() or guise==PLAIN or not painted().has(body):
+		return null
+	var key := [body]+guise
+	var kept: WeakRef = _made.get(key)
+	if kept and kept.get_ref():
+		return kept.get_ref()
+	var was: Dictionary = painted()[body]
+	var m := ShaderMaterial.new()
+	m.shader = load("res://art/painted_guise.gdshader")
+	m.set_shader_parameter("picture",load(FOLDER+body+"_color.jpg"))
+	m.set_shader_parameter("relief",load(FOLDER+body+"_relief.jpg"))
+	m.set_shader_parameter("look",load(FOLDER+body+"_look.png"))
+	var kind: int = {"thoom":1,"fen":2}.get(people(body),0)
+	m.set_shader_parameter("kind",kind)
+	m.set_shader_parameter("bearded",body in BEARDED)
+	for part in ["hair","skin","eyes","beard"]:
+		m.set_shader_parameter(part+"_was",colour(was.get(part,was.hair)))
+	if guise[SKIN]>0:
+		var row := entry(body,SKIN,guise[SKIN])
+		m.set_shader_parameter("own_skin",true)
+		m.set_shader_parameter("skin",ink(row[2 if kind else 1]))
+		if kind:
+			m.set_shader_parameter("mark",ink(row[1]))
+			m.set_shader_parameter("pale",ink(row[3]))
+	if kind:
+		if kind==2:
+			m.set_shader_parameter("tones",Vector3(was.tones[0],was.tones[1],was.tones[2]))
+		else:
+			m.set_shader_parameter("tones",Vector3(was.shade,0,0))
+		if guise[SKIN]==0 and (guise[PATTERN]>0 or guise[MARK]>0):
+			# Other markings on the skin they were painted with.
+			m.set_shader_parameter("own_skin",true)
+			m.set_shader_parameter("skin",colour(was.skin))
+			m.set_shader_parameter("mark",colour(was.mark))
+			m.set_shader_parameter("pale",colour(was.pale))
+		if guise[MARK]>0:
+			m.set_shader_parameter("mark",ink(entry(body,MARK,guise[MARK])[1]))
+		if guise[PATTERN]>0:
+			m.set_shader_parameter("patterned",true)
+			m.set_shader_parameter("pattern",load(FOLDER+body+"_"+entry(body,PATTERN,guise[PATTERN])[1]+".jpg"))
+	if guise[TONE]>0:
+		m.set_shader_parameter("own_hair",true)
+		m.set_shader_parameter("hair_even",was.get("even",1.0))
+		m.set_shader_parameter("hair",ink(entry(body,TONE,guise[TONE])[1]))
+	# A beard goes with the hair until it is given a colour of its own.
+	var chin: int = guise[BEARD_TONE] if guise[BEARD_TONE]>0 else guise[TONE]
+	if chin>0 and body in BEARDED:
+		m.set_shader_parameter("own_beard",true)
+		m.set_shader_parameter("beard",ink(LISTS.hairs[chin-1][1]))
+	if guise[EYES]>0:
+		m.set_shader_parameter("own_eyes",true)
+		m.set_shader_parameter("eyes",ink(entry(body,EYES,guise[EYES])[1]))
+	_made[key] = weakref(m)
+	return m
+
+# Lay a guise over a painted figure's own surfaces.
+static func wear(skeleton: Skeleton3D,body: String,guise: Array):
+	guise = tidy(body,guise)
+	skeleton.get_node("Outfit").material_override = material(body,guise)
+	# The Fen man's eyes are two glass beads with a picture of their own.
+	for bead in ["Fen_Eye0","Fen_Eye1"]:
+		var eye: MeshInstance3D = skeleton.get_node_or_null(bead)
+		if not eye:
+			continue
+		if guise[EYES]==0:
+			eye.material_override = null
+			continue
+		var glass: StandardMaterial3D = eye.mesh.surface_get_material(0).duplicate()
+		var c := Color(entry(body,EYES,guise[EYES])[1])
+		glass.albedo_color = Color(c.r/.50,c.g/.52,c.b/.27)
+		eye.material_override = glass
