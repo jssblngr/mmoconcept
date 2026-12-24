@@ -15,7 +15,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.64 · Healers give of themselves.** A new Healer begins with little, and Ena has one new lesson to begin with. When Spirit runs out, a Healer can let go, press again, and go on with their own Health. You will hear it.
 
-**Since 0.63.0.** Healers go on learning from the wounds they mend for a little while after a fight. A rested Healer is no longer turned away at sign-in.
+**Since 0.63.0.** Six keys for your hands: press 1 to 6 for sword, torch, ember or bow without stopping, and arrange them on the new Abilities page (A). Healers go on learning from the wounds they mend for a little while after a fight. A rested Healer is no longer turned away at sign-in.
 
 **0.63 · Smoother roads.** The land ahead is made ready on another processor core, so entering new country hardly hitches. The game slows down while you use another program, to save heat and battery.
 
@@ -109,7 +109,8 @@ Once ashore, the malt yard northeast of the font has rats for a first fight. Var
 | E | Talk, gather, use |
 | M · B | Map · where am I? |
 | C · I · L · O | Character · Satchel · Ledger · who is online |
-| 5 | Mend yourself, as a Healer |
+| 1 – 6 | Your bar: sword, torch, ember, bow, and mend yourself on 5. Shift for the other hand |
+| A | Abilities, to arrange your bar |
 | F | Torch |
 | Q, then hold the right button | Bow in hand, then aim. Let go to shoot. |
 | V · wheel or pinch | Camera angle · zoom |

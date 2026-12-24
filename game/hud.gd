@@ -44,7 +44,7 @@ func gauge(y: float, title: String, amount: float, maximum: float, color: Color)
 const ROWS := 8
 func log_box():
 	var font := ThemeDB.fallback_font
-	var widest := maxf(320,size.x*.5-190)
+	var widest := maxf(320,size.x*.5-200)
 	var rows := []
 	var across := 294.0
 	for i in range(fight.events.size()-1,-1,-1):

@@ -1270,3 +1270,18 @@ They are gone from today's files. The Git history still has them.
 - **A torch in hard rain** lasts 24 seconds on average, and half the light. Each try to light it there fails about six times in ten.
 
 **Proposals, not built.** A resident who swears by an old saying about the figure that opens winter. Winter coats that help. Prices, fish and creatures that change with the season. Tracking a creature by its prints. Fine twigs on the bare trees of winter, as in spring.
+
+## 24 December · The bar and the Abilities page
+
+*[The spec](abilities.md), with spoilers. On `main` since the same day, at the creator's word, to be judged in play.*
+
+**Creator direction.** Items on keys, "without taking my mouse away from movement": a torch, a sword, the solar ember. A bar that can be arranged, with actions and skills on it. Some of today's actions go to "an actions or abilities pane", to make way for others. Open to suggestions, which hand among them.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Each thing has its own hand,** and what is in the way goes away. Shift for the other.
+- **Six places on 1 to 6,** not a long bar. The creator wants "one or two maybe at best, if any at all" for a class.
+- **The sixth is left empty for a class.** Agreed with the session that works on the classes: six is enough, the page is the "book", an ability is switched on and never aimed, and no cost is shown on the bar.
+- **Changing hands costs nothing, as before.** That session will propose a short moment for it, so nothing promises that it stays free.
+- **What somebody does not have is not shown,** on the bar or the page.
+- **Kept on the player's computer.** The server only ever hears what the keys always asked for, so the protocol and saves are unchanged. The price is that another computer starts with the first arrangement.
+- **F, Q, P and B still work.**

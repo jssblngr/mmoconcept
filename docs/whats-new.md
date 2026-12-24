@@ -17,6 +17,16 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **The archer at Fort Rostock is called Quill.** There was one Hale too many.
 - **Host and players update together.** Once 0.64 has saved a traveler, 0.63 can’t open them.
 
+## A bar for your hands · 24 December 2026
+
+![A Healer's bar, with a torch in the right hand and the ember in the left](art/interface/bar.jpg)
+
+- **Press 1 to 6 for what you want in your hand,** and keep running. At first they are sword, torch, ember, bow and mend yourself. Whatever is in the way goes away by itself, and pressing again puts the thing away (all but the sword). You see only what you have.
+- **Each thing has its own hand.** The sword is in the right, the ember in the left, and a bow takes both. A torch goes in the left, or the right if an ember has the left. Shift and the number for the other. The bar shows an L or an R for what you hold.
+- **A new Abilities page (A)** lists what you have. Drag something to the bar, or point at it and press a number. Your computer keeps the arrangement, for each traveler by themselves.
+- **The ember and mending have moved** from under the Spirit bar to the new one. Mending is still on **5**, and **F** and **Q** still work.
+- The version is still 0.63.0. This is only on your side: pull `main` and you have it, even if your host, on 0.63.0, hasn't.
+
 ## Healers learn after the fight too · 24 December 2026
 
 - **Mending counts once the fight is over.** Close a wound soon after the creature that made it has fallen, and you learn from it. In the fight you learn more. New Healers in a group no longer come home empty-handed.
