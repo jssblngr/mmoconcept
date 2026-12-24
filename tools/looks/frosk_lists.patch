@@ -1,6 +1,8 @@
+diff --git a/game/guise.gd b/game/guise.gd
+index d58e1bae..f924e433 100644
 --- a/game/guise.gd
 +++ b/game/guise.gd
-@@ -140,8 +140,8 @@
+@@ -147,8 +147,8 @@ static func title(body: String,field: int) -> String:
  	match field:
  		FACE: return "Face"
  		SKIN: return "Coat" if who=="fen" else "Skin"
@@ -11,7 +13,7 @@
  		BEARD_TONE: return "Beard"
  		PATTERN: return "Markings" if who=="thoom" else "Pattern"
  		EYES: return "Eyes"
-@@ -297,7 +297,7 @@
+@@ -307,7 +307,7 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array):
  	if style==0:
  		Hair.bare(skeleton)
  	if guise[FACE]>0 and kind_of(body):
@@ -20,9 +22,11 @@
  		Face.beast(skeleton,body,guise[FACE],hide(body,guise),all[HAIR],crest)
  	else:
  		Face.wear(skeleton,body,guise[FACE],inks,guise[HAIR])
+diff --git a/game/hair.gd b/game/hair.gd
+index 3dc716df..89e73e09 100644
 --- a/game/hair.gd
 +++ b/game/hair.gd
-@@ -35,11 +35,12 @@
+@@ -35,11 +35,12 @@ const STYLES := {
  	19: {"title": "Kerchief", "length": "medium", "bodies": ["halfling_f"]},
  	20: {"title": "Mountain plait", "length": "long", "bodies": ["zo_m", "zo_f"]},
  	21: {"title": "Thinning", "length": "short", "bodies": ["human_m", "elf_m", "dwarf_m", "halfling_m"]},
@@ -40,23 +44,27 @@
  }
  
  # Each figure's own hair colour, as its painting has it: what tint gives "as painted".
+diff --git a/game/tests/guise.gd b/game/tests/guise.gd
+index fe5b133e..7feb1ca4 100644
 --- a/game/tests/guise.gd
 +++ b/game/tests/guise.gd
-@@ -59,9 +59,8 @@
+@@ -59,9 +59,8 @@ func lists(bodies: Array):
  	check(Guise.offers("fen_f",Guise.PATTERN).size()>=8 and Guise.offers("fen_m",Guise.SKIN).size()>=15,"Fen: many coats and patterns")
  	check(Guise.offers("thoom_m",Guise.PATTERN).size()>=8 and Guise.offers("thoom_f",Guise.TONE).size()>=8,"Thoom: markings, and a crest where there is one")
  	check(Guise.offers("dwarf_m",Guise.BEARD_TONE).size()>=12 and Guise.offers("human_m",Guise.BEARD_TONE)==[0],"a beard's colour, for those with a beard")
 -	check(bodies.all(func(b): return Guise.offers(b,Guise.HAIR).size()>=(1 if b.begins_with("fen") else 5)),"hair or crests for everybody but Fen")
 -	check(Guise.offers("thoom_m",Guise.TONE).size()>=8,"a crest can have its colour on a Thoom man too")
--	check(not Guise.TONE in Guise.choices("thoom_m",Guise.PLAIN) and Guise.TONE in Guise.choices("thoom_m",[0,0,32,0,0,0,0,0,0]),"once he has one")
+-	check(not Guise.TONE in Guise.choices("thoom_m",Guise.PLAIN) and Guise.TONE in Guise.choices("thoom_m",[0,0,32,0,0,0,0,0,0,0]),"once he has one")
 +	check(bodies.all(func(b): return Guise.offers(b,Guise.HAIR).size()>=(1 if b.begins_with("fen") or b=="thoom_m" else 5)),"hair for everybody but Fen, and crowns for the Frosk women alone")
 +	check(not Guise.HAIR in Guise.choices("thoom_m",Guise.PLAIN) and not Guise.TONE in Guise.choices("thoom_m",Guise.PLAIN),"a Frosk man has no crown to choose")
- 	check(Guise.BEARD_TONE in Guise.choices("dwarf_m",Guise.PLAIN) and not Guise.BEARD_TONE in Guise.choices("dwarf_m",[1,0,0,0,0,0,0,0,0]),"a new face is shaven, until there are beards")
- 	check(Guise.TONE in Guise.choices("thoom_f",Guise.PLAIN) and not Guise.TONE in Guise.choices("thoom_f",[0,0,30,0,0,0,0,0,0]),"and not on her without")
+ 	check(Guise.BEARD_TONE in Guise.choices("dwarf_m",Guise.PLAIN) and not Guise.BEARD_TONE in Guise.choices("dwarf_m",[1,0,0,0,0,0,0,0,0,0]),"a new face is shaven, until there are beards")
+ 	check(Guise.TONE in Guise.choices("thoom_f",Guise.PLAIN) and not Guise.TONE in Guise.choices("thoom_f",[0,0,30,0,0,0,0,0,0,0]),"and not on her without")
  	check(Guise.choices("cloaked").is_empty(),"nobody under a hood has a choice")
+diff --git a/game/tests/hair.gd b/game/tests/hair.gd
+index 61951d90..8aad75bd 100644
 --- a/game/tests/hair.gd
 +++ b/game/tests/hair.gd
-@@ -63,7 +63,7 @@
+@@ -63,7 +63,7 @@ func run():
  			print("%-11s painted %5d triangles, bald %5d"%[body,before,triangles(bare.mesh)])
  		var offered := Hair.styles(body)
  		check(offered[0]==0,body+" is offered as painted first")
@@ -65,7 +73,7 @@
  		var with_faces := Hair.STYLES.keys().filter(func(id): return body in Hair.STYLES[id].get("faces",[]))
  		for style in offered.slice(1)+with_faces:
  			var name := "%s %s"%[body,Hair.STYLES[style].title]
-@@ -226,6 +226,8 @@
+@@ -226,6 +226,8 @@ func dressed(rig: Skeleton3D, body: String, offered: Array):
  	var own := outfit.get_surface_override_material(0)
  	check(Hair.wear(rig,body,0,Color.RED)==null and outfit.mesh==mesh and rig.get_node_or_null("Hair")==null,body+" as painted is left alone")
  	check(Hair.wear(rig,body,999,Color.RED)==null and outfit.mesh==mesh,body+" ignores a style it has not got")
