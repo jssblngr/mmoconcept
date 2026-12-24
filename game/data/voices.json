@@ -1137,7 +1137,8 @@
 			],
 			"Anywhere worth seeing?": [
 				"Down the coast, past where the sand runs out. There’s a cove. Someone there knows more ways in than there are doors.",
-				"North, if you like a shore with something to say. South, for the cove. The person there will tell you it isn’t the only way in. It never is."
+				"North, if you like a shore with something to say. South, for the cove. The person there will tell you it isn’t the only way in. It never is.",
+				"There’s rocks in that lagoon. I took Vey to see them the next morning, and there weren’t."
 			],
 			"May I borrow a rod?": [
 				"You’ve got the ash one. I only have the ash one. I had two, and then I had visitors.",
@@ -1184,7 +1185,7 @@
 		},
 		"spring": {
 			"Where does the water come from?": [
-				"West, I think, and a long way under. Taste the spring above the lagoon and then taste this. They used to say one light hand could ask the sea to wait, if others had already got its attention."
+				"West, I think, and a long way under. Taste the spring above the lagoon and then taste this."
 			]
 		},
 		"hospice": {
@@ -1216,7 +1217,7 @@
 				"With onion skin, sea water, and a grudge against whoever drew the last one. Press M when you’ve got one of mine. The gold speck is you. I put everyone in. It saves arguments."
 			],
 			"The northern lagoon": [
-				"Two flat stones, far apart, and one of them is no use without the other. I went alone once and stood there like a post. Bring friends."
+				"I drew the lagoon by day and there was nothing in it. I drew it by night and had to start again."
 			]
 		},
 		"warden": {
@@ -1791,10 +1792,6 @@
 		"pledge": [
 			"{who} chose a path today. {role}. Be kind. The first week is all bruises.",
 			"So {who} is a {role} now. I had a feeling."
-		],
-		"tide": [
-			"The way across the lagoon opened. Somebody was standing on both stones at once. Well, several somebodies.",
-			"The sea stood back at the lagoon today. Even the gulls went quiet for an hour."
 		],
 		"landed": [
 			"{who} had {fish} out of the water at the pier. All of it. Tarn asked about the purse before asking about {who}.",

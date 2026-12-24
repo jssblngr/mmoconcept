@@ -1,10 +1,10 @@
-# The Clearing · POC 0.64.0
+# The Clearing · POC 0.65.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.64 · Faces in the village, Chum, Tibb and the supply road · 24 December
+## 0.65 · Faces in the village, Chum, Tibb and the supply road · 24 December
 
-**On the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It waits for the creator's word. Built and tested on Linux, not yet tried on a Mac. Version `0.64.0`, protocol 56 and archive 17 as before, tile check `d70f2497040b`. **Host and players update together.** Saves are untouched.
+**On `main` since 24 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.65.0`, protocol 57 and archive 17 as before, tile check `d70f2497040b`. **Host and players update together.** Saves are untouched.
 
 ![Residents where they stand](art/looks/npcs/places.jpg)
 
@@ -25,6 +25,18 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 5. **F9**, *Chum's Toll, at the bar*. Look at Tolliver. Run back towards Pebblewick as far as the halfway house, then on from the toll to the fort. Is the road wide enough, or too wide?
 
 **Not in it:** Barrow and his cart. His day is reckoned, but he isn't on the road yet. Bodies for all residents are still made at the start. [What is planned](decisions.md#an-empty-place-costs-nothing)
+
+## 0.64 · Quiet at the lagoon · 24 December
+
+**Creator direction.** Two things players should find out by themselves, so they stand [on the spoiler page](teachers.md#the-way-over-the-lagoon) and not here. And a beginning of something larger: the world remembers where each traveler has walked.
+
+**On `main` since 24 December, at the creator’s word.** Version `0.64.0`, protocol 57, archive 17, tile check `dc21e5a5193d`. No tile was baked. **Host and players update together.** Saves open as before. A 0.63 game opens a newer save too, and forgets what's new in it when it saves.
+
+- **The two stones at Moonpool do nothing any more.**
+- **Where somebody has walked** is kept with them in squares of 32 m, by the server, or by the solo game in its own save. No message can change it, and nobody is told of it. It's for something that is still being built. [How it works](technical-architecture.md)
+- **Built and tested on Linux.** Not yet tried on a Mac, and the frame rate at the lagoon by night hasn't been measured.
+
+**Mac playtest route:** [with spoilers](teachers.md#a-playtest-route-for-both), about five minutes, solo.
 
 ## The bar on 1 to 6 and the Abilities page · 24 December
 

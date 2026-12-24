@@ -49,6 +49,7 @@ var patchy := FastNoiseLite.new()
 var biome: Image             # which region each 8 m belongs to
 var trees: ShaderMaterial    # thins whatever stands before the traveller
 var near_by := []            # creatures close enough to clear plants for
+var ponds: Array[Vector3] = []   # small water laid on the grass: east, north, radius (lagoon_view.gd)
 var _look_again := 0
 var rooms := []              # building footprints: [inverse transform, half size]
 var idle := DisplayServer.get_name()=="headless"    # nothing to see; tests wake it
@@ -273,6 +274,8 @@ func shut(cell: Vector2i,tile) -> PackedByteArray:
 	for wall: Rect2 in motion.walls:
 		if wall.intersects(Rect2(corner,Vector2.ONE*CELL)):
 			seen[wall] = wall
+	for o in ponds:
+		seen[o] = Rect2(o.x-o.z,o.y-o.z,o.z*2,o.z*2)
 	for plan in tile.buildings:
 		if plan.bounds.intersects(Rect2(corner,Vector2.ONE*CELL)):
 			seen[plan] = plan.bounds

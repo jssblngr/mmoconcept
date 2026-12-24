@@ -338,7 +338,7 @@ def legend(d, size, secrets):
              (ORANGE,"Orange line: the short way, by Chum's Toll"),(PURPLE,"Purple: way down to the hive"),
              ((52,58,62),"Dark: water, cliff, or land not built yet")]
     if secrets:
-        items[1:1] = [(BLUE,"Blue: needs Pathfinding"),(PINK,"Pink: needs two people on the Moonpool stones")]
+        items[1:1] = [(BLUE,"Blue: needs Pathfinding"),(PINK,"Pink: only now and then")]
     for k,(colour,words) in enumerate(items):
         y = 196+k*50
         d.rounded_rectangle((78,y,118,y+26),6,fill=colour)

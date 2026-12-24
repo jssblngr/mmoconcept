@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.64 · Faces in the village · 24 December 2026
+## 0.65 · Faces in the village · 24 December 2026
 
 ![Chum on his keg at the end of the pier](art/looks/npcs/chum.jpg)
 
@@ -15,6 +15,12 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **The road to Fort Rostock is a road.** It is wider and clear all the way from Pebblewick, with carts and their loads beside it. Dens no longer lie in the middle of it. Things still wander across.
 - **Host and players update together.** Travelers are untouched.
 
+## 0.64 · Quiet at the lagoon · 24 December 2026
+
+- **The two flat stones at Moonpool have gone quiet.** Standing on them does nothing any more, however many of you there are.
+- **The server keeps a note of the land each traveler has walked.** Nothing comes of it yet, and nobody else can see it. In solo play it stays on your computer.
+- **Host and players update together.**
+
 ## A bar for your hands · 24 December 2026
 
 ![A Healer's bar, with a torch in the right hand and the ember in the left](art/interface/bar.jpg)
@@ -23,7 +29,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Each thing has its own hand.** The sword is in the right, the ember in the left, and a bow takes both. A torch goes in the left, or the right if an ember has the left. Shift and the number for the other. The bar shows an L or an R for what you hold.
 - **A new Abilities page (A)** lists what you have. Drag something to the bar, or point at it and press a number. Your computer keeps the arrangement, for each traveler by themselves.
 - **The ember and mending have moved** from under the Spirit bar to the new one. Mending is still on **5**, and **F** and **Q** still work.
-- It came to `main` between 0.63 and 0.64, so you have it with 0.64.
+- It came to `main` between 0.63 and 0.64.
 
 ## Healers learn after the fight too · 24 December 2026
 

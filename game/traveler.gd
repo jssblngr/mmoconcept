@@ -156,6 +156,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	time += dt
 	if state.mending>0 or ripple:
 		show_mending(state.mending)
+	if moon:
+		moon.advance(self,dt)
 	var elapsed: float = state.INTERVAL - state.cooldown
 	# Corrections and collision slides move the feet but must never steer
 	# the character. Only the opening swing briefly faces its strike.
@@ -1137,3 +1139,14 @@ func show_mending(remaining: float):
 	rim.set_shader_parameter("strength",strength)
 	for part in Guise.Face.parts(skeleton):
 		part.material_overlay = rim if halo.visible else null
+
+# The Moon's light on them, as moonlight.gd shown() has it: how far up them it
+# stands and how far it reaches, or nothing.
+var moon                     # moonglow.gd
+func moonlit(shown: Array):
+	if not moon and not shown:
+		return
+	if not moon:
+		moon = preload("res://moonglow.gd").new()
+		add_child(moon)
+	moon.shown = shown
