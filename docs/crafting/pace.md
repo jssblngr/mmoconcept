@@ -27,7 +27,7 @@ They need somebody to be a Fighter for good. *Under discussion with the creator:
 ## 3. Newcomers don't know about crafters
 
 *Creator's decision, 24 December.* Crafters live in the bigger settlements. So:
-- **The forge moves from Pebblewick to Fort Rostock.** *Decided.* Fishing and firewood stay as pastimes that teach no craft.
+- **The forge moves from Pebblewick to Fort Rostock.** *Decided.* Fishing and firewood stay as pastimes that teach no craft. Whoever moves it also changes Captain Edda's first line in `gates.json`, which sends newcomers to learn a trade by the coast: "No. I'm sorry, but no. The last one your size came back in a barrow. Let Varn teach you which end to hold first, and come and show me."
 - **No common bench in Pebblewick.** Benches go to Cedarhearth, Tamarak and Fort Rostock, which all stand now.
 - **The first proof changes place.** An axe's haft from Cedarhearth and its head from the fort, 14 minutes' walk from Pebblewick by the free road.
 - **The cooks may stay in the tavern and keep quiet** until somebody has eaten in another town. *Suggested.*
