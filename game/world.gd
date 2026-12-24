@@ -237,6 +237,8 @@ func join(who: String,peer: int,owner:="") -> String:
 		if not g.book.save():
 			return "Cannot open this traveler. Check the server archive."
 		make_room(f.motion,g)
+		if f.motion.rescued:
+			f.log_event(f.motion.rescued)
 		people[who] = g
 	g.who = who
 	g.peer = peer
@@ -552,13 +554,15 @@ func rained_on(g: Guest):
 		g.changed = true
 		g.dirty = true
 
-# Whoever is still out on a lake when its ice goes scrambles to the shore.
+# Whoever is still out on a lake when its ice goes is brought to the shore, from
+# an island in it too. Not in the middle of a fight, if they have dry land.
 func thawed(g: Guest):
 	var m = g.fight.motion
-	if m.adrift():
-		m.point = m.ashore(m.point)
-		m.velocity = Vector2.ZERO
-		g.fight.log_event(Weather.THAWED)
+	if g.threatened() and not m.adrift():
+		return
+	var line: String = m.thaw()
+	if line:
+		g.fight.log_event(line)
 		g.dirty = true
 
 # The residents' day: who is near, and who is being spoken to.

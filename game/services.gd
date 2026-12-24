@@ -27,6 +27,7 @@ static func depart(book):
 	# The font nearest to where they fell (0.48), not always the first.
 	motion.storey = 0
 	motion.point = motion.return_point(motion.point)
+	motion.crossed = false
 	var prior = fight.player
 	fight.player = Encounter.Player.new()
 	fight.player.spirit = prior.spirit

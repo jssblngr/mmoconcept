@@ -7,6 +7,7 @@ render_mode cull_disabled;
 // Whatever stands between the camera and the traveller thins out to a fine
 // screen of dots, and so does a crown right in front of the camera.
 uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D buds : source_color, filter_linear_mipmap, repeat_disable;   // what they wear in spring
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 uniform vec3 walker = vec3(0., -1000., 0.);    // the traveller (meadow.gd)
 uniform vec2 sheet = vec2(2048., 1024.);
@@ -25,6 +26,17 @@ float falls(vec2 uv) {
 	int col = int(floor((uv.x - bark_until) * sheet.x / 256.));
 	int row = int(floor(fract(uv.y) * 4.));
 	return row == 0 || (row == 1 && col == 4) || (row == 2 && col < 4) || (row == 3 && (col == 2 || col == 3)) ? 1. : 0.;
+}
+
+// The same spray in spring (tools/flora/paint_buds.py): twigs in bud, or with
+// their first small leaves. Bramble and the rest borrow the alder's.
+vec4 spring(vec2 uv, bool open) {
+	vec2 cell = vec2((uv.x - bark_until) * sheet.x / 256., fract(uv.y) * 4.);
+	vec2 k = floor(cell);
+	float kind = k.y == 0. ? floor(k.x * .5) : k.y == 1. ? 3. : k.y == 2. ? k.x : 2.;
+	vec2 at = (vec2(kind, (k.y == 2. ? 2. : 0.) + (open ? 1. : 0.)) + clamp(cell - k, .004, .996)) * .25;
+	vec2 pace = sheet / 1024. * .84;
+	return textureGrad(buds, at, dFdx(uv) * pace, dFdy(uv) * pace);
 }
 
 void vertex() {
@@ -66,8 +78,25 @@ void fragment() {
 	float alpha = 1.;
 	if (leaf) {
 		float broad = falls(UV);
-		// Each tree turns in its own time, and lets its sprays go one by one.
+		float sky = COLOR.r;
 		float gone = broad * smoothstep(0., .22, year_state.y * 1.22 - COLOR.b * .80 - hue * .20);
+		if (broad > .5 && year_state.x <= 0. && year_state.y > 0.) {
+			// Spring: bare, then only buds, then small bright leaves, then all of
+			// them. Each tree in its own time, and each spray a little apart.
+			float own = hue * .65 + COLOR.b * .35;
+			float grown = 1. - year_state.y;
+			bool open = grown > .50 + .18 * own;
+			if (grown < .72 + .26 * own) {
+				// Few enough that the limbs show, and more as the leaves come.
+				float share = open ? mix(.20, .85, smoothstep(.55, .92, grown)) : .10;
+				gone = grown < .01 + .08 * own || COLOR.b > share ? 1. : 0.;
+				tap = spring(UV, open);
+				color = tap.rgb;
+				// Light falls into a crown with nothing in it.
+				sky = mix(open ? .30 : .62, 1., sky);
+			}
+		}
+		// Each tree turns in its own time, and lets its sprays go one by one.
 		if (gone > .5) discard;
 		// Leaves keep their cover as the picture shrinks with distance.
 		vec2 px = UV * sheet;
@@ -85,8 +114,8 @@ void fragment() {
 			vec3 dye = kind < .45 ? vec3(2.05, 1.42, .30) : kind < .78 ? vec3(2.15, .98, .26) : vec3(1.72, .72, .30);
 			color = mix(color, bright * mix(dye, vec3(1.35, .88, .48), year_state.y * .7), turned * .92);
 		}
-		color *= mix(vec3(.34, .40, .40), vec3(.86, .83, .78), COLOR.r);
-		BACKLIGHT = color * .25 * COLOR.r;
+		color *= mix(vec3(.34, .40, .40), vec3(.86, .83, .78), sky);
+		BACKLIGHT = color * .25 * sky;
 	} else {
 		vec2 uv = (world.xy + vec2(.48, -.71) * world.z) * vec2(.31, .37);
 		float stain = texture(grain, uv).r;

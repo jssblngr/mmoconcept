@@ -29,8 +29,10 @@ void fragment() {
 			+ country.z * vec3(-.30, -.44, .0) + country.w * vec3(.14, -.26, 1.3);
 	color *= mix(vec3(1.), max(shade, vec3(.3)), turf);
 	color = mix(color, vec3(dot(color, vec3(.40, .52, .08))) * vec3(1.30, 1.06, .62), turf * year_state.z * .55 * (1. - country.y));
-	// Broad woods turn together in the distance, then stand grey and bare.
-	color = mix(color, dot(color, vec3(.35, .55, .10)) * mix(vec3(2.0, 1.15, .32), vec3(1.25, 1.06, .92), year_state.y), country.x * turf * max(year_state.x * (1. - year_state.y), year_state.y) * .72);
+	// Broad woods turn together in the distance, then stand grey and bare until
+	// their leaves open in spring.
+	float bare = year_state.x > 0. ? year_state.y : smoothstep(.12, .48, year_state.y);
+	color = mix(color, dot(color, vec3(.35, .55, .10)) * mix(vec3(2.0, 1.15, .32), vec3(1.25, 1.06, .92), bare), country.x * turf * max(year_state.x * (1. - bare), bare) * .72);
 	float cast = cloud_light(world.xz);
 	float lying = snow_lying(world + vec3(0., 1., 0.));
 	if (lying > .05) {
