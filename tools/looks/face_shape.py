@@ -63,7 +63,8 @@ def compose(man):
     """All of MakeHuman's vertices for one man, in decimetres."""
     v = base()[0].copy()
     sex = man.get("sex", "male")
-    for age, wa in (("young", 1 - man.get("age", 0)), ("old", man.get("age", 0))):
+    child = man.get("child", 0)         # 1 is ten years old
+    for age, wa in (("child", child), ("young", (1 - man.get("age", 0)) * (1 - child)), ("old", man.get("age", 0) * (1 - child))):
         if wa <= 0:
             continue
         for people, w in man["people"].items():

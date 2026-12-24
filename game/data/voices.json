@@ -1,5 +1,5 @@
 {
-	"about": "How residents vary what they say (voices.gd). Their first words to someone new, and the full answer to each question, are in residents.json; everything here is for afterwards. greetings: any time, or only at dawn, day, dusk or night; hurt when you arrive badly wounded; Fighter or Healer only for that path. topics: other ways to answer the same question once you have heard it. asides: muttered aloud when alone. exchanges: overheard between residents standing together; when limits them to those times. news: gossip about what travellers really did; {who}, {helper}, {beast} and {role} are filled in. soon: when you come straight back. unsure: when an open question gets no answer (muse.gd). Keep spoken lines short: asides and exchanges must fit a small bubble.",
+	"about": "How residents vary what they say (voices.gd). Their first words to someone new, and the full answer to each question, are in residents.json; everything here is for afterwards. greetings: any time, or only at dawn, day, dusk or night; hurt when you arrive badly wounded; Fighter or Healer only for that path. topics: other ways to answer the same question once you have heard it. asides: muttered aloud when alone. One that is only true at times is {\"say\": ..., \"when\": ...}, where when may name time, hours (from, to), moon (phases), up (whether the moon is), season, month (a figure in zodiac.json) and clear (sun or stars showing); all of them must be so. exchanges: overheard between residents standing together; when limits them to those times. news: gossip about what travellers really did; {who}, {helper}, {beast} and {role} are filled in. soon: when you come straight back. unsure: when an open question gets no answer (muse.gd). Keep spoken lines short: asides and exchanges must fit a small bubble.",
 	"soon": [
 		"You’ve only just been. Did I say something clever?",
 		"Forgotten something?",
@@ -15,11 +15,36 @@
 		"Say that again another day. I wasn’t listening, and I’m sorry."
 	],
 	"greetings": {
+		"chum": {
+			"any": [
+				"Come about the position? It’s taken. It’s me.",
+				"Sit down if you like. That’s a ruling.",
+				"I approved something this morning. I couldn’t tell you what.",
+				"Nobody’s complained all week. Nobody’s spoken to me all week. I call that order."
+			],
+			"dawn": [
+				"It’s too early to govern. It’s just right for mackerel."
+			],
+			"day": [
+				"This is my busy time. Look at it."
+			],
+			"dusk": [
+				"Supper comes over about now. I don’t ask. You don’t ask a supper."
+			],
+			"night": [
+				"The mayor’s asleep. I’m telling you that as a favour."
+			],
+			"hurt": [
+				"That looks bad. You want Sella, by the font. I’d walk you over, only I’m sitting."
+			]
+		},
 		"quay": {
 			"any": [
 				"Mind the needle. I’ve sewn my own sleeve to three sails this week and I’m not proud of any of them.",
 				"If a sail tears, it’s the wind’s fault. If a shirt tears, it’s mine. I know which I’d rather mend.",
-				"The pier creaks in a different place every day. Somebody is moving the creak. I’ve a few suspects."
+				"The pier creaks in a different place every day. Somebody is moving the creak. I’ve a few suspects.",
+				"Tibb says a hundred and fifty-four boards in the pier. I laid them. I’d have said a hundred and fifty. I went and counted.",
+				"I asked Chum what his father was king of. He looked at his float for the rest of the afternoon."
 			],
 			"dawn": [
 				"Best hour for canvas. The dew shows me every hole I pretended not to see last night."
@@ -65,7 +90,8 @@
 			"any": [
 				"You’ve been somewhere with weather. Drink something before you tell me about it.",
 				"The water’s in a good mood. I always ask it first, before I ask anyone else.",
-				"There’s a coin in the font again. It isn’t that sort of font. I’ve told them. I fish it out and buy pears."
+				"There’s a coin in the font again. It isn’t that sort of font. I’ve told them. I fish it out and buy pears.",
+				"Tibb’s eaten. He won’t have noticed. I notice for him."
 			],
 			"dawn": [
 				"First light and here you are. The font likes an early face. So do I, once I’ve had my pear."
@@ -118,7 +144,8 @@
 			"any": [
 				"Weight on the back foot. No, the other back foot. There.",
 				"I heard you coming. That’s fine for now. We’ll fix it.",
-				"You’ve been leaning into your swings. The ground told me."
+				"You’ve been leaning into your swings. The ground told me.",
+				"A basket goes from the font to the mayor’s house at dusk. It comes back empty. I look the other way. It’s a good way to look."
 			],
 			"dawn": [
 				"Long night, nothing in it. That’s the best kind of night there is."
@@ -141,7 +168,8 @@
 			"any": [
 				"Straighten up. Better. Now say what you came to say.",
 				"A line is only people who have decided not to leave. Remember that when it’s your turn.",
-				"I don’t give praise. I give harder drills. You may take that how you like."
+				"I don’t give praise. I give harder drills. You may take that how you like.",
+				"Somebody built the mayor’s house properly. Three floors, a study, two staircases. He sleeps in the hall, with his boots on."
 			],
 			"dawn": [
 				"The yard is mine for an hour before the noise starts. You may stay if you’re quiet."
@@ -164,7 +192,8 @@
 			"any": [
 				"Breathe out first. Everyone forgets that half.",
 				"I was listening to the pipe under the porch. It was saying something rude, I think.",
-				"You have more left than you believe. You’re also spending it faster than you believe."
+				"You have more left than you believe. You’re also spending it faster than you believe.",
+				"I asked Sella once why she feeds the two of them. She told me about the weather."
 			],
 			"dawn": [
 				"The first cup of the day is the clearest. I save it for whoever turns up. That’s you."
@@ -227,7 +256,8 @@
 			"any": [
 				"Copper’s hot, floor’s swept, and the rats are only visiting. What more could you want?",
 				"Somebody carved a boat into my second-best table. It’s a good boat. I’ve put the price up.",
-				"If you’re looking for a quiet corner, I’ve three. If you’re looking for a clean one, I’ve one."
+				"If you’re looking for a quiet corner, I’ve three. If you’re looking for a clean one, I’ve one.",
+				"Chum told me his father was a prince. He told Vey a prince’s cousin. It gets further away every time."
 			],
 			"dawn": [
 				"We’re not open. We’re not shut either. We’re having a think."
@@ -273,7 +303,8 @@
 			"any": [
 				"Arms out. No reason. I like to know how people hang.",
 				"You’ve been sleeping in that shirt. I’m not cross. The shirt is.",
-				"A hem is a promise. I’ve met a lot of people who didn’t keep theirs."
+				"A hem is a promise. I’ve met a lot of people who didn’t keep theirs.",
+				"I sew Tibb’s pockets double. He carries stones. They’re good stones."
 			],
 			"dawn": [
 				"Thread always tangles before breakfast. It knows I’m weak."
@@ -296,7 +327,8 @@
 			"any": [
 				"Stand upwind. There. Now we can be friends.",
 				"My hands won’t come clean until spring. I’ve decided this is my natural colour.",
-				"The swallows are back on the rafters. They don’t mind the smell. Swallows have manners."
+				"The swallows are back on the rafters. They don’t mind the smell. Swallows have manners.",
+				"The mayor’s house is on the oldest map I have. It says ‘mayor’ there too. I don’t like that at all."
 			],
 			"dawn": [
 				"The tide left me a glove this morning. Only the one. I’ve hung it up in case it’s missed."
@@ -479,7 +511,8 @@
 			"any": [
 				"Everything that ever bit me taught me something. I’ve had an excellent schooling.",
 				"I was telling someone about you. I said, that one gets back up.",
-				"Shake this hand. No, this one. The other one’s Bernard’s, and he’s shy."
+				"Shake this hand. No, this one. The other one’s Bernard’s, and he’s shy.",
+				"Tibb came and stood beside me once. A whole afternoon. I didn’t move. My foot went to sleep. Best afternoon I’ve had."
 			],
 			"dawn": [
 				"I run to the farms and back before breakfast. Something usually chases me. It helps."
@@ -527,7 +560,8 @@
 			]
 		},
 		"holewatch": {
-			"any": ["Four out, four in. You see? They match.", "I used to know every stone in this field. Now it’s got rooms.", "Go in with a way out in your head. The hill’s got the barley, it needn’t have you."],
+			"any": ["Four out, four in. You see? They match.", "I used to know every stone in this field. Now it’s got rooms.", "Go in with a way out in your head. The hill’s got the barley, it needn’t have you.",
+				"I’ll do it on Saint Tibb’s day. Which day’s that? Ask him. He’ll know."],
 			"dawn": ["They sweep the doorstep first thing. Every morning. I respect that and nothing else."],
 			"day": ["That one’s been carrying the same bit of leaf since breakfast. Walk round it. It’ll never know."],
 			"dusk": ["More go in than come out, this time of day. That’s the red ones. I don’t count you lot after supper."],
@@ -653,7 +687,8 @@
 			"any": [
 				"You’ve got moor on your boots. That’s two days’ sweeping, that is.",
 				"Hob says he’ll fix that stool. Hob has said it since the river froze.",
-				"Sit where you like. That one bites a bit."
+				"Sit where you like. That one bites a bit.",
+				"My mother swears by Saint Tibb. I said he’s nine, Mother. She said that proves it."
 			],
 			"dawn": [
 				"Porridge, or yesterday’s porridge. Yesterday’s is firmer."
@@ -764,7 +799,8 @@
 			"any": [
 				"You’ve been leaning on the salt pork. It’s been counted, so I’d know.",
 				"Forty blankets. I sent for forty. I am trying not to be suspicious.",
-				"Sign here. It doesn’t matter for what. I just like to see it filled in."
+				"Sign here. It doesn’t matter for what. I just like to see it filled in.",
+				"Rope, pitch, salt pork, blankets. I count everything that comes up that road. I’ve never had a toll."
 			],
 			"dawn": [
 				"Cart’s late. The cart is always late. If it came early I’d send for Rook."
@@ -852,7 +888,8 @@
 			"any": [
 				"Edda says no, I say twelve, and somehow I’m the villain.",
 				"A duck went under this morning without paying. I’ve got a description.",
-				"I know everyone who’s gone over. It’s the ones who come back I enjoy."
+				"I know everyone who’s gone over. It’s the ones who come back I enjoy.",
+				"People ask who it’s for. They don’t ask twice."
 			],
 			"dawn": [
 				"River’s smoking. It does that when it’s colder than it’s pretending."
@@ -918,7 +955,8 @@
 			"any": [
 				"You’ve got the look. Everyone gets it here. It’s the look of someone doing sums about their feet.",
 				"I had a sign up. It said Halfway. People argued. So now it’s just me.",
-				"Tea’s been on since yesterday. It’s mostly spoon by now."
+				"Tea’s been on since yesterday. It’s mostly spoon by now.",
+				"Bring a coat. Saint Tibb was on about the river."
 			],
 			"dawn": [
 				"Dew’s in everything. Shake your boots out first. I had a shrew once."
@@ -1045,6 +1083,32 @@
 		}
 	},
 	"topics": {
+		"chum": {
+			"Are you the mayor?": [
+				"Somebody has to be. Everyone else was busy.",
+				"Who else would be sitting here?"
+			],
+			"Is the big house yours?": [
+				"I sleep in the hall. You get the breeze.",
+				"There’s a room upstairs I’m saving."
+			],
+			"Who was your father?": [
+				"Royalty, I said. Mind the line.",
+				"You’d know the name. That’s why I don’t say it."
+			],
+			"Who’s the boy?": [
+				"He’s got a lot on. I don’t interrupt.",
+				"My brother. He’s never wrong, you know. It’s a bit much, at breakfast."
+			],
+			"Catching anything?": [
+				"Something’s nibbling. It’s been nibbling since spring.",
+				"I let that one go. It hadn’t got to me yet, but I let it go."
+			],
+			"What’s the toll for?": [
+				"There’s a bridge with my name on it? Is it a good one?",
+				"I’ve never seen a glint of it. Glint of what? Never mind."
+			]
+		},
 		"fletcher": {
 			"May I borrow a bow?": [
 				"You’ve got one. Q takes it up. Right button or Space, pull away from the straw, wait for the bright line, let go. If it isn’t in your hands, it’s sulking on your back.",
@@ -1063,6 +1127,15 @@
 			]
 		},
 		"quay": {
+			"Where do I find the mayor?": [
+				"He’ll be in a meeting.",
+				"The big house. Teal doors. Knock. Nobody answers, but it’s polite.",
+				"You’ve walked past him."
+			],
+			"Where do the carts go?": [
+				"Up the East Road, full, and back again lighter. You’ll know it by the ruts.",
+				"The fort eats like a fort. All of it goes past my nose first."
+			],
 			"Anywhere worth seeing?": [
 				"Down the coast, past where the sand runs out. There’s a cove. Someone there knows more ways in than there are doors.",
 				"North, if you like a shore with something to say. South, for the cove. The person there will tell you it isn’t the only way in. It never is.",
@@ -1265,6 +1338,23 @@
 		}
 	},
 	"asides": {
+		"chum": [
+			{"say": "I hereby declare a fishing holiday. Carried.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "By order of me.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "The mayor isn’t in. Try the pier.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "All those against? Nobody. There’s never anybody.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "I’ve a meeting. It’s with a mackerel.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "Taxes are put off. Something’s nibbling.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "Let it be known. No. I’ve lost it. Let it not be known.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "My father would’ve had a man for this.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "Motion to stay sitting down. Carried.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "Any other business? No? Good.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "Was that a bite? I’ll look into it.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "I’ll form a committee. When it’s warmer.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "Office hours are over.", "when": {"time": ["night"]}},
+			{"say": "Who put the stairs all the way over there?", "when": {"time": ["night"]}},
+			{"say": "Put it on the desk. If you find the desk, tell me.", "when": {"time": ["night"]}}
+		],
 		"quay": ["That’s not a tear. That’s a feature.", "Over, under, over, ow."],
 		"ash": ["A bit more sun. Come on. A bit more.", "There. Now that’s a red."],
 		"care": ["No coins, please. It isn’t that sort of font.", "In you go, little pear.", "You’re humming again. No, not you. The water."],
@@ -1298,7 +1388,8 @@
 		"unweaver": ["Spoon. Bigger spoon.", "Whose thought was this?"],
 		"sawyer": ["Knot. Knot. Oh, you’re a knot.", "That one next. No. That one."],
 		"alewife": ["Whose boots are these?", "Three cups. I put out four."],
-		"watchman": ["That’s a rock. That’s a rock. That’s not a rock.", "Morning, Longreach."],
+		"watchman": ["That’s a rock. That’s a rock. That’s not a rock.", "Morning, Longreach.",
+			{"say": "That’s a rock. That’s a rock. That’s cheese.", "when": {"moon": ["full moon"], "up": true, "hours": [19.5, 5]}}],
 		"logboss": ["Steady. Steady. There she goes.", "Eleven hats."],
 		"sergeant": ["One, two, three, four. Good.", "Who’s on the north step?"],
 		"armourer": ["Come on. Glow for me.", "That’ll hold. Probably. Yes."],
@@ -1311,6 +1402,135 @@
 		"bridgewarden": ["Morning, Jonn.", "Four hundred and six planks."],
 		"halfway": ["Nearly somewhere.", "Boil, will you?"],
 		"collier": ["White. White. Blue, please.", "Shh, it’s settling."],
+		"tibb": [
+			"Good board.",
+			"Same board. Still good.",
+			"Hello, board.",
+			"Hundred and fifty-four. Good.",
+			"Warm stone. Warm stone. Mine.",
+			"Good one. In the pocket.",
+			"Smooth side up. That’s the good side.",
+			"Duck’s back. Good.",
+			"She’s a good duck. She’s a very good duck.",
+			"Mind the duck.",
+			"Sea’s going. Still going.",
+			"Big sea. Little stick. Off it goes.",
+			"There and back. There and back.",
+			"Sand in my boot. It can stay.",
+			"Round the corner. And back round.",
+			"Step, step, big step.",
+			"Tap, tap. Good pier.",
+			"Crab. Hello, crab. Bye, crab.",
+			"Gull had my crust. That’s all right.",
+			"Pear. Half a pear. Other half later.",
+			"Soup. Could be soup.",
+			"Toast. Toast first.",
+			"Somebody’s humming. Me.",
+			"Don’t step on that one. It’s resting.",
+			"That rope wants a friend.",
+			"Boats go out. Boats come in.",
+			"Button. There you are. Button.",
+			"This one’s blue. This one’s more blue.",
+			"Nice, that. Nice.",
+			"Best one. This is the best one.",
+			{"say": "Here she comes. Here she comes. Morning.", "when": {"hours": [5, 6.8]}},
+			{"say": "Morning, sea. Morning, duck.", "when": {"time": ["dawn"]}},
+			{"say": "First one up. Me. Then the duck.", "when": {"time": ["dawn"]}},
+			{"say": "New one. Brand new one.", "when": {"time": ["dawn"]}},
+			{"say": "Up she goes. Up, up.", "when": {"hours": [8, 11.3]}},
+			{"say": "Morning still. Plenty left.", "when": {"hours": [8, 11.3]}},
+			{"say": "Shadow’s under my boots.", "when": {"hours": [11.6, 12.9], "clear": true}},
+			{"say": "Top of the hill. All the way up.", "when": {"hours": [11.6, 12.9]}},
+			{"say": "Over the top now. Down she comes.", "when": {"hours": [13, 18]}},
+			{"say": "Slow bit, this. Good.", "when": {"hours": [13, 18]}},
+			{"say": "Long legs. Look at my shadow. Long, long legs.", "when": {"hours": [16, 18.4], "clear": true}},
+			{"say": "There she goes. Night night.", "when": {"hours": [18.6, 20.4]}},
+			{"say": "In soon. Not yet. In soon.", "when": {"hours": [18.6, 20.4]}},
+			{"say": "Lamps. One, two. Lamps.", "when": {"hours": [20, 21.6]}},
+			{"say": "Blue. Then bluer. Then dark.", "when": {"hours": [20, 21.6]}},
+			{"say": "Quiet. Good and quiet.", "when": {"hours": [21.5, 4.3]}},
+			{"say": "Dark now. Nice dark.", "when": {"hours": [21.5, 4.3]}},
+			{"say": "This is the middle. This is the middle of it.", "when": {"hours": [23.6, 0.5]}},
+			{"say": "More night behind than in front.", "when": {"hours": [2, 4.3]}},
+			{"say": "Nearly. Nearly light. Nearly.", "when": {"hours": [4.2, 5]}},
+			{"say": "None of it tonight.", "when": {"moon": ["new moon"], "hours": [21, 4]}},
+			{"say": "It’s having a night off.", "when": {"moon": ["new moon"], "hours": [21, 4]}},
+			{"say": "Bit more. Bit more every time.", "when": {"moon": ["waxing crescent", "first quarter", "waxing gibbous"], "up": true, "hours": [19.5, 5]}},
+			{"say": "There’s a bit of it. Thin bit.", "when": {"moon": ["waxing crescent"], "up": true, "hours": [19.5, 5]}},
+			{"say": "Half. Half’s plenty.", "when": {"moon": ["first quarter"], "up": true, "hours": [19.5, 5]}},
+			{"say": "Nearly all of it. Nearly.", "when": {"moon": ["waxing gibbous"], "up": true, "hours": [19.5, 5]}},
+			{"say": "All of it. Look.", "when": {"moon": ["full moon"], "up": true, "hours": [19.5, 5], "clear": true}},
+			{"say": "It’s all there. Good evening.", "when": {"moon": ["full moon"], "up": true, "hours": [19.5, 5]}},
+			{"say": "It’s late. It’s always later.", "when": {"moon": ["waning gibbous", "last quarter", "waning crescent"], "up": false, "hours": [20.5, 4]}},
+			{"say": "Not up yet. Let it sleep.", "when": {"moon": ["waning gibbous", "last quarter", "waning crescent"], "up": false, "hours": [20.5, 4]}},
+			{"say": "Bit gone. Only a bit.", "when": {"moon": ["waning gibbous"], "up": true, "hours": [19.5, 5]}},
+			{"say": "Half gone back. Half to go.", "when": {"moon": ["last quarter"], "up": true, "hours": [19.5, 5]}},
+			{"say": "Thin again. It doesn’t mind.", "when": {"moon": ["waning crescent"], "up": true, "hours": [19.5, 5]}},
+			{"say": "Smells green.", "when": {"season": ["spring"]}},
+			{"say": "Mud. Good mud.", "when": {"season": ["spring"]}},
+			{"say": "New grass. Go round it.", "when": {"season": ["spring"]}},
+			{"say": "Everything’s getting up.", "when": {"season": ["spring"]}},
+			{"say": "Coat off. Coat stays off.", "when": {"season": ["summer"]}},
+			{"say": "Smells like hay. Hay and sea.", "when": {"season": ["summer"]}},
+			{"say": "All the leaves are in. All of them.", "when": {"season": ["summer"]}},
+			{"say": "Bees. Busy, busy bees.", "when": {"season": ["summer"], "time": ["day"]}},
+			{"say": "Leaves are going home.", "when": {"season": ["autumn"]}},
+			{"say": "Yellow. Yellow. That one’s red.", "when": {"season": ["autumn"]}},
+			{"say": "Crunch. That was a good one.", "when": {"season": ["autumn"]}},
+			{"say": "Coat on. Buttons and all.", "when": {"season": ["autumn"]}},
+			{"say": "Gloves. Both. Both gloves.", "when": {"season": ["winter"]}},
+			{"say": "Cold nose. Pockets.", "when": {"season": ["winter"]}},
+			{"say": "Trees have gone thin.", "when": {"season": ["winter"]}},
+			{"say": "By the fire. By the fire for a bit.", "when": {"season": ["winter"]}},
+			{"say": "She’s up. Doesn’t count, though.", "when": {"month": ["The Bear"]}},
+			{"say": "Up she gets. Up she gets.", "when": {"month": ["The Bear"]}},
+			{"say": "Slept and slept. Up now.", "when": {"month": ["The Bear"]}},
+			{"say": "Hungry, I expect. Long sleep.", "when": {"month": ["The Bear"]}},
+			{"say": "On the day. Always on the day.", "when": {"month": ["The Swallow"]}},
+			{"say": "Back again. Same as before.", "when": {"month": ["The Swallow"]}},
+			{"say": "Knew they’d come. Knew they would.", "when": {"month": ["The Swallow"]}},
+			{"say": "One more warm one. Go on. One more.", "when": {"month": ["The Swallow"]}},
+			{"say": "Two. Not one. Two.", "when": {"month": ["The Two Stones"]}},
+			{"say": "One here. One over there. Good.", "when": {"month": ["The Two Stones"]}},
+			{"say": "You hold that end. I’ll hold this end.", "when": {"month": ["The Two Stones"]}},
+			{"say": "Not on your own. Takes two.", "when": {"month": ["The Two Stones"]}},
+			{"say": "All those. All hers.", "when": {"month": ["The Queen"]}},
+			{"say": "Big family. Big, big family.", "when": {"month": ["The Queen"]}},
+			{"say": "So many. She knows every one.", "when": {"month": ["The Queen"]}},
+			{"say": "Mind the little ones. They’re hers.", "when": {"month": ["The Queen"]}},
+			{"say": "Still up there. Still up.", "when": {"month": ["The Late Arrow"]}},
+			{"say": "It’ll come. It’s only late.", "when": {"month": ["The Late Arrow"]}},
+			{"say": "Long way up. Long way back.", "when": {"month": ["The Late Arrow"]}},
+			{"say": "Not down yet. No hurry.", "when": {"month": ["The Late Arrow"]}},
+			{"say": "Shh. He’s standing.", "when": {"month": ["The Heron"]}},
+			{"say": "Still there. Good. Still there.", "when": {"month": ["The Heron"]}},
+			{"say": "One leg. Same leg.", "when": {"month": ["The Heron"]}},
+			{"say": "Quiet now. He’s busy.", "when": {"month": ["The Heron"]}},
+			{"say": "One in ten. Leave one in ten.", "when": {"month": ["The Axe"]}},
+			{"say": "Not that one. That one stays.", "when": {"month": ["The Axe"]}},
+			{"say": "Chop, chop. Then sweep up.", "when": {"month": ["The Axe"]}},
+			{"say": "Nine for the pile. One for later.", "when": {"month": ["The Axe"]}},
+			{"say": "Leave it on. Leave it on for them.", "when": {"month": ["The Lantern"]}},
+			{"say": "They’ll want a light, coming home.", "when": {"month": ["The Lantern"]}},
+			{"say": "Not home yet. That’s all right.", "when": {"month": ["The Lantern"]}},
+			{"say": "So they can see their feet. Leave it on.", "when": {"month": ["The Lantern"]}},
+			{"say": "Not for us, that one.", "when": {"month": ["The Bell"]}},
+			{"say": "Ding. Not us. Ding.", "when": {"month": ["The Bell"]}},
+			{"say": "That’s for somebody else. Let it ring.", "when": {"month": ["The Bell"]}},
+			{"say": "Somebody ought to get that.", "when": {"month": ["The Bell"]}},
+			{"say": "Put them down, put them down. Bigger ones.", "when": {"month": ["The Antlers"]}},
+			{"say": "Old ones off. New ones after.", "when": {"month": ["The Antlers"]}},
+			{"say": "Bare heads. Poor cold heads.", "when": {"month": ["The Antlers"]}},
+			{"say": "They grow back. They always grow back.", "when": {"month": ["The Antlers"]}},
+			{"say": "Kettle’s on. Everybody in.", "when": {"month": ["The Kettle"]}},
+			{"say": "One for you. One for you. One for you.", "when": {"month": ["The Kettle"]}},
+			{"say": "Room for one more. Shove up.", "when": {"month": ["The Kettle"]}},
+			{"say": "Tea. Then more tea.", "when": {"month": ["The Kettle"]}},
+			{"say": "Wrong song. Nice, though.", "when": {"month": ["The Wolf"]}},
+			{"say": "Again. From the top. Again.", "when": {"month": ["The Wolf"]}},
+			{"say": "He does like that one.", "when": {"month": ["The Wolf"]}},
+			{"say": "Nearly the tune. Nearly.", "when": {"month": ["The Wolf"]}}
+		],
 		"tollcaptain": ["Next.", "Not that one. Maybe that one."],
 		"tollspear": ["Duck.", "Don’t sneeze. Don’t sneeze."],
 		"tollshield": ["Left foot’s gone to sleep.", "Hup."],
@@ -1319,6 +1539,9 @@
 		"fortbow": ["Feet.", "Better. Awful, but better."]
 	},
 	"exchanges": [
+		{"lines": [["quay", "Caught anything?"], ["chum", "I’ve delegated it."]]},
+		{"lines": [["chum", "Tarn. As your mayor."], ["quay", "No."], ["chum", "Fair enough."]]},
+		{"lines": [["quay", "There’s somebody new, asking for you."], ["chum", "Tell them I’m out."], ["quay", "You are out."], ["chum", "There you are, then."]]},
 		{"lines": [["hollow", "This one’s Bernard."], ["drillmaster", "HELLO, BERNARD."], ["hollow", "He’s shy, Hale."]]},
 		{"lines": [["captain", "You’re blocking the gate again."], ["hollow", "They like to look."], ["captain", "I know they do."]]},
 		{"lines": [["guard", "How are my knees today?"], ["hollow", "Cleaner than ever."], ["guard", "I fell on purpose."], ["hollow", "I can tell."]]},

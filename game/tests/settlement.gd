@@ -57,6 +57,8 @@ func run():
 	var fresh := Book.new()
 	check(fresh.restore(path) and fresh.worn.Mantle=="dusk" and fresh.glints==16 and fresh.bag.silk==1,"atomic trade result")
 	for id in scene.Residents.PEOPLE:
+		if scene.Residents.PEOPLE[id].apart:
+			continue
 		var p: Vector2 = scene.Residents.PEOPLE[id].place
 		m.point = p+Vector2.UP*1.14
 		check(m.clear_spot(m.point),"walkable approach "+id)

@@ -11,6 +11,7 @@ const STEPS := 8
 const RING := 2.4            # seconds until a ring has gone
 const CREST := 3.6           # and until the wide one has, when it is all on them
 const WIDE := 9.0            # how far that one goes, m
+const WATER := .45           # where it begins on them, m: as high as they stand in the pool
 const HEIGHT := 1.45         # where on them the light is, m
 static var dark := 1.0       # how much of it shows: nothing by day (lamps.gd)
 static var ripples := true   # whether the ground has any (display.gd)
@@ -92,6 +93,7 @@ func advance(actor,dt: float):
 	skin.set_shader_parameter("strength",dark)
 	skin.set_shader_parameter("rising",_rising)
 	skin.set_shader_parameter("tall",tall)
+	skin.set_shader_parameter("low",WATER/tall)
 	_crest = minf(CREST,_crest+dt)
 	haze.material_override.set_shader_parameter("strength",(lerpf(level*level,level,_rising)+1.4*exp(-_crest*2.4)*float(_crest<CREST))*dark)
 	haze.material_override.set_shader_parameter("tall",tall)

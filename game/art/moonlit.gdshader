@@ -6,6 +6,7 @@ render_mode unshaded, blend_add, depth_draw_never, shadows_disabled, fog_disable
 uniform float level = 0.;     // how far up them, 0 to 1
 uniform float strength = 1.;
 uniform float tall = 1.75;
+uniform float low = .20;      // where it begins: the water of the pool, on somebody so tall
 uniform float rising = 0.;    // 1 while it climbs up them, when it has to be seen
 varying vec3 at;
 varying float up;
@@ -16,7 +17,7 @@ void vertex() {
 }
 
 void fragment() {
-	float line = mix(.20, mix(1.22, 1.06, rising), level) + .012 * sin(at.x * 9. + TIME * 1.7) + .012 * sin(at.z * 11. - TIME * 1.3);
+	float line = mix(low, mix(1.22, 1.06, rising), level) + .012 * sin(at.x * 9. + TIME * 1.7) + .012 * sin(at.z * 11. - TIME * 1.3);
 	float under = smoothstep(line, line - mix(.20, .07, rising), up) * smoothstep(0., .05, level);
 	float brim = exp(-pow((up - line + .02) / mix(.035, .055, rising), 2.)) * smoothstep(0., .05, level) * smoothstep(1., .9, level);
 	float edge = 1. - clamp(dot(NORMAL, VIEW), 0., 1.);

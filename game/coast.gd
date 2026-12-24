@@ -167,6 +167,8 @@ func _ready():
 	motion.map.open_sites.erase(Lagoon.SITE)
 	if not serving:
 		folk = preload("res://folk.gd").new(motion)
+		folk.clock = clock
+		folk.weather = weather
 		if not net and get_tree().current_scene==self:
 			folk.start(clock.hour)
 		murmurs = preload("res://murmurs.gd").new()
@@ -245,6 +247,7 @@ func _ready():
 		sea.name = "Sea"
 		add_child(sea)
 		sea.build(self)
+		neighbors.sea = sea
 		told(.89)
 		meadow = preload("res://meadow.gd").new()
 		meadow.name = "Meadow"
@@ -437,6 +440,7 @@ func land_as(body: String,guise: Array):
 	disembark()
 	motion.storey = 0
 	arrive(preload("res://voyage/plan.gd").ASHORE)
+	folk.welcome()
 	fight.player.facing = Vector2(1,0)
 	hero.rotation.y = -atan2(1,0)
 	refresh()
@@ -1286,8 +1290,8 @@ func place_helper():
 	helper_at = motion.point
 	if not helper:
 		helper = preload("res://traveler.gd").new()
+		helper.play({"body":"human_m","guise":[1,0,0,0,7,0,0,0,0,0],"cloth":{"outer":"4a4f58","under":"8a7b5e"}})
 		add_child(helper)
-		helper.dress("guard","")
 	helper.position = Vector3(helper_at.x,motion.height_at(helper_at),-helper_at.y)
 	fight.log_event("A helper waits here. F10 beside them sends them away.")
 

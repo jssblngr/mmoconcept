@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.66.0, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.67.0, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -12,6 +12,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**0.67 · Faces in the village.** Everybody in the world has a new face of their own, and no two are alike. Tarn sends newcomers to see the mayor. The road from Pebblewick to Fort Rostock is wide and clear.
 
 **0.66 · Gawky and the bar.** A loading screen with a face on it, and you sign in beside him. What the hive needs is made ready while the bar runs, so that walking in no longer stops the game.
 
@@ -96,7 +98,7 @@ You need the standard [Godot 4.7.2 editor](https://godotengine.org/download/arch
 2. In Godot, import `game/project.godot` and wait for the import bar to finish.
 3. Press **F5**. You wake aboard a ship. The line at the top of the screen says what is next.
 
-Once ashore, the malt yard northeast of the font has rats for a first fight. Varn, in the red cloak by the yard, makes Fighters. Sella, at the font, makes Healers, which takes two friends online.
+Once ashore, the malt yard northeast of the font has rats for a first fight. Varn, in the red plaid by the yard, makes Fighters. Sella, at the font, makes Healers, which takes two friends online.
 
 ### Together
 

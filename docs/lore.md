@@ -531,7 +531,7 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 | | What he might mumble |
 | --- | --- |
 | **The hour** | "Here she comes. Here she comes. Morning." · "Shadow's under my boots." · "Lamps. One, two. Lamps." · "This is the middle. This is the middle of it." |
-| **The moon** | "None of him tonight." · "Bit more. Bit more every time." · "All of him. Look." · "He's late. He's always later." |
+| **The moon** | "None of it tonight." · "Bit more. Bit more every time." · "All of it. Look." · "It's late. It's always later." |
 | **The season** | "Smells green." · "Long one. Long, long one." · "Leaves are going home." · "River's hard at the edges. Don't." |
 | **Spring's three** | "She's up. Doesn't count, though." · "On the day. Always on the day." · "Two. Not one. Two." |
 | **Summer's three** | "All those. All hers." · "Still up there. Still up." · "Shh. He's standing." |

@@ -84,11 +84,11 @@ func run():
 				else:
 					scene.book.moon.left = seconds
 		scene.zoom = float(part[3]) if part.size()>3 and part[3] else 18.0
+		if part.size()>5:
+			scene.play_as(part[5])
 		if part[0]=="play":
 			await played(scene,pool,hour,float(part[2]),int(seconds),out)
 			continue
-		if part.size()>5:
-			scene.play_as(part[5])
 		scene.lagoon.look(scene.motion.map,hour,float(part[2]))
 		settle(scene,at,hour,float(part[2]))
 		scene.lagoon_view.there = float(scene.lagoon.open)

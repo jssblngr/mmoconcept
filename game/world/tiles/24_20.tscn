@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" uid="uid://cf830ssrgyofn" path="res://props/grey/bridge.tscn" id="2_r2"]
-[ext_resource type="PackedScene" uid="uid://db1crrmn5bwm6" path="res://props/buildings/palisade_gate.tscn" id="3_r3"]
+[ext_resource type="PackedScene" path="res://props/buildings/stockade_gate.tscn" id="3_r3"]
 [ext_resource type="PackedScene" uid="uid://bjxap8hb6ac5o" path="res://props/buildings/cottage_c.tscn" id="4_r4"]
 [ext_resource type="PackedScene" uid="uid://dttvh8lj778y5" path="res://props/goods/crate_b.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://0atsa6jxr21h" path="res://props/goods/barrel_a.tscn" id="6_r6"]
@@ -45,10 +45,10 @@ transform = Transform3D(0.00000, 0, 1.00000, 0, 1.00000, 0, -1.00000, 0, 0.00000
 length = 37.97
 width = 6.4
 
-[node name="ChumsBar" type="Node3D" parent="Props" unique_id=1229799008 instance=ExtResource("3_r3")]
-transform = Transform3D(0.00000, 0, 1.05000, 0, 1.05000, 0, -1.05000, 0, 0.00000, 23.00, 0.01, -10.00)
+[node name="TollGateway" type="Node3D" parent="Props" unique_id=121011489 instance=ExtResource("3_r3")]
+transform = Transform3D(0.00000, 0, 1.25000, 0, 1.25000, 0, -1.25000, 0, 0.00000, 23.00, 0.01, -10.00)
 
-[node name="ChumsHouse" type="Node3D" parent="Props" unique_id=429845519 instance=ExtResource("4_r4")]
+[node name="TollHouse" type="Node3D" parent="Props" unique_id=1405238797 instance=ExtResource("4_r4")]
 transform = Transform3D(1.57569, 0, 0.27784, 0, 1.60000, 0, -0.27784, 0, 1.57569, 9.00, 0.03, -29.00)
 
 [node name="CrateB1" type="Node3D" parent="Props" unique_id=838896989 instance=ExtResource("5_r5")]
@@ -73,10 +73,10 @@ transform = Transform3D(0.27362, 0, 0.75175, 0, 0.80000, 0, -0.75175, 0, 0.27362
 transform = Transform3D(-0.84265, 0, 0.70707, 0, 1.10000, 0, -0.70707, 0, -0.84265, 4.44, 0.04, -18.84)
 
 [node name="Torch1" type="Node3D" parent="Props" unique_id=1544830642 instance=ExtResource("11_r11")]
-transform = Transform3D(0.58070, 0, -0.81412, 0, 1.00000, 0, 0.81412, 0, 0.58070, 18.00, 0.02, -3.50)
+transform = Transform3D(0.02618, 0, -0.99966, 0, 1.00000, 0, 0.99966, 0, 0.02618, 18.00, 0.02, -1.50)
 
 [node name="Torch2" type="Node3D" parent="Props" unique_id=830513437 instance=ExtResource("11_r11")]
-transform = Transform3D(-0.97237, 0, 0.23345, 0, 1.00000, 0, -0.23345, 0, -0.97237, 18.00, 0.02, -16.50)
+transform = Transform3D(-0.93667, 0, -0.35021, 0, 1.00000, 0, 0.35021, 0, -0.93667, 18.00, 0.02, -18.50)
 
 [node name="Torch3" type="Node3D" parent="Props" unique_id=627679455 instance=ExtResource("11_r11")]
 transform = Transform3D(-0.98163, 0, 0.19081, 0, 1.00000, 0, -0.19081, 0, -0.98163, 36.00, 0.00, -5.00)
@@ -120,7 +120,7 @@ things = PackedFloat32Array(4, -67.9, -0.04, 47.5, 135, 1.02, 2, -67.0, -0.04, 3
 
 [node name="Markers" type="Node3D" parent="." unique_id=540379072]
 
-[node name="Chum" type="Node3D" parent="Markers" unique_id=684853229 instance=ExtResource("17_r17")]
+[node name="Tolliver" type="Node3D" parent="Markers" unique_id=1560941208 instance=ExtResource("17_r17")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 37.00, 0.00, -18.40)
 resident = "tollkeeper"
 
