@@ -910,6 +910,7 @@ On his way back to the pier it's the same, the other way round.
 - *The first nine ranks* with Pip only make it last longer, five minutes at most. "The first who train this may think that's all it does." At the tenth it's yours.
 - *Proposed:* on a night without a moon, somebody's own moonlight shows the rocks and carries whoever walks in it.
 - Ula: "I drew the lagoon by day and there was nothing in it. I drew it by night and had to start again."
+- *Built* on `claude/lore-moon` and reviewed on the evening of 24 December: [by moonlight](https://github.com/jssblngr/mmoconcept/blob/claude/lore-moon/docs/art/moonlight/way-over.jpg). There's a way on 20 of 28 nights, for a few minutes after a thin crescent and for the whole night at full moon.
 
 **Two ways with Spirit, in the story's words.** The Sun pays out a little every morning, so a healer never has much and always has some. The Moon keeps a well: deep, slow to fill, and you have to sit by it and wait. That is why a healer's Spirit comes back by itself, and a scholar's comes back to somebody who sits still in the dark with their eyes shut, while things with teeth walk about.
 
