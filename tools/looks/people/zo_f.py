@@ -19,23 +19,30 @@ A, Y = np.array(sorted(JOIN)).T
 
 
 def cut(c, tint, head):
-    """All above the join, and her plaits down to their ends: whatever the hair session took off to make her bald."""
+    """All above the join, and her plaits down to their ends: whatever the hair session took off to make her bald. The cloth
+    where they lay is made new by face_mend.py, sewn to the edges this leaves."""
     from face_glb import meshes
     from scipy.spatial import cKDTree
     _, p, t = meshes(Path(__file__).resolve().parents[3] / "game/art/painted/hair/zo_f_bald.glb")[0]
     plait = cKDTree(p[t].mean(1)).query(c)[0] > 1e-4
+    # Under the ends of the long ones her tunic is painted, zigzag and all. It stays.
+    plait &= ~((c[:, 1] < 1.30) & (c[:, 2] > .1) & (tint.max(1) > .36) & ((c[:, 1] < 1.205) | (c[:, 2] < .19)))
+    # And what is left of those ends goes: all that stands off her belt and skirt there, or is as dark as hair.
+    back_ = np.interp(c[:, 1], [1.20, 1.25, 1.28, 1.30, 1.32, 1.34, 1.40], [.190, .182, .172, .157, .140, .124, .108])
+    plait |= (c[:, 0] > -.035) & (c[:, 0] < .080) & (c[:, 1] > 1.22) & (c[:, 1] < 1.41) & (c[:, 2] > .13) & ((c[:, 2] > back_) | (tint.max(1) < .385))
+    # So does the linen they stained, down to the zigzag. It is not as red as the belt.
+    skirt_ = np.interp(c[:, 1], [1.15, 1.20, 1.25, 1.28, 1.30, 1.32, 1.34], [.186, .180, .170, .158, .143, .126, .112])
+    plait |= (c[:, 0] > -.045) & (c[:, 0] < .14) & (c[:, 1] > 1.155) & (c[:, 1] < 1.335) & (c[:, 2] > skirt_) & (tint.max(1) < np.where(((c[:, 0] > .10) & (c[:, 1] < 1.23)) | ((c[:, 0] < -.01) & (c[:, 1] > 1.27)), .77, .70)) & (tint[:, 0] < 1.5 * tint[:, 1])
     az = np.degrees(np.arctan2(c[:, 0], -.005 - c[:, 2]))
     # Ends of the front plait that still hang in the rip it leaves in the cloak (faces/zo_f_mend.glb covers that).
     rip = (az > -56) & (az < -39) & (c[:, 1] > 1.64) & (c[:, 1] < 1.70)
     plait |= rip & ((np.hypot(c[:, 0], c[:, 2] + .005) > .252) | (tint.max(1) < .28))
+    # The same of the other one, hanging out below her brooch.
+    plait |= (az > 38) & (az < 57) & (c[:, 1] > 1.65) & (c[:, 1] < 1.699) & (tint.max(1) < .28) & (np.hypot(c[:, 0], c[:, 2] + .005) < .253)
     line = np.interp(az, np.r_[-180, A], np.r_[Y[-1], Y])
+    # Three corners of old skin in the plait's shadow, whose tips came through the new neck.
+    plait |= (az > 78) & (az < 103) & (c[:, 1] > 1.808) & (c[:, 1] < 1.84) & (np.hypot(c[:, 0], c[:, 2] + .005) < .112)
     return plait | (c[:, 1] > line + .007) & (np.hypot(c[:, 0], c[:, 2] + .005) < .25)
-
-
-def back(c, tint):
-    """The cloth to take from the hair tools: between her shoulder blades, where the two long plaits lay. Not what they
-    made in front, which is the colour of skin."""
-    return (c[:, 2] > .05) & (c[:, 1] < 1.86)
 
 
 BODY = dict(
@@ -46,7 +53,7 @@ BODY = dict(
     crown=[(46, .066), (50, .050), (60, .038), (90, .035), (111, .046), (126, .058), (136, .070), (146, .087), (156, .100), (168, .109), (175, .113)],
     swell=.0005,                         # her cropped hair is thin and her crown bare: the skull may not swell into it
     rest={"Chest": (0, 1.28484, .00346), "Head": (0, 1.86396, .01673)},
-    cut=cut, join=JOIN, mended=back,
+    cut=cut, join=JOIN,
     scraps=1.90,
     tall=2.09,
 )
@@ -66,8 +73,8 @@ PEOPLE = {
         [((3.6, -2.8, .7), 1.5, (.08, .15, .18)), ((5.0, -7.8, -1.8), 2.0, (.15, -.05, 0))],
         [([(4.7, -.2), (5.3, -.8), (5.6, -1.5)], .015, .09)],
         people={"caucasian": .5, "asian": .3, "african": .2}, age=.25, muscle=.8, weight=.5, drop=.1200, shut=.05, folds="firm", deep=1.2,
-        skin=dict(base=(.77, .50, .335), jaw=(0.747, 0.477, 0.318), like="human_m_3", blush=.9, brow=(.76, .50, .345), hair=(.15, .11, .09), scalp=.06, stubble=(.17, .13, .11), crease=(.68, .48, .40), upper=(.63, .35, .28), lower=(.70, .41, .33), wet=(.70, .36, .30), mottle=.05),
-        brows=dict(like="human_m_2", col=(.085, .06, .05), n=1300, thick=1.1, up=-.05, soft=.6, long=.65), lashes=1.3,
+        skin=dict(base=(.77, .50, .335), jaw=(0.747, 0.477, 0.318), like="human_m_3", blush=.9, brow=(.76, .50, .345), hair=(.15, .11, .09), scalp=.06, stubble=(.17, .13, .11), crease=(.68, .48, .40), upper=(.68, .40, .325), lower=(.72, .43, .35), wet=(.70, .36, .30), mottle=.05),
+        brows=dict(like="human_m_2", col=(.125, .088, .072), n=1050, thick=.95, up=-.05, soft=.38, long=.65), lashes=1.3,
         lash=(.06, .04, .035), iris=((.14, .09, .05), (0.36, 0.24, 0.13)), white=(0.77, 0.70, 0.62), glint=-.07, bright=.45, warm=ZO, own=dict(style=20, tint="45362a")),
     # Barely twenty, from the cold north: wind-red and freckled, arms like a smith, and laughing already.
     2: person(
@@ -119,7 +126,7 @@ PEOPLE = {
         {"mouth-corner-puller": .45, "eye-{}-slit": .18, "eyebrows-left-up": .4, "eyebrows-right-down": .2},
         [((4.6, -2.0, .3), 1.4, (.12, .08, .2)), ((5.0, -7.8, -1.8), 2.0, (.12, -.05, 0))],
         people={"asian": 1.0}, age=.08, muscle=.85, weight=.5, drop=.1190, shut=.07, folds="firm", deep=1.1,
-        skin=dict(base=(.80, .59, .435), jaw=(0.776, 0.563, 0.413), like="human_m_2", blush=.8, brow=(.80, .59, .44), hair=(.08, .065, .06), scalp=.06, stubble=(.12, .10, .09), mottle=.05),
+        skin=dict(base=(.80, .59, .435), jaw=(0.776, 0.563, 0.413), like="human_m_2", blush=.8, brow=(.80, .59, .44), hair=(.08, .065, .06), scalp=.06, stubble=(.12, .10, .09), upper=(.78, .49, .41), lower=(.81, .53, .45), wet=(.75, .43, .37), mottle=.05),
         brows=dict(like="human_m_2", col=(.075, .055, .05), n=950, thick=.9, up=.0, soft=.5, long=.65), lashes=1.2,
         lash=(.055, .04, .035), iris=((.13, .075, .045), (0.32, 0.19, 0.11)), white=(0.78, 0.72, 0.65), glint=-.06, bright=.485, warm=WARM["tan"], own=dict(style=1, tint="1d1714")),
 }

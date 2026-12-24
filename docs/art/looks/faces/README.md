@@ -12,6 +12,7 @@
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
 | Human woman | 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
+| Zo woman | 5, in the mirror | [Heads](zo_f.jpg) · [On the body](zo_f-worn.jpg) · [Her mended clothes](zo_f-mend.jpg) |
 
 ![The Halfling men](halfling_m.jpg)
 
@@ -64,6 +65,11 @@ None is taken from a real person or a photograph. Number 1 of the Halflings, Dwa
 | `elf_m_3` | Shrewd | Of East Asian forebears, past 80 | Spare and dry, deep folds, heavy lids over dark eyes, a silver topknot |
 | `elf_m_4` | Patient | Of South Asian forebears, about 50 | Broader than most Elves, a big curved nose, heavy brows, dark waves going grey |
 | `elf_m_5` | Restless | From the far north, about 35 | Freckles, a nose that was broken once, blue eyes, copper hair with shaved sides |
+| `zo_f_1` | Assured | The woman of the painting, about 40 | Strong arched brows, broad cheekbones, wind-red cheeks, a level look and a slight smile |
+| `zo_f_2` | Ruddy | A northerner, about 20 | Freckled to the crown, green eyes, copper plaits, a wide grin |
+| `zo_f_3` | Stately | Of African forebears, about 45 | Long high cheekbones, a full closed mouth, cornrows, used to being listened to |
+| `zo_f_4` | Motherly | An island grandmother, about 70 | Round and lined with laughing, white hair in a low knot |
+| `zo_f_5` | Wily | An East Asian wrestler, about 30 | A nose set by an amateur, a smile on one side, cropped black hair |
 
 ## In the game
 
