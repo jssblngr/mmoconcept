@@ -1357,7 +1357,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 To take pictures: `tests/giving_views.gd`. To try it alone: hold an ember in solo play and press **Shift+F10**. It puts a badly hurt helper in front of you and empties your Spirit.
 
-**Linux, Godot 4.7.2, isolated saves, 0 failures after joining 0.64:** the seven gameplay suites and life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, moonlight, walks, content, wire, night, chunking, accounts, sharing, select, group, balance, hive, leaks, system, bar, giving, kindling, identity, departure, needs, guise, hair, folk, lagoon, water, ways, weather, archery, felling, forge, fishing, signs, mayors_house, tavern, delivery, danger, blows, new_stars, granary, hearths, atlas, landmarks, toll, satchel, lighthouse, pace, display, thunder, indoors, tiles, muse and voyage.
+**Linux, Godot 4.7.2, isolated saves, 0 failures after joining 0.66:** the seven gameplay suites and life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, moonlight, walks, content, wire, night, chunking, accounts, sharing, select, group, balance, hive, leaks, system, bar, giving, kindling, identity, departure, needs, guise, hair, folk, lagoon, water, ways, weather, archery, felling, forge, fishing, signs, mayors_house, tavern, delivery, danger, blows, new_stars, granary, hearths, atlas, landmarks, toll, satchel, lighthouse, pace, display, thunder, indoors, tiles, muse, splash and voyage. Joined to 0.64 the same, and `audio/trace.gd`, the hive's fights, `shared.sh`, `online.sh`, `ember.sh` and `moon.sh`.
 
 **Failing before and after, in the same words:** hands (three checks on its datagram, its time and its picture). Not run: walls, relief and expedition, known to fail. An earlier version of this page also named crowd and first_steps. They are no tests: one measures drawing and the other makes a film, both need a display, and here they only ran until they were stopped.
 
@@ -1374,7 +1374,7 @@ To take pictures: `tests/giving_views.gd`. To try it alone: hold an ember in sol
 | The ground 1 to 1.5 m off | 13 | 13 | 13 | 80 |
 | The ground 4 to 7 m off | 3 | 3 | 3 | 47 |
 
-It never lit the ground, because it is laid over the picture. What was too bright was the glow itself. By day it is as before, and under a full moon about half. [Picture](art/healing/glow-in-the-dark.jpg): gold and red with no moon, red under a full moon, a torch with no moon.
+It never lit the ground, because it is laid over the picture. What was too bright was the glow itself. By day it is as before, and under a full moon about half. [Picture](art/healing/glow-in-the-dark.jpg): gold and red with no moon, red under a full moon, a torch with no moon. Beside the other light that can be carried it is just as faint. The dark ground looks lighter the longer one stands in it, whoever is mending, because the eye gets used to it. So compare pictures taken after the same time.
 
 **Not tried:** on a Mac, by people, with headphones or speakers, three Healers giving to each other, long journeys.
 
