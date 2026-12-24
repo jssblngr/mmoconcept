@@ -202,6 +202,10 @@ func worn(bodies: Array):
 		actor.set_guise(guise)
 		var coat := func(): return outfit.material_override if outfit.material_override else outfit.get_surface_override_material(0)
 		check(coat.call()==Guise.material(body,guise) and coat.call() is ShaderMaterial,body+" in colour")
+		if guise[Guise.TONE]>0 and Guise.offers(body,Guise.FACE).size()>1:
+			# Dye goes on painted hair, never on the cloth it hid from a new face.
+			var dyed := func(face): return Guise.material(body,[face]+guise.slice(1)).get_shader_parameter("own_hair")==true
+			check(dyed.call(0) and not dyed.call(1),body+": dye stays off the clothes")
 		actor.dress("ember","","rust")
 		check(coat.call() is ShaderMaterial,body+" keeps it through a change of clothes")
 		actor.set_guise(Guise.PLAIN)

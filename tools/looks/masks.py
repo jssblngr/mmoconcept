@@ -223,6 +223,20 @@ def make(n):
             for x0, x1, y0, y1, z0, z1 in TAIL[n]:
                 box |= (P[..., 0] > x0) & (P[..., 0] < x1) & (P[..., 1] > y0) & (P[..., 1] < y1) & (P[..., 2] > z0) & (P[..., 2] < z1)
             box &= ~head
+            if n == "zo_f":
+                # Her cloak and the shadow at her armholes are as dark as her plaits, so only what lies along one counts.
+                from scipy.spatial import cKDTree
+                from hair_bald import TRACED
+                near = np.zeros(box.shape, bool)
+                for line, thick, _ in TRACED[n]:
+                    line = np.array(line)
+                    if line[-1][2] < 0:
+                        line = np.concatenate([line, line[-1:] + [[0, -.12, -.01]]])
+                    t = np.linspace(0, len(line) - 1, 200)
+                    along = np.stack([np.interp(t, np.arange(len(line)), line[:, k]) for k in range(3)], 1)
+                    d, i = cKDTree(along).query(P[box])
+                    near[box] |= d < 1.15 * np.interp(t, np.arange(len(thick)), thick)[i]
+                box &= near
             cloth = (B["hips"] + B["cape"] + B["knee"] > .9) | ((B["chest"] > .9) & ~box)
             strand = told(f, hair > .9, cloth & ~box, box, 2)
             hair = np.where(box, smooth(.45, .8, strand), hair)
@@ -300,6 +314,18 @@ def make(n):
         throat &= (P[..., 0] < .045) | (P[..., 1] > 1.485)
         skin = np.where(((away < .085) & (P[..., 1] > 1.42) & (P[..., 1] < 1.60) | throat) & alike & (rgb2hsv(soft)[1] > .42) & (yellow > .17)
             & (soft @ LIGHT > .27) & (hair < .3) & (B["head"] < .95), 1, skin)
+    if n == "elf_f":
+        # Her collarbones show in the cloak's opening. The cloak has the hue of skin, but is far more saturated.
+        rich = rgb2hsv(soft)[1]
+        low_ = trunk | (B["head"] < .95)
+        throat = (np.hypot(P[..., 0], P[..., 2] + .02) < .115) & (P[..., 1] > 1.505) & (P[..., 1] < 1.66) & (P[..., 2] < .01)
+        skin = np.where(low_ & throat & (rich < .58) & (soft @ LIGHT > .3) & (hair < .5), 1, skin)
+        # The shadow of a loose strand on her jaw, and those down the side of her neck.
+        jaw = (P[..., 0] < -.02) & (np.abs(P[..., 2] + .088) < .018) & (np.abs(P[..., 1] - 1.652) < .015)
+        neck = (np.hypot(P[..., 0] - .003, P[..., 2] + .035) < .066) & (P[..., 1] > 1.585) & (P[..., 1] < 1.665) & (P[..., 2] < .02) | jaw
+        skin = np.where(neck & (rich < .58), 1, skin)
+        hair = np.where(neck & (rich < .58), 0, hair)
+        skin = np.where(low_ & (P[..., 1] < 1.625) & (rich > .54), 0, skin)
     if n in heads.BARE:
         mixed = traced(m, heads.MIXED.get(n, {})) & alike & (light > .3)
         # Under the chin, and behind a braid, no view of the whole figure shows the neck; a new head uncovers it.
