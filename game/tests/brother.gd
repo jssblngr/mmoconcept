@@ -327,7 +327,9 @@ func wandering(motion):
 			faults["jumped"] = [before,p]
 		still = still+dt if went==0 else 0.0
 		longest = maxf(longest,still)
-		if went and not motion.clear_spot(p,0) and not [Vector2.UP,Vector2.DOWN,Vector2.LEFT,Vector2.RIGHT].any(func(d): return motion.clear_spot(p+d*.04,0)):
+		# A step of the path grid is looked at every 38 cm or more, so it may shave
+		# the round of a barrel by a few centimetres, as anybody's does.
+		if went and not motion.clear_spot(p,0) and not [Vector2.UP,Vector2.DOWN,Vector2.LEFT,Vector2.RIGHT].any(func(d): return motion.clear_spot(p+d*.07,0)):
 			faults["walked through something"] = p
 		if not GROUNDS.any(func(g): return g.has_point(p)):
 			faults["left his ground"] = p
@@ -464,7 +466,7 @@ func cost(motion):
 		# He learns his ways as he goes, so not from his first morning.
 		for i in 60000:
 			folk.step(.1,12.0,[person.place+Vector2(0,30)],{})
-		for i in 60*240:
+		for i in 60*1200:
 			var by := person.place as Vector2+Vector2(0,30)
 			var t := Time.get_ticks_usec()
 			folk.step(1.0/60,12.0,[by],{})

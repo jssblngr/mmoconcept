@@ -319,7 +319,7 @@ func set_off(life: Life):
 		# A step or two to one side first, without leaving where they are.
 		for i in 3:
 			var p: Vector2 = life.person.place+Vector2.from_angle(rng.randf()*TAU)*rng.randf_range(.8,2.6)
-			if p.distance_to(at(life.spot,life))<=stray+1.0 and roomy(life,p) and clear_line(life.person.place,p):
+			if p.distance_to(at(life.spot,life))<=stray+1.0 and roomy(life,p) and clear_line(life.person.place,p) and clear_line(at(life.spot,life),p):
 				depart(life,PackedVector2Array([p]))
 				return
 	var next := choose(life)
@@ -341,14 +341,28 @@ func known_way(life: Life) -> bool:
 		return false
 	var a := key(life,life.from)
 	var b := key(life,life.spot)
-	var way := PackedVector2Array()
-	if ways.has([a,b]):
-		way = ways[[a,b]].duplicate()
-	elif ways.has([b,a]):
-		way = ways[[b,a]].duplicate()
-		way.reverse()
-	else:
-		return false
+	var way := way_between(a,b)
+	if way.is_empty() and midway(life):
+		var mid := key(life,midway(life))
+		var first := way_between(a,mid)
+		var second := way_between(mid,b)
+		if first.is_empty() or second.is_empty():
+			return false
+		way = first+second.slice(1)
+		ways[[a,b]] = way.duplicate()
+	elif way.is_empty():
+		# By a third place, when that is hardly further.
+		var least := at(life.from,life).distance_to(at(life.spot,life))*1.3+4.0
+		for name in spots_now(life):
+			var by := key(life,name)
+			var first := way_between(a,by)
+			var second := way_between(by,b) if first else first
+			if second and long(first)+long(second)<least:
+				least = long(first)+long(second)
+				way = first+second.slice(1)
+		if way.is_empty():
+			return false
+		ways[[a,b]] = way.duplicate()
 	# Not by way of the very spot, when the next bend is in plain sight.
 	for i in 2:
 		if way.size()>1 and way[1].distance_to(life.person.place)<8 and clear_line(life.person.place,way[1]):
@@ -357,6 +371,38 @@ func known_way(life: Life) -> bool:
 		way.append(life.goal)
 	depart(life,way)
 	return true
+
+# The spot in the middle of a long way, such as a bridge, that everything on one
+# side goes by to reach the other ("over" in routines.json). "" when it isn't on
+# this way. A search straight at the far bank would look at all of the near one.
+func midway(life: Life) -> String:
+	var over: String = life.hours[life.hour_entry].over
+	if over=="" or over in [life.from,life.spot]:
+		return ""
+	var a := at(life.from,life)
+	var b := at(life.spot,life)
+	var mid := at(over,life)
+	return over if a.distance_to(mid)+mid.distance_to(b)<a.distance_to(b)*1.35 else ""
+
+# What has to be looked for before this walk is known: all of it, or one half.
+func unknown_part(life: Life) -> Array:
+	var over := midway(life)
+	if over=="":
+		return [life.from,life.spot]
+	return [over,life.spot] if way_between(key(life,life.from),key(life,over)) else [life.from,over]
+
+func way_between(a: String,b: String) -> PackedVector2Array:
+	if ways.has([a,b]):
+		return ways[[a,b]].duplicate()
+	var way: PackedVector2Array = ways.get([b,a],PackedVector2Array()).duplicate()
+	way.reverse()
+	return way
+
+static func long(way: PackedVector2Array) -> float:
+	var total := 0.0
+	for i in range(1,way.size()):
+		total += way[i-1].distance_to(way[i])
+	return total
 
 func key(life: Life,name: String) -> String:
 	return "home of "+life.id if name=="home" else name
@@ -503,6 +549,7 @@ class Search:
 	var next := 0
 	var path := PackedVector2Array()
 	var known := {}       # places looked at, in half steps from the goal
+	var part := []        # the two spots it is a way between, to be kept
 	var straight := false # with no care for lanes, which takes far less looking
 
 func seek() -> bool:
@@ -512,7 +559,9 @@ func seek() -> bool:
 		# One who strays looks for the way between the two spots themselves, to
 		# know it from then on. Between spots, only for the way from here.
 		if stray and life.from!="":
-			search = begin(life.id,at(life.from,life),at(life.spot,life))
+			var part := unknown_part(life)
+			search = begin(life.id,at(part[0],life),at(part[1],life))
+			search.part = [key(life,part[0]),key(life,part[1])]
 		else:
 			search = begin(life.id,life.person.place,life.goal if stray and life.goal.is_finite() else at(life.spot,life))
 		search.straight = stray
@@ -529,9 +578,10 @@ func seek() -> bool:
 	var life: Life = lives[search.id]
 	seekers.erase(search.id)
 	if state>0:
-		if search.straight and life.from!="":
-			ways[[key(life,life.from),key(life,life.spot)]] = PackedVector2Array([search.start])+search.path
-			known_way(life)
+		if search.part:
+			ways[search.part] = PackedVector2Array([search.start])+search.path
+			if not known_way(life):
+				seekers.append(life.id)    # for the other half
 		else:
 			depart(life,search.path)
 	else:

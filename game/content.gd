@@ -542,7 +542,7 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 			if not entry is Dictionary:
 				c.say('%s: each hour should be a group in { }.' % where)
 				continue
-			c.only(entry,["from","at","linger","potter","stray"],where)
+			c.only(entry,["from","at","linger","potter","stray","over"],where)
 			var from := c.number(entry,"from",where,0,24)
 			if from<=last:
 				c.say('%s: hours should run from early to late. %s comes after %s.' % [where,str(from),str(last)])
@@ -551,7 +551,8 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 			if not at is Array or at.is_empty() or at.any(func(n): return not n is String):
 				c.wrong(where,"at",'a list of spots like ["home", "well"]',at)
 				at = ["home"]
-			for name in at:
+			var over := c.text(entry,"over",where) if entry.has("over") else ""
+			for name in at+([over] if over else []):
 				if name!="home" and not spots.has(name):
 					c.say('%s: there is no spot "%s".%s' % [where,name,c.guess(name,spots.keys()+["home"])])
 			var linger: Array = c.numbers(entry,"linger",2,where) if entry.has("linger") else [50.0,120.0]
@@ -559,7 +560,7 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 				c.say('%s: linger is the shortest and longest stay in seconds, like [50, 120].' % where)
 			hours.append({"from":from,"spots":at,"linger":linger if linger.size()==2 else [50.0,120.0],
 				"potter":c.number(entry,"potter",where,0,12) if entry.has("potter") else 0.0,
-				"stray":c.number(entry,"stray",where,0,6) if entry.has("stray") else 0.0})
+				"stray":c.number(entry,"stray",where,0,6) if entry.has("stray") else 0.0,"over":over})
 		out.residents[id] = hours
 	return out
 

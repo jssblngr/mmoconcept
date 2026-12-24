@@ -1,5 +1,5 @@
 {
-	"about": "Where the residents go through the day. spots are places in the world: [east, north], as F3 shows them, and optionally a second point to look toward while standing there. Each resident has a list of hours, early to late: from is the hour (0 to 24), at lists the spots they drift between, linger is the shortest and longest stay in seconds. home always means their own marker on the tile. potter lets someone take a few steps about their marker, up to that many metres. stray lets someone wander with no errand: they end up within that many metres of a spot, stop on the way when they like, change their mind and step round people. A spot with something to look at is stood on exactly, and a last \"up\" there means they look at the sky. Anyone left out stands at their marker all day (Sella does, because the font’s care works beside it). Everyone can be spoken to wherever they are, so keep teachers within an easy walk of their usual ground.",
+	"about": "Where the residents go through the day. spots are places in the world: [east, north], as F3 shows them, and optionally a second point to look toward while standing there. Each resident has a list of hours, early to late: from is the hour (0 to 24), at lists the spots they drift between, linger is the shortest and longest stay in seconds. home always means their own marker on the tile. potter lets someone take a few steps about their marker, up to that many metres. stray lets someone wander with no errand: they end up within that many metres of a spot, stop on the way when they like, change their mind and step round people. A spot with something to look at is stood on exactly, and a last \"up\" there means they look at the sky. over names a spot in the middle of a bridge that lies between the others, so that the way across is looked for only once. Anyone left out stands at their marker all day (Sella does, because the font’s care works beside it). Everyone can be spoken to wherever they are, so keep teachers within an easy walk of their usual ground.",
 	"spots": {
 		"behind the bar": [1472.1, 3982.1, 1471.2, 3978.7],
 		"bar end": [1474.1, 3980.5, 1471.9, 3981.1],
@@ -56,7 +56,7 @@
 		"upstream sand": [4643.5, 3893.5],
 		"downstream sand": [4649.5, 3832],
 		"downstream grass": [4637, 3822],
-		"the good plank": [4697.4, 3851.9, 4697.4, 3846],
+		"the good plank": [4691.9, 3851.9, 4691.9, 3846],
 		"north rail": [4722, 3852.1, 4722, 3870],
 		"south rail": [4771, 3847.9, 4771, 3830],
 		"far rail": [4815, 3852.1, 4815, 3870],
@@ -168,10 +168,10 @@
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 3.5}
 		],
 		"tollbrother": [
-			{"from": 0, "at": ["home", "by Chum’s door", "by Chum’s fire", "behind Chum’s house", "stars by the house", "stars in the grass", "stars by the stone"], "linger": [15, 160], "stray": 2},
-			{"from": 5.5, "at": ["home", "by Chum’s door", "by Chum’s fire", "behind Chum’s house", "Chum’s cart", "behind the stall", "the warm stone", "upstream grass", "upstream sand", "downstream sand", "downstream grass", "the good plank", "north rail", "south rail", "far rail", "far bank", "far sand", "by the log landing", "by the stacks"], "linger": [5, 95], "stray": 4},
-			{"from": 19.5, "at": ["home", "by Chum’s door", "by Chum’s fire", "behind Chum’s house", "Chum’s cart", "the warm stone", "upstream sand", "the good plank"], "linger": [6, 110], "stray": 3},
-			{"from": 21.5, "at": ["home", "by Chum’s door", "by Chum’s fire", "behind Chum’s house", "stars by the house", "stars in the grass", "stars by the stone"], "linger": [15, 160], "stray": 2}
+			{"from": 0, "at": ["home", "by Chum’s door", "by Chum’s fire", "behind Chum’s house", "stars by the house", "stars in the grass", "stars by the stone"], "linger": [15, 160], "stray": 2, "over": "north rail"},
+			{"from": 5.5, "at": ["home", "by Chum’s door", "by Chum’s fire", "behind Chum’s house", "Chum’s cart", "behind the stall", "the warm stone", "upstream grass", "upstream sand", "downstream sand", "downstream grass", "the good plank", "north rail", "south rail", "far rail", "far bank", "far sand", "by the log landing", "by the stacks"], "linger": [5, 95], "stray": 4, "over": "north rail"},
+			{"from": 19.5, "at": ["home", "by Chum’s door", "by Chum’s fire", "behind Chum’s house", "Chum’s cart", "the warm stone", "upstream sand", "the good plank"], "linger": [6, 110], "stray": 3, "over": "north rail"},
+			{"from": 21.5, "at": ["home", "by Chum’s door", "by Chum’s fire", "behind Chum’s house", "stars by the house", "stars in the grass", "stars by the stone"], "linger": [15, 160], "stray": 2, "over": "north rail"}
 		],
 		"unweaver": [
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 2}
