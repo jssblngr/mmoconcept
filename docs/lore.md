@@ -2,7 +2,7 @@
 
 **Spoilers. This page is for the creator and whoever builds the world.** It gives away what a scholar is meant to work out alone. Don't link it from anything players read.
 
-[What is decided](#decided) · [The origin story](#the-nobody-and-the-three-doors) · [What the stars are](#what-the-stars-are) · [The twelve figures](#the-twelve-accounts) · [When nobody comes](#when-nobody-comes) · [Still to talk about](#still-to-talk-about)
+[What is decided](#decided) · [The origin story](#the-nobody-and-the-three-doors) · [What the stars are](#what-the-stars-are) · [The twelve figures](#the-twelve-accounts) · [When nobody comes](#when-nobody-comes) · [What healers carry](#what-healers-carry) · [Still to talk about](#still-to-talk-about)
 
 ## Decided
 
@@ -186,10 +186,33 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 **Turned down on the way:** half of what you learn for two nights, never more, and a limit of a rank and a half. Both made further falls too cheap. Also the Moon crossing off half of what is owed.
 
+## What healers carry
+
+*Proposals only, 24 December. The creator asked what should replace the moonstone. A stone that heals by touch, given after a trial, is Clan Lord's, and healers belong to the Sun now. Not "sunstone" either: Clan Lord has one.*
+
+**Recommended: an ember.** A live coal, small and steady, in the palm of the left hand. It doesn't burn you, because it was lent to you. You lay it to somebody and lend them some of the warmth, which is why it costs you your own Health.
+
+- **It was half there already.** Hesk: "Some come back at dawn. I couldn't tell you why. The light seems to know where to look."
+- **It goes out when you go to ground.** Another healer can light it again from theirs, or somebody at a hearth in town, so nobody is stuck. Every healer's fire was once part of another's.
+- **How to tell it from a torch:** no flame. A torch is tall and flickers, an ember is low and still.
+
+**The first journey: bring the fire home.** Oda's ring on the Highsward stands about three and a half minutes' run north of Pebblewick, and she won't deal with anyone who comes alone. She says of her stones, "The tall one catches the sun first and the rest sulk until it's shared."
+1. By day, with two friends. They stand at the stones and pass the sunlight round to you in the middle, until there is an ember in your hand.
+2. Carry it home to Sella, cupped in both hands, so you can't fight. Your friends keep the teeth off you, and in the rain somebody walks close and shelters it.
+3. If it goes out, you go back up. A healer's first lesson is what it is like to be the one looked after.
+
+**Nothing is wasted.** Moonpool, the two stones, the tide and Pip belong to the Moon, and become the first thing a scholar might find. Pip already says "the moon is laying eggs", so hers are *moon eggs*. Pebblewick's Moonstone Shrine becomes the Sun's, with a hearth in it.
+
+**Paladins and Blightblades** can't keep an ember alive, but they can wear caught sunlight: **amber**. Clear amber for the Paladin. For the Blightblade the Queen's, which is "warm to the touch" and "something in it still moves". That also answers what the Queen's amber is for, open since 0.49.
+
+**Other ideas:** a bead of amber for healers as well (the smallest change, but still a magic stone), or nothing at all, only a warm empty hand (the plainest, but there is nothing to see, to fetch or to lose).
+
+**Weak spots.** It has to look unlike a torch at play size. "Ember" is already the name of a mantle and a coat of fur. The new first journey is a good deal more work than changing the stone.
+
 ## Still to talk about
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **What replaces the moonstone,** now that healers have the Sun. Moonpool, the Moonstone Shrine and Pip's "The moon is laying eggs" hang on it.
+3. **[What healers carry](#what-healers-carry)** in place of the moonstone.
 4. **The lock.** Whether choosing fighter or healer stops being permanent, so that people lean and mix. The creator raised it. *Recommended:* yes, with "you only have two hands" as the limit. It would undo [an earlier decision](vision.md#character-identity).
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
