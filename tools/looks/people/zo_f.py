@@ -12,7 +12,9 @@ KIND = {"head/head-square": .4, "head/head-scale-horiz-incr": .3,
         "neck/neck-scale-horiz-incr": .5, "neck/neck-scale-depth-incr": .4}
 
 # The join of new neck to bare painted skin (face_join.py): just above the cloak behind, down to the hollow of the throat.
-JOIN = [(0, 1.803), (25, 1.806), (-25, 1.806), (50, 1.818), (-50, 1.818), (90, 1.842), (-90, 1.842), (135, 1.856), (-135, 1.856), (180, 1.856)]
+# It dips where her front plaits hung and at the nape: there was no skin painted under them.
+JOIN = [(0, 1.800), (25, 1.801), (40, 1.797), (55, 1.791), (75, 1.799), (95, 1.821), (112, 1.840), (135, 1.850), (155, 1.838), (180, 1.827),
+        (-25, 1.799), (-50, 1.784), (-75, 1.790), (-95, 1.806), (-115, 1.838), (-135, 1.850), (-155, 1.838)]
 A, Y = np.array(sorted(JOIN)).T
 
 
@@ -23,8 +25,14 @@ def cut(c, tint, head):
     _, p, t = meshes(Path(__file__).resolve().parents[3] / "game/art/painted/hair/zo_f_bald.glb")[0]
     plait = cKDTree(p[t].mean(1)).query(c)[0] > 1e-4
     az = np.degrees(np.arctan2(c[:, 0], -.005 - c[:, 2]))
-    line = np.interp(az, np.r_[A[-2] - 360, A], np.r_[Y[-1], Y])
+    line = np.interp(az, np.r_[-180, A], np.r_[Y[-1], Y])
     return plait | (c[:, 1] > line + .007) & (np.hypot(c[:, 0], c[:, 2] + .005) < .25)
+
+
+def back(c, tint):
+    """The cloth to take from the hair tools: between her shoulder blades, where the two long plaits lay. Not what they
+    made in front, which is the colour of skin."""
+    return (c[:, 2] > .05) & (c[:, 1] < 1.86)
 
 
 BODY = dict(
@@ -34,7 +42,7 @@ BODY = dict(
     over=0,
     swell=.0005,                         # her cropped hair is thin and her crown bare: the skull may not swell into it
     rest={"Chest": (0, 1.28484, .00346), "Head": (0, 1.86396, .01673)},
-    cut=cut, join=JOIN,
+    cut=cut, join=JOIN, mended=back,
     scraps=1.90,
     tall=2.09,
 )
@@ -101,10 +109,10 @@ PEOPLE = {
     5: person(
         "East Asian wrestler, about 30",
         "female", KIND, {"head/head-diamond": .35, "head/head-square": .35, "cheek/{}-cheek-bones-incr": .9, "cheek/{}-cheek-trans-up": .2, "cheek/{}-cheek-volume-incr": .15, "chin/chin-bones-incr": .6, "chin/chin-width-incr": .65,
-                 "nose/nose-width2-incr": .5, "nose/nose-hump-incr": .45, "nose/nose-trans-forward": .35, "nose/nose-point-width-incr": .4, "nose/nose-scale-vert-decr": .1,
-                 "eyes/{}-eye-epicanthus-in": .35, "eyes/{}-eye-eyefold-convex": .45, "eyes/{}-eye-corner2-up": .35, "eyes/{}-eye-scale-incr": .25, "mouth/mouth-scale-horiz-incr": .55, "mouth/mouth-cupidsbow-incr": .4, "mouth/mouth-lowerlip-volume-incr": .2,
-                 "asym/asym-brown-1-l": .7, "asym/asym-mouth-1-r": .75, "asym/asym-nose-1-l": .7, "asym/asym-nose-4-r": .4, "asym/asym-eye-3-l": .25},
-        {"mouth-corner-puller": .32, "eye-{}-slit": .18, "eyebrows-left-up": .4, "eyebrows-right-down": .2},
+                 "nose/nose-width2-incr": .85, "nose/nose-hump-incr": .7, "nose/nose-volume-incr": .55, "nose/nose-trans-forward": .35, "nose/nose-point-width-incr": .4, "nose/nose-scale-vert-decr": .1,
+                 "eyes/{}-eye-epicanthus-in": .35, "eyes/{}-eye-eyefold-convex": .45, "eyes/{}-eye-corner2-up": .35, "eyes/{}-eye-scale-incr": .25, "mouth/mouth-scale-horiz-incr": .75, "mouth/mouth-cupidsbow-incr": .1, "mouth/mouth-lowerlip-volume-decr": .3, "mouth/mouth-upperlip-volume-decr": .3,
+                 "asym/asym-brown-1-l": .7, "asym/asym-mouth-1-r": .75, "asym/asym-nose-1-l": 1.0, "asym/asym-nose-4-r": .4, "asym/asym-eye-3-l": .25},
+        {"mouth-corner-puller": .45, "eye-{}-slit": .18, "eyebrows-left-up": .4, "eyebrows-right-down": .2},
         [((4.6, -2.0, .3), 1.4, (.12, .08, .2)), ((5.0, -7.8, -1.8), 2.0, (.12, -.05, 0))],
         people={"asian": 1.0}, age=.08, muscle=.85, weight=.5, drop=.1190, shut=.07, folds="firm", deep=1.1,
         skin=dict(base=(.80, .59, .435), like="human_m_2", blush=.8, brow=(.80, .59, .44), hair=(.08, .065, .06), scalp=.06, stubble=(.12, .10, .09), mottle=.05),
