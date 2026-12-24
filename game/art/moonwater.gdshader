@@ -10,6 +10,7 @@ uniform float reach = 6.;
 uniform float strength = 0.;
 uniform vec3 stands;
 uniform vec4 steps[8]; // east, south, seconds since, how hard
+uniform vec4 crest = vec4(0., 0., 1., 9.); // the wide one: east, south, how far gone (1 is over), how wide
 
 void fragment() {
 	float depth = texture(depth_map, SCREEN_UV).r;
@@ -38,6 +39,13 @@ void fragment() {
 			float ring = exp(-from * from * 150. / (1. + age * 1.5)) + .35 * exp(-(from + .24) * (from + .24) * 220.) * step(.4, age);
 			lit += mix(blue, MOON_PALE, left) * ring * left * steps[i].w * .62 * smoothstep(1.2, .3, abs(off.y));
 		}
+	}
+	if (crest.z < 1.) {
+		// Fast at first, and slower as it widens.
+		float edge = crest.w * (1. - pow(1. - crest.z, 1.7));
+		float from = distance(seen.xz, crest.xy) - edge;
+		float ring = exp(-from * from * 14.) + .4 * exp(-(from + .8) * (from + .8) * 9.) * step(.1, crest.z);
+		lit += mix(vec3(.22, .36, 1.), MOON_PALE, .5 - .5 * crest.z) * ring * .5 * sqrt(1. - crest.z) * smoothstep(3., 1., abs(off.y));
 	}
 	// Faded in the colour, as in healing.gdshader.
 	ALBEDO = lit * strength;
