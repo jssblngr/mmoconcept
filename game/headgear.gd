@@ -1,4 +1,4 @@
-# What goes on a head (0.60.3): the soldiers' kettle helm, a straw hat, a knitted cap, a felt
+# What goes on a head: the soldiers' kettle helm, a straw hat, a knitted cap, a felt
 # one and the champion's circlet. Made in code from a few rings each and one small picture they all share
 # (tools/looks/wear_paint.py). Residents wear them. Nothing here is about residents, so a
 # traveller could too, one day.

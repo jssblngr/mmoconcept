@@ -200,7 +200,7 @@ func _initialize():
 	caught(resident_problems,['data/residents.json','resident "quay"','"{netings}"','Did you mean "netting"'],"unknown place")
 	caught(resident_problems,['resident "ash"',Content.ERRAND_TOPIC],"errand topic")
 	caught(resident_problems,['resident "newcomer"','"place" is missing'],"missing place")
-	# Who they are and what they wear (0.60.3).
+	# Who they are and what they wear.
 	people.residents.care.look = {"body":"human_g","face":3,"cloth":{"outer":"b99f7d"}}
 	people.residents.host.look = {"body":"human_f","face":2,"beard":7,"cloth":{"outer":"beige","hat":"7a4a26"}}
 	people.residents.loom.look = {"body":"fen_f","cloth":{}}

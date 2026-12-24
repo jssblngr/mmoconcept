@@ -410,7 +410,7 @@ static func build_hints(c: Checker,source: Dictionary,names) -> Dictionary:
 static func hint(id: String) -> String:
 	return data("hints").get(id,"")
 
-# Somebody the game has made up (0.60.3): a body, the numbers a traveller picks at the
+# Somebody the game has made up: a body, the numbers a traveller picks at the
 # barber's (guise.gd FIELDS) and the cloth they wear (garb.gd). A number left out is 0,
 # a colour left out stays as painted.
 static func build_look(c: Checker,d: Dictionary,where: String) -> Dictionary:

@@ -28,10 +28,13 @@ const CAST := {
 	"thoom_f": {"title": "Frosk F", "height": 1.52, "gait": [0.950, 2.776, 1.85, 4.6], "hand": 0.84},
 	"fen_m": {"title": "Minou M", "height": 1.85, "gait": [1.206, 2.752, 1.85, 4.6], "hand": 1.00, "head": 1.22},
 	"fen_f": {"title": "Minou F", "height": 1.80, "gait": [1.245, 2.842, 1.85, 4.6], "hand": 0.92, "head": 1.22},
-	# Nobody's choice, and in no traveller's list (wardrobe.gd BODIES): the Human man's figure and clothes
-	# on a ten-year-old's bones (0.60.3, tools/looks/child.py). clothes: whose pictures are his.
-	"child_m": {"title": "Child M", "height": 1.36, "gait": [0.932, 2.126, 1.6, 4.1], "hand": 0.72, "clothes": "human_m"},
 	"cloaked": {"title": "Hooded Traveller", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00},
+}
+# Figures no traveller can have, so they are not in CAST, which is wardrobe.gd BODIES over again.
+# The child is the Human man's figure and clothes on a ten-year-old's bones (tools/looks/child.py).
+# clothes: whose pictures are his.
+const OTHERS := {
+	"child_m": {"title": "Child M", "height": 1.36, "gait": [0.932, 2.126, 1.6, 4.1], "hand": 0.72, "clothes": "human_m"},
 }
 # The arm that carries each prop. Its clips replace only that arm.
 const ARMS := {"Sword": "R", "Moonstone": "L"}
@@ -40,9 +43,15 @@ const LIMB := ["Arm","Elbow","Roll","Hand","Thumb","Index","Middle","Ring","Litt
 
 const HOLDS := {"Sword": "Right", "Moonstone": "Left"}
 
+static func has(id: String) -> bool:
+	return CAST.has(id) or OTHERS.has(id)
+
+static func of(id: String) -> Dictionary:
+	return CAST[id] if CAST.has(id) else OTHERS[id]
+
 # Where a stick goes through the closed fist, from the wrist.
 static func grip(id: String) -> Vector3:
-	return Vector3(-.001,-.082,0)*CAST[id].hand
+	return Vector3(-.001,-.082,0)*of(id).hand
 
 # The painted clips close the right hand round a sword and cup the left under a
 # moonstone. A torch in the left takes the right hand's fist, mirrored.
@@ -63,19 +72,19 @@ static func left_fist(figure: Node3D):
 
 # Whose pictures a figure's clothes are in: its own, but for the child.
 static func clothes(id: String) -> String:
-	return CAST[id].get("clothes",id)
+	return of(id).get("clothes",id)
 
 static func stature(id: String) -> float:
-	return CAST[id].height/1.8
+	return of(id).height/1.8
 
 static func tip(id: String) -> Vector3:
-	return Vector3(-.001,-.082,-.812)*CAST[id].hand
+	return Vector3(-.001,-.082,-.812)*of(id).hand
 
 # as_painted is false for a resident, who has pictures of their own (garb.gd).
 static func figure(id: String,as_painted := true) -> Node3D:
 	var model: Node3D = load(FOLDER+id+".glb").instantiate()
 	var bones: Skeleton3D = model.get_node("Traveler/Skeleton3D")
-	bones.set_bone_pose_scale(bones.find_bone("Head"),Vector3.ONE*CAST[id].get("head",1.0))
+	bones.set_bone_pose_scale(bones.find_bone("Head"),Vector3.ONE*of(id).get("head",1.0))
 	if not as_painted:
 		return model
 	var skin := StandardMaterial3D.new()

@@ -336,7 +336,7 @@ func stature() -> float:
 	return Painted.stature(painted) if painted else Character.STATURE[body]
 
 func strides() -> Array:
-	return Painted.CAST[painted].gait if painted else Character.GAIT[body]
+	return Painted.of(painted).gait if painted else Character.GAIT[body]
 
 func holding_stone() -> bool:
 	return stone_wanted if painted else stone_hand!=null and stone_hand.visible
@@ -415,7 +415,7 @@ func show_dagger(shown: bool):
 		blade.mesh = preload("res://voyage/dagger.gd").model()
 		dagger.add_child(blade)
 		blade.position = Painted.grip(painted)
-		blade.scale = Vector3.ONE*Painted.CAST[painted].hand
+		blade.scale = Vector3.ONE*Painted.of(painted).hand
 		if torch_hand:
 			blade.layers = 2
 	dagger.visible = shown
@@ -630,8 +630,8 @@ func outfit_from(book):
 # Another body, keeping what is worn and held: a painted figure, or one made of
 # pieces for a name only those have. plain asks for the one made of pieces.
 func set_body(next: String,plain := false):
-	var pieces: bool = Character.BODIES.has(next) and (plain or not Painted.CAST.has(next))
-	if (next==body and pieces==(painted=="") and not fern_preview) or not (pieces or Painted.CAST.has(next)):
+	var pieces: bool = Character.BODIES.has(next) and (plain or not Painted.has(next))
+	if (next==body and pieces==(painted=="") and not fern_preview) or not (pieces or Painted.has(next)):
 		return
 	# Somebody else, as painted until told otherwise.
 	guise = []
@@ -891,7 +891,7 @@ func show_torch(hand: String):
 		torch = preload("res://carried.gd").new()
 		_mount.add_child(torch)
 		seat_torch()
-		torch.scale = Vector3.ONE*lerpf(1.0,Painted.CAST[painted].hand if painted else Character.HAND[rig],.7)
+		torch.scale = Vector3.ONE*lerpf(1.0,Painted.of(painted).hand if painted else Character.HAND[rig],.7)
 		_mount.visible = hand=="Left" or not tool
 		_raised = 0.0
 	if fern_preview and not painted:
@@ -1032,7 +1032,7 @@ func show_bow(out: bool):
 		bow = preload("res://bow.gd").new()
 		_bow_mount.add_child(bow)
 		bow.position = fist()*Vector3(-1,1,1)
-		bow.scale = Vector3.ONE*lerpf(1.0,Painted.CAST[painted].hand if painted else Character.HAND[rig],.7)
+		bow.scale = Vector3.ONE*lerpf(1.0,Painted.of(painted).hand if painted else Character.HAND[rig],.7)
 		_bow_up = 0.0
 	if fern_preview and not painted:
 		grip.L = 1.0 if bow else 0.0

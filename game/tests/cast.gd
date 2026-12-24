@@ -1,4 +1,4 @@
-# Who the residents are, and everybody aboard (0.60.3: data/residents.json, voyage.json, garb.gd,
+# Who the residents are, and everybody aboard (data/residents.json, voyage.json, garb.gd,
 # headgear.gd). From game: godot --headless -s tests/cast.gd
 extends SceneTree
 
@@ -89,7 +89,8 @@ func who_is_waiting():
 	check(waiting.chum.cloth.has("stains") and not waiting.tibb.cloth.has("stains") and waiting.tibb.cloth.has("mends"),"one is dirty, and the other is looked after")
 	# A child is no choice of a traveller's, and no Halfling.
 	var Wardrobe = preload("res://wardrobe.gd")
-	var child: Dictionary = Traveler.Painted.CAST.child_m
+	var child: Dictionary = Traveler.Painted.OTHERS.child_m
+	check(Traveler.Painted.OTHERS.keys().all(func(id): return not Traveler.Painted.CAST.has(id)),"nor is anybody else of no traveller's kind in their list")
 	check(not Wardrobe.chosen("child_m") and "child_m" not in Wardrobe.BODIES and not Guise.LISTS.faces.has("child_m"),"nobody can choose to be a child")
 	check(child.height>Traveler.Painted.CAST.halfling_m.height+.2 and child.height<Traveler.Painted.CAST.dwarf_m.height,"he is taller than a Halfling")
 
@@ -251,7 +252,7 @@ func child():
 		actor.play(waiting[id])
 		root.add_child(actor)
 		var bones: Skeleton3D = actor.skeleton
-		var height: float = Traveler.Painted.CAST[actor.painted].height
+		var height: float = Traveler.Painted.of(actor.painted).height
 		var neck: float = bones.get_bone_global_rest(bones.find_bone("Head")).origin.y
 		var knee: float = bones.get_bone_global_rest(bones.find_bone("ShinL")).origin.y
 		var arm: float = bones.get_bone_global_rest(bones.find_bone("ArmL")).origin.x-bones.get_bone_global_rest(bones.find_bone("ArmR")).origin.x
