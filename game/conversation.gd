@@ -184,7 +184,7 @@ func groups() -> Array:
 	if review:
 		var ways := [row("plain","later","Stay a Traveller for now","Traveller")]
 		if review in ["Healer","trial"]:
-			ways.append(row("plain","practice","Try a moonstone on Sella’s hand","stone"))
+			ways.append(row("plain","practice","Try an ember on Sella’s hand","stone"))
 		else:
 			ways.append(row("plain","drill","Practise guarding a friend","shield"))
 		out.append(["Before you choose",ways])

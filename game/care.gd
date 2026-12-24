@@ -183,7 +183,7 @@ func transfer(f,patient,dt: float) -> bool:
 	ally.glow()
 	if raising:
 		f.log_event("Raised · Health & Spirit spent")
-		patient.log_event("You rise by moonstone.")
+		patient.log_event("An ember’s warmth puts you back on your feet.")
 	elif not flowing:
 		f.log_event("Sharing Health and Spirit.")
 		patient.log_event("A healer shares their strength.")

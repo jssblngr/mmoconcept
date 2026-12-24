@@ -28,6 +28,7 @@ const TABS := {"character":"Character","satchel":"Satchel","ledger":"Ledger","ma
 const KEYS := {"character":"C","satchel":"I","ledger":"L","map":"M","travelers":"O"}
 const HEAD := 50.0           # below the tabs
 const STEEL := Color("d8d4c4")
+const EMBER := Color("ffd98a")
 var page := "character"
 # Older callers ask only whether the ledger is showing.
 var ledger: bool:
@@ -328,7 +329,7 @@ func draw_character():
 					if book.worn.Left:
 						icon(book.worn.Left,rect.get_center(),32)
 					elif book.profession=="Healer":
-						glyph("stone",rect.get_center(),32,Color("8fe6dd") if book.stone else Color("8fe6dd55"))
+						glyph("stone",rect.get_center(),32,EMBER if book.stone else Color(EMBER,.33))
 				"Bag": icon(book.pack,rect.get_center(),32)
 				_:
 					if book.worn[place]:
@@ -383,7 +384,7 @@ func draw_part(y: float):
 	words(name_tag,Vector2(LEFT,y+66),ACROSS,16,PAPER)
 	snug(note,Vector2(LEFT,y+83),ACROSS,13,MUTED)
 
-# What can be in the hand chosen: the sword at the right, a moonstone or
+# What can be in the hand chosen: the sword at the right, an ember or
 # nothing at the left, and a torch in either. Returns what to say of the one
 # held, or of the one under the pointer.
 func draw_hand(y: float) -> Array:
@@ -398,13 +399,13 @@ func draw_hand(y: float) -> Array:
 	else:
 		var stowed: bool = healer and not book.stone
 		choices.append(["close",book.worn.Left=="" and not book.stone,["","stone" if book.stone else "hold"],"Empty hand",
-			"Your moonstone is stowed. Hold it to offer care." if stowed else "Your moonstone would be stowed." if healer else "Healers hold a moonstone in this hand."])
+			"Your ember is stowed. Hold it to offer care." if stowed else "Your ember would be stowed." if healer else "Healers hold a sun ember in this hand."])
 		if healer:
-			choices.append(["stone",book.stone,["","stone"],"Moonstone","In your hand, ready to mend." if book.stone else "Hold it to offer care."])
+			choices.append(["stone",book.stone,["","stone"],"Sun ember","In your palm, ready to mend." if book.stone else "Hold it to offer care."])
 	for id in Wardrobe.ITEMS:
 		if Wardrobe.ITEMS[id].slot=="Hand" and (book.bag.has(id) or book.holding(id)):
 			choices.append([id,book.worn[hand]==id,[hand,"hold"],Wardrobe.ITEMS[id].title,
-				"Your sword is put away while you hold it here." if right else "Your moonstone is stowed while you hold it here." if healer else "Your sword stays out."])
+				"Your sword is put away while you hold it here." if right else "Your ember is stowed while you hold it here." if healer else "Your sword stays out."])
 	var told := ["",""]
 	for i in choices.size():
 		var c: Array = choices[i]
@@ -415,7 +416,7 @@ func draw_hand(y: float) -> Array:
 		socket(rect,c[1])
 		match c[0]:
 			"sword": glyph("sword",rect.get_center(),32,STEEL)
-			"stone": glyph("stone",rect.get_center(),32,Color("8fe6dd"))
+			"stone": glyph("stone",rect.get_center(),32,EMBER)
 			"close": glyph("close",rect.get_center(),16,MUTED)
 			_: icon(c[0],rect.get_center(),32)
 		if under or (c[1] and not told[0]):
