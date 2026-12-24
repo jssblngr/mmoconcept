@@ -17,7 +17,7 @@ This builds on the [guild map of 20 December](../crafting-and-equipment.md). Its
 | [Finished goods and care](goods.md) | 54 finished goods, what goes into each, how gear is looked after |
 | [Trade and the economy](trade.md) | Demand, money, the notice board, residents, the towns' own needs |
 | [Guild briefs](guilds.md) | A starting point for each guild's own session, and a checklist for finishing it |
-| [How long a craft takes](pace.md) | *Newest, 24 December.* What changes here now that nobody is locked into a class, and newcomers don't know about crafters |
+| [How crafts are learned](pace.md) | *Newest, 24 December.* The creator's new direction: skill by doing, two crafts of your own, a grind, and nothing in Pebblewick |
 
 ## In short
 

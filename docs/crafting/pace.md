@@ -1,33 +1,27 @@
-# How long a craft takes, and who may learn how many
+# How crafts are learned
 
-*Proposal, 24 December 2026, from the class session, for whoever takes up crafting next. Nothing here is built. **Spoilers.** [Back to the overview](README.md) · the reasons are in [part G of the class spec](../classes.md#g-crafts).*
+*24 December 2026, from the class session, for whoever takes up crafting next. Nothing here is built. **Spoilers.** [Back to the overview](README.md). The creator's own words, the numbers and the reasons are in [part G of the class spec](../classes.md#g-crafts).*
 
-**The guilds of Fighters and Healers no longer lock anybody in** ([decided](../decisions.md#24-december--classes-without-a-lock)). The limits on crafts hung on them, so three things in these pages need another look.
+**Where this page and the older ones differ, this one is right.** It carries out the creator's direction of 24 December. What's only proposed says so.
 
-## 1. The depths come far too soon
+| | Until now | From now on |
+| --- | --- | --- |
+| **How you get better** | Lesson books from the guild, two places in the ledger | By making things. No books, no ledger. A line now and then, never a number |
+| **How far** | Fighters and Healers two at full pace, Travellers all seven | Everybody names two, which go all the way. The others end at a Hand, or at a Maker for scholars and those in the middle |
+| **When you turn to a side** | The rest goes dormant | The others go down to a Hand. Nothing is forgotten |
+| **Teachers** | Sell the books | Let you past a Hand and past a Maker. *Proposed:* for one piece made while they look on |
+| **How long** | Not said. By the ranks on paper, a Master after 21 hours | A real grind. *Proposed:* 3, 25 and 250 hours of making |
+| **Where** | A common bench in every settlement | Never in Pebblewick. *Proposed:* from about 100 ranks |
+| **Specialities** | Three for Travellers | *Proposed:* one in each of your two |
 
-[On paper](making.md#learning-a-craft) a Hand has 15 ranks, a Maker 90 and a Master 210. If an hour of making teaches as much as an hour of fighting in mixed company, that is:
+**Still standing:** half the skill when a thing is finished and half when it leaves your hands, easy work that stops teaching, three accounts behind everything that lasts, few pieces under way, and a second focus only after a fee and some weeks.
 
-| | As on paper | Proposed | At three hours of making a week |
-| --- | ---: | ---: | --- |
-| Hand | minutes | 1.5 hours | the first week |
-| Maker | 3.7 hours | **25 hours** | two months |
-| Master | 21 hours | **130 hours** | ten months |
+## Three things to settle before anything is built
 
-A hauberk is [25 hours of work](trade.md#a-first-budget). By the numbers on paper somebody could begin one after four hours of practice.
+1. **May the work go on by itself** for about three minutes after a good piece by hand? *Open with the creator.* Without it a Master smith beats 13,600 bars one by one.
+2. **What does practice make?** Each craft needs one thing at every depth that the island uses up. More than half of all work has nowhere to go in [today's budget](trade.md#a-first-budget), and a grind makes that worse. Great works come first, then the grind.
+3. **What moves, and when.** The forge goes to Fort Rostock, *decided,* and the ash trees to Cedarhearth, *as the class session reads it.* Fishing stays. *Proposed:* leave all three in Pebblewick until the creator has tried them. Whoever moves the forge also changes Captain Edda's first line in `gates.json`, which sends newcomers to learn a trade by the coast: "No. I'm sorry, but no. The last one your size came back in a barrow. Let Varn teach you which end to hold first, and come and show me."
 
-**How:** fewer lessons from each piece, and the ranks stay as they are. **First measure:** how many pieces come out of an hour in the first proof. Nobody knows.
+**The first proof changes place too:** an axe's haft from Cedarhearth and its head from the fort.
 
-## 2. Two focus crafts, a fee and a wait don't fit any more
-
-They need somebody to be a Fighter for good. *Under discussion with the creator:* whoever stands in the middle, or leans to the Moon, can learn all seven fully. Everybody else learns two fully and the rest up to a Hand. It goes by where somebody stands today, without choosing, paying or waiting. [The rule](../classes.md#the-rule-exactly-2)
-
-**To do from the first craft on:** save the *hours* somebody has worked at each craft, not only ranks. Then any rule can be added later without anybody losing anything.
-
-## 3. Newcomers don't know about crafters
-
-*Creator's decision, 24 December.* Crafters live in the bigger settlements. So:
-- **The forge moves from Pebblewick to Fort Rostock.** *Decided.* Fishing and firewood stay as pastimes that teach no craft. Whoever moves it also changes Captain Edda's first line in `gates.json`, which sends newcomers to learn a trade by the coast: "No. I'm sorry, but no. The last one your size came back in a barrow. Let Varn teach you which end to hold first, and come and show me."
-- **No common bench in Pebblewick.** Benches go to Cedarhearth, Tamarak and Fort Rostock, which all stand now.
-- **The first proof changes place.** An axe's haft from Cedarhearth and its head from the fort, 14 minutes' walk from Pebblewick by the free road.
-- **The cooks may stay in the tavern and keep quiet** until somebody has eaten in another town. *Suggested.*
+**To save from the first craft on:** for each craft the work somebody has done, as one number. Everything else follows from it.

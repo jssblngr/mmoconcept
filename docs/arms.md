@@ -74,7 +74,7 @@ So it's short already. The one thing that isn't honest is the dagger.
 
 **Healers** can stay with the dagger. A stave is a better friend to them and asks for nothing.
 
-**The forge leaves Pebblewick.** *Decided by the creator, 24 December.* It stands in the Fighter's Yard today, with the very smith who could make a sword. It goes to Fort Rostock, where Petra already mends armour. Fishing and felling stay by the sea as pastimes anybody has. [More on that](classes.md#where-a-newcomer-meets-it)
+**The forge leaves Pebblewick.** *Decided by the creator, 24 December.* It stands in the Fighter's Yard today, with the very smith who could make a sword. It goes to Fort Rostock, where Petra already mends armour. Fishing and felling stay by the sea as pastimes anybody has. [More on that](classes.md#where-and-when-it-begins)
 
 ## What each thing asks for
 

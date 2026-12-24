@@ -1038,7 +1038,11 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 - **Abilities of a class on the number keys** may come, "one or two maybe at best, if any at all".
 - **A people should make a measurable difference, above all early.** "This doesn't mean a halfling can't make an excellent end game mauler." A Halfling may begin with much Balance and dodging, low to the ground and nimble, but with very low damage, accuracy and Health. Some peoples suit some roles better, especially early. After 1,000 ranks or more "that divide is almost impossible to notice".
 - **Travellers stand right in the middle,** and are still a class.
-- **The limits on crafts need rethinking,** since they hung on the guilds. *Being talked over:* "Maybe centrist fighter/healers and scholars can train all, and everyone else can fully train two?" [What that does](classes.md#g-crafts)
+- **Crafts, anew.** Everybody can learn every craft and names two as their own "in the interface somehow". Those two go to the highest level. The others go halfway, or three quarters of the way for scholars and those in the middle. Whoever turns to a path loses "access to high level crafting" in the others. [Worked out](classes.md#g-crafts)
+  - **Skill comes from doing,** not from combat ranks. "No trainers or training ledger, but a vague skill up." At certain thresholds you may need to visit a trainer to go on. Our own names for the levels.
+  - **It "should be GRINDDDYYY. think runescape grindy",** and help the economy.
+  - **Never in Pebblewick.** Only once players reach the further settlements, "maybe a total rank cap also".
+  - This replaces the two focus crafts with lesson books of 20 and 23 December.
 - **First steps towards the Moon.** A trainer at the moonwell might teach you to glow blue in dark places, so that you need no torch. It goes into a book of spells or abilities, from which you put it on a key. It costs Spirit, and runs out.
 - **Two opposite ways with Spirit.** Scholars get a large pool, and may learn to meditate: it comes back slightly faster, but you must sit still and are open to attack. Healers get a small pool that fills by itself and much faster.
 - **For somebody new, Spirit comes back incredibly slowly.** The people matters here too: a Frosk begins with a lot of it, a Knott with very little.

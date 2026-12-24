@@ -83,6 +83,8 @@ That is about ten minutes of attention between two people. Gathering brings the 
 
 ## Learning a craft
 
+*Changed by the creator on 24 December: no lesson books and no ledger, but skill by doing, two crafts of your own, and a real grind. [How crafts are learned](pace.md) replaces this section where they differ.*
+
 - **Practice** comes from gathering and making, not from kills, and goes into lesson books bought from the guild. Crafts have their own two places in the ledger, so they never compete with sword lessons. They don't count toward combat standing: a baker should not frighten rats.
 - **Easy work stops teaching**, by the same rule as easy kills. A pattern teaches in full until you outgrow it.
 - **Half comes later.** You learn half when you finish a thing and half when somebody uses it or a town takes it. *Someone has eaten your stew. You think of the salt.*

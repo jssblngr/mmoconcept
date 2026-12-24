@@ -12,14 +12,14 @@
 | [D. When they open](#d-when-they-open) | Doors along the way | **The first build is decided:** "Yes, build that first." After Spirit, before the peoples. The doors are drafted |
 | [E. Abilities on the number keys](#e-abilities-on-the-number-keys) | One, two or none | Drafted: mostly none |
 | [F. First steps to the Moon](#f-first-steps-to-the-moon) | The pool, moonlight, sitting still | **The pool, the way to it and ten lessons decided by the creator, 24 December.** Being built on `claude/lore-moon`. The rest drafted |
-| [G. Crafts](#g-crafts) | How many, without guilds | **Being talked over.** Nothing to build before there's a third craft |
+| [G. Crafts](#g-crafts) | How many, how far and how long | **The creator's direction, 24 December.** Worked out, with one question open |
 | [H. Who notices](#h-who-notices) | When the remarks come | **Cobb and Seren decided by the creator, 24 December.** Not built. The rest drafted |
 | [What it takes to carry it](arms.md) | Which training weapons and armour ask for, and what a newcomer starts with. A page of its own, for the equipment session | Planned |
 
-**All eight parts are written.** What comes next, in this order: Spirit *(being built)*, [Mab and a Fighter's coal](#the-first-build-mab-and-a-fighters-coal) *(decided)*, the peoples *(accepted, [planned in steps](peoples.md))*, then [the pull](#the-pull-exactly), which is the big one and has [a plan of its own](pull.md), and the doors after it. Two small things need nobody to wait for them: [Cobb and Seren](#who), and that the first crafts [remember the hours](#g-crafts).
+**All eight parts are written.** What comes next, in this order: Spirit *(being built)*, [Mab and a Fighter's coal](#the-first-build-mab-and-a-fighters-coal) *(decided)*, the peoples *(accepted, [planned in steps](peoples.md))*, then [the pull](#the-pull-exactly), which is the big one and has [a plan of its own](pull.md), and the doors after it. Two small things need nobody to wait for them: [Cobb and Seren](#who), and one hour with [the forge that's there](#g-crafts).
 
 **Open with the creator**
-1. [Crafts:](#g-crafts) all seven for the middle and for scholars, two fully for everybody else. If somebody from the middle then turns to a side, do the other five wait until they come back?
+1. [Crafts:](#g-crafts) may the work go on by itself for a while after a good piece by hand? Otherwise a grind like RuneScape's means thousands of bars beaten one by one.
 2. Fighters keep [only the plain lessons](#what-stays-in-pebblewick) in Pebblewick. Do the healers' later lessons move out as well?
 
 **Settled on 24 December:** the forge goes to Fort Rostock. Pip's pool is a secret and being built. Cobb and Seren may begin to notice.
@@ -1270,7 +1270,7 @@ The creator wants a book of what you've learned, from which you put things on a 
 ## What I would challenge
 
 - **A quarter of a point a second is slow.** Somebody who lights it by mistake is without Spirit for ten minutes. For a Fighter that's nothing. For a healer it's an evening's lesson, and Pip has to say so first: "It'll leave you cold. I don't mean a little."
-- **Nights are a third of the time.** A scholar by day is a poor fighter with a deep blue bar. [All seven crafts](#g-crafts) are one answer, old stones and maps another.
+- **Nights are a third of the time.** A scholar by day is a poor fighter with a deep blue bar. [Crafts](#g-crafts) are one answer, all seven of them to a Maker's depth, old stones and maps another.
 - **A slow class in a game with few people** may simply have nobody in it. That would be sad and not a failure. The light is still worth meeting.
 
 ## How it was measured
@@ -1282,159 +1282,169 @@ The creator wants a book of what you've learned, from which you put things on a 
 
 # G. Crafts
 
+*Written anew on 24 December, around the creator's direction of that evening. It replaces lessons, books and the slower third craft of the first two versions.*
+
 ## In two minutes
 
-*Written again on 24 December, after the creator's proposal. The first version let everybody learn everything, only more slowly.*
+**The creator's plan holds.** Everybody can learn every craft. You name two as your own, and only those go all the way.
 
-**The creator's proposal:** "Maybe centrist fighter/healers and scholars can train all, and everyone else can fully train two?" **I think it's better than mine,** and here is what it does.
+| | Your two | The other five |
+| --- | --- | --- |
+| Fighters and healers | to **Master** | to a **Hand** |
+| Scholars, Travellers and those halfway | to **Master** | to a **Maker**, three quarters of the way |
+| A Traveller who becomes a Mauler | stay as they are | go down to a Hand. Nothing is forgotten, and it comes back if they do |
 
-| Who | Fully | The other five |
-| --- | ---: | --- |
-| Somebody in the middle: Travellers, those who stay halfway between Earth and Sun, Paladins | all seven | |
-| Scholars, however far out | all seven | |
-| Fighters and healers of every other kind | two | *Proposed:* everyday things only, up to a [Hand](crafting/making.md#learning-a-craft) |
+**You get better by doing it.** No lessons, no ledger, nothing from combat. Now and then a line says that something went better than it used to. At a Hand and at a Maker you stop getting better until you've shown a teacher one good piece.
 
-**One rule covers all of it: what counts is how hard Earth and Sun pull you to one side.** The Moon doesn't count. So scholars are free by themselves, and nobody needs a list of classes.
+**Not in Pebblewick.** Crafts begin in the further settlements, and not before about 100 ranks.
 
-**What it does to the world.** *Simulated. A third of the people make things in earnest, and three in ten of those stand in the middle or with the Moon.*
+**How long, if it's to be a grind:** *proposed*
 
-| | No limit | My first idea: slower | **The creator's: two fully** |
-| --- | ---: | ---: | ---: |
-| Crafts a Fighter has mastered enough to trade, after a year | 5.5 | 2.9 | **2** |
-| after two years | 6.9 | 5.0 | **2** |
-| The same for somebody in the middle, after two years | 6.9 | 6.9 | **6.9** |
-| Makers who need nobody, after two years | 94% | 38% | **28%** |
-| Of seven crafts, without a Maker after a year: 10 people | 0.1 | 0.7 | **1.3** |
-| 20 people | 0 | 0 | **0.1** |
-| 50 people | 0 | 0 | **0** |
+| | Steps of a hundred | Hours of making | At three hours a week | At ten |
+| --- | ---: | ---: | --- | --- |
+| **Hand** | 50 | 3 | a week | the first evenings |
+| **Maker** | 75 | 25 | two months | three weeks |
+| **Master** | 100 | 250 | a year and a half | half a year |
 
-- **It keeps the middle special for good.** With mine, a Fighter had five crafts after two years, and the Traveller's gift was gone.
-- **It costs little,** except in a very small world, where a craft or two may lack a Maker. [Residents already stand in for those](crafting/trade.md#when-few-people-play), plainer and dearer.
-- **It has one trap:** somebody could learn all seven first and turn Fighter afterwards. Then the best advice for every newcomer would be not to learn fighting for a year. So I propose that **what counts is where you stand today.** Whoever turns to a side has room for two, and the other five wait. Nothing is forgotten, and it's all there on the day they come back.
+So "75%" is three quarters of the *steps* and a tenth of the *work*. RuneScape does the same: its level 75 is 9% of the way to 99.
 
-**The question:** should the other five wait like that, when somebody from the middle becomes a full Fighter or healer?
+**The one thing that worries me.** RuneScape's grind works because you click once, and then you chat. Ours are games you play with your hands: a bar takes about a minute of real attention. A Master smith would beat **13,600 bars** that way. Nobody's wrist survives that.
+
+**So I'd do this:** you make one piece by hand, as well as you can. **Then the work goes on by itself for about three minutes,** each piece as good as the one you showed. You stand there and talk. Then you do another by hand. That leaves about 30 pieces by hand in an evening instead of 110, and it keeps both things you asked for: the game in your hands, and the grind.
+
+**The question:** may the work go on by itself for a while after a good piece by hand?
 
 ## What the creator said
 
-- "Maybe centrist fighter/healers and scholars can train all, and everyone else can fully train two?" *Still being talked over.*
-- **The forge moves to Fort Rostock.** *Decided, 24 December.*
-- "Crafters are locked behind the bigger settlements so new characters don't even know about crafters until later."
-- [On 20 December](crafting-and-equipment.md#focus-rules--traveller-advantage): Fighters and Healers have two crafts at full pace and others slowly, Travellers all seven. A change costs a steep fee and two to four weeks.
-- [Taken as agreed on 23 December](crafting/README.md#decisions): gear kept for life needs work from three different accounts, everybody may have the same small number of pieces under way, and a Traveller holds three specialities out of 21.
+*24 December, in the evening.*
+
+- "When someone turns toward a specific path, they should lose access to high level crafting except for with two specific crafts they master in."
+- "Everyone can learn every craft, but they specify in the interface somehow (2) crafts that are their focus. They can take those crafts to a master level. All other crafts can only be leveled to a journeyman level."
+- "For a scholar or middle-aligned traveller, they can take all crafts to an artisan (75%?) level, and 100% for their (2) specified master crafts. If that traveller becomes a mauler after months of training, their artisan crafts are now only accessable at the journeyman level? This impacts recipes, etc."
+- "Leveling crafting skills should be grindy and help support the economy somehow, but not from combat ranks. Instead, you increase crafting skills by doing it. No trainers or training ledger, but a vague skill up that you've increased in skill."
+- "Maybe after reaching certain thresholds, you do need to visit a trainer to unlock the neck level of crafting for that specific craft, ala world of warcraft. We shouldn't copy their artisan/journeyman lingo exact, etc."
+- "Crafting shouldn't be available until players can access the further settlements, definitely not in Pebblewick. Maybe a total rank cap also before they can begin training. After that, it should be GRINDDDYYY. think runescape grindy."
+- The day before: build engaging mechanics wherever possible, ["such as a fishing mechanic that's engaging"](crafting/play.md).
+
+Everything below that isn't in these words is proposed.
 
 ## The rule, exactly
 
-*Proposed, built on the creator's.*
+1. **A craft has a hundred steps, and nobody ever sees them.** Each asks for more work than the last, twice as much every seven or eight steps.
+2. **The four names** are those the [crafting plan](crafting/making.md#learning-a-craft) has already, so we need nobody else's: *new to it*, a **Hand** from step 50, a **Maker** from 75, a **Master** at 100.
+3. **Your two.** You name them on a page of the interface. Nobody has to choose before it matters: that's when a first craft can go no further.
+4. **The other five end where you stand.** At a Maker's 75 for whoever has Earth and Sun about even, and the Moon doesn't count. At a Hand's 50 for whoever leans half or more to one of them. **In between it slides,** so nobody loses a craft overnight. A Warden, who stands a little nearer the middle than other Fighters, gets a few steps more.
+5. **Losing it means:** you can't *begin* anything above your ceiling. The recipe stays in your book and looks pale. What's on the bench may be finished, what you've made stays yours, and all of it is back on the day you are.
+6. **Changing one of your two** costs a steep fee and four weeks, [as decided on 20 December](crafting-and-equipment.md#focus-rules--traveller-advantage). Without that, anybody could be a Master of seven crafts, two at a time.
+7. **Nothing else touches a craft.** It pulls on nothing, dims no ember, and Ommet leaves it alone.
 
-1. **The tug.** Take everything somebody has learned from trainers, in hours. How much of it lies towards the Earth, how much towards the Sun? The difference is the tug.
-2. **Half or more: two crafts fully. A quarter or less: all seven.** In between, one fewer at a time, so there's no edge to fall off.
-3. **Which two?** The two you know best. Nobody chooses from a list, pays a fee or waits for weeks.
-4. **The others go as far as a Hand.** You can make your own soup, bandages and pitch cakes, and mend a strap. Nothing for others that lasts.
-5. **It goes by where you stand today.** A Traveller with seven crafts who becomes a Mauler works as a Hand in five of them. The hands remember. They're only busy. A piece already under way may be finished.
-6. **Making doesn't move you,** and nothing pulls on a craft. Crafts dim no ember, open no trainer's door, and Ommet leaves them alone. [Creatures don't mind them either.](crafting/making.md#learning-a-craft)
-7. **Three specialities for those with all seven, two for the rest,** as agreed before.
+*Calculated: how far the other five go.*
 
-*Calculated: who has how much room. Bram's lessons and Health count for no side, so they loosen the tug.*
+| | At 150 ranks |
+| --- | --- |
+| Even Fighter, Mauler, Anchor, Ranger, Viper, healer, Beacon, Conduit, a healer with a bow | a Hand, 50 |
+| Warden | 54 |
+| Paladin, halfway with Mab, Traveller, scholar | a Maker, 75 |
 
-| | Tug at 150 ranks | Crafts fully |
+## Getting better
+
+**By making things near your own measure.** What has become easy stops teaching, as with creatures. So a smith doesn't get to Master on nails.
+
+**Half when you finish it, half when it leaves your hands:** when somebody buys it or uses it, a town takes it in, or it goes into a great work. *That was [agreed on 23 December](crafting/README.md#decisions), and it's the answer to "support the economy somehow".* Nobody gets better by filling a chest.
+
+**What you're told.** Never a number, and no bar that fills.
+- Early on a line every few minutes. Later about once an evening, or the last steps would be silent for weeks: the hundredth alone is 22 hours.
+- *Drafts, for the lore session:* "That went better. You couldn't say why." · "You reached for the right one without looking." · "You've stopped counting." · "Somebody's watching your hands."
+
+**At a Hand and at a Maker you have to go and see somebody.** "You've got as far as you'll get by yourself." The teacher wants **one piece, made by your own hand while they look on.** That's what a masterpiece used to be. If it isn't good enough, you've lost the iron and an evening.
+
+## Grinding that doesn't hurt
+
+*The figures are from the forge and the ash trees as they are built, for the [middling player](crafting/forge.md): a bar in a little over a minute, a tree in fifty seconds.*
+
+| Until Master, one craft | Pieces by hand | In an evening of two hours |
 | --- | ---: | ---: |
-| Even Fighter, healer, Mauler | 74 to 83% | 2 |
-| Beacon, Conduit, Ranger, Viper, Anchor | 57 to 69% | 2 |
-| A healer who also trains the bow | 55% | 2 |
-| Warden | 46% | 3 |
-| Paladin | 8% | 7 |
-| Halfway, with Mab | 0% | 7 |
-| Traveller, scholar | 3 to 4% | 7 |
+| Every piece by hand | 13,600 | 110 |
+| **One by hand, then three minutes by itself** | 3,700 | **29** |
 
-**How a player learns it.** Whoever teaches the craft says it once. *The lore session's yes is on these:*
-- To a Fighter: "You've got a fist for a hand. It'll open. It takes a while."
-- To a healer: "You keep stopping to ask if it hurts. It's a plank. We'll go slowly."
-- To somebody in the middle: "Nothing in your hands at all? Good. That's where it goes."
-- *New, to somebody who has turned away:* "You still know how. I can see you knowing. But look at how you're holding it."
+- **The piece by hand sets the rest.** A fine one gives a run of fine ones, a cracked one gives nothing. So it's worth doing well, and somebody good is quicker without a single bonus.
+- **It ends** when you walk off, when the iron runs out, or after three minutes. So nobody gets rich asleep, and a program that presses one key gets nowhere.
+- **It's when people talk.** Three smiths at three anvils, for an hour. That may be the best thing about it.
+- **It goes with what's agreed:** [the plan](crafting/making.md#keeping-it-from-becoming-a-chore) has batches of five and ten once a pattern is easy. This is the same thought from the first day on.
 
-## Closed, a Hand, or only slower
+## What it does for the economy
 
-*Three ways to read "everyone else can fully train two". All three keep the middle and the scholars free.*
+**More than half of what's made has nowhere to go.** By [the plan's own budget](crafting/trade.md#a-first-budget) the field uses up 31% of all work and the towns 14%. The rest was meant for tools and gear that lasts. With a grind far more is made, and nobody needs four hundred axe heads. So:
 
-| For the other five | Good | Bad |
-| --- | --- | --- |
-| **Closed.** You can't begin them | Simple | A Fighter can't boil their own soup. And a door in your face is what we've just taken out of the classes |
-| **Up to a Hand** *(my pick)* | You look after yourself and still need others for anything good. Two *fully*, as the creator said | One more thing to explain |
-| **Slower, without an end** | Nobody is ever stopped | After two years a Fighter knows five, and the middle has lost its gift |
+1. **Practice is made of things the island eats:** nails, boards, charcoal, rope, salt, soap, lamp oil. Not daggers. Each craft needs one such thing at every depth.
+2. **Great works are the big mouth.** In a world of 20 people about 20 hours of work a week are left over. A pier, a road, a palisade can swallow 160 hours in two months, and then it stands there with everybody's name on it. *A grind that builds something.*
+3. **The town's shelf pays less as it fills,** so nobody lives off selling nails to a resident.
+4. **Whoever buys their wood gets there sooner.** So somebody who only fells trees can live off those who want to be Masters.
 
-## How long a craft should take
+**And there must be enough trees.** The four behind the tavern grow back in ten minutes, which is 24 an hour. That keeps half a woodcutter busy. Cedarhearth will need some forty.
 
-*The other half of the question, and it matters just as much. [A page of its own](crafting/pace.md) is there for whoever takes up crafting.*
+## Who will be a Master, and when
 
-By the depths on paper, a craft worth trading takes less than four hours of making. Then everybody in the middle would have all seven within a season. *Proposed:*
+*Simulated: a third of the people make things, chosen without a plan. Of seven crafts, how many have nobody:*
 
-| | Hours of making, as on paper | Proposed | At three hours a week |
-| --- | ---: | ---: | --- |
-| **Hand** | minutes | 1.5 | the first week |
-| **Maker** | 3.7 | **25** | two months |
-| **Master** | 21 | **130** | ten months |
-| *All seven at Maker's depth* | 26 | 175 | a year and a bit |
+| | No Maker after a year | No Master after a year | after two | after three |
+| --- | ---: | ---: | ---: | ---: |
+| 10 people, 3 hours a week | 1.3 | 7 | 5.6 | 4.0 |
+| 20 people, 3 hours a week | 0.1 | 7 | 4.2 | 1.9 |
+| 20 people, 6 hours a week | 0.1 | 4.2 | 1.2 | 0.7 |
+| 50 people, 3 hours a week | 0 | 7 | 2.0 | 0.3 |
 
-All the numbers in this part use the proposed hours.
+- **In the first year hardly anybody is a Master,** unless they do little else. Then the first one is somebody everybody knows. I think that's what you want.
+- **So nothing the game needs may ask for a Master.** Plate and instruments may. A hauberk and a longbow should need a Maker.
 
-## What still makes people need each other
+## Where and when it begins
 
-- **Two crafts** for most people.
-- **Three accounts** behind anything that's kept for life. *That's what stops one person with several characters.*
-- **A few pieces under way,** the same few for everybody.
-- **Specialities.** Even somebody with all seven crafts lacks 18 of the 21.
-- **Distance.** The iron is in one town and the leather in another.
+- **Cedarhearth** for wood and stone, **Tamarak** for leather, cloth and the strange jars, **Fort Rostock** for iron. As planned.
+- **From about 100 ranks.** That's when [home runs dry and people set out](#everybody-begins-with-rats), and it keeps a second character from being a maker on the first evening. Whoever asks too soon hears, never why: "You've not been anywhere yet. Go and be somewhere, and then come and hold this." *Draft.*
+- **What stands in Pebblewick today moves out:** the forge to the fort, *decided,* and the ash trees to Cedarhearth, *as I read "definitely not in Pebblewick".* **Fishing stays,** since it isn't one of the seven and teaches nothing.
+- **The cooks** have their guild in Pebblewick's tavern on paper. They keep quiet until somebody has eaten elsewhere, or they move to where the hungry are, the fort. *To be settled when cooking comes up.*
 
-## Where a newcomer meets it
+**Until crafts are built, leave all three where they are.** The creator hasn't tried them yet, and they're easier to try near the font. *There's no mine yet.*
 
-1. **No common bench in Pebblewick.** The plan puts one in every settlement, because [three of the four guild towns weren't built](crafting/README.md#changes-to-the-20-december-map) then. All four stand today. So the benches go to Cedarhearth, Tamarak and Fort Rostock.
-2. **The forge moves to Fort Rostock.** *Decided.* Petra already lives there: "If it's dented, I can fix it." Fishing and firewood stay by the sea as pastimes that teach no craft.
-   - *What that means:* the straight road costs [twelve glints at Chum's Toll](../game/data/gates.json) for everybody below 500 ranks. The [timber road](world-map.md) by way of Cedarhearth is free and takes about three minutes longer at a full run. So a smith is somebody who has been about a bit. I like that.
-   - *What changes with it:* Captain Edda tells newcomers to "learn a trade by the coast first". The lore session's new line for her in `gates.json`: "No. I'm sorry, but no. The last one your size came back in a barrow. Let Varn teach you which end to hold first, and come and show me."
-   - *What it needs:* the [first proof](crafting/README.md#decisions) was to be an axe made by two people in Pebblewick. Its wood is now cut in Cedarhearth and its head forged at the fort. That's a longer way for a first test, and a better story.
-3. **The cooks are in Pebblewick,** in the tavern. *Suggested, with the lore session's yes:* they stay and keep quiet. Anybody may stir the pot, as anybody may fish. Only somebody who has eaten in another town hears: "You've been out. You've had something I didn't cook. Sit down."
+## The page
 
-**Who teaches** is for the guild sessions. I'd ask first who's already there: Brannoch for wood, Petra for iron, Nettie for the strange things in jars.
-
-## Crafts and areas
-
-The old plan let crafts open classes: wood and stone the Geomancer, leather the Warden, alchemy the Viper. *Proposed:* **a trainer may ask for a thing, and never for a craft.** Nettie wants a toad's gland, a Geomancer's teacher will want a cairn stone, and nobody asks who cut it.
-- So nobody who only wants to fight is made to sew.
-- And every trainer who asks for something made is a customer for those who make it.
-
-**For scholars it's more than a gift.** Two thirds of the time it's day, and [they have little to do then](#what-i-would-challenge-5). Seven crafts are the answer to that.
+One page in the interface, beside the abilities. Seven rows, and for each a name, a word (*new to it, Hand, Maker, Master*) and a sentence that changes: "There's a good deal you don't see yet." Two places at the top, *Yours*, empty until you fill them. No numbers, no bars. A recipe above your ceiling is there and pale, and says why: "You know how. Your hands are full of something else."
 
 ## The strongest build a min-maxer would find
 
 | Tried | What it gives | What stops it |
 | --- | --- | --- |
-| **Learn all seven first, then turn Fighter** | All seven for ever | Five wait for as long as you stay out there |
-| **A second character in the middle who only makes** | Everything | Three accounts behind everything that lasts, and only one of the two can be out hunting. *This is the real cost of the creator's rule: the stricter it is, the more people will keep a maker on the side.* Watch how many do |
-| **Pad with Health and Bram's lessons** until the tug is under a half | A third craft, perhaps a fourth | Those hours hit nothing. A stout smith is welcome |
-| **Go halfway for the crafts** | All seven | You fight at about 70% and heal at 40%. That's the price of the middle, and now it buys something |
-| **Ten lessons of moonlight, to look like a scholar** | Nothing | The Moon doesn't count, for or against |
+| **All seven to Maker in the middle, then turn Mauler** | Two crafts, like any Mauler | It goes by where you stand today |
+| **Change your two every week** | Master of everything, in 1,750 hours | The fee, and four weeks each time |
+| **A second character who makes** | Two more crafts | 100 ranks first, 250 hours for each, and [three accounts](crafting/README.md#decisions) behind everything that lasts. *Some will. Let them* |
+| **Nails for ever** | Nothing past the first evening | Easy work stops teaching |
+| **Give your work to your own second character** for the second half | Half a skill, for free | Only another account counts, or a town |
+| **A program that plays** | The three minutes | The piece by hand is different every time, and the server judges it |
 
 ## What it costs to build
 
 | Piece | Cost | When |
 | --- | --- | --- |
-| **The save remembers hours for each craft** | part of what the first two crafts need anyway | with the first two crafts. Don't leave it out |
-| The tug, and room for two to seven | small. One function beside the lean from [the pull](#the-pull-exactly) | with the third craft. Two crafts can't show it |
-| What the teachers say | written | the same |
-| Moving the forge | small. Its place is on a tile and in `making.json` | with the equipment session |
+| Skill by doing: a hundred steps, the lines, what teaches | small | with the first real craft |
+| **The work goes on by itself** | small to middling, for each craft | the first thing to try |
+| The page, and your two | small | with the third craft. Two crafts can't show it |
+| Ceilings by where you stand | small. It needs the lean from [the pull](pull.md) | after the pull |
+| Teachers and their piece | small, and words | with the first real craft |
+| **Things the island eats, and great works** | **the real work.** Without them a grind only makes heaps | before the grind, not after |
 
-**The smallest experiment** is still to do nothing about the limit and to count: how many axes and lanterns come out of an hour. Then the hours can be set from something real.
+**The smallest experiment** costs an hour. When you try the forge, don't stop at one bar. **Make ten.** Then ask yourself whether you'd make fifty more tonight if a friend stood beside you. If the answer is no, the grind has to come from somewhere else than the hands.
 
 ## What I would challenge
 
-- **"Wait" is close to the dormant skills we've just thrown out.** For fighting and healing nothing lies idle, because a trainer pulls it across. A craft can't become a sword lesson, so here it has to wait or be lost. Waiting is the kinder one.
-- **Very small worlds.** With ten people a craft or two has no Maker. If residents standing in feels poor, let three crafts be full instead of two until there are more people. It's one number.
+- **The grind and the hands pull against each other.** Yesterday you asked for crafts that are a game in themselves, today for RuneScape. Both can be had, but only if the hands rest most of the time.
+- **250 hours is a guess, and a dial.** One number changes it for everybody. If in doubt begin too long: making it shorter takes nothing from anybody, and making it longer does.
+- **Losing five crafts will sting.** A Traveller with months in them turns Mauler and can't begin a cloak any more. So the trainer who pulls should say that as well, before the first lesson: "And you'll put down that needle. I'm not asking."
 
 ## How it was measured
 
-- `python3 tools/classes.py crafts`. The tug is calculated. The worlds are simulated 1,500 times each, with people split 70, 15 and 15% into Fighters and healers, those who are halfway, and Travellers and scholars. That split is guessed.
-- **Assumed:** making teaches about as much an hour as fighting in mixed company. [The hours of that](economy.md#ranks-over-years-of-play) are a projection too.
-- **Guessed:** 1.5, 25 and 130 hours. **Nobody has played it.**
+- `python3 tools/classes.py crafts`. The hours follow from two numbers there, 250 and 7.6. The worlds are simulated 1,500 times each, seven in ten leaning far out. The split is guessed.
+- **Measured before, by those who built them:** a minute for a bar and 50 seconds for a tree, with a simulated middling player.
+- **Guessed:** 3, 25 and 250 hours, three minutes, 100 ranks. **Nobody has played it.**
 
 ---
 

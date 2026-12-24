@@ -426,18 +426,15 @@ def show_moon():
         print(f'  {name:44}'+', '.join(row))
     print('  a find worth one lesson each: forty of them for somebody of 100 ranks are 40 more, whatever their hours')
 
-# docs/classes.md, part G. Ranks at which a craft gets deeper (docs/crafting/making.md), and hours of making until then: as fighting in mixed company (docs/economy.md).
-DEPTHS = {'Hand': 15, 'Maker': 90, 'Master': 210}
-WANTED = {'Hand': 1.5, 'Maker': 25, 'Master': 130}      # the hours part G proposes instead
-MIXED = [(2, 68), (10, 146), (25, 229), (50, 331), (130, 543), (260, 777), (520, 1106), (780, 1354)]
-CRAFTS, FULL = 7, 2        # how many there are, and how many everybody has room for
+# docs/classes.md, part G. A craft has a hundred steps nobody sees. Each asks for more work than the last, twice as much every so many steps.
+STEPS_, DOUBLES, WHOLE = 100, 7.6, 250          # steps, and hours of making until Master
+LEVELS = {'Hand': 50, 'Maker': 75, 'Master': 100}
+CRAFTS, FULL = 7, 2        # how many there are, and how many somebody can take to Master
+HAND_PIECE, GOES_ON = 1.1, 3.  # minutes for one bar by hand (docs/crafting/forge.md, middling), and how long the work might go on by itself after it
 
-def making(rank):
-    """Hours of making until somebody has this many ranks in one craft, at full pace."""
-    before = (0, 0)
-    for h, r in MIXED:
-        if rank <= r: return before[0]+(h-before[0])*(paid(rank, FIGHTING)-paid(before[1], FIGHTING))/(paid(r, FIGHTING)-paid(before[1], FIGHTING))
-        before = (h, r)
+def making(step):
+    """Hours of making until this step."""
+    return WHOLE*(2**(step/DOUBLES)-1)/(2**(STEPS_/DOUBLES)-1)
 
 def tug(life, total):
     """How much of all somebody has learned lies more towards the Earth than the Sun, or the other way round. The Moon doesn't count."""
@@ -445,35 +442,41 @@ def tug(life, total):
     side = [sum(paid(n, 1)*counts(k)[way] for k, n in known.items()) for way in (0, 1)]
     return abs(side[0]-side[1])/sum(paid(n, 1) for n in known.values())
 
-def room(pull): return round(FULL+(CRAFTS-FULL)*min(1, max(0, (.5-pull)/.25)))
+def ceiling(pull):
+    """How many steps the other five crafts go: a Maker's while Earth and Sun hardly tug, a Hand's from half on, sliding in between."""
+    return LEVELS['Hand']+(LEVELS['Maker']-LEVELS['Hand'])*min(1, max(0, (.5-pull)/.25))
 
-def town(people, weeks, others, hours_, tries=1500, seed=3):
-    """A third of the people make things in earnest, three hours a week, one craft after the other, chosen without a plan.
-    70% lean far to the Earth or the Sun, and for them a third craft goes at this pace. The rest stand in the middle or with the Moon.
-    How many of the seven guilds have nobody this deep, how many crafts each sort has, and which part has all seven."""
-    luck = random.Random(seed); empty = whole = 0; crafts, n_ = [0, 0], [0, 0]
+def town(people, weeks, each, tries=1500, seed=3):
+    """A third of the people make things, this many hours a week. Seven in ten lean far out. Everybody takes two crafts to Maker, those in the middle
+    the other five as well, and then the two to Master. How many of the seven guilds have no Maker, and how many no Master."""
+    luck = random.Random(seed); none = {'Maker': 0, 'Master': 0}
+    maker = making(LEVELS['Maker']); master = making(LEVELS['Master'])-maker
     for _ in range(tries):
-        held = set()
+        has = {'Maker': set(), 'Master': set()}
         for _ in range(max(1, round(people/3))):
-            middle = luck.random() > .7; slow = 1 if middle else others
-            left = 3*weeks*luck.uniform(.5, 1.5); done = 0
-            for n, craft in enumerate(luck.sample(range(CRAFTS), CRAFTS)):
-                if n >= FULL and not slow: break
-                left -= hours_/(1 if n < FULL else slow)
+            middle = luck.random() > .7; left = each*weeks*luck.uniform(.5, 1.5); order = luck.sample(range(CRAFTS), CRAFTS)
+            for level, craft, cost in [('Maker', c, maker) for c in order[:FULL]]+[('Maker', c, maker) for c in order[FULL:] if middle]+[('Master', c, master) for c in order[:FULL]]:
+                left -= cost
                 if left < 0: break
-                held.add(craft); done += 1
-            whole += done == CRAFTS; crafts[middle] += done; n_[middle] += 1
-        empty += CRAFTS-len(held)
-    return empty/tries, crafts[0]/n_[0], crafts[1]/n_[1], whole/sum(n_)
+                has[level].add(craft)
+        for level in none: none[level] += (CRAFTS-len(has[level]))/tries
+    return none['Maker'], none['Master']
 
 def show_crafts():
-    print('Hours of making until one craft is this deep: on paper '+', '.join(f'{d} {making(n):.1f}' for d, n in DEPTHS.items())+'. Proposed '+', '.join(f'{d} {h}' for d, h in WANTED.items()))
-    print('The tug between Earth and Sun, and how many crafts somebody has full room for')
-    for life in LIVES: print(f'  {life:20}'+', '.join(f'{n} ranks {tug(life, n):.0%} {room(tug(life, n))}' for n in (60, 150, 400)))
-    print('Guilds without a Maker / crafts of somebody far out / of somebody in the middle / makers who have all seven')
-    for people in (10, 20, 50):
-        for weeks in (26, 52, 104):
-            print(f'  {people:3d} people, {weeks:3d} weeks: '+'; '.join(f'{name} '+'{:.1f} / {:.1f} / {:.1f} / {:.0%}'.format(*town(people, weeks, others, WANTED['Maker'])) for name, others in (('no limit', 1), ('slower, a third', 1/3), ('two fully', 0))))
+    print('Hours of making until a step: '+', '.join(f'{n} {making(n):.1f}' for n in (10, 25, 50, 60, 75, 85, 90, 100))+f'. The last step alone {making(100)-making(99):.0f}')
+    print('Weeks at three, six and ten hours a week: '+'; '.join(f'{name} '+', '.join(f'{making(n)/h:.0f}' for h in (3, 6, 10)) for name, n in LEVELS.items()))
+    by_hand = 60/HAND_PIECE; mixed = 60/(HAND_PIECE+GOES_ON)
+    print(f'Bars somebody has to beat by hand until Master: every one of them {WHOLE*by_hand:.0f}, or one and then the work goes on {WHOLE*mixed:.0f}. In an evening of two hours: {2*by_hand:.0f} or {2*mixed:.0f}')
+    print('Everything somebody can learn: far out '+f"{2*WHOLE+5*making(50):.0f} hours, in the middle {2*WHOLE+5*making(75):.0f}")
+    print('The tug between Earth and Sun, and how many of a hundred steps the other five crafts go')
+    for life in LIVES: print(f'  {life:20}'+', '.join(f'{n} ranks {tug(life, n):.0%} {ceiling(tug(life, n)):.0f}' for n in (60, 150, 400)))
+    print('Of seven guilds, how many have no Maker / no Master. A third of the people make things')
+    for each in (3, 6):
+        for people in (10, 20, 50):
+            print(f'  {each} hours a week, {people:2d} people: '+'; '.join(f'{weeks} weeks '+'{:.1f} / {:.1f}'.format(*town(people, weeks, each)) for weeks in (26, 52, 104, 156)))
+    # docs/crafting/trade.md, a first budget: minutes of work for each player in a week
+    made, field, towns = 108, 33, 15
+    print(f'Of all that is made, the field uses up {field/made:.0%} and the towns {towns/made:.0%}. The rest is {20*(made-field-towns)/60:.0f} hours of work a week in a world of 20')
 
 # docs/classes.md, part H. Ranks towards a side, and how much of what counts must lie there, until somebody remarks on it.
 STEPS = [(25, 1/3), (100, 1/2), (320, 2/3), (950, 2/3)]
