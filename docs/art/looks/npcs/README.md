@@ -17,7 +17,7 @@ What each one says came first. Many had already said what they are. Nobody's voi
 | Gil, "Were you at the fort?" | "You sleep in your boots." | "You sleep in your helmet." He is a barefoot Halfling |
 | The first hint on the screen (hints.json) | "tell Varn in the red cloak, by the yard" | "tell Varn, the giant in the red plaid, by the yard" |
 | The player guide, twice, and the front page | Varn "in his red cloak" | "in his red plaid" |
-| The tollkeeper | Chum | Tolliver. **His words are still the old ones** |
+| The tollkeeper | Chum | Tolliver. He says who the toll goes to, and that they have never met |
 | The archer at the fort | Hale, as the drillmaster in Pebblewick is | Lorne |
 
 ### Pebblewick and the shore

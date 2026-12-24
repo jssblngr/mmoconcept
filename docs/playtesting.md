@@ -1358,6 +1358,32 @@ balance.gd checks it under `afterwards`: eighteen ways to be mended or raised ar
 
 **When online.gd fails at "Sella greets",** look at the hour. Between about 17:30 and 21:30 in the world Ena may be standing at the font, on the way from the pier to Sella, and a conversation opens with whoever is nearest. The test then waits for the wrong person. It isn't the load on the machine, as was thought.
 
+## 0.64 · Faces in the village
+
+**Some spoilers in this section.**
+
+**Change.** New looks for all residents and the ship's crew, Chum and Tibb in Pebblewick, Tolliver, and the supply road. The same protocol and archive, a new tile check. [Status and route](project-status.md#064--faces-in-the-village-chum-tibb-and-the-supply-road--24-december).
+
+**New checks.** Run them from `game/` like the others.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/cast.gd` | Everybody has a look that can be made, no two share a face, no figure is stretched, and hats, hair and beards don't fight |
+| `tests/mayor.gd` | Chum's day, from the hall to his keg and home. Sitting, the rod, the line and the float in the water. That he has things to say to his float by day, and others at night. Tarn meets whoever lands and says it once, but isn't called out of the tavern. The errand, there and back. Who the toll goes to |
+| `tests/tibb.gd`, `tests/tibb_peers.gd` | Where he goes over days, that he is never in anybody's way, that nobody can speak to him, and that he only says what is true just then |
+
+To take pictures: `tests/residents_views.gd` and `tests/tibb_views.gd`. [How somebody's look is written](data-files.md).
+
+**Linux, Godot 4.7.2, isolated saves, with the bar and 0.63 from `main` in it:** 0 failures in 55 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, bar, cast (2,740 checks), mayor, tibb, needs, lighthouse, ember, indoors, roads, toll, tiles and chunking.
+
+**`hands` fails twice, and does so on `main` (0d6b5f4b) too.** Ten people together no longer fit in one message: 1,400 bytes, where the test allows 1,350. The server copes, because works get only the room that is left and take turns. And eight busy works add 0.4 ms to a tick here, where the test allows 0.3. Run side by side, both versions took about the same.
+
+**Looked at in renders** (software drawing): everybody at close range and most of them where they stand, Chum on the pier with Tibb and Tarn, Tolliver at the bar, and eleven places along the road.
+
+**Not tried:** a Mac. How smoothly it runs there with 48 new figures, and how long the first import takes, nobody knows yet.
+
+**The travel map was drawn again.** Its tool still called a function that 0.63 had renamed, and has been mended.
+
 ## The carrier's day
 
 **On Linux, 24 December.** `tests/haul.gd`, 0 failures: four days of the world second by second without a jump, out one day and back the next, his stops within sight of Wenna, Mab and Tolliver, as many passengers in the evening as in the morning, and room for him and a cart 1.6 m wide and 3 m long at every metre of the way, both ways. Asking where he is takes some 2 to 6 microseconds. **Nobody can see him yet.**
@@ -1372,7 +1398,7 @@ balance.gd checks it under `afterwards`: eighteen ways to be mended or raised ar
 
 **A check of its own:** the solid parts of everything that stands within reach of the road were measured against its middle. From the last house of Pebblewick to the fort's gate only a torch at the halfway house, the toll's gateway, torches and bar stand within 6.5 m of it.
 
-**Looked at in real renders** (software drawing): eleven places along it, before and after. **Not tried on a Mac.** The travel map has to be drawn again before this goes to `main`.
+**Looked at in real renders** (software drawing): eleven places along it, before and after. **Not tried on a Mac.**
 
 ## 0.62 · The lighthouse, small needs and the ember
 
