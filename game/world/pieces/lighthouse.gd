@@ -400,6 +400,11 @@ func outside(height: float,walls:=true):
 	terrace()
 	for part in PILES:
 		firewood(part[0],part[1],6.54,7.08,0.0,part[2])
+	# This morning's, not stacked yet, on the corner nearest the chopping block.
+	for i in 9:
+		var lies := Vector3(-5.75+rng.randf_range(-.55,.55),.10+(.17 if i>5 else 0.0),5.85+rng.randf_range(-.45,.45))
+		var along := Vector3.RIGHT.rotated(Vector3.UP,rng.randf()*TAU)*.25
+		billet(lies-along,lies+along,rng.randf_range(.085,.105))
 	if not walls:
 		return
 	hoop(5.4,6.52,0,.72,ROCK,STONE_,180+13.5,540-13.5,7.5,.08)
@@ -704,13 +709,13 @@ func firewood(from: float,to: float,r0: float,r1: float,y: float,high: float,out
 				var turn := a+(rng.randf()-.5)*1.2
 				var poke := rng.randf()*.07*out
 				var middle := y+.10+j*.175
-				bar(spot(turn,r0,middle),spot(turn,r1,middle),thick,thick,tone,WOOD,6)
+				timber(spot(turn,r0,middle),spot(turn,r1,middle),thick,tone)
 				# The cut end, paler.
 				var end := spot(turn,face_r+poke,middle)
 				var side := turned(turn)
 				var cut := Color("cdb084").darkened(rng.randf()*.22)
 				if poke*out>0:
-					bar(spot(turn,face_r-.02*out,middle),end,thick,thick,tone,WOOD,6)
+					timber(spot(turn,face_r-.02*out,middle),end,thick,tone)
 				var n := spot(turn,out)
 				for i in 6:
 					var p := side*Vector3(cos(i*TAU/6),sin(i*TAU/6),0)*thick
@@ -718,6 +723,29 @@ func firewood(from: float,to: float,r0: float,r1: float,y: float,high: float,out
 					for v in ([end,end+q,end+p] if out>0 else [end,end+p,end+q]):
 						corner(v,n,Vector2((v-end).x,(v-end).y)*3.0,cut,PLAIN)
 			a += each
+
+# A round log from a to b, seen from outside. (bar's faces look inward, which
+# doesn't show on a rail, and is how the ironwork came to be so dark.)
+func timber(a: Vector3,b: Vector3,thick: float,tone: Color):
+	var side := Basis.looking_at((b-a).normalized())
+	var length := a.distance_to(b)
+	var lot := rng.randf()*9.0
+	for i in 6:
+		var p := side*Vector3(cos(i*TAU/6),sin(i*TAU/6),0)
+		var q := side*Vector3(cos((i+1)*TAU/6),sin((i+1)*TAU/6),0)
+		face([a+q*thick,a+p*thick,b+p*thick,b+q*thick],[q,p,p,q],[Vector2(0,lot),Vector2(0,lot+.1),Vector2(length,lot+.1),Vector2(length,lot)],shade(tone,.08),WOOD)
+
+# One split log, with both its cut ends.
+func billet(a: Vector3,b: Vector3,thick: float):
+	timber(a,b,thick,shade([OAK_.lightened(.12),DEAL,OAK_][rng.randi()%3],.18))
+	var side := Basis.looking_at((b-a).normalized())
+	for end in [[a,1.0],[b,-1.0]]:
+		var cut := Color("cdb084").darkened(rng.randf()*.22)
+		for i in 6:
+			var p: Vector3 = end[0]+side*Vector3(cos(i*TAU/6),sin(i*TAU/6),0)*thick
+			var q: Vector3 = end[0]+side*Vector3(cos((i+1)*TAU/6),sin((i+1)*TAU/6),0)*thick
+			for v in ([end[0],q,p] if end[1]>0 else [end[0],p,q]):
+				corner(v,side.z*end[1],Vector2.ZERO,cut,PLAIN)
 
 # One barrel of lamp oil, full, and everything that gets put upstairs.
 func store(y: float,_r: float):

@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" path="res://props/buildings/lighthouse.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://bldqxeywyywt" path="res://props/village/bench.tscn" id="3_r3"]
-[ext_resource type="PackedScene" uid="uid://b8le8vwx0aqgq" path="res://props/wood/log_stack.tscn" id="4_r4"]
-[ext_resource type="PackedScene" uid="uid://cig6b6xf6i2bu" path="res://props/wood/stump_a.tscn" id="5_r5"]
+[ext_resource type="PackedScene" uid="uid://cig6b6xf6i2bu" path="res://props/wood/stump_a.tscn" id="4_r4"]
+[ext_resource type="PackedScene" uid="uid://cf7pxgplhdoun" path="res://props/wood/axe_a.tscn" id="5_r5"]
 [ext_resource type="PackedScene" uid="uid://0atsa6jxr21h" path="res://props/goods/barrel_a.tscn" id="6_r6"]
 [ext_resource type="PackedScene" uid="uid://bj4ee6806gw5a" path="res://props/goods/bucket_a.tscn" id="7_r7"]
 [ext_resource type="PackedScene" uid="uid://sqy5jif84ed52" path="res://props/village/drying_line.tscn" id="8_r8"]
@@ -36,20 +36,12 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000
 [node name="LighthouseBench" type="Node3D" parent="Props" unique_id=1495621607 instance=ExtResource("3_r3")]
 transform = Transform3D(-0.93204, 0, 1.11076, 0, 1.45000, 0, -1.11076, 0, -0.93204, 96.40, 32.00, -66.40)
 
-[node name="LighthouseLogs1" type="Node3D" parent="Props" unique_id=735503415 instance=ExtResource("4_r4")]
-transform = Transform3D(0.04362, 0, 1.24924, 0, 1.25000, 0, -1.24924, 0, 0.04362, 114.00, 32.00, -61.20)
+[node name="ChoppingBlock" type="Node3D" parent="Props" unique_id=1819217614 instance=ExtResource("4_r4")]
+transform = Transform3D(0.69282, 0, 0.40000, 0, 0.80000, 0, -0.40000, 0, 0.69282, 100.60, 32.00, -51.80)
 
-[node name="LighthouseLogs2" type="Node3D" parent="Props" unique_id=1968875276 instance=ExtResource("4_r4")]
-transform = Transform3D(-0.04362, 0, 1.24924, 0, 1.25000, 0, -1.24924, 0, -0.04362, 97.70, 32.00, -57.40)
-
-[node name="LighthouseLogs3" type="Node3D" parent="Props" unique_id=304574860 instance=ExtResource("4_r4")]
-transform = Transform3D(0.08720, 0, 1.24696, 0, 1.25000, 0, -1.24696, 0, 0.08720, 97.60, 32.00, -60.60)
-
-[node name="LighthouseLogs4" type="Node3D" parent="Props" unique_id=215635716 instance=ExtResource("4_r4")]
-transform = Transform3D(-0.08720, 0, 1.24696, 0, 1.25000, 0, -1.24696, 0, -0.08720, 95.10, 32.00, -58.60)
-
-[node name="ChoppingBlock" type="Node3D" parent="Props" unique_id=1819217614 instance=ExtResource("5_r5")]
-transform = Transform3D(0.69282, 0, 0.40000, 0, 0.80000, 0, -0.40000, 0, 0.69282, 98.60, 32.00, -50.60)
+[node name="CobbsAxe" type="Node3D" parent="Props" unique_id=634683144 instance=ExtResource("5_r5")]
+transform = Transform3D(0.50714, 0, 1.08757, 0, 1.20000, 0, -1.08757, 0, 0.50714, 100.60, 32.27, -51.80)
+walk_through = true
 
 [node name="BarrelA1" type="Node3D" parent="Props" unique_id=924494332 instance=ExtResource("6_r6")]
 transform = Transform3D(1.12763, 0, 0.41042, 0, 1.20000, 0, -0.41042, 0, 1.12763, 113.60, 32.00, -56.60)

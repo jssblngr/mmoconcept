@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 Healers move from the moonstone to a sun ember, by the creator’s decision. **How they come by one is a secret for players to find out.** It is on [the spoiler page](teachers.md#the-coal-and-the-lighthouse-061), with a [route for the Mac](teachers.md#a-playtest-route), and not on this one.
 
-**Built and tested on Linux, on the branch `claude/lore-ember`, not on `main`.** Version `0.61.0`, protocol 56, archive 17, tile check `24cd92e532f4`. **Host and players update together.** Once 0.61 has saved a traveller, 0.60 can’t open them. Nothing was tried on a Mac.
+**Built and tested on Linux, on the branch `claude/lore-ember`, not on `main`.** Version `0.61.0`, protocol 56, archive 17, tile check `151583b67247`. **Host and players update together.** Once 0.61 has saved a traveller, 0.60 can’t open them. Nothing was tried on a Mac.
 
 | | |
 | --- | --- |

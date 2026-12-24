@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.61.0. The server uses protocol 56 and should report tile check `24cd92e532f4`. Existing saves still work and are kept as archive 17 from then on, so **back up world-data first**: 0.60 and earlier cannot read a traveler saved since 0.61. Keep your world-data folder when updating.
+Update players and host together to 0.61.0. The server uses protocol 56 and should report tile check `151583b67247`. Existing saves still work and are kept as archive 17 from then on, so **back up world-data first**: 0.60 and earlier cannot read a traveler saved since 0.61. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
