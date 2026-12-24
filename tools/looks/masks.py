@@ -348,6 +348,19 @@ def make(n):
     if kind == "thoom":
         # Its darkest blotches looked like cloth.
         skin = np.where((B["head"] > .6) & (hair < .1), 1, skin)
+    if n == "thoom_m":
+        # The hood lying round his neck follows his head a little, and his linen shows in front. Wool stands further
+        # off from the neck, is redder, or bluer. Linen is bluer than hide too, whose dark spots are the least blue of all.
+        wide_ = np.stack([ndimage.gaussian_filter(im[..., i], 4) for i in range(3)], -1)
+        r_, g_, b_ = (wide_[..., i] for i in range(3))
+        off_ = np.hypot(P[..., 0] - .01, P[..., 2] - .005)
+        low_ = (P[..., 1] < 1.195) & (P[..., 1] > .97) & (np.abs(P[..., 0]) < .22) & (P[..., 2] < .13)
+        round_ = low_ & (P[..., 2] > -.085)
+        cloth_ = round_ & ((off_ > .134) | (g_ < .745 * r_) | (b_ > .70 * g_) & ((off_ > .100) & (P[..., 2] > -.04) | (P[..., 1] < 1.165) & (off_ > .072)))
+        cloth_ |= low_ & (P[..., 2] > .02) & (b_ > .80 * g_) | low_ & (P[..., 2] > .062)
+        cloth_ |= low_ & ~round_ & (P[..., 1] < 1.125) & (P[..., 2] > -.17) & (b_ > .70 * g_) & (g_ < .90 * r_) & (wide_ @ LIGHT > .4)
+        neck_ = round_ & ~cloth_ & (P[..., 1] > 1.0) & (off_ < .134) & (B["arm"] < .2)
+        skin = np.where(cloth_, 0, np.where(neck_, 1, skin))
     skin = np.where(keep | ball | white, 0, skin)
     skin = tidy(skin.astype(np.float32), .9) * (1 - np.clip(hair, 0, 1)) * (1 - iris)
     skin = np.where(ball | white, 0, skin)
