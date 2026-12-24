@@ -4,7 +4,8 @@
 # Each shot is name:metres:hour:moon[:zoom[:view[:aside[:floor]]]]. The metres are
 # north from the middle of the room, less than nothing toward the south door.
 # at=cedarhearth, at=rostock or at=mayor goes to another house; torch lights one.
-# sky=winter,storm,30 is a month or season, a weather and centimetres of snow.
+# sky=winter,storm,30 is a month or season, a weather and centimetres of snow, and
+# flash is the height of a flash of lightning.
 extends SceneTree
 
 const HOUSES := {"mayor":[Vector2(1424,3982),0.0],"pebblewick":[Vector2(1474,3978),15.0],"cedarhearth":[Vector2(3847.5,6751),-6.0],"rostock":[Vector2(5498,4207),-8.0]}
@@ -19,6 +20,7 @@ func run():
 	var size := Vector2i(1280,720)
 	var bare := false
 	var torch := false
+	var flash := false
 	var sky := PackedStringArray()
 	var house_at: Array = HOUSES.pebblewick
 	for arg in OS.get_cmdline_user_args():
@@ -32,6 +34,8 @@ func run():
 			sky = arg.trim_prefix("sky=").split(",")
 		elif arg=="bare":
 			bare = true
+		elif arg=="flash":
+			flash = true
 		elif arg=="torch":
 			torch = true
 		elif ":" in arg:
@@ -73,8 +77,17 @@ func run():
 				house._process(1.0)
 			for k in 8:
 				scene.lamps.advance(scene.clock.hour,scene.hero.position,.25)
+		if flash:
+			# Held at its height: a slow renderer would miss it.
+			scene.set_process(false)
+			scene.skies._bolt = {"age":preload("res://thunder.gd").SWELLS,"far":100.0}
+			scene.skies.lightning(0.0,at)
+			scene.light.show_hour(scene.clock.hour)
+			await process_frame
+			await process_frame
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(out.path_join(shot[0]+".png"))
+		scene.set_process(true)
 		print("Rendered %s, %.1f m, hidden %.2f" % [shot[0],float(shot[1]),scene.stream.housed()])
 	quit(0)
 

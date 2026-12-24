@@ -238,11 +238,18 @@ func close_in(p: Vector2):
 	curtain.material_override.set_shader_parameter("ajar",open)
 	curtain.material_override.set_shader_parameter("feet",climbed()/unit)
 	shafts.material_override.set_shader_parameter("amount",amount)
+	shafts.material_override.set_shader_parameter("bolt",bolt())
 	clear_view(amount>=1.0)
 	if amount>0:
 		stream.house = self
 	elif is_same(stream.house,self):
 		stream.house = null
+
+# How much of a flash of lightning is at the windows (skies.gd).
+func bolt() -> float:
+	var coast = stream.get("coast") if stream else null
+	var skies = coast.get("skies") if coast else null
+	return skies.flash if skies else 0.0
 
 # Once the dark is whole, whatever stands outside is taken away as well: a
 # tree or a torch between the eye and the room would be a black shape on it.

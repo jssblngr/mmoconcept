@@ -87,7 +87,7 @@ You can also type `/share Name`, `/unshare Name`, `/sense Name`, `/friend Name`,
 
 The same pages open from the buttons at the lower right. Only one is open at a time. Press its key again, or Escape, to close it.
 
-**System** (Esc, or the cog at the lower right) has two pages. **Settings** holds sound, volume, full screen, the camera angle and the frame rate readout, and the ways out: back to your travelers, or quit. Your choices are kept on your computer. **Keys** lists every key. Grey ones do nothing where you are, solo or online. The world goes on while it is open.
+**System** (Esc, or the cog at the lower right) has two pages. **Settings** holds sound, volume, full screen, the camera angle, the frame rate readout and lightning flashes, and the ways out: back to your travelers, or quit. Your choices are kept on your computer. **Keys** lists every key. Grey ones do nothing where you are, solo or online. The world goes on while it is open.
 
 Finding your way
 ----------------
@@ -149,6 +149,8 @@ Seasons and weather
 The seasons turn, and everyone shares the same weather. A season lasts nearly six of your days.
 
 - **Rain** is hard on a torch. It gives less light, goes out sooner or later, and may take a few tries to light again. Any roof keeps the rain off, a tent or a porch as much as a house. Snow does it no harm.
+- **Puddles** splash, and that is all they do.
+- **Thunder** comes with some summer storms. Lightning won't hurt you. If flashing light troubles you, open **System** (Esc) and turn **Lightning flashes** off. You will still hear the thunder.
 - **Snow** falls in the north in winter. It slows you, and you slide a little when you stop. Steep slopes get too slippery to climb, so look for a way round. Roads stay open.
 - **Where people walk, it packs down.** Following somebody's path is quicker than making your own.
 - **Ice** carries you only where a whole lake has frozen over. You start slowly and stop very slowly.

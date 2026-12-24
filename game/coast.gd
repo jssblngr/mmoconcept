@@ -743,6 +743,10 @@ func set_readout(on: bool):
 	debug = on
 	keep_setting("readout",on)
 
+func set_lightning(on: bool):
+	skies.flashes = on
+	keep_setting("lightning",on)
+
 # A game shown inside the editor's own window cannot fill the screen.
 func may_fill_screen() -> bool:
 	return not Engine.is_embedded_in_editor()
@@ -767,6 +771,8 @@ func recall_settings():
 	file.load(Profile.FILE)
 	view_index = maxi(0,VIEWS.find(file.get_value("picture","view",VIEWS[view_index])))
 	debug = str(file.get_value("picture","readout",false))=="true"
+	if skies:
+		skies.flashes = str(file.get_value("picture","lightning",true))!="false"
 	if str(file.get_value("picture","full_screen",false))=="true" and may_fill_screen():
 		get_window().mode = Window.MODE_FULLSCREEN
 

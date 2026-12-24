@@ -1374,6 +1374,25 @@ All of that was run again after 0.58.1 was merged in.
 
 **Change.** From inside a tavern, the mayor's house or the Marigold nothing outside is seen, and daylight falls in at the windows. A sunset before bed aboard, and newcomers land at the world's own hour. [Status](project-status.md#inside-the-outside-is-hidden--24-december) · [How it works](workshop.md#indoors).
 
+### Puddles and summer thunder (0.59.2)
+
+**Linux, Godot 4.7.2, isolated saves.** Version 0.59.2, protocol 53, tile check still `d7baca502e52`.
+
+| Suite | Result |
+| --- | --- |
+| `tests/thunder.gd` (new) | Pass. In 40 made-up summers 265 of 581 storms had thunder, about ten world hours each, and no other season had any. Two people together see the same strikes. No two flashes are within 5.5 seconds, and each brightens once and fades once. The sound comes when it has had time to. Switched off, it thunders and never flashes. None in a cellar, under rock or at sea. Puddles are drawn and stepped in by the same sums, none lie under a roof, and nobody is slowed |
+@@REST@@
+
+With thunder let into every season, left out of the message, let into the cellar, strikes let closer together, the switch ignored, roofs ignored and one number of the puddles changed on one side only, the new suite fails on each.
+
+@@COST@@
+
+**Looked at in real renders** (software drawing): the farm road and the village green in rain, half dry, nearly dry, in sun and by moonlight. Lightning by day and night outdoors, in the tavern, the mayor's study and the cellar. The puddles took four tries: none at all, tar, too white in the sun, then this. The first flash turned midnight into noon and is now less than half as strong.
+
+**The sounds have only been measured,** not heard: length, loudness, and that enough of the thunder lies above 100 hertz for a laptop's speakers.
+
+**Needs the Mac.** How thunder and splashes sound, how a flash feels in motion, and the frame rate in a thunderstorm on the farm road.
+
 ### Snow and rain stop at a roof (0.59.1)
 
 **Linux, Godot 4.7.2, isolated saves, with 0.59.0 merged in.** Version 0.59.1, protocol 52, tile check `d7baca502e52`. A rebake changed 23 of 951 tiles, each with a roof on it.

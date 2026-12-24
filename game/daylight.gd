@@ -72,6 +72,7 @@ var weather                # skies.gd, in a scene that has any
 var _clock := STEP
 var _shown := Vector4(-1,-1,-1,-1)
 var _under := Vector4(-1,0,0,0)
+var _lit := 0.0
 
 # Still scenes (the studio, the prop shelf) only want the lamp at CALM.
 static func build(parent: Node, camera: Camera3D) -> DirectionalLight3D:
@@ -182,6 +183,21 @@ static func clouded(out: Dictionary,cover: float,shade: float,falls: float,white
 	out.far = out.far*pow(minf(far/out.far,1.0),thick)
 	return out
 
+# A flash of lightning (thunder.gd), 0 to 1. It comes from the sky, so a roof
+# lets it in at the windows only, and rock not at all.
+const BOLT := ["bccbff",.34,.13]
+static func struck(out: Dictionary,flash: float) -> Dictionary:
+	if flash<=0:
+		return out
+	var white := Color(BOLT[0])
+	out.light = out.light.lerp(white,flash*.85)
+	out.energy += BOLT[1]*flash
+	out.fill = out.fill.lerp(white,flash*.6)
+	out.fill_energy += BOLT[2]*flash
+	out.haze = out.haze.lerp(white,flash*.42)
+	out.zenith = out.zenith.lerp(white,flash*.42)
+	return out
+
 static func angle(h: float,age := Clock.FULL) -> Vector3:
 	var night := h<SUN_UP or h>=SUN_DOWN
 	return track(MOON,Clock.moon_angle(h,age)) if night else track(SUN,h)
@@ -205,6 +221,8 @@ func advance(h: float,dt: float):
 func same() -> bool:
 	if weather and (sky_now()-_under).abs()[(sky_now()-_under).abs().max_axis_index()]>.006:
 		return false
+	if weather and absf(weather.flash-_lit)>.008:
+		return false
 	return absf(moon-_shown.x)<.02 and absf(shelter-_shown.y)<.004 and absf(back-_shown.z)<.02 and absf(housed-_shown.w)<.004
 
 func sky_now() -> Vector4:
@@ -222,6 +240,8 @@ func show_hour(h: float):
 	now = clouded(now,_under.x,_under.y*(weather.DARK if weather else 0.0),_under.z*(1.0-housed),_under.w)
 	if weather:
 		weather.cast(now.sun_part)
+		_lit = weather.flash
+		now = struck(now,_lit)
 	# What the sky gives to the first steps of a cave (art/cave.gdshader).
 	var fill: Color = now.fill.srgb_to_linear()*now.fill_energy+now.light.srgb_to_linear()*now.energy*.35
 	now = beneath(inside(now,housed),shelter)

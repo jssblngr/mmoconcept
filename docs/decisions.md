@@ -801,10 +801,14 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 - **Boxes written by hand, not worked out from the models.** Measuring each roof triangle by triangle would call every eave and branch a shelter. A test measures them instead, and asks for a line when a new prop has room underneath.
 - **It is always fair at sea.** Newcomers are promised a sunset. The world's weather meets them at the pier.
 
-**Idea, not built (creator, 24 December).** "What if rain added some random mud puddles in some places?" And "lightning flashes and thunder for some summer storm systems". Proposed answer:
+**Puddles and summer thunder (creator, 24 December).** "What if rain added some random mud puddles in some places?" And "lightning flashes and thunder for some summer storm systems". The answer, agreed before it was built:
 
-- **Puddles** in the same places for everyone, mostly in road ruts and hollows, filling as it rains and drying after. 0.59 already draws some, but they look like dark stains. Looks and a splash underfoot only, at first. They would not slow anybody.
-- **Thunder** in some summer storms, not all. Everyone sees the same flash, worked out from the shared clock, and thunder follows by distance. It would show at the windows indoors. Lightning hurts nobody. Flashes are soft and single, with a setting to turn them off, because flashing light can harm some players.
+- **Puddles** in the same places for everyone, mostly in road ruts and hollows, filling as it rains and drying after. 0.59 already drew some, but they looked like dark stains. Looks and a splash underfoot only. They slow nobody.
+- **Thunder** in some summer storms, not all. Everyone sees the same flash, worked out from the shared clock, and thunder follows by distance. It shows at the windows indoors. Lightning hurts nobody. Flashes are soft and single, with a setting to turn them off, because flashing light can harm some players.
+- **They show more sky than real puddles would (prototype tuning).** Seen from so high up, true water is nearly black, and looked like tar.
+- **A flash stays under half of daylight (prototype tuning).** The first try turned midnight into noon. The nearest strike now gives a blue dusk for a moment, and most are fainter.
+- **No bolt is drawn in the sky.** The camera looks down, so it would hardly ever be seen.
+- **Thunder needed the server, puddles did not.** Which storms have it follows from the number the server keeps to itself. That one byte is why host and players update together again.
 
 **To decide.** Whether a first landing at midnight is worth having. If not, the gentlest fix is more light on the pier, not another clock.
 

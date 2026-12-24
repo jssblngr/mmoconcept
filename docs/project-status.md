@@ -56,7 +56,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 After seeing snow on the tavern's tables: "Fix the snow falling inside buildings and other things (tents, etc)".
 
-**A trial on the branch `claude/gifted-keller-m4knbi`, not on `main`.** It has everything in 0.59.0 from `main`. Version `0.59.1`, protocol 52, archive still 15, tile check `d7baca502e52`. **Host and players update together.** Saves don't change.
+Then: "what if rain added some random mud puddles in some places? also lightning flashes and thunder for some summer storm systems?"
+
+**A trial on the branch `claude/gifted-keller-m4knbi`, not on `main`.** It has everything in 0.59.0 from `main`. Version `0.59.2`, protocol 53, archive still 15, tile check `d7baca502e52`. **Host and players update together.** Saves don't change.
 
 | First steps on deck | The end of the day |
 | --- | --- |
@@ -65,6 +67,18 @@ After seeing snow on the tavern's tables: "Fix the snow falling inside buildings
 | ![Cellar](art/indoors/cellar.jpg) | ![Before](art/indoors/cellar_before.jpg) |
 
 Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar](art/indoors/cellar.mp4) · [the sunset](art/indoors/sunset.mp4) · [in and out of the tavern](art/indoors/walk.mp4).
+
+**Puddles and summer thunder**
+
+![Rain on the farm road, sun after it, and lightning by night outside and in the tavern](art/indoors/thunder.jpg)
+
+- **Rain leaves puddles** in the roads above all, a few between the cobbles and on the grass. They fill from the deepest spot outward, mirror the sky, and shrink as the ground dries. They lie in the same places for everyone, every time. None under a roof.
+- **They splash underfoot,** for you, others and creatures, with a sound of their own. They slow nobody.
+- **Some summer storms are thunderstorms,** a bit under half. That is about one a day of real time through the summer, with roughly 40 minutes of thunder in it. The server decides which.
+- **Everyone sees the same lightning,** and hears it three seconds later for each kilometre. Close by it cracks, far off it only rolls. It hurts nobody.
+- **Indoors it shows at the windows,** and the thunder is quieter. In a cave or a cellar there is no light and little sound. There is none on the crossing.
+- **Flashes are soft and single,** never two within five seconds, because flashing light can bring on a seizure in some people. **System → Lightning flashes** turns them off and leaves the thunder.
+- **To try it,** the solo weather panel (**W**) has a new sky, *Thunder*, and wets the ground at once.
 
 **Snow and rain stop at a roof**
 
@@ -95,7 +109,7 @@ Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar]
 
 **The taverns** are as before: a few steps of street show at each door, daylight falls in at the dormers, and the hearth and candles burn for whoever is inside.
 
-**Mac playtest route (about 15 minutes, solo).** **F3** shows position and frame rate.
+**Mac playtest route (about 20 minutes, solo).** **F3** shows position and frame rate.
 1. In GitHub Desktop fetch, then choose the branch `claude/gifted-keller-m4knbi`. Open Godot, let the import finish and press **F5**.
 2. **The mayor's house** at (1424, 3982). Walk in from the south, go down to the cellar, then up to the study. Does the house still seem to move?
 3. Press **N** to sail again. It doesn't touch your purse. Play it through from the bunk, or press **N** aboard to skip to the next part.
@@ -104,9 +118,10 @@ Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar]
 6. Clear the rats, report to the captain, press *Thank you, Captain* and watch. Too long, too short, or right?
 7. Sleep, and go ashore. Note the hour. Try it again with the clock at night (**T** ashore moves it on).
 8. **The snow.** Press **W**, then *Ruknee · winter*, *30 cm*, *Storm*, *Cedarhearth*. Go into the tavern at (3848, 6751) and stand on its porch. The market stall is at (3878, 6735). The logging camp's tents are 1 km southeast, at (4638, 6176).
-9. Note the frame rate in the cellar, in the mess, at the sunset and in that storm.
+9. **Puddles and thunder.** Press **W**, then *Rooster · summer*, *Thunder*, *Midnight*. Walk the farm road at (1440, 3876) through the puddles, then into the tavern at (1474, 3978) and down to the mayor's cellar. Try **System → Lightning flashes** off. Then **W**, *Fair*, and see the puddles in the sun.
+10. Note the frame rate in the cellar, in the mess, at the sunset, and in both storms.
 
-**To judge.** Is it too dark below deck? Is the light on the floor enough of a sign of the sea? Do the captain's four lines suit the captain? The picture shown while they sleep still has a golden evening in it, whatever hour they wake to. Is arriving at midnight a good first look at Pebblewick, or should new travellers be spared it? Does the bare ground under a tent look natural, or too neatly cut?
+**To judge.** Is it too dark below deck? Is the light on the floor enough of a sign of the sea? Do the captain's four lines suit the captain? The picture shown while they sleep still has a golden evening in it, whatever hour they wake to. Is arriving at midnight a good first look at Pebblewick, or should new travellers be spared it? Does the bare ground under a tent look natural, or too neatly cut? Are the puddles too many or too few, and do they look like water at your screen's size? Is the lightning strong enough to feel, and gentle enough to live with? Does the thunder sound like thunder on the Mac's own speakers?
 
 **Not tested here.** How any of it feels or sounds, and the M1 Air's frame rate. [Why](decisions.md#inside-the-outside-is-hidden) · [How it works](workshop.md#indoors) · [Checks](playtesting.md#inside-the-outside-is-hidden)
 

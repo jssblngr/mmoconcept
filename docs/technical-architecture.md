@@ -332,7 +332,7 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 | [weather.gdshaderinc](../game/art/weather.gdshaderinc) | The same sums for every shader |
 | [forecast.gd](../game/forecast.gd) | The W panel. Built only in solo play |
 
-**The server works it out, clients are told.** The server draws a random number once and keeps it in `weather.json` in world-data. All weather follows from that number and the day, so a restart finds the same storm. The number is never sent, because it foretells every storm. `S_WEATHER` is 63 bytes, on arrival and every two seconds. A client takes the rounded values as they are, and so does the server, so prediction walks through exactly the server's snow. Solo play runs the same code itself.
+**The server works it out, clients are told.** The server draws a random number once and keeps it in `weather.json` in world-data. All weather follows from that number and the day, so a restart finds the same storm. The number is never sent, because it foretells every storm. `S_WEATHER` is 64 bytes (63 before 0.59.2), on arrival and every two seconds. A client takes the rounded values as they are, and so does the server, so prediction walks through exactly the server's snow. Solo play runs the same code itself.
 
 **One number for cold.** `coldness(place, height)` grows northward and uphill. Snow, drifts on lakes and ice are kept for eight coldnesses, two degrees apart, and any place reads between them. That is 24 numbers for the whole world. `COLDER` is written twice, in weather.gd and in the shader, and `tests/weather.gd` fails if they differ.
 
@@ -352,7 +352,17 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 
 **Haze on glowing things.** Rain and snow bring the haze up close. The renderer lays it over a whole card, clear parts too, so a surface that adds its light (flames, sparks, water) lays its own through [mist.gdshaderinc](../game/art/mist.gdshaderinc). Without it a campfire in a snowstorm was a white square. `tests/weather.gd` checks that new ones do the same.
 
-**Arguments** for solo play and a development server: `season=winter` or `season=wolf`, `weather=clear|fair|cloudy|drizzle|storm`, `snow=30` and `cold=8`. A production server ignores the last three, and nothing sent over the network can set any of them.
+**Arguments** for solo play and a development server: `season=winter` or `season=wolf`, `weather=clear|fair|cloudy|drizzle|storm|thunder`, `snow=30` and `cold=8`. A production server ignores the last three, and nothing sent over the network can set any of them.
+
+## 0.59.2 · Puddles and thunder
+
+Protocol 53, archive still 15, no tile changed. `S_WEATHER` ends with one more byte, how thundery it is.
+
+- **Which storms.** `storm_in()` in [weather.gd](../game/weather.gd) marks some of the stronger summer storms, and `sky()` lets the thunder come and go in them by the hour. Clients are told only the present moment.
+- **Which strikes.** [thunder.gd](../game/thunder.gd) cuts the shared clock into stretches of 11 seconds. Each has at most one strike, in its first half, so no two are within 5.5 seconds. Moment and place come from a public sum of the stretch's number. Clients agree without a message, and nothing is given away about later storms. Places repeat every 3 km, so there is always one within hearing.
+- **The flash.** `skies.flash` is one swell and one fading. `daylight.gd` `struck()` adds it to the sky's light before a roof or rock takes its share. [shafts.gdshader](../game/world/pieces/shafts.gdshader) lets it in at every window, whichever way the sun stands. `picture/lightning` in the profile turns it off.
+- **Puddles.** `puddle_bed` and `puddle_edge` are written twice, in [weather.gdshaderinc](../game/art/weather.gdshaderinc) for the ground and in [skies.gd](../game/skies.gd) for feet, and `tests/thunder.gd` fails if they differ. They use the whole-number pattern the cloud shadows do, so a card and the code agree. The mirror is the sky's own colours (`mirrored_sky`), not the screen read back.
+- **Splashes.** One MultiMesh of 48, moved in [splash.gdshader](../game/art/splash.gdshader), laid by the same strides that leave prints in snow.
 
 ## 0.59.1 · What stands under a roof
 

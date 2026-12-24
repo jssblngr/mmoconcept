@@ -262,12 +262,32 @@ void fragment() {
 	// Rain darkens the ground and stands in its hollows.
 	float soak = sky * year_state.w * (1. - water) * smoothstep(.45, .8, facing.y);
 	if (soak > .01) {
-		float puddle = smoothstep(.56, .66, hollow + .10 * (share[1] + share[2]) + .06 * soak) * smoothstep(.35, .9, soak) * smoothstep(.93, .985, facing.y) * step(snow, .5);
-		color *= mix(1., mix(.76, .58, puddle), soak);
-		rough = mix(rough, mix(.62, .22, puddle), soak);
-		shine = mix(shine, mix(.32, .5, puddle), soak);
+		// Puddles in the tracks above all, some between the setts, few on turf.
+		float deep = puddle_bed(world.xz) + fray.x * .035 + clamp((.20 - dot(color, vec3(.33))) * .25, -.03, .03);
+		float edge = puddle_edge(year_state.w) + .035 * share[2] + .12 * share[0] + share[3] + share[5];
+		float flat_ = smoothstep(.972, .988, facing.y) * sky * (1. - smoothstep(.02, .2, water)) * step(snow, .5);
+		float mud = smoothstep(edge - .075, edge, deep) * flat_;
+		float puddle = smoothstep(edge, edge + .016, deep) * flat_;
+		color *= mix(1., .76, soak) * mix(1., .70, mud);
+		rough = mix(rough, .62, soak);
+		shine = mix(shine, .32, soak);
 		float struck = sky_state.y > .02 && span < .05 ? drips(world.xz, sky_state.y) : 0.;
-		EMISSION = (air_haze * puddle * .16 * soak + air_dim * struck * mix(.10, .22, puddle)) * dim;
+		EMISSION = air_dim * struck * .10 * soak * dim;
+		if (puddle > .01) {
+			// Brown water with the sky in it.
+			vec3 from = normalize(world - CAMERA_POSITION_WORLD);
+			vec3 up = leaning(wave_slopes(world.xz, vec2(0., .05 + .22 * sky_state.y), span));
+			// Far more of it than real water would show from so high up, or it
+			// looks like tar.
+			float sent = .36 + .5 * mirror(up, from, 0.);
+			vec3 sky_ = pow(clamp(mirrored_sky(reflect(from, up), 2.), vec3(0.), vec3(.80)), vec3(2.2));
+			sky_ = mix(vec3(dot(sky_, vec3(.3, .6, .1))), sky_, .62) * vec3(1.06, 1., .90);
+			float down = clamp((deep - edge) * 9., 0., 1.);
+			color = mix(color, mix(color * .85, vec3(.19, .140, .085), down * .75) * (1. - sent * .6), puddle);
+			EMISSION = mix(EMISSION, (sky_ * sent * 1.15 + air_dim * struck * .30) * dim, puddle);
+			rough = mix(rough, .16, puddle);
+			shine = mix(shine, .5, puddle);
+		}
 	}
 	pools *= share[0];
 	if (pools > .01) {

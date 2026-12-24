@@ -7,6 +7,7 @@ uniform vec2 inside;       // half the room
 uniform float amount = 0.;
 uniform float gain = .2;
 uniform vec2 sway = vec2(0.);
+uniform float bolt = 0.;   // a flash of lightning: it looks in at every window
 global uniform vec3 air_toward;
 global uniform vec3 air_lamp;
 varying vec3 at;
@@ -16,8 +17,10 @@ void vertex() {
 	vec3 way = -normalize(inverse(mat3(MODEL_MATRIX)) * air_toward + vec3(sway.x, 0., sway.y));
 	bool side = UV2.y > .5;
 	vec3 inward = side ? vec3(-sign(VERTEX.x), 0., 0.) : vec3(0., 0., -sign(VERTEX.z));
+	float lit = smoothstep(0., .12, bolt);
+	way = normalize(mix(way, vec3(inward.x * .72, -.62, inward.z * .72), lit));
 	float faces = dot(way, inward);
-	strength = smoothstep(.05, .45, faces);
+	strength = smoothstep(.05, .45, faces) * (1. + 2.6 * bolt);
 	float run = VERTEX.y / max(-way.y, .05);
 	run = min(run, (sign(way.x) * inside.x - VERTEX.x) / (abs(way.x) < .001 ? .001 : way.x));
 	run = min(run, (sign(way.z) * inside.y - VERTEX.z) / (abs(way.z) < .001 ? .001 : way.z));
