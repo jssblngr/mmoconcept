@@ -221,7 +221,10 @@ def drawn(g, to, gap=.025, width=.038, inset=.002, tie=.012, lift=None, strips=(
         if not g.full: m = ~((np.abs(az) > 55) & (np.abs(az) < 113) & (r > .112 * s)); az, r = az[m], r[m]          # the hair before his ears is short
         P = g.at(az, r); dist = np.linalg.norm(P - goal, axis=1)
         def go(p, az_, rho, d, N):
-            f = unit(goal - p); f[:, 1] -= sag * np.minimum(np.linalg.norm(goal - p, axis=1) / (.1 * s), 1.); return f
+            f = unit(goal - p); f[:, 1] -= sag * np.minimum(np.linalg.norm(goal - p, axis=1) / (.1 * s), 1.)
+            # From the brow it goes back over the crown, not round it.
+            over = step(.055, -.02, (p[:, 2] - g.h.C[2]) / s) * step(76, 40, np.abs(az_)) * float(abs(to[0]) > 150); over = over[:, None]
+            return f * (1 - over) + np.stack([-(p[:, 0] - g.h.C[0]) / s * 2.5, 0 * d, 0 * d + 1.], -1) * over
         # As far as the tie and no further: length along the head, not through it.
         paths = g.comb_out(az, r, go, np.minimum(dist * 1.02 + (dist / (.18 * s)) ** 3 * .10 * s, .36 * s), steps=22, keep=.12)
         paths = [stop(g, q, goal, tie * s) for q in paths]
@@ -285,22 +288,24 @@ def coils(g):
         g.card(P + N * (g.rng.uniform(-.006, .002) - .010 * (1 - edge)) * s, unit(N + g.rng.normal(0, .50, 3)), unit(g.rng.normal(0, 1, 3)), sz, sz, "coil", shade=g.rng.uniform(.98, 1.14), bend=.16, sway=.22)
 
 
-def locs(g, length=.36, n_gap=.0365):
+def locs(g, length=.36, n_gap=.0385):
     """Rope locs to the shoulder blades, a few with a bead."""
     s = g.size; under(g, shade=.8); line = lambda a: g.line(a) / s
     g.form(lift=lambda A, R: .010 + .010 * step(.02, .10, R), cling=.24, clear=.021)
     pts = np.array(g.roots(n_gap * s, inset=.006 * s, jitter=.2))
     if not g.full:        # and a row along the edge of a bald crown, lying over the rest
         a, r = ring(g, n_gap * .92, lambda q: float(g.top_line(q)) + .010); near = np.min(np.linalg.norm(g.spot(pts[:, 0], pts[:, 1])[:, None] - g.spot(a, r)[None], axis=2), 1); pts = np.vstack([pts[near > n_gap * .7 * s], np.stack([a, r], -1)[::-1]])
-    n = len(pts)
+    else:                 # and the parting, brow to crown, each falling to its own side over the rest
+        z = np.repeat(np.linspace(-(line(0.) - .010), .052, 7), 2); x = np.tile([1., -1.], 7) * .005 + g.rng.normal(0, .001, 14); pts = np.vstack([pts, np.stack([np.degrees(np.arctan2(x, -z)), np.hypot(x, z) * s], -1)])
+    n = len(pts); parting = 14 if g.full else 0
     for j, k in enumerate(np.array_split(np.arange(n), 5)):
-        az, r = pts[k].T; side = np.sign(az) * (np.abs(az) < 150); off = -.012 + .0036 * j
+        az, r = pts[k].T; side = np.sign(az) * ((np.abs(az) < 150) | (k >= n - parting)); off = -.012 + .0036 * j
         L = (length + g.rng.normal(0, .02, len(az)) - np.maximum(r / s - .03, 0) * .7) * s
         for q in g.comb_out(az, r, fall(g, side, wander=.18, before=.30, over=.9), L, steps=26, keep=.7):
             P = g.at(q[:, 0], q[:, 1]); N = g.frame(q[:, 0], q[:, 1])[1]; d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); inner = np.minimum(q[:, 1], DEEP - .003)
             sk = np.linalg.norm(P - g.h.solid(q[:, 0], inner, sample(g.r, q[:, 0], inner)), axis=1)
             up = step(0, .030 * s, d); P = P + N * ((-sk + .003 * s) * (1 - up) + off * s * up)[:, None]; rad = g.rng.uniform(.0070, .0088) * s
-            g.tube(P, ([0, .06, .9, 1.], [rad * .8, rad, rad * .95, rad * .45]), "loc", sides=4, segs=7, normal=N, even=False, every=.30 * s, begin=g.rng.random() * .4, shade=(.90 + .03 * j) * g.rng.uniform(.92, 1.08), sway=.8)
+            g.tube(P, ([0, .06, .9, 1.], [rad * .8, rad, rad * .95, rad * .45]), "loc", sides=4, segs=6 if g.full else 7, normal=N, even=False, every=.30 * s, begin=g.rng.random() * .4, shade=(.90 + .03 * j) * g.rng.uniform(.92, 1.08), sway=.8)
             if j > 2 and g.rng.random() < .22:
                 m = int(len(P) * g.rng.uniform(.62, .80)); binding(g, P[m], P[m + 1] - P[m - 1], rad * 1.3, .016 * s, "bead", sides=6)
 
@@ -320,8 +325,8 @@ def two_plaits(g, length=.36):
     s = g.size; under(g)
     for side in (1., -1.):
         to = (side * 118, .172); goal = drawn(g, to, keep=lambda a, r, side=side: a * side > 1.5 and abs(a) < 178, rows=((1., 0.), (.55, -.002)), slack=0.)
-        # The parting: hair that grows along it is drawn down to the same plait.
-        z = np.linspace(-(g.line(0.) / s - .002), .205, 13); az = np.degrees(np.arctan2(np.full(13, side * .0025), -z)); r = np.hypot(.0025, z) * s; P = g.at(az, r); dist = np.linalg.norm(P - goal, axis=1)
+        # The parting (on a Zo, only below the bare crown): hair that grows along it is drawn down to the same plait.
+        z = np.linspace(-(g.line(0.) / s - .002) if g.full else float(g.top_line(178.)) + .003, .205, 13); az = np.degrees(np.arctan2(np.full(13, side * .0025), -z)); r = np.hypot(.0025, z) * s; P = g.at(az, r); dist = np.linalg.norm(P - goal, axis=1)
         paths = g.comb_out(az, r, lambda p, a, rho, d, N: unit(goal - p) + np.array([side * .8, 0, 0]) * (1 - step(.02, .08, rho / s))[:, None], np.minimum(dist * 1.35, .30 * s), steps=22, keep=.3); paths = [stop(g, q, goal, .012 * s) for q in paths]
         g.layer(paths, .038, ["slick"], off=.0012, segs=7, wide=3, tilt=.05 * side, bulge=.015, shade=.98, emerge=.012, meet=1.6, sway=0., early=0., hold=.001, cover=(.045, 1.))
         n = g.out(to[0], to[1] * s)[0]

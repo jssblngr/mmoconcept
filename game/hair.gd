@@ -44,7 +44,7 @@ const STYLES := {
 # Each figure's own hair colour, as its painting has it: what tint gives "as painted".
 const NATURAL := {
 	"human_m": Color("583f2d"), "human_f": Color("4a3a2e"), "elf_m": Color("a3917f"), "elf_f": Color("a89a90"),
-	"dwarf_m": Color("98562e"), "dwarf_f": Color("6d402c"), "halfling_m": Color("774a2c"), "halfling_f": Color("5d402a"),
+	"dwarf_m": Color("955832"), "dwarf_f": Color("6d402c"), "halfling_m": Color("774a2c"), "halfling_f": Color("5d402a"),
 	"zo_m": Color("412f23"), "zo_f": Color("45362a"), "thoom_m": Color("a9564c"), "thoom_f": Color("a9564c"),
 }
 

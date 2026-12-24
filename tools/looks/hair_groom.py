@@ -451,7 +451,7 @@ class Groom:
             p0, p1 = self.spot(a0, r0), self.spot(a1, r1); long_ = np.linalg.norm(p1 - p0)
             u0 = run % 1; u1 = u0 + long_ / span; run += long_ / span
             if u1 > 1: u0, u1, run = 0., long_ / span, long_ / span
-            if (where is not None and not where(m)) or (not self.full and abs(m) < 48): continue
+            if (where is not None and not where(m)) or (not self.full and (abs(m) < 48 or self.line(m) < float(self.top_line(m)) + .014)): continue
             n = len(V)
             for a, r, u in ((a0, r0, u0), (a1, r1, u1)):
                 for v in (0., .5, 1.):
@@ -601,8 +601,13 @@ class Groom:
         lift = np.maximum(rad - flat, 0)
         r2 = np.minimum(rho, .200 * s + (rho - .200 * s).clip(0) * .10)
         base = sample(self.r, az, np.clip(r2, 0, DEEP - .002))
-        near = self.h.solid(az, r2, base + np.minimum(lift, .004 + lift * .12))
-        return near - V
+        base = base * (1 - .70 * step(.185, .212, rho))          # whatever hangs goes inside the neck
+        # The close dark layer goes down furthest, so the strands still lie over it.
+        near = self.h.solid(az, r2, base + np.where(lift < .0045, lift * .30, .0034 + (lift - .0045) * .10))
+        # Behind the ears no one sees in: there it goes right inside the skull, clear of the tightest cloth.
+        edge = -.040 if self.body == "halfling_f" else 0.          # her hood sits far back
+        gone = step(edge, edge + .030, near[:, 2] - self.h.C[2])[:, None]
+        return near * (1 - gone) + self.h.solid(az, r2, base - .007) * gone - V
 
 
 def write_piece(h, V, T, N, U, W, col, tuck, path):

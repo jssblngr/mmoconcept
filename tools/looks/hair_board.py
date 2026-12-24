@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent; GAME = HERE.parents[1] / "game"
 text = (GAME / "hair.gd").read_text()
 STYLES = {int(a): (b, re.findall(r'"(\w+)"', c)) for a, b, c in re.findall(r'^\t(\d+): \{"title": "([^"]+)".*?"bodies": \[([^\]]*)\]', text, re.M)}
 NATURAL = dict(re.findall(r'"(\w+)": Color\("(\w+)"\)', text))
-VIEWS = {"front": dict(turn=180), "three": dict(turn=213, pitch=2), "side": dict(turn=272, pitch=3), "rear": dict(turn=318, pitch=6), "back": dict(turn=0, pitch=6), "above": dict(turn=180, pitch=52)}
+VIEWS = {"front": dict(turn=180), "three": dict(turn=213, pitch=2), "side": dict(turn=272, pitch=3), "rear": dict(turn=318, pitch=6), "back": dict(turn=0, pitch=6), "above": dict(turn=205, pitch=50)}
 
 
 def font(size):
@@ -49,4 +49,4 @@ if __name__ == "__main__":
     parts = [board(b, [int(x) for x in n.styles.split(",") if x], n.views.split(","), n.cell, n.across, n.tint, n.title) for b in n.bodies.split(",")]
     o = Image.new("RGB", (max(p.width for p in parts), sum(p.height for p in parts))); y = 0
     for p in parts: o.paste(p, (0, y)); y += p.height
-    Path(n.out).parent.mkdir(parents=True, exist_ok=True); o.save(n.out, quality=88)
+    Path(n.out).parent.mkdir(parents=True, exist_ok=True); o.save(n.out, quality=84)

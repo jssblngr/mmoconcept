@@ -147,6 +147,9 @@ TRACED = {
 }
 
 
+unit_ = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
+
+
 def traced(h, c, soft):
     """Which triangles lie inside a traced tail."""
     out = np.zeros(len(c), bool)
@@ -250,7 +253,8 @@ def mend(h, keep, gone, P, N, WT, UV, pic):
     top = h.C[1] - .20; low = lambda y: np.stack([np.full_like(y, h.C[0]), y, h.C[2] + h.lean * np.minimum(np.maximum(h.C[1] - y, 0), .20)], -1)
     arms = np.isin(np.arange(WT.shape[1]), [i for i, n in enumerate(h.bones) if n.startswith(("Elbow", "Hand", "Roll", "Thumb", "Index", "Middle", "Ring", "Little"))])
     whole = keep[WT[keep][..., arms].sum(-1).max(1) < .4]; tree = BVHTree.FromPolygons(P.tolist(), whole.tolist())
-    da, dy = 3., .010; A = np.arange(-180, 180, da); Y = h.C[1] - np.arange(.16, .95, dy); R = np.full((len(Y), len(A)), np.nan)
+    high = .118 if h.body == "elf_m" else .16      # his plait came out of the collar itself
+    da, dy = 3., .010; A = np.arange(-180, 180, da); Y = h.C[1] - np.arange(high, .95, dy); R = np.full((len(Y), len(A)), np.nan)
     def out_(yv, aa, far=.6):
         o = low(np.array(yv)); d = np.array([np.sin(aa), 0, -np.cos(aa)]); q = tree.ray_cast(Vector(o + d * far), Vector(-d), far)
         return (far - q[3], q) if q[0] is not None else (np.nan, q)
@@ -258,7 +262,7 @@ def mend(h, keep, gone, P, N, WT, UV, pic):
         for j, aa in enumerate(np.radians(A)): R[i, j] = out_(yv, aa)[0]
     # Where the hair lay.
     mark = np.zeros(R.shape, bool); c = np.concatenate([P[gone].mean(1), P[gone].reshape(-1, 3)]); d = c - low(c[:, 1]); az = np.degrees(np.arctan2(d[:, 0], -d[:, 2]))
-    i = np.round((h.C[1] - .16 - c[:, 1]) / dy).astype(int); j = np.round((az + 180) / da).astype(int) % len(A); ok = (i >= 0) & (i < len(Y)); mark[i[ok], j[ok]] = True
+    i = np.round((h.C[1] - high - c[:, 1]) / dy).astype(int); j = np.round((az + 180) / da).astype(int) % len(A); ok = (i >= 0) & (i < len(Y)); mark[i[ok], j[ok]] = True
     mark = ndimage.binary_dilation(ndimage.binary_closing(np.concatenate([mark] * 3, 1), iterations=2), iterations=1)[:, len(A):2 * len(A)]
     lab, n = ndimage.label(np.concatenate([mark, mark], 1)); out = []; corner = [(156, 6), (156, SIDE - 232), (SIDE - 238, 6), (SIDE - 238, SIDE - 232)]; seen = np.zeros_like(mark)
     for k in 1 + np.argsort(-np.bincount(lab.ravel(), minlength=n + 1)[1:]):      # whole ones before those the map's edge cuts
@@ -523,7 +527,10 @@ def bald(body):
     grain = mottle((SIDE, SIDE), 7)
     pic = skin * (1 + grain * step(0, .02, near))[..., None] + sample(fine, paz, inside)
     # ---- ears
-    sets = [(S, tri, SN, SUV, WS, np.zeros_like(S))]
+    draw_in = np.zeros_like(S)
+    if body == "halfling_f":            # her hood is a tight one: the skull gives a little beneath it
+        k = step(-.055, -.025, S[m:, 2] - h.C[2]) * step(.215, .185, grho); draw_in[m:] = unit_(h.C - S[m:]) * (.011 * k)[:, None]
+    sets = [(S, tri, SN, SUV, WS, draw_in)]
     for e_, rim_ in enumerate(rims):
         # An ear of the figure's own: carry its root down into the skull, narrowing, in its own colour.
         ea, er, ed = h.flat(P[rim_]); m_a, m_r = np.median(ea), np.median(er); rim_ = np.append(rim_, rim_[0]); n_ = len(rim_); ea, er = np.append(ea, ea[0]), np.append(er, er[0])
@@ -559,7 +566,7 @@ def bald(body):
             low = 1 - step(.0, .004, hi[idx])      # the ring of skin lies as the skull does
             sn = normals_at(h, r, eaz[idx], erho[idx]); EN = EN * (1 - low[:, None]) + sn * low[:, None]; EN /= np.linalg.norm(EN, axis=1, keepdims=True)
             we = np.zeros((len(idx), nb)); we[:, hb] = 1
-            flat = h.solid(eaz[idx], erho[idx], sample(r, eaz[idx], erho[idx]) + .0005 + (hi[idx]) * .22)
+            flat = h.solid(eaz[idx], erho[idx], sample(r, eaz[idx], erho[idx]) + (.0005 + hi[idx] * .22 if body != "halfling_f" else -.007 * step(0, .003, hi[idx])))      # her hood would show them
             sets.append((V[idx], T2, EN, U2, we, flat - V[idx]))
             # paint it: this head's skin at the root, open or hollow, red where it is thin
             f, d, hi = ear_frame(plain, EP); _, eaz, erho = seat(h, r, side, f, d, hi)
