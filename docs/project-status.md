@@ -35,7 +35,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **To judge on the Mac.** Do they belong beside the painted people? Which of the twenty-one would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
 
-**Being made now,** each in a session of its own: the Human woman's other four, the Elves and the Zo, and a second try at the Human man's 4, who is not yet close enough to the painting.
+**Being made now,** each in a session of its own: the Human woman's other four, the Elves and the Zo. The Human man's 4 has been made a second time, measured against the painting. He is closer, but he lacks the painted man's curls: no hairstyle for that body has them yet.
 
 **Not in this step.** Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 
