@@ -51,18 +51,18 @@ PEOPLE = {
     # width, jaw, eyes, nose and mouth were measured on the painted figure.
     1: person(
         "The woman of the painting, about 30",
-        "female", KIND, {"head/head-scale-horiz-decr": .1, "head/head-diamond": .15, "head/head-fat-decr": .25, "cheek/{}-cheek-bones-incr": .85, "cheek/{}-cheek-volume-decr": .35, "chin/chin-prominent-incr": .4, "chin/chin-bones-incr": .2,
-                   "nose/nose-scale-vert-decr": .4, "nose/nose-width1-decr": .35, "nose/nose-width2-decr": .2, "nose/nose-trans-forward": .2, "nose/nose-point-up": .65, "nose/nose-trans-up": .25, "nose/nose-volume-incr": .15, "nose/nose-point-width-incr": .25,
-                   "eyes/{}-eye-trans-out": .32, "eyes/{}-eye-scale-incr": .8, "eyebrows/eyebrows-angle-up": .5, "eyes/{}-eye-corner2-up": 1.5, "eyes/{}-eye-eyefold-down": .4, "eyes/{}-eye-eyefold-angle-up": 1.0,
-                   "mouth/mouth-angles-up": .15, "mouth/mouth-cupidsbow-incr": .6, "mouth/mouth-trans-up": .15, "mouth/mouth-upperlip-volume-incr": .2, "mouth/mouth-lowerlip-volume-decr": .15,
-                   "asym/asym-brown-1-l": .3, "asym/asym-mouth-1-r": .2, "asym/asym-nose-2-l": .2, "asym/asym-eye-3-l": .2},
-        {"mouth-corner-puller": .22, "eye-{}-slit": .3, "eyebrows-{}-extern-up": .3},
-        [((3.7, -2.7, .6), 1.6, (.05, .1, .15))],
-        people={"african": .55, "caucasian": .45}, age=.05, muscle=.55, weight=.4, drop=.1005, shut=.06, folds="young", deep=1.1,
-        skin=dict(base=(.60, .355, .232), like="human_m_1", brow=(.60, .355, .23), jaw=(.575, .335, .215), blush=.7, mottle=.04, deep=(.36, .205, .145), upper=(.42, .215, .17), lower=(.49, .25, .195), wet=(.58, .29, .24), scalp=.35),
-        freckles=.2, brows=dict(like="human_m_2", col=(.13, .09, .07), n=1500, soft=.7, long=.6,
-                                low=[(1.0, .84), (2, 1.12), (3.3, 1.70), (4.4, 1.98), (5.4, 1.80)], high=[(1.0, 1.72), (2, 2.02), (3.3, 2.46), (4.4, 2.52), (5.7, 2.05)]), lashes=1.6,
-        lash=(.045, .03, .025), iris=((.12, .07, .04), (0.33, 0.20, 0.10)), white=(.66, .585, .51), glint=-.05, bright=.425, warm=((18.5, 24), (23.5, 30), (22.5, 29.5)), own=dict(style=14, tint="2a1d16")),
+        "female", KIND, {"head/head-triangular": .06, "cheek/{}-cheek-bones-incr": .6, "cheek/{}-cheek-volume-incr": .15, "chin/chin-prominent-incr": .5, "chin/chin-bones-incr": .15,
+                   "nose/nose-scale-vert-decr": .3, "nose/nose-width1-decr": .35, "nose/nose-nostrils-width-incr": .3, "nose/nose-trans-forward": .2, "nose/nose-point-up": .9, "nose/nose-trans-up": .15, "nose/nose-volume-incr": .1, "nose/nose-point-width-incr": .3,
+                   "eyes/{}-eye-trans-out": .78, "eyes/{}-eye-scale-incr": 1.45, "eyes/{}-eye-corner2-up": 1.3, "eyes/{}-eye-eyefold-down": .1, "eyes/{}-eye-eyefold-angle-up": .8,
+                   "mouth/mouth-angles-up": .1, "mouth/mouth-cupidsbow-incr": .8, "mouth/mouth-trans-up": .12, "mouth/mouth-scale-horiz-decr": .2, "mouth/mouth-upperlip-volume-incr": .3, "mouth/mouth-lowerlip-volume-decr": .3,
+                   "asym/asym-brown-1-l": .15, "asym/asym-mouth-1-r": .15, "asym/asym-nose-2-l": .2, "asym/asym-eye-3-l": .15},
+        {"mouth-corner-puller": .16, "eye-{}-slit": .42},
+        [((3.7, -2.7, .6), 1.6, (.04, .08, .12))],
+        people={"african": .55, "caucasian": .45}, age=.05, muscle=.45, weight=.5, drop=.0985, shut=.06, folds="young", deep=1.1,
+        skin=dict(base=(.60, .355, .232), like="human_m_1", brow=(.60, .355, .23), jaw=(.575, .335, .215), flush=(.635, .335, .22), blush=.6, mottle=.04, deep=(.42, .245, .175), upper=(.42, .215, .17), lower=(.56, .285, .235), wet=(.60, .30, .255), scalp=.35),
+        freckles=.2, brows=dict(like="human_m_2", col=(.13, .09, .07), n=1500, soft=.8, long=.5,
+                                low=[(1.2, 1.06), (2.08, 1.13), (3.05, 1.20), (4.15, 1.33), (4.9, 1.48), (5.6, 1.50)], high=[(1.2, 1.88), (2.07, 2.08), (3.17, 2.29), (4.46, 2.50), (5.05, 2.32), (5.75, 1.66)]), lashes=1.25,
+        lash=(.03, .02, .016), iris=((.12, .07, .04), (0.33, 0.20, 0.10)), white=(.52, .46, .405), glint=-.05, bright=.435, warm=((18.5, 23), (23.5, 28.5), (22.5, 27)), own=dict(style=10, tint="2a1d16"), shine=1., lid=.85),
     # The next four are drafts: seen bald in the studio only, not built and not in the game.
     # From the far north, just past twenty: long-faced, wind-pinked and freckled, about to laugh.
     2: person(
