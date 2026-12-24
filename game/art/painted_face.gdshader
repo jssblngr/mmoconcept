@@ -1,0 +1,65 @@
+shader_type spatial;
+// A new face (game/face.gd) in colours of its own choosing. As painted_guise does
+// it for the painted figures: the picture keeps its light, and the look says where
+// each part is. Red is brows and lashes, green skin, blue the iris. The fourth
+// channel is stubble, which is not in the picture, so a chin can be clean.
+render_mode cull_disabled;
+
+uniform sampler2D picture : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D relief : hint_normal, filter_linear_mipmap, repeat_disable;
+uniform sampler2D look : filter_linear_mipmap, repeat_disable, hint_default_black;
+
+uniform vec3 hair = vec3(.3);
+uniform vec3 skin = vec3(.6);
+uniform vec3 eyes = vec3(.3);
+uniform vec3 stubble = vec3(.2);
+uniform vec3 hair_was = vec3(.3);
+uniform vec3 skin_was = vec3(.6);
+uniform vec3 eyes_was = vec3(.3);
+uniform bool own_hair = false;
+uniform bool own_skin = false;
+uniform bool own_eyes = false;
+uniform float bristly = 0.0;
+
+float lightness(vec3 c) {
+	return dot(c,vec3(.299,.587,.114));
+}
+
+vec3 seen(vec3 c,bool same) {
+	return same ? c : pow(max(c,vec3(0.0)),vec3(1.0/2.2));
+}
+
+vec3 lit(vec3 colour,float light,float was) {
+	float r = max(light,.004)/max(was,.02);
+	float lift = clamp((lightness(colour)-was)*1.1,0.0,.5);
+	r = max(pow(r,1.0-lift),lift*1.3);
+	r = r<1.25 ? r : 1.25+(r-1.25)*.35;
+	return mix(colour*r,vec3(1.0),clamp((r-1.0)*.12,0.0,.35));
+}
+
+void fragment() {
+	vec4 part = texture(look,UV);
+	vec3 was = seen(texture(picture,UV).rgb,OUTPUT_IS_SRGB);
+	float light = lightness(was);
+	vec3 now = was;
+	if (own_skin) {
+		// It keeps its own flush: where it was redder it still is.
+		vec3 flush = (was/max(light,.02))/(skin_was/lightness(skin_was));
+		now = mix(now,lit(skin,light,lightness(skin_was))*mix(vec3(1.0),clamp(flush,.6,1.6),.6),part.g);
+	}
+	if (own_hair) {
+		now = mix(now,lit(hair,light,lightness(hair_was)),part.r);
+	}
+	if (own_eyes) {
+		now = mix(now,eyes*min(pow(light/max(lightness(eyes_was),.02),.9),1.45)*.82,part.b);
+	}
+	// Bristles stand in the same light as the cheek beneath them.
+	float shade = clamp(light/max(lightness(skin_was),.02),.25,1.3);
+	now = mix(now,stubble*mix(shade,1.0,.25),part.a*bristly);
+	now = clamp(now,0.0,1.0);
+	ALBEDO = OUTPUT_IS_SRGB ? now : pow(now,vec3(2.2));
+	NORMAL_MAP = texture(relief,UV).rgb;
+	ROUGHNESS = .85;
+	// Its light is in the picture. Any sheen shows as grey slivers where a fold turns away.
+	SPECULAR = 0.0;
+}

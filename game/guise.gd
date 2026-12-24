@@ -223,7 +223,7 @@ static func material(body: String,guise: Array) -> ShaderMaterial:
 static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 	guise = tidy(body,guise)
 	var inks := [SKIN,TONE,EYES].map(func(field): return ink(entry(body,field,guise[field])[1]) if guise[field]>0 else null)
-	Face.wear(skeleton,body,guise[FACE],inks,guise[HAIR]==0)
+	Face.wear(skeleton,body,guise[FACE],inks,guise[HAIR])
 	skeleton.get_node("Outfit").material_override = material(body,guise)
 	# The Fen man's eyes are two glass beads with a picture of their own.
 	for bead in ["Fen_Eye0","Fen_Eye1"]:

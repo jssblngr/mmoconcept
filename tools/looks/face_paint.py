@@ -86,12 +86,12 @@ def paint(name, c, d):
     if much:
         # Freckles: many, small and uneven, thickest over nose and cheekbones, on the brow too.
         where = np.clip(1.1 * e((2.6, -1.9), (2.6, 1.5)) + .9 * e((0, -2.0, 3), (2.0, 1.6, 2), False) + .5 * e((1.8, 4.0), (3.0, 2.2)) + .35 * f * step(-y, -2, 4) * step(9.5 + y, 0, 3), 0, 1)
-        for size, seed, few in ((.44, 53, .30), (.27, 54, .35)):
+        for size, seed, few in ((.33, 53, .40), (.19, 54, .25)):
             q, i = cells(c, size, seed, 1)
             r = np.random.default_rng(seed)
             big = r.random(i.max() + 1)[i.ravel()]
-            spot = step(size * .52 * np.clip((big - few) / (1 - few), 0, 1) ** .6 + .02 * noise(c, .12, 55, 2) - q.ravel(), -.02, .035)
-            p = over(p, p * [.66, .47, .35], np.clip(much * spot * where * (.5 + .6 * big), 0, .92))
+            spot = step(.46 * np.clip((big - few) / (1 - few), 0, 1) ** .7 + .10 * noise(c, .12, 55, 2) - q.ravel(), -.10, .16)
+            p = over(p, p * [.68, .49, .37], np.clip(much * spot * where * (.35 + .6 * big), 0, .85))
     if name == "human_m_1" or trait(name, "moles"):
         q, i = cells(c, .9, 49, 1)
         r = np.random.default_rng(5)
@@ -213,15 +213,14 @@ def stubble(name, surface, hairs, c, r):
     hairs.draw(paths, .017, col, r.uniform(.25, .75, len(i)) * k["beard"], .006)
 
 
-def shadow_of_beard(name, p, c):
-    """The blue-grey under shaved skin."""
+def shadow_of_beard(name, c):
+    """How much of the stubble's colour shows through shaved skin."""
     if name not in STUBBLE:
-        return p
+        return np.zeros(len(c))
     w = beard_area(c) * (1 - lips(c)[0]) * (.75 + .35 * noise(c, .5, 72, 2))
-    tint = rgb(*trait(name, "shadow", {"human_m_1": (.62, .60, .62), "human_m_2": (.82, .81, .80), "human_m_3": (.97, .97, .98)}.get(name, (.90, .89, .89))))
     if name == "human_m_2":
         w = w * (.35 + .8 * ellipse(c, (0, -9.5), (2.6, 2.2), False) + .7 * ellipse(c, (1.2, -5.9), (1.4, .8)))
-    return over(p, p * tint, w * .62)
+    return np.clip(w * trait(name, "shadow", {"human_m_1": .34, "human_m_2": .16, "human_m_3": .06}.get(name, .12)), 0, 1)
 
 
 def rim_distance(c, rings):

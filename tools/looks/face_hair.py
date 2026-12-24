@@ -1,4 +1,4 @@
-"""The simple hair each new face comes with, until a hairstyle is chosen. Kept apart from the heads, which are bald.
+"""The hair of the first three men, made before the shared hairstyles. Kept apart from the heads, which are bald.
 
     python3 tools/looks/face_hair.py human_m_1
 
@@ -270,5 +270,7 @@ def thin(p, q, uv, budget):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] not in HAIR:
+        sys.exit(sys.argv[1] + " comes in one of the shared hairstyles")
     for step in sys.argv[2:] or ["build", "light"]:
         globals()[step](sys.argv[1])

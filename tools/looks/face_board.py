@@ -12,15 +12,13 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from face_bodies import BODIES
+
 ROOT = Path(__file__).resolve().parents[2]
 HERE, OUT = ROOT / "tools/looks", ROOT / "docs/art/looks/faces"
-WHO = {
-    "human_m": ("the Human man", ["West African, about 35", "East Asian, about 45", "Northern fisherman, past 70"]),
-}
 INK, PALE, BACK = (243, 213, 138), (214, 222, 220), (31, 43, 47)
 PITCH = 34          # game/motion.gd
 C = 560
-TALL = {"human_m": 1.80, "halfling_m": 1.14, "halfling_f": 1.10}      # game/painted.gd, CAST
 
 
 def font(size):
@@ -59,11 +57,11 @@ def board(path, title, names, rows):
 
 def play(body, n, zoom):
     """The size the game shows them on a window 1080 lines tall, which is `zoom` metres high, at the game's own tilt."""
-    return shoot([dict(body=body, guise=[k] + [0] * 8, turn=200, pitch=PITCH, full=True) for k in range(n)], n, round(1080 / zoom * TALL[body] * 1.15))
+    return shoot([dict(body=body, guise=[k] + [0] * 8, turn=200, pitch=PITCH, full=True) for k in range(n)], n, round(1080 / zoom * BODIES[body]["tall"] * 1.15))
 
 
 def main(body):
-    who, new = WHO[body]
+    who, new = BODIES[body]["title"], [p["who"] for p in BODIES[body]["people"].values()]
     names = ["The painted face (0)"] + ["%d · %s" % (i + 1, w) for i, w in enumerate(new)]
     n = len(names)
     row = lambda **a: shoot([dict(body=body, guise=[k] + [0] * 8, **a) for k in range(n)], n, C)
@@ -85,5 +83,5 @@ def main(body):
 
 
 if __name__ == "__main__":
-    for b in sys.argv[1:] or WHO:
+    for b in sys.argv[1:] or BODIES:
         main(b)

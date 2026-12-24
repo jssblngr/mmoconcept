@@ -4,31 +4,47 @@
 
 | Body | Faces | Pictures |
 | --- | --- | --- |
-| Human man | 3, in the game | [Heads](human_m.jpg) · [On the body](human_m-worn.jpg) · [With the new hairstyles](human_m-hair.jpg) |
+| Human man | 3, in the mirror | [Heads](human_m.jpg) · [On the body](human_m-worn.jpg) · [With the new hairstyles](human_m-hair.jpg) |
+| Halfling man | 5, in the mirror | [Heads](halfling_m.jpg) · [On the body](halfling_m-worn.jpg) |
+| Halfling woman | 5, in the mirror | [Heads](halfling_f.jpg) · [On the body](halfling_f-worn.jpg) |
 
-![The painted Human man and the three new ones](human_m.jpg)
+![The Halfling men](halfling_m.jpg)
+
+![The Halfling women](halfling_f.jpg)
 
 ## Who they are
 
-None is taken from a real person or a photograph.
+None is taken from a real person or a photograph. Number 1 of each Halfling five is the person in the painting, made again.
 
 | File | In the mirror | Who | What sets them apart |
 | --- | --- | --- | --- |
 | `human_m_1` | Genial | West African, about 35 | Broad forehead, high round cheekbones, wide soft nose, full lips, close beard shadow, a warm half smile |
 | `human_m_2` | Watchful | East Asian, about 45 | Wide cheekbones over leaner cheeks, square jaw, straight nose, folded lids, first lines at eyes and brow, a mole on the chin, a low knot |
-| `human_m_3` | Weathered | A fisherman from the cold north, past 70 | Long bones, hooked nose, hooded pale eyes over bags, cheeks and jowls that hang over the folds, slack neck, long ears, age spots, wiry white brows |
+| `human_m_3` | Weathered | A fisherman from the cold north, past 70 | Long bones, hooked nose, hooded pale eyes over bags, jowls, slack neck, long ears, age spots, wiry white brows |
+| `halfling_m_1` | Merry | The man of the painting, about 50 | A fine big nose, deep laughing cheeks, tufted brows, russet curls |
+| `halfling_m_2` | Freckled | Ginger, not yet 25 | Freckled all over, snub nose, green eyes, ears he hasn't grown into |
+| `halfling_m_3` | Hearty | Of African forebears, about 40 | Heavy and round, broad cheeks, a great smile, short coils |
+| `halfling_m_4` | Grizzled | Past 70, brown as a nut | White curls, brows like hedges, a long face and a long nose |
+| `halfling_m_5` | Keen | From high country, about 30 | Broad strong cheekbones, a proud nose, black waves |
+| `halfling_f_1` | Wry | The woman of the painting, about 45 | Lean and freckled by weather, a dry smile, dark curls in the red kerchief |
+| `halfling_f_2` | Rosy | About 20 | Round and pink, snub nose, blue eyes, strawberry plaits |
+| `halfling_f_3` | Serene | Of African forebears, about 35 | High smooth cheeks, full mouth, a level amused look, coils |
+| `halfling_f_4` | Kindly | East Asian grandmother, about 75 | Every line of it from smiling, white hair in a low knot |
+| `halfling_f_5` | Bold | Dark and proud, about 30 | Strong dark brows, a long nose, large brown eyes, black waves |
 
 ## In the game
 
 - **Chosen in the barber's mirror**, first row, by likeness. 0 is still the painted face, so nobody's traveller changes.
 - **Skin, hair and eye colours work on them.** Left alone, each face keeps its own, and the hands follow it.
-- **Every hairstyle fits every face of a body.** All of them share the skull, hairline and ear places of the hair session's `<body>_bald.glb`. Hairstyle 0 is the face's own hair.
+- **Every hairstyle fits every face of a body.** All of them share the hair session's skull, hairline and ear places. From the Halflings on, a face has no hair of its own: it comes in one of the [shared hairstyles](../hair/README.md), and style 0 means that one.
+- **Stubble is a layer of its own** from the Halflings on (the look picture's fourth channel), so a chin can be clean or bearded later.
 - [face.gd](../../../../game/face.gd) leaves out the triangles of the old head and neck (`<body>_cut.png` marks them) and hangs the new piece on the same `Head` and `Chest` bones. No cloth is touched.
+- **Even heads.** The painted skulls are lopsided, by up to 18 mm on the Halfling man, and the hair session's bald heads follow them. The creator saw it: "caved in slightly". A new head has two sides alike, and its hair is moved to match when it is hung.
 
 ## How they are made
 
 1. **Bones.** Each starts from MakeHuman's free (CC0) anatomy, with a mix of thirty to forty shape controls, a mood and some asymmetry. The painted head is not used, so none can be its sibling.
-2. **Skull.** Fitted to the body's shared skull. Each ear moves in one piece.
+2. **Skull.** Skull, ears and face are each put where they belong, and the skin between is bent as little as it can be. The neck goes down inside the collar as a round column.
 3. **Folds.** Wrinkles are sculpted into a surface of 880,000 faces as soft valleys with a fine crease at the foot.
 4. **Skin.** Painted by script: blood in the cheeks, nose and ears, the yellower brow and greyer jaw, spots, veins, lips, thousands of single brow, lash and beard hairs.
 5. **Light.** Lit in Blender with light that passes through skin, from the same upper side as the painted figures, and saved into the picture.
@@ -37,7 +53,7 @@ None is taken from a real person or a photograph.
 
 ## Measured
 
-A face with its hair is about 1.2 MB of files, and about 400 triangles more than the painted head it replaces. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
+A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). It has 4,334 triangles and takes away the painted head: 3,913 on the Human man, about 10,200 and 11,300 on the Halflings, whose painted curls are heavy. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
 
 ## What is still wrong
 
@@ -47,13 +63,43 @@ A face with its hair is about 1.2 MB of files, and about 400 triangles more than
 - **One expression each.** There is no jaw or eyelid bone, the same as the painted figures.
 - **Their own hair is simple,** with a hard edge at the temple. The hairstyles are better.
 
-## Rebuilding
+## Making faces for a new body
 
-    sh tools/looks/face_build.sh /tmp/faces human_m
-    godot --headless --import --path game
-    cd game; godot --rendering-driver opengl3 -s ../tools/looks/face_portraits.gd -- human_m
-    GODOT=<4.7.2 editor> python3 tools/looks/face_board.py human_m
+**Set up** (once, about 5 minutes). Linux with four cores, `xvfb`, [Godot 4.7.2](https://github.com/godotengine/godot/releases/tag/4.7.2-stable), and
 
-[face_men.py](../../../../tools/looks/face_men.py) holds each one's bones and folds, [face_paint.py](../../../../tools/looks/face_paint.py) the skin. Source files are pinned by checksum in [face_sources.json](../../../../tools/looks/face_sources.json), and the licence is in [CREDITS.md](../../../../game/CREDITS.md). For a body's first face, read its skull with `face_skull.py`, give it a rule in `face_cut.py` and a line in `face_bodies.py`.
+    pip install bpy==5.3.1 numpy scipy pillow numba opencv-python-headless
+    export GODOT=<the editor> MAKEHUMAN=<scratch>/makehuman/data FACES_CACHE=<scratch>/cache
+    python3 tools/looks/face_shape.py        # fetches 499 MakeHuman files (CC0) and checks each one
+    python3 tools/looks/face_mesh.py         # the picture layout every head shares
+
+**You write one file**, `tools/looks/people/<body>.py`. [halfling_f.py](../../../../tools/looks/people/halfling_f.py) is the one to copy. [face_bodies.py](../../../../tools/looks/face_bodies.py) explains `BODY` and [face_person.py](../../../../tools/looks/face_person.py) explains a person. In the game you add only the five names to the `faces` list in `guises.json`. Everything else is made. The builder itself (`face_*.py`, `face.gd`) belongs to the faces session: ask for what is missing.
+
+| Step | Command, from `tools/looks` | Takes |
+| --- | --- | --- |
+| 1. Skull | `python3 face_skull.py <folder> <body>`, the folder holding the hair session's `<body>_bald.glb` and `hair_heads.py` | 5 s |
+| 2. Cut the old head off | `python3 face_cut.py <body>`, then look at it with `"headless": true` in a `face_worn.sh` job. Do this before any face | 5 s a try |
+| 3. Bones, folds, skin | `python3 face_build.py <body>_1 form look`, then look at `look.png` in the cache. `FACES_SIZE=1024` is enough here | 45 s a try |
+| 4. The real thing | `python3 face_build.py <body>_1` (`form bake finish game`) | 4 to 5 min, four at once |
+| 5. Colour only | `python3 face_build.py <body>_1 finish game` | 40 s |
+| 6. Into the game | `python3 face_imports.py`, then `godot --headless --import --path ../../game` | 20 s |
+| 7. Look | `sh face_worn.sh jobs.json out.png` shows it as the game wears it, beside face 0 | 1 s a picture |
+| 8. Finish | `face_portraits.gd` for the mirror, `face_board.py <body>`, `tests/guise.gd` | 2 min |
+
+**Tune in this order.** The cut. Where the eyes are. The bones, bald and from the side as well as the front. Folds and age. Skin, brows, freckles. Then, in the game and with hair, how bright and how warm.
+
+**What went wrong before, so that it needn't again.**
+
+- **Look at a picture under a new file name.** A viewer may show you the old one.
+- **Measure the painting's colour, don't judge it.** Painted faces are darker and yellower than they seem: `bright` .43 to .47 for tan skin, `warm` near (16, 25), (21, 30), (19, 30).
+- **Reshape bones, not the finished surface.** Fitting ears point by point crumples them. The builder moves each ear whole.
+- **Age needs three things at once:** `age`, less `weight`, and deeper folds. With one alone a woman of 45 came out 30 and boyish.
+- **Asymmetry goes in the face** (`asym/...`, about .3), never in the skull.
+- **Cloth and skin by colour.** Where a neck touches its collar, no radius will part them.
+- **Freckles, spots and pores are drawn at 2048.** They all but vanish at 1024.
+- **Full builds from a copy.** They read their code when they start, so copy `tools/looks` aside before you go on editing.
 
 **Four bodies can't be done this way:** both Thoom and both Fen. There is no free anatomy to start from. The Dwarf man waits for the beard work, because his beard is part of his face.
+
+**Still open in the builder.** The first three men were made before the round neck, the even skull and the stubble layer. Their necks end a little raggedly at the collar, their own hair stops hard at the temple, and there is a dark speck at the corner of face 1's mouth. They get the newer builder when the Human man's last two are made.
+
+Licence and source: [CREDITS.md](../../../../game/CREDITS.md). Checksums: [face_sources.json](../../../../tools/looks/face_sources.json).

@@ -205,6 +205,7 @@ Collection AB, Joel Palmius, Jonas Hauquier; sections C and D of its LICENSE.md)
 into new people, folds and pores sculpted by script, a new picture layout, thinned to about 4,300
 triangles. All skin, eye and hair painting is made by tools/looks/face_*.py, from no photograph and
 after no real person.
+
 ## Hair for the painted travellers
 
 The hair, crests, bald heads and their pictures in game/art/painted/hair are the project's

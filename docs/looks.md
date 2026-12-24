@@ -24,7 +24,7 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 | --- | --- |
 | face | Which face. 0 is the painted one. The rest are [new heads](art/looks/faces/README.md) |
 | skin | Skin colour, or a Fen's coat colours |
-| hair | Hairstyle, or a Thoom's crest. 0 is the painted hair, or a new face's own |
+| hair | Hairstyle, or a Thoom's crest. 0 is the painted hair, or the style a new face comes in |
 | tone | Hair or crest colour |
 | beard | Beard style |
 | beard_tone | Beard colour. 0 follows the hair |
@@ -32,7 +32,7 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 | eyes | Eye colour |
 | mark | The colour of a Fen's or Thoom's markings. 0 matches the coat or skin |
 
-**Files.** Everything is beside the figure it belongs to in `game/art/painted`, named from the body: `<body>_look.png` red for hair or crest, green for skin or fur, blue for the iris. Its fourth channel is the beard on the Dwarf man. On Thoom and Fen it is the skin's or fur's own light with the painted markings lifted out. `<body>_<pattern>.jpg` is dark for a marking, mid grey for the coat, white for its pale parts. `looks.json` holds each part's painted colour. (The older `human_?_mask.png` belong to the residents.) Hairstyles go in `game/art/painted/hair`, faces in `game/art/painted/faces`: `<body>_<n>` for the head, `<body>_<n>_hair` for its own hair, `<body>_cut.png` for what of the painted figure it replaces, `<body>_portraits.jpg` for the mirror, and `faces.json` for each one's colours.
+**Files.** Everything is beside the figure it belongs to in `game/art/painted`, named from the body: `<body>_look.png` red for hair or crest, green for skin or fur, blue for the iris. Its fourth channel is the beard on the Dwarf man. On Thoom and Fen it is the skin's or fur's own light with the painted markings lifted out. `<body>_<pattern>.jpg` is dark for a marking, mid grey for the coat, white for its pale parts. `looks.json` holds each part's painted colour. (The older `human_?_mask.png` belong to the residents.) Hairstyles go in `game/art/painted/hair`, faces in `game/art/painted/faces`: `<body>_<n>` for the head, `<body>_<n>_hair` for its own hair (the first three men only), `<body>_cut.png` for what of the painted figure it replaces, `<body>_portraits.jpg` for the mirror, and `<body>.json` for each one's colours and hair.
 
 **Rules that keep saves and players in step.**
 
@@ -41,7 +41,7 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 - `Guise.carry(from,to,guise)` keeps what means the same on both bodies.
 - A client sends a guise as one line of text (`Guise.spell`, `Guise.read`), because its messages may hold no lists.
 - **One skull for each body.** Every face of a body has the skull, hairline and ear places of `hair/<body>_bald.glb`, and every hairstyle is cut to them. Change that skull and both have to be made again.
-- With a new face on, hang a hairstyle as a piece of its own and hide the figure's `FaceHair`. The bald figure is only for the painted face.
+- With a new face on, `Face.wear` hangs the hairstyle and moves it to fit the even skull. `Hair.wear` and the bald figure are only for the painted face.
 - The Compatibility renderer works in the picture's own colour space throughout. Don't add a gamma step to the shader.
 - The look pictures import with `compress/high_quality` on and `fix_alpha_border` off. Without the first, brows and hairlines turn blocky.
 

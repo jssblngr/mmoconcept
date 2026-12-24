@@ -215,13 +215,15 @@ func faced():
 		for face in Guise.offers(body,Guise.FACE).slice(1):
 			var name := "%s_%d" % [body,face]
 			var known: Dictionary = Face.known(body,face)
-			check(["skin","hair","eyes","hands","locks"].all(func(part): return known.get(part) is Array and known[part].size()==3),name+" has been measured")
+			check(["skin","hair","eyes","hands"].all(func(part): return known.get(part) is Array and known[part].size()==3),name+" has been measured")
+			var comes: int = known.get("style",0)
+			check(known.has("locks") if comes==0 else Face.Hair.fitting(body,comes)==comes and Color.html_is_valid(known.tint),name+" comes with hair")
 			var guise := Guise.PLAIN.duplicate()
 			guise[Guise.FACE] = face
 			actor.set_guise(guise)
 			var head: MeshInstance3D = bones.get_node_or_null("Face")
-			var locks: MeshInstance3D = bones.get_node_or_null("FaceHair")
-			check(head!=null and locks!=null and locks.visible,name+" is worn, with hair")
+			var locks: MeshInstance3D = bones.get_node_or_null("Hair" if comes else "FaceHair")
+			check(head!=null and locks!=null and Face.parts(bones).size()==3,name+" is worn, with one head of hair")
 			if not head:
 				continue
 			var count: int = head.mesh.surface_get_array_index_len(0)/3
@@ -231,8 +233,17 @@ func faced():
 			for piece in [head,locks]:
 				for i in piece.skin.get_bind_count():
 					var bone := bones.find_bone(piece.skin.get_bind_name(i))
-					check(bone>=0 and (bones.get_bone_global_rest(bone).affine_inverse().origin-piece.skin.get_bind_pose(i).origin).length()<.0005,"%s hangs true on %s" % [name,piece.skin.get_bind_name(i)])
-			check(head.material_override is StandardMaterial3D and outfit.material_override is ShaderMaterial,name+" as made, with hands to match")
+					# Hair may be turned on the head, but only turned.
+					var off: Transform3D = bones.get_bone_global_rest(bone)*piece.skin.get_bind_pose(i) if bone>=0 else Transform3D(Basis(),Vector3.ONE)
+					check(off.origin.length()<(.0005 if piece==head else .02) and off.basis.y.is_equal_approx(Vector3.UP),"%s hangs true on %s" % [name,piece.skin.get_bind_name(i)])
+			# Any hairstyle of this body goes on, over the head and not beside the other hair.
+			for style in Face.Hair.styles(body).slice(1):
+				Face.wear(bones,body,face,[null,null,null],style)
+				check(Face.parts(bones).size()==3 and bones.get_node("Hair").get_meta("style")==style,"%s: hairstyle %d" % [name,style])
+			Face.wear(bones,body,face,[null,null,null])
+			locks = bones.get_node_or_null("Hair" if comes else "FaceHair")
+			check(locks!=null and Face.parts(bones).size()==3,name+" has the hair they came with again")
+			check((head.material_override is StandardMaterial3D)==(not known.has("stubble")) and outfit.material_override is ShaderMaterial,name+" as made, with hands to match")
 			check(outfit.material_override.get_shader_parameter("skin").is_equal_approx(Face.colour(known.hands)),name+": the very colour")
 			for field in Guise.choices(body):
 				if field!=Guise.FACE:
