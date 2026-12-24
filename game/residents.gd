@@ -3,7 +3,7 @@ extends RefCounted
 const Content = preload("res://content.gd")
 const REACH := 2.65
 # How far off a conversation already open closes. Nobody is stopped for one
-# since 0.58.2, so this is about a second at a full run past whoever it is.
+# since 0.59.1, so this is about a second at a full run past whoever it is.
 const LEASH := 6.0
 const ERRAND_TOPIC := Content.ERRAND_TOPIC
 # Titles, greetings, topics, places, cuts and sizes live in data/residents.json.

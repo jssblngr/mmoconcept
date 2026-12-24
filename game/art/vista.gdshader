@@ -9,6 +9,7 @@ uniform bool seam = false;
 uniform sampler2D biome : filter_linear, repeat_disable, hint_default_transparent;
 varying vec3 world;
 #include "res://art/water.gdshaderinc"
+#include "res://art/weather.gdshaderinc"
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -27,6 +28,18 @@ void fragment() {
 	vec3 shade = vec3(1.) + country.x * vec3(-.22, -.36, -.08) + country.y * vec3(-.50, -.46, -.05)
 			+ country.z * vec3(-.30, -.44, .0) + country.w * vec3(.14, -.26, 1.3);
 	color *= mix(vec3(1.), max(shade, vec3(.3)), turf);
+	color = mix(color, vec3(dot(color, vec3(.40, .52, .08))) * vec3(1.30, 1.06, .62), turf * year_state.z * .55 * (1. - country.y));
+	// Broad woods turn together in the distance, then stand grey and bare.
+	color = mix(color, dot(color, vec3(.35, .55, .10)) * mix(vec3(2.0, 1.15, .32), vec3(1.25, 1.06, .92), year_state.y), country.x * turf * max(year_state.x * (1. - year_state.y), year_state.y) * .72);
+	float cast = cloud_light(world.xz);
+	float lying = snow_lying(world + vec3(0., 1., 0.));
+	if (lying > .05) {
+		float rough = cloud_noise(world.xz * .045) * .6 + cloud_noise(world.xz * .17 + 9.) * .4;
+		// Under trees the white is broken by their dark.
+		float woods = clamp(country.x * .45 + country.y * .85, 0., 1.);
+		color = mix(color, snow_color(.80), snow_cover(lying, rough, 1.) * mix(1., .34 + .4 * rough, woods));
+	}
+	color *= cast;
 	land.rgb = color;
 	float wet = 1. - smoothstep(.35, .65, land.a);
 	if (wet > .01) {
@@ -39,6 +52,14 @@ void fragment() {
 		float to_shore = here.z + FLOOD * sea_state.y * tidal(here.w);
 		float white = surf_foam(to_shore, p, here.w) * .7 * smoothstep(1400., 500., distance(world, CAMERA_POSITION_WORLD));
 		sea = mix(sea, vec3(.66, .74, .73) * daylit(vec3(0., 1., 0.)), white);
+		if (ice_high.w > .5 && here.w < .05 && length(here.xy) < .2) {
+			float c = coldness(world.z, world.y + 1.);
+			float drift = by_cold(drift_low, drift_high, c);
+			float rough = cloud_noise(p * .06);
+			vec3 floor_ = mix(mix(vec3(.34, .45, .52), vec3(.52, .61, .67), rough), snow_color(.8), snow_cover(drift, rough, 1.));
+			sea = mix(sea, floor_ * daylit(vec3(0., 1., 0.)), ice_over(by_cold(ice_low, ice_high, c), here.z, rough));
+		}
+		sea *= mix(1., cast, .6);
 		color = land.rgb * (1. - wet);
 		EMISSION = sea * wet;
 	}

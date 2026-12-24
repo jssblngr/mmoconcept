@@ -64,6 +64,7 @@ const COLUMNS := [
 			["Ctrl + Shift + R","Erase all and start fresh","solo"],
 			["T","An hour on. Shift: back","solo"],
 			["Y","Moon’s phase. Shift: back","solo"],
+			["W","Seasons and weather","solo"],
 			["F9","Places. Shift: next region","solo"],
 			["F10","A helper stands here","solo"],
 			["J","Painted look. Shift: back","solo"],

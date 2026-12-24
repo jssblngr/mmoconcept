@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The Clearing"
-config/version="0.58.2"
+config/version="0.59.1"
 run/main_scene="res://boot.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/flush_stdout_on_print=true
@@ -35,6 +35,10 @@ anti_aliasing/quality/msaa_3d=1
 
 [shader_globals]
 
+air_reach={
+"type": "vec3",
+"value": Vector3(100000, 200000, 0)
+}
 air_haze={
 "type": "vec3",
 "value": Vector3(0.76, 0.83, 0.85)
@@ -78,4 +82,44 @@ air_age={
 sea_state={
 "type": "vec4",
 "value": Vector4(0, 0.9, 1, 0)
+}
+snow_low={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+snow_high={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+drift_low={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+drift_high={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+ice_low={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+ice_high={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+cloud_cast={
+"type": "vec4",
+"value": Vector4(0, 0, 2, 0)
+}
+year_state={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+air_cover={
+"type": "float",
+"value": 0.0
+}
+sky_state={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
 }

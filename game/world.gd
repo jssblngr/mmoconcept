@@ -11,6 +11,7 @@ static var HELPING: Dictionary = Care.Training.HELPING
 const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
 const Clock = preload("res://clock.gd")
+const Weather = preload("res://weather.gd")
 const Hands = preload("res://making/hands.gd")
 const Tides = preload("res://sea.gd")
 const Toll = preload("res://toll.gd")
@@ -49,6 +50,9 @@ var write_usec := 0
 # The hour and the residents' day (0.43). host.gd starts both; until then
 # it is a calm afternoon with everyone at their marker, as fixtures expect.
 var clock := Clock.new()
+# One weather for everyone (0.59, weather.gd). host.gd starts it; until then it
+# is fine and nothing lies on the ground.
+var weather := Weather.new()
 var folk
 # What travellers did lately, for residents to gossip about (voices.gd).
 # Kept in memory only, and only things the whole village could have seen.
@@ -89,6 +93,7 @@ class Guest:
 	var last_health := 1.0
 	var idle_tick := 0
 	var spring_ticks := 0
+	var paths := {}       # what they have been told of trails.gd
 	# Whom this traveller mended lately: who -> [tick, Health] (0.48).
 	var mended := {}
 	# While they lie: what raising them could still teach (credit_raise).
@@ -135,6 +140,7 @@ func _init(map,place=false):
 	else:
 		storage = FRIENDS if place else ROOT
 	habitat = Encounter.new(map)
+	habitat.motion.weather = weather
 	habitat.motion.point = Vector2(-100,-100)
 	habitat.populate()
 	draw = Draw.new(self)
@@ -239,6 +245,7 @@ func join(who: String,peer: int,owner:="") -> String:
 	g.simulated = 0
 	g.pending.clear()
 	g.speaker = ""
+	g.paths.clear()
 	g.book.reviewing = ""
 	g.changed = true
 	g.dirty = true
@@ -415,6 +422,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		# A torch in either hand (0.46). The left may have to give up a
 		# moonstone, and with it whoever that was healing.
 		var ready_: bool = g.book.stone
+		if key!="off" and g.book.holding(id)=="" and Weather.refuses(f.motion.rain(),randf()):
+			f.log_event(Weather.HISSES)
+			return {}
 		if not g.book.hold(id,"" if key=="off" else key.capitalize()):
 			return {}
 		if ready_ and not g.book.stone:
@@ -531,9 +541,35 @@ func remember(kind: String,words: Dictionary):
 	if news.size()>NEWS_KEPT:
 		news.pop_front()
 
+# Once a second: what the weather does to a traveller. Rain puts a torch out
+# sooner or later (weather.gd douses); snow never does.
+const WEATHER_TICKS := 60
+func rained_on(g: Guest):
+	if g.fight.player.health<=0 or g.book.holding(Wardrobe.TORCH)=="":
+		return
+	if Weather.douses(g.fight.motion.rain(),WEATHER_TICKS*DT,randf()) and g.book.hold(Wardrobe.TORCH,""):
+		g.fight.log_event(Weather.DOUSED)
+		g.changed = true
+		g.dirty = true
+
+# Whoever is still out on a lake when its ice goes scrambles to the shore.
+func thawed(g: Guest):
+	var m = g.fight.motion
+	if m.adrift():
+		m.point = m.ashore(m.point)
+		m.velocity = Vector2.ZERO
+		g.fight.log_event(Weather.THAWED)
+		g.dirty = true
+
 # The residents' day: who is near, and who is being spoken to.
 func live():
 	clock.advance()
+	weather.trails.settle(weather,tick)
+	if tick%WEATHER_TICKS==0:
+		weather.follow(clock)
+		for g in people.values():
+			rained_on(g)
+			thawed(g)
 	if not folk.active:
 		return
 	var near := []
@@ -811,6 +847,7 @@ func step():
 		if not g.peer and tick>=g.expires:
 			checkpoint(g)
 			people.erase(who)
+			weather.trails.forget(who)
 			continue
 		if g.speaker and (not in_talk(g,g.speaker) or g.threatened() or g.fight.player.health<=0):
 			g.speaker = ""
@@ -833,6 +870,8 @@ func step():
 			g.intent = g.fight.prepare(g.direction,g.active,DT)
 			m.carry(making.tow(who)*DT)
 			m.block(origin,neighbors(g,true))
+			if not weather.bare:
+				weather.trails.walk(who,m.point,m)
 			if m.point!=origin:
 				g.step_origin = origin
 				g.moved_tick = tick
@@ -1195,7 +1234,7 @@ func pull(g: Guest):
 	m.point = dest.point
 	dest.point = old
 	# Each keeps the way they had on them, so one who came running up behind
-	# runs on in front, and the other walks or stands as they did (0.58.2).
+	# runs on in front, and the other walks or stands as they did (0.59.1).
 	for guest in [g,partner]:
 		guest.free_hands()
 		untended(guest)

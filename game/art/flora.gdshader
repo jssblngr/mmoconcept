@@ -14,6 +14,18 @@ uniform float bark_until = .375;               // left of this the sheet is bark
 varying vec3 world;
 varying float hue;
 #include "res://art/patches.gdshaderinc"
+#include "res://art/weather.gdshaderinc"
+varying float light;
+varying float lying;
+varying float up;
+
+// Which sprays turn and fall (tools/flora/paint_leaves.py SPRAYS): 1 for
+// broad leaves, 0 for needles, bracken and corn.
+float falls(vec2 uv) {
+	int col = int(floor((uv.x - bark_until) * sheet.x / 256.));
+	int row = int(floor(fract(uv.y) * 4.));
+	return row == 0 || (row == 1 && col == 4) || (row == 2 && col < 4) || (row == 3 && (col == 2 || col == 3)) ? 1. : 0.;
+}
 
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
@@ -30,6 +42,9 @@ void vertex() {
 	VERTEX += transpose(turn) * push / dot(turn[0], turn[0]);
 	// Neighbours of one kind differ a little in colour.
 	hue = patch_hash(floor(root.xz * 3.1));
+	light = cloud_light(root.xz);
+	lying = snow_lying(root);
+	up = (MODEL_NORMAL_MATRIX * NORMAL).y;
 }
 
 float veil(vec3 at, vec3 eye) {
@@ -50,6 +65,10 @@ void fragment() {
 	vec3 color = tap.rgb;
 	float alpha = 1.;
 	if (leaf) {
+		float broad = falls(UV);
+		// Each tree turns in its own time, and lets its sprays go one by one.
+		float gone = broad * smoothstep(0., .22, year_state.y * 1.22 - COLOR.b * .80 - hue * .20);
+		if (gone > .5) discard;
 		// Leaves keep their cover as the picture shrinks with distance.
 		vec2 px = UV * sheet;
 		float level = max(0., .5 * log2(max(dot(dFdx(px), dFdx(px)), dot(dFdy(px), dFdy(px)))));
@@ -58,6 +77,14 @@ void fragment() {
 		vec3 flat_ = normalize(cross(dFdx(world), dFdy(world)));
 		alpha *= smoothstep(.10, .34, abs(dot(flat_, normalize(world - CAMERA_POSITION_WORLD))));
 		color *= mix(vec3(.90, .94, .94), vec3(1.10, 1.02, .86), hue) * mix(.84, 1.12, COLOR.b);
+		float turned = broad * smoothstep(0., .4, year_state.x * 1.4 - hue * .62 - COLOR.b * .38);
+		if (turned > .01) {
+			// Gold, orange or russet, a tree at a time.
+			float bright = dot(color, vec3(.30, .60, .10));
+			float kind = fract(hue * 7.31);
+			vec3 dye = kind < .45 ? vec3(2.05, 1.42, .30) : kind < .78 ? vec3(2.15, .98, .26) : vec3(1.72, .72, .30);
+			color = mix(color, bright * mix(dye, vec3(1.35, .88, .48), year_state.y * .7), turned * .92);
+		}
 		color *= mix(vec3(.34, .40, .40), vec3(.86, .83, .78), COLOR.r);
 		BACKLIGHT = color * .25 * COLOR.r;
 	} else {
@@ -68,6 +95,13 @@ void fragment() {
 		float moss = smoothstep(.42, .70, COLOR.a * .85 + (stain - .5) * .7 + (fine - .5) * .35);
 		color = mix(color, mix(vec3(.10, .14, .045), vec3(.36, .42, .13), fine * .7 + stain * .3), moss * .92);
 	}
+	if (lying > .2) {
+		// It lies on what looks up and has the sky over it.
+		float rests = smoothstep(.10, .62, up * .7 + COLOR.r * .62 - .52 + (dot(tap.rgb, vec3(.33)) - .2) * (leaf ? .9 : .3)) * smoothstep(.2, 9., lying);
+		color = mix(color, snow_color(.35 + .6 * COLOR.r), rests * (leaf ? .92 : .85));
+		BACKLIGHT *= 1. - rests;
+	}
+	color *= light;
 	if (PROJECTION_MATRIX[3][3] == 0.) {
 		float dots = fract(52.9829189 * fract(dot(floor(FRAGCOORD.xy), vec2(.06711056, .00583715))));
 		if (veil(world, CAMERA_POSITION_WORLD) > dots) discard;

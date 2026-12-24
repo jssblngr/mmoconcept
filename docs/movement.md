@@ -8,7 +8,7 @@ With an appropriate weapon equipped, directing movement into a hostile creature 
 
 **Turning and aiming (0.56, online since 0.57).** The right button, held, stops the character dead and turns them away from the cursor. With a bow in hand it aims, and letting go shoots. Steering stays engaged throughout. Space does the same, so a trackpad needs no held click. [Decisions](decisions.md#056--a-bow-to-try).
 
-**No key breaks your stride (0.58.2).** The creator: "pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement." A click ends a run, and so does Esc with nothing open. What is done standing still ends it too: resting, starting a work, the System window. Full screen and leaving the game's window also stop you, because the pointer is no longer where it was. [Decisions](decisions.md#0582--keep-running).
+**No key breaks your stride (0.59.1).** The creator: "pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement." A click ends a run, and so does Esc with nothing open. What is done standing still ends it too: resting, starting a work, the System window. Full screen and leaving the game's window also stop you, because the pointer is no longer where it was. [Decisions](decisions.md#0591--keep-running).
 
 ## Proposed interpretation for testing
 
@@ -47,4 +47,4 @@ Open questions
 
 ## 0.32 · Friendly contact
 
-The creator requires solid bodies so a traveler can block a path and a later healer can recognize contact. Walking into another traveler stops the blocked step. Back away to disengage or press P to exchange positions, at a run if you like (0.58.2). No automatic push, swap or healing on contact. Try approaching from each side of the bridge and against an inn stool. See [shared rules](multiplayer.md).
+The creator requires solid bodies so a traveler can block a path and a later healer can recognize contact. Walking into another traveler stops the blocked step. Back away to disengage or press P to exchange positions, at a run if you like (0.59.1). No automatic push, swap or healing on contact. Try approaching from each side of the bridge and against an inn stool. See [shared rules](multiplayer.md).

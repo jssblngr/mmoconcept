@@ -32,7 +32,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.58 · first ship | "It feels like a lot is cramped together in the current build." The ship was enlarged and the stores moved to an open hold below. Not yet seen by the creator. |
 | 0.58 · combat | "Currently every swing sounds like it wiffs and misses." Asked for a sound of the weapon connecting and a blood splatter. A hit has its own sound, blood and a flinch now. Not yet heard or seen by the creator. |
 | 0.58 · forest edges | "The dead-straight forest edges. Blend those and make it more natural. There's a similar horizontal line south of South Farms where the South Forest begins." The woods cross both lines raggedly since 0.58.1. Not yet seen by the creator. |
-| 0.58.1 · movement | "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying." No key stops a runner since 0.58.2, and P changes places at a run. Not yet tried by the creator. |
+| 0.58.1 · movement | "Pressing a button, such as accessing your inventory, or E to pick something up, or to talk to someone, shouldn't cancel mouse tracking movement. That's annoying." No key stops a runner since 0.59.1, and P changes places at a run. Not yet tried by the creator. |
 
 ## Automated baseline
 
@@ -1338,9 +1338,9 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
-## 0.58.2 · Keep running
+## 0.59.1 · Keep running
 
-**Change.** No key ends a run, on the client or the server. Version 0.58.2, protocol 51. [Status](project-status.md#0582--keep-running--24-december) · [How it works](technical-architecture.md#0582--hands-and-feet).
+**Change.** No key ends a run, on the client or the server. Version 0.59.1, protocol 52. [Status](project-status.md#0591--keep-running--24-december) · [How it works](technical-architecture.md#0591--hands-and-feet).
 
 **New suite,** `tests/stride.gd` (101 checks, 15 s, isolated storage as below). With the old behaviour put back, 29 of them fail.
 
@@ -1356,15 +1356,51 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **A fault found by the new suite and mended.** Online, E at the font while running: with a single steering message still queued, the rest was cancelled at once and healed nothing. The untouched copy did the same.
 
+**This was built on 0.58.1 while 0.59 was being finished,** so “before” means 0.58.1, and “after” this change on top of it. The two were then merged.
+
 **Linux, Godot 4.7.2, isolated saves, 0 failures before and after:** route, combat, traveler, hunt, settlement, replay, respawn, system, atlas, archery, voyage, care, shared, satchel, folk, toll, landmarks, delivery, teachers, muse, accounts, sharing, select, chat, wire, smooth, granary, group, raising, felling, forge, `tools/life.sh`, `tools/shared.sh` and `tools/online.sh`. The seeded replay still matches. **After only, 0 failures:** content, chunking, draw, and `tools/shared.sh` over a poor link (`NETEM="40 10 0.01"`).
 
 **Failing before and after:** one speed limit in `tests/hands.gd`. Works in sight should add under 0.3 ms a tick. On this machine they add 0.57 ms before and 0.44 ms after, run alone. Everything else in it passes.
+
+**Run again on the merged 0.59.1, 0 failures:** stride, all of the suites named above, 0.59's weather, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/snow.sh`. `tests/hands.gd` was not run again.
+
+**`tools/shared.sh` can fail on a message that isn't the game's.** Over a poor link every check passed in all 5 runs, but 2 of them exited 1, on “1 RID allocations of type … DummyMesh” (or DummyTexture) “were leaked at exit”. The 0.59 on `main` did not show it in 4 runs. The cause is in Godot's stand-in renderer for `--headless`: making meshes and textures while a tile loads in the background loses a few. A small script doing only that, on the 0.59 from `main`, lost some in 5 of 5 runs, and in 0 of 5 with nothing loading in the background. A run that fails on that line alone, with every check passed, can be run again.
 
 **Load matters.** `shared.sh`, `online.sh` and `smooth.gd` each failed at least once here when other suites ran beside them, on the untouched copy too. Run one at a time, they pass.
 
 **Not run:** fishing (it ran out of time on the untouched copy), relief, walls, west and expedition.
 
-**Needs the Mac.** How all of it feels. The tests move the pointer in straight lines. Nobody has yet sorted a satchel at a run with a real mouse or trackpad, or run past a real friend. [Route](project-status.md#0582--keep-running--24-december).
+**Needs the Mac.** How all of it feels. The tests move the pointer in straight lines. Nobody has yet sorted a satchel at a run with a real mouse or trackpad, or run past a real friend. [Route](project-status.md#0591--keep-running--24-december).
+
+## 0.59 · Seasons and weather
+
+**Change.** Calendar, turning sky, weather, snow, ice, trodden paths, torches in rain, cloud shadows. Protocol 51. [Status](project-status.md#059--seasons-weather-and-the-turning-sky--24-december)
+
+**New checks.**
+
+| Run | What it covers |
+| --- | --- |
+| `tests/weather.gd`, from `game/` as the others | **Sky:** the pole stands still, 15° an hour, about 1° a night, a figure a month, exactly back after 1, 3 and 40 years, all twelve upright at midnight on their first night. **Climate:** twelve winters in three worlds; no snow south of the bridge or in summer, snow for three quarters of winter or more at Crosswind, Talon Bend and Keg Lake never bearing. **Walking:** deeper is slower, slides, shut slopes, ice, thaw, paths. **Sharing:** a client holds the server's bytes exactly, and bad bytes change nothing. Shader and world use the same numbers |
+| `sh tools/snow.sh` | A real server and two real clients in winter. One treads a path and the other has it. In snow and over ice, clients were put right by about 1 cm, and by 3.4 cm once. Run it by itself: on a crowded computer steps are skipped, and each costs 7 cm on ice, or 11 on grass |
+| `sh tools/online.sh`, extended | Two players are told the same weather byte for byte. It follows from the number on the server's disk, survives a restart, and that number is never sent. A client that sends weather changes nothing |
+
+**Measured over 18 winters.** Days of snow at Cedarhearth: 17 to 97, in 3 to 11 spells. At Crosswind: 94 to 162. Lakes that bear at Crosswind: 24 to 50 days, 1.7 to 3.5 real ones. Winters had 5 to 25 storms, summers 8 to 21 spells of rain.
+
+**Nobody gets stuck.** On a 3 m grid over the snow country that can be walked today, about a million cells, every place that can be reached in deep snow can also be left. About 35 steep cells can't be climbed to. Measured with the woods of 0.58.1.
+
+**Linux, Godot 4.7.2, isolated saves.** 0 failures in the seven gameplay suites, `weather`, accounts, sharing, select, respawn, wire, night, water, pace, landmarks, content, chunking, system, lagoon, leaks, ways, wild, creatures, folk, roads, toll, archery, blows, care, balance, danger, departure, doorway, facing, hands, felling, forge, fishing, voyage, tavern, teachers, training, untraining, moonstone, muse, granary, group, hearths, hive, hive_fights, identity, landscape, mayors_house, outlook, raising, satchel, signs, smooth, delivery, fauna_art, workshop and `audio/trace.gd`, and in `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The seeded replay plays out as before.
+
+All of that was run again after 0.58.1 was merged in.
+
+**Seen once.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer.
+
+**Failing as on `main`, with the same lines:** `relief` (18), `walls` (5), `west` (1,682) and `expedition` (9). They describe retired maps.
+
+**Cost.** In this container's software renderer, snow adds about 9% to a frame at Cedarhearth and 64 draw calls, and a storm 2 to 5% more. That says little about an M1 Air.
+
+**Looked at in renders** (software drawing): autumn and bare woods, rain in town, snow at Cedarhearth and the logging camp, a snowstorm, cloud shadows, a frozen Talon Bend, a torch in rain and in snow, one line of prints and a trodden path, campfires and the lake shore in storms, the sky at midnight and two hours later, the W panel. To make more, run `tests/weather_views.gd`; its first lines say how.
+
+**Needs the Mac.** The frame rate in a snowstorm and in a snowy settlement. How snow, ice and paths feel. Every new sound: none has been heard. The figures in the sky on a real screen.
 
 ## 0.58.1 · Woods without a ruler
 

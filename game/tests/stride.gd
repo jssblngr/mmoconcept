@@ -1,6 +1,6 @@
 extends SceneTree
 
-# No key breaks your stride (0.58.2): pages, picking up, talking and changing
+# No key breaks your stride (0.59.1): pages, picking up, talking and changing
 # places while running, in the scene (coast.gd), aboard (voyage.gd) and on the
 # server (world.gd), and what a client sees of a swap made at a run.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/stride.gd
