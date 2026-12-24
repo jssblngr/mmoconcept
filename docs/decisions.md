@@ -1086,12 +1086,16 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 
 **A carrier who really walks it: wanted, not built yet.** The creator, asked about one: "the walking carrier - it should be built to be efficent and not cost when no one is around anyway. we should keep that in mind as this world grows exponentially."
 
+And on who he is, in another session, passed on word for word: "I think that'd be cool. He needs to be as deranged and eccentric as the rest of the world. If he somehow gets killed by a monster, a healer should be able to raise him so he can continue on his path. No need to build a wisp mechanic with him."
+
 The plan, open to change:
 - **Where the carrier is comes from the world's clock,** as the moon does. The road, the stops and the hour say it, so nothing is worked out, saved or sent while nobody is near, and a server that restarts loses nothing.
 - **One way a day.** Pier to fort is a little over 4 km, some 50 minutes at a resident’s pace. With stops at the halfway house and the toll that is one day of the world. The night is spent where the day ended, and the next day goes back.
 - **The body and the cart are made when somebody comes near** and put away again.
-- **Somebody in the way or talking to the carrier** makes them wait. They catch up once nobody is looking.
-- **Open:** who it is, what they say, whether wild creatures trouble them, and whether there are two who meet at Mab's.
+- **Somebody in the way or talking to him** makes him wait. He catches up once nobody is looking.
+- **Creatures can kill him,** but only while somebody is near, since otherwise nothing happens on the road at all. He lies where he fell, without a wisp, and a Healer raises him as they would a traveller. Then he goes on from there.
+- **If no Healer comes** (proposal): he lies there until the next dawn. Then he is on the road again by the clock, and has his own account of what happened. All that is kept meanwhile is where and when he fell.
+- **Open:** his name, his people, what he says, and what he makes of being raised.
 
 ### An empty place costs nothing
 
