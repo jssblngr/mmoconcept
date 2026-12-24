@@ -79,7 +79,7 @@ func who_is_waiting():
 		if people[id].has("place") or Residents.PEOPLE.has(id):
 			continue
 		waiting[id] = people[id].look
-	check(waiting.keys()==["chum","carrier"],"Chum and Barrow wait: %s" % [waiting.keys()])
+	check(waiting.keys()==["carrier"],"Barrow waits: %s" % [waiting.keys()])
 	for id in ["chum","tibb"]:
 		brothers[id] = people[id].look
 	check(brothers.chum.cloth.get("head","")=="chum" and brothers.tibb.cloth.get("head","")=="tibb","each with a head of his own")

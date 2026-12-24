@@ -112,7 +112,12 @@ func day(motion):
 	var movers := been.keys().filter(func(id): return folk.lives[id].hours.size()>1)
 	check(movers.size()>=12,"the village has %d people about" % movers.size())
 	for id in movers:
-		check(been[id].size()>=3,"%s goes places (%s)" % [id,been[id].keys()])
+		# Chum goes to one place, and home again.
+		var spots := {}
+		for entry in folk.lives[id].hours:
+			for name in entry.spots:
+				spots[name] = true
+		check(been[id].size()>=mini(3,spots.size()),"%s goes places (%s)" % [id,been[id].keys()])
 		check(walked[id]>20,"%s walks (%d m)" % [id,walked[id]])
 	check(walked.care==0,"Sella has not moved")
 	check(spoken>20,"%d lines overheard in a day" % spoken)

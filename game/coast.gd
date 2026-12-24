@@ -231,6 +231,7 @@ func _ready():
 		sea.name = "Sea"
 		add_child(sea)
 		sea.build(self)
+		neighbors.sea = sea
 		meadow = preload("res://meadow.gd").new()
 		meadow.name = "Meadow"
 		add_child(meadow)
@@ -418,6 +419,7 @@ func land_as(body: String,guise: Array):
 	disembark()
 	motion.storey = 0
 	arrive(preload("res://voyage/plan.gd").ASHORE)
+	folk.welcome()
 	fight.player.facing = Vector2(1,0)
 	hero.rotation.y = -atan2(1,0)
 	refresh()

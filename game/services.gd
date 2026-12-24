@@ -13,6 +13,10 @@ const Archery = preload("res://archery.gd")
 const ARCHER := "fletcher"      # who lends the practice bow, to anybody
 const BOW_TOPIC := "May I borrow a bow?"
 const Toll = preload("res://toll.gd")
+const Content = preload("res://content.gd")
+const MAYOR := "chum"           # so they say
+const SENDER := "quay"          # Tarn, who sends newcomers to him
+const APPROVED := "approved"    # a mark on whoever has been, once Tarn has asked
 static var chance := RandomNumberGenerator.new()
 # Before a good's id, in what is said to Nib: every one of them, not just one.
 const ALL := "all "
@@ -116,6 +120,12 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		message = Coal.DATA.sella.dark
 	if Coal.keeps(id) and Coal.hello(book):
 		message = Coal.hello(book)
+	# "See the mayor," says Tarn, and nothing else. What it was about nobody asks.
+	if id==MAYOR and SENDER in book.visits and id not in book.visits:
+		message = Content.hint("mayor_found")
+	elif id==SENDER and MAYOR in book.visits and APPROVED not in book.visits:
+		book.visits.append(APPROVED)
+		message = Content.hint("mayor_approved")
 	if id in Wardrobe.Training.COURSES:
 		var role = Wardrobe.Training.COURSES[id].role
 		if id=="spring" and book.profession=="Traveller":

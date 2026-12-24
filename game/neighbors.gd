@@ -9,6 +9,7 @@ var state = preload("res://player.gd").new()
 var clock := 0.0
 var beat := 0
 var ground
+var sea             # sea.gd, for a float on the water. Null in previews
 
 # Where each is drawn, following where they are (folk.gd or the server).
 var drawn := {}
@@ -18,6 +19,7 @@ var walked := {}    # ground covered and time passed since their last pose
 var owed := {}
 var few := []       # who they are just now
 const Folk = preload("res://folk.gd")
+const Angler = preload("res://angler.gd")
 const SIGHT := 30.0
 const UPWARD := .55     # how far back a head goes to look at the sky
 const FACING := 3.4     # a resident standing still turns to you this near
@@ -136,15 +138,25 @@ func animate(point: Vector2,dt: float,stream: Node=null):
 		var distance := point.distance_to(drawn[id])
 		var angle := -atan2(person.heading.x,person.heading.y)
 		var still: bool = not person.walking and stride<.004
-		if still:
+		var manner: Dictionary = Folk.manner(place) if still else {}
+		var fishes: bool = manner.get("manner","")=="line" and actor.painted
+		if fishes:
+			# He stays as he is, whoever comes, and only turns his head.
+			var out: Vector2 = manner.at.direction_to(manner.face)
+			angle = -atan2(out.x,out.y)
+		elif still:
 			var look: Vector2 = drawn[id].direction_to(point)
 			angle = -atan2(look.x,look.y) if distance<FACING and not person.apart else angle+sin(clock*.68+id.hash()%64)*.3
 		actor.rotation.y = angle if jumped else lerp_angle(actor.rotation.y,angle,1.0-exp(-owed[id]*(5.5 if still else 9.0)))
 		var sits: bool = person.get("seated",false)
-		if sits and not actor.acting and actor.painted:
+		if fishes and not actor.acting:
+			Angler.new().begin(actor,manner.face,sea)
+		elif sits and not actor.acting and actor.painted:
 			preload("res://sitting.gd").new().begin(actor)
-		elif not sits and actor.acting:
+		elif not sits and not fishes and actor.acting:
 			actor.acting.rise()
+		if fishes:
+			actor.acting.gaze = Vector3(point.x,actor.position.y+1.5,-point.y) if distance<FACING else null
 		state.mending = sella_glow if id=="care" else 0.0
 		actor.distant = id not in few
 		actor.pose(walked[id],owed[id],state,false)
@@ -152,7 +164,7 @@ func animate(point: Vector2,dt: float,stream: Node=null):
 			var rig: Skeleton3D = actor.skeleton
 			var bone := rig.find_bone("Head")
 			var nod := .13*sin(clock*4) if distance<3 and not person.apart else .06*cos(clock+id.hash()%64)
-			if Folk.gazing(place):
+			if manner.get("manner","")=="up":
 				nod += UPWARD
 			rig.set_bone_pose_rotation(bone,rig.get_bone_pose_rotation(bone)*Quaternion(Vector3.RIGHT,nod))
 		walked[id] = Vector2.ZERO

@@ -1,5 +1,5 @@
 {
-	"about": "Where the residents go through the day. spots are places in the world: [east, north], as F3 shows them, and optionally a second point to look toward while standing there. Each resident has a list of hours, early to late: from is the hour (0 to 24), at lists the spots they drift between, linger is the shortest and longest stay in seconds. home always means their own marker on the tile. potter lets someone take a few steps about their marker, up to that many metres. stray lets someone wander with no errand: they end up within that many metres of a spot, stop on the way when they like, change their mind and step round people. A spot with something to look at is stood on exactly, and a last \"up\" there means they look at the sky. over names a spot in the middle of a bridge that lies between the others, so that the way across is looked for only once. Anyone left out stands at their marker all day (Sella does, because the font’s care works beside it). Everyone can be spoken to wherever they are, so keep teachers within an easy walk of their usual ground.",
+	"about": "Where the residents go through the day. spots are places in the world: [east, north], as F3 shows them, and optionally a second point to look toward while standing there. Each resident has a list of hours, early to late: from is the hour (0 to 24), at lists the spots they drift between, linger is the shortest and longest stay in seconds. home always means their own marker on the tile. potter lets someone take a few steps about their marker, up to that many metres. stray lets someone wander with no errand: they end up within that many metres of a spot, stop on the way when they like, change their mind and step round people. A spot with something to look at is stood on exactly, and a last \"up\" there means they look at the sky, or \"line\" that they sit on a keg and fish, with the float on that second point. over names a spot in the middle of a bridge that lies between the others, so that the way across is looked for only once. Anyone left out stands at their marker all day (Sella does, because the font’s care works beside it). Everyone can be spoken to wherever they are, so keep teachers within an easy walk of their usual ground.",
 	"spots": {
 		"behind the bar": [1472.1, 3982.1, 1471.2, 3978.7],
 		"bar end": [1474.1, 3980.5, 1471.9, 3981.1],
@@ -41,6 +41,7 @@
 		"mayor's gate": [1428.4, 3973.0, 1430, 3966],
 		"shrine step": [1447.6, 3946.6, 1451, 3944],
 		"shrine east": [1457.2, 3946.4, 1451, 3944],
+		"mayor’s keg": [1288.4, 3931.2, 1284.7, 3929.0, "line"],
 		"pier end": [1288.2, 3928.4, 1278, 3929],
 		"pier middle": [1311.6, 3926.6, 1311, 3918],
 		"pier foot": [1328.0, 3927.0, 1318, 3928],
@@ -168,6 +169,11 @@
 		],
 		"tidekeeper": [
 			{"from": 0, "at": ["home"], "linger": [20, 50], "potter": 3.5}
+		],
+		"chum": [
+			{"from": 0, "at": ["home"], "linger": [120, 300]},
+			{"from": 6.5, "at": ["mayor’s keg"], "linger": [200, 400]},
+			{"from": 20, "at": ["home"], "linger": [120, 300]}
 		],
 		"tibb": [
 			{"from": 0, "at": ["home", "mayor’s birch", "by the notice board", "stars by the house", "stars by the birch", "stars on the path"], "linger": [15, 160], "stray": 2},

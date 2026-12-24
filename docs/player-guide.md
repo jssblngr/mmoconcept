@@ -253,7 +253,7 @@ The old roadblocks are gone and three roads lead out: north to the loggers of Ce
 
 Each settlement has a spring of its own. If you fall in that country and choose to return, you wake beside the nearest one.
 
-Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the captain. She will tell you what she thinks of your chances, and Chum takes a toll from anyone who means to try all the same. Coming back is free.
+Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the captain. She will tell you what she thinks of your chances, and Tolliver takes a toll from anyone who means to try all the same. Coming back is free.
 
 Creatures
 ---------

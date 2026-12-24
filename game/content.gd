@@ -24,7 +24,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","no_bow","no_arrows","map_fog","map_beyond","map_all"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","no_bow","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -624,16 +624,17 @@ static func build_routines(c: Checker,source: Dictionary,residents) -> Dictionar
 		if id=="home":
 			c.say('%s: "home" always means a resident\'s own marker. Call this spot something else.' % where)
 		var v = spots[id]
-		var up: bool = v is Array and v.size()==5 and v[4] is String and v[4]=="up"
-		if up:
+		var manner := ""
+		if v is Array and v.size()==5 and v[4] is String and v[4] in ["up","line"]:
+			manner = v[4]
 			v = v.slice(0,4)
 		if not v is Array or v.size() not in [2,4] or v.any(func(n): return not (n is float or n is int)):
-			c.wrong(where,"at","[east, north] or [east, north, look east, look north], with \"up\" after that for someone who looks at the sky",v)
+			c.wrong(where,"at","[east, north] or [east, north, look east, look north], with \"up\" after that for someone who looks at the sky, or \"line\" for someone who sits and fishes there",v)
 			continue
 		out.spots[id] = {"at":Vector2(v[0],v[1])}
 		if v.size()==4:
 			out.spots[id].face = Vector2(v[2],v[3])
-			out.spots[id].up = up
+			out.spots[id].manner = manner
 	var people: Dictionary = c.group(source,"residents","the file")
 	for id in people:
 		var where := 'routine "%s"' % id

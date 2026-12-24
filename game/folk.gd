@@ -97,6 +97,32 @@ func _init(map):
 		lives[id] = life
 	home()
 
+# Somebody has just come down the gangway. Tarn, if he is anywhere about the
+# pier, goes to meet them and sends them to the mayor, with no details.
+const GREETER := "quay"
+const GREETS_AT := "pier end"
+const GREETS := 7.0          # metres from the newcomer
+var greeting := 0.0          # seconds left in which he still might
+func welcome():
+	var life: Life = lives.get(GREETER)
+	if not active or not life or not spots.has(GREETS_AT) or life.person.place.distance_to(spots[GREETS_AT].at)>WATCHED*.5:
+		return
+	greeting = 60.0
+	life.pause = 0.0
+	if not life.path and life.id not in seekers and life.person.place.distance_to(spots[GREETS_AT].at)>GREETS*.6:
+		life.from = ""
+		life.spot = GREETS_AT
+		seekers.push_front(life.id)
+
+func greet(dt: float,people: Array,held: Dictionary):
+	greeting -= dt
+	var life: Life = lives[GREETER]
+	if held.has(GREETER) or not people.any(func(p): return p.distance_to(life.person.place)<GREETS):
+		return
+	greeting = 0.0
+	said.append([GREETER,Content.hint("mayor_first")])
+	life.quiet = maxf(life.quiet,40.0)
+
 # Everyone at their marker, standing still. Fixtures and previews stay so.
 func home():
 	active = false
@@ -255,6 +281,8 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 		changed = seek() or changed
 	if changed:
 		solidify()
+	if greeting>0:
+		greet(dt,people,held)
 	converse(dt,hour,people,held)
 
 # Standing about in the middle of a walk. Solid like anyone who stands.
@@ -846,10 +874,11 @@ func present(hour: float) -> Dictionary:
 		now.clear = weather.cloud<.5 and weather.fall<=0.0
 	return now
 
-# Whether somebody standing here has their head back, looking at the sky.
-static func gazing(p: Vector2) -> bool:
-	for name in ROUTINES.spots:
-		var spot: Dictionary = ROUTINES.spots[name]
-		if spot.get("up",false) and spot.at.distance_squared_to(p)<.04:
-			return true
-	return false
+# The spot here that has a manner of its own (routines.json): "up" for looking at
+# the sky, "line" for fishing. {} anywhere else.
+static var MANNERS: Array = ROUTINES.get("spots",{}).values().filter(func(spot): return spot.get("manner",""))
+static func manner(p: Vector2) -> Dictionary:
+	for spot in MANNERS:
+		if spot.at.distance_squared_to(p)<.04:
+			return spot
+	return {}

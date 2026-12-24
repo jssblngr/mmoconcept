@@ -15,12 +15,36 @@
 		"Say that again another day. I wasn’t listening, and I’m sorry."
 	],
 	"greetings": {
+		"chum": {
+			"any": [
+				"Come about the position? It’s taken. It’s me.",
+				"Sit down if you like. That’s a ruling.",
+				"I approved something this morning. I couldn’t tell you what.",
+				"Nobody’s complained all week. Nobody’s spoken to me all week. I call that order."
+			],
+			"dawn": [
+				"It’s too early to govern. It’s just right for mackerel."
+			],
+			"day": [
+				"This is my busy time. Look at it."
+			],
+			"dusk": [
+				"Supper comes over about now. I don’t ask. You don’t ask a supper."
+			],
+			"night": [
+				"The mayor’s asleep. I’m telling you that as a favour."
+			],
+			"hurt": [
+				"That looks bad. You want Sella, by the font. I’d walk you over, only I’m sitting."
+			]
+		},
 		"quay": {
 			"any": [
 				"Mind the needle. I’ve sewn my own sleeve to three sails this week and I’m not proud of any of them.",
 				"If a sail tears, it’s the wind’s fault. If a shirt tears, it’s mine. I know which I’d rather mend.",
 				"The pier creaks in a different place every day. Somebody is moving the creak. I’ve a few suspects.",
-				"Tibb says a hundred and fifty-four boards in the pier. I laid them. I’d have said a hundred and fifty. I went and counted."
+				"Tibb says a hundred and fifty-four boards in the pier. I laid them. I’d have said a hundred and fifty. I went and counted.",
+				"I asked Chum what his father was king of. He looked at his float for the rest of the afternoon."
 			],
 			"dawn": [
 				"Best hour for canvas. The dew shows me every hole I pretended not to see last night."
@@ -120,7 +144,8 @@
 			"any": [
 				"Weight on the back foot. No, the other back foot. There.",
 				"I heard you coming. That’s fine for now. We’ll fix it.",
-				"You’ve been leaning into your swings. The ground told me."
+				"You’ve been leaning into your swings. The ground told me.",
+				"A basket goes from the font to the mayor’s house at dusk. It comes back empty. I look the other way. It’s a good way to look."
 			],
 			"dawn": [
 				"Long night, nothing in it. That’s the best kind of night there is."
@@ -143,7 +168,8 @@
 			"any": [
 				"Straighten up. Better. Now say what you came to say.",
 				"A line is only people who have decided not to leave. Remember that when it’s your turn.",
-				"I don’t give praise. I give harder drills. You may take that how you like."
+				"I don’t give praise. I give harder drills. You may take that how you like.",
+				"Somebody built the mayor’s house properly. Three floors, a study, two staircases. He sleeps in the hall, with his boots on."
 			],
 			"dawn": [
 				"The yard is mine for an hour before the noise starts. You may stay if you’re quiet."
@@ -166,7 +192,8 @@
 			"any": [
 				"Breathe out first. Everyone forgets that half.",
 				"I was listening to the pipe under the porch. It was saying something rude, I think.",
-				"You have more left than you believe. You’re also spending it faster than you believe."
+				"You have more left than you believe. You’re also spending it faster than you believe.",
+				"I asked Sella once why she feeds the two of them. She told me about the weather."
 			],
 			"dawn": [
 				"The first cup of the day is the clearest. I save it for whoever turns up. That’s you."
@@ -229,7 +256,8 @@
 			"any": [
 				"Copper’s hot, floor’s swept, and the rats are only visiting. What more could you want?",
 				"Somebody carved a boat into my second-best table. It’s a good boat. I’ve put the price up.",
-				"If you’re looking for a quiet corner, I’ve three. If you’re looking for a clean one, I’ve one."
+				"If you’re looking for a quiet corner, I’ve three. If you’re looking for a clean one, I’ve one.",
+				"Chum told me his father was a prince. He told Vey a prince’s cousin. It gets further away every time."
 			],
 			"dawn": [
 				"We’re not open. We’re not shut either. We’re having a think."
@@ -299,7 +327,8 @@
 			"any": [
 				"Stand upwind. There. Now we can be friends.",
 				"My hands won’t come clean until spring. I’ve decided this is my natural colour.",
-				"The swallows are back on the rafters. They don’t mind the smell. Swallows have manners."
+				"The swallows are back on the rafters. They don’t mind the smell. Swallows have manners.",
+				"The mayor’s house is on the oldest map I have. It says ‘mayor’ there too. I don’t like that at all."
 			],
 			"dawn": [
 				"The tide left me a glove this morning. Only the one. I’ve hung it up in case it’s missed."
@@ -769,7 +798,8 @@
 			"any": [
 				"You’ve been leaning on the salt pork. It’s been counted, so I’d know.",
 				"Forty blankets. I sent for forty. I am trying not to be suspicious.",
-				"Sign here. It doesn’t matter for what. I just like to see it filled in."
+				"Sign here. It doesn’t matter for what. I just like to see it filled in.",
+				"Rope, pitch, salt pork, blankets. I count everything that comes up that road. I’ve never had a toll."
 			],
 			"dawn": [
 				"Cart’s late. The cart is always late. If it came early I’d send for Rook."
@@ -857,7 +887,8 @@
 			"any": [
 				"Edda says no, I say twelve, and somehow I’m the villain.",
 				"A duck went under this morning without paying. I’ve got a description.",
-				"I know everyone who’s gone over. It’s the ones who come back I enjoy."
+				"I know everyone who’s gone over. It’s the ones who come back I enjoy.",
+				"People ask who it’s for. They don’t ask twice."
 			],
 			"dawn": [
 				"River’s smoking. It does that when it’s colder than it’s pretending."
@@ -1051,6 +1082,32 @@
 		}
 	},
 	"topics": {
+		"chum": {
+			"Are you the mayor?": [
+				"Somebody has to be. Everyone else was busy.",
+				"Who else would be sitting here?"
+			],
+			"Is the big house yours?": [
+				"I sleep in the hall. You get the breeze.",
+				"There’s a room upstairs I’m saving."
+			],
+			"Who was your father?": [
+				"Royalty, I said. Mind the line.",
+				"You’d know the name. That’s why I don’t say it."
+			],
+			"Who’s the boy?": [
+				"He’s got a lot on. I don’t interrupt.",
+				"My brother. He’s never wrong, you know. It’s a bit much, at breakfast."
+			],
+			"Catching anything?": [
+				"Something’s nibbling. It’s been nibbling since spring.",
+				"I let that one go. It hadn’t got to me yet, but I let it go."
+			],
+			"What’s the toll for?": [
+				"There’s a bridge with my name on it? Is it a good one?",
+				"I’ve never seen a glint of it. Glint of what? Never mind."
+			]
+		},
 		"fletcher": {
 			"May I borrow a bow?": [
 				"You’ve got one. Q takes it up. Right button or Space, pull away from the straw, wait for the bright line, let go. If it isn’t in your hands, it’s sulking on your back.",
@@ -1069,6 +1126,15 @@
 			]
 		},
 		"quay": {
+			"Where do I find the mayor?": [
+				"He’ll be in a meeting.",
+				"The big house. Teal doors. Knock. Nobody answers, but it’s polite.",
+				"You’ve walked past him."
+			],
+			"Where do the carts go?": [
+				"Up the East Road, full, and back again lighter. You’ll know it by the ruts.",
+				"The fort eats like a fort. All of it goes past my nose first."
+			],
 			"Anywhere worth seeing?": [
 				"Down the coast, past where the sand runs out. There’s a cove. Someone there knows more ways in than there are doors.",
 				"North, if you like a shore with something to say. South, for the cove. The person there will tell you it isn’t the only way in. It never is."
@@ -1270,6 +1336,23 @@
 		}
 	},
 	"asides": {
+		"chum": [
+			{"say": "I hereby declare a fishing holiday. Carried.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "By order of me.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "The mayor isn’t in. Try the pier.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "All those against? Nobody. There’s never anybody.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "I’ve a meeting. It’s with a mackerel.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "Taxes are put off. Something’s nibbling.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "Let it be known. No. I’ve lost it. Let it not be known.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "My father would’ve had a man for this.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "Motion to stay sitting down. Carried.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "Any other business? No? Good.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "Was that a bite? I’ll look into it.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "I’ll form a committee. When it’s warmer.", "when": {"time": ["dawn", "day", "dusk"]}},
+			{"say": "Office hours are over.", "when": {"time": ["night"]}},
+			{"say": "Who put the stairs all the way over there?", "when": {"time": ["night"]}},
+			{"say": "Put it on the desk. If you find the desk, tell me.", "when": {"time": ["night"]}}
+		],
 		"quay": ["That’s not a tear. That’s a feature.", "Over, under, over, ow."],
 		"ash": ["A bit more sun. Come on. A bit more.", "There. Now that’s a red."],
 		"care": ["No coins, please. It isn’t that sort of font.", "In you go, little pear.", "You’re humming again. No, not you. The water."],
@@ -1453,6 +1536,9 @@
 		"fortbow": ["Feet.", "Better. Awful, but better."]
 	},
 	"exchanges": [
+		{"lines": [["quay", "Caught anything?"], ["chum", "I’ve delegated it."]]},
+		{"lines": [["chum", "Tarn. As your mayor."], ["quay", "No."], ["chum", "Fair enough."]]},
+		{"lines": [["quay", "There’s somebody new, asking for you."], ["chum", "Tell them I’m out."], ["quay", "You are out."], ["chum", "There you are, then."]]},
 		{"lines": [["hollow", "This one’s Bernard."], ["drillmaster", "HELLO, BERNARD."], ["hollow", "He’s shy, Hale."]]},
 		{"lines": [["captain", "You’re blocking the gate again."], ["hollow", "They like to look."], ["captain", "I know they do."]]},
 		{"lines": [["guard", "How are my knees today?"], ["hollow", "Cleaner than ever."], ["guard", "I fell on purpose."], ["hollow", "I can tell."]]},

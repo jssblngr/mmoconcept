@@ -15,10 +15,12 @@
 		"quay": {
 			"title": "Tarn  ·  Sailmaker",
 			"look": {"body": "human_m", "face": 3, "hair": 21, "beard": 7, "cloth": {"outer": "31475d", "under": "aa8e6c", "third": "3d3b37"}, "hat": ["cap", "7a2f26"]},
-			"hello": "Welcome to {netting}. One pier, three good shirts between us. The carriers are out east again. Some take {tollboard}, some {shingle_ford}.",
+			"hello": "Welcome to {netting}. One pier, three good shirts between us. New, are you? You’ll want to see the mayor, then. Everybody does.",
 			"topics": {
+				"Where do I find the mayor?": "Ask anybody. They’ll all point somewhere.",
 				"Anywhere worth seeing?": "Ask Ula. She’s just down the shore, she’s purple, and she sells maps. I’ve only heard things. South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others.",
 				"May I borrow a rod?": "Take the ash one. Walk up to the water softly, on the pier or the beach. Point where you want the line and press E. Bread’s in the reel box. If a fish runs, pull across it, never against it. And if you break the rod I’ll cry, and you’ll have to watch.",
+				"Where do the carts go?": "Out east, to {fort_rostock}. What comes in by sea goes up that road. It’s over {tollboard}, or through {shingle_ford} if you don’t mind wet boots.",
 				"What’s biting?": "Mackerel along the beach at dawn and dusk. Flounder on the sand while the tide’s coming in. Pollock under these boards at high water, and high water is three o’clock, both of them. For trout and chub go to {wend}: three rocks close to the near bank. Eels there after dark.",
 				"Who owes you money?": "Old Arrears. Big as a door. It lies off the end of this pier when the tide’s in. Don’t offer it bread, it never took bread in its life. It takes the small fish you’ve already caught. That’s how it got my purse. I’d only just caught the purse."
 			}
@@ -333,7 +335,8 @@
 			"topics": {
 				"What’s that across the river?": "The timber mill. Logs came down from the camp above Cedarhearth and Greta’s people hooked them out on that bank. That’s {fort_rostock}, that is, the whole of it, wet and in the wrong order.",
 				"Why is it guarded?": "{fort_rostock} kept getting visitors who couldn’t lift the gate, never mind hold it. Brave ones. So now somebody looks at you first. It’s kinder than it sounds.",
-				"Where does the toll go?": "Rope, pitch and bandages. Oswin sends me a receipt. I’ve framed one.",
+				"Where does the toll go?": "It goes to the mayor.",
+				"Have you met the mayor?": "No.",
 				"Is there another way over?": "Not here, there isn’t. I hear there’s a log bridge up past the camp, and a wet way round by {tamarak}. I didn’t say either of those are a good idea."
 			}
 		},
@@ -431,10 +434,19 @@
 			}
 		},
 		"chum": {
-			"title": "Chum",
-			"waiting": true,
+			"title": "Chum  ·  Mayor, so they say",
+			"place": [1424.2, 3984.6],
 			"size": [1.05, 1.0, 1.05],
-			"look": {"body": "heavy_m", "head": "chum", "stains": true, "cloth": {"outer": "5b5546", "under": "7d735c", "third": "443e35"}}
+			"look": {"body": "heavy_m", "head": "chum", "stains": true, "cloth": {"outer": "5b5546", "under": "7d735c", "third": "443e35"}},
+			"hello": "Shh. The mayor’s working.",
+			"topics": {
+				"Are you the mayor?": "So they tell me. There’s no hat. I asked about a hat.",
+				"Is the big house yours?": "Three floors. I’ve seen most of it. There’s a study. I’ve never studied in it.",
+				"Who was your father?": "Royalty. On the mainland. Is that a bite?",
+				"Who’s the boy?": "That’s my brother. He’s busy.",
+				"Catching anything?": "He tells me when, and I throw. I’ve never gone home with an empty bucket. I’m a very good fisherman.",
+				"What’s the toll for?": "What toll?"
+			}
 		},
 		"tibb": {
 			"title": "Tibb  ·  Of Pebblewick",

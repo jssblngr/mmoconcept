@@ -14,6 +14,9 @@
 		"map_all": "Nobody has drawn the rest yet.",
 		"no_bow": "You have no bow. Linnet, in {threadmarket}, lends one to anybody.",
 		"no_arrows": "You are out of arrows. Linnet, in {threadmarket}, has more. They’re free.",
+		"mayor_found": "You’ve found him! What’s it about? No, don’t tell me. Approved.",
+		"mayor_approved": "You found him, then. Did he approve it? He approves everything. That’s why we send people.",
+		"mayor_first": "Off the boat? You’ll want to see the mayor.",
 		"satchel_full_largest": "No room left. Sell something to Nib or set it down."
 	}
 }

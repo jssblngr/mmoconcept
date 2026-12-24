@@ -566,6 +566,6 @@ func window():
 			most = maxf(most,absf(angle_difference(scene.neighbors.actors[who].rotation.y,-atan2(person.heading.x,person.heading.y))))
 		check(most<.4 if who==WHO else most>1,"%s %s (%.2f)" % [who,"goes on looking where he was" if who==WHO else "turns to you",most])
 	check(scene.neighbors.actors[WHO]!=null and he.place==he.home and vey.place==vey.home,"standing at home")
-	check(Folk.gazing(Folk.ROUTINES.spots["stars on the path"].at) and not Folk.gazing(he.home),"he has places to look up from")
+	check(Folk.manner(Folk.ROUTINES.spots["stars on the path"].at).get("manner","")=="up" and Folk.manner(he.home).is_empty(),"he has places to look up from")
 	scene.queue_free()
 	await process_frame
