@@ -20,6 +20,10 @@ uniform bool own_hair = false;
 uniform bool own_skin = false;
 uniform bool own_eyes = false;
 uniform float bristly = 0.0;
+// The shadow of a beard, or stubble, in the same place on every new face (beard.gd): red is
+// the lip, green the chin, blue the jaw, the fourth the throat, and under how much of each.
+uniform sampler2D undergrowth : filter_linear_mipmap, repeat_disable, hint_default_black;
+uniform vec4 under = vec4(0.0);
 
 float lightness(vec3 c) {
 	return dot(c,vec3(.299,.587,.114));
@@ -62,6 +66,10 @@ void fragment() {
 	// Bristles stand in the same light as the cheek beneath them.
 	float shade = clamp(light/max(lightness(skin_was),.02),.25,1.3);
 	now = mix(now,stubble*mix(shade,1.0,.25),part.a*bristly);
+	if (under!=vec4(0.0)) {
+		vec4 grown = texture(undergrowth,UV)*under;
+		now = mix(now,stubble*mix(shade,1.0,.25),clamp(max(max(grown.r,grown.g),max(grown.b,grown.a)),0.0,1.0));
+	}
 	now = clamp(now,0.0,1.0);
 	ALBEDO = OUTPUT_IS_SRGB ? now : pow(now,vec3(2.2));
 	NORMAL_MAP = texture(relief,UV).rgb;
