@@ -8,8 +8,8 @@
 | --- | --- | --- |
 | [A. The peoples](#a-the-peoples) | What it means to be born a Knott or a Halfling | Drafted and measured. One question open |
 | [B. Spirit](#b-spirit) | The Sun's way and the Moon's way, and what a new healer does all evening | **Accepted by the creator, 24 December** |
-| C. Trainers | Who teaches what, and how hard they pull | Next |
-| D. When they open | Doors along the way | |
+| [C. Trainers](#c-trainers) | Who teaches what, and how hard they pull | Drafted. Two new skills measured |
+| D. When they open | Doors along the way | Next |
 | E. Abilities on the number keys | One, two or none | |
 | F. First steps to the Moon | The glow, the book, meditation | |
 | G. Crafts | How many, without guilds | |
@@ -496,3 +496,216 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 - **These evenings aren't part A's.** There the healer waited beside the font's nearest dens only, and nobody mended after a fight. Compare within a table.
 - **Guessed:** that a healer presses on with their own Health below 45% of a friend's, and stops at a third of their own. That a company goes on when everybody has three quarters of their Health. The bots never step back.
 - **Not checked:** three healers together, giving to each other in the hive, long journeys, a slow connection. **Nobody has played it,** and nothing was tried on a Mac.
+
+---
+
+# C. Trainers
+
+## In two minutes
+
+![The trainers between Earth, Sun and Moon. Three new people, seven who are here already and would teach something new](art/classes/trainers.jpg)
+
+**Three new people are enough for now.** Everybody else is on the island already and only waits to be asked.
+
+| New | Who | What they give |
+| --- | --- | --- |
+| **Moth** | A Minou in Cedarhearth, asleep wherever the sun is. The first Minou ashore | *Answer*: a bite that misses you is an opening. *Flank*: hit what looks the other way. For everybody who dodges |
+| **Posy** | A Halfling in the Copper Kettle who throws darts at a beam and never looks | *Throwing*, as soon as there are darts |
+| **Osric** | The one old knight of the Requited, by Fort Rostock's east gate | *Amber*, for Paladins, as soon as there is amber to wear |
+
+| Here already | Would teach |
+| --- | --- |
+| **Mab** at the Halfway fire | *Keeping watch* and *Tending*: the fighting a healer can do, and the healing a fighter can. **She is the way to be both.** "Halfway to anywhere, this is," she says today |
+| **Linnet** in the Fighter's Yard | *Drawing* a bow sooner |
+| **Nettie** in Tamarak, who knows toads | *Venom*, as soon as there are darts or daggers to put it on |
+| **Corrie** at the hive's mouth, who counts the red ones | How a Redjaw thinks, as Grell teaches hounds |
+| **Ena** | *Kindling*, [accepted with part B](#b-spirit) |
+| **Oda** | Lessons against the cold |
+| **Seren** | The deep pool and sitting still. That's part F |
+
+**One rule for the pull: a trainer takes only from what has little in common with their own lesson.** It turns out that every class can then train everything it needs and loses nothing. Only somebody who wants the purest of two sides at once pays for it.
+
+**Halfway works.** Somebody who trains only with Mab fights about 70% as well as a fighter of the same hours and heals about 40% as well as a healer.
+
+**What can be built first:** Mab's two lessons, Moth's Answer and Linnet's Drawing. They need no new items. Mab's are data alone.
+
+**Tell me if one of the three new people is wrong.** Otherwise I go on with when each of them opens.
+
+## The pull, exactly
+
+*Decided: the further out, the harder they pull. The purest takes one and a third. Halfway between two sides leaves both alone. What is forgotten pays only what it cost. Proposed: how that works for every lesson, and not only for the three corners.*
+
+1. **Every lesson has a place** between Earth, Sun and Moon. It belongs to the lesson, not to the person: Orla and Ena both teach Endurance, and it stands in the middle whoever teaches it.
+2. **A lesson takes old ranks only from skills that stand far from it.** The less two have in common, the more it takes, up to one and a third. What stands furthest goes first.
+3. **What a rank counts for your lean** is where it stands. A rank of Force counts for the Earth, one of Keeping watch half for the Earth and half for the Sun, one of Fitness or Endurance for nobody.
+4. **They say it first,** before the first lesson, and only if there's something to take.
+
+**Why not simply by corners,** as I first did it. A Viper knows venom, which is half the Moon's. With pull by corners a hundred lessons with Orla in plain hitting would have wiped it out. Now Orla and Nettie have enough in common to leave each other's work alone.
+
+**Who can train what, without losing anything.** *Calculated, one lesson in each of everything the class needs.*
+
+| Class | Leans to Earth, Sun, Moon | Loses |
+| --- | --- | --- |
+| Anchor, Mauler, Fencer, Strider, Ranger | 66 to 95%, 0 to 9%, 0 to 5% | nothing |
+| Viper, Warden | 73 and 55%, 0 and 9%, 22 and 11% | nothing |
+| Paladin, with Osric, Hale and Mab | 46%, 34%, 0 | nothing |
+| **A Paladin who wants Orla's Force and Tovin's Mending as well** | 57%, 43%, 0 | **1.33 of one for each lesson of the other** |
+| Wayfarer, with Mab, Maud and Seren | 26%, 34%, 10% | nothing |
+| A healer who trains the bow with Linnet | 16%, 73%, 0 | nothing |
+| Lifecaller, Beacon | 7%, 85 to 93%, 0 to 7% | nothing |
+| Conduit, with Oda and Ena | 0, 68%, 32% | nothing |
+
+*So the healer with a bow, whom the creator asked for, can stay one for good.*
+
+## Everybody who teaches
+
+*The places are a proposal. "Takes" is how many old ranks of the purest skill of a side one lesson takes, at most.*
+
+| Trainer | Where | Lessons | Stands | Takes | In a book | Asks for | State |
+| --- | --- | --- | --- | --- | ---: | --- | --- |
+| **Bram** | Pebblewick | Fitness, Renewal | the middle | nothing | 7 | nothing | as today |
+| **Wick** | hidden cove | Pathfinding | the middle | nothing | 3 | finding him | as today |
+| **Orla** | Pebblewick | Force, Vanguard, Endurance, Aim | the Earth's corner. Endurance: the middle | Sun and Moon 1.33 | 8 | nothing | no longer only for Fighters |
+| **Kest** | Pebblewick | Poise, Footwork, Dodge | well out to the Earth | Sun and Moon 0.73 | 8 | nothing | the same |
+| **Hale** | Pebblewick | Challenge | Earth, a third towards the Sun | Moon 1.13 | 5 | nothing | leaves healing alone |
+| **Linnet** | Pebblewick | **Drawing** | near the middle | Moon 0.37 | 6 | having borrowed her bow | begins to teach |
+| **Ena** | Pebblewick | **Kindling**, Endurance | well out to the Sun | Earth and Moon 0.93 | 8 | a lit ember | in place of Flow and Spirit |
+| **Tovin** | Pebblewick | Mending, Solace, Stewardship | the Sun's corner | Earth and Moon 1.33 | 9 | a lit ember | as today |
+| **Maud** | Pebblewick | Reach, Surge | Sun, a third towards the Earth | Moon 1.13, Earth 0.13 | 6 | a lit ember | as today |
+| **Posy** *(new)* | Pebblewick, the tavern | **Throwing** | between Earth and Moon, near the middle | Sun 0.53 | 6 | nothing | with the first darts |
+| **Hesk** | the broken arch, 700 m | Raising | the Sun's corner | Earth and Moon 1.33 | 4 | having learned from Tovin | as today |
+| **Grell** | Gloamholt, 900 m | Houndlore | between Earth and Moon | Sun 0.93 | 4 | a hound hide | as today |
+| **Corrie** | the hive's mouth, 1.1 km | **Redjawlore** | the same | Sun 0.93 | 4 | something of theirs | begins to teach |
+| **Brunna** | the Reedsward, 1.2 km | Fury | the Earth's corner | Sun and Moon 1.33 | 4 | Varn's word | as today |
+| **Oda** | the stone ring, 1.3 km | Circle, Wellspring, **against the cold** | Sun, towards the Moon | Earth 1.13 to 1.33 | 5 | a companion | one lesson more |
+| **Seren** | the lagoon, 2.1 km | Tidewalking, *more in part F* | towards the Moon | Earth and Sun 0.33 | 5 | reaching her | |
+| **Mab** | the Halfway fire, 2.3 km | **Keeping watch, Tending** | halfway, Earth and Sun | Moon 1.33 | 8 | nothing | begins to teach |
+| **Moth** *(new)* | Cedarhearth, 3.7 km | **Answer, Flank** | well out to the Earth | Sun 1.13, Moon 0.73 | 5 | coming up behind her unheard | |
+| **Nettie** | Tamarak, 3.7 km | **Venom** | between Earth and Moon | Sun 1.13 | 5 | a toad's gland | with darts |
+| **Osric** *(new)* | Fort Rostock, 4.1 km | **Amber** | Earth, a third towards the Sun | Moon 1.33 | 4 | wearing amber | with the Requited |
+
+Later, when there is something to hold: **Gil** at the toll for the pike ("It's heavier than it looks and it looks heavy"), **Wen** for long shots, and somebody with a fiddle for the Herald. The Blightblade's trainer stays hidden and unwritten.
+
+**Books.** Those in town hold a little more than today. At three hundred ranks a lesson takes some ten minutes of play, so a book of five is gone within the hour, and nobody wants to run back that often. The further out somebody lives, the thinner the book. You've come all that way to see *them*.
+
+**What becomes of "for Fighters" and "for Healers".** With the lock gone, a healer may ask Orla. She warns them, and teaches. Healing lessons still ask for a lit ember, since there's nothing to practise with otherwise.
+
+## What makes each area feel like itself
+
+One thing each, and most of it exists. *Exists* means in the game today.
+
+| Area | What you do that others don't | Lesson | State | To build |
+| --- | --- | --- | --- | --- |
+| **Anchor** | They bite you and not your friends | Challenge | exists | |
+| **Mauler** | The worse you're hurt, the harder you hit | Fury | exists | later, with an axe: a hard blow makes them miss a beat |
+| **Fencer** | They miss, and you've already hit back | Answer | new | small |
+| **Strider** | You're never where they look | Flank | new | small |
+| **Ranger** | The first arrow comes sooner | Drawing | hidden inside Aim today | small. Real bows are the work |
+| **Viper** | You throw, you wait, it slows down | Throwing, Venom | new | Throwing small once bows are items. Venom middling |
+| **Warden** | You know how it thinks | Houndlore, Redjawlore | half exists | next to nothing |
+| **Lancer** | You strike from the second row | none yet | waits for a pike | |
+| **Paladin** | Each bite you take for a friend warms you | Amber | new | middling, and needs plate and amber |
+| **Wayfarer** | A bit of both, anywhere | Keeping watch, Tending | new blends | data only |
+| **Lifecaller** | Nobody is too far down | Raising, Surge | exists | |
+| **Beacon** | Your warmth spills over | Circle, Reach | exists | |
+| **Conduit** | Neither quite the Sun's nor quite the Moon's | Wellspring, against the cold | half exists | small |
+| **Herald, Geomancer, Blightblade** | | none yet | wait for instruments, cairns, the Queen's amber | |
+| **Scholar** | | part F | | |
+
+## The new lessons
+
+**Keeping watch and Tending** *(Mab)*. Two blends, like Vanguard and Stewardship today. One rank of Keeping watch is worth 0.4 of Force, 0.4 of Footwork, 0.35 of Poise and 0.15 of Endurance. One of Tending is 0.65 of Mending, 4 of Flow, 0.4 of Solace and 0.1 of Endurance. *Calculated,* for somebody who trains only these two and Endurance, beside specialists of the same hours:
+
+| Hours of a fighter with | Hits | Stands | Heals, in a minute | Lifts |
+| ---: | ---: | ---: | ---: | --- |
+| 50 ranks | 77% | 104% | 39% | a longsword |
+| 300 | 68% | 101% | 42% | a longsword, a hauberk badly |
+| 1,000 | 69% | 88% | 36% | [a battle axe, plate](arms.md) |
+
+I first made it one blend. That healed a quarter as well as a healer, because everything went into a single skill, and ranks get dear. Two lessons fix it.
+
+**Answer** *(Moth)*. When a bite misses you, your next blow comes at once and costs less Balance, if you give it before you've drawn breath twice. The first rank takes 3% off, and it leans towards 80%. Alone, in the game's own fights:
+
+| Hours of a fighter with | An even Fighter | One who trains dodging, without Answer | with it |
+| ---: | ---: | ---: | ---: |
+| 50 ranks | 100% | 94% | 100% |
+| 300 | 100% | 89% | 93% |
+| 1,000 | 100% | 86% | 103% |
+
+So today a dodger is weaker than everybody else, and with this one skill they're level. That gives Halflings and Minou the area they're born for. *My first try leaned towards 100% and made dodgers a sixth too strong after 1,000 ranks.*
+
+**Flank** *(Moth)*. More second blows at something that isn't looking at you, 3% for the first rank, leaning towards 90%. In a group of three Fighters and a healer, one who holds and two who go round:
+
+| | Three even Fighters | One holds, two flank |
+| --- | ---: | ---: |
+| 60 ranks, four black bristlebacks: came home | 50% | 44% |
+| 150 ranks, four gloam hounds | 94% | 88% |
+| 300 ranks, three lichen mossbacks | 81%, in 42 s | 56%, in 33 s |
+
+*16 tries a row, so 12 points either way are chance.* It's faster and riskier, and no better on the whole. Bots are bad at going round things, and two people who talk to each other are not. **I can't settle this one with bots.** Build Answer first, and Flank when two people are there to try it.
+
+**Drawing** *(Linnet)*. Today Aim makes you draw sooner. It becomes a lesson of its own, as [suggested with the bow](decisions.md#057--the-archery-yard), so that being an archer is a choice. The range never grows: that's decided.
+
+**Throwing** *(Posy)* and **Venom** *(Nettie)*. A dart is aimed like an arrow and flies half as far, from one hand, so the other is free. *Guessed:* a third of a blow, drawn in half a second. That's a little more damage a minute than a bow at a much worse distance. Venom adds a lasting wound: about one blow in eight seconds, twice, never adding up. It's worth nothing against rats and a good deal against bears, where it's needed. The first venom could be [the toads'](crafting/goods.md), whose glands Nib buys today for want of anybody better.
+
+**Amber** *(Osric)*. Wearing it, you get a little Health back for each bite you take while a friend stands within a few steps. Nothing happens to a Paladin alone. *Not calculated yet.* It waits for the Requited, plate and the equipment session.
+
+**Redjawlore** *(Corrie)*. As Houndlore, for the hive. One line of code and her words.
+
+## What they say
+
+*Drafts, for the lore session to put right. No numbers, no clocks.*
+
+**Before they take something from you**
+- **Orla:** "You've soft hands from all that mending. They'll harden. You may miss them."
+- **Kest:** "Something will have to make room. It's usually whatever you learned sitting down."
+- **Tovin:** "Every kind thing you learn here, you'll hit a little softer. Most people don't mind. I thought I should say."
+- **Ena:** "Breathe out. You're holding on to something. It's a sword, isn't it? It mostly is."
+- **Brunna:** "There's something soft in you. I'll have that out."
+
+**The ones who leave you as you are**
+- **Mab:** "You can stay halfway as long as you like. People think you have to arrive."
+- **Hale:** "Come as you are. I only need you to stand there."
+- **Linnet:** "It's for anybody, a bow. Healers hold their breath better, as it happens."
+
+**The new ones**
+- **Moth,** if she hears you come: "I heard you at the gate. Go away and come back properly." If she doesn't: "… Oh. How long have you been there? No, don't tell me. Sit down."
+- **Moth,** on Answer: "It lunges, you aren't there, and now it's *behind* its own teeth. I don't know what more you want."
+- **Posy:** "Don't aim. Aiming's for people with a bow. Have a look at the ceiling and let go."
+- **Nettie,** without a gland: "The toads don't know you yet. Go and be known."
+- **Corrie,** without anything of theirs: "You've not been down. There's none of it on you."
+- **Osric:** "Keep your blanket on. Don't tell them I said so." *He says nothing about where the others went.*
+
+## The strongest build a min-maxer would find
+
+| Tried | What it gives | What stops it |
+| --- | --- | --- |
+| **Put the fighting half into skills that count little for the Earth,** and keep a bright ember | In my first version Dodge and Poise counted only half. A half-and-half could have healed 70% as well instead of 50 | Every rank now counts a whole one, wherever it stands outside the middle |
+| **Endurance counts for nobody.** So half of everything into Health, the rest into healing | At 1,000 ranks 15% more Health than a healer, and a tenth less mending | Nothing. A stout healer is a choice, not a trick |
+| **Only trainers who take nothing** | Everything Mab, Linnet, Hale and Maud teach. Fights at 70%, heals at 40% | That's what halfway is |
+| **Learn Orla's part first, then Tovin's with a trainer who doesn't pull** | There's none. Mending only grows with Tovin and Mab | Whoever builds a new trainer has to keep it so: **pure lessons only from pure trainers** |
+
+## What I would challenge
+
+- **Mab is six minutes' run from the font, and she's the only one of her kind.** Everybody who wants to be both has to walk to her. I like that. If it turns out that nobody does, put a second halfway trainer in Fort Rostock before moving her.
+- **Moth sleeps wherever the sun is.** So you have to look for her, and at night she isn't there. It's charming once. After the tenth book it's a chore, so let her stay on one wall, and move only along it.
+- **Twenty people teach.** That's plenty for one island. I'd rather give the next area to somebody who's already there, as with Mab, than invent another.
+
+## What it costs to build
+
+| Piece | Cost | Waits for |
+| --- | --- | --- |
+| The pull, a place for every lesson, and the lean | **The largest part.** Lessons and saves change, everything about Fighters and Healers has to be looked through, and it must never lose somebody's ranks | the creator's yes to the whole |
+| Keeping watch, Tending, Redjawlore | next to nothing | their words. They work in today's game too |
+| Drawing | small | |
+| Answer | small. About ten lines, tried in [trial.patch](../tools/trial.patch) | Moth, who needs a Minou's body among the residents |
+| Flank | small | two people to try it |
+| Throwing, Venom, Amber | middling | items |
+
+**The smallest experiment:** Mab's two lessons, in today's game, for everybody. They pull nothing, need nothing, and show whether anybody *wants* to be halfway.
+
+## How it was measured
+
+- **Answer and Flank:** `sh tools/trial.sh today answer` and `today flank`, on a copy of the game.
+- **The rest:** `python3 tools/classes.py places`, calculated. The picture: `python3 tools/classes.py map`.
+- **Guessed:** every place on the map, darts, venom and amber. **Nobody has played it,** and nothing was tried on a Mac.

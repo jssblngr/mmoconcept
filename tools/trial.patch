@@ -82,55 +82,94 @@ diff -ru a/game/care.gd b/game/care.gd
  		p.health = p.vitality
 diff -ru a/game/content.gd b/game/content.gd
 --- a/game/content.gd	2026-12-24 19:44:54.350086482 +0000
-+++ b/game/content.gd	2026-12-24 19:44:54.352396855 +0000
-@@ -46,6 +46,7 @@
++++ b/game/content.gd	2026-12-24 20:17:00.242931206 +0000
+@@ -46,6 +46,9 @@
  	"Circle":["radius","radius_per_rank","radius_limit","share","share_per_rank","share_limit"],
  	"Raising":["depth"],
  	"Wellspring":["Spirit","Flow","Raising"],
 +	"Kindling":["Flow","Mending","Solace"],
++	"Answer":["cheaper","cheaper_limit"],
++	"Flank":["extra_damage","extra_damage_limit"],
  	"Challenge":["pull","pull_limit","taunt","taunt_per_rank","taunt_limit"],
  	"Fury":["extra_damage","extra_damage_limit","below","health"],
  	"Pathfinding":["ways"],
 diff -ru a/game/data/teachers.json b/game/data/teachers.json
 --- a/game/data/teachers.json	2026-12-24 19:44:54.360297553 +0000
-+++ b/game/data/teachers.json	2026-12-24 19:44:54.361979767 +0000
-@@ -26,6 +26,7 @@
++++ b/game/data/teachers.json	2026-12-24 20:17:00.245358334 +0000
+@@ -26,6 +26,9 @@
  			"Houndlore": 0.6,
  			"Challenge": 0.4,
  			"Mending": 0.5,
 +			"Kindling": 0.5,
++			"Answer": 0.6,
++			"Flank": 1.0,
  			"Spirit": 0.5,
  			"Flow": 0.5,
  			"Solace": 0.5,
-@@ -407,6 +408,7 @@
+@@ -407,6 +410,9 @@
  		"Spirit": {"spirit": 3.5, "spirit_limit": 900},
  		"Flow": {"spirit_per_second": 0.1, "spirit_per_second_limit": 14},
  		"Mending": {"heal_others": 0.012, "heal_others_limit": 2.5},
++		"Answer": {"cheaper": 0.03, "cheaper_limit": 0.8},
++		"Flank": {"extra_damage": 0.03, "extra_damage_limit": 0.9},
 +		"Kindling": {"Flow": 6, "Mending": 0.4, "Solace": 0.2},
  		"Solace": {"heal_self": 0.03, "heal_self_limit": 4},
  		"Fitness": {"physical": 1},
  		"Vanguard": {"physical": 1.05},
 diff -ru a/game/encounter.gd b/game/encounter.gd
 --- a/game/encounter.gd	2026-12-24 20:08:20.713087287 +0000
-+++ b/game/encounter.gd	2026-12-24 20:08:20.715395159 +0000
-@@ -1405,6 +1405,7 @@
++++ b/game/encounter.gd	2026-12-24 20:17:00.235031757 +0000
+@@ -1281,6 +1281,9 @@
+ 	var lore = player.lore.get(s.definition.get("kind",""))
+ 	if rng.randf()<.06+.24*guard*(1-exposure)+player.dodge+(lore[0] if lore else 0.0)-s.definition.get("accuracy",0.0):
+ 		log_event("You evade the bite.")
++		if player.answer>0:
++			player.opening = 2.0
++			player.cooldown = minf(player.cooldown,.15)
+ 		return
+ 	var damage: float = (s.definition.damage-s.definition.guard_reduction*guard)*(1+.4*exposure)*share
+ 	player.health = maxf(0,player.health-damage)
+@@ -1333,6 +1336,7 @@
+ 	player.flash = maxf(0,player.flash-dt)
+ 	message_time -= dt
+ 	player.cooldown = maxf(0,player.cooldown-dt)
++	player.opening = maxf(0,player.opening-dt)
+ 	player.balance = minf(player.capacity,player.balance+player.recovery*dt)
+ 	return orient(heading,active)
+ 
+@@ -1387,7 +1391,7 @@
+ 	if archery and archery.bow:
+ 		target = null            # the sword is away
+ 	engaged = target
+-	player.exhausted = target!=null and player.balance<player.swing_cost
++	player.exhausted = target!=null and player.balance<cost()
+ 	if advance:
+ 		for cry in cries:
+ 			if motion.storey==0 and in_hearing(cry,motion.point):
+@@ -1405,15 +1409,20 @@
  	if kind.has("evade") and target.cooldown>kind.bite_interval-1.1:
  		miss += kind.evade/(1.0+player.precision)
  	var wide := Training.wide(player.hand,kind.lesson)
 +	miss = 1-(1-miss)*(1-Training.TRY.get("arm",{}).get("wide",0.0))
  	return miss if wide<=0 else 1-(1-miss)*(1-wide)
  
++func cost() -> float:
++	return player.swing_cost*(1-player.answer) if player.opening>0 else player.swing_cost
++
  func strike(who:="",tick:=0):
-@@ -1413,7 +1414,7 @@
+ 	var target := engaged
+ 	if target and target.health>0 and player.cooldown<=0 and not player.exhausted:
  		player.swing_direction = motion.point.direction_to(target.point)
  		var opening := player.heavy and player.balance>=.95*player.capacity
- 		player.balance -= player.swing_cost
+-		player.balance -= player.swing_cost
 -		player.cooldown = Player.INTERVAL
++		player.balance -= cost()
++		player.opening = 0
 +		player.cooldown = Training.TRY.get("arm",{}).get("every",Player.INTERVAL)
  		if rng.randf()<miss_chance(target):
  			log_event("Your swing misses.")
  		else:
-@@ -1422,6 +1423,13 @@
+@@ -1422,6 +1431,13 @@
  				if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
  					target.quarry = who
  			var damage := 2 if opening or rng_double(target) else 1
@@ -144,6 +183,28 @@ diff -ru a/game/encounter.gd b/game/encounter.gd
  			target.health = maxi(0,target.health-damage)
  			target.flash = .16
  			if target.health==0:
+@@ -1486,6 +1502,8 @@
+ 	var lore = player.lore.get(target.definition.get("kind",""))
+ 	if lore:
+ 		extra = 1-(1-extra)*(1-lore[1])
++	if player.flank>0 and target.facing.dot(target.point.direction_to(motion.point))<.2:
++		extra = 1-(1-extra)*(1-player.flank)
+ 	if extra>0:
+ 		chance = 1-(1-chance)*(1-extra)
+ 	return chance>0 and rng.randf()<chance
+diff -ru a/game/player.gd b/game/player.gd
+--- a/game/player.gd	2026-12-24 20:17:00.232287609 +0000
++++ b/game/player.gd	2026-12-24 20:17:00.239809806 +0000
+@@ -51,6 +51,9 @@
+ var circle_share := 0.0
+ var challenge := 0.0      # metres nearer creatures count you when choosing
+ var taunt := 0.0          # creatures this near you turn to you
++var answer := 0.0         # EXPERIMENT: how much cheaper the blow after a bite that missed
++var opening := 0.0        # seconds left to give it
++var flank := 0.0          # and a second blow at something looking elsewhere
+ var fury := 0.0           # extra chance of a double blow when badly hurt
+ var fury_below := 0.35
+ var lore := {}            # creature kind -> [evasion, extra double-blow chance]
 diff -ru a/game/tests/balance.gd b/game/tests/balance.gd
 --- a/game/tests/balance.gd	2026-12-24 19:44:54.369448503 +0000
 +++ b/game/tests/balance.gd	2026-12-24 19:44:54.371085423 +0000
@@ -176,7 +237,7 @@ diff -ru a/game/tests/party.gd b/game/tests/party.gd
  		if patient:
 diff -ru a/game/training.gd b/game/training.gd
 --- a/game/training.gd	2026-12-24 19:44:54.321201650 +0000
-+++ b/game/training.gd	2026-12-24 20:08:20.717856959 +0000
++++ b/game/training.gd	2026-12-24 20:17:00.237818323 +0000
 @@ -1,6 +1,8 @@
  extends RefCounted
  
@@ -217,6 +278,14 @@ diff -ru a/game/training.gd b/game/training.gd
  	p.self_speed = 1+mellow(e.Solace.heal_self,e.Solace.heal_self_limit,at.get("Solace",0.0))
  	# 0.40 skills. Each is 0 until trained.
  	p.reach = minf(e.Reach.reach_limit,e.Reach.reach*at.get("Reach",0.0))
+@@ -246,4 +255,7 @@
+ 		var known: float = at.get(skill,0.0)
+ 		if known>0:
+ 			p.lore[LORE[skill]] = [minf(e[skill].evasion_limit,e[skill].evasion*known),minf(e[skill].extra_damage_limit,e[skill].extra_damage*known)]
++	# EXPERIMENT (part C): what a miss is worth, and a back turned to you.
++	p.answer = mellow(TRY.get("answer",e.Answer.cheaper),e.Answer.cheaper_limit,at.get("Answer",0.0))
++	p.flank = mellow(TRY.get("flank",e.Flank.extra_damage),e.Flank.extra_damage_limit,at.get("Flank",0.0))
+ 	p.raise_depth = raise_depth(xp)
 diff -ru a/game/world.gd b/game/world.gd
 --- a/game/world.gd	2026-12-24 19:44:54.341036423 +0000
 +++ b/game/world.gd	2026-12-24 19:44:54.342869159 +0000

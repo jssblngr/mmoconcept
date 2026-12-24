@@ -1046,6 +1046,7 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 - **A healer who is out of Spirit may go on with their own Health.** "Love a healer continuing with their own health." It needs feedback, "such as a sound indicating they're taking damage". The rest of [the Spirit part](classes.md#b-spirit) "sounds great".
 - **Training decides which weapons you can use.** You should need enough strength to lift a two-handed axe: "a halfling scholar with no strength training shouldn't even be able to swing it, or maybe even equip it?" To be planned before a session of its own begins on weapons, equipment and armour. [Plan](arms.md)
 - **New characters start with the dagger the boat's captain gave them,** "and not much else".
+- **The first real sword is bought or crafted, never given.** "Crafters are locked behind the bigger settlements so new characters don't even know about crafters until later." *Open:* what that means for the forge, which stands in Pebblewick today.
 - **Some residents who pay attention to the shrines notice how far you lean,** and talk to you differently. [Drafts](lore.md#who-notices-how-you-lean)
 
 ## 24 December · Clan Lord's own work taken out

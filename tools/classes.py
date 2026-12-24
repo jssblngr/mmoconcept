@@ -7,6 +7,8 @@ rank effects from game/data/teachers.json. Nothing in the game uses it.
     python3 tools/classes.py mix        half and half, and dabblers
     python3 tools/classes.py spirit     two ways with Spirit, today's and the proposal's
     python3 tools/classes.py arms       what weapons and armour ask for, and when somebody gets there
+    python3 tools/classes.py places     where every lesson stands, and who pulls on what
+    python3 tools/classes.py map        the picture of it, as SVG
     python3 tools/classes.py born       how the gap between the peoples closes (tools/peoples.json)
 
 It assumes that ranks lie evenly in six fighting and five healing skills, and
@@ -253,6 +255,103 @@ def show_arms():
               +', '.join(cell(reached('even fighter', what, need, p)) for p in BORN))
     print('After 1,000 ranks, Force, Aim and Poise: '+', '.join(f"{b} {'/'.join(str(round(measure(b, 1000, w))) for w in ('Force', 'Aim', 'Poise'))}" for b in BUILDS))
 
+# docs/classes.md, part C. Where a lesson stands: its share of Earth, Sun and Moon. Thirds are the middle.
+MIDDLE = (1/3, 1/3, 1/3)
+PLACES = {
+    'Fitness': ('Bram', MIDDLE), 'Renewal': ('Bram', MIDDLE), 'Endurance': ('Orla, Ena', MIDDLE), 'Pathfinding': ('Wick', MIDDLE),
+    'Force': ('Orla', (1, 0, 0)), 'Vanguard': ('Orla', (1, 0, 0)), 'Aim': ('Orla', (.8, .1, .1)),
+    'Poise': ('Kest', (.7, .15, .15)), 'Footwork': ('Kest', (.7, .15, .15)), 'Dodge': ('Kest', (.7, .15, .15)),
+    'Challenge': ('Hale', (.6, .35, .05)), 'Fury': ('Brunna', (1, 0, 0)),
+    'Draw': ('Linnet', (.42, .34, .24)), 'Answer': ('Moth', (.8, .05, .15)), 'Flank': ('Moth', (.8, .05, .15)),
+    'Throwing': ('Posy', (.45, .2, .35)), 'Venom': ('Nettie', (.5, .05, .45)), 'Houndlore': ('Grell', (.5, .1, .4)),
+    'Keeping watch': ('Mab', (.5, .5, 0)), 'Tending': ('Mab', (.5, .5, 0)), 'Amber': ('Osric', (.65, .35, 0)),
+    'Kindling': ('Ena', (.1, .8, .1)), 'Mending': ('Tovin', (0, 1, 0)), 'Solace': ('Tovin', (0, 1, 0)), 'Stewardship': ('Tovin', (0, 1, 0)),
+    'Reach': ('Maud', (.3, .65, .05)), 'Surge': ('Maud', (.3, .65, .05)), 'Raising': ('Hesk', (0, 1, 0)), 'Circle': ('Oda', (.05, .65, .3)),
+    'Wellspring': ('Oda', (0, .5, .5)), 'Warmth kept': ('Oda', (0, .5, .5)),
+    'Tidewalking': ('Seren', (.25, .25, .5)), 'the deep pool': ('Seren', (0, .1, .9)), 'sitting still': ('Seren', (0, 0, 1)),
+}
+
+def pulls(on, by):
+    """How many old ranks of a skill a lesson of another takes, by how little the two have in common."""
+    return PULL*max(0, 1-3*sum(map(min, PLACES[on][1], PLACES[by][1])))
+
+def counts(skill):
+    """What a rank counts for Earth, Sun and Moon: one in all, towards where it stands. Near the middle it counts less, in it nothing."""
+    place = PLACES[skill][1]; out = 1-3*min(place)
+    return [0, 0, 0] if out < 1e-9 else [(x-min(place))/out*min(1, 2*out) for x in place]
+
+def show_places():
+    print('One lesson: what it counts for (Earth, Sun, Moon), and how many ranks it takes at most from each side\'s purest skill')
+    ends = {'Earth': 'Force', 'Sun': 'Mending', 'Moon': 'sitting still'}
+    for skill, (who, place) in PLACES.items():
+        c = counts(skill)
+        print(f"  {who:17}{skill:15}counts {c[0]:.2f} {c[1]:.2f} {c[2]:.2f}   takes from "+', '.join(f'{side} {pulls(pure, skill):.2f}' for side, pure in ends.items())
+              )
+    show_mab()
+    print('Who can keep what they are, training everything their kind needs: ranks lost for each lesson, on average')
+    kinds = {'Anchor': 'Endurance Poise Challenge Dodge', 'Mauler': 'Force Fury Endurance Vanguard', 'Fencer, Strider': 'Dodge Footwork Answer Flank Poise',
+             'Ranger': 'Aim Draw Force Footwork', 'Viper': 'Throwing Venom Flank Dodge', 'Warden': 'Houndlore Challenge Poise Endurance',
+             'Paladin': 'Amber Challenge Keeping_watch Tending Endurance', 'Paladin who also trains Force and Mending': 'Amber Challenge Force Mending',
+             'Wayfarer': 'Keeping_watch Tending Endurance Reach Tidewalking', 'Healer with a bow': 'Kindling Mending Draw Reach', 'Healer with a bow, half and half': 'Keeping_watch Tending Draw Reach Endurance',
+             'Lifecaller': 'Raising Surge Mending Kindling', 'Beacon': 'Reach Circle Kindling Mending', 'Conduit': 'Wellspring Circle Kindling Warmth_kept',
+             'Scholar': 'the_deep_pool sitting_still Tidewalking Pathfinding'}
+    for name, skills in kinds.items():
+        held = [x.replace('_', ' ') for x in skills.split()]
+        lost = {(a, b): pulls(a, b) for a in held for b in held if pulls(a, b) > 0}
+        side = [sum(counts(x)[i] for x in held)/len(held) for i in range(3)]
+        print(f"  {name:45} leans {side[0]:.0%} {side[1]:.0%} {side[2]:.0%}   "+(', '.join(f'{b} takes {v:.2f} of {a}' for (a, b), v in lost.items()) or 'loses nothing'))
+
+# One rank of each of Mab's two lessons.
+WATCH = {'Force': .4, 'Poise': .35, 'Footwork': .4, 'Endurance': .15}
+TEND = {'Mending': .65, 'Flow': 4, 'Solace': .4, 'Endurance': .1}
+
+def show_mab():
+    print('Somebody who trains only halfway (Keeping watch, Tending, Endurance), beside specialists of the same hours')
+    r = RANKS
+    for n in (50, 150, 300, 1000):
+        hours = paid(n, FIGHTING); w, t, e = (ranks(hours*x, 1) for x in (.42, .42, .16)); at = {'Endurance': e}
+        for lesson, much in ((WATCH, w), (TEND, t)):
+            for k, v in lesson.items(): at[k] = at.get(k, 0)+v*much
+        def hits(force, balance, aim, lean):
+            breath = 12+mellow(.12, 14, balance)+lean*(3+4*n/(100+n))
+            return min(1/.85, breath/(31-2*lean))*(1+mellow(.012, .9, force))*(1-.08/(1+.1*aim))
+        def stands(health, dodge): return (100+mellow(3, 500, health))/(1-mellow(.004, .3, dodge))
+        k = n/FIGHTING; speed = 2+mellow(.184, 12.3, at['Mending']); bright = .5**GLOW; pure = way(False, n)
+        mine = (100, BACK+mellow(.1, 14, at['Flow']), speed*bright, max(1.2, 6/speed)/bright)
+        print(f"  {n:5d}: {w:.0f} watch, {t:.0f} tending, {e:.0f} Endurance. Hits {hits(at['Force'], at['Footwork'], 0, .5)/hits(k, k, k, 1):.0%}, stands {stands(at['Endurance'], 0)/stands(k, k):.0%},"
+              f" heals {speed*bright/pure[2]:.0%} as fast, {pour(*mine, 60)/pour(*pure, 60):.0%} in a minute. Force {at['Force']:.0f}, Poise {at['Poise']:.0f}")
+
+def show_map():
+    """The trainers between Earth, Sun and Moon. now: teaches today. new: a new person. more: here today, begins to teach or teaches something new."""
+    W, H, E, S, M = 1600, 1330, (150, 1130), (1450, 1130), (800, 110)
+    at = lambda p: [sum(q*c[i] for q, c in zip(p, (E, S, M))) for i in (0, 1)]
+    who = {'Bram': ((1/3, 1/3, 1/3), 'now', 14, 6), 'Wick': ((.29, .29, .42), 'now', 14, 6), 'Orla': ((.90, .07, .03), 'now', 14, 6), 'Brunna': ((.90, .015, .085), 'now', 14, 6),
+           'Kest': ((.71, .13, .16), 'now', 14, 6), 'Hale': ((.575, .355, .07), 'now', 14, 6), 'Grell': ((.47, .13, .40), 'now', 14, 6), 'Tovin': ((.05, .92, .03), 'now', -72, 6),
+           'Hesk': ((.03, .88, .09), 'now', -70, 6), 'Maud': ((.25, .68, .07), 'now', 14, 6), 'Oda': ((.03, .55, .42), 'more', 16, 6), 'Ena': ((.11, .77, .12), 'more', -60, 6),
+           'Seren': ((.07, .11, .82), 'more', 22, 6), 'Linnet': ((.42, .34, .24), 'more', 14, 6), 'Mab': ((.485, .485, .03), 'more', 14, 6), 'Nettie': ((.49, .03, .48), 'more', -90, 6),
+           'Corrie': ((.56, .05, .39), 'more', -86, 6), 'Moth': ((.80, .02, .18), 'new', -76, 6), 'Posy': ((.45, .22, .33), 'new', 16, 6), 'Osric': ((.66, .31, .03), 'new', 14, 6)}
+    areas = {'MAULER': (315, 1075), 'FENCER · STRIDER': (440, 925), 'ANCHOR': (560, 1015), 'RANGER': (640, 925), 'VIPER': (590, 645), 'WARDEN': (590, 700),
+             'PALADIN': (705, 1018), 'WAYFARER': (905, 1050), 'LIFECALLER': (1262, 1066), 'BEACON': (1140, 925), 'CONDUIT': (1030, 760), 'SCHOLAR': (800, 235)}
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="Verdana, DejaVu Sans, sans-serif">',
+           '<defs>']
+    for name, (x, y), colour in (('e', E, '#c4714f'), ('s', S, '#d9a743'), ('m', M, '#5f7fb8')):
+        out.append(f'<radialGradient id="{name}" gradientUnits="userSpaceOnUse" cx="{x}" cy="{y}" r="760"><stop offset="0" stop-color="{colour}"/><stop offset="1" stop-color="{colour}" stop-opacity="0"/></radialGradient>')
+    points = ' '.join(f'{x},{y}' for x, y in (E, S, M))
+    out += ['</defs>', f'<rect width="{W}" height="{H}" fill="#f6efdf"/>', f'<polygon points="{points}" fill="#f8f1e0"/>']
+    out += [f'<polygon points="{points}" fill="url(#{k})"/>' for k in 'esm']
+    for (x, y), side, what, dy in ((E, 'EARTH', 'fighting', 45), (S, 'SUN', 'healing', 45), (M, 'MOON', 'scholars', -52)):
+        out.append(f'<text x="{x}" y="{y+dy}" text-anchor="middle" font-size="30" font-weight="bold" fill="#2c241c">{side}</text><text x="{x}" y="{y+dy+28}" text-anchor="middle" font-size="19" fill="#5c5044">{what}</text>')
+    for name, place in areas.items():
+        x, y = place; out.append(f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="middle" font-size="17" font-weight="bold" letter-spacing="1" fill="#7a5a40" fill-opacity=".85">{name}</text>')
+    looks = {'now': ('#2c241c', '#ffffff'), 'more': ('#1f6f63', '#ffffff'), 'new': ('#b8322a', '#ffffff')}
+    for name, (place, kind, dx, dy) in who.items():
+        x, y = at(place); fill, edge = looks[kind]
+        out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="9" fill="{fill}" stroke="{edge}" stroke-width="3"/><text x="{x+dx:.0f}" y="{y+dy:.0f}" font-size="21" fill="{fill}" {"font-weight=\'bold\'" if kind != 'now' else ''}>{name}</text>')
+    for i, (kind, words) in enumerate((('now', 'teaches today'), ('more', 'here today, would teach something new'), ('new', 'a new person'))):
+        x = 290+i*300+(160 if i == 2 else 0); out.append(f'<circle cx="{x}" cy="{H-62}" r="9" fill="{looks[kind][0]}" stroke="#fff" stroke-width="3"/><text x="{x+18}" y="{H-55}" font-size="19" fill="#2c241c">{words}</text>')
+    out += [f'<text x="{W/2}" y="{H-18}" text-anchor="middle" font-size="18" fill="#5c5044">A trainer takes old ranks only from what has little in common with their own lesson. Capitals are areas: that is a class.</text>', '</svg>']
+    print('\n'.join(out))
+
 if __name__ == '__main__':
-    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born, 'spirit': show_spirit, 'arms': show_arms}
-    for name in sys.argv[1:] or tables: tables[name](); print()
+    tables = {'turn': show_turn, 'mix': show_mix, 'born': show_born, 'spirit': show_spirit, 'arms': show_arms, 'places': show_places, 'map': show_map}
+    for name in sys.argv[1:] or [t for t in tables if t != 'map']: tables[name](); print()

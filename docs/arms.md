@@ -9,6 +9,7 @@
 **Decided by the creator, 24 December**
 - **Training decides which weapons you can use.** "A halfling scholar with no strength training shouldn't even be able to swing it, or maybe even equip it."
 - **A new character starts with the dagger the captain gave them,** "and not much else".
+- **The first real sword is bought or crafted,** never given. "Crafters are locked behind the bigger settlements so new characters don't even know about crafters until later."
 
 **Proposed**
 
@@ -29,7 +30,7 @@
 
 **A newcomer's dagger** becomes a real dagger: half a blow, nearly twice as often. A fight costs a newcomer about ten Health more than today. All the first creatures can still be beaten one at a time.
 
-**The question for whoever takes this up:** should the first sword be bought with the first wages, or given? I'd have it bought. See [below](#the-first-sword).
+**The first sword** is a plain one, bought ready-made in Pebblewick with the first two wages. See [below](#the-first-sword).
 
 ## What a newcomer has
 
@@ -62,11 +63,17 @@ So it's short already. The one thing that isn't honest is the dagger.
 
 ### The first sword
 
-*Proposed.* **A plain short sword at the forge in the Fighter's Yard, for seven glints.** The captain pays four and Orris three for his rats, so it's the first thing your first two wages can buy. It's also the first choice you make with money: the sword, or something to wear.
+*Decided: bought or crafted, not given.* A newcomer can only buy. Crafters live in the bigger settlements, and nobody in Pebblewick mentions them.
 
-**The longsword from Varn,** on loan, on the day he takes you in. Most new Fighters can't use it well yet, and that's the point: "It's too heavy for you. That's why I'm giving it to you today."
+*Proposed.* **A plain short sword, ready-made, off the rack in the Fighter's Yard, for seven glints.** The captain pays four and Orris three for his rats, so it's the first thing your first two wages can buy. It's also the first choice you make with money: the sword, or something to wear.
+
+- **It's the only weapon for sale in the town.** So the longsword is the first one a player has to go out and find, and by then most Fighters can lift it.
+- **The seller says nothing about makers.** "It came on the boat. They all come on the boat." Then, in Tamarak or Cedarhearth, somebody asks who made that thing at your hip, and laughs, kindly.
+- **Bought and crafted stay different things.** A bought sword is plain for ever. A crafted one has a maker's name, a grade and a leaning. *Both ask for the same training.*
 
 **Healers** can stay with the dagger. A stave is a better friend to them and asks for nothing.
+
+**Something already built speaks against this.** Three crafts can be tried in Pebblewick today: fishing, felling behind the tavern, and the forge in the Fighter's Yard. The [crafting plan](crafting/README.md) puts them there on purpose, so that a newcomer needn't walk a quarter of an hour to try one. If new characters aren't to know about crafters, then the forge at least, where the very smith stands who could make a sword, has to move or keep its mouth shut. *My suggestion:* fishing and firewood stay as pastimes anybody has. The forge moves to Fort Rostock, its guild's home, when the equipment session needs it. **To be settled with the creator.**
 
 ## What each thing asks for
 
@@ -128,7 +135,7 @@ The axe wastes its weight on small things and is at its best against one big one
 - **Somebody who turns healer loses the axe.** [Trainers that pull](lore.md#trainers-that-pull) take Force away again. The axe is still theirs, it only gets heavier month by month, and one day it stays on the ground. That's sad in a good way. *Say it early:* "That's got heavier. Or you've got kinder."
 - **Half fighter, half healer still gets there,** a good deal later, if the halfway trainer's lessons hold some Force and Poise. That's a wish for part C of the class spec.
 - **Nobody should buy what they can't use.** Whoever sells or makes it says so first, and you may take it in hand at the bench. "That'd be holding *you*."
-- **It gives makers customers at every stage,** not only at the end. Short sword in the first week, longsword, then the thing you keep for life.
+- **It gives makers customers from the first bigger settlement on,** not only at the end: the longsword, then an axe or a bow, then the thing you keep for life.
 - **Quality never lowers what a thing asks for.** Otherwise the best smith's customers skip the training. A *lean* blade may swing sooner, but it asks for the same.
 - **The keys.** A session is building [a bar on keys 1 to 6](classes.md) for changing what you hold. A thing you can't take up should stay on the bar, look pale, and say why when pressed.
 
@@ -149,7 +156,7 @@ The axe wastes its weight on small things and is at its best against one big one
 2. **What makes a weapon more than its numbers.** The pike that suffers when something gets close, the axe that cracks shells. One such thing each, no more.
 3. **Two hands.** A battle axe, a pike and a bow leave no hand for a torch or an ember. Today a torch in the right hand only puts the sword away in the picture, and you go on striking as if it were there.
 4. **What armour takes in,** and what it costs in Dodge, Balance and Spirit.
-5. **The first sword:** bought or given.
+5. **Where the forge stands,** now that newcomers aren't to know about crafters. [Above.](#the-first-sword)
 6. **What today's sword becomes.** It hits like a longsword. Everybody who has it can use it, so it had better stay "the sword you came with" and ask for nothing.
 
 ## What it costs to build

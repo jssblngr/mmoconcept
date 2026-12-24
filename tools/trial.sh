@@ -9,7 +9,7 @@
 #   sh tools/trial.sh today weapons
 #   sh tools/trial.sh today dagger Halfling
 #
-# The words are those of spirit.gd and arms.gd, and a people if you like. Needs
+# The words are those of spirit.gd, arms.gd and arts.gd, and a people if you like. Needs
 # Godot 4.7.2 on PATH or in GODOT. Takes about a minute. The game itself is
 # never touched: trial.patch holds the rules that are only an experiment.
 #   base      Spirit a second for somebody untrained
@@ -41,5 +41,5 @@ patch -s -d "$copy" -p1 < "$here/trial.patch"
 export NAME="$name" SPIRIT="$rules" PEOPLES="$here/peoples.json"
 XDG_DATA_HOME="$(mktemp -d /tmp/shared.XXXXXXXX)"; export XDG_DATA_HOME
 script=spirit.gd
-case " $* " in *" dagger "*|*" weapons "*) script=arms.gd ;; esac
+case " $* " in *" dagger "*|*" weapons "*) script=arms.gd ;; *" answer "*|*" flank "*) script=arts.gd ;; esac
 cd "$copy/game" && "${GODOT:-godot}" --headless -s "$here/$script" -- "$@"
