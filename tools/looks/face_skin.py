@@ -129,13 +129,14 @@ def hairline(c, high=7.0, temple=5.7, back=-10.5, recede=0):
     return step(y - f - .35 * noise(c, .5, 5, 2), -.45, .55), y - f
 
 
-def beard_area(c):
-    """Where a man's beard grows: lip, chin, jaw and the upper throat."""
+def beard_area(c, fade=0):
+    """Where a man's beard grows: lip, chin, jaw and the upper throat. fade: 1 thins it out over 3 cm up the cheek, and on
+    the upper lip, where 0 ends in a line."""
     x, y, z = np.abs(c[:, 0]), c[:, 1], c[:, 2]
     ang = np.arctan2(x, z + 7.5)
     top = np.interp(ang, np.radians([0, 12, 18, 26, 36, 48, 58, 66, 74]), [-5.4, -5.5, -6.0, -7.3, -7.4, -6.3, -4.6, -2.4, -1.4])
     low = np.interp(ang, np.radians([0, 30, 50, 65, 80]), [-12.6, -12.3, -11.0, -8.8, -7.5])
-    a = step(top - y, -.3, .5) * step(y - low, -.8, 1.2) * step(np.radians(76) - ang, 0, .08)
+    a = step(top + 1.4 * fade - y, -.3, .5 + 2.8 * fade) * (1 - .4 * fade * step(y, -6.4, -5.7) * step(2.6 - x, 0, .8)) * step(y - low, -.8, 1.2) * step(np.radians(76) - ang, 0, .08)
     a *= 1 - .75 * bump(x - 1.35, .5) * bump(y + 8.9, .7)       # the bare places beside the chin tuft
     a *= 1 - .92 * step(-y, 10.9, 11.7) * step(3.4 - x, 0, 1.2)       # not under the chin, where it would read as a tuft
     return a
