@@ -2,7 +2,7 @@
 
 **Creator direction, 24 December.** The barber aboard the Marigold lets you choose. Skin colour, hair style, hair colour, and beard and its colour for men. Thoom may have odd skin colours. Fen have a wide range of furs and different fur patterns, and Thoom something of their own. Five faces for every people and sex, and 5 to 10 hairstyles from short to long. Dwarves have extra long beards nobody else can match. Male Thoom heads a bit smaller, both Fen heads larger.
 
-**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Five new faces each for both Humans, both Halflings, both Elves, both Zo and the Dwarf woman are in the mirror too. The Dwarf man's wait for the beards, because his is one piece with his face. Hair and crests are in the mirror as well, on the painted heads and the new ones.
+**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Five new faces each for both Humans, both Halflings, both Elves, both Zo and the Dwarf woman are in the mirror too. The Dwarf man's, the Thoom's and the Fen's are being made. Hair and crests are in the mirror as well, on the painted heads and the new ones.
 
 **Agreed order.** 1. Colours, patterns, markings, head sizes and the barber's mirror. 2. Hair and crests. 3. Beards. 4. Faces. Then a barber ashore. The creator saw the first three new faces on 24 December, found them "better than I expected", and asked for five for each body. So faces go ahead beside hair, and beards come after both.
 
@@ -45,6 +45,13 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 - The Compatibility renderer works in the picture's own colour space throughout. Don't add a gamma step to the shader.
 - The look pictures import with `compress/high_quality` on and `fix_alpha_border` off. Without the first, brows and hairlines turn blocky.
 
+**A Thoom's or a Fen's new head brings its colours along.** A person's face sets the colour of their hands. A Thoom's or Fen's comes with a hide or coat, markings, eyes and perhaps a crest, and hands, feet and tail wear the same (`Guise.full`). Whatever the player picks comes first. The game is ready for these heads. None is made yet: it was tried with the painted heads cut out as stand-ins.
+
+- In `game/art/painted/faces`, for each face: `<body>_<n>.glb` (one mesh, on Head, Chest and a Fen's EarL and EarR), `_color.jpg`, `_relief.jpg` and `_look.png`. The look has the same four channels as the painted figure's, and the same shader colours both.
+- For each body: `<body>_cut.png`, `<body>_portraits.jpg`, and `<body>_face_<pattern>.jpg` for all eight patterns, which its five faces share.
+- `<body>.json` has for each face what `looks.json` has for the figure: `skin`, `eyes`, `mark`, `pale`, and `shade` (Thoom) or `tones` (Fen). `hang` may move the crest. `comes` says what it brings, by number from [guises.json](../game/data/guises.json): `{"skin": 5, "pattern": 3, "mark": 0, "eyes": 9, "hair": 32, "tone": 4}`. Leave out what stays as painted.
+- The painted Fen man's glass eyes and whiskers are hidden under a new head, which has its own.
+
 **Room it takes.** A figure somebody has recoloured needs one more picture of 1.4 MB on the graphics card, and 0.7 MB for a pattern. They load when first shown. The files are about 16 MB in all.
 
 **Who does what while several sessions work.** They meet on the branch `claude/zealous-hamilton-fny8lc`, which also has the weather from `main`. Nothing goes to `main` until the creator says so. On 24 December the creator found the first new Halfling "promising" and asked for two or three more sessions, each on its own people, using the same method.
@@ -58,7 +65,17 @@ A traveller's looks are nine small whole numbers, in this order, saved and sent 
 | Faces: Elves | Five for each | Only those bodies' own files |
 | Faces: Zo | Five for each | Only those bodies' own files |
 
-The Dwarf man's faces wait for the beards. Thoom and Fen need another approach, because there is no free anatomy to start them from. The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pushed the builder, the guide and ten Halflings. **Each new session makes one face and has it looked at before the other four.** A fault in the builder goes to the lead, so that nobody works from a builder of their own.
+The Human woman, Elf and Zo sessions opened on 24 December, once the lead had pushed the builder, the guide and ten Halflings, and are finished.
+
+**The last five bodies.** Later on 24 December, having seen the forty-five, the creator asked for three more sessions: "dwarf faces, thoom faces, and fen faces", and that the first "understands that beards will be customizable but built in a different session". All three started from this branch.
+
+| Session | Does | How |
+| --- | --- | --- |
+| Faces: Dwarf man | Five clean-shaven faces | The same builder. First it mends the clothes that his painted beard covers. It writes down where a beard may take root |
+| Faces: Thoom | Five for each | There is no free anatomy to start from, so it makes a head of its own first |
+| Faces: Fen | Five for each | The same, and fur |
+
+**Each new session makes one face and has it looked at before the other four.** A fault in the builder goes to the lead, so that nobody works from a builder of their own.
 
 **What the creator thinks of the painted faces,** 24 December: "they're detailed, but yes - editing them made them poor. Lets see how the new method with the new face dev does." So don't cut or patch the painted heads any further. New faces are built from anatomy, as the first three men were, and aim for the painting's detail. Whether the painted faces are ever retired waits until the creator has seen the new ones. *Recommended:* make one of each body's five the painted person remade.
 

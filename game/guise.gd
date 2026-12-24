@@ -65,7 +65,19 @@ static func offers(body: String,field: int) -> Array:
 # it: a Thoom without a crest has none to colour.
 static func choices(body: String,guise := []) -> Array:
 	return [FACE,HAIR,TONE,BEARD,BEARD_TONE,SKIN,PATTERN,MARK,EYES].filter(func(field):
-		return offers(body,field).size()>1 and (field!=TONE or guise.is_empty() or guise[FACE]>0 or Hair.coloured(body,guise[HAIR])))
+		if offers(body,field).size()<2:
+			return false
+		# The new faces are shaven until there are beards to choose.
+		if field==BEARD_TONE:
+			return guise.is_empty() or guise[FACE]==0
+		return field!=TONE or guise.is_empty() or crowned(body,guise))
+
+# Whether there is any hair or crest on them to colour.
+static func crowned(body: String,guise: Array) -> bool:
+	var style: int = full(body,guise)[HAIR]
+	if guise[FACE]>0:
+		return people(body)!="thoom" or (style>0 and style!=Hair.NO_CREST)
+	return Hair.coloured(body,style)
 
 static func entry(body: String,field: int,value: int) -> Array:
 	if value>0 and field==FACE:
@@ -107,6 +119,20 @@ static func carry(from: String,to: String,guise: Array) -> Array:
 		if list_of(from,field)!=list_of(to,field):
 			out[field] = 0
 	return tidy(to,out)
+
+# What is really worn. A Thoom's or a Fen's new face comes with a hide or coat, its
+# markings, eyes and perhaps a crest (Face.known().comes), and the whole of them wears
+# those wherever nothing else was chosen, so that head, hands and tail agree. The
+# marking colour that came goes only with the hide it came on.
+static func full(body: String,guise: Array) -> Array:
+	var out := guise.duplicate()
+	if guise.is_empty() or guise[FACE]==0:
+		return out
+	var comes: Dictionary = Face.known(body,guise[FACE]).get("comes",{})
+	for field in FIELDS.size():
+		if out[field]==0 and not (field==MARK and guise[SKIN]>0):
+			out[field] = int(comes.get(FIELDS[field],0))
+	return out
 
 # What the mirror calls each choice, and each choice's name.
 static func title(body: String,field: int) -> String:
@@ -153,13 +179,20 @@ static func swatch(body: String,field: int,value: int,guise: Array) -> Array:
 		return entry(body,field,value).slice(1).map(func(hex): return Color(hex))
 	var was: Dictionary = painted()[body]
 	# As they came means as the face came.
-	if guise[FACE]>0 and field in [SKIN,TONE,EYES]:
+	if guise[FACE]>0 and field in [SKIN,TONE,EYES,MARK]:
 		was = Face.known(body,guise[FACE])
+		var as_is := guise.duplicate()
+		as_is[field] = 0
+		var brought: int = full(body,as_is)[field]
+		if brought>0:
+			return swatch(body,field,brought,guise)
 	var plain := func(part: String): return Color(was[part][0],was[part][1],was[part][2])
 	match field:
 		SKIN: return ["mark","skin","pale"].map(plain) if was.has("mark") else [plain.call("skin")]
 		TONE:
 			if guise[FACE]==0 and (guise[HAIR]>0 or body=="thoom_m"):
+				return [Hair.NATURAL[body]]
+			if people(body)=="thoom" and guise[FACE]>0:
 				return [Hair.NATURAL[body]]
 			return [Color(was.tint) if was.has("tint") else plain.call("hair")]
 		BEARD_TONE: return swatch(body,TONE,guise[TONE],guise) if guise[TONE]>0 else [plain.call("beard")]
@@ -171,21 +204,45 @@ static func swatch(body: String,field: int,value: int,guise: Array) -> Array:
 static func material(body: String,guise: Array) -> ShaderMaterial:
 	if guise.is_empty() or guise==PLAIN or not painted().has(body):
 		return null
-	var key := [body]+guise
+	var all := full(body,guise)
+	# The hands go with a person's face. A Thoom or a Fen wears what theirs brought.
+	var kind := kind_of(body)
+	if kind and all.slice(1)==PLAIN.slice(1):
+		return null
+	return dyed(FOLDER+body,FOLDER+body,painted()[body],body,all)
+
+# A Thoom's or a Fen's new head, in the same colours by the same shader as the
+# figure it is on. Its own pictures are beside it, and its markings are shared by
+# every face of that body. Null when it is just as made.
+static func hide(body: String,guise: Array) -> ShaderMaterial:
+	var all := full(body,guise)
+	if all.slice(1)==PLAIN.slice(1):
+		return null
+	var m := dyed("%s%s_%d" % [Face.FACES,body,all[FACE]],Face.FACES+body+"_face",Face.known(body,all[FACE]),body,all)
+	m.set_shader_parameter("sheen",0.0)
+	return m
+
+# 0 people with hair, 1 Thoom, 2 Fen, as painted_guise.gdshader knows them.
+static func kind_of(body: String) -> int:
+	return {"thoom":1,"fen":2}.get(people(body),0)
+
+# files are the pictures to colour, marks the start of the names of its markings,
+# and was how it is coloured as made.
+static func dyed(files: String,marks: String,was: Dictionary,body: String,guise: Array) -> ShaderMaterial:
+	var key := [files]+guise
 	var kept: WeakRef = _made.get(key)
 	if kept and kept.get_ref():
 		return kept.get_ref()
-	var was: Dictionary = painted()[body]
 	var m := ShaderMaterial.new()
 	m.shader = load("res://art/painted_guise.gdshader")
-	m.set_shader_parameter("picture",load(FOLDER+body+"_color.jpg"))
-	m.set_shader_parameter("relief",load(FOLDER+body+"_relief.jpg"))
-	m.set_shader_parameter("look",load(FOLDER+body+"_look.png"))
-	var kind: int = {"thoom":1,"fen":2}.get(people(body),0)
+	m.set_shader_parameter("picture",load(files+"_color.jpg"))
+	m.set_shader_parameter("relief",load(files+"_relief.jpg"))
+	m.set_shader_parameter("look",load(files+"_look.png"))
+	var kind := kind_of(body)
 	m.set_shader_parameter("kind",kind)
 	m.set_shader_parameter("bearded",body in BEARDED)
 	for part in ["hair","skin","eyes","beard"]:
-		m.set_shader_parameter(part+"_was",colour(was.get(part,was.hair)))
+		m.set_shader_parameter(part+"_was",colour(was.get(part,was.get("hair",[0,0,0]))))
 	if guise[SKIN]>0:
 		var row := entry(body,SKIN,guise[SKIN])
 		m.set_shader_parameter("own_skin",true)
@@ -193,7 +250,7 @@ static func material(body: String,guise: Array) -> ShaderMaterial:
 		if kind:
 			m.set_shader_parameter("mark",ink(row[1]))
 			m.set_shader_parameter("pale",ink(row[3]))
-	elif guise[FACE]>0:
+	elif guise[FACE]>0 and not kind:
 		# The hands go with the face.
 		m.set_shader_parameter("own_skin",true)
 		m.set_shader_parameter("skin",colour(Face.known(body,guise[FACE]).hands))
@@ -212,7 +269,7 @@ static func material(body: String,guise: Array) -> ShaderMaterial:
 			m.set_shader_parameter("mark",ink(entry(body,MARK,guise[MARK])[1]))
 		if guise[PATTERN]>0:
 			m.set_shader_parameter("patterned",true)
-			m.set_shader_parameter("pattern",load(FOLDER+body+"_"+entry(body,PATTERN,guise[PATTERN])[1]+".jpg"))
+			m.set_shader_parameter("pattern",load(marks+"_"+entry(body,PATTERN,guise[PATTERN])[1]+".jpg"))
 	# Under a new face there is no painted hair left on the figure to dye, only cloth that lay beneath it.
 	if guise[TONE]>0 and guise[FACE]==0:
 		m.set_shader_parameter("own_hair",true)
@@ -220,7 +277,7 @@ static func material(body: String,guise: Array) -> ShaderMaterial:
 		m.set_shader_parameter("hair",ink(entry(body,TONE,guise[TONE])[1]))
 	# A beard goes with the hair until it is given a colour of its own.
 	var chin: int = guise[BEARD_TONE] if guise[BEARD_TONE]>0 else guise[TONE]
-	if chin>0 and body in BEARDED:
+	if chin>0 and body in BEARDED and guise[FACE]==0:
 		m.set_shader_parameter("own_beard",true)
 		m.set_shader_parameter("beard",ink(LISTS.hairs[chin-1][1]))
 	if guise[EYES]>0:
@@ -232,23 +289,32 @@ static func material(body: String,guise: Array) -> ShaderMaterial:
 # Lay a guise over a painted figure's own surfaces.
 static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 	guise = tidy(body,guise)
+	var all := full(body,guise)
 	var inks := [SKIN,TONE,EYES].map(func(field): return ink(entry(body,field,guise[field])[1]) if guise[field]>0 else null)
 	var paint := material(body,guise)
 	var style: int = guise[HAIR] if guise[FACE]==0 else 0
 	# A new face takes the painted head away, so that goes back first.
 	if style==0:
 		Hair.bare(skeleton)
-	Face.wear(skeleton,body,guise[FACE],inks,guise[HAIR])
+	if guise[FACE]>0 and kind_of(body):
+		var crest: Color = Color(entry(body,TONE,all[TONE])[1]) if all[TONE]>0 else Hair.NATURAL.get(body,Color.WHITE)
+		Face.beast(skeleton,body,guise[FACE],hide(body,guise),all[HAIR],crest)
+	else:
+		Face.wear(skeleton,body,guise[FACE],inks,guise[HAIR])
 	# With another hairstyle the painted head is in two parts, each with its paint.
 	skeleton.get_node("Outfit").material_override = paint if style==0 else null
 	if skeleton.has_node("Mend"):
 		skeleton.get_node("Mend").material_override = paint
 	if style:
 		Hair.wear(skeleton,body,style,Color(entry(body,TONE,guise[TONE])[1]) if guise[TONE]>0 else Hair.NATURAL[body],paint)
-	# The Fen man's eyes are two glass beads with a picture of their own.
-	for bead in ["Fen_Eye0","Fen_Eye1"]:
+	# The Fen man's eyes are two glass beads with a picture of their own. A new
+	# head has eyes and whiskers itself.
+	for bead in ["Fen_Eye0","Fen_Eye1","Fen_Whiskers"]:
 		var eye: MeshInstance3D = skeleton.get_node_or_null(bead)
 		if not eye:
+			continue
+		eye.visible = guise[FACE]==0
+		if bead=="Fen_Whiskers":
 			continue
 		if guise[EYES]==0:
 			eye.material_override = null

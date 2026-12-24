@@ -62,6 +62,7 @@ func lists(bodies: Array):
 	check(bodies.all(func(b): return Guise.offers(b,Guise.HAIR).size()>=(1 if b.begins_with("fen") else 5)),"hair or crests for everybody but Fen")
 	check(Guise.offers("thoom_m",Guise.TONE).size()>=8,"a crest can have its colour on a Thoom man too")
 	check(not Guise.TONE in Guise.choices("thoom_m",Guise.PLAIN) and Guise.TONE in Guise.choices("thoom_m",[0,0,32,0,0,0,0,0,0]),"once he has one")
+	check(Guise.BEARD_TONE in Guise.choices("dwarf_m",Guise.PLAIN) and not Guise.BEARD_TONE in Guise.choices("dwarf_m",[1,0,0,0,0,0,0,0,0]),"a new face is shaven, until there are beards")
 	check(Guise.TONE in Guise.choices("thoom_f",Guise.PLAIN) and not Guise.TONE in Guise.choices("thoom_f",[0,0,30,0,0,0,0,0,0]),"and not on her without")
 	check(Guise.choices("cloaked").is_empty(),"nobody under a hood has a choice")
 
@@ -287,10 +288,10 @@ func combed(bodies: Array):
 				root.add_child(pair[i])
 				pair[i].dress("","","flax")
 				pair[i].set_body(body)
-				pair[i].set_guise([1,0,8,0,0,0,0,0,0])
+				pair[i].set_guise([1,0,Guise.offers(body,Guise.HAIR)[-1],0,0,0,0,0,0])
 			var tints := func(): return pair.map(func(who): return who.skeleton.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint"))
 			var both: Array = tints.call()
-			pair[1].set_guise([1,0,8,13,0,0,0,0,0])
+			pair[1].set_guise([1,0,Guise.offers(body,Guise.HAIR)[-1],Guise.offers(body,Guise.TONE)[-1],0,0,0,0,0])
 			var then: Array = tints.call()
 			check(both[0]==both[1] and then[0]==both[0] and then[1]!=both[1],body+": dyeing one new face leaves the other")
 			for who in pair:
@@ -303,7 +304,7 @@ func combed(bodies: Array):
 					actor.set_guise(guise)
 				check(bones.get_node_or_null("Face")!=null and outfit.mesh.get_surface_count()==1,body+": no painted scalp under a new face")
 				actor.set_guise([0,0,own,0,0,0,0,0,0])
-				check(bones.get_node_or_null("Face")==null and outfit.mesh.get_surface_count()==2,body+": and the painted one again with its hairstyle")
+				check(bones.get_node_or_null("Face")==null and outfit.mesh.get_surface_count()==(1 if Hair.bald(body).is_empty() else 2),body+": and the painted one again with its hairstyle")
 				actor.set_guise(Guise.PLAIN)
 				check(outfit.mesh==before[0] and outfit.skin==before[1],body+": and just as painted")
 	actor.queue_free()
@@ -315,7 +316,7 @@ func faced():
 	var Face = Guise.Face
 	check(Guise.offers("human_m",Guise.FACE).size()>=4,"three new men beside the painted one")
 	check(Guise.carry("human_m","human_f",[2,3,0,5,0,0,0,2,0])[Guise.FACE]==0,"a face stays with its body")
-	check(Guise.offers("fen_f",Guise.FACE)==[0] and Guise.offers("cloaked",Guise.FACE)==[0],"no faces where there are none")
+	check(Guise.offers("cloaked",Guise.FACE)==[0],"no faces where there are none")
 	var actor := Traveler.new()
 	root.add_child(actor)
 	actor.dress("","","flax")
@@ -329,11 +330,14 @@ func faced():
 		for face in Guise.offers(body,Guise.FACE).slice(1):
 			var name := "%s_%d" % [body,face]
 			var known: Dictionary = Face.known(body,face)
+			var guise := Guise.PLAIN.duplicate()
+			guise[Guise.FACE] = face
+			if Guise.kind_of(body):
+				beastly(actor,body,guise,whole)
+				continue
 			check(["skin","hair","eyes","hands"].all(func(part): return known.get(part) is Array and known[part].size()==3),name+" has been measured")
 			var comes: int = known.get("style",0)
 			check(known.has("locks") if comes==0 else Face.Hair.fitting(body,comes)==comes and Color.html_is_valid(known.tint),name+" comes with hair")
-			var guise := Guise.PLAIN.duplicate()
-			guise[Guise.FACE] = face
 			actor.set_guise(guise)
 			var head: MeshInstance3D = bones.get_node_or_null("Face")
 			var locks: MeshInstance3D = bones.get_node_or_null("Hair" if comes else "FaceHair")
@@ -385,6 +389,65 @@ func faced():
 		check(actor.skeleton.get_node_or_null("Face")==null,"and nobody else gets a face by mistake")
 	actor.queue_free()
 	await process_frame
+
+# A Thoom's or a Fen's new head brings its own hide or coat, and the whole of them
+# wears it until something else is chosen.
+func beastly(actor: Node3D,body: String,guise: Array,whole: Mesh):
+	var Face = Guise.Face
+	var name := "%s_%d" % [body,guise[Guise.FACE]]
+	var known: Dictionary = Face.known(body,guise[Guise.FACE])
+	var comes: Dictionary = known.get("comes",{})
+	check(["skin","eyes","mark","pale"].all(func(part): return known.get(part) is Array and known[part].size()==3) and known.has("shade" if body.begins_with("thoom") else "tones"),name+" has been measured")
+	for part in comes:
+		var field: int = Guise.FIELDS.find(part)
+		check(field>0 and int(comes[part]) in Guise.offers(body,field),"%s comes with a %s that can be chosen" % [name,part])
+	for row in Guise.LISTS[Guise.list_of(body,Guise.PATTERN)]:
+		check(ResourceLoader.exists("%s%s_face_%s.jpg" % [Face.FACES,body,row[1]]),"%s heads have their %s" % [body,row[0]])
+	actor.set_guise(guise)
+	var bones: Skeleton3D = actor.skeleton
+	var outfit: MeshInstance3D = bones.get_node("Outfit")
+	var head: MeshInstance3D = bones.get_node_or_null("Face")
+	check(head!=null and bones.get_node_or_null("FaceHair")==null,name+" is worn")
+	if not head:
+		return
+	var count: int = head.mesh.surface_get_array_index_len(0)/3
+	check(count>2000 and count<=4650 and head.mesh.get_surface_count()==1,"%s: %d triangles" % [name,count])
+	var all: int = whole.surface_get_array_index_len(0)/3
+	var gone: int = all-outfit.mesh.surface_get_array_index_len(0)/3
+	check(gone>200 and gone<all*.6,"%s: %d of %d triangles were the old head" % [name,gone,all])
+	var on := range(head.skin.get_bind_count()).map(func(i): return String(head.skin.get_bind_name(i)))
+	check(on.all(func(bone): return bones.find_bone(bone)>=0) and "Head" in on,name+" hangs on their bones")
+	if body.begins_with("fen"):
+		check("EarL" in on and "EarR" in on,name+" has ears that move")
+	for bead in ["Fen_Eye0","Fen_Eye1","Fen_Whiskers"]:
+		check(not bones.has_node(bead) or not bones.get_node(bead).visible,name+" sees with its own eyes")
+	var look := func(what: MeshInstance3D,part: String): return what.material_override.get_shader_parameter(part)
+	# As it came: head and body agree.
+	var brought := Guise.full(body,guise)
+	if brought.slice(1)==Guise.PLAIN.slice(1):
+		check(head.material_override is StandardMaterial3D and outfit.material_override==null,name+" is as painted")
+	else:
+		check(["skin","mark","pale","patterned","own_skin"].all(func(part): return comes.get("skin",0)==0 or look.call(head,part)==look.call(outfit,part)),name+": head and hands agree")
+	# And in every pattern, a hide and eyes of their own choosing.
+	var chosen := guise.duplicate()
+	for field in [Guise.SKIN,Guise.EYES,Guise.MARK]:
+		chosen[field] = Guise.offers(body,field)[-1]
+	for pattern in Guise.offers(body,Guise.PATTERN).slice(1):
+		chosen[Guise.PATTERN] = pattern
+		actor.set_guise(chosen)
+		check(["skin","mark","pale","eyes"].all(func(part): return look.call(head,part)==look.call(outfit,part)) and look.call(head,"pattern")!=look.call(outfit,"pattern") and look.call(head,"pattern")!=null,"%s in %s" % [name,Guise.named(body,Guise.PATTERN,pattern)])
+	check(Guise.full(body,chosen)[Guise.SKIN]==chosen[Guise.SKIN] and Guise.full(body,[guise[0],chosen[1],0,0,0,0,0,0,0])[Guise.MARK]==0,name+": what is chosen comes first")
+	for style in Guise.offers(body,Guise.HAIR):
+		chosen[Guise.HAIR] = style
+		actor.set_guise(chosen)
+		var wants: int = style if style else int(comes.get("hair",0))
+		check(heads_of_hair(bones)==(1 if wants and wants!=Face.Hair.NO_CREST else 0),"%s: crest %d" % [name,style])
+		check((Guise.TONE in Guise.choices(body,chosen))==(heads_of_hair(bones)==1),"%s: a colour for crest %d, if it is one" % [name,style])
+	for field in Guise.choices(body,guise):
+		check(Guise.list_of(body,field).ends_with("patterns") or field in [Guise.FACE,Guise.HAIR] or not Guise.swatch(body,field,0,guise).is_empty(),name+" can be shown as they came")
+	actor.set_guise(Guise.PLAIN)
+	for bead in ["Fen_Eye0","Fen_Eye1","Fen_Whiskers"]:
+		check(not bones.has_node(bead) or bones.get_node(bead).visible,name+" gives the eyes back")
 
 func heads_of_hair(bones: Skeleton3D) -> int:
 	return Guise.Face.parts(bones).filter(func(p): return p.name in ["Hair","FaceHair"]).size()

@@ -170,7 +170,10 @@ func turn_to(which: int):
 func page_title(which: Array) -> String:
 	if Guise.SKIN in which:
 		return "Skin and eyes"
-	return "Crest" if Guise.people(body)=="thoom" else "Face and hair" if Guise.FACE in which else "Hair"
+	var top: String = {"thoom":"crest","fen":""}.get(Guise.people(body),"hair")
+	if Guise.FACE in which:
+		return "Face and "+top if top else "Face"
+	return top.capitalize()
 
 func choose(field: int,value: int):
 	if guise[field]==value:
