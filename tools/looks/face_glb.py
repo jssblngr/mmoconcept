@@ -5,9 +5,10 @@ import struct
 import numpy as np
 
 
-def write(path, name, places, tris, uv, normal, tangent, head, rest):
+def write(path, name, places, tris, uv, normal, tangent, head, rest, tuck=None):
     """uv, normal and tangent are per corner; head is how much each vertex follows the Head bone (the others, Chest).
-    rest: where those two bones are at rest on its body (face_bodies.py)."""
+    rest: where those two bones are at rest on its body (face_bodies.py). tuck: how far each vertex goes to make room
+    for a raised hood, as a shape called HoodTuck."""
     corner = np.c_[tris.reshape(-1, 1), np.round(uv.reshape(-1, 2), 5), tangent.reshape(-1, 4)[:, 3:]]
     _, first, index = np.unique(corner, axis=0, return_index=True, return_inverse=True)
     index = index.reshape(-1)
@@ -46,6 +47,10 @@ def write(path, name, places, tris, uv, normal, tangent, head, rest):
         return len(acc) - 1
     for k, (a, kind, comp) in data.items():
         at[k] = put(a, kind, comp, 34962, k == "POSITION")
+    shapes, names = {}, {}
+    if tuck is not None:
+        shapes = {"targets": [{"POSITION": put(tuck[v].astype("<f4"), "VEC3", 5126, 34962, True)}]}
+        names = {"weights": [0.0], "extras": {"targetNames": ["HoodTuck"]}}
     faces = put(index.astype("<u2"), "SCALAR", 5123, 34963)
     joints = list(rest)
     bind = []
@@ -57,7 +62,7 @@ def write(path, name, places, tris, uv, normal, tangent, head, rest):
     doc = {
         "asset": {"version": "2.0", "generator": "tools/looks/face_build.py"}, "scene": 0, "scenes": [{"nodes": [3]}],
         "nodes": [{"name": j, "translation": list(rest[j])} for j in joints] + [{"name": name, "mesh": 0, "skin": 0}, {"name": name + "Rig", "children": [0, 1, 2]}],
-        "meshes": [{"name": name, "primitives": [{"attributes": at, "indices": faces, "material": 0}]}],
+        "meshes": [{"name": name, "primitives": [{"attributes": at, "indices": faces, "material": 0, **shapes}], **names}],
         "materials": [{"name": "Skin", "doubleSided": True, "pbrMetallicRoughness": {"metallicFactor": 0, "roughnessFactor": .85}}],
         "skins": [{"joints": [0, 1], "inverseBindMatrices": inverse}],
         "bufferViews": views, "accessors": acc, "buffers": [{"byteLength": len(blob)}],
@@ -69,7 +74,12 @@ def write(path, name, places, tris, uv, normal, tangent, head, rest):
                      + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
 
 
-def meshes(path):
+def surfaces(path):
+    """Places, triangles and picture corners of everything in a .glb that has a picture."""
+    return [(p, t, uv) for _, p, t, uv in meshes(path, True) if uv is not None]
+
+
+def meshes(path, pictured=False):
     """Names, places and triangles of everything drawn in a .glb."""
     data = path.read_bytes()
     size = struct.unpack("<I", data[12:16])[0]
@@ -88,5 +98,7 @@ def meshes(path):
         return np.lib.stride_tricks.as_strided(raw, (a["count"], w), (step, 1)).copy().view(t).reshape(-1, n)
     for m in doc["meshes"]:
         for p in m["primitives"]:
-            out.append((m["name"], rows(p["attributes"]["POSITION"]).astype(float), rows(p["indices"]).astype(int).reshape(-1, 3)))
+            one = (m["name"], rows(p["attributes"]["POSITION"]).astype(float), rows(p["indices"]).astype(int).reshape(-1, 3))
+            uv = p["attributes"].get("TEXCOORD_0")
+            out.append(one + (None if uv is None else rows(uv).astype(float),) if pictured else one)
     return out

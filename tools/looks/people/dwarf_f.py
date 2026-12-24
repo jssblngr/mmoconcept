@@ -7,6 +7,7 @@ KIND = {"head/head-square": .2, "head/head-round": .2, "head/head-scale-horiz-in
         "nose/nose-scale-vert-decr": .2, "eyes/{}-eye-scale-incr": .3, "forehead/forehead-scale-vert-decr": .2, "ears/{}-ear-scale-decr": .1}
 
 BODY = dict(
+    swell=.005,
     title="the Dwarf woman",
     eyes=(.009, 1.270, -.064),           # between the eyeballs, on the worked head
     neck=(.010, .002, .056),             # middle of the collar (x, z) and how thick the neck is, on the figure

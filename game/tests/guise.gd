@@ -332,7 +332,7 @@ func faced():
 			actor.set_guise(guise)
 			var head: MeshInstance3D = bones.get_node_or_null("Face")
 			var locks: MeshInstance3D = bones.get_node_or_null("Hair" if comes else "FaceHair")
-			check(head!=null and locks!=null and Face.parts(bones).size()==3,name+" is worn, with one head of hair")
+			check(head!=null and locks!=null and heads_of_hair(bones)==1,name+" is worn, with one head of hair")
 			if not head:
 				continue
 			var count: int = head.mesh.surface_get_array_index_len(0)/3
@@ -349,10 +349,10 @@ func faced():
 			# Any hairstyle of this body goes on, over the head and not beside the other hair.
 			for style in Face.Hair.styles(body).slice(1):
 				Face.wear(bones,body,face,[null,null,null],style)
-				check(Face.parts(bones).size()==3 and bones.get_node("Hair").get_meta("style")==style,"%s: hairstyle %d" % [name,style])
+				check(heads_of_hair(bones)==1 and bones.get_node("Hair").get_meta("style")==style,"%s: hairstyle %d" % [name,style])
 			Face.wear(bones,body,face,[null,null,null])
 			locks = bones.get_node_or_null("Hair" if comes else "FaceHair")
-			check(locks!=null and Face.parts(bones).size()==3,name+" has the hair they came with again")
+			check(locks!=null and heads_of_hair(bones)==1,name+" has the hair they came with again")
 			check((head.material_override is StandardMaterial3D)==(not known.has("stubble")) and outfit.material_override is ShaderMaterial,name+" as made, with hands to match")
 			check(outfit.material_override.get_shader_parameter("skin").is_equal_approx(Face.colour(known.hands)),name+": the very colour")
 			for field in Guise.choices(body):
@@ -362,8 +362,11 @@ func faced():
 			check(bones.get_node("Face")==head and head.material_override is ShaderMaterial,name+" in other colours")
 			for other in [Guise.SKIN,Guise.EYES]:
 				check(not Guise.swatch(body,other,0,guise).is_empty(),name+" can be shown as they came")
-		actor.raise_hood(true)
-		actor.raise_hood(false)
+			# Ears go flat under a hood, whichever comes first, and stand again.
+			actor.raise_hood(true)
+			var tucked: float = head.get_blend_shape_value(0) if head.get_blend_shape_count() else 1.0
+			actor.raise_hood(false)
+			check(tucked==1.0 and (head.get_blend_shape_count()==0 or head.get_blend_shape_value(0)==0.0),name+" fits under a hood")
 		actor.set_guise(Guise.PLAIN)
 		check(outfit.mesh==whole and bones.get_node_or_null("Face")==null and outfit.material_override==null,body+": the painted head again")
 		# A resident who borrows the figure has the painted head and their own dye.
@@ -374,6 +377,9 @@ func faced():
 		check(actor.skeleton.get_node_or_null("Face")==null,"and nobody else gets a face by mistake")
 	actor.queue_free()
 	await process_frame
+
+func heads_of_hair(bones: Skeleton3D) -> int:
+	return Guise.Face.parts(bones).filter(func(p): return p.name in ["Hair","FaceHair"]).size()
 
 func mirrored(bodies: Array):
 	var mirror := Mirror.new()
