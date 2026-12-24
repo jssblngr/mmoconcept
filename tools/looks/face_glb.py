@@ -4,12 +4,10 @@ import struct
 
 import numpy as np
 
-# Where the painted man's two bones rest (game/art/painted/human_m.glb).
-REST = {"Chest": (0.0, 1.0921545, 0.0027481), "Head": (0.0, 1.5730705, 0.0243588)}
 
-
-def write(path, name, places, tris, uv, normal, tangent, head, rest=REST):
-    """uv, normal and tangent are per corner; head is how much each vertex follows the Head bone (the rest, Chest)."""
+def write(path, name, places, tris, uv, normal, tangent, head, rest):
+    """uv, normal and tangent are per corner; head is how much each vertex follows the Head bone (the others, Chest).
+    rest: where those two bones are at rest on its body (face_bodies.py)."""
     corner = np.c_[tris.reshape(-1, 1), np.round(uv.reshape(-1, 2), 5), tangent.reshape(-1, 4)[:, 3:]]
     _, first, index = np.unique(corner, axis=0, return_index=True, return_inverse=True)
     index = index.reshape(-1)

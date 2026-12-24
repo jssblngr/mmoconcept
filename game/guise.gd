@@ -158,7 +158,10 @@ static func swatch(body: String,field: int,value: int,guise: Array) -> Array:
 	var plain := func(part: String): return Color(was[part][0],was[part][1],was[part][2])
 	match field:
 		SKIN: return ["mark","skin","pale"].map(plain) if was.has("mark") else [plain.call("skin")]
-		TONE: return [Hair.NATURAL[body]] if guise[FACE]==0 and guise[HAIR]>0 or body=="thoom_m" else [plain.call("hair")]
+		TONE:
+			if guise[FACE]==0 and (guise[HAIR]>0 or body=="thoom_m"):
+				return [Hair.NATURAL[body]]
+			return [Color(was.tint) if was.has("tint") else plain.call("hair")]
 		BEARD_TONE: return swatch(body,TONE,guise[TONE],guise) if guise[TONE]>0 else [plain.call("beard")]
 		MARK: return [swatch(body,SKIN,guise[SKIN],guise)[0]]
 	return [plain.call("eyes")]
@@ -234,7 +237,7 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 	# A new face takes the painted head away, so that goes back first.
 	if style==0:
 		Hair.bare(skeleton)
-	Face.wear(skeleton,body,guise[FACE],inks,guise[HAIR]==0)
+	Face.wear(skeleton,body,guise[FACE],inks,guise[HAIR])
 	# With another hairstyle the painted head is in two parts, each with its paint.
 	skeleton.get_node("Outfit").material_override = paint if style==0 else null
 	if style:

@@ -74,7 +74,11 @@ Hair.NATURAL[body]                               # the colour that means "as pai
 
 `guise.gd` `wear()` calls the first. `paint` is what the figure is coloured with, or null for as it came. A painted head with a hairstyle is in two parts with a paint each, so its `material_override` is empty and the colours are on its surfaces. A new face (`face.gd`) takes the painted head away, so `bare()` always comes before one.
 
-**Not joined yet:** `tuck` and `move` are written and tested but nothing in the game calls them. Until something does, hair pokes through a raised hood and hangs still. The faces session is adding both beside the cape in `traveler.gd`, and hair on the new faces.
+`traveler.gd` calls `tuck` when a hood is raised, for bodies that have one, and `move` beside the cape. On a new face, `face.gd` `groom()` hangs `piece()` itself and moves it to fit. `wear()` shares one material between everybody with the same colour. `piece()` gives a material of its own, because `groom()` recolours it.
+
+![The same styles on painted and new heads: still, running and hooded](travellers.jpg)
+
+Rows from the top: three new Human men, a new Halfling man, two new Halfling women, then the painted Elf woman, Dwarf man and Zo woman.
 
 **Colours.** The hair and crest colours are `hairs` and `crests` in `data/guises.json`, the same as for the painted hair. All eighteen hair colours were set beside the painted hair on the human and elf men and were close, but for silver and white, which were too warm. Those were cooled, and seven colours set side by side again on the human man and both elves now sit well together.
 
@@ -116,23 +120,25 @@ The skull curve and one ear start from the MakeHuman base mesh, which is CC0. It
 | Halfling man | 19,347 | 12,952 | 16,385 (-15%) |
 | Halfling woman | 19,551 | 12,485 | 15,630 (-20%) |
 | Zo man | 19,502 | 20,432 | 22,812 (+17%) |
-| Zo woman | 19,369 | 20,898 | 23,590 (+22%) |
+| Zo woman | 19,369 | 20,584 | 23,276 (+20%) |
 | Thoom woman | 19,459 | 18,330 | 19,010 (-2%) |
 
 The halflings get cheaper even in their heaviest style. The others cost up to about a quarter more, the elf and Zo women most, because the cloth under their long plaits had to be made.
 
-`godot --headless -s tests/hair.gd` from `game` passes: 1,883 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, and that 0 leaves the figure alone. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror and the ship's deck have been seen running, on Linux.
+`godot --headless -s tests/hair.gd` from `game` passes: 1,883 checks, no failures. It checks that every style loads, fits its skeleton, stays in budget, tucks, swings and settles, and that 0 leaves the figure alone. `tests/traveler.gd` passes too. The pictures are from Linux with software drawing. **Frame rate on the M1 Air has not been measured**, and only the mirror has been seen in the running game, on Linux.
 
 ## Known flaws
 
 - **Long and loose, Loose waves and Bob** are still the weakest, though much better than at first: the light now rolls over the whole head and the ends fall in points. Seen close they are still strips, plainest at the temples and where the Zo man's hair turns over his shoulders.
 - **Tight coils on the elf woman** in her pale colour look like wool. In dark colours they are among the best.
 - **Mid-swing,** a sliver of the human woman's folded hood shows through her long hair.
-- **At the collar** of both elves, the halflings and the human woman there are small ragged edges where a painted tail was lifted off. Short styles show them from behind, close up. Scraps of her painted ribbon are left on the human woman's hood. The mended shawl on the Zo woman's back is softer than the cloth round it.
+- **At the collar** of both elves, the halflings and the human woman there are small ragged edges where a painted tail was lifted off. Short styles show them from behind, close up. Scraps of her painted ribbon are left on the human woman's hood. The mended shawl on the Zo woman's back is softer than the cloth round it, and a small gap shows inside her shawl in front.
 - **On the human woman's neck** there are a few tiny chips where a dark smudge was painted out.
 - **The kerchief** goes under the curls in places.
 - Hair does not collide with anything as it swings. In a hard turn a tail can pass through a raised arm.
 - On today's painted human woman, her ponytail comes through the back of the raised hood. That is as it was and has not been touched. Her new styles do not.
+
+- **In the mirror,** the first picture of hair is always the painted head's, even with a new face on that came with other hair.
 
 ## Not made
 

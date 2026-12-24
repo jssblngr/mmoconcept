@@ -309,10 +309,10 @@ static func build_guises(c: Checker,source: Dictionary) -> Dictionary:
 				c.say("faces %s, number %d: should be a name." % [body,rows.size()+1])
 				name = "?"
 			rows.append([name])
-		if rows.is_empty() or rows.size()>255:
+		if not faces[body] is Array or rows.size()>255:
 			c.say("faces %s: should be a list of up to 255 names." % body)
-			continue
-		out.faces[body] = rows
+		elif rows:
+			out.faces[body] = rows
 	var offers: Dictionary = c.group(source,"offers","the file")
 	c.only(offers,VOYAGERS,"offers")
 	out["offers"] = {}

@@ -29,7 +29,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **To judge.** Which colours are too strong, or missing? Are the heads the right size? Is the first turn to the mirror quick, or is there a pause?
 
-**Three [new faces for the Human man](art/looks/faces/README.md) are in the mirror** too. To judge: do they belong beside the painted man on the Mac's screen? Is there a pause when one is picked? Five for each Halfling are next.
+**[New faces](art/looks/faces/README.md) are in the mirror**, on the branch `claude/looks-faces-human-m`, which includes all of the above: three for the Human man, and five each for the Halfling man and woman. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now.
+
+**To judge on the Mac.** Do they belong beside the painted people? Which of the ten would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
 
 **Not in this step.** Hairstyles and crests are being made in a session of their own. Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 

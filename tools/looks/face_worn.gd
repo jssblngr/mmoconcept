@@ -1,10 +1,9 @@
 extends SceneTree
 # Pictures of new faces as the game itself wears them (game/traveler.gd). Run by face_worn.sh.
-# jobs {cols, cell, items:[{body, guise:[nine numbers], turn, pitch, wide, full, hood, clip, at, style, tint}]}
-# wide: how many heads across. style and tint: one of game/hair.gd's, where that file is present.
+# jobs {cols, cell, items:[{body, guise:[nine numbers], turn, pitch, wide, full, hood, headless, clip, at, style}]}
+# headless: the figure as face_cut.py leaves it, with no face on. wide: how many heads across. style: a hairstyle (game/hair.gd) on a new face.
 const Traveler = preload("res://traveler.gd")
 const Painted = preload("res://painted.gd")
-const HAIR := "res://hair.gd"
 
 func _init():
 	go()
@@ -48,10 +47,11 @@ func go():
 		s.arm("")
 		s.set_guise(Array(w.get("guise",[0,0,0,0,0,0,0,0,0])).map(func(n): return int(n)))
 		var bones: Skeleton3D = s.skeleton
+		if w.get("headless",false):
+			var outfit: MeshInstance3D = bones.get_node("Outfit")
+			outfit.mesh = load("res://face.gd").headless(body,outfit.mesh)
 		if w.has("style"):
-			for own in bones.find_children("FaceHair","",true,false):
-				own.visible = false
-			bones.add_child(load(HAIR).piece(body,int(w.style),Color(w.get("tint","2a1d14"))))
+			load("res://face.gd").groom(bones,body,int(w.guise[0]),null,int(w.style))
 		if w.get("hood",false):
 			s.raise_hood(true)
 		for i in 30:

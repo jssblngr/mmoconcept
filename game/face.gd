@@ -1,22 +1,29 @@
 # Faces a traveller may choose (guise.gd FACE). 0 is the painted one. Any other is
 # a head, neck and open collar of its own, hung on the same two bones, with the
 # painted head left off the body. Every face of a body has the same bald skull, so
-# any hair cut for that body fits all of them. Made by tools/looks/face_build.sh;
-# docs/looks.md and docs/art/looks/faces say how.
+# any hairstyle (hair.gd) cut for that body fits all of them, and a face names the
+# one it comes with. The first three men have hair of their own instead. Made by
+# tools/looks/face_build.sh; docs/looks.md and docs/art/looks/faces say how.
 extends RefCounted
 
+const Hair = preload("res://hair.gd")
 const FOLDER := "res://art/painted/"
 const FACES := "res://art/painted/faces/"
-const PIECES := ["Face","FaceHair"]
+const PIECES := ["Face","FaceHair","Hair"]
 static var _known := {}
 static var _bodies := {}
 static var _paints := {}
 
-# How each face is coloured as made: skin, hair, eyes, and its own hair's.
+# How each face is coloured as made: skin, hair (its brows) and eyes, the hands to
+# go with it, and the hair it comes with: a style and its tint, or locks of its own.
 static func known(body: String,face: int) -> Dictionary:
-	if _known.is_empty():
-		_known = load(FACES+"faces.json").data
-	return _known["%s_%d" % [body,face]]
+	return facts("%s_%d" % [body,face])
+
+static func facts(name: String) -> Dictionary:
+	var body := name.get_slice("_",0)+"_"+name.get_slice("_",1)
+	if not _known.has(body):
+		_known[body] = load(FACES+body+".json").data
+	return _known[body].get(name.get_slice("_",2),{})
 
 static func colour(parts: Array) -> Vector3:
 	return Vector3(parts[0],parts[1],parts[2])
@@ -30,17 +37,13 @@ static func parts(skeleton: Skeleton3D) -> Array:
 	return (["Outfit"]+PIECES).map(func(n): return skeleton.get_node_or_null(n)).filter(func(n): return n!=null)
 
 # Puts a face on a painted figure, or gives it back its own. inks are the colours
-# chosen for skin, hair and eyes, or null for as made. own_hair is false when
-# another hairstyle hangs there instead.
-static func wear(skeleton: Skeleton3D,body: String,face: int,inks: Array,own_hair := true):
+# chosen for skin, hair and eyes, or null for as made. style is the hair chosen,
+# or 0 for the hair the face comes with.
+static func wear(skeleton: Skeleton3D,body: String,face: int,inks: Array,style := 0):
 	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
 	if worn(skeleton)!=face:
 		for n in PIECES:
-			var old := skeleton.get_node_or_null(n)
-			if old:
-				old.mesh = null
-				skeleton.remove_child(old)
-				old.free()
+			drop(skeleton,n)
 		if not skeleton.has_meta("painted_mesh"):
 			skeleton.set_meta("painted_mesh",outfit.mesh)
 		var whole: ArrayMesh = skeleton.get_meta("painted_mesh")
@@ -52,15 +55,58 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,inks: Array,own_hai
 			outfit.set_blend_shape_value(i,tucks[i])
 		skeleton.set_meta("face",face)
 		if face:
-			for n in PIECES:
-				hang(skeleton,"%s%s_%d%s" % [FACES,body,face,"" if n=="Face" else "_hair"],n)
+			hang(skeleton,"%s%s_%d" % [FACES,body,face],"Face")
 	if face==0:
 		return
 	var name := "%s_%d" % [body,face]
 	skeleton.get_node("Face").material_override = paint(name,inks)
-	var locks: MeshInstance3D = skeleton.get_node("FaceHair")
-	locks.visible = own_hair
-	locks.material_override = strands(name,inks[1])
+	groom(skeleton,body,face,inks[1],style)
+
+static func drop(skeleton: Skeleton3D,name: String):
+	var old := skeleton.get_node_or_null(name)
+	if old:
+		old.mesh = null
+		skeleton.remove_child(old)
+		old.free()
+
+# Its hair: the style chosen or the one it comes with, in the colour chosen or its own.
+static func groom(skeleton: Skeleton3D,body: String,face: int,ink,style: int):
+	var was := known(body,face)
+	style = Hair.fitting(body,style)
+	if style==0:
+		style = int(was.get("style",0))
+	if style==0:
+		drop(skeleton,"Hair")
+		if not skeleton.has_node("FaceHair"):
+			hang(skeleton,"%s%s_%d_hair" % [FACES,body,face],"FaceHair")
+		skeleton.get_node("FaceHair").material_override = strands("%s_%d" % [body,face],ink)
+		return
+	drop(skeleton,"FaceHair")
+	var tint: Color = Color(ink.x,ink.y,ink.z) if ink!=null else Color(was.tint) if was.has("tint") else Color(was.locks[0],was.locks[1],was.locks[2])
+	var hair: MeshInstance3D = skeleton.get_node_or_null("Hair")
+	if hair==null or hair.get_meta("style")!=style:
+		drop(skeleton,"Hair")
+		hair = Hair.piece(body,style,tint)
+		hair.set_meta("style",style)
+		hair.layers = skeleton.get_node("Outfit").layers
+		hair.skin = fitted(hair.skin,was.get("hang",[]))
+		skeleton.add_child(hair)
+		Hair.tuck(skeleton,skeleton.get_meta("hooded",false))
+	hair.get_surface_override_material(0).set_shader_parameter("tint",tint)
+
+# Hair is cut to the painted heads, which look a little aside and are not quite even.
+# A new face looks straight ahead and has two sides alike, so what hangs on its head
+# is moved to match: three rows of four, worked out by face_build.py.
+static func fitted(skin: Skin,move: Array) -> Skin:
+	if move.is_empty():
+		return skin
+	var to := Transform3D(Vector3(move[0],move[4],move[8]),Vector3(move[1],move[5],move[9]),
+		Vector3(move[2],move[6],move[10]),Vector3(move[3],move[7],move[11]))
+	var out: Skin = skin.duplicate()
+	for i in out.get_bind_count():
+		if out.get_bind_name(i)=="Head":
+			out.set_bind_pose(i,out.get_bind_pose(i)*to)
+	return out
 
 static func hang(skeleton: Skeleton3D,path: String,name: String):
 	var source: Node3D = load(path+".glb").instantiate()
@@ -115,19 +161,19 @@ static func paint(name: String,inks: Array) -> Material:
 	var m := kept(key)
 	if m:
 		return m
-	if inks==[null,null,null]:
+	var was: Dictionary = facts(name)
+	if inks==[null,null,null] and not was.has("stubble"):
 		var plain := StandardMaterial3D.new()
 		plain.albedo_texture = load(FACES+name+"_color.jpg")
 		plain.normal_enabled = true
 		plain.normal_texture = load(FACES+name+"_relief.jpg")
 		plain.roughness = .85
-		plain.metallic_specular = .3
+		plain.metallic_specular = 0.0          # see painted_face.gdshader
 		plain.cull_mode = BaseMaterial3D.CULL_DISABLED
 		m = plain
 	else:
-		var was: Dictionary = known(name.rsplit("_",true,1)[0],int(name.rsplit("_",true,1)[1]))
 		var dyed := ShaderMaterial.new()
-		dyed.shader = load("res://art/painted_guise.gdshader")
+		dyed.shader = load("res://art/painted_face.gdshader")
 		dyed.set_shader_parameter("picture",load(FACES+name+"_color.jpg"))
 		dyed.set_shader_parameter("relief",load(FACES+name+"_relief.jpg"))
 		dyed.set_shader_parameter("look",load(FACES+name+"_look.png"))
@@ -137,6 +183,9 @@ static func paint(name: String,inks: Array) -> Material:
 			if inks[i]!=null:
 				dyed.set_shader_parameter("own_"+part,true)
 				dyed.set_shader_parameter(part,inks[i])
+		if was.has("stubble"):
+			dyed.set_shader_parameter("bristly",1.0)
+			dyed.set_shader_parameter("stubble",colour(was.stubble) if inks[1]==null else inks[1]*.8)
 		m = dyed
 	_paints[key] = weakref(m)
 	return m
@@ -146,7 +195,7 @@ static func strands(name: String,ink) -> Material:
 	var m := kept(key)
 	if m:
 		return m
-	var was: Dictionary = known(name.rsplit("_",true,1)[0],int(name.rsplit("_",true,1)[1]))
+	var was: Dictionary = facts(name)
 	var locks := ShaderMaterial.new()
 	locks.shader = load("res://art/painted_locks.gdshader")
 	locks.set_shader_parameter("picture",load(FACES+name+"_hair_color.png"))

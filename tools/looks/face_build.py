@@ -23,7 +23,7 @@ import face_men as H
 import face_mesh as M
 import face_paint as K
 import face_shape as S
-from face_bodies import BODIES, body_of
+from face_bodies import BODIES, body_of, measured
 from face_skin import Surface
 from face_skull import TURN, Skull, axis, flat, ray
 from scipy.spatial import cKDTree
@@ -49,6 +49,8 @@ def bones(name):
             w = np.exp(-((c - q) ** 2).sum(1) / wide ** 2)
             p += w[:, None] * np.array([way[0] * side, way[1], way[2]])
     # The crown a little lower, as the painted people have it, and a neck that fits inside the collar.
+    if "neck" in BODIES[body_of(name)]:
+        return p, M.eyes(v)
     p[:, 1] -= .55 * np.exp(-((c - [0, 10.5, -6]) ** 2).sum(1) / 5.5 ** 2)
     low = F.step(-c[:, 1], 10.5, 14)
     wide = 6.7 + 2.4 * F.step(-c[:, 1], 14.5, 20) * F.step(c[:, 2], -12, -7)
@@ -79,13 +81,110 @@ def to_game(name, p, s):
     return p * s * np.array([-1, 1, -1.]) + np.array(BODIES[body_of(name)]["eyes"])
 
 
+def skull_of(name):
+    return Skull(body_of(name), H.trait(name, "even", "neck" in BODIES[body_of(name)]))
+
+
+def hang(name):
+    """How hair cut for this body goes on this head: a move of the figure's own places, as three rows of four."""
+    k = skull_of(name)
+    a = np.radians(k.yaw)
+    turn = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+    m = k.move[:, :3] @ turn
+    return np.c_[m, k.C + aside(name) + k.move[:, 3] * k.scale - m @ k.C]
+
+
+def aside(name):
+    """How far the head is moved from the painted one's place, to stand straight over its collar."""
+    body = BODIES[body_of(name)]
+    return np.array([body["over"] - Skull(body_of(name)).C[0], 0, 0]) if "over" in body else np.zeros(3)
+
+
+def on_body(name, g):
+    """From the worked head to its place on the figure."""
+    k = Skull(body_of(name))
+    return k.C + aside(name) + (g - k.C) * k.scale
+
+
+def collared(name, p, c, s):
+    """The neck brought inside its body's collar."""
+    body = BODIES[body_of(name)]
+    if "neck" not in body:
+        return p
+    from scipy.ndimage import gaussian_filter, map_coordinates
+    x, z, thick = body["neck"]
+    kept = measured(body_of(name))
+    room, low = gaussian_filter(kept["collar"], .8, mode=("nearest", "wrap")), float(kept["collar_low"])
+    k = Skull(body_of(name))
+    g = on_body(name, to_game(name, p, s))
+    under = F.step(-c[:, 1], 9.0, 14.5)                  # the neck and what is below it, never the jaw
+    # Its middle first: over the collar's own middle by the time it is inside.
+    neck = (np.abs(c[:, 1] + 15) < 1)
+    off = np.array([x, z]) - g[neck][:, [0, 2]].mean(0)
+    g[:, [0, 2]] += off * under[:, None]
+    d = g[:, [0, 2]] - [x, z]
+    r = np.hypot(*d.T)
+    turn = np.degrees(np.arctan2(d[:, 0], -d[:, 1]))
+    lim = map_coordinates(room, [(g[:, 1] - low) / .003 - .5, (turn + 180) / 5 - .5], order=1, mode="grid-wrap") - .004
+    lim = np.where(g[:, 1] > low + .308, .2, lim)
+    # No shoulders behind or at the sides: a round neck goes down into the cloth. The open throat may widen.
+    lim = np.minimum(lim, thick * 1.06 + .15 * (1 - F.step(np.abs(turn), 45, 85)))
+    soft = .008
+    new = np.where(r > lim - soft, lim - soft * np.exp(-(r - lim + soft) / soft), r)
+    g[:, [0, 2]] = [x, z] + d * (1 + (new / np.maximum(r, 1e-6) - 1) * under)[:, None]
+    print("neck moved %.1f mm across, %.1f back; drawn in by up to %.1f mm" % (off[0] * 1000, off[1] * 1000, ((r - new) * under).max() * 1000))
+    g = k.C + (g - aside(name) - k.C) / k.scale
+    return (g - np.array(body["eyes"])) / (s * np.array([-1, 1, -1.]))
+
+
+def eased(name, coarse, s):
+    """seat() for a skull far from this one's own: skull, ears and face are each put where they belong, and all the skin
+    between them (brow, temples, round the ears) is bent as little as it can be. Returns the coarse shape."""
+    from scipy.sparse import coo_matrix, diags
+    from scipy.sparse.linalg import spsolve
+    L, skull = M.build(), skull_of(name)
+    c, q, n = L["canon"], L["quads"], len(L["canon"])
+    g = to_game(name, coarse, s)
+    az, rho, r = flat(g, skull.C)
+    into, ear = skull.under(g), ears(c)
+    o, way = ray(az, rho, skull.C)
+    move = way * (skull.radius(az, rho) - .0004 - r)[:, None]
+    hair = (into > .1) & (ear > 1.3)
+    face = (c[:, 2] > -3.6) & (c[:, 1] < 1.2) | (c[:, 1] < -9.5) & ~hair
+    whole = np.zeros(n, bool)
+    for side in (-1, 1):
+        mine = (ear < .12) & (np.sign(g[:, 0] - skull.C[0]) == side)
+        root = mine & (ear > .02) if (mine & (ear > .02)).sum() > 6 else mine
+        near = hair & (np.sign(g[:, 0] - skull.C[0]) == side) & (ear < 2.6)
+        across = move[near].mean(0)[0] * .6
+        at = g[mine].mean(0)
+        goal = axis(np.array([skull.C[1] + TURN - skull.ear[1]]), skull.C)[0]
+        turn = np.radians(skull.ear[0] + EAR_BACK)
+        rr = np.hypot(at[0] + across - goal[0], at[2] - goal[2])
+        goal = goal + rr * np.array([np.sin(turn) * side, 0, -np.cos(turn)])
+        slide = np.clip(goal - at, -.012, .012) * [0, 1, 1]
+        print("ear moves in %.1f mm, slides %.1f up, %.1f back" % (-across * side * 1000, slide[1] * 1000, slide[2] * 1000))
+        move[mine] = slide + [across, 0, 0]
+        whole |= mine
+    move[face & ~whole] = 0
+    held = hair | face | whole
+    i, j = np.concatenate([q[:, [k, (k + 1) % 4]] for k in range(4)]).T
+    w = ((coo_matrix((np.ones(2 * len(i)), (np.r_[i, j], np.r_[j, i])), (n, n)).tocsr()) > 0).astype(float)
+    lap = diags(np.ones(n)) - diags(1 / np.asarray(w.sum(1)).ravel()) @ w
+    a = (lap.T @ lap).tocsr()
+    free = np.nonzero(~held)[0]
+    held = np.nonzero(held)[0]
+    move[free] = spsolve(a[free][:, free].tocsc(), -(a[free][:, held] @ move[held]))
+    return coarse + move / (s * np.array([-1, 1, -1.]))
+
+
 def seat(name, p, c, s):
     """Gives the head the skull and ears' place its body's hair is cut for. Returns the places and, for each,
     how many centimetres it is inside the hairline."""
-    skull = Skull(body_of(name))
+    skull = skull_of(name)
     g = to_game(name, p, s)
     az, rho, r = flat(g, skull.C)
-    d = skull.inside(az, rho)
+    d = skull.under(g)
     ear = ears(c)
     # Whole under the hair, fading out over the brow, the temples and the nape.
     w = F.step(d, -2.6, .2)
@@ -94,6 +193,9 @@ def seat(name, p, c, s):
     move = way * ((want - r) * w)[:, None]
     # An ear is one piece: it goes with the skin round it, and slides to where the hair leaves room for it.
     stays = 1 - F.step(ear, .0, 1.1)
+    if "neck" in BODIES[body_of(name)]:                 # placed already (eased); only the last of the way for the skull
+        back = p + move * (F.step(d, -.2, .8) * F.step(ear, 1.6, 3.2))[:, None] / (s * np.array([-1, 1, -1.]))
+        return back, skull.under(to_game(name, back, s))
     for side in (-1, 1):
         mine = np.sign(g[:, 0] - skull.C[0]) == side
         ring = mine & (ear > .25) & (ear < 1.0)
@@ -109,8 +211,7 @@ def seat(name, p, c, s):
         move[mine] = (move * (1 - stays[:, None]) + (whole + slide) * stays[:, None])[mine]
     g2 = g + move
     back = (g2 - np.array(BODIES[body_of(name)]["eyes"])) / (s * np.array([-1, 1, -1.]))
-    az, rho, _ = flat(g2, skull.C)
-    return back, skull.inside(az, rho)
+    return back, skull.under(g2)
 
 
 EAR_BACK = 6        # the middle of an ear lies this many degrees behind its root
@@ -178,8 +279,11 @@ def form(name):
     p, _, _ = F.fine(coarse)
     p = shut(p, cf, H.MEN[name].get("shut", .03))
     size = scale_of(name, p, cf)
+    if "neck" in BODIES[body_of(name)]:
+        p = shut(F.fine(eased(name, coarse, size))[0], cf, H.MEN[name].get("shut", .03))
     p, into = seat(name, p, cf, size)
     into_v = into
+    p = collared(name, p, cf, size)
     h, _ = H.sculpt(name, lines, cf)
     h = h * (1 - .85 * F.step(into, -.8, .6))        # hair lies on a smooth skull
     p = p + F.normals(p, q) * h[:, None]
@@ -188,12 +292,12 @@ def form(name):
     skin = K.paint(name, c, d)
     skin = K.lids(name, skin, c, rims())
     skin = K.inside(skin, c, rim((0, -7.2, 2.4), 3.2))
-    skin = K.shadow_of_beard(name, skin, c)
     into = dots.of(into)
     skin = K.scalp(name, skin, c, into)
     r = np.random.default_rng(7)
     hairs = K.Hairs(dots, c)
-    K.stubble(name, surface, hairs, c, r)
+    bristles = K.Hairs(dots, c)             # kept out of the picture, so that a chin can be clean or bearded
+    K.stubble(name, surface, bristles, c, r)
     K.brows(name, surface, hairs, r)
     K.lashes(name, surface, hairs, rims(), r)
     say("hairs")
@@ -218,6 +322,8 @@ def form(name):
     hair = np.clip(hairs.a * 1.15, 0, 1)
     flesh = dots.picture((1 - inner).astype(np.float32)) * (1 - hair)
     cv2.imwrite(str(out / "parts.png"), (np.dstack([np.zeros_like(hair), flesh, hair]) * 255 + .5).astype(np.uint8))
+    grown = 1 - (1 - np.clip(bristles.a, 0, 1)) * (1 - dots.picture(K.shadow_of_beard(name, c).astype(np.float32)))
+    cv2.imwrite(str(out / "stubble.png"), (np.clip(grown, 0, 1) * 255 + .5).astype(np.uint8))
     cv2.imwrite(str(out / "gloss.png"), (np.clip(gloss, 0, 1) * 65535).astype(np.uint16))
     say("form done")
 
@@ -226,6 +332,14 @@ def form(name):
 IRIS = {"human_m_1": ((.20, .105, .055), (.36, .20, .10)), "human_m_2": ((.155, .085, .05), (.30, .175, .10)), "human_m_3": ((.17, .225, .25), (.40, .47, .47))}
 WHITE = {"human_m_1": (.66, .59, .52), "human_m_2": (.70, .65, .58), "human_m_3": (.71, .65, .59)}
 IRIS_R = .64
+
+
+def told(table, key):
+    """Adds what the people say of themselves (people/) to a table of the three men's."""
+    table.update({who: m[key] for who, m in H.MEN.items() if key in m})
+
+
+told(IRIS, "iris"), told(WHITE, "white")
 
 
 def eye_picture(name, n=512, half=1.45):
@@ -345,7 +459,7 @@ def fine_head(name):
     l.new(bump.outputs[0], b.inputs["Normal"])
     b.inputs["Subsurface Weight"].default_value = 1
     b.inputs["Subsurface Radius"].default_value = (1, .32, .16)
-    b.inputs["Subsurface Scale"].default_value = .0035 if name != "human_m_1" else .0028
+    b.inputs["Subsurface Scale"].default_value = .0035 if not H.trait(name, "dusk", name == "human_m_1") else .0028
     b.inputs["Specular IOR Level"].default_value = .5
     o.data.materials.append(m)
     pic = eye_picture(name)
@@ -470,7 +584,7 @@ def on_eyes():
     return np.any([(np.abs(u - a) < EYE_HALF + .002) & (np.abs(v - b) < EYE_HALF + .002) for a, b in EYES_AT], 0)
 
 
-def painted(pic):
+def painted(pic, grain=.14):
     """Broad strokes first, finer ones over them, and only a little of the skin's own grain left on top."""
     broad = brushed(pic, 6, 10)
     fine = brushed(pic, 3, 9)
@@ -479,7 +593,7 @@ def painted(pic):
     busy = cv2.GaussianBlur(np.abs(cv2.GaussianBlur(g, (0, 0), 1.2) - cv2.GaussianBlur(g, (0, 0), 5)), (0, 0), 4)
     w = F.step(busy, .008, .030)[..., None]
     out = broad * (1 - w) + fine * w
-    return out * (.86 - .10 * w) + pic * (.14 + .10 * w)
+    return out * (1 - grain - .10 * w) + pic * (grain + .10 * w)
 
 
 def spread(pic, hit):
@@ -504,6 +618,9 @@ def eye_page(name, ex, ey):
 # The painted people keep their colour in the shadows. Red and yellow (Lab a, b) each man should have in the dark,
 # middle and light parts of his face; the painted man's own are (15, 21), (18, 25), (18, 24).
 WARM = {"human_m_1": ((14, 18), (18, 24), (18, 25)), "human_m_2": ((16, 22), (19, 28), (18, 29)), "human_m_3": ((19, 21), (20, 26), (17, 26))}
+
+
+told(FACE, "bright"), told(WARM, "warm")
 
 
 def grade(name, pic, face, hit):
@@ -549,7 +666,7 @@ def finish(name):
     print("%s: face %.3f, gain %.2f" % (name, now, gain))
     pic = to_picture(pic * gain).astype(np.float32)
     pic = grade(name, pic, where, d.hit)
-    pic = painted(pic)
+    pic = painted(pic, .14 if "neck" not in BODIES[body_of(name)] else .24)
     # The eyes: their own light, then the glints that make them alive.
     y, x = np.mgrid[0:PAGE, 0:PAGE]
     u, v = (x + .5) / PAGE, 1 - (y + .5) / PAGE
@@ -569,7 +686,7 @@ def finish(name):
         pic[m] = e[m]
     pic = np.where((d.hit | on_eyes())[..., None], pic, spread(pic, d.hit))
     dab = (np.abs(u - MOUTH_AT[0]) < .012) & (np.abs(v - MOUTH_AT[1]) < .012)
-    pic[dab] = np.array([.33, .15, .12]) * (.8 if name == "human_m_1" else 1)
+    pic[dab] = np.array([.33, .15, .12]) * (.8 if H.trait(name, "dusk", name == "human_m_1") else 1)
     cv2.imwrite(str(M.CACHE / name / "color.png"), (np.clip(pic, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8))
     parts = cv2.resize(cv2.imread(str(M.CACHE / name / "parts.png")), (PAGE, PAGE), interpolation=cv2.INTER_AREA)[..., ::-1].astype(np.float32) / 255
     on = on_eyes()
@@ -580,7 +697,11 @@ def finish(name):
         iris = np.maximum(iris, F.step(IRIS_R * 1.04 - rr, 0, .06) * F.step(rr, IRIS_R * .36, IRIS_R * .46))
     glint = F.step(pic.max(2), .62, .80)
     parts[..., 2] = np.where(on, iris * (1 - glint), 0)
-    cv2.imwrite(str(M.CACHE / name / "look.png"), (parts[..., ::-1] * 255 + .5).astype(np.uint8))
+    look = parts[..., ::-1]
+    if name in K.STUBBLE:
+        grown = cv2.resize(cv2.imread(str(M.CACHE / name / "stubble.png"), 0), (PAGE, PAGE), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+        look = np.dstack([look, np.where(on, 0, grown)])
+    cv2.imwrite(str(M.CACHE / name / "parts_small.png"), (look * 255 + .5).astype(np.uint8))
     face = where & (parts[..., 1] > .9)
     tone = lambda m: [round(float(x), 4) for x in np.median(pic[m], 0)]
     brow = parts[..., 0] > .8
@@ -591,6 +712,7 @@ def finish(name):
 
 
 GLINT = {"human_m_1": -.06, "human_m_2": -.04, "human_m_3": -.14}
+told(GLINT, "glint")
 
 
 # ---- the game's model ---------------------------------------------------------------------------------------------
@@ -724,19 +846,26 @@ def game(name):
         FF.append(ef + sum(len(k) for k in V)), V.append(ev), UV.append(eu), NN.append(nn), TT.append(tt)
     v, f = np.concatenate(V), np.concatenate(FF)
     uv, nor, tan = np.concatenate(UV), np.concatenate(NN), np.concatenate(TT)
-    # Behind the parting of the lips, a dark strip, so that no gap can ever show.
+    # Behind the parting of the lips, a dark strip, so that no gap can ever show: past both corners, and following the
+    # small model's own lips, which stand a little otherwise than the fine ones.
     cf = F.fine(M.build()["canon"], "canon")[0]
     line, _, _ = H.lip_edges(cf[:, 0])
-    part = (np.abs(cf[:, 1] - line) < .12) & (cf[:, 2] > 1)
-    xs, strip = np.linspace(-2.25, 2.25, 9), []
+    part = (np.abs(cf[:, 1] - line) < .12) & (cf[:, 2] > .6)
+    n, xs, strip = 15, np.linspace(-2.55, 2.55, 15), []
     for x in xs:
         m = part & (np.abs(cf[:, 0] - x) < .15)
         strip.append(z["p"][m].mean(0) if m.any() else strip[-1])
     strip = np.array(strip)
-    sv = np.concatenate([strip + [0, .22, -.30], strip + [0, -.22, -.30]])
-    sf = np.concatenate([[(i, i + 9, i + 1), (i + 1, i + 9, i + 10)] for i in range(8)])
+    # It keeps the curve of the mouth, and lies behind it along the way the lips face.
+    along = np.gradient(strip, axis=0)
+    back = np.cross(along, [0, 1, 0])
+    back *= (np.sign(back[:, 2]) * -1 / np.linalg.norm(back, axis=1))[:, None]
+    high = np.interp(np.abs(xs), [0, 1.8, 2.55], [.34, .28, .12])[:, None] * [0, 1, 0]
+    deep = np.interp(np.abs(xs), [0, 1.8, 2.55], [.24, .20, .16])[:, None]
+    sv = np.concatenate([strip + high + back * deep, strip + back * deep * .8, strip - high + back * deep])
+    sf = np.concatenate([[(i, i + n, i + 1), (i + 1, i + n, i + n + 1)] for k in range(2) for i in range(k * n, k * n + n - 1)])
     su = np.tile(np.array(MOUTH_AT), (len(sf), 3, 1)) + (sv[sf][..., :2] * .0004)
-    tt, nn = tangents(sv, sf, su, np.tile([0, 0, 1.], (18, 1)))
+    tt, nn = tangents(sv, sf, su, np.tile([0, 0, 1.], (3 * n, 1)))
     FF.append(sf + sum(len(k) for k in V)), V.append(sv), UV.append(su), NN.append(nn), TT.append(tt)
     v, f = np.concatenate(V), np.concatenate(FF)
     uv, nor, tan = np.concatenate(UV), np.concatenate(NN), np.concatenate(TT)
@@ -744,33 +873,35 @@ def game(name):
     L = M.build()
     s = float(z["scale"])
     turn = np.array([-1, 1, -1.])
-    P = to_game(name, v, s)
+    P = on_body(name, to_game(name, v, s))
     canon_y = np.r_[nearest(v[: len(V[0])], z["p"], F.fine(L["canon"], "canon")[0]), np.zeros((len(v) - len(V[0]), 3))]
     head = F.step(canon_y[:, 1], -15.2, -11.2)
     tan = tan.copy()
     tan[..., :3] *= turn
     OUT.mkdir(parents=True, exist_ok=True)
-    write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head)
+    write(OUT / (name + ".glb"), "Face", P, f, uv, nor * turn, tan, head, BODIES[body_of(name)]["rest"])
     cv2.imwrite(str(OUT / (name + "_relief.jpg")), (np.clip(relief, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
     cv2.imwrite(str(OUT / (name + "_color.jpg")), cv2.imread(str(M.CACHE / name / "color.png")), [cv2.IMWRITE_JPEG_QUALITY, 93])
     was = json.loads((M.CACHE / name / "was.json").read_text())
-    known(name, dict(was, hands=was["skin"]))
-    cv2.imwrite(str(OUT / (name + "_look.png")), cv2.imread(str(M.CACHE / name / "look.png")), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+    if name in K.STUBBLE:
+        was["stubble"] = [round(float(x), 4) for x in K.SKIN[name]["stubble"]]
+    known(name, dict(was, hands=was["skin"], **H.trait(name, "own", {}), **({"hang": hang(name).round(5).ravel().tolist()} if "neck" in BODIES[body_of(name)] else {})))
+    cv2.imwrite(str(OUT / (name + "_look.png")), cv2.imread(str(M.CACHE / name / "parts_small.png"), -1), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     say("%d triangles in all" % len(f))
 
 
 def known(name, more):
-    """Adds what is known of a face to faces.json, which game/face.gd reads: its colours as made."""
+    """Adds what is known of a face to its body's list, which game/face.gd reads: its colours as made, its hair."""
     import fcntl
-    path = OUT / "faces.json"
+    body, k = body_of(name), name.rsplit("_", 1)[1]
+    path = OUT / (body + ".json")
     with open(path, "a+") as f:
         fcntl.flock(f, fcntl.LOCK_EX)          # several heads may be building at once
         f.seek(0)
         all_ = json.loads(f.read() or "{}")
-        all_.setdefault(name, {}).update(more)
+        all_.setdefault(k, {}).update(more)
         f.seek(0), f.truncate()
-        rows = ["\t%s: %s" % (json.dumps(k), json.dumps(all_[k])) for k in sorted(all_)]
-        f.write("{\n" + ",\n".join(rows) + "\n}\n")
+        f.write("{\n" + ",\n".join("\t%s: %s" % (json.dumps(n), json.dumps(all_[n])) for n in sorted(all_, key=int)) + "\n}\n")
 
 
 def scale_of(name, p, c):

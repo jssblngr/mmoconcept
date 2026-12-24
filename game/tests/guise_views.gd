@@ -8,6 +8,7 @@ const Guise = preload("res://guise.gd")
 const Plan = preload("res://voyage/plan.gd")
 const Traveler = preload("res://traveler.gd")
 const SEATS := {"human_m":[3,0,0,0,0,0,0,0,0],"human_f":[0,9,12,6,0,0,0,5,0],"dwarf_m":[0,4,17,7,0,9,0,6,0],"elf_m":[0,13,16,16,0,0,0,10,0],"zo_f":[0,6,20,0,0,0,0,4,0],
+	"halfling_m":[1,0,0,0,0,0,0,0,0],"halfling_f":[4,0,18,0,0,0,0,0,0],
 	"thoom_m":[0,6,32,1,0,0,5,11,0],"thoom_f":[0,2,34,10,0,0,8,18,0],"fen_m":[0,12,0,0,0,0,5,9,0],"fen_f":[0,9,0,0,0,0,3,11,0]}
 var folder := OS.get_environment("VIEWS") if OS.get_environment("VIEWS") else "user://views"
 var only := OS.get_environment("ONLY")

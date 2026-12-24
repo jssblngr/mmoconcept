@@ -103,16 +103,16 @@ static func wear(rig: Skeleton3D, body: String, style: int, color: Color, paint:
 	if outfit.mesh.get_surface_count()>1:
 		outfit.set_surface_override_material(1,scalp(own,PIECES+body+"_scalp.jpg"))
 	var hair: MeshInstance3D = rig.get_node_or_null("Hair")
-	if hair and hair.get_meta("style",[])==[body,style]:
+	if hair and hair.get_meta("cut",[])==[body,style]:
 		hair.set_surface_override_material(0,strands(style,color))
 		return hair
 	drop(rig)
 	hair = piece(body,style,color)
 	if hair:
+		hair.set_surface_override_material(0,strands(style,color))
 		hair.layers = outfit.layers
 		rig.add_child(hair)
-		var hood := outfit.find_blend_shape_by_name("HoodTuck")
-		tuck(rig,hood>=0 and outfit.get_blend_shape_value(hood)>.5)
+		tuck(rig,rig.get_meta("hooded",false))
 	return hair
 
 # The painted head again, just as it was, on a figure wear() has changed.
@@ -170,7 +170,8 @@ static func scalp(own: Material, picture: String) -> Material:
 				skin.set_shader_parameter(map,ImageTexture.create_from_image(all))
 	return keep(key,skin)
 
-# The hair itself, ready to hang under the figure's Skeleton3D. Null for NO_CREST.
+# The hair itself, ready to hang under the figure's Skeleton3D, with a material
+# that is nobody else's. Null for NO_CREST.
 static func piece(body: String, style: int, color: Color) -> MeshInstance3D:
 	if style==NO_CREST:
 		return null
@@ -181,12 +182,12 @@ static func piece(body: String, style: int, color: Color) -> MeshInstance3D:
 	hair.mesh = found.mesh
 	hair.skin = found.skin
 	source.free()
-	hair.set_surface_override_material(0,strands(style,color))
-	hair.set_meta("style",[body,style])
+	hair.set_surface_override_material(0,strands(style,color).duplicate())
+	hair.set_meta("cut",[body,style])
 	hair.skeleton = NodePath("..")
 	return hair
 
-# One material for everybody with hair of this colour.
+# One material for everybody with hair of this colour. Never change it: ask for another.
 static func strands(style: int, color: Color) -> Material:
 	var sheet := "crest.png" if style>=CRESTS else "locks.png"
 	var key := [sheet,color]

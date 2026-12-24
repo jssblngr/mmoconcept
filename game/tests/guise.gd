@@ -253,8 +253,44 @@ func combed(bodies: Array):
 			if outfit.mesh.get_surface_count()==2:
 				var scalp: ShaderMaterial = outfit.get_surface_override_material(1)
 				check(outfit.material_override==null and scalp.get_shader_parameter("skin")==Guise.material(body,guise).get_shader_parameter("skin"),"%s %d: skull and face the same skin" % [body,style])
+		# A raised hood hides it, a Zo or a Thoom has none, and somebody next to them keeps their own colour.
+		var chosen := Guise.PLAIN.duplicate()
+		chosen[Guise.HAIR] = offers[1] if offers[1]!=Hair.NO_CREST else offers[2]
+		actor.raise_hood(true)
+		actor.set_guise(chosen)
+		check((bones.get_node("Hair").get_blend_shape_value(0)==1.)==Painted.has_hood(body),body+": a style put on under a hood stays under it")
+		actor.raise_hood(false)
+		check(bones.get_node("Hair").get_blend_shape_value(0)==0.,body+": and is out again")
+		var other := Traveler.new()
+		root.add_child(other)
+		other.dress("","","flax")
+		other.set_body(body)
+		other.set_guise(chosen)
+		chosen[Guise.TONE] = Guise.offers(body,Guise.TONE)[-1]
+		other.set_guise(chosen)
+		check(bones.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint")==Hair.NATURAL[body],body+": dyeing one leaves the other")
+		other.queue_free()
+		for i in 20:
+			actor.pose(Vector2(.0,.09),1/60.,preload("res://player.gd").new())
+		check(bones.get_node("Hair").has_meta("motion"),body+": it moves as they do")
 		actor.set_guise(Guise.PLAIN)
 		check([outfit.mesh,outfit.skin,outfit.get_surface_override_material(0),outfit.material_override]==before and bones.get_node_or_null("Hair")==null,body+": the painted head again")
+		# Two with the same new face and hair, one of them dyed.
+		if Guise.offers(body,Guise.FACE).size()>1:
+			var pair := []
+			for i in 2:
+				pair.append(Traveler.new())
+				root.add_child(pair[i])
+				pair[i].dress("","","flax")
+				pair[i].set_body(body)
+				pair[i].set_guise([1,0,8,0,0,0,0,0,0])
+			var tints := func(): return pair.map(func(who): return who.skeleton.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint"))
+			var both: Array = tints.call()
+			pair[1].set_guise([1,0,8,13,0,0,0,0,0])
+			var then: Array = tints.call()
+			check(both[0]==both[1] and then[0]==both[0] and then[1]!=both[1],body+": dyeing one new face leaves the other")
+			for who in pair:
+				who.queue_free()
 		# A new face has a skull of its own, whichever way round they are chosen.
 		if Guise.offers(body,Guise.FACE).size()>1:
 			for order in [[[0,0,8,0,0,0,0,0,0],[1,0,8,0,0,0,0,0,0]],[[1,0,0,0,0,0,0,0,0],[1,0,8,0,0,0,0,0,0]]]:
@@ -288,13 +324,15 @@ func faced():
 		for face in Guise.offers(body,Guise.FACE).slice(1):
 			var name := "%s_%d" % [body,face]
 			var known: Dictionary = Face.known(body,face)
-			check(["skin","hair","eyes","hands","locks"].all(func(part): return known.get(part) is Array and known[part].size()==3),name+" has been measured")
+			check(["skin","hair","eyes","hands"].all(func(part): return known.get(part) is Array and known[part].size()==3),name+" has been measured")
+			var comes: int = known.get("style",0)
+			check(known.has("locks") if comes==0 else Face.Hair.fitting(body,comes)==comes and Color.html_is_valid(known.tint),name+" comes with hair")
 			var guise := Guise.PLAIN.duplicate()
 			guise[Guise.FACE] = face
 			actor.set_guise(guise)
 			var head: MeshInstance3D = bones.get_node_or_null("Face")
-			var locks: MeshInstance3D = bones.get_node_or_null("FaceHair")
-			check(head!=null and locks!=null and locks.visible,name+" is worn, with hair")
+			var locks: MeshInstance3D = bones.get_node_or_null("Hair" if comes else "FaceHair")
+			check(head!=null and locks!=null and Face.parts(bones).size()==3,name+" is worn, with one head of hair")
 			if not head:
 				continue
 			var count: int = head.mesh.surface_get_array_index_len(0)/3
@@ -304,8 +342,18 @@ func faced():
 			for piece in [head,locks]:
 				for i in piece.skin.get_bind_count():
 					var bone := bones.find_bone(piece.skin.get_bind_name(i))
-					check(bone>=0 and (bones.get_bone_global_rest(bone).affine_inverse().origin-piece.skin.get_bind_pose(i).origin).length()<.0005,"%s hangs true on %s" % [name,piece.skin.get_bind_name(i)])
-			check(head.material_override is StandardMaterial3D and outfit.material_override is ShaderMaterial,name+" as made, with hands to match")
+					# Hair is moved to fit an even head that looks straight ahead: a little, and hardly stretched.
+					var off: Transform3D = bones.get_bone_global_rest(bone)*piece.skin.get_bind_pose(i) if bone>=0 else Transform3D(Basis(),Vector3.ONE)
+					var middle := bones.get_bone_global_rest(bones.find_bone("Head")).origin+Vector3(0,.09,0)
+					check((off*middle-middle).length()<(.0005 if piece==head else .02) and absf(off.basis.determinant()-1.)<.05,"%s hangs true on %s" % [name,piece.skin.get_bind_name(i)])
+			# Any hairstyle of this body goes on, over the head and not beside the other hair.
+			for style in Face.Hair.styles(body).slice(1):
+				Face.wear(bones,body,face,[null,null,null],style)
+				check(Face.parts(bones).size()==3 and bones.get_node("Hair").get_meta("style")==style,"%s: hairstyle %d" % [name,style])
+			Face.wear(bones,body,face,[null,null,null])
+			locks = bones.get_node_or_null("Hair" if comes else "FaceHair")
+			check(locks!=null and Face.parts(bones).size()==3,name+" has the hair they came with again")
+			check((head.material_override is StandardMaterial3D)==(not known.has("stubble")) and outfit.material_override is ShaderMaterial,name+" as made, with hands to match")
 			check(outfit.material_override.get_shader_parameter("skin").is_equal_approx(Face.colour(known.hands)),name+": the very colour")
 			for field in Guise.choices(body):
 				if field!=Guise.FACE:

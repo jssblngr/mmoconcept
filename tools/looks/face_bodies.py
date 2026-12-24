@@ -1,15 +1,46 @@
-"""What each painted body needs of a new head: where its eyes go. Its skull and hairline are in face_skulls.npz."""
-BODIES = {
-    # eyes: the point between them on the painted figure, metres, as the game has it (facing -z).
-    "human_m": dict(eyes=(.008, 1.692, -.0715), faces=3),
-}
+"""Reads people/<body>.py: what each painted body needs of a new head, and who there is.
+
+A head is made the size of a Human's and facing straight ahead ("worked"), then put on its body: made smaller about the
+middle of the skull. So one set of measures serves every body. BODY says, in metres, as the game has it (facing -z):
+    title   for the boards
+    eyes    the point between the eyeballs on the worked head
+    neck    the middle of the neck in the collar (x, z), and how thick it is, on the figure itself
+    over    where across the figure the head stands (x), if not where the painted one does
+    rest    where the figure's two bones rest
+    cut     which triangles of the painted figure are its old head (face_cut.py), and scraps, the height above which
+            a loose piece of cloth goes too
+    tall    the figure's height (game/painted.gd)
+people/<body>.npz has what was measured: the skull and hairline (face_skull.py) and the collar (face_cut.py).
+"""
+import importlib.util
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent / "people"
+BODIES = {}
+for path in sorted(HERE.glob("*.py")):
+    spec = importlib.util.spec_from_file_location("people_" + path.stem, path)
+    of = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(of)
+    BODIES[path.stem] = dict(of.BODY, people=of.PEOPLE)
 
 
 def body_of(name):
     return name.rsplit("_", 1)[0]
 
 
+def measured(body):
+    """What was measured of a body, as a dict."""
+    import numpy as np
+    path = HERE / (body + ".npz")
+    return dict(np.load(path)) if path.exists() else {}
+
+
+def measure(body, **more):
+    import numpy as np
+    np.savez_compressed(HERE / (body + ".npz"), **{**measured(body), **more})
+
+
 if __name__ == "__main__":
     import sys
     for b in sys.argv[1:] or BODIES:
-        print("\n".join("%s_%d" % (b, k + 1) for k in range(BODIES[b]["faces"])))
+        print("\n".join("%s_%d" % (b, k) for k in BODIES[b]["people"]))

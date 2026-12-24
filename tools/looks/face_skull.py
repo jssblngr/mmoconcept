@@ -3,7 +3,7 @@
     python3 tools/looks/face_skull.py <folder of bald heads> human_m ...
 
 The hair is cut to one bald head per body (tools/looks/hair_heads.py, <body>_bald.glb). This reads that head once
-into face_skulls.npz: how far the skull stands from its middle, all round, with the ears smoothed away, and the
+into people/<body>.npz: how far the skull stands from its middle, all round, with the ears smoothed away, and the
 hairline. Flat places on a head are az, the way round in degrees (0 in front), and rho, how far down from the crown
 in metres, exactly as the hair tools have them.
 """
@@ -12,8 +12,9 @@ from pathlib import Path
 
 import numpy as np
 
+from face_bodies import measure, measured
+
 HERE = Path(__file__).resolve().parent
-FILE = HERE / "face_skulls.npz"
 TURN, DEEP, NA, NR = .14, .34, 360, 170
 
 
@@ -39,20 +40,63 @@ def ray(az, rho, C, lean=.25):
 
 
 class Skull:
-    def __init__(self, body):
-        z = np.load(FILE, allow_pickle=False)
-        self.C, self.R, self.line, self.ear = (z[body + "_" + k] for k in ("c", "r", "line", "ear"))
+    """even: with both its sides alike. The painted heads are lopsided and so are the skulls bent to meet them; a new
+    face needn't be. The hair is then moved to match (move: a 3 x 4 matrix about C), as nearly as one move can."""
+    def __init__(self, body, even=False):
+        z = measured(body)
+        self.C, self.R, self.line, self.ear = (z[k] for k in ("c", "r", "line", "ear"))
+        self.scale, self.yaw = z.get("set", (1., 0.))
+        self.move = np.eye(3, 4)
+        if even:
+            self.R, self.move = z["even"], z["move"]
 
     def radius(self, az, rho):
         from scipy.ndimage import map_coordinates
         x = (np.asarray(az) + 180) / 360 * NA - .5
         return map_coordinates(self.R, [np.clip(np.asarray(rho) / DEEP * NR - .5, 0, NR - 1), x], order=1, mode="grid-wrap")
 
+    def under(self, P):
+        """Centimetres into the hair for places on the head, where the hair is once it is moved."""
+        q = (np.asarray(P) - self.C - self.move[:, 3]) @ np.linalg.inv(self.move[:, :3]).T + self.C
+        return self.inside(*flat(q, self.C)[:2])
+
     def inside(self, az, rho):
         """Centimetres into the hair from the hairline; negative on the face and neck."""
         a = np.r_[self.line[-1, 0] - 360, self.line[:, 0], self.line[0, 0] + 360]
         r = np.r_[self.line[-1, 1], self.line[:, 1], self.line[0, 1]]
         return (np.interp(az, a, r) - rho) * 100
+
+
+def evened(k):
+    """The same skull with both sides alike, and the one move that brings hair cut for the old one on to it."""
+    from scipy.interpolate import LinearNDInterpolator
+    from scipy.ndimage import gaussian_filter
+    az, rho = (v.ravel() for v in np.meshgrid(-180 + 360 * (np.arange(NA) + .5) / NA, DEEP * (np.arange(NR) + .5) / NR))
+    o, d = ray(az, rho, k.C)
+    into = k.inside(az, rho)
+    hair = (into > -.6) & (rho < .235)
+    P = o + d * k.R.ravel()[:, None] - k.C
+    want = (k.R + k.R[:, ::-1]) / 2
+    # Places near the hairline count most: that is where hair that stands off the skin would show.
+    w = np.sqrt(np.sin(np.clip(rho / TURN, .02, 1) * np.pi / 2) * np.where(np.abs(into) < 1.5, 4, 1))[hair, None]
+    Q = o + d * want.ravel()[:, None] - k.C
+    a = np.c_[P[hair], np.ones(hair.sum())]
+    X = np.linalg.lstsq(a * w, Q[hair] * w, rcond=None)[0]
+    g = np.c_[P, np.ones(len(P))] @ X + k.C
+    az2, rho2, r2 = flat(g, k.C)
+    m = (rho2 < DEEP - .004) & (rho2 > .002)
+    at = np.stack([np.concatenate([az2[m] - 360, az2[m], az2[m] + 360]), np.tile(rho2[m], 3) * 1000], 1)
+    near = (at[:, 0] > -200) & (at[:, 0] < 200)
+    moved = LinearNDInterpolator(at[near], np.tile(r2[m], 3)[near])(np.c_[az, rho * 1000]).reshape(k.R.shape)
+    moved = np.where(np.isfinite(moved), moved, k.R)
+    # Under the hair it may shrink from the bigger side as it likes, and swell a little on the smaller.
+    low = np.minimum(moved, moved[:, ::-1])
+    want = np.minimum((moved + moved[:, ::-1]) / 2, low + .005)
+    want = gaussian_filter(want, 2.5, mode=("nearest", "wrap"))
+    want = (want + want[:, ::-1]) / 2
+    off = (moved - want).ravel()[hair] * 1000
+    print("   even skull: hair stands %.1f mm off it (5%% %.1f, 95%% %.1f); near the hairline 5%% %.1f, 95%% %.1f" % (np.median(off), *np.percentile(off, [5, 95]), *np.percentile((moved - want).ravel()[hair & (np.abs(into) < 1.5)] * 1000, [5, 95])))
+    return want.astype(np.float32), X.T
 
 
 def read(folder, body, spec):
@@ -66,6 +110,10 @@ def read(folder, body, spec):
     for _, p, t in parts[:2]:
         P.append(p), T.append(t + n)
         n += len(p)
+    # As the hair tools work on it: turned to face straight ahead, and as big as a Human's.
+    a, scale = np.radians(spec.get("yaw", 0.)), spec.get("scale", 1.)
+    turn = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+    P = [spec["c"] + (p - spec["c"]) @ turn.T / scale for p in P]
     tree = BVHTree.FromPolygons(np.concatenate(P).tolist(), np.concatenate(T).tolist())
     C = np.array(spec["c"], float)
     lean = spec.get("lean", .25)
@@ -82,7 +130,7 @@ def read(folder, body, spec):
     ear = spec["ear"]
     off = np.zeros(r.shape, bool)
     for side in (-1, 1):
-        off |= ((az - side * (ear[0] + 7)) / 27) ** 2 + ((rho - ear[1] - .004) / .046) ** 2 < 1
+        off |= ((az - side * (ear[0] + 7)) / (27 + 700 * ear[4])) ** 2 + ((rho - ear[1] - .004 + ear[4]) / (.046 * ear[2] ** 2 + ear[4])) ** 2 < 1
     known = np.isfinite(r) & ~off & (r < .125)
     from scipy.ndimage import distance_transform_edt, gaussian_filter
     wide = np.concatenate([r, r, r], 1)
@@ -91,8 +139,10 @@ def read(folder, body, spec):
     fill = wide[near[0], near[1]]
     for _ in range(400):
         fill = np.where(k3, wide, gaussian_filter(fill, 2.0, mode="nearest"))
+    if ear[4]:       # a pointed ear leaves a wide hole to fill, and its rim must not show
+        fill = gaussian_filter(fill, 1.6, mode="nearest")
     out = fill[:, NA:2 * NA]
-    return dict(c=C, r=out.astype(np.float32), line=np.array(spec["line"], float), ear=np.array(ear, float))
+    return dict(c=C, r=out.astype(np.float32), line=np.array(spec["line"], float), ear=np.array(ear, float), set=np.array([scale, spec.get("yaw", 0.)]))
 
 
 if __name__ == "__main__":
@@ -101,9 +151,10 @@ if __name__ == "__main__":
     s = importlib.util.spec_from_file_location("hair_heads", folder / "hair_heads.py")
     heads = importlib.util.module_from_spec(s)
     s.loader.exec_module(heads)
-    kept = dict(np.load(FILE)) if FILE.exists() else {}
     for body in sys.argv[2:]:
         got = read(folder, body, heads.HEADS[body])
-        kept.update({body + "_" + k: v for k, v in got.items()})
+        k = Skull.__new__(Skull)
+        k.C, k.R, k.line, k.ear = got["c"], got["r"], got["line"], got["ear"]
+        got["even"], got["move"] = evened(k)
+        measure(body, **got)
         print(body, "skull", got["r"][0].mean().round(4), "brow", got["r"][40, NA // 2].round(4), "back", got["r"][60, 0].round(4))
-    np.savez_compressed(FILE, **kept)
