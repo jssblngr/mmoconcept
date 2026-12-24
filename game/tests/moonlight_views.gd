@@ -3,6 +3,7 @@
 #   --rendering-driver opengl3 --audio-driver Dummy -s tests/moonlight_views.gd -- out=/tmp/moon size=1280x720 pool:23:14
 # Each shot is what:hour:moon[:zoom[:seconds[:body]]]
 #   beside   by the pool        pool   standing in it for so many seconds
+#   given    still in it, with the light on them and the eggs going out
 #   hill     walking down towards the lagoon with the light on them, so many seconds of it left
 #   friend   the same, with somebody beside them who carries a torch
 #   torch    the same place with a torch and none of it, to compare
@@ -47,6 +48,7 @@ func run():
 		match part[0]:
 			"beside": at = pool+Vector2(.4,-2.6)
 			"pool": scene.pool.bathing = {"you":[seconds,pool,9.0]}
+			"given": scene.book.moon.left = 200.0
 			"hill","friend","torch":
 				at = pool+Vector2(-3.2,-20)
 				going = Vector2(-.12,-1).normalized()*1.6
@@ -63,7 +65,7 @@ func run():
 		extras.clear()
 		if part[0]=="friend":
 			with_torch(scene,at+Vector2(1.7,.35),going)
-		var eggs: float = clampf(seconds/scene.Moonlight.POOL.brightens,0.0,1.0) if part[0]=="pool" else 0.0
+		var eggs: float = clampf(seconds/scene.Moonlight.POOL.brightens,0.0,1.0) if part[0]=="pool" else .45 if part[0]=="given" else 0.0
 		scene.fight.player.facing = going.normalized() if going else Vector2(-.55,-.85)
 		for i in 180:
 			if i==150:

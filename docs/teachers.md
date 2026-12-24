@@ -168,6 +168,50 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 **To judge.** Would you have worked out where the coal had to go, and when? Was a minute and a half in the light too long? Is it clear up on the ring what to do? Does Cobb say too much? Is a dark ember a fair price for departing, or only a nuisance?
 
+## The pool on the hill
+
+**The biggest secret in the game so far. No page a player reads may give it away:** not What’s new, not the guide, no hint, no tooltip, no line in the log that explains. The way in has been in the game all along. At night Pip says: “Oh, you should see it from inside the pool. Don’t get in the pool.”
+
+**So get in the pool.** At night, with nothing burning in your hands, and stand still. After about twenty breaths the eggs are bright, then the blue climbs up you from the knees, and you walk out with moonlight on you.
+
+| | |
+| --- | --- |
+| ![Asleep](art/moonlight/before.jpg) | ![The blue is up to the chest](art/moonlight/during.jpg) |
+| ![It is on them](art/moonlight/after.jpg) | ![Down the hill](art/moonlight/hill.jpg) |
+| ![With somebody who carries a torch](art/moonlight/torch.jpg) | ![The same walk once the moon has set](art/moonlight/hill-dark.jpg) |
+
+| What it takes | Exactly |
+| --- | --- |
+| Night | from the hour Pip begins to say that line until first light, 21 to 5 |
+| A moon | any night but those of the new moon, which are three and a half of twenty-eight. It needn’t have risen |
+| In the water | within 1.3 m of the middle |
+| Empty hands | no torch, no ember, not even a dark one. In the satchel they don’t matter |
+| Standing still | 60 seconds: 34 in which only the eggs brighten, 26 in which the blue climbs. A step to the side costs six of them |
+| Nobody’s light close by | a torch or a burning ember within 9 m makes it sink again. The lantern beside the pool doesn’t, nor does the same light on somebody else. So two can stand in it together |
+| Once a night | for each traveller, from noon to noon, whatever they have trained |
+
+**What it gives.** A light of your own for 4 minutes that takes no hand. It reaches 9 m, where a torch reaches 12.5, and everybody near sees by it. For the last 24 seconds it sinks back down. Every step leaves a ring in the grass, as on water.
+- **The log says one thing:** “It’s cold, and it isn’t yours.”
+- **Pip says one thing,** if you talk that same night, and once in a life: “I said don’t. … Well. It likes you. It doesn’t like everybody. It didn’t like the goose.”
+- **Signing out** stops the clock. By the next day it’s gone.
+- **By day** nothing of it shows, and nothing is left of it.
+
+**Two small changes round it.** The grass used to grow through the pool, so that it could hardly be seen. Now it lies open, with a rim of stones, and whoever wades in stands in it up to their knees. And Pip used to wander about in it, which made the warning odd. Now they walk round it.
+
+**Is this place lit by moonlight?** One question, `moonlit` in world.gd and coast.gd, for whatever is only ever to show in it. Nothing asks yet.
+
+### A playtest route for it
+
+Solo, about five minutes.
+
+1. Press **F9** and choose Moonpool Basin. Go round the water, then follow the lanterns north, up the hill to Pip. **T** skips an hour until it is night. If the log says “New moon”, press **Y** once.
+2. Put your torch out (**F**) or your ember away. Step into the pool and stand still for about a minute.
+3. Walk down the hill. Light a torch and put it out again. Which would you rather walk behind?
+4. Go back and talk to Pip.
+5. Press **T** until the next night and do it with the torch in your hand.
+
+**To judge.** Did you begin to see something before you would have given up? Is a minute too long? Is the light enough to walk by on a night without a moon in the sky? Would you take it for a torch, an ember or the font, from far off? How is the frame rate in it?
+
 ## The lagoon (tile 2_15)
 
 *Since 0.62 nobody needs the lagoon to become a Healer. It all still works, and Pip’s stones are moon eggs that aren’t given to anybody for now.*

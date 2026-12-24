@@ -318,6 +318,36 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
+## The pool on the hill
+
+**Spoilers.** [What it is](teachers.md#the-pool-on-the-hill). Protocol 58 on its branch. The archive stays as it was.
+
+| File | Role |
+| --- | --- |
+| [moonlight.json](../game/data/moonlight.json) | Every number and every word of it |
+| [moonlight.gd](../game/moonlight.gd) | What a traveller has of the light, `book.moon`: the last night they were given any, the seconds left, and whether Pip has scolded them. All rules about it are here |
+| [moonpool.gd](../game/moonpool.gd) | The pool. The lagoon’s pattern: `advance` with everybody near, which returns whoever has just been given some |
+| [moonpool_view.gd](../game/moonpool_view.gd) | Its rim, water and eggs, in place of `growing_pool` in lagoon_view.gd. Client only |
+| [moonglow.gd](../game/moonglow.gd) | The light on somebody: over what they wear, in the air, and in ripples over the ground. Client only |
+
+**Who decides.** The server online, the game solo, in `world.gd steep` and `coast.gd steep`. A client has nothing to ask for and sends nothing but its steps.
+
+**An empty place costs nothing.** Twice a second the server asks who is within 14 m, one distance for each traveller, and with nobody there it does no more. The view leaves off beyond 60 m. Only the seconds of whoever has the light are counted, once a second, with the weather.
+
+**In the snapshot.** The byte that says whether the lighthouse’s glass is at work has a second bit for the pool, and then one byte more: how bright the eggs are, for viewers within 50 m. The first name in a traveller’s row says by its highest bit that two bytes follow: how far up them the light stands, and how far it reaches. Whoever has none costs nothing. `view()` says nothing of it, so a client knows no more of its own than anybody can see.
+
+**In the save** it is `moon`, and only for somebody who has been in it. It is read with care, like a pocket: a spoilt one is as if it had never been. An older game drops it and opens the traveller all the same.
+
+**Nights are counted from noon to noon** (`night_of`), so that midnight changes nothing.
+
+**Is it lit by moonlight?** `world.gd moonlit(place, storey)` on the server and `coast.gd moonlit` on a client both come down to `Moonlight.falls_on`. Whatever is one day only to show in it should ask there.
+
+**The light itself** is one of [lamps.gd](../game/lamps.gd)’s seven, found on the travellers like a torch. A lamp can have a `level` now, and the eye that sees a little in the dark gives way to it by as much.
+
+**The ripples on the ground** read the depth picture, as the cave’s curtain does, and add light where the ground is. One box is drawn for each traveller who has the light, about 11 m across. The lowest level of detail leaves them out.
+
+**Standing in it.** The pool lies on the grass, and no tile was changed. `pool_view.depth` draws whoever is in it 30 cm lower. `meadow.gd ponds` keeps the grass out.
+
 ## 0.62 · The lighthouse, the needs and the coal
 
 Protocol 56, archive 17. **Spoilers.**

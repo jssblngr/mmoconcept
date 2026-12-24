@@ -1342,6 +1342,30 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## The pool on the hill
+
+**Spoilers in this section.** [What it is](teachers.md#the-pool-on-the-hill) · [How it works](technical-architecture.md#the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-it)
+
+**Change.** The pool gives light to whoever stands still in it at night. Protocol 58 on the branch `claude/lore-moon`, archive as before. No tile was changed and nothing baked: the pool could be waded into already.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/moonlight.gd` | 284 checks in 47 seconds. Every condition by itself: where, nine hours, ten ages of the moon, what is in each hand, standing still, alive, on that floor. Others’ torches and embers, two at once, midnight, twice a night, signing out and in, the server stopping, old saves and eleven spoilt ones, a client that asks for it, sends too much or fiddles with a torch, every byte that is sent, Pip’s one line, and the same rules solo |
+| `sh tools/moon.sh` | A real server and two real clients. One wades in, the other spoils it with a torch, puts it out and sees all of it. Then the first signs out in the light and comes back with what was left. About 110 seconds. `NETEM="90 30 0.03"` for a bad line |
+| `tests/moonlight_views.gd` | Takes the pictures |
+
+**Measured on this Linux computer.** With twenty travellers in the town and nobody near, the pool takes 1.2 millionths of a second a tick. A traveller with the light costs two bytes in a snapshot, a waking pool one, nobody nothing.
+
+**Linux, Godot 4.7.2, isolated saves.** Before, on `main`, and after, 0 failures: the seven headless suites (route, combat, traveler, hunt, replay, settlement, respawn), `tools/life.sh`, lagoon, moonstone, night, care, content, wire, weather, teachers, training, needs, ember, leaks, chunking, folk, identity, departure, untraining, raising, thunder, new_stars, satchel, `tools/shared.sh` and `tools/online.sh`. After it also character_studio, system, display, lighthouse, indoors, water, landmarks, guise, first_ranks, group, archery and muse.
+
+**Failing before and after, in the same words:** hands, because a busy snapshot is 1,400 bytes and too big for one datagram. On a busy computer it also misses a time limit, with or without this. Walls, relief and expedition were known to fail and weren’t run.
+
+**Looked at in real renders** (software drawing, not the Mac), by day, under a half moon, a full one and none.
+
+**Guessed:** a minute of standing still, four minutes of light, nine metres, and how strong it is. **Not tested:** the frame rate. The ripples on the ground are the thing to watch, because they are worked out for each point of the screen near whoever has the light.
+
+**Nothing was tried on a Mac.** Nobody has walked there with a mouse.
+
 ## 0.62 · The lighthouse, small needs and the ember
 
 **Spoilers in this section.**
