@@ -768,7 +768,7 @@
 		"quartermaster": {
 			"any": [
 				"You’ve been leaning on the salt pork. It’s been counted, so I’d know.",
-				"Forty blankets. I sent for forty. I am trying not to be suspicious.",
+				"Forty blankets. I sent for forty. Thirty-seven came. The cart stops at Mab’s.",
 				"Sign here. It doesn’t matter for what. I just like to see it filled in."
 			],
 			"dawn": [
@@ -962,6 +962,34 @@
 			],
 			"hurt": [
 				"Put your back to the clamp. It’s warm. Not that warm. There."
+			]
+		},
+		"three": {
+			"any": [
+				"Oh, it’s you. Good. Sit there. No, there. You’re keeping the wind off.",
+				"Say something. Anything. I like it when people just say things.",
+				"Is that wind? It’s always wind. It never turns out to be anything else.",
+				"I’m catching up on talking. You needn’t do anything. Just nod now and then."
+			],
+			"dawn": [
+				"There she is. Don’t clap.",
+				"Don’t wave. She can’t see you."
+			],
+			"day": [
+				"This is the warm part of the day. I know. I know."
+			],
+			"dusk": [
+				"She’s off, then. Don’t look so sad. She’ll be back. She’s very regular."
+			],
+			"night": [
+				"Put another log on. Not for me. For the fire. … For me.",
+				"Look, my breath. I like seeing it. It means it’s still going in and out."
+			],
+			"hurt": [
+				"You’re pale. Sit closer. Closer than that. Don’t be polite about it."
+			],
+			"Healer": [
+				"That’s an ember. No, don’t put it away. Mend something with it. I like to hear it be useful."
 			]
 		},
 		"tollcaptain": {
@@ -1253,6 +1281,23 @@
 				"Not today. That’s either good, or he’s behind you. He isn’t. I looked."
 			]
 		},
+		"three": {
+			"Are you cold?": [
+				"A bit. Don’t tell Mab. She’ll only find another blanket."
+			],
+			"What’s your name?": [
+				"Three will do. You can say it with your teeth going."
+			],
+			"Were you one of the Requited?": [
+				"How strange? Are you going to finish that tea?"
+			],
+			"What’s up there?": [
+				"Steps. They’re very proud of the steps. Is that the kettle?"
+			],
+			"What are you writing?": [
+				"Still nothing. It’s got longer, though."
+			]
+		},
 		"tollcaptain": {
 			"What are you looking for?": [
 				"Same as before. Somebody who’s been knocked down and found it boring."
@@ -1445,6 +1490,24 @@
 			{"say": "He does like that one.", "when": {"month": ["The Wolf"]}},
 			{"say": "Nearly the tune. Nearly.", "when": {"month": ["The Wolf"]}}
 		],
+		"three": [
+			"One. Two. Three. Good.",
+			"Mm-mm-mm. No. Stop that.",
+			"I heard. Somebody told me. I wasn’t there.",
+			"Up, up, up, and then you lie down. No.",
+			"Lovely fire. Don’t thank it. It’ll want to give you more.",
+			"Toes. All of them? All of them.",
+			"Is that the wind or the kettle? Kettle. Good.",
+			"This side’s done. Turn round. Other side.",
+			"Who’s got my cup? I’ve got my cup.",
+			"Words. Lots of words. Lovely.",
+			"One more log. Then one more.",
+			"Nobody asked. Nobody asked, Three.",
+			"Tea first. Then the other thing. Then tea.",
+			{"say": "Colder. Is it colder? It’s colder.", "when": {"time": ["night"]}},
+			{"say": "Long way till breakfast. Two cups. Three.", "when": {"time": ["night"]}},
+			{"say": "Is she up? She’s up. Sit down.", "when": {"time": ["dawn"]}}
+		],
 		"tollcaptain": ["Next.", "Not that one. Maybe that one."],
 		"tollspear": ["Duck.", "Don’t sneeze. Don’t sneeze."],
 		"tollshield": ["Left foot’s gone to sleep.", "Hup."],
@@ -1453,6 +1516,9 @@
 		"fortbow": ["Feet.", "Better. Awful, but better."]
 	},
 	"exchanges": [
+		{"lines": [["halfway", "That’s your fourth cup."], ["three", "It’s the same one. I keep finding it full."]]},
+		{"lines": [["three", "You don’t ask for anything."], ["halfway", "It’s tea."], ["three", "That’s how it starts."], ["halfway", "It’s tea, love."]]},
+		{"lines": [["three", "I don’t know what I owe you."], ["halfway", "Shift your feet. That’ll do it."]]},
 		{"lines": [["hollow", "This one’s Bernard."], ["drillmaster", "HELLO, BERNARD."], ["hollow", "He’s shy, Hale."]]},
 		{"lines": [["captain", "You’re blocking the gate again."], ["hollow", "They like to look."], ["captain", "I know they do."]]},
 		{"lines": [["guard", "How are my knees today?"], ["hollow", "Cleaner than ever."], ["guard", "I fell on purpose."], ["hollow", "I can tell."]]},

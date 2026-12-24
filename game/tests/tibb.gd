@@ -365,21 +365,28 @@ func wandering(motion):
 	print("three days · %d m · stops %d · longest stand %.0f s · near home at night %.2f · time %s" % [walked,stops,longest,home_at_night/float(night),time])
 	folk.home()
 
-# With nobody by he still changes place, and never into anybody's sight.
+# With nobody by there is nothing to work out. When somebody comes he is
+# somewhere else, and never appears out of thin air.
 func unseen(motion):
 	var folk := alone(motion)
 	folk.start(12.0)
 	var life = mine(folk)
 	var places := {}
-	for i in 6000:
-		folk.step(.25,12.0,[Vector2(4640,3850)],{})
-		places[life.person.place] = true
-	check(places.size()>8,"unseen, he is somewhere else before long (%d)" % places.size())
-	var there: Vector2 = folk.spots["north sand"].at
-	for i in 4000:
+	var away := Vector2(1365,3985)
+	for i in 40:
 		var was: Vector2 = life.person.place
-		folk.step(.25,12.0,[there],{})
-		check(life.person.place==was or was.distance_to(life.person.place)<=Folk.PACE*.25+.01 or life.person.place.distance_to(there)>=Folk.UNSEEN,"never out of thin air")
+		for k in 200:
+			folk.step(.25,12.0,[Vector2(4640,3850)],{})
+			check(life.person.place==was,"nobody near, nothing done")
+		folk.step(.25,12.0,[away],{})
+		places[life.person.place] = true
+		check(life.person.place==was or life.person.place.distance_to(away)>=Folk.UNSEEN,"never out of thin air")
+	check(places.size()>8,"he is somewhere else by then (%d)" % places.size())
+	# An empty world stands still, and the day is caught up with.
+	for i in 4000:
+		folk.step(.25,fposmod(12.0+i*.003,24.0),[],{})
+	folk.step(.25,0.0,[Vector2(1440,3936)],{})
+	check(folk.lives.host.spot in ["home","behind the bar","bar end","tavern hearth side"] and folk.lives.host.hour_entry==Folk.entry(folk.lives.host,0.0),"Orris is where midnight has him (%s)" % folk.lives.host.spot)
 	folk.home()
 
 func manners(motion):

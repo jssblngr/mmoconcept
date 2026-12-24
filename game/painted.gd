@@ -105,6 +105,20 @@ static func dyed(id: String,look: Array) -> ShaderMaterial:
 	_dyed[key] = weakref(m)
 	return m
 
+# The hooded traveller's three cloths, body and hood, mantle and cape, each in a
+# colour of its own: somebody in three blankets.
+static func blankets(actor,look: Array):
+	var pieces := [actor.skeleton.get_node("Outfit"),actor.mantle_cloth.piece if actor.mantle_cloth else null,actor.cape_cloth.piece if actor.cape_cloth else null]
+	for i in 3:
+		if pieces[i]==null or i>=look.size():
+			continue
+		var own: Material = pieces[i].get_active_material(0)
+		if own is BaseMaterial3D:
+			own = own.duplicate()
+			# The painting is dark: the colour is laid on brighter to come out.
+			own.albedo_color = Color(look[i])*2.1
+			pieces[i].material_override = own
+
 # A raised hood is its own piece, hung on a cloth net and shown when it is up.
 static func has_hood(id: String) -> bool:
 	return ResourceLoader.exists(FOLDER+id+"_hood.glb")
