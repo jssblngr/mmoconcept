@@ -1084,13 +1084,13 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **The four dens are 30 m off the road,** two reed stoats, a bristleback, three dusk stoats and two holt hounds. None was taken out of the world, so there is as much to hunt as before. Wild creatures still wander, so the road is clear and not safe.
 - **Carts with their loads** at four resting places: near Wenna, at the halfway house, before the toll and on the way to the fort.
 
-**A carrier who really walks it: wanted, not built yet.** The creator, asked about one: "the walking carrier - it should be built to be efficent and not cost when no one is around anyway. we should keep that in mind as this world grows exponentially."
+**A carrier who really walks it: being built.** His day is done and tested ([haul.gd](../game/haul.gd), [haul.json](../game/data/haul.json)). He himself, his cart, falling and being raised are not. The creator, asked about one: "the walking carrier - it should be built to be efficent and not cost when no one is around anyway. we should keep that in mind as this world grows exponentially."
 
 And on who he is, in another session, passed on word for word: "I think that'd be cool. He needs to be as deranged and eccentric as the rest of the world. If he somehow gets killed by a monster, a healer should be able to raise him so he can continue on his path. No need to build a wisp mechanic with him."
 
 The plan, open to change:
 - **Where the carrier is comes from the world's clock,** as the moon does. The road, the stops and the hour say it, so nothing is worked out, saved or sent while nobody is near, and a server that restarts loses nothing.
-- **One way a day.** Pier to fort is a little over 4 km, some 50 minutes at a resident’s pace. With stops at the halfway house and the toll that is one day of the world. The night is spent where the day ended, and the next day goes back.
+- **One way a day.** From Tarn's pier to Oswin's stall is 4.5 km. He leaves at half past five, stops with Wenna, Mab and Tolliver, and is there at nine in the evening, 65 real minutes later. He sleeps where the day ended and goes back the next day.
 - **The body and the cart are made when somebody comes near** and put away again.
 - **Somebody in the way or talking to him** makes him wait. He catches up once nobody is looking.
 - **Creatures can kill him,** but only while somebody is near, since otherwise nothing happens on the road at all. He lies where he fell, without a wisp, and a Healer raises him as they would a traveller. Then he goes on from there.
@@ -1100,8 +1100,9 @@ The plan, open to change:
   - Proposals for the numbers: a step dearer each day of the world, up to double. Prices come down when his cart next reaches the fort, not when he is raised. Only what the fort sells gets dearer, never what anybody is paid, so that nobody gains by leaving him there.
   - Proposal: he doesn't get harder to raise. A traveller's fall deepens by 4 a minute up to 60, against 14 that a new Healer can reach, so after a quarter of an hour no new Healer could help him.
   - Proposal: people along the road say that he hasn't come by, each what they know, so that a Healer can work out where to look.
-  - In solo play there may be no Healer at all. Proposal: there, and only there, he is up again at dawn.
-- **Who he is** (proposal, waiting for the creator): Barrow, a Knott who thinks the goods are passengers and the cart a coach. The lore page on `claude/lore` has his lines. For the build it asks for one number of passengers a day, the same all along the road and in everything he says.
+  - A traveller alone may never meet a Healer. Proposal from the lore session: whoever finds him can tell Hesk under the broken arch, and he is back on the road the next dawn. It would serve solo play too.
+  - What the class session asks for the shop: no weapons or armour, and no arrows while nobody can shoot them. Bandages and rations only at rest, never to raise anybody, less than an ember does, and dearer least of all.
+- **Who he is:** Barrow, a Knott who thinks the goods are passengers and the cart a coach. The creator said "Yes, build Barrow" to the lore session, which has his lines on its page (`claude/lore`). For the build it asks for one number of passengers a day, the same all along the road and in everything he says.
 - **Raising him teaches a Healer** as raising a traveller does, but nobody should be able to let him fall over and over to learn from it. The build has to test that.
 
 ### An empty place costs nothing

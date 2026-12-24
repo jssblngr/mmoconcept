@@ -1342,6 +1342,10 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## The carrier's day
+
+**On Linux, 24 December.** `tests/haul.gd`, 0 failures: four days of the world second by second without a jump, out one day and back the next, his stops within sight of Wenna, Mab and Tolliver, as many passengers in the evening as in the morning, and room for him and a cart 1.6 m wide and 3 m long at every metre of the way, both ways. Asking where he is takes some 2 to 6 microseconds. **Nobody can see him yet.**
+
 ## The supply road
 
 **On Linux, 24 December,** on the branch, before it joins the residents' new looks. The world was built again from `tools/penobay`. Built without the change it gives the same tiles as before, except for harmless numbering in `7_20`, which was kept as it is on `main`. 951 tiles baked, no problems. The same 1,719 dens with the same creatures, four of them moved.

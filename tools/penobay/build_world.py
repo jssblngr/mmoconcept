@@ -845,6 +845,19 @@ def write_roads():
         lines[names[id(line)]] = path
     out = {k:[[round(float(x),1),round(float(n),1)] for x,n in v] for k,v in lines.items()}
     (ROOT/"game"/"tests"/"roads.json").write_text(json.dumps(out,indent=None,separators=(",",":"))+"\n")
+    supply_road()
+
+
+def supply_road():
+    """The way of whoever hauls the fort's supplies (game/haul.gd): from the foot
+    of the pier, round the north of the square and along the East Road.
+    tests/haul.gd draws his cart along it."""
+    ring = [(1440+20*math.cos(math.radians(a)),3936+20*math.sin(math.radians(a))) for a in range(170,30,-20)]
+    line = [(1338,3928),(1370,3928),(1396,3933),(1416,3935)]+ring+[(1457,3947),(1467,3953),(1483,3955)]+list(ROAD_EAST)
+    # In the fort's yard past the barrels and the well, to Oswin and his stall.
+    line = [p for p in line if p[0]<=5472]+[(5479,4180.5),(5485,4185),(5496,4186.5),(5505,4186.5)]
+    text = json.dumps([[round(float(x),1),round(float(n),1)] for x,n in line],separators=(",",":"))
+    (ROOT/"game"/"data"/"supply_road.json").write_text(text+"\n")
 
 
 def add_wildlife(builders, land):
