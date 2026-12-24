@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 53
+const PROTOCOL := 54
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -40,6 +40,9 @@ const S_WEATHER := 112
 # Paths trodden in the snow about this traveller (0.59): the bytes of trails.gd
 # pack(), only what has changed since they were last told.
 const S_TRAILS := 113
+# The bytes of new_stars.gd pack(), all of them, on arrival and when they change.
+# Places and times: never add anything that says more.
+const S_SKY := 114
 
 const CH_RELIABLE := 0
 const CH_STEER := 1
@@ -437,6 +440,9 @@ static func weather_bytes(weather) -> PackedByteArray:
 
 static func read_weather(bytes: PackedByteArray,weather) -> bool:
 	return bytes.size()>0 and bytes[0]==S_WEATHER and weather.take(bytes.slice(1))
+
+static func sky_bytes(weather) -> PackedByteArray:
+	return PackedByteArray([S_SKY])+weather.new_stars.pack(weather.day)
 
 # ---------------------------------------------------------------- works
 

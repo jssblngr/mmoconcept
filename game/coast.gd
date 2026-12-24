@@ -29,6 +29,7 @@ const Wardrobe = preload("res://wardrobe.gd")
 const Painted = preload("res://painted.gd")
 const World = preload("res://world.gd")
 const Vista = preload("res://vista.gd")
+const Vault = preload("res://server/vault.gd")
 const Draw = preload("res://server/draw.gd")
 const Ground = preload("res://world/ground.gd")
 const Hollow = preload("res://world/hollow.gd")
@@ -120,6 +121,7 @@ func _ready():
 	if not net and get_tree().current_scene==self:
 		clock.start(args+OS.get_cmdline_args())
 		weather.start(clock,args+OS.get_cmdline_args())
+		weather.new_stars.restore(Vault.read_json("user://"+weather.new_stars.FILE))
 	if not (net and net.name=="Host"):
 		motion.weather = weather
 	# The world steps 60 times a second, but screens draw at their own rate
@@ -1016,6 +1018,10 @@ func _physics_process(dt: float):
 # and thawed do the same on the server).
 func weathered():
 	weather.follow(clock)
+	if get_tree().current_scene==self:
+		weather.new_stars.tidy(weather.day)
+		if weather.new_stars.changed:
+			weather.new_stars.changed = not Vault.write_json("user://"+weather.new_stars.FILE,weather.new_stars.record())
 	if fight.player.health>0 and book.holding(book.TORCH) and weather.douses(motion.rain(),World.WEATHER_TICKS*World.DT,randf()) and book.hold(book.TORCH,""):
 		refresh()
 		fight.log_event(weather.DOUSED)

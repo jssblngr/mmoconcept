@@ -14,6 +14,7 @@ var pem := ""
 const Residents = preload("res://residents.gd")
 const Clock = preload("res://clock.gd")
 const Weather = preload("res://weather.gd")
+const NewStars = preload("res://new_stars.gd")
 var serial := 0
 
 class Conn:
@@ -39,7 +40,7 @@ class Conn:
 		mp.connected_to_server.connect(func(): state = "connected")
 		mp.connection_failed.connect(func(): state = "failed")
 		mp.server_disconnected.connect(func(): state = "closed")
-		mp.peer_packet.connect(func(_id,b): packets.append([b[0],b if b[0] in [Protocol.S_SNAPSHOT,Protocol.S_WEATHER] else Protocol.read_message(b)]))
+		mp.peer_packet.connect(func(_id,b): packets.append([b[0],b if b[0] in [Protocol.S_SNAPSHOT,Protocol.S_WEATHER,Protocol.S_SKY] else Protocol.read_message(b)]))
 		var peer := ENetMultiplayerPeer.new()
 		peer.create_client("127.0.0.1",port)
 		if dtls:
@@ -184,6 +185,9 @@ func weathers(one: Conn,other: Conn):
 	await wait(func(): return other.of(Protocol.S_WEATHER).size()>words,4)
 	check(other.state=="connected" and one.state=="connected","saying it back does no harm")
 	forecast(other,"and nobody makes the weather but the server")
+	one_sky(one,"one traveler's sky")
+	one_sky(other,"another's")
+	check(one.of(Protocol.S_SKY).back()==other.of(Protocol.S_SKY).back(),"the same byte for byte")
 
 # What the server said last, worked out again here from the number on its disk.
 func forecast(c: Conn,label: String):
@@ -195,6 +199,17 @@ func forecast(c: Conn,label: String):
 	made.run(told.day)
 	check(made.pack()==told.pack(),label+": "+told.describe())
 	check(c.packets.all(func(p): return not number in str(p[1])) and c.auths.all(func(a): return not number in str(a)),"and the number is never told")
+
+# One sky for everyone: the stars that are out, and nothing of those to come.
+func one_sky(c: Conn,label: String):
+	check(c.of(Protocol.S_SKY).size()>0,label+": told")
+	if c.of(Protocol.S_SKY).is_empty():
+		return
+	var told: PackedByteArray = c.of(Protocol.S_SKY).back()
+	var kept: Array = JSON.parse_string(FileAccess.get_file_as_string(data+"/sky.json")).stars
+	var sky := NewStars.new()
+	check(told.size()==17 and sky.take(told.slice(1)),label+": two stars of the three, in 17 bytes, not %d" % told.size())
+	check(kept.size()==3 and sky.lit.all(func(s): return kept.any(func(k): return k.map(func(n): return int(n))==s)),label+": as they are on the server's disk")
 
 func saved(who: String) -> Dictionary:
 	var found = JSON.parse_string(FileAccess.get_file_as_string("%s/characters/%s.json" % [data,who]))
@@ -576,4 +591,5 @@ func second():
 	c.json(["enter","Ember"])
 	await wait(func(): return c.of(Protocol.S_ENTERED).size()>0)
 	forecast(c,"the same weather after a restart")
+	one_sky(c,"the sky after a restart")
 	c.shut()

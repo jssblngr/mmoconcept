@@ -48,6 +48,8 @@ const STARS := 7760          # numbers dealt out, over the whole sphere
 const CELL := 1/210.0        # the size of an ordinary star, radians across
 const KEEP := .42            # the most a star is cut off its middle: more and it can't be seen
 const NEAR := .8             # degrees round a figure's star that others keep out of
+const NEW := Vector3(1.12,.98,.78)   # a new star: a little brighter than any of them, and warmer
+const NEW_SIZE := 1.12
 const MOONLIT := .65         # what a full moon at its highest leaves of a dark sky
 
 var coast
@@ -55,6 +57,8 @@ var look: ShaderMaterial
 var plain_look: ShaderMaterial
 var figures: MeshInstance3D
 var others: MeshInstance3D
+var newest: MeshInstance3D   # new_stars.gd
+var _new := []               # as they were last drawn
 var settled := 0.0           # how long the eye has rested on the sky, 0 to 1
 var shown := 0.0             # how plain they are to see just now, 0 to 1
 
@@ -66,6 +70,10 @@ func build(owner_):
 	plain_look.shader = preload("res://art/stars.gdshader")
 	figures = hung("Figures",drawn(),look)
 	others = hung("Stars",strewn(),plain_look)
+	var new_look := ShaderMaterial.new()
+	new_look.shader = plain_look.shader
+	new_look.set_shader_parameter("tint",NEW)
+	newest = hung("New",null,new_look)
 	hide()
 
 func hung(name_: String,mesh: Mesh,with: ShaderMaterial) -> MeshInstance3D:
@@ -175,18 +183,21 @@ static func crowds(way: Vector3,kept: Array) -> bool:
 	return false
 
 static func strewn() -> ArrayMesh:
+	return laid(ordinary(),CELL)
+
+static func laid(stars: Array,cell: float) -> ArrayMesh:
 	var places := PackedVector3Array()
 	var corners := PackedVector2Array()
 	var own := PackedVector2Array()
 	var order := PackedInt32Array()
-	for star in ordinary():
+	for star in stars:
 		var way: Vector3 = star[0]
 		var side := way.cross(Vector3.UP if absf(way.y)<.9 else Vector3.RIGHT).normalized()
 		var up := side.cross(way)
 		var wide := sqrt(.25-star[2]*star[2])
 		var n := places.size()
 		for c in [Vector2(-wide,-wide),Vector2(-wide,wide),Vector2(wide,wide),Vector2(wide,-wide)]:
-			places.append((way+(side*c.x+up*c.y)*CELL).normalized())
+			places.append((way+(side*c.x+up*c.y)*cell).normalized())
 			corners.append(c)
 			own.append(Vector2(star[1],star[2]))
 		for k in [0,1,2,0,2,3]:
@@ -229,11 +240,21 @@ func advance(hour: float,moon: float,cloud: float,fall: float,lift: float,dt: fl
 	settled = move_toward(settled,1.0 if visible and shown>.01 and lift>.7 else 0.0,dt/9.0)
 	if not visible:
 		return
-	transform = Transform3D(turned(moment(coast.weather.day,hour)),Vector3.ZERO)
+	var now := moment(coast.weather.day,hour)
+	transform = Transform3D(turned(now),Vector3.ZERO)
+	show_new(coast.weather.new_stars.shown(now))
 	var disc := Daylight.moon_seen(Clock.moon_angle(hour,moon))
 	look.set_shader_parameter("shown",shown)
 	look.set_shader_parameter("threads",shown*settled*settled)
 	look.set_shader_parameter("moon",disc)
-	plain_look.set_shader_parameter("clear",clear)
-	plain_look.set_shader_parameter("cover",cloud)
-	plain_look.set_shader_parameter("moon",disc)
+	for of in [plain_look,newest.material_override]:
+		of.set_shader_parameter("clear",clear)
+		of.set_shader_parameter("cover",cloud)
+		of.set_shader_parameter("moon",disc)
+
+# Few, and seldom any different: laid again only while one is coming out.
+func show_new(stars: Array):
+	if stars==_new:
+		return
+	_new = stars
+	newest.mesh = laid(stars,CELL*NEW_SIZE) if stars else null

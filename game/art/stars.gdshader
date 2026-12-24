@@ -8,6 +8,7 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabl
 #include "res://art/high_cloud.gdshaderinc"
 uniform float clear = 0.;       // 1 in a dark night, less by dusk and moonlight
 uniform float cover = 0.;       // cloud over all of it
+uniform vec3 tint = vec3(.78, .86, 1.);
 uniform vec3 moon = vec3(0., 1., 0.);
 varying vec3 toward;
 varying float light;
@@ -25,5 +26,5 @@ void vertex() {
 void fragment() {
 	// Behind the moon, also behind its dark side.
 	float bare = smoothstep(.95, 1.03, distance(normalize(toward), moon) / .0205);
-	ALBEDO = vec3(.78, .86, 1.) * light * bare * (1. - smoothstep(.1, .5, length(vec3(UV, UV2.y))));
+	ALBEDO = tint * light * bare * (1. - smoothstep(.1, .5, length(vec3(UV, UV2.y))));
 }
