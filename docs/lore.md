@@ -86,7 +86,7 @@ The words of the stories, the star patterns and whatever is called an idea below
 | | **Spring** | | | |
 | 1 | **The Bear** | Earth | Lay down all winter to pay the Earth back, and then got up. The Earth says it doesn't count if you get up. | Tam: "She stood up, so I sat down, and we both felt better." Dov's bear "with a scar and a name" |
 | 2 | **The Swallow** | Sun | Borrows a summer and brings it back every year, on the day. Then asks for another. | Ula's stitched tails, "so the swallows know you're kin". Aldous's bridge |
-| 3 | **The Two Stones** | Moon | Two friends borrowed one dream between them. Neither can pay it back alone. Only two stars, far apart. | The lagoon that never listened to one person. Ula went alone "and stood there like a post" |
+| 3 | **The Two Stones** | Moon | Two friends borrowed one dream between them. Neither can pay it back alone. Only two stars, far apart. | The two flat stones on the lagoon's shore. Ula: "They did something once, if two people agreed on it. Nobody's agreed on it in years." |
 | | **Summer** | | | |
 | 4 | **The Queen** | Earth | Borrowed one body, then ten thousand more, and has paid for none of them. | The Redjaw Queen. Corrie counts what comes out |
 | 5 | **The Late Arrow** | Sun | Shot straight up at noon on the longest day, to ask for a little more. It hasn't come down. | Linnet, of Gerald: "none is ever lost, only late" |
@@ -278,7 +278,7 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 ![A map of trainers between Earth, Sun and Moon](art/lore/trainers-map.png)
 
-**One rule: the further out a trainer stands, the harder they pull.** In the middle nobody pulls, and what they teach is everyone's. At a corner, every rank you earn takes one and a third ranks from the far sides. It takes from what lies furthest from that trainer first.
+**One rule: the further out a trainer stands, the harder they pull.** In the middle nobody pulls, and what they teach is everyone's. At a corner, every rank you earn takes one and a third ranks from the far sides. It takes from what lies furthest from that trainer first. *Refined by the class session:* every lesson has a place on the map, and a trainer takes only from what has little in common with their own lesson. So a Viper's venom, half the Moon's, survives a hundred plain lessons with Orla, and every class can train all it needs without losing anything. Only the purest of two sides at once costs one and a third. What everybody learns first, from Bram, counts for no side and is never pulled.
 
 **The rule, step by step.** You earn a healing rank by hunting, and you have it whole. You forget one and a third fighting ranks. What they once cost you isn't lost: it is kept at the back of your head, and pays for up to one and a third more healing ranks. Ten fighting ranks:
 
@@ -338,7 +338,7 @@ It also stops every fighter from carrying an ember instead of bringing a healer.
 
 **What the map shows.** Hardly anyone stands between the corners today: only Bram is in the middle, and Hale alone between Earth and Sun. Somebody who wants to be both can only stay both by training with people who stand between. So the healer with a bow exists on the day there is a trainer for it, and how many of those there are decides how many mixed characters there will be.
 
-**Halfway, and what it opens.** A trainer halfway between two corners would pull only from the third: between Earth and Sun, from the Moon's side. The other two pairs would work the same way. Hale stands nearest to that spot today and still leans to the Earth, so nobody stands on it yet.
+**Halfway, and what it opens.** A trainer halfway between two corners would pull only from the third: between Earth and Sun, from the Moon's side. The other two pairs would work the same way. Hale stands nearest to that spot today and still leans to the Earth, so nobody stands on it yet. **Mab,** at the Halfway fire, is to be the first ("Yes, build that first", 24 December): she teaches anybody, and a fighter may carry an ember that burns as bright as they lean. "You can stay halfway as long as you like. People think you have to arrive." She'd never call it training.
 
 **Why the ember has to know how you lean.** First ranks are cheap, and later ones give less and less, so two halves come to far more than one whole. By today's formulas somebody half and half would heal 90% as fast as a healer who trained just as long, and fight 90% as hard as such a fighter. A fighter of 1,000 would heal 63% as fast after ten hours with a halfway trainer, and lose nothing.
 
@@ -408,7 +408,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **What they do with Paladins.** Everybody on the island asks a price. The Requited don't. Plate, amber, training: "Oh, we don't *lend*." In a world where all things are on loan that should be the first warning. Then come small favours: leave your blanket here, give up your supper, stand the dawn watch, don't let the healer fuss. None of it is unreasonable. It's only that each is a little more than the last.
 - **A Paladin needn't believe a word of it.** You can take the plate and keep your blanket. They're never angry. They're disappointed, warmly.
-- **One of them has doubts,** an old knight, the only old one there. *Working name Osric.* He sleeps with a blanket and asks you not to mention it. He's the one who trains you well enough to come home.
+- **One of them has doubts,** an old knight, the only old one there. **Osric,** accepted by the creator as the Paladins' trainer. He sleeps with a blanket. "Keep your blanket on. Don't tell them I said so." He's the one who trains you well enough to come home.
 
 **Healers aren't theirs,** though both belong to the Sun. A healer keeps people warm and here. To the Requited that only makes the debt longer: "You had him so nearly quit, dear." Raise one of them and they thank you very politely, and are sad all day.
 
@@ -437,7 +437,38 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 **Still proposals**
 - **Seen from the fort,** on a clear night, the highest peak has a faint shine. "Snow," say the soldiers. That is where all the lights are going.
 - **They paid the wrong one.** They give the Sun her warmth, and leave the Earth's body lying in the snow, where she can't reach it. So no star ever comes up for any of them.
-- **The man himself.** He won't give a name: "I gave it back." So Mab calls him Three, on account of the blankets. And Oswin at the fort, who counts everything: "Forty blankets. I sent for forty. Thirty-seven came."
+
+### The shivering monk
+
+**To be built,** by the creator's word on 24 December. *Everything below is a draft.* He sits at Mab's fire on the East Road, in three blankets, shivering. He's friendly, a little too quick, and about to change the subject. The monks don't speak. He didn't for four winters, and is catching up.
+
+- **First words:** "Shut the door, would you? ... There isn't one. That's what's wrong with this place."
+- **Later:** "Oh, it's you. Good. Sit there. No, there. You're keeping the wind off." · "Say something. Anything. I like it when people just say things."
+- **At dawn:** "There she is. Don't clap." · "Don't wave. She can't see you."
+- **At night:** "Put another log on. Not for me. For the fire. ... For me."
+- **To somebody hurt:** "You're pale. Sit closer. Closer than that. Don't be polite about it."
+- **To a healer:** "That's an ember. No, don't put it away. Mend something with it. I like to hear it be useful."
+
+| He's asked | He says |
+| --- | --- |
+| **Are you cold?** | "Since the mountains. Before that I was very good at not being." |
+| **What's your name?** | "I gave it back. They were ever so pleased. Mab says Three. I count them every night, and she's still right." |
+| **Were you one of the Requited?** | "I quit the Requits. Things got... strange." And the next time: "How strange? Are you going to finish that tea?" |
+| **What's up there?** | "A very good view of where she comes up. You think you'll be warmer. Everybody thinks so. It's the last thing they think." |
+| **What are you writing?** | "Nothing. It's about somebody else. I'm only putting down what I was told." |
+
+**To himself:** "One. Two. Three. Good." · "Mm-mm-mm. No. Stop that." *(He has caught himself humming.)* · "I heard. Somebody told me. I wasn't there." · "Up, up, up, and then you lie down. No." · "Lovely fire. Don't thank it. It'll want to give you more."
+
+**With Mab**
+- Mab: "That's your fourth cup." He: "It's the same one. I keep finding it full."
+- He: "You don't ask for anything." Mab: "It's tea." He: "That's how it starts." Mab: "It's tea, love."
+- He: "I don't know what I owe you." Mab: "Shift your feet. That'll do it."
+
+**Others about him**
+- Mab, asked who that is: "That's Three. On account of the blankets. He came down the road with none, in the snow, smiling. So I gave him one. Then I gave him one."
+- Oswin at the fort: "Forty blankets. I sent for forty. Thirty-seven came. The cart stops at Mab's."
+
+**What he never says:** what became of the others, whose lights those are, what is in the forest, or that the pages are his. If he's asked he's suddenly very interested in your tea. *The pages of his memoir come later,* when there are things to find and read.
 
 ### Them
 
@@ -533,7 +564,7 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 | --- | --- |
 | **The hour** | "Here she comes. Here she comes. Morning." · "Shadow's under my boots." · "Lamps. One, two. Lamps." · "This is the middle. This is the middle of it." |
 | **The moon** | "None of him tonight." · "Bit more. Bit more every time." · "All of him. Look." · "He's late. He's always later." |
-| **The season** | "Smells green." · "Long one. Long, long one." · "Leaves are going home." · "River's hard at the edges. Don't." |
+| **The season** | "Smells green." · "Smells like hay. Hay and sea." · "Leaves are going home." · "Gloves. Both. Both gloves." |
 | **Spring's three** | "She's up. Doesn't count, though." · "On the day. Always on the day." · "Two. Not one. Two." |
 | **Summer's three** | "All those. All hers." · "Still up there. Still up." · "Shh. He's standing." |
 | **Autumn's three** | "One in ten. Leave one in ten." · "Leave it on. Leave it on for them." · "Not for us, that one." |
@@ -554,6 +585,87 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 
 **Open: the new star.** When somebody has gone to ground and their star is up, he could say "One more tonight." Nothing else. It would be the only hint anywhere in the game.
 
+## Barrow, who drives the coach
+
+**The creator's direction, 24 December.** Somebody takes the supplies from the pier to Fort Rostock, on the road, with a cart. "He needs to be as deranged and eccentric as the rest of the world. If he somehow gets killed by a monster, a healer should be able to raise him so he can continue on his path. No need to build a wisp mechanic with him." *The colours session builds him: one way a day, and he sleeps where he ends up.*
+
+**Decided the same day, "Yes, build Barrow": he thinks the goods are passengers.** He isn't carrying supplies. He's driving a coach. Thirty-one of them got on at the pier, very politely, and not one has asked him a thing. He pulls it himself, he announces the stops, and he worries about whether they're comfortable.
+
+**Barrow is a Knott,** broad, slow and gentle, and he never shortens a word. One of his people says aboard the Marigold: "We walk a long way and carry the ones who can't." He took that to heart. "They cannot walk. I looked. No legs."
+
+**Why it fits.** Edda already tells newcomers at the bridge: "The last one your size came back in a barrow." Oswin already counts and comes out short: "Thirty-nine. Thirty-nine?" The missing blankets are no mystery to Barrow. Three passengers got off at Mab's.
+
+**What is under it.** *Nobody ever comes back.* He's full one way and empty the other, and he has decided that they must be very happy there. He's the only person on the island who says it aloud, and he means barrels.
+
+### On the road
+
+*Muttered now and then, eighty characters at most.*
+
+| | |
+| --- | --- |
+| **Setting out** | "Everybody on? Good. Nobody says no." · "Next stop, the bridge. Do not get up." · "Thirty-one. And a ham." |
+| **Loaded** | "That was a bump. I am sorry. That was the road." · "On the left, a tree. On the right, another one." · "Hush. Some of them are asleep." · "You at the back. The pickles. Settle down." · "Do not lean out." · "We are nearly there. We are always nearly there." · "It is a coach. It has wheels, and somebody in front." · "Nobody is complaining. They are a very good lot today." |
+| **Empty** | "Nobody today. They must like it there." · "It is very quiet. I do not care for it." · "Full one way. Empty the other. I think about that." · "I keep their places." |
+| **Rain, snow, night** | "Hoods up, everybody." · "Blankets round you. You are blankets. Well done." · "I will go slowly now. I always go slowly." |
+| **Beside the Requited** | "The ones who sing always walk. I always offer." |
+| **A creature comes** | "Stay in your seats!" · "Not them! Here! Me!" |
+
+### If you stop him
+
+- **First words:** "You may get on if there is room. There is not. That is a barrel's seat."
+- **Later:** "Walk beside us, if you like. They enjoy a new face."
+
+| He's asked | He says |
+| --- | --- |
+| **What are you carrying?** | "I am not carrying. I am driving. They got on at the pier. It is a long way for somebody with no legs." |
+| **Isn't that rope?** | "That is a family of rope. They are travelling together." |
+| **Does anybody come back?** | "One did. He lay down the whole way. He was very tired. The others must be happy there. I would like one of them to say so." |
+| **Where's your horse?** | "I had one. It kept looking at them. They did not like it." |
+
+### The ones he passes every day
+
+- **Chum:** "By order of the mayor, that cart may leave." Barrow: "It is a coach." Chum: "By order of the mayor, it's a coach." Barrow: "He is a good mayor." *He's the only person who believes it.*
+- **Wenna:** "Anything on the road?" Barrow: "Us."
+- **Mab:** "Tea, love? And for them?" Barrow: "They are fine. The ham would like one." *She pours it.*
+- **Tolliver:** "How many?" Barrow: "Thirty-one. And a ham." Tolliver: "Goods go free." Barrow: "He says that in front of them."
+- **Oswin:** "Forty blankets. I sent for forty." Barrow: "Forty got on. Three got off at Mab's." Oswin: "They *what?*" Barrow: "I do not ask why. People have their reasons."
+- **Oswin, another day:** "Where's the salt pork?" Barrow: "He wanted to sit by himself."
+
+### If he falls
+
+- **Raised by a healer:** "Is everybody all right? ... Not me. Them." · "Who was driving?" · "I saw the ground. I was against it." · And always: "You ride free now. Mind the barrel."
+- **Raised after a long time:** "Is it tomorrow? There are thirty-one of them, and nobody woke me." · "I closed my eyes at the bend. They let me sleep. They are very considerate."
+- **Nobody raises him by himself.** The creator: "I'd say let him lie there until someone heals him. And maybe vendor in Fort Rostock's prices go up higher the longer he stays dead?"
+- He never thinks of his own hurts. *He costs a healer nothing to like.*
+
+### When he doesn't come
+
+*Proposals.* Nobody knows where he is. Each knows only whether he's been by, and that is enough to work out which stretch of the road he's lying on.
+
+| From west to east | He's been by today | He hasn't |
+| --- | --- | --- |
+| **Chum,** on the pier | "He's off. By order of me. I waved." | "Still here. He's seating somebody." |
+| **Wenna** | "He went by. Wheels and all. He asked me to keep my voice down." | "No wheels today. I've written it down." |
+| **Mab** | "He's had his tea. So has the ham. He'll be east of here." | "That's his cup, going cold. He'd never walk past a cup. So he's not got this far." |
+| **Tolliver** | "He came through. He is on the far side." | "Nobody has told me how many. I do not like it." |
+| **Rook,** at the fort's gate | "He's in. Mind the coach. Cart. Mind the cart." | "No coach yet. And I've just heard myself say coach." |
+
+On his way back to the pier it's the same, the other way round.
+
+**Oswin, and his prices**
+- *The first day:* "It's a bit more today. There's a bit less of it."
+- *Then:* "More again. I've been counting the same four things since breakfast."
+- *Then:* "It isn't the price that's gone up. It's everything else that's gone down."
+- *As high as it goes:* "That's the most I can ask. I've run out of chalk."
+- *When he's back:* "He's here! Old prices! Take the good rope. No. Not the good rope."
+
+**Three things to settle in the build**
+- *Whoever plays without a healer must not be stuck.* Proposed: find out where he lies and tell **Hesk,** under the broken arch, who reaches the deeply fallen. By the next dawn he's back on the road. So everybody can help, a healer at once and the others by legwork.
+- *Any healer should be able to raise him,* also a new one, however long he's been lying there. His fall doesn't get deeper: "He's only resting," as he'd say himself.
+- *The prices stop climbing* after a few days, and what somebody needs to get home, such as bandages, climbs least.
+
+**What to take care of.** He isn't stupid, and nobody tells him he's wrong. Those who know him answer as if it were a coach. *The number of passengers should be the same all along the road* and change from day to day, so that a sharp ear notices when Oswin's count doesn't match.
+
 ## Who notices how you lean
 
 *The creator's direction, 24 December: training more fully towards one side changes what some residents say, those who pay attention to the shrines. "A moon shrine attendant might comment about how bright and bolsterous you are as a pure healer." The lines below are drafts. Nothing is built.*
@@ -571,9 +683,110 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 | **The Sun's followers** | "All that warmth, and you spend it on hitting." | "You're nearly quit! Isn't it lovely? You look terrible." | "We've heard you sleep. On purpose." | "It isn't too late for you! It's never too late! It's quite late." |
 | **Whoever sweeps the Earth's statue** | "It likes you. It hasn't said so. It's a stone." | "You hardly leave a footprint. It notices that sort of thing." | "Both feet on the floor, please." | "It doesn't mind you. That's more than most get." |
 
+### The words, step by step
+
+*For [the class session's plan](decisions.md#24-december--classes-without-a-lock): each remark once, when it first strikes them, and then it's one of the things they say. You only hear about a side you already lean to. Drafts.*
+
+**Cobb,** who belongs to the Sun and wishes he didn't
+
+| | To a fighter | To a healer |
+| --- | --- | --- |
+| **First** | "Now that's a back for carrying wood." | "You've a bit of colour. Been standing too near that thing?" |
+| **Then** | "That back's got bigger. It's wasted on rats. I've a cartload out there that wants to come in." | "You're glowing. Don't. One of you's enough." *At night:* "You're glowing. Don't. It's the middle of the night." |
+| **Then** | "All those stairs, and you're not even puffing. I used to do that. I was somebody, on those stairs." | "I put my hands out when you came in. Didn't even think. Forty years of fires. They know." |
+| **Last** | "Mind the step. I'm not worried about you. I'm worried about the step." | "You're brighter than it is. I've told it so." |
+
+**Seren,** who belongs to the Moon and is never unkind about it
+
+| | To a fighter | To a healer |
+| --- | --- | --- |
+| **First** | "You land heavily. The shells have moved over." | "You're very bright. Could you be bright over there? You're waking the water." |
+| **Then** | "I heard you at the lanterns. So did the crabs. They've gone." | "The fish think it's morning. Every time you come, they think it's morning." |
+| **Then** | "The tide waited for you to go past. It doesn't do that for people." | "I've turned round, but I'm listening. It's like looking at the sea at noon." |
+| **Last** | "On the rock, please. Not the sand. The sand's been through enough." | "When you leave, it gets dark twice." |
+
+**Marra,** who belongs nowhere and looks at boots
+
+- *Fighter:* "Those boots have stopped running away from things." · "You've worn the toes out, not the heels. That's somebody who goes forward." · "I've put you by the wall. It isn't you. It's the stool."
+- *Healer:* "Mud on the knees. You've been kneeling by somebody." · "Both knees now. Let somebody else fall over for a bit." · "People sit nearer the table you're at. They don't know they do it."
+- *In the middle:* "I can't tell a thing from those boots. Been everywhere, have they?" · "One boot says one thing and the other says another. I like that in a boot."
+- *The Moon:* "Not a mark on my floor. Did you come in by the door?" · "I swept up after you. There wasn't anything."
+
+**Marra, when there are no boots.** *The creator, 24 December: "have to make sure she doesn't do that to a halfling or frock :)"* Halflings and Frosk go barefoot. Everybody else wears boots, the Minou and the Knott too. So the line follows whose feet they are, never what the satchel says. The lines above about knees, tables and the floor suit everybody.
+
+| | To a Halfling, whose feet she can read | To a Frosk, whose prints she can follow |
+| --- | --- | --- |
+| **Fighter, first** | "No boots. Good. I can read a foot. That one's stopped running away from things." | "You leave a good deep print. Straight to the bar, too." |
+| **Then** | "You've worn the toes hard and left the heels soft. That's somebody who goes forward." | "I followed your prints back. You don't go round things. You went over the table." |
+| **Last** | "I've put you by the wall. It isn't the feet. It's what gets dropped on them." | "I've put you by the wall. It isn't you. It's the puddle." |
+| **Healer, first** | "Mud on the knees and none on the toes. You've been kneeling by somebody." | "You came in, went round by the one with the bad arm, and then to the bar. I can see it. It's all over my floor." |
+| **Then** | "That flagstone's warm where you stood. There's a queue for it." | "Your prints are dry before you've sat down. That's new." |
+| **Last** | *as above: people sit nearer the table you're at* | "I used to mop after you. Now I only have to wait." |
+| **In the middle** | "One foot says one thing and the other says another. I'd let them settle it." | "You've been to every table and back. I can't tell a thing from that." |
+| **The Moon** | "Not a mark on my floor. Did you come in by the door?" | "Wet day, wet feet, dry floor. Did you come in by the door?" |
+
+*Four lines in the game today have the same trouble. Each needs a second version for bare feet:*
+
+| Who | Today | To bare feet |
+| --- | --- | --- |
+| **Marra,** hello | "Boots off if they're wet, on if they're not. You've walked from the coast? ..." | "No boots? Then I've nothing to shout about. You've walked from the coast? ..." |
+| **Marra,** passing | "You've got moor on your boots. That's two days' sweeping, that is." | "You've got moor between your toes. That's two days' sweeping, that is." |
+| **Mab,** at dawn | "Dew's in everything. Shake your boots out first. I had a shrew once." | "Dew's in everything. You'll have noticed. No boots, no shrews. I envy that." |
+| **The boatwright,** on wisps | "Stop. Look at your boots. Then look at where it wanted them." | "Stop. Look at your feet. Then look at where it wanted them." |
+
+**Aldous,** who belongs nowhere and watches people cross his bridge
+
+- *Fighter:* "The middle plank said something when you crossed. It doesn't, for most." · "I felt you coming. I was holding the rail." · "I walked behind you, to check. No harm done. But I did walk behind you."
+- *Healer:* "The swallows stayed up when you crossed. They ought to have been in bed." · "I didn't light the lamp till you'd gone. Saved a bit of oil." · "The rail's warm where you had your hand. I've had mine on it all day."
+- *In the middle:* "Same step there and back. You don't see that often." · "Everybody keeps to a side. You walk down the middle."
+- *The Moon:* "I didn't hear you cross. I always hear people cross." · "All these years, and you're the first I've had to count twice."
+
+**The name.** The first to say it doesn't make anything of it. Marra: "Move up, there's a Mauler wants to sit." Then, a while later and somewhere else, Aldous: "Morning, Mauler. ... That's what they said. Isn't it?" The trainer last, and only if asked: "Is that what they're calling you? I didn't tell them."
+
+**The way to Pip,** by the creator's word on 24 December. "There's some faint rocks under the water creating a path to Pip, but only when there's some moonlight. You can't cross the water there during the day, and you can't cross during a new moon. The rocks remain faint, even during a full moon, but are visible for exploring players." So the Moon lends the way as well, and takes it back every morning. The two flat stones on the shore no longer do anything. They stay, because they're older than whoever forgot what they were for.
+- *In the pool* you glow for a few minutes, and may get in again when it has worn off. Players may joke that it's radioactive. That's fine.
+- *The first nine ranks* with Pip only make it last longer, five minutes at most. "The first who train this may think that's all it does." At the tenth it's yours.
+- *Proposed:* on a night without a moon, somebody's own moonlight shows the rocks and carries whoever walks in it.
+- Ula: "I drew the lagoon by day and there was nothing in it. I drew it by night and had to start again."
+
 **Two ways with Spirit, in the story's words.** The Sun pays out a little every morning, so a healer never has much and always has some. The Moon keeps a well: deep, slow to fill, and you have to sit by it and wait. That is why a healer's Spirit comes back by itself, and a scholar's comes back to somebody who sits still in the dark with their eyes shut, while things with teeth walk about.
 
-**The first thing the Moon lends** is light: a blue glow on you, in dark places. It is the same blue as the thread that ties a wisp to its body, and nobody says so. It's borrowed, so it runs out. **And it leaves you cold,** by the creator's decision: for a good while afterwards your Spirit hardly comes back. So a healer may learn it, and pays for using it. It's also why whoever carries the blue light draws none of [them](#them). *Suggestion:* the moonwell is Moonpool, which has belonged to the Moon since healers went over to the Sun, and has Seren, the two stones and the tide already.
+**The first thing the Moon lends** *(being built on `claude/lore-moon`: the way in is Pip's pool)* is light. The creator calls it **moonlight.** It takes about ten ranks with Pip, stands close to the middle and hardly pulls, so a fighter or a healer may commit to it too: a blue glow on you, in dark places. It is the same blue as the thread that ties a wisp to its body, and nobody says so. It's borrowed, so it runs out. **And it leaves you cold,** by the creator's decision: for a good while afterwards your Spirit hardly comes back. So a healer may learn it, and pays for using it. It's also why whoever carries the blue light draws none of [them](#them). *Suggestion:* the moonwell is Moonpool, which has belonged to the Moon since healers went over to the Sun, and has Seren, the two stones and the tide already.
+
+## Where he writes
+
+*The class session has found that a scholar could learn from things that show only in blue light, and left it to this page to say what they are. All of it is proposed.*
+
+**The answer is in the story every child knows.** "The Moon said nothing, and started writing it down. He's still writing. Nobody's ever asked him where." *Here.* On stones, under benches, on the backs of things, all over the island. It can only be read by his own light, and nobody but a scholar has that. Nobody in the game ever says so. Somebody will remember the story, one night, and sit down.
+
+**What it looks like.** Small cold dots on a stone, joined by hair-thin lines, as if a bit of sky had been pressed there. No word, no name, no sign for a number. **Each of the twelve is drawn just as it stands in the sky,** star for star. The place says what it is, and the shape says where to look for it. That is the whole key to the zodiac, in twelve pieces.
+
+| | Whose | Where it's written |
+| ---: | --- | --- |
+| 1 | The Bear | Cedarhearth, inside the bottom step of the watchtower, where Tam comes down in the morning |
+| 2 | The Swallow | Under Saint Jonn's Bridge, on the side out of the wind |
+| 3 | The Two Stones | On the two stones at the lagoon, one dot on each. *The only one that's in two places* |
+| 4 | The Queen | On the rock where Corrie sits to count, on the side she can't see |
+| 5 | The Late Arrow | The back of the farthest straw target in the Fighter's Yard. Nobody has ever hit it, so nobody has ever walked round it |
+| 6 | The Heron | Tamarak, on a post in the shallows. You have to stand in the water, and stand still |
+| 7 | The Axe | Cedarhearth, on the one old tree in ten that Hob left standing |
+| 8 | The Lantern | Under the broken arch, on the stone that Hesk's lamp stands on. It shows when the lamp goes out |
+| 9 | The Bell | On the sunken floor of the malt house, where "there's no cellar" |
+| 10 | The Antlers | At the edge of the Blackspruce, on the rock the stags rub against |
+| 11 | The Kettle | Under Mab's bench. You have to lie down |
+| 12 | The Wolf | Behind Marra's shed at the logging camp, on the side towards the woods |
+
+**What the log says.** The first time: "Somebody has been keeping count." The second time: "It's the same hand." After that nothing. The last of the twelve: "That's all of them. It isn't all of it."
+
+**It isn't all of it.** There's room for as many more as anybody wants to make. The twelve are the great debts. The small ones are ours.
+- On the pier, under the forty-first board: a very short column, all crossed off. *Tibb owes nobody anything.*
+- In the tavern, on the back of the door: a long one. Orris has never sent anybody away.
+- On the font: one line, crossed out, and written again.
+- On the door of the big house where Chum lives: a mark that isn't in the Moon's hand. *Nobody is told whose. We aren't either.*
+- At the outpost of the Requited: nothing at all, on any stone. He has never written them down. They've paid the Sun and never owed him a dream they kept.
+- *And one that's new:* when somebody goes to ground, a small mark appears on the nearest statue of the Earth, for as long as their star is up. The same two nights. That's the second thread to the same secret.
+
+**What to take care of.** No marker, no sound, no list of what's been found. It mustn't be a collection. Each place should be worth lying down for in the dark even if there were nothing there.
 
 ## Still to talk about
 

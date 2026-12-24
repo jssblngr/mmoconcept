@@ -1029,7 +1029,8 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Chum is a lout who fishes all day,** Human, "the most generic human man in existence", and lives in the mayor's house in Pebblewick. There is no mayor. That he is one is everybody's joke. Nobody knows about his father, how he came by the house, or why Sella is so kind to him.
 - **His brother Tibb is child sized,** talks with nobody and mumbles about the time, the season and the zodiac as he wanders about. He's always right, and some people call him Saint Tibb. Children are exceedingly rare in this game. [More](lore.md#chum-and-tibb)
 - **The bridge stays Chum's Toll,** with Tolliver, an imposing Knott, taking the tolls. Who profits is an open mystery, and it isn't the Requited.
-- **Pebblewick is the only port.** Supplies for Fort Rostock come by sea and go over the bridge, on a clear and well travelled road.
+- **Pebblewick is the only port.** Supplies for Fort Rostock come by sea and go over the bridge, on a clear and well travelled road. A carrier takes them there with a cart, "as deranged and eccentric as the rest of the world", and a healer can raise him if a creature kills him. He's **Barrow,** a Knott who thinks his goods are passengers. [More](lore.md#barrow-who-drives-the-coach)
+- **The shivering monk,** who quit the Requited, sits at Mab's fire in three blankets. [His words](lore.md#the-shivering-monk)
 - **The days of the week aren't called what we call them.**
 - **Nobody on the island has a clock,** probably. People go by the sun, the moon, the tide and their legs.
 
@@ -1051,6 +1052,10 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 - **The limits on crafts need rethinking,** since they hung on the guilds.
 - **First steps towards the Moon.** A trainer at the moonwell might teach you to glow blue in dark places, so that you need no torch. It goes into a book of spells or abilities, from which you put it on a key. It costs Spirit, and runs out.
 - **Two opposite ways with Spirit.** Scholars get a large pool, and may learn to meditate: it comes back slightly faster, but you must sit still and are open to attack. Healers get a small pool that fills by itself and much faster.
+- **New healers fight their own way up.** They gain their first 50 ranks "as fast or faster than fighters": both kill easy creatures alone, "and healers can keep their own health up between fights". Measured in today's rules, alone, server fights with worked-out walks: a healer has 50 ranks after about 102 minutes of hunting and a Fighter after about 160, because a Fighter goes back to the well after four fights in ten and a healer hardly ever. The slower Spirit must not undo that. [How it was measured](measured/climb.gd.txt)
+- **Pip is the first trainer towards the Moon,** and the way in is his pool. Lighting your own moonlight stands "pretty close to the center", needs "a good 10 ranks or so", hardly pulls, and leaves you with the Spirit debuff. A fighter or a healer has to commit to it.
+- **The way over the water to Pip is made of moonlight.** Faint rocks under the water, there only while the moon shines on it: not by day, not under a new moon. No more cooperative stones. The pool's glow lasts a few minutes, five at most, and can be had again. [More](lore.md#who-notices-how-you-lean)
+- **At 100 to 150 ranks both paths should meet "resistance that encourages them to start grouping up".** Until then a small lead for healers is fine, and fighters "have a longer landing strip for their ability to solo".
 - **For somebody new, Spirit comes back incredibly slowly.** The people matters here too: a Frosk begins with a lot of it, a Knott with very little.
 - **Some residents who pay attention to the shrines notice how far you lean,** and talk to you differently. [Drafts](lore.md#who-notices-how-you-lean)
 
