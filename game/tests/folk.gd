@@ -49,7 +49,8 @@ func hours():
 
 func places(motion):
 	var folk := Folk.new(motion)
-	check(motion.bodies.size()==Residents.PEOPLE.size(),"everyone stands in the way before the day starts")
+	# But for Barrow, who comes and goes with the clock (coach.gd).
+	check(motion.bodies.size()==Residents.PEOPLE.size()-1,"everyone stands in the way before the day starts")
 	for id in Residents.PEOPLE:
 		check(Residents.PEOPLE[id].place==Residents.PEOPLE[id].home,"%s begins at home" % id)
 	check(not folk.lives.care.hours,"Sella stays beside the font")
@@ -171,7 +172,7 @@ func manners(motion):
 		turns += 1
 	check(state==-1,"an impossible walk is given up")
 	folk.home()
-	check(motion.bodies.size()==Residents.PEOPLE.size() and tarn.place==tarn.home,"home again")
+	check(motion.bodies.size()==Residents.PEOPLE.size()-1 and tarn.place==tarn.home,"home again")
 
 func book():
 	var b = preload("res://wardrobe.gd").new()

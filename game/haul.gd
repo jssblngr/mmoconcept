@@ -12,7 +12,9 @@ extends RefCounted
 # world. The hours, stops and passengers are in data/haul.json.
 
 const Clock = preload("res://clock.gd")
-const SHAFTS := 2.3    # metres from him back to the middle of the cart
+const SHAFTS := 2.45   # metres from him back to the middle of the coach (carriage.gd)
+const ROLLS := 1.3     # and so much further once he has let go of it, falling
+const TURNS := 6.0     # and he turns his head to whoever is this near
 
 static var PLAN: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/haul.json"))
 static var LINE: PackedVector2Array = laid()
@@ -132,6 +134,17 @@ static func words(line: String,day: float) -> String:
 	var on := passengers(day if outward(day) else day-1.0)
 	return line.format({"aboard":number(on.n),"Aboard":number(on.n).capitalize().replace(" ","-"),"fewer":number(on.n-3),"odd":on.odd,"thing":on.thing})
 
+# How many of the n who can be seen on the coach are on it. They get on in the last hour
+# before he sets out, the odd one last, and off again one at a time once he has stood at
+# the fort's gate for a moment. stood: for how many seconds he has.
+const LETS_OFF := 9.0
+static func aboard(s: float,out: bool,day: float,n: int,stood: float) -> int:
+	if s>LENGTH-1.0:
+		return clampi(n-floori(stood/LETS_OFF),0,n) if out else 0
+	if s<1.0 and outward(day):
+		return clampi(floori((1.15-until(day))*n),0,n)
+	return n if out else 0
+
 const TENS := {2:"twenty",3:"thirty",4:"forty",5:"fifty"}
 const ONES := ["","one","two","three","four","five","six","seven","eight","nine"]
 static func number(n: int) -> String:
@@ -142,8 +155,8 @@ static func number(n: int) -> String:
 # to press against, and the cart.
 const HIM := .52
 const BED := .98
-static func bulk(place: Vector2,way: Vector2) -> Array[Vector3]:
-	var bed := place-way*SHAFTS
+static func bulk(place: Vector2,way: Vector2,lies: bool) -> Array[Vector3]:
+	var bed := place-way*(SHAFTS+(ROLLS if lies else 0.0))
 	return [Vector3(bed.x,bed.y,BED),Vector3(place.x,place.y,HIM)]
 
 # ------------------------------------------------------------ when he doesn't come

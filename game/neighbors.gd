@@ -5,6 +5,8 @@ const Painted = preload("res://painted.gd")
 const Kit = preload("res://kit.gd")
 const Headgear = preload("res://headgear.gd")
 const Garb = preload("res://garb.gd")
+const Carriage = preload("res://carriage.gd")
+const Haul = preload("res://haul.gd")
 var sella_glow := 0.0
 var dark := 0.0         # coast.gd: 0 by day, 1 at night
 var actors := {}
@@ -21,6 +23,8 @@ var since := {}
 var walked := {}    # ground covered and time passed since their last pose
 var owed := {}
 var few := []       # who they are just now
+var carts := {}     # id -> carriage.gd, for whoever drives one
+var day := 0.0      # the world's (coast.gd), which says who is aboard
 const Folk = preload("res://folk.gd")
 const Angler = preload("res://angler.gd")
 const SIGHT := 30.0
@@ -151,6 +155,8 @@ func ask(id: String):
 	if _asked.has(id) or _kept.has(id):
 		return
 	_asked[id] = Garb.files(Residents.PEOPLE[id].look)
+	if Residents.PEOPLE[id].drives:
+		_asked[id].append_array(Carriage.files())
 	for path in _asked[id]:
 		ResourceLoader.load_threaded_request(path)
 
@@ -176,10 +182,18 @@ func more(id: String):
 		actor.bare = false
 		actor.colour_in()
 		return
+	var p: Vector2 = Residents.PEOPLE[id].place
+	if Residents.PEOPLE[id].drives and not carts.has(id):
+		var cart := Carriage.new()
+		cart.visible = false
+		add_child(cart)
+		cart.build()
+		cart.hitch(p,Residents.PEOPLE[id].heading,Residents.PEOPLE[id].fallen)
+		carts[id] = cart
+		return
 	_half.erase(id)
 	_wanted.erase(id)
 	figure(actor,id)
-	var p: Vector2 = Residents.PEOPLE[id].place
 	actor.position = ground.at(p.x,p.y)
 	actor.rotation.y = PI
 	actor.time = p.x
@@ -217,6 +231,9 @@ func put_away(id: String):
 	var actor = actors.get(id,_half.get(id))
 	if actor:
 		actor.queue_free()
+	if carts.has(id):
+		carts[id].queue_free()
+		carts.erase(id)
 	_kept.erase(id)
 	for list in [actors,_half,drawn,last,since,walked,owed]:
 		list.erase(id)
@@ -227,6 +244,20 @@ func _exit_tree():
 		for path in _asked[id]:
 			ResourceLoader.load_threaded_get(path)
 	_asked.clear()
+
+# His coach, behind where he is drawn.
+func drawn_by(cart,id: String,jumped: bool,dt: float):
+	var person: Dictionary = Residents.PEOPLE[id]
+	if jumped:
+		cart.hitch(drawn[id],person.heading,person.fallen)
+	if jumped or beat%30==0:
+		cart.s = Haul.nearest(person.place)
+		cart.out = person.heading.dot(Haul.ahead(cart.s,true))>0
+	cart.visible = true
+	cart.follow(ground,drawn[id],person.heading,person.walking,person.fallen,dt)
+	cart.seats(cart.s,cart.out,day,dt)
+	if jumped:
+		cart.reset_physics_interpolation()
 
 # Called every step. Walkers are posed every other step and the rest every
 # third, which reads the same and costs half as much.
@@ -251,6 +282,8 @@ func animate(point: Vector2,dt: float,tiles: Node=null):
 		if point.distance_to(place)>=SIGHT or stream and stream.hides(place):
 			if actor.visible:
 				actor.visible = false
+				if carts.has(id):
+					carts[id].visible = false
 			drawn[id] = place
 			walked[id] = Vector2.ZERO
 			owed[id] = 0.0
@@ -259,7 +292,7 @@ func animate(point: Vector2,dt: float,tiles: Node=null):
 		# between them, and ease toward the truth.
 		var aim := place
 		if person.walking:
-			aim += person.heading*Folk.PACE*minf(since[id],.15)
+			aim += person.heading*(Haul.PLAN.pace if carts.has(id) else Folk.PACE)*minf(since[id],.15)
 		var before: Vector2 = drawn[id]
 		var jumped: bool = not actor.visible or before.distance_squared_to(aim)>9.0
 		drawn[id] = aim if jumped else before.lerp(aim,1.0-exp(-dt*12.0))
@@ -270,6 +303,8 @@ func animate(point: Vector2,dt: float,tiles: Node=null):
 		if not jumped:
 			walked[id] += drawn[id]-before
 		actor.visible = true
+		if carts.has(id):
+			drawn_by(carts[id],id,jumped,dt)
 		owed[id] += dt
 		var stride: float = walked[id].length()
 		if (beat+hash(id))%(2 if stride>.0001 else 3)!=0 and not jumped and not person.shivers:
@@ -290,7 +325,7 @@ func animate(point: Vector2,dt: float,tiles: Node=null):
 				if actor.acting:
 					actor.acting.gaze = ground.at(point.x,point.y)+Vector3.UP*1.5 if distance<FACING else null
 			else:
-				angle = -atan2(look.x,look.y) if distance<FACING and not person.apart else angle+sin(clock*.68+id.hash()%64)*.3
+				angle = angle if carts.has(id) else -atan2(look.x,look.y) if distance<FACING and not person.apart else angle+sin(clock*.68+id.hash()%64)*.3
 		actor.rotation.y = angle if jumped else lerp_angle(actor.rotation.y,angle,1.0-exp(-owed[id]*(5.5 if still else 9.0)))
 		var sits: bool = person.get("seated",false)
 		if fishes and not actor.acting:
@@ -299,11 +334,23 @@ func animate(point: Vector2,dt: float,tiles: Node=null):
 			preload("res://sitting.gd").new().begin(actor)
 			if person.sits:
 				actor.acting.settled()
+		elif carts.has(id):
+			var driver = carts[id].driver
+			actor.acting = driver
+			driver.pulls = move_toward(driver.pulls,1.0 if person.walking else 0.0,owed[id]*2.0)
+			driver.hold = 0.0 if person.fallen else move_toward(driver.hold,1.0 if carts[id].back<.12 and actor.fallen<=0 else 0.0,owed[id]*1.5)
+			driver.gaze = ground.at(point.x,point.y)+Vector3.UP*1.5 if distance<Haul.TURNS and not person.fallen else null
+			if not person.fallen and actor.fallen>0:
+				# Back up the way he went down.
+				actor.fallen = maxf(0.0,actor.fallen-owed[id]*.8)
 		elif not sits and not fishes and actor.acting:
 			actor.acting.rise()
 		if fishes:
 			actor.acting.gaze = Vector3(point.x,actor.position.y+1.5,-point.y) if distance<FACING else null
-		state.mending = sella_glow if id=="care" else 0.0
+		state.mending = sella_glow if id=="care" else 1.0 if person.get("mending",false) else 0.0
+		state.health = 0.0 if person.fallen else state.vitality
+		if person.fallen and jumped:
+			actor.fallen = 1.0
 		actor.distant = id not in few
 		if person.shivers and actor.acting:
 			actor.acting.shiver = lerpf(.6,1.0,dark)

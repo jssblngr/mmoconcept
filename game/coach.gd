@@ -48,6 +48,7 @@ var s := 0.0                 # metres from the pier
 var out := true
 var walking := false
 var solid := false
+var _lay := false            # as he was when that was worked out
 
 # The creatures, and the land. Never the encounter they come from: it holds him.
 var actors: Array
@@ -86,6 +87,11 @@ func whereabouts() -> Dictionary:
 	if fight:
 		return {"s":s,"out":out}
 	return Haul.when(day)
+
+# What anybody on the road can say of him (services.gd).
+func report() -> Dictionary:
+	var at := whereabouts()
+	return {"s":at.s,"out":at.out,"day":day}
 
 func lies() -> bool:
 	return short.get("down",false)
@@ -188,13 +194,15 @@ func stand():
 # as soon as nobody is inside them.
 func settle(people: Array):
 	stand()
+	# Lying there the coach is further off, so what is in the way is worked out again.
 	var still := not walking
-	if still==solid:
+	if still==solid and lies()==_lay:
 		return
-	var bulk := Haul.bulk(person().place,person().heading)
+	var bulk := Haul.bulk(person().place,person().heading,lies())
 	if still and people.any(func(p): return bulk.any(func(o): return p.distance_to(Vector2(o.x,o.y))<o.z+.12)):
 		return
 	solid = still
+	_lay = lies()
 	person().solid = solid
 	folk.extra = bulk if solid else ([] as Array[Vector3])
 	folk.solidify()
@@ -308,14 +316,13 @@ func rise():
 	var long: bool = floorf(day)>floorf(short.since)
 	short = {"since":short.since,"down":false,"s":s,"out":out,"raised":day}
 	changed = true
-	solid = false
 	_shouted = false
 	_calm = 0.0
 	fall = {}
 	for c in fight.spiders:
 		c.felled.erase(WHO)
 	_script.clear()
-	_script.append([.8,ID,Haul.words(one("late" if long else "raised"),day)])
+	_script.append([.8,ID,Haul.words(one("late" if long and out else "raised"),day)])
 	_script.append([4.5,ID,Haul.PLAN.says.thanks])
 	_quiet = 40.0
 

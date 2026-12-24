@@ -1185,7 +1185,7 @@ func settle_folk(rows: Array):
 			person["hurt"] = r.size()>7 and r[7]
 			person["mending"] = r.size()>8 and r[8]
 			if r[4]:
-				motion.bodies.append_array(Haul.bulk(r[1],r[2]))
+				motion.bodies.append_array(Haul.bulk(r[1],r[2],person.fallen))
 		elif r[4]:
 			motion.bodies.append(Vector3(r[1].x,r[1].y,folk.SOLID))
 	for id in Residents.near(motion.point,World.INTEREST-5):
@@ -1378,9 +1378,10 @@ func door_moved():
 func present(travel: Vector2, dt: float):
 	if doorway and light:
 		doorway.look(seen_at())
+	neighbors.dark = clock.dark(clock.hour)
+	neighbors.day = clock.day
 	if not net:
 		var patient = fight.care.practice_patient
-		neighbors.dark = clock.dark(clock.hour)
 		neighbors.sella_glow = patient.player.mending if patient else 0.0
 	neighbors.animate(motion.point,dt,stream)
 	for b in bundles:
@@ -1973,12 +1974,21 @@ func update_actions(dt: float):
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
 	elif stage.offered():
 		prompt = "E    "+stage.words
+	elif down_here():
+		prompt = down_here()
 	elif bundles.any(loose):
 		prompt = "E    Gather what lies here"
 	elif safe() and fight.player.health<fight.player.vitality:
 		prompt = "Resting at the font…" if tending else "E    Rest at the font"
 	action.visible = prompt!="" and not talk.visible
 	action.text = prompt
+
+# Beside Barrow, when he can't go on by himself.
+func down_here() -> String:
+	var man: Dictionary = Residents.PEOPLE[Coach.ID]
+	if not man.fallen or motion.storey!=0 or motion.point.distance_to(man.place)>4.0:
+		return ""
+	return "Press into Barrow to raise him" if hud.healer else "Barrow is down. A Healer could raise him."
 
 func threatened() -> bool:
 	return motion.storey==0 and fight.roster.list.any(func(s): return s.health>0 and s.alert and s.definition.bites and motion.point.distance_to(s.point)<(8 if net else 40))
@@ -2000,7 +2010,7 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook()}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {}}
 
 # The day of the world. Online the day comes with the weather and the hour with
 # every snapshot, so round midnight the hour decides (star_signs.gd moment).

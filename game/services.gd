@@ -14,6 +14,7 @@ const Archery = preload("res://archery.gd")
 const ARCHER := "fletcher"      # who lends the practice bow, to anybody
 const BOW_TOPIC := "May I borrow a bow?"
 const Toll = preload("res://toll.gd")
+const Haul = preload("res://haul.gd")
 const Content = preload("res://content.gd")
 const MAYOR := "chum"           # so they say
 const SENDER := "quay"          # Tarn, who sends newcomers to him
@@ -388,6 +389,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			book.add("ember")
 		result.message = "Roots! I owe the beetles an apology. The Ember mantle is yours. Ula and I will cut other colours for you now."
 		result.selected = "ember"
+	elif key==Haul.PLAN.asked.question and Haul.PLAN.asked.has(id) and context.get("coach"):
+		result.message = Haul.words(Haul.asked(id,context.coach),context.coach.day)
 	elif person.topics.has(key):
 		result.message = Voices.topic(book,id,key,person.topics[key],chance)
 	elif path=="Fighter" and key=="drill" and book.profession=="Traveller" and book.practice>0:

@@ -11,6 +11,7 @@ const Residents = preload("res://residents.gd")
 const Services = preload("res://services.gd")
 const Needs = preload("res://needs.gd")
 const Neighbors = preload("res://neighbors.gd")
+const Haul = preload("res://haul.gd")
 const Traveler = preload("res://traveler.gd")
 const WIDE := 440.0
 const LEFT := 16.0
@@ -254,6 +255,8 @@ func groups() -> Array:
 			out.append(["Nib buys trade goods. You have none to sell yet.",[]])
 	for topic in person.topics:
 		asks.append(row("plain",topic,topic))
+	if Haul.PLAN.asked.has(speaker):
+		asks.append(row("plain",Haul.PLAN.asked.question,Haul.PLAN.asked.question))
 	if asks:
 		out.append(["Ask",asks])
 	shelve(out)
