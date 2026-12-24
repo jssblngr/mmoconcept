@@ -32,7 +32,7 @@ None is taken from a real person or a photograph. Number 1 of the Halflings, Dwa
 | `human_m_1` | Genial | West African, about 35 | Broad forehead, high round cheekbones, wide soft nose, full lips, close beard shadow, a warm half smile |
 | `human_m_2` | Watchful | East Asian, about 45 | Wide cheekbones over leaner cheeks, square jaw, straight nose, folded lids, first lines at eyes and brow, a mole on the chin, a low knot |
 | `human_m_3` | Weathered | A fisherman from the cold north, past 70 | Long bones, hooked nose, hooded pale eyes over bags, jowls, slack neck, long ears, age spots, wiry white brows |
-| `human_m_4` | Roguish | The man of the painting, about 35 | Broad jaw, short straight nose, thick low brows, two days' beard, an easy half smile. His hair is swept to one side until his tousled curls are made |
+| `human_m_4` | Roguish | The man of the painting, about 35 | Broad jaw, short straight nose, thick low brows, two days' beard, an easy half smile. Short brown ringlets with a lock over the brow |
 | `human_m_5` | Stalwart | From the southern islands, about 50 | Big and broad, a wide nose, heavy jaw, calm eyes, long loose black hair |
 | `halfling_m_1` | Merry | The man of the painting, about 50 | A fine big nose, deep laughing cheeks, tufted brows, russet curls |
 | `halfling_m_2` | Freckled | Ginger, not yet 25 | Freckled all over, snub nose, green eyes, ears he hasn't grown into |
@@ -86,7 +86,7 @@ None is taken from a real person or a photograph. Number 1 of the Halflings, Dwa
 
 ## Measured
 
-A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). It has about 4,480 triangles and takes away the painted head: 3,917 on the Human man, about 10,200 and 11,300 on the Halflings, whose painted curls are heavy. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
+A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). It has about 4,480 triangles and takes away the painted head: 3,916 on the Human man, about 10,200 and 11,300 on the Halflings, whose painted curls are heavy. It adds two surfaces to draw, with their own pictures, loaded only when someone wears it. **Frame time on the M1 Air is not measured.**
 
 ## What is still wrong
 

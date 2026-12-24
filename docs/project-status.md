@@ -35,7 +35,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **To judge on the Mac.** Do they belong beside the painted people? Which of the forty would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
 
-**Being made now,** each in a session of its own: the Zo woman and the Dwarf man. The Human man's 4 has been made a second time, measured against the painting, and is closer; his brows, skin and hair are being done again.
+**Being made now:** the Zo woman, in a session of her own. The Human man's 4 has been made a second time, measured against the painting, with curls of his own; his brows, tan and stubble are being done again. **The Dwarf man keeps his painted face for now.** His beard is one piece with his cheeks and jaw, so new faces for him have to come together with the beards.
 
 **Not in this step.** Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 
