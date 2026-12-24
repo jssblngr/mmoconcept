@@ -327,21 +327,22 @@ Damage a minute against an easy creature that stands still, evenly trained. Fart
 
 ### Ranks over years of play
 
-A projection, not a measurement of people. It takes the den that teaches each group best among those they win at least 60% of the time, assumes 45% of play is spent hunting, and adds up. Five hours a week is 260 hours a year. Measured again for 0.56, with every creature of the joined world.
+A projection, not a measurement of people. It takes the den that teaches each group best among those they win at least 60% of the time, assumes 45% of play is spent hunting, and adds up. Five hours a week is 260 hours a year. Measured again for 0.68.
 
 | Ranks after this many hours of play | 2 | 10 | 25 | 50 | 130 | 260 | 520 | 780 | 1,300 | 2,600 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Fighter, always alone | 55 | 100 | 135 | 183 | 289 | 388 | 507 | 594 | 722 | 947 |
-| Healer, always alone | 54 | 113 | 177 | 241 | 350 | 469 | 590 | 651 | 726 | 840 |
-| Fighter, a third alone, a third with a Healer, a third in three | 68 | 146 | 229 | 331 | 543 | 777 | 1,106 | 1,354 | 1,723 | 2,352 |
-| Healer, the same | 37 | 101 | 185 | 296 | 525 | 737 | 1,028 | 1,233 | 1,528 | 2,069 |
-| Fighter in a regular three | 73 | 166 | 288 | 427 | 707 | 1,002 | 1,402 | 1,688 | 2,106 | 2,883 |
-| Healer in a regular three | 16 | 53 | 181 | 339 | 628 | 867 | 1,199 | 1,448 | 1,837 | 2,545 |
+| Healer, always alone | 54 | 116 | 186 | 254 | 379 | 503 | 620 | 678 | 758 | 871 |
+| Fighter, a third alone, a third with a Healer, a third in three | 66 | 146 | 234 | 343 | 559 | 796 | 1,128 | 1,374 | 1,739 | 2,362 |
+| Healer, the same | 25 | 98 | 192 | 312 | 548 | 761 | 1,053 | 1,255 | 1,547 | 2,083 |
+| Fighter in a regular three | 72 | 165 | 296 | 438 | 718 | 1,014 | 1,412 | 1,696 | 2,111 | 2,885 |
+| Healer in a regular three | 16 | 49 | 185 | 353 | 639 | 878 | 1,210 | 1,458 | 1,844 | 2,549 |
 
-- **These are higher than the table before, for two reasons.** That one was older than the hive, whose redjaws teach a lot. It also walked to the middle den of each kind in the whole region, and measured the hive as 11 km away. It now goes to the eight nearest, and into the hive by its mouth.
-- **The frontier itself changes little.** Measured the same way, `main` without it gives a lone Fighter 384 and a lone Healer 473 ranks after a year, against 388 and 469 here.
-- **The first evening** brings 40 to 70 ranks near home, but only about 16 to a Healer in a regular three, who has little to mend yet.
-- **Two years at five hours a week** is about 1,030 to 1,110 ranks in mixed company. Someone always alone is near 510 as a Fighter and 590 as a Healer, so company is worth about twice as much without solo play ever stopping.
+- **These are higher than the table before 0.56, for two reasons.** That one was older than the hive, whose redjaws teach a lot. It also walked to the middle den of each kind in the whole region, and measured the hive as 11 km away. It now goes to the eight nearest, and into the hive by its mouth.
+- **What 0.68 changed is the beginning.** After ten hours a Healer in mixed company is level with where they were, and 3% ahead after a year. In the first two hours they have 25 ranks and not 37. What a Healer learns by mending after a fight is not counted here, and it is worth most in just those hours ([measured](#the-first-evening)). In 0.56 a Healer always alone had 469 after a year.
+- **The frontier itself changes little.** Measured the same way, `main` without it gives a lone Fighter 384 and a lone Healer 473 ranks after a year, against 388 and 469 with it.
+- **The first evening** brings a Fighter 55 to 70 ranks near home, and a lone Healer 54, but only about 16 to a Healer in a regular three.
+- **Two years at five hours a week** is about 1,050 to 1,130 ranks in mixed company. Someone always alone is near 510 as a Fighter and 620 as a Healer, so company is worth about twice as much without solo play ever stopping.
 - **The two paths keep pace** within about 12% in mixed company from the first fifty hours on. In a regular three the Healer trails by a fifth at fifty hours, then by 11 to 14%.
 - **The land we have lasts a group past 2,000 ranks,** thanks to the redjaw guards. A Healer always alone learns almost nothing after about 1,000.
 - **A discipline at 1,000 to 1,500 ranks** ([class web](class-web-progression.md)) would take a regular three about one to three years at five hours a week, or half that at ten. The creator [chose to keep that range](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks) and to add other sources of experience later.
