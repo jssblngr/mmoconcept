@@ -32,7 +32,7 @@ func person(vp: Node,it: Dictionary) -> Traveler:
 		vp.add_child(actor)
 		actor.dress("","","npc")
 		var size: Array = it.get("size",[1,1,1])
-		actor.scale = Vector3(size[0],size[1],size[2])
+		actor.scale = content.data("residents")[it.look].size if it.look is String else Vector3(size[0],size[1],size[2])
 	elif it.has("aboard"):
 		# "captain", "barber", or one of the seven as a man or a woman: "zo m".
 		var says: Dictionary = preload("res://content.gd").data("voyage")

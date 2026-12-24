@@ -32,9 +32,10 @@ const CAST := {
 }
 # Figures no traveller can have, so they are not in CAST, which is wardrobe.gd BODIES over again.
 # The child is the Human man's figure and clothes on a ten-year-old's bones (tools/looks/child.py).
-# clothes: whose pictures are his.
+# The heavy man is the Human man with a belly (tools/looks/belly.py). clothes: whose pictures they have.
 const OTHERS := {
 	"child_m": {"title": "Child M", "height": 1.36, "gait": [0.932, 2.126, 1.6, 4.1], "hand": 0.72, "clothes": "human_m"},
+	"heavy_m": {"title": "Heavy M", "height": 1.80, "gait": [1.264, 2.885, 1.85, 4.6], "hand": 1.00, "clothes": "human_m"},
 }
 # The arm that carries each prop. Its clips replace only that arm.
 const ARMS := {"Sword": "R", "Moonstone": "L"}

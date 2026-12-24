@@ -91,20 +91,23 @@ One troop: the same red, the same dark wool, the same helm.
 
 That is eight Knott, seven each of Humans, Alder, Halflings and Minou, six Dwarves and five Frosk, 24 women and 23 men, from 18 to past 90. No two of the 47 have the same head.
 
-### Two brothers who wait
+### Three who wait
 
 ![Chum, Tibb, and Wick and Sella for scale](brothers.jpg)
 
-They are made and not in the world yet: `chum` and `tollbrother` in residents.json, with `"waiting": true`. Where they stand and what Chum says come later.
+![Barrow, beside Tolliver, Varn and Hob](barrow.jpg)
+
+They are made and not in the world yet: `chum`, `tibb` and `carrier` in residents.json, with `"waiting": true`. Where they stand and what they say come later.
 
 | Who | Now | Why |
 | --- | --- | --- |
-| **Chum** | Human, thirty-odd, middling in everything. Hair nobody combed, stubble that never grew in evenly, a shirt that was once some colour, with ale and fish on it | The creator: "the most generic human man in existence", and "a lout, dirty, unkept, lazy". His face is the average of every people the head tools know, with next to nothing done to it |
+| **Chum** | Human, getting on for forty, middling in everything, with a belly. Greasy hair nobody cuts, flat on the side he sleeps on. Uneven stubble, dark cuffs and knees, and one long stain down his front. The gold on his cape has gone brown | The creator: "the most generic human man in existence", and "a lout, dirty, unkept, lazy". His face is the average of every people the head tools know, with next to nothing done to it |
 | **Tibb** | His brother, about ten, 1.36 m. The same face made young, the same hair combed, clean clothes mended with cloth from his own cloak | The creator: "child sized", and "he would stand out a lot". Sella sees to him |
+| **Barrow**, who drives the coach | Knott, broad, browned by the road. A straw hat, a curly beard round a smile, a mustard plaid like a coachman's, patches on both knees and dust to the shins | [Lore](../../../lore.md): he pulls the fort's supply cart and thinks the goods are passengers. Rough where Tolliver is well kept, open where he is still |
 
 **Tibb is a child and not a small man.** His head is nearly a man's size, his limbs short and slight, his shoulders narrow. He is a head taller than a Halfling, and has boots on. He stands, walks and runs. Nobody in the game sits down yet, so he can't be seen sitting.
 
-**Nobody can choose either face.** The barber doesn't have them, and no traveller can be a child.
+**Nobody can choose the brothers' faces.** The barber doesn't have them, and no traveller can be a child. Barrow has a face the barber does have.
 
 ### Aboard the Marigold
 
@@ -151,7 +154,7 @@ Open [residents.json](../../../../game/data/residents.json), find the person, ch
 | `hands`, `apron` (inside `cloth`) | The colour of a dyer's hands, and of an apron |
 | `hat` | `["straw", "b08d50", "5a3d2a"]`: `straw`, `cap`, `felt` or `circlet`, its colour and its band's. Not for a Frosk, who has eyes there |
 
-`"scars": true` is for Varn's figure (`zo_m`), `"stains": true` for a dirty Human man, `"mends": true` for him or the child. `"head": "chum"` or `"tibb"`, on `human_m` and `child_m`, takes the place of `face`.
+`"scars": true` is for Varn's figure (`zo_m`). `"stains": true` is a dirty Human man (`human_m`, `heavy_m`) or a Knott man off the road (`zo_m`). `"mends": true` is for `human_m`, `child_m` or `zo_m`. `"head": "chum"` or `"tibb"`, on `heavy_m` and `child_m`, takes the place of `face`.
 
 Whatever you leave out is as the face came. The easiest way to choose is to sit in the barber's mirror in a new game.
 
@@ -172,7 +175,7 @@ Whatever you leave out is as the face came. The easiest way to choose is to sit 
 | `fen_f` | 1 Regal · 2 Nimble · 3 Venerable · 4 Bountiful · 5 Sardonic |
 | `fen_m` | 1 Unhurried · 2 Gangly · 3 Grim · 4 Burly · 5 Furtive |
 
-Still free ashore: `human_m` 1 and 4, `human_f` 5, `elf_m` 3 and 5, `elf_f` 4, `dwarf_m` 3, `dwarf_f` 2, 4 and 5, `halfling_m` 1 and 3, `halfling_f` 5, `zo_m` 2 and 5, `thoom_f` 1, 3 and 4, `thoom_m` 3 and 5, `fen_f` 2 and 3, `fen_m` 4. The captain and the shipmates have some of them. They are in [voyage.json](../../../../game/data/voyage.json), written the same way.
+Still free ashore: `human_m` 1 and 4, `human_f` 5, `elf_m` 3 and 5, `elf_f` 4, `dwarf_m` 3, `dwarf_f` 2, 4 and 5, `halfling_m` 1 and 3, `halfling_f` 5, `zo_m` 5 (Barrow has 2), `thoom_f` 1, 3 and 4, `thoom_m` 3 and 5, `fen_f` 2 and 3, `fen_m` 4. The captain and the shipmates have some of them. They are in [voyage.json](../../../../game/data/voyage.json), written the same way.
 
 To see it without walking there: `sh tools/looks/npc_shot.sh jobs.json out.png` ([what a job may say](../../../../tools/looks/npc_shot.gd)).
 
@@ -182,6 +185,7 @@ To see it without walking there: `sh tools/looks/npc_shot.sh jobs.json out.png` 
 - **Cloth.** [cloth_masks.py](../../../../tools/looks/cloth_masks.py) says where the three cloths are on each painted figure, by place and colour. The shader keeps the painter's folds, weave, gold thread and turns of colour, and puts the dye under them. Varn's scars are painted by the same script.
 - **Under a hat** the hair draws in only down to the rim ([the nape used to be ragged](../hair/README.md#hoods-hats-and-helms)). Below it plaits, tails and beards hang as they were. It works for every hairstyle, with no new files, so a traveller could wear a hat one day: `Headgear.wear(skeleton, body, "straw", ["b08d50", "5a3d2a"])`.
 - **The child** is the Human man's figure on a ten-year-old's bones ([child.py](../../../../tools/looks/child.py)). Every bone has a length, breadth and depth of its own, and the clothes go along. The same walk and run play on them, and he shares the man's pictures.
+- **Chum's belly** is the same figure pushed out at the belt ([belly.py](../../../../tools/looks/belly.py)).
 - **The brothers' heads** come from the same tool as the barber's ([folk_m.py](../../../../tools/looks/people/folk_m.py)), one set of bones at two ages. No real person, no photograph. Their hair is cut by [hair_brothers.py](../../../../tools/looks/hair_brothers.py).
 - **Aprons** are a sheet of 264 triangles laid over the front of each figure and tucked under the belt ([aprons.py](../../../../tools/looks/aprons.py)).
 - **Smaller pictures.** Residents have the same pictures as travellers at half the size ([folk_small.py](../../../../tools/looks/folk_small.py)). Run it again if a face or a figure is made anew.

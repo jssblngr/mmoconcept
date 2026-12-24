@@ -420,12 +420,19 @@
 		"chum": {
 			"title": "Chum",
 			"waiting": true,
-			"look": {"body": "human_m", "head": "chum", "stains": true, "cloth": {"outer": "5b5546", "under": "7d735c", "third": "443e35"}}
+			"size": [1.05, 1.0, 1.05],
+			"look": {"body": "heavy_m", "head": "chum", "stains": true, "cloth": {"outer": "5b5546", "under": "7d735c", "third": "443e35"}}
 		},
-		"tollbrother": {
-			"title": "Tibb  ·  Chum’s brother",
+		"tibb": {
+			"title": "Tibb  ·  Of Pebblewick",
 			"waiting": true,
 			"look": {"body": "child_m", "head": "tibb", "mends": true, "cloth": {"outer": "46545a", "under": "8f7a5a", "third": "4b4037"}}
+		},
+		"carrier": {
+			"title": "Barrow  ·  Drives the coach",
+			"waiting": true,
+			"size": [1.06, 1.0, 1.08],
+			"look": {"body": "zo_m", "face": 2, "skin": 7, "tone": 3, "beard": 15, "stains": true, "mends": true, "cloth": {"outer": "8a6a2c", "under": "5a6468", "third": "4c4133"}, "hat": ["straw", "a98c50", "5a3d2a"]}
 		}
 	}
 }

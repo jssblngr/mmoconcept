@@ -347,30 +347,49 @@ def mottled(s, size, seed):
 
 # Who has not changed his shirt, and who has had his mended (garb.gd). Places on the Human man's figure; the child wears
 # the same picture. Red: dirt. Green: a patch of another cloth. Blue: the thread that holds it.
-SPILT = [(.012, 1.365, .040), (-.022, 1.270, .030), (.045, 1.215, .024), (-.060, 1.035, .034), (.030, .935, .046), (-.095, .880, .030)]
-PATCHES = [(-.072, .905, .030, .034, 9, "front"), (.078, .610, .030, .038, -7, "front"), (.10, 1.30, .036, .032, 12, "back")]
+SPILT = [(.004, 1.300, .058), (.012, 1.215, .062), (-.004, 1.040, .066), (.016, .945, .050)]     # one long one, from a chin to a lap
+PATCHES = {"human_m": [(-.072, .905, .030, .034, 9, "front"), (.078, .610, .030, .038, -7, "front"), (.10, 1.30, .036, .032, 12, "back")],
+           "zo_m": [(-.115, 1.085, .044, .050, 8, "front"), (.125, .720, .044, .056, -6, "front"), (-.120, .800, .040, .044, 11, "front"), (.02, 1.52, .052, .046, 14, "back"), (-.13, 1.02, .046, .044, -9, "back")]}
 
 
 def stains(s):
-    cloth = 1 - step(.25, .6, s.flesh)
+    skin = step(.25, .6, s.flesh)
     fine, wide = mottled(s, .016, 5), mottled(s, .07, 6)
     out = np.zeros((N, N))
-    for x, y, r in SPILT:
-        far = np.hypot(s.x - x, (s.y - y) * .85) / r + .55 * fine + .35 * wide
-        # Dried from the middle out, so the edge is the darkest of it.
-        out = np.maximum(out, s.front * (.42 * step(1.05, .75, far) + .30 * np.exp(-((far - .88) / .13) ** 2)))
-    hem = step(.90, .80, s.y + .03 * wide) * (s.d["leg"] < .6) * .45
-    wiped = np.exp(-((np.abs(s.x) - .135) / .035) ** 2 - ((s.y - .985) / .075) ** 2) * step(-.35, .45, fine) * .62
-    knees = np.exp(-((s.y - .535) / .055) ** 2) * s.front * step(-.4, .5, fine + .4 * wide) * .60
-    mud = step(.30, .06, s.y + .09 * wide) * step(-.55, .25, fine) * .80
-    neck = step(1.45, 1.52, s.y) * step(-.3, .6, fine) * .30
-    dull = .16 * step(-.5, .7, wide)
-    return np.stack([np.clip(np.maximum.reduce([out, hem * step(-.5, .5, fine), wiped, knees, mud, neck]) + dull, 0, 1) * cloth, out * 0, out * 0], 2)
+    # What went down his front ran together and dried. It is darkest at its edge.
+    far = np.min([np.hypot(s.x - x, (s.y - y) * .72) / r for x, y, r in SPILT], 0) + .22 * fine + .30 * wide
+    out = np.maximum(out, s.front * (s.d["arm"] < .4) * (.66 * step(1.08, .74, far) + .22 * np.exp(-((far - .92) / .11) ** 2)))
+    hem = step(.93, .80, s.y + .03 * wide) * (s.d["leg"] < .6) * .55
+    wiped = np.exp(-((np.abs(s.x) - .135) / .040) ** 2 - ((s.y - .985) / .080) ** 2) * .70
+    cuffs = step(.45, .65, s.d["arm"]) * step(1.13, 1.03, s.y) * .80
+    knees = np.exp(-((s.y - .555) / .065) ** 2) * s.front * .85
+    mud = step(.34, .06, s.y + .09 * wide) * step(-.75, .15, fine) * .85
+    neck = step(1.42, 1.53, s.y) * .45
+    dull = .24 + .14 * wide
+    cloth = np.clip(np.maximum.reduce([out, hem, wiped, cuffs, knees, mud, neck]) + dull, 0, 1)
+    # Nothing on him shines: the gold thread and the brooch have gone brown.
+    gold = np.maximum(step(16, 26, s.C) * step(24, 36, s.L) * (s.y > 1.12) * (np.maximum(step(.3, .6, s.d["drape"]), (s.y > 1.20) & (np.abs(s.x) > .055))), s.disc(-.115, 1.488, .034))
+    cloth = np.maximum(cloth, ndimage.gaussian_filter(gold.astype(float), 1.2) * 1.0)
+    hands = s.d["hand"] * (.34 + .30 * step(-.3, .5, fine + .5 * wide))
+    return np.stack([cloth * (1 - skin) + hands * skin, out * 0, out * 0], 2)
+
+
+def road(s):
+    """The dust and mud of one road, every day, and where the shafts of a cart have rubbed."""
+    fine, wide = mottled(s, .020, 5), mottled(s, .085, 6)
+    mud = step(.62, .10, s.y + .13 * wide) * step(-.85, .20, fine) * .85
+    hem = step(1.13, .95, s.y + .05 * wide) * (s.d["leg"] < .7) * step(-.7, .5, fine) * .50
+    rubbed = np.exp(-((np.abs(s.x) - .175) / .035) ** 2 - ((s.y - 1.13) / .07) ** 2) * .55
+    dull = .12 + .16 * step(-.4, .8, wide)
+    skin = step(.25, .6, s.flesh)
+    cloth = np.clip(np.maximum.reduce([mud, hem, rubbed]) + dull, 0, 1) * (1 - skin)
+    hands = s.d["hand"] * (.22 + .25 * step(-.3, .5, fine)) * skin
+    return np.stack([cloth + hands, cloth * 0, cloth * 0], 2)
 
 
 def mends(s):
     patch, thread = np.zeros((N, N)), np.zeros((N, N))
-    for x, y, w, h, lean, side in PATCHES:
+    for x, y, w, h, lean, side in PATCHES[s.body]:
         a = np.radians(lean)
         u, v = (s.x if side == "front" else -s.x) - x, s.y - y
         u, v = u * np.cos(a) + v * np.sin(a), v * np.cos(a) - u * np.sin(a)
@@ -382,7 +401,7 @@ def mends(s):
     return np.stack([patch * 0, patch, thread], 2)
 
 
-WORN = {"human_m": {"stains": stains, "mends": mends}}
+WORN = {"human_m": {"stains": stains, "mends": mends}, "zo_m": {"stains": road, "mends": mends}}
 RULES = {f.__name__: f for f in [human_m, human_f, elf_m, elf_f, dwarf_m, dwarf_f, halfling_m, halfling_f,
                                  zo_m, zo_f, thoom_m, thoom_f, fen_m, fen_f]}
 
