@@ -142,6 +142,7 @@ func passage(c: Conn):
 	await wait(func(): return c.of(Protocol.S_VOYAGE).size()>0)
 	var berth: Dictionary = c.of(Protocol.S_VOYAGE).back()
 	check(berth.name=="Ember" and berth.voyage=={"stage":0,"sex":"","people":"","rats":0},"a new traveler starts at sea")
+	check(berth.get("hour") is float and berth.hour>=0 and berth.hour<24 and berth.get("moon") is float,"and is told the hour ashore, for when they land")
 	await create_timer(.4).timeout
 	check(c.of(Protocol.S_ENTERED).is_empty() and c.of(Protocol.S_SNAPSHOT).is_empty(),"and is told nothing of the world")
 	# Neither nobody, nor the hood, nor something else.

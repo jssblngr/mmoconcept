@@ -30,8 +30,9 @@ const S_ENTERED := 108
 const S_MURMUR := 109
 # What is being done nearby (making/hands.gd): works in sight and one's own.
 const S_WORK := 110
-# This traveller is still at sea (0.58): {name, voyage}. The passage is played on
-# their own machine; "passage" messages say how far they are and "land" ends it.
+# This traveller is still at sea (0.58): {name, voyage, hour, moon}. The passage is
+# played on their own machine; "passage" messages say how far they are and "land"
+# ends it. The hour is the world's, which is what they wake to in port.
 const S_VOYAGE := 111
 
 const CH_RELIABLE := 0

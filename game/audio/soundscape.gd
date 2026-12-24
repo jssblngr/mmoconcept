@@ -317,10 +317,12 @@ static func gains_for(z: Dictionary) -> Dictionary:
 func bed_gains(p: Vector2) -> Dictionary:
 	return muffled(gains_for(zones(p)))
 
-# Under rock the open country is left at the mouth.
+# Under rock the open country is left at the mouth, and most of the sea on deck.
 func muffled(gains: Dictionary) -> Dictionary:
 	for id in gains:
 		gains[id] *= 1.0-.9*under_rock()
+		if coast.voyage and coast.voyage.ship:
+			gains[id] *= 1.0-.65*coast.voyage.ship.closed
 	return gains
 
 # How much rock is over the listener, 0 to 1.

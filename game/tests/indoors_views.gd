@@ -1,12 +1,12 @@
-# 0.58: renders of the tavern from inside, for review. Not a pass/fail suite.
+# 0.58: renders of walk-in houses from inside, for review. Not a pass/fail suite.
 # xvfb-run -a -s "-screen 0 1280x720x24" godot --path game --rendering-driver opengl3 \
 #   -s tests/indoors_views.gd -- out=/tmp/indoors noon:0:12:14 door:-4.5:12:14:0:1
-# Each shot is name:metres:hour:moon[:zoom[:view[:aside]]]. The metres are along
-# the aisle from the middle of the room, less than nothing toward the south door.
-# at=cedarhearth or at=rostock goes to one of the other two; torch lights one.
+# Each shot is name:metres:hour:moon[:zoom[:view[:aside[:floor]]]]. The metres are
+# north from the middle of the room, less than nothing toward the south door.
+# at=cedarhearth, at=rostock or at=mayor goes to another house; torch lights one.
 extends SceneTree
 
-const TAVERNS := {"pebblewick":[Vector2(1474,3978),15.0],"cedarhearth":[Vector2(3847.5,6751),-6.0],"rostock":[Vector2(5498,4207),-8.0]}
+const HOUSES := {"mayor":[Vector2(1424,3982),0.0],"pebblewick":[Vector2(1474,3978),15.0],"cedarhearth":[Vector2(3847.5,6751),-6.0],"rostock":[Vector2(5498,4207),-8.0]}
 
 func _initialize():
 	run.call_deferred()
@@ -18,14 +18,14 @@ func run():
 	var size := Vector2i(1280,720)
 	var bare := false
 	var torch := false
-	var tavern: Array = TAVERNS.pebblewick
+	var house_at: Array = HOUSES.pebblewick
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("out="):
 			out = arg.trim_prefix("out=")
 		elif arg.begins_with("wide="):
 			size = Vector2i(int(arg.trim_prefix("wide=")),int(arg.trim_prefix("wide="))*9/16)
 		elif arg.begins_with("at="):
-			tavern = TAVERNS[arg.trim_prefix("at=")]
+			house_at = HOUSES[arg.trim_prefix("at=")]
 		elif arg=="bare":
 			bare = true
 		elif arg=="torch":
@@ -45,12 +45,13 @@ func run():
 	if torch:
 		scene.book.worn.Left = "torch"
 		scene.refresh()
-	var north := Vector2(sin(deg_to_rad(tavern[1])),cos(deg_to_rad(tavern[1])))
+	var north := Vector2(sin(deg_to_rad(house_at[1])),cos(deg_to_rad(house_at[1])))
 	for shot in shots:
 		var aside: float = float(shot[6]) if shot.size()>6 else 0.0
-		var at: Vector2 = tavern[0]+north*float(shot[1])+Vector2(north.y,-north.x)*aside
+		var at: Vector2 = house_at[0]+north*float(shot[1])+Vector2(north.y,-north.x)*aside
 		scene.motion.point = at
 		scene.motion.velocity = Vector2.ZERO
+		scene.motion.storey = int(shot[7]) if shot.size()>7 else 0
 		scene.motion.ensure_at(at)
 		scene.stream.update(at,false)
 		scene.clock.hour = float(shot[2])

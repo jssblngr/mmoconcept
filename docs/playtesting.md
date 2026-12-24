@@ -1337,9 +1337,49 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
-## Inside the tavern
+## Inside, the outside is hidden
 
-**Change.** From inside a tavern the street is hidden, and daylight falls in at its doors and windows. Clients only. [Status](project-status.md#inside-the-tavern-the-street-is-hidden--24-december) · [How it works](workshop.md#indoors).
+**Change.** From inside a tavern, the mayor's house or the Marigold nothing outside is seen, and daylight falls in at the windows. A sunset before bed aboard, and newcomers land at the world's own hour. [Status](project-status.md#inside-the-outside-is-hidden--24-december) · [How it works](workshop.md#indoors).
+
+### The mayor's house and the Marigold
+
+**Linux, Godot 4.7.2, isolated saves, on 0.58.1.** The runs of the trial after its merge serve as the "before".
+
+| Suite | Result |
+| --- | --- |
+| route, combat, traveler, hunt, replay, settlement, respawn, tavern, mayors_house, night, hearths, folk, leaks, outlook, care, chunking, landscape, doorway, content, workshop, facing, blows, group, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh`, accounts, sharing | Pass before and after |
+| system, wire, water, select, chat | Pass after |
+| `tests/indoors.gd` | Pass, with the mayor's house added: the hall closes in as the tavern does, nothing opens on the stairs or in the cellar, each floor has only its own windows, the cellar none, and the garden is put away and brought back |
+| `tests/voyage.gd` | Pass, with the crossing added: no sea from below, the dark lifts by degrees up the stair, the day passes in the hold, the sunset is found from any view, ends by itself or by **E** or **Esc**, and gives everything back. Lanterns at night. No line promises an hour of landing |
+| smooth | Failed once, with one held frame, while other tests kept all four cores busy. It measures real frame timing. Passed twice by itself |
+
+With seven of these rules broken on purpose in a copy, 14 checks fail in the voyage suite and 7 in the indoors one.
+
+**A real client and a real server,** three crossings from bunk to pier: the server's clock held at 22:30, moved on by seven hours, and left alone. The newcomer woke to the server's hour each time, within the seconds that had passed.
+
+**Cost on this Linux container,** drawing in software at 1280 × 720, before and after:
+
+| Where | Draw calls | Median frame, ms |
+| --- | --- | --- |
+| Mayor's hall | 147, 68 | 2,084, 2,089 |
+| Cellar | 151, 72 | 2,086, 1,978 |
+| Study | 151, 76 | 2,187, 2,220 |
+| The mess aboard | 210, 213 | 2,209, 2,266 |
+| On deck | 87, 95 | 2,042, 1,910 |
+| At the sunset | new, 169 | new, 1,377 |
+
+Fewer draws come from putting away what stands outside. The times say little here: almost all of each is spent filling the screen in software.
+
+**Looked at in real renders** (software drawing, not the Mac): all three floors of the mayor's house by day and two of them at night, on both stairs and at the door, cabin, mess, barber's and hold, the companion stair step by step, the deck by day, at dusk and at 1:00 in port, the sunset at five moments and from all three views, and the films linked from the status page.
+
+**Found on the way and fixed.**
+- The ship's deck lanterns never lit. The code asked for a value the light does not have.
+- A strip of grass showed over the top of the cellar's far walls.
+- Half way up the companion stair a dim room cut straight to a deck in the sun. Both sides of the change are now dark but for the traveller.
+
+**Needs the Mac.** The [route](project-status.md#inside-the-outside-is-hidden--24-december). Sound was only checked for being asked for, never heard.
+
+### The taverns, first
 
 **Linux, Godot 4.7.2, isolated saves.**
 
@@ -1360,7 +1400,7 @@ The table above is from 0.58.0. After merging 0.58.1 from `main`, all of these s
 
 **Found on the way, not changed.** At Cedarhearth and Fort Rostock the tavern stands level with the ground, so grass covers its floorboards. It did before this change too.
 
-**Needs the Mac.** The [route](project-status.md#inside-the-tavern-the-street-is-hidden--24-december). Whether it feels cosy or cramped, whether running through blinks, and the frame rate in the doorway and inside.
+**Needs the Mac.** Whether it feels cosy or cramped, whether running through blinks, and the frame rate in the doorway and inside.
 
 ## 0.58.1 · Woods without a ruler
 

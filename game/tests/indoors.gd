@@ -1,13 +1,14 @@
 extends SceneTree
 
-# 0.58: inside the tavern the street is hidden, daylight comes in at the doors
-# and windows, and nothing of it is left once outside. How it looks still needs
+# 0.58: inside the tavern and the mayor's house the street is hidden, daylight
+# comes in at the doors and windows, and nothing of it is left once outside. How it looks still needs
 # eyes (tests/indoors_views.gd); this keeps the rules it goes by.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/indoors.gd
 const CENTER := Vector2(1474,3978)
 const NORTH := Vector2(.258819,.965926)
 const EAST := Vector2(.965926,-.258819)
 const WALL := 2.76*1.65
+const MAYOR := Vector2(1424,3982)
 const RUN := 6.5/60          # metres in a frame at a full run
 const Map = preload("res://world/map.gd")
 var failures := 0
@@ -59,6 +60,7 @@ func run():
 	street()
 	light()
 	others()
+	upstairs()
 	await leaving()
 	scene.queue_free()
 	await process_frame
@@ -160,6 +162,62 @@ func others():
 	person.place = CENTER-EAST*3
 	check(scene.nearby_resident()==id,"but to someone in the room they do")
 	person.place = home
+
+# The mayor's house has a cellar, a hall and a study. From the cellar the garden
+# used to show all round, level with the floor, and the house seemed to slide.
+func upstairs():
+	var tavern = house
+	var found: Array = scene.stream.shown[Map.key_at(MAYOR)].find_children("MayorsHouse","Node3D",true,false)
+	check(found.size()==1,"the mayor's house stands there")
+	house = found[0]
+	house.set_process(false)
+	var on := func(p: Vector2,storey:=0):
+		scene.motion.storey = storey
+		stand(MAYOR+p)
+		# The other house lets go of the street.
+		tavern._process(1.0)
+	var lit := func() -> Array: return Array(house.roofing.material_override.get_shader_parameter("window_at")).slice(0,house.roofing.material_override.get_shader_parameter("windows"))
+	on.call(Vector2(0,-12))
+	check(house.amount==0 and scene.stream.house==null,"nothing hidden from the garden path")
+	var last := 0.0
+	var steepest := 0.0
+	for i in int(12/RUN):
+		stand(MAYOR+Vector2(0,-12+i*RUN),false)
+		check(house.amount>=last-.0001,"the hall only closes in on the way in")
+		steepest = maxf(steepest,house.amount-last)
+		last = house.amount
+	check(last==1.0 and steepest<.06,"smoothly, at a run (%.3f a frame)" % steepest)
+	check(not scene.stream.hides(MAYOR+Vector2(0,-8.5)) and scene.stream.hides(MAYOR+Vector2(9,0)),"with the doorstep in sight, and no garden")
+	on.call(Vector2(0,0))
+	var hall: Array = lit.call()
+	check(hall.size()>=8 and hall.all(func(w): return w.y<3.2),"the hall's own windows light it (%d)" % hall.size())
+	check(house.curtain.material_override.get_shader_parameter("whole")==0.0,"and nothing hides the hall itself")
+	# Down the stair on foot, and it never opens on the way.
+	var darkest := 0.0
+	for i in 40:
+		stand(MAYOR+Vector2(4.7,-2.5+i*.1),false)
+		check(house.amount==1.0,"nothing opens on the stair")
+		darkest = maxf(darkest,house.curtain.material_override.get_shader_parameter("whole"))
+	check(darkest>.95,"where it is dark as one floor gives way to the next (%.2f)" % darkest)
+	on.call(Vector2(0,2),-1)
+	check(house.amount==1.0 and scene.stream.house==house,"nor in the cellar")
+	check(lit.call().is_empty() and house.lid.visible and house.shafts.mesh==null,"where no daylight comes")
+	check(scene.stream.hides(MAYOR+Vector2(0,-8.5)),"and the doorstep is out of sight as well")
+	on.call(Vector2(0,-6.4),-1)
+	check(house.amount==1.0,"even right under the door")
+	on.call(Vector2(0,-1),1)
+	var study: Array = lit.call()
+	check(house.amount==1.0 and study.size()>=8 and study.all(func(w): return w.y>3.2) and not house.lid.visible,"the study has its own windows (%d)" % study.size())
+	check(study.size()+hall.size()==house.panes()[0].size(),"and between them that is all there are")
+	var garden: Array = house.put_away.filter(func(t): return t!=house)
+	check(garden.size()>3 and garden.all(func(t): return not t.visible),"what stands in the garden is put away (%d)" % garden.size())
+	on.call(Vector2(0,-14))
+	check(house.amount==0 and not house.curtain.visible and not house.roofing.visible and scene.stream.house==null,"and outside nothing is left of it")
+	check(garden.all(func(t): return t.visible) and house.put_away.is_empty(),"and the garden is back")
+	on.call(Vector2(0,10))
+	check(house.amount==0,"nothing hidden behind it")
+	house.set_process(true)
+	house = tavern
 
 func leaving():
 	# The ground it stands on may be freed with the traveller still counted in it.

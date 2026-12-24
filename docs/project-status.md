@@ -2,37 +2,50 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## Inside the tavern, the street is hidden · 24 December
+## Inside, the outside is hidden · 24 December
 
-**Creator direction.** "You can't see outside when you enter a building. There should be light that enters from windows, but the outside should be blocked. Just like when you enter a cave, with a smooth transition." Asked to try it on the tavern first.
+**Creator direction.** "You can't see outside when you enter a building. There should be light that enters from windows, but the outside should be blocked. Just like when you enter a cave, with a smooth transition." The tavern came first. Then: "do both the mayors house and then boat together next", with a sunset before bed, and nobody aboard saying what time of day it will be on landing, because the arrival is at the server's hour.
 
-**A trial on the branch `claude/gifted-keller-m4knbi`, not on `main`.** It has everything in 0.58.1 from `main` and the same version and protocol. Only what a player sees changes, so it plays with any other 0.58.1 and the server needs no update.
+**A trial on the branch `claude/gifted-keller-m4knbi`, not on `main`.** It has everything in 0.58.1 from `main` and the same version and protocol, so it plays with any other 0.58.1. **The host needs the update too** for newcomers to land at the world's own hour. With an older host they land at the hour on their own computer's clock, which is normally the same.
 
-| Noon | Full moon |
+| First steps on deck | The end of the day |
 | --- | --- |
-| ![Noon](art/indoors/noon.jpg) | ![Full moon](art/indoors/moon.jpg) |
-| **In the doorway** | **Before** |
-| ![Doorway](art/indoors/doorway.jpg) | ![Before](art/indoors/before.jpg) |
+| ![On deck](art/indoors/deck.jpg) | ![Sunset](art/indoors/sunset.jpg) |
+| **The mayor's cellar** | **Before: the garden round the cellar** |
+| ![Cellar](art/indoors/cellar.jpg) | ![Before](art/indoors/cellar_before.jpg) |
 
-[Film: walking in and out](art/indoors/walk.mp4), eight seconds.
+Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar](art/indoors/cellar.mp4) · [in and out of the tavern](art/indoors/walk.mp4).
 
-- **The street closes in as you walk through the door** and opens again as you leave. It follows your feet, not a clock: stop in the doorway and it stops too.
-- **A few steps of the street stay in sight at each door,** so you can see the way out and whoever is in it. Everyone else out there is hidden, along with their names. You can still hear creatures, and chat still reaches the log. You can't talk to a villager through the wall.
-- **Daylight falls in where the tavern has windows:** six dormers and a round one in each gable, all high up. Each lays a small lit window on the floor that moves with the hour. The moon does the same.
-- **The hearth and candles burn at noon** for whoever is inside.
-- **The house keeps its shadow** when its roof lifts. It used to vanish.
-- All three taverns have it: Pebblewick, Cedarhearth and Fort Rostock. The mayor's house and the Marigold are as they were.
+**The mayor's house**
+- **The garden is hidden on all three floors.** In the cellar it used to show all round, level with the floor, which is why the house seemed to slide.
+- **The street closes in at the door only.** Going up or down stairs never opens it again. Half way, where one floor gives way to the next, only you are lit, so the change no longer jumps.
+- **The hall and the study each get daylight from their own windows.** The cellar gets none, and its lanterns burn by day.
+- **Whatever stands outside is taken away once the dark is whole,** in the taverns as well. Trees and lamp posts used to stand against it as black shapes.
 
-**Mac playtest route (about 5 minutes, solo).** **F3** shows position and frame rate.
+**The Marigold**
+- **Nobody below sees the sea.** Daylight comes in at the portholes and slides about the floor as she rolls. Her timbers creak, and the surf is quieter than on deck.
+- **The sea comes up with the light over the last steps of the stair,** just after the barber takes the hood down. The camera stands back a little, unless you have set the zoom yourself.
+- **The day passes while you hunt the rats.** You come up to a low sun.
+- **Before bed the captain has you look at the sunset,** about 17 seconds, with the first of the islands off the bow. Click, **E** or **Esc** ends it early. Leaving in the middle loses nothing but the view.
+- **You land at the world's hour, day or night.** Online it was always 10:00 before. The captain, the barber and the others no longer promise a time. Asked when you'll land, the captain says "Noon or midnight, the plank's the same width."
+- **Her deck lanterns light at night.** They never had. Nobody saw it, because everyone came in by day.
+- She now sails a little further north, where the sunset has open water beside it and land off the bow.
+
+**The taverns** are as before: a few steps of street show at each door, daylight falls in at the dormers, and the hearth and candles burn for whoever is inside.
+
+**Mac playtest route (about 12 minutes, solo).** **F3** shows position and frame rate.
 1. In GitHub Desktop fetch, then choose the branch `claude/gifted-keller-m4knbi`. Open Godot, let the import finish and press **F5**.
-2. Go to the tavern at (1474, 3978). Walk in slowly from the south. Stop in the doorway, turn back, go in again.
-3. Run straight through and out of the other door. Is the dark a comfort or a blink?
-4. Stand in the middle and press **T** a few times. Watch the light cross the floor, then look at night.
-5. Note the frame rate in the street, in the doorway and inside.
+2. **The mayor's house** at (1424, 3982). Walk in from the south, go down to the cellar, then up to the study. Does the house still seem to move?
+3. Press **N** to sail again. It doesn't touch your purse. Play it through from the bunk, or press **N** aboard to skip to the next part.
+4. Below deck: can you tell you're at sea before you've seen it?
+5. Climb to the deck slowly the first time. Is it a moment?
+6. Clear the rats, report to the captain, press *Thank you, Captain* and watch. Too long, too short, or right?
+7. Sleep, and go ashore. Note the hour. Try it again with the clock at night (**T** ashore moves it on).
+8. Note the frame rate in the cellar, in the mess and at the sunset.
 
-**To judge.** Cosy or cramped? Is the dark too dark? Do you miss seeing the street? Should more or less of it show at the doors? If it feels right, the mayor's house and its cellar are next. Ideas for the ship are in the [decisions](decisions.md#inside-the-street-is-hidden).
+**To judge.** Is it too dark below deck? Is the light on the floor enough of a sign of the sea? Do the captain's four lines suit the captain? The picture shown while they sleep still has a golden evening in it, whatever hour they wake to. Is arriving at midnight a good first look at Pebblewick, or should new travellers be spared it?
 
-**Not tested here.** How it feels, and the M1 Air's frame rate. [Why](decisions.md#inside-the-street-is-hidden) · [How it works](workshop.md#indoors) · [Checks](playtesting.md#inside-the-tavern)
+**Not tested here.** How any of it feels or sounds, and the M1 Air's frame rate. [Why](decisions.md#inside-the-outside-is-hidden) · [How it works](workshop.md#indoors) · [Checks](playtesting.md#inside-the-outside-is-hidden)
 
 ## 0.58.1 · Woods without a ruler · 24 December
 

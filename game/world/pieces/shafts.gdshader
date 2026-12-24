@@ -6,13 +6,14 @@ render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabl
 uniform vec2 inside;       // half the room
 uniform float amount = 0.;
 uniform float gain = .2;
+uniform vec2 sway = vec2(0.);
 global uniform vec3 air_toward;
 global uniform vec3 air_lamp;
 varying vec3 at;
 varying float strength;
 
 void vertex() {
-	vec3 way = -normalize(inverse(mat3(MODEL_MATRIX)) * air_toward);
+	vec3 way = -normalize(inverse(mat3(MODEL_MATRIX)) * air_toward + vec3(sway.x, 0., sway.y));
 	bool side = UV2.y > .5;
 	vec3 inward = side ? vec3(-sign(VERTEX.x), 0., 0.) : vec3(0., 0., -sign(VERTEX.z));
 	float faces = dot(way, inward);

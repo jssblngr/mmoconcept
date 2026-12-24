@@ -694,7 +694,7 @@ func enter(s: Session,who: String):
 		s.passenger = newcomer
 		s.gate_tick = world.tick
 		log_line("Aboard %s (%s) #%d" % [who,s.account.name,s.peer])
-		send(s.peer,Protocol.S_VOYAGE,{"name":who,"voyage":newcomer.book.voyage})
+		send(s.peer,Protocol.S_VOYAGE,{"name":who,"voyage":newcomer.book.voyage,"hour":world.clock.hour,"moon":world.clock.moon})
 		return
 	if by_character.size()>=settings.values.max_players:
 		send(s.peer,Protocol.S_NOTICE,["enter","The world is full right now. Try again soon."])

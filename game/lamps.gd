@@ -377,7 +377,9 @@ func burning(lit: float) -> float:
 	return smoothstep(lit,lit+.14,dark) if lit>0 else 1.0
 
 func choose(point: Vector3):
-	var ranked := places.filter(func(p): return p.at.distance_to(point)<NEAR and (not p.get("within",false) or housed>0 and is_same(p.prop,house)) and (p.get("under",false) or housed>0 and is_same(p.get("prop"),house) or (burning(p.lit) if p.lit>0 else maxf(dark,p.look[5]))>.01))
+	# Nor do the lamps of the street shine in through the walls.
+	var shut: bool = housed>.98 and is_instance_valid(house)
+	var ranked := places.filter(func(p): return p.at.distance_to(point)<NEAR and not (shut and p.has("prop") and not is_same(p.prop,house) and not house.holds(p.at)) and (not p.get("within",false) or housed>0 and is_same(p.prop,house)) and (p.get("under",false) or housed>0 and is_same(p.get("prop"),house) or (burning(p.lit) if p.lit>0 else maxf(dark,p.look[5]))>.01))
 	ranked.append_array(carried.filter(func(p): return not p.own and p.at.distance_to(point)<NEAR))
 	ranked.sort_custom(func(a,b): return a.at.distance_squared_to(point)<b.at.distance_squared_to(point))
 	ranked = carried.filter(func(p): return p.own)+ranked

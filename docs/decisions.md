@@ -764,9 +764,9 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 3. The Queen's timer starts afresh when the server restarts, so she is always there after one. Should it be remembered?
 4. ~~Which redjaws give way, the hive's or the Open Frontier's?~~ Settled on 23 December with the plan for [0.56](#056--one-world): the hive's nine castes and their behaviour stay, in the frontier's modelled bodies.
 
-## Inside, the street is hidden
+## Inside, the outside is hidden
 
-**Creator direction (24 December).** Nobody inside a building should see outside. Light comes in at the windows, and the change is smooth, as at the cave. This replaces the tavern's earlier rule that the street stays visible through both exits. The tavern is the trial.
+**Creator direction (24 December).** Nobody inside a building should see outside. Light comes in at the windows, and the change is smooth, as at the cave. This replaces the tavern's earlier rule that the street stays visible through both exits. The tavern was the trial.
 
 **Choices made in answering it (prototype tuning).**
 
@@ -779,9 +779,23 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 
 **Where it came from (creator, 24 December).** A playtester thought the building moved while in its basement. It was the perspective: the street stays drawn around the cellar at its own height. The creator likes losing sight of the surroundings for its own sake, for being "immersed inside the building", and wants buildings made this way from now on. It also spares a large, castle-like building the question of how the ground shows above or below its floors.
 
-**To decide.** Whether losing sight of the street is worth it when a friend waits outside or something follows you. The mayor's house, which has the cellar, is the natural next one. Houses with floors have not been tried.
+**To decide.** Whether losing sight of the street is worth it when a friend waits outside or something follows you.
 
-**Ideas for the Marigold (creator's, not built).** Hide the sea below deck, so that stepping out on deck the first time is a moment of its own. Before the traveller is sent to bed, have them look out at a sunset on the horizon. As things stand they first come on deck at 10:00, just after the barber takes the hood down, and report to the captain at 12:36. Two things to settle: a newcomer must still know they are at sea before then (sound, sway, light through the portholes), and the hour would have to pass while they are in the hold. The low outlook camera already shows a sunset from the bluffs ashore ([picture](art/alive/viewpoint-sunset.jpg)). It has not been tried aboard.
+**The mayor's house and the Marigold (creator, 24 December).** "Do both the mayors house and then boat together next." The boat was the creator's idea: hide the sea below, so that stepping out on deck the first time gives "a bit of a 'wow' moment", and have the traveller look out at a sunset before they are sent back to bed.
+
+**Nobody aboard says when they will land (creator).** The crossing may be scripted, but the arrival is at the server's hour, so the captain "shouldn't estimate when we arrive what the time will look like". `tests/voyage.gd` looks for such promises in everything said aboard.
+
+**Choices made in answering it (prototype tuning).**
+
+- **On stairs the dark follows the climb, not a timer.** Half way up, where one floor gives way to the next, only the traveller is lit. On the ship the deck and the sea then come up together over the last steps.
+- **They still know they are at sea.** The view rolls a little more below than on deck, the light from the portholes slides about the floor, timbers creak.
+- **The day passes in the hold,** where there is no daylight to see it by. The captain says so.
+- **The sunset is not a stage of the crossing.** By the time it plays, the save already says they are off to bed. The server has nothing new to check, and leaving in the middle loses only the view.
+- **The camera is taken for the sunset, and only then.** It is the outlook camera from the bluffs, turned to the sun from any of the three views. Any key that closes a window gives it back.
+- **The first land shows off the bow at the sunset.** The ship was moved some 50 m north for it. From the old spot the edge of the world's tiles showed on the water.
+- **Newcomers may now land at night.** That follows from landing at the server's hour. The deck lanterns and the pier's lights meet them.
+
+**To decide.** Whether a first landing at midnight is worth having. If not, the gentlest fix is more light on the pier, not another clock.
 
 ## Blows that land
 

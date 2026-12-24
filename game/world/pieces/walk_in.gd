@@ -16,8 +16,8 @@ var opened := false
 var extent: Vector2
 var roof_height: float
 
-# Indoors (0.58, tried on the tavern first). A house that names its doors hides
-# the street from whoever is inside. It goes by where they stand and not by a
+# Indoors (0.58). A house that names its doors hides the street from whoever is
+# inside, and every house to come should. It goes by where they stand and not by a
 # clock: the dark closes in over a few metres round the doorway, holds still
 # when they do, and opens again if they turn back. Around each door a few
 # steps of the street stay in sight, so the way out and whoever is in it show.
@@ -27,14 +27,21 @@ var roof_height: float
 # light falls in moves with the hour and falls on people as on the floor.
 const Lamps = preload("res://lamps.gd")
 const NEAR_DOOR := [-1.5,2.4]     # metres in from the door: still outside, all inside
+const VIEW := 40.0                # metres round the house that the eye can take in
 const STREET := [1.3,3.2]         # metres of street round a door: clear, and gone
-const LOW := 3.0                  # awnings under this do not shade the doors
 var doors := []                   # both ends of each doorway, in our own metres
+# The rest is for a house to set before prepare(), in its own metres too.
+var low := 3.0                    # awnings under this do not shade the doors
+var lintel := 1.62                # how high a doorway is
+var bar := .035                   # half the thickness of a glazing bar
+var thick := Vector3(.22,.14,3.6) # from the model's walls out to the room's, up to a height
 var unit := 1.0                   # and how many of the world's go to one of them
 var amount := 0.0                 # how far the street is hidden, 0 to 1
 var curtain: MeshInstance3D
 var roofing: MeshInstance3D
 var shafts: MeshInstance3D
+var storey_lit := -99             # whose windows the light comes in at
+var put_away := []                # what stood outside, and in the way
 
 func prepare(half: Vector2, height: float):
 	extent = half
@@ -102,19 +109,17 @@ func _process(dt: float):
 
 func enclose():
 	unit = global_basis.x.length()
-	var windows := panes()
 	var to_house := Projection(global_transform.affine_inverse())
 	roofing = MeshInstance3D.new()
 	roofing.name = "_Roofing"
 	roofing.mesh = shell.mesh
 	roofing.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	roofing.material_override = made("res://world/pieces/roofing.gdshader",{"window_at":windows[0],"window_size":windows[1],"windows":windows[0].size(),"doors":ends(),"door_count":doors.size(),"low":LOW,"inside":extent})
+	roofing.material_override = made("res://world/pieces/roofing.gdshader",{"doors":ends(),"low":low,"lintel":lintel,"bar":bar,"thick":thick,"inside":extent})
 	shell.get_parent().add_child(roofing)
 	roofing.global_transform = shell.global_transform
 	roofing.visible = false
 	shafts = MeshInstance3D.new()
 	shafts.name = "_Shafts"
-	shafts.mesh = shaft_mesh(windows)
 	shafts.material_override = made("res://world/pieces/shafts.gdshader",{"inside":extent})
 	shafts.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	shafts.custom_aabb = AABB(Vector3(-extent.x-1,0,-extent.y-1),Vector3(extent.x*2+2,roof_height+3,extent.y*2+2))
@@ -131,6 +136,29 @@ func enclose():
 	curtain.material_override.render_priority = 127
 	curtain.visible = false
 	add_child(curtain)
+	light_from(0)
+
+# Between which heights a floor's windows are.
+func band(_storey: int) -> Vector2:
+	return Vector2(-INF,INF)
+
+# Only the windows and doors of the floor one is on let the light in.
+func light_from(storey: int):
+	if storey==storey_lit:
+		return
+	storey_lit = storey
+	var bottom := band(storey).x
+	var top := band(storey).y
+	var windows := panes(bottom,top)
+	var look: ShaderMaterial = roofing.material_override
+	look.set_shader_parameter("window_at",windows[0])
+	look.set_shader_parameter("window_size",windows[1])
+	look.set_shader_parameter("windows",windows[0].size())
+	look.set_shader_parameter("door_count",doors.size() if storey==0 else 0)
+	# The beams fall to their own floor.
+	shafts.position.y = bottom if is_finite(bottom) else 0.0
+	curtain.material_override.set_shader_parameter("base",shafts.position.y)
+	shafts.mesh = shaft_mesh(windows,shafts.position.y)
 
 static func made(path: String,values: Dictionary) -> ShaderMaterial:
 	var look := ShaderMaterial.new()
@@ -148,10 +176,12 @@ func ends() -> PackedVector4Array:
 # The glass of the model's own windows, as lamps.gd lights it from outside:
 # the middle of each, with 1 for one that faces east or west; then half its
 # width, how far it goes down and up, and whether it is round.
-func panes() -> Array:
+func panes(bottom:=-INF,top:=INF) -> Array:
 	var at := PackedVector4Array()
 	var size := PackedVector4Array()
 	for pane in Lamps.KINDS.get(scene_file_path,{}).get("panes",[]):
+		if pane[2]<bottom or pane[2]>=top:
+			continue
 		var shape: Array = Lamps.SHAPES[pane[4]]
 		var depth: float = pane[3]*(-1.0 if pane[0][0]=="-" else 1.0)
 		at.append(Vector4(depth,pane[2],pane[1],1) if pane[0].ends_with("x") else Vector4(pane[1],pane[2],depth,0))
@@ -159,7 +189,9 @@ func panes() -> Array:
 	return [at,size]
 
 # A ribbon of lit air for each window. shafts.gdshader lays them along the light.
-static func shaft_mesh(windows: Array) -> ArrayMesh:
+static func shaft_mesh(windows: Array,ground:=0.0) -> ArrayMesh:
+	if windows[0].is_empty():
+		return null
 	var mesh := SurfaceTool.new()
 	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in windows[0].size():
@@ -167,7 +199,7 @@ static func shaft_mesh(windows: Array) -> ArrayMesh:
 		for corner in [Vector2(-1,0),Vector2(1,0),Vector2(1,1),Vector2(-1,0),Vector2(1,1),Vector2(-1,1)]:
 			mesh.set_uv(corner)
 			mesh.set_uv2(Vector2(windows[1][i].x,at.w))
-			mesh.add_vertex(Vector3(at.x,at.y,at.z))
+			mesh.add_vertex(Vector3(at.x,at.y-ground,at.z))
 	return mesh.commit()
 
 # Metres in from the nearest doorway, less than nothing outside.
@@ -181,17 +213,63 @@ func to_door(p: Vector2) -> float:
 		near = minf(near,Geometry2D.get_closest_point_to_segment(p,d[0],d[1]).distance_to(p))
 	return near*unit
 
+# How far our feet are above our own ground floor, in the world's metres.
+func climbed() -> float:
+	return 0.0
+
+# How much the street doors count: not from another floor.
+func ajar() -> float:
+	return 1.0-smoothstep(.4,1.5,absf(climbed()))
+
+# Between two floors one room gives way to another at the middle of the stair.
+# All but the traveller goes dark as they come to it and comes back after, so
+# neither is seen to go. up is how far they are, 0 on one floor to 1 on the next.
+static func dip(up: float) -> float:
+	return smoothstep(.10,.48,up) if up<.5 else smoothstep(.90,.52,up)
+
 func close_in(p: Vector2):
-	amount = reveal*smoothstep(NEAR_DOOR[0],NEAR_DOOR[1],way_in(p))
+	var open := ajar()
+	amount = reveal*maxf(smoothstep(NEAR_DOOR[0],NEAR_DOOR[1],way_in(p)),1.0-open)
 	roofing.visible = reveal>0
 	shafts.visible = amount>0
 	curtain.visible = amount>0
 	curtain.material_override.set_shader_parameter("amount",amount)
+	curtain.material_override.set_shader_parameter("ajar",open)
+	curtain.material_override.set_shader_parameter("feet",climbed()/unit)
 	shafts.material_override.set_shader_parameter("amount",amount)
+	clear_view(amount>=1.0)
 	if amount>0:
 		stream.house = self
 	elif is_same(stream.house,self):
 		stream.house = null
+
+# Once the dark is whole, whatever stands outside is taken away as well: a
+# tree or a torch between the eye and the room would be a black shape on it.
+func clear_view(clear: bool):
+	if clear!=put_away.is_empty():
+		return
+	if not clear:
+		for thing in put_away:
+			if is_instance_valid(thing):
+				thing.visible = true
+		put_away.clear()
+		return
+	put_away = [self]        # so that it is only looked for once
+	if not stream.get("shown") is Dictionary:
+		return
+	for tile in stream.shown.values():
+		if tile.has_node("Props"):
+			put_by(tile.get_node("Props"))
+
+func put_by(group: Node):
+	for thing in group.get_children():
+		if not thing is Node3D or thing==self or not thing.visible:
+			continue
+		if not thing.scene_file_path:
+			put_by(thing)
+		elif thing.global_position.distance_to(global_position)<VIEW and not shows(Vector2(thing.global_position.x,-thing.global_position.z)):
+			thing.visible = false
+			put_away.append(thing)
 
 # Whether this is within the walls.
 func holds(at: Vector3) -> bool:
@@ -202,7 +280,7 @@ func holds(at: Vector3) -> bool:
 func shows(at: Vector2) -> bool:
 	var there := Vector3(at.x,global_position.y,-at.y)
 	var p := to_local(there)
-	return holds(there) or to_door(Vector2(p.x,p.z))<STREET[1]
+	return holds(there) or ajar()>.5 and to_door(Vector2(p.x,p.z))<STREET[1]
 
 # How the ground outside the doors lies to our floor: the lowest of them.
 func outside() -> float:
@@ -215,6 +293,7 @@ func outside() -> float:
 	return low
 
 func _exit_tree():
+	clear_view(false)
 	if stream and is_instance_valid(stream) and doors and is_same(stream.house,self):
 		stream.house = null
 

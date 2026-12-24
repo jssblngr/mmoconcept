@@ -317,13 +317,15 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **Landing.** `hand` and `wide` in training.gd compare Aim and Force with the creature's lesson. `miss_chance` in [encounter.gd](../game/encounter.gd) rolls it on the server. A client only hears that a swing missed.
 - **Solo play** has nobody to share credit with, so only the curves, standing and creatures differ there.
 
-## 0.58 · Inside, the street is hidden
+## 0.58 · Inside, the outside is hidden
 
-Client only, tried on the tavern. No protocol, save or bake change. [How to use it](workshop.md#indoors).
+Client only, in the taverns, the mayor's house and aboard the Marigold. No save or bake change, and one message says a little more (below). [How to use it](workshop.md#indoors).
 
 - [walk_in.gd](../game/world/pieces/walk_in.gd) turns the traveller's place into `amount`, 0 in the street to 1 inside, and registers with the stream as `stream.house` while it is above nothing. It clears itself if its tile is freed.
 - `coast.gd` hands that on each frame: to `daylight.gd` and `lamps.gd` as `housed`, and to `ambient.gd`. Creatures, residents and other travellers ask `stream.hides(place)` before they are drawn. The server is not told and decides everything as before.
 - The sun is stopped by a second copy of the house that casts shadow and is never seen. Its shader leaves out whatever lies between the sun and a window or door, using the `air_toward` direction `daylight.gd` already shares. The room adds no lamp with shadows.
+- **Aboard,** `voyage.gd` does the coast's part: `ship.closed` stands in for `housed`. The hour at sea is the ship's own (`HOURS`, `due()`). It catches up with the story in the hold and as the sun goes down.
+- **The hour ashore.** `S_VOYAGE` now also carries the world's `hour` and `moon`, since nobody at sea gets snapshots. `clock.gd` `follow()` keeps time from there. A client that isn't told, by an older server, uses its own clock, so the protocol number is unchanged.
 
 ## 0.58 · The passage
 

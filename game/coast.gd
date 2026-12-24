@@ -23,6 +23,7 @@ var age := 0.0
 var zoom := 18.0
 # Rotate only presentation and steering. Saved positions and facing stay in world space.
 const VIEWS := [0,30,45]
+var swing := 0.0          # degrees the camera is turned besides, for a scene (voyage/voyage.gd)
 var view_index := 1
 
 const Wardrobe = preload("res://wardrobe.gd")
@@ -1186,17 +1187,18 @@ func place_camera(focus: Vector3):
 	if vista and vista.lift>0:
 		# On high ground the camera sits lower behind the traveller and
 		# looks further up, toward the horizon (vista.gd).
-		camera.rotation_degrees = Vector3(-vista.gaze(),VIEWS[view_index],0)
-		var boom := Basis.from_euler(Vector3(deg_to_rad(-vista.boom()),deg_to_rad(VIEWS[view_index]),0))
+		camera.rotation_degrees = Vector3(-vista.gaze(),VIEWS[view_index]+swing,0)
+		var boom := Basis.from_euler(Vector3(deg_to_rad(-vista.boom()),deg_to_rad(VIEWS[view_index]+swing),0))
 		camera.position = focus + Vector3.UP*.85 + boom.z * back * vista.pull()
 	else:
-		camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index],0)
+		camera.rotation_degrees = Vector3(-motion.PITCH,VIEWS[view_index]+swing,0)
 		camera.position = focus + Vector3.UP*.85 + camera.basis.z * back
 
 func _process(dt: float):
 	if voyage:
-		if not net:
-			clock.advance()
+		# Online nobody at sea is told the hour as others are. They were told it
+		# once, as they came aboard, and keep their own count of it.
+		clock.advance()
 		voyage.frame(dt)
 		return
 	if light and not (net and net.name=="Host"):

@@ -58,6 +58,7 @@ var prominence := 0.0
 var lift := 0.0
 var fall := 0.0             # how far the land ahead drops away, m
 var rested := 0.0           # seconds stood still
+var invited := 0.0          # a scene asks for it: how far (voyage/voyage.gd)
 var _seen := Vector2(-1e6,0)
 var far_land: MeshInstance3D
 var _clock := 1.0
@@ -213,6 +214,7 @@ func update(p: Vector2,dt: float):
 		goal = 0.0
 	if rested>PAUSE:
 		goal = maxf(goal,smoothstep(FALL_FROM,FALL_FULL,fall))
+	goal = maxf(goal,invited)
 	lift = lerpf(lift,goal,1.0-exp(-dt*EASE))
 	if absf(lift-goal)<.0005:
 		lift = goal

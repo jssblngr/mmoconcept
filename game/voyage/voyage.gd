@@ -27,6 +27,7 @@ const Encounter = preload("res://encounter.gd")
 const Traveler = preload("res://traveler.gd")
 const Painted = preload("res://painted.gd")
 const Services = preload("res://services.gd")
+const Clock = preload("res://clock.gd")
 const GOLD := Color("efcf92")
 const PAPER := Color("fff1cc")
 
@@ -37,8 +38,20 @@ enum {WAKE,MESS,BARBER,CAPTAIN,RATS,REPORT,BUNK,PORT}
 const SHUT := [["mess","passage","barber","stair","stores"],["passage","barber","stair","stores"],["stair","stores"],["stores"],[],[],[],[]]
 # Where someone finds themselves on coming back to it: place aboard.
 const RESUME := [Vector2(-2.9,-17.2),Vector2(0,-10.4),Vector2(-1.6,1.9),Vector2(-.6,6.4),Vector2(.9,16.9),Vector2(.9,16.9),Vector2(0,-10.4),Vector2(-2.9,-17.2)]
-# The hour at sea, by stage. In port it is the world's.
-const HOURS := [7.4,7.9,8.8,10.0,11.2,12.6,13.4,0.0]
+# The hour at sea, by stage. The day goes by while they are down in the hold, so
+# that they come up to the end of it (creator). In port it is the world's hour,
+# whatever that is, and nobody aboard may promise one.
+const HOURS := [7.4,7.9,8.8,10.0,11.2,18.9,20.4,0.0]
+const LATE := 18.3           # with the last rat still to find
+# Hours a second: on an ordinary stage, down in the hold, and at the rail.
+const PACE := [.02,.25,.09]
+# How long the captain and the traveller stand and look, and when she speaks.
+const LOOKS := 17.0
+const SPEAKS := [1.4,5.4,9.6,13.6]
+const WEST := preload("res://daylight.gd").SETS+180.0  # where the camera turns to see it
+# Metres shown below, and out on deck where there is something to see.
+const COSY := 14.0
+const OPEN := 18.0
 # The mess at breakfast: where each stands, what they look at when nothing is
 # going on (a person, or a place), and what they have in hand.
 const TABLE := {
@@ -95,6 +108,10 @@ var hushed := 0.0
 var nudged := ""
 var nap: Tween              # the sleep, while it lasts
 var ended := false           # ashore: the ship is only scenery now
+var greeted := false         # by the wind, the first time up
+var looking := -1.0          # seconds into the sunset, or not at one
+var given := COSY            # the zoom we chose, until they choose their own
+var creaks := 6.0
 
 func stage() -> int:
 	return trip.stage
@@ -144,13 +161,14 @@ func begin(owner_coast,at: Dictionary):
 	coast.motion = motion
 	coast.fight = fight
 	coast.hud.fight = fight
-	coast.zoom = minf(coast.zoom,14.0)
+	given = minf(coast.zoom,COSY)
+	coast.zoom = given
 	ship = Ship.new()
 	add_child(ship)
 	ship.build(plan)
 	ship.set_way(0.0 if ported() else 1.0)
 	ship.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	hour = HOURS[trip.stage]
+	hour = port_hour() if ported() else due()
 	build_screen()
 	motion.point = plan.place(RESUME[trip.stage])
 	motion.storey = Plan.BELOW
@@ -404,8 +422,13 @@ func berth():
 	show_self()
 	present(Vector2.ZERO,0.0)
 
+# Online the server says it (shared.gd), and the coast's clock keeps it.
 func port_hour() -> float:
-	return 10.0 if coast.net else coast.clock.hour
+	return coast.clock.hour
+
+# What hour it ought to be by now, at sea.
+func due() -> float:
+	return lerpf(HOURS[RATS],LATE,trip.rats/float(says.rats)) if trip.stage==RATS else HOURS[trip.stage]
 
 # Black for a moment, while something is changed that should not be watched.
 func curtain(change: Callable):
@@ -446,6 +469,10 @@ func put_back():
 	coast.zoom = maxf(home_zoom,16.0)
 	coast.sea.drift = 0.0
 	coast.camera.rotation.z = 0
+	looking = -1.0
+	coast.swing = 0.0
+	coast.vista.invited = 0.0
+	coast.light.housed = 0.0
 	for id in people:
 		if people[id].storey!=Plan.ABOVE:
 			people[id].actor.queue_free()
@@ -482,6 +509,7 @@ func advance(heading: Vector2,dt: float):
 	clock += dt
 	var before: Vector2 = motion.point
 	var free: bool = not busy
+	var floor_: int = motion.storey
 	fight.roster.hour = hour
 	if trip.stage==RATS and fight.actors.is_empty():
 		release_rats()
@@ -490,7 +518,14 @@ func advance(heading: Vector2,dt: float):
 	pen_rats()
 	if fight.player.health<=0 and free and fight.player.lain>1.6:
 		come_round()
-	hour = port_hour() if ported() else move_toward(hour,HOURS[trip.stage],dt*.02)
+	if ported():
+		hour = port_hour()
+	elif floor_==Plan.HOLD and motion.storey!=floor_:
+		# Nobody saw it go, so it has gone.
+		hour = maxf(hour,due())
+	else:
+		hour = move_toward(hour,due(),dt*PACE[1 if floor_==Plan.HOLD else 2 if trip.stage==BUNK else 0])
+	look_out(dt)
 	watch(dt)
 	present(motion.point-before,dt)
 
@@ -504,6 +539,33 @@ func stand_about():
 
 func room() -> String:
 	return plan.room(motion.point,motion.storey)
+
+# Before bed the captain has them look at the end of the day (creator). It ends by
+# itself, or as soon as they have seen enough. Nothing is written down for it:
+# whoever leaves in the middle has only missed the view.
+func watch_sunset():
+	close()
+	looking = 0.0
+	busy = true
+
+func look_out(dt: float):
+	if looking<0:
+		return
+	var before := looking
+	looking += dt
+	var way := Vector2.from_angle(deg_to_rad(90.0+WEST))
+	fight.player.facing = fight.player.facing.slerp(way,1.0-exp(-dt*2.5))
+	for i in SPEAKS.size():
+		if before<SPEAKS[i] and looking>=SPEAKS[i]:
+			say("captain",says.captain.sunset[i])
+	if looking>=LOOKS:
+		look_away()
+
+func look_away():
+	looking = -1.0
+	busy = false
+	if bubbles.has("captain") and trip.stage==BUNK:
+		bubbles.captain.remaining = minf(bubbles.captain.remaining,2.0)
 
 # What the ship does about where they are.
 func watch(dt: float):
@@ -533,6 +595,10 @@ func watch(dt: float):
 	for id in ship.doors:
 		if id!="gangway":
 			ship.open_door(id,not plan.shut.has(id) and opened_by(id))
+	# The first of the open sea, once they have a face to feel it on.
+	if trip.stage==CAPTAIN and not greeted and motion.storey==Plan.ABOVE and ship.closed<.5:
+		greeted = true
+		tell(says.deck)
 	chatter(dt)
 
 func beside(id: String) -> bool:
@@ -595,7 +661,7 @@ func present(travel: Vector2,dt: float):
 		hero.reset_physics_interpolation()
 	hero.pose(travel,dt,fight.player)
 	hero.show_arc(coast.streak,fight.player)
-	ship.show_from(motion.point,floor_,motion.storey,coast.light.now.get("dark",0.0),dt)
+	ship.show_from(motion.point,floor_,motion.storey,Clock.dark(hour),dt)
 	show_people(dt)
 	coast.blows.advance(dt)
 	show_rats(dt)
@@ -637,6 +703,12 @@ func show_people(dt: float):
 		var talking: bool = speaking==id and parley.visible
 		var curious: bool = away<(4.2 if id in ["captain","barber"] else 3.4)
 		var face: Vector2 = heading_of(id)
+		if looking>=0 and id=="captain":
+			who.state.facing = Vector2.from_angle(deg_to_rad(90.0+WEST))
+			m.gaze = actor.position+Vector3(who.state.facing.x*60,4,-who.state.facing.y*60)
+			m.lean = 0.0
+			actor.pose(Vector2.ZERO,dt,who.state)
+			continue
 		if talking or (curious and id in ["captain","barber"]):
 			face = who.at.direction_to(here)
 		who.state.facing = face
@@ -661,12 +733,15 @@ func _process(dt: float):
 		if not is_instance_valid(screen):
 			queue_free()
 		return
-	ship.show_from(Plan.ASHORE+Vector2(400,0),Plan.DECK,Plan.ABOVE,coast.light.now.get("dark",0.0),dt)
+	ship.show_from(Plan.ASHORE+Vector2(400,0),Plan.DECK,Plan.ABOVE,Clock.dark(coast.clock.hour),dt)
 
 func frame(dt: float):
 	coast.light.moon = coast.clock.moon
 	coast.light.shelter = 0.0
+	coast.light.housed = ship.closed*.8
 	coast.lamps.shelter = 0.0
+	coast.lamps.housed = 0.0
+	coast.lamps.house = null
 	coast.go_under(false)
 	coast.light.advance(hour,dt)
 	coast.lamps.gloom = coast.light.now.get("gloom",0.0)
@@ -680,11 +755,25 @@ func frame(dt: float):
 	else:
 		coast.sea.drift += KNOTS*dt
 	coast.sea.advance(hour,dt)
+	ship.glaze(coast.light.now.haze,Clock.dark(hour))
+	make_room(dt)
 	coast.vista.update(motion.point,dt)
 	coast.place_camera(coast.hero.get_global_transform_interpolated().origin)
 	if not ported():
-		# The least of a roll.
-		coast.camera.rotation.z = .0055*sin(clock*.62)
+		# The least of a roll. Below, where there is no water to see, a little
+		# more, with the light sliding about and her timbers working: it is how
+		# they know they are at sea.
+		var roll := sin(clock*.62)
+		coast.camera.rotation.z = lerpf(.0055,.0090,ship.closed)*roll
+		ship.lean = .035*roll
+		creaks -= dt
+		if creaks<=0:
+			creaks = randf_range(6.0,14.0)
+			if ship.closed>.5 and coast.has_node("Soundscape"):
+				var away := Vector2.from_angle(randf()*TAU)*4.0
+				coast.get_node("Soundscape").play("town_creak",coast.hero.position+Vector3(away.x,2.0,away.y))
+	else:
+		ship.lean = 0.0
 	var occupied := []
 	for id in bubbles.keys():
 		bubbles[id].remaining -= dt
@@ -693,6 +782,20 @@ func frame(dt: float):
 			bubbles.erase(id)
 			continue
 		bubbles[id].follow(people[id].actor if not parley.visible else null,coast.camera,occupied)
+
+# On deck the camera stands back and lets the sea in, and comes close again below,
+# unless they have set it themselves. At the rail it turns to the sun.
+func make_room(dt: float):
+	if is_equal_approx(coast.zoom,given):
+		given = lerpf(given,OPEN if motion.storey==Plan.ABOVE and ship.closed<.6 else minf(COSY,home_zoom),1.0-exp(-dt*.9))
+		coast.zoom = given
+	else:
+		given = -1.0
+	coast.vista.invited = 1.0 if looking>=0 else 0.0
+	var turn_: float = WEST-coast.VIEWS[coast.view_index] if looking>=0 else 0.0
+	coast.swing = lerpf(coast.swing,turn_,1.0-exp(-dt*1.4))
+	if absf(coast.swing-turn_)<.01:
+		coast.swing = turn_
 
 # ---------------------------------------------------------------- what is at hand
 
@@ -758,6 +861,9 @@ func named(id: String) -> String:
 	return says[id].name if says.has(id) else says.people[id].name
 
 func interact():
+	if looking>=0 and not ended:
+		look_away()
+		return
 	if busy or ended:
 		return
 	if parley.visible:
@@ -950,7 +1056,7 @@ func answer(key: String):
 		["captain","thanks"]:
 			if trip.stage==REPORT:
 				reach_stage(BUNK)
-				talk(id,says.captain.rest)
+				watch_sunset()
 		_:
 			match key:
 				"cloak":
@@ -976,6 +1082,9 @@ func input(event):
 	if event is InputEventMouseButton and event.pressed:
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
+				if looking>=0:
+					look_away()
+					return
 				if busy:
 					return
 				if parley.visible:
@@ -994,6 +1103,9 @@ func input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_ESCAPE:
+				if looking>=0:
+					look_away()
+					return
 				# As ashore: whatever is open or under way ends, then System.
 				var idle: bool = not (parley.visible or coast.system.visible or coast.following or busy or motion.velocity.length()>.3)
 				close()

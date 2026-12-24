@@ -196,15 +196,18 @@ The tavern beside Orris in Pebblewick is the first working example. Compare the 
 
 ### Indoors
 
-A walk-in house that fills in `doors` before it calls `prepare()` hides the street from whoever is inside. So far that is the [tavern](../game/world/pieces/tavern.gd). Each door is a pair of points, its two ends, in the prop's own metres. Everything else is worked out in [walk_in.gd](../game/world/pieces/walk_in.gd), on the player's machine only.
+A walk-in house that fills in `doors` before it calls `prepare()` hides the street from whoever is inside. So far that is the [tavern](../game/world/pieces/tavern.gd) and the [mayor's house](../game/world/pieces/mayors_house.gd). Each door is a pair of points, its two ends, in the prop's own metres. Everything else is worked out in [walk_in.gd](../game/world/pieces/walk_in.gd), on the player's machine only.
 
 - **How far in.** `amount` runs from 0 to 1 with the distance through the nearest door (`NEAR_DOOR`). Opening the roof for someone behind the house does not count. The stream keeps the house as `stream.house`, and `stream.hides(place)` says whether someone standing there is out of sight.
 - **The dark** is [house_curtain.gdshader](../game/world/pieces/house_curtain.gdshader), drawn last over the whole view as the cave's is. `STREET` is how much shows round a door.
 - **The light.** [roofing.gdshader](../game/world/pieces/roofing.gdshader) draws the closed house into the sun's shadow and nowhere else, leaving out whatever stands between the sun and a window or door. The windows are the `panes` listed for the prop in [lamps.gd](../game/lamps.gd), the same ones that glow at night. [shafts.gdshader](../game/world/pieces/shafts.gdshader) adds the faint beams.
 - **The room's own light.** `ROOFED` in [daylight.gd](../game/daylight.gd) is how much of the sky's fill is left indoors. Lights listed as `within` in lamps.gd burn only for someone inside.
-- **For another house:** list its doors and panes. A door has to be in a wall that faces the prop's ±z. Houses with floors ([stacked.gd](../game/world/pieces/stacked.gd)) have not been tried.
+- **Floors.** In a house with several ([stacked.gd](../game/world/pieces/stacked.gd)) the doors count on the ground floor only (`ajar()`), each floor is lit by the windows between its own floor and the next (`band()`), and a cellar by none. Half way up a stair, where the rooms change over, all but the traveller is dark (`dip()`).
+- **What stands outside** is put away once the dark is whole (`clear_view()`), so that no tree stands against it, and comes back as soon as it begins to lift. Lamps in the street are left out as well.
+- **For another house:** list its doors and panes. A door has to be in a wall that faces the prop's ±z. Set `low`, `lintel`, `bar` and `thick` if its walls are not built like the tavern's. The shaders take up to 28 windows on a floor and 4 doors.
+- **The ship** ([ship.gd](../game/voyage/ship.gd) `shut_in()`) uses the same three shaders with the line of her hull in place of walls. `shut()` says how far the sea is hidden, by floor and height.
 
-Run `tests/indoors.gd`, and look with `tests/indoors_views.gd`.
+Run `tests/indoors.gd` and `tests/voyage.gd`, and look with `tests/indoors_views.gd` (`at=mayor`) and `tests/voyage_views.gd`.
 
 ### Stacked floors
 
