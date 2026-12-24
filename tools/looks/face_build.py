@@ -334,6 +334,8 @@ def form(name):
     K.stubble(name, surface, bristles, c, r)
     K.brows(name, surface, hairs, r)
     K.lashes(name, surface, hairs, rims(), r)
+    if "crown" in BODIES[body_of(name)]:
+        K.fringe(name, hairs, c, skull_of(name).edge(to_game(name, dots.of(p), size), BODIES[body_of(name)]["crown"]))
     say("hairs")
     relief = H.grain(name, c, d) + 0
     pic = dots.picture(skin.astype(np.float32))

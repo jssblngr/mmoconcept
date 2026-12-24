@@ -245,6 +245,19 @@ def shadow_of_beard(name, c):
     return np.clip(np.maximum(w, .36 * sideburns(c)) if trait(name, "burns") else w, 0, 1)
 
 
+def fringe(name, hairs, c, far):
+    """The hair thins out on to a bare crown in a soft shade, so that it has no hard edge. It is dyed with the hair. Drawn
+    as a shade and not as single hairs, which the few dots behind the head turn into spots."""
+    k = trait(name, "own", {}).get("tint")
+    col = rgb(*(int(k[i:i + 2], 16) / 255 for i in (0, 2, 4))) if k else SKIN[name]["hair"]
+    col = np.clip(col + rgb(.045, -.004, .075) * (1 - col.mean()) ** 4, 0, 1)        # dark hair would go green in finish()
+    fleck = np.clip(.85 + .45 * noise(c, .16, 74, 2) + .25 * noise(c, .7, 75, 2), .3, 1.3)
+    a = trait(name, "fringe", .50) * np.exp(-(far / 1.0) ** 1.6) * step(c[:, 1], .5, 2.5) * fleck
+    a = hairs.d.picture(np.clip(a, 0, .9).astype(np.float32))
+    hairs.rgb = hairs.rgb * (1 - a[..., None]) + a[..., None] * col.astype(np.float32)
+    hairs.a = 1 - (1 - hairs.a) * (1 - a)
+
+
 def rim_distance(c, rings):
     """How far each place is from the rim of the nearer eye, and whether it is on the upper lid."""
     from scipy.spatial import cKDTree
