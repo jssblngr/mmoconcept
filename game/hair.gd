@@ -43,7 +43,7 @@ const STYLES := {
 
 # Each figure's own hair colour, as its painting has it: what tint gives "as painted".
 const NATURAL := {
-	"human_m": Color("583f2d"), "human_f": Color("4a3a2e"), "elf_m": Color("a3917f"), "elf_f": Color("a89a90"),
+	"human_m": Color("583f2d"), "human_f": Color("4a3a2e"), "elf_m": Color("a39a91"), "elf_f": Color("a8a09a"),
 	"dwarf_m": Color("955832"), "dwarf_f": Color("6d402c"), "halfling_m": Color("774a2c"), "halfling_f": Color("5d402a"),
 	"zo_m": Color("412f23"), "zo_f": Color("45362a"), "thoom_m": Color("a9564c"), "thoom_f": Color("a9564c"),
 }
@@ -107,11 +107,15 @@ static func scalp(own: Material, picture: String) -> Material:
 		skin.albedo_texture = load(picture)
 		skin.normal_enabled = false
 	elif skin is ShaderMaterial:
-		var all := Image.create_empty(1,1,false,Image.FORMAT_RGB8)
-		all.fill(SCALP)
 		skin.set_shader_parameter("picture",load(picture))
-		skin.set_shader_parameter("mask",ImageTexture.create_from_image(all))
 		skin.set_shader_parameter("relief",null)
+		# All skin, whichever way this shader is told: the residents' or the mirror's.
+		var told := {"mask": SCALP, "look": Color(0,1,0,0)}
+		for map in told:
+			if skin.get_shader_parameter(map)!=null:
+				var all := Image.create_empty(1,1,false,Image.FORMAT_RGBA8)
+				all.fill(told[map])
+				skin.set_shader_parameter(map,ImageTexture.create_from_image(all))
 	return skin
 
 # The hair itself, ready to hang under the figure's Skeleton3D. Null for NO_CREST.

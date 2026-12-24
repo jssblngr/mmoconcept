@@ -112,8 +112,24 @@ def outline(h, az, rho):
     if "fin" in h.spec:                  # a crest standing on the middle line, brow to nape
         p = disc(az, rho); line = np.array(h.spec["mid"], float); off = np.abs(p[..., 0] - np.interp(p[..., 1], line[:, 0], line[:, 1])) - h.spec["fin"]
         return np.maximum(off, np.maximum(line[0, 0] - p[..., 1], p[..., 1] - line[-1, 0]))
-    d = -h.inside("take", az, rho) if "take" in h.spec else h.inside("keep", az, rho)
+    d = kept(h, az, rho)
     return np.maximum(d, h.inside("own", az, rho)) if "own" in h.spec else d
+
+
+def kept(h, az, rho):
+    """The same without an elf's own ears. Dabs of painted hair on a jaw or a neck come out as well."""
+    d = -h.inside("take", az, rho) if "take" in h.spec else h.inside("keep", az, rho)
+    return np.minimum(d, -h.inside("dabs", az, rho)) if "dabs" in h.spec else d
+
+
+def roots(h, az, rho):
+    """Where hair grows, 0 to 1: the skin is a little darker there."""
+    def ring_(name):
+        q = np.array(h.spec[name], float); a = np.concatenate([q[:, 0] - 360, q[:, 0], q[:, 0] + 360]); o = np.argsort(a); return np.interp(np.mod(az + 180, 360) - 180, a[o], np.tile(q[:, 1], 3)[o])
+    if "line" not in h.spec: return np.zeros(np.shape(az))
+    out = step(.0035, -.007, rho - ring_("line"))
+    if "crown" in h.spec: out = out * step(-.002, .010, rho - ring_("crown")) * step(44, 50, np.abs(np.mod(az + 180, 360) - 180))
+    return out
 
 
 # What hangs from the painted hair over the clothes: a box on the figure (metres), how wide a
@@ -433,7 +449,7 @@ def bald(body):
     # The skin that stays, seen without the hair that hung in front of it.
     P_ = np.vstack([h.P, h.P[a] * wa[:, None] + h.P[b] * wb[:, None]]); uv_ = np.vstack([h.uv, h.uv[a] * wa[:, None] + h.uv[b] * wb[:, None]]); hd_ = np.concatenate([h.head, h.head[a] * wa + h.head[b] * wb])
     color, R = h.scan(P_, keep[hd_[keep].mean(1) > .02], uv_)
-    sd = h.inside("keep", AZ, RHO) if "keep" in h.spec else outline(h, AZ, RHO)
+    sd = kept(h, AZ, RHO) if "fin" not in h.spec else outline(h, AZ, RHO)
     known = ~np.isnan(R)
     strip = (sd > .0005) & (sd < h.spec.get("strip", .012)) & known
     ends = np.array(h.spec.get("free", []), float)
@@ -479,13 +495,13 @@ def bald(body):
     # ---- the shell
     rim = np.unique(first[np.array([v for r in rings for v in r])]) if len(rings) > 1 else ring
     faces_ = lambda r_: "own" not in h.spec or np.median(h.inside("own", *h.flat(P[first[np.array(r_)]])[:2])) < -.004
-    ring = np.array([v for r_ in rings if len(r_) > 8 and faces_(r_) for v in first[np.array(r_)]])
+    ring = np.array([v for r_ in rings if len(r_) > (4 if "dabs" in h.spec else 8) and faces_(r_) for v in first[np.array(r_)]])
     rims = [first[np.array(r_)] for r_ in rings if len(r_) > 8 and not faces_(r_)]
     raz, rrho, rr = h.flat(P[ring]); edge2 = disc(raz, rrho)
     gap = h.spec.get("gap", .0125)
     gx, gy = np.meshgrid(np.arange(-.34, .34, gap), np.arange(-.34, .34, gap * .866)); gx = gx + (np.arange(gx.shape[0]) % 2)[:, None] * gap / 2
     g = np.stack([gx.ravel(), gy.ravel()], -1); g = g[np.hypot(g[:, 0], g[:, 1]) < .335 - .012]
-    out_ = lambda q: h.inside("keep", *undisc(q)) if "keep" in h.spec else outline(h, *undisc(q))
+    out_ = lambda q: kept(h, *undisc(q)) if "fin" not in h.spec else outline(h, *undisc(q))
     # Where nothing painted meets it (inside a collar) the shell simply ends.
     ends = np.array(h.spec.get("free", []), float); free = np.zeros((0, 2))
     if len(ends): free = np.vstack([disc(np.linspace(a[0], b[0], 9), np.linspace(a[1], b[1], 9)) for a, b in zip(ends[:-1], ends[1:])])
@@ -526,6 +542,7 @@ def bald(body):
     skin = sample(base, paz, inside); near = sample(np.where(sd > 0, 0, far), paz, inside)
     grain = mottle((SIDE, SIDE), 7)
     pic = skin * (1 + grain * step(0, .02, near))[..., None] + sample(fine, paz, inside)
+    pic = pic * (1 - roots(h, paz, inside)[..., None] * [.15, .17, .18])
     # ---- ears
     draw_in = np.zeros_like(S)
     if body == "halfling_f":            # her hood is a tight one: the skull gives a little beneath it

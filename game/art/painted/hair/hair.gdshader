@@ -26,9 +26,15 @@ void fragment() {
 	// Fair hair has little shadow in it, and what there is keeps its warmth.
 	float fair = smoothstep(.32,.72,dot(tint,vec3(.299,.587,.114)));
 	light = mix(light,1.0+(light-1.0)*.62,fair);
-	vec3 deep = tint*mix(vec3(1.0),vec3(1.06,.98,.86),fair);
-	vec3 bright = tint*mix(vec3(1.05,1.0,.90),vec3(1.0,.985,.95),fair);
+	// Silver and white stay cool: only a warm colour is warmed.
+	float most = max(tint.r,max(tint.g,tint.b));
+	float warm = smoothstep(.06,.28,(most-min(tint.r,min(tint.g,tint.b)))/max(most,.01));
+	vec3 deep = tint*mix(vec3(1.0),vec3(1.06,.98,.86),fair*warm);
+	vec3 bright = tint*mix(vec3(1.0),mix(vec3(1.05,1.0,.90),vec3(1.0,.985,.95),fair),warm);
 	vec3 locks = light*mix(deep,bright,smoothstep(.6,1.6,light));
+	// Black hair is seen by its gloss: a cool light along the locks, and never a hole.
+	float black = 1.0-smoothstep(.06,.24,dot(tint,vec3(.299,.587,.114)));
+	locks += black*(vec3(.012,.012,.014)+vec3(.060,.064,.074)*smoothstep(.55,1.5,light));
 	ALBEDO = clamp(mix(locks,paint.rgb*shade,step(.5,COLOR.b)),0.0,1.0);
 	// Seen small, thin tips average away; give them back a little of their cover.
 	vec2 span = fwidth(UV)*1024.0;
