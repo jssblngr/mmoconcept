@@ -60,6 +60,7 @@ func run():
 	street()
 	light()
 	others()
+	storm()
 	upstairs()
 	await leaving()
 	scene.queue_free()
@@ -218,6 +219,34 @@ func upstairs():
 	check(house.amount==0,"nothing hidden behind it")
 	house.set_process(true)
 	house = tavern
+
+# 0.59 brought weather. None of it comes in.
+func storm():
+	var skies = scene.skies
+	var tile = scene.stream.shown[Map.key_at(CENTER)]
+	skies.cover_up(tile,true)
+	var white: Array = tile.find_children("*","GeometryInstance3D",true,false).filter(func(n): return n.material_overlay==skies.coat_for(tile))
+	check(house.room.mesh!=null and not white.is_empty() and not white.any(func(n): return house.is_ancestor_of(n)),"no snow on the tables")
+	skies.cover_up(tile,false)
+	check(house.room.position.y*house.unit>.015,"nor ground over the boards")
+	skies.cloud = 1.0
+	skies.fall = .9
+	skies.white = 1.0
+	stand(CENTER+NORTH*12)
+	look(12.0)
+	check(scene.light.now.far<120,"snow closes in the distance (%.0f)" % scene.light.now.far)
+	skies._look = 0.0
+	skies.coat(.1)
+	check(skies._look>0,"and is laid on what stands about")
+	stand(CENTER)
+	look(12.0)
+	check(scene.light.now.far>250,"but does not hang in the room (%.0f)" % scene.light.now.far)
+	skies._look = 0.0
+	skies.coat(.1)
+	check(skies._look<=0,"and waits with what is put away")
+	skies.cloud = 0.0
+	skies.fall = 0.0
+	skies.white = 0.0
 
 func leaving():
 	# The ground it stands on may be freed with the traveller still counted in it.

@@ -1371,6 +1371,28 @@ All of that was run again after 0.58.1 was merged in.
 
 **Change.** From inside a tavern, the mayor's house or the Marigold nothing outside is seen, and daylight falls in at the windows. A sunset before bed aboard, and newcomers land at the world's own hour. [Status](project-status.md#inside-the-outside-is-hidden--24-december) · [How it works](workshop.md#indoors).
 
+### Snow and rain stop at a roof (0.59.1)
+
+**Linux, Godot 4.7.2, isolated saves, with 0.59.0 merged in.** Version 0.59.1, protocol 52, tile check `d7baca502e52`. A rebake changed 23 of 951 tiles, each with a roof on it.
+
+| Suite | Result |
+| --- | --- |
+| `tests/roofs.gd` (new) | Pass. Dry in all three taverns, a tent, a stall, the gazebo, the mill and the Wickless, and wet a step outside. No wading, prints or doused torch under any. The ground, the snow on things and what falls are told the same boxes. Every prop with room to stand under it is listed or excused |
+| The seven gameplay suites, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh`, `tools/snow.sh`, accounts, sharing, select, chat, group, draw, smooth | Pass |
+| indoors, voyage, weather, tavern, mayors_house, night, hearths, folk, leaks, outlook, care, chunking, landscape, content, doorway, facing, blows, workshop, system, wire, water, archery, training, teachers, untraining, creatures, wild, pace, landmarks, lagoon, ways, roads, toll, balance, danger, departure, hands, felling, forge, fishing, moonstone, muse, granary, hive, hive_fights, identity, raising, satchel, signs, delivery, fauna_art | Pass |
+
+With the rule taken out of walking and torches, the snow's own list left empty and one prop unlisted, 10 checks fail in the roofs suite.
+
+**Still failing as on `main`:** `relief` (18), `walls` (5), `west` (1,682) and `expedition` (9).
+
+**A real client and a real server,** again on the merged code: held at 22:30 in a winter storm, and moved on by seven hours. The newcomer woke to the server's hour both times, and in the storm to the same fall of snow.
+
+**Cost on this Linux container,** drawing in software at 1280 × 720, 0.59.0 and now: Cedarhearth's street in a snowstorm 1,057 and 1,107 ms, the logging camp 906 and 908, the gazebo in rain 1,135 and 1,088, and on a clear day 1,189 and 1,140. Draw calls differ by one at most. The differences are noise.
+
+**Looked at in real renders** (software drawing): tents, a stall, the sawmill, a watchtower and the Cedarhearth tavern inside, in the doorway, in the street and behind, all in a storm over 30 cm of snow. Pebblewick's tavern and gazebo, the smithy, the lumber mill, the thatched cottage, the archery shelter, a blockhouse and the mouth of the Wickless in summer rain. A stone arch had a neat bare square under it, and was taken off the list. [Before and after](art/indoors/roofs.jpg).
+
+**Needs the Mac.** How the edge of the dry ground looks in motion, and the frame rate in a snowstorm beside the logging camp.
+
 ### The mayor's house and the Marigold
 
 **Linux, Godot 4.7.2, isolated saves, on 0.58.1.** The runs of the trial after its merge serve as the "before".
@@ -1428,7 +1450,7 @@ The table above is from 0.58.0. After merging 0.58.1 from `main`, all of these s
 
 **Looked at in real renders** (software drawing, not the Mac), at play zoom: noon, 9, 14, 16 and 19:12, full and new moon, all three views, the closest and widest zoom, a torch in hand, eight steps through the south door, all three taverns, and [a film of walking in and out](art/indoors/walk.mp4).
 
-**Found on the way, not changed.** At Cedarhearth and Fort Rostock the tavern stands level with the ground, so grass covers its floorboards. It did before this change too.
+**Found on the way.** At Cedarhearth and Fort Rostock the tavern stands level with the ground, so grass covers its floorboards. It did before this change too. Fixed in 0.59.1.
 
 **Needs the Mac.** Whether it feels cosy or cramped, whether running through blinks, and the frame rate in the doorway and inside.
 

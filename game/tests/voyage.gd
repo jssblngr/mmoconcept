@@ -270,6 +270,12 @@ func solo():
 	check(scene.motion==v.motion and scene.fight==v.fight and scene.motion!=home,"the ship stands in for the coast")
 	check(scene.hero.body=="cloaked" and scene.hero.painted=="cloaked" and scene.hero.dagger==null or not scene.hero.dagger.visible,"hooded, empty-handed")
 	check(v.room()=="cabin" and v.motion.storey==Plan.BELOW,"in their quarters")
+	# It is always fair on the way over, whatever the day is ashore.
+	scene.weather.running = false
+	scene.weather.cloud = 1.0
+	scene.weather.fall = 1.0
+	v.frame(DT)
+	check(scene.skies.cloud==0.0 and scene.skies.fall==0.0 and not scene.skies._air.any(func(a): return a.visible),"fair at sea")
 	check(v.people.keys()==["barber","captain"],"the mess waits to know which mess it is")
 
 	v.frame(DT)
@@ -480,6 +486,19 @@ func solo():
 	await settled("the night")
 	check(v.hour==scene.clock.hour,"at whatever hour it is ashore")
 	check(v.stage()==Voyage.PORT and v.ported() and v.plan.at==Plan.IN_PORT and v.room()=="cabin","awake in port")
+
+	# It rains in Pebblewick today, on the deck and not in the cabin.
+	for i in 40:
+		v.frame(DT)
+	check(scene.skies.cloud==1.0 and scene.skies.fall==1.0,"the world's own weather in port")
+	check(not scene.skies._air[0].visible,"which stays out of the cabin")
+	v.put_at(Vector2(1,-6.2),Plan.ABOVE)
+	for i in 40:
+		v.advance(Vector2.ZERO,DT)
+		v.frame(DT)
+	check(scene.skies._air[0].visible,"and is met on deck")
+	v.put_at(Voyage.RESUME[Voyage.PORT],Plan.BELOW)
+	v.advance(Vector2.ZERO,DT)
 
 	# Out of the door they are asked whether this is who they are.
 	go([OUT.cabin[0],OUT.cabin[1]],"out of the cabin")

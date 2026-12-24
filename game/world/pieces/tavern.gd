@@ -30,6 +30,9 @@ func automatic() -> Array:
 func _ready():
 	doors = [[Vector2(-DOOR,HALF.y),Vector2(DOOR,HALF.y)],[Vector2(-DOOR,-HALF.y),Vector2(DOOR,-HALF.y)]]
 	prepare(HALF,5.4)
+	# Where the street lies level with the floor it would cover the boards.
+	if room:
+		room.position.y = .012
 
 func on_porch(local: Vector3,margin: float) -> bool:
 	return absf(local.x)<1.45+margin and absf(local.z)<4.85+margin

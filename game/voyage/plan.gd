@@ -273,6 +273,10 @@ static func climb(p: Vector2) -> float:
 			return clampf(1.0-(p.y-BREAK)/STEPS,0,1)
 	return 0.0
 
+# Her decks are not the shore's. What is shut in below, ship.gd knows.
+func roofed(p: Vector2) -> bool:
+	return not covers(p) and shore.roofed(p)
+
 func height(p: Vector2,storey:=0) -> float:
 	if not covers(p):
 		return shore.height(p,storey)

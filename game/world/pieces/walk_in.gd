@@ -68,6 +68,7 @@ func prepare(half: Vector2, height: float):
 		skin.set_shader_parameter("tinted",true)
 	shell.material_override = skin
 	room = MeshInstance3D.new()
+	room.name = "_Room"      # where no snow lies (skies.gd)
 	room.visible = false
 	add_child(room)
 	if doors:

@@ -47,7 +47,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "You can't see outside when you enter a building. There should be light that enters from windows, but the outside should be blocked. Just like when you enter a cave, with a smooth transition." The tavern came first. Then: "do both the mayors house and then boat together next", with a sunset before bed, and nobody aboard saying what time of day it will be on landing, because the arrival is at the server's hour.
 
-**A trial on the branch `claude/gifted-keller-m4knbi`, not on `main`.** It has everything in 0.58.1 from `main` and the same version and protocol, so it plays with any other 0.58.1. **The host needs the update too** for newcomers to land at the world's own hour. With an older host they land at the hour on their own computer's clock, which is normally the same.
+After seeing snow on the tavern's tables: "Fix the snow falling inside buildings and other things (tents, etc)".
+
+**A trial on the branch `claude/gifted-keller-m4knbi`, not on `main`.** It has everything in 0.59.0 from `main`. Version `0.59.1`, protocol 52, archive still 15, tile check `d7baca502e52`. **Host and players update together.** Saves don't change.
 
 | First steps on deck | The end of the day |
 | --- | --- |
@@ -55,7 +57,18 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 | **The mayor's cellar** | **Before: the garden round the cellar** |
 | ![Cellar](art/indoors/cellar.jpg) | ![Before](art/indoors/cellar_before.jpg) |
 
-Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar](art/indoors/cellar.mp4) · [in and out of the tavern](art/indoors/walk.mp4).
+Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar](art/indoors/cellar.mp4) · [the sunset](art/indoors/sunset.mp4) · [in and out of the tavern](art/indoors/walk.mp4).
+
+**Snow and rain stop at a roof**
+
+![Above, before. Below, now: a tent, a market stall and the sawmill's lean-to](art/indoors/roofs.jpg)
+
+- **Nothing falls, lies or puddles** in the three taverns and the mayor's house, or under tents, market stalls, porches, the gazebo in Pebblewick, the mill's and sawmill's sheds, the smithy's wing, the archery shelter, the watchtowers and blockhouses.
+- **It is the rule, not only the picture.** Under any of them a torch stays lit in the rain, and no snow slows you or takes your footprints.
+- **From under a tent or a porch you still see it coming down all round.** Inside a house you don't.
+- **Tavern roofs now carry snow.** They stayed red while every other roof was white.
+- At Cedarhearth and Fort Rostock the ground no longer covers the tavern's floorboards.
+- Left out: the few centimetres under ordinary eaves, trees, gateways, stone arches and bridges.
 
 **The mayor's house**
 - **The garden is hidden on all three floors.** In the cellar it used to show all round, level with the floor, which is why the house seemed to slide.
@@ -71,10 +84,11 @@ Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar]
 - **You land at the world's hour, day or night.** Online it was always 10:00 before. The captain, the barber and the others no longer promise a time. Asked when you'll land, the captain says "Noon or midnight, the plank's the same width."
 - **Her deck lanterns light at night.** They never had. Nobody saw it, because everyone came in by day.
 - She now sails a little further north, where the sunset has open water beside it and land off the bow.
+- **The crossing is always in fair weather,** so there is a sunset to see. At the pier you come up into the world's own weather.
 
 **The taverns** are as before: a few steps of street show at each door, daylight falls in at the dormers, and the hearth and candles burn for whoever is inside.
 
-**Mac playtest route (about 12 minutes, solo).** **F3** shows position and frame rate.
+**Mac playtest route (about 15 minutes, solo).** **F3** shows position and frame rate.
 1. In GitHub Desktop fetch, then choose the branch `claude/gifted-keller-m4knbi`. Open Godot, let the import finish and press **F5**.
 2. **The mayor's house** at (1424, 3982). Walk in from the south, go down to the cellar, then up to the study. Does the house still seem to move?
 3. Press **N** to sail again. It doesn't touch your purse. Play it through from the bunk, or press **N** aboard to skip to the next part.
@@ -82,9 +96,10 @@ Films: [coming up on deck](art/indoors/deck.mp4) · [down to the mayor's cellar]
 5. Climb to the deck slowly the first time. Is it a moment?
 6. Clear the rats, report to the captain, press *Thank you, Captain* and watch. Too long, too short, or right?
 7. Sleep, and go ashore. Note the hour. Try it again with the clock at night (**T** ashore moves it on).
-8. Note the frame rate in the cellar, in the mess and at the sunset.
+8. **The snow.** Press **W**, then *Ruknee · winter*, *30 cm*, *Storm*, *Cedarhearth*. Go into the tavern at (3848, 6751) and stand on its porch. The market stall is at (3878, 6735). The logging camp's tents are 1 km southeast, at (4638, 6176).
+9. Note the frame rate in the cellar, in the mess, at the sunset and in that storm.
 
-**To judge.** Is it too dark below deck? Is the light on the floor enough of a sign of the sea? Do the captain's four lines suit the captain? The picture shown while they sleep still has a golden evening in it, whatever hour they wake to. Is arriving at midnight a good first look at Pebblewick, or should new travellers be spared it?
+**To judge.** Is it too dark below deck? Is the light on the floor enough of a sign of the sea? Do the captain's four lines suit the captain? The picture shown while they sleep still has a golden evening in it, whatever hour they wake to. Is arriving at midnight a good first look at Pebblewick, or should new travellers be spared it? Does the bare ground under a tent look natural, or too neatly cut?
 
 **Not tested here.** How any of it feels or sounds, and the M1 Air's frame rate. [Why](decisions.md#inside-the-outside-is-hidden) · [How it works](workshop.md#indoors) · [Checks](playtesting.md#inside-the-outside-is-hidden)
 

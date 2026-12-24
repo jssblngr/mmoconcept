@@ -14,6 +14,7 @@ const Ground = preload("res://world/ground.gd")
 const Shape = preload("res://world/shape.gd")
 const Footprint = preload("res://world/footprint.gd")
 const TileScript = preload("res://world/tile.gd")
+const Roofs = preload("res://world/roofs.gd")
 const VERSION := 8
 # What each tile's last bake read (file checksums), so F5 rebakes only the
 # tiles that changed. Kept beside the editor's own caches, out of Git, so a
@@ -252,7 +253,7 @@ static func write_if_changed(path: String,text: String) -> bool:
 static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dictionary,ready:={}) -> Dictionary:
 	var problems: Array[String] = []
 	var data := {"format":Map.FORMAT,"tile":[key.x,key.y]}
-	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"ramps":[],"buildings":[],"ways":[],"sites":[],"seams":[],"gates":[],"targets":[],"used":[]}
+	var found := {"circles":[],"groups":[],"dens":[],"residents":[],"regions":[],"arrivals":[],"fonts":[],"decks":[],"ramps":[],"buildings":[],"ways":[],"sites":[],"seams":[],"gates":[],"targets":[],"roofs":[],"used":[]}
 	found.kinds = sources.get(key,TileScript.source_blank())[0]
 	walk(key,root,root,manifest,found,problems)
 	var own: Array = sources.get(key,TileScript.source_blank())
@@ -312,6 +313,9 @@ static func describe(key: Vector2i,root: Node,sources: Dictionary,manifest: Dict
 			var entry := [corner.x+t.origin.x,corner.y-t.origin.z,across.normalized().x,across.normalized().y,
 				along.normalized().x,along.normalized().y,ramp[1]*across.length(),ramp[2]*along.length(),t.origin.y,ramp[3]*t.basis.y.length()]
 			data.ramps.append(entry.map(func(v): return snappedf(v,.001)))
+	# Where neither rain nor snow comes (0.59.1, roofs.gd).
+	if found.roofs:
+		data["roofs"] = found.roofs
 	return {"data":data,"problems":problems,"used":found.used}
 
 # Water pixels whose centre lies on a deck become deck. Each deck is
@@ -397,6 +401,7 @@ static func prop(key: Vector2i,root: Node,node: Node,t: Transform3D,inside: bool
 	if not inside:
 		problems.append('%s, prop "%s" is outside the tile (%.1f m east, %.1f m north of its south-west corner). Move it back inside the 192 m square, or cut it and paste it into the neighbouring tile.' % [Map.label(key),node.name,t.origin.x,-t.origin.z])
 		return
+	found.roofs.append_array(Roofs.placed(Roofs.boxes(path,node),t,Map.origin(key)))
 	var entry: Dictionary = manifest.get(path,{})
 	if node.has_method("scattered"):
 		stand(node,t,manifest,found,Map.origin(key))
@@ -495,6 +500,8 @@ static func inputs(key: Vector2i,used: Array,manifest: Dictionary,sums:={}) -> D
 		files.append_array(needs(path,sums))
 		if manifest.has(path):
 			out["props.json "+manifest[path].id] = JSON.stringify(manifest[path].footprint).md5_text()
+		if Roofs.boxes(path):
+			out["roofs "+Roofs.id(path)] = JSON.stringify(Roofs.boxes(path)).md5_text()
 	for file in files:
 		var short: String = file.trim_prefix("res://")
 		if FileAccess.file_exists(file):
@@ -537,6 +544,12 @@ static func unchanged(key: Vector2i,given: Dictionary,manifest: Dictionary,sums:
 			if e==null or JSON.stringify(e.footprint).md5_text()!=given[k]:
 				return false
 			continue
+		if k.begins_with("roofs "):
+			if JSON.stringify(Roofs.boxes(k.trim_prefix("roofs "))).md5_text()!=given[k]:
+				return false
+			continue
+		if Roofs.boxes(k.trim_prefix("props/")) and not given.has("roofs "+Roofs.id(k.trim_prefix("props/"))):
+			return false
 		var file: String = "res://"+k
 		if not FileAccess.file_exists(file) or given[k]!=expected(key,file,sums):
 			return false
@@ -645,6 +658,8 @@ static func text(key: Vector2i,data: Dictionary) -> String:
 		groups.append("gates")
 	if data.get("targets"):
 		groups.append("targets")
+	if data.get("roofs"):
+		groups.append("roofs")
 	for g in groups.size():
 		var group: String = groups[g]
 		var items: Array = data[group]

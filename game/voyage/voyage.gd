@@ -169,6 +169,8 @@ func begin(owner_coast,at: Dictionary):
 	ship.set_way(0.0 if ported() else 1.0)
 	ship.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	hour = port_hour() if ported() else due()
+	if coast.skies:
+		coast.skies.calm()
 	build_screen()
 	motion.point = plan.place(RESUME[trip.stage])
 	motion.storey = Plan.BELOW
@@ -421,6 +423,18 @@ func berth():
 	cloaked = false
 	show_self()
 	present(Vector2.ZERO,0.0)
+
+# The world's weather, from the pier on. Online the server tells it.
+var _since := 1.0
+func weather_ashore(dt: float):
+	if not coast.skies:
+		return
+	_since += dt
+	if _since>=1.0 and not coast.net:
+		_since = 0.0
+		coast.weather.follow(coast.clock)
+	coast.skies.advance(dt,ship.closed)
+	coast.lamps.rain = coast.skies.fall*(1.0-coast.skies.white)*coast.skies.open
 
 # Online the server says it (shared.gd), and the coast's clock keeps it.
 func port_hour() -> float:
@@ -749,6 +763,7 @@ func frame(dt: float):
 	if ported():
 		# Grass and birds ask the ground ashore, not the deck.
 		coast.motion = home_motion
+		weather_ashore(dt)
 		coast.meadow.advance(motion.point,coast.hero.get_global_transform_interpolated().origin)
 		coast.ambient.advance(motion.point,hour,dt)
 		coast.motion = motion

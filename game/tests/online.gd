@@ -157,6 +157,9 @@ func passage(c: Conn):
 	await wait(func(): return saved("Ember").get("voyage",{}).get("stage",0)==3)
 	check(saved("Ember").voyage.people=="zo" and saved("Ember").body=="human_m","only the bookmark is written")
 	check(c.of(Protocol.S_ENTERED).is_empty(),"a bookmark is not a landing")
+	# The pier has the world's weather, so they are told that much aboard.
+	await wait(func(): return c.of(Protocol.S_WEATHER).size()>0,4)
+	check(c.of(Protocol.S_WEATHER).size()>0,"and the weather ashore, before they land")
 	c.json(["land","zo_f"])
 	await wait(func(): return c.of(Protocol.S_ENTERED).size()>0)
 	c.json(["land","elf_m"])

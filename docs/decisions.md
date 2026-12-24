@@ -795,6 +795,12 @@ The water was painterly but "slightly low quality and pixelated". The creator wa
 - **The first land shows off the bow at the sunset.** The ship was moved some 50 m north for it. From the old spot the edge of the world's tiles showed on the water.
 - **Newcomers may now land at night.** That follows from landing at the server's hour. The deck lanterns and the pier's lights meet them.
 
+**Snow and rain stop at a roof (creator, 24 December).** "Fix the snow falling inside buildings and other things (tents, etc)."
+
+- **It is a rule, not a picture (prototype tuning).** Hiding the flakes would have been cheaper, but a torch would still have gone out inside a tavern. So the server knows the roofs too, which is why host and players update together.
+- **Boxes written by hand, not worked out from the models.** Measuring each roof triangle by triangle would call every eave and branch a shelter. A test measures them instead, and asks for a line when a new prop has room underneath.
+- **It is always fair at sea.** Newcomers are promised a sunset. The world's weather meets them at the pier.
+
 **To decide.** Whether a first landing at midnight is worth having. If not, the gentlest fix is more light on the pier, not another clock.
 
 ## Blows that land

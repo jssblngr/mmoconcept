@@ -94,7 +94,8 @@ func follow(h: float,age: float):
 	hour = h
 	moon = age
 	if running:
-		ahead = fposmod(age-moon_at(Time.get_unix_time_from_system()),MONTH)*DAY
+		# The nearest way round: a second behind is not a month ahead.
+		ahead = wrapf(age-moon_at(Time.get_unix_time_from_system()),-MONTH*.5,MONTH*.5)*DAY
 		advance()
 
 func skip(hours: float):

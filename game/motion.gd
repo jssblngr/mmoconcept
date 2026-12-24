@@ -259,7 +259,7 @@ func snowed(p: Vector2,level:=0) -> Vector2:
 	if weather==null or weather.bare or level!=0 or p.y<=Weather.BRIDGE or Ground.under(p):
 		return Vector2.ZERO
 	var kind: int = map.kind_at(p)
-	if kind==Ground.DECK or map.building_at(p) or map.on_stair(p):
+	if kind==Ground.DECK or map.building_at(p) or map.on_stair(p) or map.roofed(p):
 		return Vector2.ZERO
 	var c: float = Weather.coldness(p,map.height(p))
 	if kind==Ground.WATER:
@@ -488,7 +488,7 @@ func rain() -> float:
 	return weather.rain_at(point,map.height(point))
 
 func open_sky() -> bool:
-	return storey==0 and not Ground.under(point) and map.building_at(point)==null
+	return storey==0 and not Ground.under(point) and map.building_at(point)==null and not map.roofed(point)
 
 # By such a lake or on it, where its shore is no longer an edge.
 func by_ice(p: Vector2) -> bool:

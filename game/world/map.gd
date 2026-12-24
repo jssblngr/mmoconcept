@@ -8,6 +8,7 @@ extends RefCounted
 
 const Ground = preload("res://world/ground.gd")
 const FloorPlan = preload("res://world/floor_plan.gd")
+const Roofs = preload("res://world/roofs.gd")
 const TILE := Ground.TILE
 const BAKED := "res://world/baked/"
 const SOURCES := "res://world/tiles/"
@@ -280,7 +281,7 @@ func _rebuild_global_collision():
 # What client and server must agree on. Excludes notes and input hashes.
 static func gameplay(data: Dictionary) -> Dictionary:
 	var out := {}
-	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites","seams","gates","targets"]:
+	for key in ["format","tile","ground","heights","circles","groups","dens","residents","regions","arrivals","fonts","decks","ramps","buildings","ways","sites","seams","gates","targets","roofs"]:
 		out[key] = data.get(key,[])
 	return out
 
@@ -689,6 +690,11 @@ func height(p: Vector2,storey:=0) -> float:
 		return deck[8]
 	var corner := origin(tile.key)
 	return Ground.height(tile.posts,p.x-corner.x,p.y-corner.y)
+
+# Whether there is a roof over p: no rain and no snow (0.59.1, roofs.gd).
+func roofed(p: Vector2) -> bool:
+	var tile: Tile = ensure_chunk(key_at(p))
+	return tile!=null and tile.data.has("roofs") and Roofs.over(tile.data.roofs,p)
 
 # The bridge or pier whose boards are under p, over water or land.
 func deck_at(tile: Tile,p: Vector2,margin:=0.0) -> Array:

@@ -209,6 +209,18 @@ A walk-in house that fills in `doors` before it calls `prepare()` hides the stre
 
 Run `tests/indoors.gd` and `tests/voyage.gd`, and look with `tests/indoors_views.gd` (`at=mayor`) and `tests/voyage_views.gd`.
 
+### Under a roof
+
+Neither rain nor snow comes where [roofs.gd](../game/world/roofs.gd) says there is a roof. It lists, for each prop, one or more boxes in the prop's own metres: `[x, z, half width, half length, top]`. Inside a box and below its top it is dry.
+
+- **For a new prop with a roof,** add a line there and rebake (F5). Turning and scaling the prop on a tile is taken care of.
+- **Keep the top just under the roof itself,** or the roof loses its own snow. A slope takes two or three boxes, lower toward the eaves.
+- **If you forget,** `tests/roofs.gd` fails with the prop's name and how many square metres can be stood in. If it is only an eave or a gateway, name it in `OPEN` instead.
+- A cave works its own out from what is dug (`dry_boxes()` in [cave.gd](../game/world/pieces/cave.gd)).
+- A tile can hold 24 boxes (`MOST`). The fullest has 17.
+
+Look with `tests/weather_views.gd`, or `tests/indoors_views.gd` with `sky=winter,storm,30`.
+
 ### Stacked floors
 
 The [mayor’s house](../game/world/pieces/mayors_house.gd) has three rooms occupying the same 12 × 14 m footprint. Stand at East 1424, North 3982 on each and press **F3**. The cellar is floor −1 at 0.72 m, the hall is floor 0 at 3.92 m and the study is floor 1 at 7.12 m.

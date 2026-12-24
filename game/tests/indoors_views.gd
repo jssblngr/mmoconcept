@@ -4,6 +4,7 @@
 # Each shot is name:metres:hour:moon[:zoom[:view[:aside[:floor]]]]. The metres are
 # north from the middle of the room, less than nothing toward the south door.
 # at=cedarhearth, at=rostock or at=mayor goes to another house; torch lights one.
+# sky=winter,storm,30 is a month or season, a weather and centimetres of snow.
 extends SceneTree
 
 const HOUSES := {"mayor":[Vector2(1424,3982),0.0],"pebblewick":[Vector2(1474,3978),15.0],"cedarhearth":[Vector2(3847.5,6751),-6.0],"rostock":[Vector2(5498,4207),-8.0]}
@@ -18,6 +19,7 @@ func run():
 	var size := Vector2i(1280,720)
 	var bare := false
 	var torch := false
+	var sky := PackedStringArray()
 	var house_at: Array = HOUSES.pebblewick
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("out="):
@@ -26,6 +28,8 @@ func run():
 			size = Vector2i(int(arg.trim_prefix("wide=")),int(arg.trim_prefix("wide="))*9/16)
 		elif arg.begins_with("at="):
 			house_at = HOUSES[arg.trim_prefix("at=")]
+		elif arg.begins_with("sky="):
+			sky = arg.trim_prefix("sky=").split(",")
 		elif arg=="bare":
 			bare = true
 		elif arg=="torch":
@@ -56,6 +60,8 @@ func run():
 		scene.stream.update(at,false)
 		scene.clock.hour = float(shot[2])
 		scene.clock.moon = float(shot[3])
+		if sky:
+			weather(scene,sky)
 		scene.zoom = float(shot[4]) if shot.size()>4 and float(shot[4])>0 else 18.0
 		scene.view_index = int(shot[5]) if shot.size()>5 else 1
 		scene.sync_view()
@@ -71,3 +77,18 @@ func run():
 		root.get_texture().get_image().save_png(out.path_join(shot[0]+".png"))
 		print("Rendered %s, %.1f m, hidden %.2f" % [shot[0],float(shot[1]),scene.stream.housed()])
 	quit(0)
+
+func weather(scene: Node,sky: PackedStringArray):
+	var clock = scene.clock
+	clock.running = false
+	clock.go_to(clock.month_named(sky[0]))
+	clock.day = floorf(clock.day/clock.MONTH)*clock.MONTH+floorf(clock.moon)+clock.hour/24.0
+	if not scene.weather.running:
+		scene.weather.start(clock,[])
+	scene.weather.held = sky[1]
+	scene.weather.follow(clock)
+	if sky.size()>2:
+		scene.weather.lay(0)
+		scene.weather.lay(float(sky[2]))
+	scene.weather.tell(clock.day)
+	scene.skies._begun = false

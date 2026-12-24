@@ -148,7 +148,7 @@ Seasons and weather
 
 The seasons turn, and everyone shares the same weather. A season lasts nearly six of your days.
 
-- **Rain** is hard on a torch. It gives less light, goes out sooner or later, and may take a few tries to light again. A roof helps. Snow does it no harm.
+- **Rain** is hard on a torch. It gives less light, goes out sooner or later, and may take a few tries to light again. Any roof keeps the rain off, a tent or a porch as much as a house. Snow does it no harm.
 - **Snow** falls in the north in winter. It slows you, and you slide a little when you stop. Steep slopes get too slippery to climb, so look for a way round. Roads stay open.
 - **Where people walk, it packs down.** Following somebody's path is quicker than making your own.
 - **Ice** carries you only where a whole lake has frozen over. You start slowly and stop very slowly.
