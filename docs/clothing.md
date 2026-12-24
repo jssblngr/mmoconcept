@@ -28,7 +28,7 @@
 - **What you wear is what everyone sees:** shirt, trousers, boots, four cloaks, the circlet and the Healer's white, on all fourteen bodies, with every face, hair, beard, hide and coat from Plash's mirror.
 - **Two looks, one switch.** Your people's painted outfit is kept whole. **Shift+G**, or the button under your figure on the character page, changes between it and your own clothes. Changing a garment shows it by itself. Everybody starts as painted.
 - **A dye is only a colour.** The paint keeps its folds, weave and stitching. A new one is one line in [tailoring.gd](../game/tailoring.gd).
-- **Saved and shared.** One bit a traveller on the wire, protocol 59, version 0.66.0 for now: `claude/lore-spirit` and `claude/lore-moon` hold 57 and 58. Saves stay archive 17.
+- **Saved and shared.** One bit a traveller on the wire, protocol 59, version 0.66.0 for now. Other branches use 57 to 59 too, so the numbers are settled when this joins `main`. Saves stay archive 17.
 
 **Kept from `character-quality-pass`:** the fourteen bodies in shirt sleeves, the dyes, the four cloaks in three cuts on live cloth, the circlet, the switch. **Left there:** its skins, hair, face shapes and head sizes, which 0.60 replaced, and its version numbers. That branch is untouched.
 
@@ -46,7 +46,7 @@
 
 ### What it costs
 - **About 61 MB** more to download.
-- **Moving the cloth:** six travellers running in long cloaks take 6 to 7 ms a frame on the Linux machine used here, against 2 to 3 ms in their painted outfits. That is a slow machine, but it is two to three times as much. **It has to be measured on the M1 Air.** If it's too much, travellers further off can have their cloaks worked out every second frame.
+- **Moving the cloth:** six travellers running in long cloaks take 6 to 7 ms a frame on the Linux machine used here, against 2 to 3 ms in their painted outfits. That is a slow machine, but it is two to three times as much. The creator, told of this on 24 December: "frame rate is fine." No measurement with a long cloak has been reported, and cloaks aren't being cut down for speed. If it's ever needed, travellers further off can have theirs worked out every second frame.
 - Nothing extra while nobody shows their own clothes.
 
 ### Checked
