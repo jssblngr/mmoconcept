@@ -139,6 +139,24 @@ Ask "Take my lessons out". He warns that some practice slops away forever, more 
 
 **Somebody from before 0.61.** Healers keep everything and hold an ember. A Traveller the spring had answered gets a coal from Sella that is awake already. A Traveller with Pip’s unbound stone has an ember, and only has to go to Sella.
 
+### A playtest route
+
+About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-status.md#061--the-lighthouse-small-needs-and-the-ember--24-december) says.
+
+| | |
+| --- | --- |
+| ![The coal in the light](art/lighthouse/lighting-below.jpg) | ![At the glass](art/lighthouse/lighting-above.jpg) |
+| ![From the pier, as a coal is lit](art/lighthouse/lit-from-the-pier.jpg) | ![A coal, nearly there, and an ember by night and by day](art/lighthouse/ember.jpg) |
+
+1. Press **N** for a new traveller, or play on with a Traveller you have. Ask Sella about the Healer.
+2. Listen, ask about, and help five people. Look at the bottom of the satchel (**I**) now and then. After the fourth, ask Orris about Tovin.
+3. When the coal is awake, ask Sella what it wants. Walk to the lighthouse. **T** skips an hour if it is night.
+4. Talk to Merrin, ask for the glass to be turned, and stand in the light. Walk with it.
+5. Then the other job: climb to the gallery and walk round the brass ring with the gleam.
+6. Go back to Sella and pledge. Heal somebody.
+
+**To judge.** Would you have worked out where the coal had to go, and when? Was a minute and a half in the light too long? Is it clear up on the ring what to do? Does Merrin say too much?
+
 ## The lagoon (tile 2_15)
 
 *Since 0.61 nobody needs the lagoon to become a Healer. It all still works, and Pip’s stones are moon eggs that aren’t given to anybody for now.*

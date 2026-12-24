@@ -1126,3 +1126,5 @@ They are gone from today's files. The Git history still has them.
 - **The healing glow is still blue, and the hum is the same.** Healing was to stay as it was. A gold glow would suit an ember better. That is for the creator to say.
 - **The Moonstone Shrine is the Linen Porch.** One of the Fighters says Pebblewick has no shrine, and now that is true, as far as anybody admits.
 - **Pip keeps moon eggs,** and says they used to go to anybody with a kind face, which was a mistake.
+
+**Left open on purpose.** Whether an ember goes dark when you depart: everything a departing traveller loses is settled in one place (`Services.depart`), so it can be added there. Who the followers of the Sun are, and where Merrin comes from. What moon eggs are for.

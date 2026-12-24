@@ -1342,6 +1342,8 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 ## 0.61 · The lighthouse, small needs and the ember
 
+**Spoilers in this section.**
+
 **Change.** The lighthouse, what people are missing, the coal, the lighting, and the ember in place of the moonstone. Protocol 56, archive 17. [Status and route](project-status.md#061--the-lighthouse-small-needs-and-the-ember--24-december).
 
 **New checks.** Run them from `game/` like the others. **Spoilers in all of them.**
@@ -1357,7 +1359,17 @@ To take pictures: `tests/lighthouse_views.gd`, `tests/needs_views.gd` and `tests
 
 **Measured.** Two people took 63 seconds to light a coal, walking with a delay of 0.4 s. On a fair day the glass was covered 24% of the time, for 90 s at the longest. Over the years the Sun reaches it in 67% of the usable hours.
 
-RESULTS
+**Linux, Godot 4.7.2, isolated saves, 0 failures at the end:** lighthouse, needs, ember, moonstone, the seven gameplay suites (route, combat, traveler, hunt, replay, settlement, respawn), content, weather, care, raising, training, teachers, first ranks, untraining, lagoon, mayors_house, tavern, folk, night, new_stars, satchel, guise, wire, atlas, signs, landmarks, chunking, departure, identity, pace, outlook, leaks, workshop, accounts, sharing, select, chat, archery, system, voyage, delivery, facing, toll, ways, creatures, wild, danger, hive, group, balance, fishing, felling, forge, muse, landscape, blows, doorway, granary, stride, water, roads, hearths, hands, smooth, character_studio, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/snow.sh`. The seeded replay plays out as before.
+
+**Failing before and after, in the same words:** walls, relief, expedition and west. They look for things in the land of before 0.42.
+
+**Found by the suites and mended.** The keeper stood too near the bench to be walked up to from the north. Lost things took the places in the grass that are kept for creatures. The ember’s glow would have shown as a pale square in driving snow. The life test pressed **E** beside Orris and picked up what was lying there.
+
+**The world was generated twice** from the same source and came out the same, but for `7_20`, whose parts are numbered differently each time.
+
+**Not tested.** The lighting by two real clients over a network: it was done by two travellers on one server, with every message packed and unpacked. Nobody has walked any of this with a mouse.
+
+**Nothing tried on a Mac or on Windows.** Software drawing in 1280 × 720 needed 365 to 424 draws and 0.8 to 0.9 million triangles on the gallery facing the town. The hall of the tower needs 119 and 0.29 million, so the gallery is the place to watch the frame rate.
 
 ## 0.60 · Plash's mirror
 

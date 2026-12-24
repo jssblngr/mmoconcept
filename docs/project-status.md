@@ -4,34 +4,29 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## 0.61 · The lighthouse, small needs and the ember · 24 December
 
-**Spoilers below.** Healers move from the moonstone to a sun ember ([the creator’s decision](decisions.md#24-december--earth-sun-and-moon)).
+Healers move from the moonstone to a sun ember, by the creator’s decision. **How they come by one is a secret for players to find out.** It is on [the spoiler page](teachers.md#the-coal-and-the-lighthouse-061), with a [route for the Mac](teachers.md#a-playtest-route), and not on this one.
 
 **Built and tested on Linux, on the branch `claude/lore-ember`, not on `main`.** Version `0.61.0`, protocol 56, archive 17, tile check `643ed419ecad`. **Host and players update together.** Once 0.61 has saved a traveller, 0.60 can’t open them. Nothing was tried on a Mac.
 
 | | |
 | --- | --- |
-| ![The bay from the gallery](art/lighthouse/deck-town.jpg) | ![From the pier, as a coal is lit](art/lighthouse/lit-from-the-pier.jpg) |
-| ![The coal in the light](art/lighthouse/lighting-below.jpg) | ![At the glass](art/lighthouse/lighting-above.jpg) |
+| ![The bay from the gallery](art/lighthouse/deck-town.jpg) | ![The stars from the gallery](art/lighthouse/deck-stars.jpg) |
 
-- **A lighthouse on the bluff** northwest of the town: six floors, a well down the middle of them all, and a gallery where the view turns with you. The lamp doesn’t spoil the stars for whoever is up there.
+- **A lighthouse on the bluff** northwest of the town: six floors, and a gallery where the view turns with you. The lamp doesn’t spoil the stars for whoever is up there.
 - **[Small needs](art/needs/needs.jpg).** Eight people in Pebblewick are missing something each day of the world. You hear about it, find it or fetch it, and hand it over. Nothing is counted and nothing can be earned.
-- **Sella’s coal** wakes as you help people, about five of them. Tovin can be the last: bring him a cup and he sits down.
-- **It is lit in the lighthouse,** by day. One of you keeps the glass turned to the Sun, the other keeps the coal in the light on the floor. Alone, Merrin the keeper turns the glass, and it takes longer.
-- **[The ember](art/lighthouse/ember.jpg)** is gold and white, in the palm of the left hand. Healing is exactly as it was.
-- **Nobody is stuck.** Healers keep everything. Whoever was half way through the old trial gets a coal that is awake, and whoever had Pip’s stone has an ember.
+- **The sun ember** is gold and white, in the palm of the left hand. Healing is exactly as it was.
+- **A new way to become a Healer.** It begins with Sella, takes about half an hour, and can be done alone or with a friend.
+- **Nobody is stuck.** Healers keep everything. Whoever was half way through the old trial asks Sella and loses nothing.
 - **Moonpool** is all still there, and nobody needs it to become a Healer.
 
-**Mac playtest route (about 25 minutes, solo).**
+**Mac playtest route (about 8 minutes, solo).** The longer one, with the secret in it, is on the spoiler page.
 0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Without the copy that traveller can’t go back to `main`.
-1. In GitHub Desktop fetch, choose the branch `claude/lore-ember` and pull. Open Godot, let the import finish and press **F5**. Press **N** for a new traveller, or play on with a Traveller you have.
-2. Ask Sella about the Healer. Then listen, ask about, and help five people. Look at the bottom of the satchel (**I**) now and then.
-3. When the coal is awake, ask Sella what it wants. Walk to the lighthouse from the signpost on the North Beach road. **T** skips an hour if it is night.
-4. Talk to Merrin, ask for the glass to be turned, and stand in the light. Walk with it.
-5. Then the other job: climb to the gallery and walk round the brass ring with the gleam. Stay for the view, and go to the rail. Try it at night too.
-6. Go back to Sella and pledge. Heal somebody.
-7. Load an old Healer. Is anything missing?
+1. In GitHub Desktop fetch, choose the branch `claude/lore-ember` and pull. Open Godot, let the import finish and press **F5**.
+2. Stand about in the town and listen. Find one thing, fetch another from somebody, and hand both over. The bottom of the satchel (**I**) says what you have.
+3. Walk to the lighthouse from the signpost on the North Beach road, or press **F9**. Climb to the gallery and walk round the rail, by day and at night (**T** skips an hour).
+4. Load an old Healer. Is anything missing? Heal somebody.
 
-**To judge.** Is finding things a chore, or a reason to look about? Did you work out where the coal had to go, and when? Was a minute and a half in the light too long? Is the ember too small to see at your usual distance? The healing glow is still blue: should it be gold? How is the frame rate on the gallery, by day and at dusk?
+**To judge.** Is finding things a chore, or a reason to look about? Is the ember too small to see at your usual distance? The healing glow is still blue: should it be gold? How is the frame rate on the gallery, by day and at dusk?
 
 ## 0.60 · Plash's mirror · 24 December
 
