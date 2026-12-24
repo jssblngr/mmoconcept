@@ -10,7 +10,7 @@
 
 ---
 
-*Creator decision, [24 December](decisions.md#24-december--earth-sun-and-moon): fighters lean on the Earth, healers on the **Sun** and scholars on the **Moon**. Sun and Moon were the other way round until then, as in the picture above. The lock between paths is being talked over again; what this page says of it is how it stands today.*
+*Creator decision, [24 December](decisions.md#24-december--earth-sun-and-moon): fighters lean on the Earth, healers on the **Sun** and scholars on the **Moon**. Sun and Moon were the other way round until then, as in the picture above. **The lock between paths goes** ([the same day](decisions.md#24-december--classes-without-a-lock)), and with it the active discipline, the dormant skills and the limit of two crafts. Nothing of that is built. Where this page and [the new spec](classes.md) differ, the spec is right.*
 
 ## 1. Core Identity, Active Discipline & Switching Rules
 

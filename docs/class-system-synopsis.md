@@ -8,7 +8,7 @@
 
 ---
 
-*Creator decision, [24 December](decisions.md#24-december--earth-sun-and-moon): fighters lean on the Earth, healers on the **Sun** and scholars on the **Moon**. Sun and Moon were the other way round until then. The lock between paths is being talked over again; what this page says of it is how it stands today.*
+*Creator decision, [24 December](decisions.md#24-december--earth-sun-and-moon): fighters lean on the Earth, healers on the **Sun** and scholars on the **Moon**. Sun and Moon were the other way round until then. **The lock between paths goes** ([the same day](decisions.md#24-december--classes-without-a-lock)): anybody will be able to turn towards another side, and the limit of two crafts is being thought over again. Not built yet. What this page says of it is how the game stands today.*
 
 ## Overview: Earth, Sun, and Moon
 

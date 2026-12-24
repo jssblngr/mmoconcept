@@ -13,8 +13,16 @@
 | [E. Abilities on the number keys](#e-abilities-on-the-number-keys) | One, two or none | Drafted: mostly none |
 | [F. First steps to the Moon](#f-first-steps-to-the-moon) | The glow, the book, meditation | Drafted. A tiny first experiment |
 | [G. Crafts](#g-crafts) | How many, without guilds | Drafted. Nothing to build before there's a third craft |
-| H. Who notices | When the remarks come | |
+| [H. Who notices](#h-who-notices) | When the remarks come | Drafted. A small first experiment with two people who are here already |
 | [What it takes to carry it](arms.md) | Which training weapons and armour ask for, and what a newcomer starts with. A page of its own, for the equipment session | Planned |
+
+**All eight parts are written.** What comes next, in this order: Spirit *(being built)*, [Mab and a Fighter's coal](#the-first-build-mab-and-a-fighters-coal) *(decided)*, the peoples *(accepted)*, then [the pull](#the-pull-exactly), which is the big one, and the doors after it. Three small things need nobody to wait for them: [Pip's pool](#the-pool), [Cobb and Seren](#who), and that the first crafts [remember the hours](#g-crafts).
+
+**Open with the creator**
+1. Does [the forge](#where-a-newcomer-meets-it) leave Pebblewick for Fort Rostock?
+2. May [Pip's pool](#the-pool) go in as a secret, without a word to the players?
+3. Should those who [stay in the middle](#g-crafts) be the ones who can learn every craft?
+4. May [Cobb and Seren](#h-who-notices) begin to notice?
 
 Three words are used strictly here. **Decided** is the creator's. **Proposed** is mine, or another session's where it says so. For numbers, **measured** comes from fights in the game's own code, **calculated** from its formulas, and **guessed** means nobody has checked.
 
@@ -1327,3 +1335,135 @@ The old plan let crafts open classes: wood and stone the Geomancer, leather the 
 - `python3 tools/classes.py crafts`. The pace is calculated. The worlds are simulated 400 times each, with people split 70, 15 and 15% into Fighters and healers, those who are halfway, and Travellers. That split is guessed.
 - **Assumed:** making teaches about as much an hour as fighting in mixed company. [The hours of that](economy.md#ranks-over-years-of-play) are a projection too.
 - **Guessed:** 25 and 130 hours. **Nobody has played it.**
+
+---
+
+# H. Who notices
+
+## In two minutes
+
+**Seven or eight people remark on how you lean, each a few times in a year of play, and always as if it had just struck them.** They are the only mirror there is, since the game shows no numbers.
+
+**When.** *Hours in a regular group of three.*
+
+| | Somebody of that side notices | Others notice | What it's like |
+| --- | --- | --- | --- |
+| **First** | in the first hour, about 20 ranks | after about 1 hour, 40 to 50 | "Something's different about you" |
+| **Second** | after about 2 hours, 60 to 80 | after 6 to 11, 130 to 170 | They're sure now |
+| **Third** | after 11 to 17, 170 to 230 | after 45 to 75, 390 to 540 | They treat you as one |
+| **Fourth** | after 65 to 120, 500 to 680 | after 340 to 670, 1,150 to 1,570 | A little in awe, or a little worried |
+| **A name** | at the [last door](#all-the-doors) | | "There goes the Mauler" |
+
+**Three rules keep it a mirror and not a meter.**
+1. **You're only told about a side you already lean to.** Nobody ever hears that there's another one. So the Moon stays hidden from everybody who hasn't found it.
+2. **They notice at different times.** Whoever belongs to a side sees it early, the others late. Two people never agree, so nobody can count ranks by them.
+3. **Once each, and then it's only one of the things they say.** The first time it goes before the gossip. After that it comes up now and then.
+
+**Whoever stands between two sides hears both,** and they contradict each other. Cobb sees a back for carrying wood. Seren asks you to be bright over there. That's right.
+
+**The smallest experiment needs nothing new:** Cobb and Seren, for today's Fighters and healers, three remarks each. Both are in the game, and residents can already say different things to a Fighter and to a healer.
+
+**The question:** may Cobb and Seren begin?
+
+## What the creator said
+
+- "Training more fully towards one side" changes what some residents say, those who pay attention to the shrines. "A moon shrine attendant might comment about how bright and bolsterous you are as a pure healer." [Decided on 24 December.](decisions.md#24-december--classes-without-a-lock)
+- No numbers are ever shown.
+- "They don't have clocks or watches, probably."
+
+The words are [the lore session's](lore.md#who-notices-how-you-lean). This part only says when they come and how they are kept.
+
+## The rule, exactly
+
+1. **How far** is what [the doors](#the-rule-exactly-1) measure already: the hours that lie in a direction, and how much of everything that counts lies there. Nothing new has to be worked out.
+2. **Four steps:** 25 ranks towards a side and a third of all that counts, 100 and half, 320 and two thirds, 950 and two thirds. *Uneven on purpose.*
+3. **Everybody has their own eye.** Whoever belongs to that side notices at 0.6 of the step, everybody else at 1.4.
+4. **In the middle** stands somebody who knows as much as a Fighter of 60 ranks, with no more than a quarter of it on any one side. A second step comes at 300. Somebody who has learned next to nothing hears nothing. Nobody looks twice at a newcomer.
+5. **It follows you back.** Whoever turns away hears the lower remark again, or the other side's. No memory is needed for that, they simply say what they see. *What a trainer says to somebody who has turned away is [in part D](#the-rule-exactly-1).*
+6. **What goes first when you walk up:** that you're badly hurt, that you were here a moment ago, then a new remark about you, then gossip, then anything else.
+
+## Who
+
+*Not everybody. If the whole town said it, it would be a meter after all.*
+
+| Who | Belongs to | State |
+| --- | --- | --- |
+| **Cobb,** the lighthouse keeper | the Sun | here |
+| **Seren,** by the lagoon | the Moon | here |
+| **Whoever sweeps the Earth's statue** | the Earth | comes with [going to ground](lore.md#when-nobody-comes) |
+| **The Sun's followers** | the Sun | come with their story |
+| **Mab,** at the Halfway fire | the middle | here, with the first build |
+| **Two or three who belong to nobody:** Marra, who looks at people's boots, and Aldous, who watches them cross his bridge | none, so the middle eye | here. *My suggestion* |
+
+- **Trainers aren't among them.** They already say how you're coming along with *them*.
+- **Never Pip.** Pip is the way in, and has to know nothing about it.
+- **Only when you talk to them, never aloud.** What a resident mutters into the air is heard by everybody nearby, and one remark about the Moon would give it away.
+
+## The name
+
+*Decided so far: people simply start calling you a Mauler. The lore session's rule: people who weren't told say it first, one after the other, and never the trainer.*
+
+1. **Which name.** The [area](#what-makes-each-area-feel-like-itself) whose own art you have put the most hours into. Somebody with no such art is a Fighter, a healer or a Traveller, and that's a fine thing to be.
+2. **The first to say it** is whoever you happen to talk to, of those who notice. Then a second, somewhere else. Only after the third does it become gossip that others hear.
+3. **The trainer last,** and only when asked: "Is that what they're calling you? I didn't tell them."
+4. **It can change.** A Mauler who takes up the shield is called a Mauler for a good while yet. People are slow. *That needs one word in the save: what they call you.*
+
+## A mirror without words
+
+*A suggestion, for later.* The three sides could show without anybody saying a thing. Two do already, or will:
+- **The Sun:** your ember burns as bright as you lean. Everybody sees it.
+- **The Moon:** [the borrowed light](#the-borrowed-light) reaches as far as you lean.
+- **The Earth has nothing.** It could be your step: a little heavier and duller underfoot the further you go. "You land heavily," says Seren, and she'd be right. It costs one number for each player on the way to the others, and an evening with the footstep sounds.
+
+## The strongest build a min-maxer would find
+
+| Tried | What it gives | What stops it |
+| --- | --- | --- |
+| **Use the remarks as a meter,** to see whether a door is near | They'd know roughly that they're far out | Each person sees it at a different time, and doors are announced anyway |
+| **Read all the lines in the game's files** | The words, but not the Moon's way in: none of them says how | The lines are in the files, like everything residents say. *Whoever digs there has given up being surprised* |
+| **Ask a friend who leans to the Moon what they hear** | "You look rested. How? When?" | Nothing. I hope they do |
+
+## For whoever builds it
+
+1. **The words** go into `voices.json`, beside what a resident says to a Fighter or to a healer today:
+
+```json
+"greetings": {
+  "keeper": {
+    "any": ["…"],
+    "leaning": {
+      "eye": "Sun",
+      "Earth": [["…"], ["…"], ["…"], ["…"]],
+      "Sun": [["…"], ["…"], ["…"], ["…"]],
+      "Moon": [["…"], ["…"]],
+      "middle": [["…"], ["…"]]
+    }
+  }
+}
+```
+
+   A list for each step, with one line or several. Whoever has fewer steps goes on saying the last one.
+2. **One function** beside `ember()` in `wardrobe.gd` says how far somebody leans to each side. The first build and the doors need the same one. The steps stand in `teachers.json`.
+3. **`Voices.greeting`** gets some fifteen lines. What has been heard is kept for the session, like everything residents say. So nothing is added to the save except the name.
+4. **It is decided on the server.** The client gets the finished sentence, and never learns how far anybody leans.
+5. **`content.gd` checks** what it checks for teachers: no digits, and at least one line for each step. *Besides:* no o'clock.
+6. **Tests:** a newcomer hears none. Somebody who leans to one side never hears a line about another. A remark comes once before it joins the rest. Nothing about it is sent to a client. Old lines are still said.
+
+**The first experiment, without the pull:** a Fighter counts as leaning to the Earth and a healer to the Sun, with the ranks they have today. No line for the Moon goes in yet, not even in the file.
+
+## What it costs to build
+
+- **The code:** small. A few hours with tests. *Guessed.*
+- **The words are the work.** About ten lines for each person: four for their own side, two for each of the others, two for the middle. Eight people make eighty lines, and the table in the lore has sixteen of them. The experiment needs twelve.
+- **The name:** small, and one more thing in the save. It can wait a year, until somebody gets there.
+
+## What I would challenge
+
+- **Four steps may be one too many.** The last comes after some months. If words are dear, write three, and let the name be the fourth.
+- **Is anybody listening?** Most players talk to Cobb once and never again. If nobody has noticed after a few weeks, the remark has to come to the player: somebody calls it out as you pass. For the Moon that can't be done.
+- **It mustn't flatter.** Every line should be a little rude or a little puzzled, as they are in the lore's table. The moment they praise you it's a level-up.
+
+## How it was measured
+
+- `python3 tools/classes.py notices`, calculated, with the hours of a fighter in a regular three. A scholar's hours are surely longer: [they learn more slowly](#what-earns-a-scholar-their-ranks).
+- **Guessed:** the steps, and the two eyes. **Nobody has played it.**
