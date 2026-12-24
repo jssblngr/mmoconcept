@@ -100,7 +100,7 @@ func evening(motion):
 	for e in Voices.VOICES.exchanges:
 		if e.lines.any(func(l): return l[0]==WHO):
 			both += int(e.lines.all(func(l): return heard.has(l[1])))
-	check(both==3,"all three talks with Mab are heard (%d)" % both)
+	check(both==4,"all four talks with Mab are heard (%d)" % both)
 	check(mine>40 and heard.size()>18,"he talks to himself (%d, %d different)" % [mine,heard.size()])
 	print("day and night · ",mine," lines of his, ",heard.size()," different, the same twice running ",twice)
 	folk.home()

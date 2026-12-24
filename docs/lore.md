@@ -21,21 +21,21 @@ The words of the stories, the star patterns and whatever is called an idea below
 
 ## The Nobody and the Three Doors
 
-*First draft. This is the half that anybody in Pebblewick might tell you.*
+*First draft. This is the half that anybody in Pebblewick might tell you.* **The creator, 24 December:** "The sun's a she, the earth's a he. The moon is a moon. Looks like a rock. Or cheese, according to the halflings."
 
 > Before there was anybody, there was a Nobody. It had no hands, no supper and nowhere to be, and it was tired of it. So it went knocking.
 >
-> The Earth opened first. She never throws anything away, and her house was full to the roof. “I’d like to be somewhere,” said the Nobody. “Then you’ll want a body,” said the Earth. “I can lend you one. Bring it back when you’re done. I don’t mind a bit of wear.”
+> The Earth opened first. He never throws anything away, and his house was full to the roof. “I’d like to be somewhere,” said the Nobody. “Then you’ll want a body,” said the Earth. “I can lend you one. Bring it back when you’re done. I don’t mind a bit of wear.”
 >
 > The Sun was next. She had every window open and something on the stove. “I’ve a body, and it’s cold,” said the Nobody. So the Sun lent it some warmth. “A little back every evening will do,” she said.
 >
-> The Moon was already awake. He always is. “I’ve a body, and it’s warm,” said the Nobody, “and I can’t think what to do with it.” So the Moon lent it a dream. “Back by morning,” he said, and that’s why you can’t find them after breakfast.
+> The Moon was already up. It looked like a rock, and it didn’t say anything. “I’ve a body, and it’s warm,” said the Nobody, “and I can’t think what to do with it.” Nothing. So the Nobody sat down in the light for a bit, and when it got up again it had a dream. By morning the dream had gone back, and that’s why you can’t find them after breakfast.
 >
 > Then the Nobody was somebody, and it told the others. By the end of the week there was a queue: herons, hares, toads, us. Every people will tell you theirs was first in it. The rats didn’t queue. They went round the back.
 >
-> It was a good while before anyone asked what happens if you can’t pay. The Earth said she’d wait. The Sun said it would all come right. The Moon said nothing, and started writing it down.
+> It was a good while before anyone asked what happens if you can’t pay. The Earth said he’d wait. The Sun said it would all come right. The Moon said nothing. But there was a mark on it that hadn’t been there the night before.
 >
-> He’s still writing. Nobody’s ever asked him where.
+> There are a good many by now. Halflings say it’s a cheese, and that’s mice.
 
 **What it explains, in rules the game already has**
 
@@ -45,16 +45,21 @@ The words of the stories, the star patterns and whatever is called an idea below
 | You fall | The Earth thinks you've come to give it back |
 | Healing costs the healer some of their own Health | They lend you their warmth, and they had it on loan themselves |
 | You depart, and [owe a hidden debt](economy.md#038a--departure) | You settled up early, and it cost you |
-| Fighters get up again | The Earth's favourites. They bring so much back to her, mostly lying down |
+| Fighters get up again | The Earth's favourites. They bring so much back to him, mostly lying down |
 | Scholars | The ones who kept hold of a dream past breakfast |
 
-**How it differs from Clan Lord's story.** Theirs is about three who long to talk to each other, and the children they make. Ours is about lending, and the borrower comes knocking first. Our Sun is a *she* and our Moon a *he*, the other way round. **What is old in it:** Hindu texts say that everyone is [born with three debts](https://hindupedia.com/en/%E1%B9%9A%E1%B9%87atraya_(%E2%80%98three_debts%E2%80%99)), to gods, sages and ancestors, and bodies made of earth are found all over the world. A quick search found no story with these three lenders. It was not a thorough one.
+**How it differs from Clan Lord's story.** Theirs is about three who long to talk to each other, and the children they make. Ours is about lending, and the borrower comes knocking first. Our Sun is a *she* and our Earth a *he*, and the Moon is nobody at all. It's a rock, and it never says a word. **What is old in it:** Hindu texts say that everyone is [born with three debts](https://hindupedia.com/en/%E1%B9%9A%E1%B9%87atraya_(%E2%80%98three_debts%E2%80%99)), to gods, sages and ancestors, and bodies made of earth are found all over the world. A quick search found no story with these three lenders. It was not a thorough one.
+
+**Rock or cheese.** Halflings are quite sure. *In the game on this branch:*
+- Tam, on his tower, under a full moon: "That's a rock. That's a rock. That's cheese."
+- Mab: "It's a cheese, you know. Up there." The monk: "It's a rock. I've been a good deal nearer to it than you." Mab: "Did you take a knife?"
+- *A draft for Pip,* who is a halfling and looks after the eggs: "It's laying again. ... Cheese doesn't lay eggs. I've thought about that a good deal."
 
 ## What the stars are
 
 *First draft, from the creator's idea. People might say this at a graveside.*
 
-> When you've had all you can get out of a life, it has to go back. The Earth takes the body there and then. The Moon has his dreams in by morning. But warmth only goes back a little at a time, so they hang you up in the dark, where there's room, and you send it home to the Sun of an evening.
+> When you've had all you can get out of a life, it has to go back. The Earth takes the body there and then. The dreams are back by morning. But warmth only goes back a little at a time, so they hang you up in the dark, where there's room, and you send it home to the Sun of an evening.
 >
 > That's what stars are. Everybody who ever was, here and everywhere else, paying up.
 >
@@ -73,7 +78,7 @@ The words of the stories, the star patterns and whatever is called an idea below
 
 *The twelve as they stand after three rounds with the creator on 24 December. This is the half that nobody tells.*
 
-**The first twelve who borrowed.** Each found a way of owing that never ends: the wrong thing given back, or the same thing borrowed again. That is why they burn forever. The Moon keeps the accounts, and the sky is where he keeps them. Each season has one for the Earth, one for the Sun and one for the Moon.
+**The first twelve who borrowed.** Each found a way of owing that never ends: the wrong thing given back, or the same thing borrowed again. That is why they burn forever. The count is kept by moonlight, though the Moon has never said so, and the sky is where it shows. Each season has one for the Earth, one for the Sun and one for the Moon.
 
 **The clues are already in the world.** Residents mention nearly all twelve today, and none of them knows it's a list. That is the way in for a scholar: hear enough people talk about bells, kettles and a lamp left lit, then look up.
 
@@ -90,7 +95,7 @@ The words of the stories, the star patterns and whatever is called an idea below
 | | **Summer** | | | |
 | 4 | **The Queen** | Earth | Borrowed one body, then ten thousand more, and has paid for none of them. | The Redjaw Queen. Corrie counts what comes out |
 | 5 | **The Late Arrow** | Sun | Shot straight up at noon on the longest day, to ask for a little more. It hasn't come down. | Linnet, of Gerald: "none is ever lost, only late" |
-| 6 | **The Heron** | Moon | Borrowed one quiet hour and is still in it. The Moon is too polite to mention it. | Dov: "He was here first and he's better at it" |
+| 6 | **The Heron** | Moon | Borrowed one quiet hour and is still in it. The Moon hasn't said anything. It doesn't. | Dov: "He was here first and he's better at it" |
 | | **Autumn** | | | |
 | 7 | **The Axe** | Earth | Borrowed a forest. Leaves one tree in ten standing, and that's only the interest. | Hob's rule. Jonn, who wouldn't go round. Two thousand trunks in Fort Rostock's wall |
 | 8 | **The Lantern** | Sun | Borrowed a light, to see somebody home. It's still up, because they haven't come. | Hesk: "I keep one lamp lit. Someone who has fallen a long way needs a thing to climb toward." |
@@ -98,7 +103,7 @@ The words of the stories, the star patterns and whatever is called an idea below
 | | **Winter** | | | |
 | 10 | **The Antlers** | Earth | The stag hands them back every winter, and borrows a bigger pair. | Nobody yet. The stags wear them, and the ones felled drop them. One line from a hunter would do |
 | 11 | **The Kettle** | Sun | Borrowed one fire, to get through one night. Has been paying it back in tea ever since, to whoever comes in. She lent fire, and tea isn't fire. | Mab's kettle, Orris's copper, and Petra's third helmet |
-| 12 | **The Wolf** | Moon | Borrowed a song, and sings it back to him every night to show it's being looked after. It's the wrong song. He's never said. | Marra: "Wolves are singing. They’re not very good, but they do mean it." |
+| 12 | **The Wolf** | Moon | Borrowed a song, and sings it back to the Moon every night to show it's being looked after. It's the wrong song. The Moon has never let on. | Marra: "Wolves are singing. They’re not very good, but they do mean it." |
 
 **The Antlers open every winter, the Bear every spring.** *Idea:* let the animals keep the same dates. Stags go bare-headed when the Antlers stand at midnight. Bears are gone all winter, and the first one back comes with the Bear. Then somebody who watches the woods can learn to read the sky.
 
@@ -114,9 +119,9 @@ The figures in the game are in [zodiac.json](../game/data/zodiac.json). To see t
 
 *Being worked out with the creator since 24 December. It replaces Clan Lord's departing, with its shrine to attune to and its purgatory. Nothing here is on `main` except [the star](art/lore/new-star.jpg), which lights for today's departing. **Being built since the evening of 24 December** on `claude/lore-wisp`, by the creator's word: "Excited to test that. It requires the record of where you walked also. Don't worry about legacy data from existing characters, there are none that matter."*
 
-> Now and then somebody falls and nobody comes. The Earth takes the body back, which is her right, and the Moon hangs up a star. Then the Earth has a look at what she's got, thinks there's some wear left in it, and grows it again.
+> Now and then somebody falls and nobody comes. The Earth takes the body back, which is his right, and a star goes up. Then the Earth has a look at what he's got, thinks there's some wear left in it, and grows it again.
 >
-> But the star's already up, and the Moon is careful with his books. It takes him two nights to cross it out. Till he does she's watching you, and she wants more for the next one.
+> But the star's already up, and it takes two nights to go out again. Nothing hurries the Moon. Till then he's watching you, the Earth is, and he wants more for the next one.
 
 ### The creator's direction
 
@@ -126,7 +131,7 @@ The figures in the game are in [zodiac.json](../game/data/zodiac.json). To see t
 2. **Your dream gets up as a wisp,** a small light. It can lead people to your body. It can't speak, and there is no way in the game to talk to anyone. Nobody has to follow.
 3. **Only you see the way back:** a thread of blue moonlight wafting from the wisp toward your body.
 4. **Nobody can tell whose wisp it is** until they reach the body. A scholar may learn to, later.
-5. **You go to ground when you choose, from anywhere** the wisp has got to. The Earth takes your body and gives it back at a statue or shrine of hers. Some settlements have one, and some may refuse.
+5. **You go to ground when you choose, from anywhere** the wisp has got to. The Earth takes your body and gives it back at a statue or shrine of his. Some settlements have one, and some may refuse.
 6. **A wisp is not a scout.** It may choose which settlement to look for help in, but not explore or find secrets. A faint warm glow could point the way, as the blue one does.
 7. **It goes three times as fast as a runner,** and no terrain slows it.
 8. **The fall keeps getting deeper while you're out, only much more slowly,** up to a limit after a couple of hours. It stops while you're logged off.
@@ -139,7 +144,7 @@ What the creator hopes to see: ten wisps drifting into town while people are cha
 
 ### Proposals
 
-**Say it before they choose.** Numbers stay hidden, so the words must carry it, or it isn't a conscious choice. When you ask to go to ground: "She'll want something for it." The second time: "She'll want a good deal more this time." After that: "You're deep in her book already. Go to ground anyway?"
+**Say it before they choose.** Numbers stay hidden, so the words must carry it, or it isn't a conscious choice. When you ask to go to ground: "He'll want something for it." The second time: "He'll want a good deal more this time." After that: "You're deep in his debt already. Go to ground anyway?"
 
 **What the marsh wisps have wanted all along.** In the game they keep just ahead of you, wait if you stop, and lead you into bad ground. They aren't trying to drown you. They're taking you to their bodies, and that's where the bodies are. Players have been selling pieces of them to Nib as *wisplight*. *Idea:* follow one all the way, with a healer who reaches deep enough, and it can go to ground at last. A star comes up that night.
 
@@ -158,11 +163,11 @@ What the creator hopes to see: ten wisps drifting into town while people are cha
 
 **How a fall gets deeper.** Today it gets worse by 4 a minute, up to 60, so a light fall is as deep as it can be after 12 minutes. *Proposal:* as today for the first two minutes, so that a healer in the fight still has to hurry, and then ten times slower. A light fall of 14 is then 27 after a quarter of an hour, 45 after an hour, and 60 after two. It should be the same whether or not you leave your body, or everyone would get up as a wisp at once just to slow it. A new healer reaches 14, one with all of Hesk's Raising about 54, and several together reach deeper.
 
-**The Earth's statue.** An old woman in rough stone, sitting, with her hands open and a lap full of dark earth. You come up out of her lap, muddy. She gives you back at the nearest one you have ever touched, so nobody chooses or attunes. Finding a lonely one in the wild is then worth something. It also keeps a newcomer from waking behind Chum's Toll.
+**The Earth's statue.** An old man in rough stone, sitting, with his hands open and a lap full of dark earth. You come up out of his lap, muddy. He gives you back at the nearest one you have ever touched, so nobody chooses or attunes. Finding a lonely one in the wild is then worth something. It also keeps a newcomer from waking behind Chum's Toll.
 
-**Who refuses one.** Cedarhearth, out of guilt. They cut down her forest, and they'd rather she didn't look at them. The Sun's zealots near Fort Rostock refuse one out of pride. Fall near Cedarhearth and you wake eight to ten minutes' run away.
+**Who refuses one.** Cedarhearth, out of guilt. They cut down his forest, and they'd rather he didn't look at them. The Sun's zealots near Fort Rostock refuse one out of pride. Fall near Cedarhearth and you wake eight to ten minutes' run away.
 
-**Names. Unfinished, to come back to.** The creator is not set on any. The idea: everybody says the Earth, the Sun and the Moon, and older names turn up in oaths and old books. First tries were **Marl** (dark, rich soil), **Glede** (an old word for a live coal) and **Tally** (he keeps the count). Not checked against other games.
+**Names. Unfinished, to come back to.** The creator is not set on any. The idea: everybody says the Earth, the Sun and the Moon, and older names turn up in oaths and old books. First tries were **Marl** (dark, rich soil) for the Earth and **Glede** (an old word for a live coal) for the Sun. The Moon needs none. It's the Moon. Not checked against other games.
 
 **The cost, second try.** One rule for everybody: half a rank for the first fall, a whole one for the second, and each one after that a tenth less than the one before. Never more than ten ranks. High ranks take longer to earn, so it grows with you by itself. You owe it, and everything you learn pays it off first. Finished ranks are never taken.
 
@@ -247,7 +252,7 @@ By day its glass gathers the sunlight in. By night it gives the light back, out 
 
 **How it looks.** In the palm of the left hand, gold-white, low and steady, with no flame, so that nobody takes it for a torch. People would say *sun ember*. "Solar" sounds like another century.
 
-**Nothing is wasted.** Moonpool, the two stones, the tide and Pip belong to the Moon, and become the first thing a scholar might find. Pip already says "the moon is laying eggs", so hers are *moon eggs*.
+**Nothing is wasted.** Moonpool, the two stones, the tide and Pip belong to the Moon, and become the first thing a scholar might find. Pip already says "the moon is laying eggs", so they are *moon eggs*.
 
 **Paladins and Blightblades** can't keep an ember alive, but they can wear caught sunlight: **amber**. Clear amber for the Paladin. For the Blightblade the Queen's, which is "warm to the touch" and "something in it still moves". That also answers what the Queen's amber is for, open since 0.49.
 
@@ -488,7 +493,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 8. **When the knight leaves, every lamp that's left goes dark.** "After the knight leaves, following the 75% threshold, all of the lamps go dark."
 9. **Players get no dream for it.** *(One had been proposed.)*
 
-**What it takes from everybody.** The Moon lends dreams, and he only comes round at night. Where a lamp burns all night he can't get in. Cobb gets up in the night and stands looking at the one in the lighthouse. He thinks it's his knees. *He hasn't had a dream since they put it in.*
+**What it takes from everybody.** Dreams come by moonlight, and only at night. Where a lamp burns all night the moonlight can't get in. Cobb gets up in the night and stands looking at the one in the lighthouse. He thinks it's his knees. *He hasn't had a dream since they put it in.*
 
 **Why it's a good trap.** For each player by themselves the lamp is simply better. Only all of them together do any harm, and nobody can see whose fault it is. There's no villain in it, and nobody who takes one did anything wrong.
 
@@ -522,7 +527,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 **How a scholar finds out.** No entry in a book of quests, and nobody who sends you.
 1. *Listen.* In town everybody sleeps splendidly and is tired. Mab, out at her fire, tells you what she dreamt, whether you ask or not.
 2. *Count.* The same evening, the same patch of sky, once from the green and once from Mab's fire. Someone who has been drawing the sky for weeks is the first to know.
-3. *Look underneath.* In blue light there are strokes on the bottom of every lamp, in the Moon's hand: one for each night it has burned. It was never a present. Somebody owes for it, and it isn't you. It's whoever sleeps nearby.
+3. *Look underneath.* In blue light there are strokes on the bottom of every lamp, one for each night it has burned. Nobody knows who makes them. It was never a present. Somebody owes for it, and it isn't you. It's whoever sleeps nearby.
 4. *Try to put it out.* Water won't, wind won't. Pip's pool does, by night, while the Moon is in it. The lamp goes dark for good, and something small and blue goes up.
 5. *Next morning somebody in Pebblewick has had a dream,* and has to tell it to everyone.
 
@@ -565,7 +570,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 | **Marra** | "Nobody's told me a dream all week. I used to get them with the porridge." | "I asked for a song last night. They sang me the one from the night before." | "It's very quiet for a full house." |
 | **Nib** | "Slept like a stone. Feel like one." | "I had an idea for a price this morning. It was the same price." | "It's whatever it says. I don't mind." |
 | **Tarn** | "Can't fault the light. I can see every stitch." | "I've sewn this one already. I thought it was going well." | "It's a sail. It's got sides." |
-| **Tibb** | "Too bright for him." | "Nobody's come round. Nobody." | *Nothing.* He stands by the house at night with his head back |
+| **Tibb** | "Too bright. Can't get in." | "Nothing came. Nothing." | *Nothing.* He stands by the house at night with his head back |
 | **The first dream back** | Nib, to everybody: "There was a goose, and it was my landlord! I've put the soap up to four!" | | |
 
 **What to take care of**
@@ -596,7 +601,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **Still proposals**
 - **Seen from the fort,** on a clear night, the highest peak has a faint shine. "Snow," say the soldiers. That is where all the lights are going.
-- **They paid the wrong one.** They give the Sun her warmth, and leave the Earth's body lying in the snow, where she can't reach it. So no star ever comes up for any of them.
+- **They paid the wrong one.** They give the Sun her warmth, and leave the Earth's body lying in the snow, where he can't reach it. So no star ever comes up for any of them.
 
 ### The shivering monk
 
@@ -725,7 +730,7 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 | | What he might mumble |
 | --- | --- |
 | **The hour** | "Here she comes. Here she comes. Morning." · "Shadow's under my boots." · "Lamps. One, two. Lamps." · "This is the middle. This is the middle of it." |
-| **The moon** | "None of him tonight." · "Bit more. Bit more every time." · "All of him. Look." · "He's late. He's always later." |
+| **The moon** | "None of it tonight." · "Bit more. Bit more every time." · "All of it. Look." · "It's late. It's always later." |
 | **The season** | "Smells green." · "Smells like hay. Hay and sea." · "Leaves are going home." · "Gloves. Both. Both gloves." |
 | **Spring's three** | "She's up. Doesn't count, though." · "On the day. Always on the day." · "Two. Not one. Two." |
 | **Summer's three** | "All those. All hers." · "Still up there. Still up." · "Shh. He's standing." |
@@ -916,11 +921,11 @@ On his way back to the pier it's the same, the other way round.
 
 **The first thing the Moon lends** *(being built on `claude/lore-moon`: the way in is Pip's pool)* is light. The creator calls it **moonlight.** It takes about ten ranks with Pip, stands close to the middle and hardly pulls, so a fighter or a healer may commit to it too: a blue glow on you, in dark places. It is the same blue as the thread that ties a wisp to its body, and nobody says so. It's borrowed, so it runs out. **And it leaves you cold,** by the creator's decision: for a good while afterwards your Spirit hardly comes back. So a healer may learn it, and pays for using it. It's also why whoever carries the blue light draws none of [them](#them). *Suggestion:* the moonwell is Moonpool, which has belonged to the Moon since healers went over to the Sun, and has Seren, the two stones and the tide already.
 
-## Where he writes
+## Where it's written down
 
 *The class session has found that a scholar could learn from things that show only in blue light, and left it to this page to say what they are. All of it is proposed.*
 
-**The answer is in the story every child knows.** "The Moon said nothing, and started writing it down. He's still writing. Nobody's ever asked him where." *Here.* On stones, under benches, on the backs of things, all over the island. It can only be read by his own light, and nobody but a scholar has that. Nobody in the game ever says so. Somebody will remember the story, one night, and sit down.
+**The answer is in the story every child knows.** "The Moon said nothing. But there was a mark on it that hadn't been there the night before." There are marks *here* too. On stones, under benches, on the backs of things, all over the island. They show only in moonlight that somebody carries, and nobody but a scholar has that. Nobody in the game ever says so, and nobody ever says who makes them. *We don't either: the Moon is a rock.* Somebody will remember the story, one night, and sit down.
 
 **What it looks like.** Small cold dots on a stone, joined by hair-thin lines, as if a bit of sky had been pressed there. No word, no name, no sign for a number. **Each of the twelve is drawn just as it stands in the sky,** star for star. The place says what it is, and the shape says where to look for it. That is the whole key to the zodiac, in twelve pieces.
 
@@ -945,8 +950,8 @@ On his way back to the pier it's the same, the other way round.
 - On the pier, under the forty-first board: a very short column, all crossed off. *Tibb owes nobody anything.*
 - In the tavern, on the back of the door: a long one. Orris has never sent anybody away.
 - On the font: one line, crossed out, and written again.
-- On the door of the big house where Chum lives: a mark that isn't in the Moon's hand. *Nobody is told whose. We aren't either.*
-- At the outpost of the Requited: nothing at all, on any stone. He has never written them down. They've paid the Sun and never owed him a dream they kept.
+- On the door of the big house where Chum lives: a mark that isn't in the same hand as the others. *Nobody is told whose. We aren't either.*
+- At the outpost of the Requited: nothing at all, on any stone. Nobody has ever written them down. They've paid the Sun and never owed the Moon a dream they kept.
 - *And one that's new:* when somebody goes to ground, a small mark appears on the nearest statue of the Earth, for as long as their star is up. The same two nights. That's the second thread to the same secret.
 
 **What to take care of.** No marker, no sound, no list of what's been found. It mustn't be a collection. Each place should be worth lying down for in the dark even if there were nothing there.

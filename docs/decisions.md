@@ -1013,6 +1013,8 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 
 ## 24 December · Earth, Sun and Moon
 
+- **The Sun is a she, the Earth is a he, and the Moon is a moon.** "Looks like a rock. Or cheese, according to the halflings." It isn't a person and never says anything. So the Earth's statue is an old man.
+
 **Creator decisions.**
 - **Keep the three:** Earth, Sun and Moon stay under everything, though Clan Lord has them too. What they mean becomes ours.
 - **Everyone is born in debt.** Your body is on loan from the Earth, your warmth from the Sun, your dreams from the Moon. "Pretty good as a base concept. Lets keep that."

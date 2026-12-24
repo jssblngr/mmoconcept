@@ -131,14 +131,14 @@ static func claim(line: String,s: Aloft):
 		"This is the middle. This is the middle of it.": return s.hour>23.5 or s.hour<=.5
 		"More night behind than in front.": return s.hour>=1 and s.hour<5
 		"Nearly. Nearly light. Nearly.": return s.hour>4 and s.hour<=5.2
-		"None of him tonight.","He’s having a night off.": return s.lit<.06 and s.night() and not s.up
+		"None of it tonight.","It’s having a night off.": return s.lit<.06 and s.night() and not s.up
 		"Bit more. Bit more every time.": return s.up and s.night() and s.age>1 and s.age<13
-		"There’s a bit of him. Thin bit.","Thin again. He doesn’t mind.": return s.up and s.night() and s.lit<.35
+		"There’s a bit of it. Thin bit.","Thin again. It doesn’t mind.": return s.up and s.night() and s.lit<.35
 		"Half. Half’s plenty.","Half gone back. Half to go.": return s.up and s.night() and s.lit>.3 and s.lit<.7
-		"Nearly all of him. Nearly.","Bit gone. Only a bit.": return s.up and s.night() and s.lit>.65 and s.lit<.97
-		"All of him. Look.": return s.up and s.night() and s.lit>.95 and s.clear
-		"He’s all here. Good evening.": return s.up and s.night() and s.lit>.95
-		"He’s late. He’s always later.","Not up yet. Let him sleep.": return not s.up and s.night() and s.age>14 and s.age<27
+		"Nearly all of it. Nearly.","Bit gone. Only a bit.": return s.up and s.night() and s.lit>.65 and s.lit<.97
+		"All of it. Look.": return s.up and s.night() and s.lit>.95 and s.clear
+		"It’s all there. Good evening.": return s.up and s.night() and s.lit>.95
+		"It’s late. It’s always later.","Not up yet. Let it sleep.": return not s.up and s.night() and s.age>14 and s.age<27
 		"Smells green.","Mud. Good mud.","New grass. Go round it.","Everything’s getting up.": return s.season==0
 		"Coat off. Coat stays off.","Smells like hay. Hay and sea.","All the leaves are in. All of them.": return s.season==1
 		"Bees. Busy, busy bees.": return s.season==1 and s.hour>=8 and s.hour<18.5
