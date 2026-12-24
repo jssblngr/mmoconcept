@@ -485,7 +485,18 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **And then the hard part:** persuading everybody else to give theirs up. No resident will do that for them.
 
-**How it ends.** The first lamp is the one in the lighthouse, and it's too big to carry. The ships need a light. So the town has to keep Cobb's old wood fire burning again, all night, with everybody hauling. "I told them," he says, "it's not the light I minded. It's that nobody had to get up for it." *The glass that lights the embers is something else and stays.*
+**Getting rid of a lamp** *(the creator, 24 December: "GM intervention and a story event, or do we get players to dispose of lanterns somehow with a scripted mechanism?" What follows is my proposal: the world does the work, and the host may choose the evening.)*
+- *Only Pip's pool puts one out,* and getting there with a lamp is a riddle of its own. Beside a lamp the moonlight on the water is drowned, so whoever carries one can't see the rocks. They still carry you, but somebody without a lamp has to walk ahead.
+- *You can hand yours to somebody else.* So a scholar may collect a dozen and carry them over, lit up like a fair, with every wisp in the neighbourhood behind them. It keeps the pool a secret from those who don't want to know. It also means trusting somebody with a present.
+- *Each lamp gives something back.* In town somebody has had a dream. And whoever gave the lamp up dreams as well, the next time they come into the world: one line, true, about something hidden that they haven't found. That's worth more than a light, and only those who gave one up will ever know.
+- *Nobody can block it by staying away.* A lamp counts only while its owner still plays. And it needn't be the last one: under ten, the town is well enough for the rest.
+
+**How it ends.** The first lamp is the one in the lighthouse, and it's too big to carry. The ships need a light. So the town has to keep Cobb's old wood fire burning again, for one whole night, with everybody hauling. If the fire holds until morning, the lamp isn't needed any more. If it doesn't, they may try again another night. "I told them," Cobb says, "it's not the light I minded. It's that nobody had to get up for it." *The glass that lights the embers is something else and stays.*
+- *It gets ready by itself* once fewer than ten lamps are left. Cobb begins to stack wood.
+- *The host chooses the evening,* so that many can be there, and may play it up with the weather and a notice to everyone, both of which exist. If the host does nothing for a couple of weeks, Cobb lights it himself.
+- *It happens once, and it stays.* Smoke over the lighthouse for good, a different light on the water, and the names of those who carried wood scratched into the stair. Cobb looks ten years younger.
+- *Clemence isn't beaten.* "You've been so kind to try. I'll see whether they'd like some in Tamarak." So the story can go on somewhere else, and those who come later get a part of it too.
+- *And if nobody bothers,* it stays as it is. That's an ending as well.
 
 **The knight.** Working name **Clemence,** as in clement weather. Comes down the road in the morning, stands by the green, never sits, never drinks tea. Kind, patient and entirely sincere. Bare hands, blue at the fingertips. *On the tabard the rays of the sun point inward.* From a distance nobody notices.
 
