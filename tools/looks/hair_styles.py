@@ -109,14 +109,17 @@ def draping(g, length, part=0., lift=None, odds=MIXED, wander=.25, per=.13, befo
             z = -(line(part / .08 * 57) - .009) + tt * (line(0.) + back); x = part * (1 - .5 * tt) + side * .003
             m = 11 if length < .45 else 10; fan = 180 - np.linspace(-1, 1, m) * 82 + g.rng.normal(0, 3, m); fan = np.where(fan > 180, fan - 360, fan)
             order = np.concatenate([np.zeros(m), np.repeat(np.arange(n)[::-1], 2) + 1.]) * .0006
+            e = m + 2 * n; beside = [[q for q in (i - 1, i + 1) if 0 <= q < m] for i in range(m)] + [[q for q in (i - 2, i + 2) if m <= q < e] for i in range(m, e)]          # down the back, and along each side of the parting
             az = np.concatenate([fan, np.degrees(np.arctan2(x, -z))]); r = np.concatenate([np.full(m, .034 * s), np.hypot(x, z) * s]); side = np.concatenate([np.zeros(m), side])
+            if abs(part) > .020:          # parted well to one side: a last lock from the very brow, over the fold of the one behind it
+                sg = np.sign(part); beside += [[]]; order = np.append(order, n * .0006 + .0036); q = (abs(part) / .08 * 57 - 7.) * sg; az = np.append(az, q); r = np.append(r, g.line(q) - .001 * s); side = np.append(side, -sg)
         else:
             order = 0.; az, r = ring(g, gap, lambda a, k=rho: line(a) * k if abs(a) > 40 else line(a) * (k + (1 - k) * .55)); side = np.where(az > part / .08 * 57, 1., -1.)
             if rho > .45: m = np.abs(az) > 74; az, r, side = az[m], r[m], side[m]          # the temples have their own
         L = (length + g.rng.normal(0, .030, len(az)) * length / .5 - np.maximum(r / s - .03, 0) * .75) * s
         paths = g.comb_out(az, r, comb(side), L, steps=34)
         g.layer(paths, wid * g.rng.uniform(.85, 1.15, len(az)), LOCKS, odds=odds, off=off + order, levels=FALLS, wide=wide, tilt=.085 * np.where(side < 0, -1., 1.), least=wid * 1.55 * s if rho is not None and rho < .6 else 0.,
-                shade=.92 + .03 * j + g.rng.normal(0, .028, len(az)), emerge=.026)
+                shade=.92 + .03 * j + g.rng.normal(0, .028, len(az)), emerge=.026, beside=beside if rho is None else None)
 
 
 def pitch(g, az, rho):

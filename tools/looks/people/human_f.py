@@ -27,10 +27,10 @@ def cut(c, tint, head):
     for at, wide in STUBS:
         tail &= np.linalg.norm(c - at, axis=1) > wide
     skin = (g / r < .70) & (r > .16)
-    # Her shoulders stay and the new neck rises out of them. A strip of the old one stays at each side, mostly hidden
-    # inside it: it closes the notches in the new neck's lower edge.
+    # Her shoulders stay and the new neck rises out of them. Behind, a strip of the old one stays at each side, inside the
+    # new one, or one could see down between neck and hood. In front it would lie over the new skin like scales.
     ahead = np.abs(x) < -(z + .026) * .70
-    side = ~ahead & (np.abs(x) > .018) & (z > -.070) & (y < np.where(z < -.045, 1.5025, np.where(x > 0, 1.533, 1.522))) & (y > 1.45) & (out > .030)
+    side = ~ahead & (np.abs(x) > .018) & (z > -.070) & (y < np.where(z < np.where(x > 0, -.034, -.045), 1.5025, np.where(x > 0, 1.533, 1.522))) & (y > 1.45) & (out > .030)
     throat = (y > 1.448) & (out < np.where(ahead, .095, .046)) & skin
     return (y > 1.562) | tail | ((y > 1.50) & (out < .050) | throat) & ~side & ~pit(c)
 
@@ -42,8 +42,8 @@ BODY = dict(
     over=.001,                           # the painted face looks out from here; its skull and hair lean 9 mm to one side
     rest={"Chest": (0, 1.07641792, .00268702), "Head": (0, 1.53321183, .06618281)},
     cut=cut,
-    # Her shoulders are no collar. Below this height they are treated as one, so that the new neck's edge dips under them.
-    flesh=lambda c, tint, head: (tint[:, 2] / tint[:, 0] < .56) & (tint[:, 0] > .35) & (np.hypot(c[:, 0], c[:, 2] + .026) < .10) & ((c[:, 1] > np.where(c[:, 0] > 0, 1.487, 1.497)) | pit(c)),
+    # Her shoulders are no collar: the new neck goes straight down into them, and only the clothes hold it in.
+    flesh=lambda c, tint, head: (tint[:, 2] / tint[:, 0] < .56) & (tint[:, 0] > .35) & (np.hypot(c[:, 0], c[:, 2] + .026) < .10) & (c[:, 1] > 1.44),
     scraps=1.43,
     tall=1.76,
 )
@@ -56,7 +56,7 @@ PEOPLE = {
     # width, jaw, eyes, nose and mouth were measured on the painted figure.
     1: person(
         "The woman of the painting, about 30",
-        "female", KIND, {"head/head-triangular": .06, "head/head-square": .12, "head/head-oval": .12, "cheek/{}-cheek-bones-incr": .85, "cheek/{}-cheek-volume-incr": .2, "chin/chin-prominent-incr": .5, "chin/chin-bones-incr": .15,
+        "female", KIND, {"neck/neck-scale-horiz-decr": 0, "neck/neck-scale-horiz-incr": .25, "head/head-triangular": .06, "head/head-square": .12, "head/head-oval": .12, "cheek/{}-cheek-bones-incr": .85, "cheek/{}-cheek-volume-incr": .2, "chin/chin-prominent-incr": .5, "chin/chin-bones-incr": .15,
                    "nose/nose-scale-vert-decr": .3, "nose/nose-width1-decr": .35, "nose/nose-nostrils-width-incr": .3, "nose/nose-trans-forward": .2, "nose/nose-point-up": .9, "nose/nose-trans-up": .15, "nose/nose-volume-incr": .1, "nose/nose-point-width-incr": .3,
                    "eyes/{}-eye-trans-out": .78, "eyes/{}-eye-scale-incr": 1.45, "eyes/{}-eye-corner2-up": 1.3, "eyes/{}-eye-eyefold-down": .1, "eyes/{}-eye-eyefold-angle-up": .8,
                    "mouth/mouth-angles-up": .1, "mouth/mouth-cupidsbow-incr": .8, "mouth/mouth-trans-up": .12, "mouth/mouth-scale-horiz-decr": .2, "mouth/mouth-upperlip-volume-incr": .3, "mouth/mouth-lowerlip-volume-decr": .3,

@@ -509,7 +509,9 @@ func ask(c: Conn):
 	# Walk to them from the pier: travelers arrive a little apart, so steer by the
 	# snapshot.
 	var number := 1.0
+	var steps := 0
 	for i in 1800:
+		steps = i
 		var away: Vector2 = Residents.PEOPLE[WHO].place-place(c.of(Protocol.S_SNAPSHOT).back(),"Ember")
 		if away.length()<Residents.REACH-.4:
 			break
@@ -519,7 +521,11 @@ func ask(c: Conn):
 		number += 1
 		c.json(["act",number,verb,WHO,""])
 	await wait(func(): return c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]==WHO))
-	check(c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]==WHO),"Sella greets")
+	var greeted: bool = c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]==WHO)
+	if not greeted:
+		# This has failed now and then on a busy machine (24 December) and nobody knows why yet.
+		print("After %d steps at %s; Sella is at %s" % [steps,place(c.of(Protocol.S_SNAPSHOT).back(),"Ember"),Residents.PEOPLE[WHO].place])
+	check(greeted,"Sella greets")
 	c.json(["act",number+1,"ask",WHO,"Is Ember a good name?"])
 	await wait(func(): return service.is_connection_available())
 	var body := await answer(service,"It keeps a night warm.")

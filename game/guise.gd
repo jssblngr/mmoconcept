@@ -213,7 +213,8 @@ static func material(body: String,guise: Array) -> ShaderMaterial:
 		if guise[PATTERN]>0:
 			m.set_shader_parameter("patterned",true)
 			m.set_shader_parameter("pattern",load(FOLDER+body+"_"+entry(body,PATTERN,guise[PATTERN])[1]+".jpg"))
-	if guise[TONE]>0:
+	# Under a new face there is no painted hair left on the figure to dye, only cloth that lay beneath it.
+	if guise[TONE]>0 and guise[FACE]==0:
 		m.set_shader_parameter("own_hair",true)
 		m.set_shader_parameter("hair_even",was.get("even",1.0))
 		m.set_shader_parameter("hair",ink(entry(body,TONE,guise[TONE])[1]))

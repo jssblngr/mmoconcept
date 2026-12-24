@@ -35,7 +35,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **To judge on the Mac.** Do they belong beside the painted people? Which of the forty-five would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
 
-**Being polished now:** the Zo women, some of whom could be taken for men; the Elves' ears, which should lift toward the tip as the painted ones do; and small marks on the Human women's throats. **The Dwarf man keeps his painted face for now.** His beard is one piece with his cheeks and jaw, so new faces for him have to come together with the beards.
+**Being polished now:** the Zo women, some of whom could be taken for men. **The Dwarf man keeps his painted face for now.** His beard is one piece with his cheeks and jaw, so new faces for him have to come together with the beards.
 
 **Not in this step.** Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 
