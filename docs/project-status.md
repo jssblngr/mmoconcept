@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
 
-**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It has the colours, patterns, markings, head sizes, hair and crests, forty-five new faces, and the mirror to choose them in. Beards and the other faces come next. Version `0.60.0`, protocol 53, archive 16, tile check `b6f69e722c06`. **Host and players update together.** It includes the weather of 0.59 and the running of 0.59.1. Once 0.60 has saved a traveller, 0.59 can't open them.
+**Built and tested on Linux, on the branch `claude/zealous-hamilton-fny8lc`, not on `main`.** It has the colours, patterns, markings, head sizes, hair and crests, fifty new faces, and the mirror to choose them in. Beards and the other faces come next. Version `0.60.0`, protocol 53, archive 16, tile check `b6f69e722c06`. **Host and players update together.** It includes the weather of 0.59 and the running of 0.59.1. Once 0.60 has saved a traveller, 0.59 can't open them.
 
 ![The mirror's two pages: a Dwarf, a Human and two Thoom](art/looks/hair/mirror.jpg)
 
@@ -31,11 +31,13 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **To judge.** Which colours are too strong, or missing? Are the heads the right size? Is the first turn to the mirror quick, or is there a pause? Which hairstyles would you never pick, and which is missing? Does long hair move too much, or too little?
 
-**[New faces](art/looks/faces/README.md) are in the mirror**: [forty-five](art/looks/faces/all.jpg), five for every body but the Dwarf man, the Thoom and the Fen. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again; for the Human man it is number 4. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now. Then that the women's necks were "crooked": their heads now stand straight over the collar. Of the faces: "face quality is great though!!" The Dwarf women, the Elves, the Zo, the last two Human men and the Human women were made after that, overnight, and the creator has not seen them.
+**[New faces](art/looks/faces/README.md) are in the mirror**: [fifty](art/looks/faces/all.jpg), five for every body but the Thoom and the Fen. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again; for the Human man it is number 4. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now. Then that the women's necks were "crooked": their heads now stand straight over the collar. Of the faces: "face quality is great though!!" The Dwarf women, the Elves, the Zo, the last two Human men and the Human women were made after that, overnight. The creator on seeing them: "you cooked, as the kids say!!" The Dwarf men came last. The creator has not seen those yet.
 
-**To judge on the Mac.** Do they belong beside the painted people? Which of the forty-five would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
+**To judge on the Mac.** Do they belong beside the painted people? Which of the fifty would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
 
-**The Dwarf man, the Thoom and the Fen keep their painted faces for now.** New ones are being made in three sessions of their own, opened on 24 December. The Dwarf man's will be clean-shaven until beards, which come later in another session, can be chosen like hair.
+**The Dwarf man's new faces are clean-shaven** until beards, which come later in another session, can be chosen like hair. With his painted face he keeps his beard. The first new one, Dour, will be made once more.
+
+**The Thoom and the Fen keep their painted faces for now.** The Fen's new ones are being made in a session of its own. The Thoom's are on hold while the creator decides whether they become a frog people. In dark coats a Fen's hairs show now, so that a black head has a shape. The Thoom sailor's hood and shirt no longer take the colour of his hide.
 
 **Not in this step.** Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 
