@@ -540,10 +540,9 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 - **Every lamp there still is goes dark that same night,** in hands and in satchels. He took the light with him. So nobody has to chase the last quarter, and torches and lanterns are worth something again. It's still a pretty lamp. It just doesn't do anything. *Nobody who was out with one stands there blind:* they still see a few steps, as always, and it happens towards morning.
 - **The one in the lighthouse too.** *(Told to the creator as part of it.)* So Cobb lights his old wood fire. "It's not the light I minded. It's that nobody had to get up for it." From then on there's smoke over the lighthouse and a warmer light on the water, for good. He looks ten years younger. *The glass that lights the embers is something else and stays.* A host who likes may make an evening of it, with everybody hauling wood.
-- **And the embers?** *The creator asked: "how do we create new solar embers? Unless the mirror stays?"* It stays. A new ember is lit by the Sun herself, through the glass, by day, as now. But today the *lamp* also lights an ember again that has gone dark, at any hour, and that would be lost: healers would be worse off for a good deed. **Proposed by the class session, open with the creator:** from then on Cobb's fire does it. Wood is only sunlight that has been standing about for forty years. *Drafts for Cobb:*
-  - "Hold it in there. Go on. It's only wood. It's only sun that's been standing about."
-  - "It likes that better, doesn't it? So do I."
-  - At night: "It's gone out? Everything goes out. That's what I'm for."
+- **And the embers? Decided by the creator:** the glass stays. A new ember is lit by the Sun herself, through the glass, by day, as now. An ember that has gone dark is lit again by day, in the light from the glass, or by another healer at any hour. "I'd say the healer can relight it in the morning or with another healer." At night the lighthouse can't help any more. Until the quest is over the lamp still does it at any hour.
+  - *Turned down:* that Cobb's fire might do it. "Fire making a solar tool doesn't match in my opinion." It gives light and warmth and nothing else.
+  - *Drafts for Cobb,* to a healer who comes at night with a dark ember: "Gone out, has it? Don't look at my fire. That's a fire. Come back when she's up, or find another one of you." And if they wait there: "You can sit. She's never not come."
 - *And later* somebody mentions that they're giving away lamps in Tamarak.
 - *If nobody bothers,* it stays as it is. That's an ending as well.
 
