@@ -28,7 +28,8 @@ void fragment() {
 	vec2 span = fwidth(UV)*1024.0;
 	float grain = log2(max(max(span.x,span.y),1.0));
 	float far = smoothstep(2.6,5.0,grain);
-	float shade = mix(COLOR.r*1.5,.98,.55*far);
+	// All but the hollows of a plait, which set it off from the cloth it lies on.
+	float shade = mix(COLOR.r*1.5,.98,.55*far*smoothstep(.30,.62,COLOR.r*1.5));
 	float light = mix(1.0,lit/dot(painted,vec3(.299,.587,.114)),detail*(1.0-.6*far))*shade;
 	float fair = smoothstep(.32,.72,dot(tint,vec3(.299,.587,.114)));
 	light = mix(light,1.0+(light-1.0)*.62,fair);
@@ -39,6 +40,8 @@ void fragment() {
 	vec3 locks = light*mix(deep,bright,smoothstep(.6,1.6,light));
 	float black = 1.0-smoothstep(.06,.24,dot(tint,vec3(.299,.587,.114)));
 	locks += black*(vec3(.012,.012,.014)+vec3(.060,.064,.074)*smoothstep(.55,1.5,light));
+	// Red and brown hair is redder in its hollows.
+	locks *= mix(vec3(1.0),vec3(1.02,.84,.74),warm*(1.0-smoothstep(.25,.75,light)));
 	// Black hair loses most in its own shadow, and white hardly any.
 	locks *= 1.0-hollow*(.46-.40*dot(tint,vec3(.299,.587,.114)));
 	ALBEDO = clamp(mix(locks,paint.rgb*shade,step(.5,COLOR.b)),0.0,1.0);
