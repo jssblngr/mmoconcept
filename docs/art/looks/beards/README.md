@@ -89,7 +89,7 @@ It needs `pip install bpy==5.3.1 numpy scipy pillow numba opencv-python-headless
 | Pictures | one 1024 sheet shared by every beard, one 512 shadow shared by every face. The mirror's pictures load with the mirror |
 | Files in the repository | about 8 MB |
 
-`tests/guise.gd` puts every beard on every face, and checks its colour, its bones, its size, the hood, the bent head, the swing, who may have it, and that the mirror's page fits with nothing over anything: 10,420 checks in all, no failures.
+`tests/guise.gd` puts every beard on every face, and checks its colour, its bones, its size, the hood, the bent head, the swing, who may have it, and that the mirror's page fits with nothing over anything: 10,988 checks in all, no failures.
 
 Two are over the 1,200 suggested for a shared beard: Full by 28 and Long by 256. Pictures are from Linux with software drawing. **Nothing has been tried on a Mac, and frame rate is not measured.**
 
