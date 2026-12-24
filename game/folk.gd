@@ -38,6 +38,7 @@ const ASIDE := 4.0          # metres a stray stop keeps from other residents
 const GATEWAY := 9.0        # and from a gate
 const BERTH := 1.0          # metres between two people passing
 const UNSEEN := 45.0        # nobody strays into sight out of nowhere
+const AGAIN := 420.0        # seconds before the same talk is overheard again
 const BAFFLED := 6.0        # seconds without getting nearer before another way is sought
 const AWAY := Vector2(-100000,-100000)
 
@@ -82,6 +83,7 @@ var seekers: Array[String] = []
 # Ways found once between two spots, for those who stray: they go to the same
 # places for ever, and looking for a long way costs far more than walking it.
 var ways := {}
+var told := {}               # how a talk began -> seconds until it may come again
 var _script := []             # lines of an exchange still to come: [delay, id, line]
 
 func _init(map):
@@ -227,7 +229,8 @@ func step(dt: float,hour: float,people: Array,held: Dictionary):
 			continue
 		if held.has(life.id):
 			person.walking = false
-			person.heading = person.place.direction_to(held[life.id])
+			if not person.sits:
+				person.heading = person.place.direction_to(held[life.id])
 			life.pause = 1.5
 			life.quiet = maxf(life.quiet,20.0)
 			continue
@@ -793,6 +796,10 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 	for life in lives.values():
 		if life.person.apart:
 			mumble(life,dt,hour,people)
+	for talk in told.keys():
+		told[talk] -= dt
+		if told[talk]<=0:
+			told.erase(talk)
 	if _script:
 		_script[0][0] -= dt
 		if _script[0][0]<=0:
@@ -817,7 +824,9 @@ func converse(dt: float,hour: float,people: Array,held: Dictionary):
 			if other!=life and not other.person.walking and not held.has(other.id) and other.person.place.distance_to(life.person.place)<4.2:
 				beside.append(other.id)
 		var missing: Array = Needs.mutters(life.id,floori(motion.weather.day)) if motion.weather else []
-		var lines: Array = Voices.exchange(life.id,beside,hour,rng,missing,present(hour),life.recent)
+		var lines: Array = Voices.exchange(life.id,beside,hour,rng,missing,present(hour),life.recent,told.keys())
+		if lines.size()>1:
+			told[lines[0][1]] = AGAIN
 		var delay := 0.0
 		for line in lines:
 			_script.append([delay,line[0],line[1]])
