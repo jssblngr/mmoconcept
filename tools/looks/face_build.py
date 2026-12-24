@@ -19,6 +19,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 import face_field as F
+import face_join as J
 import face_men as H
 import face_mesh as M
 import face_paint as K
@@ -107,11 +108,20 @@ def on_body(name, g):
     return k.C + aside(name) + (g - k.C) * k.scale
 
 
+def off_body(name, g, s):
+    """on_body and to_game the other way."""
+    k = Skull(body_of(name))
+    return (k.C + (g - aside(name) - k.C) / k.scale - np.array(BODIES[body_of(name)]["eyes"])) / (s * np.array([-1, 1, -1.]))
+
+
 def collared(name, p, c, s):
     """The neck brought inside its body's collar."""
     body = BODIES[body_of(name)]
     if "neck" not in body:
         return p
+    if J.bare(body_of(name)):
+        g = J.lay(body_of(name), on_body(name, to_game(name, p, s)))
+        return off_body(name, g, s)
     from scipy.ndimage import gaussian_filter, map_coordinates
     x, z, thick = body["neck"]
     kept = measured(body_of(name))
@@ -169,8 +179,15 @@ def eased(name, coarse, s):
         print("ear moves in %.1f mm, slides %.1f up, %.1f back" % (-across * side * 1000, slide[1] * 1000, slide[2] * 1000))
         move[mine] = slide + [across, 0, 0]
         whole |= mine
+    if J.bare(body_of(name)):
+        face = (c[:, 2] > -3.6) & (c[:, 1] < 1.2) & (c[:, 1] > -11.2) & ~hair
     move[face & ~whole] = 0
     held = hair | face | whole
+    if J.bare(body_of(name)):
+        mine, to = J.base(body_of(name), on_body(name, g), c, held)
+        k = Skull(body_of(name))
+        move[mine] = k.C + (to - aside(name) - k.C) / k.scale - g[mine]
+        held = held | mine
     i, j = np.concatenate([q[:, [k, (k + 1) % 4]] for k in range(4)]).T
     w = ((coo_matrix((np.ones(2 * len(i)), (np.r_[i, j], np.r_[j, i])), (n, n)).tocsr()) > 0).astype(float)
     lap = diags(np.ones(n)) - diags(1 / np.asarray(w.sum(1)).ravel()) @ w
@@ -301,6 +318,8 @@ def form(name):
     p = collared(name, p, cf, size)
     h, _ = H.sculpt(name, lines, cf)
     h = h * (1 - .85 * F.step(into, -.8, .6))        # hair lies on a smooth skull
+    if J.bare(body_of(name)):
+        h = h * F.step(J.around(body_of(name), on_body(name, to_game(name, p, size)))[2], .001, .02)
     p = p + F.normals(p, q) * h[:, None]
     say("sculpted")
     _, d = H.sculpt(name, lines, c)
@@ -738,6 +757,16 @@ def finish(name):
         look = np.dstack([look, np.where(on, 0, grown)])
     cv2.imwrite(str(M.CACHE / name / "parts_small.png"), (look * 255 + .5).astype(np.uint8))
     face = where & (parts[..., 1] > .9)
+    if J.bare(body_of(name)):
+        full = np.load(M.CACHE / name / "form.npz")
+        g = on_body(name, to_game(name, d.of(full["p"]), float(full["scale"])))
+        own = H.trait(name, "own", {}).get("hands") or [float(x) for x in np.median(pic[face], 0)]
+        mixed, _ = J.colour(body_of(name), g, c, d.take(pic), own)
+        done = np.zeros_like(pic)
+        done[d.hit] = mixed
+        pic = np.where((d.hit & ~on)[..., None], done, pic)
+        pic = np.where((d.hit | on | dab)[..., None], pic, spread(pic, d.hit)).astype(np.float32)
+        cv2.imwrite(str(M.CACHE / name / "color.png"), (np.clip(pic, 0, 1)[..., ::-1] * 255 + .5).astype(np.uint8))
     tone = lambda m: [round(float(x), 4) for x in np.median(pic[m], 0)]
     brow = parts[..., 0] > .8
     was = {"hair": tone(brow), "skin": tone(face), "eyes": tone((parts[..., 2] > .8) & (pic.max(2) > .08))}
@@ -779,6 +808,10 @@ def small(name):
         i, d = S.target("ears/%s-ear-wing-incr" % side)
         ear[i] = np.linalg.norm(d, axis=1)
     keep = np.where(ear[L["use"]] > .012, .035, keep)
+    if J.bare(body_of(name)):
+        up = J.around(body_of(name), on_body(name, to_game(name, p, float(z["scale"]))))[2]
+        keep = np.where((y > 6.5) & (keep < 1), .07, keep)        # their crowns are bare, and seen against the sky
+        keep = np.where((up > -.008) & (up < .025), np.maximum(keep, .30), np.where(up < -.03, .005, keep))
     uv = L["uv"].reshape(-1, 2).round(5)
     corner = np.unique(np.c_[q.ravel(), uv], axis=0)
     ids, count = np.unique(corner[:, 0].astype(int), return_counts=True)
@@ -871,6 +904,8 @@ def game(name):
     r /= np.linalg.norm(r, axis=1)[:, None]
     relief = low.picture((r * .5 + .5).astype(np.float32))
     relief[on_eyes()] = (.5, .5, 1)
+    if J.bare(body_of(name)):
+        v = off_body(name, J.lay(body_of(name), on_body(name, to_game(name, v, float(z["scale"])))), float(z["scale"]))
     # Eyes join the skin as one piece with one picture.
     V, FF, UV, NN, TT = [v], [f], [uv], [nor], [tan]
     for i, e in enumerate(eye):
@@ -896,7 +931,7 @@ def game(name):
     back = np.cross(along, [0, 1, 0])
     back *= (np.sign(back[:, 2]) * -1 / np.linalg.norm(back, axis=1))[:, None]
     high = np.interp(np.abs(xs), [0, 1.8, 2.55], [.34, .28, .12])[:, None] * [0, 1, 0]
-    deep = np.interp(np.abs(xs), [0, 1.8, 2.55], [.24, .20, .16])[:, None]
+    deep = np.interp(np.abs(xs), [0, 1.8, 2.3, 2.55], [.24, .20, .26, .42])[:, None]
     sv = np.concatenate([strip + high + back * deep, strip + back * deep * .8, strip - high + back * deep])
     sf = np.concatenate([[(i, i + n, i + 1), (i + 1, i + n, i + n + 1)] for k in range(2) for i in range(k * n, k * n + n - 1)])
     su = np.tile(np.array(MOUTH_AT), (len(sf), 3, 1)) + (sv[sf][..., :2] * .0004)
@@ -911,6 +946,9 @@ def game(name):
     P = on_body(name, to_game(name, v, s))
     canon_y = np.r_[nearest(v[: len(V[0])], z["p"], F.fine(L["canon"], "canon")[0]), np.zeros((len(v) - len(V[0]), 3))]
     head = F.step(canon_y[:, 1], -15.2, -11.2)
+    if J.bare(body_of(name)):
+        n = len(V[0])
+        head[:n] = J.follow(body_of(name), P[:n], head[:n])
     tan = tan.copy()
     tan[..., :3] *= turn
     OUT.mkdir(parents=True, exist_ok=True)
