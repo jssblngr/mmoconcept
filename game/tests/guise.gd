@@ -406,6 +406,13 @@ func mirrored(bodies: Array):
 					check(rect.end.x<=Mirror.WIDE-20,"%s: nothing runs off the page" % body)
 			check(low>150 and low<Mirror.TALL-62,"%s: page %d fits above the buttons, %.0f" % [body,which,low])
 		check(Guise.choices(body,Guise.PLAIN).all(func(field): return field in fields),body+": everything is on one page or another")
+		# Hair as it came is the painted head's, or the new face's own.
+		if Guise.Hair.styles(body).size()>1:
+			check(mirror.likeness_of(Guise.HAIR,0)==[mirror.styles,Rect2(0,0,mirror.styles.get_height(),mirror.styles.get_height())],body+": hair as painted")
+			for face in Guise.offers(body,Guise.FACE).slice(1):
+				mirror.guise[Guise.FACE] = face
+				check(mirror.likeness_of(Guise.HAIR,0)==mirror.likeness_of(Guise.FACE,Guise.offers(body,Guise.FACE).find(face)) and mirror.likeness_of(Guise.HAIR,1)[0]==mirror.styles,"%s: hair as face %d came" % [body,face])
+			mirror.guise[Guise.FACE] = 0
 		mirror.turn_to(0)
 		heard.clear()
 		var first: int = Guise.choices(body,Guise.PLAIN)[0]

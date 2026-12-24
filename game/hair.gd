@@ -34,6 +34,7 @@ const STYLES := {
 	18: {"title": "Mop of curls", "length": "medium", "bodies": ["halfling_m", "halfling_f"]},
 	19: {"title": "Kerchief", "length": "medium", "bodies": ["halfling_f"]},
 	20: {"title": "Mountain plait", "length": "long", "bodies": ["zo_m", "zo_f"]},
+	21: {"title": "Thinning", "length": "short", "bodies": ["human_m", "elf_m", "dwarf_m", "halfling_m"]},
 	30: {"title": "No crest", "length": "none", "bodies": ["thoom_f"]},
 	31: {"title": "Low ridge", "length": "short", "bodies": ["thoom_m", "thoom_f"]},
 	32: {"title": "Sail", "length": "medium", "bodies": ["thoom_m", "thoom_f"]},
