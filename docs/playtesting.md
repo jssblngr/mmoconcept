@@ -1471,7 +1471,9 @@ All of that was run again after 0.58.1 was merged in.
 
 **Looked at in renders** (software drawing): autumn and bare woods, rain in town, snow at Cedarhearth and the logging camp, a snowstorm, cloud shadows, a frozen Talon Bend, a torch in rain and in snow, one line of prints and a trodden path, campfires and the lake shore in storms, the sky at midnight and two hours later, the W panel. To make more, run `tests/weather_views.gd`; its first lines say how.
 
-**Needs the Mac.** The frame rate in a snowstorm and in a snowy settlement. How snow, ice and paths feel. Every new sound: none has been heard. The figures in the sky on a real screen.
+**The first twelve figures taken out, later on 24 December.** [Why](decisions.md#24-december--clan-lords-own-work-taken-out). On Linux with Godot 4.7.2 and isolated saves, 0 failures before and after in the seven gameplay suites, `weather`, content, `sh tools/life.sh` and `sh tools/online.sh`, and after only in wire, outlook, night, system, leaks, chunking, `sh tools/shared.sh` and `sh tools/snow.sh`. The sky at the first midnight of winter and two hours later was drawn before and after and compared: only the figures and their lines are gone, and every other star is where it was. The solo panel lists *Month 1* to *Month 12*. `tests/weather.gd` now also accepts a month without a figure. **Nothing tried on a Mac.**
+
+**Needs the Mac.** The frame rate in a snowstorm and in a snowy settlement. How snow, ice and paths feel. Every new sound: none has been heard. The night sky on a real screen.
 
 ## Inside, the outside is hidden
 

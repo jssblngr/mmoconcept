@@ -341,7 +341,7 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 | File | Role |
 | --- | --- |
 | [clock.gd](../game/clock.gd) | The hour, moon, month, season and `day`, a count of world days since 1970. Months begin at the new moon |
-| [zodiac.json](../game/data/zodiac.json) | The figures: names, stars and lines. How many there are sets the length of the year |
+| [zodiac.json](../game/data/zodiac.json) | The twelve months, and a figure for each: its stars and the lines between them. All are empty since [24 December](decisions.md#24-december--clan-lords-own-work-taken-out). How many months are listed sets the length of the year |
 | [weather.gd](../game/weather.gd) | The weather itself, and every rule that depends on it: cold, snow, ice, torches, leaves |
 | [trails.gd](../game/trails.gd) | Snow trodden into paths |
 | [motion.gd](../game/motion.gd) | `underfoot`, `footing`, `frozen`: walking in it. `thaw`, `ashore`: being fetched from a lake |
@@ -365,7 +365,7 @@ Protocol 51, archive 15. A traveller's save says nothing about weather, except `
 
 **Paths.** A byte for each square metre, in patches of 16 m, at most 3,000 of them. A walker's stride packs four cells. `news` lists what one traveller has yet to hear within two patches, and `S_TRAILS` sends that three times a second. What they leave behind is told as gone, so a client never keeps an old one. The server alone lays them.
 
-**Stars.** One sphere, turned by a single rotation about the pole: 337 turns in 336 days. The figures and the plain stars are fixed to it, so nothing can drift apart. `fixed(sign)` works backwards from where a figure should stand on its first midnight.
+**Stars.** One sphere, turned by a single rotation about the pole: 337 turns in 336 days. The figures and the plain stars are fixed to it, so nothing can drift apart. `fixed(sign)` works backwards from where a figure should stand on its first midnight. A month with no stars draws nothing.
 
 **Drawing.** Eight shader globals hold it all, set when it changes. Nothing reads the screen back. Rain and snow are one mesh of 2,600 cards moved in the shader. A path is a sheet laid over the ground, one mesh to a patch. Things with plain materials get snow as an overlay, only in tiles where some lies.
 

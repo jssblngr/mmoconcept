@@ -17,9 +17,9 @@ extends RefCounted
 # world.gd's context). One cycle takes a little under two real days.
 #
 # The year (0.59). A month is one turn of the moon, from new moon to new moon,
-# and has a figure in the sky (data/zodiac.json, star_signs.gd). The year is as
-# many months as there are figures: with twelve, 336 days, a little over
-# twenty-three real ones. Its quarters are the seasons, spring first. The day
+# and may have a figure in the sky (data/zodiac.json, star_signs.gd). The year is
+# as many months as that file lists, with or without stars: twelve, 336 days, a
+# little over twenty-three real ones. Its quarters are the seasons, spring first. The day
 # of the year comes from the same clock as the hour, so nobody saves it either.
 # FIRST only says which month the year began on: whole months, so that the moon
 # and the calendar never part. The world's first winter starts with the new
