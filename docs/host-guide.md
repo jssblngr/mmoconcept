@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.60.0. The server uses protocol 54 and should report tile check `d7baca502e52`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 16 from then on, so **back up world-data first**: 0.59 and earlier cannot read a traveler saved since 0.60. Keep your world-data folder when updating.
+Update players and host together to 0.60.1. The server uses protocol 54 and should report tile check `d7baca502e52`. Allow at least three simultaneous players for a new Healer’s trial. Existing saves still work and are kept as archive 16 from then on, so **back up world-data first**: 0.59 and earlier cannot read a traveler saved since 0.60. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -303,7 +303,7 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.60.0 build uses protocol 54 and traveler archive 16, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.59 and earlier refuse a traveler saved by 0.60. New travelers choose their colours at the ship's barber. Travelers you already have look as they did. Use `sail NAME` for anyone who would like to choose. Nothing needs setting up.
+The 0.60.1 build uses protocol 54 and traveler archive 16, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.59 and earlier refuse a traveler saved by 0.60. New travelers choose their colours at the ship's barber. Since 0.60.1 nobody has a painted face: a traveler who had one gets the same person made anew, and keeps their colours. Use `sail NAME` for anyone who would like to choose. Nothing needs setting up.
 
 The 0.59.2 build uses protocol 53, so the server and every player must update together. Saves stay at archive 15. The server now knows where there is a roof, so torches stay lit and no snow lies there. New travelers come ashore at the world’s own hour. Some summer storms bring thunder, and `weather` in the server window says when one does. Nothing needs setting up.
 

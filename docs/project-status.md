@@ -1,4 +1,4 @@
-# The Clearing · POC 0.60.0
+# The Clearing · POC 0.60.1
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
@@ -6,7 +6,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** The first talk with the barber should let you choose a skin colour, hair style, hair colour and, for men, a beard and its colour. Odd skins for Thoom, a wide range of furs and patterns for Fen. Five faces and 5 to 10 hairstyles for each people and sex. Dwarves with beards nobody can match. "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." And "the slightly tilted halfling faces bother me a bit."
 
-**On `main` since 24 December, for playtest.** Built and tested on Linux, not yet tried on a Mac. It has the colours, patterns, markings, head sizes, hair, seventy new faces, beards, crowns for the Frosk women, more hair for women with things to wear in it, and the mirror to choose them in. Version `0.60.0`, protocol 54, archive 16, tile check `d7baca502e52`. **Host and players update together.** It follows 0.59.2 and keeps all of it: weather, running, the hidden outside, puddles and thunder. Once 0.60 has saved a traveller, 0.59 can't open them.
+**0.60.1 takes the painted faces out of the mirror.** The creator, having seen the new ones: "the painted ones are definitely out of place. lets remove the painted ones from the character creator." A traveller saved with a painted face now has the same person made anew, and keeps everything else they chose. Tested on Linux, not yet tried on a Mac. Residents and shipmates are still painted until the NPC builder has given them new looks. Protocol and archive are unchanged, but **host and players update together.**
+
+**0.60 is on `main` since 24 December, for playtest.** Built and tested on Linux, not yet tried on a Mac. It has the colours, patterns, markings, head sizes, hair, seventy new faces, beards, crowns for the Frosk women, more hair for women with things to wear in it, and the mirror to choose them in. Version `0.60.0`, protocol 54, archive 16, tile check `d7baca502e52`. **Host and players update together.** It follows 0.59.2 and keeps all of it: weather, running, the hidden outside, puddles and thunder. Once 0.60 has saved a traveller, 0.59 can't open them.
 
 ![The mirror's two pages: a Dwarf, a Human and two Thoom](art/looks/hair/mirror.jpg)
 

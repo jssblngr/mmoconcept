@@ -156,7 +156,7 @@ func passage(c: Conn):
 	# Written down at once, and there when they come back.
 	await wait(func(): return saved("Ember").get("voyage",{}).get("stage",0)==3)
 	check(saved("Ember").voyage.people=="zo" and saved("Ember").body=="human_m","only the bookmark is written")
-	check(saved("Ember").voyage.guise.map(func(n): return int(n))==[0,3,0,4,0,0,0,0,0,0],"with the colours a zo could have, and no others: %s" % [saved("Ember").voyage.guise])
+	check(saved("Ember").voyage.guise.map(func(n): return int(n))==[1,3,0,4,0,0,0,0,0,0],"with the colours a zo could have, and no others: %s" % [saved("Ember").voyage.guise])
 	check(c.of(Protocol.S_ENTERED).is_empty(),"a bookmark is not a landing")
 	# The pier has the world's weather, so they are told that much aboard.
 	await wait(func(): return c.of(Protocol.S_WEATHER).size()>0,4)
@@ -169,7 +169,7 @@ func passage(c: Conn):
 	await create_timer(.4).timeout
 	var after := saved("Ember")
 	check(after.body=="zo_f" and not after.has("voyage") and after.blade=="Dagger" and after.glints==4 and after.sailed,"landed once, with a dagger and four glints: %s" % [[after.body,after.get("voyage"),after.get("blade"),after.glints]])
-	check(after.guise.map(func(n): return int(n))==[0,3,0,4,0,0,0,2,0,0],"in colours a zo may have: %s" % [after.guise])
+	check(after.guise.map(func(n): return int(n))==[1,3,0,4,0,0,0,2,0,0],"in colours a zo may have: %s" % [after.guise])
 
 # One weather for everyone (0.59). The server alone works it out, from a number
 # that stays with it, and says it to each on the way in and every two seconds.

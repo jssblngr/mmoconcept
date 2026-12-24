@@ -1411,9 +1411,10 @@ func go_under(now: bool):
 
 func play_as(body: String):
 	for figure in [hero,panel.actor]:
-		figure.set_guise([])
+		figure.set_guise(Wardrobe.Guise.plain(body))
 		figure.set_body(body)
-		figure.set_guise(book.shown_guise() if body==book.body else [])
+		if body==book.body:
+			figure.set_guise(book.shown_guise())
 	panel.refresh(book)
 	if dev_bodies():
 		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
@@ -1426,9 +1427,9 @@ func dev_bodies() -> bool:
 func refresh():
 	if net and book.body!=hero.body:
 		play_as(book.body)
-	# A body tried on for a look (F7) is as painted. Aboard, the voyage knows.
+	# A body tried on for a look (F7) looks as it would on arrival. Aboard, the voyage knows.
 	for figure in [panel.actor] if voyage else [hero,panel.actor]:
-		figure.set_guise(book.shown_guise() if figure.body==book.body else [])
+		figure.set_guise(book.shown_guise() if figure.body==book.body else Wardrobe.Guise.plain(figure.body))
 	hero.show_stone(book.stone)
 	hero.arm(book.blade)
 	panel.actor.arm(book.blade)
