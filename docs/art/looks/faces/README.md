@@ -145,7 +145,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 
 - **Mouths, very close.** The line between the lips is a little ragged when a face fills the screen.
 - **They are cleaner than the painted figures,** whose faces have the loose brushwork of a real painting. Theirs is regular when you look for it, most of all across foreheads and cheeks.
-- **The Dwarf man's hair waits to be fitted.** His painted skull is lopsided and the new one even, so until the hair session builds his hair again a little skin shows through at his left temple, most of all in Tousled, and there is a thin gap at his right.
+- **The Dwarf man's new clothes, very close.** The seams on either side of the lacing are straight lines, and in the widest part of a swing the cloak's turned edge parts a little from the yellow trim. The red that his painted hair left on the collar behind his neck is still there.
 - **The old man's hands are young,** and so is his posture. Only the head and neck change.
 - **One expression each.** There is no jaw or eyelid bone, the same as the painted figures.
 - **Their own hair is simple,** with a hard edge at the temple. The hairstyles are better.
