@@ -7,6 +7,8 @@
 | Human man | 5, in the mirror | [Heads](human_m.jpg) · [On the body](human_m-worn.jpg) · [With the new hairstyles](human_m-hair.jpg) |
 | Halfling man | 5, in the mirror | [Heads](halfling_m.jpg) · [On the body](halfling_m-worn.jpg) |
 | Halfling woman | 5, in the mirror | [Heads](halfling_f.jpg) · [On the body](halfling_f-worn.jpg) |
+| Elf woman | 5, in the mirror | [Heads](elf_f.jpg) · [On the body](elf_f-worn.jpg) · [In every hairstyle](elf_f-hair.jpg) |
+| Elf man | 5, in the mirror | [Heads](elf_m.jpg) · [On the body](elf_m-worn.jpg) · [In every hairstyle](elf_m-hair.jpg) |
 | Dwarf woman | 5, in the mirror | [Heads](dwarf_f.jpg) · [On the body](dwarf_f-worn.jpg) |
 | Human woman | 1 of 5, in the mirror | [Heads](human_f.jpg) · [On the body](human_f-worn.jpg) |
 | Zo man | 5, in the mirror | [Heads](zo_m.jpg) · [On the body](zo_m-worn.jpg) · [Where neck meets shoulder](zo_m-join.jpg) |
@@ -17,9 +19,13 @@
 
 ![The Dwarf women](dwarf_f.jpg)
 
+![The Elf women](elf_f.jpg)
+
+![The Elf men](elf_m.jpg)
+
 ## Who they are
 
-None is taken from a real person or a photograph. Number 1 of the Halflings and Dwarf women, and number 4 of the Human men, is the person in the painting, made again.
+None is taken from a real person or a photograph. Number 1 of the Halflings, Dwarf women and Elves, and number 4 of the Human men, is the person in the painting, made again.
 
 | File | In the mirror | Who | What sets them apart |
 | --- | --- | --- | --- |
@@ -48,6 +54,16 @@ None is taken from a real person or a photograph. Number 1 of the Halflings and 
 | `zo_m_3` | Gentle | Of African forebears, about 45 | Heavy and quiet, soft eyes under a big brow, half a smile, locs |
 | `zo_m_4` | Gruff | A quarryman from the cold north, past 70 | A great broken nose, bags and jowls, pale eyes, one brow up, white hair tied back |
 | `zo_m_5` | Flinty | A herdsman of the high steppe, about 35 | Wide cheekbones, level dark eyes, a shut mouth, black mountain plaits |
+| `elf_f_1` | Steadfast | The woman of the painting | Hard to put an age to, a level look, wind-reddened freckled cheeks, warm silver hair in a low knot |
+| `elf_f_2` | Radiant | Of African forebears, about 40 | Long and high-browed, a fine nose, glad to see you, dark coils |
+| `elf_f_3` | Droll | Of East Asian forebears, about 30 | A pointed chin, one brow a little higher than the other, long black hair |
+| `elf_f_4` | Ageless | From hot stony country, past 80 | Lined by smiling, very clear hazel eyes, a silver plait crown |
+| `elf_f_5` | Blithe | Of South Asian forebears, about 25 | The roundest cheeks and the widest smile of the ten, strong dark brows, two plaits |
+| `elf_m_1` | Aloof | The man of the painting | Straight dark brows, long jaw, grey-green eyes, a look that hasn't decided about you, silver tail |
+| `elf_m_2` | Sunny | Of African forebears, about 20 | Square-jawed, full lips, a smile that arrives before he does, black locs |
+| `elf_m_3` | Shrewd | Of East Asian forebears, past 80 | Spare and dry, deep folds, heavy lids over dark eyes, a silver topknot |
+| `elf_m_4` | Patient | Of South Asian forebears, about 50 | Broader than most Elves, a big curved nose, heavy brows, dark waves going grey |
+| `elf_m_5` | Restless | From the far north, about 35 | Freckles, a nose that was broken once, blue eyes, copper hair with shaved sides |
 
 ## In the game
 
@@ -115,6 +131,7 @@ A face is about 0.7 MB of files (the first three, with hair of their own, 1.2). 
 - **Reshape bones, not the finished surface.** Fitting ears point by point crumples them. The builder moves each ear whole.
 - **Age needs three things at once:** `age`, less `weight`, and deeper folds. With one alone a woman of 45 came out 30 and boyish.
 - **Stand the head over its collar** (`over`). The painted one may be to the side, and then every neck leans. The creator saw that too.
+- **Look down into the collar, and from behind.** The borrowed anatomy's neck ends in an edge with a notch at either side. The builder sews the notches up and carries the neck on inside the clothes, so an open cloak no longer shows a hole. Look at a swing too, `"clip": "Swing", "at": 0.15`: that is when a hidden neck comes through the cloak.
 - **Asymmetry goes in the face** (`asym/...`, about .3), never in the skull.
 - **Cloth and skin by colour.** Where a neck touches its collar, no radius will part them.
 - **Freckles, spots and pores are drawn at 2048.** They all but vanish at 1024.

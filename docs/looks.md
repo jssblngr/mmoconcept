@@ -2,7 +2,7 @@
 
 **Creator direction, 24 December.** The barber aboard the Marigold lets you choose. Skin colour, hair style, hair colour, and beard and its colour for men. Thoom may have odd skin colours. Fen have a wide range of furs and different fur patterns, and Thoom something of their own. Five faces for every people and sex, and 5 to 10 hairstyles from short to long. Dwarves have extra long beards nobody else can match. Male Thoom heads a bit smaller, both Fen heads larger.
 
-**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Five new faces each for the Human man, both Halflings, the Dwarf woman and the Zo man are in the mirror too, and the Human woman's first. Her other four, the Elves' and the Zo woman's are being made. Hair and crests are in the mirror as well, on the painted heads and the new ones.
+**Built so far.** Step 1, in 0.60: [status and playtest route](project-status.md#060--plashs-mirror--24-december). Five new faces each for the Human man, both Halflings, the Dwarf woman, both Elves and the Zo man are in the mirror too, and the Human woman's first. Her other four and the Zo woman's are being made. Hair and crests are in the mirror as well, on the painted heads and the new ones.
 
 **Agreed order.** 1. Colours, patterns, markings, head sizes and the barber's mirror. 2. Hair and crests. 3. Beards. 4. Faces. Then a barber ashore. The creator saw the first three new faces on 24 December, found them "better than I expected", and asked for five for each body. So faces go ahead beside hair, and beards come after both.
 

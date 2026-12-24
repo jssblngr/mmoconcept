@@ -63,7 +63,8 @@ func run():
 		var offered := Hair.styles(body)
 		check(offered[0]==0,body+" is offered as painted first")
 		check(offered.size()-1>=4,body+" has a real choice")
-		for style in offered.slice(1):
+		var with_faces := Hair.STYLES.keys().filter(func(id): return body in Hair.STYLES[id].get("faces",[]))
+		for style in offered.slice(1)+with_faces:
 			var name := "%s %s"%[body,Hair.STYLES[style].title]
 			var hair := Hair.piece(body,style,Hair.NATURAL[body])
 			if style==Hair.NO_CREST:
@@ -99,6 +100,8 @@ func catalogue():
 	for style in Hair.STYLES:
 		var entry: Dictionary = Hair.STYLES[style]
 		check(style>0 and entry.title!="" and entry.length in FAR,"style %d is described"%style)
+		for body in entry.get("faces",[]):
+			check(not style in Hair.styles(body) and Hair.fitting(body,style)==style,"%s is not offered %d, but a face may come with it"%[body,style])
 		for body in entry.bodies:
 			check(body in BODIES,"style %d is for a real body"%style)
 			check(Hair.fitting(body,style)==style,"%s may wear %d"%[body,style])
