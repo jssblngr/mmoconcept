@@ -2,6 +2,10 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## On a branch · Clothes that show · 24 December
+
+**Not on `main`.** `claude/clothing-and-equipment`, version 0.63.0, protocol 57, archive 17. All fourteen bodies can show the shirt, trousers, boots, cloak and circlet they wear, dyed, with today's faces and hair. **Shift+G** or the character page changes between that and the painted outfit. Tested on Linux, not on a Mac. [Pictures, costs, a playtest route and what is still to decide](clothing.md).
+
 ## 0.62 · The lighthouse, small needs and the ember · 24 December
 
 Healers move from the moonstone to a sun ember, by the creator’s decision. **How they come by one is a secret for players to find out.** It is on [the spoiler page](teachers.md#the-coal-and-the-lighthouse-062), with a [route for the Mac](teachers.md#a-playtest-route), and not on this one.

@@ -16,3 +16,59 @@
 - Both peoples are already modelled barefoot, so nothing has to be drawn again.
 - **Not built yet.** Today every newcomer starts in hide boots, Halflings and Frosk too, and they can buy the Surf boots. The boots just don't show on their feet.
 - **To settle:** what those two start with instead, what happens to boots they already own, and which other peoples have a rule of their own.
+
+## Built: clothes that show
+
+![All fourteen in clothes they chose](art/clothing/all-fourteen.jpg)
+
+| | |
+| --- | --- |
+| ![In the town at play zoom](art/clothing/town.jpg) | ![Standing, from behind, running and swinging](art/clothing/moving.jpg) |
+
+- **What you wear is what everyone sees:** shirt, trousers, boots, four cloaks, the circlet and the Healer's white, on all fourteen bodies, with every face, hair, beard, hide and coat from Plash's mirror.
+- **Two looks, one switch.** Your people's painted outfit is kept whole. **Shift+G**, or the button under your figure on the character page, changes between it and your own clothes. Changing a garment shows it by itself. Everybody starts as painted.
+- **A dye is only a colour.** The paint keeps its folds, weave and stitching. A new one is one line in [tailoring.gd](../game/tailoring.gd).
+- **Saved and shared.** One bit a traveller on the wire, protocol 57, version 0.63.0. Saves stay archive 17.
+
+**Kept from `character-quality-pass`:** the fourteen bodies in shirt sleeves, the dyes, the four cloaks in three cuts on live cloth, the circlet, the switch. **Left there:** its skins, hair, face shapes and head sizes, which 0.60 replaced, and its version numbers. That branch is untouched.
+
+**Made for it here,** by [gear.py](../tools/looks/gear.py) from that branch's files:
+- The old heads are taken off. Where a painted plait or throat was one piece with the shirt, the shirt is mended and painted over.
+- Hands, arms, legs and tails take the colours and markings of today's faces.
+- The Halfling woman's neck is drawn anew. It was made to vanish in a thick cloak collar, and over a shirt it was a bent stalk. [Her neck now](art/clothing/halfling-neck.jpg).
+- The circlet is fitted to today's skulls.
+
+### Known flaws
+- Up close some shirt collars are ragged, the Halfling man's and the Knott woman's most. At play zoom it doesn't show.
+- Thick hair covers part of the circlet, and long hair may pass through a cloak.
+- A hood can't be raised over your own clothes yet. The button is there and does nothing you can see.
+- The Healer's white shows on whoever wears it, but only Healers can.
+
+### What it costs
+- **About 61 MB** more to download.
+- **Moving the cloth:** six travellers running in long cloaks take 6 to 7 ms a frame on the Linux machine used here, against 2 to 3 ms in their painted outfits. That is a slow machine, but it is two to three times as much. **It has to be measured on the M1 Air.** If it's too much, travellers further off can have their cloaks worked out every second frame.
+- Nothing extra while nobody shows their own clothes.
+
+### Checked
+Linux, Godot 4.7.2: the new `tests/clothes.gd` (every body with every face, hair, beard, ornament and cloak), the core suites, saves, accounts, sharing, wire, voyage, mirror, `life.sh` and `shared.sh`. `tests/hunt.gd` used to expect a cloak *not* to show and now expects it to. The long fishing, felling and forge simulations were not all run, since nothing there changed. **Nobody has seen it on a Mac.**
+
+### On the Mac (5 minutes, solo)
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first.
+2. In GitHub Desktop switch to `claude/clothing-and-equipment`, pull, let the longer import finish and press **F5**.
+3. **Shift+G**. Then **C** and change shirt, trousers and cloak. Run, turn hard, stop, swing at a rat in a long cloak.
+4. **J** steps through the peoples. Is anybody's neck or collar wrong at your usual distance?
+5. **F3** in the square with a long cloak on. What is the frame rate, beside your painted outfit?
+
+## Proposed: clothing and dyes
+
+*To be agreed with the creator, a question or two at a time.*
+
+1. **What does a newcomer look like?** *I suggest their own plain clothes,* so the first dyed shirt or cloak changes something everybody can see. The painted outfit stays as a free second look.
+2. **How free is colour?** *I suggest named dyes only, about twelve,* each from something in the world: madder red, whelk purple, lichen gold, blackcap grey. No colour wheel. A colour then says where you've been, and some can be hard to come by.
+3. **A garment and its colour come apart.** A tailor makes the shirt, an alchemist the dye. Any garment can be dyed again. Today "Madder shirt" is one thing.
+4. **One cut for all seven peoples.** A garment is one item and every body has its own fit, as the cloaks have now. New shapes cost fourteen fittings each, so few cuts and many colours.
+5. **Vey, Ula, Iri and Tarn** go on selling the plain things. Makers sell what's better or rarer.
+
+## Later: equipment
+
+Left by the [class session](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/arms.md) for this page: what each weapon does, one thing that sets each apart, two-handed things, what armour takes in and costs, where the forge stands, and what today's sword becomes. **Nothing of this is built.**

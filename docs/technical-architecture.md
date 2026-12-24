@@ -4,6 +4,16 @@ The standard Godot project lives under [game](../game). The main scene is [boot.
 
 See [the online world](multiplayer.md) for the protocol, accounts, authority, replication and persistence. Operating a server is in the [host guide](host-guide.md).
 
+
+## 0.63 · The clothes a traveller wears
+
+On the branch `claude/clothing-and-equipment`. Cosmetic only. [What it is](clothing.md).
+
+- **Kept and sent.** `geared` in [wardrobe.gd](../game/wardrobe.gd), saved only when true, so archive 17 stands. On the wire it is the high bit of the cloak's byte, field 36 of a row. `outfit` (`gear` or `painted`) is an action anybody may ask for. A hooded game master never shows it.
+- **On the figure.** `in_gear()` in [traveler.gd](../game/traveler.gd) decides which model is mounted. The skeleton's `gear` meta holds the dyes. [guise.gd](../game/guise.gd) then paints dyes and skin as one material, shared by all who look the same, with [painted_gear.gdshader](../game/art/painted_gear.gdshader). What both shaders share is in `painted_guise.gdshaderinc`.
+- **Heads.** Each gear body has its own `faces/<body>_gear_cut.png`. Hair that hung on the painted cloak's bones is hung on the chest instead (`Face.seat`). `Face.NECKS` redraws a neck that doesn't suit a shirt, and [gear_mend.py](../tools/looks/gear_mend.py) must have the same numbers.
+- **If a face, neck or skull changes,** run `python3 tools/looks/gear.py <folder>` again, with `game/art/painted` of the branch `character-quality-pass` as the folder.
+
 ## One project, four roles
 
 ```mermaid

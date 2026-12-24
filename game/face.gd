@@ -85,6 +85,7 @@ static func swap(skeleton: Skeleton3D,body: String,face: int):
 		if face:
 			hang(skeleton,"%s%s_%d" % [FACES,body,face],"Face")
 			if geared:
+				broaden(skeleton,"%s_%d" % [body,face],body)
 				unfold(skeleton,"%s_%d" % [body,face],body)
 			else:
 				mend(skeleton,body)
@@ -180,6 +181,94 @@ static func seat(skeleton: Skeleton3D,piece: MeshInstance3D):
 			skin.set_bind_name(i,"Chest")
 			skin.set_bind_pose(i,skeleton.get_bone_global_rest(skeleton.find_bone("Chest")).affine_inverse())
 	piece.skin = skin
+
+# A neck made to vanish in the thick collar of the painted cloak has a jut in the throat and a dent
+# in the nape, and is a stalk over a shirt. In the clothes they wear its outline is drawn anew: even
+# lines at the front, the back and the sides, from what it is under the jaw to the collar of the
+# shirt. from and to: heights of those two. front, back, side: where it is at the collar, about the
+# middle (x, z). low: how much lower the head sits.
+# tools/looks/gear_mend.py has the same numbers and the same sum, to cut the shirt.
+const NECKS := {"halfling_f": {"from": .858, "to": .788, "front": -.040, "back": .080, "side": .062, "x": .006, "z": .0, "low": .012}}
+const RINGS := 14        # heights at which the old outline is measured
+
+static func broaden(skeleton: Skeleton3D,name: String,body: String):
+	if not NECKS.has(body):
+		return
+	var head: MeshInstance3D = skeleton.get_node("Face")
+	var was: WeakRef = _bodies.get(name+"_broad")
+	var broad: ArrayMesh = was.get_ref() if was else null
+	if broad==null:
+		broad = let_out(head.mesh,head.skin,NECKS[body])
+		_bodies[name+"_broad"] = weakref(broad)
+	head.mesh = broad
+
+static func let_out(whole: ArrayMesh,skin: Skin,by: Dictionary) -> ArrayMesh:
+	var chest := range(skin.get_bind_count()).filter(func(i): return skin.get_bind_name(i)=="Chest")
+	var arrays := whole.surface_get_arrays(0)
+	var shapes := whole.surface_get_blend_shape_arrays(0)
+	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var n := bones.size()/at.size()
+	var moved := {}
+	var held := PackedFloat32Array()
+	held.resize(at.size())
+	# How far the old outline reaches at each height: front, back, side.
+	var reach := range(RINGS).map(func(_r): return [0.0,0.0,0.0])
+	var tall: float = (by.from-by.to)/(RINGS-1)
+	for i in at.size():
+		for k in n:
+			if bones[i*n+k] in chest:
+				held[i] += weights[i*n+k]
+		var ring := roundi((at[i].y-by.to)/tall)
+		if held[i]<.5 or ring<0 or ring>=RINGS:
+			continue
+		var x := absf(at[i].x-by.x)
+		var z: float = at[i].z-by.z
+		if x<.022:
+			reach[ring][0] = maxf(reach[ring][0],-z)
+			reach[ring][1] = maxf(reach[ring][1],z)
+		reach[ring][2] = maxf(reach[ring][2],x)
+	# A height with nothing at it is as the one below it, or above.
+	for way in 3:
+		for ring in range(1,RINGS)+range(RINGS-2,-1,-1):
+			if reach[ring][way]<.012:
+				reach[ring][way] = maxf(reach[ring-1][way] if ring else 0.0,reach[mini(ring+1,RINGS-1)][way])
+	var collar := [-by.front+by.z,by.back-by.z,by.side]
+	var jaw: Array = reach[RINGS-1]
+	for i in at.size():
+		if held[i]<.001:
+			continue
+		var p := at[i]
+		var much := smoothstep(by.from,by.to,p.y)
+		var up := clampf((p.y-by.to)/tall,0.0,RINGS-1.001)
+		var ring := int(up)
+		var out := []
+		for way in 3:
+			var was := maxf(lerpf(reach[ring][way],reach[ring+1][way],up-ring),.012)
+			out.append(lerpf(1.0,lerpf(jaw[way],collar[way],much)/was,held[i]*smoothstep(by.from+.012,by.from-.006,p.y)))
+		# What hangs on below, to close the collar, is drawn in under the shirt.
+		var under := 1.0-.45*smoothstep(by.to,by.to-.030,p.y)*held[i]
+		var side: float = out[2]*under
+		var deep: float = out[0 if p.z<by.z else 1]*under
+		at[i] = Vector3(by.x+(p.x-by.x)*side,p.y-by.low*held[i]*(1.0-much),by.z+(p.z-by.z)*deep)
+		normals[i] = (normals[i]*Vector3(1.0/side,1,1.0/deep)).normalized()
+		moved[i] = at[i]-p
+	arrays[Mesh.ARRAY_VERTEX] = at
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	if whole.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_NORMALIZED:
+		for shape in shapes:
+			var to: PackedVector3Array = shape[Mesh.ARRAY_VERTEX]
+			for i in moved:
+				to[i] += moved[i]
+			shape[Mesh.ARRAY_VERTEX] = to
+	var out := ArrayMesh.new()
+	out.blend_shape_mode = whole.blend_shape_mode
+	for i in whole.get_blend_shape_count():
+		out.add_blend_shape(whole.get_blend_shape_name(i))
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,shapes,{},whole.surface_get_format(0)&(Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS|Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES))
+	return out
 
 static func hang(skeleton: Skeleton3D,path: String,name: String):
 	var source: Node3D = load(path+".glb").instantiate()

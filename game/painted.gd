@@ -108,6 +108,10 @@ static func figure(id: String, geared := false) -> Node3D:
 	if geared:
 		# guise.gd paints this one: the dyes and the skin beside them are one material.
 		dye(bones,"","","",false)
+		# The clips only turn a head, so where it sits holds through all of them.
+		var low: float = load("res://face.gd").NECKS.get(id,{}).get("low",0.0)
+		var neck := bones.find_bone("Head")
+		bones.set_bone_pose_position(neck,bones.get_bone_pose_position(neck)+Vector3.DOWN*low)
 	else:
 		bones.get_node("Outfit").set_surface_override_material(0,cloth_paint(path,.85,.3))
 	bones.set_bone_pose_scale(bones.find_bone("Head"),Vector3.ONE*CAST[id].get("head",1.0))

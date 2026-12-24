@@ -20,13 +20,17 @@ from lib import A, doc
 
 # cover: how far from old skin a new throat may be and still stand in for it, metres. hair: how low loose hair is looked
 # for, as a share of the height of the neck. crumb: a loose piece of fewer triangles goes. wide: how far round a plait the
-# shirt was painted in its shadow. also: boxes (low corner, high corner) of what else lay on the shirt.
-USUAL = dict(cover=.018, hair=.62, crumb=60, wide=.022, also=[])
+# shirt was painted in its shadow. reach: how deep a new neck may lie in the cloth and still push it out. also: boxes (low corner, high corner) of what else lay on the shirt.
+USUAL = dict(cover=.018, hair=.62, crumb=60, wide=.022, reach=.022, also=[])
 ODD = {
     "human_f": dict(wide=.060),
     "zo_f": dict(wide=.075, hair=.50),
-    "halfling_f": dict(also=[((.0, .80, .0), (.12, .95, .2))]),
+    "halfling_m": dict(cover=.035, reach=.040),
+    "halfling_f": dict(cover=.045, reach=.045, also=[((.0, .80, .0), (.12, .95, .2))]),
 }
+# As in game/face.gd NECKS, which says what they are.
+NECKS = {"halfling_f": dict(top=.858, to=.788, front=-.040, back=.080, side=.062, x=.006, z=.0, low=.012)}
+RINGS = 14
 TURNS = 48                                               # how finely heights are told round the neck
 
 
@@ -101,11 +105,46 @@ class Body:
         path.write_bytes(d)
 
 
+def smooth(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def let_out(p, held, top, to, front, back, side, x, z, low):
+    """A neck's outline drawn anew over a shirt (game/face.gd let_out()). held: how much of each place follows the chest."""
+    tall = (top - to) / (RINGS - 1)
+    ring = np.floor((p[:, 1] - to) / tall + .5).astype(int)
+    ok = (held >= .5) & (ring >= 0) & (ring < RINGS)
+    a, c = np.abs(p[:, 0] - x), p[:, 2] - z
+    reach = np.zeros((RINGS, 3))
+    near = ok & (a < .022)
+    np.maximum.at(reach[:, 0], ring[near], -c[near])
+    np.maximum.at(reach[:, 1], ring[near], c[near])
+    np.maximum.at(reach[:, 2], ring[ok], a[ok])
+    for way in range(3):
+        for r in [*range(1, RINGS), *range(RINGS - 2, -1, -1)]:
+            if reach[r, way] < .012:
+                reach[r, way] = max(reach[r - 1, way] if r else 0, reach[min(r + 1, RINGS - 1), way])
+    collar, jaw = np.array([z - front, back - z, side]), reach[-1]
+    much = smooth(top, to, p[:, 1])
+    up = np.clip((p[:, 1] - to) / tall, 0, RINGS - 1.001)
+    r = up.astype(int)
+    was = np.maximum(reach[r] + (reach[r + 1] - reach[r]) * (up - r)[:, None], .012)
+    out = 1 + ((jaw + (collar - jaw) * much[:, None]) / was - 1) * (held * smooth(top + .012, top - .006, p[:, 1]))[:, None]
+    under = 1 - .45 * smooth(to, to - .030, p[:, 1]) * held
+    deep = np.where(p[:, 2] < z, out[:, 0], out[:, 1]) * under
+    return np.stack([x + (p[:, 0] - x) * out[:, 2] * under, p[:, 1] - low * held * (1 - much) - low * (1 - held), z + c * deep], 1)
+
+
 def necks(body):
     """The five new throats and collar strips: places all over them, and the way out from each."""
+    from face_bodies import BODIES
     out = []
     for face in range(1, 6):
         p, t = surfaces(A / "faces" / ("%s_%d.glb" % (body, face)))[0][:2]
+        if body in NECKS:
+            top = BODIES[body]["rest"]["Head"][1]
+            p = let_out(p, np.clip((top + .013 - p[:, 1]) / .026, 0, 1), **NECKS[body])
         w = np.random.default_rng(0).dirichlet((1, 1, 1), 12)
         m = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
         m /= np.maximum(np.linalg.norm(m, axis=1), 1e-12)[:, None]
@@ -240,9 +279,9 @@ def mend(body, src, colours, tone, pic, garment):
     for turn in range(3):
         push = np.zeros((b.n, 3))
         for n in new:
-            for which, way, gap, reach in ((throat, -1, .005, .030), (collar, 1, .0025, .022)):
+            for which, way, gap, reach in ((throat, -1, .005, .030), (collar, 1, .0035, rule["reach"])):
                 i = np.nonzero(which)[0]
-                d, m = off(n, at[i], .035)
+                d, m = off(n, at[i], max(.035, rule["reach"]))
                 need = np.where(np.isfinite(d) & (np.abs(d) < reach), np.maximum(0, gap - way * d), 0)
                 more = way * m * need[:, None]
                 better = need > np.linalg.norm(push[i], axis=1)
