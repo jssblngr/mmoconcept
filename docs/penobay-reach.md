@@ -11,6 +11,7 @@
 ## 1. Setting & Premise *(Creator Direction)*
 
 - **An original archipelago spiritual successor.** *The Penobay Reach* is an original world inspired primarily by *Clan Lord* (alongside other classic MMO influences such as *Final Fantasy XI*) and northern Maine / Aroostook County frontier geography. It is an unofficial spiritual successor, not set in *Clan Lord* continuity.
+- **Everyone is born owing** *(creator decision, 24 December)*. People here say that your body is on loan from the Earth, your warmth from the Sun and your dreams from the Moon. Fighters lean on the Earth, healers on the Sun, scholars on the Moon.
 - **Vast, largely uncharted landmass.** Only the western shoreline is charted so far. The land extends far off the map to the north, east, and south; nobody has yet found the edges of the island in those directions.
 - **Travellers, not exiles.** New players arrive as **Travellers** drawn by tales of adventure, scholarship, or commissions to quell a rising threat of monsters—some species of which reportedly originate on these islands.
 - **Eccentric survivors & moonstone magic.** The archipelago is sparsely inhabited by eccentric locals. One such survivor shared the healing magic of the **moonstone** with earlier Travellers, laying the foundation for the Healer's Guild.

@@ -5,18 +5,20 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabl
 // how bright the star, and 1 for a thread.
 uniform float shown = 0.;
 uniform float threads = 0.;
-varying float height;
+uniform vec3 moon = vec3(0., 1., 0.);
+varying vec3 way;
 
 void vertex() {
 	vec3 toward = mat3(MODEL_MATRIX) * VERTEX;
-	height = toward.y;
+	way = toward;
 	// On the dome round the camera, wherever the camera is.
 	VERTEX = mat3(VIEW_MATRIX) * (toward * 3700.);
 }
 
 void fragment() {
-	// Low down the haze takes them.
-	float clear = smoothstep(.006, .045, height);
+	float height = way.y;
+	// Low down the haze takes them, and the moon stands before them.
+	float clear = smoothstep(.006, .045, height) * smoothstep(.95, 1.03, distance(normalize(way), moon) / .0205);
 	if (UV2.y > .5) {
 		ALBEDO = vec3(.40, .52, .78) * (1. - abs(UV.x)) * threads * clear * .30;
 	} else {

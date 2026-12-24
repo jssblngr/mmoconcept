@@ -1056,15 +1056,17 @@ They are gone from today's files. The Git history still has them.
 | A thaw under somebody | They are moved to the nearest shore, "rescued by a mysterious force". It must hold for very large lakes, and for whoever logs off on the ice or on an island in it. |
 | Wind | Left to the engineer, but it shouldn’t affect movement or play. Here it only slants what falls. |
 
-**The figures are gone since later on 24 December,** at [the creator's wish](#24-december--clan-lords-own-work-taken-out), because they were Clan Lord's. New ones are the creator's to choose. What this section says of the Rat, the Ruknee and the star patterns is how it was until then.
+**The first figures were Clan Lord's** and were [taken out](#24-december--clan-lords-own-work-taken-out) later on 24 December. The sky has twelve again, and [they are ours](#24-december--earth-sun-and-moon). What this section says of the Rat, the Ruknee and the first patterns is how it was in between.
 
-**Nobody tells players any of this.** No page, resident or guide names a month or mentions the figures. The solo panel does, because it is a tool for testing. Keep it out of shared play.
+**The other stars stay put** (creator decision, 24 December): "consistent and fixed so a new one could be observed". About four in ten used to come and go with the moonlight, and two kinds of computer might not have drawn the same ones. Now there is one list of them, worked out in whole numbers, the same everywhere. *Prototype choices:* a full moon at its highest leaves the sky 65% as clear as a dark night, so the faint ones fade and the bright ones only dim. It counts only while the moon is up. No ordinary star stands within 0.8° of a figure's own. Their places changed once, on that day.
+
+**Nobody tells players any of this.** No page, resident or guide names a month or mentions the figures. The solo panel does, because it is a tool for testing. Keep it out of shared play. The server's log and console number the months, so that whoever hosts isn't told either.
 
 **Prototype choices, open to change.**
 
 - **The Rat opens spring.** Clan Lord counts its twelve from the Rat to the Ancient and doesn't tie them to seasons, as far as its page says. Counting from spring puts the Ruknee at the start of winter. Another start is a change of order in one file.
 - **The month's figure is seen at midnight.** In Clan Lord the signs rise with the Sun, so each would be lost in daylight in its own month. Here it has to be seen.
-- **Only the star patterns and the kinds of figure** come from Clan Lord. Its personal names, stories and pictures are left out, because the repository is public. The patterns were taken out on 24 December. New ones change only `zodiac.json`.
+- **Only the star patterns and the kinds of figure** come from Clan Lord. Its personal names, stories and pictures are left out, because the repository is public. The patterns were taken out on 24 December, and ours stand in `zodiac.json` instead.
 - **Which moment counts.** At midnight on the first night of a month, a new moon, its figure stands upright where the usual view looks, 30° west of north. Two hours later the next one stands there. A scholar has to compare the same hour, as real ones did.
 - **The pole stands 58° up,** as from northern Scotland. The figures circle it and never set. Each is lowest in the north, where the views look, and highest behind the traveller.
 - **Lines between the stars** are very faint. They can go, if finding the figures unaided is better.

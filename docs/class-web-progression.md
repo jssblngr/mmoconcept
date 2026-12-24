@@ -4,11 +4,13 @@
 
 ![The Penobay Reach Class Web reference diagram](art/concepts/maps/class-web.png)
 
+*This picture was painted before 24 December and still has the old arrangement: healers under the Moon, scholars under the Sun. The page below is right.*
+
 [World bible & maps](penobay-reach.md) · [Current 0.40 teachers (live prototype)](teachers.md) · [Current 0.40 economy](economy.md)
 
 ---
 
-*Since [24 December](decisions.md#24-december--earth-sun-and-moon) healers belong to the Sun and scholars to the Moon, and the lock between paths is being reconsidered. This page still describes the earlier arrangement.*
+*Creator decision, [24 December](decisions.md#24-december--earth-sun-and-moon): fighters lean on the Earth, healers on the **Sun** and scholars on the **Moon**. Sun and Moon were the other way round until then, as in the picture above. The lock between paths is being talked over again; what this page says of it is how it stands today.*
 
 ## 1. Core Identity, Active Discipline & Switching Rules
 
@@ -26,6 +28,8 @@
 ---
 
 ## 2. The 18-Node Class Web
+
+**Earth** is the Fighter's side, **Sun** the Healer's and **Moon** the Scholar's. So a pure Healer is Pure Sun, Fighter × Healer is Earth ∩ Sun, Fighter × Scholar is Earth ∩ Moon, and Healer × Scholar is Sun ∩ Moon.
 
 ### Center Spine: Uncommitted Traveller & Hidden Scholar
 - **Traveller *(Starting Base)*:** Modest combat ceiling (roughly equal to a well-spec'd **Wayfarer**; cannot heal or train advanced Fighter skills). **Allowed to train all crafting and obscure secondary skills without penalty** (bypassing the 2-craft Guild Focus limit). The **only** path to discovering **Scholar**.
