@@ -2,10 +2,12 @@
 import numpy as np
 
 
-def leaf(c, q, p, ear, tip=(16.5, -1.6, -13.0), high=5.0, belly=.55, cup=.7, thin=1.35, pull=1., thick=.15):
+def leaf(c, q, p, ear, tip=(16.5, -1.6, -13.0), high=5.0, belly=.55, cup=.7, thin=1.35, pull=1., thick=.15, sag=0., hang=1., bow=0.):
     """p with both ears drawn out to a point. c: the average man's places, q: quads, ear: which places are ears'.
     tip: where the point is, from between the eyes (centimetres: outward, up, forward). high: how tall it is where it
-    leaves the head. thin: how soon it narrows. cup: how hollow it is. Its rim is put on that outline, its root stays
+    leaves the head. thin: how soon it narrows. cup: how hollow it is.
+    sag: how far its middle dips before it rises to the point. hang: how much of it is under that line, to one part over it.
+    bow: how far it bends back on the way out. Its rim is put on that outline, its root stays
     where it was, and the skin between is bent as little as can be, so the folds inside are stretched along with it."""
     from collections import defaultdict
     from scipy.sparse import coo_matrix, diags
@@ -51,10 +53,11 @@ def leaf(c, q, p, ear, tip=(16.5, -1.6, -13.0), high=5.0, belly=.55, cup=.7, thi
             a, b = at[-1], np.array(tip)
             t0 = np.clip(((a - foot) @ out_) / long, 0, .3)
             u = t0 + (1 - t0) * t
-            wide = high / 2 * ((1 - u) ** thin * (1 + belly * u * 2.2))
-            mid = foot[1] + (tip[1] - foot[1]) * u
+            wide = high * (1 if up > 0 else hang) / (1 + hang) * ((1 - u) ** thin * (1 + belly * u * 2.2))
+            mid = foot[1] + (tip[1] - foot[1]) * u - sag * np.sin(np.pi * u)
             g = foot + out_ * (long * u)[:, None]
             g[:, 1] = mid + up * wide
+            g -= face * (bow * np.sin(np.pi * u))[:, None]
             g += face * (cup * np.sin(np.pi * np.clip(u, 0, 1) ** .7) * (1 - .4 * u))[:, None]
             w = np.clip(t / .25, 0, 1)[:, None]                # it leaves the head where it did
             g = at * (1 - w) + g * w
