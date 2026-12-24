@@ -203,7 +203,7 @@ An explorer who doesn't care about ranks pays mostly in walking, so it matters w
 
 **Why coal.** Coal is old sunlight. The Earth took it in long ago, sat on it, and never gave it back. So a lump of coal is the oldest unpaid debt there is, and a healer is somebody who starts paying it.
 
-**Waking the coal.** Sella puts it in your hand at the start, black and cold. One simple thing, again and again: *a resident is missing something, and you bring it.* Each has one such need a day of the world, drawn by lot. They already mutter theirs aloud: "Where did I put the wax?" "Who's moved the short stool?" "Who's had the good rope?" "Whose boots are these?" You listen, look about, and hand it over. The coal gets a little warmer each time, and a red thread shows in the cracks. No list and no number. About five of them, half an hour or so, as long as Varn asks of a Fighter.
+**Waking the coal.** Sella puts it in your hand at the start, black and cold. One simple thing, again and again: *a resident is missing something, and you bring it.* Each has one such need a day of the world, drawn by lot. They already mutter theirs aloud: "Where did I put the wax?" (Tarn), "Who's moved the short stool?" (Orris), "Who's eaten my lunch?" (Maud). You listen, look about, and hand it over. The coal gets a little warmer each time, and a red thread shows in the cracks. No list and no number. About five of them, half an hour or so, as long as Varn asks of a Fighter.
 - It stays there afterwards for anybody, for thanks and a bit of gossip.
 - *The last one could be Tovin,* who never asks. "I'll sit down in a minute." Bring him a cup, and he sits.
 
