@@ -25,17 +25,17 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 0. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Without the copy that traveller can't go back to `main`.
 1. In GitHub Desktop fetch, choose the branch `claude/zealous-hamilton-fny8lc` and pull. Open Godot, let the import finish and press **F5**.
 2. Press **N** to sail in again. Take a washroom, and tell somebody in the mess you are one of theirs.
-3. See Plash. Try every row on both pages, the surprise, a drag round the back, and **F** to step back. Is the small picture enough to judge by?
+3. See Plash. Pick each new face, and look at the ones you like from the side. Try every row on both pages, the surprise, a drag round the back, and **F** to step back. Is the small picture enough to judge by?
 4. Talk to her again and sit down once more. Then put the cloak back on, become a Fen or a Thoom, and go back to her.
 5. Choose long hair. On deck, run, stop and turn, and raise your hood (**H**). Look at yourself at the usual distance and at the closest. Then land, and open the satchel (**I**).
 
 **To judge.** Which colours are too strong, or missing? Are the heads the right size? Is the first turn to the mirror quick, or is there a pause? Which hairstyles would you never pick, and which is missing? Does long hair move too much, or too little?
 
-**[New faces](art/looks/faces/README.md) are in the mirror**: forty-five, five for every body but the Dwarf man, the Thoom and the Fen. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again; for the Human man it is number 4. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now. Then that the women's necks were "crooked": their heads now stand straight over the collar. Of the faces: "face quality is great though!!" The Dwarf women, the Elves, the Zo men, the last two Human men and the Human women were made after that, overnight, and the creator has not seen them.
+**[New faces](art/looks/faces/README.md) are in the mirror**: [forty-five](art/looks/faces/all.jpg), five for every body but the Dwarf man, the Thoom and the Fen. The creator asked for the Halflings first, because the painted ones are "detailed, but the tilt makes it very broken and ugly". The new ones look straight ahead. Number 1 of each five is the person in the painting, made again; for the Human man it is number 4. The creator saw early versions and asked for the men's heads, and the first woman's, to be more symmetrical: "the left side ... caved in slightly". Their skulls have two equal sides now. Then that the women's necks were "crooked": their heads now stand straight over the collar. Of the faces: "face quality is great though!!" The Dwarf women, the Elves, the Zo, the last two Human men and the Human women were made after that, overnight, and the creator has not seen them.
 
 **To judge on the Mac.** Do they belong beside the painted people? Which of the forty-five would you change? Is there a pause when one is picked? And should the painted Halfling faces still be offered?
 
-**Being polished now:** the Zo women, some of whom could be taken for men. **The Dwarf man keeps his painted face for now.** His beard is one piece with his cheeks and jaw, so new faces for him have to come together with the beards.
+**The Dwarf man keeps his painted face for now.** His beard is one piece with his cheeks and jaw, so new faces for him have to come together with the beards.
 
 **Not in this step.** Beards, a barber ashore and villagers using the same colours come after the creator has looked.
 
