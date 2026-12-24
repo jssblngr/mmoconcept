@@ -1023,6 +1023,7 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **Whoever departs gets a new star** for two nights of the world, somewhere in a wide patch round the month's figure, a little brighter than the rest. Everybody sees the same one, and nobody ever says why. Every other star stays fixed, so that a new one can be noticed. Both are built (0.60.1).
 - **Departing is Clan Lord's mechanic too,** and is to be talked over again.
 - **The Sun's followers are the Requited,** "funny and harmless at first glance, but the deeper you learn about them, the more unsettling they become - like most fanatics". Paladins rely on them, and they may be the main force behind the soldiers and knights who go into the Blackspruce and inland. [More](lore.md#the-suns-followers)
+- **The Requited have monks,** in a monastery high in the mountains beyond the Blackspruce that nobody can reach. They don't speak, they hum, as a solar ember does. Those who have finished climb to the peak and make their bed in the snow. [The creator's text](lore.md#the-monks-in-the-mountains)
 - **The wisps in the Blackspruce are those knights.** The deeper in, the likelier you meet one. Nobody ever says whose they are.
 - **A new resident lives in Chum's house,** Tibb, who talks with nobody and mumbles about the time, the season and the zodiac as he wanders about. He's always right, and some people call him Saint Tibb. [More](lore.md#the-man-at-chums)
 - **Nobody on the island has a clock,** probably. People go by the sun, the moon, the tide and their legs.

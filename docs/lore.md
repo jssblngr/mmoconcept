@@ -394,7 +394,7 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **What they believe.** Your warmth is on loan from the Sun. Everybody else gives it back a little every evening, and the rest when they die. The Requited think that's rude. They'd like to give it all back now, and they'd love to help you do the same.
 
-**Why they go inland.** The Sun comes up behind the mountains, on the far side of the Blackspruce. So that's where she lives, and somebody ought to go and hand it back at the door. In between lies the darkest forest on the island, full of trees that take her light and keep it. Nobody has ever come back from the mountains. "Well, no," they say, delighted. "Would you?"
+**Why they go inland.** The Sun comes up behind the mountains, on the far side of the Blackspruce. So that's where she lives, and somebody ought to go and hand it back at the door. In between lies the darkest forest on the island, full of trees that take her light and keep it. Nobody is known to have come back from the mountains. "Well, no," they say, delighted. "Would you?"
 
 **Four layers, each a little colder than the last**
 
@@ -412,6 +412,30 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 **Healers aren't theirs,** though both belong to the Sun. A healer keeps people warm and here. To the Requited that only makes the debt longer: "You had him so nearly quit, dear." Raise one of them and they thank you very politely, and are sad all day.
 
 **The free lights.** The one in Pebblewick's lighthouse is the first. They'd like to give one to every settlement, for nothing. No more dark, isn't that kind? But the Moon lends dreams, and he only comes round at night. Cobb gets up in the night and stands looking at the lamp. He thinks it's his knees. *He hasn't had a dream since they put it in.* That can be the long story between the Sun's followers and the scholars, and nobody needs to see it coming.
+
+### The monks in the mountains
+
+**The creator's text, 24 December,** as somebody in the world wrote it:
+
+> The Unrequited Knights might seem fanatical, but you haven't met their monks, have you? They live in a small monastery, high in the mountains east and through the Blackspruce. No one visits them... no one can reach them because of the *mumbles about an unknown threat.*
+>
+> I heard they don't speak, and only hum lowly, the same way those solar embers do.
+>
+> Someone else told me that when they finally reach the peak of their studies, they climb to the peak of the mountain, high above the monastery, and make their bed in the snow. You do know they don't sleep under any covers, right? That's their way of paying the rest of their debt - as close to the sun as they can get, and it's somehow the coldest place they could find.
+>
+> *Memoirs of a fallen monk*
+
+**So it is true from now on that** the Requited have monks and a monastery in the mountains beyond the Blackspruce; something keeps everybody from reaching it; the monks don't speak, they hum; a solar ember hums in the same way; and those who have finished their studies climb to the peak and lie down in the snow.
+
+**What it ties together** *(proposals from here on)*
+- **He calls them the *Un*requited.** Nobody else in the game does. He's the one person who has understood it.
+- **"I heard." "Someone else told me."** He was a monk himself. He writes as if it were hearsay because he can't bring himself to write *I*. He climbed up, lay down, and got cold. Then he came back down, and that's what makes him fallen.
+- **He is the man in three blankets at Mab's fire,** who quit the Requits. The pages turn up here and there. Nobody says that they're his.
+- **The hum.** Cobb already says of the warm spot on his floor: "I don't go in there. It hums." The knights' wisps in the Blackspruce could hum it too, very low. Somebody who has carried an ember will know the sound before they know why.
+- **Seen from the fort,** on a clear night, the highest peak has a faint shine. "Snow," say the soldiers. That is where all the lights are going.
+- **They paid the wrong one.** They give the Sun her warmth, and leave the Earth's body lying in the snow, where she can't reach it. So no star ever comes up for any of them.
+
+**The threat, one idea.** *Something in there finds you by your warmth.* It would explain why nobody gets through and why the monks live there in peace: they've given theirs away, and it doesn't notice them. A torch, a campfire or a healer's ember is the brightest thing for miles. Then the one safe light is a cold one, and only scholars have that: the Moon's blue glow. So the way through needs all three: a fighter, a healer willing to go dark, and somebody the Moon has taught. Nobody would be told. *It needn't be decided or built for a long time.* Until then people only mumble about it.
 
 **What others say**
 - A soldier at the fort: "They go in singing. We count them. We've stopped telling them the number."
@@ -495,6 +519,6 @@ He's always right, and may have the most to say of anybody in the game, though a
 
 1. **Whether other stars should slowly go out** over the years.
 2. **[When nobody comes](#when-nobody-comes)** is nearly settled. Still open: the names, which places refuse a statue, and what to build first.
-3. **[The Sun's followers](#the-suns-followers):** the free lights, and who got out.
+3. **[The Sun's followers](#the-suns-followers):** the free lights, who got out, and what keeps everybody from the monastery.
 4. **[Trainers that pull](#trainers-that-pull):** whether a mix may fight three quarters as well as a fighter, how the trainers just off a corner pull, and who stands between the corners.
 5. **The class pages** have the Sun and Moon the new way round. The moonstone and the lock in them wait for 3 and 4.
