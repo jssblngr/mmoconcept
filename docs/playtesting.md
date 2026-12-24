@@ -1365,7 +1365,9 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Joined with the weather of 0.59, on Linux.** 0 failures in the seven core suites, life, online, shared, guise (3,378 checks), voyage, weather, accounts, sharing, select, wire, content, chunking, untraining, departure, night, character_studio, satchel, folk and blows. Looked at in renders: the three new men and five recoloured travellers in snow, by day and in a storm.
 
-**Needs the Mac.** Whether the mirror opens without a pause, the frame rate with many recoloured travellers, how the colours look on its screen, and dragging the glass with a trackpad.
+**Joined with the hair and crests, the finished Halflings, and the spring buds and lake rescue from `main`, on Linux.** 0 failures in the seven core suites, life, online, shared, guise (4,713 checks), hair (1,883), voyage, weather, accounts, sharing, select, wire, content, chunking, untraining, departure, night, character_studio, satchel, folk, blows, raising and group. After the last faces, which changed only art, guise, hair, voyage, traveler and content ran again. `tools/shared.sh` failed once, on one refused connection while four programs shared the machine, with every check in it passed. By itself it passes. Looked at in renders: the mirror for four bodies, ten Halflings from the front, and eight travellers with new hair by the font at two zooms.
+
+**Needs the Mac.** Whether the mirror opens without a pause, how long hair moves, the frame rate with many recoloured travellers, how the colours look on its screen, and dragging the glass with a trackpad.
 
 ## 0.59 · Seasons and weather
 
