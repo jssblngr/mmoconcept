@@ -127,9 +127,12 @@ The figures in the game are in [zodiac.json](../game/data/zodiac.json). To see t
 3. **Only you see the way back:** a thread of blue moonlight wafting from the wisp toward your body.
 4. **Nobody can tell whose wisp it is** until they reach the body. A scholar may learn to, later.
 5. **You go to ground when you choose, from anywhere** the wisp has got to. The Earth takes your body and gives it back at a statue or shrine of hers. Some settlements have one, and some may refuse.
-6. **A wisp is not a scout.** It may choose which settlement to look for help in, but not explore or find secrets.
-7. **The cost is a good part of the way to the next rank,** and it can go below nothing. Falling, going to ground and trying again and again must not be nearly free.
-8. **The wisps in the marsh are lost souls,** long parted from their bodies.
+6. **A wisp is not a scout.** It may choose which settlement to look for help in, but not explore or find secrets. A faint warm glow could point the way, as the blue one does.
+7. **It goes three times as fast as a runner,** and no terrain slows it.
+8. **The fall keeps getting deeper while you're out, only much more slowly,** up to a limit after a couple of hours. It stops while you're logged off.
+9. **The cost is a good part of the way to the next rank,** and it can go below nothing. It gets worse with every further fall, by less each time, up to about ten hours of play at the highest levels. Somebody of high rank pays more, "since there's more of you to rebuild".
+10. **The wisps in the marsh are lost souls,** long parted from their bodies. They can be struck, and a person's wisp can't. But they are "incredibly" good at dodging, "very hard to hit even for high level fighter classes". That is how you tell them apart, if you can catch one.
+11. **Leading people into trouble as a wisp** "is a feature, not a bug!"
 
 What the creator hopes to see: ten wisps drifting into town while people are chatting, and everyone knowing how big a rescue that means. And somebody who leads people into trouble with their wisp once too often.
 
@@ -137,28 +140,44 @@ What the creator hopes to see: ten wisps drifting into town while people are cha
 
 **What the marsh wisps have wanted all along.** In the game they keep just ahead of you, wait if you stop, and lead you into bad ground. They aren't trying to drown you. They're taking you to their bodies, and that's where the bodies are. Players have been selling pieces of them to Nib as *wisplight*. *Idea:* follow one all the way, with a healer who reaches deep enough, and it can go to ground at last. A star comes up that night.
 
-**You can't dream of a place you've never been.** The wisp can only drift over ground you have walked alive, so it can't find anything new. It sees only what is warm: people, fires, lit windows, and your thread. The rest is mist. It is quick alone, about three times a run, so three or four minutes between settlements instead of ten.
+**You can't dream of a place you've never been.** The wisp can only drift over ground you have walked alive, so it can't find anything new. It sees only what is warm: people, fires, lit windows, and your thread. The rest is mist. From one settlement to another it needs three or four minutes instead of ten.
+- *In practice:* the land is marked off in squares of about 32 metres, and the game ticks each one you walk into. A road you ran once is a lane through the mist. Country you roamed is open. At the edge the mist simply thickens and the wisp goes no further. Rivers and cliffs don't stop it if you've been on both sides.
+- *Can it be built?* Yes, and it's the easy part: at most 7 KB for each traveller. The larger work is the wisp itself: moving it, showing it to others, and hiding all but the warm things.
+- *Start early.* Nobody's walks are remembered today. If the game began to keep them well before there are wisps, everyone would have a past by then.
 
-**The thread holds.** A light fall is as deep as it gets after 12 minutes today, sooner than anyone could be fetched from another settlement. While the wisp is out, the fall should not get deeper.
+**A warm glow for each settlement you know,** the nearest one brightest. You pick one and go. It points to people rather than to the Earth's statue, because you can go to ground from anywhere, but help has to be found.
+
+**Lost souls beyond the marsh.** Today's wisps keep within 46 metres of one spot, in the marsh, at night. Anywhere else a small light would always be a person. A few should drift further, along the edge of the Blackspruce above all. Brannoch: "the crews in the Blackspruce stopped coming back for supper." Those are the crews.
+
+**How a fall gets deeper.** Today it gets worse by 4 a minute, up to 60, so a light fall is as deep as it can be after 12 minutes. *Proposal:* as today for the first two minutes, so that a healer in the fight still has to hurry, and then ten times slower. A light fall of 14 is then 27 after a quarter of an hour, 45 after an hour, and 60 after two. It should be the same whether or not you leave your body, or everyone would get up as a wisp at once just to slow it. A new healer reaches 14, one with all of Hesk's Raising about 54, and several together reach deeper.
 
 **The Earth's statue.** An old woman in rough stone, sitting, with her hands open and a lap full of dark earth. You come up out of her lap, muddy. She gives you back at the nearest one you have ever touched, so nobody chooses or attunes. Finding a lonely one in the wild is then worth something. It also keeps a newcomer from waking behind Chum's Toll.
 
 **Who refuses one.** Cedarhearth. They cut down her forest, and they'd rather she didn't look at them. It is also the only place in those woods where the Sun reaches the ground, so they are the Sun's people. Fall near there and you wake eight to ten minutes' run away.
 
-**Names.** Everybody says the Earth, the Sun and the Moon. Older names turn up in oaths and old books: **Marl** (dark, rich soil), **Glede** (an old word for a live coal) and **Tally** (he keeps the count). "Marl's lap!" Not checked against other games.
+**Names. Unfinished, to come back to.** The creator is not set on any. The idea: everybody says the Earth, the Sun and the Moon, and older names turn up in oaths and old books. First tries were **Marl** (dark, rich soil), **Glede** (an old word for a live coal) and **Tally** (he keeps the count). Not checked against other games.
 
-**The cost, first try.**
+**The cost, second try.** One rule for everybody: half a rank for the first fall, a whole one for the second, and each one after that a tenth less than the one before. Never more than ten ranks. High ranks take longer to earn, so it grows with you by itself. You owe it, and everything you learn pays it off first. Finished ranks are never taken.
 
-| | Owed | For a newcomer | After a year | After years |
-| --- | --- | --- | --- | --- |
-| First time | half a rank | 3 to 5 minutes | about 15 to 20 | about half an hour |
-| Again while a star of yours is up | a whole rank more | 10 to 15 minutes in all | about an hour | an hour and a half or so |
+| Gone to ground while your star is up | Owed, in ranks | Newcomer | After a year | After years |
+| --- | ---: | ---: | ---: | ---: |
+| once | 0.5 | 4 min | 16 min | 30 min |
+| twice | 1.5 | 10 min | 50 min | 1½ h |
+| three times | 2.4 | 17 min | 1 h 20 | 2½ h |
+| five times | 3.9 | 27 min | 2 h | 4 h |
+| ten times | 6.5 | 46 min | 3½ h | 6½ h |
+| twenty times | 8.9 | 1 h | 5 h | 9 h |
+| the most | 10 | 70 min | 5½ h | 10 h |
 
-It never goes below a rank and a half. Everything you learn pays it off first. The star goes out after two nights whether you've paid or not, and then a fall is a first fall again. Minutes are for somebody who mostly plays in company, from [the projection](economy.md#ranks-over-years-of-play). Somebody who has always played alone for years needs two or three hours for a rank, and wants a gentler limit.
+Rough minutes of play for somebody mostly in company, from [the projection](economy.md#ranks-over-years-of-play), at 7, 33 and 60 minutes a rank. Somebody always alone, or with thousands of ranks, needs two hours or more for one, so the ten hours should be a limit in time as well as in ranks.
+
+**What happens when the star goes out** *(open)*. Two nights without another fall, and the next one counts as a first again. But ten hours owed is two weeks for somebody who plays five hours a week, which is the day that makes people quit. *Recommended:* as the star goes out, the Moon crosses off half of what's still owed. It fits the story, where a star goes out because the debt is settled.
+
+**The risk.** Being raised is free, so the harshness rests on there being somebody to raise you. With three friends online, a wisp may find nobody. Watch that before making it any harder.
 
 An explorer who doesn't care about ranks pays mostly in walking, so it matters where the statues are.
 
-**Turned down on the way:** half of what you learn for two nights, never more. The second fall would have been nearly free, as the creator saw.
+**Turned down on the way:** half of what you learn for two nights, never more, and a limit of a rank and a half. Both made further falls too cheap.
 
 ## Still to talk about
 
