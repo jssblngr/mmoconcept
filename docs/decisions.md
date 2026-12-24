@@ -1063,13 +1063,29 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
 - **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.
 
+## 24 December · Earth, Sun and Moon
+
+**Creator decisions.**
+- **Keep the three:** Earth, Sun and Moon stay under everything, though Clan Lord has them too. What they mean becomes ours.
+- **Everyone is born in debt.** Your body is on loan from the Earth, your warmth from the Sun, your dreams from the Moon. "Pretty good as a base concept. Lets keep that."
+- **Sun and Moon change places.** Fighters lean on the Earth, healers on the **Sun**, scholars on the **Moon**.
+- **Our own origin story,** and the zodiac made out of it and out of what the world has already become.
+- **A sky full of debts.** Every other star is a debtor who has lived, sending light back until the debt is paid and the star goes out. The twelve of the zodiac are the first debtors, and burn forever.
+- **The twelve as they stand,** spring first: the Bear, the Swallow, the Two Stones; the Queen, the Late Arrow, the Heron; the Axe, the Lantern, the Bell; the Antlers, the Kettle, the Wolf.
+- **Whoever departs gets a new star** for two nights of the world, somewhere in a wide patch round the month's figure, a little brighter than the rest. Everybody sees the same one, and nobody ever says why. Every other star stays fixed, so that a new one can be noticed. Both are built (0.60.1).
+- **Departing is Clan Lord's mechanic too,** and is to be talked over again.
+
+- **The lock between fighter and healer goes.** A healer may use a bow, and a fighter may carry an ember. This undoes the permanent choice of the first healer. Trainers [pull ranks across](lore.md#trainers-that-pull) from the other sides, so nothing lies idle, and a class is an area where trainers gather. Numbers are being worked out. Not built.
+
+Drafts, pictures and the list of what is still open are on the [lore page](lore.md), with spoilers. In the game so far: the twelve figures, stars that stay put, and the new star.
+
 ## 24 December · Clan Lord's own work taken out
 
 **Creator decision.** The game should not be "accused of copying Clan Lord's work". Three things had been in this public repository, and the third in the game since 0.59. They were taken out on 24 December 2026:
 
 - **Two passages from its manual.** [Our notes on them, and links to the originals,](manual-inspiration.md) stay.
 - **Two maps by its players,** in `docs/maps`. [Credits and links](0.35-world-geography.md#credit-for-the-two-maps) stay.
-- **The twelve star patterns of its zodiac,** with their names and order. The months are numbered 1 to 12 and have no figures until the creator has new ones. The moon, seasons, weather and other stars are as they were. [Our picture of the winter sky](art/seasons.jpg) showed two of the patterns, so that part was drawn again.
+- **The twelve star patterns of its zodiac,** with their names and order. The months were numbered 1 to 12 and had no figures until the creator chose [new ones](#24-december--earth-sun-and-moon) later that day. The moon, seasons, weather and other stars are as they were. [Our picture of the winter sky](art/seasons.jpg) showed two of the patterns, so that part was drawn again.
 
 They are gone from today's files. The Git history still has them.
 

@@ -4,6 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.60.1 · Steadier stars · 24 December 2026
+
+- **The stars keep their places.** Everybody sees the same sky, wherever they play. A bright moon only dims it.
+- **Host and players update together.**
+
 ## 0.60 · Plash's mirror · 24 December 2026
 
 ![One man and one woman of each of the seven peoples, with new faces, hair, beards and ornaments](art/looks/peoples.jpg)
