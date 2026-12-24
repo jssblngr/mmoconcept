@@ -1,9 +1,9 @@
 """The Human woman: what the figure needs, and five faces. How to write one of these: docs/art/looks/faces/README.md.
 
-Two things in human_f.npz are measured a little otherwise than face_skull.py and face_cut.py do it today, and running
-those again would undo them. "even": the skull may not swell past the hair where hair covers it, or scalp shows through
-cornrows and locs, because her painted skull is 14 mm wider on one side. "collar": measured from cloth alone, without
-her bare shoulders, or the new neck keeps clear of them and leaves a dark slit. Both are with the builder's owner.
+One thing in human_f.npz is measured otherwise than face_cut.py does it today, and running that again would undo it.
+"collar" is measured from cloth alone, without her bare shoulders, or the new neck keeps clear of them and leaves a dark
+slit. This is with the builder's owner. The cloak the hair tools mended ("mended") was tried and is not used: it leaves
+scraps of her ribbon, and two holes that STUBS closes.
 """
 import numpy as np
 
