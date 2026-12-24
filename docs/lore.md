@@ -165,6 +165,8 @@ What the creator hopes to see: ten wisps drifting into town while people are cha
 
 **The Earth's statue.** An old man in rough stone, sitting, with his hands open and a lap full of dark earth. You come up out of his lap, muddy. He gives you back at the nearest one you have ever touched, so nobody chooses or attunes. Finding a lonely one in the wild is then worth something. It also keeps a newcomer from waking behind Chum's Toll.
 
+*The creator, on seeing a first one in the evening of 24 December:* "I'm imagining something a little more shrine worthy, maybe with some vines and a covering. Something more resembling an altar built out of an old man. And maybe a slightly more detailed old man?" So it's a place people come to: his lap and open hands are the table, his beard runs down into roots, something stands behind and over him, vines hang from it, and people have left small things.
+
 **Who refuses one.** Cedarhearth, out of guilt. They cut down his forest, and they'd rather he didn't look at them. The Sun's zealots near Fort Rostock refuse one out of pride. Fall near Cedarhearth and you wake eight to ten minutes' run away.
 
 **Names. Unfinished, to come back to.** The creator is not set on any. The idea: everybody says the Earth, the Sun and the Moon, and older names turn up in oaths and old books. First tries were **Marl** (dark, rich soil) for the Earth and **Glede** (an old word for a live coal) for the Sun. The Moon needs none. It's the Moon. Not checked against other games.
