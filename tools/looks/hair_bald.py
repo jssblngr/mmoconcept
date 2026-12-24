@@ -292,6 +292,7 @@ def mend(h, keep, gone, P, N, WT, UV, pic):
         fit = RBFInterpolator(at[pick], val[pick], kernel="thin_plate_spline", smoothing=3e-3); want = fit(np.stack([X.ravel(), YY.ravel()], -1)).reshape(X.shape)
         want = np.clip(want, np.nanmin(val) - .01, np.nanmax(val) + .02)
         real = np.where(np.cos(ang) > .1, .050, .010)[None]          # in front, bare shoulders lie behind a plait
+        if h.body == "zo_f": hole = hole & ~((yy[:, None] > h.C[1] - .235) & (np.cos(ang) > .1)[None])      # above her shawl it was only plait, with her own shoulders behind
         need = hole & (np.isnan(sub) | (sub < want - real)); need = ndimage.binary_closing(need, iterations=1) | need
         if need.sum() < 3: continue
         sheet = ndimage.binary_dilation(need, iterations=2); r_ = want - .0022 * ~need

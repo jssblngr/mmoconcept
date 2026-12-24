@@ -32,6 +32,7 @@ func run():
 	sent()
 	landed()
 	await worn(bodies)
+	await combed(bodies)
 	await faced()
 	await mirrored(bodies)
 	print("Guise: %d checks, %d failures" % [checks,failures])
@@ -47,9 +48,9 @@ func lists(bodies: Array):
 			var offers := Guise.offers(body,field)
 			check(offers[0]==0 and offers.size()==offers.reduce(func(seen,v): return seen if v in seen else seen+[v],[]).size(),"%s: as painted first, and no %s twice" % [body,Guise.FIELDS[field]])
 			for value in offers:
-				if field==Guise.FACE:
-					# A face is shown by its likeness (faced).
-					check(Guise.named(body,field,value)!="","%s face %d has a name" % [body,value])
+				if field in [Guise.FACE,Guise.HAIR]:
+					# A face or a hairstyle is shown by its likeness (faced, combed).
+					check(Guise.named(body,field,value)!="","%s %s %d has a name" % [body,Guise.FIELDS[field],value])
 				elif field in fields:
 					check(Guise.named(body,field,value)!="" and not Guise.swatch(body,field,value,Guise.PLAIN).is_empty() if not Guise.list_of(body,field).ends_with("patterns") else true,"%s %s %d can be shown" % [body,Guise.FIELDS[field],value])
 				if field==Guise.PATTERN and value>0:
@@ -58,15 +59,21 @@ func lists(bodies: Array):
 	check(Guise.offers("fen_f",Guise.PATTERN).size()>=8 and Guise.offers("fen_m",Guise.SKIN).size()>=15,"Fen: many coats and patterns")
 	check(Guise.offers("thoom_m",Guise.PATTERN).size()>=8 and Guise.offers("thoom_f",Guise.TONE).size()>=8,"Thoom: markings, and a crest where there is one")
 	check(Guise.offers("dwarf_m",Guise.BEARD_TONE).size()>=12 and Guise.offers("human_m",Guise.BEARD_TONE)==[0],"a beard's colour, for those with a beard")
+	check(bodies.all(func(b): return Guise.offers(b,Guise.HAIR).size()>=(1 if b.begins_with("fen") else 5)),"hair or crests for everybody but Fen")
+	check(Guise.offers("thoom_m",Guise.TONE).size()>=8,"a crest can have its colour on a Thoom man too")
+	check(not Guise.TONE in Guise.choices("thoom_m",Guise.PLAIN) and Guise.TONE in Guise.choices("thoom_m",[0,0,32,0,0,0,0,0,0]),"once he has one")
+	check(Guise.TONE in Guise.choices("thoom_f",Guise.PLAIN) and not Guise.TONE in Guise.choices("thoom_f",[0,0,30,0,0,0,0,0,0]),"and not on her without")
 	check(Guise.choices("cloaked").is_empty(),"nobody under a hood has a choice")
 
 func sense(bodies: Array):
 	for wrong in [null,"",{},[],[1],[0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0],["a","b","c","d","e","f","g","h","i"],
-			[0,-1,0,0,0,0,0,0,0],[0,999,0,0,0,0,0,0,0],[0,1.5,0,0,0,0,0,0,0],[0,NAN,0,0,0,0,0,0,0],[0,INF,0,0,0,0,0,0,0],[0,[1],0,0,0,0,0,0,0],[7,0,7,0,7,0,0,0,0]]:
+			[0,-1,0,0,0,0,0,0,0],[0,999,0,0,0,0,0,0,0],[0,1.5,0,0,0,0,0,0,0],[0,NAN,0,0,0,0,0,0,0],[0,INF,0,0,0,0,0,0,0],[0,[1],0,0,0,0,0,0,0],[7,0,2,0,7,0,0,0,0],[0,0,32,0,0,0,0,0,0]]:
 		check(Guise.tidy("human_m",wrong)==Guise.PLAIN,"not a guise: %s" % [wrong])
 	check(Guise.tidy("human_m",[0,3.0,0,5.0,0,2.0,4.0,2.0,3.0])==[0,3,0,5,0,0,0,2,0],"a human has no beard to dye, pattern or markings yet")
 	check(Guise.tidy("fen_f",[0,3,0,5,0,2,4,2,3])==[0,3,0,0,0,0,4,0,3],"a Fen has no hair, and eyes of their own")
 	check(Guise.carry("human_f","dwarf_m",[0,3,0,5,0,0,0,2,0])==[0,3,0,5,0,0,0,2,0],"skin and hair go with somebody who thinks again")
+	check(Guise.carry("human_f","dwarf_f",[0,3,12,5,0,0,0,2,0])==[0,3,12,5,0,0,0,2,0],"and a hairstyle, where it is worn")
+	check(Guise.carry("human_f","dwarf_m",[0,3,12,5,0,0,0,2,0])[Guise.HAIR]==0 and Guise.carry("human_f","thoom_f",[0,0,7,5,0,0,0,0,0])==Guise.PLAIN,"and not where it is not")
 	check(Guise.carry("human_f","fen_f",[0,3,0,5,0,0,0,4,0])==[0,0,0,0,0,0,0,4,0],"but a skin is not a coat")
 	check(Guise.carry("","elf_f",Guise.PLAIN)==Guise.PLAIN,"from nobody")
 	var dice := RandomNumberGenerator.new()
@@ -78,6 +85,10 @@ func sense(bodies: Array):
 			check(Guise.tidy(body,guise)==guise,"a surprise anybody could have chosen")
 			met[guise] = true
 		check(met.size()>50,body+" is surprising")
+		var styles := {}
+		for guise in met:
+			styles[guise[Guise.HAIR]] = true
+		check(styles.size()>=mini(4,Guise.offers(body,Guise.HAIR).size()),body+": hair and all")
 
 func saved():
 	var b = Wardrobe.new()
@@ -86,6 +97,12 @@ func saved():
 	b.body = "fen_m"
 	b.guise = [0,9,0,0,0,0,3,11,0]
 	check(b.save(),"written")
+	var combed = Wardrobe.new()
+	combed.body = "dwarf_m"
+	combed.guise = [0,4,17,7,0,9,0,6,0]
+	var kept = Wardrobe.new()
+	kept.restore_record(JSON.parse_string(JSON.stringify(combed.record())))
+	check(kept.guise==combed.guise,"a hairstyle is kept in a save")
 	var copy = Wardrobe.new()
 	var text := JSON.stringify(b.record())
 	var record: Dictionary = JSON.parse_string(text)
@@ -134,6 +151,13 @@ func sent():
 		check(Guise.tidy("fen_f",Guise.read(wrong))==Guise.PLAIN,"nor one a Fen could have: "+wrong)
 	var row := [Vector2(1,2),Vector2.ZERO,Vector2(0,1),100.0,100.0,0.0,Vector2(0,1),0.0,false,"","",0,-1,false,100.0,"Traveller",false,100.0,false,0.0,0.0,"flax","slate","hide",false,"fen_f",0,"","",false,-1.0,0,[],false,Guise.PLAIN]
 	var sizes := []
+	row[25] = "zo_f"
+	row[34] = [0,6,20,18,0,0,0,4,0]
+	var braided := StreamPeerBuffer.new()
+	Protocol.put_row(braided,row,[])
+	braided.seek(0)
+	check(Protocol.get_row(braided,{})[34]==row[34],"a hairstyle is seen by others")
+	row[25] = "fen_f"
 	for guise in [Guise.PLAIN,[0,9,0,0,0,0,3,11,2]]:
 		row[34] = guise
 		var s := StreamPeerBuffer.new()
@@ -176,11 +200,12 @@ func worn(bodies: Array):
 		for field in Guise.choices(body):
 			guise[field] = Guise.offers(body,field)[-1]
 		actor.set_guise(guise)
-		check(outfit.material_override==Guise.material(body,guise) and outfit.material_override is ShaderMaterial,body+" in colour")
+		var coat := func(): return outfit.material_override if outfit.material_override else outfit.get_surface_override_material(0)
+		check(coat.call()==Guise.material(body,guise) and coat.call() is ShaderMaterial,body+" in colour")
 		actor.dress("ember","","rust")
-		check(outfit.material_override is ShaderMaterial,body+" keeps it through a change of clothes")
+		check(coat.call() is ShaderMaterial,body+" keeps it through a change of clothes")
 		actor.set_guise(Guise.PLAIN)
-		check(outfit.material_override==null,body+" and back")
+		check(outfit.material_override==null and coat.call() is StandardMaterial3D,body+" and back")
 	actor.set_body("fen_m")
 	actor.set_guise([0,2,0,0,0,0,0,6,0])
 	check(actor.skeleton.get_node("Fen_Eye0").material_override!=null,"glass eyes too")
@@ -192,6 +217,90 @@ func worn(bodies: Array):
 		actor.pose(Vector2(.1,0),.05,preload("res://player.gd").new())
 		var bones := actor.skeleton
 		check(is_equal_approx(bones.get_bone_pose_scale(bones.find_bone("Head")).x,want[1]),"%s, head at %s" % want)
+	actor.queue_free()
+	await process_frame
+
+# Hairstyles and crests on the painted heads (game/hair.gd): each goes on, in its
+# colour, with skin over the skull, and comes off to leave the painting.
+func combed(bodies: Array):
+	var Hair = Guise.Hair
+	var actor := Traveler.new()
+	root.add_child(actor)
+	actor.dress("","","flax")
+	for body in bodies:
+		var offers := Guise.offers(body,Guise.HAIR)
+		if offers.size()<2:
+			continue
+		var strip: Texture2D = load(Hair.PIECES+body+"_styles.jpg")
+		check(strip.get_width()==strip.get_height()*offers.size(),body+" has a likeness for each style")
+		actor.set_body(body)
+		var bones: Skeleton3D = actor.skeleton
+		var outfit: MeshInstance3D = bones.get_node("Outfit")
+		var before := [outfit.mesh,outfit.skin,outfit.get_surface_override_material(0),outfit.material_override]
+		for style in offers.slice(1):
+			var guise := Guise.PLAIN.duplicate()
+			guise[Guise.HAIR] = style
+			actor.set_guise(guise)
+			var hair: MeshInstance3D = bones.get_node_or_null("Hair")
+			check((hair==null)==(style==Hair.NO_CREST) and bones.find_children("Hair*","MeshInstance3D",true,false).size()==(0 if hair==null else 1),"%s %d is worn, and only that" % [body,style])
+			if hair:
+				check(hair.get_surface_override_material(0).get_shader_parameter("tint")==Hair.NATURAL[body],"%s %d in their own colour" % [body,style])
+			guise[Guise.TONE] = Guise.offers(body,Guise.TONE)[-1]
+			guise[Guise.SKIN] = Guise.offers(body,Guise.SKIN)[2]
+			actor.set_guise(guise)
+			if hair:
+				check(bones.get_node("Hair")==hair and hair.get_surface_override_material(0).get_shader_parameter("tint")==Color(Guise.entry(body,Guise.TONE,guise[Guise.TONE])[1]),"%s %d in another" % [body,style])
+			if outfit.mesh.get_surface_count()==2:
+				var scalp: ShaderMaterial = outfit.get_surface_override_material(1)
+				check(outfit.material_override==null and scalp.get_shader_parameter("skin")==Guise.material(body,guise).get_shader_parameter("skin"),"%s %d: skull and face the same skin" % [body,style])
+		# A raised hood hides it, a Zo or a Thoom has none, and somebody next to them keeps their own colour.
+		var chosen := Guise.PLAIN.duplicate()
+		chosen[Guise.HAIR] = offers[1] if offers[1]!=Hair.NO_CREST else offers[2]
+		actor.raise_hood(true)
+		actor.set_guise(chosen)
+		check((bones.get_node("Hair").get_blend_shape_value(0)==1.)==Painted.has_hood(body),body+": a style put on under a hood stays under it")
+		actor.raise_hood(false)
+		check(bones.get_node("Hair").get_blend_shape_value(0)==0.,body+": and is out again")
+		var other := Traveler.new()
+		root.add_child(other)
+		other.dress("","","flax")
+		other.set_body(body)
+		other.set_guise(chosen)
+		chosen[Guise.TONE] = Guise.offers(body,Guise.TONE)[-1]
+		other.set_guise(chosen)
+		check(bones.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint")==Hair.NATURAL[body],body+": dyeing one leaves the other")
+		other.queue_free()
+		for i in 20:
+			actor.pose(Vector2(.0,.09),1/60.,preload("res://player.gd").new())
+		check(bones.get_node("Hair").has_meta("motion"),body+": it moves as they do")
+		actor.set_guise(Guise.PLAIN)
+		check([outfit.mesh,outfit.skin,outfit.get_surface_override_material(0),outfit.material_override]==before and bones.get_node_or_null("Hair")==null,body+": the painted head again")
+		# Two with the same new face and hair, one of them dyed.
+		if Guise.offers(body,Guise.FACE).size()>1:
+			var pair := []
+			for i in 2:
+				pair.append(Traveler.new())
+				root.add_child(pair[i])
+				pair[i].dress("","","flax")
+				pair[i].set_body(body)
+				pair[i].set_guise([1,0,8,0,0,0,0,0,0])
+			var tints := func(): return pair.map(func(who): return who.skeleton.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint"))
+			var both: Array = tints.call()
+			pair[1].set_guise([1,0,8,13,0,0,0,0,0])
+			var then: Array = tints.call()
+			check(both[0]==both[1] and then[0]==both[0] and then[1]!=both[1],body+": dyeing one new face leaves the other")
+			for who in pair:
+				who.queue_free()
+		# A new face has a skull of its own, whichever way round they are chosen.
+		if Guise.offers(body,Guise.FACE).size()>1:
+			for order in [[[0,0,8,0,0,0,0,0,0],[1,0,8,0,0,0,0,0,0]],[[1,0,0,0,0,0,0,0,0],[1,0,8,0,0,0,0,0,0]]]:
+				for guise in order:
+					actor.set_guise(guise)
+				check(bones.get_node_or_null("Face")!=null and outfit.mesh.get_surface_count()==1,body+": no painted scalp under a new face")
+				actor.set_guise([0,0,8,0,0,0,0,0,0])
+				check(bones.get_node_or_null("Face")==null and outfit.mesh.get_surface_count()==2,body+": and the painted one again with its hairstyle")
+				actor.set_guise(Guise.PLAIN)
+				check(outfit.mesh==before[0] and outfit.skin==before[1],body+": and just as painted")
 	actor.queue_free()
 	await process_frame
 
@@ -277,14 +386,23 @@ func mirrored(bodies: Array):
 		mirror.open(body,Guise.PLAIN,"Sit.")
 		await process_frame
 		await process_frame
-		var low := 0.0
-		for rect in mirror.spots:
-			if mirror.spots[rect] is Array:
-				low = maxf(low,rect.end.y)
-				check(rect.end.x<=Mirror.WIDE-20,"%s: nothing runs off the page" % body)
-		check(low>200 and low<Mirror.TALL-62,"%s: everything fits above the buttons, %.0f" % [body,low])
+		var fields := []
+		for which in mirror.pages().size():
+			mirror.turn_to(which)
+			await process_frame
+			await process_frame
+			check(mirror.page()==which and mirror.guise==Guise.PLAIN,"%s: page %d, and nothing changed by looking" % [body,which])
+			var low := 0.0
+			for rect in mirror.spots:
+				if mirror.spots[rect] is Array:
+					low = maxf(low,rect.end.y)
+					fields.append(mirror.spots[rect][0])
+					check(rect.end.x<=Mirror.WIDE-20,"%s: nothing runs off the page" % body)
+			check(low>150 and low<Mirror.TALL-62,"%s: page %d fits above the buttons, %.0f" % [body,which,low])
+		check(Guise.choices(body,Guise.PLAIN).all(func(field): return field in fields),body+": everything is on one page or another")
+		mirror.turn_to(0)
 		heard.clear()
-		var first: int = Guise.choices(body)[0]
+		var first: int = Guise.choices(body,Guise.PLAIN)[0]
 		mirror.key(KEY_RIGHT)
 		check(heard.size()==1 and heard[0][first]==Guise.offers(body,first)[1],body+": an arrow key tries the next one")
 		mirror.key(KEY_LEFT)
@@ -292,17 +410,28 @@ func mirrored(bodies: Array):
 		mirror.key(KEY_LEFT)
 		check(mirror.guise[first]==Guise.offers(body,first)[-1],"round to the end")
 		mirror.key(KEY_UP)
-		check(mirror.row==Guise.choices(body).size()-1,"up to the last choice")
+		check(mirror.row==Guise.choices(body,mirror.guise).size()-1 and mirror.page()==mirror.pages().size()-1,"up to the last choice, on the last page")
 		mirror.surprise()
 		check(Guise.tidy(body,mirror.guise)==mirror.guise and mirror.sitter.guise==mirror.guise,"a surprise shows")
 		mirror.undo()
 		check(mirror.guise==Guise.PLAIN,"as they came")
-		# A click on every last thing there is.
-		for rect in mirror.spots.keys():
-			if mirror.spots[rect] is Array:
-				var pick: Array = mirror.spots[rect]
-				mirror.press_at(rect.get_center())
-				check(mirror.guise[pick[0]]==pick[1],"%s: a click chooses %s" % [body,pick])
+		# A click on every last thing there is, on every page.
+		for which in mirror.pages().size():
+			for tab in mirror.spots.keys():
+				if mirror.spots.get(tab) is int and mirror.spots[tab]==which:
+					mirror.press_at(tab.get_center())
+			await process_frame
+			await process_frame
+			check(mirror.page()==which,"%s: a click turns to page %d" % [body,which])
+			var spots: Dictionary = mirror.spots.duplicate()
+			for rect in spots:
+				if spots[rect] is Array:
+					var pick: Array = spots[rect]
+					mirror.press_at(rect.get_center())
+					check(mirror.guise[pick[0]]==pick[1] and mirror.page()==which,"%s: a click chooses %s" % [body,pick])
+			mirror.undo()
+			await process_frame
+			await process_frame
 		check(done.is_empty(),"still in the chair")
 		mirror.key(KEY_E)
 		check(done.size()==1 and not mirror.visible,"and up again")

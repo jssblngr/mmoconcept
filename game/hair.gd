@@ -48,6 +48,11 @@ const NATURAL := {
 	"zo_m": Color("412f23"), "zo_f": Color("45362a"), "thoom_m": Color("a9564c"), "thoom_f": Color("a9564c"),
 }
 
+# Whether this style has any hair or crest to colour. 0 is the painted head, and
+# the Thoom man came without a crest.
+static func coloured(body: String, style: int) -> bool:
+	return style!=NO_CREST and not (style==0 and body=="thoom_m")
+
 # The styles a body can choose, in the order to offer them. 0 is always first.
 static func styles(body: String) -> Array:
 	var out := [0]
@@ -73,36 +78,83 @@ static func bald(body: String) -> Dictionary:
 	source.free()
 	return out
 
-# Everything at once, on a figure fresh from Painted.figure(): the clean skull, its
-# skin and the piece. rig is the figure's Skeleton3D, with its own material already
-# on. Style 0 changes nothing. Calling it again changes the style or the colour; to
-# go back to 0, make the figure again. Returns the piece, or null when there is none.
-static func wear(rig: Skeleton3D, body: String, style: int, color: Color) -> MeshInstance3D:
+# Everything at once, on a painted figure: the clean skull, its skin and the piece.
+# rig is its Skeleton3D. paint is what the figure is coloured with, or null for the
+# material it came with. Call it again whenever the style or a colour changes; 0
+# gives back the painted head. Returns the piece, or null when there is none. Not
+# for a new face (face.gd), which has a skull of its own and takes only piece().
+static func wear(rig: Skeleton3D, body: String, style: int, color: Color, paint: Material = null) -> MeshInstance3D:
 	style = fitting(body,style)
 	if style==0:
+		bare(rig)
 		return null
-	var old := rig.get_node_or_null("Hair")
-	if old:
-		rig.remove_child(old)
-		old.queue_free()
 	var outfit: MeshInstance3D = rig.get_node("Outfit")
-	if not outfit.has_meta("bald"):
+	if not rig.has_meta("painted_head"):
+		rig.set_meta("painted_head",{"mesh": outfit.mesh, "skin": outfit.skin, "own": outfit.get_surface_override_material(0)})
 		var made := bald(body)
 		if made:
-			var own: Material = outfit.get_surface_override_material(0)
+			var tucks := range(outfit.get_blend_shape_count()).map(func(i): return outfit.get_blend_shape_value(i))
 			outfit.mesh = made.mesh
 			outfit.skin = made.skin
-			outfit.set_surface_override_material(0,own)
-			outfit.set_surface_override_material(1,scalp(own,made.scalp))
-		outfit.set_meta("bald",true)
-	var hair := piece(body,style,color)
+			for i in tucks.size():
+				outfit.set_blend_shape_value(i,tucks[i])
+	var own: Material = paint if paint else rig.get_meta("painted_head").own
+	outfit.set_surface_override_material(0,own)
+	if outfit.mesh.get_surface_count()>1:
+		outfit.set_surface_override_material(1,scalp(own,PIECES+body+"_scalp.jpg"))
+	var hair: MeshInstance3D = rig.get_node_or_null("Hair")
+	if hair and hair.get_meta("cut",[])==[body,style]:
+		hair.set_surface_override_material(0,strands(style,color))
+		return hair
+	drop(rig)
+	hair = piece(body,style,color)
 	if hair:
+		hair.set_surface_override_material(0,strands(style,color))
+		hair.layers = outfit.layers
 		rig.add_child(hair)
+		tuck(rig,rig.get_meta("hooded",false))
 	return hair
+
+# The painted head again, just as it was, on a figure wear() has changed.
+static func bare(rig: Skeleton3D):
+	if not rig.has_meta("painted_head"):
+		return
+	drop(rig)
+	var was: Dictionary = rig.get_meta("painted_head")
+	var outfit: MeshInstance3D = rig.get_node("Outfit")
+	var tucks := range(outfit.get_blend_shape_count()).map(func(i): return outfit.get_blend_shape_value(i))
+	outfit.mesh = was.mesh
+	outfit.skin = was.skin
+	outfit.set_surface_override_material(0,was.own)
+	for i in mini(tucks.size(),outfit.get_blend_shape_count()):
+		outfit.set_blend_shape_value(i,tucks[i])
+	rig.remove_meta("painted_head")
+
+static func drop(rig: Skeleton3D):
+	var old: MeshInstance3D = rig.get_node_or_null("Hair")
+	if old:
+		old.mesh = null
+		rig.remove_child(old)
+		old.free()
+
+# What is shared by everybody who has the same, for as long as anybody does.
+static var _shared := {}
+
+static func kept(key: Array):
+	var old: WeakRef = _shared.get(key)
+	return old.get_ref() if old else null
+
+static func keep(key: Array, what: Object):
+	_shared[key] = weakref(what)
+	return what
 
 # The figure's own material, dyed or plain, with the scalp's picture in it.
 static func scalp(own: Material, picture: String) -> Material:
-	var skin := own.duplicate()
+	var key := ["scalp",own.get_instance_id(),picture]
+	var had = kept(key)
+	if had:
+		return had
+	var skin: Material = own.duplicate()
 	if skin is StandardMaterial3D:
 		skin.albedo_texture = load(picture)
 		skin.normal_enabled = false
@@ -116,9 +168,10 @@ static func scalp(own: Material, picture: String) -> Material:
 				var all := Image.create_empty(1,1,false,Image.FORMAT_RGBA8)
 				all.fill(told[map])
 				skin.set_shader_parameter(map,ImageTexture.create_from_image(all))
-	return skin
+	return keep(key,skin)
 
-# The hair itself, ready to hang under the figure's Skeleton3D. Null for NO_CREST.
+# The hair itself, ready to hang under the figure's Skeleton3D, with a material
+# that is nobody else's. Null for NO_CREST.
 static func piece(body: String, style: int, color: Color) -> MeshInstance3D:
 	if style==NO_CREST:
 		return null
@@ -129,15 +182,25 @@ static func piece(body: String, style: int, color: Color) -> MeshInstance3D:
 	hair.mesh = found.mesh
 	hair.skin = found.skin
 	source.free()
+	hair.set_surface_override_material(0,strands(style,color).duplicate())
+	hair.set_meta("cut",[body,style])
+	hair.skeleton = NodePath("..")
+	return hair
+
+# One material for everybody with hair of this colour. Never change it: ask for another.
+static func strands(style: int, color: Color) -> Material:
+	var sheet := "crest.png" if style>=CRESTS else "locks.png"
+	var key := [sheet,color]
+	var had = kept(key)
+	if had:
+		return had
 	var paint := ShaderMaterial.new()
 	paint.shader = load(PIECES+"hair.gdshader")
-	paint.set_shader_parameter("sheet",load(PIECES+("crest.png" if style>=CRESTS else "locks.png")))
+	paint.set_shader_parameter("sheet",load(PIECES+sheet))
 	if style>=CRESTS:
 		paint.set_shader_parameter("painted",Color(.43,.43,.43))
 	paint.set_shader_parameter("tint",color)
-	hair.set_surface_override_material(0,paint)
-	hair.skeleton = NodePath("..")
-	return hair
+	return keep(key,paint)
 
 # Under a raised hood or a helm the hair draws in close and the length goes inside
 # the collar, as the painted hair does.
