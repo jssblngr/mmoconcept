@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","peoples"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -209,6 +209,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"landmarks": return build_landmarks(c,source,raw("names",sources))
 		"maps": return build_maps(c,source,raw("residents",sources),raw("names",sources),raw("items",sources))
 		"voyage": return build_voyage(c,source,raw("names",sources))
+		"peoples": return build_peoples(c,source)
 		"guises": return build_guises(c,source)
 	problems.append("%s: no such data file." % path(file))
 	return {}
@@ -217,12 +218,12 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 # captain pays. Everything the game says must be there; names are filled in.
 const VOYAGE := {"captain":["name","title","look","early","task","yes","how","learn","given","waiting","done","thanks","sunset","rest","port","hooded","jokes","asks"],
 	"barber":["name","title","look","early","hello","trim","style","mirror","fresh","suits","done","again","hooded","jokes","asks"],
-	"choices":["yes","switch","sure","unsure","wonder","closet","bye"],"washroom":["men","women","hello","wash","done","again","other","leave"],
+	"choices":["yes","switch","sure","unsure","wonder","closet","ours","theirs","bye"],"washroom":["men","women","hello","wash","done","again","other","leave"],
 	"closet":["title","empty","hello","wear","on","worn","hang","off","leave"],
 	"bunk":["title","hello","sleep","stay","early"],"review":["title","hello","yes","change","how"],
 	"gangway":["title","hello","yes","no","warning","early","wait"],"doors":["mess","passage","barber","stair","stores"],
 	"steps":["wake","mess","barber","captain","rats","report","bunk","port","cloaked"]}
-const ABOARD := ["one","build","name","title","look","hello","sure","knew","again","jokes","wish","back","talk","asks"]
+const ABOARD := ["one","build","name","title","look","hello","sure","good","knew","again","jokes","wish","back","talk","asks"]
 # How somebody turns out against the cloak they came in, which all wear alike.
 const BUILDS := ["short","even","tall"]
 const VOYAGERS := ["human","elf","dwarf","halfling","zo","thoom","fen"]
@@ -281,6 +282,41 @@ static func build_voyage(c: Checker,source: Dictionary,names) -> Dictionary:
 	out["deck"] = filled(c,c.text(source,"deck","the file"),known,"deck")
 	out["sleep"] = filled(c,source.get("sleep",[]),known,"sleep")
 	out["welcome"] = filled(c,c.text(source,"welcome","the file"),known,"welcome")
+	return out
+
+# What somebody is born with (0.81, training.gd birth). Everybody has as much.
+const INBORN := ["Endurance","Poise","Footwork","Aim","Dodge","Force","Renewal","Spirit","Flow","Mending","Solace"]
+const CROSSING := ["news","ask","warns","go","stay","later"]
+static func build_peoples(c: Checker,source: Dictionary) -> Dictionary:
+	c.only(source,["about","online","hardly","born","crossing"],"the file")
+	if not source.get("online") is bool:
+		c.say("online should be true or false.")
+	var out := {"online":source.get("online")==true,"hardly":c.text(source,"hardly","the file"),"born":{},"crossing":{}}
+	var born: Dictionary = c.group(source,"born","the file")
+	c.only(born,VOYAGERS,"born")
+	for id in VOYAGERS:
+		var d: Dictionary = c.group(born,id,"born")
+		c.only(d,INBORN,"born "+id)
+		var gifts := 0
+		var short := 0
+		var ranks := {}
+		for skill in d:
+			if not (d[skill] is float or d[skill] is int) or d[skill]!=floorf(d[skill]) or absf(d[skill])>30:
+				c.say("born %s: %s should be a whole number of ranks, thirty at most." % [id,skill])
+				continue
+			ranks[skill] = int(d[skill])
+			gifts += maxi(0,int(d[skill]))
+			short -= mini(0,int(d[skill]))
+		if [gifts,short]!=([20,0] if id=="human" else [40,20]):
+			c.say("born %s: everybody has twenty ranks in all, 40 of gifts and 20 of shortfalls, or 20 and none for a human. This is %d and %d." % [id,gifts,short])
+		out.born[id] = ranks
+	var words: Dictionary = c.group(source,"crossing","the file")
+	c.only(words,CROSSING,"crossing")
+	for key in CROSSING:
+		out.crossing[key] = c.text(words,key,"crossing")
+	for line in [out.hardly]+out.crossing.values():
+		if digits.search(line):
+			c.say('"%s" should not show numbers.' % line)
 	return out
 
 # Every text in there with its names filled in, and a capital to start with.

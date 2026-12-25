@@ -801,8 +801,25 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 			muse.ask(s.who,id,question,world.clock.hour,world.people.keys(),answered.bind(s.who,id))
 		return
 	var result: Dictionary = world.action(g,number,verb,id,key)
+	if result.erase("sails"):
+		cross(s,g)
+		return
 	if result:
 		send(s.peer,Protocol.S_RECORD,[{},[],result,id])
+
+# One more crossing (services.gd cross): out of the world and aboard, in port, with
+# everything they have. They come back the way every newcomer does (land).
+func cross(s: Session,g):
+	var who: String = s.who
+	if not g.book.sail_again():
+		return
+	g.dirty = true
+	log_line("Crossing %s" % who)
+	release(s)
+	if world.people.has(who):
+		# Something was after them all the same. They are only signed in again.
+		world.people[who].book.voyage = {}
+	enter(s,who)
 
 # Whether somebody is near enough to hear what is said there. One who is a
 # light hears what is said about the light, and not where their body lies.

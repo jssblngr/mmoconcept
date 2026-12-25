@@ -201,7 +201,38 @@ static func dearer(id: String,context: Dictionary) -> int:
 	return context.coach.dearer if id==Haul.PLAN.fort.seller and context.get("coach") else 0
 
 static func errands(book,id: String,context: Dictionary) -> Array:
-	return Needs.offers(book,id,context.day) if context.has("day") else []
+	var asked: Array = Needs.offers(book,id,context.day) if context.has("day") else []
+	if id==SENDER and book.could_cross(context.get("births",false)):
+		var words: Dictionary = Training.PEOPLES.crossing
+		if book.reviewing==CROSS:
+			return [[CROSS+" yes",words.go],[CROSS+" no",words.stay]]
+		asked.append([CROSS,words.ask])
+	return asked
+
+# One more crossing (0.81): whoever came ashore before anybody was born to their
+# people may sail once more, and choose again. Tarn says what it means, and it
+# counts only straight after that. They keep all they have (wardrobe.gd land).
+# context.births: whether this world has births at all (peoples.json online).
+const CROSS := "cross"
+static func cross(book,key: String,context: Dictionary) -> Dictionary:
+	var warned: bool = book.reviewing==CROSS
+	var words: Dictionary = Training.PEOPLES.crossing
+	book.reviewing = ""
+	if not book.could_cross(context.get("births",false)):
+		return {}
+	if key==CROSS:
+		book.reviewing = CROSS
+		return {"message":words.warns,"review":""}
+	if key==CROSS+" yes" and warned:
+		return {"sails":true,"close":true,"review":""}
+	return {"message":words.later,"review":""}
+
+# Said once, as they come into the world.
+static func hail(book,births: bool):
+	if book.could_cross(births) and HAILED not in book.visits:
+		book.visits.append(HAILED)
+		book.fight.log_event(Training.PEOPLES.crossing.news)
+const HAILED := "hailed"
 
 # Whoever has the practice bow gets its arrows for nothing, by saying hello.
 static func fill_quiver(book):
@@ -382,6 +413,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 	if Named.ours(key):
 		result.merge(Named.answer(book,id,key))
 		return result
+	if id==SENDER and key.get_slice(" ",0)==CROSS:
+		return cross(book,key,context)
 	book.reviewing = ""
 	result.review = ""
 	if Needs.is_ours(key) and context.has("day"):

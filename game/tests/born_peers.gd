@@ -1,0 +1,93 @@
+# The peoples in shared play (0.81): a real server and two real clients
+# (tools/born.sh), with births turned on. Mara lands as a Halfling and is one. Then
+# the server makes her somebody from before, and she asks Tarn for one more
+# crossing: out of the world, aboard, in port, and ashore again as a Knott with all
+# she had. Thorn stands by and sees her go and come back.
+extends "res://tests/ember_peers.gd"
+
+const Training = preload("res://training.gd")
+const Services = preload("res://services.gd")
+const Guise = preload("res://guise.gd")
+
+func start():
+	change_scene_to_file("res://coast.tscn")
+	await scene_changed
+	coast = current_scene
+	net = coast.net
+
+func run():
+	await start()
+	if net.world:
+		await serve()
+		return
+	coast.set_physics_process(false)
+	await until(func(): return coast.voyage!=null and net.phase=="voyage","at sea")
+	check(coast.births(),"in a world with births")
+	net.land("halfling_f",Guise.plain("halfling_f"))
+	await until(func(): return net.online,"ashore")
+	mark(net.who)
+	coast.following = true
+	if net.who=="Mara":
+		await mara()
+	else:
+		await thorn()
+	mark(net.who+" done")
+	quit()
+
+func fits(vitality: float) -> bool:
+	return absf(coast.fight.player.vitality-vitality)<.7
+
+func mara():
+	await until(func(): return fits(75) and coast.book.body=="halfling_f","told that she is a Halfling")
+	mark("halfling")
+	await until(func(): return seen("before") and fits(100),"and then somebody from before")
+	await until(func(): return coast.nearby_resident()=="quay","beside Tarn")
+	coast.converse("quay")
+	await until(func(): return coast.talk.offers.any(func(o): return o[0]==Services.CROSS),"who can be asked")
+	coast.respond(Services.CROSS)
+	await until(func(): return coast.talk.message==Training.PEOPLES.crossing.warns,"and says what it means")
+	coast.respond(Services.CROSS+" yes")
+	await until(func(): return coast.voyage!=null and net.phase=="voyage" and coast.voyage.ported(),"aboard again, in port")
+	check(not net.online and net.others.is_empty() and net.who=="","and nowhere in the world")
+	check(coast.voyage.trip.people=="halfling" and coast.voyage.trip.sex=="f","as who she is")
+	mark("aboard")
+	await until(func(): return seen("saw her go"),"Thorn sees her gone")
+	net.land("zo_f",Guise.plain("zo_f"))
+	await until(func(): return net.online and coast.voyage==null and coast.book.body=="zo_f","ashore as a Knott")
+	await until(func(): return fits(139),"and as strong as one")
+	check(coast.book.bag.get("grain")==7 and coast.book.glints==41 and coast.book.profession=="Fighter","with everything she had")
+	mark("back")
+	await until(func(): return seen("saw her back"),"seen by others")
+
+func thorn():
+	await until(func(): return seen("before") and net.others.has("Mara"),"beside Mara")
+	await until(func(): return seen("aboard") and not net.others.has("Mara"),"who is gone")
+	mark("saw her go")
+	await until(func(): return seen("back") and net.others.has("Mara") and net.others.Mara.samples.back()[1][25]=="zo_f","and comes back a Knott")
+	mark("saw her back")
+
+func serve():
+	var w = net.world
+	await until(func(): return seen("Mara") and seen("Thorn"),"two landed")
+	var m = w.people.Mara
+	check(Training.BORN in m.book.visits and m.book.birth()==Training.PEOPLES.born.halfling,"born on the server")
+	await until(func(): return seen("halfling"),"and told so")
+	m.book.visits.erase(Training.BORN)
+	m.book.lessons["Force"] = Training.threshold(20)
+	m.book.practice = m.book.lessons.values().reduce(func(a,b): return a+b)
+	m.book.profession = "Fighter"
+	m.book.bag["grain"] = 7
+	m.book.glints = 41
+	m.book.apply_training()
+	m.changed = true
+	var pier: Vector2 = preload("res://residents.gd").PEOPLE.quay.place
+	put(m,pier+Vector2(1.2,0),0)
+	put(w.people.Thorn,pier+Vector2(3,1),0)
+	mark("before")
+	await until(func(): return seen("aboard"),"off she goes")
+	check(not w.people.has("Mara"),"out of the world")
+	await until(func(): return seen("back"),"and back")
+	m = w.people.Mara
+	check(m.book.birth()==Training.PEOPLES.born.zo and m.book.level("Force")==20 and m.book.bag.get("grain")==7,"born a Knott, with all she had learned")
+	check(not m.book.could_cross(true),"she won’t do it twice")
+	await until(func(): return seen("Mara done") and seen("Thorn done"),"both are done",4800)

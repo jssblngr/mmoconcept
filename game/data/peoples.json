@@ -1,0 +1,22 @@
+{
+	"about": "What it means to be born to a people (0.81). born: ranks somebody has from birth, on top of what they learn. Above nothing is a gift, below it a shortfall: a Halfling is level with somebody born with nothing after eight ranks of Endurance. Everybody has twenty in all, 40 of gifts and 20 of shortfalls, or a Human 20 and none. They change what a skill does, never what the next rank costs, how creatures judge somebody, how sure their hand is or which way they lean (training.gd birth). Flow counts for Healers only, as it does when it is learned. Only somebody who has come down the gangway since 0.81 is born with anything (wardrobe.gd BORN). elf is an Alder, zo a Knott, fen a Minou and thoom a Frosk. online: whether that goes for a shared world as well, or for solo play only. hardly is the line for a blow that lands and does nothing, for want of Force. crossing is what Tarn says to somebody from before who would like to choose again: news once in the log, ask what they may ask him, warns what he says to it, go and stay the two answers, and later when they stay. No numbers in any of the lines.",
+	"online": false,
+	"hardly": "It hardly noticed.",
+	"born": {
+		"human": {"Endurance": 2, "Poise": 2, "Footwork": 2, "Aim": 2, "Dodge": 2, "Force": 2, "Spirit": 2, "Flow": 2, "Mending": 2, "Solace": 2},
+		"halfling": {"Dodge": 26, "Poise": 10, "Footwork": 4, "Endurance": -8, "Force": -8, "Aim": -4},
+		"dwarf": {"Poise": 15, "Footwork": 15, "Endurance": 10, "Dodge": -14, "Spirit": -6},
+		"elf": {"Aim": 14, "Spirit": 14, "Poise": 7, "Footwork": 3, "Mending": 2, "Endurance": -7, "Solace": -7, "Force": -6},
+		"zo": {"Force": 16, "Endurance": 14, "Renewal": 10, "Spirit": -12, "Dodge": -5, "Aim": -3},
+		"fen": {"Dodge": 14, "Aim": 10, "Flow": 10, "Footwork": 6, "Endurance": -6, "Poise": -6, "Force": -4, "Solace": -4},
+		"thoom": {"Spirit": 24, "Dodge": 10, "Renewal": 6, "Solace": -6, "Force": -5, "Endurance": -5, "Flow": -4}
+	},
+	"crossing": {
+		"news": "The Marigold’s in, and Hesper Rudd is asking after you. Tarn would know.",
+		"ask": "Could I sail with her again?",
+		"warns": "She’ll take you round the bay and bring you back. You keep everything. But you’ll come down that plank as whoever you are by then, with what your people are good at, and what they aren’t. She only does it once.",
+		"go": "Then I’ll go aboard",
+		"stay": "I’ll stay as I am",
+		"later": "Nothing wrong with that. She’ll be in again."
+	}
+}

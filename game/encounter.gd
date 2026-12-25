@@ -1619,6 +1619,9 @@ func blow(target: Creature,opening: bool,who: String,tick: int):
 		target.quarry = who
 	if roll<miss_chance(target,true,tick):
 		log_event("Your blow glances off the %s." % target.definition.name)
+	elif player.feeble>0 and rng.randf()<player.feeble:
+		# It landed, but there was nothing behind it (0.81, training.gd birth).
+		log_event(Training.PEOPLES.hardly)
 	else:
 		if who:
 			target.contributors[who] = tick

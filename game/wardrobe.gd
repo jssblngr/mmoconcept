@@ -139,7 +139,9 @@ static func choice(v: Dictionary) -> String:
 
 # Down the gangway: who they chose to be, for good, with what the captain gave
 # them. The same for everyone, whatever a client says happened on the way.
-func land(as_body: String,as_guise = null) -> bool:
+# births: whether somebody who lands here is one of their people from now on
+# (0.81, peoples.json). It is a mark among their visits, and stays.
+func land(as_body: String,as_guise = null,births:=false) -> bool:
 	if voyage.is_empty() or not chosen(as_body):
 		return false
 	body = as_body
@@ -150,8 +152,26 @@ func land(as_body: String,as_guise = null) -> bool:
 		glints += CAPTAINS_PAY
 	sailed = true
 	voyage = {}
+	var newly: bool = births and Training.BORN not in visits
+	if newly:
+		visits.append(Training.BORN)
 	apply_training()
+	if newly and fight:
+		# Rested, with as much Health as they have now, more or less than before.
+		fight.player.health = fight.player.vitality
+		fight.player.balance = fight.player.capacity
+		fight.player.spirit = fight.player.spirit_max
 	return true
+
+# What they were born with, and who they were born to be is the body they have. {}
+# for everybody who landed before 0.81.
+func birth() -> Dictionary:
+	return Training.birth(visits,body,under)
+
+# Somebody from before who could cross once more, to choose again and be born to
+# their people. births as in land.
+func could_cross(births: bool) -> bool:
+	return births and voyage.is_empty() and Training.BORN not in visits
 
 # Back aboard, already in port, with every door open: the host's way to let
 # somebody choose again (server/admin.gd sail).
@@ -574,7 +594,7 @@ func apply_training():
 		for way in seen.get("ways",[]):
 			fight.motion.passes[way] = true
 		return
-	Training.apply(fight.player,profession,lessons)
+	Training.apply(fight.player,profession,lessons,birth())
 	fight.player.cold = moon.cold>0
 	Weapons.apply(fight.player,wielded(),1.0 if lent and practised else clampf(Weapons.fit(wielded(),lessons),0,1),"weighted_hilt" in visits)
 	if fight.player.heavy:
@@ -1186,6 +1206,8 @@ func restore_record(data):
 	if data.get("version",1)<24 and profession=="Fighter":
 		# Before 24 no Fighter could have an ember, whatever they once began.
 		visits = visits.filter(func(id): return id not in [Coal.LIT,Coal.CALLED])
+	if data.get("version",1)<25:
+		visits = visits.filter(func(id): return id!=Training.BORN)
 	var out = data.get("dark",false)
 	dark = has_ember() and out is bool and out
 	moon = Moonlight.read(data.get("moon"))

@@ -438,7 +438,7 @@ func sail_on(g: Guest,at: Dictionary) -> bool:
 func land(g: Guest,body: String,guise = null) -> bool:
 	# What they are saved as decides, not what this session remembers: landing
 	# from an old session would bring back everything they had when it began.
-	if not passenger(g.who,g.book.owner) or not g.book.land(body,guise):
+	if not passenger(g.who,g.book.owner) or not g.book.land(body,guise,births()):
 		return false
 	var spot: Vector2 = preload("res://voyage/plan.gd").ASHORE
 	g.fight.motion.point = g.fight.motion.resume(spot)
@@ -469,6 +469,7 @@ func join(who: String,peer: int,owner:="") -> String:
 			f.log_event(f.motion.rescued)
 		people[who] = g
 		g.number = counted()
+		Services.hail(g.book,births())
 	g.who = who
 	g.peer = peer
 	g.reader = Picture.Reader.new()
@@ -681,6 +682,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		# server lets them change it here.
 		g.book.guise = Wardrobe.Guise.carry(g.book.body,key,g.book.guise)
 		g.book.body = key
+		g.book.apply_training()
 	elif verb=="rest" and g.safe():
 		making.stop(g.who,"left")
 		g.halt()
@@ -785,7 +787,11 @@ func context(g: Guest) -> Dictionary:
 	for other in people.values():
 		if other!=g and other.peer and other.fight.player.health>0 and g.fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(g.fight.motion.point)<=COMPANY:
 			near += 1
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today(),"glass":glass.outlook(),"coach":coach.report()}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today(),"glass":glass.outlook(),"coach":coach.report(),"births":births()}
+
+# Whether whoever lands here is born to their people (0.81).
+static func births() -> bool:
+	return Wardrobe.Training.ABROAD
 
 # The day of the world, from midnight to midnight.
 func today() -> int:

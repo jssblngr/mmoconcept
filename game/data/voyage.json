@@ -75,6 +75,7 @@
 			},
 			"hello": "Hold still, the light’s poor. That’s a human chin, or it’s a very good copy. I’ve had one myself for years. Are you one of us, under there?",
 			"sure": "Thought so. It’s the way you looked at the porridge.",
+			"good": "A bit of everything. Nobody’s ever shouted, ‘Quick, fetch a human!’ But nobody’s ever sent one back.",
 			"knew": "Go and get that hair seen to. Plash is through the door forward, on the right. You’ll be fine. We usually are.",
 			"again": "Well, there you are. I was right about the chin.",
 			"jokes": {
@@ -104,6 +105,7 @@
 			},
 			"hello": "You stood in the door and listened before you came in. Hardly anybody does. Turn your head a little. Is that the point of an ear, holding the wool up? Are you an Alder?",
 			"sure": "I hoped so. I’ve had nobody to be quiet with since the harbour.",
+			"good": "Seeing it first, and mending it after. We’re not made for being hit. We remember every bruise, and who.",
 			"knew": "The barber is forward, on the right. Sit still for her. She talks so that you will.",
 			"again": "You look more like yourself. It suits you.",
 			"jokes": {
@@ -132,6 +134,7 @@
 			},
 			"hello": "Low beam, that door. Everybody hits it. You didn’t. So either you’re careful or you’re built sensibly. Let’s have a look in there. Dwarf, are you?",
 			"sure": "Ha! I said so. I said so before you sat down.",
+			"good": "Standing. You’d be amazed how much of a fight is only standing there longer. We don’t duck. It never comes up.",
 			"knew": "Go on forward and get a trim. Not too much off. It took you years.",
 			"again": "There’s the face. Good solid work, that.",
 			"jokes": {
@@ -161,6 +164,7 @@
 			},
 			"hello": "That is a great deal of cloak. There could be one of anybody in there, or two of us, one on the other’s shoulders. I’m only asking because there’s cheese. Are you a halfling?",
 			"sure": "Oh, good. Shove up. I’ll save you the end piece.",
+			"good": "Not being there when it lands. Don’t ask us to knock anything down. And don’t get hit. I mean that kindly.",
 			"knew": "The barber’s through there, on the right. Take some cheese. Take some for her as well.",
 			"again": "I knew it wasn’t two of us. I had a bun on it, too.",
 			"jokes": {
@@ -189,6 +193,7 @@
 			},
 			"hello": "The deck creaks when I cross it. It creaked for you as well, a little. Stand up straight in there. Are you a Knott or not? You’re not a Knott, or are a Knott? Hm?",
 			"sure": "Then there are two of us to hold the table down. Good.",
+			"good": "Lifting. Being hit. Hitting it back. There was a fourth. It is not healing.",
 			"knew": "Forward, on the right. Mind your head. Then mind it again.",
 			"again": "Now I can see your eyes. That’s better manners all round.",
 			"jokes": {
@@ -217,6 +222,7 @@
 			},
 			"hello": "You haven’t blinked since you came in. Nor have I. It’s restful, isn’t it? And there’s a damp sort of shine on you, or that’s the lamp. Are you {people}?",
 			"sure": "I thought I heard rain in your voice. Welcome.",
+			"good": "Holding a great deal, very still. It takes an age to fill. We’re no use in a scuffle.",
 			"knew": "Plash is one of ours as well. Forward, on the right. She’ll say she isn’t pleased to see you. She is.",
 			"again": "Ah. Yes. That’s the face I heard.",
 			"jokes": {
@@ -246,6 +252,7 @@
 			},
 			"hello": "Soap. Wool. Somebody trying hard not to be looked at. And your eyes caught the lamp just now, both at once, the way mine do. Don’t bristle. Are you {people}?",
 			"sure": "Of course you are. I wasn’t asking for my own sake.",
+			"good": "Short bursts. Then a lie-down. I don’t miss. I also don’t stay.",
 			"knew": "The barber’s forward, on the right. Let her do the ears. She’s good with ears.",
 			"again": "So that’s what goes with the smell. I approve.",
 			"jokes": {
@@ -273,6 +280,8 @@
 		"unsure": "On second thoughts…",
 		"wonder": "What if I did put it back on?",
 		"closet": "Could you? It’s only hanging in the closet, back in your cabin. Come in with the hood up and we’ll say no more about it.",
+		"ours": "What are we good at?",
+		"theirs": "What are your people good at?",
 		"bye": "Leave them to it"
 	},
 	"washroom": {

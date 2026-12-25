@@ -366,6 +366,7 @@ func _ready():
 			book.voyage = {}
 		elif book.fresh:
 			book.voyage = Wardrobe.embark()
+		Services.hail(book,births())
 		# Who they became on the way over (0.58).
 		for figure in [hero,panel.actor]:
 			figure.set_body(book.body)
@@ -459,7 +460,7 @@ func land_as(body: String,guise: Array):
 	if net:
 		net.land(body,guise)
 		return
-	if not book.land(body,guise):
+	if not book.land(body,guise,births()):
 		return
 	disembark()
 	motion.storey = 0
@@ -813,6 +814,12 @@ func _unhandled_input(event):
 					net.send("body","",next)
 				else:
 					play_as(next)
+					# Somebody born to their people is one of those now, to try it.
+					if Wardrobe.Training.BORN in book.visits and Wardrobe.chosen(next):
+						book.body = next
+						book.apply_training()
+						fight.player.health = fight.player.vitality
+						refresh()
 			KEY_B: fight.log_event(bearing())
 			KEY_F10:
 				if event.shift_pressed:
@@ -2302,7 +2309,11 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {}}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births()}
+
+# Whether whoever lands here is born to their people (0.81, peoples.json).
+func births() -> bool:
+	return not net or Wardrobe.Training.ABROAD
 
 # The day of the world. Online the day comes with the weather and the hour with
 # every snapshot, so round midnight the hour decides (star_signs.gd moment).
@@ -2336,6 +2347,12 @@ func respond(key: String):
 		net.send("answer",id,key)
 		return
 	var result := Services.answer(book,id,key,safe(),context())
+	if result.erase("sails"):
+		# One more crossing: aboard, in port, with everything they have.
+		if book.sail_again():
+			persist()
+			sail(book.voyage)
+		return
 	if result.erase("turn"):
 		glass.ask("you")
 	if result.has("sits"):
