@@ -142,6 +142,8 @@ class Garment:
         self.under_cloak = under_cloak
         self.legged = slot == "Pants" and not open_below    # Trousers: all inside them is gone, whatever would come through.
         self.tuck = {"Pants": "boots", "Shirt": "gloves"}.get(slot)
+        self.mend = None                                   # A function of a body and the places on it, to put right what fitted() can't.
+        self.skirted = False                               # A skirt deep enough that nobody can see the linen shorts under it.
         self.hand = None                                   # wear_hand.py: gloves are made on every figure's own hands.
         self.level = .85                                   # How far what no view shows is brought to the usual light of its piece.
         self.p, self.tris, self.corner, self.uvs = np.zeros((0, 3)), np.zeros((0, 3), int), np.zeros((0, 3), int), np.zeros((0, 2))
@@ -154,7 +156,8 @@ class Garment:
         """One more piece. gap: how far it stays off the skin at least. reach: how much of the skin round about it goes by: more is
         smoother, .04 for cloth and .08 for a plate. arm: 1 on an arm, 0 on the trunk and the legs; found out if not given. rigid: it
         keeps its form, whatever the body does (a buckle, a knee cup); a number says which of several pieces are one.
-        hang: how much of it hangs from the hips and not from the legs beside it. stiff: how much of its weight is evened out.
+        hang: how much of it hangs from the hips and not from the legs beside it. stiff: how much of its weight is evened out;
+        2 and more: all with that number hang on the bones alike (a strap round a knee), but still fit the body.
         dense: its share of the picture beside its size. crease: a sharper angle than this is an edge.
         dye, metal, rough: for the look, 0 to 1, a number or one for each triangle. own: a plain colour (r, g, b) in place
         of the painting. cloaked: False for what is not drawn under a cloak at all (a collar, whose two sides would draw in apart).
@@ -659,10 +662,12 @@ def fitted(g, body, rounds=5):
     for _ in range(6):
         soft = .5 * soft + .5 * (m @ soft)
     share = np.zeros(len(keep))
-    share[one] = np.maximum(s, .5)
+    share[one] = np.clip(s, .5, 1)
     w = (keep * (1 - share[:, None]) + soft * share[:, None])[one]
     for r in np.unique(rigid[rigid > 0]):
         w[rigid == r] = w[rigid == r].mean(0)
+    for r in np.unique(s[s >= 2]):
+        w[s == r] = w[s == r].mean(0)
     return v, w / w.sum(1, keepdims=True)
 
 
@@ -722,6 +727,12 @@ def covered(g, body, v, solid):
     hidden = (any_[one] == 0)[t].all(1)
     if g.hand is not None:
         hidden |= g.hand.under(body, len(t))
+    if g.skirted:
+        # Legs of linen would come through it at every step.
+        c = p[t].mean(1)
+        ends = v[e].reshape(-1, 3)
+        ends = ends[ends[:, 1] < new["ThighL"][1]]
+        hidden |= (flag[:, 1] == 1) & (c[:, 1] < new["Hips"][1]) & (c[:, 1] > np.percentile(ends[:, 1], 5) + .03 * k)
     if g.legged or g.slot == "Boots":
         # Whatever is inside a boot or a trouser leg is gone, also where a paw or a calf is too big for it.
         c = p[t].mean(1)
@@ -734,11 +745,11 @@ def covered(g, body, v, solid):
                 hidden |= (lean == i) & (flag[:, 1] < 5) & (limb != 1) & (limb != 2) & (c[:, 1] < np.median(mine[:, 1]) - .012 * k)
             else:
                 top = np.percentile(ends[ends[:, 1] > new["ThighL"][1] * .9, 1], 10)
-                hidden |= (lean == i) & (limb != 1) & (limb != 2) & (flag[:, 1] < 2) & (c[:, 1] > np.median(mine[:, 1]) + .012 * k) & (c[:, 1] < top - .012 * k)
+                hidden |= (lean == i) & (limb != 1) & (limb != 2) & (flag[:, 1] < 2) & (c[:, 1] > np.percentile(mine[:, 1], 10) + .012 * k) & (c[:, 1] < top - .012 * k)
         if g.legged:
             hidden |= flag[:, 1] == 1
-        # A tail comes out of the seat, over everything.
-        hidden &= ~((c[:, 2] > new["Hips"][2] + .16 * k) & (c[:, 1] < new["Hips"][1] + .1 * k) & (c[:, 1] > .3 * k)) | (limb > 2)
+        # A Minou's tail comes out of the seat, over everything.
+        hidden &= (not body.startswith("fen")) | ~((c[:, 2] > new["Hips"][2] + .16 * k) & (c[:, 1] < new["Hips"][1] + .1 * k) & (c[:, 1] > .3 * k)) | (limb > 2)
     return hidden, t, uv
 
 
@@ -763,7 +774,7 @@ def tucked(g, body, v):
             far = np.where(np.sign(v[:, 0]) == np.sign(a[0]), up, far)
         far = np.where(g.of["arm"] > .6, far, 9)
         need, gone = off * smooth(CUFFED * k + .030 * k, CUFFED * k - .005 * k, far), far < (CUFFED - .020) * k
-    need = np.minimum(need, off)
+    need = np.where(g.of["stiff"] >= 2, 0, np.minimum(need, off))      # A strap or a knee cup goes over a boot as it is.
     one = g.one
     top_ = np.zeros(one.max() + 1)
     np.maximum.at(top_, one, need)
@@ -857,6 +868,8 @@ def glb(path, name, v, tris, uv, n, w, rest, more):
 def dress(g, body):
     """One garment on one body, written out."""
     v, w = fitted(g, body)
+    if g.mend:
+        v = g.mend(body, v)
     n = lit(g, v)
     k, rest = stand(body)[3:]
     whole = np.zeros((g.one.max() + 1, 3))
