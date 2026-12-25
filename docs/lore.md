@@ -993,7 +993,7 @@ On his way back to the pier it's the same, the other way round.
 
 **What to take care of.** No marker, no sound, no list of what's been found. It mustn't be a collection. Each place should be worth lying down for in the dark even if there were nothing there.
 
-## Sinner's Refuge
+## Sinners' Refuge
 
 *The creator, 25 December. Their words come first, and everything marked as proposed is mine.*
 
@@ -1015,8 +1015,14 @@ On his way back to the pier it's the same, the other way round.
 
 ### Proposed
 
-**Why sinners.** Everybody is lent a dream at night and gives it back by breakfast. These are the people who kept one. That's the only thing in this world that comes near to a sin: not owing, which everybody does, but *not giving back*. The Sun's followers gave them the name and meant it. They liked it and put it over the door. And it says *sinner's*, for one. There was one before there were any others, and nobody there will say who.
-- *For us alone:* it was Pip. The moonstones "used to go to anybody with a kind face, and that was a mistake". Somebody gave the Moon's things away. The Refuge was built round that one sinner, who then couldn't bear being forgiven every day and went to live on an islet.
+**Why sinners.** Everybody is lent a dream at night and gives it back by breakfast. These are the people who kept one. That's the only thing in this world that comes near to a sin: not owing, which everybody does, but *not giving back*. The Sun's followers gave them the name and meant it. They liked it and put it over the door. All of them are sinners, says the creator, and the apostrophe goes at the end.
+
+**Pip is a sinner twice.** *The creator, 25 December:* "cast out by those who were already cast out".
+- *What he did (proposed):* he gave something away. The moonstones "used to go to anybody with a kind face, and that was a mistake". Among people who kept what they ought to have given back, that was the one thing nobody could forgive.
+- **His cabin.** "Maybe he has a small cabin near his moon pool that's similar in construction to the ones at Sinners Refuge?" So it stands on the hill long before anybody can go to Longreach, and whoever gets there one day has seen that house before.
+- *What makes it theirs (proposed):* low, of whole logs with moss between, and a turf roof right down to shoulder height. The door and the one window look north, never to the sunrise. There's a little smoke at noon and none at night. Under the eaves hangs a small canoe, upside down and long dry, of a kind nobody in Pebblewick builds. Over the door are two nail holes, where a board has been.
+- *What he says about it:* "It's the only way I know to build one." And about the boat: "It got me here. It was very good about it."
+- Nobody explains any of it, he least of all. He doesn't say *there*, he says *up the water*.
 
 **They live at night and light fires only by day.** So nobody sees a fire in the dark, and whoever looks north at noon sees a little smoke and thinks it's mist. Tam counts to three every night and is content. It keeps something else away as well: what hunts in the Blackspruce comes to warmth, and here there isn't any. That's how people can live at the edge of those woods with a door that doesn't lock.
 
@@ -1026,6 +1032,7 @@ On his way back to the pier it's the same, the other way round.
 - *Meeting you:* "You came by water. Or you walked, and you're lost. Both are fine."
 - *About the light:* "It doesn't go off. I used to ask it to."
 - *About the cold after it:* "I stopped being cold years ago. That isn't the good news you think it is."
+- *About Pip, if somebody dares:* "He had a kind face himself. That was the whole trouble."
 - *About the Sun's followers:* "They write to us. It's always the same letter. We write back. It's always the weather."
 
 **What can be learned here.** This is where the scholars' way really goes on: Pip is the door, Seren the hallway, and these are the rooms. The deepest lessons of the Moon belong here and not nearer to town.
