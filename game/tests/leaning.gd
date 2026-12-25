@@ -81,7 +81,8 @@ func marker():
 	check(Lean.way(Lean.spot(of({"Kindling":40})))==["Sun",1],"and to the Sun")
 	check(Lean.way(Lean.spot(of({"Watch":40,"Tending":40})))==["between",0],"and between them")
 	for id in Lean.DATA.classes:
-		check(preload("res://vellum.gd").PICTURES.has(Lean.DATA.classes[id].picture),"a picture for "+id)
+		var art: String = preload("res://vellum.gd").PICTURES.get(Lean.DATA.classes[id].picture,"")
+		check(art!="" and ["light","lantern","torch","crescent","pearl"].all(func(word): return word not in art),"a picture for %s that gives nothing away" % id)
 		for other in Lean.DATA.classes:
 			if other!=id:
 				check(Chart.at(Lean.DATA.classes[id].spot).distance_to(Chart.at(Lean.DATA.classes[other].spot))>Chart.BADGE*2,"%s and %s side by side" % [id,other])
@@ -125,7 +126,7 @@ func people():
 func secrets():
 	var words := JSON.stringify([Lean.DATA.stand,Lean.DATA.pure,Lean.DATA.found,Lean.DATA.ask,Lean.DATA.classes.values().map(func(k): return [k.name,k.asks,k.tells,k.note])])
 	words = words.replace('"Moon"','')
-	for word in ["Moon","moon","cholar","Pip","Seren","pool","night"]:
+	for word in ["Moon","moon","cholar","Pip","Seren","pool","night","lagoon","egg","rock","amp","antern","ighthouse","lass ","hrine","Cobb","Requited","nights"]:
 		check(word not in words,'nothing says "%s"' % word)
 	check(not digits.search(words.replace("\\u","")),"no numbers")
 	for id in ["moonwright","tidekeeper"]:

@@ -1536,6 +1536,7 @@ They are gone from today's files. The Git history still has them.
 | A trainer's class appears under their name **once they have told you** | It would give away the finding. What they do ("Drillmaster") is there from the start |
 | You always know your own class. A Fighter hears of Healers from Tovin, and a Healer of Fighters from Varn | Everything else has to be found |
 | The moon has no name, the fog no explanation, and Pip's lessons have no small triangle | How anybody gets there stays a secret |
+| Our own pictures for the Beacon (a fire in Oda’s ring of stones) and the Wayfarer (Mab’s kettle), the library’s for the rest | Each says what that person does. Nothing on the page ties the Sun to a place, either |
 | Only Orla and Tovin remark on where you lean, once a session | They are the pure ones. Nobody stands at the Moon's corner yet, so nobody speaks for it |
 
 **If it goes online,** the server has to send the rounded spot and nothing finer, because what a client is told can be read. The spot of every lesson is in the game's files either way.
