@@ -123,10 +123,24 @@ func run():
 	print("Worn: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)
 
+func legs(body: String,boots: String) -> int:
+	var actor := Traveler.new()
+	actor.set_body(body)
+	actor.geared = true
+	root.add_child(actor)
+	actor.set_guise(Guise.plain(body))
+	actor.dress("","","","",boots,false,false,"")
+	var many: int = actor.skeleton.get_node("Under").mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()
+	actor.free()
+	return many
+
 func rules():
 	# Who can wear what.
 	check(Book.barred("hide","halfling_f")!="" and Book.barred("surf","thoom_m")!="" and Book.barred("hide","fen_m")=="","no boots on Halflings and Frosk")
 	check(Book.barred("crown","fen_f")=="" and Book.barred("crown","thoom_f")=="","a circlet is no hat")
+	# Nor a hole in somebody who is said to have something on that isn't for them.
+	for id in ["leather_boots","hide"]:
+		check(legs("halfling_f",id)==legs("halfling_f",""),"a Halfling's feet, whatever is said of "+id)
 	# Something to see in the bag for each.
 	for id in Book.ITEMS:
 		if Book.ITEMS[id].get("slot","") in Book.SEEN:

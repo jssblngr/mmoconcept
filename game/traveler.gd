@@ -403,8 +403,11 @@ func fit_gear(cut: String,head: String,shirt: String,pants: String,boots: String
 	var pieces := {}
 	var all := {"Shirt":shirt,"Pants":pants,"Boots":boots,"Gloves":gloves,"Head":head,"Mantle":cut}
 	for slot in all:
+		if all[slot] and Worn.barred(all[slot],painted):  # The server lets nobody put it on. Never a hole where it would have been.
+			all[slot] = ""
 		if Worn.cut(all[slot],painted):
 			pieces[slot] = all[slot]
+	head = all.Head
 	skeleton.set_meta("worn",pieces)
 	tuck_head()
 	for slot in ["Shirt","Pants","Boots"]:

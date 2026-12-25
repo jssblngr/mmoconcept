@@ -22,6 +22,9 @@ static func cut(id: String,body: String) -> String:
 	var folder: String = items().get(id,{}).get("cut","")
 	return folder if folder and ResourceLoader.exists(FOLDER+folder+"/"+body+".glb") else ""
 
+static func barred(id: String,body: String) -> bool:
+	return load("res://wardrobe.gd").barred(id,body)!=""
+
 static func about(folder: String) -> Dictionary:
 	if not _about.has(folder):
 		_about[folder] = JSON.parse_string(FileAccess.get_file_as_string(FOLDER+folder+"/about.json"))
