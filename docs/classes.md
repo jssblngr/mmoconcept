@@ -7,22 +7,22 @@
 | Part | What it settles | State |
 | --- | --- | --- |
 | [A. The peoples](#a-the-peoples) | What it means to be born a Knott or a Halfling | **Accepted by the creator, 24 December.** To be built after Spirit |
-| [B. Spirit](#b-spirit) | The Sun's way and the Moon's way, and what a new healer does all evening | **Accepted by the creator, 24 December.** Being built on `claude/lore-spirit` |
+| [B. Spirit](#b-spirit) | The Sun's way and the Moon's way, and what a new healer does all evening | **Accepted by the creator, 24 December.** **On `main`** |
 | [C. Trainers](#c-trainers) | Who teaches what, and how hard they pull | **Moth, Posy and Osric accepted by the creator, 24 December.** The rest drafted, two new skills measured |
-| [D. When they open](#d-when-they-open) | Doors along the way | **The first build is decided:** "Yes, build that first." After Spirit, before the peoples. The doors are drafted |
+| [D. When they open](#d-when-they-open) | Doors along the way | **The first build,** Mab and a Fighter's ember, **is on `main`** since 0.80. The doors are drafted |
 | [E. Abilities on the number keys](#e-abilities-on-the-number-keys) | One, two or none | Drafted: mostly none |
-| [F. First steps to the Moon](#f-first-steps-to-the-moon) | The pool, moonlight, sitting still | **The pool, the way to it and ten lessons decided by the creator, 24 December.** Being built on `claude/lore-moon`. The rest drafted |
+| [F. First steps to the Moon](#f-first-steps-to-the-moon) | The pool, moonlight, sitting still | **The pool, the way to it and ten lessons decided by the creator, 24 December.** **All of that is on `main`** since 0.69. The rest drafted |
 | [G. Crafts](#g-crafts) | How many, how far and how long | **The creator's direction, 24 December.** Worked out, with one question open |
 | [H. Who notices](#h-who-notices) | When the remarks come | **Cobb and Seren decided by the creator, 24 December.** Not built. The rest drafted |
 | [What it takes to carry it](arms.md) | Which training weapons and armour ask for, and what a newcomer starts with. A page of its own, for the equipment session | Planned |
 
-**All eight parts are written.** What comes next, in this order: Spirit *(being built)*, [Mab and a Fighter's coal](#the-first-build-mab-and-a-fighters-coal) *(decided)*, the peoples *(accepted, [planned in steps](peoples.md))*, then [the pull](#the-pull-exactly), which is the big one and has [a plan of its own](pull.md), and the doors after it. Two small things need nobody to wait for them: [Cobb and Seren](#who), and one hour with [the forge that's there](#g-crafts).
+**All eight parts are written.** What comes next, in this order: Spirit *(on `main`)*, [Mab and a Fighter's coal](#the-first-build-mab-and-a-fighters-coal) *(on `main` since 0.80)*, the peoples *(accepted, [planned in steps](peoples.md))*, then [the pull](#the-pull-exactly), which is the big one and has [a plan of its own](pull.md), and the doors after it. Two small things need nobody to wait for them: [Cobb and Seren](#who), and one hour with [the forge that's there](#g-crafts).
 
 **Open with the creator**
 1. [Crafts:](#g-crafts) may the work go on by itself for a while after a good piece by hand? Otherwise a grind like RuneScape's means thousands of bars beaten one by one.
 2. Fighters keep [only the plain lessons](#what-stays-in-pebblewick) in Pebblewick. Do the healers' later lessons move out as well?
 
-**Settled on 25 December:** [a chart in the ledger](#the-chart-in-the-ledger) shows everybody where they lean, with the moon in the fog. **On the 24th:** the forge goes to Fort Rostock. Pip's pool is a secret and being built. Cobb and Seren may begin to notice.
+**Settled on 25 December:** [a chart in the ledger](#the-chart-in-the-ledger) shows everybody where they lean, with the moon in the fog. **On the 24th:** the forge goes to Fort Rostock. Pip's pool is a secret, and in the game. Cobb and Seren may begin to notice.
 
 Three words are used strictly here. **Decided** is the creator's. **Proposed** is mine, or another session's where it says so. For numbers, **measured** comes from fights in the game's own code, **calculated** from its formulas, and **guessed** means nobody has checked.
 
@@ -1121,7 +1121,7 @@ Five questions. If one answer is no, it isn't a key.
 
 **For that the cold had to get colder.** *Decided by the creator, 24 December: "Yes, make it colder."* At first it gave you back the Spirit of your first day. Whoever never learned to call Spirit loses nothing by that, and would have light for more than half of every night. Now it's a quarter of a point a second instead of 0.8.
 
-**Being built** on `claude/lore-moon`: the way over the water, the pool, and Pip.
+**On `main`** since then: the way over the water, the pool and Pip's lessons, and moonlight with its cold (0.69). The rocks answer to somebody's own moonlight as well, and carry friends who walk in it (0.74).
 
 ## What the creator said
 
@@ -1139,7 +1139,7 @@ Everything else below is proposed.
 
 ## Where it is
 
-**Moonpool,** two kilometres up the north beach. Pip and Seren are both on the islet. The two flat stones on the shore stay as something old that does nothing.
+**Moonpool,** two kilometres up the north beach. Pip and Seren are both on the islet. The two flat stones that used to lie on the shore are gone, as the creator wished (0.68.1).
 
 **The signposts are people, and most of them stand already.**
 - Ena, asked where the water comes from: "There's a spring above the lagoon that tastes the same."
@@ -1231,7 +1231,7 @@ The creator wants a book of what you've learned, from which you put things on a 
 - **The first twelve** are the twelve figures of the sky, star for star, each near whoever talks about it without knowing. They can be drawn from the same data as the sky.
 - **Each is worth one whole lesson, whatever you know already,** once for each traveller, **and only towards what Pip and Seren teach.** Otherwise a Fighter of 500 with ten lessons of moonlight could pick up twelve dear lessons in a night. Somebody who studies with neither gets the sight and the line in the log.
 - **A light spoils it.** The Lantern stands on the stone under Hesk's lamp, and she keeps that one lit. So somebody has to ask her to turn it down.
-- **The Two Stones are two marks and one find.** They're close enough to the pool that its glow might show them. *That may well be the first one anybody sees.*
+- **The Two Stones are two marks and one find,** a dot on each of the two tall stones on the islet. Somebody who comes down from the pool with its light still on them walks between them. *That may well be the first one anybody sees.*
 - **No list, no count,** not even on the page of abilities.
 
 **4. Not sitting.** Sitting still teaches nothing, or scholars would be found asleep in every tavern.
@@ -1260,8 +1260,8 @@ The creator wants a book of what you've learned, from which you put things on a 
 
 | Piece | Cost | Waits for |
 | --- | --- | --- |
-| **The rocks, the pool, Pip's first nine lessons** | small to middling. **Being built** | nothing |
-| Moonlight on a key, with Spirit and cold | middling | the hotkey page on `main`, the Spirit rules |
+| **The rocks, the pool, Pip's lessons** | **Built** | |
+| Moonlight on a key, with Spirit and cold | **Built.** The cold gives back 0.2 a second there, and not the 0.25 written here: 29% of a night instead of 33 | |
 | Seren's two lessons | small to middling: a pose, the dark screen, the return | the Spirit rules, and [the pull](#the-pull-exactly) |
 | Learning by lighting | small | moonlight |
 | Finds | small for the rule, steady work for the marks | moonlight |
