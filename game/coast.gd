@@ -2302,7 +2302,9 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {}}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},
+		# The chart in the ledger (lean.gd) is on trial, and only here.
+		"chart":net==null}
 
 # The day of the world. Online the day comes with the weather and the hour with
 # every snapshot, so round midnight the hour decides (star_signs.gd moment).

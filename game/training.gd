@@ -30,6 +30,8 @@ static var GIVING: Dictionary = DATA.giving
 static var LANDING: Dictionary = DATA.landing
 # How bright an ember burns (coal.gd), by what somebody has learned.
 static var EMBER: Dictionary = DATA.ember
+# Where a lesson stands between Earth, Sun and Moon, if it leans anywhere (lean.gd).
+static var PLACES: Dictionary = DATA.places
 
 # Hidden combat standing (0.48): completed ranks weighted by skill, plus the
 # ranks saved experience would buy, on a scale where every step up takes

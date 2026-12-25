@@ -2,6 +2,32 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## On trial · The chart in the ledger · 25 December
+
+**Creator direction.** "I want players to see where they lean, and where they could potentially go." [Direction and choices](decisions.md#25-december--the-chart-in-the-ledger)
+
+**On `claude/quirky-fermi-hwn15a`, solo play only, not on `main`.** Built on 0.78 below, with no version of its own: protocol 68 and archive 24 stay as they are there. Tested on Linux, not tried on a Mac. All the new words are drafts for the creator.
+
+![A newcomer, a Fighter who has heard of two classes, and a healer who has found them all](art/classes/chart.jpg)
+
+![Orla's lessons, and Hale once he has been asked](art/classes/lessons.jpg)
+
+- **The ledger has a second page, "Where you lean":** Earth green, the Sun gold, a clear moon behind its fog, and you.
+- **Classes appear as people tell you about them.** Varn (Fighter), Tovin (Healer), Hale (Anchor), Brunna (Mauler), Hesk (Lifecaller), Oda (Beacon) and Mab (Wayfarer) can each be asked. Those who won't teach you yet won't say.
+- **A small triangle beside each lesson:** the dot is the lesson, the ring is you.
+- **Orla and Tovin** notice where you lean.
+
+**Mac playtest route (5 minutes, solo).**
+1. **Copy `clearing-v1.json`** from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. This branch holds 0.78, which writes archive 24, and `main` can't open that until 0.78 is there too. Put the copy back before playing `main` again.
+2. In GitHub Desktop choose the branch `claude/quirky-fermi-hwn15a`, pull, let the import finish and press **F5**.
+3. Press **L**, then "Where you lean".
+4. Ask Hale in the Fighter's Yard "What do they call somebody like you?" Look at his name, then at the ledger again.
+5. Speak to Orla and Tovin, twice each.
+
+*To judge:* does the marker stand where you feel you are? Can you read the small triangles at your screen's size? Does the moon make you curious, or does the fog look like something unfinished? Do the icons say what the classes are?
+
+[Checks](playtesting.md#on-trial--the-chart-in-the-ledger)
+
 ## 0.78 · Mab, and a Fighter's ember · 25 December
 
 **Creator direction.** "Start Mab and the coal", the first step towards classes without a lock. On the ember's strength: a Fighter's may mend anybody but refills very slowly, "since they don't really get access to spirit regen that's a core healer trainer". [Direction and choices](decisions.md#25-december--mab-and-a-fighters-ember)

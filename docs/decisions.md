@@ -1513,3 +1513,29 @@ They are gone from today's files. The Git history still has them.
 - **`max_players` stays at 24 by default** until a Mac has shown how a crowd looks and runs. It is one line in server.cfg.
 - **Saving while walking.** Everybody is saved four times a second. That is the largest single cost left that is not play, about a seventh of the server's work at 50 people. Once a second for mere walking, with gains, wounds and belongings still saved at once, would cost a crash up to a second of steps.
 - **A crowd of 100 in one spot** needs less said about those further off, or only what changed. Both change the protocol and how far-off people move.
+
+## 25 December · The chart in the ledger
+
+**Creator direction.** "How do you feel about having the triangle venn diagram visible inside your training ledger, with an indicator of where you currently reside based on your training." Then, asked for thoughts first and given them:
+
+- **Show it.** "Yes, I want players to see where they lean, and where they could potentially go. That's not number mini maxing."
+- **Pure isn't advanced.** "The far corner/most pure representation of a trainer doesn't need to be an advanced trainer. For instance, a healer combo trainer that trains recovery and healing speed would be teaching pure healing skills, right? Just like Tovin teaches maximum mana?" So how far out a lesson stands says what it is about, never how hard it is to get. Ena's Kindling stands right in the Sun's corner.
+- **The Moon is on it.** "The moon can exist on the chart, but maybe some fog of war or something obscuring it? A clear moon at it's corner though."
+- **Class icons only as they're found,** and "one of the NPCs who represents that class teaches you about their class".
+- **Earth is green.** Beside each lesson stands a small triangle. A trainer's class stands under their name. Pure trainers speak to you by where you stand.
+
+**On trial in solo play only,** on `claude/quirky-fermi-hwn15a`. It is for looking at: no lesson, price, blow, ember or door depends on it, and a server takes no notice of it. [How it works and how to try it](project-status.md#on-trial--the-chart-in-the-ledger--25-december)
+
+**Chosen to try it out, not said by the creator:**
+
+| Choice | Why |
+| --- | --- |
+| The marker goes by hours, starts in the middle and is held there by the weight of 60 ranks | Later ranks take longer. By ranks alone, or without the weight, a first lesson or two would throw somebody into a corner |
+| Fitness, Renewal, Endurance, Pathfinding and Tidewalking don't move it | They belong to everybody. Otherwise training Health would look like walking back to the middle |
+| The marker stands on one of twenty steps to a side | So that it is a place and never a meter |
+| A trainer's class appears under their name **once they have told you** | It would give away the finding. What they do ("Drillmaster") is there from the start |
+| You always know your own class. A Fighter hears of Healers from Tovin, and a Healer of Fighters from Varn | Everything else has to be found |
+| The moon has no name, the fog no explanation, and Pip's lessons have no small triangle | How anybody gets there stays a secret |
+| Only Orla and Tovin remark on where you lean, once a session | They are the pure ones. Nobody stands at the Moon's corner yet, so nobody speaks for it |
+
+**If it goes online,** the server has to send the rounded spot and nothing finer, because what a client is told can be read. The spot of every lesson is in the game's files either way.

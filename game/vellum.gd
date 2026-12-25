@@ -73,6 +73,7 @@ const PICTURES := {
 	"Mending":"skills/mending","Solace":"skills/solace","Watch":"markers/watchtower","Tending":"markers/campfire","Stewardship":"skills/stewardship","Spirit":"hud/spirit",
 	"Raising":"care/raise","Houndlore":"creatures/wolf","Pathfinding":"markers/signpost","Challenge":"goods/shield",
 	"Traveller":"professions/traveller","Fighter":"professions/fighter","Healer":"professions/healer",
+	"class_anchor":"dock/anchor","class_beacon":"dock/lighthouse","class_wayfarer":"tools/lantern",
 	"map":"hud/map","satchel":"hud/satchel","chest":"dock/crate","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","system":"hud/settings","speak":"hud/speak",
 	"abilities":"hud/balance","where":"hud/facing",
 	"close":"hud/close","leave":"hud/leave","aid":"care/bandage","root":"herbs/root","lesson":"hud/lesson-time","note":"hud/note",
