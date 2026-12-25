@@ -85,9 +85,10 @@ def own(body):
 
 
 class Hands:
-    def __init__(self, g, thick=.0022, dye=0., metal=0., rough=.8):
-        """Puts the anatomy's own hands on the garment, for the painter only: put_on() has each figure's own instead."""
+    def __init__(self, g, thick=.0022, dye=0., metal=0., rough=.8, most=None):
+        """most: how many triangles both hands together may have, or as many as the body's own. Puts the anatomy's own hands on the garment, for the painter only: put_on() has each figure's own instead."""
         b = W.base(g.on)
+        self.most = most
         self.thick, self.look = thick, dict(dye=dye, metal=metal, rough=rough)
         rest = W.stand(g.on)[0]
         away = b.along > 1.93
@@ -122,6 +123,11 @@ class Hands:
     def put_on(self, g, body, v, t, uv, n, w, more):
         i = self.rest_(g)
         p, ht, hn, hw, left, _ = own(body)
+        if self.most and len(ht) > self.most:
+            lefts = np.zeros(len(p), bool)
+            lefts[ht[left]] = True
+            _, ht, _, _, kept = W.thinned(p, ht, ht, np.zeros((len(p), 2)), self.most)
+            p, hn, hw, left = p[kept], hn[kept], hw[kept], lefts[kept][ht[:, 0]]
         k = W.stand(body)[3]
         q = p + hn * self.thick * (.55 + .45 * k)
         huv = np.zeros((len(ht), 3, 2))
