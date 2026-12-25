@@ -121,6 +121,13 @@ static func tuck(skeleton: Skeleton3D,away: bool):
 	var head: MeshInstance3D = skeleton.get_node_or_null("Face")
 	if head and head.get_blend_shape_count()>0:
 		head.set_blend_shape_value(0,1.0 if away else 0.0)
+	hat(skeleton)
+
+# The hair that the first three men came with has no shape to draw in to, so nothing of it is seen under a hat.
+static func hat(skeleton: Skeleton3D):
+	var own: MeshInstance3D = skeleton.get_node_or_null("FaceHair")
+	if own:
+		own.visible = not skeleton.get_meta("worn",{}).has("Head")
 
 static func drop(skeleton: Skeleton3D,name: String):
 	var old := skeleton.get_node_or_null(name)
@@ -139,6 +146,7 @@ static func groom(skeleton: Skeleton3D,body: String,face: int,ink,style: int):
 		drop(skeleton,"Hair")
 		if not skeleton.has_node("FaceHair"):
 			hang(skeleton,"%s%s_%d_hair" % [FACES,body,face],"FaceHair")
+			hat(skeleton)
 		skeleton.get_node("FaceHair").material_override = strands("%s_%d" % [body,face],ink)
 		return
 	drop(skeleton,"FaceHair")

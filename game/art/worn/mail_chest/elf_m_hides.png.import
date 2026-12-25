@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b62h02bbsq555"
+path="res://.godot/imported/elf_m_hides.png-0f317e5e74bdd8a7cc2eba9a87d68c1b.image"
+
+[deps]
+
+source_file="res://art/worn/mail_chest/elf_m_hides.png"
+dest_files=["res://.godot/imported/elf_m_hides.png-0f317e5e74bdd8a7cc2eba9a87d68c1b.image"]
+
+[params]
+

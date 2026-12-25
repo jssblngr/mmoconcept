@@ -142,7 +142,10 @@ class Garment:
         self.under_cloak, self.open_below = under_cloak, open_below
         self.legged = slot == "Pants" and not open_below    # Trousers: all inside them is gone, whatever would come through.
         self.tuck = {"Pants": "boots", "Shirt": "gloves"}.get(slot)
-        self.mend = None                                   # A function of a body and the places on it, to put right what fitted() can't.
+        self.mend = None                                   # A function of a body, places and weights, to put right what fitted() can't.
+        self.hide = None                                   # A function of a body, its triangles' middles and the garment on it: more that isn't drawn.
+        self.light = None                                  # A function of a body's places and the ways they face, by triangle and corner, to change those.
+        self.cloaked = None                                # As drawn_in(body, places, ways, cuts), for what goes under a cloak in a way of its own.
         self.skirted = False                               # A skirt deep enough that nobody can see the linen shorts under it.
         self.hand = None                                   # wear_hand.py: gloves are made on every figure's own hands.
         self.inner = ()                                    # Pieces whose open edges lie under others: skin beside those is as hidden as elsewhere.
@@ -802,6 +805,8 @@ def covered(g, body, v, solid, group=None):
         hidden |= close[t].all(1)
     if g.hand is not None:
         hidden |= g.hand.under(body, len(t))
+    if g.hide:
+        hidden |= g.hide(body, p[t].mean(1), v) & (flag[:, 1] < 2)
     if g.skirted:
         # Legs of linen would come through it at every step.
         c = p[t].mean(1)
@@ -953,8 +958,10 @@ def dress(g, body):
     """One garment on one body, written out."""
     v, w = g.fit(body) if g.fit else fitted(g, body)
     if g.mend:
-        v = g.mend(body, v)
+        v, w = g.mend(body, v, w)
     n = lit(g, v)
+    if g.light:
+        n = g.light(v, n)
     k, rest = stand(body)[3:]
     t = g.tris
     if g.hand is not None:
@@ -964,29 +971,30 @@ def dress(g, body):
         there = g.face["hidden"] != 1                      # What is not drawn under a cloak hides nothing, or there would be a hole then.
         hidden, ut, uuv = covered(g, body, v, t[there], g.face["group"][there])
     whole = np.zeros((g.one.max() + 1, 3))
-    np.add.at(whole, g.one, normals(v, g.tris))
+    np.add.at(whole, g.one, normals(v, g.tris) if not g.light else np.stack([np.bincount(g.tris.ravel(), n.reshape(-1, 3)[:, c], len(v)) for c in range(3)], 1))
     more, t = np.zeros((len(g.tris), 3, 4)), g.tris
     if g.under_cloak and "--draft" not in sys.argv:
         way = unit(whole)[g.one]
-        into, lost = drawn_in(g, body, v, way)
+        draw = g.cloaked or (lambda *a: drawn_in(g, *a))
+        into, lost = draw(body, v, way)
         # No further than the skin under it goes, where that is drawn.
         p_, _, _, _, _, deep = under(body)[1]
         shown = np.unique(ut[~hidden])
         d, i = cKDTree(p_[shown]).query(v)
         most = np.where(d < .03 * k, deep[shown][i] + np.maximum(under(body)[0]["skin"].out(v)[0] - .002 * k, 0) / (DEEP * k), 9)
-        into = np.minimum(into, most)
+        into = into if g.cloaked else np.minimum(into, most)
         # What would be torn by it, as an edge that is turned in, isn't drawn there either.
         side = lambda p: np.linalg.norm(p - np.roll(p, -1, 1), axis=2).max(1)
         torn = side(v[t] - n.reshape(-1, 3, 3) * (np.clip(into, 0, 1) * DEEP * k)[t][..., None]) > side(v[t]) * 1.6 + .012 * k
         torn |= ((into[t] > .10) & ((n.reshape(-1, 3, 3) * way[t]).sum(-1) < .72)).any(1)
-        torn &= into[t].max(1) > .3
+        torn &= (into[t].max(1) > .3) & (g.cloaked is None)
         torn |= (g.face["rim"] > 0) & (into[t].max(1) > .03)
         if g.coarse:                                       # Nor what bends sharply: its corners would go different ways.
             face, flat = np.zeros((g.one.max() + 1, 3)), t[g.face["rim"] == 0]
             np.add.at(face, g.one, normals(v, flat))
             torn |= (into[t].max(1) > .06) & ((n.reshape(-1, 3, 3) * unit(face)[g.one][t]).sum(-1).min(1) < .82)
         more[..., 0] = np.clip(into, 0, 1)[t] + 2 * (lost[t].all(1) | torn | (g.face["hidden"] > 0))[:, None]
-        more[..., 2] = np.clip(np.maximum(into, drawn_in(g, body, v, way, ("fall_long", "fall_tails"))[0]), 0, 1)[t]
+        more[..., 2] = np.clip(np.maximum(into, draw(body, v, way, ("fall_long", "fall_tails"))[0]), 0, 1)[t]
     if g.slot == "Pants":                                  # What the painted tunic hangs over is not drawn with it.
         more[..., 3] = over_tunic(body, v[t].mean(1))[:, None]
     if g.tuck:
