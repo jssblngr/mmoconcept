@@ -4,6 +4,12 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.67.1 · Pip, on toast · 25 December 2026
+
+- **Pip has something new to say about the eggs.** It has to do with breakfast, and with cheese.
+- **Small things were put right.**
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.67 · Faces in the village · 24 December 2026
 
 ![Chum on his keg at the end of the pier](art/looks/npcs/chum.jpg)

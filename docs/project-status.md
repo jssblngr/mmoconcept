@@ -1,6 +1,14 @@
-# The Clearing · POC 0.67.0
+# The Clearing · POC 0.67.1
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.67.1 · After the first evening on a Mac · 25 December
+
+**On `main` at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.67.1`, protocol 57, archive 17 and tile check `d70f2497040b` as before. **Host and players update together.** Saves are untouched.
+
+The creator crossed the lagoon and talked to Pip, and what they found there didn't work for them. It does now, or should. Pip also has two new lines, in the creator's words. **Spoilers:** [what was changed and why](playtesting.md), in the part about the lagoon, and [the page about teachers](teachers.md).
+
+**Mac playtest route:** [with spoilers](teachers.md#a-playtest-route-for-both), about five minutes, solo.
 
 ## 0.67 · Faces in the village, Chum, Tibb and the supply road · 24 December
 
