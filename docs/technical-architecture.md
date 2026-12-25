@@ -602,6 +602,15 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
 
+## 0.78 · A Fighter's ember
+
+- **Who has one.** `wardrobe.gd` `has_ember()`: every Healer, and a Fighter with `Coal.LIT` among their `visits`. For a Traveller the same mark still means an ember that is lit and not yet theirs.
+- **How bright.** `training.gd` `bright(role, held)`, from what somebody has learned (`leaning`), into `player.ember`. `apply` works it out again whenever training changes. A Healer who has learned nothing of the other path has exactly 1, and everything that uses it then multiplies by 1.
+- **What it does.** [care.gd](../game/care.gd) multiplies what is mended each second by `ember` and divides by it what each Health costs. `raise_depth` is 0 below `raises_from`, and in a Fighter's hand never more than a light fall. `spirit_rate`, `self_rate` and `self_cost` go by the path.
+- **On the wire.** The highest bit of the boots byte says that an ember burns low, and one byte at the end of the row how low. Everybody else costs nothing. The owner's own `stats` have it to a hundredth.
+- **Seen.** `ember.gd` `warm(looks, heat, low)`. `heat` is how far a coal is on its way to being lit, `low` how far a lit one is from full.
+- **Saves.** Archive 24 allows a Fighter to hold one. A Fighter from an older save who once began the trial as a Traveller has that mark taken out, or they would find themselves with an ember.
+
 ## 0.68 · Giving of oneself
 
 - **Decided in one place.** [care.gd](../game/care.gd) `contact` and `transfer`, for solo play and the server alike. `refused` is set when the hand lets go for want of Spirit, `free` when the Healer then stops steering, `chosen` at their next press, and `giving` holds whom it is for. `release()`, which everything that stops a hand calls, forgets all four, so whatever interrupts a Healer makes them choose again. So do five seconds (`ASKED`) in which nothing is given, or an old yes could be spent on the next one who falls.

@@ -1,6 +1,33 @@
-# The Clearing · POC 0.77.0
+# The Clearing · POC 0.78.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.78 · Mab, and a Fighter's ember · 25 December
+
+**Creator direction.** "Start Mab and the coal", the first step towards classes without a lock. On the ember's strength: a Fighter's may mend anybody but refills very slowly, "since they don't really get access to spirit regen that's a core healer trainer". [Direction and choices](decisions.md#25-december--mab-and-a-fighters-ember)
+
+**On `claude/lore-spirit`, not yet on `main`.** Built and tested on Linux, not tried on a Mac. Version `0.78.0`, protocol 68, archive 24, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.** Most of the new words are drafts for the creator.
+
+![Dark, three small ones and a Healer's](art/lighthouse/embers-dim.jpg)
+
+- **A Fighter can carry an ember,** and stays a Fighter: Sella, the coal and the lighthouse as for a Traveller, and no pledge at the end.
+- **It burns as brightly as what they have learned is healing,** and everybody can see it: amber while it is small, gold and white when it is full.
+- **Mab teaches everybody,** by the halfway fire: *Keeping watch* and *Tending*.
+- **A small ember mends slowly,** and a Fighter's Spirit comes back at everybody's untrained pace. From a third of full brightness it raises somebody from a light fall.
+- **Healers mend exactly as before.** One who also keeps watch burns a little lower.
+- **Three Fighters with embers don't do better than two and a Healer.** On long hunts each learns a third as much. *Bots, at 60, 150 and 300 ranks.* [Numbers](teachers.md#three-embers-or-two-fighters-and-a-healer), with spoilers.
+
+**Mac playtest route (10 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Then pull, let the import finish and press **F5** as a Fighter.
+2. Ask Sella for an ember. Help five people in Pebblewick.
+3. Light it in the lighthouse by day. Cobb helps.
+4. Go back to Sella. Is it plain that it is small, and what to do about it?
+5. Ride with Barrow or walk to the halfway fire. Sit with Mab and take Tending.
+6. After a few lessons press **Shift+F10** with the ember in your hand. It puts a hurt helper in front of you and empties your Spirit. Wait for it, and mend them.
+
+*To judge:* does it feel like something of your own, or like a poor copy of a Healer's? Is the wait for Spirit too long? Do Mab and Sella sound right?
+
+[How it works](technical-architecture.md#078--a-fighters-ember) · [Checks](playtesting.md#078--mab-and-a-fighters-ember)
 
 ## 0.77 · Danger · 25 December
 

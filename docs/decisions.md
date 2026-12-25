@@ -1203,6 +1203,23 @@ They are gone from today's files. The Git history still has them.
 
 **For the creator to judge:** whether 10 to 14 meetings in ten minutes is right or too much, whether archers should reach further now that most hunters notice first, and whether anybody in Pebblewick should say which way is gentle.
 
+## 25 December · Mab and a Fighter's ember
+
+**Creator direction.** "Start Mab and the coal", from the [plan for classes without a lock](#24-december--classes-without-a-lock). Asked whether a Fighter's ember should mend anybody but refill very slowly: "yes since they don't really get access to spirit regen that's a core healer trainer?"
+
+**So:** quick Spirit belongs to the Healers' own teacher. A Fighter's returns at everybody's untrained pace, and Tending makes their ember brighter and their hand quicker. [How it works, and the numbers](teachers.md#mab-and-a-fighters-ember-078), with spoilers.
+
+**Three other ways were tried or thought through:** embers that can't mend each other (two friends with a coal couldn't help each other), Spirit that comes back faster the brighter the ember (three embers then pass a Healer), and leaving it and counting only hard fights.
+
+**The first figures for that choice were wrong,** and spoke too well of embers. The bots' Healer ran to and fro between two friends who were hurt alike and hardly mended either, so two Fighters and a Healer seemed to learn a third of what they do. The creator chose with those in hand. The choice holds with the right ones, by a wide margin.
+
+**Chosen while building, open to change:**
+- A Fighter who had begun with Sella as a Traveller keeps the coal or the ember through the pledge.
+- An ember that isn't full is amber, never red. Red is a coal being lit, or a Healer giving their own Health.
+- A Fighter's ember goes dark when they go to ground, and theirs can light another's.
+
+**Open, for the day the pledge goes.** The creator wants a web without a lock in the end. The quick return of Spirit can't simply grow with the brightness of an ember: three who are half and half would then pass two Fighters and a Healer. Something else has to say whose Spirit hurries.
+
 ## 25 December · Healers not made to be alone
 
 **Creator direction.** Healers "should stop being able to solo stronger creatures due to lower damage output" and accuracy: from about 150 ranks they have a hard time with anything that still teaches them. Until 50 ranks they are to be as fast as Fighters or faster. Asked to confirm the change to Healers who exist: "Yes, change Healers".
