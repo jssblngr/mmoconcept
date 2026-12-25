@@ -1,5 +1,5 @@
 {
-	"about": "Items, shops and prices. items: the id on the left is used by saves, so never rename one; change title and note freely. slot is where it is worn: Shirt, Pants, Boots, Mantle, Head, Hand for something held in either hand, or empty for goods you carry and sell. color is a hex colour. rare (optional, true): in shared play it never lies in the common bundle; those who took part in the fight may reach for it and one of them is drawn. use (optional, true): goods that are gone once used, which a shop may sell. starting_clothes: what every new traveller wears. starting_bag: what they carry. shops: each resident id (from residents.json) lists what they sell and the price in glints. selling: goods Nib buys and what he pays for one. first_pay: Orris's one-time payment for the rats. stack: how many of one trade good share a space; each garment takes a space of its own, and things for the hand hang at the belt and take none. bags: what a traveller carries things in. spaces is how many it holds (30 at most). Everyone starts with first_bag. Every other bag names the resident who makes it (seller), the price in glints and, if you like, goods they need for it. A larger bag replaces the smaller one.",
+	"about": "Items, shops and prices. items: the id on the left is used by saves, so never rename one; change title and note freely. slot is where it is worn: Shirt, Pants, Boots, Mantle, Head, Hand for something held in either hand, or empty for goods you carry and sell. color is a hex colour. rare (optional, true): in shared play it never lies in the common bundle; those who took part in the fight may reach for it and one of them is drawn. use (optional, true): goods that are gone once used, which a shop may sell. starting_clothes: what every new traveller wears. starting_bag: what they carry. shops: each resident id (from residents.json) lists what they sell and the price in glints. selling: goods Nib buys and what he pays for one. first_pay: Orris's one-time payment for the rats. stack: how many of one trade good share a space; each garment takes a space of its own, and things for the hand hang at the belt and take none. bags: what a traveller carries things in. spaces is how many it holds (30 at most). Everyone starts with first_bag. Every other bag names the resident who makes it (seller), the price in glints and, if you like, goods they need for it. A larger bag replaces the smaller one. chest: the sea chest every traveller has, each their own, in the same place. spaces is how many it holds (42 at most), at is where it stands (east and north, as F3 shows them), stand the middle of the ground it is opened from and reach how far from there, in metres. If you move the SeaChest prop on tile 7_20, change at and stand with it.",
 	"items": {
 		"flax": {"title": "Flax shirt", "slot": "Shirt", "note": "Sea green, with brass buttons.", "color": "31888b"},
 		"white": {"title": "Well linen", "slot": "Shirt", "note": "White linen reserved for Healers.", "color": "fffdf7"},
@@ -54,11 +54,12 @@
 	},
 	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4, "venison": 3, "antler": 4, "fox_pelt": 3, "feather": 1, "tusk": 4, "bear_hide": 7, "wolf_pelt": 4, "seal_oil": 2, "toad_gland": 2, "wisplight": 5, "chitin": 3, "ichor": 3, "chub": 1, "mackerel": 1, "flounder": 2, "pollock": 3, "brook_trout": 3, "eel": 2},
 	"first_pay": 3,
-	"stack": 5,
+	"stack": 10,
 	"first_bag": "satchel",
 	"bags": {
 		"satchel": {"title": "Traveller’s satchel", "note": "Flax canvas and one good strap.", "spaces": 8},
 		"canvas_pack": {"title": "Canvas pack", "note": "Sailcloth, stitched twice, with two straps.", "spaces": 14, "seller": "quay", "price": 6},
 		"hide_pack": {"title": "Hide pack", "note": "Hound hide over a willow frame. It keeps the rain out.", "spaces": 20, "seller": "quay", "price": 12, "needs": {"hound_hide": 4}}
-	}
+	},
+	"chest": {"title": "Your sea chest", "note": "It came off the ship with you. Nobody else can open it.", "spaces": 40, "at": [1470.95, 3974.92], "stand": [1471.73, 3975.28], "reach": 1.5}
 }

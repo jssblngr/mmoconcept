@@ -2529,3 +2529,19 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 **Looked at:** a film of one mackerel by day, from cast to satchel, through the real cursor and **E**. Pictures of a tree cut, falling and split, and of the bar in the fire, half beaten, ready and quenched.
 
 **Needs the Mac.** All three with a real hand. Whether they are still worth doing a tenth time, now that they are easy. The sounds.
+
+## 0.73 · The sea chest
+
+**Change.** A chest of 40 spaces for every traveller in the Copper Kettle, and ten goods to a space. [Status and Mac route](project-status.md) · [Choices](decisions.md#25-december--the-sea-chest).
+
+**New suite,** `tests/chest.gd` (8 s, isolated storage): one and all in and out, a full satchel, a full chest, spares, nonsense, and 3,000 random moves after which everything is still there. The save, from archive 20 and spoilt ones. The prop stands where the data says, and it can't be opened from the street. The server's answers to whatever a client asks. Both windows by real clicks, and what **E**, **Esc**, **I** and walking off do. **New script,** `sh tools/chest.sh` (16 s): a real server and two clients at the same chest, each with their own things, one of them asking for what isn't theirs. The server's file on disk is read afterwards.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures, before and after, in the seven core suites, satchel, accounts, sharing, select, wire, content, tavern, system, bar, hearths, identity, `life.sh`, `shared.sh` and `online.sh`. After only: chest, chunking, kindling, needs, night, untraining, workshop, walks, voyage, mayors_house, leaks, teachers, haul, earth, group, tiles and `chest.sh`. The seeded replay still ends without a mismatch. The server reports tile check `1991ac30c6f5`.
+
+**`roofs` fails one check here and on the untouched copy:** the Earth's shrine of 0.71 has room to stand under and isn't listed in `world/roofs.gd`.
+
+**Expectations changed on purpose.** Protocol 63, archive 21, and `tests/satchel.gd` counts in tens.
+
+**Looked at:** the chest in the room, and both windows open, at 1280 × 720. **Changed after looking:** the chest's window covered the prompt at the foot of the screen.
+
+**Needs the Mac.** Whether the chest is found without being told, whether moving things is quick enough with a trackpad, and whether anybody still notices their satchel filling up.

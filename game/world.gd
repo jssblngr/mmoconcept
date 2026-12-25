@@ -13,6 +13,7 @@ const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
 const Coach = preload("res://coach.gd")
 const Dressing = preload("res://dressing.gd")
+const SeaChest = preload("res://sea_chest.gd")
 const Clock = preload("res://clock.gd")
 const Weather = preload("res://weather.gd")
 const Hands = preload("res://making/hands.gd")
@@ -516,6 +517,13 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if full:
 			g.book.warn_full()
 		if haul.is_empty():
+			return {}
+	elif verb in ["stow","fetch"] and key in ["one","all"]:
+		# Into their sea chest or out of it, standing beside it (sea_chest.gd).
+		if not SeaChest.beside(f.motion) or g.threatened():
+			return {}
+		g.free_hands()
+		if not (SeaChest.put(g.book,id,key=="all") if verb=="stow" else SeaChest.take(g.book,id,key=="all")):
 			return {}
 	elif verb=="find":
 		# Something that somebody in Pebblewick is missing (needs.gd). It goes

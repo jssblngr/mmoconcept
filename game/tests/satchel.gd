@@ -43,21 +43,21 @@ func run():
 func limits():
 	var b := fresh()
 	check(b.spaces()==8 and b.used()==0,"everyone starts with eight spaces")
-	b.bag = {"grain":5}
-	check(b.used()==1 and b.room_for("grain"),"five of a good share a space")
+	b.bag = {"grain":10}
+	check(b.used()==1 and b.room_for("grain"),"ten of a good share a space")
 	b.add("grain")
-	check(b.used()==2,"the sixth takes another")
-	b.bag = {"grain":31,"crown":1}
+	check(b.used()==2,"the eleventh takes another")
+	b.bag = {"grain":61,"crown":1}
 	check(b.used()==8 and b.room_for("grain") and not b.room_for("silk") and not b.room_for("tide"),"a full bag still tops up its stacks")
 	var got := b.gather(["silk","grain","grain","tide"])
-	check(got.taken=={"grain":2} and got.left==["silk","tide"] and b.bag.grain==33,"takes what fits and leaves the rest")
+	check(got.taken=={"grain":2} and got.left==["silk","tide"] and b.bag.grain==63,"takes what fits and leaves the rest")
 	got = b.gather(["crown"])
 	check(got.taken.is_empty() and got.left==["crown"],"nobody carries two of a garment")
 	# Everything that can be picked up and sold has a picture (0.48).
 	for id in Book.PRICES:
 		check(preload("res://vellum.gd").PICTURES.has(id),"a picture for "+id)
 	# Clothing: a full bag stops taking off, never changing over.
-	b.bag = {"grain":35,"rust":1}
+	b.bag = {"grain":70,"rust":1}
 	check(b.used()==8 and not b.change("flax",true) and b.worn.Shirt=="flax","no room to take a shirt off")
 	check(b.full_line() in b.fight.events,"and it says why")
 	check(b.change("rust",false) and b.worn.Shirt=="rust" and b.bag.flax==1 and b.used()==8,"changing shirts always fits")
@@ -97,7 +97,7 @@ func saves():
 	check(d.version==c.archive.NEWEST,"the current archive version")
 	# From before the limit: far too much, and nothing about a bag.
 	d.erase("pack")
-	d.bag = {"grain":900.0,"silk":35.0,"crown":1.0}
+	d.bag = {"grain":900.0,"silk":70.0,"crown":1.0}
 	check(c.archive.valid(d,c.ITEMS,c.LESSONS),"an overfull older save is valid")
 	var old := fresh()
 	old.restore_record(d)
@@ -125,7 +125,7 @@ func shops():
 	Services.answer(b,"loom","canvas_pack",true)
 	check(b.pack=="satchel","a clothier sells no packs")
 	check("Canvas pack" in Services.answer(b,"quay","canvas_pack",true).message and b.spaces()==14 and b.glints==8,"buy a pack by talking")
-	b.bag = {"grain":70}
+	b.bag = {"grain":140}
 	var refused: String = Services.answer(b,"quay","rust",true).message
 	check(b.glints==8 and not b.bag.has("rust") and "room" in refused,"no room for a new shirt, and nothing charged")
 
@@ -141,26 +141,26 @@ func shared():
 	var a = w.people.Mara
 	var t = w.people.Thorn
 	t.fight.motion.point = m.resume(a.fight.motion.point+Vector2(1,0))
-	a.book.bag = {"grain":14,"rust":1}
+	a.book.bag = {"grain":24,"rust":1}
 	w.action(a,1,"drop","grain","one")
-	check(w.drops.size()==1 and a.book.bag.grain==13,"one set down")
+	check(w.drops.size()==1 and a.book.bag.grain==23,"one set down")
 	w.action(a,2,"drop","grain","all")
-	check(w.drops.size()==1 and w.drops.values()[0].items.size()==14 and not a.book.bag.has("grain"),"the same spot, the same pile")
+	check(w.drops.size()==1 and w.drops.values()[0].items.size()==24 and not a.book.bag.has("grain"),"the same spot, the same pile")
 	w.action(a,3,"drop","grain","all")
 	w.action(a,4,"drop","rust","all")
 	w.action(a,5,"drop","crown","one")
 	w.action(a,6,"drop","nonsense","all")
 	w.action(a,7,"drop","grain","-3")
-	check(w.drops.values()[0].items.size()==14 and a.book.bag=={"rust":1},"nothing from nothing")
-	t.book.bag = {"silk":35}
+	check(w.drops.values()[0].items.size()==24 and a.book.bag=={"rust":1},"nothing from nothing")
+	t.book.bag = {"silk":70}
 	w.action(t,1,"gather","","")
-	check(t.book.bag.grain==5 and w.drops.values()[0].items.size()==9,"Thorn takes what fits; the rest stays")
-	check(t.fight.events.has("+ 5  Sun barley") and t.book.full_line() in t.fight.events,"told once each")
+	check(t.book.bag.grain==10 and w.drops.values()[0].items.size()==14,"Thorn takes what fits; the rest stays")
+	check(t.fight.events.has("+ 10  Sun barley") and t.book.full_line() in t.fight.events,"told once each")
 	t.fight.events.clear()
 	w.action(t,2,"gather","","")
-	check(t.book.bag.grain==5 and w.drops.values()[0].items.size()==9,"and cannot take more")
+	check(t.book.bag.grain==10 and w.drops.values()[0].items.size()==14,"and cannot take more")
 	w.action(a,8,"gather","","")
-	check(a.book.bag.grain==9 and w.drops.is_empty(),"Mara takes back the rest")
+	check(a.book.bag.grain==14 and w.drops.is_empty(),"Mara takes back the rest")
 	# Piles are few, and only the nearest are sent.
 	a.book.bag = {"grain":40}
 	var home: Vector2 = a.fight.motion.point
@@ -212,7 +212,7 @@ func solo():
 	await process_frame
 	var b = scene.book
 	scene.motion.point = beside(scene.motion,"factor")
-	b.bag = {"grain":36,"silk":3}
+	b.bag = {"grain":71,"silk":3}
 	b.gather([])
 	scene.refresh()
 	check(b.used()==9,"overfull to begin with")
@@ -220,7 +220,7 @@ func solo():
 	scene.update_actions(0)
 	check("Gather" in scene.action.text,"a new pile comes first")
 	scene.interact()
-	check(scene.bundles.size()==1 and scene.bundles[0].items==["quill"] and b.bag.grain==37,"the barley tops up a stack; the quill waits")
+	check(scene.bundles.size()==1 and scene.bundles[0].items==["quill"] and b.bag.grain==72,"the barley tops up a stack; the quill waits")
 	scene.update_actions(0)
 	check("Nib" in scene.action.text,"a pile you cannot carry does not keep you from Nib")
 	scene.interact()
@@ -291,7 +291,7 @@ func windows():
 	check(panel.part=="Shirt" and panel.controls.find_key(["flax","bare"])!=null,"look at another place")
 	key(scene,KEY_I)
 	await process_frame
-	check(panel.page=="satchel" and panel.cells().map(func(c): return [c.id,c.count])==[["ember",1],["grain",5],["grain",5],["grain",5],["grain",5],["grain",3]],"garments first, then stacks (%s)" % [panel.cells()])
+	check(panel.page=="satchel" and panel.cells().map(func(c): return [c.id,c.count])==[["ember",1],["grain",10],["grain",10],["grain",3]],"garments first, then stacks (%s)" % [panel.cells()])
 	click.position = panel.slots.find_key(["grain",false]).get_center()
 	panel._gui_input(click)
 	await process_frame
@@ -305,7 +305,7 @@ func windows():
 	click.double_click = false
 	# The torch (0.46) hangs at the belt, whatever else is carried.
 	await process_frame
-	b.bag = {"grain":40,"torch":1}
+	b.bag = {"grain":80,"torch":1}
 	scene.refresh()
 	check(b.used()==8 and panel.cells().all(func(c): return c.id!="torch"),"a torch takes no space")
 	await process_frame

@@ -62,6 +62,7 @@ const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
 const Coach = preload("res://coach.gd")
 const Dressing = preload("res://dressing.gd")
+const SeaChest = preload("res://sea_chest.gd")
 const Haul = preload("res://haul.gd")
 var neighbors := preload("res://neighbors.gd").new()
 # The way over the lagoon: solo play works it out, online the server says.
@@ -336,6 +337,8 @@ func _ready():
 		add_child(forecast)
 	panel.request_drop.connect(set_down)
 	panel.request_use.connect(use_up)
+	panel.request_stow.connect(func(id,every): move_across("stow",id,every))
+	panel.request_fetch.connect(func(id,every): move_across("fetch",id,every))
 	panel.request_stone.connect(toggle_stone)
 	system.coast = self
 	add_child(system)
@@ -1990,6 +1993,38 @@ func use_up(id: String):
 		refresh()
 		persist()
 
+# Their sea chest, when they stand beside it (sea_chest.gd). Somebody nearer than it
+# is comes first, so that nobody has to be asked to step aside for a word.
+func chest_here() -> bool:
+	if voyage or fight.player.health<=0 or not SeaChest.beside(motion) or threatened():
+		return false
+	var id := nearby_resident()
+	return not id or motion.point.distance_to(SeaChest.DATA.at)<motion.point.distance_to(Residents.PEOPLE[id].place)
+
+# Done standing, as resting and the crafts are, so a runner slows to a halt. Running
+# on, they would be past it before it was open.
+func open_chest():
+	if not panel.by_chest:
+		steer(false)
+		survey(false)
+		free_hands()
+		talk.hide()
+		system.hide()
+		if landmarks:
+			landmarks.hide()
+		if forecast:
+			forecast.hide()
+	panel.unlock(not panel.by_chest)
+
+func move_across(verb: String,id: String,every: bool):
+	if not panel.by_chest or not SeaChest.beside(motion) or threatened() or fight.player.health<=0:
+		return
+	if net:
+		net.send(verb,id,"all" if every else "one")
+	elif SeaChest.put(book,id,every) if verb=="stow" else SeaChest.take(book,id,every):
+		refresh()
+		persist()
+
 func set_down(id: String,every: bool):
 	if fight.player.health<=0:
 		return
@@ -2039,6 +2074,8 @@ func interact():
 			drift.ground()
 		elif talk.visible:
 			talk.hide()
+		elif panel.by_chest:
+			open_chest()
 		elif bundles.any(waiting):
 			gather()
 		elif lost_here():
@@ -2049,6 +2086,8 @@ func interact():
 			if b.find[1] in [Draw.MAY,Draw.REACHING] and reaching<=0:
 				reaching = 1.0
 				net.send("reach",str(b.serial),"on" if b.find[1]==Draw.MAY else "off")
+		elif chest_here():
+			open_chest()
 		elif bundles.any(loose) and not nearby_resident() and not stage.offered():
 			gather()
 		elif nearby_resident():
@@ -2067,11 +2106,15 @@ func interact():
 		drift.ground()
 	elif talk.visible:
 		talk.hide()
-	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered()):
+	elif panel.by_chest:
+		open_chest()
+	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered() and not chest_here()):
 		free_hands()
 		collect()
 	elif lost_here():
 		pick_up()
+	elif chest_here():
+		open_chest()
 	elif nearby_resident():
 		converse(nearby_resident())
 	elif stage.offered():
@@ -2121,17 +2164,23 @@ func update_actions(dt: float):
 	var id := nearby_resident()
 	if talk.visible and (not in_talk(talk.speaker) or fight.player.health<=0 or threatened()):
 		talk.hide()
+	if panel.by_chest and (not SeaChest.beside(motion) or fight.player.health<=0 or threatened()):
+		panel.unlock(false)
 	var prompt := ""
 	if fight.player.health<=0:
 		prompt = drift.prompt()
 	elif stage.at_it:
 		prompt = "E    "+stage.words if stage.words else "Esc    Stop"
+	elif panel.by_chest:
+		prompt = "E    Close your sea chest"
 	elif bundles.any(waiting):
 		prompt = "E    Gather what lies here"
 	elif lost_here():
 		prompt = "E    Pick up "+lost_here().title
 	elif find_here():
 		prompt = find_prompt(find_here())
+	elif chest_here():
+		prompt = "E    Open your sea chest"
 	elif id and not tending and not threatened():
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
 	elif stage.offered():
