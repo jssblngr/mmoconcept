@@ -75,7 +75,7 @@ func run():
 		settle(scene,at,hour,phase)
 		scene.fight.player.facing = Vector2(-.45,-.9)
 		if house:
-			house.get_node("_Smoke").burn(smoothstep(1.6,.6,absf(hour-12.0)))
+			house.get_node("_Smoke").burn(scene.lamps.noon(hour))
 		for i in 180:
 			scene.set_moonlight(scene.Moonlight.shown(scene.book,scene.pool.climbed("you")),scene.pool.woken(36.0) if glow else 0.0)
 			scene.sync_view()

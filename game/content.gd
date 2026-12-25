@@ -991,7 +991,7 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 # The pool on the hill and the light that comes off it (moonlight.gd). Spoilers.
 const THREE := ["earth","sun","moon"]
 static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","way","pool","gift","lesson","own","cold","town"],"the file")
+	c.only(source,["about","way","pool","asked","gift","lesson","own","cold","town"],"the file")
 	var known := section(residents,"residents")
 	var places := section(names,"places")
 	var pool: Dictionary = c.group(source,"pool","the file")
@@ -1016,6 +1016,12 @@ static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Di
 	out["way"] = {"light":c.number(way,"light","way",.001,1),"keeper":c.text(way,"keeper","way"),"brought":c.fill(c.text(way,"brought","way"),places,"way")}
 	if residents is Dictionary and not known.has(out.way.keeper):
 		c.say('way: there is no resident "%s" in residents.json.%s' % [out.way.keeper,c.guess(out.way.keeper,known.keys())])
+	out["asked"] = {}
+	var asked: Dictionary = c.group(source,"asked","the file")
+	for key in asked:
+		var one: Dictionary = c.group(asked,key,"asked")
+		c.only(one,["ask","says"],'asked "%s"' % key)
+		out.asked[key] = {"ask":c.text(one,"ask",'asked "%s"' % key),"says":c.fill(c.text(one,"says",'asked "%s"' % key),places,"asked")}
 	var gift: Dictionary = c.group(source,"gift","the file")
 	c.only(gift,["lasts","reach","fades"],"gift")
 	for key in ["lasts","reach","fades"]:

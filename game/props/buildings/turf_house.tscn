@@ -16,3 +16,4 @@ bed = 0.3
 tongues = 0
 embers = 0
 smoke = 4
+by_noon = true

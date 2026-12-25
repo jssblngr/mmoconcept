@@ -72,7 +72,7 @@ func automatic() -> Array:
 		row(out,Vector2(-half.x+.2,side*(half.y-.2)),Vector2(half.x-.2,side*(half.y-.2)),r)
 		row(out,Vector2(side*(half.x-.2),-half.y+.2),Vector2(side*(half.x-.2),half.y-.2),r)
 	if arms:
-		row(out,Vector2(half.x+.75,-1.9),Vector2(half.x+.75,1.9),.42)
+		row(out,Vector2(half.x+.75,-1.15),Vector2(half.x+.75,1.15),.42)
 	return out
 
 func row(out: Array,a: Vector2,b: Vector2,r: float):
