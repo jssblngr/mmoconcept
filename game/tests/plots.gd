@@ -5,7 +5,7 @@
 # doorway, way, gate, house, bridge, stair and font, the shores, and a
 # scattering of dens, with and without snow and ice.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/plots.gd
-# Parts to run side by side: -- summer, -- winter.
+# Parts to run side by side: -- summer, -- winter, -- spring (snow on the heights).
 extends SceneTree
 
 const Motion = preload("res://motion.gd")
@@ -22,7 +22,7 @@ var pair := []
 
 func _initialize():
 	var args := OS.get_cmdline_user_args()
-	for season in ["summer","winter"]:
+	for season in ["summer","winter","spring"]:
 		if args.is_empty() or season in args:
 			walk_about(season)
 	print("Plots: %d walks, %d steps, %.0f in 100 where nothing had to be asked. Failures %d" % [walks,steps,100.0*quick/maxi(1,steps),failures])
@@ -66,9 +66,10 @@ func walk_about(season: String):
 	knows.index_map()
 	var weather := Weather.new()
 	var clock := Clock.new()
-	clock.start(["hour=13","month=january" if season=="winter" else "month=july"])
-	weather.start(clock,["snow=60","cold=12"] if season=="winter" else [],3)
+	clock.start(["hour=13","month=january" if season=="winter" else "month=april" if season=="spring" else "month=july"])
+	weather.start(clock,["snow=60","cold=12"] if season=="winter" else ["snow=25"] if season=="spring" else [],3)
 	knows.weather = weather
+	print("%s: snow lies from %.1f degrees on" % [season,weather.least()])
 	# Somebody stands about, and something has been set down, here and there.
 	var asks := Motion.new()
 	asks.share_map(knows)

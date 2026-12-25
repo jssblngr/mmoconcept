@@ -81,7 +81,10 @@ func run():
 	var each := PackedInt64Array()
 	if EngineDebugger.is_active():
 		EngineDebugger.set_meta("weigh",true)
+	var yards := PackedInt64Array()
 	for t in warm+ticks:
+		if t>=warm and t%3==0:
+			yards.append(yardstick())
 		if t==warm:
 			for k in spent:
 				spent[k] = 0
@@ -125,12 +128,14 @@ func run():
 			trace.store_line("%s %s %s" % [g.who,FileAccess.get_md5(world.path_for(g.who)),g.fight.motion.point])
 		trace.close()
 	each = each.slice(warm)
+	yards.sort()
+	var pace := yards[yards.size()/2]/YARD
 	var total := 0
 	for v in each:
 		total += v
 	each.sort()
-	print("%d %s, seed %s: %.2f ms a tick, middle %.2f, 95 in 100 under %.2f · step %.2f (saving %.2f of it, %.1f files) · look %.2f · pictures %.2f · records %.2f · works %.2f · %.1f kB/s each in %.1f messages · %d creatures up, %.0f in 100 people fighting, %d falls, %d risen" % [
-		many,given.way,given.seed,total/1000.0/ticks,each[ticks/2]/1000.0,each[ticks*95/100]/1000.0,spent.step/1000.0/ticks,world.write_usec/1000.0/ticks,world.writes/float(ticks),
+	print("%d %s, seed %s: at an even pace %.2f ms a tick, step %.2f, sending %.2f. As it went (x%.2f): %.2f ms a tick, middle %.2f, 95 in 100 under %.2f · step %.2f (saving %.2f of it, %.1f files) · look %.2f · pictures %.2f · records %.2f · works %.2f · %.1f kB/s each in %.1f messages · %d creatures up, %.0f in 100 people fighting, %d falls, %d risen" % [
+		many,given.way,given.seed,total/1000.0/ticks/pace,spent.step/1000.0/ticks/pace,(total-spent.step)/1000.0/ticks/pace,pace,total/1000.0/ticks,each[ticks/2]/1000.0,each[ticks*95/100]/1000.0,spent.step/1000.0/ticks,world.write_usec/1000.0/ticks,world.writes/float(ticks),
 		spent.look/1000.0/ticks,spent.picture/1000.0/ticks,spent.record/1000.0/ticks,spent.works/1000.0/ticks,
 		sent/1000.0/many/(ticks/60.0),messages/float(many)/(ticks/60.0),world.habitat.roster.up.size(),100.0*fought/many/ticks,fell,risen])
 	if "scribe" in world and world.scribe:
@@ -182,6 +187,29 @@ func settle_in(many: int):
 		g.fight.rng.seed = int(given.seed)*31+i
 		g.book.rolls.seed = int(given.seed)*37+i
 		g.fight.motion.point = g.fight.motion.resume(spot)
+
+# The same bit of work every time, looked at now and then: how fast this
+# computer happens to be just now. 0.97 ms is what it takes on the 2.1 GHz Xeon core
+# where this was written.
+class Peg:
+	var place := Vector2.ZERO
+	var next
+var pegs := []
+const YARD := 970.0
+func yardstick() -> int:
+	if pegs.is_empty():
+		for i in 4000:
+			pegs.append(Peg.new())
+		for i in 4000:
+			pegs[i].next = pegs[(i*1777+13)%4000]
+	var from := Time.get_ticks_usec()
+	var peg = pegs[0]
+	var by := {}
+	for i in 1500:
+		peg.place += Vector2(.1,.2)
+		by[i&63] = peg
+		peg = peg.next
+	return Time.get_ticks_usec()-from
 
 func steer_all():
 	var t: int = world.tick

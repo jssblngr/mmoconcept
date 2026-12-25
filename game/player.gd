@@ -83,6 +83,25 @@ var fury_below := 0.35
 var lore := {}            # creature kind -> [evasion, extra double-blow chance]
 var raise_depth := 14.0   # the deepest fall this Healer can raise alone
 
+# A moment passes: what fades, fades, and what comes back, comes back. chilled:
+# how fast Spirit returns to somebody whom the Moon has made cold (care.gd).
+func rest(dt: float,chilled: float):
+	mending = maxf(0,mending-dt)
+	giving = maxf(0,giving-dt)
+	quiet = maxf(0,quiet-dt)
+	if health>0 and regen>0:
+		health = minf(vitality,health+regen*dt)
+	if health>0 and quiet<=0:
+		spirit = minf(spirit_max,spirit+(minf(spirit_rate,chilled) if cold else spirit_rate)*dt)
+
+# And the breath and the arm (encounter.gd prepare).
+func steady(dt: float):
+	flash = maxf(0,flash-dt)
+	cooldown = maxf(0,cooldown-dt)
+	drawing = maxf(0,drawing-dt)
+	due = maxf(0,due-dt)
+	balance = minf(capacity,balance+recovery*dt)
+
 # Long enough to bridge consecutive snapshots and fade on release.
 func glow():
 	mending = .24

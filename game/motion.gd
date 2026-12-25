@@ -50,11 +50,13 @@ const ANYTHING := 254        # not known, so all of it
 class Plots:
 	var tile
 	var marks := PackedByteArray()
+	var cold := PackedFloat32Array()   # and how cold it gets at most (weather.gd)
 	var turn := 0            # how often it had to be looked at afresh
 
 	func _init(of):
 		tile = of
 		marks.resize(ROW*ROW)
+		cold.resize(ROW*ROW)
 # The authored tile world (world/map.gd). Its edges and painted water hold
 # for every motion; its circles join the cell index in index_map or index_chunk.
 var map = preload("res://world/map.gd").shared()
@@ -206,6 +208,11 @@ func survey(there: Plots,at: int) -> int:
 	for gate in map.gates:
 		if middle.distance_to(gate.at)<gate.half+BAR+HALF_DIAGONAL+2*STRIDE:
 			marks |= GATE
+	# The ground hardly rises or falls four metres on so small a square.
+	var most := 0.0
+	for p: Vector2 in [corner,area.end,middle,Vector2(corner.x,area.end.y),Vector2(area.end.x,corner.y)]:
+		most = maxf(most,Weather.coldness(p,map.height(p)))
+	there.cold[at] = most+.3
 	there.marks[at] = marks
 	return marks
 
@@ -330,6 +337,13 @@ func grade(p: Vector2,direction: Vector2,level:=0) -> float:
 			return 0.0
 	return (map.height(probe,level)-map.height(p,level))/PROBE
 
+# Whether it is known of a place that no snow lies there now, and no water either.
+func clear_of_snow(p: Vector2) -> bool:
+	if marks_at(p)&WET:
+		return false
+	var there: Plots = plots.get(Vector2i(floori(p.x/Ground.TILE),floori(p.y/Ground.TILE)))
+	return there!=null and there.cold[int(p.y/PLOT)%ROW*ROW+int(p.x/PLOT)%ROW]<weather.least()
+
 # As map.height, where marks_at knows of nothing but the ground.
 func height_on(p: Vector2) -> float:
 	var key := Vector2i(floori(p.x/Ground.TILE),floori(p.y/Ground.TILE))
@@ -404,6 +418,8 @@ func slope_at(p: Vector2) -> Vector2:
 # The part of a step that snow leaves, and what it adds of its own: x how much
 # of the pace is kept, y how slippery, and in the second the slide downhill.
 func footing(p: Vector2,heading: Vector2,rising: float,level:=0) -> Array:
+	if p.y<=Weather.BRIDGE or clear_of_snow(p):
+		return []                # no snow lies south of it (snowed)
 	var under := underfoot(p,level)
 	if under.y<=0 and under.x<=0:
 		return []
@@ -420,7 +436,49 @@ func footing(p: Vector2,heading: Vector2,rising: float,level:=0) -> Array:
 		ease *= 1.0-slides(rising-(HOLDS if road else 0.0),under.y)
 	return [Vector2(ease,under.y),slip]
 
+# A step on open ground, where most are taken: the same sums as step, and none
+# of the questions. False, and nothing done, wherever there is anything to ask.
+func step_in_the_open(heading: Vector2,active: bool,dt: float) -> bool:
+	var here := point
+	var key := Vector2i(floori(here.x/Ground.TILE),floori(here.y/Ground.TILE))
+	var there: Plots = plots.get(key)
+	if there==null:
+		return false
+	var marks := there.marks
+	var at := int(here.y/PLOT)%ROW*ROW+int(here.x/PLOT)%ROW
+	if marks[at]!=SEEN or (here.y>Weather.BRIDGE and weather!=null and not weather.bare and there.cold[at]>=weather.least()):
+		return false
+	var rate := friction
+	var goal := Vector2.ZERO
+	if active:
+		if heading.is_zero_approx():
+			rate = brake
+		else:
+			rate = acceleration
+			var probe := here+heading.normalized()*PROBE
+			if floori(probe.x/Ground.TILE)!=key.x or floori(probe.y/Ground.TILE)!=key.y or marks[int(probe.y/PLOT)%ROW*ROW+int(probe.x/PLOT)%ROW]!=SEEN:
+				return false
+			var posts: PackedFloat32Array = there.tile.posts
+			var corner := Vector2(key)*Ground.TILE
+			goal = heading*max_speed*pace((Ground.height(posts,probe.x-corner.x,probe.y-corner.y)-Ground.height(posts,here.x-corner.x,here.y-corner.y))/PROBE)
+	var speed := velocity.move_toward(goal,rate*dt)
+	var next := here+speed*dt
+	if floori(next.x/Ground.TILE)!=key.x or floori(next.y/Ground.TILE)!=key.y or marks[int(next.y/PLOT)%ROW*ROW+int(next.x/PLOT)%ROW]!=SEEN:
+		return false
+	if not (absf(next.x-here.x)<STRIDE and absf(next.y-here.y)<STRIDE):
+		return false
+	for o: Vector3 in bodies:
+		if absf(next.x-o.x)<o.z and absf(next.y-o.y)<o.z:
+			return false
+	if not made.is_empty() and made.has(cell_at(next)):
+		return false
+	velocity = speed
+	point = next
+	return true
+
 func step(heading: Vector2, active: bool, dt: float):
+	if storey==0 and step_in_the_open(heading,active,dt):
+		return
 	var rate := acceleration if active else friction
 	if active and heading.is_zero_approx():
 		rate = brake
@@ -842,6 +900,8 @@ func ground(origin: Vector2, next: Vector2) -> Vector2:
 	return map.keep(origin,next)
 
 func clear_spot(p: Vector2,level:=storey) -> bool:
+	if level==0 and marks_at(p)==SEEN:
+		return true
 	var plan = map.building_at(p)
 	if plan:
 		if not plan.clear(p,level):
