@@ -225,7 +225,7 @@ func _process(dt: float):
 	super(dt)
 	if not look:
 		return
-	var p: Vector2 = stream.focus()
+	var p: Vector2 = stream.steps_in()
 	var level: int = stream.focus_storey() if opened else 0
 	var feet := Vector3(p.x,stream.map.height(p,level),-p.y)
 	look.set_shader_parameter("feet",feet)

@@ -9,6 +9,9 @@ extends RefCounted
 # stream.gd keeps one of these at a time, and hurries it if the traveller gets
 # there first. What comes out is what tile.gd makes by itself in one go
 # (tests/tiles.gd holds the two against each other).
+#
+# Without a screen all of it is done on the main thread, in the same order
+# (stream.gd, apart).
 
 const Map = preload("res://world/map.gd")
 const Ground = preload("res://world/ground.gd")
@@ -69,8 +72,9 @@ func hurry():
 func drop():
 	settle()
 	_todo.clear()
-	for model in _wanted:
-		ResourceLoader.load_threaded_get(model)
+	if stream.apart:
+		for model in _wanted:
+			ResourceLoader.load_threaded_get(model)
 	_wanted.clear()
 	if tile:
 		for piece in tile.waiting:
@@ -87,6 +91,9 @@ func drop():
 # True puts it with the work that any thread may take. The other sort shares a
 # third of them with everything the engine loads, and would wait its turn.
 func send(what: Callable):
+	if not stream.apart:
+		what.call(_job)
+		return
 	_task = WorkerThreadPool.add_task(what.bind(_job),true,"tile")
 
 # Whether the other core is through. In a hurry, waits until it is.
@@ -143,9 +150,9 @@ func take_in() -> int:
 	return DONE
 
 func unpack() -> int:
-	if not hurried and ResourceLoader.load_threaded_get_status(path)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	if stream.apart and not hurried and ResourceLoader.load_threaded_get_status(path)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		return WAIT
-	var scene = ResourceLoader.load_threaded_get(path) if stream.asked.erase(key) else load(path)
+	var scene = ResourceLoader.load_threaded_get(path) if stream.asked.erase(key) and stream.apart else load(path)
 	if not scene is PackedScene:
 		push_error("Could not load workshop tile "+path)
 		failed = true
@@ -167,7 +174,8 @@ func unpack() -> int:
 			for model in piece.wants():
 				if not model in _wanted:
 					_wanted.append(model)
-					ResourceLoader.load_threaded_request(model)
+					if stream.apart:
+						ResourceLoader.load_threaded_request(model)
 	return DONE
 
 # The models it needs that nobody has seen yet.
@@ -175,9 +183,9 @@ func fetch() -> int:
 	if _wanted.is_empty():
 		return DONE
 	var model: String = _wanted[0]
-	if not hurried and ResourceLoader.load_threaded_get_status(model)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	if stream.apart and not hurried and ResourceLoader.load_threaded_get_status(model)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		return WAIT
-	_held.append(ResourceLoader.load_threaded_get(model))
+	_held.append(ResourceLoader.load_threaded_get(model) if stream.apart else load(model))
 	_wanted.pop_front()
 	return MORE
 

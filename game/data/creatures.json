@@ -267,19 +267,16 @@
 			}
 		},
 		"lure": {
-			"about": "A light that keeps just ahead of whoever follows it, toward bad ground, and waits if they stop. Its touch is cold. Hidden by day.",
+			"about": "A light that keeps just ahead of whoever follows it, toward bad ground, and waits if they stop. It never attacks. Come at it and it runs from you. Hidden by day.",
 			"settings": {
 				"watch_radius": "How close a traveller running at full speed comes before it looks up. One who walks softly gets about half as near again.",
 				"lead_radius": "How far ahead of a follower it keeps.",
-				"aggro_radius": "How close before it attacks without another word.",
-				"chase_speed": "How fast it chases.",
-				"leash": "It gives up once its quarry is this far from its home.",
-				"hide_for": "About how long it stays hidden, in seconds.",
+				"flee_radius": "How close a traveller comes before it runs.",
+				"flee_speed": "How fast it runs away. A traveller runs at 6.5.",
+				"leash": "It goes no further than this from its home, and drifts back once its follower is further off than that.",
 				"patrol_speed": "How fast it goes about its day.",
-				"damage": "Health one bite takes from a traveller who is not guarding (0: it never bites).",
-				"guard_reduction": "How much a traveller's full Balance takes off each bite.",
-				"bite_interval": "Seconds between bites.",
-				"wake_delay": "Seconds between turning on a traveller and the first bite."
+				"elusive": "The best chance anybody has of hitting it with a swing or an arrow, from 0 to 1. Most have far less: it grows with a traveller's hand (teachers.json, landing).",
+				"hums": "Which part of them hum, low, for whoever is near, from 0 to 1."
 			}
 		}
 	},
@@ -1394,21 +1391,19 @@
 			"spread": 4.0,
 			"xp": 44,
 			"lesson": 7.0,
-			"drops": {"wisplight": 0.25},
+			"drops": {"wisplight": 0.04},
 			"return_speed": 1.4,
 			"watch_radius": 24.0,
 			"lead_radius": 7.5,
-			"aggro_radius": 1.9,
-			"chase_speed": 5.4,
+			"flee_radius": 5.5,
+			"flee_speed": 6.5,
 			"leash": 46.0,
-			"hide_for": 9.0,
 			"patrol_speed": 0.7,
-			"damage": 9.0,
-			"guard_reduction": 2.0,
-			"bite_interval": 2.0,
-			"wake_delay": 0.2,
+			"elusive": 0.1667,
+			"hums": 0.0,
 			"variants": {"marsh_wisp": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
-				"blue_wisp": {"weight": 1.0, "tint": "7fa8ff", "scale": 1.1, "xp": 54, "lesson": 8.5, "lead_radius": 10.0}}
+				"blue_wisp": {"weight": 1.0, "tint": "7fa8ff", "scale": 1.1, "xp": 54, "lesson": 8.5, "lead_radius": 10.0},
+				"far_wisp": {"weight": 0.0, "tint": "ffffff", "scale": 1.0, "hums": 0.3}}
 		}
 	}
 }

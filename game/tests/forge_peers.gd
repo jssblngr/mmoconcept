@@ -93,7 +93,7 @@ func mara():
 	for i in 5:
 		coast.interact()
 		await pause(58,point(4,.8))
-	check(shown()[6]>=5,"blows are seen to land (%d)" % shown()[6])
+	check(shown()[4]>=5,"blows are seen to land (%d)" % shown()[4])
 	mark("struck")
 	await until(func(): return seen("answered"),"and answered",point(4,.8))
 	mark("dropping")
@@ -109,13 +109,13 @@ func thorn():
 	for i in 3:
 		coast.interact()
 		await pause(60)
-	check(shown()[11]>=2,"the bellows are seen to blow (%d)" % shown()[11])
+	check(shown()[9]>=2,"the bellows are seen to blow (%d)" % shown()[9])
 	await until(func(): return state()==Forge.ANVIL,"seen lifted")
-	var before: int = shown()[6]
+	var before: int = shown()[4]
 	for i in 5:
 		coast.interact()
 		await pause(58,point(3,.7))
-	check(shown()[6]-before>=6,"two hammers on one bar (%d)" % (shown()[6]-before))
+	check(shown()[4]-before>=6,"two hammers on one bar (%d)" % (shown()[4]-before))
 	mark("answered")
 	await until(func(): return seen("dropping") and not net.others.has("Mara"),"Mara gone")
 	await until(func(): return coast.stage.words.begins_with("Quench it"),"the bar is Thorn's",-along)

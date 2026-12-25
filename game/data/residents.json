@@ -15,11 +15,11 @@
 		"quay": {
 			"title": "Tarn  ·  Sailmaker",
 			"look": {"body": "human_m", "face": 3, "hair": 21, "beard": 7, "cloth": {"outer": "31475d", "under": "aa8e6c", "third": "3d3b37"}, "hat": ["cap", "7a2f26"]},
-			"hello": "Welcome to {netting}. One pier, three good shirts between us. New, are you? You’ll want to see the mayor, then. Everybody does.",
+			"hello": "Welcome to {netting}. First time ashore? Go and see the old man. Stone fellow, up past the font. Put your hand on him. It matters. Then the mayor.",
 			"topics": {
 				"Where do I find the mayor?": "Ask anybody. They’ll all point somewhere.",
 				"Anywhere worth seeing?": "Ask Ula. She’s just down the shore, she’s purple, and she sells maps. I’ve only heard things. South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others.",
-				"May I borrow a rod?": "Take the ash one. Walk up to the water softly, on the pier or the beach. Point where you want the line and press E. Bread’s in the reel box. If a fish runs, pull across it, never against it. And if you break the rod I’ll cry, and you’ll have to watch.",
+				"May I borrow a rod?": "Take the ash one. The pier or the beach, it’s all one water. Point where you want the line and press E. Bread’s in the reel box. When the float goes under, E again. Then whichever way he goes, you go. And if you break the rod I’ll cry, and you’ll have to watch.",
 				"Where do the carts go?": "Out east, to {fort_rostock}. What comes in by sea goes up that road. It’s over {tollboard}, or through {shingle_ford} if you don’t mind wet boots.",
 				"What’s biting?": "Mackerel along the beach at dawn and dusk. Flounder on the sand while the tide’s coming in. Pollock under these boards at high water, and high water is three o’clock, both of them. For trout and chub go to {wend}: three rocks close to the near bank. Eels there after dark.",
 				"Who owes you money?": "Old Arrears. Big as a door. It lies off the end of this pier when the tide’s in. Don’t offer it bread, it never took bread in its life. It takes the small fish you’ve already caught. That’s how it got my purse. I’d only just caught the purse."
@@ -276,7 +276,8 @@
 			"hello": "Gate’s open while the sun is. Walk in, don’t run in. The lads on the step shoot at running.",
 			"topics": {
 				"Tell me about the walls.": "Cedarhearth pine. Floated down two rivers, sawn at the mill by {tollboard}, carted here with an escort. Every trunk taller than it needs to be. I asked for that.",
-				"What’s past the east gate?": "The Blackspruce, and then the mountains. There’s boar on the edge, wolves further in, and something red that digs. Go in company."
+				"What’s past the east gate?": "The Blackspruce, and then the mountains. There’s boar on the edge, wolves further in, and something red that digs. Go in company.",
+				"Is there a shrine here?": "There’s one out by the toll. That’s near enough. I don’t like how it looks into your soul with its cold stone eyes."
 			}
 		},
 		"armourer": {
@@ -423,6 +424,15 @@
 				"How far to the river?": "Two minutes to {tollboard}. Four more to {fort_rostock}, with the mill on your left as you come off the bridge.",
 				"Who’s that in the blankets?": "That’s Three. On account of the blankets. He came down the road with none, in the middle of winter, smiling. So I gave him one. Then I gave him one.",
 				"Is it safe out here?": "By day. The deer will tell you. When every head comes up at once, look where they’re looking."
+			}
+		},
+		"hermit": {
+			"title": "Hodge  ·  Hermit",
+			"look": {"body": "dwarf_m", "face": 3, "beard": 5, "cloth": {"outer": "5d5443", "under": "8a7a5c", "third": "3b352a"}},
+			"hello": "You’re clean. You walked, then. Most people arrive the other way.",
+			"topics": {
+				"Why do you live here?": "I kept ending up here. In the end I brought a chair.",
+				"Do you look after him?": "I sweep him. He never says thank you. He’s got lovely manners for a stone."
 			}
 		},
 		"collier": {

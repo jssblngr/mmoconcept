@@ -1196,7 +1196,8 @@ static func drained(skin: Color) -> Color:
 	return Color(clampf(out.r*1.18+.035,0,1),clampf(out.g*1.22+.045,0,1),clampf(out.b*1.28+.06,0,1))
 
 # What lies over the figure, one over the other so that none hides another:
-# paleness on the face, moonlight, and the light of mending or of giving.
+# paleness on the face, earth, moonlight, and the light of mending or of giving.
+var soil := []               # what they wear, and the face (mud.gd), or nothing
 func overlay():
 	var light: Material = rim if halo and halo.visible else null
 	var over := [light,light]          # what they wear, and the face
@@ -1209,6 +1210,10 @@ func overlay():
 			# leaves the edges to the other.
 			look.set_shader_parameter("shared",float(light!=null))
 			look.next_pass = light
+	# Earth is on them, and whatever shines lies over it.
+	for i in soil.size():
+		soil[i].next_pass = over[i]
+		over[i] = soil[i]
 	for part in Guise.Face.parts(skeleton):
 		part.material_overlay = over[0]
 	var face = skeleton.get_node_or_null("Face")

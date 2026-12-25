@@ -220,6 +220,9 @@ func resting() -> bool:
 # The ground always looks the same in a fight, so that a stride, or the pull
 # on a bow, is the same distance on the screen every time.
 func fighting() -> bool:
+	# Nor does it for somebody who is only a light in the mist (wisp_view.gd).
+	if coast.get("drift") and coast.drift.out():
+		return true
 	var fight = coast.get("fight")
 	return fight!=null and (fight.engaged!=null or (fight.archery!=null and fight.archery.stance>0))
 

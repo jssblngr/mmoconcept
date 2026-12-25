@@ -30,6 +30,12 @@ func show_state(_shown: Array,_mine: Array,_dt: float):
 func pressed():
 	pass
 
+# Where the cursor steers while this player is at it: heading as it would be, and
+# how far the cursor is from the middle of the screen. Answer with another one
+# when the work needs the screen's own left and right.
+func steer(heading: Vector2,_offset: Vector2) -> Vector2:
+	return heading
+
 # The thing a pose names, to put in somebody's right fist: the grip at the
 # origin, the working end along -z. Null leaves the hand empty.
 func tool(_name: String) -> Node3D:

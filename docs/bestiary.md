@@ -116,7 +116,7 @@ The open frontier added fifteen kinds, twenty-four with the old ones, and nine h
 - *guardian* (boar, moose, bears): watches, then warns. Back away and it lets you go. Stay and it charges in a straight line it can't turn. Step aside and it is dazed at the end. Some bluff the first time.
 - *stalker* (wolves): follows, closes a ring and goes in one or two at a time. Hunts deer when nobody is about. Loses heart when enough of the pack has fallen.
 - *lunger* (toads): lies hidden in the mud, crouches, leaps in a straight line, and sits dazed where it lands.
-- *lure* (marsh wisps): a light that keeps just ahead of you, toward bad ground, and waits if you stop. Hidden by day.
+- *lure* (wisps): a light that keeps just ahead of you, toward bad ground, and waits if you stop. It never attacks. Come at it and it runs, as fast as you do. Hardly a blow or an arrow ever finds it: one in six for the most practised Fighters, one in sixty for new ones (`elusive`). Hidden by day.
 
 | Kind and variant | Habit | Hits | Bite | xp | Lesson | Drops |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -148,8 +148,9 @@ The open frontier added fifteen kinds, twenty-four with the old ones, and nine h
 | black wolf | stalker | 9 | 17 | 78 | 12 | wolf pelt 28% |
 | **bog toad** | lunger | 4 | 12 | 34 | 6 | toad gland 30% |
 | king toad | lunger | 8 | 20 | 60 | 10 | toad gland 30% |
-| **marsh wisp** | lure | 2 | 9 | 44 | 7 | wisplight 25% |
-| blue wisp | lure | 2 | 9 | 54 | 8.5 | wisplight 25% |
+| **marsh wisp** | lure | 2 | 0 | 44 | 7 | wisplight 4% |
+| blue wisp | lure | 2 | 0 | 54 | 8.5 | wisplight 4% |
+| wisp | lure | 2 | 0 | 44 | 7 | wisplight 4% |
 
 Old Marrow is one bear with one den. It appears only there.
 
@@ -181,7 +182,7 @@ Old Marrow is one bear with one den. It appears only there.
 | crab | 24 | 8 | beaches |
 | rat | 19 | 5 | the farms and the malt yard |
 | redjaw | 32 | 14 | the North Farms by the hive, and the Blackspruce. 288 more live [in the hive](#the-redjaw-hive) |
-| wisp | 16 | 4 | the marsh, after dark |
+| wisp | 45 | 18 | the marsh and the Blackspruce, after dark |
 | mill rat | 8 | 4 | the grain sheds |
 
 Which kinds share a country, and how they thicken with the walk from the nearest spring, is set in `TABLES` in [wilds.py](../tools/penobay/wilds.py).

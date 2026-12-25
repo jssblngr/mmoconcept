@@ -124,6 +124,8 @@ func deliver(listener: String,about: String,kind: String):
 		world.tell(listener,MARK+"You sense "+about+" is "+place+".",true)
 
 func fallen(who: String):
+	if not world.Wisp.DATA.bonds_know:
+		return
 	for sharer in incoming(who):
 		world.tell(sharer,MARK+who+" has fallen.",true)
 		if mature(sharer,who):
@@ -131,7 +133,7 @@ func fallen(who: String):
 
 func risen(who: String,returned: bool):
 	for sharer in incoming(who):
-		world.tell(sharer,MARK+who+(" has returned to the font." if returned else " is back on their feet."),true)
+		world.tell(sharer,MARK+who+(" has gone to ground, and come up again." if returned else " is back on their feet."),true)
 
 func sense(sharer: String,recipient: String) -> String:
 	if not links.get(sharer,{}).has(recipient):

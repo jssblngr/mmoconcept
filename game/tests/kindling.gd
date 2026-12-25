@@ -91,7 +91,7 @@ func opened(name: String,was: Dictionary):
 	check(book.save(),"saves: "+name)
 	var text := FileAccess.get_file_as_string(path)
 	var now: Dictionary = JSON.parse_string(text)
-	check(now.version==19,"as archive 19")
+	check(now.version==20,"as archive 20")
 	for key in SAME:
 		check(now.get(key)==was.get(key),"%s unchanged: %s" % [key,name])
 	var again = open(path)
@@ -193,7 +193,7 @@ func refused(saves: Dictionary):
 		spoil[1].call(bad)
 		check(not archive.valid(bad,Book.ITEMS,Book.LESSONS),"refused: "+spoil[0])
 	var newer: Dictionary = good.duplicate(true)
-	newer.version = 19.0
+	newer.version = 21.0
 	check(open(write(newer))==null and FileAccess.file_exists("user://old.json"),"what a later game wrote is left alone")
 
 # How slow it is without, how much each lesson helps, and a new Healer's hand.

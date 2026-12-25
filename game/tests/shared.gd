@@ -178,7 +178,7 @@ func run():
 	check(w.join("Mara",9)=="" and w.people.Mara==a,"resume same body")
 	a.fight.player.health = 0
 	w.action(a,2,"return","","")
-	check(a.fight.player.health==25 and a.fight.motion.point==map.START,"wounded return")
+	check(a.fight.player.health==25 and a.fight.motion.point.distance_to(preload("res://earth.gd").lap(preload("res://earth.gd").STATUES[0]))<1.5,"wounded return")
 	w.leave("Mara")
 	# Every fortieth of the region's thousands (0.48).
 	var fallen: Array = range(0,w.habitat.actors.size(),40).map(func(i): return w.habitat.actors[i])

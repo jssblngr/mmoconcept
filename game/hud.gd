@@ -5,6 +5,7 @@ var lender := false          # can call up a light of their own, which takes Spi
 const SPIRIT := Color("55c5cb")
 const CHILLED := Color("a3b1bf")
 var shared := false
+var adrift := false          # a small light, far from the body the words are about
 var fight
 const INK := Color("152724ef")
 const GOLD := Color("d5b476")
@@ -97,8 +98,8 @@ func _draw():
 		text_at(Vector2(32,230),"%d arrow%s" % [left,"" if left==1 else "s"] if left else "No arrows left",PAPER if left else GOLD)
 	if fight.message_time>0:
 		log_box()
-	if fight.player.health<=0:
+	if fight.player.health<=0 and not adrift:
 		var p := size*.5+Vector2(-148,60)
 		panel(Rect2(p,Vector2(296,72)))
 		text_at(p+Vector2(24,28),fight.care.RAISING.wait if fight.player.fall==1 else fight.care.RAISING.alone,GOLD)
-		text_at(p+Vector2(24,53),"E   ·   Return wounded to the font")
+		text_at(p+Vector2(24,53),"Wait for somebody, or go to ground.")

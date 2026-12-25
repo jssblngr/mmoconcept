@@ -5,11 +5,11 @@ extends "res://making/view.gd"
 # line, float and fish are all drawn larger than life, and what the water does
 # round them carries most of the news: rings, a swirl, a wake, spray.
 #
-# Whatever has to be read is said twice: how the rod bends and what colour the
-# line is; which way the fish points and the water it pushes ahead of it.
+# While a fish pulls, an arrow stands beside whoever has it on their own screen,
+# on the side to answer. Those round about see the fish dart that way.
 #
 # All marks on the water are one MultiMesh, all spray another, and all rods and
-# lines one mesh built again each frame. No lights.
+# lines one mesh built again each frame, and the arrows another. No lights.
 
 const Fishing = preload("res://making/fishing.gd")
 const Fish = preload("res://making/fishing_fish.gd")
@@ -44,24 +44,18 @@ class Rod:
 	var now := {}            # the line as last told
 	var spot := Vector2.ZERO
 	var way := Vector2.RIGHT
-	var tension := 0.0
+	var tension := 0.0       # how hard the rod is bent, 0 to 1
 	var sink := 0.0
-	var effort := 0.0
 	var strain := 0.0
 	var clock := 0.0         # seconds in this phase
 	var dip := 9.0           # seconds since a nibble
-	var rock := 9.0
+	var good := 9.0          # and since a pull was answered, or missed
+	var bad := 9.0
+	var side := 0            # the last way it pulled
 	var tip := Vector3.ZERO
 	var speed := 0.0         # metres a second, toward or away
 	var spray := 0.0
 	var wet := 0.0
-	var since := 0.0         # seconds in this mood of the fish's
-
-	func clock_mode() -> float:
-		return since
-
-	func clock_leap() -> float:
-		return since/1.0
 
 var rods := {}               # slot -> Rod
 var swimmers := {}           # id -> [spot, way, how plain to see, shape, size, rises]
@@ -70,6 +64,7 @@ var drops := []              # [from, velocity, born, lasts, size]
 var marks: MultiMesh
 var spray: MultiMesh
 var threads: ImmediateMesh
+var signs: ImmediateMesh     # the arrows, over everything
 var label: Label3D
 var clock := 0.0
 var own := -1
@@ -115,6 +110,16 @@ func build():
 	plain.cull_mode = BaseMaterial3D.CULL_DISABLED
 	string.material_override = plain
 	add_child(string)
+	var over := MeshInstance3D.new()
+	signs = ImmediateMesh.new()
+	over.mesh = signs
+	over.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	over.custom_aabb = string.custom_aabb
+	var clear := plain.duplicate()
+	clear.no_depth_test = true
+	clear.render_priority = 3
+	over.material_override = clear
+	add_child(over)
 	label = Label3D.new()
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.no_depth_test = true
@@ -182,6 +187,17 @@ func hold(player: AudioStreamPlayer,loud: float,pitch: float):
 	player.pitch_scale = pitch
 	if not player.playing:
 		player.play()
+
+# With a fish on, only left or right of the traveller counts, or an arrow key,
+# however the view is turned (fishing.gd answer).
+func steer(heading: Vector2,offset: Vector2) -> Vector2:
+	if own<0 or not rods.has(own) or rods[own].now.phase!=Fishing.FIGHT:
+		return heading
+	var keys := int(Input.is_key_pressed(KEY_RIGHT))-int(Input.is_key_pressed(KEY_LEFT))
+	if keys:
+		return Vector2(keys,0)
+	var far: float = get_viewport().get_visible_rect().size.y*.05
+	return Vector2(signf(offset.x),0) if absf(offset.x)>far else Vector2.ZERO
 
 # ------------------------------------------------------------- what is told
 
@@ -261,26 +277,28 @@ func drop(rod: Rod):
 func follow(rod: Rod,line: Dictionary,dt: float):
 	var was := rod.now
 	rod.now = line
-	rod.clock += dt
-	rod.dip += dt
-	rod.rock += dt
-	rod.since = 0.0 if line.mode!=was.mode else rod.since+dt
+	for timer in ["clock","dip","good","bad"]:
+		rod[timer] += dt
 	var before := rod.spot
 	rod.spot = line.spot
-	rod.tension = lerpf(rod.tension,line.tension,1-exp(-dt*14))
+	var fighting: bool = line.phase==Fishing.FIGHT
+	rod.tension = lerpf(rod.tension,0.0 if not fighting else .95 if line.side else .5,1-exp(-dt*9))
 	rod.sink = move_toward(lerpf(rod.sink,line.sink,1-exp(-dt*12)),line.sink,dt*.3)
 	rod.strain = lerpf(rod.strain,line.strain,1-exp(-dt*10))
-	rod.effort = lerpf(rod.effort,line.effort,1-exp(-dt*8))
 	rod.way = Vector2.from_angle(lerp_angle(rod.way.angle(),line.way.angle(),1-exp(-dt*9)))
+	if line.side:
+		rod.side = line.side
 	var one := actor(line.slot)
 	if one:
 		var stood := Vector2(one.position.x,-one.position.z)
 		rod.speed = lerpf(rod.speed,(rod.spot.distance_to(stood)-before.distance_to(stood))/maxf(dt,.001),.08)
 	if line.phase!=was.phase:
 		rod.clock = 0
+		rod.good = 9.0
+		rod.bad = 9.0
 		if line.phase==Fishing.FLYING:
 			sound("cast",rod.spot,-6)
-		elif was.phase==Fishing.WAITING and line.phase==Fishing.FIGHT:
+		elif was.phase==Fishing.WAITING and fighting:
 			burst(rod.spot,22,4.2,.12)
 			event(FOAM,rod.spot,1.1,1.5)
 			event(RING,rod.spot,1.8,2.6)
@@ -294,53 +312,43 @@ func follow(rod: Rod,line: Dictionary,dt: float):
 			burst(before,18,3.4,.11)
 			event(FOAM,before,1.2,1.4)
 			sound("slap",before,0)
+	elif fighting and line.done>was.done:
+		rod.good = 0
+	elif fighting and line.strain>was.strain:
+		rod.bad = 0
+		sound("dip",rod.spot,0,.6)
 	if line.splashes!=was.splashes:
-		var heavy: bool = line.phase==Fishing.FIGHT
-		var grand: float = .7+line.size*1.6 if heavy else .8
+		var grand: float = .7+line.size*1.6 if fighting else .8
 		event(RING,rod.spot,1.8,grand*1.7)
 		event(RING,rod.spot,2.1,grand*1.1,.7,.25)
-		if heavy:
+		if fighting:
 			event(SWIRL,rod.spot,1.7,grand*1.5,1.2)
 			event(FOAM,rod.spot,.9,grand*1.1)
 			burst(rod.spot,roundi(10+16*line.size),2.6+3*line.size,.11)
-			sound("splash",rod.spot,-3,1.25-line.size*.5)
-		elif line.phase==Fishing.WAITING and line.sink<.3:
+			sound("splash",rod.spot,-3,1.25-line.size*.5+.04*line.done)
+		elif line.phase==Fishing.WAITING and was.phase!=Fishing.WAITING:
 			burst(rod.spot,7,2.0,.07)
 			sound("plop",rod.spot,-6)
 		elif line.phase==Fishing.WAITING:
-			burst(rod.spot,8,2.6,.08)
-			event(RING,rod.spot,1.4,1.6,1.3)
-			sound("gulp",rod.spot,0)
+			burst(rod.spot,12,3.0,.09)
+			event(RING,rod.spot,1.4,2.2,1.3)
+			event(FOAM,rod.spot,.9,1.0)
+			sound("gulp",rod.spot,2)
 	if line.phase==Fishing.WAITING and line.dips!=was.dips:
 		rod.dip = 0
 		event(RING,rod.spot,1.1,.75,1.2)
 		sound("dip",rod.spot,-5)
-	if line.phase==Fishing.WAITING and line.rocks!=was.rocks:
-		rod.rock = 0
-		event(SWIRL,rod.spot,1.0,.8,.8)
-		sound("dip",rod.spot,-8,.7)
-	if line.phase==Fishing.FIGHT:
+	if fighting:
 		rod.wet -= dt
 		if rod.wet<=0:
 			# It is always there to be seen, even resting.
-			rod.wet = .55 if line.effort>.5 else 1.1
+			rod.wet = .35 if line.side else .9
 			event(RING,rod.spot,1.4,.8+line.size*.7,.55)
-			if line.effort>.5:
+			if line.side:
 				burst(rod.spot,3,1.6+line.size,.08,-rod.way*1.4)
-		if line.mode==Fish.LEAP and was.mode!=Fish.LEAP:
-			burst(rod.spot,20,4.4,.12)
-			event(FOAM,rod.spot,.9,1.3)
-			sound("splash",rod.spot,-2,1.3)
-		rod.spray -= dt*(rod.tension-.75)*26
-		if rod.tension>.8 and rod.spray<=0 and rod.tip!=Vector3.ZERO:
-			# Water shaken off a line that is stretched hard.
-			rod.spray = 1
-			var where := rod.tip.lerp(surface(rod.spot),rng.randf_range(.3,.95))
-			drops.append([where,Vector3(rng.randf_range(-.8,.8),rng.randf_range(.2,1.2),rng.randf_range(-.8,.8)),clock,.4,.06])
 	if line.slot==own:
-		var on: bool = line.phase==Fishing.FIGHT
-		hold(hum,clampf((rod.tension-.55)*.9+rod.strain*.6,0,.9)*.55 if on else 0.0,.75+rod.tension*.55)
-		hold(click,clampf(rod.speed*.35,0,.6) if on else 0.0,clampf(.6+rod.speed*.28,.6,1.9))
+		hold(hum,clampf((rod.tension-.55)*.7+rod.strain*.5,0,.9)*.55 if fighting else 0.0,.75+rod.tension*.55+rod.strain*.2)
+		hold(click,clampf(rod.speed*.35,0,.6) if fighting else 0.0,clampf(.6+rod.speed*.28,.6,1.9))
 	rod.kind = line.kind
 
 # Who has this rod in hand. stage.gd put it there under the name pose gave it.
@@ -368,7 +376,7 @@ func tool(name_: String) -> Node3D:
 	var slot := int(name_.trim_prefix("rod"))
 	if not rods.has(slot):
 		rods[slot] = Rod.new()
-		rods[slot].now = {"slot":slot,"phase":0,"mode":0,"dips":0,"rocks":0,"splashes":0,"spot":at,"size":0.0,"kind":Fishing.NOTHING,"effort":0.0}
+		rods[slot].now = {"slot":slot,"phase":0,"side":0,"dips":0,"splashes":0,"done":0,"needs":1,"strain":0.0,"spot":at,"size":0.0,"kind":Fishing.NOTHING}
 	rods[slot].node = thing
 	return thing
 
@@ -382,6 +390,7 @@ func _process(_dt: float):
 		return
 	var n := 0
 	threads.clear_surfaces()
+	signs.clear_surfaces()
 	var any := false
 	# Fish that nobody has on a line.
 	var dark: float = coast.clock.dark(coast.clock.hour)
@@ -407,6 +416,7 @@ func _process(_dt: float):
 		threads.surface_end()
 	marks.visible_instance_count = mini(n,MARKS)
 	draw_drops(dark)
+	draw_signs()
 	draw_words()
 
 func mark(n: int,what: int,p: Vector2,way: Vector2,size: float,age: float,shape: float,paint: Color,seed_:=0.0) -> int:
@@ -445,10 +455,8 @@ func draw_rod(rod: Rod,n: int,dark: float) -> int:
 	# Where the line leaves the water, or the float.
 	if line.phase==Fishing.FLYING:
 		end.y += 2.6*sin(clampf(rod.clock/.95,0,1)*PI)+1.2*(1.0-clampf(rod.clock/.95,0,1))
-	elif fighting and line.mode==Fish.LEAP:
-		end.y += 1.7*sin(clampf(rod.clock_leap(),0,1)*PI)
 	# The rod: straight at the grip, and bent round toward the fish.
-	var load_ := clampf(rod.tension,0,1.5) if fighting else (.12 if line.phase==Fishing.WAITING else .05)
+	var load_ := rod.tension if fighting else (.12 if line.phase==Fishing.WAITING else .05)
 	var straight := from+ahead*ROD
 	var toward := (end-straight).normalized() if line.phase!=Fishing.READY else Vector3.DOWN
 	var points := PackedVector3Array()
@@ -477,7 +485,7 @@ func draw_rod(rod: Rod,n: int,dark: float) -> int:
 		end = rod.tip+Vector3(.06*sin(clock*2.1),-.85,.05*sin(clock*1.7))
 	draw_line_(rod,end,load_,dark)
 	if fighting:
-		return draw_fight(rod,n,end,dark)
+		return draw_fight(rod,n,dark)
 	if rod.fish:
 		rod.fish.visible = false
 	draw_float(rod,end)
@@ -497,8 +505,7 @@ func draw_line_(rod: Rod,end: Vector3,load_: float,dark: float):
 	var paint := Color(.96,.95,.84,.80)
 	if fighting:
 		paint = paint.lerp(Color(1,1,1,1),clampf(load_*1.4,0,1))
-		paint = paint.lerp(Color(1,.62,.12,1),smoothstep(.80,1.05,load_))
-		paint = paint.lerp(Color(1,.16,.06,1),clampf(rod.strain*1.5,0,1))
+		paint = paint.lerp(Color(1,.30,.08,1),clampf(rod.strain*1.4,0,1))
 	# A little of its own light, or a fight at night can't be followed.
 	paint = Color(paint.r*lerpf(1,.8,dark),paint.g*lerpf(1,.8,dark),paint.b*lerpf(1,.8,dark),paint.a)
 	var points := PackedVector3Array()
@@ -537,14 +544,7 @@ func draw_float(rod: Rod,end: Vector3):
 		if rod.dip<.42:
 			y -= .30*sin(rod.dip/.42*PI)
 			tilt = .22*sin(rod.dip*30)
-		if rod.rock<.9:
-			tilt = .75*sin(rod.rock*11)*(1.0-rod.rock/.9)
-		if rod.sink>0:
-			y -= rod.sink*.75
-		else:
-			# Up in the water, and over onto its side.
-			y += .16*minf(1,-rod.sink*2.0)
-			tilt = maxf(0,-rod.sink-.45)/.55*1.5
+		y -= rod.sink*.75
 		tilt += .07*sin(clock*1.9+rod.now.slot)
 	rod.float_.position = end+Vector3.UP*y
 	var side: Vector3 = coast.camera.global_basis.z
@@ -557,33 +557,71 @@ func glow(piece: MeshInstance3D):
 	piece.material_override.emission_enabled = true
 	piece.material_override.emission = piece.material_override.albedo_color
 
-# The fish under the line: how long it is, which way it points, and how hard
-# it goes there.
-func draw_fight(rod: Rod,n: int,end: Vector3,dark: float) -> int:
+# The fish under the line: how long it is, and the wake it leaves as it pulls.
+func draw_fight(rod: Rod,n: int,dark: float) -> int:
 	if rod.float_:
 		rod.float_.visible = false
-	var line := rod.now
-	var long: float = (.55+line.size*1.35)*(1.25 if line.size>.9 else 1.0)
-	var pale := PALE*lerpf(1.0,.66,dark)
-	var beat: float = clampf(rod.effort+(.5 if line.mode==Fish.GATHER else 0.0),0,1)
-	if line.mode in [Fish.LEAP,Fish.SPENT]:
-		show_fish(rod,end,long*.72,line.mode==Fish.SPENT)
-		if line.mode==Fish.SPENT:
-			n = mark(n,FOAM,rod.spot,rod.way,long*.75,.45+.1*sin(clock*5),0,Color(pale.r,pale.g,pale.b,.5),.3)
-		return n
 	if rod.fish:
 		rod.fish.visible = false
-	n = mark(n,SHADOW,rod.spot,rod.way,long,beat,2 if line.mode==Fish.STUCK else 0,Color(.0,.04,.07,.80))
-	# The wave ahead of its nose: swelling as it makes up its mind, and a full
-	# wake once it goes. It always points where the fish means to go.
-	var push := 0.0
-	if line.mode==Fish.GATHER:
-		push = .45+.35*absf(sin(rod.clock_mode()*7))
-	elif line.mode==Fish.RUN:
-		push = 1.0
-	if push>0:
-		n = mark(n,WAKE,rod.spot-rod.way*(long*.25 if line.mode==Fish.RUN else -long*.25),rod.way,long*(1.75 if line.mode==Fish.RUN else 1.05),push,0,Color(pale.r,pale.g,pale.b,1.0))
+	var line := rod.now
+	var long: float = (.55+line.size*1.35)*(1.25 if line.size>.9 else 1.0)
+	n = mark(n,SHADOW,rod.spot,rod.way,long,1.0 if line.side else .3,0,Color(.0,.04,.07,.80))
+	if line.side:
+		var pale := PALE*lerpf(1.0,.66,dark)
+		n = mark(n,WAKE,rod.spot-rod.way*long*.25,rod.way,long*1.75,1.0,0,Color(pale.r,pale.g,pale.b,1.0))
 	return n
+
+# Beside them, where the cursor goes: the arrow to answer, and above, a bead for
+# every pull it takes. They go green as they are answered.
+func draw_signs():
+	if own<0 or not rods.has(own) or rods[own].now.phase!=Fishing.FIGHT:
+		return
+	var rod: Rod = rods[own]
+	var line := rod.now
+	signs.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	var unit: float = coast.zoom/22.0
+	var beads: int = line.needs
+	var apart := minf(.62,7.0/beads)
+	for i in beads:
+		var full: bool = i<line.done
+		var fresh: float = maxf(0,1.0-rod.good/.35) if i==line.done-1 else 0.0
+		var spot := Vector2((i-(beads-1)*.5)*apart,3.5)*unit
+		disc(spot,(.23+.12*fresh)*unit,Color(.04,.08,.07,.75))
+		disc(spot,(.16+.12*fresh)*unit,Color("a6ec7c") if full else Color(.93,.94,.86,.35))
+	if line.side:
+		var push := .5+.5*sin(clock*11)
+		arrow(line.side,unit*(1.0+.05*push),(2.6+.35*push)*unit,Color("ffd34d"))
+	elif rod.good<.3:
+		arrow(rod.side,unit*(1.0+rod.good),2.9*unit,Color(.65,.95,.45,1.0-rod.good/.3))
+	elif rod.bad<.5:
+		arrow(rod.side,unit,2.6*unit,Color(1,.32,.14,1.0-rod.bad/.5))
+	signs.surface_end()
+
+# A point of the screen, measured in metres from the middle of the traveller.
+func beside(p: Vector2) -> Vector3:
+	var turn: Basis = coast.camera.global_basis
+	var body_: Vector3 = coast.hero.get_global_transform_interpolated().origin-position+Vector3.UP*.9
+	return body_+turn.x*p.x+turn.y*p.y
+
+func sign_(points: Array,paint: Color):
+	for i in range(1,points.size()-1):
+		for p in [points[0],points[i],points[i+1]]:
+			signs.surface_set_color(paint)
+			signs.surface_add_vertex(beside(p))
+
+func disc(middle: Vector2,r: float,paint: Color):
+	sign_(range(10).map(func(i): return middle+Vector2.from_angle(TAU*i/10)*r),paint)
+
+# Two heads, one behind the other, dark round the edge so they read on sand and
+# on water.
+func arrow(side: int,size: float,out: float,paint: Color):
+	for edge in [true,false]:
+		for k in 2:
+			var grow: float = .16 if edge else 0.0
+			var x: float = out+k*.85*size
+			var tall: float = (.95+grow)*size
+			var paint_ := Color(.05,.08,.07,paint.a*.8) if edge else Color(paint.r,paint.g,paint.b,paint.a*(1.0 if k==0 else .8))
+			sign_([Vector2(side*(x+(.80+grow*1.3)*size),0),Vector2(side*(x-grow*size),tall),Vector2(side*(x+(.28-grow)*size),0),Vector2(side*(x-grow*size),-tall)],paint_)
 
 # Out of the water and up on the line for everyone to see.
 func draw_catch(rod: Rod,n: int) -> int:
@@ -622,7 +660,7 @@ func show_fish(rod: Rod,where: Vector3,long: float,flat: bool):
 	if flat:
 		turn = turn*Basis(Vector3.RIGHT,PI*.5+.18*sin(clock*4.5))
 	else:
-		turn = turn*Basis(Vector3.BACK,lerpf(.9,-.9,clampf(rod.clock_leap(),0,1)))*Basis(Vector3.RIGHT,sin(clock*22)*.5)
+		turn = turn*Basis(Vector3.RIGHT,sin(clock*22)*.5)
 	rod.fish.basis = turn*Basis.from_scale(Vector3.ONE*long)
 
 # A fish along x, nose first, 1.9 m long at scale 1 and coloured by kind.
@@ -691,17 +729,11 @@ func draw_aim(n: int) -> int:
 	var view: Viewport = get_viewport()
 	var size := view.get_visible_rect().size
 	var heading: Vector2 = coast.screen_heading(view.get_mouse_position()-size*.5,size.y)
-	if heading.length()<.05:
-		return n
-	var from: Vector2 = coast.motion.point
-	var far: float = Fishing.reach_of(from,heading,tuning,wet)
-	if far<=1.5:
-		return n
-	return mark(n,AIM,from+heading.normalized()*far,Vector2.RIGHT,.72,0,0,Color(1,.86,.38,.95))
+	return mark(n,AIM,Fishing.lands(coast.motion.point,heading,tuning,wet),Vector2.RIGHT,.72,0,0,Color(1,.86,.38,.95))
 
-# As the rules see it, near enough to aim by.
+# As the rules see it.
 func wet(p: Vector2) -> bool:
-	return Water.out(p,coast.sea.tide)>.4 and not decks.any(func(d): return d.has_point(p)) and not tuning.snags.any(func(s): return s[2]>.8 and p.distance_to(Vector2(s[0],s[1]))<s[2])
+	return Water.out(p,coast.sea.tide)>.4 and not decks.any(func(d): return d.has_point(p)) and not tuning.snags.any(func(s): return p.distance_to(Vector2(s[0],s[1]))<s[2])
 
 func draw_drops(dark: float):
 	var n := 0
@@ -716,7 +748,7 @@ func draw_drops(dark: float):
 		n += 1
 	spray.visible_instance_count = n
 
-# A few words by the fish, where the eyes are.
+# A few words: over the float for a bite, and over their head in a fight.
 func draw_words():
 	var said: String = Fishing.WORDS.get(word,"")
 	label.visible = own>=0 and said!="" and rods.has(own)
@@ -725,8 +757,8 @@ func draw_words():
 	var rod: Rod = rods[own]
 	label.text = said
 	label.pixel_size = coast.zoom/720.0*.44
-	var danger: bool = word in [Fishing.SINGING,Fishing.SLACK,Fishing.ROUND,Fishing.LOOSE,Fishing.LEAPING,Fishing.THIEF,Fishing.ARMS,Fishing.FAR]
-	var good: bool = word in [Fishing.ON,Fishing.TURNED,Fishing.BEATEN,Fishing.FREE]
-	label.modulate = Color("ffb066") if danger else Color("c9f2a0") if good else Color("fff6df")
-	var up: Vector3 = coast.camera.global_basis.y
-	label.position = surface(rod.spot)+up*coast.zoom*.075
+	label.modulate = Color("ffb066") if word in [Fishing.MISSED,Fishing.THIEF] else Color("c9f2a0") if word in [Fishing.GOOD,Fishing.ON,Fishing.BITE] else Color("ffe08a")
+	if rod.now.phase==Fishing.FIGHT:
+		label.position = beside(Vector2(0,4.6)*coast.zoom/22.0)
+	else:
+		label.position = surface(rod.spot)+coast.camera.global_basis.y*coast.zoom*.075

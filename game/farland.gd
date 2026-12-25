@@ -35,6 +35,8 @@ var asked := {}              # and those being read
 var lands := {}              # Vector2i -> what stands on that tile
 var spots := PackedVector3Array()      # where lamps are, for the glints
 var glints: MultiMeshInstance3D
+# Whether they are read on another thread: not without a screen (world/stream.gd).
+var apart := DisplayServer.get_name()!="headless"
 var _left := 0.0
 var _told := -1
 
@@ -109,6 +111,9 @@ func collect():
 	while active and waiting and asked.size()<AT_ONCE:
 		var key: Vector2i = waiting.pop_back()
 		var path := Map.scene_path(key)
+		if not apart:
+			lay(key,load(path))
+			return
 		if ResourceLoader.load_threaded_request(path)==OK:
 			asked[key] = path
 

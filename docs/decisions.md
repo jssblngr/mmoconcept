@@ -1187,6 +1187,21 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
+## 25 December · Healers not made to be alone
+
+**Creator direction.** Healers "should stop being able to solo stronger creatures due to lower damage output" and accuracy: from about 150 ranks they have a hard time with anything that still teaches them. Until 50 ranks they are to be as fast as Fighters or faster. Asked to confirm the change to Healers who exist: "Yes, change Healers".
+
+**Chosen while building, open to change:**
+
+- **Nobody gets weaker against the same rat.** What a Healer loses with the ranks is only reach: a scout they could beat at 70 ranks is too much at 150.
+- **It goes by what somebody has learned,** not by what they are called. Whoever learns as much fighting as healing keeps their hand. Endurance and the like turn nobody by themselves.
+- **A Fighter who keeps a creature busy opens it for the Healer.** Without that, groups at gloam hounds came home 25% of the time and not 75.
+- **A blow that glances off still turns the creature on them.** So a Healer can step in for somebody, for Barrow on the road too.
+- **It is seen, and hardly explained:** "Your blow glances off the scout." Ena has one line for it, after some forty lessons with her.
+- **To keep up early on they mend themselves for half the Spirit and a third faster,** at every rank.
+
+**Left open.** A new Healer who only mends beside Fighters at the mill has less to do since the rats fall faster, because the Fighters are hurt less.
+
 ## 25 December · Quicker with the rats
 
 **Creator direction.** Fighters who train "should start killing the rats more and more efficiently" and "require less visits back to heal". Asked which comes first, this or Mab and a Fighter's coal: "Quicker rat kills".
@@ -1197,7 +1212,7 @@ They are gone from today's files. The Git history still has them.
 - **It comes with Aim and Force,** as hitting dangerous creatures does, and nobody has it before their first lessons.
 - **Only the sword.** A bow's arrows would be the next question.
 
-**Left open.** New Healers fall a little further behind, although they were to be as fast as Fighters or faster. Mostly it is what their ranks cost. Mending themselves for half the Spirit would win back about half of it, and hasn't been built.
+**Left open.** New Healers fall a little further behind, although they were to be as fast as Fighters or faster. Put right [the same day](#25-december--healers-not-made-to-be-alone).
 
 ## 0.68 · Healers give of themselves
 
@@ -1378,3 +1393,21 @@ They are gone from today's files. The Git history still has them.
 - **What somebody does not have is not shown,** on the bar or the page.
 - **Kept on the player's computer.** The server only ever hears what the keys always asked for, so the protocol and saves are unchanged. The price is that another computer starts with the first arrangement.
 - **F, Q, P and B still work.**
+
+## 25 December · Making things, simpler
+
+*The creator's first play of the forge, felling and fishing, on a Mac at 0.69.1.*
+
+**Creator direction.**
+- **The forge** "should take some skill, but not a lot. MMO players want to mindlessly grind some thing. Especially if it's building materials for later crafting steps. I do like warming and striking though!!"
+- **Felling** was "definitely too complicated. Just let me chop the tree down lol."
+- **Fishing** is "a neat system, but a little too clunky and cumbersome. I'd like some interaction, but simple", like FFXI's left and right "or even a stardew valley style system". It should "depend on your fishing ability, and fishing gear could make a difference as well (rods, lures, or bait)". They will try left and right first.
+
+**What that changes for later crafts.** Gathering and materials have to be easy to do many times over. The rule that careful hands must do 1.5 times as well as careless ones no longer holds for them ([build spec](crafting/build.md#finished-means)).
+
+**Chosen for the prototype, not yet by the creator.**
+- One press fells a tree, one splits it, and a falling tree hurts nobody.
+- At the forge every hot blow helps, bars never crack, and only the slowest ways take longer.
+- A fish needs 4 to 7 right answers, and three misses lose it. Fish no longer run from footsteps or torches. Catches always go in the satchel.
+
+**Proposals, not built.** Fishing skill and gear that change how many pulls a fish makes and how long each stays open ([fishing](crafting/fishing.md#not-built-yet-skill-and-gear)). A Stardew-style meter for the fight instead, if left and right feels dull. Wood in the satchel.

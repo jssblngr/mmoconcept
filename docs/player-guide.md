@@ -219,13 +219,13 @@ People in Pebblewick can help you with it, if you help them first. Listen to wha
 
 When it is done, Sella asks once more. Confirm your pledge and you are a Healer. The world remembers how far you were if you sign out along the way.
 
-If you depart, your ember goes dark, and mends nobody until it is lit again. Being raised doesn’t put it out. Another Healer can light it from theirs by pressing close to you. If there is nobody about, ask Sella.
+If you go to ground, your ember goes dark, and mends nobody until it is lit again. Being raised doesn’t put it out. Another Healer can light it from theirs by pressing close to you. If there is nobody about, ask Sella.
 
 Healers from before have an ember where their stone was, and everything else they had. If you were half way through the trial at Moonpool, ask Sella: nothing you did there is lost.
 
 ### Mending, and what to do when Spirit runs out
 
-Press into a hurt friend to mend them. It costs Spirit, and a little of your own Health. **5** on [your bar](#your-bar) mends you. A new Healer mends slowly and has to wait between patients, so see Ena first: with her lessons Spirit comes back sooner and sooner. Tovin’s make your hands quicker.
+Press into a hurt friend to mend them. It costs Spirit, and a little of your own Health. **5** on [your bar](#your-bar) mends you, quickly and for little Spirit. In the beginning you can hunt easy creatures by yourself that way. The more you learn of healing, the more you will want a Fighter beside you: alone, your blows glance off strong creatures. A new Healer mends slowly and has to wait between patients, so see Ena first: with her lessons Spirit comes back sooner and sooner. Tovin’s make your hands quicker.
 
 When your Spirit is out, your hand lets go. You can rest. Or let go of the mouse too, and press into your friend again: then you go on with your own Health. It helps them at once, and it costs you more than it gives. You can raise somebody that way too, when your Spirit falls short of it.
 
@@ -260,20 +260,20 @@ It is said that somewhere off the paths someone can take out everything you have
 Fishing and making
 ------------------
 
-Some things are done with your hands. Walk up and press **E** to begin. Then the pointer is your hands: where you point is what you aim at, and how far away you point is how hard you do it. **E** is the one thing that needs good timing. **Esc** stops, and so does clicking to walk away. The words above your buttons always say what **E** will do.
+Some things are done with your hands. Walk up and press **E** to begin. The words above your buttons always say what **E** will do. **Esc** stops, and so does clicking to walk away.
 
-- **Fishing.** Ask Tarn, by the West Pier, for a rod. The beach just north of the pier is the easiest place to start. Walk up softly.
-- **Felling a tree** in the meadow behind the tavern. Point at the trunk to swing and beside it to step round. When it goes, click and run.
-- **The forge** in the Fighters’ yard. Beat a bar of iron into shape. For now it is only for learning: you take nothing away.
+- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours.
+- **Felling a tree** in the meadow behind the tavern. **E** at a tree, and **E** at the log when it is down.
+- **The forge** in the Fighters’ yard. Point at the bar and warm it until it is yellow, press **E** to lift it out, and strike where it stands above the chalk line. When it goes cold, **E** puts it back in the fire. The smith says when it is ready to quench. For now it is only for learning: you take nothing away.
 
-Others can watch, and often help. The worst a mistake usually costs is time, but don’t stand where a tree is about to land.
+Others can watch, and at the tree and the forge they can help.
 
 Beyond Pebblewick
 -----------------
 
 The old roadblocks are gone and three roads lead out: north to the loggers of Cedarhearth, east to Fort Rostock and south to the marsh folk of Tamarak. Each is a walk of ten minutes or more. Signposts name the way. Travel in the morning, or carry company.
 
-Each settlement has a spring of its own. If you fall in that country and choose to return, you wake beside the nearest one.
+Each settlement has a spring of its own. You can rest there.
 
 Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the captain. She will tell you what she thinks of your chances, and Tolliver takes a toll from anyone who means to try all the same. Coming back is free.
 
@@ -315,12 +315,16 @@ A Healer learns by mending and raising, but only once the creature that did the 
 
 After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
 
-If you fall and nobody is near enough to hear you, you can still share and unshare with a friend. The pattern share, unshare, share, unshare usually means "help".
+If you lie somewhere and nobody is near enough to hear you, you can still share and unshare with a friend. The pattern share, unshare, share, unshare usually means "help".
 
 Falling
 -------
 
-When you fall, a Healer can raise you where you lie. That costs you nothing. How hard you fell matters, and so does how long you have lain: a new Healer can raise a light fall, while a deep one needs a Healer with more training, or several Healers working together. While you lie there, the game tells you in words whether anyone near could still raise you, so you can choose to wait or go home. You can also press **E** to return to the font on your own. That is quicker, but the font asks a price: what you learn next goes to paying it before it counts toward your lessons. Lessons you have finished are never lost. The game tells you when the price is paid.
+When you fall, a Healer can raise you where you lie. That costs you nothing. How hard you fell matters, and so does how long you have lain: a new Healer can raise a light fall, while a deep one needs a Healer with more training, or several Healers working together. The longer you lie, the deeper it gets, quickly at first and then slowly. While you lie there, the game tells you in words whether anyone near could still raise you.
+
+If nobody comes, you can go and look for them. A moment after you fall, press **Space**. Your body stays where it is, and you drift up as a small light. Click to steer. You go much faster than you can run, over water and walls, but only where you have walked before. You see people, fires and lit windows, and the rest is mist. A blue thread leads back to your body, and a warm glow to each settlement you have been to. You have no voice, and nobody can tell whose light you are. Lead them to your body. When a Healer raises you, you are back in it at once. Close to your body, **Space** lies you down again.
+
+You can also go to ground, at any time and from anywhere. Press **E**, hear what is said, and press **E** again, or **Esc** if you'd rather not yet. The Earth takes you back and gives you up again at the nearest of his shrines you have ever come close to. If you have never found one, that is the one in Pebblewick. He wants something for it. What you learn next is his, until he has had his share, and he wants more if you come again soon. Lessons you have finished are never lost. The game tells you when he has had enough.
 
 Your traveler is saved by the server. When you close the game, your traveler is kept safe. You will find them, and everything they carry, where you left them.
 
