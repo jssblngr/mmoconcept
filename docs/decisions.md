@@ -1100,7 +1100,7 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **The four dens are 30 m off the road,** two reed stoats, a bristleback, three dusk stoats and two holt hounds. None was taken out of the world, so there is as much to hunt as before. Wild creatures still wander, so the road is clear and not safe.
 - **Carts with their loads** at four resting places: near Wenna, at the halfway house, before the toll and on the way to the fort.
 
-**A carrier who really walks it: built, 25 December, and not on `main` yet.** Barrow, a Knott who thinks the goods are passengers and the cart a coach. The creator, asked about one: "the walking carrier - it should be built to be efficent and not cost when no one is around anyway. we should keep that in mind as this world grows exponentially."
+**A carrier who really walks it: built, 25 December, in 0.70.** Barrow, a Knott who thinks the goods are passengers and the cart a coach. The creator, asked about one: "the walking carrier - it should be built to be efficent and not cost when no one is around anyway. we should keep that in mind as this world grows exponentially."
 
 On who he is, to the lore session, passed on word for word: "I think that'd be cool. He needs to be as deranged and eccentric as the rest of the world. If he somehow gets killed by a monster, a healer should be able to raise him so he can continue on his path. No need to build a wisp mechanic with him." Then: "Yes, build Barrow". His lines are the lore session's. Everybody he meets, and everything he says, has the same number of passengers all day.
 

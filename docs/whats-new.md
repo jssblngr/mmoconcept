@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.69 · Barrow drives the coach · 25 December 2026
+## 0.70 · Barrow drives the coach · 25 December 2026
 
 ![Barrow on the road, in the evening at the fort, and lying where he fell](art/frontier/barrow.jpg)
 
@@ -14,6 +14,12 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Somebody new sits by Mab's fire,** and is cold.
 - **People you can't see no longer cost anything,** so the game needs less memory and the world has room to grow.
 - **Host and players update together.** Travelers are untouched.
+
+## 0.69 · After dark · 25 December 2026
+
+- **Not every light in the night is a torch.** If you see one, it’s somebody’s, and they came by it honestly. We’ll leave it at that.
+- **Mending glows on whoever it glows on,** whatever else is shining on them.
+- **Host and players update together.** Once 0.69 has saved a traveler, older versions can’t open them.
 
 ## 0.68.1 · Only sand · 25 December 2026
 

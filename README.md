@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.69.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.70.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -13,7 +13,9 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**0.69 · Barrow drives the coach.** The goods for Fort Rostock are on the road, and Barrow believes they are passengers. Oswin at the fort sells bandages. People you can't see no longer cost anything.
+**0.70 · Barrow drives the coach.** The goods for Fort Rostock are on the road, and Barrow believes they are passengers. Oswin at the fort sells bandages. People you can't see no longer cost anything.
+
+**0.69 · After dark.** Not every light in the night is a torch. We’ll leave it at that.
 
 **0.68.1 · Only sand.** The two old flat stones at Moonpool are gone.
 

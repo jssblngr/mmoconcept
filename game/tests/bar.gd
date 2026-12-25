@@ -273,8 +273,34 @@ func arranged():
 	others.free()
 	# What cannot be seen is not lost.
 	bare("Fighter")
+	bar.clear(5)
 	bar.put("where",2)
 	check(bar.layout[2]=="where" and bar.key_of("stone")==6,"what is to come moves over")
+	bar.start_over()
+	# Nor when there is no empty place left for it.
+	var lent: Array = book.visits.duplicate()
+	book.visits.erase(scene.fight.archery.LOAN)
+	bar.put("where",2)
+	bar.put("torch:Left",5)
+	check(bar.coming==["stone","still"],"or waits (%s)" % [bar.coming])
+	await frames()
+	check(bar.coming.size()==2 and bar.key_of("stone")==0,"until it is theirs")
+	bare("Healer")
+	await frames()
+	check(bar.coming==["still","bow"] and bar.key_of("stone")==4 and bar.key_of("where")==3 and bar.key_of("torch:Left")==6,"and then takes the first place that looks empty (%s, %s)" % [bar.layout,bar.coming])
+	# On a full bar it doesn't push in, then or later.
+	bar.start_over()
+	bar.put("where",3)
+	bar.put("torch:Left",5)
+	check(bar.coming==["bow","still"],"both wait (%s)" % [bar.coming])
+	book.visits.append(scene.fight.archery.LOAN)
+	await frames()
+	check(bar.key_of("bow")==0 and bar.coming==["still"] and bar.layout.all(func(id): return bar.shown(id)),"no room, no change (%s)" % [bar.layout])
+	bar.clear(3)
+	await frames()
+	check(bar.layout[3]=="","nor when there is some again")
+	book.visits = lent
+	bare("Healer")
 	bar.start_over()
 
 func by_mouse():
@@ -332,6 +358,22 @@ func remembered():
 	for line in ["","sword,torch","nonsense","sword,sword,,,,,,,"]:
 		check(Bar.read(line)==Bar.FIRST,"“%s” in the file is as good as nothing" % line)
 	check(Bar.read("sword,sword,torch:Up,stone:Left,mend,wings")==["sword","","","","mend",""],"and what is unknown is an empty place")
+	# What waits is remembered too. A bar kept by 0.63 knew nothing of the newest.
+	check(Bar.later("sword,torch,where,bow,mend,places|stone",Bar.read("sword,torch,where,bow,mend,places|stone"))==["stone"],"what waits is kept")
+	check(Bar.read("sword,torch,where,bow,mend,places|stone")[5]=="places","beside the six")
+	for line in ["","sword,torch,stone,bow,mend,","sword,torch,stone,bow,mend,places","sword,torch,stone,bow,mend,|","sword,torch,stone,bow,mend,|wings,mend,,:"]:
+		check(Bar.later(line,Bar.read(line))==(["still"] if line and not "|" in line else []),"“%s” %s" % [line,Bar.later(line,Bar.read(line))])
+	bar.start_over()
+	bare("Fighter")
+	bar.put("where",2)
+	bar.put("where",5)
+	var waits: Array = bar.coming.duplicate()
+	bar.coming = []
+	bar.recall()
+	check(bar.coming==waits and not waits.is_empty(),"and read again (%s)" % [bar.coming])
+	bar.layout = kept
+	bar.coming = []
+	bar.keep()
 	# A traveller each.
 	Profile.keep(null,"bar",{"host_1_Mara":"mend,,,,,"})
 	bar.recall()

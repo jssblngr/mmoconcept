@@ -54,6 +54,8 @@ const RANKS := {
 	"Pathfinding":["ways"],
 	"Houndlore":["evasion","evasion_limit","extra_damage","extra_damage_limit"],
 	"Tidewalking":["Footwork","Renewal","Endurance","Pathfinding"],
+	# moonlight.gd
+	"Moonlight":["lasts","saves","saves_limit","reach","reach_limit"],
 }
 # The cloth somebody the game has made up may have in a colour of their own (garb.gd).
 const CLOTH := ["outer","under","third","hands","apron"]
@@ -63,7 +65,7 @@ const WEAR := {"scars":["zo_m"],"stains":["human_m","heavy_m","zo_m"],"mends":["
 # Heads the barber doesn't have (garb.gd), and the body each was made for. They bring their own hair.
 const HEADS := {"chum":"heavy_m","tibb":"child_m","three":"human_m"}
 # What a hidden teacher may ask before teaching (services.gd allowed()).
-const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks"]
+const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks","moonlit"]
 # Creature settings every kind has, and those each habit adds. The habits
 # themselves are code (encounter.gd); creatures.json explains each setting.
 const CREATURE := ["habit","shape","health","radius","hold_off","respawn","spread","xp","lesson","drops","return_speed","variants"]
@@ -937,9 +939,10 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 		out.keeper.calls[key] = c.lines(calls,key,"keeper calls",SPOKEN,places)
 	return out
 
-# The pool on the hill and the light it lends (moonlight.gd). Spoilers.
+# The pool on the hill and the light that comes off it (moonlight.gd). Spoilers.
+const THREE := ["earth","sun","moon"]
 static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","way","pool","gift"],"the file")
+	c.only(source,["about","way","pool","gift","lesson","own","cold","town"],"the file")
 	var known := section(residents,"residents")
 	var places := section(names,"places")
 	var pool: Dictionary = c.group(source,"pool","the file")
@@ -968,6 +971,37 @@ static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Di
 		out.gift[key] = c.number(gift,key,"gift",.1)
 	if out.gift.fades>out.gift.lasts or out.gift.reach>25:
 		c.say('gift: "fades" is part of "lasts", and "reach" can be 25 metres at the most.')
+	var lesson: Dictionary = c.group(source,"lesson","the file")
+	c.only(lesson,["skill","most","place"],"lesson")
+	out["lesson"] = {"skill":c.text(lesson,"skill","lesson"),"most":c.whole(lesson,"most","lesson",1),"place":{}}
+	if out.lesson.skill not in RANKS:
+		c.say('lesson: the game does not know the skill "%s".%s' % [out.lesson.skill,c.guess(out.lesson.skill,RANKS.keys())])
+	var place: Dictionary = c.group(lesson,"place","lesson")
+	c.only(place,THREE,"lesson place")
+	var whole := 0.0
+	for side in THREE:
+		out.lesson.place[side] = c.number(place,side,"lesson place",0,1)
+		whole += out.lesson.place[side]
+	if absf(whole-1.0)>.001:
+		c.say("lesson place: the three should come to 1 together.")
+	var own: Dictionary = c.group(source,"own","the file")
+	c.only(own,["from","dark","costs","reach","least","day","still","empty","dawn"],"own")
+	out["own"] = {"from":c.whole(own,"from","own",1)}
+	for key in ["dark","costs","reach","least"]:
+		out.own[key] = c.number(own,key,"own",.01,25)
+	for key in ["day","still","empty","dawn"]:
+		out.own[key] = c.fill(c.text(own,key,"own"),places,"own")
+	var cold: Dictionary = c.group(source,"cold","the file")
+	c.only(cold,["lasts","returns","feels"],"cold")
+	out["cold"] = {"lasts":c.number(cold,"lasts","cold",0,1e5),"returns":c.number(cold,"returns","cold",0),"feels":c.fill(c.text(cold,"feels","cold"),places,"cold")}
+	out["town"] = {}
+	var town: Dictionary = c.texts(source,"town","the file")
+	for id in town:
+		if residents is Dictionary and not known.has(id):
+			c.say('town: there is no resident "%s" in residents.json.%s' % [id,c.guess(id,known.keys())])
+		if town[id].length()>SPOKEN:
+			c.say('town: "%s…" is too long to be called out. Keep it under %d letters.' % [town[id].left(24),SPOKEN])
+		out.town[id] = c.fill(town[id],places,"town")
 	return out
 
 # Where things are made, and each activity's numbers (making/hands.gd). An
@@ -1108,7 +1142,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 		for key in ["fresh","done"]:
 			if not lines.has(key):
 				c.say('%s lines: "%s" is missing.' % [where,key])
-		if course.requires and not lines.has("refuse"):
+		if course.requires and not course.requires.has("moonlit") and not lines.has("refuse"):
 			c.say('%s lines: "refuse" is missing. A teacher who asks something first needs a line for when it is not met.' % where)
 		for key in lines:
 			if digits.search(lines[key]):
@@ -1190,6 +1224,10 @@ static func build_requires(c: Checker,d: Dictionary,where: String,known: Diction
 		out.trained_ranks = c.whole(r,"trained_ranks",where+" requires",1)
 		if out.trained_with not in teachers:
 			c.say('%s requires training with "%s", who is not a teacher.%s' % [where,out.trained_with,c.guess(out.trained_with,teachers.keys())])
+	if r.has("moonlit"):
+		out.moonlit = true
+		if not r.moonlit is bool or not r.moonlit:
+			c.say('%s requires: "moonlit" can only be true.' % where)
 	return out
 
 # Remarks: [ranks completed with this teacher, words], in uneven steps so the

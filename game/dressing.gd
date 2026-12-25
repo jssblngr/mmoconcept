@@ -1,6 +1,6 @@
 extends RefCounted
 
-# A bandage (0.69), the only thing in the world that mends whoever has no Healer by, and
+# A bandage (0.70), the only thing in the world that mends whoever has no Healer by, and
 # mends them slowly and by half. docs/crafting: "only at rest, and they never raise the
 # fallen". Decided where the traveller's record lives, as everything is: the server
 # online, the game solo. The numbers are a first guess and nobody has played them yet.

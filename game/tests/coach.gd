@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Barrow on the road (0.69): nothing at all while nobody is near, a day like haul.gd's
+# Barrow on the road (0.70): nothing at all while nobody is near, a day like haul.gd's
 # while somebody is, and what happens when he is stopped, bitten, raised or left there.
 const Haul = preload("res://haul.gd")
 const Coach = preload("res://coach.gd")

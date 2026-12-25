@@ -578,18 +578,20 @@ func draw_card(rect: Rect2):
 
 func draw_abilities():
 	var y := 72.0
+	# Room for one more than seven, if somebody has everything.
+	var step := 54.0 if Deeds.listed(coast,"hands").size()+Deeds.listed(coast,"deeds").size()<=7 else 47.0
 	for group in [["hands","In your hands"],["deeds","Things you can do"]]:
 		caption(group[1],LEFT,y,ACROSS)
 		y += 8
 		for id in Deeds.listed(coast,group[0]):
 			draw_ability(id,y)
-			y += 54
+			y += step
 		y += 24
 	passage("Drag one to the bar, or point at it and press 1 to 6. Drag it off the bar to clear a place.",Vector2(LEFT,HIGH-76),ACROSS,13,MUTED,2)
 	button(Rect2(LEFT+ACROSS-132,HIGH-38,132,26),"","over","As it was at first",coast.bar.layout!=coast.bar.FIRST)
 
 func draw_ability(id: String,y: float):
-	var row := Rect2(LEFT-4,y,ACROSS+8,50)
+	var row := Rect2(LEFT-4,y,ACROSS+8,47)
 	var here := source_drawn(row,id)
 	if here:
 		frame(row,Color("203630"),Color("615638"))

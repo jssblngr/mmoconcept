@@ -7,6 +7,7 @@ uniform float level = 0.;     // how far up them, 0 to 1
 uniform float strength = 1.;
 uniform float tall = 1.75;
 uniform float low = .20;      // where it begins: the water of the pool, on somebody so tall
+uniform float shared = 0.;    // while mending or giving shines on them too, which has the edges then
 uniform float rising = 0.;    // 1 while it climbs up them, when it has to be seen
 varying vec3 at;
 varying float up;
@@ -24,6 +25,7 @@ void fragment() {
 	float net = moon_net(vec2(at.x - at.z * .7, at.y + at.z * .3) * 2.6, TIME * 1.3);
 	vec3 glow = MOON_BLUE * (.16 + .42 * edge) + MOON_PALE * (.075 + .62 * edge * edge * edge + net * (.10 + .20 * edge));
 	glow += rising * (MOON_BLUE * (.30 + .55 * edge) + MOON_PALE * net * .22);
+	glow = mix(glow, (MOON_BLUE * .24 + MOON_PALE * (.05 + net * .12)) * (1. - .85 * edge * edge), shared);
 	ALBEDO = (glow * under + MOON_PALE * brim * mix(.65, 1.1, rising)) * strength;
 	ALPHA = 1.;
 }

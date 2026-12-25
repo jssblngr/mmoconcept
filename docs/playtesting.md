@@ -1405,7 +1405,7 @@ It never lit the ground, because it is laid over the picture. What was too brigh
 
 **Worked out from the weather itself.** The lagoon froze over on none of 1,008 days in three different winters, while a lake further north did on 34 to 49 days of each year.
 
-**Results.** The seven suites and `life` pass, before and after. So do `lagoon`, `moonstone`, `night`, `care`, `content`, `wire`, `weather`, `teachers`, `training`, `needs`, `ember`, `leaks`, `chunking`, `folk`, `water`, `ways`, `tiles`, `identity`, `departure`, `untraining`, `raising`, `new_stars`, `satchel`, `bar`, `system`, `display`, `character_studio`, `landmarks`, `indoors`, `muse`, `accounts`, `sharing`, `select`, `moonlight`, `shared.sh`, `online.sh` and `moon.sh`. `shared.sh` fails when three other suites run beside it, because its two clients then need longer to start than it waits. Alone it passes. `hands` fails two checks. One, the size of a busy snapshot, fails on `main` in the same way. The other, the time a busy scene takes, fails only on a busy computer.
+**Results.** The seven suites and `life` pass, before and after. So do `lagoon`, `moonstone`, `night`, `care`, `content`, `wire`, `weather`, `teachers`, `training`, `needs`, `ember`, `leaks`, `chunking`, `folk`, `water`, `ways`, `tiles`, `identity`, `departure`, `untraining`, `raising`, `new_stars`, `satchel`, `bar`, `system`, `display`, `character_studio`, `landmarks`, `indoors`, `muse`, `accounts`, `sharing`, `select`, `moonlight`, `shared.sh`, `online.sh` and `moon.sh`. `shared.sh` fails when three other suites run beside it, because its two clients then need longer to start than it waits. Alone it passes. `hands` fails two checks. One, the size of a busy snapshot, fails on `main` in the same way. The other, the time a busy scene takes, passes or fails by chance on this computer: eight runs one after another gave anything from −306 to 1,089 millionths of a second, on `main` and on 0.62 as well as here.
 
 **Expectations changed on purpose.** `folk` no longer has the news about the way over, and `water` finds the rocks where it found the bar.
 
@@ -1422,6 +1422,33 @@ It never lit the ground, because it is laid over the picture. What was too brigh
 **Joined to `main` on top of 0.63.0 and the bar,** with [where you have walked](#a-wisps-speed-and-where-you-have-walked): 28 runs of the way and the pool, then 13 with the walks as well, 0 failures on Linux.
 
 **`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. *From reading Godot's code by memory: the renderers that draw do allow it.*
+
+### Pip’s lesson, and a light of their own
+
+**Spoilers.** [The lesson](teachers.md#pips-lesson) · [The light](teachers.md#a-light-of-their-own) · [How it works](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both)
+
+**Change.** Pip teaches whoever has been in the pool. The tenth lesson puts a light of their own on the sixth place of the bar. It takes Spirit and leaves them cold for ten minutes. Version 0.70.0, protocol 60 and archive 19 on the branch `claude/lore-moon`, because an older game doesn’t know the lesson.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/moonlight.gd` | 840 checks now, in 100 seconds. **The lesson:** nothing of it before the pool, to a changed client either; anybody may take it; four at a time; each of nine ranks by itself; no line that hints at more. **The light:** nothing of it with nine ranks, there with ten; what it takes, to a tenth of a point; the cold, that it never adds up, passes only while they are here and is kept through signing out, falling and unpicking; by day, under the ground, on top of the pool’s, without Spirit; nonsense from a client; what ten people who all have it cost; the four in town; the bar and the key in solo play |
+| `tests/bar.gd` | What was pushed off its place while nobody could see it takes the first free one on the day it is theirs, doesn’t push onto a full bar, and is remembered. Bars kept by 0.63 |
+| `sh tools/moon.sh` | At its end the server gives one of the two real clients ten lessons. They light their own with the key, the other sees it and asks for one without getting it, and the first puts it out again |
+
+**Measured.** Ten people who stand together and all have it make a snapshot of 1,102 bytes, and 1,082 without it. How much of a night each kind of traveller has light for was run through the game’s own rules: [the table](teachers.md#a-light-of-their-own). At a quarter of a point of Spirit a second in the cold, a Fighter with ten lessons had 39 % of a night. The aim is a third, so it is a fifth of a point.
+
+**Results,** on the branch joined with 0.67.0 and the pool as it is since the creator’s first try. 0 failures in 56 runs: the seven suites and `life`, all those named [above](#the-way-over-the-lagoon-and-the-pool-on-the-hill), and `walks`, `splash`, `cast`, `mayor`, `tibb`, `haul`, `guise`, `archery`, `first_ranks`, `thunder` and `lighthouse`. `shared.sh`, `online.sh` and `moon.sh` ran one after another with nothing beside them. `group` and `hands` were last run before the joining with 0.64.0: `group` passed, and `hands` failed the two checks explained there.
+
+**Joined with 0.68.0.** 60 runs, 0 failures: the seven suites and `life`, all the others named here, `giving`, `kindling`, `group`, `select`, and `moon.sh`, `ember.sh`, `shared.sh` and `online.sh` one after another. `hands` fails its two checks as before. `chunking`, `wire` and `select` ran again with protocol 60. After the joining of 0.68.1: `lagoon`, `moonstone`, `chunking`, `content`, `tiles`, `wire`, `night`, `moonlight`, `water`, `landmarks`, `route`, `combat`, `traveler`, `settlement`, `folk`, `moon.sh` and `shared.sh`, 0 failures.
+
+- **Old saves** go through archive 18 first (`wardrobe.gd melt`) and then through this one. `kindling` checks that with saves of 0.62.
+- **The night, measured again** with what a Healer can learn now. A Fighter with ten lessons has light for 30 to 34 % as before, since it is the cold that counts and not how fast Spirit comes back otherwise.
+- **What shines on somebody** (`tests/moonlight.gd`, 840 checks). Until then mending hid the moonlight, and a check expected that. Now it demands both, in whatever order they come and go, giving of oneself as well, and a pale face beneath them.
+- **Looked at in renders,** close by and at play zoom ([them](art/moonlight/both.jpg)). Simply added up, gold and blue were pink. With the blue made strong enough to hold its own, people looked painted, and nobody saw that a face was pale.
+
+**Looked at in real renders** (software drawing, not the Mac): the light on the hill and in town with the interface about it, the pale Spirit bar, and the Abilities page with all eight things on it.
+
+**Guessed:** ten minutes of cold, eight metres, and whether anybody wants to pay that. **Nothing was tried on a Mac.**
 
 ## A wisp's speed, and where you have walked
 

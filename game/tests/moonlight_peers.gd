@@ -2,11 +2,13 @@
 # play: a real server and two real clients (tools/moon.sh). Mara walks over the
 # water by night, up the hill and into the pool, and stands still.
 # Thorn stands by with a torch at first, puts it out, and sees all of it. Then
-# Mara signs out with the light on her and comes back. Each goes only by what
-# their own client is told.
+# Mara signs out with the light on her and comes back. Last, the server gives her
+# ten lessons, and she lights her own. Each goes only by what their own client is
+# told.
 extends SceneTree
 
 const Moonlight = preload("res://moonlight.gd")
+const Training = preload("res://training.gd")
 const Places = preload("res://tests/places.gd")
 const SHORE := Vector2(1440,5998.5)
 const ISLET := Vector2(1440,6041.5)
@@ -143,11 +145,37 @@ func thorn():
 	await until(func(): return not net.others.has("Mara"),"they are gone",1800)
 	await until(func(): return other.call() and other.call().moon and other.call().moon.level>0,"and come back with it still on them",3600)
 	mark("seen again")
+	await until(func(): return seen("own") and other.call().moon.level>=1.0 and absf(other.call().moon.reach-Moonlight.OWN.reach)<.06,"a light of their own, eight metres of it",3600)
+	check(coast.moonlit(other.call().point+Vector2(1,1)),"which is moonlight like the pool’s")
+	# Asking for one doesn't give one.
+	net.send("light","","on")
+	for i in 90:
+		net.play(Vector2.ZERO,1./60)
+		await physics_frame
+	check(mine()==0.0 and not coast.book.own_light() and not said(Moonlight.COLD.feels),"asking brings nobody one, nor the cold")
+	mark("own seen")
+	await until(func(): return other.call().moon.level<=0.0,"and out it goes",1800)
+	mark("dark seen")
 
 func back():
 	await until(func(): return mine()==1.0,"it is still there")
 	check(not said(Moonlight.POOL.given),"and is not given twice")
+	check(not coast.book.own_light() and not coast.bar.shown("still"),"nothing tells of more")
 	await until(func(): return seen("seen again"),"until the other has seen it")
+	await until(func(): return seen("taught") and coast.book.own_light(),"ten lessons",1800)
+	await until(func(): return mine()==0.0,"with none of the pool’s left",600)
+	check(coast.bar.shown("still") and not coast.book.lit_up(),"it is on the sixth key")
+	coast.bar.number(6,false)
+	await until(func(): return coast.book.lit_up() and mine()==1.0,"which lights it",600)
+	await until(func(): return said(Moonlight.COLD.feels) and coast.fight.player.cold,"and it is cold",300)
+	var had: float = coast.fight.player.spirit
+	mark("own")
+	await until(func(): return seen("own seen"),"until the other has seen it")
+	check(coast.fight.player.spirit<had-1 and coast.hud.lender==coast.book.own_light(),"their own client sees Spirit go (%.1f, %.1f)" % [had,coast.fight.player.spirit])
+	coast.bar.number(6,false)
+	await until(func(): return not coast.book.lit_up() and mine()==0.0,"and the same key puts it out",600)
+	check(coast.fight.player.cold,"it stays cold")
+	await until(func(): return seen("dark seen"),"until the other has seen that")
 
 func serve():
 	var w = net.world
@@ -163,6 +191,21 @@ func serve():
 	var kept: float = JSON.parse_string(FileAccess.get_file_as_string(w.path_for("Mara"))).moon.left
 	await until(func(): return seen("Mara again"),"and in again",3600)
 	check(absf(w.people.Mara.book.moon.left-kept)<3,"with what was left (%.0f s, %.0f s)" % [kept,w.people.Mara.book.moon.left])
+	await until(func(): return seen("seen again"),"seen",3600)
+	m = w.people.Mara
+	var skill: String = Moonlight.LESSON.skill
+	m.book.moon.left = 0.0
+	m.book.lessons[skill] = Training.threshold(10)
+	m.book.materials[skill] = 10
+	m.book.starts[skill] = 6
+	m.book.practice += m.book.lessons[skill]
+	m.book.apply_training()
+	m.fight.player.spirit = m.fight.player.spirit_max
+	m.changed = true
+	mark("taught")
+	await until(func(): return seen("own") and m.book.moon.on,"their own",3600)
+	await until(func(): return seen("dark seen") and not m.book.moon.on and m.book.moon.cold>590,"out again, and cold",3600)
+	check(not t.book.moon.on and t.book.moon.cold==0.0,"nobody else")
 	await until(func(): return seen("Mara back") and seen("Thorn done"),"both are done",3600)
 
 func put(g,at: Vector2):

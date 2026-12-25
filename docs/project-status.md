@@ -1,10 +1,10 @@
-# The Clearing · POC 0.69.0
+# The Clearing · POC 0.70.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.69 · Barrow drives the coach, and an empty place costs nothing · 25 December
+## 0.70 · Barrow drives the coach, and an empty place costs nothing · 25 December
 
-**On a branch, not on `main` yet.** Built and tested on Linux, not yet tried on a Mac. Version `0.69.0`, protocol 59, archive 18 and tile check `b135a052c048` as before. **Host and players update together.** Saves are untouched. The server keeps one new file, `coach.json`.
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.70.0`, protocol 60, archive 19 and tile check `b135a052c048` as before. **Host and players update together.** Saves are untouched. The server keeps one new file, `coach.json`.
 
 ![Barrow on the road, in the evening at the fort, and lying where he fell](art/frontier/barrow.jpg)
 
@@ -22,6 +22,12 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 5. As a Healer, if you find Barrow lying in the road, press into him.
 
 **Not solved:** somebody who plays alone and isn't a Healer can't get him up again. [What is proposed](decisions.md#24-december--the-supply-road)
+
+## 0.69 · After dark · 25 December
+
+**On `main` since 25 December.** The creator leaves it to the lore session to merge what it has read and tested. Built and tested on Linux, not yet tried on a Mac. Version `0.69.0`, protocol 59, archive 19, tile check `b135a052c048` as before. **Host and players update together.** Once 0.69 has saved a traveller, older versions can’t open them.
+
+What it is, the pictures and the Mac playtest route are on the [spoiler page](teachers.md#a-light-of-their-own), and no page a player reads says more than that not every light is a torch. [Checks](playtesting.md)
 
 ## 0.68.1 · Only sand · 25 December
 
@@ -93,7 +99,7 @@ The creator crossed the lagoon and talked to Pip, and what they found there didn
 4. Find Tibb and follow him a while.
 5. **F9**, *Chum's Toll, at the bar*. Look at Tolliver. Run back towards Pebblewick as far as the halfway house, then on from the toll to the fort. Is the road wide enough, or too wide?
 
-**Not in it:** Barrow and his cart, and bodies made only when somebody comes near. Both came with 0.69.
+**Not in it:** Barrow and his cart, and bodies made only when somebody comes near. Both came with 0.70.
 
 ## 0.66 · Gawky and the bar · 24 December
 

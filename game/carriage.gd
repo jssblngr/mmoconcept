@@ -1,6 +1,6 @@
 extends Node3D
 
-# Barrow's coach (0.69): the village's cart, but going somewhere. Only a picture. Where he is,
+# Barrow's coach (0.70): the village's cart, but going somewhere. Only a picture. Where he is,
 # which way he looks and whether he walks or lies there comes from coach.gd, here or on the
 # server; everything about the coach follows from that and from the clock (haul.gd), so nothing
 # is ever sent for it. It is made and put away with his figure (neighbors.gd).

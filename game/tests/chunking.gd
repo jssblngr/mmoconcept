@@ -40,8 +40,8 @@ func lazy_boot():
 	check(map.tile_keys.size()==951,"951 authored tiles, 17 of them underground, indexed (%d)" % map.tile_keys.size())
 	check(map.tiles.is_empty(),"zero tile bodies loaded before first query (%d)" % map.tiles.size())
 	check(map.digest.length()==64 and Protocol.map_digest()==map.digest,"digest matches index")
-	check(Protocol.PROTOCOL==59,"protocol 59")
-	check(Protocol.version()=="0.69.0","version 0.69.0")
+	check(Protocol.PROTOCOL==60,"protocol 60")
+	check(Protocol.version()=="0.70.0","version 0.70.0")
 
 func server_chunk_lifecycle():
 	Map.reread()
@@ -151,7 +151,7 @@ func migration_v10_to_v11():
 	# Rewrite saved file as a 0.41 (version 10) save standing in old Tallowquay (300, 608).
 	var file := ProjectSettings.globalize_path(path+"Maren.json")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path+"Maren.json"))
-	check(saved.version==18.0,"new saves are archive version 18")
+	check(saved.version==19.0,"new saves are archive version 19")
 	saved.version = 10.0
 	# Nobody had hands to hold things in then, or a torch.
 	preload("res://tests/places.gd").before_hands(saved)
