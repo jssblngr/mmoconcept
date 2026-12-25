@@ -2,8 +2,6 @@ extends RefCounted
 
 const REACH := .92
 const WINDUP := .38
-static var SELF_RATE: float = Training.MENDING.own
-static var SELF_SPIRIT_PER_HP: float = Training.MENDING.own_spends
 const HEALTH_PER_HP := .1
 const Training = preload("res://training.gd")
 # 0.40: how deep a fall can be raised comes from teachers.json "raising".
@@ -389,8 +387,8 @@ func mend_self(f,dt: float):
 	# Double the ally toll only during overlap. A partial last tick can
 	# end either stream early. A raise has its own fixed cost.
 	var ally_rate: float = p.ally_rate*p.ember
-	var self_rate: float = SELF_RATE*p.self_speed*p.ember
-	var per_hp: float = SELF_SPIRIT_PER_HP/p.ember
+	var self_rate: float = p.self_rate*p.self_speed*p.ember
+	var per_hp: float = p.self_cost/p.ember
 	var overlap := 0.0 if raised else last_amount/ally_rate
 	var extra_rate := ally_rate*HEALTH_PER_HP
 	var seconds := minf(dt,p.spirit/(self_rate*per_hp))

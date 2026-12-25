@@ -73,10 +73,12 @@
 		"learned": "You learn by mending them."
 	},
 	"ember": {
-		"about": "How bright somebody's ember burns (coal.gd). It goes by what they have learned: the part of it that is healing, to the power of power. The lessons in halves count half for fighting and half for healing, and what belongs to no path (Endurance, Fitness) counts for neither. So a Healer who learns no fighting burns as bright as can be, and a Fighter hardly at all until they learn Tending. A dim ember mends slower and gives as much less for the same Spirit. Below raises_from it raises nobody, and a Fighter's never raises more than a light fall. faint: the log line for somebody who tries to mend with an ember that gives nothing yet; low: for somebody who tries to raise with one too dim for it.",
+		"about": "How bright somebody's ember burns (coal.gd). It goes by what they have learned: the part of it that is healing, to the power of power. The lessons in halves count half for fighting and half for healing, and what belongs to no path (Endurance, Fitness) counts for neither. So a Healer who learns no fighting burns as bright as can be, and a Fighter hardly at all until they learn Tending. A dim ember mends slower and gives as much less for the same Spirit. Only a Healer's Spirit comes back quicker for what they have learned (Flow): anybody else's returns as spirit says, however much Tending they have, and their own wounds mend at own Health a second for own_spends Spirit each, where a Healer has the numbers in mending. Together these keep three Fighters with embers behind two and a Healer (docs/teachers.md); change them only with that measured again. Below raises_from it raises nobody, and a Fighter's never raises more than a light fall. faint: the log line for somebody who tries to mend with an ember that gives nothing yet; low: for somebody who tries to raise with one too dim for it.",
 		"power": 0.8,
 		"raises_from": 0.3333,
 		"halves": ["Watch", "Tending"],
+		"own": 1.6,
+		"own_spends": 1.5,
 		"faint": "There’s hardly any warmth in it yet. Sella may know who could help.",
 		"low": "It burns too low to lift anybody."
 	},
@@ -190,6 +192,8 @@
 				[30, "They’ll tell you to pick one, up the road and down it. I’ve had both ends in here. They both want tea."]
 			],
 			"lines": {
+				"asks_alone": "What good is it to me, by myself?",
+				"alone": "It’s no use to you on your own. That’s rather the point of it.",
 				"gives": "Sit down, then. It isn’t lessons. You’ll just find you can do more afterwards. Press L when you’ve a mind to.",
 				"fresh": "That’s that lot gone. There’s always more in the pot.",
 				"done": "You’ve had the lot. Stay anyway."

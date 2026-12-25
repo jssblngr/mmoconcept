@@ -96,7 +96,7 @@ func run():
 		if spent[key] is float or spent[key] is int:
 			numbers.append(key)
 	check(numbers.is_empty(),"no other numbers (%s)" % [numbers])
-	check(spent.stats.keys().size()==5 and spent.stats.has_all(["capacity","swing_cost","shot_cost","spirit_max","quick"]),"only bar maxima, what a swing and a shot cost, and the pace of a bow")
+	check(spent.stats.keys().size()==6 and spent.stats.has_all(["capacity","swing_cost","shot_cost","spirit_max","quick","ember"]),"only bar maxima, what a swing and a shot cost, the pace of a bow and how bright an ember burns")
 
 	# The client restores the view and holds no experience.
 	var client := Book.new()

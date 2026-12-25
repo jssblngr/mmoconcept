@@ -1142,7 +1142,9 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 		course["requires"] = build_requires(c,d,where,known,teachers)
 		course["remarks"] = build_remarks(c,d,where)
 		var lines: Dictionary = c.texts(d,"lines",where)
-		c.only(lines,["gives","fresh","done","refuse"],where+" lines")
+		c.only(lines,["gives","fresh","done","refuse","asks_alone","alone"],where+" lines")
+		if lines.has("alone")!=lines.has("asks_alone"):
+			c.say('%s lines: "asks_alone" is what a Fighter with an ember asks, and "alone" the answer. It needs both or neither.' % where)
 		for key in ["fresh","done"]:
 			if not lines.has(key):
 				c.say('%s lines: "%s" is missing.' % [where,key])
@@ -1318,8 +1320,9 @@ static func build_giving(c: Checker,source: Dictionary) -> Dictionary:
 # How bright an ember burns by what somebody has learned (training.gd bright).
 static func build_brightness(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"ember","the file")
-	c.only(d,["about","power","raises_from","halves","faint","low"],"ember")
-	var out := {"power":c.number(d,"power","ember",0.1,10.0),"raises_from":c.number(d,"raises_from","ember",0.0,1.0),"halves":[]}
+	c.only(d,["about","power","raises_from","halves","own","own_spends","faint","low"],"ember")
+	var out := {"power":c.number(d,"power","ember",0.1,10.0),"raises_from":c.number(d,"raises_from","ember",0.0,1.0),"halves":[],
+		"own":c.number(d,"own","ember",0.01,100.0),"own_spends":c.number(d,"own_spends","ember",0.01,100.0)}
 	for skill in d.get("halves") if d.get("halves") is Array else []:
 		if not skill is String or skill not in RANKS:
 			c.say('ember halves: the game does not know the skill "%s".%s' % [skill,c.guess(str(skill),RANKS.keys())])

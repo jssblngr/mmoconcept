@@ -427,6 +427,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.message = told.message
 			if told.log:
 				fight.log_event(told.log)
+	elif key=="alone" and book.profession=="Fighter" and book.has_ember() and Training.COURSES.get(id,{}).get("lines",{}).has("alone"):
+		result.message = Training.COURSES[id].lines.alone
 	elif key=="later":
 		result.message = "No hurry. Bram will teach you either way."
 	elif id=="ash" and key==Residents.ERRAND_TOPIC:

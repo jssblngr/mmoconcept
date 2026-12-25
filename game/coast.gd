@@ -2280,7 +2280,7 @@ func down_here() -> String:
 	var man: Dictionary = Residents.PEOPLE[Coach.ID]
 	if not man.fallen or motion.storey!=0 or motion.point.distance_to(man.place)>4.0:
 		return ""
-	return "Press into Barrow to raise him" if hud.healer else "Barrow is down. A Healer could raise him."
+	return "Press into Barrow to raise him" if hud.healer and hud.raises else "Barrow is down. A Healer could raise him."
 
 func threatened() -> bool:
 	return motion.storey==0 and fight.roster.list.any(func(s): return s.health>0 and s.alert and s.definition.bites and motion.point.distance_to(s.point)<(8 if net else 40))

@@ -221,6 +221,8 @@ func groups() -> Array:
 		out.append(["Decide" if acts.size()>1 else "Do",acts])
 	if lessons:
 		out.append([course.get("calls","Training"),lessons])
+	if book.profession=="Fighter" and book.has_ember() and course and course.lines.has("alone"):
+		asks.append(row("plain","alone",course.lines.asks_alone,"stone"))
 	if speaker==book.Training.CHAMPION.resident and book.profession=="Traveller" and business.is_empty():
 		out.append(["Choose a path",[row("plain","Fighter","Tell me about the Fighter","Fighter")]])
 	if speaker=="care" and business.is_empty():

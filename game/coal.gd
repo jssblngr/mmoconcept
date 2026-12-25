@@ -67,12 +67,16 @@ static func light(book):
 		book.show_stone(true)
 		book.apply_training()
 
-# What Sella says to a Fighter who has one, the first time she sees them in a while.
+# What Sella says to a Fighter who has one: once while it is small, and once when
+# it has grown.
 static func shown_sella(book) -> String:
-	if book.profession!="Fighter" or not book.has_ember() or book.dark or book.heard.has("care/ember"):
+	if book.profession!="Fighter" or not book.has_ember() or book.dark:
 		return ""
-	book.heard["care/ember"] = ["seen"]
-	return DATA.sella.grow if book.ember()<BRIGHT else DATA.sella.grown
+	var now := "grow" if book.ember()<BRIGHT else "grown"
+	if now in book.heard.get("care/ember",[]):
+		return ""
+	book.heard["care/ember"] = book.heard.get("care/ember",[])+[now]
+	return DATA.sella[now]
 
 # As bright as this, it does somebody credit.
 const BRIGHT := .4
