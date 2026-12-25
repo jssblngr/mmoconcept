@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.77.0. The server uses protocol 67 and should report tile check `59afa3c37ae7`. Existing saves still work and are kept as archive 23 from then on, so **back up world-data first**: 0.75 and earlier cannot read a traveler saved by 0.76. Keep your world-data folder when updating.
+Update players and host together to 0.79.0. The server uses protocol 69 and should report tile check `59afa3c37ae7`. Existing saves still work and are kept as archive 23 from then on, so **back up world-data first**: 0.75 and earlier cannot read a traveler saved by 0.76. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -320,6 +320,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.79.0 build uses protocol 69 and still traveler archive 23, so the server and every player must update together. The land and the saves are as they were. Up to 100 `max_players` nothing needs setting up. If yours is higher, the server now uses [more than one port](#more-than-100-people), and you have to open them.
 
 The 0.77.0 build uses protocol 67 and still traveler archive 23, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.76 refuses a traveler who carries one of the four new things creatures leave behind. The land is as it was, with nearly twice as many creatures on it. In our tests the server needed about 130 MB more memory for them, and about 5% more of its processor with sixty people on. Nothing needs setting up.
 

@@ -1501,7 +1501,7 @@ They are gone from today's files. The Git history still has them.
 
 **Creator direction.** "have it do a strong optimization run of the current game: first to prepare for exponential server load, and also for client performance if able. There maybe never be more than 5 players on this game, but we should prepare for whatever the world and gameplay systems can handle - several hundred or 1000 per server potentially? I'd prefer this was one server but we need contigency because, well, you never know."
 
-**On the branch `claude/many-hundreds`, not on `main`.** [What it holds](playtesting.md#room-for-many-hundreds) · [How it works](multiplayer.md#what-each-player-receives)
+**On `main` since 25 December as 0.79.0,** at the creator's word: "Merge to main now". [What it holds](playtesting.md#room-for-many-hundreds) · [How it works](multiplayer.md#what-each-player-receives)
 
 **Chosen by engineering.** Rules, numbers, what is saved and who is seen are as they were.
 
@@ -1534,7 +1534,6 @@ They are gone from today's files. The Git history still has them.
 
 **Open, for the creator.**
 
-- **Whether this goes to `main`.** It changes the protocol, so host and players update together.
 - **`max_players` stays at 24 by default** until a Mac has shown a crowd.
 - **What to do when it is full.** Today the 25th is turned away with a message. A waiting line would be the kinder answer.
 - **Saving while walking,** open since [0.76.1](#25-december--more-people-at-once), has gone away: saves no longer hold up anybody.

@@ -850,9 +850,9 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 
 **Not on the wire.** What somebody wears at the neck is told to nobody else, since no body can show it yet. `put_row` in [protocol.gd](../game/protocol.gd) has one free bit left, the highest of the boots byte, which could say that one more byte follows.
 
-## Many hundreds
+## 0.79 · Many hundreds
 
-*On its branch, not on `main`. [What it holds](playtesting.md#room-for-many-hundreds), [what each player receives, doors and saving](multiplayer.md#what-each-player-receives), [choices](decisions.md#25-december--many-hundreds).*
+*[What it holds](playtesting.md#room-for-many-hundreds), [what each player receives, doors and saving](multiplayer.md#what-each-player-receives), [choices](decisions.md#25-december--many-hundreds).*
 
 **The step visits nobody for nothing.** `World.Guest` keeps in fields of its own what a step finds out early about each traveller: where they are, whether they have a creature before them, heal or rest. The loops after that skip whoever has nothing to do with them. In GDScript a class's own fields are many times quicker than going through another object, which is why `walk`, `told_to` and `note` are methods of `Guest`.
 

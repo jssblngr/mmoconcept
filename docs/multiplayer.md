@@ -80,7 +80,7 @@ A door is a UDP port with a thread of its own ([door.gd](../game/server/door.gd)
 
 ## Saving
 
-The [archive format](technical-architecture.md#local-persistence) is unchanged, with an owner id added. Characters are saved every 0.25 s while changed, not all on the same step, and at once on significant events. Since the work for many hundreds they are written by a thread of its own ([scribe.gd](../game/server/scribe.gd)). The world hands it the whole traveller as they stand and goes on. If two saves of one traveller wait, only the newer is written. A clean stop, a backup, leaving and any reading back wait until the thread is done. A crash loses what was still waiting, some thousandths of a second as a rule. `status` says how many wait.
+The [archive format](technical-architecture.md#local-persistence) is unchanged, with an owner id added. Characters are saved every 0.25 s while changed, not all on the same step, and at once on significant events. Since 0.79 they are written by a thread of its own ([scribe.gd](../game/server/scribe.gd)). The world hands it the whole traveller as they stand and goes on. If two saves of one traveller wait, only the newer is written. A clean stop, a backup, leaving and any reading back wait until the thread is done. A crash loses what was still waiting, some thousandths of a second as a rule. `status` says how many wait.
 
 Accounts and invitations write through the same verified temporary-file, rename and fallback scheme. A write is confirmed by reading back its length before the old copy rotates, so a full disk cannot replace a good file with an empty one. A lock file stops two servers sharing one world. Backups run at start, at a clean stop and every 6 hours, and each is verified before old ones are pruned.
 

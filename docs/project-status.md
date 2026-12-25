@@ -1,10 +1,10 @@
-# The Clearing · POC 0.77.0
+# The Clearing · POC 0.79.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## On a branch · Many hundreds · 25 December
+## 0.79 · Many hundreds · 25 December
 
-**Not on `main`.** Branch `claude/many-hundreds`, waiting for the creator's word. Built and tested on Linux, not yet tried on a Mac. Protocol 68, archive 23 and tile check as in 0.77. It takes the next free version when it is merged, and **host and players update together.** Saves are untouched.
+**On `main` since 25 December, at the creator's word:** "Merge to main now". Built and tested on Linux, not yet tried on a Mac. Version `0.79.0`, protocol 69, archive 23 and tile check `59afa3c37ae7` as before. **Host and players update together.** Saves are untouched. 0.78 is left out: an unfinished branch already calls itself that.
 
 **Creator direction.** "have it do a strong optimization run of the current game: first to prepare for exponential server load, and also for client performance if able." Several hundred on one server, or a thousand.
 
@@ -16,14 +16,14 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **`max_players` is still 24 by default.**
 
 **Mac playtest route (about 10 minutes).**
-1. In GitHub Desktop switch to the branch `claude/many-hundreds` and let the import finish.
+1. In GitHub Desktop pull `main`, open Godot once and let the import finish.
 2. Double-click **Crowd Kettlewick.command** and press Return for 60 others. Walk through them, zoom out and in, and read the frame rate at the top. Nobody there is real and nothing is kept.
 3. Close it and try 100, then 30.
 4. Double-click **Kettlewick.command** and play as two for a while. Nothing should feel different.
 
 *To judge:* is it smooth with 30, 60 and 100? Do those further off look right when they walk and turn? Would you raise `max_players`, and to what?
 
-[Measurements](playtesting.md#room-for-many-hundreds) · [Decisions waiting](decisions.md#25-december--many-hundreds) · [How it works](technical-architecture.md#many-hundreds)
+[Measurements](playtesting.md#room-for-many-hundreds) · [Decisions waiting](decisions.md#25-december--many-hundreds) · [How it works](technical-architecture.md#079--many-hundreds)
 
 ## 0.77 · Danger · 25 December
 

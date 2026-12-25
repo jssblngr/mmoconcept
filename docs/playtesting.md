@@ -2721,7 +2721,7 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 
 ## Room for many hundreds
 
-**On the branch `claude/many-hundreds`.** Linux, Godot 4.7.2, 25 December 2026, a cloud computer with four 2.1 GHz Xeon cores whose speed swings by up to half.
+**0.79.0,** measured on its branch before it went to `main`. Linux, Godot 4.7.2, 25 December 2026, a cloud computer with four 2.1 GHz Xeon cores whose speed swings by up to half.
 
 **An exported server with real encrypted clients on the same computer.** They steer 60 times a second. `mixed` is three in ten in town, half of them walking, and the rest in parties of five who hunt, heal each other, fall and come back. `crowd` is everybody in one square, half of them walking. A step may take 16.7 ms.
 
