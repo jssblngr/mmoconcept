@@ -119,7 +119,7 @@ def name(word):
 
 
 def write():
-    out = ["# Every item", "", "*Written by `python3 tools/items.py` from [catalogue.json](catalogue.json). Change that file, not this page. Design, 25 December 2026. **Spoilers.** [What to decide, and why](items.md) · [Weapons](weapons.md) · [Creatures with names](named.md)*", "",
+    out = ["# Every item", "", "*Written by `python3 tools/items.py` from [catalogue.json](catalogue.json). Change that file, not this page. Design, 25 December 2026. **Spoilers.** [Slots, bags and what is decided](items.md) · [Weapons](weapons.md) · [Creatures with names](named.md)*", "",
            "**Built** marks what the game has today. Everything else is proposed. Clothing and armour have a session of their own.", "",
            "*Work* is all the minutes behind one of a thing, gathering included, by the cheapest way. *Guilds* counts every guild with a hand in it. A fraction is something that lasts several rounds: a cask does ten.", "",
            "## Raw goods", ""]

@@ -4,7 +4,7 @@
 
 | Page | What it holds |
 | --- | --- |
-| **This page** | Slots, bags, the chest, how things are obtained, what gets used up, what to decide |
+| **This page** | Slots, bags, the chest, how things are obtained, what gets used up, what is decided |
 | [Weapons](weapons.md) | Thirteen weapons, darts and arrows |
 | [Creatures with names](named.md) | The rare drops, and the eight necklaces and eight rings made from them |
 | [Every item](catalogue.md) | All 81 raw goods and 126 made things, with recipes and work. Generated and checked |
@@ -15,7 +15,7 @@ This goes further than [materials](materials.md) and [finished goods](goods.md):
 
 1. **Twelve places on you,** where today there are eight. Two of the new ones hold a weapon ready, the others are a necklace and one ring (*all four decided*). No earrings, no bracelets, no second ring.
 2. **Bags stay as they are:** 8, 14 and 20 spaces. One more at 26, and that's the end. Twice as many goods fit in each space.
-3. **Yes to a storage container: one sea chest,** which came off the Marigold with you. It stands in one place, and moving it means putting it on Barrow's coach.
+3. **Yes to a storage container: one sea chest,** which came off the Marigold with you (*decided*). It stands in one place, and moving it means putting it on Barrow's coach.
 4. **A creature gives only what it's made of,** or what it could have swallowed, worn or hoarded. Everything else comes from a person.
 5. **Rare drops are parts, not finished things.** Your healer's amulet starts as a warm stone out of a very old mossback. 1% turned out to be exactly the right size, and two such pieces as many as anybody should wear. [Why](named.md#what-1-is-worth)
 6. **Nothing you swallow mends you in a fight.** Food, tea and bandages are for afterwards. That's what keeps healers needed.
@@ -70,7 +70,7 @@ This goes further than [materials](materials.md) and [finished goods](goods.md):
 
 ## The sea chest
 
-*You came on a ship. Of course there was a chest.*
+*You came on a ship. Of course there was a chest. **One chest in one place, moved by coach: decided by the creator, 25 December.** The numbers are proposed.*
 
 - **40 spaces,** one for each traveller. A joiner can make a bound one of 60.
 - **It stands in the Copper Kettle.** Orris minds it, and minds it being there: "It's in the way. It's been in the way since you got here. Leave it."
@@ -176,13 +176,17 @@ In minutes of work by others. [The aim](trade.md#a-first-budget) was ten at most
 
 Nothing on this list replaces what came before. The dagger is still at the hip of somebody with 2,000 ranks, if they like daggers.
 
-## To decide
+## What the creator decided
 
-*Decided by the creator on 25 December:* a necklace and one ring, in place of the two charms I had first (neck and belt). Two weapons ready, and a third in the satchel that needs a quiet moment. Rare parts, and what is made from them, can be sold. And Fort Rostock gets [an auction house](trade.md#the-auction-house) at some point.
+*25 December 2026.*
 
-| | Question | I'd say |
-| --- | --- | --- |
-| 1 | **One chest in one place,** moved by coach? | Yes, and watch whether people make a traveller to store things |
+- **A necklace and one ring,** in place of the two charms I had first (neck and belt).
+- **Two weapons ready,** at the hip and on the back. A third in the satchel needs a quiet moment.
+- **One sea chest in one place,** moved by coach. No storage in every town.
+- **Rare parts can be sold,** and so can what is made from them.
+- **Fort Rostock gets [an auction house](trade.md#the-auction-house)** at some point. That's a session of its own.
+
+Everything else on these pages is still a proposal: every number, name, recipe and habit.
 
 ## What I would challenge
 
