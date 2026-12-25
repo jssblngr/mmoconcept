@@ -293,7 +293,7 @@ Solo, about five minutes.
 4. Light it and keep it until it goes out. Then try at once to light it again.
 5. Walk through town with it: the tavern, the yard, the lane.
 
-**For gold, red and blue together,** as a Healer: get the pool’s light, walk out, take the ember in hand and press **Shift+F10**. A helper stands there badly hurt, and your Spirit is out. Press into them, let go, and press again: red and blue. Rest a little and press once more: gold and blue.
+**For gold, red and blue together,** as a Healer: get the pool’s light, walk out, take the ember in hand and press **Shift+F10**. A helper stands there badly hurt, and your Spirit is out. Press into them, let go, and press again: red and blue. Rest for a quarter of a minute and press once more: gold and blue, for a second or two.
 
 **To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Are forty seconds too long, are two minutes of light too short? Is their own light worth the cold? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
 
