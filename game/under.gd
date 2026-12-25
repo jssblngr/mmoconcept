@@ -39,7 +39,7 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 	if head and made(body) and (off&1 or head.has_meta("whole")):
 		if not head.has_meta("whole"):
 			head.set_meta("whole",head.mesh)
-		head.mesh = shortened(body,face,head.get_meta("whole")) if off&1 else head.get_meta("whole")
+		head.mesh = shortened(body,face,head.get_meta("whole"),seat(skeleton,head.skin)) if off&1 else head.get_meta("whole")
 	var under: MeshInstance3D = skeleton.get_node_or_null("Under")
 	if under:
 		under.material_override = paint.call()
@@ -84,8 +84,9 @@ static func kept(key: Array) -> ArrayMesh:
 	var was: WeakRef = _cut.get(key)
 	return was.get_ref() if was else null
 
-# Where the neck ends, all round: x, z and wide are its middle and size, level and slope the line
-# it is cut along, and faces how far it is let out in each direction to close on each face.
+# The line the neck meets a head along, every five degrees from the back round (tools/looks/under_neck.py):
+# line is how high, reach how far out a face ends there from the middle of the head, x and z, and hold how
+# much of it hangs on the head there, and not on the chest.
 static func seam(body: String) -> Dictionary:
 	if not _seams.has(body):
 		_seams[body] = JSON.parse_string(FileAccess.get_file_as_string(FOLDER+body+".json"))
@@ -93,11 +94,20 @@ static func seam(body: String) -> Dictionary:
 
 # One of the lists above, read in a direction.
 static func round_it(list: Array,way: Vector2) -> float:
-	var turn := fposmod(rad_to_deg(atan2(-way.x,-way.y))/15.0+12.0,24.0)
-	return lerpf(list[int(turn)%24],list[(int(turn)+1)%24],turn-floorf(turn))
+	var turn := fposmod(rad_to_deg(atan2(way.x,-way.y))/5.0+36.0,72.0)
+	return lerpf(list[int(turn)%72],list[(int(turn)+1)%72],turn-floorf(turn))
 
-# A face without what its neck has below the line, which was made to vanish in a collar.
-static func shortened(body: String,face: int,whole: ArrayMesh) -> ArrayMesh:
+# How far from where it was made a face stands on this skeleton: with the chest, and with the head. The faces were
+# made for the painted figures, whose head bone is up to 5 cm from the clothed figures'.
+static func seat(skeleton: Skeleton3D,skin: Skin) -> Array:
+	return ["Chest","Head"].map(func(bone: String):
+		for i in skin.get_bind_count():
+			if skin.get_bind_name(i)==bone:
+				return (skeleton.get_bone_global_rest(skeleton.find_bone(bone))*skin.get_bind_pose(i)).origin
+		return Vector3.ZERO)
+
+# A face without the throat it has below the line, which was made to vanish in a collar.
+static func shortened(body: String,face: int,whole: ArrayMesh,seats: Array) -> ArrayMesh:
 	var key := [body,"face",face]
 	var had := kept(key)
 	if had:
@@ -106,31 +116,42 @@ static func shortened(body: String,face: int,whole: ArrayMesh) -> ArrayMesh:
 	var arrays := whole.surface_get_arrays(0)
 	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var each := bones.size()/at.size()
 	var left := PackedInt32Array()
-	var line := PackedFloat32Array()
 	var gone := PackedByteArray()
-	for p in at:
-		var way := Vector2(p.x-by.x,p.z-by.z)
+	# A face hangs on two bones, the chest first.
+	for i in at.size():
+		var held := 0.0
+		for n in each:
+			held += weights[i*each+n] if bones[i*each+n]==1 else 0.0
+		at[i] += seats[0].lerp(seats[1],held)
+		var way := Vector2(at[i].x-by.x,at[i].z-by.z)
 		var far := maxf(way.length(),.001)
 		way /= far
-		line.append(by.level+by.slope*way.y-.005*by.size)
-		# At the back it goes further up, as far as the neck itself: the jaw and the ears stay.
-		var nape: float = by.nape*smoothstep(-.1,.35,way.y)
-		gone.append(1 if p.y<line[-1] or p.y<line[-1]+nape and far<round_it(by.reach,way)*(2.2 if way.y>-.05 else 1.3) else 0)
+		var end := round_it(by.line,way)
+		var above: float = at[i].y-end
+		gone.append(1 if above<0.0 else 0)
+		# What hangs across it is drawn up to it, so that the head ends in one clean curve on the neck.
+		# Just above it a thinner throat comes out as far as the neck inside it.
+		if above<.02*by.size:
+			var rim := round_it(by.reach,way)-maxf(above-.007*by.size,0.0)*.8
+			far = rim if gone[i] else maxf(far,rim)
+			at[i] = Vector3(by.x+way.x*far,maxf(at[i].y,end),by.z+way.y*far)
+		if gone[i]:
+			held = round_it(by.hold,way)
+			for n in each:
+				bones[i*each+n] = 1 if n==0 else 0
+				weights[i*each+n] = held if n==0 else 1.0-held if n==1 else 0.0
+		at[i] -= seats[0].lerp(seats[1],held)
 	for i in range(0,index.size(),3):
 		if not (gone[index[i]] and gone[index[i+1]] and gone[index[i+2]]):
 			left.append_array(index.slice(i,i+3))
-	# What hangs across it is drawn up to it.
-	for i in at.size():
-		at[i].y = maxf(at[i].y,line[i])
-		var way := Vector2(at[i].x-by.x,at[i].z-by.z)
-		var far := way.length()
-		if gone[i] and far>.001:
-			# Under the skin of the neck, which goes on above it.
-			way *= minf(1.0,round_it(by.reach,way/far)*.96/far)
-			at[i] = Vector3(by.x+way.x,at[i].y,by.z+way.y)
 	arrays[Mesh.ARRAY_VERTEX] = at
 	arrays[Mesh.ARRAY_INDEX] = left
+	arrays[Mesh.ARRAY_BONES] = bones
+	arrays[Mesh.ARRAY_WEIGHTS] = weights
 	var out := rebuilt(whole,arrays)
 	_cut[key] = weakref(out)
 	return out

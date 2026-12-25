@@ -113,6 +113,13 @@ DETAILS = {
                    "hip/hip-scale-horiz-incr.target": .25,
                    **both("cheek/{}-cheek-volume-incr.target", .45), **both("eyes/{}-eye-scale-incr.target", .5)},
 }
+# The bodies under the clothes (tools/looks/under_fit.py): only how muscular and how heavy, as each people is painted. The
+# paintings give the rest.
+UNDER = {k: {"gender": g, "muscle": m, "weight": w, "height": .5, "proportions": .5, "cup": c, "firmness": f} for k, (g, m, w, c, f) in {
+    "human_m": (1., .78, .50, .5, .5), "human_f": (0., .60, .45, .5, .6), "elf_m": (1., .80, .42, .5, .5), "elf_f": (0., .66, .42, .5, .6),
+    "dwarf_m": (1., 1., .78, .5, .5), "dwarf_f": (0., .82, .72, .5, .6), "halfling_m": (1., .62, .72, .5, .5),
+    "halfling_f": (0., .52, .66, .5, .6), "zo_m": (1., 1., .60, .5, .5), "zo_f": (0., .95, .54, .5, .6)}.items()}
+UNDER_DETAILS = {}
 EARS = ["ears/l-ear-shape-pointed.target", "ears/r-ear-shape-pointed.target",
         "ears/l-ear-rot-backward.target", "ears/r-ear-rot-backward.target"]
 # Ear targets by body, as stem: weight. The pointed target also marks which
@@ -174,7 +181,7 @@ FILES += ["data/targets/" + d for body in DETAILS.values() for d in body if "dat
 FILES += [f for f in ("data/targets/" + stem.format(side) for shapes in EAR_SHAPES.values()
                       for stem in shapes for side in "lr") if f not in FILES]
 FILES = list(dict.fromkeys(FILES))
-for recipe in BODIES.values():
+for recipe in [*BODIES.values(), *UNDER.values()]:
     FILES += [f for f in macro_targets(recipe) if f not in FILES]
 
 # SHA-256 of every pinned input, checked on download and on every build.
