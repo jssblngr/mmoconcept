@@ -328,7 +328,7 @@ func easy():
 			check(Training.sure(armed("Healer",kind,1000).player.hand,lesson)==0,"nor any Healer (%s)" % id)
 		check(lesson<6 or Training.sure(armed("Fighter","striker",3000).player.hand,lesson)==0,"nor anybody against something dangerous (%s)" % id)
 
-# Healers alone (0.69): as good as ever against what they began with, however
+# Healers alone: as good as ever against what they began with, however
 # long they heal, and helpless against more, unless a Fighter keeps it busy.
 func turning():
 	for kind in SPREADS.Healer:

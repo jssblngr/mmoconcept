@@ -30,6 +30,7 @@ var quick := 0.0          # how much sooner than anyone they draw a bow (archery
 var regen := 0.0
 var spirit_max := 100.0
 var spirit_rate: float = Training.SPIRIT.returns
+var cold := false         # Spirit hardly comes back (moonlight.gd)
 # Health a second they give somebody else, and the Spirit for each.
 var ally_rate: float = Training.MENDING.first
 var ally_cost: float = Training.MENDING.spends/Training.MENDING.first
@@ -50,6 +51,9 @@ var blow := 0.0
 # (instance id -> [lain when pressed, their reach]); help is the combined
 # reach of the Healers near (server); fall is the band a client is shown.
 var lain := 0.0
+var dressed := false         # a bandage on, and their Health a moment ago (dressing.gd)
+var dressed_at := 0.0
+var sinks := true         # whether a fall grows deeper the longer they lie (not coach.gd)
 var hands := {}
 var help := 0.0
 var fall := 0

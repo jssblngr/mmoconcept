@@ -1,5 +1,5 @@
 {
-	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Kindling, Stewardship, Wellspring and Tidewalking add a share of a rank to each skill they name. Mending is in Health a second. Nobody teaches Spirit or Flow by themselves; other lessons give them. titles: what players see in place of a skill's id, if it is to be called something else. Rename a skill there and nowhere else, because saves keep the id. A value with a _limit beside it is what the first rank gives; later ranks give a little less each, always approaching the limit and never reaching it, so there is always something left to learn. Skills with a cap reach their limit at the cap instead. A new skill name needs a programmer, because the game must be told what it does (see docs/data-files.md). caps: the most ranks a skill can ever reach with this teacher's materials. requires: what a hidden teacher asks before they teach (company: how many other travellers must stand near; standing: hidden combat standing; carrying: an item id from items.json; trained_with and trained_ranks: ranks completed with another teacher). remarks: what the teacher says when asked how you are doing, as [ranks completed in this teacher's skills, words], at least four, starting at 0, in uneven steps and never with numbers. lines: fresh (said with a remark when a set of theirs is spent), done (when every skill they teach is at its cap) and refuse (a hidden teacher whose condition is not met; hint, never state the rule). progress: the question a traveller asks every teacher. departure: the price of choosing to return to the font instead of waiting for a Healer. It is owed from experience you earn afterwards, before anything counts toward a lesson or saved practice, and finished lessons are never lost. fraction_of_next_lesson: how much of the next lesson in the skill you are training (or your most advanced skill) one departure costs. untrained: the experience owed by a traveller with nothing trained yet. cap_in_lessons: the most that can be owed, measured in that next lesson. 0 in fraction_of_next_lesson or cap_in_lessons turns the price off. on_depart and on_cleared are the lines the player sees in the message log; keep them short and never put numbers in them.",
+	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Kindling, Stewardship, Wellspring and Tidewalking add a share of a rank to each skill they name. Mending is in Health a second. Nobody teaches Spirit or Flow by themselves; other lessons give them. titles: what players see in place of a skill's id, if it is to be called something else. Rename a skill there and nowhere else, because saves keep the id. A value with a _limit beside it is what the first rank gives; later ranks give a little less each, always approaching the limit and never reaching it, so there is always something left to learn. Skills with a cap reach their limit at the cap instead. A new skill name needs a programmer, because the game must be told what it does (see docs/data-files.md). caps: the most ranks a skill can ever reach with this teacher's materials. requires: what a hidden teacher asks before they teach (company: how many other travellers must stand near; standing: hidden combat standing; carrying: an item id from items.json; trained_with and trained_ranks: ranks completed with another teacher; moonlit: a secret, and such a teacher needs no refuse line, because they never let on that they teach). remarks: what the teacher says when asked how you are doing, as [ranks completed in this teacher's skills, words], at least four, starting at 0, in uneven steps and never with numbers. lines: fresh (said with a remark when a set of theirs is spent), done (when every skill they teach is at its cap) and refuse (a hidden teacher whose condition is not met; hint, never state the rule). progress: the question a traveller asks every teacher. departure: the price of choosing to return to the font instead of waiting for a Healer. It is owed from experience you earn afterwards, before anything counts toward a lesson or saved practice, and finished lessons are never lost. fraction_of_next_lesson: how much of the next lesson in the skill you are training (or your most advanced skill) one departure costs. untrained: the experience owed by a traveller with nothing trained yet. cap_in_lessons: the most that can be owed, measured in that next lesson. 0 in fraction_of_next_lesson or cap_in_lessons turns the price off. on_depart and on_cleared are the lines the player sees in the message log; keep them short and never put numbers in them.",
 	"ledger_slots": 5,
 	"fitness_cap": 7,
 	"progress": "How am I doing?",
@@ -37,6 +37,7 @@
 			"Circle": 0.4,
 			"Raising": 0.4,
 			"Renewal": 0.3,
+			"Moonlight": 0.3,
 			"Pathfinding": 0.0
 		},
 		"scale": 3.6,
@@ -59,7 +60,7 @@
 		"learned": "You learn by helping.",
 		"wasted": "They would learn more from their own blows."
 	},
-	"titles": {"Kindling": "Kindling"},
+	"titles": {"Kindling": "Kindling", "Moonlight": "Moonlight"},
 	"spirit": {
 		"about": "How Spirit comes back by itself. returns is how much a second for anybody who has trained nothing; Flow, which Kindling, Stewardship and Wellspring give, adds to it (ranks). It waits this many seconds, three at most, after it was last used.",
 		"returns": 0.8,
@@ -430,6 +431,29 @@
 				"fresh": "Spent? The water will wait for you.",
 				"done": "Nothing more. The sea teaches the rest."
 			}
+		},
+		"moonwright": {
+			"name": "Pip",
+			"role": "",
+			"lessons": 4,
+			"skills": {
+				"Moonlight": "Standing still, mostly"
+			},
+			"requires": {"moonlit": true},
+			"remarks": [
+				[0, "You’re still mostly shadow. It’s all right. Everybody starts as that."],
+				[1, "It stayed a bit longer, didn’t it? It’s being polite."],
+				[3, "It stays till the water now, if you don’t dawdle. It asked me where you live."],
+				[6, "They look up when you come. The little one pretends it doesn’t."],
+				[9, "They go quiet when you come up the hill. I’m trying not to be jealous."],
+				[10, "Oh. It’s moved in with you. I’d have said, but it asked me not to."],
+				[17, "I saw you from up here last night. I thought one of them had got out."],
+				[30, "You don’t come for the pool any more, do you? You come for the company. So do they."]
+			],
+			"lines": {
+				"fresh": "Your pages have gone blank. They do that, up here. Ask me for some more.",
+				"done": "That’s all my pages. You stand very well. Some people never learn it."
+			}
 		}
 	},
 	"ranks": {
@@ -464,6 +488,7 @@
 		"Fury": {"extra_damage": 0.06, "extra_damage_limit": 0.3, "below": 0.35, "health": -3},
 		"Pathfinding": {"ways": 1},
 		"Houndlore": {"evasion": 0.012, "evasion_limit": 0.1, "extra_damage": 0.05, "extra_damage_limit": 0.4},
-		"Tidewalking": {"Footwork": 0.4, "Renewal": 0.3, "Endurance": 0.3, "Pathfinding": 0.25}
+		"Tidewalking": {"Footwork": 0.4, "Renewal": 0.3, "Endurance": 0.3, "Pathfinding": 0.25},
+		"Moonlight": {"lasts": 20, "saves": 0.004, "saves_limit": 0.15, "reach": 0.12, "reach_limit": 6}
 	}
 }

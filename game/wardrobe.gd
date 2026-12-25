@@ -147,9 +147,16 @@ var coal := Coal.NONE
 var coal_called := ""
 # Whether their ember is out (0.62, coal.gd put_out).
 var dark := false
-# What the Moon has lent them (moonlight.gd). Never in view(): a client is told
-# only what everybody sees.
+# What moonlight they have (moonlight.gd). view() tells a client nothing of it
+# until they can call it up themselves, and then only whether it is on and whether
+# they are cold.
 var moon := Moonlight.blank()
+
+func own_light() -> bool:
+	return seen.has("light") if viewing else Moonlight.owns(self)
+
+func lit_up() -> bool:
+	return seen.get("light",[false])[0] if viewing else moon.on
 
 # How bright a Healer's ember burns, 0 to 1: how it looks in the hand and
 # whether it mends anybody (care.gd equipped). Whatever is ever to make one
@@ -436,7 +443,8 @@ var fight
 var checkpoint := {}
 var archive = preload("res://archive.gd").new()
 
-func trade(who: String,id: String,count:=1) -> bool:
+# dearer: what is asked on top of the price, just now (haul.gd).
+func trade(who: String,id: String,count:=1,dearer:=0) -> bool:
 	if who=="factor" and PRICES.has(id) and count>0 and bag.get(id,0)>=count:
 		glints += PRICES[id]*count
 		spend(id,count)
@@ -444,7 +452,9 @@ func trade(who: String,id: String,count:=1) -> bool:
 	if ITEMS.has(id) and ITEMS[id].slot=="Mantle" and "pattern" not in visits:
 		return false
 	var price: int = STOCK.get(who,{}).get(id,-1)
-	if price<0 or glints<price or bag.has(id) or worn.values().has(id) or not room_for(id):
+	if price>=0:
+		price += dearer
+	if price<0 or glints<price or bag.has(id) and ITEMS[id].slot or worn.values().has(id) or not room_for(id):
 		return false
 	glints -= price
 	add(id)
@@ -473,11 +483,13 @@ func apply_training():
 		p.swing_cost = stats.get("swing_cost",p.swing_cost)
 		p.spirit_max = stats.get("spirit_max",p.spirit_max)
 		p.quick = stats.get("quick",p.quick)
+		p.cold = seen.get("light",[false,false])[1]
 		fight.motion.passes = {}
 		for way in seen.get("ways",[]):
 			fight.motion.passes[way] = true
 		return
 	Training.apply(fight.player,profession,lessons)
+	fight.player.cold = moon.cold>0
 	fight.player.heavy = "weighted_hilt" in visits
 	if fight.player.heavy:
 		fight.player.swing_cost += 6.0
@@ -891,7 +903,7 @@ func record() -> Dictionary:
 	if dark:
 		data["dark"] = true
 	if not Moonlight.bare(moon):
-		data["moon"] = moon
+		data["moon"] = Moonlight.kept(moon)
 	if walks.tiles:
 		data["walks"] = walks.text()
 	return data
@@ -951,11 +963,14 @@ func view() -> Dictionary:
 	if fight:
 		var p = fight.player
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max,"quick":p.quick}
-	return {"body":body,"guise":shown_guise(),"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
+	var out := {"body":body,"guise":shown_guise(),"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},"coal":Coal.title(self),"dark":dark,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
+	if Moonlight.owns(self):
+		out["light"] = [moon.on,moon.cold>0]
+	return out
 
 # Online clients only. Never used by the server or solo play.
 func restore_view(data: Dictionary):

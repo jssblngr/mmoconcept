@@ -215,7 +215,7 @@ static func hand(role:="",aim:=0.0,force:=0.0) -> float:
 	return l.scale*log(1+known/l.knee)
 
 # A hand weaker than a Fighter's on their first day soon finds that a creature
-# beyond it is too much (0.69): the weaker it is, the sooner. Not while somebody
+# beyond it is too much: the weaker it is, the sooner. Not while somebody
 # with a better hand keeps it busy: then their blows find it as anybody's would.
 static func able(own: float) -> bool:
 	return own>=hand("Fighter")-1e-6
@@ -227,7 +227,7 @@ static func wide(own: float,lesson: float,busy:=false) -> float:
 	var most: float = lerpf(LANDING.most,LANDING.weak_most,minf(1,weak))
 	return most*gap*gap/(gap*gap+half*half)
 
-# How far somebody has turned away from fighting, 0 to 1 (0.69). What Fitness
+# How far somebody has turned away from fighting, 0 to 1. What Fitness
 # lends to the hand goes with it, down to what they had on the first day and no
 # further. It goes by what they have learned, not by what they call themselves:
 # whoever trains as much for fighting as for the rest keeps all of it.

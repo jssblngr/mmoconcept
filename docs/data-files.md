@@ -116,7 +116,7 @@ Since 0.43 two more files shape the residents. Both are checked at start like th
 
 - **routines.json** — `spots` names places as [east, north] in metres. Under `residents`, each person has a list of hours and where they go, earliest first. Leave someone out and they stay at home. A spot must be on open ground that can be walked to. `tests/folk.gd` walks every day and names any that fail. A last `"line"` after a spot's second point seats them there on a keg with a rod, and the float lies on that point. Someone with `stray` wanders with no errand: they end up within that many metres of a spot, stop on the way, change their mind and step round people. Give them many spots, 4 m or more from anybody a traveller talks to. A spot with a second point to look at is stood on exactly, and `"up"` after that point tips their head back. If a bridge lies between the spots, `over` names one in the middle of it.
 - **voices.json** — `greetings` by resident, `asides` said to nobody, `exchanges` between two people, and `news` about recent events. A line may be limited to a time of day (dawn, day, dusk, night) or a mood. Spoken bubbles hold 80 characters and the talking panel 200. An aside that is only true at times is `{"say": "...", "when": {...}}`. The note at the top of the file lists what `when` can name, and all of it must be so before the line is said.
-- **residents.json**, `"apart": true` — nobody can speak to them, and they don't look round at anyone. They need no `hello` or `topics`.
+- **residents.json**, `"apart": true` — nobody can speak to them, and they don't look round at anyone. They need no `hello` or `topics`. `"sits": true` keeps somebody on the ground, facing what their spot looks at, and `"shivers": true` makes them look cold there. `tests/three.gd` checks the one who does both.
 
 After changing any of them, run `tests/content.gd` and `tests/folk.gd`, and `tests/tibb.gd` for anyone who strays.
 
@@ -143,6 +143,8 @@ Each need has `thing` (an internal id, used once in the file), `title` (what the
 The content check tells you when a line is too long to be read. After moving a place, run `tests/needs.gd` from the `game` folder: it walks there from the font, half a metre at a time. `tests/needs_views.gd` takes a picture of every one.
 
 ## Guarded gates
+
+Since 0.70 **haul.json** holds Barrow's day: when he leaves, his pace and stops, how many passengers, what he and the others say, and `fort`, how much dearer Oswin gets. In **items.json**, `"use": true` marks a thing that is used up from the satchel.
 
 Since 0.48 **gates.json** holds the bar at Chum's Toll. A gate marker on a tile says where the bar stands and names an entry here.
 

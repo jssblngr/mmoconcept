@@ -1100,41 +1100,38 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **The four dens are 30 m off the road,** two reed stoats, a bristleback, three dusk stoats and two holt hounds. None was taken out of the world, so there is as much to hunt as before. Wild creatures still wander, so the road is clear and not safe.
 - **Carts with their loads** at four resting places: near Wenna, at the halfway house, before the toll and on the way to the fort.
 
-**A carrier who really walks it: being built.** His day is done and tested ([haul.gd](../game/haul.gd), [haul.json](../game/data/haul.json)). He himself, his cart, falling and being raised are not. The creator, asked about one: "the walking carrier - it should be built to be efficent and not cost when no one is around anyway. we should keep that in mind as this world grows exponentially."
+**A carrier who really walks it: built, 25 December, in 0.70.** Barrow, a Knott who thinks the goods are passengers and the cart a coach. The creator, asked about one: "the walking carrier - it should be built to be efficent and not cost when no one is around anyway. we should keep that in mind as this world grows exponentially."
 
-And on who he is, in another session, passed on word for word: "I think that'd be cool. He needs to be as deranged and eccentric as the rest of the world. If he somehow gets killed by a monster, a healer should be able to raise him so he can continue on his path. No need to build a wisp mechanic with him."
+On who he is, to the lore session, passed on word for word: "I think that'd be cool. He needs to be as deranged and eccentric as the rest of the world. If he somehow gets killed by a monster, a healer should be able to raise him so he can continue on his path. No need to build a wisp mechanic with him." Then: "Yes, build Barrow". His lines are the lore session's. Everybody he meets, and everything he says, has the same number of passengers all day.
 
-The plan, open to change:
-- **Where the carrier is comes from the world's clock,** as the moon does. The road, the stops and the hour say it, so nothing is worked out, saved or sent while nobody is near, and a server that restarts loses nothing.
-- **One way a day.** From Tarn's pier to Oswin's stall is 4.5 km. He leaves at half past five, stops with Wenna, Mab and Tolliver, and is there at nine in the evening, 65 real minutes later. He sleeps where the day ended and goes back the next day.
-- **The body and the cart are made when somebody comes near** and put away again.
-- **Somebody in the way or talking to him** makes him wait. He catches up once nobody is looking.
-- **Creatures can kill him,** but only while somebody is near, since otherwise nothing happens on the road at all. He lies where he fell, without a wisp, and a Healer raises him as they would a traveller. Then he goes on from there.
-- **If no Healer comes, he stays there.** The creator: "I'd say let him lie there until someone heals him.  And maybe vendor in Fort Rostock's prices go up higher the longer he stays dead?"
-  - All that is kept is where and when he fell, in the server's save, so that a restart doesn't raise him. The price is worked out from that and the clock when somebody asks for it. It costs nothing meanwhile.
-  - **Fort Rostock has no shop yet.** It needs one first. Proposal: Oswin, who already counts what comes in, sells rations, arrows, stakes and bandages, which [the trade page](crafting/trade.md) already gives the fort.
-  - Proposals for the numbers: a step dearer each day of the world, up to double. Prices come down when his cart next reaches the fort, not when he is raised. Only what the fort sells gets dearer, never what anybody is paid, so that nobody gains by leaving him there.
-  - Proposal: he doesn't get harder to raise. A traveller's fall deepens by 4 a minute up to 60, against 14 that a new Healer can reach, so after a quarter of an hour no new Healer could help him.
-  - Proposal: people along the road say that he hasn't come by, each what they know, so that a Healer can work out where to look.
-  - A traveller alone may never meet a Healer. Proposal from the lore session: whoever finds him can tell Hesk under the broken arch, and he is back on the road the next dawn. It would serve solo play too.
-  - What the class session asks for the shop: no weapons or armour, and no arrows while nobody can shoot them. Bandages and rations only at rest, never to raise anybody, less than an ember does, and dearer least of all.
-  - Its numbers, untried and not the creator's yet. **Bandage,** 3 glints: standing or sitting with nothing after you, 1 Health a second up to half of full Health; it is used up when you begin, and a bite ends it. **Ration,** 2 glints: for ten minutes Health comes back 0.1 a second faster while nothing is after you; a second one only starts the ten minutes again. Neither teaches anybody anything. For comparison, a new Healer mends 2 a second, up to full and in a fight.
-  - While Barrow lies there: rations 2, 3 and then 4 glints, bandages 3 and then 4.
-- **Who he is:** Barrow, a Knott who thinks the goods are passengers and the cart a coach. The creator said "Yes, build Barrow" to the lore session, which has his lines on its page (`claude/lore`). For the build it asks for one number of passengers a day, the same all along the road and in everything he says.
-- **Raising him teaches a Healer** as raising a traveller does, but nobody should be able to let him fall over and over to learn from it. The build has to test that.
+What was built, with numbers open to change ([haul.json](../game/data/haul.json), [coach.gd](../game/coach.gd)):
+- **Where he is comes from the world's clock.** The road, the stops and the hour say it. Nothing runs, is saved or is sent while nobody is near.
+- **One way a day.** He leaves the pier at half past six, stops with Wenna, Mab and Tolliver, and is at Oswin's stall about ten in the evening, 65 real minutes later. He sleeps there and goes back the next day, empty.
+- **Somebody in the way, or talking to him,** makes him wait. He catches up once nobody is looking.
+- **Creatures can bite him,** but only while a traveller is near, since otherwise nothing happens on the road at all. What lives by the road is used to him and takes a third as much notice of him as of a stranger. In eight simulated journeys with somebody walking along he fell once. Before that rule it was three in four.
+- **He lies where he falls until a Healer raises him.** The creator: "I'd say let him lie there until someone heals him.  And maybe vendor in Fort Rostock's prices go up higher the longer he stays dead?" Where and since when is all that is ever kept, so a restart doesn't raise him. His fall doesn't grow deeper, so any Healer can do it. He has no wisp.
+- **Hurt, he stands still for whoever comes within two metres,** in case it is a Healer. He mends by himself too, in under two minutes, so nobody can keep him there.
+- **Raising him teaches a Healer** as raising a traveller does, and one creature teaches it once, so nobody learns by letting him fall over and over.
+
+**Oswin sells something now:** bandages, for 3 glints. Each day of the world that Barrow lies on the road adds one glint, up to 6 more. The price comes down when the next full coach reaches the fort, not when he is raised. Nobody is ever paid more for anything, so nobody gains by leaving him there. Chum, Wenna, Mab, Tolliver and Rook, the sergeant at the gate, can say whether the coach has been by, each what they know.
+
+**The bandage** is a first guess, and nobody has played it. One Health a second up to half of full Health, only standing still with nothing after you. It is used up when it goes on, and a bite tears it off. It never raises anybody and teaches nothing. For comparison, a new Healer mends 2 a second, up to full and in a fight. The class session asked for less than an ember does, and for bandages to rise the least of all once there is more to sell.
+
+**Not built, and open:**
+- **Playing alone without being a Healer, nobody can raise him.** Proposal from the lore session: whoever finds him can tell Hesk under the broken arch, and he is back on the road the next dawn.
+- **Rations** wait for cooking. Arrows wait until everybody who can buy them can shoot them.
 
 ### An empty place costs nothing
 
-**Creator direction,** the same words, for everything from here on. Measured on Linux on 24 December, without a screen, for one traveller far from all residents:
+**Creator direction,** the same words, for everything from here on. Built on 25 December for the people who live in the world. Measured on Linux without a screen, one traveller far from everybody:
 
-| Residents | Each step, of 16.7 ms |
-| --- | --- |
-| 48, today | 0.07 ms |
-| 480 | 0.66 ms |
-| 4,800 | 11 ms |
+| Residents | Each step before | Each step now |
+| --- | --- | --- |
+| about 50 | 0.07 ms | 0.002 ms |
+| about 5,000 | 11 ms | 0.002 ms |
 
-- **It doesn't hold yet.** Every step looks at every resident to see whether somebody is near ([folk.gd](../game/folk.gd)), and all 48 bodies are made at the start, wherever you are, in about 0.6 s and 61 MB ([neighbors.gd](../game/neighbors.gd)). That is little today, and grows with every person we add.
-- **To do, before the carrier:** ask only about residents near a traveller, and make a body when somebody comes near, a little at a time so that nothing stutters. It waits for the residents' new looks and for the wanderer at Chum's, which change the same two files. The stutter session leaves both files to this work. Its tiles already use up to 2.5 ms of a frame (`SPARE` in stream.gd), so bodies must not be made in the same frames.
+- **Only who is near is looked at,** on the server too ([residents.gd](../game/residents.gd), [folk.gd](../game/folk.gd)). With people about it is 0.03 ms, however many there are elsewhere.
+- **Bodies are made when somebody comes near,** and put away again ([neighbors.gd](../game/neighbors.gd)). The world starts with 294 MB in use where it had 457 MB.
 - **For anything new:** what it does while nobody is near should be nothing, or something that can be worked out from the clock when somebody comes.
 
 ## 24 December · Earth, Sun and Moon
@@ -1190,20 +1187,31 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
-## 25 December · Fighters quicker with rats, Healers not made to be alone
+## 25 December · Healers not made to be alone
 
-**Creator direction.** Fighters who train "should start killing the rats more and more efficiently" and "require less visits back to heal". Healers "should stop being able to solo stronger creatures due to lower damage output" and accuracy: from about 150 ranks they have a hard time with anything that still teaches them. Until 50 ranks they are to be as fast as Fighters or faster. Asked to confirm the change to Healers who exist: "Yes, change Healers".
+**Creator direction.** Healers "should stop being able to solo stronger creatures due to lower damage output" and accuracy: from about 150 ranks they have a hard time with anything that still teaches them. Until 50 ranks they are to be as fast as Fighters or faster. Asked to confirm the change to Healers who exist: "Yes, change Healers".
 
 **Chosen while building, open to change:**
 
-- **Only easy creatures go down faster,** up to a bristleback. No fight that needs a group has become easier.
-- **Quicker blows come with Aim and Force,** and nobody has them before their first lessons. Only the sword has them. A bow's arrows would be the next question.
 - **Nobody gets weaker against the same rat.** What a Healer loses with the ranks is only reach: a scout they could beat at 70 ranks is too much at 150.
 - **It goes by what somebody has learned,** not by what they are called. Whoever learns as much fighting as healing keeps their hand.
 - **A Fighter who keeps a creature busy opens it for the Healer.** Without that, groups at gloam hounds came home 25% of the time and not 75.
 - **It is seen, and hardly explained:** "Your blow glances off the scout." Ena has one line for it, after some forty lessons with her.
+- **To keep up early on they mend themselves for half the Spirit and a third faster,** at every rank.
 
-**Left open.** A new Healer who only mends beside Fighters at the mill has less to do than before, because the Fighters are hurt less.
+**Left open.** A new Healer who only mends beside Fighters at the mill has less to do since the rats fall faster, because the Fighters are hurt less.
+
+## 25 December · Quicker with the rats
+
+**Creator direction.** Fighters who train "should start killing the rats more and more efficiently" and "require less visits back to heal". Asked which comes first, this or Mab and a Fighter's coal: "Quicker rat kills".
+
+**Chosen while building, open to change:**
+
+- **Only easy creatures,** up to a bristleback. Dusk stoats, hounds and the hive's fighters are as they were, so no fight that needs a group has become easier.
+- **It comes with Aim and Force,** as hitting dangerous creatures does, and nobody has it before their first lessons.
+- **Only the sword.** A bow's arrows would be the next question.
+
+**Left open.** New Healers fall a little further behind, although they were to be as fast as Fighters or faster. Put right [the same day](#25-december--healers-not-made-to-be-alone).
 
 ## 0.68 · Healers give of themselves
 

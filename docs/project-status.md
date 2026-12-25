@@ -1,25 +1,64 @@
-# The Clearing · POC 0.68.1
+# The Clearing · POC 0.70.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## Fighters quicker with rats, Healers not made to be alone · 25 December
+## Healers not made to be alone · 25 December
 
-**Creator direction.** "As fighters earn ranks with their fighter trainer, they should require less visits back to heal, as they should start killing the rats more and more efficiently". And: "healers should stop being able to solo stronger creatures due to lower damage output", with a hard time from about 150 ranks on, but the first 50 ranks as fast as a Fighter.
+**Creator direction.** "Healers should stop being able to solo stronger creatures due to lower damage output", with a hard time from about 150 ranks on, but the first 50 ranks as fast as a Fighter.
 
-**On the branch `claude/lore-spirit`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Only the server and solo play decide it, so the version, the protocol and saves are unchanged.
+**On the branch `claude/lore-spirit`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Only the server and solo play decide it, so the version, the protocol and saves are those of 0.70.
 
-- **A trained Fighter often drops a rat with one blow,** and small game, crabs, stoats and bristlebacks sooner too. A beginner needs two blows for a mill rat, at 40 ranks it is one and a half. One rat at a time, they go back to the well after 3 of them at 20 ranks, 6 at 40 and 10 at 60. Before it was 3, 4 and 4.
 - **Healers mend themselves for half the Spirit and a third faster.** Alone, both have 50 ranks after about 88 minutes of hunting. *Bots.*
 - **From about 100 ranks on a Healer needs company.** Alone their blows glance off whatever is beyond them. Of what a Fighter learns alone in an hour they get 92% at 70 ranks, 73% at 100, 17% at 150 and next to nothing from 200 on. *Bots.*
 - **As before:** a Healer against rats and stoats, at any rank. A Healer beside a Fighter, because a creature that a Fighter keeps busy can be hit. Hard fights in company. Fighters against anything dangerous.
-- **What it costs:** Healers who exist and hunt alone above 100 ranks will notice at once. And a new Healer who only mends beside two Fighters at the mill has less to do, because they are hurt less: 11 ranks after two hours and not 19.
+- **What it costs:** Healers who exist and hunt alone above 100 ranks will notice at once. Since rats fall faster (0.69.1), a new Healer who only mends beside two Fighters at the mill has less to do as well: 11 ranks after two hours and not 19.
 
-**Mac playtest route (about 10 minutes, solo).**
-1. A Fighter of some 20 to 60 ranks, at the grain sheds northeast of the font: one rat at a time, then three. Do you feel stronger than on the first day? Is it too easy?
-2. A Healer above 100 ranks: rats first, then **F9** to a dusk stoat or a scout of the hive. Is it plain that this isn't for you alone, or does it look like bad luck?
-3. The same Healer, hurt: **5**. Is mending yourself quick enough, or too quick?
+**Mac playtest route (about 5 minutes, solo).**
+1. A Healer above 100 ranks: rats first, then **F9** to a dusk stoat or a scout of the hive. Is it plain that this isn't for you alone, or does it look like bad luck?
+2. The same Healer, hurt: **5**. Is mending yourself quick enough, or too quick?
+3. A new Healer, alone with the rats for a quarter of an hour. Does it go well?
 
-[Numbers](economy.md#an-old-healer-alone) · [Decision](decisions.md#25-december--fighters-quicker-with-rats-healers-not-made-to-be-alone)
+[Numbers](economy.md#an-old-healer-alone) · [Decision](decisions.md#25-december--healers-not-made-to-be-alone)
+
+## 0.70 · Barrow drives the coach, and an empty place costs nothing · 25 December
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.70.0`, protocol 60, archive 19 and tile check `b135a052c048` as before. **Host and players update together.** Saves are untouched. The server keeps one new file, `coach.json`.
+
+![Barrow on the road, in the evening at the fort, and lying where he fell](art/frontier/barrow.jpg)
+
+- **Barrow pulls the coach from the pier to Fort Rostock,** one way a day, in 65 real minutes. The goods are his passengers.
+- **He can be killed, and stays there until a Healer raises him.** The creator: "let him lie there until someone heals him."
+- **Oswin at the fort sells bandages,** and they get dearer each day Barrow lies on the road. The numbers are a first guess.
+- **People cost nothing while nobody is near.** Creator direction, for the world to grow. The world starts with 294 MB in use where it had 457 MB, and 5,000 more residents would cost no more than today's 50. [Measured](decisions.md#an-empty-place-costs-nothing)
+- **A monk of the Requited** shivers by Mab's fire at the halfway house.
+
+**Mac playtest route (about 15 minutes).**
+1. Press **F5** and look round Pebblewick. Is it as smooth as before, or smoother? Run through the village and look ahead: does anybody appear out of nothing?
+2. Be at the pier about half past six in the morning, or walk east until you meet him. Walk with him a while, stand in his way, and talk to him.
+3. Ask Wenna or Mab whether the coach has been by.
+4. **F9** to Fort Rostock. Buy a bandage from Oswin, get hurt, and put it on from the satchel.
+5. As a Healer, if you find Barrow lying in the road, press into him.
+
+**Not solved:** somebody who plays alone and isn't a Healer can't get him up again. [What is proposed](decisions.md#24-december--the-supply-road)
+
+## 0.69.1 · Quicker with the rats · 25 December
+
+**Creator direction.** "As fighters earn ranks with their fighter trainer, they should require less visits back to heal, as they should start killing the rats more and more efficiently".
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.69.1`; protocol 59, archive 19 and tile check `b135a052c048` as before. **Host and players update together.** Saves are untouched.
+
+- **A trained Fighter often drops a rat with one blow,** and small game, crabs, stoats and bristlebacks sooner too. A beginner needs two blows for a mill rat, at 40 ranks it is one and a half.
+- **Fewer walks to the well.** One mill rat at a time, back after 3 of them at 20 ranks, 6 at 40 and 10 at 60. Before it was 3, 4 and 4. *Bots.*
+- **As before:** beginners, Healers, arrows, and everything as dangerous as a dusk stoat or more.
+- **What it costs:** a Fighter alone has 50 ranks after 90 minutes of hunting and a new Healer after 105. They were nearly level. [Numbers](economy.md#a-new-healer-alone)
+
+**Mac playtest route (about 5 minutes, solo).** With a Fighter of some 20 to 60 ranks, to the grain sheds northeast of the font. One rat at a time, then three. Do you feel stronger than on the first day? Is it too easy?
+
+## 0.69 · After dark · 25 December
+
+**On `main` since 25 December.** The creator leaves it to the lore session to merge what it has read and tested. Built and tested on Linux, not yet tried on a Mac. Version `0.69.0`, protocol 59, archive 19, tile check `b135a052c048` as before. **Host and players update together.** Once 0.69 has saved a traveller, older versions can’t open them.
+
+What it is, the pictures and the Mac playtest route are on the [spoiler page](teachers.md#a-light-of-their-own), and no page a player reads says more than that not every light is a torch. [Checks](playtesting.md)
 
 ## 0.68.1 · Only sand · 25 December
 
@@ -91,7 +130,7 @@ The creator crossed the lagoon and talked to Pip, and what they found there didn
 4. Find Tibb and follow him a while.
 5. **F9**, *Chum's Toll, at the bar*. Look at Tolliver. Run back towards Pebblewick as far as the halfway house, then on from the toll to the fort. Is the road wide enough, or too wide?
 
-**Not in it:** Barrow and his cart. His day is reckoned, but he isn't on the road yet. Bodies for all residents are still made at the start. [What is planned](decisions.md#an-empty-place-costs-nothing)
+**Not in it:** Barrow and his cart, and bodies made only when somebody comes near. Both came with 0.70.
 
 ## 0.66 · Gawky and the bar · 24 December
 

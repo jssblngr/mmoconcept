@@ -326,7 +326,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **Spoilers.** [The way](teachers.md#the-way-over-the-lagoon) · [The pool](teachers.md#the-pool-on-the-hill). Protocol 57, since 0.64.0. The archive stays as it was, and no tile was changed.
 
-**The way over.** [lagoon.gd](../game/lagoon.gd) is the whole rule now: `shine`, moonlight by the clock and only once it is night, against `way.light` in moonlight.json. `look` asks twice a second and puts the site into `map.open_sites`, which the walking rules read as before ([motion.gd](../game/motion.gd) `opening`), so the way back is always free. The two stones, the spring, the held tide and the news of it are gone from the code. The snapshot says in one byte whether there is a way, where it used seven. [lagoon_view.gd](../game/lagoon_view.gd) draws the rocks, one mesh that only adds light, after what lies in the water and before the water’s own surface, and not at all by day or from more than 130 m. `sea.gd footing` lets a walker stand 20 cm under the surface there. The marker `LagoonSpring` on tile 7_31 means nothing any more and was left, so that nothing had to be baked.
+**The way over.** [lagoon.gd](../game/lagoon.gd) is the whole rule now: `shine`, moonlight by the clock and only once it is night, against `way.light` in moonlight.json. `look` asks twice a second and puts the site into `map.open_sites`, which the walking rules read as before ([motion.gd](../game/motion.gd) `opening`), so the way back is always free. The two stones, the spring, the held tide and the news of it are gone from the code. The snapshot says in one byte whether there is a way, where it used seven. [lagoon_view.gd](../game/lagoon_view.gd) draws the rocks, one mesh that only adds light, after what lies in the water and before the water’s own surface, and not at all by day or from more than 130 m. `sea.gd footing` lets a walker stand 20 cm under the surface there. The stones, the spring and their markers on tile 7_31 went with 0.68.1.
 
 **The pool.**
 
@@ -342,7 +342,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **An empty place costs nothing.** Twice a second the server asks who is within 14 m, one distance for each traveller, and with nobody there it does no more. The view leaves off beyond 60 m. Only the seconds of whoever has the light are counted, once a second, with the weather.
 
-**In the snapshot.** The byte that says whether the lighthouse’s glass is at work has a second bit for the pool, and then one byte more: how bright the eggs are, for viewers within 50 m. The first name in a traveller’s row says by its highest bit that two bytes follow: how far up them the light stands, and how far it reaches. Whoever has none costs nothing. `view()` says nothing of it, so a client knows no more of its own than anybody can see.
+**In the snapshot.** The byte that says whether the lighthouse’s glass is at work has a second bit for the pool, and then one byte more: how bright the eggs are, for viewers within 50 m. The first name in a traveller’s row says by its highest bit that two bytes follow: how far up them the light stands, and how far it reaches. Whoever has none costs nothing. `view()` says nothing of the pool’s light, so a client knows no more of its own than anybody can see.
 
 **In the save** it is `moon`, and only for somebody who has been in it. It is read with care, like a pocket: a spoilt one is as if it had never been. An older game drops it and opens the traveller all the same.
 
@@ -355,6 +355,14 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 **Is it lit by moonlight?** `world.gd moonlit(place, storey)` on the server and `coast.gd moonlit` on a client both come down to `Moonlight.falls_on`. Whatever is one day only to show in it should ask there.
 
 **The light itself** is one of [lamps.gd](../game/lamps.gd)’s seven, found on the travellers like a torch. A lamp can have a `level` now, and the eye that sees a little in the dark gives way to it by as much.
+
+**The lesson.** `requires: {"moonlit": true}` in teachers.json makes a teacher `hidden` ([services.gd](../game/services.gd)) from whoever has never been in the pool: no refusal, no offers, and no answer that differs from the one to nonsense. `Training.title` turns the word in the saves into the one that is shown. With the lesson the archive is 19, so that an older game leaves such a traveller alone instead of failing on a skill it doesn’t know.
+
+**Their own light.** With the lesson it is protocol 59 and archive 19 (0.69.0). `moonlight.gd turn` lights it or puts it out, `burn` takes the Spirit each step while it is on, and `pass_by` counts the cold once a second, with the weather. The server does it for guests and `coast.gd` alone in solo play. The one new message is `light`, `on` or `off`, and it is ignored from whoever hasn’t ten ranks. The cold is `player.cold`, which only [care.gd](../game/care.gd) reads. The save’s `moon` has `cold` as well. Whether the light is on is never saved. A client is told `light: [on, cold]` in `view()`, and only once they have it. Others see the same two bytes as of the pool’s light.
+
+**What shines on somebody.** A part of a figure has room for one material over it, so [traveler.gd](../game/traveler.gd) `overlay` alone decides what that is, and hangs the others on it one behind the other (`next_pass`): paleness on the face, moonlight, then mending or giving. Added up they would be white. So while both shine, `shared` in moonlit.gdshader keeps the blue inside and `moonlit` in healing_rim.gdshader keeps gold and red to the edges. The face has a moonlight of its own (`mask` in moonglow.gd), which gives way as it goes pale.
+
+**A place on the bar for what is still to come.** `bar.gd coming` holds what isn’t theirs yet and was pushed out of its place. On the day they get it, it takes the first place that looks empty. On a full bar it stays on the Abilities page. In client.cfg it stands behind a `|`. A bar kept before that has none, and so the light counts as still to come there.
 
 **The ripples on the ground** read the depth picture, as the cave’s curtain does, and add light where the ground is. One box is drawn for each traveller who has the light, about 11 m across. The lowest level of detail leaves them out.
 
@@ -739,3 +747,22 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 - **Apart** (residents.json). `Residents.nearest` and `within` pass such a resident over, so neither the window nor the server can open a conversation with one, and nobody else's prompt is hidden.
 - **Stray** (routines.json, `stray_on` in [folk.gd](../game/folk.gd)). Stops only where there is room to pass, never at a gate or beside another resident. The way between two spots is looked for once, straight over the grass, and kept in `ways` until the world closes. Every search now looks at a place only once, which helps everybody.
 - **When** (voices.json, `Voices.fits`). `folk.present` says what is so: the hour, the day, the moon and whether the sky is clear. A line whose facts aren't known isn't said. The server chooses and sends the words, so everybody near hears the same.
+- **Nobody near, nothing done.** Without a traveller within 110 m a resident only has their distance looked at, and a world with nobody in it for 30 seconds not even that. `catch_up` puts everyone where the hour has them when somebody comes.
+- **Sits and shivers** (residents.json). `seated` was already sent for Tovin. The shiver is drawn by each client in [sitting.gd](../game/sitting.gd). A line that begins "Mm-mm-mm" is hummed first ([murmurs.gd](../game/murmurs.gd), `Hum`), then said.
+- **A talk between residents** isn't overheard again for seven minutes (`AGAIN`), so those who always stand together mutter in between.
+
+## 0.70 · An empty place costs nothing
+
+- **Residents by place** ([residents.gd](../game/residents.gd)). A resident is moved with `Residents.put(id,p)` and in no other way: it keeps a grid of squares, and `near(p,reach)` reads only the squares round a traveller. `folk.gd` steps the lives of those squares and nobody else's. A resident whose traveller has left is put where the hour has them when one comes back.
+- **Figures on demand** ([neighbors.gd](../game/neighbors.gd)). `actors` holds only who is near, so always ask with `actors.get(id)`, or `somebody(id)` to have one made. Files are read from 80 m on another thread, the body is made from 60 m, at most one part of it a frame unless they are close already, and put away beyond 100 m. After a jump the nearest come first.
+- **Bodies without what clothes hide** (`tools/looks/bare.gd`) are baked for the residents. Run it again after changing a body or what somebody wears.
+
+## 0.70 · Barrow and his coach
+
+- **The timetable** ([haul.gd](../game/haul.gd)). `when(day)` gives his place on the supply road, which way he is going and whether he walks, from the clock and nothing else. So do `aboard` (how many are on the coach) and `dearer` (what the fort asks extra).
+- **The man** ([coach.gd](../game/coach.gd)). On the server online, in `coast.gd` alone. With nobody within 110 m he has no body. When somebody comes he gets an encounter and a player like a traveller's, under the name `@carrier`, so that biting, wounds, mending and raising are the rules everybody else has. `World.soul(who)` answers for a traveller or for him. He is never in `World.people`.
+- **What is kept:** `coach.json` in world-data and in every backup, and only since he last fell. Solo play has its own.
+- **What is sent:** three more marks on his row in the snapshot (fallen, hurt, being mended), and residents by a number of two bytes. A `use` verb for what is used up. The server decides whether it may be.
+- **The coach** ([carriage.gd](../game/carriage.gd)) is only a picture. It trails him by its shafts, rolls by as far as it goes, and gets its passengers from the clock. Its two meshes are cut from the village's cart by `tools/looks/coach.gd`; run that again if the cart changes.
+- **A bandage** ([dressing.gd](../game/dressing.gd)): `use` in items.json marks a thing that is used up from the satchel.
+

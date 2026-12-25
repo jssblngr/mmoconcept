@@ -11,6 +11,7 @@ static var RAISING: Dictionary = Training.RAISING
 static var LIGHT_BLOW: float = RAISING.light
 static var RAISE_COST: float = RAISING.cost
 static var GIVING: Dictionary = Training.GIVING
+static var CHILLED: float = preload("res://content.gd").data("moonlight").cold.returns
 const MIN_SUPPORT := 8.0
 # How hurt Sella's hand is, to practise on.
 const PRACTICE := 12.0
@@ -80,7 +81,7 @@ func advance(p,dt):
 	if p.health>0 and p.regen>0:
 		p.health = minf(p.vitality,p.health+p.regen*dt)
 	if p.health>0 and p.quiet<=0:
-		p.spirit = minf(p.spirit_max,p.spirit+p.spirit_rate*dt)
+		p.spirit = minf(p.spirit_max,p.spirit+(minf(p.spirit_rate,CHILLED) if p.cold else p.spirit_rate)*dt)
 
 func self_care(book,enabled: bool):
 	var f = book.fight
@@ -286,7 +287,7 @@ static func heartbeat(p,own: float):
 static func depth(p) -> float:
 	if p.health>0:
 		return 0.0
-	return minf(RAISING.deepest,p.blow+RAISING.deepen_per_minute*p.lain/60.0)
+	return minf(RAISING.deepest,p.blow+(RAISING.deepen_per_minute*p.lain/60.0 if p.sinks else 0.0))
 
 # How much of a creature's lesson raising someone it felled is worth: the
 # harder the blow, the more. How long they lay is left out, so that nobody

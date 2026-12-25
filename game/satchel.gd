@@ -13,6 +13,7 @@ extends "res://vellum.gd"
 
 signal request_change(id: String,remove: bool)
 signal request_drop(id: String,every: bool)
+signal request_use(id: String)
 signal request_stone
 # Something for the hands (0.46) goes to Left or Right, or away with "".
 signal request_hold(hand: String)
@@ -258,6 +259,7 @@ func act(pair: Array):
 		"page": open(pair[0])
 		"turn": actor.rotation.y += float(pair[0])
 		"more": bag_page = (bag_page+1)%page_count()
+		"use": request_use.emit(pair[0])
 		"one","all": request_drop.emit(pair[0],pair[1]=="all")
 		"remove":
 			if confirm!=pair[0]:
@@ -560,31 +562,36 @@ func draw_card(rect: Rect2):
 		for i in 2:
 			button(Rect2(ACTION.position+Vector2(i*(ACTION.size.x+8)*.5,0),Vector2((ACTION.size.x-8)*.5,ACTION.size.y)),ways[i][1],"hold",ways[i][0])
 		return
-	words((("Worn  ·  " if worn else "")+item.slot+"  ·  Looks only") if item.slot else "Trade good  ·  %d carried" % book.bag.get(selected,0),rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
+	words((("Worn  ·  " if worn else "")+item.slot+"  ·  Looks only") if item.slot else ("Used up  ·  %d carried" if item.get("use",false) else "Trade good  ·  %d carried") % book.bag.get(selected,0),rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
 	if item.slot:
 		button(ACTION,selected,"bare" if worn else "wear","Take off" if worn else "Wear")
 	else:
 		var half := (ACTION.size.x-8)*.5
 		var count: int = book.bag.get(selected,0)
 		button(Rect2(ACTION.position,Vector2(half,ACTION.size.y)),selected,"one","Set one down",count>0)
-		button(Rect2(ACTION.position+Vector2(half+8,0),Vector2(half,ACTION.size.y)),selected,"all","Set down all %d" % count,count>1)
+		if item.get("use",false):
+			button(Rect2(ACTION.position+Vector2(half+8,0),Vector2(half,ACTION.size.y)),selected,"use","Put one on",count>0)
+		else:
+			button(Rect2(ACTION.position+Vector2(half+8,0),Vector2(half,ACTION.size.y)),selected,"all","Set down all %d" % count,count>1)
 
 # ---- abilities
 
 func draw_abilities():
 	var y := 72.0
+	# Room for one more than seven, if somebody has everything.
+	var step := 54.0 if Deeds.listed(coast,"hands").size()+Deeds.listed(coast,"deeds").size()<=7 else 47.0
 	for group in [["hands","In your hands"],["deeds","Things you can do"]]:
 		caption(group[1],LEFT,y,ACROSS)
 		y += 8
 		for id in Deeds.listed(coast,group[0]):
 			draw_ability(id,y)
-			y += 54
+			y += step
 		y += 24
 	passage("Drag one to the bar, or point at it and press 1 to 6. Drag it off the bar to clear a place.",Vector2(LEFT,HIGH-76),ACROSS,13,MUTED,2)
 	button(Rect2(LEFT+ACROSS-132,HIGH-38,132,26),"","over","As it was at first",coast.bar.layout!=coast.bar.FIRST)
 
 func draw_ability(id: String,y: float):
-	var row := Rect2(LEFT-4,y,ACROSS+8,50)
+	var row := Rect2(LEFT-4,y,ACROSS+8,47)
 	var here := source_drawn(row,id)
 	if here:
 		frame(row,Color("203630"),Color("615638"))

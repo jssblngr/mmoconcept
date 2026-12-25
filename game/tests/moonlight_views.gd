@@ -9,6 +9,8 @@
 #   hill     walking down towards the lagoon with the light on them, so many seconds of it left
 #   friend   the same, with somebody beside them who carries a torch
 #   torch    the same place with a torch and none of it, to compare
+#   own      on the hill in a light of their own, with the interface; seconds is the Spirit they have left
+#   town     the same on the lane in town    out   the same place just after it went out
 #   shore    on the south shore of the lagoon    over   half way across it
 extends SceneTree
 
@@ -48,7 +50,23 @@ func run():
 		scene.book.worn.Left = ""
 		scene.book.moon.left = 0.0
 		scene.pool.bathing = {}
+		var theirs: bool = part[0] in ["own","town","out"]
+		scene.survey(not theirs)
+		if theirs:
+			learn(scene.book)
+			scene.fight.player.spirit = seconds
+			scene.book.moon.on = part[0]!="out"
+			scene.book.moon.cold = 600.0
+			scene.fight.player.cold = true
+			scene.fight.events.clear()
+			scene.fight.log_event(scene.Moonlight.COLD.feels)
 		match part[0]:
+			"own","out":
+				at = pool+Vector2(-3.2,-20)
+				going = Vector2(-.12,-1).normalized()*1.6
+			"town":
+				at = Vector2(scene.Residents.PEOPLE.guard.home)+Vector2(2.2,1.2)
+				going = Vector2(-1,.35).normalized()*1.6
 			"beside": at = pool+Vector2(.4,-2.6)
 			"pool": scene.pool.bathing = {"you":[seconds,pool,9.0]}
 			"given": scene.book.moon.left = 200.0
@@ -98,6 +116,9 @@ func run():
 			scene.lamps.advance(hour,scene.hero.position,3.0)
 		scene.lamps.eye.light_energy = 0.0
 		scene.lamps.advance(hour,scene.hero.position,9.0)
+		if theirs:
+			scene.update_actions(.01)
+			scene.hud.queue_redraw()
 		scene.hero.reset_physics_interpolation()
 		await create_timer(.4).timeout
 		RenderingServer.render_loop_enabled = true
@@ -110,6 +131,15 @@ func run():
 				print("  ",child.name," ",child.get_class()," ",child.visible," ",child.position)
 		print("Rendered ",shot," lamps ",scene.lamps.slots.filter(func(s): return s.lamp.visible).size())
 	quit(0)
+
+# Ten lessons, whatever they knew before.
+func learn(book):
+	var Training = preload("res://training.gd")
+	book.profession = "Fighter"
+	book.lessons["Moonlight"] = Training.threshold(10)
+	book.materials["Moonlight"] = 10
+	book.starts["Moonlight"] = 6
+	book.apply_training()
 
 # With the scene's own steps, on the hill as anybody would see it.
 func played(scene,pool: Vector2,hour: float,moon: float,pictures: int,out: String):
@@ -190,5 +220,6 @@ func settle(scene,at: Vector2,hour: float,moon: float):
 		scene.lamps.advance(hour,scene.hero.position,3.0)
 	for i in 30:
 		scene.hero.pose(Vector2.ZERO,.05,scene.fight.player)
+	scene.neighbors.everybody(at)
 	scene.neighbors.animate(at,.1)
 	scene.hero.reset_physics_interpolation()

@@ -9,6 +9,7 @@
 # none:, torch: and lit: the same two again, nobody mending, with a torch in place of the ember, and
 #                                      with the Moon's light on whoever would mend
 # at=east,north elsewhere than by the font   moon=0 to 30, 14 is full   bare: no onlookers and no words
+# lit: the Moon's light on both of them besides, in every shot
 extends SceneTree
 
 const Guise = preload("res://guise.gd")
@@ -35,6 +36,7 @@ func run():
 	var place := Vector2(1433.5,3926.5)
 	var moon := 14.0
 	var bare := false
+	var lit := false
 	var shots := []
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("out="):
@@ -47,6 +49,8 @@ func run():
 			moon = float(arg.trim_prefix("moon="))
 		elif arg=="bare":
 			bare = true
+		elif arg=="lit":
+			lit = true
 		else:
 			shots.append(arg)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
@@ -120,7 +124,7 @@ func run():
 		if part[0]=="torch":
 			scene.hero.show_torch("Left")
 			scene.lamps.advance(hour,scene.hero.position,3.0)
-		scene.hero.moonlit([1.0,preload("res://moonlight.gd").GIFT.reach] if part[0]=="lit" else [])
+		scene.hero.moonlit([1.0,preload("res://moonlight.gd").GIFT.reach] if lit or part[0]=="lit" else [])
 		scene.hero.set_guise(scene.book.guise)
 		scene.hero.hold("Moonstone",scene.hero.stone_wanted,true)
 		p.facing = Vector2(-.75,-.66)
@@ -129,6 +133,8 @@ func run():
 		var hurt: Array = person(scene,"dwarf_m",there,(at-there).normalized(),3)
 		hurt[1].health = 40.0
 		hurt[1].mending = p.mending
+		if lit:
+			hurt[0].moonlit([1.0,preload("res://moonlight.gd").GIFT.reach])
 		# Two onlookers, one of them mended in the ordinary way.
 		var by: Array = person(scene,"halfling_f",at+Vector2(2.4,-.9),Vector2(-1,.2),8)
 		var far: Array = person(scene,"elf_m",at+Vector2(-3.2,2.2),Vector2(.7,-1),2)
