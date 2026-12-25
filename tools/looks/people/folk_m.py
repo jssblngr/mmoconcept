@@ -1,7 +1,8 @@
-"""Two brothers in Pebblewick whose heads the barber doesn't have (docs/art/looks/npcs): Chum and Tibb. They are on the
-Human man's figure, so all it needs of a head is his. Both have the same bones: MakeHuman's average man, who is an equal
-part of every people it knows, with next to nothing done to him. Tibb's are those bones at ten years old, so they are like
-as brothers are. child.py then puts him on a figure of his own size. None is a likeness of anybody."""
+"""Three residents whose heads the barber doesn't have (docs/art/looks/npcs): two brothers in Pebblewick, Chum and Tibb,
+and the monk at Mab's fire. They are on the Human man's figure, so all it needs of a head is his. The brothers have the same
+bones: MakeHuman's average man, who is an equal part of every people it knows, with next to nothing done to him. Tibb's are
+those bones at ten years old, so they are like as brothers are. child.py then puts him on a figure of his own size. None is
+a likeness of anybody."""
 import importlib.util
 from pathlib import Path
 
@@ -10,7 +11,7 @@ from face_person import person
 _of = importlib.util.spec_from_file_location("people_human", Path(__file__).with_name("human_m.py"))
 _human = importlib.util.module_from_spec(_of)
 _of.loader.exec_module(_human)
-BODY = dict(_human.BODY, title="two brothers", figure="human_m")
+BODY = dict(_human.BODY, title="three residents", figure="human_m")
 
 EVERYBODY = {"caucasian": 1 / 3, "asian": 1 / 3, "african": 1 / 3}
 FAMILY = {"head/head-oval": .15, "nose/nose-point-up": .15, "chin/chin-prominent-incr": .15, "ears/{}-ear-wing-incr": .2}
@@ -39,4 +40,17 @@ PEOPLE = {
         {"mouth-corner-puller": .16}, people=EVERYBODY, child=1.0, age=.0, muscle=.45, weight=.5, drop=.0985, shut=.05, folds="young", deep=.35,
         skin=dict(SKIN, blush=.62, mottle=.035), brows=dict(BROWS, n=620, thick=.7, long=.6), lid=.25, shine=.45, slim=.86,
         lash=(.11, .075, .055), glint=-.05, bright=.480, own=dict(tint=HAIR), **EYES),
+    # The shivering monk at Mab's fire. No kin of theirs, only on the same figure. From high valleys, about thirty, and
+    # thin: a long face chapped by cold, eyes a little too wide, and a smile that gets there before the rest of him.
+    3: person(
+        "From the high valleys, about 30", "male", {},
+        {"head/head-oval": .45, "head/head-scale-horiz-decr": .25, "head/head-fat-decr": .55, "forehead/forehead-scale-vert-incr": .2, "forehead/forehead-temple-decr": .35,
+         "cheek/{}-cheek-bones-incr": .65, "cheek/{}-cheek-volume-decr": .75, "cheek/{}-cheek-inner-decr": .45, "chin/chin-width-decr": .35, "chin/chin-height-incr": .25, "chin/chin-prominent-incr": .3,
+         "nose/nose-scale-vert-incr": .35, "nose/nose-width2-decr": .35, "nose/nose-hump-incr": .45, "nose/nose-point-down": .15, "nose/nose-trans-forward": .2,
+         "eyes/{}-eye-scale-incr": .75, "eyes/{}-eye-height2-incr": .45, "eyes/{}-eye-bag-incr": .45, "mouth/mouth-scale-horiz-incr": .55, "mouth/mouth-upperlip-volume-decr": .35,
+         "ears/{}-ear-wing-incr": .55, "ears/{}-ear-scale-incr": .2, "eyebrows/eyebrows-angle-up": .15, "asym/asym-brown-2-r": .35, "asym/asym-mouth-2-l": .4, "asym/asym-nose-1-r": .3},
+        {"mouth-corner-puller": .62, "eyebrows-{}-inner-up": .45}, people={"caucasian": .60, "asian": .15, "african": .25}, age=.12, muscle=.40, weight=.12, drop=.1175, shut=.06, folds="middle", deep=.55,
+        skin=dict(base=(.760, .555, .430), like="human_m_3", blush=1.35, hair=(.22, .13, .08), scalp=.8, stubble=(.24, .15, .10), beard=.6, mottle=.08, jaw=(.70, .52, .42), upper=(.55, .35, .34), lower=(.60, .39, .37), crease=(.66, .45, .38)),
+        brows=dict(like="human_m_2", col=(.23, .135, .085), vary=.06, n=820, long=.7, soft=.35, tail=.7), stubble=(9000, .16, .5), shadow=.12, fade=1, freckles=.35,
+        lid=.4, shine=.75, lash=(.12, .07, .05), iris=((.11, .075, .045), (.27, .18, .10)), white=(.76, .67, .61), glint=-.05, bright=.480, warm=((17, 21), (23, 26), (21, 25)), own=dict(tint="5a3420")),
 }

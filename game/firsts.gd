@@ -56,6 +56,10 @@ static func materials(thing: GeometryInstance3D) -> Array:
 			found.append(thing.multimesh.mesh.surface_get_material(i))
 	return found.filter(func(material): return material!=null)
 
+# Residents who between them have on everything that any of them has: whoever comes along
+# later is drawn like one of these (tests/crowd.gd).
+const PEOPLE := ["sergeant","guard","herbwife","keeper","unweaver"]
+
 # More at once while it goes quickly, as it does when this computer has kept
 # what it worked out before.
 static func next(many: int,took: int) -> int:
@@ -132,6 +136,16 @@ func show_all(coast,tell: Callable):
 			known[like] = true
 			for material in materials(thing):
 				things.append([material,thing.mesh,false,NOT if thing.is_visible_in_tree() else LAMP,LAMP])
+	# The residents come and go in play (neighbors.gd). By day and by night there are lamps about.
+	for id in PEOPLE:
+		var actor = coast.neighbors.somebody(id)
+		for thing in actor.find_children("*","MeshInstance3D",true,false):
+			var like := kind(thing)
+			if not known.has(like) and thing.mesh and thing.mesh.get_surface_count()>0:
+				known[like] = true
+				for i in thing.mesh.get_surface_count():
+					things.append([thing.material_override if thing.material_override else thing.get_active_material(i),thing.mesh,false,BOTH,LAMP])
+		await get_tree().process_frame
 	var all := []
 	for day in [true,false]:
 		for one in things:

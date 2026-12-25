@@ -8,6 +8,7 @@ extends "res://voyage/manners.gd"
 const SEAT := .06            # how high the hips are then, m, for a tall figure
 const DOWN := 1.1            # seconds to sit, and to get up
 var sat := false
+var shiver := 0.0            # 0 warm, 1 as cold as it gets
 var _part := 0.0
 
 func begin(actor):
@@ -15,6 +16,10 @@ func begin(actor):
 	sat = true
 	give(actor,"mug",1.0)
 	actor.acting = self
+
+# Has been here all along.
+func settled():
+	_part = 1.0
 
 # Up again. Once standing, nothing is left of it.
 func rise():
@@ -38,7 +43,13 @@ func act(actor,dt: float):
 		var boot := s.find_bone("Boot"+side)
 		if boot>=0:
 			swing(s,boot,Quaternion(Vector3.RIGHT,-.80*x))
-	lean = .16*x
+	lean = .16*x+.07*shiver
 	super(actor,dt)
+	if shiver>0:
+		# Small and never quite even: it comes in bouts and doesn't stop between.
+		var bout := .45+.55*smoothstep(-.2,.9,sin(time*.83)+.5*sin(time*2.1))
+		var by := shiver*bout
+		swing(s,s.find_bone("Chest"),Quaternion(Vector3.UP,.016*by*sin(time*47.0))*Quaternion(Vector3.BACK,.010*by*sin(time*61.0+1.0)))
+		swing(s,s.find_bone("Head"),Quaternion(Vector3.RIGHT,.018*by*sin(time*53.0+2.0))*Quaternion(Vector3.UP,.012*by*sin(time*67.0)))
 	# The cup rests on a knee between mouthfuls.
 	swing(s,s.find_bone("ElbowL"),Quaternion(Vector3.RIGHT,.75*x*(1.0-smoothstep(0.0,.55,fposmod(time,every))*(1.0-smoothstep(1.35,1.95,fposmod(time,every))))))

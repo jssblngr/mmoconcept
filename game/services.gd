@@ -14,6 +14,7 @@ const Archery = preload("res://archery.gd")
 const ARCHER := "fletcher"      # who lends the practice bow, to anybody
 const BOW_TOPIC := "May I borrow a bow?"
 const Toll = preload("res://toll.gd")
+const Haul = preload("res://haul.gd")
 const Content = preload("res://content.gd")
 const MAYOR := "chum"           # so they say
 const SENDER := "quay"          # Tarn, who sends newcomers to him
@@ -153,7 +154,15 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	var scolding := Moonlight.scolding(book,id,context)
 	if scolding:
 		message = scolding
-	return {"message":message,"offers":offers(book,id,context)+errands(book,id,context),"review":""}
+	var more := dearer(id,context)
+	if more>0:
+		message = Haul.PLAN.fort.dearer[0 if more==1 else 1]
+	return {"message":message,"offers":offers(book,id,context)+errands(book,id,context),"review":"","dearer":more}
+
+# What the fort asks on top while Barrow doesn't come (haul.gd). Nobody anywhere is paid
+# more because of it.
+static func dearer(id: String,context: Dictionary) -> int:
+	return context.coach.dearer if id==Haul.PLAN.fort.seller and context.get("coach") else 0
 
 static func errands(book,id: String,context: Dictionary) -> Array:
 	return Needs.offers(book,id,context.day) if context.has("day") else []
@@ -314,6 +323,7 @@ static func hand_over(book,id: String) -> Array:
 static func answer(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
 	var result := reply(book,id,key,safe,context)
 	result.offers = offers(book,id,context)+errands(book,id,context)
+	result.dearer = dearer(id,context)
 	if result.erase("drill"):
 		result.offers = [["cover","Stand close and hold my swing"],["rush","Spend my last Balance attacking"]]
 	return result
@@ -395,6 +405,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			book.add("ember")
 		result.message = "Roots! I owe the beetles an apology. The Ember mantle is yours. Ula and I will cut other colours for you now."
 		result.selected = "ember"
+	elif key==Haul.PLAN.asked.question and Haul.PLAN.asked.has(id) and context.get("coach"):
+		result.message = Haul.words(Haul.asked(id,context.coach),context.coach.day)
 	elif person.topics.has(key):
 		result.message = Voices.topic(book,id,key,person.topics[key],chance)
 	elif path=="Fighter" and key=="drill" and book.profession=="Traveller" and book.practice>0:
@@ -460,14 +472,15 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.message = "I’ll need %d %s for that. Bring them and I’ll stitch it while you wait." % [Wardrobe.BAGS[key].needs[wants],Wardrobe.ITEMS[wants].title.to_lower()]
 	elif Wardrobe.ITEMS.has(key):
 		var item = Wardrobe.ITEMS[key]
-		if book.trade(id,key):
+		var more := dearer(id,context)
+		if book.trade(id,key,1,more):
 			result.selected = key
-			result.message = item.title+" is yours. Try it on in your satchel."
+			result.message = item.title+" is yours. Try it on in your satchel." if item.slot else Haul.PLAN.fort.sold
 		elif item.slot=="Mantle" and "pattern" not in book.visits:
 			result.message = "For the carriers only. Bring Vey the secret of Iri’s red wool first."
-		elif book.bag.has(key) or book.worn.values().has(key):
+		elif item.slot and (book.bag.has(key) or book.worn.values().has(key)):
 			result.message = "You already have one."
-		elif item.slot and book.glints>=Wardrobe.STOCK.get(id,{}).get(key,INF) and not book.room_for(key):
+		elif Wardrobe.STOCK.get(id,{}).has(key) and book.glints>=Wardrobe.STOCK[id][key]+more and not book.room_for(key):
 			result.message = "You’ve nowhere to put it. Make some room in your satchel first."
 		else:
 			result.message = "A few glints short, I’m afraid."

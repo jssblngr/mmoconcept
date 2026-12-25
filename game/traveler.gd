@@ -89,7 +89,8 @@ func mount():
 	if painted:
 		ember = Ember.put_in(skeleton.get_node("Moonstone"))
 		Ember.warm(ember,ember_heat)
-		if Painted.has_cape(painted):
+		# Under blankets there is no cape to work out (garb.gd bundle()).
+		if Painted.has_cape(painted) and not garb.has("blankets"):
 			cape_cloth = Painted.cape(painted,skeleton)
 		# Residents never raise theirs, so nothing is loaded for it.
 		if garb.is_empty() and Painted.has_hood(painted):
@@ -124,7 +125,7 @@ func mount():
 	tree.tree_root = graph
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	tree.active = true
-	if painted:
+	if painted and not bare:
 		colour_in()
 		for item in held:
 			carry(held[item],item)
@@ -677,6 +678,9 @@ func play(look: Dictionary):
 	garb = look.cloth
 	if painted and skeleton:
 		colour_in()
+
+# For whoever makes somebody a part at a time (neighbors.gd): only the body for now.
+var bare := false
 
 func colour_in():
 	if garb:
