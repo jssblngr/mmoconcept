@@ -1,22 +1,23 @@
-# The Clearing · POC 0.76.0 on this branch, 0.75.0 on `main`
+# The Clearing · POC 0.76.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
 ## 0.76 · Three weapons to tell apart · 25 December
 
-**On the branch `claude/weapons`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.76.0`, protocol 66, archive 23, tile check unchanged. The numbers may move when it joins `main`. **Once 0.76 has saved a traveller, `main` can’t open them,** so keep a copy of the save before trying it.
+**On `main` since 25 December, at the creator’s word:** "merge it to main, i'll test there". Built and tested on Linux, not yet tried on a Mac. Version `0.76.0`, protocol 66, archive 23; tile check `1991ac30c6f5` as before. **Host and players update together.** Once 0.76 has saved a traveller, older versions can’t open them.
 
 ![The dagger, the sword and the maul, each from ready to struck](art/weapons/three.jpg)
 
 - **The dagger is a dagger,** for everybody who lands from now on: quick, light, half a blow each. Travellers from before get a sword in their hand and strike as they always did.
 - **A maul to try,** in solo play only, with **Z**. Slow, two-handed, and it comes down late. Not saved, and not to be had online.
+- **A newcomer can’t get a sword yet.** The shop is next: [40 glints](crafting/weapons.md#what-a-bought-one-costs), decided by the creator.
 - **[What is built and what isn’t](crafting/weapons.md#built-the-first-experiment)** · [Choices](decisions.md#25-december--weapons-the-first-step)
 
 **The question for this evening:** could you say with your eyes half shut which one is in your hand?
 
 **Mac playtest route, twenty to thirty minutes, solo.**
-1. Quit the game and copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` to your desktop. Put it back when you return to `main`.
-2. In GitHub Desktop switch to `claude/weapons`, pull, press **F5**.
+1. If you want to be able to go back to an older version, first copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` to your desktop.
+2. In GitHub Desktop, pull `main`. Press **F5** in Godot and play alone.
 3. Press **Z** a few times. Dagger, sword, maul, round again. Run and turn with each. Does the maul look carried?
 4. Go to the mill rats in the malt yard, one den with each weapon. Then a crab on the beach. Then a bristleback. The same three dens each time.
 5. With the maul: hit something that runs away, such as a hare. The blow should come down on nothing.

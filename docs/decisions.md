@@ -1456,7 +1456,7 @@ They are gone from today's files. The Git history still has them.
 
 ## 25 December · Weapons, the first step
 
-*On the branch `claude/weapons` as 0.76.0, from the [weapon plan](crafting/weapons.md). Spoilers there.*
+*Built as 0.76, from the [weapon plan](crafting/weapons.md). Spoilers there.*
 
 **Creator direction.** "Start a sub session to begin developing the weapons named in the spec", and "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec."
 

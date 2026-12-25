@@ -2596,7 +2596,7 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 
 ## 0.76 · Three weapons to tell apart
 
-*On the branch `claude/weapons`.* **Change.** What is in the hand decides a blow. A real dagger for newcomers, and a maul to try in solo play. [Status and Mac route](project-status.md#076--three-weapons-to-tell-apart--25-december) · [Choices](decisions.md#25-december--weapons-the-first-step).
+**Change.** What is in the hand decides a blow. A real dagger for newcomers, and a maul to try in solo play. [Status and Mac route](project-status.md#076--three-weapons-to-tell-apart--25-december) · [Choices](decisions.md#25-december--weapons-the-first-step).
 
 **New suite,** `tests/weapons.gd` (8 s, isolated storage): the sword to the last number, two cuts to a blow, the maul's late landing and what it does when the creature has gone, changing in the middle of a swing, the three states, two hands against a torch, an ember and a bow, Bram's hilt, saves from before and after, what a client is told, and **Z** in solo play and online.
 

@@ -1,6 +1,6 @@
 # Weapons and what they shoot
 
-*Design, 25 December 2026. **Spoilers.** Built: the sword, the borrowed bow and its practice arrows, and on the branch `claude/weapons` the [dagger and a trial of the maul](#built-the-first-experiment). The rest is a proposal. [Everything else](items.md) · [Recipes and work](catalogue.md#weapons)*
+*Design, 25 December 2026. **Spoilers.** Built: the sword, the borrowed bow and its practice arrows, the [dagger and a trial of the maul](#built-the-first-experiment). The rest is a proposal. [Everything else](items.md) · [Recipes and work](catalogue.md#weapons)*
 
 This answers what [the class session](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/arms.md) left open: what each weapon does, one special thing for each, two hands, and what becomes of today's sword. Its decisions stand: training decides what you can hold, everybody starts with the captain's dagger, and the first sword is bought or made.
 
@@ -14,7 +14,7 @@ This answers what [the class session](https://github.com/jssblngr/mmoconcept/blo
 
 ## Built: the first experiment
 
-*On `claude/weapons` as 0.76.0, not on `main`. Tested on Linux. **Nobody has played it.*** [Mac route](../project-status.md#076--three-weapons-to-tell-apart--25-december)
+*On `main` since 0.76.0. Tested on Linux. **Nobody has played it.*** [Mac route](../project-status.md#076--three-weapons-to-tell-apart--25-december)
 
 ![The dagger, the sword and the maul, each from ready to struck](../art/weapons/three.jpg)
 
