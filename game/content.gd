@@ -1308,14 +1308,15 @@ static func build_giving(c: Checker,source: Dictionary) -> Dictionary:
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).
 static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"landing","the file")
-	c.only(d,["about","base","fighter","aim","force","scale","knee","half","most"],"landing")
+	c.only(d,["about","base","fighter","aim","force","scale","knee","half","most","easy","sure_from","sure_half","sure_most"],"landing")
 	var out := {}
-	for key in ["base","fighter","aim","force"]:
+	for key in ["base","fighter","aim","force","easy","sure_from"]:
 		out[key] = c.number(d,key,"landing",0.0,100.0)
-	for key in ["scale","knee","half"]:
+	for key in ["scale","knee","half","sure_half"]:
 		out[key] = c.number(d,key,"landing",0.1,100.0)
 	# At one, some creatures could never be hit at all.
 	out.most = c.number(d,"most","landing",0.0,0.95)
+	out.sure_most = c.number(d,"sure_most","landing",0.0,1.0)
 	return out
 
 # Raising the fallen (0.40, care.gd).

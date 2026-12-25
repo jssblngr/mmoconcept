@@ -1421,7 +1421,8 @@ func strike(who:="",tick:=0):
 				target.contributors[who] = tick
 				if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
 					target.quarry = who
-			var damage := 2 if opening or rng_double(target) else 1
+			var sure := Training.sure(player.hand,target.definition.lesson)
+			var damage := 2 if opening or rng_double(target,sure) else 1
 			target.health = maxi(0,target.health-damage)
 			target.flash = .16
 			if target.health==0:
@@ -1476,13 +1477,13 @@ func hush(queen: Creature):
 			m.nest.left = m.nest.wait()+20
 
 # A second blow: Force, Vanguard and Fitness always; Fury when badly hurt
-# and a creature study against its kind (0.40). Draws from the generator only
+# and a creature study against its kind (0.40). With the sword, extra is what a
+# trained hand has over an easy creature (Training.sure). Draws from the generator only
 # when there is a chance, so seeded replays without them are unchanged.
-func rng_double(target: Creature) -> bool:
+func rng_double(target: Creature,extra:=0.0) -> bool:
 	var chance := player.bonus_hit
-	var extra := 0.0
 	if player.fury>0 and player.health<player.vitality*player.fury_below:
-		extra = player.fury
+		extra = 1-(1-extra)*(1-player.fury)
 	var lore = player.lore.get(target.definition.get("kind",""))
 	if lore:
 		extra = 1-(1-extra)*(1-lore[1])

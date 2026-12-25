@@ -289,10 +289,10 @@ Solo, about five minutes.
 4. Walk down the hill and back over the water. Light a torch on the way, put it out again, and compare. When the light has gone, get in once more.
 5. Talk to Pip. Then press **T** until morning and wade home.
 
-**For the light of their own,** which takes ten lessons to earn: set `from` under `own` in game/data/moonlight.json to 1 for the test, and back to 10 afterwards.
+**For the light of their own,** which takes ten lessons to earn: **Shift+F3** lends it to you until you press it again or quit. Solo only, and nothing of it is saved.
 
-1. By night, get in the pool, talk to Pip and take the lesson. Set it to train in the Ledger (**L**).
-2. Fight until the first lesson is done. Look at the bar.
+1. Look at the bar, then press **Shift+F3** and look again.
+2. By night, get in the pool and talk to Pip. Is the lesson on offer? Leave the light alone while the pool’s is still on you.
 3. By night, press **6**. Walk about with a sword in hand. Press **6** again and watch the Spirit bar.
 4. Light it and keep it until it goes out. Then try at once to light it again.
 5. Walk through town with it: the tavern, the yard, the lane.

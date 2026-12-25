@@ -1190,6 +1190,18 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
+## 25 December · Quicker with the rats
+
+**Creator direction.** Fighters who train "should start killing the rats more and more efficiently" and "require less visits back to heal". Asked which comes first, this or Mab and a Fighter's coal: "Quicker rat kills".
+
+**Chosen while building, open to change:**
+
+- **Only easy creatures,** up to a bristleback. Dusk stoats, hounds and the hive's fighters are as they were, so no fight that needs a group has become easier.
+- **It comes with Aim and Force,** as hitting dangerous creatures does, and nobody has it before their first lessons.
+- **Only the sword.** A bow's arrows would be the next question.
+
+**Left open.** New Healers fall a little further behind, although they were to be as fast as Fighters or faster. Mostly it is what their ranks cost. Mending themselves for half the Spirit would win back about half of it, and hasn't been built.
+
 ## 0.68 · Healers give of themselves
 
 **Creator decision, 24 December.** The rules for healers that the class session worked out are accepted whole. "Love a healer continuing with their own health", with feedback, "such as a sound indicating they're taking damage". The rest "sounds great". From the direction above: healers have a small pool that comes back by itself and fast, and for somebody new it comes back incredibly slowly.

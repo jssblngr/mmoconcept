@@ -1,6 +1,25 @@
-# The Clearing · POC 0.68.1
+# The Clearing · POC 0.69.1
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.69.1 · Quicker with the rats · 25 December
+
+**Creator direction.** "As fighters earn ranks with their fighter trainer, they should require less visits back to heal, as they should start killing the rats more and more efficiently".
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.69.1`; protocol 59, archive 19 and tile check `b135a052c048` as before. **Host and players update together.** Saves are untouched.
+
+- **A trained Fighter often drops a rat with one blow,** and small game, crabs, stoats and bristlebacks sooner too. A beginner needs two blows for a mill rat, at 40 ranks it is one and a half.
+- **Fewer walks to the well.** One mill rat at a time, back after 3 of them at 20 ranks, 6 at 40 and 10 at 60. Before it was 3, 4 and 4. *Bots.*
+- **As before:** beginners, Healers, arrows, and everything as dangerous as a dusk stoat or more.
+- **What it costs:** a Fighter alone has 50 ranks after 90 minutes of hunting and a new Healer after 105. They were nearly level. [Numbers](economy.md#a-new-healer-alone)
+
+**Mac playtest route (about 5 minutes, solo).** With a Fighter of some 20 to 60 ranks, to the grain sheds northeast of the font. One rat at a time, then three. Do you feel stronger than on the first day? Is it too easy?
+
+## 0.69 · After dark · 25 December
+
+**On `main` since 25 December.** The creator leaves it to the lore session to merge what it has read and tested. Built and tested on Linux, not yet tried on a Mac. Version `0.69.0`, protocol 59, archive 19, tile check `b135a052c048` as before. **Host and players update together.** Once 0.69 has saved a traveller, older versions can’t open them.
+
+What it is, the pictures and the Mac playtest route are on the [spoiler page](teachers.md#a-light-of-their-own), and no page a player reads says more than that not every light is a torch. [Checks](playtesting.md)
 
 ## 0.68.1 · Only sand · 25 December
 
