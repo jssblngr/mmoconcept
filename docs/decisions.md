@@ -1584,6 +1584,8 @@ They are gone from today's files. The Git history still has them.
 
 **The recommendation:** a faster computer first, then a waiting line, then the world in regions. Never copies of it.
 
+**Reviewed for 1,000 players on 25 December:** [player limits, costs, and why neither the rules nor Godot should go](review-0.84-scale.md). A proposal, awaiting the creator.
+
 | Way | What a player notices | What it costs | How far it goes |
 | --- | --- | --- | --- |
 | **A faster core** | Nothing | Some euros a month | About as many more as the core is faster. Twice as fast is easy to find. |
