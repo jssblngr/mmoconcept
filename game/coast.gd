@@ -366,6 +366,7 @@ func _ready():
 			book.voyage = {}
 		elif book.fresh:
 			book.voyage = Wardrobe.embark()
+		Services.hail(book,births())
 		# Who they became on the way over (0.58).
 		for figure in [hero,panel.actor]:
 			figure.set_body(book.body)
@@ -459,7 +460,7 @@ func land_as(body: String,guise: Array):
 	if net:
 		net.land(body,guise)
 		return
-	if not book.land(body,guise):
+	if not book.land(body,guise,births()):
 		return
 	disembark()
 	motion.storey = 0
@@ -570,7 +571,7 @@ func toggle_bow():
 		fight.log_event(book.bow_line())
 		persist()
 
-# Another of their own weapons in hand (0.82). The server decides online.
+# Another of their own weapons in hand (0.83). The server decides online.
 func take_arm(id: String):
 	if voyage or fight.player.health<=0 or stage.at_it:
 		return
@@ -824,6 +825,7 @@ func _unhandled_input(event):
 					net.send("body","",next)
 				else:
 					play_as(next)
+					try_birth(next)
 			KEY_B: fight.log_event(bearing())
 			KEY_F10:
 				if event.shift_pressed:
@@ -1797,6 +1799,16 @@ func play_as(body: String):
 	if dev_bodies():
 		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
 
+# Somebody born to their people fights as one of those, until they learn a lesson or
+# come back another day (0.82). Who they are in their save stays as it is.
+func try_birth(body: String):
+	if Wardrobe.Training.BORN in book.visits and Wardrobe.chosen(body):
+		var own: String = book.body
+		book.body = body
+		book.apply_training()
+		book.body = own
+		fight.player.health = fight.player.vitality
+
 # Who you are is settled aboard ship. Only solo play and a development server
 # let F7 change it.
 func dev_bodies() -> bool:
@@ -2313,9 +2325,13 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births(),
 		# The chart in the ledger (lean.gd) is on trial, and only here.
 		"chart":net==null}
+
+# Whether whoever lands here is born to their people (0.82, peoples.json).
+func births() -> bool:
+	return not net or Wardrobe.Training.ABROAD
 
 # The day of the world. Online the day comes with the weather and the hour with
 # every snapshot, so round midnight the hour decides (star_signs.gd moment).
@@ -2349,6 +2365,12 @@ func respond(key: String):
 		net.send("answer",id,key)
 		return
 	var result := Services.answer(book,id,key,safe(),context())
+	if result.erase("sails"):
+		# One more crossing: aboard, in port, with everything they have.
+		if book.sail_again():
+			persist()
+			sail(book.voyage)
+		return
 	if result.erase("turn"):
 		glass.ask("you")
 	if result.has("sits"):

@@ -4,7 +4,7 @@ const Training = preload("res://training.gd")
 const Coal = preload("res://coal.gd")
 
 # The newest record this game writes and reads. Anything later is left alone.
-const NEWEST := 25
+const NEWEST := 26
 
 func valid_ledger(d) -> bool:
 	if not d.get("materials") is Dictionary or d.materials.size()>Training.SLOTS or not count(d.get("reserve")):
@@ -68,7 +68,7 @@ func valid(d,items,subjects) -> bool:
 	if not d is Dictionary or not d.get("bag") is Dictionary or not d.get("worn") is Dictionary:
 		return false
 	var slots := ["Mantle","Head"]
-	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0]:
+	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0]:
 		slots.append_array(["Shirt","Pants","Boots"])
 		if not d.get("hood") is bool or (d.hood and not d.worn.get("Mantle")):
 			return false
@@ -93,7 +93,7 @@ func valid(d,items,subjects) -> bool:
 		return false
 	if (d.has("blade") and not d.blade is String) or (d.has("under") and not d.under is String):
 		return false
-	# Every weapon they have (0.82). Missing means only the one in their hand.
+	# Every weapon they have (0.83). Missing means only the one in their hand.
 	if d.has("arms") and (not d.arms is Array or d.arms.size()>16 or not d.arms.all(func(id): return id is String)):
 		return false
 	# What they look like (0.60). Missing means as painted, and a number that
@@ -130,7 +130,7 @@ func valid(d,items,subjects) -> bool:
 			return false
 	if not d.has("version"):
 		return d.size()==3 and d.practice<=10000
-	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
+	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
 		return false
 	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or (d.version<6 and d.lessons.size()!=2):
 		return false
@@ -184,7 +184,9 @@ func valid(d,items,subjects) -> bool:
 			return false
 		# A number read back from JSON can come out a hair larger than it was
 		# written, and a rested Healer is exactly full (wardrobe.gd clamps it).
-		var maximum := (Training.spirit_max(d.lessons) if d.version>=6 else 100.0)+.001
+		# Somebody may be born with more, or with less (0.82).
+		var born: Dictionary = Training.birth(d.visits,d.get("body"),d.get("under","")) if d.version>=25 else {}
+		var maximum := (maxf(Training.spirit_max(d.lessons),Training.spirit_max(d.lessons,born)) if d.version>=6 else 100.0)+.001
 		if not number(c.get("spirit"),0,maximum) or not number(c.get("pulse"),0,.85) or not number(c.get("quiet"),0,3) or not number(c.get("blow")):
 			return false
 	elif d.has("profession") or d.has("stone"):

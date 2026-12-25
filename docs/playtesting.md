@@ -2542,6 +2542,26 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 
 **Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles were still made on others, so `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Since then tiles are made on the main thread there too, and [it no longer turns up](#without-a-screen-one-thread). Neither players nor the server were affected: a server draws nothing.
 
+## 0.82 · The peoples
+
+| Run | What it covers |
+| --- | --- |
+| `tests/born.gd` | Passes or fails, in a quarter of a minute. The seven newcomers. That nobody from before changes, in any body. That learning never makes anything worse. The same hand, ember, lessons and price for all. A blow with nothing behind it. The gangway, alone and on a server with and without births. Saves, spoiled ones and those from before. Tarn's crossing, and what it keeps. The passage in solo play |
+| `sh tools/born.sh` | A real server and two real clients with births turned on: one lands as a Halfling, asks Tarn, sails, and comes back a Knott. The other sees them go and come |
+| `tests/peoples.gd -- first zo` | How the seven fare: `first`, `strength`, `company`, `evening`. It prints numbers and passes no judgement |
+
+**Linux, Godot 4.7.2, isolated saves, joined with 0.81.0: 0 failures** in the seven gameplay suites and `life.sh`, born, voyage, halfway, leaning, care, ember, giving, kindling, raising, training, teachers, untraining, first_ranks, moonstone, moonlight, wire, picture, content, chunking, scribe, plots, balance, group, hive, hive_fights (all three parts), archery, weapons, blows, named, chest, satchel, draw, creatures, tempers, danger, elusive, wild, pace, coach, barrow, needs, folk, toll, tibb, wisp, night, weather, bar, atlas, earth, crowd, indoors, hearths, signs, leaks, chat, muse, haul, identity, accounts, sharing and select, and in `born.sh`, `ember.sh`, `moon.sh`, `wisp.sh`, `chest.sh`, `shared.sh`, `online.sh` and `coach.sh`.
+
+**Nobody from before changes.** Every number training gives was written down by 0.81.0 and by this, for 1,200 mixtures and for seventeen travellers of the 0.62 game in eight bodies each: the two lists are the same to the last digit.
+
+**Fail as before:** `system` (**Z** isn't on the Keys page) and `hands` (a busy scene takes a little more than 0.3 ms a tick on this computer). Not run: `walls`, `relief` and `expedition`, known to fail.
+
+**Changed on purpose:** `life` counts what somebody has seen, and no longer counts that they have heard about the Marigold.
+
+**Pictures:** the seven's windows aboard and Tarn's on the pier.
+
+**Not tried:** a Mac, people, and births in a shared world by anybody but two bots.
+
 ## 0.81 · The chart in the ledger
 
 `tests/leaning.gd` checks where the marker goes and what never moves it, that far out isn't the same as advanced, that a class is found only by asking somebody who will deal with you, what must not be given away, that a server answers none of it and writes nothing down, and that a save keeps it. From `game/`:
@@ -2813,15 +2833,15 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 
 **Needs the Mac.** Whether the game with 30, 60 and 100 others runs smoothly, and how they look: double-click **Crowd Kettlewick.command**. `sh tools/throng.sh` needs Linux.
 
-## 0.82 · The short sword
+## 0.83 · The short sword
 
-**Change.** A second weapon, two sellers and two prices, and changing between weapons. [Status and Mac route](project-status.md#082--the-short-sword-and-its-price--25-december).
+**Change.** A second weapon, two sellers and two prices, and changing between weapons. [Status and Mac route](project-status.md#083--the-short-sword-and-its-price--25-december).
 
 **`tests/weapons.gd` has more in it** (8 s): both sellers and a third who has none, one glint short, bought twice, what is in the other hand, the bow, the save, spoilt records, what a client may ask for, what others are told in both kinds of message, and **1** and the page.
 
-**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** Joined with 0.81.0, 0 failures in the seven core suites, weapons, wire, content, chunking, picture, chest, needs, night, halfway, accounts, sharing, select, voyage, archery, blows, bar, satchel, kindling, teachers, untraining, named, system, identity, leaning, hands, coach, `life.sh`, `shared.sh` and `online.sh`. After the sword moved from Bram to Linnet only weapons, needs, content, archery, teachers, satchel, chunking and voyage were run again. The seeded replay still ends without a mismatch.
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** Joined with 0.81.0, 0 failures in the seven core suites, weapons, wire, content, chunking, picture, chest, needs, night, halfway, accounts, sharing, select, voyage, archery, blows, bar, satchel, kindling, teachers, untraining, named, system, identity, leaning, hands, coach, `life.sh`, `shared.sh` and `online.sh`. After the sword moved from Bram to Linnet only weapons, needs, content, archery, teachers, satchel, chunking and voyage were run again. **Again with 0.82.0, the peoples, joined in:** 0 failures in the seven core suites, weapons, born, wire, content, chunking, picture, chest, needs, night, halfway, accounts, sharing, select, splash, identity, voyage, archery, bar, satchel, system, kindling, untraining, named, `life.sh`, `shared.sh` and `online.sh`. The seeded replay still ends without a mismatch.
 
-**Expectations changed on purpose.** Protocol 72, archive 25. The view has one more word, `arms`. No message has grown: which weapon somebody carries sits in bits that were free, with room for eight.
+**Expectations changed on purpose.** Protocol 72, archive 26. The view has one more word, `arms`. No message has grown: which weapon somebody carries sits in bits that were free, with room for eight.
 
 **Looked at:** both shops, the page and each weapon from ready to struck, at 1280 × 720. **Changed after looking:** the seller's answer about the price can be on a second page, so it is also said to whoever can't pay. **Changed after testing:** Bram had it at first, and his window ran over (`tests/needs.gd`). Linnet has it now.
 

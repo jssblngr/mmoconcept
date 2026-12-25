@@ -1203,6 +1203,26 @@ They are gone from today's files. The Git history still has them.
 
 **For the creator to judge:** whether 10 to 14 meetings in ten minutes is right or too much, whether archers should reach further now that most hunters notice first, and whether anybody in Pebblewick should say which way is gentle.
 
+## 25 December · The peoples
+
+**Creator decisions.** The gifts and shortfalls were accepted on 24 December: "Yes, I agree with that scaling." After seeing them measured again, with travellers who exist left as they are: "Build the peoples". [The numbers](peoples.md), with spoilers.
+
+**Until now a people was only a look.** [That was said on purpose in 0.60.](#060--plashs-mirror) This replaces it for the people. Colours, hair and the choice between man and woman still change nothing.
+
+**Settled before the yes:**
+- **Travellers who exist stay exactly as they are.** They chose a face and not a fate. Whoever wants to be born asks Tarn for one more crossing.
+- **Quick Spirit counts for Healers only,** as the creator decided for [a Fighter's ember](#25-december--mab-and-a-fighters-ember). A Minou Fighter's ten born ranks of it do nothing until they turn.
+- **What somebody is born with is outgrown** and never taken away.
+
+**Chosen while building, open to change:**
+- **Solo play first.** One word in peoples.json turns it on for shared worlds, once the creator has tried a Halfling and a Knott.
+- **The seven say what they are good at when somebody claims to be one of theirs,** whether they were asked or not, before it is settled.
+- **A blow with nothing behind it** says "It hardly noticed." It teaches nothing, and the creature minds it all the same.
+- **Whoever comes ashore born is rested,** so that a Knott doesn't land with a third of their Health missing.
+- **N in solo play** lets somebody be born as well, since it is the whole passage once more.
+
+**Not built, and a choice of its own:** a Health bar that is longer for whoever has more. Today a Knott's looks exactly like a Halfling's.
+
 ## 25 December · Mab and a Fighter's ember
 
 **Creator direction.** "Start Mab and the coal", from the [plan for classes without a lock](#24-december--classes-without-a-lock). Asked whether a Fighter's ember should mend anybody but refill very slowly: "yes since they don't really get access to spirit regen that's a core healer trainer?"
@@ -1493,7 +1513,7 @@ They are gone from today's files. The Git history still has them.
 
 **Creator direction.** "Start a sub session to begin developing the weapons named in the spec", and "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec."
 
-**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **The plain short sword costs 40 glints at Fort Rostock and 100 in Pebblewick,** the creator's own idea, "due to supply/demand/travelling". Built in 0.82. [What a newcomer earns](crafting/weapons.md#what-a-bought-one-costs). Hob's rough axe and stave have no price yet.
+**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **The plain short sword costs 40 glints at Fort Rostock and 100 in Pebblewick,** the creator's own idea, "due to supply/demand/travelling". Built in 0.83. [What a newcomer earns](crafting/weapons.md#what-a-bought-one-costs). Hob's rough axe and stave have no price yet.
 
 **Chosen for the experiment, not yet by the creator.**
 - **Whoever landed before 0.76 gets a sword in place of the dagger in their hand.** That dagger struck as a sword does. A real one would have halved their blows, and nobody is to lose anything.
@@ -1503,7 +1523,8 @@ They are gone from today's files. The Git history still has them.
 - **The arms are moved in code** for the dagger and the maul, as for the torch and the bow. Nothing is fitted to a body, so the new bodies can come in underneath.
 - **A maul is lent by a key in solo play only,** and never saved. The server has no message for it.
 
-**With the shop, 0.82, not yet by the creator.**
+**With the shop, 0.83, not yet by the creator.**
+- **What a people is born with counts towards lifting a weapon,** as the class session had it. A Knott takes up a maul sooner. The short sword asks for nothing.
 - **Linnet sells it in Pebblewick,** in the Fighters' Yard. Bram was the first choice, but his window is full. She says it comes from Fort Rostock and is cheaper there, and doesn't say that anybody there makes them: newcomers aren't to hear of makers yet.
 - **Petra sells it at the fort.** Her price doesn't rise when Barrow lies on the road. Hers is made there.
 - **Weapons hang ready and take no room.** 1 again takes the other.

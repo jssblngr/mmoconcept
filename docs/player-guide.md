@@ -40,7 +40,7 @@ Your first steps
 You wake aboard a ship, in a hooded cloak. Nobody can tell who you are yet. Click to walk toward the pointer, further out to go faster, and click again to stop. Press E, or click, to talk to people and use things. The line at the top of the screen says what is next.
 
 1. Freshen up in the men's or the women's washroom. That makes you a man or a woman.
-2. In the mess, talk to one of the people you would like to be, and tell them so.
+2. In the mess, talk to one of the people you would like to be. Ask what their people are good at, then tell them you’re one of theirs.
 3. See the barber. She takes your hood down and turns you to the mirror.
 4. See the captain on deck. She has a small job for you in the hold.
 5. Sleep in your bunk until you land.
@@ -49,7 +49,11 @@ The mirror has two pages. On the first you choose a hairstyle and its colour, a 
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 
-If you were ashore before 0.60, your traveler has the first of the new faces. Alone, press N to sail in again and choose. Online, ask your host to put you back aboard.
+If you were ashore before 0.60, your traveler has the first of the new faces. Alone, press N to sail in again and choose; whoever comes ashore that way is born to their people. Online, ask your host to put you back aboard.
+
+**Who your people are matters a little.** Playing alone it does since 0.82, and in shared worlds it will. A Knott can take more than a Halfling, and a Halfling is harder to hit. It shows most on the first days. The longer you play, the more you are what you have learned. The seven at breakfast tell you what their people are good at, and what they aren’t. Choose the one you like: there is no wrong one, and in good company nobody is a burden.
+
+If your traveler was here before that, nothing about them changes. If you would like to be born to your people as well, or to another, ask Tarn at the pier whether you could sail with the Marigold again. You keep everything you have and know. She does it once.
 
 Playing together
 ----------------

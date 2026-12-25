@@ -129,6 +129,9 @@ func training():
 	var enough := {"Endurance":0,"Poise":0,"Force":Training.threshold(40)}
 	check(absf(Weapons.fit("Maul",some))<.01 and Weapons.fit("Maul",enough)==1.0,"half of it, and all of it")
 	check(Weapons.fit("Maul",{"Endurance":0,"Poise":0,"Force":Training.threshold(90)})==1.0,"more adds nothing")
+	check(Weapons.fit("Maul",some,{"Force":10})>Weapons.fit("Maul",some) and Weapons.fit("Maul",some,{"Force":-5})<0,"and birth counts, both ways")
+	for people in Training.PEOPLES.born:
+		check(Weapons.fit("Short",none,Training.PEOPLES.born[people])==1.0,"a short sword is for a %s too" % people)
 	var badly := bout("Maul",0.0).player
 	var well := bout("Maul").player
 	check(badly.interval>well.interval and badly.force<well.force and badly.swing_cost>well.swing_cost and badly.awry>0 and well.awry==0,"badly is worse in every way")
@@ -186,7 +189,7 @@ func saves():
 	b.fight.player.cooldown = 1.6
 	check(b.save(),"saved with a maul on their shoulder")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(b.file))
-	check(data.blade=="Dagger" and not JSON.stringify(data).contains("Maul") and data.version==25,"nothing of it is kept")
+	check(data.blade=="Dagger" and not JSON.stringify(data).contains("Maul") and data.version==26,"nothing of it is kept")
 	var again := bound(bout("Sword"))
 	check(again.restore("user://arms.json") and again.wielded()=="Dagger" and again.fight.player.force==.5 and again.fight.player.interval==.5,"a newcomer's dagger is one")
 	# Before 23 it was a picture of a dagger, and struck as a sword does.

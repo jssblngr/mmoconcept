@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 72
+const PROTOCOL := 73
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -210,7 +210,7 @@ static func token(code: String) -> int:
 # byte and what is in the left and right hands (0.46), then (0.57) how far a
 # bow is drawn, the arrows left, and for a moment after a shot where it left
 # from, which way and how far it was sent. Which weapon
-# they carry (0.82) is a bit of the flags and the highest bit of each hand. A Healer giving
+# they carry (0.83) is a bit of the flags and the highest bit of each hand. A Healer giving
 # their own Health (0.68) has one more byte at the very end, the count of
 # heartbeats it has taken. Creatures
 # travel by their stable id (encounter.gd), never by their place in the

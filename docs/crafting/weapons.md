@@ -31,7 +31,7 @@ This answers what [the class session](https://github.com/jssblngr/mmoconcept/blo
 
 ### The short sword and who sells it
 
-*0.82. Tested on Linux. **Nobody has played it.*** [Mac route](../project-status.md#082--the-short-sword-and-its-price--25-december)
+*0.83. Tested on Linux. **Nobody has played it.*** [Mac route](../project-status.md#083--the-short-sword-and-its-price--25-december)
 
 ![Linnet in Pebblewick asks a hundred, Petra at Fort Rostock forty](../art/weapons/shops.jpg)
 
@@ -154,7 +154,7 @@ One evenly trained Fighter, alone, against the usual creatures one den at a time
 
 ## What a bought one costs
 
-**Decided by the creator, 25 December:** "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec." Then, asked what the plain short sword should cost: **"40 glints".** And when the shop was to be built: **"Maybe 40 glints at the blacksmith shop in fort rostock, but 100 glints in Pebblewick due to supply/demand/travelling?"** Built so in 0.82.
+**Decided by the creator, 25 December:** "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec." Then, asked what the plain short sword should cost: **"40 glints".** And when the shop was to be built: **"Maybe 40 glints at the blacksmith shop in fort rostock, but 100 glints in Pebblewick due to supply/demand/travelling?"** Built so in 0.83.
 
 *Proposed, not yet decided:* rough axe 30, rough stave 20.
 

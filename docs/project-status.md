@@ -1,18 +1,18 @@
-# Thrice Owed · POC 0.82.0
+# Thrice Owed · POC 0.83.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.82 · The short sword, and its price · 25 December
+## 0.83 · The short sword, and its price · 25 December
 
 **Creator direction.** "Build the short sword and its shop. Maybe 40 glints at the blacksmith shop in fort rostock, but 100 glints in Pebblewick due to supply/demand/travelling?"
 
-**On `main` since 25 December, at the creator’s word:** "Merge to main". Built and tested on Linux, not tried on a Mac. Version `0.82.0`, protocol 72, archive 25, the land as it was. **Once 0.82 has saved a traveller, older versions can’t open them.**
+**On `main` since 25 December, at the creator’s word:** "Merge to main". Built and tested on Linux, not tried on a Mac. Version `0.83.0`, protocol 73, archive 26, the land as it was. **Once 0.83 has saved a traveller, older versions can’t open them.**
 
 ![Linnet in Pebblewick asks a hundred, Petra at Fort Rostock forty](art/weapons/shops.jpg)
 
 - **The same plain sword from Linnet and from Petra.** Linnet says where it costs less.
 - **Weapons hang ready on you.** **1** again changes to the other. The short sword comes out in half the time.
-- **[What it is worth, and what the prices mean](crafting/weapons.md#the-short-sword-and-who-sells-it)** · [Choices](decisions.md#25-december--weapons-the-first-step) · [Checks](playtesting.md#082--the-short-sword)
+- **[What it is worth, and what the prices mean](crafting/weapons.md#the-short-sword-and-who-sells-it)** · [Choices](decisions.md#25-december--weapons-the-first-step) · [Checks](playtesting.md#083--the-short-sword)
 
 **Mac playtest route, ten minutes, solo.**
 1. Copy `clearing-v1.json` first if you want to go back to an older version.
@@ -20,6 +20,29 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 3. **F9** and go inside Fort Rostock. Petra stands by the smithy. Buy it there if you have 40 glints.
 4. Press **1** a few times, then with a torch in your right hand (**Shift+F**), then with the bow out. Does it always do what you meant?
 5. **Z** goes round all four weapons without buying any. Dagger against short sword on the mill rats: do you feel a difference worth a hundred glints?
+
+## 0.82 · The peoples · 25 December
+
+**Creator direction.** "Build the peoples", after "Yes, I agree with that scaling." A people "should make a measurable difference, above all early", and after 1,000 ranks "that divide is almost impossible to notice". [Direction and choices](decisions.md#25-december--the-peoples)
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.82.0`, protocol 72, archive 25, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.**
+
+- **Newcomers in solo play are born to their people:** a Knott has nearly twice a Halfling's Health on the first day, and a Halfling is harder to hit.
+- **It fades by being outgrown.** Beside a Human a Halfling fights at 71% untrained, 89% with 50 ranks, 96% with 300, and level at 1,000. *Bots.* [All seven](peoples.md), with spoilers.
+- **Travellers who exist are exactly as they were.** Whoever wants to can ask Tarn for one more crossing and choose again, with everything they have.
+- **The seven aboard say what they are good at,** in words, before anything is settled.
+- **Shared worlds don't have it yet.** It is built and tested for them too, behind one word in the data.
+
+**Mac playtest route (20 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first, and put it back afterwards: this route changes your traveller. Then pull, let the import finish and press **F5**.
+2. Press **N** to sail in again. In the mess talk to Tansy, ask what halflings are good at, and be one.
+3. Feel the hold, then go ashore. Take one mill rat northeast of the font, then two at once.
+4. Press **N** again and be a Knott with Oru. The same rats.
+5. With your old save put back, talk to Tarn on the West Pier and ask whether you could sail again. Say no, or go.
+
+*To judge:* does the Halfling feel nimble, or only weak? Is the Knott too easy? Was it plain before you chose what each people is good at? Would you want that in your shared world?
+
+[How it works](technical-architecture.md#082--born-to-a-people) · [Checks](playtesting.md#082--the-peoples)
 
 ## After 0.81 · Thrice Owed, and company for Gawky · 25 December
 

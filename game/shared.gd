@@ -396,6 +396,10 @@ func on_packet(_id: int,bytes: PackedByteArray):
 				return
 			gate.show_characters(data)
 		Protocol.S_VOYAGE:
+			if phase=="world":
+				# Out of the world for one more crossing (services.gd cross).
+				teardown_world()
+				who = ""
 			character = data.name
 			phase = "voyage"
 			timeout = 0

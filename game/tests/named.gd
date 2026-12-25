@@ -201,7 +201,7 @@ func saves():
 	b.worn.Neck = CLAW
 	check(b.save(),"saved")
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(b.file))
-	check(d.version==25.0 and d.worn.Neck==CLAW,"archive 25")
+	check(d.version==26.0 and d.worn.Neck==CLAW,"archive 26")
 	check(not str(d).contains("falls"),"and nothing in it of how often he fell")
 	var c := fresh()
 	check(c.restore(b.file) and c.worn==b.worn and c.bag==b.bag,"round trip")

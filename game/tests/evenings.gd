@@ -136,7 +136,8 @@ class Hearth extends "res://tests/party.gd":
 			w.offer(g)
 
 	# One den, then mending until everyone is fit to go on. State carries over.
-	# party: [role, ranks], and true for a Fighter with an ember of their own.
+	# party: [role, ranks], then true for a Fighter with an ember of their own, and
+	# the people they were born to, if they were.
 	var holds := "Sword"     # what everybody strikes with
 	func den(party: Array,foe: Array,seed_: int,states: Array,patience: float) -> Dictionary:
 		var kind := ""
@@ -161,6 +162,10 @@ class Hearth extends "res://tests/party.gd":
 			if party[i].size()>2 and party[i][2]:
 				g.book.visits.append(preload("res://coal.gd").LIT)
 			g.book.stone = g.book.has_ember()
+			if party[i].size()>3 and party[i][3]:
+				# Born to a people (0.82).
+				g.book.body = party[i][3]+"_f"
+				g.book.visits.append(Training.BORN)
 			for skill in party[i][1]:
 				g.book.lessons[skill] = Training.threshold(int(party[i][1][skill]))
 				g.book.practice += g.book.lessons[skill]

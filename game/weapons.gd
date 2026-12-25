@@ -37,11 +37,11 @@ static func two_handed(id: String) -> bool:
 static func lag(id: String) -> float:
 	return of(id).lands if of(id).commits else 0.0
 
-# How well it sits with these lessons: 1 when it sits right, down to 0 at half of
+# How well it sits with these lessons, and with what somebody was born with: 1 when it sits right, down to 0 at half of
 # what it asks for, and below 0 when it can't be taken up at all.
-static func fit(id: String,lessons: Dictionary) -> float:
+static func fit(id: String,lessons: Dictionary,born:={}) -> float:
 	var worst := 1.0
-	var at := Training.effective(Training.levels(lessons))
+	var at := Training.with_birth(Training.effective(Training.levels(lessons)),born)
 	for skill in of(id).asks:
 		var wants: float = of(id).asks[skill]
 		worst = minf(worst,2.0*at.get(skill,0.0)/wants-1.0)

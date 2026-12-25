@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.82.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.83.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -13,7 +13,9 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**0.82 · A short sword.** There is one for sale in Pebblewick, and it isn’t cheap. It costs less where it comes from.
+**0.83 · A short sword.** There is one for sale in Pebblewick, and it isn’t cheap. It costs less where it comes from.
+
+**0.82 · Born to it.** Playing alone, it matters now whether you’re a Knott or a Halfling, above all on the first day. Travelers who are here already stay who they are.
 
 **After 0.81 · Thrice Owed.** The game has its name. Gawky has company on the loading screen: the Sun, the Moon and the Earth. There are [new maps](docs/world-map.md), painted to scale.
 

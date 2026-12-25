@@ -120,6 +120,35 @@ static func rank(xp: int) -> int:
 static func mellow(step: float,limit: float,ranks: float) -> float:
 	return limit*step*ranks/(limit+step*ranks) if ranks>0 else 0.0
 
+# The same, and it runs on below nothing, where somebody falls short by birth.
+static func lean(step: float,limit: float,ranks: float) -> float:
+	return limit*step*ranks/(limit+step*ranks)
+
+# What somebody is born with (0.82, peoples.json), in ranks: {} for everybody
+# from before that, whatever they look like. visits says whether they came
+# ashore as one of their people (wardrobe.gd BORN); under is who a hooded one is.
+static var PEOPLES: Dictionary = Content.data("peoples")
+const BORN := "born"
+# Whether whoever lands in a shared world is born to their people too. Solo play
+# always has it. For development, "births" after -- turns it on (server and client).
+static var ABROAD: bool = PEOPLES.online or "births" in OS.get_cmdline_user_args()
+static func birth(visits,body,under="") -> Dictionary:
+	if not visits is Array or BORN not in visits:
+		return {}
+	var who: String = under if under is String and under else body if body is String else ""
+	return PEOPLES.born.get(who.left(-2),{})
+
+# Effective ranks with those of their birth on top. Only for what a skill does:
+# how sure a hand is, how creatures judge somebody and which way they lean go by
+# what they have learned.
+static func with_birth(at: Dictionary,born: Dictionary) -> Dictionary:
+	if born.is_empty():
+		return at
+	var out := at.duplicate()
+	for skill in born:
+		out[skill] = out.get(skill,0.0)+born[skill]
+	return out
+
 static func threshold(level: int) -> int:
 	return 20*level*(level+1)
 
@@ -161,8 +190,8 @@ static func eligible(role: String,skill: String,xp: Dictionary) -> bool:
 	# Keep access for Fighters who already collected Vanguard under the old cap.
 	return skill!="Vanguard" or rank(xp.get("Fitness",0))>=(4 if "Vanguard" in xp else FITNESS_CAP)
 
-static func spirit_max(xp: Dictionary) -> float:
-	return 100+mellow(RANKS.Spirit.spirit,RANKS.Spirit.spirit_limit,effective(levels(xp)).get("Spirit",0.0))
+static func spirit_max(xp: Dictionary,born:={}) -> float:
+	return 100+lean(RANKS.Spirit.spirit,RANKS.Spirit.spirit_limit,with_birth(effective(levels(xp)),born).get("Spirit",0.0))
 
 # The six physical skills Fitness and Vanguard spread over.
 const PHYSICAL := ["Endurance","Poise","Footwork","Aim","Dodge","Force"]
@@ -195,9 +224,9 @@ static func effective(given: Dictionary) -> Dictionary:
 	return out
 
 # How deep a fall this traveller can raise someone from (care.gd, 0.40).
-static func raise_depth(xp: Dictionary) -> float:
+static func raise_depth(xp: Dictionary,born:={}) -> float:
 	var r: Dictionary = DATA.raising
-	var at := effective(levels(xp))
+	var at := with_birth(effective(levels(xp)),born)
 	return r.light+RANKS.Raising.depth*at.get("Raising",0.0)+r.per_mending*at.get("Mending",0.0)
 
 # Which concealed ways (map.gd ways) this traveller's feet know.
@@ -303,18 +332,21 @@ static func sure(own: float,lesson: float) -> float:
 		return 0.0
 	return LANDING.sure_most*gap*gap/(gap*gap+LANDING.sure_half*LANDING.sure_half)
 
-static func apply(p,role: String,xp: Dictionary):
+const SLOWEST := .3        # Spirit a second, however slow somebody is born
+# born: what they came into the world with (birth).
+static func apply(p,role: String,xp: Dictionary,born:={}):
 	var held := levels(xp)
 	var total := 0
 	for key in held:
 		total += held[key]
 	var growth := float(total)/(100+total)
 	var e := RANKS
-	var at := effective(held)
-	p.vitality = 100+mellow(e.Endurance.health,e.Endurance.health_limit,at.Endurance)+e.Fury.health*minf(at.get("Fury",0.0),cap("Fury"))
+	var learned := effective(held)
+	var at := with_birth(learned,born)
+	p.vitality = 100+lean(e.Endurance.health,e.Endurance.health_limit,at.Endurance)+e.Fury.health*minf(at.get("Fury",0.0),cap("Fury"))
 	p.health = minf(p.health,p.vitality)
-	p.capacity = 100+mellow(e.Poise.balance,e.Poise.balance_limit,at.Poise)
-	p.recovery = p.REGEN+mellow(e.Footwork.balance_per_second,e.Footwork.balance_per_second_limit,at.Footwork)
+	p.capacity = 100+lean(e.Poise.balance,e.Poise.balance_limit,at.Poise)
+	p.recovery = p.REGEN+lean(e.Footwork.balance_per_second,e.Footwork.balance_per_second_limit,at.Footwork)
 	p.swing_cost = p.COST
 	if role=="Fighter":
 		p.recovery += 3+4*growth
@@ -322,24 +354,27 @@ static func apply(p,role: String,xp: Dictionary):
 	elif role=="Healer":
 		p.swing_cost += 1+4*growth
 	p.shot_cost = p.swing_cost
-	p.precision = at.Aim
+	p.precision = maxf(0,at.Aim)
 	var lent: float = turned(held)*e.Fitness.physical*held.get("Fitness",0)/6.0
-	p.hand = hand(role,at.Aim-lent,at.Force-lent)
+	p.hand = hand(role,learned.Aim-lent,learned.Force-lent)
 	p.miss = p.MISS_CHANCE/(1+e.Aim.accuracy*at.Aim)
-	p.quick = mellow(e.Aim.draw,e.Aim.draw_limit,at.Aim)
-	p.dodge = mellow(e.Dodge.evasion,e.Dodge.evasion_limit,at.Dodge)
-	p.bonus_hit = mellow(e.Force.extra_damage,e.Force.extra_damage_limit,at.Force)
-	p.regen = minf(e.Renewal.health_per_second_limit,e.Renewal.health_per_second*at.get("Renewal",0.0))
-	p.spirit_max = 100+mellow(e.Spirit.spirit,e.Spirit.spirit_limit,at.get("Spirit",0.0))
+	p.quick = lean(e.Aim.draw,e.Aim.draw_limit,at.Aim)
+	p.dodge = lean(e.Dodge.evasion,e.Dodge.evasion_limit,at.Dodge)
+	# Less than no Force: that part of the blows that land does nothing.
+	var force := lean(e.Force.extra_damage,e.Force.extra_damage_limit,at.Force)
+	p.bonus_hit = maxf(0,force)
+	p.feeble = maxf(0,-force)
+	p.regen = clampf(e.Renewal.health_per_second*at.get("Renewal",0.0),0,e.Renewal.health_per_second_limit)
+	p.spirit_max = 100+lean(e.Spirit.spirit,e.Spirit.spirit_limit,at.get("Spirit",0.0))
 	# Spirit that hurries back is the Healers' own (0.80). A Fighter with an ember
 	# has it at everybody's pace, and pays more for their own wounds.
 	var healer := role=="Healer"
-	p.spirit_rate = SPIRIT.returns+(mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0)) if healer else 0.0)
+	p.spirit_rate = maxf(SLOWEST,SPIRIT.returns+lean(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))) if healer else SPIRIT.returns
 	p.self_rate = MENDING.own if healer else EMBER.own
 	p.self_cost = MENDING.own_spends if healer else EMBER.own_spends
-	p.ally_rate = MENDING.first+mellow(e.Mending.heal_others,e.Mending.heal_others_limit,at.get("Mending",0.0))
+	p.ally_rate = MENDING.first+lean(e.Mending.heal_others,e.Mending.heal_others_limit,at.get("Mending",0.0))
 	p.ally_cost = maxf(MENDING.cheapest,MENDING.spends/p.ally_rate)
-	p.self_speed = 1+mellow(e.Solace.heal_self,e.Solace.heal_self_limit,at.get("Solace",0.0))
+	p.self_speed = 1+lean(e.Solace.heal_self,e.Solace.heal_self_limit,at.get("Solace",0.0))
 	# 0.40 skills. Each is 0 until trained.
 	p.reach = minf(e.Reach.reach_limit,e.Reach.reach*at.get("Reach",0.0))
 	p.surge = minf(e.Surge.speed_limit,e.Surge.speed*at.get("Surge",0.0))
@@ -359,7 +394,7 @@ static func apply(p,role: String,xp: Dictionary):
 		if known>0:
 			p.lore[LORE[skill]] = [minf(e[skill].evasion_limit,e[skill].evasion*known),minf(e[skill].extra_damage_limit,e[skill].extra_damage*known)]
 	p.ember = bright(role,held)
-	p.raise_depth = raise_depth(xp)
+	p.raise_depth = raise_depth(xp,born)
 	if p.ember<EMBER.raises_from:
 		p.raise_depth = 0.0
 	elif role=="Fighter":

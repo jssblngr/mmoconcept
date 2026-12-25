@@ -1,6 +1,6 @@
 extends RefCounted
 
-# The plain short sword (0.82), made in code as the dagger is (voyage/dagger.gd):
+# The plain short sword (0.83), made in code as the dagger is (voyage/dagger.gd):
 # the hand closes round the grip at the origin and the blade runs along -z. A broad
 # leaf of a blade, an iron guard and a round wooden pommel. Nothing on it shines.
 
