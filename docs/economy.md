@@ -110,7 +110,7 @@ This is how most begin, as the creator expects: they strike easy creatures thems
 | 300 ranks | grey wolves one by one, broodlings, scouts, a holt hound | a scout, in a minute, and only just |
 | 650 ranks | a holt or surf hound | nothing |
 
-**Hard fights in company, before and after:** four holt hounds at 20 ranks 69 and 71% came home (48 tries), at 60, 150 and 400 ranks 63 and 56, 81 and 81, 19 and 13% (16 tries, so 12 points either way are chance). A Healer's part of what a Fighter learns there: 52, 93, 112 and 108%.
+**Hard fights in company, before and after:** four holt hounds at 20 ranks 69 and 71% came home (48 tries), at 60, 150 and 400 ranks 63 and 56, 81 and 81, 19 and 13% (16 tries, so 12 points either way are chance). In the hive (`tests/hive_fights.gd`) nothing changed that can be measured: the Queen falls to four Fighters and a Healer of 600 in 30% of 40 tries and not 32, and to five Fighters and three Healers of 550 in 16 of 16 both times. A Healer's part of what a Fighter learns there: 52, 93, 112 and 108%.
 
 **What an hour of hunting brings, alone and in a three.** *Experience, two runs, each at the best of four to twelve kinds of creature. In a three the two runs lie up to a third apart, so read only the large differences.*
 
@@ -155,7 +155,7 @@ Two Fighters and a Healer, all new, for two hours, and the Healer never strikes.
 | 150 ranks, three gloam hounds | 81% | 81% |
 | 400 ranks, three lichen mossbacks | 19% | 19% |
 | The Queen, five Fighters and three Healers of 550 | won 3 of 3 | won 3 of 3 |
-| The Queen, four Fighters and one Healer of 600 | won 1 of 3 | won 2 of 3 |
+| The Queen, four Fighters and one Healer of 600 | won 1 of 3 | won 2 of 3. Later with 40 tries 32%, and 30% since [Healers aren't made to be alone](#an-old-healer-alone) |
 | The Queen, three Fighters and two Healers of 400 | won 0 of 3 | won 0 of 3 |
 | A Healer's part of what a Fighter learns, at 20, 60, 150 and 400 ranks | 27, 70, 103, 83% | 52, 93, 110, 111% |
 
