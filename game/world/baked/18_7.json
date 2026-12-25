@@ -1136,7 +1136,7 @@
 	"dens": [
 		{"name":"OldMarrow","creature":"bear","count":1,"at":[3480.0,1420.0],"variant":"old_marrow"},
 		{"name":"Broad18_7w","creature":"grouse","count":3,"at":[3627.5,1427.5],"variant":"wood_grouse"},
-		{"name":"Prowl18_7a","creature":"boar","count":2,"at":[3523.5,1485.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Prowl18_7a","creature":"boar","count":3,"at":[3523.5,1485.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [

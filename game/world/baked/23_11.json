@@ -429,8 +429,9 @@
 	"dens": [
 		{"name":"Meadow23_11a","creature":"hare","count":4,"at":[4587.5,2206.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow23_11f","creature":"grouse","count":6,"at":[4465.5,2281.5],"variant":"meadow_grouse"},
-		{"name":"Prowl23_11a","creature":"stoat","count":3,"at":[4511.5,2222.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl23_11b","creature":"heron","count":1,"at":[4509.5,2132.5],"variant":"grey_heron"}
+		{"name":"Prowl23_11a","creature":"strider","count":2,"at":[4530.5,2252.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl23_11b","creature":"strider","count":1,"at":[4470.5,2213.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl23_11c","creature":"stoat","count":3,"at":[4524.5,2172.5],"variant":"reed_stoat: 1, dusk_stoat: 2"}
 	],
 	"residents": [],
 	"regions": [],

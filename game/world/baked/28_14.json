@@ -1128,8 +1128,8 @@
 		{"name":"Spruce28_14a","creature":"hound","count":2,"at":[5550.5,2722.5],"variant":"gloam_hound"},
 		{"name":"Spruce28_14b","creature":"grouse","count":4,"at":[5496.5,2846.5],"variant":"wood_grouse"},
 		{"name":"Spruce28_14c","creature":"deer","count":3,"at":[5433.5,2715.5],"variant":"stag: 2, doe: 3"},
-		{"name":"Prowl28_14a","creature":"stoat","count":2,"at":[5420.5,2862.5],"variant":"dusk_stoat"},
-		{"name":"Prowl28_14b","creature":"grouse","count":3,"at":[5468.5,2778.5],"variant":"wood_grouse"}
+		{"name":"Prowl28_14a","creature":"hound","count":2,"at":[5468.5,2778.5],"variant":"gloam_hound: 1, holt_hound: 1"},
+		{"name":"Prowl28_14b","creature":"hound","count":2,"at":[5425.5,2840.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

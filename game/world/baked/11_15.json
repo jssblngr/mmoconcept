@@ -329,7 +329,7 @@
 	"dens": [
 		{"name":"Marsh11_15a","creature":"toad","count":2,"at":[2127.5,3000.5],"variant":"bog_toad: 3, king_toad: 1"},
 		{"name":"Shore11_15y","creature":"piper","count":6,"at":[2271.5,3028.5],"variant":"shore_piper"},
-		{"name":"Prowl11_15a","creature":"deer","count":3,"at":[2121.5,2933.5],"variant":"doe: 3, stag: 1"}
+		{"name":"Prowl11_15a","creature":"stoat","count":2,"at":[2121.5,2933.5],"variant":"reed_stoat: 1, dusk_stoat: 2"}
 	],
 	"residents": [],
 	"regions": [],

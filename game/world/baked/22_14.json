@@ -365,9 +365,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow22_14a","creature":"bristleback","count":1,"at":[4280.5,2806.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl22_14a","creature":"bristleback","count":1,"at":[4396.5,2761.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl22_14b","creature":"hound","count":1,"at":[4295.5,2722.5],"variant":"surf_hound"},
-		{"name":"Prowl22_14c","creature":"boar","count":2,"at":[4331.5,2862.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Prowl22_14a","creature":"hound","count":3,"at":[4383.5,2773.5],"variant":"holt_hound"},
+		{"name":"Prowl22_14b","creature":"bristleback","count":2,"at":[4366.5,2708.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl22_14c","creature":"strider","count":2,"at":[4370.5,2840.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl22_14d","creature":"beetle","count":2,"at":[4275.5,2723.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

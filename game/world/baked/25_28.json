@@ -339,9 +339,10 @@
 	"dens": [
 		{"name":"Meadow25_28a","creature":"boar","count":3,"at":[4966.5,5555.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Meadow25_28c","creature":"grouse","count":6,"at":[4975.5,5400.5],"variant":"meadow_grouse"},
-		{"name":"Prowl25_28a","creature":"stoat","count":2,"at":[4882.5,5515.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl25_28b","creature":"strider","count":2,"at":[4861.5,5443.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl25_28c","creature":"hound","count":2,"at":[4957.5,5471.5],"variant":"surf_hound"}
+		{"name":"Prowl25_28a","creature":"beetle","count":2,"at":[4841.5,5532.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl25_28b","creature":"hound","count":3,"at":[4905.5,5465.5],"variant":"holt_hound"},
+		{"name":"Prowl25_28c","creature":"wolf","count":4,"at":[4837.5,5447.5],"variant":"grey_wolf"},
+		{"name":"Prowl25_28d","creature":"beetle","count":2,"at":[4981.5,5467.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

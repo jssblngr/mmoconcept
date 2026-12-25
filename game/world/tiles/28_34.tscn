@@ -29,7 +29,7 @@ variant = "red_fox"
 count = 1
 
 [node name="Prowl28_34a" type="Node3D" parent="Markers" unique_id=872483924 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 111.50, 0.00, -155.50)
-creature = "crab"
-variant = "shingle_crab: 3, cove_crab: 1"
-count = 2
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 94.50, 0.00, -154.50)
+creature = "newt"
+variant = "spotted_newt: 4, red_newt: 1"
+count = 3

@@ -423,10 +423,10 @@
 	"dens": [
 		{"name":"Heath10_34a","creature":"marmot","count":4,"at":[1990.5,6570.5],"variant":"moor_marmot"},
 		{"name":"Heath10_34e","creature":"grouse","count":4,"at":[1987.5,6702.5],"variant":"moor_grouse"},
-		{"name":"Prowl10_34a","creature":"stoat","count":3,"at":[2102.5,6690.5],"variant":"dusk_stoat"},
-		{"name":"Prowl10_34b","creature":"fox","count":1,"at":[2065.5,6569.5],"variant":"moor_fox"},
-		{"name":"Prowl10_34c","creature":"hound","count":2,"at":[1954.5,6640.5],"variant":"surf_hound"},
-		{"name":"Prowl10_34d","creature":"strider","count":1,"at":[2042.5,6648.5],"variant":"grey_strider: 1, crested_strider: 1"}
+		{"name":"Prowl10_34a","creature":"bristleback","count":1,"at":[2102.5,6690.5],"variant":"rust_bristleback: 3, black_bristleback: 1"},
+		{"name":"Prowl10_34b","creature":"wolf","count":3,"at":[2042.5,6648.5],"variant":"grey_wolf: 1, white_wolf: 2"},
+		{"name":"Prowl10_34c","creature":"wolf","count":3,"at":[2084.5,6567.5],"variant":"grey_wolf: 1, white_wolf: 2"},
+		{"name":"Prowl10_34d","creature":"wolf","count":4,"at":[1945.5,6643.5],"variant":"grey_wolf: 1, white_wolf: 2"}
 	],
 	"residents": [],
 	"regions": [],

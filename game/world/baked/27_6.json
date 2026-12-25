@@ -357,7 +357,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl27_6a","creature":"fox","count":1,"at":[5368.5,1322.5],"variant":"red_fox"}
+		{"name":"Prowl27_6a","creature":"beetle","count":2,"at":[5368.5,1322.5],"variant":"horned_beetle: 3, midnight_beetle: 1"}
 	],
 	"residents": [],
 	"regions": [],

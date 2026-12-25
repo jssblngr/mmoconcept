@@ -374,9 +374,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow15_13d","creature":"deer","count":3,"at":[3033.5,2608.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl15_13a","creature":"fox","count":1,"at":[2945.5,2576.5],"variant":"red_fox"},
-		{"name":"Prowl15_13b","creature":"boar","count":3,"at":[3028.5,2534.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl15_13c","creature":"strider","count":1,"at":[3030.5,2682.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Prowl15_13a","creature":"boar","count":2,"at":[2958.5,2551.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl15_13b","creature":"grouse","count":4,"at":[3057.5,2536.5],"variant":"meadow_grouse"},
+		{"name":"Prowl15_13c","creature":"strider","count":2,"at":[2960.5,2629.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

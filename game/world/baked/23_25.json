@@ -798,8 +798,8 @@
 	"dens": [
 		{"name":"Spruce23_25a","creature":"grouse","count":4,"at":[4521.5,4967.5],"variant":"wood_grouse"},
 		{"name":"Meadow23_25b","creature":"grouse","count":6,"at":[4502.5,4827.5],"variant":"meadow_grouse"},
-		{"name":"Prowl23_25a","creature":"bristleback","count":2,"at":[4579.5,4893.5],"variant":"pale_bristleback: 1, black_bristleback: 1"},
-		{"name":"Prowl23_25b","creature":"grouse","count":6,"at":[4434.5,4874.5],"variant":"meadow_grouse"}
+		{"name":"Prowl23_25a","creature":"bear","count":1,"at":[4559.5,4895.5],"variant":"brown_bear: 2, old_bear: 1"},
+		{"name":"Prowl23_25b","creature":"hare","count":3,"at":[4450.5,4878.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -323,8 +323,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl26_28a","creature":"hound","count":3,"at":[5173.5,5473.5],"variant":"holt_hound"},
-		{"name":"Prowl26_28b","creature":"grouse","count":6,"at":[5155.5,5548.5],"variant":"meadow_grouse"}
+		{"name":"Prowl26_28a","creature":"strider","count":1,"at":[5158.5,5548.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl26_28b","creature":"beetle","count":2,"at":[5173.5,5473.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

@@ -333,8 +333,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl21_9a","creature":"toad","count":3,"at":[4056.5,1797.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Prowl21_9b","creature":"strider","count":1,"at":[4129.5,1758.5],"variant":"grey_strider: 1, crested_strider: 1"}
+		{"name":"Prowl21_9a","creature":"newt","count":2,"at":[4045.5,1783.5],"variant":"spotted_newt: 3, red_newt: 1"},
+		{"name":"Prowl21_9b","creature":"deer","count":2,"at":[4119.5,1752.5],"variant":"doe: 3, stag: 1"}
 	],
 	"residents": [],
 	"regions": [

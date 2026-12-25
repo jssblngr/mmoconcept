@@ -559,8 +559,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Broad23_5b","creature":"wolf","count":4,"at":[4441.5,1120.5],"variant":"grey_wolf"},
-		{"name":"Prowl23_5a","creature":"strider","count":1,"at":[4507.5,1087.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl23_5b","creature":"bristleback","count":1,"at":[4577.5,1111.5],"variant":"bristleback: 3, pale_bristleback: 1"}
+		{"name":"Prowl23_5a","creature":"bristleback","count":1,"at":[4507.5,1087.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl23_5b","creature":"bristleback","count":2,"at":[4577.5,1111.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

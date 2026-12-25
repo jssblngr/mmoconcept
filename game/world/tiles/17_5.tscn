@@ -18,6 +18,6 @@ things = PackedFloat32Array(3, -25.6, 20.77, -21.1, 103, 1.47, 12, -22.6, 20.93,
 
 [node name="Prowl17_5a" type="Node3D" parent="Markers" unique_id=933249375 instance=ExtResource("prowl_den")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 106.50, 14.74, -174.50)
-creature = "deer"
-variant = "doe: 5, stag: 1"
-count = 3
+creature = "beetle"
+variant = "horned_beetle: 3, midnight_beetle: 1"
+count = 1

@@ -439,10 +439,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath15_22a","creature":"marmot","count":6,"at":[2970.5,4288.5],"variant":"moor_marmot"},
-		{"name":"Prowl15_22a","creature":"fox","count":1,"at":[2924.5,4362.5],"variant":"moor_fox"},
-		{"name":"Prowl15_22b","creature":"bristleback","count":1,"at":[3006.5,4388.5],"variant":"bristleback: 1, black_bristleback: 1"},
-		{"name":"Prowl15_22c","creature":"strider","count":2,"at":[2895.5,4300.5],"variant":"grey_strider: 1, crested_strider: 1"},
-		{"name":"Prowl15_22d","creature":"stoat","count":2,"at":[3036.5,4264.5],"variant":"dusk_stoat"}
+		{"name":"Prowl15_22a","creature":"hound","count":3,"at":[3031.5,4378.5],"variant":"ash_hound"},
+		{"name":"Prowl15_22b","creature":"gulon","count":1,"at":[2902.5,4395.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl15_22c","creature":"gulon","count":1,"at":[3036.5,4264.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl15_22d","creature":"grouse","count":6,"at":[2892.5,4290.5],"variant":"moor_grouse"}
 	],
 	"residents": [],
 	"regions": [

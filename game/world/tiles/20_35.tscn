@@ -343,13 +343,19 @@ variant = "wood_grouse"
 count = 5
 
 [node name="Prowl20_35a" type="Node3D" parent="Markers" unique_id=536180552 instance=ExtResource("32_r32")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 120.50, 38.19, -165.50)
-creature = "stoat"
-variant = "dusk_stoat"
-count = 4
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 75.50, 34.51, -114.50)
+creature = "bristleback"
+variant = "rust_bristleback"
+count = 1
 
 [node name="Prowl20_35b" type="Node3D" parent="Markers" unique_id=1797077381 instance=ExtResource("32_r32")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 60.50, 34.04, -93.50)
-creature = "hare"
-variant = "field_hare"
-count = 4
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 120.50, 38.19, -165.50)
+creature = "grouse"
+variant = "wood_grouse"
+count = 5
+
+[node name="Prowl20_35c" type="Node3D" parent="Markers" unique_id=152236188 instance=ExtResource("32_r32")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 179.50, 37.38, -72.50)
+creature = "bristleback"
+variant = "rust_bristleback"
+count = 1

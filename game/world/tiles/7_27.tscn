@@ -239,13 +239,7 @@ variant = "moor_grouse"
 count = 6
 
 [node name="Prowl7_27a" type="Node3D" parent="Markers" unique_id=1766940843 instance=ExtResource("18_r18")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 177.50, 35.30, -101.50)
-creature = "grouse"
-variant = "moor_grouse"
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 131.50, 34.85, -131.50)
+creature = "marmot"
+variant = "moor_marmot"
 count = 6
-
-[node name="Prowl7_27b" type="Node3D" parent="Markers" unique_id=108251223 instance=ExtResource("18_r18")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 59.50, 35.73, -78.50)
-creature = "grouse"
-variant = "moor_grouse"
-count = 5

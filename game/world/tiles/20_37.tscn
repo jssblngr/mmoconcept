@@ -23,31 +23,31 @@ variant = "meadow_grouse"
 count = 6
 
 [node name="Prowl20_37a" type="Node3D" parent="Markers" unique_id=1788476366 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 169.50, 32.52, -108.50)
-creature = "bristleback"
-variant = "bristleback: 3, pale_bristleback: 1"
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 128.50, 35.34, -41.50)
+creature = "beetle"
+variant = "horned_beetle: 3, rust_beetle: 2"
 count = 2
 
 [node name="Prowl20_37b" type="Node3D" parent="Markers" unique_id=1435093180 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 128.50, 35.34, -41.50)
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 48.50, 33.75, -49.50)
 creature = "hare"
 variant = "field_hare: 4, jack_hare: 1"
-count = 3
+count = 4
 
 [node name="Prowl20_37c" type="Node3D" parent="Markers" unique_id=1842894658 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 28.50, 31.76, -120.50)
-creature = "bristleback"
-variant = "bristleback: 3, pale_bristleback: 1"
-count = 1
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 169.50, 32.52, -108.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 6
 
 [node name="Prowl20_37d" type="Node3D" parent="Markers" unique_id=829539087 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 53.50, 34.05, -32.50)
-creature = "grouse"
-variant = "meadow_grouse"
-count = 5
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 28.50, 31.76, -120.50)
+creature = "stoat"
+variant = "reed_stoat: 3, dusk_stoat: 1"
+count = 2
 
 [node name="Prowl20_37e" type="Node3D" parent="Markers" unique_id=923549280 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 97.50, 31.72, -118.50)
-creature = "bristleback"
-variant = "bristleback: 3, pale_bristleback: 1"
-count = 2
+creature = "grouse"
+variant = "meadow_grouse"
+count = 6

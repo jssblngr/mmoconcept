@@ -333,9 +333,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Shore16_26b","creature":"gull","count":4,"at":[3209.5,5058.5],"variant":"herring_gull"},
-		{"name":"Prowl16_26a","creature":"boar","count":2,"at":[3156.5,5102.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl16_26b","creature":"stoat","count":4,"at":[3092.5,5085.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl16_26c","creature":"stoat","count":2,"at":[3179.5,4999.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl16_26a","creature":"newt","count":4,"at":[3183.5,5121.5],"variant":"spotted_newt: 4, red_newt: 1"},
+		{"name":"Prowl16_26b","creature":"beetle","count":2,"at":[3125.5,5046.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl16_26c","creature":"hare","count":3,"at":[3101.5,5128.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [
 		{"name":"Aldous","resident":"bridgewarden","at":[3082.0,5182.6]}

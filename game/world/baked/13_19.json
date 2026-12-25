@@ -533,7 +533,7 @@
 		{"name":"Meadow13_19d","creature":"deer","count":3,"at":[2663.5,3663.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow13_19g","creature":"deer","count":5,"at":[2522.5,3750.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow13_19x","creature":"hare","count":3,"at":[2578.5,3813.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl13_19a","creature":"stoat","count":4,"at":[2589.5,3740.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl13_19a","creature":"hare","count":4,"at":[2589.5,3740.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

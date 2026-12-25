@@ -301,7 +301,7 @@ variant = "herring_gull"
 count = 4
 
 [node name="Prowl11_17a" type="Node3D" parent="Markers" unique_id=1171375868 instance=ExtResource("12_r12")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 172.50, 5.88, -12.50)
-creature = "hound"
-variant = "holt_hound"
-count = 2
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 135.50, 3.29, -23.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 4

@@ -345,8 +345,8 @@
 		{"name":"SouthTide1275","creature":"hound","count":1,"at":[999.5,2801.5],"variant":"surf_hound"},
 		{"name":"Wild5_14","creature":"hound","count":2,"at":[1098.0,2742.0],"variant":"holt_hound"},
 		{"name":"Meadow5_14c","creature":"fox","count":1,"at":[1068.5,2830.5],"variant":"red_fox"},
-		{"name":"Prowl5_14a","creature":"boar","count":2,"at":[1010.5,2716.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl5_14b","creature":"deer","count":4,"at":[1138.5,2821.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Prowl5_14a","creature":"hound","count":3,"at":[1030.5,2714.5],"variant":"holt_hound"},
+		{"name":"Prowl5_14b","creature":"hound","count":3,"at":[1138.5,2821.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

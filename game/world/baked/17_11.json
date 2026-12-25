@@ -393,10 +393,9 @@
 	"dens": [
 		{"name":"Meadow17_11c","creature":"grouse","count":4,"at":[3322.5,2190.5],"variant":"meadow_grouse"},
 		{"name":"Meadow17_11o","creature":"wolf","count":3,"at":[3379.5,2292.5],"variant":"grey_wolf"},
-		{"name":"Prowl17_11a","creature":"stoat","count":2,"at":[3304.5,2265.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl17_11b","creature":"grouse","count":6,"at":[3404.5,2229.5],"variant":"meadow_grouse"},
-		{"name":"Prowl17_11c","creature":"boar","count":2,"at":[3397.5,2143.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl17_11d","creature":"strider","count":1,"at":[3450.5,2292.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Prowl17_11a","creature":"fox","count":1,"at":[3393.5,2145.5],"variant":"red_fox"},
+		{"name":"Prowl17_11b","creature":"stoat","count":4,"at":[3419.5,2230.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl17_11c","creature":"bristleback","count":2,"at":[3307.5,2256.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

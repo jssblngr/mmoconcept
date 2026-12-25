@@ -31,17 +31,17 @@ count = 3
 [node name="Prowl21_24a" type="Node3D" parent="Markers" unique_id=1705290606 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 24.50, 14.79, -43.50)
 creature = "bristleback"
-variant = "pale_bristleback: 1, black_bristleback: 1"
-count = 3
+variant = "pale_bristleback: 1, black_bristleback: 1, moss_bristleback: 1"
+count = 2
 
 [node name="Prowl21_24b" type="Node3D" parent="Markers" unique_id=348073689 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 167.50, 16.49, -89.50)
-creature = "bear"
-variant = "brown_bear: 2, old_bear: 1"
-count = 1
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 170.50, 13.87, -6.50)
+creature = "grouse"
+variant = "wood_grouse"
+count = 3
 
 [node name="Prowl21_24c" type="Node3D" parent="Markers" unique_id=1186700130 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 139.50, 16.80, -180.50)
-creature = "deer"
-variant = "stag: 2, doe: 3"
-count = 2
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 167.50, 16.46, -108.50)
+creature = "fox"
+variant = "black_fox"
+count = 1

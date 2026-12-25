@@ -422,10 +422,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow22_30a","creature":"bristleback","count":2,"at":[4376.5,5859.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl22_30a","creature":"grouse","count":6,"at":[4300.5,5933.5],"variant":"meadow_grouse"},
-		{"name":"Prowl22_30b","creature":"strider","count":1,"at":[4301.5,5789.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl22_30c","creature":"hound","count":2,"at":[4235.5,5919.5],"variant":"holt_hound"},
-		{"name":"Prowl22_30d","creature":"bristleback","count":1,"at":[4289.5,5861.5],"variant":"bristleback: 3, pale_bristleback: 1"}
+		{"name":"Prowl22_30a","creature":"bristleback","count":1,"at":[4292.5,5791.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl22_30b","creature":"wolf","count":4,"at":[4301.5,5942.5],"variant":"grey_wolf"},
+		{"name":"Prowl22_30c","creature":"boar","count":3,"at":[4237.5,5917.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl22_30d","creature":"boar","count":2,"at":[4289.5,5861.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

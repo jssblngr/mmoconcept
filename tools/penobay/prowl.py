@@ -37,31 +37,51 @@ ROAD = 85               # hunters keep this far from the supply road and from pe
 HOME = 420              # and this far from Pebblewick, where everybody begins
 GENTLE = .2             # share of them that hurt nobody
 
+# The first corner gets harder with the walk from Pebblewick, in step with what
+# somebody has learned by then (tests/prey.gd, docs/hunting.md): inside HOME what
+# a newcomer can beat, to 650 m what a first evening can, to 1050 m the open
+# country's hunters with one fewer to a den, and past that whole packs.
+NEAR = {
+    "land":[("rat","barn_rat",2,3,4),("beetle","dor_beetle",1,2,3),("hare","jack_hare",1,2,2),("stoat","reed_stoat",1,1,2)],
+    "water":[("crab","shingle_crab",1,3,4),("newt","pond_newt",1,3,4)],
+}
+FIRST = {
+    "land":[("stoat","reed_stoat",2,3,4),("bristleback","bristleback: 4, rust_bristleback: 1",1,1,3.5),("beetle","dor_beetle",2,3,2.5),("stoat","dusk_stoat",1,1,2),("rat","barn_rat",3,4,1.5)],
+    "water":[("newt","pond_newt: 2, spotted_newt: 1",1,2,4),("crab","shingle_crab: 3, cove_crab: 1, blue_crab: 1",1,2,3),("stoat","reed_stoat",2,3,2)],
+}
+TIMID = ("rat","hare")  # these only bite when cornered, and may live near the road
+
 # creature, variants, fewest, most, share, from tier. In the first corner the tier is
 # the walk from Pebblewick (650, 1050 and 1500 m); past it, from the nearest font.
 STOATS = ("stoat","reed_stoat: 3, dusk_stoat: 1",2,4)
 HUNTERS = {
-    "meadow":[(*STOATS,3,0),("bristleback","bristleback: 3, pale_bristleback: 1",1,2,3,0),("strider","grey_strider: 2, crested_strider: 1",1,2,3,1),
-              ("hound","holt_hound",2,3,2.5,1),("boar","sow: 2, tusker: 1",1,3,2.5,1),("hound","surf_hound",1,2,1.5,2),("wolf","grey_wolf",3,4,1.5,2)],
-    "broad":[("bristleback","bristleback: 3, pale_bristleback: 2",1,3,3,0),("stoat","dusk_stoat",2,3,2,0),("boar","sow: 2, tusker: 1",2,4,4,1),
-             ("hound","holt_hound",2,3,3,1),("bristleback","pale_bristleback: 2, black_bristleback: 1",2,3,2,2),("wolf","grey_wolf",3,4,2,2),("bear","brown_bear",1,1,1.5,2)],
-    "spruce":[("bristleback","pale_bristleback: 1, black_bristleback: 1",1,3,3,0),("hound","gloam_hound: 1, holt_hound: 1",2,3,3,1),("wolf","grey_wolf: 3, black_wolf: 1",3,5,3,1),
-              ("stoat","dusk_stoat",2,4,2,0),("bear","brown_bear: 2, old_bear: 1",1,1,1.5,2),("moose","cow_moose: 2, bull_moose: 1",1,2,1.5,1)],
-    "marsh":[("toad","bog_toad: 3, king_toad: 1",2,4,4,1),("strider","grey_strider: 1, crested_strider: 1",1,2,3,1),("stoat","reed_stoat: 1, dusk_stoat: 2",2,4,3,0),
-             ("moose","cow_moose: 2, bull_moose: 1",1,2,1.5,1)],
-    "heath":[("strider","grey_strider: 1, crested_strider: 1",1,2,3.5,1),("stoat","dusk_stoat",2,3,2.5,0),("wolf","grey_wolf: 2, black_wolf: 1",3,4,2,2),
-             ("hound","surf_hound",1,2,2,2),("bristleback","bristleback: 1, black_bristleback: 1",1,2,2,1),("boar","sow: 2, tusker: 1",1,2,1.5,1)],
-    "felled":[("boar","sow: 3, tusker: 1",1,3,3,0),("stoat","dusk_stoat",2,4,2.5,0),("hound","holt_hound",2,3,3,1),("strider","grey_strider",1,2,2,1),("bear","brown_bear",1,1,1,2)],
-    "beach":[("crab","shingle_crab: 3, cove_crab: 1",2,4,4,0),("stoat","reed_stoat",2,3,1.5,0),("hound","surf_hound",1,2,2,2),("strider","grey_strider",1,1,1.5,1)],
-    "shore":[("toad","bog_toad",2,3,3,1),("strider","grey_strider: 2, crested_strider: 1",1,2,2.5,1),("stoat","reed_stoat: 2, dusk_stoat: 1",2,3,2.5,0),("crab","shingle_crab: 2, cove_crab: 1",2,3,1,0)],
+    "meadow":[(*STOATS,3,0),("bristleback","bristleback: 3, pale_bristleback: 1, rust_bristleback: 1",1,2,3,0),("strider","grey_strider: 3, crested_strider: 1, white_strider: 1",1,2,3,1),
+              ("hound","holt_hound",2,3,2.5,1),("boar","sow: 3, tusker: 1, red_boar: 1",1,3,2,1),("beetle","horned_beetle: 3, rust_beetle: 2",1,2,2.5,1),
+              ("hound","surf_hound",1,2,1.2,2),("wolf","grey_wolf",3,4,1.5,2),("lynx","wood_lynx",1,1,1.2,2)],
+    "broad":[("bristleback","bristleback: 3, pale_bristleback: 2, moss_bristleback: 3",1,3,3,0),("stoat","dusk_stoat",2,3,2,0),("beetle","horned_beetle: 3, midnight_beetle: 1",1,2,2.5,1),
+             ("boar","sow: 3, tusker: 1, red_boar: 1",2,4,3,1),("hound","holt_hound",2,3,2.5,1),("lynx","wood_lynx: 3, shade_lynx: 1",1,1,3,1),
+             ("bristleback","pale_bristleback: 2, black_bristleback: 1, moss_bristleback: 2",2,3,2,2),("wolf","grey_wolf",3,4,2,2),("bear","brown_bear",1,1,1.5,2)],
+    "spruce":[("bristleback","pale_bristleback: 1, black_bristleback: 1, moss_bristleback: 1",1,3,2.5,0),("hound","gloam_hound: 1, holt_hound: 1",2,3,2.5,1),
+              ("wolf","grey_wolf: 3, black_wolf: 1",3,5,3,1),("lynx","wood_lynx: 1, shade_lynx: 2",1,1,3,1),("gulon","gulon: 3, hoary_gulon: 1",1,1,2.5,1),
+              ("stoat","dusk_stoat: 2, white_stoat: 1",2,4,2,0),("bear","brown_bear: 2, old_bear: 1",1,1,1.5,2),("moose","cow_moose: 2, bull_moose: 1",1,2,1.5,1)],
+    "marsh":[("toad","bog_toad: 3, king_toad: 1, red_toad: 2",2,4,3.5,1),("newt","spotted_newt: 3, red_newt: 1",2,4,4,0),("strider","grey_strider: 1, crested_strider: 1, white_strider: 1",1,2,2.5,1),
+             ("stoat","reed_stoat: 1, dusk_stoat: 2",2,4,2,0),("bristleback","moss_bristleback",1,3,2,1),("moose","cow_moose: 2, bull_moose: 1",1,2,1.5,1)],
+    "heath":[("strider","grey_strider: 1, crested_strider: 1, white_strider: 2",1,2,3,1),("stoat","dusk_stoat: 1, white_stoat: 2",2,4,2.5,0),("wolf","grey_wolf: 1, white_wolf: 2",3,4,2,2),
+             ("gulon","gulon: 2, hoary_gulon: 1",1,1,2.5,1),("hound","ash_hound",2,3,2.5,1),("hound","surf_hound",1,2,1,2),
+             ("bristleback","rust_bristleback: 3, black_bristleback: 1",1,2,2.5,1),("beetle","rust_beetle: 2, midnight_beetle: 1",1,3,2,1),("boar","sow: 2, tusker: 1",1,2,1,1)],
+    "felled":[("boar","sow: 2, red_boar: 2, tusker: 1",1,3,2.5,0),("stoat","dusk_stoat",2,4,2,0),("beetle","horned_beetle: 1, rust_beetle: 2",1,3,2.5,1),("hound","ash_hound: 2, holt_hound: 1",2,3,3,1),
+              ("bristleback","rust_bristleback",1,2,2,1),("gulon","gulon",1,1,2,1),("strider","grey_strider",1,2,1,1),("bear","brown_bear",1,1,1,2)],
+    "beach":[("crab","shingle_crab: 3, cove_crab: 1, blue_crab: 2",2,4,4,0),("stoat","reed_stoat",2,3,1.5,0),("hound","surf_hound",1,2,2,2),("strider","grey_strider: 1, white_strider: 1",1,1,1.5,1)],
+    "shore":[("newt","spotted_newt: 4, red_newt: 1",2,4,3.5,0),("toad","bog_toad: 2, red_toad: 1",2,3,2.5,1),("strider","grey_strider: 2, crested_strider: 1",1,2,2,1),
+             ("stoat","reed_stoat: 2, dusk_stoat: 1",2,3,2,0),("crab","shingle_crab: 2, cove_crab: 1, blue_crab: 1",2,3,1,0)],
 }
 QUIET = {
     "meadow":[("deer","doe: 5, stag: 1",3,6,4),("hare","field_hare: 4, jack_hare: 1",3,4,4),("grouse","meadow_grouse",4,6,3),("fox","red_fox",1,1,3)],
-    "broad":[("deer","doe: 5, stag: 1",3,6,4),("fox","red_fox",1,1,3),("grouse","wood_grouse",3,5,3)],
-    "spruce":[("deer","stag: 2, doe: 3",2,4,3),("grouse","wood_grouse",3,4,2)],
+    "broad":[("deer","doe: 5, stag: 1",3,6,4),("fox","red_fox: 5, black_fox: 1",1,1,3),("grouse","wood_grouse",3,5,3)],
+    "spruce":[("deer","stag: 2, doe: 3",2,4,3),("grouse","wood_grouse",3,4,2),("fox","black_fox",1,1,1)],
     "marsh":[("heron","grey_heron",1,2,1),("deer","doe: 3, stag: 1",2,4,1)],
-    "heath":[("marmot","moor_marmot",4,6,3),("grouse","moor_grouse",4,6,3),("fox","moor_fox",1,1,2),("hare","jack_hare: 1, dune_hare: 2",3,4,2)],
-    "felled":[("hare","field_hare",2,4,3),("fox","red_fox",1,1,2),("grouse","wood_grouse",3,5,2)],
+    "heath":[("marmot","moor_marmot",4,6,3),("grouse","moor_grouse",4,6,3),("fox","moor_fox",1,1,2),("hare","white_hare: 2, jack_hare: 1",3,4,3)],
+    "felled":[("hare","field_hare",2,4,3),("fox","red_fox: 3, black_fox: 1",1,1,2),("grouse","wood_grouse",3,5,2)],
     "beach":[("gull","herring_gull",3,5,1),("piper","shore_piper",4,6,1)],
     "shore":[("heron","grey_heron",1,2,2),("piper","shore_piper",4,6,1)],
 }
@@ -109,13 +129,27 @@ def roll():
             country = "beach" if sand else "shore" if country=="meadow" else country
         walk = math.dist(p,home) if old else min(math.dist(p,f) for f in fonts)
         tier = sum(walk>=w for w in ((650,1050,1500) if old else (0,700,1500)))
+        home_far = math.dist(p,home)
         gentle = dice.random()<GENTLE
-        if not gentle and (quiet<ROAD or math.dist(p,home)<HOME):
+        if home_far<HOME:
+            pool = NEAR["water" if wet else "land"]
+            if quiet<ROAD:
+                pool = [r for r in pool if r[0] in TIMID]
+            if gentle or not pool:
+                pool = QUIET[country]
+        elif not gentle and quiet<ROAD:
             if dice.random()<.7:
                 continue
-            gentle = True
-        pool = QUIET[country] if gentle else [r for r in HUNTERS[country] if r[5]<=tier]
+            pool = QUIET[country]
+        elif gentle:
+            pool = QUIET[country]
+        elif old and tier==0:
+            pool = FIRST["water" if wet or country=="marsh" else "land"]
+        else:
+            pool = [r for r in HUNTERS[country] if r[5]<=tier]
         kind,variant,low,high,*_ = dice.choices(pool,[r[4] for r in pool])[0]
+        if old and tier==1 and high>1 and pool is not QUIET[country]:
+            low,high = max(1,low-1),high-1
         name = f"Prowl{tile[0]}_{tile[1]}{chr(97+letters[tile])}"
         letters[tile] += 1
         put(p)

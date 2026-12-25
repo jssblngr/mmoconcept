@@ -1116,10 +1116,10 @@
 		{"name":"Broad15_8a","creature":"boar","count":4,"at":[2905.5,1718.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Broad15_8b","creature":"boar","count":3,"at":[2945.5,1588.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Broad15_8k","creature":"boar","count":2,"at":[3056.5,1612.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl15_8a","creature":"boar","count":4,"at":[2970.5,1656.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl15_8b","creature":"hound","count":3,"at":[2990.5,1721.5],"variant":"holt_hound"},
-		{"name":"Prowl15_8c","creature":"grouse","count":5,"at":[3062.5,1686.5],"variant":"wood_grouse"},
-		{"name":"Prowl15_8d","creature":"hound","count":3,"at":[3010.5,1562.5],"variant":"holt_hound"}
+		{"name":"Prowl15_8a","creature":"bristleback","count":2,"at":[2970.5,1656.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
+		{"name":"Prowl15_8b","creature":"boar","count":3,"at":[2990.5,1721.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl15_8c","creature":"deer","count":6,"at":[3062.5,1686.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl15_8d","creature":"bristleback","count":3,"at":[3010.5,1562.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"}
 	],
 	"residents": [],
 	"regions": [],

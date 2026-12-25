@@ -980,10 +980,10 @@
 	"dens": [
 		{"name":"Spruce23_26a","creature":"wolf","count":5,"at":[4442.5,5092.5],"variant":"grey_wolf: 3, black_wolf: 1"},
 		{"name":"Spruce23_26c","creature":"deer","count":3,"at":[4588.5,5067.5],"variant":"stag: 2, doe: 3"},
-		{"name":"Prowl23_26a","creature":"hound","count":3,"at":[4466.5,5156.5],"variant":"holt_hound"},
-		{"name":"Prowl23_26b","creature":"stoat","count":4,"at":[4439.5,5015.5],"variant":"dusk_stoat"},
-		{"name":"Prowl23_26c","creature":"deer","count":2,"at":[4562.5,5138.5],"variant":"stag: 2, doe: 3"},
-		{"name":"Prowl23_26d","creature":"stoat","count":3,"at":[4516.5,5070.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl23_26a","creature":"lynx","count":1,"at":[4452.5,5005.5],"variant":"wood_lynx: 1, shade_lynx: 2"},
+		{"name":"Prowl23_26b","creature":"bristleback","count":2,"at":[4515.5,5080.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl23_26c","creature":"strider","count":1,"at":[4452.5,5178.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl23_26d","creature":"bear","count":1,"at":[4558.5,5172.5],"variant":"brown_bear: 2, old_bear: 1"}
 	],
 	"residents": [],
 	"regions": [],

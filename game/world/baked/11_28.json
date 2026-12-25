@@ -305,7 +305,9 @@
 		[2232.467,5565.528,0.933]
 	],
 	"groups": [1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl11_28a","creature":"strider","count":1,"at":[2251.5,5558.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

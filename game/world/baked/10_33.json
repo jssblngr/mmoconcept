@@ -398,7 +398,8 @@
 		{"name":"Heath10_33b","creature":"deer","count":6,"at":[2091.5,6500.5],"variant":"stag: 1, doe: 3"},
 		{"name":"Meadow10_33d","creature":"deer","count":3,"at":[1964.5,6417.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow10_33k","creature":"hare","count":3,"at":[2012.5,6357.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl10_33a","creature":"strider","count":1,"at":[1972.5,6494.5],"variant":"grey_strider: 1, crested_strider: 1"}
+		{"name":"Prowl10_33a","creature":"wolf","count":3,"at":[2028.5,6478.5],"variant":"grey_wolf: 1, white_wolf: 2"},
+		{"name":"Prowl10_33b","creature":"hound","count":3,"at":[1959.5,6510.5],"variant":"ash_hound"}
 	],
 	"residents": [],
 	"regions": [],

@@ -568,7 +568,7 @@
 	"dens": [
 		{"name":"Meadow27_21a","creature":"deer","count":6,"at":[5249.5,4128.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Spruce27_21k","creature":"moose","count":1,"at":[5356.5,4052.5],"variant":"cow_moose: 2, bull_moose: 1"},
-		{"name":"Prowl27_21a","creature":"fox","count":1,"at":[5270.5,4210.5],"variant":"red_fox"}
+		{"name":"Prowl27_21a","creature":"bristleback","count":2,"at":[5275.5,4208.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

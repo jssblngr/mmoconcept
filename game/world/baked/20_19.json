@@ -332,11 +332,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow20_19a","creature":"deer","count":4,"at":[3953.5,3738.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl20_19a","creature":"bristleback","count":2,"at":[3866.5,3751.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl20_19b","creature":"grouse","count":5,"at":[3926.5,3807.5],"variant":"meadow_grouse"},
-		{"name":"Prowl20_19c","creature":"hound","count":3,"at":[3899.5,3692.5],"variant":"holt_hound"},
-		{"name":"Prowl20_19d","creature":"bristleback","count":2,"at":[4020.5,3727.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl20_19e","creature":"bristleback","count":2,"at":[4019.5,3798.5],"variant":"bristleback: 3, pale_bristleback: 1"}
+		{"name":"Prowl20_19a","creature":"wolf","count":3,"at":[4023.5,3739.5],"variant":"grey_wolf"},
+		{"name":"Prowl20_19b","creature":"bristleback","count":2,"at":[3899.5,3692.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl20_19c","creature":"boar","count":3,"at":[3941.5,3807.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

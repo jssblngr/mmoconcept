@@ -310,9 +310,7 @@
 		[4051.054,2108.709,0.616]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [
-		{"name":"Prowl21_10a","creature":"deer","count":4,"at":[4069.5,2104.5],"variant":"doe: 3, stag: 1"}
-	],
+	"dens": [],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

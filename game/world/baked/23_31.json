@@ -353,8 +353,10 @@
 		{"name":"Meadow23_31a","creature":"wolf","count":4,"at":[4466.5,5990.5],"variant":"grey_wolf"},
 		{"name":"Felled23_31b","creature":"stoat","count":2,"at":[4451.5,6127.5],"variant":"dusk_stoat"},
 		{"name":"Meadow23_31d","creature":"deer","count":3,"at":[4588.5,5988.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl23_31a","creature":"hound","count":3,"at":[4523.5,6088.5],"variant":"holt_hound"},
-		{"name":"Prowl23_31b","creature":"hare","count":4,"at":[4429.5,6064.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Prowl23_31a","creature":"beetle","count":3,"at":[4602.5,6085.5],"variant":"horned_beetle: 1, rust_beetle: 2"},
+		{"name":"Prowl23_31b","creature":"hound","count":2,"at":[4449.5,6057.5],"variant":"ash_hound: 2, holt_hound: 1"},
+		{"name":"Prowl23_31c","creature":"hound","count":3,"at":[4548.5,6041.5],"variant":"ash_hound: 2, holt_hound: 1"},
+		{"name":"Prowl23_31d","creature":"boar","count":1,"at":[4540.5,6123.5],"variant":"sow: 2, red_boar: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

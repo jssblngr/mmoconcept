@@ -335,9 +335,9 @@
 	"dens": [
 		{"name":"SouthLane1245","creature":"hound","count":1,"at":[2028.5,2847.5],"variant":"surf_hound"},
 		{"name":"Wild10_14","creature":"hound","count":2,"at":[1976.0,2753.0],"variant":"holt_hound"},
-		{"name":"Prowl10_14a","creature":"bristleback","count":1,"at":[2085.5,2759.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl10_14b","creature":"deer","count":3,"at":[1947.5,2815.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl10_14c","creature":"strider","count":2,"at":[2105.5,2845.5],"variant":"grey_strider: 1, crested_strider: 1"}
+		{"name":"Prowl10_14a","creature":"hare","count":3,"at":[1932.5,2834.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl10_14b","creature":"newt","count":3,"at":[2073.5,2760.5],"variant":"spotted_newt: 3, red_newt: 1"},
+		{"name":"Prowl10_14c","creature":"moose","count":1,"at":[2105.5,2845.5],"variant":"cow_moose: 2, bull_moose: 1"}
 	],
 	"residents": [
 		{"name":"Brunna","resident":"mauler","at":[1980.0,2860.0]}

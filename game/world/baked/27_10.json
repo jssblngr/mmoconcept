@@ -378,10 +378,10 @@
 	"groups": [2,5,5,5,5,2,1,2,3,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow27_10b","creature":"grouse","count":6,"at":[5271.5,2042.5],"variant":"meadow_grouse"},
-		{"name":"Prowl27_10a","creature":"grouse","count":4,"at":[5245.5,1957.5],"variant":"meadow_grouse"},
-		{"name":"Prowl27_10b","creature":"strider","count":1,"at":[5336.5,1984.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl27_10c","creature":"stoat","count":4,"at":[5333.5,2089.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl27_10d","creature":"strider","count":1,"at":[5217.5,2091.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Prowl27_10a","creature":"hound","count":3,"at":[5325.5,1992.5],"variant":"holt_hound"},
+		{"name":"Prowl27_10b","creature":"hound","count":2,"at":[5236.5,1970.5],"variant":"holt_hound"},
+		{"name":"Prowl27_10c","creature":"hound","count":3,"at":[5217.5,2091.5],"variant":"holt_hound"},
+		{"name":"Prowl27_10d","creature":"fox","count":1,"at":[5333.5,2089.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

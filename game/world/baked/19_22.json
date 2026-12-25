@@ -350,11 +350,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow19_22a","creature":"hound","count":1,"at":[3777.5,4325.5],"variant":"surf_hound"},
-		{"name":"Prowl19_22a","creature":"hare","count":4,"at":[3689.5,4399.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl19_22b","creature":"hare","count":3,"at":[3678.5,4317.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl19_22c","creature":"hound","count":3,"at":[3796.5,4234.5],"variant":"holt_hound"},
-		{"name":"Prowl19_22d","creature":"toad","count":3,"at":[3759.5,4394.5],"variant":"bog_toad"},
-		{"name":"Prowl19_22e","creature":"strider","count":1,"at":[3698.5,4245.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Prowl19_22a","creature":"deer","count":5,"at":[3701.5,4316.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl19_22b","creature":"hound","count":2,"at":[3831.5,4284.5],"variant":"holt_hound"},
+		{"name":"Prowl19_22c","creature":"boar","count":3,"at":[3712.5,4401.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

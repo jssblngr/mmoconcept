@@ -28,12 +28,12 @@ things = PackedFloat32Array(8, -92.2, 26.28, 93.6, 77, 1.19, 14, -84.0, 27.17, 9
 
 [node name="Prowl30_18a" type="Node3D" parent="Markers" unique_id=1909669770 instance=ExtResource("prowl_den")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 76.50, 34.30, -169.50)
-creature = "grouse"
-variant = "wood_grouse"
-count = 3
+creature = "lynx"
+variant = "wood_lynx: 1, shade_lynx: 2"
+count = 1
 
 [node name="Prowl30_18b" type="Node3D" parent="Markers" unique_id=274778508 instance=ExtResource("prowl_den")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 49.50, 29.86, -53.50)
 creature = "hound"
 variant = "gloam_hound: 1, holt_hound: 1"
-count = 3
+count = 2

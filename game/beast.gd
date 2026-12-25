@@ -160,6 +160,24 @@ const FORMS := {
 	"ant":{"kin":"bug","model":{"scout":"scout","forager":"scout","worker":"scout","broodling":"scout",
 		"warrior":"warrior","maw":"warrior","guard":"warrior","warden":"warrior","queen":"warrior"},
 		"shadow":[1.6,.5],"belly":.62,"span":1.25,"bury":.55,"buries":true,"mire":Color("4f2c22"),"poses":{}},
+	# 0.72
+	"lynx":{"kin":"quad","model":"lynx","shadow":[1.2,.5],"belly":.26,"flex":12.0,"leap":.16,"shine":.6,"poses":{
+		Pose.WARN:{SINK:.22,NECK:-6,HEAD:6,JAW:.9,EAR:1.3,PITCH:-4,STIFF:1},
+		Pose.CALL:{NECK:20,HEAD:24,JAW:.8,EAR:.8,STIFF:1},
+		Pose.FEED:{PITCH:-8,NECK:-52,HEAD:10,NIBBLE:.7}}},
+	"gulon":{"kin":"quad","model":"gulon","shadow":[1.3,.55],"belly":.52,"flex":9.0,"bound":true,"leap":.12,"poses":{
+		Pose.WARN:{PITCH:10,NECK:4,HEAD:-8,JAW:1,EAR:1,TAIL:34,STIFF:1},
+		Pose.FEED:{PITCH:-5,NECK:-34,HEAD:2,NIBBLE:1}}},
+	"newt":{"kin":"quad","model":"newt","shadow":[1.3,.5],"belly":.55,"flex":0.0,"leap":0.0,"span":1.5,"shine":.4,"poses":{
+		Pose.WATCH:{PITCH:7,NECK:10,STIFF:1},
+		Pose.WARN:{PITCH:9,NECK:12,JAW:.9,TAIL:26,STIFF:1},
+		Pose.FEED:{NECK:-12,NIBBLE:.6},
+		Pose.CHARGE:{NECK:-4,JAW:.7,PITCH:-2},
+		Pose.CALL:{PITCH:12,NECK:18,JAW:.8,STIFF:1},
+		Pose.HIDE:{SINK:1,NECK:-6,STIFF:1}}},
+	"beetle":{"kin":"bug","model":"beetle","shadow":[1.6,.55],"belly":.52,"poses":{
+		Pose.WARN:{PITCH:16,JAW:.8,REAR:.8,STIFF:1},
+		Pose.CHARGE:{PITCH:-9,SINK:.15}}},
 	"wisp":{"kin":"wisp","model":"","shadow":[.9,.12],"poses":{}},
 }
 const FALLBACK := "weaver"

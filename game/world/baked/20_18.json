@@ -356,11 +356,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow20_18a","creature":"boar","count":1,"at":[3932.5,3562.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl20_18a","creature":"hound","count":3,"at":[3891.5,3614.5],"variant":"holt_hound"},
-		{"name":"Prowl20_18b","creature":"stoat","count":2,"at":[3976.5,3627.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl20_18c","creature":"fox","count":1,"at":[3938.5,3462.5],"variant":"red_fox"},
-		{"name":"Prowl20_18d","creature":"stoat","count":3,"at":[3857.5,3550.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl20_18e","creature":"boar","count":1,"at":[3998.5,3563.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Prowl20_18a","creature":"stoat","count":2,"at":[3969.5,3631.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl20_18b","creature":"stoat","count":3,"at":[3959.5,3500.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl20_18c","creature":"bristleback","count":1,"at":[3864.5,3600.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl20_18d","creature":"beetle","count":1,"at":[3858.5,3522.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl20_18e","creature":"bristleback","count":1,"at":[3998.5,3563.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

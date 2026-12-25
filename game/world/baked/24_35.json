@@ -1188,7 +1188,7 @@
 		{"name":"Broad24_35a","creature":"bristleback","count":2,"at":[4695.5,6849.5],"variant":"pale_bristleback: 2, black_bristleback: 1"},
 		{"name":"Broad24_35g","creature":"boar","count":3,"at":[4789.5,6786.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Broad24_35j","creature":"hound","count":2,"at":[4633.5,6747.5],"variant":"holt_hound"},
-		{"name":"Prowl24_35a","creature":"deer","count":4,"at":[4794.5,6896.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Prowl24_35a","creature":"lynx","count":1,"at":[4794.5,6896.5],"variant":"wood_lynx: 3, shade_lynx: 1"}
 	],
 	"residents": [],
 	"regions": [],

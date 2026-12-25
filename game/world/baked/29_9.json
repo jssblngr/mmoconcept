@@ -937,10 +937,10 @@
 	"dens": [
 		{"name":"Spruce29_9a","creature":"wolf","count":5,"at":[5605.5,1906.5],"variant":"grey_wolf: 3, black_wolf: 1"},
 		{"name":"Meadow29_9b","creature":"hare","count":3,"at":[5687.5,1818.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl29_9a","creature":"bristleback","count":2,"at":[5751.5,1863.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl29_9b","creature":"stoat","count":3,"at":[5645.5,1761.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl29_9c","creature":"hound","count":3,"at":[5585.5,1809.5],"variant":"gloam_hound: 1, holt_hound: 1"},
-		{"name":"Prowl29_9d","creature":"wolf","count":4,"at":[5729.5,1758.5],"variant":"grey_wolf: 3, black_wolf: 1"}
+		{"name":"Prowl29_9a","creature":"wolf","count":4,"at":[5751.5,1863.5],"variant":"grey_wolf"},
+		{"name":"Prowl29_9b","creature":"deer","count":5,"at":[5640.5,1759.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl29_9c","creature":"wolf","count":3,"at":[5585.5,1809.5],"variant":"grey_wolf: 3, black_wolf: 1"},
+		{"name":"Prowl29_9d","creature":"moose","count":2,"at":[5729.5,1758.5],"variant":"cow_moose: 2, bull_moose: 1"}
 	],
 	"residents": [],
 	"regions": [],

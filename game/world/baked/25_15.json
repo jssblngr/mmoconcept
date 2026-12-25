@@ -364,7 +364,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl25_15a","creature":"hound","count":2,"at":[4875.5,2954.5],"variant":"holt_hound"}
+		{"name":"Prowl25_15a","creature":"crab","count":2,"at":[4845.5,2988.5],"variant":"shingle_crab: 2, cove_crab: 1, blue_crab: 1"},
+		{"name":"Prowl25_15b","creature":"crab","count":2,"at":[4894.5,2943.5],"variant":"shingle_crab: 2, cove_crab: 1, blue_crab: 1"}
 	],
 	"residents": [],
 	"regions": [],

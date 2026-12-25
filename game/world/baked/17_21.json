@@ -393,10 +393,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath17_21a","creature":"fox","count":1,"at":[3349.5,4112.5],"variant":"moor_fox"},
-		{"name":"Prowl17_21a","creature":"bristleback","count":1,"at":[3389.5,4042.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl17_21b","creature":"hare","count":3,"at":[3288.5,4153.5],"variant":"jack_hare: 1, dune_hare: 2"},
-		{"name":"Prowl17_21c","creature":"wolf","count":4,"at":[3280.5,4072.5],"variant":"grey_wolf"},
-		{"name":"Prowl17_21d","creature":"wolf","count":3,"at":[3368.5,4177.5],"variant":"grey_wolf: 2, black_wolf: 1"}
+		{"name":"Prowl17_21a","creature":"marmot","count":4,"at":[3387.5,4175.5],"variant":"moor_marmot"},
+		{"name":"Prowl17_21b","creature":"strider","count":2,"at":[3277.5,4150.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 2"},
+		{"name":"Prowl17_21c","creature":"strider","count":2,"at":[3390.5,4056.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

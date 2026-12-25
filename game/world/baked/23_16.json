@@ -342,10 +342,10 @@
 	"dens": [
 		{"name":"Meadow23_16a","creature":"hare","count":4,"at":[4443.5,3242.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow23_16f","creature":"hare","count":3,"at":[4530.5,3162.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl23_16a","creature":"wolf","count":4,"at":[4581.5,3109.5],"variant":"grey_wolf"},
-		{"name":"Prowl23_16b","creature":"deer","count":3,"at":[4446.5,3172.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl23_16c","creature":"stoat","count":2,"at":[4512.5,3232.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl23_16d","creature":"deer","count":5,"at":[4473.5,3102.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Prowl23_16a","creature":"strider","count":1,"at":[4593.5,3134.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl23_16b","creature":"stoat","count":3,"at":[4458.5,3084.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl23_16c","creature":"hare","count":3,"at":[4446.5,3172.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl23_16d","creature":"lynx","count":1,"at":[4534.5,3234.5],"variant":"wood_lynx"}
 	],
 	"residents": [],
 	"regions": [

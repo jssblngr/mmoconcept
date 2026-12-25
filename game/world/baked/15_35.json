@@ -528,9 +528,8 @@
 	"dens": [
 		{"name":"Heath15_35d","creature":"strider","count":1,"at":[2933.5,6791.5],"variant":"crested_strider"},
 		{"name":"Broad15_35h","creature":"bristleback","count":2,"at":[3057.5,6855.5],"variant":"pale_bristleback: 2, black_bristleback: 1"},
-		{"name":"Prowl15_35a","creature":"hare","count":3,"at":[2924.5,6868.5],"variant":"jack_hare: 1, dune_hare: 2"},
-		{"name":"Prowl15_35b","creature":"boar","count":2,"at":[3004.5,6779.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl15_35c","creature":"stoat","count":2,"at":[2987.5,6848.5],"variant":"dusk_stoat"}
+		{"name":"Prowl15_35a","creature":"hound","count":3,"at":[2943.5,6869.5],"variant":"holt_hound"},
+		{"name":"Prowl15_35b","creature":"hound","count":2,"at":[3013.5,6780.5],"variant":"ash_hound"}
 	],
 	"residents": [],
 	"regions": [],

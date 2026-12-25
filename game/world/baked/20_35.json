@@ -1010,8 +1010,9 @@
 	"groups": [1,1,1,96,8,8,5,7,27,27,27,27,27,27,1,5,27,1,1,14,2,1,1,5,1,5,1,5,1,27,27,27,3,2,1,2,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,1,1,1,1,1,1,1,1,1,1,1,1,27,27,27,27,27,27,27,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Felled20_35a","creature":"grouse","count":5,"at":[3954.5,6767.5],"variant":"wood_grouse"},
-		{"name":"Prowl20_35a","creature":"stoat","count":4,"at":[3960.5,6885.5],"variant":"dusk_stoat"},
-		{"name":"Prowl20_35b","creature":"hare","count":4,"at":[3900.5,6813.5],"variant":"field_hare"}
+		{"name":"Prowl20_35a","creature":"bristleback","count":1,"at":[3915.5,6834.5],"variant":"rust_bristleback"},
+		{"name":"Prowl20_35b","creature":"grouse","count":5,"at":[3960.5,6885.5],"variant":"wood_grouse"},
+		{"name":"Prowl20_35c","creature":"bristleback","count":1,"at":[4019.5,6792.5],"variant":"rust_bristleback"}
 	],
 	"residents": [
 		{"name":"Hob","resident":"sawyer","at":[3891.0,6741.0]},

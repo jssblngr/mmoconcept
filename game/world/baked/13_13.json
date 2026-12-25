@@ -362,7 +362,8 @@
 		{"name":"Meadow13_13c","creature":"deer","count":4,"at":[2579.5,2523.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow13_13e","creature":"deer","count":3,"at":[2542.5,2599.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow13_13f","creature":"grouse","count":4,"at":[2669.5,2521.5],"variant":"meadow_grouse"},
-		{"name":"Prowl13_13a","creature":"stoat","count":4,"at":[2560.5,2663.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl13_13a","creature":"bristleback","count":2,"at":[2507.5,2660.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl13_13b","creature":"beetle","count":1,"at":[2504.5,2524.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

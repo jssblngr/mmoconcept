@@ -971,9 +971,9 @@
 		{"name":"Broad19_16a","creature":"boar","count":2,"at":[3828.5,3100.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Broad19_16b","creature":"deer","count":4,"at":[3797.5,3237.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Broad19_16e","creature":"fox","count":1,"at":[3654.5,3146.5],"variant":"red_fox"},
-		{"name":"Prowl19_16a","creature":"bristleback","count":3,"at":[3818.5,3172.5],"variant":"pale_bristleback: 2, black_bristleback: 1"},
-		{"name":"Prowl19_16b","creature":"boar","count":2,"at":[3728.5,3220.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl19_16c","creature":"deer","count":3,"at":[3738.5,3142.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Prowl19_16a","creature":"bristleback","count":3,"at":[3818.5,3172.5],"variant":"pale_bristleback: 2, black_bristleback: 1, moss_bristleback: 2"},
+		{"name":"Prowl19_16b","creature":"stoat","count":2,"at":[3738.5,3142.5],"variant":"dusk_stoat"},
+		{"name":"Prowl19_16c","creature":"boar","count":2,"at":[3728.5,3208.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

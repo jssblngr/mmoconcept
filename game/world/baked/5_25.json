@@ -360,7 +360,7 @@
 		{"name":"Meadow5_25e","creature":"fox","count":1,"at":[1060.5,4865.5],"variant":"red_fox"},
 		{"name":"Meadow5_25h","creature":"deer","count":4,"at":[1118.5,4807.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow5_25k","creature":"deer","count":6,"at":[1030.5,4971.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl5_25a","creature":"stoat","count":3,"at":[979.5,4813.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl5_25a","creature":"boar","count":2,"at":[986.5,4822.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

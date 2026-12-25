@@ -656,8 +656,9 @@
 	"dens": [
 		{"name":"Felled20_34b","creature":"hare","count":4,"at":[3858.5,6585.5],"variant":"field_hare"},
 		{"name":"Felled20_34c","creature":"stoat","count":3,"at":[3975.5,6545.5],"variant":"dusk_stoat"},
-		{"name":"Prowl20_34a","creature":"hound","count":3,"at":[3966.5,6655.5],"variant":"holt_hound"},
-		{"name":"Prowl20_34b","creature":"stoat","count":4,"at":[4008.5,6709.5],"variant":"dusk_stoat"}
+		{"name":"Prowl20_34a","creature":"hare","count":3,"at":[3933.5,6642.5],"variant":"field_hare"},
+		{"name":"Prowl20_34b","creature":"hare","count":2,"at":[4014.5,6708.5],"variant":"field_hare"},
+		{"name":"Prowl20_34c","creature":"boar","count":1,"at":[4025.5,6591.5],"variant":"sow: 2, red_boar: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [

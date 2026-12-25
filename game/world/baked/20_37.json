@@ -369,11 +369,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow20_37b","creature":"grouse","count":6,"at":[3906.5,7281.5],"variant":"meadow_grouse"},
-		{"name":"Prowl20_37a","creature":"bristleback","count":2,"at":[4009.5,7212.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl20_37b","creature":"hare","count":3,"at":[3968.5,7145.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl20_37c","creature":"bristleback","count":1,"at":[3868.5,7224.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl20_37d","creature":"grouse","count":5,"at":[3893.5,7136.5],"variant":"meadow_grouse"},
-		{"name":"Prowl20_37e","creature":"bristleback","count":2,"at":[3937.5,7222.5],"variant":"bristleback: 3, pale_bristleback: 1"}
+		{"name":"Prowl20_37a","creature":"beetle","count":2,"at":[3968.5,7145.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl20_37b","creature":"hare","count":4,"at":[3888.5,7153.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl20_37c","creature":"deer","count":6,"at":[4009.5,7212.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl20_37d","creature":"stoat","count":2,"at":[3868.5,7224.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl20_37e","creature":"grouse","count":6,"at":[3937.5,7222.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

@@ -510,10 +510,10 @@
 	"dens": [
 		{"name":"Meadow23_28a","creature":"wolf","count":3,"at":[4585.5,5545.5],"variant":"grey_wolf"},
 		{"name":"Meadow23_28b","creature":"hare","count":3,"at":[4427.5,5437.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl23_28a","creature":"hare","count":3,"at":[4483.5,5483.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl23_28b","creature":"boar","count":1,"at":[4518.5,5550.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl23_28c","creature":"strider","count":1,"at":[4576.5,5473.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl23_28d","creature":"hound","count":2,"at":[4442.5,5556.5],"variant":"surf_hound"}
+		{"name":"Prowl23_28a","creature":"hound","count":3,"at":[4483.5,5483.5],"variant":"holt_hound"},
+		{"name":"Prowl23_28b","creature":"fox","count":1,"at":[4502.5,5385.5],"variant":"red_fox: 5, black_fox: 1"},
+		{"name":"Prowl23_28c","creature":"hound","count":2,"at":[4551.5,5487.5],"variant":"holt_hound"},
+		{"name":"Prowl23_28d","creature":"deer","count":6,"at":[4442.5,5556.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -1243,9 +1243,9 @@
 	"dens": [
 		{"name":"Spruce29_26a","creature":"bristleback","count":2,"at":[5704.5,5096.5],"variant":"black_bristleback"},
 		{"name":"Lights29_26","creature":"wisp","count":3,"at":[5720.5,5048.5],"variant":"far_wisp"},
-		{"name":"Prowl29_26a","creature":"deer","count":2,"at":[5654.5,5163.5],"variant":"stag: 2, doe: 3"},
-		{"name":"Prowl29_26b","creature":"moose","count":1,"at":[5623.5,5034.5],"variant":"cow_moose: 2, bull_moose: 1"},
-		{"name":"Prowl29_26c","creature":"hound","count":2,"at":[5740.5,5162.5],"variant":"gloam_hound: 1, holt_hound: 1"}
+		{"name":"Prowl29_26a","creature":"gulon","count":1,"at":[5654.5,5163.5],"variant":"gulon: 3, hoary_gulon: 1"},
+		{"name":"Prowl29_26b","creature":"lynx","count":1,"at":[5599.5,5088.5],"variant":"wood_lynx: 1, shade_lynx: 2"},
+		{"name":"Prowl29_26c","creature":"bristleback","count":1,"at":[5740.5,5162.5],"variant":"pale_bristleback: 1, black_bristleback: 1, moss_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

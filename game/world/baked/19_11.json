@@ -557,7 +557,7 @@
 	"dens": [
 		{"name":"Meadow19_11a","creature":"fox","count":1,"at":[3683.5,2227.5],"variant":"red_fox"},
 		{"name":"Meadow19_11b","creature":"boar","count":2,"at":[3815.5,2230.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl19_11a","creature":"strider","count":2,"at":[3747.5,2197.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Prowl19_11a","creature":"lynx","count":1,"at":[3748.5,2198.5],"variant":"wood_lynx"}
 	],
 	"residents": [],
 	"regions": [],

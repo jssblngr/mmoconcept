@@ -432,9 +432,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Marsh20_9b","creature":"heron","count":2,"at":[3993.5,1846.5],"variant":"grey_heron"},
-		{"name":"Prowl20_9a","creature":"toad","count":2,"at":[3931.5,1791.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Prowl20_9b","creature":"stoat","count":3,"at":[3871.5,1837.5],"variant":"reed_stoat: 1, dusk_stoat: 2"},
-		{"name":"Prowl20_9c","creature":"moose","count":1,"at":[3922.5,1898.5],"variant":"cow_moose: 2, bull_moose: 1"}
+		{"name":"Prowl20_9a","creature":"newt","count":2,"at":[3935.5,1778.5],"variant":"spotted_newt: 3, red_newt: 1"},
+		{"name":"Prowl20_9b","creature":"toad","count":2,"at":[3871.5,1837.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"}
 	],
 	"residents": [],
 	"regions": [],

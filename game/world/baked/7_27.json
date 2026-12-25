@@ -372,8 +372,7 @@
 		{"name":"Bluff324","creature":"bristleback","count":2,"at":[1495.5,5185.5],"variant":"black_bristleback"},
 		{"name":"Wild7_27","creature":"strider","count":1,"at":[1407.0,5338.0],"variant":"crested_strider"},
 		{"name":"Heath7_27c","creature":"grouse","count":6,"at":[1355.5,5205.5],"variant":"moor_grouse"},
-		{"name":"Prowl7_27a","creature":"grouse","count":6,"at":[1521.5,5285.5],"variant":"moor_grouse"},
-		{"name":"Prowl7_27b","creature":"grouse","count":5,"at":[1403.5,5262.5],"variant":"moor_grouse"}
+		{"name":"Prowl7_27a","creature":"marmot","count":6,"at":[1475.5,5315.5],"variant":"moor_marmot"}
 	],
 	"residents": [
 		{"name":"Oda","resident":"ringkeeper","at":[1460.0,5260.0]}

@@ -973,8 +973,8 @@
 	"groups": [1,1,5,65,88,27,27,27,27,27,27,27,27,27,27,27,18,18,18,18,18,14,14,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"MillRats","creature":"rat","count":4,"at":[4893.0,3970.0],"variant":"barn_rat"},
-		{"name":"Prowl25_20a","creature":"fox","count":1,"at":[4959.5,3956.5],"variant":"red_fox"},
-		{"name":"Prowl25_20b","creature":"deer","count":3,"at":[4884.5,3894.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Prowl25_20a","creature":"fox","count":1,"at":[4950.5,3920.5],"variant":"red_fox"},
+		{"name":"Prowl25_20b","creature":"hound","count":3,"at":[4970.5,3989.5],"variant":"holt_hound"}
 	],
 	"residents": [
 		{"name":"Greta","resident":"millwright","at":[4875.5,3947.5]}

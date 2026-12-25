@@ -377,7 +377,8 @@
 		{"name":"River140","creature":"hound","count":2,"at":[1551.5,5346.5],"variant":"holt_hound"},
 		{"name":"Wild8_27","creature":"hound","count":2,"at":[1682.0,5348.0],"variant":"holt_hound"},
 		{"name":"Heath8_27a","creature":"grouse","count":5,"at":[1649.5,5271.5],"variant":"moor_grouse"},
-		{"name":"Heath8_27s","creature":"fox","count":1,"at":[1589.5,5214.5],"variant":"moor_fox"}
+		{"name":"Heath8_27s","creature":"fox","count":1,"at":[1589.5,5214.5],"variant":"moor_fox"},
+		{"name":"Prowl8_27a","creature":"beetle","count":2,"at":[1546.5,5271.5],"variant":"rust_beetle: 2, midnight_beetle: 1"}
 	],
 	"residents": [],
 	"regions": [],

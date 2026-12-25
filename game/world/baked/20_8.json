@@ -425,8 +425,9 @@
 	"dens": [
 		{"name":"Marsh20_8a","creature":"toad","count":3,"at":[3865.5,1691.5],"variant":"bog_toad: 3, king_toad: 1"},
 		{"name":"Marsh20_8q","creature":"toad","count":4,"at":[3868.5,1563.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Prowl20_8a","creature":"stoat","count":2,"at":[3939.5,1614.5],"variant":"reed_stoat: 1, dusk_stoat: 2"},
-		{"name":"Prowl20_8b","creature":"strider","count":1,"at":[4016.5,1628.5],"variant":"grey_strider: 1, crested_strider: 1"}
+		{"name":"Prowl20_8a","creature":"newt","count":3,"at":[4002.5,1649.5],"variant":"spotted_newt: 3, red_newt: 1"},
+		{"name":"Prowl20_8b","creature":"strider","count":2,"at":[3936.5,1625.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl20_8c","creature":"heron","count":1,"at":[3986.5,1568.5],"variant":"grey_heron"}
 	],
 	"residents": [],
 	"regions": [

@@ -30,12 +30,18 @@ count = 3
 
 [node name="Prowl19_17a" type="Node3D" parent="Markers" unique_id=428233691 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 115.50, 7.08, -158.50)
-creature = "grouse"
-variant = "wood_grouse"
-count = 4
+creature = "bear"
+variant = "brown_bear"
+count = 1
 
 [node name="Prowl19_17b" type="Node3D" parent="Markers" unique_id=1944553775 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 46.50, 8.20, -78.50)
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 29.50, 8.30, -79.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 4
+
+[node name="Prowl19_17c" type="Node3D" parent="Markers" unique_id=1548117118 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 93.50, 7.78, -18.50)
 creature = "stoat"
 variant = "dusk_stoat"
-count = 3
+count = 2

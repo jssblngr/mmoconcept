@@ -609,7 +609,8 @@
 	"dens": [
 		{"name":"Meadow22_20a","creature":"hare","count":3,"at":[4338.5,3930.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow22_20c","creature":"deer","count":6,"at":[4241.5,4010.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl22_20a","creature":"stoat","count":2,"at":[4410.5,3928.5],"variant":"dusk_stoat"}
+		{"name":"Prowl22_20a","creature":"fox","count":1,"at":[4404.5,3889.5],"variant":"red_fox"},
+		{"name":"Prowl22_20b","creature":"grouse","count":4,"at":[4238.5,3930.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

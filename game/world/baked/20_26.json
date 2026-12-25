@@ -941,10 +941,10 @@
 	"dens": [
 		{"name":"Meadow20_26a","creature":"grouse","count":5,"at":[3992.5,5173.5],"variant":"meadow_grouse"},
 		{"name":"Spruce20_26c","creature":"wolf","count":4,"at":[3875.5,5085.5],"variant":"grey_wolf: 3, black_wolf: 1"},
-		{"name":"Prowl20_26a","creature":"bristleback","count":2,"at":[3877.5,4998.5],"variant":"pale_bristleback: 1, black_bristleback: 1"},
-		{"name":"Prowl20_26b","creature":"wolf","count":4,"at":[3853.5,5177.5],"variant":"grey_wolf"},
-		{"name":"Prowl20_26c","creature":"wolf","count":3,"at":[3987.5,5092.5],"variant":"grey_wolf: 3, black_wolf: 1"},
-		{"name":"Prowl20_26d","creature":"stoat","count":4,"at":[3941.5,5025.5],"variant":"dusk_stoat"}
+		{"name":"Prowl20_26a","creature":"wolf","count":4,"at":[3966.5,5104.5],"variant":"grey_wolf: 3, black_wolf: 1"},
+		{"name":"Prowl20_26b","creature":"bristleback","count":1,"at":[3888.5,5152.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl20_26c","creature":"gulon","count":1,"at":[3941.5,5025.5],"variant":"gulon: 3, hoary_gulon: 1"},
+		{"name":"Prowl20_26d","creature":"gulon","count":1,"at":[4005.5,5047.5],"variant":"gulon: 3, hoary_gulon: 1"}
 	],
 	"residents": [],
 	"regions": [],

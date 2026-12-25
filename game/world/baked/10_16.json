@@ -391,7 +391,7 @@
 		{"name":"Wild10_16","creature":"stoat","count":3,"at":[2017.0,3225.0],"variant":"dusk_stoat"},
 		{"name":"Marsh10_16f","creature":"toad","count":2,"at":[2006.5,3078.5],"variant":"bog_toad: 3, king_toad: 1"},
 		{"name":"Marsh10_16g","creature":"heron","count":2,"at":[1940.5,3242.5],"variant":"grey_heron"},
-		{"name":"Prowl10_16a","creature":"strider","count":2,"at":[2080.5,3086.5],"variant":"grey_strider: 1, crested_strider: 1"}
+		{"name":"Prowl10_16a","creature":"deer","count":3,"at":[2085.5,3106.5],"variant":"doe: 3, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

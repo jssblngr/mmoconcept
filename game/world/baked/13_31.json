@@ -363,9 +363,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow13_31a","creature":"deer","count":5,"at":[2626.5,6029.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl13_31a","creature":"hound","count":2,"at":[2592.5,6105.5],"variant":"surf_hound"},
-		{"name":"Prowl13_31b","creature":"stoat","count":4,"at":[2544.5,6017.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl13_31c","creature":"stoat","count":2,"at":[2524.5,6111.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl13_31a","creature":"bristleback","count":2,"at":[2522.5,6098.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl13_31b","creature":"boar","count":2,"at":[2617.5,6113.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl13_31c","creature":"lynx","count":1,"at":[2551.5,6021.5],"variant":"wood_lynx"}
 	],
 	"residents": [],
 	"regions": [

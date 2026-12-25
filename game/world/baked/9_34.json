@@ -425,9 +425,9 @@
 	"dens": [
 		{"name":"Heath9_34a","creature":"mossback","count":1,"at":[1815.5,6560.5],"variant":"lichen_mossback"},
 		{"name":"Beach9_34b","creature":"gull","count":3,"at":[1743.5,6646.5],"variant":"herring_gull"},
-		{"name":"Prowl9_34a","creature":"strider","count":1,"at":[1912.5,6709.5],"variant":"grey_strider: 1, crested_strider: 1"},
-		{"name":"Prowl9_34b","creature":"bristleback","count":2,"at":[1815.5,6635.5],"variant":"bristleback: 1, black_bristleback: 1"},
-		{"name":"Prowl9_34c","creature":"wolf","count":4,"at":[1884.5,6588.5],"variant":"grey_wolf: 2, black_wolf: 1"}
+		{"name":"Prowl9_34a","creature":"hound","count":2,"at":[1831.5,6670.5],"variant":"surf_hound"},
+		{"name":"Prowl9_34b","creature":"gulon","count":1,"at":[1912.5,6709.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl9_34c","creature":"strider","count":1,"at":[1906.5,6579.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 2"}
 	],
 	"residents": [],
 	"regions": [],

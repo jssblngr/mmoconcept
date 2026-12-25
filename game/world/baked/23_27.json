@@ -723,8 +723,7 @@
 	"dens": [
 		{"name":"Broad23_27b","creature":"bristleback","count":2,"at":[4597.5,5345.5],"variant":"pale_bristleback: 2, black_bristleback: 1"},
 		{"name":"Spruce23_27d","creature":"grouse","count":4,"at":[4521.5,5232.5],"variant":"wood_grouse"},
-		{"name":"Prowl23_27a","creature":"strider","count":2,"at":[4498.5,5336.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl23_27b","creature":"stoat","count":2,"at":[4424.5,5270.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl23_27a","creature":"deer","count":5,"at":[4474.5,5297.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

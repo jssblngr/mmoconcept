@@ -345,9 +345,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow24_13b","creature":"fox","count":1,"at":[4692.5,2645.5],"variant":"red_fox"},
-		{"name":"Prowl24_13a","creature":"bristleback","count":1,"at":[4693.5,2533.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl24_13b","creature":"boar","count":2,"at":[4633.5,2561.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl24_13c","creature":"hound","count":3,"at":[4763.5,2524.5],"variant":"holt_hound"}
+		{"name":"Prowl24_13a","creature":"grouse","count":5,"at":[4754.5,2571.5],"variant":"meadow_grouse"},
+		{"name":"Prowl24_13b","creature":"bristleback","count":1,"at":[4694.5,2507.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl24_13c","creature":"hound","count":2,"at":[4665.5,2579.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

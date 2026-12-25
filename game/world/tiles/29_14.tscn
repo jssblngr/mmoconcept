@@ -17,13 +17,19 @@ things = PackedFloat32Array(13, -74.6, 52.71, 94.5, 75, 1.09, 12, -35.8, 56.39, 
 [node name="Markers" type="Node3D" parent="." unique_id=1555191254]
 
 [node name="Prowl29_14a" type="Node3D" parent="Markers" unique_id=155212914 instance=ExtResource("prowl_den")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 70.50, 51.31, -70.50)
-creature = "deer"
-variant = "stag: 2, doe: 3"
-count = 2
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 100.50, 48.65, -116.50)
+creature = "lynx"
+variant = "wood_lynx: 1, shade_lynx: 2"
+count = 1
 
 [node name="Prowl29_14b" type="Node3D" parent="Markers" unique_id=778662593 instance=ExtResource("prowl_den")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 41.50, 47.69, -82.50)
+creature = "deer"
+variant = "stag: 2, doe: 3"
+count = 4
+
+[node name="Prowl29_14c" type="Node3D" parent="Markers" unique_id=479705748 instance=ExtResource("prowl_den")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 32.50, 36.68, -182.50)
-creature = "bear"
-variant = "brown_bear: 2, old_bear: 1"
+creature = "lynx"
+variant = "wood_lynx: 1, shade_lynx: 2"
 count = 1

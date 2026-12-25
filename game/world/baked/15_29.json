@@ -580,8 +580,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow15_29b","creature":"hound","count":2,"at":[2975.5,5624.5],"variant":"surf_hound"},
-		{"name":"Prowl15_29a","creature":"hound","count":3,"at":[2926.5,5672.5],"variant":"holt_hound"},
-		{"name":"Prowl15_29b","creature":"bristleback","count":2,"at":[3015.5,5706.5],"variant":"pale_bristleback: 1, black_bristleback: 1"}
+		{"name":"Prowl15_29a","creature":"boar","count":1,"at":[2916.5,5721.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl15_29b","creature":"boar","count":3,"at":[2987.5,5706.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl15_29c","creature":"hare","count":4,"at":[3036.5,5656.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl15_29d","creature":"bristleback","count":2,"at":[2903.5,5630.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

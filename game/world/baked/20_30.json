@@ -331,10 +331,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow20_30j","creature":"strider","count":2,"at":[3945.5,5847.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl20_30a","creature":"hare","count":4,"at":[4018.5,5867.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl20_30b","creature":"stoat","count":3,"at":[3864.5,5924.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl20_30c","creature":"stoat","count":4,"at":[3890.5,5803.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl20_30d","creature":"hound","count":3,"at":[4013.5,5798.5],"variant":"holt_hound"}
+		{"name":"Prowl20_30a","creature":"hound","count":1,"at":[4010.5,5870.5],"variant":"surf_hound"},
+		{"name":"Prowl20_30b","creature":"boar","count":3,"at":[3973.5,5781.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl20_30c","creature":"hound","count":2,"at":[3923.5,5917.5],"variant":"surf_hound"},
+		{"name":"Prowl20_30d","creature":"hound","count":3,"at":[3890.5,5803.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

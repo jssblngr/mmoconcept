@@ -325,7 +325,7 @@
 	],
 	"groups": [1,1,1,5,1,1,1,5,5,5],
 	"dens": [
-		{"name":"Prowl7_32a","creature":"deer","count":6,"at":[1414.5,6173.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Prowl7_32a","creature":"gull","count":5,"at":[1412.5,6189.5],"variant":"herring_gull"}
 	],
 	"residents": [],
 	"regions": [],

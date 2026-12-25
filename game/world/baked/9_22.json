@@ -394,9 +394,7 @@
 		{"name":"NorthFarmHares","creature":"hare","count":4,"at":[1760.0,4350.0],"variant":"field_hare: 5, jack_hare: 1"},
 		{"name":"Meadow9_22b","creature":"fox","count":1,"at":[1890.5,4335.5],"variant":"red_fox"},
 		{"name":"Meadow9_22d","creature":"deer","count":4,"at":[1804.5,4276.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow9_22h","creature":"fox","count":1,"at":[1829.5,4380.5],"variant":"red_fox"},
-		{"name":"Prowl9_22a","creature":"stoat","count":2,"at":[1881.5,4237.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl9_22b","creature":"deer","count":5,"at":[1912.5,4406.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow9_22h","creature":"fox","count":1,"at":[1829.5,4380.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

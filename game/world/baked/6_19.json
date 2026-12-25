@@ -339,7 +339,9 @@
 	"dens": [
 		{"name":"SouthTide205","creature":"hare","count":2,"at":[1307.5,3738.5],"variant":"field_hare"},
 		{"name":"Wild6_19","creature":"bristleback","count":1,"at":[1192.0,3669.0],"variant":"bristleback"},
-		{"name":"Beach6_19a","creature":"seal","count":3,"at":[1243.5,3761.5],"variant":"grey_seal"}
+		{"name":"Beach6_19a","creature":"seal","count":3,"at":[1243.5,3761.5],"variant":"grey_seal"},
+		{"name":"Prowl6_19a","creature":"beetle","count":2,"at":[1283.5,3676.5],"variant":"dor_beetle"},
+		{"name":"Prowl6_19b","creature":"rat","count":3,"at":[1317.5,3810.5],"variant":"barn_rat"}
 	],
 	"residents": [],
 	"regions": [],

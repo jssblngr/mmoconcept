@@ -40,9 +40,3 @@ kinds = PackedStringArray("plants/bramble_a", "plants/cattails_a", "plants/marsh
 things = PackedFloat32Array(8, 81.0, 1.58, -93.0, 67, 0.95, 5, 48.7, -0.04, -68.4, 347, 1.35, 1, 72.6, -0.04, -39.7, 174, 1.07, 3, 62.4, -0.04, -52.9, 99, 0.83, 2, 50.7, -0.04, -64.2, 339, 1.17, 1, 17.9, -0.04, -83.4, 80, 1.17, 7, 76.7, 0.01, -52.7, 352, 1.26, 6, 83.9, 0.08, -51.7, 301, 1.15, 8, 67.0, 0.22, -75.4, 233, 0.84, 9, 28.1, -0.02, -90.3, 344, 0.83, 4, 86.2, -0.03, -36.2, 92, 1.24, 0, 85.3, 1.93, -94.5, 248, 1.30)
 
 [node name="Markers" type="Node3D" parent="." unique_id=395548199]
-
-[node name="Prowl10_29a" type="Node3D" parent="Markers" unique_id=251961843 instance=ExtResource("prowl_den")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 170.50, 0.00, -140.50)
-creature = "strider"
-variant = "grey_strider: 2, crested_strider: 1"
-count = 1

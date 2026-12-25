@@ -414,8 +414,8 @@
 		{"name":"Heath16_34a","creature":"marmot","count":6,"at":[3248.5,6581.5],"variant":"moor_marmot"},
 		{"name":"Heath16_34e","creature":"grouse","count":5,"at":[3094.5,6590.5],"variant":"moor_grouse"},
 		{"name":"Heath16_34p","creature":"mossback","count":1,"at":[3147.5,6694.5],"variant":"lichen_mossback"},
-		{"name":"Prowl16_34a","creature":"strider","count":1,"at":[3192.5,6536.5],"variant":"grey_strider: 1, crested_strider: 1"},
-		{"name":"Prowl16_34b","creature":"stoat","count":3,"at":[3207.5,6648.5],"variant":"dusk_stoat"}
+		{"name":"Prowl16_34a","creature":"strider","count":2,"at":[3232.5,6702.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 2"},
+		{"name":"Prowl16_34b","creature":"stoat","count":2,"at":[3188.5,6622.5],"variant":"dusk_stoat: 1, white_stoat: 2"}
 	],
 	"residents": [],
 	"regions": [],

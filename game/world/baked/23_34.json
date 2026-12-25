@@ -860,10 +860,9 @@
 	"dens": [
 		{"name":"Broad23_34a","creature":"wolf","count":4,"at":[4575.5,6536.5],"variant":"grey_wolf"},
 		{"name":"Meadow23_34f","creature":"hare","count":4,"at":[4497.5,6620.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl23_34a","creature":"strider","count":1,"at":[4428.5,6551.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl23_34b","creature":"bristleback","count":3,"at":[4432.5,6649.5],"variant":"bristleback: 3, pale_bristleback: 2"},
-		{"name":"Prowl23_34c","creature":"boar","count":3,"at":[4497.5,6541.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl23_34d","creature":"bristleback","count":3,"at":[4568.5,6659.5],"variant":"pale_bristleback: 2, black_bristleback: 1"}
+		{"name":"Prowl23_34a","creature":"bristleback","count":2,"at":[4439.5,6541.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl23_34b","creature":"lynx","count":1,"at":[4545.5,6686.5],"variant":"wood_lynx: 3, shade_lynx: 1"},
+		{"name":"Prowl23_34c","creature":"boar","count":4,"at":[4432.5,6649.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [

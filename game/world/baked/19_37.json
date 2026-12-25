@@ -339,10 +339,10 @@
 		{"name":"Meadow19_37a","creature":"deer","count":3,"at":[3730.5,7286.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow19_37b","creature":"boar","count":3,"at":[3689.5,7118.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Meadow19_37d","creature":"fox","count":1,"at":[3817.5,7172.5],"variant":"red_fox"},
-		{"name":"Prowl19_37a","creature":"bristleback","count":1,"at":[3763.5,7212.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl19_37b","creature":"hare","count":3,"at":[3697.5,7216.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl19_37c","creature":"boar","count":3,"at":[3802.5,7279.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl19_37d","creature":"bristleback","count":2,"at":[3655.5,7268.5],"variant":"bristleback: 3, pale_bristleback: 1"}
+		{"name":"Prowl19_37a","creature":"strider","count":1,"at":[3802.5,7279.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl19_37b","creature":"hound","count":2,"at":[3698.5,7199.5],"variant":"holt_hound"},
+		{"name":"Prowl19_37c","creature":"beetle","count":1,"at":[3763.5,7212.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl19_37d","creature":"hare","count":3,"at":[3658.5,7269.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

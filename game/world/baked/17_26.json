@@ -347,8 +347,7 @@
 	],
 	"groups": [1,1,1,1,1,1,12,7,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl17_26a","creature":"gull","count":4,"at":[3440.5,5042.5],"variant":"herring_gull"},
-		{"name":"Prowl17_26b","creature":"strider","count":1,"at":[3429.5,5176.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Prowl17_26a","creature":"strider","count":1,"at":[3440.5,5042.5],"variant":"grey_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [

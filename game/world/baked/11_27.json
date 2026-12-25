@@ -346,10 +346,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow11_27b","creature":"deer","count":4,"at":[2194.5,5308.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl11_27a","creature":"stoat","count":3,"at":[2185.5,5194.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl11_27b","creature":"strider","count":1,"at":[2260.5,5225.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl11_27c","creature":"strider","count":2,"at":[2118.5,5208.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl11_27d","creature":"wolf","count":3,"at":[2120.5,5352.5],"variant":"grey_wolf"}
+		{"name":"Prowl11_27a","creature":"stoat","count":2,"at":[2241.5,5257.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl11_27b","creature":"strider","count":1,"at":[2169.5,5233.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl11_27c","creature":"boar","count":1,"at":[2289.5,5190.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

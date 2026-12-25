@@ -117,13 +117,13 @@ variant = "stag: 1, doe: 3"
 count = 5
 
 [node name="Prowl8_33a" type="Node3D" parent="Markers" unique_id=399746563 instance=ExtResource("12_r12")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 184.50, 2.80, -180.50)
-creature = "hound"
-variant = "surf_hound"
-count = 2
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 115.50, 1.09, -44.50)
+creature = "bristleback"
+variant = "bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"
+count = 1
 
 [node name="Prowl8_33b" type="Node3D" parent="Markers" unique_id=809035639 instance=ExtResource("12_r12")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 115.50, 1.09, -44.50)
-creature = "boar"
-variant = "sow: 2, tusker: 1"
-count = 3
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 179.50, 3.44, -145.50)
+creature = "grouse"
+variant = "moor_grouse"
+count = 6

@@ -49,6 +49,6 @@ count = 3
 
 [node name="Prowl29_34a" type="Node3D" parent="Markers" unique_id=1629444513 instance=ExtResource("6_r6")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 83.50, 0.00, -119.50)
-creature = "gull"
-variant = "herring_gull"
+creature = "piper"
+variant = "shore_piper"
 count = 4

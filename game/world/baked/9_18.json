@@ -353,8 +353,8 @@
 		{"name":"ReedPond","creature":"bristleback","count":1,"at":[1815.0,3545.0],"variant":"bristleback"},
 		{"name":"Meadow9_18b","creature":"hare","count":4,"at":[1873.5,3640.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow9_18p","creature":"fox","count":1,"at":[1874.5,3495.5],"variant":"red_fox"},
-		{"name":"Prowl9_18a","creature":"fox","count":1,"at":[1885.5,3571.5],"variant":"red_fox"},
-		{"name":"Prowl9_18b","creature":"stoat","count":2,"at":[1758.5,3489.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl9_18a","creature":"rat","count":4,"at":[1885.5,3571.5],"variant":"barn_rat"},
+		{"name":"Prowl9_18b","creature":"hare","count":3,"at":[1758.5,3489.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

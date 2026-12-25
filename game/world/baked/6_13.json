@@ -394,7 +394,8 @@
 		{"name":"Broad6_13a","creature":"boar","count":3,"at":[1337.5,2672.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Meadow6_13e","creature":"deer","count":3,"at":[1181.5,2602.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow6_13z","creature":"fox","count":1,"at":[1218.5,2523.5],"variant":"red_fox"},
-		{"name":"Prowl6_13a","creature":"hare","count":3,"at":[1251.5,2624.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Prowl6_13a","creature":"hare","count":4,"at":[1275.5,2643.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl6_13b","creature":"strider","count":2,"at":[1194.5,2674.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

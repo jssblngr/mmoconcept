@@ -445,7 +445,9 @@
 	"dens": [
 		{"name":"SouthOrchard561","creature":"hound","count":2,"at":[1919.5,3143.5],"variant":"holt_hound"},
 		{"name":"Wild9_16","creature":"strider","count":1,"at":[1817.0,3226.0],"variant":"grey_strider"},
-		{"name":"Meadow9_16u","creature":"deer","count":4,"at":[1843.5,3148.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow9_16u","creature":"deer","count":4,"at":[1843.5,3148.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl9_16a","creature":"boar","count":1,"at":[1879.5,3090.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl9_16b","creature":"beetle","count":1,"at":[1747.5,3096.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

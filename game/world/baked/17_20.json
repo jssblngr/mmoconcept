@@ -490,7 +490,7 @@
 		{"name":"Meadow17_20a","creature":"boar","count":3,"at":[3331.5,3890.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Broad17_20d","creature":"bear","count":1,"at":[3414.5,3967.5],"variant":"brown_bear"},
 		{"name":"Meadow17_20u","creature":"grouse","count":5,"at":[3293.5,3998.5],"variant":"meadow_grouse"},
-		{"name":"Prowl17_20a","creature":"bristleback","count":2,"at":[3402.5,3901.5],"variant":"bristleback: 3, pale_bristleback: 1"}
+		{"name":"Prowl17_20a","creature":"strider","count":2,"at":[3402.5,3901.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

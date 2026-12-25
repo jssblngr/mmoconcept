@@ -383,9 +383,10 @@
 	"dens": [
 		{"name":"Felled19_36a","creature":"hare","count":3,"at":[3795.5,7027.5],"variant":"field_hare"},
 		{"name":"Felled19_36f","creature":"hare","count":2,"at":[3742.5,6918.5],"variant":"field_hare"},
-		{"name":"Prowl19_36a","creature":"boar","count":2,"at":[3696.5,6991.5],"variant":"sow: 3, tusker: 1"},
-		{"name":"Prowl19_36b","creature":"grouse","count":4,"at":[3781.5,7095.5],"variant":"wood_grouse"},
-		{"name":"Prowl19_36c","creature":"boar","count":2,"at":[3808.5,6926.5],"variant":"sow: 3, tusker: 1"}
+		{"name":"Prowl19_36a","creature":"stoat","count":4,"at":[3781.5,7095.5],"variant":"dusk_stoat"},
+		{"name":"Prowl19_36b","creature":"beetle","count":1,"at":[3801.5,6960.5],"variant":"horned_beetle: 1, rust_beetle: 2"},
+		{"name":"Prowl19_36c","creature":"boar","count":3,"at":[3668.5,6969.5],"variant":"sow: 2, red_boar: 2, tusker: 1"},
+		{"name":"Prowl19_36d","creature":"stoat","count":3,"at":[3723.5,7011.5],"variant":"dusk_stoat"}
 	],
 	"residents": [],
 	"regions": [],

@@ -463,7 +463,13 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 144.
 region = "fort_rostock"
 
 [node name="Prowl28_21a" type="Node3D" parent="Markers" unique_id=173079200 instance=ExtResource("prowl_den")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 29.50, 16.13, -101.50)
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 34.50, 16.61, -78.50)
 creature = "grouse"
 variant = "wood_grouse"
-count = 3
+count = 4
+
+[node name="Prowl28_21b" type="Node3D" parent="Markers" unique_id=57645638 instance=ExtResource("prowl_den")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 165.50, 17.33, -28.50)
+creature = "fox"
+variant = "red_fox"
+count = 1

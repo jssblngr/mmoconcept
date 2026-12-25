@@ -302,7 +302,9 @@
 		[4617.565,3768.208,0.72]
 	],
 	"groups": [1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl24_19a","creature":"piper","count":4,"at":[4633.5,3783.5],"variant":"shore_piper"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

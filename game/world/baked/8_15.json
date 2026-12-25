@@ -362,9 +362,9 @@
 		{"name":"SouthEdgeBeasts","creature":"bristleback","count":2,"at":[1680.0,2910.0],"variant":"bristleback: 3, pale_bristleback: 1"},
 		{"name":"Meadow8_15c","creature":"hare","count":3,"at":[1689.5,3053.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow8_15d","creature":"boar","count":1,"at":[1568.5,3008.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl8_15a","creature":"strider","count":2,"at":[1608.5,2907.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl8_15b","creature":"stoat","count":4,"at":[1668.5,2983.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl8_15c","creature":"hound","count":2,"at":[1620.5,3064.5],"variant":"holt_hound"}
+		{"name":"Prowl8_15a","creature":"strider","count":1,"at":[1668.5,2983.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl8_15b","creature":"bristleback","count":1,"at":[1603.5,2922.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl8_15c","creature":"boar","count":1,"at":[1620.5,3064.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

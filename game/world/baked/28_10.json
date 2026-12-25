@@ -976,9 +976,9 @@
 		{"name":"Spruce28_10a","creature":"deer","count":3,"at":[5538.5,2078.5],"variant":"stag: 2, doe: 3"},
 		{"name":"Spruce28_10c","creature":"wolf","count":4,"at":[5487.5,1961.5],"variant":"grey_wolf: 3, black_wolf: 1"},
 		{"name":"Meadow28_10t","creature":"boar","count":1,"at":[5386.5,2045.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl28_10a","creature":"bristleback","count":2,"at":[5409.5,1980.5],"variant":"pale_bristleback: 1, black_bristleback: 1"},
-		{"name":"Prowl28_10b","creature":"strider","count":1,"at":[5533.5,2012.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl28_10c","creature":"hound","count":2,"at":[5459.5,2046.5],"variant":"gloam_hound: 1, holt_hound: 1"}
+		{"name":"Prowl28_10a","creature":"gulon","count":1,"at":[5405.5,1973.5],"variant":"gulon: 3, hoary_gulon: 1"},
+		{"name":"Prowl28_10b","creature":"gulon","count":1,"at":[5459.5,2046.5],"variant":"gulon: 3, hoary_gulon: 1"},
+		{"name":"Prowl28_10c","creature":"beetle","count":2,"at":[5533.5,2012.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [

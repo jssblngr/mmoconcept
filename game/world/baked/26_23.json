@@ -347,9 +347,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow26_23a","creature":"boar","count":2,"at":[5055.5,4494.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl26_23a","creature":"bristleback","count":1,"at":[5176.5,4590.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl26_23b","creature":"boar","count":2,"at":[5131.5,4508.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl26_23c","creature":"bristleback","count":1,"at":[5028.5,4584.5],"variant":"bristleback: 3, pale_bristleback: 1"}
+		{"name":"Prowl26_23a","creature":"fox","count":1,"at":[5141.5,4543.5],"variant":"red_fox"},
+		{"name":"Prowl26_23b","creature":"hound","count":3,"at":[5140.5,4458.5],"variant":"holt_hound"},
+		{"name":"Prowl26_23c","creature":"hare","count":3,"at":[5037.5,4563.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

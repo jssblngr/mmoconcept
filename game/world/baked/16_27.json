@@ -335,7 +335,7 @@
 	],
 	"groups": [8,1,1,1,6,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl16_27a","creature":"crab","count":3,"at":[3206.5,5325.5],"variant":"shingle_crab: 3, cove_crab: 1"}
+		{"name":"Prowl16_27a","creature":"newt","count":2,"at":[3191.5,5336.5],"variant":"spotted_newt: 4, red_newt: 1"}
 	],
 	"residents": [],
 	"regions": [],

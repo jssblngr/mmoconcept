@@ -467,9 +467,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow23_12a","creature":"fox","count":1,"at":[4512.5,2448.5],"variant":"red_fox"},
-		{"name":"Prowl23_12a","creature":"strider","count":2,"at":[4483.5,2350.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl23_12b","creature":"strider","count":2,"at":[4542.5,2318.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl23_12c","creature":"strider","count":2,"at":[4448.5,2466.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Prowl23_12a","creature":"strider","count":2,"at":[4439.5,2457.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl23_12b","creature":"stoat","count":3,"at":[4539.5,2337.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl23_12c","creature":"bristleback","count":1,"at":[4594.5,2440.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
+		{"name":"Prowl23_12d","creature":"beetle","count":2,"at":[4476.5,2380.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

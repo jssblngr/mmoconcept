@@ -23,19 +23,31 @@ variant = "surf_hound"
 count = 2
 
 [node name="Prowl12_31a" type="Node3D" parent="Markers" unique_id=505539192 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 83.50, 11.17, -139.50)
-creature = "stoat"
-variant = "reed_stoat: 3, dusk_stoat: 1"
-count = 4
-
-[node name="Prowl12_31b" type="Node3D" parent="Markers" unique_id=253496366 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 93.50, 14.44, -24.50)
-creature = "stoat"
-variant = "reed_stoat: 3, dusk_stoat: 1"
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 86.50, 11.92, -105.50)
+creature = "beetle"
+variant = "horned_beetle: 3, rust_beetle: 2"
 count = 2
 
+[node name="Prowl12_31b" type="Node3D" parent="Markers" unique_id=253496366 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 149.50, 11.62, -137.50)
+creature = "lynx"
+variant = "wood_lynx"
+count = 1
+
 [node name="Prowl12_31c" type="Node3D" parent="Markers" unique_id=778839864 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 162.50, 11.54, -116.50)
-creature = "hound"
-variant = "surf_hound"
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 84.50, 14.55, -29.50)
+creature = "grouse"
+variant = "meadow_grouse"
+count = 4
+
+[node name="Prowl12_31d" type="Node3D" parent="Markers" unique_id=1047359006 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 16.50, 12.17, -162.50)
+creature = "strider"
+variant = "grey_strider: 3, crested_strider: 1, white_strider: 1"
+count = 1
+
+[node name="Prowl12_31e" type="Node3D" parent="Markers" unique_id=1496819972 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 17.50, 14.59, -26.50)
+creature = "boar"
+variant = "sow: 3, tusker: 1, red_boar: 1"
 count = 1

@@ -429,10 +429,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath13_35f","creature":"deer","count":5,"at":[2573.5,6841.5],"variant":"stag: 1, doe: 3"},
-		{"name":"Prowl13_35a","creature":"grouse","count":4,"at":[2521.5,6796.5],"variant":"moor_grouse"},
-		{"name":"Prowl13_35b","creature":"bristleback","count":2,"at":[2582.5,6770.5],"variant":"bristleback: 1, black_bristleback: 1"},
-		{"name":"Prowl13_35c","creature":"boar","count":1,"at":[2640.5,6855.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl13_35d","creature":"stoat","count":3,"at":[2538.5,6898.5],"variant":"dusk_stoat"}
+		{"name":"Prowl13_35a","creature":"grouse","count":6,"at":[2630.5,6737.5],"variant":"moor_grouse"},
+		{"name":"Prowl13_35b","creature":"hound","count":3,"at":[2622.5,6891.5],"variant":"ash_hound"}
 	],
 	"residents": [],
 	"regions": [],

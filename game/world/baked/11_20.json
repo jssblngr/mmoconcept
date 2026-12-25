@@ -456,8 +456,7 @@
 		{"name":"TollboardGuard","creature":"mossback","count":1,"at":[2160.0,3890.0],"variant":"mossback"},
 		{"name":"EastLane625","creature":"stoat","count":3,"at":[2122.5,3940.5],"variant":"dusk_stoat"},
 		{"name":"Meadow11_20a","creature":"hare","count":3,"at":[2206.5,3979.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl11_20a","creature":"deer","count":4,"at":[2279.5,3848.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl11_20b","creature":"grouse","count":5,"at":[2274.5,4012.5],"variant":"meadow_grouse"}
+		{"name":"Prowl11_20a","creature":"hound","count":2,"at":[2274.5,4012.5],"variant":"holt_hound"}
 	],
 	"residents": [
 		{"name":"Wenna","resident":"warden","at":[2260.0,3912.0]}

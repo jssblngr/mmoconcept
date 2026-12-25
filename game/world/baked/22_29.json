@@ -562,10 +562,9 @@
 	"dens": [
 		{"name":"Meadow22_29a","creature":"strider","count":1,"at":[4252.5,5651.5],"variant":"grey_strider: 2, crested_strider: 1"},
 		{"name":"Meadow22_29y","creature":"bristleback","count":2,"at":[4400.5,5729.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl22_29a","creature":"boar","count":2,"at":[4306.5,5691.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl22_29b","creature":"wolf","count":4,"at":[4399.5,5644.5],"variant":"grey_wolf"},
-		{"name":"Prowl22_29c","creature":"hare","count":4,"at":[4296.5,5589.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl22_29d","creature":"fox","count":1,"at":[4231.5,5738.5],"variant":"red_fox"}
+		{"name":"Prowl22_29a","creature":"stoat","count":2,"at":[4344.5,5684.5],"variant":"dusk_stoat"},
+		{"name":"Prowl22_29b","creature":"bristleback","count":2,"at":[4289.5,5722.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl22_29c","creature":"wolf","count":4,"at":[4399.5,5644.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [

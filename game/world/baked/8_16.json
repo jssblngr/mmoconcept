@@ -310,8 +310,7 @@
 		{"name":"SouthLane765","creature":"stoat","count":3,"at":[1700.5,3187.5],"variant":"dusk_stoat"},
 		{"name":"Meadow8_16a","creature":"deer","count":6,"at":[1584.5,3193.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow8_16l","creature":"grouse","count":5,"at":[1624.5,3130.5],"variant":"meadow_grouse"},
-		{"name":"Prowl8_16a","creature":"stoat","count":2,"at":[1716.5,3116.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl8_16b","creature":"stoat","count":4,"at":[1674.5,3251.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl8_16a","creature":"strider","count":1,"at":[1674.5,3251.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [

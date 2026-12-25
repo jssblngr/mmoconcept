@@ -56,31 +56,25 @@ variant = "red_fox"
 count = 1
 
 [node name="Prowl24_31a" type="Node3D" parent="Markers" unique_id=177257779 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 80.50, 3.50, -82.50)
-creature = "bear"
-variant = "brown_bear"
-count = 1
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 63.50, 4.50, -93.50)
+creature = "beetle"
+variant = "horned_beetle: 1, rust_beetle: 2"
+count = 3
 
 [node name="Prowl24_31b" type="Node3D" parent="Markers" unique_id=148495605 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 21.50, 14.75, -130.50)
-creature = "hare"
-variant = "field_hare"
-count = 4
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 124.50, 0.01, -169.50)
+creature = "beetle"
+variant = "horned_beetle: 1, rust_beetle: 2"
+count = 1
 
 [node name="Prowl24_31c" type="Node3D" parent="Markers" unique_id=1162612720 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 124.50, 0.01, -169.50)
-creature = "boar"
-variant = "sow: 3, tusker: 1"
-count = 2
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 73.50, 0.01, -13.50)
+creature = "newt"
+variant = "spotted_newt: 3, red_newt: 1"
+count = 3
 
 [node name="Prowl24_31d" type="Node3D" parent="Markers" unique_id=619770930 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 62.50, 0.00, -16.50)
-creature = "gull"
-variant = "herring_gull"
-count = 4
-
-[node name="Prowl24_31e" type="Node3D" parent="Markers" unique_id=1651683463 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 182.50, 4.63, -29.50)
-creature = "hare"
-variant = "field_hare: 4, jack_hare: 1"
-count = 3
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 171.50, 5.69, -38.50)
+creature = "grouse"
+variant = "meadow_grouse"
+count = 6

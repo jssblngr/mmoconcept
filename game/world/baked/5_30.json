@@ -349,7 +349,8 @@
 	"groups": [1,5,5,3,1,1,1,5,5,3,5,2,5,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow5_30c","creature":"hare","count":4,"at":[1078.5,5809.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow5_30j","creature":"grouse","count":4,"at":[1017.5,5928.5],"variant":"meadow_grouse"}
+		{"name":"Meadow5_30j","creature":"grouse","count":4,"at":[1017.5,5928.5],"variant":"meadow_grouse"},
+		{"name":"Prowl5_30a","creature":"gull","count":5,"at":[1144.5,5790.5],"variant":"herring_gull"}
 	],
 	"residents": [],
 	"regions": [],

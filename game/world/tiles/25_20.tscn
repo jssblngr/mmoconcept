@@ -213,13 +213,13 @@ variant = "barn_rat"
 count = 4
 
 [node name="Prowl25_20a" type="Node3D" parent="Markers" unique_id=4907125 instance=ExtResource("18_r18")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 159.50, 10.14, -116.50)
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 150.50, 9.11, -80.50)
 creature = "fox"
 variant = "red_fox"
 count = 1
 
 [node name="Prowl25_20b" type="Node3D" parent="Markers" unique_id=275408084 instance=ExtResource("18_r18")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 84.50, 0.76, -54.50)
-creature = "deer"
-variant = "doe: 5, stag: 1"
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 170.50, 10.98, -149.50)
+creature = "hound"
+variant = "holt_hound"
 count = 3

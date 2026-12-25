@@ -301,9 +301,3 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 52.5
 creature = "boar"
 variant = "sow: 2, tusker: 1"
 count = 1
-
-[node name="Prowl6_14a" type="Node3D" parent="Markers" unique_id=1676243675 instance=ExtResource("11_r11")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 15.50, 16.54, -17.50)
-creature = "boar"
-variant = "sow: 2, tusker: 1"
-count = 1

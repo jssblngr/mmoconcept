@@ -430,10 +430,9 @@
 	"dens": [
 		{"name":"Heath17_37a","creature":"grouse","count":5,"at":[3408.5,7201.5],"variant":"moor_grouse"},
 		{"name":"Heath17_37h","creature":"grouse","count":4,"at":[3294.5,7241.5],"variant":"moor_grouse"},
-		{"name":"Prowl17_37a","creature":"hare","count":4,"at":[3321.5,7112.5],"variant":"jack_hare: 1, dune_hare: 2"},
-		{"name":"Prowl17_37b","creature":"grouse","count":4,"at":[3441.5,7119.5],"variant":"moor_grouse"},
-		{"name":"Prowl17_37c","creature":"strider","count":2,"at":[3317.5,7179.5],"variant":"grey_strider: 1, crested_strider: 1"},
-		{"name":"Prowl17_37d","creature":"stoat","count":2,"at":[3362.5,7258.5],"variant":"dusk_stoat"}
+		{"name":"Prowl17_37a","creature":"bristleback","count":2,"at":[3335.5,7176.5],"variant":"rust_bristleback: 3, black_bristleback: 1"},
+		{"name":"Prowl17_37b","creature":"hound","count":3,"at":[3281.5,7128.5],"variant":"ash_hound"},
+		{"name":"Prowl17_37c","creature":"beetle","count":2,"at":[3362.5,7258.5],"variant":"rust_beetle: 2, midnight_beetle: 1"}
 	],
 	"residents": [],
 	"regions": [],

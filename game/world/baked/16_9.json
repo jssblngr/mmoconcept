@@ -526,9 +526,11 @@
 	"dens": [
 		{"name":"Meadow16_9a","creature":"grouse","count":6,"at":[3089.5,1754.5],"variant":"meadow_grouse"},
 		{"name":"Meadow16_9b","creature":"strider","count":1,"at":[3212.5,1836.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl16_9a","creature":"deer","count":4,"at":[3118.5,1820.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl16_9b","creature":"hound","count":3,"at":[3194.5,1771.5],"variant":"holt_hound"},
-		{"name":"Prowl16_9c","creature":"bristleback","count":3,"at":[3104.5,1904.5],"variant":"bristleback: 3, pale_bristleback: 2"}
+		{"name":"Prowl16_9a","creature":"grouse","count":4,"at":[3135.5,1817.5],"variant":"meadow_grouse"},
+		{"name":"Prowl16_9b","creature":"boar","count":2,"at":[3254.5,1907.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl16_9c","creature":"stoat","count":2,"at":[3194.5,1771.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl16_9d","creature":"strider","count":1,"at":[3171.5,1895.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl16_9e","creature":"lynx","count":1,"at":[3104.5,1904.5],"variant":"wood_lynx: 3, shade_lynx: 1"}
 	],
 	"residents": [],
 	"regions": [],

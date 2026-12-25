@@ -410,9 +410,9 @@
 	"dens": [
 		{"name":"Marsh26_9b","creature":"toad","count":4,"at":[5013.5,1801.5],"variant":"bog_toad: 3, king_toad: 1"},
 		{"name":"Shore26_9k","creature":"piper","count":5,"at":[5140.5,1880.5],"variant":"shore_piper"},
-		{"name":"Prowl26_9a","creature":"toad","count":3,"at":[5072.5,1838.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Prowl26_9b","creature":"heron","count":1,"at":[5161.5,1783.5],"variant":"grey_heron"},
-		{"name":"Prowl26_9c","creature":"moose","count":1,"at":[5033.5,1736.5],"variant":"cow_moose: 2, bull_moose: 1"}
+		{"name":"Prowl26_9a","creature":"stoat","count":2,"at":[5110.5,1761.5],"variant":"reed_stoat: 1, dusk_stoat: 2"},
+		{"name":"Prowl26_9b","creature":"newt","count":3,"at":[5063.5,1854.5],"variant":"spotted_newt: 3, red_newt: 1"},
+		{"name":"Prowl26_9c","creature":"strider","count":2,"at":[5025.5,1735.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

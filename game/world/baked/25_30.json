@@ -431,9 +431,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow25_30a","creature":"grouse","count":6,"at":[4865.5,5835.5],"variant":"meadow_grouse"},
-		{"name":"Prowl25_30a","creature":"wolf","count":3,"at":[4832.5,5916.5],"variant":"grey_wolf"},
-		{"name":"Prowl25_30b","creature":"boar","count":4,"at":[4927.5,5797.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl25_30c","creature":"hound","count":1,"at":[4908.5,5902.5],"variant":"surf_hound"}
+		{"name":"Prowl25_30a","creature":"strider","count":2,"at":[4912.5,5897.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl25_30b","creature":"toad","count":3,"at":[4984.5,5788.5],"variant":"bog_toad: 2, red_toad: 1"},
+		{"name":"Prowl25_30c","creature":"beetle","count":1,"at":[4810.5,5912.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl25_30d","creature":"strider","count":1,"at":[4894.5,5775.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [

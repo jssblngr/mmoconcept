@@ -23,25 +23,31 @@ variant = "doe: 5, stag: 1"
 count = 4
 
 [node name="Prowl15_11a" type="Node3D" parent="Markers" unique_id=57321463 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 18.50, 14.71, -112.50)
-creature = "bristleback"
-variant = "pale_bristleback: 2, black_bristleback: 1"
-count = 3
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 41.50, 14.13, -137.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 4
 
 [node name="Prowl15_11b" type="Node3D" parent="Markers" unique_id=204488098 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 144.50, 12.25, -21.50)
-creature = "boar"
-variant = "sow: 2, tusker: 1"
-count = 2
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 85.50, 13.30, -87.50)
+creature = "hound"
+variant = "holt_hound"
+count = 3
 
 [node name="Prowl15_11c" type="Node3D" parent="Markers" unique_id=667620917 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 52.50, 14.35, -6.50)
-creature = "bristleback"
-variant = "bristleback: 3, pale_bristleback: 1"
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 152.50, 11.85, -22.50)
+creature = "beetle"
+variant = "horned_beetle: 3, midnight_beetle: 1"
 count = 1
 
 [node name="Prowl15_11d" type="Node3D" parent="Markers" unique_id=1833444336 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 85.50, 13.30, -87.50)
-creature = "bristleback"
-variant = "bristleback: 3, pale_bristleback: 1"
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 111.50, 12.53, -159.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
+count = 4
+
+[node name="Prowl15_11e" type="Node3D" parent="Markers" unique_id=457280963 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 71.50, 14.20, -8.50)
+creature = "fox"
+variant = "red_fox"
 count = 1

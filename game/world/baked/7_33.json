@@ -319,7 +319,7 @@
 	"dens": [
 		{"name":"Beach7_33l","creature":"seal","count":5,"at":[1429.5,6389.5],"variant":"grey_seal"},
 		{"name":"Beach7_33z","creature":"seal","count":3,"at":[1521.5,6441.5],"variant":"grey_seal"},
-		{"name":"Prowl7_33a","creature":"strider","count":2,"at":[1497.5,6377.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Prowl7_33a","creature":"hare","count":3,"at":[1497.5,6377.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

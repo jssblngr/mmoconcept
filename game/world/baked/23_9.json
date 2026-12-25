@@ -384,7 +384,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl23_9a","creature":"heron","count":2,"at":[4462.5,1859.5],"variant":"grey_heron"}
+		{"name":"Prowl23_9a","creature":"moose","count":1,"at":[4474.5,1885.5],"variant":"cow_moose: 2, bull_moose: 1"}
 	],
 	"residents": [
 		{"name":"Nettie","resident":"herbwife","at":[4427.0,1753.0]}

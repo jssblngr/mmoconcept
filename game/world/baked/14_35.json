@@ -427,10 +427,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath14_35a","creature":"marmot","count":5,"at":[2817.5,6785.5],"variant":"moor_marmot"},
-		{"name":"Prowl14_35a","creature":"hare","count":4,"at":[2711.5,6828.5],"variant":"jack_hare: 1, dune_hare: 2"},
-		{"name":"Prowl14_35b","creature":"strider","count":2,"at":[2704.5,6741.5],"variant":"grey_strider: 1, crested_strider: 1"},
-		{"name":"Prowl14_35c","creature":"bristleback","count":1,"at":[2775.5,6856.5],"variant":"bristleback: 1, black_bristleback: 1"},
-		{"name":"Prowl14_35d","creature":"wolf","count":4,"at":[2860.5,6849.5],"variant":"grey_wolf"}
+		{"name":"Prowl14_35a","creature":"lynx","count":1,"at":[2874.5,6867.5],"variant":"wood_lynx"},
+		{"name":"Prowl14_35b","creature":"stoat","count":3,"at":[2772.5,6882.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
+		{"name":"Prowl14_35c","creature":"gulon","count":1,"at":[2761.5,6750.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl14_35d","creature":"bristleback","count":1,"at":[2697.5,6811.5],"variant":"rust_bristleback: 3, black_bristleback: 1"},
+		{"name":"Prowl14_35e","creature":"stoat","count":4,"at":[2699.5,6727.5],"variant":"dusk_stoat: 1, white_stoat: 2"}
 	],
 	"residents": [],
 	"regions": [

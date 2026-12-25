@@ -34,7 +34,7 @@ variant = "lichen_mossback: 2, elder_mossback: 1"
 count = 1
 
 [node name="Prowl29_27a" type="Node3D" parent="Markers" unique_id=1620834978 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 123.50, 19.84, -134.50)
-creature = "bristleback"
-variant = "pale_bristleback: 1, black_bristleback: 1"
-count = 3
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 140.50, 22.01, -118.50)
+creature = "grouse"
+variant = "wood_grouse"
+count = 4

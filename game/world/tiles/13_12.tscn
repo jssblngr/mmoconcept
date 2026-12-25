@@ -139,7 +139,7 @@ variant = "field_hare: 4, jack_hare: 1"
 count = 4
 
 [node name="Prowl13_12a" type="Node3D" parent="Markers" unique_id=504797483 instance=ExtResource("11_r11")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 130.50, 11.48, -155.50)
-creature = "stoat"
-variant = "reed_stoat: 3, dusk_stoat: 1"
-count = 3
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 156.50, 11.20, -144.50)
+creature = "strider"
+variant = "grey_strider: 3, crested_strider: 1, white_strider: 1"
+count = 2

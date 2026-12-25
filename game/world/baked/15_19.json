@@ -423,10 +423,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow15_19a","creature":"fox","count":1,"at":[3003.5,3733.5],"variant":"red_fox"},
-		{"name":"Prowl15_19a","creature":"stoat","count":3,"at":[2941.5,3710.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl15_19b","creature":"boar","count":2,"at":[3028.5,3666.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl15_19c","creature":"bristleback","count":2,"at":[2928.5,3812.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl15_19d","creature":"deer","count":6,"at":[3025.5,3822.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Prowl15_19a","creature":"hound","count":1,"at":[3021.5,3808.5],"variant":"surf_hound"},
+		{"name":"Prowl15_19b","creature":"lynx","count":1,"at":[2928.5,3812.5],"variant":"wood_lynx"},
+		{"name":"Prowl15_19c","creature":"hound","count":2,"at":[2912.5,3709.5],"variant":"holt_hound"},
+		{"name":"Prowl15_19d","creature":"strider","count":2,"at":[3028.5,3666.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

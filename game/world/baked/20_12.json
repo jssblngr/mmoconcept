@@ -501,9 +501,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow20_12c","creature":"grouse","count":5,"at":[3923.5,2395.5],"variant":"meadow_grouse"},
-		{"name":"Prowl20_12a","creature":"stoat","count":3,"at":[3850.5,2434.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl20_12b","creature":"bristleback","count":2,"at":[3931.5,2328.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl20_12c","creature":"strider","count":2,"at":[4006.5,2387.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Prowl20_12a","creature":"fox","count":1,"at":[3862.5,2451.5],"variant":"red_fox"},
+		{"name":"Prowl20_12b","creature":"bristleback","count":1,"at":[4002.5,2375.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl20_12c","creature":"strider","count":1,"at":[3950.5,2322.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

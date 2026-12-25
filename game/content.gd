@@ -99,7 +99,7 @@ static var HABITS := {
 }
 # How each kind is drawn (beast.gd).
 const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback",
-	"deer","moose","boar","bear","wolf","fox","marmot","seal","heron","piper","grouse","gull","toad","ant","wisp"]
+	"deer","moose","boar","bear","wolf","fox","marmot","seal","heron","piper","grouse","gull","toad","ant","wisp","lynx","gulon","newt","beetle"]
 const WHOLE := ["health","xp","loop_points"]
 # What the log says when a creature falls, by how much it taught.
 const KILL_LINES := ["defeat","little","slaughter"]
@@ -1756,13 +1756,16 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 			if not e is Dictionary:
 				c.say('%s should be a group in { }.' % there)
 				continue
-			c.only(e,VARIANT+numbers+["drops"]+VARIANT_BONUSES,there)
+			c.only(e,VARIANT+numbers+["drops","tempers"]+VARIANT_BONUSES,there)
 			var form := base.duplicate(true)
 			for key in numbers:
 				if e.has(key):
 					form[key] = creature_number(c,e,key,there)
 			if e.has("drops"):
 				form["drops"] = creature_drops(c,e,there,items,catalogue)
+			# A coat of its own may mean manners of its own (0.72).
+			if e.has("tempers"):
+				form["nature"] = creature_nature(c,e,there,habit,tempers)
 			var weight: float = c.number(e,"weight",there,0.0,1000.0)
 			var tint: String = c.text(e,"tint",there)
 			if e.get("tint") is String and not Color.html_is_valid(tint):

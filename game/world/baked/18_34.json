@@ -409,11 +409,10 @@
 	"dens": [
 		{"name":"Felled18_34a","creature":"grouse","count":5,"at":[3579.5,6612.5],"variant":"wood_grouse"},
 		{"name":"Felled18_34e","creature":"fox","count":1,"at":[3470.5,6658.5],"variant":"red_fox"},
-		{"name":"Prowl18_34a","creature":"hound","count":2,"at":[3628.5,6543.5],"variant":"holt_hound"},
-		{"name":"Prowl18_34b","creature":"stoat","count":3,"at":[3497.5,6581.5],"variant":"dusk_stoat"},
-		{"name":"Prowl18_34c","creature":"boar","count":2,"at":[3633.5,6656.5],"variant":"sow: 3, tusker: 1"},
-		{"name":"Prowl18_34d","creature":"boar","count":2,"at":[3548.5,6534.5],"variant":"sow: 3, tusker: 1"},
-		{"name":"Prowl18_34e","creature":"boar","count":3,"at":[3539.5,6666.5],"variant":"sow: 3, tusker: 1"}
+		{"name":"Prowl18_34a","creature":"grouse","count":5,"at":[3642.5,6669.5],"variant":"wood_grouse"},
+		{"name":"Prowl18_34b","creature":"gulon","count":1,"at":[3469.5,6587.5],"variant":"gulon"},
+		{"name":"Prowl18_34c","creature":"bristleback","count":1,"at":[3539.5,6666.5],"variant":"rust_bristleback"},
+		{"name":"Prowl18_34d","creature":"boar","count":3,"at":[3588.5,6535.5],"variant":"sow: 2, red_boar: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

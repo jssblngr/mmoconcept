@@ -35,13 +35,13 @@ variant = "far_wisp"
 count = 1
 
 [node name="Prowl27_12a" type="Node3D" parent="Markers" unique_id=1967286792 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 110.50, 12.04, -55.50)
-creature = "wolf"
-variant = "grey_wolf: 3, black_wolf: 1"
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 129.50, 14.35, -18.50)
+creature = "deer"
+variant = "stag: 2, doe: 3"
 count = 4
 
 [node name="Prowl27_12b" type="Node3D" parent="Markers" unique_id=532531107 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 25.50, 0.00, -171.50)
-creature = "strider"
-variant = "grey_strider"
-count = 1
+creature = "crab"
+variant = "shingle_crab: 3, cove_crab: 1, blue_crab: 2"
+count = 4

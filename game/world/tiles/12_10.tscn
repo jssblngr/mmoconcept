@@ -166,13 +166,13 @@ variant = "doe: 5, stag: 1"
 count = 5
 
 [node name="Prowl12_10a" type="Node3D" parent="Markers" unique_id=934461968 instance=ExtResource("11_r11")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 11.50, 9.07, -158.50)
-creature = "deer"
-variant = "doe: 5, stag: 1"
-count = 3
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 35.50, 10.03, -120.50)
+creature = "beetle"
+variant = "horned_beetle: 3, rust_beetle: 2"
+count = 1
 
 [node name="Prowl12_10b" type="Node3D" parent="Markers" unique_id=9560379 instance=ExtResource("11_r11")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 116.50, 11.55, -61.50)
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 120.50, 11.78, -19.50)
 creature = "boar"
-variant = "sow: 2, tusker: 1"
+variant = "sow: 3, tusker: 1, red_boar: 1"
 count = 1

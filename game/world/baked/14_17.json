@@ -578,8 +578,8 @@
 	"dens": [
 		{"name":"Broad14_17a","creature":"wolf","count":3,"at":[2797.5,3427.5],"variant":"grey_wolf"},
 		{"name":"Broad14_17d","creature":"fox","count":1,"at":[2763.5,3307.5],"variant":"red_fox"},
-		{"name":"Prowl14_17a","creature":"stoat","count":2,"at":[2737.5,3392.5],"variant":"dusk_stoat"},
-		{"name":"Prowl14_17b","creature":"bristleback","count":1,"at":[2850.5,3323.5],"variant":"bristleback: 3, pale_bristleback: 2"}
+		{"name":"Prowl14_17a","creature":"hound","count":2,"at":[2705.5,3366.5],"variant":"holt_hound"},
+		{"name":"Prowl14_17b","creature":"beetle","count":2,"at":[2872.5,3385.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

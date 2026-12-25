@@ -508,8 +508,8 @@
 	"dens": [
 		{"name":"NorthTide1225","creature":"hound","count":1,"at":[963.5,5065.5],"variant":"surf_hound"},
 		{"name":"Wild5_26","creature":"hound","count":2,"at":[1082.0,5055.0],"variant":"holt_hound"},
-		{"name":"Prowl5_26a","creature":"wolf","count":3,"at":[996.5,5148.5],"variant":"grey_wolf"},
-		{"name":"Prowl5_26b","creature":"boar","count":4,"at":[1066.5,5125.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Prowl5_26a","creature":"boar","count":4,"at":[1066.5,5125.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl5_26b","creature":"bristleback","count":2,"at":[996.5,5148.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

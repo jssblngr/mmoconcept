@@ -343,9 +343,9 @@
 		{"name":"Wild6_28","creature":"hound","count":2,"at":[1323.0,5422.0],"variant":"holt_hound"},
 		{"name":"Meadow6_28f","creature":"boar","count":3,"at":[1246.5,5531.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Meadow6_28t","creature":"boar","count":1,"at":[1216.5,5405.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl6_28a","creature":"hound","count":2,"at":[1322.5,5493.5],"variant":"holt_hound"},
-		{"name":"Prowl6_28b","creature":"strider","count":1,"at":[1175.5,5562.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl6_28c","creature":"boar","count":1,"at":[1208.5,5471.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Prowl6_28a","creature":"strider","count":2,"at":[1308.5,5502.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl6_28b","creature":"grouse","count":5,"at":[1175.5,5562.5],"variant":"meadow_grouse"},
+		{"name":"Prowl6_28c","creature":"fox","count":1,"at":[1208.5,5471.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

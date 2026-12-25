@@ -72,10 +72,12 @@ func tick(e: Encounter,p: Vector2,pace:=0.0):
 	motion.point = p
 
 func beside(s,far: float) -> Vector2:
-	for i in 24:
-		var p: Vector2 = s.point+Vector2.from_angle(i*TAU/24)*far
-		if motion.clear_spot(p,0):
-			return p
+	# With nothing in the way first, or the charge ends at a tree.
+	for open in [true,false]:
+		for i in 24:
+			var along := Vector2.from_angle(i*TAU/24)
+			if motion.clear_spot(s.point+along*far,0) and (not open or range(1,int(far)+6).all(func(d): return motion.clear_spot(s.point+along*d,0))):
+				return s.point+along*far
 	return s.point+Vector2(far,0)
 
 # ------------------------------------------------------------ one by one
@@ -318,7 +320,7 @@ func places():
 			stray[s.definition.kind] = s.marker
 	check(stray.is_empty(),"shore animals live by water %s" % [stray])
 	print("         ",count)
-	for kind in ["deer","fox","grouse","piper","gull","heron","marmot","seal","boar","bear","moose","wolf","toad","redjaw","wisp"]:
+	for kind in ["deer","fox","grouse","piper","gull","heron","marmot","seal","boar","bear","moose","wolf","toad","redjaw","wisp","lynx","gulon","newt","beetle"]:
 		check(count.get(kind,0)>0,"%s live somewhere" % kind)
 	check(e.actors.size()>4500,"the region is full of life (%d)" % e.actors.size())
 

@@ -495,7 +495,7 @@
 		{"name":"EastLane815","creature":"hound","count":2,"at":[2311.5,3937.5],"variant":"holt_hound"},
 		{"name":"Meadow12_20a","creature":"deer","count":6,"at":[2436.5,4017.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow12_20e","creature":"grouse","count":5,"at":[2427.5,3885.5],"variant":"meadow_grouse"},
-		{"name":"Prowl12_20a","creature":"stoat","count":2,"at":[2374.5,3988.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl12_20a","creature":"stoat","count":3,"at":[2360.5,3991.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

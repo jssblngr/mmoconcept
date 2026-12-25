@@ -322,7 +322,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl27_36a","creature":"deer","count":6,"at":[5227.5,7051.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Prowl27_36a","creature":"stoat","count":4,"at":[5227.5,7051.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

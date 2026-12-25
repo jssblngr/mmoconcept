@@ -1077,10 +1077,9 @@
 	"dens": [
 		{"name":"Spruce20_25a","creature":"bear","count":1,"at":[3847.5,4884.5],"variant":"brown_bear: 2, old_bear: 1"},
 		{"name":"Spruce20_25b","creature":"moose","count":2,"at":[3975.5,4964.5],"variant":"cow_moose: 2, bull_moose: 1"},
-		{"name":"Prowl20_25a","creature":"bristleback","count":2,"at":[3932.5,4819.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl20_25b","creature":"stoat","count":4,"at":[4022.5,4815.5],"variant":"dusk_stoat"},
-		{"name":"Prowl20_25c","creature":"hound","count":2,"at":[3954.5,4883.5],"variant":"gloam_hound: 1, holt_hound: 1"},
-		{"name":"Prowl20_25d","creature":"deer","count":2,"at":[3910.5,4934.5],"variant":"stag: 2, doe: 3"}
+		{"name":"Prowl20_25a","creature":"fox","count":1,"at":[4019.5,4810.5],"variant":"black_fox"},
+		{"name":"Prowl20_25b","creature":"fox","count":1,"at":[3899.5,4947.5],"variant":"black_fox"},
+		{"name":"Prowl20_25c","creature":"bristleback","count":1,"at":[3926.5,4837.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [

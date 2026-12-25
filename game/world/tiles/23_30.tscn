@@ -23,31 +23,31 @@ variant = "bog_toad: 3, king_toad: 1"
 count = 4
 
 [node name="Prowl23_30a" type="Node3D" parent="Markers" unique_id=189633025 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 109.50, 0.01, -182.50)
-creature = "strider"
-variant = "grey_strider: 2, crested_strider: 1"
-count = 2
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 12.50, 3.58, -44.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 5
 
 [node name="Prowl23_30b" type="Node3D" parent="Markers" unique_id=45274023 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 148.50, 0.93, -17.50)
-creature = "heron"
-variant = "grey_heron"
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 109.50, 0.01, -182.50)
+creature = "beetle"
+variant = "horned_beetle: 3, rust_beetle: 2"
 count = 1
 
 [node name="Prowl23_30c" type="Node3D" parent="Markers" unique_id=959353413 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 48.50, 1.60, -109.50)
-creature = "bristleback"
-variant = "bristleback: 3, pale_bristleback: 1"
-count = 1
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 170.50, 1.76, -23.50)
+creature = "newt"
+variant = "spotted_newt: 3, red_newt: 1"
+count = 3
 
 [node name="Prowl23_30d" type="Node3D" parent="Markers" unique_id=1109243504 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 12.50, 3.58, -44.50)
-creature = "stoat"
-variant = "reed_stoat: 3, dusk_stoat: 1"
-count = 4
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 31.50, 2.99, -164.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
+count = 3
 
 [node name="Prowl23_30e" type="Node3D" parent="Markers" unique_id=1578720943 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 167.50, 0.00, -100.50)
-creature = "heron"
-variant = "grey_heron"
+creature = "strider"
+variant = "grey_strider: 1, crested_strider: 1, white_strider: 1"
 count = 2

@@ -352,8 +352,7 @@
 		{"name":"Meadow12_12a","creature":"fox","count":1,"at":[2354.5,2341.5],"variant":"red_fox"},
 		{"name":"Meadow12_12b","creature":"boar","count":1,"at":[2356.5,2438.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Meadow12_12f","creature":"deer","count":4,"at":[2473.5,2410.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl12_12a","creature":"strider","count":2,"at":[2466.5,2344.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl12_12b","creature":"wolf","count":3,"at":[2463.5,2489.5],"variant":"grey_wolf"}
+		{"name":"Prowl12_12a","creature":"boar","count":3,"at":[2464.5,2337.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

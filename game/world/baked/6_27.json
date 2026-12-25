@@ -558,8 +558,7 @@
 		{"name":"Bluff535","creature":"hound","count":2,"at":[1323.5,5290.5],"variant":"holt_hound"},
 		{"name":"Bluff690","creature":"hound","count":1,"at":[1175.5,5334.5],"variant":"surf_hound"},
 		{"name":"Wild6_27","creature":"bristleback","count":2,"at":[1233.0,5232.0],"variant":"black_bristleback"},
-		{"name":"Prowl6_27a","creature":"strider","count":2,"at":[1247.5,5331.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl6_27b","creature":"stoat","count":3,"at":[1310.5,5355.5],"variant":"dusk_stoat"}
+		{"name":"Prowl6_27a","creature":"bristleback","count":2,"at":[1277.5,5348.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

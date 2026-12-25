@@ -469,9 +469,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow22_23a","creature":"hound","count":1,"at":[4344.5,4510.5],"variant":"surf_hound"},
-		{"name":"Prowl22_23a","creature":"stoat","count":4,"at":[4392.5,4598.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl22_23b","creature":"stoat","count":3,"at":[4317.5,4593.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl22_23c","creature":"hound","count":3,"at":[4261.5,4493.5],"variant":"holt_hound"}
+		{"name":"Prowl22_23a","creature":"beetle","count":1,"at":[4250.5,4557.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl22_23b","creature":"hound","count":2,"at":[4392.5,4598.5],"variant":"holt_hound"},
+		{"name":"Prowl22_23c","creature":"strider","count":2,"at":[4283.5,4478.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

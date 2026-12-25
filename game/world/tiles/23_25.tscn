@@ -29,13 +29,13 @@ variant = "meadow_grouse"
 count = 6
 
 [node name="Prowl23_25a" type="Node3D" parent="Markers" unique_id=1592052163 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 163.50, 0.01, -93.50)
-creature = "bristleback"
-variant = "pale_bristleback: 1, black_bristleback: 1"
-count = 2
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 143.50, 0.26, -95.50)
+creature = "bear"
+variant = "brown_bear: 2, old_bear: 1"
+count = 1
 
 [node name="Prowl23_25b" type="Node3D" parent="Markers" unique_id=1131888813 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 18.50, 12.31, -74.50)
-creature = "grouse"
-variant = "meadow_grouse"
-count = 6
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 34.50, 11.00, -78.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
+count = 3

@@ -1094,9 +1094,9 @@
 	"dens": [
 		{"name":"Meadow31_32c","creature":"grouse","count":4,"at":[5972.5,6296.5],"variant":"meadow_grouse"},
 		{"name":"Spruce31_32g","creature":"bristleback","count":2,"at":[6089.5,6245.5],"variant":"black_bristleback"},
-		{"name":"Prowl31_32a","creature":"deer","count":2,"at":[6015.5,6202.5],"variant":"stag: 2, doe: 3"},
-		{"name":"Prowl31_32b","creature":"deer","count":3,"at":[6131.5,6322.5],"variant":"stag: 2, doe: 3"},
-		{"name":"Prowl31_32c","creature":"stoat","count":4,"at":[6119.5,6164.5],"variant":"dusk_stoat"}
+		{"name":"Prowl31_32a","creature":"hound","count":2,"at":[6131.5,6322.5],"variant":"gloam_hound: 1, holt_hound: 1"},
+		{"name":"Prowl31_32b","creature":"bear","count":1,"at":[5993.5,6206.5],"variant":"brown_bear: 2, old_bear: 1"},
+		{"name":"Prowl31_32c","creature":"gulon","count":1,"at":[6119.5,6164.5],"variant":"gulon: 3, hoary_gulon: 1"}
 	],
 	"residents": [],
 	"regions": [

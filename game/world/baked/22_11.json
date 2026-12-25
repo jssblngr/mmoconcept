@@ -354,7 +354,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Shore22_11a","creature":"gull","count":4,"at":[4296.5,2212.5],"variant":"herring_gull"},
-		{"name":"Prowl22_11a","creature":"moose","count":1,"at":[4404.5,2234.5],"variant":"cow_moose: 2, bull_moose: 1"}
+		{"name":"Prowl22_11a","creature":"heron","count":2,"at":[4251.5,2284.5],"variant":"grey_heron"},
+		{"name":"Prowl22_11b","creature":"stoat","count":4,"at":[4396.5,2233.5],"variant":"reed_stoat: 1, dusk_stoat: 2"}
 	],
 	"residents": [],
 	"regions": [

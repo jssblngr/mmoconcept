@@ -426,8 +426,9 @@
 		{"name":"Meadow20_29a","creature":"hare","count":4,"at":[3879.5,5603.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow20_29i","creature":"deer","count":6,"at":[3995.5,5619.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow20_29j","creature":"hare","count":4,"at":[3902.5,5725.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl20_29a","creature":"fox","count":1,"at":[3969.5,5747.5],"variant":"red_fox"},
-		{"name":"Prowl20_29b","creature":"strider","count":2,"at":[3922.5,5656.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Prowl20_29a","creature":"beetle","count":1,"at":[3926.5,5654.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl20_29b","creature":"lynx","count":1,"at":[3847.5,5665.5],"variant":"wood_lynx"},
+		{"name":"Prowl20_29c","creature":"strider","count":2,"at":[3985.5,5688.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

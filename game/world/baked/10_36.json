@@ -421,10 +421,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath10_36a","creature":"marmot","count":6,"at":[2054.5,7023.5],"variant":"moor_marmot"},
-		{"name":"Prowl10_36a","creature":"strider","count":2,"at":[1930.5,6996.5],"variant":"grey_strider: 1, crested_strider: 1"},
-		{"name":"Prowl10_36b","creature":"boar","count":2,"at":[1987.5,7048.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl10_36c","creature":"strider","count":1,"at":[2066.5,7091.5],"variant":"grey_strider: 1, crested_strider: 1"},
-		{"name":"Prowl10_36d","creature":"marmot","count":5,"at":[2058.5,6939.5],"variant":"moor_marmot"}
+		{"name":"Prowl10_36a","creature":"gulon","count":1,"at":[1995.5,6948.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl10_36b","creature":"wolf","count":3,"at":[1930.5,6996.5],"variant":"grey_wolf: 1, white_wolf: 2"},
+		{"name":"Prowl10_36c","creature":"hound","count":2,"at":[1987.5,7048.5],"variant":"surf_hound"},
+		{"name":"Prowl10_36d","creature":"grouse","count":5,"at":[2077.5,6961.5],"variant":"moor_grouse"},
+		{"name":"Prowl10_36e","creature":"hare","count":3,"at":[2066.5,7091.5],"variant":"white_hare: 2, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

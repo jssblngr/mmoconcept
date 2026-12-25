@@ -69,6 +69,9 @@ const VOICES := {
 	"bear":{"stir":"bear_growl","bite":"bear_growl","die":"bear_die"},
 	"fox":{"hurt":"rat_hurt","die":"rat_die"},
 	"marmot":{"hurt":"rat_hurt","die":"rat_die"},
+	"lynx":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
+	"gulon":{"stir":"bear_growl","bite":"bristle_bite","die":"bristle_die"},
+	"beetle":{},"newt":{},
 	"redjaw":{},"boar":{},"deer":{},"moose":{},"seal":{},"toad":{},
 	"grouse":{},"piper":{},"gull":{},"heron":{},"wisp":{},
 }

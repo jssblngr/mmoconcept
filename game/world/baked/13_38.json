@@ -582,10 +582,9 @@
 	"dens": [
 		{"name":"Broad13_38a","creature":"grouse","count":5,"at":[2678.5,7445.5],"variant":"wood_grouse"},
 		{"name":"Heath13_38j","creature":"wolf","count":5,"at":[2540.5,7392.5],"variant":"grey_wolf: 2, black_wolf: 1"},
-		{"name":"Prowl13_38a","creature":"strider","count":2,"at":[2663.5,7313.5],"variant":"grey_strider: 1, crested_strider: 1"},
-		{"name":"Prowl13_38b","creature":"bristleback","count":2,"at":[2625.5,7369.5],"variant":"pale_bristleback: 2, black_bristleback: 1"},
-		{"name":"Prowl13_38c","creature":"bristleback","count":1,"at":[2570.5,7471.5],"variant":"bristleback: 1, black_bristleback: 1"},
-		{"name":"Prowl13_38d","creature":"stoat","count":2,"at":[2549.5,7323.5],"variant":"dusk_stoat"}
+		{"name":"Prowl13_38a","creature":"hare","count":3,"at":[2604.5,7330.5],"variant":"white_hare: 2, jack_hare: 1"},
+		{"name":"Prowl13_38b","creature":"marmot","count":4,"at":[2671.5,7319.5],"variant":"moor_marmot"},
+		{"name":"Prowl13_38c","creature":"hound","count":2,"at":[2607.5,7436.5],"variant":"ash_hound"}
 	],
 	"residents": [],
 	"regions": [],

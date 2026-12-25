@@ -341,7 +341,7 @@
 	"dens": [
 		{"name":"Shore23_10b","creature":"gull","count":4,"at":[4501.5,1956.5],"variant":"herring_gull"},
 		{"name":"Shore23_10q","creature":"heron","count":2,"at":[4536.5,2055.5],"variant":"grey_heron"},
-		{"name":"Prowl23_10a","creature":"crab","count":2,"at":[4450.5,2009.5],"variant":"shingle_crab: 3, cove_crab: 1"}
+		{"name":"Prowl23_10a","creature":"crab","count":2,"at":[4450.5,2009.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"}
 	],
 	"residents": [],
 	"regions": [],

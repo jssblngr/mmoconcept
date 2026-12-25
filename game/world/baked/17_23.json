@@ -383,10 +383,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow17_23a","creature":"grouse","count":5,"at":[3417.5,4474.5],"variant":"meadow_grouse"},
-		{"name":"Prowl17_23a","creature":"hound","count":2,"at":[3334.5,4460.5],"variant":"holt_hound"},
-		{"name":"Prowl17_23b","creature":"hound","count":2,"at":[3349.5,4555.5],"variant":"holt_hound"},
-		{"name":"Prowl17_23c","creature":"hound","count":3,"at":[3271.5,4521.5],"variant":"holt_hound"},
-		{"name":"Prowl17_23d","creature":"hare","count":3,"at":[3420.5,4563.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Prowl17_23a","creature":"bristleback","count":2,"at":[3358.5,4428.5],"variant":"rust_bristleback: 3, black_bristleback: 1"},
+		{"name":"Prowl17_23b","creature":"hare","count":4,"at":[3320.5,4525.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl17_23c","creature":"beetle","count":1,"at":[3429.5,4547.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl17_23d","creature":"bristleback","count":1,"at":[3354.5,4600.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

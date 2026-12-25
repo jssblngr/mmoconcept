@@ -28,19 +28,25 @@ variant = "grey_heron"
 count = 1
 
 [node name="Prowl26_8a" type="Node3D" parent="Markers" unique_id=305183109 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 145.50, 0.80, -78.50)
-creature = "heron"
-variant = "grey_heron"
-count = 2
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 142.50, 4.26, -39.50)
+creature = "newt"
+variant = "spotted_newt: 3, red_newt: 1"
+count = 3
 
 [node name="Prowl26_8b" type="Node3D" parent="Markers" unique_id=1618278801 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 25.50, 0.01, -69.50)
-creature = "toad"
-variant = "bog_toad: 3, king_toad: 1"
-count = 4
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 33.50, 0.00, -29.50)
+creature = "heron"
+variant = "grey_heron"
+count = 1
 
 [node name="Prowl26_8c" type="Node3D" parent="Markers" unique_id=604207356 instance=ExtResource("4_r4")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 121.50, 6.88, -16.50)
-creature = "deer"
-variant = "doe: 3, stag: 1"
-count = 2
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 42.50, 0.43, -124.50)
+creature = "toad"
+variant = "bog_toad: 3, king_toad: 1, red_toad: 2"
+count = 4
+
+[node name="Prowl26_8d" type="Node3D" parent="Markers" unique_id=714014247 instance=ExtResource("4_r4")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 173.50, 0.00, -105.50)
+creature = "toad"
+variant = "bog_toad: 3, king_toad: 1, red_toad: 2"
+count = 4

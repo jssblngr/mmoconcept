@@ -344,7 +344,7 @@
 		{"name":"Meadow11_17a","creature":"hare","count":4,"at":[2265.5,3439.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow11_17c","creature":"hare","count":4,"at":[2271.5,3351.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Shore11_17x","creature":"gull","count":4,"at":[2188.5,3400.5],"variant":"herring_gull"},
-		{"name":"Prowl11_17a","creature":"hound","count":2,"at":[2284.5,3276.5],"variant":"holt_hound"}
+		{"name":"Prowl11_17a","creature":"deer","count":4,"at":[2247.5,3287.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

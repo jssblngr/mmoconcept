@@ -722,8 +722,8 @@
 		{"name":"Wild7_13","creature":"bristleback","count":2,"at":[1381.0,2610.0],"variant":"black_bristleback"},
 		{"name":"Broad7_13a","creature":"grouse","count":5,"at":[1439.5,2557.5],"variant":"wood_grouse"},
 		{"name":"Broad7_13l","creature":"grouse","count":4,"at":[1464.5,2679.5],"variant":"wood_grouse"},
-		{"name":"Prowl7_13a","creature":"wolf","count":3,"at":[1366.5,2517.5],"variant":"grey_wolf"},
-		{"name":"Prowl7_13b","creature":"bristleback","count":3,"at":[1512.5,2620.5],"variant":"pale_bristleback: 2, black_bristleback: 1"}
+		{"name":"Prowl7_13a","creature":"wolf","count":3,"at":[1512.5,2620.5],"variant":"grey_wolf"},
+		{"name":"Prowl7_13b","creature":"fox","count":1,"at":[1366.5,2517.5],"variant":"red_fox: 5, black_fox: 1"}
 	],
 	"residents": [],
 	"regions": [],

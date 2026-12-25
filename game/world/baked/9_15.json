@@ -325,8 +325,7 @@
 		{"name":"SouthLane935","creature":"bristleback","count":2,"at":[1797.5,3047.5],"variant":"pale_bristleback"},
 		{"name":"SouthLane1090","creature":"hound","count":2,"at":[1902.5,2937.5],"variant":"holt_hound"},
 		{"name":"Meadow9_15s","creature":"deer","count":6,"at":[1763.5,2966.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl9_15a","creature":"stoat","count":3,"at":[1890.5,3036.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl9_15b","creature":"boar","count":1,"at":[1837.5,2891.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Prowl9_15a","creature":"beetle","count":2,"at":[1837.5,2891.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [

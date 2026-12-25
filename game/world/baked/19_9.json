@@ -448,9 +448,10 @@
 	"dens": [
 		{"name":"Marsh19_9a","creature":"toad","count":4,"at":[3799.5,1905.5],"variant":"bog_toad: 3, king_toad: 1"},
 		{"name":"Shore19_9i","creature":"gull","count":3,"at":[3763.5,1799.5],"variant":"herring_gull"},
-		{"name":"Prowl19_9a","creature":"strider","count":1,"at":[3695.5,1881.5],"variant":"grey_strider: 1, crested_strider: 1"},
-		{"name":"Prowl19_9b","creature":"deer","count":2,"at":[3722.5,1744.5],"variant":"doe: 3, stag: 1"},
-		{"name":"Prowl19_9c","creature":"toad","count":4,"at":[3820.5,1765.5],"variant":"bog_toad: 3, king_toad: 1"}
+		{"name":"Prowl19_9a","creature":"toad","count":2,"at":[3819.5,1746.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"},
+		{"name":"Prowl19_9b","creature":"newt","count":4,"at":[3718.5,1888.5],"variant":"spotted_newt: 3, red_newt: 1"},
+		{"name":"Prowl19_9c","creature":"moose","count":1,"at":[3693.5,1817.5],"variant":"cow_moose: 2, bull_moose: 1"},
+		{"name":"Prowl19_9d","creature":"heron","count":1,"at":[3722.5,1744.5],"variant":"grey_heron"}
 	],
 	"residents": [],
 	"regions": [],

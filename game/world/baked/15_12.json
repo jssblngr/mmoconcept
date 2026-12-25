@@ -460,10 +460,10 @@
 	"dens": [
 		{"name":"Meadow15_12b","creature":"strider","count":1,"at":[2910.5,2466.5],"variant":"grey_strider: 2, crested_strider: 1"},
 		{"name":"Meadow15_12i","creature":"deer","count":4,"at":[3042.5,2395.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl15_12a","creature":"hare","count":3,"at":[2895.5,2355.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl15_12b","creature":"hound","count":3,"at":[2983.5,2478.5],"variant":"holt_hound"},
-		{"name":"Prowl15_12c","creature":"strider","count":2,"at":[3028.5,2319.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl15_12d","creature":"hound","count":3,"at":[2959.5,2372.5],"variant":"holt_hound"}
+		{"name":"Prowl15_12a","creature":"beetle","count":2,"at":[2906.5,2361.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl15_12b","creature":"bristleback","count":1,"at":[3039.5,2461.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
+		{"name":"Prowl15_12c","creature":"hound","count":3,"at":[3034.5,2326.5],"variant":"holt_hound"},
+		{"name":"Prowl15_12d","creature":"strider","count":2,"at":[2977.5,2416.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [

@@ -874,10 +874,10 @@
 	"dens": [
 		{"name":"Broad10_6a","creature":"boar","count":3,"at":[2034.5,1223.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Broad10_6d","creature":"wolf","count":3,"at":[2040.5,1336.5],"variant":"grey_wolf"},
-		{"name":"Prowl10_6a","creature":"hound","count":2,"at":[1995.5,1165.5],"variant":"holt_hound"},
-		{"name":"Prowl10_6b","creature":"bristleback","count":2,"at":[2105.5,1205.5],"variant":"pale_bristleback: 2, black_bristleback: 1"},
-		{"name":"Prowl10_6c","creature":"bristleback","count":2,"at":[1986.5,1295.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Prowl10_6d","creature":"bristleback","count":2,"at":[1926.5,1188.5],"variant":"bristleback: 3, pale_bristleback: 2"}
+		{"name":"Prowl10_6a","creature":"bear","count":1,"at":[1995.5,1165.5],"variant":"brown_bear"},
+		{"name":"Prowl10_6b","creature":"beetle","count":1,"at":[2105.5,1205.5],"variant":"horned_beetle: 3, midnight_beetle: 1"},
+		{"name":"Prowl10_6c","creature":"beetle","count":1,"at":[1986.5,1295.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl10_6d","creature":"grouse","count":4,"at":[1926.5,1188.5],"variant":"wood_grouse"}
 	],
 	"residents": [],
 	"regions": [],

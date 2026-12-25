@@ -1027,11 +1027,9 @@
 	"dens": [
 		{"name":"Broad23_35d","creature":"bristleback","count":3,"at":[4505.5,6801.5],"variant":"pale_bristleback: 2, black_bristleback: 1"},
 		{"name":"Broad23_35h","creature":"mossback","count":1,"at":[4584.5,6894.5],"variant":"mossback: 3, elder_mossback: 1"},
-		{"name":"Prowl23_35a","creature":"deer","count":4,"at":[4502.5,6733.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl23_35b","creature":"strider","count":2,"at":[4426.5,6746.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl23_35c","creature":"boar","count":2,"at":[4577.5,6790.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl23_35d","creature":"hound","count":2,"at":[4482.5,6884.5],"variant":"holt_hound"},
-		{"name":"Prowl23_35e","creature":"grouse","count":6,"at":[4433.5,6821.5],"variant":"meadow_grouse"}
+		{"name":"Prowl23_35a","creature":"beetle","count":1,"at":[4433.5,6778.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl23_35b","creature":"bristleback","count":2,"at":[4577.5,6790.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
+		{"name":"Prowl23_35c","creature":"stoat","count":4,"at":[4482.5,6884.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

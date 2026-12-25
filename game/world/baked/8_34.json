@@ -306,7 +306,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl8_34a","creature":"hound","count":1,"at":[1709.5,6584.5],"variant":"surf_hound"}
+		{"name":"Prowl8_34a","creature":"fox","count":1,"at":[1669.5,6556.5],"variant":"moor_fox"}
 	],
 	"residents": [],
 	"regions": [],

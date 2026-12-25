@@ -1167,7 +1167,8 @@
 	"dens": [
 		{"name":"Spruce28_28c","creature":"bristleback","count":3,"at":[5511.5,5512.5],"variant":"black_bristleback"},
 		{"name":"Spruce28_28y","creature":"mossback","count":1,"at":[5413.5,5439.5],"variant":"lichen_mossback: 2, elder_mossback: 1"},
-		{"name":"Prowl28_28a","creature":"wolf","count":4,"at":[5502.5,5427.5],"variant":"grey_wolf: 3, black_wolf: 1"}
+		{"name":"Prowl28_28a","creature":"hound","count":2,"at":[5418.5,5550.5],"variant":"gloam_hound: 1, holt_hound: 1"},
+		{"name":"Prowl28_28b","creature":"bristleback","count":1,"at":[5518.5,5431.5],"variant":"pale_bristleback: 1, black_bristleback: 1, moss_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -342,9 +342,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow16_24a","creature":"grouse","count":5,"at":[3109.5,4688.5],"variant":"meadow_grouse"},
-		{"name":"Prowl16_24a","creature":"stoat","count":3,"at":[3178.5,4633.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl16_24b","creature":"strider","count":2,"at":[3166.5,4739.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl16_24c","creature":"hare","count":3,"at":[3250.5,4678.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Prowl16_24a","creature":"hound","count":3,"at":[3139.5,4771.5],"variant":"holt_hound"},
+		{"name":"Prowl16_24b","creature":"lynx","count":1,"at":[3207.5,4737.5],"variant":"wood_lynx"},
+		{"name":"Prowl16_24c","creature":"strider","count":1,"at":[3213.5,4635.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

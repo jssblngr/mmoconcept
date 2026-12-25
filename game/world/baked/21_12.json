@@ -365,10 +365,12 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow21_12a","creature":"hound","count":2,"at":[4062.5,2422.5],"variant":"surf_hound"},
-		{"name":"Prowl21_12a","creature":"stoat","count":3,"at":[4142.5,2373.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl21_12b","creature":"wolf","count":3,"at":[4142.5,2459.5],"variant":"grey_wolf"},
-		{"name":"Prowl21_12c","creature":"fox","count":1,"at":[4074.5,2353.5],"variant":"red_fox"},
-		{"name":"Prowl21_12d","creature":"strider","count":2,"at":[4080.5,2488.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Prowl21_12a","creature":"hound","count":2,"at":[4080.5,2488.5],"variant":"holt_hound"},
+		{"name":"Prowl21_12b","creature":"hare","count":3,"at":[4123.5,2383.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl21_12c","creature":"heron","count":1,"at":[4175.5,2335.5],"variant":"grey_heron"},
+		{"name":"Prowl21_12d","creature":"hare","count":4,"at":[4069.5,2330.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl21_12e","creature":"deer","count":3,"at":[4142.5,2459.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl21_12f","creature":"strider","count":1,"at":[4209.5,2487.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],
