@@ -31,6 +31,23 @@ func reread(d: Dictionary) -> Dictionary:
 func corners(piece: MeshInstance3D) -> int:
 	return piece.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()
 
+func lowest(piece: MeshInstance3D) -> float:
+	var arrays := piece.mesh.surface_get_arrays(0)
+	var low := 9.0
+	for i in arrays[Mesh.ARRAY_INDEX]:
+		low = minf(low,arrays[Mesh.ARRAY_VERTEX][i].y)
+	return low
+
+# What there is of the body under the clothes: 0 skin, 1 shorts, 2 trousers.
+func kinds(piece: MeshInstance3D) -> Array:
+	var arrays := piece.mesh.surface_get_arrays(0)
+	var out := []
+	for i in arrays[Mesh.ARRAY_INDEX]:
+		var kind := roundi(arrays[Mesh.ARRAY_TEX_UV2][i].y*4.0)
+		if not kind in out:
+			out.append(kind)
+	return out
+
 func bound(piece: MeshInstance3D,rig: Skeleton3D) -> bool:
 	for i in piece.skin.get_bind_count():
 		var bone := piece.skin.get_bind_bone(i)
@@ -178,7 +195,11 @@ func run():
 				actor.dress("","","rust","","")
 				check(corners(rig.get_node("Under"))<legs and corners(rig.get_node("Face"))==neck,"%s %d only the legs" % [body,face])
 				actor.dress("","","","oat","")
-				check(rig.get_node("Under").material_override.get_shader_parameter("trousers")==Tailoring.DYES.oat,body+" in trousers alone")
+				var hose := kinds(rig.get_node("Under"))
+				check(rig.get_node("Under").material_override.get_shader_parameter("trousers")==Tailoring.DYES.oat and 2 in hose and not 1 in hose,body+" in trousers alone")
+				check(lowest(rig.get_node("Under"))<.03,body+" still has feet in them")
+				actor.dress("","","","","surf")
+				check(1 in kinds(rig.get_node("Under")) and not 2 in kinds(rig.get_node("Under")),body+" in linen")
 				actor.dress("","","rust","oat","surf")
 				check(not rig.has_node("Under") and corners(rig.get_node("Outfit"))==clothed and corners(rig.get_node("Face"))==neck,"%s %d dressed again" % [body,face])
 		actor.wear_gear(false)

@@ -322,8 +322,6 @@ static func dyed(files: String,marks: String,was: Dictionary,body: String,guise:
 	if hose!=null:
 		# The body under the clothes, with whatever trousers are worn over it.
 		m.shader = load("res://art/painted_under.gdshader")
-		m.set_shader_parameter("garments",load(files+"_dye.png"))
-		m.set_shader_parameter("usual",Vector2(Color(was.skin[0],was.skin[1],was.skin[2]).get_luminance(),.80))
 		if Tailoring.DYES.has(hose):
 			m.set_shader_parameter("trousers",Tailoring.DYES[hose])
 	if gear:

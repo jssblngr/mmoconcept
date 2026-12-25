@@ -23,17 +23,17 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 			off |= 1<<i
 	if not made(body):
 		off = 0
-	# The trousers have no cloth where a tunic or a boot always hid them. With either off, the
-	# body's own legs are drawn as trousers instead.
 	if body in BAREFOOT:
 		off &= ~4
+	# The figure's trousers have no cloth where a tunic or a boot always hid them. With either off,
+	# a pair of the body's own is worn instead. Their feet are part of those trousers' figure.
+	var hose: bool = off and gear[1]!=""
+	var gone := off|2 if off else 0
+	if skeleton.get_meta("bare",0)!=gone:
+		skeleton.set_meta("bare",gone)
+		dress(skeleton,body,gone)
 	if off:
-		off |= 2
-	if skeleton.get_meta("bare",0)!=off:
-		skeleton.set_meta("bare",off)
-		dress(skeleton,body,off)
-	if off:
-		skeleton.get_node("Under").mesh = shown(body,face,skeleton.get_meta("under"),off)
+		skeleton.get_node("Under").mesh = shown(body,face,skeleton.get_meta("under"),off,hose)
 	var head: MeshInstance3D = skeleton.get_node_or_null("Face")
 	if head and made(body) and (off&1 or head.has_meta("whole")):
 		if not head.has_meta("whole"):
@@ -54,12 +54,28 @@ static func dress(skeleton: Skeleton3D,body: String,off: int):
 		skeleton.set_meta("under",skeleton.get_node("Under").mesh)
 
 # Only as much of the body as can be seen: what a garment covers would only poke through it.
-static func shown(body: String,face: int,whole: ArrayMesh,off: int) -> ArrayMesh:
-	var key := [body,"under",face if off&1 else 0,off]
+# A corner's second UV has the garments that hide it, in eighths, and what it is, in quarters:
+# skin, shorts or trousers.
+static func shown(body: String,face: int,whole: ArrayMesh,off: int,hose: bool) -> ArrayMesh:
+	var key := [body,"under",face if off&1 else 0,off,hose]
 	var had := kept(key)
 	if had:
 		return had
-	var out := part("under/"+body+"_zones",body+"_under",whole,off,func(mark): return roundi(mark/30.0)&off)
+	var arrays := whole.surface_get_arrays(0)
+	var flags: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV2]
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var left := PackedInt32Array()
+	var feet := 4 if body in BAREFOOT else 0
+	for i in range(0,index.size(),3):
+		var flag := flags[index[i]]
+		var hides := roundi(flag.x*8.0)
+		var sort := roundi(flag.y*4.0)
+		if hides&(off|feet|(2 if hose and sort==2 else 0)) and sort!=(1 if hose else 2):
+			left.append(index[i])
+			left.append(index[i+1])
+			left.append(index[i+2])
+	arrays[Mesh.ARRAY_INDEX] = left
+	var out := rebuilt(whole,arrays)
 	if off&1 and face>0:
 		out = closed(body,face,out)
 	_cut[key] = weakref(out)
@@ -111,7 +127,7 @@ static func shortened(body: String,face: int,whole: ArrayMesh) -> ArrayMesh:
 	var left := PackedInt32Array()
 	var line := PackedFloat32Array()
 	for p in at:
-		line.append(by.level+by.slope*Vector2(p.x-by.x,p.z-by.z).normalized().y-.008*by.size)
+		line.append(by.level+by.slope*Vector2(p.x-by.x,p.z-by.z).normalized().y-.005*by.size)
 	for i in range(0,index.size(),3):
 		if range(i,i+3).any(func(k): return at[index[k]].y>line[index[k]]):
 			left.append_array(index.slice(i,i+3))
