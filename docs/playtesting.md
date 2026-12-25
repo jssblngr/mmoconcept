@@ -1446,9 +1446,13 @@ It never lit the ground, because it is laid over the picture. What was too brigh
 
 ## 0.71 · The wisp, whole
 
-**Linux, Godot 4.7.2, isolated saves.** 71 suites, and life, shared, wisp, ember, moon and online with real servers and clients. 0 failures, except: `hands` says "one datagram" as on `main`. `moon.sh` and `ember.sh` each ended once in the ways the 0.68 page describes, and passed when run again. `tests/west.gd` still expects the old map and fails on `main` in the same way (1,684 there, and one more for each of the 14 new dens). A Healer out of Spirit who raises with their own Health calls a light back like any other raise. Somebody's own moonlight goes out when they fall, none of it is on the body or on the light, and the cold goes on passing meanwhile. The pool's light stays with the body, and a light is told nothing of the pool. The shrines were looked at in renders at play zoom, by day, at dusk, at night, in deep snow and blurred.
+**Linux, Godot 4.7.2, isolated saves,** on top of 0.70.0: 75 suites, and life, shared, wisp, ember, moon, online and coach with real servers and clients. 0 failures, except: `hands` says "one datagram" as on `main`, and `shared.sh` stopped once with the renderer's own complaint about meshes and passed when run again. `tests/fishing.gd`, which takes a quarter of an hour, was last run on 0.68.1. `tests/west.gd` still expects the old map and fails on `main` in the same way (1,684 on 0.68.1, and one more for each of the 14 new dens). A Healer out of Spirit who raises with their own Health calls a light back like any other raise. Somebody's own moonlight goes out when they fall, none of it is on the body or on the light, and the cold goes on passing meanwhile. The pool's light stays with the body, and a light is told nothing of the pool. The shrines were looked at in renders at play zoom, by day, at dusk, at night, in deep snow and blurred.
 
 **Not tried:** a Mac, people, the sound of the hum. **Not measured:** what a shrine costs a Mac to draw. It has about 22,000 triangles, the broken one 18,000, and is two draws.
+
+![Mud close up, under the light of mending, and from play zoom](art/wisp/mud.jpg)
+
+Barrow has no light of his own, and a light sees him lying there if he is near and on ground it knows.
 
 ## Wisps that cannot be caught
 

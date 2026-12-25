@@ -428,7 +428,7 @@
 		},
 		"hermit": {
 			"title": "Hodge  ·  Hermit",
-			"look": {"body": "human_m", "face": 4, "hair": 21, "beard": 5, "cloth": {"outer": "5d5443", "under": "8a7a5c", "third": "3b352a"}},
+			"look": {"body": "dwarf_m", "face": 3, "beard": 5, "cloth": {"outer": "5d5443", "under": "8a7a5c", "third": "3b352a"}},
 			"hello": "You’re clean. You walked, then. Most people arrive the other way.",
 			"topics": {
 				"Why do you live here?": "I kept ending up here. In the end I brought a chair.",
