@@ -9,6 +9,7 @@ const Protocol = preload("res://protocol.gd")
 const Traveler = preload("res://traveler.gd")
 const Worn = preload("res://worn.gd")
 const Guise = preload("res://guise.gd")
+const Vellum = preload("res://vellum.gd")
 const MOST := 9000           # triangles in one garment
 const BRIGHT := .80          # A healer's linen is about .95. Nothing else may come near it.
 var failures := 0
@@ -126,6 +127,10 @@ func rules():
 	# Who can wear what.
 	check(Book.barred("hide","halfling_f")!="" and Book.barred("surf","thoom_m")!="" and Book.barred("hide","fen_m")=="","no boots on Halflings and Frosk")
 	check(Book.barred("crown","fen_f")=="" and Book.barred("crown","thoom_f")=="","a circlet is no hat")
+	# Something to see in the bag for each.
+	for id in Book.ITEMS:
+		if Book.ITEMS[id].get("slot","") in Book.SEEN:
+			check(Vellum.picture(id)!=null,"a picture of "+id)
 	var b := Book.new()
 	b.body = "halfling_m"
 	b.put_by_barred()

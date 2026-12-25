@@ -58,6 +58,12 @@ func press(rect: Rect2,label: String,hot: bool,live:=true,font_size:=14):
 const PICTURES := {
 	"flax":"garments/shirt","white":"garments/shirt","rust":"garments/shirt","slate":"garments/trousers","oat":"garments/trousers",
 	"hide":"garments/boots","surf":"garments/boots","ember":"garments/mantle","fern":"garments/mantle","dusk":"garments/mantle-tails",
+	"fine_shirt":"own/shirt-fine","skirt_short":"garments/skirt-short","skirt_long":"own/skirt-long","quilted_coat":"garments/coat-quilted",
+	"felt_hat":"garments/hat-felt","ankle_wraps":"garments/ankle-wraps",
+	"leather_chest":"armour/leather-chest","leather_legs":"armour/leather-legs","leather_gloves":"armour/leather-gloves","leather_boots":"armour/leather-boots",
+	"mail_chest":"armour/mail-chest","mail_legs":"armour/mail-legs","mail_gloves":"armour/mail-gloves","mail_boots":"armour/mail-boots","mail_coif":"own/coif",
+	"plate_chest":"armour/plate-chest","plate_legs":"armour/plate-legs","plate_gloves":"armour/plate-gloves","plate_boots":"armour/plate-boots","plate_helm":"armour/plate-helm",
+	"requited_chest":"armour/requited-chest","requited_legs":"armour/plate-legs","requited_boots":"armour/plate-boots","sun_tabard":"own/sun-tabard",
 	"tide":"garments/cape-short","crown":"garments/circlet","torch":"tools/torch","hood":"garments/hood",
 	"grain":"goods/barley","silk":"goods/silk","hare_pelt":"creatures/rabbit","hound_hide":"materials/hide","shell":"creatures/crab",
 	"stoat_fur":"materials/hide","quill":"materials/feather","scute":"materials/shell",
@@ -82,6 +88,8 @@ const DRAWN := 96
 static var pictures := {}
 
 static func picture(id: String) -> Texture2D:
+	if not PICTURES.has(id):  # A dyed garment has the picture of the one it was cut as.
+		id = Wardrobe.ITEMS.get(id,{}).get("cut","")
 	if not PICTURES.has(id):
 		return null
 	if not pictures.has(id):

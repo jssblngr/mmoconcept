@@ -137,6 +137,296 @@
    "changes": "Black background removed; foreground set to white on transparent for tinting."
   },
   {
+   "id": "skirt-short",
+   "path": "res://icons/garments/skirt-short.svg",
+   "group": "garments",
+   "concept": "Pants slot, short skirt",
+   "suggested_for": [
+    "skirt_short"
+   ],
+   "original_name": "skirt",
+   "author": "Delapouite",
+   "source": "delapouite/skirt",
+   "source_url": "https://game-icons.net/1x1/delapouite/skirt.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "coat-quilted",
+   "path": "res://icons/garments/coat-quilted.svg",
+   "group": "garments",
+   "concept": "Shirt slot, quilted coat",
+   "suggested_for": [
+    "quilted_coat"
+   ],
+   "original_name": "moncler-jacket",
+   "author": "Delapouite",
+   "source": "delapouite/moncler-jacket",
+   "source_url": "https://game-icons.net/1x1/delapouite/moncler-jacket.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "hat-felt",
+   "path": "res://icons/garments/hat-felt.svg",
+   "group": "garments",
+   "concept": "Head slot, felt hat",
+   "suggested_for": [
+    "felt_hat"
+   ],
+   "original_name": "outback-hat",
+   "author": "Delapouite",
+   "source": "delapouite/outback-hat",
+   "source_url": "https://game-icons.net/1x1/delapouite/outback-hat.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "ankle-wraps",
+   "path": "res://icons/garments/ankle-wraps.svg",
+   "group": "garments",
+   "concept": "Boots slot, for feet no boot fits",
+   "suggested_for": [
+    "ankle_wraps"
+   ],
+   "original_name": "foot-plaster",
+   "author": "Delapouite",
+   "source": "delapouite/foot-plaster",
+   "source_url": "https://game-icons.net/1x1/delapouite/foot-plaster.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "leather-chest",
+   "path": "res://icons/armour/leather-chest.svg",
+   "group": "armour",
+   "concept": "Leather jerkin",
+   "suggested_for": [
+    "leather_chest"
+   ],
+   "original_name": "leather-armor",
+   "author": "Delapouite",
+   "source": "delapouite/leather-armor",
+   "source_url": "https://game-icons.net/1x1/delapouite/leather-armor.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "leather-legs",
+   "path": "res://icons/armour/leather-legs.svg",
+   "group": "armour",
+   "concept": "Leather leggings",
+   "suggested_for": [
+    "leather_legs"
+   ],
+   "original_name": "greaves",
+   "author": "Delapouite",
+   "source": "delapouite/greaves",
+   "source_url": "https://game-icons.net/1x1/delapouite/greaves.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "leather-gloves",
+   "path": "res://icons/armour/leather-gloves.svg",
+   "group": "armour",
+   "concept": "Leather gloves",
+   "suggested_for": [
+    "leather_gloves"
+   ],
+   "original_name": "gloves",
+   "author": "Delapouite",
+   "source": "delapouite/gloves",
+   "source_url": "https://game-icons.net/1x1/delapouite/gloves.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "leather-boots",
+   "path": "res://icons/armour/leather-boots.svg",
+   "group": "armour",
+   "concept": "Leather boots",
+   "suggested_for": [
+    "leather_boots"
+   ],
+   "original_name": "boots",
+   "author": "Lorc",
+   "source": "lorc/boots",
+   "source_url": "https://game-icons.net/1x1/lorc/boots.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "mail-chest",
+   "path": "res://icons/armour/mail-chest.svg",
+   "group": "armour",
+   "concept": "Mail shirt",
+   "suggested_for": [
+    "mail_chest"
+   ],
+   "original_name": "mail-shirt",
+   "author": "Lorc",
+   "source": "lorc/mail-shirt",
+   "source_url": "https://game-icons.net/1x1/lorc/mail-shirt.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "mail-legs",
+   "path": "res://icons/armour/mail-legs.svg",
+   "group": "armour",
+   "concept": "Mail leggings",
+   "suggested_for": [
+    "mail_legs"
+   ],
+   "original_name": "armor-cuisses",
+   "author": "Delapouite",
+   "source": "delapouite/armor-cuisses",
+   "source_url": "https://game-icons.net/1x1/delapouite/armor-cuisses.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "mail-gloves",
+   "path": "res://icons/armour/mail-gloves.svg",
+   "group": "armour",
+   "concept": "Mail mittens",
+   "suggested_for": [
+    "mail_gloves"
+   ],
+   "original_name": "winter-gloves",
+   "author": "Delapouite",
+   "source": "delapouite/winter-gloves",
+   "source_url": "https://game-icons.net/1x1/delapouite/winter-gloves.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "mail-boots",
+   "path": "res://icons/armour/mail-boots.svg",
+   "group": "armour",
+   "concept": "Boots plated down the front",
+   "suggested_for": [
+    "mail_boots"
+   ],
+   "original_name": "steeltoe-boots",
+   "author": "Lorc",
+   "source": "lorc/steeltoe-boots",
+   "source_url": "https://game-icons.net/1x1/lorc/steeltoe-boots.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "plate-chest",
+   "path": "res://icons/armour/plate-chest.svg",
+   "group": "armour",
+   "concept": "Breastplate",
+   "suggested_for": [
+    "plate_chest"
+   ],
+   "original_name": "chest-armor",
+   "author": "Delapouite",
+   "source": "delapouite/chest-armor",
+   "source_url": "https://game-icons.net/1x1/delapouite/chest-armor.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "plate-legs",
+   "path": "res://icons/armour/plate-legs.svg",
+   "group": "armour",
+   "concept": "Plate for the legs",
+   "suggested_for": [
+    "plate_legs",
+    "requited_legs"
+   ],
+   "original_name": "leg-armor",
+   "author": "Delapouite",
+   "source": "delapouite/leg-armor",
+   "source_url": "https://game-icons.net/1x1/delapouite/leg-armor.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "plate-gloves",
+   "path": "res://icons/armour/plate-gloves.svg",
+   "group": "armour",
+   "concept": "Gauntlets",
+   "suggested_for": [
+    "plate_gloves"
+   ],
+   "original_name": "gauntlet",
+   "author": "Delapouite",
+   "source": "delapouite/gauntlet",
+   "source_url": "https://game-icons.net/1x1/delapouite/gauntlet.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "plate-boots",
+   "path": "res://icons/armour/plate-boots.svg",
+   "group": "armour",
+   "concept": "Plate shoes",
+   "suggested_for": [
+    "plate_boots",
+    "requited_boots"
+   ],
+   "original_name": "metal-boot",
+   "author": "Delapouite",
+   "source": "delapouite/metal-boot",
+   "source_url": "https://game-icons.net/1x1/delapouite/metal-boot.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "plate-helm",
+   "path": "res://icons/armour/plate-helm.svg",
+   "group": "armour",
+   "concept": "Closed helm",
+   "suggested_for": [
+    "plate_helm"
+   ],
+   "original_name": "visored-helm",
+   "author": "Lorc",
+   "source": "lorc/visored-helm",
+   "source_url": "https://game-icons.net/1x1/lorc/visored-helm.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "requited-chest",
+   "path": "res://icons/armour/requited-chest.svg",
+   "group": "armour",
+   "concept": "The Requited's breastplate",
+   "suggested_for": [
+    "requited_chest"
+   ],
+   "original_name": "breastplate",
+   "author": "Lorc",
+   "source": "lorc/breastplate",
+   "source_url": "https://game-icons.net/1x1/lorc/breastplate.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
    "id": "barley",
    "path": "res://icons/goods/barley.svg",
    "group": "goods",
