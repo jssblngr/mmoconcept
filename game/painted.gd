@@ -66,7 +66,9 @@ const BARE := {
 	"zo_f": Vector3(.584,.364,.227),
 }
 # Which cut each cloak has. Every body has its own fit of the three cuts.
-const CLOAKS := {"fern": "short", "tide": "short", "ember": "long", "dusk": "tails"}
+const CLOAKS := {"fern": "short", "tide": "short", "ember": "long", "dusk": "tails", "nells_coat": "long"}
+# Nell's coat is a wet hide and no wool, and has a bone toggle where the others have a brooch (tools/looks/wear_seal.py).
+const SEALSKIN := "nells_coat"
 # Figures no traveller can have, so they are not in CAST, which is wardrobe.gd BODIES over again.
 # The child is the Human man's figure and clothes on a ten-year-old's bones (tools/looks/child.py).
 # The heavy man is the Human man with a belly (tools/looks/belly.py). clothes: whose pictures they have.
@@ -235,12 +237,50 @@ static func cloak(id: String, item: String, rig: Skeleton3D) -> Array[Cloth]:
 			continue
 		var source: Node3D = load(path+".glb").instantiate()
 		var shape: MeshInstance3D = source.find_children("*","MeshInstance3D",true,false)[0]
-		var cloth := Cloth.new(rig,shape.mesh,shape.skin,load(path+".json").data,part.capitalize())
+		var seal := item==SEALSKIN
+		var cloth := Cloth.new(rig,toggled(shape.mesh,id) if seal and part=="cloak" else shape.mesh,shape.skin,load(path+".json").data,part.capitalize())
 		source.free()
 		cloth.piece.name = part.capitalize()
-		cloth.piece.set_surface_override_material(0,cloth_paint(FOLDER+"cloak_"+item,.92,.2))
+		cloth.piece.set_surface_override_material(0,cloth_paint(FOLDER+"cloak_"+item,.42 if seal else .92,.42 if seal else .2))
 		pieces.append(cloth)
 	return pieces
+
+# The long cloak with its brooch drawn out to a toggle, and its collar rolled thicker. Both hang on what they hung on.
+static var _toggled := {}
+
+static func toggled(whole: ArrayMesh,id: String) -> ArrayMesh:
+	var was: WeakRef = _toggled.get(id)
+	if was and was.get_ref():
+		return was.get_ref()
+	var arrays := whole.surface_get_arrays(0)
+	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var ways: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var size := stature(id)
+	var brooch := PackedInt32Array()
+	var middle := Vector3.ZERO
+	var out := Vector3.ZERO
+	for i in at.size():
+		if uv[i].y>.8 and uv[i].x>.79:
+			brooch.append(i)
+			middle += at[i]
+			out += ways[i]
+		elif uv[i].y>.8:
+			at[i] += ways[i]*.006*size
+	middle /= brooch.size()
+	out = out.normalized()
+	var across := (Vector3.RIGHT-out*out.x).normalized()
+	var up := out.cross(across)
+	for i in brooch:
+		var p := at[i]-middle
+		at[i] = middle+across*p.dot(across)*1.30+up*p.dot(up)*.40+out*(p.dot(out)*1.5+.004*size)
+		var n := ways[i]
+		ways[i] = (across*n.dot(across)/1.30+up*n.dot(up)/.40+out*n.dot(out)/1.5).normalized()
+	arrays[Mesh.ARRAY_VERTEX] = at
+	arrays[Mesh.ARRAY_NORMAL] = ways
+	var made: ArrayMesh = load("res://under.gd").rebuilt(whole,arrays)
+	_toggled[id] = weakref(made)
+	return made
 
 static func crown(id: String, rig: Skeleton3D) -> Node3D:
 	var source: Node3D = load(FOLDER+id+"_crown.glb").instantiate()

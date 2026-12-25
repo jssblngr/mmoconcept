@@ -127,7 +127,7 @@ static func tuck(skeleton: Skeleton3D,away: bool):
 static func hat(skeleton: Skeleton3D):
 	var own: MeshInstance3D = skeleton.get_node_or_null("FaceHair")
 	if own:
-		own.visible = not skeleton.get_meta("worn",{}).has("Head")
+		own.visible = not load("res://worn.gd").covers(skeleton.get_meta("worn",{}))
 
 static func drop(skeleton: Skeleton3D,name: String):
 	var old := skeleton.get_node_or_null(name)

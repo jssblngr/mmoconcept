@@ -50,6 +50,12 @@ func torn(arrays: Array) -> int:
 				break
 	return out
 
+func marked(picture: Image) -> bool:
+	for byte in picture.get_data():
+		if byte!=0:
+			return true
+	return false
+
 # By item, on one body: the piece, its bones, its seams, and what it hides.
 func fitted(id: String,body: String,folder: String):
 	var name := "%s on %s" % [id,body]
@@ -78,7 +84,12 @@ func fitted(id: String,body: String,folder: String):
 		var tall: float = load("res://painted.gd").of(body).height
 		check(box.position.y>-.03 and box.size.x<tall and box.size.z<tall*.7,"%s has no corner astray: %s" % [name,box])
 		var under: MeshInstance3D = actor.skeleton.get_node("Under") if actor.skeleton.has_node("Under") else null
-		check(under!=null and under.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()<actor.skeleton.get_meta("under").surface_get_arrays(0)[Mesh.ARRAY_INDEX].size(),name+" hides what it covers")
+		var pin: bool = slot=="Head" and Book.ITEMS[id].get("band",false)
+		if pin:
+			# Through the hair, which stays as it is, and over nothing. What follows is about the rest of the body.
+			check(not actor.skeleton.get_meta("hooded",false),name+" leaves the hair alone")
+			check(box.size.x>tall*.10 and not marked(Worn.hides(id,body)),name+" covers no skin")
+		check(pin or under!=null and under.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()<actor.skeleton.get_meta("under").surface_get_arrays(0)[Mesh.ARRAY_INDEX].size(),name+" hides what it covers")
 		# Beside everything else they might wear, and in a cloak.
 		on.merge({"Mantle":"ember","Shirt":"flax","Pants":"oat","Boots":"hide"},true)
 		on[slot] = id
@@ -119,6 +130,7 @@ func run():
 		if Book.ITEMS[id].has("dye"):
 			var c := Color(Book.ITEMS[id].dye)
 			check(c.r*.299+c.g*.587+c.b*.114<BRIGHT,id+" is no white dye")
+	finds()
 	rules()
 	print("Worn: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)
@@ -133,6 +145,43 @@ func legs(body: String,boots: String) -> int:
 	var many: int = actor.skeleton.get_node("Under").mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()
 	actor.free()
 	return many
+
+# What is particular about the four finds (docs/clothing.md).
+func finds():
+	for body in Book.BODIES:
+		if body==Book.HOODED:
+			continue
+		var actor := Traveler.new()
+		actor.set_body(body)
+		actor.geared = true
+		root.add_child(actor)
+		actor.set_guise(Guise.plain(body))
+		# Nell's coat hangs as the other long cloaks do, with a toggle for a brooch: longer than it is high.
+		actor.dress("nells_coat","","flax","slate","hide",false,false,"")
+		check(actor.cloak_worn=="nells_coat" and actor.cloak_cloth.size()==2 and actor.skeleton.has_node("Cloak") and actor.skeleton.has_node("Fall"),"Nell's coat on "+body)
+		var arrays: Array = actor.skeleton.get_node("Cloak").mesh.surface_get_arrays(0)
+		var toggle := AABB()
+		for i in arrays[Mesh.ARRAY_VERTEX].size():
+			var uv: Vector2 = arrays[Mesh.ARRAY_TEX_UV][i]
+			if uv.y>.8 and uv.x>.79:
+				toggle = toggle.expand(arrays[Mesh.ARRAY_VERTEX][i]) if toggle.has_volume() or toggle.position else AABB(arrays[Mesh.ARRAY_VERTEX][i],Vector3.ZERO)
+		check(toggle.size.x>toggle.size.y*1.4,"a toggle on %s: %s" % [body,toggle.size])
+		# Wraps leave the feet bare: more is drawn than in boots.
+		if body.begins_with("human"):
+			check(legs(body,"hannas_wraps")>legs(body,"leather_boots"),"bare feet below the wraps on "+body)
+		# The cord is only for hair too short to hold a pin.
+		if body=="human_m":
+			var many := []
+			for hair in [1,7]:
+				var guise: Array = Guise.plain(body)
+				guise[Guise.FACE] = 4
+				guise[Guise.HAIR] = hair
+				actor.set_guise(guise)
+				actor.dress("","bishops_pin","flax","slate","hide",false,false,"")
+				many.append(actor.skeleton.get_node("WornHead").mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size())
+				actor.dress("","","flax","slate","hide",false,false,"")
+			check(many[0]>many[1],"a cord for cropped hair, none for long: %s" % [many])
+		actor.free()
 
 func rules():
 	# Who can wear what.

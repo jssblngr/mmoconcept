@@ -451,7 +451,7 @@ func raise_hood(raised: bool):
 # Hair, beard and ears draw in under a raised hood, and under a coif, a helm or a hat (worn.gd).
 func tuck_head():
 	# Only somebody with a hood to raise: hood_up is kept from one body to the next.
-	var under: bool = hood_up and hood_cloth!=null or skeleton.get_meta("worn",{}).has("Head")
+	var under: bool = hood_up and hood_cloth!=null or Worn.covers(skeleton.get_meta("worn",{}))
 	if under!=skeleton.get_meta("hooded",false):
 		Guise.Face.tuck(skeleton,under)
 
@@ -516,7 +516,7 @@ func show_made(shown: bool):
 	made.visible = shown
 
 # Wearable cuts by mantle id.
-const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide"}
+const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide", "nells_coat": "Sealskin"}
 # Mantle wool and trim. A hood is cut from the same cloth.
 const MANTLES = {"Bracken":["413824","c78635"], "Aster":["4c2928","cea061"],
 	"Stars":["4b2c34","dba453"], "Rust":["994721","e7ad67"],
