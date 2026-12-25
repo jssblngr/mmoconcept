@@ -719,7 +719,7 @@ The pictures, and how each creature could play, are on `claude/lore-deep`, in `d
 
 **What it is.** The Earth takes the dead back and makes something new of them. The Veil takes them and keeps them. Rotting is his oldest work, and deep down, where no sun comes, it went on without its second half. The core is the fruit, as a mushroom is. The rest is in the ground under the whole forest.
 
-**The core has two shapes (proposed).** While it grows back it's the *cocoon*, small at first, and higher with every night. Whoever creeps down there early can stand before it and see the sleepers. When it's done, or when somebody touches it, it opens and stands up: the *mourner*, with the Grafted and the Hollow on its strings. So the pictures needn't compete, and the fight has a beginning. Cut a string and what hangs on it falls.
+**The core has two shapes.** *(The creator, 25 December: "Yes, both shapes".)* While it grows back it's the *cocoon*, small at first, and higher with every night. Whoever creeps down there early can stand before it and see the sleepers. When it's done, or when somebody touches it, it opens and stands up: the *mourner*, with the Grafted and the Hollow on its strings. So the pictures needn't compete, and the fight has a beginning. Cut a string and what hangs on it falls.
 
 **Three threads**
 - *Whoever falls has a thread of blue moonlight* from their wisp to their body, and only they can see it. The knights have theirs still. The Veil has hold of the other end. **That's why the lights drift east: something is reeling them in.** A traveller who falls out there and is dragged sees their own thread swing round to the east.
