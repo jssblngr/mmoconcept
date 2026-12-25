@@ -3,7 +3,8 @@
 # Thorn is up at the glass. Each goes only by what their own client is told.
 # Then both are Healers, Mara goes home the hard way, and Thorn lights her
 # ember from theirs. Last (0.68), Mara runs out of Spirit beside Thorn, who is
-# hurt, lets go, presses again and gives of herself.
+# hurt, lets go, presses again and gives of herself. And Thorn, as a Fighter
+# with a small ember (0.78), mends Mara a little.
 extends SceneTree
 
 const Coal = preload("res://coal.gd")
@@ -127,6 +128,13 @@ func mara():
 	for i in 60:
 		await play()
 	check(coast.fight.player.giving==0 and coast.fight.player.health==hp,"until she lets go")
+	mark("Mara gave")
+	await until(func():
+		var state = net.others.Thorn.state if net.others.has("Thorn") else null
+		return seen("small") and state and state.ember>.2 and state.ember<.5,"sees how small Thorn’s ember is")
+	hp = coast.fight.player.health
+	await until(func(): return coast.fight.player.health>hp+4,"and is mended by it all the same",2400)
+	mark("Mara mended")
 
 func thorn():
 	await until(func(): return seen("tower") and coast.motion.storey==Lighthouse.GALLERY,"on the gallery")
@@ -144,7 +152,11 @@ func thorn():
 		var state = net.others.Mara.state
 		return state.giving>0 and state.for_me and state.beats>=3,"told that Mara gives of herself, and to them",3600)
 	check(coast.fight.player.health>hurt[0]+3,"and feels it")
-	await until(func(): return seen("Mara done"),"and when she stops")
+	await until(func(): return seen("Mara gave"),"and when she stops")
+	await until(func(): return seen("small") and coast.book.profession=="Fighter" and coast.book.has_ember(),"a Fighter with an ember")
+	check(coast.book.ember()>.2 and coast.book.ember()<.5 and coast.fight.player.spirit_rate>0,"which is small (%.2f)" % coast.book.ember())
+	coast.following = true
+	await until(func(): return seen("Mara mended"),"pressing toward Mara",2400,func(): return coast.motion.point.direction_to(net.others.Mara.point))
 
 func serve():
 	var w = net.world
@@ -188,11 +200,33 @@ func serve():
 	t.dirty = true
 	mark("spent")
 	await until(func():
+		if seen("Mara gave") and not seen("small"):
+			small(m,t)
 		# Whatever comes back by itself is taken again, so that it stays out.
 		if m.fight.player.beats==0:
 			m.fight.player.spirit = minf(m.fight.player.spirit,.5)
 		return seen("Mara done") and seen("Thorn done"),"both are done",4800)
 	check(m.fight.player.health>1 and t.fight.player.health>30,"both on their feet")
+	check(t.book.profession=="Fighter" and t.fight.player.spirit<t.fight.player.spirit_max,"and it cost Thorn some Spirit")
+
+func small(m,t):
+	var T = t.book.Training
+	t.book.profession = "Fighter"
+	t.book.visits.append(Coal.LIT)
+	t.book.lessons.merge({"Force":T.threshold(40),"Tending":T.threshold(40)},true)
+	t.book.practice = 0
+	for skill in t.book.lessons:
+		t.book.practice += t.book.lessons[skill]
+	t.book.apply_training()
+	t.book.show_stone(true)
+	t.fight.player.health = t.fight.player.vitality
+	t.fight.player.spirit = t.fight.player.spirit_max
+	t.changed = true
+	t.dirty = true
+	put(m,GREEN,0)
+	put(t,GREEN+Vector2(.82,0),0)
+	m.fight.player.health = 30
+	mark("small")
 
 func put(g,at: Vector2,level: int):
 	g.halt()

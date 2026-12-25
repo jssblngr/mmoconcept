@@ -596,7 +596,7 @@ func raising():
 		var s = at.s
 		var orla = w.people.Orla
 		if case=="veteran":
-			orla.book.lessons["Raising"] = Training.threshold(6)
+			orla.book.lessons = {"Fitness":Training.threshold(7),"Endurance":Training.threshold(150),"Poise":0,"Kindling":Training.threshold(300),"Mending":Training.threshold(300),"Stewardship":Training.threshold(300),"Raising":Training.threshold(6)}
 			orla.book.apply_training()
 		full = orla.book.gain_for(s.definition)
 		var deep: float = Training.RAISING.learn_whole
