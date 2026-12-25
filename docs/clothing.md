@@ -181,6 +181,34 @@ What the four plain garments taught, for whoever makes the next one. In the game
 7. **It is cut to each body.** Fourteen fittings, or it isn't for everybody.
 8. **It isn't done until it has been looked at** in all the boards of `under_board.py`, on every body it fits, and by the creator.
 
-## Later: equipment
+### Making one
 
-Left by the [class session](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/arms.md) for this page: what each weapon does, one thing that sets each apart, two-handed things, what armour takes in and costs, and what today's sword becomes. **Decided since:** the forge moves from Pebblewick to Fort Rostock, as the class session reports. **Nothing of this is built.**
+*Since 25 December. [wear_shirt.py](../tools/looks/wear_shirt.py) is the worked example, about a hundred lines.* Everything in the standard above still holds; this does most of it by itself.
+
+1. **A painted sheet** in `docs/art/concepts/equipment`: the flat sheet of the Human man (skirts: the woman) with something put on him, and nothing else moved. Those for leather, mail, plate, the Requited, the shirt and the skirts are there.
+2. **A module `tools/looks/wear_<set>.py`** with a list `GARMENTS`. Each function makes one `Garment` in the stance of the painting, in metres. It's then carried to all fourteen bodies by the anatomy they share, pushed clear of what is under it, hung on their bones, fitted under the cloaks and painted from the sheet.
+3. **`python3 tools/looks/wear.py <set> [bodies] [garments] [--draft | --shape | --paint]`** writes `game/art/worn/<garment>`. Then `godot --headless --import`.
+4. **An item** in [items.json](../game/data/items.json) with `cut` (the folder), and if it needs them `dye`, `only`, `band`, `soon`. All planned ones are there already.
+5. **Pictures:** `python3 tools/looks/wear_board.py out.jpg all --wear=,,fine_shirt,slate,hide,leather_gloves --cut=chest`. In the game: solo, **U**, then the character page.
+6. **`tests/worn.gd`** checks every garment on every body it's made for, and that nothing is as bright as a healer's linen.
+
+| Tool | What it has |
+| --- | --- |
+| [wear.py](../tools/looks/wear.py) | `Garment.add` (one more piece), `clipped` (cut the body along a line), `relaxed` (draw it taut), `hung` (let it hang from a ring), `round_limb` (cuffs, lames), `sewn`, `turned_in`, `mirrored` |
+| [wear_paint.py](../tools/looks/wear_paint.py) | The picture from the sheet. `swollen` draws a shape out to the painted outline. `Garment.mine` says which dots of the sheet are this garment, `Garment.finish` changes the picture after |
+| [wear_leg.py](../tools/looks/wear_leg.py), [wear_hand.py](../tools/looks/wear_hand.py) | Trousers and boots to build on. Gloves on every figure's own hands |
+| [wear_bodies.py](../tools/looks/wear_bodies.py) | The fourteen bodies with the same corners. Only run again when a bare body changes |
+
+**What lies over what.** Skin, trousers, boots, then the tunic, jerkin or shirt, then a cloak. Gloves go over sleeves. Trousers draw in by themselves where a boot goes over them, sleeves where a glove does, and everything under a cloak. So trousers stay close from the hips up, boots end between 0.30 and 0.42 m on the Human man, and glove cuffs reach at least 10 cm up the forearm.
+
+**Lessons so far**
+- Don't build a foot from the anatomy's toes. `boot()` goes round them all in one.
+- What hangs below the hips must be `hung`, or it follows the crotch.
+- A thing whose two sides face apart, like a collar, tears when it draws in under a cloak: `add(cloaked=False)`.
+- Hands hang beside hips. Say `arm=0` for what is on the trunk or a leg there.
+
+## Equipment
+
+**[The plan for clothing, armour and rare things](equipment.md)**, 25 December, and [the whole list](crafting/equipment-list.md).
+
+*From [the class session](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/arms.md), decided since:* the forge moves from Pebblewick to Fort Rostock.

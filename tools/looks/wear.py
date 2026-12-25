@@ -810,10 +810,13 @@ def glb(path, name, v, tris, uv, n, w, rest, more):
     order = np.argsort(-w, 1)[:, :4]
     held = np.take_along_axis(w, order, 1)
     held /= held.sum(1, keepdims=True)
+    bytes_ = np.round(held * 255).astype(int)               # A byte each, a quarter of the room, and together always 255.
+    bytes_[:, 0] += 255 - bytes_.sum(1)
+    bytes_ = bytes_.astype(np.uint8)
     data = [("POSITION", v[at_].astype("<f4"), "VEC3", 5126), ("NORMAL", n.reshape(-1, 3)[first].astype("<f4"), "VEC3", 5126),
-            ("TEXCOORD_0", (uv.reshape(-1, 2)[first] * [1, -1] + [0, 1]).astype("<f4"), "VEC2", 5126), ("TEXCOORD_1", more[first, :2].astype("<f4"), "VEC2", 5126),
+            ("TEXCOORD_0", np.round((uv.reshape(-1, 2)[first] * [1, -1] + [0, 1]).clip(0, 1) * 65535).astype("<u2"), "VEC2", 5123), ("TEXCOORD_1", more[first, :2].astype("<f4"), "VEC2", 5126),
             ("COLOR_0", np.round(np.c_[more[first, 2:], np.zeros(len(first)), np.ones(len(first))] * 255).astype(np.uint8), "VEC4", 5121),
-            ("JOINTS_0", order[at_].astype(np.uint8), "VEC4", 5121), ("WEIGHTS_0", held[at_].astype("<f4"), "VEC4", 5126)]
+            ("JOINTS_0", order[at_].astype(np.uint8), "VEC4", 5121), ("WEIGHTS_0", bytes_[at_], "VEC4", 5121)]
     blob, views, acc, at = b"", [], [], {}
 
     def put(a, kind, comp, target=None):
@@ -821,7 +824,7 @@ def glb(path, name, v, tris, uv, n, w, rest, more):
         blob += b"\0" * (-len(blob) % 4)
         views.append({"buffer": 0, "byteOffset": len(blob), "byteLength": a.nbytes, **({"target": target} if target else {})})
         blob += a.tobytes()
-        acc.append({"bufferView": len(views) - 1, "componentType": comp, "count": len(a), "type": kind, **({"normalized": True} if what == "COLOR_0" else {}), **({"min": a.min(0).tolist(), "max": a.max(0).tolist()} if kind == "VEC3" else {})})
+        acc.append({"bufferView": len(views) - 1, "componentType": comp, "count": len(a), "type": kind, **({"normalized": True} if what in ("COLOR_0", "TEXCOORD_0", "WEIGHTS_0") else {}), **({"min": a.min(0).tolist(), "max": a.max(0).tolist()} if kind == "VEC3" else {})})
         return len(acc) - 1
     for what, a, kind, comp in data:
         at[what] = put(a, kind, comp, 34962)

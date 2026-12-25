@@ -1,0 +1,137 @@
+# Clothing, armour and things people keep
+
+*Plan, 25 December 2026. **Spoilers.** **Creator** marks what was asked for. **Mine** marks what I decided while the creator slept, so any of it can be overruled with a word. Nothing here is on `main`.*
+
+[The whole list](crafting/equipment-list.md), with recipes and an empty column for where each thing is found · [How garments are built](clothing.md#the-standard-a-new-garment) · [Weapons](crafting/weapons.md) · [Necklaces and rings](crafting/named.md)
+
+## In two minutes
+
+1. **Armour is almost never seen.** With twenty regular players, by calculation: two leather suits in the world after half a year, the first mail within a year, the first plate in the second year.
+2. **No creature drops any.** It takes makers with 25 or 250 hours at their craft, and materials that are hard to find.
+3. **It changes how you fight. It doesn't make you better.** A whole suit of plate takes about a tenth off each bite, and you pay for it with every swing.
+4. **Three suits, and a fourth for Paladins:** leather, mail, plate, and the pale harness of the Requited with the sun on its tabard.
+5. **Clothes are for everybody.** A fine shirt, two skirts, a quilted coat, a hat. Each takes any dye. None comes near a healer's white.
+6. **Four rare finds to wear for life,** each small, each seen from across a square.
+
+## What the creator asked for
+
+*25 December.*
+
+- Armour "exceedingly expensive and rare. Not 'a few hours and I got some' rare. Like, only a handful of people in the game have armor after dozens or hundreds of hours. Materials are hard to get and a crafter has to be very experienced in order to build it."
+- A basic leather set of chest, trousers, gloves and boots, a basic chain set and a basic plate set. Then a plate set for the Requited "with a special sun tabard".
+- Halflings and Frosk can't wear boots. Minou and Frosk can't wear helmets or hats.
+- A skirt for women in two lengths, just above the knees and to the ankles, and "a fancier button down shirt" for everybody. All of them take dye.
+- "No clothing can match the bright healer white."
+- "A couple rare NM style horizontal progression drops, items that players will use forever, and are highly sought after."
+- **The creator says when and how players come by things.** So nothing here does.
+
+## Where things are worn
+
+**A thirteenth place: gloves.** *Mine, since the leather set has them.* They go over a ring. The other twelve are in [the item plan](crafting/items.md#what-you-can-wear-and-carry).
+
+| Decision | Why |
+| --- | --- |
+| **Armour goes where the shirt and the trousers go,** and brings its own padding. *Mine* | No extra layer, and a choice: a healer in mail has taken off the white |
+| **The sun tabard goes where a cloak would.** *Mine* | The Requited wear no cloak in any weather. Whoever puts it on gives theirs up |
+| **A circlet is no hat.** *Mine* | Minou and Frosk keep it |
+| **Ankle wraps** that leave the feet bare. *Mine* | Halflings and Frosk have something for that place too |
+| **A suit is whole when you wear all of it that your people can.** *Mine* | A Frosk in four pieces of plate would otherwise be worse off than a Human in five |
+| **Halflings and Frosk who own boots find them in the bag.** Newcomers of theirs land barefoot. *Mine, built* | They never showed on them anyway |
+
+## What it costs
+
+| Suit | Work of everybody together | Who can make it | What is hard to find |
+| --- | ---: | --- | --- |
+| **Leather** | 34 hours | A Maker in Leatherworking: about 25 hours at the craft | Unmarked hides. One bear or hound in forty has one |
+| **Mail** | 102 hours | Makers for the sheets, a **Master** smith for the hauberk: about 250 hours | 71 sheets, every ring closed by hand |
+| **Plate** | 227 hours | A **Master** smith for every piece | Ore from the deepest floor: 270 loads, each carried in both hands |
+| **The Requited's** | 53 hours, on plate they give | A **Master** smith fits it to one body | Being somebody they give it to |
+
+*Mine, from the goods in [the catalogue](crafting/catalogue.md). It counts work at the bench and gathering, not the walk. `python3 tools/equipment.py` works it out.*
+
+**How many there would be.** Each player is reckoned to have an hour a week over for lasting things ([the budget](crafting/trade.md#a-first-budget)). If a quarter to a half of all that goes into armour:
+
+| Regular players | After three months | Six months | A year | Two years |
+| ---: | --- | --- | --- | --- |
+| 20 | none or 1 leather | 2 to 5 leather | 3 leather, 1 mail, perhaps 1 plate | 4 to 6 leather, 1 to 3 mail, 1 plate |
+| 50 | 1 to 3 leather | 6 to 13 leather | 4 to 8 leather, 1 to 3 mail, 1 or 2 plate | 9 to 16 leather, 4 to 7 mail, 2 to 5 plate |
+
+*Calculated, from guesses.* Suits come a piece at a time, so more people will own a single glove or a jerkin. **To make it rarer,** raise one number: how many hides are unmarked, or how many loads of ore a plate eats.
+
+- **It never breaks and never drops off you.** It gets tired and wants [looking after](crafting/goods.md#care).
+- **It's cut to one body.** Handed down, it needs refitting at about a third of the work.
+- **The names of all who worked on it stay on it.**
+
+## What it does
+
+*Mine. Not built: at the moment clothes and armour are only looks. The numbers are first guesses for a trial like [the weapons'](crafting/weapons.md#how-they-measure), and no player ever sees one.*
+
+| Whole suit | Each bite takes | Each swing costs | Also |
+| --- | ---: | ---: | --- |
+| **Quilted coat** | 1% less | the same | |
+| **Leather** | 3% less | the same | |
+| **Mail** | 6% less | 4% more Balance | Bites go wide 5% less often. You're heard a little further off |
+| **Plate** | 10% less | 9% more Balance | Bites go wide 15% less often. You're heard. Mending others costs a tenth more Spirit |
+
+- **Never how fast you run,** how far you see or what you can carry. That's [the rule for everything rare](crafting/named.md#the-strongest-build-a-min-maxer-would-find).
+- **It asks for training,** as [the class session](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/arms.md) decided: worn too early it weighs twice as much.
+- **To try first:** a Fighter with 300 ranks in nothing, in leather and in plate, against the same dens. Nobody in plate should win more than a tenth more often.
+
+## The harness of the Requited
+
+![Pale steel, gilt edges, and a sun whose rays point inward](art/concepts/equipment/requited.jpg)
+
+- **Cream, not white,** with gold round the edge, and the rays of the sun point *inward*. Both are [the lore's](https://github.com/jssblngr/mmoconcept/blob/claude/lore/docs/lore.md). From across a green nobody notices.
+- **No gloves and no helm.** *Mine, from the lore:* their hands are bare and cold. A Paladin may wear the frontier's.
+- **The tabard can't be made, bought or dyed.**
+- **One thing to settle.** The lore says the Requited give Paladins their plate for nothing: "Oh, we don't *lend*." That would make plate common. *My answer:* they do give it, and it's always somebody else's, so a Master still has to refit it. And why do they have so many empty suits? Nobody asks.
+
+## Clothes
+
+- **Every garment is made undyed,** in cream wool or linen, and takes any of [the five dyes](clothing.md#proposed-clothing-and-dyes) and their mixes.
+- **White stays the healers'.** Undyed cloth is a good deal darker than theirs. A test fails if any garment or dye comes too near it.
+- **Dyeing in play isn't built.** In the trunk (below) each garment is there undyed, in madder and in woad.
+- **Added by me:** the quilted coat, which goes under metal and is worn by itself too. The felt hat. The ankle wraps. Two shields. *Left out:* aprons, sandals, belts and sashes, which nobody would see from where this game is played.
+
+## Four things to keep for life
+
+*Mine, all of it a proposal.* [Sixteen creatures with names](crafting/named.md) already leave a part for a necklace or a ring, and only you know you wear one. These four are the other kind: **everybody sees it, and everybody knows what it is.**
+
+| Who | What it's like | You wear | What it does |
+| --- | --- | --- | --- |
+| **Quick Hanna,** a white hind | Only in snow. She lets you come within ten steps, always ten. She has to be driven to somebody who stands still | **Hanna's wraps,** white hide round the shins. *Barefoot peoples can wear them too* | Balance comes back 3% sooner while you're on the move |
+| **The Bishop,** a raven | Takes one shining thing from somebody asleep at a fire. His tree is somewhere. Climb it, or shoot, or bring him something better | **The Bishop's pin,** a long silver hairpin. *No hat, so for everybody* | One blow in fifty costs no Balance |
+| **Salt Nell,** a white seal | On Ebbrock at the lowest water. Struck, she's gone for a month. Sat beside until the tide turns, she leaves her coat | **Nell's coat,** a grey sealskin cloak | Rain, mud and wading don't cost you your footing |
+| **Knuckles,** a very old bear with a bad paw | Hunts whoever hunted most that day. He comes to you | **Knuckle gloves,** black hide, claws left on | One blow in fifty that would have gone wide doesn't |
+
+- **Why they last.** None gets better, nothing replaces them, and each costs the place of something else: a coat for a cloak, gloves for gauntlets.
+- **Rarer than the sixteen:** in a world of twenty people about one of each in a year. Bad luck ends there as it does for the others.
+- **A part, not a finished thing.** A Maker finishes it, and two of the four aren't got by killing. They can be sold, as decided for rare parts.
+- **No white on Hanna's wraps either.** Hide is ivory at best.
+
+## What is built
+
+*On `claude/body-cleanup`. Tested on Linux, not on a Mac.*
+
+- **A way to make a garment once and fit it to all fourteen bodies,** with its colours from a painted sheet.
+- **The fine shirt.** Leather gloves, leggings and boots as a first draft.
+- **The rules:** who can wear boots, hats and skirts. A place for gloves, saved and shown to others.
+- **A trunk to try things on.** **U** in solo play, then choose on the character page. Nothing in it is yours or is saved.
+
+## The sessions
+
+| Session | Branch | Makes |
+| --- | --- | --- |
+| Leather | `claude/equip-leather` | Jerkin, leggings, gloves, boots |
+| Mail | `claude/equip-mail` | Hauberk, leggings, gloves, boots, coif |
+| Plate | `claude/equip-plate` | Harness, leg plates, gauntlets, sabatons, helm. Then the Requited's, with the tabard |
+| Clothes | `claude/equip-clothes` | Both skirts, the quilted coat, felt hat, ankle wraps |
+
+They start from this branch, and I join them back here. Nothing goes to `main` without the creator's word.
+
+## To decide, for the creator
+
+1. **When and how players come by each thing:** [the list](crafting/equipment-list.md) has the column.
+2. **Is that rare enough?** Or too rare: is leather after a few months right?
+3. **The four finds:** the creatures, the effects, and whether two of them are enough.
+4. **Does plate from the Requited have to be refitted** by a Master?

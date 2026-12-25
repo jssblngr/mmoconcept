@@ -1,0 +1,55 @@
+{
+	"about": "Clothing and armour, by python3 tools/equipment.py, which checks it against catalogue.json and writes equipment-list.md. Design only: the game reads none of it. cut is the item's id in game/data/items.json. in: goods of the catalogue, or of goods below. min: minutes of making, by everybody at the bench together. who: everyone, women, shod (no Halflings or Frosk) or crowned (no Minou or Frosk).",
+	"goods": {
+		"wholehide": {"title": "Unmarked hide", "raw": true, "min": 45, "where": "One bear or hound in about forty has a hide without a hole or a scar. It has to fall quickly, and somebody trained has to dress it", "for": "Leather armour asks for whole ones: every hole is a place to be bitten through"},
+		"deepsteel": {"title": "Deep steel", "by": "Blacksmithing", "depth": "master", "in": {"deepore": 3, "charcoal": 4, "flux": 1}, "makes": 1, "min": 18, "for": "Plate. Only ore from the deepest floor takes a blow without cracking"},
+		"mailsheet": {"title": "Sheet of riveted mail", "by": "Blacksmithing", "depth": "maker", "in": {"links": 3, "nails": 2}, "makes": 1, "min": 40, "for": "About as big as a hand. Every ring is closed by hand"},
+		"boiled": {"title": "Boiled leather", "by": "Leatherworking", "depth": "maker", "in": {"wholehide": 1, "wax": 1, "tanbark": 2}, "makes": 1, "min": 20, "rest": "three real days in the vat, then wax", "for": "Jerkins and boots"}
+	},
+	"sets": [
+		{"title": "Clothing", "note": "Anybody can own these. They are looks only, but for the quilted coat.", "pieces": {
+			"fine_shirt": {"title": "Fine shirt", "slot": "Shirt", "who": "everyone", "by": "Tailoring", "depth": "hand", "in": {"linen": 3, "thread": 2, "scales": 2}, "min": 25, "dyed": true, "does": "A button-down with a collar. Creator's wish"},
+			"skirt_short": {"title": "Short skirt", "slot": "Pants", "who": "women", "by": "Tailoring", "depth": "hand", "in": {"woolcloth": 2, "thread": 1, "scales": 0.5}, "min": 15, "dyed": true, "does": "Ends just above the knees. Creator's wish"},
+			"skirt_long": {"title": "Long skirt", "slot": "Pants", "who": "women", "by": "Tailoring", "depth": "hand", "in": {"woolcloth": 4, "thread": 2, "scales": 0.5}, "min": 25, "dyed": true, "does": "To the ankles. Creator's wish"},
+			"quilted_coat": {"title": "Quilted coat", "slot": "Shirt", "who": "everyone", "by": "Tailoring", "depth": "hand", "in": {"padding": 6, "linen": 4, "thread": 4, "straps": 1}, "min": 90, "dyed": true, "does": "What goes under metal, worn by itself. The one bit of protection anybody can work toward in a month"},
+			"felt_hat": {"title": "Felt hat", "slot": "Head", "who": "crowned", "by": "Tailoring", "depth": "new", "in": {"wool": 4, "soap": 1}, "min": 15, "dyed": true, "does": "A broad brim against rain and opinions"},
+			"ankle_wraps": {"title": "Ankle wraps", "slot": "Boots", "who": "everyone", "by": "Tailoring", "depth": "new", "in": {"linen": 1, "thread": 1}, "min": 8, "dyed": true, "does": "Linen wound round the shins, the feet left free. So that Halflings and Frosk have something for that place too"}
+		}},
+		{"title": "Leather", "sheet": "leather", "note": "Made by a Maker in Leatherworking, after about 25 hours at the craft.", "pieces": {
+			"leather_chest": {"title": "Leather jerkin", "slot": "Shirt", "who": "everyone", "by": "Leatherworking", "depth": "maker", "in": {"boiled": 6, "leather": 6, "padding": 3, "straps": 4, "sinewthread": 6, "brass": 2}, "min": 420},
+			"leather_legs": {"title": "Leather leggings", "slot": "Pants", "who": "everyone", "by": "Leatherworking", "depth": "maker", "in": {"wholehide": 4, "leather": 6, "padding": 1, "sinewthread": 5}, "min": 260},
+			"leather_gloves": {"title": "Leather gloves", "slot": "Gloves", "who": "everyone", "by": "Leatherworking", "depth": "maker", "in": {"wholehide": 2, "leather": 2, "sinewthread": 3}, "min": 190},
+			"leather_boots": {"title": "Leather boots", "slot": "Boots", "who": "shod", "by": "Leatherworking", "depth": "maker", "in": {"boiled": 3, "leather": 3, "straps": 2, "sinewthread": 3, "nails": 2}, "min": 200}
+		}},
+		{"title": "Mail", "sheet": "mail", "note": "The sheets by Makers, as many as can be found. The hauberk is closed by a Master smith, after about 250 hours at the craft.", "pieces": {
+			"mail_chest": {"title": "Mail hauberk", "slot": "Shirt", "who": "everyone", "by": "Blacksmithing", "depth": "master", "in": {"mailsheet": 40, "padding": 8, "leather": 2, "straps": 3}, "min": 900},
+			"mail_legs": {"title": "Mail leggings", "slot": "Pants", "who": "everyone", "by": "Blacksmithing", "depth": "maker", "in": {"mailsheet": 18, "padding": 4, "leather": 2, "straps": 4}, "min": 420},
+			"mail_gloves": {"title": "Mail gloves", "slot": "Gloves", "who": "everyone", "by": "Blacksmithing", "depth": "maker", "in": {"mailsheet": 3, "wholehide": 1, "leather": 2, "sinewthread": 2}, "min": 180},
+			"mail_boots": {"title": "Mail-tongued boots", "slot": "Boots", "who": "shod", "by": "Leatherworking", "depth": "maker", "in": {"mailsheet": 3, "boiled": 3, "straps": 2, "nails": 2}, "min": 200},
+			"mail_coif": {"title": "Mail coif", "slot": "Head", "who": "crowned", "by": "Blacksmithing", "depth": "maker", "in": {"mailsheet": 7, "padding": 1}, "min": 180}
+		}},
+		{"title": "Plate", "sheet": "plate", "note": "Every plate by a Master smith, with somebody to strike. The steel comes from the deepest floor.", "pieces": {
+			"plate_chest": {"title": "Frontier harness", "slot": "Shirt", "who": "everyone", "by": "Blacksmithing", "depth": "master", "in": {"deepsteel": 40, "padding": 10, "straps": 10, "nails": 12, "biting": 4}, "min": 3000},
+			"plate_legs": {"title": "Frontier leg plates", "slot": "Pants", "who": "everyone", "by": "Blacksmithing", "depth": "master", "in": {"deepsteel": 24, "padding": 6, "straps": 8, "nails": 8, "biting": 2}, "min": 1700},
+			"plate_gloves": {"title": "Frontier gauntlets", "slot": "Gloves", "who": "everyone", "by": "Blacksmithing", "depth": "master", "in": {"deepsteel": 8, "leather": 2, "nails": 8, "biting": 1}, "min": 1200},
+			"plate_boots": {"title": "Frontier sabatons", "slot": "Boots", "who": "shod", "by": "Blacksmithing", "depth": "master", "in": {"deepsteel": 8, "leather": 2, "straps": 2, "nails": 6, "biting": 1}, "min": 700},
+			"plate_helm": {"title": "Frontier helm", "slot": "Head", "who": "crowned", "by": "Blacksmithing", "depth": "master", "in": {"deepsteel": 10, "padding": 2, "straps": 1, "nails": 4, "biting": 1}, "min": 1000}
+		}},
+		{"title": "The Requited", "sheet": "requited", "note": "Pale steel, gilt at the edges, and never a glove or a helm: the Requited have cold hands and bare heads. Cut from their own rows of it to fit whoever is to wear it, at about a third of the work of new plate, by a Master.", "pieces": {
+			"requited_chest": {"title": "Harness of the Requited", "slot": "Shirt", "who": "everyone", "by": "Blacksmithing", "depth": "master", "in": {"deepsteel": 10, "padding": 10, "straps": 10, "brass": 12, "biting": 6}, "min": 1000},
+			"requited_legs": {"title": "Leg plates of the Requited", "slot": "Pants", "who": "everyone", "by": "Blacksmithing", "depth": "master", "in": {"deepsteel": 6, "padding": 6, "straps": 8, "brass": 6, "biting": 3}, "min": 600},
+			"requited_boots": {"title": "Sabatons of the Requited", "slot": "Boots", "who": "shod", "by": "Blacksmithing", "depth": "master", "in": {"deepsteel": 2, "straps": 2, "brass": 3, "biting": 1}, "min": 240},
+			"sun_tabard": {"title": "Sun tabard", "slot": "Mantle", "who": "everyone", "given": "By the Requited. Nobody can make one, buy one or dye one", "does": "Cream, not white, with gold round the edge. The rays of the sun point inward. It goes where a cloak would, so whoever wears it has none"}
+		}},
+		{"title": "Shields", "note": "In the left hand, or on the back. So no torch, and no ember.", "pieces": {
+			"round_shield": {"title": "Round shield", "slot": "Hand", "who": "everyone", "by": "Woodworking", "depth": "hand", "in": {"boards": 3, "rawhide": 2, "glue": 1, "nails": 1, "straps": 1}, "min": 60, "does": "Boards and hide"},
+			"rimmed_shield": {"title": "Iron-rimmed shield", "slot": "Hand", "who": "everyone", "by": "Woodworking", "depth": "maker", "in": {"boards": 4, "rawhide": 4, "glue": 2, "nails": 4, "straps": 2, "steel": 6}, "min": 300, "does": "What the Anchor saves up for"}
+		}},
+		{"title": "Cloaks", "note": "The four there are. How they are come by is the creator's to say.", "pieces": {
+			"fern": {"title": "Fern mantle", "slot": "Mantle", "who": "everyone", "by": "Tailoring", "depth": "hand", "in": {"woolcloth": 4, "dye": 4, "proofing": 1, "brass": 1}, "min": 60, "built": true},
+			"ember": {"title": "Ember mantle", "slot": "Mantle", "who": "everyone", "by": "Tailoring", "depth": "maker", "in": {"woolcloth": 7, "dye": 6, "proofing": 2, "brass": 1}, "min": 120, "built": true},
+			"dusk": {"title": "Vesper tails", "slot": "Mantle", "who": "everyone", "by": "Tailoring", "depth": "maker", "in": {"silkcord": 4, "woolcloth": 4, "blue": 2, "brass": 1}, "min": 150, "built": true},
+			"tide": {"title": "Tidekeeper's cape", "slot": "Mantle", "who": "everyone", "by": "Tailoring", "depth": "hand", "in": {"woolcloth": 4, "dye": 5, "proofing": 2, "brass": 2}, "min": 75, "built": true}
+		}}
+	]
+}
