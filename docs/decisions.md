@@ -1207,7 +1207,7 @@ They are gone from today's files. The Git history still has them.
 
 **Creator direction.** "Start Mab and the coal", from the [plan for classes without a lock](#24-december--classes-without-a-lock). Asked whether a Fighter's ember should mend anybody but refill very slowly: "yes since they don't really get access to spirit regen that's a core healer trainer?"
 
-**So:** quick Spirit belongs to the Healers' own teacher. A Fighter's returns at everybody's untrained pace, and Tending makes their ember brighter and their hand quicker. [How it works, and the numbers](teachers.md#mab-and-a-fighters-ember-078), with spoilers.
+**So:** quick Spirit belongs to the Healers' own teacher. A Fighter's returns at everybody's untrained pace, and Tending makes their ember brighter and their hand quicker. [How it works, and the numbers](teachers.md#mab-and-a-fighters-ember-080), with spoilers.
 
 **Three other ways were tried or thought through:** embers that can't mend each other (two friends with a coal couldn't help each other), Spirit that comes back faster the brighter the ember (three embers then pass a Healer), and leaving it and counting only hard fights.
 
@@ -1513,6 +1513,47 @@ They are gone from today's files. The Git history still has them.
 - **`max_players` stays at 24 by default** until a Mac has shown how a crowd looks and runs. It is one line in server.cfg.
 - **Saving while walking.** Everybody is saved four times a second. That is the largest single cost left that is not play, about a seventh of the server's work at 50 people. Once a second for mere walking, with gains, wounds and belongings still saved at once, would cost a crash up to a second of steps.
 - **A crowd of 100 in one spot** needs less said about those further off, or only what changed. Both change the protocol and how far-off people move.
+
+## 25 December · Many hundreds
+
+**Creator direction.** "have it do a strong optimization run of the current game: first to prepare for exponential server load, and also for client performance if able. There maybe never be more than 5 players on this game, but we should prepare for whatever the world and gameplay systems can handle - several hundred or 1000 per server potentially? I'd prefer this was one server but we need contigency because, well, you never know."
+
+**On `main` since 25 December as 0.79.0,** at the creator's word: "Merge to main now". [What it holds](playtesting.md#room-for-many-hundreds) · [How it works](multiplayer.md#what-each-player-receives)
+
+**Chosen by engineering.** Rules, numbers, what is saved and who is seen are as they were.
+
+- **Each looks only at who could matter to them,** on the ground they stand on, and remembers what does not change.
+- **A crowd is told of a crowd in a few bytes a head,** and those further off less often once there is more to tell than fits. Without a crowd everybody is told of twenty times a second as before.
+- **Network, encryption and saving have threads of their own.** Above 100 people the server uses a second UDP port, and one more for each hundred after that.
+- **Short of time, the server first thinks less often of calm creatures** (20 times a second and not 60). Only then does the world run slow.
+- **In a crowd a player's own game shows the nearest twelve as well as can be** and the others as it shows villagers: posed every second or third step, the cape in one piece, no shadow from a sword. With twelve or fewer others about nothing changes.
+- **Passwords are checked as strongly as before,** as many at once as there are cores to spare.
+
+**Tried and left out.**
+
+- **Spreading the world over several cores inside one server.** Godot's script language gains almost nothing from it. Four threads did plain sums 1.8 times as fast, and looking up who is near took nearly twice as *long*. So one world on one server is as quick as one core.
+- **A native module.** Not built and not measured. It would mean writing walking, creatures and fights again in C++, with a build for each platform, and it only pays if the travellers and creatures live there as well. It is the one way to a thousand people in *one* place.
+
+### If more come than one server holds
+
+**The recommendation:** a faster computer first, then a waiting line, then the world in regions. Never copies of it.
+
+| Way | What a player notices | What it costs | How far it goes |
+| --- | --- | --- | --- |
+| **A faster core** | Nothing | Some euros a month | About as many more as the core is faster. Twice as fast is easy to find. |
+| **A waiting line** | "You are 12th in line" when it is full | A few days of work | It keeps those inside well. It holds nobody more. |
+| **The world in regions,** each a server of its own on a core of its own, with the way from one to the next at a place that is a doorway already: Chum's Toll, the hive, the crossing | A short pause at the doorway, as at a cave mouth. You see nobody through it. | Weeks. Accounts, names, sharing, friends and speech must reach across, and a traveller must never be in two places or none. | About as many again for each region, if people spread out. A crowd in one square is no better off than before. |
+| **Copies of the world** | You stand at the font and your friend does too, and you don't see each other | The least work | Without end, but it is no longer one world. It goes against "I'd prefer this was one server". |
+
+**Why regions work where threads don't:** separate servers share nothing. Three worlds of 100 people each, side by side on the test computer, took 13 to 15 ms a step. One alone took 13 to 14. All 300 in one world take 35.
+
+**The smallest experiment that would prove it:** two servers on one computer, the hive in the second. One traveller goes in at the mouth, comes out in the other server and walks back. It has worked if the pause is under a second, and if killing either server at any moment of the crossing leaves exactly one of them with everything they carried. The client can already be shown from one port to another, which is half of the way there.
+
+**Open, for the creator.**
+
+- **`max_players` stays at 24 by default** until a Mac has shown a crowd.
+- **What to do when it is full.** Today the 25th is turned away with a message. A waiting line would be the kinder answer.
+- **Saving while walking,** open since [0.76.1](#25-december--more-people-at-once), has gone away: saves no longer hold up anybody.
 
 ## 25 December · The chart in the ledger
 

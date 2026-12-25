@@ -1,4 +1,4 @@
-# The Clearing · POC 0.78.0
+# The Clearing · POC 0.80.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "I want players to see where they lean, and where they could potentially go." [Direction and choices](decisions.md#25-december--the-chart-in-the-ledger)
 
-**On `claude/quirky-fermi-hwn15a`, solo play only, not on `main`.** Built on 0.78 below, with no version of its own: protocol 68 and archive 24 stay as they are there. Tested on Linux, not tried on a Mac. All the new words are drafts for the creator.
+**On `claude/quirky-fermi-hwn15a`, solo play only, not on `main`.** Joined with 0.80 below, with no version of its own: protocol 70 and archive 24 stay as they are there. Tested on Linux, not tried on a Mac. All the new words are drafts for the creator.
 
 ![A newcomer, a Fighter who has heard of two classes, and a healer who has found them all](art/classes/chart.jpg)
 
@@ -18,7 +18,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Orla and Tovin** notice where you lean.
 
 **Mac playtest route (5 minutes, solo).**
-1. **Copy `clearing-v1.json`** from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. This branch holds 0.78, which writes archive 24, and `main` can't open that until 0.78 is there too. Put the copy back before playing `main` again.
+1. Pull `main` first if you haven't since 0.80. From there on your save opens on both, so you can go back and forth.
 2. In GitHub Desktop choose the branch `claude/quirky-fermi-hwn15a`, pull, let the import finish and press **F5**.
 3. Press **L**, then "Where you lean".
 4. Ask Hale in the Fighter's Yard "What do they call somebody like you?" Look at his name, then at the ledger again.
@@ -29,11 +29,11 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 [Checks](playtesting.md#on-trial--the-chart-in-the-ledger)
 
-## 0.78 · Mab, and a Fighter's ember · 25 December
+## 0.80 · Mab, and a Fighter's ember · 25 December
 
 **Creator direction.** "Start Mab and the coal", the first step towards classes without a lock. On the ember's strength: a Fighter's may mend anybody but refills very slowly, "since they don't really get access to spirit regen that's a core healer trainer". [Direction and choices](decisions.md#25-december--mab-and-a-fighters-ember)
 
-**On `claude/lore-spirit`, not yet on `main`.** Built and tested on Linux, not tried on a Mac. Version `0.78.0`, protocol 68, archive 24, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.** Most of the new words are drafts for the creator.
+**On `main` since 25 December, at the creator's word:** "Put it on main". Built and tested on Linux, not yet tried on a Mac. Version `0.80.0`, protocol 70, archive 24, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.** Most of the new words are drafts for the creator.
 
 ![Dark, three small ones and a Healer's](art/lighthouse/embers-dim.jpg)
 
@@ -54,7 +54,30 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 *To judge:* does it feel like something of your own, or like a poor copy of a Healer's? Is the wait for Spirit too long? Do Mab and Sella sound right?
 
-[How it works](technical-architecture.md#078--a-fighters-ember) · [Checks](playtesting.md#078--mab-and-a-fighters-ember)
+[How it works](technical-architecture.md#080--a-fighters-ember) · [Checks](playtesting.md#080--mab-and-a-fighters-ember)
+
+## 0.79 · Many hundreds · 25 December
+
+**On `main` since 25 December, at the creator's word:** "Merge to main now". Built and tested on Linux, not yet tried on a Mac. Version `0.79.0`, protocol 69, archive 23 and tile check `59afa3c37ae7` as before. **Host and players update together.** Saves are untouched. 0.78 is left out: an unfinished branch already calls itself that.
+
+**Creator direction.** "have it do a strong optimization run of the current game: first to prepare for exponential server load, and also for client performance if able." Several hundred on one server, or a thousand.
+
+- **One server on a slow core holds about 140 people spread about at full speed,** or 200 in one crowd, where 60 and 50 were the limit. *Bots that hunt and heal.*
+- **It holds 300 at half speed** and nobody is cut off. The world itself is the limit, on one core. A faster core holds more.
+- **A player's own game with 99 others about** does a quarter of the work it did, and no longer stops when many arrive at once.
+- **Play is the same,** checked to the last byte against 0.77 from the same seeds. What somebody could notice is said [here](playtesting.md#room-for-many-hundreds).
+- **For more than one server holds:** [a faster core, a waiting line, then the world in regions](decisions.md#if-more-come-than-one-server-holds). A proposal, nothing built.
+- **`max_players` is still 24 by default.**
+
+**Mac playtest route (about 10 minutes).**
+1. In GitHub Desktop pull `main`, open Godot once and let the import finish.
+2. Double-click **Crowd Kettlewick.command** and press Return for 60 others. Walk through them, zoom out and in, and read the frame rate at the top. Nobody there is real and nothing is kept.
+3. Close it and try 100, then 30.
+4. Double-click **Kettlewick.command** and play as two for a while. Nothing should feel different.
+
+*To judge:* is it smooth with 30, 60 and 100? Do those further off look right when they walk and turn? Would you raise `max_players`, and to what?
+
+[Measurements](playtesting.md#room-for-many-hundreds) · [Decisions waiting](decisions.md#25-december--many-hundreds) · [How it works](technical-architecture.md#079--many-hundreds)
 
 ## 0.77 · Danger · 25 December
 

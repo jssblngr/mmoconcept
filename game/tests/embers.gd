@@ -1,4 +1,4 @@
-# Do three Fighters with embers ever do better than two and a Healer (0.78)? They
+# Do three Fighters with embers ever do better than two and a Healer (0.80)? They
 # must not: docs/teachers.md. Measures, and passes or fails nothing. Bots play
 # (evenings.gd, climb.gd); a run of this takes from half a minute to three.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/embers.gd -- at=60 FFH EEE:0.5

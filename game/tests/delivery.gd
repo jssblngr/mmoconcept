@@ -1,6 +1,8 @@
 # Apply delayed rows to the real remote skin at constant running speed.
 extends SceneTree
 
+const Shared = preload("res://shared.gd")
+
 func _initialize():
 	run.call_deferred()
 
@@ -43,24 +45,37 @@ func run():
 					peak = maxf(distance,peak)
 		print("Remote ",ms," stalls ",stalls," peak step ",peak)
 		actor.free()
-	var replicas := []
-	for count in [1,4,9,19,49,99]:
-		while replicas.size()<count:
-			var actor = preload("res://companion.gd").new()
-			scene.add_child(actor)
-			actor.setup("Thorn",row)
-			replicas.append(actor)
-		var costs := []
-		for t in 45:
-			var sample := row.duplicate()
-			sample[0].x += t*.1
-			var start := Time.get_ticks_usec()
-			for actor in replicas:
-				if t%3==0:
-					actor.receive(sample,t+count*60)
-				actor.animate(scene,1./60)
-			if t>4:
-				costs.append(Time.get_ticks_usec()-start)
-		costs.sort()
-		print("Skins ",count," median us ",costs[20]," p95 ",costs[38])
+	# What a crowd costs a client each step, in a town square: first everybody shown as
+	# well as can be, then as a player sees them (shared.gd look_about).
+	var made := []
+	for crowded in [false,true]:
+		var replicas := []
+		for count in [1,4,9,19,49,99]:
+			while replicas.size()<count:
+				var actor = preload("res://companion.gd").new()
+				var from := Time.get_ticks_usec()
+				scene.add_child(actor)
+				actor.setup("Thorn",row)
+				made.append(Time.get_ticks_usec()-from)
+				replicas.append(actor)
+			var costs := []
+			for t in 60:
+				var start := Time.get_ticks_usec()
+				if crowded and t%Shared.LOOK==0:
+					Shared.look_about(replicas,scene.motion.point)
+				for i in replicas.size():
+					if t%3==0:
+						var sample := row.duplicate()
+						# Every other one walks about.
+						sample[0] = Vector2(23+i%10*1.6,17+i/10*1.6)+(Vector2.from_angle(t*.1+i)*1.2 if i%2 else Vector2.ZERO)
+						replicas[i].receive(sample,t+count*60)
+					replicas[i].animate(scene,1./60)
+				if t>14:
+					costs.append(Time.get_ticks_usec()-start)
+			costs.sort()
+			print("%s %d median us %d p95 %d" % ["Crowd" if crowded else "Skins",count,costs[22],costs[42]])
+		for actor in replicas:
+			actor.free()
+	made.sort()
+	print("Making one: median us %d, worst %d" % [made[made.size()/2],made[-1]])
 	quit()

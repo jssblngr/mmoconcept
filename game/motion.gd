@@ -30,6 +30,33 @@ var lines := {}
 var props := {}
 # Chunks (192 m tiles) currently indexed into circles/props/lines (0.42).
 var indexed_chunks := {}
+# What there is on each plot of ground four metres square, by chunk. Most of the
+# land has nothing on it, and nobody need ask there after walls, doorways,
+# causeways, gates and ice at every step. Looked at when somebody first comes
+# there. Only a way to be quicker: with it or without, a step ends in the same
+# place to the last bit.
+var plots := {}
+const PLOT := 4.0
+const ROW := 48              # plots along a chunk
+const SEEN := 1              # it has been looked at, and there is
+const SOLID := 2             # something to push against
+const WET := 4               # water or a cliff, or either close by
+const SEAM := 8              # a doorway to somewhere else close by
+const WAY := 16              # a concealed or shared way
+const GATE := 32             # a barred gate close by
+const BUILT := 64            # a house, or one close by
+const RAISED := 128          # a bridge, a pier or a stair
+const ANYTHING := 254        # not known, so all of it
+class Plots:
+	var tile
+	var marks := PackedByteArray()
+	var cold := PackedFloat32Array()   # and how cold it gets at most (weather.gd)
+	var turn := 0            # how often it had to be looked at afresh
+
+	func _init(of):
+		tile = of
+		marks.resize(ROW*ROW)
+		cold.resize(ROW*ROW)
 # The authored tile world (world/map.gd). Its edges and painted water hold
 # for every motion; its circles join the cell index in index_map or index_chunk.
 var map = preload("res://world/map.gd").shared()
@@ -53,6 +80,7 @@ func index_map():
 	lines.clear()
 	props.clear()
 	indexed_chunks.clear()
+	plots.clear()
 	for o in obstacles:
 		index_circle(o)
 		index_circle(o,props)
@@ -88,6 +116,8 @@ func index_chunk(key: Vector2i):
 		index_circle(o,props)
 	for s in tile.segments:
 		index_line(s)
+	plots[key] = Plots.new(tile)
+	look_again(key)
 
 func evict_chunk(key: Vector2i):
 	var tile = indexed_chunks.get(key)
@@ -100,6 +130,91 @@ func evict_chunk(key: Vector2i):
 		_unindex_circle(o,props)
 	for s in tile.segments:
 		_unindex_line(s)
+	plots.erase(key)
+	look_again(key)
+
+# What stands on the edge of a chunk reaches into the next.
+func look_again(key: Vector2i):
+	for dy in [-1,0,1]:
+		for dx in [-1,0,1]:
+			var there: Plots = plots.get(key+Vector2i(dx,dy))
+			if there:
+				there.marks.fill(0)
+				there.turn += 1
+
+# What there is about p, and ANYTHING where that is not known.
+func marks_at(p: Vector2) -> int:
+	var there: Plots = plots.get(Vector2i(floori(p.x/Ground.TILE),floori(p.y/Ground.TILE)))
+	if not there:
+		return ANYTHING
+	var at := int(p.y/PLOT)%ROW*ROW+int(p.x/PLOT)%ROW
+	var marks := there.marks[at]
+	return marks if marks else survey(there,at)
+
+# Look a plot over. Generous everywhere: it is enough that something might matter
+# to a step of a metre that ends here.
+const STRIDE := 1.0
+const HALF_DIAGONAL := PLOT*.7072
+func survey(there: Plots,at: int) -> int:
+	var tile = there.tile
+	var corner: Vector2 = map.origin(tile.key)+Vector2(at%ROW,at/ROW)*PLOT
+	var middle := corner+Vector2.ONE*PLOT*.5
+	var area := Rect2(corner,Vector2.ONE*PLOT)
+	var wide := area.grow(2.5)
+	var marks := SEEN
+	if not walls.is_empty() or not map.lazy:
+		marks |= SOLID
+	for o: Vector3 in circles.get(cell_at(middle),[]):
+		var spot := Vector2(o.x,o.y)
+		if spot.distance_to(spot.clamp(corner,area.end))<o.z+.01:
+			marks |= SOLID
+			break
+	for s: AABB in lines.get(cell_at(middle),[]):
+		if middle.distance_to(Geometry2D.get_closest_point_to_segment(middle,Vector2(s.position.x,s.position.y),Vector2(s.size.x,s.size.y)))<s.position.z+HALF_DIAGONAL+.01:
+			marks |= SOLID
+			break
+	# The chunks it touches, or nearly.
+	var about := {}
+	for p: Vector2 in [wide.position,Vector2(wide.end.x,wide.position.y),Vector2(wide.position.x,wide.end.y),wide.end]:
+		var key: Vector2i = map.key_at(p)
+		if about.has(key):
+			continue
+		if not map.tiles.has(key):
+			# Beyond the edge of the land, or not here yet, and then it is looked
+			# at again when it is.
+			return ANYTHING
+		about[key] = map.tiles[key]
+	for y in range(-2,int(PLOT)+3):
+		for x in range(-2,int(PLOT)+3):
+			var kind: int = map.kind_at(corner+Vector2(x,y))
+			if kind==Ground.DECK:
+				marks |= RAISED
+			elif Ground.blocking(kind):
+				marks |= WET
+	for other in about.values():
+		for plan in other.buildings:
+			if plan.bounds.intersects(wide,true):
+				marks |= BUILT
+		for which in ["decks","ramps"]:
+			for d in other.data.get(which,[]):
+				if middle.distance_to(Vector2(d[0],d[1]))<Vector2(d[6],d[7]).length()+HALF_DIAGONAL+.5:
+					marks |= RAISED
+	for seam in map.seams:
+		if absf(middle.x-seam.at.x)<5.0+seam.r+PLOT and absf(middle.y-seam.at.y)<5.0+seam.r+PLOT:
+			marks |= SEAM
+	for way in map.ways:
+		if middle.distance_to(Geometry2D.get_closest_point_to_segment(middle,way.a,way.b))<way.r+HALF_DIAGONAL+STRIDE:
+			marks |= WAY
+	for gate in map.gates:
+		if middle.distance_to(gate.at)<gate.half+BAR+HALF_DIAGONAL+2*STRIDE:
+			marks |= GATE
+	# The ground hardly rises or falls four metres on so small a square.
+	var most := 0.0
+	for p: Vector2 in [corner,area.end,middle,Vector2(corner.x,area.end.y),Vector2(area.end.x,corner.y)]:
+		most = maxf(most,Weather.coldness(p,map.height(p)))
+	there.cold[at] = most+.3
+	there.marks[at] = marks
+	return marks
 
 func ensure_at(p: Vector2):
 	if not map.lazy:
@@ -168,6 +283,7 @@ func share_map(other):
 	lines = other.lines
 	props = other.props
 	indexed_chunks = other.indexed_chunks
+	plots = other.plots
 	map = other.map
 	fallback = other.fallback
 	bodies = other.bodies
@@ -209,6 +325,8 @@ func grade(p: Vector2,direction: Vector2,level:=0) -> float:
 	if direction.is_zero_approx():
 		return 0.0
 	var probe := p+direction.normalized()*PROBE
+	if (marks_at(p)|marks_at(probe))&(BUILT|RAISED)==0:
+		return (height_on(probe)-height_on(p))/PROBE
 	var plan = map.building_at(p)
 	if plan:
 		# Do not sample through a rail or over a drop at the end of a ramp.
@@ -218,6 +336,19 @@ func grade(p: Vector2,direction: Vector2,level:=0) -> float:
 		if not plan.bounds.has_point(probe) or plan.flight_at(probe,level):
 			return 0.0
 	return (map.height(probe,level)-map.height(p,level))/PROBE
+
+# Whether it is known of a place that no snow lies there now, and no water either.
+func clear_of_snow(p: Vector2) -> bool:
+	if marks_at(p)&WET:
+		return false
+	var there: Plots = plots.get(Vector2i(floori(p.x/Ground.TILE),floori(p.y/Ground.TILE)))
+	return there!=null and there.cold[int(p.y/PLOT)%ROW*ROW+int(p.x/PLOT)%ROW]<weather.least()
+
+# As map.height, where marks_at knows of nothing but the ground.
+func height_on(p: Vector2) -> float:
+	var key := Vector2i(floori(p.x/Ground.TILE),floori(p.y/Ground.TILE))
+	var corner := Vector2(key)*Ground.TILE
+	return Ground.height(plots[key].tile.posts,p.x-corner.x,p.y-corner.y)
 
 # Snow and ice (0.59). Deep snow drags at every step, and what little of it
 # hides the ground is slippery: whoever walks there gathers speed, turns and
@@ -287,6 +418,8 @@ func slope_at(p: Vector2) -> Vector2:
 # The part of a step that snow leaves, and what it adds of its own: x how much
 # of the pace is kept, y how slippery, and in the second the slide downhill.
 func footing(p: Vector2,heading: Vector2,rising: float,level:=0) -> Array:
+	if p.y<=Weather.BRIDGE or clear_of_snow(p):
+		return []                # no snow lies south of it (snowed)
 	var under := underfoot(p,level)
 	if under.y<=0 and under.x<=0:
 		return []
@@ -303,7 +436,49 @@ func footing(p: Vector2,heading: Vector2,rising: float,level:=0) -> Array:
 		ease *= 1.0-slides(rising-(HOLDS if road else 0.0),under.y)
 	return [Vector2(ease,under.y),slip]
 
+# A step on open ground, where most are taken: the same sums as step, and none
+# of the questions. False, and nothing done, wherever there is anything to ask.
+func step_in_the_open(heading: Vector2,active: bool,dt: float) -> bool:
+	var here := point
+	var key := Vector2i(floori(here.x/Ground.TILE),floori(here.y/Ground.TILE))
+	var there: Plots = plots.get(key)
+	if there==null:
+		return false
+	var marks := there.marks
+	var at := int(here.y/PLOT)%ROW*ROW+int(here.x/PLOT)%ROW
+	if marks[at]!=SEEN or (here.y>Weather.BRIDGE and weather!=null and not weather.bare and there.cold[at]>=weather.least()):
+		return false
+	var rate := friction
+	var goal := Vector2.ZERO
+	if active:
+		if heading.is_zero_approx():
+			rate = brake
+		else:
+			rate = acceleration
+			var probe := here+heading.normalized()*PROBE
+			if floori(probe.x/Ground.TILE)!=key.x or floori(probe.y/Ground.TILE)!=key.y or marks[int(probe.y/PLOT)%ROW*ROW+int(probe.x/PLOT)%ROW]!=SEEN:
+				return false
+			var posts: PackedFloat32Array = there.tile.posts
+			var corner := Vector2(key)*Ground.TILE
+			goal = heading*max_speed*pace((Ground.height(posts,probe.x-corner.x,probe.y-corner.y)-Ground.height(posts,here.x-corner.x,here.y-corner.y))/PROBE)
+	var speed := velocity.move_toward(goal,rate*dt)
+	var next := here+speed*dt
+	if floori(next.x/Ground.TILE)!=key.x or floori(next.y/Ground.TILE)!=key.y or marks[int(next.y/PLOT)%ROW*ROW+int(next.x/PLOT)%ROW]!=SEEN:
+		return false
+	if not (absf(next.x-here.x)<STRIDE and absf(next.y-here.y)<STRIDE):
+		return false
+	for o: Vector3 in bodies:
+		if absf(next.x-o.x)<o.z and absf(next.y-o.y)<o.z:
+			return false
+	if not made.is_empty() and made.has(cell_at(next)):
+		return false
+	velocity = speed
+	point = next
+	return true
+
 func step(heading: Vector2, active: bool, dt: float):
+	if storey==0 and step_in_the_open(heading,active,dt):
+		return
 	var rate := acceleration if active else friction
 	if active and heading.is_zero_approx():
 		rate = brake
@@ -328,7 +503,11 @@ func step(heading: Vector2, active: bool, dt: float):
 # when another traveller is standing across the middle of the flight. A step
 # over a seam (0.49) comes out on its other side, with the same heading.
 func move_to(p: Vector2):
-	if map.seams:
+	var marks := marks_at(p)
+	if marks&(SEAM|BUILT)==0:
+		point = p
+		return
+	if marks&SEAM and map.seams:
 		var beyond: Vector2 = map.through(point,p)
 		if beyond!=p:
 			crossed = false     # by a door, which leads back again
@@ -462,7 +641,12 @@ const BAR := .45
 # walker is false for creatures: they never take a concealed way, and nobody
 # asks them for a toll.
 func constrain(origin: Vector2, next: Vector2, walker:=true) -> Vector2:
-	var kept := find_way(origin,next,walker)
+	var marks := marks_at(next)
+	if marks==SEEN and absf(next.x-origin.x)<STRIDE and absf(next.y-origin.y)<STRIDE and (storey==0 or not walker):
+		# Nothing here but residents, and what a work put down.
+		if resolve_made(resolve_bodies(next),origin)==next:
+			return next
+	var kept := find_way(origin,next,walker,marks)
 	return hold_gates(origin,kept) if walker and map.gates else kept
 
 # Guarded gates (toll.gd) stop only a step toward what they guard, by someone
@@ -645,8 +829,8 @@ func mainland(p: Vector2) -> bool:
 		_wide[cell] = wide
 	return wide
 
-func find_way(origin: Vector2, next: Vector2, walker:=true) -> Vector2:
-	if walker and (opening(next,origin) or by_ice(next)):
+func find_way(origin: Vector2, next: Vector2, walker:=true,marks:=ANYTHING) -> Vector2:
+	if walker and (marks&WAY and opening(next,origin) or marks&WET and by_ice(next)):
 		return along_way(origin,next)
 	var kept := ground(origin,next)
 	var plan = map.building_at(origin)
@@ -716,6 +900,8 @@ func ground(origin: Vector2, next: Vector2) -> Vector2:
 	return map.keep(origin,next)
 
 func clear_spot(p: Vector2,level:=storey) -> bool:
+	if level==0 and marks_at(p)==SEEN:
+		return true
 	var plan = map.building_at(p)
 	if plan:
 		if not plan.clear(p,level):

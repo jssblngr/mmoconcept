@@ -928,8 +928,10 @@ func bind(encounter):
 	apply_training()
 
 func save() -> bool:
-	if file=="":
-		return true
+	return file=="" or archive.write(file,as_they_stand())
+
+# All that is kept of them, as of this moment.
+func as_they_stand() -> Dictionary:
 	if fight:
 		var p = fight.player
 		var point: Vector2 = fight.motion.point
@@ -942,7 +944,7 @@ func save() -> bool:
 			checkpoint.lain = p.lain
 		if fight.motion.crossed:
 			checkpoint.ice = true       # out over a frozen lake (motion.gd marooned)
-	return archive.write(file,record())
+	return record()
 
 func record() -> Dictionary:
 	var data := public_record()

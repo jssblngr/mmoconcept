@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.78 · Something from the fire · 25 December 2026
+## 0.80 · Something from the fire · 25 December 2026
 
 ![A cold coal, three small embers and a Healer’s](art/lighthouse/embers-dim.jpg)
 
@@ -13,7 +13,19 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Mab has something for everybody.** Sit down by the halfway fire on the East Road. She won’t call it lessons.
 - **It is for your friends more than for you.** You can close a wound, and then you wait. A group still wants a Healer.
 - **Healers mend exactly as before.** They may sit with Mab as well, if they’d like to be more use with a sword.
-- **Host and players update together.** Travelers are kept. Once 0.78 has saved a traveler, older versions can’t open them.
+- **Host and players update together.** Travelers are kept. Once 0.80 has saved a traveler, older versions can’t open them.
+
+## 0.79 · Crowds · 25 December 2026
+
+![Sixty others round the font, for show](art/online/crowd60.jpg)
+
+- **Many more of us fit in one world.** The server keeps its full pace with more than twice as many people as before.
+- **Your own game has less to do in a crowd.** It no longer stops for a moment when many arrive at once. The nearest dozen look as they always did. Others move a little more simply.
+- **Nothing else has changed.** You walk, fight and heal as you did yesterday.
+- **Hosts:** above 100 players the server uses [more than one port](host-guide.md#more-than-100-people). Below that there is nothing to do.
+- **Host and players update together.** Travelers are untouched.
+
+There is no 0.78.
 
 ## 0.77 · Teeth · 25 December 2026
 

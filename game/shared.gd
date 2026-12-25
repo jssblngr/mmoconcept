@@ -12,6 +12,7 @@ const Gate = preload("res://client/gate.gd")
 const Roster = preload("res://client/roster.gd")
 const Profile = preload("res://client/profile.gd")
 const Protocol = preload("res://protocol.gd")
+const Album = preload("res://album.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 # Close reasons that should not trigger an automatic reconnect.
 const FINAL := ["elsewhere","idle","shutdown","kicked","disabled","logout","flood","protocol"]
@@ -25,6 +26,7 @@ var profile
 var who := ""
 var online := false
 var prediction := Prediction.new()
+var album := Album.new()     # all this client has been told of whoever is about
 var request := 0
 var others := {}
 var previous := Vector2.ZERO
@@ -95,7 +97,7 @@ func start(args):
 # A method, not a lambda: a lambda that captured the SceneMultiplayer would
 # keep it alive through its own signal and leak at exit.
 func greet(_id: int):
-	multiplayer.send_auth(1,Protocol.auth_bytes({"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version(),"map":Protocol.map_digest()}))
+	multiplayer.send_auth(1,Protocol.auth_bytes({"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version(),"map":Protocol.map_digest(),"sent":sent}))
 
 func refresh_server():
 	target = profile.server()
@@ -112,10 +114,16 @@ func server_name() -> String:
 
 var dial_ip := ""
 var dial_attempts := 0
+# A server for many has several doors, and shows whoever comes to its first to the
+# one with the most room (Protocol MOST_DOORS). sent: we have been shown, and stay.
+var door := 0
+var sent := false
 
 func begin(message: Dictionary,silent:=false):
 	pending = message
 	dial_attempts = 0
+	door = 0
+	sent = false
 	if not target:
 		return gate.show_server("Enter the server address first.")
 	close_peer()
@@ -131,7 +139,7 @@ func begin(message: Dictionary,silent:=false):
 func dial(ip: String):
 	dial_ip = ip
 	var peer := ENetMultiplayerPeer.new()
-	if peer.create_client(ip,target.port)!=OK:
+	if peer.create_client(ip,door if door else target.port)!=OK:
 		return fail("This computer could not open a network connection.")
 	var pem: String = profile.pinned(target.address,target.port)
 	var options := TLSOptions.client_unsafe()
@@ -143,7 +151,7 @@ func dial(ip: String):
 	multiplayer.multiplayer_peer = peer
 	if phase!="lost":
 		phase = "connecting"
-	timeout = 10
+	timeout = 5 if door else 10
 
 func cancel():
 	close_peer()
@@ -166,6 +174,11 @@ func on_auth(_id: int,data: PackedByteArray):
 	var msg: Dictionary = parser.data
 	match msg.get("op",""):
 		"welcome":
+			if msg.get("door") is float and not sent and not probing:
+				close_peer()
+				door = clampi(int(msg.door),1024,65535)
+				sent = true
+				return dial(dial_ip)
 			welcome = msg
 			gate.registration = str(msg.get("registration","invite"))
 			var pem := Protocol.clean_pem(str(msg.get("certificate","")))
@@ -211,12 +224,19 @@ func on_connected():
 	retry_in = 0
 
 func on_failed():
+	if phase=="lost" and door:
+		door = 0
+		return dial(dial_ip)
 	if phase=="lost":
 		retry_in = 2
 		return
 	# A lost or reordered handshake packet fails the secure connection on
 	# poor links. Retry quietly before blaming the server.
 	dial_attempts += 1
+	# Perhaps the host has not opened that port. Then there is room at the first.
+	if door and dial_attempts>=2:
+		door = 0
+		dial_attempts = 0
 	if dial_attempts<3 and not probing:
 		get_tree().create_timer(.4*dial_attempts).timeout.connect(redial)
 		return
@@ -329,6 +349,15 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			if frame:
 				snapshot(frame)
 		return
+	if bytes[0]==Protocol.S_PICTURE:
+		if phase=="world":
+			var frame := album.take(bytes,coast.fight.roster.places,who)
+			if frame:
+				snapshot(frame)
+		return
+	if bytes[0]==Protocol.S_LOOKS:
+		album.learn(bytes)
+		return
 	if bytes[0]==Protocol.S_WORK:
 		if phase=="world" and online:
 			var works := Protocol.decode_work(bytes,coast.stage.spots)
@@ -396,6 +425,7 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			phase = "world"
 			request = 0
 			prediction = Prediction.new()
+			album = Album.new()
 			timeout = 10
 			gate.hide_gate()
 			coast.talk.asking = data.get("asking",false)
@@ -449,6 +479,7 @@ func teardown_world():
 	for other in others.values():
 		other.queue_free()
 	others.clear()
+	unmade.clear()
 	selected = ""
 	if coast.murmurs:
 		coast.murmurs.clear()
@@ -595,7 +626,12 @@ func _physics_process(dt):
 	if timeout>0:
 		timeout -= dt
 		if timeout<=0:
-			if phase in ["world"]:
+			if door and phase in ["connecting","lost"]:
+				# The way to the door we were shown is shut. The first one it is.
+				door = 0
+				close_peer()
+				dial(dial_ip)
+			elif phase in ["world"]:
 				lose()
 			elif phase=="lost":
 				retry_in = 1
@@ -603,6 +639,27 @@ func _physics_process(dt):
 				probing = false
 				close_peer()
 				fail("%s isn’t answering at %s. The server may be offline, or the address may have changed. Check with your host." % [server_name(),target.address])
+
+# A figure takes some milliseconds to make. A few are made at once. Out of a crowd
+# the rest follow over the next steps, the nearest first, or the game would stand
+# still for as long as they all take.
+const MAKING := 6000         # microseconds of a step for that
+var unmade := []             # the nearest first
+var about := {}              # rows of whoever is about, as last told,
+var about_tick := 0          # and when
+func make_others():
+	var began := Time.get_ticks_usec()
+	while unmade and (others.size()<LIVELY or Time.get_ticks_usec()-began<MAKING):
+		var name_tag: String = unmade.pop_front()
+		var data = about[name_tag]
+		var actor = preload("res://companion.gd").new()
+		coast.add_child(actor)
+		actor.setup(name_tag,data)
+		actor.set_selected(name_tag==selected)
+		actor.lively = others.size()<LIVELY
+		actor.turn = others.size()
+		others[name_tag] = actor
+		actor.receive(data,about_tick)
 
 func snapshot(frame: Array):
 	var f = coast.fight
@@ -657,21 +714,39 @@ func snapshot(frame: Array):
 		if not frame[1].has(name_tag):
 			others[name_tag].queue_free()
 			others.erase(name_tag)
+	unmade.clear()
+	about = frame[1]
+	about_tick = frame[0]
 	for name_tag in frame[1]:
 		if name_tag==who:
 			continue
-		var data = frame[1][name_tag]
 		if not others.has(name_tag):
-			var actor = preload("res://companion.gd").new()
-			coast.add_child(actor)
-			actor.setup(name_tag,data)
-			actor.set_selected(name_tag==selected)
-			others[name_tag] = actor
-		others[name_tag].receive(data,frame[0])
+			unmade.append(name_tag)
+			continue
+		# Whoever is not told of stands as they stood, or is told of less often.
+		var every: int = frame[15].get(name_tag,0) if frame.size()>15 else 1
+		if every:
+			others[name_tag].receive(frame[1][name_tag],frame[0],every)
+	if unmade:
+		if unmade.size()>1:
+			var from: Vector2 = f.motion.point
+			unmade.sort_custom(func(a,b): return about[a][0].distance_squared_to(from)<about[b][0].distance_squared_to(from))
+		make_others()
 
 	var wisps: Dictionary = frame[14] if frame.size()>14 else {}
 	if coast.drift and (wisps.get("lights",[]) or coast.drift.others):
 		coast.drift.receive(wisps.get("lights",[]).map(func(l): return [l[0],row[0]+l[1]]),frame[0])
+
+# In a crowd only the nearest are shown as well as can be, and whoever is selected
+# (companion.gd lively).
+const LIVELY := 12
+const LOOK := 10             # steps between one look about and the next
+static func look_about(there: Array,from: Vector2):
+	if there.size()>LIVELY:
+		there = there.duplicate()
+		there.sort_custom(func(a,b): return a.point.distance_squared_to(from)<b.point.distance_squared_to(from))
+	for i in there.size():
+		there[i].lively = i<LIVELY or there[i].selected
 
 func play(heading: Vector2,dt: float):
 	if not online:
@@ -692,6 +767,10 @@ func play(heading: Vector2,dt: float):
 	# The step may have led through a doorway of the hive.
 	if coast.doorway:
 		coast.doorway.look(coast.seen_at())
+	if unmade:
+		make_others()
+	if prediction.sequence%LOOK==0:
+		look_about(others.values(),coast.motion.point)
 	for other in others.values():
 		other.animate(coast,dt)
 	var display: Vector2 = f.motion.point+prediction.offset
