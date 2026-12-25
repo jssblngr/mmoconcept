@@ -78,7 +78,7 @@ The creator chose the human models as the reference for future playable characte
 
 ### How to review a new model
 
-1. **Start with the character sheet.** Match the front and back silhouette, stance, complexion, hair and clothing layers. Show a close-up and a capture from The Clearing’s camera before changing an established design. Get the creator’s visual approval before integrating a new human.
+1. **Start with the character sheet.** Match the front and back silhouette, stance, complexion, hair and clothing layers. Show a close-up and a capture from the game’s camera before changing an established design. Get the creator’s visual approval before integrating a new human.
 2. **Check the play view first.** Capture the same location and viewport at the default zoom of 18 and closest zoom of 11. Turn the character around. The player should be able to pick out the head, mantle, hands and direction of travel against the path and nearby residents. Use the satchel mirror to check likeness, cloth seams, hair, fastenings and hand contact.
 3. **Keep equipment interchangeable.** A character keeps their identity across clothing changes. Test the basic layers, dyes, a different mantle, hood up and down, and gear removal. Ensure the mirror matches the player. Fit the hood around the brow, hair and mantle collar. Preserve empty slots and saved choices when previewing gear.
 4. **Fit the hands to the items.** Use independently weighted digits and a relaxed empty hand. Give each held item a wrist-relative grip and a contact shape. Follow [Fitting held items](#fitting-held-items) to check the thumb, fingers and palm through the transition. Inspect the other side of the hand during a swing.

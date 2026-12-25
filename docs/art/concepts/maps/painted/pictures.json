@@ -1,0 +1,134 @@
+{
+ "reach1": {
+  "made": "2026-12-25",
+  "by": "Google Nano Banana, through the Gemini API",
+  "model": "gemini-nano-banana-3",
+  "aspect_ratio": "3:4",
+  "image_size": "1K",
+  "references": [
+   {
+    "file": "maps/ref_reach.png",
+    "sha256": "2c7f45e1ae51ec67b392a0f4257a23e70b532fd9dc1d0dba5827352ccecab4b7"
+   },
+   {
+    "file": "maps/ref_style.jpg",
+    "sha256": "6fcf57a4d32b41cf3f49c1316ad487b9e4b489a3681c25927c5a5f8d833e47d5"
+   }
+  ],
+  "prompt": "Repaint the FIRST picture as a hand-painted fantasy map. The first picture is an exact chart of a real place in a game, seen from straight above, north at the top. It is the truth. Trace it.\n\nKEEP EXACTLY, to the pixel: the whole west coast with every cove, point and bump; the round lagoon in the northwest with its small island and sandbars; the river from that lagoon running southeast, its width and every bend; the second river that joins it from the north; the five lakes in the northeast, each with its own outline and its small islands; the small thin lake between the two farms and the river; the marsh pools round the stilt huts in the south; the river leaving by the bottom edge. Do not move, straighten, widen, shrink, add or leave out any water. Every building stays where it stands in the chart.\n\nThe SECOND picture is the style to paint in, and only that: ink outlines and hatching with watercolour on warm paper, little trees and hills drawn from the side, cottages drawn at an angle. Do NOT copy its layout, its coast, its river or where its things stand.\n\nWHAT THE CHART SHOWS:\n- Blue on the left: the sea, in soft blue-green washes with a few wave marks.\n- Five red-roofed cottages, two pale tents and a pier on the west coast: a small fishing village, thatched.\n- White tower with a yellow light on the point just north of it: a lighthouse.\n- Two patchwork squares north and south of the village: farm fields.\n- Three brown houses, a watchtower and a ring of pale stones in the north, on a bare hill of tree stumps: a lumber town. The small house with logs by the lake shore to its southeast: a logging camp.\n- Tan square with a dark wall in the east: a palisaded log fort with a blockhouse.\n- Four thatched huts in the southern marsh: stilt huts joined by boardwalks, with reeds.\n- Two tan bars across the river: a timber bridge in the north, a bridge with a gate in the middle.\n- Thin brown lines: footpaths and roads. Keep their courses.\n- Bright green: meadow with a few single trees. Grey-brown in the northwest: heathery moor with low hills.\n- Dark blue-green in the east and northeast: dense black spruce forest. Darker green across the south: broad leafy forest.\n- Dark brown block in the east: a range of tall bare mountains with some snow on them, with spruce at their foot.\nLeave out the two thin straight ridges that run level across the chart in the north and in the south. They are not real.\n\nThe painting fills the whole picture to all four edges. No border, no frame, no compass, no scroll, no torn paper edge. No words, no letters, no numbers, no signs.",
+  "sha256": "8783bda8fbc93911d6710553ccc0965d037e8af252c1d71b4292e2f100e6f269",
+  "tokens": {
+   "input": 2850,
+   "output": 1120,
+   "thought": 1047
+  }
+ },
+ "reach2": {
+  "made": "2026-12-25",
+  "by": "Google Nano Banana, through the Gemini API",
+  "model": "gemini-nano-banana-3",
+  "aspect_ratio": "3:4",
+  "image_size": "2K",
+  "references": [
+   {
+    "file": "maps/ref_reach.png",
+    "sha256": "d989a8dad59100a1ad20793f6b5d6265f8faf69466e67302ce6b8b816c743293"
+   },
+   {
+    "file": "maps/reach1.jpg",
+    "sha256": "8783bda8fbc93911d6710553ccc0965d037e8af252c1d71b4292e2f100e6f269"
+   }
+  ],
+  "prompt": "Repaint the FIRST picture as a hand-painted fantasy map. The first picture is an exact chart of a real place in a game, seen from straight above, north at the top. It is the truth. Trace it.\n\nKEEP EXACTLY, to the pixel: the whole west coast with every cove, point and bump; the round lagoon in the northwest with its small island and sandbars; the river from that lagoon running southeast, its width and every bend; the second river that joins it from the north; the five lakes in the northeast, each with its own outline and its small islands; the small thin lake between the two farms and the river; the marsh pools round the stilt huts in the south; the river leaving by the bottom edge. Do not move, straighten, widen, shrink, add or leave out any water. Every building stays where it stands in the chart.\n\nThe SECOND picture is an earlier study of this same painting, in the right style. Match its hand and its colours, but correct its mistakes from the chart:\n- It put a lighthouse in the round lagoon. There is none there: only a small round green island with a sandy rim. The one and only lighthouse stands on the point just north of the fishing village.\n- It added two big patchworks of fields, one below the lagoon and one southwest of the marsh road. Remove both: that is plain meadow with a few trees. The only fields are the small ones close above and close below the village.\n- It drew the fort flat. Draw it at an angle like the cottages: a square wall of upright pointed logs, a gate, a blockhouse with a roof, a yard with one long house.\n- It left green blotches with hard edges in the meadows and forests. Paint them as soft shade, bushes or trees.\nThe style is: ink outlines and hatching with watercolour on warm paper, little trees and hills drawn from the side, cottages drawn at an angle.\n\nWHAT THE CHART SHOWS:\n- Blue on the left: the sea, in soft blue-green washes with a few wave marks.\n- Five red-roofed cottages, two pale tents and a pier on the west coast: a small fishing village, thatched.\n- White tower with a yellow light on the point just north of it: a lighthouse.\n- Two patchwork squares north and south of the village: farm fields.\n- Three brown houses, a watchtower and a ring of pale stones in the north, on a bare hill of tree stumps: a lumber town. The small house with logs by the lake shore to its southeast: a logging camp.\n- Tan square with a dark wall in the east: a palisaded log fort with a blockhouse.\n- Four thatched huts in the southern marsh: stilt huts joined by boardwalks, with reeds.\n- Two tan bars across the river: a timber bridge in the north, a bridge with a gate in the middle.\n- Thin brown lines: footpaths and roads. Keep their courses.\n- Bright green: meadow with a few single trees. Grey-brown in the northwest: heathery moor with low hills.\n- Dark blue-green in the east and northeast: dense black spruce forest. Darker green across the south: broad leafy forest.\n- Dark brown block in the east: a range of tall bare mountains with some snow on them, with spruce at their foot.\nLeave out the two thin straight ridges that run level across the chart in the north and in the south. They are not real.\n\nThe painting fills the whole picture to all four edges. No border, no frame, no compass, no scroll, no torn paper edge. No words, no letters, no numbers, no signs.",
+  "sha256": "edbc8fce9e710e4a4f2879fdef7b888b2e7071946ff5d65d236f0f5fc1252205",
+  "tokens": {
+   "input": 3017,
+   "output": 1680,
+   "thought": 1281
+  }
+ },
+ "reach3": {
+  "made": "2026-12-25",
+  "by": "Google Nano Banana, through the Gemini API",
+  "model": "gemini-nano-banana-3",
+  "aspect_ratio": "3:4",
+  "image_size": "2K",
+  "references": [
+   {
+    "file": "maps/reach2.jpg",
+    "sha256": "edbc8fce9e710e4a4f2879fdef7b888b2e7071946ff5d65d236f0f5fc1252205"
+   }
+  ],
+  "prompt": "Edit this painted map. Change only these four things, and change nothing else: every coast, river, lake, road, tree, mountain and building stays exactly where it is, at the same size and in the same colours.\n\n1. In the round lagoon in the northwest (upper left), take away the tall white lighthouse with the yellow light, and its glow. Where it stood there is only a small low round green island with a sandy rim, in blue water like the rest of the lagoon, and the thin sandbar south of it. The other lighthouse, on the point just north of the fishing village on the west coast, stays as it is.\n2. Redraw the square fort in the east at an angle, like the cottages: a square wall of upright pointed logs seen from above and in front, a gate on its west side where the road comes in, a blockhouse with a pitched roof at one corner, one long house in the yard. Same place, a little larger.\n3. The hard-edged pale green blotches in the dark spruce forest in the east and northeast and in the meadows: paint them over as the forest or meadow round them, with little trees or soft watercolour shade, so that no blotch has a hard edge.\n4. The black spruce forest in the northeast: many more small ink-drawn spruces, as in the part nearest the mountains.\n\nNo words, no letters, no border.",
+  "sha256": "8fff05e28e3b0a2632152b8e120bc6f8ceab6bb26fd3cd9f31e2228be32934ba",
+  "tokens": {
+   "input": 1419,
+   "output": 1680,
+   "thought": 1963
+  }
+ },
+ "basin": {
+  "made": "2026-12-25",
+  "by": "Google Nano Banana, through the Gemini API",
+  "model": "gemini-nano-banana-3",
+  "aspect_ratio": "1:1",
+  "image_size": "1K",
+  "references": [
+   {
+    "file": "maps/b_paint.png",
+    "sha256": "5c3c93d4fcc6f33078c301bb434f3040b2d4cf6cca08c5b1854808d172744893"
+   },
+   {
+    "file": "maps/b_chart.png",
+    "sha256": "fa507dd3b88412032bb073a731badac0027a84e3b946d48162eed42986af06f4"
+   }
+  ],
+  "prompt": "The FIRST picture is a piece of a hand-painted map. The SECOND picture is the exact chart of the same piece, same framing and same size.\n\nRepaint the water and shore in the upper left of the FIRST picture so that they match the chart exactly:\n- Two narrow sandy spits point north from the south shore. Between them is a small U-shaped cove open to the north. Take their shape, place and width from the chart.\n- The right-hand spit ends in a small round green island with a sandy rim, much smaller than the island painted now, touching the tip of the spit.\n- East of that spit the river begins. Its south bank runs from the foot of the right-hand spit southeast, as in the chart. A few small rocks lie in its mouth.\n- A small thin sandbar islet lies off the tip of the left-hand spit.\nEverything else in the FIRST picture stays exactly as it is, in the same place, at the same size, in the same colours: the outer coast, the river, the path, the grass, the heath, the wave marks at sea.\n\nSame hand, same ink line, same watercolour on warm paper as the FIRST picture. Do not use the flat colours of the chart. No words, no letters, no border.",
+  "sha256": "7fe67fe0ac77b32ae15185d1d8f0080d58174e3e667bb2c5fc3ec8ee3319ab5e",
+  "tokens": {
+   "input": 2512,
+   "output": 1120,
+   "thought": 595
+  }
+ },
+ "forest": {
+  "made": "2026-12-25",
+  "by": "Google Nano Banana, through the Gemini API",
+  "model": "gemini-nano-banana-3",
+  "aspect_ratio": "3:4",
+  "image_size": "2K",
+  "references": [
+   {
+    "file": "maps/f_paint.png",
+    "sha256": "06358060ed077646feca0ea0d64cf96cb857dccdac2e476879b8cfa6b4b356bc"
+   }
+  ],
+  "prompt": "Edit this piece of a hand-painted map. The forests have pale yellow-green blotches with hard edges and rows of dots in them, left over from a computer chart. Paint every blotch over.\n\n- Right half and northeast: one dense black spruce forest. Fill it from edge to edge with many small dark spruces drawn from the side in ink and watercolour, as they are near the mountains, closer together, over soft blue-green shade. No bare patches.\n- Upper left of the piece: broad leafy forest, drawn as rounded crowns, as at its edge now. Fill it the same way.\n- Where there is open meadow between the forests and the buildings, soft even meadow green with a few grass tufts.\n\nEverything else stays exactly where it is, at the same size, in the same colours: every lake, its shore line and its islands, the narrows between the lakes, the river, the paths, the buildings, the log pile, the ponds, the brown hills and the mountains.\n\nSame hand, same ink line, same paper. No words, no letters, no border.",
+  "sha256": "9a86a7266b854dbd59aeaf3ab1ec7809e6fe938e1c1486c8704e59bbef32936b",
+  "tokens": {
+   "input": 1351,
+   "output": 1680,
+   "thought": 1179
+  }
+ },
+ "fog": {
+  "made": "2026-12-25",
+  "by": "Google Nano Banana, through the Gemini API",
+  "model": "gemini-nano-banana-3",
+  "aspect_ratio": "4:3",
+  "image_size": "2K",
+  "references": [
+   {
+    "file": "maps/ref_style.jpg",
+    "sha256": "6fcf57a4d32b41cf3f49c1316ad487b9e4b489a3681c25927c5a5f8d833e47d5"
+   }
+  ],
+  "prompt": "Paint a bank of fog that covers a hand-drawn map, seen from straight above. The whole picture is fog, from edge to edge: nothing else is in it.\n\nSoft rolling billows of mist in pale warm cream, pearl grey and a little cold blue-green in the hollows, thick everywhere, with gentle variation of light and dark. Watercolour on warm paper, and here and there a few fine loose brown ink curls where one bank rolls over another, as an old mapmaker would draw clouds. Quiet and even, so that lettering could be read on it: no strong darks, no pure white, no single eye-catching swirl, no spiral, no pattern that repeats.\n\nNo land, no sea, no trees, no mountains, no animals, no faces, no border, no words, no letters.\n\nMatch the hand, the paper and the ink of the reference picture. Take nothing else from it.",
+  "sha256": "d7a8fe4b8b69888a438064e1d3d47b108289d8cb6edd271fb8c5fd9d47721d58",
+  "tokens": {
+   "input": 1311,
+   "output": 1680,
+   "thought": 1306
+  }
+ }
+}

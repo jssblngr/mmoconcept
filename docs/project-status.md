@@ -1,4 +1,4 @@
-# The Clearing · POC 0.82.0
+# Thrice Owed · POC 0.82.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Build the short sword and its shop. Maybe 40 glints at the blacksmith shop in fort rostock, but 100 glints in Pebblewick due to supply/demand/travelling?"
 
-**On the branch `claude/weapons`, not on `main`.** Built and tested on Linux, not tried on a Mac. Version `0.82.0`, protocol 72, archive 25, the land as it was. **Once 0.82 has saved a traveller, older versions can’t open them.**
+**On `main` since 25 December, at the creator’s word:** "Merge to main". Built and tested on Linux, not tried on a Mac. Version `0.82.0`, protocol 72, archive 25, the land as it was. **Once 0.82 has saved a traveller, older versions can’t open them.**
 
 ![Linnet in Pebblewick asks a hundred, Petra at Fort Rostock forty](art/weapons/shops.jpg)
 
@@ -20,6 +20,28 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 3. **F9** and go inside Fort Rostock. Petra stands by the smithy. Buy it there if you have 40 glints.
 4. Press **1** a few times, then with a torch in your right hand (**Shift+F**), then with the bow out. Does it always do what you meant?
 5. **Z** goes round all four weapons without buying any. Dagger against short sword on the mill rats: do you feel a difference worth a hundred glints?
+
+## After 0.81 · Thrice Owed, and company for Gawky · 25 December
+
+**Creator decision.** "update the name to Thrice Owed.  No more Frog Lord or mmoconcept :)" [What has the new name, and what keeps the old](decisions.md#25-december--the-name)
+
+**Creator direction.** "Keep the confused looking frog, but add a earth, moon, and sun behind him. Use Google Nano Banana for the art for this." On `main`. Version, protocol, archive, tile check and saves are as in 0.81.
+
+**Tested on Linux, 0 failures:** splash, accounts, sharing, identity, select and `online.sh`. A Fighter saved under the old name opened under the new one with everything they had. Both screens were looked at in renders. Not tried on a Mac, and no package has been built under the new name.
+
+![The loading screen, and choosing a traveller](art/splash/screens.jpg)
+
+**New maps.** [The Penobay Reach](art/concepts/maps/thrice-owed-reach.jpg) and [how far a traveller can go](art/travel-map-painted.jpg), painted by Nano Banana over the game's own chart and [measured against it](art/concepts/maps/painted/README.md). The game's own travel maps are redrawn with the name, and every running time stayed the same. Nothing in the game changed: the M map is still the older painting. [The land so far](art/concepts/maps/thrice-owed-world.jpg) shows the Reach as a corner of a far bigger land, [under thick fog](decisions.md#25-december--the-maps-under-the-new-name).
+
+**Mac playtest route (two minutes).** Quit Godot first, because the project's own settings changed. Pull, open the project (it's now called Thrice Owed in the list), let the import finish and press **F5**.
+
+1. **Your solo traveller is there,** with everything they had. If you wake aboard the ship instead, stop and say so: nothing is lost, the game is looking in the wrong folder.
+2. Look at Gawky while the bar runs, in a window and full screen.
+3. Start your server and sign in: he moves over, and the panel covers a little of the Earth.
+
+*To judge:* is he still the first thing you look at? Is the Sun too close to his orange eye?
+
+[How it was made, and the terms](art/splash/README.md)
 
 ## 0.81 · The chart in the ledger · 25 December
 

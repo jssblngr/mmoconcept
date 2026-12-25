@@ -5,9 +5,9 @@ The project creator supplied two passages from [Delta Tao’s Clan Lord manual](
 - **Del at the bridge**, in the manual’s [chapter on getting started](https://www.deltatao.com/clanlord/manual/started.html).
 - **Sun, Moon and Earth**, in its [chapter on what to do](https://www.deltatao.com/clanlord/manual/what_to_do.html).
 
-Both titles are ours. The stories belong to Clan Lord. The Clearing has its own lore.
+Both titles are ours. The stories belong to Clan Lord. Thrice Owed has its own lore.
 
-## Notes for The Clearing
+## Notes for Thrice Owed
 
 In Del’s story the bridge is a discovery for one player. For his friends the adventure starts with a missing name on a familiar road. They have just enough information to know where to start looking. A question for [the eastern walk](0.35-world-geography.md) is what a friend could learn from “I last saw her at the willow” even if they had never crossed the river themselves.
 

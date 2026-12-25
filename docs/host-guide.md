@@ -1,5 +1,5 @@
-The Clearing: host guide
-========================
+Thrice Owed: host guide
+=======================
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
@@ -7,8 +7,10 @@ Update players and host together to 0.82.0. The server uses protocol 72 and shou
 
 The server is one program and one folder:
 
-- The program is `clearing-server` on Linux, `The Clearing Server.exe` on Windows, or `The Clearing.app` with Start Server.command on a Mac.
+- The program is `clearing-server` on Linux, `Thrice Owed Server.exe` on Windows, or `Thrice Owed.app` with Start Server.command on a Mac.
 - The world-data folder holds accounts, travelers, invitations, settings, the server identity and backups.
+
+The game was called The Clearing before, and its packages up to 0.36.3 still are. World-data, `clearing-server` and the Linux service `clearing` keep their names, so an existing server updates as usual. On Windows the firewall asks once more, because the program has a new name.
 
 Copy world-data to another computer and the same world continues there. Everything else can be downloaded again.
 
@@ -78,7 +80,7 @@ This is a good proof that everything works, and good for evenings at home. The w
    - Avoid Desktop, Documents and Downloads if OneDrive syncs them. Syncing can lock a save file while the server is writing it.
    - Avoid Program Files, because writing there needs administrator rights.
 4. Double-click **Start Server.bat**. The window should say `Kettlewick listening * UDP 32732`.
-   - The first time, Windows Defender Firewall asks about The Clearing Server. Tick **Private networks** only and choose Allow. If you dismissed it, open Windows Security, then Firewall & network protection, then Allow an app through firewall.
+   - The first time, Windows Defender Firewall asks about Thrice Owed Server. Tick **Private networks** only and choose Allow. If you dismissed it, open Windows Security, then Firewall & network protection, then Allow an app through firewall.
    - A `world-data` folder appears beside the program. That folder is your world.
 5. Type `invite 3 7` and press Enter. You get one code that works three times for seven days, enough for you and a test account. If typing in the server window does nothing, double-click **Admin.bat** and type it there instead.
 
@@ -88,7 +90,7 @@ Leave the server window open while anyone plays.
 
 **On the same PC.**
 
-1. Extract the Windows client ZIP to another folder and open The Clearing.exe.
+1. Extract the Windows client ZIP to another folder and open Thrice Owed.exe.
 2. At the Server screen, enter address `127.0.0.1` and port `32732`, then choose Save.
 3. Choose Create an account, use the invitation code, make a traveler and Enter.
 
@@ -104,7 +106,7 @@ Leave the server window open while anyone plays.
 2. Check that you are not behind carrier-grade NAT (section 1).
 3. Find your public address with a site such as whatismyip.
 4. Type `stop` in the server window. Open `world-data\server.cfg` in Notepad, set `public_address="YOUR.PUBLIC.ADDRESS"` and save. Start the server again.
-5. `world-data\connect.cfg` now holds that address and the server's identity. Copy it into the client folder, beside The Clearing.exe. Zip the folder and send it to your friend. No rebuild is needed; `package.sh --connect` does the same thing in one step.
+5. `world-data\connect.cfg` now holds that address and the server's identity. Copy it into the client folder, beside Thrice Owed.exe. Zip the folder and send it to your friend. No rebuild is needed; `package.sh --connect` does the same thing in one step.
 6. Make your friend their own invitation with `invite` and send the code separately.
 
 At home, keep using the PC's local address. Many routers can't reach their own public address from inside the house.
