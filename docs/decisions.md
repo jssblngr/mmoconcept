@@ -1460,7 +1460,7 @@ They are gone from today's files. The Git history still has them.
 
 **Creator direction.** "Start a sub session to begin developing the weapons named in the spec", and "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec."
 
-**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **How much is open:** [40 glints is proposed](crafting/weapons.md#what-a-bought-one-costs), with what a newcomer earns.
+**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **The plain short sword costs 40 glints,** the creator's answer the same day. [What a newcomer earns](crafting/weapons.md#what-a-bought-one-costs). Hob's rough axe and stave have no price yet.
 
 **Chosen for the experiment, not yet by the creator.**
 - **Whoever landed before 0.76 gets a sword in place of the dagger in their hand.** That dagger struck as a sword does. A real one would have halved their blows, and nobody is to lose anything.

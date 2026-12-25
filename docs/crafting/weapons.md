@@ -112,7 +112,7 @@ One evenly trained Fighter, alone, against the usual creatures one den at a time
 | Weapon | How you get it | Made from | Work |
 | --- | --- | --- | ---: |
 | **Captain's dagger** | From the captain, on the voyage | – | – |
-| **Short sword** | Plain, in the Fighter's Yard, [for a good deal more than 7 glints](#what-a-bought-one-costs). Or made | steel, a grip, a haft | 1 h |
+| **Short sword** | Plain, in the Fighter's Yard, [for 40 glints](#what-a-bought-one-costs). Or made | steel, a grip, a haft | 1 h |
 | **Dirk** | Made | steel, antler or tusk for the grip | ½ h |
 | **Rapier** | Made, by a Maker | steel, flux, clay, biting water, brass, a grip | 2 h |
 | **Longsword** | Made, by a Maker | steel, flux, a grip, a haft | 2 h |
@@ -133,9 +133,9 @@ One evenly trained Fighter, alone, against the usual creatures one den at a time
 
 ## What a bought one costs
 
-**Decided by the creator, 25 December:** "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec." They gave no number.
+**Decided by the creator, 25 December:** "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec." Then, asked what the plain short sword should cost: **"40 glints".** The shop isn't built.
 
-*Proposed:* **short sword 40, rough axe 30, rough stave 20.** Not built, and waiting for the creator.
+*Proposed, not yet decided:* rough axe 30, rough stave 20.
 
 **What a newcomer earns,** alone with the dagger, never stopping but for the walk back to the well. `tests/purse.gd`, 30 dens each:
 
