@@ -1450,6 +1450,26 @@ It never lit the ground, because it is laid over the picture. What was too brigh
 
 **Guessed:** ten minutes of cold, eight metres, and whether anybody wants to pay that. **Nothing was tried on a Mac.**
 
+### The lagoon without a moon
+
+**Spoilers.** [What it is](teachers.md#the-way-over-the-lagoon) · [How it works](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both), steps 1 and 6 of the light
+
+**Change.** On a night without a way somebody’s own light shows the rocks, and carries them and whoever keeps close. Version 0.72.0 and protocol 62 on the branch, archive as before.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/lagoon.gd` | At new moon: one over and back in their own light, each step foreseen exactly; just as far as it reaches, with ten lessons and with sixty; a friend led over and back; a friend who falls behind, goes back, or is fetched; the light going out half way, of itself, by hand and with whoever signs out; the pool’s light, a torch, the day and a client’s word, none of which do it; under a moon as before; Seren’s line; what is drawn. In 70 seconds |
+| the same, over a delay | A friend 2.5 m behind and one at the very edge, at 0, 100 and 200 ms there and back: no correction at all |
+| `sh tools/rocks.sh` | A real server and two real clients in a minute. One tries it alone, is led over, and goes home in the dark. Out on the rocks they were off by 0 and 2 cm, on a bad line (`NETEM="90 30 0.03"`) by 8 and 4 |
+
+**Measured.** With nobody alight it takes the server less than a millionth of a second a tick, and with ten lights far away eight.
+
+**Where it still flickers.** Whoever runs ahead, along the very edge of a friend’s light, is off by a step or two now and then. So is whoever pushes against the water at the moment it is lit.
+
+**Results,** joined with 0.69.1. 55 suites, `life` among them, and `rocks.sh`, `moon.sh`, `shared.sh`, `ember.sh` and `online.sh`. All pass but `giving`, which expected two numbers where there are three now, was corrected and passes.
+
+**Looked at in a render** ([it](art/moonlight/led.jpg), software drawing, not the Mac). At first the rocks could be seen further off and not at their own feet, where the lit water outshone them. **Nothing of it was tried on a Mac.**
+
 ## A wisp's speed, and where you have walked
 
 **Can the land keep up with a wisp?** `tests/swift.gd` carries somebody through the whole solo game at a given speed and times each frame's own work. Linux, four cores, without drawing, 60 frames a second:
