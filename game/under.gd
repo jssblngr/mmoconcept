@@ -8,6 +8,7 @@ extends RefCounted
 const Face = preload("res://face.gd")
 const FOLDER := "res://art/painted/under/"
 const BAREFOOT := ["halfling_m","halfling_f","thoom_m","thoom_f"]   # On feet of the figure's own, whatever they own.
+const NEAR := .042         # How far from the neck a head takes on its colour, on somebody of 1.80 m.
 const PARTS := 60          # one garment's step in the picture of parts
 static var _cut := {}
 static var _seams := {}
@@ -42,7 +43,22 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 		head.mesh = shortened(body,face,head.get_meta("whole"),seat(skeleton,head.skin)) if off&1 else head.get_meta("whole")
 	var under: MeshInstance3D = skeleton.get_node_or_null("Under")
 	if under:
-		under.material_override = paint.call()
+		var skin: ShaderMaterial = paint.call()
+		under.material_override = skin
+		if made(body):
+			# The neck takes on the colour of this one face, up to where it meets it. There both are one colour.
+			var which := clampi(face-1,0,4)
+			var meets := vectors(seam(body).meets[which])
+			skin.set_shader_parameter("beside",vectors(seam(body).tones[which]))
+			skin.set_shader_parameter("told",1.0)
+			skin.set_shader_parameter("meets",meets)
+			if head and off&1:
+				var paint_ := Face.painted(head.material_override,"%s_%d" % [body,face])
+				head.material_override = paint_
+				paint_.set_shader_parameter("meets",meets)
+				paint_.set_shader_parameter("told",1.0)
+				for part in ["skin_was","own_skin"]:
+					skin.set_shader_parameter("face_"+part,paint_.get_shader_parameter(part))
 
 static func dress(skeleton: Skeleton3D,body: String,off: int):
 	var outfit: MeshInstance3D = skeleton.get_node("Outfit")
@@ -85,17 +101,26 @@ static func kept(key: Array) -> ArrayMesh:
 	return was.get_ref() if was else null
 
 # The line the neck meets a head along, every five degrees from the back round (tools/looks/under_neck.py):
-# line is how high, reach how far out a face ends there from the middle of the head, x and z, and hold how
-# much of it hangs on the head there, and not on the chest.
+# line is how high, reach how far out a face ends there from the middle of the head, x and z, hold how much of
+# it hangs on the head there, and not on the chest, and normal which way the skin faces. tones is every fifteen
+# degrees: how each of the five faces is coloured there, beside the middle one.
 static func seam(body: String) -> Dictionary:
 	if not _seams.has(body):
-		_seams[body] = JSON.parse_string(FileAccess.get_file_as_string(FOLDER+body+".json"))
+		var by: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FOLDER+body+".json"))
+		by.normal = vectors(by.normal)
+		_seams[body] = by
 	return _seams[body]
 
+static func vectors(list: Array) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for i in range(0,list.size(),3):
+		out.append(Vector3(list[i],list[i+1],list[i+2]))
+	return out
+
 # One of the lists above, read in a direction.
-static func round_it(list: Array,way: Vector2) -> float:
+static func round_it(list,way: Vector2):
 	var turn := fposmod(rad_to_deg(atan2(way.x,-way.y))/5.0+36.0,72.0)
-	return lerpf(list[int(turn)%72],list[(int(turn)+1)%72],turn-floorf(turn))
+	return lerp(list[int(turn)%72],list[(int(turn)+1)%72],turn-floorf(turn))
 
 # How far from where it was made a face stands on this skeleton: with the chest, and with the head. The faces were
 # made for the painted figures, whose head bone is up to 5 cm from the clothed figures'.
@@ -118,9 +143,12 @@ static func shortened(body: String,face: int,whole: ArrayMesh,seats: Array) -> A
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
 	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 	var each := bones.size()/at.size()
 	var left := PackedInt32Array()
 	var gone := PackedByteArray()
+	# Which way round from the middle a corner is (sine and cosine), and how far from the line: painted_face.gdshader.
+	var near := PackedColorArray()
 	# A face hangs on two bones, the chest first.
 	for i in at.size():
 		var held := 0.0
@@ -130,15 +158,24 @@ static func shortened(body: String,face: int,whole: ArrayMesh,seats: Array) -> A
 		var way := Vector2(at[i].x-by.x,at[i].z-by.z)
 		var far := maxf(way.length(),.001)
 		way /= far
-		var end := round_it(by.line,way)
+		var end: float = round_it(by.line,way)
 		var above: float = at[i].y-end
 		gone.append(1 if above<0.0 else 0)
 		# What hangs across it is drawn up to it, so that the head ends in one clean curve on the neck.
 		# Just above it a thinner throat comes out as far as the neck inside it.
 		if above<.02*by.size:
-			var rim := round_it(by.reach,way)-maxf(above-.007*by.size,0.0)*.8
-			far = rim if gone[i] else maxf(far,rim)
+			var reach: float = round_it(by.reach,way)
+			var rim := reach-maxf(above-.007*by.size,0.0)*.8
+			# And a jaw comes in to it on a slope, steeper and steeper, without a ledge.
+			var slope := above+maxf(above-.004*by.size,0.0)*8.0
+			# A throat that spreads downward to fill a collar faces out or up. A jaw faces down, and a chin is further out.
+			slope = lerpf(slope,minf(slope,maxf(above,0.0)*.6),smoothstep(-.8,-.45,normals[i].y)*(1.0-smoothstep(.020,.032,(far-reach)/by.size)))
+			far = rim if gone[i] else clampf(far,rim,maxf(rim,reach+slope))
 			at[i] = Vector3(by.x+way.x*far,maxf(at[i].y,end),by.z+way.y*far)
+			# Lit as the neck is where they meet.
+			normals[i] = normals[i].lerp(round_it(by.normal,way),1.0-smoothstep(.002*by.size,.018*by.size,above)).normalized()
+		var off := maxf(at[i].y-end,0.0)+maxf(far-float(round_it(by.reach,way)),0.0)*.8
+		near.append(Color(.5+.5*way.x,.5-.5*way.y,clampf(off/(NEAR*by.size),0.0,1.0)))
 		if gone[i]:
 			held = round_it(by.hold,way)
 			for n in each:
@@ -149,9 +186,11 @@ static func shortened(body: String,face: int,whole: ArrayMesh,seats: Array) -> A
 		if not (gone[index[i]] and gone[index[i+1]] and gone[index[i+2]]):
 			left.append_array(index.slice(i,i+3))
 	arrays[Mesh.ARRAY_VERTEX] = at
+	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_INDEX] = left
 	arrays[Mesh.ARRAY_BONES] = bones
 	arrays[Mesh.ARRAY_WEIGHTS] = weights
+	arrays[Mesh.ARRAY_COLOR] = near
 	var out := rebuilt(whole,arrays)
 	_cut[key] = weakref(out)
 	return out

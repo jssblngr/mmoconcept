@@ -398,6 +398,24 @@ static func plain(name: String,neck := "") -> Material:
 	_paints[[name,neck,"plain"]] = weakref(m)
 	return m
 
+# The same, by the shader that can fade it to a neck (under.gd). Any other is that already.
+static func painted(m: Material,name: String) -> ShaderMaterial:
+	if m is ShaderMaterial:
+		return m
+	var key := [name,"painted",m.albedo_texture]
+	var was := kept(key)
+	if was:
+		return was
+	var out := ShaderMaterial.new()
+	out.shader = load("res://art/painted_face.gdshader")
+	out.set_shader_parameter("picture",m.albedo_texture)
+	out.set_shader_parameter("relief",m.normal_texture)
+	out.set_shader_parameter("look",load(FACES+name+"_look.png"))
+	for part in ["skin","hair","eyes"]:
+		out.set_shader_parameter(part+"_was",colour(facts(name)[part]))
+	_paints[key] = weakref(out)
+	return out
+
 static func strands(name: String,ink) -> Material:
 	var key := [name,"hair",ink]
 	var m := kept(key)

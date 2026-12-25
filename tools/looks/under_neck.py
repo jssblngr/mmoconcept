@@ -220,34 +220,41 @@ def join(p, tris, corner, sheet, w, head, chest, arm, heads, pit, k):
     def mid(y):
         s = np.clip((np.asarray(y) - pit) / (chin - .03 * k - pit), 0, 1)
         return low[0] + (top[0] - low[0]) * s, low[1] + (top[1] - low[1]) * s
-    # How far out the anatomy is along the line, and how far it has to go.
-    q = np.einsum("kc,tcu->tku", np.random.default_rng(2).dirichlet((1, 1, 1), 30), p[tris[neck[tris].all(1)]]).reshape(-1, 3)
-    q = q[(q[:, 1] > pit - .06 * k) & (q[:, 1] < chin + .09 * k)]
-    turn, far = polar(q, mid)
-    mine = []
-    for a, y in zip(EVERY, line):
-        at = min(y, chin - .016 * k) if abs(a) < 70 else y
-        near = (abs((turn - a + 180) % 360 - 180) < 6) & (abs(q[:, 1] - at) < .006 * k)
-        mine.append(np.median(far[near]) if near.any() else np.nan)
-    ok = np.isfinite(mine)
-    mine = ndimage.gaussian_filter1d(np.interp(EVERY, EVERY[ok], np.array(mine)[ok]), 1, mode="nearest")
+    # How far out the anatomy is along the line, and how far it has to go. In front its own jaw begins there, so that is
+    # measured a little lower, and once more when it has moved.
+    some = tris[neck[tris].all(1) & (p[tris][..., 1].max(1) > pit - .05 * k) & (p[tris][..., 1].min(1) < chin + .09 * k)]
+    r_ = np.random.default_rng(2).dirichlet((1, 1, 1), 30)
+
+    def far_at(heights):
+        turn, far = polar(q := np.einsum("kc,tcu->tku", r_, p[some]).reshape(-1, 3), mid)
+        out = []
+        for a, y in zip(EVERY, heights):
+            near = (abs((turn - a + 180) % 360 - 180) < 6) & (abs(q[:, 1] - y) < .005 * k)
+            out.append(np.median(far[near]) if near.any() else np.nan)
+        ok = np.isfinite(out)
+        return ndimage.gaussian_filter1d(np.interp(EVERY, EVERY[ok], np.array(out)[ok]), 1, mode="nearest")
+    front = abs(EVERY) < 70
+    plain = max(chin - .036 * k, pit + .45 * (chin - pit))
+    mine = far_at(np.where(front, np.minimum(line, plain), line))
     # In front no thicker than painted: the jaw closes to it.
     spare = np.maximum(heads.out(EVERY, line, throat) - mine - .002 * k, 0) * smooth(105, 65, abs(EVERY))
     spare = ndimage.gaussian_filter1d((spare + spare[::-1]) / 2, 1.5, mode="nearest")
 
     def out(t, y):
         return heads.out(t, y, throat) - np.interp(t, EVERY, spare)
-    gap = out(EVERY, line) - mine
-    turn, far = polar(p, mid)
-    start = pit - .015 * k + .03 * k * smooth(90, 180, abs(turn))
-    s = smooth(0, 1, (p[:, 1] - start) / (L(turn) - .010 * k - start)) * smooth(.4, .1, arm) * smooth(.24 * k, .16 * k, far)
-    new = np.maximum(far + np.interp(turn, EVERY, gap) * s, 0)
+    low_ = lambda t: np.minimum(L(t) - .010 * k, plain + (chin + .002 * k - plain) * smooth(35, 90, abs(t)))
     p = p.copy()
-    p[:, 0] += np.sin(np.radians(turn)) * (new - far)
-    p[:, 2] -= np.cos(np.radians(turn)) * (new - far)
-    # Cut off straight through whatever triangles lie across: just under the line in front, and further round no higher than the
-    # chin, where the anatomy has no jaw or ears yet.
-    low_ = lambda t: np.minimum(L(t) - .010 * k, chin + .002 * k)
+    for turn_ in range(4):
+        gap = out(EVERY, line) - (mine if turn_ == 0 else far_at(low_(EVERY)))
+        if turn_:
+            gap = gap * smooth(100, 60, abs(EVERY))
+        turn, far = polar(p, mid)
+        start = pit - .015 * k + .03 * k * smooth(90, 180, abs(turn))
+        s = smooth(0, 1, (p[:, 1] - start) / (np.where(abs(turn) < 90, low_(turn), L(turn) - .010 * k) - start)) * smooth(.4, .1, arm) * smooth(.24 * k, .16 * k, far)
+        new = np.maximum(far + np.interp(turn, EVERY, gap) * s, 0)
+        p[:, 0] += np.sin(np.radians(turn)) * (new - far)
+        p[:, 2] -= np.cos(np.radians(turn)) * (new - far)
+    # Cut off straight through whatever triangles lie across, low enough that the anatomy has no jaw or ears yet.
     turn, far = polar(p, mid)
     over = np.where((arm < .5) & (far < .17 * k), p[:, 1] - low_(turn), -1)
     over = np.where(p[:, 1] > chin + .08 * k, 1, over)
@@ -320,10 +327,21 @@ def join(p, tris, corner, sheet, w, head, chest, arm, heads, pit, k):
     share = smooth(L(turn) - .075 * k, L(turn) - .020 * k, p[:, 1]) * smooth(.3, .05, arm) * smooth(.15 * k, .10 * k, far)
     w = hang(w, p[:, 1], share)
     new_w = hang(np.tile(w[rim[near_]], (rows, 1)), np.minimum(rings[:, 1], np.tile(L(t), rows)), np.repeat([.5, .85] + [1.] * (rows - 2), many))
-    # Where every face ends: on the line, a hair's breadth outside this skin.
+    # Which way this skin faces along the line, as if it did not turn in there: the heads are lit alike.
+    outer = ring_t[(ring_t < n + 3 * many).all(1)]
+    corners = np.concatenate([p[rim], rings])
+    m = np.cross(corners[outer[:, 1]] - corners[outer[:, 0]], corners[outer[:, 2]] - corners[outer[:, 0]])
+    lit = np.zeros_like(corners)
+    for i in range(3):
+        np.add.at(lit, outer[:, i], m)
+    lit = lit[n + 2 * many:n + 3 * many]
+    lit = ndimage.gaussian_filter1d(lit / np.linalg.norm(lit, axis=1)[:, None], 1.0, axis=0, mode="wrap")
+    lit /= np.linalg.norm(lit, axis=1)[:, None]
+    # Where every face ends: on the line, on this skin.
     around = np.arange(72) * 5. - 180
-    end = place(around, L(around), out(around, L(around)) + .0014 * k) - [heads.x, 0, heads.z]
-    seam = dict(line=L(around) + heads.low_by * heads_(L(around)), reach=np.hypot(end[:, 0], end[:, 2]), hold=heads_(L(around)), x=heads.x, z=heads.z)
+    end = place(around, L(around), out(around, L(around)) + .0006 * k) - [heads.x, 0, heads.z]
+    seam = dict(line=L(around) + heads.low_by * heads_(L(around)), reach=np.hypot(end[:, 0], end[:, 2]), hold=heads_(L(around)), x=heads.x, z=heads.z,
+                normal=np.stack([np.interp(around, np.r_[t, 180.], np.r_[lit[:, i], lit[0, i]]) for i in range(3)], 1), row=(2 * many, 3 * many), lit=lit)
     # Drawn as it is seen. The bone lowers a head that sits low, and all that hangs on it.
     p[:, 1] += heads.low_by * w[:, head] * (arm < .5)
     rings[:, 1] += heads.low_by * new_w[:, head]

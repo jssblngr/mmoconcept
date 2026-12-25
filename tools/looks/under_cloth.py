@@ -149,7 +149,7 @@ class Tailor:
         self.turn = np.arange(ROUND) * 2 * np.pi / ROUND
         q, T = fit.cloud(fit.p), fit.at_
         self.body = q[T["arm"] < .25]
-        self.chest = q[T["arm"] < .42]
+        self.chest = q[T["arm"] < .30]
         self.leg = [q[(T["leg"] > .3) & ((q[:, 0] < 0) == s)] for s in (True, False)]
 
     def skin(self, y, mid, leg=None, hull=False, wide=.008):
@@ -201,6 +201,9 @@ class Tailor:
         skin, _ = self.tube(low, high, None, mid, .0025 * k, 7, False, (.6, .8))
         for i in (0, -1):
             rows[i] += (skin[i] - rows[i]) * .35
+        # No wider than the painted chest, or its corners would stand out under the arms.
+        wide = P.half("trunk", np.minimum(rows[..., 1], P.at["split"] - .01 * k)) + .003 * k
+        rows[..., 0] = np.where(abs(rows[..., 0]) > wide, np.sign(rows[..., 0]) * np.maximum(wide, abs(inner[..., 0]) + .006 * k), rows[..., 0])
         piece = Piece()
         self.lined(piece, rows, inner)
         self.band_edges = low, high
