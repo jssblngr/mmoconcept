@@ -51,7 +51,7 @@ Until you go ashore you can change your mind. Use the other washroom, or put you
 
 If you were ashore before 0.60, your traveler has the first of the new faces. Alone, press N to sail in again and choose; whoever comes ashore that way is born to their people. Online, ask your host to put you back aboard.
 
-**Who your people are matters a little.** Playing alone it does since 0.81, and in shared worlds it will. A Knott can take more than a Halfling, and a Halfling is harder to hit. It shows most on the first days. The longer you play, the more you are what you have learned. The seven at breakfast tell you what their people are good at, and what they aren’t. Choose the one you like: there is no wrong one, and in good company nobody is a burden.
+**Who your people are matters a little.** Playing alone it does since 0.82, and in shared worlds it will. A Knott can take more than a Halfling, and a Halfling is harder to hit. It shows most on the first days. The longer you play, the more you are what you have learned. The seven at breakfast tell you what their people are good at, and what they aren’t. Choose the one you like: there is no wrong one, and in good company nobody is a burden.
 
 If your traveler was here before that, nothing about them changes. If you would like to be born to your people as well, or to another, ask Tarn at the pier whether you could sail with the Marigold again. You keep everything you have and know. She does it once.
 
@@ -259,6 +259,8 @@ Your friend hears the heartbeat too, softly. If it is you who hears it, somebody
 ### Lessons
 
 Find Bram in the training yard southeast of the font. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from its button at the lower right. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When a set runs out, new earnings go to waste until you start another set. Saved practice that did not fit stays available. A mastered set has taught you all it can. You can switch to materials you already carry or return to the named teacher for more.
+
+Playing alone, the ledger has a second page, **Where you lean**. It shows which way your training is taking you. It is for looking at and changes nothing. Ask people what they are, and what they tell you appears there.
 
 Bram also lends a heavy hilt. A hit with nearly full Balance lands a double blow. Every swing costs more Balance, even a miss. Return the fitting to Bram for your usual grip. Your clothes are up to you.
 

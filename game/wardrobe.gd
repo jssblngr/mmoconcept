@@ -140,7 +140,7 @@ static func choice(v: Dictionary) -> String:
 # Down the gangway: who they chose to be, for good, with what the captain gave
 # them. The same for everyone, whatever a client says happened on the way.
 # births: whether somebody who lands here is one of their people from now on
-# (0.81, peoples.json). It is a mark among their visits, and stays.
+# (0.82, peoples.json). It is a mark among their visits, and stays.
 func land(as_body: String,as_guise = null,births:=false) -> bool:
 	if voyage.is_empty() or not chosen(as_body):
 		return false
@@ -164,7 +164,7 @@ func land(as_body: String,as_guise = null,births:=false) -> bool:
 	return true
 
 # What they were born with, and who they were born to be is the body they have. {}
-# for everybody who landed before 0.81.
+# for everybody who landed before 0.82.
 func birth() -> Dictionary:
 	return Training.birth(visits,body,under)
 

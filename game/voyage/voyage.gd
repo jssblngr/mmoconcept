@@ -257,7 +257,7 @@ func show_self():
 	ship.hang_cloak(not hooded())
 	coast.hud.visible = armed() and not coast.surveying
 
-# They fight in the hold as whoever they have said they are (0.81), so that a
+# They fight in the hold as whoever they have said they are (0.82), so that a
 # Knott finds out here what a Knott is.
 func take_after(people_: String):
 	var p = fight.player

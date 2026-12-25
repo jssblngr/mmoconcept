@@ -1,12 +1,12 @@
-# The Clearing · POC 0.81.0
+# The Clearing · POC 0.82.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.81 · The peoples · 25 December
+## 0.82 · The peoples · 25 December
 
 **Creator direction.** "Build the peoples", after "Yes, I agree with that scaling." A people "should make a measurable difference, above all early", and after 1,000 ranks "that divide is almost impossible to notice". [Direction and choices](decisions.md#25-december--the-peoples)
 
-**On `claude/lore-spirit`, not yet on `main`.** Built and tested on Linux, not tried on a Mac. Version `0.81.0`, protocol 71, archive 25, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.**
+**On `claude/lore-spirit`, not yet on `main`.** Built and tested on Linux, not tried on a Mac. Version `0.82.0`, protocol 72, archive 25, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.**
 
 - **Newcomers in solo play are born to their people:** a Knott has nearly twice a Halfling's Health on the first day, and a Halfling is harder to hit.
 - **It fades by being outgrown.** Beside a Human a Halfling fights at 71% untrained, 89% with 50 ranks, 96% with 300, and level at 1,000. *Bots.* [All seven](peoples.md), with spoilers.
@@ -23,7 +23,33 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 *To judge:* does the Halfling feel nimble, or only weak? Is the Knott too easy? Was it plain before you chose what each people is good at? Would you want that in your shared world?
 
-[How it works](technical-architecture.md#081--born-to-a-people) · [Checks](playtesting.md#081--the-peoples)
+[How it works](technical-architecture.md#082--born-to-a-people) · [Checks](playtesting.md#082--the-peoples)
+
+## 0.81 · The chart in the ledger · 25 December
+
+**Creator direction.** "I want players to see where they lean, and where they could potentially go." [Direction and choices](decisions.md#25-december--the-chart-in-the-ledger)
+
+**On `main` since 25 December, solo play only, at the creator's word:** "merge to main". Protocol 71, archive 24 as in 0.80. The messages between client and server are as they were. Tested on Linux, not tried on a Mac. All the new words are drafts for the creator.
+
+![A newcomer, a Fighter who has heard of two classes, and a healer who has found them all](art/classes/chart.jpg)
+
+![Orla's lessons, and Hale once he has been asked](art/classes/lessons.jpg)
+
+- **The ledger has a second page, "Where you lean":** Earth green, the Sun gold, a clear moon behind its fog, and you.
+- **Classes appear as people tell you about them.** Varn (Fighter), Tovin (Healer), Hale (Anchor), Brunna (Mauler), Hesk (Lifecaller), Oda (Beacon) and Mab (Wayfarer) can each be asked. Those who won't teach you yet won't say.
+- **A small triangle beside each lesson:** the dot is the lesson, the ring is you.
+- **Orla and Tovin** notice where you lean.
+
+**Mac playtest route (5 minutes, solo).**
+1. Pull `main`, let the import finish and press **F5**.
+2. Press **L**, then "Where you lean".
+3. Ask Hale in the Fighter's Yard "What do they call somebody like you?" Look at his name, then at the ledger again.
+4. Speak to Orla and Tovin, twice each.
+5. For the fog, look at it, close the ledger, press **Shift+F3** (it lends you what ten lessons on the hill would bring) and look again. Press it once more to give it back.
+
+*To judge:* does the marker stand where you feel you are? Can you read the small triangles at your screen's size? Does the moon make you curious, or does the fog look like something unfinished? Do the icons say what the classes are?
+
+[Checks](playtesting.md#081--the-chart-in-the-ledger)
 
 ## 0.80 · Mab, and a Fighter's ember · 25 December
 

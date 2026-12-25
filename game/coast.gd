@@ -2309,9 +2309,11 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births()}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births(),
+		# The chart in the ledger (lean.gd) is on trial, and only here.
+		"chart":net==null}
 
-# Whether whoever lands here is born to their people (0.81, peoples.json).
+# Whether whoever lands here is born to their people (0.82, peoples.json).
 func births() -> bool:
 	return not net or Wardrobe.Training.ABROAD
 

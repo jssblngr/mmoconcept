@@ -1,8 +1,8 @@
-# The peoples · creator's spoiler page (0.81)
+# The peoples · creator's spoiler page (0.82)
 
 **Spoilers.** What it means to be born a Knott or a Halfling, with the numbers. Players hear it in words, from the seven aboard the Marigold, before they choose.
 
-The numbers live in [peoples.json](../game/data/peoples.json), the seven answers in [voyage.json](../game/data/voyage.json) (`good`). [Decided by the creator](decisions.md#25-december--the-peoples). [How it is built](technical-architecture.md#081--born-to-a-people).
+The numbers live in [peoples.json](../game/data/peoples.json), the seven answers in [voyage.json](../game/data/voyage.json) (`good`). [Decided by the creator](decisions.md#25-december--the-peoples). [How it is built](technical-architecture.md#082--born-to-a-people).
 
 ## The rule
 
@@ -72,6 +72,38 @@ Fighting alone, ranks spread evenly, beside a Human with the same training. *Thr
 
 **The one thing that doesn't close is what somebody never trains.** A Halfling who heals for a year and never touches Force still swings like a Halfling on the first day.
 
-COMPANY_HERE
+## In company
 
-EVENING_HERE
+Two Fighters born with nothing and one of these. How often all came home, of 36 tries. *One time in twelve either way is chance.*
+
+| | As the Healer, four holt hounds, 20 ranks each | As the Healer, three black bristlebacks, 60 | As the third Fighter, the hounds |
+| --- | ---: | ---: | ---: |
+| *Born with nothing* | 72% | 31% | 64% |
+| Human | 78% | 42% | 64% |
+| Halfling | 69% | 22% | 50% |
+| Dwarf | 72% | 31% | 64% |
+| Alder | 81% | **53%** | 50% |
+| Knott | 67% | 33% | 61% |
+| Minou | 72% | 19% | 50% |
+| Frosk | 72% | **47%** | 56% |
+
+**No people is a burden to a group,** and an Alder or a Frosk makes the better Healer in a hard fight.
+
+## The first evenings, alone
+
+Minutes of hunting until so many ranks. *Bots, one run each. A second run for somebody born with nothing was three minutes off at 60 ranks.*
+
+| | Healer, 20 ranks | 40 | 60 | Fighter, 20 ranks | 40 | 60 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| *Born with nothing* | 24 | 69 | 154 | 38 | 93 | 161 |
+| Human | 24 | 67 | 150 | 35 | 86 | 147 |
+| Halfling | 25 | 70 | 159 | 39 | 105 | 179 |
+| Dwarf | 24 | 68 | 151 | 31 | 77 | 134 |
+| Alder | 24 | 69 | 147 | 39 | 102 | 176 |
+| Knott | 23 | 66 | 146 | **23** | **62** | **115** |
+| Minou | 25 | 70 | 158 | 38 | 102 | 169 |
+| Frosk | 25 | 70 | 157 | 38 | 102 | 173 |
+
+- **For a Healer alone it hardly matters** which people they are. They mend themselves cheaply, and choose what they hunt.
+- **For a Fighter alone it does.** A Knott reaches 60 ranks in two thirds of a Halfling's time. That is the largest difference anywhere here, and the first thing to look at if it feels unfair. Four ranks less of Force and more of something else would be the smallest change.
+- **By the hour it is gone later:** at 1,000 ranks nobody fights more than three in a hundred better or worse than a Human.

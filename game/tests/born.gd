@@ -1,4 +1,4 @@
-# The peoples (0.81, peoples.json, training.gd birth). What somebody is born with
+# The peoples (0.82, peoples.json, training.gd birth). What somebody is born with
 # and what it never touches, a blow with nothing behind it, the gangway in solo
 # play and on a server, saves from before, and Tarn's one more crossing.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/born.gd
@@ -229,7 +229,7 @@ func saves():
 	# A mark in a save from before is no mark.
 	var old: Dictionary = reread(JSON.parse_string(FileAccess.get_file_as_string("user://born-zo.json"))).record()
 	old.version = 24
-	check(reread(old).birth().is_empty() and near(reread(old).fight.player.vitality,100),"nobody could be born before 0.81")
+	check(reread(old).birth().is_empty() and near(reread(old).fight.player.vitality,100),"nobody could be born before 0.82")
 	# Travellers of the 0.62 game, in the body of every people.
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/saves_062.json"))
 	var read := 0

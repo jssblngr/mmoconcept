@@ -1,4 +1,4 @@
-# The peoples in shared play (0.81): a real server and two real clients
+# The peoples in shared play (0.82): a real server and two real clients
 # (tools/born.sh), with births turned on. Mara lands as a Halfling and is one. Then
 # the server makes her somebody from before, and she asks Tarn for one more
 # crossing: out of the world, aboard, in port, and ashore again as a Knott with all

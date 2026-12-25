@@ -14,6 +14,8 @@ const Coal = preload("res://coal.gd")
 const Neighbors = preload("res://neighbors.gd")
 const Haul = preload("res://haul.gd")
 const Named = preload("res://named.gd")
+const Lean = preload("res://lean.gd")
+const Chart = preload("res://chart.gd")
 const Traveler = preload("res://traveler.gd")
 const WIDE := 440.0
 const LEFT := 16.0
@@ -32,6 +34,7 @@ var ask_page := 0
 var offers := []
 var dearer := 0         # what is asked on top, just now (services.gd)
 var hover := Vector2.ZERO
+var curious := ""        # what they can be asked about their class (lean.gd)
 var book
 # Goods they brought to sell, in the order shown. A kind stays listed once
 # sold out, so nothing slides under the pointer.
@@ -112,6 +115,7 @@ func begin(id,profile,context:={}):
 	stall = []
 	offers = []
 	dearer = 0
+	curious = ""
 	# Online the server answers the greeting (shared.gd update_record).
 	message = "…"
 	if not book.viewing:
@@ -119,6 +123,8 @@ func begin(id,profile,context:={}):
 		message = greeting.message
 		offers = greeting.offers
 		dearer = greeting.dearer
+		if Services.allowed(book,id,context):
+			curious = Lean.question(id)
 	question.visible = asking
 	question.clear()
 	sit(id)
@@ -268,6 +274,8 @@ func groups() -> Array:
 			out.append(["Nib buys trade goods. You have none to sell yet.",[]])
 	for topic in person.topics:
 		asks.append(row("plain",topic,topic))
+	if curious:
+		asks.append(row("plain",curious,curious))
 	if Haul.PLAN.asked.has(speaker):
 		asks.append(row("plain",Haul.PLAN.asked.question,Haul.PLAN.asked.question))
 	if asks:
@@ -331,7 +339,10 @@ func _draw():
 	speech()
 	var y := TOP
 	for group in groups():
-		caption(group[0],LEFT+2,y+15,ROW-2-(78 if group.size()>2 and group[2] else 0))
+		var key := 126.0 if group[1].any(func(r): return leans(r)) else 0.0
+		caption(group[0],LEFT+2,y+15,ROW-2-key-(78 if group.size()>2 and group[2] else 0))
+		if key:
+			legend(Vector2(LEFT+ROW-key+10,y+11))
 		if group.size()>2 and group[2]:
 			var more := Rect2(LEFT+ROW-68,y-2,68,24)
 			choices[more] = group[2]
@@ -359,7 +370,15 @@ func header():
 	draw_circle(seat.get_center()+Vector2(0,4),34,Color("e9ad4614"))
 	draw_texture_rect(glass.get_texture(),seat.grow(-1),false)
 	words(parts[0],Vector2(114,42),230,25,GOLD)
-	words(parts[1] if parts.size()>1 else "",Vector2(114,64),300,15,MUTED)
+	var trade := parts[1] if parts.size()>1 else ""
+	words(trade,Vector2(114,64),300,15,MUTED)
+	# What they are, once somebody has been told (lean.gd).
+	var kind := Lean.stands_for(book,speaker) if Lean.here(book) else ""
+	if kind and not Lean.DATA.classes[kind].name in trade:
+		var about: Dictionary = Lean.DATA.classes[kind]
+		var from := 114+measure(trade,15)+12
+		Chart.emboss(self,about,Vector2(from+9,59),9)
+		words(about.name,Vector2(from+24,64),WIDE-LEFT-from-24,15,Chart.tint(about.spot).lightened(.25))
 	glyph("glints",Vector2(123,83),16,GOLD)
 	words(Services.glints(book.glints)+" in your purse",Vector2(136,88),200,13,PAPER)
 	var close := Rect2(WIDE-42,12,30,30)
@@ -397,9 +416,27 @@ func line(r: Dictionary,rect: Rect2):
 	glyph(r.art,Vector2(LEFT+44,middle),22 if r.kind!="plain" else 19,GOLD if r.kind!="plain" else MUTED)
 	var closed: bool = r.aside in ["Nothing more","Mastered"]
 	words(r.label,Vector2(LEFT+66,middle+6),ROW-76,16,MUTED if closed else PAPER)
+	var until := LEFT+ROW-12
+	if leans(r):
+		Chart.small(self,Vector2(rect.end.x-27,middle),34,Lean.place(r.key),Lean.spot(book.lessons))
+		until -= 42
 	if r.aside:
 		var from := LEFT+66+measure(r.label,16)+14
-		words(r.aside,Vector2(from,middle+5),LEFT+ROW-12-from,13,GOLD if vow or r.aside=="Renew materials" else MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
+		var points := 13
+		while points>11 and measure(r.aside,points)>until-from:
+			points -= 1
+		words(r.aside,Vector2(from,middle+5),until-from,points,GOLD if vow or r.aside=="Renew materials" else MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
+
+# Whether a small chart stands beside it: every lesson, in solo play, but for those
+# of somebody who would rather it weren’t known.
+func leans(r: Dictionary) -> bool:
+	return r.kind=="lesson" and r.key!="hilt" and Lean.here(book) and not book.Training.COURSES[speaker].requires.has("moonlit")
+
+func legend(from: Vector2):
+	draw_circle(from,3.2,Chart.SUN)
+	words("lesson",from+Vector2(8,4),50,12,MUTED)
+	draw_arc(from+Vector2(62,0),4,0,TAU,24,PAPER,1.5,true)
+	words("you",from+Vector2(71,4),40,12,MUTED)
 
 func ware(r: Dictionary,rect: Rect2):
 	var sack: bool = Wardrobe.BAGS.has(r.key)

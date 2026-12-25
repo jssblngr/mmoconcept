@@ -163,7 +163,7 @@ class Hearth extends "res://tests/party.gd":
 				g.book.visits.append(preload("res://coal.gd").LIT)
 			g.book.stone = g.book.has_ember()
 			if party[i].size()>3 and party[i][3]:
-				# Born to a people (0.81).
+				# Born to a people (0.82).
 				g.book.body = party[i][3]+"_f"
 				g.book.visits.append(Training.BORN)
 			for skill in party[i][1]:

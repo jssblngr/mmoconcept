@@ -602,7 +602,7 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
 
-## 0.81 · Born to a people
+## 0.82 · Born to a people
 
 - **Where it lies.** `training.gd` `apply(p, role, xp, born)` puts born ranks on top of the effective ones (`with_birth`), after Fitness and the blends, and nowhere else. `hand`, `standing`, `turned` and `bright` still go by what was learned. `lean` is `mellow` that runs on below nothing.
 - **Who has one.** The word `born` among a traveller's `visits`, set by `land()` in wardrobe.gd where there are births. `Training.birth(visits, body, under)` gives what it means, for the record and for the archive, which has to know that a Frosk holds more Spirit than their lessons say. Without the word it is `{}`, and `apply` gives what it always gave.

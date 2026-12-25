@@ -1,4 +1,4 @@
-# How the seven peoples fare (0.81), in the game's own code. Measures, and passes or
+# How the seven peoples fare (0.82), in the game's own code. Measures, and passes or
 # fails nothing (tests/born.gd does). The tables in docs/peoples.md are made with it.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/peoples.gd -- first zo
 # first     a newcomer's body, and their first fights

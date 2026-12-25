@@ -181,7 +181,7 @@ func valid(d,items,subjects) -> bool:
 			return false
 		# A number read back from JSON can come out a hair larger than it was
 		# written, and a rested Healer is exactly full (wardrobe.gd clamps it).
-		# Somebody may be born with more, or with less (0.81).
+		# Somebody may be born with more, or with less (0.82).
 		var born: Dictionary = Training.birth(d.visits,d.get("body"),d.get("under","")) if d.version>=25 else {}
 		var maximum := (maxf(Training.spirit_max(d.lessons),Training.spirit_max(d.lessons,born)) if d.version>=6 else 100.0)+.001
 		if not number(c.get("spirit"),0,maximum) or not number(c.get("pulse"),0,.85) or not number(c.get("quiet"),0,3) or not number(c.get("blow")):

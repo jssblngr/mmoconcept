@@ -789,7 +789,7 @@ func context(g: Guest) -> Dictionary:
 			near += 1
 	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today(),"glass":glass.outlook(),"coach":coach.report(),"births":births()}
 
-# Whether whoever lands here is born to their people (0.81).
+# Whether whoever lands here is born to their people (0.82).
 static func births() -> bool:
 	return Wardrobe.Training.ABROAD
 
