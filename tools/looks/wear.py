@@ -119,6 +119,8 @@ class Base:
         self.n = normals(self.p, self.tris)
         self.skin = Surface(self.p, self.tris, self.n)
         self.tree = cKDTree(self.p)
+        self.off = np.nonzero(self.arm < .5)[0]                # All but the arms: beside a hand the nearest of the body are only fingers.
+        self.off_tree = cKDTree(self.p[self.off])
 
 
 @lru_cache(None)
@@ -549,6 +551,10 @@ def moved(g, body):
     for a in range(0, len(own), 1500):
         q, qa, r, hang = own[a:a + 1500, :3], own[a:a + 1500, 3], own[a:a + 1500, 4], own[a:a + 1500, 5]
         far, i = b.tree.query(q, k=many)
+        alone = np.nonzero(qa < .02)[0]
+        if len(alone):
+            far[alone], j = b.off_tree.query(q[alone], k=many)
+            i[alone] = b.off[j]
         r = np.maximum(r, far[:, 0] * .6)                  # Something far out goes by more of what it is round.
         w = np.exp(-.5 * (far / r[:, None]) ** 2) + 1e-9 * np.exp(-far / .02)
         w = w * np.exp(-((b.arm[i] - qa[:, None]) / .28) ** 2)
