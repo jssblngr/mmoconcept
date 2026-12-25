@@ -41,6 +41,7 @@ const RANKS := {
 	"Solace":["heal_self","heal_self_limit"],
 	"Fitness":["physical"],
 	"Vanguard":["physical"],
+	"Kindling":["Flow","Mending","Solace"],
 	"Stewardship":["Spirit","Flow","Mending","Endurance"],
 	# 0.40 (training.gd apply, care.gd, encounter.gd, world.gd, motion.gd)
 	"Reach":["reach","reach_limit"],
@@ -938,19 +939,20 @@ static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Di
 	var known := section(residents,"residents")
 	var places := section(names,"places")
 	var pool: Dictionary = c.group(source,"pool","the file")
-	c.only(pool,["keeper","beside","reach","near","waits","brightens","spoils","given","scolds"],"pool")
+	c.only(pool,["keeper","beside","reach","near","dark","waits","climbs","spoils","given","scolds"],"pool")
 	var out := {"pool":{"keeper":c.text(pool,"keeper","pool"),"beside":[0.0,0.0]},"gift":{}}
 	if residents is Dictionary and not known.has(out.pool.keeper):
 		c.say('pool: there is no resident "%s" in residents.json.%s' % [out.pool.keeper,c.guess(out.pool.keeper,known.keys())])
 	var beside := c.numbers(pool,"beside",2,"pool")
 	if beside:
 		out.pool.beside = beside
-	for key in ["reach","near","waits","brightens","spoils"]:
+	for key in ["reach","near","waits","climbs","spoils"]:
 		out.pool[key] = c.number(pool,key,"pool",.1)
+	out.pool["dark"] = c.number(pool,"dark","pool",.01,1)
 	for key in ["given","scolds"]:
 		out.pool[key] = c.fill(c.text(pool,key,"pool"),places,"pool")
-	if out.pool.brightens>=out.pool.waits:
-		c.say('pool: "brightens" should be less than "waits": the blue has to climb as well.')
+	if out.pool.climbs>=out.pool.waits:
+		c.say('pool: "climbs" should be less than "waits": the blue needs time to climb.')
 	if out.pool.near<out.pool.spoils+4:
 		c.say('pool: "near" should be at least four metres more than "spoils", or somebody running up with a torch is seen too late.')
 	var way: Dictionary = c.group(source,"way","the file")
@@ -1008,14 +1010,27 @@ static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","standing","helping","mending","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","standing","helping","titles","spirit","mending","giving","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
 	out["fitness_cap"] = c.whole(source,"fitness_cap","the file",1)
 	out["standing"] = build_standing(c,source)
 	out["helping"] = build_helping(c,source)
+	out["titles"] = c.texts(source,"titles","the file")
+	for skill in out.titles:
+		if skill not in RANKS:
+			c.say('titles: "%s" is not a skill.%s' % [skill,c.guess(skill,RANKS.keys())])
+		if digits.search(out.titles[skill]) or out.titles[skill].length()<3 or out.titles[skill].length()>14:
+			c.say('titles: "%s" should be a word of 3 to 14 letters.' % skill)
+	var spirit: Dictionary = c.group(source,"spirit","the file")
+	c.only(spirit,["about","returns","waits"],"spirit")
+	out["spirit"] = {
+		"returns":c.number(spirit,"returns","spirit",0.0,100.0),
+		"waits":c.number(spirit,"waits","spirit",0.0,3.0),
+	}
 	out["mending"] = build_mending(c,source)
+	out["giving"] = build_giving(c,source)
 	out["landing"] = build_landing(c,source)
 	out["raising"] = build_raising(c,source)
 	out["untraining"] = build_untraining(c,source,known)
@@ -1206,18 +1221,38 @@ static func build_helping(c: Checker,source: Dictionary) -> Dictionary:
 			c.say('helping: "%s" should not show numbers.' % key)
 	return out
 
-# Mending once the creature has fallen (world.gd credit_sores).
+# How a new Healer mends (care.gd), and what mending teaches once the creature
+# has fallen (world.gd credit_sores).
 static func build_mending(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"mending","the file")
 	var where := "mending"
-	c.only(d,["about","after","within","learned"],where)
+	c.only(d,["about","first","spends","cheapest","after","within","learned"],where)
 	var out := {}
+	out.first = c.number(d,"first",where,0.1,100.0)
+	out.spends = c.number(d,"spends",where,0.0,100.0)
+	out.cheapest = c.number(d,"cheapest",where,0.1,100.0)
 	# As much as in the fight, or more, and leaving friends hurt would pay.
 	out.after = c.number(d,"after",where,0.0,0.9)
 	out.within = c.number(d,"within",where,0.0,600.0)
 	out.learned = c.text(d,"learned",where)
 	if digits.search(out.learned):
 		c.say('mending: "learned" should not show numbers.')
+	return out
+
+# A Healer who goes on with their own Health (0.68, care.gd).
+static func build_giving(c: Checker,source: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"giving","the file")
+	c.only(d,["about","least","cost","beat","pale","spent","yours"],"giving")
+	var out := {}
+	out.least = c.number(d,"least","giving",0.1,100.0)
+	# At one for one or less, Health would only be a second Spirit.
+	out.cost = c.number(d,"cost","giving",1.0,100.0)
+	out.beat = c.number(d,"beat","giving",0.5,100.0)
+	out.pale = c.number(d,"pale","giving",0.0,1.0)
+	for key in ["spent","yours"]:
+		out[key] = c.text(d,key,"giving")
+		if digits.search(out[key]):
+			c.say('giving: "%s" should not show numbers.' % key)
 	return out
 
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).

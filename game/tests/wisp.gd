@@ -244,6 +244,29 @@ func sent():
 		act(a,"wisp","","on")
 		same += int(a.light.number==n)
 	check(same<5,"another number each time")
+	# Raised by a Healer out of Spirit, with their own Health (0.68).
+	raised(a)
+	fall(a,10)
+	act(a,"wisp","","on")
+	a.light.point = TOWN+Vector2(20,0)
+	b.book.profession = "Healer"
+	b.book.stone = true
+	b.book.apply_training()
+	b.fight.player.health = b.fight.player.vitality
+	b.fight.player.spirit = 0
+	b.fight.motion.point = a.fight.motion.point+Vector2(-.82,0)
+	b.fight.player.quiet = 3
+	for press in [120,0,120]:
+		for i in maxi(press,6):
+			w.steer(b,b.sequence+1,Vector2.RIGHT,press>0)
+			w.step()
+		if a.fight.player.health>0: break
+	check(a.fight.player.health>0 and b.fight.player.health<b.fight.player.vitality-10,"a Healer without Spirit raises them with their own Health")
+	check(a.light==null and w.adrift.is_empty(),"which calls the light back like any other raise")
+	b.book.profession = ""
+	b.book.stone = false
+	b.book.apply_training()
+	b.fight.player.health = b.fight.player.vitality
 	raised(a)
 	w.drops.clear()
 	# Beasts.

@@ -22,12 +22,12 @@ const BUILDS := [
 	["Healer, Fitness 2 and Renewal 5","",{"Fitness":2,"Renewal":5},"Renewal"],
 	["At 0.38's old cap, Fitness 7 and Vanguard 7","",{"Fitness":7,"Vanguard":7},"Vanguard"],
 	# 0.40: wide builds across the new teachers.
-	["Healer, five ranks in each of ten healing skills","",{"Spirit":5,"Flow":5,"Mending":5,"Solace":5,"Stewardship":5,"Reach":5,"Surge":5,"Circle":5,"Raising":5,"Wellspring":5},"Spirit"],
+	["Healer, five ranks in each of nine healing skills","",{"Kindling":5,"Mending":5,"Solace":5,"Stewardship":5,"Reach":5,"Surge":5,"Circle":5,"Raising":5,"Wellspring":5},"Kindling"],
 	["Fighter, Fitness 5, Vanguard 3, Challenge 3 and Fury 2","",{"Fitness":5,"Vanguard":3,"Challenge":3,"Fury":2},"Fury"],
 	["Wanderer, Fitness 3, Pathfinding 4 and Tidewalking 4","",{"Fitness":3,"Pathfinding":4,"Tidewalking":4},"Tidewalking"],
 	# 0.48: a hundred, three hundred and a thousand ranks.
 	["Fighter of a hundred ranks","",{"Fitness":7,"Endurance":16,"Poise":15,"Footwork":15,"Dodge":15,"Aim":8,"Force":15,"Vanguard":9},"Force"],
-	["Healer of a hundred ranks","",{"Fitness":7,"Endurance":14,"Spirit":14,"Flow":14,"Mending":14,"Solace":10,"Stewardship":14,"Raising":10,"Reach":3},"Mending"],
+	["Healer of a hundred ranks","",{"Fitness":7,"Endurance":14,"Kindling":28,"Mending":14,"Solace":10,"Stewardship":14,"Raising":10,"Reach":3},"Mending"],
 	["Fighter of three hundred","",{"Fitness":7,"Endurance":42,"Poise":42,"Footwork":42,"Dodge":42,"Aim":20,"Force":42,"Vanguard":42,"Tidewalking":21},"Force"],
 	["Fighter of a thousand","",{"Fitness":7,"Endurance":140,"Poise":140,"Footwork":140,"Dodge":140,"Aim":70,"Force":140,"Vanguard":140,"Tidewalking":83},"Force"],
 ]

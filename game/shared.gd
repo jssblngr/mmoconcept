@@ -610,8 +610,8 @@ func snapshot(frame: Array):
 		return
 	var row = frame[1][who]
 	timeout = 6
-	if coast.drift and row.size()>37:
-		coast.drift.earthy = row[37]
+	if coast.drift and row.size()>39:
+		coast.drift.earthy = row[39]
 	if not online:
 		online = true
 		previous = f.motion.point

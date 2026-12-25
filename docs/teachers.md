@@ -13,7 +13,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Bram**, road guard (since 0.36) | Brassring, south of the font | everyone | 7 | Fitness, Renewal | Fitness 7 | nothing |
 | **Kest**, Fighter drills (0.36) | west of Bram | Fighters | 5 | Poise, Footwork, Dodge | — | nothing |
 | **Orla**, Fighter captain (0.36) | west of Bram | Fighters | 6 | Aim, Force, Endurance, Vanguard | — | nothing |
-| **Ena**, Healer reserves (0.36) | east of Bram, by the spring | Healers | 8 | Spirit, Flow, Endurance | — | nothing |
+| **Ena**, Healer’s breath (0.36) | east of Bram, by the spring | Healers | 8 | Kindling, Endurance | — | nothing |
 | **Tovin**, Healer practice (0.36) | east of Bram, the hospice | Healers | 9 | Mending, Solace, Stewardship | — | nothing |
 | **Maud**, bonesetter | Bellward, tile 4_10 | Healers | 6 | Reach, Surge | — | nothing |
 | **Hale**, drillmaster | Threadmarket, tile 4_8 | Fighters | 5 | Challenge | — | nothing |
@@ -45,6 +45,7 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 
 | Skill | Teacher | What it does on the server | Numbers |
 |---|---|---|---|
+| **Kindling** (working name, 0.68) | Ena | A blend, and the first lesson for a Healer: Spirit comes back much sooner, with a little Mending and Solace. It replaced Spirit and Flow. The name players see is one line in teachers.json, `titles`. | per rank: 6 Flow, 0.4 Mending, 0.2 Solace |
 | **Reach** | Maud | A Healer's touch carries further than arm's length, for healing and raising. | +0.1 m per rank, at most +1.2 m |
 | **Surge** | Maud | Heals someone below 40% Health much faster, at a higher Spirit price per point healed. | +15% speed per rank (at most +200%), Spirit per point × (1 + 0.6) |
 | **Circle** | Oda | Others close beside your patient who are hurt get part of each moment's healing, paid only in Spirit (no support credit). | radius 1.6 m + 0.15 per rank (at most 3.2 m); share 20% + 4% per rank (at most 60%) |
@@ -56,9 +57,9 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 | **Houndlore** | Grell | Evade hounds more often and land more double blows on them. | evasion +1.2% per rank (at most 10%); double blow +5% per rank (at most 40%) |
 | **Tidewalking** | Seren | A blend: Balance recovery, Health recovery, a little Health, a little Pathfinding. | per rank: 0.4 Footwork, 0.3 Renewal, 0.3 Endurance, 0.25 Pathfinding |
 
-**Overlaps, on purpose.** Spirit comes from Ena (Spirit, Flow), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
+**Overlaps, on purpose.** Spirit comes back sooner through Ena (Kindling), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Since 0.68 nobody teaches the size of the pool by itself. Only those last two still add a little to it. Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
 
-**Combat standing weights** (hidden, 0.48): Fury 1; Tidewalking and Houndlore 0.6; Wellspring 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
+**Combat standing weights** (hidden, 0.48): Fury 1; Tidewalking and Houndlore 0.6; Wellspring and Kindling 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
 
 ## How am I doing?
 
@@ -193,7 +194,7 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 **The biggest secret in the game so far. No page a player reads may give it away:** not What’s new, not the guide, no hint, no tooltip, no line in the log that explains. The way in has been in the game all along. At night Pip says: “Oh, you should see it from inside the pool. Don’t get in the pool.”
 
-**So get in the pool.** At night, with nothing burning in your hands, and stand still. After about twenty breaths the eggs are bright, then the blue climbs up you from the knees, and you walk out with moonlight on you.
+**So get in the pool.** At night, with nothing burning in your hands, and stand still. The eggs wake at once. After six seconds the blue begins at your feet, and both rise together until it is over your head and a wide ring runs out over the water and the grass. Then you walk out with moonlight on you.
 
 | | |
 | --- | --- |
@@ -203,13 +204,19 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 | What it takes | Exactly |
 | --- | --- |
-| Night | from the hour Pip begins to say that line until first light, 21 to 5 |
+| Night | as soon as it is really dark, about half past eight, until about five in the morning. Pip says that line in the same hours |
 | A moon | any night but those of the new moon, which are three and a half of twenty-eight. It needn’t have risen, but without it nobody new gets over the water |
-| In the water | within 1.3 m of the middle |
+| In the water | anywhere in it, up to the rim |
 | Empty hands | no torch, no ember, not even a dark one. In the satchel they don’t matter |
-| Standing still | 60 seconds: 34 in which only the eggs brighten, 26 in which the blue climbs. A step to the side costs six of them |
-| Nobody’s light close by | a torch or a burning ember within 9 m makes it sink again. The lantern beside the pool doesn’t, nor does the same light on somebody else. So two can stand in it together |
+| Standing still | 40 seconds. Shifting your feet only holds it up. Walking out lets it sink, twice as fast as it came |
+| Nobody’s light close by | a torch or a burning ember within 9 m makes it sink as well. The lantern beside the pool doesn’t, nor does the same light on somebody else. So two can stand in it together |
 | None of it left on you | once it has worn off, get in again, as often as you like |
+
+**It answers when it can’t.** Whoever stands still in it on such a night with a torch or an ember in hand, or beside somebody else’s, sees the eggs come up part of the way after three seconds and shrink back, every seven seconds. No words. By day and at new moon nothing happens, and nothing beside the water. *After the creator’s first tries, on 24 December: they knew the secret, stood in the pool, and saw nothing at all. And then: “I do see the stones glow, but my character certainly doesn’t.” Until then the blue only began once the stones were as bright as they get.*
+
+| | |
+| --- | --- |
+| ![Every five seconds, and the ring at the end](art/moonlight/climbing.jpg) | ![It would like to, and doesn’t dare](art/moonlight/try.jpg) |
 
 **What it gives.** A light of your own for 2 minutes that takes no hand. It reaches 9 m, where a torch reaches 12.5, and everybody near sees by it. For the last 15 seconds it sinks back down. Every step leaves a ring in the grass, as on water. It costs nothing.
 - **The log says one thing:** “It’s cold, and it isn’t yours.”
@@ -227,10 +234,10 @@ Solo, about five minutes.
 
 1. Press **F9** and choose Moonpool Basin. Walk north to the water. By day there is nothing there.
 2. Press **T**, an hour at a time, until it is night. If the log says “New moon” or a crescent, press **Y** until it says “Full moon”. Look at the water, and walk over.
-3. Follow the lanterns up the hill to Pip. Put your torch out (**F**) or your ember away, step into the pool and stand still for a minute.
+3. Follow the lanterns up the hill to Pip. Put your torch out (**F**) or your ember away, step into the pool and stand still for forty seconds. Then try it with a torch in your hand.
 4. Walk down the hill and back over the water. Light a torch on the way, put it out again, and compare. When the light has gone, get in once more.
 5. Talk to Pip. Then press **T** until morning and wade home.
 
-**To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Is a minute too long, are two minutes of light too short? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
+**To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Are forty seconds too long, are two minutes of light too short? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
 
 **Solo testing.** F10 in solo play leaves a development helper standing where you are; F10 again beside them sends them away. They can stand at the lighthouse’s glass and count as company for Oda. It never works online.

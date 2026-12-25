@@ -2,7 +2,8 @@
 # clients (tools/ember.sh). Mara stands in the hall with a coal that is awake,
 # Thorn is up at the glass. Each goes only by what their own client is told.
 # Then both are Healers, Mara goes home the hard way, and Thorn lights her
-# ember from theirs.
+# ember from theirs. Last (0.68), Mara runs out of Spirit beside Thorn, who is
+# hurt, lets go, presses again and gives of herself.
 extends SceneTree
 
 const Coal = preload("res://coal.gd")
@@ -103,6 +104,29 @@ func mara():
 	await until(func(): return coast.book.dark and coast.fight.player.health>0,"home again, and the ember is dark")
 	mark("dark")
 	await until(func(): return not coast.book.dark,"lit again from another’s")
+	mark("Mara lit")
+	await until(func(): return seen("spent") and coast.fight.player.spirit<1 and net.others.has("Thorn"),"out of Spirit beside somebody hurt")
+	var to_thorn := func(): return coast.motion.point.direction_to(net.others.Thorn.point)
+	var giving: Dictionary = coast.book.Training.GIVING
+	coast.following = true      # they fell since they last walked
+	await until(func(): return giving.spent in coast.fight.events,"the hand lets go",600,to_thorn)
+	var hp: float = coast.fight.player.health
+	for i in 90:
+		await play(to_thorn.call())
+	check(coast.fight.player.beats==0 and hp-coast.fight.player.health<.5,"and going on pressing costs nothing")
+	coast.following = false
+	for i in 20:
+		await play()
+	coast.following = true
+	await until(func(): return coast.fight.player.giving>0 and coast.fight.player.beats>=3,"pressed again, three heartbeats",600,to_thorn)
+	check(giving.yours in coast.fight.events and hp-coast.fight.player.health>9,"of her own Health")
+	coast.following = false
+	for i in 40:
+		await play()
+	hp = coast.fight.player.health
+	for i in 60:
+		await play()
+	check(coast.fight.player.giving==0 and coast.fight.player.health==hp,"until she lets go")
 
 func thorn():
 	await until(func(): return seen("tower") and coast.motion.storey==Lighthouse.GALLERY,"on the gallery")
@@ -110,7 +134,17 @@ func thorn():
 	await until(func(): return seen("lit"),"holding the glass until it is done",9600,to_the_gleam)
 	await until(func(): return seen("healers") and coast.book.profession=="Healer","a Healer as well")
 	await until(func(): return seen("together") and net.others.has("Mara"),"beside Mara")
-	await until(func(): return seen("Mara done"),"holding the ember to hers",1200,func(): return coast.motion.point.direction_to(net.others.Mara.point))
+	await until(func(): return seen("Mara lit"),"holding the ember to hers",1200,func(): return coast.motion.point.direction_to(net.others.Mara.point))
+	coast.following = false
+	var hurt := [0.0]
+	await until(func():
+		hurt[0] = coast.fight.player.health
+		return seen("spent") and hurt[0]<60,"hurt, beside Mara")
+	await until(func():
+		var state = net.others.Mara.state
+		return state.giving>0 and state.for_me and state.beats>=3,"told that Mara gives of herself, and to them",3600)
+	check(coast.fight.player.health>hurt[0]+3,"and feels it")
+	await until(func(): return seen("Mara done"),"and when she stops")
 
 func serve():
 	var w = net.world
@@ -142,8 +176,23 @@ func serve():
 	put(m,GREEN,0)
 	put(t,GREEN+Vector2(1.2,0),0)
 	mark("together")
-	await until(func(): return seen("Mara done") and seen("Thorn done"),"both are done")
+	await until(func(): return seen("Mara lit"),"lit again")
 	check(not m.book.dark,"and it burns on the server")
+	put(m,GREEN,0)
+	put(t,GREEN+Vector2(.82,0),0)
+	m.fight.player.spirit = 0
+	m.fight.player.quiet = 3
+	m.fight.player.health = m.fight.player.vitality
+	t.fight.player.health = 30
+	m.dirty = true
+	t.dirty = true
+	mark("spent")
+	await until(func():
+		# Whatever comes back by itself is taken again, so that it stays out.
+		if m.fight.player.beats==0:
+			m.fight.player.spirit = minf(m.fight.player.spirit,.5)
+		return seen("Mara done") and seen("Thorn done"),"both are done",4800)
+	check(m.fight.player.health>1 and t.fight.player.health>30,"both on their feet")
 
 func put(g,at: Vector2,level: int):
 	g.halt()

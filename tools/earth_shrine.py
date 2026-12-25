@@ -319,14 +319,47 @@ def hugged(line, radii, f, sink=.25):
     return out
 
 
+def hewn(m, at, wide, bark):
+    """The cut: a notch chopped low on the side it fell to, chips struck out all
+    round, and a torn hinge standing where it broke."""
+    r = np.random.default_rng(8)
+    fell = np.array([.86, 0, .50])                    # to his left and forward
+    rim, heart = [], []
+    for k in range(29):
+        a = math.tau * k / 28
+        out = np.array([math.cos(a), 0, math.sin(a)])
+        lean = float(out @ fell)
+        # Down where the axe went in, up at the hinge, uneven everywhere.
+        rise = -.30 * max(lean, 0) + .16 * max(-lean, 0) + .055 * (1 if k % 3 else -1) * (.5 + .5 * r.random())
+        rim.append(at + out * wide * (1.0 + r.normal(0, .02)) + [0, rise, 0])
+        heart.append(at + out * wide * .45 + [0, -.10 * max(lean, 0) + .10 * max(-lean, 0) + r.normal(0, .03), 0])
+    rim[28], heart[28] = rim[0], heart[0]
+    u = 5.5 * grow.PIXELS / grow.SHEET[0]
+    # Bark from the trunk up to the rim, then the pale wood in facets.
+    x0, w = bark * grow.PIXELS / grow.SHEET[0], grow.PIXELS / grow.SHEET[0]
+    for k in range(28):
+        low0, low1 = [q * [1, 0, 1] + [0, at[1] - .42, 0] for q in (rim[k], rim[k + 1])]
+        side = grow.unit(rim[k] - at)
+        m.add([low0, low1, rim[k + 1], rim[k]], [side] * 4, [(x0 + w * k / 28, 0), (x0 + w * (k + 1) / 28, 0), (x0 + w * (k + 1) / 28, -.05), (x0 + w * k / 28, -.05)], [(.95, 0, .5, .5)] * 4, [0, 2, 1, 0, 3, 2])
+        for a, b, c, tone in ((rim[k], rim[k + 1], heart[k], 1.), (rim[k + 1], heart[k + 1], heart[k], .80), (heart[k], heart[k + 1], at + [0, .02, 0], .92)):
+            n = grow.unit(np.cross(c - a, b - a))
+            n = n if n[1] > 0 else -n
+            tone *= r.uniform(.72, 1.)
+            m.add([a, b, c], [n] * 3, [(u - .012, .3 + .01 * k), (u + .012, .3 + .01 * k), (u, .34 + .01 * k)], [(tone, 0, .5, .15)] * 3, [0, 1, 2, 0, 2, 1])
+    for k in range(5):                                 # the hinge, in splinters
+        foot = at - fell * wide * r.uniform(.45, .75) + np.array([-.5, 0, .86]) * r.uniform(-.35, .35)
+        m.tube([foot - [0, .1, 0], foot + [r.normal(0, .03), .16, 0], foot + [r.normal(0, .06), r.uniform(.28, .48), r.normal(0, .05)]], [.055, .035, .008], wood.GREY, 4, moss=.1, cap=False)
+
+
 def tree(broken):
     r = np.random.default_rng(11)
     m = grow.Mesh()
     bark = wood.OAK
     if broken:
         # Felled for a beam: a broad stump in his back.
-        cut_ = [q for q, _ in TRUNK[:3]] + [(.42, 3.25, -2.2)]
-        m.tube(smooth(cut_, 7), np.interp(np.linspace(0, 1, 7), [0, .4, 1], [.95, .86, .80]), bark, 14, moss=1., flare=(6, .35, 1.6))
+        cut_ = [q for q, _ in TRUNK[:3]] + [(.42, 3.10, -2.2)]
+        m.tube(smooth(cut_, 7), np.interp(np.linspace(0, 1, 7), [0, .4, 1], [.95, .86, .80]), bark, 14, moss=1., flare=(6, .35, 1.6), cap=False)
+        hewn(m, np.array([.42, 3.10, -2.2]), .80, bark)
     else:
         line = smooth([q for q, _ in TRUNK], 12)
         thick = np.interp(np.linspace(0, 5, 12), range(6), [w for _, w in TRUNK])

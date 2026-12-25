@@ -102,8 +102,8 @@ func animate(coast,dt):
 		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "")
 	if row.size()>=37:
 		moonlit(row[36])
-	if row.size()>37:
-		mud = Mud.fade(mud,row[37],dt)
+	if row.size()>39:
+		mud = Mud.fade(mud,row[39],dt)
 		Mud.advance(self,mud)
 	if row.size()>=33:
 		show_bow(row[29])

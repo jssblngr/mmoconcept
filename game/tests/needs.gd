@@ -77,8 +77,7 @@ func lots():
 		for line in people[id].slips:
 			check(not digits.search(line),"no figures: "+line)
 			for word in ["shrine to the sun","sun shrine","sun’s shrine","temple"]:
-				# Bram may say that there is none here (lore, 24 December).
-				check(word not in line.to_lower() or id=="master" and "Not this one." in line,"nobody says it outright: "+line)
+				check(word not in line.to_lower(),"nobody says it outright: "+line)
 
 # ------------------------------------------------------------ where things lie
 
@@ -321,7 +320,7 @@ func saves():
 	again.restore_record(JSON.parse_string(FileAccess.get_file_as_string(book.file)))
 	check(again.errands==book.errands and again.slips==book.slips,"and read back: %s" % [again.errands])
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(book.file))
-	check(data.version==17.0,"archive 17")
+	check(data.version==20.0,"archive 20")
 	var old := data.duplicate(true)
 	old.version = 16.0
 	old.erase("errands")

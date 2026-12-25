@@ -73,6 +73,7 @@ var helper_level := 0
 var helper_at := Vector2.INF
 var helper
 var helper_state = preload("res://player.gd").new()
+var helper_hurt             # their fight, once Shift+F10 has hurt them
 var talk := preload("res://conversation.gd").new()
 var landmarks                    # F9's list; solo play only (landmarks.gd)
 var sights       # archery_view.gd, a bow's line and everybody's arrows
@@ -762,7 +763,10 @@ func _unhandled_input(event):
 					play_as(next)
 			KEY_B: fight.log_event(bearing())
 			KEY_F10:
-				place_helper()
+				if event.shift_pressed:
+					hurt_helper()
+				else:
+					place_helper()
 			KEY_K:
 				if not net and not event.is_command_or_control_pressed() and fight.player.health>0:
 					fight.invincible = not fight.invincible
@@ -1071,6 +1075,8 @@ func _physics_process(dt: float):
 			fight.archery.point(fight,heading,from_hero()/size.y)
 			heading = Vector2.ZERO
 		fight.step(heading,following,dt)
+		if helper_hurt and helper_level==motion.storey:
+			motion.block(before,[helper_at])
 		motion.carry(making.tow("")*dt)
 		make(heading)
 		if motion.map.gates and motion.point!=before and book.Toll.watch(book):
@@ -1078,9 +1084,10 @@ func _physics_process(dt: float):
 		if motion.point!=before:
 			book.walks.tread(motion.point)
 		var damaged: bool = hp>fight.player.health
-		if fight.care.self_active or fight.care.practice_patient:
-			var patient = fight.care.practice_patient
-			fight.care.press(book,heading,following,[patient] if patient else [],dt)
+		if fight.care.self_active or patients():
+			fight.care.press(book,heading,following,patients(),dt)
+		if helper_hurt:
+			helper_hurt.care.advance(helper_state,dt)
 		recover(dt)
 		save_clock += dt
 		dirty = dirty or spirit!=fight.player.spirit or before!=motion.point or hp!=fight.player.health or balance!=fight.player.balance or facing!=fight.player.facing
@@ -1229,8 +1236,8 @@ func shine(dt: float):
 var pool
 func steep(dt: float):
 	if pool.busy() or steps%World.LOOK_ROUND==0 and pool.within(motion.point,Moonlight.POOL.near):
-		var may: bool = fight.player.health>0 and Moonlight.empty_handed(book) and Moonlight.due(book)
-		if pool.advance(dt,Moonlight.moonlit_night(clock.hour,clock.moon),[["you",motion.point,may,Moonlight.warm(book)]] if motion.storey==0 else []):
+		var may: bool = fight.player.health>0 and Moonlight.due(book)
+		if pool.advance(dt,Moonlight.moonlit_night(clock.hour,clock.moon),[["you",motion.point,may,Moonlight.warm(book),Moonlight.empty_handed(book)]] if motion.storey==0 else []):
 			Moonlight.give(book,clock.day)
 			persist()
 	set_moonlight(Moonlight.shown(book,pool.climbed("you")),pool.eggs)
@@ -1288,6 +1295,7 @@ func place_helper():
 		if helper:
 			helper.queue_free()
 			helper = null
+		helper_hurt = null
 		fight.log_event("The helper wanders off.")
 		return
 	helper_level = motion.storey
@@ -1305,6 +1313,37 @@ func friend_here():
 		friend = preload("res://friend.gd").new()
 		friend.coast = self
 	return friend
+
+# Development, solo only: Shift+F10 puts them badly hurt before a Healer who has
+# no Spirit left, to try by oneself what otherwise takes two (0.68, care.gd).
+func hurt_helper():
+	if net or not fight.care.equipped(book):
+		return
+	if not helper_hurt:
+		helper_hurt = Encounter.new(preload("res://motion.gd").new(),false)
+	var facing: Vector2 = fight.player.facing
+	var here: Vector2 = motion.point
+	helper_at = Vector2.INF
+	for i in 16:
+		var spot: Vector2 = here+facing.rotated((i+1)/2*TAU/16*(1 if i%2 else -1))*1.5
+		if motion.clear_spot(spot):
+			motion.point = spot
+			break
+	place_helper()
+	motion.point = here
+	helper_hurt.motion.storey = helper_level
+	helper_hurt.motion.point = helper_at
+	helper_state = helper_hurt.player
+	helper_state.facing = helper_at.direction_to(here)
+	helper_state.health = 20.0
+	fight.player.spirit = 0.0
+	fight.player.quiet = Wardrobe.Training.SPIRIT.waits
+	fight.care.release()
+	fight.log_event("The helper is badly hurt, and your Spirit is out.")
+
+# Whom a Healer can press into in solo play.
+func patients() -> Array:
+	return [fight.care.practice_patient,helper_hurt].filter(func(one): return one!=null)
 
 # Models only for the creatures in sight: the region holds thousands. Beyond
 # the farthest corner at full zoom they go on living without being posed.

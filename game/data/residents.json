@@ -79,10 +79,10 @@
 			}
 		},
 		"spring": {
-			"title": "Ena  ·  Healer reserves",
+			"title": "Ena  ·  Healer’s breath",
 			"size": [1.04, 1, 1.04],
 			"look": {"body": "thoom_f", "face": 5, "cloth": {"outer": "376167", "under": "b19673", "third": "45443e"}},
-			"hello": "Deepen your reserves or learn to fill them faster. Press L to train. Come back when you finish.",
+			"hello": "Breathe out. No, all of it. Warmth comes back sooner to an open hand than a closed one. That’s most of what I teach. Press L to train.",
 			"topics": {
 				"Where does the water come from?": "Deep down, and from the west. There’s a spring above the lagoon that tastes the same. People used to go over there at night. I never asked how."
 			}
@@ -201,7 +201,7 @@
 		"moonwright": {
 			"title": "Pip  ·  Moon egg keeper",
 			"look": {"body": "thoom_f", "face": 2, "hair": 31, "tone": 9, "cloth": {"outer": "523f7d", "under": "665cae", "third": "332d4a"}},
-			"hello": "Shh. The moon is laying eggs. I turn each one in this pool until it learns the sound of a heartbeat.",
+			"hello": "Shh. The moon is laying eggs. I turn each one in this pool, so both sides get some moon. It’s like toast, only colder.",
 			"topics": {
 				"How do you hatch a moon egg?": "A pinch of salt, a spoonful of moonlight, then I sing it a very bad lullaby. A good one puts it back to sleep.",
 				"May I have one?": "Oh, they’re not ready. They used to go to anybody with a kind face, and that was a mistake. I don’t know yet what they’re for. They know. They’re not saying."

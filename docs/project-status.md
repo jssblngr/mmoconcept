@@ -1,10 +1,10 @@
-# The Clearing · POC 0.67.0
+# The Clearing · POC 0.68.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
 ## Getting up as a light · 24 December
 
-**On the branch `claude/lore-wisp`, on top of 0.67, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Protocol 60 there. The game remembers where each traveller has walked, and whoever falls may get up as a small light and go for help.
+**On the branch `claude/lore-wisp`, on top of 0.68, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Protocol 61 and archive 20 there. The game remembers where each traveller has walked, and whoever falls may get up as a small light and go for help.
 
 ![The town as a light sees it, and the light as the town sees it](art/wisp/town.jpg)
 
@@ -14,7 +14,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Others see a small light without a name.** It can't speak, share or sense.
 - **Raised, you are back at once,** wherever the light was.
 - **A fall gets deeper** as before for two minutes, and then ten times slower.
-- **E goes to ground,** from anywhere, in place of returning to the font. What the Earth wants for it is said first, without numbers. His shrines aren’t standing yet.
+- **E goes to ground,** from anywhere, in place of returning to the font. What the Earth wants for it is said first, without numbers. His shrine stands in Pebblewick and in the Southern Forest; the others follow.
 
 ![The thread, and the edge of the mist](art/wisp/mist.jpg)
 
@@ -33,6 +33,48 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 *To judge:* is the thread the most beautiful thing there? Can you find your way? Is it too fast to steer, or too slow? Does coming back feel good? Does it stay smooth?
 
 [How it works](technical-architecture.md#getting-up-as-a-light) · [Checks](playtesting.md#getting-up-as-a-light)
+
+## 0.68 · Healers give of themselves · 25 December
+
+**Creator direction.** The class session's rules for healers, accepted whole: "love a healer continuing with their own health", with feedback, "such as a sound indicating they're taking damage", and the rest "sounds great".
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.68.0`, protocol 58, archive 18, tile check `d70f2497040b`. **Host and players update together.** Once 0.68 has saved a traveller, older versions can’t open them.
+
+| By day | By night |
+| --- | --- |
+| ![A Healer in red light gives her own Health to a hurt friend in gold](art/healing/giving-day.jpg) | ![The same at midnight](art/healing/giving-night.jpg) |
+
+- **Out of Spirit, let go and press again,** and a Healer goes on with their own Health. For raising too. It is always a choice.
+- **You hear what it costs you:** a heartbeat. Your friend hears it softly. The ember turns deep red, the Health bar beats, and your face loses its colour.
+- **The glow of mending sinks with the light about it,** gold or red. In the dark it shows who mends whom, and nothing of the way. A torch is worth as much as before. [Picture](art/healing/glow-in-the-dark.jpg): gold and red with no moon, red under a full moon, and a torch.
+- **Spirit comes back slowly for everybody new,** and Ena's one lesson, **Kindling** (working name), mends that. After one it takes 73 seconds instead of 125, after seven 25.
+- **A new Healer mends less and pays more,** until some 20 to 60 ranks of Mending.
+- **Healers who exist keep every point** they earned. Spirit and Flow became Kindling. Tested with seventeen saves made by 0.62 itself.
+- **In a hard fight giving is worth a lot:** a group of twenty ranks each comes home 69% of the time, as before 0.68, and 42% if their Healer won't give. *Bots.*
+
+**Alone, a new Healer still has the first 50 ranks sooner than a Fighter:** after about 117 minutes of hunting, a Fighter after about 158. *Bots, two runs each.*
+
+**What I would watch: the middle of the first evening.** A new Healer with two Fighters has 15 ranks after two hours, where it was 10 in 0.62. But from about 25 minutes to an hour and a half, one den to the next takes 101 seconds and not 66, and for 15 of them somebody is hurt while the Healer has nothing to give. The Fighters learn a third less in that stretch. If it bores people, let a new Healer mend 3 Health a second and not 2: that is one number, `first` in teachers.json, and it takes nearly all of the waiting away. [All the numbers](economy.md#the-first-evening)
+
+**Mac playtest route (about 10 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Pull, let the import finish, press **F5**, with a traveller who is a Healer. Turn the sound up.
+2. Is anything missing? Look at your training (**L**) and at how fast the Spirit bar fills.
+3. Take your ember in hand (**3**) and press **Shift+F10**. A badly hurt helper stands in front of you, and your Spirit is out. Press into them. Your hand lets go. Go on pressing: nothing more happens.
+4. Let go of the mouse, then press again, and listen. Go on until hardly anything is left. Once on the Mac's own speakers and once with headphones.
+5. **T** until it is night, and the same again, away from the town's lamps. Step back to your usual distance. Then take the torch (**2**) and compare.
+6. With a friend, both new: half an hour at the mill, a Healer and a Fighter. Is there too much standing about?
+
+**To judge.** Is it a heart, or a drum? Can you hear it on the speakers at all? Does it worry you enough near the end, and is it ever a nuisance? Would you know from ten metres away what somebody is doing? In the dark, is the glow plain enough, and still no use for finding your way? Does anybody begin it by accident?
+
+[Checks](playtesting.md#068--healers-give-of-themselves) · [How it works](technical-architecture.md#068--giving-of-oneself) · [Decision](decisions.md#068--healers-give-of-themselves)
+
+## 0.67.1 · After the first evening on a Mac · 25 December
+
+**On `main` at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.67.1`, protocol 57, archive 17 and tile check `d70f2497040b` as before. **Host and players update together.** Saves are untouched.
+
+The creator crossed the lagoon and talked to Pip, and what they found there didn't work for them. It does now, or should. Pip also has two new lines, in the creator's words. **Spoilers:** [what was changed and why](playtesting.md), in the part about the lagoon, and [the page about teachers](teachers.md).
+
+**Mac playtest route:** [with spoilers](teachers.md#a-playtest-route-for-both), about five minutes, solo.
 
 ## 0.67 · Faces in the village, Chum, Tibb and the supply road · 24 December
 

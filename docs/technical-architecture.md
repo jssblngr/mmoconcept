@@ -346,6 +346,10 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **In the save** it is `moon`, and only for somebody who has been in it. It is read with care, like a pocket: a spoilt one is as if it had never been. An older game drops it and opens the traveller all the same.
 
+**While it climbs.** `woken` is how bright the eggs are after so many seconds, `climbed` how far the blue has come. Both rise to the very end. [moonglow.gd](../game/moonglow.gd) sees from the numbers alone that it is climbing (`_rising`) and draws it much stronger than afterwards. When it reaches the top it sends the wide ring (`_crest`) through [moonwater.gdshader](../game/art/moonwater.gdshader). Nothing more is sent for that, and whoever signs in with the light on them gets no ring.
+
+**When it can’t.** `moonpool.gd dare` is the brightness of the eggs for somebody who stands still in the water on a right night with a light in the way. It goes out in the same byte as always. `Moonlight.nightfall` says when it is dark enough, for the pool and for Pip’s night lines ([voices.gd](../game/voices.gd)). For everybody else night begins at 21, as before.
+
 **Nights are counted from noon to noon** (`night_of`), so that midnight changes nothing.
 
 **Is it lit by moonlight?** `world.gd moonlit(place, storey)` on the server and `coast.gd moonlit` on a client both come down to `Moonlight.falls_on`. Whatever is one day only to show in it should ask there.
@@ -367,7 +371,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 ## Getting up as a light
 
-*Not in a version yet. Protocol 60 on its branch.* Whoever has fallen may leave their body as a wisp. [wisp.gd](../game/wisp.gd) holds the rules and the one step that moves it, for the server, solo play and a client's prediction. [wisp_view.gd](../game/wisp_view.gd) draws it. The numbers and words are in [wisp.json](../game/data/wisp.json).
+*Not in a version yet. Protocol 61 and archive 20 on its branch.* Whoever has fallen may leave their body as a wisp. [wisp.gd](../game/wisp.gd) holds the rules and the one step that moves it, for the server, solo play and a client's prediction. [wisp_view.gd](../game/wisp_view.gd) draws it. The numbers and words are in [wisp.json](../game/data/wisp.json).
 
 - **The body stays a traveller like any other,** where it fell, with health, save and all. The light is `Guest.light`, a place and a speed, and `world.adrift` lists who has one. No creature, blade, resident, gate or traveller looks there, so nothing touches it and it wakes no land.
 - **Where it may go** is `walks.gd`, asked on the server every step. Close to unknown ground the mist holds it more and more. The square they lie in is always open. **Spoiler:** a square may reach from ground that everybody knows into a place that has to be found. Those are listed in wisp.json (`unfound`: the islet in the lagoon, and the cove under the southern cliff), and a light is kept out of each until its owner has stood in it. Which they have is `found` in the save, a bit for each, read with care. The doorways of the hive work for it as they do for a walker.
@@ -580,6 +584,13 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 **What is kept** goes to `user://client.cfg`, `[picture]` beside `[sound]`, through `keep` in [profile.gd](../game/client/profile.gd). An online session holds its own copy of that file, so `keep` writes to both. Only the scene the game itself runs reads or writes `[picture]`: a scene built by a test does neither.
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
+
+## 0.68 · Giving of oneself
+
+- **Decided in one place.** [care.gd](../game/care.gd) `contact` and `transfer`, for solo play and the server alike. `refused` is set when the hand lets go for want of Spirit, `free` when the Healer then stops steering, `chosen` at their next press, and `giving` holds whom it is for. `release()`, which everything that stops a hand calls, forgets all four, so whatever interrupts a Healer makes them choose again. So do five seconds (`ASKED`) in which nothing is given, or an old yes could be spent on the next one who falls.
+- **On the wire.** A row has two more entries: whether they are giving, and to whoever is told, and the count of heartbeats. The first two are spare bits of the bytes for what's on their head and their shirt (the mantle's says that the Moon's light is on them), the count one byte at the end, sent only while it lasts.
+- **Seen.** `traveler.gd` `show_giving` colours the ember, the halo and the rim by two uniforms, `own` and `pulse`, and lays `pale.gdshader` over the face alone, in a drained version of that person's own skin. It touches no material of the figure. How strong the halo, the rim and the ring are comes from `healing.gdshaderinc`, by the light there is (`air_dim` and `air_lamp`, which daylight.gd sets), so that mending is never a lamp. Whoever is lit by the Moon shows mending over it, and the blue again afterwards.
+- **Old saves.** `wardrobe.gd` `melt`, for archives before 18. `archive.gd` still reads Spirit and Flow by the rules they were issued under (`training.gd` `MELTED`).
 
 ## 0.66 · The loading screen
 
