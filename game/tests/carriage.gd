@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Barrow's coach as it is drawn (0.68): that it rolls, turns, fills and empties, that he has
+# Barrow's coach as it is drawn (0.69): that it rolls, turns, fills and empties, that he has
 # hold of it, and what it costs. Pictures of it: tests/carriage_views.gd.
 #   godot --headless --path game -s tests/carriage.gd
 const Carriage = preload("res://carriage.gd")

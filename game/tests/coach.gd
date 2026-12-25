@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Barrow on the road (0.68): nothing at all while nobody is near, a day like haul.gd's
+# Barrow on the road (0.69): nothing at all while nobody is near, a day like haul.gd's
 # while somebody is, and what happens when he is stopped, bitten, raised or left there.
 const Haul = preload("res://haul.gd")
 const Coach = preload("res://coach.gd")
@@ -47,6 +47,7 @@ func go():
 	sent()
 	the_fort()
 	bandaged()
+	bystander()
 	await left_alone()
 	print("Coach: %d checks, failures %d" % [checks,failures])
 	quit(1 if failures else 0)
@@ -505,6 +506,24 @@ func bandaged():
 	check(not p.dressed and p.health<6,"a bite is the end of it")
 	check(beast!=null and g.book.bag.bandage==1,"three less two")
 
+# Hurt, he stands still for whoever comes close, in case they can mend him. He mends by
+# himself as well, so nobody can keep him there.
+func bystander():
+	var w := fresh()
+	w.folk.start(9.0)
+	var g = scene(w)[0]
+	w.habitat.only([])
+	tick(w,2)
+	w.coach.fight.player.health = 5.0
+	var stood := 0
+	for i in 60*120:
+		g.fight.motion.point = me.place+Vector2(0,1.5)
+		tick(w,1)
+		if me.walking:
+			break
+		stood += 1
+	check(stood>60*5 and stood<60*110,"he waits for a hand, but not for ever (%.0f s)" % (stood/60.0))
+
 # ---------------------------------------------------------------- playing alone
 
 func left_alone():
@@ -564,4 +583,7 @@ func left_alone():
 			break
 	check(scene_.coach.fight.player.health<before,"what lives by the road can bite him there too")
 	check(f.player.health>=hero,"and not the hero")
+	# R in development, which makes every creature anew.
+	scene_.reset(false)
+	check(scene_.fight.ward==scene_.coach and is_same(scene_.coach.actors,scene_.fight.actors) and scene_.coach.fight==null,"after a fresh start he is among the new creatures")
 	scene_.free()

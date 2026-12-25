@@ -1688,6 +1688,9 @@ func reset(wipe: bool):
 	if get_tree().current_scene==self:
 		fight.populate()
 	fight.defeated.connect(reward)
+	if coach:
+		coach.among(fight)
+		fight.ward = coach
 	hud.fight = fight
 	tending = false
 	age = 0

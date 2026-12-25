@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Barrow, who drives the coach (0.68), where the world is decided: on the server
+# Barrow, who drives the coach (0.69), where the world is decided: on the server
 # online, here in solo play.
 #
 # While nobody is near he is only a place on a timetable (haul.gd): nothing runs, is
@@ -71,13 +71,19 @@ var _shouted := false
 var _off := false            # whether he has called them all aboard
 
 func _init(home,company,sky):
+	folk = company
+	weather = sky
+	rng.randomize()
+	among(home)
+
+# Among these creatures from now on: at the start, and when solo play begins afresh.
+func among(home):
+	if fight:
+		vanish()
 	actors = home.actors
 	spiders = home.spiders
 	roster = home.roster
 	land = home.motion
-	folk = company
-	weather = sky
-	rng.randomize()
 
 # ------------------------------------------------------------ where he is
 
