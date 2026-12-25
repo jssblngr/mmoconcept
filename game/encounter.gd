@@ -276,6 +276,10 @@ class Creature:
 		clock += dt
 		looks -= dt
 
+	# Nothing on its mind: after nobody, hunted by nobody, and not on its way home.
+	func at_ease() -> bool:
+		return not alert and quarry=="" and chaser<0 and quarry_place<0 and not returning and not restless and fright<=0 and lunge<=0 and flash<=0
+
 	func forget_fight():
 		contributors.clear()
 		bites.clear()

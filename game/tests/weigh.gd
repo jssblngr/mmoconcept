@@ -7,6 +7,7 @@
 # kinds= what the parties hunt, and ranks= how practised they are: with
 #        kinds=bear,wolf ranks=8 many of them fall.
 # ticks  how many are measured, after warm= ticks to settle.
+# thrift=yes: as a server does that is short of time (World.thrifty).
 # old=yes sends the whole picture as it was before picture.gd.
 # trace= a file for a line of digests every tick of everything sent, and
 #        in the end of everything saved. The same seed on two versions of the
@@ -21,7 +22,7 @@ const Training = preload("res://training.gd")
 const Party = preload("res://tests/party.gd")
 const Balance = preload("res://tests/balance.gd")
 const KINDS := ["bristleback","boar","stoat","hound","fox","wolf","strider"]
-var given := {"many":"100","way":"mixed","ticks":"600","warm":"600","seed":"1","trace":"","ranks":"60","watch":"","weather":"","kinds":",".join(KINDS),"scribe":"yes","old":"no"}
+var given := {"many":"100","way":"mixed","ticks":"600","warm":"600","seed":"1","trace":"","ranks":"60","watch":"","weather":"","kinds":",".join(KINDS),"thrift":"no","scribe":"yes","old":"no"}
 var world
 var bots := Party.new()
 var parties := []            # {"den","people","foes"}
@@ -71,6 +72,8 @@ func run():
 	world.folk.start(world.clock.hour)
 	bots.motion = world.habitat.motion
 	settle_in(many)
+	if "thrifty" in world:
+		world.thrifty = given.thrift=="yes"
 	# As on a server, unless scribe=no.
 	if given.scribe=="yes" and "scribe" in world:
 		world.scribe = load("res://server/scribe.gd").new()

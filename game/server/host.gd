@@ -843,6 +843,8 @@ const TRAILS_EVERY := 20         # and of the snow trodden down about each trave
 # began, in millionths of a second, for the console's status. A tick may take a
 # sixtieth of a second. When they take more the world falls behind.
 const LOAD_TICKS := 600
+const SHORT_OF_TIME := 13500     # microseconds a tick, over a second: from here on the world is thrifty,
+const PLENTY := 9500             # and from here on it no longer has to be
 const BEHIND := 57.0             # ticks a second, and fewer is worth a line in the log
 var refilled := 0                # when the sessions' allowances last grew
 var warned := -36000             # the tick of the last such line
@@ -860,6 +862,19 @@ func _physics_process(_dt):
 	if took.size()>LOAD_TICKS:
 		took.remove_at(0)
 		began.remove_at(0)
+
+# Before the world has to run slow, it thinks less often about what nobody can see
+# the difference in (World.thrifty).
+func spare_the_world():
+	if took.size()<120:
+		return
+	var total := 0
+	for i in range(took.size()-60,took.size()):
+		total += took[i]
+	if total>SHORT_OF_TIME*60:
+		world.thrifty = true
+	elif total<PLENTY*60:
+		world.thrifty = false
 
 func pace() -> float:
 	return (began.size()-1)*1000000.0/(began[-1]-began[0]) if began.size()>1 else 60.0
@@ -977,6 +992,7 @@ func run_tick():
 
 func housekeeping():
 	var now := Time.get_ticks_msec()
+	spare_the_world()
 	if took.size()==LOAD_TICKS and pace()<BEHIND and world.tick-warned>=18000:
 		warned = world.tick
 		log_line("The world is running slow with %d in it. %s" % [by_character.size(),load_line().get_slice("\n",0)])

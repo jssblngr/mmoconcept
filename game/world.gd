@@ -864,9 +864,15 @@ const HAND := 15.0                             # further than any creature or sw
 const TOUCH := 10.0                            # and so is this
 var challengers := 0                           # how many turn creatures to them just now
 
-func advance(s):
+# With more to do than there is time for, the first thing to go is how often a
+# creature thinks that has nothing on its mind: twenty times a second and not
+# sixty, which is as often as anybody is told of it. The host says when.
+var thrifty := false
+const THRIFT := 3
+
+func advance(s,dt:=DT):
 	if s.health<=0:
-		habitat.advance_respawn(s,DT)
+		habitat.advance_respawn(s,dt)
 		return
 	# Each creature attends to one traveller at a time: the one it is already
 	# after while it keeps after them, else the nearest it heeds.
@@ -914,7 +920,7 @@ func advance(s):
 		choice = taunter
 	s.quarry = choice
 	var owner = habitat if choice=="" else soul(choice).fight
-	owner.advance_creature(s,DT)
+	owner.advance_creature(s,dt)
 	if owner.cries:
 		pass_on(owner)
 
@@ -1194,7 +1200,11 @@ func step():
 	var awake: Array[Encounter.Creature] = []
 	alarmed.clear()
 	for s in habitat.waken(eyes,heeded.squares):
-		advance(s)
+		if thrifty and s.at_ease():
+			if (s.place+tick)%THRIFT==0:
+				advance(s,DT*THRIFT)
+		else:
+			advance(s)
 		if not s.asleep and s.health>0:
 			awake.append(s)
 			if s.alert:
@@ -1415,7 +1425,7 @@ func kindle():
 			continue
 		var from: Guest = null
 		if g.peer and g.fight.player.health>0:
-			for other in people.values():
+			for other: Guest in hands.at(g.fight.motion.point) if gathered==tick else people.values():
 				if other!=g and other.peer and other.fight.motion.shares_space(g.fight.motion) and Coal.holds_to(other.book,other.active,other.direction,other.fight.motion.point,g.fight.motion.point):
 					from = other
 		g.kindled = g.kindled+DT if from else maxf(0.0,g.kindled-DT)

@@ -69,11 +69,12 @@ class Square:
 	var rows := []                   # of the people
 	var beast_rows := []
 	var news: Array[PackedByteArray] = []     # blocks of the people, only what is due
-	var whole: Array[PackedByteArray] = []    # and all of them
 	var about: Array[PackedByteArray] = []    # and of creatures and residents, only what is due
-	var about_whole: Array[PackedByteArray] = []
-	var about_size := 0              # bytes of the one
-	var about_whole_size := 0        # and of the other
+	var about_size := 0              # bytes of those
+	# And all of them, not only what is due. Seldom wanted, so made by whoever wants
+	# it, for themselves (whole_of).
+	var whole = null
+	var about_whole = null
 	var weight := 0                  # bytes of all the people
 	var roll := 0                    # who is in it and in what clothes, as one number
 
@@ -312,8 +313,13 @@ static func board(world) -> Board:
 			world.vanished.erase(number)
 		else:
 			out.gone.append(number&0xFFFF)
+	var map = world.habitat.motion.map
 	for i in world.habitat.roster.up:
 		var s = world.habitat.actors[i]
+		# Asleep is further from everybody than anybody is told of, unless they look
+		# through a doorway.
+		if s.asleep and map.beyond_seams(s.point,REACH-2).is_empty():
+			continue
 		var key := Vector2i((s.point/SQUARE).floor())
 		var square: Square = out.squares.get(key)
 		if square==null:
@@ -329,7 +335,7 @@ static func board(world) -> Board:
 	var ids := Protocol.resident_ids()
 	for n in ids.size():
 		var r: Dictionary = world.Residents.PEOPLE[ids[n]]
-		if world.gathered==world.tick and not world.heeded.squares.has(Vector2i((r.place/world.heeded.width).floor())) and world.habitat.motion.map.beyond_seams(r.place,world.INTEREST-2).is_empty():
+		if world.gathered==world.tick and not world.heeded.squares.has(Vector2i((r.place/world.heeded.width).floor())) and map.beyond_seams(r.place,REACH-2).is_empty():
 			continue                 # nobody anywhere near, or beyond a doorway close by
 		var key := Vector2i((r.place/SQUARE).floor())
 		var square: Square = out.squares.get(key)
@@ -346,13 +352,8 @@ static func board(world) -> Board:
 		var square: Square = out.squares[key]
 		square.news = blocks(key,news[key][0],[],[])
 		square.about = blocks(key,[],news[key][1],news[key][2])
-		if square.people:
-			square.whole = blocks(key,square.rows,[],[])
-		square.about_whole = blocks(key,[],square.beast_rows,square.folk.map(func(f): return f[1]))
 		for b: PackedByteArray in square.about:
 			square.about_size += b.size()
-		for b: PackedByteArray in square.about_whole:
-			square.about_whole_size += b.size()
 		var larger := Vector2i((Vector2(key)*SQUARE/WIDE).floor())
 		var there = out.wide.get(larger)
 		if there==null:
@@ -466,7 +467,7 @@ static func compose(letter_: Letter,board: Board,kept: Dictionary) -> Array[Pack
 			sights.append(square)
 			rings.append(ring)
 			weights[ring] += square.weight
-			rest += square.about_whole_size if all else square.about_size
+			rest += square.about_size
 	if letter_.asleep:
 		sights.append(letter_.asleep)
 		rings.append(0)
@@ -485,15 +486,16 @@ static func compose(letter_: Letter,board: Board,kept: Dictionary) -> Array[Pack
 		var pace: int = paces[rings[i]]
 		if square.weight>0:
 			if pace==1 or all:
-				for b: PackedByteArray in square.whole if all else square.news:
+				for b: PackedByteArray in whole_of(square,kept)[0] if all else square.news:
 					put(main,b,spare)
 			else:
 				# So that not all of a ring comes in the same round.
 				var phase: int = square.key.x*7+square.key.y*13+board.round
-				for k in square.whole.size():
+				var whole: Array = whole_of(square,kept)[0]
+				for k in whole.size():
 					if posmod(phase+k,pace)==0:
-						put(main,square.whole[k],spare)
-		for b: PackedByteArray in square.about_whole if all else square.about:
+						put(main,whole[k],spare)
+		for b: PackedByteArray in whole_of(square,kept)[1] if all else square.about:
 			put(main,b,spare)
 	var parts: Array[PackedByteArray] = []
 	if spare:
@@ -508,6 +510,16 @@ static func compose(letter_: Letter,board: Board,kept: Dictionary) -> Array[Pack
 	if reader.met.size()>400:
 		reader.met.clear()
 	return parts
+
+# All the people in a square, or all the rest: [blocks of the one, of the other].
+static func whole_of(square: Square,kept: Dictionary) -> Array:
+	if square.whole!=null:
+		return [square.whole,square.about_whole]
+	var known = kept.get(square)
+	if known==null:
+		known = [blocks(square.key,square.rows,[],[]),blocks(square.key,[],square.beast_rows,square.folk.map(func(f): return f[1]))]
+		kept[square] = known
+	return known
 
 static func put(main: PackedByteArray,b: PackedByteArray,spare: Array[PackedByteArray]):
 	if main.size()+b.size()<=Protocol.DATAGRAM:
@@ -533,14 +545,13 @@ static func across(square: Square,place: Vector2,limit: float) -> Square:
 		if f[0].distance_squared_to(place)<=limit:
 			folk.append(f[1])
 	if out.people:
-		out.whole = blocks(out.key,out.rows,[],[])
-		out.news = out.whole
+		out.news = blocks(out.key,out.rows,[],[])
 	if out.beast_rows or folk:
 		out.about = blocks(out.key,[],out.beast_rows,folk)
-		out.about_whole = out.about
 		for b: PackedByteArray in out.about:
 			out.about_size += b.size()
-		out.about_whole_size = out.about_size
+	out.whole = out.news
+	out.about_whole = out.about
 	return out
 
 # Whatever sleeps on the far side of a doorway is up for nobody, but to be seen.
@@ -557,6 +568,7 @@ static func asleep(world,beyond: Array) -> Square:
 	var out := Square.new()
 	for key in rows:
 		out.about.append_array(blocks(key,[],rows[key],[]))
+	out.whole = out.news
 	out.about_whole = out.about
 	return out
 

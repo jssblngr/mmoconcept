@@ -158,8 +158,8 @@ func same():
 		var dice := RandomNumberGenerator.new()
 		for t in 900:
 			bots.steer_all()
+			busy_hands(t)        # before the tick, as whatever people do comes in
 			world.step()
-			busy_hands(t)
 			if world.tick%3==0:
 				var board = world.board()
 				for c in clients:
