@@ -137,7 +137,7 @@ class Garment:
 
     def __init__(self, name, slot, sheet, on="human_m", who=EVERYBODY, over=None, size=1024, under_cloak=True, open_below=False):
         self.name, self.slot, self.sheet, self.on, self.who, self.over, self.size = name, slot, sheet, on, who, over or {}, size
-        self.under_cloak = under_cloak
+        self.under_cloak, self.open_below = under_cloak, open_below
         self.legged = slot == "Pants" and not open_below    # Trousers: all inside them is gone, whatever would come through.
         self.tuck = {"Pants": "boots", "Shirt": "gloves"}.get(slot)
         self.hand = None                                   # wear_hand.py: gloves are made on every figure's own hands.
@@ -480,7 +480,7 @@ def stand(body):
 
 def flagged(path):
     """The bare body's own figure (under.py): places, triangles, picture corners, which garments hide a triangle and what it is, and
-    which limb it is: 1 and 2 the left and right arm, 3 and 4 the legs, 0 the trunk."""
+    which limb it is: 1 and 2 the left and right arm, 3 and 4 the legs, 0 the trunk. By corner: how far it draws in under a cloak."""
     data = path.read_bytes()
     size = struct.unpack("<I", data[12:16])[0]
     doc, at = json.loads(data[20:20 + size]), 28 + size
@@ -494,7 +494,7 @@ def flagged(path):
         return np.frombuffer(data, t, a["count"] * n, at + v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, n)
     p, t, uv, flag = (rows(prim["attributes"][k]).astype(float) if k else rows(prim["indices"]).astype(int).reshape(-1, 3) for k in ("POSITION", None, "TEXCOORD_0", "TEXCOORD_1"))
     names = [doc["nodes"][i]["name"] for i in doc["skins"][0]["joints"]]
-    return p, t, uv, np.floor(flag[t[:, 0]] * 8 + [0, .1]).astype(int), limbs(names, rows(prim["attributes"]["JOINTS_0"]), rows(prim["attributes"]["WEIGHTS_0"]))[t[:, 0]]
+    return p, t, uv, np.floor(flag[t[:, 0]] * 8 + [0, .1]).astype(int), limbs(names, rows(prim["attributes"]["JOINTS_0"]), rows(prim["attributes"]["WEIGHTS_0"]))[t[:, 0]], ((flag[:, 0] * 8 % 1 - .03) / .94).clip(0, 1)
 
 
 def limbs(names, joints, weights):
@@ -508,7 +508,7 @@ def limbs(names, joints, weights):
 @lru_cache(None)
 def under(body):
     """What is already there: the bare body and its linen, the plain trousers over them, and the painted tunic and boots."""
-    p, t, uv, flag, limb = flagged(A / "under" / (body + ".glb"))
+    p, t, uv, flag, limb, deep = flagged(A / "under" / (body + ".glb"))
     sort = flag[:, 1]
     n = normals(p, t)
     bare = (sort == 0) | (sort == 1)
@@ -527,7 +527,7 @@ def under(body):
     for i, name in ((1, "tunic"), (2, "breeches"), (3, "boots")):
         if (kind == i).sum() > 50:
             out[name] = Surface(q, tq[kind == i])
-    return out, (p, t, uv, flag, limb)
+    return out, (p, t, uv, flag, limb, deep)
 
 
 def moved(g, body):
@@ -687,7 +687,7 @@ def lit(g, v):
 def covered(g, body, v, solid):
     """Which triangles of the bare body nobody can see for this garment, from a little below to well above. What is near an open
     edge stays, for when it moves."""
-    p, t, uv, flag, limb = under(body)[1]
+    p, t, uv, flag, limb, _ = under(body)[1]
     k, new = stand(body)[3:]
     c = sprinkle(v, solid, size=.0032 * k)[0]
     n = normals(p, t)
@@ -713,6 +713,19 @@ def covered(g, body, v, solid):
         line = np.concatenate([v[e[:, 0]] * (1 - s) + v[e[:, 1]] * s for s in (0, .33, .67)])
         near = cKDTree(line).query(p)[0] < .012 * k
         np.maximum.at(any_, one, near.astype(float))
+    if not g.open_below:
+        # And what has the cloth right on it, well inside its edges, wherever a crease lets it be seen from. A limb that bends
+        # would bring that out.
+        m = sprinkle(v, solid, size=.006 * k)[0]
+        far, i = cKDTree(m).query(p, k=12)
+        off = m[i] - p[:, None]
+        up = (off * n[:, None]).sum(-1)
+        on = ((up > -.001 * k) & (up < .045 * k) & (np.linalg.norm(off - up[..., None] * n[:, None], axis=-1) < .010 * k)).any(1)
+        if len(e):
+            on &= cKDTree(line).query(p)[0] > .026 * k
+        bare_ = np.ones(one.max() + 1)
+        np.minimum.at(bare_, one, on.astype(float))
+        any_[bare_ > 0] = 0
     hidden = (any_[one] == 0)[t].all(1)
     if g.hand is not None:
         hidden |= g.hand.under(body, len(t))
@@ -853,12 +866,24 @@ def dress(g, body):
     v, w = fitted(g, body)
     n = lit(g, v)
     k, rest = stand(body)[3:]
+    t = g.tris
+    if g.hand is not None:
+        whole_v, whole_t = g.hand.put_on(g, body, v, t, g.uv, n.reshape(-1, 3, 3), w, np.zeros((len(t), 3, 4)))[:2]
+        hidden, ut, uuv = covered(g, body, whole_v, whole_t)
+    else:
+        hidden, ut, uuv = covered(g, body, v, t)
     whole = np.zeros((g.one.max() + 1, 3))
     np.add.at(whole, g.one, normals(v, g.tris))
     more, t = np.zeros((len(g.tris), 3, 4)), g.tris
     if g.under_cloak and "--draft" not in sys.argv:
         way = unit(whole)[g.one]
         into, lost = drawn_in(g, body, v, way)
+        # No further than the skin under it goes, where that is drawn.
+        p_, _, _, _, _, deep = under(body)[1]
+        shown = np.unique(ut[~hidden])
+        d, i = cKDTree(p_[shown]).query(v)
+        most = np.where(d < .03 * k, deep[shown][i] + np.maximum(under(body)[0]["skin"].out(v)[0] - .002 * k, 0) / (DEEP * k), 9)
+        into = np.minimum(into, most)
         more[..., 0] = np.clip(into, 0, 1)[t] + 2 * (lost[t].all(1) | (g.face["hidden"] > 0))[:, None]
         more[..., 2] = np.clip(np.maximum(into, drawn_in(g, body, v, way, ("fall_long", "fall_tails"))[0]), 0, 1)[t]
     if g.slot == "Pants":                                  # What the painted tunic hangs over is not drawn with it.
@@ -872,7 +897,7 @@ def dress(g, body):
     if g.hand is not None:
         v, t, uv, n, w, more = g.hand.put_on(g, body, v, t, uv, n, w, more)
     many = glb(out / (body + ".glb"), g.name, v, t, uv, n, w, rest, more)
-    hidden, t, uv = covered(g, body, v, t)
+    t, uv = ut, uuv
     ij = (uv[t].mean(1) * MARKS).astype(int).clip(0, MARKS - 1)
     marks = np.zeros((MARKS, MARKS), np.uint8)
     marks[ij[hidden, 1], ij[hidden, 0]] = 255
