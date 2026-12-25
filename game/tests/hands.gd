@@ -586,9 +586,11 @@ func wire():
 	check(Protocol.decode_work(bytes,[]).is_empty(),"nor one about works this client does not know")
 	# What one is told is theirs alone.
 	check(Protocol.decode_work(w.making.message(crowd[5].who),spots).mine==[],"nobody hears what is only another's")
-	var snapshot := Protocol.encode_snapshot(w.snapshot(crowd[0]),w.habitat.actors).size()
-	print("Ten together: snapshot ",snapshot," bytes, works ",bytes.size()," (",whole.works.size()," works, 3 people at them), together ",snapshot+bytes.size()," of ",Hands.ROOM)
-	check(snapshot+bytes.size()<=1350,"with a busy snapshot it is one datagram (%d bytes)" % (snapshot+bytes.size()))
+	var snapshot := Protocol.encode_snapshot(w.snapshot(crowd[0]),w.habitat.actors)
+	print("Ten together: snapshot ",snapshot.size()," bytes, works ",bytes.size()," (",whole.works.size()," works, 3 people at them), each of ",Protocol.DATAGRAM)
+	check(snapshot.size()<=Protocol.DATAGRAM,"a busy snapshot is one datagram (%d bytes)" % snapshot.size())
+	check(bytes.size()<=Protocol.DATAGRAM,"and so are the works beside it (%d bytes)" % bytes.size())
+	await datagrams(snapshot,bytes)
 	# More than fits: one's own always, the others by turns.
 	var tight := {}
 	for i in 8:
@@ -599,9 +601,59 @@ func wire():
 	check(tight.size()==2,"with little room every work still gets its turn (%s)" % tight)
 	cost()
 
-# What eight busy works and ten people add to a tick.
+# The same two on their way to a real client, sent as host.gd sends them, and
+# counted as they leave. A message that was cut up is lost with any part of it.
+# The game also encrypts, which wraps each datagram and changes no count.
+func datagrams(snapshot: PackedByteArray,works: PackedByteArray):
+	var from := ENetMultiplayerPeer.new()
+	var to := ENetMultiplayerPeer.new()
+	check(from.create_server(0,1)==OK and to.create_client("127.0.0.1",from.host.get_local_port())==OK,"a server and a client")
+	var server := SceneMultiplayer.new()
+	var client := SceneMultiplayer.new()
+	for side in [[server,from],[client,to]]:
+		side[0].root_path = ^"/root"
+		side[0].multiplayer_peer = side[1]
+	var arrived := []
+	client.peer_packet.connect(func(_from,b): arrived.append(b))
+	for i in 300:
+		server.poll()
+		client.poll()
+		if client.get_peers() and server.get_peers():
+			break
+		await create_timer(.01).timeout
+	if not server.get_peers() or not client.get_peers():
+		check(false,"the client is let in")
+		return
+	# Datagrams for these messages, sent one straight after the other.
+	var sent := func(messages: Array) -> int:
+		server.poll()
+		from.host.pop_statistic(ENetConnection.HOST_TOTAL_SENT_PACKETS)
+		for m in messages:
+			server.send_bytes(m[0],server.get_peers()[0],MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,m[1])
+		return int(from.host.pop_statistic(ENetConnection.HOST_TOTAL_SENT_PACKETS))
+	var filled := func(size: int) -> Array:
+		var b := PackedByteArray()
+		b.resize(size)
+		return [[b,Protocol.CH_SNAPSHOT]]
+	check(sent.call([[snapshot,Protocol.CH_SNAPSHOT]])==1,"a busy snapshot leaves as one datagram")
+	check(sent.call([[works,Protocol.CH_WORK]])==1,"and the works as another")
+	check(sent.call([[snapshot.slice(0,300),Protocol.CH_SNAPSHOT],[works,Protocol.CH_WORK]])==2,"which they never share, however small")
+	check(sent.call(filled.call(Protocol.DATAGRAM))==1,"the most a message may hold is not cut up")
+	check(sent.call(filled.call(Protocol.DATAGRAM+20))==2,"and a longer one is, so the count can tell")
+	for i in 100:
+		client.poll()
+		if arrived.size()>=6:
+			break
+		await create_timer(.01).timeout
+	check(arrived.size()==6 and arrived[0]==snapshot and arrived[1]==works,"and they arrive as they were sent (%d of 6)" % arrived.size())
+	to.close()
+	from.close()
+
+# What eight busy works and ten people add to a tick. A world with them and one
+# without take turns, tick by tick, so that a slow second of this machine falls
+# on both. One after the other, the same code read -107 to 423 us.
 func cost():
-	var times := {}
+	var sides := []
 	for many in [false,true]:
 		var block: Dictionary = Post.BLOCK.duplicate(true)
 		block.works = {}
@@ -616,10 +668,13 @@ func cost():
 		steps(w,400)
 		for i in crowd.size():
 			ask(w,crowd[i],"post_%d" % (i%8),"begin")
-		var ticks := []
-		var sends := []
-		var saves := 0
-		for t in 1200:
+		sides.append({"world":w,"crowd":crowd,"ticks":[],"sends":[],"saves":0})
+	for t in 1200:
+		# Neither is always first.
+		for k in [t%2,1-t%2]:
+			var side: Dictionary = sides[k]
+			var w = side.world
+			var crowd: Array = side.crowd
 			for i in crowd.size():
 				w.steer(crowd[i],crowd[i].sequence+1,Vector2.from_angle(t*.05+i),false)
 				crowd[i].fight.player.health = 100.0
@@ -630,16 +685,22 @@ func cost():
 			var start := Time.get_ticks_usec()
 			var saved: int = w.write_usec
 			w.step()
-			ticks.append(Time.get_ticks_usec()-start-(w.write_usec-saved))
-			saves += w.write_usec-saved
+			side.ticks.append(Time.get_ticks_usec()-start-(w.write_usec-saved))
+			side.saves += w.write_usec-saved
 			if t%6==0:
 				start = Time.get_ticks_usec()
 				for g in crowd:
 					w.making.message(g.who)
-				sends.append(Time.get_ticks_usec()-start)
-		ticks.sort()
-		sends.sort()
-		times[many] = [ticks[600],ticks[1140],sends[100],ticks[-1],saves/1200]
+				side.sends.append(Time.get_ticks_usec()-start)
+	var busy: Dictionary = sides[1]
+	var most: int = busy.crowd.map(func(g): return busy.world.making.message(g.who).size()).max()
+	check(most<=Protocol.DATAGRAM and told(busy.world,busy.crowd[0]).works.size()==8,"eight works in sight are all told, in one datagram (%d bytes)" % most)
+	var times := {}
+	for many in [false,true]:
+		var side: Dictionary = sides[int(many)]
+		side.ticks.sort()
+		side.sends.sort()
+		times[many] = [side.ticks[600],side.ticks[1140],side.sends[100],side.ticks[-1],side.saves/1200]
 	var added: float = times[true][0]-times[false][0]+(times[true][2]-times[false][2])/6.0
 	print("Tick with ten people, us median/p95: no works ",times[false][0],"/",times[false][1],", eight works ",times[true][0],"/",times[true][1],", messages to all ",times[true][2]," every sixth tick. Added ",roundi(added)," us a tick. Slowest ",times[false][3]," and ",times[true][3],". Saving what changed, on average ",times[false][4]," and ",times[true][4])
 	check(added<300 or OS.has_environment("SLOW"),"a busy scene adds under 0.3 ms a tick (%d us)" % added)
@@ -815,7 +876,10 @@ func page():
 	for block in text.split("```").slice(1):
 		if block.begins_with("gdscript\n") or block.begins_with("json\n"):
 			code.append(block.substr(block.find("\n")+1))
+	check(not text.is_empty(),"docs/crafting/hands.md is there to read: run this from a whole checkout, not a copy of game/ alone")
 	check(code.size()>=3,"the page has its example")
+	if code.size()<3:
+		return
 	for part in [["bell.gd",0],["bell_view.gd",1]]:
 		FileAccess.open("user://"+part[0],FileAccess.WRITE).store_string(code[part[1]])
 	var kinds: Dictionary = JSON.parse_string("{"+code[2]+"}")

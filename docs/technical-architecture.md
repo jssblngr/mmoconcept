@@ -677,7 +677,7 @@ The Open Frontier (0.48 on its branch) and `main` (0.55) joined. Protocol 47, ar
 
 **Creatures.** The frontier's beds of sleeping creatures and the hive's dens share one roster. `Encounter.waken` opens the beds round each traveller, and `disturb` wakes one that a den-mate's alarm, a shriek or the Queen's call concerns, however far it lies from anyone. Anything touched while asleep (struck, shown, set by a test) is put in `roster.stirred` and is awake from the next tick. A test that touches all 5,151 of them keeps them all awake and runs ten times slower.
 
-**A creature on the wire takes 21 bytes,** down from 44 (`put_beast` in [protocol.gd](../game/protocol.gd)). More creatures live near any one place now, and a busy snapshot with a works message has to fit one datagram (`Hands.ROOM`). Places stay exact; the rest is good to a thousandth.
+**A creature on the wire takes 21 bytes,** down from 44 (`put_beast` in [protocol.gd](../game/protocol.gd)). More creatures live near any one place now, and a busy snapshot has to fit one datagram (`Protocol.DATAGRAM`). Godot sends every message off by itself, so the works message beside it has a datagram of its own and takes nothing from it. [Measured](playtesting.md#one-message-one-datagram). Places stay exact; the rest is good to a thousandth.
 
 **Rolled dens are data.** [wilds.py](../tools/penobay/wilds.py) reads the frontier's scattered dens from [dens.json](../tools/penobay/dens.json), so a new clearing removes the dens it crowds and moves no others. `build_world.py --force --roll` throws the dice again.
 

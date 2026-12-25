@@ -2515,7 +2515,7 @@ Linux, Godot 4.7.2, 22 December 2026.
 
 **0 failures on the finished change, with 0.63.0 merged in:** the seven gameplay suites, bar, system, satchel, atlas, identity, archery, stride, care, thunder, voyage, training, chat, night, display, landmarks, doorway, teachers, guise, ember, needs, lighthouse, evenings, tiles, chunking, accounts, sharing and select, with `life.sh`, `shared.sh`, `online.sh`, `hands.sh` and `ember.sh`. `ember.sh` exited 1 once beside another script, on the headless renderer's own leak, noted above, and 0 by itself. `online.sh` gave up once waiting for a server to start on a busy machine, and passed by itself. The seven, `life.sh`, `shared.sh`, system, identity, archery, stride, satchel, care and thunder also passed before it, on 0.61.
 
-**`tests/hands.gd` fails once, here and on `main` alike, at 0.62.0 and at 0.63.0:** "with a busy snapshot it is one datagram (1400 bytes)". Not looked into. Its timing check can fail too on a busy machine.
+**`tests/hands.gd` fails once, here and on `main` alike, at 0.62.0 and at 0.63.0:** "with a busy snapshot it is one datagram (1400 bytes)". Not looked into then, and [settled since](#one-message-one-datagram). Its timing check can fail too on a busy machine.
 
 Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --resolution 1280x720 -s tests/bar_views.gd`, with `-- client` for shared play.
 
@@ -2575,3 +2575,26 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 **Looked at:** the chest in the room, and both windows open, at 1280 × 720. **Changed after looking:** the chest's window covered the prompt at the foot of the screen.
 
 **Needs the Mac.** Whether the chest is found without being told, whether moving things is quick enough with a trackpad, and whether anybody still notices their satchel filling up.
+
+## One message, one datagram
+
+**Change.** `tests/hands.gd` had failed since 0.62 because a snapshot and the works beside it came to 1,394 bytes, over 1,350. They never travel together, so both the check and the server's sum were wrong. The server now gives the works a datagram of their own. No layout changed: version 0.74.0 and protocol 64 as before.
+
+**What the transport does,** measured with Godot 4.7.2, DTLS as the game sets it up, and a relay that noted every datagram:
+
+- Every `send_bytes` leaves at once in a datagram of its own (`put_packet` ends in a flush). Two messages of 1,000 bytes together are two datagrams, as are two of 1,394.
+- One message is cut in two above 1,363 bytes, and is lost if either half is. The 1,392 that Godot warns about is ENet's MTU with its headers in it. `Protocol.DATAGRAM` allows 1,350.
+
+**What it cost players.** The works got only what the snapshot left of 1,300 bytes. With eight or more people at the four ash trees, everybody missed 11 to 16% of what the trees beside them did. Now nobody misses any. There the snapshot is up to 1,232 bytes and the works up to 750. With fewer people nothing changes.
+
+**Checks in `hands`:**
+
+- The snapshot and the works each fit one datagram, counted as they leave a real connection. The limit itself is counted too: with 1,392 in its place the suite fails.
+- The time check keeps its 300 us. It timed one world after the other, so a slow second fell on one of them: 5 of 18 runs failed, on `main` and with this change alike, and the same code read from -107 to 423 us. The two worlds now take turns: 201 to 240 us in ten runs. With 120 us of extra work put in, it failed five times in five.
+- "The page has its example" fails only where `docs/` isn't beside `game/`. It still fails there, and now says why.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures before and after in the seven core suites, wire, chunking, satchel, accounts, sharing, select, felling, ember, shared, chest, `life.sh`, `shared.sh`, `online.sh` and `hands.sh`, and after it in `fishing.sh`.
+
+**One that comes and goes.** `forge.sh` fails on a busy machine, at "the camera is near" or "and answered": 5 of 12 on untouched `main` with six side by side. At the forge the server sends the very same bytes as before.
+
+**Not tested:** a Mac, and a real crowd over the internet.
