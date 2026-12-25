@@ -233,6 +233,27 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - **The linen has dark smudges** beside the seams, from the painting's shadows. The buckle on the boots is painted, and there is one on the inside too.
 - **In the painted boots** a little of the leggings may show at the back of the calf.
 
+**Checked,** on Linux. No Mac, and no frame rate was measured.
+- **Tests on the final build:** worn (698 checks), clothes, guise, content, wire, traveler and `life.sh`, all without failures. `tests/worn.gd` wasn't changed.
+- **Looked at in the final build:** the set at full length from two sides on ten bodies. The jerkin close up from the front, the side and the back, and in the green cloak, on the Human man and woman, the Elf woman and the Knott man. Running in the long orange cloak on the Human and Minou women.
+- **Only in builds shortly before it:** the set from the front, the side and the back on all fourteen. The other cloaks, running, swinging a sword, and the mixes with the painted clothes and the fine shirt, each on some bodies. The game's own camera, on four.
+- **Not looked at:** every mix on every body, and running in a mix with the painted clothes.
+
+**What changed in the shared tools,** each in a commit without the leather. It reaches any garment the next time it's built. **The fine shirt wasn't built again:** do that after joining, and look at it in cloaks.
+
+| Commit | Tool | What |
+| --- | --- | --- |
+| `08d074d` | wear.py | A piece with `arm=0` beside a hand no longer goes with the fingers. Skirts and tassets need this |
+| `f883914` | wear.py | New `thinned()`: fewer triangles, open edges kept |
+| `917d6cc` | wear.py | Only a Minou's seat stays open for a tail. The Knott woman's linen came through her trousers |
+| `a64c585` | wear_leg.py | `boot()` let the bare heel through. Rounder toes |
+| `7eebcb9` | wear_hand.py | `Hands(most=...)` limits the triangles, off unless asked for. The hands alone are about 6,500 on the Human man |
+| `51cdf34` | wear.py | Under a cloak a rigid piece no longer draws in (buckles burst), and edges that would tear aren't drawn. New `Garment.inner`. Trousers may draw in past the skin inside a boot |
+
+**Two lessons for the next set**
+- `over={"hose": ...}` also pushes sleeves off the hip. Give it a function that leaves the arms out.
+- `trousers(swell=...)` has to stop above the boots, or they stand in front of them and the boots' front isn't painted.
+
 ## Equipment
 
 **[The plan for clothing, armour and rare things](equipment.md)**, 25 December, and [the whole list](crafting/equipment-list.md).
