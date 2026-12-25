@@ -970,7 +970,7 @@ On his way back to the pier it's the same, the other way round.
 | ---: | --- | --- |
 | 1 | The Bear | Cedarhearth, inside the bottom step of the watchtower, where Tam comes down in the morning |
 | 2 | The Swallow | Under Saint Jonn's Bridge, on the side out of the wind |
-| 3 | The Two Stones | On the two stones at the lagoon, one dot on each. *The only one that's in two places* |
+| 3 | The Two Stones | On the two tall stones on the islet in the lagoon, one dot on each. *The only one that's in two places.* The flat ones on the shore are gone since 0.68.1. Whoever comes down from Pip's pool with its light still on them walks right between these |
 | 4 | The Queen | On the rock where Corrie sits to count, on the side she can't see |
 | 5 | The Late Arrow | The back of the farthest straw target in the Fighter's Yard. Nobody has ever hit it, so nobody has ever walked round it |
 | 6 | The Heron | Tamarak, on a post in the shallows. You have to stand in the water, and stand still |
