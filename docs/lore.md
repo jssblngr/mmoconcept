@@ -706,24 +706,73 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 - *The order is the Grafted, the Hollow, the Veil,* and at the end the core.
 - *The Grafted kill most of the Requited and drag the bodies deeper.*
 - *The core can be killed and grows back after a few days.*
-- *How the confusion works is open.* So is what becomes of the other three from that round, which weren't mentioned.
+- *The confusion lies to your eyes and leaves you your hands.* See below.
 
-The pictures, and how each creature could play, are on `claude/lore-deep`, in `docs/art/concepts/deep/` (README.md and the-veil.md).
+**"I agree with your recommendations",** 25 December, to what follows here: the threads, the knights brought home, the quiet days, the finger fungus as a sign, and the Grafted that drag a fallen traveller. The Gilled and the Still Ones rest.
 
-**What it is (proposed).** The Earth takes the dead back and makes something new of them. The Veil takes them and keeps them. Rotting is his oldest work, and deep down, where no sun comes, it went on without its second half. The core is the fruit, as a mushroom is. The rest is in the ground under the whole forest.
+The pictures, and how each creature could play, are on `claude/lore-deep`, in `docs/art/concepts/deep/` (README.md and the-veil.md). The next six will be painted by the creator with ChatGPT, from [these prompts](art/lore/veil-prompts.md).
 
-**Three threads (proposed)**
+**What it is.** The Earth takes the dead back and makes something new of them. The Veil takes them and keeps them. Rotting is his oldest work, and deep down, where no sun comes, it went on without its second half. The core is the fruit, as a mushroom is. The rest is in the ground under the whole forest.
+
+**Three threads**
 - *Whoever falls has a thread of blue moonlight* from their wisp to their body, and only they can see it. The knights have theirs still. The Veil has hold of the other end. **That's why the lights drift east: something is reeling them in.** A traveller who falls out there and is dragged sees their own thread swing round to the east.
 - *The Moon shows what is there.* It's the only light that isn't warm and doesn't frighten, so by the blue glow a Veil's lie can be seen for what it is.
 - *A knight has no star.* They never go to ground, so their debt is never begun. If somebody carries what is left of one, a breastplate, a helmet, back to the Earth's shrine, **a new star stands in the sky for two nights,** and one light in the forest is gone. Nobody says so.
 
-**Keeping it in check, for everybody (proposed).** If only the strongest can weaken it by killing the core, everyone else finds an empty room. So there are two ways:
+**Keeping it in check, for everybody.** If only the strongest can weaken it by killing the core, everyone else finds an empty room. So there are two ways:
 - *The core,* for a large and strong company.
 - *Bringing the knights home,* one at a time, for anybody who dares to walk into the trees and out again. Each one the Earth gets back is one less for the Veil to feed on, and it grows back more slowly.
 
-**When it grows back (proposed): by the second new moon.** A month is 28 days of the world, a little under two real days. So the quiet lasts between two and four real days, depending on when it was killed. Nobody announces it, and a scholar who watches the Moon can work it out. The dead man's fingers on the logs at the forest's edge show how far it has come: none, a few, a whole log of hands.
+**When it grows back.** The creator: "I like that - knights being brought back makes the veil grow back more slowly. But it should still have a hard cap that it respawns at some point". *The numbers are proposals.* A month is 28 days of the world, a little under two real days.
+- *Left alone:* at the second new moon after it fell. That's two to four real days.
+- *Each knight brought home* puts it off a little.
+- **Never later than the third new moon,** whatever anybody does: four to six real days.
+- Only so many knights are lying out there, since no new ones are dragged in while it's quiet. So the forest can be emptied, and then there is nothing more to do but wait.
+- Nobody announces any of it. A scholar who watches the Moon can work it out. The dead man's fingers on the logs at the forest's edge show how far it has come: none, a few, a whole log of hands.
 
-**While it is quiet** the pass to the monastery is open. That's the only time anybody can get there, and they had better be back before it closes.
+**The Grafted drag whoever has fallen,** a traveller too. Slowly, east, only while no standing friend is near, never through light, and never past the first Hollows. You can go to ground whenever you choose.
+
+##### The confusion
+
+**Decided:** it changes what you see. The creator: "Confusion could change your vision - if that's possible to make happen in game, that would be so cool. It would have to be disorienting and smooth, otherwise players would just stand still when confused to avoid hitting anything."
+
+**It can be done.** Each player's own computer draws their picture, so the lie is only in the picture. The server goes on knowing who is who. Somebody who switches the lie off in a changed game spares themselves and harms nobody.
+
+**Smooth (proposed).** Nobody sees the moment it begins. About twelve seconds in all.
+1. Threads drift in at the edge of your view. The colours drain. The ground sways a little, like a deck.
+2. Everything gets a soft second outline that slides away from it. *In that blur they change places:* your friend is a Hollow, the Hollow is your friend.
+3. Steps and voices come from the wrong side.
+4. It clears the same way, and you see whom you've been standing beside.
+
+**Why standing still is the wrong answer (proposed)**
+- *Threads gather on whoever doesn't move.* After two or three seconds they hold your feet and pull at your Balance.
+- *Walking shakes it off.* With every step it ends sooner. Whoever stands keeps it at its strongest.
+- *The lie comes to you.* The Hollows walk up looking like friends who come to help. A healer who gives them a hand is mending a Hollow.
+
+**So you have to move and judge, and there is one thing to judge by: breath.** It's always cold there, and whoever is alive has breath before their mouth. The false one has none. Nobody says so.
+
+**What ends it at once:** a scholar's blue light, which shows what is there, or a friend's hand.
+
+**If you strike a friend** it costs them Balance and they stagger. It never fells anybody.
+
+*To take care of:* some people get seasick. The swaying needs a setting that turns it down, while the change of places stays.
+
+*The smallest try:* one key in solo play, at night, with the pretend friend and two or three creatures standing in for Hollows. Twelve seconds of it on the creator's Mac tell us whether it's frightening, whether it's sickening, and what it costs in frames.
+
+##### The way to the monastery
+
+**While it is quiet the pass is open,** and only then. The creator: "I love the idea of it opening the pass to the monastery! We can add trainers or something in there to make it worth doing frequently."
+
+**What's there (proposed)**
+- *Teachers who don't speak.* You sit down beside one and stay. After a while you have learned it. A set of lessons is small, as with every teacher in this world, so there's a reason to come back each time the pass opens.
+    - **The Hum,** for healers: your mending goes on for a few breaths after you've put the ember away. That's just what somebody needs who can't hold one for long out there.
+    - **Cold Hands,** for everybody: warmth gathers on you more slowly, so *they* find you later.
+- *A page of the memoir,* somewhere else each time.
+- *Something for the crafts* that only grows or freezes up there. For the crafting session to say.
+
+**The danger is staying too long.** When the Veil comes back the pass closes, and whoever is up there must fight their way down or go to ground. Nobody warns you. But a little while before, **the monks stop humming.**
+
+**What nobody up there knows (proposed).** Those who have finished lie down in the snow at the top, as near to the Sun as they can get. They leave the Earth's body where he can't reach it, and something else can. At night the peak has a faint shine. "Snow," say the soldiers at the fort. **It's threads.** So the monks aren't kept from the world by the Veil. They're feeding it.
 
 **What it's called.** The Veil is our name for it. At the fort they still say "them". Only the monk at Mab's might say the word, and then not about the forest: "There's a veil over it. You think you'll lift it. No. Mm-mm."
 
