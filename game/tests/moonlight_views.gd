@@ -3,6 +3,8 @@
 #   --rendering-driver opengl3 --audio-driver Dummy -s tests/moonlight_views.gd -- out=/tmp/moon size=1280x720 pool:23:14
 # Each shot is what:hour:moon[:zoom[:seconds[:body]]]
 #   beside   by the pool        pool   standing in it for so many seconds
+#   try      in it with a torch in hand, while the eggs would like to and daren’t; seconds is how long
+#   play     all of it as it is played, one picture every five seconds; seconds is how many pictures
 #   given    still in it, with the light on them and the eggs going out
 #   hill     walking down towards the lagoon with the light on them, so many seconds of it left
 #   friend   the same, with somebody beside them who carries a torch
@@ -50,6 +52,7 @@ func run():
 			"beside": at = pool+Vector2(.4,-2.6)
 			"pool": scene.pool.bathing = {"you":[seconds,pool,9.0]}
 			"given": scene.book.moon.left = 200.0
+			"try": scene.book.worn.Left = "torch"
 			"shore": at = Vector2(1440.5,6001.5)
 			"over":
 				at = Vector2(1440.4,6019)
@@ -65,6 +68,9 @@ func run():
 		scene.zoom = float(part[3]) if part.size()>3 and part[3] else 18.0
 		if part.size()>5:
 			scene.play_as(part[5])
+		if part[0]=="play":
+			await played(scene,pool,hour,float(part[2]),int(seconds),out)
+			continue
 		scene.lagoon.look(scene.motion.map,hour,float(part[2]))
 		settle(scene,at,hour,float(part[2]))
 		scene.lagoon_view.there = float(scene.lagoon.open)
@@ -74,7 +80,7 @@ func run():
 		extras.clear()
 		if part[0]=="friend":
 			with_torch(scene,at+Vector2(1.7,.35),going)
-		var eggs: float = clampf(seconds/scene.Moonlight.POOL.brightens,0.0,1.0) if part[0]=="pool" else .45 if part[0]=="given" else 0.0
+		var eggs: float = scene.pool.woken(seconds) if part[0]=="pool" else .45 if part[0]=="given" else scene.pool.dare(seconds) if part[0]=="try" else 0.0
 		scene.fight.player.facing = going.normalized() if going else Vector2(-.55,-.85)
 		for i in 180:
 			if i==150:
@@ -104,6 +110,28 @@ func run():
 				print("  ",child.name," ",child.get_class()," ",child.visible," ",child.position)
 		print("Rendered ",shot," lamps ",scene.lamps.slots.filter(func(s): return s.lamp.visible).size())
 	quit(0)
+
+# With the scene's own steps, on the hill as anybody would see it.
+func played(scene,pool: Vector2,hour: float,moon: float,pictures: int,out: String):
+	settle(scene,pool,hour,moon)
+	scene.set_moonlight([],0.0)
+	scene.fight.player.facing = Vector2(-.55,-.85)
+	var seen := 0
+	for i in pictures:
+		var after := i*5.0
+		if after>40.0:
+			after = 40.0+(after-40.0)*.16
+		while seen<int(after*60):
+			seen += 1
+			scene._physics_process(1.0/60)
+		scene.hero.reset_physics_interpolation()
+		scene._process(.01)
+		RenderingServer.render_loop_enabled = true
+		for k in 2:
+			await RenderingServer.frame_post_draw
+		RenderingServer.render_loop_enabled = false
+		root.get_texture().get_image().save_png(out.path_join("play_%04.1f.png" % after))
+		print("Rendered ",after," s: eggs %.2f, on them %.2f, left %.0f" % [scene.pool.eggs,scene.hero.moon.level if scene.hero.moon else 0.0,scene.book.moon.left])
 
 var extras := []
 func with_torch(scene,at: Vector2,going: Vector2):

@@ -9,6 +9,9 @@ const NET := .62             # how much of the light's reach the ripples cover
 const SPECKS := 14
 const STEPS := 8
 const RING := 2.4            # seconds until a ring has gone
+const CREST := 3.6           # and until the wide one has, when it is all on them
+const WIDE := 9.0            # how far that one goes, m
+const WATER := .45           # where it begins on them, m: as high as they stand in the pool
 const HEIGHT := 1.45         # where on them the light is, m
 static var dark := 1.0       # how much of it shows: nothing by day (lamps.gd)
 static var ripples := true   # whether the ground has any (display.gd)
@@ -22,6 +25,11 @@ var skin := ShaderMaterial.new()
 var haze := MeshInstance3D.new()
 var water := MeshInstance3D.new()
 var rings := []              # [east, south, seconds, how hard], newest last
+var _crest := CREST          # seconds since then
+var _from := Vector2.ZERO    # and where
+var _goal := 0.0
+var _up := false             # whether it is climbing up them
+var _rising := 0.0           # which has to be seen, and then settles
 var _foot := 0
 var _rest := 0.0
 
@@ -58,6 +66,14 @@ func advance(actor,dt: float):
 	var goal: float = shown[0] if shown else 0.0
 	if shown:
 		reach = shown[1]
+	# It has come all the way up.
+	if goal>=1.0 and _goal>.9 and _goal<1.0:
+		_crest = 0.0
+		_from = Vector2(global_position.x,global_position.z)
+	if goal!=_goal:
+		_up = goal>_goal and goal<1.0
+	_goal = goal
+	_rising = move_toward(_rising,float(_up),dt if _up else dt*.3)
 	if level<=0 and goal<=0:
 		return
 	# The server tells of its last seconds one at a time.
@@ -75,16 +91,21 @@ func advance(actor,dt: float):
 	var tall: float = 1.75*actor.stature()
 	skin.set_shader_parameter("level",level)
 	skin.set_shader_parameter("strength",dark)
+	skin.set_shader_parameter("rising",_rising)
 	skin.set_shader_parameter("tall",tall)
-	haze.material_override.set_shader_parameter("strength",level*level*dark)
+	skin.set_shader_parameter("low",WATER/tall)
+	_crest = minf(CREST,_crest+dt)
+	haze.material_override.set_shader_parameter("strength",(lerpf(level*level,level,_rising)+1.4*exp(-_crest*2.4)*float(_crest<CREST))*dark)
 	haze.material_override.set_shader_parameter("tall",tall)
 	water.visible = ripples
 	if ripples:
 		tread(actor,dt)
 		var look: ShaderMaterial = water.material_override
 		var across := reach*NET
-		water.scale = Vector3(across*2,7,across*2)
+		var box := maxf(across,WIDE) if _crest<CREST else across
+		water.scale = Vector3(box*2,7,box*2)
 		look.set_shader_parameter("reach",across)
+		look.set_shader_parameter("crest",Vector4(_from.x,_from.y,_crest/CREST,WIDE))
 		look.set_shader_parameter("strength",level*dark)
 		look.set_shader_parameter("stands",global_position)
 

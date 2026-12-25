@@ -11,6 +11,7 @@ extends RefCounted
 
 const Content = preload("res://content.gd")
 const Clock = preload("res://clock.gd")
+const Moonlight = preload("res://moonlight.gd")
 const HURT := .45          # of their Health
 const SOON := 20000        # ms since they last spoke
 const NEWS := 6
@@ -33,7 +34,8 @@ static func greeting(book,id: String,hello: String,context: Dictionary,rng: Rand
 	var told := gossip(book,context,rng)
 	if told and rng.randf()<.4:
 		return told
-	var fitting: Array = g["any"]+g.get(Clock.period(context.get("hour",Clock.CALM)),[])
+	var hour: float = context.get("hour",Clock.CALM)
+	var fitting: Array = g["any"]+g.get("night" if id==Moonlight.POOL.keeper and Moonlight.nightfall(hour) else Clock.period(hour),[])
 	fitting += g.get(book.profession,[])
 	return pick(book,id,fitting,rng)
 

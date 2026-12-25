@@ -5,6 +5,8 @@
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/moonlight.gd
 extends SceneTree
 
+const PoolView = preload("res://moonpool_view.gd")
+const Voices = preload("res://voices.gd")
 const World = preload("res://world.gd")
 const Motion = preload("res://motion.gd")
 const Moonlight = preload("res://moonlight.gd")
@@ -41,6 +43,8 @@ func run_all():
 	place(m)
 	gift()
 	conditions()
+	tries()
+	keeper()
 	others()
 	midnight()
 	signing_out()
@@ -103,7 +107,7 @@ func place(m):
 	check(w.pool.present(),"there is a pool")
 	var stood := 0
 	for i in 24:
-		for far: float in [0.0,.5,1.0,1.3]:
+		for far: float in [0.0,.5,1.0,1.3,1.55]:
 			var p := pool+Vector2.from_angle(i*TAU/24)*far
 			check(m.clear_spot(p),"it can be stood in at %s" % (p-pool))
 	# And walked into from every side.
@@ -137,14 +141,18 @@ func place(m):
 func gift():
 	at(23.0)
 	var g = come("Mara",pool)
-	wait(30)
-	check(w.pool.eggs>.8 and w.pool.climbed("Mara")==0,"first only the eggs (%.2f)" % w.pool.eggs)
+	wait(4)
+	check(w.pool.eggs>.15 and w.pool.climbed("Mara")==0,"first only the eggs (%.2f)" % w.pool.eggs)
 	check(Moonlight.shown(g.book,w.pool.climbed("Mara")).is_empty(),"and nothing on them yet")
-	wait(18)
-	var part: float = w.pool.climbed("Mara")
-	check(part>.3 and part<.8,"then the blue climbs (%.2f)" % part)
+	wait(5)
+	check(w.pool.climbed("Mara")>.03,"but soon there is (%.2f)" % w.pool.climbed("Mara"))
+	# Both go on rising to the end, or people take the eggs for all there is.
+	for i in 6:
+		var had := [w.pool.eggs,w.pool.climbed("Mara")]
+		wait(5)
+		check(w.pool.eggs-had[0]>.05 and w.pool.climbed("Mara")-had[1]>.12,"after %d seconds there is more to see on both (%s, %.2f, %.2f)" % [14+i*5,had,w.pool.eggs,w.pool.climbed("Mara")])
 	check(not lit(g) and not said(g,Moonlight.POOL.given),"and it is not theirs yet")
-	wait(14)
+	wait(3)
 	check(lit(g) and said(g,Moonlight.POOL.given),"then it is on them, and the log says so")
 	check(g.fight.events.filter(func(e): return Moonlight.POOL.given in str(e)).size()==1,"once")
 	check(Moonlight.level(g.book)==1.0,"all the way up")
@@ -162,7 +170,7 @@ func gift():
 	check(not lit(g) and Moonlight.shown(g.book).is_empty(),"and is gone")
 	for time in 2:
 		put(g,pool)
-		wait(66)
+		wait(44)
 		check(lit(g) and g.book.moon.left>Moonlight.GIFT.lasts-8,"whoever gets in again has it again")
 		g.book.moon.left = 0.0
 		put(g,pool+Vector2(0,-5))
@@ -181,7 +189,7 @@ func conditions():
 	var g = come("Thorn",pool)
 	var tried := func(label: String,wanted:=false):
 		dry(g)
-		soak(66)
+		soak(44)
 		check(lit(g)==wanted,label)
 		dry(g)
 	tried.call("with everything as it should be",true)
@@ -189,14 +197,16 @@ func conditions():
 	for p: Vector2 in [Vector2(1.7,0),Vector2(0,-1.8),Vector2(-1.8,0)]:
 		put(g,pool+p)
 		tried.call("not from the edge, %s" % p)
-	put(g,pool+Vector2(1.2,0))
-	tried.call("but anywhere in the water",true)
+	check(Moonlight.POOL.reach>PoolView.WIDE and Moonlight.POOL.reach<PoolView.WIDE+.15,"as far as the water goes, and hardly farther")
+	for i in 8:
+		put(g,pool+Vector2.from_angle(i*TAU/8)*PoolView.WIDE)
+		tried.call("but anywhere in the water, up to the rim (%d)" % i,true)
 	put(g,pool)
 	# When.
-	for hour in [12.0,18.0,20.5,20.9,5.1,6.0]:
+	for hour in [12.0,18.0,20.0,20.4,5.3,6.0]:
 		at(hour)
 		tried.call("not at %.1f" % hour)
-	for hour in [21.1,0.5,3.0]:
+	for hour in [20.6,21.1,0.5,3.0,5.1]:
 		at(hour)
 		tried.call("at %.1f" % hour,true)
 	# Under what moon. New is three days and a half of twenty-eight.
@@ -232,16 +242,18 @@ func conditions():
 	check(g.fight.motion.point.distance_to(pool)<2.2 and not lit(g) and w.pool.climbed("Thorn")==0,"not while walking about in it")
 	put(g,pool)
 	dry(g)
-	wait(50)
+	wait(33)
 	var before: float = w.pool.climbed("Thorn")
 	put(g,pool+Vector2(.6,0))
-	wait(1)
-	check(absf(before-w.pool.climbed("Thorn")-.23)<.04,"a step to the side costs six seconds of it (%.2f, %.2f)" % [before,w.pool.climbed("Thorn")])
+	wait(.9)
+	check(w.pool.climbed("Thorn")==before,"a step to the side only holds it up (%.2f, %.2f)" % [before,w.pool.climbed("Thorn")])
+	wait(4)
+	check(w.pool.climbed("Thorn")>before+.08,"and it goes on")
 	put(g,pool)
 	dry(g)
-	wait(55)
+	wait(35)
 	g.fight.motion.point += Vector2(.03,0)
-	wait(7)
+	wait(8)
 	check(lit(g),"being nudged a little is no matter")
 	# Alive.
 	dry(g)
@@ -254,15 +266,106 @@ func conditions():
 	g.fight.motion.storey = 0
 	# Stepping out and in again.
 	dry(g)
-	wait(40)
+	wait(30)
 	put(g,pool+Vector2(3,0))
-	wait(9)
-	check(w.pool.eggs<.1,"whoever steps out leaves it dark (%.2f)" % w.pool.eggs)
+	var held: float = w.pool.bathing.Thorn[0]
+	wait(5)
+	check(absf(held-w.pool.bathing.Thorn[0]-10)<.2,"walking out lets it sink, twice as fast as it came (%.1f, %.1f)" % [held,w.pool.bathing.Thorn[0]])
+	wait(12)
+	check(w.pool.eggs==0,"until it is dark (%.2f)" % w.pool.eggs)
 	put(g,pool)
-	wait(40)
+	wait(36)
 	check(not lit(g),"and begins again")
 	w.leave("Thorn")
 	w.people.erase("Thorn")
+
+# It answers whoever is nearly right: the eggs come up a little, and shrink back.
+func tries():
+	at(23.0)
+	var g = come("Hazel",pool)
+	g.book.add("torch")
+	var watch := func(seconds: float) -> Array:
+		var out := [0.0,0,0]     # how bright at the most, how often, how many steps dark
+		var before := 0.0
+		for i in int(seconds*60):
+			w.tick += 1
+			w.steep()
+			out[0] = maxf(out[0],w.pool.eggs)
+			out[1] += int(before<=0 and w.pool.eggs>0)
+			out[2] += int(w.pool.eggs<=0)
+			before = w.pool.eggs
+		return out
+	var nothing := func(label: String):
+		dry(g)
+		var out: Array = watch.call(30)
+		check(out[0]==0,"%s, nothing at all (%s)" % [label,out])
+	var answers := func(label: String):
+		dry(g)
+		check(watch.call(2.5)[0]==0,"%s: not at once" % label)
+		var out: Array = watch.call(28)
+		check(out[0]>.55 and out[0]<.66 and out[1]==4 and out[2]>28*60*.35,"%s: part of the way, and back, every seven seconds (%s)" % [label,out])
+		check(not lit(g) and w.pool.climbed("Hazel")==0,"%s: and no more than that" % label)
+	g.book.hold("torch","Left")
+	answers.call("a torch in the hand")
+	put(g,pool+Vector2(0,PoolView.WIDE))
+	answers.call("at the rim")
+	put(g,pool+Vector2(0,1.9))
+	nothing.call("beside the water")
+	put(g,pool)
+	for hour in [12.0,20.0]:
+		at(hour)
+		nothing.call("at %.0f" % hour)
+	at(23.0,0,0.5)
+	nothing.call("without a moon")
+	at(23.0)
+	g.fight.player.health = 0
+	nothing.call("fallen")
+	g.fight.player.health = 100
+	g.book.hold("torch","")
+	g.book.profession = "Healer"
+	g.book.show_stone(true)
+	answers.call("an ember in the hand")
+	g.book.dark = true
+	answers.call("a dark one")
+	g.book.dark = false
+	g.book.show_stone(false)
+	# Somebody else's.
+	var b = come("Moss",pool+Vector2(6,0))
+	b.book.add("torch")
+	b.book.hold("torch","Right")
+	answers.call("somebody’s torch close by")
+	put(g,pool+Vector2(3,0))
+	nothing.call("a torch, and nobody in the water")
+	put(g,pool)
+	# And put away in the middle of it, it goes on from there.
+	b.book.hold("torch","")
+	dry(g)
+	soak(44)
+	check(lit(g),"with the light put away it comes")
+	var had: Array = watch.call(20)
+	check(had[2]>17*60,"and with some of it on them it asks for nothing (%s)" % [had])
+	for who in ["Hazel","Moss"]:
+		w.leave(who)
+		w.people.erase(who)
+
+# The keeper's night lines begin and end with it, and nobody else's do.
+func keeper():
+	var rng := RandomNumberGenerator.new()
+	var hint := "from inside the pool"
+	for hour in [12.0,19.0,20.4,20.6,21.5,2.0,5.1,5.3,7.0]:
+		var book := Wardrobe.new()
+		book.bind(w.guest().fight)
+		var heard := false
+		for i in 60:
+			book.greeted.erase("moonwright")
+			heard = heard or hint in Voices.greeting(book,"moonwright","",{"hour":hour},rng)
+		check(heard==Moonlight.nightfall(hour) and heard==(hour>20.5 or hour<5.2),"at %.1f the keeper %s it" % [hour,"says" if heard else "doesn’t say"])
+	var seen := false
+	for i in 60:
+		var other := Wardrobe.new()
+		other.bind(w.guest().fight)
+		seen = seen or Voices.greeting(other,"host","",{"hour":20.6},rng) in Voices.VOICES.greetings.host.night
+	check(not seen,"for everybody else it is still dusk")
 
 func others():
 	at(23.0)
@@ -296,18 +399,19 @@ func others():
 	tried.call("nor does the same light on somebody else",true)
 	# Running past with a torch costs what the water had, and not the evening.
 	dry(a)
-	wait(50)
+	wait(35)
+	var so_far: float = w.pool.bathing.Aster[0]
 	b.book.hold("torch","Left")
 	wait(3)
 	b.book.hold("torch","")
-	check(w.pool.climbed("Aster")==0 and not lit(a),"a torch that goes by puts it back")
+	check(absf(so_far-w.pool.bathing.Aster[0]-6)<.2 and not lit(a),"a torch that goes by puts it back a little (%.1f, %.1f)" % [so_far,w.pool.bathing.Aster[0]])
 	wait(40)
 	check(lit(a),"and it comes again")
 	# Whoever goes away takes what they had with them.
 	dry(a)
 	dry(b)
 	put(b,pool+Vector2(.6,0))
-	wait(50)
+	wait(30)
 	w.leave("Briar")
 	wait(.1)
 	check(not w.pool.bathing.has("Briar"),"nobody who has left goes on standing in it")
@@ -401,7 +505,7 @@ func dishonest():
 		act(g,ask[0],ask[1],ask[2])
 	check(g.book.moon==before,"nothing a client can say brings it")
 	# As many messages as they like, and headings that lie about standing still.
-	for i in 40*60:
+	for i in 30*60:
 		for k in 3:
 			w.steer(g,g.sequence+1,Vector2.ZERO,true)
 		w.step()
@@ -433,9 +537,9 @@ func sent():
 	var told := frame(b)
 	check(told.size()>13 and told[13]==0.0 and told[1].Mica[36]==[],"nothing is told of a pool asleep")
 	var quiet := size_of(b)
-	wait(45)
+	wait(32)
 	told = frame(b)
-	check(told[13]>.95 and told[1].Mica[36].size()==2 and absf(told[1].Mica[36][0]-w.pool.climbed("Mica"))<.01,"somebody near sees the eggs and how far it has climbed")
+	check(told[13]>.8 and told[1].Mica[36].size()==2 and absf(told[1].Mica[36][0]-w.pool.climbed("Mica"))<.01,"somebody near sees the eggs and how far it has climbed")
 	check(size_of(b)-quiet==3,"which is three bytes (%d)" % (size_of(b)-quiet))
 	wait(20)
 	told = frame(b)
@@ -543,9 +647,13 @@ func solo():
 	scene.motion.point = pool
 	scene.sync_view()
 	check(scene.motion.height_at(pool)-scene.hero.position.y>.2,"solo: they stand in the water, not on it")
-	step.call(48)
-	check(scene.pool_view.glow>.9 and scene.hero.moon and scene.hero.moon.level>.2 and scene.hero.moon.level<.8,"solo: the eggs, then the blue")
-	step.call(15)
+	step.call(33)
+	check(scene.pool_view.glow>.8 and scene.hero.moon and scene.hero.moon.level>.5 and scene.hero.moon.level<.9,"solo: the eggs, and the blue")
+	check(scene.hero.moon._rising==1.0 and scene.hero.moon._crest==scene.hero.moon.CREST,"solo: which is plain to see while it climbs")
+	step.call(9)
+	check(scene.hero.moon._crest<scene.hero.moon.CREST,"solo: a wide ring when it is all on them")
+	step.call(5)
+	check(scene.hero.moon._crest==scene.hero.moon.CREST and scene.hero.moon._rising==0.0,"solo: once, and then it settles")
 	check(scene.book.moon.left>100 and scene.hero.moon.level==1.0 and scene.hero.moon.visible,"solo: and it is on them")
 	scene.lamps.advance(23.0,scene.hero.position,.6)
 	check(scene.lamps.carried.any(func(p): return p.get("own",false) and p.look[1]==scene.lamps.MOON),"solo: it is a light to see by")
@@ -560,10 +668,52 @@ func solo():
 		scene.fight.player.mending = maxf(0,scene.fight.player.mending-1.0/60)
 		scene.hero.pose(Vector2.ZERO,1.0/60,scene.fight.player)
 	check(outfit.material_overlay==scene.hero.moon.skin,"solo: and it is there again afterwards")
+	# Whoever comes back with it on them gets no ring for it.
+	for shown in [[],[1.0,9.0]]:
+		scene.hero.moonlit(shown)
+		for i in 60:
+			scene.hero.pose(Vector2.ZERO,1.0/60,scene.fight.player)
+	check(scene.hero.moon._crest==scene.hero.moon.CREST and scene.hero.moon._rising==0.0,"solo: no ring for what was there already")
 	scene.motion.point = pool+Vector2(0,-25)
 	step.call(130)
 	check(scene.book.moon.left==0 and not scene.hero.moon.visible and outfit.material_overlay==null,"solo: and then it has gone")
 	scene.lamps.advance(23.0,scene.hero.position,.6)
 	check(scene.lamps.carried.is_empty(),"solo: with its light")
+	scene.queue_free()
+	await process_frame
+	await whole()
+
+# All of it as it is played, each step the scene's own: a Healer who comes with
+# the ember in the hand, stands at the rim, wonders, and puts it away with its key.
+func whole():
+	var scene = load("res://coast.tscn").instantiate()
+	root.add_child(scene)
+	scene.set_physics_process(false)
+	await process_frame
+	var play := func(seconds: float) -> float:
+		var most := 0.0
+		for i in int(seconds*60):
+			scene._physics_process(1.0/60)
+			most = maxf(most,scene.pool_view.glow)
+		return most
+	scene.clock.hour = 20.6
+	scene.clock.moon = 14.0
+	scene.clock.day = 500.0+20.6/24
+	scene.book.profession = "Healer"
+	scene.book.show_stone(true)
+	scene.refresh()
+	scene.motion.ensure_at(pool)
+	scene.motion.storey = 0
+	scene.motion.point = pool+Vector2(-1,1).normalized()*(PoolView.WIDE-.02)
+	var tried: float = play.call(9)
+	check(scene.book.stone and tried>.45 and tried<.7 and not scene.hero.moon,"played: with the ember in the hand the eggs try (%.2f)" % tried)
+	scene.bar.number(scene.bar.key_of("stone"),false)
+	play.call(.5)
+	check(not scene.book.stone,"played: its key puts it away")
+	tried = play.call(8)
+	check(tried>.15,"played: and at once there is something to see (%.2f)" % tried)
+	play.call(34)
+	check(scene.book.moon.left>110 and scene.hero.moon.level==1.0,"played: and after forty seconds it is on them (%.0f)" % scene.book.moon.left)
+	check(scene.fight.events.any(func(e): return Moonlight.POOL.given in str(e)),"played: and the log says so")
 	scene.queue_free()
 	await process_frame
