@@ -252,8 +252,9 @@ func deep():
 # The parties who should bring her down, and those who should not.
 var finds := 0
 # Ten of 300 bring her down about once in thirteen tries, so one win in three
-# is luck and two are not.
-const HERS := [["FFFFFHHH",550,.7,1.0],["FFFFH",600,.3,1.0],["FFFFFFHHHH",300,0.0,.34],["FFFHH",400,0.0,.2]]
+# is luck and two are not. Four of 600 with one Healer win three times in ten:
+# three tries would come up empty one time in three, twenty hardly ever.
+const HERS := [["FFFFFHHH",550,.7,1.0,3],["FFFFH",600,.1,.6,20],["FFFFFFHHHH",300,0.0,.34,3],["FFFHH",400,0.0,.2,3]]
 func queen():
 	heading()
 	# Always there, to see who may reach for it. It changes no fight.
@@ -268,6 +269,6 @@ func queen():
 	if asked:
 		return
 	for row in HERS:
-		var r := tally(row[0],row[1],"BroodQueensChamber",300.0,3)
+		var r := tally(row[0],row[1],"BroodQueensChamber",300.0,row[4])
 		check(r.won>=row[2] and r.won<=row[3],"the Queen against %s of %d ranks: %.2f, wanted %.1f to %.1f" % [row[0],row[1],r.won,row[2],row[3]])
 	check(finds>=4,"her amber was drawn for (%d times)" % finds)
