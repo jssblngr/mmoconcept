@@ -135,7 +135,7 @@ Not every place is on a map or a sign.
 Your satchel
 ------------
 
-You start with eight spaces. Five of one good share a space. Each spare garment takes a whole one. The bar on the satchel button shows how full it is.
+You start with eight spaces. Ten of one good share a space. Each spare garment takes a whole one. The bar on the satchel button shows how full it is.
 
 Whatever doesn't fit stays on the ground, so make room and gather again. You can sell to Nib, one at a time or all at once. You can also choose a good in the satchel and set down one or all of it. Anyone may pick up what you set down, for about ninety seconds. After that it is gone.
 
@@ -144,6 +144,10 @@ Something truly rare doesn't join the bundle. It lies glowing by itself, and who
 Tarn on the West Pier makes larger packs. The larger one takes hides as well as glints.
 
 If your traveler already carried more than fits, nothing is lost. You just can't take on more until there is room.
+
+**Your sea chest** came off the ship with you. It stands in the Copper Kettle in Pebblewick, just inside the door to the street, and it holds 40 spaces. Stand beside it and press **E**. The chest opens next to your satchel. Choose something in either one to move one or all of it across, or double-click it to move all of it. **E**, **Esc** or walking away closes both.
+
+You have one chest, in one place, and only you can open it. Everybody's stands in the same spot, so don't be surprised when a friend takes out things you never put in. A torch stays at your belt, and you can't take out a second shirt of a kind you already have with you.
 
 Friends
 -------

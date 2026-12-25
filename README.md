@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.73.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.74.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -13,7 +13,9 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**0.73 · Odds and ends.** Small things were put right.
+**0.74 · Odds and ends.** Small things were put right.
+
+**0.73 · Your sea chest.** It came off the ship with you and stands in the Copper Kettle: 40 spaces that nobody else can open. Ten of one good now share a space.
 
 **0.72.2 · A hand for Barrow.** Healers learn a little by raising him.
 

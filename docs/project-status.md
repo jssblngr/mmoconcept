@@ -1,12 +1,31 @@
-# The Clearing · POC 0.73.0
+# The Clearing · POC 0.74.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.73 · Odds and ends · 25 December
+## 0.74 · Odds and ends · 25 December
 
-**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.73.0`, protocol 63; archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.74.0`, protocol 64; archive 21 and tile check `1991ac30c6f5` as before. **Host and players update together.** Saves are untouched.
 
 What it is, with a picture and the Mac playtest route, is on the [spoiler page](teachers.md#a-playtest-route-for-both): step 6 of the second list, about five minutes, solo. No page a player reads says more than that small things were put right. [Checks](playtesting.md)
+
+## 0.73 · The sea chest · 25 December
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.73.0`, protocol 63, archive 21, tile check `1991ac30c6f5`. **Host and players update together.** Once 0.73 has saved a traveller, older versions can’t open them.
+
+![The chest, open beside the satchel](art/chest/open.jpg)
+
+- **Every traveller has a sea chest** of 40 spaces, inside the street door of the Copper Kettle. **E** opens it beside the satchel. The server decides what goes in and out, and only for somebody standing there.
+- **Ten goods to a space** in place of five. [What it changes](decisions.md#25-december--the-sea-chest)
+- **Orris has something to say about it,** if asked.
+- **Not built:** moving it by coach, and a bound chest of 60.
+
+**Mac playtest route, five minutes.**
+1. Gather a few things, then go into the Copper Kettle by the door facing the street. The chest is on your left. Press **E**.
+2. Put one in, put all in, and double-click something in each window. Is it clear which button does what?
+3. Run up to it and press **E** on the way: you should come to a halt beside it. Then click to run off with it open. Both windows should close and you should keep running.
+4. Talk to Orris, then ask about the chest. Does **E** ever pick the chest when you wanted a person, or the other way round?
+5. Quit, start again, and look inside.
+6. Hunt for a while near town. Do you still notice your satchel filling up?
 
 ## 0.72.2 · A hand for Barrow · 25 December
 
@@ -52,11 +71,11 @@ What it is, with a picture and the Mac playtest route, is on the [spoiler page](
 
 ## Planned: every item but clothing and armour · 25 December
 
-**Design only, nothing built.** [Everything you can hold](crafting/items.md) leads to the weapons, the creatures with names and the whole list. **Spoilers.**
+**Design only.** [Everything you can hold](crafting/items.md) leads to the weapons, the creatures with names and the whole list. **Spoilers.**
 
 **Decided by the creator:** a necklace and one ring. Two weapons ready, at the hip and on the back. One sea chest in one place, moved by coach. Rare parts can be sold. An auction house in Fort Rostock, later. Everything else there is a proposal.
 
-**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **First to build, without waiting for crafting:** ten goods to a space, the chest, Old Marrow's claw.
+**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **Built since, in 0.73:** ten goods to a space, and the chest. **Next that needn't wait for crafting:** Old Marrow's claw.
 
 ## 0.71 · A light in the mist · 25 December
 

@@ -810,3 +810,14 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 - **The coach** ([carriage.gd](../game/carriage.gd)) is only a picture. It trails him by its shafts, rolls by as far as it goes, and gets its passengers from the clock. Its two meshes are cut from the village's cart by `tools/looks/coach.gd`; run that again if the cart changes.
 - **A bandage** ([dressing.gd](../game/dressing.gd)): `use` in items.json marks a thing that is used up from the satchel.
 
+## 0.73 · The sea chest
+
+**The rules** are in [sea_chest.gd](../game/sea_chest.gd), for solo play and the server alike: `beside()`, `put()` and `take()`. What lies in it is `chest` on the traveller's book ([wardrobe.gd](../game/wardrobe.gd)), item id to count like `bag`. `filled()` and `fits()` count spaces for both.
+
+**On the wire.** Two requests, `stow` and `fetch`, with an item and `one` or `all`. No number is ever sent. The server checks that the traveller stands there, is on their feet and isn't being hunted, and then moves what fits. The contents go to their owner only, in the record they already get after every change.
+
+**In the save.** `chest`, written once there is something in it. Archive 21, so that an older server refuses the traveller. It would have read the rest and saved it again without the chest.
+
+**In the world.** The chest is the workshop's own prop, `SeaChest` on tile 7_20. `chest` in [items.json](../game/data/items.json) says where it stands and from where it is opened. If the prop is moved, change both. [tests/chest.gd](../game/tests/chest.gd) fails when nothing solid stands there, or when it can be opened from the street.
+
+**On screen.** The chest is a second leaf of the satchel page in [satchel.gd](../game/satchel.gd), drawn to the left of the window. `_has_point()` lets the window take clicks there while it is open. `coast.chest_here()` decides whether **E** means the chest or somebody standing by: whichever is nearer.

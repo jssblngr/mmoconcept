@@ -4,10 +4,20 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.73 · Odds and ends · 25 December 2026
+## 0.74 · Odds and ends · 25 December 2026
 
 - **Small things were put right.**
 - **Host and players update together.** Travelers are untouched.
+
+## 0.73 · Your sea chest · 25 December 2026
+
+![An old sea chest just inside the door of the Copper Kettle](art/chest/tavern.jpg)
+
+- **You have a sea chest.** It came off the ship with you, and it has stood in the Copper Kettle in Pebblewick ever since, just inside the door to the street. Stand beside it and press **E**.
+- **It holds 40 spaces.** Goods and spare clothes go in and out from your satchel. Nobody else can open it, and nothing in it is ever lost. Friends have theirs in the same place.
+- **It's the only one.** You can't reach into it from anywhere else.
+- **Ten of one good share a space,** where it was five. It counts for the satchel and the chest.
+- **Host and players update together.** Travelers are kept. Once 0.73 has saved a traveler, older versions can’t open them.
 
 ## 0.72.2 · A hand for Barrow · 25 December 2026
 

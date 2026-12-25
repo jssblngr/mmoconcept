@@ -536,7 +536,7 @@ A player list already existed under **O**. It opened over the satchel and hid pa
 
 | Choice | Why | Where to change it |
 | --- | --- | --- |
-| 8, 14 and 20 spaces; five of a good to a space | The limit is met after about 130 creatures near town. [Worked out below](#how-soon-the-satchel-fills). | [items.json](data-files.md) |
+| 8, 14 and 20 spaces; five of a good to a space (ten [since 0.73](#25-december--the-sea-chest)) | The limit is met after about 130 creatures near town. [Worked out below](#how-soon-the-satchel-fills). | [items.json](data-files.md) |
 | Canvas pack 6 glints; hide pack 12 and 4 hound hides, both from Tarn | The first is about 25 creatures near town. The second gives a reason to face the Holt. | items.json |
 | The torch hangs at the belt and takes no space | A full satchel must never keep it in your hand | `spaces_for()` in wardrobe.gd |
 | A bag replaces the last one | One decision at a time, no bags within bags | code |
@@ -564,7 +564,7 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 
 ### Proposals, not built
 
-- **A chest at home**, or in the tavern, for clothing you aren't using. It would let the satchel stay small.
+- **A chest at home**, or in the tavern, for clothing you aren't using. It would let the satchel stay small. *[Built in 0.73](#25-december--the-sea-chest), for goods as well.*
 - **The largest bag from Tamarak's leatherworkers**, so that it is found rather than bought in town.
 - **Refusing a share, and ignoring someone.** Not needed among invited friends. Needed before strangers play.
 - **Looking at another traveler**, to admire their clothes at close range.
@@ -1411,3 +1411,25 @@ They are gone from today's files. The Git history still has them.
 - A fish needs 4 to 7 right answers, and three misses lose it. Fish no longer run from footsteps or torches. Catches always go in the satchel.
 
 **Proposals, not built.** Fishing skill and gear that change how many pulls a fish makes and how long each stays open ([fishing](crafting/fishing.md#not-built-yet-skill-and-gear)). A Stardew-style meter for the fight instead, if left and right feels dull. Wood in the satchel.
+
+## 25 December · The sea chest
+
+*Built as 0.73, from the [item plan](crafting/items.md#the-sea-chest). Spoilers there.*
+
+**Creator direction.** "One chest, one place", and "Build the ten goods to a space and the sea chest".
+
+**What that settles.** One chest for each traveller, in one place, and not a bank with a branch in every town. It keeps the distance between towns worth something.
+
+**Chosen for the prototype, not yet by the creator.**
+- **40 spaces.** Enough for one of every garment and 280 goods. If people make a second traveller just to store things, it is too small.
+- **Everybody's stands in the same spot,** just inside the street door of the Copper Kettle. One chest is drawn, and each traveller finds their own things in it.
+- **E at the chest ends a run,** unlike E to talk or gather. You would be past it before it was open. A click sets you off again and closes it.
+- **Not from outside, and not in a fight.** The ground it is opened from ends short of the wall.
+- **A torch stays at the belt,** and nobody goes about with two of a garment, though the chest may hold a spare.
+- **While it is open the satchel puts things in,** and doesn't set them down on the floor.
+- **A save with something unknown in the chest is refused,** as it is for the satchel, and the copy before it is used. A chest is where people keep what they value.
+- **Older versions refuse the new saves,** because they would have dropped the chest without a word.
+
+**Ten to a space, and what it costs.** Five was chosen in 0.47 so that the limit is felt. Near town, where a few goods drop again and again, a bag now takes about twice as many creatures to fill. On a hunt with many kinds of creature it hardly changes: a satchel fills after about 28 creatures where it was 26, because each kind takes a space of its own. That is my estimate from the drop rates, not from play. When [goods get grades](crafting/making.md), each grade will take a space too, which is what the ten are for. If nobody notices their bag any more before then, change `stack` in items.json.
+
+**Not built.** Barrow taking the chest to Fort Rostock, and a bound chest of 60 spaces.

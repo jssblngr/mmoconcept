@@ -153,7 +153,7 @@ func shared_play():
 	w.action(a,2,"wear","torch","off")
 	check(a.book.bag.get("torch",0)==1,"and it can be put out")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(a.book.file))
-	check(saved.version==20.0 and saved.worn.has("Left"),"and is kept with the traveller")
+	check(saved.version==21.0 and saved.worn.has("Left"),"and is kept with the traveller")
 
 # Stands in for the client's stream round one cave.
 class Viewer extends Node3D:

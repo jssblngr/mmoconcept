@@ -24,7 +24,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","no_bow","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","chest_full","chest_second","no_bow","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -1490,7 +1490,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","bags"],"the file")
+	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","bags","chest"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
@@ -1584,6 +1584,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 
 # 0.47: how much a traveller can carry (wardrobe.gd spaces and used).
 const MOST_SPACES := 30    # what the satchel page shows at once
+const MOST_IN_CHEST := 42  # and what the chest beside it does
 static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: Dictionary,catalogue: Dictionary):
 	out["stack"] = c.whole(source,"stack","the file",1)
 	out["first_bag"] = c.text(source,"first_bag","the file")
@@ -1615,6 +1616,14 @@ static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: 
 	if source.get("bags") is Dictionary and not built.has(out.first_bag):
 		c.say('first_bag: there is no bag with the id "%s".%s' % [out.first_bag,c.guess(out.first_bag,built.keys())])
 	out["bags"] = built
+	# 0.73: the sea chest (sea_chest.gd). at is where it stands and stand the middle
+	# of the ground it is opened from, reach metres to every side.
+	var chest: Dictionary = c.group(source,"chest","the file")
+	c.only(chest,["title","note","spaces","at","stand","reach"],"chest")
+	out["chest"] = {"title":c.text(chest,"title","chest"),"note":c.text(chest,"note","chest"),"spaces":c.whole(chest,"spaces","chest",1),
+		"at":c.point(chest,"at","chest"),"stand":c.point(chest,"stand","chest"),"reach":c.number(chest,"reach","chest",.5,4.0)}
+	if out.chest.spaces>MOST_IN_CHEST:
+		c.say('chest: spaces can be at most %d, which is what its page shows.' % MOST_IN_CHEST)
 
 # 0.55: the maps a traveller can own and the names written on them (atlas.gd).
 static func build_maps(c: Checker,source: Dictionary,residents,names,items) -> Dictionary:
