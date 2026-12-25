@@ -71,6 +71,12 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 			# A tabard is cut to clear a harness and the widest tunic, and draws in to whichever is there.
 			thick = worn.has("Shirt") and about(cut(worn.Shirt,body)).get("thick",false)
 			tucked = not thick
+		if slot=="Boots" and worn.has("Pants") and about(cut(worn.Pants,body)).has("tops"):
+			# Boots and wraps under a long skirt come through it at a run, so only what stands out below it is drawn. Her shins are left out as well.
+			var skirt: MeshInstance3D = skeleton.get_node_or_null("WornPants")
+			var low: float = skirt.get_meta("whole").get_aabb().position.y if skirt else 9.0
+			low += .17 if body=="thoom_f" else 0.0  # Her feet come out in front of it, and would float.
+			hem = low if low+.04<piece.get_meta("whole").get_aabb().end.y else 0.0
 		piece.mesh = shown(folder+"/"+body,piece.get_meta("whole"),gear[3]>0,tucked,slot=="Pants" and gear[0]!="",over!="" and slot=="Pants" and gear[2]!="" and not worn.has("Boots") and body not in load("res://under.gd").BAREFOOT,hem,winds)
 		piece.material_override = paint(worn[slot],folder)
 		var size: float = load("res://painted.gd").stature(body)*about(folder).get("deep",1.0)

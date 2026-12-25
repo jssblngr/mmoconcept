@@ -98,6 +98,8 @@ static func shown(body: String,whole: ArrayMesh,off: int,hose: bool,cloaked: boo
 	var left := PackedInt32Array()
 	var feet := 4 if body in BAREFOOT else 0
 	var covers: Array = worn.map(func(id): return Worn.hides(id,body))
+	# Grey is what a collar covers, which isn't drawn under a cloak.
+	var least := .5 if cloaked else .2
 	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
 	for i in range(0,index.size(),3):
 		var flag := flags[index[i]]
@@ -109,7 +111,7 @@ static func shown(body: String,whole: ArrayMesh,off: int,hose: bool,cloaked: boo
 		# Or under something that covers it whole.
 		if covers:
 			var at := (uv[index[i]]+uv[index[i+1]]+uv[index[i+2]])/3.0
-			if covers.any(func(marks): return marks.get_pixel(clampi(int(at.x*marks.get_width()),0,marks.get_width()-1),clampi(int(at.y*marks.get_height()),0,marks.get_height()-1)).r>.5):
+			if covers.any(func(marks): return marks.get_pixel(clampi(int(at.x*marks.get_width()),0,marks.get_width()-1),clampi(int(at.y*marks.get_height()),0,marks.get_height()-1)).r>least):
 				continue
 		var seen := off|feet
 		if sort==1:

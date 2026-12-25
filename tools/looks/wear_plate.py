@@ -609,32 +609,6 @@ def leg_plates(name="plate_legs", sheet="plate", **looks):
 
 # ---------------------------------------------------------------- the hands
 
-@lru_cache(None)
-def hand_places():
-    """His right hand: how far along, across and out of its back every corner is at rest, and where it is as drawn."""
-    b = W.base()
-    rest = W.stand("human_m")[0]
-    at, foot, a, _, _, long, wide = frame("human_m", "R")
-    _, _, _, bb, c, _, _ = frame("human_m", "R")
-    i = (b.sign > 0) & (b.arm > .5) & (b.along > 1.80)
-    n = W.normals(rest, b.tris)[i]
-    p = rest[i]
-    # What wear_hand.py has as out of the back of a hand is out of its palm.
-    return (p - at) @ a / long, (p - foot) @ bb / wide, -(n @ c), b.p[i], b.n[i]
-
-
-def on_hand(u, v, out):
-    """Places over the back of his right hand: u from the wrist (0) to the knuckles (1), v from the little finger (0) to the forefinger (1)."""
-    U, V, N, p, n = hand_places()
-    back = N > .25
-    U, V, p, n = U[back], V[back], p[back], n[back]
-    d = (U - np.asarray(u)[..., None]) ** 2 + (V - np.asarray(v)[..., None]) ** 2 * .7
-    w = np.exp(-d / .012) + 1e-9 * np.exp(-d)
-    w /= w.sum(-1, keepdims=True)
-    way = W.unit((w[..., None] * n).sum(-2))
-    return (w[..., None] * p).sum(-2) + way * np.asarray(out)[..., None]
-
-
 def gauntlets(name="plate_gloves", sheet="plate", **looks):
     b = W.base()
     g = made_of(name, "Gloves", looks, sheet, who=W.EVERYBODY)
@@ -652,13 +626,7 @@ def gauntlets(name="plate_gloves", sheet="plate", **looks):
     for q in ((p, t, c, uv), W.mirrored(p, t, c, uv)):
         g.add(*q, gap=gap, arm=1, reach=.06, **STEEL)
         g.lines[g.groups] = np.concatenate([(rows[j] * (1 - u) + np.roll(rows[j], -1, 0) * u) * (1 if q[0] is p else np.array([-1, 1, 1])) for j in (0, 7) for u in np.arange(0, 1, .1)])
-    # Three lames over the back of the hand, the last with the knuckles.
-    a = np.linspace(-.12, 1.12, 8)
-    for u0, u1, o0, o1 in ((-.10, .36, .0065, .0095), (.30, .68, .0055, .0085), (.62, 1.06, .0050, .0085)):
-        A, V = grid(a, [0, .5, 1])
-        round_ = .004 * (2 * abs(A - .5)) ** 3
-        last = .006 * abs(np.sin(np.pi * 2 * (A + .12) / 1.24 * 1)) * V ** 3 * (u1 > 1)
-        plate(g, on_hand(u0 + (u1 - u0) * V - .05 * (2 * abs(A - .5)) ** 2 * V, A, o0 + (o1 - o0) * V - round_ + last), both=True, thick=.0025, floor=.003, middle=hand_places()[3].mean(0), bones={"Hand": 1.}, room=.7)
+    # The plates on the back of the hand and the fingers are painted: raised ones looked clumsy there.
     return g
 
 

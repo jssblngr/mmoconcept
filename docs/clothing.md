@@ -208,6 +208,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - A plate needs `Garment.coarse`: large triangles are then kept clear of the skin between their corners too.
 - What is on a head brings its own `Garment.fit`. New faces rest up to 5 cm off the figure's own head bone: use `heads()`.
 - Hands hang beside hips. Say `arm=0` for what is on the trunk or a leg there.
+- **A collar is ironed,** or a short neck crumples it (`ironed()` in wear_shirt.py). And skin under a collar is grey in `_hides.png`: not drawn, unless a cloak has taken the collar away.
 - **Under a cloak** the tool now sees to four things by itself, for every garment: nothing is drawn above the cloak's collar, left-over scraps aren't either, no place draws in much further than the one beside it, and what lies under a piece goes in with it. Look all the same: at the throat, in the opening in front, and at the belt from behind.
 - **Judge pale cloth at noon in the game,** beside a healer, and not on the grey boards. The first fine shirt was a safe cream there and white in the sun. `tests/worn.gd` now wants undyed cloth and dyes below 0.60 (`light` in about.json); the shirt has 0.49.
 - **Build shape and picture together** when a set was made on another machine (no `--shape`). The layout may come out differently, and then the picture sits wrong.
@@ -280,7 +281,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 | --- | --- | ---: |
 | **Harness:** breast, back, collar, shoulders, arms, belt, hip plates over quilted linen | everybody | 8,100 |
 | **Leg plates:** thighs and knees over quilted linen | everybody | 4,300 |
-| **Gauntlets:** a cuff and three plates over a leather glove, with painted finger plates | everybody | 4,200, of which the hands themselves 3,000 |
+| **Gauntlets:** a steel cuff over a leather glove, with painted plates on the back of the hand and the fingers | everybody | 4,000, of which the hands themselves 3,000 |
 | **Sabatons:** greave and pointed foot | who can wear boots | 2,400 |
 | **Helm:** open in front, its visor pushed up | who can wear hats | 1,000 |
 
@@ -316,9 +317,9 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 ### Clothes
 
-![Both skirts on all seven women, standing, running and in cloaks](art/clothing/skirts.jpg)
+![Both skirts on all seven women, and the Human woman running](art/clothing/skirts.jpg)
 
-![Quilted coat, felt hat and ankle wraps on all fourteen bodies](art/clothing/clothes.jpg)
+![Quilted coat, felt hat and ankle wraps on five of the bodies](art/clothing/clothes.jpg)
 
 *Since 25 December. Made by [wear_clothes.py](../tools/looks/wear_clothes.py). Tested on Linux, not on a Mac. Only looks, and nobody can come by them yet: solo, **U**, then the character page.*
 
@@ -339,7 +340,8 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 **Known flaws**
 - **Running in the short skirt,** a kneecap may show through just above the hem when the knee is highest, a little more with a shirt over it.
-- **Running in the long skirt,** the sole of the foot that is kicked up may show through behind, and a Frosk's feet get ahead of the hem.
+- **Running in the long skirt,** the sole of the foot that is kicked up may show through behind. Boots and wraps are only drawn below its hem (`worn.gd`), or they'd come through it.
+- **The Frosk woman's shins show in front of the long skirt at a run:** her stride is longer than the cloth, and without them her feet would float. A speck of her shows at the back of the waistband.
 - **At a run** a raised thigh in trousers may show through the coat just above its hem.
 - **The coat over a skirt** pinches the skirt at mid thigh, and it flares out again below.
 - **In a long cloak** a thin line of the coat's hem may show behind, on the Dwarf man and the Frosk man.
@@ -354,7 +356,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 ### The four finds
 
-![All four on a Human, a Dwarf, a Halfling, a Frosk and a Minou, from in front and behind, and each one close up](art/clothing/finds.jpg)
+![All four on a Human, a Halfling, a Frosk and a Dwarf, from in front and behind, and each one close up](art/clothing/finds.jpg)
 
 *Since 25 December. **Spoiler.** Made by [wear_finds.py](../tools/looks/wear_finds.py) and [wear_seal.py](../tools/looks/wear_seal.py). There is no painting of them: shape and colours are drawn in code. Seen on Linux, not on a Mac. Only looks, and nobody can come by them yet: solo, **U**, then the character page.*
 

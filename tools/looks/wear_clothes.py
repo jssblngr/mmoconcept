@@ -368,14 +368,15 @@ def skirt(name):
     g.light = light
 
     def hide(body, mid, v):
-        """The skin and linen that would come through the cloth at any step. All the rest of them stays, whoever looks from below."""
+        """The skin and linen that would come through the cloth at any step. All the rest of them stays, whoever looks from below.
+        A Frosk's stride takes her feet out in front of a long hem: without her shins they would float."""
         who, rows, w = g.hung
         assert who == body
         p, t, held, _ = shape(W.A / "under" / (body + ".glb"))
         _, _, _, k, new = W.stand(body)
         low = rows[-1, :, 1].min()
         one = W.together(p, 4)
-        some = (p[:, 1] < rows[0, :, 1].min() - .004 * k) & (p[:, 1] > low + c["stays"] * k) & (held[:, -1] < .15) & (held[:, ARMS].sum(1) < .1)
+        some = (p[:, 1] < rows[0, :, 1].min() - .004 * k) & (p[:, 1] > low + (c["stays"] + (.22 if name == "skirt_long" and body == "thoom_f" else 0)) * k) & (held[:, -1] < .15) & (held[:, ARMS].sum(1) < .1)
         bad = np.zeros(one.max() + 1, bool)
         bad[one[np.nonzero(some)[0][pokes(body, p[some], held[some, :-1], rows, w, .0035 * k)]]] = True
         near = W.links(t, len(p), one)

@@ -121,6 +121,16 @@
 
 ![Leather, mail, plate and the Requited's on a Human, a Dwarf, a Minou and a Frosk](art/clothing/armour.jpg)
 
+- **The clothes:** a short and a long skirt, the quilted coat, the felt hat, the ankle wraps. [How they look and their flaws](clothing.md#clothes).
+
+![Both skirts on all seven women](art/clothing/skirts.jpg)
+
+![Quilted coat, felt hat and ankle wraps](art/clothing/clothes.jpg)
+
+- **How the four finds look when worn.** Not the creatures, and not what they do. [More](clothing.md#the-four-finds).
+
+![Knuckle gloves, the Bishop's pin, Nell's coat and Hanna's wraps](art/clothing/finds.jpg)
+
 - **The rules:** who can wear boots, hats and skirts. A place for gloves, saved and shown to others.
 - **Pictures** in the bag and on the character page for everything on the list that is worn.
 - **A trunk to try things on.** **U** in solo play, then choose on the character page. Nothing in it is yours or is saved.
@@ -132,10 +142,10 @@
 | Leather, *done and joined* | `claude/equip-leather` | Jerkin, leggings, gloves, boots |
 | Mail, *done and joined* | `claude/equip-mail` | Hauberk, leggings, gloves, boots, coif |
 | Plate and the Requited's, *done and joined* | `claude/equip-plate` | Harness, leg plates, gauntlets, sabatons, helm. Then the Requited's, with the tabard |
-| Clothes, *being made* | `claude/equip-clothes` | Both skirts, the quilted coat, felt hat, ankle wraps |
-| The four finds, *being made* | `claude/equip-finds` | Knuckle gloves, the Bishop's pin, Nell's coat, Hanna's wraps |
+| Clothes, *done and joined* | `claude/equip-clothes` | Both skirts, the quilted coat, felt hat, ankle wraps |
+| The four finds, *done and joined* | `claude/equip-finds` | Knuckle gloves, the Bishop's pin, Nell's coat, Hanna's wraps |
 
-They start from this branch, and I join them back here. Nothing goes to `main` without the creator's word.
+They started from this branch, and all are joined back here. Nothing goes to `main` without the creator's word.
 
 ## To decide, for the creator
 

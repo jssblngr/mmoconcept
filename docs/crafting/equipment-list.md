@@ -10,14 +10,20 @@
 
 Anybody can own these. They are looks only, but for the quilted coat.
 
+![The fine shirt](../art/clothing/fine-shirt.jpg)
+
+![Both skirts](../art/clothing/skirts.jpg)
+
+![Quilted coat, felt hat and ankle wraps](../art/clothing/clothes.jpg)
+
 | | Worn | Who | By | Made from | Work | Model | Found |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
 | **Fine shirt** · takes dye<br/>A button-down with a collar. Creator's wish | Shirt | Everyone | Tailoring, Hand | 3 linen, 2 thread and cord, 2 horn scales | 35 min | made | |
-| **Short skirt** · takes dye<br/>Ends just above the knees. Creator's wish | Pants | Women | Tailoring, Hand | 2 wool cloth, 1 thread and cord, ½ horn scales | 22 min | planned | |
-| **Long skirt** · takes dye<br/>To the ankles. Creator's wish | Pants | Women | Tailoring, Hand | 4 wool cloth, 2 thread and cord, ½ horn scales | 38 min | planned | |
-| **Quilted coat** · takes dye<br/>What goes under metal, worn by itself. The one bit of protection anybody can work toward in a month | Shirt | Everyone | Tailoring, Hand | 6 padding, 4 linen, 4 thread and cord, 1 straps and grips | 2.0 h | planned | |
-| **Felt hat** · takes dye<br/>A broad brim against rain and opinions | Head | No Minou, no Frosk | Tailoring, Anybody | 4 raw wool, 1 lye soap | 20 min | planned | |
-| **Ankle wraps** · takes dye<br/>Linen wound round the shins, the feet left free. So that Halflings and Frosk have something for that place too | Boots | Everyone | Tailoring, Anybody | 1 linen, 1 thread and cord | 11 min | planned | |
+| **Short skirt** · takes dye<br/>Ends just above the knees. Creator's wish | Pants | Women | Tailoring, Hand | 2 wool cloth, 1 thread and cord, ½ horn scales | 22 min | made | |
+| **Long skirt** · takes dye<br/>To the ankles. Creator's wish | Pants | Women | Tailoring, Hand | 4 wool cloth, 2 thread and cord, ½ horn scales | 38 min | made | |
+| **Quilted coat** · takes dye<br/>What goes under metal, worn by itself. The one bit of protection anybody can work toward in a month | Shirt | Everyone | Tailoring, Hand | 6 padding, 4 linen, 4 thread and cord, 1 straps and grips | 2.0 h | made | |
+| **Felt hat** · takes dye<br/>A broad brim against rain and opinions | Head | No Minou, no Frosk | Tailoring, Anybody | 4 raw wool, 1 lye soap | 20 min | made | |
+| **Ankle wraps** · takes dye<br/>Linen wound round the shins, the feet left free. So that Halflings and Frosk have something for that place too | Boots | Everyone | Tailoring, Anybody | 1 linen, 1 thread and cord | 11 min | made | |
 
 ## Leather
 
@@ -191,12 +197,14 @@ One of each is worn. The part comes from [a creature with a name](named.md), and
 
 *Creator, 25 December: "All four finds."* One of each in about a year, in a world of twenty people. [How each is come by, as proposed](../equipment.md#four-things-to-keep-for-life).
 
+![All four](../art/clothing/finds.jpg)
+
 | | Worn | Who | Part, as proposed | Model | Found |
 | --- | --- | --- | --- | --- | --- |
-| **Hanna's wraps**<br/>Balance comes back 3% sooner while you're on the move | Boots | Everyone | A lock of white hide, left by Quick Hanna, a white hind, only in snow | planned | |
-| **The Bishop's pin**<br/>One blow in fifty costs no Balance | Head | Everyone | A long silver pin in the nest of the Bishop, a raven who takes shining things | planned | |
-| **Nell's coat**<br/>Rain, mud and wading don't cost you your footing | Mantle | Everyone | The coat Salt Nell, a white seal, leaves with somebody who sits with her until the tide turns | planned | |
-| **Knuckle gloves**<br/>One blow in fifty that would have gone wide doesn't | Gloves | Everyone | The forepaws of Knuckles, a very old bear who hunts whoever hunted most that day | planned | |
+| **Hanna's wraps**<br/>Balance comes back 3% sooner while you're on the move | Boots | Everyone | A lock of white hide, left by Quick Hanna, a white hind, only in snow | made | |
+| **The Bishop's pin**<br/>One blow in fifty costs no Balance | Head | Everyone | A long silver pin in the nest of the Bishop, a raven who takes shining things | made | |
+| **Nell's coat**<br/>Rain, mud and wading don't cost you your footing | Mantle | Everyone | The coat Salt Nell, a white seal, leaves with somebody who sits with her until the tide turns | made | |
+| **Knuckle gloves**<br/>One blow in fifty that would have gone wide doesn't | Gloves | Everyone | The forepaws of Knuckles, a very old bear who hunts whoever hunted most that day | made | |
 
 ## New goods for these
 

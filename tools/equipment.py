@@ -61,6 +61,8 @@ def write():
            "**Model:** *made* is a garment that fits everybody and can be tried on in solo play with **U**. *Built* is in the game. *Planned* is only written down.", ""]
     for s in E["sets"]:
         out += ["## " + s["title"], "", s["note"], ""]
+        for name, what in s.get("pictures", {}).items():
+            out += ["![%s](../art/clothing/%s.jpg)" % (what, name), ""]
         if s.get("sheet"):
             if (I.ROOT / "docs/art/clothing" / (s["sheet"] + ".jpg")).exists():
                 out += ["![%s, as made](../art/clothing/%s.jpg)" % (s["title"], s["sheet"]), "", "[The painting it is made from](../art/concepts/equipment/%s.jpg)" % s["sheet"], ""]
@@ -88,8 +90,8 @@ def write():
                                                                said(I.cost(key) / 60) if m["in"] else "–", BUILT.get(key, "built" if m.get("live") else "planned")))
         out.append("")
     out += ["## Four to keep for life", "", "*Creator, 25 December: \"All four finds.\"* One of each in about a year, in a world of twenty people. [How each is come by, as proposed](../equipment.md#four-things-to-keep-for-life).", "",
-            "| | Worn | Who | Part, as proposed | Model | Found |", "| --- | --- | --- | --- | --- | --- |"]
-    out += ["| **%s**<br/>%s | %s | %s | %s | %s | |" % (f["title"], f["does"], f["slot"], WHO[f["who"]], f["from"], "made" if (I.ROOT / "game/art/worn" / f["id"] / "about.json").exists() else "planned") for f in E["finds"]]
+            "![All four](../art/clothing/finds.jpg)", "", "| | Worn | Who | Part, as proposed | Model | Found |", "| --- | --- | --- | --- | --- | --- |"]
+    out += ["| **%s**<br/>%s | %s | %s | %s | %s | |" % (f["title"], f["does"], f["slot"], WHO[f["who"]], f["from"], "made" if (I.ROOT / "game/art/worn" / f["id"] / "about.json").exists() or (I.ROOT / "game/art/painted" / ("cloak_%s_color.jpg" % f["id"])).exists() else "planned") for f in E["finds"]]
     out.append("")
     out += ["## New goods for these", "", "| | From | Work | For |", "| --- | --- | ---: | --- |"]
     for key, g in GOODS.items():

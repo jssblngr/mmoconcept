@@ -7,7 +7,7 @@
 		"boiled": {"title": "Boiled leather", "by": "Leatherworking", "depth": "maker", "in": {"wholehide": 1, "wax": 1, "tanbark": 2}, "makes": 1, "min": 20, "rest": "three real days in the vat, then wax", "for": "Jerkins and boots"}
 	},
 	"sets": [
-		{"title": "Clothing", "note": "Anybody can own these. They are looks only, but for the quilted coat.", "pieces": {
+		{"title": "Clothing", "pictures": {"fine-shirt": "The fine shirt", "skirts": "Both skirts", "clothes": "Quilted coat, felt hat and ankle wraps"}, "note": "Anybody can own these. They are looks only, but for the quilted coat.", "pieces": {
 			"fine_shirt": {"title": "Fine shirt", "slot": "Shirt", "who": "everyone", "by": "Tailoring", "depth": "hand", "in": {"linen": 3, "thread": 2, "scales": 2}, "min": 25, "dyed": true, "does": "A button-down with a collar. Creator's wish"},
 			"skirt_short": {"title": "Short skirt", "slot": "Pants", "who": "women", "by": "Tailoring", "depth": "hand", "in": {"woolcloth": 2, "thread": 1, "scales": 0.5}, "min": 15, "dyed": true, "does": "Ends just above the knees. Creator's wish"},
 			"skirt_long": {"title": "Long skirt", "slot": "Pants", "who": "women", "by": "Tailoring", "depth": "hand", "in": {"woolcloth": 4, "thread": 2, "scales": 0.5}, "min": 25, "dyed": true, "does": "To the ankles. Creator's wish"},

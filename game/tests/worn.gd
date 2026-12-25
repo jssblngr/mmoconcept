@@ -56,6 +56,16 @@ func marked(picture: Image) -> bool:
 			return true
 	return false
 
+# How many triangles there are at the very top of the bare body, where the neck goes on into the head.
+func neck(mesh: Mesh,top: float) -> int:
+	var arrays := mesh.surface_get_arrays(0)
+	var places: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var many := 0
+	for i in range(0,index.size(),3):
+		many += int(minf(places[index[i]].y,minf(places[index[i+1]].y,places[index[i+2]].y))>top-.03)
+	return many
+
 # By item, on one body: the piece, its bones, its seams, and what it hides.
 func fitted(id: String,body: String,folder: String):
 	var name := "%s on %s" % [id,body]
@@ -90,6 +100,12 @@ func fitted(id: String,body: String,folder: String):
 			check(not actor.skeleton.get_meta("hooded",false),name+" leaves the hair alone")
 			check(box.size.x>tall*.10 and not marked(Worn.hides(id,body)),name+" covers no skin")
 		check(pin or under!=null and under.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()<actor.skeleton.get_meta("under").surface_get_arrays(0)[Mesh.ARRAY_INDEX].size(),name+" hides what it covers")
+		if slot=="Shirt" and under and not body.begins_with("thoom"):  # A Frosk's head goes over the collar.
+			# Skin is left out under it, but not the neck that comes out of it, or the head floats.
+			var bare: ArrayMesh = actor.skeleton.get_meta("under")
+			var top: float = bare.get_aabb().end.y
+			var share := neck(under.mesh,top)/maxf(neck(bare,top),1)
+			check(share>.6,"%s leaves the neck: %.2f of it" % [name,share])
 		# Beside everything else they might wear, and in a cloak.
 		on.merge({"Mantle":"ember","Shirt":"flax","Pants":"oat","Boots":"hide"},true)
 		on[slot] = id

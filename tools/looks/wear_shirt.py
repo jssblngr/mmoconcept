@@ -49,7 +49,36 @@ def collar(b, g, shirt):
     d, way = shirt.out(inner[0])
     inner[0] -= way * np.maximum(d - .001, 0)[:, None] * .8
     p, t, c, uv = W.sewn(np.concatenate([rows, inner]), closed=False, flip=True)
-    g.add(p, t, c, uv, gap=.004, reach=.05, arm=0, dye=1, rough=.92, crease=80, cloaked=False)
+    at_ = g.add(p, t, c, uv, gap=.004, reach=.05, arm=0, dye=1, rough=.92, crease=80, cloaked=False)
+    g.mend = lambda body, v, w: (ironed(g, body, v, at_, len(turn)), w)
+
+
+def ironed(g, body, v, at, cols):
+    """The collar as it was cut: on a short neck every corner is moved a little differently, which crumples it. How far they went is evened out
+    round the neck, and all of a column goes out by what the skin still asks for."""
+    k = W.stand(body)[3]
+    was, c = (q[at:].reshape(-1, cols, 3) for q in (g.p, v))
+    move = ndimage.gaussian_filter1d(ndimage.gaussian_filter1d(c - was, 5, axis=1, mode="nearest"), .8, axis=0, mode="nearest")
+    c = was + move
+    skin = W.under(body)[0]["skin"]
+    for _ in range(3):
+        need = np.maximum(.003 * k - skin.out(c[1:].reshape(-1, 3))[0].reshape(-1, cols), 0).max(0)
+        need = ndimage.gaussian_filter1d(ndimage.maximum_filter1d(need, 5, mode="nearest"), 1.5, mode="nearest")
+        out = c - c[:4].mean((0, 1))
+        out[..., 1] = 0
+        c = c + W.unit(out) * need[:, None]
+    # The fall lies on the shoulders as it did when it was cut.
+    cloth = g.tris[g.face["group"] == 1]
+    then, now = W.Surface(g.p, cloth), W.Surface(v, cloth)
+    for i in range(5, 9):
+        off = then.out(was[i])[0].clip(-.002, .030) * k
+        for _ in range(2):
+            d, way = now.out(c[i])
+            pull = ndimage.gaussian_filter1d((off - d).clip(-.025 * k, .025 * k), 1.5, mode="nearest")
+            c[i] += way * pull[:, None]
+    v = v.copy()
+    v[at:] = c.reshape(-1, 3)
+    return v
 
 
 def mine(view, s, x, y):

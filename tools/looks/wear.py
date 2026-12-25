@@ -9,7 +9,7 @@ where its colours come from (wear_paint.py). Every bare body has the same corner
 each corner of the garment goes where the skin round it went, and is pushed out until it is clear of whatever is under it.
 
 A module wear_<set>.py has GARMENTS, a list of functions that each give a Garment. For each this writes, into
-game/art/worn/<garment>: <body>.glb, <body>_hides.png (which of the bare body's triangles it covers: they are not drawn), and
+game/art/worn/<garment>: <body>.glb, <body>_hides.png (which of the bare body's triangles it covers: they are not drawn; grey ones only when no cloak is worn), and
 once color.jpg, relief.jpg, look.png (red takes the dye, green metal, blue roughness) and about.json.
 In a .glb the second UV says how far a corner draws in: x under a cloak, y under whatever goes over this garment (DEEP metres on
 a man of 1.80 m, 1 being all of it; 2 more for what is not drawn then), and red the same under the long back of a cloak. Green is
@@ -831,6 +831,16 @@ def covered(g, body, v, solid, group=None):
         hidden |= close[t].all(1)
     if g.hand is not None:
         hidden |= g.hand.under(body, len(t))
+    if g.slot == "Shirt":
+        # The band of linen is under any shirt, also where a corner of it is a little further out.
+        c = p[t].mean(1)
+        hidden |= (flag[:, 1] == 1) & (c[:, 1] > new["Hips"][1] + .05 * k) & (cKDTree(sprinkle(v, solid, size=.006 * k)[0]).query(c)[0] < .025 * k)
+        # An armpit is all creases, where something can be seen from somewhere, and a fold of skin may come out through the cloth.
+        near = [(np.linalg.norm(c - new["Arm" + s], axis=1) < .19 * k) & (c[:, 1] < new["Arm" + s][1]) for s in "LR"]
+        at_ = np.nonzero((near[0] | near[1]) & ~hidden)[0]
+        if len(at_) and len(e):
+            deep = Surface(v, solid).out(c[at_])[0]
+            hidden[at_[(deep < .030 * k) & (deep > -.05 * k) & (cKDTree(line).query(c[at_])[0] > .035 * k)]] = True
     if g.hide:
         hidden |= g.hide(body, p[t].mean(1), v) & (flag[:, 1] < (4 if g.hose else 2))
     if g.skirted:
@@ -1030,6 +1040,13 @@ def throat(body):
         end = np.nonzero(-np.diff(y) > .012 * k)[0]
         low = y[end[0]] if len(end) else y[-1]
         high.append(y[0] - min((y[0] - low) / 2, .055 * k))
+        # Its brooch is always a little above that. The cloth of a collar may go up to the ears.
+        uv, t = surfaces(A / ("%s_%s.glb" % (body, cut)))[0][2:0:-1]
+        c = uv[t].mean(1)
+        q = surfaces(A / ("%s_%s.glb" % (body, cut)))[0][0][t[(c[:, 1] >= .5) & (c[:, 0] > .79)]]
+        if len(q):
+            pin = q[..., 1].mean()
+            high[-1] = np.clip(high[-1], pin - .05 * k, pin - .02 * k)
     return min(high)
 
 
@@ -1070,6 +1087,8 @@ def dress(g, body):
     else:
         there = (g.face["hidden"] != 1) & ~high            # What is not drawn under a cloak hides nothing, or there would be a hole then.
         hidden, ut, uuv = covered(g, body, v, t[there], g.face["group"][there])
+    # Without a cloak all of it is there, and what lies under its collar would come through that.
+    plain = hidden if g.hand is not None or there.all() else hidden | covered(g, body, v, t, g.face["group"])[0]
     whole = np.zeros((g.one.max() + 1, 3))
     np.add.at(whole, g.one, normals(v, g.tris) if not g.light else np.stack([np.bincount(g.tris.ravel(), n.reshape(-1, 3)[:, c], len(v)) for c in range(3)], 1))
     more, t = np.zeros((len(g.tris), 3, 5)), g.tris
@@ -1119,10 +1138,13 @@ def dress(g, body):
     t, uv = ut, uuv
     ij = (uv[t].mean(1) * MARKS).astype(int).clip(0, MARKS - 1)
     marks = np.zeros((MARKS, MARKS), np.uint8)
+    some = plain & ~hidden                                 # Grey: hidden, but not under a cloak (under.gd).
+    marks[ij[some, 1], ij[some, 0]] = 100
     marks[ij[hidden, 1], ij[hidden, 0]] = 255
     marks = cv2.dilate(marks, np.ones((3, 3), np.uint8))
-    marks[ij[~hidden, 1], ij[~hidden, 0]] = 0
-    cv2.imwrite(str(out / (body + "_hides.png")), marks, [cv2.IMWRITE_PNG_COMPRESSION, 9, cv2.IMWRITE_PNG_BILEVEL, 1])
+    marks[ij[some, 1], ij[some, 0]] = 100
+    marks[ij[~plain, 1], ij[~plain, 0]] = 0
+    cv2.imwrite(str(out / (body + "_hides.png")), marks, [cv2.IMWRITE_PNG_COMPRESSION, 9] + ([] if some.any() else [cv2.IMWRITE_PNG_BILEVEL, 1]))
     return "%s on %s: %d triangles, %d corners, hides %d" % (g.name, body, len(g.tris), many, hidden.sum())
 
 
