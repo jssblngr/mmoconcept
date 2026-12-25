@@ -214,9 +214,35 @@ static func hand(role:="",aim:=0.0,force:=0.0) -> float:
 	var known: float = l.base+(l.fighter if role=="Fighter" else 0.0)+l.aim*aim+l.force*force
 	return l.scale*log(1+known/l.knee)
 
-static func wide(own: float,lesson: float) -> float:
+# A hand weaker than a Fighter's on their first day soon finds that a creature
+# beyond it is too much (0.69): the weaker it is, the sooner. Not while somebody
+# with a better hand keeps it busy: then their blows find it as anybody's would.
+static func able(own: float) -> bool:
+	return own>=hand("Fighter")-1e-6
+
+static func wide(own: float,lesson: float,busy:=false) -> float:
 	var gap := maxf(0,lesson-own)
-	return LANDING.most*gap*gap/(gap*gap+LANDING.half*LANDING.half)
+	var weak := 0.0 if busy else maxf(0,hand("Fighter")-own)
+	var half: float = LANDING.half/(1+LANDING.weak*weak)
+	var most: float = lerpf(LANDING.most,LANDING.weak_most,minf(1,weak))
+	return most*gap*gap/(gap*gap+half*half)
+
+# How far somebody has turned away from fighting, 0 to 1 (0.69). What Fitness
+# lends to the hand goes with it, down to what they had on the first day and no
+# further. It goes by what they have learned, not by what they call themselves:
+# whoever trains as much for fighting as for the rest keeps all of it.
+const FIGHTING := ["Poise","Footwork","Dodge","Aim","Force","Vanguard","Challenge","Fury"]
+static func turned(held: Dictionary) -> float:
+	var fights := 0.0
+	var rest := 0.0
+	for skill in held:
+		if skill in FIGHTING:
+			fights += held[skill]
+		elif skill!="Fitness":
+			rest += held[skill]
+	if rest<=0:
+		return 0.0
+	return smoothstep(LANDING.turns_from,LANDING.turns_to,rest)*smoothstep(.5,1.0,rest/(rest+fights))
 
 # How often a blow of the sword counts double against an easy creature, for a
 # hand far above it. Nothing beyond `easy`, and nothing for a hand no better than
@@ -246,7 +272,8 @@ static func apply(p,role: String,xp: Dictionary):
 	elif role=="Healer":
 		p.swing_cost += 1+4*growth
 	p.precision = at.Aim
-	p.hand = hand(role,at.Aim,at.Force)
+	var lent: float = turned(held)*e.Fitness.physical*held.get("Fitness",0)/6.0
+	p.hand = hand(role,at.Aim-lent,at.Force-lent)
 	p.miss = p.MISS_CHANCE/(1+e.Aim.accuracy*at.Aim)
 	p.quick = mellow(e.Aim.draw,e.Aim.draw_limit,at.Aim)
 	p.dodge = mellow(e.Dodge.evasion,e.Dodge.evasion_limit,at.Dodge)

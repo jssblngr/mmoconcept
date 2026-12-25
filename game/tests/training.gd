@@ -141,7 +141,7 @@ func run():
 	h.absorb(40)
 	var before: float = q.health
 	h.fight.care.mend_self(h.fight,1.0)
-	check(absf(q.health-before-3.0893)<.001,"trained self care")
+	check(absf(q.health-before-4.1191)<.001,"trained self care")
 	p.health = 50
 	h.fight.care.transfer(h.fight,f,1.0)
 	check(absf(p.health-50-2-.0367)<.001,"trained contact healing")

@@ -2,8 +2,8 @@ extends RefCounted
 
 const REACH := .92
 const WINDUP := .38
-const SELF_RATE := 3.0
-const SELF_SPIRIT_PER_HP := 1.6
+static var SELF_RATE: float = Training.MENDING.own
+static var SELF_SPIRIT_PER_HP: float = Training.MENDING.own_spends
 const HEALTH_PER_HP := .1
 const Training = preload("res://training.gd")
 # 0.40: how deep a fall can be raised comes from teachers.json "raising".

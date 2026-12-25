@@ -1190,17 +1190,20 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
-## 25 December · Quicker with the rats
+## 25 December · Fighters quicker with rats, Healers not made to be alone
 
-**Creator direction.** Fighters who train "should start killing the rats more and more efficiently" and "require less visits back to heal". Asked which comes first, this or Mab and a Fighter's coal: "Quicker rat kills".
+**Creator direction.** Fighters who train "should start killing the rats more and more efficiently" and "require less visits back to heal". Healers "should stop being able to solo stronger creatures due to lower damage output" and accuracy: from about 150 ranks they have a hard time with anything that still teaches them. Until 50 ranks they are to be as fast as Fighters or faster. Asked to confirm the change to Healers who exist: "Yes, change Healers".
 
 **Chosen while building, open to change:**
 
-- **Only easy creatures,** up to a bristleback. Dusk stoats, hounds and the hive's fighters are as they were, so no fight that needs a group has become easier.
-- **It comes with Aim and Force,** as hitting dangerous creatures does, and nobody has it before their first lessons.
-- **Only the sword.** A bow's arrows would be the next question.
+- **Only easy creatures go down faster,** up to a bristleback. No fight that needs a group has become easier.
+- **Quicker blows come with Aim and Force,** and nobody has them before their first lessons. Only the sword has them. A bow's arrows would be the next question.
+- **Nobody gets weaker against the same rat.** What a Healer loses with the ranks is only reach: a scout they could beat at 70 ranks is too much at 150.
+- **It goes by what somebody has learned,** not by what they are called. Whoever learns as much fighting as healing keeps their hand.
+- **A Fighter who keeps a creature busy opens it for the Healer.** Without that, groups at gloam hounds came home 25% of the time and not 75.
+- **It is seen, and hardly explained:** "Your blow glances off the scout." Ena has one line for it, after some forty lessons with her.
 
-**Left open.** New Healers fall a little further behind, although they were to be as fast as Fighters or faster. Mostly it is what their ranks cost. Mending themselves for half the Spirit would win back about half of it, and hasn't been built.
+**Left open.** A new Healer who only mends beside Fighters at the mill has less to do than before, because the Fighters are hurt less.
 
 ## 0.68 · Healers give of themselves
 

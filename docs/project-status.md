@@ -2,18 +2,24 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## Quicker with the rats · 25 December
+## Fighters quicker with rats, Healers not made to be alone · 25 December
 
-**Creator direction.** "As fighters earn ranks with their fighter trainer, they should require less visits back to heal, as they should start killing the rats more and more efficiently".
+**Creator direction.** "As fighters earn ranks with their fighter trainer, they should require less visits back to heal, as they should start killing the rats more and more efficiently". And: "healers should stop being able to solo stronger creatures due to lower damage output", with a hard time from about 150 ranks on, but the first 50 ranks as fast as a Fighter.
 
 **On the branch `claude/lore-spirit`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Only the server and solo play decide it, so the version, the protocol and saves are unchanged.
 
-- **A trained Fighter often drops a rat with one blow,** and small game, crabs, stoats and bristlebacks sooner too. A beginner needs two blows for a mill rat, at 40 ranks it is one and a half.
-- **Fewer walks to the well.** One mill rat at a time, back after 3 of them at 20 ranks, 6 at 40 and 10 at 60. Before it was 3, 4 and 4. *Bots.*
-- **As before:** beginners, Healers, arrows, and everything as dangerous as a dusk stoat or more.
-- **What it costs:** a Fighter alone has 50 ranks after 90 minutes of hunting and a new Healer after 105. They were nearly level. [Numbers](economy.md#a-new-healer-alone)
+- **A trained Fighter often drops a rat with one blow,** and small game, crabs, stoats and bristlebacks sooner too. A beginner needs two blows for a mill rat, at 40 ranks it is one and a half. One rat at a time, they go back to the well after 3 of them at 20 ranks, 6 at 40 and 10 at 60. Before it was 3, 4 and 4.
+- **Healers mend themselves for half the Spirit and a third faster.** Alone, both have 50 ranks after about 88 minutes of hunting. *Bots.*
+- **From about 100 ranks on a Healer needs company.** Alone their blows glance off whatever is beyond them. Of what a Fighter learns alone in an hour they get 92% at 70 ranks, 73% at 100, 17% at 150 and next to nothing from 200 on. *Bots.*
+- **As before:** a Healer against rats and stoats, at any rank. A Healer beside a Fighter, because a creature that a Fighter keeps busy can be hit. Hard fights in company. Fighters against anything dangerous.
+- **What it costs:** Healers who exist and hunt alone above 100 ranks will notice at once. And a new Healer who only mends beside two Fighters at the mill has less to do, because they are hurt less: 11 ranks after two hours and not 19.
 
-**Mac playtest route (about 5 minutes, solo).** With a Fighter of some 20 to 60 ranks, to the grain sheds northeast of the font. One rat at a time, then three. Do you feel stronger than on the first day? Is it too easy?
+**Mac playtest route (about 10 minutes, solo).**
+1. A Fighter of some 20 to 60 ranks, at the grain sheds northeast of the font: one rat at a time, then three. Do you feel stronger than on the first day? Is it too easy?
+2. A Healer above 100 ranks: rats first, then **F9** to a dusk stoat or a scout of the hive. Is it plain that this isn't for you alone, or does it look like bad luck?
+3. The same Healer, hurt: **5**. Is mending yourself quick enough, or too quick?
+
+[Numbers](economy.md#an-old-healer-alone) · [Decision](decisions.md#25-december--fighters-quicker-with-rats-healers-not-made-to-be-alone)
 
 ## 0.68.1 · Only sand · 25 December
 
@@ -39,7 +45,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Healers who exist keep every point** they earned. Spirit and Flow became Kindling. Tested with seventeen saves made by 0.62 itself.
 - **In a hard fight giving is worth a lot:** a group of twenty ranks each comes home 69% of the time, as before 0.68, and 42% if their Healer won't give. *Bots.*
 
-**Alone, a new Healer has the first 50 ranks about as fast as a Fighter:** after about 105 minutes of hunting, a Fighter after 98. Before 0.68 it was 95. *Bots, two or three runs each. An earlier figure of 158 for the Fighter was wrong.* [How, and why](economy.md#a-new-healer-alone)
+**Alone, a new Healer had the first 50 ranks about as fast as a Fighter in 0.68:** after about 105 minutes of hunting, a Fighter after 98. Before 0.68 it was 95. *Bots, two or three runs each. An earlier figure of 158 for the Fighter was wrong.* [How, and why](economy.md#a-new-healer-alone)
 
 **What I would watch: a Healer who joins two Fighters on the very first evening and only mends.** Hardly anybody will begin like that. They have 15 ranks after two hours, where it was 10 in 0.62. But from about 25 minutes to an hour and a half, one den to the next takes 101 seconds and not 66, and for 15 of them somebody is hurt while the Healer has nothing to give. The Fighters learn a third less in that stretch. If it bores people, let a new Healer mend 3 Health a second and not 2: that is one number, `first` in teachers.json, and it takes nearly all of the waiting away. [All the numbers](economy.md#a-first-evening-of-only-mending)
 

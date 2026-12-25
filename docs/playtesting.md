@@ -1360,7 +1360,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 | `sh tools/ember.sh` | At its end, two real clients: one runs out, presses on for nothing, lets go, presses again and gives. The other is told so and feels it |
 | `audio/trace.gd` | A heartbeat for each the server counts, for the two of them and nobody else, and no sound of being hurt |
 | `tests/evenings.gd -- hounds never` | What a group does with a Healer who never gives |
-| `tests/climb.gd -- Healer seed=1`, `-- Fighter seed=1`, `-- at=100 seed=1` | How somebody gets on who hunts alone and strikes for themselves, and what an hour brings alone and in a three. Prints numbers, passes no judgement. A minute and a half to two minutes each |
+| `tests/climb.gd -- Healer seed=1`, `-- Fighter seed=1`, `-- at=100 seed=1`, `-- lone at=150` | How somebody gets on who hunts alone and strikes for themselves, and what an hour brings alone and in a three. Prints numbers, passes no judgement. A minute and a half to two minutes each |
 
 To take pictures: `tests/giving_views.gd`. To try it alone: hold an ember in solo play and press **Shift+F10**. It puts a badly hurt helper in front of you and empties your Spirit.
 

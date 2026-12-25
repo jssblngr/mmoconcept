@@ -141,6 +141,7 @@ class Creature:
 	var intercept := ""
 	var intercept_until := 0
 	var contributors := {}
+	var held := -1000000     # the tick at which a practised hand last had a go at it
 	var bites := {}
 	# Since it last stood whole at home (0.48, world.gd award): the Health
 	# each traveller's blows took, how much of that came from travellers it
@@ -1399,12 +1400,15 @@ static func in_hearing(cry: Array,p: Vector2) -> bool:
 
 # An evasive animal sidesteps just after its bite. Aim reads that turn.
 # Creatures well beyond a traveller's hand are harder to hit (0.48).
-func miss_chance(target: Creature) -> float:
+# Those glance off it; without glances only the misses that anybody has. A weak
+# hand has it much easier while a practised one keeps the creature busy.
+const BUSY := 300
+func miss_chance(target: Creature,glances:=true,tick:=0) -> float:
 	var kind := target.definition
 	var miss := player.miss
 	if kind.has("evade") and target.cooldown>kind.bite_interval-1.1:
 		miss += kind.evade/(1.0+player.precision)
-	var wide := Training.wide(player.hand,kind.lesson)
+	var wide := Training.wide(player.hand,kind.lesson,tick-target.held<=BUSY) if glances else 0.0
 	return miss if wide<=0 else 1-(1-miss)*(1-wide)
 
 func strike(who:="",tick:=0):
@@ -1414,8 +1418,11 @@ func strike(who:="",tick:=0):
 		var opening := player.heavy and player.balance>=.95*player.capacity
 		player.balance -= player.swing_cost
 		player.cooldown = Player.INTERVAL
-		if rng.randf()<miss_chance(target):
-			log_event("Your swing misses.")
+		var roll := rng.randf()
+		if Training.able(player.hand):
+			target.held = tick
+		if roll<miss_chance(target,true,tick):
+			log_event("Your swing misses." if roll<miss_chance(target,false) else "Your blow glances off the %s." % target.definition.name)
 		else:
 			if who:
 				target.contributors[who] = tick
@@ -1446,7 +1453,9 @@ func fell(target: Creature):
 # only those take Health, and only those count toward what a kill teaches.
 const BLUNTED := .25         # below this it barely marks what it hits
 func pierce(target: Creature,force: float,who:="",tick:=0) -> int:
-	var wide := Training.wide(player.hand,target.definition.lesson)
+	var wide := Training.wide(player.hand,target.definition.lesson,tick-target.held<=BUSY)
+	if Training.able(player.hand):
+		target.held = tick
 	var dealt := 0
 	if wide>0 and rng.randf()<wide:
 		log_event("Your arrow glances off the %s." % target.definition.name)
