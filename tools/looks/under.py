@@ -488,6 +488,11 @@ def assemble(body, fit, new):
     p, spots, tris, corner, uvs, w, layer = [np.concatenate(v) for v in (V, S, T, C, U, W, L)]
     palm = np.r_[np.concatenate(palm), np.zeros(len(tris) - sum(map(len, palm)), bool)]
     like = np.r_[skin.like, np.zeros(len(ring_p)), np.ones(many - n - len(ring_p)), np.zeros(len(p) - many)]
+    # Corners in one place move as one, or a seam would open there as a limb bends.
+    _, one, many_of = np.unique(np.round(p, 5), axis=0, return_inverse=True, return_counts=True)
+    whole = np.zeros((len(many_of), w.shape[1]))
+    np.add.at(whole, one.reshape(-1), w / np.maximum(w.sum(1, keepdims=True), 1e-9))
+    w = (whole / many_of[:, None])[one.reshape(-1)]
     arm = np.r_[arm, np.zeros(len(ring_p)), np.ones(many - n - len(ring_p)), np.zeros(len(p) - many)]
     # Which garments cover each triangle: near an edge two do, and it shows when either is off.
     cloth = (kind > 0) & there
@@ -671,8 +676,13 @@ class View:
         """How far across the picture (-1 to 1) a place is that lies s across a limb and z behind its middle, both in halves of
         its size. Near the edge the way round counts and not the way across, or what is seen from the side would be smeared."""
         turn, first = np.arctan2(abs(s), abs(z)), np.arcsin(start)
-        far = start + (1 - start) * np.clip((turn - first) / (np.pi / 2 - first), 0, 1)
-        return np.sign(s) * np.where(turn > first, np.maximum(far, np.minimum(abs(s), start)), abs(s))
+        part = np.clip((turn - first) / (np.pi / 2 - first), 0, 1)
+        far = start + (1 - start) * part
+        if start < .5:              # Cloth, whose folds go anywhere.
+            return np.sign(s) * np.where(turn > first, np.maximum(far, np.minimum(abs(s), start)), abs(s))
+        # Little by little, and never back to what the front has shown already: a chest has one nipple a side.
+        b = smooth(0, .45, part)
+        return np.sign(s) * np.maximum(abs(s) * (1 - b) + far * b, np.minimum(abs(s), .87))
 
     def spot(self, at, arm, way, upward, much=16, start=.72):
         """Rows and columns for places at (painted stance). The more a place is turned aside
@@ -698,7 +708,8 @@ class View:
         v, mid = self.v, self.v["mid"]
         sign = -1 if self.name == "front" else 1        # Which way its right is on the picture.
         read = lambda a: np.interp(row, np.arange(len(a)), a)
-        rim = 9 + much * aside ** 2
+        # Beside a nipple not so far in, or the side of the chest would have it again.
+        rim = 9 + (much - 11 * (np.exp(-((y - P.at["nip"]) / (.035 * k)) ** 4) if self.name == "front" and much > 11 else 0)) * aside ** 2
         out_ = P.half("all", y) / P.metre
         part = np.clip(sign * x / P.metre, -(out_ - rim), out_ - rim) + mid
         below = smooth(P.at["split"] + .02 * P.tall / 1.8, P.at["split"] - .012 * P.tall / 1.8, y)
@@ -825,11 +836,18 @@ def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris
     foot = smooth(P.at["ankle"] - .005 * k, P.at["ankle"] - .055 * k, at[..., 1])[..., None]
     if body in BAREFOOT:
         foot = foot * smooth(.045 * k, .02 * k, at[..., 1])[..., None]
+    split = P.at["split"]
+    inward = np.where(arm > .5, smooth(.0, .45, -way[..., 0] * np.sign(at[..., 0])), smooth(.45, .85, way[..., 0] * np.sign(at[..., 0])))
+    hollow = (inward * smooth(split - .11 * k, split - .05 * k, at[..., 1]) * smooth(split + .10 * k, split + .04 * k, at[..., 1]))[..., None]
     for name, share in (("front", front), ("back", 1 - front)):
         view = View(P, name, tailor.edges.masks[name])
         front_view = view if name == "front" else front_view
         row, col = view.spot(at, arm, way[..., 0], way[..., 1])
         got = view.read(view.skin, row, col) * (1 - foot) + view.read(view.soft, row, col) * foot
+        # In the hollow of an armpit the paintings have a line and deep shade, which would be wrinkles there.
+        plain = view.read(view.soft, row, col)
+        plain = plain * np.maximum(1, .90 * view.tone.mean() / np.maximum(plain.mean(-1), 1))[..., None]
+        got = got * (1 - hollow) + plain * hollow
         skin = skin + share * got * tone / view.tone
         row, col = view.spot(np.stack([at[..., 0], drawn_y, at[..., 2]], -1), arm, 0 * way[..., 0], 0 * way[..., 1], start=.35)
         cloth = cloth + share * view.read(view.cloth, row, col)

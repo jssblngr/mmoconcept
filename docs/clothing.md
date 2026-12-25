@@ -11,6 +11,8 @@
 - **About five named dyes, dipped and mixed.** "Dying a piece of clothing uses a whole dye, but only dyes it a certain level. Applying multiple dyes moves it across a spectrum. Getting to black is incredibly difficult. Getting to white is impossible." *24 December, in place of the twelve fixed colours agreed just before.* **The five** are madder, gale, woad, hemlock and whelk: "love it!" One of them is exceedingly rare to craft: "agree with blue being the rare one!" Black becomes rare with it.
 - **Outfits swap, and alchemists can make clothing dyes.** *23 December.*
 - **A short, horizontal list.** No treadmill. Real armour is rare and worn for good. Numbers stay hidden. *20 December.*
+- **Four plain garments are the baseline:** "a generic cloth shirt, cloth pants, standard boots, and a standard cloak, I think that's all we need. Other items would be build in new sessions based on the standards developed here." How the four cloaks there are come to players is for later, "once the baseline equipment models are set". *25 December.* [The standard](#the-standard-a-new-garment).
+- **Empty hands hang at ease:** "similar to the concepts, with the hands just down by their side". *25 December.*
 - **Training decides which weapons you can use,** a new character starts with the captain's dagger, and the first real sword is bought or crafted. *24 December, with the class session.*
 
 ### What follows from "no shoes or boots"
@@ -41,8 +43,11 @@
 - **The sword can be put away,** with 1 on the bar too. It comes out by itself for the first blow, so nobody is caught without it. Others see an empty hand. It isn't saved.
 - **Underwear and bare feet when everything is off,** the creator's choice, 24 December: "underwear and bare feet would be the standard, wouldn't they????" Built for Humans, Alder, Dwarves, Halflings and Knott.
   - Linen shorts, with a band round the chest for the women, plain on purpose. Any mix works: a shirt and no trousers, trousers and bare feet, a cloak and nothing under it.
-  - The bodies follow [painted sheets of each people](art/concepts/bodies/README.md) from the front, the side and the back. [Paintings and game side by side](art/clothing/bodies.jpg), and [the necks up close](art/clothing/necks.jpg).
-  - The body takes the skin colour chosen, and the neck goes up under the jaw of whichever face is worn.
+  - The bodies follow [painted sheets of each people](art/concepts/bodies/README.md) from the front, the side and the back. [Paintings and game side by side](art/clothing/bodies.jpg), [the necks up close](art/clothing/necks.jpg) and [half dressed, and in every cloak over nothing](art/clothing/half-dressed.jpg).
+  - Neck, arms and hands are one skin. Head and neck fade into one colour where they meet, for each of the five faces and any skin colour chosen.
+  - Trousers are one pair, down to the ankles over bare feet, or tucked into the boots. Boots have a whole cuff and tunics a whole hem, where the painted clothes were torn under each other.
+  - Under a cloak, bare shoulders draw in to fit, and what no view can see is left out.
+- **Empty hands hang as in the paintings,** thumbs forward and backs of the hands outward, on everybody, clothed, Frosk and Minou too. They half close at a run. The grips for sword, torch, bow and moonstone are as they were.
   - **Still to do: the Frosk and the Minou.** Their sheets are painted, but they have no bodies yet. An empty slot on them still shows the cloth they were painted with.
   - Halflings go barefoot whatever they own.
 
@@ -55,9 +60,10 @@
 - The circlet is fitted to today's skulls.
 
 ### Known flaws
-- **Without a shirt:** dark creases behind the armpits, a hard corner on the Dwarves' shoulders, a seam at the wrists. Bare shoulders come through a cloak worn over nothing.
-- **In a shirt and no trousers:** the shirt's bottom edge is ragged.
-- **The Dwarf woman's trousers** are too wide, and skin shows at the waistband.
+- **In a cloak over nothing:** a speck of skin on the Dwarf woman's chest and by the Dwarf man's collar, close up. In a swing the bare arm goes through the front edge of a short cloak.
+- **Tunic hems:** where the painted border was torn, the new hem is plain cloth, so a border may stop short. Close up a faint line shows where the new cloth begins. The Knott woman keeps a little dark fringe in front.
+- **Folds of skin behind the armpits** show from the back, close up, the Human man's most.
+- **Knees are always a little bent.** That is the standing pose of every figure, not the bodies. The paintings stand straight.
 - **The Halfling woman isn't finished.** The creator on her neck and shoulders, 24 December: "kind of better. Still not perfect but it'll do for now." Come back to her.
 - Up close some shirt collars are ragged, the Halfling man's and the Knott woman's most. At play zoom it doesn't show.
 - Thick hair covers part of the circlet, and long hair may pass through a cloak.
@@ -65,12 +71,15 @@
 - The Healer's white shows on whoever wears it, but only Healers can.
 
 ### What it costs
-- **About 61 MB** more to download.
+- **About 64 MB** more to download. The ten bodies are 13 MB of that, about 1 MB each and their pictures.
+- **Triangles:** a bare body draws 15,500 to 16,400, its hands among them. The clothed figure draws none of its own then.
 - **Moving the cloth:** six travellers running in long cloaks take 6 to 7 ms a frame on the Linux machine used here, against 2 to 3 ms in their painted outfits. That is a slow machine, but it is two to three times as much. The creator, told of this on 24 December: "frame rate is fine." No measurement with a long cloak has been reported, and cloaks aren't being cut down for speed. If it's ever needed, travellers further off can have theirs worked out every second frame.
 - Nothing extra while nobody shows their own clothes.
 
 ### Checked
 Linux, Godot 4.7.2: the new `tests/clothes.gd` (every body with every face, hair, beard, ornament and cloak), the core suites, saves, accounts, sharing, wire, voyage, mirror, select, `life.sh`, `shared.sh` and `online.sh`. `tests/hunt.gd` used to expect a cloak *not* to show and now expects it to. The long fishing, felling and forge simulations were not all run, since nothing there changed. **Nobody has seen it on a Mac.**
+
+*25 December, the bodies cleaned up, on `claude/body-cleanup`.* Linux, Godot 4.7.2: clothes, guise, voyage, hair, traveler, satchel, wire, chunking, archery and sharing pass, and `life.sh`. `tests/clothes.gd` now also checks that no seam of a body would tear as it bends, that each of the fifty faces ends on its neck, that hands hang thumbs forward and still close round a sword, and that cloaks, cuffs and hems are there when they should be. `tests/hands.gd` fails two checks, a packet's size and a page's example. It fails them just the same without this work. All ten bodies were looked at in rendered pictures: from four sides, all five faces, half dressed, in all four cloaks, running and swinging, and from the game's camera. Not looked at: every dye with every mix, and any of it at play on a Mac.
 
 ### On the Mac (5 minutes, solo)
 1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first.
@@ -78,6 +87,8 @@ Linux, Godot 4.7.2: the new `tests/clothes.gd` (every body with every face, hair
 3. **Shift+G**. Then **C** and change shirt, trousers and cloak. Run, turn hard, stop, swing at a rat in a long cloak.
 4. **J** steps through the peoples. Is anybody's neck or collar wrong at your usual distance?
 5. **F3** in the square with a long cloak on. What is the frame rate, beside your painted outfit?
+6. On `claude/body-cleanup`: **C**, and take everything off, a piece at a time. Look at the neck from the front, the side and behind, zoomed right in. Then only trousers, only boots, only the shirt, and a cloak over nothing. Run and swing in each.
+7. Stand still with nothing in your hands. Do they hang as you wanted?
 
 ## The villagers' dyes
 
@@ -135,7 +146,28 @@ Asked for on 24 December, for the next time the villagers' cloth is worked on. N
 
 ## Where the bodies come from
 
-The bodies under the clothes start from MakeHuman's CC0 anatomy, already pinned and credited in [the character notes](traveler.md). They are drawn out to the outlines of the sheets in `docs/art/concepts/bodies/flat`, and the paint is laid on from there. Those sheets were made with Google's Nano Banana from the creator's own sheets, each with its prompt beside it. [What to check before such pictures ship](nano-banana.md#rules). `python3 tools/makehuman.py <scratch>` fetches the anatomy and `python3 tools/looks/under.py <scratch>` makes all ten.
+The bodies under the clothes start from MakeHuman's CC0 anatomy, already pinned and credited in [the character notes](traveler.md), with two more of its CC0 shapes from the same version (124 files in all, [makehuman.json](../tools/makehuman.json)). They are drawn out to the outlines of the sheets in `docs/art/concepts/bodies/flat`, and the paint is laid on from there. The hands are the clothed figures' own. Those sheets were made with Google's Nano Banana from the creator's own sheets, each with its prompt beside it. [What to check before such pictures ship](nano-banana.md#rules). `python3 tools/makehuman.py <scratch>` fetches the anatomy and `python3 tools/looks/under.py <scratch>` makes all ten.
+
+| Tool, in `tools/looks` | What it does |
+| --- | --- |
+| [under_fit.py](../tools/looks/under_fit.py) | Fits the anatomy to the paintings, within a millimetre or two of their outlines |
+| [under_cloth.py](../tools/looks/under_cloth.py) | Cuts the linen, the trousers, and the clean cuffs and hems |
+| [under_neck.py](../tools/looks/under_neck.py), [under_hands.py](../tools/looks/under_hands.py) | Take the neck up into the heads, and sew on the hands |
+| [under.py](../tools/looks/under.py) | Puts it together, says which garment hides what, and paints it |
+| [under_board.py](../tools/looks/under_board.py) | Pictures to judge by: beside the paintings, necks, faces, half dressed, cloaks, moving, the game's camera |
+
+## The standard: a new garment
+
+What the four plain garments taught, for whoever makes the next one. In the game [under.gd](../game/under.gd) decides what is seen.
+
+1. **It has to work in every mix,** over bare skin and beside anything else that is on or off. Most faults were here, not in the garment itself.
+2. **Every edge is whole all round,** and turned in, so nobody looks behind it. Never let another garment hide a torn one: that one can come off.
+3. **Near its edges a garment moves with what it lies on.** A waistband goes with the belly, the top of a cuff with the leg. If the two hang on the bones differently, skin comes through as soon as a knee bends.
+4. **Two pieces that meet share their corners,** and corners in one place have one weight. `tests/clothes.gd` counts any that would tear.
+5. **What is wholly covered isn't drawn,** and what is proud of a cloak draws in. Both are worked out by `under.py` from the garments, so **run it again when a cloak changes or a new one is made** (`cloaked()` has the list of cuts).
+6. **A dye is only a colour.** Paint it in its own folds and record how bright it is as painted (`LIGHT` in [painted.gd](../game/painted.gd)). Edges take the same dye.
+7. **It is cut to each body.** Fourteen fittings, or it isn't for everybody.
+8. **It isn't done until it has been looked at** in all the boards of `under_board.py`, on every body it fits, and by the creator.
 
 ## Later: equipment
 

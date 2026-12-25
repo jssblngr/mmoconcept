@@ -1,9 +1,11 @@
 extends SceneTree
 # Pictures of travellers in the clothes they wear, as the game wears them (game/traveler.gd). Run by gear_worn.sh.
 # jobs {cols, cell, items:[{body, worn:[mantle,head,shirt,trousers,boots], guise:[ten numbers], turn, pitch, wide, up, full,
-#   head, walk, clip, at, painted, hold, headless}]}
+#   head, walk, clip, at, painted, hold, headless, views}]}
 # full: the whole figure, else the head and shoulders, wide heads across. walk: metres a second for a second before the picture,
 # so that cloth trails. clip, at: a pose of one clip. painted: in their people's own outfit. hold: Sword, Torch or Bow.
+# views: several cameras for one figure, each with turn, pitch, wide, up, full, aside and ahead of its own, a picture each and
+# the light behind each camera's shoulder: far quicker than a figure for each.
 const Traveler = preload("res://traveler.gd")
 const Painted = preload("res://painted.gd")
 const Guise = preload("res://guise.gd")
@@ -39,7 +41,9 @@ func go():
 	var lens := Camera3D.new()
 	lens.fov = 20
 	glass.add_child(lens)
-	var sheet := Image.create_empty(cols*cell,ceili(d.items.size()/float(cols))*tall_cell,false,Image.FORMAT_RGB8)
+	var many: int = d.items.reduce(func(sum,i): return sum+i.get("views",[i]).size(),0)
+	var sheet := Image.create_empty(cols*cell,ceili(many/float(cols))*tall_cell,false,Image.FORMAT_RGB8)
+	var n := 0
 	for k in d.items.size():
 		var w: Dictionary = d.items[k]
 		var body: String = w.body
@@ -77,20 +81,24 @@ func go():
 		var tall: float = Painted.CAST[body].height
 		var chin: Vector3 = bones.get_bone_global_rest(bones.find_bone("Head")).origin
 		var head: float = tall-chin.y
-		var across: float = head*w.get("wide",1.6)
-		var mid := Vector3(0,chin.y+head*w.get("up",.25),0)
-		if w.get("full",false):
-			across = (tall if not d.get("scale",0.0) else float(d.scale))*1.14
-			mid = Vector3(0,across/1.14*.5,0)
-		var t := deg_to_rad(w.get("turn",0))
-		var p := deg_to_rad(w.get("pitch",0))
-		lens.position = mid+Vector3(sin(t)*cos(p),sin(p),cos(t)*cos(p))*across*.5/tan(deg_to_rad(10))
-		lens.look_at(mid)
-		await process_frame
-		await process_frame
-		var im := glass.get_texture().get_image()
-		im.convert(Image.FORMAT_RGB8)
-		sheet.blit_rect(im,Rect2i(0,0,cell,tall_cell),Vector2i((k%cols)*cell,(k/cols)*tall_cell))
+		for v in w.get("views",[w]):
+			var across: float = head*v.get("wide",1.6)
+			var mid := Vector3(head*v.get("aside",0.0),chin.y+head*v.get("up",.25),head*v.get("ahead",0.0))
+			if v.get("full",false):
+				across = (tall if not d.get("scale",0.0) else float(d.scale))*1.14
+				mid = Vector3(0,across/1.14*.5,0)
+			var t := deg_to_rad(v.get("turn",0))
+			var p := deg_to_rad(v.get("pitch",0))
+			lens.position = mid+Vector3(sin(t)*cos(p),sin(p),cos(t)*cos(p))*across*.5/tan(deg_to_rad(10))
+			lens.look_at(mid)
+			if w.has("views"):
+				lamp.rotation_degrees = Vector3(-38,v.get("turn",0)+35,0)
+			await process_frame
+			await process_frame
+			var im := glass.get_texture().get_image()
+			im.convert(Image.FORMAT_RGB8)
+			sheet.blit_rect(im,Rect2i(0,0,cell,tall_cell),Vector2i((n%cols)*cell,(n/cols)*tall_cell))
+			n += 1
 		glass.remove_child(s)
 		s.free()
 	sheet.save_png(a[1])
