@@ -1,6 +1,8 @@
 # What comes out of the deep Blackspruce
 
-**Spoilers. For design only.** Concept pictures of the hidden threat that the soldiers at Fort Rostock are fighting, of its leader, and of the land it comes from. Nothing here is in the game, and nothing has been chosen yet.
+**Spoilers. For design only.** Concept pictures of the hidden threat that the soldiers at Fort Rostock are fighting, of its leader, and of the land it comes from. Nothing here is in the game.
+
+**Chosen by the creator, 25 December 2026:** the Veil is the great enemy and controls all the others. Players meet the Grafted first, then the Hollow, then the Veil. **[The Veil: the story and how it could play](the-veil.md)** · [pictures still to be painted](next/README.md)
 
 ![Six creatures side by side, each alone and as a crowd from the play camera](contact-sheet.jpg)
 
@@ -38,7 +40,7 @@ What they share, all of it proposal:
 
 The fungus called dead man's fingers is real and grows on rotten wood.
 
-### Recommendation
+### What I recommended before the creator chose
 
 **Not one kind but one growth that gets worse the deeper you go:**
 
@@ -51,7 +53,7 @@ The fungus called dead man's fingers is real and grows on rotten wood.
 
 **Smallest experiment:** twelve plain figures with caps in the game at night, which stop at the edge of a torch's light and come a step closer when it goes out.
 
-**The leader** isn't painted yet in this direction. He should follow from the kind that is chosen: *whatever all the threads lead back to.*
+**The leader** is the Veil itself, by the creator's word. Its core isn't painted yet.
 
 ## The region
 
