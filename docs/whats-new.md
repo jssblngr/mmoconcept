@@ -4,6 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## Quicker with the rats · 25 December 2026
+
+- **Trained Fighters make short work of easy creatures.** The more you have learned, the more often one blow of the sword is enough for a rat. You go back to the well less often. Dangerous creatures are as tough as ever.
+- The version is still 0.68.1, but the server decides it, so it begins when your host has updated.
+
 ## 0.68.1 · Only sand · 25 December 2026
 
 - **The two old flat stones at Moonpool are gone.** They hadn’t done anything for a while. Ula has her own idea of where they went.

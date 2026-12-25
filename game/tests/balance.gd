@@ -298,6 +298,47 @@ func landing():
 	Training.apply(e.player,"Traveller",{})
 	check(e.miss_chance(Encounter.Creature.new(Encounter.FORMS.bristleback,Vector2(0,2)))==e.player.miss,"nothing near home is harder to hit")
 	print("")
+	easy()
+
+# The other way round: easy creatures go down with fewer blows of a trained
+# Fighter's sword. Not a beginner's, not a Healer's, and nothing dangerous.
+func easy():
+	print("| Blows that land until it falls | 0 ranks | 20 | 40 | 60 | 150 |")
+	print("|---|---:|---:|---:|---:|---:|")
+	for id in ["mill_rat","shingle_crab","reed_stoat","bristleback","dusk_stoat","holt_hound"]:
+		var row := [0,20,40,60,150].map(func(n): return until_down(id,n))
+		print("| %s | %s |" % [id.replace("_"," ")," | ".join(row.map(func(b): return "%.1f" % b))])
+		if id=="mill_rat":
+			check(row[0]==2.0,"a rat takes a beginner two blows (%.2f)" % row[0])
+			check(row[1]<row[0] and row[2]<row[1] and row[3]<row[2] and row[2]<=1.55,"and fewer with every lesson (%s)" % [row])
+	print("")
+	for id in Encounter.FORMS:
+		var lesson: float = Encounter.FORMS[id].lesson
+		check(Training.sure(armed("Fighter","even",0).player.hand,lesson)==0,"no beginner has it (%s)" % id)
+		for kind in SPREADS.Healer:
+			check(Training.sure(armed("Healer",kind,1000).player.hand,lesson)==0,"nor any Healer (%s)" % id)
+		check(lesson<6 or Training.sure(armed("Fighter","striker",3000).player.hand,lesson)==0,"nor anybody against something dangerous (%s)" % id)
+
+func armed(role: String,kind: String,total: int):
+	var e := Encounter.new(Duel.arena(),false)
+	Training.apply(e.player,role,Duel.experience(spread(role,kind,total)) if total else {})
+	return e
+
+func until_down(id: String,total: int) -> float:
+	var e = armed("Fighter","even",total)
+	e.rng.seed = 7
+	var landed := 0
+	for i in 400:
+		var foe = Encounter.Creature.new(Encounter.FORMS[id],Vector2(0,1))
+		while foe.health>0:
+			var before: int = foe.health
+			e.engaged = foe
+			e.player.cooldown = 0.0
+			e.player.balance = e.player.capacity
+			e.player.exhausted = false
+			e.strike()
+			landed += int(foe.health<before)
+	return landed/400.0
 
 # What a wayfarer is for in a group: raising and mending, not striking.
 func wayfarers():
