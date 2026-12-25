@@ -95,6 +95,79 @@ static func left_fist(figure: Node3D):
 			var q := clip.rotation_track_interpolate(track,0)
 			rig.set_bone_pose_rotation(other,Quaternion(q.x,-q.y,-q.z,q.w))
 
+# With nothing in it, a hand hangs as in the creator's paintings (docs/art/concepts/bodies): the thumb forward, the back
+# of the hand outward and the wrist straight. The clips hold a hand as if something were in it, palm back. Which way the
+# fingers and the thumb point then, in the way a traveller faces, on the right:
+const FINGERS := Vector3(.03,-.97,-.20)
+const THUMB := Vector3(-.30,-.12,-.95)
+# The fingers lie together, a little bent, and the thumb beside them. Where the first joint of each points: toward the
+# thumb, along the hand and into the palm.
+const LOOSE := {"Thumb1": Vector3(.42,.84,.32), "Index1": Vector3(.05,.98,.16), "Middle1": Vector3(.01,.97,.20),
+	"Ring1": Vector3(-.04,.96,.25), "Little1": Vector3(-.09,.95,.30)}
+static var _easy := {}
+
+# How the hand and its fingers lie then, and the two bones of the forearm that share its twist.
+static func easy(figure: Node3D,side: String) -> Array:
+	var key: String = figure.painted+side
+	if _easy.has(key):
+		return _easy[key]
+	var rig: Skeleton3D = figure.skeleton
+	var clip: Animation = figure.player.get_animation("Idle")
+	var turns := {}
+	for track in clip.get_track_count():
+		if clip.track_get_type(track)==Animation.TYPE_ROTATION_3D:
+			turns[clip.track_get_path(track).get_concatenated_subnames()] = clip.rotation_track_interpolate(track,0)
+	var hand := rig.find_bone("Hand"+side)
+	var forearm := Quaternion.IDENTITY
+	var bone := rig.get_bone_parent(hand)
+	while bone>=0:
+		forearm = turns.get(rig.get_bone_name(bone),rig.get_bone_rest(bone).basis.get_rotation_quaternion())*forearm
+		bone = rig.get_bone_parent(bone)
+	var at := func(part: String): return rig.get_bone_rest(rig.find_bone(part+side)).origin
+	var out := Vector3(-1 if side=="L" else 1,1,1)
+	var made := square(at.call("Middle1"),at.call("Index1")-at.call("Little1"))
+	var turn := (forearm.inverse()*(square(FINGERS*out,THUMB*out)*made.inverse()).get_rotation_quaternion()).normalized()
+	# How much of that is a twist of the forearm, from how it was made.
+	var along: Vector3 = at.call("Hand").normalized()
+	var bent := turn*rig.get_bone_rest(hand).basis.get_rotation_quaternion().inverse()
+	var twist := wrapf(2.0*atan2(Vector3(bent.x,bent.y,bent.z).dot(along),bent.w),-PI,PI)
+	var all := [["Hand",turn],["Roll1",Quaternion(along,twist*.33)],["Roll2",Quaternion(along,twist*.67)]]
+	for part in LOOSE:
+		var first := rig.find_bone(part+side)
+		if first<0:
+			continue
+		var now: Quaternion = turns.get(part+side,rig.get_bone_rest(first).basis.get_rotation_quaternion())
+		var points: Vector3 = (now*at.call(part.left(-1)+"2")).normalized()
+		# The third of the hand's own directions is into the palm on the right, and out of it on the left.
+		var goal: Vector3 = (made*(LOOSE[part]*Vector3(1,1,-1 if side=="L" else 1))).normalized()
+		all.append([part,Quaternion(points,goal)*now])
+	# At a run they half close: each joint as it is round a sword, which only the right hand has a clip for.
+	var closed := []
+	var fist: Animation = figure.player.get_animation("Idle"+LAYER.Sword)
+	for track in fist.get_track_count():
+		var bone_name := fist.track_get_path(track).get_concatenated_subnames()
+		if fist.track_get_type(track)==Animation.TYPE_ROTATION_3D and bone_name.ends_with("R") and bone_name.left(-2) in LIMB.slice(4):
+			var q := fist.rotation_track_interpolate(track,0)
+			closed.append([bone_name.left(-1),q if side=="R" else Quaternion(q.x,-q.y,-q.z,q.w)])
+	_easy[key] = [all,closed]
+	return _easy[key]
+
+static func square(fingers: Vector3,thumb: Vector3) -> Basis:
+	var y := fingers.normalized()
+	var x := (thumb-y*thumb.dot(y)).normalized()
+	return Basis(x,y,x.cross(y))
+
+static func let_hang(figure: Node3D,side: String,amount: float,run: float):
+	if amount<=.001:
+		return
+	var rig: Skeleton3D = figure.skeleton
+	var both := easy(figure,side)
+	for i in 2 if run>.001 else 1:
+		for part in both[i]:
+			var bone := rig.find_bone(part[0]+side)
+			if bone>=0:
+				rig.set_bone_pose_rotation(bone,rig.get_bone_pose_rotation(bone).slerp(part[1],amount*(run*.55 if i else 1.0)))
+
 static func stature(id: String) -> float:
 	return CAST[id].height/1.8
 

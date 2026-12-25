@@ -196,6 +196,7 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	tree.set("parameters/Down/blend_amount",smoothstep(0,.12,fallen))
 	tree.advance(0)
 	if painted:
+		let_hands_hang(run*moving)
 		if torch and not (tool and torch_hand=="Right"):
 			raise_torch(dt)
 			if torch_hand=="Left":
@@ -1139,6 +1140,13 @@ func roll_bow(amount: float):
 
 func turn_bone(bone: int,to: Quaternion,amount: float):
 	skeleton.set_bone_pose_rotation(bone,skeleton.get_bone_pose_rotation(bone).slerp(to.normalized(),amount))
+
+# A hand with nothing in it hangs at ease, but for a swing and a fall.
+func let_hands_hang(run: float):
+	var calm: float = (1.0-float(tree.get("parameters/Attack/blend_amount")))*(1.0-float(tree.get("parameters/Down/blend_amount")))
+	var lifted: float = smoothstep(0,1,_raised) if torch else 0.0
+	Painted.let_hang(self,"R",calm*(1.0-held.Sword)*(0.0 if tool else 1.0-lifted if torch_hand=="Right" else 1.0),run)
+	Painted.let_hang(self,"L",calm*(1.0-held.Moonstone)*(0.0 if bow or acting and acting.holds else 1.0-lifted if torch_hand=="Left" else 1.0),run)
 
 func skeleton_turn() -> Basis:
 	return (model.get_node("Traveler") as Node3D).transform.basis*skeleton.transform.basis
