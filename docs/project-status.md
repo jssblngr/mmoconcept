@@ -1,10 +1,10 @@
-# The Clearing · POC 0.70.0
+# The Clearing · POC 0.71.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
 ## 0.71 · A light in the mist · 25 December
 
-Built and tested on Linux, not yet tried on a Mac. Version `0.71.0`, protocol 61, archive 20, tile check `e78cef1f4e30`. **Host and players update together.** Once 0.71 has saved a traveller, older versions can’t open them. The game remembers where each traveller has walked, and whoever falls may get up as a small light and go for help.
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.71.0`, protocol 61, archive 20, tile check `e78cef1f4e30`. **Host and players update together.** Once 0.71 has saved a traveller, older versions can’t open them. The game remembers where each traveller has walked, and whoever falls may get up as a small light and go for help.
 
 ![The town as a light sees it, and the light as the town sees it](art/wisp/town.jpg)
 
