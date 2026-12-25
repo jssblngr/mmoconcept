@@ -15,6 +15,19 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **People you can't see no longer cost anything,** so the game needs less memory and the world has room to grow.
 - **Host and players update together.** Travelers are untouched.
 
+## 0.68 · Healers give of themselves · 25 December 2026
+
+![A Healer out of Spirit goes on with their own Health, in red light, beside somebody mended in gold](art/healing/giving-day.jpg)
+
+- **Out of Spirit isn’t the end.** The hand lets go, as it always did. Let go too, press again, and you go on with your own Health. It works for raising as well. You can’t give the last of it, but you can come close.
+- **You will hear it:** a heartbeat for each bit of you that goes, louder as you grow pale, and double when there’s little left. Your friend hears it too, softly. Everybody near sees your ember turn from gold to deep red.
+- **The glow of mending is fainter in the dark.** It shows who mends whom. To find your way, carry a light.
+- **It is always a choice.** Nothing you do by accident begins it.
+- **Ena teaches one lesson in place of two: Kindling.** It is mostly Spirit that comes back sooner. Take it first, because Spirit comes back slowly until you do.
+- **A new Healer begins small.** Mending is slower and costs more at first, and grows with lessons in Mending.
+- **Healers you already have** keep everything. Your ranks in Spirit and Flow have become Kindling, for exactly what they cost you, and unfinished lessons go on. Your Spirit bar holds less than before and fills much faster.
+- **Host and players update together.** Once 0.68 has saved a traveler, older versions can’t open them.
+
 ## 0.67.1 · Pip, on toast · 25 December 2026
 
 - **Pip has something new to say about the eggs.** It has to do with breakfast, and with cheese.

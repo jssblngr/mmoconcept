@@ -17,6 +17,73 @@ All numbers are prototype values. Since 0.38a they live in plain text: [creature
 
 A glint is a stamped brass flake. New purse starts empty. Nib buys one unit per click. Stock is infinite, wearables unique and nonrefundable. No creature coins. Expected gross income per kill after the initial payment is 0.18 or 0.88 glints assuming every bundle is collected and sold. Five rats have about a 62% chance of no barley. Deliberately test that dry run. Depositing one reward per ordinary kill would undermine scarcity. The payment covers old travelers too, counting only kills since migration. No crafting, recurring stipend, player exchange, floor persistence or harvesting skill yet. Test player demand before adding stronger currency sources.
 
+## 0.68 · A new Healer begins small
+
+*The class session's rules for healers, accepted whole by the creator on 24 December 2026. The numbers are for tuning. They are in teachers.json under `spirit`, `mending`, `giving` and `ranks`.*
+
+**Spirit comes back slowly until you learn to call it.** 0.8 a second for everybody untrained, where it was 4. As before it waits three seconds after you last used it.
+
+**Kindling** *(working name)* is Ena's one lesson in place of Spirit and Flow. A rank is worth 6 of Flow, 0.4 of Mending and 0.2 of Solace. It leans toward the same limit as Flow does, so it slows down by itself. *Calculated:*
+
+| Lessons in Kindling | 0 | 1 | 4 | 7 | 20 | 60 | Before 0.68, untrained |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Empty to full, seconds | 125 | 73 | 35 | 25 | 14 | 9 | 25 |
+
+**A new Healer mends 2 Health a second and pays 3 Spirit for each,** where it was 5 and 1.2. Mending adds 0.184 a rank, leaning toward 12.3 more. They spend 6 Spirit a second whatever they mend, until it is as cheap as before, at about 22 ranks of Mending. At 60 it is as fast as before. Mending yourself hasn't changed.
+
+**Nobody in Pebblewick teaches the size of the pool.** Stewardship and Wellspring still add a little to it.
+
+### Giving of yourself
+
+**The hand lets go when Spirit runs out, as it always did.** If the Healer lets go too, and presses again, they go on with their own Health: at least 5 Health a second, or as fast as they mend if that is faster, and one and a half of their own for each. A raise takes what is missing of its Spirit as Health, one for one. They can't give the last one.
+
+**Nobody slides into it.** It takes a refusal, a real letting go, and a new press. Being pushed off a friend and back, a line that drops, the cursor over your own feet, a swap, a second friend beside the first, some Spirit that has come back, or five seconds without an answer: all of these ask again. After a raise that cost Health the hand lets go too.
+
+**A heartbeat for every five Health that go,** and for every two and a half below a quarter of all they have. The server counts them, so both hear the same ones.
+
+**What it is worth,** measured with [evenings.gd](../game/tests/evenings.gd). Two Fighters and a Healer of 20 ranks each against four Holt hounds, 48 times. *7 points either way are chance.*
+
+| | Everybody came home |
+| --- | ---: |
+| Before 0.68 | 69% |
+| 0.68, by a Healer who never gives of themselves | 42% |
+| 0.68 | **69%** |
+
+### The first evening
+
+Two Fighters and a Healer, all new, for two hours. *Measured, bots.*
+
+| | Before | Mending counts after the fight | 0.68 |
+| --- | ---: | ---: | ---: |
+| Healer's ranks | 10 | 25 | **15** |
+| Fighters' ranks | 42 | 39 | 36 |
+| From one den to the next, after the first half-hour | 66 s | 66 s | 101 s |
+| of it somebody is hurt and the Healer has nothing to give | 0 s | 0 s | 15 s |
+
+**The dull part is the middle of that evening,** from about 25 minutes to an hour and a half. At the mill a fight takes four seconds. Then the Healer mends for 23, can only stand by for 15, and half the time they all walk back to the well. The Fighters learn a third less an hour than before while it lasts. Giving of oneself hardly comes into it there, because nobody is badly hurt.
+
+**If that bores people, soften the first mending:** `first` in teachers.json from 2 to 3 Health a second, and keep the slow Spirit. *Measured:* 76 seconds a den and soon 67, standing by for 5 and soon for none, and 19 ranks for the Healer after two hours. The hard fight stays as it is, 71%.
+
+### Later
+
+*Measured. 16 tries for the fights, so 12 points either way are chance.*
+
+| | Before | 0.68 |
+| --- | ---: | ---: |
+| 60 ranks, three black bristlebacks: came home | 56% | 63% |
+| 150 ranks, three gloam hounds | 81% | 81% |
+| 400 ranks, three lichen mossbacks | 19% | 19% |
+| The Queen, five Fighters and three Healers of 550 | won 3 of 3 | won 3 of 3 |
+| The Queen, four Fighters and one Healer of 600 | won 1 of 3 | won 2 of 3 |
+| The Queen, three Fighters and two Healers of 400 | won 0 of 3 | won 0 of 3 |
+| A Healer's part of what a Fighter learns, at 20, 60, 150 and 400 ranks | 27, 70, 103, 83% | 52, 93, 110, 111% |
+
+*The Queen's figures from before are the class session's.*
+
+### Healers from before
+
+Ranks in Spirit and Flow become Kindling for exactly what they cost, begun lessons included. Ten and ten become fourteen, and what is left over goes on in an open set, into the lesson they are at, or into saved practice. A set they were part way through goes on as one of Kindling. The captain at Chum's Toll goes on counting the ranks they had (`melted` in the save), so nobody is turned back there.
+
 ## 0.49 · The Redjaw Hive
 
 What a party needs in each part, from `tests/hive_fights.gd`: scripted parties on the live server rules, in the hive's own chambers. F is a Fighter, H a Healer, everyone evenly trained. "Come home" is the share of the party still standing or raised at the end. The bots steer well, never tire and never have a clever idea.
@@ -86,7 +153,7 @@ Most skills now follow `limit × step × ranks ÷ (limit + step × ranks)`. The 
 | Force, chance of a double blow | 10%, already easing off | 1.2% | 90% |
 | Spirit | 8 | 3.5 | 900 |
 | Flow, Spirit a second | 0.25 | 0.1 | 14 |
-| Mending, others faster | 8%, up to 300% | 1.2% | 250% |
+| Mending, others faster ([changed in 0.68](#068--a-new-healer-begins-small)) | 8%, up to 300% | 1.2% | 250% |
 | Solace, yourself faster | 8% | 3% | 400% |
 | Renewal, Health a second | 0.01 up to 0.25 | 0.02 | 0.5 |
 
@@ -260,21 +327,22 @@ Damage a minute against an easy creature that stands still, evenly trained. Fart
 
 ### Ranks over years of play
 
-A projection, not a measurement of people. It takes the den that teaches each group best among those they win at least 60% of the time, assumes 45% of play is spent hunting, and adds up. Five hours a week is 260 hours a year. Measured again for 0.56, with every creature of the joined world.
+A projection, not a measurement of people. It takes the den that teaches each group best among those they win at least 60% of the time, assumes 45% of play is spent hunting, and adds up. Five hours a week is 260 hours a year. Measured again for 0.68.
 
 | Ranks after this many hours of play | 2 | 10 | 25 | 50 | 130 | 260 | 520 | 780 | 1,300 | 2,600 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Fighter, always alone | 55 | 100 | 135 | 183 | 289 | 388 | 507 | 594 | 722 | 947 |
-| Healer, always alone | 54 | 113 | 177 | 241 | 350 | 469 | 590 | 651 | 726 | 840 |
-| Fighter, a third alone, a third with a Healer, a third in three | 68 | 146 | 229 | 331 | 543 | 777 | 1,106 | 1,354 | 1,723 | 2,352 |
-| Healer, the same | 37 | 101 | 185 | 296 | 525 | 737 | 1,028 | 1,233 | 1,528 | 2,069 |
-| Fighter in a regular three | 73 | 166 | 288 | 427 | 707 | 1,002 | 1,402 | 1,688 | 2,106 | 2,883 |
-| Healer in a regular three | 16 | 53 | 181 | 339 | 628 | 867 | 1,199 | 1,448 | 1,837 | 2,545 |
+| Healer, always alone | 54 | 116 | 186 | 254 | 379 | 503 | 620 | 678 | 758 | 871 |
+| Fighter, a third alone, a third with a Healer, a third in three | 66 | 146 | 234 | 343 | 559 | 796 | 1,128 | 1,374 | 1,739 | 2,362 |
+| Healer, the same | 25 | 98 | 192 | 312 | 548 | 761 | 1,053 | 1,255 | 1,547 | 2,083 |
+| Fighter in a regular three | 72 | 165 | 296 | 438 | 718 | 1,014 | 1,412 | 1,696 | 2,111 | 2,885 |
+| Healer in a regular three | 16 | 49 | 185 | 353 | 639 | 878 | 1,210 | 1,458 | 1,844 | 2,549 |
 
-- **These are higher than the table before, for two reasons.** That one was older than the hive, whose redjaws teach a lot. It also walked to the middle den of each kind in the whole region, and measured the hive as 11 km away. It now goes to the eight nearest, and into the hive by its mouth.
-- **The frontier itself changes little.** Measured the same way, `main` without it gives a lone Fighter 384 and a lone Healer 473 ranks after a year, against 388 and 469 here.
-- **The first evening** brings 40 to 70 ranks near home, but only about 16 to a Healer in a regular three, who has little to mend yet.
-- **Two years at five hours a week** is about 1,030 to 1,110 ranks in mixed company. Someone always alone is near 510 as a Fighter and 590 as a Healer, so company is worth about twice as much without solo play ever stopping.
+- **These are higher than the table before 0.56, for two reasons.** That one was older than the hive, whose redjaws teach a lot. It also walked to the middle den of each kind in the whole region, and measured the hive as 11 km away. It now goes to the eight nearest, and into the hive by its mouth.
+- **What 0.68 changed is the beginning.** After ten hours a Healer in mixed company is level with where they were, and 3% ahead after a year. In the first two hours they have 25 ranks and not 37. What a Healer learns by mending after a fight is not counted here, and it is worth most in just those hours ([measured](#the-first-evening)). In 0.56 a Healer always alone had 469 after a year.
+- **The frontier itself changes little.** Measured the same way, `main` without it gives a lone Fighter 384 and a lone Healer 473 ranks after a year, against 388 and 469 with it.
+- **The first evening** brings a Fighter 55 to 70 ranks near home, and a lone Healer 54, but only about 16 to a Healer in a regular three.
+- **Two years at five hours a week** is about 1,050 to 1,130 ranks in mixed company. Someone always alone is near 510 as a Fighter and 620 as a Healer, so company is worth about twice as much without solo play ever stopping.
 - **The two paths keep pace** within about 12% in mixed company from the first fifty hours on. In a regular three the Healer trails by a fifth at fifty hours, then by 11 to 14%.
 - **The land we have lasts a group past 2,000 ranks,** thanks to the redjaw guards. A Healer always alone learns almost nothing after about 1,000.
 - **A discipline at 1,000 to 1,500 ranks** ([class web](class-web-progression.md)) would take a regular three about one to three years at five hours a week, or half that at ten. The creator [chose to keep that range](decisions.md#creator-decision-disciplines-open-at-1000-to-1500-ranks) and to add other sources of experience later.
@@ -416,6 +484,8 @@ The next lesson at rank r costs 40 × (r + 1). Examples: training a first Fitnes
 The [server](multiplayer.md) reuses these prices and lessons. Each eligible participant learns independently at the existing diminishing rate. Roll for one shared bundle per kill. The first valid gather takes it, regardless of who struck the last blow. The wage remains once per character. Floor bundles last 90 seconds or until server shutdown.
 
 ## 0.34 · Continuous moonstone care
+
+**The Spirit, the rates and the first eight Health of a new Healer changed in 0.68,** see [a new Healer begins small](#068--a-new-healer-begins-small). How the hand works did not.
 
 These rates are prototype tuning. Press toward an injured companion within 0.92 m for 0.38 seconds. Active steering must reach 18% and point within about 31°. Coasting ends ally care. Click Mend self or press 5 to independently toggle self-care until full or out of Spirit.
 

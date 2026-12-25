@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Training = preload("res://training.gd")
 const MAX_HEALTH := 100.0
 const MAX_BALANCE := 100.0
 const INTERVAL := .85
@@ -10,7 +11,7 @@ const MISS_CHANCE := .08
 var heavy := false
 var precision := 0.0
 # How dangerous a creature they strike as surely as any other (0.48).
-var hand: float = preload("res://training.gd").hand()
+var hand: float = Training.hand()
 var swing_cost := COST
 var recovery := REGEN
 var health := MAX_HEALTH
@@ -28,12 +29,22 @@ var bonus_hit := 0.0
 var quick := 0.0          # how much sooner than anyone they draw a bow (archery.gd)
 var regen := 0.0
 var spirit_max := 100.0
-var spirit_rate := 4.0
-var ally_speed := 1.0
+var spirit_rate: float = Training.SPIRIT.returns
+# Health a second they give somebody else, and the Spirit for each.
+var ally_rate: float = Training.MENDING.first
+var ally_cost: float = Training.MENDING.spends/Training.MENDING.first
 var self_speed := 1.0
 var spirit := 100.0
 var mending := 0.0
 var quiet := 0.0
+# Giving of oneself (care.gd): how long it still shows, as with mending, and
+# how many heartbeats it has taken, which others are told so that they hear
+# the same ones.
+var giving := 0.0
+var given_to := 0         # whom it was for, as long as it shows
+var beats := 0
+var for_me := false       # on a client: this one gives to whoever is at it
+var drawn := 0.0          # Health given since the last beat
 var blow := 0.0
 # 0.40 raising: seconds lain since falling; Healers' hands on the fallen
 # (instance id -> [lain when pressed, their reach]); help is the combined

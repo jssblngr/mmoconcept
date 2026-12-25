@@ -415,6 +415,9 @@ var debt := 0
 var unlearned := 0
 var seasoned := 0.0
 var former_ranks := 0
+# How many ranks fewer they have since Spirit and Flow became Kindling (0.68).
+# The captain at the toll still counts them.
+var melted := 0
 # Where they have walked (walks.gd). Whoever keeps the save knows it, nobody else.
 var walks := preload("res://walks.gd").new()
 # Guarded gates (toll.gd): tolls paid and not yet used, and which keepers have
@@ -551,6 +554,46 @@ func reconcile_lessons():
 	if focus and reserve>0:
 		absorb(0)
 
+# Before 0.68 Ena taught Spirit and Flow, each by itself. What those ranks cost
+# buys Kindling, exactly: all of it counts, begun lessons too. A set they were
+# part way through goes on as a set of Kindling. What is left over when there
+# is none is saved practice.
+func melt():
+	var old := Training.MELTED.keys().filter(func(skill): return lessons.has(skill))
+	if profession!="Healer" or old.is_empty():
+		return
+	const NEW := Training.KINDLING
+	var before := ranks()
+	var had := false
+	var left := 0
+	var cost := 0
+	for skill in old:
+		cost += lessons[skill]
+		if materials.has(skill):
+			had = true
+			left += maxi(0,materials[skill]-level(skill))
+		lessons.erase(skill)
+		materials.erase(skill)
+		starts.erase(skill)
+	if cost==0 and not had:
+		return
+	lessons[NEW] = cost
+	var now := level(NEW)
+	if left>0:
+		starts[NEW] = now
+		materials[NEW] = now+mini(left,Training.batch(profession,NEW))
+	else:
+		lessons[NEW] = Training.threshold(now)
+		reserve += cost-lessons[NEW]
+		if had:
+			starts[NEW] = maxi(0,now-1)
+			materials[NEW] = now
+	if focus in old:
+		focus = NEW
+	if exhausted in old:
+		exhausted = NEW if left==0 else ""
+	melted += maxi(0,before-ranks())
+
 func collect(id: String,skill: String) -> String:
 	if id not in Training.COURSES or skill not in Training.COURSES[id].skills:
 		return "I don’t teach that lesson."
@@ -563,8 +606,8 @@ func collect(id: String,skill: String) -> String:
 	var left := Training.remaining(skill,lessons)
 	if left==0:
 		if skill=="Fitness":
-			return "You’ve mastered Fitness."
-		return Training.COURSES[id].lines.done if Training.COURSES[id].skills.size()==1 else "You’ve mastered "+skill+"."
+			return "You’ve mastered %s." % Training.title(skill)
+		return Training.COURSES[id].lines.done if Training.COURSES[id].skills.size()==1 else "You’ve mastered %s." % Training.title(skill)
 	if left>0:
 		limit = mini(limit,rank+left)
 	if materials.get(skill,0)>rank:
@@ -575,7 +618,7 @@ func collect(id: String,skill: String) -> String:
 	materials[skill] = limit
 	lessons.get_or_add(skill,0)
 	# Since 0.40 a teacher never says how many lessons a set holds.
-	return "Here are fresh materials in %s. Press L and select Train to begin."%skill
+	return "Here are fresh materials in %s. Press L and select Train to begin." % Training.title(skill)
 
 func manage(skill: String,action: String) -> bool:
 	if skill not in materials:
@@ -618,6 +661,7 @@ func unlearn() -> String:
 		return u.poor
 	var lost := ceili(pool*lost_share())
 	former_ranks = yard_ranks()
+	melted = 0
 	seasoned = maxf(seasoned,snappedf(standing(),.01))
 	glints -= int(u.price)
 	reserve += pool-lost
@@ -651,7 +695,7 @@ func yard_ranks() -> int:
 
 # Ranks completed, over every skill (toll.gd). Server only, like standing.
 func ranks() -> int:
-	var total := 0
+	var total := melted
 	for skill in lessons:
 		total += level(skill)
 	return total
@@ -713,7 +757,7 @@ func learn(kind: Dictionary,amount:=-1) -> int:
 
 func warn_exhausted():
 	if fight:
-		fight.log_event(exhausted+" training material exhausted.")
+		fight.log_event(Training.title(exhausted)+" training material exhausted.")
 
 # Choosing to depart. A Healer's raise never comes here. The price is part of
 # the next lesson in the skill being trained, or in the most advanced skill,
@@ -777,7 +821,7 @@ func absorb(gain: int) -> int:
 			if reserve>0 and fight:
 				fight.log_event("Saved practice remains. Choose another lesson.")
 		elif fight:
-			fight.log_event(focus+" lesson completed.")
+			fight.log_event(Training.title(focus)+" lesson completed.")
 		if studied in Training.BLENDS:
 			reconcile_lessons()
 	return earned
@@ -790,7 +834,7 @@ func spoils(kind: Dictionary) -> Array[String]:
 	return found
 
 func lesson() -> String:
-	return focus if focus else "Choose training"
+	return Training.title(focus) if focus else "Choose training"
 
 func bind(encounter):
 	fight = encounter
@@ -816,6 +860,8 @@ func record() -> Dictionary:
 	var data := public_record()
 	if former_ranks:
 		data.former_ranks = former_ranks
+	if melted:
+		data.melted = melted
 	if tolls:
 		data.tolls = tolls
 	if owner:
@@ -1015,6 +1061,7 @@ func restore_record(data):
 	if data.get("version",1)<13:
 		seasoned = snappedf(Training.measure(seasoned),.01)
 	former_ranks = int(data.get("former_ranks",0))
+	melted = int(data.get("melted",0))
 	tolls = data.get("tolls",[]).duplicate()
 	errands = Needs.read(data.get("errands"))
 	slips = {}
@@ -1042,10 +1089,12 @@ func restore_record(data):
 			starts[key] = maxi(0,materials[key]-2)
 			if materials[key]>level(key):
 				# Expand a two-lesson set in place, preserving the first lesson.
-				materials[key] = Training.limit(profession,key,starts[key])
+				materials[key] = starts[key]+Training.MELTED[key] if Training.melted(profession,key,6) else Training.limit(profession,key,starts[key])
 			elif not focus:
 				exhausted = key
 		starts[key] = int(starts[key])
+	if data.get("version",1)<18:
+		melt()
 	reconcile_lessons()
 	glints = int(data.get("glints",0))
 	rats = int(data.get("rats",0))

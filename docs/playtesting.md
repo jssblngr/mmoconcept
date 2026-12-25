@@ -1343,6 +1343,43 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.68 · Healers give of themselves
+
+**Change.** Kindling, the slow return of Spirit, a new Healer's weaker hand, giving of oneself. Protocol 58, archive 18. [Numbers](economy.md#068--a-new-healer-begins-small) · [Status and route](project-status.md#068--healers-give-of-themselves--24-december)
+
+| Run from `game/` | What it covers |
+| --- | --- |
+| `tests/kindling.gd` | Seventeen travellers saved by the 0.62 game itself (`saves_062.json`): focused, exhausted, half-finished, full ledger, finished and removed, untrained, veteran, in debt with a dark ember, back at sea, a Fighter, a Traveller. Each opens, every point is accounted for, what isn't training is as it was, it saves the same twice, and lessons go on. The same as archives 6 to 16. Ommet afterwards. Spoiled and forged records refused. How long Spirit takes at each lesson. The name changed in one place. Signing in from an old file on the server |
+| `tests/giving.gd` | Nothing slides: pressing on, jostling, a dropped line, a wavering hand, the next friend, Spirit that came back, an old yes carried to somebody else. The price, the beats, the double beats, down to one and no further. Raising. Practice, a dark or stowed ember, other paths, Circle. What each client is told, over the wire and back. A client that flickers, floods or asks for what there isn't. That it teaches once. Signing out in the middle. The solo helper |
+| `sh tools/ember.sh` | At its end, two real clients: one runs out, presses on for nothing, lets go, presses again and gives. The other is told so and feels it |
+| `audio/trace.gd` | A heartbeat for each the server counts, for the two of them and nobody else, and no sound of being hurt |
+| `tests/evenings.gd -- hounds never` | What a group does with a Healer who never gives |
+
+To take pictures: `tests/giving_views.gd`. To try it alone: hold an ember in solo play and press **Shift+F10**. It puts a badly hurt helper in front of you and empties your Spirit.
+
+**Linux, Godot 4.7.2, isolated saves, 0 failures after joining 0.67:** the seven gameplay suites and life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, moonlight, walks, content, wire, night, chunking, accounts, sharing, select, group, balance, hive, leaks, system, bar, giving, kindling, identity, departure, needs, guise, hair, folk, lagoon, water, ways, weather, archery, felling, forge, fishing, signs, mayors_house, tavern, delivery, danger, blows, new_stars, granary, hearths, atlas, landmarks, toll, satchel, lighthouse, pace, display, thunder, indoors, tiles, muse, splash and voyage. And `audio/trace.gd`, the hive's fights and `online.sh`.
+
+**Two that come and go.** `shared.sh` and `ember.sh` each ended once with the complaint about meshes and leaked textures that [clients without a screen](#the-way-over-the-lagoon-and-the-pool-on-the-hill) make, with every check passed. Then each ran clean four times, and six times on `main` without this. `moon.sh` failed so too, and with an error of its own: its server looked for Mara after she had left again. After joining 0.67.1 all four ran clean, `shared.sh`, `online.sh`, `ember.sh` and `moon.sh`, and so did 34 suites run again. `snow.sh` now and then finds a step of about .08 m put right in deep snow, on `main` as well, once in seven.
+
+**Failing before and after, in the same words:** hands (three checks on its datagram, its time and its picture). Not run: walls, relief and expedition, known to fail. An earlier version of this page also named crowd and first_steps. They are no tests: one measures drawing and the other makes a film, both need a display, and here they only ran until they were stopped.
+
+**Broken on purpose, to see that the tests notice:** a conversion that drops what is left over (80 failures), one that forgets the captain's count, and a yes that never goes stale.
+
+**Older tests changed,** because their exact figures were the old rates: care, identity, training, teachers, group, balance, pace and the pair in peers.gd, whose Healer now has the hand of some lessons.
+
+**The glow of mending in the dark,** at the creator's word: it mustn't make a torch unnecessary. Measured in renders of an open field with no moon, brightness of the picture from 0 to 255:
+
+| | Nobody mends | Mending, gold | Giving, red | A torch |
+| --- | ---: | ---: | ---: | ---: |
+| Around the two of them, before | 12 | 109 | 66 | 64 |
+| Around the two of them, now | 12 | 21 | 19 | 64 |
+| The ground 1 to 1.5 m off | 13 | 13 | 13 | 80 |
+| The ground 4 to 7 m off | 3 | 3 | 3 | 47 |
+
+It never lit the ground, because it is laid over the picture. What was too bright was the glow itself. By day it is as before, and under a full moon about half. [Picture](art/healing/glow-in-the-dark.jpg): gold and red with no moon, red under a full moon, a torch with no moon. Beside the other light that can be carried it is just as faint. The dark ground looks lighter the longer one stands in it, whoever is mending, because the eye gets used to it. So compare pictures taken after the same time.
+
+**Not tried:** on a Mac, by people, with headphones or speakers, three Healers giving to each other, long journeys.
+
 ## The way over the lagoon, and the pool on the hill
 
 **Spoilers in this section.** What they are: [the way](teachers.md#the-way-over-the-lagoon), [the pool](teachers.md#the-pool-on-the-hill) · [How they work](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both)

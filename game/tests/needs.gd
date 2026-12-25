@@ -320,7 +320,7 @@ func saves():
 	again.restore_record(JSON.parse_string(FileAccess.get_file_as_string(book.file)))
 	check(again.errands==book.errands and again.slips==book.slips,"and read back: %s" % [again.errands])
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(book.file))
-	check(data.version==17.0,"archive 17")
+	check(data.version==18.0,"archive 18")
 	var old := data.duplicate(true)
 	old.version = 16.0
 	old.erase("errands")
