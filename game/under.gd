@@ -115,7 +115,7 @@ static func shortened(body: String,face: int,whole: ArrayMesh) -> ArrayMesh:
 		line.append(by.level+by.slope*way.y-.005*by.size)
 		# At the back it goes further up, as far as the neck itself: the jaw and the ears stay.
 		var nape: float = by.nape*smoothstep(-.1,.35,way.y)
-		gone.append(1 if p.y<line[-1] or p.y<line[-1]+nape and (way.y>.12 or far<round_it(by.reach,way)*1.3) else 0)
+		gone.append(1 if p.y<line[-1] or p.y<line[-1]+nape and far<round_it(by.reach,way)*(1.7 if way.y>.12 else 1.3) else 0)
 	for i in range(0,index.size(),3):
 		if not (gone[index[i]] and gone[index[i+1]] and gone[index[i+2]]):
 			left.append_array(index.slice(i,i+3))

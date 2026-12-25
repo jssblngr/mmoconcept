@@ -37,7 +37,8 @@ SIZE = 1024
 # shape: which of the anatomies in tools/makehuman.py. like: whose painting, where they have none. skin: the bare skin of the
 # figure's own picture (game/painted.gd BARE), so that one tint serves both. jaw: how far above the chin the face is cut
 # off, and how much higher at the back. lift: how far the shoulders may be
-# raised to keep the neck as long as painted, and more: how much further than the chins say. feet: barefoot always, on broad feet.
+# raised to keep the neck as long as painted, and more: how much further than the chins say. pinched: her face came with a
+# neck too thin to go by. feet: barefoot always, on broad feet.
 WHO = {
     "human_m": dict(more=.026, shape="human", skin=(.599, .403, .284)),
     "human_f": dict(more=.026, shape="elf", skin=(.567, .363, .243)),
@@ -46,11 +47,11 @@ WHO = {
     "dwarf_m": dict(shape="dwarf_m", jaw=(-.050, .012), nape=1.5, skin=(.706, .459, .343)),
     "dwarf_f": dict(shape="dwarf_f", lift=.012, skin=(.643, .415, .298)),
     "halfling_m": dict(shape="halfling_m", skin=(.665, .429, .276), feet=True),
-    "halfling_f": dict(shape="halfling_f", jaw=(.008, .012), skin=(.623, .385, .248), feet=True),
+    "halfling_f": dict(shape="halfling_f", pinched=True, jaw=(.008, .012), skin=(.623, .385, .248), feet=True),
     "zo_m": dict(shape="dwarf_m", nape=1.3, skin=(.542, .351, .224)),
     "zo_f": dict(shape="dwarf_f", nape=2, skin=(.584, .364, .227)),
 }
-NAPE = .075                # How much higher at the back the face's own nape is taken off.
+NAPE = .060                # How much higher at the back the face's own nape is taken off.
 TILT = .42                 # How steeply the foot of the neck slopes from the nape to the throat.
 LAP = .040                 # How far the neck goes on, inside the head.
 TALL = 1.573               # Everything is worked out at the Human man's size: how high his head begins.
@@ -575,6 +576,8 @@ def make(cache, body):
     # What the linen always hides is left out.
     hidden = (fit.arm < .3) & (fit.p[:, 1] < rows.up(m["waist"]) - .012) & (fit.p[:, 1] > np.interp(m["hem"], *rows.tables["leg"]) + .012)
     show = ~hidden[t].all(1)
+    q, neck_ = trued(q, t, tube[0], tube[1], rows)
+    tube = (neck_,) + tube[1:]
     uvs = np.array(anatomy.uvs)
     pieces = [(q, t[show], c[show], spots, 0, w, uvs)]
     neck, quads, flat, foot_, rise, way = tube
@@ -740,6 +743,32 @@ def cuffs(p, tris, corner, w, col, new, gp, gt, kind, hand, foot):
     return p, tris, corner
 
 
+def trued(p, tris, neck, quads, rows):
+    """The slope from the neck to the shoulders drawn out to the painted outline once more, after all the smoothing."""
+    m = rows.fig.marks
+    low, high = float(rows.up(rows.fig.views["front"]["split"])), float(rows.up(m["chin"] + .55 * (m["pit"] - m["chin"])))
+    hs = np.arange(low - .02, high + .06, .008)
+    want = rows.wide("all", rows.row("trunk", hs))[0]
+    for _ in range(4):
+        cloud = np.concatenate([thick(p, tris, 10), thick(neck, quads, 10)])
+        wide, mid = np.full(len(hs), np.nan), np.zeros(len(hs))
+        for i, h in enumerate(hs):
+            x = cloud[abs(cloud[:, 1] - h) < .006, 0]
+            if len(x) > 5:
+                wide[i], mid[i] = np.ptp(x) / 2, (x.max() + x.min()) / 2
+        ok = np.isfinite(wide)
+        grow = ndimage.gaussian_filter1d(np.clip(want / np.interp(hs, hs[ok], wide[ok]), .9, 1.25), 1.5)
+        grow = 1 + (grow - 1) * smooth(low, low + .03, hs) * smooth(float(rows.up(m["pit"])) + .055, float(rows.up(m["pit"])) + .005, hs)
+        out = []
+        for q in (p, neck):
+            q = q.copy()
+            c = np.interp(q[:, 1], hs, mid)
+            q[:, 0] = c + (q[:, 0] - c) * np.interp(q[:, 1], hs, grow, left=1, right=1)
+            out.append(q)
+        p, neck = out
+    return p, neck
+
+
 def throat(body, p, tris, corner, new, rows):
     """The body's own neck goes up under the jaw, in place of the one the face came with. The face is cut off along a
     slope just below the jaw (under.gd), and the neck is let out all round to meet each of the five there."""
@@ -802,7 +831,7 @@ def throat(body, p, tris, corner, new, rows):
                 continue
             seen = []
             for al, tu, re, _ in heads:
-                q_ = (abs(al - h_) < .010) & (abs((tu - t_ + 180) % 360 - 180) < 9) & (re > wide * .5)
+                q_ = (al > h_ - .010) & (al < h_ + (.045 if WHO[body].get("pinched") else .010)) & (abs((tu - t_ + 180) % 360 - 180) < 9) & (re > wide * .5)
                 if q_.sum() > 3:
                     seen.append(np.percentile(re[q_], 80))
             if seen:
@@ -895,6 +924,8 @@ def shade(body, at):
         v = im[(u[k, 1] * im.shape[0]).astype(int) % im.shape[0], (u[k, 0] * im.shape[1]).astype(int) % im.shape[1]]
         all_.append([ringed(turn[k], v[:, i], top=False) / (known[str(f)]["skin"][i] * 255) for i in range(3)])
     ratio = ndimage.gaussian_filter1d(np.mean(all_, 0), 1.5, axis=1, mode="wrap")
+    # Not the whole of the shadow painted under some chins.
+    ratio = np.maximum(ratio, .5 * ratio + .43)
     along, turn, reach, _ = around(at.reshape(-1, 3), c, up, side)
     k = smooth(-.10, -.005, along - line(turn)) * smooth(d["wide"] * 2.6, d["wide"] * 1.5, reach)
     return np.stack([1 + (read(r, turn) - 1) * k for r in ratio], -1).reshape(at.shape)
@@ -923,7 +954,9 @@ def paint(body, spec, p, n, tris, uv, rest, layer, spots, others, rows):
         patch = f.picture[k["pit"] + 60:f.views[view]["band"] - 20, mid - 90:mid + 90].reshape(-1, 3)
         patch = patch[pale(patch) < .05]
         raw = cv2.remap(picture, m[..., 7 + 2 * v], m[..., 8 + 2 * v], cv2.INTER_CUBIC)
-        linen = pale(raw)[..., None] * (lay == 0)[..., None]
+        # Only the women have linen on the skin, in a band below the collarbones.
+        band = smooth(k["pit"] + 45, k["pit"] + 65, m[..., 8 + 2 * v]) * body.endswith("_f")
+        linen = (pale(raw) * (lay == 0) * band)[..., None]
         skin.append((raw * tone / np.median(patch, 0), raw, linen))
     bare = skin[0][0] * front + skin[1][0] * (1 - front)
     raw = skin[0][1] * front + skin[1][1] * (1 - front)
