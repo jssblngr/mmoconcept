@@ -1,14 +1,21 @@
-# The Clearing · POC 0.76.0
+# The Clearing · POC 0.76.1
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## Room for more people · 25 December · on a branch
+## 0.76.1 · Room for more people · 25 December
 
 **Creator direction.** "We definitely need to address the player scale issue", with 100 or more on at a time as the wish.
 
-**On `claude/exciting-bardeen-eybsua`, not on `main`.** The server does the same work with much less of it. On one slow core 60 people spread about, or 50 in one crowd, now play at full speed. Before, a third to a half of them lost their connection. Nothing about play, saves, the protocol or the version changes. A server with too much to do now runs slow where it used to cut people off. `status` in the console shows how hard it works, and `sh tools/throng.sh` measures it with real clients. [Measurements and what still stands in the way of 100](playtesting.md#room-for-more-people) · [Decisions waiting](decisions.md#25-december--more-people-at-once)
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.76.1`; protocol 66, archive 23 and tile check `1991ac30c6f5` as before. **Host and players update together.** Saves are untouched.
+
+- **The server does the same work with much less of it.** On one slow core 60 people spread about, or 50 in one crowd, now play at full speed. Before, a third to a half of them lost their connection. *Bots.*
+- **With too much to do the world runs slow** and nobody is cut off. A hundred people spread about get two thirds of the pace on that core.
+- **`status` in the console** shows how hard the server works, and `sh tools/throng.sh` measures it with real clients.
+- **`max_players` is still 24 by default.** It is one line in server.cfg.
 
 **Mac playtest route.** Play as usual, alone and on your own server. Nothing should feel different. Type `status` in the server's window while two are in.
+
+[Measurements and what still stands in the way of 100](playtesting.md#room-for-more-people) · [Decisions waiting](decisions.md#25-december--more-people-at-once)
 
 ## 0.76 · Three weapons to tell apart · 25 December
 

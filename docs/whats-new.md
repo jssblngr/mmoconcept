@@ -4,6 +4,13 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.76.1 · Room for more people · 25 December 2026
+
+- **More of us fit in one world.** The server does the same work with much less effort.
+- **When it is too full, it goes slower** and nobody is thrown out. Before, people lost their connection.
+- **Hosts:** type `status` to see how hard the server is working. [How many people yours can hold](host-guide.md)
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.76 · A real dagger · 25 December 2026
 
 ![The dagger, the sword and the maul, each from ready to struck](art/weapons/three.jpg)

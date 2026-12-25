@@ -958,8 +958,8 @@ func run_tick():
 		if reachable(s.peer):
 			var picture := Protocol.encode_snapshot(world.snapshot(g,once),world.habitat.actors,once.packed)
 			multiplayer.send_bytes(picture,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
-			# The works in sight, in what room the snapshot leaves in one datagram.
-			var works: PackedByteArray = world.making.message(s.who,World.Hands.ROOM-picture.size()) if telling and not g.light else PackedByteArray()
+			# The works in sight go in a datagram of their own (Protocol.DATAGRAM).
+			var works: PackedByteArray = world.making.message(s.who) if telling and not g.light else PackedByteArray()
 			if works:
 				multiplayer.send_bytes(works,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_WORK)
 	for g in world.people.values():

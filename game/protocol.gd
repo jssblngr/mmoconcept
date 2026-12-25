@@ -50,6 +50,13 @@ const CH_STEER := 1
 const CH_SNAPSHOT := 2
 const CH_WORK := 3
 
+# The most one message may hold and still go out as a single datagram. ENet cuts
+# an unreliable message above 1363 bytes in two (its MTU is 1392 before DTLS, less
+# its own headers and a byte of Godot's), and it is lost if either half is. This
+# stays a little below. Godot sends each message off by itself, so no two ever
+# share a datagram, however small. tests/hands.gd measures both.
+const DATAGRAM := 1350
+
 # Client and server must hold the same workshop tiles (world/baked). The
 # hello carries this digest and the server refuses a different one.
 static func map_digest() -> String:

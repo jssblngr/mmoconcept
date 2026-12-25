@@ -61,7 +61,7 @@ A **work** is a thing in the world that anyone near can see and several people c
 ### The wire
 
 - Client to server: the existing request, `verb = "work"`, `id` = the work, `key` = `begin`, `press` or `leave`. Nothing else, and no positions, results or timings from the client.
-- Server to client: one new message, `S_WORK`, ten times a second to anyone with a work within sight: the tick, `shown()` for each work near and `mine()` for their own. **The snapshot layout doesn't change.** Together with the snapshot it must stay under one network fragment in a busy place, so a work stays under 200 bytes.
+- Server to client: one new message, `S_WORK`, ten times a second to anyone with a work within sight: the tick, `shown()` for each work near and `mine()` for their own. **The snapshot layout doesn't change.** It travels in a datagram of its own and must fit one in a busy place (`Protocol.DATAGRAM`), so a work stays under 200 bytes.
 - A moment that needs an answer stays open for at least 1.0 s on the server, plus the person's measured delay up to 0.25 s.
 - Works end cleanly when someone walks off, is attacked, falls, disconnects or the server restarts.
 
