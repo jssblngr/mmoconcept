@@ -143,7 +143,7 @@ Your satchel
 
 You start with eight spaces. Ten of one good share a space. Each spare garment takes a whole one. The bar on the satchel button shows how full it is.
 
-Whatever doesn't fit stays on the ground, so make room and gather again. You can sell to Nib, one at a time or all at once. You can also choose a good in the satchel and set down one or all of it. Anyone may pick up what you set down, for about ninety seconds. After that it is gone.
+Whatever doesn't fit stays on the ground, so make room and gather again. You can sell to Nib, one at a time or all at once. Fish go by the handful: Nib’s window says how many make a glint, and what is left over stays yours. You can also choose a good in the satchel and set down one or all of it. Anyone may pick up what you set down, for about ninety seconds. After that it is gone.
 
 Something truly rare doesn't join the bundle. It lies glowing by itself, and whoever took part in the fight has ninety seconds to walk up and press **E** to reach for it. Press again to step back. Fighting, being bitten, mending and raising all count as taking part, and so does lying where you were felled. When the time is up it comes to one of those who reached, and everyone has the same chance. If you'd rather a friend had it, don't reach.
 

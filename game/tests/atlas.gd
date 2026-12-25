@@ -258,6 +258,9 @@ func talking():
 				if r.kind=="ware":
 					sold[r.key] = true
 		talk.sale_page += 1
-	check(sold.size()==Book.STOCK.quay.size()+2,"every one of Tarn's goods can be reached %s" % [sold.keys()])
+	var theirs: int = Book.STOCK.quay.size()
+	for shelf in [Book.BAGS,Book.RODS]:
+		theirs += shelf.values().filter(func(d): return d.seller=="quay").size()
+	check(sold.size()==theirs,"every one of Tarn's goods can be reached %s" % [sold.keys()])
 	scene.queue_free()
 	await process_frame

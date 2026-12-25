@@ -1,8 +1,8 @@
 # Renders of fishing gear (docs/crafting/fishing.md): Tarn's window with the ash rod
-# for sale and what they say of somebody's fishing, and both rods in the hand. Look
+# for sale, Nib buying fish, and what they say of somebody's fishing, and both rods in the hand. Look
 # at them, there is nothing here to pass. Needs xvfb.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -a -s "-screen 0 1280x720x24" \
-#     godot --audio-driver Dummy --resolution 1280x720 -s tests/fishing_views.gd [-- rods | shop]
+#     godot --audio-driver Dummy --resolution 1280x720 -s tests/fishing_views.gd [-- rods | shop | nib]
 # Images go to user://views/.
 extends SceneTree
 
@@ -47,6 +47,14 @@ func run():
 		scene.talk.take(Angling.CRAFT)
 		await wait(10)
 		await shot("tarn-asked")
+		scene.talk.hide()
+	if wanted.is_empty() or "nib" in wanted:
+		scene.book.bag.merge({"mackerel":13,"flounder":3,"pollock":4,"grain":2},true)
+		scene.arrive(Residents.PEOPLE.factor.place+Vector2(1.2,0))
+		await wait(20)
+		scene.converse("factor")
+		await wait(10)
+		await shot("nib")
 		scene.talk.hide()
 	if wanted.is_empty() or "rods" in wanted:
 		for rod in ["willow","ash"]:

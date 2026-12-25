@@ -2858,3 +2858,15 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **Expectations changed on purpose.** Protocol 74, archive 27. The simulated anglers are given the skill each fish asks for, as they were made to test the pulls. No message has grown.
 
 **Needs the Mac.** Whether a fish that can't be held is a reason to come back or a nuisance, and whether skill comes at a pleasant pace.
+
+### 0.84.1 · What fish are worth
+
+**Change.** Nib buys fish by the so many, and the ash rod costs 10 glints. [Numbers](crafting/fishing.md#measured).
+
+**`tests/fishing.gd` has a part `sold`:** what he won't take, one lot, all he can take with some left over, too few, every one, and barley one at a time as ever. `evening` sells to Nib now and says what was sold, and `able=85` starts it with somebody skilled. `tests/content.gd` checks a wrong name under `lots`. `tests/fishing_views.gd -- nib` takes a picture of his window, and it was looked at.
+
+**`atlas` failed on 0.84.0 and nobody had run it.** It counted Tarn's goods and didn't know about the rod. Everything could be reached all the time. It counts bags and rods itself now.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures in the seven core suites, content, wire, satchel, training, needs, named, weapons, chest, folk, atlas, accounts, sharing, chunking, night, halfway, `select -- client`, fishing with `measure`, and some thirty others that touch shops, talk or saves. `life.sh`, `fishing.sh`, `shared.sh` and `online.sh` passed. `hands` missed its speed limit once (307 of 300 microseconds) with other tests beside it, and passed the next time. `expedition` fails here and on an untouched 0.83.0 alike, as it has for a while.
+
+**Expectations changed on purpose.** Protocol 75, and the count in `atlas`.

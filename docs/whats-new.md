@@ -11,6 +11,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Some fish are too strong for you.** You will know as soon as you hook one. Your line reddens with every pull, and the big ones break it.
 - **You get better by fishing.** Even a lost fish teaches you a little. Small fish come in quicker as you improve. Ask Tarn how your fishing is going.
 - **Tarn has a better rod for sale.** It holds out a little longer than the one they lend.
+- **Fish are worth less** (0.84.1). Nib takes them by the handful now, five small ones for a glint. The better rod costs less too.
 - **Host and players update together.** Travelers are kept. Once 0.84 has saved a traveler, older versions can’t open them.
 
 ## 0.83 · A short sword · 25 December 2026

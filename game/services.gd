@@ -546,10 +546,12 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.message = "You already have that one." if book.has_chart(key) else "A few glints short, I’m afraid."
 	elif id=="factor" and Wardrobe.PRICES.has(key.trim_prefix(ALL)):
 		var good := key.trim_prefix(ALL)
-		var count: int = book.bag.get(good,0) if key.begins_with(ALL) else 1
+		var lot := Wardrobe.lot(good)
+		var count: int = book.sellable(good) if key.begins_with(ALL) else lot
 		if book.trade(id,good,count):
-			var earned: int = Wardrobe.PRICES[good]*count
-			result.message = "Good stock. I’ll take %s. You’ve earned %s." % ["it" if count==1 else "all "+str(count),glints(earned)]
+			result.message = "Good stock. I’ll take %s. You’ve earned %s." % ["it" if count==1 else "all "+str(count) if not book.bag.has(good) else "those "+str(count),glints(Wardrobe.worth(good,count))]
+		elif lot>1 and book.bag.has(good):
+			result.message = "I take those %d at a time. Bring me a few more." % lot
 		else:
 			result.message = "Bring some along next time."
 	elif Wardrobe.RODS.has(key) and Wardrobe.RODS[key].seller==id:

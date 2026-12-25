@@ -5,7 +5,7 @@
 | Package | State | Branch | On `main` |
 | --- | --- | --- | --- |
 | **M0** Hands | Built, reviewed | `claude/making-hands` | 0.50.0 |
-| **M1** [Fishing](fishing.md) | Played by the creator, simplified, liked. Skill and a better rod built, not played yet. Bait and lures next | `claude/determined-bell-i1xztb` | 0.52.0, 0.53.1. The simple one: 0.72.0. Skill: 0.84.0 |
+| **M1** [Fishing](fishing.md) | Played by the creator, simplified, liked. Skill and a better rod built, not played yet. Bait and lures next | `claude/determined-bell-i1xztb` | 0.52.0, 0.53.1. The simple one: 0.72.0. Skill: 0.84.0, prices: 0.84.1 |
 | **M2** [Felling and splitting](felling.md) | Played by the creator, simplified | `claude/determined-bell-i1xztb` | 0.53.0, 0.53.1. The simple one: 0.72.0 |
 | **M3** [The forge](forge.md) | Played by the creator, simplified | `claude/determined-bell-i1xztb` | 0.51.0, 0.53.1. The simple one: 0.72.0 |
 | **M4** Goods that remember | Built, reviewed, accepted. Held for M5 | `claude/making-goods` | Not yet, on purpose |
@@ -13,7 +13,7 @@
 
 ## Log
 
-**25 December.** Left and right "felt good", and the creator said "Build skill and rod". [Built as 0.84.0](fishing.md#skill-and-a-better-rod), protocol 74, archive 27, merged at their word ("merge away!"). Crafts have a place in the save now (`crafts` in wardrobe.gd), told in words and never as numbers, which the other crafts can use. Found on the way: [fishing pays about ten times what hunting does](fishing.md#measured).
+**25 December.** Left and right "felt good", and the creator said "Build skill and rod". [Built as 0.84.0](fishing.md#skill-and-a-better-rod), protocol 74, archive 27, merged at their word ("merge away!"). Crafts have a place in the save now (`crafts` in wardrobe.gd), told in words and never as numbers, which the other crafts can use. Found on the way: fishing paid about ten times what hunting does. "Lower fish prices", said the creator, and since 0.84.1 it pays [about the same](fishing.md#measured).
 
 **25 December.** The creator played all three. Too hard, too complicated, and too clunky: [their words](../decisions.md#25-december--making-things-simpler). Rebuilt, and merged as 0.72.0, protocol 62, at their word, before anybody had tried it on a Mac. Felling is E and E. At the forge every hot blow helps. Fishing is cast, hook, and follow the arrows left and right. Their pages are rewritten to match.
 
