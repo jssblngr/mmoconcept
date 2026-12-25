@@ -482,7 +482,7 @@ def colours(g, name, m):
     m["colour"][~np.isin(group, (1, 2))] *= (1 + .15 * noise(p, .004, 35))[~np.isin(group, (1, 2))][:, None]
     # Unbleached: a healer's linen is the only white there is.
     j = m["own"] == 0
-    m["colour"][j] = m["colour"][j] * [.90, .865, .79]
+    m["colour"][j] = m["colour"][j] * [.70, .655, .565]          # Noon makes anything much paler look white.
 
 
 def skirt_short():
@@ -548,7 +548,7 @@ def quilted_coat():
     q, t, arm, gap = (np.concatenate([x[i] for x in parts]) for i in range(4))
     sleeve = np.concatenate(sleeve)
     g = W.Garment("quilted_coat", "Shirt", "mail", over={"hose": lambda g: np.where(g.of["arm"] > .3, -9, .006)})
-    g.kind = {}
+    g.kind, g.thick, g.told["thick"] = {}, True, True      # A tabard lies further out over it.
     # Laid out flat as it would be cut: a front, two halves of a back that meet behind, and one sleeve for both sides.
     rest = W.Garment("rest", "Shirt", "mail")
     rest.add(q, t, gap=gap, arm=arm)
@@ -754,7 +754,7 @@ def quilted(g, m):
     tone = tone * np.where(hangs_, 1 - .45 * seam(y - (LOW + .022)), 1) * np.where(arm, 1 - .45 * seam(y - (SLEEVE + .028)), 1)
     tone = tone * np.where(of("trunk", "sleeve"), 1 - .42 * smooth(.0035, .0010, hole), 1)
     tone = tone * np.where(hangs_ & (y < LOW + .004) | arm & (y < SLEEVE + .003), .80, 1)
-    worn = np.array([197., 176, 142]) * (1 + np.array([.02, 0, -.05]) * noise(p, .08, 48)[..., None])
+    worn = np.array([148., 128, 98]) * (1 + np.array([.02, 0, -.05]) * noise(p, .08, 48)[..., None])
     plain = m["own"] == 0
     m["colour"] = np.where(plain[..., None], worn * np.clip(tone, .3, 1.08)[..., None], m["colour"] * (1 + .15 * noise(p, .004, 35))[..., None])
     m["high"] = np.where(plain, q * 5.5 * (1 - flat) + 5 * flat + 2 * crease * bent, 0)
@@ -1038,7 +1038,7 @@ def wound(g, m):
     band = ~strap
     tone = tone * np.where(band, 1 - .42 * smooth(.34, .12, s) + .06 * smooth(.62, .80, s) - .45 * smooth(.90, .97, s), 1)
     tone = tone * np.where(strap, 1 - .30 * smooth(.42, .50, abs(s % 1 - .5)), 1)
-    m["colour"] = np.array([190., 171, 138]) * np.clip(tone, .25, 1.12)[..., None] * (1 + np.array([.02, 0, -.05]) * noise(p, .06, 64)[..., None])
+    m["colour"] = np.array([158., 139, 109]) * np.clip(tone, .25, 1.12)[..., None] * (1 + np.array([.02, 0, -.05]) * noise(p, .06, 64)[..., None])
     m["high"] = .9 * pull + .5 * np.sin(flat[..., 0] * 2 * np.pi / .0032) * np.sin(v * 2 * np.pi / .0032)
     m["raise"] = np.full(strap.shape, .3)
     m["on"] |= wide

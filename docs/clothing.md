@@ -311,7 +311,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - **The skirts follow the legs without live cloth.** For every step of each woman's own walk and run it is worked out where cloth would lie, and each corner hangs on her bones so as to come nearest to that ([wear_moves.py](../tools/looks/wear_moves.py)). The coat's skirts do the same, for everybody.
 - **The skirts' folds are the painter's.** Where the painting is dark, the cloth goes in.
 - **The coat, the hat and the wraps have no painting.** The coat's linen is after the padding in the leather, mail and plate.
-- **All take a dye.** Undyed, the brightest is about 0.67, where a healer's linen is 0.95. *The wraps have no dyed item yet.*
+- **All take a dye.** Undyed, none is brighter than 0.50, where a healer's linen is 0.95: paler cloth looked white at noon. Seen beside a healer's shirt in the game's own noon light. *The wraps have no dyed item yet.*
 - **A skirt goes slim under what hangs over it,** down to the hem of that. **Trousers are wound into the wraps.**
 - **The linen shorts stay under the skirts,** but for the outside of them, which would come through.
 
