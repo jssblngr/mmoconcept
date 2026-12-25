@@ -715,7 +715,7 @@ def finish_pin(g, m):
     # Feathers in rows over the head, blackened as old silver is, an eye on either side, and the line of the beak.
     row = (i - 4) * 2.6
     feather = abs(((v * 12 + .5 * np.floor(row)) % 1) - .5) * 2
-    dark = (i > 4) * (i < 6.2) * smooth(.45, .95, np.hypot(feather, row % 1)) * .6
+    dark = (i > 4) * (i < 6.2) * smooth(.45, .95, np.hypot(feather, row % 1)) * .28
     eye = np.zeros_like(u)
     for side in (.25, .75):
         d = np.hypot((i - 6.15) * 1.0, (v - side + .02) * 6 * 1.5)

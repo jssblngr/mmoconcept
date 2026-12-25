@@ -314,6 +314,47 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - What hangs from the belt of a painted tunic hangs outside the wool: a pouch on most, a bottle on the Frosk.
 - On wide bellies the sun is a little wider than it is high.
 
+### The four finds
+
+![All four on a Human, a Dwarf, a Halfling, a Frosk and a Minou, from in front and behind, and each one close up](art/clothing/finds.jpg)
+
+*Since 25 December. **Spoiler.** Made by [wear_finds.py](../tools/looks/wear_finds.py) and [wear_seal.py](../tools/looks/wear_seal.py). There is no painting of them: shape and colours are drawn in code. Seen on Linux, not on a Mac. Only looks, and nobody can come by them yet: solo, **U**, then the character page.*
+
+| Piece | Who | Triangles | From across a square |
+| --- | --- | ---: | --- |
+| **Knuckle gloves** | everybody | up to 3,900, of which the hands 2,250 | Black shaggy cuffs, four pale claws on each hand |
+| **The Bishop's pin** | everybody | 228 | A silver raven's head beside the head, a point on the other side |
+| **Nell's coat** | everybody | as the ember mantle | Long, grey, dappled, dark down the back |
+| **Hanna's wraps** | everybody | 2,092 | Ivory shins, dark thongs, bare feet |
+
+- **The claws bend with the first joint of each finger,** so a fist has them standing forward. They are placed on each body's own knuckles.
+- **Where the pin goes.** *Mine:*
+  - Through the hair, where there is some.
+  - Cropped, shaved or thinning hair can't hold a pin, so a thin dark cord round the head does it there. It's left out in longer hair.
+  - On Frosk and Minou it goes through the loose fold at the back of the neck. Their faces differ too much in width for a cord.
+  - Its length and tilt are worked out for each body, so that it stands out past all five faces and every hairstyle.
+- **It's no hat:** hair, ears and beard stay as they are (`Worn.covers()`).
+- **Nell's coat is a fifth cloak,** with the ember mantle's cut and a picture of its own. The brooch is drawn out into a bone toggle and the collar is thicker, both as it loads (`Painted.toggled()`). The other long cloak is orange. The Vesper tails are plum and split, and the tide cape is dark and short.
+- **The wraps are their own.** The plain ankle wraps weren't there yet to build on. Trousers go into their upper edge. Halflings and Frosk show the legs of the bare body in them, because the painted ones stand a little elsewhere.
+- **How light:** the wraps 0.49. At noon in the village they came out at about 0.6, beside a healer's shirt at 1.0. Nell's coat is 0.30.
+
+**Looked at:** each on all fourteen bodies from the front, the side and the back. The gloves and wraps over bare skin and over the painted clothes, the pin on every body and also on 24 more heads, most of them cropped. All together on some bodies: over leather, mail, plate and the fine shirt, in the coat, running and swinging, and at noon. Not looked at: every hairstyle on every face, and every pairing with every garment.
+
+**Known flaws**
+- **In a cloak, Nell's coat too,** specks of the painted tunic come through, on the Minou woman and the Dwarf man most. They are there in the ember mantle in the same places.
+- **A speck of skin at the forefinger** when a gloved hand closes round a sword, and yellow between the Frosk woman's fingers. The painted hand is still there under the glove. The leather gloves have the skin too.
+- **Fur is made of single points,** so close up the edges look a little like thorns. At play distance it's shag.
+- **At play distance the claws are only a few dots,** and don't show when the back of the hand is turned away.
+- **The pin goes through whatever is there:** a high bun or a thick plait at the back of the head.
+- **On the Frosk man** the pin's point is hidden by his shoulder from in front.
+- **The Frosk man's left wrap** sits higher than the right and stands off the shin while he stands: the stretched left shin named above.
+- **The collar's folds are coarse** from behind, as on the other cloaks.
+
+**For whoever comes next**
+- What `wear_hand.py` calls the back of a hand is its palm. `on_back()` in `wear_finds.py` is the real one. The plate gauntlets' three raised plates were made with the other and lie on the palm: what is seen on the back is painted. *Not touched here.*
+- `Garment.barefoot` is for what is worn in place of boots but leaves the feet bare.
+- Frosk legs aren't where the shared anatomy has them. `on_frosk()` lays a piece round their own shins.
+
 ## Equipment
 
 **[The plan for clothing, armour and rare things](equipment.md)**, 25 December, and [the whole list](crafting/equipment-list.md).

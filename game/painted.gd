@@ -273,7 +273,7 @@ static func toggled(whole: ArrayMesh,id: String) -> ArrayMesh:
 	var up := out.cross(across)
 	for i in brooch:
 		var p := at[i]-middle
-		at[i] = middle+across*p.dot(across)*1.30+up*p.dot(up)*.40+out*(p.dot(out)*1.5+.004*size)
+		at[i] = middle+across*p.dot(across)*1.30+up*p.dot(up)*.40+out*(p.dot(out)*1.5+.012*size)
 		var n := ways[i]
 		ways[i] = (across*n.dot(across)/1.30+up*n.dot(up)/.40+out*n.dot(out)/1.5).normalized()
 	arrays[Mesh.ARRAY_VERTEX] = at

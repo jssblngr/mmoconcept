@@ -423,7 +423,7 @@ func fit_gear(cut: String,head: String,shirt: String,pants: String,boots: String
 			crown = Painted.crown(painted,skeleton)
 	wearing.append("Gear")
 	if cloak_worn:
-		wearing.append(CUTS[cloak_worn])
+		wearing.append(CUTS.get(cloak_worn,"Sealskin"))
 	if crown:
 		wearing.append("Circlet")
 	wearing.append_array(pieces.values())
@@ -516,7 +516,7 @@ func show_made(shown: bool):
 	made.visible = shown
 
 # Wearable cuts by mantle id.
-const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide", "nells_coat": "Sealskin"}
+const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide"}
 # Mantle wool and trim. A hood is cut from the same cloth.
 const MANTLES = {"Bracken":["413824","c78635"], "Aster":["4c2928","cea061"],
 	"Stars":["4b2c34","dba453"], "Rust":["994721","e7ad67"],
