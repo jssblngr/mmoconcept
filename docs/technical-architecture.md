@@ -9,8 +9,8 @@ See [the online world](multiplayer.md) for the protocol, accounts, authority, re
 ```mermaid
 flowchart LR
     subgraph Player computers
-        A[Windows client<br/>The Clearing.exe]
-        B[Mac client<br/>The Clearing.app]
+        A[Windows client<br/>Thrice Owed.exe]
+        B[Mac client<br/>Thrice Owed.app]
     end
     subgraph Host[Server computer: VPS, Mac or PC]
         H[host.gd<br/>gate, sessions, budgets]

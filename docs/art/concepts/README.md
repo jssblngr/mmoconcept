@@ -4,7 +4,7 @@
 
 [Open the full painting](scenes/tidal-gate.png) · [Character sheets](#character-sheets) · [Other encounters](#other-encounters)
 
-**Creator direction.** Use this scene as the primary reference for how cooperative discovery should feel in The Clearing. Luma, a Thoom scholar, figures out the tidal puzzle. The Ghorak Zo fighter works the chain to open the gate. The moment worth building is when one player understands something, tells a companion, and they see the world respond together.
+**Creator direction.** Use this scene as the primary reference for how cooperative discovery should feel in Thrice Owed. Luma, a Thoom scholar, figures out the tidal puzzle. The Ghorak Zo fighter works the chain to open the gate. The moment worth building is when one player understands something, tells a companion, and they see the world respond together.
 
 ## Designing a shared puzzle
 

@@ -333,7 +333,7 @@ def annotate(world, data, walked, size, secrets):
 
 def legend(d, size, secrets):
     d.text((76,66),"How far a traveller can go",font=font(54 if secrets else 44,"Serif-Bold"),fill=(255,240,205))
-    d.text((76,128),f"The Clearing {TILES['version']}  ·  overhead view drawn by the game",font=font(24,"Sans"),fill=(210,210,210))
+    d.text((76,128),f"Thrice Owed {TILES['version']}  ·  overhead view drawn by the game",font=font(24,"Sans"),fill=(210,210,210))
     items = [(GOLD,f"Bright, inside gold: open on day one, {size} km²"),(WHITE,"White line: routes walked, no toll"),
              (ORANGE,"Orange line: the short way, by Chum's Toll"),(PURPLE,"Purple: way down to the hive"),
              ((52,58,62),"Dark: water, cliff, or land not built yet")]

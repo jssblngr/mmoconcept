@@ -1,14 +1,20 @@
-# The Clearing · POC 0.80.0
+# Thrice Owed · POC 0.80.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## After 0.80 · Company for Gawky · 25 December
+## After 0.80 · Thrice Owed, and company for Gawky · 25 December
 
-**Creator direction.** "Keep the confused looking frog, but add a earth, moon, and sun behind him. Use Google Nano Banana for the art for this." On `claude/stoic-goodall-1meu28`, not yet on `main`. Built and tested on Linux, not yet tried on a Mac. One picture changed and nothing else: version, protocol, archive, tile check and saves are as before.
+**Creator decision.** "update the name to Thrice Owed.  No more Frog Lord or mmoconcept :)" [What has the new name, and what keeps the old](decisions.md#25-december--the-name)
+
+**Creator direction.** "Keep the confused looking frog, but add a earth, moon, and sun behind him. Use Google Nano Banana for the art for this." On `claude/stoic-goodall-1meu28`, not yet on `main`. Built and tested on Linux, not yet tried on a Mac. Version, protocol, archive, tile check and saves are as before.
 
 ![The loading screen, and choosing a traveller](art/splash/screens.jpg)
 
-**Mac playtest route (one minute).** Pull, open Godot once and let the import finish, then press **F5**. Look at him while the bar runs, in a window and full screen. Then start your server and sign in: he moves over, and the panel covers a little of the Earth.
+**Mac playtest route (two minutes).** Quit Godot first, because the project's own settings changed. Pull, open the project (it's now called Thrice Owed in the list), let the import finish and press **F5**.
+
+1. **Your solo traveller is there,** with everything they had. If you wake aboard the ship instead, stop and say so: nothing is lost, the game is looking in the wrong folder.
+2. Look at Gawky while the bar runs, in a window and full screen.
+3. Start your server and sign in: he moves over, and the panel covers a little of the Earth.
 
 *To judge:* is he still the first thing you look at? Is the Sun too close to his orange eye?
 

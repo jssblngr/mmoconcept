@@ -1554,3 +1554,16 @@ They are gone from today's files. The Git history still has them.
 - **`max_players` stays at 24 by default** until a Mac has shown a crowd.
 - **What to do when it is full.** Today the 25th is turned away with a message. A waiting line would be the kinder answer.
 - **Saving while walking,** open since [0.76.1](#25-december--more-people-at-once), has gone away: saves no longer hold up anybody.
+
+## 25 December · The name
+
+**Creator decision.** The game is called **Thrice Owed**: "pretty awesome, and hits on debt to all three celestial bodies in the origin story". Then: "update the name to Thrice Owed.  No more Frog Lord or mmoconcept :)". This replaces the heading Frog Lord and the word on the loading screen ([0.66](#066--gawky-and-the-bar)).
+
+- **The name is written once,** as `config/name` in `game/project.godot`. The loading screen reads it there. The heading at sign-in is spelled out in `gate.gd`, because its letters are spaced.
+- **Saves stay in the folder `The Clearing`.** Godot names that folder after the game, so a plain rename would have made every solo traveller and development world seem lost. `custom_user_dir_name` holds the old path, and `tests/splash.gd` fails if it moves. Don't tidy it up.
+- **These keep their old names,** because something depends on them and players don't see them: `clearing-server`, the Linux service and user `clearing`, `/opt/clearing`, `clearing-v1.json`, the certificate name, the Mac bundle id, the tools' download caches and the seed "mmoconcept" in `tools/west/generate.gd`.
+- **Kettlewick is untouched:** the default name of a server, and the `.command` files.
+- **The repository is still `mmoconcept`.** Renaming it on GitHub is the creator's to do. GitHub forwards the old address.
+- **Old release notes and old entries say what was true then.** The two travel maps say The Clearing until they are next redrawn.
+
+**Not checked:** no trademark search has been made. Quick web searches found no game, book, band or song of this name.

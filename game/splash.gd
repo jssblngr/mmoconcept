@@ -80,7 +80,7 @@ func _init():
 	under.add_theme_constant_override("separation",16)
 	_all.add_child(under)
 	var words := Label.new()
-	words.text = "mmoconcept "+number()
+	words.text = str(ProjectSettings.get_setting("application/config/name"))+" "+number()
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	words.add_theme_font_size_override("font_size",22)
 	words.add_theme_color_override("font_color",PAPER)

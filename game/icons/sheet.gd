@@ -46,7 +46,7 @@ func socket_frame(pos: Vector2, highlight := false):
 func _draw():
 	draw_rect(Rect2(Vector2.ZERO,size),INK)
 	var w := int(size.x)
-	title("The Clearing · icon library · %d icons from game-icons.net (see CREDITS.md)" % icons.size(),26,17,GOLD,0,w)
+	title("Thrice Owed · icon library · %d icons from game-icons.net (see CREDITS.md)" % icons.size(),26,17,GOLD,0,w)
 	# Current satchel drawing against the suggested library icon, item by item.
 	title("Satchel items: current drawing (left) and library suggestion (right), 44 × 48 sockets",54,13,MUTED,0,w)
 	var x := 12.0

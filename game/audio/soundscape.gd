@@ -1,6 +1,6 @@
 extends Node
 
-# Client-only sound for The Clearing. Added once as a child of the Clearing
+# Client-only sound for Thrice Owed. Added once as a child of the Clearing
 # scene (coast.tscn). It reads res://audio/sounds.json, watches what the scene
 # already shows (positions, stride, swings, creature flashes, the care glow,
 # the satchel and ledger, the message log) and plays what it sees. It never

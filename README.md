@@ -1,4 +1,4 @@
-# The Clearing
+# Thrice Owed
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
@@ -13,7 +13,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**After 0.80.** Gawky has company on the loading screen: the Sun, the Moon and the Earth.
+**After 0.80 · Thrice Owed.** The game has its name. Gawky has company on the loading screen: the Sun, the Moon and the Earth.
 
 **0.80 · Something from the fire.** Fighters can carry an ember now, and stay Fighters. Ask Sella. It is small at first, and Mab, by the halfway fire, has something for everybody. A group still wants a Healer.
 

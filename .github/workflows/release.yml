@@ -46,4 +46,4 @@ jobs:
           sha256sum *.zip >SHA256SUMS.txt
           cat SHA256SUMS.txt
           gh release create "$GITHUB_REF_NAME" *.zip SHA256SUMS.txt --verify-tag \
-            --title "The Clearing $VERSION" --notes-file "$GITHUB_WORKSPACE/docs/releases/$VERSION.md"
+            --title "Thrice Owed $VERSION" --notes-file "$GITHUB_WORKSPACE/docs/releases/$VERSION.md"

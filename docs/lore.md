@@ -1,4 +1,4 @@
-# Lore of The Clearing
+# Lore of Thrice Owed
 
 **Spoilers. This page is for the creator and whoever builds the world.** It gives away what a scholar is meant to work out alone. Don't link it from anything players read.
 

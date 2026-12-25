@@ -4,10 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## After 0.80 · Company for Gawky · 25 December 2026
+## After 0.80 · Thrice Owed · 25 December 2026
 
 ![The loading screen, and choosing a traveler](art/splash/screens.jpg)
 
+- **The game has its name: Thrice Owed.** It was called The Clearing, mmoconcept and Frog Lord, depending on where you looked. Your travelers are untouched.
 - **Gawky isn’t alone any more.** The Sun, the Moon and the Earth are behind him while the game loads and when you sign in. He has an eye on two of them at most.
 
 ## 0.80 · Something from the fire · 25 December 2026
