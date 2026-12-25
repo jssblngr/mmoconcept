@@ -16,7 +16,7 @@
 
 ![All twenty classes between Earth, Sun and Moon](art/classes/all-classes.jpg)
 
-*The eight in the game stand where the ledger shows them. The rest are where the class session's maps have them, moved a little so that no two touch. Lancer and Blightblade had no place yet: theirs are guesses. Icons from [game-icons.net](https://game-icons.net) (CC BY 3.0), but for our own kettle, ember and ring of fire. The background was made with Google's Gemini image model.*
+*The eight in the game stand where the ledger shows them. The rest are where the class session puts them, by the lessons they will need, moved a little so that no two touch. Lancer, Blightblade, Herald and Geomancer have no lessons yet, so theirs are guesses. The Moon's circle is drawn a little wider than the other two: whoever leans that way stays nearer the middle. Icons from [game-icons.net](https://game-icons.net) (CC BY 3.0), but for our own kettle, ember and ring of fire. The background was made with Google's Gemini image model.*
 
 ## 1. Core Identity, Active Discipline & Switching Rules
 
