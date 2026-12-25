@@ -97,7 +97,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 4. **F9** to Fort Rostock. Buy a bandage from Oswin, get hurt, and put it on from the satchel.
 5. As a Healer, if you find Barrow lying in the road, press into him.
 
-**Not solved:** somebody who plays alone and isn't a Healer can't get him up again. [What is proposed](decisions.md#24-december--the-supply-road)
+**Decided since:** only a Healer raises him, so that players look for one, and it teaches that Healer a little. The little is built on a branch and not on `main` yet. [Decision](decisions.md#24-december--the-supply-road)
 
 ## 0.69.1 · Quicker with the rats · 25 December
 

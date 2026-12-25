@@ -1111,14 +1111,14 @@ What was built, with numbers open to change ([haul.json](../game/data/haul.json)
 - **Creatures can bite him,** but only while a traveller is near, since otherwise nothing happens on the road at all. What lives by the road is used to him and takes a third as much notice of him as of a stranger. In eight simulated journeys with somebody walking along he fell once. Before that rule it was three in four.
 - **He lies where he falls until a Healer raises him.** The creator: "I'd say let him lie there until someone heals him.  And maybe vendor in Fort Rostock's prices go up higher the longer he stays dead?" Where and since when is all that is ever kept, so a restart doesn't raise him. His fall doesn't grow deeper, so any Healer can do it. He has no wisp.
 - **Hurt, he stands still for whoever comes within two metres,** in case it is a Healer. He mends by himself too, in under two minutes, so nobody can keep him there.
-- **Raising him teaches a Healer** as raising a traveller does, and one creature teaches it once, so nobody learns by letting him fall over and over.
+- **Only a Healer raises him.** Asked whether somebody without one could send Hesk for him instead, the creator: "No - players need to coordinate to raise him, and this is a small experience gain opportunity for healers". So nobody in the world does it for them, also when playing alone. One Healer is enough.
+- **Raising him teaches a Healer a little** (25 December, not on `main` yet): 40, as much as a mill rat teaches a beginner, the same for every Healer however much they know, and once a day of the world each. Until then it only taught whoever was there when the creature that felled him fell too, so a Healer who was fetched had nothing for it. That part is as it was, and one creature teaches it once. The number is a first guess.
 
 **Oswin sells something now:** bandages, for 3 glints. Each day of the world that Barrow lies on the road adds one glint, up to 6 more. The price comes down when the next full coach reaches the fort, not when he is raised. Nobody is ever paid more for anything, so nobody gains by leaving him there. Chum, Wenna, Mab, Tolliver and Rook, the sergeant at the gate, can say whether the coach has been by, each what they know.
 
 **The bandage** is a first guess, and nobody has played it. One Health a second up to half of full Health, only standing still with nothing after you. It is used up when it goes on, and a bite tears it off. It never raises anybody and teaches nothing. For comparison, a new Healer mends 2 a second, up to full and in a fight. The class session asked for less than an ember does, and for bandages to rise the least of all once there is more to sell.
 
 **Not built, and open:**
-- **Playing alone without being a Healer, nobody can raise him.** Proposal from the lore session: whoever finds him can tell Hesk under the broken arch, and he is back on the road the next dawn.
 - **Rations** wait for cooking. Arrows wait until everybody who can buy them can shoot them.
 
 ### An empty place costs nothing

@@ -1116,7 +1116,7 @@ func _physics_process(dt: float):
 			book.walks.tread(motion.point)
 		var damaged: bool = hp>fight.player.health
 		if fight.care.self_active or patients():
-			fight.care.press(book,heading,following,patients(),dt)
+			tend(heading,following,dt)
 		if helper_hurt:
 			helper_hurt.care.advance(helper_state,dt)
 		recover(dt)
@@ -1752,6 +1752,13 @@ func refresh():
 			if not b.mine:
 				b.passed = false
 	burden = book.used()
+
+# A Healer's hand, playing alone. Online it is world.gd offer.
+func tend(heading: Vector2,active: bool,dt: float):
+	var patient = fight.care.press(book,heading,active,patients(),dt)
+	if patient and fight.care.raised and coach and patient==coach.fight:
+		coach.teach("",book)
+		dirty = true
 
 func persist():
 	save_clock = 0
