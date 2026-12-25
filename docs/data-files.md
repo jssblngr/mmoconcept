@@ -16,7 +16,7 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | [needs.json](../game/data/needs.json) | Since 0.62, the small things people in Pebblewick are missing: who, what, where it lies or who has it, and every word said about it. See [Small needs](#small-needs). |
 | [ember.json](../game/data/ember.json) | **Spoilers.** Since 0.62, how a Traveller becomes a Healer, and since 0.80 how a Fighter comes by an ember: what is said at every step of it, and by whom. `enough` is how many people have to be helped. |
 
-| [classes.json](../game/data/classes.json) | **Spoilers.** On trial in solo play: [the chart in the ledger](decisions.md#25-december--the-chart-in-the-ledger). The classes, who tells about each and in what words, where their icons stand, what Orla and Tovin say to whoever leans, and how fast the marker moves. |
+| [classes.json](../game/data/classes.json) | **Spoilers.** Solo play only: [the chart in the ledger](decisions.md#25-december--the-chart-in-the-ledger). The classes, who tells about each and in what words, where their icons stand, what Orla and Tovin say to whoever leans, and how fast the marker moves. |
 
 Each file starts with an `about` line that explains its fields.
 

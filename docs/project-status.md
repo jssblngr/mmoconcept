@@ -1,12 +1,12 @@
-# The Clearing · POC 0.80.0
+# The Clearing · POC 0.81.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## On trial · The chart in the ledger · 25 December
+## 0.81 · The chart in the ledger · 25 December
 
 **Creator direction.** "I want players to see where they lean, and where they could potentially go." [Direction and choices](decisions.md#25-december--the-chart-in-the-ledger)
 
-**On `claude/quirky-fermi-hwn15a`, solo play only, not on `main`.** Joined with 0.80 below, with no version of its own: protocol 70 and archive 24 stay as they are there. Tested on Linux, not tried on a Mac. All the new words are drafts for the creator.
+**On `main` since 25 December, solo play only, at the creator's word:** "merge to main". Protocol 71, archive 24 as in 0.80. The messages between client and server are as they were. Tested on Linux, not tried on a Mac. All the new words are drafts for the creator.
 
 ![A newcomer, a Fighter who has heard of two classes, and a healer who has found them all](art/classes/chart.jpg)
 
@@ -18,16 +18,15 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Orla and Tovin** notice where you lean.
 
 **Mac playtest route (5 minutes, solo).**
-1. Pull `main` first if you haven't since 0.80. From there on your save opens on both, so you can go back and forth.
-2. In GitHub Desktop choose the branch `claude/quirky-fermi-hwn15a`, pull, let the import finish and press **F5**.
-3. Press **L**, then "Where you lean".
-4. Ask Hale in the Fighter's Yard "What do they call somebody like you?" Look at his name, then at the ledger again.
-5. Speak to Orla and Tovin, twice each.
-6. For the fog, look at it, close the ledger, press **Shift+F3** (it lends you what ten lessons on the hill would bring) and look again. Press it once more to give it back.
+1. Pull `main`, let the import finish and press **F5**.
+2. Press **L**, then "Where you lean".
+3. Ask Hale in the Fighter's Yard "What do they call somebody like you?" Look at his name, then at the ledger again.
+4. Speak to Orla and Tovin, twice each.
+5. For the fog, look at it, close the ledger, press **Shift+F3** (it lends you what ten lessons on the hill would bring) and look again. Press it once more to give it back.
 
 *To judge:* does the marker stand where you feel you are? Can you read the small triangles at your screen's size? Does the moon make you curious, or does the fog look like something unfinished? Do the icons say what the classes are?
 
-[Checks](playtesting.md#on-trial--the-chart-in-the-ledger)
+[Checks](playtesting.md#081--the-chart-in-the-ledger)
 
 ## 0.80 · Mab, and a Fighter's ember · 25 December
 

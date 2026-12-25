@@ -1567,7 +1567,7 @@ They are gone from today's files. The Git history still has them.
 - **A trainer's class appears under their name once they have told you,** and not before. "Sure, I agree with that."
 - **Earth is green.** Beside each lesson stands a small triangle. A trainer's class stands under their name. Pure trainers speak to you by where you stand.
 
-**On trial in solo play only,** on `claude/quirky-fermi-hwn15a`. It is for looking at: no lesson, price, blow, ember or door depends on it, and a server takes no notice of it. [How it works and how to try it](project-status.md#on-trial--the-chart-in-the-ledger--25-december)
+**On `main` since 25 December as 0.81.0, in solo play only,** at the creator's word: "merge to main". It is for looking at: no lesson, price, blow, ember or door depends on it, and a server takes no notice of it. [How it works and how to try it](project-status.md#081--the-chart-in-the-ledger--25-december)
 
 **Chosen to try it out, not said by the creator:**
 

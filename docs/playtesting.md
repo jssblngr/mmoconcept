@@ -2542,7 +2542,7 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 
 **Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles were still made on others, so `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Since then tiles are made on the main thread there too, and [it no longer turns up](#without-a-screen-one-thread). Neither players nor the server were affected: a server draws nothing.
 
-## On trial · The chart in the ledger
+## 0.81 · The chart in the ledger
 
 `tests/leaning.gd` checks where the marker goes and what never moves it, that far out isn't the same as advanced, that a class is found only by asking somebody who will deal with you, what must not be given away, that a server answers none of it and writes nothing down, and that a save keeps it. From `game/`:
 
@@ -2550,7 +2550,7 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 
 Pictures of every page need a display: `tests/leaning_views.gd`, with how to run it at the top.
 
-**Linux results, 25 December.** Before and after: the seven suites, `tools/life.sh`, content, training, satchel, wire, halfway, bar, kindling and untraining, all without a failure. After only: `leaning.gd`, teachers (the run before was spoiled by an edit made while it ran) and `tools/shared.sh`. Pictures were drawn by a software renderer at 1280 × 720 and 2560 × 1440. All of them again, teachers and `tools/shared.sh` with them, once joined with 0.80.0. The fog's cost on an M1 Air and how the small triangles read on its screen still need the Mac.
+**Linux results, 25 December.** Before and after: the seven suites, `tools/life.sh`, content, training, satchel, wire, halfway, bar, kindling and untraining, all without a failure. After only: `leaning.gd`, teachers (the run before was spoiled by an edit made while it ran) and `tools/shared.sh`. Pictures were drawn by a software renderer at 1280 × 720 and 2560 × 1440. All of them again, teachers and `tools/shared.sh` with them, once joined with 0.80.0. As 0.81.0, with only the numbers changed since: the seven suites, `tools/life.sh`, leaning, content, satchel, wire, chunking, training, halfway, kindling, accounts, sharing, select, `tools/shared.sh` and `tools/online.sh`, all without a failure. The fog's cost on an M1 Air and how the small triangles read on its screen still need the Mac.
 
 ## 0.80 · Mab and a Fighter's ember
 
