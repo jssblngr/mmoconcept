@@ -420,7 +420,12 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath10_36a","creature":"marmot","count":6,"at":[2054.5,7023.5],"variant":"moor_marmot"}
+		{"name":"Heath10_36a","creature":"marmot","count":6,"at":[2054.5,7023.5],"variant":"moor_marmot"},
+		{"name":"Prowl10_36a","creature":"hare","count":3,"at":[1936.5,7024.5],"variant":"white_hare: 2, jack_hare: 1"},
+		{"name":"Prowl10_36b","creature":"hound","count":1,"at":[1934.5,6933.5],"variant":"surf_hound"},
+		{"name":"Prowl10_36c","creature":"gulon","count":1,"at":[2005.5,6930.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl10_36d","creature":"strider","count":1,"at":[2077.5,6961.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 2"},
+		{"name":"Prowl10_36e","creature":"stoat","count":2,"at":[2066.5,7091.5],"variant":"dusk_stoat: 1, white_stoat: 2"}
 	],
 	"residents": [],
 	"regions": [],

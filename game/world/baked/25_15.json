@@ -363,7 +363,10 @@
 		[4824.241,3022.717,0.879]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl25_15a","creature":"stoat","count":2,"at":[4845.5,2988.5],"variant":"reed_stoat: 2, dusk_stoat: 1"},
+		{"name":"Prowl25_15b","creature":"toad","count":2,"at":[4894.5,2943.5],"variant":"bog_toad: 2, red_toad: 1"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

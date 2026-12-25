@@ -475,7 +475,9 @@
 	"dens": [
 		{"name":"HighStriders","creature":"strider","count":2,"at":[2150.0,4040.0],"variant":"grey_strider"},
 		{"name":"Wild11_21","creature":"strider","count":1,"at":[2212.0,4204.0],"variant":"grey_strider"},
-		{"name":"Meadow11_21h","creature":"deer","count":5,"at":[2241.5,4071.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow11_21h","creature":"deer","count":5,"at":[2241.5,4071.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl11_21a","creature":"beetle","count":1,"at":[2259.5,4143.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl11_21b","creature":"deer","count":3,"at":[2171.5,4149.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

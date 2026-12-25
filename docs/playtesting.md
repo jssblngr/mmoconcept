@@ -2542,6 +2542,37 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 
 **Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles were still made on others, so `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Since then tiles are made on the main thread there too, and [it no longer turns up](#without-a-screen-one-thread). Neither players nor the server were affected: a server draws nothing.
 
+## 0.77 · Danger
+
+New suites, all without a display, from `game/`, each with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s`:
+
+| Suite | What it does |
+| --- | --- |
+| `tests/tempers.gd` | Passes or fails, in a quarter of a minute. That dens move, and keep off the supply road and doorsteps. That hunters stand in every 200 m of open country. Each temper by what it does: cuts off, lies flat, skulks, springs away, calls, runs hurt. That whoever turns away early gets away |
+| `tests/crossings.gd` | A fresh traveller runs seven ways through the world. Name one, `seeds=8`, `ranks=100`. `measure` only prints. Every second one steers round whatever they can see within 26 m |
+| `tests/barrow.gd` | Barrow's days on the road with a traveller beside him, about a minute each: `days=1 from=N`, even days out, odd days back |
+| `tests/prey.gd` | Who can hunt what: `role=Fighter ranks=0,3,6 out=file.json`. The tables in [hunting](hunting.md) |
+
+**Linux, Godot 4.7.2, isolated saves.**
+
+**Joined with 0.76.0, as 0.77.0: 0 failures** in the seven core suites, accounts, sharing, select, `life.sh`, `coach.sh`, `shared.sh`, `online.sh`, `chest.sh`, `wisp.sh`, and in tempers, danger, creatures, wild, fauna_art, wire, content, chunking, coach, toll, archery, weapons, named, draw, blows, care, elusive, ember, wisp, night, chat, bar, hive, hive_fights, group, raising, balance, pace, atlas, tiles, walks, ways, roads, roofs, landmarks, leaks, folk, crowd, giving, needs, teachers, training, untraining, tavern, voyage, water, weather, climb, delivery, smooth, workshop, felling, forge, fishing, chest and two dozen smaller ones. The seven, `life.sh` and `shared.sh` also passed on the untouched copy before.
+
+**Again with 0.76.1 joined in, before it went to `main`:** 0 failures in the seven core suites, tempers, danger, creatures, wild, wire, content, chunking, coach, toll, archery, weapons, named, hands, blows, care, elusive, ember, wisp, hive, raising, needs, group, chest, night, bar, crowd, earth, kindling, training, accounts, sharing and select, and in `life.sh`, `shared.sh`, `online.sh`, `coach.sh`, `chest.sh` and `wisp.sh`.
+
+**Sixty people at once,** `throng.sh` run from the editor, twice each with 0.76.1 and with this, in turn: 15.5 and 16.9 ms a tick before, 16.9 and 17.3 now. Nobody was cut off. The server held 462 MB before and 595 MB now. An exported server was not measured.
+
+**Fail here and on the untouched copy alike,** one or more checks each, and were left alone: `walls`, `relief` and `expedition`. (`hands` failed too, and 0.76.1 has put it right.) In `expedition` the two walkers now get further and are killed on the way. `west` fails there by the hundred and was not run here.
+
+**`system` fails one check since 0.76,** not from this change: **Z**, which tries the weapons in solo play, is not on the Keys page.
+
+**The crossings** in the [status](project-status.md#077--danger--25-december) were run before 0.72 to 0.76 were joined in, eight trips a way. Two more a way on 0.77.0 gave the same picture: 8 to 13 dens in ten minutes, all eight travellers bound for Cedarhearth and Tamarak fell, one of two did in the North Wood, and nothing went for anybody on the supply road.
+
+**Barrow:** eight days, four out and four back. Nothing went for him.
+
+**Changed on purpose:** two of the replay's three digests, because what bites notices from further off and moves faster. With the bristleback's 0.71 numbers put back, today's code gives all three old ones exactly. `shared.gd` reads how far a bristleback wanders from its own numbers, where 5.4 m was written in. `workshop.gd` expects more creatures and a bristleback that runs. `wild.gd` lets a heron stand in the marsh, away from open water, as one always has. `respawn.gd` leaves the rest of a creature's own den out when it checks that it comes back to the same spot wherever the player is: a seal whose place is blocked lies down in its neighbour's once somebody wakes it.
+
+**Not tried:** a Mac, people, the frame rate with so many more creatures about, and whether anybody can tell the tempers apart.
+
 ## 0.72 · Making things, simpler
 
 The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get right, felling too complicated, Tarn hard to find, fishing clunky. [Their words](decisions.md#25-december--making-things-simpler) are kept apart from the results here.

@@ -334,7 +334,10 @@
 		[5040.961,5361.632,1.312]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl26_27a","creature":"stoat","count":2,"at":[5047.5,5286.5],"variant":"reed_stoat: 2, dusk_stoat: 1"},
+		{"name":"Prowl26_27b","creature":"stoat","count":3,"at":[5008.5,5222.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

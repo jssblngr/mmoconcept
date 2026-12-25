@@ -463,7 +463,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Marsh25_9f","creature":"stoat","count":2,"at":[4877.5,1867.5],"variant":"reed_stoat: 1, dusk_stoat: 2"}
+		{"name":"Marsh25_9f","creature":"stoat","count":2,"at":[4877.5,1867.5],"variant":"reed_stoat: 1, dusk_stoat: 2"},
+		{"name":"Prowl25_9a","creature":"newt","count":3,"at":[4811.5,1791.5],"variant":"spotted_newt: 3, red_newt: 1"},
+		{"name":"Prowl25_9b","creature":"newt","count":4,"at":[4962.5,1866.5],"variant":"spotted_newt: 3, red_newt: 1"},
+		{"name":"Prowl25_9c","creature":"toad","count":3,"at":[4883.5,1753.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"},
+		{"name":"Prowl25_9d","creature":"bristleback","count":1,"at":[4944.5,1784.5],"variant":"moss_bristleback"}
 	],
 	"residents": [],
 	"regions": [],

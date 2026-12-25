@@ -336,7 +336,8 @@
 		{"name":"NorthTide1780","creature":"mossback","count":1,"at":[1109.5,5572.5],"variant":"lichen_mossback"},
 		{"name":"Wild5_29","creature":"hound","count":2,"at":[1047.0,5741.0],"variant":"gloam_hound"},
 		{"name":"Meadow5_29a","creature":"grouse","count":6,"at":[994.5,5661.5],"variant":"meadow_grouse"},
-		{"name":"Meadow5_29d","creature":"deer","count":6,"at":[1123.5,5684.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow5_29d","creature":"deer","count":6,"at":[1123.5,5684.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl5_29a","creature":"wolf","count":3,"at":[1067.5,5624.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [],

@@ -551,7 +551,8 @@
 		{"name":"Wild6_12","creature":"mossback","count":1,"at":[1283.0,2405.0],"variant":"lichen_mossback"},
 		{"name":"Broad6_12c","creature":"deer","count":4,"at":[1235.5,2328.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow6_12d","creature":"deer","count":6,"at":[1200.5,2432.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Broad6_12g","creature":"deer","count":4,"at":[1328.5,2323.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Broad6_12g","creature":"deer","count":4,"at":[1328.5,2323.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl6_12a","creature":"deer","count":5,"at":[1287.5,2473.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

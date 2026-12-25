@@ -26,11 +26,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 if __package__:
-    from . import frontier, places, wilds
+    from . import frontier, places, prowl, wilds
     from .landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 else:
     import frontier
     import places
+    import prowl
     import wilds
     from landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 
@@ -844,6 +845,7 @@ def populate_world(builders, land):
     add_wildlife(old, land)
     wilds.settle(builders, land, ALL_ROADS)
     wilds.grow(builders, land, ALL_ROADS)
+    prowl.place(builders)
 
 
 def write_roads():

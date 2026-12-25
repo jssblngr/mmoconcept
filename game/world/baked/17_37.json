@@ -429,7 +429,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath17_37a","creature":"grouse","count":5,"at":[3408.5,7201.5],"variant":"moor_grouse"},
-		{"name":"Heath17_37h","creature":"grouse","count":4,"at":[3294.5,7241.5],"variant":"moor_grouse"}
+		{"name":"Heath17_37h","creature":"grouse","count":4,"at":[3294.5,7241.5],"variant":"moor_grouse"},
+		{"name":"Prowl17_37a","creature":"gulon","count":1,"at":[3335.5,7176.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl17_37b","creature":"boar","count":1,"at":[3281.5,7128.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl17_37c","creature":"wolf","count":3,"at":[3362.5,7258.5],"variant":"grey_wolf: 1, white_wolf: 2"}
 	],
 	"residents": [],
 	"regions": [],

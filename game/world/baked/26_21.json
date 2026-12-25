@@ -434,7 +434,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Broad26_21b","creature":"deer","count":3,"at":[5100.5,4176.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Broad26_21b","creature":"deer","count":3,"at":[5100.5,4176.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl26_21a","creature":"bristleback","count":2,"at":[5005.5,4138.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl26_21b","creature":"fox","count":1,"at":[5139.5,4040.5],"variant":"red_fox"},
+		{"name":"Prowl26_21c","creature":"stoat","count":4,"at":[5120.5,4111.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl26_21d","creature":"bristleback","count":3,"at":[5174.5,4159.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"}
 	],
 	"residents": [],
 	"regions": [],

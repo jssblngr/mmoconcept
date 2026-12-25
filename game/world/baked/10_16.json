@@ -390,7 +390,8 @@
 	"dens": [
 		{"name":"Wild10_16","creature":"stoat","count":3,"at":[2017.0,3225.0],"variant":"dusk_stoat"},
 		{"name":"Marsh10_16f","creature":"toad","count":2,"at":[2006.5,3078.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Marsh10_16g","creature":"heron","count":2,"at":[1940.5,3242.5],"variant":"grey_heron"}
+		{"name":"Marsh10_16g","creature":"heron","count":2,"at":[1940.5,3242.5],"variant":"grey_heron"},
+		{"name":"Prowl10_16a","creature":"crab","count":2,"at":[2080.5,3132.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"}
 	],
 	"residents": [],
 	"regions": [],

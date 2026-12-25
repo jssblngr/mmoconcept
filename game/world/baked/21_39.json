@@ -301,7 +301,9 @@
 		[4211.271,7500.011,1.904]
 	],
 	"groups": [1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl21_39a","creature":"fox","count":1,"at":[4107.5,7499.5],"variant":"red_fox"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

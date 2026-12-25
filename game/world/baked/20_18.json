@@ -355,7 +355,12 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow20_18a","creature":"boar","count":1,"at":[3932.5,3562.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Meadow20_18a","creature":"boar","count":1,"at":[3932.5,3562.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl20_18a","creature":"hound","count":2,"at":[3969.5,3631.5],"variant":"holt_hound"},
+		{"name":"Prowl20_18b","creature":"stoat","count":4,"at":[3959.5,3500.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl20_18c","creature":"hare","count":3,"at":[3864.5,3600.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl20_18d","creature":"beetle","count":1,"at":[3858.5,3522.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl20_18e","creature":"hound","count":3,"at":[3998.5,3563.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

@@ -1055,15 +1055,6 @@ func sync_chunks():
 			m.map.evict_chunk(k)
 			active_chunks.erase(k)
 
-# Whether a creature sleeps near anybody, and has to be woken.
-func beds_near() -> bool:
-	if heeded.squares.is_empty():
-		return false
-	for square in heeded.squares:
-		if habitat.roster.beds.has(square):
-			return true
-	return false
-
 func step():
 	tick += 1
 	if scribe and scribe.troubled:
@@ -1144,8 +1135,10 @@ func step():
 					g.changed = true
 					g.dirty = true
 	everybody = people.values()
+	var eyes := []
 	for g: Guest in everybody:
 		var p: Vector2 = g.fight.motion.point
+		eyes.append(p)
 		heeded.follow(g,p)
 		hands.follow(g,p)
 	heeded.keep(everybody)
@@ -1161,7 +1154,7 @@ func step():
 	habitat.roster.clock += DT
 	var awake: Array[Encounter.Creature] = []
 	alarmed.clear()
-	for s in habitat.waken(everybody.map(func(g): return g.fight.motion.point) if beds_near() else [],heeded.squares):
+	for s in habitat.waken(eyes,heeded.squares):
 		advance(s)
 		if not s.asleep and s.health>0:
 			awake.append(s)

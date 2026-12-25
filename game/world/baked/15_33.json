@@ -427,7 +427,9 @@
 	"dens": [
 		{"name":"Heath15_33a","creature":"marmot","count":4,"at":[2891.5,6393.5],"variant":"moor_marmot"},
 		{"name":"Heath15_33e","creature":"deer","count":5,"at":[3031.5,6416.5],"variant":"stag: 1, doe: 3"},
-		{"name":"Heath15_33s","creature":"marmot","count":4,"at":[2944.5,6502.5],"variant":"moor_marmot"}
+		{"name":"Heath15_33s","creature":"marmot","count":4,"at":[2944.5,6502.5],"variant":"moor_marmot"},
+		{"name":"Prowl15_33a","creature":"fox","count":1,"at":[3013.5,6502.5],"variant":"moor_fox"},
+		{"name":"Prowl15_33b","creature":"hare","count":3,"at":[2961.5,6359.5],"variant":"white_hare: 2, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

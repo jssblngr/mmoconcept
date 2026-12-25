@@ -422,7 +422,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath10_34a","creature":"marmot","count":4,"at":[1990.5,6570.5],"variant":"moor_marmot"},
-		{"name":"Heath10_34e","creature":"grouse","count":4,"at":[1987.5,6702.5],"variant":"moor_grouse"}
+		{"name":"Heath10_34e","creature":"grouse","count":4,"at":[1987.5,6702.5],"variant":"moor_grouse"},
+		{"name":"Prowl10_34a","creature":"marmot","count":4,"at":[2102.5,6690.5],"variant":"moor_marmot"},
+		{"name":"Prowl10_34b","creature":"gulon","count":1,"at":[2042.5,6648.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl10_34c","creature":"stoat","count":4,"at":[2084.5,6567.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
+		{"name":"Prowl10_34d","creature":"wolf","count":3,"at":[1945.5,6643.5],"variant":"grey_wolf: 1, white_wolf: 2"}
 	],
 	"residents": [],
 	"regions": [],

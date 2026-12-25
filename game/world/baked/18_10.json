@@ -386,7 +386,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow18_10a","creature":"fox","count":1,"at":[3467.5,1977.5],"variant":"red_fox"},
-		{"name":"Meadow18_10c","creature":"fox","count":1,"at":[3590.5,2023.5],"variant":"red_fox"}
+		{"name":"Meadow18_10c","creature":"fox","count":1,"at":[3590.5,2023.5],"variant":"red_fox"},
+		{"name":"Prowl18_10a","creature":"boar","count":1,"at":[3561.5,1954.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl18_10b","creature":"beetle","count":1,"at":[3538.5,2085.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

@@ -344,7 +344,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow24_13b","creature":"fox","count":1,"at":[4692.5,2645.5],"variant":"red_fox"}
+		{"name":"Meadow24_13b","creature":"fox","count":1,"at":[4692.5,2645.5],"variant":"red_fox"},
+		{"name":"Prowl24_13a","creature":"hound","count":2,"at":[4754.5,2571.5],"variant":"holt_hound"},
+		{"name":"Prowl24_13b","creature":"hound","count":2,"at":[4694.5,2507.5],"variant":"surf_hound"},
+		{"name":"Prowl24_13c","creature":"beetle","count":2,"at":[4665.5,2579.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

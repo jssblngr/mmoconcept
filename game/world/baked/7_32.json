@@ -324,7 +324,9 @@
 		[1372.216,6162.492,1.469]
 	],
 	"groups": [1,1,1,5,1,1,1,5,5,5],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl7_32a","creature":"piper","count":4,"at":[1412.5,6189.5],"variant":"shore_piper"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

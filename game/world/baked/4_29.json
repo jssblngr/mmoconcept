@@ -326,7 +326,9 @@
 	"groups": [2,5,5,1,1,1,1,5,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow4_29c","creature":"hare","count":4,"at":[928.5,5602.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Beach4_29d","creature":"seal","count":5,"at":[865.5,5685.5],"variant":"grey_seal"}
+		{"name":"Beach4_29d","creature":"seal","count":5,"at":[865.5,5685.5],"variant":"grey_seal"},
+		{"name":"Prowl4_29a","creature":"gull","count":3,"at":[861.5,5614.5],"variant":"herring_gull"},
+		{"name":"Prowl4_29b","creature":"deer","count":5,"at":[929.5,5702.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

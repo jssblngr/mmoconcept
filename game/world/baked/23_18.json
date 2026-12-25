@@ -484,7 +484,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow23_18a","creature":"hare","count":3,"at":[4454.5,3564.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow23_18a","creature":"hare","count":3,"at":[4454.5,3564.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl23_18a","creature":"crab","count":3,"at":[4548.5,3503.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"},
+		{"name":"Prowl23_18b","creature":"newt","count":4,"at":[4561.5,3616.5],"variant":"spotted_newt: 4, red_newt: 1"},
+		{"name":"Prowl23_18c","creature":"boar","count":4,"at":[4430.5,3492.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl23_18d","creature":"bristleback","count":2,"at":[4437.5,3635.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -352,7 +352,9 @@
 	"groups": [3,1,1,1,1,1,1,1,1,1,3,1,1,1,3,2,2,2,3,1,3,1,2,2,2,3,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Wild9_19","creature":"stoat","count":2,"at":[1844.0,3713.0],"variant":"reed_stoat"},
-		{"name":"Meadow9_19k","creature":"deer","count":6,"at":[1853.5,3821.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow9_19k","creature":"deer","count":6,"at":[1853.5,3821.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl9_19a","creature":"stoat","count":1,"at":[1780.5,3656.5],"variant":"dusk_stoat"},
+		{"name":"Prowl9_19b","creature":"rat","count":3,"at":[1769.5,3745.5],"variant":"barn_rat"}
 	],
 	"residents": [],
 	"regions": [],

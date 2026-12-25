@@ -342,7 +342,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Marsh27_8d","creature":"heron","count":2,"at":[5335.5,1697.5],"variant":"grey_heron"},
-		{"name":"Marsh27_8i","creature":"heron","count":2,"at":[5222.5,1561.5],"variant":"grey_heron"}
+		{"name":"Marsh27_8i","creature":"heron","count":2,"at":[5222.5,1561.5],"variant":"grey_heron"},
+		{"name":"Prowl27_8a","creature":"toad","count":3,"at":[5206.5,1637.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"}
 	],
 	"residents": [],
 	"regions": [],

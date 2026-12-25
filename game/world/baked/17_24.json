@@ -333,7 +333,9 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow17_24b","creature":"fox","count":1,"at":[3281.5,4615.5],"variant":"red_fox"}
+		{"name":"Meadow17_24b","creature":"fox","count":1,"at":[3281.5,4615.5],"variant":"red_fox"},
+		{"name":"Prowl17_24a","creature":"heron","count":1,"at":[3363.5,4661.5],"variant":"grey_heron"},
+		{"name":"Prowl17_24b","creature":"newt","count":2,"at":[3310.5,4752.5],"variant":"spotted_newt: 4, red_newt: 1"}
 	],
 	"residents": [],
 	"regions": [],
