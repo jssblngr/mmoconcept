@@ -225,21 +225,6 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 96.0
 site = "lagoon"
 part = "centre"
 
-[node name="WestStone" type="Node3D" parent="Markers" unique_id=1754343121 instance=ExtResource("19_r19")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 68.00, 0.00, -56.00)
-site = "lagoon"
-part = "stone"
-
-[node name="EastStone" type="Node3D" parent="Markers" unique_id=71351476 instance=ExtResource("19_r19")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 124.00, 0.00, -56.00)
-site = "lagoon"
-part = "stone"
-
-[node name="LagoonSpring" type="Node3D" parent="Markers" unique_id=35381165 instance=ExtResource("19_r19")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -42.00)
-site = "lagoon"
-part = "spring"
-
 [node name="Causeway" type="Node3D" parent="Markers" unique_id=583187869 instance=ExtResource("20_r20")]
 transform = Transform3D(0.00000, 0, 1.00000, 0, 1, 0, -1.00000, 0, 0.00000, 96.00, 0.00, -68.00)
 site = "lagoon"

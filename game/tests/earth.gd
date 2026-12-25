@@ -151,13 +151,9 @@ func standing():
 	var motion := Motion.new()
 	for s in Earth.STATUES:
 		motion.ensure_at(s.at)
-		if not motion.clear_spot(s.at,0):
-			set.append(s.id)
-			check(motion.clear_spot(Earth.lap(s),0),"room in front of him: "+s.id)
-			check(Earth.lap(s).distance_to(s.at)<Earth.DATA.touch,"and near enough to touch him: "+s.id)
-	for id in ["pebblewick","south_wood"]:
-		check(id in set,"he stands in "+id)
-var set := []
+		check(not motion.clear_spot(s.at,0),"he stands in "+s.id)
+		check(motion.clear_spot(Earth.lap(s),0),"room in front of him: "+s.id)
+		check(Earth.lap(s).distance_to(s.at)<Earth.DATA.touch,"and near enough to touch him: "+s.id)
 
 func broken():
 	var book := fresh()

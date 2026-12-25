@@ -354,12 +354,12 @@ func roads():
 func encounter_site():
 	var data: Dictionary = map.tiles[ENCOUNTER_SITE].data
 	var baked = JSON.parse_string(FileAccess.get_file_as_string(Map.BAKED+Map.tile_name(ENCOUNTER_SITE)+".json"))
-	# 0.40: the lagoon now holds its shared discovery: the pool's stones, the
-	# causeway and the teacher on the islet, and nothing else.
+	# 0.40: the lagoon now holds its shared discovery: the way over the water
+	# and the teacher on the islet, and nothing else.
 	var markers: int = data.get("dens",[]).size()+data.get("fonts",[]).size()+data.get("arrivals",[]).size()
 	var parts: Array = data.get("sites",[]).map(func(d): return d.part)
 	check(baked is Dictionary and baked.get("circles",[]).size()==1 and markers==0 and data.get("residents",[]).size()==1,"tile %s holds only the shared discovery" % Map.tile_name(ENCOUNTER_SITE))
-	check(parts.count("stone")==2 and parts.count("spring")==1 and parts.count("centre")==1 and data.get("ways",[]).size()==1,"the pool has two stones, a spring, a centre and a causeway")
+	check(parts==["centre"] and data.get("ways",[]).size()==1,"the lagoon has a centre and a causeway, and no stones to stand on")
 	var water := 0
 	var sand := 0
 	for k in map.tiles[ENCOUNTER_SITE].kinds:

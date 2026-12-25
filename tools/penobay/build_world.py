@@ -334,8 +334,9 @@ def populate_world(builders, land):
 
     # The Earth's shrines (tools/earth_shrine.py). The game knows where they are
     # from data/earth.json: move one there too.
-    for e, n, name in [(1452, 3985, "EarthsShrinePebblewick"), (2650, 1700, "EarthsShrineWood")]:
-        prop("res://props/shrine/whole.tscn", e, n, 25, 1.0, name, y=land.elevation(e, n)-.08)
+    for e, n, name in [(1452, 3985, "EarthsShrinePebblewick"), (2650, 1700, "EarthsShrineWood"), (4597, 3865, "EarthsShrineToll"),
+                       (4341, 1790, "EarthsShrineTamarak"), (3830, 6700, "EarthsShrineCedarhearth")]:
+        prop("res://props/shrine/%s.tscn" % ("broken" if "Cedar" in name else "whole"), e, n, 25, 1.0, name, y=land.elevation(e, n)-.08)
     marker("resident", 1451.5, 3949.5, "Maud",  0, {"resident": "bonesetter"})
 
     # Two planted crescents frame the Font, leaving the cardinal paths

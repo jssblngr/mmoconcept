@@ -1364,6 +1364,12 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Looked at in renders** (`tests/wisp_views.gd`): the thread, the edge of the mist, a town from both sides and coming home, by night and by day. **Not measured:** what the mist costs a Mac to draw, and how any of it feels.
 
+## 0.68.1 · Only sand
+
+**Change.** The two old stones on the lagoon's shore are gone: three markers in tile 7_31, their drawing in `lagoon_view.gd`, and Ula's line. One tile baked anew, tile check `b135a052c048`.
+
+**A trap.** `sh tools/west.sh` is not the test of that name. Without a word after it, it draws the tiles it thinks are missing, 140 of them and in an older size, and the game no longer starts until they are deleted again. The test is `tests/west.gd`.
+
 ## 0.68 · Healers give of themselves
 
 **Change.** Kindling, the slow return of Spirit, a new Healer's weaker hand, giving of oneself. Protocol 58, archive 18. [Numbers](economy.md#068--a-new-healer-begins-small) · [Status and route](project-status.md#068--healers-give-of-themselves--24-december)
