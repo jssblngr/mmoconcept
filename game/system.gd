@@ -29,7 +29,7 @@ const COLUMNS := [
 			["1 – 9","Choose, in a conversation"],
 			["F","Your torch. Shift: other hand"],
 			["Right click","Hold to turn, or aim a bow"],
-			["Space","The same"],
+			["Space","The same, or up as a light"],
 			["Q","Take up your bow, or not"],
 		]],
 		["Windows",[
@@ -61,7 +61,7 @@ const COLUMNS := [
 		["Development",[
 			["F3","Frame rate and position"],
 			["F7","Next body"],
-			["K","Invincible","solo"],
+			["K, X","Invincible, and to fall","solo"],
 			["R","Restart at full strength","solo"],
 			["Ctrl + Shift + R","Erase all and start fresh","solo"],
 			["T","An hour on. Shift: back","solo"],

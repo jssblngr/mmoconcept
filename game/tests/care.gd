@@ -89,7 +89,7 @@ func _initialize():
 	fall(b.fight,0)
 	check(q.health==0 and q.blow==16,"deep fall")
 	press(30)
-	check(q.health==0 and b.fight.events.back().contains("Deep"),"verdict")
+	check(q.health==0 and b.fight.events.back()==preload("res://care.gd").RAISING.depart,"verdict")
 	press(1,false)
 	fall(b.fight,100)
 	check(q.health==0 and q.blow==9,"light fall")

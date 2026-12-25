@@ -96,7 +96,7 @@ func depth():
 	check(is_equal_approx(Care.depth(p),9),"a fresh fall is as deep as its blow")
 	p.lain = 30
 	check(is_equal_approx(Care.depth(p),9+Training.RAISING.deepen_per_minute*.5),"half a minute lain deepens it")
-	p.lain = 3600
+	p.lain = 4*3600
 	check(is_equal_approx(Care.depth(p),Training.RAISING.deepest),"no deeper than the deepest")
 	p.health = 10
 	check(Care.depth(p)==0,"standing is no fall")
@@ -197,7 +197,7 @@ func saved():
 	var again = copy.people[fallen()].fight.player
 	# Saved a whole point at a time, so at most one point shallower.
 	var lay: float = 10+Training.RAISING.deepen_per_minute*.5
-	check(again.health==0 and again.blow>lay-1.01 and again.blow<=lay+1e-6 and again.blow>10.9 and again.lain==0,"a fall keeps its depth across a restart (%.2f)" % again.blow)
+	check(again.health==0 and Care.depth(again)>lay-1.01 and Care.depth(again)<=lay+1e-6 and Care.depth(again)>10.9,"a fall keeps its depth across a restart (%.2f)" % Care.depth(again))
 	w = copy
 	var h
 	w.join("Later",3)

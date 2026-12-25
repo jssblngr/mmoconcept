@@ -726,7 +726,7 @@ func solo():
 	scene.motion.storey = 0
 	scene.clock.hour = 1.0
 	scene.fight.player.health = 0
-	scene.interact()
+	scene.go_to_ground()
 	check(scene.book.dark and scene.fight.player.health>0,"solo: departing puts it out")
 	scene.hold_out(true)
 	check(scene.hero.ember_heat==0.0 and scene.hero.holding_stone(),"solo: and it is a coal in the hand")

@@ -8,7 +8,19 @@ Versions come quickly while the game is taking shape. They are played from `main
 
 - **Healers mend themselves faster, and for half the Spirit.** Hunting alone goes better in the beginning.
 - **Later on a Healer needs friends.** The more you have learned about healing, the more your blows glance off strong creatures when you face them alone. Rats are no harder than they ever were. And while a Fighter keeps a creature busy, you hit it as before.
-- The version is still 0.70.0, but the server decides it, so it begins when your host has updated.
+- The version is still 0.71.0, but the server decides it, so it begins when your host has updated.
+
+## 0.71 · A light in the mist · 25 December 2026
+
+![Four shrines of an old man in stone, with a tree growing from his back](art/wisp/places.jpg)
+
+- **When you fall, you needn't lie there.** Press **Space** and drift up as a small light. You go fast, over water and walls, but only where you have walked before. A blue thread leads back to your body, and a warm glow to the settlements you know. Find somebody, and lead them to you.
+- **To everybody else you are a light without a name.** You can't speak. If you see a small light that behaves as if it wants something, it may.
+- **Or go to ground.** Press **E** and the Earth takes you back, and gives you up again at one of his shrines. He wants something for it, and more if you ask often. You'll be muddy.
+- **Find his shrines and put your hand on them.** An old man in stone, with a tree growing from his back. You come up at the nearest one you've touched.
+- **Tarn, Hodge and others** have something to say about him.
+- **The lights in the marsh** don't touch you any more. Try and touch one.
+- **Host and players update together.** Travelers are kept. Where you have walked is remembered from 0.64 on. Once 0.71 has saved a traveler, older versions can’t open them.
 
 ## 0.70 · Barrow drives the coach · 25 December 2026
 
