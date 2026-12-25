@@ -343,6 +343,21 @@ func turning():
 		for total in [0,1,100,3000]:
 			var ranks := spread("Fighter",kind,total) if total else {}
 			check(Training.turned(ranks)==0 and Training.able(armed("Fighter",kind,total).player.hand),"a Fighter has turned from nothing (%s, %d)" % [kind,total])
+	# Nothing that a Fighter can learn ever costs them any of their hand.
+	check("Mending" in Training.HEALING and "Force" in Training.FIGHTING and "Endurance" not in Training.HEALING+Training.FIGHTING,"whose lesson is whose")
+	for start in [{},{"Fitness":7},{"Fitness":7,"Force":5},{"Fitness":7,"Aim":20,"Force":30,"Dodge":10},{"Fitness":7,"Endurance":90,"Moonlight":8}]:
+		for id in Training.COURSES:
+			for skill in Training.COURSES[id].skills:
+				if Training.COURSES[id].role=="Healer" or skill in Training.HEALING:
+					continue
+				var last := 0.0
+				for more in [0,1,10,50,100,150,400]:
+					var ranks: Dictionary = start.duplicate()
+					ranks[skill] = ranks.get(skill,0)+more
+					var e := Encounter.new(Duel.arena(),false)
+					Training.apply(e.player,"Fighter",Duel.experience(ranks))
+					check(e.player.hand>=last-1e-6,"a Fighter's hand never sinks with %s (%d on top of %s)" % [skill,more,start])
+					last = e.player.hand
 	check(Training.turned({"Fitness":7,"Kindling":70,"Mending":80,"Aim":50,"Force":50,"Footwork":50})==0,"nor has somebody half and half")
 	var scout := Encounter.Creature.new(Encounter.FORMS.redjaw_scout,Vector2(0,1))
 	var land := [40,100,150,300].map(func(n): return 1-armed("Healer","mender",n).miss_chance(scout))

@@ -225,22 +225,43 @@ static func wide(own: float,lesson: float,busy:=false) -> float:
 	var most: float = lerpf(LANDING.most,LANDING.weak_most,minf(1,weak))
 	return most*gap*gap/(gap*gap+half*half)
 
-# How far somebody has turned away from fighting, 0 to 1. What Fitness
-# lends to the hand goes with it, down to what they had on the first day and no
-# further. It goes by what they have learned, not by what they call themselves:
-# whoever trains as much for fighting as for the rest keeps all of it.
-const FIGHTING := ["Poise","Footwork","Dodge","Aim","Force","Vanguard","Challenge","Fury"]
+# How far somebody has turned away from fighting, 0 to 1. What Fitness lends to
+# the hand goes with it, down to what they had on the first day and no further.
+# It goes by what they have learned, not by what they call themselves: whoever
+# trains as much for fighting as for healing keeps all of it. What belongs to no
+# path (Endurance, Renewal, the Moon's light) turns nobody by itself. Beside
+# healing it counts as far as healing does, up to four times as much of it.
+static var HEALING := lessons_of("Healer")
+static var FIGHTING := lessons_of("Fighter")
+
+# What only the teachers of one path teach.
+static func lessons_of(role: String) -> Array:
+	var own := {}
+	for id in COURSES:
+		if COURSES[id].role==role:
+			for skill in COURSES[id].skills:
+				own[skill] = true
+	for id in COURSES:
+		if COURSES[id].role!=role:
+			for skill in COURSES[id].skills:
+				own.erase(skill)
+	return own.keys()
+
 static func turned(held: Dictionary) -> float:
+	var heals := 0.0
 	var fights := 0.0
 	var rest := 0.0
 	for skill in held:
-		if skill in FIGHTING:
+		if skill in HEALING:
+			heals += held[skill]
+		elif skill in FIGHTING:
 			fights += held[skill]
 		elif skill!="Fitness":
 			rest += held[skill]
-	if rest<=0:
+	if heals<=0:
 		return 0.0
-	return smoothstep(LANDING.turns_from,LANDING.turns_to,rest)*smoothstep(.5,1.0,rest/(rest+fights))
+	var part := heals/(heals+fights)
+	return smoothstep(LANDING.turns_from,LANDING.turns_to,heals+part*minf(rest,4*heals))*smoothstep(.5,1.0,part)
 
 # How often anybody hits something elusive, blade or arrow. A curve that only
 # the most practised get to the top of.

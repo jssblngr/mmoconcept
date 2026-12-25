@@ -100,7 +100,7 @@ This is how most begin, as the creator expects: they strike easy creatures thems
 **Two things do it.**
 
 - **A weak hand finds stronger creatures too much.** The rule is [landing a blow](#landing-a-blow). For a hand weaker than a Fighter's on the first day the misses grow much faster, `weak` and `weak_most`. Their blows glance off.
-- **Whoever turns from fighting loses what Fitness lent to the hand,** between 50 and 150 ranks in anything but fighting (`turns_from`, `turns_to`). It never sinks below the first day's, and somebody who learns as much fighting as healing keeps all of it.
+- **Whoever turns from fighting loses what Fitness lent to the hand,** between 50 and 150 ranks (`turns_from`, `turns_to`). Only healing does that. Lessons of no path, such as Endurance, count with it, up to four times as many. It never sinks below the first day's, and somebody who learns as much fighting as healing keeps all of it. Nothing a Fighter can learn costs them any of theirs.
 
 **What stays as it was.** Rats, stoats and everything else within a beginner's reach: a Healer strikes it as surely at 3,000 ranks as on the first day. Fighters, at every rank and against everything. **And Healers in company:** while somebody with a Fighter's hand has had a go at a creature in the last five seconds, a Healer's blows land almost as before, below.
 
