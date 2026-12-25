@@ -4,7 +4,7 @@
     python3 tools/looks/under.py <cache> human_m ...
 
 One body for each figure, from MakeHuman's CC0 shape (tools/bodies.py): bent and stretched onto the figure's own bones,
-and pressed inside its clothes, so that it can be worn beneath any of them. Head and hands stay the figure's own. Writes,
+with covered triangles masked at the seams. Head and hands stay the figure's own. Writes,
 into game/art/painted: under/<body>.glb, _color.jpg, _relief.jpg, _look.png (green for skin, as the other looks), and
 <body>_gear_parts.png, which garment each triangle of the clothed figure belongs to: 1 shirt, 2 trousers, 3 boots.
 """
@@ -23,28 +23,27 @@ from scipy.spatial import cKDTree
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import bodies  # noqa: E402
+from under_fit import SHAPES, fit, occlusion, sculpt  # noqa: E402
 from face_cut import WIDE, colours  # noqa: E402
-from lib import A, doc, pic, pm  # noqa: E402
+from lib import A, doc, pm  # noqa: E402
 
 OUT = A / "under"
 SIZE = 1024
 LINEN = np.array([222, 205, 172.])
 # neck: how high the neck is cut and how much higher at the back, where the face's own flares out for a wide collar.
-# arm, leg: the same for the limbs, where they differ. The clothes hold it in, so more only fills them better.
-# shape: which of the anatomies in tools/makehuman.py. girth: how thick its limbs and trunk are drawn. skin: the bare skin
-# of the figure's own picture (game/painted.gd BARE), so that one tint serves both. top: whether linen goes round the chest.
-# feet: whether they go barefoot, on feet of the figure's own.
+# shape: CC0 source anatomy. skin: reference tone from game/painted.gd.
+# top: linen chest band. feet: naturally barefoot even with boots equipped.
 WHO = {
     "human_m": dict(shape="human", skin=(.599, .403, .284)),
     "human_f": dict(shape="elf", skin=(.567, .363, .243), top=True),
-    "elf_m": dict(shape="human", skin=(.624, .421, .302), girth=.9),
-    "elf_f": dict(shape="elf", skin=(.685, .484, .386), top=True, girth=.97),
-    "dwarf_m": dict(shape="human", skin=(.706, .459, .343), girth=1.8, arm=1.8, leg=1.5),
-    "dwarf_f": dict(shape="elf", skin=(.643, .415, .298), top=True, girth=1.5, arm=1.6),
-    "halfling_m": dict(shape="human", skin=(.665, .429, .276), girth=1.45, arm=1.6, leg=1.25, feet=True),
-    "halfling_f": dict(shape="elf", skin=(.623, .385, .248), top=True, girth=1.35, arm=1.5, leg=1.2, feet=True),
-    "zo_m": dict(shape="human", skin=(.542, .351, .224), girth=1.45, arm=2.1, leg=1.4, neck=(1.555, .045)),
-    "zo_f": dict(shape="elf", skin=(.584, .364, .227), top=True, girth=1.35, arm=1.9, leg=1.3),
+    "elf_m": dict(shape="human", skin=(.624, .421, .302)),
+    "elf_f": dict(shape="elf", skin=(.685, .484, .386), top=True),
+    "dwarf_m": dict(shape="human", skin=(.706, .459, .343)),
+    "dwarf_f": dict(shape="elf", skin=(.643, .415, .298), top=True),
+    "halfling_m": dict(shape="human", skin=(.665, .429, .276), feet=True),
+    "halfling_f": dict(shape="elf", skin=(.623, .385, .248), top=True, feet=True),
+    "zo_m": dict(shape="human", skin=(.542, .351, .224), neck=(1.555, .045)),
+    "zo_f": dict(shape="elf", skin=(.584, .364, .227), top=True),
 }
 TALL = 1.573               # Everything is worked out at the Human man's size: how high his head begins.
 
@@ -60,9 +59,6 @@ def neck_of(body):
     return [v * size(body) for v in BODIES[body]["neck"]]
 
 
-CHILD = {"Hips": "Chest", "Chest": "Head", "Thigh": "Shin", "Shin": "Boot", "Arm": "Elbow", "Elbow": "Hand"}
-
-
 def smooth(a, b, x):
     t = np.clip((x - a) / (b - a), 0, 1)
     return t * t * (3 - 2 * t)
@@ -76,31 +72,6 @@ def rests(path):
     v = j["bufferViews"][a["bufferView"]]
     m = np.frombuffer(bytes(d), "<f4", 16 * a["count"], base + v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, 4, 4)
     return {j["nodes"][n]["name"]: np.linalg.inv(m[i].T.astype(float))[:3, 3] for i, n in enumerate(skin["joints"])}
-
-
-def carried(p, w, names, old, new, spec):
-    """Every limb turned and stretched from its old joints to the new ones."""
-    out = np.zeros_like(p)
-    for i, n in enumerate(names):
-        side = n[-1] if n[-1] in "LR" else ""
-        stem = n[:-1] if side else n
-        at, to = old[n], new[n]
-        kid = CHILD.get(stem)
-        girth = spec.get("girth", 1)
-        girth = {"Arm": spec.get("arm", girth), "Elbow": spec.get("arm", girth), "Thigh": spec.get("leg", girth), "Shin": spec.get("leg", girth),
-                 "Boot": spec.get("leg", girth) ** .5, "Head": 1, "Hand": 1}.get(stem, girth)
-        m = np.eye(3) * girth
-        if kid:
-            k = kid + side if kid + side in new else kid
-            a, b = old[k] - at, new[k] - to
-            la, lb = np.linalg.norm(a), np.linalg.norm(b)
-            u, v = a / la, b / lb
-            x = np.cross(u, v)
-            c = u @ v
-            s = np.array([[0, -x[2], x[1]], [x[2], 0, -x[0]], [-x[1], x[0], 0]])
-            m = (np.eye(3) + s + s @ s / (1 + c)) @ (girth * np.eye(3) + (lb / la - girth) * np.outer(u, u))
-        out += w[:, i:i + 1] * ((p - at) @ m.T + to)
-    return out
 
 
 def ring(tris, n):
@@ -151,7 +122,9 @@ def make(cache, body):
     w = anatomy.bone_weights
     old = {n: turn(np.asarray(v)) for n, v in anatomy.joints.items()}
     new = {n: v * size(body) for n, v in rests(A / (body + "_gear.glb")).items()}
-    p = carried(p, w, names, old, new, spec)
+    col = {n: i for i, n in enumerate(names)}
+    source = p
+    p, waist, crotch, band = fit(body, p, w, col, old, new, neck_of(body))
     # The skin's quads as triangles, without the head and the hands.
     tris, corner = [], []
     for f in anatomy.groups["body"]:
@@ -160,7 +133,6 @@ def make(cache, body):
             tris.append((ids[0], ids[k], ids[k + 1]))
             corner.append((uvs[0], uvs[k], uvs[k + 1]))
     tris, corner = np.array(tris), np.array(corner)
-    col = {n: i for i, n in enumerate(names)}
     head = w[:, col["Head"]][tris].mean(1)
     keep = head < .8
     tris, corner = tris[keep], corner[keep]
@@ -170,95 +142,41 @@ def make(cache, body):
     tris = tris.reshape(-1, 3)
     p, w = p[used], w[used]
     near, many = ring(tris, len(p))
-    from scipy.sparse.csgraph import connected_components
-    count, piece = connected_components(near)
-    print("  pieces", np.bincount(piece)[:12])
-    # Its neck goes to where the face's is, and as much of the shoulders with it as need to.
-    x, z, wide = neck_of(body)
-    top = new["Head"][1]
-    hold = w[:, [col["Head"], col["Chest"]]].sum(1) > .6
-    for _ in range(2):
-        k = hold & (abs(p[:, 1] - top - .01) < .015) & (np.hypot(p[:, 0], p[:, 2] - new["Head"][2]) < .11)
-        off_ = np.array([x, 0, z]) - (p[k].max(0) + p[k].min(0)) / 2 * [1, 0, 1]
-        print("  neck moved", off_.round(3), "wide", np.ptp(p[k], 0).round(3), "wanted", wide)
-        rise = smooth(top - .17, top - .01, p[:, 1]) * smooth(.24, .10, np.abs(p[:, 0]))
-        p = p + off_ * rise[:, None]
-    # Its soles stood on a boot's. Bare feet stand on the ground.
-    foot = (w[:, col["BootL"]] + w[:, col["BootR"]])
-    low = p[foot > .5][:, 1].min()
-    ankle = new["BootL"][1]
-    k = np.clip((ankle - p[:, 1]) / (ankle - low), 0, 1)
-    p[:, 1] -= k * low
-    # It is hidden wherever something is worn (zones, below), so it keeps its own shape and only has to slip in under
-    # the edges: at the waist, under the knee, at the wrist and the collar.
+    # The shirt and boots mask triangles. Their volume should not shrink
+    # skin that is only visible when they are removed.
     guv, gt, gp, kind, _hand, _foot = parts(body)
-    gone = cv2.imread(str(A / "faces" / (body + "_gear_cut.png")), 0)
     ij = (guv[gt].mean(1) * WIDE).astype(int).clip(0, WIDE - 1)
-    there = gone[ij[:, 1], ij[:, 0]] < 128
-    cloth = (kind > 0) & there
-    r = np.random.default_rng(0).dirichlet((1, 1, 1), 10)
-    q = np.einsum("kc,tcu->tku", r, gp[gt[cloth]]).reshape(-1, 3)
-    m = np.cross(gp[gt[cloth][:, 1]] - gp[gt[cloth][:, 0]], gp[gt[cloth][:, 2]] - gp[gt[cloth][:, 0]])
-    m /= np.maximum(np.linalg.norm(m, axis=1), 1e-12)[:, None]
-    m = np.repeat(m, 10, 0)
-    which = np.repeat(kind[cloth], 10)
-    trees = [cKDTree(q[which == g] if (which == g).any() else [[0, 99, 0]]) for g in (1, 2, 3)]
-    far = np.stack([x.query(p)[0] for x in trees], 1)
-    own = far.argmin(1)
-    other = np.sort(far, 1)[:, 1]
-    edge = 1 - smooth(.03, .07, other)
-    tree = cKDTree(q)
-    toes = foot > .5
-    upper = smooth(new["Hips"][1], new["Chest"][1], p[:, 1])
-    away = smooth(wide * 1.3, wide * 1.9, np.hypot(p[:, 0] - x, p[:, 2] - z)) + (p[:, 1] < new["Head"][1] - .12)
-    # Plain form: the fine detail of the chest is not wanted, and would fold when it is pressed.
-    plain = upper * (w[:, col["HandL"]] + w[:, col["HandR"]] < .05)
-    for _ in range(45):
-        p = p + (.5 * plain)[:, None] * ((near @ p) / many - p)
-    # Always pressed the way it faced at first: a fold would otherwise feed itself.
-    n = normals(p, tris)
-    for _ in range(8):
-        n = near @ n / many + n * .5
-    n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
-    for _ in range(14):
-        d, i = tree.query(p, k=6)
-        same = np.einsum("kij,kj->ki", m[i], n) > .2
-        s = np.where(same, np.einsum("kij,kij->ki", p[:, None] - q[i], m[i]), -1).max(1)
-        push = np.clip(s + .004, 0, .03) * np.maximum(edge, upper) * (d[:, 0] < .05) * ~toes * np.minimum(away, 1)
-        for _ in range(8):
-            push = push * .3 + .7 * (near @ push[:, None] / many)[:, 0]
-        p = p - n * push[:, None] * .6
-    p = ironed(p, tris, near, many, upper > .2)
-    # The wrists end on the figure's own hands, and the neck under the new face's (under.gd draws it to each face).
-    p, tris, corner = cuffs(p, tris, corner, w, col, new, gp, gt, kind, _hand, _foot)
-    p, tris, corner = throat(body, p, tris, corner, new)
-    near, many = ring(tris, len(p))
-    # Which garments cover each triangle: near an edge two do, and it shows when either is off.
-    c = p[tris].mean(1)
-    far = np.stack([x.query(c)[0] for x in trees], 1)
-    bits = 1 << far.argmin(1)
-    for g in range(3):
-        bits |= np.where(far[:, g] < far.min(1) + .045, 1 << g, 0)
-    # Linen: braies from the waist to the thigh, and a band round the chest.
-    waist, crotch = new["Hips"][1] + .055, new["ThighL"][1] - .19
-    fork = p[(abs(p[:, 0]) < .012) & np.isin(np.arange(len(p)), tris)]
-    fork = fork[fork[:, 1] < new["Chest"][1]][:, 1].min()
-    print("  crotch %.3f, legs part at %.3f" % (crotch, fork))
-    crotch = max(min(crotch, fork - .02), .8 * new["ShinL"][1] + .2 * new["ThighL"][1])
+    if _foot is not None:
+        kind[_foot] = 2
     trunk = 1 - np.clip(sum(w[:, col[a + s]] for a in ("Arm", "Elbow", "Hand") for s in "LR"), 0, 1)
-    linen = (p[:, 1] < waist) & (p[:, 1] > crotch) & (trunk > .5)
+    # Relax the shoulder transition and soften the close-fitting linen
+    # locally, keeping the waist, elbows and kneecaps intact.
+    y = p[:, 1]
+    smoothness = smooth(1.19, 1.4, y) * smooth(1.56, 1.49, y)
+    linen = (y < waist) & (y > crotch) & (trunk > .5)
     if spec.get("top"):
-        chest = new["Chest"][1]
-        span = new["Head"][1] - chest
-        linen |= (p[:, 1] < chest + .62 * span) & (p[:, 1] > chest + .22 * span) & (trunk > .55)
-    # Cloth spans the hollows that skin follows.
-    for _ in range(14):
-        p = np.where(linen[:, None], p + .5 * ((near @ p) / many - p), p)
-    n = normals(p, tris)
-    p = p + n * (linen * .0045)[:, None]
+        linen |= (y < band[1]) & (y > band[0]) & (trunk > .55)
+    amount = np.maximum(.40 * smoothness, .44 * linen)
+    for _ in range(8):
+        p += amount[:, None] * (near @ p / many - p)
+    p = ironed(p, tris, near, many, (p[:, 1] > 1.17) & (p[:, 1] < 1.54))
+    detail = sculpt(body, p, source[used], w, col)
+    # Give the linen some loft, with a flatter cut across the hips.
+    p += normals(p, tris) * (.009 * linen)[:, None]
+    # The wrists end on the figure's own hands, and the neck under the new face's (under.gd draws it to each face).
+    p, tris, corner = cuffs(p, tris, corner, w, col, new, gp, gt, kind, _hand)
+    boots = boot_openings(body, gp[gt[kind == 3]].mean(1), new) if _foot is None else []
+    p, tris, corner = throat(body, p, tris, corner, new, boots)
+    # End the lower body under the shirt and tuck the calf into
+    # the boot. The trouser bit is active for every partially dressed body.
+    c = p[tris].mean(1)
+    is_arm = trunk[tris].mean(1) < .55
+    bits = np.where((c[:, 1] > waist+.01) | is_arm, 1, 2)
+    for side, (_, edge, _) in zip((-1, 1), boots):
+        bits[(c[:, 0]*side > 0) & (c[:, 1] < edge*size(body)-.063)] = 4
     n = normals(p, tris)
     uv = np.array(anatomy.uvs)[corner]
-    paint(body, spec, p, n, tris, uv, new, waist, crotch, trunk)
+    paint(body, spec, p, n, tris, uv, new, waist, crotch, trunk, band, detail)
     zones(body, uv, bits)
     k = size(body)
     write(OUT / (body + ".glb"), p / k, tris, uv, n, w, names, {b: v / k for b, v in new.items()})
@@ -320,46 +238,54 @@ def ironed(p, tris, near, many, where):
             break
         for _ in range(3):
             bad = (near @ bad > 0) | bad
-        p = np.where(bad[:, None], p + .6 * ((near @ p) / many - p), p)
+        p = np.where((bad & where)[:, None], p + .4 * ((near @ p) / many - p), p)
     return p
 
 
-def cuffs(p, tris, corner, w, col, new, gp, gt, kind, hand, foot):
-    """Both arms cut off square just short of the hand and drawn to its outline. The scraps of the hand's own wrist, which
-    a sleeve hid, go with the shirt. The same for the legs of those who go on feet of their own, with the trousers."""
-    ends = [("Elbow", "Hand", hand, 1)] + ([("Shin", "Boot", foot, 2)] if foot is not None else [])
-    for from_, to, held, garment in ends:
-        for s in "LR":
-            at, axis = new[to + s], new[to + s] - new[from_ + s]
-            axis = axis / np.linalg.norm(axis)
-            side = np.array([0, 0, 1.])
-            mine = held & (np.sign(gp[gt].mean(1)[:, 0]) == np.sign(at[0]))
-            along, turn, reach, _ = around(thick(gp, gt[mine]), at, axis, side)
-            # The narrowest place of its own wrist.
-            steps = np.arange(-.02, .05, .004) if garment == 1 else np.arange(-.14, -.02, .004)
-            size_ = [ringed(turn[k], reach[k]).mean() if (k := abs(along - x) < .004).sum() > 40 else 9 for x in steps]
-            cut = steps[int(np.argmin(size_))]
-            print("  %s %.3f %.3f" % (to + s, cut, min(size_)))
-            k = abs(along - cut - .007) < .009
-            goal = ringed(turn[k], reach[k], part=92 if garment == 1 else 55)
-            c, *_ = around(gp[gt].mean(1), at, axis, side)
-            kind[mine & (c < cut + (0 if garment == 1 else .012))] = garment
-            limb = w[:, col[to + s]] + w[:, col[from_ + s]] > .5
-            along, turn, reach, out = around(p, at, axis, side)
-            over = limb & (along > cut + .014)
-            # The last corners that hold a piece this side of the cut come back to it.
-            keep = ~over[tris].all(1)
-            tris, corner = tris[keep], corner[keep]
-            p = np.where(over[:, None], p - axis * (along - cut - .014)[:, None], p)
-            along, turn, reach, out = around(p, at, axis, side)
-            k = limb & (abs(along - cut - .008) < .014) & np.isin(np.arange(len(p)), tris)
-            own = ringed(turn[k], reach[k], top=False)
-            shift = (read(goal, turn) + .0012 - read(own, turn)) * smooth(-.06, .004, along - cut) * limb
-            p = p + out / np.maximum(reach, 1e-6)[:, None] * shift[:, None]
+def cuffs(p, tris, corner, w, col, new, gp, gt, kind, hand):
+    """End each forearm on a section through its own animated hand.
+    Leave a short overlap so the wrist stays closed when the hand bends."""
+    for s in "LR":
+        at, axis = new["Hand" + s], new["Hand" + s] - new["Elbow" + s]
+        axis = axis / np.linalg.norm(axis)
+        side = np.array([0, 0, 1.])
+        mine = hand & (np.sign(gp[gt].mean(1)[:, 0]) == np.sign(at[0]))
+        along, turn, reach, _ = around(thick(gp, gt[mine]), at, axis, side)
+        # The narrowest place of its own wrist.
+        steps = np.arange(-.02, .05, .004)
+        size_ = [ringed(turn[k], reach[k]).mean() if (k := abs(along - x) < .004).sum() > 40 else 9 for x in steps]
+        cut = steps[int(np.argmin(size_))]
+        print("  %s %.3f %.3f" % ("Hand" + s, cut, min(size_)))
+        k = abs(along - cut - .007) < .009
+        goal = ringed(turn[k], reach[k], part=92)
+        c, *_ = around(gp[gt].mean(1), at, axis, side)
+        kind[mine & (c < cut)] = 1
+        limb = w[:, col["Hand" + s]] + w[:, col["Elbow" + s]] > .5
+        along, turn, reach, out = around(p, at, axis, side)
+        over = limb & (along > cut + .014)
+        # The last corners that hold a piece this side of the cut come back to it.
+        keep = ~over[tris].all(1)
+        tris, corner = tris[keep], corner[keep]
+        p = np.where(over[:, None], p - axis * (along - cut - .014)[:, None], p)
+        along, turn, reach, out = around(p, at, axis, side)
+        shift = (read(goal, turn) - reach) * smooth(-.10, .0, along - cut) * limb
+        p = p + out / np.maximum(reach, 1e-6)[:, None] * shift[:, None]
     return p, tris, corner
 
 
-def throat(body, p, tris, corner, new):
+def boot_openings(body, boot, new):
+    """Centre of each leather cuff. The shin pivots can be off-centre."""
+    result = []
+    for side in (-1, 1):
+        leg = boot[(boot[:, 0]*side > 0) & (boot[:, 1] < new["ShinL"][1]+.05)]
+        edge = np.percentile(leg[:, 1], 98)
+        lip = leg[leg[:, 1] > edge-.05]
+        x, _, z = np.percentile(lip, [3, 97], axis=0).mean(0)
+        result.append((np.array([x, edge, z])/size(body)).tolist())
+    return result
+
+
+def throat(body, p, tris, corner, new, boots):
     """The neck cut off along a slope that all five faces reach down to, with how far it has to be let out all round to
     close on each of them."""
     from gear_mend import necks
@@ -388,6 +314,12 @@ def throat(body, p, tris, corner, new):
     p[:, 1] = np.where(over, line(turn), p[:, 1])
     k = np.isin(np.arange(len(p)), tris) & (reach < wide * 2.2) & (p[:, 1] > line(turn) - .012)
     own = ringed(turn[k], reach[k], top=False)
+    # Several rows of vertices can land on the cut. Make one smooth
+    # opening for all of them instead of leaving a horizontal lip under
+    # the jaw. The individual face offsets below still select the fit.
+    own = ndimage.gaussian_filter1d(np.clip(own, wide*.76, wide*1.14), 1.15, mode="wrap")
+    blend = smooth(-.066, -.003, p[:, 1] - line(turn)) * smooth(wide*2.25, wide*1.65, reach)
+    p += out / np.maximum(reach, .0001)[:, None] * ((read(own, turn)-reach)*blend)[:, None]
     shifts, reaches = [], []
     for along, a, r, _ in heads:
         k = (along < line(a) + .002) & (along > line(a) - .016) & (r < wide * 1.35)
@@ -395,7 +327,15 @@ def throat(body, p, tris, corner, new):
         shifts.append(np.round((ringed(a[k], r[k], part=60) + .0008 - own) / size(body), 4).tolist())
     OUT.mkdir(exist_ok=True)
     k = size(body)
-    (OUT / (body + ".json")).write_text(json.dumps({"x": round(x / k, 4), "z": round(z / k, 4), "wide": round(wide / k, 4), "level": round(level / k, 4), "slope": round(slope / k, 4), "size": round(1 / k, 4), "faces": shifts, "reach": reaches}, separators=(",", ":")) + "\n")
+    # The face assets use the painted rig pivot, the underbody uses the
+    # clothing pivot. At the seam they must coincide after skinning.
+    from face_bodies import BODIES
+    offset = new["Head"]/k - BODIES[body]["rest"]["Head"]
+    seams = {"x": round(x / k, 4), "z": round(z / k, 4), "wide": round(wide / k, 4),
+             "level": round(level / k, 4), "slope": round(slope / k, 4), "size": round(1 / k, 4),
+             "faces": shifts, "reach": reaches, "hip": round(SHAPES[body].fork / k, 4),
+             "boots": np.round(boots, 4).tolist(), "offset": offset[1:].round(5).tolist()}
+    (OUT / (body + ".json")).write_text(json.dumps(seams, separators=(",", ":")) + "\n")
     return p, tris, corner
 
 
@@ -432,11 +372,12 @@ def shade(body, at):
     return (1 + (read(ratio, turn) - 1) * k).reshape(at.shape[:2])
 
 
-def paint(body, spec, p, n, tris, uv, rest, waist, crotch, trunk):
+def paint(body, spec, p, n, tris, uv, rest, waist, crotch, trunk, band, detail):
     t = len(tris)
     pm.SIZE = SIZE
     flat = uv.reshape(-1, 2) * [1, -1] + [0, 1]
-    values = np.column_stack([p[tris].reshape(-1, 3), n[tris].reshape(-1, 3), trunk[tris].reshape(-1), np.ones(3 * t)])
+    ao = occlusion(p, n, tris)
+    values = np.column_stack([p, n, trunk, np.ones(len(p)), ao, detail])[tris].reshape(-1, 10)
     m = pm.spread(flat, np.arange(3 * t).reshape(-1, 3), values)
     on = m[..., 7] > 0
     near = ndimage.distance_transform_edt(~on, return_distances=False, return_indices=True)
@@ -452,7 +393,15 @@ def paint(body, spec, p, n, tris, uv, rest, waist, crotch, trunk):
     full = pm.spread(flat, np.arange(3 * t).reshape(-1, 3), np.column_stack([lap[tris].reshape(-1), np.ones(3 * t)]))[..., 0][near[0], near[1]]
     full = np.clip(full / np.percentile(np.abs(full), 95), -1.4, 1.4)
     tone = np.array(spec["skin"])[None, None] * 255
-    light = .93 - .16 * full + .010 * noise(14) + .008 * noise(1) + .03 * np.clip(way[..., 1:2][..., 0], -1, 1)
+    y = at[..., 1]
+    # Warm reflected light on the upward planes, cool shadow in hollows.
+    relief = np.clip(m[..., 9]*6, -.15, .11)
+    shade_ = np.clip(way[..., 1], -1, 1)
+    belly = np.exp(-((y-waist-.060)/.008)**2 - (at[..., 0]/.011)**2)
+    belly *= smooth(-.05, -.10, at[..., 2]) * body_
+    light = .955 - .135 * full + .013 * noise(14) + .012 * noise(1) + .12 * shade_
+    light += relief - .41 * m[..., 8] - .39 * belly
+    light -= .06 * np.exp(-((y-waist-.006)/.007)**2) * body_
     skin = tone * light[..., None] * shade(body, at)[..., None]
     # The arms take the colour of the figure's own hands on the way down to them.
     guv, gt, _gp, _kind, held, _ = parts(body)
@@ -479,28 +428,30 @@ def paint(body, spec, p, n, tris, uv, rest, waist, crotch, trunk):
     cloth = smooth(waist + .002, waist - .002, y) * smooth(crotch - .001, crotch + .001, y) * (body_ > .5)
     hem = np.maximum(np.exp(-((y - waist + .010) / .005) ** 2), np.exp(-((y - crotch - .008) / .004) ** 2))
     if spec.get("top"):
-        chest = rest["Chest"][1]
-        span = rest["Head"][1] - chest
-        a, b = chest + .22 * span, chest + .62 * span
+        a, b = band
         cloth = np.maximum(cloth, smooth(a - .001, a + .001, y) * smooth(b + .001, b - .001, y) * (body_ > .55))
         hem = np.maximum(hem, np.maximum(np.exp(-((y - a - .007) / .004) ** 2), np.exp(-((y - b + .007) / .004) ** 2)))
     turn = np.arctan2(at[..., 0], -at[..., 2])
     folds = np.sin(turn * 17 + 3 * np.sin(y * 40)) * .5 + np.sin(turn * 29 + y * 60) * .3
     weave = noise(.8) * .02
-    wool = LINEN * (1 - .10 * full * .6 - .16 * hem + .05 * folds + weave + .03 * noise(6))[..., None]
+    # A folded, stitched waistband and leg hems, shaded like the skin.
+    seam = np.exp(-((y-waist+.031)/.0035)**2)*smooth(crotch, waist-.055, y)
+    seam += np.exp(-((y-crotch-.019)/.003)**2)*smooth(waist, crotch+.04, y)
+    wool = LINEN * (.92 - .095*full - .23*hem - .17*seam + .036*folds + weave
+                     + .024*noise(6) + .10*shade_ - .42*m[..., 8])[..., None]
     out = skin * (1 - cloth[..., None]) + wool * cloth[..., None]
     OUT.mkdir(exist_ok=True)
     cv2.imwrite(str(OUT / (body + "_color.jpg")), out.clip(0, 255)[..., ::-1].astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 90])
     look = np.zeros((SIZE, SIZE, 3), np.uint8)
     look[..., 1] = (255 * (1 - cloth)).astype(np.uint8)
     # Where trousers go when nothing else hides their top and their ends: from the waist to above the ankle.
-    end = rest["BootL"][1] + .10 * (rest["ShinL"][1] - rest["BootL"][1])
+    end = rest["BootL"][1] + (.48 if spec.get("feet") else .10) * (rest["ShinL"][1] - rest["BootL"][1])
     hose = smooth(waist + .012, waist + .010, y) * smooth(end - .001, end + .001, y) * (body_ > .5)
     drawn = np.sin(y * 90 + 2.5 * np.sin(turn * 3) + noise(20)) * smooth(.20, .0, np.abs(y - rest["ShinL"][1])) + .5 * np.sin(turn * 9 + y * 30)
     band = np.exp(-((y - waist + .004) / .012) ** 2) + np.exp(-((y - end - .008) / .005) ** 2)
     cv2.imwrite(str(OUT / (body + "_dye.png")), (255 * hose * np.clip(.86 + .10 * drawn - .30 * band, .5, 1)).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     cv2.imwrite(str(OUT / (body + "_look.png")), look, [cv2.IMWRITE_PNG_COMPRESSION, 9])
-    high = cloth * (folds * 2.2 + hem * 3) + (1 - cloth) * (noise(1.2) * .15)
+    high = cloth * (folds*.72 - hem*.9 - seam*.45) + (1 - cloth) * (noise(1.2)*.09 - belly*1.4)
     gx, gy = cv2.Sobel(high, cv2.CV_64F, 1, 0) / 8, cv2.Sobel(high, cv2.CV_64F, 0, 1) / 8
     v = np.stack([-gx, gy, np.ones_like(gx)], -1)
     v /= np.linalg.norm(v, axis=-1, keepdims=True)

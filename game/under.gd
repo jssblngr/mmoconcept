@@ -29,8 +29,11 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 		off &= ~4
 	if off:
 		off |= 2
-	if skeleton.get_meta("bare",0)!=off:
+	# Face.swap restores the whole headless outfit when the face changes.
+	# Reapply the same cuts even if the clothing slots didn't change.
+	if skeleton.get_meta("bare",0)!=off or (off and skeleton.get_meta("bare_face",-1)!=face):
 		skeleton.set_meta("bare",off)
+		skeleton.set_meta("bare_face",face)
 		dress(skeleton,body,off)
 	if off:
 		skeleton.get_node("Under").mesh = shown(body,face,skeleton.get_meta("under"),off)
@@ -60,8 +63,7 @@ static func shown(body: String,face: int,whole: ArrayMesh,off: int) -> ArrayMesh
 	if had:
 		return had
 	var out := part("under/"+body+"_zones",body+"_under",whole,off,func(mark): return roundi(mark/30.0)&off)
-	if off&1 and face>0:
-		out = closed(body,face,out)
+	out = fitted(body,face,out,off)
 	_cut[key] = weakref(out)
 	return out
 
@@ -76,20 +78,38 @@ static func seam(body: String) -> Dictionary:
 		_seams[body] = JSON.parse_string(FileAccess.get_file_as_string(FOLDER+body+".json"))
 	return _seams[body]
 
-static func closed(body: String,face: int,whole: ArrayMesh) -> ArrayMesh:
+# Fit the visible layers once per cached mesh. Ease the linen under a
+# shirt and the end of each shin into the opening of its own boot.
+static func fitted(body: String,face: int,whole: ArrayMesh,off: int) -> ArrayMesh:
 	var by := seam(body)
-	var out_by: Array = by.faces[face-1]
+	var collar: Array = by.faces[face-1] if off&1 and face>0 else []
+	var boots: Array = [] if off&4 else by.boots
 	var arrays := whole.surface_get_arrays(0)
 	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	for i in at.size():
-		var way := Vector2(at[i].x-by.x,at[i].z-by.z)
-		var far := way.length()
-		if at[i].y<by.level-.12*by.size or far>by.wide*2.6 or far<.001:
-			continue
-		way /= far
-		var below: float = at[i].y-by.level-by.slope*way.y
-		var let := round_it(out_by,way)
-		at[i] += Vector3(way.x,0,way.y)*let*smoothstep(-.07*by.size,0.0,below)*smoothstep(by.wide*2.6,by.wide*1.6,far)
+		var p := at[i]
+		if boots and p.y<.59*by.size:
+			var lip: Array = boots[0 if p.x<0 else 1]
+			var t := smoothstep(.067,-.035,(p.y-lip[1])/by.size)
+			at[i] = p.lerp(Vector3(lip[0],p.y,lip[2]),.53*t)
+		elif not (off&1):
+			var t := smoothstep(-.115,.055,(p.y-by.hip)/by.size)
+			at[i] = Vector3(p.x*(1.0-.16*t),p.y,p.z*(1.0-.32*t))
+		elif collar and p.y>by.level-.12*by.size:
+			var way := Vector2(p.x-by.x,p.z-by.z)
+			var far := way.length()
+			if far>by.wide*2.6 or far<.001:
+				continue
+			way /= far
+			var below: float = p.y-by.level-by.slope*way.y
+			var let := round_it(collar,way)
+			var reach := smoothstep(-.09*by.size,0.0,below)*smoothstep(by.wide*2.6,by.wide*1.6,far)
+			# The faces end in an uneven arch at the back. Continue the
+			# neck a little inside it to keep the join closed on a head turn.
+			var nape := smoothstep(-.55,.55,way.y)
+			var overlap := smoothstep(-.032*by.size,0.0,below)*nape
+			var lift := Vector3(0,by.offset[0]+(.009+.032*overlap)*by.size,by.offset[1]*.42)
+			at[i] += (Vector3(way.x,0,way.y)*(let-.08*by.wide*overlap)+lift)*reach
 	arrays[Mesh.ARRAY_VERTEX] = at
 	return rebuilt(whole,arrays)
 
@@ -108,6 +128,9 @@ static func shortened(body: String,face: int,whole: ArrayMesh) -> ArrayMesh:
 	var arrays := whole.surface_get_arrays(0)
 	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var joints: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var n := int(joints.size()/at.size())
 	var left := PackedInt32Array()
 	var line := PackedFloat32Array()
 	for p in at:
@@ -118,14 +141,28 @@ static func shortened(body: String,face: int,whole: ArrayMesh) -> ArrayMesh:
 	# What hangs across it is drawn up to it.
 	for i in at.size():
 		at[i].y = maxf(at[i].y,line[i])
-		# Behind, some flare out to lie in a wide collar.
+		# The collar sometimes leaves a flap or a hollow on the nape.
+		# Meet the same cross section on both meshes, easing out before
+		# the jaw in front and further up at the back of the neck.
 		var way := Vector2(at[i].x-by.x,at[i].z-by.z)
 		var far := way.length()
-		if far>.001 and way.y>-.35*far and at[i].y<line[i]+.06*by.size:
-			var most := round_it(by.reach[face-1],way/far)
-			if far>most:
-				way *= lerpf(most/far,1.0,smoothstep(line[i]+.03*by.size,line[i]+.06*by.size,at[i].y))
-				at[i] = Vector3(by.x+way.x,at[i].y,by.z+way.y)
+		var height: float = (at[i].y-line[i])/by.size
+		if far<.001 or height>.122:
+			continue
+		way /= far
+		var nape := smoothstep(-.15,.7,way.y)
+		var ease := smoothstep(.009+.017*nape,.032+.09*nape,height)
+		if ease<1.0:
+			var radius := round_it(by.reach[face-1],way)
+			way *= lerpf(radius,far,ease)
+			# The painted heads have two binds (Chest, Head). Their Head
+			# pivot differs from the clothed rig along the depth axis.
+			var held := 0.0
+			for k in n:
+				if joints[n*i+k]==1:
+					held += weights[n*i+k]
+			var shift: float = by.offset[1]*(.42-held)*(1.0-ease)
+			at[i] = Vector3(by.x+way.x,at[i].y,by.z+way.y+shift)
 	arrays[Mesh.ARRAY_VERTEX] = at
 	arrays[Mesh.ARRAY_INDEX] = left
 	var out := rebuilt(whole,arrays)

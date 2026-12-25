@@ -2,7 +2,7 @@
 
 *Started 24 December 2026. **Decided** is the creator's own word. **Built** is on the branch `claude/clothing-and-equipment`, not on `main`. **Proposed** waits for an answer.* **Spoilers:** for the creator and whoever builds it.
 
-[What was decided about equipment before](crafting-and-equipment.md) · [Who makes what](crafting/goods.md) · [Characters](traveler.md)
+[What was decided about equipment before](crafting-and-equipment.md) · [Who makes what](crafting/goods.md) · [Characters](traveler.md) · [Astra body comparison](bodies.md)
 
 ## Decided by the creator
 
