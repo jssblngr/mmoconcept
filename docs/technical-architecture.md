@@ -380,6 +380,12 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **The picture:** the mist is one quad over the whole view that reads the depth of what was drawn, clears round warm things (up to 24) and closes on unknown ground. Grass, beasts, weather and what floats in the air aren't drawn meanwhile. The thread is one mesh laid out in its vertex shader. Both are made the first time somebody needs them. The tiles about the body stay loaded, so coming home loads nothing.
 - **Solo play** has a friend for it: the helper of F10 follows the light and raises you ([friend.gd](../game/friend.gd)). X falls at will.
 
+## Wisps that cannot be caught
+
+*Not in a version yet.* A creature with `elusive` in [creatures.json](../game/data/creatures.json) is hit as often as `Training.finds` says and no oftener: a curve over the traveller's hand (`landing` in teachers.json) that ends at `elusive`. `miss_chance` answers for a blade. For an arrow the server asks `Encounter.dodges` when the two meet. A miss flies on to where it was going, and the archer's own machine, which only foresees flights, always lets it fly on. The line on the ground doesn't mark such a creature either. Nothing else in the game takes health from a creature, so there is no way round it.
+
+The habit `lure` in [wild.gd](../game/wild.gd) never attacks. It keeps ahead of whoever follows, goes round them and not across, and runs from anybody within `flee_radius` at a runner's speed, inside its own ground. It minds the nearest traveller only, so two or three can cut it off. Those in the Blackspruce are the variant `far_wisp`, drawn exactly like the marsh ones and like somebody's own light. Their dens are in `CHOSEN` in tools/penobay/wilds.py. `hums` is the part of them that hum; which ones comes from their number, so every client agrees without being told.
+
 ## Going to ground
 
 *Not in a version yet.* [earth.gd](../game/earth.gd) has the rules, for the server and solo play alike, [earth.json](../game/data/earth.json) every number and word, and `Services.depart` does it. A shrine with `broken` can be touched and answers with its own line, but it is never remembered as the way back and never the nearest. `reminders` holds what four people in towns say, once each, to a traveller who has touched no whole shrine yet; `Services` puts it in front of the greeting, and leaves it out when there is a scolding to give.

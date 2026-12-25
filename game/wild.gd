@@ -175,11 +175,6 @@ static func provoke(e,s):
 					if m.mood in [CREEP,POUNCE,EAT]:
 						turn_to(m,LOOK)
 				close_in(e,s,pack)
-		"lure":
-			s.alert = false
-			turn_to(s,HIDDEN)
-			s.point = s.den
-			e.log_event("The light goes out.")
 
 # ------------------------------------------------------------ the day
 
@@ -923,30 +918,21 @@ static func lure(e,s,dt: float):
 	var k: Dictionary = s.definition
 	var d := distance(e,s)
 	s.alert = false
-	if not by_night(e.roster.hour) or (s.mood==HIDDEN and s.since<k.hide_for):
+	if not by_night(e.roster.hour):
 		s.pose = Pose.HIDE
-		if s.mood!=HIDDEN:
-			s.point = s.point.move_toward(s.den,k.return_speed*dt)
+		s.point = s.point.move_toward(s.den,k.return_speed*dt)
 		return
-	if s.mood==HIDDEN:
-		s.point = s.den
-		turn_to(s,CALM)
 	s.pose = Pose.EASY
 	var bob := Vector2(sin(s.clock*.7+s.id%9),cos(s.clock*.53+s.id%5))*.6
 	if d>=k.watch_radius or e.motion.point.distance_to(s.den)>k.leash:
 		s.point = s.point.move_toward(s.den+bob*3,k.patrol_speed*dt)
 		return
-	# Too close: a cold touch, and it is out like a candle.
-	if d<k.aggro_radius:
-		s.alert = true
-		s.pose = Pose.CHARGE
-		s.cooldown = maxf(0,s.cooldown-dt)
-		s.point = s.point.move_toward(e.motion.point,k.chase_speed*dt)
-		if s.lunge>.15 or s.since>90:
-			s.alert = false
-			turn_to(s,HIDDEN)
-			s.point = s.den
-			e.log_event("The light goes out.")
+	# Come at it and it runs, as fast as anybody can. It never attacks.
+	if d<k.flee_radius or s.fright>0:
+		s.pose = Pose.EASY
+		var to := flee(s,e.motion.point,k)
+		s.facing = s.point.direction_to(to)
+		s.point = s.point.move_toward(to,k.flee_speed*dt)
 		return
 	# Ahead of you on the line to bad ground, waiting when you do.
 	var bad: Vector2 = s.shore
@@ -954,6 +940,34 @@ static func lure(e,s,dt: float):
 	if e.motion.point.distance_to(bad)<k.lead_radius:
 		ahead = bad
 	var goal := ahead+bob
+	# Round them, never across: they stand between it and where it is going.
+	var mine: float = e.motion.point.direction_to(s.point).angle()
+	var turn := angle_difference(mine,e.motion.point.direction_to(goal).angle())
+	if d<k.lead_radius+2 and absf(turn)>.6:
+		goal = e.motion.point+Vector2.from_angle(mine+signf(turn)*.5)*k.lead_radius
 	s.facing = s.point.direction_to(e.motion.point)
 	s.pose = Pose.CALL if s.point.distance_to(goal)<1.4 else Pose.EASY
-	s.point = s.point.move_toward(goal,k.chase_speed*.62*dt)
+	s.point = s.point.move_toward(goal,minf(k.flee_speed,s.point.distance_to(goal)*4)*dt)
+
+# Straight away from them while there is room, and along the edge of its ground
+# or past them when there is none.
+static func flee(s,from: Vector2,k: Dictionary) -> Vector2:
+	var away: Vector2 = from.direction_to(s.point)
+	if away.is_zero_approx():
+		away = Vector2.from_angle(s.id%7)
+	var best := -INF
+	var to: Vector2 = s.point
+	for i in 16:
+		var way := away.rotated(i*TAU/16)
+		var spot: Vector2 = s.point+way*3.0
+		var over := maxf(0,spot.distance_to(s.den)-k.leash*.8)
+		var score := spot.distance_to(from)-over*2.0
+		if score>best:
+			best = score
+			to = spot
+	return to
+
+# Whether this one hums, always the same ones, for whoever draws near
+# (soundscape.gd). Only while it is out.
+static func hums(s) -> bool:
+	return s.health>0 and s.pose!=Pose.HIDE and s.definition.get("hums",0.0)>fposmod(s.id*.6180339,1.0)

@@ -199,6 +199,11 @@ static func wide(own: float,lesson: float) -> float:
 	var gap := maxf(0,lesson-own)
 	return LANDING.most*gap*gap/(gap*gap+LANDING.half*LANDING.half)
 
+# How often anybody hits something elusive, blade or arrow. A curve that only
+# the most practised get to the top of.
+static func finds(own: float,best: float) -> float:
+	return best/(1+exp((LANDING.elusive_at-own)/LANDING.elusive_over))
+
 static func apply(p,role: String,xp: Dictionary):
 	var held := levels(xp)
 	var total := 0

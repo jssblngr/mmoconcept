@@ -1396,6 +1396,21 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. *From reading Godot's code by memory: the renderers that draw do allow it.*
 
+## Wisps that cannot be caught
+
+`tests/elusive.gd`, 0 failures: how often a blade and an arrow find one, that nothing but a wisp is `elusive`, that a missed arrow flies on, that none bites or is faster than a runner, where the dens are, which hum, and three Fighters hunting one den for a minute (`-- hunt=1050 ranks=500` for longer).
+
+| Evenly spread ranks | Swings that hit before | now |
+| ---: | ---: | ---: |
+| 0 | 92% | 0.8% |
+| 100 | 96% | 6.1% |
+| 500 | 99% | 14.5% |
+| 1,000 | 99% | 16.0% |
+
+**Measured with stand-ins, so only roughly:** one of three chases and two cut it off. Over 17 minutes, half a night, they put out 3 at 100 ranks, none at 500 (they never got within reach) and 2 at 1,000. So it is luck and legwork more than ranks. At 4% that makes less than one wisplight in a night. Real players may be cleverer. The hunt paid the 100-rank Fighters 44 to 88 each and the others nothing, for whom a wisp has nothing left to teach.
+
+The full round passed, and wisp, ember, life, the sound trace and the views with a display. `tests/cost.gd` stops at an old mistake of its own (it adds a dictionary to a list). **Guessed:** the curve, the drop and the number of lights. **Not tried on a Mac,** and nobody has listened to the hum.
+
 ## Going to ground
 
 `tests/earth.gd`, in place of `departure.gd`, 0 failures: the price at five sizes of traveller, up to forty times; the star that goes out; what is said before; ten hours of play for somebody who learns nothing, and none for standing about; the debt before the lesson; touching a shrine, the nearest one, the default; spoilt and old saves; the server's asking and doing, from the body and from a light far off; mud for all to see, for not a byte; a raise that costs nothing; and solo play from E to standing up. hunt, life, ember, care and shared expected one press and the font, and were changed with the rule. The full round passed afterwards, on top of 0.67. **Guessed:** every number. **Not tried on a Mac.** The broken shrine and the reminders in town came after and are in the same suite; earth, content, wire, needs, folk, ember, teachers and mayor passed with them, the full round was not run again.

@@ -102,6 +102,7 @@ const SNOWY := 2.0          # centimetres underfoot from which a step creaks
 static var force := false
 
 const Hum = preload("res://audio/hum.gd")
+const Wild = preload("res://wild.gd")
 var coast
 var map
 var library := {}
@@ -112,6 +113,7 @@ var flats: Array[AudioStreamPlayer] = []
 var beds := {}
 var care: Hum
 var warm_spot: Hum
+var afar: Hum               # a light that hums (wild.gd hums)
 var volume_db := 0.0
 var muted := false
 var trace: Array = []
@@ -210,6 +212,11 @@ func start():
 		warm_spot.rises = 2.5
 		warm_spot.fades = 2.0
 		add_child(warm_spot)
+		afar = Hum.new()
+		afar.voice(library.care,5.0,.84,22.0)
+		afar.rises = 1.5
+		afar.fades = 1.5
+		add_child(afar)
 	for spot in SPOTS:
 		spot_clocks.append(rng.randf_range(spot.every[0]*.3,spot.every[1]))
 		spot_places.append(place_of(spot))
@@ -723,6 +730,21 @@ func update_care(dt: float):
 	var heat: float = tower.being_lit() if tower else 0.0
 	var inside: bool = heat>0 and coast.in_the_hall(coast.motion.point,coast.motion.storey)
 	note("warm_spot",warm_spot.at(tower.spot_place() if inside else null,.45+.55*heat,dt),warm_spot)
+
+	note("afar",afar.at(humming(),1.0,dt),afar)
+
+# The nearest light that hums, or null.
+func humming():
+	var found = null
+	var near := 16.0
+	for place in coast.creatures:
+		var s = coast.fight.actors[place]
+		if s.definition.get("hums",0.0)>0 and Wild.hums(s):
+			var d: float = coast.motion.point.distance_to(s.point)
+			if d<near:
+				near = d
+				found = coast.creatures[place].global_position+Vector3.UP
+	return found
 
 func note(id: String,said: String,from: Node3D):
 	if said=="begins":

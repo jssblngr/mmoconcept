@@ -87,7 +87,7 @@ static var HABITS := {
 	"guardian":["watch_radius","warn_radius","aggro_radius","warn_for","bluffs","charge_speed","charge_reach","daze","give_up_distance","leash","patrol_speed","patrol_reach"]+BITES,
 	"stalker":["watch_radius","aggro_radius","circle_radius","chase_speed","call_radius","courage","hunt_radius","give_up_distance","leash","patrol_speed","patrol_reach"]+BITES,
 	"lunger":["aggro_radius","warn_for","charge_speed","charge_reach","daze","give_up_distance","leash"]+BITES,
-	"lure":["watch_radius","lead_radius","aggro_radius","chase_speed","leash","hide_for","patrol_speed"]+BITES,
+	"lure":["watch_radius","lead_radius","flee_radius","flee_speed","leash","patrol_speed","elusive","hums"],
 }
 # How each kind is drawn (beast.gd).
 const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback",
@@ -1223,7 +1223,7 @@ static func build_mending(c: Checker,source: Dictionary) -> Dictionary:
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).
 static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"landing","the file")
-	c.only(d,["about","base","fighter","aim","force","scale","knee","half","most"],"landing")
+	c.only(d,["about","base","fighter","aim","force","scale","knee","half","most","elusive_at","elusive_over"],"landing")
 	var out := {}
 	for key in ["base","fighter","aim","force"]:
 		out[key] = c.number(d,key,"landing",0.0,100.0)
@@ -1231,6 +1231,8 @@ static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
 		out[key] = c.number(d,key,"landing",0.1,100.0)
 	# At one, some creatures could never be hit at all.
 	out.most = c.number(d,"most","landing",0.0,0.95)
+	out.elusive_at = c.number(d,"elusive_at","landing",0.0,100.0)
+	out.elusive_over = c.number(d,"elusive_over","landing",0.1,100.0)
 	return out
 
 # Raising the fallen (0.40, care.gd).
