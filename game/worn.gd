@@ -11,6 +11,7 @@ const FOLDER := "res://art/worn/"
 const DEEP := .09            # as in tools/looks/wear.py
 # What lies over what, so that the one under it can draw in: trousers in boots, sleeves in gloves.
 const OVER := {"Pants":"Boots","Shirt":"Gloves"}
+const CROPPED := [1,4,14,21,22]  # Hair (hair.gd STYLES) too short to hold a pin. A cord does it there (tools/looks/wear_finds.py).
 static var _about := {}
 static var _cut := {}
 
@@ -21,6 +22,10 @@ static func items() -> Dictionary:
 static func cut(id: String,body: String) -> String:
 	var folder: String = items().get(id,{}).get("cut","")
 	return folder if folder and ResourceLoader.exists(FOLDER+folder+"/"+body+".glb") else ""
+
+# Whether there is something on the head that hair and ears have to draw in under. A pin goes through the hair.
+static func covers(worn: Dictionary) -> bool:
+	return worn.has("Head") and not items().get(worn.Head,{}).get("band",false)
 
 static func barred(id: String,body: String) -> bool:
 	return load("res://wardrobe.gd").barred(id,body)!=""
@@ -58,6 +63,10 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 			over = "" if winds else over
 		var tucked: bool = over!="" and (worn.has(over) or over=="Boots" and gear[2]!="")
 		var thick := false
+		if slot=="Head" and not covers(worn):
+			# The hair three of the men came with is cropped as well.
+			var hair: Node = skeleton.get_node_or_null("Hair")
+			tucked = hair.get_meta("style",0) not in CROPPED if hair else not skeleton.has_node("FaceHair")
 		if slot=="Mantle":
 			# A tabard is cut to clear a harness and the widest tunic, and draws in to whichever is there.
 			thick = worn.has("Shirt") and about(cut(worn.Shirt,body)).get("thick",false)

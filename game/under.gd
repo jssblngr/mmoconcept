@@ -30,6 +30,9 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 		off = 0
 	if body in BAREFOOT:
 		off &= ~4
+		# Wraps are made round the body's own shins. Those of the painted figure stand a little elsewhere.
+		if off==0 and worn.has("Boots") and made(body):
+			off = 4
 	# The figure's trousers have no cloth where a tunic or a boot always hid them. With either off,
 	# a pair of the body's own is worn instead. Their feet are part of those trousers' figure.
 	var hose: bool = off and gear[1]!=""

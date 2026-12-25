@@ -144,13 +144,13 @@ class Garment:
         self.tuck = {"Pants": "boots", "Shirt": "gloves"}.get(slot)
         self.mend = None                                   # A function of a body, places and weights, to put right what fitted() can't.
         self.hide = None                                   # A function of a body, its triangles' middles and the garment on it: more that isn't drawn.
-        self.barefoot = False                              # Something round the ankles, with the foot bare below it.
         self.hose = False                                  # Whether hide() is asked about the plain trousers too.
         self.spares = None                                 # A function of a body, by triangle of it: what is always drawn, like hands beside a skirt.
         self.light = None                                  # A function of a body's places and the ways they face, by triangle and corner, to change those.
         self.cloaked = None                                # As drawn_in(body, places, ways, cuts), for what goes under a cloak in a way of its own.
         self.skirted = False                               # A skirt deep enough that nobody can see the linen shorts under it.
         self.hand = None                                   # wear_hand.py: gloves are made on every figure's own hands.
+        self.barefoot = False                              # In place of boots, but the feet stay bare: True, or which of its pieces trousers go into.
         self.inner = ()                                    # Pieces whose open edges lie under others: skin beside those is as hidden as elsewhere.
         self.tucks = None                                  # A function of a body and places: how far each draws in under a shirt (worn.gd ends that at its hem).
         self.deep = 1.                                     # How much further than DEEP it may draw in: more for a skirt, which stands far off.
@@ -839,7 +839,14 @@ def covered(g, body, v, solid, group=None):
         ends = v[e].reshape(-1, 3)
         ends = ends[ends[:, 1] < new["ThighL"][1]]
         hidden |= (flag[:, 1] == 1) & (c[:, 1] < new["Hips"][1]) & (c[:, 1] > np.percentile(ends[:, 1], 5) + .03 * k)
-    if g.legged or g.slot == "Boots" and not g.barefoot:
+    if isinstance(g.barefoot, tuple) and g.barefoot:
+        # Trousers go into its upper edge, which leans as the shin does, and feet stay.
+        r = rims(solid[np.isin(group, g.barefoot)], together(v))
+        r = v[r].mean(1)
+        r = r[r[:, 1] > np.median(r[:, 1])]
+        c = p[t].mean(1)
+        hidden |= (flag[:, 1] >= 2) & (flag[:, 1] <= 3) & (c[:, 1] < r[cKDTree(r[:, [0, 2]]).query(c[:, [0, 2]])[1], 1] - .010 * k)
+    elif g.legged or g.slot == "Boots" and not g.barefoot:
         # Whatever is inside a boot or a trouser leg is gone, also where a paw or a calf is too big for it.
         c = p[t].mean(1)
         lean = np.where((limb == 3) | (limb == 4), limb, np.where(c[:, 0] < 0, 3, 4))

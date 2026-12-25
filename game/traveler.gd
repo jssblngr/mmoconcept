@@ -423,7 +423,7 @@ func fit_gear(cut: String,head: String,shirt: String,pants: String,boots: String
 			crown = Painted.crown(painted,skeleton)
 	wearing.append("Gear")
 	if cloak_worn:
-		wearing.append(CUTS[cloak_worn])
+		wearing.append(CUTS.get(cloak_worn,"Sealskin"))
 	if crown:
 		wearing.append("Circlet")
 	wearing.append_array(pieces.values())
@@ -451,7 +451,7 @@ func raise_hood(raised: bool):
 # Hair, beard and ears draw in under a raised hood, and under a coif, a helm or a hat (worn.gd).
 func tuck_head():
 	# Only somebody with a hood to raise: hood_up is kept from one body to the next.
-	var under: bool = hood_up and hood_cloth!=null or skeleton.get_meta("worn",{}).has("Head")
+	var under: bool = hood_up and hood_cloth!=null or Worn.covers(skeleton.get_meta("worn",{}))
 	if under!=skeleton.get_meta("hooded",false):
 		Guise.Face.tuck(skeleton,under)
 

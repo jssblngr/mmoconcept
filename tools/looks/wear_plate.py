@@ -619,7 +619,8 @@ def hand_places():
     i = (b.sign > 0) & (b.arm > .5) & (b.along > 1.80)
     n = W.normals(rest, b.tris)[i]
     p = rest[i]
-    return (p - at) @ a / long, (p - foot) @ bb / wide, n @ c, b.p[i], b.n[i]
+    # What wear_hand.py has as out of the back of a hand is out of its palm.
+    return (p - at) @ a / long, (p - foot) @ bb / wide, -(n @ c), b.p[i], b.n[i]
 
 
 def on_hand(u, v, out):
