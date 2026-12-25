@@ -172,7 +172,7 @@ One creature each. [Who they are](named.md)
 | **Thread and cord** | Tailoring, new | 1 flax, ¼ beeswax | 3 | 0.7 | 2 | Waxed for strength |
 | **Linen** | Tailoring, new | 2 flax, ½ lye soap | 2 | 2.0 | 3 | Bandages, pages and shirts |
 | **Wool cloth** | Tailoring, hand | 3 raw wool, ½ lye soap | 2 | 2.8 | 3 | Cloaks, for the clothing session, and blankets |
-| **Silk cord** | Tailoring, hand | 1 dusk silk, ¼ beeswax | 2 | 2.8 | 2 | Bowstrings, lute strings and what a charm hangs on |
+| **Silk cord** | Tailoring, hand | 1 dusk silk, ¼ beeswax | 2 | 2.8 | 2 | Bowstrings, lute strings and what a necklace hangs on |
 | **Rope and canvas** | Tailoring, new | 3 flax, ½ pitch | 2 | 2.5 | 2 | Packs, tents, sails and mines |
 | **Padding** | Tailoring, hand | 3 raw wool or cattail, 1 linen, ½ thread and cord | 2 | 3.0 | 3 | For the armour session. Nobody wears metal without it |
 
@@ -286,31 +286,31 @@ One creature each. [Who they are](named.md)
 | **Shortbow** | Woodworking, hand | 1 ash log, 1 silk cord or sinew thread, 1 hide glue | 1 | 45 | 4 | Half a blow, nine metres |
 | **Yew longbow** | Woodworking, maker | 1 yew billet, 1 silk cord, 2 sinew thread, 2 hide glue, 1 lacquer, 1 horn scales | 1 | 149 | 7 | Three quarters of a blow, slower to draw, nine metres |
 
-## Charms
+## Necklaces and rings
 
 | Thing | Made by | From | Makes | Work | Guilds | For |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| **Tithe’s button** | Tailoring, maker | a gnawed button, 1 thread and cord, 1 straps and grips | 1 | rare | 6 | Belt. Balance comes back 1% sooner |
-| **Moonjack’s foot** | Leatherworking, maker | a white hare’s foot, 1 brass fittings, 1 sinew thread | 1 | rare | 5 | Belt. One bite in 200 more goes wide |
-| **Crab’s-eye drop** | Stonecraft, maker | a crab’s eye, 1 brass fittings, 1 silk cord | 1 | rare | 5 | Neck. Bites take 1% less |
-| **Vicar’s tassel** | Tailoring, maker | an ermine tail, 1 silk cord, 1 linen | 1 | rare | 3 | Belt. What hunts notices you from 3% less far |
-| **Quill toggle** | Woodworking, maker | a crest quill, 1 lacquer, 1 horn scales | 1 | rare | 6 | Belt. A bow draws 1.5% sooner |
-| **The King’s heart-bone** | Cooking, maker | a stag’s heart-bone, 1 strong spirit, 1 silk cord | 1 | rare | 5 | Neck. Health is 1% fuller |
-| **Toadstone** | Alchemy, maker | a toadstone, 1 brass fittings, 1 biting water | 1 | rare | 5 | Neck. Venom and bad air wear off 5% sooner, once something is venomous |
-| **The Landlord’s tusk** | Leatherworking, maker | a curled tusk, 1 straps and grips, 1 brass fittings | 1 | rare | 4 | Belt. Balance is 1% fuller |
-| **Grey Aud’s tooth** | Blacksmithing, maker | a worn eye-tooth, 1 brass fittings, 1 straps and grips | 1 | rare | 4 | Neck. One blow in 100 more counts double, while a friend is within six steps |
-| **Nobody’s collar** | Blacksmithing, maker | a collar with no name on it, 1 brass fittings, 1 dubbin | 1 | rare | 5 | Belt. Hounds and wolves bite 2% less hard |
-| **Healer’s amulet** | Stonecraft, maker | a warm stone, 1 brass fittings, 1 silk cord, 1 beeswax | 1 | rare | 5 | Neck. Mending others gives 1% more |
-| **Marrow’s claw** | Blacksmithing, maker | Old Marrow’s claw, 1 nails and rivets, 1 rawhide | 1 | rare | 4 | Neck. Two-handed blows cost 1% less Balance |
-| **Tarn’s hook** | Tailoring, hand | a very old hook, 1 thread and cord, 1 beeswax | 1 | rare | 2 | Belt. A fishing line stands 3% more |
-| **Still plume** | Woodworking, hand | a heron’s long plume, 1 shafts and hafts, 1 lacquer | 1 | rare | 5 | Belt. Spirit comes back 1.5% sooner while you stand still |
-| **Clear amber, set** | Stonecraft, maker | clear amber, 1 brass fittings, 1 biting water, 1 silk cord | 1 | rare | 6 | Neck. What Osric’s lesson needs. For Paladins |
-| **Queen’s amber, set** | Alchemy, maker | Queen’s amber, 1 biting water, 1 sinew thread | 1 | rare | 6 | Neck. For the Blightblade. The trainer is hidden and unwritten |
+| **Button ring** | Tailoring, maker | a gnawed button, 1 thread and cord, 1 brass fittings | 1 | rare | 5 | Ring. Balance comes back 1% sooner |
+| **Moonjack’s foot** | Leatherworking, maker | a white hare’s foot, 1 brass fittings, 1 silk cord | 1 | rare | 6 | Necklace. One bite in 200 more goes wide |
+| **Crab’s-eye ring** | Stonecraft, maker | a crab’s eye, 1 brass fittings, ½ hide glue | 1 | rare | 4 | Ring. Bites take 1% less |
+| **The Vicar’s tail** | Tailoring, maker | an ermine tail, 1 silk cord, 1 linen | 1 | rare | 3 | Necklace. What hunts notices you from 3% less far |
+| **Quill ring** | Woodworking, maker | a crest quill, 1 lacquer, 1 horn scales | 1 | rare | 6 | Ring. A bow draws 1.5% sooner |
+| **The King’s heart-bone** | Cooking, maker | a stag’s heart-bone, 1 strong spirit, 1 silk cord | 1 | rare | 5 | Necklace. Health is 1% fuller |
+| **Toadstone ring** | Alchemy, maker | a toadstone, 1 brass fittings, 1 biting water | 1 | rare | 5 | Ring. Venom and bad air wear off 5% sooner, once something is venomous |
+| **The Landlord’s ring** | Leatherworking, maker | a curled tusk, 1 lacquer, 1 brass fittings | 1 | rare | 6 | Ring. Balance is 1% fuller |
+| **Grey Aud’s tooth** | Blacksmithing, maker | a worn eye-tooth, 1 brass fittings, 1 straps and grips | 1 | rare | 4 | Necklace. One blow in 100 more counts double, while a friend is within six steps |
+| **Nobody’s buckle** | Blacksmithing, maker | a collar with no name on it, 1 brass fittings, 1 dubbin | 1 | rare | 5 | Ring. Hounds and wolves bite 2% less hard |
+| **Healer’s amulet** | Stonecraft, maker | a warm stone, 1 brass fittings, 1 silk cord, 1 beeswax | 1 | rare | 5 | Necklace. Mending others gives 1% more |
+| **Marrow’s claw** | Blacksmithing, maker | Old Marrow’s claw, 1 nails and rivets, 1 rawhide | 1 | rare | 4 | Necklace. Two-handed blows cost 1% less Balance |
+| **Hook ring** | Blacksmithing, hand | a very old hook, 1 whetstone, ½ beeswax | 1 | rare | 3 | Ring. A fishing line stands 3% more |
+| **Heron ring** | Woodworking, hand | a heron’s long plume, 1 shafts and hafts, 1 lacquer | 1 | rare | 5 | Ring. Spirit comes back 1.5% sooner while you stand still |
+| **Clear amber, set** | Stonecraft, maker | clear amber, 1 brass fittings, 1 biting water, 1 silk cord | 1 | rare | 6 | Necklace. What Osric’s lesson needs. For Paladins |
+| **Queen’s amber, set** | Alchemy, maker | Queen’s amber, 1 biting water, 1 sinew thread | 1 | rare | 6 | Necklace. For the Blightblade. The trainer is hidden and unwritten |
 
 ## Left out on purpose
 
 - Moonstone chips and shard settings: healers carry an ember and paladins amber now.
 - Cured hide and whetstone blanks: stages, not goods.
-- Rings, earrings, bracelets.
+- Earrings, bracelets and a second ring.
 - Fire arrows, slings, crossbows.
 - Potions that mend in a fight.

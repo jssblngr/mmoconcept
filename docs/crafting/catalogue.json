@@ -138,7 +138,7 @@
 	"thread": {"title": "Thread and cord", "kind": "worked", "by": "Tailoring", "depth": "new", "in": {"flax": 1, "wax": 0.25}, "makes": 3, "min": 1, "does": "Waxed for strength"},
 	"linen": {"title": "Linen", "kind": "worked", "by": "Tailoring", "depth": "new", "in": {"flax": 2, "soap": 0.5}, "makes": 2, "min": 1.5, "does": "Bandages, pages and shirts"},
 	"woolcloth": {"title": "Wool cloth", "kind": "worked", "by": "Tailoring", "depth": "hand", "in": {"wool": 3, "soap": 0.5}, "makes": 2, "min": 2, "does": "Cloaks, for the clothing session, and blankets"},
-	"silkcord": {"title": "Silk cord", "kind": "worked", "by": "Tailoring", "depth": "hand", "in": {"silk": 1, "wax": 0.25}, "makes": 2, "min": 1.5, "does": "Bowstrings, lute strings and what a charm hangs on"},
+	"silkcord": {"title": "Silk cord", "kind": "worked", "by": "Tailoring", "depth": "hand", "in": {"silk": 1, "wax": 0.25}, "makes": 2, "min": 1.5, "does": "Bowstrings, lute strings and what a necklace hangs on"},
 	"canvas": {"title": "Rope and canvas", "kind": "worked", "by": "Tailoring", "depth": "new", "in": {"flax": 3, "pitch": 0.5}, "makes": 2, "min": 1.5, "does": "Packs, tents, sails and mines"},
 	"padding": {"title": "Padding", "kind": "worked", "by": "Tailoring", "depth": "hand", "in": {"wool|cattail": 3, "linen": 1, "thread": 0.5}, "makes": 2, "min": 2, "does": "For the armour session. Nobody wears metal without it"},
 
@@ -216,26 +216,26 @@
 	"shortbow": {"title": "Shortbow", "kind": "weapon", "by": "Woodworking", "depth": "hand", "in": {"ash": 1, "silkcord|sinewthread": 1, "glue": 1}, "makes": 1, "min": 40, "does": "Half a blow, nine metres"},
 	"longbow": {"title": "Yew longbow", "kind": "weapon", "by": "Woodworking", "depth": "maker", "in": {"yew": 1, "silkcord": 1, "sinewthread": 2, "glue": 2, "lacquer": 1, "scales": 1}, "makes": 1, "min": 120, "does": "Three quarters of a blow, slower to draw, nine metres"},
 
-	"c_button": {"title": "Tithe’s button", "kind": "charm", "place": "Belt", "by": "Tailoring", "depth": "maker", "in": {"p_button": 1, "thread": 1, "straps": 1}, "makes": 1, "min": 20, "does": "Balance comes back 1% sooner"},
-	"c_foot": {"title": "Moonjack’s foot", "kind": "charm", "place": "Belt", "by": "Leatherworking", "depth": "maker", "in": {"p_foot": 1, "brass": 1, "sinewthread": 1}, "makes": 1, "min": 20, "does": "One bite in 200 more goes wide"},
-	"c_crabseye": {"title": "Crab’s-eye drop", "kind": "charm", "place": "Neck", "by": "Stonecraft", "depth": "maker", "in": {"p_crabseye": 1, "brass": 1, "silkcord": 1}, "makes": 1, "min": 20, "does": "Bites take 1% less"},
-	"c_ermine": {"title": "Vicar’s tassel", "kind": "charm", "place": "Belt", "by": "Tailoring", "depth": "maker", "in": {"p_ermine": 1, "silkcord": 1, "linen": 1}, "makes": 1, "min": 20, "does": "What hunts notices you from 3% less far"},
-	"c_crest": {"title": "Quill toggle", "kind": "charm", "place": "Belt", "by": "Woodworking", "depth": "maker", "in": {"p_crest": 1, "lacquer": 1, "scales": 1}, "makes": 1, "min": 20, "does": "A bow draws 1.5% sooner"},
-	"c_heartbone": {"title": "The King’s heart-bone", "kind": "charm", "place": "Neck", "by": "Cooking", "depth": "maker", "in": {"p_heartbone": 1, "spirit": 1, "silkcord": 1}, "makes": 1, "min": 20, "does": "Health is 1% fuller"},
-	"c_toadstone": {"title": "Toadstone", "kind": "charm", "place": "Neck", "by": "Alchemy", "depth": "maker", "in": {"p_toadstone": 1, "brass": 1, "biting": 1}, "makes": 1, "min": 20, "does": "Venom and bad air wear off 5% sooner, once something is venomous"},
-	"c_tusk": {"title": "The Landlord’s tusk", "kind": "charm", "place": "Belt", "by": "Leatherworking", "depth": "maker", "in": {"p_tusk": 1, "straps": 1, "brass": 1}, "makes": 1, "min": 20, "does": "Balance is 1% fuller"},
-	"c_tooth": {"title": "Grey Aud’s tooth", "kind": "charm", "place": "Neck", "by": "Blacksmithing", "depth": "maker", "in": {"p_tooth": 1, "brass": 1, "straps": 1}, "makes": 1, "min": 20, "does": "One blow in 100 more counts double, while a friend is within six steps"},
-	"c_collar": {"title": "Nobody’s collar", "kind": "charm", "place": "Belt", "by": "Blacksmithing", "depth": "maker", "in": {"p_collar": 1, "brass": 1, "dubbin": 1}, "makes": 1, "min": 20, "does": "Hounds and wolves bite 2% less hard"},
-	"c_amulet": {"title": "Healer’s amulet", "kind": "charm", "place": "Neck", "by": "Stonecraft", "depth": "maker", "in": {"p_bezoar": 1, "brass": 1, "silkcord": 1, "wax": 1}, "makes": 1, "min": 20, "does": "Mending others gives 1% more"},
-	"c_claw": {"title": "Marrow’s claw", "kind": "charm", "place": "Neck", "by": "Blacksmithing", "depth": "maker", "in": {"p_claw": 1, "nails": 1, "rawhide": 1}, "makes": 1, "min": 20, "does": "Two-handed blows cost 1% less Balance"},
-	"c_hook": {"title": "Tarn’s hook", "kind": "charm", "place": "Belt", "by": "Tailoring", "depth": "hand", "in": {"p_hook": 1, "thread": 1, "wax": 1}, "makes": 1, "min": 10, "does": "A fishing line stands 3% more"},
-	"c_plume": {"title": "Still plume", "kind": "charm", "place": "Belt", "by": "Woodworking", "depth": "hand", "in": {"p_plume": 1, "haft": 1, "lacquer": 1}, "makes": 1, "min": 10, "does": "Spirit comes back 1.5% sooner while you stand still"},
-	"c_clear": {"title": "Clear amber, set", "kind": "charm", "place": "Neck", "by": "Stonecraft", "depth": "maker", "in": {"clear_amber": 1, "brass": 1, "biting": 1, "silkcord": 1}, "makes": 1, "min": 30, "does": "What Osric’s lesson needs. For Paladins"},
-	"c_queen": {"title": "Queen’s amber, set", "kind": "charm", "place": "Neck", "by": "Alchemy", "depth": "maker", "in": {"queens_amber": 1, "biting": 1, "sinewthread": 1}, "makes": 1, "min": 30, "does": "For the Blightblade. The trainer is hidden and unwritten"}
+	"c_button": {"title": "Button ring", "kind": "jewel", "place": "Ring", "by": "Tailoring", "depth": "maker", "in": {"p_button": 1, "thread": 1, "brass": 1}, "makes": 1, "min": 20, "does": "Balance comes back 1% sooner"},
+	"c_foot": {"title": "Moonjack’s foot", "kind": "jewel", "place": "Necklace", "by": "Leatherworking", "depth": "maker", "in": {"p_foot": 1, "brass": 1, "silkcord": 1}, "makes": 1, "min": 20, "does": "One bite in 200 more goes wide"},
+	"c_crabseye": {"title": "Crab’s-eye ring", "kind": "jewel", "place": "Ring", "by": "Stonecraft", "depth": "maker", "in": {"p_crabseye": 1, "brass": 1, "glue": 0.5}, "makes": 1, "min": 20, "does": "Bites take 1% less"},
+	"c_ermine": {"title": "The Vicar’s tail", "kind": "jewel", "place": "Necklace", "by": "Tailoring", "depth": "maker", "in": {"p_ermine": 1, "silkcord": 1, "linen": 1}, "makes": 1, "min": 20, "does": "What hunts notices you from 3% less far"},
+	"c_crest": {"title": "Quill ring", "kind": "jewel", "place": "Ring", "by": "Woodworking", "depth": "maker", "in": {"p_crest": 1, "lacquer": 1, "scales": 1}, "makes": 1, "min": 20, "does": "A bow draws 1.5% sooner"},
+	"c_heartbone": {"title": "The King’s heart-bone", "kind": "jewel", "place": "Necklace", "by": "Cooking", "depth": "maker", "in": {"p_heartbone": 1, "spirit": 1, "silkcord": 1}, "makes": 1, "min": 20, "does": "Health is 1% fuller"},
+	"c_toadstone": {"title": "Toadstone ring", "kind": "jewel", "place": "Ring", "by": "Alchemy", "depth": "maker", "in": {"p_toadstone": 1, "brass": 1, "biting": 1}, "makes": 1, "min": 20, "does": "Venom and bad air wear off 5% sooner, once something is venomous"},
+	"c_tusk": {"title": "The Landlord’s ring", "kind": "jewel", "place": "Ring", "by": "Leatherworking", "depth": "maker", "in": {"p_tusk": 1, "lacquer": 1, "brass": 1}, "makes": 1, "min": 20, "does": "Balance is 1% fuller"},
+	"c_tooth": {"title": "Grey Aud’s tooth", "kind": "jewel", "place": "Necklace", "by": "Blacksmithing", "depth": "maker", "in": {"p_tooth": 1, "brass": 1, "straps": 1}, "makes": 1, "min": 20, "does": "One blow in 100 more counts double, while a friend is within six steps"},
+	"c_collar": {"title": "Nobody’s buckle", "kind": "jewel", "place": "Ring", "by": "Blacksmithing", "depth": "maker", "in": {"p_collar": 1, "brass": 1, "dubbin": 1}, "makes": 1, "min": 20, "does": "Hounds and wolves bite 2% less hard"},
+	"c_amulet": {"title": "Healer’s amulet", "kind": "jewel", "place": "Necklace", "by": "Stonecraft", "depth": "maker", "in": {"p_bezoar": 1, "brass": 1, "silkcord": 1, "wax": 1}, "makes": 1, "min": 20, "does": "Mending others gives 1% more"},
+	"c_claw": {"title": "Marrow’s claw", "kind": "jewel", "place": "Necklace", "by": "Blacksmithing", "depth": "maker", "in": {"p_claw": 1, "nails": 1, "rawhide": 1}, "makes": 1, "min": 20, "does": "Two-handed blows cost 1% less Balance"},
+	"c_hook": {"title": "Hook ring", "kind": "jewel", "place": "Ring", "by": "Blacksmithing", "depth": "hand", "in": {"p_hook": 1, "whetstone": 1, "wax": 0.5}, "makes": 1, "min": 10, "does": "A fishing line stands 3% more"},
+	"c_plume": {"title": "Heron ring", "kind": "jewel", "place": "Ring", "by": "Woodworking", "depth": "hand", "in": {"p_plume": 1, "haft": 1, "lacquer": 1}, "makes": 1, "min": 10, "does": "Spirit comes back 1.5% sooner while you stand still"},
+	"c_clear": {"title": "Clear amber, set", "kind": "jewel", "place": "Necklace", "by": "Stonecraft", "depth": "maker", "in": {"clear_amber": 1, "brass": 1, "biting": 1, "silkcord": 1}, "makes": 1, "min": 30, "does": "What Osric’s lesson needs. For Paladins"},
+	"c_queen": {"title": "Queen’s amber, set", "kind": "jewel", "place": "Necklace", "by": "Alchemy", "depth": "maker", "in": {"queens_amber": 1, "biting": 1, "sinewthread": 1}, "makes": 1, "min": 30, "does": "For the Blightblade. The trainer is hidden and unwritten"}
 },
 "elsewhere": {
 	"Clothing and armour": ["woolcloth", "linen", "thread", "leather", "fur", "plates", "links", "padding", "nails", "steel", "flux", "biting", "straps", "brass", "scales", "dye", "blue", "soap", "proofing", "lacquer", "sinewthread", "rawhide", "boards", "glue"],
 	"The towns and great works": ["boards", "dressed", "lime", "lampoil", "canvas", "nails", "charcoal", "firewood", "salt", "soap", "ration", "arrows", "bandage"]
 },
-"left_out": ["Moonstone chips and shard settings: healers carry an ember and paladins amber now", "Cured hide and whetstone blanks: stages, not goods", "Rings, earrings, bracelets", "Fire arrows, slings, crossbows", "Potions that mend in a fight"]
+"left_out": ["Moonstone chips and shard settings: healers carry an ember and paladins amber now", "Cured hide and whetstone blanks: stages, not goods", "Earrings, bracelets and a second ring", "Fire arrows, slings, crossbows", "Potions that mend in a fight"]
 }

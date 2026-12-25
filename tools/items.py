@@ -29,7 +29,7 @@ WORDS = {"fish": "any fish", "meat": "venison or small game", "softpelt": "any s
 GUILDS = ["Woodworking", "Blacksmithing", "Cooking", "Stonecraft", "Alchemy", "Leatherworking", "Tailoring"]
 KINDS = [("worked", "Worked goods"), ("fire", "Light and fire"), ("food", "Food and drink"), ("mending", "Mending and Spirit"),
          ("ammo", "Arrows and darts"), ("tricks", "Venoms, pots, traps and pages"), ("care", "Care for gear"), ("tool", "Tools, lanterns and instruments"),
-         ("carry", "Carrying and keeping"), ("weapon", "Weapons"), ("charm", "Charms")]
+         ("carry", "Carrying and keeping"), ("weapon", "Weapons"), ("jewel", "Necklaces and rings")]
 
 
 def options(word):
@@ -145,7 +145,7 @@ def write():
             if m.get("rest"):
                 what += f". Then {m['rest']}"
             work = cost(k)
-            shown = "rare" if kind == "charm" else "–" if not m["in"] else f"{work:.1f}" if work < 10 else f"{work:.0f}"
+            shown = "rare" if kind == "jewel" else "–" if not m["in"] else f"{work:.1f}" if work < 10 else f"{work:.0f}"
             title_ = f"**{m['title']}**" + (" · built" if m.get("live") or k == "blunts" else "")
             place = f"{m['place']}. " if "place" in m else ""
             out.append(f"| {title_} | {who} | {what} | {m['makes']} | {shown} | {len(hands(k))} | {place}{m['does']} |")
@@ -183,7 +183,7 @@ def bags():
     for stack in (5, 10):
         need = []
         for k, m in MADE.items():
-            if m["by"] not in GUILDS or m["kind"] in ("charm",):
+            if m["by"] not in GUILDS or m["kind"] == "jewel":
                 continue
             rounds = 5 if m["kind"] in ("worked", "fire", "food", "mending", "ammo", "tricks", "care") else 1
             carried = [n * rounds for w, n in m["in"].items() if w != "glint" and not all(RAW.get(o, {}).get("load") for o in options(w))]
@@ -201,13 +201,13 @@ def percent():
     # Ranks after hours of play, a Healer in a regular three (economy.md, 0.68).
     play = [(2, 16), (10, 49), (25, 185), (50, 353), (130, 639), (260, 878), (520, 1210), (780, 1458), (1300, 1844), (2600, 2549)]
     learned = lambda ranks: 5 * 20 * (ranks / 5) * (ranks / 5 + 1)   # five skills, 40 for the first rank
-    print("| Ranks in all | Hours played | 1% more mending is | 2% | 5% | 16% |\n| ---: | ---: | --- | --- | --- | --- |")
+    print("| Ranks in all | Hours played | 1% more mending is | 2% | 3% | 16% |\n| ---: | ---: | --- | --- | --- | --- |")
     for (h0, r0), (h1, r1) in zip(play, play[1:]):
         if r1 not in (185, 353, 639, 1210, 1844):
             continue
         an_hour = (learned(r1) - learned(r0)) / (h1 - h0)
         cells = []
-        for more in (1.01, 1.02, 1.05, 1.16):
+        for more in (1.01, 1.02, 1.03, 1.16):
             n = r1 / 5
             goal = rate(n) * more
             if goal >= first + top:

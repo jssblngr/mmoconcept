@@ -18,7 +18,7 @@ This builds on the [guild map of 20 December](../crafting-and-equipment.md). Its
 | [Trade and the economy](trade.md) | Demand, money, the notice board, residents, the towns' own needs |
 | [Everything you can hold](items.md) | *25 December, proposed.* Slots, bags, a chest, where things come from, what gets used up |
 | [Weapons](weapons.md) | *25 December, proposed.* Thirteen weapons, arrows and darts, with numbers |
-| [Creatures with names](named.md) | *25 December, proposed.* Rare parts and the sixteen charms made from them |
+| [Creatures with names](named.md) | *25 December, proposed.* Rare parts, and the necklaces and rings made from them |
 | [Every item](catalogue.md) | *Generated.* 207 things with quantities and work. Newer than materials and finished goods |
 | [Guild briefs](guilds.md) | A starting point for each guild's own session, and a checklist for finishing it |
 

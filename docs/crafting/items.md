@@ -6,18 +6,18 @@
 | --- | --- |
 | **This page** | Slots, bags, the chest, how things are obtained, what gets used up, what to decide |
 | [Weapons](weapons.md) | Thirteen weapons, darts and arrows |
-| [Creatures with names](named.md) | The rare drops and the sixteen charms |
+| [Creatures with names](named.md) | The rare drops, and the eight necklaces and eight rings made from them |
 | [Every item](catalogue.md) | All 81 raw goods and 126 made things, with recipes and work. Generated and checked |
 
-This goes further than [materials](materials.md) and [finished goods](goods.md): it adds quantities, weapons in full, rare parts, charms, slots and storage. Where they disagree, this is the newer.
+This goes further than [materials](materials.md) and [finished goods](goods.md): it adds quantities, weapons in full, rare parts, necklaces and rings, slots and storage. Where they disagree, this is the newer.
 
 ## In two minutes
 
-1. **Twelve places on you,** where today there are eight. Two of the new ones hold a weapon ready, two hold a charm. No rings and no earrings.
+1. **Twelve places on you,** where today there are eight. Two of the new ones hold a weapon ready. The others are a necklace and one ring (*decided*). No earrings, no bracelets, no second ring.
 2. **Bags stay as they are:** 8, 14 and 20 spaces. One more at 26, and that's the end. Twice as many goods fit in each space.
 3. **Yes to a storage container: one sea chest,** which came off the Marigold with you. It stands in one place, and moving it means putting it on Barrow's coach.
 4. **A creature gives only what it's made of,** or what it could have swallowed, worn or hoarded. Everything else comes from a person.
-5. **Rare drops are parts, not finished things.** Your healer's amulet starts as a warm stone out of a very old mossback. 1% turned out to be exactly the right size, and two charms as many as anybody should wear. [Why](named.md#what-1-is-worth)
+5. **Rare drops are parts, not finished things.** Your healer's amulet starts as a warm stone out of a very old mossback. 1% turned out to be exactly the right size, and two such pieces as many as anybody should wear. [Why](named.md#what-1-is-worth)
 6. **Nothing you swallow mends you in a fight.** Food, tea and bandages are for afterwards. That's what keeps healers needed.
 7. **An hour out costs others 3 to 11 minutes of work** to supply. Arrows would have cost an hour, so they get picked up again.
 
@@ -30,17 +30,23 @@ This goes further than [materials](materials.md) and [finished goods](goods.md):
 | **Left hand** | A torch, an ember, a shield, or nothing | Built, without the shield |
 | **Hip** | One weapon or tool for one hand, ready | New |
 | **Back** | One long thing, ready: a bow with its quiver, a pike, a maul, a shield. Or a pouch of darts or pots | New |
-| **Neck** | One charm | New |
-| **Belt** | One charm | New |
+| **Neck** | One necklace | New. *Decided by the creator, 25 December* |
+| **Finger** | One ring | New. *Decided by the creator, 25 December* |
 | **Bag** | The satchel, or a better one | Built |
 
 **A light and an ember always have their hook** at the belt and take no place. The same for the purse, maps, a belt knife and food in your pocket for one meal.
 
 **What's too much?** Final Fantasy XI had sixteen places. I'd stop at twelve, for three reasons:
 
-- **You couldn't see it.** At the distance this game is played from, nobody would ever make out a ring. Something you can't see and can't feel is only a number.
-- **It wouldn't fit everybody.** A Frosk has webbed fingers, a Minou has other ears.
-- **Every place for 1% makes a ladder.** With sixteen of them it's 16%, more than the oldest Healer could ever learn from training.
+- **You couldn't see it.** From where this game is played, a necklace shows and a ring doesn't. One thing you can't see is a secret. Six are only numbers.
+- **It wouldn't fit everybody.** A Minou has other ears, a Frosk has webbed fingers.
+- **Every place for 1% makes a ladder.** With sixteen of them it's 16%, more than the oldest Healer could ever learn from training. [Three would already be a lot.](named.md#what-1-is-worth)
+
+**A necklace says what you are, a ring how you get by.** Healing, amber and a wolf's tooth hang at the neck. Balance, fishing and a steadier bow go on the finger. No effect exists as both, so nobody can wear the same thing twice.
+
+**Why not two rings.** The best one would soon come in pairs, and everybody would need both. A second place can be added any time, and never taken away again. If you ever want it, make it a **keepsake**: a few engraved words, a maker's name and no effect at all.
+
+**For the clothing and armour session.** Gloves go over a ring and never replace it. The Frosk could wear theirs through the webbing, as others wear an earring. A necklace has to show over a shirt and a breastplate, or nobody will know.
 
 **Why two weapons ready, and not all of them.** You choose before you leave town what sort of evening it will be. Blade and bow, blade and shield, blade and pouch, or a maul on your back and a knife for small things. It also fits [the bar of six keys](../abilities.md) as it is: 1 is the hip, 2 the light, 3 the ember, 4 the back, 5 mending yourself, 6 your art.
 
@@ -100,7 +106,7 @@ This goes further than [materials](materials.md) and [finished goods](goods.md):
 | Seal oil | Lamp oil |
 | Toad gland | The first venom |
 | Wisplight | Blue dye, as you decided. Very rare since 0.71, so blue will be too |
-| Queen's amber | The Blightblade's charm |
+| Queen's amber | The Blightblade's necklace |
 
 **Marmots drop nothing today.** They'd give the best fat.
 
@@ -165,19 +171,20 @@ In minutes of work by others. [The aim](trade.md#a-first-budget) was ten at most
 | **First evening** | The dagger, a torch, a satchel of 8 | The short sword off the rack |
 | **First week** | A sword, a borrowed bow or rod, bandages | A canvas pack |
 | **First month** | A longsword or a stave with somebody's name on it, a lantern | Something of their own style: spear, bow, dirk |
-| **First half-year** | Both weapon places filled, a first charm, a craft at Hand | The other charm. The amber, for a Paladin |
-| **After years** | Three or four charms to choose from, the longbow, a bound chest full of odd things | Whatever they gave away and miss |
+| **First half-year** | Both weapon places filled, a first ring or necklace, a craft at Hand | The other one. The amber, for a Paladin |
+| **After years** | Three or four rings and necklaces to choose from, the longbow, a bound chest full of odd things | Whatever they gave away and miss |
 
 Nothing on this list replaces what came before. The dagger is still at the hip of somebody with 2,000 ranks, if they like daggers.
 
 ## To decide
 
+*Decided on 25 December: a necklace and one ring, in place of the two charms I had first (neck and belt).*
+
 | | Question | I'd say |
 | --- | --- | --- |
-| 1 | **Two charms, and that's all for ever?** | Yes. It's the one number here that can't be raised later without starting a ladder |
-| 2 | **Only two weapons ready,** a third with a pause? | Yes. If it feels tight, make the pause shorter, don't add a place |
-| 3 | **One chest in one place,** moved by coach? | Yes, and watch whether people make a traveller to store things |
-| 4 | **May charms and parts be sold?** | Yes. [For and against](named.md#to-decide) |
+| 1 | **Only two weapons ready,** a third with a pause? | Yes. If it feels tight, make the pause shorter, don't add a place |
+| 2 | **One chest in one place,** moved by coach? | Yes, and watch whether people make a traveller to store things |
+| 3 | **May the rare parts, and what is made from them, be sold?** | Yes. [For and against](named.md#to-decide) |
 
 ## What I would challenge
 
@@ -191,7 +198,7 @@ Nothing on this list replaces what came before. The dagger is still at the hip o
 | --- | --- | --- |
 | **Ten to a space** | Tiny | One number, and a test |
 | **Hip and back** | Middling | The bar already changes what's in hand. New: more than one weapon exists at all, and the picture shows it hanging there |
-| **Neck and belt** | Small | Two more places like the mantle's, and one factor each |
+| **Neck and finger** | Small | Two more places like the mantle's, and one factor each |
 | **The chest** | Middling | A second bag that's saved with you, a window beside it, and a place it stands. *Moving it by coach can come later* |
 | **Food at a fire** | Small | Bandages already do nearly this |
 
