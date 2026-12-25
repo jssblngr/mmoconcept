@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.68 · Healers give of themselves.** A new Healer begins with little, and Ena has one new lesson to begin with. When Spirit runs out, a Healer can let go, press again, and go on with their own Health. You will hear it.
 
+**0.67.1 · Pip, on toast.** Pip has something new to say about the eggs, and small things were put right.
+
 **0.67 · Faces in the village.** Everybody in the world has a new face of their own, and no two are alike. Tarn sends newcomers to see the mayor. The road from Pebblewick to Fort Rostock is wide and clear.
 
 **0.66 · Gawky and the bar.** A loading screen with a face on it, and you sign in beside him. What the hive needs is made ready while the bar runs, so that walking in no longer stops the game.

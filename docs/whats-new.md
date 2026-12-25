@@ -17,6 +17,12 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Healers you already have** keep everything. Your ranks in Spirit and Flow have become Kindling, for exactly what they cost you, and unfinished lessons go on. Your Spirit bar holds less than before and fills much faster.
 - **Host and players update together.** Once 0.68 has saved a traveler, older versions can’t open them.
 
+## 0.67.1 · Pip, on toast · 25 December 2026
+
+- **Pip has something new to say about the eggs.** It has to do with breakfast, and with cheese.
+- **Small things were put right.**
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.67 · Faces in the village · 24 December 2026
 
 ![Chum on his keg at the end of the pier](art/looks/npcs/chum.jpg)

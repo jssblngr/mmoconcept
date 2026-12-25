@@ -1406,7 +1406,11 @@ It never lit the ground, because it is laid over the picture. What was too brigh
 
 **Guessed:** how plain the rocks are, a minute of standing still, nine metres, and how strong the light is. **Not tested:** the frame rate. The ripples on the ground are the thing to watch, because they are worked out for each point of the screen near whoever has the light.
 
-**Nothing was tried on a Mac.** Nobody has walked there with a mouse.
+**Nothing was tried on a Mac** before it went to `main`.
+
+**The first try on a Mac, 24 December.** The creator walked over and talked to Pip. In the pool nothing happened, though they knew the secret. The rules worked as written, but three things kept them from showing anything: an ember still in the hand, a place at the rim that was wet and didn’t count, and dusk that looks like night. Since then the whole water counts, it begins when it is really dark, it takes 40 seconds instead of 60, and with a light in the way the eggs come up part of the way and shrink back. `tests/moonlight.gd` checks each of those, and plays it once as a player does, with every step of the solo game: a Healer at the rim at half past eight, ember in hand, who puts it away with its key. At first the eggs came up to a third. In a render beside a torch that could hardly be seen, so it is two thirds.
+
+**The second try, the same evening:** “I do see the stones glow, but my character certainly doesn’t.” The blue came after 34 seconds, when nothing had been new for a while. Now it begins after six and rises with the eggs. It was judged by pictures of real play, five seconds apart at play zoom ([them](art/moonlight/climbing.jpg), and `play` in `tests/moonlight_views.gd`): is there something new on the traveller in each? In the first round there wasn’t, because the blue was too weak to be seen, and passed the head at 35 seconds. Now it is stronger while it climbs, and reaches the head at the end. A halfling stands deeper in the water, and saw nothing on themselves for fifteen seconds; so it begins at the water, however tall somebody is.
 
 **Joined to `main` on top of 0.63.0 and the bar,** with [where you have walked](#a-wisps-speed-and-where-you-have-walked): 28 runs of the way and the pool, then 13 with the walks as well, 0 failures on Linux.
 

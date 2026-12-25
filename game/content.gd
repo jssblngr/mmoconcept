@@ -937,19 +937,20 @@ static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Di
 	var known := section(residents,"residents")
 	var places := section(names,"places")
 	var pool: Dictionary = c.group(source,"pool","the file")
-	c.only(pool,["keeper","beside","reach","near","waits","brightens","spoils","given","scolds"],"pool")
+	c.only(pool,["keeper","beside","reach","near","dark","waits","climbs","spoils","given","scolds"],"pool")
 	var out := {"pool":{"keeper":c.text(pool,"keeper","pool"),"beside":[0.0,0.0]},"gift":{}}
 	if residents is Dictionary and not known.has(out.pool.keeper):
 		c.say('pool: there is no resident "%s" in residents.json.%s' % [out.pool.keeper,c.guess(out.pool.keeper,known.keys())])
 	var beside := c.numbers(pool,"beside",2,"pool")
 	if beside:
 		out.pool.beside = beside
-	for key in ["reach","near","waits","brightens","spoils"]:
+	for key in ["reach","near","waits","climbs","spoils"]:
 		out.pool[key] = c.number(pool,key,"pool",.1)
+	out.pool["dark"] = c.number(pool,"dark","pool",.01,1)
 	for key in ["given","scolds"]:
 		out.pool[key] = c.fill(c.text(pool,key,"pool"),places,"pool")
-	if out.pool.brightens>=out.pool.waits:
-		c.say('pool: "brightens" should be less than "waits": the blue has to climb as well.')
+	if out.pool.climbs>=out.pool.waits:
+		c.say('pool: "climbs" should be less than "waits": the blue needs time to climb.')
 	if out.pool.near<out.pool.spoils+4:
 		c.say('pool: "near" should be at least four metres more than "spoils", or somebody running up with a torch is seen too late.')
 	var way: Dictionary = c.group(source,"way","the file")
