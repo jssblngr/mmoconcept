@@ -13,7 +13,7 @@ This goes further than [materials](materials.md) and [finished goods](goods.md):
 
 ## In two minutes
 
-1. **Twelve places on you,** where today there are eight. Two of the new ones hold a weapon ready. The others are a necklace and one ring (*decided*). No earrings, no bracelets, no second ring.
+1. **Twelve places on you,** where today there are eight. Two of the new ones hold a weapon ready, the others are a necklace and one ring (*all four decided*). No earrings, no bracelets, no second ring.
 2. **Bags stay as they are:** 8, 14 and 20 spaces. One more at 26, and that's the end. Twice as many goods fit in each space.
 3. **Yes to a storage container: one sea chest,** which came off the Marigold with you. It stands in one place, and moving it means putting it on Barrow's coach.
 4. **A creature gives only what it's made of,** or what it could have swallowed, worn or hoarded. Everything else comes from a person.
@@ -28,8 +28,8 @@ This goes further than [materials](materials.md) and [finished goods](goods.md):
 | **Head, shirt, pants, boots, mantle** | Five places | Built. The clothing and armour sessions' |
 | **Right hand** | What you strike with, or a torch | Built |
 | **Left hand** | A torch, an ember, a shield, or nothing | Built, without the shield |
-| **Hip** | One weapon or tool for one hand, ready | New |
-| **Back** | One long thing, ready: a bow with its quiver, a pike, a maul, a shield. Or a pouch of darts or pots | New |
+| **Hip** | One weapon or tool for one hand, ready | New. *Decided by the creator, 25 December* |
+| **Back** | One long thing, ready: a bow with its quiver, a pike, a maul, a shield. Or a pouch of darts or pots | New. *Decided by the creator, 25 December* |
 | **Neck** | One necklace | New. *Decided by the creator, 25 December* |
 | **Finger** | One ring | New. *Decided by the creator, 25 December* |
 | **Bag** | The satchel, or a better one | Built |
@@ -50,7 +50,7 @@ This goes further than [materials](materials.md) and [finished goods](goods.md):
 
 **Why two weapons ready, and not all of them.** You choose before you leave town what sort of evening it will be. Blade and bow, blade and shield, blade and pouch, or a maul on your back and a knife for small things. It also fits [the bar of six keys](../abilities.md) as it is: 1 is the hip, 2 the light, 3 the ember, 4 the back, 5 mending yourself, 6 your art.
 
-**A third weapon** can go in the satchel: two spaces for a short one, four for a long one. You need a quiet moment to change.
+**A third weapon** can go in the satchel: two spaces for a short one, four for a long one. You need a quiet moment to change. If that ever feels tight, make the moment shorter. Don't add a place.
 
 **A torch costs a hand,** and a bow, a maul and a pike take both. So at night a heavy fighter needs a friend with a light, or a lantern at the belt. That makes the lantern the first thing many people will want from a maker.
 
@@ -178,12 +178,11 @@ Nothing on this list replaces what came before. The dagger is still at the hip o
 
 ## To decide
 
-*Decided by the creator on 25 December:* a necklace and one ring, in place of the two charms I had first (neck and belt). Rare parts, and what is made from them, can be sold. And Fort Rostock gets [an auction house](trade.md#the-auction-house) at some point.
+*Decided by the creator on 25 December:* a necklace and one ring, in place of the two charms I had first (neck and belt). Two weapons ready, and a third in the satchel that needs a quiet moment. Rare parts, and what is made from them, can be sold. And Fort Rostock gets [an auction house](trade.md#the-auction-house) at some point.
 
 | | Question | I'd say |
 | --- | --- | --- |
-| 1 | **Only two weapons ready,** a third with a pause? | Yes. If it feels tight, make the pause shorter, don't add a place |
-| 2 | **One chest in one place,** moved by coach? | Yes, and watch whether people make a traveller to store things |
+| 1 | **One chest in one place,** moved by coach? | Yes, and watch whether people make a traveller to store things |
 
 ## What I would challenge
 
