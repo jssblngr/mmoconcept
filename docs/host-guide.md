@@ -35,7 +35,7 @@ Home hosting is worth knowing about, but it is fragile:
 [1] docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/ (prices change; check before buying)
 [2] docs.oracle.com/iaas/Content/FreeTier/resourceref.htm
 
-**How big a computer.** The server uses one processor core, however many there are, so a fast core matters and more cores don't. It needs about 400 MB of memory. On a slow 2.1 GHz cloud core, 50 people in one crowd or 60 spread about ran at full speed, and 80 were too many ([measurements](playtesting.md#room-for-more-people)). Each player receives about 15 to 20 kB a second when people are spread about, and about 100 kB a second in a crowd of 50.
+**How big a computer.** The server uses one processor core, however many there are, so a fast core matters and more cores don't. It needs about 550 MB of memory since 0.77, which has twice the creatures. On a slow 2.1 GHz cloud core, 50 people in one crowd or 60 spread about ran at full speed, and 80 were too many ([measurements](playtesting.md#room-for-more-people)). Each player receives about 15 to 20 kB a second when people are spread about, and about 100 kB a second in a crowd of 50.
 
 `status` shows how hard it is working, over the last ten seconds:
 
@@ -309,7 +309,7 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.77.0 build uses protocol 67 and still traveler archive 23, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.76 refuses a traveler who carries one of the four new things creatures leave behind. The land is as it was, with nearly twice as many creatures on it. In our tests the server needed about 50 MB more memory for them and about as much time as before. Nothing needs setting up.
+The 0.77.0 build uses protocol 67 and still traveler archive 23, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.76 refuses a traveler who carries one of the four new things creatures leave behind. The land is as it was, with nearly twice as many creatures on it. In our tests the server needed about 130 MB more memory for them, and about 5% more of its processor with sixty people on. Nothing needs setting up.
 
 The 0.76.1 build still uses protocol 66 and traveler archive 23, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
 

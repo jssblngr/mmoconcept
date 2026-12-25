@@ -2557,7 +2557,11 @@ New suites, all without a display, from `game/`, each with `XDG_DATA_HOME=$(mkte
 
 **Joined with 0.76.0, as 0.77.0: 0 failures** in the seven core suites, accounts, sharing, select, `life.sh`, `coach.sh`, `shared.sh`, `online.sh`, `chest.sh`, `wisp.sh`, and in tempers, danger, creatures, wild, fauna_art, wire, content, chunking, coach, toll, archery, weapons, named, draw, blows, care, elusive, ember, wisp, night, chat, bar, hive, hive_fights, group, raising, balance, pace, atlas, tiles, walks, ways, roads, roofs, landmarks, leaks, folk, crowd, giving, needs, teachers, training, untraining, tavern, voyage, water, weather, climb, delivery, smooth, workshop, felling, forge, fishing, chest and two dozen smaller ones. The seven, `life.sh` and `shared.sh` also passed on the untouched copy before.
 
-**Fail here and on the untouched copy alike,** one or more checks each, and were left alone: `walls`, `relief`, `hands` and `expedition`. In `expedition` the two walkers now get further and are killed on the way. `west` fails there by the hundred and was not run here.
+**Again with 0.76.1 joined in, before it went to `main`:** 0 failures in the seven core suites, tempers, danger, creatures, wild, wire, content, chunking, coach, toll, archery, weapons, named, hands, blows, care, elusive, ember, wisp, hive, raising, needs, group, chest, night, bar, crowd, earth, kindling, training, accounts, sharing and select, and in `life.sh`, `shared.sh`, `online.sh`, `coach.sh`, `chest.sh` and `wisp.sh`.
+
+**Sixty people at once,** `throng.sh` run from the editor, twice each with 0.76.1 and with this, in turn: 15.5 and 16.9 ms a tick before, 16.9 and 17.3 now. Nobody was cut off. The server held 462 MB before and 595 MB now. An exported server was not measured.
+
+**Fail here and on the untouched copy alike,** one or more checks each, and were left alone: `walls`, `relief` and `expedition`. (`hands` failed too, and 0.76.1 has put it right.) In `expedition` the two walkers now get further and are killed on the way. `west` fails there by the hundred and was not run here.
 
 **`system` fails one check since 0.76,** not from this change: **Z**, which tries the weapons in solo play, is not on the Keys page.
 
