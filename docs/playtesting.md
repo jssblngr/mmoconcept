@@ -2832,3 +2832,17 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **Not run,** because they need a screen or arguments: `characters`, `common`, `roles` and `purse`. `respawn` says nothing within five minutes, on `main` either.
 
 **Needs the Mac.** Whether the game with 30, 60 and 100 others runs smoothly, and how they look: double-click **Crowd Kettlewick.command**. `sh tools/throng.sh` needs Linux.
+
+## 0.83 · The short sword
+
+**Change.** A second weapon, two sellers and two prices, and changing between weapons. [Status and Mac route](project-status.md#083--the-short-sword-and-its-price--25-december).
+
+**`tests/weapons.gd` has more in it** (8 s): both sellers and a third who has none, one glint short, bought twice, what is in the other hand, the bow, the save, spoilt records, what a client may ask for, what others are told in both kinds of message, and **1** and the page.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** Joined with 0.81.0, 0 failures in the seven core suites, weapons, wire, content, chunking, picture, chest, needs, night, halfway, accounts, sharing, select, voyage, archery, blows, bar, satchel, kindling, teachers, untraining, named, system, identity, leaning, hands, coach, `life.sh`, `shared.sh` and `online.sh`. After the sword moved from Bram to Linnet only weapons, needs, content, archery, teachers, satchel, chunking and voyage were run again. **Again with 0.82.0, the peoples, joined in:** 0 failures in the seven core suites, weapons, born, wire, content, chunking, picture, chest, needs, night, halfway, accounts, sharing, select, splash, identity, voyage, archery, bar, satchel, system, kindling, untraining, named, `life.sh`, `shared.sh` and `online.sh`. The seeded replay still ends without a mismatch.
+
+**Expectations changed on purpose.** Protocol 72, archive 26. The view has one more word, `arms`. No message has grown: which weapon somebody carries sits in bits that were free, with room for eight.
+
+**Looked at:** both shops, the page and each weapon from ready to struck, at 1280 × 720. **Changed after looking:** the seller's answer about the price can be on a second page, so it is also said to whoever can't pay. **Changed after testing:** Bram had it at first, and his window ran over (`tests/needs.gd`). Linnet has it now.
+
+**Needs the Mac.** Whether **1** again is found without being told, and whether the sword feels worth its price.

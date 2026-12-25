@@ -1513,7 +1513,7 @@ They are gone from today's files. The Git history still has them.
 
 **Creator direction.** "Start a sub session to begin developing the weapons named in the spec", and "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec."
 
-**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **The plain short sword costs 40 glints,** the creator's answer the same day. [What a newcomer earns](crafting/weapons.md#what-a-bought-one-costs). Hob's rough axe and stave have no price yet.
+**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **The plain short sword costs 40 glints at Fort Rostock and 100 in Pebblewick,** the creator's own idea, "due to supply/demand/travelling". Built in 0.83. [What a newcomer earns](crafting/weapons.md#what-a-bought-one-costs). Hob's rough axe and stave have no price yet.
 
 **Chosen for the experiment, not yet by the creator.**
 - **Whoever landed before 0.76 gets a sword in place of the dagger in their hand.** That dagger struck as a sword does. A real one would have halved their blows, and nobody is to lose anything.
@@ -1522,6 +1522,13 @@ They are gone from today's files. The Git history still has them.
 - **An arrow costs what it always did,** whatever hangs at the hip. Bram's hilt no longer makes a shot dearer.
 - **The arms are moved in code** for the dagger and the maul, as for the torch and the bow. Nothing is fitted to a body, so the new bodies can come in underneath.
 - **A maul is lent by a key in solo play only,** and never saved. The server has no message for it.
+
+**With the shop, 0.83, not yet by the creator.**
+- **What a people is born with counts towards lifting a weapon,** as the class session had it. A Knott takes up a maul sooner. The short sword asks for nothing.
+- **Linnet sells it in Pebblewick,** in the Fighters' Yard. Bram was the first choice, but his window is full. She says it comes from Fort Rostock and is cheaper there, and doesn't say that anybody there makes them: newcomers aren't to hear of makers yet.
+- **Petra sells it at the fort.** Her price doesn't rise when Barrow lies on the road. Hers is made there.
+- **Weapons hang ready and take no room.** 1 again takes the other.
+- **What is sold is taken in hand at once.**
 
 ## 25 December · More people at once
 

@@ -196,7 +196,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"needs": return build_needs(c,source,raw("residents",sources),raw("names",sources))
 		"ember": return build_ember(c,source,raw("residents",sources),raw("names",sources))
 		"wisp": return build_wisp(c,source)
-		"weapons": return build_weapons(c,source,raw("teachers",sources),raw("creatures",sources))
+		"weapons": return build_weapons(c,source,raw("teachers",sources),raw("creatures",sources),raw("residents",sources))
 		"classes": return build_classes(c,source,raw("residents",sources),raw("teachers",sources))
 		"earth": return build_earth(c,source,raw("residents",sources))
 		"named": return build_named(c,source,raw("residents",sources),raw("items",sources),raw("creatures",sources))
@@ -1547,7 +1547,7 @@ static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 
 # Going to ground, and what it costs (earth.gd).
 # What is held to fight with (weapons.gd). How a weapon moves is code (moves.gd).
-static func build_weapons(c: Checker,source: Dictionary,teachers,creatures) -> Dictionary:
+static func build_weapons(c: Checker,source: Dictionary,teachers,creatures,residents) -> Dictionary:
 	c.only(source,["about","changing","clumsy","covers","weapons"],"the file")
 	var out := {"changing":c.number(source,"changing","the file",0.0,5.0),"clumsy":{},"covers":{},"weapons":{}}
 	var clumsy: Dictionary = c.group(source,"clumsy","the file")
@@ -1564,7 +1564,7 @@ static func build_weapons(c: Checker,source: Dictionary,teachers,creatures) -> D
 			if creatures is Dictionary and not section(creatures,"creatures").has(id):
 				c.say('covers, %s: there is no creature "%s" in creatures.json.' % [cover,id])
 	var all: Dictionary = c.group(source,"weapons","the file")
-	for id in ["Sword","Dagger"]:
+	for id in ["Sword","Dagger","Short"]:
 		if not all.has(id):
 			c.say('weapons: "%s" is missing, and saves say it.' % id)
 	for id in all:
@@ -1573,13 +1573,30 @@ static func build_weapons(c: Checker,source: Dictionary,teachers,creatures) -> D
 			c.say("%s should be a group in { }." % where)
 			continue
 		var w: Dictionary = all[id]
-		c.only(w,["title","picture","hands","blow","every","balance","lands","commits","asks","better_on","note","taken","badly","refused"],where)
-		var one := {"hands":c.whole(w,"hands",where,1),"commits":w.get("commits",false)==true,"asks":{},"better_on":{},"badly":"","refused":""}
+		c.only(w,["title","picture","hands","blow","every","balance","lands","commits","asks","better_on","note","taken","badly","refused","ready","beside","sold"],where)
+		var one := {"hands":c.whole(w,"hands",where,1),"commits":w.get("commits",false)==true,"asks":{},"better_on":{},"beside":{},"sold":{},"badly":"","refused":""}
 		if one.hands>2:
 			c.say('%s: "hands" should be 1 or 2.' % where)
 		const RANGE := {"blow":[.05,5.0],"every":[.2,5.0],"balance":[0.0,100.0],"lands":[.02,1.0]}
 		for key in RANGE:
 			one[key] = c.number(w,key,where,RANGE[key][0],RANGE[key][1])
+		one["ready"] = c.number(w,"ready",where,0.0,5.0) if w.has("ready") else out.changing
+		var beside: Dictionary = c.group(w,"beside",where) if w.has("beside") else {}
+		for other in beside:
+			if not all.has(other):
+				c.say('%s, beside: there is no weapon "%s".' % [where,other])
+			one.beside[other] = c.text(beside,other,where+" beside")
+		var sold: Dictionary = c.group(w,"sold",where) if w.has("sold") else {}
+		for who in sold:
+			var stall := "%s, sold by %s" % [where,who]
+			if residents is Dictionary and not section(residents,"residents").has(who):
+				c.say('%s: there is no such resident in residents.json.' % stall)
+			var terms: Dictionary = c.group(sold,who,where+" sold")
+			c.only(terms,["price","thanks","short"],stall)
+			one.sold[who] = {"price":c.whole(terms,"price",stall,1),"thanks":c.text(terms,"thanks",stall),"short":c.text(terms,"short",stall)}
+			for key in ["thanks","short"]:
+				if digits.search(one.sold[who][key]):
+					c.say('%s: "%s" should not show numbers.' % [stall,key])
 		if one.lands>=one.every:
 			c.say('%s: a blow has to get there before the next swing.' % where)
 		var asks: Dictionary = c.group(w,"asks",where) if w.has("asks") else {}
@@ -1939,7 +1956,7 @@ static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: 
 	if source.get("bags") is Dictionary and not built.has(out.first_bag):
 		c.say('first_bag: there is no bag with the id "%s".%s' % [out.first_bag,c.guess(out.first_bag,built.keys())])
 	out["bags"] = built
-	# 0.83: rods to fish with, better than the one Tarn lends (angling.gd).
+	# 0.84: rods to fish with, better than the one Tarn lends (angling.gd).
 	var rods: Dictionary = c.group(source,"rods","the file") if source.has("rods") else {}
 	out["rods"] = {}
 	for id in rods:

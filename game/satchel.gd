@@ -303,6 +303,7 @@ func act(pair: Array):
 		"stone": request_stone.emit()
 		"over": coast.bar.start_over()
 		"hold": request_hold.emit(pair[0])
+		"arm": coast.take_arm(pair[0])
 		"page": open(pair[0])
 		"turn": actor.rotation.y += float(pair[0])
 		"more": bag_page = (bag_page+1)%page_count()
@@ -504,6 +505,10 @@ func draw_hand(y: float) -> Array:
 		heavy = heavy and arm.hands==1
 		choices.append(["sword",book.worn.Right=="",["","hold"],arm.title+(", heavy hilt" if heavy else ""),
 			"Opens with a heavy blow. Every swing costs more Balance." if heavy else arm.note+(" Bram lends a heavier hilt." if arm.hands==1 else "")])
+		for id in book.arms:
+			if id!=book.wielded():
+				var more: Dictionary = book.Weapons.of(id)
+				choices.append(["arm:"+more.picture,false,[id,"arm"],more.title,more.note])
 	else:
 		var stowed: bool = healer and not book.stone
 		choices.append(["close",book.worn.Left=="" and not book.stone,["","stone" if book.stone else "hold"],"Empty hand",
@@ -526,6 +531,7 @@ func draw_hand(y: float) -> Array:
 			"sword": glyph(book.Weapons.of(book.wielded()).picture,rect.get_center(),32,STEEL)
 			"stone": glyph("stone",rect.get_center(),32,MUTED if book.dark else EMBER)
 			"close": glyph("close",rect.get_center(),16,MUTED)
+			_ when c[0].begins_with("arm:"): glyph(c[0].trim_prefix("arm:"),rect.get_center(),32,STEEL)
 			_: icon(c[0],rect.get_center(),32)
 		if under or (c[1] and not told[0]):
 			told = [c[3],c[4]]

@@ -119,6 +119,7 @@ The same pages open from the buttons at the lower right. Only one is open at a t
 The six places at the bottom of the screen are on the keys 1 to 6. Press one for what you want in your hand, and again to put it away. Whatever is in the way goes away by itself.
 
 - **Which hand.** The sword is always in the right, a Healer's ember in the left, and a bow takes both. A torch goes in the left, or in the right if an ember has the left. Your sword is put away then. Shift and the number put it in the other hand.
+- **Your other weapon.** Once you have two, press the number of the one in your hand again. It takes a moment.
 - **What you hold is lit,** with an L or an R for the hand.
 - **To change it,** press A. Drag something to the bar, or point at it and press a number. Drag it off to clear a place. The two small torches, L and R, are for one hand only.
 - **In a conversation** the numbers choose an answer, and the bar is away.

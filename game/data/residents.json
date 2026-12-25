@@ -6,6 +6,7 @@
 			"look": {"body": "elf_f", "face": 5, "tone": 6, "ornament": 7, "cloth": {"outer": "496133", "under": "ac8c65", "third": "463b29"}},
 			"hello": "Mind your feet, that’s where Gerald lands. Gerald’s an arrow. I name them all, so none is ever lost, only late. Would you like to borrow a bow? Anybody may. The straw doesn’t mind who you are.",
 			"topics": {
+				"Why’s the sword so dear?": "She came a long way. Out of Fort Rostock, over the toll and past everything that lives between here and there. Somebody has to be paid for each of those. It’s less than half that where she comes from. Getting there is the rest of the price, and I wouldn’t try it alone yet.",
 				"May I borrow a bow?": "There. Bow, and a full quiver. Hold the right mouse button, or Space, and you’ll turn your back on the cursor, as if you were pulling the string toward it. Pull further for a longer shot. Wait for the bright line to grow, then let go. Q puts the bow away and takes it up again.",
 				"May I have more arrows?": "Always. They come home by themselves in the end, you know. Say hello and I’ll fill your quiver, every time. No charge. I’d only spend it on geese.",
 				"How do I hit the straw?": "When a ring lights up round its feet, your arrow would find it. Let go then. The near one wants a small pull. The far one wants everything your arms have, and patience. Learn where the cursor was, and you’ll do it again.",

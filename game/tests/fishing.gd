@@ -450,7 +450,7 @@ func kept():
 	back.bind(Encounter.new(Motion.new(),false))
 	check(back.restore(path) and back.craft(Angling.CRAFT)==1234 and Angling.rod(back)=="ash_rod","and read again")
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-	check(d.version==26.0,"archive 26")
+	check(d.version==27.0,"archive 27")
 	for spoilt in [null,5,"x",{"fishing":-4},{"fishing":"many"},{"fishing":[1]},{"fishing":1e99}]:
 		var bad := d.duplicate(true)
 		bad.crafts = spoilt
@@ -458,14 +458,14 @@ func kept():
 		var other := Wardrobe.new()
 		other.bind(Encounter.new(Motion.new(),false))
 		check(other.restore(path) and other.craft(Angling.CRAFT)>=0 and other.craft(Angling.CRAFT)<=Wardrobe.MOST_CRAFT and other.glints==5,"a spoiled craft never loses the traveller: %s" % [spoilt])
-	# Somebody saved by 0.82.
+	# Somebody saved by 0.83.
 	d.erase("crafts")
-	d.version = 25
+	d.version = 26
 	d.visits = [Fishing.ROD]
 	FileAccess.open(path,FileAccess.WRITE).store_string(JSON.stringify(d))
 	var older := Wardrobe.new()
 	older.bind(Encounter.new(Motion.new(),false))
-	check(older.restore(path) and older.crafts.is_empty() and Angling.has_rod(older),"whoever fished before 0.83 has the rod and everything to learn")
+	check(older.restore(path) and older.crafts.is_empty() and Angling.has_rod(older),"whoever fished before 0.84 has the rod and everything to learn")
 
 # What is sent, and how much of it.
 func wire():

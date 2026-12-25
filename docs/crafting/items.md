@@ -169,7 +169,7 @@ In minutes of work by others. [The aim](trade.md#a-first-budget) was ten at most
 
 | | Has | Wants next |
 | --- | --- | --- |
-| **First evening** | The dagger, a torch, a satchel of 8 | The short sword off the rack |
+| **First evening** | The dagger, a torch, a satchel of 8 | The short sword, when there are glints enough |
 | **First week** | A sword, a borrowed bow or rod, bandages | A canvas pack |
 | **First month** | A longsword or a stave with somebody's name on it, a lantern | Something of their own style: spear, bow, dirk |
 | **First half-year** | Both weapon places filled, a first ring or necklace, a craft at Hand | The other one. The amber, for a Paladin |

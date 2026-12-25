@@ -256,6 +256,8 @@ func groups() -> Array:
 	for key in Wardrobe.RODS:
 		if Wardrobe.RODS[key].seller==speaker:
 			wares.append(row("ware",key,Wardrobe.RODS[key].title))
+	for key in Wardrobe.Weapons.sold_by(speaker):
+		wares.append(row("ware",key,Wardrobe.Weapons.of(key).title))
 	for key in Wardrobe.STOCK.get(speaker,{}):
 		wares.append(row("ware",key,Wardrobe.ITEMS[key].title))
 	for key in Wardrobe.BAGS:
@@ -448,8 +450,9 @@ func ware(r: Dictionary,rect: Rect2):
 	var sack: bool = Wardrobe.BAGS.has(r.key)
 	var chart: bool = Wardrobe.CHARTS.has(r.key)
 	var rod: bool = Wardrobe.RODS.has(r.key)
-	var thing: Dictionary = Wardrobe.RODS[r.key] if rod else Wardrobe.CHARTS[r.key] if chart else Wardrobe.BAGS[r.key] if sack else Wardrobe.ITEMS[r.key]
-	var price: int = thing.price if sack or chart or rod else Wardrobe.STOCK[speaker][r.key]+dearer
+	var arm: bool = r.key in Wardrobe.Weapons.sold_by(speaker)
+	var thing: Dictionary = Wardrobe.Weapons.of(r.key) if arm else Wardrobe.RODS[r.key] if rod else Wardrobe.CHARTS[r.key] if chart else Wardrobe.BAGS[r.key] if sack else Wardrobe.ITEMS[r.key]
+	var price: int = thing.sold[speaker].price if arm else thing.price if sack or chart or rod else Wardrobe.STOCK[speaker][r.key]+dearer
 	var refused := ""
 	var note: String = thing.note
 	if sack:
@@ -457,6 +460,11 @@ func ware(r: Dictionary,rect: Rect2):
 			refused = "Yours"
 		for item in thing.needs:
 			note = "Also %d %s. You have %d." % [thing.needs[item],Wardrobe.ITEMS[item].title.to_lower(),book.bag.get(item,0)]
+	elif arm:
+		refused = "Owned" if r.key in book.arms else ""
+		for other in thing.beside:
+			if other in book.arms:
+				note = thing.beside[other]
 	elif chart:
 		refused = "Owned" if book.has_chart(r.key) else ""
 	elif rod:
@@ -471,6 +479,8 @@ func ware(r: Dictionary,rect: Rect2):
 	frame(spot,DARK,Color("5d5637"))
 	if chart:
 		glyph("map",spot.get_center(),27,Color(Color(thing.color).lightened(.35),.5 if refused else 1.0))
+	elif arm:
+		glyph(thing.picture,spot.get_center(),27,Color(Color("d8d4c4"),.5 if refused else 1.0))
 	else:
 		icon(r.key,spot.get_center(),29,.5 if refused else 1.0)
 	words(r.label,rect.position+Vector2(74,20),240,16,MUTED if refused else PAPER)
