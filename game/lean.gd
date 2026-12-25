@@ -7,9 +7,13 @@ extends RefCounted
 # only when the book is their own (here).
 # It is for looking at. No lesson, price, blow or ember depends on it. Where the
 # lessons stand is in teachers.json (places).
+# Not to be joined with leaning() in training.gd: that has two sides, counts ranks
+# and decides how bright an ember burns. This has three, counts hours and decides
+# nothing.
 
 const Content = preload("res://content.gd")
 const Training = preload("res://training.gd")
+const Moonlight = preload("res://moonlight.gd")
 const MIDDLE := Vector3(1/3.0,1/3.0,1/3.0)
 const WAYS := ["Earth","Sun","Moon"]
 const MARK := "class "          # in book.visits, before the class's id
@@ -35,10 +39,17 @@ static func exact(lessons: Dictionary) -> Vector3:
 			weight += lessons[skill]
 	return sum/weight
 
-# The same on one of a few steps, so that it can't be read as a sum.
+# The same on the nearest of a few steps, so that it can't be read as a sum. The
+# three have to add up, so whichever was rounded most gives way. On a tie the Moon
+# loses: nobody may seem to be drawn into the fog by a rounding.
 static func spot(lessons: Dictionary) -> Vector3:
 	var off: Vector3 = (exact(lessons)-MIDDLE)*DATA.steps
-	var at: Vector3 = MIDDLE+Vector3(roundf(off.x),roundf(off.y),-roundf(off.x)-roundf(off.y))/DATA.steps
+	var to := off.round()
+	var over := signf(roundf(to.x+to.y+to.z))
+	if over:
+		var by := (to-off)*over+Vector3(0,0,.001*over)
+		to[by.max_axis_index()] -= over
+	var at: Vector3 = MIDDLE+to/DATA.steps
 	at = at.max(Vector3.ZERO)
 	return at/(at.x+at.y+at.z)
 
@@ -52,6 +63,13 @@ static func way(at: Vector3) -> Array:
 	if out<DATA.near:
 		return ["middle",0]
 	return [WAYS[[at.x,at.y,at.z].find(most)],1 if out>=DATA.far else 0]
+
+# How far the fog has thinned, 0 to 1: a little with each lesson from Pip, less each
+# time, and never all of it. Nothing on the page says so or why. Whoever has been
+# lent the light for a try (coast.gd, Shift+F3) sees what comes with it.
+static func clear(book) -> float:
+	var ranks: float = maxf(Moonlight.ranks(book),Moonlight.OWN.from if Moonlight.lent else 0)
+	return DATA.fog.most*ranks/(ranks+DATA.fog.half)
 
 static func begun(lessons: Dictionary) -> bool:
 	return lessons.values().any(func(xp): return xp>0)

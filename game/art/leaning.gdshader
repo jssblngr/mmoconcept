@@ -11,6 +11,7 @@ uniform vec4 green : source_color;
 uniform vec4 gold : source_color;
 uniform vec4 night : source_color;
 uniform vec4 mist : source_color;
+uniform float clear = 0.;                 // how much the fog has thinned (lean.gd)
 
 float speck(vec2 p) {
 	p = fract(p * vec2(.1031, .1030));
@@ -47,6 +48,9 @@ void fragment() {
 	thick *= smoothstep(-26., 10., edge + (wisps - .5) * 22.);
 	thick *= smoothstep(13., 44., distance(p, moon));
 	thick *= mix(.66, .97, wisps);
+	// Holes open first where it was thin already.
+	thick *= 1. - clear * mix(1.35, .55, smoothstep(.3, .7, wisps));
+	thick = max(thick, 0.);
 	float full = thick + solid * (1. - thick);
 	vec3 pale = mist.rgb * mix(.74, 1.08, wisps);
 	COLOR = vec4((pale * thick + ground * solid * (1. - thick)) / max(full, .001), full);

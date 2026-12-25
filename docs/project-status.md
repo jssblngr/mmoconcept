@@ -23,6 +23,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 3. Press **L**, then "Where you lean".
 4. Ask Hale in the Fighter's Yard "What do they call somebody like you?" Look at his name, then at the ledger again.
 5. Speak to Orla and Tovin, twice each.
+6. For the fog, look at it, close the ledger, press **Shift+F3** (it lends you what ten lessons on the hill would bring) and look again. Press it once more to give it back.
 
 *To judge:* does the marker stand where you feel you are? Can you read the small triangles at your screen's size? Does the moon make you curious, or does the fog look like something unfinished? Do the icons say what the classes are?
 

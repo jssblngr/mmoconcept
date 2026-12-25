@@ -1522,6 +1522,8 @@ They are gone from today's files. The Git history still has them.
 - **Pure isn't advanced.** "The far corner/most pure representation of a trainer doesn't need to be an advanced trainer. For instance, a healer combo trainer that trains recovery and healing speed would be teaching pure healing skills, right? Just like Tovin teaches maximum mana?" So how far out a lesson stands says what it is about, never how hard it is to get. Ena's Kindling stands right in the Sun's corner.
 - **The Moon is on it.** "The moon can exist on the chart, but maybe some fog of war or something obscuring it? A clear moon at it's corner though."
 - **Class icons only as they're found,** and "one of the NPCs who represents that class teaches you about their class".
+- **The fog thins for whoever learns from Pip.** "Yes, the fog thins slightly." A little with each lesson, less each time, and never all of it. Nothing on the page says so. *The lore session's idea.*
+- **A trainer's class appears under their name once they have told you,** and not before. "Sure, I agree with that."
 - **Earth is green.** Beside each lesson stands a small triangle. A trainer's class stands under their name. Pure trainers speak to you by where you stand.
 
 **On trial in solo play only,** on `claude/quirky-fermi-hwn15a`. It is for looking at: no lesson, price, blow, ember or door depends on it, and a server takes no notice of it. [How it works and how to try it](project-status.md#on-trial--the-chart-in-the-ledger--25-december)
@@ -1533,10 +1535,9 @@ They are gone from today's files. The Git history still has them.
 | The marker goes by hours, starts in the middle and is held there by the weight of 60 ranks | Later ranks take longer. By ranks alone, or without the weight, a first lesson or two would throw somebody into a corner |
 | Fitness, Renewal, Endurance, Pathfinding and Tidewalking don't move it | They belong to everybody. Otherwise training Health would look like walking back to the middle |
 | The marker stands on one of twenty steps to a side | So that it is a place and never a meter |
-| A trainer's class appears under their name **once they have told you** | It would give away the finding. What they do ("Drillmaster") is there from the start |
 | You always know your own class. A Fighter hears of Healers from Tovin, and a Healer of Fighters from Varn | Everything else has to be found |
 | The moon has no name, the fog no explanation, and Pip's lessons have no small triangle | How anybody gets there stays a secret |
-| Our own pictures for the Beacon (a fire in Oda’s ring of stones) and the Wayfarer (Mab’s kettle), the library’s for the rest | Each says what that person does. Nothing on the page ties the Sun to a place, either |
+| Our own pictures for the Healer (an ember in an open hand), the Beacon (a fire in Oda’s ring of stones) and the Wayfarer (Mab’s kettle), the library’s for the rest | Each says what that person does, in this world and not in ours. Nothing on the page ties the Sun to a place, either |
 | Only Orla and Tovin remark on where you lean, once a session | They are the pure ones. Nobody stands at the Moon's corner yet, so nobody speaks for it |
 
 **If it goes online,** the server has to send the rounded spot and nothing finer, because what a client is told can be read. The spot of every lesson is in the game's files either way.

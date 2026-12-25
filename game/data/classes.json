@@ -1,9 +1,10 @@
 {
-	"about": "The chart in the ledger (a trial, solo play only): where somebody leans between Earth, Sun and Moon, and the classes they have been told about. SPOILERS. middle: how many ranks’ worth of training holds a newcomer in the middle; the marker walks outward from there. steps: how many steps there are along a side, for the marker stands on one of them and is never a meter. near and far: how far out towards a corner somebody has to stand, from 0 in the middle to 1 in the corner, before people say so. open: the classes everybody knows about from the start; what somebody is themselves they always know. found: what the log says when somebody is told about one, with {class}. ask: the line under the chart. classes: name; picture (an id from PICTURES in vellum.gd); spot (its shares of Earth, Sun and Moon, where people of that class really end up, moved a little where two would lie on top of each other); teller (the resident who tells about it, see residents.json); asks (what the traveller asks) and tells (the answer); note (what the chart says about it). If asks is already one of the teller’s topics, leave tells out. people: which class a resident stands for, shown under their name once the traveller has been told about it. pure: what the people at the corners say to somebody who has trained, by where they lean: first when they stand near, then when they stand far out; middle is for somebody who leans nowhere, or both ways. stand: what the chart says about where somebody stands. Nobody here ever says anything about the Moon, or how to get there, nor ties the Sun to any place or thing. No numbers and no hours in any words. All the words are drafts.",
+	"about": "The chart in the ledger (a trial, solo play only): where somebody leans between Earth, Sun and Moon, and the classes they have been told about. SPOILERS. middle: how many ranks’ worth of training holds a newcomer in the middle; the marker walks outward from there. steps: how many steps there are along a side, for the marker stands on one of them and is never a meter. near and far: how far out towards a corner somebody has to stand, from 0 in the middle to 1 in the corner, before people say so. fog: how much of the fog can ever thin, from 0 to 1, for whoever learns from Pip, and after how many of those lessons half of that has; open: the classes everybody knows about from the start; what somebody is themselves they always know. found: what the log says when somebody is told about one, with {class}. ask: the line under the chart. classes: name; picture (an id from PICTURES in vellum.gd); spot (its shares of Earth, Sun and Moon, where people of that class really end up, moved a little where two would lie on top of each other); teller (the resident who tells about it, see residents.json); asks (what the traveller asks) and tells (the answer); note (what the chart says about it). If asks is already one of the teller’s topics, leave tells out. people: which class a resident stands for, shown under their name once the traveller has been told about it. pure: what the people at the corners say to somebody who has trained, by where they lean: first when they stand near, then when they stand far out; middle is for somebody who leans nowhere, or both ways. stand: what the chart says about where somebody stands. Nobody here ever says anything about the Moon, or how to get there, nor ties the Sun to any place or thing. No numbers and no hours in any words. All the words are drafts.",
 	"middle": 60,
 	"steps": 20,
 	"near": 0.18,
 	"far": 0.55,
+	"fog": {"most": 0.6, "half": 8},
 	"open": ["traveller"],
 	"found": "The {class} is in your ledger now. Press L.",
 	"ask": "People can tell you what they are, if you ask them.",
@@ -24,7 +25,7 @@
 		},
 		"healer": {
 			"name": "Healer",
-			"picture": "Healer",
+			"picture": "class_healer",
 			"spot": [0.19, 0.62, 0.19],
 			"teller": "hospice",
 			"asks": "What makes somebody a Healer?",
@@ -45,8 +46,8 @@
 			"picture": "maul",
 			"spot": [0.91, 0.05, 0.04],
 			"teller": "mauler",
-			"asks": "What do you call what you do?",
-			"tells": "Mauling. Anybody can hit things. A Mauler’s who’s left when the thing hits back. You’ll know. You stop looking for the door.",
+			"asks": "Is there a name for what you are?",
+			"tells": "A Mauler. Anybody can hit a thing. A Mauler’s who’s still there when it hits back. The stone hasn’t, yet. I think it’s working up to it.",
 			"note": "The worse it gets, the harder they hit."
 		},
 		"lifecaller": {

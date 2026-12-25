@@ -48,6 +48,7 @@ func find(point: Vector2) -> String:
 func _draw():
 	if not book:
 		return
+	ground.material.set_shader_parameter("clear",Lean.clear(book))
 	var edge := Color("a08a55")
 	draw_line(EARTH,SUNNY,edge,1.2,true)
 	# The other two sides go into the fog.

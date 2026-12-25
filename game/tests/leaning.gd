@@ -75,8 +75,15 @@ func marker():
 		var at := Lean.spot(held)
 		seen[at.snappedf(.0001)] = true
 		check(absf(at.x+at.y+at.z-1)<.001 and minf(at.x,minf(at.y,at.z))>=0,"on the chart")
-		check(at.distance_to(Lean.exact(held))<.07,"close to where they are")
+		check(at.distance_to(Lean.exact(held))<.045,"on the nearest one")
 	check(seen.size()<200,"on one of a few steps (%d)" % seen.size())
+	# Whoever learns only from Ena and Tovin, or only fights, never seems to be
+	# drawn to the moon.
+	for ranks in range(1,90):
+		var heals := Lean.spot(of({"Kindling":ranks,"Mending":ranks,"Stewardship":ranks/2}))
+		check(heals.z<=heals.x+.001 and heals.z<=1/3.0+.001,"a healer’s way runs to the Sun (%d)" % ranks)
+		var fights := Lean.spot(even(ranks*5))
+		check(fights.z<=fights.y+.001 and fights.z<=1/3.0+.001,"and a Fighter’s to the Earth (%d)" % ranks)
 	check(Lean.way(Lean.spot(of({"Force":40})))==["Earth",1],"far out to the Earth")
 	check(Lean.way(Lean.spot(of({"Kindling":40})))==["Sun",1],"and to the Sun")
 	check(Lean.way(Lean.spot(of({"Watch":40,"Tending":40})))==["between",0],"and between them")
@@ -132,6 +139,17 @@ func secrets():
 	for id in ["moonwright","tidekeeper"]:
 		check(not Lean.DATA.people.has(id) and not Lean.DATA.pure.has(id) and Lean.question(id)=="",id+" is no different")
 	check(Lean.DATA.classes.values().all(func(k): return k.spot.z<.34),"no class stands in the fog")
+	# The fog thins with every lesson from Pip, for nothing else, and never goes.
+	check(Lean.clear(book("Traveller",{}))==0 and Lean.clear(book("Healer",of({"Kindling":90,"Wellspring":60})))==0,"nobody else’s fog thins")
+	var before := 0.0
+	for ranks in [1,2,3,6,10,30,300]:
+		var thin := Lean.clear(book("Healer",of({"Moonlight":ranks})))
+		check(thin>before and thin<=Lean.DATA.fog.most and thin<.9,"a little thinner after %d (%.2f)" % [ranks,thin])
+		before = thin
+	check(Lean.clear(book("Healer",of({"Moonlight":1})))<.1,"by very little at first")
+	Lean.Moonlight.lent = true
+	check(is_equal_approx(Lean.clear(book("Traveller",{})),Lean.clear(book("Traveller",of({"Moonlight":Lean.Moonlight.OWN.from})))),"and for a light that is lent")
+	Lean.Moonlight.lent = false
 	var b = book("Traveller",{})
 	b.visits.append(Lean.MARK+"nobody")
 	check(Lean.known(b)==["traveller"],"a mark nobody knows is no class")

@@ -11,7 +11,11 @@ const PEOPLE := {
 	"fighter":["Fighter",{"Fitness":7,"Renewal":4,"Force":10,"Aim":8,"Footwork":7,"Dodge":6,"Poise":6}],
 	"mauler":["Fighter",{"Fitness":7,"Force":32,"Fury":5,"Vanguard":30,"Aim":12,"Footwork":10}],
 	"healer":["Healer",{"Fitness":7,"Kindling":14,"Mending":14,"Stewardship":8,"Reach":4}],
-	"beacon":["Healer",{"Fitness":7,"Circle":10,"Wellspring":26,"Mending":12}],
+	"beacon":["Healer",{"Fitness":7,"Kindling":20,"Mending":18,"Stewardship":14,"Circle":10,"Wellspring":8}],
+	"pip1":["Healer",{"Kindling":14,"Mending":14,"Moonlight":1}],
+	"pip4":["Healer",{"Kindling":14,"Mending":14,"Moonlight":4}],
+	"pip10":["Healer",{"Kindling":14,"Mending":14,"Moonlight":10}],
+	"pip30":["Healer",{"Kindling":14,"Mending":14,"Moonlight":30}],
 	"halfway":["Fighter",{"Fitness":7,"Watch":22,"Tending":24,"Force":6}],
 }
 var scene
@@ -78,7 +82,7 @@ func run():
 	scene.hint.hide()
 	# Only the windows: the world behind them takes most of the time.
 	root.disable_3d = true
-	for name in wanted if wanted else ["new","books","fighter","mauler","all","halfway","orla","hale","told","mab","tovin","oda"]:
+	for name in wanted if wanted else ["new","books","fighter","healer","mauler","all","halfway","pip1","pip4","pip10","pip30","orla","hale","told","mab","tovin","oda"]:
 		match name:
 			"new":
 				be("new",[])
@@ -97,6 +101,12 @@ func run():
 			"all":
 				be("beacon",["fighter","healer","mauler","anchor","lifecaller","beacon","wayfarer"])
 				await ledger("ledger-all","beacon")
+			"pip1","pip4","pip10","pip30":
+				be(name,[])
+				await ledger("ledger-"+name)
+			"healer":
+				be("healer",["anchor"])
+				await ledger("ledger-healer")
 			"halfway":
 				be("halfway",["wayfarer","fighter"])
 				await ledger("ledger-halfway")

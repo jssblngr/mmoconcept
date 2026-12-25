@@ -1204,12 +1204,15 @@ static func shares(c: Checker,d: Dictionary,key: String,where: String) -> Vector
 # and what people say to somebody by where they lean. Words only, no numbers.
 const SAID := 230            # letters that fit in a conversation
 static func build_classes(c: Checker,source: Dictionary,residents,teachers) -> Dictionary:
-	c.only(source,["about","middle","steps","near","far","open","found","ask","classes","people","pure","stand"],"the file")
+	c.only(source,["about","middle","steps","near","far","fog","open","found","ask","classes","people","pure","stand"],"the file")
 	var people := section(residents,"residents")
 	var courses := section(teachers,"teachers")
 	var out := {"middle":c.whole(source,"middle","the file",1),"steps":c.whole(source,"steps","the file",3),
 		"near":c.number(source,"near","the file",0.0,1.0),"far":c.number(source,"far","the file",0.0,1.0),
 		"found":c.text(source,"found","the file"),"ask":c.text(source,"ask","the file"),"classes":{},"people":{},"pure":{},"stand":{}}
+	var fog: Dictionary = c.group(source,"fog","the file")
+	c.only(fog,["most","half"],"fog")
+	out["fog"] = {"most":c.number(fog,"most","fog",0.0,.9),"half":c.number(fog,"half","fog",1.0,1000.0)}
 	if out.far<=out.near:
 		c.say('"far" should be further out than "near".')
 	if not "{class}" in out.found:

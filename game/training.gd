@@ -252,7 +252,8 @@ static func lessons_of(role: String) -> Array:
 				own.erase(skill)
 	return own.keys()
 
-# [healing, fighting, neither], in ranks.
+# [healing, fighting, neither], in ranks. For the ember alone: the chart in the
+# ledger has a rule of its own (lean.gd), on purpose.
 static func leaning(held: Dictionary) -> Array:
 	var out := [0.0,0.0,0.0]
 	for skill in held:
