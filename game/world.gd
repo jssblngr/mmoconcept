@@ -164,6 +164,7 @@ func _init(map,place=false):
 	var here: WeakRef = weakref(self)
 	making.threat = func(who): return here.get_ref().hunted(who)
 	habitat.motion.map.open_sites.erase(Lagoon.SITE)
+	habitat.motion.map.bearers.clear()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(storage))
 
 static func valid_name(who: String) -> bool:
@@ -915,6 +916,7 @@ func step():
 	if tick%30==0:
 		sync_chunks()
 	live()
+	lead()
 	draw.advance()
 	for n in drops.keys():
 		if tick>=drops[n].until:
@@ -930,9 +932,12 @@ func step():
 			g.speaker = ""
 			g.book.reviewing = ""
 		consume(g)
-		if g.book.moon.on and Moonlight.burn(g.book,DT):
-			g.changed = true
-			g.dirty = true
+		if g.book.moon.on:
+			if Moonlight.burn(g.book,DT):
+				g.changed = true
+				g.dirty = true
+			else:
+				alight.append(g)
 		if tick-g.received>20 and (g.active or g.fight.care.self_active or g.fight.archery.aiming):
 			g.active = false
 			g.fight.care.release()
@@ -1067,10 +1072,31 @@ func paid(g: Guest):
 		g.dirty = true
 
 # The way over the lagoon (lagoon.gd): only the hour and the moon count, the same for everybody.
+# On a night without, somebody's own moonlight will do, for them and whoever keeps
+# close. Nobody is asked about that but those who have one lit.
 var lagoon
+var alight := []             # guests with a light of their own, as of the last step
 func tide():
+	var map = habitat.motion.map
 	if tick%LOOK_ROUND==0:
-		lagoon.look(habitat.motion.map,clock.hour,clock.moon)
+		lagoon.look(map,clock.hour,clock.moon)
+		if map.bearers and not lagoon.open and Lagoon.moonless(clock.hour,clock.moon):
+			for g in people.values():
+				if g.fight.motion.shone_on(g.fight.motion.point)>0 and Lagoon.on_rocks(g.fight.motion):
+					g.book.led = Moonlight.night_of(clock.day)
+
+# Where they are now, before anybody takes another step: what everybody has been
+# told, so that their own games foresee the same (prediction.gd light).
+func lead():
+	if alight.is_empty() and habitat.motion.map.bearers.is_empty():
+		return
+	var there := []
+	for g in alight:
+		var m = g.fight.motion
+		if m.lit>0 and m.storey==0 and g.peer and m.point.distance_squared_to(lagoon.centre)<Lagoon.NEAR*Lagoon.NEAR:
+			there.append([m.point,m.lit])
+	habitat.motion.map.bearers = there
+	alight.clear()
 
 # The glass on the lighthouse (0.62, sunglass.gd): who is up at it, who has a
 # coal below, and the hour and the cloud over it. Only living, connected

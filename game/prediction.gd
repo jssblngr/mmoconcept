@@ -13,6 +13,24 @@ var tow := Vector2.ZERO
 var heard := {}      # work -> the tick it was last told of
 const FORGET := 90   # ticks without a word, and it is out of sight
 
+# Whose own moonlight falls where, as far as one is told (lagoon.gd): a step that
+# only holds in somebody else's light has to be foreseen too. Whoever has it walks
+# on meanwhile, so it is reckoned with where they will be by then.
+var told := 0                # on which tick that was
+var lights := []             # [where, how fast, how far] when last told
+func light(motion,rows: Dictionary,who):
+	motion.lit = 0.0
+	motion.map.bearers.clear()
+	lights.clear()
+	for name_tag in rows:
+		var row: Array = rows[name_tag]
+		if row.size()>36 and row[36].size()>2 and row[36][2]:
+			if name_tag==who:
+				motion.lit = row[36][1]
+			elif row[26]==0:
+				lights.append([row[0],row[1],row[36][1]])
+				motion.map.bearers.append([row[0],row[36][1]])
+
 static func pose(p,row):
 	p.facing = row[2]
 	p.health = row[3]
@@ -44,6 +62,9 @@ func move(f,heading: Vector2,active: bool,tick:=-1,planted:=false):
 		active = false
 	if tick>=0:
 		f.motion.made = solids.on(tick)
+		# The server goes by where they stood before the step (world.gd lead).
+		for i in lights.size():
+			f.motion.map.bearers[i][0] = lights[i][0]+lights[i][1]*DT*(tick-1-told)
 	var origin: Vector2 = f.motion.point
 	f._move(heading,active,DT)
 	f.motion.carry(tow*DT)
@@ -97,6 +118,8 @@ func accept(f,frame,who) -> bool:
 	f.motion.point = row[0]
 	f.motion.storey = row[26]
 	f.motion.velocity = row[1]
+	light(f.motion,frame[1],who)
+	told = frame[0]
 	f.engaged = f.actors[row[12]] if row[12]>=0 else null
 	while history and history[0][0]<=row[11]:
 		history.pop_front()

@@ -3,7 +3,8 @@
 # alone walking over and back by night, nobody over by day, the way closing on
 # somebody half way, home by day from the islet, two old stones that do nothing,
 # clouds, creatures, forged messages, signing out on the rocks, what is sent and
-# what is drawn. Every step is steered.
+# what is drawn. Every step is steered. And on a night without a moon, somebody who
+# has a light of their own, and whom they lead.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/lagoon.gd
 extends SceneTree
 
@@ -16,6 +17,9 @@ const Places = preload("res://tests/places.gd")
 const Residents = preload("res://residents.gd")
 const Clock = preload("res://clock.gd")
 const Voices = preload("res://voices.gd")
+const Moonlight = preload("res://moonlight.gd")
+const Training = preload("res://training.gd")
+const Prediction = preload("res://prediction.gd")
 const DT := 1.0/60
 
 var failures := 0
@@ -53,6 +57,13 @@ func run_all():
 	creatures()
 	sent()
 	words()
+	alone_by_it()
+	led()
+	goes_out()
+	not_theirs()
+	delayed()
+	greeted()
+	costs()
 	await solo()
 	print("Lagoon failures ",failures)
 	quit(1 if failures else 0)
@@ -288,6 +299,298 @@ func words():
 				check(not line.contains(old),"%s no longer explains the old way (%s)" % [id,line])
 	check(Residents.PEOPLE.reed.topics["The northern lagoon"].contains("two flat stones"),"but the stones are remembered")
 
+# ------------------------------------------- a night without a moon
+
+func act(g,verb: String,id:="",key:="") -> Dictionary:
+	request += 1
+	return w.action(g,request,verb,id,key)
+
+# Somebody with so many of Pip's lessons, all their Spirit, and their light on.
+func lit(who: String,to: Vector2,ranks:=10,on:=true):
+	var g = join(who,to)
+	var skill: String = Moonlight.LESSON.skill
+	g.book.lessons[skill] = Training.threshold(ranks)
+	g.book.materials[skill] = ranks
+	g.book.starts[skill] = ranks-Training.batch(g.book.profession,skill)
+	g.book.practice = g.book.lessons.values().reduce(func(a,b): return a+b,0)
+	g.book.apply_training()
+	g.fight.player.spirit = g.fight.player.spirit_max
+	if on:
+		act(g,"light","","on")
+		check(g.book.moon.on,who+" lights it")
+		w.step()
+		w.step()
+	return g
+
+# What a client is told, as it arrives there.
+func told(viewer) -> Array:
+	return Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(viewer),w.habitat.actors),w.habitat.actors)
+
+# A client's own game, which shares nothing with the server's but the land.
+func client_of(g):
+	var client = Encounter.new(Motion.new())
+	client.motion.share_map(w.habitat.motion)
+	client.motion.point = g.fight.motion.point
+	client.motion.velocity = g.fight.motion.velocity
+	return client
+
+# The land is one object in this process. While a client reckons it holds what
+# the client was told, and then again what the server knows.
+func reckon(what: Callable,known: Array) -> Array:
+	var map = w.habitat.motion.map
+	var servers: Array = map.bearers
+	map.bearers = known
+	what.call()
+	var out: Array = map.bearers
+	map.bearers = servers
+	return out
+
+func alone_by_it():
+	at(23.0,0.0)
+	var m = w.habitat.motion
+	var plain = join("Holt",beach)
+	check(not open() and walk(plain,[islet])>20,"without a moon nobody gets over")
+	gone("Holt")
+	var g = lit("Ives",beach)
+	var client = client_of(g)
+	Prediction.new().light(client.motion,told(g)[1],"Ives")
+	check(client.motion.lit==8.0 and g.fight.motion.lit==8.0,"their own game knows how far (%s)" % client.motion.lit)
+	check(walk(g,[islet],client,load("res://prediction.gd").new())==0.0,"but somebody with a light of their own does, and foresees every step (at %s)" % g.fight.motion.point)
+	check(not open(),"and there is still no way for anybody else")
+	check(walk(g,[beach])==0.0,"and back")
+	# As far as it reaches and no further, whoever asks.
+	put(g,way.a.lerp(way.b,.3))
+	w.step()
+	w.step()
+	var here: Vector2 = g.fight.motion.point
+	for far: float in [1.0,4.0,7.0,7.9,8.1,10.0,15.0]:
+		var p := here+Vector2(0,far)
+		check(m.opening(p,p-Vector2(0,.05))==(far<8.0),"%.1f m before them %s" % [far,"holds" if far<8 else "is water"])
+	check(m.constrain(here,here+Vector2(0,.05),false)==here,"creatures never take it")
+	# More lessons reach further.
+	gone("Ives")
+	g = lit("Jory",way.a.lerp(way.b,.3),60)
+	check(g.fight.motion.lit>10 and told(g)[1].Jory[36][1]==g.fight.motion.lit,"with sixty it is %.2f m, which is just what is sent" % g.fight.motion.lit)
+	check(m.opening(here+Vector2(0,10),here+Vector2(0,9.95)),"and holds further out")
+	gone("Jory")
+	w.step()
+	check(m.map.bearers.is_empty(),"and is forgotten with them")
+
+# A friend who keeps close, one who doesn't, and both ways back.
+func led():
+	at(23.0,0.0)
+	var a = lit("Kestrel",beach)
+	var b = join("Linden",beach+Vector2(0,-2))
+	# On the left and on the right, for nobody walks through anybody.
+	var side := Vector2(1.1,0)
+	var together := func(goal: Vector2,seconds: int) -> float:
+		for i in 60*seconds:
+			for one in [[a,goal-side],[b,goal+side]]:
+				var at_: Vector2 = one[0].fight.motion.point
+				w.steer(one[0],one[0].sequence+1,at_.direction_to(one[1]) if at_.distance_to(one[1])>.4 else Vector2.ZERO,true)
+			w.step()
+		return b.fight.motion.point.distance_to(goal)
+	check(together.call(islet,22)<2.2,"whoever keeps close is led over (%s)" % b.fight.motion.point)
+	check(together.call(beach,22)<2.2,"and back")
+	# Somebody who falls behind stands before water, as far as the light goes.
+	put(a,way.a.lerp(way.b,.2)-side)
+	put(b,way.a.lerp(way.b,.1)+side)
+	w.step()
+	walk(a,[way.a.lerp(way.b,.8)-side])
+	a.halt()
+	var short := walk(b,[way.a.lerp(way.b,.8)+side])
+	check(short>8 and b.fight.motion.point.distance_to(way.a)<way.a.distance_to(way.b)*.8-7.9,"whoever falls behind stands before water (%.1f m short)" % short)
+	check(walk(b,[beach])==0.0,"and can always go back")
+	walk(a,[islet-side])
+	a.halt()
+	put(b,way.a.lerp(way.b,.5)+side)
+	w.step()
+	var stood: Vector2 = b.fight.motion.point
+	walk(b,[islet+side])
+	check(b.fight.motion.point.distance_to(way.a)<=stood.distance_to(way.a)+.01,"nor forward from the middle, once it has gone on (%s)" % b.fight.motion.point)
+	walk(a,[way.a.lerp(way.b,.6)-side])
+	a.halt()
+	check(walk(b,[way.a.lerp(way.b,.7)+side])==0.0,"until it comes back for them (from %s to %s)" % [stood,b.fight.motion.point])
+	gone("Linden")
+	gone("Kestrel")
+
+# It goes out half way: of itself, by their own hand, with whoever signs out.
+func goes_out():
+	at(23.0,0.0)
+	for how in ["spirit","hand","away"]:
+		var side := Vector2(1.1,0)
+		var a = lit("Maple",way.a.lerp(way.b,.5)-side)
+		var b = join("Nettle",way.a.lerp(way.b,.45)+side)
+		w.step()
+		check(walk(b,[way.a.lerp(way.b,.55)+side])==0.0,how+": led so far")
+		b.halt()
+		var from: Vector2 = b.fight.motion.point
+		if how=="spirit":
+			a.fight.player.spirit = .02
+		elif how=="hand":
+			act(a,"light","","off")
+		else:
+			w.leave("Maple")
+		for i in 6:
+			w.step()
+		check(a.fight.motion.lit==0 and w.habitat.motion.map.bearers.is_empty(),how+": it is out")
+		walk(b,[islet])
+		check(b.fight.motion.point.distance_to(way.a)<=from.distance_to(way.a)+1e-4,how+": no step further for a friend")
+		check(walk(b,[beach+side])==0.0,how+": but every step back")
+		if how!="away":
+			var stood: Vector2 = a.fight.motion.point
+			walk(a,[islet])
+			check(a.fight.motion.point.distance_to(way.a)<=stood.distance_to(way.a)+1e-4 and walk(a,[beach])==0.0,how+": nor for themselves")
+			gone("Maple")
+		else:
+			w.people.erase("Maple")
+		gone("Nettle")
+
+# What doesn't do it: the pool's, a torch, the day, and a client's word for it.
+func not_theirs():
+	at(23.0,0.0)
+	var g = join("Olive",beach)
+	Moonlight.give(g.book,w.clock.day)
+	for i in 3:
+		w.step()
+	check(told(g)[1].Olive[36][0]==1.0 and not told(g)[1].Olive[36][2] and walk(g,[islet])>20,"what the pool has given does nothing to the water")
+	g.book.moon.left = 0.0
+	g.book.add("torch")
+	g.book.hold("torch","Left")
+	check(walk(g,[islet])>20,"nor does a torch")
+	act(g,"light","","on")
+	for i in 60*8:
+		w.steer(g,g.sequence+1,Vector2(0,1),true)
+		w.step()
+	check(not g.book.moon.on and g.fight.motion.point.distance_to(way.a)<9,"nor asking for one that isn’t theirs")
+	gone("Olive")
+	at(12.0,0.0)
+	g = lit("Perrin",beach,10,false)
+	act(g,"light","","on")
+	check(not g.book.moon.on and walk(g,[islet])>20,"nor by day")
+	# Under a moon it is as it always was.
+	at(23.0,14.0)
+	act(g,"light","","on")
+	w.step()
+	var b = join("Quill",way.a.lerp(way.b,.1)+Vector2(1.3,0))
+	var short := walk(b,[islet+Vector2(1.3,0)])
+	check(open() and short==0.0,"under a moon the way is there for everybody, lit or not (%s, %.1f)" % [open(),short])
+	gone("Quill")
+	gone("Perrin")
+
+# Over a line with a delay a friend's own game may be a little off at the very edge
+# of the light, and nowhere else.
+func delayed():
+	at(23.0,0.0)
+	for gap: float in [2.5,7.6]:
+		for late in [0,3,6]:
+			var a = lit("Rowan",beach+Vector2(0,gap))
+			var b = join("Sorrel",beach)
+			w.step()
+			var client = client_of(b)
+			client.motion.share_map(w.habitat.motion)
+			var p = load("res://prediction.gd").new()
+			p.sequence = b.sequence
+			var known := []
+			var there_ := []        # inputs on their way
+			var back := []          # and snapshots
+			var worst := 0.0
+			var offs := 0
+			var most := 0.0
+			for i in 60*22:
+				w.steer(a,a.sequence+1,a.fight.motion.point.direction_to(islet+Vector2(0,9)),true)
+				var goal: Vector2 = islet
+				known = reckon(func(): p.predict(client,client.motion.point.direction_to(goal),true),known)
+				there_.append([i+late,p.sequence,p.history[-1][1]])
+				while there_ and there_[0][0]<=i:
+					var one: Array = there_.pop_front()
+					w.steer(b,one[1],one[2],true)
+				w.step()
+				if i%3==0:
+					back.append([i+late,told(b)])
+				while back and back[0][0]<=i:
+					var frame: Array = back.pop_front()[1]
+					known = reckon(func(): p.accept(client,frame,"Sorrel"),known)
+					worst = maxf(worst,p.correction)
+					offs += int(p.correction>.02)
+				most = maxf(most,b.fight.motion.point.distance_to(way.a))
+				if b.fight.motion.point.distance_to(islet)<.5:
+					break
+			print("Led %.1f m behind, %d ms there and back: worst correction %.3f m, %d snapshots of more than 2 cm" % [gap,late*2*1000/60,worst,offs])
+			if gap<5:
+				check(b.fight.motion.point.distance_to(islet)<.6 and worst<.06,"%.1f m behind and %d ms late they are led over without a jerk (%.3f, at %s)" % [gap,late*33,worst,b.fight.motion.point])
+			else:
+				check(worst<.35,"at the edge of it, %d ms late, they are off by no more than a step or two (%.3f)" % [late*33,worst])
+			gone("Sorrel")
+			gone("Rowan")
+
+# What Seren says to whoever was led over, on a night without a moon.
+func greeted():
+	var line: String = Moonlight.DATA.way.brought
+	check(line.contains("You brought one?"),"there is something to say")
+	var dark_ := 0
+	for night in 28:
+		var said := []
+		for h: float in [20.0,23.0,1.0,4.5]:
+			said.append(Lagoon.moonless(h,fposmod(night+fposmod(h-12.0,24.0)/24.0,28.0)))
+		check(said.all(func(s): return s==said[0]),"a night is moonless or not, whenever one asks (%d)" % night)
+		dark_ += int(said[0])
+	check(dark_==8,"eight nights have no way (%d)" % dark_)
+	at(23.0,0.0)
+	var a = lit("Tansy",beach)
+	var b = join("Umber",beach+Vector2(1.1,0))
+	var seren: Vector2 = Residents.PEOPLE.tidekeeper.place+Vector2(0,-1.4)
+	for g in [a,b]:
+		g.book.visits.append("tidekeeper")
+	for i in 60*22:
+		for g in [a,b]:
+			var goal: Vector2 = islet+Vector2(-1.1 if g==a else 1.1,0)
+			w.steer(g,g.sequence+1,g.fight.motion.point.direction_to(goal) if g.fight.motion.point.distance_to(goal)>.4 else Vector2.ZERO,true)
+		w.step()
+	for g in [a,b]:
+		put(g,seren)
+		check(act(g,"meet","tidekeeper").message==line,g.who+": she sees that they brought one")
+		act(g,"bye")
+		check(act(g,"meet","tidekeeper").message!=line,g.who+": once")
+		act(g,"bye")
+	gone("Tansy")
+	gone("Umber")
+	# Under a moon, and for somebody she doesn't know yet, it's as before.
+	at(23.0,14.0)
+	b = join("Vetch",beach)
+	b.book.visits.append("tidekeeper")
+	walk(b,[islet])
+	put(b,seren)
+	check(b.book.led==Moonlight.NEVER and act(b,"meet","tidekeeper").message!=line,"not under a moon")
+	gone("Vetch")
+	b = join("Willow",seren)
+	b.book.led = Moonlight.night_of(w.clock.day)
+	check(act(b,"meet","tidekeeper").message==Residents.PEOPLE.tidekeeper.hello,"a stranger hears who she is first")
+	gone("Willow")
+
+# Nobody with a light costs nothing.
+func costs():
+	at(23.0,0.0)
+	var crowd := []
+	for i in 20:
+		crowd.append(join("Crowd"+"abcdefghijklmnopqrst"[i],Vector2(1440,3925)+Vector2(i%5,i/5)*1.5))
+	var spent := []
+	for lights in [0,10]:
+		for g in crowd.slice(0,lights):
+			g.book.moon.on = true
+			w.alight.append(g)
+		var start := Time.get_ticks_usec()
+		for i in 6000:
+			for g in crowd.slice(0,lights):
+				w.alight.append(g)
+			w.lead()
+		spent.append((Time.get_ticks_usec()-start)/6000.0)
+	print("Twenty in town: the rocks take %.2f µs a tick, and %.2f with ten lights far away" % spent)
+	check(spent[0]<2.0 and w.habitat.motion.map.bearers.is_empty(),"with nobody alight there is nothing to do, and far away it lights no water")
+	for g in crowd:
+		w.people.erase(g.who)
+	w.alight.clear()
+
 func solo():
 	w.habitat.motion.map.open_sites.erase(Lagoon.SITE)
 	var scene = load("res://coast.tscn").instantiate()
@@ -335,6 +638,42 @@ func solo():
 			break
 		scene.fight.step(scene.motion.point.direction_to(islet),true,DT)
 	check(scene.motion.point.distance_to(islet)<.4,"solo: one walks over alone (at %s)" % scene.motion.point)
+	# On a night without a moon only somebody's own light shows them, round about it.
+	scene.clock.hour = 23.0
+	scene.clock.moon = 0.0
+	scene.motion.point = beach
+	var draw_ := func(seconds: float):
+		for i in int(seconds*60):
+			scene.steps += 1
+			scene.tide()
+			scene.sync_view()
+			scene.hero.pose(Vector2.ZERO,DT,scene.fight.player)
+			view.advance(scene.motion.point,scene.lagoon.open,Lagoon.shine(scene.clock.hour,scene.clock.moon),0.0,DT,scene.lights_of_their_own)
+	draw_.call(9.0)
+	check(not view.rocks.visible and scene.lights_of_their_own().is_empty(),"solo: without a moon there is nothing")
+	scene.hero.moonlit([1.0,9.0,false])
+	draw_.call(3.0)
+	check(not view.rocks.visible,"solo: nor in the pool’s light")
+	scene.hero.moonlit([1.0,8.0,true])
+	scene.motion.lit = 8.0
+	draw_.call(3.0)
+	var lights: PackedVector4Array = view.look.get_shader_parameter("lights")
+	check(view.rocks.visible and view.look.get_shader_parameter("light")<.01 and Vector2(lights[0].x,-lights[0].y).distance_to(beach)<.1 and lights[0].z==8.0 and lights[0].w>.95 and lights[1].w==0,"solo: in their own they come up, round about them (%s)" % lights[0])
+	p = way.a.lerp(way.b,.5)
+	check(absf(scene.sea.footing(p,scene.motion.height_at(p))+scene.sea.WADE)<.25,"solo: far off it is water")
+	for i in 60*12:
+		if scene.motion.point.distance_to(islet)<.4:
+			break
+		scene.steps += 1
+		scene.tide()
+		scene.fight.step(scene.motion.point.direction_to(islet),true,DT)
+		if scene.motion.point.distance_to(p)<.1:
+			check(absf(scene.sea.footing(p,scene.motion.height_at(p))+scene.sea.SHOAL.w)<.25,"solo: under their feet it is rock (%.2f)" % scene.sea.footing(p,scene.motion.height_at(p)))
+	check(scene.motion.point.distance_to(islet)<.4 and scene.book.led==Moonlight.night_of(scene.clock.day),"solo: and carry them over (at %s)" % scene.motion.point)
+	scene.motion.lit = 0.0
+	scene.hero.moonlit([])
+	draw_.call(4.0)
+	check(not view.rocks.visible,"solo: and are gone with it")
 	scene.queue_free()
 	await process_frame
 	scene = null

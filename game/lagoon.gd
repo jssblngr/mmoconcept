@@ -7,11 +7,15 @@ extends RefCounted
 # flat stones on the shore, and two people had to stand on them together. They
 # are gone since 0.68.1.
 #
-# Whether they carry anybody goes by the hour and the moon and nothing else, the
-# same for everyone. Decided where the world lives: the server (world.gd) or the
-# solo game (coast.gd). Clouds may hide the rocks (lagoon_view.gd) and never take
-# them away. The way back toward the shore is always open (motion.gd opening), so
-# nobody is ever kept on the islet.
+# Whether they carry anybody goes by the hour and the moon, the same for everyone.
+# Decided where the world lives: the server (world.gd) or the solo game (coast.gd).
+# Clouds may hide the rocks (lagoon_view.gd) and never take them away. The way back
+# toward the shore is always open (motion.gd opening), so nobody is ever kept on the
+# islet.
+#
+# On any other night somebody's own moonlight will do (moonlight.gd turn), as far as
+# it reaches, for them and for whoever keeps close to them. What the pool has given
+# does nothing to the water.
 
 const Clock = preload("res://clock.gd")
 const SITE := "lagoon"
@@ -19,6 +23,7 @@ static var ENOUGH: float = preload("res://content.gd").data("moonlight").way.lig
 
 var centre := Vector2.INF
 var open := false
+const NEAR := 60.0           # nobody further off than this lights any of it
 
 func _init(map):
 	for s in map.sites:
@@ -42,3 +47,15 @@ func heed(map,now: bool):
 		map.open_sites[SITE] = true
 	else:
 		map.open_sites.erase(SITE)
+
+# Whether this whole night has no way, an hour before or after midnight alike.
+static func moonless(hour: float,age: float) -> bool:
+	var since := fposmod(hour-12.0,24.0)
+	for i in range(14,36):
+		if there(fposmod(12.0+i*.5,24.0),fposmod(age+(i*.5-since)/24.0,28.0)):
+			return false
+	return true
+
+# Whether they stand on the rocks, out on the water.
+static func on_rocks(motion) -> bool:
+	return motion.storey==0 and motion.map.blocked(motion.point) and motion.map.ways.any(func(way): return way.site==SITE and motion.point.distance_to(Geometry2D.get_closest_point_to_segment(motion.point,way.a,way.b))<=way.r)

@@ -148,6 +148,9 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = (missed if missed else "Welcome back.")+" "+message
 		else:
 			message = missed if missed else Voices.greeting(book,id,message,context,chance)
+		var brought := Moonlight.brought(book,id,context)
+		if brought:
+			message = brought
 	else:
 		book.visits.append(id)
 	var scolding := Moonlight.scolding(book,id,context)

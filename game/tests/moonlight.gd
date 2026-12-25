@@ -545,7 +545,7 @@ func sent():
 	var quiet := size_of(b)
 	wait(32)
 	told = frame(b)
-	check(told[13]>.8 and told[1].Mica[36].size()==2 and absf(told[1].Mica[36][0]-w.pool.climbed("Mica"))<.01,"somebody near sees the eggs and how far it has climbed")
+	check(told[13]>.8 and told[1].Mica[36].size()==3 and not told[1].Mica[36][2] and absf(told[1].Mica[36][0]-w.pool.climbed("Mica"))<.01,"somebody near sees the eggs and how far it has climbed")
 	check(size_of(b)-quiet==3,"which is three bytes (%d)" % (size_of(b)-quiet))
 	wait(20)
 	told = frame(b)

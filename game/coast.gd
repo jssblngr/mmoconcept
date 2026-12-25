@@ -166,6 +166,7 @@ func _ready():
 	glass = Sunglass.new(motion.map)
 	pool = Moonpool.new(motion.map)
 	motion.map.open_sites.erase(Lagoon.SITE)
+	motion.map.bearers.clear()
 	if not serving:
 		folk = preload("res://folk.gd").new(motion)
 		folk.clock = clock
@@ -1279,6 +1280,18 @@ func set_glass(state: Array):
 func tide():
 	if steps%World.LOOK_ROUND==0:
 		lagoon.look(motion.map,clock.hour,clock.moon)
+		if motion.lit>0 and not lagoon.open and Lagoon.on_rocks(motion) and Lagoon.moonless(clock.hour,clock.moon):
+			book.led = Moonlight.night_of(clock.day)
+
+# Whoever is about with a light of their own, for the rocks it shows (lagoon.gd):
+# east, south, how far, and how strong it is by now.
+func lights_of_their_own() -> Array:
+	var out := []
+	for actor in [hero]+(net.others.values() if net else []):
+		if actor.moon and actor.moon.own and actor.moon.level>0:
+			var at: Vector3 = actor.global_position
+			out.append(Vector4(at.x,at.z,actor.moon.reach,smoothstep(0.0,.12,actor.moon.level)*lerpf(.4,1.0,actor.moon.level)))
+	return out
 
 # Development, solo only: F10 leaves a helper standing where you are, or
 # moves them there; F10 beside them sends them away. They press whatever
@@ -1440,7 +1453,7 @@ func present(travel: Vector2, dt: float):
 		needs_view.advance(dt)
 	if pool_view:
 		pool_view.advance(motion.point,dt)
-		lagoon_view.advance(motion.point,lagoon.open,Lagoon.shine(clock.hour,clock.moon),skies.cloud if skies else 0.0,dt)
+		lagoon_view.advance(motion.point,lagoon.open,Lagoon.shine(clock.hour,clock.moon),skies.cloud if skies else 0.0,dt,lights_of_their_own)
 	if dt>0:
 		stage.advance(dt)
 	var speed := travel.length()/dt if dt>0 else 0.0
