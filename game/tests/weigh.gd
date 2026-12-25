@@ -20,7 +20,7 @@ const Training = preload("res://training.gd")
 const Party = preload("res://tests/party.gd")
 const Balance = preload("res://tests/balance.gd")
 const KINDS := ["bristleback","boar","stoat","hound","fox","wolf","strider"]
-var given := {"many":"100","way":"mixed","ticks":"600","warm":"600","seed":"1","trace":"","ranks":"60","watch":"","weather":"","kinds":",".join(KINDS)}
+var given := {"many":"100","way":"mixed","ticks":"600","warm":"600","seed":"1","trace":"","ranks":"60","watch":"","weather":"","kinds":",".join(KINDS),"scribe":"yes"}
 var world
 var bots := Party.new()
 var parties := []            # {"den","people","foes"}
@@ -70,6 +70,11 @@ func run():
 	world.folk.start(world.clock.hour)
 	bots.motion = world.habitat.motion
 	settle_in(many)
+	# As on a server, unless scribe=no.
+	if given.scribe=="yes" and "scribe" in world:
+		world.scribe = load("res://server/scribe.gd").new()
+		load("res://archive.gd").scribe = world.scribe
+		world.scribe.start()
 	var warm := int(given.warm)
 	var ticks := int(given.ticks)
 	var each := PackedInt64Array()
@@ -114,6 +119,8 @@ func run():
 		for g in world.people.values():
 			g.dirty = true
 			world.checkpoint(g)
+			if "scribe" in world and world.scribe:
+				world.scribe.settle(world.path_for(g.who))
 			trace.store_line("%s %s %s" % [g.who,FileAccess.get_md5(world.path_for(g.who)),g.fight.motion.point])
 		trace.close()
 	each = each.slice(warm)
@@ -125,6 +132,9 @@ func run():
 		many,given.way,given.seed,total/1000.0/ticks,each[ticks/2]/1000.0,each[ticks*95/100]/1000.0,spent.step/1000.0/ticks,world.write_usec/1000.0/ticks,world.writes/float(ticks),
 		spent.look/1000.0/ticks,spent.picture/1000.0/ticks,spent.record/1000.0/ticks,spent.works/1000.0/ticks,
 		sent/1000.0/many/(ticks/60.0),messages/float(many)/(ticks/60.0),world.habitat.roster.up.size(),100.0*fought/many/ticks,fell,risen])
+	if "scribe" in world and world.scribe:
+		print("  written in the background: %d files, %.2f ms each, %d still waiting" % [world.scribe.written,world.scribe.usec/1000.0/maxi(1,world.scribe.written),world.scribe.backlog()])
+		world.scribe.close()
 	# The debugger has to get the last word through.
 	for i in 5:
 		await process_frame

@@ -16,6 +16,8 @@ const Vault = preload("res://server/vault.gd")
 const Settings = preload("res://server/settings.gd")
 const Admin = preload("res://server/admin.gd")
 const Muse = preload("res://muse.gd")
+const Scribe = preload("res://server/scribe.gd")
+const Archive = preload("res://archive.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 const TOKEN_HOURS := 12
 const GATE_MINUTES := 15
@@ -138,6 +140,9 @@ func start(args):
 	last_backup = Time.get_ticks_msec()
 	world = World.new(coast.motion,vault.characters_dir())
 	world.dev = dev
+	world.scribe = Scribe.new()
+	Archive.scribe = world.scribe
+	world.scribe.start()
 	world.clock.start(args)
 	# weather=, cold= and snow= are for a development server (weather.gd).
 	world.weather.start(world.clock,args if dev else [],vault.weather_seed())
@@ -574,9 +579,12 @@ func close(peer: int,code: String,text: String):
 func send_characters(s: Session):
 	var list := []
 	for who in vault.characters_of(s.account.id):
-		var data = Vault.read_json(vault.characters_dir()+who+".json")
+		var data
 		if world.people.has(who):
 			data = world.people[who].book.record()
+		else:
+			world.scribe.settle(vault.characters_dir()+who+".json")
+			data = Vault.read_json(vault.characters_dir()+who+".json")
 		if data:
 			list.append({"name":who,"profession":data.get("profession","Traveller"),"worn":data.get("worn",{}),"hood":data.get("hood",false),
 				"aboard":not World.Wardrobe.passage(data.get("voyage",{})).is_empty()})
@@ -975,6 +983,7 @@ func housekeeping():
 		if not vault.owns_lock():
 			log_line("Another process took the world data lock. Closing without further saves.")
 			started = false
+			world.scribe.close(false)
 			get_tree().quit(1)
 			return
 		vault.refresh_lock()
@@ -1018,6 +1027,7 @@ func save_all():
 
 func backup(label: String) -> String:
 	save_all()
+	world.scribe.flush()
 	last_backup = Time.get_ticks_msec()
 	var name: String = vault.backup(label)
 	if name:
@@ -1044,7 +1054,13 @@ func shutdown(reason: String):
 func _exit_tree():
 	if world and started:
 		save_all()
+		world.scribe.close()
+		if world.scribe.troubled:
+			log_line("SAVE FAILED for %s. Check free disk space." % ", ".join(world.scribe.failures()))
 		log_line("Kettlewick closed. Saves %d total us %d" % [world.writes,world.write_usec])
+	if world and world.scribe:
+		world.scribe.close()
+		Archive.scribe = null
 	if vault:
 		vault.release()
 	if is_inside_tree() and multiplayer.multiplayer_peer:

@@ -309,15 +309,26 @@ func checkpoint(g: Guest):
 	if not g.dirty and state==g.saved:
 		return
 	var start := Time.get_ticks_usec()
-	if g.book.save():
+	if scribe and g.book.file:
+		scribe.put(g.book.file,g.who,g.book.as_they_stand(),g.book.archive)
+		g.saved = state
+		g.dirty = false
+	elif g.book.save():
 		g.saved = state
 		g.dirty = false
 	else:
-		push_error("Unable to checkpoint "+g.book.file)
-		g.saved.clear()
-		g.fight.log_event("Save failed. Check server.")
+		unsaved(g)
 	writes += 1
 	write_usec += Time.get_ticks_usec()-start
+
+# On a server the files are written in the background (server/scribe.gd).
+var scribe
+
+func unsaved(g: Guest):
+	push_error("Unable to checkpoint "+g.book.file)
+	g.saved.clear()
+	g.dirty = true
+	g.fight.log_event("Save failed. Check server.")
 
 func interrupt(g: Guest):
 	g.halt()
@@ -1025,6 +1036,12 @@ func beds_near() -> bool:
 
 func step():
 	tick += 1
+	if scribe and scribe.troubled:
+		for who in scribe.failures():
+			if people.has(who):
+				unsaved(people[who])
+			else:
+				push_error("Unable to save %s, who has left." % who)
 	making.settle(tick)
 	if tick%30==0:
 		sync_chunks()

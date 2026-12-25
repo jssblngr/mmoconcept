@@ -188,7 +188,13 @@ func valid(d,items,subjects) -> bool:
 			return false
 	return number(c.get("hp")) and number(c.get("balance")) and number(c.get("cooldown"),0,.85) and Vector2(c.dx,c.dn).length()>.99
 
+# Who writes travellers down in the background, on a server (server/scribe.gd).
+# Whatever waits there for a file is written before anybody here touches it.
+static var scribe
+
 func read(path,items,subjects):
+	if scribe:
+		scribe.settle(path)
 	var missing := true
 	primary_ok = false
 	for suffix in [".new","",".bak"]:
@@ -232,6 +238,12 @@ static func put_checked(base: String,text: String) -> bool:
 	return ok
 
 func write(path,data) -> bool:
+	if scribe:
+		scribe.settle(path)
+	return put(path,data)
+
+# On whichever thread. Nobody else may be at this file (scribe.gd sees to it).
+func put(path,data) -> bool:
 	var base := ProjectSettings.globalize_path(path)
 	if not put_checked(base,JSON.stringify(data,"",true,true)):
 		return false
