@@ -49,9 +49,39 @@ A glint is a stamped brass flake. New purse starts empty. Nib buys one unit per 
 | 0.68, by a Healer who never gives of themselves | 42% |
 | 0.68 | **69%** |
 
-### The first evening
+### A new Healer alone
 
-Two Fighters and a Healer, all new, for two hours. *Measured, bots.*
+This is how most begin, as the creator expects: they strike easy creatures themselves and mend themselves in between. *Measured, bots, two runs each, minutes of hunting.*
+
+| Ranks | 10 | 20 | 30 | 40 | 50 | 60 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Healer, 0.67.1 | 4 | 23 | 45 | 64 | 102 | 128 |
+| Healer, 0.68 | 8 | 26 | 57 | 72 | 117 | 166 |
+| Fighter | 7 | 38 | 75 | 104 | 159 | 193 |
+
+**They are ahead of a Fighter from about the fifteenth rank on,** by less than before. They go back to the well after 5% of fights, a Fighter after 41%. So the slow Spirit spoils nothing here, and mending oneself needn't be softened.
+
+**What an hour of hunting brings, alone and in a three.** *Experience, measured, bots, two runs, each at the best of four to twelve kinds of creature. A fifth either way is chance.*
+
+| Ranks | Fighter alone | Healer alone | Fighter in a three | its Healer, who only mends | Fighter in a three | its Healer, who strikes too |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 2,800 | 5,700 | 4,900 | 1,500 | 4,700 | 1,500 |
+| 20 | 2,900 | 5,900 | 4,000 | 1,100 | 4,100 | 2,000 |
+| 50 | 3,600 | 5,900 | 4,800 | 2,300 | 4,200 | 2,200 |
+| 60 | 2,200 | 5,800 | 4,900 | 2,600 | 5,000 | 2,900 |
+| 80 | 1,900 | 5,500 | 5,900 | 3,700 | 6,300 | 4,200 |
+| 100 | 1,800 | 5,500 | 6,800 | 3,800 | 7,100 | 5,200 |
+| 150 | 1,700 | 5,100 | 10,600 | 5,300 | 10,500 | 8,200 |
+
+- **A Healer beside Fighters never learns more than they do,** striking and mending afterwards included.
+- **For a Fighter company pays from the start,** and more and more: twice as much at 60 ranks, four times at 100 and six times at 150.
+- **For a Healer it pays later.** Up to 80 ranks they learn more alone. At 100 it is level if they strike too, and at 150 it is half as much again. Whoever only mends learns less than alone until about 150.
+- **A Fighter doesn't last longer alone than a Healer,** though that was the intention. It was so before 0.68 as well. The fights go as well for both. But after one fight in ten a Fighter alone walks back to the well, about nine minutes there and back from the hive's scouts, and a Healer mends where they stand.
+- **In fights at the edge of what a group can do** the Healer's part is much larger, 93% of a Fighter's at 60 ranks and 110% at 150 (below). The hunts above are those that pay best by the hour, and there nobody is hurt much.
+
+### A first evening of only mending
+
+Two Fighters and a Healer, all new, for two hours, and the Healer never strikes. Hardly anybody will begin like that. *Measured, bots.*
 
 | | Before | Mending counts after the fight | 0.68 |
 | --- | ---: | ---: | ---: |
@@ -339,7 +369,7 @@ A projection, not a measurement of people. It takes the den that teaches each gr
 | Healer in a regular three | 16 | 49 | 185 | 353 | 639 | 878 | 1,210 | 1,458 | 1,844 | 2,549 |
 
 - **These are higher than the table before 0.56, for two reasons.** That one was older than the hive, whose redjaws teach a lot. It also walked to the middle den of each kind in the whole region, and measured the hive as 11 km away. It now goes to the eight nearest, and into the hive by its mouth.
-- **What 0.68 changed is the beginning.** After ten hours a Healer in mixed company is level with where they were, and 3% ahead after a year. In the first two hours they have 25 ranks and not 37. What a Healer learns by mending after a fight is not counted here, and it is worth most in just those hours ([measured](#the-first-evening)). In 0.56 a Healer always alone had 469 after a year.
+- **What 0.68 changed is the beginning.** After ten hours a Healer in mixed company is level with where they were, and 3% ahead after a year. In the first two hours they have 25 ranks and not 37. What a Healer learns by mending after a fight is not counted here, and it is worth most in just those hours ([measured](#a-first-evening-of-only-mending)). In 0.56 a Healer always alone had 469 after a year.
 - **The frontier itself changes little.** Measured the same way, `main` without it gives a lone Fighter 384 and a lone Healer 473 ranks after a year, against 388 and 469 with it.
 - **The first evening** brings a Fighter 55 to 70 ranks near home, and a lone Healer 54, but only about 16 to a Healer in a regular three.
 - **Two years at five hours a week** is about 1,050 to 1,130 ranks in mixed company. Someone always alone is near 510 as a Fighter and 620 as a Healer, so company is worth about twice as much without solo play ever stopping.
