@@ -394,7 +394,9 @@
 	"dens": [
 		{"name":"Meadow14_32a","creature":"grouse","count":6,"at":[2791.5,6160.5],"variant":"meadow_grouse"},
 		{"name":"Meadow14_32f","creature":"deer","count":5,"at":[2725.5,6289.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow14_32n","creature":"grouse","count":5,"at":[2872.5,6265.5],"variant":"meadow_grouse"}
+		{"name":"Meadow14_32n","creature":"grouse","count":5,"at":[2872.5,6265.5],"variant":"meadow_grouse"},
+		{"name":"Prowl14_32a","creature":"beetle","count":1,"at":[2709.5,6177.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl14_32b","creature":"grouse","count":6,"at":[2788.5,6254.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

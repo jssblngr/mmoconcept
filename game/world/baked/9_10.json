@@ -738,7 +738,9 @@
 	"dens": [
 		{"name":"Wild9_10","creature":"hound","count":2,"at":[1892.0,2065.0],"variant":"gloam_hound"},
 		{"name":"Broad9_10b","creature":"boar","count":4,"at":[1836.5,1948.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Broad9_10h","creature":"boar","count":3,"at":[1746.5,2101.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Broad9_10h","creature":"boar","count":3,"at":[1746.5,2101.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl9_10a","creature":"stoat","count":2,"at":[1787.5,2028.5],"variant":"dusk_stoat"},
+		{"name":"Prowl9_10b","creature":"strider","count":2,"at":[1910.5,1936.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

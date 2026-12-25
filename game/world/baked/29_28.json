@@ -1059,7 +1059,10 @@
 	"dens": [
 		{"name":"Spruce29_28a","creature":"bristleback","count":3,"at":[5649.5,5427.5],"variant":"black_bristleback"},
 		{"name":"Meadow29_28b","creature":"grouse","count":5,"at":[5719.5,5561.5],"variant":"meadow_grouse"},
-		{"name":"Lights29_28","creature":"wisp","count":3,"at":[5584.5,5400.5],"variant":"far_wisp"}
+		{"name":"Lights29_28","creature":"wisp","count":3,"at":[5584.5,5400.5],"variant":"far_wisp"},
+		{"name":"Prowl29_28a","creature":"strider","count":1,"at":[5732.5,5464.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl29_28b","creature":"hound","count":2,"at":[5665.5,5522.5],"variant":"gloam_hound: 1, holt_hound: 1"},
+		{"name":"Prowl29_28c","creature":"hound","count":2,"at":[5598.5,5510.5],"variant":"gloam_hound: 1, holt_hound: 1"}
 	],
 	"residents": [],
 	"regions": [],

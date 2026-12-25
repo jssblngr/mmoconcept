@@ -321,7 +321,9 @@
 		[5203.489,6953.252,1.312]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl27_36a","creature":"hound","count":2,"at":[5227.5,7051.5],"variant":"holt_hound"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

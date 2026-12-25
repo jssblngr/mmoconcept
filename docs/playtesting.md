@@ -2542,6 +2542,37 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 
 **Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles were still made on others, so `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Since then tiles are made on the main thread there too, and [it no longer turns up](#without-a-screen-one-thread). Neither players nor the server were affected: a server draws nothing.
 
+## 0.77 · Danger
+
+New suites, all without a display, from `game/`, each with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s`:
+
+| Suite | What it does |
+| --- | --- |
+| `tests/tempers.gd` | Passes or fails, in a quarter of a minute. That dens move, and keep off the supply road and doorsteps. That hunters stand in every 200 m of open country. Each temper by what it does: cuts off, lies flat, skulks, springs away, calls, runs hurt. That whoever turns away early gets away |
+| `tests/crossings.gd` | A fresh traveller runs seven ways through the world. Name one, `seeds=8`, `ranks=100`. `measure` only prints. Every second one steers round whatever they can see within 26 m |
+| `tests/barrow.gd` | Barrow's days on the road with a traveller beside him, about a minute each: `days=1 from=N`, even days out, odd days back |
+| `tests/prey.gd` | Who can hunt what: `role=Fighter ranks=0,3,6 out=file.json`. The tables in [hunting](hunting.md) |
+
+**Linux, Godot 4.7.2, isolated saves.**
+
+**Joined with 0.76.0, as 0.77.0: 0 failures** in the seven core suites, accounts, sharing, select, `life.sh`, `coach.sh`, `shared.sh`, `online.sh`, `chest.sh`, `wisp.sh`, and in tempers, danger, creatures, wild, fauna_art, wire, content, chunking, coach, toll, archery, weapons, named, draw, blows, care, elusive, ember, wisp, night, chat, bar, hive, hive_fights, group, raising, balance, pace, atlas, tiles, walks, ways, roads, roofs, landmarks, leaks, folk, crowd, giving, needs, teachers, training, untraining, tavern, voyage, water, weather, climb, delivery, smooth, workshop, felling, forge, fishing, chest and two dozen smaller ones. The seven, `life.sh` and `shared.sh` also passed on the untouched copy before.
+
+**Again with 0.76.1 joined in, before it went to `main`:** 0 failures in the seven core suites, tempers, danger, creatures, wild, wire, content, chunking, coach, toll, archery, weapons, named, hands, blows, care, elusive, ember, wisp, hive, raising, needs, group, chest, night, bar, crowd, earth, kindling, training, accounts, sharing and select, and in `life.sh`, `shared.sh`, `online.sh`, `coach.sh`, `chest.sh` and `wisp.sh`.
+
+**Sixty people at once,** `throng.sh` run from the editor, twice each with 0.76.1 and with this, in turn: 15.5 and 16.9 ms a tick before, 16.9 and 17.3 now. Nobody was cut off. The server held 462 MB before and 595 MB now. An exported server was not measured.
+
+**Fail here and on the untouched copy alike,** one or more checks each, and were left alone: `walls`, `relief` and `expedition`. (`hands` failed too, and 0.76.1 has put it right.) In `expedition` the two walkers now get further and are killed on the way. `west` fails there by the hundred and was not run here.
+
+**`system` fails one check since 0.76,** not from this change: **Z**, which tries the weapons in solo play, is not on the Keys page.
+
+**The crossings** in the [status](project-status.md#077--danger--25-december) were run before 0.72 to 0.76 were joined in, eight trips a way. Two more a way on 0.77.0 gave the same picture: 8 to 13 dens in ten minutes, all eight travellers bound for Cedarhearth and Tamarak fell, one of two did in the North Wood, and nothing went for anybody on the supply road.
+
+**Barrow:** eight days, four out and four back. Nothing went for him.
+
+**Changed on purpose:** two of the replay's three digests, because what bites notices from further off and moves faster. With the bristleback's 0.71 numbers put back, today's code gives all three old ones exactly. `shared.gd` reads how far a bristleback wanders from its own numbers, where 5.4 m was written in. `workshop.gd` expects more creatures and a bristleback that runs. `wild.gd` lets a heron stand in the marsh, away from open water, as one always has. `respawn.gd` leaves the rest of a creature's own den out when it checks that it comes back to the same spot wherever the player is: a seal whose place is blocked lies down in its neighbour's once somebody wakes it.
+
+**Not tried:** a Mac, people, the frame rate with so many more creatures about, and whether anybody can tell the tempers apart.
+
 ## 0.72 · Making things, simpler
 
 The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get right, felling too complicated, Tarn hard to find, fishing clunky. [Their words](decisions.md#25-december--making-things-simpler) are kept apart from the results here.
@@ -2640,3 +2671,50 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 **One that comes and goes.** `forge.sh` fails on a busy machine, at "the camera is near" or "and answered": 5 of 12 on untouched `main` with six side by side. At the forge the server sends the very same bytes as before.
 
 **Not tested:** a Mac, and a real crowd over the internet.
+
+## Room for more people
+
+`sh tools/throng.sh many=60 way=mixed seconds=20` starts a real server with disposable storage and signs in that many real encrypted clients, who steer 60 times a second. `way` is `mixed` (three in ten in town, the rest in parties of five), `crowd` (all in one spot) or `apart`. `PACKAGE=/path/to/server/folder` measures an exported server. It reports the server's load, what the clients heard, and whether anybody was cut off. The clients are bots that walk and stand. They don't fight as players do.
+
+**Linux, Godot 4.7.2, 25 December 2026, one 2.1 GHz Xeon core whose speed swings by about half.** A tick may take 16.7 ms.
+
+The world and its sending alone, in one process, on 0.72.2, old and new turn about, the middle of three runs:
+
+| People | Where | Before | After |
+| ---: | --- | ---: | ---: |
+| 24 | mixed | 8.7 ms | 5.2 ms |
+| 50 | mixed | 22.5 ms | 10.0 ms |
+| 100 | mixed | 74.7 ms | 22.2 ms |
+| 50 | one crowd | 48.1 ms | 13.1 ms |
+| 100 | one crowd | 197.0 ms | 26.8 ms |
+| 50 | each alone | 37.7 ms | 14.0 ms |
+
+An exported server with real encrypted clients on the same computer. Before is 0.72.2, after is 0.76.0 with this work joined in:
+
+| People | Where | Before | After |
+| ---: | --- | --- | --- |
+| 60 | mixed | 18 cut off | nobody cut off, 60 of 60 ticks a second (14 ms), twice |
+| 80 | mixed | not run | nobody cut off, 51 of 60 |
+| 100 | mixed | 73 cut off (another test ran beside it for part of the time) | nobody cut off, 39 and 41 of 60 |
+| 50 | one crowd | 25 cut off | nobody cut off, 60 of 60 (12 ms) |
+| 100 | one crowd | not run | nobody cut off, 35 of 60 |
+
+An earlier run of 60 on a slower moment of the same machine reached 55 of 60 ticks. Memory stays under 400 MB. Each client hears 15 to 20 kB a second when people are spread about, 100 kB in a crowd of 50 and up to 200 kB in one of 100 that keeps its pace.
+
+**The same play.** Old and new code were run side by side from the same seeds, with 40 bots who fight, heal, fall and raise. After 700 ticks everything sent and everything kept was the same to the last byte: three seeds on 0.72.2 and two on 0.76.0.
+
+**Suites, on 0.76.0 with this joined in.** 0 failures in the seven gameplay suites and in accounts, sharing, select, care, raising, wire, giving, wisp, coach, doorway, draw, archery, ember, moonlight, satchel, night, folk, group, chest, named, weapons, lagoon and content, and in `life.sh`, `shared.sh`, `online.sh`, `coach.sh`, `wisp.sh`, `chest.sh` and `rocks.sh`.
+
+**As 0.76.1, with the works' own datagram joined in, before it went to `main`:** 0 failures in the seven gameplay suites, hands, accounts, sharing, select, care, raising, wire, giving, wisp, coach, draw, archery, chunking, lagoon, folk, chest, weapons, forge, fishing and felling, and in `life.sh`, `shared.sh`, `online.sh`, `hands.sh` and `coach.sh`.
+
+**Fail without this work too** (0.72.2, not tried again on 0.76.0): four checks in `creatures` about the far wisp, and two in `hive_fights`. Those two hang on chance: four Fighters and a Healer of 600 ranks lost all three of their fights with the Queen, and they win [30% of 40](economy.md#an-old-healer-alone). At that rate three in a row are lost about one time in three.
+
+**What still stands in the way of 100:**
+- **A faster core.** A tick at 100 people takes 23 ms here and may take 16.7. A core half as fast again should do it. Not measured.
+- **The players' own computers.** Without a screen, 99 others in view cost 36 ms of each frame on this processor and 49 cost 15 ms, nearly all of it moving their bodies. With the lighter way that far-off villagers already have, for all but the nearest twelve, 99 cost 13 ms. That is an experiment and not built. Nobody has seen such a crowd on a Mac.
+- **Everybody signing in at once.** A password takes 2.9 s to check here, two at a time, with 16 waiting. The rest are told that the server is busy.
+- **Rats.** About nineteen creatures near Pebblewick suit a newcomer, back after 19 to 26 s. By reckoning, not by test, that keeps five to eight newcomers busy at once.
+
+**What the land holds,** by reckoning: 26 km² and some 5,200 creatures. A hundred people in parties of four or five have about 1.2 km² to a party, with the next one some 500 m off. The world is large enough for 100. It is too large for ten.
+
+**Needs the Mac.** That nothing feels different, alone and on your own server.

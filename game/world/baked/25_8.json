@@ -373,7 +373,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"LastWalkWisps","creature":"wisp","count":5,"at":[4952.0,1690.0],"variant":"marsh_wisp"},
-		{"name":"Shore25_8q","creature":"heron","count":1,"at":[4814.5,1666.5],"variant":"grey_heron"}
+		{"name":"Shore25_8q","creature":"heron","count":1,"at":[4814.5,1666.5],"variant":"grey_heron"},
+		{"name":"Prowl25_8a","creature":"crab","count":2,"at":[4907.5,1566.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"}
 	],
 	"residents": [],
 	"regions": [

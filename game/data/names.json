@@ -165,6 +165,10 @@
 		"king_toad": "king toad",
 		"blue_wisp": "blue wisp",
 		"marsh_wisp": "marsh wisp",
-		"far_wisp": "wisp"
+		"far_wisp": "wisp",
+		"white_hare": "white hare", "blue_crab": "blue crab", "white_stoat": "white stoat", "moss_bristleback": "moss bristleback", "rust_bristleback": "rust bristleback",
+		"white_strider": "white strider", "ash_hound": "ash hound", "black_fox": "black fox", "red_boar": "red boar", "white_wolf": "white wolf",
+		"red_toad": "red toad", "wood_lynx": "wood lynx", "shade_lynx": "shade lynx", "gulon": "gulon", "hoary_gulon": "hoary gulon",
+		"dor_beetle": "dor beetle", "horned_beetle": "horned beetle", "rust_beetle": "rust beetle", "midnight_beetle": "midnight beetle", "pond_newt": "pond newt", "spotted_newt": "spotted newt", "red_newt": "red newt"
 	}
 }

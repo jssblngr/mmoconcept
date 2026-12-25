@@ -347,7 +347,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow16_19h","creature":"strider","count":2,"at":[3132.5,3813.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Meadow16_19p","creature":"wolf","count":3,"at":[3222.5,3742.5],"variant":"grey_wolf"}
+		{"name":"Meadow16_19p","creature":"wolf","count":3,"at":[3222.5,3742.5],"variant":"grey_wolf"},
+		{"name":"Prowl16_19a","creature":"stoat","count":2,"at":[3120.5,3736.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl16_19b","creature":"beetle","count":1,"at":[3102.5,3655.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl16_19c","creature":"hare","count":3,"at":[3256.5,3830.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl16_19d","creature":"bristleback","count":1,"at":[3252.5,3666.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

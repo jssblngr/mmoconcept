@@ -1,7 +1,8 @@
 # Contact sheets of the animals, on their own, at the game's camera angle.
 #   cd game; xvfb-run -a -s "-screen 0 1600x1000x24" godot --audio-driver Dummy \
 #     --rendering-driver opengl3 -s ../tools/fauna/sheet.gd -- out=/tmp/x.png boar wolf/3 deer:stag/1@2.5
-# A word is shape[:variant id][/pose][@speed][+scale][~tint], poses numbered as in
+# A word is [label=]shape[:variant id][/pose][@speed][+scale][~tint], with _ for a
+# space in the label, poses numbered as in
 # pose.gd, or 20 lunge, 21 fallen, 22 alert. close=2 looks nearer, up=5 higher,
 # cols= columns, turn= degrees, hour= of the day, frames= to run first.
 extends SceneTree
@@ -74,6 +75,9 @@ func run():
 	var land := Flat.new()
 	for k in words.size():
 		var word := words[k]
+		var title := word
+		if "=" in word:
+			title = word.get_slice("=",0).replace("_"," "); word = word.get_slice("=",1)
 		var tint := "ffffff"
 		var pace := 0.0
 		var pose := 0
@@ -99,7 +103,7 @@ func run():
 		world.add_child(b)
 		pairs.append([b,s,spot,pace])
 		var label := Label3D.new()
-		label.text = words[k]
+		label.text = title
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.font_size = 40
 		label.pixel_size = .0045/close

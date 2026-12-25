@@ -305,7 +305,9 @@
 		[1725.031,6595.383,1.403]
 	],
 	"groups": [1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl8_34a","creature":"fox","count":1,"at":[1669.5,6556.5],"variant":"moor_fox"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

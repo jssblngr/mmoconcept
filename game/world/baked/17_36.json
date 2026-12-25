@@ -445,7 +445,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath17_36a","creature":"grouse","count":6,"at":[3380.5,7074.5],"variant":"moor_grouse"}
+		{"name":"Heath17_36a","creature":"grouse","count":6,"at":[3380.5,7074.5],"variant":"moor_grouse"},
+		{"name":"Prowl17_36a","creature":"bristleback","count":1,"at":[3335.5,7004.5],"variant":"rust_bristleback: 3, black_bristleback: 1"},
+		{"name":"Prowl17_36b","creature":"grouse","count":4,"at":[3441.5,6959.5],"variant":"moor_grouse"},
+		{"name":"Prowl17_36c","creature":"bristleback","count":2,"at":[3350.5,6937.5],"variant":"rust_bristleback: 3, black_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

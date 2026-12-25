@@ -1,4 +1,4 @@
-# Bestiary · for the creator · numbers from 0.56
+# Bestiary · for the creator · numbers from 0.77
 
 ## Spoilers
 
@@ -8,7 +8,9 @@ Everything here is prototype tuning (see [decisions](decisions.md#039--things-th
 
 ![Every creature and variant at play zoom 18](art/creatures-sheet.jpg)
 
-The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [hounds at the forest edge](art/creatures-forest.jpg), [crabs on the north shore](art/creatures-coves.jpg), [striders on the Highsward](art/creatures-field.jpg).
+*The first eight kinds, from 0.39. The newest are under [danger](#danger-since-077).* The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [hounds at the forest edge](art/creatures-forest.jpg), [crabs on the north shore](art/creatures-coves.jpg), [striders on the Highsward](art/creatures-field.jpg).
+
+Who can hunt what, and where it is found round Pebblewick: [hunting](hunting.md).
 
 ## How to read the tables
 
@@ -23,6 +25,61 @@ The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [houn
 - **Hits** is how many blows it takes. **Bite** is the health one bite takes from a traveller who isn't guarding (a fresh traveller has 100).
 - **Lesson** is how much it has to teach, on the same hidden scale as a traveller's combat standing ([economy](economy.md#039--what-a-kill-teaches)). It teaches in full while you are at or below it, fades as you outgrow it, and teaches nothing 3 levels past it. From 6 to 10 levels above you it teaches only as far as your own blows reach.
 - **Look** is what tells it apart at play zoom.
+
+## Danger, since 0.77
+
+The creator, on 25 December: *"There's still large swaths of land with no danger. Creatures need to be more random and widespread in their environments."* 9,768 creatures live in 3,640 dens, where 5,172 lived in 1,732.
+
+**Dens move.** While nobody is near, a den of the open country wanders, 20 to 60 metres round its marker, more often toward whoever is about than away. Nobody learns a safe line across the land by heart. Dens keep out of earshot of the supply road, where Barrow goes, and of doorsteps ([country.gd](../game/country.gd)).
+
+**Creatures run.** Most of what hunts now runs a little faster than a traveller, for three to five seconds. Then it has to get its breath back. So running away works, if you began early enough and don't run into the next one.
+
+**No two alike.** Whatever hunts draws a temper when it comes into the world, and another when it comes back ([temper.gd](../game/temper.gd)). Each has something to see.
+
+| Temper | What it does | How to know it, and what helps |
+| --- | --- | --- |
+| steady | like any other of its kind | |
+| bold | notices from further off, comes at once, follows further | it doesn't hesitate |
+| dogged | out of breath it trots on along your trail, a little slower than you run | it is still there when you stop. Turn and fight, or go far |
+| cutter | runs to where you will be | turn |
+| lurker | lies flat until you are nearly on it, then comes very fast | look at the grass |
+| skulker | keeps beside you, low and out of reach, until you stop, bleed, have your hands full or it has waited long enough | walk at it |
+| darter | bites, springs away and comes from another side | wait for it |
+| caller | calls first. Everything that hunts and hears it comes, whatever kind it is | kill it first, or be gone |
+| wily | badly hurt it runs off, and comes back | don't rest |
+
+Which kinds have which is under `tempers` in creatures.json. Wolves share one between the pack. Rats, crabs, the hive, mossbacks and everything harmless have none.
+
+![Lynx, gulon, beetles and newts](art/danger/kinds.jpg)
+
+![The recolours, each with manners of its own](art/danger/recolours.jpg)
+
+| Kind and variant | Habit | Look | Hits | Bite | xp | Lesson | Drops |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| **wood lynx** | territorial | sand and grey, tufted ears, spotted flanks | 7 | 15 | 58 | 9.5 | lynx pelt 30% |
+| shade lynx | territorial | larger and nearly black. Notices from 21 m | 10 | 22 | 88 | 12.5 | lynx pelt 30% |
+| **gulon** | territorial | low, dark and shaggy with a pale band. Slower than you, but goes on for ever | 9 | 16 | 66 | 10.5 | gulon pelt 30% |
+| hoary gulon | territorial | larger, frosted grey | 13 | 22 | 98 | 13 | gulon pelt 30% |
+| **dor beetle** | guardian | knee-high, dull brown, hardly a horn | 3 | 7 | 26 | 3 | beetle horn 5% |
+| horned beetle | guardian | green, as long as a wolf, with a pale forked horn | 10 | 17 | 56 | 8 | beetle horn 30% |
+| rust beetle | guardian | smaller, rust-red | 8 | 15 | 62 | 8.5 | beetle horn 30% |
+| midnight beetle | guardian | huge, blue-black | 16 | 25 | 94 | 12 | beetle horn 30% |
+| **pond newt** | pack | small, moss green | 2 | 6 | 22 | 2.8 | newt skin 12% |
+| spotted newt | pack | black with yellow spots | 4 | 10 | 32 | 5.5 | newt skin 30% |
+| red newt | pack | large, red all over | 6 | 15 | 52 | 8.5 | newt skin 30% |
+| white hare | skittish | white | 2 | 0 | 20 | 2.2 | hare pelt 20% |
+| blue crab | ambusher | blue. Rushes from 4.6 m | 4 | 9 | 30 | 4 | shell 25% |
+| white stoat | pack | white. Calls whatever hunts and hears it | 3 | 9 | 28 | 6.5 | stoat fur 20% |
+| moss bristleback | territorial | moss green. Lies flat in the grass | 7 | 20 | 50 | 7 | dusk silk 22% |
+| rust bristleback | territorial | rust red. Comes at once, and at where you will be | 6 | 17 | 48 | 6.5 | dusk silk 22% |
+| white strider | roamer | white. Keeps beside you and waits | 7 | 17 | 44 | 8.5 | quill 25% |
+| ash hound | pack | ash grey. Doesn’t give up, and calls | 8 | 18 | 72 | 11.5 | hound hide 25% |
+| black fox | prowler | blue-black | 3 | 4 | 30 | 3.5 | fox pelt 30% |
+| red boar | guardian | red-brown. Little patience | 8 | 19 | 62 | 9.5 | tusk 25%, venison 30% |
+| white wolf | stalker | white, in the north. Watches from 42 m | 8 | 15 | 68 | 11 | wolf pelt 28% |
+| red toad | lunger | brick red | 4 | 14 | 44 | 7.5 | toad gland 30% |
+
+The models were made for the game by [tools/fauna](../tools/fauna/species.py). Nib buys a newt skin for 2 glints, a beetle horn for 4, a lynx or gulon pelt for 5. Nobody makes anything from them yet.
 
 ## The kinds
 
@@ -52,20 +109,24 @@ The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [houn
 
 The elder mossback stays away for ten minutes after it falls. The two mill rats of 0.42.2 are not listed here: 2 and 3 hits, a bite of 20, 40 and 60 xp, lessons 2 and 3.
 
-### Noticing from further off
+### Noticing and following, since 0.77
 
-Changed with the [bow trial](decisions.md#056--a-bow-to-try), online as well as solo. A bow reaches 9 metres.
+Metres. "Gives up" is how far off it lets you go, "from home" how far it follows from its den. A temper changes these by a third or more either way.
 
-| Creature | Notices from | Before |
-| --- | ---: | ---: |
-| vicious rat | 8 m | 6.2 m |
-| reed stoat, dusk stoat | 7.5, 8.5 m | 5, 6 m |
-| both striders | 9 m | 6.5 m |
-| bristleback, pale, black | 8.5, 9, 9.5 m | 6, 6.5, 7 m |
-| holt and gloam hound | 9.5 m | 7 m |
-| mossback, lichen, elder | 6, 6, 6.5 m | 3.4, 3.4, 4.2 m |
+| Creature | Notices from | Before | Gives up | Before | From home | Before |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| reed stoat, dusk stoat | 12, 14 | 7.5, 8.5 | 24, 28 | 12, 14 | 45, 60 | 14, 18 |
+| bristleback, pale, black | 13, 14, 15 | 8.5, 9, 9.5 | 24 | 11 | 50, 50, 60 | 14, 14, 16 |
+| grey, crested strider | 17, 19 | 9 | 34, 38 | 16, 20 | 110, 150 | 55, 80 |
+| holt, surf, gloam hound | 17, 19, 17 | 9.5, 12, 9.5 | 36, 38, 40 | 18, 20, 20 | 90, 70, 130 | 26, 18, 32 |
+| wolves (they watch from 34, before 26) | 12 | 9 | 46 | 36 | 160 | 75 |
+| boar (they watch from 18, before 13) | 6 | 3.6 | 30 | 20 | 70 | 30 |
+| moose, bears | 6.5, 7 | 4.4, 4.6 | 34, 38 | 24, 26 | 75, 90 | 36, 42 |
+| toads | 8 | 5.2 | 20 | 12 | 32 | 16 |
+| shingle, red, great crab | 2.8, 3.2, 4.2 | 2.2, 2.6, 3.4 | 8, 8, 9 | 4.5, 4.5, 6 | 10, 10, 12 | 6, 6, 7 |
+| mossback, elder | 7.5, 8 | 6, 6.5 | 13 | 8.5 | 14 | 9 |
 
-Bristlebacks, mossbacks and vicious rats also follow a little further than they did, so that none gives up before it has begun. Everything else is as it was: what lies in wait should still surprise you, and the first rats should still let you pass.
+Both sorts of shed rat are as they were, and so is the hive. A bow reaches 9 metres, so an archer seldom gets a first shot unseen now.
 
 The first variant of each kind (bold) is the usual one. Nib buys the new drops for 1 (hare pelt, shell), 2 (stoat fur, quill), 3 (hound hide) and 4 (scute) glints. Nobody makes anything from them yet.
 
@@ -105,7 +166,7 @@ Distances to notice and to call are walked along the tunnels.
 
 ![Deer, wolves, moose, Redjaw, boar and herons where they live](art/frontier/wild.jpg)
 
-The open frontier added fifteen kinds, twenty-four with the old ones, and nine habits. With the hive, 5,151 creatures live in 1,719 dens. Only those within 60 m of somebody are awake.
+The open frontier added fifteen kinds and nine habits. Since 0.77 there are 9,768 creatures in 3,640 dens, the hive included. Only those within 60 m of somebody are awake.
 
 **How the new habits think.** This is what players are meant to work out for themselves.
 
@@ -160,32 +221,36 @@ Old Marrow is one bear with one den. It appears only there.
 
 | Kind | Creatures | Dens | Country |
 | --- | ---: | ---: | --- |
-| deer | 1,099 | 243 | fields, woods and the felled hill |
-| grouse | 1,094 | 228 | fields, woods and moor |
-| hare | 644 | 188 | fields, dunes and moor |
-| boar | 251 | 102 | broadleaf woods, some fields |
-| wolf | 251 | 66 | the Blackspruce, the downs and the moor |
-| bristleback | 225 | 116 | fields and woods |
-| hound | 192 | 100 | woods and far fields |
-| fox | 183 | 183 | fields, woods and moor |
-| piper | 182 | 33 | beaches and river sand |
-| marmot | 114 | 24 | the North Moor |
-| stoat | 97 | 38 | reeds and field edges |
-| strider | 97 | 67 | far fields, marsh and moor |
-| gull | 76 | 21 | beaches and river mouths |
-| toad | 59 | 20 | the marsh |
-| heron | 61 | 39 | marsh and river banks |
+| deer | 1,558 | 363 | fields, woods and the felled hill |
+| grouse | 1,626 | 346 | fields, woods and moor |
+| hare | 940 | 272 | fields, dunes and moor |
+| hound | 710 | 325 | woods, far fields and beaches |
+| stoat | 731 | 258 | reeds, fields and wood edges |
+| bristleback | 616 | 342 | fields and woods |
+| wolf | 608 | 165 | the Blackspruce, the downs and the moor |
+| boar | 551 | 237 | broadleaf woods, some fields |
+| strider | 284 | 198 | far fields, marsh and moor |
+| redjaw | 320 | 131 | [the hive](#the-redjaw-hive), and 32 in the open by it and in the Blackspruce |
+| fox | 266 | 266 | fields, woods and moor |
+| beetle | 212 | 141 | woods and fields; dor beetles near Pebblewick |
+| piper | 238 | 45 | beaches and river sand |
+| marmot | 190 | 40 | the North Moor |
+| toad | 160 | 55 | the marsh and wet banks |
+| lynx | 96 | 96 | woods |
+| gull | 96 | 26 | beaches and river mouths |
+| newt | 70 | 25 | ponds, banks and marsh |
+| crab | 82 | 29 | beaches |
+| heron | 75 | 49 | marsh and river banks |
+| bear | 48 | 48 | deep woods |
+| moose | 62 | 43 | marsh and spruce clearings |
+| wisp | 45 | 18 | the marsh and the Blackspruce, after dark |
+| gulon | 53 | 53 | spruce and moor |
 | mossback | 43 | 43 | one here and there, by water and stone |
 | seal | 41 | 10 | quiet beaches |
-| moose | 30 | 21 | marsh and spruce clearings |
-| bear | 25 | 25 | deep woods |
-| crab | 24 | 8 | beaches |
-| rat | 19 | 5 | the farms and the malt yard |
-| redjaw | 32 | 14 | the North Farms by the hive, and the Blackspruce. 288 more live [in the hive](#the-redjaw-hive) |
-| wisp | 45 | 18 | the marsh and the Blackspruce, after dark |
+| rat | 39 | 12 | the farms, the malt yard and the first fields |
 | mill rat | 8 | 4 | the grain sheds |
 
-Which kinds share a country, and how they thicken with the walk from the nearest spring, is set in `TABLES` in [wilds.py](../tools/penobay/wilds.py).
+Which kinds share a country, and how they thicken with the walk from the nearest spring, is set in `TABLES` in [wilds.py](../tools/penobay/wilds.py), and for the 1,908 dens of 0.77 in [prowl.py](../tools/penobay/prowl.py).
 
 ## Where they lived in 0.39
 

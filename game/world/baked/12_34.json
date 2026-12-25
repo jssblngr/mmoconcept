@@ -414,7 +414,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath12_34a","creature":"grouse","count":7,"at":[2382.5,6704.5],"variant":"moor_grouse"}
+		{"name":"Heath12_34a","creature":"grouse","count":7,"at":[2382.5,6704.5],"variant":"moor_grouse"},
+		{"name":"Prowl12_34a","creature":"beetle","count":3,"at":[2451.5,6647.5],"variant":"rust_beetle: 2, midnight_beetle: 1"},
+		{"name":"Prowl12_34b","creature":"hare","count":3,"at":[2449.5,6579.5],"variant":"white_hare: 2, jack_hare: 1"},
+		{"name":"Prowl12_34c","creature":"strider","count":2,"at":[2346.5,6618.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 2"},
+		{"name":"Prowl12_34d","creature":"strider","count":2,"at":[2370.5,6555.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 2"}
 	],
 	"residents": [],
 	"regions": [],

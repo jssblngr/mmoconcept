@@ -334,7 +334,10 @@
 	"groups": [2,1,1,1,1,1,1,1,1,1,3,1,1,1,2,1,1,1,1,3,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"SouthLane1245","creature":"hound","count":1,"at":[2028.5,2847.5],"variant":"surf_hound"},
-		{"name":"Wild10_14","creature":"hound","count":2,"at":[1976.0,2753.0],"variant":"holt_hound"}
+		{"name":"Wild10_14","creature":"hound","count":2,"at":[1976.0,2753.0],"variant":"holt_hound"},
+		{"name":"Prowl10_14a","creature":"hare","count":3,"at":[1932.5,2834.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl10_14b","creature":"toad","count":2,"at":[2073.5,2760.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"},
+		{"name":"Prowl10_14c","creature":"newt","count":4,"at":[2105.5,2845.5],"variant":"spotted_newt: 3, red_newt: 1"}
 	],
 	"residents": [
 		{"name":"Brunna","resident":"mauler","at":[1980.0,2860.0]}

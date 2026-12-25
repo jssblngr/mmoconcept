@@ -340,7 +340,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Shore24_18l","creature":"heron","count":2,"at":[4792.5,3533.5],"variant":"grey_heron"}
+		{"name":"Shore24_18l","creature":"heron","count":2,"at":[4792.5,3533.5],"variant":"grey_heron"},
+		{"name":"Prowl24_18a","creature":"fox","count":1,"at":[4784.5,3609.5],"variant":"red_fox: 5, black_fox: 1"}
 	],
 	"residents": [],
 	"regions": [],

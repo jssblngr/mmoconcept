@@ -418,7 +418,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath17_34a","creature":"deer","count":4,"at":[3340.5,6695.5],"variant":"stag: 1, doe: 3"},
-		{"name":"Heath17_34b","creature":"grouse","count":7,"at":[3387.5,6551.5],"variant":"moor_grouse"}
+		{"name":"Heath17_34b","creature":"grouse","count":7,"at":[3387.5,6551.5],"variant":"moor_grouse"},
+		{"name":"Prowl17_34a","creature":"bristleback","count":1,"at":[3413.5,6705.5],"variant":"rust_bristleback: 3, black_bristleback: 1"},
+		{"name":"Prowl17_34b","creature":"stoat","count":2,"at":[3367.5,6622.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
+		{"name":"Prowl17_34c","creature":"gulon","count":1,"at":[3275.5,6643.5],"variant":"gulon: 2, hoary_gulon: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -338,7 +338,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow14_30a","creature":"grouse","count":6,"at":[2805.5,5902.5],"variant":"meadow_grouse"}
+		{"name":"Meadow14_30a","creature":"grouse","count":6,"at":[2805.5,5902.5],"variant":"meadow_grouse"},
+		{"name":"Prowl14_30a","creature":"lynx","count":1,"at":[2731.5,5901.5],"variant":"wood_lynx"},
+		{"name":"Prowl14_30b","creature":"hare","count":4,"at":[2809.5,5828.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl14_30c","creature":"lynx","count":1,"at":[2741.5,5823.5],"variant":"wood_lynx"}
 	],
 	"residents": [],
 	"regions": [],

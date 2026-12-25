@@ -356,7 +356,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow16_18b","creature":"deer","count":4,"at":[3180.5,3638.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow16_18b","creature":"deer","count":4,"at":[3180.5,3638.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl16_18a","creature":"lynx","count":1,"at":[3239.5,3576.5],"variant":"wood_lynx"},
+		{"name":"Prowl16_18b","creature":"hound","count":3,"at":[3160.5,3567.5],"variant":"holt_hound"},
+		{"name":"Prowl16_18c","creature":"hare","count":4,"at":[3181.5,3492.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl16_18d","creature":"beetle","count":1,"at":[3105.5,3494.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

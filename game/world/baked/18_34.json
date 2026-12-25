@@ -408,7 +408,11 @@
 	"groups": [1,1,5,1,5,1,1,1,5,1,1,1,5,1,1,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Felled18_34a","creature":"grouse","count":5,"at":[3579.5,6612.5],"variant":"wood_grouse"},
-		{"name":"Felled18_34e","creature":"fox","count":1,"at":[3470.5,6658.5],"variant":"red_fox"}
+		{"name":"Felled18_34e","creature":"fox","count":1,"at":[3470.5,6658.5],"variant":"red_fox"},
+		{"name":"Prowl18_34a","creature":"beetle","count":1,"at":[3642.5,6669.5],"variant":"horned_beetle: 1, rust_beetle: 2"},
+		{"name":"Prowl18_34b","creature":"hound","count":3,"at":[3469.5,6587.5],"variant":"ash_hound: 2, holt_hound: 1"},
+		{"name":"Prowl18_34c","creature":"hare","count":4,"at":[3539.5,6666.5],"variant":"field_hare"},
+		{"name":"Prowl18_34d","creature":"beetle","count":1,"at":[3588.5,6535.5],"variant":"horned_beetle: 1, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

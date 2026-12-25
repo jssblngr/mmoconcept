@@ -577,7 +577,9 @@
 	"dens": [
 		{"name":"Wild6_26","creature":"strider","count":1,"at":[1174.0,5111.0],"variant":"crested_strider"},
 		{"name":"Heath6_26a","creature":"fox","count":1,"at":[1286.5,5151.5],"variant":"moor_fox"},
-		{"name":"Meadow6_26c","creature":"deer","count":3,"at":[1262.5,5051.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow6_26c","creature":"deer","count":3,"at":[1262.5,5051.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl6_26a","creature":"stoat","count":4,"at":[1159.5,5037.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl6_26b","creature":"boar","count":3,"at":[1220.5,5160.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

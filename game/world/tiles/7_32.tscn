@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c6n0k8glni67r" path="res://props/rocks/shore_rocks_a.tscn" id="9_r9"]
 [ext_resource type="PackedScene" uid="uid://b1lggvhn1affk" path="res://props/trees/spruce_c.tscn" id="10_r10"]
 [ext_resource type="PackedScene" uid="uid://b2v5cyecrnl8p" path="res://props/rocks/mossy_rock_b.tscn" id="11_r11"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="prowl_den"]
 
 [node name="Tile" type="Node3D" unique_id=768720265]
 script = ExtResource("1_r1")
@@ -106,3 +107,11 @@ transform = Transform3D(0.64798, 0, -1.21868, 0, 1.38024, 0, 1.21868, 0, 0.64798
 
 [node name="ShoreRocksA4" type="Node3D" parent="Props" unique_id=1337860480 instance=ExtResource("9_r9")]
 transform = Transform3D(0.65301, 0, -0.89880, 0, 1.11097, 0, 0.89880, 0, 0.65301, 25.15, 0.00, -16.21)
+
+[node name="Markers" type="Node3D" parent="." unique_id=195924446]
+
+[node name="Prowl7_32a" type="Node3D" parent="Markers" unique_id=1571192299 instance=ExtResource("prowl_den")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 68.50, 0.00, -45.50)
+creature = "piper"
+variant = "shore_piper"
+count = 4

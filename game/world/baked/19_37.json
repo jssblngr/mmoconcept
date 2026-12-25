@@ -338,7 +338,11 @@
 	"dens": [
 		{"name":"Meadow19_37a","creature":"deer","count":3,"at":[3730.5,7286.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow19_37b","creature":"boar","count":3,"at":[3689.5,7118.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Meadow19_37d","creature":"fox","count":1,"at":[3817.5,7172.5],"variant":"red_fox"}
+		{"name":"Meadow19_37d","creature":"fox","count":1,"at":[3817.5,7172.5],"variant":"red_fox"},
+		{"name":"Prowl19_37a","creature":"strider","count":1,"at":[3802.5,7279.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl19_37b","creature":"stoat","count":4,"at":[3698.5,7199.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl19_37c","creature":"stoat","count":3,"at":[3763.5,7212.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl19_37d","creature":"boar","count":3,"at":[3658.5,7269.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

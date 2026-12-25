@@ -211,3 +211,9 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 93.0
 creature = "rat"
 variant = "barn_rat"
 count = 4
+
+[node name="Prowl25_20a" type="Node3D" parent="Markers" unique_id=4907125 instance=ExtResource("18_r18")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 135.50, 6.55, -59.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 6

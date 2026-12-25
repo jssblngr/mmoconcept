@@ -430,7 +430,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow25_30a","creature":"grouse","count":6,"at":[4865.5,5835.5],"variant":"meadow_grouse"}
+		{"name":"Meadow25_30a","creature":"grouse","count":6,"at":[4865.5,5835.5],"variant":"meadow_grouse"},
+		{"name":"Prowl25_30a","creature":"heron","count":2,"at":[4912.5,5897.5],"variant":"grey_heron"},
+		{"name":"Prowl25_30b","creature":"toad","count":3,"at":[4984.5,5788.5],"variant":"bog_toad: 2, red_toad: 1"},
+		{"name":"Prowl25_30c","creature":"deer","count":6,"at":[4810.5,5912.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl25_30d","creature":"deer","count":3,"at":[4894.5,5775.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [

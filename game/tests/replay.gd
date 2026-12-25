@@ -25,10 +25,14 @@ func _initialize():
 	# The bow trial changed only the last, on purpose: bristlebacks notice
 	# from 8.5 m rather than 6 (docs/decisions.md). The same code with the
 	# earlier creatures.json gives all three as they were.
+	# 0.77 changed the last two, on purpose: bristlebacks notice from further off,
+	# follow further, walk wider rounds and run. The same code with the numbers of
+	# 0.71 (notice 8.5, wake_leash 12, give up 11, leash 14, rounds 5.4 and no
+	# run_speed) gives all three as they were.
 	var legacy := replay(scene.motion,3.1)
 	var wider := replay(scene.motion,5.25)
 	var current := replay(scene.motion)
-	if legacy!="0b4384d00aaae15bfd5fdbf5a9f9c57dbcd1ab0b5d69e28db76924072921753c" or current!="26cd6f692d6206666c9d228736590f03256ea2390a036bffae036a101b0f574a" or wider!="f33cae46184c966e5d89cae600b86c9966bf11a65c68987cf8b5994d2da2b71d":
+	if legacy!="0b4384d00aaae15bfd5fdbf5a9f9c57dbcd1ab0b5d69e28db76924072921753c" or current!="f7a18360845a7707ea2cc12db407b60a3d71439a78bba0627dec6d09ce14c926" or wider!="df1895793d6febad7ef29271bcb2f30a0bb74d32f687acff7e6d59cb0f20231d":
 		printerr("Seeded traces changed. Legacy ",legacy," wider ",wider," current ",current)
 		quit(1)
 		return

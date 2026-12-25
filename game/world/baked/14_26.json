@@ -355,7 +355,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow14_26a","creature":"hare","count":4,"at":[2732.5,5052.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow14_26a","creature":"hare","count":4,"at":[2732.5,5052.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl14_26a","creature":"boar","count":2,"at":[2857.5,4999.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl14_26b","creature":"stoat","count":4,"at":[2811.5,5134.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl14_26c","creature":"bristleback","count":2,"at":[2746.5,5155.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl14_26d","creature":"boar","count":2,"at":[2838.5,5064.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

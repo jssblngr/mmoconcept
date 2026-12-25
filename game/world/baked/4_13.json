@@ -350,7 +350,9 @@
 	"groups": [1,5,5,2,5,1,1,5,5,1,1,1,1,5,5,1,1,1,1,1,1],
 	"dens": [
 		{"name":"SouthTide1430","creature":"hound","count":2,"at":[934.5,2675.5],"variant":"holt_hound"},
-		{"name":"Meadow4_13b","creature":"deer","count":5,"at":[866.5,2638.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow4_13b","creature":"deer","count":5,"at":[866.5,2638.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl4_13a","creature":"strider","count":1,"at":[887.5,2530.5],"variant":"grey_strider: 1, white_strider: 1"},
+		{"name":"Prowl4_13b","creature":"wolf","count":4,"at":[924.5,2593.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [],

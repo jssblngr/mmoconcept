@@ -405,7 +405,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath16_35a","creature":"deer","count":6,"at":[3176.5,6803.5],"variant":"stag: 1, doe: 3"}
+		{"name":"Heath16_35a","creature":"deer","count":6,"at":[3176.5,6803.5],"variant":"stag: 1, doe: 3"},
+		{"name":"Prowl16_35a","creature":"stoat","count":2,"at":[3156.5,6888.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
+		{"name":"Prowl16_35b","creature":"beetle","count":1,"at":[3109.5,6808.5],"variant":"rust_beetle: 2, midnight_beetle: 1"},
+		{"name":"Prowl16_35c","creature":"hound","count":3,"at":[3255.5,6766.5],"variant":"ash_hound"}
 	],
 	"residents": [],
 	"regions": [

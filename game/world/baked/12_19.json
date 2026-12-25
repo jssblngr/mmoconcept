@@ -691,7 +691,8 @@
 		{"name":"ElderMossback","creature":"mossback","count":1,"at":[2340.0,3660.0],"variant":"elder_mossback"},
 		{"name":"Meadow12_19c","creature":"fox","count":1,"at":[2452.5,3694.5],"variant":"red_fox"},
 		{"name":"Broad12_19e","creature":"fox","count":1,"at":[2382.5,3731.5],"variant":"red_fox"},
-		{"name":"Meadow12_19m","creature":"grouse","count":6,"at":[2427.5,3803.5],"variant":"meadow_grouse"}
+		{"name":"Meadow12_19m","creature":"grouse","count":6,"at":[2427.5,3803.5],"variant":"meadow_grouse"},
+		{"name":"Prowl12_19a","creature":"deer","count":4,"at":[2326.5,3770.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [
 		{"name":"Grell","resident":"houndwife","at":[2320.0,3820.0]}
