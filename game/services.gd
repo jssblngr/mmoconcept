@@ -10,6 +10,7 @@ const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Named = preload("res://named.gd")
 const ROD_TOPIC := "May I borrow a rod?"
 const Archery = preload("res://archery.gd")
 const ARCHER := "fletcher"      # who lends the practice bow, to anybody
@@ -164,11 +165,16 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = (missed if missed else "Welcome back.")+" "+message
 		else:
 			message = missed if missed else Voices.greeting(book,id,message,context,chance)
+		var brought := Moonlight.brought(book,id,context)
+		if brought:
+			message = brought
 	else:
 		book.visits.append(id)
 	var scolding := Moonlight.scolding(book,id,context)
 	if not scolding and message!=Content.hint("mayor_approved"):
 		var remark := Earth.remark(book,id,known)
+		if not remark and known:
+			remark = Named.remark(book,id)
 		if remark:
 			message = remark
 	if scolding:
@@ -275,7 +281,7 @@ static func offers(book,id: String,context:={}) -> Array:
 	if book.charts_due(id):
 		return [["map",ASK_MAP]]
 	if id not in Wardrobe.Training.COURSES:
-		return Toll.offers(book,id)
+		return Toll.offers(book,id)+Named.offers(book,id)
 	var course = Wardrobe.Training.COURSES[id]
 	if not allowed(book,id,context):
 		return list
@@ -366,6 +372,9 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		return result
 	if id==Training.UNTRAINING.resident:
 		return unpick(book,key)
+	if Named.ours(key):
+		result.merge(Named.answer(book,id,key))
+		return result
 	book.reviewing = ""
 	result.review = ""
 	if Needs.is_ours(key) and context.has("day"):

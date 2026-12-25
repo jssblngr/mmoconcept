@@ -13,6 +13,9 @@ const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
 const Coach = preload("res://coach.gd")
 const Dressing = preload("res://dressing.gd")
+const Named = preload("res://named.gd")
+const Content = preload("res://content.gd")
+const SeaChest = preload("res://sea_chest.gd")
 const Clock = preload("res://clock.gd")
 const Weather = preload("res://weather.gd")
 const Hands = preload("res://making/hands.gd")
@@ -65,6 +68,7 @@ var clock := Clock.new()
 # is fine and nothing lies on the ground.
 var weather := Weather.new()
 var folk
+var named := Named.new()     # how often those with names have fallen for nothing
 var coach                    # Barrow, who is no traveller but may be bitten and raised like one
 # What travellers did lately, for residents to gossip about (voices.gd).
 # Kept in memory only, and only things the whole village could have seen.
@@ -178,6 +182,7 @@ func _init(map,place=false):
 	var here: WeakRef = weakref(self)
 	making.threat = func(who): return here.get_ref().hunted(who)
 	habitat.motion.map.open_sites.erase(Lagoon.SITE)
+	habitat.motion.map.bearers.clear()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(storage))
 
 static func valid_name(who: String) -> bool:
@@ -316,8 +321,29 @@ func untended(g: Guest):
 		if other.fight.care.target==g.fight.get_instance_id():
 			other.fight.care.release()
 
+# A find or a necklace set down for somebody, and not taken, goes back to whoever
+# set it down, when its time is up or when they leave. Ordinary goods don't.
+func give_back(who: String):
+	for n in drops.keys():
+		if drops[n].get("who","")==who:
+			hand_back(drops[n])
+			if drops[n].items.is_empty():
+				drops.erase(n)
+
+func hand_back(b: Dictionary):
+	var g: Guest = people.get(b.get("who",""))
+	if not g:
+		return
+	for id in b.items.filter(func(item): return Named.precious(Wardrobe.ITEMS[item])):
+		b.items.erase(id)
+		var title: String = Wardrobe.ITEMS[id].title
+		g.fight.log_event("Nobody took it. You have %s back." % title if g.book.recover(id) else "Nobody took it. %s is in your sea chest." % title)
+		g.changed = true
+		g.dirty = true
+
 func leave(who: String):
 	var g: Guest = people[who]
+	give_back(who)
 	sharing.leave(who)
 	interrupt(g)
 	making.stop(who,"gone")
@@ -480,6 +506,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			f.care.release()
 		f.log_event(g.book.torch_line())
 	elif verb=="wear" and key in ["on","off"]:
+		if Wardrobe.ITEMS.get(id,{}).get("slot","")==Named.NECK and g.threatened():
+			f.log_event(Content.hint("not_now"))
+			return {}
 		if not g.book.change(id,key=="off"):
 			return {}
 		f.log_event("Changed your attire.")
@@ -518,6 +547,13 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if full:
 			g.book.warn_full()
 		if haul.is_empty():
+			return {}
+	elif verb in ["stow","fetch"] and key in ["one","all"]:
+		# Into their sea chest or out of it, standing beside it (sea_chest.gd).
+		if not SeaChest.beside(f.motion) or g.threatened():
+			return {}
+		g.free_hands()
+		if not (SeaChest.put(g.book,id,key=="all") if verb=="stow" else SeaChest.take(g.book,id,key=="all")):
 			return {}
 	elif verb=="find":
 		# Something that somebody in Pebblewick is missing (needs.gd). It goes
@@ -690,7 +726,7 @@ func live():
 	if tick%3600==0:
 		news = news.filter(func(n): return tick-n.tick<NEWS_TICKS)
 
-# Who is where, made afresh every tick (0.73): with a hundred travellers,
+# Who is where, made afresh every tick: with a hundred travellers,
 # everybody asking after everybody was most of the server's work. The lists
 # give the same answers as asking all of them did.
 var heeded := Vicinity.new(Encounter.SLEEP)    # names, wide enough for any creature or Healer
@@ -843,6 +879,11 @@ func award(s,finisher):
 	if s.definition.xp>=NOTABLE:
 		remember("hunt",{"who":finisher.who,"beast":s.definition.name})
 	var items: Array = finisher.book.spoils(s.definition)
+	# What a creature with a name leaves now and then, while it still teaches
+	# somebody who was there (named.gd).
+	var part := named.fell(s.definition.id,gains.values().any(func(gain): return gain>0),today())
+	if part:
+		items.append(part)
 	for item in items.filter(Draw.rare):
 		draw.open(s,item,finisher.who)
 	items = items.filter(func(item): return not Draw.rare(item))
@@ -968,9 +1009,11 @@ func step():
 	if tick%30==0:
 		sync_chunks()
 	live()
+	lead()
 	draw.advance()
 	for n in drops.keys():
 		if tick>=drops[n].until:
+			hand_back(drops[n])
 			drops.erase(n)
 	elbows = Vicinity.new(ELBOW)
 	for g: Guest in people.values():
@@ -986,15 +1029,25 @@ func step():
 			g.speaker = ""
 			g.book.reviewing = ""
 		consume(g)
-		if g.book.moon.on and Moonlight.burn(g.book,DT):
-			g.changed = true
-			g.dirty = true
+		if g.book.moon.on:
+			if Moonlight.burn(g.book,DT):
+				g.changed = true
+				g.dirty = true
+			else:
+				alight.append(g)
 		if tick-g.received>20 and (g.active or g.fight.care.self_active or g.fight.archery.aiming):
 			g.active = false
 			g.fight.care.release()
 			g.fight.archery.lower()
 		if g.fight.player.health<=0:
+			if g.fight.motion.storey==0:
+				var lies: Vector2 = lagoon.bring(g.fight.motion,g.fight.motion.point,DT)
+				if lies!=g.fight.motion.point:
+					g.fight.motion.point = lies
+					g.dirty = true
 			if g.light:
+				# Ice that has gone moves them too (thawed).
+				g.light.home = g.fight.motion.point
 				g.light.drift(g.fight.motion.map,g.direction,g.active and tick-g.received<=20,DT)
 			g.active = false
 			g.fight.archery.drop()
@@ -1107,12 +1160,13 @@ func step():
 		sharing.advance(1.0)
 	elif sharing.pending:
 		sharing.advance(0.0)
-	# Four times a second each, but not all on the same tick (0.73): writing a
+	# Four times a second each, but not all on the same tick: writing a
 	# hundred files at once held up everybody's next step.
 	var turn := tick%15
 	for g in people.values():
 		turn = (turn+1)%15
-		if g.dirty or g.fight.player.cooldown==g.fight.player.INTERVAL or turn==0:
+		var f = g.fight
+		if g.dirty or f.player.cooldown==f.player.interval or turn==0:
 			checkpoint(g)
 
 # What people are doing with their hands (making/hands.gd).
@@ -1144,10 +1198,31 @@ func paid(g: Guest):
 		g.dirty = true
 
 # The way over the lagoon (lagoon.gd): only the hour and the moon count, the same for everybody.
+# On a night without, somebody's own moonlight will do, for them and whoever keeps
+# close. Nobody is asked about that but those who have one lit.
 var lagoon
+var alight := []             # guests with a light of their own, as of the last step
 func tide():
+	var map = habitat.motion.map
 	if tick%LOOK_ROUND==0:
-		lagoon.look(habitat.motion.map,clock.hour,clock.moon)
+		lagoon.look(map,clock.hour,clock.moon)
+		if map.bearers and not lagoon.open and Lagoon.moonless(clock.hour,clock.moon):
+			for g in people.values():
+				if g.fight.motion.shone_on(g.fight.motion.point)>0 and Lagoon.on_rocks(g.fight.motion):
+					g.book.led = Moonlight.night_of(clock.day)
+
+# Where they are now, before anybody takes another step: what everybody has been
+# told, so that their own games foresee the same (prediction.gd shine).
+func lead():
+	if alight.is_empty() and habitat.motion.map.bearers.is_empty():
+		return
+	var there := []
+	for g in alight:
+		var m = g.fight.motion
+		if m.lit>0 and m.storey==0 and g.peer and m.point.distance_squared_to(lagoon.centre)<Lagoon.NEAR*Lagoon.NEAR:
+			there.append([m.point,m.lit])
+	habitat.motion.map.bearers = there
+	alight.clear()
 
 # The glass on the lighthouse (0.62, sunglass.gd): who is up at it, who has a
 # coal below, and the hour and the cloud over it. Only living, connected
@@ -1383,7 +1458,7 @@ func credit_sores(patient,helper: Guest,amount: float,full: bool):
 		g.fight.log_event(MENDING.learned)
 
 # What is the same for everybody told of this moment, worked out once however
-# many look (0.73). The server makes one for each round of sending and lets it
+# many look. The server makes one for each round of sending and lets it
 # go before the next step.
 class Look:
 	var beasts := {}         # square -> places of the creatures who are up

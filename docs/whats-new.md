@@ -4,6 +4,37 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.76 · A real dagger · 25 December 2026
+
+![The dagger, the sword and the maul, each from ready to struck](art/weapons/three.jpg)
+
+- **New travelers fight with the captain’s dagger, and it is one now.** It is quick and light, and it takes more cuts. Go for one creature at a time in the beginning.
+- **If you were already here, nothing is weaker.** You have a sword in your hand and strike as you always did, even if it looked like a dagger until today.
+- **There is no sword to buy yet.** That comes next, and it will be something to save for.
+- **Playing alone, Z lets you try** the dagger, the sword and a big two-handed maul. It is only for trying: nothing of it is kept, and it does nothing online.
+- **Host and players update together.** Travelers are kept. Once 0.76 has saved a traveler, older versions can’t open them.
+
+## 0.75 · Something for the neck · 25 December 2026
+
+- **There is a place at your neck now,** on the character page and in the satchel. No shop sells anything that goes there. People say there are other ways to come by such things.
+- **What is truly rare isn't lost any more.** Set down for a friend who never picks it up, or left behind when you sign out, it comes back to you.
+- **Host and players update together.** Travelers are kept. Once 0.75 has saved a traveler, older versions can’t open them.
+
+## 0.74 · Odds and ends · 25 December 2026
+
+- **Small things were put right.**
+- **Host and players update together.** Travelers are untouched.
+
+## 0.73 · Your sea chest · 25 December 2026
+
+![An old sea chest just inside the door of the Copper Kettle](art/chest/tavern.jpg)
+
+- **You have a sea chest.** It came off the ship with you, and it has stood in the Copper Kettle in Pebblewick ever since, just inside the door to the street. Stand beside it and press **E**.
+- **It holds 40 spaces.** Goods and spare clothes go in and out from your satchel. Nobody else can open it, and nothing in it is ever lost. Friends have theirs in the same place.
+- **It's the only one.** You can't reach into it from anywhere else.
+- **Ten of one good share a space,** where it was five. It counts for the satchel and the chest.
+- **Host and players update together.** Travelers are kept. Once 0.73 has saved a traveler, older versions can’t open them.
+
 ## 0.72.2 · A hand for Barrow · 25 December 2026
 
 - **A Healer who raises Barrow learns a little by it,** once a day of the world, however much they know already. If you find him lying in the road and can't raise him yourself, go and find somebody who can.

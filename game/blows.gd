@@ -13,6 +13,7 @@ extends Node3D
 # so every blow looks alike but the last. Arrows are blunt and draw nothing.
 
 const LANDS := .12            # seconds into a swing that the blade is in front (the Swing clip)
+const Moves = preload("res://moves.gd")
 const LATE := .15             # a swing older than this did not strike just now
 const STRETCH := .6           # metres a blade's reach is stretched, for what is seen a little late
 const DROPS := 160
@@ -97,9 +98,9 @@ static func splash() -> Mesh:
 static func landing(scene,s) -> Dictionary:
 	var player = scene.fight.player
 	var reach: float = s.definition.reach+STRETCH
-	var since: float = player.INTERVAL-player.cooldown
-	if since<=LATE and not scene.hero.bow and scene.motion.point.distance_to(s.point)<=reach:
-		return {"from":scene.motion.point,"wait":maxf(0,LANDS-since),"who":scene.hero}
+	var since: float = player.interval-player.cooldown
+	if since<=player.lag+LATE and not scene.hero.bow and scene.motion.point.distance_to(s.point)<=reach:
+		return {"from":scene.motion.point,"wait":maxf(0,Moves.lands(player.weapon)-since),"who":scene.hero}
 	var found := {}
 	if scene.net and scene.net.get("others"):
 		for actor in scene.net.others.values():
@@ -110,7 +111,7 @@ static func landing(scene,s) -> Dictionary:
 				reach = far
 				# They are shown a moment ago (companion.gd animate), the creature now.
 				var behind: float = actor.samples.back()[0]-actor.cursor if actor.samples else 0.0
-				found = {"from":actor.point,"wait":LANDS+maxf(0,behind)/60,"who":actor}
+				found = {"from":actor.point,"wait":Moves.lands(actor.state.weapon)+maxf(0,behind)/60,"who":actor}
 	return found
 
 # Before the creatures are drawn, so that none of them flinches too soon.
@@ -143,7 +144,7 @@ func watch():
 			if by:
 				var model = model_of(s.place)
 				if model:
-					model.brace(by.wait,s.health<=0)
+					model.brace(by.wait,s.health<=0,Moves.JOLTS.get(by.who.get("weapon"),1.0))
 				coming.append({"wait":by.wait,"creature":s,"from":by.from,"who":by.who,"last":s.health<=0})
 	seen = here
 
@@ -167,7 +168,7 @@ func spill(blow: Dictionary):
 	var tall := clampf(model.rig.leg*size,.16,1.15) if model and model.rig else .3
 	var from := ground(s.point-way*minf(.35,s.definition.radius*.6),tall)
 	var big := clampf(.75+tall*.45,.8,1.25)
-	for i in LAST if blow.last else EACH:
+	for i in roundi((LAST if blow.last else EACH)*Moves.MESS.get(blow.who.get("weapon"),1.0)):
 		var flat := (way*rng.randf_range(.1,1.0)+across*rng.randf_range(-.25,1.25)).normalized()*rng.randf_range(.5,3.0)
 		var speed := Vector3(flat.x,rng.randf_range(1.0,3.6),-flat.y)
 		var shade: Color = paint.darkened(rng.randf()*.3)

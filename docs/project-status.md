@@ -1,4 +1,4 @@
-# The Clearing · POC 0.72.2
+# The Clearing · POC 0.76.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
@@ -9,6 +9,65 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 **On `claude/exciting-bardeen-eybsua`, not on `main`.** The server does the same work with much less of it: at 100 people about 22 ms a tick where it was 75. Nothing about play, saves, the protocol or the version changes. A server with too much to do now runs slow where it used to cut people off. `status` in the console shows how hard it works, and `sh tools/throng.sh` measures it with real clients. [Measurements and what still stands in the way of 100](playtesting.md#room-for-more-people) · [Decisions waiting](decisions.md#25-december--more-people-at-once)
 
 **Mac playtest route.** Play as usual, alone and on your own server. Nothing should feel different. Type `status` in the server's window while two are in.
+
+## 0.76 · Three weapons to tell apart · 25 December
+
+**On `main` since 25 December, at the creator’s word:** "merge it to main, i'll test there". Built and tested on Linux, not yet tried on a Mac. Version `0.76.0`, protocol 66, archive 23; tile check `1991ac30c6f5` as before. **Host and players update together.** Once 0.76 has saved a traveller, older versions can’t open them.
+
+![The dagger, the sword and the maul, each from ready to struck](art/weapons/three.jpg)
+
+- **The dagger is a dagger,** for everybody who lands from now on: quick, light, half a blow each. Travellers from before get a sword in their hand and strike as they always did.
+- **A maul to try,** in solo play only, with **Z**. Slow, two-handed, and it comes down late. Not saved, and not to be had online.
+- **A newcomer can’t get a sword yet.** The shop is next: [40 glints](crafting/weapons.md#what-a-bought-one-costs), decided by the creator.
+- **[What is built and what isn’t](crafting/weapons.md#built-the-first-experiment)** · [Choices](decisions.md#25-december--weapons-the-first-step)
+
+**The question for this evening:** could you say with your eyes half shut which one is in your hand?
+
+**Mac playtest route, twenty to thirty minutes, solo.**
+1. If you want to be able to go back to an older version, first copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` to your desktop.
+2. In GitHub Desktop, pull `main`. Press **F5** in Godot and play alone.
+3. Press **Z** a few times. Dagger, sword, maul, round again. Run and turn with each. Does the maul look carried?
+4. Go to the mill rats in the malt yard, one den with each weapon. Then a crab on the beach. Then a bristleback. The same three dens each time.
+5. With the maul: hit something that runs away, such as a hare. The blow should come down on nothing.
+6. With the dagger: can you still catch a hare or a grouse? It takes twice as many cuts, and they flee from the first.
+7. Hold the maul and press **Shift+Z**, for the training you really have. Either it stays on the ground, or it swings you.
+8. With the maul in hand, press **F** for the torch. The maul should go.
+9. Turn the sound up for one more round. Do the three sound right?
+
+## 0.75 · Something for the neck · 25 December
+
+**On `main` since 25 December, at the creator’s word.** Built and tested on Linux, not yet tried on a Mac. Version `0.75.0`, protocol 65, archive 22; tile check `1991ac30c6f5` as before. **Host and players update together.** Once 0.75 has saved a traveller, older versions can’t open them.
+
+- **A place at the neck,** the ninth of the twelve in the [item plan](crafting/items.md#what-you-can-wear-and-carry), and one thing to wear there. What it is, how it is come by and **the Mac playtest route** are on the [spoiler page](crafting/named.md#built-old-marrows-claw): about eight minutes, solo.
+- **Rare things come back.** Set down and not taken, or left behind by somebody signing out, they return to whoever set them down.
+- **Not built:** what it looks like on anybody. That waits for [the real bodies](https://github.com/jssblngr/mmoconcept/tree/claude/body-cleanup), at the creator’s word. Until then nobody else can see it. Nor the ring, nor any other named creature.
+
+[Choices](decisions.md#25-december--the-first-necklace) · [Checks](playtesting.md#075--something-for-the-neck)
+
+## 0.74 · Odds and ends · 25 December
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.74.0`, protocol 64; archive 21 and tile check `1991ac30c6f5` as before. **Host and players update together.** Saves are untouched.
+
+What it is, with a picture and the Mac playtest route, is on the [spoiler page](teachers.md#a-playtest-route-for-both): step 6 of the second list, about five minutes, solo. No page a player reads says more than that small things were put right. [Checks](playtesting.md)
+
+## 0.73 · The sea chest · 25 December
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.73.0`, protocol 63, archive 21, tile check `1991ac30c6f5`. **Host and players update together.** Once 0.73 has saved a traveller, older versions can’t open them.
+
+![The chest, open beside the satchel](art/chest/open.jpg)
+
+- **Every traveller has a sea chest** of 40 spaces, inside the street door of the Copper Kettle. **E** opens it beside the satchel. The server decides what goes in and out, and only for somebody standing there.
+- **Ten goods to a space** in place of five. [What it changes](decisions.md#25-december--the-sea-chest)
+- **Orris has something to say about it,** if asked.
+- **Not built:** moving it by coach, and a bound chest of 60.
+
+**Mac playtest route, five minutes.**
+1. Gather a few things, then go into the Copper Kettle by the door facing the street. The chest is on your left. Press **E**.
+2. Put one in, put all in, and double-click something in each window. Is it clear which button does what?
+3. Run up to it and press **E** on the way: you should come to a halt beside it. Then click to run off with it open. Both windows should close and you should keep running.
+4. Talk to Orris, then ask about the chest. Does **E** ever pick the chest when you wanted a person, or the other way round?
+5. Quit, start again, and look inside.
+6. Hunt for a while near town. Do you still notice your satchel filling up?
 
 ## 0.72.2 · A hand for Barrow · 25 December
 
@@ -54,11 +113,11 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## Planned: every item but clothing and armour · 25 December
 
-**Design only, nothing built.** [Everything you can hold](crafting/items.md) leads to the weapons, the creatures with names and the whole list. **Spoilers.**
+**Design only.** [Everything you can hold](crafting/items.md) leads to the weapons, the creatures with names and the whole list. **Spoilers.**
 
 **Decided by the creator:** a necklace and one ring. Two weapons ready, at the hip and on the back. One sea chest in one place, moved by coach. Rare parts can be sold. An auction house in Fort Rostock, later. Everything else there is a proposal.
 
-**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **First to build, without waiting for crafting:** ten goods to a space, the chest, Old Marrow's claw.
+**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **Built since:** ten goods to a space and the chest in 0.73, and Old Marrow's claw in 0.75. **The weapons** have a session and a branch of their own, `claude/weapons`.
 
 ## 0.71 · A light in the mist · 25 December
 

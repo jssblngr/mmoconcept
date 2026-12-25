@@ -14,7 +14,7 @@ const Residents = preload("res://residents.gd")
 const Map = preload("res://world/map.gd")
 
 # Every key the owner's client may receive, and the numbers allowed in it.
-const ALLOWED := ["body","guise","blade","hood","profession","stone","worn","bag","pack","charts","glints","visits","focus","exhausted","paid","learned","known","wage","rows","stats","ways","errands","coal","dark","light"]
+const ALLOWED := ["body","guise","blade","hood","profession","stone","worn","bag","pack","chest","charts","glints","visits","focus","exhausted","paid","learned","known","wage","rows","stats","ways","errands","coal","dark","light"]
 const HIDDEN := ["practice","reserve","lessons","materials","starts","debt","rats","standing","state","owner","version","unlearned","seasoned","former_ranks","lain","slips","walks","found"]
 
 var failures := 0
@@ -91,12 +91,12 @@ func run():
 	# fast they draw a bow (0.57, to foresee the line) and the band index. Nothing else is a number.
 	var numbers := []
 	for key in spent:
-		if key in ["glints","bag","stats","rows"]:
+		if key in ["glints","bag","chest","stats","rows"]:
 			continue
 		if spent[key] is float or spent[key] is int:
 			numbers.append(key)
 	check(numbers.is_empty(),"no other numbers (%s)" % [numbers])
-	check(spent.stats.keys().size()==4 and spent.stats.has_all(["capacity","swing_cost","spirit_max","quick"]),"only bar maxima, and the pace of a bow")
+	check(spent.stats.keys().size()==5 and spent.stats.has_all(["capacity","swing_cost","shot_cost","spirit_max","quick"]),"only bar maxima, what a swing and a shot cost, and the pace of a bow")
 
 	# The client restores the view and holds no experience.
 	var client := Book.new()

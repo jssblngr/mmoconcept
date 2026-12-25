@@ -536,7 +536,7 @@ A player list already existed under **O**. It opened over the satchel and hid pa
 
 | Choice | Why | Where to change it |
 | --- | --- | --- |
-| 8, 14 and 20 spaces; five of a good to a space | The limit is met after about 130 creatures near town. [Worked out below](#how-soon-the-satchel-fills). | [items.json](data-files.md) |
+| 8, 14 and 20 spaces; five of a good to a space (ten [since 0.73](#25-december--the-sea-chest)) | The limit is met after about 130 creatures near town. [Worked out below](#how-soon-the-satchel-fills). | [items.json](data-files.md) |
 | Canvas pack 6 glints; hide pack 12 and 4 hound hides, both from Tarn | The first is about 25 creatures near town. The second gives a reason to face the Holt. | items.json |
 | The torch hangs at the belt and takes no space | A full satchel must never keep it in your hand | `spaces_for()` in wardrobe.gd |
 | A bag replaces the last one | One decision at a time, no bags within bags | code |
@@ -564,7 +564,7 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 
 ### Proposals, not built
 
-- **A chest at home**, or in the tavern, for clothing you aren't using. It would let the satchel stay small.
+- **A chest at home**, or in the tavern, for clothing you aren't using. It would let the satchel stay small. *[Built in 0.73](#25-december--the-sea-chest), for goods as well.*
 - **The largest bag from Tamarak's leatherworkers**, so that it is found rather than bought in town.
 - **Refusing a share, and ignoring someone.** Not needed among invited friends. Needed before strangers play.
 - **Looking at another traveler**, to admire their clothes at close range.
@@ -1411,6 +1411,64 @@ They are gone from today's files. The Git history still has them.
 - A fish needs 4 to 7 right answers, and three misses lose it. Fish no longer run from footsteps or torches. Catches always go in the satchel.
 
 **Proposals, not built.** Fishing skill and gear that change how many pulls a fish makes and how long each stays open ([fishing](crafting/fishing.md#not-built-yet-skill-and-gear)). A Stardew-style meter for the fight instead, if left and right feels dull. Wood in the satchel.
+
+## 25 December · The sea chest
+
+*Built as 0.73, from the [item plan](crafting/items.md#the-sea-chest). Spoilers there.*
+
+**Creator direction.** "One chest, one place", and "Build the ten goods to a space and the sea chest".
+
+**What that settles.** One chest for each traveller, in one place, and not a bank with a branch in every town. It keeps the distance between towns worth something.
+
+**Chosen for the prototype, not yet by the creator.**
+- **40 spaces.** Enough for one of every garment and 280 goods. If people make a second traveller just to store things, it is too small.
+- **Everybody's stands in the same spot,** just inside the street door of the Copper Kettle. One chest is drawn, and each traveller finds their own things in it.
+- **E at the chest ends a run,** unlike E to talk or gather. You would be past it before it was open. A click sets you off again and closes it.
+- **Not from outside, and not in a fight.** The ground it is opened from ends short of the wall.
+- **A torch stays at the belt,** and nobody goes about with two of a garment, though the chest may hold a spare.
+- **While it is open the satchel puts things in,** and doesn't set them down on the floor.
+- **A save with something unknown in the chest is refused,** as it is for the satchel, and the copy before it is used. A chest is where people keep what they value.
+- **Older versions refuse the new saves,** because they would have dropped the chest without a word.
+
+**Ten to a space, and what it costs.** Five was chosen in 0.47 so that the limit is felt. Near town, where a few goods drop again and again, a bag now takes about twice as many creatures to fill. On a hunt with many kinds of creature it hardly changes: a satchel fills after about 28 creatures where it was 26, because each kind takes a space of its own. That is my estimate from the drop rates, not from play. When [goods get grades](crafting/making.md), each grade will take a space too, which is what the ten are for. If nobody notices their bag any more before then, change `stack` in items.json.
+
+**Not built.** Barrow taking the chest to Fort Rostock, and a bound chest of 60 spaces.
+
+## 25 December · The first necklace
+
+*Built as 0.75, from [creatures with names](crafting/named.md). **Spoilers there and here.***
+
+**Creator direction.** "Build Marrow's claw." And, on how it looks when worn: "Don't build that on the painted travellers - real models are almost done."
+
+**What that settles.** The necklace has no model yet. It is a picture in the satchel, a line on the character page and what two residents say. When the real bodies are on `main` it gets a model on them, and only then can others see it.
+
+**Chosen for the prototype, not yet by the creator.**
+- **One chance each of the world's days,** which is 100 minutes. Old Marrow is back ten minutes after he falls, unlike the others planned, so without this somebody could sit at his den. With it, the claw takes 5.3 of his days on average and never more than 20.
+- **It only counts if he still teaches somebody there,** as the plan has it.
+- **Petra asks a bear hide and four glints.** The plan wants a Maker's work, with rivets and rawhide. There are no Makers yet. When there are, she should only say what it is.
+- **It eases Bram's heavy hilt,** by a hundredth of the Balance each blow costs. The plan says two-handed blows, and there is no two-handed weapon yet. The sword with that hilt is the nearest thing to one. Once there are mauls, it should be theirs, and the hilt's only if you like.
+- **It does nothing for anybody without the hilt.** Petra says "It’ll suit a heavy blow", and that is all the help there is.
+- **Something this rare is never lost.** What nobody takes within ninety seconds comes back, or goes to the sea chest if its owner has another by then. Alone, it can't be set down at all.
+- **Not changed in a fight,** as the plan says for every necklace and ring.
+- **The memory is his.** How often he has fallen is kept by the world, not in anybody's save, and no player's game is told of it.
+
+**Not built.** The ring, the maker's name and the evening it was found, whose claw it was, and Basker. Selling waits for trade between players.
+
+## 25 December · Weapons, the first step
+
+*Built as 0.76, from the [weapon plan](crafting/weapons.md). Spoilers there.*
+
+**Creator direction.** "Start a sub session to begin developing the weapons named in the spec", and "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec."
+
+**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **The plain short sword costs 40 glints,** the creator's answer the same day. [What a newcomer earns](crafting/weapons.md#what-a-bought-one-costs). Hob's rough axe and stave have no price yet.
+
+**Chosen for the experiment, not yet by the creator.**
+- **Whoever landed before 0.76 gets a sword in place of the dagger in their hand.** That dagger struck as a sword does. A real one would have halved their blows, and nobody is to lose anything.
+- **A heavy blow is decided when it lands,** not when it begins. Every other weapon still settles at once, as the sword always has. The seeded fights for the sword come out the same to the last number.
+- **Bram's heavy hilt fits what is held in one hand.** One place says whether somebody's blows are heavy: `heavy` in weapons.gd. Whatever is to change heavy blows asks that. So Marrow's claw eases the maul as well as the hilt.
+- **An arrow costs what it always did,** whatever hangs at the hip. Bram's hilt no longer makes a shot dearer.
+- **The arms are moved in code** for the dagger and the maul, as for the torch and the bow. Nothing is fitted to a body, so the new bodies can come in underneath.
+- **A maul is lent by a key in solo play only,** and never saved. The server has no message for it.
 
 ## 25 December · More people at once
 

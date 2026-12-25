@@ -56,7 +56,7 @@ Movement, contact, damage, Balance, care, raising, possessions, purchases, cloth
 
 Snapshots go out 20 times a second, built per viewer. They include travelers, creatures and drops within 50 m, packed into binary fields. A presence mask tells the client who is in range. Typical sizes are 437 bytes for two players together and about 1.1 kB for ten, one datagram each. Private ledger changes go only to their owner. The player list carries names only: no positions, Health, profession or level. Since 0.47 it also carries the account’s own friends list, to that account alone. Speech reaches 16 m.
 
-**Said once, sent to many (0.73).** In each round of sending, a traveller, creature or resident is written down once and the same bytes go to everybody who sees them (`World.Look`, `packed` in protocol.gd). Who is near whom comes from squares on the ground ([vicinity.gd](../game/vicinity.gd)) and not from comparing everybody with everybody. The bytes are the same as before.
+**Said once, sent to many.** In each round of sending, a traveller, creature or resident is written down once and the same bytes go to everybody who sees them (`World.Look`, `packed` in protocol.gd). Who is near whom comes from squares on the ground ([vicinity.gd](../game/vicinity.gd)) and not from comparing everybody with everybody. The bytes are the same as before.
 
 **With too much to do** the server runs at most two late ticks in a row and then looks after the network again. The world goes slower and people stay connected.
 

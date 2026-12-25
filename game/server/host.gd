@@ -143,6 +143,7 @@ func start(args):
 	world.weather.start(world.clock,args if dev else [],vault.weather_seed())
 	world.weather.new_stars.restore(vault.sky())
 	world.coach.short = World.Coach.Haul.read(vault.coach())
+	world.named.falls = World.Named.read(vault.named())
 	log_line("Weather · "+world.weather.describe())
 	world.folk.start(world.clock.hour)
 	muse = Muse.new()
@@ -171,7 +172,7 @@ func start(args):
 	mp.peer_disconnected.connect(depart)
 	mp.peer_packet.connect(receive)
 	mp.multiplayer_peer = peer
-	# With too much to do the world runs slow, and everybody stays in it (0.73).
+	# With too much to do the world runs slow, and everybody stays in it.
 	# Eight ticks in a row to catch up, which is usual, left the network alone
 	# for so long that people were cut off.
 	Engine.max_physics_steps_per_frame = 2
@@ -834,13 +835,15 @@ func keep_sky():
 		world.weather.new_stars.changed = not vault.keep_sky(world.weather.new_stars.record())
 	if world.coach.changed:
 		world.coach.changed = not vault.keep_coach(world.coach.short)
+	if world.named.changed:
+		world.named.changed = not vault.keep_named(world.named.falls)
 
 # ---------------------------------------------------------------- loop
 
 const WEATHER_EVERY := 120       # ticks between one word of the weather and the next
 const TRAILS_EVERY := 20         # and of the snow trodden down about each traveller
 
-# How hard the server works (0.73): what each of the last ticks took and when it
+# How hard the server works: what each of the last ticks took and when it
 # began, in millionths of a second, for the console's status. A tick may take a
 # sixtieth of a second. When they take more the world falls behind.
 const LOAD_TICKS := 600
@@ -1033,6 +1036,7 @@ func shutdown(reason: String):
 	world.making.close()
 	for g in world.people.values():
 		world.paid(g)
+		world.give_back(g.who)
 	save_all()
 	backup("stop")
 	closing = 45

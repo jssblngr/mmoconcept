@@ -54,7 +54,7 @@ func _process(dt):
 	fading = maxf(0,fading-dt)
 	var now := [hover,struck if fading>0 else -1,arranging(),coast.fight.player.health>0]
 	for id in layout:
-		now.append([id,Deeds.lit(coast,id),Deeds.hand(coast,id),Deeds.refusal(coast,id),Deeds.dull(coast,id)] if shown(id) else [])
+		now.append([id,Deeds.lit(coast,id),Deeds.hand(coast,id),Deeds.refusal(coast,id),Deeds.dull(coast,id),Deeds.picture(coast,id)] if shown(id) else [])
 	if now!=face:
 		face = now
 		queue_redraw()
@@ -265,7 +265,7 @@ func _draw():
 		frame(rect,Color("4d6048") if now else Color("354334") if on else Color("2b3f35") if i==hover else Color("152724ef"),GOLD if on or now or i==hover else Color("a98d58"))
 		if on:
 			draw_rect(Rect2(rect.position+Vector2(8,ACROSS-4),Vector2(ACROSS-16,2)),GOLD)
-		emblem(id,rect.get_center()+Vector2(1,1),28,1.0 if able else .35,Deeds.dull(coast,id))
+		emblem(id,rect.get_center()+Vector2(1,1),28,1.0 if able else .35,Deeds.dull(coast,id),Deeds.picture(coast,id))
 		words(str(i+1),rect.position+Vector2(5,13),20,11,PAPER if on else MUTED)
 		var side := Deeds.hand(coast,id)
 		if side:

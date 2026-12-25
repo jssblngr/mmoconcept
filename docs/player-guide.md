@@ -80,6 +80,7 @@ Playing together
 | J / Shift+J | In solo play, step forward or back through the same bodies. G hides or draws the sword. H raises or lowers the hood where there is one. |
 | N | In solo play, sail in again and choose again who you are. You keep what you have. Aboard, it skips to the next step. |
 | Shift+C | In solo Alder and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
+| Z / Shift+Z | Solo play only: try the dagger, the sword and a maul in turn, as if you had the training. With Shift, the one in your hand with the training you really have. It is not kept. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
 | W | Solo play only: choose any month, weather, depth of snow and hour, to try them. It is not kept. |
 | F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
@@ -135,15 +136,23 @@ Not every place is on a map or a sign.
 Your satchel
 ------------
 
-You start with eight spaces. Five of one good share a space. Each spare garment takes a whole one. The bar on the satchel button shows how full it is.
+You start with eight spaces. Ten of one good share a space. Each spare garment takes a whole one. The bar on the satchel button shows how full it is.
 
 Whatever doesn't fit stays on the ground, so make room and gather again. You can sell to Nib, one at a time or all at once. You can also choose a good in the satchel and set down one or all of it. Anyone may pick up what you set down, for about ninety seconds. After that it is gone.
 
 Something truly rare doesn't join the bundle. It lies glowing by itself, and whoever took part in the fight has ninety seconds to walk up and press **E** to reach for it. Press again to step back. Fighting, being bitten, mending and raising all count as taking part, and so does lying where you were felled. When the time is up it comes to one of those who reached, and everyone has the same chance. If you'd rather a friend had it, don't reach.
 
+Such a find can be set down for somebody, like any good. If nobody takes it, it comes back to you. Playing alone, you can't set it down at all, since nobody could ever pick it up.
+
+**Something for your neck** goes on from the character page or the satchel, like clothing, and only in a quiet moment. No shop sells such things.
+
 Tarn on the West Pier makes larger packs. The larger one takes hides as well as glints.
 
 If your traveler already carried more than fits, nothing is lost. You just can't take on more until there is room.
+
+**Your sea chest** came off the ship with you. It stands in the Copper Kettle in Pebblewick, just inside the door to the street, and it holds 40 spaces. Stand beside it and press **E**. The chest opens next to your satchel. Choose something in either one to move one or all of it across, or double-click it to move all of it. **E**, **Esc** or walking away closes both.
+
+You have one chest, in one place, and only you can open it. Everybody's stands in the same spot, so don't be surprised when a friend takes out things you never put in. A torch stays at your belt, and you can't take out a second shirt of a kind you already have with you.
 
 Friends
 -------

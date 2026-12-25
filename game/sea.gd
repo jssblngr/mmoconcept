@@ -358,7 +358,9 @@ func footing(p: Vector2,ground: float) -> float:
 	if ground>-.05:
 		return 0.0
 	var w := chart_at(p)
-	var deep := SHOAL.w if coast.lagoon.open and p.distance_to(Vector2(SHOAL.x,SHOAL.y))<SHOAL.z else WADE
+	var deep := WADE
+	if p.distance_to(Vector2(SHOAL.x,SHOAL.y))<SHOAL.z:
+		deep = lerpf(WADE,SHOAL.w,1.0 if coast.lagoon.open else coast.motion.shone_on(p))
 	return rise(p,ground)-deep*smoothstep(0.0,2.0 if deep<WADE else 5.0,w.z)
 
 # How far the bed lies under still water, as bed_drop in water.gdshaderinc.
