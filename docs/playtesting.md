@@ -2550,7 +2550,17 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 | `sh tools/born.sh` | A real server and two real clients with births turned on: one lands as a Halfling, asks Tarn, sails, and comes back a Knott. The other sees them go and come |
 | `tests/peoples.gd -- first zo` | How the seven fare: `first`, `strength`, `company`, `evening`. It prints numbers and passes no judgement |
 
-RESULTS_82
+**Linux, Godot 4.7.2, isolated saves, joined with 0.81.0: 0 failures** in the seven gameplay suites and `life.sh`, born, voyage, halfway, leaning, care, ember, giving, kindling, raising, training, teachers, untraining, first_ranks, moonstone, moonlight, wire, picture, content, chunking, scribe, plots, balance, group, hive, hive_fights (all three parts), archery, weapons, blows, named, chest, satchel, draw, creatures, tempers, danger, elusive, wild, pace, coach, barrow, needs, folk, toll, tibb, wisp, night, weather, bar, atlas, earth, crowd, indoors, hearths, signs, leaks, chat, muse, haul, identity, accounts, sharing and select, and in `born.sh`, `ember.sh`, `moon.sh`, `wisp.sh`, `chest.sh`, `shared.sh`, `online.sh` and `coach.sh`.
+
+**Nobody from before changes.** Every number training gives was written down by 0.81.0 and by this, for 1,200 mixtures and for seventeen travellers of the 0.62 game in eight bodies each: the two lists are the same to the last digit.
+
+**Fail as before:** `system` (**Z** isn't on the Keys page) and `hands` (a busy scene takes a little more than 0.3 ms a tick on this computer). Not run: `walls`, `relief` and `expedition`, known to fail.
+
+**Changed on purpose:** `life` counts what somebody has seen, and no longer counts that they have heard about the Marigold.
+
+**Pictures:** the seven's windows aboard and Tarn's on the pier.
+
+**Not tried:** a Mac, people, and births in a shared world by anybody but two bots.
 
 ## 0.81 · The chart in the ledger
 

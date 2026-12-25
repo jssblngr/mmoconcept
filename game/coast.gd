@@ -814,12 +814,7 @@ func _unhandled_input(event):
 					net.send("body","",next)
 				else:
 					play_as(next)
-					# Somebody born to their people is one of those now, to try it.
-					if Wardrobe.Training.BORN in book.visits and Wardrobe.chosen(next):
-						book.body = next
-						book.apply_training()
-						fight.player.health = fight.player.vitality
-						refresh()
+					try_birth(next)
 			KEY_B: fight.log_event(bearing())
 			KEY_F10:
 				if event.shift_pressed:
@@ -1792,6 +1787,16 @@ func play_as(body: String):
 	panel.refresh(book)
 	if dev_bodies():
 		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
+
+# Somebody born to their people fights as one of those, until they learn a lesson or
+# come back another day (0.82). Who they are in their save stays as it is.
+func try_birth(body: String):
+	if Wardrobe.Training.BORN in book.visits and Wardrobe.chosen(body):
+		var own: String = book.body
+		book.body = body
+		book.apply_training()
+		book.body = own
+		fight.player.health = fight.player.vitality
 
 # Who you are is settled aboard ship. Only solo play and a development server
 # let F7 change it.

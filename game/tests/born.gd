@@ -340,6 +340,11 @@ func solo():
 	check(near(v.fight.player.vitality,75,.6),"or a Halfling, if they think again")
 	scene.land_as("halfling_f",Book.Guise.plain("halfling_f"))
 	check(scene.voyage==null and near(scene.fight.player.vitality,75,.6) and scene.fight.player.health==scene.fight.player.vitality and Training.BORN in scene.book.visits,"ashore as one")
+	scene.play_as("zo_f")
+	scene.try_birth("zo_f")
+	check(near(scene.fight.player.vitality,139,.6) and scene.book.body=="halfling_f" and scene.book.record().body=="halfling_f","F7 tries on a Knott, and the save knows better")
+	scene.book.apply_training()
+	check(near(scene.fight.player.vitality,75,.6),"which passes")
 	# Somebody from before, and Tarn.
 	scene.book.visits.erase(Training.BORN)
 	scene.book.apply_training()
