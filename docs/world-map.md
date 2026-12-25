@@ -39,6 +39,12 @@ The game's own movement code ran each of these, slopes included, with no creatur
 
 **Redraw it when the land changes** with `sh tools/penobay/travel_map.sh`. It takes about six minutes on Linux, and the script says what it needs. Then `python3 tools/penobay/painted_maps.py` moves the fog on the painted one.
 
+## The land so far
+
+[![The Penobay Reach, and fog over everything beyond it](art/concepts/maps/thrice-owed-world.jpg)](art/concepts/maps/thrice-owed-world.jpg)
+
+There is far more land than the Reach. Fog covers all of it except what is in the game, and it lifts as the world grows.
+
 ## Maps that give things away
 
 These show hidden ways and how to open them. Players may want to find those for themselves.

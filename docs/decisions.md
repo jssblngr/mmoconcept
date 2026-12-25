@@ -1604,4 +1604,8 @@ They are gone from today's files. The Git history still has them.
 - **Measured against the chart:** 95% of the lake and river shore is within 13 m, and of the sea coast within 128 m, on a map 7.7 km wide. [Method and pictures](art/concepts/maps/painted/README.md).
 - **The M map in the game is unchanged.** Its fog, names and the traveler's arrow are fitted to the older painting. A painting to scale would make that fitting much simpler, so it is worth a try on its own. **Proposal.**
 
-**Creator's idea, not settled:** a map of the whole land beyond the Reach, under fog but for what is in the game. Drafts are with the creator and not in Git, because the repository is public and a coastline can't be taken back.
+**Creator decision.** The Reach is a corner of a far bigger land, shown on [a map of its own](art/concepts/maps/thrice-owed-world.jpg) under fog but for what is in the game. Offered a thin fog with the whole coast faintly showing, or a thick one with only a river running off and one far peak, the creator chose the thick.
+
+- **Under the fog the picture is solid,** so the coast can still change until the fog lifts there.
+- **The unfogged painting is with the creator and not in Git,** because the repository is public.
+- **How large the land is, and what is in it, isn't settled.**

@@ -8,8 +8,8 @@ name, line and patch of fog is put on here, from where things are in the game:
   reach   the Penobay Reach, to scale, with what is still to be built
   travel  how far a traveller can go today. walk.png and walk.json are written
           by travel_map.sh, which runs the ways with the game's own feet
-  world   the whole land, under fog but for what is in the game. Still being
-          decided, so it goes to private/ and not into Git
+  world   the whole land, under fog but for what is in the game. Needs
+          private/land.jpg, which the creator keeps
 """
 import json
 import math
@@ -233,7 +233,7 @@ def world_sheet(base, clear, most, name):
     title(out,(1610,190),"The land so far",120)
     compass(out,(2170,1560),130)
     words(out,(1330,1120),"nobody has been here yet",44,(112,92,72),-6,halo=6)
-    framed(out,72).save(PRIVATE.parent/name,quality=90)
+    framed(out,72).save(ART/name,quality=90)
 
 
 def bx_(e):
@@ -250,10 +250,9 @@ if __name__ == "__main__":
     if not PRIVATE.exists():
         raise SystemExit("private/land.jpg isn't here (the creator has it), so the world map wasn't drawn")
     base,clear = world()
-    world_sheet(base,clear,.86,"land-so-far-outline.jpg")
-    # Thicker: only what lies nearest shows through, and one far peak. The rest
-    # is solid, so that no brightening of the picture brings out a coast.
+    # Only what lies nearest shows through, and one far peak. The rest is
+    # solid, so that no brightening of the picture brings out a coast.
     y,x = np.mgrid[0:1800,0:2400]
     near = np.exp(-(ndimage.distance_transform_edt(~clear)/150)**2)
     peak = np.exp(-(((x-1150)/120)**2+((y-1420)/95)**2))
-    world_sheet(base,clear,1-.17*np.where(np.maximum(near,peak)>.04,np.maximum(near,peak),0),"land-so-far-hints.jpg")
+    world_sheet(base,clear,1-.17*np.where(np.maximum(near,peak)>.04,np.maximum(near,peak),0),"concepts/maps/thrice-owed-world.jpg")
