@@ -2,11 +2,11 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.68 · Healers give of themselves · 24 December
+## 0.68 · Healers give of themselves · 25 December
 
 **Creator direction.** The class session's rules for healers, accepted whole: "love a healer continuing with their own health", with feedback, "such as a sound indicating they're taking damage", and the rest "sounds great".
 
-**On the branch `claude/lore-spirit`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.68.0`, protocol 58, archive 18, tile check `d70f2497040b`. **Host and players update together.** Once 0.68 has saved a traveller, older versions can’t open them.
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.68.0`, protocol 58, archive 18, tile check `d70f2497040b`. **Host and players update together.** Once 0.68 has saved a traveller, older versions can’t open them.
 
 | By day | By night |
 | --- | --- |
@@ -19,6 +19,8 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **A new Healer mends less and pays more,** until some 20 to 60 ranks of Mending.
 - **Healers who exist keep every point** they earned. Spirit and Flow became Kindling. Tested with seventeen saves made by 0.62 itself.
 - **In a hard fight giving is worth a lot:** a group of twenty ranks each comes home 69% of the time, as before 0.68, and 42% if their Healer won't give. *Bots.*
+
+**Alone, a new Healer still has the first 50 ranks sooner than a Fighter:** after about 117 minutes of hunting, a Fighter after about 158. *Bots, two runs each.*
 
 **What I would watch: the middle of the first evening.** A new Healer with two Fighters has 15 ranks after two hours, where it was 10 in 0.62. But from about 25 minutes to an hour and a half, one den to the next takes 101 seconds and not 66, and for 15 of them somebody is hurt while the Healer has nothing to give. The Fighters learn a third less in that stretch. If it bores people, let a new Healer mend 3 Health a second and not 2: that is one number, `first` in teachers.json, and it takes nearly all of the waiting away. [All the numbers](economy.md#the-first-evening)
 
