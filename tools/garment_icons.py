@@ -1,8 +1,8 @@
-"""Draw game/icons/own/{sun-tabard,skirt-long,coif,shirt-fine}.svg (0.80). Ours, CC0.
+"""Draw game/icons/own/{sun-tabard,skirt-long,coif,shirt-fine,pin}.svg (0.80). Ours, CC0.
 
     python3 tools/garment_icons.py
 
-The four garments game-icons.net has nothing close to. White on transparent for
+The five things to wear game-icons.net has nothing close to. White on transparent for
 tinting, like the rest: the seams are cut out of the shape. Each is drawn large
 with OpenCV and its outline traced, so a curve is many short straight lines.
 """
@@ -128,5 +128,21 @@ def shirt():
     p.write("shirt-fine")
 
 
+def pin():
+    """The Bishop's: long, silver, with a raven's head on the end of it."""
+    p = Picture()
+    a, b = np.array([86., 446]), np.array([330., 190])        # the point, and where the head sits
+    d = (b - a) / np.linalg.norm(b - a)
+    n = np.array([-d[1], d[0]])
+    p.fill([a, b + n * 13, b - n * 13])
+    p.fill([b - d * 30 - n * 26, b - d * 30 + n * 26, b - d * 12 + n * 26, b - d * 12 - n * 26])
+    p.fill(curve((318, 204), (300, 150), (326, 98), (380, 82), (424, 106)),               # the crown, and out to the beak
+           curve((424, 106), (462, 122), (486, 166)), curve((486, 166), (450, 160), (420, 164)),
+           curve((420, 164), (404, 196), (366, 214), (318, 204)))
+    p.dot(384, 122, 11)
+    p.cut(curve((424, 140), (452, 142), (474, 156)), 7)
+    p.write("pin")
+
+
 if __name__ == "__main__":
-    tabard(), skirt(), coif(), shirt()
+    tabard(), skirt(), coif(), shirt(), pin()

@@ -66,6 +66,9 @@ CATALOGUE = {
         ("coat-quilted", "delapouite/moncler-jacket", "Shirt slot, quilted coat", ["quilted_coat"]),
         ("hat-felt", "delapouite/outback-hat", "Head slot, felt hat", ["felt_hat"]),
         ("ankle-wraps", "delapouite/foot-plaster", "Boots slot, for feet no boot fits", ["ankle_wraps"]),
+        ("wraps-hide", "delapouite/knee-bandage", "Hanna's wraps, a rare find", ["hannas_wraps"]),
+        ("coat-seal", "delapouite/cape-armor", "Nell's coat, a rare find", ["nells_coat"]),
+        ("gloves-claws", "delapouite/wolverine-claws", "Knuckle gloves, a rare find", ["knuckle_gloves"]),
     ],
     "armour": [
         ("leather-chest", "delapouite/leather-armor", "Leather jerkin", ["leather_chest"]),

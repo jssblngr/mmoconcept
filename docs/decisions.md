@@ -1505,4 +1505,6 @@ They are gone from today's files. The Git history still has them.
 
 **What that settles.** No creature drops armour. Leather takes 34 hours of everybody's work together, mail 102, plate 227 by a Master smith. Among twenty regular players the first leather suits are reckoned to come after three to six months, mail within a year and plate in the second. Asked about it, the creator said the same day: **"Rarity is right."**
 
-**Chosen in the plan, not yet by the creator.** They are marked *mine* there: a place for gloves, armour in place of shirt and trousers, the sun tabard in place of a cloak, what armour does, the four rare finds, and that plate from the Requited has to be refitted by a Master.
+**Chosen in the plan, not yet by the creator.** They are marked *mine* there: a place for gloves, armour in place of shirt and trousers, the sun tabard in place of a cloak, and what armour does.
+
+**Decided the same day.** "All four finds, and yes to the refitting": Hanna's wraps, the Bishop's pin, Nell's coat and the Knuckle gloves go ahead, and the plate the Requited give away has to be refitted by a Master smith. How each find is come by is still to be said.

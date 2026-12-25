@@ -201,6 +201,54 @@
    "changes": "Black background removed; foreground set to white on transparent for tinting."
   },
   {
+   "id": "wraps-hide",
+   "path": "res://icons/garments/wraps-hide.svg",
+   "group": "garments",
+   "concept": "Hanna's wraps, a rare find",
+   "suggested_for": [
+    "hannas_wraps"
+   ],
+   "original_name": "knee-bandage",
+   "author": "Delapouite",
+   "source": "delapouite/knee-bandage",
+   "source_url": "https://game-icons.net/1x1/delapouite/knee-bandage.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "coat-seal",
+   "path": "res://icons/garments/coat-seal.svg",
+   "group": "garments",
+   "concept": "Nell's coat, a rare find",
+   "suggested_for": [
+    "nells_coat"
+   ],
+   "original_name": "cape-armor",
+   "author": "Delapouite",
+   "source": "delapouite/cape-armor",
+   "source_url": "https://game-icons.net/1x1/delapouite/cape-armor.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
+   "id": "gloves-claws",
+   "path": "res://icons/garments/gloves-claws.svg",
+   "group": "garments",
+   "concept": "Knuckle gloves, a rare find",
+   "suggested_for": [
+    "knuckle_gloves"
+   ],
+   "original_name": "wolverine-claws",
+   "author": "Delapouite",
+   "source": "delapouite/wolverine-claws",
+   "source_url": "https://game-icons.net/1x1/delapouite/wolverine-claws.html",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "changes": "Black background removed; foreground set to white on transparent for tinting."
+  },
+  {
    "id": "leather-chest",
    "path": "res://icons/armour/leather-chest.svg",
    "group": "armour",

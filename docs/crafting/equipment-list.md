@@ -189,9 +189,9 @@ One of each is worn. The part comes from [a creature with a name](named.md), and
 
 ## Four to keep for life
 
-*Proposed.* One of each in about a year, in a world of twenty people. [How each is come by, as proposed](../equipment.md#four-things-to-keep-for-life).
+*Creator, 25 December: "All four finds."* One of each in about a year, in a world of twenty people. [How each is come by, as proposed](../equipment.md#four-things-to-keep-for-life).
 
-| | Worn | Who | Part | Model | Found |
+| | Worn | Who | Part, as proposed | Model | Found |
 | --- | --- | --- | --- | --- | --- |
 | **Hanna's wraps**<br/>Balance comes back 3% sooner while you're on the move | Boots | Everyone | A lock of white hide, left by Quick Hanna, a white hind, only in snow | planned | |
 | **The Bishop's pin**<br/>One blow in fifty costs no Balance | Head | Everyone | A long silver pin in the nest of the Bishop, a raven who takes shining things | planned | |

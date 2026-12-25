@@ -84,7 +84,7 @@
 - **Cream, not white,** with gold round the edge, and the rays of the sun point *inward*. Both are [the lore's](https://github.com/jssblngr/mmoconcept/blob/claude/lore/docs/lore.md). From across a green nobody notices.
 - **No gloves and no helm.** *Mine, from the lore:* their hands are bare and cold. A Paladin may wear the frontier's.
 - **The tabard can't be made, bought or dyed.**
-- **One thing to settle.** The lore says the Requited give Paladins their plate for nothing: "Oh, we don't *lend*." That would make plate common. *My answer:* they do give it, and it's always somebody else's, so a Master still has to refit it. And why do they have so many empty suits? Nobody asks.
+- **They give it, and it still has to be refitted.** The lore says the Requited give Paladins their plate for nothing: "Oh, we don't *lend*." That alone would make plate common. But it's always somebody else's, so a Master has to refit it. *Decided by the creator, 25 December.* And why do they have so many empty suits? Nobody asks.
 
 ## Clothes
 
@@ -95,7 +95,7 @@
 
 ## Four things to keep for life
 
-*Mine, all of it a proposal.* [Sixteen creatures with names](crafting/named.md) already leave a part for a necklace or a ring, and only you know you wear one. These four are the other kind: **everybody sees it, and everybody knows what it is.**
+***Creator, 25 December:** "All four finds."* The creatures, the things and what they do are as I proposed them; the numbers want trying. [Sixteen creatures with names](crafting/named.md) already leave a part for a necklace or a ring, and only you know you wear one. These four are the other kind: **everybody sees it, and everybody knows what it is.**
 
 | Who | What it's like | You wear | What it does |
 | --- | --- | --- | --- |
@@ -133,13 +133,15 @@
 | Mail, *done and joined* | `claude/equip-mail` | Hauberk, leggings, gloves, boots, coif |
 | Plate and the Requited's, *done and joined* | `claude/equip-plate` | Harness, leg plates, gauntlets, sabatons, helm. Then the Requited's, with the tabard |
 | Clothes, *being made* | `claude/equip-clothes` | Both skirts, the quilted coat, felt hat, ankle wraps |
+| The four finds, *being made* | `claude/equip-finds` | Knuckle gloves, the Bishop's pin, Nell's coat, Hanna's wraps |
 
 They start from this branch, and I join them back here. Nothing goes to `main` without the creator's word.
 
 ## To decide, for the creator
 
 1. **When and how players come by each thing:** [the list](crafting/equipment-list.md) has the column.
-2. **The four finds:** the creatures, the effects, and whether two of them are enough.
-3. **Does plate from the Requited have to be refitted** by a Master?
 
-**Decided.** How rare armour is: *"Rarity is right"* (25 December), asked about the first leather suits after three to six months among twenty regular players.
+**Decided by the creator, 25 December.**
+- **How rare armour is:** *"Rarity is right"*, asked about the first leather suits after three to six months among twenty regular players.
+- **The four finds:** *"All four finds."* Where, when and how each is come by is still the creator's to say, like everything on the list. What's written here is a proposal for it.
+- **Plate from the Requited is refitted by a Master:** *"yes to the refitting."*

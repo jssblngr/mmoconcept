@@ -87,9 +87,9 @@ def write():
             out.append("| **%s**%s%s | %s | %s | %s | %s | |" % (m["title"], place, m["does"], m["by"] + (", " + DEPTH[m["depth"]] if m["depth"] else ""), ", ".join("%s %s" % (I.amount(n), title(k)) for k, n in m["in"].items()) or "–",
                                                                said(I.cost(key) / 60) if m["in"] else "–", BUILT.get(key, "built" if m.get("live") else "planned")))
         out.append("")
-    out += ["## Four to keep for life", "", "*Proposed.* One of each in about a year, in a world of twenty people. [How each is come by, as proposed](../equipment.md#four-things-to-keep-for-life).", "",
-            "| | Worn | Who | Part | Model | Found |", "| --- | --- | --- | --- | --- | --- |"]
-    out += ["| **%s**<br/>%s | %s | %s | %s | planned | |" % (f["title"], f["does"], f["slot"], WHO[f["who"]], f["from"]) for f in E["finds"]]
+    out += ["## Four to keep for life", "", "*Creator, 25 December: \"All four finds.\"* One of each in about a year, in a world of twenty people. [How each is come by, as proposed](../equipment.md#four-things-to-keep-for-life).", "",
+            "| | Worn | Who | Part, as proposed | Model | Found |", "| --- | --- | --- | --- | --- | --- |"]
+    out += ["| **%s**<br/>%s | %s | %s | %s | %s | |" % (f["title"], f["does"], f["slot"], WHO[f["who"]], f["from"], "made" if (I.ROOT / "game/art/worn" / f["id"] / "about.json").exists() else "planned") for f in E["finds"]]
     out.append("")
     out += ["## New goods for these", "", "| | From | Work | For |", "| --- | --- | ---: | --- |"]
     for key, g in GOODS.items():

@@ -60,6 +60,7 @@ const PICTURES := {
 	"hide":"garments/boots","surf":"garments/boots","ember":"garments/mantle","fern":"garments/mantle","dusk":"garments/mantle-tails",
 	"fine_shirt":"own/shirt-fine","skirt_short":"garments/skirt-short","skirt_long":"own/skirt-long","quilted_coat":"garments/coat-quilted",
 	"felt_hat":"garments/hat-felt","ankle_wraps":"garments/ankle-wraps",
+	"hannas_wraps":"garments/wraps-hide","bishops_pin":"own/pin","nells_coat":"garments/coat-seal","knuckle_gloves":"garments/gloves-claws",
 	"leather_chest":"armour/leather-chest","leather_legs":"armour/leather-legs","leather_gloves":"armour/leather-gloves","leather_boots":"armour/leather-boots",
 	"mail_chest":"armour/mail-chest","mail_legs":"armour/mail-legs","mail_gloves":"armour/mail-gloves","mail_boots":"armour/mail-boots","mail_coif":"own/coif",
 	"plate_chest":"armour/plate-chest","plate_legs":"armour/plate-legs","plate_gloves":"armour/plate-gloves","plate_boots":"armour/plate-boots","plate_helm":"armour/plate-helm",

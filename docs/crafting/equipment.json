@@ -53,9 +53,9 @@
 		}}
 	],
 	"finds": [
-		{"title": "Hanna's wraps", "slot": "Boots", "who": "everyone", "from": "A lock of white hide, left by Quick Hanna, a white hind, only in snow", "does": "Balance comes back 3% sooner while you're on the move"},
-		{"title": "The Bishop's pin", "slot": "Head", "who": "everyone", "from": "A long silver pin in the nest of the Bishop, a raven who takes shining things", "does": "One blow in fifty costs no Balance"},
-		{"title": "Nell's coat", "slot": "Mantle", "who": "everyone", "from": "The coat Salt Nell, a white seal, leaves with somebody who sits with her until the tide turns", "does": "Rain, mud and wading don't cost you your footing"},
-		{"title": "Knuckle gloves", "slot": "Gloves", "who": "everyone", "from": "The forepaws of Knuckles, a very old bear who hunts whoever hunted most that day", "does": "One blow in fifty that would have gone wide doesn't"}
+		{"id": "hannas_wraps", "title": "Hanna's wraps", "slot": "Boots", "who": "everyone", "from": "A lock of white hide, left by Quick Hanna, a white hind, only in snow", "does": "Balance comes back 3% sooner while you're on the move"},
+		{"id": "bishops_pin", "title": "The Bishop's pin", "slot": "Head", "who": "everyone", "from": "A long silver pin in the nest of the Bishop, a raven who takes shining things", "does": "One blow in fifty costs no Balance"},
+		{"id": "nells_coat", "title": "Nell's coat", "slot": "Mantle", "who": "everyone", "from": "The coat Salt Nell, a white seal, leaves with somebody who sits with her until the tide turns", "does": "Rain, mud and wading don't cost you your footing"},
+		{"id": "knuckle_gloves", "title": "Knuckle gloves", "slot": "Gloves", "who": "everyone", "from": "The forepaws of Knuckles, a very old bear who hunts whoever hunted most that day", "does": "One blow in fifty that would have gone wide doesn't"}
 	]
 }
