@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/equipment/plate.jpg",
+   "sha256": "0baf8a4e7923b6267611d6a8257515896165cd3ba717876272163c097bcdb55f"
+  }
+ ],
+ "prompt": "Edit this reference sheet. Keep everything exactly as it is, in the same place, at the same size and in the same painted style: the three views of the man (front, right side, back), the head, face, hair and neck, the pose, the arms and legs, the outline of the body, the shoulder plates, arm plates, leg plates and steel shoes, and the plain grey background in flat even light.\n\nChange three things only.\n\nOne: over the breastplate and the hip plates he now wears a tabard, a long sleeveless overgarment of smooth cream wool, clearly cream and not white, open at both sides, with a round neck under the steel collar. It hangs straight in front and behind, from the shoulders to just above the knees, is held by a narrow gilt belt at the waist, and is split in the middle below the belt in front and behind. A band of gold as wide as a thumb runs along every edge. In the middle of the chest, and again in the middle of the back, is a large golden sun: a plain round disc with twelve arrow-shaped rays standing round it, and every ray points INWARD, its tip towards the disc and its broad forked end outward.\n\nTwo: the steel is cleaner and paler than before, polished, without scratches or hammer marks, with a thin gilt line along the edges of the shoulder plates, knee cups and collar.\n\nThree: no gauntlets. His hands are bare, with the forearm plates ending at the wrist.\n\nPaint it the way the rest of the sheet is painted: fine dark outlines, soft shading, flat even light, the same garment in all three views. No cloak, no hat or helmet, no weapon, no lamp, no text, no labels, no shadow on the ground, no extra figures.",
+ "sha256": "cdbc335bdaeb9b935e96873a0932282813dc28be4f91d1b4363ffec3a7ccd834",
+ "tokens": {
+  "input": 1498,
+  "output": 1680,
+  "thought": 1938
+ }
+}

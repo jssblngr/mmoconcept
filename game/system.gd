@@ -70,6 +70,7 @@ const COLUMNS := [
 			["F9","Places. Shift: next region","solo"],
 			["F10","A helper stands here","solo"],
 			["J","Painted look. Shift: back","solo"],
+			["U, Z","All clothes, and each weapon","solo"],
 			["N","Sail in again. Aboard: skip on","solo"],
 			["Shift + F7","Next concept look","solo"],
 			["Shift + C","A look’s cloak","solo"],

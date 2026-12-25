@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/bodies/flat/human_m.jpg",
+   "sha256": "295046b4920aee222d26f9611b26da14f92d7f677a85deac98b771b55f82ffc6"
+  }
+ ],
+ "prompt": "Edit this reference sheet. Keep everything exactly as it is, in the same place, at the same size and in the same painted style: the three views of the man (front, right side, back), the head, face, hair and neck, the pose, the arms hanging at the sides away from the body, the hands, the outline of the body, and the plain grey background in flat even light.\n\nChange only what is worn. He now wears a plain full harness of forged steel plate made by a frontier smith, in four separate pieces, with no helmet. One: a rounded breastplate and backplate with one low ridge down the middle, a steel collar, shoulder plates of three overlapping lames, plates on the upper arms, a rounded cup at each elbow, closed plates on the forearms, and short overlapping hip plates to the upper thigh. Two: plates on the thighs, a winged rounded cup on each knee, and closed plates on the shins. Three: steel gauntlets with overlapping finger plates and short flared cuffs. Four: pointed shoes of overlapping steel lames. Quilted undyed linen shows in the gaps at the armpits, the insides of the elbows and the backs of the knees. Brown leather straps with small brass buckles. Grey steel with visible hammer marks and a soft worn polish, simple and strong, no engraving, no gold.\n\nPaint it the way the rest of the sheet is painted: fine dark outlines, soft shading, flat even light, the same garment in all three views. No cloak, no hat or helmet, no weapon, no bag, no text, no labels, no emblem, no shadow on the ground, no extra figures.",
+ "sha256": "0baf8a4e7923b6267611d6a8257515896165cd3ba717876272163c097bcdb55f",
+ "tokens": {
+  "input": 1464,
+  "output": 1680,
+  "thought": 1875
+ }
+}

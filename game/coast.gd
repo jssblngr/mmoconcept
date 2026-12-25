@@ -597,6 +597,18 @@ func try_weapon(other: bool):
 	fight.log_event(said)
 	fight.log_event("Development · %s, %s" % [book.Weapons.of(book.wielded()).title,"as if trained for it" if book.practised else "with your own training"])
 
+# Development, solo only: a trunk with every garment there is, on the character
+# page. Nothing of it is theirs, and what they really wear comes back with the lid.
+func try_clothes():
+	if net or voyage or fight.player.health<=0 or stage.at_it:
+		return
+	book.try_on(not book.trying)
+	book.shown_body = hero.body
+	refresh()
+	fight.log_event("Development · every garment there is, on the character page. U puts them away." if book.trying else "Development · back in your own clothes.")
+	if book.trying and not (panel.visible and panel.page=="character"):
+		open_page("character")
+
 func steer(on: bool):
 	following = on
 	Input.set_default_cursor_shape(Input.CURSOR_CROSS if on else Input.CURSOR_ARROW)
@@ -872,7 +884,9 @@ func _unhandled_input(event):
 			KEY_O:
 				open_page("travelers")
 			KEY_S, KEY_U:
-				if net and not event.is_command_or_control_pressed():
+				if not net and event.keycode==KEY_U and not event.is_command_or_control_pressed():
+					try_clothes()
+				elif net and not event.is_command_or_control_pressed():
 					if net.selected:
 						net.toggle_share(net.selected,event.keycode==KEY_S)
 					else:
@@ -1817,6 +1831,7 @@ func play_as(body: String):
 		figure.set_body(body)
 		if body==book.body:
 			figure.set_guise(book.shown_guise())
+	book.shown_body = body
 	panel.refresh(book)
 	if dev_bodies():
 		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])

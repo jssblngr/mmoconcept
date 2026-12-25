@@ -21,6 +21,9 @@
 		"chest_full": "Your sea chest is full.",
 		"chest_second": "You have one of those with you already.",
 		"keep_it": "Nobody’s here to leave it for. Better keep that.",
-		"not_now": "Not now. Something is after you."
+		"not_now": "Not now. Something is after you.",
+		"no_boots": "Not on your feet. There isn’t a last for them, and you wouldn’t thank anybody who made one.",
+		"no_hats": "It won’t sit on you. Your head had other plans.",
+		"not_your_cut": "It isn’t cut for you."
 	}
 }

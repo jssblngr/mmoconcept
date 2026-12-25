@@ -9,7 +9,7 @@ extends RefCounted
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
 const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons"]
-const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Hand",""]
+const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
 # Residents' clothing styles, as traveler.gd names them.
@@ -24,7 +24,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","chest_full","chest_second","keep_it","not_now","no_bow","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","chest_full","chest_second","keep_it","not_now","no_boots","no_hats","not_your_cut","no_bow","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -1612,7 +1612,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","bags","chest"],"the file")
+	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","bags","chest","barred"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
@@ -1623,12 +1623,12 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","slot","note","color","rare","use"],where)
+		c.only(d,["title","slot","note","color","rare","use","cut","dye","only","band","soon"],where)
 		var item := {}
 		item["title"] = c.text(d,"title",where)
 		item["slot"] = c.text(d,"slot",where)
 		if d.get("slot") is String and d.slot not in SLOTS:
-			c.say('%s: slot "%s" should be Shirt, Pants, Boots, Mantle, Head, Neck, Hand or empty "".' % [where,d.slot])
+			c.say('%s: slot "%s" should be Shirt, Pants, Boots, Gloves, Mantle, Head, Neck, Hand or empty "".' % [where,d.slot])
 		item["note"] = c.text(d,"note",where)
 		item["color"] = c.text(d,"color",where)
 		if d.get("color") is String and not Color.html_is_valid(d.color):
@@ -1639,6 +1639,22 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 				item["rare"] = d.rare
 			else:
 				c.wrong(where,"rare","true or false",d.rare)
+		# A garment that is a piece of its own (worn.gd): its folder in art/worn, a dye if it
+		# has one, for women or men alone, and whether it is a band and no hat.
+		for key in ["cut","dye","only"]:
+			if d.has(key):
+				item[key] = c.text(d,key,where)
+		if d.has("dye") and d.dye is String and not Color.html_is_valid(d.dye):
+			c.say('%s: dye "%s" is not a hex colour such as "31888b".' % [where,d.dye])
+		if d.has("only") and d.only not in ["m","f"]:
+			c.say('%s: only should be "m" or "f".' % where)
+		# band: a band, which even those wear who can wear no hat. soon: nobody can come by it yet.
+		for key in ["band","soon"]:
+			if d.has(key):
+				if d[key] is bool:
+					item[key] = d[key]
+				else:
+					c.wrong(where,key,"true or false",d[key])
 		# Gone once it has been used. What it does is in dressing.gd.
 		if d.has("use"):
 			if d.use is bool and not (d.use and item.slot):
@@ -1647,6 +1663,14 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 				c.wrong(where,"use","true or false, and only for goods with an empty slot",d.use)
 		catalogue[id] = item
 	out["items"] = catalogue
+	# Which peoples can wear nothing in a place.
+	out["barred"] = {}
+	var barred: Dictionary = c.group(source,"barred","the file") if source.has("barred") else {}
+	for slot in barred:
+		if slot not in SLOTS or not barred[slot] is Array or barred[slot].any(func(p): return p not in ["human","elf","dwarf","halfling","zo","thoom","fen"]):
+			c.say('barred: "%s" should be a place things are worn, with a list of peoples.' % slot)
+		else:
+			out.barred[slot] = barred[slot]
 	var listed: bool = source.get("items") is Dictionary
 	for id in ["white","ember","torch"]:
 		if listed and not catalogue.has(id):

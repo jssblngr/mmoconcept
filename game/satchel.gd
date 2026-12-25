@@ -112,10 +112,10 @@ func refresh(profile):
 	actor.show_torch(book.holding(book.TORCH))
 	if selected=="stone" and book.profession!="Healer":
 		selected = "sword"
-	if selected not in ["sword","stone"] and not book.bag.has(selected) and not book.worn.values().has(selected):
+	if selected not in ["sword","stone"] and not book.bag.has(selected) and not book.outfit().values().has(selected):
 		var held := cells()
 		selected = held[0].id if held else book.worn.Shirt
-	worn = book.worn.values().has(selected)
+	worn = book.outfit().values().has(selected)
 	bag_page = mini(bag_page,page_count()-1)
 	if not book.chest.has(picked):
 		picked = ""
@@ -396,7 +396,7 @@ func on_them(place: String) -> String:
 		"Torch": return book.TORCH if book.holding(book.TORCH) else ""
 		"Ember": return "stone" if book.stone else ""
 		"Sword": return "sword" if book.worn.Right=="" and not book.sheathed else ""
-	return book.worn[place]
+	return book.outfit()[place]
 
 # Whatever it is, off it goes. What has to stay says why.
 func take_off(place: String) -> bool:
@@ -485,7 +485,7 @@ func socket(rect: Rect2,active: bool,fill:=DARK,edge:=Color("786440")):
 # ---- character
 
 # Where each thing is worn, down the two sides of the glass.
-const SIDES := [["Head","Neck","Mantle","Shirt","Pants"],["Right hand","Left hand","Boots","Bag"]]
+const SIDES := [["Head","Neck","Mantle","Shirt","Pants"],["Right hand","Left hand","Gloves","Boots","Bag"]]
 
 func draw_character():
 	var people: String = Content.names().peoples.get(book.body,"")
@@ -515,8 +515,8 @@ func draw_character():
 						glyph("stone",rect.get_center(),32,MUTED if book.dark else EMBER)
 				"Bag": icon(book.pack,rect.get_center(),32)
 				_:
-					if book.worn[place]:
-						icon(book.worn[place],rect.get_center(),34)
+					if book.outfit()[place]:
+						icon(book.outfit()[place],rect.get_center(),34)
 			words(place,Vector2(rect.position.x-14,rect.end.y+13),76,12,GOLD if place==part else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 	button(Rect2(94,330,34,26),".6","turn","‹")
 	button(Rect2(244,330,34,26),"-.6","turn","›")
@@ -546,26 +546,33 @@ func draw_part(y: float):
 			icon(book.pack,Vector2(LEFT+24,y+24),36)
 			button(Rect2(LEFT+ACROSS-112,y+8,112,32),"satchel","page","Look inside")
 		_:
-			var on: String = book.worn[part]
+			var on: String = book.outfit()[part]
 			var shown := on
 			# Everything of theirs that goes here. The first is to go without.
-			var own: Array = Wardrobe.ITEMS.keys().filter(func(id): return Wardrobe.ITEMS[id].slot==part and (id==on or book.bag.has(id)))
+			var own: Array = Wardrobe.ITEMS.keys().filter(func(id): return Wardrobe.ITEMS[id].slot==part and (id==on or book.bag.has(id) or book.trying and Wardrobe.SEEN.has(part)))
+			# Trying on everything there is (coast.gd try_clothes) takes smaller pictures, in two rows.
+			var small: bool = own.size()>5
 			var bare := Rect2(LEFT,y,46,46)
 			if on:
 				controls[bare] = [on,"bare"]
 			socket(bare,on=="")
 			glyph("close",bare.get_center(),16,MUTED)
 			for i in own.size():
-				var rect := Rect2(LEFT+52*(i+1),y,46,46)
-				if own[i]!=on:
+				var rect := Rect2(LEFT+52+28*(i%10),y-2+27*(i/10),26,25) if small else Rect2(LEFT+52*(i+1),y,46,46)
+				var why := Wardrobe.barred(own[i],book.fitting())
+				if own[i]!=on and not why:
 					controls[rect] = [own[i],"wear"]
 				slots[rect] = [own[i],own[i]==on]
 				socket(rect,own[i]==on)
-				icon(own[i],rect.get_center(),32)
+				icon(own[i],rect.get_center(),20 if small else 32)
+				if why:
+					draw_rect(rect,Color(DARK,.6))
 				if rect.has_point(hover):
 					shown = own[i]
 			name_tag = Wardrobe.ITEMS[shown].title if shown else "Nothing worn"
-			note = Wardrobe.ITEMS[shown].note if shown else ("Nothing you have goes here." if part=="Neck" else "Residents sell clothing around the coast." if own.is_empty() else "Choose something to wear.")
+			note = Wardrobe.ITEMS[shown].note if shown else ("Nothing you have goes here." if part in ["Neck","Gloves"] else "Residents sell clothing around the coast." if own.is_empty() else "Choose something to wear.")
+			if shown and Wardrobe.barred(shown,book.fitting()):
+				note = Content.hint(Wardrobe.barred(shown,book.fitting()))
 			if bare.has_point(hover) and on:
 				name_tag = "Go without"
 				note = "It goes back into your bag."
@@ -666,7 +673,7 @@ func draw_satchel():
 	caption("Wearing",LEFT,y,ACROSS*.62)
 	caption("At your belt",LEFT+ACROSS*.64,y,ACROSS*.36)
 	# What hangs at the belt says which hand it is in while it is out.
-	var row := ["Head","Neck","Mantle","Shirt","Pants","Boots","Sword","Torch"]+(["Ember"] if book.profession=="Healer" else [])
+	var row := ["Head","Neck","Mantle","Shirt","Gloves","Pants","Boots","Sword","Torch"]+(["Ember"] if book.profession=="Healer" else [])
 	var wide := floorf((ACROSS-4)/row.size())
 	for i in row.size():
 		var place: String = row[i]
@@ -675,7 +682,7 @@ func draw_satchel():
 		var label := place
 		if on and place in ["Sword","Torch","Ember"]:
 			label = {"Sword":"Right","Ember":"Left"}.get(place,book.holding(book.TORCH))
-		var rect := Rect2(LEFT+wide*i+(4 if i>5 else 0),y+8,wide-3,42)
+		var rect := Rect2(LEFT+wide*i+(4 if i>6 else 0),y+8,wide-3,42)
 		places[rect] = place
 		if id:
 			slots[rect] = [id,on!=""]
@@ -684,9 +691,9 @@ func draw_satchel():
 			emblem(id,rect.get_center(),28,1.0,id=="stone" and book.dark,book.Weapons.of(book.wielded()).picture if id=="sword" else "")
 		elif id:
 			icon(id,rect.get_center(),28)
-		if on and i>5:
+		if on and i>6:
 			draw_rect(Rect2(rect.position+Vector2(8,rect.size.y-4),Vector2(rect.size.x-16,2)),GOLD)
-		words(label,Vector2(rect.position.x-4,rect.end.y+13),wide+5,11,GOLD if on and i>5 else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+		words(label,Vector2(rect.position.x-4,rect.end.y+13),wide+5,11,GOLD if on and i>6 else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 	# What somebody is missing and will have back (needs.gd). It takes no room.
 	var pocket: String = Wardrobe.Needs.pocket(book)
 	if pocket:

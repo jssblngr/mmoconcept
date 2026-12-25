@@ -53,7 +53,7 @@ func go():
 		s.geared = not w.get("painted",false)
 		glass.add_child(s)
 		var worn: Array = w.get("worn",["","","flax","slate","hide"])
-		s.dress(worn[0],worn[1],worn[2],worn[3],worn[4])
+		s.dress(worn[0],worn[1],worn[2],worn[3],worn[4],false,false,worn[5] if worn.size()>5 else "")
 		s.arm("Sword" if w.get("hold","")=="Sword" else "")
 		s.set_guise(Array(w.get("guise",Guise.plain(body))).map(func(n): return int(n)))
 		if w.get("hold","")=="Torch":

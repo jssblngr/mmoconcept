@@ -5,11 +5,13 @@
 
 Every bare body comes from the same CC0 anatomy (under_fit.py), so a corner of one is the same place on all the others: the
 tip of the left elbow has one number. That is what lets a garment be made once, on the Human man as his sheet is painted
-(docs/art/concepts/bodies/flat/human_m.jpg), and be carried over to everybody. Kept here, all in metres, y up, facing -z:
+(docs/art/concepts/bodies/flat/human_m.jpg), and be carried over to everybody (skirts are made on the Human woman). Kept here, all in metres, y up, facing -z:
 
 tris, corner, uvs   the anatomy's skin and its flat layout, the same for all
-drawn               the Human man as painted, arms hanging, which is where garments are made
 arm, leg, sign      how much of a corner is arm or leg, and which half of the body it is on (-1 its left)
+<base>_drawn        human_m and human_f as painted, arms hanging, which is where garments are made
+<base>_along        how far down an arm a corner is: 0 the shoulder, 1 the elbow, 2 the wrist
+<base>_joints       those three joints of its right arm
 <body>_p            the same corners on the bones of that figure at rest, as in game/art/painted/<body>_gear.glb
 <body>_w, _i        its weights, the four largest, and which of names they are
 <body>_k            its height beside a man of 1.80 m
@@ -27,6 +29,7 @@ import under as U  # noqa: E402
 from under_fit import Fit  # noqa: E402
 
 OUT = HERE / "wear_bodies.npz"
+BASES = ("human_m", "human_f")
 
 
 def stand(cache, body, fit=None):
@@ -39,7 +42,9 @@ def stand(cache, body, fit=None):
            body + "_boots": np.float32(boots or 0)}
     if body == "human_m":
         a = fit.A
-        out.update(tris=a.tris.astype("u2"), corner=a.corner.astype("u2"), uvs=a.uvs.astype("f4"), drawn=fit.p.astype("f4"), arm=a.arm.astype("f4"), leg=a.leg.astype("f4"), sign=a.sign.astype("i1"))
+        out.update(tris=a.tris.astype("u2"), corner=a.corner.astype("u2"), uvs=a.uvs.astype("f4"), arm=a.arm.astype("f4"), leg=a.leg.astype("f4"), sign=a.sign.astype("i1"))
+    if body in BASES:
+        out.update({body + "_drawn": fit.p.astype("f4"), body + "_along": fit.along.astype("f4"), body + "_joints": np.array(fit.to, "f4")})
     return out, [n for n in names if not n.startswith("Tail")]
 
 

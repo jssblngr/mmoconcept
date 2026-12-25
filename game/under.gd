@@ -6,6 +6,7 @@
 extends RefCounted
 
 const Face = preload("res://face.gd")
+const Worn = preload("res://worn.gd")
 const FOLDER := "res://art/painted/under/"
 const BAREFOOT := ["halfling_m","halfling_f","thoom_m","thoom_f"]   # On feet of the figure's own, whatever they own.
 const NEAR := .042         # How far from the neck a head takes on its colour, on somebody of 1.80 m.
@@ -23,6 +24,8 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 	for i in 3:
 		if gear and gear[i]=="":
 			off |= 1<<i
+	# Whatever is a piece of its own (worn.gd) goes on over the bare body.
+	var worn: Dictionary = skeleton.get_meta("worn",{})
 	if not made(body):
 		off = 0
 	if body in BAREFOOT:
@@ -36,7 +39,9 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 		skeleton.set_meta("bare",gone)
 		dress(skeleton,body,gone)
 	if off:
-		skeleton.get_node("Under").mesh = shown(body,skeleton.get_meta("under"),off,hose,gear[3]>0)
+		skeleton.get_node("Under").mesh = shown(body,skeleton.get_meta("under"),off,hose,gear[3]>0,worn.values())
+	if made(body):
+		Worn.wear(skeleton,body,worn,gear)
 	var head: MeshInstance3D = skeleton.get_node_or_null("Face")
 	if head and made(body) and (off&1 or head.has_meta("whole")):
 		if not head.has_meta("whole"):
@@ -79,8 +84,8 @@ static func dress(skeleton: Skeleton3D,body: String,off: int):
 # A corner's second UV has the garments that hide it, in eighths, and what it is, in eighths too:
 # skin, shorts, trousers, the ends of those that go into boots, or the clean edge of a boot or of
 # the tunic, which are torn where the figure's trousers lay on them.
-static func shown(body: String,whole: ArrayMesh,off: int,hose: bool,cloaked: bool) -> ArrayMesh:
-	var key := [body,"under",off,hose,cloaked]
+static func shown(body: String,whole: ArrayMesh,off: int,hose: bool,cloaked: bool,worn := []) -> ArrayMesh:
+	var key := [body,"under",off,hose,cloaked]+worn
 	var had := kept(key)
 	if had:
 		return had
@@ -89,6 +94,8 @@ static func shown(body: String,whole: ArrayMesh,off: int,hose: bool,cloaked: boo
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	var left := PackedInt32Array()
 	var feet := 4 if body in BAREFOOT else 0
+	var covers: Array = worn.map(func(id): return Worn.hides(id,body))
+	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
 	for i in range(0,index.size(),3):
 		var flag := flags[index[i]]
 		var hides := floori(flag.x*8.0)
@@ -96,6 +103,11 @@ static func shown(body: String,whole: ArrayMesh,off: int,hose: bool,cloaked: boo
 		# Deep under a cloak.
 		if cloaked and flag.y*8.0-sort>.3:
 			continue
+		# Or under something that covers it whole.
+		if covers:
+			var at := (uv[index[i]]+uv[index[i+1]]+uv[index[i+2]])/3.0
+			if covers.any(func(marks): return marks.get_pixel(clampi(int(at.x*marks.get_width()),0,marks.get_width()-1),clampi(int(at.y*marks.get_height()),0,marks.get_height()-1)).r>.5):
+				continue
 		var seen := off|feet
 		if sort==1:
 			seen = 0 if hose else seen

@@ -97,6 +97,8 @@ func animate(coast,dt):
 	var outfit := [row[9],row[10]]
 	if row.size()>=25:
 		outfit.append_array(row.slice(21,25))
+	if row.size()>=43:
+		outfit.append_array([false,row[42]])
 	if clothing!=outfit:
 		clothing = outfit
 		dress.callv(outfit)

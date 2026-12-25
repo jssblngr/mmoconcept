@@ -4,6 +4,7 @@ const Character = preload("res://character.gd")
 const Painted = preload("res://painted.gd")
 const Guise = preload("res://guise.gd")
 const Garb = preload("res://garb.gd")
+const Worn = preload("res://worn.gd")
 const CLIPS = ["Idle","Walk","Run","Hit","Swing","Fall"]
 # Two kinds of figure. Travellers and residents are painted (painted.gd): one
 # figure each, body and clothes together, with its own clips. The character studio
@@ -395,10 +396,21 @@ func wear_gear(on: bool):
 		redress_preview()
 
 # Shirt, trousers, boots, cloak and circlet over the figure in shirt sleeves.
-func fit_gear(cut: String,head: String,shirt: String,pants: String,boots: String):
+func fit_gear(cut: String,head: String,shirt: String,pants: String,boots: String,gloves: String):
 	if cloak_worn!=(cut if Painted.CLOAKS.has(cut) else ""):
 		mount()
-	Painted.dye(skeleton,shirt,pants,boots,0 if cloak_worn=="" else 1 if Painted.CLOAKS.get(cloak_worn,"short")=="short" else 2)
+	# What is a piece of its own is put on over the bare body, and not dyed on the painted figure.
+	var pieces := {}
+	var all := {"Shirt":shirt,"Pants":pants,"Boots":boots,"Gloves":gloves,"Head":head,"Mantle":cut}
+	for slot in all:
+		if Worn.cut(all[slot],painted):
+			pieces[slot] = all[slot]
+	skeleton.set_meta("worn",pieces)
+	for slot in ["Shirt","Pants","Boots"]:
+		if pieces.has(slot):
+			all[slot] = ""
+	Painted.dye(skeleton,all.Shirt,all.Pants,all.Boots,0 if cloak_worn=="" else 1 if Painted.CLOAKS.get(cloak_worn,"short")=="short" else 2)
+	head = "" if pieces.has("Head") else head
 	if (head!="")!=(crown!=null):
 		if crown:
 			crown.free()
@@ -410,6 +422,7 @@ func fit_gear(cut: String,head: String,shirt: String,pants: String,boots: String
 		wearing.append(CUTS[cloak_worn])
 	if crown:
 		wearing.append("Circlet")
+	wearing.append_array(pieces.values())
 
 var stone_wanted := false
 var acting                     # voyage/manners.gd, for people with something to do
@@ -697,9 +710,9 @@ var hooded := false
 var garb := {}
 
 func outfit_from(book):
-	var w = book.worn
+	var w: Dictionary = book.outfit()
 	wear_gear(book.geared)
-	dress(w.Mantle,w.Head,w.Shirt,w.Pants,w.Boots,book.hood)
+	dress(w.Mantle,w.Head,w.Shirt,w.Pants,w.Boots,book.hood,false,w.get("Gloves",""))
 
 # Another body, keeping what is worn and held: a painted figure, or one made of
 # pieces for a name only those have. plain asks for the one made of pieces.
@@ -762,8 +775,8 @@ func shape(next: String,plain := false):
 			show_stone(stone)
 			fit_stone()
 
-func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=false, explicit_dyes:=false):
-	var next := [cut,head,shirt,pants,boots,hood,explicit_dyes]
+func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=false, explicit_dyes:=false, gloves:=""):
+	var next := [cut,head,shirt,pants,boots,hood,explicit_dyes,gloves]
 	if attire==next:
 		return
 	attire = next
@@ -771,7 +784,7 @@ func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=
 		wearing = ["Painted"]
 		hooded = false
 		if in_gear():
-			fit_gear(cut,head,shirt,pants,boots)
+			fit_gear(cut,head,shirt,pants,boots,gloves)
 		var armed := shirt!="npc" and weapon!="" and not blade_stowed and not tool and not bow
 		# The hand that carries a blade also closes round a torch or a tool.
 		var busy: bool = torch_hand=="Right" or tool!=null
