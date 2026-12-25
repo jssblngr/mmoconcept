@@ -1478,5 +1478,5 @@ They are gone from today's files. The Git history still has them.
 
 **Open, for the creator.**
 - **`max_players` stays at 24 by default** until a Mac has shown how a crowd looks and runs. It is one line in server.cfg.
-- **Saving while walking.** Everybody is saved four times a second. That is the largest single cost left that is not play, about a sixth of the server's work at 50 people. Once a second for mere walking, with gains, wounds and belongings still saved at once, would cost a crash up to a second of steps.
+- **Saving while walking.** Everybody is saved four times a second. That is the largest single cost left that is not play, about a seventh of the server's work at 50 people. Once a second for mere walking, with gains, wounds and belongings still saved at once, would cost a crash up to a second of steps.
 - **A crowd of 100 in one spot** needs less said about those further off, or only what changed. Both change the protocol and how far-off people move.

@@ -35,7 +35,7 @@ Home hosting is worth knowing about, but it is fragile:
 [1] docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/ (prices change; check before buying)
 [2] docs.oracle.com/iaas/Content/FreeTier/resourceref.htm
 
-**How big a computer.** The server uses one processor core, however many there are, so a fast core matters and more cores don't. It needs about 400 MB of memory. On a slow 2.1 GHz cloud core, 50 people in one crowd ran at full speed and 60 spread about were already a little too many ([measurements](playtesting.md#room-for-more-people)). Each player receives about 15 to 20 kB a second when people are spread about, and about 100 kB a second in a crowd of 50.
+**How big a computer.** The server uses one processor core, however many there are, so a fast core matters and more cores don't. It needs about 400 MB of memory. On a slow 2.1 GHz cloud core, 50 people in one crowd or 60 spread about ran at full speed, and 80 were too many ([measurements](playtesting.md#room-for-more-people)). Each player receives about 15 to 20 kB a second when people are spread about, and about 100 kB a second in a crowd of 50.
 
 `status` shows how hard it is working, over the last ten seconds:
 

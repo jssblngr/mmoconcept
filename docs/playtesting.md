@@ -2622,9 +2622,9 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 
 `sh tools/throng.sh many=60 way=mixed seconds=20` starts a real server with disposable storage and signs in that many real encrypted clients, who steer 60 times a second. `way` is `mixed` (three in ten in town, the rest in parties of five), `crowd` (all in one spot) or `apart`. `PACKAGE=/path/to/server/folder` measures an exported server. It reports the server's load, what the clients heard, and whether anybody was cut off. The clients are bots that walk and stand. They don't fight as players do.
 
-**Linux, Godot 4.7.2, 25 December 2026, on 0.72.2, one 2.1 GHz Xeon core whose speed swings by about half.** A tick may take 16.7 ms.
+**Linux, Godot 4.7.2, 25 December 2026, one 2.1 GHz Xeon core whose speed swings by about half.** A tick may take 16.7 ms.
 
-The world and its sending alone, in one process, old and new turn about, the middle of three runs:
+The world and its sending alone, in one process, on 0.72.2, old and new turn about, the middle of three runs:
 
 | People | Where | Before | After |
 | ---: | --- | ---: | ---: |
@@ -2635,4 +2635,30 @@ The world and its sending alone, in one process, old and new turn about, the mid
 | 100 | one crowd | 197.0 ms | 26.8 ms |
 | 50 | each alone | 37.7 ms | 14.0 ms |
 
-NETTABLE
+An exported server with real encrypted clients on the same computer. Before is 0.72.2, after is 0.76.0 with this work joined in:
+
+| People | Where | Before | After |
+| ---: | --- | --- | --- |
+| 60 | mixed | 18 cut off | nobody cut off, 60 of 60 ticks a second (14 ms), twice |
+| 80 | mixed | not run | nobody cut off, 51 of 60 |
+| 100 | mixed | 73 cut off (another test ran beside it for part of the time) | nobody cut off, 39 and 41 of 60 |
+| 50 | one crowd | 25 cut off | nobody cut off, 60 of 60 (12 ms) |
+| 100 | one crowd | not run | nobody cut off, 35 of 60 |
+
+An earlier run of 60 on a slower moment of the same machine reached 55 of 60 ticks. Memory stays under 400 MB. Each client hears 15 to 20 kB a second when people are spread about, 100 kB in a crowd of 50 and up to 200 kB in one of 100 that keeps its pace.
+
+**The same play.** Old and new code were run side by side from the same seeds, with 40 bots who fight, heal, fall and raise. After 700 ticks everything sent and everything kept was the same to the last byte: three seeds on 0.72.2 and two on 0.76.0.
+
+**Suites, on 0.76.0 with this joined in.** 0 failures in the seven gameplay suites and in accounts, sharing, select, care, raising, wire, giving, wisp, coach, doorway, draw, archery, ember, moonlight, satchel, night, folk, group, chest, named, weapons, lagoon and content, and in `life.sh`, `shared.sh`, `online.sh`, `coach.sh`, `wisp.sh`, `chest.sh` and `rocks.sh`.
+
+**Fail without this work too** (0.72.2, not tried again on 0.76.0): four checks in `creatures` about the far wisp, and two in `hive_fights`. Four Fighters and a Healer of 600 ranks never bring the Queen down, where the test wants three in ten.
+
+**What still stands in the way of 100:**
+- **A faster core.** A tick at 100 people takes 23 ms here and may take 16.7. A core half as fast again should do it. Not measured.
+- **The players' own computers.** Without a screen, 99 others in view cost 36 ms of each frame on this processor and 49 cost 15 ms, nearly all of it moving their bodies. With the lighter way that far-off villagers already have, for all but the nearest twelve, 99 cost 13 ms. That is an experiment and not built. Nobody has seen such a crowd on a Mac.
+- **Everybody signing in at once.** A password takes 2.9 s to check here, two at a time, with 16 waiting. The rest are told that the server is busy.
+- **Rats.** About nineteen creatures near Pebblewick suit a newcomer, back after 19 to 26 s. By reckoning, not by test, that keeps five to eight newcomers busy at once.
+
+**What the land holds,** by reckoning: 26 km² and some 5,200 creatures. A hundred people in parties of four or five have about 1.2 km² to a party, with the next one some 500 m off. The world is large enough for 100. It is too large for ten.
+
+**Needs the Mac.** That nothing feels different, alone and on your own server.
