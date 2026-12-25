@@ -8,6 +8,7 @@ const Weapons = preload("res://weapons.gd")
 const Training = preload("res://training.gd")
 const Player = preload("res://player.gd")
 const Book = preload("res://wardrobe.gd")
+const Services = preload("res://services.gd")
 const DT := 1.0/60
 var failures := 0
 
@@ -29,6 +30,8 @@ func run():
 	hands()
 	saves()
 	seen()
+	shop()
+	served()
 	await keys()
 	print("Weapon failures ",failures)
 	quit(1 if failures else 0)
@@ -183,7 +186,7 @@ func saves():
 	b.fight.player.cooldown = 1.6
 	check(b.save(),"saved with a maul on their shoulder")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(b.file))
-	check(data.blade=="Dagger" and not JSON.stringify(data).contains("Maul") and data.version==24,"nothing of it is kept")
+	check(data.blade=="Dagger" and not JSON.stringify(data).contains("Maul") and data.version==25,"nothing of it is kept")
 	var again := bound(bout("Sword"))
 	check(again.restore("user://arms.json") and again.wielded()=="Dagger" and again.fight.player.force==.5 and again.fight.player.interval==.5,"a newcomer's dagger is one")
 	# Before 23 it was a picture of a dagger, and struck as a sword does.
@@ -207,6 +210,79 @@ func seen():
 	check(client.lend("Maul",true)=="" and client.wielded()=="Dagger","and can't help itself to anything")
 	check(not JSON.stringify(view).contains("force") and not JSON.stringify(view).contains("lent"),"and nothing more")
 
+# For sale at the fort, and for more in Pebblewick.
+func shop():
+	var sold: Dictionary = Weapons.of("Short").sold
+	check(sold.armourer.price==40 and sold.fletcher.price==100,"forty where it is made, a hundred over the road")
+	for id in Weapons.OWNED:
+		check(id=="Short" or Weapons.of(id).sold.is_empty(),"nobody sells a %s" % id)
+	check(Weapons.of("Maul").sold.is_empty(),"nor a maul")
+	for who in sold:
+		var b := bound(bout("Sword"))
+		b.voyage = Book.embark()
+		b.land("human_m")
+		b.glints = sold[who].price-1
+		var had := b.glints
+		check(Services.reply(b,who,"Short",true).message==sold[who].short and b.arms==["Dagger"] and b.glints==had,"one glint short, at %s" % who)
+		check(Services.reply(b,"quay","Short",true).get("message","")!=sold[who].thanks and b.arms==["Dagger"],"and Tarn has none")
+		b.glints += 1
+		check(Services.reply(b,who,"Short",true).message==sold[who].thanks and b.arms==["Dagger","Short"] and b.glints==0,"bought from %s" % who)
+		var p = b.fight.player
+		check(b.wielded()=="Short" and p.force==.75 and p.interval==.65 and is_equal_approx(p.drawing,.3) and not p.heavy,"and in hand, quickly")
+		b.glints = 500
+		check(Services.reply(b,who,"Short",true).message.contains("already") and b.glints==500 and b.arms.size()==2,"one is enough")
+		check(b.draw("Dagger") and is_equal_approx(p.drawing,Weapons.CHANGING) and p.force==.5,"back to the dagger, in its own time")
+		check(not b.draw("Dagger") and not b.draw("Maul") and not b.draw("Sword"),"nothing they haven't got")
+		# With their hands full of other things.
+		b.hold("torch","Right")
+		check(b.draw("Short") and b.worn.Left=="torch" and b.worn.Right=="","the light goes over")
+		b.visits.append(b.fight.archery.LOAN)
+		b.take_bow(true)
+		check(b.draw("Short") and not b.fight.archery.bow and b.blade=="Short","and a bow goes away")
+		b.file = "user://bought.json"
+		check(b.save(),"saved")
+		var again := bound(bout("Sword"))
+		check(again.restore(b.file) and again.arms==["Dagger","Short"] and again.blade=="Short" and again.fight.player.force==.75,"and they have both when they come back")
+	# What a spoilt or a strange record says.
+	check(Book.armoury(["Short","Short","Spoon",3,"Maul"],"Sword")==["Sword","Short"],"only what there is, once each")
+	check(Book.armoury(null,"Dagger")==["Dagger"],"and always the one in hand")
+
+# In a shared world the server says, and others see it.
+func served():
+	var motion = preload("res://motion.gd").new()
+	var w = preload("res://world.gd").new(motion,"user://armed")
+	w.join("Mara",2)
+	w.join("Thorn",3)
+	var g = w.people.Mara
+	g.book.blade = "Dagger"
+	g.book.arms = ["Dagger"]
+	w.action(g,1,"arm","","Short")
+	w.action(g,2,"arm","","Maul")
+	w.action(g,3,"arm","","Sword")
+	check(g.book.blade=="Dagger","asking for what isn't theirs brings nothing")
+	g.book.arms.append("Short")
+	w.action(g,4,"arm","","Short")
+	check(g.book.blade=="Short" and g.fight.player.drawing>0,"and for what is, brings it")
+	var row: Array = w.row_of("Mara")
+	var Protocol = preload("res://protocol.gd")
+	for n in 8:
+		var s := StreamPeerBuffer.new()
+		if row.is_empty():
+			break
+		row[33] = n
+		row[27] = "torch"
+		row[28] = ""
+		Protocol.put_row(s,row,w.habitat.actors)
+		s.seek(0)
+		var got: Array = Protocol.get_row(s,preload("res://encounter.gd").index_of_ids(w.habitat.actors))
+		check(got[33]==n and got[27]=="torch" and got[28]=="","told as weapon %d (%s)" % [n,got[33]])
+	check(Weapons.at(7)=="Sword" and Weapons.at(Weapons.place("Short"))=="Short","and an unknown one is a sword")
+	var Picture = preload("res://picture.gd")
+	var look: PackedByteArray = Picture.look_of(g)
+	var read := StreamPeerBuffer.new()
+	read.data_array = look
+	check(preload("res://album.gd").read_look(read)[33]==Weapons.place("Short"),"others see it too")
+
 func keys():
 	var scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
@@ -221,7 +297,7 @@ func keys():
 	event.keycode = KEY_Z
 	event.pressed = true
 	var had := []
-	for i in 3:
+	for i in 4:
 		scene._unhandled_input(event) if scene.has_method("_unhandled_input") else scene._input(event)
 		had.append(scene.book.wielded())
 		check(scene.hero.weapon==scene.book.wielded() and scene.panel.actor.weapon==scene.hero.weapon,"both pictures show it: "+scene.hero.weapon)
@@ -230,7 +306,19 @@ func keys():
 			scene.present(Vector2.ZERO,DT)
 		check((scene.hero.made!=null and scene.hero.made.visible)==scene.hero.Moves.MODELS.has(scene.hero.weapon) or scene.hero.reach.has("Sword"),"in the hand: "+scene.hero.weapon)
 	had.sort()
-	check(had==["Dagger","Maul","Sword"],"Z goes round them all (%s)" % [had])
+	check(had==["Dagger","Maul","Short","Sword"],"Z goes round them all (%s)" % [had])
+	# The number of the sword goes to the other one, once there is one.
+	scene.book.lent = ""
+	scene.book.blade = "Dagger"
+	scene.book.arms = ["Dagger"]
+	scene.bar.Deeds.use(scene,"sword")
+	check(scene.book.blade=="Dagger" and not scene.book.other_arm(),"nothing to change for")
+	scene.book.arms = ["Dagger","Short"]
+	scene.bar.Deeds.use(scene,"sword")
+	check(scene.book.blade=="Short" and scene.hero.weapon=="Short","1, and there is the other")
+	check(scene.bar.Deeds.note(scene,"sword").contains("dagger"),"and it says which comes next")
+	scene.panel.act(["Dagger","arm"])
+	check(scene.book.blade=="Dagger","or from the page")
 	# Online the key does nothing at all.
 	scene.net = Link.new()
 	scene.try_weapon(false)

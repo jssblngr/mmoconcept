@@ -244,7 +244,7 @@ static func read_look(s: StreamPeerBuffer) -> Array:
 	row[25] = Protocol.BODIES[body] if body<Protocol.BODIES.size() else Protocol.BODIES[0]
 	var marks := s.get_u8()
 	row[24] = marks&1!=0
-	row[33] = marks&2!=0
+	row[33] = marks>>1&1|(marks>>5&3)<<1
 	row[35] = marks&4!=0
 	row[39] = marks&8!=0
 	row[34] = Protocol.Guise.PLAIN

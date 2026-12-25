@@ -183,7 +183,7 @@ func appear(row):
 		set_body(row[25])
 		tag.position.y = 2.15*lerpf(stature(),1,.25)
 	if row.size()>=34:
-		arm("Dagger" if row[33] else "Sword")
+		arm(Moves.Weapons.at(row[33]))
 	if row.size()>=35 and row[34]!=guise:
 		set_guise(row[34])
 		if distant:

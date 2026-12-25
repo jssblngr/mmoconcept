@@ -1,6 +1,25 @@
-# The Clearing · POC 0.81.0
+# The Clearing · POC 0.82.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.82 · The short sword, and its price · 25 December
+
+**Creator direction.** "Build the short sword and its shop. Maybe 40 glints at the blacksmith shop in fort rostock, but 100 glints in Pebblewick due to supply/demand/travelling?"
+
+**On the branch `claude/weapons`, not on `main`.** Built and tested on Linux, not tried on a Mac. Version `0.82.0`, protocol 72, archive 25, the land as it was. **Once 0.82 has saved a traveller, older versions can’t open them.**
+
+![Linnet in Pebblewick asks a hundred, Petra at Fort Rostock forty](art/weapons/shops.jpg)
+
+- **The same plain sword from Linnet and from Petra.** Linnet says where it costs less.
+- **Weapons hang ready on you.** **1** again changes to the other. The short sword comes out in half the time.
+- **[What it is worth, and what the prices mean](crafting/weapons.md#the-short-sword-and-who-sells-it)** · [Choices](decisions.md#25-december--weapons-the-first-step) · [Checks](playtesting.md#082--the-short-sword)
+
+**Mac playtest route, ten minutes, solo.**
+1. Copy `clearing-v1.json` first if you want to go back to an older version.
+2. In Pebblewick, talk to Linnet, by the straw targets of the Fighters' Yard. Is it clear what the sword costs, and that there is another way? Ask her why it's so dear.
+3. **F9** and go inside Fort Rostock. Petra stands by the smithy. Buy it there if you have 40 glints.
+4. Press **1** a few times, then with a torch in your right hand (**Shift+F**), then with the bow out. Does it always do what you meant?
+5. **Z** goes round all four weapons without buying any. Dagger against short sword on the mill rats: do you feel a difference worth a hundred glints?
 
 ## 0.81 · The chart in the ledger · 25 December
 

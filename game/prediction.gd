@@ -45,7 +45,7 @@ static func pose(p,row):
 	p.flash = row[7]
 	p.exhausted = row[8]
 	if row.size()>=34:
-		Weapons.show(p,"Dagger" if row[33] else "Sword")
+		Weapons.show(p,Weapons.at(row[33]))
 	if row.size()>=21:
 		p.spirit = row[14]
 		p.vitality = row[17]

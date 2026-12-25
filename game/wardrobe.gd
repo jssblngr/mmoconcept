@@ -61,10 +61,63 @@ static var CAPTAINS_PAY: int = PASSAGE.pay
 var voyage := {}
 # Whether the captain has already paid them off, which happens once.
 var sailed := false
-# What hangs at the right hip (weapons.gd). Travellers from before 0.76 have a
-# sword, whoever has landed since the captain's dagger.
+# The weapon in their hand (weapons.gd). Travellers from before 0.76 have a sword,
+# whoever has landed since the captain's dagger.
 var blade := "Sword"
-const BLADES := ["Sword","Dagger"]
+const BLADES := Weapons.OWNED
+# Every weapon that is theirs, the first one first (0.82). They hang ready on them
+# and take no room. There are only two so far that anybody could have; with a third
+# it has to be settled what is at the hip, what on the back and what in the satchel.
+var arms := ["Sword"]
+
+# A save's or the server's word for them.
+static func armoury(saved,held: String) -> Array:
+	var out := []
+	for id in saved if saved is Array else []:
+		if id in BLADES and id not in out:
+			out.append(id)
+	if held not in out:
+		out.push_front(held)
+	return out
+
+# Take one of their own in hand. What else is in that hand goes, but for a light
+# if the other has room for it. False when it is there already, or not theirs.
+func draw(id: String) -> bool:
+	if viewing or id not in arms:
+		return false
+	var strung: bool = fight!=null and fight.archery!=null and fight.archery.bow
+	if id==wielded() and not worn.Right and not strung:
+		return false
+	if worn.Right:
+		var held: String = worn.Right
+		worn.Right = ""
+		if worn.Left=="" and not stone:
+			worn.Left = held
+		else:
+			add(held)
+	stow_bow()
+	if id!=wielded():
+		lent = ""
+		blade = id
+		apply_training()
+		if fight:
+			Weapons.change(fight.player)
+	return true
+
+# The one that comes next, or "" for somebody with only one.
+func other_arm() -> String:
+	return arms[(arms.find(wielded())+1)%arms.size()] if arms.size()>1 or lent else ""
+
+func buy_arm(who: String,id: String) -> bool:
+	if viewing or id not in Weapons.sold_by(who) or id in arms:
+		return false
+	var price: int = Weapons.of(id).sold[who].price
+	if glints<price:
+		return false
+	glints -= price
+	arms.append(id)
+	draw(id)
+	return true
 # A weapon tried out (coast.gd try_weapon): development, solo only. It is never
 # saved or sent, and nothing the server does ever sets it. practised: as somebody
 # would hold it who has all the training it asks for.
@@ -147,6 +200,7 @@ func land(as_body: String,as_guise = null) -> bool:
 	under = ""
 	if not sailed:
 		blade = Weapons.FIRST
+		arms = [blade]
 		glints += CAPTAINS_PAY
 	sailed = true
 	voyage = {}
@@ -971,6 +1025,8 @@ func record() -> Dictionary:
 		data["voyage"] = voyage
 	if blade!="Sword":
 		data["blade"] = blade
+	if arms!=[blade]:
+		data["arms"] = arms
 	if sailed:
 		data["sailed"] = true
 	if under:
@@ -1050,7 +1106,7 @@ func view() -> Dictionary:
 	if fight:
 		var p = fight.player
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"shot_cost":p.shot_cost,"spirit_max":p.spirit_max,"quick":p.quick,"ember":snappedf(p.ember,.01)}
-	var out := {"body":body,"guise":shown_guise(),"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
+	var out := {"body":body,"guise":shown_guise(),"blade":blade,"arms":arms,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"chest":chest,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},"coal":Coal.title(self),"dark":dark,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
@@ -1069,6 +1125,7 @@ func restore_view(data: Dictionary):
 	body = body_of(data.get("body"))
 	guise = Guise.tidy(body,data.get("guise"))
 	blade = data.get("blade") if data.get("blade") in BLADES else "Sword"
+	arms = armoury(data.get("arms"),blade)
 	worn = data.get("worn",worn).duplicate()
 	bag = data.get("bag",{}).duplicate()
 	for id in bag:
@@ -1129,6 +1186,7 @@ func restore_record(data):
 	# Whoever had it has a sword to show for it.
 	if data.get("version",1)<23:
 		blade = Weapons.PLAIN
+	arms = armoury(data.get("arms"),blade)
 	voyage = passage(data.get("voyage",{}))
 	sailed = data.get("sailed",false)
 	under = data.get("under","") if chosen(data.get("under")) else ""

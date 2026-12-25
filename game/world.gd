@@ -639,6 +639,11 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if ready_ and not g.book.stone:
 			f.care.release()
 		f.log_event(g.book.bow_line())
+	elif verb=="arm":
+		# Another of their own weapons (0.82). How long it takes is theirs to wait.
+		if making.busy(g.who) or not g.book.draw(key):
+			return {}
+		f.log_event(Wardrobe.Weapons.of(key).taken)
 	elif verb=="work":
 		# What comes of it is told by S_WORK and the log (making/hands.gd).
 		if making.ask(g.who,id,key):
@@ -1774,7 +1779,7 @@ func row_of(who: String) -> Array:
 	return [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 		p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
 		g.book.worn.Head,g.simulated,place_of(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
-		f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book),Moonlight.shown(g.book,pool.climbed(who)),
+		f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],Wardrobe.Weapons.place(g.book.blade),g.book.shown_guise(),Coal.dark(g.book),Moonlight.shown(g.book,pool.climbed(who)),
 		# Giving their own Health, 2 if it is to whoever sees this, and how
 		# many heartbeats that has taken, so that both hear the same (0.68).
 		1 if p.giving>0 else 0,p.beats if p.giving>0 else 0,g.book.earth.mud>0,p.ember]

@@ -570,7 +570,18 @@ func toggle_bow():
 		fight.log_event(book.bow_line())
 		persist()
 
-# Development, solo only, until there is a way to come by them: the weapons in
+# Another of their own weapons in hand (0.82). The server decides online.
+func take_arm(id: String):
+	if voyage or fight.player.health<=0 or stage.at_it:
+		return
+	if net:
+		net.send("arm","",id)
+	elif book.draw(id):
+		refresh()
+		fight.log_event(book.Weapons.of(id).taken)
+		persist()
+
+# Development, solo only, until there is a way to come by them all: the weapons in
 # turn, as somebody holds them who has the training for it. With other, the one in
 # hand as they would hold it themselves, and back. It lasts until they leave.
 func try_weapon(other: bool):

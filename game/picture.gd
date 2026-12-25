@@ -27,6 +27,7 @@ extends RefCounted
 # Then in either, to the end: blocks { i16 x, i16 y of the square, u8 people, u8
 # creatures, u8 residents, and a row for each }.
 const Protocol = preload("res://protocol.gd")
+const Weapons = preload("res://weapons.gd")
 const Coal = preload("res://coal.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Sunglass = preload("res://sunglass.gd")
@@ -180,7 +181,8 @@ static func look_of(g) -> PackedByteArray:
 	var guise: Array = book.shown_guise()
 	var guised: bool = guise!=Protocol.Guise.PLAIN
 	b.append(maxi(0,Protocol.BODIES.find(book.body)))
-	b.append(int(book.hood)|int(book.blade=="Dagger")<<1|int(Coal.dark(book))<<2|int(book.earth.mud>0)<<3|int(guised)<<4)
+	var arm := Weapons.place(book.blade)
+	b.append(int(book.hood)|(arm&1)<<1|int(Coal.dark(book))<<2|int(book.earth.mud>0)<<3|int(guised)<<4|(arm>>1&3)<<5)
 	if guised:
 		for n in guise:
 			b.append(n)
@@ -676,8 +678,8 @@ static func own_row(world,g) -> PackedByteArray:
 	var guised := marks&16!=0
 	b.encode_u8(79,look[8]|(128 if guised else 0))
 	b.encode_s8(80,f.motion.storey)
-	b.encode_u8(81,look[6])
-	b.encode_u8(82,look[7])
+	b.encode_u8(81,look[6]|(marks>>5&1)<<7)
+	b.encode_u8(82,look[7]|(marks>>6&1)<<7)
 	var drawn: float = bow.shown() if bow.bow else -1.0
 	b.encode_u8(83,0 if drawn<0 else 1+roundi(clampf(drawn,0,1)*254))
 	b.encode_u8(84,clampi(bow.arrows,0,255))

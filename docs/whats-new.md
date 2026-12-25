@@ -4,6 +4,15 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.82 · A short sword · 25 December 2026
+
+![Linnet in Pebblewick asks a hundred, Petra at Fort Rostock forty](art/weapons/shops.jpg)
+
+- **You can buy a plain short sword.** Linnet has one in the Fighters’ Yard. It has come a long way, and so has its price. Whoever makes the journey to Fort Rostock pays less than half.
+- **Your dagger stays yours.** Press the number of the weapon in your hand again to change to the other one. Neither takes any room in your satchel.
+- **It is for anybody.** It asks for no training.
+- **Host and players update together.** Travelers are kept. Once 0.82 has saved a traveler, older versions can’t open them.
+
 ## 0.81 · Where you lean · 25 December 2026
 
 ![The new page of the ledger, for a newcomer and for a Fighter](art/classes/lean.jpg)

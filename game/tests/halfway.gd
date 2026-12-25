@@ -334,7 +334,7 @@ func keeping():
 	var g = w.people.Mara
 	be(g,"Fighter",{"Force":30,"Tending":30},true)
 	var kept: Dictionary = g.book.record()
-	check(kept.version==24 and g.book.save() and g.book.archive.read(g.book.file,Book.ITEMS,Book.LESSONS).version==24.0,"it is saved")
+	check(kept.version==25 and g.book.save() and g.book.archive.read(g.book.file,Book.ITEMS,Book.LESSONS).version==25.0,"it is saved")
 	var again := reread(kept)
 	check(again.has_ember() and again.stone and again.level("Tending")==30 and near(again.ember(),g.book.ember(),1e-6),"and comes back as bright")
 	kept.dark = true

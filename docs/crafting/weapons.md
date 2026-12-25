@@ -27,7 +27,28 @@ This answers what [the class session](https://github.com/jssblngr/mmoconcept/blo
 - **Nobody can get a maul in play.** **Z** in solo play goes round the three. It isn't saved, and online the key does nothing.
 - **Whoever is here already keeps a sword's blow.** Travellers who came by ship had a dagger that struck like a sword. They now carry a sword that shows it.
 
-**Not built:** the shop, two weapons ready at hip and back, giving and selling, and every other weapon on this page.
+**Not built:** giving and selling, the place at the hip and on the back that others can see, and every other weapon on this page.
+
+### The short sword and who sells it
+
+*0.82. Tested on Linux. **Nobody has played it.*** [Mac route](../project-status.md#082--the-short-sword-and-its-price--25-december)
+
+![Linnet in Pebblewick asks a hundred, Petra at Fort Rostock forty](../art/weapons/shops.jpg)
+
+- **Petra sells it at Fort Rostock, Linnet in the Fighters' Yard.** The same sword, plain for ever.
+- **Your weapons hang ready on you** and take no room in the satchel. The dagger stays yours.
+- **1 again for the other one,** or the right hand on the Character page. The server decides. It takes 0.6 seconds, and the short sword half of that: its one special thing.
+- **Nobody can have more than two so far.** With the next weapon it has to be settled what hangs at the hip, what on the back and what goes in the satchel.
+
+**It isn't better than the dagger, and that needs an answer.** 60 fights each, alone:
+
+| Won, Health left | Newcomer | 100 ranks | 300 ranks |
+| --- | ---: | ---: | ---: |
+| Dagger | 93%, 55% | 98%, 42% | 97%, 62% |
+| **Short sword** | 92%, 60% | 98%, 45% | 96%, 64% |
+| Sword of today | 97%, 62% | 97%, 46% | 97%, 64% |
+
+That follows the rule that no weapon is better than another. But whoever has saved up a hundred glints will expect to notice.
 
 ## The families
 
@@ -112,7 +133,7 @@ One evenly trained Fighter, alone, against the usual creatures one den at a time
 | Weapon | How you get it | Made from | Work |
 | --- | --- | --- | ---: |
 | **Captain's dagger** | From the captain, on the voyage | – | – |
-| **Short sword** | Plain, in the Fighter's Yard, [for 40 glints](#what-a-bought-one-costs). Or made | steel, a grip, a haft | 1 h |
+| **Short sword** | Plain, [40 glints at Fort Rostock, 100 in Pebblewick](#what-a-bought-one-costs). Built. Or made | steel, a grip, a haft | 1 h |
 | **Dirk** | Made | steel, antler or tusk for the grip | ½ h |
 | **Rapier** | Made, by a Maker | steel, flux, clay, biting water, brass, a grip | 2 h |
 | **Longsword** | Made, by a Maker | steel, flux, a grip, a haft | 2 h |
@@ -133,7 +154,7 @@ One evenly trained Fighter, alone, against the usual creatures one den at a time
 
 ## What a bought one costs
 
-**Decided by the creator, 25 December:** "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec." Then, asked what the plain short sword should cost: **"40 glints".** The shop isn't built.
+**Decided by the creator, 25 December:** "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec." Then, asked what the plain short sword should cost: **"40 glints".** And when the shop was to be built: **"Maybe 40 glints at the blacksmith shop in fort rostock, but 100 glints in Pebblewick due to supply/demand/travelling?"** Built so in 0.82.
 
 *Proposed, not yet decided:* rough axe 30, rough stave 20.
 
@@ -145,12 +166,21 @@ One evenly trained Fighter, alone, against the usual creatures one den at a time
 | Shingle crabs | 16 | 62 |
 | Reed stoats | 35 to 37 | 87 to 92 |
 
+- **What the two prices mean.** *Half of the table's income is a guess at ordinary play.*
+
+| | Glints | Ordinary play, after the wages |
+| --- | ---: | --- |
+| In Pebblewick | 100 | about 5 hours on stoats, 12 on crabs |
+| At the fort | 40, and 12 for the toll | about 2½ hours on stoats, 6 on crabs, and the road |
+
+- **The toll belongs to the price.** Under 500 ranks the short way costs 12 glints, so the fort's sword is really 52. Coming back is free. The way round takes 14 minutes instead of 11.
+- **The road is what a newcomer can't pay yet.** So Pebblewick's price is for those who don't dare, and Linnet says where it's cheaper.
 - **7 glints was no price at all.** The captain and Orris pay exactly that between them, before any hunting.
-- **40 is two or three hours of ordinary play.** The wages cover 7. I count on half of what the table says for the way to Nib, looking about and talking. *That half is a guess.* Somebody who finds the stoats and does nothing else has it in an hour.
+- **40 alone is two or three hours of ordinary play.** The wages cover 7. I count on half of what the table says for the way to Nib, looking about and talking. *That half is a guess.* Somebody who finds the stoats and does nothing else has it in an hour.
 - **It would be the dearest thing on the island.** Next come untraining at 15 and the hide pack at 12.
 - **It leaves room for makers.** A plain sword at 7 would undercut anything somebody spent an hour making.
-- **Newcomers keep the dagger longer, and that's fair one at a time.** Everybody wins those fights with it. For the weaker peoples two at once is too much at first: a Halfling won 25% in [the class session's trial](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/arms.md), and 57% after ten ranks. Ten ranks come long before 40 glints. So Bram's "One at a time" matters more now.
-- **What could go wrong:** 40 glints of saving may feel like a wall in front of the first real choice. If so, 25 is about one evening.
+- **Newcomers keep the dagger longer, and that's fair one at a time.** Everybody wins those fights with it. For the weaker peoples two at once is too much at first: a Halfling won 25% in [the class session's trial](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/arms.md), and 57% after ten ranks. Ten ranks come long before 40 glints. So "One at a time" matters more now, and Linnet says it with the sword.
+- **What could go wrong:** 100 glints may feel like a wall in front of the first real choice, most of all for a sword [no better than the dagger](#the-short-sword-and-who-sells-it).
 
 ## The sword everybody has today
 

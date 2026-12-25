@@ -835,14 +835,13 @@ func dye(who: String):
 	outfit.material_override = cloth
 
 func show_arc(streak,state):
-	# The arc is a sword's. A stab and a chop have none.
 	var elapsed: float = state.interval-state.cooldown
-	streak.visible = elapsed>=.08 and elapsed<.25 and state.health>0 and not Moves.MODELS.has(weapon)
+	streak.visible = elapsed>=.08 and elapsed<.25 and state.health>0 and Moves.ARCS.get(weapon,1.0)>0
 	if streak.visible:
 		var tip := arc_anchor()
 		streak.position.y = tip.y
 		streak.rotation.y = atan2(-tip.x,-tip.z)-.935
-		streak.scale = Vector3.ONE*(stature() if painted else Character.REACH[rig])
+		streak.scale = Vector3.ONE*(stature() if painted else Character.REACH[rig])*Moves.ARCS.get(weapon,1.0)
 
 # Keep the tool attached across changes of clothing.
 var stone_hand: BoneAttachment3D

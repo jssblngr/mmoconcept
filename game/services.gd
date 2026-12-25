@@ -517,6 +517,15 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.message = "Good stock. I’ll take %s. You’ve earned %s." % ["it" if count==1 else "all "+str(count),glints(earned)]
 		else:
 			result.message = "Bring some along next time."
+	elif key in Wardrobe.Weapons.sold_by(id):
+		var arm: Dictionary = Wardrobe.Weapons.of(key)
+		if key in book.arms:
+			result.message = "You already have one."
+		elif book.buy_arm(id,key):
+			result.message = arm.sold[id].thanks
+			fight.log_event(arm.taken+" Press its number again for your other one.")
+		else:
+			result.message = arm.sold[id].short
 	elif Wardrobe.BAGS.has(key) and Wardrobe.BAGS[key].seller==id:
 		var wants: String = book.bag_wants(key)
 		if book.buy_bag(id,key):
