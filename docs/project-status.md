@@ -1,6 +1,12 @@
-# Thrice Owed · POC 0.84.1
+# Thrice Owed · POC 0.85.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.85 · Small things on a hill · 25 December
+
+**On `main` since 25 December, at the creator’s word.** Built and tested on Linux, not tried on a Mac. Version `0.85.0`, protocol 76, archive 27 as before, tile check `8fb6ab7abb0b`. **Host and players update together.** Saves are untouched.
+
+What it is, with pictures and the Mac playtest route, is on the [spoiler page](teachers.md#the-house-on-the-hill). It takes about three minutes, solo. No page a player reads says more than the title. [Checks](playtesting.md)
 
 ## 0.84 · Fishing skill, and a better rod · 25 December
 

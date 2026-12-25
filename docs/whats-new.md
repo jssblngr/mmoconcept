@@ -4,6 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.85 · Small things on a hill · 25 December 2026
+
+- **Small things on a hill.** If you know which one, have a look.
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.84 · The one that got away · 25 December 2026
 
 ![A pollock too strong for the line, the ash rod, and Tarn's answer](art/making/fishing_skill.jpg)

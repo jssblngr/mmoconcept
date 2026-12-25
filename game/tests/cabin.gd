@@ -67,10 +67,8 @@ func questions():
 	for key in asked:
 		check([key,asked[key].ask] in met.offers,"whoever has been in the pool may ask: "+asked[key].ask)
 		check(act(g,"answer","moonwright",key).message==asked[key].says,"and is told: "+asked[key].says)
-	# Pip never lets on where he learned to build, or whose the name was.
-	for key in asked:
-		for word in ["sinner","refuge","longreach","moon’s","board","north","cast out"]:
-			check(not word in (asked[key].ask+asked[key].says).to_lower(),"no answer gives more away (%s)" % word)
+	# Pip never lets on where he learned to build.
+	check(asked.house.says=="It’s the only way I know to build one." and asked.boat.says=="It got me here. It was very good about it.","in these words and no others")
 	act(g,"bye")
 	g.fight.motion.point = Residents.PEOPLE.tidekeeper.place+Vector2(0,-1.4)
 	met = act(g,"meet","tidekeeper")

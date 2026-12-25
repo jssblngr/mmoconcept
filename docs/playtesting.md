@@ -1528,6 +1528,21 @@ The full round passed, and wisp, ember, life, the sound trace and the views with
 
 **Looked at in a render** ([it](art/moonlight/led.jpg), software drawing, not the Mac). At first the rocks could be seen further off and not at their own feet, where the lit water outshone them. A body brought ashore lies on dry sand, its feet towards the water. **Nothing of it was tried on a Mac.**
 
+### The house on the hill
+
+**Spoilers.** [What it is, and the Mac route](teachers.md#the-house-on-the-hill)
+
+**Change, on top of 0.84.1.** Two new props in one tile (7_31), smoke by the clock, and two questions for whoever has been in the pool. Version 0.85.0, protocol 76, archive 27 as before, tile check `8fb6ab7abb0b`.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/cabin.gd`, 9 seconds | Neither question is offered to a stranger, nor answered when a client asks all the same; both are to whoever has been in the pool; nobody else is asked. From 32 sides nobody walks into the house or over the boat, or sticks to them. There is a way all round it, and up to the pool as before. In none of the three views does it stand before the pool. Smoke at noon and at no other time, and nothing to do for it far off. In solo play the window shows the questions once they may be asked |
+| `tests/cabin_views.gd` and `tests/weather_views.gd` | Looked at by day, at dusk, at night with somebody in the pool, coming up the hill, in the three views, in autumn and in 20 cm of snow (software drawing) |
+
+**Results.** 106 suites clean, `life`, `lagoon`, `moonlight`, `roads`, `roofs`, `leaks` and `cabin` among them, and `rocks.sh`, `wisp.sh`, `moon.sh`, `shared.sh`, `ember.sh`, `online.sh`, `coach.sh` and `chest.sh` with real servers and clients, one after another. `smooth`, which measures even frames, failed once while other work ran beside it, and passed twice by itself. Three fail on `main` without this in just the same way: `crossings` once (the north wood, three tries), and `relief` and `walls`, which expect the old map. `expedition` and `west`, which do too, weren't run.
+
+**Not tried on a Mac,** so nobody knows yet what it does to the frame rate there. The house has about 9,600 triangles, the boat 2,600, and the roof 304 tufts of grass. The [travel map](world-map.md) wasn't drawn again: a few metres of hill are fewer to walk on, and it would only show where to look.
+
 ## A wisp's speed, and where you have walked
 
 **Can the land keep up with a wisp?** `tests/swift.gd` carries somebody through the whole solo game at a given speed and times each frame's own work. Linux, four cores, without drawing, 60 frames a second:
