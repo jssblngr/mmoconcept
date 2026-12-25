@@ -3,6 +3,10 @@ shader_type spatial;
 // a red thread in every crack, 1 is gold with a white heart and a dark crust
 // here and there. It breathes a little and never flickers: a flame does that.
 uniform float heat = 1.0;
+// A Healer giving their own Health (0.68): deep red, from the heart out, and
+// brighter for a moment with each beat of it.
+uniform float own = 0.0;
+uniform float pulse = 0.0;
 
 float dice(vec3 p) {
 	p = fract(p * .3183 + .1);
@@ -33,5 +37,6 @@ void fragment() {
 	ALBEDO = mix(vec3(.022, .021, .024), vec3(.10, .05, .02), gold);
 	ROUGHNESS = mix(.38, .9, heat);
 	SPECULAR = .6;
-	EMISSION = fire * shown * mix(1.1, 1.75, gold) * breath;
+	vec3 blood = mix(vec3(.55, .008, .012), vec3(1., .06, .03), .25 + .75 * facing);
+	EMISSION = mix(fire * shown * mix(1.1, 1.75, gold), blood * mix(.75, 1., shown) * (.9 + 1.1 * pulse), own) * breath;
 }

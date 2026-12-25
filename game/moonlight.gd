@@ -176,7 +176,7 @@ static func chill(book) -> String:
 static func burn(book,dt: float) -> bool:
 	var p = book.fight.player
 	p.spirit = maxf(0.0,p.spirit-cost(book)*dt)
-	p.quiet = 3.0
+	p.quiet = Training.SPIRIT.waits
 	if p.spirit>0 and p.health>0:
 		return false
 	put_out(book)

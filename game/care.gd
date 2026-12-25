@@ -2,9 +2,7 @@ extends RefCounted
 
 const REACH := .92
 const WINDUP := .38
-const ALLY_RATE := 5.0
 const SELF_RATE := 3.0
-const SPIRIT_PER_HP := 1.2
 const SELF_SPIRIT_PER_HP := 1.6
 const HEALTH_PER_HP := .1
 const Training = preload("res://training.gd")
@@ -12,8 +10,11 @@ const Training = preload("res://training.gd")
 static var RAISING: Dictionary = Training.RAISING
 static var LIGHT_BLOW: float = RAISING.light
 static var RAISE_COST: float = RAISING.cost
+static var GIVING: Dictionary = Training.GIVING
 static var CHILLED: float = preload("res://content.gd").data("moonlight").cold.returns
 const MIN_SUPPORT := 8.0
+# How hurt Sella's hand is, to practise on.
+const PRACTICE := 12.0
 var target := 0
 var held := 0.0
 var blocked := false
@@ -25,11 +26,33 @@ var raised := false
 var lifted := []
 var holding := false
 var practice_patient
+# Giving of oneself (0.68). When Spirit runs out the hand lets go, and nobody
+# ever slides from Spirit into their own Health. Only a Healer who lets go too,
+# and then presses again, goes on with that.
+#   refused  the hand has let go for want of Spirit, and none has come back
+#   free     and so has the Healer, since
+#   chosen   so this press is a choice, for one patient
+#   giving   whose, once they have begun
+#   asked    seconds in which to answer. After that they are asked again, so
+#            that nobody walks off with an old yes and spends it on the next
+const NEARLY_OUT := .5       # seconds of mending left: as good as none
+const ASKED := 5.0
+var asked := 0.0
+var refused := false
+var free := false
+var chosen := false
+var giving := 0
 
 func release():
 	if practice_patient:
 		practice_patient.player.mending = 0
 	self_active = false
+	# Being stopped is not letting go: whoever is torn away, or whose line
+	# drops for a moment, is asked again.
+	refused = false
+	free = false
+	chosen = false
+	giving = 0
 	end_contact()
 
 func end_contact():
@@ -42,7 +65,7 @@ func end_contact():
 func practice():
 	practice_patient = load("res://encounter.gd").new(preload("res://motion.gd").new(),false)
 	practice_patient.motion.point = preload("res://residents.gd").PEOPLE.care.place
-	practice_patient.player.health = 76
+	practice_patient.player.health = practice_patient.player.vitality-PRACTICE
 	release()
 
 static func equipped(book) -> bool:
@@ -53,6 +76,7 @@ func advance(p,dt):
 		var hand = practice_patient.player
 		hand.mending = maxf(0,hand.mending-dt)
 	p.mending = maxf(0,p.mending-dt)
+	p.giving = maxf(0,p.giving-dt)
 	p.quiet = maxf(0,p.quiet-dt)
 	if p.health>0 and p.regen>0:
 		p.health = minf(p.vitality,p.health+p.regen*dt)
@@ -84,6 +108,19 @@ func press(book,heading: Vector2,active: bool,patients: Array,dt: float):
 	return patient
 
 func contact(f,heading: Vector2,active: bool,patients: Array,dt: float):
+	asked = maxf(0,asked-dt)
+	if asked<=0:
+		refused = false
+		free = false
+		chosen = false
+		giving = 0
+	if not active:
+		free = refused
+		chosen = false
+		giving = 0
+	elif free:
+		free = false
+		chosen = true
 	if not active or heading.length()<.18:
 		end_contact()
 		return null
@@ -101,6 +138,14 @@ func contact(f,heading: Vector2,active: bool,patients: Array,dt: float):
 		# A Healer whose hand helps others raise keeps pressing.
 		blocked = not holding
 		return null
+	if raised:
+		# On their feet. If it cost them more than Spirit, that is enough, and
+		# to go on is another choice.
+		blocked = giving!=0
+		refused = blocked
+		asked = ASKED
+		chosen = false
+		giving = 0
 	if not raised:
 		spread(f,patient,patients,last_amount)
 	if patient.player.health>=patient.player.vitality:
@@ -154,28 +199,63 @@ func transfer(f,patient,dt: float) -> bool:
 			return false
 	var missing: float = ally.vitality-ally.health
 	# Surge (0.40): quicker on someone badly hurt, at a higher Spirit price.
-	var rate: float = ALLY_RATE*p.ally_speed
-	var per_hp := SPIRIT_PER_HP
+	var rate: float = p.ally_rate
+	var per_hp: float = p.ally_cost
 	if not raising and p.surge>0 and ally.health<ally.vitality*p.surge_below:
 		rate *= 1+p.surge
 		per_hp *= 1+p.surge_spirit
+	# One choice is for one patient, and only while there is no Spirit.
+	if patient==practice_patient or (giving and giving!=patient.get_instance_id()):
+		chosen = false
+	if not raising and p.spirit>=per_hp*rate*NEARLY_OUT:
+		refused = false
+		chosen = false
+	var own := 0.0
+	var bare: bool = chosen and not raising and p.spirit<per_hp*rate*dt
+	if bare:
+		rate = maxf(rate,GIVING.least)
 	var amount := minf(missing,rate*dt)
-	amount = minf(amount,p.spirit/per_hp)
-	amount = minf(amount,(p.health-1)/HEALTH_PER_HP)
+	var cost := 0.0
+	var toll := 0.0
 	if raising:
 		amount = 20
 		lifted = [f.get_instance_id()] if p.raise_depth+1e-9>=depth(ally) else ally.hands.keys()
-	var cost := cost_of_raise if raising else amount*per_hp
-	var toll := 5.0 if raising else amount*HEALTH_PER_HP
-	if amount<=1e-9 or p.spirit+1e-9<cost or p.health-toll<1-1e-9:
-		f.log_event("Low Spirit. Rest and retry." if p.spirit<cost or p.spirit<1e-9 else "Too weak. Seek Sella.")
+		cost = cost_of_raise
+		toll = 5.0
+		if chosen and p.spirit<cost:
+			own = cost-p.spirit
+			cost = p.spirit
+	elif bare:
+		amount = minf(amount,(p.health-1)/GIVING.cost)
+		own = amount*GIVING.cost
+	else:
+		amount = minf(amount,p.spirit/per_hp)
+		amount = minf(amount,(p.health-1)/HEALTH_PER_HP)
+		cost = amount*per_hp
+		toll = amount*HEALTH_PER_HP
+	if amount<=1e-9 or p.spirit+1e-9<cost or p.health-toll-own<1-1e-9:
+		var dry: bool = own<=0 and not bare and (p.spirit<cost or p.spirit<1e-9)
+		# Whether there is still something else to give, if they choose to.
+		refused = dry and patient!=practice_patient and p.health>1+(5.0+cost-p.spirit if raising else GIVING.cost)
+		chosen = false
+		asked = ASKED
+		f.log_event(GIVING.spent if refused else "Low Spirit. Rest and retry." if dry else "Too weak. Seek Sella.")
 		patient.log_event("Your healer needs rest.")
 		return false
+	if own>0:
+		if not giving:
+			giving = patient.get_instance_id()
+			f.log_event(GIVING.yours)
+			p.drawn = GIVING.beat      # the first is felt at once
+		heartbeat(p,own)
+		p.given_to = patient.get_instance_id()
+		asked = ASKED
+	toll += own
 	last_amount = amount
 	raised = raising
 	p.spirit = maxf(0,p.spirit-cost)
 	p.health = maxf(1,p.health-toll)
-	p.quiet = 3.0
+	p.quiet = Training.SPIRIT.waits
 	ally.health = ally.vitality if missing-amount<1e-9 else ally.health+amount
 	ally.blow = 0
 	ally.lain = 0
@@ -183,13 +263,24 @@ func transfer(f,patient,dt: float) -> bool:
 	p.glow()
 	ally.glow()
 	if raising:
-		f.log_event("Raised · Health & Spirit spent")
+		if own<=0:
+			f.log_event("Raised · Health & Spirit spent")
 		patient.log_event("An ember’s warmth puts you back on your feet.")
 	elif not flowing:
-		f.log_event("Sharing Health and Spirit.")
+		if own<=0:
+			f.log_event("Sharing Health and Spirit.")
 		patient.log_event("A healer shares their strength.")
 	flowing = true
 	return true
+
+# One for every so much of their own that goes, twice as many near the end.
+static func heartbeat(p,own: float):
+	p.giving = .24
+	p.drawn += own
+	var each: float = GIVING.beat*(.5 if p.health<p.vitality*GIVING.pale else 1.0)
+	if p.drawn>=each:
+		p.beats = (p.beats+1)&255
+		p.drawn = fmod(p.drawn-each,each)
 
 # Raising (0.40). A fall's depth is the blow that felled them, deepening
 # the longer they lie, up to the deepest.
@@ -260,10 +351,10 @@ func spread(f,patient,patients: Array,amount: float):
 		if o.health<=0 or o.health>=o.vitality or other.motion.point.distance_to(patient.motion.point)>p.circle_radius:
 			continue
 		var give := minf(o.vitality-o.health,amount*p.circle_share)
-		give = minf(give,p.spirit/SPIRIT_PER_HP)
+		give = minf(give,p.spirit/p.ally_cost)
 		if give<=1e-9:
 			break
-		p.spirit -= give*SPIRIT_PER_HP
+		p.spirit -= give*p.ally_cost
 		o.health = o.vitality if o.vitality-o.health-give<1e-9 else o.health+give
 		o.glow()
 		spread_amount += give
@@ -279,7 +370,7 @@ func mend_self(f,dt: float):
 		return
 	# Double the ally toll only during overlap. A partial last tick can
 	# end either stream early. A raise has its own fixed cost.
-	var ally_rate: float = ALLY_RATE*p.ally_speed
+	var ally_rate: float = p.ally_rate
 	var self_rate: float = SELF_RATE*p.self_speed
 	var overlap := 0.0 if raised else last_amount/ally_rate
 	var extra_rate := ally_rate*HEALTH_PER_HP
@@ -288,7 +379,7 @@ func mend_self(f,dt: float):
 	seconds = minf(seconds,(missing+overlap*extra_rate)/self_rate)
 	p.spirit = maxf(0,p.spirit-seconds*self_rate*SELF_SPIRIT_PER_HP)
 	p.health += seconds*self_rate-minf(seconds,overlap)*extra_rate
-	p.quiet = 3.0
+	p.quiet = Training.SPIRIT.waits
 	p.glow()
 	if p.vitality-p.health<1e-9:
 		p.health = p.vitality

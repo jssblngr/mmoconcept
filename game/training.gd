@@ -19,14 +19,15 @@ static var UNTRAINING: Dictionary = DATA.untraining
 # Who makes Fighters (0.48, services.gd). Sella makes Healers.
 static var CHAMPION: Dictionary = DATA.champion
 
-# What a lesson is called where it is shown, if not by the name the saves have.
-static func called(skill: String) -> String:
-	return DATA.called.get(skill,skill)
-
 # What the helping hand learns (0.48, world.gd award).
 static var HELPING: Dictionary = DATA.helping
-# What mending teaches once the fight is over (world.gd credit_sores).
+# How Spirit comes back by itself (care.gd).
+static var SPIRIT: Dictionary = DATA.spirit
+# How a new Healer mends, and what mending teaches once the fight is over
+# (care.gd, world.gd credit_sores).
 static var MENDING: Dictionary = DATA.mending
+# What a Healer can still do when Spirit is out (0.68, care.gd).
+static var GIVING: Dictionary = DATA.giving
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).
 static var LANDING: Dictionary = DATA.landing
 
@@ -97,6 +98,18 @@ static func teacher(role: String,skill: String) -> String:
 			return id
 	return ""
 
+# What players see a skill called. Saves, sets and pictures go by its id.
+static func title(skill: String) -> String:
+	return DATA.titles.get(skill,skill)
+
+# What Ena taught before archive 18, and how many lessons came in a set of it.
+# Healers' saves from then are read by these rules and turned into Kindling
+# (wardrobe.gd melt).
+const KINDLING := "Kindling"
+const MELTED := {"Spirit":8,"Flow":8}
+static func melted(role: String,skill: String,version: float) -> bool:
+	return version<18 and role=="Healer" and MELTED.has(skill)
+
 static func rank(xp: int) -> int:
 	return floori((sqrt(1.0+xp/5.0)-1)/2)
 
@@ -153,7 +166,7 @@ static func spirit_max(xp: Dictionary) -> float:
 const PHYSICAL := ["Endurance","Poise","Footwork","Aim","Dodge","Force"]
 # Skills that add a share of a rank to other skills (their ranks entry names
 # skills). Since 0.40 any number of them, in data.
-const BLENDS := ["Stewardship","Wellspring","Tidewalking"]
+const BLENDS := ["Stewardship","Wellspring","Tidewalking","Kindling"]
 # A creature study and the kind of creature it is about (creatures.json).
 const LORE := {"Houndlore":"hound"}
 
@@ -231,8 +244,9 @@ static func apply(p,role: String,xp: Dictionary):
 	p.bonus_hit = mellow(e.Force.extra_damage,e.Force.extra_damage_limit,at.Force)
 	p.regen = minf(e.Renewal.health_per_second_limit,e.Renewal.health_per_second*at.get("Renewal",0.0))
 	p.spirit_max = 100+mellow(e.Spirit.spirit,e.Spirit.spirit_limit,at.get("Spirit",0.0))
-	p.spirit_rate = 4+mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))
-	p.ally_speed = 1+mellow(e.Mending.heal_others,e.Mending.heal_others_limit,at.get("Mending",0.0))
+	p.spirit_rate = SPIRIT.returns+mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))
+	p.ally_rate = MENDING.first+mellow(e.Mending.heal_others,e.Mending.heal_others_limit,at.get("Mending",0.0))
+	p.ally_cost = maxf(MENDING.cheapest,MENDING.spends/p.ally_rate)
 	p.self_speed = 1+mellow(e.Solace.heal_self,e.Solace.heal_self_limit,at.get("Solace",0.0))
 	# 0.40 skills. Each is 0 until trained.
 	p.reach = minf(e.Reach.reach_limit,e.Reach.reach*at.get("Reach",0.0))

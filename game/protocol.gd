@@ -195,7 +195,9 @@ static func token(code: String) -> int:
 # byte and what is in the left and right hands (0.46), then (0.57) how far a
 # bow is drawn, the arrows left, and for a moment after a shot where it left
 # from, which way and how far it was sent. The last field is whether they carry
-# a dagger rather than a sword (0.58), a bit of the flags. Creatures
+# a dagger rather than a sword (0.58), a bit of the flags. A Healer giving
+# their own Health (0.68) has one more byte at the very end, the count of
+# heartbeats it has taken. Creatures
 # travel by their stable id (encounter.gd), never by their place in the
 # roster; roster is the server's creature list, to look the ids up.
 # Numbers per creature: Encounter.Creature.WIDTH (the last two are its variant and pose).
@@ -382,8 +384,11 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	s.put_u8(flags)
 	var moonlit: bool = row.size()>36 and not row[36].is_empty()
 	# The highest bit of what they are says that a Healer's ember is dark (0.62).
+	# The same bit of what's on their head says that a Healer is giving their own
+	# Health, and of their shirt that it is to whoever is told (0.68).
+	var giving: int = row[37] if row.size()>38 else 0
 	for k in [9,10,15,21,22,23]:
-		s.put_u8(token(row[k])|(128 if k==15 and row.size()>35 and row[35] or k==9 and moonlit else 0))
+		s.put_u8(token(row[k])|(128 if k==15 and row.size()>35 and row[35] or k==9 and moonlit or k==10 and giving>0 or k==21 and giving>1 else 0))
 	s.put_u32(row[11])
 	# The creature this traveller is engaged with, by id; 0 for none.
 	s.put_u32(roster[row[12]].id if row[12]>=0 and row[12]<roster.size() else 0)
@@ -408,10 +413,12 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	if moonlit:
 		s.put_u8(ceili(clampf(row[36][0],0,1)*255))
 		s.put_u8(roundi(clampf(row[36][1],0,25.5)*10))
+	if giving>0:
+		s.put_u8(row[38])
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(37)
+	row.resize(39)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -429,14 +436,17 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[29] = flags&32!=0
 	row[33] = flags&128!=0
 	var moonlit := false
+	row[37] = 0
+	row[38] = 0
 	for k in [9,10,15,21,22,23]:
 		var n := s.get_u8()
 		if k==9:
 			moonlit = n&128!=0
-			n &= 127
-		if k==15:
+		elif k==15:
 			row[35] = n&128!=0
-			n &= 127
+		elif k in [10,21] and n&128:
+			row[37] = 1 if k==10 else 2
+		n &= 127
 		row[k] = STRINGS[n] if n<STRINGS.size() else ""
 	row[11] = s.get_u32()
 	row[12] = places.get(s.get_u32(),-1)
@@ -458,6 +468,8 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	if guised:
 		row[34] = Guise.tidy(row[25],range(Guise.FIELDS.size()).map(func(_n): return s.get_u8()))
 	row[36] = [s.get_u8()/255.0,s.get_u8()*.1] if moonlit else []
+	if row[37]:
+		row[38] = s.get_u8()
 	return row
 
 # ---------------------------------------------------------------- weather

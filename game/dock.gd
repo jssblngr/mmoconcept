@@ -60,7 +60,7 @@ func _get_tooltip(point: Vector2) -> String:
 	var line: String = ("System" if page=="system" else Pages.TABS[page])+"  ·  "+key(page)
 	match page:
 		"satchel": line += "\n%d of %d spaces" % [coast.book.used(),coast.book.spaces()]
-		"ledger": line += "\n"+(coast.book.Training.called(coast.book.exhausted)+" materials exhausted" if coast.book.exhausted else "Training "+coast.book.Training.called(coast.book.focus) if coast.book.focus else "Choose training")
+		"ledger": line += "\n"+(coast.book.Training.title(coast.book.exhausted)+" materials exhausted" if coast.book.exhausted else "Training "+coast.book.Training.title(coast.book.focus) if coast.book.focus else "Choose training")
 		"map": line += "\n"+coast.whereabouts()
 		"travelers": line += "\n%d friends here" % friends()
 		"system": line += "\nSettings and keys"

@@ -53,7 +53,7 @@ static func listed(coast,group: String) -> Array:
 	return ALL.keys().filter(func(id): return ALL[id].group==group and has(coast,id))
 
 static func title(coast,id: String) -> String:
-	var name_: String = coast.book.blade if id=="sword" else "Dark ember" if id=="stone" and coast.book.dark else coast.book.Training.called(Moonlight.LESSON.skill) if id=="still" else ALL[plain(id)].title
+	var name_: String = coast.book.blade if id=="sword" else "Dark ember" if id=="stone" and coast.book.dark else coast.book.Training.title(Moonlight.LESSON.skill) if id=="still" else ALL[plain(id)].title
 	return name_+(", %s hand" % pinned(id).to_lower() if pinned(id) else "")
 
 static func note(coast,id: String) -> String:

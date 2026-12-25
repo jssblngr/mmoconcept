@@ -139,7 +139,7 @@ func run():
 		record.debt = bad
 		check(not book.archive.valid(record,Book.ITEMS,Book.LESSONS),"bad debt refused "+str(bad))
 	record.debt = 0.0
-	record.version = 18.0
+	record.version = 19.0
 	var future := "user://future.json"
 	var file := FileAccess.open(future,FileAccess.WRITE)
 	file.store_string(JSON.stringify(record))

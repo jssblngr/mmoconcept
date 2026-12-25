@@ -188,7 +188,8 @@ and so are the ten fishing sounds (tools/fishing_sounds.py), the nine of the for
 | [Blacksmith's Hammer](https://opengameart.org/content/blacksmiths-hammer) | VishwaJai | town_hammer |
 
 The sounds of rain, a snowstorm and steps in snow are the project's own, made from noise by
-tools/weather_sounds.py. No recording was used.
+tools/weather_sounds.py. No recording was used. So is the heartbeat of a Healer giving their own
+Health, made from sines by tools/heart_sound.py.
 
 ## Painted travellers
 

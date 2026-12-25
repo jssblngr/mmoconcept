@@ -356,7 +356,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **The light itself** is one of [lamps.gd](../game/lamps.gd)’s seven, found on the travellers like a torch. A lamp can have a `level` now, and the eye that sees a little in the dark gives way to it by as much.
 
-**The lesson.** `requires: {"moonlit": true}` in teachers.json makes a teacher `hidden` ([services.gd](../game/services.gd)) from whoever has never been in the pool: no refusal, no offers, and no answer that differs from the one to nonsense. `Training.called` turns the word in the saves into the one that is shown. With the lesson the archive is 19, so that an older game leaves such a traveller alone instead of failing on a skill it doesn’t know.
+**The lesson.** `requires: {"moonlit": true}` in teachers.json makes a teacher `hidden` ([services.gd](../game/services.gd)) from whoever has never been in the pool: no refusal, no offers, and no answer that differs from the one to nonsense. `Training.title` turns the word in the saves into the one that is shown. With the lesson the archive is 19, so that an older game leaves such a traveller alone instead of failing on a skill it doesn’t know.
 
 **Their own light.** With the lesson it is protocol 59 and archive 19 on the branch. `moonlight.gd turn` lights it or puts it out, `burn` takes the Spirit each step while it is on, and `pass_by` counts the cold once a second, with the weather. The server does it for guests and `coast.gd` alone in solo play. The one new message is `light`, `on` or `off`, and it is ignored from whoever hasn’t ten ranks. The cold is `player.cold`, which only [care.gd](../game/care.gd) reads. The save’s `moon` has `cold` as well. Whether the light is on is never saved. A client is told `light: [on, cold]` in `view()`, and only once they have it. Others see the same two bytes as of the pool’s light.
 
@@ -557,6 +557,13 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 **What is kept** goes to `user://client.cfg`, `[picture]` beside `[sound]`, through `keep` in [profile.gd](../game/client/profile.gd). An online session holds its own copy of that file, so `keep` writes to both. Only the scene the game itself runs reads or writes `[picture]`: a scene built by a test does neither.
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
+
+## 0.68 · Giving of oneself
+
+- **Decided in one place.** [care.gd](../game/care.gd) `contact` and `transfer`, for solo play and the server alike. `refused` is set when the hand lets go for want of Spirit, `free` when the Healer then stops steering, `chosen` at their next press, and `giving` holds whom it is for. `release()`, which everything that stops a hand calls, forgets all four, so whatever interrupts a Healer makes them choose again. So do five seconds (`ASKED`) in which nothing is given, or an old yes could be spent on the next one who falls.
+- **On the wire.** A row has two more entries: whether they are giving, and to whoever is told, and the count of heartbeats. The first two are spare bits of the bytes for what's on their head and their shirt (the mantle's says that the Moon's light is on them), the count one byte at the end, sent only while it lasts.
+- **Seen.** `traveler.gd` `show_giving` colours the ember, the halo and the rim by two uniforms, `own` and `pulse`, and lays `pale.gdshader` over the face alone, in a drained version of that person's own skin. It touches no material of the figure. How strong the halo, the rim and the ring are comes from `healing.gdshaderinc`, by the light there is (`air_dim` and `air_lamp`, which daylight.gd sets), so that mending is never a lamp. Whoever is lit by the Moon shows mending over it, and the blue again afterwards.
+- **Old saves.** `wardrobe.gd` `melt`, for archives before 18. `archive.gd` still reads Spirit and Flow by the rules they were issued under (`training.gd` `MELTED`).
 
 ## 0.66 · The loading screen
 

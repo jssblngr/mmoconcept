@@ -634,7 +634,7 @@ func taught():
 			check(not said_.contains(Training.COURSES.moonwright.lines.done) and Training.COURSES.moonwright.remarks.all(func(r): return r[1]!=said_),"%s: nor lets it slip" % role)
 		Moonlight.give(g.book,w.clock.day)
 		met = act(g,"meet","moonwright")
-		check(met.message==Moonlight.POOL.scolds and met.offers.any(func(o): return o[0]==skill and o[1].begins_with(Training.called(skill))),"%s: afterwards they scold, and teach" % role)
+		check(met.message==Moonlight.POOL.scolds and met.offers.any(func(o): return o[0]==skill and o[1].begins_with(Training.title(skill))),"%s: afterwards they scold, and teach" % role)
 		act(g,"answer","moonwright",skill)
 		check(g.book.materials.get(skill)==4 and act(g,"ledger",skill,"train").is_empty() and g.book.focus==skill,"%s: anybody may commit to it" % role)
 		check(act(g,"answer","moonwright","progress").message.begins_with(Training.COURSES.moonwright.remarks[0][1]),"%s: and ask how they are doing" % role)
@@ -657,7 +657,7 @@ func taught():
 		for line in other.filter(func(r): return r[0]<10).map(func(r): return r[1])+Training.COURSES.moonwright.lines.values()+Training.COURSES.moonwright.skills.values():
 			for word in ["more thing","not ready","isn’t ready","one day","yourself","alone","spell","without the pool","don’t need"]:
 				check(not word in line.to_lower(),"nobody hints that there might be more (%s)" % line)
-		check(said(g,Training.called(skill)+" lesson completed."),"%s: the log calls it by its name" % role)
+		check(said(g,Training.title(skill)+" lesson completed."),"%s: the log calls it by its name" % role)
 		if role=="Fighter":
 			# Kept, and an older game would leave such a traveller alone.
 			g.book.save()
@@ -1088,7 +1088,7 @@ func solo_own(scene):
 	book.absorb(Training.threshold(10)-book.lessons[skill])
 	run_.call(.2)
 	check(bar.shown("still") and scene.hud.lender and Abilities.listed(scene,"deeds").has("still"),"solo: with ten it is on the sixth key")
-	check(Abilities.title(scene,"still")==Training.called(skill),"solo: called what the lesson is called")
+	check(Abilities.title(scene,"still")==Training.title(skill),"solo: called what the lesson is called")
 	bar.number(6,false)
 	check(book.moon.on and p.cold and Abilities.lit(scene,"still"),"solo: which lights it")
 	run_.call(3)
