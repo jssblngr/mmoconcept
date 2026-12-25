@@ -101,6 +101,9 @@ class Creature:
 			if bedded and not touched:
 				touched = true
 				stirred.append(place)
+	# Server only: what everybody was last told of it, and for how many rounds
+	# that has stood (picture.gd due).
+	var told := [null,0]
 	# Its place in the roster, whether it lies in a bed there, and whether
 	# somebody has moved or hurt it since it lay down.
 	var place := -1

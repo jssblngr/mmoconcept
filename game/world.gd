@@ -37,6 +37,7 @@ const REST: float = preload("res://world/map.gd").REST
 const Archery = preload("res://archery.gd")
 const Wisp = preload("res://wisp.gd")
 const Vicinity = preload("res://vicinity.gd")
+const Picture = preload("res://picture.gd")
 # How near whoever fought a creature must be when it falls to learn from it:
 # as far as a bow reaches, and a few steps more.
 const CREDIT := 12.0
@@ -104,6 +105,25 @@ class Guest:
 	var beset: Array[Encounter.Creature] = []   # the creatures near them this tick
 	var number := 0       # in the order they came, which is the order they act in
 	var trod := Vector2.INF   # where the snow last heard of them (trails.gd walk)
+	# What everybody else was last told of them (picture.gd): their row and for
+	# how many rounds it has stood, where they were, and in which round they were
+	# suddenly somewhere else. Then how they look, how often that has changed,
+	# and the same with their name.
+	var told := [null,0]
+	var told_at := Vector2.INF
+	var jumped := -100
+	var look := PackedByteArray()
+	var look_turn := 0
+	var muddy := false
+	var card := PackedByteArray()
+	# And what they have been told: from where they saw it, since which round,
+	# whom they know in which clothes, whom in which square, and who is to be
+	# introduced to them now.
+	var seen_from := Vector2.INF
+	var fresh := -100
+	var knows := {}
+	var met := {}
+	var strangers: Array[PackedByteArray] = []
 	var changed := true
 	var dirty := true
 	var saved := []
@@ -278,6 +298,10 @@ func join(who: String,peer: int,owner:="") -> String:
 		g.number = counted()
 	g.who = who
 	g.peer = peer
+	g.seen_from = Vector2.INF
+	g.knows.clear()
+	g.met.clear()
+	g.strangers.clear()
 	g.request = 0
 	g.sequence = 0
 	g.simulated = 0
@@ -379,7 +403,13 @@ func leave(who: String):
 	Moonlight.put_out(g.book)
 	checkpoint(g)
 	if not g.threatened():
-		people.erase(who)
+		gone(g)
+
+# Out of the world, and out of everybody's sight at once (picture.gd).
+var vanished := {}           # their number -> in which round
+func gone(g: Guest):
+	people.erase(g.who)
+	vanished[g.number] = tick/Picture.ROUND
 
 # aim: [aiming, pull, times let go] (protocol.gd steer_bytes), or nothing.
 func steer(g: Guest,seq: int,direction: Vector2,active: bool,aim:=[]):
@@ -1062,7 +1092,7 @@ func step():
 		var g: Guest = people[who]
 		if not g.peer and tick>=g.expires:
 			checkpoint(g)
-			people.erase(who)
+			gone(g)
 			weather.trails.forget(who)
 			continue
 		if g.speaker and (not in_talk(g,g.speaker) or g.threatened() or g.fight.player.health<=0):
@@ -1670,16 +1700,7 @@ func snapshot(viewer: Guest = null,once: Look = null) -> Array:
 	# Somebody who is a light sees from there, and is told where they lie.
 	if viewer and people.has(viewer.who) and not players.has(viewer.who):
 		players[viewer.who] = row_of(viewer.who)
-	var piles := {}
-	var heaps: Array = (gathered_at(once.piles,[centre]+beyond) if once else drops.keys()).filter(func(n): return not viewer or drops[n].point.distance_squared_to(centre)<=reach or near_any(drops[n].point,beyond))
-	if heaps.size()>PILES_SEEN:
-		heaps.sort_custom(func(a,b): return drops[a].point.distance_squared_to(centre)<drops[b].point.distance_squared_to(centre))
-		heaps.resize(PILES_SEEN)
-	var finds := {}
-	for n in heaps:
-		piles[n] = drops[n].point
-		if drops[n].has("draw"):
-			finds[n] = draw.shown(drops[n],viewer)
+	var extras := extras(viewer,once.piles if once else null,true)
 	var residents := []
 	for id in Residents.near(centre,sqrt(reach)) if viewer else Residents.PEOPLE.keys():
 		var row = once.folk.get(id) if once else null
@@ -1689,13 +1710,52 @@ func snapshot(viewer: Guest = null,once: Look = null) -> Array:
 			if once:
 				once.folk[id] = row
 		residents.append(row)
-	var frame := [tick,players,beasts,piles,once.glow if once else sella_glow(),present,lagoon.open,clock.hour,residents,clock.moon,finds,shown,
-		glass.state() if glass.present() and (not viewer or glass.centre.distance_squared_to(centre)<Sunglass.SEEN*Sunglass.SEEN) and glass.busy() else [],
-		pool.eggs if pool.eggs>0 and (not viewer or pool.within(centre,INTEREST)) else 0.0]
+	var frame := [tick,players,beasts,extras[0],once.glow if once else sella_glow(),present,lagoon.open,clock.hour,residents,clock.moon,extras[1],shown,extras[2],extras[3]]
 	if viewer and viewer.light:
 		return Wisp.veil(self,viewer,frame)
-	frame.append({"lights":Wisp.about(self,viewer,centre,reach_of(viewer))} if adrift else {})
+	frame.append({"lights":extras[4]} if adrift else {})
 	return frame
+
+# What else there is to see from somewhere: piles, finds among them, the glass on
+# the lighthouse, the eggs in the pool, and the lights that people are. Nothing
+# at all when there is none of it, unless always. about: the piles by squares.
+func extras(viewer: Guest,about: Vicinity = null,always:=false) -> Array:
+	var centre: Vector2 = viewer.eye() if viewer else Vector2.ZERO
+	var beyond: Array = viewer.fight.motion.map.beyond_seams(centre,DOORWAY) if viewer and drops else []
+	var reach := INTEREST*INTEREST
+	var piles := {}
+	var heaps: Array = (gathered_at(about,[centre]+beyond) if about else drops.keys()).filter(func(n): return not viewer or drops[n].point.distance_squared_to(centre)<=reach or near_any(drops[n].point,beyond))
+	if heaps.size()>PILES_SEEN:
+		heaps.sort_custom(func(a,b): return drops[a].point.distance_squared_to(centre)<drops[b].point.distance_squared_to(centre))
+		heaps.resize(PILES_SEEN)
+	var finds := {}
+	for n in heaps:
+		piles[n] = drops[n].point
+		if drops[n].has("draw"):
+			finds[n] = draw.shown(drops[n],viewer)
+	var shines: Array = glass.state() if glass.present() and (not viewer or glass.centre.distance_squared_to(centre)<Sunglass.SEEN*Sunglass.SEEN) and glass.busy() else []
+	var eggs: float = pool.eggs if pool.eggs>0 and (not viewer or pool.within(centre,INTEREST)) else 0.0
+	var lights: Array = Wisp.about(self,viewer,centre,reach_of(viewer)) if adrift else []
+	if not always and piles.is_empty() and shines.is_empty() and eggs<=0 and lights.is_empty():
+		return []
+	return [piles,finds,shines,eggs,lights]
+
+# One round of telling everybody what is about (picture.gd), made once for all.
+var folk_told := {}          # residents, by number: their row and for how many rounds it has stood
+func board() -> Picture.Board:
+	return Picture.board(self)
+
+# What one of them is told: datagrams, unreliable. The looks they need for it are
+# to be sent first, reliably.
+func picture(g: Guest,round_: Picture.Board) -> Array[PackedByteArray]:
+	return Picture.compose(self,g,round_)
+
+func introductions(g: Guest) -> Array[PackedByteArray]:
+	if g.strangers.is_empty():
+		return []
+	var out := Picture.looks(g.strangers)
+	g.strangers = []
+	return out
 
 static func reach_of(viewer: Guest) -> float:
 	return INTEREST if viewer else INF

@@ -12,6 +12,7 @@ const Gate = preload("res://client/gate.gd")
 const Roster = preload("res://client/roster.gd")
 const Profile = preload("res://client/profile.gd")
 const Protocol = preload("res://protocol.gd")
+const Album = preload("res://album.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 # Close reasons that should not trigger an automatic reconnect.
 const FINAL := ["elsewhere","idle","shutdown","kicked","disabled","logout","flood","protocol"]
@@ -25,6 +26,7 @@ var profile
 var who := ""
 var online := false
 var prediction := Prediction.new()
+var album := Album.new()     # all this client has been told of whoever is about
 var request := 0
 var others := {}
 var previous := Vector2.ZERO
@@ -329,6 +331,15 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			if frame:
 				snapshot(frame)
 		return
+	if bytes[0]==Protocol.S_PICTURE:
+		if phase=="world":
+			var frame := album.take(bytes,coast.fight.roster.places,who)
+			if frame:
+				snapshot(frame)
+		return
+	if bytes[0]==Protocol.S_LOOKS:
+		album.learn(bytes)
+		return
 	if bytes[0]==Protocol.S_WORK:
 		if phase=="world" and online:
 			var works := Protocol.decode_work(bytes,coast.stage.spots)
@@ -396,6 +407,7 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			phase = "world"
 			request = 0
 			prediction = Prediction.new()
+			album = Album.new()
 			timeout = 10
 			gate.hide_gate()
 			coast.talk.asking = data.get("asking",false)
@@ -661,13 +673,17 @@ func snapshot(frame: Array):
 		if name_tag==who:
 			continue
 		var data = frame[1][name_tag]
+		# Whoever is not told of stands as they stood, or is told of less often.
+		var every: int = frame[15].get(name_tag,0) if frame.size()>15 else 1
 		if not others.has(name_tag):
+			every = maxi(every,1)
 			var actor = preload("res://companion.gd").new()
 			coast.add_child(actor)
 			actor.setup(name_tag,data)
 			actor.set_selected(name_tag==selected)
 			others[name_tag] = actor
-		others[name_tag].receive(data,frame[0])
+		if every:
+			others[name_tag].receive(data,frame[0],every)
 
 	var wisps: Dictionary = frame[14] if frame.size()>14 else {}
 	if coast.drift and (wisps.get("lights",[]) or coast.drift.others):

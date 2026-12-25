@@ -111,7 +111,10 @@ class Bot:
 		bytes += b.size()
 		if b[0]==Protocol.S_ENTERED:
 			entered = true
-		elif b[0]==Protocol.S_SNAPSHOT:
+		elif b[0]==Protocol.S_PICTURE:
+			biggest = maxi(biggest,b.size())
+			if b[5]&1==0:
+				return               # only a part of one
 			heard.append(Time.get_ticks_usec())
 			last = b.decode_u32(1)
 			if not first:

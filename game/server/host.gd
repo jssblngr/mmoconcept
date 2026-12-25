@@ -956,7 +956,8 @@ func run_tick():
 				send_roster(s)
 	var telling: bool = world.making.hurried or world.tick%World.Hands.EVERY==0
 	world.making.hurried = false
-	var once = world.look()
+	var board = world.board()
+	var once                         # for whoever is a small light, if anybody is
 	for s in sessions.values():
 		if not s.who or not world.people.has(s.who):
 			continue
@@ -964,8 +965,18 @@ func run_tick():
 		if g.changed or g.fight.events:
 			send(s.peer,Protocol.S_RECORD,[g.book.view() if g.changed else {},g.fight.events,{},""])
 		if reachable(s.peer):
-			var picture := Protocol.encode_snapshot(world.snapshot(g,once),world.habitat.actors,once.packed)
-			multiplayer.send_bytes(picture,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
+			if g.light:
+				if not once:
+					once = world.look()
+				# They are told of everything afresh when they are on their feet again.
+				g.seen_from = Vector2.INF
+				multiplayer.send_bytes(Protocol.encode_snapshot(world.snapshot(g,once),world.habitat.actors,once.packed),s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
+			else:
+				var parts: Array = world.picture(g,board)
+				for card in world.introductions(g):
+					multiplayer.send_bytes(card,s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
+				for part in parts:
+					multiplayer.send_bytes(part,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
 			# The works in sight go in a datagram of their own (Protocol.DATAGRAM).
 			var works: PackedByteArray = world.making.message(s.who) if telling and not g.light else PackedByteArray()
 			if works:

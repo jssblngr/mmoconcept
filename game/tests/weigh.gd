@@ -7,6 +7,7 @@
 # kinds= what the parties hunt, and ranks= how practised they are: with
 #        kinds=bear,wolf ranks=8 many of them fall.
 # ticks  how many are measured, after warm= ticks to settle.
+# old=yes sends the whole picture as it was before picture.gd.
 # trace= a file for a line of digests every tick of everything sent, and
 #        in the end of everything saved. The same seed on two versions of the
 #        game must give the same file when play has not been touched.
@@ -20,7 +21,7 @@ const Training = preload("res://training.gd")
 const Party = preload("res://tests/party.gd")
 const Balance = preload("res://tests/balance.gd")
 const KINDS := ["bristleback","boar","stoat","hound","fox","wolf","strider"]
-var given := {"many":"100","way":"mixed","ticks":"600","warm":"600","seed":"1","trace":"","ranks":"60","watch":"","weather":"","kinds":",".join(KINDS),"scribe":"yes"}
+var given := {"many":"100","way":"mixed","ticks":"600","warm":"600","seed":"1","trace":"","ranks":"60","watch":"","weather":"","kinds":",".join(KINDS),"scribe":"yes","old":"no"}
 var world
 var bots := Party.new()
 var parties := []            # {"den","people","foes"}
@@ -235,14 +236,22 @@ func send_all():
 	var telling: bool = world.making.hurried or world.tick%World.Hands.EVERY==0
 	world.making.hurried = false
 	var from := Time.get_ticks_usec()
-	var once = world.look()
+	var anew: bool = world.has_method("board") and given.old=="no"
+	var once = world.board() if anew else world.look()
 	spent.look += Time.get_ticks_usec()-from
 	for g in world.people.values():
 		from = Time.get_ticks_usec()
 		if g.changed or g.fight.events:
 			say(Protocol.message(Protocol.S_RECORD,[g.book.view() if g.changed else {},g.fight.events,{},""]))
 		var middle := Time.get_ticks_usec()
-		say(Protocol.encode_snapshot(world.snapshot(g,once),world.habitat.actors,once.packed))
+		if anew:
+			var parts: Array = world.picture(g,once)
+			for b in world.introductions(g):
+				say(b)
+			for b in parts:
+				say(b)
+		else:
+			say(Protocol.encode_snapshot(world.snapshot(g,once),world.habitat.actors,once.packed))
 		var later := Time.get_ticks_usec()
 		var works: PackedByteArray = world.making.message(g.who) if telling and not g.light else PackedByteArray()
 		if works:

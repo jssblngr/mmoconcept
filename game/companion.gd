@@ -36,18 +36,32 @@ func setup(who,row):
 	bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	bar.hide()
 
-func receive(row,tick):
-	if samples.is_empty() or point.distance_to(row[0])>3:
+# every: in every how many rounds of telling this one is told of (picture.gd).
+# The further behind they are shown, so that there is always a next place to go to.
+const ROUND := 3
+const STRIDE := .45              # nobody gets further than this in a round
+var loose := 9.0                 # ticks behind the last word of them, at most
+var patience := 9.0
+
+func receive(row,tick,every:=1):
+	if samples.is_empty() or point.distance_to(row[0])>3*every:
 		samples.clear()
 		cursor = tick-5
 		point = row[0]
+	elif tick-samples.back()[0]>every*ROUND and samples.back()[1][0].distance_to(row[0])<STRIDE*every:
+		# They stood there until now, or it would have been said.
+		samples.append([tick-every*ROUND,samples.back()[1]])
+	loose = maxf(loose,every*ROUND+6.0)
+	patience = every*ROUND+6.0
 	samples.append([tick,row])
 	if samples.size()>10:
 		samples.pop_front()
 
 func animate(coast,dt):
 	var last: int = samples.back()[0]
-	cursor = clampf(cursor+dt*60,last-9,last)
+	# Told of more often again: catch up little by little.
+	loose = maxf(patience,loose-dt*15)
+	cursor = clampf(cursor+dt*60,last-loose,last)
 	while samples.size()>1 and samples[1][0]<=cursor:
 		samples.pop_front()
 	var row = samples[0][1]
