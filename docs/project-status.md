@@ -1,6 +1,29 @@
-# The Clearing · POC 0.80.0
+# The Clearing · POC 0.81.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.81 · The peoples · 25 December
+
+**Creator direction.** "Build the peoples", after "Yes, I agree with that scaling." A people "should make a measurable difference, above all early", and after 1,000 ranks "that divide is almost impossible to notice". [Direction and choices](decisions.md#25-december--the-peoples)
+
+**On `claude/lore-spirit`, not yet on `main`.** Built and tested on Linux, not tried on a Mac. Version `0.81.0`, protocol 71, archive 25, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.**
+
+- **Newcomers in solo play are born to their people:** a Knott has nearly twice a Halfling's Health on the first day, and a Halfling is harder to hit.
+- **It fades by being outgrown.** Beside a Human a Halfling fights at 71% untrained, 89% with 50 ranks, 96% with 300, and level at 1,000. *Bots.* [All seven](peoples.md), with spoilers.
+- **Travellers who exist are exactly as they were.** Whoever wants to can ask Tarn for one more crossing and choose again, with everything they have.
+- **The seven aboard say what they are good at,** in words, before anything is settled.
+- **Shared worlds don't have it yet.** It is built and tested for them too, behind one word in the data.
+
+**Mac playtest route (20 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first, and put it back afterwards: this route changes your traveller. Then pull, let the import finish and press **F5**.
+2. Press **N** to sail in again. In the mess talk to Tansy, ask what halflings are good at, and be one.
+3. Feel the hold, then go ashore. Take one mill rat northeast of the font, then two at once.
+4. Press **N** again and be a Knott with Oru. The same rats.
+5. With your old save put back, talk to Tarn on the West Pier and ask whether you could sail again. Say no, or go.
+
+*To judge:* does the Halfling feel nimble, or only weak? Is the Knott too easy? Was it plain before you chose what each people is good at? Would you want that in your shared world?
+
+[How it works](technical-architecture.md#081--born-to-a-people) · [Checks](playtesting.md#081--the-peoples)
 
 ## 0.80 · Mab, and a Fighter's ember · 25 December
 

@@ -14,6 +14,7 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | [named.json](../game/data/named.json) | **Spoilers.** Since 0.75, creatures with names: what one leaves and how likely it is, who makes something of it, for what, what that does, and every word said about it. |
 | [creatures.json](../game/data/creatures.json) | Since 0.56, twenty-four kinds of creature (nine in 0.47), each with a habit, a shape, its numbers and two or three variants; and the log's words when one falls. Where they live is set by den markers on the world tiles (since 0.38c). See [Creatures](#creatures). |
 | [needs.json](../game/data/needs.json) | Since 0.62, the small things people in Pebblewick are missing: who, what, where it lies or who has it, and every word said about it. See [Small needs](#small-needs). |
+| [peoples.json](../game/data/peoples.json) | **Spoilers.** Since 0.81, what each people is born with (`born`), whether shared worlds have births (`online`), the line for a blow with nothing behind it, and what Tarn says about one more crossing. The game refuses the file unless everybody has 40 ranks of gifts and 20 of shortfalls, or 20 and none for a Human. [Measure](peoples.md#how-the-gap-closes) before changing a number. |
 | [ember.json](../game/data/ember.json) | **Spoilers.** Since 0.62, how a Traveller becomes a Healer, and since 0.80 how a Fighter comes by an ember: what is said at every step of it, and by whom. `enough` is how many people have to be helped. |
 
 Each file starts with an `about` line that explains its fields.

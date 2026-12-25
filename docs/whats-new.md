@@ -4,6 +4,14 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.81 · Born to it · 25 December 2026
+
+- **Playing alone, your people matter now.** A Knott isn’t a Halfling any more, and you will feel it on the first day. Ask the seven at breakfast what their people are good at.
+- **It fades.** The longer you play, the more you are what you have learned.
+- **Your travelers are exactly who they were.** If you would like to be born to your people as well, or to another, Tarn on the pier knows how. You keep everything.
+- **Shared worlds have it later,** when it has been tried.
+- **Host and players update together.** Travelers are kept. Once 0.81 has saved a traveler, older versions can’t open them.
+
 ## 0.80 · Something from the fire · 25 December 2026
 
 ![A cold coal, three small embers and a Healer’s](art/lighthouse/embers-dim.jpg)

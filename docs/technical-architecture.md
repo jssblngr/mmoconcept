@@ -602,6 +602,15 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
 
+## 0.81 · Born to a people
+
+- **Where it lies.** `training.gd` `apply(p, role, xp, born)` puts born ranks on top of the effective ones (`with_birth`), after Fitness and the blends, and nowhere else. `hand`, `standing`, `turned` and `bright` still go by what was learned. `lean` is `mellow` that runs on below nothing.
+- **Who has one.** The word `born` among a traveller's `visits`, set by `land()` in wardrobe.gd where there are births. `Training.birth(visits, body, under)` gives what it means, for the record and for the archive, which has to know that a Frosk holds more Spirit than their lessons say. Without the word it is `{}`, and `apply` gives what it always gave.
+- **Less than no Force** becomes `player.feeble`, the part of the blows that land and do nothing (encounter.gd `blow`). It draws from the generator only when there is some, so seeded replays without it are unchanged.
+- **Nothing new crosses the network.** The server decides at the gangway, by `World.births()`, and a client only says which body. `Training.ABROAD` is `online` in peoples.json, or `births` after `--` for a development server and its clients.
+- **One more crossing.** `services.gd` `cross` is Tarn's part, two steps like Ommet's. Its answer has `sails`, which never goes to a client: `host.gd` `cross` takes them out of the world, puts them aboard (`sail_again`) and sends the passage as for any newcomer. A client that is told of a passage while in the world leaves it first (`shared.gd`).
+- **Saves.** Archive 25. The word in an older save is dropped.
+
 ## 0.80 · A Fighter's ember
 
 - **Who has one.** `wardrobe.gd` `has_ember()`: every Healer, and a Fighter with `Coal.LIT` among their `visits`. For a Traveller the same mark still means an ember that is lit and not yet theirs.

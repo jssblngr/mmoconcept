@@ -91,7 +91,7 @@ func opened(name: String,was: Dictionary):
 	check(book.save(),"saves: "+name)
 	var text := FileAccess.get_file_as_string(path)
 	var now: Dictionary = JSON.parse_string(text)
-	check(now.version==24,"as archive 24")
+	check(now.version==25,"as archive 25")
 	Places.before_neck(now)              # which nobody had
 	for key in SAME:
 		check(now.get(key)==was.get(key),"%s unchanged: %s" % [key,name])

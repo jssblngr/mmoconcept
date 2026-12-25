@@ -125,7 +125,7 @@ func saves():
 	c.chest.grain = 1
 	check(b.chest.grain==200,"nobody shares a chest")
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(b.file))
-	check(d.version==24.0,"archive 24")
+	check(d.version==25.0,"archive 25")
 	var spoilt := func(chest) -> bool:
 		var e := d.duplicate(true)
 		e.chest = chest

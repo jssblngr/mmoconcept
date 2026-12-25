@@ -1203,6 +1203,26 @@ They are gone from today's files. The Git history still has them.
 
 **For the creator to judge:** whether 10 to 14 meetings in ten minutes is right or too much, whether archers should reach further now that most hunters notice first, and whether anybody in Pebblewick should say which way is gentle.
 
+## 25 December · The peoples
+
+**Creator decisions.** The gifts and shortfalls were accepted on 24 December: "Yes, I agree with that scaling." After seeing them measured again, with travellers who exist left as they are: "Build the peoples". [The numbers](peoples.md), with spoilers.
+
+**Until now a people was only a look.** [That was said on purpose in 0.60.](#060--plashs-mirror) This replaces it for the people. Colours, hair and the choice between man and woman still change nothing.
+
+**Settled before the yes:**
+- **Travellers who exist stay exactly as they are.** They chose a face and not a fate. Whoever wants to be born asks Tarn for one more crossing.
+- **Quick Spirit counts for Healers only,** as the creator decided for [a Fighter's ember](#25-december--mab-and-a-fighters-ember). A Minou Fighter's ten born ranks of it do nothing until they turn.
+- **What somebody is born with is outgrown** and never taken away.
+
+**Chosen while building, open to change:**
+- **Solo play first.** One word in peoples.json turns it on for shared worlds, once the creator has tried a Halfling and a Knott.
+- **The seven say what they are good at when somebody claims to be one of theirs,** whether they were asked or not, before it is settled.
+- **A blow with nothing behind it** says "It hardly noticed." It teaches nothing, and the creature minds it all the same.
+- **Whoever comes ashore born is rested,** so that a Knott doesn't land with a third of their Health missing.
+- **N in solo play** lets somebody be born as well, since it is the whole passage once more.
+
+**Not built, and a choice of its own:** a Health bar that is longer for whoever has more. Today a Knott's looks exactly like a Halfling's.
+
 ## 25 December · Mab and a Fighter's ember
 
 **Creator direction.** "Start Mab and the coal", from the [plan for classes without a lock](#24-december--classes-without-a-lock). Asked whether a Fighter's ember should mend anybody but refill very slowly: "yes since they don't really get access to spirit regen that's a core healer trainer?"
