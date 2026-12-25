@@ -33,7 +33,7 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 		skeleton.set_meta("bare",gone)
 		dress(skeleton,body,gone)
 	if off:
-		skeleton.get_node("Under").mesh = shown(body,face,skeleton.get_meta("under"),off,hose)
+		skeleton.get_node("Under").mesh = shown(body,skeleton.get_meta("under"),off,hose)
 	var head: MeshInstance3D = skeleton.get_node_or_null("Face")
 	if head and made(body) and (off&1 or head.has_meta("whole")):
 		if not head.has_meta("whole"):
@@ -56,8 +56,8 @@ static func dress(skeleton: Skeleton3D,body: String,off: int):
 # Only as much of the body as can be seen: what a garment covers would only poke through it.
 # A corner's second UV has the garments that hide it, in eighths, and what it is, in quarters:
 # skin, shorts or trousers.
-static func shown(body: String,face: int,whole: ArrayMesh,off: int,hose: bool) -> ArrayMesh:
-	var key := [body,"under",face if off&1 else 0,off,hose]
+static func shown(body: String,whole: ArrayMesh,off: int,hose: bool) -> ArrayMesh:
+	var key := [body,"under",off,hose]
 	var had := kept(key)
 	if had:
 		return had
@@ -76,8 +76,6 @@ static func shown(body: String,face: int,whole: ArrayMesh,off: int,hose: bool) -
 			left.append(index[i+2])
 	arrays[Mesh.ARRAY_INDEX] = left
 	var out := rebuilt(whole,arrays)
-	if off&1 and face>0:
-		out = closed(body,face,out)
 	_cut[key] = weakref(out)
 	return out
 
@@ -91,23 +89,6 @@ static func seam(body: String) -> Dictionary:
 	if not _seams.has(body):
 		_seams[body] = JSON.parse_string(FileAccess.get_file_as_string(FOLDER+body+".json"))
 	return _seams[body]
-
-static func closed(body: String,face: int,whole: ArrayMesh) -> ArrayMesh:
-	var by := seam(body)
-	var out_by: Array = by.faces[face-1]
-	var arrays := whole.surface_get_arrays(0)
-	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	for i in at.size():
-		var way := Vector2(at[i].x-by.x,at[i].z-by.z)
-		var far := way.length()
-		if at[i].y<by.level-.12*by.size or far>by.wide*2.6 or far<.001:
-			continue
-		way /= far
-		var below: float = at[i].y-by.level-by.slope*way.y
-		var let := round_it(out_by,way)
-		at[i] += Vector3(way.x,0,way.y)*let*smoothstep(-.07*by.size,0.0,below)*smoothstep(by.wide*2.6,by.wide*1.6,far)
-	arrays[Mesh.ARRAY_VERTEX] = at
-	return rebuilt(whole,arrays)
 
 # One of the lists above, read in a direction.
 static func round_it(list: Array,way: Vector2) -> float:
@@ -126,22 +107,27 @@ static func shortened(body: String,face: int,whole: ArrayMesh) -> ArrayMesh:
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	var left := PackedInt32Array()
 	var line := PackedFloat32Array()
+	var gone := PackedByteArray()
 	for p in at:
-		line.append(by.level+by.slope*Vector2(p.x-by.x,p.z-by.z).normalized().y-.005*by.size)
+		var way := Vector2(p.x-by.x,p.z-by.z)
+		var far := maxf(way.length(),.001)
+		way /= far
+		line.append(by.level+by.slope*way.y-.005*by.size)
+		# At the back it goes further up, as far as the neck itself: the jaw and the ears stay.
+		var nape: float = by.nape*smoothstep(-.1,.35,way.y)
+		gone.append(1 if p.y<line[-1] or p.y<line[-1]+nape and (way.y>.12 or far<round_it(by.reach,way)*1.3) else 0)
 	for i in range(0,index.size(),3):
-		if range(i,i+3).any(func(k): return at[index[k]].y>line[index[k]]):
+		if not (gone[index[i]] and gone[index[i+1]] and gone[index[i+2]]):
 			left.append_array(index.slice(i,i+3))
 	# What hangs across it is drawn up to it.
 	for i in at.size():
 		at[i].y = maxf(at[i].y,line[i])
-		# Behind, some flare out to lie in a wide collar.
 		var way := Vector2(at[i].x-by.x,at[i].z-by.z)
 		var far := way.length()
-		if far>.001 and way.y>-.35*far and at[i].y<line[i]+.06*by.size:
-			var most := round_it(by.reach[face-1],way/far)
-			if far>most:
-				way *= lerpf(most/far,1.0,smoothstep(line[i]+.03*by.size,line[i]+.06*by.size,at[i].y))
-				at[i] = Vector3(by.x+way.x,at[i].y,by.z+way.y)
+		if gone[i] and far>.001:
+			# Under the skin of the neck, which goes on above it.
+			way *= minf(1.0,round_it(by.reach,way/far)*.96/far)
+			at[i] = Vector3(by.x+way.x,at[i].y,by.z+way.y)
 	arrays[Mesh.ARRAY_VERTEX] = at
 	arrays[Mesh.ARRAY_INDEX] = left
 	var out := rebuilt(whole,arrays)

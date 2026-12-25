@@ -36,21 +36,22 @@ OUT = A / "under"
 SIZE = 1024
 # shape: which of the anatomies in tools/makehuman.py. like: whose painting, where they have none. skin: the bare skin of the
 # figure's own picture (game/painted.gd BARE), so that one tint serves both. jaw: how far above the chin the face is cut
-# off, and how much higher at the back. feet: barefoot always, on broad feet.
-# hide: hair that hangs over the painted skin, as (view, first row, last row, from the middle, half as wide, whose skin instead). aside: what
-# is painted beside it.
+# off, and how much higher at the back. lift: how far the shoulders may be
+# raised to keep the neck as long as painted, and more: how much further than the chins say. feet: barefoot always, on broad feet.
 WHO = {
-    "human_m": dict(shape="human", like="elf_m", skin=(.599, .403, .284), broad=1.05, hide=[("back", 80, 130, 0, 15, "halfling_m")]),
-    "human_f": dict(shape="elf", like="elf_f", skin=(.567, .363, .243), broad=1.05),
-    "elf_m": dict(shape="human", skin=(.624, .421, .302), hide=[("back", 80, 130, 0, 15, "halfling_m")]),
-    "elf_f": dict(shape="elf", skin=(.685, .484, .386)),
-    "dwarf_m": dict(shape="dwarf_m", nape=1.5, skin=(.706, .459, .343), hide=[("front", 90, 236, 0, 50, "zo_m"), ("back", 90, 204, 0, 40, "halfling_m")]),
-    "dwarf_f": dict(shape="dwarf_f", skin=(.643, .415, .298), hide=[("back", 590, 670, 0, 38, "elf_f")]),
+    "human_m": dict(more=.026, shape="human", skin=(.599, .403, .284)),
+    "human_f": dict(more=.026, shape="elf", skin=(.567, .363, .243)),
+    "elf_m": dict(more=.026, shape="human", skin=(.624, .421, .302)),
+    "elf_f": dict(more=.026, shape="elf", skin=(.685, .484, .386)),
+    "dwarf_m": dict(shape="dwarf_m", jaw=(-.050, .012), nape=1.5, skin=(.706, .459, .343)),
+    "dwarf_f": dict(shape="dwarf_f", lift=.012, skin=(.643, .415, .298)),
     "halfling_m": dict(shape="halfling_m", skin=(.665, .429, .276), feet=True),
-    "halfling_f": dict(shape="halfling_f", skin=(.623, .385, .248), feet=True, hide=[("back", 590, 662, 0, 24, "elf_f")]),
+    "halfling_f": dict(shape="halfling_f", jaw=(.008, .012), skin=(.623, .385, .248), feet=True),
     "zo_m": dict(shape="dwarf_m", nape=1.3, skin=(.542, .351, .224)),
-    "zo_f": dict(shape="dwarf_f", nape=2, skin=(.584, .364, .227), hide=[("back", 580, 636, 0, 16, "elf_f"), ("back", 640, 745, 0, 15, "aside"), ("front", 590, 620, 26, 9, "elf_f"), ("front", 590, 620, -26, 9, "elf_f")]),
+    "zo_f": dict(shape="dwarf_f", nape=2, skin=(.584, .364, .227)),
 }
+NAPE = .075                # How much higher at the back the face's own nape is taken off.
+TILT = .42                 # How steeply the foot of the neck slopes from the nape to the throat.
 LAP = .040                 # How far the neck goes on, inside the head.
 TALL = 1.573               # Everything is worked out at the Human man's size: how high his head begins.
 CHILD = {"Hips": "Chest", "Chest": "Head", "Thigh": "Shin", "Shin": "Boot", "Arm": "Elbow", "Elbow": "Hand"}
@@ -65,6 +66,17 @@ def size(body):
 def neck_of(body):
     from face_bodies import BODIES
     return [v * size(body) for v in BODIES[body]["neck"]]
+
+
+def chin_tip(body):
+    """How far forward the chin is, as the middle one of the five faces has it."""
+    from gear_mend import necks
+    low, out = chin(body), []
+    for _, q, _ in necks(body):
+        q = q * size(body)
+        k = (abs(q[:, 0] - neck_of(body)[0]) < .02) & (q[:, 1] > low + .005) & (q[:, 1] < low + .035)
+        out.append(np.percentile(q[k, 2], 2))
+    return np.median(out)
 
 
 def chin(body):
@@ -150,6 +162,10 @@ def parts(body):
     far, i = cKDTree(c[known]).query(c[~known], k=7)
     vote = kind[known][i]
     kind[~known] = [np.bincount(v, minlength=4).argmax() for v in vote]
+    # Nothing up there is a boot.
+    hips = rests(A / (body + "_gear.glb"))
+    kind[(kind == 3) & (c[:, 1] > hips["ShinL"][1] * 1.35)] = 2
+    kind[(kind == 2) & (c[:, 1] > hips["Hips"][1] * 1.12)] = 1
     kind[hand] = 0
     foot = None
     if WHO[body].get("feet"):
@@ -166,28 +182,26 @@ class Rows:
         from face_bodies import BODIES
         self.metre = f.metre * BODIES[body]["rest"]["Head"][1] / BODIES[name]["rest"]["Head"][1] * size(body)
         # The neck as long as it is painted: the shoulders as far below the chin the figure has.
-        over = np.clip(chin(body) - (m["sole"] - m["chin"]) * self.metre, -.02, .045)
+        over = np.clip(chin(body) - (m["sole"] - m["chin"]) * self.metre + WHO[body].get("more", 0), -.02, WHO[body].get("lift", .06))
         print("  shoulders moved up %.3f" % over)
         up = lambda y: (m["sole"] - np.asarray(y)) * self.metre + over * np.clip((m["waist"] - np.asarray(y)) / (m["waist"] - m["shoulder"]), 0, 1.0)
         self.up = up
         # Painted rows against heights on the body: knees, elbows and wrists go where the bones have them.
         self.tables = {
             "trunk": ([m["trap"], m["shoulder"], m["waist"], m["crotch"], m["sole"]],) * 2,
-            "arm": ([m["trap"], m["shoulder"], m["elbow"], m["wrist"], m["wrist"] + 40], None),
+            "arm": ([m["trap"], m["shoulder"], m["elbow"], m["wrist"], m["wrist"] + 128], None),
             "leg": ([m["waist"], m["crotch"], m["knee"], m["ankle"], m["sole"]], None)}
         self.tables["trunk"] = (self.tables["trunk"][0], [up(y) for y in self.tables["trunk"][0]])
-        self.tables["arm"] = (self.tables["arm"][0], [up(m["trap"]), up(m["shoulder"]), new["ElbowL"][1], new["HandL"][1], new["HandL"][1] - 40 * self.metre])
+        self.tables["arm"] = (self.tables["arm"][0], [up(m["trap"]), up(m["shoulder"]), new["ElbowL"][1], new["HandL"][1], new["HandL"][1] - 128 * self.metre])
+        # Shins and neck, for the view from the side.
+        self.shin, self.neck, self.nudge = up(m["ankle"] - 60), up((m["chin"] * 2 + m["pit"]) / 3), 0
+        # The neck as far behind the chin as it is painted.
+        side = f.side
+        row = (m["chin"] * 2 + m["pit"]) // 3
+        behind = (side[m["chin"] - 26:m["chin"] - 6, 1].max() - side[row].mean()) * self.metre
+        self.z = new["BootL"][2] + (new["ShinL"][2] - new["BootL"][2]) * .2, chin_tip(body) + behind
+        print("  neck %.3f behind the chin, at %.3f where the face had it at %.3f" % (behind, self.z[1], neck_of(body)[1]))
         self.tables["leg"] = (self.tables["leg"][0], [up(m["waist"]), up(m["crotch"]), new["ShinL"][1], up(m["ankle"]), 0])
-
-    def match(self, other):
-        """The same places on the body as another painting has: for skin borrowed from it."""
-        for k in self.tables:
-            self.tables[k] = (self.tables[k][0], other.tables[k][1])
-        a, b = self.fig.marks, other.fig.marks
-        y, h = self.tables["trunk"]
-        split, theirs = self.fig.views["front"]["split"], other.fig.views["front"]["split"]
-        self.tables["trunk"] = ([y[0], y[1], split] + y[2:], h[:2] + [other.up(theirs)] + h[2:])
-        return self
 
     def row(self, part, h):
         y, at = self.tables[part]
@@ -213,6 +227,23 @@ class Rows:
         half, far = np.mean(out, 0)
         return half * self.metre, far * self.metre
 
+    def depth(self, h):
+        """How far back and how far forward the figure goes at a height, by the painting from the side. It stands with its
+        shins and its neck where the bones and the face have them."""
+        f, m = self.fig, self.fig.marks
+        row = (m["chin"] * 2 + m["pit"]) / 3
+        y = np.interp(h, [0, self.shin, self.up(m["knee"]), self.up(m["waist"]), self.neck, self.up(m["chin"] - 80)], [m["sole"], m["ankle"] - 60, m["knee"], m["waist"], row, m["chin"] - 80])
+        # The throat as far as the jaw begins, and the nape as far as the hair.
+        jaw = m["chin"] + max(34, .62 * (m["pit"] - m["chin"]))
+        ahead, behind = np.maximum(y, jaw), np.maximum(y, m["chin"] - 45)
+        at = lambda e, y_: np.interp(y_, np.arange(len(f.side)), f.side[:, e])
+        mid = lambda y_: (at(0, y_) + at(1, y_)) / 2
+        low, high = m["ankle"] - 60, (m["chin"] * 2 + m["pit"]) / 3
+        k = np.clip((h - self.shin) / (self.neck - self.shin), 0, 1)
+        stand = mid(low) * (1 - k) + (mid(high) + self.nudge) * k
+        z = self.z[0] * (1 - k) + self.z[1] * k
+        return z - (at(0, behind) - stand) * self.metre, z - (at(1, ahead) - stand) * self.metre, at(0, behind), at(1, ahead), y
+
     def spot(self, view, part, y, s, left):
         """The place on the picture of what lies s of the way out, along a row. left: the figure's own."""
         # Their left is at the right of the picture from the front.
@@ -223,7 +254,7 @@ class Rows:
             a, b = np.where(right, a1, a0), np.where(right, b1, b0)
         else:
             a, b = self.edges(view, part, y)
-        return (a + b) / 2 + (-s if view == "front" else s) * (b - a) / 2 * .93
+        return (a + b) / 2 + (-s if view == "front" else s) * (b - a) / 2 * .90
 
 
 def spans(p, some, step=.012):
@@ -307,24 +338,28 @@ class Fit:
         trap = r.up(m["trap"])
         level = max(self.new["Head"][1] - .035, trap + .02)
         up = smooth(trap - .02, level, h)
-        to = to * (1 - up) + wide * 1.03 * up
+        to = to * 1.0
         # The neck stands where the face has it. The nape and the throat lean over to it from the shoulders.
         lean = smooth(r.up(m["shoulder"]) - .03, level, h)
         depth = deep * (to / half) ** .75 * (1 - up) + wide * 1.06 * up
         whole = np.stack([(p[:, 0] - c) / half * to + x * up, h, zc * (1 - lean) + z * lean + (p[:, 2] - zc) / deep * depth], 1)
+        # Front and back as painted from the side.
+        back, fore, *_ = r.depth(h)
+        c_, h_, zt, dt = self.trunk(h)
+        whole[:, 2] = (back + fore) / 2 + np.clip((p[:, 2] - zt) / dt, -1.15, 1.15) * (back - fore) / 2
         s_all = np.clip((p[:, 0] - c) / half, -1, 1)
         # The trunk below the armpits.
         c, half, zc, deep = self.trunk(h)
         s_trunk = np.clip((p[:, 0] - c) / half, -1, 1)
         to = r.wide("trunk", np.maximum(y, r.fig.views["front"]["split"]))[0] * g
         if cloth is None:
-            to = to - .010 * smooth(m["waist"] - 2, m["waist"] + 6, y)
+            to = to - .010 * smooth(m["waist"] - 6, m["waist"] + 20, y)
         split = r.up(r.fig.views["front"]["split"])
         thick_, far_ = r.wide("arm", np.full(len(h), r.fig.views["front"]["split"]))
         close = smooth(split - .005, split + .045, h)
         side = to
         to = to * (1 - close) + np.maximum(to, (far_ - thick_ + .012) * g) * close
-        trunk = np.stack([s_trunk * to, h, zc + (p[:, 2] - zc) * (to / half) ** .85], 1)
+        trunk = np.stack([s_trunk * to, h, (back + fore) / 2 + np.clip((p[:, 2] - zc) / deep, -1.1, 1.1) * (back - fore) / 2], 1)
         # The arms from the painted shoulder down to the hands the figure has.
         ya = r.row("arm", h)
         arm, s_arm = np.zeros_like(p), np.zeros(len(p))
@@ -341,16 +376,16 @@ class Fit:
         # And the legs.
         yl = r.row("leg", h)
         leg, s_leg = np.zeros_like(p), np.zeros(len(p))
-        under = np.maximum(yl, m["hem"] + 4)
+        under = np.maximum(yl, m["hem"] + 13)
         to = r.wide("leg", under)[0] * g
         if cloth is None:
-            to = to * (1 + .10 * smooth(m["hem"] + 4, m["crotch"], yl))
+            to = to * (1 + .10 * smooth(m["hem"] + 13, m["crotch"], yl))
             yl = under
         elif cloth == "shorts":
-            to = r.wide("leg", np.clip(yl, m["crotch"] + 6, m["hem"] - 2))[0] * g
+            to = r.wide("leg", np.clip(yl, m["crotch"] + 20, m["hem"] - 6))[0] * g
         else:
-            cuff = smooth(m["ankle"] - 60, m["ankle"] - 10, yl)
-            to = np.maximum(r.wide("leg", np.clip(yl, m["crotch"] + 6, m["hem"] - 2))[0] * g * (1 - smooth(m["hem"], m["knee"] + 10, yl)), to + .004 + .012 * smooth(self.boots - .01, self.boots + .09, h) + .004 * cuff)
+            cuff = smooth(m["ankle"] - 190, m["ankle"] - 32, yl)
+            to = np.maximum(r.wide("leg", np.clip(yl, m["crotch"] + 20, m["hem"] - 6))[0] * g * (1 - smooth(m["hem"], m["knee"] + 32, yl)), to + .004 + .012 * smooth(self.boots - .01, self.boots + .09, h) + .004 * cuff)
         for left in (False, True):
             k = self.left == left
             c, half, zc, deep = [v[k] for v in self.legs[left](h)]
@@ -359,12 +394,16 @@ class Fit:
                 # A foot is seen turned out in the painting, so it keeps its own form.
                 foot = smooth(r.up(m["ankle"]) + .02, r.up(m["ankle"]) - .03, h[k])
                 ank = self.legs[left](r.up(m["ankle"]) + .02)[1]
-                grow = r.wide("leg", m["ankle"] - 6)[0] * g / ank
+                grow = r.wide("leg", m["ankle"] - 20)[0] * g / ank
                 t = t * (1 - foot) + half * (grow * (1.12 if WHO[self.body].get("feet") else 1.0)) * foot
             sign = -1 if left else 1
             at = np.maximum(abs(c), t + .002)
             s_leg[k] = np.clip((p[k, 0] - c) / half, -1, 1)
-            leg[k] = np.stack([sign * at + s_leg[k] * t, h[k], zc + (p[k, 2] - zc) * t / half], 1)
+            deepness = zc + (p[k, 2] - zc) * t / half
+            if cloth is None:
+                painted = (back[k] + fore[k]) / 2 + np.clip((p[k, 2] - zc) / deep, -1.1, 1.1) * (back[k] - fore[k]) / 2
+                deepness = painted * (1 - foot) + deepness * foot
+            leg[k] = np.stack([sign * at + s_leg[k] * t, h[k], deepness], 1)
         a = smooth(.35, .65, self.arm)[:, None]
         below = smooth(self.pit + .015, self.pit - .05, h)[:, None]
         legs = (smooth(self.fork + .035, self.fork - .03, h))[:, None] * (1 - a)
@@ -382,11 +421,11 @@ class Fit:
         out = []
         for view in ("front", "back"):
             split = rows.fig.views[view]["split"]
-            y = np.maximum(rows.row("trunk", h), m.get("bare", m["trap"] + 1))
-            yt = np.clip(y, m["waist"] + 11 if cloth else 0, m["crotch"] - 4) if cloth else np.minimum(y, m["waist"] - (6 if view == "front" else 17))
-            ya = np.clip(rows.row("arm", h), split, m["wrist"] - 1)
+            y = np.maximum(rows.row("trunk", h), m["trap"] + 3)
+            yt = np.clip(y, m["waist"] + 34 if cloth else 0, m["crotch"] - 12) if cloth else np.minimum(y, rows.fig.views[view]["band"] - 16)
+            ya = np.clip(rows.row("arm", h), split, m["wrist"] - 3)
             yl = rows.row("leg", h)
-            yl = np.clip(yl, m["crotch"] + 3, m["hem"] - 2) if cloth else np.maximum(yl, m["hem"] + 6)
+            yl = np.clip(yl, m["crotch"] + 10, m["hem"] - 6) if cloth else np.maximum(yl, m["hem"] + 20)
             whole = np.stack([rows.spot(view, "all", y, s_all, self.left), y], 1)
             trunk = np.stack([rows.spot(view, "trunk", np.maximum(yt, split), s_trunk, self.left), yt], 1)
             arm = np.stack([rows.spot(view, "arm", ya, s_arm, self.left), ya], 1)
@@ -529,12 +568,12 @@ def make(cache, body):
     collar = smooth(.10, .03, abs(skin[:, 1] - rows.up(m["pit"]))) * (np.hypot(skin[:, 0], skin[:, 2]) < .17)
     for _ in range(8):
         skin = skin + (.5 * collar)[:, None] * ((near @ skin) / many - skin)
-    others = [rows] + [Rows(n, body, new).match(rows) for n in dict.fromkeys(q[-1] for q in spec.get("hide", []) if q[-1] != "aside")]
+    others = [rows]
     spots = np.concatenate([fit.spots(o) for o in others], 1)
     q, t, c = cuffs(skin, tris, corner, w, col, new, gp, gt, kind, hand, None)
-    q, t, c, tube = throat(body, q, t, c, new)
+    q, t, c, tube = throat(body, q, t, c, new, rows)
     # What the linen always hides is left out.
-    hidden = (fit.arm < .3) & (fit.p[:, 1] < rows.up(m["waist"]) - .03) & (fit.p[:, 1] > np.interp(m["hem"], *rows.tables["leg"]) + .012)
+    hidden = (fit.arm < .3) & (fit.p[:, 1] < rows.up(m["waist"]) - .012) & (fit.p[:, 1] > np.interp(m["hem"], *rows.tables["leg"]) + .012)
     show = ~hidden[t].all(1)
     uvs = np.array(anatomy.uvs)
     pieces = [(q, t[show], c[show], spots, 0, w, uvs)]
@@ -546,7 +585,7 @@ def make(cache, body):
     spot = []
     for o in others:
         for view in ("front", "back"):
-            y = np.full(len(neck), o.fig.marks.get("bare", o.fig.marks["trap"] + 1) + 1.) - 3 * rise
+            y = np.clip(o.row("trunk", neck[:, 1]), o.fig.marks["trap"] + 8, None)
             half = o.wide("all", y)[0] / o.metre
             mid = o.fig.views[view]["mid"]
             sign = np.sign(neck[:, 0] - neck_of(body)[0])
@@ -608,7 +647,7 @@ def make(cache, body):
     out = np.stack([p[:, 0] - x, 0 * p[:, 1], p[:, 2] - z], 1)
     far = np.linalg.norm(out, axis=1)
     out = out / np.maximum(far, 1e-6)[:, None] + [0, .15, 0]
-    base = neck[:, 1].min()
+    base = neck[:49, 1].mean()
     tube = (smooth(base - .015, base + .02, p[:, 1]) * (far < wide * 1.8))[:, None]
     n = n * (1 - tube) + out / np.linalg.norm(out, axis=1)[:, None] * tube
     paint(body, spec, p, n, tris, uv, new, layer, spots, others, rows)
@@ -701,7 +740,7 @@ def cuffs(p, tris, corner, w, col, new, gp, gt, kind, hand, foot):
     return p, tris, corner
 
 
-def throat(body, p, tris, corner, new):
+def throat(body, p, tris, corner, new, rows):
     """The body's own neck goes up under the jaw, in place of the one the face came with. The face is cut off along a
     slope just below the jaw (under.gd), and the neck is let out all round to meet each of the five there."""
     from gear_mend import necks
@@ -712,8 +751,13 @@ def throat(body, p, tris, corner, new):
     level = chin(body) + front + slope
     line = lambda turn: level - slope * np.cos(np.radians(turn))
     print("  jaw %.3f, slope %.3f" % (level, slope))
+    # The neck stands on a slant, high at the nape and low at the throat: all of it is worked out as if that were level.
+    p = p.copy()
+    p[:, 1] -= TILT * (p[:, 2] - z)
+    flat_line = line
+    line = lambda turn: flat_line(turn) + TILT * wide * np.cos(np.radians(turn))
     along, turn, reach, out = around(p, at, up, side)
-    near_ = reach < wide * 3.4
+    near_ = reach < max(wide * 3.4, .21)
     used = np.isin(np.arange(len(p)), tris)
     # The anatomy is good as far up as there is throat all round. From there a new tube goes on into the head.
     ends = [along[used & near_ & (reach < wide * 1.9) & (abs((turn - a + 180) % 360 - 180) < 12)].max(initial=-9) for a in np.arange(24) * 15. - 180]
@@ -723,6 +767,8 @@ def throat(body, p, tris, corner, new):
     keep = ~over[tris].all(1)
     tris, corner = tris[keep], corner[keep]
     p[:, 1] = np.where(over, base, p[:, 1])
+    # Shoulders that stand higher than that, further out, come down to it.
+    p[:, 1] = np.where(~near_ & (reach < .40) & (p[:, 1] > base - .006), base - .006 + .12 * (p[:, 1] - base + .006), p[:, 1])
     k = near_ & (abs(p[:, 1] - base) < .0005) & np.isin(np.arange(len(p)), tris)
     foot = ndimage.gaussian_filter1d(ringed(turn[k], reach[k], many=48, top=False), .7, mode="wrap")
     # Its cut edge comes to the foot of the tube.
@@ -731,12 +777,41 @@ def throat(body, p, tris, corner, new):
     lean = WHO[body].get("nape", 3)
     rows_, round_ = 12, 48
     a = np.repeat(np.arange(round_ + 1)[None] * 360. / round_ - 180, rows_, 0)
-    t = np.repeat(np.linspace(0, 1, rows_)[:, None], round_ + 1, 1)
-    high = base + t * (line(a) + LAP - base)
+    # Its first ring goes in under the shoulders' edge, so that no crack shows.
+    t = np.repeat(np.r_[0, np.linspace(0, 1, rows_ - 1)][:, None], round_ + 1, 1)
+    up_there = NAPE * smooth(.1, -.35, np.cos(np.radians(a)))
+    high = base + t * (line(a) + up_there + LAP - base)
     rise = np.clip((high - base) / (line(a) - .006 - base), 0, 1)
     tube = read(foot, a.ravel()).reshape(a.shape) * (1 - rise) ** lean + wide * (1 - (1 - rise) ** lean)
+    # Its form is the painted one, from the front and from the side, as far as the head lets it.
+    real = high - TILT * np.cos(np.radians(a)) * tube
+    yn = np.clip(rows.row("trunk", real), rows.fig.marks["chin"] + max(30, .62 * (rows.fig.marks["pit"] - rows.fig.marks["chin"])), None)
+    half = rows.wide("all", yn.ravel())[0].reshape(a.shape)
+    back_, fore_, *_ = rows.depth(np.minimum(real, flat_line(a) + up_there))
+    r_ = np.radians(a)
+    px, pz = half * np.sin(r_), (back_ + fore_) / 2 - z - (back_ - fore_) / 2 * np.cos(r_)
+    painted = np.hypot(px, pz)
+    k_ = smooth(0, .22, rise)
+    tube = tube * (1 - k_) + painted * k_
+    # Never outside the head it goes into: that is as wide as the middle one of the five there, all round.
+    skull = np.full(a.shape, 9.)
+    for i_ in range(rows_):
+        for j_ in range(round_ + 1):
+            h_, t_ = max(real[i_, j_], flat_line(a[i_, j_]) + .004), a[i_, j_]
+            if real[i_, j_] < flat_line(t_) - .07:
+                continue
+            seen = []
+            for al, tu, re, _ in heads:
+                q_ = (abs(al - h_) < .010) & (abs((tu - t_ + 180) % 360 - 180) < 9) & (re > wide * .5)
+                if q_.sum() > 3:
+                    seen.append(np.percentile(re[q_], 80))
+            if seen:
+                skull[i_, j_] = np.median(seen) * .965 + max(h_ - real[i_, j_], 0) * .9
+    skull = ndimage.minimum_filter(skull, (1, 3), mode="nearest")
+    tube = np.minimum(tube, skull)
+    tube = np.concatenate([tube[:2], ndimage.gaussian_filter(tube, (.8, 1.2), mode=("nearest", "wrap"))[2:]])
     # Inside the head it draws together, out of sight.
-    tube = tube * (1 - .16 * smooth(0, LAP, high - line(a)))
+    tube = tube * (1 - .16 * smooth(0, LAP, high - line(a) - up_there))
     r_ = np.radians(a)
     neck = np.stack([x - np.sin(r_) * tube, high, z - np.cos(r_) * tube], -1).reshape(-1, 3)
     if abs(((around(neck, at, up, side)[1] - a.ravel() + 180) % 360) - 180).max() > 1:
@@ -745,17 +820,59 @@ def throat(body, p, tris, corner, new):
     quads = np.concatenate([np.stack([i, i + 1, i + round_ + 2], 1), np.stack([i, i + round_ + 2, i + round_ + 1], 1)])
     flat = np.stack([a.ravel() / 360 * 2 * np.pi * wide, high.ravel()], 1)
     foot_ = cKDTree(p[k]).query(neck[:round_ + 1])[1]
+    # Both sides of the join are evened out together, as one surface: how far out it is by height and direction.
+    cloud = np.concatenate([thick(p, tris, 8), thick(neck, quads, 8)])
+    along, turn, reach, _ = around(cloud, at, up, side)
+    hs, ws = base + np.arange(-14, 13) * .008, np.arange(48) * 7.5 - 180
+    grid = np.full((len(hs), 48), np.nan)
+    i = np.round((along - hs[0]) / .008).astype(int)
+    j = np.round((turn + 180) / 7.5).astype(int) % 48
+    ok = (i >= 0) & (i < len(hs)) & (reach < max(wide * 3.4, .21))
+    for a_ in range(len(hs)):
+        for b_ in range(48):
+            q = ok & (i == a_) & (j == b_)
+            if q.any():
+                grid[a_, b_] = np.median(reach[q])
+    hole = np.isnan(grid)
+    grid = grid[tuple(ndimage.distance_transform_edt(hole, return_distances=False, return_indices=True))]
+    even = ndimage.gaussian_filter(grid, (2.6, 1.2), mode=("nearest", "wrap"))
+
+    def evened(q):
+        along, turn, reach, out = around(q, at, up, side)
+        want = ndimage.map_coordinates(even, [(along - hs[0]) / .008, ((turn + 180) / 7.5) % 48], order=1, mode="grid-wrap")
+        w_ = smooth(.085, .045, abs(along - base)) * smooth(max(wide * 3.2, .20), max(wide * 2.2, .15), reach)
+        return q + out / np.maximum(reach, 1e-6)[:, None] * ((want - reach) * w_)[:, None]
+    p, neck = evened(p), evened(neck)
+    # What of the shoulders was cut level there is let down again.
+    near, many = ring(tris, len(p))
+    soft = smooth(.075, .03, abs(p[:, 1] - base)) * ~k * (np.hypot(p[:, 0] - x, p[:, 2] - z) < .33)
+    for _ in range(18):
+        p = p + (.5 * soft)[:, None] * ((near @ p) / many - p)
+    # No corners on the shoulders.
+    r_ = np.hypot(p[:, 0] - x, p[:, 2] - z)
+    soft = smooth(base - .11, base - .05, p[:, 1]) * smooth(wide * 1.7, wide * 2.4, r_) * ~k
+    for _ in range(26):
+        p = p + (.5 * soft)[:, None] * ((near @ p) / many - p)
+    neck[:round_ + 1] = neck[round_ + 1:2 * round_ + 2]
+    # And meet exactly.
+    ring_ = np.nonzero(k)[0]
+    _, a_, r_, _ = around(neck[:round_ + 1], at, up, side)
+    _, b_, far, out = around(p[ring_], at, up, side)
+    o = np.argsort(a_)
+    p[ring_] += out / np.maximum(far, 1e-6)[:, None] * (np.interp(b_, a_[o], r_[o], period=360) - far)[:, None]
     tube = neck, quads, flat, np.nonzero(k)[0][np.tile(foot_, rows_)], rise.ravel(), a.ravel()
     own = np.full(24, wide)
-    shifts, reaches = [], []
-    for along, a, r, _ in heads:
-        k = (along < line(a) + .004) & (along > line(a) - .024) & (r < wide * 1.35) & (r > wide * .45)
-        ring_ = ndimage.gaussian_filter1d(ringed(a[k], r[k], part=60), 1, mode="wrap")
-        reaches.append(np.round(ring_ / size(body), 4).tolist())
-        shifts.append(np.round((ring_ - .0022 - own) / size(body), 4).tolist())
+    # How far out it is where the face ends, for under.gd to tuck what is left of the face's own neck in.
+    along, turn, reach, _ = around(thick(neck, quads, 8), at, up, side)
+    k = abs(along - line(turn)) < .012
+    first = neck[:round_ + 1] - [x, 0, z]
+    neck[:round_ + 1] = first * [.94, 1, .94] + [x, -.016, z]
+    p[:, 1] += TILT * (p[:, 2] - z)
+    neck[:, 1] += TILT * (neck[:, 2] - z)
+    ring_ = np.round(ringed(turn[k], reach[k], top=False) / size(body), 4).tolist()
     OUT.mkdir(exist_ok=True)
     k = size(body)
-    (OUT / (body + ".json")).write_text(json.dumps({"x": round(x / k, 4), "z": round(z / k, 4), "wide": round(wide / k, 4), "level": round(level / k, 4), "slope": round(slope / k, 4), "size": round(1 / k, 4), "faces": shifts, "reach": reaches}, separators=(",", ":")) + "\n")
+    (OUT / (body + ".json")).write_text(json.dumps({"x": round(x / k, 4), "z": round(z / k, 4), "wide": round(wide / k, 4), "level": round(level / k, 4), "slope": round(slope / k, 4), "size": round(1 / k, 4), "nape": round(NAPE / k, 4), "reach": ring_}, separators=(",", ":")) + "\n")
     return p, tris, corner, tube
 
 
@@ -796,46 +913,33 @@ def paint(body, spec, p, n, tris, uv, rest, layer, spots, others, rows):
     m = m[near[0], near[1]].astype(np.float32)
     at, way, lay = m[..., :3], m[..., 3:6], np.round(m[..., 6])
     tone = np.array(spec["skin"]) * 255
-    look, light = [], []
-    for i, r in enumerate(others):
-        f = r.fig
-        lab = cv2.cvtColor((f.picture / 255).astype(np.float32), cv2.COLOR_RGB2LAB)
-        # What counts as skin: the paint of the belly and the thighs says how light and how warm.
-        k = f.marks
-        both = []
-        for v, view in enumerate(("front", "back")):
-            mid = int(f.views[view]["mid"])
-            patch = f.picture[k["waist"] - 22:k["waist"] - 8, mid - 22:mid + 22].reshape(-1, 3)
-            gain = tone / np.median(patch, 0)
-            x, y = m[..., 7 + 4 * i + 2 * v], m[..., 8 + 4 * i + 2 * v]
-            both.append((cv2.remap(f.picture.astype(np.float32), x, y, cv2.INTER_CUBIC), gain))
-        look.append(both)
+    f, k = rows.fig, rows.fig.marks
+    picture = cv2.GaussianBlur(f.picture.astype(np.float32), (0, 0), 1.0)
     front = smooth(-.30, .30, -way[..., 2] + .5 * np.maximum(way[..., 1], 0))[..., None]
     skin = []
     for v, view in enumerate(("front", "back")):
-        raw, gain = look[0][v]
+        # What counts as skin: the paint above the waistband says how light and how warm.
+        mid = int(f.views[view]["mid"])
+        patch = f.picture[k["pit"] + 60:f.views[view]["band"] - 20, mid - 90:mid + 90].reshape(-1, 3)
+        patch = patch[pale(patch) < .05]
+        raw = cv2.remap(picture, m[..., 7 + 2 * v], m[..., 8 + 2 * v], cv2.INTER_CUBIC)
         linen = pale(raw)[..., None] * (lay == 0)[..., None]
-        x, y = m[..., 7 + 2 * v], m[..., 8 + 2 * v]
-        out = raw * gain
-        for q in spec.get("hide", []):
-            if q[0] != view:
-                continue
-            mid = rows.fig.views[view]["mid"] + q[3]
-            if q[-1] == "aside":
-                beside = x + np.where(x < mid, -1, 1) * (q[4] + 8)
-                other, g = cv2.remap(rows.fig.picture.astype(np.float32), beside.astype(np.float32), y, cv2.INTER_CUBIC), gain
-            else:
-                i = 1 + list(dict.fromkeys(h[-1] for h in spec["hide"] if h[-1] != "aside")).index(q[-1])
-                other, g = look[i][v]
-            cover = smooth(q[1] - 1, q[1], y) * smooth(q[2] + 5, q[2] - 5, y) * smooth(q[4] + 5, q[4] - 5, abs(x - mid))
-            cover = cover[..., None]
-            out = out * (1 - cover) + other * g * cover
-            raw = raw * (1 - cover) + other * cover
-            linen = linen * (1 - cover) + pale(other)[..., None] * cover
-        skin.append((out, raw, linen))
+        skin.append((raw * tone / np.median(patch, 0), raw, linen))
     bare = skin[0][0] * front + skin[1][0] * (1 - front)
     raw = skin[0][1] * front + skin[1][1] * (1 - front)
     linen = skin[0][2] * front + skin[1][2] * (1 - front)
+    # The neck and the outside of the legs from the side, where the others only graze them.
+    back_, fore_, left_, right_, y = rows.depth(at[..., 1])
+    x = left_ + (back_ - at[..., 2]) / np.maximum(back_ - fore_, .01) * (right_ - left_)
+    x = np.clip(x, left_ + 7, right_ - 7)
+    outer = smooth(.45, .85, way[..., 0] * np.sign(at[..., 0])) * (lay == 0)
+    there = smooth(k["hem"] + 25, k["hem"] + 60, y) * smooth(k["ankle"] - 10, k["ankle"] - 60, y) + smooth(k["pit"] - 5, k["pit"] - 40, y)
+    aside = cv2.remap(picture, x.astype(np.float32), y.astype(np.float32), cv2.INTER_CUBIC)
+    tint = tone / np.median(f.picture[k["knee"] + 60:k["ankle"] - 120][:, int(f.side[k["knee"] + 100].mean()) - 25:int(f.side[k["knee"] + 100].mean()) + 25].reshape(-1, 3), 0)
+    share = (outer * there)[..., None]
+    bare = bare * (1 - share) + aside * tint * share
+    raw = raw * (1 - share) + aside * share
+    linen = linen * (1 - share)
     linen = np.where((lay == 1)[..., None], 1, linen)
     bare = bare * (1 - linen) + raw * linen
     bare = np.where((lay == 0)[..., None], bare * (1 + (shade(body, at) - 1) * (1 - linen)), bare)
@@ -870,8 +974,8 @@ def paint(body, spec, p, n, tris, uv, rest, layer, spots, others, rows):
     seen[..., 1] = (255 * (1 - linen[..., 0]) * (lay == 0)).clip(0, 255).astype(np.uint8)
     cv2.imwrite(str(OUT / (body + "_look.png")), seen, [cv2.IMWRITE_PNG_COMPRESSION, 9])
     # What is painted lighter stands out a little.
-    high = ndimage.gaussian_filter(out.mean(-1), 1.2) - ndimage.gaussian_filter(out.mean(-1), 14)
-    high = high * np.where(lay == 0, .03, .05)
+    high = ndimage.gaussian_filter(out.mean(-1), 1.8) - ndimage.gaussian_filter(out.mean(-1), 14)
+    high = high * np.where(lay == 0, .010, .03)
     gx, gy = cv2.Sobel(high, cv2.CV_64F, 1, 0) / 2, cv2.Sobel(high, cv2.CV_64F, 0, 1) / 2
     v = np.stack([-gx, gy, np.ones_like(gx)], -1)
     v /= np.linalg.norm(v, axis=-1, keepdims=True)
