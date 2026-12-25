@@ -151,7 +151,7 @@ func dial(ip: String):
 	multiplayer.multiplayer_peer = peer
 	if phase!="lost":
 		phase = "connecting"
-	timeout = 10
+	timeout = 5 if door else 10
 
 func cancel():
 	close_peer()
@@ -224,6 +224,9 @@ func on_connected():
 	retry_in = 0
 
 func on_failed():
+	if phase=="lost" and door:
+		door = 0
+		return dial(dial_ip)
 	if phase=="lost":
 		retry_in = 2
 		return
@@ -623,7 +626,12 @@ func _physics_process(dt):
 	if timeout>0:
 		timeout -= dt
 		if timeout<=0:
-			if phase in ["world"]:
+			if door and phase in ["connecting","lost"]:
+				# The way to the door we were shown is shut. The first one it is.
+				door = 0
+				close_peer()
+				dial(dial_ip)
+			elif phase in ["world"]:
 				lose()
 			elif phase=="lost":
 				retry_in = 1

@@ -69,6 +69,6 @@ for c in $clients; do wait "$c" || status=1; done
 touch "$XDG_DATA_HOME/stop"
 wait "$server" || true
 grep -hE "Share|Heard|themselves|ERROR" "$XDG_DATA_HOME"/part*.log | sort | uniq -c | sort -rn | sed "s/^ *1 //" | head -20 || true
-if grep -E "SCRIPT ERROR|FAIL" "$XDG_DATA_HOME"/*.log; then status=1; fi
+if grep -hE "SCRIPT ERROR|FAIL" "$XDG_DATA_HOME"/*.log >"$XDG_DATA_HOME/wrong"; then sort "$XDG_DATA_HOME/wrong" | uniq -c | sort -rn | head -10; status=1; fi
 echo "Logs in $XDG_DATA_HOME"
 exit $status

@@ -2718,3 +2718,59 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **What the land holds,** by reckoning: 26 km² and some 5,200 creatures. A hundred people in parties of four or five have about 1.2 km² to a party, with the next one some 500 m off. The world is large enough for 100. It is too large for ten.
 
 **Needs the Mac.** That nothing feels different, alone and on your own server.
+
+## Room for many hundreds
+
+**On the branch `claude/many-hundreds`.** Linux, Godot 4.7.2, 25 December 2026, a cloud computer with four 2.1 GHz Xeon cores whose speed swings by up to half.
+
+**An exported server with real encrypted clients on the same computer.** They steer 60 times a second. `mixed` is three in ten in town, half of them walking, and the rest in parties of five who hunt, heal each other, fall and come back. `crowd` is everybody in one square, half of them walking. A step may take 16.7 ms.
+
+| People | Where | A step | Steps a second, of 60 | Cut off |
+| ---: | --- | ---: | ---: | ---: |
+| 100 | mixed | 11.7 ms | 60 | 0 |
+| 140 | mixed | 15.6 ms | 59 | 0 |
+| 150 | mixed | 17.3 ms | 56 | 0 |
+| 200 | mixed | 21.3 ms | 47 | 0 |
+| 300 | mixed | 35.3 ms | 28 | 0 |
+| 100 | one crowd | 7.9 ms | 60 | 0 |
+| 200 | one crowd | 17.0 ms | 57 | 0 |
+| 400 | one crowd | 59.1 ms | 17 | 12 |
+
+- **It holds about 140 spread about, or close to 200 in one crowd, at full speed on this core.** With 0.76.1 100 people got 40 steps of 60 here, and those bots only walked.
+- **Slowed down it holds 300** at half speed. Everything goes slower, for everybody, and nobody is cut off. With 400 it ran at a third, the test computer had nothing left to give, and 12 of them lost their connection.
+- **The limit is one core,** and on it the world itself. With 300 people three quarters of a step are walking, creatures and fights, a sixth is writing down what everybody is to be told, and a tenth is taking in where they steer. The network has cores of its own and is a third busy.
+- **It would be more without the bots beside it.** They take two of the four cores. A server alone, with the same people in it and nobody connected, did its step 15 to 25% quicker.
+- **More cores in one world don't help, more worlds do.** Four threads made looking up who is near slower. Three worlds of 100 side by side, each a program of its own, took 13 to 15 ms a step, and one alone 13 to 14 (`tests/weigh.gd`, no network).
+- **Not measured: a faster computer.** The step is work for one core, so one that is twice as fast should hold about twice as many, some 300 at full speed. A present-day desktop or an M1 is likely to be about that much faster than this one, but nobody has tried. A thousand is out of reach for one server as the game is written.
+
+**What each hears:** 5 kB a second spread about and 15 to 24 kB in a crowd. It was 27 and 205. **Memory:** 400 to 475 MB.
+
+`sh tools/throng.sh many=200 way=mixed` measures it, `PACKAGE=` an exported server. `sh tools/weigh.sh many=100` has no network and no clients, and shows which functions the time goes to.
+
+**The same play.** Old and new were run side by side from the same seeds in six scenes (hunts, falls and raisings, a crowd, snow) with 50 to 70 people for 400 to 900 steps. Everything that is saved and everything in the full picture was the same to the last byte. One thing was put back for that comparison: what is done once a second for each traveller (mud, rain on a torch, the ice) is no longer done for all of them on the same step.
+
+**A player's own game,** the real client with nothing drawn, on the same slow core:
+
+| Others about | Its step before | Now |
+| ---: | ---: | ---: |
+| 12 | 5.9 ms | 5.4 ms |
+| 49 | 21.0 ms | 11.0 ms |
+| 99 | 49.7 ms | 12.9 ms |
+
+- **When fifty arrive at once** the longest step was 0.52 s and is 0.08 s. They appear within a second or two, the nearest first.
+- **To draw,** 60 others in view ask for 1,139 draw calls where it was 1,404, and 2.9 million triangles. With nobody there it is 227 and 0.4 million. Every figure has some 20,000 triangles, seen at 50 pixels. A coarser figure for the distance is the next thing to make, if the Mac needs it.
+- `tests/company.gd` measures the first and `tests/crowd_views.gd` the second, with pictures.
+
+![Sixty others in the square](art/online/crowd60.jpg)
+
+**What a player could notice, if they look for it.** In a big crowd, those further off are a little further behind, and their capes are stiff. A calm animal thinks 20 times a second and not 60 while the server is short of time. Nothing else.
+
+**Signing in.** A password takes 1.1 s to check here when nothing else runs and up to 3 s when it is busy. This server checks two at a time, and a computer with eight cores six. So three hundred people after an update need some minutes, and are asked to try again meanwhile.
+
+**Tests.** 0 failures in the seven gameplay suites and in accounts, sharing, select, care, raising, wire, delivery, draw, chunking, teachers, creatures, hive, hive_fights, tempers, danger, wild, coach, giving, kindling, crowd, forge, fishing, felling, archery, balance, blows, ember, folk, guise, hair, moonlight, voyage, weather, wisp, workshop and thirty more. `shared.sh`, `online.sh`, `life.sh`, `coach.sh`, `wisp.sh`, `hands.sh`, `chest.sh`, `rocks.sh` and `ember.sh` passed. New: `plots` (648,000 steps with and without what is remembered of the ground end in the same places), `picture` (what a client makes of it against the whole picture, 151,000 checks, with lost messages and a crowd of 400), `scribe` (saving on a thread) and `company`.
+
+**Fail with and without this work,** with the same words and numbers where there are any: one check in `crossings` (the North Wood lets two of three through), `leaks` (12 objects after a hundred joins, 14 now), `system` (Z is not on the Keys page), and `relief`, `walls`, `west` and `swift`, which test the land as it was before the tiles. `hands` allows 0.3 ms a step for a busy work and takes 0.33 to 0.35, old and new alike, when this computer is slow.
+
+**Not run,** because they need a screen or arguments: `characters`, `common`, `roles` and `purse`. `respawn` says nothing within five minutes, on `main` either.
+
+**Needs the Mac.** Whether the game with 30, 60 and 100 others runs smoothly, and how they look: double-click **Crowd Kettlewick.command**. `sh tools/throng.sh` needs Linux.

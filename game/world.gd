@@ -216,6 +216,15 @@ class Guest:
 				if pending.size()>MAX_PENDING:
 					pending.erase(oldest())
 
+	# What creatures go by, once everybody has moved.
+	func note():
+		var m = fight.motion
+		var player = fight.player
+		at = m.point
+		up = m.storey==0 and player.health>0
+		taunt = player.taunt
+		challenge = player.challenge
+
 	# As hands.gd know, for whom it knows already.
 	func show_hand():
 		var h := hand
@@ -913,6 +922,12 @@ func advance(s,dt:=DT):
 	if s.health<=0:
 		habitat.advance_respawn(s,dt)
 		return
+	if gathered!=tick:
+		# Outside a step (tests), nobody has been looked at yet.
+		challengers = 0
+		for g: Guest in people.values():
+			g.note()
+			challengers += int(g.taunt>0)
 	# Each creature attends to one traveller at a time: the one it is already
 	# after while it keeps after them, else the nearest it heeds.
 	var nearest := INF
@@ -921,7 +936,7 @@ func advance(s,dt:=DT):
 	# Only people within SLEEP count here, and those are all in this list.
 	var here: Vector2 = s.point
 	var horizon: float = s.horizon()
-	var about: Array = heeded.at(here)
+	var about: Array = round_about(here)
 	for g: Guest in about:
 		if not g.up:
 			continue
@@ -1219,14 +1234,8 @@ func step():
 	var eyes := []
 	challengers = 0
 	for g: Guest in everybody:
-		var f = g.fight
-		var m = f.motion
-		var player = f.player
-		var p: Vector2 = m.point
-		g.at = p
-		g.up = m.storey==0 and player.health>0
-		g.taunt = player.taunt
-		g.challenge = player.challenge
+		g.note()
+		var p := g.at
 		if g.taunt>0:
 			challengers += 1
 		eyes.append(p)

@@ -23,8 +23,9 @@ const Doors = preload("res://server/doors.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 const TOKEN_HOURS := 12
 const GATE_MINUTES := 15
-const MAX_JOBS := 2
-const MAX_QUEUE := 16
+const MOST_JOBS := 6            # passwords being checked at once, on a computer with cores to spare
+const MAX_QUEUE := 64
+const PATIENCE := 20000         # ms anybody may have to wait for their turn: the gate closes at 30 s (door.gd)
 const MAX_GATE_MESSAGES := 6    # hello plus a few sign-in attempts per connection
 const FRIEND_GAP := 30          # ticks between changes to a friends list, each of which is saved
 const RETURN_TICKS := 3600      # back within a minute: friends are not told again
@@ -406,8 +407,13 @@ func digest(text: String) -> String:
 
 # ---------------------------------------------------------------- hashing
 
+# A core each, and always one for the world and one for the doors.
+var at_once := clampi(OS.get_processor_count()-2,1,MOST_JOBS)
+var takes := 1500.0          # ms for one, as it has been lately
+
 func queue_job(peer: int,kind: String,data: Dictionary):
-	if queue.size()>=MAX_QUEUE:
+	# Nobody is left waiting for a turn that would come too late.
+	if queue.size()>=clampi(int(PATIENCE*at_once/takes),4,MAX_QUEUE):
 		return deny(peer,"busy","The server is busy. Try again in a moment.")
 	gates[peer].busy = true
 	data.peer = peer
@@ -417,7 +423,7 @@ func queue_job(peer: int,kind: String,data: Dictionary):
 # Each worker reads only its own copied arguments and writes only its own
 # result array, which the main thread reads after the task completes.
 func pump_jobs():
-	while queue and jobs.size()<MAX_JOBS:
+	while queue and jobs.size()<at_once:
 		var job: Dictionary = queue.pop_front()
 		if job.peer!=0 and not gates.has(job.peer):
 			continue
@@ -428,7 +434,9 @@ func pump_jobs():
 		job.salt = salt
 		job.iterations = rounds
 		job.out = out
-		job.task = WorkerThreadPool.add_task(func(): out[0] = Vault.derive(password,salt,rounds))
+		job.began = Time.get_ticks_msec()
+		# As a pressing matter, or Godot does only a third as many at once as it has cores.
+		job.task = WorkerThreadPool.add_task(func(): out[0] = Vault.derive(password,salt,rounds),true)
 		jobs.append(job)
 	var done := []
 	for job in jobs:
@@ -437,6 +445,7 @@ func pump_jobs():
 	for job in done:
 		WorkerThreadPool.wait_for_task_completion(job.task)
 		jobs.erase(job)
+		takes = lerpf(takes,maxf(1.0,Time.get_ticks_msec()-job.began),.3)
 		job.result = job.out[0]
 		finish_job(job)
 

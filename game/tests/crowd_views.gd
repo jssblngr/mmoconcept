@@ -1,5 +1,5 @@
 # A crowd of other travellers in the square, as a player sees it: pictures, and how
-# much there is to draw and to work out.
+# much there is to draw. With "stay many=60" the window stays open to walk about in.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -a godot --audio-driver Dummy --resolution 1280x720 -s tests/crowd_views.gd -- out=/tmp/views
 # Frame rates of software drawing say nothing about a Mac. The counts do.
 extends SceneTree
@@ -36,31 +36,58 @@ func row_of(i: int,at: Vector2,facing: Vector2) -> Array:
 		"Healer" if healer else "Fighter",healer,100.0,false,0,0.0,"","","",false,faces[i%faces.size()][0],0,"","",
 		false,-1.0,0,[],false,faces[i%faces.size()][1],false,[],0,0,false]
 
+func gather(count: int,middle: Vector2):
+	while others.size()<count:
+		var i := others.size()
+		var at: Vector2 = scene.motion.resume(middle+Vector2.from_angle(i*2.4)*(1.6+1.05*sqrt(i+1)))
+		var actor = Companion.new()
+		scene.add_child(actor)
+		actor.setup("Bot%d" % i,row_of(i,at,Vector2.from_angle(i)))
+		actor.set_meta("at",at)
+		others.append(actor)
+
+# Every other one walks round and round, as fast as people walk.
+func walk(t: int,tick: int,from: Vector2):
+	if t%Shared.LOOK==0:
+		Shared.look_about(others,from)
+	for i in others.size():
+		if t%3==0:
+			var wide := .7+i%5*.5
+			var turn: float = t*DT*3.2/wide+i
+			others[i].receive(row_of(i,others[i].get_meta("at")+(Vector2.from_angle(turn)*wide if i%2 else Vector2.ZERO),Vector2.from_angle(turn+PI/2 if i%2 else float(i))),tick)
+		others[i].animate(scene,DT)
+
+# For whoever wants to walk among them (Crowd Kettlewick.command): until the window
+# is closed, with the frame rate on the screen as with F3. Nothing is saved.
+var staying := false
+var steps := -1
+func _physics_process(_dt: float):
+	if staying:
+		steps += 1
+		walk(steps,1000000+steps,scene.motion.point)
+	return false
+
 func run():
 	scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
 	for i in 20:
 		await process_frame
-	scene.set_physics_process(false)
 	var middle: Vector2 = scene.motion.point
+	if "stay" in OS.get_cmdline_user_args():
+		gather(counts[-1],middle)
+		scene.debug = true
+		staying = true
+		if out:
+			for i in 12:
+				await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png(out+"/stay.png")
+			quit()
+		return
+	scene.set_physics_process(false)
 	for count in counts:
-		while others.size()<count:
-			var i := others.size()
-			var ring := 1+int(sqrt(i/3.0))
-			var at: Vector2 = middle+Vector2.from_angle(i*2.4)*(1.6+1.05*sqrt(i+1))
-			var actor = Companion.new()
-			scene.add_child(actor)
-			actor.setup("Bot%d" % i,row_of(i,at,Vector2.from_angle(i)))
-			actor.set_meta("at",at)
-			others.append(actor)
+		gather(count,middle)
 		for t in 40:
-			if t%Shared.LOOK==0:
-				Shared.look_about(others,middle)
-			for i in others.size():
-				if t%3==0:
-					var at: Vector2 = others[i].get_meta("at")
-					others[i].receive(row_of(i,at+(Vector2.from_angle(t*.05+i)*.7 if i%2 else Vector2.ZERO),Vector2.from_angle(t*.05+i+PI/2 if i%2 else float(i))),count*1000+t)
-				others[i].animate(scene,DT)
+			walk(t,count*1000+t,middle)
 			if t>34:
 				await RenderingServer.frame_post_draw
 		var seen: int = others.filter(func(o): return o.visible and scene.camera.is_position_in_frustum(o.position+Vector3.UP)).size()

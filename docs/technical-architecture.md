@@ -31,7 +31,7 @@ flowchart LR
 | Shared rules | encounter, motion, care, services, wardrobe, archive, world, landscape and residents | Client prediction, solo play and server authority |
 | Protocol | [protocol.gd](../game/protocol.gd): version, message kinds, channels, size limits, packed snapshot and steering codecs, UTF-8 and JSON validation | Both ends |
 | Client | [shared.gd](../game/shared.gd) connection and presentation, [prediction](../game/prediction.gd), [companion](../game/companion.gd), [gate](../game/client/gate.gd) sign-in screens, [roster](../game/client/roster.gd) players and friends page, [profile](../game/client/profile.gd) remembered server and pinned identity | Player computers |
-| Server | [host.gd](../game/server/host.gd) connections and authentication, [sharing](../game/server/sharing.gd), world loop | Headless, no display needed |
+| Server | [host.gd](../game/server/host.gd) authentication and the loop, [doors](../game/server/doors.gd) the network on threads of its own, [picture](../game/picture.gd) what each is told, [scribe](../game/server/scribe.gd) saving on a thread, [sharing](../game/server/sharing.gd) | Headless, no display needed |
 | Storage | [vault.gd](../game/server/vault.gd) accounts, ownership, invitations, lock, backups, import. Character archives reuse [archive.gd](../game/archive.gd). | Server |
 | Administration | [admin.gd](../game/server/admin.gd) commands, [tool.gd](../game/server/tool.gd) admin tool, [settings.gd](../game/server/settings.gd) server.cfg and identity | Server machine only, never over the network |
 
@@ -849,3 +849,24 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 **To try it,** solo only: **Shift+K** makes the next creature with a name leave its part, and holds all of them at one Health until then. **F9** has a stop in Old Marrow's country.
 
 **Not on the wire.** What somebody wears at the neck is told to nobody else, since no body can show it yet. `put_row` in [protocol.gd](../game/protocol.gd) has one free bit left, the highest of the boots byte, which could say that one more byte follows.
+
+## Many hundreds
+
+*On its branch, not on `main`. [What it holds](playtesting.md#room-for-many-hundreds), [what each player receives, doors and saving](multiplayer.md#what-each-player-receives), [choices](decisions.md#25-december--many-hundreds).*
+
+**The step visits nobody for nothing.** `World.Guest` keeps in fields of its own what a step finds out early about each traveller: where they are, whether they have a creature before them, heal or rest. The loops after that skip whoever has nothing to do with them. In GDScript a class's own fields are many times quicker than going through another object, which is why `walk`, `told_to` and `note` are methods of `Guest`.
+
+**Who is near** comes from three lists kept from step to step ([vicinity.gd](../game/vicinity.gd)): `elbows` for bodies in the way, `hands` for blows, bites and healing, and `heeded` for creatures. They change only when somebody crosses into another square.
+
+**What the ground is** is remembered in plots of 4 m ([motion.gd](../game/motion.gd) `plots`): whether there is anything to push against, water, a doorway, a hidden way, a gate, a house or a bridge. On plain ground a step is a few sums. What moves (residents, works, snow) is never remembered, only asked.
+
+**A crowd on a player's own computer** ([companion.gd](../game/companion.gd) `lively`, [shared.gd](../game/shared.gd) `look_about`). With more than twelve others about, the nearest twelve and whoever is selected are shown in full. The others glide on every step, are posed every second or third, and not at all where the camera doesn't look. New figures are made for at most 6 ms of a step, the nearest first.
+
+**When you add something:**
+
+- Never go through everybody for each of everybody. Ask `hands.at(p)` or `heeded.at(p)`.
+- What each does every so often, let them do on steps of their own: `(tick+g.number)%N==0`.
+- What others should see of somebody goes into `person_row` or `look_of` in picture.gd, and what they see of themselves into `own_row`, beside `put_row` in protocol.gd. `tests/picture.gd` holds the two against each other.
+- `compose` in picture.gd runs on a door's thread. It may read the board and its letter, and nothing of the world.
+- If authored ground can change while the server runs, call `look_again` in motion.gd for its chunk.
+- `sh tools/weigh.sh many=100` before and after shows what it costs. `trace=` with the same seed shows whether play is still the same to the last byte.

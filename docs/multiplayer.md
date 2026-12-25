@@ -12,6 +12,7 @@ One headless server holds the world. Players sign in with accounts and own their
 | Two windows on one Mac | Double-click Kettlewick.command. A development server on 127.0.0.1 with Mara and Thorn signed in automatically. |
 | The real server from source | Host Kettlewick.command. The Terminal window is the admin console. |
 | A client from source | Join Kettlewick.command, which opens at the sign-in gate |
+| To see how a crowd runs | Crowd Kettlewick.command: one window with others who aren't real, no server, nothing kept |
 | Friends over the internet | The packaged server on a VPS or an always-on computer, and the packaged clients. See the [host guide](host-guide.md). |
 
 Manual commands from game/ after import:
@@ -38,9 +39,9 @@ On a Mac, user:// is `~/Library/Application Support/Godot/app_userdata/The Clear
 
 ## Connecting
 
-1. **Transport.** ENet over DTLS on UDP 32732. The server has a self-signed certificate in world-data/identity/. A client built with the host's connect.cfg trusts only that certificate. Without one, the client pins the certificate it first sees, like SSH, and refuses a later change. Plain UDP is refused.
+1. **Transport.** ENet over DTLS on UDP 32732, and on the ports after it when there are more [doors](#doors). The server has a self-signed certificate in world-data/identity/. A client built with the host's connect.cfg trusts only that certificate. Without one, the client pins the certificate it first sees, like SSH, and refuses a later change. Plain UDP is refused.
 2. **Hello.** The first message carries the protocol number and game version. A mismatch gets a plain-language "ask your host for the matching download". The welcome reply carries the server's name, message of the day and registration mode, never private data.
-3. **Sign-in** happens inside Godot's SceneMultiplayer authentication. No game message is accepted until it completes. The options are login, register (with an invitation unless the host opened registration), recover (with a host-issued code) and resume (a 12-hour token held in memory, used for quiet reconnects). Passwords use PBKDF2-HMAC-SHA256 with a 16-byte salt and 600,000 rounds, hashed on worker threads. Unknown accounts take the same time as wrong passwords and get the same message. Five failures lock an account for up to 15 minutes. Each address gets 8 attempts a minute, with a global cap. IPv6 addresses share a limit per /64.
+3. **Sign-in** happens inside Godot's SceneMultiplayer authentication. No game message is accepted until it completes. The options are login, register (with an invitation unless the host opened registration), recover (with a host-issued code) and resume (a 12-hour token held in memory, used for quiet reconnects). Passwords use PBKDF2-HMAC-SHA256 with a 16-byte salt and 600,000 rounds, hashed on worker threads: as many at once as there are cores beyond two, one at least and six at most. Whoever could not have their turn within 20 seconds is asked to try again in a moment. Unknown accounts take the same time as wrong passwords and get the same message. Five failures lock an account for up to 15 minutes. Each address gets 8 attempts a minute, with a global cap. IPv6 addresses share a limit per /64.
 4. **Characters.** The account sees only its own travelers. Names are unique across the server regardless of case, and residents' names are reserved. Entering checks ownership against the account id stored inside the archive.
 5. **One place at a time.** A second sign-in to the same account closes the first with "You signed in from another place". The new session takes over the same body, so nothing is duplicated.
 
@@ -48,23 +49,42 @@ The client reconnects quietly after a short loss using its resume token. A serve
 
 ## Authority and limits
 
-Every client message is untrusted. Steering is a fixed 14-byte packet: a sequence number and a finite heading no longer than one. Commands are short JSON arrays with at most six plain values. The server spends a per-session budget on both, refilled by the clock, so a server that runs slow doesn't take honest players for a flood. Repeated floods end the session. Authentication messages are limited per connection, must be valid UTF-8 and stay under 2 KB. A refused connection is dropped within half a second, and further messages cannot delay that.
+Every client message is untrusted. Steering is a small fixed packet: a sequence number, a finite heading no longer than one, and the bow. Commands are short JSON arrays with at most six plain values. The server spends a per-session budget on both, refilled by the clock, so a server that runs slow doesn't take honest players for a flood. Repeated floods end the session. Authentication messages are limited per connection, must be valid UTF-8 and stay under 2 KB. A refused connection is dropped within half a second, and further messages cannot delay that.
 
 Movement, contact, damage, Balance, care, raising, possessions, purchases, clothing, discoveries, experience and sharing all run on the server. Clients predict only their own movement and replay it on correction (below).
 
 ## What each player receives
 
-Snapshots go out 20 times a second, built per viewer. They include travelers, creatures and drops within 50 m, packed into binary fields. A presence mask tells the client who is in range. Typical sizes are 437 bytes for two players together and about 1.1 kB for ten, one datagram each. Private ledger changes go only to their owner. The player list carries names only: no positions, Health, profession or level. Since 0.47 it also carries the account’s own friends list, to that account alone. Speech reaches 16 m.
+They are told twenty times a second of travellers, creatures, residents and what lies about within 50 m. [picture.gd](../game/picture.gd) says how, and [album.gd](../game/album.gd) is what a client makes of it. The typical message is 300 to 500 bytes, and a round is never more than two datagrams.
 
-**Said once, sent to many.** In each round of sending, a traveller, creature or resident is written down once and the same bytes go to everybody who sees them (`World.Look`, `packed` in protocol.gd). Who is near whom comes from squares on the ground ([vicinity.gd](../game/vicinity.gd)) and not from comparing everybody with everybody. The bytes are the same as before.
+- **Who somebody is** (name, body, face, clothes) is said once, reliably, and again when it changes. After that they are a number and a place, 9 bytes, with a few more while they are hurt, swinging, healing or drawing a bow.
+- **By squares of 16 m.** Whoever is in one is written down once a round, and everybody who can see it gets the same bytes. A square across the 50 m line is gone through one by one, so nobody hears of anybody further off.
+- **What has not changed** is told every fourth round, so a lost message is soon made good.
+- **When there is more to tell than fits,** those further off are told of less often. The nearest squares keep their twenty times a second longest. The client shows whoever is told of less often a little further behind, so that they still walk smoothly.
 
-**With too much to do** the server runs at most two late ticks in a row and then looks after the network again. The world goes slower and people stay connected.
+Private ledger changes go only to their owner. The player list carries names only: no positions, Health, profession or level. Since 0.47 it also carries the account’s own friends list, to that account alone. Speech reaches 16 m. Somebody who is a small light gets the whole picture in the old form, which is little.
+
+## Doors
+
+A door is a UDP port with a thread of its own ([door.gd](../game/server/door.gd)). It does the encryption, reads who steers where, and finishes writing what each of its people is told, while the world goes on. The world hands it one [board](../game/picture.gd) a round, the same for everybody, and never touches that again.
+
+- **One door for every hundred of `max_players`,** or as many as `doors` in server.cfg says. With one, everything is on the port as before.
+- **Everybody knocks at the first.** If there are more, the welcome says which one has the fewest people, and the client goes there before it signs in. If that port is shut somewhere on the way, it comes back within five seconds or so and stays at the first.
+- **Why.** Godot's encrypted socket goes through every client it has for each packet that comes in. A bare server with 400 people on one port, sixty packets a second each, could not keep up. Four ports with a hundred each took half a core together.
+- **To a client nothing is different.** It uses Godot's own SceneMultiplayer. Only the server's end is ours, and it answers in kind.
+
+## With too much to do
+
+1. Above 13.5 ms a step the server thinks less often of creatures that have nothing on their mind: twenty times a second and not sixty, which is as often as anybody is told of them. Creatures that are after somebody, or know that somebody is there, are never slowed.
+2. Past that the world runs slow for everybody and nobody is cut off. It runs at most two late steps in a row and then looks after the network again.
 
 ## Saving
 
-The [archive format](technical-architecture.md#local-persistence) is unchanged, with an owner id added. Characters checkpoint every 0.25 s while changed, not all on the same tick, and immediately on significant events. Accounts and invitations write through the same verified temporary-file, rename and fallback scheme. A write is confirmed by reading back its length before the old copy rotates, so a full disk cannot replace a good file with an empty one. A lock file stops two servers sharing one world. Backups run at start, at a clean stop and every 6 hours, and each is verified before old ones are pruned.
+The [archive format](technical-architecture.md#local-persistence) is unchanged, with an owner id added. Characters are saved every 0.25 s while changed, not all on the same step, and at once on significant events. Since the work for many hundreds they are written by a thread of its own ([scribe.gd](../game/server/scribe.gd)). The world hands it the whole traveller as they stand and goes on. If two saves of one traveller wait, only the newer is written. A clean stop, a backup, leaving and any reading back wait until the thread is done. A crash loses what was still waiting, some thousandths of a second as a rule. `status` says how many wait.
 
-**Why files and not SQLite yet.** Godot has no built-in SQLite. Adding a GDExtension brings native binaries for every platform, a new build dependency and its own upgrade path. With one server process, a few dozen accounts and per-character archives, atomic files are simpler to back up, inspect and move. They also survive crashes and reuse the tested archive migrations. SQLite becomes worthwhile when two characters must change in one transaction: trading, a shared bank, durable floor items or an audit trail. Keep vault.gd the only storage interface so that switch stays contained.
+Accounts and invitations write through the same verified temporary-file, rename and fallback scheme. A write is confirmed by reading back its length before the old copy rotates, so a full disk cannot replace a good file with an empty one. A lock file stops two servers sharing one world. Backups run at start, at a clean stop and every 6 hours, and each is verified before old ones are pruned.
+
+**Why files and not SQLite yet.** Godot has no built-in SQLite. Adding a GDExtension brings native binaries for every platform, a new build dependency and its own upgrade path. With one server process, some accounts and per-character archives, atomic files are simpler to back up, inspect and move. They also survive crashes and reuse the tested archive migrations. SQLite becomes worthwhile when two characters must change in one transaction: trading, a shared bank, durable floor items or an audit trail. Keep vault.gd the only storage interface so that switch stays contained.
 
 ## Sharing and rescue
 

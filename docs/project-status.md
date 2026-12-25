@@ -2,6 +2,29 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## On a branch · Many hundreds · 25 December
+
+**Not on `main`.** Branch `claude/many-hundreds`, waiting for the creator's word. Built and tested on Linux, not yet tried on a Mac. Protocol 68, archive 23 and tile check as in 0.77. It takes the next free version when it is merged, and **host and players update together.** Saves are untouched.
+
+**Creator direction.** "have it do a strong optimization run of the current game: first to prepare for exponential server load, and also for client performance if able." Several hundred on one server, or a thousand.
+
+- **One server on a slow core holds about 140 people spread about at full speed,** or 200 in one crowd, where 60 and 50 were the limit. *Bots that hunt and heal.*
+- **It holds 300 at half speed** and nobody is cut off. The world itself is the limit, on one core. A faster core holds more.
+- **A player's own game with 99 others about** does a quarter of the work it did, and no longer stops when many arrive at once.
+- **Play is the same,** checked to the last byte against 0.77 from the same seeds. What somebody could notice is said [here](playtesting.md#room-for-many-hundreds).
+- **For more than one server holds:** [a faster core, a waiting line, then the world in regions](decisions.md#if-more-come-than-one-server-holds). A proposal, nothing built.
+- **`max_players` is still 24 by default.**
+
+**Mac playtest route (about 10 minutes).**
+1. In GitHub Desktop switch to the branch `claude/many-hundreds` and let the import finish.
+2. Double-click **Crowd Kettlewick.command** and press Return for 60 others. Walk through them, zoom out and in, and read the frame rate at the top. Nobody there is real and nothing is kept.
+3. Close it and try 100, then 30.
+4. Double-click **Kettlewick.command** and play as two for a while. Nothing should feel different.
+
+*To judge:* is it smooth with 30, 60 and 100? Do those further off look right when they walk and turn? Would you raise `max_players`, and to what?
+
+[Measurements](playtesting.md#room-for-many-hundreds) · [Decisions waiting](decisions.md#25-december--many-hundreds) · [How it works](technical-architecture.md#many-hundreds)
+
 ## 0.77 · Danger · 25 December
 
 **On `main` since 25 December, at the creator's word:** "merge it, i'll test on prod". Built and tested on Linux, not yet tried on a Mac. Version `0.77.0`, protocol 67, archive 23 as before, tile check `59afa3c37ae7`. **Host and players update together.** The creator asked for danger between the settlements, everywhere but on the road to Chum's Toll, and then for a review of what new players hunt and where. [Direction and choices](decisions.md#077--danger)
