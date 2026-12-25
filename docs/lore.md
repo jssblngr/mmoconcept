@@ -690,9 +690,42 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 - *The blue glow is neither.* It isn't warm, so nobody comes. It isn't the Sun's, so nobody runs. By that light you may walk past them, and see how many there are.
 - *What leans on the fort at night is a hundred small ones,* pressed together against the warm wood. Nobody has ever looked over the wall at the right moment.
 - *The Earth lends, and takes back in his time. What went wrong down there only takes, and keeps.* So besides strength, size and anger: weight, pressure, burying, hoarding, roots that grip, turning to stone, growth that doesn't stop, and a grudge where the Earth has patience.
-- *The leader makes them out of the bodies the Earth was never given back.* The knights refuse the Earth's shrine. Their lights drift east because their bodies went east. Nobody in the game says this.
+- *The leader makes them out of the bodies the Earth was never given back.* *(The first half is decided now: the Grafted drag the knights' bodies deeper.)* The knights refuse the Earth's shrine. Their lights drift east because their bodies went east. Nobody in the game says this.
 - *They hate what is warm because it is only lent,* and somebody is still enjoying it. That joins the warmth, which was decided first, to the anger.
 - *They are a dark mirror of the Earth's shrine:* the same clay, stone and root. Somebody who knows the old man with the tree should feel it before they understand it.
+
+#### The Veil
+
+**Chosen, 25 December.** The creator, after the second round of pictures: "I'm in LOVE. Now we're cooking!"
+
+> "The veil is the overarching big bad. It's fungus threads expand and control all of the creatures in this region. If/when players are finally strong enough to reach the "boss room" of this area, they'll find a veil core (the big boss). They can kill it, but it respawns/regrows every few days. The lore says the fungus spores are so prevalent that it's impossible to kill completely, but killing it once in a while at least helps keep it in check? (adjust this as you see fit)"
+>
+> "In the forest: The Grafted are EXCELLENT. These are the horrifying monsters that kill most of the Requiste, dragging their corpses further into the woods. Further in, players encounter The Hollow, and then the Veil. The Veil monsters can cause some temporary "confusion" status causing players to lose control of their character and maybe even attack allies?"
+
+- *The Veil is the leader* of the first brief, and the corruption itself. Its threads move everything there.
+- *The order is the Grafted, the Hollow, the Veil,* and at the end the core.
+- *The Grafted kill most of the Requited and drag the bodies deeper.*
+- *The core can be killed and grows back after a few days.*
+- *How the confusion works is open.* So is what becomes of the other three from that round, which weren't mentioned.
+
+The pictures, and how each creature could play, are on `claude/lore-deep`, in `docs/art/concepts/deep/` (README.md and the-veil.md).
+
+**What it is (proposed).** The Earth takes the dead back and makes something new of them. The Veil takes them and keeps them. Rotting is his oldest work, and deep down, where no sun comes, it went on without its second half. The core is the fruit, as a mushroom is. The rest is in the ground under the whole forest.
+
+**Three threads (proposed)**
+- *Whoever falls has a thread of blue moonlight* from their wisp to their body, and only they can see it. The knights have theirs still. The Veil has hold of the other end. **That's why the lights drift east: something is reeling them in.** A traveller who falls out there and is dragged sees their own thread swing round to the east.
+- *The Moon shows what is there.* It's the only light that isn't warm and doesn't frighten, so by the blue glow a Veil's lie can be seen for what it is.
+- *A knight has no star.* They never go to ground, so their debt is never begun. If somebody carries what is left of one, a breastplate, a helmet, back to the Earth's shrine, **a new star stands in the sky for two nights,** and one light in the forest is gone. Nobody says so.
+
+**Keeping it in check, for everybody (proposed).** If only the strongest can weaken it by killing the core, everyone else finds an empty room. So there are two ways:
+- *The core,* for a large and strong company.
+- *Bringing the knights home,* one at a time, for anybody who dares to walk into the trees and out again. Each one the Earth gets back is one less for the Veil to feed on, and it grows back more slowly.
+
+**When it grows back (proposed): by the second new moon.** A month is 28 days of the world, a little under two real days. So the quiet lasts between two and four real days, depending on when it was killed. Nobody announces it, and a scholar who watches the Moon can work it out. The dead man's fingers on the logs at the forest's edge show how far it has come: none, a few, a whole log of hands.
+
+**While it is quiet** the pass to the monastery is open. That's the only time anybody can get there, and they had better be back before it closes.
+
+**What it's called.** The Veil is our name for it. At the fort they still say "them". Only the monk at Mab's might say the word, and then not about the forest: "There's a veil over it. You think you'll lift it. No. Mm-mm."
 
 **They're in the game already, and nobody noticed.** *(Proposals from here on.)* These lines are older than the idea:
 - Tam, on the watchtower: "Something at night that only leans. It leans for about an hour. Then it goes home."
