@@ -11,7 +11,30 @@ var correction := 0.0
 var solids := preload("res://making/solids.gd").new()
 var tow := Vector2.ZERO
 var heard := {}      # work -> the tick it was last told of
+# The light this traveller is while they lie somewhere (wisp.gd), or null, and
+# all it knows of where they have walked: what the server has told of lately.
+const Wisp = preload("res://wisp.gd")
+const Weapons = preload("res://weapons.gd")
+var light
 const FORGET := 90   # ticks without a word, and it is out of sight
+
+# Whose own moonlight falls where, as far as one is told (lagoon.gd): a step that
+# only holds in somebody else's light has to be foreseen too. Whoever has it walks
+# on meanwhile, so it is reckoned with where they will be by then.
+var told := 0                # on which tick that was
+var bearing := []            # [where, how fast, how far] when last told
+func shine(motion,rows: Dictionary,who):
+	motion.lit = 0.0
+	motion.map.bearers.clear()
+	bearing.clear()
+	for name_tag in rows:
+		var row: Array = rows[name_tag]
+		if row.size()>36 and row[36].size()>2 and row[36][2]:
+			if name_tag==who:
+				motion.lit = row[36][1]
+			elif row[26]==0:
+				bearing.append([row[0],row[1],row[36][1]])
+				motion.map.bearers.append([row[0],row[36][1]])
 
 static func pose(p,row):
 	p.facing = row[2]
@@ -21,17 +44,28 @@ static func pose(p,row):
 	p.swing_direction = row[6]
 	p.flash = row[7]
 	p.exhausted = row[8]
+	if row.size()>=34:
+		Weapons.show(p,"Dagger" if row[33] else "Sword")
 	if row.size()>=21:
 		p.spirit = row[14]
 		p.vitality = row[17]
 		p.fall = int(row[19])
 		p.mending = row[20]
-	if row.size()>=39:
-		p.sheathed = row[38]
+	if row.size()>=38:
+		p.giving = .24 if row[37]>0 else 0.0
+		p.for_me = row[37]>1
+		p.beats = row[38]
+	if row.size()>=42:
+		p.sheathed = row[41]
 
 # tick is the one on which the server will take this step. planted: aiming a
 # bow or only turning on the spot (archery.gd), away from the cursor.
 func move(f,heading: Vector2,active: bool,tick:=-1,planted:=false):
+	if light:
+		light.drift(f.motion.map,heading,active and not planted,DT)
+		f.motion.point = light.point
+		f.motion.velocity = light.velocity
+		return
 	if f.player.health<=0:
 		return
 	if planted:
@@ -42,6 +76,9 @@ func move(f,heading: Vector2,active: bool,tick:=-1,planted:=false):
 		active = false
 	if tick>=0:
 		f.motion.made = solids.on(tick)
+		# The server goes by where they stood before the step (world.gd lead).
+		for i in bearing.size():
+			f.motion.map.bearers[i][0] = bearing[i][0]+bearing[i][1]*DT*(tick-1-told)
 	var origin: Vector2 = f.motion.point
 	f._move(heading,active,DT)
 	f.motion.carry(tow*DT)
@@ -95,14 +132,30 @@ func accept(f,frame,who) -> bool:
 	f.motion.point = row[0]
 	f.motion.storey = row[26]
 	f.motion.velocity = row[1]
+	shine(f.motion,frame[1],who)
+	told = frame[0]
 	f.engaged = f.actors[row[12]] if row[12]>=0 else null
+	var was = light
+	var wisps: Dictionary = frame[14] if frame.size()>14 else {}
+	if wisps.has("own"):
+		if not light:
+			light = Wisp.new(row[0],0,Wisp.Walks.new())
+		light.home = wisps.own[0]
+		light.level = wisps.own[1]
+		Wisp.learn(light.walks,row[0],wisps.own[2])
+		light.glows = wisps.own[3]
+		light.walks.found = wisps.own[4]
+		light.point = row[0]
+		light.velocity = row[1]
+	else:
+		light = null
 	while history and history[0][0]<=row[11]:
 		history.pop_front()
 	for i in history.size():
 		move(f,history[i][1],history[i][2],frame[0]+1+i,history[i][3])
 	f.player.exhausted = row[8]
 	correction = before.distance_to(f.motion.point)
-	if previous_level!=f.motion.storey or last_tick<0 or correction>2.5 or f.player.health<=0:
+	if previous_level!=f.motion.storey or last_tick<0 or correction>2.5 or (f.player.health<=0 and not light) or was!=light:
 		offset = Vector2.ZERO
 	else:
 		offset = (offset+before-f.motion.point).limit_length(2.5)

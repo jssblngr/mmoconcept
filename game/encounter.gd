@@ -7,6 +7,7 @@ signal defeated(kind: Dictionary, position: Vector2)
 
 const Content = preload("res://content.gd")
 const Training = preload("res://training.gd")
+const Weapons = preload("res://weapons.gd")
 const Map = preload("res://world/map.gd")
 const Ground = preload("res://world/ground.gd")
 const Scent = preload("res://world/scent.gd")
@@ -141,6 +142,7 @@ class Creature:
 	var intercept := ""
 	var intercept_until := 0
 	var contributors := {}
+	var held := -1000000     # the tick at which a practised hand last had a go at it
 	var bites := {}
 	# Since it last stood whole at home (0.48, world.gd award): the Health
 	# each traveller's blows took, how much of that came from travellers it
@@ -308,6 +310,9 @@ var invincible := false
 # Turning on the spot, and a bow (archery.gd). Null for the habitat's own, and
 # in tests that do not ask for one.
 var archery
+# Solo only: Barrow (coach.gd), whom a creature may take for a traveller. The server
+# chooses for each creature itself (world.gd advance).
+var ward = null
 var motion: Motion
 var engaged: Creature
 var events: Array[String] = []
@@ -358,7 +363,7 @@ func _init(map_motion: Motion = Motion.new(),build_habitat:=true):
 			creature.mix = mix
 			choose_form(creature)
 			creature.health = creature.definition.health
-			creature.cooldown = creature.definition.wake_delay
+			creature.cooldown = creature.definition.get("wake_delay",0.0)
 			if kind.habit=="skittish":
 				creature.clock = den.at.x*2.7+i
 			roster.places[creature.id] = creature.place
@@ -1288,6 +1293,7 @@ func bite(s: Creature, direction: Vector2,share:=1.0):
 		player.blow = damage
 		player.lain = 0
 		player.hands.clear()
+		player.raised = null
 		player.mending = 0
 		care.release()
 	player.flash = .2
@@ -1326,6 +1332,20 @@ func step(heading: Vector2, active: bool, dt: float):
 		archery.advance(self,dt)
 	strike()
 	retaliate()
+	if ward:
+		ward.suffer(0)
+
+# Whom a creature is about: the hero, or Barrow.
+func minded(s: Creature):
+	var here := motion.storey==0
+	var mine: bool = here and s.alert and s.quarry!=ward.WHO and keeps(s,motion.point)
+	var near := s.point.distance_to(motion.point) if here and heeds(s,motion.point,motion.velocity.length()) else INF
+	if not mine and ward.draws(s,near):
+		s.quarry = ward.WHO
+		return ward.fight
+	if s.quarry==ward.WHO:
+		s.quarry = ""
+	return self
 
 func prepare(heading: Vector2,active: bool,dt: float) -> Vector2:
 	_move(heading,active,dt)
@@ -1333,6 +1353,8 @@ func prepare(heading: Vector2,active: bool,dt: float) -> Vector2:
 	player.flash = maxf(0,player.flash-dt)
 	message_time -= dt
 	player.cooldown = maxf(0,player.cooldown-dt)
+	player.drawing = maxf(0,player.drawing-dt)
+	player.due = maxf(0,player.due-dt)
 	player.balance = minf(player.capacity,player.balance+player.recovery*dt)
 	return orient(heading,active)
 
@@ -1363,7 +1385,11 @@ func contact(intent: Vector2,dt: float,advance:=false,nearby=null):
 			s.asleep = sleeps(s,direction.length())
 			if s.asleep:
 				continue
-			advance_creature(s,dt)
+			var owner = minded(s) if ward and ward.fight else self
+			owner.advance_creature(s,dt)
+			if owner!=self and owner.cries:
+				cries.append_array(owner.cries)
+				owner.cries.clear()
 			direction = s.point-motion.point
 		if motion.storey!=0:
 			continue
@@ -1399,36 +1425,78 @@ static func in_hearing(cry: Array,p: Vector2) -> bool:
 
 # An evasive animal sidesteps just after its bite. Aim reads that turn.
 # Creatures well beyond a traveller's hand are harder to hit (0.48).
-func miss_chance(target: Creature) -> float:
+# Those glance off it; without glances only the misses that anybody has. A weak
+# hand has it much easier while a practised one keeps the creature busy.
+const BUSY := 300
+func miss_chance(target: Creature,glances:=true,tick:=0) -> float:
 	var kind := target.definition
+	if kind.get("elusive",0.0)>0:
+		return 1-Training.finds(player.hand,kind.elusive)
 	var miss := player.miss
+	if player.awry>0:
+		miss = 1-(1-miss)*(1-player.awry)
 	if kind.has("evade") and target.cooldown>kind.bite_interval-1.1:
 		miss += kind.evade/(1.0+player.precision)
-	var wide := Training.wide(player.hand,kind.lesson)
+	var wide := Training.wide(player.hand,kind.lesson,tick-target.held<=BUSY) if glances else 0.0
 	return miss if wide<=0 else 1-(1-miss)*(1-wide)
 
 func strike(who:="",tick:=0):
+	if player.raised:
+		if player.due<=0:
+			come_down(who,tick)
+		return
 	var target := engaged
-	if target and target.health>0 and player.cooldown<=0 and not player.exhausted:
+	if target and target.health>0 and player.cooldown<=0 and player.drawing<=0 and not player.exhausted:
 		player.swing_direction = motion.point.direction_to(target.point)
-		var opening := player.heavy and player.balance>=.95*player.capacity
+		var opening := player.hilt and player.balance>=.95*player.capacity
 		player.balance -= player.swing_cost
-		player.cooldown = Player.INTERVAL
+		player.cooldown = player.interval
 		player.sheathed = false
-		if rng.randf()<miss_chance(target):
-			log_event("Your swing misses.")
+		if player.lag>0:
+			player.raised = target
+			player.due = player.lag
 		else:
-			if who:
-				target.contributors[who] = tick
-				if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
-					target.quarry = who
-			var damage := 2 if opening or rng_double(target) else 1
-			target.health = maxi(0,target.health-damage)
-			target.flash = .16
-			if target.health==0:
-				fell(target)
-			else:
-				log_event("You strike the %s." % target.definition.name)
+			blow(target,opening,who,tick)
+
+# A heavy weapon takes its time to get there (weapons.gd lag). It falls on what it
+# was meant for, or on nothing when that has gone from there or is dead by then.
+const SLACK := .4             # metres further off than a blow could begin from
+func come_down(who: String,tick: int):
+	var target: Creature = player.raised
+	player.raised = null
+	if target.health<=0 or motion.storey!=0 or (target.pose and Wild.out_of_reach(target)) or target.point.distance_to(motion.point)>target.definition.reach+SLACK:
+		log_event("Your blow comes down on nothing.")
+		return
+	blow(target,false,who,tick)
+
+func blow(target: Creature,opening: bool,who: String,tick: int):
+	var roll := rng.randf()
+	if Training.able(player.hand):
+		target.held = tick
+	if roll<miss_chance(target,false):
+		log_event("Your swing misses.")
+		return
+	# What glances off does no harm, but it turns the creature on them. So
+	# anybody can step in for somebody.
+	if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
+		target.quarry = who
+	if roll<miss_chance(target,true,tick):
+		log_event("Your blow glances off the %s." % target.definition.name)
+	else:
+		if who:
+			target.contributors[who] = tick
+		var sure := Training.sure(player.hand,target.definition.lesson)
+		# A weapon may do part of a blow, or more than one. What is left over
+		# stays in the wound, as with an arrow.
+		target.pierced += (2 if opening or rng_double(target,sure) else 1)*Weapons.force(player,target.definition)
+		var damage := floori(target.pierced+1e-6)
+		target.pierced = maxf(0,target.pierced-damage)
+		target.health = maxi(0,target.health-damage)
+		target.flash = .16
+		if target.health==0:
+			fell(target)
+		else:
+			log_event("You strike the %s." % target.definition.name)
 
 func fell(target: Creature):
 	engaged = null
@@ -1445,10 +1513,21 @@ func fell(target: Creature):
 # often as a swing goes wide of one. Returns the whole blows it has made up:
 # only those take Health, and only those count toward what a kill teaches.
 const BLUNTED := .25         # below this it barely marks what it hits
+
+# Whether an arrow goes by something elusive, for whoever watches no more than
+# any arrow that finds nothing. It only makes the thing run.
+func dodges(target: Creature) -> bool:
+	if target.definition.get("elusive",0.0)<=0 or rng.randf()>=miss_chance(target):
+		return false
+	target.fright = FRIGHT
+	return true
+
 func pierce(target: Creature,force: float,who:="",tick:=0) -> int:
-	var wide := Training.wide(player.hand,target.definition.lesson)
+	var wide := Training.wide(player.hand,target.definition.lesson,tick-target.held<=BUSY)
+	if Training.able(player.hand):
+		target.held = tick
 	var dealt := 0
-	if wide>0 and rng.randf()<wide:
+	if wide>0 and target.definition.get("elusive",0.0)<=0 and rng.randf()<wide:
 		log_event("Your arrow glances off the %s." % target.definition.name)
 	else:
 		target.pierced += force*(2 if rng_double(target) else 1)
@@ -1477,13 +1556,13 @@ func hush(queen: Creature):
 			m.nest.left = m.nest.wait()+20
 
 # A second blow: Force, Vanguard and Fitness always; Fury when badly hurt
-# and a creature study against its kind (0.40). Draws from the generator only
+# and a creature study against its kind (0.40). With the sword, extra is what a
+# trained hand has over an easy creature (Training.sure). Draws from the generator only
 # when there is a chance, so seeded replays without them are unchanged.
-func rng_double(target: Creature) -> bool:
+func rng_double(target: Creature,extra:=0.0) -> bool:
 	var chance := player.bonus_hit
-	var extra := 0.0
 	if player.fury>0 and player.health<player.vitality*player.fury_below:
-		extra = player.fury
+		extra = 1-(1-extra)*(1-player.fury)
 	var lore = player.lore.get(target.definition.get("kind",""))
 	if lore:
 		extra = 1-(1-extra)*(1-lore[1])

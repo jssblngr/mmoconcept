@@ -37,6 +37,7 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.60 · looks, first drafts | Reshaped faces were "definitely the most disappointing". "Male thoom heads should be a bit smaller, and both male and female Fen heads should be larger." "The slightly tilted halfling faces bother me a bit." New faces are being tried on their own. The heads and the Halflings are changed in 0.60. Not yet confirmed on the Mac. |
 | 0.60.2 · running arms | "When running, with almost all races - they have a bug where their forearm and wrist point down." Of the ways to treat the sword hand: "same fix as the empty hand looks better". [Corrected for every body](#running-arms). Chosen from renders, not yet seen on the Mac. |
 | 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." Then: "Almost musical. It should just be a splash, 'psh' sound. No 'ker plunk ker plunk' with it." Then, of plain noise: "more like running through crunchy snow. Need to sound a bit more wet." It did measure almost the same as the step in snow. The steps are now cut from recorded splashes, in three versions. The creator chose the light one from clips. Not yet reported on in the game. |
+| 0.63 · smoother roads | On the M1 Air: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." "First time loading takes a long time also." "still definitely a 2 second hiccup when loading into the hive the first time, however loading in from the crack in south farms was pretty quick". The crack was used after the mouth, so the hive was ready by then. The start and the hive are answered in [0.66](#066--gawky-and-the-bar). Not yet seen by the creator. |
 
 ## Automated baseline
 
@@ -1342,6 +1343,71 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## Getting up as a light
+
+**Linux, Godot 4.7.2, isolated saves.** Two new suites, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/wisp.gd` | Three times a runner, and no faster for a client that sends more; over what stops a runner; 100 s of wild steering that never leaves known ground, the end of a lane and a corner; what the owner is sent and what others are; seventeen things it may not do; hearing; the depth of a fall at seven times; raised while far away; signing out and in; spoilt saves; prediction against the server, edges and all; down and up the hive; the way over the lagoon (below); ten lights among ten travellers. Then solo play with the friend, from X to standing again. |
+| `sh tools/wisp.sh` | A server and two real clients. One falls 300 m off and drifts into town in 15 s, corrected by nothing as a rule (the check allows 2 cm), and by a step or more when a word comes late, as it does a walker. On a choked machine that has been metres. The other sees a light without a name, speaks to it and is heard, and is told nothing of what it says or shares. He raises her while she is in town. |
+
+**Measured.** One of ten travellers together is sent 1,153 bytes; with ten lights among them 1,194. One of those lights is sent 1,255. A light costs the server about 10 to 60 microseconds a step (timings vary that much from run to run), and nothing when there is none.
+
+**Also run after it, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, care, raising, training, teachers, content, wire, weather, needs, ember, bar, leaks, chunking, tiles, accounts, sharing, select, departure, night, mayors_house, tavern, lighthouse, voyage, balance, group, walks, `life.sh`, `shared.sh`, `ember.sh` and `online.sh`. `online.sh` failed once at "Sella greets", at eight in the evening of the world, [as it may](#mending-after-the-fight), and passed at ten. `tests/hands.gd` fails "one datagram" as on `main`, and its time per tick by chance on both. Two checks changed with the rule: `raising.gd` now waits four hours for the deepest fall, and reads the depth across a restart.
+
+**Hidden places, with spoilers.** A square is 32 m wide. Two of them reached from the shore over the water to the islet's beach, and three from the top of the southern cliff down into the cove. So both places are shut to a light whose owner has never stood in them. Checked for the islet from four places, the tips of the shore and half way over the rocks among them, by day and with the way open, and for the cove from the cliff: never there, nobody and nothing of it told, and never stuck. Whoever has been there drifts back at noon. **How they were found:** for every resident outside Pebblewick, each square near them was searched for ground more than 160 m away on foot. The two fords, the low-tide islet, the crack and the decks of the hive share nothing that isn't seen on foot from the same spot.
+
+**The way to help.** Along a road with three corners the glow leads back the way they came and gets whoever follows it to town. The nearer of two is the brighter, one never visited has none. For somebody who has been everywhere, five ways are worked out in 36 seconds, 0.14 ms a tick, the nearest first.
+
+**On top of 0.67.0:** all of the above again, balance and group included, with lagoon, moonstone, moonlight, folk, water, ways, satchel, system, display and `moon.sh`.
+
+**Looked at in renders** (`tests/wisp_views.gd`): the thread, the edge of the mist, a town from both sides and coming home, by night and by day. **Not measured:** what the mist costs a Mac to draw, and how any of it feels.
+
+## 0.68.1 · Only sand
+
+**Change.** The two old stones on the lagoon's shore are gone: three markers in tile 7_31, their drawing in `lagoon_view.gd`, and Ula's line. One tile baked anew, tile check `b135a052c048`.
+
+**A trap.** `sh tools/west.sh` is not the test of that name. Without a word after it, it draws the tiles it thinks are missing, 140 of them and in an older size, and the game no longer starts until they are deleted again. The test is `tests/west.gd`.
+
+## 0.68 · Healers give of themselves
+
+**Change.** Kindling, the slow return of Spirit, a new Healer's weaker hand, giving of oneself. Protocol 58, archive 18. [Numbers](economy.md#068--a-new-healer-begins-small) · [Status and route](project-status.md#068--healers-give-of-themselves--24-december)
+
+| Run from `game/` | What it covers |
+| --- | --- |
+| `tests/kindling.gd` | Seventeen travellers saved by the 0.62 game itself (`saves_062.json`): focused, exhausted, half-finished, full ledger, finished and removed, untrained, veteran, in debt with a dark ember, back at sea, a Fighter, a Traveller. Each opens, every point is accounted for, what isn't training is as it was, it saves the same twice, and lessons go on. The same as archives 6 to 16. Ommet afterwards. Spoiled and forged records refused. How long Spirit takes at each lesson. The name changed in one place. Signing in from an old file on the server |
+| `tests/giving.gd` | Nothing slides: pressing on, jostling, a dropped line, a wavering hand, the next friend, Spirit that came back, an old yes carried to somebody else. The price, the beats, the double beats, down to one and no further. Raising. Practice, a dark or stowed ember, other paths, Circle. What each client is told, over the wire and back. A client that flickers, floods or asks for what there isn't. That it teaches once. Signing out in the middle. The solo helper |
+| `sh tools/ember.sh` | At its end, two real clients: one runs out, presses on for nothing, lets go, presses again and gives. The other is told so and feels it |
+| `audio/trace.gd` | A heartbeat for each the server counts, for the two of them and nobody else, and no sound of being hurt |
+| `tests/evenings.gd -- hounds never` | What a group does with a Healer who never gives |
+| `tests/climb.gd -- Healer seed=1`, `-- Fighter seed=1`, `-- at=100 seed=1`, `-- lone at=150` | How somebody gets on who hunts alone and strikes for themselves, and what an hour brings alone and in a three. Prints numbers, passes no judgement. A minute and a half to two minutes each |
+
+To take pictures: `tests/giving_views.gd`. To try it alone: hold an ember in solo play and press **Shift+F10**. It puts a badly hurt helper in front of you and empties your Spirit.
+
+**Linux, Godot 4.7.2, isolated saves, 0 failures after joining 0.67:** the seven gameplay suites and life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, moonlight, walks, content, wire, night, chunking, accounts, sharing, select, group, balance, hive, leaks, system, bar, giving, kindling, identity, departure, needs, guise, hair, folk, lagoon, water, ways, weather, archery, felling, forge, fishing, signs, mayors_house, tavern, delivery, danger, blows, new_stars, granary, hearths, atlas, landmarks, toll, satchel, lighthouse, pace, display, thunder, indoors, tiles, muse, splash and voyage. And `audio/trace.gd` and `online.sh`. *This page once named the hive's fights here too. What had run was `hive.gd`, which checks the hive and fights nobody. `hive_fights.gd` was run on 0.72.2, with and without what 0.68 to 0.72.1 changed for Healers alone: [no difference](economy.md#an-old-healer-alone).*
+
+**Two that come and go.** `shared.sh` and `ember.sh` each ended once with the complaint about meshes and leaked textures that [clients without a screen](#the-way-over-the-lagoon-and-the-pool-on-the-hill) make, with every check passed. Then each ran clean four times, and six times on `main` without this. `moon.sh` failed so too, and with an error of its own: its server looked for Mara after she had left again. After joining 0.67.1 all four ran clean, `shared.sh`, `online.sh`, `ember.sh` and `moon.sh`, and so did 34 suites run again. `snow.sh` now and then finds a step of about .08 m put right in deep snow, on `main` as well, once in seven.
+
+**Failing before and after, in the same words:** hands (three checks on its datagram, its time and its picture). Not run: walls, relief and expedition, known to fail. An earlier version of this page also named crowd and first_steps. They are no tests: one measures drawing and the other makes a film, both need a display, and here they only ran until they were stopped.
+
+**Broken on purpose, to see that the tests notice:** a conversion that drops what is left over (80 failures), one that forgets the captain's count, and a yes that never goes stale.
+
+**Older tests changed,** because their exact figures were the old rates: care, identity, training, teachers, group, balance, pace and the pair in peers.gd, whose Healer now has the hand of some lessons.
+
+**The glow of mending in the dark,** at the creator's word: it mustn't make a torch unnecessary. Measured in renders of an open field with no moon, brightness of the picture from 0 to 255:
+
+| | Nobody mends | Mending, gold | Giving, red | A torch |
+| --- | ---: | ---: | ---: | ---: |
+| Around the two of them, before | 12 | 109 | 66 | 64 |
+| Around the two of them, now | 12 | 21 | 19 | 64 |
+| The ground 1 to 1.5 m off | 13 | 13 | 13 | 80 |
+| The ground 4 to 7 m off | 3 | 3 | 3 | 47 |
+
+It never lit the ground, because it is laid over the picture. What was too bright was the glow itself. By day it is as before, and under a full moon about half. [Picture](art/healing/glow-in-the-dark.jpg): gold and red with no moon, red under a full moon, a torch with no moon. Beside the other light that can be carried it is just as faint. The dark ground looks lighter the longer one stands in it, whoever is mending, because the eye gets used to it. So compare pictures taken after the same time.
+
+**Not tried:** on a Mac, by people, with headphones or speakers, three Healers giving to each other, long journeys.
+
 ## The way over the lagoon, and the pool on the hill
 
 **Spoilers in this section.** What they are: [the way](teachers.md#the-way-over-the-lagoon), [the pool](teachers.md#the-pool-on-the-hill) · [How they work](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both)
@@ -1360,7 +1426,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Worked out from the weather itself.** The lagoon froze over on none of 1,008 days in three different winters, while a lake further north did on 34 to 49 days of each year.
 
-**Results.** The seven suites and `life` pass, before and after. So do `lagoon`, `moonstone`, `night`, `care`, `content`, `wire`, `weather`, `teachers`, `training`, `needs`, `ember`, `leaks`, `chunking`, `folk`, `water`, `ways`, `tiles`, `identity`, `departure`, `untraining`, `raising`, `new_stars`, `satchel`, `bar`, `system`, `display`, `character_studio`, `landmarks`, `indoors`, `muse`, `accounts`, `sharing`, `select`, `moonlight`, `shared.sh`, `online.sh` and `moon.sh`. `shared.sh` fails when three other suites run beside it, because its two clients then need longer to start than it waits. Alone it passes. `hands` fails two checks. One, the size of a busy snapshot, fails on `main` in the same way. The other, the time a busy scene takes, fails only on a busy computer.
+**Results.** The seven suites and `life` pass, before and after. So do `lagoon`, `moonstone`, `night`, `care`, `content`, `wire`, `weather`, `teachers`, `training`, `needs`, `ember`, `leaks`, `chunking`, `folk`, `water`, `ways`, `tiles`, `identity`, `departure`, `untraining`, `raising`, `new_stars`, `satchel`, `bar`, `system`, `display`, `character_studio`, `landmarks`, `indoors`, `muse`, `accounts`, `sharing`, `select`, `moonlight`, `shared.sh`, `online.sh` and `moon.sh`. `shared.sh` fails when three other suites run beside it, because its two clients then need longer to start than it waits. Alone it passes. `hands` fails two checks. One, the size of a busy snapshot, fails on `main` in the same way. The other, the time a busy scene takes, passes or fails by chance on this computer: eight runs one after another gave anything from −306 to 1,089 millionths of a second, on `main` and on 0.62 as well as here.
 
 **Expectations changed on purpose.** `folk` no longer has the news about the way over, and `water` finds the rocks where it found the bar.
 
@@ -1368,11 +1434,99 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Guessed:** how plain the rocks are, a minute of standing still, nine metres, and how strong the light is. **Not tested:** the frame rate. The ripples on the ground are the thing to watch, because they are worked out for each point of the screen near whoever has the light.
 
-**Nothing was tried on a Mac.** Nobody has walked there with a mouse.
+**Nothing was tried on a Mac** before it went to `main`.
+
+**The first try on a Mac, 24 December.** The creator walked over and talked to Pip. In the pool nothing happened, though they knew the secret. The rules worked as written, but three things kept them from showing anything: an ember still in the hand, a place at the rim that was wet and didn’t count, and dusk that looks like night. Since then the whole water counts, it begins when it is really dark, it takes 40 seconds instead of 60, and with a light in the way the eggs come up part of the way and shrink back. `tests/moonlight.gd` checks each of those, and plays it once as a player does, with every step of the solo game: a Healer at the rim at half past eight, ember in hand, who puts it away with its key. At first the eggs came up to a third. In a render beside a torch that could hardly be seen, so it is two thirds.
+
+**The second try, the same evening:** “I do see the stones glow, but my character certainly doesn’t.” The blue came after 34 seconds, when nothing had been new for a while. Now it begins after six and rises with the eggs. It was judged by pictures of real play, five seconds apart at play zoom ([them](art/moonlight/climbing.jpg), and `play` in `tests/moonlight_views.gd`): is there something new on the traveller in each? In the first round there wasn’t, because the blue was too weak to be seen, and passed the head at 35 seconds. Now it is stronger while it climbs, and reaches the head at the end. A halfling stands deeper in the water, and saw nothing on themselves for fifteen seconds; so it begins at the water, however tall somebody is.
 
 **Joined to `main` on top of 0.63.0 and the bar,** with [where you have walked](#a-wisps-speed-and-where-you-have-walked): 28 runs of the way and the pool, then 13 with the walks as well, 0 failures on Linux.
 
-**`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. *From reading Godot's code by memory: the renderers that draw do allow it.*
+**`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. The renderers that draw do allow it. [Mended since](#without-a-screen-one-thread).
+
+## 0.71 · The wisp, whole
+
+**Linux, Godot 4.7.2, isolated saves,** on top of 0.70.0: 75 suites, and life, shared, wisp, ember, moon, online and coach with real servers and clients. 0 failures, except: `hands` says "one datagram" as on `main`, and `shared.sh` stopped once with the renderer's own complaint about meshes and passed when run again. `tests/fishing.gd`, which takes a quarter of an hour, was last run on 0.68.1. `tests/west.gd` still expects the old map and fails on `main` in the same way (1,684 on 0.68.1, and one more for each of the 14 new dens). A Healer out of Spirit who raises with their own Health calls a light back like any other raise. Somebody's own moonlight goes out when they fall, none of it is on the body or on the light, and the cold goes on passing meanwhile. The pool's light stays with the body, and a light is told nothing of the pool. The shrines were looked at in renders at play zoom, by day, at dusk, at night, in deep snow and blurred.
+
+**Not tried:** a Mac, people, the sound of the hum. **Not measured:** what a shrine costs a Mac to draw. It has about 22,000 triangles, the broken one 18,000, and is two draws.
+
+![Mud close up, under the light of mending, and from play zoom](art/wisp/mud.jpg)
+
+Barrow has no light of his own, and a light sees him lying there if he is near and on ground it knows.
+
+## Wisps that cannot be caught
+
+`tests/elusive.gd`, 0 failures: how often a blade and an arrow find one, that nothing but a wisp is `elusive`, that a missed arrow flies on, that none bites or is faster than a runner, where the dens are, which hum, and three Fighters hunting one den for a minute (`-- hunt=1050 ranks=500` for longer).
+
+| Evenly spread ranks | Swings that hit before | now |
+| ---: | ---: | ---: |
+| 0 | 92% | 0.8% |
+| 100 | 96% | 6.1% |
+| 500 | 99% | 14.5% |
+| 1,000 | 99% | 16.0% |
+
+**Measured with stand-ins, so only roughly:** one of three chases and two cut it off. Over 17 minutes, half a night, they put out 3 at 100 ranks, none at 500 (they never got within reach) and 2 at 1,000. So it is luck and legwork more than ranks. At 4% that makes less than one wisplight in a night. Real players may be cleverer. The hunt paid the 100-rank Fighters 44 to 88 each and the others nothing, for whom a wisp has nothing left to teach.
+
+The full round passed, and wisp, ember, life, the sound trace and the views with a display. `tests/cost.gd` stops at an old mistake of its own (it adds a dictionary to a list). **Guessed:** the curve, the drop and the number of lights. **Not tried on a Mac,** and nobody has listened to the hum.
+
+## Going to ground
+
+`tests/earth.gd`, in place of `departure.gd`, 0 failures: the price at five sizes of traveller, up to forty times; the star that goes out; what is said before; ten hours of play for somebody who learns nothing, and none for standing about; the debt before the lesson; touching a shrine, the nearest one, the default; spoilt and old saves; the server's asking and doing, from the body and from a light far off; mud for all to see, for not a byte; a raise that costs nothing; and solo play from E to standing up. hunt, life, ember, care and shared expected one press and the font, and were changed with the rule. The full round passed afterwards, on top of 0.67. **Guessed:** every number. **Not tried on a Mac.** Where the five shrines stand, that each is solid with room to come up before it, and what Hodge, Hob and Tarn say to whom were added with the shrines. The broken shrine and the reminders in town came after and are in the same suite; earth, content, wire, needs, folk, ember, teachers and mayor passed with them, the full round was not run again.
+
+### Pip’s lesson, and a light of their own
+
+**Spoilers.** [The lesson](teachers.md#pips-lesson) · [The light](teachers.md#a-light-of-their-own) · [How it works](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both)
+
+**Change.** Pip teaches whoever has been in the pool. The tenth lesson puts a light of their own on the sixth place of the bar. It takes Spirit and leaves them cold for ten minutes. Version 0.70.0, protocol 60 and archive 19 on the branch `claude/lore-moon`, because an older game doesn’t know the lesson.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/moonlight.gd` | 840 checks now, in 100 seconds. **The lesson:** nothing of it before the pool, to a changed client either; anybody may take it; four at a time; each of nine ranks by itself; no line that hints at more. **The light:** nothing of it with nine ranks, there with ten; what it takes, to a tenth of a point; the cold, that it never adds up, passes only while they are here and is kept through signing out, falling and unpicking; by day, under the ground, on top of the pool’s, without Spirit; nonsense from a client; what ten people who all have it cost; the four in town; the bar and the key in solo play |
+| `tests/bar.gd` | What was pushed off its place while nobody could see it takes the first free one on the day it is theirs, doesn’t push onto a full bar, and is remembered. Bars kept by 0.63 |
+| `sh tools/moon.sh` | At its end the server gives one of the two real clients ten lessons. They light their own with the key, the other sees it and asks for one without getting it, and the first puts it out again |
+
+**Measured.** Ten people who stand together and all have it make a snapshot of 1,102 bytes, and 1,082 without it. How much of a night each kind of traveller has light for was run through the game’s own rules: [the table](teachers.md#a-light-of-their-own). At a quarter of a point of Spirit a second in the cold, a Fighter with ten lessons had 39 % of a night. The aim is a third, so it is a fifth of a point.
+
+**Results,** on the branch joined with 0.67.0 and the pool as it is since the creator’s first try. 0 failures in 56 runs: the seven suites and `life`, all those named [above](#the-way-over-the-lagoon-and-the-pool-on-the-hill), and `walks`, `splash`, `cast`, `mayor`, `tibb`, `haul`, `guise`, `archery`, `first_ranks`, `thunder` and `lighthouse`. `shared.sh`, `online.sh` and `moon.sh` ran one after another with nothing beside them. `group` and `hands` were last run before the joining with 0.64.0: `group` passed, and `hands` failed the two checks explained there.
+
+**Joined with 0.68.0.** 60 runs, 0 failures: the seven suites and `life`, all the others named here, `giving`, `kindling`, `group`, `select`, and `moon.sh`, `ember.sh`, `shared.sh` and `online.sh` one after another. `hands` fails its two checks as before. `chunking`, `wire` and `select` ran again with protocol 60. After the joining of 0.68.1: `lagoon`, `moonstone`, `chunking`, `content`, `tiles`, `wire`, `night`, `moonlight`, `water`, `landmarks`, `route`, `combat`, `traveler`, `settlement`, `folk`, `moon.sh` and `shared.sh`, 0 failures.
+
+- **Old saves** go through archive 18 first (`wardrobe.gd melt`) and then through this one. `kindling` checks that with saves of 0.62.
+- **The night, measured again** with what a Healer can learn now. A Fighter with ten lessons has light for 30 to 34 % as before, since it is the cold that counts and not how fast Spirit comes back otherwise.
+- **What shines on somebody** (`tests/moonlight.gd`, 840 checks). Until then mending hid the moonlight, and a check expected that. Now it demands both, in whatever order they come and go, giving of oneself as well, and a pale face beneath them.
+- **Looked at in renders,** close by and at play zoom ([them](art/moonlight/both.jpg)). Simply added up, gold and blue were pink. With the blue made strong enough to hold its own, people looked painted, and nobody saw that a face was pale.
+
+**Looked at in real renders** (software drawing, not the Mac): the light on the hill and in town with the interface about it, the pale Spirit bar, and the Abilities page with all eight things on it.
+
+**Guessed:** ten minutes of cold, eight metres, and whether anybody wants to pay that. **Nothing was tried on a Mac.**
+
+### The lagoon without a moon
+
+**Spoilers.** [What it is](teachers.md#the-way-over-the-lagoon) · [How it works](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both), steps 1 and 6 of the light
+
+**Change.** On a night without a way somebody’s own light shows the rocks, and carries them and whoever keeps close. Version 0.74.0, protocol 64, archive 21 as before.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/lagoon.gd` | At new moon: one over and back in their own light, each step foreseen exactly; just as far as it reaches, with ten lessons and with sixty; a friend led over and back; a friend who falls behind, goes back, or is fetched; the light going out half way, of itself, by hand and with whoever signs out; the pool’s light, a torch, the day and a client’s word, none of which do it; under a moon as before; Seren’s line; what is drawn. In 70 seconds |
+| the same, for whoever falls out there | Under a moon they lie where they fell and a Healer walks out and raises them; when it sets they are on dry ground within half a minute, and a Healer reaches them from the shore or from behind; the same when a light goes out or is carried away; nobody who lies on land is moved. As a light: told of no way and no moonlight there, the thread leads to wherever the body is by now, back into it, and to ground from the shore and from the middle of the water. All of it solo as well |
+| the same, over a delay | A friend 2.5 m behind and one at the very edge, at 0, 100 and 200 ms there and back: no correction at all |
+| `tests/wisp.gd` | A light that sees somebody with a light of their own isn’t told that it is theirs |
+| `sh tools/rocks.sh` | A real server and two real clients in a minute. One tries it alone, is led over, and goes home in the dark. Out on the rocks they were off by 0 and 2 cm, on a bad line (`NETEM="90 30 0.03"`) by 8 and 4 |
+
+**Measured.** With nobody alight it takes the server less than a millionth of a second a tick, and with ten lights far away eight.
+
+**Where it still flickers.** Whoever runs ahead, along the very edge of a friend’s light, is off by a step or two now and then. So is whoever pushes against the water at the moment it is lit.
+
+**Results,** joined with 0.69.1. 54 suites, `life` among them, and `rocks.sh`, `moon.sh`, `shared.sh`, `ember.sh` and `online.sh`. All pass but `giving`, which expected two numbers where there are three now, was corrected and passes. **Joined with 0.70.0:** 51 suites, `coach`, `three`, `carriage` and `crowd` among them, and the same five with real connections. `shared.sh` failed once with “wrong RID”, the fault of clients without a screen that is described above, although every step passed; the second time it ran clean.
+
+**Joined with 0.71.0 to 0.72.2,** when whoever falls could get up as a light. After 0.72.1 one full round: 84 suites clean, `life` and all named above among them, and `rocks.sh`, `wisp.sh`, `moon.sh`, `shared.sh`, `ember.sh`, `online.sh` and `coach.sh` one after another. After 0.72.2 only `coach` and `chunking` again. What fails does so on `main` without this as well: `hands` twice as before; `roofs` once and `creatures` four times since 0.71, because the big shrine isn’t in [roofs.gd](../game/world/roofs.gd) and the two kinds of wisp are too alike for the suite (both [pass since](#073--the-sea-chest)); `hive_fights` twice, because it gives the Queen only three tries: over a hundred fights four Fighters and a Healer of 600 ranks win a third, on 0.71.0 as on 0.72.2; `relief` and `expedition`, which expect the old map.
+
+**Found by it, and mended.** The water first left the body just where the sand begins, and there a Healer’s hand didn’t reach it. And out on the rocks nobody could be mended or raised at all, moon or no moon, since 0.64.
+
+**`wisp.sh` is too close to its limit, on `main` as well.** It allows a light to be put right by 66 cm once on the way, two steps. In 13 runs here it was 17 to 80 cm, four times over; in 11 on `main` without this 0 to 80, once over. That is a difference chance can make, and nothing of this change runs for a light on its way. In `tests/wisp.gd`, where no packet is late, both sides agree exactly.
+
+**Looked at in a render** ([it](art/moonlight/led.jpg), software drawing, not the Mac). At first the rocks could be seen further off and not at their own feet, where the lit water outshone them. A body brought ashore lies on dry sand, its feet towards the water. **Nothing of it was tried on a Mac.**
 
 ## A wisp's speed, and where you have walked
 
@@ -1409,6 +1563,56 @@ balance.gd checks it under `afterwards`: eighteen ways to be mended or raised ar
 **The list of baked tiles was renewed with it** (`world/baked/stamps.json`). 0.63 had changed a prop's script, `pieces/stand.gd`, without it, so a fresh start built 904 tiles again, only to arrive at the files it already had. Whoever changes a file that props are made of should start the game once and commit that list.
 
 **When online.gd fails at "Sella greets",** look at the hour. Between about 17:30 and 21:30 in the world Ena may be standing at the font, on the way from the pier to Sella, and a conversation opens with whoever is nearest. The test then waits for the wrong person. It isn't the load on the machine, as was thought.
+
+## 0.67 · Faces in the village
+
+**Some spoilers in this section.**
+
+**Change.** New looks for all residents and the ship's crew, Chum and Tibb in Pebblewick, Tolliver, and the supply road. The same protocol and archive, a new tile check. [Status and route](project-status.md#067--faces-in-the-village-chum-tibb-and-the-supply-road--24-december).
+
+**New checks.** Run them from `game/` like the others.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/cast.gd` | Everybody has a look that can be made, no two share a face, no figure is stretched, and hats, hair and beards don't fight |
+| `tests/mayor.gd` | Chum's day, from the hall to his keg and home. Sitting, the rod, the line and the float in the water. That he has things to say to his float by day, and others at night. Tarn meets whoever lands and says it once, but isn't called out of the tavern. The errand, there and back. Who the toll goes to |
+| `tests/tibb.gd`, `tests/tibb_peers.gd` | Where he goes over days, that he is never in anybody's way, that nobody can speak to him, and that he only says what is true just then |
+
+To take pictures: `tests/residents_views.gd` and `tests/tibb_views.gd`. [How somebody's look is written](data-files.md).
+
+**Linux, Godot 4.7.2, isolated saves, with the bar and 0.63 in it, before 0.64 was joined:** 0 failures in 59 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, bar, cast (2,740 checks), mayor, tibb, needs, lighthouse, ember, indoors, roads, toll, tiles and chunking.
+
+**Again with 0.64 joined:** 0 failures in 59 suites, among them the seven gameplay suites, life, online, shared play, accounts, sharing, select, chunking, tiles, moonlight, walks, lagoon, lighthouse, tibb, mayor and cast, and `tools/moon.sh`. 
+
+**And with 0.66 joined, as it went to `main`:** 0 failures in 37 suites, among them the seven gameplay suites, life, online, shared play, splash, tiles, chunking, cast, mayor and tibb. Nothing is left for the graphics driver at the hive's mouth, from 22 m before it to 12 m inside (`tools/firsts.sh mouth`). The real start, from Gawky to the cabin aboard ship, was looked at in a render.
+
+**A start after pulling changed land.** A computer that had played before used to bake every changed tile again, although its bake came with it. Now it believes the one it was given, if what went into it and the bake itself are what `stamps.json` says. With the road's 29 tiles that is 7 s here instead of 14, of which every such start takes 7 anyway. A wrong bake is still found and made again.
+
+**Three tests hung on chance and were mended.** Tarn's distance was measured after he had walked on. Now and then a crab stood in the way to the lighthouse. And Tibb had to be on the pier 2% of the time, where six runs gave 1.7 to 4.7%.
+
+**`hands` fails twice, and does so on `main` (0d6b5f4b) too.** Ten people together no longer fit in one message: 1,400 bytes, where the test allows 1,350. The server copes, because works get only the room that is left and take turns. And eight busy works add 0.4 ms to a tick here, where the test allows 0.3. Run side by side, both versions took about the same.
+
+**Looked at in renders** (software drawing): everybody at close range and most of them where they stand, Chum on the pier with Tibb and Tarn, Tolliver at the bar, and eleven places along the road.
+
+**Not tried:** a Mac. How smoothly it runs there with 48 new figures, and how long the first import takes, nobody knows yet.
+
+**The travel map was drawn again.** Its tool still called a function that 0.63 had renamed, and has been mended.
+
+## The carrier's day
+
+**On Linux, 24 December.** `tests/haul.gd`, 0 failures: four days of the world second by second without a jump, out one day and back the next, his stops within sight of Wenna, Mab and Tolliver, as many passengers in the evening as in the morning, and room for him and a cart 1.6 m wide and 3 m long at every metre of the way, both ways. Asking where he is takes some 2 to 6 microseconds. **Nobody can see him yet.**
+
+## The supply road
+
+**On Linux, 24 December,** on the branch, before it joins the residents' new looks. The world was built again from `tools/penobay`. Built without the change it gives the same tiles as before, except for harmless numbering in `7_20`, which was kept as it is on `main`. 951 tiles baked, no problems. The same 1,719 dens with the same creatures, four of them moved.
+
+**0 failures** in roads (every road walked both ways, 190 minutes of walking), signs, toll, ways, landmarks, landscape, chunking, route, traveler, hunt, replay, settlement, combat, respawn, content, creatures, danger, wild, folk, hearths, muse, life, workshop, stride, weather, online and, run by itself, shared play (once).
+
+**Again on top of 0.62.0,** the same evening: built and baked anew with the lighthouse, 951 tiles, no problems, tile check `d70f2497040b`. The same 1,718 dens as on `main`, and only the road's tiles differ from it. 0 failures in roads, chunking, landscape, landmarks, signs, toll, ways, route, traveler, content, folk, guise, voyage, hunt, replay, life, lighthouse, needs, ember, combat, settlement, creatures, danger, hearths, wild, weather, respawn, muse and online.
+
+**A check of its own:** the solid parts of everything that stands within reach of the road were measured against its middle. From the last house of Pebblewick to the fort's gate only a torch at the halfway house, the toll's gateway, torches and bar stand within 6.5 m of it.
+
+**Looked at in real renders** (software drawing): eleven places along it, before and after. **Not tried on a Mac.**
 
 ## 0.62 · The lighthouse, small needs and the ember
 
@@ -1539,7 +1743,7 @@ To take pictures: `tests/lighthouse_views.gd`, `tests/needs_views.gd` and `tests
 
 **Run again on the merged 0.59.1, 0 failures:** stride, all of the suites named above, 0.59's weather, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/snow.sh`. `tests/hands.gd` was not run again. When spring buds and the lake rescue reached `main` the same day, they were merged too, and these ran once more, 0 failures: stride, the seven gameplay suites, system, atlas, archery, voyage, care, chunking, wire, select, accounts, sharing, weather, satchel, content, landmarks, delivery, shared, smooth and all four `tools/` runs.
 
-**`tools/shared.sh` can fail on a message that isn't the game's.** Over a poor link every check passed in all 5 runs, but 2 of them exited 1, on “1 RID allocations of type … DummyMesh” (or DummyTexture) “were leaked at exit”. The 0.59 on `main` did not show it in 4 runs. The cause is in Godot's stand-in renderer for `--headless`: making meshes and textures while a tile loads in the background loses a few. A small script doing only that, on the 0.59 from `main`, lost some in 5 of 5 runs, and in 0 of 5 with nothing loading in the background. A run that fails on that line alone, with every check passed, can be run again.
+**`tools/shared.sh` can fail on a message that isn't the game's.** Over a poor link every check passed in all 5 runs, but 2 of them exited 1, on “1 RID allocations of type … DummyMesh” (or DummyTexture) “were leaked at exit”. The 0.59 on `main` did not show it in 4 runs. The cause is in Godot's stand-in renderer for `--headless`: making meshes and textures while a tile loads in the background loses a few. A small script doing only that, on the 0.59 from `main`, lost some in 5 of 5 runs, and in 0 of 5 with nothing loading in the background. [Mended since](#without-a-screen-one-thread), so a run that fails now has a reason.
 
 **Load matters.** `shared.sh`, `online.sh` and `smooth.gd` each failed at least once here when other suites ran beside them, on the untouched copy too. Run one at a time, they pass.
 
@@ -1571,7 +1775,7 @@ All of that was run again after 0.58.1 was merged in.
 
 **The warning and its price, later still.** `tests/weather.gd` now plays a whole winter by the northern lakes and checks each thaw second by second: groans 250 s before, cracks 75 s before, never without a thaw after. It walks ashore from the first groan (147 m, bare ice and 40 cm of snow), runs from the cracks, stays on the ice, stays on an island, and checks what each costs. The same through a server's own world. `audio/trace.gd` hears the groans, cracks and the end; `-- ice` runs only that part. Two faults found this way: a bank under 20 cm of snow or more could be too slippery to leave the lake by, and a rescue could choose a shore that was still ice. 0 failures in `weather`, the seven gameplay suites, chunking, landmarks, accounts, sharing, wire, ways, lagoon, hive, water, night, voyage, leaks, system, blows, moonstone, outlook, wild, creatures and respawn, and in `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The replay plays out as before. Run again after 0.59.1 and 0.59.2 were merged in, with their own `stride`, `indoors`, `roofs` and `thunder`. The panel and the ice were seen in a real render. Nobody has heard the new sounds.
 
-**Seen twice.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, and later `Initializing already initialized RID`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer.
+**Seen twice.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, and later `Initializing already initialized RID`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer. [Mended since](#without-a-screen-one-thread).
 
 **Failing as on `main`, with the same lines:** `relief` (18), `walls` (5), `west` (1,682) and `expedition` (9). They describe retired maps.
 
@@ -1869,6 +2073,57 @@ The heaviest view is the same one as before and costs the same. New wood costs w
 
 **Still for the Mac:** the length of the draw, whether ranges can be learned, and the view levelling out on a hilltop.
 
+## 0.66 · Gawky and the bar
+
+**Change.** A loading screen, a start that looks over only what has changed, and the hive's shaders made ready behind the bar. Protocol 57, archive 17 and the tile check are those of 0.64. [Status](project-status.md#066--gawky-and-the-bar--24-december) · [How it works](technical-architecture.md#066--the-loading-screen).
+
+**Linux, Godot 4.7.2, isolated saves.** One new suite, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/splash.gd` | The version in words, the engine's own picture and ground, and no edge round it. The bar only goes forward, with and without a look at every file. A real world built behind it: solo play waits, nothing is drawn too soon, and afterwards everything moves, at full size. Work that never ends is given up. One letter changed, a file added and a file gone are each a change. What is prepared for the hive has a shader, once each. |
+
+**Run on the final code, 0 failures:** replay, system, hunt, route, combat, guise, settlement, workshop, traveler, display, identity, indoors, doorway, night, voyage, thunder, accounts, weather, sharing, hive, leaks, respawn, lagoon, roofs, water, outlook, hearths, lighthouse, smooth, moonstone, needs, departure, landmarks, ember, tavern, mayors_house, atlas, signs, wild, tiles, creatures, group, chunking and select, display with real windows, and `life.sh`, `shared.sh`, `online.sh`, `ember.sh` and `snow.sh`. The title Frog Lord came after them, and was looked at in renders of both screens. `tests/relief.gd` and `tests/west.gd` test the old map and failed before this as well.
+
+**Joined with 0.64.0 (the bar on 1 to 6, the lagoon and the hill) and run again:** all of these, with bar, satchel, archery, moonlight, walks, wire, folk and `moon.sh`, 0 failures in the end, and the way into the hive measured again by both doors. Two scripts with real clients failed once beside other programs and passed alone: `snow.sh`, where one client was put right by 8 cm in deep snow and 1 cm is usual, and `moon.sh`, which says itself that it wants the computer to itself.
+
+**Mistakes still stop the world.** In a copy of the game with everything in order and remembered: a comma missing from `creatures.json`, and a den with a creature that doesn't exist. Each was told of at two starts running, and the mended file went straight through.
+
+**Found by running it.** The first draft waited for a frame to be drawn. When the window can't be seen none is, so it stood still, and the world behind it stayed held after it gave up. Both are mended.
+
+**The hive, for the first time.** What the driver still has to make on the way in, from a fresh start with nothing remembered, 4 cores, drawing in software. The Mac is several times faster: there the mouth took 2 seconds. `sh tools/firsts.sh mouth` measures it, with `bare` for before.
+
+| Metres from the line | Before, at the mouth | After | Before, at the crack | After |
+| --- | --- | --- | --- | --- |
+| -22 | 4 programs, 2.0 s | 0, 0.01 s | 4 programs, 2.1 s | 0 |
+| -9 | 17 programs, 1.4 s | 0, 0.6 s | 0 | 0 |
+| -5 | 24 programs, 3.8 s | 0, 0.04 s | 0, 0.3 s | 0, 0.06 s |
+| -1 | 11 programs, 4.4 s | 0, 0.1 s | 0 | 0 |
+| 1 | 15 programs, 2.3 s | 0, 0.03 s | 41 programs, 6.5 s | 0, 0.09 s |
+| 5 | 1 program, 0.2 s | 0 | 0 | 0 |
+| 12 | 1 program, 0.3 s | 0 | 2 programs, 0.6 s | 1, 0.2 s |
+
+Times vary by a second or more from run to run, the numbers of programs by a few. The 0.6 s at 9 m came back in every run with no program behind it, and is not explained.
+
+Fewer programs were not enough. Drawn on plain boxes beforehand they were all made, and the way in still took seconds: the driver also goes by the mesh and the smoothing of edges. The real meshes brought it to nothing.
+
+**What it costs.** 117 programs behind the bar, 19 s here in software when nothing is remembered. By the 2 seconds the mouth cost on the Mac that is 3 to 4 there, *a guess*. When the driver here had kept them, 2.4 to 3.4 s.
+
+**The start,** until the world stands and before anything of it is drawn, three times each:
+
+| | |
+| --- | --- |
+| 0.63, every time | 10.1, 10.8, 10.6 s |
+| 0.66, nothing changed | 5.8, 5.7, 5.7 s |
+| 0.66, after a change, once | 12.7 s |
+
+
+**Left as it is.** 34 to 44 m before the mouth, and wherever else something is first drawn, there is still a hitch: 3 to 23 programs at each of the two in this test, which starts at the font and jumps there. These are a likely source of the "occasional loading hiccup". Only the hive is seen to so far.
+
+**Looked at in renders:** the loading screen at five points of the bar, the way it gives onto the ship, and the real client: Gawky moving over, the sign-in and the characters.
+
+**Still for the Mac:** how long both starts take, the longest frame at the mouth, whether later starts are quick or prepare everything again, and the picture while the Mac slides into full screen.
+
 ## 0.63 · Smoother roads
 
 **Change.** New land is made ready on another core and set down a little a frame, and the game slows down in the background. Protocol 56, archive 17 and the tile check are those of 0.62. [Status](project-status.md#063--smoother-roads--24-december) · [How it works](technical-architecture.md#063--tiles-made-on-another-core).
@@ -1907,6 +2162,28 @@ A run varies: 0.61 took 156 ms at the hive's mouth another time, and 88 at the f
 **Left as it is.** Each floor of the lighthouse takes 40 to 55 ms to make, the first time somebody climbs to it.
 
 **Still for the Mac:** the longest frame while running, the first time each new material is drawn, whether anything appears late, and whether the background setting is felt in heat and battery.
+
+### Without a screen, one thread
+
+**Change, on top of 0.70.0.** With `--headless`, clients read files and make tiles ready on the main thread: `stream.gd`, `tile_maker.gd` and `farland.gd`, where `apart` is false, as `neighbors.gd` does for residents. `hollow.gd` already did nothing there. With a screen nothing is different. The version stays, and neither host nor players have anything to do.
+
+**Why.** Godot's stand-in for the renderer, which it uses without a screen, breaks when two threads make meshes at once. Headless suites and shared scripts stopped now and then on `Parameter "m" is null`, `Attempting to initialize the wrong RID`, `unimplemented base type encountered in renderer scene cull` or meshes “leaked at exit”, with every check passed. **Such an error is now a reason to look, no longer to run it again.**
+
+**Linux, Godot 4.7.2, 25 December.** Runs with engine errors:
+
+| | `main` | With the change |
+| --- | --- | --- |
+| A small script, not kept: past new tiles at 24 m/s while the main thread makes 40 meshes a frame. 0.69.0 and 0.70.0 | 10 of 22 | 0 of 22 |
+| `sh tools/shared.sh`, up to three at a time on four cores. 0.69.0 | 1 of 6 | 0 of 10 |
+| The same. 0.70.0 | 0 of 5 | 0 of 10 |
+
+`shared.sh` met the error less often here than when it was first counted (two in five), so the first row says more than the other two.
+
+**0 failures and no renderer errors with the change, on 0.70.0:** tiles, walks, roofs, workshop, chunking, leaks, smooth, crowd, carriage, coach, lighthouse, the seven core suites, `life.sh`, `coach.sh`, `online.sh`, and `moon.sh` and `snow.sh` twice each. `relief` fails the same 18 checks as on `main`.
+
+**With a screen** (Xvfb, OpenGL), `main` and the change side by side: `tests/tiles.gd` passes on both. Past 28 tiles the work comes in the same order and takes 0.10 to 0.15 ms a frame in the mean on both. The longest frame is the ground of the first new tile, 24 to 72 ms, and varies as much with nothing changed: over 32 ms in 7 of 14 runs before, 7 of 14 with only comments added, 4 of 14 after.
+
+**What headless runs no longer try:** making tiles on other threads, which is what players have. After a change to `tile_maker.gd` or `stream.gd`, run `tests/tiles.gd` with a display too. The command is at the top of the file.
 
 ## 0.61 · Graphics settings
 
@@ -2238,8 +2515,128 @@ Linux, Godot 4.7.2, 22 December 2026.
 
 **0 failures on the finished change, with 0.63.0 merged in:** the seven gameplay suites, bar, system, satchel, atlas, identity, archery, stride, care, thunder, voyage, training, chat, night, display, landmarks, doorway, teachers, guise, ember, needs, lighthouse, evenings, tiles, chunking, accounts, sharing and select, with `life.sh`, `shared.sh`, `online.sh`, `hands.sh` and `ember.sh`. `ember.sh` exited 1 once beside another script, on the headless renderer's own leak, noted above, and 0 by itself. `online.sh` gave up once waiting for a server to start on a busy machine, and passed by itself. The seven, `life.sh`, `shared.sh`, system, identity, archery, stride, satchel, care and thunder also passed before it, on 0.61.
 
-**`tests/hands.gd` fails once, here and on `main` alike, at 0.62.0 and at 0.63.0:** "with a busy snapshot it is one datagram (1400 bytes)". Not looked into. Its timing check can fail too on a busy machine.
+**`tests/hands.gd` fails once, here and on `main` alike, at 0.62.0 and at 0.63.0:** "with a busy snapshot it is one datagram (1400 bytes)". Not looked into then, and [settled since](#one-message-one-datagram). Its timing check can fail too on a busy machine.
 
 Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --resolution 1280x720 -s tests/bar_views.gd`, with `-- client` for shared play.
 
 **Not tested.** A Mac, a trackpad, and a keyboard where the numbers need Shift.
+
+## Empty places, and Barrow
+
+| Test | Checks |
+| --- | --- |
+| `tests/crowd.gd` | 5,000 more residents cost nothing. Who is near is found by place, bodies are made and put away, and after a jump the nearest come first. |
+| `tests/three.gd` | The shivering monk by Mab's fire. |
+| `tests/haul.gd` | The timetable, the passengers and what people say of him. |
+| `tests/coach.gd` | A whole day with nobody near and with somebody there. In the way, spoken to, bitten, lying there, over a restart, raised, and not raised over and over. The price at the fort. The bandage. Playing alone. |
+| `tests/carriage.gd` | The coach as drawn: rolls as far as it goes, comes round, never under him when he falls, both hands on the shafts, and gone when nobody is near. |
+| `sh tools/coach.sh` | A real server and two real clients on the road with him. Both see him walk and fall, only the Healer is told to press, and the Healer raises him. Asking for things out of reach gives nothing. |
+
+**Linux, Godot 4.7.2, 25 December 2026, with 0.68.0 joined in.** 0 failures in the seven gameplay suites and some eighty others, among them care, raising, folk, training, hive_fights, accounts, sharing, select, chat, fishing and forge, and in `life.sh`, `shared.sh`, `online.sh` and `coach.sh`. Looked at in rendered stills: the coach by day and night, on the way home, at the fort and after a fall, Oswin's window and the bandage in the satchel. `tools/firsts.sh` at the hive's mouth is no slower than `main`.
+
+**Needs the Mac.** Whether anybody appears late when you run into the village, how Barrow looks in motion, and whether the bandage is worth its price.
+
+**`leaks.gd` found one fault in this work,** and it is corrected: after a fresh start in solo play the coach still held the old creatures.
+
+**Fail on `main` too, and were left alone:** `walls`, `expedition`, `places`, `relief`, `west` and one check in `hands`. `cost` prints errors there as well.
+
+**Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles were still made on others, so `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Since then tiles are made on the main thread there too, and [it no longer turns up](#without-a-screen-one-thread). Neither players nor the server were affected: a server draws nothing.
+
+## 0.72 · Making things, simpler
+
+The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get right, felling too complicated, Tarn hard to find, fishing clunky. [Their words](decisions.md#25-december--making-things-simpler) are kept apart from the results here.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026, on 0.70.0.** 0 failures in the seven gameplay suites, content, folk, mayor, water, felling, forge and fishing, `life.sh`, `shared.sh`, `fishing.sh` and `forge.sh` (a real server and two clients each). The suites also ran on an untouched copy of 0.70.0 before, except mayor and water; of the scripts only `life.sh` did. `online.sh`, accounts, sharing and select were run later, for 0.72.0.
+
+**Again with 0.71.0 joined in:** the same suites and scripts, `wisp` and `earth`, 0 failures. `wisp.sh` sometimes fails "her own eyes and the server agree to a step or two" when other scripts run beside it: 2 runs in 7 here, and 2 in 4 on untouched 0.71.0 with four at once. Alone it passed twice on each. Run it by itself.
+
+**As 0.72.0, protocol 62, before it went to `main`:** 0 failures in the seven gameplay suites, content, chunking, wire, accounts, sharing, select, felling, most of forge and fishing, `life.sh`, `shared.sh`, `online.sh`, `fishing.sh`, `forge.sh` and `wisp.sh`. The server reports tile check `e78cef1f4e30`, as in 0.71.0.
+
+**`hands` fails one check here and on the untouched copy:** with a busy snapshot the message is 1394 bytes.
+
+**Looked at:** a film of one mackerel by day, from cast to satchel, through the real cursor and **E**. Pictures of a tree cut, falling and split, and of the bar in the fire, half beaten, ready and quenched.
+
+**Needs the Mac.** All three with a real hand. Whether they are still worth doing a tenth time, now that they are easy. The sounds.
+
+## 0.73 · The sea chest
+
+**Change.** A chest of 40 spaces for every traveller in the Copper Kettle, and ten goods to a space. [Status and Mac route](project-status.md) · [Choices](decisions.md#25-december--the-sea-chest).
+
+**New suite,** `tests/chest.gd` (8 s, isolated storage): one and all in and out, a full satchel, a full chest, spares, nonsense, and 3,000 random moves after which everything is still there. The save, from archive 20 and spoilt ones. The prop stands where the data says, and it can't be opened from the street. The server's answers to whatever a client asks. Both windows by real clicks, and what **E**, **Esc**, **I** and walking off do. **New script,** `sh tools/chest.sh` (16 s): a real server and two clients at the same chest, each with their own things, one of them asking for what isn't theirs. The server's file on disk is read afterwards.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures, before and after, in the seven core suites, satchel, accounts, sharing, select, wire, content, tavern, system, bar, hearths, identity, `life.sh`, `shared.sh` and `online.sh`. After only: chest, chunking, kindling, needs, night, untraining, workshop, walks, voyage, mayors_house, leaks, teachers, haul, earth, group, tiles and `chest.sh`. The seeded replay still ends without a mismatch. The server reports tile check `1991ac30c6f5`.
+
+**Again with 0.72.2 joined in:** 0 failures in the seven core suites, chest, satchel, accounts, sharing, select, wire, content, tavern, system, bar, chunking, identity, coach, haul, training, kindling, needs, night, untraining, `life.sh`, `chest.sh`, `shared.sh`, `online.sh` and `coach.sh`.
+
+**`roofs` failed one check here and on the untouched copy, and passes since:** the Earth's shrine of 0.71 has room to stand under and wasn't listed in `world/roofs.gd`. All 57 m² of it is under the tree, whose leaves begin 4.3 m up, and none under the old man. In renders the crown has gaps in summer and is bare in winter, so it is in `OPEN` and rain and snow come through as before. Baking all 951 tiles again changes no file, so the version, protocol and tile check stay. Linux, Godot 4.7.2, 25 December 2026, on 0.73.0 and again on 0.74.0: 0 failures in `roofs`, `workshop`, `earth`, the seven core suites and `life.sh`, and on 0.74.0 in `creatures`. Nothing to try on a Mac.
+
+**Expectations changed on purpose.** Protocol 63, archive 21, and `tests/satchel.gd` counts in tens.
+
+**Looked at:** the chest in the room, and both windows open, at 1280 × 720. **Changed after looking:** the chest's window covered the prompt at the foot of the screen.
+
+**Needs the Mac.** Whether the chest is found without being told, whether moving things is quick enough with a trackpad, and whether anybody still notices their satchel filling up.
+
+## 0.75 · Something for the neck
+
+**Change. Spoilers.** Old Marrow leaves his claw now and then, Petra hangs it on a cord, and it is worn at the neck. [What it is, and the Mac route](crafting/named.md#built-old-marrows-claw) · [Choices](decisions.md#25-december--the-first-necklace).
+
+**New suite,** `tests/named.gd` (10 s, isolated storage): ten kinds of mistake in the data are named. The odds over 60,000 of the world's days: 5.3 falls on average, never more than 20, once a day, and nothing counted that taught nobody. The memory through a restart, a backup and spoilt files. Petra's two steps, and what happens without the part, the hide, the glints or a free space. The effect on heavy blows and on nothing else. The save, from archive 21 and spoilt ones. In a shared world: the draw, setting it down, picking it up, and getting it back when nobody does, when its owner leaves and when the server stops. Alone: the find, the pages by real clicks, and the development key.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** Joined with 0.74.0, 0 failures in the seven core suites, named, chest, satchel, content, draw, accounts, sharing, select, wire, tavern, system, bar, chunking, identity, coach, haul, training, kindling, needs, night, untraining, cast, guise, archery, blows, raising, moonlight, earth, folk, hive, smooth, ember, atlas, danger, facing, roofs, landmarks, creatures, `life.sh`, `chest.sh`, `shared.sh`, `online.sh` and `coach.sh`. The seeded replay still ends without a mismatch. **Before,** on 0.73.0: 0 failures in the same ones where they were run, except `creatures` and `roofs`, which 0.74 has put right since.
+
+**`hands` fails one check here as before:** with a busy snapshot the message is 1394 bytes.
+
+**Expectations changed on purpose.** Protocol 65, archive 22. Older saves in the tests lose the place at the neck, which they never had (`tests/places.gd` `before_neck`). `tests/draw.gd` knows of two rare things. `tests/chest_peers.gd` no longer looks for a player who has already left; that was a race in the test.
+
+**Looked at,** in the painted software renderer: the claw on the ground from near and at play zoom, the satchel, the character page with five places on the left, and Petra's conversation.
+
+**Changed after trying it.** A lone traveller who can't be hurt had not brought him down after 400 seconds, so the playtest route could not have been walked. **Shift+K** now leaves him one blow from falling as well. With six ranks he then takes 0.3 to 5 seconds, and a brand-new traveller 15 seconds to more than 100.
+
+**Needs the Mac.** The whole route. Whether the claw is seen in the grass, whether the character page is too crowded, and whether anybody cares about something nobody can feel. **How long it takes real people to get one is only calculated.**
+
+## 0.76 · Three weapons to tell apart
+
+**Change.** What is in the hand decides a blow. A real dagger for newcomers, and a maul to try in solo play. [Status and Mac route](project-status.md#076--three-weapons-to-tell-apart--25-december) · [Choices](decisions.md#25-december--weapons-the-first-step).
+
+**New suite,** `tests/weapons.gd` (8 s, isolated storage): the sword to the last number, two cuts to a blow, the maul's late landing and what it does when the creature has gone, changing in the middle of a swing, the three states, two hands against a torch, an ember and a bow, Bram's hilt, saves from before and after, what a client is told, and **Z** in solo play and online.
+
+**New numbers, which pass or fail nothing:** `tests/arms.gd` (what each weapon wins) and `tests/purse.gd` (what a newcomer earns in an hour). **For looking at:** `tests/weapon_views.gd`.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures before and after in route, combat, traveler, hunt, replay, settlement, respawn, blows, voyage, archery, bar, teachers, kindling, wire, satchel, character_studio, content and `life.sh`. After only: weapons, accounts, sharing, select, `online.sh`, care, identity, delivery, training, danger, elusive, coach, balance, wild, raising, moonlight, tibb, crowd, ember and earth.
+
+**`shared.sh` failed one check once,** "authority patrols away from players", and passed eight times after. It is chance, not weapons: on the untouched copy that creature strays outside what the test expects in 5 of 290 tries.
+
+**`hands` fails one check here and on the untouched copy:** with a busy snapshot the message is 1394 bytes. `creatures`, `departure` and `expedition` fail on both copies too.
+
+**Again with 0.74.0 joined in:** 0 failures in the seven core suites, weapons, wire, content, chunking, chest, needs, night, accounts, sharing, select, voyage, archery, blows, bar, satchel, kindling, teachers, wisp, untraining, `life.sh`, `shared.sh` and `online.sh`. **Not done:** `first_steps` was stopped at 500 seconds without a result, and wasn't tried on the untouched copy.
+
+**Again with 0.75.0 and the claw joined in:** 0 failures in the seven core suites, weapons, named, wire, content, chunking, chest, needs, night, accounts, sharing, select, voyage, archery, blows, bar, satchel, kindling, teachers, untraining, identity, draw, `life.sh`, `shared.sh` and `online.sh`. `hands` was not run again.
+
+**Expectations changed on purpose.** Protocol 66, archive 23, and one more number in what a client is told: what a shot costs, beside what a swing does.
+
+**Looked at:** each weapon from ready to struck on the Human, the Halfling woman, the Knott and the Frosk woman, and in the world at play zoom with a crab. **Changed after looking:** the maul's grip came down with its end in the face.
+
+**Needs the Mac.** Everything about how it feels, which is the whole question. The sounds are the sword's own, higher for the dagger and lower for the maul, and nobody has heard them.
+
+## One message, one datagram
+
+**Change.** `tests/hands.gd` had failed since 0.62 because a snapshot and the works beside it came to 1,394 bytes, over 1,350. They never travel together, so both the check and the server's sum were wrong. The server now gives the works a datagram of their own. No layout changed, so version and protocol stay as they are.
+
+**What the transport does,** measured with Godot 4.7.2, DTLS as the game sets it up, and a relay that noted every datagram:
+
+- Every `send_bytes` leaves at once in a datagram of its own (`put_packet` ends in a flush). Two messages of 1,000 bytes together are two datagrams, as are two of 1,394.
+- One message is cut in two above 1,363 bytes, and is lost if either half is. The 1,392 that Godot warns about is ENet's MTU with its headers in it. `Protocol.DATAGRAM` allows 1,350.
+
+**What it cost players.** The works got only what the snapshot left of 1,300 bytes. With eight or more people at the four ash trees, everybody missed 11 to 16% of what the trees beside them did. Now nobody misses any. There the snapshot is up to 1,232 bytes and the works up to 750. With fewer people nothing changes.
+
+**Checks in `hands`:**
+
+- The snapshot and the works each fit one datagram, counted as they leave a real connection. The limit itself is counted too: with 1,392 in its place the suite fails.
+- The time check keeps its 300 us. It timed one world after the other, so a slow second fell on one of them: 5 of 18 runs failed, on `main` and with this change alike, and the same code read from -107 to 423 us. The two worlds now take turns. 27 runs passed: 24 of them read 193 to 240 us, and three 254, 282 and 299 with the whole machine slower. With 120 us of extra work put in, it failed five times in five. A machine that is slow from beginning to end can still fail it, and `SLOW=1` is there for that.
+- "The page has its example" fails only where `docs/` isn't beside `game/`. It still fails there, and now says why.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures before and after in the seven core suites, wire, chunking, satchel, accounts, sharing, select, felling, ember, shared, chest, `life.sh`, `shared.sh`, `online.sh` and `hands.sh`, and after it in `fishing.sh`. All but `fishing.sh` again with 0.76.0 joined in, 0 failures.
+
+**One that comes and goes.** `forge.sh` fails on a busy machine, at "the camera is near" or "and answered": 5 of 12 on untouched `main` with six side by side. At the forge the server sends the very same bytes as before.
+
+**Not tested:** a Mac, and a real crowd over the internet.

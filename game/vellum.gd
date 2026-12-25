@@ -65,14 +65,14 @@ const PICTURES := {
 	"chub":"food/fish","mackerel":"food/fish","flounder":"food/fish","pollock":"food/fish","brook_trout":"food/fish","eel":"creatures/eel",
 	"venison":"food/meat","antler":"creatures/deer","fox_pelt":"creatures/fox","feather":"materials/feather","tusk":"creatures/bristleback",
 	"bear_hide":"materials/hide","wolf_pelt":"creatures/wolf","seal_oil":"tools/remedy","toad_gland":"creatures/frog",
-	"wisplight":"materials/pearl",
-	"glints":"goods/glints","stone":"own/ember","sword":"goods/sword","shield":"goods/shield",
+	"wisplight":"materials/pearl","old_claw":"own/claw","marrows_claw":"own/claw-cord","bandage":"care/bandage",
+	"glints":"goods/glints","stone":"own/ember","still":"own/crescent","sword":"goods/sword","knife":"tools/knife","maul":"tools/hammer","shield":"goods/shield",
 	"Fitness":"skills/fitness","Renewal":"skills/renewal","Poise":"skills/poise","Footwork":"skills/footwork","Dodge":"skills/dodge",
-	"Aim":"skills/aim","Force":"skills/force","Endurance":"skills/endurance","Vanguard":"skills/vanguard","Flow":"skills/flow",
+	"Aim":"skills/aim","Force":"skills/force","Endurance":"skills/endurance","Vanguard":"skills/vanguard","Flow":"skills/flow","Kindling":"skills/flow",
 	"Mending":"skills/mending","Solace":"skills/solace","Stewardship":"skills/stewardship","Spirit":"hud/spirit",
 	"Raising":"care/raise","Houndlore":"creatures/wolf","Pathfinding":"markers/signpost","Challenge":"goods/shield",
 	"Traveller":"professions/traveller","Fighter":"professions/fighter","Healer":"professions/healer",
-	"map":"hud/map","satchel":"hud/satchel","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","system":"hud/settings","speak":"hud/speak",
+	"map":"hud/map","satchel":"hud/satchel","chest":"dock/crate","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","system":"hud/settings","speak":"hud/speak",
 	"abilities":"hud/balance","where":"hud/facing",
 	"close":"hud/close","leave":"hud/leave","aid":"care/bandage","root":"herbs/root","lesson":"hud/lesson-time","note":"hud/note",
 	"share":"care/share","sense":"hud/sense","friend":"hud/letter",
@@ -123,13 +123,14 @@ func icon(id: String,center: Vector2,across:=36.0,fade:=1.0):
 		glyph("satchel",center,across,Color(BAG_TINTS[mini(Wardrobe.BAGS.keys().find(id),BAG_TINTS.size()-1)],fade))
 
 # Something from abilities.gd, for a hand or to do.
-func emblem(id: String,center: Vector2,across: float,fade:=1.0,dull:=false):
+# shown: another picture of it, such as whatever weapon it is.
+func emblem(id: String,center: Vector2,across: float,fade:=1.0,dull:=false,shown:=""):
 	var about: Dictionary = Deeds.ALL[Deeds.plain(id)]
 	var tint := Color(MUTED if dull else Color(about.tint),fade)
 	if about.picture=="bow":
 		draw_bow(center,across,tint)
 	else:
-		glyph(about.picture,center,across,tint)
+		glyph(shown if shown else about.picture,center,across,tint)
 
 # The icon library has no bow, so this one is drawn: a limb, its string and an
 # arrow across it, leaning as the sword does.

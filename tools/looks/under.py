@@ -368,7 +368,8 @@ def make(cache, body):
     assemble(body, fit, new)
 
 
-def assemble(body, fit, new):
+def assemble(body, fit, new, stand_only=False):
+    """stand_only: no more than the anatomy as it stands on this figure's bones, for what is worn over it (wear_bodies.py)."""
     k, P, an = fit.k, fit.paint, fit.A
     guv, gt, gp, kind, hand = parts(body)
     _, joints, weights, _, bones, _ = pm.load(A / (body + "_gear.glb"))
@@ -412,6 +413,8 @@ def assemble(body, fit, new):
     p = fit.settle(thick(gp, gt[trunk], 6), low, tip)
     S, E, W = fit.to
     w = forearms(an.w, names, np.where(fit.along < 1, (fit.along - 1) * np.linalg.norm(E - S) / np.linalg.norm(W - E), fit.along - 1))
+    if stand_only:
+        return p, w, names, boots
     skin = Skin(fit, p, w)
     stood = p.copy()
     # The Frosk's hands were made to end in a ragged sleeve, which goes a little past the wrist.

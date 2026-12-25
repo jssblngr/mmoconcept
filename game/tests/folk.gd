@@ -49,7 +49,8 @@ func hours():
 
 func places(motion):
 	var folk := Folk.new(motion)
-	check(motion.bodies.size()==Residents.PEOPLE.size(),"everyone stands in the way before the day starts")
+	# But for Barrow, who comes and goes with the clock (coach.gd).
+	check(motion.bodies.size()==Residents.PEOPLE.size()-1,"everyone stands in the way before the day starts")
 	for id in Residents.PEOPLE:
 		check(Residents.PEOPLE[id].place==Residents.PEOPLE[id].home,"%s begins at home" % id)
 	check(not folk.lives.care.hours,"Sella stays beside the font")
@@ -112,7 +113,12 @@ func day(motion):
 	var movers := been.keys().filter(func(id): return folk.lives[id].hours.size()>1)
 	check(movers.size()>=12,"the village has %d people about" % movers.size())
 	for id in movers:
-		check(been[id].size()>=3,"%s goes places (%s)" % [id,been[id].keys()])
+		# Chum goes to one place, and home again.
+		var spots := {}
+		for entry in folk.lives[id].hours:
+			for name in entry.spots:
+				spots[name] = true
+		check(been[id].size()>=mini(3,spots.size()),"%s goes places (%s)" % [id,been[id].keys()])
 		check(walked[id]>20,"%s walks (%d m)" % [id,walked[id]])
 	check(walked.care==0,"Sella has not moved")
 	check(spoken>20,"%d lines overheard in a day" % spoken)
@@ -166,7 +172,7 @@ func manners(motion):
 		turns += 1
 	check(state==-1,"an impossible walk is given up")
 	folk.home()
-	check(motion.bodies.size()==Residents.PEOPLE.size() and tarn.place==tarn.home,"home again")
+	check(motion.bodies.size()==Residents.PEOPLE.size()-1 and tarn.place==tarn.home,"home again")
 
 func book():
 	var b = preload("res://wardrobe.gd").new()
@@ -228,7 +234,7 @@ func words():
 		for l in lines:
 			check(l[0] in ["host","factor","quay"],"only those present speak")
 	for id in Residents.PEOPLE:
-		check(Voices.VOICES.greetings.has(id),"%s has more to say" % id)
+		check(Voices.VOICES.greetings.has(id)!=Residents.PEOPLE[id].apart,"%s has more to say" % id)
 	var bad := Content.problems_in("voices",{"soon":["Hm."],"unsure":["Hm."],"greetings":{"qauy":{"any":["Hello."]}},"topics":{},"asides":{"host":["x".repeat(90)]},"exchanges":[],"news":{"raised":["{whom}"],"fell":["a"],"hunt":["a"],"pledge":["a"],"joined":["a"]}})
 	# What activities have to tell (making.json news) is not this fixture's business.
 	bad = bad.filter(func(l): return not "is missing" in l)
@@ -266,7 +272,7 @@ func shared_play():
 	# Upstairs and in the cellar nobody meets the people of the street.
 	var hall := Vector2(1424,3982)
 	var m = a.fight.motion
-	orris.place = hall
+	Residents.put("host",hall)
 	m.point = hall+Vector2(1.2,0)
 	for level in [-1,0,1]:
 		m.storey = level

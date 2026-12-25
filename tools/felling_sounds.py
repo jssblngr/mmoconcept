@@ -119,11 +119,6 @@ def main():
     snap = [take("wood_breaking_0%d" % i) for i in (1, 2, 3, 4)]
 
     write("chop", mix((hit[0], .9, 0), (snap[0][:int(.3 * SR)], .45, .02), (thump(.25, 95), .5, 0)), -5)
-    write("glance", mix((band(hit[1], 700, 9000), .8, 0)), -13)
-    write("thud", mix((band(hit[2], 40, 700), .9, 0), (thump(.2, 110), .5, 0)), -10)
-    write("stuck", mix((band(hit[2], 40, 900), .9, 0), (creak(.5, 70, 24), .45, .06)), -9)
-    write("ring", mix((hit[1][:int(.05 * SR)], .35, 0), (tone(.8, [(318, 1, 7), (742, .6, 11), (1290, .35, 16)]), .9, 0)), -9)
-    write("hollow", mix((band(hit[2], 40, 500)[:int(.12 * SR)], .5, 0), (tone(.4, [(104, 1, 13), (187, .5, 18)]), .9, 0)), -7)
     write("tick", mix((band(snap[1][:int(.09 * SR)], 500, 9000), .9, 0), (band(snap[2][:int(.05 * SR)], 500, 9000), .5, .21)), -10)
     write("creak", creak(1.3, 26, 62), -8)
     write("shiver", mix((creak(1.5, 40, 95), .5, 0), (rustle(1.8), .6, .1)), -8)

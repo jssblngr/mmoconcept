@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.64.0, 24 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.76.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -12,6 +12,38 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**0.76 · A real dagger.** Whoever steps ashore from now on fights with the captain’s dagger, and it is one: quick, light and close. Everybody else keeps their sword.
+
+**0.75 · Something for the neck.** There is a place for a necklace, and no shop that sells one.
+
+**0.74 · Odds and ends.** Small things were put right.
+
+**0.73 · Your sea chest.** It came off the ship with you and stands in the Copper Kettle: 40 spaces that nobody else can open. Ten of one good now share a space.
+
+**0.72.2 · A hand for Barrow.** Healers learn a little by raising him.
+
+**0.72.1 · Healers better in company.** They mend themselves faster and start more quickly. Later on, strong creatures are too much for a Healer alone.
+
+**0.72 · Left, right, caught.** Fishing, felling and the forge are much simpler. Follow a fish left and right, chop a tree with one press, and beat an axe head in half a minute.
+
+**0.71 · A light in the mist.** When you fall, press Space and go for help as a small light. Or go to ground, and come up at one of the Earth's shrines. Find them: an old man in stone with a tree growing from his back.
+
+**0.70 · Barrow drives the coach.** The goods for Fort Rostock are on the road, and Barrow believes they are passengers. Oswin at the fort sells bandages. People you can't see no longer cost anything.
+
+**0.69.1 · Quicker with the rats.** Trained Fighters make short work of easy creatures, and walk back to the well less often.
+
+**0.69 · After dark.** Not every light in the night is a torch. We’ll leave it at that.
+
+**0.68.1 · Only sand.** The two old flat stones at Moonpool are gone.
+
+**0.68 · Healers give of themselves.** A new Healer begins with little, and Ena has one new lesson to begin with. When Spirit runs out, a Healer can let go, press again, and go on with their own Health. You will hear it.
+
+**0.67.1 · Pip, on toast.** Pip has something new to say about the eggs, and small things were put right.
+
+**0.67 · Faces in the village.** Everybody in the world has a new face of their own, and no two are alike. Tarn sends newcomers to see the mayor. The road from Pebblewick to Fort Rostock is wide and clear.
+
+**0.66 · Gawky and the bar.** A loading screen with a face on it, and you sign in beside him. What the hive needs is made ready while the bar runs, so that walking in no longer stops the game.
 
 **0.64 · Quiet at the lagoon.** The two flat stones at Moonpool don’t do anything any more. The server keeps a note of the land each traveler has walked, which nobody else can see.
 
@@ -72,7 +104,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 - Healing by contact, raising the fallen, and learning from a fight you shared.
 - A discovery that one person can never open alone.
 
-**Making things.** Fishing, felling trees and the forge can be tried. Each is a small game of its own. Nib buys the fish.
+**Making things.** Fishing, felling trees and the forge can be tried. Each is quick and easy to do many times over. Nib buys the fish.
 
 **Not built yet:** the advanced classes and guilds, the rest of the crafts and their trade, and the three northern lakes. [What comes next](docs/roadmap.md).
 
@@ -94,7 +126,7 @@ You need the standard [Godot 4.7.2 editor](https://godotengine.org/download/arch
 2. In Godot, import `game/project.godot` and wait for the import bar to finish.
 3. Press **F5**. You wake aboard a ship. The line at the top of the screen says what is next.
 
-Once ashore, the malt yard northeast of the font has rats for a first fight. Varn, in the red cloak by the yard, makes Fighters. Sella, at the font, makes Healers, which takes two friends online.
+Once ashore, the malt yard northeast of the font has rats for a first fight. Varn, in the red plaid by the yard, makes Fighters. Sella, at the font, makes Healers, which takes two friends online.
 
 ### Together
 

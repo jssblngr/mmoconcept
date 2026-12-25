@@ -11,6 +11,11 @@ static var HELPING: Dictionary = Care.Training.HELPING
 static var MENDING: Dictionary = Care.Training.MENDING
 const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
+const Coach = preload("res://coach.gd")
+const Dressing = preload("res://dressing.gd")
+const Named = preload("res://named.gd")
+const Content = preload("res://content.gd")
+const SeaChest = preload("res://sea_chest.gd")
 const Clock = preload("res://clock.gd")
 const Weather = preload("res://weather.gd")
 const Hands = preload("res://making/hands.gd")
@@ -30,6 +35,7 @@ const Sharing = preload("res://server/sharing.gd")
 const Draw = preload("res://server/draw.gd")
 const REST: float = preload("res://world/map.gd").REST
 const Archery = preload("res://archery.gd")
+const Wisp = preload("res://wisp.gd")
 # How near whoever fought a creature must be when it falls to learn from it:
 # as far as a bow reaches, and a few steps more.
 const CREDIT := 12.0
@@ -49,6 +55,7 @@ var habitat
 var people := {}
 var dev := false      # a development server (host.gd): F7 changes bodies
 var drops := {}
+var adrift := {}      # who is a small light just now (wisp.gd): who -> Guest
 var serial := 0
 var tick := 0
 var writes := 0
@@ -60,6 +67,8 @@ var clock := Clock.new()
 # is fine and nothing lies on the ground.
 var weather := Weather.new()
 var folk
+var named := Named.new()     # how often those with names have fallen for nothing
+var coach                    # Barrow, who is no traveller but may be bitten and raised like one
 # What travellers did lately, for residents to gossip about (voices.gd).
 # Kept in memory only, and only things the whole village could have seen.
 var news := []
@@ -110,6 +119,8 @@ class Guest:
 	# The part of a helper's lesson too small to give yet.
 	var helping := 0.0
 	var hinted := -36000
+	# The small light they are while their body lies there (wisp.gd), or null.
+	var light
 	# Seconds there and back to them, as the server measures it (host.gd).
 	var delay := 0.0
 
@@ -120,6 +131,10 @@ class Guest:
 	func free_hands():
 		fight.care.release()
 		fight.archery.lower()
+
+	# Where they see and hear from.
+	func eye() -> Vector2:
+		return light.point if light else fight.motion.point
 
 	func halt():
 		free_hands()
@@ -157,11 +172,15 @@ func _init(map,place=false):
 	glass = Sunglass.new(habitat.motion.map)
 	pool = Moonpool.new(habitat.motion.map)
 	folk = Folk.new(habitat.motion)
+	folk.clock = clock
+	folk.weather = weather
+	coach = Coach.new(habitat,folk,weather)
 	making = Hands.new(habitat.motion)
 	# Not self: the runner holding the world that holds it would leak both.
 	var here: WeakRef = weakref(self)
 	making.threat = func(who): return here.get_ref().hunted(who)
 	habitat.motion.map.open_sites.erase(Lagoon.SITE)
+	habitat.motion.map.bearers.clear()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(storage))
 
 static func valid_name(who: String) -> bool:
@@ -226,6 +245,7 @@ func land(g: Guest,body: String,guise = null) -> bool:
 		return false
 	var spot: Vector2 = preload("res://voyage/plan.gd").ASHORE
 	g.fight.motion.point = g.fight.motion.resume(spot)
+	folk.welcome()
 	return g.book.save()
 
 # Owner is empty only for trusted local fixtures. Online play always passes
@@ -299,8 +319,29 @@ func untended(g: Guest):
 		if other.fight.care.target==g.fight.get_instance_id():
 			other.fight.care.release()
 
+# A find or a necklace set down for somebody, and not taken, goes back to whoever
+# set it down, when its time is up or when they leave. Ordinary goods don't.
+func give_back(who: String):
+	for n in drops.keys():
+		if drops[n].get("who","")==who:
+			hand_back(drops[n])
+			if drops[n].items.is_empty():
+				drops.erase(n)
+
+func hand_back(b: Dictionary):
+	var g: Guest = people.get(b.get("who",""))
+	if not g:
+		return
+	for id in b.items.filter(func(item): return Named.precious(Wardrobe.ITEMS[item])):
+		b.items.erase(id)
+		var title: String = Wardrobe.ITEMS[id].title
+		g.fight.log_event("Nobody took it. You have %s back." % title if g.book.recover(id) else "Nobody took it. %s is in your sea chest." % title)
+		g.changed = true
+		g.dirty = true
+
 func leave(who: String):
 	var g: Guest = people[who]
+	give_back(who)
 	sharing.leave(who)
 	interrupt(g)
 	making.stop(who,"gone")
@@ -309,9 +350,12 @@ func leave(who: String):
 	g.peer = 0
 	g.kindled = 0.0
 	g.tending = false
+	Wisp.end(self,g)
 	g.expires = tick+480
-	# What is left of the Moon's light goes with them.
-	g.dirty = g.dirty or g.book.moon.left>0
+	# What is left of the Moon's light, and of the cold, goes with them. Their own
+	# goes out.
+	g.dirty = g.dirty or not Moonlight.idle(g.book)
+	Moonlight.put_out(g.book)
 	checkpoint(g)
 	if not g.threatened():
 		people.erase(who)
@@ -387,9 +431,16 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	var f = g.fight
 	var result := {}
 	if f.player.health<=0:
+		if verb=="wisp":
+			Wisp.ask(self,g,key)
+			return {}
+		if verb=="ground":
+			# Said before they choose (earth.gd). "return" is the choice.
+			return {"ground":Services.Earth.ask(g.book,weather.day)}
 		if verb!="return":
 			return {}
 		interrupt(g)
+		Wisp.end(self,g)
 		Services.depart(g.book)
 		make_room(f.motion,g)
 		g.last_health = f.player.health
@@ -413,6 +464,10 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if making.busy(g.who) or not g.book.sheathe(key=="off"):
 			return {}
 		f.log_event(g.book.blade_line())
+	elif verb=="light" and Moonlight.owns(g.book) and key in ["on","off"]:
+		var word := Moonlight.turn(g.book,key=="on",Moonlight.dark_enough(f.motion,clock.hour))
+		if word:
+			f.log_event(word)
 	elif verb=="bow" and key in ["on","off"]:
 		if making.busy(g.who):
 			return {}
@@ -453,9 +508,15 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			f.care.release()
 		f.log_event(g.book.torch_line())
 	elif verb=="wear" and key in ["on","off"]:
+		if Wardrobe.ITEMS.get(id,{}).get("slot","")==Named.NECK and g.threatened():
+			f.log_event(Content.hint("not_now"))
+			return {}
 		if not g.book.change(id,key=="off"):
 			return {}
 		f.log_event("Changed your attire.")
+	elif verb=="use" and id==Dressing.ITEM:
+		if not Dressing.apply(g.book,g.threatened()):
+			return {}
 	elif verb=="body" and dev and Wardrobe.chosen(key) and key!=g.book.body:
 		# Who somebody is was settled aboard ship (0.58). Only a development
 		# server lets them change it here.
@@ -491,6 +552,13 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if full:
 			g.book.warn_full()
 		if haul.is_empty():
+			return {}
+	elif verb in ["stow","fetch"] and key in ["one","all"]:
+		# Into their sea chest or out of it, standing beside it (sea_chest.gd).
+		if not SeaChest.beside(f.motion) or g.threatened():
+			return {}
+		g.free_hands()
+		if not (SeaChest.put(g.book,id,key=="all") if verb=="stow" else SeaChest.take(g.book,id,key=="all")):
 			return {}
 	elif verb=="find":
 		# Something that somebody in Pebblewick is missing (needs.gd). It goes
@@ -561,7 +629,7 @@ func context(g: Guest) -> Dictionary:
 	for other in people.values():
 		if other!=g and other.peer and other.fight.player.health>0 and g.fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(g.fight.motion.point)<=COMPANY:
 			near += 1
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today(),"glass":glass.outlook()}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":g.fight.player.health/g.fight.player.vitality,"news":news,"me":g.who,"day":today(),"glass":glass.outlook(),"coach":coach.report()}
 
 # The day of the world, from midnight to midnight.
 func today() -> int:
@@ -596,6 +664,12 @@ func rained_on(g: Guest):
 
 # Yesterday's errands are over (needs.gd).
 func turned_over(g: Guest):
+	var muddy: bool = g.book.earth.mud>0
+	if Services.grounded(g.book,WEATHER_TICKS*DT,tick-g.idle_tick<Services.Earth.RESTS*60):
+		g.dirty = true
+	if g.book.earth.mud>0 and g.fight.motion.rain()>.3:
+		g.book.earth.mud = maxf(.1,g.book.earth.mud-9.0*WEATHER_TICKS*DT)
+	g.dirty = g.dirty or muddy!=(g.book.earth.mud>0)
 	var over := Needs.tidy(g.book,today())
 	if over[0]:
 		g.changed = true
@@ -603,13 +677,20 @@ func turned_over(g: Guest):
 	if over[1]:
 		g.fight.log_event(over[1])
 
-# The Moon's light on them runs down (moonlight.gd), while they are here.
+# The Moon's light on them runs down (moonlight.gd), and the cold passes, while
+# they are here.
 const KEEPS_COUNT := 15      # seconds of it a crash could give back
 func waned(g: Guest):
-	if g.book.moon.left<=0 or not g.peer:
+	if not g.peer or Moonlight.idle(g.book):
 		return
-	if Moonlight.wane(g.book,WEATHER_TICKS*DT,clock.hour,clock.day) or fposmod(g.book.moon.left,KEEPS_COUNT)<WEATHER_TICKS*DT:
+	if Moonlight.pass_by(g.book,WEATHER_TICKS*DT,clock.hour,clock.day):
+		g.changed = true
 		g.dirty = true
+	elif fposmod(g.book.moon.left+g.book.moon.cold,KEEPS_COUNT)<WEATHER_TICKS*DT:
+		g.dirty = true
+	var said := Moonlight.noticed(g.book)
+	if said:
+		folk.said.append(said)
 
 # A lake whose ice is going, and whoever is out on it or on an island in it.
 func thawed(g: Guest):
@@ -646,6 +727,7 @@ func live():
 		if g.speaker:
 			held[g.speaker] = p
 	folk.step(DT,clock.hour,near,held)
+	coach.step(DT,clock.day,near,held)
 	if tick%3600==0:
 		news = news.filter(func(n): return tick-n.tick<NEWS_TICKS)
 
@@ -678,6 +760,9 @@ func advance(s):
 		if seems<nearest and Encounter.heeds(s,p,f.motion.velocity.length()):
 			nearest = seems
 			choice = who
+	# Barrow is there to be bitten too, but nothing stays up for his sake.
+	if coach.fight and closest>0 and coach.draws(s,nearest):
+		choice = Coach.WHO
 	# Far from every traveller (or with none in the world): asleep.
 	s.asleep = Encounter.sleeps(s,closest)
 	if s.asleep:
@@ -687,15 +772,19 @@ func advance(s):
 	if not s.alert or s.quarry!=choice or tick>s.intercept_until:
 		s.intercept = ""
 	if taunter:
-		if choice and choice==s.quarry and taunter!=choice and people[choice].peer:
+		if choice and choice==s.quarry and taunter!=choice and soul(choice).peer:
 			s.intercept = taunter
 			s.intercept_until = tick+180
 		choice = taunter
 	s.quarry = choice
-	var owner = habitat if choice=="" else people[choice].fight
+	var owner = habitat if choice=="" else soul(choice).fight
 	owner.advance_creature(s,DT)
 	if owner.cries:
 		pass_on(owner)
+
+# A traveller, or Barrow while he is about. Null for anybody else.
+func soul(who: String):
+	return coach if who==Coach.WHO and coach.fight else people.get(who)
 
 # What was heard by more than whoever a creature is after (encounter.gd cries).
 func pass_on(owner):
@@ -756,13 +845,15 @@ func award(s,finisher):
 	for who in had:
 		gains[who] = roundi(people[who].book.gain_for(s.definition)*taught*had[who])
 	for who in s.felled:
-		if people.has(who) and people[who].fight.player.health<=0:
-			people[who].fall = {"kind":s.definition,"taught":taught,"blow":s.felled[who],"had":had}
+		var g = soul(who)
+		if g and g.fight.player.health<=0:
+			g.fall = {"kind":s.definition,"taught":taught,"blow":s.felled[who],"had":had}
 	for who in s.bites:
-		if people.has(who) and people[who].fight.player.health>0 and tick-s.bites[who].tick<=600:
-			var kept: Array = people[who].sores.filter(fresh_sore)
+		var g = soul(who)
+		if g and g.fight.player.health>0 and tick-s.bites[who].tick<=600:
+			var kept: Array = g.sores.filter(fresh_sore)
 			kept.append({"kind":s.definition,"taught":taught,"had":had,"aid":s.bites[who].aid.duplicate(),"tick":tick})
-			people[who].sores = kept
+			g.sores = kept
 	for who in s.efforts:
 		if not people.has(who):
 			continue
@@ -782,6 +873,11 @@ func award(s,finisher):
 	if s.definition.xp>=NOTABLE:
 		remember("hunt",{"who":finisher.who,"beast":s.definition.name})
 	var items: Array = finisher.book.spoils(s.definition)
+	# What a creature with a name leaves now and then, while it still teaches
+	# somebody who was there (named.gd).
+	var part := named.fell(s.definition.id,gains.values().any(func(gain): return gain>0),today())
+	if part:
+		items.append(part)
 	for item in items.filter(Draw.rare):
 		draw.open(s,item,finisher.who)
 	items = items.filter(func(item): return not Draw.rare(item))
@@ -799,7 +895,7 @@ func award(s,finisher):
 static func raise_part(g: Guest,kind: Dictionary,blow: float) -> float:
 	return Care.raise_worth(blow)*(1.0 if g.fight.player.raise_depth+1e-9>=blow else g.book.grasp_of(kind))
 
-func credit_raise(helpers: Array,patient: Guest):
+func credit_raise(helpers: Array,patient):
 	for s in patient.fight.spiders:
 		if s.health>0 and s.felled.has(patient.who):
 			for g in helpers:
@@ -824,6 +920,7 @@ func credit_raise(helpers: Array,patient: Guest):
 # On their feet, raised or home by the font: no longer anyone's to raise.
 func up_again(g: Guest):
 	g.fall = {}
+	Wisp.end(self,g)
 	for s in g.fight.spiders:
 		s.felled.erase(g.who)
 
@@ -906,9 +1003,11 @@ func step():
 	if tick%30==0:
 		sync_chunks()
 	live()
+	lead()
 	draw.advance()
 	for n in drops.keys():
 		if tick>=drops[n].until:
+			hand_back(drops[n])
 			drops.erase(n)
 	for who in people.keys():
 		var g: Guest = people[who]
@@ -921,11 +1020,26 @@ func step():
 			g.speaker = ""
 			g.book.reviewing = ""
 		consume(g)
+		if g.book.moon.on:
+			if Moonlight.burn(g.book,DT):
+				g.changed = true
+				g.dirty = true
+			else:
+				alight.append(g)
 		if tick-g.received>20 and (g.active or g.fight.care.self_active or g.fight.archery.aiming):
 			g.active = false
 			g.fight.care.release()
 			g.fight.archery.lower()
 		if g.fight.player.health<=0:
+			if g.fight.motion.storey==0:
+				var lies: Vector2 = lagoon.bring(g.fight.motion,g.fight.motion.point,DT)
+				if lies!=g.fight.motion.point:
+					g.fight.motion.point = lies
+					g.dirty = true
+			if g.light:
+				# Ice that has gone moves them too (thawed).
+				g.light.home = g.fight.motion.point
+				g.light.drift(g.fight.motion.map,g.direction,g.active and tick-g.received<=20,DT)
 			g.active = false
 			g.fight.archery.drop()
 			g.fight.player.lain += DT
@@ -991,12 +1105,16 @@ func step():
 		if hp>0:
 			f.retaliate(who,tick,awake)
 			g.tending = Services.recover(f,g.tending,g.active,g.safe(),DT)
+			if f.player.dressed:
+				Dressing.step(f,g.active,g.threatened(),DT)
 			if hp>f.player.health:
 				g.dirty = true
 				draw.note(who,f.motion.point)
+	coach.suffer(tick,awake)
 	for s in awake:
 		if s.swept:
 			s.swept = false
+			coach.brushed(s,tick)
 			for who in people:
 				var hp: float = people[who].fight.player.health
 				people[who].fight.brushed(s,who,tick)
@@ -1023,7 +1141,7 @@ func step():
 		sharing.advance(0.0)
 	for g in people.values():
 		var f = g.fight
-		if g.dirty or f.player.cooldown==f.player.INTERVAL or tick%15==0:
+		if g.dirty or f.player.cooldown==f.player.interval or tick%15==0:
 			checkpoint(g)
 
 # What people are doing with their hands (making/hands.gd).
@@ -1054,11 +1172,32 @@ func paid(g: Guest):
 		g.changed = true
 		g.dirty = true
 
-# The way over the lagoon (lagoon.gd): the Moon alone decides, for everybody.
+# The way over the lagoon (lagoon.gd): only the hour and the moon count, the same for everybody.
+# On a night without, somebody's own moonlight will do, for them and whoever keeps
+# close. Nobody is asked about that but those who have one lit.
 var lagoon
+var alight := []             # guests with a light of their own, as of the last step
 func tide():
+	var map = habitat.motion.map
 	if tick%LOOK_ROUND==0:
-		lagoon.look(habitat.motion.map,clock.hour,clock.moon)
+		lagoon.look(map,clock.hour,clock.moon)
+		if map.bearers and not lagoon.open and Lagoon.moonless(clock.hour,clock.moon):
+			for g in people.values():
+				if g.fight.motion.shone_on(g.fight.motion.point)>0 and Lagoon.on_rocks(g.fight.motion):
+					g.book.led = Moonlight.night_of(clock.day)
+
+# Where they are now, before anybody takes another step: what everybody has been
+# told, so that their own games foresee the same (prediction.gd shine).
+func lead():
+	if alight.is_empty() and habitat.motion.map.bearers.is_empty():
+		return
+	var there := []
+	for g in alight:
+		var m = g.fight.motion
+		if m.lit>0 and m.storey==0 and g.peer and m.point.distance_squared_to(lagoon.centre)<Lagoon.NEAR*Lagoon.NEAR:
+			there.append([m.point,m.lit])
+	habitat.motion.map.bearers = there
+	alight.clear()
 
 # The glass on the lighthouse (0.62, sunglass.gd): who is up at it, who has a
 # coal below, and the hour and the cloud over it. Only living, connected
@@ -1106,8 +1245,8 @@ func steep():
 	for who in bathers:
 		var g: Guest = people.get(who)
 		if g and g.fight.motion.storey==0:
-			var may: bool = g.peer!=0 and g.fight.player.health>0 and Moonlight.empty_handed(g.book) and Moonlight.due(g.book)
-			near.append([who,g.fight.motion.point,may,Moonlight.warm(g.book)])
+			var may: bool = g.peer!=0 and g.fight.player.health>0 and Moonlight.due(g.book)
+			near.append([who,g.fight.motion.point,may,Moonlight.warm(g.book),Moonlight.empty_handed(g.book)])
 	for who in pool.advance(DT,Moonlight.moonlit_night(clock.hour,clock.moon),near):
 		var g: Guest = people[who]
 		Moonlight.give(g.book,clock.day)
@@ -1119,7 +1258,7 @@ func steep():
 func moonlit(p: Vector2,storey:=0) -> bool:
 	var bearers := []
 	for g in people.values():
-		if g.book.moon.left>0 and g.fight.motion.map.connected(p,storey,g.fight.motion.point,g.fight.motion.storey):
+		if (g.book.moon.left>0 or g.book.moon.on) and g.fight.motion.map.connected(p,storey,g.fight.motion.point,g.fight.motion.storey):
 			bearers.append([g.fight.motion.point,Moonlight.shown(g.book)])
 	return Moonlight.falls_on(p,bearers)
 
@@ -1147,21 +1286,28 @@ func kindle():
 # together, and the band the fallen (and those near) are shown.
 const HELP_NEAR := 24.0
 func helpers():
+	if coach.fight and coach.lies():
+		coach.fight.player.help = Care.combined(hands_near(coach.fight))
 	for g in people.values():
 		var p = g.fight.player
 		if p.health>0:
 			p.help = 0.0
 			p.fall = 0
 			continue
-		var reaches := []
-		for other in people.values():
-			if other!=g and other.peer and other.fight.care.equipped(other.book) and g.fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(g.fight.motion.point)<=HELP_NEAR:
-				reaches.append(other.fight.player.raise_depth)
-		p.help = Care.combined(reaches)
+		p.help = Care.combined(hands_near(g.fight))
 		var band: int = Care.band(p)
-		if band!=p.fall and g.peer:
+		# Far from their body they learn nothing of who has come to it.
+		if band!=p.fall and g.peer and not g.light:
 			g.fight.log_event(Care.RAISING.wait if band==1 else Care.RAISING.alone)
 		p.fall = band
+
+# How deep each Healer near somebody who lies there could reach.
+func hands_near(fight) -> Array:
+	var reaches := []
+	for other in people.values():
+		if other.fight!=fight and other.peer and other.fight.care.equipped(other.book) and fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(fight.motion.point)<=HELP_NEAR:
+			reaches.append(other.fight.player.raise_depth)
+	return reaches
 
 func offer(g: Guest):
 	var f = g.fight
@@ -1169,6 +1315,8 @@ func offer(g: Guest):
 	for other in people.values():
 		if other!=g and other.peer:
 			patients.append(other.fight)
+	if coach.fight:
+		patients.append(coach.fight)
 	if f.care.practice_patient:
 		patients.append(f.care.practice_patient)
 	var patient = f.care.press(g.book,g.direction,g.active,patients,DT)
@@ -1178,15 +1326,20 @@ func offer(g: Guest):
 	# Save both sides of a raise immediately.
 	var raised: bool = f.care.raised
 	g.dirty = g.dirty or raised
-	for other in people.values():
+	for other in people.values()+([coach] if coach.fight else []):
 		if other.fight==patient:
 			other.dirty = other.dirty or raised
 			if raised:
-				remember("raised",{"who":other.who,"helper":g.who})
+				remember("raised",{"who":Coach.NAME if other==coach else other.who,"helper":g.who})
 				var lifters := people.values().filter(func(h): return h.peer and h.fight.get_instance_id() in f.care.lifted)
 				for h in lifters:
 					draw.note(h.who,other.fight.motion.point)
 				credit_raise(lifters,other)
+				if other==coach:
+					for h in lifters:
+						coach.teach(h.who,h.book)
+						h.changed = true
+						h.dirty = true
 			credit_aid(g,other,f.care.last_amount)
 		else:
 			var amount: float = f.care.shared_care.get(other.fight.get_instance_id(),0.0)
@@ -1195,7 +1348,7 @@ func offer(g: Guest):
 
 # Spend each point restored once. Close a substantial wound after eight
 # effective Health, crediting each helper who supplied at least half.
-func credit_aid(helper: Guest,patient: Guest,amount: float):
+func credit_aid(helper: Guest,patient,amount: float):
 	if amount>0:
 		draw.note(helper.who,patient.fight.motion.point)
 	var note: Array = helper.mended.get(patient.who,[tick,0.0])
@@ -1236,7 +1389,7 @@ func fresh_sore(sore: Dictionary) -> bool:
 # friend hurt. The rest is as in a fight and as with a raise: eight Health
 # close a wound, each point counts once, and a creature never pays anybody
 # more than one lesson in all, whether for blows, mending or raising.
-func credit_sores(patient: Guest,helper: Guest,amount: float,full: bool):
+func credit_sores(patient,helper: Guest,amount: float,full: bool):
 	var learned := {}
 	for sore in patient.sores.duplicate():
 		if not fresh_sore(sore):
@@ -1283,13 +1436,15 @@ func snapshot(viewer: Guest = null) -> Array:
 	beasts.resize(habitat.actors.size()*width)
 	var present := PackedByteArray()
 	present.resize(habitat.actors.size())
-	var centre: Vector2 = viewer.fight.motion.point if viewer else Vector2.ZERO
+	var centre: Vector2 = viewer.eye() if viewer else Vector2.ZERO
 	var reach := INTEREST*INTEREST
 	# By a doorway of the hive also what is on its other side, which can be
 	# seen from here (world/doorway.gd).
 	var beyond: Array = viewer.fight.motion.map.beyond_seams(centre,DOORWAY) if viewer else []
 	var shown := []
-	if viewer:
+	if viewer and viewer.light:
+		pass                     # no beast is warm enough to show in the mist
+	elif viewer:
 		# Whoever is about to be seen has to be settled first.
 		for place: Vector2 in [centre]+beyond:
 			for i in habitat.about(place,INTEREST):
@@ -1316,7 +1471,11 @@ func snapshot(viewer: Guest = null) -> Array:
 		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
 			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
 			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
-			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book),Moonlight.shown(g.book,pool.climbed(who)),g.book.geared and g.book.body!=Wardrobe.HOODED,g.book.sheathed]
+			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book),Moonlight.shown(g.book,pool.climbed(who)),
+			# Giving their own Health, 2 if it is to whoever sees this, and how
+			# many heartbeats that has taken, so that both hear the same (0.68).
+			(2 if viewer and p.given_to==viewer.fight.get_instance_id() else 1) if p.giving>0 else 0,p.beats if p.giving>0 else 0,g.book.earth.mud>0,
+			g.book.geared and g.book.body!=Wardrobe.HOODED,g.book.sheathed,g.book.worn.get("Gloves","")]
 		if viewer and g!=viewer:
 			# Only whether there is an arrow on the string, and their last
 			# shot, which their own client has shown them already.
@@ -1345,13 +1504,19 @@ func snapshot(viewer: Guest = null) -> Array:
 		if drops[n].has("draw"):
 			finds[n] = draw.shown(drops[n],viewer)
 	var residents := []
-	for id in Residents.PEOPLE:
+	for id in Residents.near(centre,sqrt(reach)) if viewer else Residents.PEOPLE.keys():
 		var r: Dictionary = Residents.PEOPLE[id]
-		if not viewer or r.place.distance_squared_to(centre)<=reach:
-			residents.append([id,r.place,r.heading,r.walking,r.solid,r.get("seated",false)])
-	return [tick,players,beasts,piles,sella_glow,present,lagoon.open,clock.hour,residents,clock.moon,finds,shown,
+		residents.append([id,r.place,r.heading,r.walking,r.solid,r.get("seated",false),r.get("fallen",false),r.get("hurt",false),r.get("mending",false)])
+	var frame := [tick,players,beasts,piles,sella_glow,present,lagoon.open,clock.hour,residents,clock.moon,finds,shown,
 		glass.state() if glass.present() and (not viewer or glass.centre.distance_squared_to(centre)<Sunglass.SEEN*Sunglass.SEEN) and glass.busy() else [],
 		pool.eggs if pool.eggs>0 and (not viewer or pool.within(centre,INTEREST)) else 0.0]
+	if viewer and viewer.light:
+		return Wisp.veil(self,viewer,frame)
+	frame.append({"lights":Wisp.about(self,viewer,centre,reach_of(viewer))} if adrift else {})
+	return frame
+
+static func reach_of(viewer: Guest) -> float:
+	return INTEREST if viewer else INF
 
 static func near_any(p: Vector2,places: Array) -> bool:
 	for there: Vector2 in places:

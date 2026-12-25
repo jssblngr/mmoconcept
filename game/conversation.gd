@@ -11,6 +11,8 @@ const Residents = preload("res://residents.gd")
 const Services = preload("res://services.gd")
 const Needs = preload("res://needs.gd")
 const Neighbors = preload("res://neighbors.gd")
+const Haul = preload("res://haul.gd")
+const Named = preload("res://named.gd")
 const Traveler = preload("res://traveler.gd")
 const WIDE := 440.0
 const LEFT := 16.0
@@ -27,6 +29,7 @@ var sale_page := 0
 var ask_page := 0
 # What the teacher offers, from Services.offers on the server or solo game.
 var offers := []
+var dearer := 0         # what is asked on top, just now (services.gd)
 var hover := Vector2.ZERO
 var book
 # Goods they brought to sell, in the order shown. A kind stays listed once
@@ -107,12 +110,14 @@ func begin(id,profile,context:={}):
 	ask_page = 0
 	stall = []
 	offers = []
+	dearer = 0
 	# Online the server answers the greeting (shared.gd update_record).
 	message = "…"
 	if not book.viewing:
 		var greeting: Dictionary = Services.greet(book,id,context)
 		message = greeting.message
 		offers = greeting.offers
+		dearer = greeting.dearer
 	question.visible = asking
 	question.clear()
 	sit(id)
@@ -210,7 +215,7 @@ func groups() -> Array:
 		elif offer[0]=="hilt":
 			lessons.append(row("lesson",offer[0],parts[0],"sword",aside))
 		else:
-			acts.append(row("plain",offer[0],offer[1],{"harvest":"stone","cover":"shield","rush":"sword","map":"map","gate judge":"shield","gate pay":"glints"}.get(offer[0],"speak")))
+			acts.append(row("plain",offer[0],offer[1],"old_claw" if Named.ours(offer[0]) else {"harvest":"stone","cover":"shield","rush":"sword","map":"map","gate judge":"shield","gate pay":"glints"}.get(offer[0],"speak")))
 	if acts:
 		out.append(["Decide" if acts.size()>1 else "Do",acts])
 	if lessons:
@@ -254,6 +259,8 @@ func groups() -> Array:
 			out.append(["Nib buys trade goods. You have none to sell yet.",[]])
 	for topic in person.topics:
 		asks.append(row("plain",topic,topic))
+	if Haul.PLAN.asked.has(speaker):
+		asks.append(row("plain",Haul.PLAN.asked.question,Haul.PLAN.asked.question))
 	if asks:
 		out.append(["Ask",asks])
 	shelve(out)
@@ -389,7 +396,7 @@ func ware(r: Dictionary,rect: Rect2):
 	var sack: bool = Wardrobe.BAGS.has(r.key)
 	var chart: bool = Wardrobe.CHARTS.has(r.key)
 	var thing: Dictionary = Wardrobe.CHARTS[r.key] if chart else Wardrobe.BAGS[r.key] if sack else Wardrobe.ITEMS[r.key]
-	var price: int = thing.price if sack or chart else Wardrobe.STOCK[speaker][r.key]
+	var price: int = thing.price if sack or chart else Wardrobe.STOCK[speaker][r.key]+dearer
 	var refused := ""
 	var note: String = thing.note
 	if sack:
@@ -399,6 +406,8 @@ func ware(r: Dictionary,rect: Rect2):
 			note = "Also %d %s. You have %d." % [thing.needs[item],Wardrobe.ITEMS[item].title.to_lower(),book.bag.get(item,0)]
 	elif chart:
 		refused = "Owned" if book.has_chart(r.key) else ""
+	elif not thing.slot:
+		note = "%s %d carried." % [thing.note,book.bag.get(r.key,0)]
 	elif book.worn.values().has(r.key) or book.bag.has(r.key):
 		refused = "Owned"
 	elif thing.slot=="Mantle" and "pattern" not in book.visits:

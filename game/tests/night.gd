@@ -153,7 +153,7 @@ func shared_play():
 	w.action(a,2,"wear","torch","off")
 	check(a.book.bag.get("torch",0)==1,"and it can be put out")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(a.book.file))
-	check(saved.version==17.0 and saved.worn.has("Left"),"and is kept with the traveller")
+	check(saved.version==23.0 and saved.worn.has("Left"),"and is kept with the traveller")
 
 # Stands in for the client's stream round one cave.
 class Viewer extends Node3D:
@@ -161,6 +161,8 @@ class Viewer extends Node3D:
 	var roofs := {}
 	var map
 	func focus() -> Vector2:
+		return at
+	func steps_in() -> Vector2:
 		return at
 
 # From the first step under the arch the outside is gone, day or night, and
@@ -268,7 +270,7 @@ func bodies():
 		check(absf(left.position.x+right.end.x)<.001 and absf(left.position.y-right.position.y)<.001,"%s has a left fist like the right" % body)
 		# No bare gap between a sleeve and the hand (creator, 0.46).
 		var skin: Skin = lib["@skin"]
-		var scene: Node = Character.BODIES[body].instantiate()
+		var scene: Node = Character.scene(body).instantiate()
 		var rig: Skeleton3D = scene.get_node("Traveler/Skeleton3D")
 		for i in skin.get_bind_count():
 			var bone := skin.get_bind_bone(i)

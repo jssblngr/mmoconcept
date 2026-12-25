@@ -16,6 +16,10 @@ This builds on the [guild map of 20 December](../crafting-and-equipment.md). Its
 | [Materials](materials.md) | 50 raw goods and 45 worked goods: where they come from, who wants them |
 | [Finished goods and care](goods.md) | 54 finished goods, what goes into each, how gear is looked after |
 | [Trade and the economy](trade.md) | Demand, money, the notice board, residents, the towns' own needs |
+| [Everything you can hold](items.md) | *25 December, proposed.* Slots, bags, a chest, where things come from, what gets used up |
+| [Weapons](weapons.md) | *25 December, proposed.* Thirteen weapons, arrows and darts, with numbers |
+| [Creatures with names](named.md) | *25 December, proposed.* Rare parts, and the necklaces and rings made from them |
+| [Every item](catalogue.md) | *Generated.* 209 things with quantities and work. Newer than materials and finished goods |
 | [Guild briefs](guilds.md) | A starting point for each guild's own session, and a checklist for finishing it |
 
 ## In short
@@ -38,7 +42,7 @@ Taken as agreed on 23 December. The first three shape everything else.
 | 4 | **Where does brass come from?** | Smiths melt glints. A glint is already "a stamped brass flake". | Coins leave the world whenever people make things, and a glint is always worth something. |
 | 5 | **When does making teach you?** | Half when you finish a thing, half when somebody uses it. | Otherwise people make a hundred bad daggers to learn, and flood the market. |
 | 6 | **Are logs, ore and stone carried in the satchel?** | No. They are **loads**: both hands, slower walking, no fighting. | Hauling becomes something friends do together, and it pays to burn charcoal and smelt iron out in the wilds. |
-| 7 | **Do bandages and teas work in a fight?** | No, only at rest, and they never raise the fallen. | Healers must stay needed. |
+| 7 | **Do bandages and teas work in a fight?** | No, only at rest, and they never raise the fallen. Built that way in 0.70 for the bandages Oswin sells at Fort Rostock, until tailors make them. [Numbers, untried](../decisions.md#24-december--the-supply-road) | Healers must stay needed. |
 | 8 | **One market or four?** | Notices can be read in every town, but goods stay where they were left. | Four separate markets would each be empty with twenty players. One shared market would make distance meaningless. |
 
 ## Changes to the 20 December map

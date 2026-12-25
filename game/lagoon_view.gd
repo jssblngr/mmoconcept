@@ -1,8 +1,10 @@
 extends Node3D
 
-# What there is to see at the lagoon (lagoon.gd): two flat stones on the shore
-# that do nothing, and while the Moon shines on the water, rocks under it. By day
-# they aren't drawn at all: nobody finds them by looking down at the wrong hour.
+# What there is to see at the lagoon (lagoon.gd): while the Moon shines on the
+# water, rocks under it. By day they aren't drawn at all: nobody finds them by
+# looking down at the wrong hour. On a night without a moon somebody's own light
+# shows them, as far as it falls: they come up before whoever has it, and sink again
+# behind.
 # Client only.
 
 const Lagoon = preload("res://lagoon.gd")
@@ -11,24 +13,16 @@ const EVERY := 1.15          # metres from one to the next
 const SEEN := 130.0
 const COMES := .14           # how much of them comes or goes in a second
 
-var land
-var stones: Array[MeshInstance3D] = []
 var rocks: MeshInstance3D
 var look := ShaderMaterial.new()
 var middle := Vector2.INF
 var surface := 0.0
+const LIGHTS := 6            # of people, at the most
 var there := 0.0             # how much of them there is, 0 to 1
 var _told := -1.0
+var _lit := false
 
 func build(map,ground):
-	land = ground
-	var lagoon := Lagoon.new(map)
-	var rock := material(Color("8d8a7e"))
-	for at in lagoon.stones:
-		stones.append(disc(at,1.15,.32,rock))
-		# A ring of pale pebbles so the stone reads as placed, not natural.
-		for k in 8:
-			disc(at+Vector2.from_angle(k*TAU/8)*1.55,.16,.12,material(Color("c9c3ae")))
 	for way in map.ways:
 		if way.site!=Lagoon.SITE:
 			continue
@@ -40,7 +34,7 @@ func build(map,ground):
 		if wet.is_empty():
 			continue
 		middle = (wet[0]+wet[-1])*.5
-		surface = land.at(middle.x,middle.y).y
+		surface = ground.at(middle.x,middle.y).y
 		rocks = MeshInstance3D.new()
 		rocks.name = "Rocks"
 		rocks.mesh = lay(wet[0],wet[-1])
@@ -93,33 +87,18 @@ static func boulder(st: SurfaceTool,at: Vector2,wide: float,draw: RandomNumberGe
 				st.set_color(q[c][1])
 				st.add_vertex(q[c][0])
 
-func material(color: Color) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = color
-	m.roughness = .95
-	return m
-
-func disc(at: Vector2,radius: float,height: float,paint: Material) -> MeshInstance3D:
-	var item := MeshInstance3D.new()
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = radius
-	mesh.bottom_radius = radius*1.08
-	mesh.height = height
-	mesh.radial_segments = 14
-	item.mesh = mesh
-	item.material_override = paint
-	item.position = land.at(at.x,at.y,height*.5-.04)
-	add_child(item)
-	return item
-
 # How plain they are: faint under a full moon, fainter under a thin one, and a
 # cloud before it makes them hard to see. Never quite gone while they are there.
 static func plain(shine: float,cloud: float) -> float:
 	return lerpf(.42,1.0,pow(clampf(shine,0,1),.6))*lerpf(1.0,.45,smoothstep(.35,.85,cloud))
 
+func away(l: Vector4) -> float:
+	return Vector2(l.x-middle.x,l.y+middle.y).length_squared()
+
 # open is the server's word, or the solo game's. shine and cloud only say how
 # well one sees them. With nobody about there is nothing to work out.
-func advance(point: Vector2,open: bool,shine: float,cloud: float,dt: float):
+# carried says who is about with a light of their own, and is only asked near by.
+func advance(point: Vector2,open: bool,shine: float,cloud: float,dt: float,carried:=Callable()):
 	if not rocks:
 		return
 	if point.distance_squared_to(middle)>SEEN*SEEN:
@@ -127,7 +106,15 @@ func advance(point: Vector2,open: bool,shine: float,cloud: float,dt: float):
 		rocks.visible = false
 		return
 	there = move_toward(there,float(open),dt*COMES)
-	rocks.visible = there>0
+	var lights: Array = carried.call() if carried.is_valid() and there<1 else []
+	if lights or _lit:
+		_lit = not lights.is_empty()
+		lights.sort_custom(func(a,b): return away(a)<away(b))
+		var told := PackedVector4Array()
+		for i in LIGHTS:
+			told.append(lights[i]*Vector4(1,1,1,1.0-there) if i<lights.size() else Vector4.ZERO)
+		look.set_shader_parameter("lights",told)
+	rocks.visible = there>0 or _lit
 	var light := there*plain(shine,cloud)
 	if rocks.visible and absf(light-_told)>.002:
 		_told = light

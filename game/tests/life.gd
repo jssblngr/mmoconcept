@@ -154,8 +154,8 @@ func run():
 		scene._physics_process(DT)
 	elif phase=="fallen":
 		check(p.health==0 and m.point==Places.OPEN,"still fallen")
-		scene.interact()
-		check(scene.fight.player.health==25 and m.point==m.START,"explicit wounded return")
+		scene.go_to_ground()
+		check(scene.fight.player.health==25 and m.point.distance_to(preload("res://earth.gd").lap(preload("res://earth.gd").STATUES[0]))<1.5,"explicit wounded return")
 		scene.reset(true)
 		check(scene.book.visits.is_empty() and scene.book.glints==0 and scene.book.practice==0,"wipe")
 	else:

@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.64.0. The server uses protocol 57 and should report tile check `dc21e5a5193d`. Existing saves still work and are kept as archive 17 from then on, so **back up world-data first**: 0.61 and earlier cannot read a traveler saved since 0.62. Keep your world-data folder when updating.
+Update players and host together to 0.76.0. The server uses protocol 66 and should report tile check `1991ac30c6f5`. Existing saves still work and are kept as archive 23 from then on, so **back up world-data first**: 0.75 and earlier cannot read a traveler saved by 0.76. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -302,6 +302,36 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.76.0 build uses protocol 66 and traveler archive 23, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.76. The land is as it was. Since 0.75 the server writes one new small file in world-data, `named.json`, the first time it has something to put there, and keeps it in every backup. It holds no names of travelers. **It gives away a secret, so don’t read it if you play in your own world.** Nothing needs setting up.
+
+The 0.74.0 build uses protocol 64 and still traveler archive 21, and the server and every player must update together. The land and the saves are as they were. Nothing needs setting up.
+
+The 0.73.0 build uses protocol 63 and traveler archive 21, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.73, so that nobody loses what is in their sea chest. The chest is part of each traveler’s own file, so your backups already hold it. The land has changed in one spot, inside the Copper Kettle. Nothing needs setting up.
+
+The 0.72.2 build still uses protocol 62 and traveler archive 20, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
+
+The 0.72.1 build still uses protocol 62 and traveler archive 20, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
+
+The 0.72.0 build uses protocol 62 and the same traveler archive 20 and world tiles as 0.71.0, so the server and every player must update together. Nothing in world-data changes.
+
+The 0.71.0 build uses protocol 61 and traveler archive 20, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.71. The land has changed at the Earth’s shrines and in a few places further out. Everybody comes up in Pebblewick after going to ground until they have touched another shrine. Nothing needs setting up.
+
+The 0.70.0 build uses protocol 60 and traveler archive 19, so the server and every player must update together. Saves are as they were. The server writes one new file in world-data, `coach.json`, and keeps it in every backup: where and since when Barrow, who takes the goods to Fort Rostock, has been lying on the road. If a Healer can’t be found and you want him up again, stop the server, delete that file and start it. Nothing needs setting up.
+
+The 0.69.1 build still uses protocol 59 and traveler archive 19, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
+
+The 0.69.0 build uses protocol 59 and traveler archive 19, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.69. The land is as it was. Nothing needs setting up.
+
+The 0.68.1 build still uses protocol 58 and traveler archive 18, and the server and every player must update together, because the shore at Moonpool has changed. Saves are as they were. Nothing needs setting up.
+
+The 0.68.0 build uses protocol 58 and traveler archive 18, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.68. Healers keep everything they have learned. Their ranks in Spirit and Flow become Kindling the first time they sign in, for exactly what they cost. Some may notice that their Spirit bar holds less and fills faster: that is meant. Nothing needs setting up.
+
+The 0.67.1 build still uses protocol 57 and traveler archive 17, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
+
+The 0.67.0 build still uses protocol 57 and traveler archive 17, and the server and every player must update together, because the land has changed along the road to Fort Rostock and two residents are new. Saves are as they were. Nothing needs setting up.
+
+The 0.66.0 build still uses protocol 57 and traveler archive 17, and the server and every player must update together. It adds a loading screen on each player’s computer. The server looks its files over at every start, as before. The world, the saves and the server’s work are as they were. Nothing needs setting up.
 
 The 0.64.0 build uses protocol 57 and traveler archive 17, so the server and every player must update together; a player on 0.63.0 is refused with a message asking for the new version. Saves open as before. The server now keeps a note of the land each traveler has walked, in squares of 32 m, with their save and at most 9 KB for each. Nothing needs setting up.
 

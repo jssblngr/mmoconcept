@@ -41,6 +41,10 @@ var roofs := {}
 # The house the viewer is inside of, or in the doorway of (world/pieces/
 # walk_in.gd), if it is one that hides the street.
 var house: Node3D
+# Whether tiles are read and made ready on other threads. Without a screen they
+# aren't: Godot's stand-in for the renderer breaks when two threads make meshes
+# at once. The real one doesn't.
+var apart := DisplayServer.get_name()!="headless"
 var _clock := 0.0
 
 func _ready():
@@ -56,6 +60,13 @@ func focus() -> Vector2:
 	if coast.net and coast.net.get("prediction"):
 		p += coast.net.prediction.offset
 	return p
+
+# Who is in a house, and has it opened for them: not a light going by.
+func steps_in() -> Vector2:
+	return Vector2(-1e5,0) if away() else focus()
+
+func away() -> bool:
+	return coast.get("drift")!=null and coast.drift.out()
 
 func focus_storey() -> int:
 	return coast.motion.storey
@@ -73,11 +84,22 @@ static func reach(p: Vector2,key: Vector2i) -> float:
 	var area := Rect2(Map.origin(key),Vector2.ONE*Map.TILE)
 	return p.distance_to(p.clamp(area.position,area.end))
 
+# What tiles have cost in this frame, for whoever else has work that can wait
+# (neighbors.gd). A maker that only waits for the other core costs next to nothing.
+const BUSY := 500        # microseconds
+var _spent := 0
+var _spent_in := -1
+func busy() -> bool:
+	return _spent>BUSY and _spent_in==Engine.get_process_frames()
+
 func _process(dt: float):
 	if not map or not map.has_any_chunks():
 		return
 	_clock += dt
+	var began := Time.get_ticks_usec()
 	update(focus(),_clock<.25)
+	_spent = Time.get_ticks_usec()-began
+	_spent_in = Engine.get_process_frames()
 	if _clock>=.25:
 		_clock = 0
 
@@ -90,6 +112,10 @@ func update(p: Vector2,quick:=false):
 	# What lies beyond a seam close by must be there before it is crossed (0.49).
 	var places: Array = [p]+map.beyond_seams(p,SOON)
 	var must: Array = map.beyond_seams(p,SEAM)
+	# Where the body lies, so that all is there when they come back to it.
+	if away():
+		places.append(coast.drift.light.home)
+		must.append(coast.drift.light.home)
 	var span := ceili((LOAD+far)/Map.TILE)
 	for there in places:
 		var here := Map.key_at(there)
@@ -127,12 +153,13 @@ func update(p: Vector2,quick:=false):
 			continue
 		var path := Map.scene_path(key)
 		if d<MUST:
-			place(key,ResourceLoader.load_threaded_get(path) if asked.erase(key) else load(path))
+			place(key,ResourceLoader.load_threaded_get(path) if asked.erase(key) and apart else load(path))
 			continue
 		if not asked.has(key):
 			if quick:
 				continue
-			ResourceLoader.load_threaded_request(path)
+			if apart:
+				ResourceLoader.load_threaded_request(path)
 			asked[key] = path
 		if d<near:
 			near = d
@@ -145,6 +172,19 @@ func update(p: Vector2,quick:=false):
 
 	if loads!=previous_loads or shown.size()!=previous_size:
 		coverage_changed.emit()
+
+# The tiles that must stand at once and do not yet, the nearest first, for
+# whoever would rather put them up one by one (splash.gd).
+func wanting(p: Vector2) -> Array:
+	var found := []
+	var here := Map.key_at(p)
+	for dy in [-1,0,1]:
+		for dx in [-1,0,1]:
+			var key := here+Vector2i(dx,dy)
+			if map.has_chunk(key) and not shown.has(key) and reach(p,key)<MUST:
+				found.append(key)
+	found.sort_custom(func(a,b): return reach(p,a)<reach(p,b))
+	return found
 
 # The tile being made ready is whole. From here on it counts as there.
 func settle():
@@ -159,8 +199,9 @@ func _exit_tree():
 	if maker:
 		maker.drop()
 		maker = null
-	for key in asked:
-		ResourceLoader.load_threaded_get(asked[key])
+	if apart:
+		for key in asked:
+			ResourceLoader.load_threaded_get(asked[key])
 	asked.clear()
 
 func place(key: Vector2i,scene):

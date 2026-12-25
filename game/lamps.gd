@@ -360,6 +360,17 @@ func follow():
 			held.append(cold(-actor.get_instance_id(),MOONLIT,actor.moon.reach,actor.moon.light_point(),actor.moon.level,actor==coast.hero))
 	if coast.pool_view and coast.pool_view.glow>0:
 		held.append(cold(-coast.pool_view.get_instance_id(),EGGS,EGGS[3],coast.pool_view.light_point(),coast.pool_view.glow,false))
+	# The lantern on Barrow's coach (carriage.gd).
+	for cart in coast.neighbors.carts.values():
+		if not cart.visible:
+			continue
+		var by: int = cart.get_instance_id()
+		var known := carried.filter(func(p): return p.by==by)
+		if not known:
+			_clock = 1.0
+		var place: Dictionary = known[0] if known else {"look":[Vector3.ZERO,LAMP,2.9,8.5,.03,0.0],"fire":false,"lit":0.0,"by":by,"own":false,"level":1.0}
+		place.at = cart.light_point()
+		held.append(place)
 	# Something rare lying on the ground gives its own light (0.49.1).
 	for b in coast.bundles:
 		if not b.marker.has_meta("glow"):

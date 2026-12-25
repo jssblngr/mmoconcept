@@ -1,0 +1,29 @@
+{
+	"about": "Weapons (docs/crafting/weapons.md). Every number is a trial and none is ever shown to a player. The id on the left is used by saves, so never rename one. hands: 2 leaves none for a torch, an ember or a bow. blow: how much of a blow of the sword it does; what is left over stays in the wound until it makes a whole one. every: seconds from one swing to the next. balance: what a swing costs somebody untrained. lands: seconds into a swing before it gets there. commits: whether the blow is only decided then, so that what has gone from there by that time isn't hit. asks: the skill it wants and how much of it before it sits right; from half of that on it can be taken up, badly. better_on: how much more it does to what has such a cover. picture: from the icon library. title, note, taken (it sits right), badly and refused are what players read. clumsy: how much slower, lighter and dearer it is at the lower end, and how many more swings go wide. changing: seconds to take in hand what hangs ready. covers: which creatures have what about them, by the ids in creatures.json.",
+	"changing": 0.6,
+	"clumsy": {"slower": 0.31, "lighter": 0.2, "dearer": 0.16, "wide": 0.15},
+	"covers": {"shell": ["crab", "mossback", "redjaw"]},
+	"weapons": {
+		"Dagger": {
+			"title": "Captain’s dagger", "picture": "knife", "hands": 1,
+			"blow": 0.5, "every": 0.5, "balance": 16, "lands": 0.08,
+			"note": "Short, quick, and always yours.",
+			"taken": "Your dagger is in your hand."
+		},
+		"Sword": {
+			"title": "Sword", "picture": "sword", "hands": 1,
+			"blow": 1, "every": 0.85, "balance": 31, "lands": 0.12,
+			"note": "No bad day against anything.",
+			"taken": "Your sword is in your hand."
+		},
+		"Maul": {
+			"title": "Maul", "picture": "maul", "hands": 2,
+			"blow": 2, "every": 1.7, "balance": 62, "lands": 0.42, "commits": true,
+			"asks": {"Force": 40}, "better_on": {"shell": 0.3},
+			"note": "Both hands, and time to come down. Shells don’t like it.",
+			"taken": "The maul sits right on your shoulder. It’s stopped arguing.",
+			"badly": "You swing the maul. Then it swings you.",
+			"refused": "The maul stays on the ground. You go up on your toes."
+		}
+	}
+}

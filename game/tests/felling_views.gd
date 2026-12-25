@@ -1,5 +1,5 @@
-# Pictures of an ash from first cut to split log, taken from states a careful
-# simulated player really came to. Needs a display:
+# Pictures of an ash from first cut to split log, taken from states a simulated
+# woodcutter really came to. Needs a display:
 #   xvfb-run -a -s "-screen 0 1280x720x24" godot --audio-driver Dummy --rendering-driver opengl3 -s tests/felling_views.gd -- out=/tmp/pictures [names]
 # Not a pass/fail suite.
 extends SceneTree
@@ -7,7 +7,7 @@ extends SceneTree
 const Picture = preload("res://tests/making/picture.gd")
 const Bench = preload("res://tests/making/bench.gd")
 const Felling = preload("res://making/felling.gd")
-const Fellers = preload("res://tests/making/fellers.gd")
+const Woodcutter = preload("res://tests/making/woodcutter.gd")
 var kept := {}
 
 # The rest of the stand is in the picture too.
@@ -81,29 +81,6 @@ func keep(name: String,w,p,extra:={}):
 	if hand and w.pose(hand)[0]!="" and w.pose(hand).size()==3:
 		kept[name][2]["pose"] = w.pose(hand)
 
-func play(id: String,seeded: int,plan: String,note: Callable):
-	var b = Bench.new(seeded)
-	b.hour = 12.0
-	var w = b.work(id)
-	var f := Fellers.new(plan,id)
-	var p = b.player("Ann",w.stand,f.mind)
-	b.run(110,func():
-		note.call(w,p)
-		return w.state==Felling.SPLIT and w.clock>1)
-
-func hung_up():
-	var b = Bench.new(5)
-	b.hour = 12.0
-	var w = b.work("ash_left")
-	var f := Fellers.new("careful","ash_left",(b.work("ash_right").at-w.at).normalized())
-	f.fell_only = true
-	var p = b.player("Ann",w.stand,f.mind)
-	b.run(90,func():
-		if w.state==Felling.HUNG and absf(w.roll)>.5:
-			keep("8_hung",w,p)
-			keep("8_hung_turned",w,p,{"view":0})
-		return w.state==Felling.LYING)
-
 func run():
 	var folder := "user://"
 	var only := []
@@ -112,52 +89,32 @@ func run():
 			folder = arg.trim_prefix("out=")+"/"
 		else:
 			only.append(arg)
-	play("ash_west",5,"careful",func(w,p):
+	var b = Bench.new(5)
+	b.hour = 12.0
+	var w = b.work("ash_west")
+	var who := Woodcutter.new("plain",5)
+	who.going = "ash_west"
+	var p = b.player("Ann",w.stand,who.act)
+	b.run(60,func():
 		match w.state:
 			Felling.STANDING:
-				if w.hands: keep("1_look",w,p)
-				if w.blows==5: keep("2_notch",w,p)
-				if w.blows==5: keep("2_notch_near",w,p,{"zoom":11.0})
-				if w.blows==5: keep("2_notch_night",w,p,{"hour":23.0})
-				if w.alarm>=2: keep("3_back",w,p)
-				if w.alarm>=2: keep("3_back_near",w,p,{"zoom":11.0})
-				if w.alarm>=2: keep("3_back_night",w,p,{"hour":23.0})
-				if w.alarm>=2: keep("3_back_turned",w,p,{"view":0})
+				if w.hands: keep("1_start",w,p)
+				if w.blows==5: keep("2_half",w,p)
+				if w.blows==5: keep("2_half_near",w,p,{"zoom":11.0})
+				if w.blows==5: keep("2_half_night",w,p,{"hour":23.0})
+				if w.blows==8: keep("3_nearly",w,p)
+				if w.blows==8: keep("3_nearly_turned",w,p,{"view":0})
 			Felling.FALLING:
 				if w.angle>.35: keep("4_going",w,p)
 				if w.angle>.95: keep("4_falling",w,p)
 				if w.angle>.95: keep("4_falling_night",w,p,{"hour":23.0})
 			Felling.LYING:
-				if w.clock>.2 and not w.opened: keep("5_down",w,p)
+				if w.clock>.2 and w.along<=0: keep("5_down",w,p)
 				if w.along>.5: keep("6_split",w,p)
 				if w.along>.5: keep("6_split_near",w,p,{"zoom":11.0})
 			Felling.SPLIT:
 				keep("7_done",w,p)
-	)
-	hung_up()
-	# Splitting behind the next tree.
-	var c = Bench.new(3)
-	c.hour = 12.0
-	var log_ = c.work("ash_right")
-	var g := Fellers.new("careful","ash_right",Vector2(-.45,.9).normalized())
-	var h = c.player("Ann",log_.stand,g.mind)
-	c.run(80,func():
-		if log_.along>.6:
-			var there: Dictionary = {"stand":log_.works["ash_east"].at+Vector2(-1.1,2.0),}
-			keep("6_behind",log_,h,there)
-		return log_.state==Felling.SPLIT)
-	# With the front cut on the far side, and on the near one.
-	for side in ["north","south"]:
-		var b = Bench.new(8)
-		b.hour = 12.0
-		var w = b.work("ash_left")
-		var f := Fellers.new("careful","ash_left",Vector2(0,1) if side=="north" else Vector2(0,-1))
-		var p = b.player("Ann",w.stand,f.mind)
-		b.run(40,func():
-			if w.blows==6: keep("9_%s_front" % side,w,p)
-			if w.alarm==2 and w.blows>8: keep("9_%s_back" % side,w,p)
-			if w.alarm==2 and w.blows>8: keep("9_%s_back_night" % side,w,p,{"hour":23.0})
-			return w.state==Felling.FALLING)
+		return w.state==Felling.SPLIT and w.clock>1)
 	var picture = await Stand.open(self,folder)
 	for name in kept:
 		if only.is_empty() or name in only:

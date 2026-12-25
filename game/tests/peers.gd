@@ -261,7 +261,10 @@ func run():
 	coast.respond("pledge "+role)
 	await until(func():return coast.book.profession==role,"chose "+role)
 	await until(func():return coast.motion.point.distance_to(DOOR+Vector2(0 if lead else .9,0))<.3,"doorway")
+	mark(net.who+"stands")
 	if lead:
+		# Not before the other has seen itself there: the swap moves both.
+		await until(func():return seen(buddy+"stands"),"both in the doorway")
 		net.send("pull")
 	await until(func():return absf(coast.motion.point.x-(DOOR.x+.9 if lead else DOOR.x))<.05,"doorway swap")
 	mark(net.who+"door")
@@ -504,6 +507,10 @@ func stage_hunt():
 	b.fight.player.balance = 100
 	a.fight.player.cooldown = 0
 	b.fight.player.health = 80
+	# As quick as after some lessons, to close a wound while the fight lasts
+	# (0.68: a new Healer's hand is slower than that).
+	b.fight.player.ally_rate = 5.0
+	b.fight.player.ally_cost = 1.2
 	await until(func():return seen("Marapair") and seen("Thornpair"),"support earned")
 	await settle()
 	if b.fight.player.balance<100 or b.fight.player.spirit>=100:

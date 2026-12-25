@@ -46,6 +46,7 @@ const Bar = preload("res://bar.gd")
 var bar := Bar.new()
 var dock := preload("res://dock.gd").new()
 var system := preload("res://system.gd").new()   # settings and keys
+var splash       # splash.gd, while the world is being built behind it
 var display      # display.gd, the window and how much is drawn in it. Not on the server.
 var placing := 0.0   # shared play: what was just set down is about to appear
 var reaching := 0.0  # seconds before another press counts at a rare find
@@ -59,6 +60,11 @@ const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
+const Coach = preload("res://coach.gd")
+const Dressing = preload("res://dressing.gd")
+const SeaChest = preload("res://sea_chest.gd")
+const Haul = preload("res://haul.gd")
+const Named = preload("res://named.gd")
 var neighbors := preload("res://neighbors.gd").new()
 # The way over the lagoon: solo play works it out, online the server says.
 const Lagoon = preload("res://lagoon.gd")
@@ -72,9 +78,12 @@ var helper_level := 0
 var helper_at := Vector2.INF
 var helper
 var helper_state = preload("res://player.gd").new()
+var helper_hurt             # their fight, once Shift+F10 has hurt them
 var talk := preload("res://conversation.gd").new()
 var landmarks                    # F9's list; solo play only (landmarks.gd)
 var sights       # archery_view.gd, a bow's line and everybody's arrows
+var drift        # wisp_view.gd, whoever gets up as a small light. Not on the server.
+var friend       # friend.gd, solo development only: F10's helper follows such a light
 var blows        # blows.gd, what a blow that lands looks like
 
 var net
@@ -100,6 +109,8 @@ var sea          # sea.gd, tide, swell and what floats. Not on the server.
 # places the server sends. The server has its own (world.gd).
 var folk
 var muse         # muse.gd, open questions in solo play. Online the server asks.
+var coach        # coach.gd, Barrow. Solo only: online the server has him
+var named := Named.new()     # solo only: online the server keeps count
 var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
 # The passage from the mainland (0.58, voyage/voyage.gd): while a new traveller
 # is aboard ship it stands in for everything below. Never on the server.
@@ -144,25 +155,39 @@ func _ready():
 	if not (net and net.name=="Host"):
 		get_tree().physics_interpolation = true
 		Engine.physics_jitter_fix = 0.0
-		display = preload("res://display.gd").new()
-		display.name = "Display"
+		if get_tree().current_scene==self:
+			splash = get_tree().root.get_node_or_null("Splash")
+			display = get_tree().root.get_node_or_null("Display")
+		if not display:
+			display = preload("res://display.gd").new()
+			display.name = "Display"
+			add_child(display)
 		display.coast = self
-		add_child(display)
 		recall_settings()
 	add_child(land)
 	land.build(motion)
 	add_child(neighbors)
 	serving = net!=null and net.name=="Host"
 	neighbors.populate(land,not serving)
+	told(.36)
 	motion.index_map()
 	lagoon = Lagoon.new(motion.map)
 	glass = Sunglass.new(motion.map)
 	pool = Moonpool.new(motion.map)
 	motion.map.open_sites.erase(Lagoon.SITE)
+	motion.map.bearers.clear()
 	if not serving:
 		folk = preload("res://folk.gd").new(motion)
+		folk.clock = clock
+		folk.weather = weather
 		if not net and get_tree().current_scene==self:
 			folk.start(clock.hour)
+		if not net:
+			coach = Coach.new(fight,folk,weather)
+			fight.ward = coach
+			if get_tree().current_scene==self:
+				coach.short = Haul.read(Vault.read_json("user://"+Coach.FILE))
+				named.falls = Named.read(Vault.read_json("user://"+Named.FILE))
 		murmurs = preload("res://murmurs.gd").new()
 		add_child(murmurs)
 		murmurs.build(self)
@@ -199,6 +224,7 @@ func _ready():
 		doorway.map = motion.map
 		add_child(doorway)
 		land.doorway = doorway
+		told(.47)
 	if get_tree().current_scene==self:
 		fight.populate()
 	add_child(hero)
@@ -225,6 +251,7 @@ func _ready():
 		vista.name = "Vista"
 		add_child(vista)
 		vista.build(self)
+		told(.77)
 		lamps = preload("res://lamps.gd").new()
 		lamps.name = "Lamps"
 		add_child(lamps)
@@ -237,6 +264,8 @@ func _ready():
 		sea.name = "Sea"
 		add_child(sea)
 		sea.build(self)
+		neighbors.sea = sea
+		told(.89)
 		meadow = preload("res://meadow.gd").new()
 		meadow.name = "Meadow"
 		meadow.ponds = pool_view.ponds
@@ -246,6 +275,7 @@ func _ready():
 		skies.name = "Skies"
 		add_child(skies)
 		skies.build(self)
+		told(.92)
 		light.weather = skies
 		lighthouse_view = preload("res://lighthouse_view.gd").new()
 		lighthouse_view.name = "Lighthouse"
@@ -255,6 +285,7 @@ func _ready():
 		needs_view.name = "Lost"
 		add_child(needs_view)
 		needs_view.build(self)
+		told(.96)
 		ambient = preload("res://ambient.gd").new()
 		ambient.name = "Ambient"
 		add_child(ambient)
@@ -279,6 +310,10 @@ func _ready():
 	blows.coast = self
 	add_child(blows)
 	if not serving:
+		drift = preload("res://wisp_view.gd").new()
+		drift.name = "Drift"
+		drift.coast = self
+		add_child(drift)
 		waymark = preload("res://waymark.gd").new()
 		waymark.coast = self
 		add_child(waymark)
@@ -306,6 +341,9 @@ func _ready():
 		forecast.coast = self
 		add_child(forecast)
 	panel.request_drop.connect(set_down)
+	panel.request_use.connect(use_up)
+	panel.request_stow.connect(func(id,every): move_across("stow",id,every))
+	panel.request_fetch.connect(func(id,every): move_across("fetch",id,every))
 	panel.request_stone.connect(toggle_stone)
 	panel.request_outfit.connect(show_gear)
 	system.coast = self
@@ -379,6 +417,14 @@ func _ready():
 		net.start(args)
 	elif book.voyage:
 		sail(book.voyage)
+	told(1)
+	if splash:
+		splash.finish(self)
+
+# How much of the building is done, for the bar on the loading screen.
+func told(share: float):
+	if splash:
+		splash.told(share)
 
 # ---------------------------------------------------------------- the passage
 
@@ -420,6 +466,7 @@ func land_as(body: String,guise: Array):
 	disembark()
 	motion.storey = 0
 	arrive(preload("res://voyage/plan.gd").ASHORE)
+	folk.welcome()
 	fight.player.facing = Vector2(1,0)
 	hero.rotation.y = -atan2(1,0)
 	refresh()
@@ -436,7 +483,7 @@ func disembark():
 	var ship = voyage
 	voyage = null
 	ship.put_back()
-	hero.arm(book.blade)
+	hero.arm(book.wielded())
 	# And the one in the satchel, who was somebody else until now.
 	for figure in [hero,panel.actor]:
 		figure.set_body(book.body)
@@ -477,6 +524,18 @@ func draw_blade(out: bool):
 		refresh()
 		fight.log_event(book.blade_line())
 		persist()
+# The light somebody can call up themselves (moonlight.gd), once they have it.
+func toggle_light():
+	if fight.player.health<=0 or not book.own_light():
+		return
+	var out: bool = not book.lit_up()
+	if net:
+		net.send("light","","on" if out else "off")
+		return
+	var word := Moonlight.turn(book,out,Moonlight.dark_enough(motion,clock.hour))
+	if word:
+		fight.log_event(word)
+	persist()
 
 # F lights the torch or puts it out; with Shift it goes to the other hand. The
 # server decides online, as it does for clothes.
@@ -523,6 +582,20 @@ func toggle_bow():
 		refresh()
 		fight.log_event(book.bow_line())
 		persist()
+
+# Development, solo only, until there is a way to come by them: the weapons in
+# turn, as somebody holds them who has the training for it. With other, the one in
+# hand as they would hold it themselves, and back. It lasts until they leave.
+func try_weapon(other: bool):
+	if net or voyage or fight.player.health<=0 or stage.at_it:
+		return
+	var all: Array = book.Weapons.ALL.keys()
+	var next: String = book.wielded() if other else all[(all.find(book.wielded())+1)%all.size()]
+	var said: String = book.lend(next,not book.practised if other else true)
+	free_hands()
+	refresh()
+	fight.log_event(said)
+	fight.log_event("Development · %s, %s" % [book.Weapons.of(book.wielded()).title,"as if trained for it" if book.practised else "with your own training"])
 
 func steer(on: bool):
 	following = on
@@ -614,13 +687,13 @@ func _unhandled_input(event):
 					return
 				var id := "" if stage.at_it else nearby_resident()
 				if not typing and id and fight.player.health>0:
-					var target: Vector2 = camera.unproject_position(neighbors.actors[id].position+Vector3.UP)
+					var target: Vector2 = camera.unproject_position(neighbors.somebody(id).position+Vector3.UP)
 					if target.distance_to(event.position)<get_viewport().get_visible_rect().size.y*.85/zoom:
 						# A click always ends a run, on somebody or not. E does not.
 						stop()
 						converse(id)
 						return
-				steer(not following and fight.player.health>0)
+				steer(not following and (fight.player.health>0 or drift.out()))
 			MOUSE_BUTTON_RIGHT: take_aim()
 			MOUSE_BUTTON_WHEEL_UP: zoom -= event.factor
 			MOUSE_BUTTON_WHEEL_DOWN: zoom += event.factor
@@ -634,7 +707,9 @@ func _unhandled_input(event):
 				# First whatever is open closes, and whoever is running runs
 				# on. Then it stops you. With nothing left to end, it is the
 				# way to the System window.
-				if talk.visible or panel.visible or system.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
+				if drift.not_yet():
+					pass
+				elif talk.visible or panel.visible or system.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
 					talk.hide()
 					if panel.visible:
 						panel.toggle()
@@ -664,7 +739,15 @@ func _unhandled_input(event):
 				if not event.is_command_or_control_pressed():
 					open_page("abilities")
 			KEY_E: interact()
-			KEY_SPACE: take_aim()
+			KEY_SPACE:
+				if fight.player.health<=0:
+					drift.ask()
+				else:
+					take_aim()
+			KEY_X:
+				# Development, solo only: fall where you stand.
+				if not net and not event.is_command_or_control_pressed():
+					friend_here().fell()
 			KEY_Q:
 				if not event.is_command_or_control_pressed():
 					toggle_bow()
@@ -672,7 +755,11 @@ func _unhandled_input(event):
 			KEY_F:
 				if not event.is_command_or_control_pressed():
 					toggle_torch(event.shift_pressed)
-			KEY_F3: set_readout(not debug)
+			KEY_F3:
+				if event.shift_pressed:
+					lend_light()
+				else:
+					set_readout(not debug)
 			KEY_F4: survey(not surveying)
 			KEY_H:
 				if not net and hero.hood_cloth:
@@ -708,6 +795,10 @@ func _unhandled_input(event):
 				if not net:
 					var cast: Array = Wardrobe.BODIES
 					play_as(cast[posmod(cast.find(hero.body)+(-1 if event.shift_pressed else 1),cast.size())])
+			KEY_Z:
+				# Development, solo only: the weapons in turn (0.76).
+				if not net and not event.is_command_or_control_pressed():
+					try_weapon(event.shift_pressed)
 			KEY_F7:
 				if event.shift_pressed and not net:
 					var previews := ["Painted traveler","Fern • G sword • H hood","Fern human • equipped gear",
@@ -739,9 +830,18 @@ func _unhandled_input(event):
 					play_as(next)
 			KEY_B: fight.log_event(bearing())
 			KEY_F10:
-				place_helper()
+				if event.shift_pressed:
+					hurt_helper()
+				else:
+					place_helper()
 			KEY_K:
-				if not net and not event.is_command_or_control_pressed() and fight.player.health>0:
+				if event.shift_pressed:
+					# Development, solo only: the next creature with a name leaves
+					# its part (named.gd), and one good blow fells it.
+					if not net and not event.is_command_or_control_pressed():
+						named.sure = not named.sure
+						fight.log_event("Development · one blow fells the next one with a name, and it leaves its part" if named.sure else "Development · those with a name are themselves again")
+				elif not net and not event.is_command_or_control_pressed() and fight.player.health>0:
 					fight.invincible = not fight.invincible
 					fight.log_event("Invincibility on · K to turn off" if fight.invincible else "Invincibility off")
 			KEY_T:
@@ -843,7 +943,8 @@ func recall_settings():
 	file.load(Profile.FILE)
 	view_index = maxi(0,VIEWS.find(file.get_value("picture","view",VIEWS[view_index])))
 	debug = str(file.get_value("picture","readout",false))=="true"
-	display.recall(file)
+	if not display.recalled:
+		display.recall(file)
 	recall_looks()
 
 # What has to wait until there is a sky and a meadow to tell it to.
@@ -1028,13 +1129,19 @@ func _physics_process(dt: float):
 	var viewport := get_viewport()
 	var size := viewport.get_visible_rect().size
 	var offset := pointer()-size*.5
+	if drift and drift.own and fight.player.health>0:
+		drift.end()
 	var before: Vector2 = motion.point
 	var heading := screen_heading(offset,size.y)
+	if stage and not following:
+		heading = stage.steer(heading,offset)
 	if net:
 		net.play(heading,dt)
 		return
 	steps += 1
 	making.settle(steps)
+	if book.moon.on and Moonlight.burn(book,dt):
+		persist()
 	fight.roster.hour = clock.hour
 	if fight.player.health>0:
 		var spirit: float = fight.player.spirit
@@ -1044,7 +1151,13 @@ func _physics_process(dt: float):
 		if fight.archery.aiming:
 			fight.archery.point(fight,heading,from_hero()/size.y)
 			heading = Vector2.ZERO
+		if named.sure:
+			for s in fight.roster.list:
+				if Named.CREATURES.has(s.definition.id):
+					s.health = mini(s.health,1)
 		fight.step(heading,following,dt)
+		if helper_hurt and helper_level==motion.storey:
+			motion.block(before,[helper_at])
 		motion.carry(making.tow("")*dt)
 		make(heading)
 		if motion.map.gates and motion.point!=before and book.Toll.watch(book):
@@ -1052,9 +1165,10 @@ func _physics_process(dt: float):
 		if motion.point!=before:
 			book.walks.tread(motion.point)
 		var damaged: bool = hp>fight.player.health
-		if fight.care.self_active or fight.care.practice_patient:
-			var patient = fight.care.practice_patient
-			fight.care.press(book,heading,following,[patient] if patient else [],dt)
+		if fight.care.self_active or patients():
+			tend(heading,following,dt)
+		if helper_hurt:
+			helper_hurt.care.advance(helper_state,dt)
 		recover(dt)
 		save_clock += dt
 		dirty = dirty or spirit!=fight.player.spirit or before!=motion.point or hp!=fight.player.health or balance!=fight.player.balance or facing!=fight.player.facing
@@ -1065,6 +1179,19 @@ func _physics_process(dt: float):
 	else:
 		fight.step(Vector2.ZERO,false,dt)
 		make(Vector2.ZERO)
+		var body: Vector2 = drift.own.home if drift.own else motion.point
+		var lies: Vector2 = lagoon.bring(motion,body,dt) if (drift.own.level if drift.own else motion.storey)==0 else body
+		if lies!=body:
+			if drift.own:
+				drift.own.home = lies
+			else:
+				motion.point = lies
+			dirty = true
+		if drift.own:
+			drift.drift(heading,following,dt)
+			save_clock += dt
+	if friend:
+		friend.advance(dt)
 	tide()
 	shine(dt)
 	steep(dt)
@@ -1083,10 +1210,14 @@ func weathered():
 	var over := Needs.tidy(book,today())
 	if over[1]:
 		fight.log_event(over[1])
-	if over[0]:
+	if Services.grounded(book,World.WEATHER_TICKS*World.DT,motion.velocity.length()>.1 or fight.engaged!=null or stage.at_it) or over[0]:
 		persist()
-	if Moonlight.wane(book,World.WEATHER_TICKS*World.DT,clock.hour,clock.day):
-		persist()
+	if not Moonlight.idle(book):
+		if Moonlight.pass_by(book,World.WEATHER_TICKS*World.DT,clock.hour,clock.day):
+			persist()
+		var said := Moonlight.noticed(book)
+		if said:
+			murmurs.say(said[0],said[1])
 	if get_tree().current_scene==self:
 		weather.new_stars.tidy(weather.day)
 		if weather.new_stars.changed:
@@ -1138,7 +1269,12 @@ func work(key: String):
 func live(dt: float):
 	if not folk or not folk.active:
 		return
-	folk.step(dt,clock.hour,[motion.point] if fight.player.health>0 and motion.storey==0 else [],{talk.speaker:motion.point} if talk.visible else {})
+	var near := [motion.point] if fight.player.health>0 and motion.storey==0 else []
+	var held := {talk.speaker:motion.point} if talk.visible else {}
+	folk.step(dt,clock.hour,near,held)
+	coach.step(dt,clock.day,near,held)
+	if coach.changed and get_tree().current_scene==self:
+		coach.changed = not Vault.write_json("user://"+Coach.FILE,coach.short)
 	for line in folk.said:
 		if not Needs.settled(book,line,today()):
 			murmurs.say(line[0],line[1])
@@ -1147,6 +1283,8 @@ func live(dt: float):
 # Online: where the server says the residents near us are. One who should be
 # in sight here but was not sent has gone somewhere out of sight.
 func settle_folk(rows: Array):
+	if drift:
+		drift.told = rows.map(func(r): return r[0])
 	var seen := {}
 	motion.bodies.clear()
 	for r in rows:
@@ -1154,16 +1292,22 @@ func settle_folk(rows: Array):
 		if person.is_empty():
 			continue
 		seen[r[0]] = true
-		person.place = r[1]
+		Residents.put(r[0],r[1])
 		person.heading = r[2]
 		person.walking = r[3]
 		person.solid = r[4]
 		person["seated"] = r.size()>5 and r[5]
-		if r[4]:
+		if person.drives:
+			person["fallen"] = r.size()>6 and r[6]
+			person["hurt"] = r.size()>7 and r[7]
+			person["mending"] = r.size()>8 and r[8]
+			if r[4]:
+				motion.bodies.append_array(Haul.bulk(r[1],r[2],person.fallen))
+		elif r[4]:
 			motion.bodies.append(Vector3(r[1].x,r[1].y,folk.SOLID))
-	for id in Residents.PEOPLE:
-		if not seen.has(id) and Residents.PEOPLE[id].place.distance_to(motion.point)<World.INTEREST-5:
-			Residents.PEOPLE[id].place = folk.AWAY
+	for id in Residents.near(motion.point,World.INTEREST-5):
+		if not seen.has(id):
+			Residents.put(id,folk.AWAY)
 			Residents.PEOPLE[id].walking = false
 
 # Solo: the glass on the lighthouse (0.62, sunglass.gd; world.gd shine does
@@ -1198,8 +1342,8 @@ func shine(dt: float):
 var pool
 func steep(dt: float):
 	if pool.busy() or steps%World.LOOK_ROUND==0 and pool.within(motion.point,Moonlight.POOL.near):
-		var may: bool = fight.player.health>0 and Moonlight.empty_handed(book) and Moonlight.due(book)
-		if pool.advance(dt,Moonlight.moonlit_night(clock.hour,clock.moon),[["you",motion.point,may,Moonlight.warm(book)]] if motion.storey==0 else []):
+		var may: bool = fight.player.health>0 and Moonlight.due(book)
+		if pool.advance(dt,Moonlight.moonlit_night(clock.hour,clock.moon),[["you",motion.point,may,Moonlight.warm(book),Moonlight.empty_handed(book)]] if motion.storey==0 else []):
 			Moonlight.give(book,clock.day)
 			persist()
 	set_moonlight(Moonlight.shown(book,pool.climbed("you")),pool.eggs)
@@ -1215,6 +1359,8 @@ func set_moonlight(shown: Array,eggs: float):
 func moonlit(p: Vector2,storey:=0) -> bool:
 	var bearers := []
 	for actor in [hero]+(net.others.values() if net else []):
+		if actor==hero and drift and drift.out():
+			continue             # it stays with the body, not with the light
 		if actor.moon and motion.map.connected(p,storey,motion.point if actor==hero else actor.point,motion.storey):
 			bearers.append([motion.point if actor==hero else actor.point,actor.moon.shown])
 	return Moonlight.falls_on(p,bearers)
@@ -1245,34 +1391,96 @@ func set_glass(state: Array):
 func tide():
 	if steps%World.LOOK_ROUND==0:
 		lagoon.look(motion.map,clock.hour,clock.moon)
+		if motion.lit>0 and not lagoon.open and Lagoon.on_rocks(motion) and Lagoon.moonless(clock.hour,clock.moon):
+			book.led = Moonlight.night_of(clock.day)
+
+# Whoever is about with a light of their own, for the rocks it shows (lagoon.gd):
+# east, south, how far, and how strong it is by now.
+func lights_of_their_own() -> Array:
+	var out := []
+	for actor in [hero]+(net.others.values() if net else []):
+		if actor.moon and actor.moon.own and actor.moon.level>0:
+			var at: Vector3 = actor.global_position
+			out.append(Vector4(at.x,at.z,actor.moon.reach,smoothstep(0.0,.12,actor.moon.level)*lerpf(.4,1.0,actor.moon.level)))
+	return out
+
+# Development, solo only: Shift+F3 lends them what ten lessons on the hill would
+# bring, until it is pressed again or the game is closed. SPOILERS: moonlight.gd.
+func lend_light():
+	if net:
+		return
+	if Moonlight.lent:
+		Moonlight.put_out(book)
+	Moonlight.lent = not Moonlight.lent
+	refresh()
+	fight.log_event("Lent until you quit. Shift+F3 gives it back." if Moonlight.lent else "Given back.")
 
 # Development, solo only: F10 leaves a helper standing where you are, or
 # moves them there; F10 beside them sends them away. They press whatever
 # they stand on and count as company. Never online.
 func place_helper():
-	if net:
+	if net or fight.player.health<=0:
 		return
 	if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<1.6:
 		helper_at = Vector2.INF
 		if helper:
 			helper.queue_free()
 			helper = null
+		helper_hurt = null
 		fight.log_event("The helper wanders off.")
 		return
 	helper_level = motion.storey
 	helper_at = motion.point
 	if not helper:
 		helper = preload("res://traveler.gd").new()
+		helper.play({"body":"human_m","guise":[1,0,0,0,7,0,0,0,0,0],"cloth":{"outer":"4a4f58","under":"8a7b5e"}})
 		add_child(helper)
-		helper.dress("guard","")
 	helper.position = Vector3(helper_at.x,motion.height_at(helper_at),-helper_at.y)
-	fight.log_event("A helper waits here. F10 beside them sends them away.")
+	friend_here().stay()
+	fight.log_event("A helper waits here, and will follow a wandering light. F10 beside them sends them away.")
+
+func friend_here():
+	if not friend:
+		friend = preload("res://friend.gd").new()
+		friend.coast = self
+	return friend
+
+# Development, solo only: Shift+F10 puts them badly hurt before a Healer who has
+# no Spirit left, to try by oneself what otherwise takes two (0.68, care.gd).
+func hurt_helper():
+	if net or not fight.care.equipped(book):
+		return
+	if not helper_hurt:
+		helper_hurt = Encounter.new(preload("res://motion.gd").new(),false)
+	var facing: Vector2 = fight.player.facing
+	var here: Vector2 = motion.point
+	helper_at = Vector2.INF
+	for i in 16:
+		var spot: Vector2 = here+facing.rotated((i+1)/2*TAU/16*(1 if i%2 else -1))*1.5
+		if motion.clear_spot(spot):
+			motion.point = spot
+			break
+	place_helper()
+	motion.point = here
+	helper_hurt.motion.storey = helper_level
+	helper_hurt.motion.point = helper_at
+	helper_state = helper_hurt.player
+	helper_state.facing = helper_at.direction_to(here)
+	helper_state.health = 20.0
+	fight.player.spirit = 0.0
+	fight.player.quiet = Wardrobe.Training.SPIRIT.waits
+	fight.care.release()
+	fight.log_event("The helper is badly hurt, and your Spirit is out.")
+
+# Whom a Healer can press into in solo play.
+func patients() -> Array:
+	return [fight.care.practice_patient,helper_hurt,coach.fight if coach else null].filter(func(one): return one!=null)
 
 # Models only for the creatures in sight: the region holds thousands. Beyond
 # the farthest corner at full zoom they go on living without being posed.
 const SIGHT := 46.0
 func show_creatures(dt: float):
-	if serving:
+	if serving or drift and drift.out():
 		return
 	var seen := {}
 	for animal in in_sight():
@@ -1351,7 +1559,7 @@ func door_moved():
 # What is in the right hand of both pictures of them. A blow brings the sword out.
 func arm_self():
 	for figure in [panel.actor] if voyage else [hero,panel.actor]:
-		var now: String = "" if book.sheathed else book.blade
+		var now: String = "" if book.sheathed else book.wielded()
 		if figure.weapon!=now:
 			figure.arm(now)
 			panel.queue_redraw()
@@ -1361,6 +1569,8 @@ func present(travel: Vector2, dt: float):
 		arm_self()
 	if doorway and light:
 		doorway.look(seen_at())
+	neighbors.dark = clock.dark(clock.hour)
+	neighbors.day = clock.day
 	if not net:
 		var patient = fight.care.practice_patient
 		neighbors.sella_glow = patient.player.mending if patient else 0.0
@@ -1368,13 +1578,15 @@ func present(travel: Vector2, dt: float):
 	for b in bundles:
 		b.marker.visible = motion.storey==0
 	if helper:
-		helper.visible = helper_level==motion.storey
-		helper.pose(Vector2.ZERO,dt,helper_state,false)
+		helper.visible = helper_level==motion.storey and drift.shows(helper_at)
+		if not friend or not friend.walks(dt):
+			helper.pose(Vector2.ZERO,dt,helper_state,false)
 	update_actions(dt)
 	blows.advance(dt)
 	show_creatures(dt)
 	if motion.map.gates:
 		work_bars(dt)
+	hud.adrift = drift!=null and drift.out()
 	hud.queue_redraw()
 	if waymark:
 		waymark.advance(dt)
@@ -1384,7 +1596,8 @@ func present(travel: Vector2, dt: float):
 		needs_view.advance(dt)
 	if pool_view:
 		pool_view.advance(motion.point,dt)
-		lagoon_view.advance(motion.point,lagoon.open,Lagoon.shine(clock.hour,clock.moon),skies.cloud if skies else 0.0,dt)
+		lagoon_view.visible = drift==null or not drift.out()     # nothing of it in the mist
+		lagoon_view.advance(motion.point,lagoon.open,Lagoon.shine(clock.hour,clock.moon),skies.cloud if skies else 0.0,dt,lights_of_their_own)
 	if dt>0:
 		stage.advance(dt)
 	var speed := travel.length()/dt if dt>0 else 0.0
@@ -1392,8 +1605,10 @@ func present(travel: Vector2, dt: float):
 	hero.bow_drawn = fight.archery.shown()
 	hero.bow_loaded = fight.archery.arrows>0
 	hero.from_water = tending
-	hero.pose(travel,dt,fight.player)
+	hero.pose(Vector2.ZERO if drift and drift.out() else travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
+	if drift:
+		drift.advance(dt)
 	sync_view()
 	if surveying:
 		for control in [hint,info,action]:
@@ -1416,6 +1631,11 @@ func present(travel: Vector2, dt: float):
 		hint.text = book.quest_hint() if book.quest_hint() else (Content.hint("choose_path") if book.learned() else Content.hint("first_steps"))
 
 func sync_view():
+	if drift and drift.out():
+		lie_there()
+		place_camera(drift.focus())
+		return
+	hero.visible = true
 	var point: Vector2 = motion.point
 	if net and net.get("prediction"):
 		point += net.prediction.offset
@@ -1426,6 +1646,8 @@ func sync_view():
 		spot.y += sea.footing(point,ground)-pool_view.depth(point)
 		sea.wade(hero,point,ground)
 	var jumped := hero.position.distance_squared_to(spot)>2.25
+	if drift:
+		spot.y -= drift.sunk()
 	hero.position = spot
 	if jumped:
 		# Arriving, respawning or travelling: appear there rather than slide.
@@ -1433,6 +1655,23 @@ func sync_view():
 	place_camera(hero.position)
 	if sights:
 		sights.advance(fight,camera,zoom)
+
+# The body, while whoever it belongs to is a light somewhere else.
+func lie_there():
+	var at: Vector2 = drift.light.home
+	hero.visible = at.distance_to(motion.point)<60 and Ground.under(at)==Ground.under(motion.point)
+	if not hero.visible:
+		return
+	var ground: float = motion.map.height(at,drift.light.level)
+	var spot := Vector3(at.x,ground+(sea.footing(at,ground) if sea and drift.light.level==0 else 0.0),-at.y)
+	var jumped := hero.position.distance_squared_to(spot)>.01
+	hero.position = spot
+	if jumped:
+		hero.reset_physics_interpolation()
+
+# Where the view and the sound are.
+func centre_stage() -> Vector3:
+	return drift.focus() if drift and drift.out() and drift.glim else hero.get_global_transform_interpolated().origin
 
 # A word as the last light goes, so a dark night is no surprise.
 const NIGHTFALL := 20.4
@@ -1501,11 +1740,12 @@ func _process(dt: float):
 			motes.advance(hero.position,Hollow.deck(motion.map.key_at(motion.point)),dt)
 		lamps.gloom = light.now.get("gloom",0.0)
 		lamps.rain = skies.fall*(1.0-skies.white)*skies.open if skies else 0.0
-		lamps.advance(clock.hour,hero.position,dt)
+		lamps.advance(clock.hour,centre_stage() if drift.out() else hero.position,dt)
 		lighthouse_view.visible = not closed
 		if not closed:
 			lighthouse_view.advance(dt)
-			meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
+			if not drift.out():
+				meadow.advance(motion.point,hero.get_global_transform_interpolated().origin)
 			ambient.house = lamps.house
 			ambient.turned = weather.leaves(weather.day)
 			ambient.cold = weather.warmth<9.0 or skies.fall>.05
@@ -1517,7 +1757,7 @@ func _process(dt: float):
 			at += net.prediction.offset
 		vista.update(at,dt)
 		farland.advance(at,vista.sees_far(at),dt)
-	place_camera(hero.get_global_transform_interpolated().origin)
+	place_camera(centre_stage())
 
 # Each deck of the hive has its own light about it (world/hollow.gd). The eye
 # goes from one to the next in the time it takes to walk through a doorway.
@@ -1547,7 +1787,7 @@ func go_under(now: bool):
 		return
 	closed = now
 	light.hour = -1.0
-	for thing in [vista,meadow,skies,camera.get_node_or_null("Sky")]:
+	for thing in [vista,meadow,skies,ambient,camera.get_node_or_null("Sky")]:
 		if thing:
 			thing.visible = not now
 	light.env.background_mode = Environment.BG_COLOR if now else Environment.BG_CLEAR_COLOR
@@ -1606,10 +1846,17 @@ func refresh():
 				b.passed = false
 	burden = book.used()
 
+# A Healer's hand, playing alone. Online it is world.gd offer.
+func tend(heading: Vector2,active: bool,dt: float):
+	var patient = fight.care.press(book,heading,active,patients(),dt)
+	if patient and fight.care.raised and coach and patient==coach.fight:
+		coach.teach("",book)
+		dirty = true
+
 func persist():
 	save_clock = 0
 	dirty = false
-	if not book.save():
+	if not (drift.at_the_body(book.save) if drift else book.save()):
 		dirty = true
 		fight.log_event("Could not save your journey.")
 
@@ -1660,6 +1907,8 @@ func open_bag(training:=false):
 
 func reset(wipe: bool):
 	disembark()
+	drift.end()
+	drift.down = 0.0
 	talk.hide()
 	stop()
 	system.hide()
@@ -1679,6 +1928,9 @@ func reset(wipe: bool):
 	if get_tree().current_scene==self:
 		fight.populate()
 	fight.defeated.connect(reward)
+	if coach:
+		coach.among(fight)
+		fight.ward = coach
 	hud.fight = fight
 	tending = false
 	age = 0
@@ -1710,11 +1962,18 @@ func reset(wipe: bool):
 
 func reward(kind: Dictionary, point: Vector2):
 	var first := book.practice==0
+	var part := named.fell(kind.get("id",""),book.gain_for(kind)>0,today())
+	if named.changed and get_tree().current_scene==self:
+		named.changed = not Vault.write_json("user://"+Named.FILE,named.falls)
 	if book.learn(kind)>0 and not book.exhausted:
 		fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 	panel.queue_redraw()
 	var items := book.spoils(kind)
 	persist()
+	# By itself, a step to the side, as in shared play (server/draw.gd).
+	if part:
+		fight.log_event(Named.CREATURES[kind.id].found)
+		mark_bundle(motion.resume(point+Vector2(1.1,0)) if items else point,[part])
 	if items.is_empty():
 		return
 	mark_bundle(point,items)
@@ -1744,11 +2003,17 @@ func mark_find(point,items,id: String):
 	var Piece = preload("res://world/pieces/hive.gd")
 	var lump := MeshInstance3D.new()
 	lump.name = "Lump"
-	lump.mesh = Piece.model("find",1)
-	var look: ShaderMaterial = Piece.skin("find").duplicate()
-	look.set_shader_parameter("shine",Color(paint))
-	look.set_shader_parameter("held",Vector4(0,.33,.02,.13))
-	lump.material_override = look
+	if id=="old_claw":
+		var Claw = preload("res://world/pieces/claw.gd")
+		lump.mesh = Claw.model()
+		lump.material_override = Claw.skin()
+		lump.position.y = .06
+	else:
+		lump.mesh = Piece.model("find",1)
+		var look: ShaderMaterial = Piece.skin("find").duplicate()
+		look.set_shader_parameter("shine",Color(paint))
+		look.set_shader_parameter("held",Vector4(0,.33,.02,.13))
+		lump.material_override = look
 	marker.add_child(lump)
 	var glint = land.part(marker,BoxMesh.new(),Vector3.UP*.95,Vector3(.13,.13,.13),"fff2c0")
 	glint.rotation.z = PI*.25
@@ -1830,6 +2095,46 @@ func collect():
 	persist()
 
 # Goods left on the ground: to make room, or for somebody else (world.gd).
+# Something that is gone once it has been used (dressing.gd).
+func use_up(id: String):
+	if net:
+		net.send("use",id)
+	elif id==Dressing.ITEM and Dressing.apply(book,threatened()):
+		refresh()
+		persist()
+
+# Their sea chest, when they stand beside it (sea_chest.gd). Somebody nearer than it
+# is comes first, so that nobody has to be asked to step aside for a word.
+func chest_here() -> bool:
+	if voyage or fight.player.health<=0 or not SeaChest.beside(motion) or threatened():
+		return false
+	var id := nearby_resident()
+	return not id or motion.point.distance_to(SeaChest.DATA.at)<motion.point.distance_to(Residents.PEOPLE[id].place)
+
+# Done standing, as resting and the crafts are, so a runner slows to a halt. Running
+# on, they would be past it before it was open.
+func open_chest():
+	if not panel.by_chest:
+		steer(false)
+		survey(false)
+		free_hands()
+		talk.hide()
+		system.hide()
+		if landmarks:
+			landmarks.hide()
+		if forecast:
+			forecast.hide()
+	panel.unlock(not panel.by_chest)
+
+func move_across(verb: String,id: String,every: bool):
+	if not panel.by_chest or not SeaChest.beside(motion) or threatened() or fight.player.health<=0:
+		return
+	if net:
+		net.send(verb,id,"all" if every else "one")
+	elif SeaChest.put(book,id,every) if verb=="stow" else SeaChest.take(book,id,every):
+		refresh()
+		persist()
+
 func set_down(id: String,every: bool):
 	if fight.player.health<=0:
 		return
@@ -1839,6 +2144,10 @@ func set_down(id: String,every: bool):
 		return
 	if motion.storey!=0:
 		fight.log_event("Set things down outside.")
+		return
+	# Alone, nobody could ever pick it up again.
+	if Wardrobe.ITEMS.has(id) and Named.precious(Wardrobe.ITEMS[id]):
+		fight.log_event(Content.hint("keep_it"))
 		return
 	var items: Array = book.set_down(id,every)
 	if items.is_empty():
@@ -1876,10 +2185,11 @@ func interact():
 			work("press")
 			return
 		if fight.player.health<=0:
-			stop()
-			net.send("return")
+			drift.ground()
 		elif talk.visible:
 			talk.hide()
+		elif panel.by_chest:
+			open_chest()
 		elif bundles.any(waiting):
 			gather()
 		elif lost_here():
@@ -1890,6 +2200,8 @@ func interact():
 			if b.find[1] in [Draw.MAY,Draw.REACHING] and reaching<=0:
 				reaching = 1.0
 				net.send("reach",str(b.serial),"on" if b.find[1]==Draw.MAY else "off")
+		elif chest_here():
+			open_chest()
 		elif bundles.any(loose) and not nearby_resident() and not stage.offered():
 			gather()
 		elif nearby_resident():
@@ -1905,18 +2217,18 @@ func interact():
 		work("press")
 		return
 	if fight.player.health<=0:
-		stop()
-		Services.depart(book)
-		persist()
-		fight.engaged = null
-		present(Vector2.ZERO,0)
+		drift.ground()
 	elif talk.visible:
 		talk.hide()
-	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered()):
+	elif panel.by_chest:
+		open_chest()
+	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered() and not chest_here()):
 		free_hands()
 		collect()
 	elif lost_here():
 		pick_up()
+	elif chest_here():
+		open_chest()
 	elif nearby_resident():
 		converse(nearby_resident())
 	elif stage.offered():
@@ -1926,6 +2238,17 @@ func interact():
 		stop()
 		tending = true
 
+# Solo: the choice is made (wisp_view.gd ground).
+func go_to_ground():
+	stop()
+	drift.end()
+	Services.depart(book)
+	fight.engaged = null
+	if stream:
+		stream.update(motion.point)
+	refresh()
+	persist()
+
 func gather():
 	free_hands()
 	net.send("gather")
@@ -1934,12 +2257,15 @@ func gather():
 
 func recover(dt: float):
 	tending = Services.recover(fight,tending,following,safe(),dt)
+	if fight.player.dressed:
+		Dressing.step(fight,following,threatened(),dt)
 
 func update_actions(dt: float):
 	placing = maxf(0,placing-dt)
 	reaching = maxf(0,reaching-dt)
 	hud.healer = book.profession=="Healer"
-	info.position.y = 146 if hud.healer else 112
+	hud.lender = book.own_light()
+	info.position.y = 146 if hud.healer or hud.lender else 112
 	for b in bundles.duplicate():
 		b.life -= dt
 		if b.passed and not nearby(b):
@@ -1952,27 +2278,42 @@ func update_actions(dt: float):
 	var id := nearby_resident()
 	if talk.visible and (not in_talk(talk.speaker) or fight.player.health<=0 or threatened()):
 		talk.hide()
+	if panel.by_chest and (not SeaChest.beside(motion) or fight.player.health<=0 or threatened()):
+		panel.unlock(false)
 	var prompt := ""
 	if fight.player.health<=0:
-		prompt = "E    Return to the font"
+		prompt = drift.prompt()
 	elif stage.at_it:
 		prompt = "E    "+stage.words if stage.words else "Esc    Stop"
+	elif panel.by_chest:
+		prompt = "E    Close your sea chest"
 	elif bundles.any(waiting):
 		prompt = "E    Gather what lies here"
 	elif lost_here():
 		prompt = "E    Pick up "+lost_here().title
 	elif find_here():
 		prompt = find_prompt(find_here())
+	elif chest_here():
+		prompt = "E    Open your sea chest"
 	elif id and not tending and not threatened():
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
 	elif stage.offered():
 		prompt = "E    "+stage.words
+	elif down_here():
+		prompt = down_here()
 	elif bundles.any(loose):
 		prompt = "E    Gather what lies here"
 	elif safe() and fight.player.health<fight.player.vitality:
 		prompt = "Resting at the font…" if tending else "E    Rest at the font"
 	action.visible = prompt!="" and not talk.visible
 	action.text = prompt
+
+# Beside Barrow, when he can't go on by himself.
+func down_here() -> String:
+	var man: Dictionary = Residents.PEOPLE[Coach.ID]
+	if not man.fallen or motion.storey!=0 or motion.point.distance_to(man.place)>4.0:
+		return ""
+	return "Press into Barrow to raise him" if hud.healer else "Barrow is down. A Healer could raise him."
 
 func threatened() -> bool:
 	return motion.storey==0 and fight.roster.list.any(func(s): return s.health>0 and s.alert and s.definition.bites and motion.point.distance_to(s.point)<(8 if net else 40))
@@ -1994,7 +2335,7 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook()}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {}}
 
 # The day of the world. Online the day comes with the weather and the hour with
 # every snapshot, so round midnight the hour decides (star_signs.gd moment).
@@ -2057,6 +2398,7 @@ func apply_answer(result):
 		talk.message = result.message
 	if result.has("offers"):
 		talk.offers = result.offers
+	talk.dearer = int(result.get("dearer",talk.dearer))
 	if result.has("selected"):
 		panel.selected = result.selected
 	if result.has("tending"):

@@ -13,7 +13,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Bram**, road guard (since 0.36) | Brassring, south of the font | everyone | 7 | Fitness, Renewal | Fitness 7 | nothing |
 | **Kest**, Fighter drills (0.36) | west of Bram | Fighters | 5 | Poise, Footwork, Dodge | — | nothing |
 | **Orla**, Fighter captain (0.36) | west of Bram | Fighters | 6 | Aim, Force, Endurance, Vanguard | — | nothing |
-| **Ena**, Healer reserves (0.36) | east of Bram, by the spring | Healers | 8 | Spirit, Flow, Endurance | — | nothing |
+| **Ena**, Healer’s breath (0.36) | east of Bram, by the spring | Healers | 8 | Kindling, Endurance | — | nothing |
 | **Tovin**, Healer practice (0.36) | east of Bram, the hospice | Healers | 9 | Mending, Solace, Stewardship | — | nothing |
 | **Maud**, bonesetter | Bellward, tile 4_10 | Healers | 6 | Reach, Surge | — | nothing |
 | **Hale**, drillmaster | Threadmarket, tile 4_8 | Fighters | 5 | Challenge | — | nothing |
@@ -23,6 +23,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Brunna**, of the hollow | the hollow on the Reedsward, tile 10_14 at (1980, 2860) | Fighters | 4 | Fury | 5 | combat standing 5 or more (hidden; about 50 ranks for a Fighter). Varn sends Fighters to her at the same moment |
 | **Grell**, houndwife | beside the Holt hounds in Gloamholt, tile 16_10 | everyone | 4 | Houndlore | 8 | a hound hide in your satchel |
 | **Seren**, tidekeeper | on the islet in Moonpool Basin, tile 7_31 | everyone | 5 | Tidewalking | — | reaching her, [by moonlight](#the-way-over-the-lagoon) |
+| **Pip**, who keeps the moon eggs | the hill in Moonpool Basin, tile 7_31 | everyone | 4 | Moonlight | — | [having been in the pool](#pips-lesson). Until then Pip says nothing of teaching |
 | **Ommet**, brain surgeon | the low-tide islet off the Netting, tile 1_9 | everyone | — | takes out every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
 
 **Varn** (0.48) teaches nothing himself. He stands at the Fighter’s Yard gate and [makes Fighters](decisions.md#creator-direction-varn-is-someone-to-look-up-to), as Sella makes Healers. He takes a Traveller at ten completed ranks in any skills, and his words to them change at 0, 4 and 10. What he tells a Fighter changes at combat standing 0, 2, 4, 5 (go to Brunna) and 9, once a session each. His words are under `champion` in teachers.json.
@@ -45,6 +46,7 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 
 | Skill | Teacher | What it does on the server | Numbers |
 |---|---|---|---|
+| **Kindling** (working name, 0.68) | Ena | A blend, and the first lesson for a Healer: Spirit comes back much sooner, with a little Mending and Solace. It replaced Spirit and Flow. The name players see is one line in teachers.json, `titles`. | per rank: 6 Flow, 0.4 Mending, 0.2 Solace |
 | **Reach** | Maud | A Healer's touch carries further than arm's length, for healing and raising. | +0.1 m per rank, at most +1.2 m |
 | **Surge** | Maud | Heals someone below 40% Health much faster, at a higher Spirit price per point healed. | +15% speed per rank (at most +200%), Spirit per point × (1 + 0.6) |
 | **Circle** | Oda | Others close beside your patient who are hurt get part of each moment's healing, paid only in Spirit (no support credit). | radius 1.6 m + 0.15 per rank (at most 3.2 m); share 20% + 4% per rank (at most 60%) |
@@ -56,9 +58,9 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 | **Houndlore** | Grell | Evade hounds more often and land more double blows on them. | evasion +1.2% per rank (at most 10%); double blow +5% per rank (at most 40%) |
 | **Tidewalking** | Seren | A blend: Balance recovery, Health recovery, a little Health, a little Pathfinding. | per rank: 0.4 Footwork, 0.3 Renewal, 0.3 Endurance, 0.25 Pathfinding |
 
-**Overlaps, on purpose.** Spirit comes from Ena (Spirit, Flow), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
+**Overlaps, on purpose.** Spirit comes back sooner through Ena (Kindling), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Since 0.68 nobody teaches the size of the pool by itself. Only those last two still add a little to it. Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
 
-**Combat standing weights** (hidden, 0.48): Fury 1; Tidewalking and Houndlore 0.6; Wellspring 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
+**Combat standing weights** (hidden, 0.48): Fury 1; Tidewalking and Houndlore 0.6; Wellspring and Kindling 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
 
 ## How am I doing?
 
@@ -178,14 +180,19 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 | --- | --- |
 | ![The rocks under a full moon](art/moonlight/way-over.jpg) | ![The same place by day](art/moonlight/way-over-by-day.jpg) |
 | ![Under a thin moon, just before it sets](art/moonlight/way-over-thin.jpg) | ![On the rocks, with the pool’s light on them](art/moonlight/on-the-way-lit.jpg) |
+| ![No moon, but a light of their own](art/moonlight/led.jpg) | |
 
 - **When.** On 20 of 28 nights. The whole night round the full moon, about 37 minutes of play. Around the half moon some 18, before the middle of the night while the moon grows and after it while it shrinks. At the thinnest crescent that counts, five. Never by day, and never for the eight nights round the new moon.
-- **The same for everybody.** The server goes by the hour and the moon and nothing else.
+- **The same for everybody.** The server goes by the hour and the moon.
+- **Unless somebody brings a moon.** On any other night [a light of their own](#a-light-of-their-own) shows the rocks as well, as far as it reaches. They come up out of the dark ahead and sink again behind. They carry whoever has it, and everybody who keeps close. Whoever falls behind stands before water, and so does everybody when it goes out half way. The way back stays open as always. The pool’s light does nothing to the water. *The creator, 25 December: “Yes, show the rocks.”*
+- **Seren notices.** To somebody she knows who was led over on a night without a moon she says, once: “There’s no moon. You brought one? Well. Wipe your feet.”
 - **Clouds** make the rocks hard to see. They still carry.
 - **Nobody is ever stranded.** Wading back to the south shore works at any hour, by day as well.
+- **Whoever falls out there** lies on the rocks as long as there are any, and a Healer who walks out can raise them. When the moon has set, or the light that led them is gone, the water brings them to the south shore, where anybody can get to them. It takes half a minute at most. A light of one’s own goes out when one falls, so on a night without a moon whoever carried it drifts in at once, unless a second light is near.
+- **A small light** ([the wisp](technical-architecture.md#getting-up-as-a-light)) is shown nothing of the rocks, nor of anybody’s moonlight on the lagoon, and whether a light elsewhere is somebody’s own it isn’t told. It can go to ground from out there as from anywhere.
 - **They stay faint,** also under a full moon, and never stand out of the water. Whoever walks on them stands in it up to the ankles.
 - **No ice.** The lagoon didn’t freeze over in three winters that were worked out, so nobody walks round the secret in the cold months.
-- **The two old stones** still lie on the shore, 56 m apart, and do nothing. The well between them is gone.
+- **The two old stones** on the shore are gone since 0.68.1, at the creator’s word. The well between them went with 0.64.
 
 **Who talks about it.** Ula remembers the stones, and drew the lagoon once by day and once by night. Ena knows that people used to go over there at night. Tarn showed Vey some rocks that weren’t there. Seren says it to whoever has come: “You came over the water. Everybody does. Hardly anybody looks down.”
 
@@ -193,7 +200,7 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 **The biggest secret in the game so far. No page a player reads may give it away:** not What’s new, not the guide, no hint, no tooltip, no line in the log that explains. The way in has been in the game all along. At night Pip says: “Oh, you should see it from inside the pool. Don’t get in the pool.”
 
-**So get in the pool.** At night, with nothing burning in your hands, and stand still. After about twenty breaths the eggs are bright, then the blue climbs up you from the knees, and you walk out with moonlight on you.
+**So get in the pool.** At night, with nothing burning in your hands, and stand still. The eggs wake at once. After six seconds the blue begins at your feet, and both rise together until it is over your head and a wide ring runs out over the water and the grass. Then you walk out with moonlight on you.
 
 | | |
 | --- | --- |
@@ -203,13 +210,19 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 | What it takes | Exactly |
 | --- | --- |
-| Night | from the hour Pip begins to say that line until first light, 21 to 5 |
+| Night | as soon as it is really dark, about half past eight, until about five in the morning. Pip says that line in the same hours |
 | A moon | any night but those of the new moon, which are three and a half of twenty-eight. It needn’t have risen, but without it nobody new gets over the water |
-| In the water | within 1.3 m of the middle |
+| In the water | anywhere in it, up to the rim |
 | Empty hands | no torch, no ember, not even a dark one. In the satchel they don’t matter |
-| Standing still | 60 seconds: 34 in which only the eggs brighten, 26 in which the blue climbs. A step to the side costs six of them |
-| Nobody’s light close by | a torch or a burning ember within 9 m makes it sink again. The lantern beside the pool doesn’t, nor does the same light on somebody else. So two can stand in it together |
+| Standing still | 40 seconds. Shifting your feet only holds it up. Walking out lets it sink, twice as fast as it came |
+| Nobody’s light close by | a torch or a burning ember within 9 m makes it sink as well. The lantern beside the pool doesn’t, nor does the same light on somebody else. So two can stand in it together |
 | None of it left on you | once it has worn off, get in again, as often as you like |
+
+**It answers when it can’t.** Whoever stands still in it on such a night with a torch or an ember in hand, or beside somebody else’s, sees the eggs come up part of the way after three seconds and shrink back, every seven seconds. No words. By day and at new moon nothing happens, and nothing beside the water. *After the creator’s first tries, on 24 December: they knew the secret, stood in the pool, and saw nothing at all. And then: “I do see the stones glow, but my character certainly doesn’t.” Until then the blue only began once the stones were as bright as they get.*
+
+| | |
+| --- | --- |
+| ![Every five seconds, and the ring at the end](art/moonlight/climbing.jpg) | ![It would like to, and doesn’t dare](art/moonlight/try.jpg) |
 
 **What it gives.** A light of your own for 2 minutes that takes no hand. It reaches 9 m, where a torch reaches 12.5, and everybody near sees by it. For the last 15 seconds it sinks back down. Every step leaves a ring in the grass, as on water. It costs nothing.
 - **The log says one thing:** “It’s cold, and it isn’t yours.”
@@ -221,16 +234,74 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 **Is this place lit by moonlight?** One question, `moonlit` in world.gd and coast.gd, for whatever is only ever to show in it. Nothing asks yet.
 
+### Pip’s lesson
+
+**Pip teaches whoever has been in the pool.** Before that Pip doesn’t let on, not even to a changed client: whatever it asks, it gets the same silence as for nonsense. The lesson is called **Moonlight** for now. That word is in one place, `titles` in [teachers.json](../game/data/teachers.json). The saves keep their own word for it, so it can be changed at any time.
+
+- **For anybody,** Fighters, Healers and Travellers alike. Pip’s book holds four lessons at a time.
+- **What each rank does, up to nine:** the pool’s light lasts 20 seconds longer, from 2 minutes to 5. It reaches no farther and looks no different.
+- **With the tenth** they have [a light of their own](#a-light-of-their-own). The pool’s stays at 5 minutes.
+- **Nobody hints that there might be more.** Not Pip, not the ledger. *The creator: “The first who train this may think that’s all it does, until they get the 10th rank and unlock the spell?”*
+- **Where it stands,** for the day when trainers pull: 0.3 Earth, 0.3 Sun, 0.4 Moon. That is `place` in [moonlight.json](../game/data/moonlight.json), and nothing reads it yet.
+- **Standing.** A rank counts 0.3 towards what creatures still have to teach, like Renewal. With nothing at all somebody could learn it for ever from the easiest creatures.
+- **What Pip says** to “How am I doing?” changes at 1, 3, 6 and 9 ranks, and afterwards at 10, 17 and 30.
+
+### A light of their own
+
+**With the tenth lesson it is simply there:** on the sixth place of the bar, on the Abilities page, and with a Spirit bar for whoever had none. No line says so. Whoever hasn’t got it finds nothing of it anywhere, and that sixth place looks like any other empty one.
+
+| | |
+| --- | --- |
+| ![Lit, with a sword in hand](art/moonlight/own.jpg) | ![The same place after it has gone out](art/moonlight/own-out.jpg) |
+| ![In the yard in town](art/moonlight/own-town.jpg) | ![Mending and giving in moonlight, close by and at play zoom](art/moonlight/both.jpg) |
+
+- **A key lights it, and the same key puts it out.** It isn’t aimed and takes no hand. Sword and torch, ember or bow stay where they are.
+- **What it is like:** the pool’s light, on them, for others too. 8 m with ten lessons, 14 at the very most.
+- **What it takes:** half a point of Spirit a second, and none comes back meanwhile. It sinks over the last 15 seconds and goes out with the last of it.
+- **Then they are cold.** For ten minutes Spirit comes back at a fifth of a point a second, whatever they have learned, and the bar is pale. Lighting it again begins the ten minutes again. It never adds up. The cold is kept when they sign out and passes only while they are in the world. Falling and going home by the font don’t warm anybody.
+- **So a Healer pays most for it,** because the cold holds back the Spirit they mend with.
+- **What nobody says:** on a night without a moon it leads over [the lagoon](#the-way-over-the-lagoon), them and their friends.
+- **When.** By night, and at any hour under the ground or a roof. Not while the pool’s is still on them. The day puts it out, and so do falling, signing out and having the lesson unpicked.
+- **What the log says:** “Cold. It goes all the way in.”, to whoever was warm. Else “It’s too light for that.”, “It’s still on you.”, “There isn’t enough Spirit in you for that.” and, in the morning, “The day has it.”
+- **More ranks** make it reach farther and take less, each time a little less than the time before.
+- **Mending in moonlight** shows both: gold about them and at their edges, blue on them and on the ground. Whoever [gives of their own Health](economy.md#giving-of-yourself) is red and blue, and the colour still goes out of their face. Their own light goes out with the last of their Spirit, though, so red and blue only come together in the pool’s light.
+- **In town** four people remark on it, once each: Nib, Kest, Orris and Hale. Never on the pool’s.
+
+| How much of a night they have light for | |
+| --- | --- |
+| A Fighter with ten lessons | 30 to 34 % |
+| A Fighter with forty | 32 to 36 % |
+| A Fighter with three hundred | 38 to 43 % |
+| A Healer of 150 ranks, ten of them Pip’s | 35 to 38 % |
+| A Healer of 1,000 ranks | 53 to 71 % |
+
+The lower number is for lighting it only with all their Spirit, the higher for lighting it again as soon as a third is back. No Fighter gets much beyond that, because nothing they learn gives them more Spirit. Only a Healer with hundreds of ranks of Tovin’s and Oda’s has light for most of a night, and has none left to mend with.
+
+**The cold is felt** since 0.68 too, when Spirit began to come back at 0.8 a second and no longer at 4. Without it a Fighter with ten lessons would have light for 64 % of a night, and a Healer with ten of Ena’s for 90 %. A Fighter waits 500 seconds for all of their Spirit instead of 125, that Healer 500 instead of 20.
+
+**Every number and word** is in [moonlight.json](../game/data/moonlight.json), and what a rank brings in [teachers.json](../game/data/teachers.json) under `Moonlight`.
+
 ### A playtest route for both
 
 Solo, about five minutes.
 
 1. Press **F9** and choose Moonpool Basin. Walk north to the water. By day there is nothing there.
 2. Press **T**, an hour at a time, until it is night. If the log says “New moon” or a crescent, press **Y** until it says “Full moon”. Look at the water, and walk over.
-3. Follow the lanterns up the hill to Pip. Put your torch out (**F**) or your ember away, step into the pool and stand still for a minute.
+3. Follow the lanterns up the hill to Pip. Put your torch out (**F**) or your ember away, step into the pool and stand still for forty seconds. Then try it with a torch in your hand.
 4. Walk down the hill and back over the water. Light a torch on the way, put it out again, and compare. When the light has gone, get in once more.
 5. Talk to Pip. Then press **T** until morning and wade home.
 
-**To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Is a minute too long, are two minutes of light too short? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
+**For the light of their own,** which takes ten lessons to earn: **Shift+F3** lends it to you until you press it again or quit. Solo only, and nothing of it is saved.
+
+1. Look at the bar, then press **Shift+F3** and look again.
+2. By night, get in the pool and talk to Pip. Is the lesson on offer? Leave the light alone while the pool’s is still on you.
+3. By night, press **6**. Walk about with a sword in hand. Press **6** again and watch the Spirit bar.
+4. Light it and keep it until it goes out. Then try at once to light it again.
+5. Walk through town with it: the tavern, the yard, the lane.
+6. Press **Y** until the log says “New moon”, go to the lagoon’s south shore by night, and look at the water. Then press **6** and walk over. Watch what is behind you as well. Talk to Seren, twice if you haven’t met. Put it out and walk home. If you like, fall on the rocks (**X**), get up (**Space**), and see where your body is after half a minute.
+
+**For gold, red and blue together,** as a Healer: get the pool’s light, walk out, take the ember in hand and press **Shift+F10**. A helper stands there badly hurt, and your Spirit is out. Press into them, let go, and press again: red and blue. Rest for a quarter of a minute and press once more: gold and blue, for a second or two.
+
+**To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Are forty seconds too long, are two minutes of light too short? Is their own light worth the cold? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
 
 **Solo testing.** F10 in solo play leaves a development helper standing where you are; F10 again beside them sends them away. They can stand at the lighthouse’s glass and count as company for Oda. It never works online.

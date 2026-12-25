@@ -2,7 +2,8 @@ extends RefCounted
 
 # The captain's dagger (0.58), made in code. The hand closes round the middle of
 # the grip at the origin, the blade runs along -z and its edge faces -y, as the
-# sword's does (painted.gd grip). Only a picture: it strikes as a sword does.
+# sword's does (painted.gd grip). What it
+# does is in data/weapons.json.
 
 const Forge = preload("res://world/pieces/forge.gd")
 const STEEL := Color("aeb6bb")

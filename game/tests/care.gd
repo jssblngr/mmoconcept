@@ -64,32 +64,32 @@ func _initialize():
 	var writes: int = w.writes
 	for i in 60:
 		press(1)
-		check(is_equal_approx(q.health,80+(i+1)*5./60),"smooth ally transfer")
-	check(is_equal_approx(p.spirit,94) and is_equal_approx(p.health,99.5),"one second costs")
+		check(is_equal_approx(q.health,80+(i+1)*2./60),"smooth ally transfer")
+	check(is_equal_approx(p.spirit,94) and is_equal_approx(p.health,99.8),"one second costs")
 	check(w.writes-writes<=10,"no per-frame saves")
 	press(1,false)
-	check(is_equal_approx(q.health,85),"coast stops flow")
+	check(is_equal_approx(q.health,82),"coast stops flow")
 	w.checkpoint(a)
 	var copy = World.new(Motion.new())
 	copy.join("June",4)
 	var saved = copy.people.June.fight.player
-	check(is_equal_approx(saved.health,99.5) and is_equal_approx(saved.spirit,94),"checkpoint during care")
-	press(22+180)
-	check(q.health==100 and is_equal_approx(p.health,98) and is_equal_approx(p.spirit,76),"only missing health")
+	check(is_equal_approx(saved.health,99.8) and is_equal_approx(saved.spirit,94),"checkpoint during care")
+	press(22+540)
+	check(q.health==100 and is_equal_approx(p.health,98) and is_equal_approx(p.spirit,40),"only missing health")
 	w.action(a,2,"mend","","on")
 	w.action(a,2,"mend","","on")
 	check(p.health<99,"no instant self healing")
 	press(20,false)
-	check(is_equal_approx(p.health,99) and is_equal_approx(p.spirit,74.4),"self care flow")
+	check(is_equal_approx(p.health,98+4/3.0) and is_equal_approx(p.spirit,40-3.2/3),"self care flow")
 	w.action(a,3,"mend","","off")
 	press(1)
-	check(not f.care.self_active and is_equal_approx(p.health,99),"toggle off")
+	check(not f.care.self_active and is_equal_approx(p.health,98+4/3.0),"toggle off")
 	press(240,false)
-	check(p.spirit>74.4,"spirit returns")
+	check(is_equal_approx(p.spirit,40-3.2/3+.8*(1+1./60)),"spirit returns, slowly (%.3f)" % p.spirit)
 	fall(b.fight,0)
 	check(q.health==0 and q.blow==16,"deep fall")
 	press(30)
-	check(q.health==0 and b.fight.events.back().contains("Deep"),"verdict")
+	check(q.health==0 and b.fight.events.back()==preload("res://care.gd").RAISING.depart,"verdict")
 	press(1,false)
 	fall(b.fight,100)
 	check(q.health==0 and q.blow==9,"light fall")
@@ -130,9 +130,11 @@ func _initialize():
 	s.quarry = "May"
 	s.cooldown = 0
 	a.book.stone = true
-	press(100)
+	press(240)
 	check(not s.contributors.has("June"),"minor aid still pending")
-	press(20)
+	for i in 60:
+		if not s.contributors.has("June"):
+			press(1)
 	check(s.contributors.has("June") and not s.bites.has("May"),"paid support")
 	# Since 0.39 a kill teaches by lesson level against standing; June is
 	# fresh, so she learns this bristleback's full amount (plus the small
@@ -147,7 +149,7 @@ func _initialize():
 	f.care.release()
 	for i in 82:
 		f.care.press(a.book,Vector2.RIGHT,true,[f.care.practice_patient],w.DT)
-	check(is_equal_approx(f.care.practice_patient.player.health,81) and a.book.practice==taught,"solo practice")
+	check(is_equal_approx(f.care.practice_patient.player.health,90) and a.book.practice==taught,"solo practice")
 	check(w.snapshot()[4]>0,"Sella glows during practice")
 	for i in 20:
 		f.care.advance(p,w.DT)
@@ -180,6 +182,9 @@ func formation(fighter_first):
 		guest.fight.spiders = world.habitat.spiders
 		guest.book.profession = role
 		guest.book.stone = role=="Healer"
+		if role=="Healer":
+			# Quick enough to close a wound before it is over.
+			guest.book.lessons.Mending = guest.book.Training.threshold(24)
 		guest.book.bind(guest.fight)
 	var lead = world.people.Fighter
 	var rear = world.people.Healer
@@ -220,18 +225,18 @@ func simultaneous():
 	s.quarry = middle.who
 	s.cooldown = 10
 	s.bites[middle.who] = {"tick":world.tick,"aid":{}}
-	for i in 45:
+	for i in 75:
 		world.steer(left,i+1,Vector2.RIGHT,true)
 		world.steer(right,i+1,Vector2.LEFT,true)
 		world.step()
-	check(middle.fight.player.health==100 and is_equal_approx(left.fight.player.spirit+right.fight.player.spirit,196.4),"one payment for last wound")
+	check(middle.fight.player.health==100 and is_equal_approx(left.fight.player.spirit+right.fight.player.spirit,191),"one payment for last wound")
 	check(s.contributors.is_empty(),"trivial aid")
 	middle.fight.player.health = 50
 	for i in 30:
 		world.step()
 	check(middle.fight.player.health==50,"steering timeout")
 	for i in 20:
-		world.steer(right,i+40,Vector2.LEFT,true)
+		world.steer(right,i+80,Vector2.LEFT,true)
 		world.step()
 	world.leave(middle.who)
 	for i in 10:
@@ -255,14 +260,14 @@ func combined():
 	press(22)
 	w.action(a,1,"mend","","on")
 	press(60)
-	check(is_equal_approx(p.health,62) and is_equal_approx(q.health,75),"combined double toll")
-	check(is_equal_approx(p.spirit,89.2),"additive Spirit cost")
+	check(is_equal_approx(p.health,63.6) and is_equal_approx(q.health,72),"combined double toll")
+	check(is_equal_approx(p.spirit,90.8),"additive Spirit cost")
 	w.action(a,2,"mend","","off")
 	press(60)
-	check(is_equal_approx(p.health,61.5) and is_equal_approx(q.health,80),"switch without losing contact")
+	check(is_equal_approx(p.health,63.4) and is_equal_approx(q.health,74),"switch without losing contact")
 	w.action(a,3,"mend","","on")
 	press(60,false)
-	check(is_equal_approx(p.health,64.5) and is_equal_approx(q.health,80),"self only on release")
+	check(is_equal_approx(p.health,67.4) and is_equal_approx(q.health,74),"self only on release")
 	p.health = 99.99
 	press(1,false)
 	check(p.health==100 and not a.fight.care.self_active,"stop at full")
@@ -271,8 +276,8 @@ func combined():
 	p.spirit = .14
 	w.action(a,4,"mend","","on")
 	press(2)
-	check(is_zero_approx(p.spirit) and is_equal_approx(q.health,80+5./60),"partial last tick")
-	check(is_equal_approx(p.health,50-.5/60+2.5/120),"partial overlap")
+	check(is_zero_approx(p.spirit) and is_equal_approx(q.health,74+2./60),"partial last tick")
+	check(is_equal_approx(p.health,50-.2/60+3.8/80),"partial overlap")
 
 func try_roles():
 	var services = preload("res://services.gd")
@@ -293,7 +298,7 @@ func try_roles():
 	hurt.player.health = 40
 	for i in 80:
 		scene.care.press(novice,Vector2.RIGHT,true,[hurt,hand],w.DT)
-	check(hand.player.health>76 and hurt.player.health==40,"only Sella can be helped before pledging")
+	check(hand.player.health>hand.player.vitality-hand.care.PRACTICE and hurt.player.health==40,"only Sella can be helped before pledging")
 	check(novice.practice==5 and not novice.stone and not novice.choose("Healer"),"no reward or pledge after trial")
 
 func split_wound():
@@ -326,6 +331,6 @@ func split_wound():
 	middle.fight.motion.point = Places.OPEN+Vector2(.82,.9)
 	left.direction = Vector2.RIGHT
 	left.active = true
-	for i in 230:
+	for i in 520:
 		world.offer(left)
 	check(second.contributors.has("Sage"),"Circle counted for its secondary patient")

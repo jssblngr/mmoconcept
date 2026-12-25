@@ -2,6 +2,8 @@ extends "res://traveler.gd"
 
 var state = preload("res://player.gd").new()
 var point: Vector2
+const Mud = preload("res://mud.gd")
+var mud := 0.0
 var samples := []
 var cursor := 0.0
 var name_tag := ""
@@ -90,8 +92,8 @@ func animate(coast,dt):
 		arm("" if state.sheathed else "Dagger" if row[33] else "Sword")
 	if row.size()>=35:
 		set_guise(row[34])
-	if row.size()>=38:
-		wear_gear(row[37])
+	if row.size()>=41:
+		wear_gear(row[40])
 	var outfit := [row[9],row[10]]
 	if row.size()>=25:
 		outfit.append_array(row.slice(21,25))
@@ -102,6 +104,9 @@ func animate(coast,dt):
 		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "")
 	if row.size()>=37:
 		moonlit(row[36])
+	if row.size()>39:
+		mud = Mud.fade(mud,row[39],dt)
+		Mud.advance(self,mud)
 	if row.size()>=33:
 		show_bow(row[29])
 		bow_drawn = row[30]
@@ -110,7 +115,7 @@ func animate(coast,dt):
 	if fallen and state.health>0:
 		pose(Vector2.ZERO,0,state)
 	pose(point-before,dt,state)
-	if not streak and state.cooldown>.55:
+	if not streak and state.cooldown>state.interval*.65:
 		streak = coast.streak.duplicate()
 		add_child(streak)
 	if streak:

@@ -17,6 +17,9 @@ var motion := Motion.new()
 var request := 0
 # How hurt a companion is before the Healer turns to them.
 var mend_below := .75
+# Healers go on with their own Health when Spirit is out and somebody is badly
+# hurt (0.68), so they need keep no Spirit back for a raise.
+var gives := true
 # Healers who only fight, to see what their blows are worth.
 var healers_strike := false
 # Open ground used for every fight: the den the group test also uses.
@@ -134,11 +137,18 @@ func bot(w,g,party: Array,foes: Array) -> bool:
 			if hp<=0:
 				patient = o
 				break
-			if hp<mend_below and p.spirit>Care.raise_cost(25)+8 and (patient==null or hp<patient.fight.player.health/patient.fight.player.vitality):
+			if hp<mend_below and (p.spirit>Care.raise_cost(25)+8 or gives and (p.spirit>8 or hp<.45 and p.health>p.vitality*.4)) and (patient==null or hp<patient.fight.player.health/patient.fight.player.vitality):
 				patient = o
-		if patient and patient.fight.player.health<=0 and p.spirit<Care.raise_cost(Care.depth(patient.fight.player))+1:
+		var own: bool = gives and patient!=null and p.health>p.vitality*.4 and patient.fight.player.health<patient.fight.player.vitality*.45
+		if patient and patient.fight.player.health<=0 and not own and p.spirit<Care.raise_cost(Care.depth(patient.fight.player))+1:
 			w.steer(g,g.sequence+1,Vector2.ZERO,false)
 			return true
+		# The choice, as a player makes it: let go once the hand has, and press again.
+		if own and f.care.refused and not f.care.chosen and not f.care.free:
+			w.steer(g,g.sequence+1,Vector2.ZERO,false)
+			return true
+		if patient and f.care.giving and not own:
+			patient = null
 		if patient:
 			var at: Vector2 = patient.fight.motion.point
 			if f.motion.point.distance_to(at)<=Care.REACH+p.reach-.04:

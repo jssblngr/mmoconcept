@@ -1,5 +1,5 @@
 # Pictures of the forge (docs/crafting/forge.md): one bar from the fire to the
-# trough, beaten by the careful smith of tests/making/smiths.gd, so every shape
+# trough, beaten by the smith who looks (tests/making/smiths.gd), so every shape
 # in them is one the rules made. Needs a display:
 #   xvfb-run -a -s "-screen 0 1280x720x24" godot --audio-driver Dummy --rendering-driver opengl3 -s tests/forge_views.gd -- out=/tmp/pictures
 # Name pictures to take only those. Not a pass/fail suite.
@@ -49,10 +49,10 @@ func happen(picture,name: String,m: Dictionary):
 	var view = picture.scene.stage.views.values()[0][0]
 	shown[0] = m.shown[0]
 	if name=="forge_blow":
-		shown[6] += 1
-		shown[7] = 45
-		shown[8] = 100
-		shown[9] = 1
+		shown[4] += 1
+		shown[5] = 45
+		shown[6] = 100
+		shown[7] = 1
 	for i in (9 if name=="forge_blow" else 46):
 		view.show_state(shown,m.mine,1.0/60)
 	for i in 3:
@@ -62,24 +62,12 @@ func happen(picture,name: String,m: Dictionary):
 
 # Play one bar on the bench and keep the moments worth looking at.
 func play() -> Dictionary:
-	# A bar without a seam, that came out well.
-	var seeded := 0
-	while seeded<60:
-		seeded += 1
-		var trial = Bench.new(seeded)
-		if trial.work("yard_anvil").flaw.max()>0:
-			continue
-		var hand := Smiths.new("master",seeded,Hands.KINDS.forge.tuning)
-		trial.player("Ann",SPOT,hand.act,0.0)
-		var made = trial.work("yard_anvil")
-		trial.run(70,func(): return made.state==2)
-		if made.state==2 and made.nearness()>.86 and made.quench==2 and made.heats<=5:
-			print("Bar ",seeded,": ",made.verdict," ",made.heats," heats")
-			break
+	var seeded := 5
 	var out := {}
 	var bench = Bench.new(seeded)
-	var smith = Smiths.new("master",seeded,Hands.KINDS.forge.tuning)
+	var smith = Smiths.new("looks",seeded,Hands.KINDS.forge.tuning)
 	var ann = bench.player("Ann",SPOT,smith.act,0.0)
+	smith.ears = ann.log
 	var w = bench.work("yard_anvil")
 	var keep := func(name: String,more:={}):
 		var hand = bench.making.people.Ann
@@ -95,13 +83,13 @@ func play() -> Dictionary:
 	bench.run(60,func(): return w.blows>=3)
 	bench.run(.35)
 	keep.call("forge_3_drawn")
-	bench.run(60,func(): return w.heats>=2 and w.state==1 and w.blows>=8)
+	bench.run(60,func(): return w.heats>=2 and w.state==1 and w.blows>=6)
 	bench.run(.3)
 	keep.call("forge_4_eye")
 	keep.call("forge_4_night",{"hour":22.0})
 	keep.call("forge_4_far",{"hour":22.0,"mine":[],"stand":Vector2(1491.5,3925.5),"facing":Vector2(1,-1)})
 	keep.call("forge_4_north",{"view":0})
-	bench.run(90,func(): return w.state==1 and smith.finishing)
+	bench.run(90,func(): return w.state==1 and w.called)
 	bench.run(.1)
 	keep.call("forge_5_cherry")
 	bench.run(60,func(): return w.state==2)

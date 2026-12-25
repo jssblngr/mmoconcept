@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 61
+const PROTOCOL := 80
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -50,6 +50,13 @@ const CH_STEER := 1
 const CH_SNAPSHOT := 2
 const CH_WORK := 3
 
+# The most one message may hold and still go out as a single datagram. ENet cuts
+# an unreliable message above 1363 bytes in two (its MTU is 1392 before DTLS, less
+# its own headers and a byte of Godot's), and it is lost if either half is. This
+# stays a little below. Godot sends each message off by itself, so no two ever
+# share a datagram, however small. tests/hands.gd measures both.
+const DATAGRAM := 1350
+
 # Client and server must hold the same workshop tiles (world/baked). The
 # hello carries this digest and the server refuses a different one.
 static func map_digest() -> String:
@@ -69,7 +76,10 @@ static func pem(cert: X509Certificate) -> String:
 # Item and profession tables for packed rows. Append only.
 const BODIES: Array = preload("res://wardrobe.gd").BODIES
 const Guise = preload("res://guise.gd")
-const STRINGS := ["","flax","white","rust","slate","oat","hide","surf","ember","fern","dusk","tide","crown","npc","Traveller","Fighter","Healer","torch"]
+# Whatever else can be worn for all to see comes after these, in the order of data/items.json.
+static var STRINGS: Array = CODES+Wearables.ITEMS.keys().filter(func(id): return Wearables.SEEN.has(Wearables.ITEMS[id].slot) and id not in CODES)
+const Wearables = preload("res://wardrobe.gd")
+const CODES := ["","flax","white","rust","slate","oat","hide","surf","ember","fern","dusk","tide","crown","npc","Traveller","Fighter","Healer","torch"]
 
 # While the right button or Space is held (archery.gd) the heading is where the
 # cursor is, and pull how far off, 0 to 1. let_go counts the times the string
@@ -195,9 +205,15 @@ static func token(code: String) -> int:
 # byte and what is in the left and right hands (0.46), then (0.57) how far a
 # bow is drawn, the arrows left, and for a moment after a shot where it left
 # from, which way and how far it was sent. The last field is whether they carry
-# a dagger rather than a sword (0.58), a bit of the flags. Creatures
+# a dagger rather than a sword (0.58), a bit of the flags. A Healer giving
+# their own Health (0.68) has one more byte at the very end, the count of
+# heartbeats it has taken. Creatures
 # travel by their stable id (encounter.gd), never by their place in the
 # roster; roster is the server's creature list, to look the ids up.
+# Last, and only when somebody near is a small light (wisp.gd) or the viewer is
+# one: u8 lights { u8 number, 3 bytes: where, seen from the viewer }, and for
+# whoever is one { 2 x f32 where they lie, i8 storey, 7 bytes: the squares they
+# know round about, u32 which hidden places they have found, u8 settlements they have been to { u8 which, u8 direction, u8 brightness } }. Nothing in it says whose a light is.
 # Numbers per creature: Encounter.Creature.WIDTH (the last two are its variant and pose).
 const BEAST := 11
 
@@ -232,18 +248,22 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 	s.put_u8(int(frame.size()>6 and frame[6]))
 	# The hour, the moon's age in days (0.46), and the residents near enough to see (0.43): their place in
 	# the sorted list of ids, where they are, which way they face, and
-	# whether they walk or stand in the way.
+	# whether they walk, stand in the way, sit, lie fallen, are hurt or are being
+	# mended (the last three only for Barrow, coach.gd).
 	var folk: Array = frame[8] if frame.size()>8 else []
 	var ids := resident_ids()
 	s.put_float(frame[7] if frame.size()>7 else 16.0)
 	s.put_float(frame[9] if frame.size()>9 else 14.0)
 	s.put_u8(folk.size())
 	for r in folk:
-		s.put_u8(ids.find(r[0]))
+		s.put_u16(ids.find(r[0]))
 		s.put_float(r[1].x)
 		s.put_float(r[1].y)
 		s.put_u8(roundi(fposmod(r[2].angle(),TAU)/TAU*256.0)%256)
-		s.put_u8(int(r[3])|int(r[4])<<1|int(r.size()>5 and r[5])<<2)
+		var marks := int(r[3])
+		for k in range(4,r.size()):
+			marks |= int(r[k])<<(k-3)
+		s.put_u8(marks)
 	var finds: Dictionary = frame[10] if frame.size()>10 else {}
 	s.put_u8(finds.size())
 	for n in finds:
@@ -263,7 +283,60 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 		s.put_u8(roundi(clampf(glass[5],0,1)*255))
 	if eggs>0:
 		s.put_u8(ceili(clampf(eggs,0,1)*255))
+	var wisps: Dictionary = frame[14] if frame.size()>14 else {}
+	if wisps.get("lights",[]) or wisps.has("own"):
+		put_lights(s,wisps.lights,wisps.get("own",[]))
 	return s.data_array
+
+# Where a light is, to a fortieth of a metre: twelve bits each way from the
+# viewer, whose own row says where that is.
+const GRAIN := .025
+static func put_lights(s: StreamPeerBuffer,lights: Array,own: Array):
+	lights = lights.slice(0,255)
+	s.put_u8(lights.size())
+	for l in lights:
+		var e := clampi(roundi(l[1].x/GRAIN)+2048,0,4095)
+		var n := clampi(roundi(l[1].y/GRAIN)+2048,0,4095)
+		s.put_u8(l[0])
+		s.put_u8(e&255)
+		s.put_u8(e>>8|(n&15)<<4)
+		s.put_u8(n>>4)
+	if own:
+		s.put_float(own[0].x)
+		s.put_float(own[0].y)
+		s.put_8(own[1])
+		s.put_data(own[2])
+		s.put_u32(own[4])
+		s.put_u8(own[3].size())
+		for glow in own[3]:
+			s.put_u8(glow[0])
+			s.put_u8(roundi(fposmod(glow[1].angle(),TAU)/TAU*256.0)%256)
+			s.put_u8(roundi(clampf(glow[2],0,1)*255))
+
+static func get_lights(s: StreamPeerBuffer) -> Dictionary:
+	if s.get_available_bytes()<1:
+		return {}
+	var lights := []
+	var count := s.get_u8()
+	if s.get_available_bytes()<maxi(count*4,1):
+		return {"cut":true}
+	for i in count:
+		var n := s.get_u8()
+		var a := s.get_u8()
+		var b := s.get_u8()
+		var c := s.get_u8()
+		lights.append([n,Vector2((a|(b&15)<<8)-2048,(b>>4|c<<4)-2048)*GRAIN])
+	var out := {"lights":lights}
+	if s.get_available_bytes()>0:
+		if s.get_available_bytes()<21:
+			return {"cut":true}
+		out.own = [Vector2(s.get_float(),s.get_float()),s.get_8(),s.get_data(7)[1],[],s.get_u32()]
+		var glowing := s.get_u8()
+		if s.get_available_bytes()!=glowing*3:
+			return {"cut":true}
+		for i in glowing:
+			out.own[3].append([s.get_u8(),Vector2.from_angle(s.get_u8()/256.0*TAU),s.get_u8()/255.0])
+	return out
 
 # One creature in 21 bytes instead of 44 (0.56): more of them live near any
 # one place now, and a busy moment still has to fit one datagram. Where it is
@@ -344,12 +417,12 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 	var folk := []
 	var ids := resident_ids()
 	for i in s.get_u8():
-		var n := s.get_u8()
+		var n := s.get_u16()
 		var at := Vector2(s.get_float(),s.get_float())
 		var look := Vector2.from_angle(s.get_u8()/256.0*TAU)
 		var marks := s.get_u8()
 		if n<ids.size():
-			folk.append([ids[n],at,look,marks&1!=0,marks&2!=0,marks&4!=0])
+			folk.append([ids[n],at,look,marks&1!=0,marks&2!=0,marks&4!=0,marks&8!=0,marks&16!=0,marks&32!=0])
 	var finds := {}
 	for i in s.get_u8():
 		var n := s.get_u32()
@@ -364,9 +437,10 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 		var gleam := s.get_u16()
 		glass.append_array([-1.0 if gleam==65535 else gleam/100.0,s.get_u16()/65535.0,s.get_u8()/255.0,s.get_u8()/255.0])
 	var eggs := s.get_u8()/255.0 if lit&2 else 0.0
-	if s.get_position()!=s.get_size():
+	var wisps := get_lights(s)
+	if s.get_position()!=s.get_size() or wisps.has("cut"):
 		return []
-	return [tick,players,beasts,piles,glow,present,way,hour,folk,moon,finds,shown,glass,eggs]
+	return [tick,players,beasts,piles,glow,present,way,hour,folk,moon,finds,shown,glass,eggs,wisps]
 
 static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	for v in [row[0],row[1],row[2]]:
@@ -381,11 +455,17 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	var flags := int(row[8])|int(row[13])<<1|int(row[16])<<2|int(row[18])<<3|int(row[24])<<4|int(row[29])<<5|int(not row[32].is_empty())<<6|int(row.size()>33 and row[33])<<7
 	s.put_u8(flags)
 	var moonlit: bool = row.size()>36 and not row[36].is_empty()
-	# The highest bits: a Healer's ember is dark (0.62), somebody holds moonlight, they
-	# show the clothes they wear, and their sword is away (0.67).
-	var told := {15:row.size()>35 and row[35],9:moonlit,10:row.size()>37 and row[37],21:row.size()>38 and row[38]}
+	# The highest bit of what they are says that a Healer's ember is dark (0.62).
+	# The same bit of what's on their head says that a Healer is giving their own
+	# Health, and of their shirt that it is to whoever is told (0.68).
+	# That of their pants says they are muddy (earth.gd), that of their boots that
+	# they show the clothes they wear and not their people's outfit.
+	var giving: int = row[37] if row.size()>38 else 0
+	var told := {9:moonlit,10:giving>0,15:row.size()>35 and row[35],21:giving>1,22:row.size()>39 and row[39],23:row.size()>40 and row[40]}
 	for k in [9,10,15,21,22,23]:
-		s.put_u8(token(row[k])|(128 if told.get(k,false) else 0))
+		s.put_u8(token(row[k])|(128 if told[k] else 0))
+	# Their gloves, and in the highest bit that what hangs at their hip is away.
+	s.put_u8(token(row[42] if row.size()>42 else "")|(128 if row.size()>41 and row[41] else 0))
 	s.put_u32(row[11])
 	# The creature this traveller is engaged with, by id; 0 for none.
 	s.put_u32(roster[row[12]].id if row[12]>=0 and row[12]<roster.size() else 0)
@@ -409,11 +489,14 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 			s.put_u8(n)
 	if moonlit:
 		s.put_u8(ceili(clampf(row[36][0],0,1)*255))
-		s.put_u8(roundi(clampf(row[36][1],0,25.5)*10))
+		# Its highest bit says that it is their own (lagoon.gd).
+		s.put_u8(roundi(clampf(row[36][1],0,15.875)*8)|(128 if row[36].size()>2 and row[36][2] else 0))
+	if giving>0:
+		s.put_u8(row[38])
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(39)
+	row.resize(43)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -431,15 +514,27 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[29] = flags&32!=0
 	row[33] = flags&128!=0
 	var moonlit := false
+	row[37] = 0
+	row[38] = 0
+	row[39] = false
 	for k in [9,10,15,21,22,23]:
 		var n := s.get_u8()
 		if k==9:
 			moonlit = n&128!=0
-		elif k in [10,15,21]:
-			row[{10:37,15:35,21:38}[k]] = n&128!=0
-		if k in [9,10,15,21]:
-			n &= 127
+		elif k==15:
+			row[35] = n&128!=0
+		elif k in [10,21] and n&128:
+			row[37] = 1 if k==10 else 2
+		elif k==22:
+			row[39] = n&128!=0
+		elif k==23:
+			row[40] = n&128!=0
+		n &= 127
 		row[k] = STRINGS[n] if n<STRINGS.size() else ""
+	var gloves := s.get_u8()
+	row[41] = gloves&128!=0
+	gloves &= 127
+	row[42] = STRINGS[gloves] if gloves<STRINGS.size() else ""
 	row[11] = s.get_u32()
 	row[12] = places.get(s.get_u32(),-1)
 	var body := s.get_u8()
@@ -459,7 +554,13 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[34] = Guise.PLAIN
 	if guised:
 		row[34] = Guise.tidy(row[25],range(Guise.FIELDS.size()).map(func(_n): return s.get_u8()))
-	row[36] = [s.get_u8()/255.0,s.get_u8()*.1] if moonlit else []
+	row[36] = []
+	if moonlit:
+		var level := s.get_u8()/255.0
+		var reach := s.get_u8()
+		row[36] = [level,(reach&127)*.125,reach&128!=0]
+	if row[37]:
+		row[38] = s.get_u8()
 	return row
 
 # ---------------------------------------------------------------- weather

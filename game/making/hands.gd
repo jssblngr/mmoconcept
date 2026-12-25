@@ -22,8 +22,8 @@ const EVERY := 6             # ticks between messages, and between looks at soli
 const MARGIN := 12.0         # wake this much farther off than anyone can see
 const QUEUE := 3             # presses kept, of those that arrive together
 const TOW := 3.0
-const ROOM := 1300           # bytes for a snapshot and a message in one datagram
-const LEAST := 420           # and what a message may always take
+const ROOM := Protocol.DATAGRAM  # bytes for a message, which travels by itself
+const LEAST := 420           # and what it may always take
 const BIG := 700             # one work showing more than this is a mistake
 
 # The activities and where their works are (data/making.json). Tests put
@@ -359,8 +359,8 @@ func block(w) -> PackedByteArray:
 	return _blocks[w.id]
 
 # What one person is told, or nothing when no work is within sight of them.
-# Their own comes first, then the nearest, then the rest by turns if the
-# snapshot leaves no room for all.
+# Their own comes first, then the nearest, then the rest by turns if there
+# are more than one datagram holds.
 func message(who: String,room:=ROOM) -> PackedByteArray:
 	var hand = people.get(who)
 	if not hand or _awake.is_empty():

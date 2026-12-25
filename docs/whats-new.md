@@ -4,6 +4,137 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.76 · A real dagger · 25 December 2026
+
+![The dagger, the sword and the maul, each from ready to struck](art/weapons/three.jpg)
+
+- **New travelers fight with the captain’s dagger, and it is one now.** It is quick and light, and it takes more cuts. Go for one creature at a time in the beginning.
+- **If you were already here, nothing is weaker.** You have a sword in your hand and strike as you always did, even if it looked like a dagger until today.
+- **There is no sword to buy yet.** That comes next, and it will be something to save for.
+- **Playing alone, Z lets you try** the dagger, the sword and a big two-handed maul. It is only for trying: nothing of it is kept, and it does nothing online.
+- **Host and players update together.** Travelers are kept. Once 0.76 has saved a traveler, older versions can’t open them.
+
+## 0.75 · Something for the neck · 25 December 2026
+
+- **There is a place at your neck now,** on the character page and in the satchel. No shop sells anything that goes there. People say there are other ways to come by such things.
+- **What is truly rare isn't lost any more.** Set down for a friend who never picks it up, or left behind when you sign out, it comes back to you.
+- **Host and players update together.** Travelers are kept. Once 0.75 has saved a traveler, older versions can’t open them.
+
+## 0.74 · Odds and ends · 25 December 2026
+
+- **Small things were put right.**
+- **Host and players update together.** Travelers are untouched.
+
+## 0.73 · Your sea chest · 25 December 2026
+
+![An old sea chest just inside the door of the Copper Kettle](art/chest/tavern.jpg)
+
+- **You have a sea chest.** It came off the ship with you, and it has stood in the Copper Kettle in Pebblewick ever since, just inside the door to the street. Stand beside it and press **E**.
+- **It holds 40 spaces.** Goods and spare clothes go in and out from your satchel. Nobody else can open it, and nothing in it is ever lost. Friends have theirs in the same place.
+- **It's the only one.** You can't reach into it from anywhere else.
+- **Ten of one good share a space,** where it was five. It counts for the satchel and the chest.
+- **Host and players update together.** Travelers are kept. Once 0.73 has saved a traveler, older versions can’t open them.
+
+## 0.72.2 · A hand for Barrow · 25 December 2026
+
+- **A Healer who raises Barrow learns a little by it,** once a day of the world, however much they know already. If you find him lying in the road and can't raise him yourself, go and find somebody who can.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.72.1 · Healers better in company · 25 December 2026
+
+- **Healers mend themselves faster, and for half the Spirit.** Hunting alone goes better in the beginning.
+- **Later on a Healer needs friends.** The more you have learned about healing, the more your blows glance off strong creatures when you face them alone. Rats are no harder than they ever were. And while a Fighter keeps a creature busy, you hit it as before.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.72 · Left, right, caught · 25 December 2026
+
+![A fish pulls left, and then right](art/making/fishing_pull.jpg)
+
+- **Fishing is simple now.** Cast with **E**, press **E** when the float goes under, and follow the arrows with the pointer or **←** and **→**. A few of those and the fish is in your satchel.
+- **Just chop the tree down.** **E** at the tree, **E** at the log. It won't fall on you.
+- **The forge is kinder.** Every blow on hot iron helps, and nothing cracks. When the iron goes cold, **E** puts it back in the fire, and the smith says when it is ready to quench.
+- **No rod?** You are told where Tarn is, by day and in the evening.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.71 · A light in the mist · 25 December 2026
+
+![Four shrines of an old man in stone, with a tree growing from his back](art/wisp/places.jpg)
+
+- **When you fall, you needn't lie there.** Press **Space** and drift up as a small light. You go fast, over water and walls, but only where you have walked before. A blue thread leads back to your body, and a warm glow to the settlements you know. Find somebody, and lead them to you.
+- **To everybody else you are a light without a name.** You can't speak. If you see a small light that behaves as if it wants something, it may.
+- **Or go to ground.** Press **E** and the Earth takes you back, and gives you up again at one of his shrines. He wants something for it, and more if you ask often. You'll be muddy.
+- **Find his shrines and put your hand on them.** An old man in stone, with a tree growing from his back. You come up at the nearest one you've touched.
+- **Tarn, Hodge and others** have something to say about him.
+- **The lights in the marsh** don't touch you any more. Try and touch one.
+- **Host and players update together.** Travelers are kept. Where you have walked is remembered from 0.64 on. Once 0.71 has saved a traveler, older versions can’t open them.
+
+## 0.70 · Barrow drives the coach · 25 December 2026
+
+![Barrow on the road, in the evening at the fort, and lying where he fell](art/frontier/barrow.jpg)
+
+- **Barrow takes the coach to Fort Rostock.** He leaves the pier early in the morning and comes back the next day. Mind the passengers.
+- **The road is not safe, and he doesn't hit back.** If you find him lying there, he needs a Healer, and the fort needs him.
+- **Oswin at the fort sells bandages.** They mend you slowly, up to half, while you keep still. The longer the fort goes without the coach, the more he asks.
+- **Somebody new sits by Mab's fire,** and is cold.
+- **People you can't see no longer cost anything,** so the game needs less memory and the world has room to grow.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.69.1 · Quicker with the rats · 25 December 2026
+
+- **Trained Fighters make short work of easy creatures.** The more you have learned, the more often one blow of the sword is enough for a rat. You go back to the well less often. Dangerous creatures are as tough as ever.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.69 · After dark · 25 December 2026
+
+- **Not every light in the night is a torch.** If you see one, it’s somebody’s, and they came by it honestly. We’ll leave it at that.
+- **Mending glows on whoever it glows on,** whatever else is shining on them.
+- **Host and players update together.** Once 0.69 has saved a traveler, older versions can’t open them.
+
+## 0.68.1 · Only sand · 25 December 2026
+
+- **The two old flat stones at Moonpool are gone.** They hadn’t done anything for a while. Ula has her own idea of where they went.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.68 · Healers give of themselves · 25 December 2026
+
+![A Healer out of Spirit goes on with their own Health, in red light, beside somebody mended in gold](art/healing/giving-day.jpg)
+
+- **Out of Spirit isn’t the end.** The hand lets go, as it always did. Let go too, press again, and you go on with your own Health. It works for raising as well. You can’t give the last of it, but you can come close.
+- **You will hear it:** a heartbeat for each bit of you that goes, louder as you grow pale, and double when there’s little left. Your friend hears it too, softly. Everybody near sees your ember turn from gold to deep red.
+- **The glow of mending is fainter in the dark.** It shows who mends whom. To find your way, carry a light.
+- **It is always a choice.** Nothing you do by accident begins it.
+- **Ena teaches one lesson in place of two: Kindling.** It is mostly Spirit that comes back sooner. Take it first, because Spirit comes back slowly until you do.
+- **A new Healer begins small.** Mending is slower and costs more at first, and grows with lessons in Mending.
+- **Healers you already have** keep everything. Your ranks in Spirit and Flow have become Kindling, for exactly what they cost you, and unfinished lessons go on. Your Spirit bar holds less than before and fills much faster.
+- **Host and players update together.** Once 0.68 has saved a traveler, older versions can’t open them.
+
+## 0.67.1 · Pip, on toast · 25 December 2026
+
+- **Pip has something new to say about the eggs.** It has to do with breakfast, and with cheese.
+- **Small things were put right.**
+- **Host and players update together.** Travelers are untouched.
+
+## 0.67 · Faces in the village · 24 December 2026
+
+![Chum on his keg at the end of the pier](art/looks/npcs/chum.jpg)
+
+- **Everybody in the world has a face of their own.** All the villagers, teachers and soldiers, and the crew of the Marigold, are made anew in the way of the faces in Plash's mirror. No two share one, and each wears what suits them. Watch for the scars on Varn's arms and the dye on Ula's hands.
+- **New in Pebblewick: Chum.** Step off the boat and Tarn will tell you to see the mayor. He won't tell you where.
+- **And Tibb,** who wanders about the village and the shore with no errand at all. You can't speak to him. He may still have something to say.
+- **Tolliver keeps the toll now** as a Knott, and a large one. Ask him where the money goes.
+- **The road to Fort Rostock is a road.** It is wider and clear all the way from Pebblewick, with carts and their loads beside it. Dens no longer lie in the middle of it. Things still wander across.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.66 · Gawky and the bar · 24 December 2026
+
+![The loading screen, and signing in](art/online/loading.jpg)
+
+- **Gawky keeps you company while the game loads.** One eye is on you. A bar shows how far it has come.
+- **The game no longer looks over all its files at every start,** only when one has changed. The first start after an update is still the longest.
+- **Walking into the hive should no longer stop the game** the first time. What it needs is made ready while the bar runs.
+- **You sign in and choose your traveler beside him.**
+- **Host and players update together.**
+
 ## 0.64 · Quiet at the lagoon · 24 December 2026
 
 - **The two flat stones at Moonpool have gone quiet.** Standing on them does nothing any more, however many of you there are.
@@ -18,13 +149,13 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Each thing has its own hand.** The sword is in the right, the ember in the left, and a bow takes both. A torch goes in the left, or the right if an ember has the left. Shift and the number for the other. The bar shows an L or an R for what you hold.
 - **A new Abilities page (A)** lists what you have. Drag something to the bar, or point at it and press a number. Your computer keeps the arrangement, for each traveler by themselves.
 - **The ember and mending have moved** from under the Spirit bar to the new one. Mending is still on **5**, and **F** and **Q** still work.
-- The version is still 0.63.0. This is only on your side: pull `main` and you have it, even if your host, on 0.63.0, hasn't.
+- This came without a new version of its own. From 0.64 on, you and your host need the same one again.
 
 ## Healers learn after the fight too · 24 December 2026
 
 - **Mending counts once the fight is over.** Close a wound soon after the creature that made it has fallen, and you learn from it. In the fight you learn more. New Healers in a group no longer come home empty-handed.
 - **Fixed: a rested Healer could be shut out.** With some amounts of training, a Healer who signed out with all their Spirit was told “Cannot open this traveler.” Nothing was lost, and they can sign in again.
-- The version is still 0.63.0, but the server decides both, so they begin when your host has updated.
+- The server decides both, so they begin when your host has updated.
 
 ## 0.63 · Smoother roads · 24 December 2026
 

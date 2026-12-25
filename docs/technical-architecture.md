@@ -67,6 +67,8 @@ The server still builds the scene headlessly to reuse deterministic collision pl
 | [display.gd](../game/display.gd) | The window, resolution, frame rate and level of detail. [How it works](#061--the-window-and-the-level-of-detail) |
 | [hud.gd](../game/hud.gd) | Draws gauges, event messages and fallen prompt from the encounter reference. |
 
+**An empty place costs nothing.** The creator's rule for a world that keeps growing. Residents don't follow it fully yet: [what was measured and what is to be done](decisions.md#an-empty-place-costs-nothing).
+
 ## Order matters
 
 1. The physics callback samples cursor offset. Motion corrects the heading for pitch while speed uses distance relative to viewport height.
@@ -334,7 +336,16 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **Spoilers.** [The way](teachers.md#the-way-over-the-lagoon) · [The pool](teachers.md#the-pool-on-the-hill). Protocol 57, since 0.64.0. The archive stays as it was, and no tile was changed.
 
-**The way over.** [lagoon.gd](../game/lagoon.gd) is the whole rule now: `shine`, moonlight by the clock and only once it is night, against `way.light` in moonlight.json. `look` asks twice a second and puts the site into `map.open_sites`, which the walking rules read as before ([motion.gd](../game/motion.gd) `opening`), so the way back is always free. The two stones, the spring, the held tide and the news of it are gone from the code. The snapshot says in one byte whether there is a way, where it used seven. [lagoon_view.gd](../game/lagoon_view.gd) draws the rocks, one mesh that only adds light, after what lies in the water and before the water’s own surface, and not at all by day or from more than 130 m. `sea.gd footing` lets a walker stand 20 cm under the surface there. The marker `LagoonSpring` on tile 7_31 means nothing any more and was left, so that nothing had to be baked.
+**The way over.** [lagoon.gd](../game/lagoon.gd) is the whole rule now: `shine`, moonlight by the clock and only once it is night, against `way.light` in moonlight.json. `look` asks twice a second and puts the site into `map.open_sites`, which the walking rules read as before ([motion.gd](../game/motion.gd) `opening`), so the way back is always free. The two stones, the spring, the held tide and the news of it are gone from the code. The snapshot says in one byte whether there is a way, where it used seven. [lagoon_view.gd](../game/lagoon_view.gd) draws the rocks, one mesh that only adds light, after what lies in the water and before the water’s own surface, and not at all by day or from more than 130 m. `sea.gd footing` lets a walker stand 20 cm under the surface there. The stones, the spring and their markers on tile 7_31 went with 0.68.1.
+
+**In somebody’s own light.** `map.bearers` holds who has one and how far it reaches, and `motion.lit` one’s own. `motion.gd opening` asks `shone_on(p)`: whether the step’s end lies in one of them. So it is one rule for everybody, and nothing is kept for each traveller.
+
+- **The server** (`world.gd lead`) takes them down before anybody steps, and only from those who have one lit. With nobody it is one comparison a tick.
+- **A client** is told whose light is their own by the highest bit of the byte for its reach, which counts in eighths of a metre since then. So it is still two bytes, and `own_reach` keeps to the same steps. [prediction.gd](../game/prediction.gd) `shine` reckons where a friend’s light will be at each step from how fast they walk. Without that a friend at its edge was off by up to 1.6 m at 200 ms; with it by nothing, as long as both walk on evenly.
+- **What one sees.** `lagoon_view.gd` gives moonrock.gdshader the six nearest lights. `sea.gd footing` raises whoever stands in one onto the rocks.
+- **Whoever falls out there.** `lagoon.gd bring` moves a body that neither the moon nor a light holds up, at 1.2 m a second along the way to the south shore, until there is dry ground on all sides of it. The server does it in `step`, solo play in `_physics_process`, each only for somebody who has fallen within 60 m. The wisp's `home` goes with the body, also when ice has thawed under it.
+- **Mending on the rocks.** A Healer's hand needs clear ground between the two (`care.gd select_patient`), and that didn't count a way that carries them. So since 0.64 nobody could be mended or raised out there. Now it asks `motion.opening` as well. The same goes for the other hidden ways, for whoever has them open.
+- **What a wisp is sent.** `wisp.gd veil` says there is no way, as before, takes the moonlight off everybody within 60 m of the lagoon, and elsewhere takes away the bit that says it is their own. So a changed client can't draw the rocks. In solo play they are hidden while one is a light.
 
 **The pool.**
 
@@ -350,9 +361,13 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **An empty place costs nothing.** Twice a second the server asks who is within 14 m, one distance for each traveller, and with nobody there it does no more. The view leaves off beyond 60 m. Only the seconds of whoever has the light are counted, once a second, with the weather.
 
-**In the snapshot.** The byte that says whether the lighthouse’s glass is at work has a second bit for the pool, and then one byte more: how bright the eggs are, for viewers within 50 m. The first name in a traveller’s row says by its highest bit that two bytes follow: how far up them the light stands, and how far it reaches. Whoever has none costs nothing. `view()` says nothing of it, so a client knows no more of its own than anybody can see.
+**In the snapshot.** The byte that says whether the lighthouse’s glass is at work has a second bit for the pool, and then one byte more: how bright the eggs are, for viewers within 50 m. The first name in a traveller’s row says by its highest bit that two bytes follow: how far up them the light stands, and how far it reaches. Whoever has none costs nothing. `view()` says nothing of the pool’s light, so a client knows no more of its own than anybody can see.
 
 **In the save** it is `moon`, and only for somebody who has been in it. It is read with care, like a pocket: a spoilt one is as if it had never been. An older game drops it and opens the traveller all the same.
+
+**While it climbs.** `woken` is how bright the eggs are after so many seconds, `climbed` how far the blue has come. Both rise to the very end. [moonglow.gd](../game/moonglow.gd) sees from the numbers alone that it is climbing (`_rising`) and draws it much stronger than afterwards. When it reaches the top it sends the wide ring (`_crest`) through [moonwater.gdshader](../game/art/moonwater.gdshader). Nothing more is sent for that, and whoever signs in with the light on them gets no ring.
+
+**When it can’t.** `moonpool.gd dare` is the brightness of the eggs for somebody who stands still in the water on a right night with a light in the way. It goes out in the same byte as always. `Moonlight.nightfall` says when it is dark enough, for the pool and for Pip’s night lines ([voices.gd](../game/voices.gd)). For everybody else night begins at 21, as before.
 
 **Nights are counted from noon to noon** (`night_of`), so that midnight changes nothing.
 
@@ -360,18 +375,59 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 **The light itself** is one of [lamps.gd](../game/lamps.gd)’s seven, found on the travellers like a torch. A lamp can have a `level` now, and the eye that sees a little in the dark gives way to it by as much.
 
+**The lesson.** `requires: {"moonlit": true}` in teachers.json makes a teacher `hidden` ([services.gd](../game/services.gd)) from whoever has never been in the pool: no refusal, no offers, and no answer that differs from the one to nonsense. `Training.title` turns the word in the saves into the one that is shown. With the lesson the archive is 19, so that an older game leaves such a traveller alone instead of failing on a skill it doesn’t know.
+
+**Their own light.** With the lesson it is protocol 59 and archive 19 (0.69.0). `moonlight.gd turn` lights it or puts it out, `burn` takes the Spirit each step while it is on, and `pass_by` counts the cold once a second, with the weather. The server does it for guests and `coast.gd` alone in solo play. The one new message is `light`, `on` or `off`, and it is ignored from whoever hasn’t ten ranks. The cold is `player.cold`, which only [care.gd](../game/care.gd) reads. The save’s `moon` has `cold` as well. Whether the light is on is never saved. A client is told `light: [on, cold]` in `view()`, and only once they have it. Others see the same two bytes as of the pool’s light.
+
+**What shines on somebody.** A part of a figure has room for one material over it, so [traveler.gd](../game/traveler.gd) `overlay` alone decides what that is, and hangs the others on it one behind the other (`next_pass`): paleness on the face, moonlight, then mending or giving. Added up they would be white. So while both shine, `shared` in moonlit.gdshader keeps the blue inside and `moonlit` in healing_rim.gdshader keeps gold and red to the edges. The face has a moonlight of its own (`mask` in moonglow.gd), which gives way as it goes pale.
+
+**A place on the bar for what is still to come.** `bar.gd coming` holds what isn’t theirs yet and was pushed out of its place. On the day they get it, it takes the first place that looks empty. On a full bar it stays on the Abilities page. In client.cfg it stands behind a `|`. A bar kept before that has none, and so the light counts as still to come there.
+
 **The ripples on the ground** read the depth picture, as the cave’s curtain does, and add light where the ground is. One box is drawn for each traveller who has the light, about 11 m across. The lowest level of detail leaves them out.
 
 **Standing in it.** The pool lies on the grass, and no tile was changed. `pool_view.depth` draws whoever is in it 30 cm lower. `meadow.gd ponds` keeps the grass out.
 
 ## Where a traveller has walked
 
-*Not in a version yet.* [walks.gd](../game/walks.gd) ticks each square of 32 m that somebody alive sets foot in, 36 to a tile. It is what [a wisp](project-status.md) will go by. `world.gd` ticks on the server, in the step that has just moved them, and `coast.gd` does the same in solo play. Nothing runs for whoever stands still.
+*Since 0.64.* [walks.gd](../game/walks.gd) ticks each square of 32 m that somebody alive sets foot in, 36 to a tile. It is what [a wisp](project-status.md) will go by. `world.gd` ticks on the server, in the step that has just moved them, and `coast.gd` does the same in solo play. Nothing runs for whoever stands still.
 
 - **It is the traveller's own and secret.** It is in `record()`, which is saved, and not in `view()`, which is sent. No message reads or changes it, so a client can only walk.
 - **In the save** it is `walks`, one line of text: seven bytes for each tile they have been in, as base64. It is written out again only when a square is new. A road from Pebblewick to Fort Rostock is 216 characters, every square of the world 8,876.
 - **A save without it, or with a spoilt one,** opens as it is, with nowhere walked. So the archive's number stays, and 0.63 opens such a save too, but drops the line when it next saves.
 - **Being put somewhere** (F9, a font) ticks nothing until the next step.
+
+## Getting up as a light
+
+*Since 0.71.* Whoever has fallen may leave their body as a wisp. [wisp.gd](../game/wisp.gd) holds the rules and the one step that moves it, for the server, solo play and a client's prediction. [wisp_view.gd](../game/wisp_view.gd) draws it. The numbers and words are in [wisp.json](../game/data/wisp.json).
+
+- **The body stays a traveller like any other,** where it fell, with health, save and all. The light is `Guest.light`, a place and a speed, and `world.adrift` lists who has one. No creature, blade, resident, gate or traveller looks there, so nothing touches it and it wakes no land.
+- **Where it may go** is `walks.gd`, asked on the server every step. Close to unknown ground the mist holds it more and more. The square they lie in is always open. **Spoiler:** a square may reach from ground that everybody knows into a place that has to be found. Those are listed in wisp.json (`unfound`: the islet in the lagoon, and the cove under the southern cliff), and a light is kept out of each until its owner has stood in it. Which they have is `found` in the save, a bit for each, read with care. The doorways of the hive work for it as they do for a walker.
+- **What its owner is sent** is their own row, moved to the light, and people within 34 m who stand on ground they know. No beasts, goods, finds or works, and no voice from the mist. So a changed client has nothing to show. The land itself is in everybody's files.
+- **What others are sent** is a number, new each time, and where it is: 4 bytes a light, at the end of the snapshot. Without lights near there is not one byte. Beasts have rows of their own, so a changed client could tell a person's light from the marsh's, but never whose it is.
+- **Its owner is told 21 bytes more,** and three for each settlement: where they lie and the 7 by 7 squares round the light, which is all that a client ever knows of its walks. It guesses its own way with them.
+- **The way to help** ([wisp_way.gd](../game/wisp_way.gd)). When a light gets up, the server spreads out from each settlement its owner has been to (`havens`), 80 squares a tick, over the squares they know and through the doorways of the hive, and notes how far each square is. From then on the light's own square says which way is nearer. The glow points at most three squares ahead, and never across ground they don't know, so going straight for it gets you there. The shortest way is the brightest. Within 40 m it goes out, since there are real lights.
+- **It has no voice.** The server refuses speech, sharing, unsharing and sensing. Those who share with somebody are still told when they fall; `bonds_know` in wisp.json turns that off.
+- **A fall gets deeper** as before for two minutes and then ten times slower (`care.gd deepened`), whether or not they have left the body. The seconds they have lain are saved as `state.lain`, so that it doesn't start to hurry again after signing in. Without it a save opens as before, so the archive keeps its number.
+- **The picture:** the mist is one quad over the whole view that reads the depth of what was drawn, clears round warm things (up to 24) and closes on unknown ground. Grass, beasts, weather and what floats in the air aren't drawn meanwhile. The thread is one mesh laid out in its vertex shader. Both are made the first time somebody needs them. The tiles about the body stay loaded, so coming home loads nothing.
+- **Solo play** has a friend for it: the helper of F10 follows the light and raises you ([friend.gd](../game/friend.gd)). X falls at will.
+
+## Wisps that cannot be caught
+
+*Since 0.71.* A creature with `elusive` in [creatures.json](../game/data/creatures.json) is hit as often as `Training.finds` says and no oftener: a curve over the traveller's hand (`landing` in teachers.json) that ends at `elusive`. `miss_chance` answers for a blade. For an arrow the server asks `Encounter.dodges` when the two meet. A miss flies on to where it was going, and the archer's own machine, which only foresees flights, always lets it fly on. The line on the ground doesn't mark such a creature either. Nothing else in the game takes health from a creature, so there is no way round it.
+
+The habit `lure` in [wild.gd](../game/wild.gd) never attacks. It keeps ahead of whoever follows, goes round them and not across, and runs from anybody within `flee_radius` at a runner's speed, inside its own ground. It minds the nearest traveller only, so two or three can cut it off. Those in the Blackspruce are the variant `far_wisp`, drawn exactly like the marsh ones and like somebody's own light. Their dens are in `CHOSEN` in tools/penobay/wilds.py. `hums` is the part of them that hum; which ones comes from their number, so every client agrees without being told.
+
+## Going to ground
+
+*Since 0.71.* [earth.gd](../game/earth.gd) has the rules, for the server and solo play alike, [earth.json](../game/data/earth.json) every number and word, and `Services.depart` does it. A shrine with `broken` can be touched and answers with its own line, but it is never remembered as the way back and never the nearest. `reminders` holds what four people in towns say, once each, to a traveller who has touched no whole shrine yet; `Services` puts it in front of the greeting, and leaves it out when there is a scolding to give.
+
+- **Asked first.** "ground" only answers with what he'll want, by how often they have gone while their star was up. "return" is the choice. The client asks for a second press.
+- **Where.** `statues` in the file. Once a second whoever is alive and within `touch` metres of one has touched it. They come up at the nearest of those, or at the first in the list. **Nothing stands on the tiles yet.**
+- **What is owed** is `debt`, as before. The hours run in `Earth.wear`, once a second of play.
+- **In the save** it is `earth`: how often and until when, what was owed and for how long, the shrines touched, the mud. It is read with care, so a spoilt one costs nothing but itself, and the archive keeps its number.
+- **Mud** is one bit of the byte for what they wear on their legs. Each client lets it fade by itself ([mud.gd](../game/mud.gd)) and `traveler.gd` `overlay` lays what shines over it.
+
+The shrines themselves are two props, `props/shrine/whole` and `broken`, shaped by [earth_shrine.py](../tools/earth_shrine.py): the stone has its own look (`statue.gdshader`), and the tree wears the wild woods' leaf sheet, so it turns, falls and takes snow like any other. Where the game thinks they are (`earth.json`) and where they stand (the tiles, and `build_world.py` for a full build) must be changed together; `tests/earth.gd` looks for them.
 
 ## 0.62 · The lighthouse, the needs and the coal
 
@@ -556,6 +612,38 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
 
+## 0.68 · Giving of oneself
+
+- **Decided in one place.** [care.gd](../game/care.gd) `contact` and `transfer`, for solo play and the server alike. `refused` is set when the hand lets go for want of Spirit, `free` when the Healer then stops steering, `chosen` at their next press, and `giving` holds whom it is for. `release()`, which everything that stops a hand calls, forgets all four, so whatever interrupts a Healer makes them choose again. So do five seconds (`ASKED`) in which nothing is given, or an old yes could be spent on the next one who falls.
+- **On the wire.** A row has two more entries: whether they are giving, and to whoever is told, and the count of heartbeats. The first two are spare bits of the bytes for what's on their head and their shirt (the mantle's says that the Moon's light is on them), the count one byte at the end, sent only while it lasts.
+- **Seen.** `traveler.gd` `show_giving` colours the ember, the halo and the rim by two uniforms, `own` and `pulse`, and lays `pale.gdshader` over the face alone, in a drained version of that person's own skin. It touches no material of the figure. How strong the halo, the rim and the ring are comes from `healing.gdshaderinc`, by the light there is (`air_dim` and `air_lamp`, which daylight.gd sets), so that mending is never a lamp. Whoever is lit by the Moon shows mending over it, and the blue again afterwards.
+- **Old saves.** `wardrobe.gd` `melt`, for archives before 18. `archive.gd` still reads Spirit and Flow by the rules they were issued under (`training.gd` `MELTED`).
+
+## 0.66 · The loading screen
+
+**[splash.gd](../game/splash.gd)** is a layer on the root of the tree, over everything. [boot.gd](../game/boot.gd) adds it before anything else, except without a display, for a server and for the admin tool. The engine shows the same picture (`boot_splash` in project.godot) until then. A test that builds its own scene never has it.
+
+| The bar | What is done |
+| --- | --- |
+| Before 0, only when a file has changed | `bake.refresh`, every tile, `Content.check`. It takes `LOOKING` (45%) of the bar and the rest shares what is left. |
+| `CHECKED` to `READ` | The game's own scripts, a dozen pieces, so that the bar can move between them (`PIECES`). |
+| `READ` to `BUILT` | `_ready` in [coast.gd](../game/coast.gd), which calls `told(share)` as it goes. That draws a frame there and then. Nothing else of the world is drawn yet, so it takes 1 or 2 ms. |
+| `BUILT` to `LAID` | The tiles nearest the traveller, one a frame (`stream.wanting`). |
+| `LAID` to `READIED` | What the hive is drawn with ([firsts.gd](../game/firsts.gd)). |
+| `READIED` to `SEEN` | The world itself, drawn small behind the picture, one kind of thing after another (`sight`). |
+
+**The window takes its shape first.** [display.gd](../game/display.gd) is made by boot.gd now and lives on the root. coast.gd takes it over, or makes its own in a test.
+
+**If something goes wrong** while it is up, it gives up after 12 seconds in which nothing moved, and lets the world go on.
+
+**Drawing something for the first time.** The renderer compiles a shader when it is first drawn, once for every sort of light it is seen in, in one go on the main thread. `gl_compatibility` can't do that ahead or elsewhere, and Godot's own shader cache only holds the versions nobody uses. Drivers then do a second part, which depends on how the mesh lies in memory and on the smoothing of edges. So `firsts.gd` draws each thing once on a stage 32 pixels wide, with the game's own meshes, materials, haze and edges: by day, without the sun, near a lamp and away from one.
+
+**When you add a shader to the hive,** add it to `hive()` in firsts.gd and run `sh tools/firsts.sh mouth`, then `crack`. It lists what was still new at each distance from the line. There should be none from -22 m on.
+
+**[world/checked.gd](../game/world/checked.gd)** keeps one fingerprint of every file in the project, in `.godot` beside what Godot imported, or in the player's own folder in an exported game. Scripts, scenes and data, and all of `world` and `props`, are read whole; for the rest the time of the last change will do. It takes 0.25 s. It is written only after everything was found in order. A server never uses it.
+
+**All 951 tiles used to stay in memory** after that check, solo and online. They are now read as they are needed, which is what the tests always did.
+
 ## 0.63 · Tiles made on another core
 
 **[tile_maker.gd](../game/world/tile_maker.gd)** makes one tile at a time for [stream.gd](../game/world/stream.gd), clients only. It is a list of steps; `work(until)` goes on with them until a time, and `hurry()` finishes them at once.
@@ -568,6 +656,8 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 | Main thread | Put up the ground, then each prop, `SPARE` (2.5 ms) a frame. The tile is hidden until `finish`. |
 
 **What a job may touch.** Only its own dictionary, which nobody else reads until the job is waited for. Tables that are shared are made beforehand by `Ground.prime()` and only read after that. A job may fill an `ArrayMesh` (the engine queues the upload for the main thread) but never touches a node.
+
+**Without a screen there is no other core.** Godot's stand-in for the renderer, which `--headless` uses, breaks when two threads make meshes at once. So where `apart` is false (`stream.gd`, `farland.gd`, `neighbors.gd`), files are read and jobs done on the main thread, in the same order. Only tests are clients without a screen. New background work that loads models or makes meshes has to do the same.
 
 **The same tile either way.** `Ground.survey` with `Ground.raise`, `Stand.lay` and `Harvest.sow` serve [tile.gd](../game/world/tile.gd) too, which still makes a tile in one go: for arrivals, for the editor, and for anything nearer than `MUST`. What blocks at a tile's edge depends on which neighbours are loaded, so `Map.adopt` works it out again if they changed meanwhile.
 
@@ -597,7 +687,7 @@ The Open Frontier (0.48 on its branch) and `main` (0.55) joined. Protocol 47, ar
 
 **Creatures.** The frontier's beds of sleeping creatures and the hive's dens share one roster. `Encounter.waken` opens the beds round each traveller, and `disturb` wakes one that a den-mate's alarm, a shriek or the Queen's call concerns, however far it lies from anyone. Anything touched while asleep (struck, shown, set by a test) is put in `roster.stirred` and is awake from the next tick. A test that touches all 5,151 of them keeps them all awake and runs ten times slower.
 
-**A creature on the wire takes 21 bytes,** down from 44 (`put_beast` in [protocol.gd](../game/protocol.gd)). More creatures live near any one place now, and a busy snapshot with a works message has to fit one datagram (`Hands.ROOM`). Places stay exact; the rest is good to a thousandth.
+**A creature on the wire takes 21 bytes,** down from 44 (`put_beast` in [protocol.gd](../game/protocol.gd)). More creatures live near any one place now, and a busy snapshot has to fit one datagram (`Protocol.DATAGRAM`). Godot sends every message off by itself, so the works message beside it has a datagram of its own and takes nothing from it. [Measured](playtesting.md#one-message-one-datagram). Places stay exact; the rest is good to a thousandth.
 
 **Rolled dens are data.** [wilds.py](../tools/penobay/wilds.py) reads the frontier's scattered dens from [dens.json](../tools/penobay/dens.json), so a new clearing removes the dens it crowds and moves no others. `build_world.py --force --roll` throws the dice again.
 
@@ -704,3 +794,60 @@ Solo play has no draw: the amber lies in the traveller's own bundle.
 
 **Light that fades in colour.** Beside a fire that throws shadows, the Compatibility renderer draws an added (`blend_add`) surface once more without its alpha. Fireflies became bright squares. Additive shaders here now fade their colour and leave alpha at 1.
 
+## A resident who goes his own way
+
+Tibb of Pebblewick. No new message, protocol, archive number or tile.
+
+- **Apart** (residents.json). `Residents.nearest` and `within` pass such a resident over, so neither the window nor the server can open a conversation with one, and nobody else's prompt is hidden.
+- **Stray** (routines.json, `stray_on` in [folk.gd](../game/folk.gd)). Stops only where there is room to pass, never at a gate or beside another resident. The way between two spots is looked for once, straight over the grass, and kept in `ways` until the world closes. Every search now looks at a place only once, which helps everybody.
+- **When** (voices.json, `Voices.fits`). `folk.present` says what is so: the hour, the day, the moon and whether the sky is clear. A line whose facts aren't known isn't said. The server chooses and sends the words, so everybody near hears the same.
+- **Nobody near, nothing done.** Without a traveller within 110 m a resident only has their distance looked at, and a world with nobody in it for 30 seconds not even that. `catch_up` puts everyone where the hour has them when somebody comes.
+- **Sits and shivers** (residents.json). `seated` was already sent for Tovin. The shiver is drawn by each client in [sitting.gd](../game/sitting.gd). A line that begins "Mm-mm-mm" is hummed first ([murmurs.gd](../game/murmurs.gd), `Hum`), then said.
+- **A talk between residents** isn't overheard again for seven minutes (`AGAIN`), so those who always stand together mutter in between.
+
+## 0.70 · An empty place costs nothing
+
+- **Residents by place** ([residents.gd](../game/residents.gd)). A resident is moved with `Residents.put(id,p)` and in no other way: it keeps a grid of squares, and `near(p,reach)` reads only the squares round a traveller. `folk.gd` steps the lives of those squares and nobody else's. A resident whose traveller has left is put where the hour has them when one comes back.
+- **Figures on demand** ([neighbors.gd](../game/neighbors.gd)). `actors` holds only who is near, so always ask with `actors.get(id)`, or `somebody(id)` to have one made. Files are read from 80 m on another thread, the body is made from 60 m, at most one part of it a frame unless they are close already, and put away beyond 100 m. After a jump the nearest come first.
+- **Bodies without what clothes hide** (`tools/looks/bare.gd`) are baked for the residents. Run it again after changing a body or what somebody wears.
+
+## 0.70 · Barrow and his coach
+
+- **The timetable** ([haul.gd](../game/haul.gd)). `when(day)` gives his place on the supply road, which way he is going and whether he walks, from the clock and nothing else. So do `aboard` (how many are on the coach) and `dearer` (what the fort asks extra).
+- **The man** ([coach.gd](../game/coach.gd)). On the server online, in `coast.gd` alone. With nobody within 110 m he has no body. When somebody comes he gets an encounter and a player like a traveller's, under the name `@carrier`, so that biting, wounds, mending and raising are the rules everybody else has. `World.soul(who)` answers for a traveller or for him. He is never in `World.people`.
+- **What is kept:** `coach.json` in world-data and in every backup, and only since he last fell. Solo play has its own.
+- **What is sent:** three more marks on his row in the snapshot (fallen, hurt, being mended), and residents by a number of two bytes. A `use` verb for what is used up. The server decides whether it may be.
+- **The coach** ([carriage.gd](../game/carriage.gd)) is only a picture. It trails him by its shafts, rolls by as far as it goes, and gets its passengers from the clock. Its two meshes are cut from the village's cart by `tools/looks/coach.gd`; run that again if the cart changes.
+- **A bandage** ([dressing.gd](../game/dressing.gd)): `use` in items.json marks a thing that is used up from the satchel.
+
+## 0.73 · The sea chest
+
+**The rules** are in [sea_chest.gd](../game/sea_chest.gd), for solo play and the server alike: `beside()`, `put()` and `take()`. What lies in it is `chest` on the traveller's book ([wardrobe.gd](../game/wardrobe.gd)), item id to count like `bag`. `filled()` and `fits()` count spaces for both.
+
+**On the wire.** Two requests, `stow` and `fetch`, with an item and `one` or `all`. No number is ever sent. The server checks that the traveller stands there, is on their feet and isn't being hunted, and then moves what fits. The contents go to their owner only, in the record they already get after every change.
+
+**In the save.** `chest`, written once there is something in it. Archive 21, so that an older server refuses the traveller. It would have read the rest and saved it again without the chest.
+
+**In the world.** The chest is the workshop's own prop, `SeaChest` on tile 7_20. `chest` in [items.json](../game/data/items.json) says where it stands and from where it is opened. If the prop is moved, change both. [tests/chest.gd](../game/tests/chest.gd) fails when nothing solid stands there, or when it can be opened from the street.
+
+**On screen.** The chest is a second leaf of the satchel page in [satchel.gd](../game/satchel.gd), drawn to the left of the window. `_has_point()` lets the window take clicks there while it is open. `coast.chest_here()` decides whether **E** means the chest or somebody standing by: whichever is nearer.
+
+## 0.75 · Creatures with names
+
+**Spoilers.** *[What it is](crafting/named.md#built-old-marrows-claw)*
+
+**The rules** are in [named.gd](../game/named.gd), for solo play and the server alike; words and numbers are in [named.json](../game/data/named.json). `fell()` is asked once for each named creature that falls. It counts one fall each of the world's days, if somebody there still learned from it, and answers with the part it leaves or nothing.
+
+**What is kept.** `falls`: for each creature, how often it has fallen since it last left something, and the day that last counted. The server writes `named.json` in world-data with the sky's own file, and it is in every backup. Solo play has `user://named.json`. A spoilt file counts as none. Nothing of it is in a snapshot or a traveller's record.
+
+**The part** is an item marked `"rare": true`, so it goes to [the draw](decisions.md#0491--the-draw) like the amber. `draw.gd` counts whoever takes part around every creature that can leave a rare thing, now including those in `named.json`.
+
+**Setting it.** The setter's offers and answers go through `services.gd`, as the toll's do. It takes two steps: `show`, then `set`. The second does nothing unless the first was asked in the same conversation, and everything is checked again.
+
+**At the neck.** `worn` has a ninth place, `Neck`, from archive 22. `apply_training()` multiplies a heavy blow's Balance by the piece's `heavy_balance`. The server refuses a change while something is after them.
+
+**Set down and not taken.** `world.gd` `hand_back()` gives rare things back to whoever set them down when a pile's ninety seconds are over, and before a traveller who leaves is saved.
+
+**To try it,** solo only: **Shift+K** makes the next creature with a name leave its part, and holds all of them at one Health until then. **F9** has a stop in Old Marrow's country.
+
+**Not on the wire.** What somebody wears at the neck is told to nobody else, since no body can show it yet. `put_row` in [protocol.gd](../game/protocol.gd) has one free bit left, the highest of the boots byte, which could say that one more byte follows.

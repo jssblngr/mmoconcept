@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Training = preload("res://training.gd")
 const MAX_HEALTH := 100.0
 const MAX_BALANCE := 100.0
 const INTERVAL := .85
@@ -7,11 +8,23 @@ const COST := 31.0
 const REGEN := 12.0
 const MISS_CHANCE := .08
 
-var heavy := false
+# What is in the hand (weapons.gd apply). As it stands here: the plain sword.
+var weapon := "Sword"
+var interval := INTERVAL  # seconds from one swing to the next
+var force := 1.0          # how much of a blow each does
+var awry := 0.0           # how many more go wide, in a hand that has too little training for it
+var lag := 0.0            # seconds before a heavy blow gets there, and is decided
+var better_on := {}       # what it does more to
+var heavy := false        # whether their blows are heavy ones, whatever makes them so
+var hilt := false         # Bram's heavy one: the opening blow counts double
+var drawing := 0.0        # seconds until what was just taken in hand can strike
+var raised                # the creature that a blow is on its way down to
+var due := 0.0            # and how long until it is there
 var precision := 0.0
 # How dangerous a creature they strike as surely as any other (0.48).
-var hand: float = preload("res://training.gd").hand()
+var hand: float = Training.hand()
 var swing_cost := COST
+var shot_cost := COST     # and an arrow, which is the same whatever hangs at the hip
 var recovery := REGEN
 var health := MAX_HEALTH
 var balance := MAX_BALANCE
@@ -31,17 +44,31 @@ var bonus_hit := 0.0
 var quick := 0.0          # how much sooner than anyone they draw a bow (archery.gd)
 var regen := 0.0
 var spirit_max := 100.0
-var spirit_rate := 4.0
-var ally_speed := 1.0
+var spirit_rate: float = Training.SPIRIT.returns
+var cold := false         # Spirit hardly comes back (moonlight.gd)
+# Health a second they give somebody else, and the Spirit for each.
+var ally_rate: float = Training.MENDING.first
+var ally_cost: float = Training.MENDING.spends/Training.MENDING.first
 var self_speed := 1.0
 var spirit := 100.0
 var mending := 0.0
 var quiet := 0.0
+# Giving of oneself (care.gd): how long it still shows, as with mending, and
+# how many heartbeats it has taken, which others are told so that they hear
+# the same ones.
+var giving := 0.0
+var given_to := 0         # whom it was for, as long as it shows
+var beats := 0
+var for_me := false       # on a client: this one gives to whoever is at it
+var drawn := 0.0          # Health given since the last beat
 var blow := 0.0
 # 0.40 raising: seconds lain since falling; Healers' hands on the fallen
 # (instance id -> [lain when pressed, their reach]); help is the combined
 # reach of the Healers near (server); fall is the band a client is shown.
 var lain := 0.0
+var dressed := false         # a bandage on, and their Health a moment ago (dressing.gd)
+var dressed_at := 0.0
+var sinks := true         # whether a fall grows deeper the longer they lie (not coach.gd)
 var hands := {}
 var help := 0.0
 var fall := 0

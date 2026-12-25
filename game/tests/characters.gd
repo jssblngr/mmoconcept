@@ -32,7 +32,7 @@ const TALL := {"elf":1.82,"dwarf_m":1.37,"dwarf_f":1.37,"halfling_m":1.12,"halfl
 var who: Array = ["elf","dwarf_m"]
 
 func figure(body: String, names: Array, palette := {}) -> Node3D:
-	var model: Node3D = Character.BODIES[Character.RIGS[body]].instantiate()
+	var model: Node3D = Character.scene(Character.RIGS[body]).instantiate()
 	root.add_child(model)
 	var skeleton: Skeleton3D = model.get_node("Traveler/Skeleton3D")
 	for child in skeleton.get_children():

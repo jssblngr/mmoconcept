@@ -25,6 +25,13 @@ static func warm(both: Array,heat: float):
 	for look in both:
 		look.set_shader_parameter("heat",heat)
 
+# A Healer who goes on with their own Health: how far it has turned from gold to
+# deep red, and how much of the last heartbeat is left in it.
+static func bleed(both: Array,own: float,pulse: float):
+	for look in both:
+		look.set_shader_parameter("own",own)
+		look.set_shader_parameter("pulse",pulse)
+
 # In place of a painted figure's moonstone, which is skinned to the hand.
 static func put_in(stone: MeshInstance3D) -> Array:
 	var both := looks()

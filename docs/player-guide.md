@@ -80,6 +80,7 @@ Playing together
 | J / Shift+J | In solo play, step forward or back through the same bodies. G hides or draws the sword. H raises or lowers the hood where there is one. |
 | N | In solo play, sail in again and choose again who you are. You keep what you have. Aboard, it skips to the next step. |
 | Shift+C | In solo Alder and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
+| Z / Shift+Z | Solo play only: try the dagger, the sword and a maul in turn, as if you had the training. With Shift, the one in your hand with the training you really have. It is not kept. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
 | W | Solo play only: choose any month, weather, depth of snow and hour, to try them. It is not kept. |
 | F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
@@ -135,15 +136,23 @@ Not every place is on a map or a sign.
 Your satchel
 ------------
 
-You start with eight spaces. Five of one good share a space. Each spare garment takes a whole one. The bar on the satchel button shows how full it is.
+You start with eight spaces. Ten of one good share a space. Each spare garment takes a whole one. The bar on the satchel button shows how full it is.
 
 Whatever doesn't fit stays on the ground, so make room and gather again. You can sell to Nib, one at a time or all at once. You can also choose a good in the satchel and set down one or all of it. Anyone may pick up what you set down, for about ninety seconds. After that it is gone.
 
 Something truly rare doesn't join the bundle. It lies glowing by itself, and whoever took part in the fight has ninety seconds to walk up and press **E** to reach for it. Press again to step back. Fighting, being bitten, mending and raising all count as taking part, and so does lying where you were felled. When the time is up it comes to one of those who reached, and everyone has the same chance. If you'd rather a friend had it, don't reach.
 
+Such a find can be set down for somebody, like any good. If nobody takes it, it comes back to you. Playing alone, you can't set it down at all, since nobody could ever pick it up.
+
+**Something for your neck** goes on from the character page or the satchel, like clothing, and only in a quiet moment. No shop sells such things.
+
 Tarn on the West Pier makes larger packs. The larger one takes hides as well as glints.
 
 If your traveler already carried more than fits, nothing is lost. You just can't take on more until there is room.
+
+**Your sea chest** came off the ship with you. It stands in the Copper Kettle in Pebblewick, just inside the door to the street, and it holds 40 spaces. Stand beside it and press **E**. The chest opens next to your satchel. Choose something in either one to move one or all of it across, or double-click it to move all of it. **E**, **Esc** or walking away closes both.
+
+You have one chest, in one place, and only you can open it. Everybody's stands in the same spot, so don't be surprised when a friend takes out things you never put in. A torch stays at your belt, and you can't take out a second shirt of a kind you already have with you.
 
 Friends
 -------
@@ -209,7 +218,7 @@ At Nib, **More goods** shows the next things you can sell. You can keep a hide f
 Training
 --------
 
-Varn makes Fighters. He stands in his red cloak where the lane from the font reaches the yard, and will talk you through guarding a friend. Hunt, and train with Bram and Ena for half an hour or so, and he will take you; until then he tells you how you are coming along. Sella makes Healers, at the font. Try a borrowed ember on her hand. You can also keep training as a Traveller. Only the pledge is permanent.
+Varn makes Fighters. He stands in his red plaid, taller than anybody, where the lane from the font reaches the yard, and will talk you through guarding a friend. Hunt, and train with Bram and Ena for half an hour or so, and he will take you; until then he tells you how you are coming along. Sella makes Healers, at the font. Try a borrowed ember on her hand. You can also keep training as a Traveller. Only the pledge is permanent.
 
 ### Becoming a Healer
 
@@ -219,9 +228,19 @@ People in Pebblewick can help you with it, if you help them first. Listen to wha
 
 When it is done, Sella asks once more. Confirm your pledge and you are a Healer. The world remembers how far you were if you sign out along the way.
 
-If you depart, your ember goes dark, and mends nobody until it is lit again. Being raised doesn’t put it out. Another Healer can light it from theirs by pressing close to you. If there is nobody about, ask Sella.
+If you go to ground, your ember goes dark, and mends nobody until it is lit again. Being raised doesn’t put it out. Another Healer can light it from theirs by pressing close to you. If there is nobody about, ask Sella.
 
 Healers from before have an ember where their stone was, and everything else they had. If you were half way through the trial at Moonpool, ask Sella: nothing you did there is lost.
+
+### Mending, and what to do when Spirit runs out
+
+Press into a hurt friend to mend them. It costs Spirit, and a little of your own Health. **5** on [your bar](#your-bar) mends you, quickly and for little Spirit. In the beginning you can hunt easy creatures by yourself that way. The more you learn of healing, the more you will want a Fighter beside you: alone, your blows glance off strong creatures. A new Healer mends slowly and has to wait between patients, so see Ena first: with her lessons Spirit comes back sooner and sooner. Tovin’s make your hands quicker.
+
+When your Spirit is out, your hand lets go. You can rest. Or let go of the mouse too, and press into your friend again: then you go on with your own Health. It helps them at once, and it costs you more than it gives. You can raise somebody that way too, when your Spirit falls short of it.
+
+You will know when you are doing it. You hear a heartbeat, and each beat is a part of you. It grows louder as you grow pale, and comes double when little is left. Your ember burns deep red, and anybody near can see it. Let go, and it stops. You can’t give the last of it, but the next bite may take that.
+
+Your friend hears the heartbeat too, softly. If it is you who hears it, somebody is paying for you.
 
 ### Lessons
 
@@ -236,10 +255,10 @@ Carry up to five sets. Switching preserves your unfinished work. To make room, c
 | Bram | Everyone | Fitness improves six physical skills over seven lessons. Renewal restores Health very slowly. |
 | Kest | Fighters | Poise for maximum Balance, Footwork for Balance recovery and Dodge |
 | Orla | Fighters | Aim, Force, Endurance for Health and Vanguard for all six skills after completing Fitness |
-| Ena | Travellers and Healers | Endurance for Health. Healers can also study Spirit and Flow |
+| Ena | Travellers and Healers | Endurance for Health. For Healers also Kindling, the first lesson to take: Spirit that comes back sooner, and kinder hands |
 | Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 
-Fighters train in the yard, east of the font and just past Varn in his red cloak. Ena and Tovin teach Healers by the green. Talk to Varn now and then: he notices how far you’ve come. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
+Fighters train in the yard, east of the font and just past Varn in his red plaid. Ena and Tovin teach Healers by the green. Talk to Varn now and then: he notices how far you’ve come. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
 
 These five are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on.
 
@@ -250,29 +269,33 @@ It is said that somewhere off the paths someone can take out everything you have
 Fishing and making
 ------------------
 
-Some things are done with your hands. Walk up and press **E** to begin. Then the pointer is your hands: where you point is what you aim at, and how far away you point is how hard you do it. **E** is the one thing that needs good timing. **Esc** stops, and so does clicking to walk away. The words above your buttons always say what **E** will do.
+Some things are done with your hands. Walk up and press **E** to begin. The words above your buttons always say what **E** will do. **Esc** stops, and so does clicking to walk away.
 
-- **Fishing.** Ask Tarn, by the West Pier, for a rod. The beach just north of the pier is the easiest place to start. Walk up softly.
-- **Felling a tree** in the meadow behind the tavern. Point at the trunk to swing and beside it to step round. When it goes, click and run.
-- **The forge** in the Fighters’ yard. Beat a bar of iron into shape. For now it is only for learning: you take nothing away.
+- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours.
+- **Felling a tree** in the meadow behind the tavern. **E** at a tree, and **E** at the log when it is down.
+- **The forge** in the Fighters’ yard. Point at the bar and warm it until it is yellow, press **E** to lift it out, and strike where it stands above the chalk line. When it goes cold, **E** puts it back in the fire. The smith says when it is ready to quench. For now it is only for learning: you take nothing away.
 
-Others can watch, and often help. The worst a mistake usually costs is time, but don’t stand where a tree is about to land.
+Others can watch, and at the tree and the forge they can help.
 
 Beyond Pebblewick
 -----------------
 
 The old roadblocks are gone and three roads lead out: north to the loggers of Cedarhearth, east to Fort Rostock and south to the marsh folk of Tamarak. Each is a walk of ten minutes or more. Signposts name the way. Travel in the morning, or carry company.
 
-Each settlement has a spring of its own. If you fall in that country and choose to return, you wake beside the nearest one.
+Each settlement has a spring of its own. You can rest there.
 
-Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the captain. She will tell you what she thinks of your chances, and Chum takes a toll from anyone who means to try all the same. Coming back is free.
+Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the captain. She will tell you what she thinks of your chances, and Tolliver takes a toll from anyone who means to try all the same. Coming back is free.
+
+What the fort needs comes over the East Road with Barrow, who leaves the pier early in the morning and is there by night. The next day he goes back. If you find him lying in the road, he will stay there until a Healer presses into him, who learns a little by it, and things at the fort get a little dearer every day until he has been through again. People along the road can tell you whether he has been by.
+
+Oswin at the fort sells bandages. Pick one in your satchel and choose **Put one on**. It mends you slowly, up to half your Health, while you stand still with nothing after you. A bite tears it off.
 
 Creatures
 ---------
 
 Many kinds of creature live around Pebblewick, and no two kinds behave quite alike. Some run, some wait, some come in numbers, some guard a place. Creatures of one kind can differ too: their colour, size and manner are your only clue to how dangerous they are, because the game never shows levels or health numbers. The quiet land near town is the place to start; the further you go, the more care you need.
 
-Start with the harmless rats at the malt yard northeast of the font. A little farther on, two abandoned grain sheds have grey mill rats that bite up close. Brown vicious rats spot you from farther away and charge. Draw one away from the others and face it. Return to Sella to tend your wounds. When those fights teach you little, try the farms with a friend.
+Start with the harmless rats at the malt yard northeast of the font. A little farther on, two abandoned grain sheds have grey mill rats that bite up close. Brown vicious rats spot you from farther away and charge. Draw one away from the others and face it. As a Fighter you'll take them with fewer blows once you have trained for a while. Return to Sella to tend your wounds. When those fights teach you little, try the farms with a friend.
 
 Watch the beaches and farm roads. Farther from town you may meet packs that can catch a running traveler. Surf hounds sidestep just after biting. Aim helps against them. The more dangerous a creature, the harder it is to land a blow without training in Aim and Force, so Healers do more good far from home by mending and raising than by swinging. Leave yourself room to retreat.
 
@@ -301,12 +324,16 @@ A Healer learns by mending and raising, but only once the creature that did the 
 
 After you have spent a few minutes in the world together, you will also learn roughly where they fell, such as "out in the eastern fields". You can choose Sense in the online list for the same rough idea. The game never shows anyone's exact position. Find each other by talking, landmarks and knowing the land.
 
-If you fall and nobody is near enough to hear you, you can still share and unshare with a friend. The pattern share, unshare, share, unshare usually means "help".
+If you lie somewhere and nobody is near enough to hear you, you can still share and unshare with a friend. The pattern share, unshare, share, unshare usually means "help".
 
 Falling
 -------
 
-When you fall, a Healer can raise you where you lie. That costs you nothing. How hard you fell matters, and so does how long you have lain: a new Healer can raise a light fall, while a deep one needs a Healer with more training, or several Healers working together. While you lie there, the game tells you in words whether anyone near could still raise you, so you can choose to wait or go home. You can also press **E** to return to the font on your own. That is quicker, but the font asks a price: what you learn next goes to paying it before it counts toward your lessons. Lessons you have finished are never lost. The game tells you when the price is paid.
+When you fall, a Healer can raise you where you lie. That costs you nothing. How hard you fell matters, and so does how long you have lain: a new Healer can raise a light fall, while a deep one needs a Healer with more training, or several Healers working together. The longer you lie, the deeper it gets, quickly at first and then slowly. While you lie there, the game tells you in words whether anyone near could still raise you.
+
+If nobody comes, you can go and look for them. A moment after you fall, press **Space**. Your body stays where it is, and you drift up as a small light. Click to steer. You go much faster than you can run, over water and walls, but only where you have walked before. You see people, fires and lit windows, and the rest is mist. A blue thread leads back to your body, and a warm glow to each settlement you have been to. You have no voice, and nobody can tell whose light you are. Lead them to your body. When a Healer raises you, you are back in it at once. Close to your body, **Space** lies you down again.
+
+You can also go to ground, at any time and from anywhere. Press **E**, hear what is said, and press **E** again, or **Esc** if you'd rather not yet. The Earth takes you back and gives you up again at the nearest of his shrines you have ever come close to. If you have never found one, that is the one in Pebblewick. He wants something for it. What you learn next is his, until he has had his share, and he wants more if you come again soon. Lessons you have finished are never lost. The game tells you when he has had enough.
 
 Your traveler is saved by the server. When you close the game, your traveler is kept safe. You will find them, and everything they carry, where you left them.
 

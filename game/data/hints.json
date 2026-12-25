@@ -1,19 +1,26 @@
 {
 	"about": "Guidance for new travellers: the hint at the bottom of the screen, the satchel's reminders and Sella's directions. The words on the left are internal ids: leave them as they are. Write {id} with an id from names.json to use a place name. If you move the font, the rats or Bram, keep the directions here true.",
 	"hints": {
-		"first_steps": "Click to steer   ·   Press into a rat at the malt yard northeast of {font}, then tell Varn in the red cloak, by the yard",
+		"first_steps": "Click to steer   ·   Press into a rat at the malt yard northeast of {font}, then tell Varn, the giant in the red plaid, by the yard",
 		"choose_path": "Train with Bram, by the yard. When you’re stronger, Varn makes Fighters. Sella, at {font}, makes Healers",
 		"satchel_first_steps": "Hunt a rat at the malt yard northeast of {font}, then tell Varn",
 		"satchel_choose_path": "Train with Bram, then see Varn or Sella",
 		"ledger_empty": "Visit Bram by the yard",
 		"ledger_empty_where": "south-east of {font}, by the drill yard.",
 		"sella_first_hunt": "Try the malt yard northeast of {font}. The old sheds beyond have teeth. If you like it, Varn makes Fighters at the yard gate. For healing, ask me about the Healer.",
-		"satchel_full": "No room left. Sell to Nib, or ask Tarn at the pier about a larger pack.",
+		"satchel_full": "No room left. Sell to Nib, use your sea chest in the Copper Kettle, or ask Tarn at the pier about a larger pack.",
 		"map_fog": "The rest is fog. Ula, down the shore from {netting}, draws maps of these parts.",
 		"map_beyond": "Nobody has drawn this far out yet.",
 		"map_all": "Nobody has drawn the rest yet.",
 		"no_bow": "You have no bow. Linnet, in {threadmarket}, lends one to anybody.",
 		"no_arrows": "You are out of arrows. Linnet, in {threadmarket}, has more. They’re free.",
-		"satchel_full_largest": "No room left. Sell something to Nib or set it down."
+		"mayor_found": "You’ve found him! What’s it about? No, don’t tell me. Approved.",
+		"mayor_approved": "You found him, then. Did he approve it? He approves everything. That’s why we send people.",
+		"mayor_first": "First time ashore? Go and see the old man. Put your hand on him. Then the mayor.",
+		"satchel_full_largest": "No room left. Sell something to Nib, or put it in your sea chest in the Copper Kettle.",
+		"chest_full": "Your sea chest is full.",
+		"chest_second": "You have one of those with you already.",
+		"keep_it": "Nobody’s here to leave it for. Better keep that.",
+		"not_now": "Not now. Something is after you."
 	}
 }

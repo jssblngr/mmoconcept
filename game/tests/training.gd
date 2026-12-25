@@ -122,7 +122,7 @@ func run():
 	h.manage("Stewardship","train")
 	h.absorb(40)
 	var q = h.fight.player
-	check(absf(q.spirit_max-101.223)<.001 and q.spirit_rate>4 and q.ally_speed>1 and q.vitality>100.4 and q.self_speed==1,"balanced care")
+	check(absf(q.spirit_max-101.223)<.001 and q.spirit_rate>Training.SPIRIT.returns and q.ally_rate>Training.MENDING.first and q.vitality>100.4 and q.self_speed==1,"balanced care")
 	h.collect("master","Renewal")
 	h.manage("Renewal","train")
 	h.absorb(41)
@@ -141,10 +141,10 @@ func run():
 	h.absorb(40)
 	var before: float = q.health
 	h.fight.care.mend_self(h.fight,1.0)
-	check(absf(q.health-before-3.0893)<.001,"trained self care")
+	check(absf(q.health-before-4.1191)<.001,"trained self care")
 	p.health = 50
 	h.fight.care.transfer(h.fight,f,1.0)
-	check(absf(p.health-55.012)<.001,"trained contact healing")
+	check(absf(p.health-50-2-.0367)<.001,"trained contact healing")
 	var d = JSON.parse_string(FileAccess.get_file_as_string(h.file))
 	var old = d.duplicate(true)
 	old.version = 6.0

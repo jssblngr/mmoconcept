@@ -272,12 +272,14 @@ func solo():
 	var fight = v.home_fight
 	var stood: Vector2 = home.point
 	check(scene.motion==v.motion and scene.fight==v.fight and scene.motion!=home,"the ship stands in for the coast")
-	check(scene.hero.body=="cloaked" and scene.hero.painted=="cloaked" and scene.hero.dagger==null or not scene.hero.dagger.visible,"hooded, empty-handed")
+	check(scene.hero.body=="cloaked" and scene.hero.painted=="cloaked" and scene.hero.made==null or not scene.hero.made.visible,"hooded, empty-handed")
 	check(v.room()=="cabin" and v.motion.storey==Plan.BELOW,"in their quarters")
 	# It is always fair on the way over, whatever the day is ashore.
 	scene.weather.running = false
 	scene.weather.cloud = 1.0
 	scene.weather.fall = 1.0
+	# Rain and not snow, whatever the season is today.
+	scene.weather.warmth = 14.0
 	v.frame(DT)
 	check(scene.skies.cloud==0.0 and scene.skies.fall==0.0 and not scene.skies._air.any(func(a): return a.visible),"fair at sea")
 	check(v.people.keys()==["barber","captain"],"the mess waits to know which mess it is")

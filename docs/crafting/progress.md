@@ -5,13 +5,15 @@
 | Package | State | Branch | On `main` |
 | --- | --- | --- | --- |
 | **M0** Hands | Built, reviewed | `claude/making-hands` | 0.50.0 |
-| **M1** [Fishing](fishing.md) | Built, reviewed. To be played | `claude/making-fishing` | 0.52.0, 0.53.1 |
-| **M2** [Felling and splitting](felling.md) | Built, reviewed. To be played | `claude/making-felling` | 0.53.0, 0.53.1 |
-| **M3** [The forge](forge.md) | Built, reviewed. To be played | `claude/making-forge` | 0.51.0, 0.53.1 |
+| **M1** [Fishing](fishing.md) | Played by the creator, simplified. Skill and gear not built | `claude/determined-bell-i1xztb` | 0.52.0, 0.53.1. The simple one: 0.72.0 |
+| **M2** [Felling and splitting](felling.md) | Played by the creator, simplified | `claude/determined-bell-i1xztb` | 0.53.0, 0.53.1. The simple one: 0.72.0 |
+| **M3** [The forge](forge.md) | Played by the creator, simplified | `claude/determined-bell-i1xztb` | 0.51.0, 0.53.1. The simple one: 0.72.0 |
 | **M4** Goods that remember | Built, reviewed, accepted. Held for M5 | `claude/making-goods` | Not yet, on purpose |
 | **M5** and later | Wait for [the gate](build.md#the-gate) | | |
 
 ## Log
+
+**25 December.** The creator played all three. Too hard, too complicated, and too clunky: [their words](../decisions.md#25-december--making-things-simpler). Rebuilt, and merged as 0.72.0, protocol 62, at their word, before anybody had tried it on a Mac. Felling is E and E. At the forge every hot blow helps. Fishing is cast, hook, and follow the arrows left and right. Their pages are rewritten to match.
 
 **23 December.** *Added by the map’s session.* The creator had [the world map and signposts](../project-status.md) merged, as 0.55.0, protocol 46. The next merge is protocol 47. Nothing under `making/` changed. Goods for sale now turn by the page when a window would overflow, which Tarn’s did.
 

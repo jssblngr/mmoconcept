@@ -54,10 +54,6 @@ const WEST := preload("res://daylight.gd").SETS+180.0  # where the camera turns 
 # Metres shown below, and out on deck where there is something to see.
 const COSY := 14.0
 const OPEN := 18.0
-# The two Frosk aboard have a look of their own (guise.gd FIELDS), so that neither is the
-# traveller's double: Plash in rosewater with bone-white pearls, Rill in lagoon blue.
-const OWN_LOOKS := {"barber thoom_f": [5,10,31,9,0,0,3,0,1,0],
-	"thoom thoom_f": [2,2,30,0,0,0,5,0,0,0],"thoom thoom_m": [3,2,0,0,0,0,5,0,0,0]}
 # The mess at breakfast: where each stands, what they look at when nothing is
 # going on (a person, or a place), and what they have in hand.
 const TABLE := {
@@ -215,15 +211,16 @@ func muster():
 				continue
 			if people.has(id):
 				people[id].actor.queue_free()
-			place_person(id,body_,spot[0],Plan.BELOW,spot[1],spot[2])
+			place_person(id,says.people[id].look[trip.sex],spot[0],Plan.BELOW,spot[1],spot[2])
 	if not people.has("barber"):
-		place_person("barber",says.barber.body,CHAIR,Plan.BELOW,Vector2(3.4,4.6),"")
-		place_person("captain",says.captain.look.body,WHEEL,Plan.ABOVE,Vector2(0,4),"",says.captain.look)
+		place_person("barber",says.barber.look,CHAIR,Plan.BELOW,Vector2(3.4,4.6),"")
+		place_person("captain",says.captain.look,WHEEL,Plan.ABOVE,Vector2(0,4),"")
 	motion.bodies = []
 
-func place_person(id: String,body_: String,at: Vector2,storey: int,faces,holding: String,look:={}):
+func place_person(id: String,look: Dictionary,at: Vector2,storey: int,faces,holding: String):
 	var actor := Traveler.new()
-	dress_up(actor,body_,look,OWN_LOOKS.get(id+" "+body_,[]))
+	var body_: String = look.body
+	actor.play(look)
 	add_child(actor)
 	var manners := Manners.new()
 	manners.time = hash(id)%100*.13
@@ -239,15 +236,6 @@ func place_person(id: String,body_: String,at: Vector2,storey: int,faces,holding
 	people[id] = {"actor":actor,"at":at,"storey":storey,"faces":faces,"manners":manners,"body":body_,"state":preload("res://player.gd").new()}
 	var way := heading_of(id)
 	actor.rotation.y = -atan2(way.x,way.y)
-
-static func dress_up(actor,body_: String,look:={},guise:=[]):
-	actor.set_body(body_)
-	if guise:
-		actor.set_guise(guise)
-	if look:
-		actor.look = [look.wool,look.hair,look.skin,look.body]
-		# Only once there is a figure to put it on.
-		actor.ready.connect(actor.dress.bind("aboard","","npc"),CONNECT_ONE_SHOT)
 
 # Which way somebody faces with nobody bothering them.
 func heading_of(id: String) -> Vector2:
@@ -272,6 +260,7 @@ func show_self():
 	hero.set_body(body())
 	hero.set_guise([] if hooded() else trip.guise)
 	hero.arm("Dagger" if trip.stage>=RATS else "")
+	Wardrobe.Weapons.apply(fight.player,Wardrobe.Weapons.FIRST)
 	hero.show_torch("")
 	hero.show_stone(false)
 	in_clothes(hero)
@@ -1020,7 +1009,7 @@ func with_barber(text: String):
 	rows.append_array(asks(d))
 	var known: String = d.fresh if trip.guise==Guise.plain(Wardrobe.choice(trip)) else d.again
 	show_page("barber",d.name,d.title,text if text else d.hello if trip.stage==BARBER else known if revealed() else d.early,rows,says.choices.bye,
-		func(a): dress_up(a,d.body,{},OWN_LOOKS.get("barber "+d.body,[])),"barber")
+		func(a): a.play(d.look),"barber")
 
 # In the chair, in front of the glass. What they pick shows at once and is
 # written down when they get up.
@@ -1064,7 +1053,7 @@ func with_captain(text: String):
 		PORT: said = said if said else d.port
 		_: said = said if said else d.early
 	rows.append_array(asks(d))
-	show_page("captain",d.name,d.title,said,rows,says.choices.bye,func(a): dress_up(a,d.look.body,d.look),"captain")
+	show_page("captain",d.name,d.title,said,rows,says.choices.bye,func(a): a.play(d.look),"captain")
 
 # One of the seven at breakfast. Who you say you are is asked twice.
 func with_one_of(id: String,text: String):
@@ -1089,7 +1078,7 @@ func with_one_of(id: String,text: String):
 		else:
 			said = d.back if cloaked else d.knew if mine else d.hello
 	var body_: String = id+"_"+trip.sex
-	show_page(id,d.name,"%s  ·  %s" % [upper(Content.names().peoples[body_]),d.title],said,rows,words.bye,func(a): dress_up(a,body_,{},OWN_LOOKS.get(id+" "+body_,[])),body_)
+	show_page(id,d.name,"%s  ·  %s" % [upper(Content.names().peoples[body_]),d.title],said,rows,words.bye,func(a): a.play(d.look[trip.sex]),body_)
 
 func answer(key: String):
 	var id := speaking

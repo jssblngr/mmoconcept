@@ -195,9 +195,9 @@ func run():
 	a.book.worn.Mantle = "fern"
 	var seen := func() -> Array:
 		return Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(t),w.habitat.actors),w.habitat.actors)[1].Mara
-	check(seen.call()[37]==false and seen.call()[9]=="fern","painted to others")
+	check(seen.call()[40]==false and seen.call()[9]=="fern","painted to others")
 	w.action(a,1,"outfit","","gear")
-	check(a.book.geared and seen.call()[37]==true and seen.call()[9]=="fern","shown to others")
+	check(a.book.geared and seen.call()[40]==true and seen.call()[9]=="fern","shown to others")
 	var whole := reread(a.book.record())
 	check(whole.geared==true and Archive.new().valid(whole,Book.ITEMS,Book.LESSONS),"a sound save")
 	whole.geared = "yes"
@@ -205,15 +205,15 @@ func run():
 	w.action(a,2,"outfit","","bare")
 	check(a.book.geared,"nothing else")
 	a.book.cloak(true)
-	check(seen.call()[37]==false,"a hood tells nothing")
+	check(seen.call()[40]==false,"a hood tells nothing")
 	a.book.cloak(false)
 	w.action(a,3,"outfit","","painted")
 	check(not a.book.geared,"and back")
 
 	# The sword away, and out again for a blow.
-	check(seen.call()[38]==false,"a sword in hand")
+	check(seen.call()[41]==false,"a sword in hand")
 	w.action(a,4,"blade","","off")
-	check(a.book.sheathed and seen.call()[38]==true and a.book.view().worn.Right=="","put away, for all to see")
+	check(a.book.sheathed and seen.call()[41]==true and a.book.view().worn.Right=="","put away, for all to see")
 	a.fight.strike()
 	check(a.book.sheathed,"no blow, no sword")
 	var rat = a.fight.actors[0]

@@ -76,14 +76,6 @@ def main():
     dull = .8*np.sin(2*np.pi*140*s)*np.exp(-s/.035)+.7*noise(.5, 700, 3200)*np.exp(-s/.014)
     dull += ring(.5, [(873, .5, .045), (931, .5, .05), (2010, .25, .03)])
     save("dull", start(dull), -7)
-    # It gives way: a snap, and two small pieces of it.
-    s = t(.6)
-    crack = noise(.6, 1200, 9000)*np.exp(-s/.008)
-    for late, loud in [(.055, .5), (.13, .3)]:
-        n = int(late*RATE)
-        crack[n:] += loud*(noise(.6, 2500, 11000)*np.exp(-s/.005))[:len(s)-n]
-    crack += ring(.6, [(431, .4, .06), (1130, .3, .05)])
-    save("crack", start(crack, .0003), -5)
     # The quench. All three plunge the same way, and only then tell.
     s = t(2.6)
     plunge = .7*np.sin(2*np.pi*(150-60*s)*s)*np.exp(-s/.09)

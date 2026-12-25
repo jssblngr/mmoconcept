@@ -1,10 +1,295 @@
-# The Clearing · POC 0.64.0
+# The Clearing · POC 0.76.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## On a branch · Clothes that show · 24 December
+## On a branch · Bodies, clothes and equipment · 25 December
 
-**Not on `main`.** `claude/clothing-and-equipment`, version 0.67.0, protocol 61, archive 17. All fourteen bodies can show the shirt, trousers, boots, cloak and circlet they wear, dyed, with today's faces and hair. **Shift+G** or the character page changes between that and the painted outfit. Tested on Linux, not on a Mac. [Pictures, costs, a playtest route and what is still to decide](clothing.md).
+**Not on `main`.** `claude/body-cleanup`, built on 0.76.0. All fourteen bodies can show the clothes they wear, and have a whole body under them. **Shift+G** or the character page changes between that and the painted outfit. Tested on Linux, not on a Mac. [Pictures, costs, a playtest route and what is still to decide](clothing.md) · [The plan for clothing, armour and rare things](equipment.md).
+
+## 0.76 · Three weapons to tell apart · 25 December
+
+**On `main` since 25 December, at the creator’s word:** "merge it to main, i'll test there". Built and tested on Linux, not yet tried on a Mac. Version `0.76.0`, protocol 66, archive 23; tile check `1991ac30c6f5` as before. **Host and players update together.** Once 0.76 has saved a traveller, older versions can’t open them.
+
+![The dagger, the sword and the maul, each from ready to struck](art/weapons/three.jpg)
+
+- **The dagger is a dagger,** for everybody who lands from now on: quick, light, half a blow each. Travellers from before get a sword in their hand and strike as they always did.
+- **A maul to try,** in solo play only, with **Z**. Slow, two-handed, and it comes down late. Not saved, and not to be had online.
+- **A newcomer can’t get a sword yet.** The shop is next: [40 glints](crafting/weapons.md#what-a-bought-one-costs), decided by the creator.
+- **[What is built and what isn’t](crafting/weapons.md#built-the-first-experiment)** · [Choices](decisions.md#25-december--weapons-the-first-step)
+
+**The question for this evening:** could you say with your eyes half shut which one is in your hand?
+
+**Mac playtest route, twenty to thirty minutes, solo.**
+1. If you want to be able to go back to an older version, first copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` to your desktop.
+2. In GitHub Desktop, pull `main`. Press **F5** in Godot and play alone.
+3. Press **Z** a few times. Dagger, sword, maul, round again. Run and turn with each. Does the maul look carried?
+4. Go to the mill rats in the malt yard, one den with each weapon. Then a crab on the beach. Then a bristleback. The same three dens each time.
+5. With the maul: hit something that runs away, such as a hare. The blow should come down on nothing.
+6. With the dagger: can you still catch a hare or a grouse? It takes twice as many cuts, and they flee from the first.
+7. Hold the maul and press **Shift+Z**, for the training you really have. Either it stays on the ground, or it swings you.
+8. With the maul in hand, press **F** for the torch. The maul should go.
+9. Turn the sound up for one more round. Do the three sound right?
+
+## 0.75 · Something for the neck · 25 December
+
+**On `main` since 25 December, at the creator’s word.** Built and tested on Linux, not yet tried on a Mac. Version `0.75.0`, protocol 65, archive 22; tile check `1991ac30c6f5` as before. **Host and players update together.** Once 0.75 has saved a traveller, older versions can’t open them.
+
+- **A place at the neck,** the ninth of the twelve in the [item plan](crafting/items.md#what-you-can-wear-and-carry), and one thing to wear there. What it is, how it is come by and **the Mac playtest route** are on the [spoiler page](crafting/named.md#built-old-marrows-claw): about eight minutes, solo.
+- **Rare things come back.** Set down and not taken, or left behind by somebody signing out, they return to whoever set them down.
+- **Not built:** what it looks like on anybody. That waits for [the real bodies](https://github.com/jssblngr/mmoconcept/tree/claude/body-cleanup), at the creator’s word. Until then nobody else can see it. Nor the ring, nor any other named creature.
+
+[Choices](decisions.md#25-december--the-first-necklace) · [Checks](playtesting.md#075--something-for-the-neck)
+
+## 0.74 · Odds and ends · 25 December
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.74.0`, protocol 64; archive 21 and tile check `1991ac30c6f5` as before. **Host and players update together.** Saves are untouched.
+
+What it is, with a picture and the Mac playtest route, is on the [spoiler page](teachers.md#a-playtest-route-for-both): step 6 of the second list, about five minutes, solo. No page a player reads says more than that small things were put right. [Checks](playtesting.md)
+
+## 0.73 · The sea chest · 25 December
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.73.0`, protocol 63, archive 21, tile check `1991ac30c6f5`. **Host and players update together.** Once 0.73 has saved a traveller, older versions can’t open them.
+
+![The chest, open beside the satchel](art/chest/open.jpg)
+
+- **Every traveller has a sea chest** of 40 spaces, inside the street door of the Copper Kettle. **E** opens it beside the satchel. The server decides what goes in and out, and only for somebody standing there.
+- **Ten goods to a space** in place of five. [What it changes](decisions.md#25-december--the-sea-chest)
+- **Orris has something to say about it,** if asked.
+- **Not built:** moving it by coach, and a bound chest of 60.
+
+**Mac playtest route, five minutes.**
+1. Gather a few things, then go into the Copper Kettle by the door facing the street. The chest is on your left. Press **E**.
+2. Put one in, put all in, and double-click something in each window. Is it clear which button does what?
+3. Run up to it and press **E** on the way: you should come to a halt beside it. Then click to run off with it open. Both windows should close and you should keep running.
+4. Talk to Orris, then ask about the chest. Does **E** ever pick the chest when you wanted a person, or the other way round?
+5. Quit, start again, and look inside.
+6. Hunt for a while near town. Do you still notice your satchel filling up?
+
+## 0.72.2 · A hand for Barrow · 25 December
+
+**Creator direction.** On whether somebody in the world should fetch him for a player who can't: "No - players need to coordinate to raise him, and this is a small experience gain opportunity for healers".
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.2`; protocol 62, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+
+- **Each Healer who lifts him learns 40,** as much as a mill rat teaches a beginner, however much they know, and once a day of the world. A first guess ([haul.json](../game/data/haul.json) `teaches`).
+- **Only a Healer raises him,** also when playing alone. One is enough. [Decision](decisions.md#24-december--the-supply-road)
+
+**Mac playtest route.** As a Healer, press into Barrow where he lies, and read the log: "You learn by raising them." He only falls now and then, so this may take a few journeys beside him.
+
+## 0.72.1 · Healers not made to be alone · 25 December
+
+**Creator direction.** "Healers should stop being able to solo stronger creatures due to lower damage output", with a hard time from about 150 ranks on, but the first 50 ranks as fast as a Fighter.
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.1`; protocol 62, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+
+- **Healers mend themselves for half the Spirit and a third faster.** Alone, both have 50 ranks after about 88 minutes of hunting. *Bots.*
+- **From about 100 ranks on a Healer needs company.** Alone their blows glance off whatever is beyond them. Of what a Fighter learns alone in an hour they get 92% at 70 ranks, 73% at 100, 17% at 150 and next to nothing from 200 on. *Bots.*
+- **As before:** a Healer against rats and stoats, at any rank. A Healer beside a Fighter, because a creature that a Fighter keeps busy can be hit. Hard fights in company. Fighters against anything dangerous.
+- **What it costs:** Healers who exist and hunt alone above 100 ranks will notice at once. Since rats fall faster (0.69.1), a new Healer who only mends beside two Fighters at the mill has less to do as well: 11 ranks after two hours and not 19.
+
+**Mac playtest route (about 5 minutes, solo).**
+1. A Healer above 100 ranks: rats first, then **F9** to a dusk stoat or a scout of the hive. Is it plain that this isn't for you alone, or does it look like bad luck?
+2. The same Healer, hurt: **5**. Is mending yourself quick enough, or too quick?
+3. A new Healer, alone with the rats for a quarter of an hour. Does it go well?
+
+[Numbers](economy.md#an-old-healer-alone) · [Decision](decisions.md#25-december--healers-not-made-to-be-alone)
+
+## 0.72 · Making things, simpler · 25 December
+
+**On `main` since 25 December, at the creator’s word.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.0`, protocol 62, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+
+**Creator direction** after playing all three: the forge a little too hard, felling "definitely too complicated", fishing "a little too clunky and cumbersome". [Their words](decisions.md#25-december--making-things-simpler)
+
+- **[Felling](crafting/felling.md):** E at the tree, E at the log. Nothing else.
+- **[The forge](crafting/forge.md):** warming and striking stay. Every hot blow brings it nearer, nothing cracks, and the smith says when it is done. About half a minute for a head.
+- **[Fishing](crafting/fishing.md):** cast, hook, follow the arrows left and right, caught. About 5 to 9 seconds a fish.
+- **Not built:** fishing skill and gear, which the creator wants to decide what can be landed.
+
+**Mac playtest route:** at the foot of each of the three pages, under ten minutes in all.
+
+## Planned: every item but clothing and armour · 25 December
+
+**Design only.** [Everything you can hold](crafting/items.md) leads to the weapons, the creatures with names and the whole list. **Spoilers.**
+
+**Decided by the creator:** a necklace and one ring. Two weapons ready, at the hip and on the back. One sea chest in one place, moved by coach. Rare parts can be sold. An auction house in Fort Rostock, later. Everything else there is a proposal.
+
+**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **Built since:** ten goods to a space and the chest in 0.73, and Old Marrow's claw in 0.75. **The weapons** have a session and a branch of their own, `claude/weapons`.
+
+## 0.71 · A light in the mist · 25 December
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.71.0`, protocol 61, archive 20, tile check `e78cef1f4e30`. **Host and players update together.** Once 0.71 has saved a traveller, older versions can’t open them. The game remembers where each traveller has walked, and whoever falls may get up as a small light and go for help.
+
+![The town as a light sees it, and the light as the town sees it](art/wisp/town.jpg)
+
+- **Space, a moment after you fall.** Your body stays. The light goes three times as fast as you run, over water and walls, but only where you have walked.
+- **It sees what is warm:** people, fires and lit windows. The rest is mist. Only you see the blue thread back to your body.
+- **A warm glow in the mist leads to each settlement you have been to,** the way you know. The nearest is the brightest.
+- **Others see a small light without a name.** It can't speak, share or sense.
+- **Raised, you are back at once,** wherever the light was.
+- **A fall gets deeper** as before for two minutes, and then ten times slower.
+- **E goes to ground,** from anywhere, in place of returning to the font. What the Earth wants for it is said first, without numbers. His shrines stand in Pebblewick, west of Chum's Toll, in Tamarak and in the Southern Forest, where Hodge sweeps him. Touch one, and it can be where you come up.
+- **Wisps in the marsh never attack now.** They run as fast as you do, and hardly anybody ever hits one.
+
+![His shrines in Pebblewick, at the toll, in Tamarak and in the Southern Forest](art/wisp/places.jpg)
+
+![The thread, and the edge of the mist](art/wisp/mist.jpg)
+
+![Two settlements, far off, by night and by day](art/wisp/ways.jpg)
+
+**Mac playtest route (about 10 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. In GitHub Desktop pull, let the import finish and press **F5**. Press **F3** for the frame rate.
+2. By the font press **F10**: a friend waits there. Then run out of town for a minute or more, over a bridge if you like. Only what you walk from now on counts.
+3. Press **X** to fall. After a moment press **Space**. Click to steer, as when you run.
+4. Drift about. Try to leave the way you came by. Then follow the warm glow back to town and stop beside your friend.
+5. Lead them to your body, slowly enough for a runner. Wait there.
+6. Do it again at night (**T** skips an hour).
+7. Fall once more and press **E**. Read what is said, then **Esc** or **E**. You come up before the old man north of the font, muddy.
+8. Look at him from a few sides, by day and at night. Talk to Tarn on the pier, twice.
+9. **F9**, *The Southern Forest*, then run east and a little north for a minute and a half, to a clearing with a hut. Talk to Hodge, clean, and if you like fall there, press **E** and talk to Hodge muddy.
+10. At night, from Tamarak about 400 m south into the marsh, to the small lights: run at one, stop, run again. Try to hit it.
+
+*To judge:* is the thread the most beautiful thing there? Can you find your way? Is it too fast to steer, or too slow? Does coming back feel good? Would you know him from far off? Does it stay smooth beside him and in the mist?
+
+[How it works](technical-architecture.md#getting-up-as-a-light) · [Checks](playtesting.md#getting-up-as-a-light)
+
+## 0.70 · Barrow drives the coach, and an empty place costs nothing · 25 December
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.70.0`, protocol 60, archive 19 and tile check `b135a052c048` as before. **Host and players update together.** Saves are untouched. The server keeps one new file, `coach.json`.
+
+![Barrow on the road, in the evening at the fort, and lying where he fell](art/frontier/barrow.jpg)
+
+- **Barrow pulls the coach from the pier to Fort Rostock,** one way a day, in 65 real minutes. The goods are his passengers.
+- **He can be killed, and stays there until a Healer raises him.** The creator: "let him lie there until someone heals him."
+- **Oswin at the fort sells bandages,** and they get dearer each day Barrow lies on the road. The numbers are a first guess.
+- **People cost nothing while nobody is near.** Creator direction, for the world to grow. The world starts with 294 MB in use where it had 457 MB, and 5,000 more residents would cost no more than today's 50. [Measured](decisions.md#an-empty-place-costs-nothing)
+- **A monk of the Requited** shivers by Mab's fire at the halfway house.
+
+**Mac playtest route (about 15 minutes).**
+1. Press **F5** and look round Pebblewick. Is it as smooth as before, or smoother? Run through the village and look ahead: does anybody appear out of nothing?
+2. Be at the pier about half past six in the morning, or walk east until you meet him. Walk with him a while, stand in his way, and talk to him.
+3. Ask Wenna or Mab whether the coach has been by.
+4. **F9** to Fort Rostock. Buy a bandage from Oswin, get hurt, and put it on from the satchel.
+5. As a Healer, if you find Barrow lying in the road, press into him.
+
+**Decided since:** only a Healer raises him, so that players look for one, and it teaches that Healer a little. That came with 0.72.2. [Decision](decisions.md#24-december--the-supply-road)
+
+## 0.69.1 · Quicker with the rats · 25 December
+
+**Creator direction.** "As fighters earn ranks with their fighter trainer, they should require less visits back to heal, as they should start killing the rats more and more efficiently".
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.69.1`; protocol 59, archive 19 and tile check `b135a052c048` as before. **Host and players update together.** Saves are untouched.
+
+- **A trained Fighter often drops a rat with one blow,** and small game, crabs, stoats and bristlebacks sooner too. A beginner needs two blows for a mill rat, at 40 ranks it is one and a half.
+- **Fewer walks to the well.** One mill rat at a time, back after 3 of them at 20 ranks, 6 at 40 and 10 at 60. Before it was 3, 4 and 4. *Bots.*
+- **As before:** beginners, Healers, arrows, and everything as dangerous as a dusk stoat or more.
+- **What it costs:** a Fighter alone has 50 ranks after 90 minutes of hunting and a new Healer after 105. They were nearly level. [Numbers](economy.md#a-new-healer-alone)
+
+**Mac playtest route (about 5 minutes, solo).** With a Fighter of some 20 to 60 ranks, to the grain sheds northeast of the font. One rat at a time, then three. Do you feel stronger than on the first day? Is it too easy?
+
+## 0.69 · After dark · 25 December
+
+**On `main` since 25 December.** The creator leaves it to the lore session to merge what it has read and tested. Built and tested on Linux, not yet tried on a Mac. Version `0.69.0`, protocol 59, archive 19, tile check `b135a052c048` as before. **Host and players update together.** Once 0.69 has saved a traveller, older versions can’t open them.
+
+What it is, the pictures and the Mac playtest route are on the [spoiler page](teachers.md#a-light-of-their-own), and no page a player reads says more than that not every light is a torch. [Checks](playtesting.md)
+
+## 0.68.1 · Only sand · 25 December
+
+**On `main`, asked for by the creator:** "the old buttons are still near the moonpool and should be removed lol". The two flat stones on the lagoon's shore, which did nothing since 0.64, are gone with their markers and their code. Ula says a gale had them. Built and tested on Linux, not yet tried on a Mac. Version `0.68.1`, protocol 58 and archive 18 as before, tile check `b135a052c048`. **Host and players update together.** Saves are untouched.
+
+**Mac playtest route (one minute, solo).** **F9**, *Moonpool Basin*, and north to the water. Walk along the shore both ways.
+
+## 0.68 · Healers give of themselves · 25 December
+
+**Creator direction.** The class session's rules for healers, accepted whole: "love a healer continuing with their own health", with feedback, "such as a sound indicating they're taking damage", and the rest "sounds great".
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.68.0`, protocol 58, archive 18, tile check `d70f2497040b`. **Host and players update together.** Once 0.68 has saved a traveller, older versions can’t open them.
+
+| By day | By night |
+| --- | --- |
+| ![A Healer in red light gives her own Health to a hurt friend in gold](art/healing/giving-day.jpg) | ![The same at midnight](art/healing/giving-night.jpg) |
+
+- **Out of Spirit, let go and press again,** and a Healer goes on with their own Health. For raising too. It is always a choice.
+- **You hear what it costs you:** a heartbeat. Your friend hears it softly. The ember turns deep red, the Health bar beats, and your face loses its colour.
+- **The glow of mending sinks with the light about it,** gold or red. In the dark it shows who mends whom, and nothing of the way. A torch is worth as much as before. [Picture](art/healing/glow-in-the-dark.jpg): gold and red with no moon, red under a full moon, and a torch.
+- **Spirit comes back slowly for everybody new,** and Ena's one lesson, **Kindling** (working name), mends that. After one it takes 73 seconds instead of 125, after seven 25.
+- **A new Healer mends less and pays more,** until some 20 to 60 ranks of Mending.
+- **Healers who exist keep every point** they earned. Spirit and Flow became Kindling. Tested with seventeen saves made by 0.62 itself.
+- **In a hard fight giving is worth a lot:** a group of twenty ranks each comes home 69% of the time, as before 0.68, and 42% if their Healer won't give. *Bots.*
+
+**Alone, a new Healer had the first 50 ranks about as fast as a Fighter in 0.68:** after about 105 minutes of hunting, a Fighter after 98. Before 0.68 it was 95. *Bots, two or three runs each. An earlier figure of 158 for the Fighter was wrong.* [How, and why](economy.md#a-new-healer-alone)
+
+**What I would watch: a Healer who joins two Fighters on the very first evening and only mends.** Hardly anybody will begin like that. They have 15 ranks after two hours, where it was 10 in 0.62. But from about 25 minutes to an hour and a half, one den to the next takes 101 seconds and not 66, and for 15 of them somebody is hurt while the Healer has nothing to give. The Fighters learn a third less in that stretch. If it bores people, let a new Healer mend 3 Health a second and not 2: that is one number, `first` in teachers.json, and it takes nearly all of the waiting away. [All the numbers](economy.md#a-first-evening-of-only-mending)
+
+**Mac playtest route (about 10 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Pull, let the import finish, press **F5**, with a traveller who is a Healer. Turn the sound up.
+2. Is anything missing? Look at your training (**L**) and at how fast the Spirit bar fills.
+3. Take your ember in hand (**3**) and press **Shift+F10**. A badly hurt helper stands in front of you, and your Spirit is out. Press into them. Your hand lets go. Go on pressing: nothing more happens.
+4. Let go of the mouse, then press again, and listen. Go on until hardly anything is left. Once on the Mac's own speakers and once with headphones.
+5. **T** until it is night, and the same again, away from the town's lamps. Step back to your usual distance. Then take the torch (**2**) and compare.
+6. With a friend, both new: half an hour at the mill, a Healer and a Fighter. Is there too much standing about?
+
+**To judge.** Is it a heart, or a drum? Can you hear it on the speakers at all? Does it worry you enough near the end, and is it ever a nuisance? Would you know from ten metres away what somebody is doing? In the dark, is the glow plain enough, and still no use for finding your way? Does anybody begin it by accident?
+
+[Checks](playtesting.md#068--healers-give-of-themselves) · [How it works](technical-architecture.md#068--giving-of-oneself) · [Decision](decisions.md#068--healers-give-of-themselves)
+
+## 0.67.1 · After the first evening on a Mac · 25 December
+
+**On `main` at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.67.1`, protocol 57, archive 17 and tile check `d70f2497040b` as before. **Host and players update together.** Saves are untouched.
+
+The creator crossed the lagoon and talked to Pip, and what they found there didn't work for them. It does now, or should. Pip also has two new lines, in the creator's words. **Spoilers:** [what was changed and why](playtesting.md), in the part about the lagoon, and [the page about teachers](teachers.md).
+
+**Mac playtest route:** [with spoilers](teachers.md#a-playtest-route-for-both), about five minutes, solo.
+
+## 0.67 · Faces in the village, Chum, Tibb and the supply road · 24 December
+
+**On `main` since 24 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.67.0`, protocol 57 and archive 17 as before, tile check `d70f2497040b`. **Host and players update together.** Saves are untouched.
+
+![Residents where they stand](art/looks/npcs/places.jpg)
+
+- **Everybody has a head, hair and clothes of their own.** Creator direction: a builder that "replaces every NPC with a new model that it gets to customize and choose how they look". No two of the 50 share a face. [Who they are, and why](art/looks/npcs/README.md)
+- **Chum** sits on a keg at the end of the pier and fishes, from half past six to eight in the evening, and sleeps in the hall of the mayor's house. He makes his proclamations at random, to his float. [The creator's words](decisions.md#24-december--chum-tibb-and-tolliver)
+- **The errand.** Tarn walks to meet whoever steps off the boat and says they'll want to see the mayor. He gives no details. Chum approves whatever it was.
+- **Tibb** wanders, says only what is true just then, and can't be spoken to. Built by the lore side.
+- **Tolliver** is an imposing Knott. The toll "goes to the mayor", whom he has never met.
+- **The supply road** is 13 m wide and clear from Pebblewick to the fort. Before, it ran through a log cabin, a market stall, a picnic table and the walls of a ruin, and four dens lay in it. [Everything that was changed](decisions.md#24-december--the-supply-road)
+
+![The road before and after, before the toll, at the toll, at the halfway house and by the ruin](art/frontier/supply-road.jpg)
+
+**Mac playtest route (about 15 minutes).**
+1. Pull, let the import finish (longer than usual) and press **F5**. Walk round the green and into the tavern. Does everybody look like who they are, at play zoom? Is it as smooth as before?
+2. Begin a new traveller, or land one, and step off the boat by day. Does Tarn reach you? Talk to him, then look for the mayor.
+3. Talk to Chum, then to Tarn again. Stand by Chum a while: do his proclamations come too often, or not often enough?
+4. Find Tibb and follow him a while.
+5. **F9**, *Chum's Toll, at the bar*. Look at Tolliver. Run back towards Pebblewick as far as the halfway house, then on from the toll to the fort. Is the road wide enough, or too wide?
+
+**Not in it:** Barrow and his cart, and bodies made only when somebody comes near. Both came with 0.70.
+
+## 0.66 · Gawky and the bar · 24 December
+
+![The loading screen, and signing in](art/online/loading.jpg)
+
+**Creator direction.** On 0.63, on the Mac: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." Then: "First time loading takes a long time also. Should we add a splash screen and loading bar", with "a weird awkward portrait of one of the Frock's with eyes looking in different directions", the version, and perhaps account and character selection there. And: "still definitely a 2 second hiccup when loading into the hive the first time".
+
+**On `main` since 24 December, at the creator’s word, for playtest.** Built and tested on Linux, not yet tried on a Mac. Version `0.66.0`; protocol 57, archive 17 and tile check `dc21e5a5193d` are those of 0.64. **Host and players update together.**
+
+- **Gawky, the version and a bar,** from the moment the window opens until the world is drawn. The bar moves when something is done. Solo, the world waits behind him.
+- **The hive hitch is the graphics driver,** as far as can be measured here. The first time, it had to work out 67 ways of drawing things in the last 10 metres before the mouth. That now happens behind the bar, and **none are left at either doorway.** By the crack one is left, further in.
+- **An ordinary start no longer looks over every file,** only one after something has changed. Until the world stood it took 10.5 seconds here, and now 5.7. A mistake in a data file still stops the world.
+- **Signing in and choosing a character** happen beside him, online. Those screens were there already; solo play has one traveller and no such choice.
+- **The title there is Frog Lord,** a joke of the creator's for friends and testers. The town and the world are still Kettlewick.
+
+**The first start after an update is still the long one,** a little longer than before: 12.7 seconds here. Making the hive ready comes on top of all these figures: 3 to 4 seconds on the Mac, *a guess from what the hitch cost there*. Whether later starts pay that again depends on whether the Mac keeps it. If it doesn't, they may hardly be shorter than in 0.63.
+
+**Mac playtest route (about 6 minutes, solo).**
+1. In GitHub Desktop pull `main`, let the import finish and press **F5**. Time it from Gawky to the world.
+2. Quit and press **F5** again. Time that too. This is the start you will usually see.
+3. **F3**, then **F9** to **Ryebarrow**. Run to the hive's mouth and in. What is the longest frame?
+4. Quit, start again, and go in by the crack in the South Farms first.
+5. In full screen: does the picture hold still while the Mac slides into it?
+
+**To decide.** Should solo play have several travellers to choose from as well? It would need more than one save.
+
+[Checks](playtesting.md#066--gawky-and-the-bar) · [How it works](technical-architecture.md#066--the-loading-screen) · [Decision](decisions.md#066--gawky-and-the-bar)
 
 ## 0.64 · Quiet at the lagoon · 24 December
 
@@ -28,9 +313,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Each thing has its own hand.** Shift and the number for the other. The bar shows an L or an R for what you hold.
 - **An Abilities page (A)** lists what you have. Drag from it to the bar, or point and press a number.
 - **The two buttons under the Spirit bar are gone.** Mending is still on 5. F, Q, P and B still work.
-- **Unchanged:** the protocol, saves, the version and what any of it does in a fight. Somebody with this can play with anybody on 0.63.0. The bar is kept on your computer.
+- **Unchanged:** the protocol, saves, the version and what any of it does in a fight. The bar is kept on your computer.
 
-**On `main` since 24 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Only the players' side changed, so hosts needn't update for it.
+**On `main` since 24 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Only the players' side changed. With 0.64 the host has to update all the same.
 
 **Mac playtest route (about 5 minutes, solo).**
 0. If this traveller hasn't been in 0.62 or 0.63 yet, copy `clearing-v1.json` first, as [below](#062--the-lighthouse-small-needs-and-the-ember--24-december).
@@ -65,7 +350,7 @@ No change to saves, the protocol or the version, 0.63.0. The server decides it, 
 
 **Creator direction.** "Begin the fix to build new ground on a second core, and slow the game down in the background."
 
-**On `main` since 24 December, at the creator’s word, for playtest.** Built and tested on Linux, not yet tried on a Mac. It includes all of 0.62. Version `0.63.0`; protocol 56, archive 17 and tile check `dc21e5a5193d` are those of 0.62. **Host and players update together.**
+**On `main` since 24 December, at the creator’s word.** On the Mac: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." It includes all of 0.62. Version `0.63.0`; protocol 56, archive 17 and tile check `dc21e5a5193d` are those of 0.62. **Host and players update together.**
 
 - **New land is reckoned on another core and set down a few milliseconds a frame.** It stays out of sight until it is whole, and comes out the same as before.
 - **It was more than the ground.** The longest hitches were a cave's rock, the timbers of Fort Rostock, models loaded for the first time, and the hive's walls holding up every other load.
@@ -80,7 +365,7 @@ No change to saves, the protocol or the version, 0.63.0. The server decides it, 
 4. Look at the edges of the view while you run. Does anything appear late?
 5. Click on another app for a while with the game still in sight, then cover it. Is the Mac cooler or quieter? Come back: is it smooth at once?
 
-**Hitches that are left.** A jump with F9, and an arrival, still load everything there at once. Each floor of the lighthouse costs about 50 ms the first time you climb to it. **Still to prove on the Mac:** the first time a new material is drawn, the graphics driver prepares it, and that can hitch too. It can't be measured here.
+**Hitches that are left.** A jump with F9, and an arrival, still load everything there at once. Each floor of the lighthouse costs about 50 ms the first time you climb to it. **The first time something is drawn** the graphics driver prepares it, and that hitches too: 2 seconds at the hive on the Mac. [0.66](#066--gawky-and-the-bar--24-december) sees to the hive.
 
 [Checks](playtesting.md#063--smoother-roads) · [How it works](technical-architecture.md#063--tiles-made-on-another-core) · [Decision](decisions.md#063--smoother-roads)
 
@@ -441,7 +726,7 @@ The world's first winter begins at 09:20 UTC on 24 December 2026.
 
 **To decide.**
 1. **Painted outfits are fixed.** Shirts, dyes, the circlet and the Healer's white can still be owned and worn but no longer show on a traveller. Cutting one figure into pieces is the smallest experiment.
-2. **The captain is a woman,** Hesper Rudd. You wrote "he". Her name, words and looks are in [voyage.json](../game/data/voyage.json).
+2. **Settled: the captain is a woman,** Hesper Rudd. The creator, on 24 December: "no, absolutely not. Captain Hesper Rudd is the strongest woman I know." Her name, words and looks are in [voyage.json](../game/data/voyage.json).
 3. **All names aboard are placeholders.**
 
 [Decisions](decisions.md#058--the-passage-to-pebblewick) · [How it works](technical-architecture.md#058--the-passage) · [Checks](playtesting.md#058--the-passage)

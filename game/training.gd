@@ -7,8 +7,6 @@ static var SLOTS: int = DATA.slots
 static var FITNESS_CAP: int = DATA.fitness_cap
 static var COURSES: Dictionary = DATA.courses
 static var RANKS: Dictionary = DATA.ranks
-# The price of departing. See wardrobe.gd owe() and docs/economy.md.
-static var DEPARTURE: Dictionary = DATA.departure
 # Combat standing and the fading of what creatures teach (0.39). Hidden:
 # computed and used on the server only, never sent. docs/economy.md.
 static var STANDING: Dictionary = DATA.standing
@@ -21,8 +19,13 @@ static var CHAMPION: Dictionary = DATA.champion
 
 # What the helping hand learns (0.48, world.gd award).
 static var HELPING: Dictionary = DATA.helping
-# What mending teaches once the fight is over (world.gd credit_sores).
+# How Spirit comes back by itself (care.gd).
+static var SPIRIT: Dictionary = DATA.spirit
+# How a new Healer mends, and what mending teaches once the fight is over
+# (care.gd, world.gd credit_sores).
 static var MENDING: Dictionary = DATA.mending
+# What a Healer can still do when Spirit is out (0.68, care.gd).
+static var GIVING: Dictionary = DATA.giving
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).
 static var LANDING: Dictionary = DATA.landing
 
@@ -93,6 +96,18 @@ static func teacher(role: String,skill: String) -> String:
 			return id
 	return ""
 
+# What players see a skill called. Saves, sets and pictures go by its id.
+static func title(skill: String) -> String:
+	return DATA.titles.get(skill,skill)
+
+# What Ena taught before archive 18, and how many lessons came in a set of it.
+# Healers' saves from then are read by these rules and turned into Kindling
+# (wardrobe.gd melt).
+const KINDLING := "Kindling"
+const MELTED := {"Spirit":8,"Flow":8}
+static func melted(role: String,skill: String,version: float) -> bool:
+	return version<18 and role=="Healer" and MELTED.has(skill)
+
 static func rank(xp: int) -> int:
 	return floori((sqrt(1.0+xp/5.0)-1)/2)
 
@@ -149,7 +164,7 @@ static func spirit_max(xp: Dictionary) -> float:
 const PHYSICAL := ["Endurance","Poise","Footwork","Aim","Dodge","Force"]
 # Skills that add a share of a rank to other skills (their ranks entry names
 # skills). Since 0.40 any number of them, in data.
-const BLENDS := ["Stewardship","Wellspring","Tidewalking"]
+const BLENDS := ["Stewardship","Wellspring","Tidewalking","Kindling"]
 # A creature study and the kind of creature it is about (creatures.json).
 const LORE := {"Houndlore":"hound"}
 
@@ -197,9 +212,70 @@ static func hand(role:="",aim:=0.0,force:=0.0) -> float:
 	var known: float = l.base+(l.fighter if role=="Fighter" else 0.0)+l.aim*aim+l.force*force
 	return l.scale*log(1+known/l.knee)
 
-static func wide(own: float,lesson: float) -> float:
+# A hand weaker than a Fighter's on their first day soon finds that a creature
+# beyond it is too much: the weaker it is, the sooner. Not while somebody
+# with a better hand keeps it busy: then their blows find it as anybody's would.
+static func able(own: float) -> bool:
+	return own>=hand("Fighter")-1e-6
+
+static func wide(own: float,lesson: float,busy:=false) -> float:
 	var gap := maxf(0,lesson-own)
-	return LANDING.most*gap*gap/(gap*gap+LANDING.half*LANDING.half)
+	var weak := 0.0 if busy else maxf(0,hand("Fighter")-own)
+	var half: float = LANDING.half/(1+LANDING.weak*weak)
+	var most: float = lerpf(LANDING.most,LANDING.weak_most,minf(1,weak))
+	return most*gap*gap/(gap*gap+half*half)
+
+# How far somebody has turned away from fighting, 0 to 1. What Fitness lends to
+# the hand goes with it, down to what they had on the first day and no further.
+# It goes by what they have learned, not by what they call themselves: whoever
+# trains as much for fighting as for healing keeps all of it. What belongs to no
+# path (Endurance, Renewal, the Moon's light) turns nobody by itself. Beside
+# healing it counts as far as healing does, up to four times as much of it.
+static var HEALING := lessons_of("Healer")
+static var FIGHTING := lessons_of("Fighter")
+
+# What only the teachers of one path teach.
+static func lessons_of(role: String) -> Array:
+	var own := {}
+	for id in COURSES:
+		if COURSES[id].role==role:
+			for skill in COURSES[id].skills:
+				own[skill] = true
+	for id in COURSES:
+		if COURSES[id].role!=role:
+			for skill in COURSES[id].skills:
+				own.erase(skill)
+	return own.keys()
+
+static func turned(held: Dictionary) -> float:
+	var heals := 0.0
+	var fights := 0.0
+	var rest := 0.0
+	for skill in held:
+		if skill in HEALING:
+			heals += held[skill]
+		elif skill in FIGHTING:
+			fights += held[skill]
+		elif skill!="Fitness":
+			rest += held[skill]
+	if heals<=0:
+		return 0.0
+	var part := heals/(heals+fights)
+	return smoothstep(LANDING.turns_from,LANDING.turns_to,heals+part*minf(rest,4*heals))*smoothstep(.5,1.0,part)
+
+# How often anybody hits something elusive, blade or arrow. A curve that only
+# the most practised get to the top of.
+static func finds(own: float,best: float) -> float:
+	return best/(1+exp((LANDING.elusive_at-own)/LANDING.elusive_over))
+
+# How often a blow of the sword counts double against an easy creature, for a
+# hand far above it. Nothing beyond `easy`, and nothing for a hand no better than
+# a Fighter's on their first day, however easy the creature.
+static func sure(own: float,lesson: float) -> float:
+	var gap: float = own-maxf(lesson+LANDING.sure_from,hand("Fighter"))
+	if lesson>LANDING.easy or gap<=0:
+		return 0.0
+	return LANDING.sure_most*gap*gap/(gap*gap+LANDING.sure_half*LANDING.sure_half)
 
 static func apply(p,role: String,xp: Dictionary):
 	var held := levels(xp)
@@ -219,16 +295,19 @@ static func apply(p,role: String,xp: Dictionary):
 		p.swing_cost -= 2
 	elif role=="Healer":
 		p.swing_cost += 1+4*growth
+	p.shot_cost = p.swing_cost
 	p.precision = at.Aim
-	p.hand = hand(role,at.Aim,at.Force)
+	var lent: float = turned(held)*e.Fitness.physical*held.get("Fitness",0)/6.0
+	p.hand = hand(role,at.Aim-lent,at.Force-lent)
 	p.miss = p.MISS_CHANCE/(1+e.Aim.accuracy*at.Aim)
 	p.quick = mellow(e.Aim.draw,e.Aim.draw_limit,at.Aim)
 	p.dodge = mellow(e.Dodge.evasion,e.Dodge.evasion_limit,at.Dodge)
 	p.bonus_hit = mellow(e.Force.extra_damage,e.Force.extra_damage_limit,at.Force)
 	p.regen = minf(e.Renewal.health_per_second_limit,e.Renewal.health_per_second*at.get("Renewal",0.0))
 	p.spirit_max = 100+mellow(e.Spirit.spirit,e.Spirit.spirit_limit,at.get("Spirit",0.0))
-	p.spirit_rate = 4+mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))
-	p.ally_speed = 1+mellow(e.Mending.heal_others,e.Mending.heal_others_limit,at.get("Mending",0.0))
+	p.spirit_rate = SPIRIT.returns+mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))
+	p.ally_rate = MENDING.first+mellow(e.Mending.heal_others,e.Mending.heal_others_limit,at.get("Mending",0.0))
+	p.ally_cost = maxf(MENDING.cheapest,MENDING.spends/p.ally_rate)
 	p.self_speed = 1+mellow(e.Solace.heal_self,e.Solace.heal_self_limit,at.get("Solace",0.0))
 	# 0.40 skills. Each is 0 until trained.
 	p.reach = minf(e.Reach.reach_limit,e.Reach.reach*at.get("Reach",0.0))

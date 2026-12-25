@@ -142,6 +142,8 @@ func start(args):
 	# weather=, cold= and snow= are for a development server (weather.gd).
 	world.weather.start(world.clock,args if dev else [],vault.weather_seed())
 	world.weather.new_stars.restore(vault.sky())
+	world.coach.short = World.Coach.Haul.read(vault.coach())
+	world.named.falls = World.Named.read(vault.named())
 	log_line("Weather · "+world.weather.describe())
 	world.folk.start(world.clock.hour)
 	muse = Muse.new()
@@ -656,6 +658,10 @@ func handle(s: Session,msg: Array):
 		"share","unshare","sense":
 			if not g:
 				return
+			if g.light:
+				# Sharing on and off is a way of speaking, and sensing one of asking.
+				g.fight.log_event(World.Wisp.WORDS.voiceless)
+				return
 			var other := text_arg(msg,1).strip_edges().capitalize()
 			var line := ""
 			if op=="share": line = world.sharing.share(s.who,other)
@@ -765,12 +771,18 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 	if verb=="say":
 		g.request = number
 		g.idle_tick = world.tick
+		if g.light:
+			# A light has no voice, whatever its client says.
+			if world.tick-g.speech>=36:
+				g.speech = world.tick
+				g.fight.log_event(World.Wisp.WORDS.voiceless)
+			return
 		var line := key.strip_edges().replace("\n"," ").replace("\r"," ").replace("\t"," ")
 		if line.is_empty() or line.length()>160 or world.tick-g.speech<36:
 			return
 		g.speech = world.tick
 		for listener in world.people.values():
-			if listener.peer and g.fight.motion.shares_space(listener.fight.motion) and g.fight.motion.point.distance_to(listener.fight.motion.point)<=16:
+			if listener.peer and hears(listener,g.fight.motion):
 				send(listener.peer,Protocol.S_HEAR,[s.who,line])
 		return
 	if verb=="ask":
@@ -783,6 +795,13 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 	var result: Dictionary = world.action(g,number,verb,id,key)
 	if result:
 		send(s.peer,Protocol.S_RECORD,[{},[],result,id])
+
+# Whether somebody is near enough to hear what is said there. One who is a
+# light hears what is said about the light, and not where their body lies.
+static func hears(listener,from) -> bool:
+	if listener.light:
+		return from.storey==0 and listener.light.hears(from.point)
+	return from.shares_space(listener.fight.motion) and from.point.distance_to(listener.fight.motion.point)<=16
 
 # The answer to an open question, shown to whoever asked if they are still
 # in that conversation. Words only.
@@ -810,6 +829,10 @@ func herald(who: String):
 func keep_sky():
 	if world.weather.new_stars.changed:
 		world.weather.new_stars.changed = not vault.keep_sky(world.weather.new_stars.record())
+	if world.coach.changed:
+		world.coach.changed = not vault.keep_coach(world.coach.short)
+	if world.named.changed:
+		world.named.changed = not vault.keep_named(world.named.falls)
 
 # ---------------------------------------------------------------- loop
 
@@ -838,7 +861,7 @@ func _physics_process(_dt):
 		keep_sky()
 	if world.tick%TRAILS_EVERY==0:
 		for s in sessions.values():
-			if s.who and reachable(s.peer) and world.people.has(s.who):
+			if s.who and reachable(s.peer) and world.people.has(s.who) and not world.people[s.who].light:
 				var g = world.people[s.who]
 				var about: Array = world.weather.trails.news(g.fight.motion.point,g.paths)
 				if about:
@@ -847,7 +870,7 @@ func _physics_process(_dt):
 		var from: Vector2 = World.Residents.PEOPLE[line[0]].place
 		for listener in world.people.values():
 			# Nobody goes on asking for what this traveller has brought them.
-			if listener.peer and from.distance_to(listener.fight.motion.point)<=16 and not World.Needs.settled(listener.book,line,world.today()):
+			if listener.peer and (listener.light.hears(from) if listener.light else from.distance_to(listener.fight.motion.point)<=16) and not World.Needs.settled(listener.book,line,world.today()):
 				send(listener.peer,Protocol.S_MURMUR,line)
 	world.folk.said.clear()
 	for note in world.notices:
@@ -893,8 +916,8 @@ func _physics_process(_dt):
 		if reachable(s.peer):
 			var picture := Protocol.encode_snapshot(world.snapshot(g),world.habitat.actors)
 			multiplayer.send_bytes(picture,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
-			# The works in sight, in what room the snapshot leaves in one datagram.
-			var works: PackedByteArray = world.making.message(s.who,World.Hands.ROOM-picture.size()) if telling else PackedByteArray()
+			# The works in sight go in a datagram of their own (Protocol.DATAGRAM).
+			var works: PackedByteArray = world.making.message(s.who) if telling and not g.light else PackedByteArray()
 			if works:
 				multiplayer.send_bytes(works,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_WORK)
 	for g in world.people.values():
@@ -968,6 +991,7 @@ func shutdown(reason: String):
 	world.making.close()
 	for g in world.people.values():
 		world.paid(g)
+		world.give_back(g.who)
 	save_all()
 	backup("stop")
 	closing = 45

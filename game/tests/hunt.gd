@@ -157,8 +157,8 @@ func run():
 		tick(Vector2.ZERO)
 	check(Places.first_beast(fight).health==5 and fight.player.health==100,"return and repeat")
 	fight.player.health=0
-	scene.interact()
-	check(fight.player.health==25 and scene.motion.point==scene.motion.START,"wounded return")
+	scene.go_to_ground()
+	check(fight.player.health==25 and scene.motion.point.distance_to(preload("res://earth.gd").lap(preload("res://earth.gd").STATUES[0]))<1.5,"wounded return")
 	scene.reward(Encounter.FORMS.rat,scene.motion.point)
 	scene.reset(false)
 	check(scene.book.worn.Head=="crown" and scene.bundles.is_empty(),"encounter reset")

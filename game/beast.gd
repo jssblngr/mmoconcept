@@ -232,6 +232,7 @@ var lunging := 0.0
 var struck := 0.0
 var due := 0.0           # seconds until a blade gets here (blows.gd), below 0 since it did
 var braced := false
+var jolt := 1.0          # how hard it was hit, beside a sword
 var cut_down := false    # it fell to a blade, so not before the blade was here
 var mud := 0.0
 var risen := 0.0
@@ -436,8 +437,8 @@ func show_state(s,land,dt:=0.0):
 	if braced:
 		# Not before the blade is here, and then for a little longer.
 		due -= dt
-		struck = .7*clampf(1+due/JOLT,0,1) if due<=0 else 0.0
-		braced = due>-JOLT
+		struck = .7*clampf(1+due/(JOLT*jolt),0,1) if due<=0 else 0.0
+		braced = due>-JOLT*jolt
 	if s.health>0:
 		cut_down = false
 	elif cut_down:
@@ -471,7 +472,8 @@ func show_state(s,land,dt:=0.0):
 	colour(s)
 
 # A blade is on its way round and will be here in a moment.
-func brace(wait: float,last:=false):
+func brace(wait: float,last:=false,hard:=1.0):
+	jolt = hard
 	due = wait
 	braced = true
 	cut_down = last

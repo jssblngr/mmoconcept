@@ -402,6 +402,35 @@ func run():
 	idle(90)
 	check(since(mark).has("care_end") and not sound.care.playing,"care loop fades out when the glow ends")
 
+	# A Healer giving their own Health (0.68): a heartbeat for each the server
+	# counts, louder as they grow pale, softer for whoever has it, and nothing
+	# for anybody else. None of it is the sound of being hurt.
+	var p = scene.fight.player
+	mark = sound.frame
+	for i in 5:
+		p.health = 60-i*5
+		p.giving = .24
+		p.beats += 1
+		idle(12)
+	check(since(mark).count("heart")==5,"a heartbeat for each (%d)" % since(mark).count("heart"))
+	check(not since(mark).has("hit") and not since(mark).has("glance"),"and no blow with it")
+	p.giving = 0
+	idle(30)
+	check(since(mark).count("heart")==5,"silent once they let go")
+	var giver := {"state":preload("res://player.gd").new()}
+	giver.state.health = 50
+	for mine in [true,false]:
+		sound.traveller(scene.hero,giver.state,false)
+		idle(1)
+		mark = sound.frame-1
+		giver.state.giving = .24
+		giver.state.for_me = mine
+		giver.state.beats += 1
+		sound.traveller(scene.hero,giver.state,false)
+		check(int(since(mark).has("heart"))==int(mine),"from somebody else it is heard by whoever has it" if mine else "and by nobody else")
+		giver.state.giving = 0
+	idle(4)
+
 	# An ember in the hand is silent, and so is the lighthouse, until something
 	# is being lit there (0.62).
 	mark = sound.frame

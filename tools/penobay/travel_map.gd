@@ -41,7 +41,7 @@ func dump():
 	for key in map.tiles:
 		var tile = map.tiles[key]
 		# Again, now that every neighbour is there: a shore looks across the edge.
-		map._build_tile_collision(tile)
+		Map.collide(tile,map.tiles)
 		kinds.append_array(tile.kinds)
 		for c in tile.loose:
 			circles.append_array([c.x,c.y,c.z])

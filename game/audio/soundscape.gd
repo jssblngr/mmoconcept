@@ -22,6 +22,7 @@ const MANIFEST := "res://audio/sounds.json"
 const Ground = preload("res://world/ground.gd")
 const Content = preload("res://content.gd")
 const Profile = preload("res://client/profile.gd")
+const Moves = preload("res://moves.gd")
 const Blows = preload("res://blows.gd")
 # Regions (data/names.json) with a sound of their own; the rest is open
 # country. Markers stand far apart in the Reach and the nearest one to a
@@ -91,6 +92,12 @@ const WEATHER := {
 	"ice_crack":[["ice_crack_1","ice_crack_2","ice_crack_3","ice_crack_4"],-14.0,2.0,"place"],
 	"ice_break":[["ice_break"],-13.0,0.0,"place"],
 }
+# A Healer giving their own Health (0.68, care.gd): a heartbeat for every so much
+# of it that goes, made by tools/heart_sound.py. They hear it themselves, louder
+# as they grow pale, and whoever they give to hears it softer. Nobody else does.
+const HEART := [["heart_1","heart_2"],-15.0,.35,"voice"]
+const HEARTS := [-5.0,3.0,-7.0]     # dB: in full health, near the end, and for the other
+const UNDER := .1                   # what is left of the ember’s hum beneath it, itself a slow, low beat
 const CLOSE := 700.0        # metres within which thunder cracks before it rolls
 # A lake's ice before it goes. The server's words start it (weather.gd GROANS and
 # CRACKS): only it knows. [seconds it goes on for, between one sound and the next]
@@ -102,6 +109,7 @@ const SNOWY := 2.0          # centimetres underfoot from which a step creaks
 static var force := false
 
 const Hum = preload("res://audio/hum.gd")
+const Wild = preload("res://wild.gd")
 var coast
 var map
 var library := {}
@@ -112,6 +120,9 @@ var flats: Array[AudioStreamPlayer] = []
 var beds := {}
 var care: Hum
 var warm_spot: Hum
+var afar: Hum               # a light that hums (wild.gd hums)
+var somebody: Hum            # a person humming to himself (murmurs.gd)
+var hums := [null,0.0]       # who, and for how much longer
 var volume_db := 0.0
 var muted := false
 var trace: Array = []
@@ -210,6 +221,16 @@ func start():
 		warm_spot.rises = 2.5
 		warm_spot.fades = 2.0
 		add_child(warm_spot)
+		afar = Hum.new()
+		afar.voice(library.care,5.0,.84,22.0)
+		afar.rises = 1.5
+		afar.fades = 1.5
+		add_child(afar)
+		somebody = Hum.new()
+		somebody.voice(library.care,9.0,1.35,14.0)
+		somebody.rises = .9
+		somebody.fades = .25
+		add_child(somebody)
 	for spot in SPOTS:
 		spot_clocks.append(rng.randf_range(spot.every[0]*.3,spot.every[1]))
 		spot_places.append(place_of(spot))
@@ -236,6 +257,8 @@ static func load_library() -> Dictionary:
 		if streams:
 			found[entry.id] = {"streams":streams,"volume_db":float(entry.volume_db),
 				"pitch":float(entry.pitch_semitones),"kind":entry.kind,"loop":entry.loop,"describe":entry.describe}
+	var hearts := HEART[0].map(func(n): return load("res://audio/%s.ogg" % n))
+	found["heart"] = {"streams":hearts,"volume_db":HEART[1],"pitch":HEART[2],"kind":HEART[3],"loop":false,"describe":"Made by tools/heart_sound.py."}
 	for id in WEATHER:
 		var made: Array = WEATHER[id]
 		var streams := []
@@ -250,7 +273,8 @@ static func load_library() -> Dictionary:
 
 # ------------------------------------------------------------ playback
 
-func play(id: String, where = null, gain_db := 0.0):
+# tone: how much higher or lower than recorded.
+func play(id: String, where = null, gain_db := 0.0, tone := 1.0):
 	trace.append([frame,id,where])
 	if force and OS.is_stdout_verbose():
 		print("sound ",frame," ",id," ",where)
@@ -270,7 +294,7 @@ func play(id: String, where = null, gain_db := 0.0):
 		player.global_position = where
 	player.stream = entry.streams[pick]
 	player.volume_db = entry.volume_db+gain_db
-	player.pitch_scale = pow(2.0,rng.randf_range(-entry.pitch,entry.pitch)/12.0)
+	player.pitch_scale = pow(2.0,rng.randf_range(-entry.pitch,entry.pitch)/12.0)*tone
 	player.play()
 
 func pick_player(pool: Array):
@@ -428,7 +452,7 @@ func baseline():
 
 func remember(actor, state):
 	walkers[actor.get_instance_id()] = {"phase":actor.phase,"cooldown":state.cooldown,"health":state.health,
-		"flash":state.flash,"mending":state.mending,"rise":0}
+		"flash":state.flash,"mending":state.mending,"rise":0,"giving":state.giving,"beats":state.beats}
 
 # Lines added to the message log since the last step. Solo play and the
 # server both report through fight.log_event, which keeps the last three
@@ -456,7 +480,7 @@ func _process(_dt: float):
 
 func place_listener():
 	if listener and coast.camera:
-		var focus: Vector3 = coast.hero.get_global_transform_interpolated().origin if coast.hero.is_inside_tree() else coast.hero.position
+		var focus: Vector3 = coast.centre_stage() if coast.hero.is_inside_tree() else coast.hero.position
 		listener.global_transform = Transform3D(coast.camera.global_transform.basis,focus+Vector3.UP*1.6)
 
 func observe(dt: float):
@@ -545,7 +569,7 @@ func creatures(f):
 				# and the creature cries out then. An arrow is there already.
 				var by: Dictionary = Blows.landing(coast,s)
 				if by:
-					blows.append({"in":by.wait,"at":meeting(by.from,s.point),"spot":spot,"cry":cry,"gain":0.0 if by.who==coast.hero else -4.0})
+					blows.append({"in":by.wait,"at":meeting(by.from,s.point),"spot":spot,"cry":cry,"gain":(0.0 if by.who==coast.hero else -4.0)+Moves.tone(by.who)[1],"tone":Moves.tone(by.who)[0]})
 					was.struck = frame
 					was.by = by.who
 					cry = ""
@@ -584,7 +608,12 @@ func traveller(actor, state, hero: bool):
 					var where: Vector2 = coast.motion.point if hero else actor.point
 					play("step_"+surface(where),spot,lerpf(-3.0,1.0,run)+(0.0 if hero else -6.0))
 		if state.cooldown>was.cooldown+.3:
-			swings.append({"actor":actor,"at":frame,"until":frame+3})
+			# What takes its time is heard on its way down, whatever it meets.
+			var lag: float = Moves.Weapons.lag(state.weapon)
+			if lag>0:
+				swings.append({"actor":actor,"at":frame,"until":frame+roundi((lag-.17)*60),"slow":true})
+			else:
+				swings.append({"actor":actor,"at":frame,"until":frame+3})
 		if state.flash>was.flash+.05:
 			play("hit",spot,-2.0)
 		if state.health<=0 and was.health>0:
@@ -599,6 +628,11 @@ func traveller(actor, state, hero: bool):
 	was.health = state.health
 	was.flash = state.flash
 	was.mending = state.mending
+	if state.giving>0 and (was.giving<=0 or state.beats!=was.beats) and settle<=0 and (hero or state.for_me):
+		var part := clampf(state.health/state.vitality,0,1)
+		play("heart",actor.global_position+Vector3.UP,lerpf(HEARTS[1],HEARTS[0],part)+(0.0 if hero else HEARTS[2]))
+	was.giving = state.giving
+	was.beats = state.beats
 
 static func crossed(before: float, after: float, landing: float) -> bool:
 	if after>=before:
@@ -616,7 +650,7 @@ func arrive(dt: float):
 	for blow in blows.duplicate():
 		blow.in -= dt
 		if blow.in<=0:
-			play("strike",blow.at,blow.gain)
+			play("strike",blow.at,blow.gain,blow.tone)
 			if blow.cry:
 				play(blow.cry,blow.spot)
 			blows.erase(blow)
@@ -632,12 +666,18 @@ func resolve(f):
 		if not is_instance_valid(actor):
 			swings.erase(swing)
 			continue
+		var loud: float = (0.0 if actor==coast.hero else -4.0)+Moves.tone(actor)[1]
+		if swing.has("slow"):
+			if frame>=swing.until:
+				play("swing",actor.global_position+Vector3.UP*1.1,loud,Moves.tone(actor)[0])
+				swings.erase(swing)
+			continue
 		var landed := false
 		for i in animals:
 			if animals[i].get("struck",-99)>=swing.at-(1 if actor==coast.hero else BEHIND) and is_same(animals[i].by,actor):
 				landed = true
 		if landed or frame>=swing.until:
-			play("swing" if landed else "miss",actor.global_position+Vector3.UP*1.1,0.0 if actor==coast.hero else -4.0)
+			play("swing" if landed else "miss",actor.global_position+Vector3.UP*1.1,loud,Moves.tone(actor)[0])
 			swings.erase(swing)
 	for bite in bites.duplicate():
 		if f.player.flash>bite.flash+.05:
@@ -709,6 +749,7 @@ func update_care(dt: float):
 	if not care:
 		return
 	var glowing = null
+	var part := 1.0
 	if coast.fight.player.mending>0:
 		glowing = coast.hero
 	else:
@@ -716,13 +757,35 @@ func update_care(dt: float):
 			if pair[1].mending>0 and coast.motion.point.distance_to(position_of(pair[0]))<14:
 				glowing = pair[0]
 				break
-	note("care",care.at(glowing.global_position+Vector3.UP*1.0 if glowing else null,1.0,dt),care)
+	if coast.fight.player.giving>0 or travellers().any(func(pair): return pair[1].giving>0 and pair[1].for_me):
+		part = UNDER
+	note("care",care.at(glowing.global_position+Vector3.UP*1.0 if glowing else null,part,dt),care)
 	# The warm spot in the lighthouse, for whoever is in the hall with it,
 	# while something is being lit there. A little lower, and barely.
 	var tower = coast.lighthouse_view
 	var heat: float = tower.being_lit() if tower else 0.0
 	var inside: bool = heat>0 and coast.in_the_hall(coast.motion.point,coast.motion.storey)
 	note("warm_spot",warm_spot.at(tower.spot_place() if inside else null,.45+.55*heat,dt),warm_spot)
+
+	note("afar",afar.at(humming(),1.0,dt),afar)
+	hums[1] = maxf(0.0,hums[1]-dt)
+	note("somebody",somebody.at(hums[0].global_position+Vector3.UP*.8 if hums[1]>0 and is_instance_valid(hums[0]) else null,1.0,dt),somebody)
+
+# The nearest light that hums, or null.
+func humming():
+	var found = null
+	var near := 16.0
+	for place in coast.creatures:
+		var s = coast.fight.actors[place]
+		if s.definition.get("hums",0.0)>0 and Wild.hums(s):
+			var d: float = coast.motion.point.distance_to(s.point)
+			if d<near:
+				near = d
+				found = coast.creatures[place].global_position+Vector3.UP
+	return found
+
+func hum_to_himself(who: Node3D,seconds: float):
+	hums = [who,seconds]
 
 func note(id: String,said: String,from: Node3D):
 	if said=="begins":

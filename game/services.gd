@@ -8,12 +8,19 @@ const Voices = preload("res://voices.gd")
 const Fishing = preload("res://making/fishing.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
+const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Named = preload("res://named.gd")
 const ROD_TOPIC := "May I borrow a rod?"
 const Archery = preload("res://archery.gd")
 const ARCHER := "fletcher"      # who lends the practice bow, to anybody
 const BOW_TOPIC := "May I borrow a bow?"
 const Toll = preload("res://toll.gd")
+const Haul = preload("res://haul.gd")
+const Content = preload("res://content.gd")
+const MAYOR := "chum"           # so they say
+const SENDER := "quay"          # Tarn, who sends newcomers to him
+const APPROVED := "approved"    # a mark on whoever has been, once Tarn has asked
 static var chance := RandomNumberGenerator.new()
 # Before a good's id, in what is said to Nib: every one of them, not just one.
 const ALL := "all "
@@ -22,36 +29,49 @@ const ASK_MAP := "Did you say something about a map?"
 static func glints(count: int) -> String:
 	return "1 glint" if count==1 else "%d glints" % count
 
-# Choosing to return to the font. Solo play and the server both come here;
-# a Healer's raise does not. Departing adds hidden debt (wardrobe.gd owe()).
+# Going to ground. Solo play and the server both come here; a Healer's raise
+# does not. What it costs is hidden, and told in words beforehand (earth.gd).
 static func depart(book):
 	var fight = book.fight
 	var motion = fight.motion
+	var day: float = motion.weather.day if motion.weather else 0.0
 	if motion.weather:
-		motion.weather.new_stars.light(motion.weather.day)
+		motion.weather.new_stars.light(day)
 	# And a Healer's ember goes dark (coal.gd).
 	var gone := Coal.put_out(book)
-	# The font nearest to where they fell (0.48), not always the first.
+	var from := Earth.nearest(book,motion.point)
 	motion.storey = 0
-	motion.point = motion.return_point(motion.point)
 	motion.crossed = false
+	motion.point = motion.resume(Earth.lap(from))
 	var prior = fight.player
 	fight.player = Encounter.Player.new()
 	fight.player.spirit = prior.spirit
 	fight.player.quiet = prior.quiet
+	fight.player.facing = from.at.direction_to(motion.point)
 	fight.care.release()
 	if fight.archery:
 		fight.archery.lower()
 	book.bind(fight)
 	fight.player.balance = fight.player.capacity
-	fight.player.health = 25
+	fight.player.health = Earth.DATA.health
 	fight.engaged = null
 	motion.velocity = Vector2.ZERO
-	fight.log_event("The font calls you home.")
+	book.earth.mud = Earth.DATA.mud
+	fight.log_event(Earth.WORDS.up)
 	if gone:
 		fight.log_event(gone)
-	if book.owe()>0:
-		fight.log_event(Wardrobe.Training.DEPARTURE.on_depart)
+	if Earth.owe(book,day)>0:
+		fight.log_event(Earth.WORDS.owed)
+
+# Once a second for whoever is on their feet: his statue under their hand, and
+# what they owe him wearing off. True when it is worth saving.
+static func grounded(book,seconds: float,busy: bool) -> bool:
+	if book.fight.player.health<=0:
+		return false
+	var line := Earth.touch(book,book.fight.motion.point,book.fight.motion.storey)
+	if line:
+		book.fight.log_event(line)
+	return Earth.wear(book,seconds,busy) or line!=""
 
 # A lake and whoever is out on it, once a second: what its ice says before it
 # goes, and when it does, the shore (motion.gd). Busy is in the middle of a fight,
@@ -99,7 +119,7 @@ static func recover(fight,tending: bool,following: bool,safe: bool,dt: float) ->
 static func greet(book,id: String,context:={}) -> Dictionary:
 	var person = Residents.PEOPLE[id]
 	var message: String = person.hello
-	if not allowed(book,id,context):
+	if not allowed(book,id,context) and not hidden(book,id):
 		message = Training.COURSES[id].lines.refuse
 	if id==Training.CHAMPION.resident:
 		message = encourage(book)
@@ -117,6 +137,12 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		message = Coal.DATA.sella.dark
 	if Coal.keeps(id) and Coal.hello(book):
 		message = Coal.hello(book)
+	# "See the mayor," says Tarn, and nothing else. What it was about nobody asks.
+	if id==MAYOR and SENDER in book.visits and id not in book.visits:
+		message = Content.hint("mayor_found")
+	elif id==SENDER and MAYOR in book.visits and APPROVED not in book.visits:
+		book.visits.append(APPROVED)
+		message = Content.hint("mayor_approved")
 	if id in Wardrobe.Training.COURSES:
 		var role = Wardrobe.Training.COURSES[id].role
 		if id=="spring" and book.profession=="Traveller":
@@ -127,6 +153,7 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = "I teach "+role+"s. Bram teaches everyone in the yard. Varn or Sella can help you choose a path."
 	if id==ARCHER:
 		fill_quiver(book)
+	var known: bool = id in book.visits
 	if id in book.visits:
 		# Guidance they still need is repeated as it stands. Otherwise a
 		# returning traveller hears something new (0.43, voices.gd).
@@ -138,12 +165,33 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = (missed if missed else "Welcome back.")+" "+message
 		else:
 			message = missed if missed else Voices.greeting(book,id,message,context,chance)
+		var brought := Moonlight.brought(book,id,context)
+		if brought:
+			message = brought
 	else:
 		book.visits.append(id)
 	var scolding := Moonlight.scolding(book,id,context)
+	if not scolding and message!=Content.hint("mayor_approved"):
+		var remark := Earth.remark(book,id,known)
+		if not remark and known:
+			remark = Named.remark(book,id)
+		if remark:
+			message = remark
 	if scolding:
 		message = scolding
-	return {"message":message,"offers":offers(book,id,context)+errands(book,id,context),"review":""}
+	else:
+		var reminded := Earth.reminder(book,id)
+		if reminded:
+			message = reminded+" "+message
+	var more := dearer(id,context)
+	if more>0:
+		message = Haul.PLAN.fort.dearer[0 if more==1 else 1]
+	return {"message":message,"offers":offers(book,id,context)+errands(book,id,context),"review":"","dearer":more}
+
+# What the fort asks on top while Barrow doesn't come (haul.gd). Nobody anywhere is paid
+# more because of it.
+static func dearer(id: String,context: Dictionary) -> int:
+	return context.coach.dearer if id==Haul.PLAN.fort.seller and context.get("coach") else 0
 
 static func errands(book,id: String,context: Dictionary) -> Array:
 	return Needs.offers(book,id,context.day) if context.has("day") else []
@@ -180,6 +228,8 @@ static func allowed(book,id: String,context:={}) -> bool:
 	if not course:
 		return true
 	var r: Dictionary = course.requires
+	if hidden(book,id):
+		return false
 	if r.has("company") and context.get("company",0)<r.company:
 		return false
 	if r.has("standing") and Training.standing(book.lessons,0)<r.standing:
@@ -189,6 +239,11 @@ static func allowed(book,id: String,context:={}) -> bool:
 	if r.has("trained_with") and Training.ranks_with(book.lessons,r.trained_with)<r.trained_ranks:
 		return false
 	return true
+
+# Somebody who teaches, and never lets on to a traveller who has not found that
+# out. Whatever a client asks them about it, they say nothing at all.
+static func hidden(book,id: String) -> bool:
+	return Training.COURSES.has(id) and Training.COURSES[id].requires.has("moonlit") and not Moonlight.been(book)
 
 # What a teacher says when asked how you are doing: their remark for the
 # ranks you have completed with them, and whether you need fresh materials
@@ -226,7 +281,7 @@ static func offers(book,id: String,context:={}) -> Array:
 	if book.charts_due(id):
 		return [["map",ASK_MAP]]
 	if id not in Wardrobe.Training.COURSES:
-		return Toll.offers(book,id)
+		return Toll.offers(book,id)+Named.offers(book,id)
 	var course = Wardrobe.Training.COURSES[id]
 	if not allowed(book,id,context):
 		return list
@@ -242,7 +297,7 @@ static func offers(book,id: String,context:={}) -> Array:
 			label = "Nothing more"
 		elif skill in book.materials:
 			label = "In ledger" if book.materials[skill]>book.level(skill) else "Renew materials"
-		list.append([skill,skill+"  ·  "+label])
+		list.append([skill,Training.title(skill)+"  ·  "+label])
 	if id=="master":
 		list.append(["hilt","Return the heavy hilt" if "weighted_hilt" in book.visits else "Borrow heavy hilt  ·  Costs more Balance"])
 	if list and course.role in ["",book.profession]:
@@ -297,6 +352,7 @@ static func hand_over(book,id: String) -> Array:
 static func answer(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
 	var result := reply(book,id,key,safe,context)
 	result.offers = offers(book,id,context)+errands(book,id,context)
+	result.dearer = dearer(id,context)
 	if result.erase("drill"):
 		result.offers = [["cover","Stand close and hold my swing"],["rush","Spend my last Balance attacking"]]
 	return result
@@ -310,12 +366,15 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 	var path: String = {varn.resident:"Fighter","care":"Healer"}.get(id,"")
 	if path and key=="pledge "+path:
 		if book.choose(path):
-			result.message = varn.welcome if path=="Fighter" else "White linen for you. Press into a hurt friend or practise on my hand. M mends you too. Both double the Health cost."
+			result.message = varn.welcome if path=="Fighter" else "White linen for you. Press into a hurt friend or practise on my hand. Your bar mends you too. Both at once double the Health cost. Then see Ena, by the green. She’ll tell you to breathe out. Do."
 			fight.log_event(varn.joined if path=="Fighter" else "You are a Healer.")
 		result.review = ""
 		return result
 	if id==Training.UNTRAINING.resident:
 		return unpick(book,key)
+	if Named.ours(key):
+		result.merge(Named.answer(book,id,key))
+		return result
 	book.reviewing = ""
 	result.review = ""
 	if Needs.is_ours(key) and context.has("day"):
@@ -378,6 +437,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			book.add("ember")
 		result.message = "Roots! I owe the beetles an apology. The Ember mantle is yours. Ula and I will cut other colours for you now."
 		result.selected = "ember"
+	elif key==Haul.PLAN.asked.question and Haul.PLAN.asked.has(id) and context.get("coach"):
+		result.message = Haul.words(Haul.asked(id,context.coach),context.coach.day)
 	elif person.topics.has(key):
 		result.message = Voices.topic(book,id,key,person.topics[key],chance)
 	elif path=="Fighter" and key=="drill" and book.profession=="Traveller" and book.practice>0:
@@ -396,6 +457,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.close = true
 		else:
 			result.message = "Stand by the ring, just east of me." if not safe else "Nothing here that needs a stitch."
+	elif hidden(book,id):
+		pass
 	elif id in Training.COURSES and not allowed(book,id,context):
 		result.message = Training.COURSES[id].lines.refuse
 	elif id in Training.COURSES and key=="progress" and Training.COURSES[id].role in ["",book.profession]:
@@ -441,14 +504,15 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.message = "I’ll need %d %s for that. Bring them and I’ll stitch it while you wait." % [Wardrobe.BAGS[key].needs[wants],Wardrobe.ITEMS[wants].title.to_lower()]
 	elif Wardrobe.ITEMS.has(key):
 		var item = Wardrobe.ITEMS[key]
-		if book.trade(id,key):
+		var more := dearer(id,context)
+		if book.trade(id,key,1,more):
 			result.selected = key
-			result.message = item.title+" is yours. Try it on in your satchel."
+			result.message = item.title+" is yours. Try it on in your satchel." if item.slot else Haul.PLAN.fort.sold
 		elif item.slot=="Mantle" and "pattern" not in book.visits:
 			result.message = "For the carriers only. Bring Vey the secret of Iri’s red wool first."
-		elif book.bag.has(key) or book.worn.values().has(key):
+		elif item.slot and (book.bag.has(key) or book.worn.values().has(key)):
 			result.message = "You already have one."
-		elif item.slot and book.glints>=Wardrobe.STOCK.get(id,{}).get(key,INF) and not book.room_for(key):
+		elif Wardrobe.STOCK.get(id,{}).has(key) and book.glints>=Wardrobe.STOCK[id][key]+more and not book.room_for(key):
 			result.message = "You’ve nowhere to put it. Make some room in your satchel first."
 		else:
 			result.message = "A few glints short, I’m afraid."

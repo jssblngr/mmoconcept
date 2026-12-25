@@ -56,6 +56,8 @@
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="54_r54"]
 [ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
 [ext_resource type="PackedScene" path="res://world/markers/target.tscn" id="target"]
+[ext_resource type="PackedScene" path="res://props/shrine/whole.tscn" id="55_r55"]
+[ext_resource type="PackedScene" uid="uid://dj1t61uv7cl8q" path="res://props/goods/chest.tscn" id="56_r56"]
 
 [node name="Tile" type="Node3D" unique_id=1090396558]
 script = ExtResource("1_r1")
@@ -471,6 +473,9 @@ walk_through = true
 
 [node name="SaltAndLantern" type="Node3D" parent="Props" unique_id=1958976022 instance=ExtResource("15_r15")]
 transform = Transform3D(1.59378, 0, -0.42705, 0, 1.65000, 0, 0.42705, 0, 1.59378, 130.00, 4.95, -138.00)
+
+[node name="SeaChest" type="Node3D" parent="Props" instance=ExtResource("56_r56")]
+transform = Transform3D(0.33992, 0, 1.04616, 0, 1.10000, 0, -1.04616, 0, 0.33992, 126.95, 4.96, -134.92)
 
 [node name="PicnicTable1" type="Node3D" parent="Props" unique_id=1780388459 instance=ExtResource("16_r16")]
 transform = Transform3D(0.96593, 0, -0.25882, 0, 1.00000, 0, 0.25882, 0, 0.96593, 141.00, 4.81, -127.00)
@@ -987,6 +992,9 @@ arms = Array[String](["sorrelmead 178 1", "south_beach 270 1", "tamarak 178 10"]
 [node name="EastLaneSign" type="Node3D" parent="Props" unique_id=219092712 instance=ExtResource("sign")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 134.00, 4.57, -109.00)
 arms = Array[String](["kilnside 338 0", "pebblewick 273 0", "tollboard 84 8"])
+
+[node name="EarthsShrinePebblewick" type="Node3D" parent="Props" unique_id=572476624 instance=ExtResource("55_r55")]
+transform = Transform3D(0.90631, 0, 0.42262, 0, 1.00000, 0, -0.42262, 0, 0.90631, 108.00, 4.18, -145.00)
 
 [node name="Markers" type="Node3D" parent="." unique_id=302013290]
 

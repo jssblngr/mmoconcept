@@ -7,13 +7,21 @@
 # outing   the same company at 20, 60, 150 and 400 ranks
 # edge     single fights at the edge of what they can do
 # hounds   four Holt hounds at 20 ranks, 48 times
+# never    the same, with a Healer who never gives of themselves
+# bold     they go on with half their Health, and not only with three quarters
 extends "res://tests/balance.gd"
 
 class Hearth extends "res://tests/party.gd":
-	const RESERVE := 45.5    # Spirit kept back for a raise
+	# Out of Spirit they go on with their own Health for somebody below this,
+	# as long as they have this much themselves: in a fight, and after it.
+	const FOR := [.45,.6]
+	const WHILE := [.35,.6]
 	var between := false     # nothing left to fight
+	var fit_at := .75        # they go on once everybody has so much of their Health
+	var linger := 0.0        # and not before so many seconds, when they walk on meanwhile
 	var helpless := 0.0      # seconds somebody was hurt and the Healer couldn't help
 	var idle := 0.0          # seconds of a fight in which the Healer mended nobody
+	var given := 0.0         # Health of their own that went
 	func bot(w,g,party: Array,foes: Array) -> bool:
 		if g.book.profession!="Healer" or g.fight.player.health<=0:
 			return super.bot(w,g,party,foes)
@@ -35,10 +43,14 @@ class Hearth extends "res://tests/party.gd":
 		if p.health<p.vitality*(.5 if not between else .8) and p.spirit>12 and not f.care.self_active and (patient==null or worst>.6):
 			request += 1
 			w.action(g,request,"mend","","on")
+		# The choice, as a player makes it: let go once the hand has, and press again.
+		var own: bool = gives and patient!=null and p.health>p.vitality*WHILE[int(between)] and (fallen or worst<FOR[int(between)])
 		var enough: bool = p.spirit>(Care.raise_cost(Care.depth(patient.fight.player))+1 if fallen else 1.0 if between or p.quiet>0 else minf(6.0,p.spirit_max*.1)) if patient else false
-		if patient and not fallen and not between and p.spirit<RESERVE and worst>.5:
-			enough = false      # keeps the rest for a raise
-		if patient and not enough:
+		if patient and own and not enough and (f.care.refused and not f.care.chosen and not f.care.free):
+			g.set_meta("patient",null)
+			w.steer(g,g.sequence+1,Vector2.ZERO,false)
+			return true
+		if patient and not enough and not own:
 			helpless += DT
 			patient = null
 		if not between and f.care.last_amount<=0:
@@ -92,6 +104,7 @@ class Hearth extends "res://tests/party.gd":
 			w.offer(g)
 
 	# One den, then mending until everyone is fit to go on. State carries over.
+	var holds := "Sword"     # what everybody strikes with
 	func den(party: Array,foe: Array,seed_: int,states: Array,patience: float) -> Dictionary:
 		var kind := ""
 		for k in Encounter.KINDS:
@@ -117,6 +130,7 @@ class Hearth extends "res://tests/party.gd":
 				g.book.lessons[skill] = Training.threshold(int(party[i][1][skill]))
 				g.book.practice += g.book.lessons[skill]
 			g.set_meta("initial",g.book.practice)
+			g.book.blade = holds
 			g.book.apply_training()
 			var p = g.fight.player
 			p.health = p.vitality
@@ -132,6 +146,7 @@ class Hearth extends "res://tests/party.gd":
 		var fell := 0
 		var lost := false
 		var fought := 0.0
+		var after := []          # what each had left when the last creature fell
 		between = false
 		var hold_on := 150*60
 		while t<hold_on:
@@ -144,23 +159,28 @@ class Hearth extends "res://tests/party.gd":
 				if not between:
 					between = true
 					fought = t*DT
+					after = people.map(func(g): return g.fight.player.health/g.fight.player.vitality)
 					hold_on = t+int(patience*60)
-				if here.all(func(g): return g.fight.player.health>=g.fight.player.vitality*.75):
+				if here.all(func(g): return g.fight.player.health>=g.fight.player.vitality*fit_at) and t*DT-fought>=linger:
 					break
 			for g in here:
 				g.set_meta("was",g.fight.player.health)
 				bot(w,g,people,foes)
+			var had := here.map(func(g): return g.fight.player.health if g.fight.care.giving else 0.0)
 			if between:
 				quietly(w,here)
 			else:
 				w.step()
+			for i in here.size():
+				if had[i]>0 and here[i].fight.player.giving>0:
+					given += maxf(0,had[i]-here[i].fight.player.health)
 			for g in here:
 				if g.get_meta("was")>0 and g.fight.player.health<=0:
 					fell += 1
 			t += 1
 		var alive := people.filter(func(g): return not g.has_meta("gone") and g.fight.player.health>0)
-		var fit: bool = alive.size()==people.size() and people.all(func(g): return g.fight.player.health>=g.fight.player.vitality*.74)
-		return {"seconds":t*DT,"fought":fought if between else t*DT,"home":not lost and alive.size()==people.size(),"fit":fit,"fell":fell,
+		var fit: bool = alive.size()==people.size() and people.all(func(g): return g.fight.player.health>=g.fight.player.vitality*(fit_at-.01))
+		return {"seconds":t*DT,"fought":fought if between else t*DT,"home":not lost and alive.size()==people.size(),"fit":fit,"fell":fell,"after":after,
 			"learned":people.map(func(g): return g.book.practice-g.get_meta("initial")),
 			"states":people.map(func(g): return [g.fight.player.health/g.fight.player.vitality,g.fight.player.spirit,g.fight.player.spirit_max,g.fight.player.spirit_rate])}
 
@@ -171,13 +191,37 @@ func _initialize():
 		quit(2)
 		return
 	hearth.mend_below = .92
+	# "never": they rest instead of giving their own Health.
+	hearth.gives = "never" not in OS.get_cmdline_user_args()
+	if "bold" in OS.get_cmdline_user_args():
+		hearth.fit_at = .5
 	for word in OS.get_cmdline_user_args():
 		if word in ["evening","outing","edge","hounds"]:
 			call(word)
 	quit(0)
 
+# How a Healer spends ranks: Kindling first, then a little of everything.
 func healer(total: int) -> Dictionary:
-	return spread("Healer","even",total) if total else {}
+	if total<=4:
+		return {"Kindling":total} if total else {}
+	var ranks := {"Fitness":mini(7,total/5)}
+	var core := {"Kindling":1.5,"Endurance":1.0,"Mending":1.1,"Solace":.4}
+	if total>=30:
+		core.merge({"Stewardship":.7,"Raising":.8})
+	if total>=100:
+		core.erase("Raising")
+		ranks.Raising = 10
+	if total>=150:
+		core.Wellspring = .3
+	var left := total
+	for skill in ranks:
+		left -= ranks[skill]
+	var sum := 0.0
+	for skill in core:
+		sum += core[skill]
+	for skill in core:
+		ranks[skill] = roundi(left*core[skill]/sum)
+	return ranks
 
 func fighter(total: int) -> Dictionary:
 	return spread("Fighter","even",total) if total else {}
@@ -189,6 +233,7 @@ func chain(members: Array,foe: Array,away: float,dens: int,seed_: int) -> Dictio
 	var out := {"seconds":0.0,"learned":[0,0,0],"wait":0.0,"fell":0,"homes":0}
 	hearth.helpless = 0
 	hearth.idle = 0
+	hearth.given = 0
 	var trip := 2*away/PACE+20
 	for i in dens:
 		var r := hearth.den(members,foe,seed_*100+i,states,minf(trip,240))
@@ -207,18 +252,19 @@ func chain(members: Array,foe: Array,away: float,dens: int,seed_: int) -> Dictio
 		out.seconds += WALK
 	out.helpless = hearth.helpless
 	out.idle = hearth.idle
+	out.given = hearth.given
 	return out
 
 func rate(members: Array,foe: Array,away: float,dens: int,seeds: int) -> Dictionary:
-	var out := {"F":0.0,"H":0.0,"wait":0.0,"fell":0.0,"homes":0.0,"helpless":0.0,"idle":0.0,"seconds":0.0}
+	var out := {"F":0.0,"H":0.0,"wait":0.0,"fell":0.0,"homes":0.0,"helpless":0.0,"idle":0.0,"given":0.0,"seconds":0.0}
 	for s in seeds:
 		var c := chain(members,foe,away,dens,s+1)
 		out.F += (c.learned[0]+c.learned[1])/2.0
 		out.H += c.learned[2]
-		for k in ["wait","fell","homes","helpless","idle","seconds"]:
+		for k in ["wait","fell","homes","helpless","idle","given","seconds"]:
 			out[k] += c[k]
 	var n := float(dens*seeds)
-	return {"F":out.F*3600/out.seconds,"H":out.H*3600/out.seconds,"wait":out.wait/n,"fell":out.fell/n,"homes":out.homes/n,"helpless":out.helpless/n,"idle":out.idle/n,"each":out.seconds/n}
+	return {"F":out.F*3600/out.seconds,"H":out.H*3600/out.seconds,"wait":out.wait/n,"fell":out.fell/n,"homes":out.homes/n,"helpless":out.helpless/n,"idle":out.idle/n,"given":out.given/n,"each":out.seconds/n}
 
 # What there is within reach of the font, how many at once and how far away.
 const HUNTS := [["mill_rat",3,120.0],["shingle_crab",3,660.0],["reed_stoat",2,460.0],["bristleback",2,540.0],["dusk_stoat",3,790.0],["pale_bristleback",2,860.0],["holt_hound",2,1100.0]]
@@ -248,7 +294,7 @@ func evening():
 			if r.all>best.all:
 				best = r
 				best.where = foe[0]
-		print("%3.0f min  Fighters %d ranks, Healer %d, %s: a Fighter learns %d an hour, the Healer %d (%d%%). A den takes %.0f s, of it %.0f waiting; helpless %.0f s, hands idle in the fight %.0f s. Falls %.1f, to the well %.1f" % [i*24,fighters(f),healers(h),best.where,best.F,best.H,roundi(100*best.H/maxf(1,best.F)),best.each,best.wait,best.helpless,best.idle,best.fell,best.homes])
+		print("%3.0f min  Fighters %d ranks, Healer %d, %s: a Fighter learns %d an hour, the Healer %d (%d%%). A den takes %.0f s, of it %.0f waiting; helpless %.0f s, hands idle in the fight %.0f s, gives %.0f of their own. Falls %.1f, to the well %.1f" % [i*24,fighters(f),healers(h),best.where,best.F,best.H,roundi(100*best.H/maxf(1,best.F)),best.each,best.wait,best.helpless,best.idle,best.given,best.fell,best.homes])
 		f += best.F*step
 		h += best.H*step
 	print("After two hours: Fighters %d ranks, Healer %d (%d and %d experience)" % [fighters(f),healers(h),f,h])
@@ -270,7 +316,7 @@ func outing():
 	for row in [[20,"bristleback",2],[60,"holt_hound",3],[150,"black_bristleback",3],[400,"gloam_hound",3]]:
 		var members := [["Fighter",fighter(row[0])],["Fighter",fighter(row[0])],["Healer",healer(row[0])]]
 		var r := rate(members,[row[1],row[2]],700.0,4,3)
-		print("%d ranks, %s × %d: a Fighter learns %d an hour, the Healer %d (%d%%). A den takes %.0f s, of it %.0f waiting; helpless %.0f s. Falls %.2f, to the well %.2f" % [row[0],row[1],row[2],r.F,r.H,roundi(100*r.H/maxf(1,r.F)),r.each,r.wait,r.helpless,r.fell,r.homes])
+		print("%d ranks, %s × %d: a Fighter learns %d an hour, the Healer %d (%d%%). A den takes %.0f s, of it %.0f waiting; helpless %.0f s, gives %.0f of their own. Falls %.2f, to the well %.2f" % [row[0],row[1],row[2],r.F,r.H,roundi(100*r.H/maxf(1,r.F)),r.each,r.wait,r.helpless,r.given,r.fell,r.homes])
 
 func edge():
 	for row in [[20,"holt_hound",4],[60,"black_bristleback",3],[150,"gloam_hound",3],[400,"lichen_mossback",3]]:

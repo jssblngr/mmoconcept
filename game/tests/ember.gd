@@ -490,6 +490,7 @@ func saves():
 	# Half way through the old trial: the spring had answered.
 	var old := kept.duplicate(true)
 	old.version = 16
+	preload("res://tests/places.gd").before_neck(old)
 	old.erase("coal")
 	old.visits = ["care",Coal.CALLED]
 	var g = w.people.Mara
@@ -511,6 +512,7 @@ func saves():
 	# Healers keep everything.
 	var healer := kept.duplicate(true)
 	healer.version = 16
+	preload("res://tests/places.gd").before_neck(healer)
 	healer.erase("coal")
 	healer.profession = "Healer"
 	healer.stone = true
@@ -726,7 +728,7 @@ func solo():
 	scene.motion.storey = 0
 	scene.clock.hour = 1.0
 	scene.fight.player.health = 0
-	scene.interact()
+	scene.go_to_ground()
 	check(scene.book.dark and scene.fight.player.health>0,"solo: departing puts it out")
 	scene.hold_out(true)
 	check(scene.hero.ember_heat==0.0 and scene.hero.holding_stone(),"solo: and it is a coal in the hand")

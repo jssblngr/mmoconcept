@@ -61,7 +61,7 @@ A **work** is a thing in the world that anyone near can see and several people c
 ### The wire
 
 - Client to server: the existing request, `verb = "work"`, `id` = the work, `key` = `begin`, `press` or `leave`. Nothing else, and no positions, results or timings from the client.
-- Server to client: one new message, `S_WORK`, ten times a second to anyone with a work within sight: the tick, `shown()` for each work near and `mine()` for their own. **The snapshot layout doesn't change.** Together with the snapshot it must stay under one network fragment in a busy place, so a work stays under 200 bytes.
+- Server to client: one new message, `S_WORK`, ten times a second to anyone with a work within sight: the tick, `shown()` for each work near and `mine()` for their own. **The snapshot layout doesn't change.** It travels in a datagram of its own and must fit one in a busy place (`Protocol.DATAGRAM`), so a work stays under 200 bytes.
 - A moment that needs an answer stays open for at least 1.0 s on the server, plus the person's measured delay up to 0.25 s.
 - Works end cleanly when someone walks off, is attacked, falls, disconnects or the server restarts.
 
@@ -105,6 +105,8 @@ Every package, before it reports:
    - **careless**, who answers late and too hard;
    - **hammering**, who presses and pulls flat out;
    - **middling**, who stands in for a person's first evening: the right idea, but half a second slow, somewhat off in aim, and surprised now and then.
+
+   *Since the creator's first play on 25 December this holds only where a thing is meant to test skill. Gathering and materials must be easy to do many times over: everybody who takes part gets there, and paying attention is only quicker ([decision](../decisions.md#25-december--making-things-simpler)).*
 
    Careful must do at least **1.5 times** as well as careless or hammering, and lose no more than a tenth of that at 150 ms delay. Middling must succeed more often than not at the first and easiest thing the activity offers, and whenever it fails the screen must have said why. Where it falls short, reward the right idea rather than making everything softer. Report the measured numbers.
 3. **A film** of a whole round in the running game, at a player's distance ([films](hands.md#films)), watched before reporting. And **real pictures** at play zoom of every state a person has to read, looked at before reporting, and kept under `docs/art/making/`, a few at most.

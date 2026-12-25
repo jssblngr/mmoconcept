@@ -70,10 +70,10 @@ func run():
 	print("Teacher failures ",failures)
 	quit(1 if failures else 0)
 
-# Fourteen teachers, each a resident with a marker, at least four hidden.
+# Fifteen teachers, each a resident with a marker, at least four hidden.
 func roster():
 	var courses: Dictionary = Training.COURSES
-	check(courses.size()==13 and Residents.PEOPLE.has(Training.UNTRAINING.resident),"thirteen teachers and the unteacher (%d)" % courses.size())
+	check(courses.size()==14 and Residents.PEOPLE.has(Training.UNTRAINING.resident),"fourteen teachers and the unteacher (%d)" % courses.size())
 	var hidden := 0
 	for id in courses:
 		check(Residents.ON_TILES.has(id),"%s stands on a tile" % id)
@@ -321,7 +321,7 @@ func healing():
 	by.fight.motion.point = Places.OPEN+Vector2(.82,1.4)
 	p.fight.player.health = 50
 	by.fight.player.health = 50
-	for i in 90:
+	for i in 200:
 		heal.steer(h,i+1,Vector2.RIGHT,true)
 		heal.step()
 	check(p.fight.player.health>55 and by.fight.player.health>50.5 and by.fight.player.health<p.fight.player.health,"Circle shares healing with someone beside the patient")
@@ -463,13 +463,13 @@ func evaded(book: Book,s) -> int:
 # Blends: Wellspring and Tidewalking add shares of other skills, in
 # different proportions from Ena's and Tovin's.
 func blends():
-	var ena := trained("Healer",{"Spirit":5,"Flow":4})
+	var ena := trained("Healer",{"Kindling":5})
 	var tovin := trained("Healer",{"Stewardship":8})
 	var oda := trained("Healer",{"Wellspring":8})
-	check(oda.fight.player.spirit_max>100 and oda.fight.player.spirit_rate>4,"Wellspring deepens and quickens Spirit")
+	check(oda.fight.player.spirit_max>100 and oda.fight.player.spirit_rate>Training.SPIRIT.returns,"Wellspring deepens and quickens Spirit")
 	check(oda.fight.player.raise_depth>tovin.fight.player.raise_depth,"and reaches a little deeper")
-	check(oda.fight.player.spirit_rate>tovin.fight.player.spirit_rate and oda.fight.player.ally_speed<tovin.fight.player.ally_speed,"more Flow than Stewardship, no Mending")
-	check(ena.fight.player.spirit_max!=oda.fight.player.spirit_max,"overlapping but different")
+	check(oda.fight.player.spirit_rate>tovin.fight.player.spirit_rate and oda.fight.player.ally_rate<tovin.fight.player.ally_rate,"more Flow than Stewardship, no Mending")
+	check(ena.fight.player.spirit_max==100 and ena.fight.player.spirit_rate>oda.fight.player.spirit_rate and ena.fight.player.ally_rate>oda.fight.player.ally_rate,"Kindling: Spirit sooner and kinder hands, and no deeper")
 	var walker := trained("Fighter",{"Tidewalking":4})
 	var plain := trained("Fighter",{})
 	check(walker.fight.player.recovery>plain.fight.player.recovery and walker.fight.player.regen>0 and walker.fight.player.vitality>plain.fight.player.vitality,"Tidewalking: footing, renewal, a little Health")
@@ -484,7 +484,7 @@ func blends():
 # healing weighs about half, and nobody is starved or runs on for ever.
 func standing():
 	var spread := {}
-	for skill in ["Spirit","Flow","Mending","Solace","Stewardship","Reach","Surge","Circle","Raising","Wellspring"]:
+	for skill in ["Kindling","Mending","Solace","Stewardship","Reach","Surge","Circle","Raising","Wellspring"]:
 		spread[skill] = Training.threshold(5)
 	var at := Training.standing(spread,0)
 	var blows := {}

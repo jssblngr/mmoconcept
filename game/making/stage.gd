@@ -97,6 +97,9 @@ func pressed():
 	if at_it and views.has(about):
 		views[about][0].pressed()
 
+func steer(heading: Vector2,offset: Vector2) -> Vector2:
+	return views[about][0].steer(heading,offset) if at_it and views.has(about) else heading
+
 func advance(dt: float):
 	if tick<0:
 		return

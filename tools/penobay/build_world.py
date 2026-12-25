@@ -136,7 +136,10 @@ ALL_ROADS = [
     (HIVE_PATH,1.7),
     (LIGHT_PATH,1.6),
     (ROAD_NORTH, 4.5),
-    (ROAD_EAST, 5.0),
+    # Everything the fort eats comes ashore at Pebblewick and goes up this one
+    # by cart, so it is the widest there is once it leaves the village.
+    (ROAD_EAST[:3], 5.0),
+    (ROAD_EAST[2:], 6.5),
     (ROAD_SOUTH, 4.5),
     (TRAIL_NORTH_BEACH, 3.8),
     (TRAIL_SOUTH_BEACH, 3.8),
@@ -328,6 +331,16 @@ def populate_world(builders, land):
     prop("res://props/buildings/shrine_gazebo.tscn", 1451.0, 3944.0, -30, 1.45, "MoonstoneShrine")
     marker("resident", 1448.0, 3941.5, "Ena",   0, {"resident": "spring"})
     marker("resident", 1454.5, 3942.0, "Tovin", 0, {"resident": "hospice"})
+
+    # Hodge, who sweeps the one in the wood.
+    prop("res://props/buildings/cabin_log.tscn", 2662.5, 1709.5, 30, 1.35, "HodgesHut")
+    prop("res://props/village/stool.tscn", 2655.6, 1698.4, 40, 1.2, "HodgesChair")
+    marker("resident", 2654.6, 1696.4, "Hodge", 0, {"resident": "hermit"})
+    # The Earth's shrines (tools/earth_shrine.py). The game knows where they are
+    # from data/earth.json: move one there too.
+    for e, n, name in [(1452, 3985, "EarthsShrinePebblewick"), (2650, 1700, "EarthsShrineWood"), (4597, 3865, "EarthsShrineToll"),
+                       (4341, 1790, "EarthsShrineTamarak"), (3830, 6700, "EarthsShrineCedarhearth")]:
+        prop("res://props/shrine/%s.tscn" % ("broken" if "Cedar" in name else "whole"), e, n, 25, 1.0, name, y=land.elevation(e, n)-.08)
     marker("resident", 1451.5, 3949.5, "Maud",  0, {"resident": "bonesetter"})
 
     # Two planted crescents frame the Font, leaving the cardinal paths
@@ -842,6 +855,19 @@ def write_roads():
         lines[names[id(line)]] = path
     out = {k:[[round(float(x),1),round(float(n),1)] for x,n in v] for k,v in lines.items()}
     (ROOT/"game"/"tests"/"roads.json").write_text(json.dumps(out,indent=None,separators=(",",":"))+"\n")
+    supply_road()
+
+
+def supply_road():
+    """The way of whoever hauls the fort's supplies (game/haul.gd): from the foot
+    of the pier, round the north of the square and along the East Road.
+    tests/haul.gd draws his cart along it."""
+    ring = [(1440+20*math.cos(math.radians(a)),3936+20*math.sin(math.radians(a))) for a in range(170,30,-20)]
+    line = [(1338,3928),(1370,3928),(1396,3933),(1416,3935)]+ring+[(1457,3947),(1467,3953),(1483,3955)]+list(ROAD_EAST)
+    # In the fort's yard past the barrels and the well, to Oswin and his stall.
+    line = [p for p in line if p[0]<=5472]+[(5479,4180.5),(5485,4185),(5496,4186.5),(5505,4186.5)]
+    text = json.dumps([[round(float(x),1),round(float(n),1)] for x,n in line],separators=(",",":"))
+    (ROOT/"game"/"data"/"supply_road.json").write_text(text+"\n")
 
 
 def add_wildlife(builders, land):
@@ -896,7 +922,9 @@ def add_wildlife(builders, land):
     trail("SouthLane", ROAD_SOUTH, [
         (182,-5,hare),(390,-3,stoats),(585,1,nest),(765,-2,reeds),(935,2,web),
         (1090,0,hunt),(1245,-2,runner),(1395,1,dark),(1515,2,pair)])
-    trail("EastLane", ROAD_EAST, [(312,-3,stoats),(485,2,nest),(625,-1,reeds),(815,1,hunt)])
+    # Beside the supply road, not on it: carts go by all day.
+    trail("EastLane", ROAD_EAST, [(312,34,stoats),(485,30,nest),(625,30,reeds),(815,34,hunt)])
+    den("Wild10_20",2065,3985,*nest)              # rolled below until those moved nearer
     # The lane up to the hive is for travellers of about a hundred ranks.
     trail("NorthOrchard", ROAD_NORTH_FARM_SPUR, [(135,2,stoats),(356,-1,nest),(575,2,reeds),(815,0,("redjaw","redjaw_worker",2))])
     trail("SouthOrchard", ROAD_SOUTH_FARM_SPUR, [(148,-2,nest),(340,2,reeds),(561,0,hunt)])

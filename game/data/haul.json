@@ -1,0 +1,236 @@
+{
+	"about": "The carrier's day and his words (haul.gd, coach.gd). One way along supply_road.json a day of the world: out from the pier to Fort Rostock on even days, back on odd ones, and he sleeps where he ends up. leaves is the hour he sets out, pace metres a second. Each stop is the place on his road nearest to near, for so many real seconds. passengers is the fewest and the most who get on in a day, odd the one that is counted by itself, and what it is called afterwards: both are the same all day, in everything anybody says. teaches: the experience a Healer has for raising him, the same for every Healer, once a day of the world each. fort: who sells there, the most glints anything of theirs goes up by, one a day, while Barrow lies on the road, and what they say of it. says: what he mutters, eighty letters at most. meets: who he talks to at a stop on the way out, in turn. asked: what the people along the road say when somebody asks whether he's been by. {Aboard} and {aboard} are how many passengers in words, {fewer} is three less, {odd} and {thing} the odd one.",
+	"leaves": 6.5,
+	"pace": 1.3,
+	"stops": {
+		"warden": {
+			"near": [
+				2256,
+				3906
+			],
+			"seconds": 40
+		},
+		"halfway": {
+			"near": [
+				3767,
+				3866
+			],
+			"seconds": 300
+		},
+		"tollkeeper": {
+			"near": [
+				4646,
+				3850
+			],
+			"seconds": 90
+		}
+	},
+	"teaches": 40,
+	"passengers": [
+		28,
+		34
+	],
+	"odd": [
+		[
+			"a ham",
+			"ham"
+		],
+		[
+			"an anchor",
+			"anchor"
+		],
+		[
+			"a cheese",
+			"cheese"
+		],
+		[
+			"a very long ladder",
+			"ladder"
+		],
+		[
+			"a goose, who paid",
+			"goose"
+		],
+		[
+			"a bell",
+			"bell"
+		],
+		[
+			"somebody’s hat",
+			"hat"
+		]
+	],
+	"fort": {"seller": "quartermaster", "most": 6, "dearer": ["It’s a bit more today. There’s a bit less of it.", "More again. I’ve been counting the same four things since breakfast."], "sold": "One bandage. I’ll write down that it left on purpose."},
+	"says": {
+		"off": [
+			"Everybody on? Good. Nobody says no.",
+			"Next stop, the bridge. Do not get up.",
+			"{Aboard}. And {odd}."
+		],
+		"back": [
+			"Nobody getting on? No. Mind the step, then.",
+			"Home again. Mostly me."
+		],
+		"full": [
+			"That was a bump. I am sorry. That was the road.",
+			"On the left, a tree. On the right, another one.",
+			"Hush. Some of them are asleep.",
+			"You at the back. The pickles. Settle down.",
+			"Do not lean out.",
+			"We are nearly there. We are always nearly there.",
+			"It is a coach. It has wheels, and somebody in front.",
+			"Nobody is complaining. They are a very good lot today."
+		],
+		"empty": [
+			"Nobody today. They must like it there.",
+			"It is very quiet. I do not care for it.",
+			"Full one way. Empty the other. I think about that.",
+			"I keep their places."
+		],
+		"wet": [
+			"Hoods up, everybody.",
+			"Blankets round you. You are blankets. Well done."
+		],
+		"dark": [
+			"I will go slowly now. I always go slowly."
+		],
+		"block": [
+			"Mind the coach, please.",
+			"You are in the road. So are we.",
+			"We will wait. They do not mind."
+		],
+		"bitten": [
+			"Stay in your seats!",
+			"Not them! Here! Me!"
+		],
+		"raised": [
+			"Is everybody all right? … Not me. Them.",
+			"Who was driving?",
+			"I saw the ground. I was against it."
+		],
+		"late": [
+			"Is it tomorrow? There are {aboard} of them, and nobody woke me.",
+			"I closed my eyes at the bend. They let me sleep. Very considerate."
+		],
+		"thanks": "You ride free now. Mind the barrel."
+	},
+	"meets": {
+		"chum": [
+			[
+				[
+					"chum",
+					"By order of the mayor, that cart may leave."
+				],
+				[
+					"carrier",
+					"It is a coach."
+				],
+				[
+					"chum",
+					"By order of the mayor, it’s a coach."
+				],
+				[
+					"carrier",
+					"He is a good mayor."
+				]
+			]
+		],
+		"warden": [
+			[
+				[
+					"warden",
+					"Anything on the road?"
+				],
+				[
+					"carrier",
+					"Us."
+				]
+			]
+		],
+		"halfway": [
+			[
+				[
+					"halfway",
+					"Tea, love? And for them?"
+				],
+				[
+					"carrier",
+					"They are fine. The {thing} would like one."
+				]
+			]
+		],
+		"tollkeeper": [
+			[
+				[
+					"tollkeeper",
+					"How many?"
+				],
+				[
+					"carrier",
+					"{Aboard}. And {odd}."
+				],
+				[
+					"tollkeeper",
+					"Goods go free."
+				],
+				[
+					"carrier",
+					"He says that in front of them."
+				]
+			]
+		],
+		"quartermaster": [
+			[
+				[
+					"quartermaster",
+					"{Aboard} on my list. I count {fewer}."
+				],
+				[
+					"carrier",
+					"{Aboard} got on. Three got off at Mab’s."
+				],
+				[
+					"quartermaster",
+					"They what?"
+				],
+				[
+					"carrier",
+					"I do not ask why. People have their reasons."
+				]
+			],
+			[
+				[
+					"quartermaster",
+					"Where’s the salt pork?"
+				],
+				[
+					"carrier",
+					"He wanted to sit by himself."
+				]
+			]
+		]
+	},
+	"asked": {
+		"question": "Has the coach been by?",
+		"chum": [
+			"He’s off. By order of me. I waved.",
+			"Still here. He’s seating somebody."
+		],
+		"warden": [
+			"He went by. Wheels and all. He asked me to keep my voice down.",
+			"No wheels today. I’ve written it down."
+		],
+		"halfway": [
+			"He’s had his tea. So has the {thing}. He’ll be {on} of here.",
+			"That’s his cup, going cold. He’d never walk past a cup. So he’s not got this far."
+		],
+		"tollkeeper": [
+			"He came through. He is on the far side.",
+			"Nobody has told me how many. I do not like it."
+		],
+		"sergeant": [
+			"He’s in. Mind the coach. Cart. Mind the cart.",
+			"No coach yet. And I’ve just heard myself say coach."
+		]
+	}
+}

@@ -536,7 +536,7 @@ A player list already existed under **O**. It opened over the satchel and hid pa
 
 | Choice | Why | Where to change it |
 | --- | --- | --- |
-| 8, 14 and 20 spaces; five of a good to a space | The limit is met after about 130 creatures near town. [Worked out below](#how-soon-the-satchel-fills). | [items.json](data-files.md) |
+| 8, 14 and 20 spaces; five of a good to a space (ten [since 0.73](#25-december--the-sea-chest)) | The limit is met after about 130 creatures near town. [Worked out below](#how-soon-the-satchel-fills). | [items.json](data-files.md) |
 | Canvas pack 6 glints; hide pack 12 and 4 hound hides, both from Tarn | The first is about 25 creatures near town. The second gives a reason to face the Holt. | items.json |
 | The torch hangs at the belt and takes no space | A full satchel must never keep it in your hand | `spaces_for()` in wardrobe.gd |
 | A bag replaces the last one | One decision at a time, no bags within bags | code |
@@ -564,7 +564,7 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 
 ### Proposals, not built
 
-- **A chest at home**, or in the tavern, for clothing you aren't using. It would let the satchel stay small.
+- **A chest at home**, or in the tavern, for clothing you aren't using. It would let the satchel stay small. *[Built in 0.73](#25-december--the-sea-chest), for goods as well.*
 - **The largest bag from Tamarak's leatherworkers**, so that it is found rather than bought in town.
 - **Refusing a share, and ignoring someone.** Not needed among invited friends. Needed before strangers play.
 - **Looking at another traveler**, to admire their clothes at close range.
@@ -1071,6 +1071,69 @@ So time and arrows are the whole price of the bow, and both of the hardest wins 
 - **What comes with it.** A strong friend's share of practice from these four now reaches only companions within about 10 levels of 24 or 25, so newcomers learn nothing from standing by.
 - **The timber road round the toll is by design.** From Saint Jonn's Bridge by Cedarhearth and the logging camp to the fort, about 20 minutes on foot against 11. Don't close it.
 
+## 24 December · Chum, Tibb and Tolliver
+
+**Creator direction.**
+- **Chum** "needs to be the most generic human man in existence." "He's a lout, dirty, unkept, lazy. He claims his father was some kind of royalty on the mainland, but never elaborates. He spends his days fishing and doing not much else. No one is sure why he has such a big house, or why Sella is so kind to him."
+- **"Pebblewick doesn't have a mayor."** "So the idea that Chum is the mayor is a tongue-in-cheek joke to everyone. Chum plays along, and may make some mayoral proclamations while fishing by himself."
+- **"Any early game quests may send you to see the mayor, with no details.** Maybe someone who greets you after coming off the boat."
+- **No weekdays,** and no scripted moment: "Maybe he declares it a fishing holiday and then returns to his fishing?" "Shouldn't be a scripted event though where he says it immediately after Tarn."
+- **Tolliver** is "an imposing Knott taking the tolls". Chum's Toll is "a compounded joke that the tolls they collect go to the fake mayor... which of course they don't."
+
+**How it was built,** open to change.
+- **He sits where you land.** A newcomer who is told to find the mayor has just walked past him.
+- **Tarn comes to meet you** if he is anywhere about the pier, and says it once. In the evening he is in the tavern, and nobody does. He says it again when you first speak to him.
+- **Four things nobody will answer:** the father, the house, Sella's kindness and the toll. People have theories, and they don't agree. [The lore](lore.md) has them.
+- **There is no reward.** "Approved" is all you get, and Tarn asks about it once.
+- **He looks round at whoever stands beside him,** and stays sitting. He has a bite now and then and does nothing about it.
+
+## 24 December · The supply road
+
+**Creator direction.** "The road between Fort Rostock and Pebblewick should be clear and well travelled, maybe larger. That's how supplies get to the fort from the sea."
+
+**What was wrong.** The road was 10 m wide, but it wasn't clear. It had been given its bends after the camps along it were placed, and ran straight through three of them: a log cabin and a market stall before the toll, a picnic table and a fence at the halfway house, and the walls of a ruin before the fort. The gateway at the toll was 1.6 m wide. Four dens lay in the middle of the road.
+
+**What was done,** open to change.
+- **13 m wide** from the edge of Pebblewick to the fort. The north and south roads stay at 8 to 9 m, so this is plainly the main one. Inside the village it keeps its width.
+- **It runs past those three places, not through them.** The road bends a little further south at the halfway house, and the ruin now stands beside it. No tent, wall, tree or stone reaches into it between the village and the fort.
+- **A gateway at the toll** that takes a loaded cart, about 6 m.
+- **The four dens are 30 m off the road,** two reed stoats, a bristleback, three dusk stoats and two holt hounds. None was taken out of the world, so there is as much to hunt as before. Wild creatures still wander, so the road is clear and not safe.
+- **Carts with their loads** at four resting places: near Wenna, at the halfway house, before the toll and on the way to the fort.
+
+**A carrier who really walks it: built, 25 December, in 0.70.** Barrow, a Knott who thinks the goods are passengers and the cart a coach. The creator, asked about one: "the walking carrier - it should be built to be efficent and not cost when no one is around anyway. we should keep that in mind as this world grows exponentially."
+
+On who he is, to the lore session, passed on word for word: "I think that'd be cool. He needs to be as deranged and eccentric as the rest of the world. If he somehow gets killed by a monster, a healer should be able to raise him so he can continue on his path. No need to build a wisp mechanic with him." Then: "Yes, build Barrow". His lines are the lore session's. Everybody he meets, and everything he says, has the same number of passengers all day.
+
+What was built, with numbers open to change ([haul.json](../game/data/haul.json), [coach.gd](../game/coach.gd)):
+- **Where he is comes from the world's clock.** The road, the stops and the hour say it. Nothing runs, is saved or is sent while nobody is near.
+- **One way a day.** He leaves the pier at half past six, stops with Wenna, Mab and Tolliver, and is at Oswin's stall about ten in the evening, 65 real minutes later. He sleeps there and goes back the next day, empty.
+- **Somebody in the way, or talking to him,** makes him wait. He catches up once nobody is looking.
+- **Creatures can bite him,** but only while a traveller is near, since otherwise nothing happens on the road at all. What lives by the road is used to him and takes a third as much notice of him as of a stranger. In eight simulated journeys with somebody walking along he fell once. Before that rule it was three in four.
+- **He lies where he falls until a Healer raises him.** The creator: "I'd say let him lie there until someone heals him.  And maybe vendor in Fort Rostock's prices go up higher the longer he stays dead?" Where and since when is all that is ever kept, so a restart doesn't raise him. His fall doesn't grow deeper, so any Healer can do it. He has no wisp.
+- **Hurt, he stands still for whoever comes within two metres,** in case it is a Healer. He mends by himself too, in under two minutes, so nobody can keep him there.
+- **Only a Healer raises him.** Asked whether somebody without one could send Hesk for him instead, the creator: "No - players need to coordinate to raise him, and this is a small experience gain opportunity for healers". So nobody in the world does it for them, also when playing alone. One Healer is enough.
+- **Raising him teaches a Healer a little** (0.72.2): 40, as much as a mill rat teaches a beginner, the same for every Healer however much they know, and once a day of the world each. Until then it only taught whoever was there when the creature that felled him fell too, so a Healer who was fetched had nothing for it. That part is as it was, and one creature teaches it once. The number is a first guess.
+
+**Oswin sells something now:** bandages, for 3 glints. Each day of the world that Barrow lies on the road adds one glint, up to 6 more. The price comes down when the next full coach reaches the fort, not when he is raised. Nobody is ever paid more for anything, so nobody gains by leaving him there. Chum, Wenna, Mab, Tolliver and Rook, the sergeant at the gate, can say whether the coach has been by, each what they know.
+
+**The bandage** is a first guess, and nobody has played it. One Health a second up to half of full Health, only standing still with nothing after you. It is used up when it goes on, and a bite tears it off. It never raises anybody and teaches nothing. For comparison, a new Healer mends 2 a second, up to full and in a fight. The class session asked for less than an ember does, and for bandages to rise the least of all once there is more to sell.
+
+**Not built, and open:**
+- **Rations** wait for cooking. Arrows wait until everybody who can buy them can shoot them.
+
+### An empty place costs nothing
+
+**Creator direction,** the same words, for everything from here on. Built on 25 December for the people who live in the world. Measured on Linux without a screen, one traveller far from everybody:
+
+| Residents | Each step before | Each step now |
+| --- | --- | --- |
+| about 50 | 0.07 ms | 0.002 ms |
+| about 5,000 | 11 ms | 0.002 ms |
+
+- **Only who is near is looked at,** on the server too ([residents.gd](../game/residents.gd), [folk.gd](../game/folk.gd)). With people about it is 0.03 ms, however many there are elsewhere.
+- **Bodies are made when somebody comes near,** and put away again ([neighbors.gd](../game/neighbors.gd)). The world starts with 294 MB in use where it had 457 MB.
+- **For anything new:** what it does while nobody is near should be nothing, or something that can be worked out from the clock when somebody comes.
+
 ## 24 December · Earth, Sun and Moon
 
 **Creator decisions.**
@@ -1123,6 +1186,70 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 - **The twelve star patterns of its zodiac,** with their names and order. The months were numbered 1 to 12 and had no figures until the creator chose [new ones](#24-december--earth-sun-and-moon) later that day. The moon, seasons, weather and other stars are as they were. [Our picture of the winter sky](art/seasons.jpg) showed two of the patterns, so that part was drawn again.
 
 They are gone from today's files. The Git history still has them.
+
+## 25 December · Healers not made to be alone
+
+**Creator direction.** Healers "should stop being able to solo stronger creatures due to lower damage output" and accuracy: from about 150 ranks they have a hard time with anything that still teaches them. Until 50 ranks they are to be as fast as Fighters or faster. Asked to confirm the change to Healers who exist: "Yes, change Healers".
+
+**Chosen while building, open to change:**
+
+- **Nobody gets weaker against the same rat.** What a Healer loses with the ranks is only reach: a scout they could beat at 70 ranks is too much at 150.
+- **It goes by what somebody has learned,** not by what they are called. Whoever learns as much fighting as healing keeps their hand. Endurance and the like turn nobody by themselves.
+- **A Fighter who keeps a creature busy opens it for the Healer.** Without that, groups at gloam hounds came home 25% of the time and not 75.
+- **A blow that glances off still turns the creature on them.** So a Healer can step in for somebody, for Barrow on the road too.
+- **It is seen, and hardly explained:** "Your blow glances off the scout." Ena has one line for it, after some forty lessons with her.
+- **To keep up early on they mend themselves for half the Spirit and a third faster,** at every rank.
+
+**Left open.** A new Healer who only mends beside Fighters at the mill has less to do since the rats fall faster, because the Fighters are hurt less.
+
+## 25 December · Quicker with the rats
+
+**Creator direction.** Fighters who train "should start killing the rats more and more efficiently" and "require less visits back to heal". Asked which comes first, this or Mab and a Fighter's coal: "Quicker rat kills".
+
+**Chosen while building, open to change:**
+
+- **Only easy creatures,** up to a bristleback. Dusk stoats, hounds and the hive's fighters are as they were, so no fight that needs a group has become easier.
+- **It comes with Aim and Force,** as hitting dangerous creatures does, and nobody has it before their first lessons.
+- **Only the sword.** A bow's arrows would be the next question.
+
+**Left open.** New Healers fall a little further behind, although they were to be as fast as Fighters or faster. Put right [the same day](#25-december--healers-not-made-to-be-alone).
+
+## 0.68 · Healers give of themselves
+
+**Creator decision, 24 December.** The rules for healers that the class session worked out are accepted whole. "Love a healer continuing with their own health", with feedback, "such as a sound indicating they're taking damage". The rest "sounds great". From the direction above: healers have a small pool that comes back by itself and fast, and for somebody new it comes back incredibly slowly.
+
+**Built, with [numbers](economy.md#068--a-new-healer-begins-small):** slow return for everybody untrained; Ena's one combined lesson, Kindling (working name); a new Healer who mends less and pays more; no lessons in the size of the pool from Healers' trainers; mending that counts after the fight; giving of oneself.
+
+**Chosen while building, open to change:**
+
+- **What counts as letting go.** The Healer has to stop steering. Nothing else does, neither being jostled nor a bad line, so that nobody begins it by accident.
+- **One choice is for one friend.** Turning to the next, still pressing, asks again.
+- **After a raise that cost Health the hand lets go.** To go on mending them is another choice.
+- **Only the two of them hear the heartbeat.** Everybody near sees the red light and the pale face.
+- **A face loses its own colour,** so a dark face turns ashen and never white.
+- **The friend's glow stays gold.** Red is the one who pays.
+- **How dark is dark.** With no moon about a quarter of the glow is left around the two of them, and half of the edge that shows who they are.
+- **Sella's hand is less hurt than it was,** twelve Health, so that trying the borrowed ember still takes about six seconds.
+- **Whoever had ranks in Spirit and Flow** still counts as many ranks for the captain at Chum's Toll as before.
+
+**Creator direction, the same evening, on the glow of mending:** it "should glow, but not be so bright as to make a moonglow spell or torches unnecessary". So it sinks with the light about it. By day it is as before, and in the dark it shows who mends whom and nothing of the way.
+
+**Not built:** a dim ember that wastes Spirit, the cold after a Moon art, anything the Moon teaches.
+
+## 0.66 · Gawky and the bar
+
+**Creator decision, 24 December.** "Instead of kettlewick, call it Frog Lord. It'll be an inside joke with my friends and test group", and "just for the title screen tho". So the heading over the sign-in and the characters says Frog Lord. The town, the server's name and the loading screen keep theirs.
+
+**Creator direction, 24 December.** A loading screen with "a weird awkward portrait" of a Frosk "with eyes looking in different directions", the words "mmoconcept" and the version, and a loading bar. "Maybe we add account name and character selection there also?"
+
+**Made while building, open to change:**
+
+- **It is Gawky,** the first of the Frosk men's faces, whose eyes already looked two ways. The creator had said of that face: "I absolutely adore that detail".
+- **The bar tells the truth.** It moves when a part is done, by the share of the wait that part was measured to take. It never creeps along by itself.
+- **The loading screen takes on the hitches of the first visit.** A few seconds more behind a bar, against two seconds of standing still at the mouth of the hive. Only the hive is done so far.
+- **Nothing is looked over twice.** A start that finds every file in order remembers what they were. Whoever changes one still hears of a mistake at once.
+- **Solo play waits** until the curtain is up. Online the world doesn't wait for anybody, but nobody is in it before they have signed in.
+- **Signing in stays where it was in the order of things:** after the world has been built. Asking for the name while it loads would save time, but the two would have to be taken apart. Not done.
 
 ## 0.63 · Smoother roads
 
@@ -1266,3 +1393,79 @@ They are gone from today's files. The Git history still has them.
 - **What somebody does not have is not shown,** on the bar or the page.
 - **Kept on the player's computer.** The server only ever hears what the keys always asked for, so the protocol and saves are unchanged. The price is that another computer starts with the first arrangement.
 - **F, Q, P and B still work.**
+
+## 25 December · Making things, simpler
+
+*The creator's first play of the forge, felling and fishing, on a Mac at 0.69.1.*
+
+**Creator direction.**
+- **The forge** "should take some skill, but not a lot. MMO players want to mindlessly grind some thing. Especially if it's building materials for later crafting steps. I do like warming and striking though!!"
+- **Felling** was "definitely too complicated. Just let me chop the tree down lol."
+- **Fishing** is "a neat system, but a little too clunky and cumbersome. I'd like some interaction, but simple", like FFXI's left and right "or even a stardew valley style system". It should "depend on your fishing ability, and fishing gear could make a difference as well (rods, lures, or bait)". They will try left and right first.
+
+**What that changes for later crafts.** Gathering and materials have to be easy to do many times over. The rule that careful hands must do 1.5 times as well as careless ones no longer holds for them ([build spec](crafting/build.md#finished-means)).
+
+**Chosen for the prototype, not yet by the creator.**
+- One press fells a tree, one splits it, and a falling tree hurts nobody.
+- At the forge every hot blow helps, bars never crack, and only the slowest ways take longer.
+- A fish needs 4 to 7 right answers, and three misses lose it. Fish no longer run from footsteps or torches. Catches always go in the satchel.
+
+**Proposals, not built.** Fishing skill and gear that change how many pulls a fish makes and how long each stays open ([fishing](crafting/fishing.md#not-built-yet-skill-and-gear)). A Stardew-style meter for the fight instead, if left and right feels dull. Wood in the satchel.
+
+## 25 December · The sea chest
+
+*Built as 0.73, from the [item plan](crafting/items.md#the-sea-chest). Spoilers there.*
+
+**Creator direction.** "One chest, one place", and "Build the ten goods to a space and the sea chest".
+
+**What that settles.** One chest for each traveller, in one place, and not a bank with a branch in every town. It keeps the distance between towns worth something.
+
+**Chosen for the prototype, not yet by the creator.**
+- **40 spaces.** Enough for one of every garment and 280 goods. If people make a second traveller just to store things, it is too small.
+- **Everybody's stands in the same spot,** just inside the street door of the Copper Kettle. One chest is drawn, and each traveller finds their own things in it.
+- **E at the chest ends a run,** unlike E to talk or gather. You would be past it before it was open. A click sets you off again and closes it.
+- **Not from outside, and not in a fight.** The ground it is opened from ends short of the wall.
+- **A torch stays at the belt,** and nobody goes about with two of a garment, though the chest may hold a spare.
+- **While it is open the satchel puts things in,** and doesn't set them down on the floor.
+- **A save with something unknown in the chest is refused,** as it is for the satchel, and the copy before it is used. A chest is where people keep what they value.
+- **Older versions refuse the new saves,** because they would have dropped the chest without a word.
+
+**Ten to a space, and what it costs.** Five was chosen in 0.47 so that the limit is felt. Near town, where a few goods drop again and again, a bag now takes about twice as many creatures to fill. On a hunt with many kinds of creature it hardly changes: a satchel fills after about 28 creatures where it was 26, because each kind takes a space of its own. That is my estimate from the drop rates, not from play. When [goods get grades](crafting/making.md), each grade will take a space too, which is what the ten are for. If nobody notices their bag any more before then, change `stack` in items.json.
+
+**Not built.** Barrow taking the chest to Fort Rostock, and a bound chest of 60 spaces.
+
+## 25 December · The first necklace
+
+*Built as 0.75, from [creatures with names](crafting/named.md). **Spoilers there and here.***
+
+**Creator direction.** "Build Marrow's claw." And, on how it looks when worn: "Don't build that on the painted travellers - real models are almost done."
+
+**What that settles.** The necklace has no model yet. It is a picture in the satchel, a line on the character page and what two residents say. When the real bodies are on `main` it gets a model on them, and only then can others see it.
+
+**Chosen for the prototype, not yet by the creator.**
+- **One chance each of the world's days,** which is 100 minutes. Old Marrow is back ten minutes after he falls, unlike the others planned, so without this somebody could sit at his den. With it, the claw takes 5.3 of his days on average and never more than 20.
+- **It only counts if he still teaches somebody there,** as the plan has it.
+- **Petra asks a bear hide and four glints.** The plan wants a Maker's work, with rivets and rawhide. There are no Makers yet. When there are, she should only say what it is.
+- **It eases Bram's heavy hilt,** by a hundredth of the Balance each blow costs. The plan says two-handed blows, and there is no two-handed weapon yet. The sword with that hilt is the nearest thing to one. Once there are mauls, it should be theirs, and the hilt's only if you like.
+- **It does nothing for anybody without the hilt.** Petra says "It’ll suit a heavy blow", and that is all the help there is.
+- **Something this rare is never lost.** What nobody takes within ninety seconds comes back, or goes to the sea chest if its owner has another by then. Alone, it can't be set down at all.
+- **Not changed in a fight,** as the plan says for every necklace and ring.
+- **The memory is his.** How often he has fallen is kept by the world, not in anybody's save, and no player's game is told of it.
+
+**Not built.** The ring, the maker's name and the evening it was found, whose claw it was, and Basker. Selling waits for trade between players.
+
+## 25 December · Weapons, the first step
+
+*Built as 0.76, from the [weapon plan](crafting/weapons.md). Spoilers there.*
+
+**Creator direction.** "Start a sub session to begin developing the weapons named in the spec", and "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec."
+
+**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **The plain short sword costs 40 glints,** the creator's answer the same day. [What a newcomer earns](crafting/weapons.md#what-a-bought-one-costs). Hob's rough axe and stave have no price yet.
+
+**Chosen for the experiment, not yet by the creator.**
+- **Whoever landed before 0.76 gets a sword in place of the dagger in their hand.** That dagger struck as a sword does. A real one would have halved their blows, and nobody is to lose anything.
+- **A heavy blow is decided when it lands,** not when it begins. Every other weapon still settles at once, as the sword always has. The seeded fights for the sword come out the same to the last number.
+- **Bram's heavy hilt fits what is held in one hand.** One place says whether somebody's blows are heavy: `heavy` in weapons.gd. Whatever is to change heavy blows asks that. So Marrow's claw eases the maul as well as the hilt.
+- **An arrow costs what it always did,** whatever hangs at the hip. Bram's hilt no longer makes a shot dearer.
+- **The arms are moved in code** for the dagger and the maul, as for the torch and the bow. Nothing is fitted to a body, so the new bodies can come in underneath.
+- **A maul is lent by a key in solo play only,** and never saved. The server has no message for it.

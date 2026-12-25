@@ -1,13 +1,12 @@
 # Fishing in shared play: a real server and two real clients (tools/fishing.sh).
-# Mara borrows a rod, casts, reads the float and lands a fish off the beach,
-# with a simulated angler's hand on the mouse. Thorn stands by without a rod,
-# sees it all, and lifts out her next one. Works over tools/netem.py as well.
+# Mara borrows a rod, casts, hooks a fish off the beach and answers its pulls,
+# with a simulated angler's hand on the mouse. Thorn stands by without a rod
+# and sees it all. Works over tools/netem.py as well.
 # With picture=folder Thorn's client draws, and keeps what a bystander sees.
 extends SceneTree
 
 const Anglers = preload("res://tests/making/anglers.gd")
 const Fishing = preload("res://making/fishing.gd")
-const Fish = preload("res://making/fishing_fish.gd")
 const BEACH := Vector2(1315,3946)
 var coast
 var net
@@ -93,7 +92,7 @@ func mara():
 	await until(func(): return coast.stage.offered(),"offered again")
 	coast.interact()
 	await until(func(): return coast.stage.at_it and coast.hero.tool!=null,"at it, rod in hand")
-	var who := Anglers.new("careful","west_water",view().at,4)
+	var who := Anglers.new("plain","west_water",view().at,4)
 	var from := Time.get_ticks_msec()
 	while who.landed<1 or not coast.book.bag.keys().any(func(id): return id!="torch") or lines().any(func(l): return l.phase==Fishing.HOLDING):
 		if Time.get_ticks_msec()-from>240000:
@@ -109,11 +108,6 @@ func mara():
 		await play(answer[0])
 	print("Pass landed one: ",who.casts," casts, bites after ",who.bites," s, fights of ",who.fights," s, bag ",coast.book.bag)
 	mark("landed")
-	await until(func(): return seen("second") and lines().any(func(l): return l.phase==Fishing.FIGHT),"a second one on")
-	await until(func(): return lines().any(func(l): return l.phase==Fishing.HOLDING),"and a friend has lifted it out",40)
-	check(coast.fight.events.any(func(e): return "Thorn" in e),"told who did it: %s" % [coast.fight.events])
-	mark("thanked")
-	await until(func(): return seen("free"),"Thorn is free again")
 
 func thorn():
 	await until(func(): return net.others.has("Mara") and net.others.Mara.tool!=null,"Mara seen with a rod",90)
@@ -128,10 +122,7 @@ func thorn():
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_jpg("%s/fishing_company_%d.jpg" % [pictures,k],.9)
 	await until(func(): return seen("landed"),"and landed",240)
-	await until(func(): return coast.stage.offered() and coast.stage.words=="Lift out Mara’s fish","offered her fish to lift: "+coast.stage.words,90)
-	coast.interact()
-	await until(func(): return seen("thanked"),"lifted it")
-	await until(func(): return not coast.stage.at_it and not coast.stage.words.begins_with("Lift"),"with hands free again")
+	check(not coast.stage.at_it,"with hands free")
 	mark("free")
 
 func serve():
@@ -152,29 +143,5 @@ func serve():
 	await until(func(): return seen("asked"),"Mara asked")
 	m.book.visits.append(Fishing.ROD)
 	mark("lent")
-	await until(func(): return seen("landed"),"one landed",300)
-	# A heavy one on, beaten, and near Thorn.
-	var water = w.making.works.west_water
-	var hand = w.making.people.Mara
-	var line = water.lines[hand]
-	var fish = water.shoal.filter(func(f): return f.kind=="pollock")[0]
-	m.fight.motion.point = Vector2(1312,3926.5)
-	t.fight.motion.point = Vector2(1318.2,3922.6)
-	await physics_frame
-	await physics_frame
-	fish.arrive(Vector2(1316,3921.5),Vector2(1316,3921.5))
-	fish.state = Fish.TAKING
-	water.hooked(line,fish)
-	fish.life = 0
-	fish.saw = true
-	fish.begin(Fish.SPENT,60)
-	mark("second")
-	while not seen("free"):
-		if line.phase==Fishing.FIGHT:
-			line.slack = 0
-			fish.clock = 60
-		await physics_frame
-		if seen("stop"):
-			quit(1)
-			return
+	await until(func(): return seen("landed") and seen("free"),"one landed, and seen",300)
 	print("Pass the server saw it through. Delay as measured: ",w.people.values().map(func(g): return g.delay))
