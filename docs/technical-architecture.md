@@ -816,7 +816,7 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 - **Tempers** ([temper.gd](../game/temper.gd)). `Temper.give` picks one from the creature's id, how often it has come back and how often its den has moved, with dice of its own, so combat and spawn dice are untouched and a replay stays a replay. `Temper.of` keeps one worked-out form for each creature and temper. The ways of moving work for `territorial`, `pack` and `roamer`. The habits in wild.gd use only the numbers.
 - **Running** is in [encounter.gd](../game/encounter.gd): `run_speed` while there is `wind`, `chase_speed` close up.
 - **The dens of the open country** are rolled by [prowl.py](../tools/penobay/prowl.py) from open spots that `prowl.gd` finds with the game's own feet, kept in `prowl.json`, and written into the tiles by `patch`. `build_world.py` places them too, so building the world anew doesn't lose them.
-- **What it costs,** measured on Linux with four travellers: 770 µs a step where it was 806 (the same, within what such a run varies), 148 MB for everything the server keeps where it was 102, and 290 ms to set them out at the start where it was 161.
+- **What it costs,** measured on Linux with four travellers: 770 to 910 µs a step in three runs, where one run before gave 806, 148 MB for everything the server keeps where it was 102, and 290 ms to set them out at the start where it was 161.
 
 ## 0.73 · The sea chest
 

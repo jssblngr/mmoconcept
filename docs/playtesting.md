@@ -2555,11 +2555,17 @@ New suites, all without a display, from `game/`, each with `XDG_DATA_HOME=$(mkte
 
 **Linux, Godot 4.7.2, isolated saves.**
 
-RESULTS
+**Joined with 0.76.0, as 0.77.0: 0 failures** in the seven core suites, accounts, sharing, select, `life.sh`, `coach.sh`, `shared.sh`, `online.sh`, `chest.sh`, `wisp.sh`, and in tempers, danger, creatures, wild, fauna_art, wire, content, chunking, coach, toll, archery, weapons, named, draw, blows, care, elusive, ember, wisp, night, chat, bar, hive, hive_fights, group, raising, balance, pace, atlas, tiles, walks, ways, roads, roofs, landmarks, leaks, folk, crowd, giving, needs, teachers, training, untraining, tavern, voyage, water, weather, climb, delivery, smooth, workshop, felling, forge, fishing, chest and two dozen smaller ones. The seven, `life.sh` and `shared.sh` also passed on the untouched copy before.
+
+**Fail here and on the untouched copy alike,** one or more checks each, and were left alone: `walls`, `relief`, `hands` and `expedition`. In `expedition` the two walkers now get further and are killed on the way. `west` fails there by the hundred and was not run here.
+
+**`system` fails one check since 0.76,** not from this change: **Z**, which tries the weapons in solo play, is not on the Keys page.
+
+**The crossings** in the [status](project-status.md#077--danger--25-december) were run before 0.72 to 0.76 were joined in, eight trips a way. Two more a way on 0.77.0 gave the same picture: 8 to 13 dens in ten minutes, all eight travellers bound for Cedarhearth and Tamarak fell, one of two did in the North Wood, and nothing went for anybody on the supply road.
 
 **Barrow:** eight days, four out and four back. Nothing went for him.
 
-**Changed on purpose:** the replay's first digest, because what bites notices from further off and moves faster. The 0.71 numbers in creatures.json still give the old one. `shared.gd` reads how far a bristleback wanders from its own numbers, where 5.4 m was written in. `wild.gd` lets a heron stand in the marsh, away from open water, as one always has.
+**Changed on purpose:** two of the replay's three digests, because what bites notices from further off and moves faster. With the bristleback's 0.71 numbers put back, today's code gives all three old ones exactly. `shared.gd` reads how far a bristleback wanders from its own numbers, where 5.4 m was written in. `workshop.gd` expects more creatures and a bristleback that runs. `wild.gd` lets a heron stand in the marsh, away from open water, as one always has. `respawn.gd` leaves the rest of a creature's own den out when it checks that it comes back to the same spot wherever the player is: a seal whose place is blocked lies down in its neighbour's once somebody wakes it.
 
 **Not tried:** a Mac, people, the frame rate with so many more creatures about, and whether anybody can tell the tempers apart.
 
