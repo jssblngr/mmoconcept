@@ -382,7 +382,7 @@ func wear_gear(on: bool):
 func fit_gear(cut: String,head: String,shirt: String,pants: String,boots: String):
 	if cloak_worn!=(cut if Painted.CLOAKS.has(cut) else ""):
 		mount()
-	Painted.dye(skeleton,shirt,pants,boots,cloak_worn!="")
+	Painted.dye(skeleton,shirt,pants,boots,0 if cloak_worn=="" else 1 if Painted.CLOAKS.get(cloak_worn,"short")=="short" else 2)
 	if (head!="")!=(crown!=null):
 		if crown:
 			crown.free()

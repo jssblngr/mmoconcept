@@ -9,6 +9,7 @@ const Face = preload("res://face.gd")
 const FOLDER := "res://art/painted/under/"
 const BAREFOOT := ["halfling_m","halfling_f","thoom_m","thoom_f"]   # On feet of the figure's own, whatever they own.
 const NEAR := .042         # How far from the neck a head takes on its colour, on somebody of 1.80 m.
+const DEEP := .09          # The most a bare body draws in under a cloak, which was cut to go over a shirt.
 const PARTS := 60          # one garment's step in the picture of parts
 static var _cut := {}
 static var _seams := {}
@@ -16,7 +17,7 @@ static var _seams := {}
 static func made(body: String) -> bool:
 	return ResourceLoader.exists(FOLDER+body+".glb")
 
-# gear is Painted.dye()'s: shirt, trousers, boots and whether there is a cloak. paint is the skin's.
+# gear is Painted.dye()'s: shirt, trousers, boots and what kind of cloak there is. paint is the skin's.
 static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: Callable):
 	var off := 0
 	for i in 3:
@@ -35,7 +36,7 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 		skeleton.set_meta("bare",gone)
 		dress(skeleton,body,gone)
 	if off:
-		skeleton.get_node("Under").mesh = shown(body,skeleton.get_meta("under"),off,hose)
+		skeleton.get_node("Under").mesh = shown(body,skeleton.get_meta("under"),off,hose,gear[3]>0)
 	var head: MeshInstance3D = skeleton.get_node_or_null("Face")
 	if head and made(body) and (off&1 or head.has_meta("whole")):
 		if not head.has_meta("whole"):
@@ -52,6 +53,8 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 			skin.set_shader_parameter("beside",vectors(seam(body).tones[which]))
 			skin.set_shader_parameter("told",1.0)
 			skin.set_shader_parameter("meets",meets)
+			skin.set_shader_parameter("deep",DEEP*seam(body).size if gear[3]>0 else 0.0)
+			skin.set_shader_parameter("deep_linen",DEEP*seam(body).size if gear[3]>1 else 0.0)
 			if head and off&1:
 				var paint_ := Face.painted(head.material_override,"%s_%d" % [body,face])
 				head.material_override = paint_
@@ -74,8 +77,8 @@ static func dress(skeleton: Skeleton3D,body: String,off: int):
 # A corner's second UV has the garments that hide it, in eighths, and what it is, in eighths too:
 # skin, shorts, trousers, the ends of those that go into boots, or the clean edge of a boot or of
 # the tunic, which are torn where the figure's trousers lay on them.
-static func shown(body: String,whole: ArrayMesh,off: int,hose: bool) -> ArrayMesh:
-	var key := [body,"under",off,hose]
+static func shown(body: String,whole: ArrayMesh,off: int,hose: bool,cloaked: bool) -> ArrayMesh:
+	var key := [body,"under",off,hose,cloaked]
 	var had := kept(key)
 	if had:
 		return had
@@ -86,8 +89,11 @@ static func shown(body: String,whole: ArrayMesh,off: int,hose: bool) -> ArrayMes
 	var feet := 4 if body in BAREFOOT else 0
 	for i in range(0,index.size(),3):
 		var flag := flags[index[i]]
-		var hides := roundi(flag.x*8.0)
-		var sort := roundi(flag.y*8.0)
+		var hides := floori(flag.x*8.0)
+		var sort := floori(flag.y*8.0+.1)
+		# Deep under a cloak.
+		if cloaked and flag.y*8.0-sort>.3:
+			continue
 		var seen := off|feet
 		if sort==1:
 			seen = 0 if hose else seen

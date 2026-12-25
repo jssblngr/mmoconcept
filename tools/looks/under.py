@@ -9,8 +9,10 @@ are put on the figure's bones, given to the garments that hide them, and painted
 sews the figure's own hands to the arms. The head stays the figure's. Writes, into game/art/painted: under/<body>.glb, _color.jpg, _relief.jpg, _look.png (green for skin, as
 the other looks), .json (the line the head meets the neck along) and <body>_gear_parts.png, which garment each triangle of the
 clothed figure belongs to: 1 shirt, 2 trousers, 3 boots. A corner's second UV says which garments hide it (1 shirt, 2 trousers,
-4 boots, in eighths; 6 on skin and 3 on the shorts: only when both are off) and what it is (0 skin and band, 1 shorts, 2 trousers, 3 the ends of
-those that go into boots, 4 the edge of a boot, 5 of the tunic, in eighths).
+4 boots, in eighths; 6 on skin and 3 on the shorts: only when both are off;
+in the rest of the eighth, how far it draws in under a cloak) and what it is (0 skin and band, 1 shorts, 2 trousers, 3 the ends of
+those that go into boots, 4 the edge of a boot, 5 of the tunic, in eighths,
+and half an eighth more for what no cloak lets anybody see).
 """
 import json
 import struct
@@ -30,6 +32,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent)]
 import under_cloth  # noqa: E402
 import under_hands  # noqa: E402
 import under_neck  # noqa: E402
+from gear_mend import surfaces  # noqa: E402
 from face_bodies import BODIES  # noqa: E402
 from face_cut import WIDE, colours  # noqa: E402
 from lib import A, doc, pm  # noqa: E402
@@ -37,6 +40,7 @@ from under_fit import EDGES, Fit, depth, smooth  # noqa: E402
 
 OUT = A / "under"
 SIZE = 1024
+DEEP = .09            # The most that anything draws in under a cloak, on somebody of 1.80 m (game/under.gd).
 # The bare skin of each figure's own picture (game/painted.gd BARE), so that one tint serves both. feet: always barefoot.
 SKIN = {"human_m": (.599, .403, .284), "human_f": (.567, .363, .243), "elf_m": (.624, .421, .302), "elf_f": (.685, .484, .386),
         "dwarf_m": (.706, .459, .343), "dwarf_f": (.643, .415, .298), "halfling_m": (.665, .429, .276),
@@ -145,6 +149,55 @@ def topped(c, kind, new, k):
         kind[mine & (along > most - .004 * k)] = 2
         out[s] = max(whole, most - .10 * k), most, at, way, mine
     return out
+
+
+def cloaked(body, p, n, tris, k, free, most, cuts=("cloak_short", "cloak_long", "cloak_tails")):
+    """How far each place has to draw in, along the way it faces, to lie inside whatever cloak is worn: the cloaks were cut to
+    go over a shirt. free: where nothing may move. most: how far any may, or a thin arm would be drawn through itself. Little by little round about, so that no step shows. And which places lie so far
+    under every one of the cloaks that nobody sees them."""
+    need = np.zeros(len(p))
+    over = np.zeros((len(cuts), len(p)), bool)
+    tree = cKDTree(p)
+    for which, cut in enumerate(cuts):
+        for q, t, *_ in surfaces(A / ("%s_%s.glb" % (body, cut)))[:1]:
+            c = thick(q, t, 14)
+            # A fold of skin may face any way, close under the cloth.
+            over[which] = cKDTree(c).query(p)[0] < .030 * k
+            m = np.repeat(np.cross(q[t[:, 1]] - q[t[:, 0]], q[t[:, 2]] - q[t[:, 0]])[None], 14, 0).reshape(-1, 3)
+            m /= np.maximum(np.linalg.norm(m, axis=1), 1e-12)[:, None]
+            out = c - np.stack([0 * c[:, 0], c[:, 1] - .12 * k, 0 * c[:, 0] + np.median(q[:, 2])], 1)
+            m *= np.where((m * out).sum(1) < 0, -1, 1)[:, None]
+            # Along the way a place faces, how far off the inmost of the cloth is.
+            for i, near in enumerate(tree.query_ball_point(c, .10 * k)):
+                near = np.array(near, int)
+                if not len(near):
+                    continue
+                d = c[i] - p[near]
+                s = (d * n[near]).sum(1)
+                aside, faces = np.linalg.norm(d - s[:, None] * n[near], axis=1), n[near] @ m[i]
+                over[which, near[(aside < .020 * k) & (faces > 0) & (s < .05 * k)]] = True
+                ok = (aside < .013 * k) & (faces > .3) & (s < .026 * k)
+                need[near[ok]] = np.maximum(need[near[ok]], .026 * k - s[ok])
+    need = np.minimum(need, most) * (1 - free)
+    e = np.concatenate([tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]]])
+    # The same place may be two corners, where two pieces meet.
+    _, one = np.unique(np.round(p, 4), axis=0, return_inverse=True)
+    one = one.reshape(-1)
+    many = one.max() + 1
+    top = np.zeros(many)
+    np.maximum.at(top, one, need)
+    e = np.unique(one[np.concatenate([e, e[:, ::-1]])], axis=0)
+    e = e[e[:, 0] != e[:, 1]]
+    link = coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (many, many)).tocsr()
+    each = np.maximum(np.asarray(link.sum(1)).ravel(), 1)
+    out = top.copy()
+    for _ in range(14):
+        out = np.maximum(top, link @ out / each)
+    deep = np.ones(many, bool)
+    np.logical_and.at(deep, one, over.all(0) & (free < .9))
+    for _ in range(2):
+        deep &= np.asarray(link @ (~deep).astype(float)).ravel() == 0
+    return np.minimum(out[one], most) * (1 - free), deep[one]
 
 
 def around(c, at, axis, side):
@@ -431,8 +484,16 @@ def assemble(body, fit, new):
     normal, drawn = np.zeros_like(p), np.zeros_like(p)
     for g in range(7):
         if (layer == g).any():
-            normal += normals(p, tris[layer == g])
-            drawn += normals(spots, tris[layer == g])
+            of = np.nonzero(layer == g)[0]
+            if g == 3:                      # The band faces out right up to its edges, which are turned in.
+                of = of[:2 * under_cloth.ROUND * 6]
+            normal += normals(p, tris[of])
+            drawn += normals(spots, tris[of])
+            if g == 3:
+                a = tris[of].min()
+                for i, row in ((7, 0), (8, 6)):
+                    turned_, own_ = (a + under_cloth.ROUND * np.array([i, row])[:, None] + np.arange(under_cloth.ROUND))
+                    normal[turned_], drawn[turned_] = normal[own_], drawn[own_]
     normal /= np.maximum(np.linalg.norm(normal, axis=1), 1e-9)[:, None]
     # Round the cut the triangles are slivers, and light on them would be streaks.
     seen = p - np.outer(w[:, names.index("Head")] * heads.low_by * (arm < .5), [0, 1, 0])
@@ -452,6 +513,23 @@ def assemble(body, fit, new):
     # hands, near them.
     turn, share = near_line(seen, heads, line)
     share = share * (arm < .3) * np.isin(np.arange(len(p)), tris[layer == 0])
+    # Under a cloak it draws in: how much, in the rest of the eighth.
+    bare = np.isin(np.arange(len(p)), tris[(layer == 0) | (layer == 3)])
+    in_ = np.zeros(len(p))
+    limb = np.full(len(p), 9.)
+    for s in "LR":
+        for a, b in (("Arm", "Elbow"), ("Elbow", "Hand")):
+            a, b = new[a + s], new[b + s]
+            u = np.clip((p - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
+            limb = np.minimum(limb, np.linalg.norm(p - a - np.outer(u, b - a), axis=1))
+    most = np.minimum(.088 * k, .088 * k + (.42 * limb - .088 * k) * smooth(.25, .75, arm))
+    lost = np.zeros(len(p), bool)
+    in_[bare], lost[bare] = cloaked(body, p[bare], normal[bare], np.searchsorted(np.nonzero(bare)[0], tris[(layer == 0) | (layer == 3)]), k, smooth(.15, .55, share[bare]), most[bare])
+    # And the linen under a long back.
+    low = np.isin(np.arange(len(p)), tris[(layer == 1) | (layer == 2)])
+    in_[low] = cloaked(body, p[low], normal[low], np.searchsorted(np.nonzero(low)[0], tris[(layer == 1) | (layer == 2)]), k, np.zeros(low.sum()), most[low], ("fall_long", "fall_tails"))[0]
+    flag[:, 0] += (.03 + .94 * np.clip(in_ / (DEEP * k), 0, 1))[tris].reshape(-1) / 8
+    flag[:, 1] += np.repeat(lost[tris].all(1), 3) * .5 / 8
     around_ = np.stack([.5 + .5 * np.sin(np.radians(turn)), .5 + .5 * np.cos(np.radians(turn)), share, like], 1)
     write(OUT / (body + ".glb"), p, tris, uv, normal, w, names, {b: new[b] for b in names}, flag, around_)
     OUT.mkdir(exist_ok=True)
@@ -813,7 +891,7 @@ def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris
 
 def write(path, p, tris, uv, n, w, names, rest, flag, colour):
     """One skinned piece, its bones named as the figure's are."""
-    corner = np.c_[tris.reshape(-1, 1), np.round(uv.reshape(-1, 2), 5), np.round(flag, 3)]
+    corner = np.c_[tris.reshape(-1, 1), np.round(uv.reshape(-1, 2), 5), np.round(flag, 4)]
     _, first, index = np.unique(corner, axis=0, return_index=True, return_inverse=True)
     index = index.reshape(-1)
     v = tris.reshape(-1)[first]

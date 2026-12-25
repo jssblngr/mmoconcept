@@ -19,6 +19,15 @@ uniform vec3 meets[24];
 uniform vec3 face_skin_was = vec3(.6);
 uniform bool face_own_skin = false;
 
+// Metres that the most of it draws in under a cloak. How much a place does is what is left of its eighth (under.gd).
+uniform float deep = 0.0;
+uniform float deep_linen = 0.0;    // The shorts and the trousers, under a long back.
+
+void vertex() {
+	int kind_of = int(UV2.y*8.0+.1);
+	VERTEX -= NORMAL*(kind_of==1 || kind_of==2 ? deep_linen : deep)*clamp((fract(UV2.x*8.0)-.03)/.94,0.0,1.0);
+}
+
 void fragment() {
 	vec3 raw = texture(picture,UV).rgb;
 	float turn = (atan(COLOR.r*2.0-1.0,COLOR.g*2.0-1.0)/TAU+.5)*24.0;
@@ -33,7 +42,7 @@ void fragment() {
 	float close = told*smoothstep(.80,.98,COLOR.b);
 	now = mix(now,end,close);
 	// What it is, in eighths (under.gd).
-	int sort = int(UV2.y*8.0+.5);
+	int sort = int(UV2.y*8.0+.1);
 	if (sort==2 || sort==3) {
 		now = seen(dyed(raw,trousers,.478,1.0),OUTPUT_IS_SRGB);
 	} else if (sort==4) {

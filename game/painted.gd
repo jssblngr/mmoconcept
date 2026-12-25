@@ -180,7 +180,7 @@ static func figure(id: String, geared := false) -> Node3D:
 	var bones: Skeleton3D = model.get_node("Traveler/Skeleton3D")
 	if geared:
 		# guise.gd paints this one: the dyes and the skin beside them are one material.
-		dye(bones,"","","",false)
+		dye(bones,"","","",0)
 		# The clips only turn a head, so where it sits holds through all of them.
 		var low: float = load("res://face.gd").NECKS.get(id,{}).get("low",0.0)
 		var neck := bones.find_bone("Head")
@@ -202,8 +202,9 @@ static func cloth_paint(path: String, rough: float, shine: float) -> StandardMat
 	return skin
 
 # Which dyes the shirt, trousers and boots have, for Guise.wear() to paint. An empty
-# slot keeps the painted cloth. Kept on the skeleton, as what else it wears is.
-static func dye(bones: Skeleton3D,shirt: String,pants: String,boots: String,cloaked: bool):
+# slot keeps the painted cloth. cloaked is 1 under a short cloak and 2 under one with a long back. Kept on the skeleton,
+# as what else it wears is.
+static func dye(bones: Skeleton3D,shirt: String,pants: String,boots: String,cloaked: int):
 	bones.set_meta("gear",[shirt,pants,boots,cloaked])
 
 # A cloak hangs on the same live cloth as the painted capes. Its shoulders ride
