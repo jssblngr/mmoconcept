@@ -339,12 +339,10 @@ def finish(g):
         m["metal"] = np.where(wool, .35 * np.maximum(gold, band), m["metal"])
         m["raise"] = np.where(wool, .25, m["raise"])
         m["high"] = np.where(wool, 2.2 * np.maximum(gold, band) + .35 * P.noise(p, .003, 44), m["high"])
-        # The belt, wherever the sheet shows something else.
+        # The belt, drawn all round.
         belt = m["group"] == 4
-        brown = (lab[..., 1] > 6) & (lab[..., 0] < 55) & m["seen"]
-        k = np.clip(blur(brown.astype(np.float32), 2) * 1.5 - .3, 0, 1)[..., None]
-        plain = np.array([98., 60, 36]) * (1 + .10 * P.noise(p, .012, 45))[..., None]
-        m["colour"] = np.where(belt[..., None], m["colour"] * k + plain * (1 - k), m["colour"])
+        m["colour"] = np.where(belt[..., None], P.leather(p, p[..., 1] - WAIST, .0205)[1], m["colour"])
+        m["high"] = np.where(belt, .5 * P.noise(p, .004, 45), m["high"])
     return paint
 
 

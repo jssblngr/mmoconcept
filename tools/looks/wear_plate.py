@@ -127,7 +127,7 @@ def round_arm(lower, a, at, out):
 def made_of(name, slot, looks, *a, **k):
     """A garment of plates. looks: what finish() is told besides."""
     g = W.Garment(name, slot, *a, **k)
-    g.looks, g.lines, g.plain, g.coarse = looks, {}, [], True
+    g.looks, g.lines, g.plain, g.belts, g.coarse = looks, {}, [], [], True
     g.finish = lambda m: finish(m, g, **g.looks)
     return g
 
@@ -198,6 +198,19 @@ def stitched(p, arm):
     return abs(np.sin(np.pi * turn)) ** .5
 
 
+def leather(p, y, half):
+    """A strap or a belt by place: y is how far a dot is from its middle, half how wide it is to either side. Gives where it is, and its colour:
+    grained, darker at the edges, with a line pressed in along each."""
+    on = smooth(half + .0004, half - .0004, abs(y))
+    tone = 1 + .10 * noise(p, .012, 31) + .08 * noise(p * [1, 3, 1], .005, 32) + .09 * noise(p, .045, 34)
+    edge = smooth(half - .0032, half - .0004, abs(y))
+    line = np.exp(-((abs(y) - half * .72) / max(half * .06, .0007)) ** 2)
+    return on, np.array([88., 55, 36]) * (tone * (1 - .45 * edge) * (1 - .30 * line))[..., None]
+
+
+STRAPS = (.704, .602, .494)                              # How high the straps behind a leg are.
+
+
 def steel(m, light, warm=1.):
     """Hammered steel as nobody painted it: grey, a little uneven, browner here and there."""
     p = m["place"]
@@ -241,12 +254,21 @@ def finish(m, g, edge=None, clean=0., bare=0., pale=1.):
         q = stitched(p, arm)
         tone = .60 + .40 * smooth(.0, .75, q) + .05 * noise(p, .03, 11) + .05 * noise(p * [1, .25, 1], .012, 12)
         cloth = np.array([188., 166, 136]) * np.clip(tone, 0, 1.06)[..., None]
-        belt = (hide & seen & linen)
-        belt = cv2.morphologyEx(belt.astype(np.uint8), cv2.MORPH_OPEN, np.ones((7, 7), np.uint8)) > 0
-        b = soft(belt, 1)[..., None]
-        m["colour"] = np.where(linen[..., None], cloth * (1 - b) + m["colour"] * b, m["colour"])
-        m["high"] = np.where(linen, q * 5 * (1 - b[..., 0]) + 3 * b[..., 0], m["high"])
+        # The straps that hold the leg plates, right across from plate to plate.
+        b, hue = np.zeros(linen.shape), np.zeros((*linen.shape, 3))
+        for at in STRAPS if g.slot == "Pants" else ():
+            on, c = leather(p, p[..., 1] - at, .0085)
+            b, hue = np.maximum(b, on), np.where(on[..., None] > 0, c, hue)
+        cloth = cloth * (1 - .35 * np.maximum(*(ndimage.shift(b, (s, 0), order=0) for s in (3, -3))) * (1 - b))[..., None]
+        b = b[..., None]
+        m["colour"] = np.where(linen[..., None], cloth * (1 - b) + hue * b, m["colour"])
+        m["high"] = np.where(linen, q * 5 * (1 - b[..., 0]) + 6 * b[..., 0], m["high"])
         m["raise"] = np.where(linen, .2, m["raise"])
+    # The belt, drawn all round.
+    for i in g.belts:
+        on = m["group"] == i
+        m["colour"] = np.where(on[..., None], leather(m["place"], m["place"][..., 1] - 1.0815, .0195)[1], m["colour"])
+        m["raise"], m["high"] = np.where(on, .5, m["raise"]), np.where(on, .5 * noise(m["place"], .004, 33), m["high"])
     # Edges.
     far = np.full(plates.shape, 1.)
     for i, line in g.lines.items():
@@ -447,12 +469,13 @@ def belt(g):
     p, t, c, uv = W.sewn(rows)
     t, c = W.facing(p, t, c, (0, 1.08, 0))
     g.add(p, t, c, uv, gap=np.repeat([.016, .0265, .027, .016], 36), arm=0, reach=.08, bones=trunk(p[:, 1]), rough=.75, crease=50)
+    g.belts.append(g.groups)
     # The buckle and the end that hangs from the knot.
     x = round_at("trunk", np.array([8., 0, -6, -14]), 1.081, .0275)
     box = lambda a, h, o: round_at("trunk", *np.meshgrid(a, h), o)
     plate(g, box([1., 5.5, 10], [1.103, 1.081, 1.059], .0315), middle=(0, 1.08, 0), thick=.007, arm=0, reach=.08, bones=trunk(1.08), rough=.5, metal=.8, room=1.)
     tail = box([-10., -15.], [1.098, 1.06, 1.03, .995], np.array([[.0335], [.0345], [.038], [.042]]))
-    plate(g, tail, middle=(0, 1.08, 0), thick=.004, arm=0, reach=.08, bones=trunk(1.07), rough=.75, metal=0, room=1.)
+    plate(g, tail, middle=(0, 1.08, 0), thick=.004, arm=0, reach=.08, bones=trunk(1.07), rough=.75, metal=0, own=(.33, .20, .13), straps=False, room=1.)
 
 
 def quilting(g):
@@ -484,6 +507,43 @@ def quilting(g):
     g.add(q, t, c, uv, gap=np.r_[np.full(k, .0045), np.full(len(more), .0008)], arm=np.r_[arm, arm[more]], cloaked=shown, **LINEN)
 
 
+def clear(g, v, k):
+    """Breast and back out over the linen wherever it would come through, evenly. Changes v."""
+    # Not the sleeves, which hang beside it, and measured from the face of the plate and not from its edge.
+    lin = g.tris[(g.face["group"] == 1) & (g.of["arm"][g.tris].max(1) < .35)]
+    steel_ = g.tris[np.isin(g.face["group"], (2, 3)) & (g.face["rim"] == 0)]
+    edge = g.tris[np.isin(g.face["group"], (2, 3)) & (g.face["rim"] > 0)]
+    under = W.Surface(v, lin, size=.003 * k)
+    m = W.links(g.tris, len(v), g.one)
+    e = np.unique(np.sort(g.one[np.concatenate([steel_[:, [0, 1]], steel_[:, [1, 2]], steel_[:, [2, 0]]])], 1), axis=0)
+    mine = np.zeros(g.one.max() + 1, bool)
+    mine[g.one[steel_]] = mine[g.one[edge]] = True
+    many = np.bincount(g.one)[:, None]
+    gather = lambda a: np.stack([np.bincount(g.one, c) for c in a.T], 1) / many
+    q = gather(v)
+    for _ in range(4):
+        way = W.unit(gather(W.normals(q[g.one], g.tris)))
+        need = np.zeros(len(q))
+        for at in (q[e[:, 0]], q[e[:, 1]], q[e].mean(1)):
+            # Only what lies right under it: beside its edge there is nothing to be clear of.
+            far, i = under.tree.query(at, k=12)
+            d = under.q[i] - at[:, None]
+            n = W.unit(way[e].sum(1))
+            up = np.einsum("nij,nj->ni", d, n)
+            side = np.linalg.norm(d - up[..., None] * n[:, None], axis=2)
+            lack = np.where((side < .008 * k) & (abs(up) < .02 * k), up + .003 * k, 0).max(1)
+            for c in (0, 1):
+                np.maximum.at(need, e[:, c], lack)
+        if need.max() < .0005:
+            break
+        for _ in range(6):
+            need = np.where(mine, np.maximum(need, m @ need), 0)
+        q = q + way * need[:, None]
+    new = q[g.one]
+    i = np.unique(np.r_[steel_, edge])
+    v[i] = new[i]
+
+
 def harness(name="plate_chest", sheet="plate", **looks):
     g = made_of(name, "Shirt", looks, sheet, over={"hose": lambda g: np.where((g.p[:, 1] < 1.06) & (g.of["arm"] < .5), .004, -9.)})
     g.thick = True
@@ -491,11 +551,12 @@ def harness(name="plate_chest", sheet="plate", **looks):
 
     def fit(body):
         v, w = W.fitted(g, body)
+        clear(g, v, W.stand(body)[3])
         if body == "thoom_f":
             # Her hands hang against her hips, and would be inside the hip plates.
             k, here = W.stand(body)[3], W.under(body)[0]
             i = np.zeros(len(v), bool)
-            i[np.unique(g.tris[np.isin(g.face["group"], range(4, 9))])] = True
+            i[np.unique(g.tris[np.isin(g.face["group"], (7, 8))])] = True
             for name, side in (("legL", v[:, 0] < 0), ("legR", v[:, 0] >= 0)):
                 j = np.nonzero(i & side)[0]
                 d, way = here[name].out(v[j], near=.2)
@@ -510,7 +571,7 @@ def harness(name="plate_chest", sheet="plate", **looks):
 def leg_plates(name="plate_legs", sheet="plate", **looks):
     b = W.base()
     # A knee goes over the painted boots as well.
-    g = made_of(name, "Pants", looks, sheet, over={"boots": lambda g: np.where((g.bones.sum(1) > 0) & (g.p[:, 1] < .52), .002, -9.)})
+    g = made_of(name, "Pants", looks, sheet, over={"boots" + s: (lambda g, i=i: np.where((g.bones.sum(1) > 0) & (g.p[:, 1] < .52) & (g.p[:, 0] * i > 0), .002, -9.)) for s, i in (("L", -1), ("R", 1))})
     q, t, c, uv, gap = trousers(b, "leather", low=.112, gap=.0065, swell=0.)
     q, t, c, uv, (gap,) = thinned(q, t, c, uv, 3000, (gap,))
     # Nobody sees it under the thigh plate.

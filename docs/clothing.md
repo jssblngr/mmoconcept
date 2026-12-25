@@ -225,14 +225,14 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 - **The helm isn't in the painting.** *Mine:* a plain skull with cheeks and neck guard, and a raised visor with a slot, so that faces stay visible. It's laid round each body's five faces and all of its hair as a hood draws it in ([wear_head.py](../tools/looks/wear_head.py)).
 - **What doesn't bend has its own bones.** An elbow or knee cup goes half with the one bone and half with the other: `add(bones={"Arm": .5, "Elbow": .5})`. A cup hung on the skin's own weights would bend like cloth.
-- **Steel is half painted, half made.** Where the sheet shows a plate, its picture is used. Where it doesn't, `steel()` hammers some of the same grey. The linen is all drawn anew, or greaves would show on trousers.
+- **Steel is half painted, half made.** Where the sheet shows a plate, its picture is used. Where it doesn't, `steel()` hammers some of the same grey. The linen, the belt and the straps behind the legs are all drawn anew.
 - **Under a cloak** the collar and shoulder plates are left out.
 
 **Known flaws**
 - The Frosk woman's hands hang against her hips, so her hip plates and the tabard lie closer than on the others.
 - With an arm raised high, linen shows through the front of the shoulder plate.
 - In the painted hide boots, a little linen can show behind the calf on thick legs.
-- The painted straps end where the painter's view did, so some are half as long as they should be.
+- Small straps on the plates themselves end where the painter's view did, so some are half as long as they should be.
 
 ### The Requited
 
@@ -250,7 +250,6 @@ What the four plain garments taught, for whoever makes the next one. In the game
 **Known flaws**
 - With a knee raised high, a corner of a hip plate can show through the wool. On the Frosk man two small spots of it show even when he stands.
 - Bits of the widest painted tunics show through here and there.
-- The Minou woman's legs touch, and so do her greaves: they overlap at the knee.
 - What hangs from the belt of a painted tunic hangs outside the wool: a pouch on most, a bottle on the Frosk.
 - On wide bellies the sun is a little wider than it is high.
 
