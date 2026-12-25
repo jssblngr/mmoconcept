@@ -42,7 +42,7 @@ dist="$root/dist/$version"
 work="$dist/work"
 rm -rf "$work"
 mkdir -p "$work"
-echo "Packaging The Clearing $version ($revision) into $dist"
+echo "Packaging Thrice Owed $version ($revision) into $dist"
 cd "$root/game"
 "$engine" --headless --import >"$work/import.log" 2>&1 || true
 "$engine" --headless -s ../tools/packaging/notices.gd -- "$work/NOTICES.txt" >/dev/null 2>&1
@@ -78,59 +78,59 @@ finish() {
 
 if [ "$only" != servers ]; then
     # Windows client: one executable with the game data embedded.
-    w="$work/The Clearing $version Windows"
+    w="$work/Thrice Owed $version Windows"
     mkdir -p "$w"
-    export_preset "Windows" "$w/The Clearing.exe"
+    export_preset "Windows" "$w/Thrice Owed.exe"
     cp "$root/docs/player-guide.md" "$w/How to play.txt"
     bundle_connect "$w"
-    finish "$w" "TheClearing-$version-Windows"
+    finish "$w" "ThriceOwed-$version-Windows"
 
     # macOS client: universal app, ad-hoc signed, not notarized.
-    m="$work/The Clearing $version Mac"
+    m="$work/Thrice Owed $version Mac"
     mkdir -p "$m"
     export_preset "macOS" "$work/mac.zip"
     (cd "$m" && unzip -q "$work/mac.zip")
     cp "$root/docs/player-guide.md" "$m/How to play.txt"
     bundle_connect "$m"
-    finish "$m" "TheClearing-$version-Mac"
+    finish "$m" "ThriceOwed-$version-Mac"
 
     # Linux client (x86-64).
-    x="$work/The Clearing $version Linux x86_64"
+    x="$work/Thrice Owed $version Linux x86_64"
     mkdir -p "$x"
-    export_preset "Linux client" "$x/the-clearing"
-    chmod 755 "$x/the-clearing"
+    export_preset "Linux client" "$x/thrice-owed"
+    chmod 755 "$x/thrice-owed"
     cp "$root/docs/player-guide.md" "$x/How to play.txt"
     bundle_connect "$x"
-    finish "$x" "TheClearing-$version-Linux-x86_64"
+    finish "$x" "ThriceOwed-$version-Linux-x86_64"
 fi
 
 if [ "$only" != clients ]; then
     s="$root/tools/packaging/server"
     for arch in x86_64 arm64; do
-        l="$work/The Clearing Server $version Linux $arch"
+        l="$work/Thrice Owed Server $version Linux $arch"
         mkdir -p "$l"
         if [ "$arch" = x86_64 ]; then preset="Linux server"; else preset="Linux server arm64"; fi
         export_preset "$preset" "$l/clearing-server"
         cp "$s/start.sh" "$s/stop.sh" "$s/admin.sh" "$s/install-linux.sh" "$s/clearing.service" "$l/"
         cp "$root/docs/host-guide.md" "$l/README.txt"
         chmod 755 "$l/clearing-server" "$l"/*.sh
-        finish "$l" "TheClearingServer-$version-Linux-$arch"
+        finish "$l" "ThriceOwedServer-$version-Linux-$arch"
     done
-    v="$work/The Clearing Server $version Windows"
+    v="$work/Thrice Owed Server $version Windows"
     mkdir -p "$v"
-    export_preset "Windows server" "$v/The Clearing Server.exe"
+    export_preset "Windows server" "$v/Thrice Owed Server.exe"
     cp "$s/Start Server.bat" "$s/Admin.bat" "$s/Stop Server.bat" "$v/"
     cp "$root/docs/host-guide.md" "$v/README.txt"
-    finish "$v" "TheClearingServer-$version-Windows"
+    finish "$v" "ThriceOwedServer-$version-Windows"
     # A Mac host runs the client app in server mode beside two launchers.
-    if [ -d "$work/The Clearing $version Mac/The Clearing.app" ]; then
-        h="$work/The Clearing Server $version Mac"
+    if [ -d "$work/Thrice Owed $version Mac/Thrice Owed.app" ]; then
+        h="$work/Thrice Owed Server $version Mac"
         mkdir -p "$h"
-        cp -R "$work/The Clearing $version Mac/The Clearing.app" "$h/"
+        cp -R "$work/Thrice Owed $version Mac/Thrice Owed.app" "$h/"
         cp "$s/Start Server.command" "$s/Server Admin.command" "$h/"
         chmod 755 "$h"/*.command
         cp "$root/docs/host-guide.md" "$h/README.txt"
-        finish "$h" "TheClearingServer-$version-Mac"
+        finish "$h" "ThriceOwedServer-$version-Mac"
     fi
 fi
 rm -rf "$work"

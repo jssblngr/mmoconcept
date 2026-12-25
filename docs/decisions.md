@@ -1602,3 +1602,30 @@ They are gone from today's files. The Git history still has them.
 | Only Orla and Tovin remark on where you lean, once a session | They are the pure ones. Nobody stands at the Moon's corner yet, so nobody speaks for it |
 
 **If it goes online,** the server has to send the rounded spot and nothing finer, because what a client is told can be read. The spot of every lesson is in the game's files either way.
+
+## 25 December · The name
+
+**Creator decision.** The game is called **Thrice Owed**: "pretty awesome, and hits on debt to all three celestial bodies in the origin story". Then: "update the name to Thrice Owed.  No more Frog Lord or mmoconcept :)". This replaces the heading Frog Lord and the word on the loading screen ([0.66](#066--gawky-and-the-bar)).
+
+- **The name is written once,** as `config/name` in `game/project.godot`. The loading screen reads it there. The heading at sign-in is spelled out in `gate.gd`, because its letters are spaced.
+- **Saves stay in the folder `The Clearing`.** Godot names that folder after the game, so a plain rename would have made every solo traveller and development world seem lost. `custom_user_dir_name` holds the old path, and `tests/splash.gd` fails if it moves. Don't tidy it up.
+- **These keep their old names,** because something depends on them and players don't see them: `clearing-server`, the Linux service and user `clearing`, `/opt/clearing`, `clearing-v1.json`, the certificate name, the Mac bundle id, the tools' download caches and the seed "mmoconcept" in `tools/west/generate.gd`.
+- **Kettlewick is untouched:** the default name of a server, and the `.command` files.
+- **The repository is still `mmoconcept`.** Renaming it on GitHub is the creator's to do. GitHub forwards the old address.
+- **Old release notes and old entries say what was true then.** The travel maps were redrawn with the new name the same day.
+
+**Not checked:** no trademark search has been made. Quick web searches found no game, book, band or song of this name.
+
+## 25 December · The maps under the new name
+
+**Creator's request.** New concept and travel maps by Nano Banana with the new name, "true to the world layout".
+
+- **The game's chart is the drawing, and the painter colours it in.** Names, routes, the gold line and the fog are put on by `tools/penobay/painted_maps.py` from the game's own coordinates. Left to itself Nano Banana moved shores and added a second lighthouse.
+- **Measured against the chart:** 95% of the lake and river shore is within 13 m, and of the sea coast within 128 m, on a map 7.7 km wide. [Method and pictures](art/concepts/maps/painted/README.md).
+- **The M map in the game is unchanged.** Its fog, names and the traveler's arrow are fitted to the older painting. A painting to scale would make that fitting much simpler, so it is worth a try on its own. **Proposal.**
+
+**Creator decision.** The Reach is a corner of a far bigger land, shown on [a map of its own](art/concepts/maps/thrice-owed-world.jpg) under fog but for what is in the game. Offered a thin fog with the whole coast faintly showing, or a thick one with only a river running off and one far peak, the creator chose the thick.
+
+- **Under the fog the picture is solid,** so the coast can still change until the fog lifts there.
+- **The unfogged painting is with the creator and not in Git,** because the repository is public.
+- **How large the land is, and what is in it, isn't settled.**

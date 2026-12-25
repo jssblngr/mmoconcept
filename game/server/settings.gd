@@ -21,7 +21,7 @@ const DEFAULTS := {
 	"password_iterations":600000,
 	"motd":"",
 }
-const NOTES := """; The Clearing dedicated server settings.
+const NOTES := """; Thrice Owed dedicated server settings.
 ; Stop the server before editing. Lines starting with ; are comments.
 ;
 ; name                  Shown to players at the gate.
@@ -110,7 +110,7 @@ static func identity(vault) -> Array:
 	var crypto := Crypto.new()
 	key = crypto.generate_rsa(2048)
 	var start := Time.get_datetime_string_from_system(true).replace("-","").replace(":","").replace("T","")
-	cert = crypto.generate_self_signed_certificate(key,"CN="+Protocol.CERT_NAME+",O=The Clearing,C=US",start,"20460101000000")
+	cert = crypto.generate_self_signed_certificate(key,"CN="+Protocol.CERT_NAME+",O=Thrice Owed,C=US",start,"20460101000000")
 	if key.save(key_path)!=OK or cert.save(cert_path)!=OK:
 		return []
 	return [key,cert]

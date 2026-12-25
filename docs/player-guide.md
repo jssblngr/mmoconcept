@@ -1,5 +1,5 @@
-The Clearing: joining a friend's world
-======================================
+Thrice Owed: joining a friend's world
+=====================================
 
 This is a small private playtest. You need the download your host sent you, an invitation code and about five minutes. You do not need Godot, a VPN or any other software.
 
@@ -8,16 +8,16 @@ This is a small private playtest. You need the download your host sent you, an i
 
 Windows: right-click the ZIP and choose Extract All, then open the new folder. Do not run the game from inside the ZIP.
 
-Mac: double-click the ZIP. Keep The Clearing.app and connect.cfg together in the same folder.
+Mac: double-click the ZIP. Keep Thrice Owed.app and connect.cfg together in the same folder.
 
 2. Open it the first time
 -------------------------
 
 This build is not signed by Microsoft or Apple yet, so your computer will be cautious once. Only continue if the file came directly from your host.
 
-Windows: open The Clearing.exe. If you see "Windows protected your PC", choose More info, then Run anyway.
+Windows: open Thrice Owed.exe. If you see "Windows protected your PC", choose More info, then Run anyway.
 
-Mac: open The Clearing.app. If macOS says it cannot verify the app, choose Done. Open System Settings, go to Privacy & Security, scroll down and choose Open Anyway next to The Clearing. Confirm with your password.
+Mac: open Thrice Owed.app. If macOS says it cannot verify the app, choose Done. Open System Settings, go to Privacy & Security, scroll down and choose Open Anyway next to Thrice Owed. Confirm with your password.
 
 3. Create your account
 ----------------------

@@ -12,6 +12,15 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Shared worlds have it later,** when it has been tried.
 - **Host and players update together.** Travelers are kept. Once 0.82 has saved a traveler, older versions can’t open them.
 
+## After 0.81 · Thrice Owed · 25 December 2026
+
+![The loading screen, and choosing a traveler](art/splash/screens.jpg)
+
+- **The game has its name: Thrice Owed.** It was called The Clearing, mmoconcept and Frog Lord, depending on where you looked. Your travelers are untouched.
+- **New maps, painted to scale.** [The whole Penobay Reach](art/concepts/maps/thrice-owed-reach.jpg), and [how far you can go today](art/travel-map-painted.jpg) with fog over the rest. The map under **M** hasn't changed.
+- **There's a lot more land out there.** [The Reach is one small corner of it](art/concepts/maps/thrice-owed-world.jpg). Nobody has been to the rest yet.
+- **Gawky isn’t alone any more.** The Sun, the Moon and the Earth are behind him while the game loads and when you sign in. He has an eye on two of them at most.
+
 ## 0.81 · Where you lean · 25 December 2026
 
 ![The new page of the ledger, for a newcomer and for a Fighter](art/classes/lean.jpg)
