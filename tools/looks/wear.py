@@ -143,27 +143,30 @@ class Garment:
         self.legged = slot == "Pants" and not open_below    # Trousers: all inside them is gone, whatever would come through.
         self.tuck = {"Pants": "boots", "Shirt": "gloves"}.get(slot)
         self.hand = None                                   # wear_hand.py: gloves are made on every figure's own hands.
+        self.fit = None                                    # A function of the body that gives places and weights itself: what is on a head.
         self.coarse = False                                # True for large triangles: also kept clear between their corners.
         self.level = .85                                   # How far what no view shows is brought to the usual light of its piece.
         self.p, self.tris, self.corner, self.uvs = np.zeros((0, 3)), np.zeros((0, 3), int), np.zeros((0, 3), int), np.zeros((0, 2))
         self.of = {k: np.zeros(0) for k in ("gap", "reach", "arm", "rigid", "hang", "stiff")}      # By corner of the shape.
-        self.face = {k: np.zeros(0) for k in ("dense", "crease", "dye", "metal", "rough", "group", "own", "hidden", "under")}     # By triangle.
+        self.face = {k: np.zeros(0) for k in ("dense", "crease", "dye", "metal", "rough", "group", "own", "hidden", "under", "rim")}     # By triangle.
         self.bones = np.zeros((0, len(NAMES)))             # Weights of its own, where a piece brings any.
         self.rigids = self.groups = 0
         self.colours = {}
 
-    def add(self, p, tris, corner=None, uvs=None, gap=.004, reach=.045, arm=None, rigid=False, hang=0., stiff=0., dense=1., crease=55., dye=0., metal=0., rough=.85, own=None, cloaked=True, bones=None, under="in"):
+    def add(self, p, tris, corner=None, uvs=None, gap=.004, reach=.045, arm=None, rigid=False, hang=0., stiff=0., dense=1., crease=55., dye=0., metal=0., rough=.85, own=None, cloaked=True, bones=None, under="in", rim=0):
         """One more piece. gap: how far it stays off the skin at least. reach: how much of the skin round about it goes by: more is
         smoother, .04 for cloth and .08 for a plate. arm: 1 on an arm, 0 on the trunk and the legs; found out if not given. rigid: it
         keeps its form, whatever the body does (a buckle, a knee cup); a number says which of several pieces are one.
         hang: how much of it hangs from the hips and not from the legs beside it. stiff: how much of its weight is evened out.
         dense: its share of the picture beside its size. crease: a sharper angle than this is an edge.
         dye, metal, rough: for the look, 0 to 1, a number or one for each triangle. own: a plain colour (r, g, b) in place
-        of the painting. cloaked: False for what is not drawn under a cloak at all (a collar, whose two sides would draw in apart).
+        of the painting. cloaked: False for what is not drawn under a cloak at all (a collar, whose two sides would draw in apart), -1 if the
+        skin under it is never seen then either (shoulder blades).
         bones: what it hangs on in place of the skin's own weights, for plates that must not bend: {"Chest": .5, "Arm": .5}, a number or one
         for each corner, where Arm, Elbow, Hand, Thigh, Shin and so on are those of its own side.
         under: what it does where a boot or a glove goes over this garment: "in" draws in, "stays" for steel that goes over the boot,
-        "gone" is not drawn then.
+        "gone" is not drawn then. rim: 1 for the triangles of an edge as thick as steel, which face sideways: they are left out where the
+        plate draws in, or they would come out through the cloak.
         Gives the number of its first corner."""
         p, tris = np.asarray(p, float), np.asarray(tris, int)
         at, n, m = len(self.p), len(p), len(tris)
@@ -189,7 +192,7 @@ class Garment:
                 held[mine, NAMES.index(k + s)] += full(np.ravel(v) if np.size(v) > 1 else v, n)[mine]
         self.bones = np.r_[self.bones, held]
         self.groups += 1
-        for k, v in dict(dense=dense, crease=crease, dye=dye, metal=metal, rough=rough, group=self.groups, own=len(self.colours) if own is not None else 0, hidden=0 if cloaked else 1, under=("in", "stays", "gone").index(under)).items():
+        for k, v in dict(dense=dense, crease=crease, dye=dye, metal=metal, rough=rough, group=self.groups, own=len(self.colours) if own is not None else 0, hidden=1 - np.asarray(cloaked, float), under=("in", "stays", "gone").index(under), rim=rim).items():
             self.face[k] = np.r_[self.face[k], full(v, m)]
         return at
 
@@ -625,6 +628,7 @@ def fitted(g, body, rounds=5):
         steel, deep = np.zeros(one.max() + 1, bool), np.zeros(one.max() + 1, bool)
         steel[one[g.tris[g.face["metal"] > .5]]] = True
         deep[one[(arm > .1) & (arm < .9)]] = True
+        deep[one[g.p[:, 1] < .30]] = True                  # Nor at a hem, which has feet below it.
         edges = edges[steel[edges].all(1) | ~deep[edges].any(1)]
     for turn in range(rounds):
         n = normals(v, g.tris)
@@ -762,7 +766,7 @@ def covered(g, body, v, solid):
         lean = np.where((limb == 3) | (limb == 4), limb, np.where(c[:, 0] < 0, 3, 4))
         one_ = together(v)
         # Trousers may have plates on them, with edges of their own: their first piece is the cloth.
-        cloth = solid[g.face["group"][:len(solid)] == 1] if g.legged else solid
+        cloth = g.tris[g.face["group"] == 1] if g.legged else solid
         ends = v[rims(cloth, one_)].mean(1) if len(e) else np.zeros((0, 3))
         for i, s in ((3, -1), (4, 1)):
             mine = ends[(np.sign(ends[:, 0] - (new["BootL"] + new["BootR"])[0] / 2) == s) & (ends[:, 1] < new["ThighL"][1] * (.80 if g.legged else 2))]
@@ -787,11 +791,14 @@ def tucked(g, body, v):
     if g.tuck == "boots":
         line = LOW * k
         need = off * smooth(line + .055 * k, line + .012 * k, v[:, 1])
-        gone = v[:, 1] < line - .035 * k
+        gone = v[:, 1] < line - .012 * k
         if "boots" in here:
             top = float(BODIES[body + "_boots"])
             d = here["boots"].out(v)[0]
-            need = np.maximum(need, np.where((v[:, 1] < top + .012 * k) & (d > -.006 * k), d + .008 * k, 0))
+            inside = (v[:, 1] < top + .012 * k) & (d > -.006 * k)
+            need = np.maximum(need, np.where(inside, d + .008 * k, 0))
+            # Some calves are thicker than the painted boot. Trousers have taken the skin's place, so they may go in past it.
+            off = off + np.where(inside & g.legged, .05 * k, 0)
     else:
         far = np.full(len(v), 9.)
         for s in "LR":
@@ -893,7 +900,7 @@ def glb(path, name, v, tris, uv, n, w, rest, more):
 
 def dress(g, body):
     """One garment on one body, written out."""
-    v, w = fitted(g, body)
+    v, w = g.fit(body) if g.fit else fitted(g, body)
     n = lit(g, v)
     k, rest = stand(body)[3:]
     whole = np.zeros((g.one.max() + 1, 3))
@@ -902,7 +909,12 @@ def dress(g, body):
     if g.under_cloak and "--draft" not in sys.argv:
         way = unit(whole)[g.one]
         into, lost = drawn_in(g, body, v, way)
-        more[..., 0] = np.clip(into, 0, 1)[t] + 2 * (lost[t].all(1) | (g.face["hidden"] > 0))[:, None]
+        side = (g.face["rim"] > 0) & (into[t].max(1) > .03)
+        if g.coarse:                                       # Nor what bends sharply: its corners would go different ways.
+            face, flat = np.zeros((g.one.max() + 1, 3)), t[g.face["rim"] == 0]
+            np.add.at(face, g.one, normals(v, flat))
+            side |= (into[t].max(1) > .06) & ((n.reshape(-1, 3, 3) * unit(face)[g.one][t]).sum(-1).min(1) < .82)
+        more[..., 0] = np.clip(into, 0, 1)[t] + 2 * (lost[t].all(1) | (g.face["hidden"] > 0) | side)[:, None]
         more[..., 2] = np.clip(np.maximum(into, drawn_in(g, body, v, way, ("fall_long", "fall_tails"))[0]), 0, 1)[t]
     if g.slot == "Pants":                                  # What the painted tunic hangs over is not drawn with it.
         more[..., 3] = over_tunic(body, v[t].mean(1))[:, None]
@@ -916,7 +928,9 @@ def dress(g, body):
     if g.hand is not None:
         v, t, uv, n, w, more = g.hand.put_on(g, body, v, t, uv, n, w, more)
     many = glb(out / (body + ".glb"), g.name, v, t, uv, n, w, rest, more)
-    hidden, t, uv = covered(g, body, v, t)
+    # What is not drawn under a cloak hides nothing, or there would be a hole then.
+    there = np.r_[g.face["hidden"] != 1, np.ones(max(len(t) - len(g.tris), 0), bool)] if g.hand is None else np.ones(len(t), bool)
+    hidden, t, uv = covered(g, body, v, t[there])
     ij = (uv[t].mean(1) * MARKS).astype(int).clip(0, MARKS - 1)
     marks = np.zeros((MARKS, MARKS), np.uint8)
     marks[ij[hidden, 1], ij[hidden, 0]] = 255
