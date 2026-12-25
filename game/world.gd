@@ -13,6 +13,8 @@ const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
 const Coach = preload("res://coach.gd")
 const Dressing = preload("res://dressing.gd")
+const Named = preload("res://named.gd")
+const Content = preload("res://content.gd")
 const SeaChest = preload("res://sea_chest.gd")
 const Clock = preload("res://clock.gd")
 const Weather = preload("res://weather.gd")
@@ -65,6 +67,7 @@ var clock := Clock.new()
 # is fine and nothing lies on the ground.
 var weather := Weather.new()
 var folk
+var named := Named.new()     # how often those with names have fallen for nothing
 var coach                    # Barrow, who is no traveller but may be bitten and raised like one
 # What travellers did lately, for residents to gossip about (voices.gd).
 # Kept in memory only, and only things the whole village could have seen.
@@ -315,8 +318,26 @@ func untended(g: Guest):
 		if other.fight.care.target==g.fight.get_instance_id():
 			other.fight.care.release()
 
+# A find or a necklace set down for somebody, and not taken, goes back to whoever
+# set it down, when its time is up or when they leave. Ordinary goods don't.
+func hand_back(b: Dictionary):
+	var g: Guest = people.get(b.get("who",""))
+	if not g:
+		return
+	for id in b.items.filter(func(item): return Named.precious(Wardrobe.ITEMS[item])):
+		b.items.erase(id)
+		var title: String = Wardrobe.ITEMS[id].title
+		g.fight.log_event("Nobody took it. You have %s back." % title if g.book.recover(id) else "Nobody took it. %s is in your sea chest." % title)
+		g.changed = true
+		g.dirty = true
+
 func leave(who: String):
 	var g: Guest = people[who]
+	for n in drops.keys():
+		if drops[n].get("who","")==who:
+			hand_back(drops[n])
+			if drops[n].items.is_empty():
+				drops.erase(n)
 	sharing.leave(who)
 	interrupt(g)
 	making.stop(who,"gone")
@@ -479,6 +500,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			f.care.release()
 		f.log_event(g.book.torch_line())
 	elif verb=="wear" and key in ["on","off"]:
+		if Wardrobe.ITEMS.get(id,{}).get("slot","")==Named.NECK and g.threatened():
+			f.log_event(Content.hint("not_now"))
+			return {}
 		if not g.book.change(id,key=="off"):
 			return {}
 		f.log_event("Changed your attire.")
@@ -838,6 +862,11 @@ func award(s,finisher):
 	if s.definition.xp>=NOTABLE:
 		remember("hunt",{"who":finisher.who,"beast":s.definition.name})
 	var items: Array = finisher.book.spoils(s.definition)
+	# What a creature with a name leaves now and then, while it still teaches
+	# somebody who was there (named.gd).
+	var part := named.fell(s.definition.id,gains.values().any(func(gain): return gain>0),today())
+	if part:
+		items.append(part)
 	for item in items.filter(Draw.rare):
 		draw.open(s,item,finisher.who)
 	items = items.filter(func(item): return not Draw.rare(item))
@@ -966,6 +995,7 @@ func step():
 	draw.advance()
 	for n in drops.keys():
 		if tick>=drops[n].until:
+			hand_back(drops[n])
 			drops.erase(n)
 	for who in people.keys():
 		var g: Guest = people[who]

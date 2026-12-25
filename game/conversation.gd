@@ -12,6 +12,7 @@ const Services = preload("res://services.gd")
 const Needs = preload("res://needs.gd")
 const Neighbors = preload("res://neighbors.gd")
 const Haul = preload("res://haul.gd")
+const Named = preload("res://named.gd")
 const Traveler = preload("res://traveler.gd")
 const WIDE := 440.0
 const LEFT := 16.0
@@ -214,7 +215,7 @@ func groups() -> Array:
 		elif offer[0]=="hilt":
 			lessons.append(row("lesson",offer[0],parts[0],"sword",aside))
 		else:
-			acts.append(row("plain",offer[0],offer[1],{"harvest":"stone","cover":"shield","rush":"sword","map":"map","gate judge":"shield","gate pay":"glints"}.get(offer[0],"speak")))
+			acts.append(row("plain",offer[0],offer[1],"old_claw" if Named.ours(offer[0]) else {"harvest":"stone","cover":"shield","rush":"sword","map":"map","gate judge":"shield","gate pay":"glints"}.get(offer[0],"speak")))
 	if acts:
 		out.append(["Decide" if acts.size()>1 else "Do",acts])
 	if lessons:

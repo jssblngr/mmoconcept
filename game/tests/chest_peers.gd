@@ -117,10 +117,12 @@ func serve():
 	mark("there")
 	await until(func(): return seen("Mara stowed") and seen("Thorn looked"),"both have used it")
 	check(net.world.people.Mara.book.chest=={"grain":22} and net.world.people.Thorn.book.chest.is_empty(),"to each their own")
+	# They may be gone again by the time this is asked.
+	var hers = net.world.people.Mara.book
 	place(net.world.people.Mara.fight.motion.START)
 	mark("away")
 	await until(func(): return seen("Mara done") and seen("Thorn done"),"both have tried from afar")
-	check(net.world.people.Mara.book.chest=={"grain":22},"and it is still there")
+	check(hers.chest=={"grain":22},"and it is still there")
 	for i in 1800:
 		if seen("stop"):
 			break
