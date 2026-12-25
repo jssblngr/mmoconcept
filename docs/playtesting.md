@@ -1504,12 +1504,14 @@ The full round passed, and wisp, ember, life, the sound trace and the views with
 
 **Spoilers.** [What it is](teachers.md#the-way-over-the-lagoon) · [How it works](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both), steps 1 and 6 of the light
 
-**Change.** On a night without a way somebody’s own light shows the rocks, and carries them and whoever keeps close. Version 0.72.0 and protocol 62 on the branch, archive as before.
+**Change.** On a night without a way somebody’s own light shows the rocks, and carries them and whoever keeps close. Version 0.73.0, protocol 63, archive 20 as before.
 
 | Run | What it covers |
 | --- | --- |
 | `tests/lagoon.gd` | At new moon: one over and back in their own light, each step foreseen exactly; just as far as it reaches, with ten lessons and with sixty; a friend led over and back; a friend who falls behind, goes back, or is fetched; the light going out half way, of itself, by hand and with whoever signs out; the pool’s light, a torch, the day and a client’s word, none of which do it; under a moon as before; Seren’s line; what is drawn. In 70 seconds |
+| the same, for whoever falls out there | Under a moon they lie where they fell and a Healer walks out and raises them; when it sets they are on dry ground within half a minute, and a Healer reaches them from the shore or from behind; the same when a light goes out or is carried away; nobody who lies on land is moved. As a light: told of no way and no moonlight there, the thread leads to wherever the body is by now, back into it, and to ground from the shore and from the middle of the water. All of it solo as well |
 | the same, over a delay | A friend 2.5 m behind and one at the very edge, at 0, 100 and 200 ms there and back: no correction at all |
+| `tests/wisp.gd` | A light that sees somebody with a light of their own isn’t told that it is theirs |
 | `sh tools/rocks.sh` | A real server and two real clients in a minute. One tries it alone, is led over, and goes home in the dark. Out on the rocks they were off by 0 and 2 cm, on a bad line (`NETEM="90 30 0.03"`) by 8 and 4 |
 
 **Measured.** With nobody alight it takes the server less than a millionth of a second a tick, and with ten lights far away eight.

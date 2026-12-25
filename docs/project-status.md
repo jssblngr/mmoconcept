@@ -1,6 +1,12 @@
-# The Clearing · POC 0.71.0
+# The Clearing · POC 0.73.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.73 · Odds and ends · 25 December
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.73.0`, protocol 63; archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+
+What it is, with a picture and the Mac playtest route, is on the [spoiler page](teachers.md#a-playtest-route-for-both): step 6 of the second list, about five minutes, solo. No page a player reads says more than that small things were put right. [Checks](playtesting.md)
 
 ## 0.71 · A light in the mist · 25 December
 

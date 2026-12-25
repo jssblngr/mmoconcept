@@ -188,6 +188,8 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 - **Seren notices.** To somebody she knows who was led over on a night without a moon she says, once: “There’s no moon. You brought one? Well. Wipe your feet.”
 - **Clouds** make the rocks hard to see. They still carry.
 - **Nobody is ever stranded.** Wading back to the south shore works at any hour, by day as well.
+- **Whoever falls out there** lies on the rocks as long as there are any, and a Healer who walks out can raise them. When the moon has set, or the light that led them is gone, the water brings them to the south shore, where anybody can get to them. It takes half a minute at most. A light of one’s own goes out when one falls, so on a night without a moon whoever carried it drifts in at once, unless a second light is near.
+- **A small light** ([the wisp](technical-architecture.md#getting-up-as-a-light)) is shown nothing of the rocks, nor of anybody’s moonlight on the lagoon, and whether a light elsewhere is somebody’s own it isn’t told. It can go to ground from out there as from anywhere.
 - **They stay faint,** also under a full moon, and never stand out of the water. Whoever walks on them stands in it up to the ankles.
 - **No ice.** The lagoon didn’t freeze over in three winters that were worked out, so nobody walks round the secret in the cold months.
 - **The two old stones** on the shore are gone since 0.68.1, at the creator’s word. The well between them went with 0.64.
@@ -296,7 +298,7 @@ Solo, about five minutes.
 3. By night, press **6**. Walk about with a sword in hand. Press **6** again and watch the Spirit bar.
 4. Light it and keep it until it goes out. Then try at once to light it again.
 5. Walk through town with it: the tavern, the yard, the lane.
-6. Press **Y** until the log says “New moon”, go to the lagoon’s south shore by night, and look at the water. Then press **6** and walk over. Watch what is behind you as well. Talk to Seren, twice if you haven’t met. Put it out and walk home.
+6. Press **Y** until the log says “New moon”, go to the lagoon’s south shore by night, and look at the water. Then press **6** and walk over. Watch what is behind you as well. Talk to Seren, twice if you haven’t met. Put it out and walk home. If you like, fall on the rocks (**X**), get up (**Space**), and see where your body is after half a minute.
 
 **For gold, red and blue together,** as a Healer: get the pool’s light, walk out, take the ember in hand and press **Shift+F10**. A helper stands there badly hurt, and your Spirit is out. Press into them, let go, and press again: red and blue. Rest for a quarter of a minute and press once more: gold and blue, for a second or two.
 

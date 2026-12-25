@@ -333,6 +333,9 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **The server** (`world.gd lead`) takes them down before anybody steps, and only from those who have one lit. With nobody it is one comparison a tick.
 - **A client** is told whose light is their own by the highest bit of the byte for its reach, which counts in eighths of a metre since then. So it is still two bytes, and `own_reach` keeps to the same steps. [prediction.gd](../game/prediction.gd) `shine` reckons where a friend’s light will be at each step from how fast they walk. Without that a friend at its edge was off by up to 1.6 m at 200 ms; with it by nothing, as long as both walk on evenly.
 - **What one sees.** `lagoon_view.gd` gives moonrock.gdshader the six nearest lights. `sea.gd footing` raises whoever stands in one onto the rocks.
+- **Whoever falls out there.** `lagoon.gd bring` moves a body that neither the moon nor a light holds up, at 1.2 m a second along the way to the south shore, until there is dry ground on all sides of it. The server does it in `step`, solo play in `_physics_process`, each only for somebody who has fallen within 60 m. The wisp's `home` goes with the body, also when ice has thawed under it.
+- **Mending on the rocks.** A Healer's hand needs clear ground between the two (`care.gd select_patient`), and that didn't count a way that carries them. So since 0.64 nobody could be mended or raised out there. Now it asks `motion.opening` as well. The same goes for the other hidden ways, for whoever has them open.
+- **What a wisp is sent.** `wisp.gd veil` says there is no way, as before, takes the moonlight off everybody within 60 m of the lagoon, and elsewhere takes away the bit that says it is their own. So a changed client can't draw the rocks. In solo play they are hidden while one is a light.
 
 **The pool.**
 

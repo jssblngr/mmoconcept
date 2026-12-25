@@ -4,6 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.73 · Odds and ends · 25 December 2026
+
+- **Small things were put right.**
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.71 · A light in the mist · 25 December 2026
 
 ![Four shrines of an old man in stone, with a tree growing from his back](art/wisp/places.jpg)
