@@ -56,7 +56,7 @@ var _lock := Mutex.new()
 var _closing := false
 var _orders := []            # from the world, under the lock
 var _heard := []             # for the world, under the lock
-var _steered := []           # [number, steers] likewise
+var _steered := {}           # number -> steers, likewise
 var _busy := 0               # microseconds of work since last asked, likewise
 var _skipped := 0            # rounds nobody was told of, for there was no time
 
@@ -84,7 +84,7 @@ func collect() -> Array:
 	_lock.lock()
 	var out := [_heard,_steered]
 	_heard = []
-	_steered = []
+	_steered = {}
 	_lock.unlock()
 	return out
 
@@ -133,7 +133,11 @@ func _run():
 		var took := Time.get_ticks_usec()-began
 		_lock.lock()
 		_heard.append_array(news)
-		_steered.append_array(steered)
+		for pair: Array in steered:
+			if _steered.has(pair[0]):
+				_steered[pair[0]].append_array(pair[1])
+			else:
+				_steered[pair[0]] = pair[1]
 		_busy += took
 		_lock.unlock()
 		news = []

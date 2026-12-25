@@ -600,8 +600,7 @@ func steer(peer: int,steers: Array):
 		return
 	var g = world.people.get(s.who)
 	if g:
-		for one: Array in steers:
-			world.steer(g,one[0],one[1],one[2],one[3])
+		g.told_to(world,steers)
 
 func strike(s: Session):
 	s.strikes += 1

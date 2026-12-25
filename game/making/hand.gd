@@ -16,6 +16,7 @@ var book                     # wardrobe.gd, to look at (visits, profession). Nev
 var delay := 0.0             # their connection there and back in seconds, .25 at most
 var here := true             # connected
 var level := 0               # the storey they are on
+var close := true            # a work is within their sight, or not far beyond it
 var fight                    # encounter.gd
 
 var work                     # the work they are at, or null

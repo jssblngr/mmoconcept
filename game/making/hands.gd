@@ -129,6 +129,14 @@ func know(who: String,fight,book,heading: Vector2,active: bool,here:=true,delay:
 	if tick%15==0:
 		hand.torch = book.holding(book.TORCH)!=""
 
+# Whether anything here may concern whoever stands there, before they have gone
+# a few steps.
+func close_to(p: Vector2) -> bool:
+	for w in order:
+		if w.away(p)<=w.sight+2*MARGIN:
+			return true
+	return false
+
 # sky: hour, moon and tide.
 func step(dt: float,sky: Dictionary):
 	if works.is_empty():

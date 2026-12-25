@@ -96,9 +96,9 @@ func hear():
 						turned_away.emit(number)
 				"delays":
 					delays.merge(number,true)
-		for what: Array in got[1]:
-			if open.has(what[0]):
-				steered.emit(what[0],what[1])
+		for number: int in got[1]:
+			if open.has(number):
+				steered.emit(number,got[1][number])
 
 func _order(number: int,what: Array):
 	orders[number%Protocol.MOST_DOORS].append(what)
