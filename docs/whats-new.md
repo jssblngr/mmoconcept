@@ -4,6 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.69.1 · Quicker with the rats · 25 December 2026
+
+- **Trained Fighters make short work of easy creatures.** The more you have learned, the more often one blow of the sword is enough for a rat. You go back to the well less often. Dangerous creatures are as tough as ever.
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.69 · After dark · 25 December 2026
 
 - **Not every light in the night is a torch.** If you see one, it’s somebody’s, and they came by it honestly. We’ll leave it at that.

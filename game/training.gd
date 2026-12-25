@@ -218,6 +218,15 @@ static func wide(own: float,lesson: float) -> float:
 	var gap := maxf(0,lesson-own)
 	return LANDING.most*gap*gap/(gap*gap+LANDING.half*LANDING.half)
 
+# How often a blow of the sword counts double against an easy creature, for a
+# hand far above it. Nothing beyond `easy`, and nothing for a hand no better than
+# a Fighter's on their first day, however easy the creature.
+static func sure(own: float,lesson: float) -> float:
+	var gap: float = own-maxf(lesson+LANDING.sure_from,hand("Fighter"))
+	if lesson>LANDING.easy or gap<=0:
+		return 0.0
+	return LANDING.sure_most*gap*gap/(gap*gap+LANDING.sure_half*LANDING.sure_half)
+
 static func apply(p,role: String,xp: Dictionary):
 	var held := levels(xp)
 	var total := 0

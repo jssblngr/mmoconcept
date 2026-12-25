@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.69.0. The server uses protocol 59 and should report tile check `b135a052c048`. Existing saves still work and are kept as archive 19 from then on, so **back up world-data first**: 0.68 and earlier cannot read a traveler saved since 0.69. Keep your world-data folder when updating.
+Update players and host together to 0.69.1. The server uses protocol 59 and should report tile check `b135a052c048`. Existing saves still work and are kept as archive 19 from then on, so **back up world-data first**: 0.68 and earlier cannot read a traveler saved since 0.69. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -302,6 +302,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.69.1 build still uses protocol 59 and traveler archive 19, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
 
 The 0.69.0 build uses protocol 59 and traveler archive 19, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.69. The land is as it was. Nothing needs setting up.
 
