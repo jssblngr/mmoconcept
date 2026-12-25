@@ -1,6 +1,19 @@
-# The Clearing · POC 0.71.0
+# The Clearing · POC 0.72.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.72 · Making things, simpler · 25 December
+
+**On `main` since 25 December, at the creator’s word.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.0`, protocol 62, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+
+**Creator direction** after playing all three: the forge a little too hard, felling "definitely too complicated", fishing "a little too clunky and cumbersome". [Their words](decisions.md#25-december--making-things-simpler)
+
+- **[Felling](crafting/felling.md):** E at the tree, E at the log. Nothing else.
+- **[The forge](crafting/forge.md):** warming and striking stay. Every hot blow brings it nearer, nothing cracks, and the smith says when it is done. About half a minute for a head.
+- **[Fishing](crafting/fishing.md):** cast, hook, follow the arrows left and right, caught. About 5 to 9 seconds a fish.
+- **Not built:** fishing skill and gear, which the creator wants to decide what can be landed.
+
+**Mac playtest route:** at the foot of each of the three pages, under ten minutes in all.
 
 ## 0.71 · A light in the mist · 25 December
 

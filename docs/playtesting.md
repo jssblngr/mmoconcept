@@ -2514,3 +2514,18 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 
 **Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles were still made on others, so `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Since then tiles are made on the main thread there too, and [it no longer turns up](#without-a-screen-one-thread). Neither players nor the server were affected: a server draws nothing.
 
+## 0.72 · Making things, simpler
+
+The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get right, felling too complicated, Tarn hard to find, fishing clunky. [Their words](decisions.md#25-december--making-things-simpler) are kept apart from the results here.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026, on 0.70.0.** 0 failures in the seven gameplay suites, content, folk, mayor, water, felling, forge and fishing, `life.sh`, `shared.sh`, `fishing.sh` and `forge.sh` (a real server and two clients each). The suites also ran on an untouched copy of 0.70.0 before, except mayor and water; of the scripts only `life.sh` did. `online.sh`, accounts, sharing and select were run later, for 0.72.0.
+
+**Again with 0.71.0 joined in:** the same suites and scripts, `wisp` and `earth`, 0 failures. `wisp.sh` sometimes fails "her own eyes and the server agree to a step or two" when other scripts run beside it: 2 runs in 7 here, and 2 in 4 on untouched 0.71.0 with four at once. Alone it passed twice on each. Run it by itself.
+
+**As 0.72.0, protocol 62, before it went to `main`:** 0 failures in the seven gameplay suites, content, chunking, wire, accounts, sharing, select, felling, most of forge and fishing, `life.sh`, `shared.sh`, `online.sh`, `fishing.sh`, `forge.sh` and `wisp.sh`. The server reports tile check `e78cef1f4e30`, as in 0.71.0.
+
+**`hands` fails one check here and on the untouched copy:** with a busy snapshot the message is 1394 bytes.
+
+**Looked at:** a film of one mackerel by day, from cast to satchel, through the real cursor and **E**. Pictures of a tree cut, falling and split, and of the bar in the fire, half beaten, ready and quenched.
+
+**Needs the Mac.** All three with a real hand. Whether they are still worth doing a tenth time, now that they are easy. The sounds.
