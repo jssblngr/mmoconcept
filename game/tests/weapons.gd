@@ -183,7 +183,7 @@ func saves():
 	b.fight.player.cooldown = 1.6
 	check(b.save(),"saved with a maul on their shoulder")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(b.file))
-	check(data.blade=="Dagger" and not JSON.stringify(data).contains("Maul") and data.version==23,"nothing of it is kept")
+	check(data.blade=="Dagger" and not JSON.stringify(data).contains("Maul") and data.version==24,"nothing of it is kept")
 	var again := bound(bout("Sword"))
 	check(again.restore("user://arms.json") and again.wielded()=="Dagger" and again.fight.player.force==.5 and again.fight.player.interval==.5,"a newcomer's dagger is one")
 	# Before 23 it was a picture of a dagger, and struck as a sword does.

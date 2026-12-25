@@ -715,7 +715,7 @@ func collect(id: String,skill: String) -> String:
 	materials[skill] = limit
 	lessons.get_or_add(skill,0)
 	# Since 0.40 a teacher never says how many lessons a set holds.
-	return "Here are fresh materials in %s. Press L and select Train to begin." % Training.title(skill)
+	return Training.COURSES[id].lines.get("gives","Here are fresh materials in %s. Press L and select Train to begin." % Training.title(skill))
 
 func manage(skill: String,action: String) -> bool:
 	if skill not in materials:

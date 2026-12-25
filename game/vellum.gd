@@ -70,7 +70,7 @@ const PICTURES := {
 	"glints":"goods/glints","stone":"own/ember","still":"own/crescent","sword":"goods/sword","knife":"tools/knife","maul":"tools/hammer","shield":"goods/shield",
 	"Fitness":"skills/fitness","Renewal":"skills/renewal","Poise":"skills/poise","Footwork":"skills/footwork","Dodge":"skills/dodge",
 	"Aim":"skills/aim","Force":"skills/force","Endurance":"skills/endurance","Vanguard":"skills/vanguard","Flow":"skills/flow","Kindling":"skills/flow",
-	"Mending":"skills/mending","Solace":"skills/solace","Stewardship":"skills/stewardship","Spirit":"hud/spirit",
+	"Mending":"skills/mending","Solace":"skills/solace","Watch":"markers/watchtower","Tending":"markers/campfire","Stewardship":"skills/stewardship","Spirit":"hud/spirit",
 	"Raising":"care/raise","Houndlore":"creatures/wolf","Pathfinding":"markers/signpost","Challenge":"goods/shield",
 	"Traveller":"professions/traveller","Fighter":"professions/fighter","Healer":"professions/healer",
 	"map":"hud/map","satchel":"hud/satchel","chest":"dock/crate","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","system":"hud/settings","speak":"hud/speak",
