@@ -8,6 +8,7 @@
 # edge     single fights at the edge of what they can do
 # hounds   four Holt hounds at 20 ranks, 48 times
 # never    the same, with a Healer who never gives of themselves
+# bold     they go on with half their Health, and not only with three quarters
 extends "res://tests/balance.gd"
 
 class Hearth extends "res://tests/party.gd":
@@ -16,6 +17,8 @@ class Hearth extends "res://tests/party.gd":
 	const FOR := [.45,.6]
 	const WHILE := [.35,.6]
 	var between := false     # nothing left to fight
+	var fit_at := .75        # they go on once everybody has so much of their Health
+	var linger := 0.0        # and not before so many seconds, when they walk on meanwhile
 	var helpless := 0.0      # seconds somebody was hurt and the Healer couldn't help
 	var idle := 0.0          # seconds of a fight in which the Healer mended nobody
 	var given := 0.0         # Health of their own that went
@@ -141,6 +144,7 @@ class Hearth extends "res://tests/party.gd":
 		var fell := 0
 		var lost := false
 		var fought := 0.0
+		var after := []          # what each had left when the last creature fell
 		between = false
 		var hold_on := 150*60
 		while t<hold_on:
@@ -153,8 +157,9 @@ class Hearth extends "res://tests/party.gd":
 				if not between:
 					between = true
 					fought = t*DT
+					after = people.map(func(g): return g.fight.player.health/g.fight.player.vitality)
 					hold_on = t+int(patience*60)
-				if here.all(func(g): return g.fight.player.health>=g.fight.player.vitality*.75):
+				if here.all(func(g): return g.fight.player.health>=g.fight.player.vitality*fit_at) and t*DT-fought>=linger:
 					break
 			for g in here:
 				g.set_meta("was",g.fight.player.health)
@@ -172,8 +177,8 @@ class Hearth extends "res://tests/party.gd":
 					fell += 1
 			t += 1
 		var alive := people.filter(func(g): return not g.has_meta("gone") and g.fight.player.health>0)
-		var fit: bool = alive.size()==people.size() and people.all(func(g): return g.fight.player.health>=g.fight.player.vitality*.74)
-		return {"seconds":t*DT,"fought":fought if between else t*DT,"home":not lost and alive.size()==people.size(),"fit":fit,"fell":fell,
+		var fit: bool = alive.size()==people.size() and people.all(func(g): return g.fight.player.health>=g.fight.player.vitality*(fit_at-.01))
+		return {"seconds":t*DT,"fought":fought if between else t*DT,"home":not lost and alive.size()==people.size(),"fit":fit,"fell":fell,"after":after,
 			"learned":people.map(func(g): return g.book.practice-g.get_meta("initial")),
 			"states":people.map(func(g): return [g.fight.player.health/g.fight.player.vitality,g.fight.player.spirit,g.fight.player.spirit_max,g.fight.player.spirit_rate])}
 
@@ -186,6 +191,8 @@ func _initialize():
 	hearth.mend_below = .92
 	# "never": they rest instead of giving their own Health.
 	hearth.gives = "never" not in OS.get_cmdline_user_args()
+	if "bold" in OS.get_cmdline_user_args():
+		hearth.fit_at = .5
 	for word in OS.get_cmdline_user_args():
 		if word in ["evening","outing","edge","hounds"]:
 			call(word)

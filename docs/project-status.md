@@ -1,10 +1,10 @@
-# The Clearing · POC 0.68.1
+# The Clearing · POC 0.69.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
 ## Getting up as a light · 24 December
 
-**On the branch `claude/lore-wisp`, on top of 0.68, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Protocol 61 and archive 20 there. The game remembers where each traveller has walked, and whoever falls may get up as a small light and go for help.
+**On the branch `claude/lore-wisp`, on top of 0.69, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Protocol 61 and archive 20 there. The game remembers where each traveller has walked, and whoever falls may get up as a small light and go for help.
 
 ![The town as a light sees it, and the light as the town sees it](art/wisp/town.jpg)
 
@@ -39,6 +39,12 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 [How it works](technical-architecture.md#getting-up-as-a-light) · [Checks](playtesting.md#getting-up-as-a-light)
 
+## 0.69 · After dark · 25 December
+
+**On `main` since 25 December.** The creator leaves it to the lore session to merge what it has read and tested. Built and tested on Linux, not yet tried on a Mac. Version `0.69.0`, protocol 59, archive 19, tile check `b135a052c048` as before. **Host and players update together.** Once 0.69 has saved a traveller, older versions can’t open them.
+
+What it is, the pictures and the Mac playtest route are on the [spoiler page](teachers.md#a-light-of-their-own), and no page a player reads says more than that not every light is a torch. [Checks](playtesting.md)
+
 ## 0.68.1 · Only sand · 25 December
 
 **On `main`, asked for by the creator:** "the old buttons are still near the moonpool and should be removed lol". The two flat stones on the lagoon's shore, which did nothing since 0.64, are gone with their markers and their code. Ula says a gale had them. Built and tested on Linux, not yet tried on a Mac. Version `0.68.1`, protocol 58 and archive 18 as before, tile check `b135a052c048`. **Host and players update together.** Saves are untouched.
@@ -63,9 +69,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Healers who exist keep every point** they earned. Spirit and Flow became Kindling. Tested with seventeen saves made by 0.62 itself.
 - **In a hard fight giving is worth a lot:** a group of twenty ranks each comes home 69% of the time, as before 0.68, and 42% if their Healer won't give. *Bots.*
 
-**Alone, a new Healer still has the first 50 ranks sooner than a Fighter:** after about 117 minutes of hunting, a Fighter after about 158. *Bots, two runs each.*
+**Alone, a new Healer has the first 50 ranks about as fast as a Fighter:** after about 105 minutes of hunting, a Fighter after 98. Before 0.68 it was 95. *Bots, two or three runs each. An earlier figure of 158 for the Fighter was wrong.* [How, and why](economy.md#a-new-healer-alone)
 
-**What I would watch: the middle of the first evening.** A new Healer with two Fighters has 15 ranks after two hours, where it was 10 in 0.62. But from about 25 minutes to an hour and a half, one den to the next takes 101 seconds and not 66, and for 15 of them somebody is hurt while the Healer has nothing to give. The Fighters learn a third less in that stretch. If it bores people, let a new Healer mend 3 Health a second and not 2: that is one number, `first` in teachers.json, and it takes nearly all of the waiting away. [All the numbers](economy.md#the-first-evening)
+**What I would watch: a Healer who joins two Fighters on the very first evening and only mends.** Hardly anybody will begin like that. They have 15 ranks after two hours, where it was 10 in 0.62. But from about 25 minutes to an hour and a half, one den to the next takes 101 seconds and not 66, and for 15 of them somebody is hurt while the Healer has nothing to give. The Fighters learn a third less in that stretch. If it bores people, let a new Healer mend 3 Health a second and not 2: that is one number, `first` in teachers.json, and it takes nearly all of the waiting away. [All the numbers](economy.md#a-first-evening-of-only-mending)
 
 **Mac playtest route (about 10 minutes, solo).**
 1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Pull, let the import finish, press **F5**, with a traveller who is a Healer. Turn the sound up.

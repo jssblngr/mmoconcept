@@ -324,7 +324,13 @@ func alone():
 	coast.interact()
 	check(coast.fight.player.health==Earth.DATA.health and coast.motion.point.distance_to(Earth.STATUES[0].at)<4 and coast.book.debt>0,"and then it is done")
 	coast._physics_process(1.0/60)
-	check(coast.drift.soiled and coast.drift.home>0 and coast.drift.muddy>.9 and coast.hero.has_meta("mud") and coast.hero.fallen==0,"up through the earth, and muddy")
+	check(coast.drift.soiled and coast.drift.home>0 and coast.drift.muddy>.9 and coast.hero.soil.size()==2 and coast.hero.fallen==0,"up through the earth, and muddy")
+	# The light of mending lies over the mud, and neither hides the other.
+	coast.hero.show_mending(.3)
+	var parts: Array = coast.hero.Guise.Face.parts(coast.hero.skeleton)
+	check(not parts.is_empty() and parts.all(func(part): return part.material_overlay in coast.hero.soil) and coast.hero.soil.all(func(skin): return skin.next_pass==coast.hero.rim),"what shines lies over the mud")
+	coast.hero.show_mending(0.0)
+	check(coast.hero.soil.all(func(skin): return skin.next_pass==null),"and goes, and the mud stays")
 	for i in 200:
 		coast._physics_process(1.0/60)
 	check(coast.drift.home==0 and not coast.drift.mist.visible and coast.meadow.visible,"and the day is there again")

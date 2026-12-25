@@ -16,6 +16,12 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **The lights in the marsh** don't touch you any more. Try and touch one.
 - **Host and players update together.** Travelers are kept. Where you have walked is remembered from 0.64 on.
 
+## 0.69 · After dark · 25 December 2026
+
+- **Not every light in the night is a torch.** If you see one, it’s somebody’s, and they came by it honestly. We’ll leave it at that.
+- **Mending glows on whoever it glows on,** whatever else is shining on them.
+- **Host and players update together.** Once 0.69 has saved a traveler, older versions can’t open them.
+
 ## 0.68.1 · Only sand · 25 December 2026
 
 - **The two old flat stones at Moonpool are gone.** They hadn’t done anything for a while. Ula has her own idea of where they went.

@@ -1191,15 +1191,33 @@ static func drained(skin: Color) -> Color:
 	var out := skin.lerp(Color(grey,grey,grey),.8)
 	return Color(clampf(out.r*1.18+.035,0,1),clampf(out.g*1.22+.045,0,1),clampf(out.b*1.28+.06,0,1))
 
-# What lies over the figure: the light of mending, and paleness on the face.
+# What lies over the figure, one over the other so that none hides another:
+# paleness on the face, earth, moonlight, and the light of mending or of giving.
+var soil := []               # what they wear, and the face (mud.gd), or nothing
 func overlay():
 	var light: Material = rim if halo and halo.visible else null
+	var over := [light,light]          # what they wear, and the face
+	if light:
+		light.set_shader_parameter("moonlit",float(moon!=null and moon.visible))
+	if moon and moon.visible:
+		over = [moon.skin,moon.mask]
+		for look in over:
+			# Added up they would only be white: the blue stays inside, and
+			# leaves the edges to the other.
+			look.set_shader_parameter("shared",float(light!=null))
+			look.next_pass = light
+	# Earth is on them, and whatever shines lies over it.
+	for i in soil.size():
+		soil[i].next_pass = over[i]
+		over[i] = soil[i]
 	for part in Guise.Face.parts(skeleton):
-		part.material_overlay = light
+		part.material_overlay = over[0]
 	var face = skeleton.get_node_or_null("Face")
-	if face and pale>.004:
-		_blanch.next_pass = light
-		face.material_overlay = _blanch
+	if face:
+		face.material_overlay = over[1]
+		if pale>.004:
+			_blanch.next_pass = over[1]
+			face.material_overlay = _blanch
 
 # The Moon's light on them, as moonlight.gd shown() has it: how far up them it
 # stands and how far it reaches, or nothing.

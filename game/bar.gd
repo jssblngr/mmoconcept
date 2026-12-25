@@ -12,10 +12,13 @@ const SLOTS := 6
 const ACROSS := 44.0
 const GAP := 6.0
 # Somebody without an ember or a bow sees an empty place there, and the
-# thing itself on the day they get one. The sixth is left for what comes.
-const FIRST := ["sword","torch","stone","bow","mend",""]
+# thing itself on the day they get one. So with the sixth.
+const FIRST := ["sword","torch","stone","bow","mend","still"]
+# What there was no place for yet when a bar was kept without its "|" (0.63).
+const NEWER := ["still"]
 var coast
 var layout := FIRST.duplicate()
+var coming := []            # not theirs yet, and put out of its place: see welcome()
 var whose := "nobody"
 var hover := -1
 var struck := -1            # pressed just now, and for how long it still shows
@@ -46,6 +49,8 @@ func _process(dt):
 		return
 	if whose!=traveller():
 		recall()
+	if coming:
+		welcome()
 	fading = maxf(0,fading-dt)
 	var now := [hover,struck if fading>0 else -1,arranging(),coast.fight.player.health>0]
 	for id in layout:
@@ -97,10 +102,29 @@ func put(id: String,i: int):
 	layout[i] = id
 	if from>=0:
 		layout[from] = out
-	elif out and not shown(out) and "" in layout:
+	elif out and not shown(out):
 		# Nobody can see that something was meant to come here one day.
-		layout[layout.find("")] = out
+		if "" in layout:
+			layout[layout.find("")] = out
+		else:
+			coming.append(out)
 	keep()
+
+# On the day somebody gets what was put out of its place, it takes the first one
+# that looks empty. On a full bar it doesn't push itself in: the page has it.
+func welcome():
+	for id in coming.duplicate():
+		if not shown(id):
+			continue
+		coming.erase(id)
+		var free := layout.find("")
+		if free<0:
+			free = layout.find_custom(func(other): return not shown(other))
+		if free>=0 and id not in layout:
+			if layout[free]:
+				coming.append(layout[free])
+			layout[free] = id
+		keep()
 
 func clear(i: int):
 	layout[i] = ""
@@ -108,6 +132,7 @@ func clear(i: int):
 
 func start_over():
 	layout = FIRST.duplicate()
+	coming.clear()
 	keep()
 
 # Which number does this, from 1, or 0.
@@ -127,24 +152,35 @@ func real() -> bool:
 
 func keep():
 	if real():
-		Profile.keep(coast.net,"bar",{traveller():",".join(layout)})
+		Profile.keep(coast.net,"bar",{traveller():",".join(layout)+"|"+",".join(coming)})
 	coast.panel.queue_redraw()
 
 func recall():
 	whose = traveller()
 	layout = FIRST.duplicate()
+	coming = []
 	if not real():
 		return
 	var file := ConfigFile.new()
 	file.load(Profile.FILE)
-	layout = read(str(file.get_value("bar",whose,"")))
+	var line := str(file.get_value("bar",whose,""))
+	layout = read(line)
+	coming = later(line,layout)
 
 # Whatever is not understood is an empty place, never an error.
 static func read(line: String) -> Array:
 	var out := []
-	for id in line.split(","):
+	for id in line.get_slice("|",0).split(","):
 		out.append(id if Deeds.known(id) and id not in out else "")
 	return out if out.size()==SLOTS else FIRST.duplicate()
+
+# What is still to come and has no place among them.
+static func later(line: String,places: Array) -> Array:
+	var out := []
+	for id in line.get_slice("|",1).split(",") if "|" in line else NEWER:
+		if Deeds.ALL.has(id) and id not in places and id not in out:
+			out.append(id)
+	return out
 
 # ---------------------------------------------------------------- the pointer
 
