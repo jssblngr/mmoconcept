@@ -1793,6 +1793,20 @@
 		},
 		{
 			"at": [
+				5688.5,
+				1696.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "Lights29_8",
+			"tile": [
+				29,
+				8
+			],
+			"variant": "far_wisp"
+		},
+		{
+			"at": [
 				5829.5,
 				1670.5
 			],
@@ -2518,6 +2532,20 @@
 				9
 			],
 			"variant": "bog_toad: 3, king_toad: 1"
+		},
+		{
+			"at": [
+				5280.5,
+				1760.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "Lights27_9",
+			"tile": [
+				27,
+				9
+			],
+			"variant": "far_wisp"
 		},
 		{
 			"at": [
@@ -3344,6 +3372,20 @@
 				10
 			],
 			"variant": "gloam_hound"
+		},
+		{
+			"at": [
+				5688.5,
+				2016.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "Lights29_10",
+			"tile": [
+				29,
+				10
+			],
+			"variant": "far_wisp"
 		},
 		{
 			"at": [
@@ -4814,6 +4856,20 @@
 				12
 			],
 			"variant": "grey_wolf"
+		},
+		{
+			"at": [
+				5216.5,
+				2400.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "Lights27_12",
+			"tile": [
+				27,
+				12
+			],
+			"variant": "far_wisp"
 		},
 		{
 			"at": [
@@ -7239,6 +7295,20 @@
 		},
 		{
 			"at": [
+				5336.5,
+				2880.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "Lights27_15",
+			"tile": [
+				27,
+				15
+			],
+			"variant": "far_wisp"
+		},
+		{
+			"at": [
 				5559.5,
 				2939.5
 			],
@@ -8048,6 +8118,20 @@
 				16
 			],
 			"variant": "meadow_grouse"
+		},
+		{
+			"at": [
+				5304.5,
+				3256.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "Lights27_16",
+			"tile": [
+				27,
+				16
+			],
+			"variant": "far_wisp"
 		},
 		{
 			"at": [
@@ -10319,6 +10403,20 @@
 		},
 		{
 			"at": [
+				5368.5,
+				3648.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "Lights27_19",
+			"tile": [
+				27,
+				19
+			],
+			"variant": "far_wisp"
+		},
+		{
+			"at": [
 				5510.5,
 				3772.5
 			],
@@ -10372,6 +10470,20 @@
 				19
 			],
 			"variant": "wood_grouse"
+		},
+		{
+			"at": [
+				5800.5,
+				3776.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "Lights30_19",
+			"tile": [
+				30,
+				19
+			],
+			"variant": "far_wisp"
 		},
 		{
 			"at": [
@@ -11114,6 +11226,20 @@
 				20
 			],
 			"variant": "stag: 2, doe: 3"
+		},
+		{
+			"at": [
+				5336.5,
+				3880.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "Lights27_20",
+			"tile": [
+				27,
+				20
+			],
+			"variant": "far_wisp"
 		},
 		{
 			"at": [
@@ -15709,6 +15835,20 @@
 		},
 		{
 			"at": [
+				5624.5,
+				4608.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "Lights29_24",
+			"tile": [
+				29,
+				24
+			],
+			"variant": "far_wisp"
+		},
+		{
+			"at": [
 				904.0,
 				4910.0
 			],
@@ -17389,6 +17529,20 @@
 		},
 		{
 			"at": [
+				5240.5,
+				5080.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "Lights27_26",
+			"tile": [
+				27,
+				26
+			],
+			"variant": "far_wisp"
+		},
+		{
+			"at": [
 				5543.5,
 				5016.5
 			],
@@ -17428,6 +17582,20 @@
 				26
 			],
 			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				5720.5,
+				5048.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "Lights29_26",
+			"tile": [
+				29,
+				26
+			],
+			"variant": "far_wisp"
 		},
 		{
 			"at": [
@@ -18845,6 +19013,20 @@
 		},
 		{
 			"at": [
+				5584.5,
+				5400.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "Lights29_28",
+			"tile": [
+				29,
+				28
+			],
+			"variant": "far_wisp"
+		},
+		{
+			"at": [
 				5890.5,
 				5487.5
 			],
@@ -18856,6 +19038,20 @@
 				28
 			],
 			"variant": "wood_grouse"
+		},
+		{
+			"at": [
+				5944.5,
+				5520.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "Lights30_28",
+			"tile": [
+				30,
+				28
+			],
+			"variant": "far_wisp"
 		},
 		{
 			"at": [
@@ -24066,7 +24262,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "d70f2497040b775f0326619e9e91aaff0329b063b15eb98246aa9f958aa3b099",
+	"digest": "52cc561fe5e4bf9853b9c89210e833bf9c1f3e9d5a326208790809c6b5650b1f",
 	"extent": [
 		384.0,
 		960.0,
