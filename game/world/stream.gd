@@ -80,11 +80,22 @@ static func reach(p: Vector2,key: Vector2i) -> float:
 	var area := Rect2(Map.origin(key),Vector2.ONE*Map.TILE)
 	return p.distance_to(p.clamp(area.position,area.end))
 
+# What tiles have cost in this frame, for whoever else has work that can wait
+# (neighbors.gd). A maker that only waits for the other core costs next to nothing.
+const BUSY := 500        # microseconds
+var _spent := 0
+var _spent_in := -1
+func busy() -> bool:
+	return _spent>BUSY and _spent_in==Engine.get_process_frames()
+
 func _process(dt: float):
 	if not map or not map.has_any_chunks():
 		return
 	_clock += dt
+	var began := Time.get_ticks_usec()
 	update(focus(),_clock<.25)
+	_spent = Time.get_ticks_usec()-began
+	_spent_in = Engine.get_process_frames()
 	if _clock>=.25:
 		_clock = 0
 

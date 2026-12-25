@@ -277,6 +277,10 @@ Each settlement has a spring of its own. You can rest there.
 
 Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the captain. She will tell you what she thinks of your chances, and Tolliver takes a toll from anyone who means to try all the same. Coming back is free.
 
+What the fort needs comes over the East Road with Barrow, who leaves the pier early in the morning and is there by night. The next day he goes back. If you find him lying in the road, he will stay there until a Healer presses into him, and things at the fort get a little dearer every day until he has been through again. People along the road can tell you whether he has been by.
+
+Oswin at the fort sells bandages. Pick one in your satchel and choose **Put one on**. It mends you slowly, up to half your Health, while you stand still with nothing after you. A bite tears it off.
+
 Creatures
 ---------
 

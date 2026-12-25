@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## Next · A light in the mist
+## 0.71 · A light in the mist · 25 December 2026
 
 ![Four shrines of an old man in stone, with a tree growing from his back](art/wisp/places.jpg)
 
@@ -14,7 +14,18 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Find his shrines and put your hand on them.** An old man in stone, with a tree growing from his back. You come up at the nearest one you've touched.
 - **Tarn, Hodge and others** have something to say about him.
 - **The lights in the marsh** don't touch you any more. Try and touch one.
-- **Host and players update together.** Travelers are kept. Where you have walked is remembered from 0.64 on.
+- **Host and players update together.** Travelers are kept. Where you have walked is remembered from 0.64 on. Once 0.71 has saved a traveler, older versions can’t open them.
+
+## 0.70 · Barrow drives the coach · 25 December 2026
+
+![Barrow on the road, in the evening at the fort, and lying where he fell](art/frontier/barrow.jpg)
+
+- **Barrow takes the coach to Fort Rostock.** He leaves the pier early in the morning and comes back the next day. Mind the passengers.
+- **The road is not safe, and he doesn't hit back.** If you find him lying there, he needs a Healer, and the fort needs him.
+- **Oswin at the fort sells bandages.** They mend you slowly, up to half, while you keep still. The longer the fort goes without the coach, the more he asks.
+- **Somebody new sits by Mab's fire,** and is cold.
+- **People you can't see no longer cost anything,** so the game needs less memory and the world has room to grow.
+- **Host and players update together.** Travelers are untouched.
 
 ## 0.69.1 · Quicker with the rats · 25 December 2026
 

@@ -294,7 +294,7 @@ static func heartbeat(p,own: float):
 static func depth(p) -> float:
 	if p.health>0:
 		return 0.0
-	return minf(RAISING.deepest,p.blow+deepened(p.lain))
+	return minf(RAISING.deepest,p.blow+(deepened(p.lain) if p.sinks else 0.0))
 
 # How much of a creature's lesson raising someone it felled is worth: the
 # harder the blow, the more. How long they lay is left out, so that nobody

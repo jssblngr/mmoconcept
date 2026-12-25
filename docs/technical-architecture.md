@@ -379,7 +379,7 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 ## Getting up as a light
 
-*Not in a version yet. Protocol 61 and archive 20 on its branch.* Whoever has fallen may leave their body as a wisp. [wisp.gd](../game/wisp.gd) holds the rules and the one step that moves it, for the server, solo play and a client's prediction. [wisp_view.gd](../game/wisp_view.gd) draws it. The numbers and words are in [wisp.json](../game/data/wisp.json).
+*Since 0.71.* Whoever has fallen may leave their body as a wisp. [wisp.gd](../game/wisp.gd) holds the rules and the one step that moves it, for the server, solo play and a client's prediction. [wisp_view.gd](../game/wisp_view.gd) draws it. The numbers and words are in [wisp.json](../game/data/wisp.json).
 
 - **The body stays a traveller like any other,** where it fell, with health, save and all. The light is `Guest.light`, a place and a speed, and `world.adrift` lists who has one. No creature, blade, resident, gate or traveller looks there, so nothing touches it and it wakes no land.
 - **Where it may go** is `walks.gd`, asked on the server every step. Close to unknown ground the mist holds it more and more. The square they lie in is always open. **Spoiler:** a square may reach from ground that everybody knows into a place that has to be found. Those are listed in wisp.json (`unfound`: the islet in the lagoon, and the cove under the southern cliff), and a light is kept out of each until its owner has stood in it. Which they have is `found` in the save, a bit for each, read with care. The doorways of the hive work for it as they do for a walker.
@@ -394,13 +394,13 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 
 ## Wisps that cannot be caught
 
-*Not in a version yet.* A creature with `elusive` in [creatures.json](../game/data/creatures.json) is hit as often as `Training.finds` says and no oftener: a curve over the traveller's hand (`landing` in teachers.json) that ends at `elusive`. `miss_chance` answers for a blade. For an arrow the server asks `Encounter.dodges` when the two meet. A miss flies on to where it was going, and the archer's own machine, which only foresees flights, always lets it fly on. The line on the ground doesn't mark such a creature either. Nothing else in the game takes health from a creature, so there is no way round it.
+*Since 0.71.* A creature with `elusive` in [creatures.json](../game/data/creatures.json) is hit as often as `Training.finds` says and no oftener: a curve over the traveller's hand (`landing` in teachers.json) that ends at `elusive`. `miss_chance` answers for a blade. For an arrow the server asks `Encounter.dodges` when the two meet. A miss flies on to where it was going, and the archer's own machine, which only foresees flights, always lets it fly on. The line on the ground doesn't mark such a creature either. Nothing else in the game takes health from a creature, so there is no way round it.
 
 The habit `lure` in [wild.gd](../game/wild.gd) never attacks. It keeps ahead of whoever follows, goes round them and not across, and runs from anybody within `flee_radius` at a runner's speed, inside its own ground. It minds the nearest traveller only, so two or three can cut it off. Those in the Blackspruce are the variant `far_wisp`, drawn exactly like the marsh ones and like somebody's own light. Their dens are in `CHOSEN` in tools/penobay/wilds.py. `hums` is the part of them that hum; which ones comes from their number, so every client agrees without being told.
 
 ## Going to ground
 
-*Not in a version yet.* [earth.gd](../game/earth.gd) has the rules, for the server and solo play alike, [earth.json](../game/data/earth.json) every number and word, and `Services.depart` does it. A shrine with `broken` can be touched and answers with its own line, but it is never remembered as the way back and never the nearest. `reminders` holds what four people in towns say, once each, to a traveller who has touched no whole shrine yet; `Services` puts it in front of the greeting, and leaves it out when there is a scolding to give.
+*Since 0.71.* [earth.gd](../game/earth.gd) has the rules, for the server and solo play alike, [earth.json](../game/data/earth.json) every number and word, and `Services.depart` does it. A shrine with `broken` can be touched and answers with its own line, but it is never remembered as the way back and never the nearest. `reminders` holds what four people in towns say, once each, to a traveller who has touched no whole shrine yet; `Services` puts it in front of the greeting, and leaves it out when there is a scolding to give.
 
 - **Asked first.** "ground" only answers with what he'll want, by how often they have gone while their star was up. "return" is the choice. The client asks for a second press.
 - **Where.** `statues` in the file. Once a second whoever is alive and within `touch` metres of one has touched it. They come up at the nearest of those, or at the first in the list. **Nothing stands on the tiles yet.**
@@ -780,3 +780,22 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 - **Apart** (residents.json). `Residents.nearest` and `within` pass such a resident over, so neither the window nor the server can open a conversation with one, and nobody else's prompt is hidden.
 - **Stray** (routines.json, `stray_on` in [folk.gd](../game/folk.gd)). Stops only where there is room to pass, never at a gate or beside another resident. The way between two spots is looked for once, straight over the grass, and kept in `ways` until the world closes. Every search now looks at a place only once, which helps everybody.
 - **When** (voices.json, `Voices.fits`). `folk.present` says what is so: the hour, the day, the moon and whether the sky is clear. A line whose facts aren't known isn't said. The server chooses and sends the words, so everybody near hears the same.
+- **Nobody near, nothing done.** Without a traveller within 110 m a resident only has their distance looked at, and a world with nobody in it for 30 seconds not even that. `catch_up` puts everyone where the hour has them when somebody comes.
+- **Sits and shivers** (residents.json). `seated` was already sent for Tovin. The shiver is drawn by each client in [sitting.gd](../game/sitting.gd). A line that begins "Mm-mm-mm" is hummed first ([murmurs.gd](../game/murmurs.gd), `Hum`), then said.
+- **A talk between residents** isn't overheard again for seven minutes (`AGAIN`), so those who always stand together mutter in between.
+
+## 0.70 · An empty place costs nothing
+
+- **Residents by place** ([residents.gd](../game/residents.gd)). A resident is moved with `Residents.put(id,p)` and in no other way: it keeps a grid of squares, and `near(p,reach)` reads only the squares round a traveller. `folk.gd` steps the lives of those squares and nobody else's. A resident whose traveller has left is put where the hour has them when one comes back.
+- **Figures on demand** ([neighbors.gd](../game/neighbors.gd)). `actors` holds only who is near, so always ask with `actors.get(id)`, or `somebody(id)` to have one made. Files are read from 80 m on another thread, the body is made from 60 m, at most one part of it a frame unless they are close already, and put away beyond 100 m. After a jump the nearest come first.
+- **Bodies without what clothes hide** (`tools/looks/bare.gd`) are baked for the residents. Run it again after changing a body or what somebody wears.
+
+## 0.70 · Barrow and his coach
+
+- **The timetable** ([haul.gd](../game/haul.gd)). `when(day)` gives his place on the supply road, which way he is going and whether he walks, from the clock and nothing else. So do `aboard` (how many are on the coach) and `dearer` (what the fort asks extra).
+- **The man** ([coach.gd](../game/coach.gd)). On the server online, in `coast.gd` alone. With nobody within 110 m he has no body. When somebody comes he gets an encounter and a player like a traveller's, under the name `@carrier`, so that biting, wounds, mending and raising are the rules everybody else has. `World.soul(who)` answers for a traveller or for him. He is never in `World.people`.
+- **What is kept:** `coach.json` in world-data and in every backup, and only since he last fell. Solo play has its own.
+- **What is sent:** three more marks on his row in the snapshot (fallen, hurt, being mended), and residents by a number of two bytes. A `use` verb for what is used up. The server decides whether it may be.
+- **The coach** ([carriage.gd](../game/carriage.gd)) is only a picture. It trails him by its shafts, rolls by as far as it goes, and gets its passengers from the clock. Its two meshes are cut from the village's cart by `tools/looks/coach.gd`; run that again if the cart changes.
+- **A bandage** ([dressing.gd](../game/dressing.gd)): `use` in items.json marks a thing that is used up from the satchel.
+

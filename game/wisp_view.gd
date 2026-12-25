@@ -39,6 +39,7 @@ var light:
 var mist: MeshInstance3D
 var thread: MeshInstance3D
 var glim                      # one's own light, as others see it
+var told := []                # the residents the server last told of
 var others := {}              # number -> a light and where it was lately
 var amount := 0.0
 var down := 0.0               # seconds they have been seen to lie there
@@ -515,10 +516,12 @@ func lit_places(at: Vector3) -> Array:
 # Everybody warm who can be seen.
 func people(at: Vector3) -> Array:
 	var out_ := []
-	for id in Residents.PEOPLE:
+	# Online only those of whom one was just told: where the others were last seen
+	# they may no longer be. Whoever lies there is warm too, lower down.
+	for id in told if coast.net else Residents.near(light.point if out() else coast.motion.point,Wisp.DATA.sees):
 		var p: Vector2 = Residents.PEOPLE[id].place
 		if shows(p):
-			out_.append(coast.land.at(p.x,p.y)+Vector3.UP*.95)
+			out_.append(coast.land.at(p.x,p.y)+Vector3.UP*(.35 if Residents.PEOPLE[id].fallen else .95))
 	for actor in coast.net.others.values() if coast.net else []:
 		if actor.visible and actor.state.health>0:
 			out_.append(actor.global_position+Vector3.UP*.95)

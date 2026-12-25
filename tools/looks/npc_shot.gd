@@ -5,7 +5,9 @@ extends SceneTree
 #   or "look": what residents.json would say, or the id of somebody waiting there, with "size",
 #   and "beside": more jobs, for people to stand in a row to the right of the first, "apart" metres from each other,
 #   "view": "fit" (all of them), "full" (all, at one scale), "waist", "head" ("span" metres of it, .5) or "play",
-#   "turn": degrees round from the front, "pitch": degrees from above, "clip": "Walk" or "Run", "tip": how far the head is back, in radians}.
+#   "turn": degrees round from the front, "pitch": degrees from above, "clip": "Walk" or "Run", "tip": how far the head is back, in radians, and "aside": how far it is turned,
+#   "sits": 0 to 1, on the ground with a cup, and how cold they are, and then "sip": seconds,
+#   "clip_file": a stored animation to play, "until": for how long; "floor": true beside "cols" puts ground under it}.
 # Only the first of these is needed.
 const Traveler = preload("res://traveler.gd")
 const Neighbors = preload("res://neighbors.gd")
@@ -13,6 +15,22 @@ const Residents = preload("res://residents.gd")
 
 func _init():
 	go()
+
+# Plays a stored clip over everything else, as an emote might: traveler.gd asks whatever is acting before it works out the
+# cloth, so a cape comes along.
+class Stored:
+	var clip: Animation
+	var time := 0.0
+
+	func act(actor,dt: float):
+		time = minf(time+dt,clip.length)
+		var bones: Skeleton3D = actor.skeleton
+		for i in clip.get_track_count():
+			var bone := bones.find_bone(clip.track_get_path(i).get_concatenated_subnames())
+			if clip.track_get_type(i)==Animation.TYPE_POSITION_3D:
+				bones.set_bone_pose_position(bone,clip.position_track_interpolate(i,time))
+			else:
+				bones.set_bone_pose_rotation(bone,clip.rotation_track_interpolate(i,time))
 
 # Whoever a job is about, dressed and standing in the picture.
 func person(vp: Node,it: Dictionary) -> Traveler:
@@ -86,10 +104,31 @@ func go():
 			var speed: float = {"Walk":1.55,"Run":5.2}.get(it.clip,0.0)
 			for i in 90:
 				actor.pose(Vector2(0,1)*speed/60.0,1/60.0,still,false)
+		if it.has("clip_file"):
+			actor.acting = Stored.new()
+			actor.acting.clip = load(it.clip_file)
+			for i in int(60.0*float(it.get("until",4.0))):
+				actor.pose(Vector2.ZERO,1/60.0,still,false)
+			if d.get("floor",false):
+				var floor := MeshInstance3D.new()
+				floor.mesh = PlaneMesh.new()
+				floor.mesh.size = Vector2(1.6,1.6)
+				floor.material_override = StandardMaterial3D.new()
+				floor.material_override.albedo_color = Color("6f7f5a")
+				actor.add_child(floor)
+		if it.has("sits"):
+			# On the ground with a cup (sitting.gd), as cold as it says: 0 to 1.
+			var rest = preload("res://sitting.gd").new()
+			rest.begin(actor)
+			if "shiver" in rest:
+				rest.shiver = float(it.sits)
+			# "sip" is how far on he is with the cup, in seconds of his nine.
+			for i in 100+int(60.0*(float(it.get("sip",0.0))+(9.0 if it.has("sip") else 0.0))):
+				actor.pose(Vector2.ZERO,1/60.0,still,false)
 		if it.has("tip"):
 			# Looking up, as neighbors.gd has them do.
 			var neck: int = actor.skeleton.find_bone("Head")
-			actor.skeleton.set_bone_pose_rotation(neck,actor.skeleton.get_bone_pose_rotation(neck)*Quaternion(Vector3.RIGHT,float(it.tip)))
+			actor.skeleton.set_bone_pose_rotation(neck,actor.skeleton.get_bone_pose_rotation(neck)*Quaternion(Vector3.RIGHT,float(it.tip))*Quaternion(Vector3.UP,float(it.get("aside",0.0))))
 		var high: float = actor.stature()*1.8*actor.scale.y
 		var view: String = it.get("view","full")
 		var others := []

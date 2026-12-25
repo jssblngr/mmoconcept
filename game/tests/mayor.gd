@@ -52,21 +52,28 @@ func his_day(scene):
 	check(chum.place.distance_to(chum.home)<.1,"at night he is at home")
 	# And on his own feet from the one to the other, watched all the way.
 	folk.clock = null
-	folk.start(6.4)
+	folk.start(5.4)
 	check(chum.place.distance_to(chum.home)<.1,"early he is still in bed")
 	var near: Vector2 = Vector2(1360,3950)
 	var steps := 0
-	while chum.place.distance_to(keg.at)>.1 and steps<60*420:
-		folk.step(DT,6.6,[near],{})
+	# First to the coach, which nobody has asked him to send off (coach.gd).
+	var coach: Dictionary = Folk.ROUTINES.spots["by the coach"]
+	while chum.place.distance_to(coach.at)>.1 and steps<60*420:
+		folk.step(DT,6.0,[near],{})
 		steps += 1
-	check(chum.place.distance_to(keg.at)<.1,"he walks out of his door and down the pier (%d s)" % (steps*DT))
+	check(chum.place.distance_to(coach.at)<.1,"he is up to see the coach leave (%d s)" % (steps*DT))
+	steps = 0
+	while chum.place.distance_to(keg.at)>.1 and steps<60*420:
+		folk.step(DT,7.1,[near],{})
+		steps += 1
+	check(chum.place.distance_to(keg.at)<.1,"and then goes down the pier (%d s)" % (steps*DT))
 	folk.home()
 
 func his_line(scene):
 	var folk = scene.folk
 	folk.start(12.0)
 	var chum: Dictionary = Residents.PEOPLE.chum
-	var actor = scene.neighbors.actors.chum
+	var actor = scene.neighbors.somebody("chum")
 	var beside: Vector2 = chum.place+Vector2(1.4,-1.0)
 	for i in 240:
 		scene.neighbors.animate(beside,DT)
@@ -83,7 +90,7 @@ func his_line(scene):
 	check(tip.y>actor.global_position.y+.3 and Vector2(tip.x,-tip.z).distance_to(face)<chum.place.distance_to(face)-1.2,"the rod is out over the water (%s)" % tip)
 	# Off home: he gets up, and nothing is left behind on the pier.
 	folk.start(23.0)
-	chum.place = Folk.ROUTINES.spots["mayor’s keg"].at+Vector2(1.0,-1.0)
+	Residents.put("chum",Folk.ROUTINES.spots["mayor’s keg"].at+Vector2(1.0,-1.0))
 	for i in 240:
 		scene.neighbors.animate(chum.place+Vector2(1,0),DT)
 	check(actor.acting==null and actor.tool==null,"on his feet he has put it all away")

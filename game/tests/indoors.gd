@@ -143,12 +143,12 @@ func light():
 	check(not house.roofing.visible and not house.shafts.visible and not house.curtain.visible,"and nothing left over")
 
 func others():
-	var orris = scene.neighbors.actors.values()[0]
-	var id = scene.neighbors.actors.keys()[0]
+	var id := "host"
+	var orris = scene.neighbors.somebody(id)
 	var person: Dictionary = scene.neighbors.Residents.PEOPLE[id]
 	var home: Vector2 = person.place
 	var seen := func(at: Vector2,from: Vector2) -> bool:
-		person.place = at
+		scene.neighbors.Residents.put(id,at)
 		stand(from)
 		scene.neighbors.animate(from,1/60.0,scene.stream)
 		return orris.visible
@@ -158,12 +158,12 @@ func others():
 	check(seen.call(CENTER+NORTH*2,CENTER),"and someone in the room")
 	# Against the west wall, with somebody close on the other side of it.
 	var wall: Vector2 = CENTER-EAST*4.4
-	person.place = CENTER-EAST*6.2
+	scene.neighbors.Residents.put(id,CENTER-EAST*6.2)
 	stand(wall)
 	check(scene.neighbors.Residents.nearest(wall)==id and scene.nearby_resident()=="","nobody talks through the wall")
-	person.place = CENTER-EAST*3
+	scene.neighbors.Residents.put(id,CENTER-EAST*3)
 	check(scene.nearby_resident()==id,"but to someone in the room they do")
-	person.place = home
+	scene.neighbors.Residents.put(id,home)
 
 # The mayor's house has a cellar, a hall and a study. From the cellar the garden
 # used to show all round, level with the floor, and the house seemed to slide.

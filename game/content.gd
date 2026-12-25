@@ -61,9 +61,9 @@ const RANKS := {
 const CLOTH := ["outer","under","third","hands","apron"]
 const HATS := ["straw","cap","felt","circlet"]
 # What their clothes have been through (tools/looks/cloth_masks.py), and whose figure it is painted for.
-const WEAR := {"scars":["zo_m"],"stains":["human_m","heavy_m","zo_m"],"mends":["human_m","child_m","zo_m"]}
+const WEAR := {"scars":["zo_m"],"stains":["human_m","heavy_m","zo_m"],"mends":["human_m","child_m","zo_m"],"blankets":["human_m"]}
 # Heads the barber doesn't have (garb.gd), and the body each was made for. They bring their own hair.
-const HEADS := {"chum":"heavy_m","tibb":"child_m"}
+const HEADS := {"chum":"heavy_m","tibb":"child_m","three":"human_m"}
 # What a hidden teacher may ask before teaching (services.gd allowed()).
 const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks","moonlit"]
 # Creature settings every kind has, and those each habit adds. The habits
@@ -506,7 +506,7 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","place","size","hello","topics","look","wears","kit","waiting","apart"],where)
+		c.only(d,["title","place","size","hello","topics","look","wears","kit","waiting","apart","sits","shivers","drives"],where)
 		var person := {}
 		person["title"] = c.text(d,"title",where)
 		# Made, but not in the world yet: no place and nothing to say (residents.gd placed()).
@@ -522,6 +522,12 @@ static func build_residents(c: Checker,source: Dictionary,names) -> Dictionary:
 			person["place"] = c.point(d,"place",where)
 		var size: Array = c.numbers(d,"size",3,where) if d.has("size") else [1,1,1]
 		person["size"] = Vector3(size[0],size[1],size[2]) if size.size()==3 else Vector3.ONE
+		# drives: on the road by the clock, and none of folk.gd's (coach.gd).
+		for key in ["sits","shivers","drives"]:
+			person[key] = d.get(key,false)
+			if not person[key] is bool:
+				c.wrong(where,key,"true or false",person[key])
+				person[key] = false
 		# Someone apart is never spoken to, so there is nothing to answer.
 		person["apart"] = d.get("apart",false)
 		if not person.apart is bool:
@@ -1486,7 +1492,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","slot","note","color","rare"],where)
+		c.only(d,["title","slot","note","color","rare","use"],where)
 		var item := {}
 		item["title"] = c.text(d,"title",where)
 		item["slot"] = c.text(d,"slot",where)
@@ -1502,6 +1508,12 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 				item["rare"] = d.rare
 			else:
 				c.wrong(where,"rare","true or false",d.rare)
+		# Gone once it has been used. What it does is in dressing.gd.
+		if d.has("use"):
+			if d.use is bool and not (d.use and item.slot):
+				item["use"] = d.use
+			else:
+				c.wrong(where,"use","true or false, and only for goods with an empty slot",d.use)
 		catalogue[id] = item
 	out["items"] = catalogue
 	var listed: bool = source.get("items") is Dictionary
@@ -1544,8 +1556,8 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 			wares[id] = c.whole(d,id,where,0)
 			if listed and not catalogue.has(id):
 				c.say('%s sells "%s", but there is no item with that id.%s' % [where,id,c.guess(id,catalogue.keys())])
-			elif listed and catalogue[id].slot=="":
-				c.say('%s sells "%s", which cannot be worn. Shops sell clothing; goods go under selling.' % [where,id])
+			elif listed and catalogue[id].slot=="" and not catalogue[id].get("use",false):
+				c.say('%s sells "%s", which cannot be worn or used. Goods go under selling.' % [where,id])
 		stock[who] = wares
 	out["stock"] = stock
 	var prices := {}

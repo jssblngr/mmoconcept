@@ -142,6 +142,7 @@ func start(args):
 	# weather=, cold= and snow= are for a development server (weather.gd).
 	world.weather.start(world.clock,args if dev else [],vault.weather_seed())
 	world.weather.new_stars.restore(vault.sky())
+	world.coach.short = World.Coach.Haul.read(vault.coach())
 	log_line("Weather · "+world.weather.describe())
 	world.folk.start(world.clock.hour)
 	muse = Muse.new()
@@ -827,6 +828,8 @@ func herald(who: String):
 func keep_sky():
 	if world.weather.new_stars.changed:
 		world.weather.new_stars.changed = not vault.keep_sky(world.weather.new_stars.record())
+	if world.coach.changed:
+		world.coach.changed = not vault.keep_coach(world.coach.short)
 
 # ---------------------------------------------------------------- loop
 

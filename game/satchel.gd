@@ -13,6 +13,7 @@ extends "res://vellum.gd"
 
 signal request_change(id: String,remove: bool)
 signal request_drop(id: String,every: bool)
+signal request_use(id: String)
 signal request_stone
 # Something for the hands (0.46) goes to Left or Right, or away with "".
 signal request_hold(hand: String)
@@ -258,6 +259,7 @@ func act(pair: Array):
 		"page": open(pair[0])
 		"turn": actor.rotation.y += float(pair[0])
 		"more": bag_page = (bag_page+1)%page_count()
+		"use": request_use.emit(pair[0])
 		"one","all": request_drop.emit(pair[0],pair[1]=="all")
 		"remove":
 			if confirm!=pair[0]:
@@ -560,14 +562,17 @@ func draw_card(rect: Rect2):
 		for i in 2:
 			button(Rect2(ACTION.position+Vector2(i*(ACTION.size.x+8)*.5,0),Vector2((ACTION.size.x-8)*.5,ACTION.size.y)),ways[i][1],"hold",ways[i][0])
 		return
-	words((("Worn  ·  " if worn else "")+item.slot+"  ·  Looks only") if item.slot else "Trade good  ·  %d carried" % book.bag.get(selected,0),rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
+	words((("Worn  ·  " if worn else "")+item.slot+"  ·  Looks only") if item.slot else ("Used up  ·  %d carried" if item.get("use",false) else "Trade good  ·  %d carried") % book.bag.get(selected,0),rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
 	if item.slot:
 		button(ACTION,selected,"bare" if worn else "wear","Take off" if worn else "Wear")
 	else:
 		var half := (ACTION.size.x-8)*.5
 		var count: int = book.bag.get(selected,0)
 		button(Rect2(ACTION.position,Vector2(half,ACTION.size.y)),selected,"one","Set one down",count>0)
-		button(Rect2(ACTION.position+Vector2(half+8,0),Vector2(half,ACTION.size.y)),selected,"all","Set down all %d" % count,count>1)
+		if item.get("use",false):
+			button(Rect2(ACTION.position+Vector2(half+8,0),Vector2(half,ACTION.size.y)),selected,"use","Put one on",count>0)
+		else:
+			button(Rect2(ACTION.position+Vector2(half+8,0),Vector2(half,ACTION.size.y)),selected,"all","Set down all %d" % count,count>1)
 
 # ---- abilities
 

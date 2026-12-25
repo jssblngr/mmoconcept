@@ -6,6 +6,7 @@
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/wisp.gd
 extends SceneTree
 
+const Residents = preload("res://residents.gd")
 const World = preload("res://world.gd")
 const Motion = preload("res://motion.gd")
 const Protocol = preload("res://protocol.gd")
@@ -237,6 +238,17 @@ func sent():
 	check(not theirs[1].has("Mara") and not bytes(b).get_string_from_ascii().contains("Mara") and bytes(b).hex_encode().find("Mara".to_utf8_buffer().hex_encode())<0,"no name anywhere in it")
 	b.fight.motion.point = a.fight.motion.point+Vector2(1,0)
 	check(read(b)[1].has("Mara"),"the name is at the body")
+	# Barrow, lying somewhere: no light of his, and warm enough to be found by one.
+	var barrow: Dictionary = Residents.PEOPLE.carrier
+	var kept := [barrow.place,barrow.fallen]
+	barrow.fallen = true
+	Residents.put("carrier",a.light.point+Vector2(10,0))
+	check(read(a)[8].any(func(r): return r[0]=="carrier" and r[6]),"a light sees him lying there")
+	check(w.adrift.size()==1,"and he has none")
+	Residents.put("carrier",a.light.point+Vector2(60,0))
+	check(not read(a)[8].any(func(r): return r[0]=="carrier"),"but not from far off")
+	Residents.put("carrier",kept[0])
+	barrow.fallen = kept[1]
 	var n: int = a.light.number
 	var same := 0
 	for i in 40:

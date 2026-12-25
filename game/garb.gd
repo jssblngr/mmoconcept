@@ -27,7 +27,9 @@ const CLOTHS := ["outer","under","third"]
 # Heads made for one person, which the barber doesn't have (tools/looks/people/folk_m.py): the family
 # of faces each is in, its number there, and the number of its own hair (hair_brothers.py).
 # content.gd HEADS says whose body it goes on.
-const HEADS := {"chum": ["folk_m",1,1], "tibb": ["child_m",1,2]}
+# The monk by Mab's fire has a shaved head growing out, which is the Human man's Cropped.
+const HEADS := {"chum": ["folk_m",1,1], "tibb": ["child_m",1,2], "three": ["monk_m",1,0]}
+const CROPPED := 1
 static var _was := {}
 static var _made := {}
 
@@ -36,6 +38,61 @@ static func painted() -> Dictionary:
 	if _was.is_empty():
 		_was = load(FOLK+"cloth.json").data
 	return _was
+
+# What everybody is drawn with. Held for good: a shader that nobody has on is thrown away, and
+# the next one to come along would have it worked out all over again, in the middle of play.
+const SHADERS := [preload("res://art/painted_garb.gdshader"),preload("res://art/painted_guise.gdshader"),preload("res://art/painted_face.gdshader"),
+	preload("res://art/painted_locks.gdshader"),preload("res://art/painted_wear.gdshader"),preload("res://art/painted/hair/hair.gdshader"),
+	preload("res://art/painted/beards/beard.gdshader"),preload("res://art/painted/ornaments/ornament.gdshader")]
+static var _there := {}
+
+# Every file that somebody who looks like this is made from, for whoever would have them read
+# beforehand (neighbors.gd). tests/crowd.gd finds one that is missing here.
+static func files(look: Dictionary) -> Array:
+	var figure: String = look.body
+	var body := Painted.clothes(figure)
+	var cloth: Dictionary = look.cloth
+	var guise: Array = look.guise
+	var own: Array = HEADS.get(cloth.get("head",""),[body,guise[Guise.FACE]])
+	var head := "%s_%d" % [own[0],own[1]]
+	var out := [Painted.FOLDER+figure+".glb",Painted.FOLDER+figure+"_cape_net.json",Painted.FOLDER+figure+"_mantle_net.json",
+		Painted.FOLDER+figure+"_mantle.glb",Face.FACES+head+".glb",Face.FACES+own[0]+".json",Face.FACES+own[0]+"_bare.res",Face.FACES+own[0]+"_mend.glb",
+		FOLK+"cloth.json",FOLK+body+"_cloth.png",FOLK+body+"_color.jpg",FOLK+body+"_relief.jpg",FOLK+body+"_look.png",
+		FOLK+head+"_color.jpg",FOLK+head+"_relief.jpg",FOLK+head+"_look.png"]
+	if ResourceLoader.exists(Face.FACES+own[0]+"_back_bare.res"):
+		out.append_array([Face.FACES+own[0]+"_back_bare.res",Hair.PIECES+own[0]+"_scalp.jpg"])
+	for wear in ["scars","stains","mends"]:
+		if cloth.has(wear):
+			out.append(FOLK+body+"_"+wear+".png")
+	if cloth.has("blankets"):
+		out.append_array([FOLK+body+"_blankets.glb",FOLK+body+"_blankets_color.jpg"])
+	if cloth.has("apron"):
+		out.append(FOLK+body+"_apron.glb")
+	if cloth.has("apron") or cloth.has("hat"):
+		out.append(Headgear.SHEET)
+	var pattern: int = Guise.full(body,guise)[Guise.PATTERN] if Guise.kind_of(body) else 0
+	if pattern>0:
+		for part in ["","_face"]:
+			out.append("%s%s%s_%s.jpg" % [FOLK,body,part,Guise.entry(body,Guise.PATTERN,pattern)[1]])
+	var style := Hair.fitting(body,guise[Guise.HAIR])
+	if cloth.has("head"):
+		style = maxi(style,CROPPED)
+		out.append("%sfolk_m_%d.glb" % [Hair.PIECES,own[2]])
+	elif style==0:
+		style = int(Face.known(body,guise[Guise.FACE]).get("style",0))
+	if style>0:
+		out.append_array(["%s%s_%d.glb" % [Hair.PIECES,body,style],Hair.PIECES+("crest.png" if style in Hair.CRESTS else "locks.png")])
+	else:
+		out.append_array([Face.FACES+head+"_hair.glb",Face.FACES+head+"_hair_color.png",Face.FACES+head+"_hair_relief.jpg"])
+	var beard: int = guise[Guise.BEARD] if cloth.has("head") else Beard.worn(body,guise[Guise.FACE],guise[Guise.BEARD])
+	if beard>0:
+		out.append_array(["%s%s_%d.glb" % [Beard.PIECES,body,beard],Beard.PIECES+"beard.png",Beard.PIECES+"undergrowth.png"])
+	if guise[Guise.ORNAMENT]>0:
+		out.append_array([Ornament.FOLDER+"places.json",Ornament.FOLDER+"pieces.glb",Ornament.FOLDER+"sheet.png"])
+	return out.filter(func(path):
+		if not _there.has(path):
+			_there[path] = ResourceLoader.exists(path)
+		return _there[path])
 
 # Somebody with a new face, their hair, beard and all, in cloth of their own.
 static func wear(skeleton: Skeleton3D,body: String,guise: Array,cloth: Dictionary):
@@ -88,6 +145,8 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array,cloth: Dictionar
 	if skeleton.has_node("Back") and cloth.has("outer"):
 		skeleton.get_node("Back").material_override = behind(body,cloth.outer)
 	apron(skeleton,body,cloth.get("apron",""))
+	if cloth.has("blankets"):
+		bundle(skeleton,body)
 	if cloth.has("hat") and not skeleton.has_node("Headgear"):
 		Headgear.wear(skeleton,body,cloth.hat[0],cloth.hat.slice(1))
 
@@ -98,7 +157,7 @@ static func crop(skeleton: Skeleton3D,body: String,own: Array,style: int,tint: C
 	style = Hair.fitting(body,style)
 	for piece in ["FaceHair","Hair"]:
 		Face.drop(skeleton,piece)
-	var hair := Hair.piece(body,style,tint) if style>0 else Hair.piece("folk_m",own[2],tint)
+	var hair := Hair.piece("folk_m",own[2],tint) if style==0 and own[2]>0 else Hair.piece(body,maxi(style,CROPPED),tint)
 	hair.set_meta("style",style)
 	hair.layers = skeleton.get_node("Outfit").layers
 	hair.skin = Face.fitted(hair.skin,was.hang)
@@ -113,6 +172,21 @@ static func apron(skeleton: Skeleton3D,body: String,colour: String):
 	var piece: MeshInstance3D = skeleton.get_node("Apron")
 	piece.material_override = Headgear.paint()
 	piece.set_instance_shader_parameter("dye",Color(colour))
+
+# Three of them, over the head, round the shoulders and over the legs, for somebody who sits by a
+# fire (tools/looks/blankets.py). They were draped on him as sitting.gd has him, so standing up he
+# would trip.
+static func bundle(skeleton: Skeleton3D,body: String):
+	if skeleton.has_node("Blankets"):
+		return
+	var path := FOLK+body+"_blankets"
+	Face.hang(skeleton,path,"Blankets")
+	var wool := StandardMaterial3D.new()
+	wool.albedo_texture = load(path+"_color.jpg")
+	wool.roughness = .95
+	wool.metallic_specular = .1
+	wool.cull_mode = BaseMaterial3D.CULL_DISABLED
+	skeleton.get_node("Blankets").material_override = wool
 
 static func kept(key: Array) -> ShaderMaterial:
 	var old: WeakRef = _made.get(key)

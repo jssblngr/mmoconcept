@@ -1444,7 +1444,7 @@ It never lit the ground, because it is laid over the picture. What was too brigh
 
 **`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. *From reading Godot's code by memory: the renderers that draw do allow it.*
 
-## The wisp, whole, on 0.68.1
+## 0.71 · The wisp, whole
 
 **Linux, Godot 4.7.2, isolated saves.** 71 suites, and life, shared, wisp, ember, moon and online with real servers and clients. 0 failures, except: `hands` says "one datagram" as on `main`. `moon.sh` and `ember.sh` each ended once in the ways the 0.68 page describes, and passed when run again. `tests/west.gd` still expects the old map and fails on `main` in the same way (1,684 there, and one more for each of the 14 new dens). A Healer out of Spirit who raises with their own Health calls a light back like any other raise. Somebody's own moonlight goes out when they fall, none of it is on the body or on the light, and the cold goes on passing meanwhile. The pool's light stays with the body, and a light is told nothing of the pool. The shrines were looked at in renders at play zoom, by day, at dusk, at night, in deep snow and blurred.
 
@@ -2466,3 +2466,25 @@ Linux, Godot 4.7.2, 22 December 2026.
 Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --resolution 1280x720 -s tests/bar_views.gd`, with `-- client` for shared play.
 
 **Not tested.** A Mac, a trackpad, and a keyboard where the numbers need Shift.
+
+## Empty places, and Barrow
+
+| Test | Checks |
+| --- | --- |
+| `tests/crowd.gd` | 5,000 more residents cost nothing. Who is near is found by place, bodies are made and put away, and after a jump the nearest come first. |
+| `tests/three.gd` | The shivering monk by Mab's fire. |
+| `tests/haul.gd` | The timetable, the passengers and what people say of him. |
+| `tests/coach.gd` | A whole day with nobody near and with somebody there. In the way, spoken to, bitten, lying there, over a restart, raised, and not raised over and over. The price at the fort. The bandage. Playing alone. |
+| `tests/carriage.gd` | The coach as drawn: rolls as far as it goes, comes round, never under him when he falls, both hands on the shafts, and gone when nobody is near. |
+| `sh tools/coach.sh` | A real server and two real clients on the road with him. Both see him walk and fall, only the Healer is told to press, and the Healer raises him. Asking for things out of reach gives nothing. |
+
+**Linux, Godot 4.7.2, 25 December 2026, with 0.68.0 joined in.** 0 failures in the seven gameplay suites and some eighty others, among them care, raising, folk, training, hive_fights, accounts, sharing, select, chat, fishing and forge, and in `life.sh`, `shared.sh`, `online.sh` and `coach.sh`. Looked at in rendered stills: the coach by day and night, on the way home, at the fort and after a fall, Oswin's window and the bandage in the satchel. `tools/firsts.sh` at the hive's mouth is no slower than `main`.
+
+**Needs the Mac.** Whether anybody appears late when you run into the village, how Barrow looks in motion, and whether the bandage is worth its price.
+
+**`leaks.gd` found one fault in this work,** and it is corrected: after a fresh start in solo play the coach still held the old creatures.
+
+**Fail on `main` too, and were left alone:** `walls`, `expedition`, `places`, `relief`, `west` and one check in `hands`. `cost` prints errors there as well.
+
+**Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles are still made on others, as since 0.63, so it can turn up again: `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Run it again when it stops without a FAIL line. Neither players nor the server are affected: a server draws nothing.
+

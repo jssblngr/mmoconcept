@@ -1,10 +1,10 @@
-# The Clearing · POC 0.69.1
+# The Clearing · POC 0.70.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## Getting up as a light · 24 December
+## 0.71 · A light in the mist · 25 December
 
-**On the branch `claude/lore-wisp`, on top of 0.69.1, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Protocol 61 and archive 20 there. The game remembers where each traveller has walked, and whoever falls may get up as a small light and go for help.
+Built and tested on Linux, not yet tried on a Mac. Version `0.71.0`, protocol 61, archive 20. **Host and players update together.** Once 0.71 has saved a traveller, older versions can’t open them. The game remembers where each traveller has walked, and whoever falls may get up as a small light and go for help.
 
 ![The town as a light sees it, and the light as the town sees it](art/wisp/town.jpg)
 
@@ -24,7 +24,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 ![Two settlements, far off, by night and by day](art/wisp/ways.jpg)
 
 **Mac playtest route (about 10 minutes, solo).**
-1. In GitHub Desktop choose `claude/lore-wisp`, pull, let the import finish and press **F5**. Press **F3** for the frame rate.
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. In GitHub Desktop pull, let the import finish and press **F5**. Press **F3** for the frame rate.
 2. By the font press **F10**: a friend waits there. Then run out of town for a minute or more, over a bridge if you like. Only what you walk from now on counts.
 3. Press **X** to fall. After a moment press **Space**. Click to steer, as when you run.
 4. Drift about. Try to leave the way you came by. Then follow the warm glow back to town and stop beside your friend.
@@ -38,6 +38,27 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 *To judge:* is the thread the most beautiful thing there? Can you find your way? Is it too fast to steer, or too slow? Does coming back feel good? Would you know him from far off? Does it stay smooth beside him and in the mist?
 
 [How it works](technical-architecture.md#getting-up-as-a-light) · [Checks](playtesting.md#getting-up-as-a-light)
+
+## 0.70 · Barrow drives the coach, and an empty place costs nothing · 25 December
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.70.0`, protocol 60, archive 19 and tile check `b135a052c048` as before. **Host and players update together.** Saves are untouched. The server keeps one new file, `coach.json`.
+
+![Barrow on the road, in the evening at the fort, and lying where he fell](art/frontier/barrow.jpg)
+
+- **Barrow pulls the coach from the pier to Fort Rostock,** one way a day, in 65 real minutes. The goods are his passengers.
+- **He can be killed, and stays there until a Healer raises him.** The creator: "let him lie there until someone heals him."
+- **Oswin at the fort sells bandages,** and they get dearer each day Barrow lies on the road. The numbers are a first guess.
+- **People cost nothing while nobody is near.** Creator direction, for the world to grow. The world starts with 294 MB in use where it had 457 MB, and 5,000 more residents would cost no more than today's 50. [Measured](decisions.md#an-empty-place-costs-nothing)
+- **A monk of the Requited** shivers by Mab's fire at the halfway house.
+
+**Mac playtest route (about 15 minutes).**
+1. Press **F5** and look round Pebblewick. Is it as smooth as before, or smoother? Run through the village and look ahead: does anybody appear out of nothing?
+2. Be at the pier about half past six in the morning, or walk east until you meet him. Walk with him a while, stand in his way, and talk to him.
+3. Ask Wenna or Mab whether the coach has been by.
+4. **F9** to Fort Rostock. Buy a bandage from Oswin, get hurt, and put it on from the satchel.
+5. As a Healer, if you find Barrow lying in the road, press into him.
+
+**Not solved:** somebody who plays alone and isn't a Healer can't get him up again. [What is proposed](decisions.md#24-december--the-supply-road)
 
 ## 0.69.1 · Quicker with the rats · 25 December
 
@@ -128,7 +149,7 @@ The creator crossed the lagoon and talked to Pip, and what they found there didn
 4. Find Tibb and follow him a while.
 5. **F9**, *Chum's Toll, at the bar*. Look at Tolliver. Run back towards Pebblewick as far as the halfway house, then on from the toll to the fort. Is the road wide enough, or too wide?
 
-**Not in it:** Barrow and his cart. His day is reckoned, but he isn't on the road yet. Bodies for all residents are still made at the start. [What is planned](decisions.md#an-empty-place-costs-nothing)
+**Not in it:** Barrow and his cart, and bodies made only when somebody comes near. Both came with 0.70.
 
 ## 0.66 · Gawky and the bar · 24 December
 

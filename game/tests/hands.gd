@@ -681,18 +681,18 @@ func solo():
 	check(scene.book.bag.get("silk")==1 and not stage.at_it,"and E takes it")
 	var care: Dictionary = preload("res://residents.gd").PEOPLE.care
 	var home: Vector2 = care.place
-	care.place = scene.motion.point+Vector2(1,0)
+	preload("res://residents.gd").put("care",scene.motion.point+Vector2(1,0))
 	go.call(1)
 	check(scene.action.text.begins_with("E    Speak to"),"then whoever stands there (%s)" % scene.action.text)
-	care.place = home
+	preload("res://residents.gd").put("care",home)
 	go.call(12)
 	key(scene,KEY_E)
 	go.call(20)
 	check(stage.at_it and scene.action.text=="E    Push","E begins, and then does what the work says (%s)" % scene.action.text)
-	care.place = scene.motion.point+Vector2(1,0)
+	preload("res://residents.gd").put("care",scene.motion.point+Vector2(1,0))
 	go.call(1)
 	check(scene.action.text=="E    Push","at a work E is the work's, whoever strolls by")
-	care.place = home
+	preload("res://residents.gd").put("care",home)
 	check(scene.hero.tool!=null and scene.hero.tool.get_parent() is BoneAttachment3D and not blade_out(scene.hero),"what they hold is in their hand, and the blade is not")
 	var view = stage.views.values()[0][0] if stage.views.values()[0][0].id=="near_post" else stage.views.values()[1][0]
 	scene.following = true
