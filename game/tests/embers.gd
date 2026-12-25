@@ -8,6 +8,7 @@
 #             the part of their ranks in Tending, the second in Keeping watch.
 # foe=holt_hound*2    without it, a hunt that suits so many ranks
 # n=16 dens=12        so many hunts of so many dens in a row: what each learns in an hour
+# others              Fighters with embers never mend themselves, only each other
 # hard                one den at a time from full, and how often all of them come home
 extends "res://tests/climb.gd"
 
@@ -31,6 +32,7 @@ func _initialize():
 	hearth = Keen.new()
 	hearth.strikes = true
 	hearth.mend_below = .92
+	hearth.alone_too = "others" not in OS.get_cmdline_user_args()
 	var total := 60
 	var n := 16
 	var dens := 12
@@ -43,6 +45,7 @@ func _initialize():
 		elif a.begins_with("dens="): dens = int(a.trim_prefix("dens="))
 		elif a.begins_with("foe="): foe = [a.trim_prefix("foe=").get_slice("*",0),int(a.get_slice("*",1))]
 		elif a=="hard": hard = true
+		elif a=="others": pass
 		else: who.append(a)
 	if foe.is_empty():
 		foe = (HARD if hard else SUITS).get(total,["holt_hound",2])
@@ -57,15 +60,38 @@ func _initialize():
 			learn(total,w,band,foe,n,dens)
 	quit(0)
 
-func learn(total: int,w: String,band: Array,foe: Array,n: int,dens: int):
+# So many dens in a row, 25 seconds apart. Whoever can mend does so as they walk,
+# and they wait only if that wasn't enough to bring everybody to half their Health.
+func hunt_on(band: Array,foe: Array,away: float,dens: int,seed_: int) -> Dictionary:
+	var out := {"seconds":0.0,"learned":[0,0,0],"fell":0,"homes":0}
+	var trip := 2*away/PACE+20
+	var states := []
 	hearth.fit_at = .5
+	hearth.linger = WALK
+	for i in dens:
+		var r := hearth.den(band,foe,seed_*100+i,states,WALK+minf(trip,240))
+		out.seconds += r.seconds
+		out.fell += r.fell
+		for k in 3:
+			out.learned[k] += r.learned[k]
+		if r.fit:
+			states = r.states.map(func(s): return [s[0],s[1]])
+		else:
+			# Back to Sella's well and out again.
+			out.homes += 1
+			out.seconds += trip+(60 if not r.home else 0)
+			states = []
+	hearth.linger = 0.0
+	return out
+
+func learn(total: int,w: String,band: Array,foe: Array,n: int,dens: int):
 	var away: float = COMPANY.filter(func(c): return c[0]==foe[0])[0][2]
 	var rates := []
 	var fell := 0
 	var homes := 0
 	var mean := 0.0
 	for i in n:
-		var one := chain(band,foe,away,dens,100+i)
+		var one := hunt_on(band,foe,away,dens,100+i)
 		rates.append((one.learned[0]+one.learned[1]+one.learned[2])/3.0*3600/one.seconds)
 		mean += rates[-1]/n
 		fell += one.fell

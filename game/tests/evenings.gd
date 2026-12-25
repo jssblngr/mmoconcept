@@ -22,6 +22,9 @@ class Hearth extends "res://tests/party.gd":
 	var helpless := 0.0      # seconds somebody was hurt and the Healer couldn't help
 	var idle := 0.0          # seconds of a fight in which the Healer mended nobody
 	var given := 0.0         # Health of their own that went
+	var huddled := false
+	var stays := true        # false: as they were until 0.78
+	var alone_too := true    # whether a Fighter with an ember mends themselves
 	var rescues := .35       # below this a Fighter with an ember leaves the fight for a friend
 	func bot(w,g,party: Array,foes: Array) -> bool:
 		if not g.book.has_ember() or g.fight.player.health<=0:
@@ -32,7 +35,7 @@ class Hearth extends "res://tests/party.gd":
 			# A Fighter with an ember of their own (coal.gd) mends themselves as they
 			# fight, leaves it for somebody close to falling, or fallen, and mends
 			# everybody afterwards.
-			if p.ember>0 and p.health<p.vitality*.85 and p.spirit>2 and not f.care.self_active:
+			if alone_too and p.ember>0 and p.health<p.vitality*.85 and p.spirit>2 and not f.care.self_active:
 				request += 1
 				w.action(g,request,"mend","","on")
 			var urgent := party.filter(func(o): return o!=g and not o.has_meta("gone") and (o.fight.player.health<=0 and o.fight.player.fall==1 and p.raise_depth>0 or o.fight.player.health>0 and o.fight.player.health<o.fight.player.vitality*rescues and p.spirit>8 and p.ember>.2))
@@ -49,9 +52,19 @@ class Hearth extends "res://tests/party.gd":
 			if part>0 and part<minf(worst,mend_below):
 				worst = part
 				patient = o
+		# Stay with whoever they have begun with until they are well, or until
+		# somebody is much worse off. A hand has to rest a moment before it mends,
+		# so going to and fro between two who are hurt alike helps neither (until
+		# 0.78 these did, and a Healer in company looked far weaker than they are).
+		var kept = g.get_meta("patient") if g.has_meta("patient") else null
+		if stays and kept!=null and kept!=patient and patient!=null and kept in here:
+			var part: float = kept.fight.player.health/kept.fight.player.vitality
+			if part>0 and part<.97 and worst>part-.25 and not (patient.fight.player.health<=0 and patient.fight.player.fall==1):
+				patient = kept
+				worst = part
 		var fallen: bool = patient!=null and patient.fight.player.health<=0
 		# Own wounds: with Spirit nobody else needs more.
-		if p.health<p.vitality*(.5 if not between else .8) and p.spirit>12 and not f.care.self_active and (patient==null or worst>.6):
+		if (alone_too or g.book.profession=="Healer") and p.health<p.vitality*(.5 if not between else .8) and p.spirit>12 and not f.care.self_active and (patient==null or worst>.6):
 			request += 1
 			w.action(g,request,"mend","","on")
 		# The choice, as a player makes it: let go once the hand has, and press again.
@@ -95,6 +108,13 @@ class Hearth extends "res://tests/party.gd":
 	# After a fight only care goes on: no creatures, no residents, no walking.
 	func quietly(w,here: Array):
 		w.tick += 1
+		# With more than one who can mend, they stand close enough to reach each
+		# other. Going to each other's side, three of them would go round in rings.
+		huddled = here.filter(func(g): return g.book.has_ember()).size()>1
+		if huddled:
+			var at: Vector2 = here[0].fight.motion.point
+			for i in here.size():
+				here[i].fight.motion.point = at+Vector2.from_angle(TAU*i/here.size())*.44-Vector2(.44,0)
 		for g in here:
 			var p = g.fight.player
 			if p.health<=0:
@@ -109,8 +129,9 @@ class Hearth extends "res://tests/party.gd":
 			if patient==null or patient.has_meta("gone"):
 				g.active = false
 			else:
-				g.fight.motion.point = patient.fight.motion.point+Vector2(-.82,0)
-				g.direction = Vector2.RIGHT
+				if not huddled:
+					g.fight.motion.point = patient.fight.motion.point+Vector2(-.82,0)
+				g.direction = g.fight.motion.point.direction_to(patient.fight.motion.point)
 				g.active = true
 			w.offer(g)
 
@@ -160,6 +181,7 @@ class Hearth extends "res://tests/party.gd":
 		var fell := 0
 		var lost := false
 		var fought := 0.0
+		var left := []           # and of Spirit
 		var after := []          # what each had left when the last creature fell
 		between = false
 		var hold_on := 150*60
@@ -174,6 +196,7 @@ class Hearth extends "res://tests/party.gd":
 					between = true
 					fought = t*DT
 					after = people.map(func(g): return g.fight.player.health/g.fight.player.vitality)
+					left = people.map(func(g): return roundi(g.fight.player.spirit))
 					hold_on = t+int(patience*60)
 				if here.all(func(g): return g.fight.player.health>=g.fight.player.vitality*fit_at) and t*DT-fought>=linger:
 					break
@@ -194,7 +217,7 @@ class Hearth extends "res://tests/party.gd":
 			t += 1
 		var alive := people.filter(func(g): return not g.has_meta("gone") and g.fight.player.health>0)
 		var fit: bool = alive.size()==people.size() and people.all(func(g): return g.fight.player.health>=g.fight.player.vitality*(fit_at-.01))
-		return {"seconds":t*DT,"fought":fought if between else t*DT,"home":not lost and alive.size()==people.size(),"fit":fit,"fell":fell,"after":after,
+		return {"seconds":t*DT,"fought":fought if between else t*DT,"home":not lost and alive.size()==people.size(),"fit":fit,"fell":fell,"after":after,"left":left,
 			"learned":people.map(func(g): return g.book.practice-g.get_meta("initial")),
 			"states":people.map(func(g): return [g.fight.player.health/g.fight.player.vitality,g.fight.player.spirit,g.fight.player.spirit_max,g.fight.player.spirit_rate])}
 
