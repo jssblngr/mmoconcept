@@ -4,7 +4,8 @@ extends Node
 # collision placement matches the clients exactly. Nothing here renders.
 #
 # Connection lifecycle
-#   1. ENet + DTLS handshake with this server's certificate.
+#   1. ENet + DTLS handshake with this server's certificate, at one of its
+#      doors (server/doors.gd), which look after everybody's connection.
 #   2. SceneMultiplayer authentication: hello (versions), then login,
 #      register, recover or resume. No game message is accepted before this.
 #   3. Character list, creation and entry.
@@ -18,6 +19,7 @@ const Admin = preload("res://server/admin.gd")
 const Muse = preload("res://muse.gd")
 const Scribe = preload("res://server/scribe.gd")
 const Archive = preload("res://archive.gd")
+const Doors = preload("res://server/doors.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 const TOKEN_HOURS := 12
 const GATE_MINUTES := 15
@@ -35,7 +37,6 @@ class Session:
 	var who := ""
 	var since := 0
 	var gate_tick := 0
-	var steer_budget := 120.0
 	var command_budget := 20.0
 	var strikes := 0
 	var sky := PackedByteArray()     # the last S_SKY they were sent
@@ -65,7 +66,7 @@ var failures := {}     # account -> {"count", "until"}
 var attempts := {}     # address key -> Array of msec
 var all_attempts := [] # msec of every sign-in attempt, for the global cap
 var drops := {}        # peer -> tick to disconnect
-var links := {}        # every ENet peer still connected, authenticated or not
+var doors := Doors.new()   # everybody's connections
 var closing := -1
 var close_reason := ""
 var roster_dirty := false
@@ -159,24 +160,21 @@ func start(args):
 		log_line(muse.problem)
 	elif muse.enabled:
 		log_line("Open questions on · %s · at most %d a day" % [muse.values.model,muse.values.per_day])
-	var peer := ENetMultiplayerPeer.new()
-	peer.set_bind_ip(settings.values.bind_address)
-	if peer.create_server(settings.values.port,settings.values.max_connections)!=OK:
+	doors.knocked.connect(arrive)
+	doors.asked.connect(authenticate)
+	doors.entered.connect(admit)
+	doors.left.connect(depart)
+	doors.turned_away.connect(unlink)
+	doors.said.connect(receive)
+	doors.steered.connect(steer)
+	doors.struck.connect(func(peer):
+		if sessions.has(peer):
+			strike(sessions[peer]))
+	var many: int = settings.values.doors if settings.values.doors>0 else Doors.wanted(settings.values.max_players)
+	problem = doors.begin(many,settings.values.bind_address,settings.values.port,settings.values.max_connections,func(): return Settings.identity(vault))
+	if problem:
 		vault.release()
-		return fail("Cannot listen on UDP %s %d. Is another server running?" % [settings.values.bind_address,settings.values.port])
-	if peer.host.dtls_server_setup(TLSOptions.server(pair[0],cert))!=OK:
-		vault.release()
-		return fail("Cannot enable encryption.")
-	var mp: SceneMultiplayer = multiplayer
-	mp.server_relay = false
-	mp.auth_timeout = 30
-	mp.auth_callback = authenticate
-	mp.peer_authenticating.connect(arrive)
-	mp.peer_authentication_failed.connect(unlink)
-	mp.peer_connected.connect(admit)
-	mp.peer_disconnected.connect(depart)
-	mp.peer_packet.connect(receive)
-	mp.multiplayer_peer = peer
+		return fail(problem)
 	# With too much to do the world runs slow, and everybody stays in it.
 	# Eight ticks in a row to catch up, which is usual, left the network alone
 	# for so long that people were cut off.
@@ -184,7 +182,7 @@ func start(args):
 	if OS.get_stdin_type()!=OS.STD_HANDLE_INVALID and OS.get_stdin_type()!=OS.STD_HANDLE_UNKNOWN:
 		console.start(read_console)
 	started = true
-	log_line("Kettlewick listening %s UDP %d · %s · %s registration · data %s" % [settings.values.bind_address,settings.values.port,Protocol.version(),settings.values.registration,ProjectSettings.globalize_path(vault.root)])
+	log_line("Kettlewick listening %s UDP %s · %s · %s registration · data %s" % [settings.values.bind_address,str(settings.values.port) if many==1 else "%d to %d" % [settings.values.port,settings.values.port+many-1],Protocol.version(),settings.values.registration,ProjectSettings.globalize_path(vault.root)])
 	var tiles = preload("res://world/map.gd").shared()
 	log_line("World tiles %d (%d awake) · tile check %s" % [maxi(tiles.tile_keys.size(),tiles.tiles.size()),tiles.tiles.size(),Protocol.map_digest().left(12)])
 	if not vault.accounts and settings.values.registration=="invite":
@@ -246,11 +244,6 @@ func poll_admin():
 
 # ---------------------------------------------------------------- gate
 
-func address_of(peer: int) -> String:
-	var enet: ENetMultiplayerPeer = multiplayer.multiplayer_peer
-	var packet_peer := enet.get_peer(peer)
-	return packet_peer.get_remote_address() if packet_peer else ""
-
 # Rate limits key IPv6 addresses on their /64, which one household or
 # server usually holds whole.
 static func address_key(ip: String) -> String:
@@ -269,11 +262,8 @@ func unlink(peer: int):
 	gates.erase(peer)
 	refused.erase(peer)
 	drops.erase(peer)
-	links.erase(peer)
 
-func arrive(peer: int):
-	links[peer] = true
-	var ip := address_of(peer)
+func arrive(peer: int,ip: String):
 	var same := 0
 	for g in gates.values():
 		same += int(g.ip==ip)
@@ -286,7 +276,7 @@ func arrive(peer: int):
 	gates[peer] = {"ip":ip,"hello":false,"busy":false,"account":{},"since":Time.get_ticks_msec(),"messages":0}
 
 func reply(peer: int,message: Dictionary):
-	multiplayer.send_auth(peer,Protocol.auth_bytes(message))
+	doors.reply(peer,Protocol.auth_bytes(message))
 
 func deny(peer: int,code: String,text: String):
 	reply(peer,{"op":"denied","code":code,"text":text})
@@ -353,6 +343,10 @@ func authenticate(peer: int,data: PackedByteArray):
 		if msg.get("map")!=Protocol.map_digest():
 			return deny(peer,"map","This game's world tiles differ from the server's, although both are %s. Ask your host for the matching download." % Protocol.version())
 		gate.hello = true
+		var better: int = doors.better(peer) if msg.get("sent")!=true else 0
+		if better:
+			# There is more room at another door. They are gone in a moment.
+			return reply(peer,{"op":"welcome","name":settings.values.name,"version":Protocol.version(),"door":better})
 		reply(peer,{"op":"welcome","name":settings.values.name,"motd":settings.values.motd,"version":Protocol.version(),
 			"registration":settings.values.registration,"certificate":cert_pem,"dev":dev})
 		return
@@ -518,7 +512,7 @@ func accept(peer: int,account: Dictionary,fresh: bool):
 	gates[peer].account = account
 	gates[peer].busy = false
 	reply(peer,{"op":"accepted","account":account.display,"token":token})
-	multiplayer.complete_auth(peer)
+	doors.let_in(peer)
 
 func admit(peer: int):
 	var gate = gates.get(peer)
@@ -558,18 +552,12 @@ func release(s: Session):
 
 # ---------------------------------------------------------------- messages
 
-# Sessions can outlive their ENet link by a frame or two.
+# Sessions can outlive their connection by a frame or two.
 func reachable(peer: int) -> bool:
-	var enet := multiplayer.multiplayer_peer as ENetMultiplayerPeer
-	if not links.has(peer) or not enet:
-		return false
-	var link := enet.get_peer(peer)
-	return link!=null and link.get_state()==ENetPacketPeer.STATE_CONNECTED
+	return doors.reachable(peer)
 
 func send(peer: int,kind: int,payload,channel:=Protocol.CH_RELIABLE):
-	if not reachable(peer):
-		return
-	multiplayer.send_bytes(Protocol.message(kind,payload),peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,channel)
+	doors.send(peer,Protocol.message(kind,payload),channel)
 
 func close(peer: int,code: String,text: String):
 	if sessions.has(peer):
@@ -597,16 +585,6 @@ func receive(peer: int,bytes: PackedByteArray):
 	if bytes.size()>Protocol.MAX_CLIENT_BYTES or bytes.is_empty():
 		log_line("Oversized message from "+s.account.name)
 		return close(peer,"protocol","The connection sent something unexpected.")
-	if bytes[0]==Protocol.C_STEER:
-		if s.steer_budget<1:
-			return strike(s)
-		s.steer_budget -= 1
-		var steer := Protocol.read_steer(bytes)
-		if steer.is_empty():
-			return strike(s)
-		if s.who and world.people.has(s.who):
-			world.steer(world.people[s.who],steer[0],steer[1],steer[2],steer[3])
-		return
 	if bytes[0]!=Protocol.C_JSON or s.command_budget<1:
 		return strike(s)
 	s.command_budget -= 1
@@ -614,6 +592,16 @@ func receive(peer: int,bytes: PackedByteArray):
 	if msg.is_empty():
 		return strike(s)
 	handle(s,msg)
+
+# Where they go. The door has read and counted it (server/door.gd hear).
+func steer(peer: int,steers: Array):
+	var s = sessions.get(peer)
+	if not s or drops.has(peer) or not s.who:
+		return
+	var g = world.people.get(s.who)
+	if g:
+		for one: Array in steers:
+			world.steer(g,one[0],one[1],one[2],one[3])
 
 func strike(s: Session):
 	s.strikes += 1
@@ -729,9 +717,9 @@ func enter(s: Session,who: String):
 	s.who = who
 	by_character[who] = s.peer
 	log_line("Arrive %s (%s) #%d" % [who,s.account.name,s.peer])
-	multiplayer.send_bytes(Protocol.weather_bytes(world.weather),s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
+	doors.send(s.peer,Protocol.weather_bytes(world.weather))
 	s.sky = Protocol.sky_bytes(world.weather)
-	multiplayer.send_bytes(s.sky,s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
+	doors.send(s.peer,s.sky)
 	send(s.peer,Protocol.S_ENTERED,{"name":who,"motd":settings.values.motd,"asking":muse.enabled})
 	send(s.peer,Protocol.S_RECORD,[world.people[who].book.view(),[],{},""])
 	herald(who)
@@ -865,7 +853,9 @@ func _physics_process(_dt):
 	if not started:
 		return
 	began.append(Time.get_ticks_usec())
+	doors.hear()
 	run_tick()
+	doors.pass_on()
 	took.append(Time.get_ticks_usec()-began[-1])
 	if took.size()>LOAD_TICKS:
 		took.remove_at(0)
@@ -882,8 +872,12 @@ func load_line() -> String:
 	var total := 0
 	for t in took:
 		total += t
-	return "Load: %.1f ms a tick, 95 in 100 under %.1f, worst %.1f (%.1f is all there is) · %.1f of 60 ticks a second" % [
+	var out := "Load: %.1f ms a tick, 95 in 100 under %.1f, worst %.1f (%.1f is all there is) · %.1f of 60 ticks a second" % [
 		total/1000.0/LOAD_TICKS,sorted[LOAD_TICKS*95/100]/1000.0,sorted[-1]/1000.0,1000.0/60,pace()]
+	# What goes on beside it, each on a core of its own if there is one.
+	var beside: Array = doors.effort()
+	return out+"\nBeside it: %s of a core at the doors%s · %d saves waiting" % [
+		", ".join(beside[0].map(func(p): return "%.0f%%" % p))," · %d rounds skipped" % beside[1] if beside[1] else "",world.scribe.backlog()]
 
 func run_tick():
 	pump_jobs()
@@ -893,14 +887,14 @@ func run_tick():
 		var sky := Protocol.weather_bytes(world.weather)
 		for s in sessions.values():
 			if (s.who or s.passenger) and reachable(s.peer):
-				multiplayer.send_bytes(sky,s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
+				doors.send(s.peer,sky)
 	if world.tick%WEATHER_EVERY==0:
 		world.weather.new_stars.tidy(world.weather.day)
 		var stars := Protocol.sky_bytes(world.weather)
 		for s in sessions.values():
 			if s.who and s.sky!=stars and reachable(s.peer):
 				s.sky = stars
-				multiplayer.send_bytes(stars,s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
+				doors.send(s.peer,stars)
 	if world.tick%60==0:
 		keep_sky()
 	if world.tick%TRAILS_EVERY==0:
@@ -909,7 +903,7 @@ func run_tick():
 				var g = world.people[s.who]
 				var about: Array = world.weather.trails.news(g.fight.motion.point,g.paths)
 				if about:
-					multiplayer.send_bytes(PackedByteArray([Protocol.S_TRAILS])+world.weather.trails.pack(about),s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
+					doors.send(s.peer,PackedByteArray([Protocol.S_TRAILS])+world.weather.trails.pack(about))
 	for line in world.folk.said:
 		var from: Vector2 = World.Residents.PEOPLE[line[0]].place
 		for listener in world.people.values():
@@ -927,9 +921,7 @@ func run_tick():
 	for peer in drops.keys():
 		if world.tick>=drops[peer]:
 			drops.erase(peer)
-			if links.has(peer):
-				links.erase(peer)
-				multiplayer.multiplayer_peer.disconnect_peer(peer)
+			doors.send_away(peer)
 	if world.tick%60==0:
 		housekeeping()
 	if closing>=0:
@@ -945,7 +937,6 @@ func run_tick():
 	var gone := minf((now-refilled)/1000000.0,1.0)
 	refilled = now
 	for s in sessions.values():
-		s.steer_budget = minf(120,s.steer_budget+90*gone)
 		s.command_budget = minf(20,s.command_budget+12*gone)
 		if s.strikes>0 and world.tick%180==0:
 			s.strikes -= 1
@@ -957,6 +948,7 @@ func run_tick():
 	var telling: bool = world.making.hurried or world.tick%World.Hands.EVERY==0
 	world.making.hurried = false
 	var board = world.board()
+	var letters := {}                # what each is told of whoever is about: the doors finish it
 	var once                         # for whoever is a small light, if anybody is
 	for s in sessions.values():
 		if not s.who or not world.people.has(s.who):
@@ -969,18 +961,16 @@ func run_tick():
 				if not once:
 					once = world.look()
 				# They are told of everything afresh when they are on their feet again.
-				g.seen_from = Vector2.INF
-				multiplayer.send_bytes(Protocol.encode_snapshot(world.snapshot(g,once),world.habitat.actors,once.packed),s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
+				g.afresh = true
+				doors.send(s.peer,Protocol.encode_snapshot(world.snapshot(g,once),world.habitat.actors,once.packed),Protocol.CH_SNAPSHOT,false)
 			else:
-				var parts: Array = world.picture(g,board)
-				for card in world.introductions(g):
-					multiplayer.send_bytes(card,s.peer,MultiplayerPeer.TRANSFER_MODE_RELIABLE,Protocol.CH_RELIABLE)
-				for part in parts:
-					multiplayer.send_bytes(part,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
+				letters[s.peer] = World.Picture.letter(world,g,board)
 			# The works in sight go in a datagram of their own (Protocol.DATAGRAM).
 			var works: PackedByteArray = world.making.message(s.who) if telling and not g.light else PackedByteArray()
 			if works:
-				multiplayer.send_bytes(works,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_WORK)
+				doors.send(s.peer,works,Protocol.CH_WORK,false)
+	if letters:
+		doors.tell(board,letters)
 	for g in world.people.values():
 		g.fight.events.clear()
 		g.changed = false
@@ -989,7 +979,7 @@ func housekeeping():
 	var now := Time.get_ticks_msec()
 	if took.size()==LOAD_TICKS and pace()<BEHIND and world.tick-warned>=18000:
 		warned = world.tick
-		log_line("The world is running slow with %d in it. %s" % [by_character.size(),load_line()])
+		log_line("The world is running slow with %d in it. %s" % [by_character.size(),load_line().get_slice("\n",0)])
 	if world.tick%300==0:
 		if not vault.owns_lock():
 			log_line("Another process took the world data lock. Closing without further saves.")
@@ -1003,8 +993,7 @@ func housekeeping():
 			drop(peer,0)
 	for s in sessions.values():
 		if s.who and world.people.has(s.who) and reachable(s.peer):
-			var link: ENetPacketPeer = multiplayer.multiplayer_peer.get_peer(s.peer)
-			world.people[s.who].delay = link.get_statistic(ENetPacketPeer.PEER_ROUND_TRIP_TIME)/1000.0
+			world.people[s.who].delay = doors.delays.get(s.peer,0.0)
 	var idle_ticks: int = settings.values.idle_minutes*3600
 	for s in sessions.values():
 		if drops.has(s.peer):
@@ -1074,5 +1063,4 @@ func _exit_tree():
 		Archive.scribe = null
 	if vault:
 		vault.release()
-	if is_inside_tree() and multiplayer.multiplayer_peer:
-		multiplayer.multiplayer_peer.close()
+	doors.close()

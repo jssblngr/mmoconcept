@@ -31,6 +31,7 @@ const Coal = preload("res://coal.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Sunglass = preload("res://sunglass.gd")
 
+const REACH := 50.0                # World.INTEREST
 const SQUARE := 16.0
 const WIDE := 64.0
 const GRAIN := 65536.0/SQUARE      # a quarter of a millimetre
@@ -56,10 +57,14 @@ const STONE := 64      # a stone in the hand, or a coal
 
 # ---------------------------------------------------------------- the server
 
+# A board is made on the main thread and never changed after. So whoever sends
+# (server/door.gd) can go through it on a thread of their own while the world goes
+# on, and nothing below compose may look at the world itself.
 class Square:
 	var key: Vector2i
-	var people := []                 # guests
-	var beasts := []                 # places in the roster
+	var people := []                 # who is in it: [number, how often their look has changed, their card]
+	var places := PackedVector2Array()        # and where each of them is
+	var beast_places := PackedVector2Array()
 	var folk := []                   # rows of residents, and where they are
 	var rows := []                   # of the people
 	var beast_rows := []
@@ -78,7 +83,6 @@ class Board:
 	var round := 0
 	var squares := {}
 	var wide := {}                   # the same by squares of WIDE metres, to find them by
-	var round_about := {}            # square -> those that may be in sight from it (around)
 	var shines := false              # the glass on the lighthouse is at work
 	var gone := PackedInt32Array()   # numbers of people who are not where they were
 	var givers := []                 # guests who give of themselves
@@ -280,7 +284,7 @@ static func board(world) -> Board:
 			out.squares[key] = square
 			news[key] = [[],[],[]]
 		var row := person_row(world,g,Vector2(key)*SQUARE)
-		square.people.append(g)
+		square.places.append(p)
 		square.rows.append(row)
 		square.weight += row.size()
 		if due(g.told,row,g.number,out.round):
@@ -300,7 +304,8 @@ static func board(world) -> Board:
 			if look!=g.look:
 				g.look = look
 				g.look_turn += 1
-				g.card = card(g)
+				g.sign = [g.number,g.look_turn,card(g)]
+		square.people.append(g.sign)
 		square.roll += (g.number*8191+g.look_turn)*127+g.number
 	for number in world.vanished.keys():
 		if world.vanished[number]<out.round-TWICE:
@@ -317,7 +322,7 @@ static func board(world) -> Board:
 			out.squares[key] = square
 			news[key] = [[],[],[]]
 		var row := beast_row(s,i,Vector2(key)*SQUARE)
-		square.beasts.append(s)
+		square.beast_places.append(s.point)
 		square.beast_rows.append(row)
 		if due(s.told,row,i,out.round):
 			news[key][1].append(row)
@@ -362,14 +367,46 @@ static func board(world) -> Board:
 	out.plain = tail(world,out,[{},{},[],0.0,[]])
 	return out
 
+# What one client has been told so far. Only whoever composes for them looks at it.
+class Reader:
+	var seen_from := Vector2.INF     # where they saw it from the last time
+	var fresh := -100                # since which round
+	var knows := {}                  # whom they know -> in which clothes
+	var met := {}                    # square -> its roll, when they last met everybody in it
+	var strangers: Array[PackedByteArray] = []    # the cards of those they are to be introduced to
+
+# What goes to one of them in this round, as far as the world has to say it.
+class Letter:
+	var reader: Reader
+	var number := 0
+	var eye := Vector2.ZERO
+	var beyond := []                 # the same place seen from the far side of a doorway
+	var asleep: Square               # and what sleeps there
+	var afresh := false              # they have been somewhere else, as a small light (wisp.gd)
+	var main := PackedByteArray()    # the main part, up to the blocks
+
+static func letter(world,g,board: Board) -> Letter:
+	var out := Letter.new()
+	out.reader = g.reader
+	out.number = g.number
+	out.eye = g.eye()
+	out.beyond = world.habitat.motion.map.beyond_seams(out.eye,world.DOORWAY)
+	if out.beyond:
+		out.asleep = asleep(world,out.beyond)
+	out.afresh = g.afresh
+	g.afresh = false
+	out.main = main_part(world,g,board,out.beyond)
+	return out
+
 # Which squares may be in sight from anywhere in this one, nearest first, and how
-# far off each lies: [square, ring]. The same for everybody who stands in it.
-static func around(world,board: Board,middle: Vector2i) -> Array:
-	var known = board.round_about.get(middle)
+# far off each lies: [square, ring]. The same for everybody who stands in it, so
+# it is kept for the round.
+static func around(board: Board,middle: Vector2i,kept: Dictionary) -> Array:
+	var known = kept.get(middle)
 	if known!=null:
 		return known
 	var out := []
-	var steps := ceili(world.INTEREST/SQUARE)
+	var steps := ceili(REACH/SQUARE)
 	var low := Vector2i((Vector2(middle-Vector2i.ONE*steps)*SQUARE/WIDE).floor())
 	var high := Vector2i((Vector2(middle+Vector2i.ONE*steps)*SQUARE/WIDE).floor())
 	for x in range(low.x,high.x+1):
@@ -381,21 +418,22 @@ static func around(world,board: Board,middle: Vector2i) -> Array:
 					out.append([square,mini(3,ring),off.length_squared()])
 	if out.size()>1:
 		out.sort_custom(func(a,b): return a[2]<b[2] if a[2]!=b[2] else a[0].key<b[0].key)
-	board.round_about[middle] = out
+	kept[middle] = out
 	return out
 
 # What this traveller is told in this round: datagrams, the main one last. Whom
-# they have yet to be introduced to is left in g.strangers.
-static func compose(world,g,board: Board) -> Array[PackedByteArray]:
-	var centre: Vector2 = g.eye()
-	var reach: float = world.INTEREST
-	var limit := reach*reach
-	var beyond: Array = world.habitat.motion.map.beyond_seams(centre,world.DOORWAY)
+# they have yet to be introduced to is left in reader.strangers. kept: a
+# dictionary for the round, of whoever composes.
+static func compose(letter_: Letter,board: Board,kept: Dictionary) -> Array[PackedByteArray]:
+	var reader := letter_.reader
+	var centre := letter_.eye
+	var limit := REACH*REACH
+	var beyond := letter_.beyond
 	# Whoever has just come, or come somewhere else, is told of everything.
-	if not g.seen_from.is_finite() or g.seen_from.distance_squared_to(centre)>JUMP*JUMP:
-		g.fresh = board.round
-	g.seen_from = centre
-	var all: bool = board.round-g.fresh<TWICE
+	if letter_.afresh or not reader.seen_from.is_finite() or reader.seen_from.distance_squared_to(centre)>JUMP*JUMP:
+		reader.fresh = board.round
+	reader.seen_from = centre
+	var all: bool = board.round-reader.fresh<TWICE
 	var sights: Array[Square] = []
 	var rings := PackedInt32Array()
 	var weights := [0,0,0,0]
@@ -405,7 +443,7 @@ static func compose(world,g,board: Board) -> Array[PackedByteArray]:
 		if turn>0:
 			place = beyond[turn-1]
 		var middle := Vector2i((place/SQUARE).floor())
-		for near: Array in around(world,board,middle):
+		for near: Array in around(board,middle,kept):
 			var square: Square = near[0]
 			var ring: int = near[1]
 			if beyond and square in sights:
@@ -421,17 +459,16 @@ static func compose(world,g,board: Board) -> Array[PackedByteArray]:
 				var y1 := maxf(-low.y,low.y+SQUARE)
 				if x1*x1+y1*y1>limit:
 					square = across(square,place,limit)
-			if square.people and g.met.get(square.key)!=square.roll:
+			if square.people and reader.met.get(square.key)!=square.roll:
 				if square.roll:
-					g.met[square.key] = square.roll
-				meet(g,square.people)
+					reader.met[square.key] = square.roll
+				meet(reader,letter_.number,square.people)
 			sights.append(square)
 			rings.append(ring)
 			weights[ring] += square.weight
 			rest += square.about_whole_size if all else square.about_size
-	# Whatever sleeps on the far side of a doorway is up for nobody, but to be seen.
-	for there: Vector2 in beyond:
-		sights.append(asleep(world,there,reach,limit))
+	if letter_.asleep:
+		sights.append(letter_.asleep)
 		rings.append(0)
 	var crowded := 0
 	while crowded<PACES.size()-1:
@@ -440,7 +477,8 @@ static func compose(world,g,board: Board) -> Array[PackedByteArray]:
 			break
 		crowded += 1
 	var paces: Array = PACES[crowded]
-	var main := main_part(world,g,board,crowded,beyond)
+	var main := letter_.main
+	main.encode_u8(6,crowded)
 	var spare: Array[PackedByteArray] = []     # what did not fit into the main part
 	for i in sights.size():
 		var square := sights[i]
@@ -467,8 +505,8 @@ static func compose(world,g,board: Board) -> Array[PackedByteArray]:
 			part.append_array(b)
 		parts.append(part)
 	parts.append(main)
-	if g.met.size()>400:
-		g.met.clear()
+	if reader.met.size()>400:
+		reader.met.clear()
 	return parts
 
 static func put(main: PackedByteArray,b: PackedByteArray,spare: Array[PackedByteArray]):
@@ -483,12 +521,12 @@ static func across(square: Square,place: Vector2,limit: float) -> Square:
 	var out := Square.new()
 	out.key = square.key
 	for i in square.people.size():
-		if square.people[i].fight.motion.point.distance_squared_to(place)<=limit:
+		if square.places[i].distance_squared_to(place)<=limit:
 			out.people.append(square.people[i])
 			out.rows.append(square.rows[i])
 			out.weight += square.rows[i].size()
-	for i in square.beasts.size():
-		if square.beasts[i].point.distance_squared_to(place)<=limit:
+	for i in square.beast_rows.size():
+		if square.beast_places[i].distance_squared_to(place)<=limit:
 			out.beast_rows.append(square.beast_rows[i])
 	var folk := []
 	for f in square.folk:
@@ -505,15 +543,17 @@ static func across(square: Square,place: Vector2,limit: float) -> Square:
 		out.about_whole_size = out.about_size
 	return out
 
-static func asleep(world,place: Vector2,reach: float,limit: float) -> Square:
+# Whatever sleeps on the far side of a doorway is up for nobody, but to be seen.
+static func asleep(world,beyond: Array) -> Square:
 	var rows := {}
-	for i in world.habitat.abed(place,reach):
-		var s = world.habitat.actors[i]
-		if not s.settled or s.unplaced:
-			world.habitat.settle(s)
-		if s.point.distance_squared_to(place)<=limit:
-			var key := Vector2i((s.point/SQUARE).floor())
-			rows.get_or_add(key,[]).append(beast_row(s,i,Vector2(key)*SQUARE))
+	for place: Vector2 in beyond:
+		for i in world.habitat.abed(place,REACH):
+			var s = world.habitat.actors[i]
+			if not s.settled or s.unplaced:
+				world.habitat.settle(s)
+			if s.point.distance_squared_to(place)<=REACH*REACH:
+				var key := Vector2i((s.point/SQUARE).floor())
+				rows.get_or_add(key,[]).append(beast_row(s,i,Vector2(key)*SQUARE))
 	var out := Square.new()
 	for key in rows:
 		out.about.append_array(blocks(key,[],rows[key],[]))
@@ -521,12 +561,12 @@ static func asleep(world,place: Vector2,reach: float,limit: float) -> Square:
 	return out
 
 # Introduce whoever they have not met, or not in these clothes.
-static func meet(g,people: Array):
-	for other in people:
-		if g.knows.get(other.number)!=other.look_turn:
-			g.knows[other.number] = other.look_turn
-			if other!=g:
-				g.strangers.append(other.card)
+static func meet(reader: Reader,me: int,people: Array):
+	for other: Array in people:
+		if reader.knows.get(other[0])!=other[1]:
+			reader.knows[other[0]] = other[1]
+			if other[0]!=me:
+				reader.strangers.append(other[2])
 
 # The introductions, reliably sent.
 static func looks(cards: Array) -> Array[PackedByteArray]:
@@ -553,14 +593,14 @@ static func head(board: Board,pace: int) -> PackedByteArray:
 	b.encode_u8(6,pace)
 	return b
 
-static func main_part(world,g,board: Board,crowded: int,beyond: Array) -> PackedByteArray:
+static func main_part(world,g,board: Board,beyond: Array) -> PackedByteArray:
 	var row := own_row(world,g)
 	var b := PackedByteArray()
 	b.resize(10)
 	b.encode_u8(0,Protocol.S_PICTURE)
 	b.encode_u32(1,board.tick)
 	b.encode_u8(5,1)
-	b.encode_u8(6,crowded)
+	b.encode_u8(6,0)                 # how crowded, which compose finds out
 	b.encode_u16(7,g.number&0xFFFF)
 	b.encode_u8(9,row.size())
 	b.append_array(row)

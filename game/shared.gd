@@ -97,7 +97,7 @@ func start(args):
 # A method, not a lambda: a lambda that captured the SceneMultiplayer would
 # keep it alive through its own signal and leak at exit.
 func greet(_id: int):
-	multiplayer.send_auth(1,Protocol.auth_bytes({"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version(),"map":Protocol.map_digest()}))
+	multiplayer.send_auth(1,Protocol.auth_bytes({"op":"hello","protocol":Protocol.PROTOCOL,"version":Protocol.version(),"map":Protocol.map_digest(),"sent":sent}))
 
 func refresh_server():
 	target = profile.server()
@@ -114,10 +114,16 @@ func server_name() -> String:
 
 var dial_ip := ""
 var dial_attempts := 0
+# A server for many has several doors, and shows whoever comes to its first to the
+# one with the most room (Protocol MOST_DOORS). sent: we have been shown, and stay.
+var door := 0
+var sent := false
 
 func begin(message: Dictionary,silent:=false):
 	pending = message
 	dial_attempts = 0
+	door = 0
+	sent = false
 	if not target:
 		return gate.show_server("Enter the server address first.")
 	close_peer()
@@ -133,7 +139,7 @@ func begin(message: Dictionary,silent:=false):
 func dial(ip: String):
 	dial_ip = ip
 	var peer := ENetMultiplayerPeer.new()
-	if peer.create_client(ip,target.port)!=OK:
+	if peer.create_client(ip,door if door else target.port)!=OK:
 		return fail("This computer could not open a network connection.")
 	var pem: String = profile.pinned(target.address,target.port)
 	var options := TLSOptions.client_unsafe()
@@ -168,6 +174,11 @@ func on_auth(_id: int,data: PackedByteArray):
 	var msg: Dictionary = parser.data
 	match msg.get("op",""):
 		"welcome":
+			if msg.get("door") is float and not sent and not probing:
+				close_peer()
+				door = clampi(int(msg.door),1024,65535)
+				sent = true
+				return dial(dial_ip)
 			welcome = msg
 			gate.registration = str(msg.get("registration","invite"))
 			var pem := Protocol.clean_pem(str(msg.get("certificate","")))
@@ -219,6 +230,10 @@ func on_failed():
 	# A lost or reordered handshake packet fails the secure connection on
 	# poor links. Retry quietly before blaming the server.
 	dial_attempts += 1
+	# Perhaps the host has not opened that port. Then there is room at the first.
+	if door and dial_attempts>=2:
+		door = 0
+		dial_attempts = 0
 	if dial_attempts<3 and not probing:
 		get_tree().create_timer(.4*dial_attempts).timeout.connect(redial)
 		return

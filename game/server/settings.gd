@@ -12,6 +12,7 @@ const DEFAULTS := {
 	"registration":"invite",
 	"max_players":24,
 	"max_connections":48,
+	"doors":0,
 	"characters_per_account":4,
 	"idle_minutes":60,
 	"backup_hours":6.0,
@@ -33,6 +34,8 @@ const NOTES := """; The Clearing dedicated server settings.
 ; registration          invite (codes from the admin tool), open or closed.
 ; max_players           Travelers in the world at once.
 ; max_connections       Including people still at the gate.
+; doors                 How many UDP ports to use, from port on. 0 chooses: one
+;                       for every hundred of max_players. Forward all of them.
 ; characters_per_account
 ; idle_minutes          Save and sign out travelers with no input this long.
 ; backup_hours          Automatic backup interval. Backups also run at start
@@ -68,8 +71,10 @@ func load_from(path: String,overrides:={}) -> String:
 		return "server.cfg: auth_per_minute must be between 1 and 1000."
 	if values.password_iterations<10000 or values.password_iterations>5000000:
 		return "server.cfg: password_iterations must be between 10000 and 5000000."
-	if values.max_players<1 or values.max_players>200 or values.max_connections<values.max_players or values.max_connections>400:
-		return "server.cfg: use 1–200 max_players and at least as many max_connections (up to 400)."
+	if values.max_players<1 or values.max_players>1000 or values.max_connections<values.max_players or values.max_connections>2000:
+		return "server.cfg: use 1–1000 max_players and at least as many max_connections (up to 2000)."
+	if values.doors<0 or values.doors>Protocol.MOST_DOORS:
+		return "server.cfg: doors must be between 0 and %d." % Protocol.MOST_DOORS
 	if values.characters_per_account<1 or values.characters_per_account>12 or values.idle_minutes<1 or values.backup_hours<=0 or values.backup_keep<1:
 		return "server.cfg: characters_per_account, idle_minutes, backup_hours and backup_keep must be positive."
 	if values.bind_address!="*" and not values.bind_address.is_valid_ip_address():

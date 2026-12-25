@@ -116,15 +116,10 @@ class Guest:
 	var look := PackedByteArray()
 	var look_turn := 0
 	var muddy := false
-	var card := PackedByteArray()
-	# And what they have been told: from where they saw it, since which round,
-	# whom they know in which clothes, whom in which square, and who is to be
-	# introduced to them now.
-	var seen_from := Vector2.INF
-	var fresh := -100
-	var knows := {}
-	var met := {}
-	var strangers: Array[PackedByteArray] = []
+	var sign := []            # [number, look_turn, their card], a new one whenever it changes
+	# And what they have been told themselves.
+	var reader := Picture.Reader.new()
+	var afresh := false
 	var changed := true
 	var dirty := true
 	var saved := []
@@ -418,10 +413,7 @@ func join(who: String,peer: int,owner:="") -> String:
 		g.number = counted()
 	g.who = who
 	g.peer = peer
-	g.seen_from = Vector2.INF
-	g.knows.clear()
-	g.met.clear()
-	g.strangers.clear()
+	g.reader = Picture.Reader.new()
 	g.request = 0
 	g.sequence = 0
 	g.simulated = 0
@@ -1807,15 +1799,23 @@ func board() -> Picture.Board:
 	return Picture.board(self)
 
 # What one of them is told: datagrams, unreliable. The looks they need for it are
-# to be sent first, reliably.
+# to be sent first, reliably. The host leaves this to the doors (server/door.gd).
 func picture(g: Guest,round_: Picture.Board) -> Array[PackedByteArray]:
-	return Picture.compose(self,g,round_)
+	return Picture.compose(Picture.letter(self,g,round_),round_,_kept(round_))
+
+var _kept_for: Picture.Board
+var _kept_squares := {}
+func _kept(round_: Picture.Board) -> Dictionary:
+	if _kept_for!=round_:
+		_kept_for = round_
+		_kept_squares = {}
+	return _kept_squares
 
 func introductions(g: Guest) -> Array[PackedByteArray]:
-	if g.strangers.is_empty():
+	if g.reader.strangers.is_empty():
 		return []
-	var out := Picture.looks(g.strangers)
-	g.strangers = []
+	var out := Picture.looks(g.reader.strangers)
+	g.reader.strangers = []
 	return out
 
 static func reach_of(viewer: Guest) -> float:

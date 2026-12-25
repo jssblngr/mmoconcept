@@ -8,6 +8,10 @@ extends RefCounted
 
 const PROTOCOL := 68
 const DEFAULT_PORT := 32732
+# A server for many has more than one way in, on the ports after its first
+# (server/doors.gd). "door" in the welcome is the port of another where there is
+# more room: come in there, and say in the hello that you were sent.
+const MOST_DOORS := 16
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
 const MAX_CLIENT_BYTES := 1024
