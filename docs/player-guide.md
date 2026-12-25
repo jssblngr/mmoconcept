@@ -286,7 +286,7 @@ Creatures
 
 Many kinds of creature live around Pebblewick, and no two kinds behave quite alike. Some run, some wait, some come in numbers, some guard a place. Creatures of one kind can differ too: their colour, size and manner are your only clue to how dangerous they are, because the game never shows levels or health numbers. The quiet land near town is the place to start; the further you go, the more care you need.
 
-Start with the harmless rats at the malt yard northeast of the font. A little farther on, two abandoned grain sheds have grey mill rats that bite up close. Brown vicious rats spot you from farther away and charge. Draw one away from the others and face it. Return to Sella to tend your wounds. When those fights teach you little, try the farms with a friend.
+Start with the harmless rats at the malt yard northeast of the font. A little farther on, two abandoned grain sheds have grey mill rats that bite up close. Brown vicious rats spot you from farther away and charge. Draw one away from the others and face it. As a Fighter you'll take them with fewer blows once you have trained for a while. Return to Sella to tend your wounds. When those fights teach you little, try the farms with a friend.
 
 Watch the beaches and farm roads. Farther from town you may meet packs that can catch a running traveler. Surf hounds sidestep just after biting. Aim helps against them. The more dangerous a creature, the harder it is to land a blow without training in Aim and Force, so Healers do more good far from home by mending and raising than by swinging. Leave yourself room to retreat.
 

@@ -305,6 +305,8 @@ To publish a version there: raise `config/version`, write its notes in `docs/rel
 
 The 0.70.0 build uses protocol 60 and traveler archive 19, so the server and every player must update together. Saves are as they were. The server writes one new file in world-data, `coach.json`, and keeps it in every backup: where and since when Barrow, who takes the goods to Fort Rostock, has been lying on the road. If a Healer can’t be found and you want him up again, stop the server, delete that file and start it. Nothing needs setting up.
 
+The 0.69.1 build still uses protocol 59 and traveler archive 19, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
+
 The 0.69.0 build uses protocol 59 and traveler archive 19, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.69. The land is as it was. Nothing needs setting up.
 
 The 0.68.1 build still uses protocol 58 and traveler archive 18, and the server and every player must update together, because the shore at Moonpool has changed. Saves are as they were. Nothing needs setting up.

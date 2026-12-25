@@ -75,7 +75,7 @@ In teachers.json, `standing` holds how much each skill counts toward a traveller
 
 `mending` also holds what a Healer learns by mending once the creature has fallen: `after`, the part of its lesson (at most 0.9, or it would pay to leave friends hurt), for `within` seconds, and the log line `learned` (no digits). See [mending after the fight](economy.md#what-mending-after-the-fight-teaches).
 
-`landing` (0.48) holds how much harder a dangerous creature is to hit: what everyone starts with (`base`), a Fighter's head start (`fighter`), what a rank of `aim` and `force` adds, the curve (`scale`, `knee`), the gap that costs half of the worst (`half`) and the worst part of swings lost (`most`, at most 0.95). A creature's `lesson` decides how dangerous it is. See [landing a blow](economy.md#landing-a-blow).
+`landing` (0.48) holds how much harder a dangerous creature is to hit: what everyone starts with (`base`), a Fighter's head start (`fighter`), what a rank of `aim` and `force` adds, the curve (`scale`, `knee`), the gap that costs half of the worst (`half`) and the worst part of swings lost (`most`, at most 0.95). A creature's `lesson` decides how dangerous it is. The other way round, for creatures with a lesson of at most `easy`, a blow of the sword may count double once the hand is `sure_from` above it: half of `sure_most` when it is `sure_half` further on. See [landing a blow](economy.md#landing-a-blow).
 
 A variant may also have its own `respawn`, as the elder mossback does.
 

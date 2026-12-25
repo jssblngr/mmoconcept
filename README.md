@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.70 · Barrow drives the coach.** The goods for Fort Rostock are on the road, and Barrow believes they are passengers. Oswin at the fort sells bandages. People you can't see no longer cost anything.
 
+**0.69.1 · Quicker with the rats.** Trained Fighters make short work of easy creatures, and walk back to the well less often.
+
 **0.69 · After dark.** Not every light in the night is a torch. We’ll leave it at that.
 
 **0.68.1 · Only sand.** The two old flat stones at Moonpool are gone.
