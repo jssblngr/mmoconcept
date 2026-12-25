@@ -4,6 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.72.2 · A hand for Barrow · 25 December 2026
+
+- **A Healer who raises Barrow learns a little by it,** once a day of the world, however much they know already. If you find him lying in the road and can't raise him yourself, go and find somebody who can.
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.72.1 · Healers better in company · 25 December 2026
 
 - **Healers mend themselves faster, and for half the Spirit.** Hunting alone goes better in the beginning.
