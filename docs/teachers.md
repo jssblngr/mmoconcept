@@ -248,7 +248,7 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 | | |
 | --- | --- |
 | ![Lit, with a sword in hand](art/moonlight/own.jpg) | ![The same place after it has gone out](art/moonlight/own-out.jpg) |
-| ![In the yard in town](art/moonlight/own-town.jpg) | |
+| ![In the yard in town](art/moonlight/own-town.jpg) | ![Mending and giving in moonlight, close by and at play zoom](art/moonlight/both.jpg) |
 
 - **A key lights it, and the same key puts it out.** It isn’t aimed and takes no hand. Sword and torch, ember or bow stay where they are.
 - **What it is like:** the pool’s light, on them, for others too. 8 m with ten lessons, 14 at the very most.
@@ -258,6 +258,7 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 - **When.** By night, and at any hour under the ground or a roof. Not while the pool’s is still on them. The day puts it out, and so do falling, signing out and having the lesson unpicked.
 - **What the log says:** “Cold. It goes all the way in.”, to whoever was warm. Else “It’s too light for that.”, “It’s still on you.”, “There isn’t enough Spirit in you for that.” and, in the morning, “The day has it.”
 - **More ranks** make it reach farther and take less, each time a little less than the time before.
+- **Mending in moonlight** shows both: gold about them and at their edges, blue on them and on the ground. Whoever [gives of their own Health](economy.md#giving-of-yourself) is red and blue, and the colour still goes out of their face. Their own light goes out with the last of their Spirit, though, so red and blue only come together in the pool’s light.
 - **In town** four people remark on it, once each: Nib, Kest, Orris and Hale. Never on the pool’s.
 
 | How much of a night they have light for | |
@@ -265,10 +266,12 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 | A Fighter with ten lessons | 30 to 34 % |
 | A Fighter with forty | 32 to 36 % |
 | A Fighter with three hundred | 38 to 43 % |
-| A Healer of 150 ranks, ten of them Pip’s | 40 to 43 % |
-| A Healer of 1,000 ranks, a quarter of them in Spirit | 66 to 71 % |
+| A Healer of 150 ranks, ten of them Pip’s | 35 to 38 % |
+| A Healer of 1,000 ranks | 53 to 71 % |
 
-The lower number is for lighting it only with all their Spirit, the higher for lighting it again as soon as a third is back. No Fighter gets much beyond that, because they can’t learn Spirit. Only a Healer with hundreds of ranks in Spirit has light for most of a night, and has none left to mend with.
+The lower number is for lighting it only with all their Spirit, the higher for lighting it again as soon as a third is back. No Fighter gets much beyond that, because nothing they learn gives them more Spirit. Only a Healer with hundreds of ranks of Tovin’s and Oda’s has light for most of a night, and has none left to mend with.
+
+**The cold is felt** since 0.68 too, when Spirit began to come back at 0.8 a second and no longer at 4. Without it a Fighter with ten lessons would have light for 64 % of a night, and a Healer with ten of Ena’s for 90 %. A Fighter waits 500 seconds for all of their Spirit instead of 125, that Healer 500 instead of 20.
 
 **Every number and word** is in [moonlight.json](../game/data/moonlight.json), and what a rank brings in [teachers.json](../game/data/teachers.json) under `Moonlight`.
 
@@ -289,6 +292,8 @@ Solo, about five minutes.
 3. By night, press **6**. Walk about with a sword in hand. Press **6** again and watch the Spirit bar.
 4. Light it and keep it until it goes out. Then try at once to light it again.
 5. Walk through town with it: the tavern, the yard, the lane.
+
+**For gold, red and blue together,** as a Healer: get the pool’s light, walk out, take the ember in hand and press **Shift+F10**. A helper stands there badly hurt, and your Spirit is out. Press into them, let go, and press again: red and blue. Rest a little and press once more: gold and blue.
 
 **To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Are forty seconds too long, are two minutes of light too short? Is their own light worth the cold? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
 

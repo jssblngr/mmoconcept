@@ -22,6 +22,7 @@ var shown := []              # what the server says of it (moonlight.gd shown)
 var level := 0.0             # how far up them it stands now
 var reach := 0.0
 var skin := ShaderMaterial.new()
+var mask := ShaderMaterial.new()    # the same on the face, where it gives way to paleness
 var haze := MeshInstance3D.new()
 var water := MeshInstance3D.new()
 var rings := []              # [east, south, seconds, how hard], newest last
@@ -30,11 +31,13 @@ var _from := Vector2.ZERO    # and where
 var _goal := 0.0
 var _up := false             # whether it is climbing up them
 var _rising := 0.0           # which has to be seen, and then settles
+var _worn := false
 var _foot := 0
 var _rest := 0.0
 
 func _init():
 	skin.shader = preload("res://art/moonlit.gdshader")
+	mask.shader = skin.shader
 	if not _haze:
 		_haze = quads()
 		_box = BoxMesh.new()
@@ -80,20 +83,22 @@ func advance(actor,dt: float):
 	level = goal if dt<=0 else move_toward(level,goal,dt*.5)
 	var strength := smoothstep(0.0,.12,level)*dark
 	visible = strength>0
-	for part in actor.Guise.Face.parts(actor.skeleton):
-		if visible and part.material_overlay==null:
-			part.material_overlay = skin
-		elif not visible and part.material_overlay==skin:
-			part.material_overlay = null
+	# Again when there is something new for it to lie on, as after a change of
+	# clothes. What else lies there is known to the figure alone (traveler.gd).
+	if visible!=_worn or visible and actor.Guise.Face.parts(actor.skeleton).any(func(part): return part.material_overlay==null):
+		_worn = visible
+		actor.overlay()
 	if not visible:
 		rings.clear()
 		return
 	var tall: float = 1.75*actor.stature()
-	skin.set_shader_parameter("level",level)
-	skin.set_shader_parameter("strength",dark)
-	skin.set_shader_parameter("rising",_rising)
-	skin.set_shader_parameter("tall",tall)
-	skin.set_shader_parameter("low",WATER/tall)
+	for look in [skin,mask]:
+		look.set_shader_parameter("level",level)
+		look.set_shader_parameter("strength",dark)
+		look.set_shader_parameter("rising",_rising)
+		look.set_shader_parameter("tall",tall)
+		look.set_shader_parameter("low",WATER/tall)
+	mask.set_shader_parameter("strength",dark*(1.0-clampf(actor.pale*2.5,0.0,.9)))
 	_crest = minf(CREST,_crest+dt)
 	haze.material_override.set_shader_parameter("strength",(lerpf(level*level,level,_rising)+1.4*exp(-_crest*2.4)*float(_crest<CREST))*dark)
 	haze.material_override.set_shader_parameter("tall",tall)

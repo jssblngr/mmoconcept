@@ -731,7 +731,7 @@ func own():
 	before = p.spirit
 	wait(33)
 	check(absf(p.spirit-before-6)<.35,"Spirit comes back at a fifth of a point a second, after three seconds (%.1f)" % (p.spirit-before))
-	check(p.spirit_rate>1.0,"whatever they have learned")
+	check(p.spirit_rate>=Moonlight.COLD.returns*3,"where it was three or four times that before (%.2f)" % p.spirit_rate)
 	# Never added up, only begun again.
 	wait(60)
 	var part: float = g.book.moon.cold
@@ -873,7 +873,7 @@ func others_too():
 		act(g,"light","","on")
 		check(on(g),"%s: the same for anybody" % role)
 		if role=="Healer":
-			g.book.lessons.Flow = Training.threshold(30)
+			g.book.lessons.Kindling = Training.threshold(10)
 			g.book.apply_training()
 			check(g.fight.player.cold and g.fight.player.spirit_rate>5,"a Healer who learns stays cold")
 			wait(1)
@@ -902,7 +902,7 @@ func a_night():
 	var night := 0.0
 	for i in 2400:
 		night += float(Moonlight.moonlit_night(i/100.0,14.0))*2.5
-	for kind in [["a Fighter with ten lessons",10,{},.27,.38],["a Fighter with forty",40,{},.27,.42],["a Fighter with three hundred",300,{},.27,.45],["a Healer of 150 ranks",10,{"Spirit":30,"Flow":40,"Mending":40,"Solace":20,"Endurance":20},.27,.55],["a Healer of 1,000 ranks",10,{"Spirit":250,"Flow":250,"Mending":250,"Solace":120,"Endurance":120},.27,.75]]:
+	for kind in [["a Fighter with ten lessons",10,{},.27,.38],["a Fighter with forty",40,{},.27,.42],["a Fighter with three hundred",300,{},.27,.45],["a Healer of 150 ranks",10,{"Kindling":40,"Mending":40,"Stewardship":30,"Solace":10,"Endurance":20},.27,.55],["a Healer of 1,000 ranks",10,{"Kindling":250,"Mending":250,"Stewardship":240,"Wellspring":150,"Endurance":100},.27,.75]]:
 		var shares := []
 		for patience in [1.0,.3]:
 			var g = master("Owl",kind[1],"Fighter" if kind[2].is_empty() else "Healer")
@@ -1009,11 +1009,12 @@ func solo():
 	scene.fight.player.mending = .24
 	scene.hero.pose(Vector2.ZERO,1.0/60,scene.fight.player)
 	scene.hero.pose(Vector2.ZERO,1.0/60,scene.fight.player)
-	check(outfit.material_overlay==scene.hero.rim,"solo: healing goes over it")
+	check(layers(outfit)==[scene.hero.moon.skin,scene.hero.rim],"solo: healing shines with it, and neither hides the other")
 	for i in 40:
 		scene.fight.player.mending = maxf(0,scene.fight.player.mending-1.0/60)
 		scene.hero.pose(Vector2.ZERO,1.0/60,scene.fight.player)
-	check(outfit.material_overlay==scene.hero.moon.skin,"solo: and it is there again afterwards")
+	check(layers(outfit)==[scene.hero.moon.skin],"solo: and it is there by itself again afterwards")
+	both(scene,outfit)
 	# Whoever comes back with it on them gets no ring for it.
 	for shown in [[],[1.0,9.0]]:
 		scene.hero.moonlit(shown)
@@ -1064,6 +1065,47 @@ func whole():
 	check(scene.fight.events.any(func(e): return Moonlight.POOL.given in str(e)),"played: and the log says so")
 	scene.queue_free()
 	await process_frame
+
+# What lies over a part of somebody, one after the other.
+func layers(part) -> Array:
+	var out := []
+	var next: Material = part.material_overlay
+	while next:
+		out.append(next)
+		next = next.next_pass
+	return out
+
+# A Healer in moonlight who mends, gives of themselves and goes pale: every one
+# of them shows, whichever came first and whichever ends first.
+func both(scene,outfit):
+	var hero = scene.hero
+	var p = scene.fight.player
+	var face = hero.skeleton.get_node_or_null("Face")
+	check(face!=null,"solo: they have a face")
+	var pose := func(seconds: float,mends: bool,gives: bool):
+		for i in int(seconds*60):
+			p.mending = .24 if mends else maxf(0,p.mending-1.0/60)
+			p.giving = .24 if gives else maxf(0,p.giving-1.0/60)
+			hero.pose(Vector2.ZERO,1.0/60,p)
+	var health: float = p.health
+	p.health = p.vitality*.2
+	pose.call(2,true,true)
+	check(layers(outfit)==[hero.moon.skin,hero.rim] and hero.giving==1.0,"solo: giving of oneself, red and blue")
+	check(layers(face)==[hero._blanch,hero.moon.mask,hero.rim],"solo: and a pale face beneath both")
+	check(hero.moon.mask.get_shader_parameter("strength")<hero.moon.skin.get_shader_parameter("strength")*.3,"solo: where the blue gives way to it")
+	check(hero.moon.skin.get_shader_parameter("shared")==1.0 and hero.rim.get_shader_parameter("moonlit")==1.0,"solo: each keeps to its own part")
+	# The moonlight ends first, and comes again.
+	hero.moonlit([])
+	pose.call(3,true,true)
+	check(layers(outfit)==[hero.rim] and layers(face)==[hero._blanch,hero.rim] and hero.rim.get_shader_parameter("moonlit")==0.0,"solo: without the moonlight as it always was")
+	hero.moonlit([1.0,9.0])
+	pose.call(3,true,true)
+	check(layers(outfit)==[hero.moon.skin,hero.rim],"solo: and it comes to somebody who is mending already")
+	pose.call(1,false,false)
+	check(layers(outfit)==[hero.moon.skin] and hero.moon.skin.get_shader_parameter("shared")==0.0,"solo: then the blue has all of them again")
+	p.health = health
+	pose.call(8,false,false)
+	check(layers(face)==[hero.moon.mask] and hero.pale<=.004,"solo: and the colour comes back")
 
 # Their own, on a key, with the scene's own steps.
 func solo_own(scene):
