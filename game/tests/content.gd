@@ -71,9 +71,11 @@ func _initialize():
 	# A price that is not a whole number, and goods sold in a shop.
 	items = raw("items")
 	items.selling.grain = 2.5
+	items.lots.mackrel = 5
 	items.shops.factor["silk"] = 3
 	var item_problems := Content.problems_in("items",items)
 	caught(item_problems,['selling','"grain"','whole number'],"fractional price")
+	caught(item_problems,['lots: "mackrel"','Did you mean "mackerel"'],"several of what nobody buys")
 	caught(item_problems,['shop "factor"','"silk"','cannot be worn'],"goods in a shop")
 
 	# Bags (0.47): a seller, goods and a size that make sense.

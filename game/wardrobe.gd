@@ -15,6 +15,8 @@ static var BASICS: Dictionary = GOODS.basics
 static var ITEMS: Dictionary = GOODS.items
 static var STOCK: Dictionary = GOODS.stock
 static var PRICES: Dictionary = GOODS.prices
+# How many of a good that price is for, where it is not for one (0.84.1).
+static var LOTS: Dictionary = GOODS.lots
 static var FIRST_PAY: int = GOODS.first_pay
 # What travellers carry things in, and how many of one good share a space.
 static var BAGS: Dictionary = GOODS.bags
@@ -622,10 +624,22 @@ var fight
 var checkpoint := {}
 var archive = preload("res://archive.gd").new()
 
+# How many Nib takes at a time, how many of theirs he would take, and for how much.
+static func lot(id: String) -> int:
+	return LOTS.get(id,1)
+
+func sellable(id: String) -> int:
+	var held: int = bag.get(id,0)
+	return held-held%lot(id)
+
+static func worth(id: String,count: int) -> int:
+	@warning_ignore("integer_division")
+	return PRICES[id]*(count/lot(id))
+
 # dearer: what is asked on top of the price, just now (haul.gd).
 func trade(who: String,id: String,count:=1,dearer:=0) -> bool:
-	if who=="factor" and PRICES.has(id) and count>0 and bag.get(id,0)>=count:
-		glints += PRICES[id]*count
+	if who=="factor" and PRICES.has(id) and count>0 and count%lot(id)==0 and bag.get(id,0)>=count:
+		glints += worth(id,count)
 		spend(id,count)
 		return true
 	if ITEMS.has(id) and ITEMS[id].slot=="Mantle" and "pattern" not in visits:

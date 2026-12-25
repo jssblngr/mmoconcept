@@ -496,16 +496,19 @@ func ware(r: Dictionary,rect: Rect2):
 func sale(r: Dictionary,rect: Rect2):
 	var held: int = book.bag.get(r.key,0)
 	var price: int = Wardrobe.PRICES[r.key]
+	var lot := Wardrobe.lot(r.key)
+	var takes: int = book.sellable(r.key)
 	frame(rect,Color("1a2e29"),Color("4b553f"))
 	picks.append(r.key)
 	hint(str(picks.size()),rect)
 	icon(r.key,Vector2(LEFT+46,rect.get_center().y),28,1.0 if held else .4)
 	words(r.label,rect.position+Vector2(68,19),150,15,PAPER if held else MUTED)
-	words("%d held  ·  %d each" % [held,price] if held else "All sold",rect.position+Vector2(68,36),150,12,MUTED)
+	words(("%d held  ·  %d each" % [held,price] if lot==1 else "%d held  ·  %d for %d" % [held,lot,price]) if held else "All sold",rect.position+Vector2(68,36),150,12,MUTED)
 	var one := Rect2(rect.end.x-186,rect.position.y+6,68,30)
 	var every := Rect2(rect.end.x-112,rect.position.y+6,104,30)
 	if held:
+		# Too few to sell are still answered: he says how many he takes.
 		choices[one] = r.key
 		choices[every] = Services.ALL+r.key
-	press(one,"Sell 1",one.has_point(hover),held>0)
-	press(every,"Sell all  ·  %d" % (held*price) if held else "Sell all",every.has_point(hover),held>0)
+	press(one,"Sell %d" % lot,one.has_point(hover),takes>0)
+	press(every,("Sell all  ·  %d" if takes==held else "Sell %d  ·  %%d" % takes) % Wardrobe.worth(r.key,takes) if takes else "Sell all",every.has_point(hover),takes>0)

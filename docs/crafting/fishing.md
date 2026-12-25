@@ -47,7 +47,7 @@ Miss a pull and the line frays. Three misses and the fish is gone.
 
 - **Skill is saved with the traveller,** from 0 to 100, and never shown as a number. It comes only from fishing: the first fish teach quickly, a fish at your level or above teaches most, one far below next to nothing. A lost fish teaches a little, by how far you got.
 - **Tarn tells you how you are doing.** Ask "How’s my fishing?" once you have a rod. A line on the screen also says when you are ready for a new kind.
-- **Tarn sells an ash rod and line** for 40 glints. It stands one more missed pull than the willow one they lend. It is yours for good, takes no room, and looks paler, with red thread. When there are woodworkers it is theirs to make ([catalogue](catalogue.md)).
+- **Tarn sells an ash rod and line** for 10 glints (40 in 0.84.0). It stands one more missed pull than the willow one they lend. It is yours for good, takes no room, and looks paler, with red thread. When there are woodworkers it is theirs to make ([catalogue](catalogue.md)).
 - **Fishing skill is not combat standing.** Debt and untraining don't touch it.
 
 | Fish | Level | Skill at which the willow rod can hold it | With the ash rod |
@@ -96,14 +96,25 @@ Simulated anglers who see only what is on a screen (`tests/making/anglers.gd`), 
 
 | After | Landed | Lost | Glints | Newly ready for |
 | --- | ---: | ---: | ---: | --- |
-| 10 to 15 minutes | 32 to 47 | 11 to 17 | 46 to 68 | brook trout |
-| 35 minutes | 110 | 40 | 158 | eel |
-| 1 hour | 181 | 76 | 264 | |
-| 1 hour 50 | 385 | 82 | 629 | pollock |
+| 10 to 15 minutes | 32 to 47 | 11 to 17 | 5 to 9 | brook trout |
+| 35 minutes | 110 | 40 | 21 | eel |
+| 1 hour | 181 | 76 | 35 | |
+| 1 hour 50 | 385 | 82 | 90 | pollock |
 
 With the ash rod even the slow one is ready for eels after 30 minutes and pollock after 1 hour 45. Most of the lost ones are pollock, and Old Arrears taking a small fish.
 
-**Fishing pays far more than hunting.** *For the creator to decide.* It brought 338 to 399 glints an hour in 0.83, where every fish could be landed. With skill it is about 260 in the first hour and more later. [Hunting brings a newcomer 10 to 37](weapons.md#what-a-bought-one-costs), so the 100-glint sword is under half an hour of fishing. *Proposal:* Nib pays a glint for several small fish instead of for each, and the ash rod's price goes down with it.
+**What fish are worth, 0.84.1.** *Creator:* "Lower fish prices". Nib takes them by the so many: a glint for five chub, mackerel or flounder, for three brook trout or eels, and for two pollock. What is left over stays in the satchel. The numbers are the prototype's, chosen so that an hour of fishing pays about what an hour of hunting does.
+
+| Bots, never stopping | Glints in an hour |
+| --- | ---: |
+| Somebody new, first hour | 30 to 35 |
+| The same, second hour | 43 to 66 |
+| Somebody skilled, at the pier (45 or 85 of 100) | 70 to 74 |
+| [Hunting](weapons.md#what-a-bought-one-costs), somebody new | 10 to 35 |
+| Hunting, 50 ranks | 20 to 59 |
+| Hunting, 200 ranks | 33 to 108 |
+
+Before, fishing brought 338 to 399 glints an hour in 0.83, where every fish could be landed, and 225 to 264 in the first hour of 0.84.0.
 
 One line out is 80 bytes in the middle of the range, four are 196. Six people fighting at once cost the server 0.12 to 0.15 ms a tick.
 
@@ -126,5 +137,5 @@ Solo, F5, about ten minutes. F3 shows the coordinates.
 1. **Tarn** lends the rod. By day they are on the West Pier, about (1300, 3927). After seven in the evening they are in the tavern. **T** skips an hour.
 2. **The beach** just north of the pier, about (1315, 3944). Catch a few mackerel. Everything there can be landed from the first day.
 3. **The end of the pier at high water** (three o'clock, day or night). Hook a pollock. Is it clear at once that it is too strong? Is losing it a reason to come back, or only annoying?
-4. **Ask Tarn "How's my fishing?"** and see what the ash rod costs. With 40 glints, buy it and look at it in your hands.
+4. **Ask Tarn "How's my fishing?"** and see what the ash rod costs. With 10 glints, buy it and look at it in your hands.
 5. After a quarter of an hour a line should say you are ready for a brook trout. Too soon, too late, or about right?
