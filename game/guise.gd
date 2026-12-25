@@ -320,10 +320,12 @@ static func dyed(files: String,marks: String,was: Dictionary,body: String,guise:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://art/painted_gear.gdshader" if gear else "res://art/painted_guise.gdshader")
 	if hose!=null:
-		# The body under the clothes, with whatever trousers are worn over it.
+		# The body under the clothes, with whatever trousers are worn over it, and the edges of the rest.
 		m.shader = load("res://art/painted_under.gdshader")
-		if Tailoring.DYES.has(hose):
-			m.set_shader_parameter("trousers",Tailoring.DYES[hose])
+		for i in 3:
+			if Tailoring.DYES.has(hose[i]):
+				m.set_shader_parameter(["shirt","trousers","boots"][i],Tailoring.DYES[hose[i]])
+		m.set_shader_parameter("usual",figures().LIGHT[body])
 	if gear:
 		var Painted := figures()
 		m.set_shader_parameter("garments",load(files+"_dye.png"))
@@ -413,7 +415,7 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 		Under().wear(skeleton,body,guise[FACE],gear,func():
 			var all_ := full(body,guise)
 			all_[ORNAMENT] = 0
-			return dyed(FOLDER+"under/"+body,FOLDER+"under/"+body,bare(body),body,all_,[],gear[1]))
+			return dyed(FOLDER+"under/"+body,FOLDER+"under/"+body,bare(body),body,all_,[],gear.slice(0,3)))
 	if skeleton.has_node("Mend"):
 		skeleton.get_node("Mend").material_override = paint
 	if style:

@@ -5,6 +5,10 @@ render_mode cull_disabled;
 
 #include "res://art/painted_guise.gdshaderinc"
 uniform vec4 trousers : source_color = vec4(.5,.5,.5,1.0);
+// The clean edges of the clothes beside it are dyed as those are (painted_gear.gdshader).
+uniform vec4 shirt : source_color = vec4(0.0);
+uniform vec4 boots : source_color = vec4(0.0);
+uniform vec3 usual = vec3(.3);
 
 // How the face that is worn is coloured where the neck meets it, all round from the back, beside the middle one of the
 // five. A corner's colour says which way round it is (sine and cosine) and how much of this it takes.
@@ -28,8 +32,14 @@ void fragment() {
 	}
 	float close = told*smoothstep(.80,.98,COLOR.b);
 	now = mix(now,end,close);
-	if (UV2.y>.375) {
-		now = trousers.rgb*lightness(seen(raw,OUTPUT_IS_SRGB))*1.75;
+	// What it is, in eighths (under.gd).
+	int sort = int(UV2.y*8.0+.5);
+	if (sort==2 || sort==3) {
+		now = seen(dyed(raw,trousers,.478,1.0),OUTPUT_IS_SRGB);
+	} else if (sort==4) {
+		now = seen(dyed(raw,boots,usual.b,1.0),OUTPUT_IS_SRGB);
+	} else if (sort==5) {
+		now = seen(dyed(raw,shirt,usual.r,1.0),OUTPUT_IS_SRGB);
 	}
 	ALBEDO = OUTPUT_IS_SRGB ? now : pow(now,vec3(2.2));
 	NORMAL_MAP = mix(texture(relief,UV).rgb,vec3(.5,.5,1.0),close);

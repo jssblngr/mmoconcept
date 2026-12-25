@@ -9,7 +9,8 @@ are put on the figure's bones, given to the garments that hide them, and painted
 sews the figure's own hands to the arms. The head stays the figure's. Writes, into game/art/painted: under/<body>.glb, _color.jpg, _relief.jpg, _look.png (green for skin, as
 the other looks), .json (the line the head meets the neck along) and <body>_gear_parts.png, which garment each triangle of the
 clothed figure belongs to: 1 shirt, 2 trousers, 3 boots. A corner's second UV says which garments hide it (1 shirt, 2 trousers,
-4 boots, in eighths) and what it is (0 skin and band, 1 shorts, 2 trousers, in quarters).
+4 boots, in eighths; 6 on skin and 3 on the shorts: only when both are off) and what it is (0 skin and band, 1 shorts, 2 trousers, 3 the ends of
+those that go into boots, 4 the edge of a boot, 5 of the tunic, in eighths).
 """
 import json
 import struct
@@ -108,19 +109,42 @@ def parts(body):
     hips = rests(A / (body + "_gear.glb"))
     kind[(kind == 3) & (c[:, 1] > hips["ShinL"][1] * 1.35)] = 2
     kind[(kind == 2) & (c[:, 1] > hips["Hips"][1] * 1.12)] = 1
+    # An arm is the shirt's, however near the trousers it hangs.
+    kind[(of("Arm", "Elbow", "Roll", "Hand") > .5) & (kind > 1)] = 1
     kind[hand] = 0
     if body in BAREFOOT:
         kind[kind == 3] = 2
     return uv, tris, p, kind, hand
 
 
-def hemmed(c, kind, new, k):
-    """The tunic's edge evened out: where it was cut from the trousers it hung over, it was left in tatters."""
-    low = (kind == 1) & (c[:, 1] < new["ThighL"][1] - .02 * k) & (abs(c[:, 0]) < abs(new["HandL"][0]) - .02 * k)
+def hemmed(c, lowest, kind, new, k, sleeve):
+    """The tunic's edge evened out: where it was cut from the trousers it hung over, it was left in tatters. Gives how high it
+    is whole all round, how low most of it hangs, and which triangles hang from the belt."""
+    trunk = (kind == 1) & (sleeve < .2) & (abs(c[:, 0]) < abs(new["HandL"][0]) - .02 * k)
+    skirt = trunk & (c[:, 1] < new["Hips"][1] + .10 * k)
     way = ((np.arctan2(c[:, 0], -c[:, 2]) / (2 * np.pi) + .5) * 24).astype(int) % 24
-    ends = np.array([np.percentile(c[low & (way == k), 1], 6) if (low & (way == k)).sum() > 8 else np.nan for k in range(24)])
+    ends = np.array([np.percentile(c[skirt & (way == i), 1], 4) if (skirt & (way == i)).sum() > 8 else np.nan for i in range(24)])
     hem = np.nanpercentile(ends, 95) + .004 * k
-    kind[low & (c[:, 1] < hem)] = 2
+    hang = np.nanmedian(ends)
+    kind[skirt & ((c[:, 1] < hem) | (lowest < hang))] = 2
+    return hem, hang, trunk & (kind == 1) & (c[:, 1] < hang + .24 * k)
+
+
+def topped(c, kind, new, k):
+    """The same for the boots, by leg: how high each is whole all round, how high most of it goes, along the shin from the
+    ankle, and the axis. What stands up above that goes with the trousers."""
+    out = {}
+    for s in "LR":
+        at, way = new["Boot" + s], new["Shin" + s] - new["Boot" + s]
+        way = way / np.linalg.norm(way)
+        mine = (kind == 3) & (np.sign(c[:, 0]) == np.sign(at[0]))
+        along, turn, _, _ = around(c, at, way, np.array([1., 0, 0]))
+        mine &= along > .10 * k
+        tops = np.array([np.percentile(along[i], 96) if (i := mine & (abs((turn - a + 180) % 360 - 180) < 12)).sum() > 4 else np.nan for a in range(-180, 180, 15)])
+        whole, most = np.nanpercentile(tops, 4), np.nanpercentile(tops, 60)
+        kind[mine & (along > most - .004 * k)] = 2
+        out[s] = max(whole, most - .10 * k), most, at, way, mine
+    return out
 
 
 def around(c, at, axis, side):
@@ -257,7 +281,9 @@ def assemble(body, fit, new):
     c = gp[gt].mean(1)
     shin = (kind == 3) & there & (c[:, 1] < new["ShinL"][1] + .12 * k)
     boots = np.percentile(gp[gt[shin]][..., 1], 97) if shin.any() else None
-    hemmed(c, kind, new, k)
+    sleeve = sum(gw[:, names.index(b + s)] for s in "LR" for b in ("Arm", "Elbow", "Roll1", "Roll2", "Hand"))[gt].mean(1)
+    hem, hang, skirt = hemmed(c, gp[gt][..., 1].min(1), kind, new, k, sleeve)
+    shafts = topped(c, kind, new, k) if boots is not None else {}
     # The anatomy in the figure's own stance.
     trunk = there & (kind == 1) & (abs(c[:, 0]) < abs(new["ArmL"][0]) * .8)
     x, z, low, tip = chin(body)
@@ -276,7 +302,8 @@ def assemble(body, fit, new):
     back = lambda h: np.interp(h, fit.up(np.linspace(0, 1, 2000) * P.tall), np.linspace(0, 1, 2000) * P.tall)
     cuff = back(new["ShinL"][1] * (.52 if body in BAREFOOT else .28))
     pieces = [(1, tailor.shorts())]
-    pieces += [(2, q) for q in tailor.trousers(cuff, None if boots is None else back(boots - .012 * k))]
+    hose, lower, loops = tailor.trousers(cuff, None if boots is None else back(boots + .040 * k))
+    pieces.append((2, hose))
     if body.endswith("_f"):
         pieces.append((3, tailor.band()))
     # What the linen always hides is left out.
@@ -309,9 +336,71 @@ def assemble(body, fit, new):
     skin_w[:, names.index("Chest")] += 1 - skin_w.sum(1)
     used = arm < .3
     for layer, (q, t, c_, flat) in pieces:
+        if layer == 2:
+            legs_at, legs_t = at, sum(map(len, T))
         V.append(fit.settled(q, np.where(q[:, 0] < 0, -1., 1.))), S.append(q), T.append(t + at), C.append(c_ + first), U.append(flat)
         W.append(under_cloth.held(q, painted[used], skin_w[used], t)), L.append(np.full(len(t), layer))
         at, first = at + len(q), first + len(flat)
+    # Into the boots: made on the figure itself, where those are, and hung on their bones.
+    of_boot = np.unique(gt[(kind == 3) & there])
+    q, on, hose_w = (x[-1 - body.endswith("_f")] for x in (V, S, W))
+    for s, loop in zip("LR", loops):
+        own_s = np.sign(q[loop, 0].mean())
+        s = "L" if np.sign(new["ShinL"][0]) == own_s else "R"
+        mine = of_boot[np.sign(gp[of_boot, 0]) == own_s]
+        way = new["Boot" + s] - new["Shin" + s]
+        rows = under_cloth.tucked(loop, q, new["Boot" + s], boots, way / np.linalg.norm(way), gp[mine], k)
+        many_, wide = len(rows), len(loop)
+        grid = np.vstack([loop + legs_at, at + np.arange(many_ * wide).reshape(many_, wide)])
+        grid = np.hstack([grid, grid[:, :1]])
+        i = (np.arange(many_)[:, None] * (wide + 1) + np.arange(wide)[None]).ravel()
+        quads = np.concatenate([np.stack([i, i + 1, i + wide + 2], 1), np.stack([i, i + wide + 2, i + wide + 1], 1)])
+        if own_s < 0:
+            quads = quads[:, ::-1]
+        flat = np.stack(np.meshgrid(np.linspace(0, .40 * k, wide + 1), np.linspace(0, .11 * k, many_ + 1)), -1).reshape(-1, 2)
+        pts = rows.reshape(-1, 3)
+        near = cKDTree(gp[mine]).query(pts, k=6)[1]
+        hung = np.repeat(np.array([.0, .05, .15, .7, 1]), wide)[:, None]
+        mine_w = np.tile(hose_w[loop], (many_, 1))
+        V.append(pts), S.append(np.tile(on[loop], (many_, 1)) + (pts - np.tile(q[loop], (many_, 1))) * [0, 1, 0])
+        T.append(grid.ravel()[quads]), C.append(quads + first), U.append(flat), L.append(np.full(len(quads), 4))
+        W.append(mine_w * (1 - hung) + gw[mine][near].mean(1) * hung)
+        at, first = at + len(pts), first + len(flat)
+    # A clean edge where the boots and the tunic are torn, of their own cloth.
+    leg_ = thick(p, tris[((skin.arm < .3) & (p[:, 1] < new["ThighL"][1]))[tris].all(1)], 20)
+    if shafts:                        # And the ends of the trousers.
+        between = lambda x: np.concatenate([x * (1 - u) + np.roll(x, -1, 1) * u for u in np.linspace(0, 1, 5)], 1)
+        ends_ = [between(x.reshape(5, -1, 3)) for x in V[-2:]]
+        leg_ = np.concatenate([leg_, *[(x[:-1] * (1 - u) + x[1:] * u).reshape(-1, 3) for x in ends_ for u in np.linspace(0, 1, 5)]])
+    linen_ = np.concatenate([thick(x, t - t.min(), 12) for x, t in ((V[len(palms) + 2], T[len(palms) + 2]), (q, hose[1] + 0))])
+    trims = [(5, gt[m], under_cloth.edged(thick(gp, gt[m], 30), low_, axis, np.array([1., 0, 0]), most, whole - .020 * k, k, ((-.022, .012), (.000, .009), (-.003, .003)), leg_[np.sign(leg_[:, 0]) == np.sign(low_[0])]), low_ + axis * most)
+             for whole, most, low_, axis, m in shafts.values()]
+    middle = np.r_[0, 0, np.median(gp[gt[skirt]][..., 2])]
+    trims.append((6, gt[skirt], under_cloth.edged(thick(gp, gt[skirt], 30), middle, np.array([0, -1., 0]), np.array([1., 0, 0]), -hang, -hang - .19 * k, k, ((-.018, .010), (-.001, .007), (.003, .001)), linen_, 16, max(hem - hang + .020 * k, .050 * k), .15 if hang < new["Hips"][1] + .05 * k else .09), middle + [0, hang, 0]))
+    worn = {}
+    im = cv2.imread(str(A / (body + "_gear_color.jpg")))[..., ::-1]
+    for layer, theirs, rows, centre in trims:
+        t, c_, flat = under_cloth.strip(rows, at, centre)
+        pts, own_v = rows.reshape(-1, 3), np.unique(theirs)
+        d_, near = cKDTree(gp[own_v]).query(pts, k=8)
+        V.append(pts), S.append(pts), T.append(t), C.append(c_ + first), U.append(flat), L.append(np.full(len(t), layer))
+        hung = gw[own_v][near].mean(1)
+        if layer == 5:
+            # Its upper edge goes with the leg in it, and the lower with the boot, or a knee would come through as it bends.
+            of_leg = np.nonzero((skin.arm < .3) & (np.sign(skin.p[:, 0]) == np.sign(centre[0])) & (skin.p[:, 1] < new["ThighL"][1]))[0]
+            legs_w = w[of_leg][cKDTree(p[of_leg]).query(pts, k=6)[1]].mean(1)
+            share = np.repeat([0, 0, 0, .05, .2, .4, .6, .8, 1, 1], rows.shape[1])[:, None]
+            hung = legs_w * (1 - share) + hung * share
+        else:
+            # So does the hem of the tunic, with the linen.
+            linen_w = np.concatenate([W[len(palms) + 2], hose_w])[cKDTree(np.concatenate([V[len(palms) + 2], q])).query(pts, k=6)[1]].mean(1)
+            share = np.repeat(np.r_[.25, .25, .25, np.linspace(.25, 1, rows.shape[0] - 4), 1], rows.shape[1])[:, None]
+            hung = linen_w * (1 - share) + hung * share
+        W.append(under_cloth.evened(hung, rows.shape[:2]))
+        q_, u_ = thick(gp, theirs, 12), np.einsum("kc,tcu->tku", np.random.default_rng(0).dirichlet((1, 1, 1), 12), guv[theirs]).reshape(-1, 2)
+        worn.setdefault(layer, []).append((q_, im[(u_[:, 1] * im.shape[0]).astype(int) % im.shape[0], (u_[:, 0] * im.shape[1]).astype(int) % im.shape[1]]))
+        at, first = at + len(pts), first + len(flat)
+    worn = {n: [np.concatenate(x) for x in zip(*v)] for n, v in worn.items()}
     p, spots, tris, corner, uvs, w, layer = [np.concatenate(v) for v in (V, S, T, C, U, W, L)]
     palm = np.r_[np.concatenate(palm), np.zeros(len(tris) - sum(map(len, palm)), bool)]
     like = np.r_[skin.like, np.zeros(len(ring_p)), np.ones(many - n - len(ring_p)), np.zeros(len(p) - many)]
@@ -326,17 +415,21 @@ def assemble(body, fit, new):
         bits |= np.where(far[:, g] < far.min(1) + .045 * k, 1 << g, 0)
     bits = np.where(arm[tris].mean(1) > .3, 1, bits)            # An arm is the shirt's, wherever it hangs.
     bits = np.where(layer == 3, 1, bits)
-    if body in BAREFOOT:
-        # Whoever goes barefoot has shins and feet to show below any trousers.
-        bits = np.where((layer == 0) & (mid[:, 1] < new["ShinL"][1] * .56), bits | 4, bits)
+    # Legs show with the trousers off, but not inside a boot (6: both have to be off), and feet with the boots off.
+    in_boot = np.zeros(len(tris), bool)
+    for _, most, low_, axis, _ in shafts.values():
+        in_boot |= (np.sign(mid[:, 0]) == np.sign(low_[0])) & ((mid - low_) @ axis < most - .018 * k)
+    legs = (layer == 0) & (arm[tris].mean(1) < .3) & (mid[:, 1] < new["ThighL"][1] - .04 * k)
+    bits = np.where(legs, np.where(spots[tris].mean(1)[:, 1] < cuff + .035 * k, 4, np.where(in_boot, 6, 2)), bits)
     # Trousers go down into the boots, and up under the tunic.
-    if boots is not None:
-        bits = np.where(layer == 2, np.where(mid[:, 1] > boots - .012 * k, bits & 1 | 2 * (far[:, 0] > .012 * k), 4), bits)
-    else:
-        bits = np.where(layer == 2, bits & 1 | 2 * (far[:, 0] > .012 * k), bits)
-    uv = pack(tris, corner, uvs, p, np.where(layer == 2, .55, 1.0))
+    long = np.zeros(len(tris), bool)
+    long[legs_t:legs_t + len(lower)] = lower
+    over = mid[:, 1] > hang + .014 * k
+    bits = np.where((layer == 0) & ~legs & (arm[tris].mean(1) < .3), 1, np.where((layer == 1), np.where(over, 3, 2), bits))
+    bits = np.where(layer == 2, np.where(long, 4, np.where(over, 1, 2)), np.where(layer == 4, 2, np.where(layer == 5, 4, np.where(layer == 6, 1, bits))))
+    uv = pack(tris, corner, uvs, p, np.where((layer == 2) | (layer == 4), .55, 1.0))
     normal, drawn = np.zeros_like(p), np.zeros_like(p)
-    for g in range(4):
+    for g in range(7):
         if (layer == g).any():
             normal += normals(p, tris[layer == g])
             drawn += normals(spots, tris[layer == g])
@@ -353,8 +446,8 @@ def assemble(body, fit, new):
     a_, b_ = seam["row"]
     normal[n + a_:n + b_] = seam["lit"]
     own_tones = tones(body, heads, line, seam["reach"])
-    paint(body, fit, tailor, heads, line, own_tones, skin.ends, seen, spots, drawn, tris, uv, layer, arm, new, palm, uvs[corner])
-    flag = np.repeat(np.stack([bits / 8, np.where(layer == 3, 0, layer) / 4], 1), 3, 0)
+    paint(body, fit, tailor, heads, line, own_tones, skin.ends, seen, spots, drawn, tris, uv, np.where(layer == 4, 2, layer), arm, new, palm, uvs[corner], worn)
+    flag = np.repeat(np.stack([bits / 8, np.array([0, 1, 2, 0, 3, 4, 5])[layer] / 8], 1), 3, 0)
     # For the shader to give it the colour of the one face that is worn: which way round, and how much. And the sheen of the
     # hands, near them.
     turn, share = near_line(seen, heads, line)
@@ -588,7 +681,7 @@ def near_line(p, heads, line):
     return turn, smooth(-.085 * k, -.004 * k, p[:, 1] - y) * smooth(.17 * k, .10 * k, far)
 
 
-def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris, uv, layer, arm, rest, palm, own_uv):
+def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris, uv, layer, arm, rest, palm, own_uv, worn):
     """The paintings laid on from the front and the back, and from the side where those only graze: skin in the figure's own
     colour and linen as it is."""
     P, k = fit.paint, fit.k
@@ -698,6 +791,12 @@ def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris
     crease = np.sin(y / k * 150 + 1.6 * np.sin(turn_ * 1.5 + 1)) * (knee * .8 + ankle * .35)
     wool = 122 * (1 + .55 * fold * above + .06 * crease + .035 * noise(1) + .03 * noise(10))
     out = np.where((lay == 0)[..., None], skin, np.where((lay == 2)[..., None], wool[..., None], cloth))
+    # An edge is of the cloth it goes round, as that is painted, for the same dye.
+    for n, (q, dots) in worn.items():
+        i = lay == n
+        far, near = cKDTree(q).query(here[i], k=12)
+        share = 1 / np.maximum(far, .002 * k) ** 2
+        out[i] = (dots[near] * (share / share.sum(1, keepdims=True))[..., None]).sum(1)
     OUT.mkdir(exist_ok=True)
     cv2.imwrite(str(OUT / (body + "_color.jpg")), out.clip(0, 255)[..., ::-1].astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
     seen = np.zeros((SIZE, SIZE, 3), np.uint8)

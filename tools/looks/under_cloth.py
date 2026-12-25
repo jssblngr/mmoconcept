@@ -307,7 +307,8 @@ class Tailor:
         return piece.done()
 
     def trousers(self, cuff, split=None):
-        """In two lengths where there are boots: what shows above one, and what is in it."""
+        """One pair, in two lengths where there are boots: what shows above one, and what is left out in it. Gives the piece, which
+        triangles are the lower length, and the ring of corners of each leg between the two."""
         P, k, at = self.paint, self.k, self.paint.at
         fork = at["crotch"] - .03 * k
         skin_x = lambda y: (float(P.half("leg", y, 0)), float(P.half("leg", y, 1)))
@@ -338,15 +339,125 @@ class Tailor:
         if at_ is None:
             for s, (rings, hem) in enumerate(ends):
                 piece.sew(np.vstack([rings, hem[None]]), flip=s == 0)
-            return [piece.done()]
+            out = piece.done()
+            return out, np.zeros(len(out[1]), bool), []
         for s, (rings, hem) in enumerate(ends):
             piece.sew(rings[:at_ + 2], flip=s == 0)
-        upper = piece.done()
-        rest = Piece()
-        rest.p = [upper[0]]
+        many = sum(map(len, piece.tris))
         for s, (rings, hem) in enumerate(ends):
-            rest.sew(np.vstack([rings[at_ + 1:], hem[None]]), flip=s == 0)
-        return [upper, rest.done()]
+            piece.sew(np.vstack([rings[at_ + 1:], hem[None]]), flip=s == 0)
+        out = piece.done()
+        return out, np.arange(len(out[1])) >= many, [rings[at_ + 1] for rings, _ in ends]
+
+
+def tucked(ring, p, low, top, way, boot, k):
+    """The end of a trouser leg that goes into a boot: from a ring of corners above it, drawn in to the shaft and down inside.
+    low, top: the ankle, and how high the boot is. way: down the shin. boot: a cloud of places on it. Rows of places."""
+    side = np.array([1., 0, 0]) - way * way[0]
+    side /= np.linalg.norm(side)
+    up = np.cross(way, side)
+
+    def round_(q):
+        d = q - low
+        out = d - np.outer(d @ way, way)
+        return np.arctan2(out @ up, out @ side), np.linalg.norm(out, axis=1)
+    turn, reach = round_(p[ring])
+    b = boot[(boot[:, 1] < top - .008 * k) & (boot[:, 1] > top - .060 * k)]
+    bt, br = round_(b)
+    shaft = np.array([np.percentile(br[i], 10) if (i := abs((bt - a + np.pi) % (2 * np.pi) - np.pi) < .35).sum() > 5 else np.nan for a in turn])
+    shaft = np.where(np.isfinite(shaft), shaft, np.nanmedian(shaft))
+    shaft = ndimage.gaussian_filter1d(shaft, 1.5, mode="wrap") - .004 * k
+    rows = []
+    for h, share in ((.026, .25), (.013, .72), (.001, 1.), (-.030, 1.), (-.065, 1.06)):
+        r = reach + (np.minimum(shaft, reach) - reach) * min(share, 1) - .06 * shaft * (share > 1)
+        # Down the shin to that height.
+        along = (top + h * k - low[1]) / way[1]
+        rows.append(low + np.outer(np.full(len(ring), along), way) + np.outer(np.cos(turn) * r, side) + np.outer(np.sin(turn) * r, up))
+    return np.array(rows)
+
+
+def edged(q, at, way, side, low, high, k, turned_in, within, rows=6, lined=None, most_lined=.15, turns=36):
+    """A clean edge for a garment of the clothed figure that is torn where another lay over it: a strip of the same cloth just
+    outside it, all round, and turned in. q: a cloud of places on it, and the axis it goes round. low, high: from where to
+    where along that axis, the edge that shows first. within: what it has to go round. lined: from how far along it lies
+    just inside the garment, and shows only through its holes. Gives rows of corners."""
+    side = side - way * (side @ way)
+    side /= np.linalg.norm(side)
+    up = np.cross(way, side)
+    ways = np.arange(turns) * 2 * np.pi / turns - np.pi
+    levels = np.linspace(low, high, rows)
+
+    def read(q, part):
+        d = q - at
+        along = d @ way
+        out = d - np.outer(along, way)
+        turn, reach = np.arctan2(out @ up, out @ side), np.linalg.norm(out, axis=1)
+        table = np.full((rows, turns), np.nan)
+        for i, h in enumerate(levels):
+            here = abs(along - h) < .014 * k
+            t, r = turn[here], reach[here]
+            for j, a in enumerate(ways):
+                near = abs((t - a + np.pi) % (2 * np.pi) - np.pi) < .16
+                if near.sum() > 5:
+                    table[i, j] = np.percentile(r[near], part)
+        return table
+    table = read(q, 90 if lined is None else 70)
+    # Where it is torn: as it is above or below, then as it is to the sides.
+    for j in range(turns):
+        ok = np.isfinite(table[:, j])
+        if ok.any():
+            table[:, j] = np.interp(levels, levels[ok], table[ok, j])
+    ok = np.isfinite(table[0])
+    table = np.array([np.interp(ways, ways[ok], r[ok], period=2 * np.pi) for r in table])
+    # What hangs on it (a pouch, a buckle) is not its shape.
+    table = ndimage.median_filter(np.hstack([table] * 3), (3, 9), mode="nearest")[:, turns:2 * turns]
+    table = ndimage.gaussian_filter(table, (1.0, 1.1), mode=("nearest", "wrap"))
+    # Wide enough for what is under it, and widening to that little by little.
+    inside = np.nan_to_num(read(within, 99.5), nan=0) + .007 * k
+    more = np.maximum(inside - table, 0)
+    if lined is None:
+        more = np.maximum(ndimage.gaussian_filter(ndimage.maximum_filter(more, (3, 3), mode=("nearest", "wrap")), (.6, .8), mode=("nearest", "wrap")), more)
+        table = table + more + .004 * k
+    else:
+        near = abs(levels - low)
+        most = ndimage.gaussian_filter1d(ndimage.maximum_filter1d(more[near < lined].max(0), 3, mode="wrap"), 1.2, mode="wrap")
+        lined = np.clip(most * 14, lined, most_lined * k)
+        flare = most[None] * (1 - np.clip(near[:, None] / (lined + .01 * k), 0, 1))
+        show = smooth(lined + .035 * k, lined - .035 * k, near[:, None])
+        # As it was all round where the two change places, so that no line shows there.
+        table = (table + .003 * k * smooth(lined, 0, near[:, None]) + flare) * show + (table - .014 * k) * (1 - show)
+    put = lambda h, r: at + np.outer(np.broadcast_to(h, r.shape), way) + np.outer(np.cos(ways) * r, side) + np.outer(np.sin(ways) * r, up)
+    into = np.sign(high - low)
+    out = [put(low + into * h * k, table[0] - inn * k) for h, inn in turned_in]
+    out += [put(h, r) for h, r in zip(levels, table)]
+    return np.array(out + [put(high + into * .004 * k, table[-1] - .010 * k)])
+
+
+def evened(w, shape):
+    """Weights of corners in rows all round, evened out along the cloth."""
+    w = w.reshape(*shape, -1)
+    w = ndimage.gaussian_filter(w, (1.5, 1.5, 0), mode=("nearest", "wrap", "nearest"))
+    w = w.reshape(shape[0] * shape[1], -1)
+    return w / np.maximum(w.sum(1, keepdims=True), 1e-9)
+
+
+def strip(rows, at, facing):
+    """Rows of corners all round, sewn: triangles, and the same laid flat."""
+    n, m = rows.shape[:2]
+    g = at + np.arange(n * m).reshape(n, m)
+    g = np.hstack([g, g[:, :1]])
+    i = (np.arange(n - 1)[:, None] * (m + 1) + np.arange(m)[None]).ravel()
+    quads = np.concatenate([np.stack([i, i + 1, i + m + 2], 1), np.stack([i, i + m + 2, i + m + 1], 1)])
+    t = g.ravel()[quads]
+    p = rows.reshape(-1, 3)
+    a = t - at
+    f = np.cross(p[a[:, 1]] - p[a[:, 0]], p[a[:, 2]] - p[a[:, 0]])
+    if (f * (p[a].mean(1) - facing)).sum() < 0:
+        t, quads = t[:, ::-1], quads[:, ::-1]
+    q = np.concatenate([rows, rows[:, :1]], 1)
+    u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=1), axis=2).mean(0))]
+    v = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=2).mean(1))]
+    return t, quads, np.array([(x, y) for y in v for x in u])
 
 
 def held(p, skin_p, skin_w, tris, times=14):

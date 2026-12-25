@@ -71,8 +71,9 @@ static func dress(skeleton: Skeleton3D,body: String,off: int):
 		skeleton.set_meta("under",skeleton.get_node("Under").mesh)
 
 # Only as much of the body as can be seen: what a garment covers would only poke through it.
-# A corner's second UV has the garments that hide it, in eighths, and what it is, in quarters:
-# skin, shorts or trousers.
+# A corner's second UV has the garments that hide it, in eighths, and what it is, in eighths too:
+# skin, shorts, trousers, the ends of those that go into boots, or the clean edge of a boot or of
+# the tunic, which are torn where the figure's trousers lay on them.
 static func shown(body: String,whole: ArrayMesh,off: int,hose: bool) -> ArrayMesh:
 	var key := [body,"under",off,hose]
 	var had := kept(key)
@@ -86,8 +87,17 @@ static func shown(body: String,whole: ArrayMesh,off: int,hose: bool) -> ArrayMes
 	for i in range(0,index.size(),3):
 		var flag := flags[index[i]]
 		var hides := roundi(flag.x*8.0)
-		var sort := roundi(flag.y*4.0)
-		if hides&(off|feet|(2 if hose and sort==2 else 0)) and sort!=(1 if hose else 2):
+		var sort := roundi(flag.y*8.0)
+		var seen := off|feet
+		if sort==1:
+			seen = 0 if hose else seen
+		elif sort>=4:
+			seen = ~off
+		elif sort>=2:
+			# With boots on, the end of a leg goes into them.
+			seen = 0 if not hose or (sort==3 and off&4) else seen|2
+		# Some of the legs and of the linen show only when both of the clothes over them are off.
+		if (seen&hides==hides) if sort==0 and hides==6 or sort==1 and hides==3 else hides&seen:
 			left.append(index[i])
 			left.append(index[i+1])
 			left.append(index[i+2])
