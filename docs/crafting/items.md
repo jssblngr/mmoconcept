@@ -7,7 +7,7 @@
 | **This page** | Slots, bags, the chest, how things are obtained, what gets used up, what is decided |
 | [Weapons](weapons.md) | Thirteen weapons, darts and arrows |
 | [Creatures with names](named.md) | The rare drops, and the eight necklaces and eight rings made from them |
-| [Every item](catalogue.md) | All 81 raw goods and 126 made things, with recipes and work. Generated and checked |
+| [Every item](catalogue.md) | All 81 raw goods and 128 made things, with recipes and work. Generated and checked |
 
 This goes further than [materials](materials.md) and [finished goods](goods.md): it adds quantities, weapons in full, rare parts, necklaces and rings, slots and storage. Where they disagree, this is the newer.
 
@@ -64,7 +64,7 @@ This goes further than [materials](materials.md) and [finished goods](goods.md):
 | **Expedition pack** | 26 | Made only, by all seven guilds. Two hours of work. Has a bedroll on it |
 
 - **Ten to a space, not five.** Goods are getting [three grades](making.md), and each grade takes its own space. With five to a space that shrinks a satchel to about a third of its use. Ten makes up for some of it. *One number in the code.*
-- **Logs, ore, stone, sand and clay never go in a bag.** They're [carried in both hands](making.md#gathering). *Accepted on 23 December.*
+- **Logs, ore, stone, sand and clay never go in a bag.** They're [carried in both hands](making.md#gathering). *Accepted on 23 December. Since [0.72](../decisions.md#25-december--making-things-simpler) wood in the satchel is being thought about again. If wood goes in, I'd leave ore and stone as they are.*
 - **No weights.** Weight is realistic, and it means arithmetic at the edge of every fight. Spaces say the same thing at a glance.
 - **Bigger bags give nothing but room.** A hide pack might show on your back, but it doesn't slow you.
 
@@ -138,6 +138,7 @@ So a campfire finally has a purpose far from a spring, and the last quarter stil
 | **To throw** | Smoke to get away, oil to slip on, a rattle to make them look elsewhere | From the pouch |
 | **To set** | Snares, caltrops, cairn stones | Before a fight, not in it |
 | **To look after things** | Whetstone, wax, dubbin, rivets, thread, a spare string | Gear never breaks. It gets [a little worse](goods.md) |
+| **To fish with** | A tin of bait for what lives on the bottom, a lure for what hunts. A made rod forgives one more missed pull | *Creator, 25 December:* rods, lures or bait could matter. A session of its own |
 | **To write on** | Pattern pages | How a recipe is given or sold |
 
 ### What an hour out costs
@@ -149,19 +150,19 @@ In minutes of work by others. [The aim](trade.md#a-first-budget) was ten at most
 | Fighter with a blade | 3 | |
 | Healer | 3 | |
 | Warden, with snares and caltrops | 6 | |
-| Archer in company | 8 | 5 |
-| Archer alone | 10 | 8 |
+| Archer in company | 7 | 4 |
+| Archer alone | 9 | 7 |
 | Viper, with venom and darts | 11 | 4 |
 
 *Calculated, from guesses at what people use.* Fighters and healers use very little. For them makers will live from gear and the towns, not from the daily basket.
 
 ## Recipes
 
-- **126 made things,** 45 of them only steps toward something else. [All of them](catalogue.md).
+- **128 made things,** 45 of them only steps toward something else. [All of them](catalogue.md).
 - **The four depths are the class session's:** anybody new, then a Hand, a Maker, a Master. Nothing you need in order to play asks for a Master.
 - **Anybody can** split firewood, make a torch, light a campfire, and dress a carcass badly.
 - **You learn one** from whoever teaches the craft, from a written page, by taking a thing apart, or by finding the right person for a strange stone.
-- **New in this plan:** firewood, horn scales, the smith's hammer and tongs, a camp kettle, the pouch, the bound chest, the boar spear and three venoms in place of one.
+- **New in this plan:** firewood, horn scales, the smith's hammer and tongs, a camp kettle, the pouch, the bound chest, the boar spear, bait and lures, and three venoms in place of one.
 - **Dropped:** the moonstone chip and the shard setting (healers carry an ember now, Paladins amber), cured hide and whetstone blanks (stages, not goods).
 
 ## When a player meets what
@@ -190,7 +191,7 @@ Everything else on these pages is still a proposal: every number, name, recipe a
 
 ## What I would challenge
 
-- **It's a very long list.** 207 things, each with a name, a picture and a reason. Thirty would make a good first year. *The order in [building it](build.md) still stands.*
+- **It's a very long list.** 209 things, each with a name, a picture and a reason. Thirty would make a good first year. *The order in [building it](build.md) still stands.*
 - **34 goods have only one use.** That's fine for kelp or hill ore, which lead to something everybody needs. If a guild's session can't find a second use for sundew, dye whelk or bog iron, they should go.
 - **A second place for a weapon needs the bow to be a thing.** Today it's a loan with a rule of its own.
 
@@ -208,4 +209,4 @@ Everything else on these pages is still a proposal: every number, name, recipe a
 
 ## How it was measured
 
-`python3 tools/items.py` checks [the list](catalogue.json) itself: every ingredient exists, nothing goes round in a circle, every good has a use, and everything the game sells or drops today is in it. `budget`, `bags`, `percent` and `named` after it print the tables on these pages. All of that is arithmetic. The weapons were tried in simulated fights. **Nobody has played any of it.**
+`python3 tools/items.py` checks [the list](catalogue.json) itself: every ingredient exists, nothing goes round in a circle, every good has a use, and everything the game sells or drops today is in it. `budget`, `bags`, `percent` and `named` after it print the tables on these pages. All of that is arithmetic. Trees and fish are counted at the pace of 0.72. **The time at a bench is a guess, and probably too long:** the forge now makes an axe head in half a minute, and I still count a quarter of an hour for a whole axe. The weapons were tried in simulated fights. **Nobody has played any of it.**

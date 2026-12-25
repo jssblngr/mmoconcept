@@ -15,6 +15,14 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Mac playtest route:** at the foot of each of the three pages, under ten minutes in all.
 
+## Planned: every item but clothing and armour · 25 December
+
+**Design only, nothing built.** [Everything you can hold](crafting/items.md) leads to the weapons, the creatures with names and the whole list. **Spoilers.**
+
+**Decided by the creator:** a necklace and one ring. Two weapons ready, at the hip and on the back. One sea chest in one place, moved by coach. Rare parts can be sold. An auction house in Fort Rostock, later. Everything else there is a proposal.
+
+**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **First to build, without waiting for crafting:** ten goods to a space, the chest, Old Marrow's claw.
+
 ## 0.71 · A light in the mist · 25 December
 
 **On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.71.0`, protocol 61, archive 20, tile check `e78cef1f4e30`. **Host and players update together.** Once 0.71 has saved a traveller, older versions can’t open them. The game remembers where each traveller has walked, and whoever falls may get up as a small light and go for help.

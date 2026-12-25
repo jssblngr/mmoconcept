@@ -86,7 +86,7 @@ One evenly trained Fighter, alone, against the usual creatures one den at a time
 | **Dirk** | Made | steel, antler or tusk for the grip | ½ h |
 | **Rapier** | Made, by a Maker | steel, flux, clay, biting water, brass, a grip | 2 h |
 | **Longsword** | Made, by a Maker | steel, flux, a grip, a haft | 2 h |
-| **Woodcutter's axe** | Rough from Hob in Cedarhearth. Or made | steel, iron, a haft | 25 min |
+| **Woodcutter's axe** | Rough from Hob in Cedarhearth. Or made | steel, iron, a haft | 20 min |
 | **Battle axe** | Made, by a Maker | a great deal of steel, flux, a haft, a grip | 2 h |
 | **Maul** | Made, by a Maker | iron, two hafts, rawhide, a grip | 1½ h |
 | **Stave** | Rough from Hob. Or made | two hafts, nails, proofing oil | 20 min |
@@ -115,7 +115,7 @@ It hits like a longsword and asks for nothing. *Proposed:* it stays **the sword 
 | **Bodkins** | The same, with steel | Never glance off shell. A tenth less on hide |
 | **Darts** | Half a shaft, bristleback spines, a feather, glue. 12 to a case | A third of a blow. Hold venom |
 
-**Why arrows have to come back.** An archer alone looses about 450 in an hour in the field. If each were gone for good, that would be **an hour and a half of somebody's work for every hour of shooting**, and nobody would shoot. With one in twelve breaks it's five to eight minutes. *Calculated.*
+**Why arrows have to come back.** An archer alone looses about 450 in an hour in the field. If each were gone for good, that would be **more than an hour of somebody's work for every hour of shooting**, and nobody would shoot. With one in twelve breaks it's four to seven minutes. *Calculated.*
 
 **How it plays.** An arrow lies where it fell, or in what it hit, for a few minutes. Walk over it and it's back in the quiver, with no key to press. Others can pick them up for you, and they go to you. In the water or down a cliff they're gone.
 

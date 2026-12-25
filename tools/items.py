@@ -28,7 +28,7 @@ for key, item in ALL.items():
 WORDS = {"fish": "any fish", "meat": "venison or small game", "softpelt": "any soft pelt", "toughhide": "hound or bear hide", "horn": "antler or tusk"}
 GUILDS = ["Woodworking", "Blacksmithing", "Cooking", "Stonecraft", "Alchemy", "Leatherworking", "Tailoring"]
 KINDS = [("worked", "Worked goods"), ("fire", "Light and fire"), ("food", "Food and drink"), ("mending", "Mending and Spirit"),
-         ("ammo", "Arrows and darts"), ("tricks", "Venoms, pots, traps and pages"), ("care", "Care for gear"), ("tool", "Tools, lanterns and instruments"),
+         ("ammo", "Arrows and darts"), ("tricks", "Venoms, pots, traps, bait and pages"), ("care", "Care for gear"), ("tool", "Tools, lanterns and instruments"),
          ("carry", "Carrying and keeping"), ("weapon", "Weapons"), ("jewel", "Necklaces and rings")]
 
 

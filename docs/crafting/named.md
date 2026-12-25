@@ -41,7 +41,7 @@ Lessons add less and less as you get further. A percentage doesn't. So the same 
 | **Tithe,** a barn rat the size of a cat | North Farms grain sheds, after dark | Never fights. Takes something small from your satchel and runs. Catch it and you have it back, with a button that isn't yours | A gnawed button | Ring: **the button ring.** Balance comes back 1% sooner |
 | **Moonjack,** a white jack hare | The dunes and the moor, bright half of the moon | Can't be run down. Somebody has to drive it and somebody has to wait | A white hare's foot | Necklace: **Moonjack's foot.** One bite in 200 more goes wide |
 | **Old Pinch,** a great crab with one claw | The coves, at low water | Walks *into* the sea when hurt and comes out behind you | A crab's eye, a chalky bead | Ring: **the crab's-eye ring.** Bites take 1% less |
-| **The old one under the pier.** *Built* | The West Pier | You have to let it go. It leaves the hook it has carried for years | A very old hook | Ring: **the hook ring,** bent round and filed smooth. A line stands 3% more |
+| **Old Arrears,** the fish under the pier. *Built* | The West Pier, high water | You have to let him go. He leaves the hook he has carried for years | A very old hook | Ring: **the hook ring,** bent round and filed smooth. 3% longer to answer each pull |
 | **The Heron Who Was Here First** | A pool in Tamarak, at dawn | Nothing to kill. Stand still in the water beside it until it has finished. It takes a while | A long plume | Ring: **the heron ring,** the plume wound round ash and lacquered. Spirit comes back 1.5% sooner while you stand still |
 
 ### For regular groups
