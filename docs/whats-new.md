@@ -16,6 +16,11 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **The lights in the marsh** don't touch you any more. Try and touch one.
 - **Host and players update together.** Travelers are kept. Where you have walked is remembered from 0.64 on.
 
+## 0.69.1 · Quicker with the rats · 25 December 2026
+
+- **Trained Fighters make short work of easy creatures.** The more you have learned, the more often one blow of the sword is enough for a rat. You go back to the well less often. Dangerous creatures are as tough as ever.
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.69 · After dark · 25 December 2026
 
 - **Not every light in the night is a torch.** If you see one, it’s somebody’s, and they came by it honestly. We’ll leave it at that.

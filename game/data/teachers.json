@@ -78,7 +78,7 @@
 		"yours": "That warmth is your own."
 	},
 	"landing": {
-		"about": "How much harder a dangerous creature is to hit. A traveller's hand is scale times the natural logarithm of (1 + (base + aim times their Aim + force times their Force) divided by knee), counting what Fitness and Vanguard add to both. Fighters add fighter to the base from the day they choose, so new ones can work at the forest edge. A creature whose lesson (creatures.json) is no higher than the hand is no harder to hit than any other. Above it, swings miss more: with a gap of half, they lose half of most, and most is never quite reached. Something elusive (creatures.json) is hit no oftener than it says there: half as often by a hand of elusive_at, and next to never by one much more than elusive_over below that. Fighters train Aim and Force and hardly notice; Healers only get what Fitness gives, so farther country grows hard for them to fight in. Nothing here is shown to players beyond the swings that miss.",
+		"about": "How much harder a dangerous creature is to hit. A traveller's hand is scale times the natural logarithm of (1 + (base + aim times their Aim + force times their Force) divided by knee), counting what Fitness and Vanguard add to both. Fighters add fighter to the base from the day they choose, so new ones can work at the forest edge. A creature whose lesson (creatures.json) is no higher than the hand is no harder to hit than any other. Above it, swings miss more: with a gap of half, they lose half of most, and most is never quite reached. Something elusive (creatures.json) is hit no oftener than it says there: half as often by a hand of elusive_at, and next to never by one much more than elusive_over below that. Fighters train Aim and Force and hardly notice; Healers only get what Fitness gives, so farther country grows hard for them to fight in. Nothing here is shown to players beyond the swings that miss. The other way round, a trained Fighter often drops an easy creature with fewer blows: for creatures whose lesson is at most easy, a blow of the sword may count double. That begins once the hand is sure_from above the creature's lesson, and never before a Fighter's first lessons. sure_half further on it is half of sure_most, and sure_most is never quite reached.",
 		"base": 4.6,
 		"fighter": 8.0,
 		"aim": 2.0,
@@ -88,7 +88,11 @@
 		"half": 6.0,
 		"most": 0.85,
 		"elusive_at": 15.0,
-		"elusive_over": 2.2
+		"elusive_over": 2.2,
+		"easy": 5.0,
+		"sure_from": 6.5,
+		"sure_half": 2.5,
+		"sure_most": 0.9
 	},
 	"raising": {
 		"about": "How deep a fall a Healer can raise someone from. A fall's depth is the blow that felled them, deepening by deepen_per_minute for each of the first hurry_minutes they lie there and by then_slower of that afterwards, up to deepest. It is the same whether or not they get up as a light (wisp.json), and it stops while they are away. One Healer raises a fall no deeper than light plus their Raising (ranks: depth per rank) plus per_mending for each rank of Mending. Healers pressing the same fallen traveller within together seconds of each other add helpers of each other's reach beyond the strongest. A raise costs cost Spirit plus cost_per_depth for every point of depth beyond light. Lines: beyond (to a Healer who cannot reach), almost (to a Healer who nearly can: another Healer's hand would do it), wait (to the fallen when a Healer nearby could raise them), alone (to the fallen when nobody nearby could), depart (to the fallen, when a hand on them doesn't reach), learned (to a Healer who learned by raising). What a raise teaches (world.gd credit_raise): the creature that felled them pays, never the fall itself. It pays only once it has fallen too, and at most once in all to each Healer, whether for blows, mending or raising. A blow no harder than light teaches learn_light of what the creature would, one of learn_whole or more teaches all of it. Time spent lying there doesn't count. No numbers in lines.",

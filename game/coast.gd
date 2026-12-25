@@ -1276,6 +1276,8 @@ func set_moonlight(shown: Array,eggs: float):
 func moonlit(p: Vector2,storey:=0) -> bool:
 	var bearers := []
 	for actor in [hero]+(net.others.values() if net else []):
+		if actor==hero and drift and drift.out():
+			continue             # it stays with the body, not with the light
 		if actor.moon and motion.map.connected(p,storey,motion.point if actor==hero else actor.point,motion.storey):
 			bearers.append([motion.point if actor==hero else actor.point,actor.moon.shown])
 	return Moonlight.falls_on(p,bearers)

@@ -43,6 +43,7 @@ func run():
 	edges()
 	sent()
 	mute()
+	moonlit()
 	harmless()
 	deeper()
 	home()
@@ -286,6 +287,44 @@ func sent():
 	full.step()
 	check(full.snapshot(g)[11].is_empty(),"a light is sent none")
 	check(not wild.alert and wild.asleep,"and wakes none")
+
+# SPOILERS. The Moon's light and somebody who falls with it on (0.69).
+func moonlit():
+	const Moonlight = preload("res://moonlight.gd")
+	fresh()
+	raised(a)
+	var hour: float = w.clock.hour
+	w.clock.hour = 0.0
+	Moonlight.lent = true
+	a.fight.player.spirit = a.fight.player.spirit_max
+	var word := Moonlight.turn(a.book,true,true)
+	check(a.book.moon.on,"their own light is on ("+word+")")
+	w.step()
+	check(not read(b)[1].Mara[36].is_empty(),"for all to see")
+	fall(a)
+	w.step()
+	check(not a.book.moon.on and read(b)[1].Mara[36].is_empty(),"it goes out when they fall, and none is on the body")
+	var cold: float = a.book.moon.cold
+	check(cold>0,"then the cold")
+	act(a,"wisp","","on")
+	check(a.light!=null,"and they get up as a light")
+	check(read(b)[14].lights[0].size()==2,"which is told of like any other")
+	act(a,"light","","on")
+	check(not a.book.moon.on,"and can light nothing")
+	for i in 60*10:
+		w.step()
+	check(absf(cold-a.book.moon.cold-10)<1.5,"the cold goes on passing meanwhile (%.1f)" % (cold-a.book.moon.cold))
+	# With the pool's light on them: it stays with the body.
+	a.book.moon.left = 100.0
+	a.light.point = TOWN+Vector2(12,0)
+	w.step()
+	check(w.moonlit(a.light.home) and not w.moonlit(a.light.point+Vector2(8,0)),"the pool's light stays with the body")
+	w.pool.eggs = 1.0
+	check(read(a)[13]==0.0,"nor is a light told what shines in the pool")
+	w.pool.eggs = 0.0
+	raised(a)
+	Moonlight.lent = false
+	w.clock.hour = hour
 
 func mute():
 	fall(a)

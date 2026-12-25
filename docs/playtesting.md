@@ -1446,7 +1446,7 @@ It never lit the ground, because it is laid over the picture. What was too brigh
 
 ## The wisp, whole, on 0.68.1
 
-**Linux, Godot 4.7.2, isolated saves.** 71 suites, and life, shared, wisp, ember, moon and online with real servers and clients. 0 failures, except: `hands` says "one datagram" as on `main`. `moon.sh` and `ember.sh` each ended once in the ways the 0.68 page describes, and passed when run again. `tests/west.gd` still expects the old map and fails on `main` in the same way (1,684 there, and one more for each of the 14 new dens). A Healer out of Spirit who raises with their own Health calls a light back like any other raise. The shrines were looked at in renders at play zoom, by day, at dusk, at night, in deep snow and blurred.
+**Linux, Godot 4.7.2, isolated saves.** 71 suites, and life, shared, wisp, ember, moon and online with real servers and clients. 0 failures, except: `hands` says "one datagram" as on `main`. `moon.sh` and `ember.sh` each ended once in the ways the 0.68 page describes, and passed when run again. `tests/west.gd` still expects the old map and fails on `main` in the same way (1,684 there, and one more for each of the 14 new dens). A Healer out of Spirit who raises with their own Health calls a light back like any other raise. Somebody's own moonlight goes out when they fall, none of it is on the body or on the light, and the cold goes on passing meanwhile. The pool's light stays with the body, and a light is told nothing of the pool. The shrines were looked at in renders at play zoom, by day, at dusk, at night, in deep snow and blurred.
 
 **Not tried:** a Mac, people, the sound of the hum. **Not measured:** what a shrine costs a Mac to draw. It has about 22,000 triangles, the broken one 18,000, and is two draws.
 

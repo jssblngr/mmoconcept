@@ -63,16 +63,20 @@ This is how most begin, as the creator expects: they strike easy creatures thems
 
 *An earlier table here had the Fighter at 159 minutes. That was wrong. That bot walked back to the well whenever they had less than three quarters of their Health, which no player does. Now everybody goes on as long as another fight like the hardest so far would leave them something. And a Healer mends as they walk on, and doesn't stand still for it.*
 
-**What ranks change about the same rat, for a Fighter alone.** *40 fights each.*
+**Why a Healer is behind:** mostly because fifty ranks cost them 13% more experience. Ena's two lessons have become one, and a lesson gets dearer the more often it is taken. *Tried, not built:* mending oneself for half the Spirit brings them to 97 minutes. Twice the return of Spirit for beginners changed nothing.
+
+**What ranks change about the same rat, for a Fighter alone.** *40 fights each. After 0.68.1 a trained Fighter takes easy creatures with fewer blows, at the creator's wish.*
 
 | Ranks | 0 | 10 | 20 | 30 | 40 | 60 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| One mill rat takes | 2.2 s | 2.2 s | 2.2 s | 2.2 s | 2.2 s | 2.1 s |
-| and costs, of all their Health | 25% | 25% | 22% | 20% | 20% | 17% |
-| Back to the well after so many | 2.4 | 2.4 | 2.7 | 3.1 | 3.6 | 4.0 |
-| Three at once: how often they fall | 75% | 68% | 28% | 25% | 20% | 3% |
+| One mill rat costs, of all their Health, before | 25% | 25% | 22% | 20% | 20% | 17% |
+| now | 25% | 23% | 18% | 13% | 13% | 6% |
+| Back to the well after so many, before | 2.4 | 2.4 | 2.7 | 3.1 | 3.6 | 4.0 |
+| now | 2.4 | 2.7 | 3.1 | 5.7 | 5.7 | 10 |
+| Three at once: how often they fall, before | 75% | 68% | 28% | 25% | 20% | 3% |
+| now | 75% | 60% | 20% | 8% | 3% | 0% |
 
-A mill rat takes two blows, for a beginner and for a trained Fighter. Only a blow that counts double saves one, and that happens 4% of the time at 20 ranks, 8% at 40 and 11% at 60. So training shows in how much they can bear and hardly in how fast the rats go down. Training for harder blows instead of a bit of everything makes no difference that can be measured by 60 ranks.
+With it a Fighter alone has 50 ranks after 90 minutes of hunting and not 98, and 60 after 112. A Healer's 105 and 150 are as they were, so new Healers are now a sixth behind at 50 ranks.
 
 **What an hour of hunting brings, alone and in a three.** *Experience, two runs, each at the best of four to twelve kinds of creature. In a three the two runs lie up to a third apart, so read only the large differences.*
 
@@ -305,6 +309,17 @@ The elder now takes 100 blows and stays away for ten minutes after it falls.
 Every creature has a lesson, which is also how dangerous it is. A traveller has a hidden *hand*, from Aim (counted twice) and Force, with what Fitness and Vanguard add to both. Fighters start with a head start on the day they choose. **A creature no more dangerous than your hand is no harder to hit than any other. Beyond that, the bigger the gap, the more swings miss.** With a gap of six lessons they lose about two fifths, and never quite 85%.
 
 `hand = 4.2 × ln(1 + (4.6 + 8 if a Fighter + 2 × Aim + Force) ÷ 2)`, and the part lost is `0.85 × gap² ÷ (gap² + 36)`. The values are `landing` in teachers.json.
+
+**The other way round, a trained Fighter's sword drops easy creatures faster.** Against a creature with a lesson of at most 5 (`easy`), a blow counts double in `0.9 × gap² ÷ (gap² + 6.25)` of the cases, on top of what Force gives. The gap is how far the hand is beyond the creature's lesson plus 6.5, or beyond a Fighter's hand on the first day if that is more. So beginners, Healers and arrows don't have it, and nothing dangerous falls any sooner.
+
+| Blows that land until it falls, Fighter | 0 ranks | 20 | 40 | 60 | 150 |
+|---|---:|---:|---:|---:|---:|
+| Mill rat | 2.0 | 1.7 | 1.4 | 1.3 | 1.2 |
+| Shingle crab | 3.0 | 2.6 | 2.2 | 2.1 | 2.0 |
+| Reed stoat | 2.0 | 2.0 | 1.9 | 1.7 | 1.3 |
+| Bristleback | 5.0 | 4.8 | 4.7 | 4.3 | 3.3 |
+| Dusk stoat, too dangerous for it | 3.0 | 2.9 | 2.8 | 2.8 | 2.6 |
+| Holt hound, likewise | 6.0 | 5.8 | 5.6 | 5.5 | 5.0 |
 
 | Swings that land | Fighter | Healer built for the road |
 |---|---:|---:|
