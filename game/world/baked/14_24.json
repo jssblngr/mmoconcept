@@ -576,9 +576,9 @@
 	"dens": [
 		{"name":"Meadow14_24a","creature":"fox","count":1,"at":[2855.5,4788.5],"variant":"red_fox"},
 		{"name":"Meadow14_24b","creature":"deer","count":3,"at":[2772.5,4640.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl14_24a","creature":"boar","count":1,"at":[2747.5,4750.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
-		{"name":"Prowl14_24b","creature":"lynx","count":1,"at":[2698.5,4614.5],"variant":"wood_lynx: 1, shade_lynx: 2"},
-		{"name":"Prowl14_24c","creature":"bristleback","count":1,"at":[2862.5,4713.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
+		{"name":"Prowl14_24a","creature":"boar","count":3,"at":[2747.5,4750.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl14_24b","creature":"bear","count":1,"at":[2698.5,4614.5],"variant":"brown_bear: 2, old_bear: 1"},
+		{"name":"Prowl14_24c","creature":"hound","count":1,"at":[2862.5,4713.5],"variant":"surf_hound"}
 	],
 	"residents": [],
 	"regions": [],

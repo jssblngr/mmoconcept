@@ -1048,8 +1048,8 @@
 	"dens": [
 		{"name":"Meadow23_36a","creature":"fox","count":1,"at":[4455.5,6967.5],"variant":"red_fox"},
 		{"name":"Broad23_36c","creature":"boar","count":3,"at":[4582.5,7038.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl23_36a","creature":"bristleback","count":2,"at":[4470.5,7086.5],"variant":"pale_bristleback: 2, black_bristleback: 1, moss_bristleback: 2"},
-		{"name":"Prowl23_36b","creature":"stoat","count":2,"at":[4531.5,6942.5],"variant":"dusk_stoat"}
+		{"name":"Prowl23_36a","creature":"bristleback","count":3,"at":[4470.5,7086.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
+		{"name":"Prowl23_36b","creature":"beetle","count":2,"at":[4531.5,6942.5],"variant":"horned_beetle: 3, midnight_beetle: 1"}
 	],
 	"residents": [],
 	"regions": [

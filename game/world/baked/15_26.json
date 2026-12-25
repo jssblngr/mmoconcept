@@ -352,8 +352,9 @@
 		{"name":"Meadow15_26b","creature":"hare","count":3,"at":[3028.5,5033.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow15_26c","creature":"hare","count":4,"at":[2910.5,5066.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow15_26h","creature":"hare","count":4,"at":[2965.5,5172.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl15_26a","creature":"wolf","count":4,"at":[3024.5,5100.5],"variant":"grey_wolf"},
-		{"name":"Prowl15_26b","creature":"bristleback","count":2,"at":[2959.5,5021.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
+		{"name":"Prowl15_26a","creature":"hound","count":2,"at":[3024.5,5100.5],"variant":"holt_hound"},
+		{"name":"Prowl15_26b","creature":"strider","count":2,"at":[2959.5,5021.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl15_26c","creature":"beetle","count":2,"at":[2901.5,5140.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

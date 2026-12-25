@@ -411,9 +411,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath15_34a","creature":"deer","count":7,"at":[3027.5,6709.5],"variant":"stag: 1, doe: 3"},
-		{"name":"Prowl15_34a","creature":"boar","count":2,"at":[2944.5,6613.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl15_34b","creature":"beetle","count":1,"at":[3028.5,6583.5],"variant":"rust_beetle: 2, midnight_beetle: 1"},
-		{"name":"Prowl15_34c","creature":"marmot","count":5,"at":[2902.5,6691.5],"variant":"moor_marmot"}
+		{"name":"Prowl15_34a","creature":"hound","count":2,"at":[2944.5,6613.5],"variant":"ash_hound"},
+		{"name":"Prowl15_34b","creature":"hound","count":3,"at":[3028.5,6583.5],"variant":"ash_hound"},
+		{"name":"Prowl15_34c","creature":"hound","count":1,"at":[2902.5,6691.5],"variant":"surf_hound"}
 	],
 	"residents": [],
 	"regions": [],

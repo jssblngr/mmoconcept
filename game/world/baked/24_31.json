@@ -362,10 +362,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Felled24_31a","creature":"fox","count":1,"at":[4768.5,6057.5],"variant":"red_fox"},
-		{"name":"Prowl24_31a","creature":"beetle","count":3,"at":[4671.5,6045.5],"variant":"horned_beetle: 1, rust_beetle: 2"},
-		{"name":"Prowl24_31b","creature":"beetle","count":1,"at":[4732.5,6121.5],"variant":"horned_beetle: 1, rust_beetle: 2"},
-		{"name":"Prowl24_31c","creature":"newt","count":3,"at":[4681.5,5965.5],"variant":"spotted_newt: 3, red_newt: 1"},
-		{"name":"Prowl24_31d","creature":"grouse","count":6,"at":[4779.5,5990.5],"variant":"meadow_grouse"}
+		{"name":"Prowl24_31a","creature":"hound","count":2,"at":[4732.5,6121.5],"variant":"ash_hound: 2, holt_hound: 1"},
+		{"name":"Prowl24_31b","creature":"heron","count":1,"at":[4681.5,5965.5],"variant":"grey_heron"},
+		{"name":"Prowl24_31c","creature":"fox","count":1,"at":[4671.5,6045.5],"variant":"red_fox: 3, black_fox: 1"},
+		{"name":"Prowl24_31d","creature":"stoat","count":2,"at":[4779.5,5990.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

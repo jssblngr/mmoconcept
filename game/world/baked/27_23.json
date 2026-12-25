@@ -492,9 +492,9 @@
 		{"name":"SingingStones","creature":"wolf","count":5,"at":[5333.0,4602.0],"variant":"black_wolf: 1, grey_wolf: 2"},
 		{"name":"Meadow27_23a","creature":"bristleback","count":2,"at":[5273.5,4482.5],"variant":"bristleback: 3, pale_bristleback: 1"},
 		{"name":"Prowl27_23a","creature":"hound","count":3,"at":[5358.5,4509.5],"variant":"holt_hound"},
-		{"name":"Prowl27_23b","creature":"deer","count":3,"at":[5345.5,4441.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl27_23c","creature":"boar","count":3,"at":[5211.5,4526.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
-		{"name":"Prowl27_23d","creature":"grouse","count":4,"at":[5236.5,4596.5],"variant":"meadow_grouse"}
+		{"name":"Prowl27_23b","creature":"bristleback","count":3,"at":[5345.5,4441.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
+		{"name":"Prowl27_23c","creature":"hound","count":3,"at":[5211.5,4526.5],"variant":"holt_hound"},
+		{"name":"Prowl27_23d","creature":"bristleback","count":2,"at":[5236.5,4596.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

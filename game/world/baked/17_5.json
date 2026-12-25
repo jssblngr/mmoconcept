@@ -383,7 +383,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl17_5a","creature":"beetle","count":1,"at":[3370.5,1134.5],"variant":"horned_beetle: 3, midnight_beetle: 1"}
+		{"name":"Prowl17_5a","creature":"grouse","count":5,"at":[3370.5,1134.5],"variant":"wood_grouse"}
 	],
 	"residents": [],
 	"regions": [],

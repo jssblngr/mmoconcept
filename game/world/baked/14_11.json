@@ -547,11 +547,11 @@
 	"dens": [
 		{"name":"Meadow14_11a","creature":"strider","count":1,"at":[2857.5,2281.5],"variant":"grey_strider: 2, crested_strider: 1"},
 		{"name":"Meadow14_11b","creature":"wolf","count":3,"at":[2856.5,2138.5],"variant":"grey_wolf"},
-		{"name":"Prowl14_11a","creature":"bristleback","count":1,"at":[2789.5,2159.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
-		{"name":"Prowl14_11b","creature":"boar","count":1,"at":[2707.5,2283.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
-		{"name":"Prowl14_11c","creature":"stoat","count":4,"at":[2758.5,2231.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl14_11d","creature":"bristleback","count":2,"at":[2845.5,2214.5],"variant":"pale_bristleback: 2, black_bristleback: 1, moss_bristleback: 2"},
-		{"name":"Prowl14_11e","creature":"stoat","count":2,"at":[2723.5,2169.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl14_11a","creature":"bristleback","count":2,"at":[2789.5,2159.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
+		{"name":"Prowl14_11b","creature":"strider","count":1,"at":[2707.5,2283.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl14_11c","creature":"beetle","count":2,"at":[2758.5,2231.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl14_11d","creature":"fox","count":1,"at":[2845.5,2214.5],"variant":"red_fox: 5, black_fox: 1"},
+		{"name":"Prowl14_11e","creature":"boar","count":1,"at":[2723.5,2169.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

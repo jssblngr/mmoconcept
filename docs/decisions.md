@@ -1187,6 +1187,22 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
+## 0.72 · Danger
+
+**Creator direction, 25 December.** *"There's still large swaths of land with no danger. Creatures need to be more random and widespread in their environments. I shouldn't be able to run for 10 minutes and encounter only one or two creatures that are easily avoidable. There's almost no risk for a new character running to Cedarhearth or beyond. Those journeys need to be very risky especially for newer players. The exception should be the road to Chum's Toll, since Barrow travels that road, it should be infrequent that he dies."* Aggro and follow distances may grow "by quite a bit", with "new and random enemy AIs", more types of creatures and recolours. The same day the creator asked for a review of what new players hunt, where, and until when. It is in [hunting](hunting.md).
+
+**Chosen for the prototype, open to change.**
+
+- **Dens move while nobody looks,** instead of creatures appearing out of nothing near a traveller. What lives somewhere is still decided on the map, so a place keeps its character. Where exactly it stands today is luck.
+- **Quicker than you, but not for long.** Most of what hunts runs at 7 to 7.8 where a traveller runs at 6.5, for three to five seconds. A gulon is barely quicker and hardly tires. The small newts are slower than a runner, for a newcomer’s sake. Constant speed above the traveller's would make every meeting a fight, and below it none.
+- **Tempers in place of more statistics.** Nine ways of behaving, drawn at random for each creature each time it comes back. Each has something to see, because numbers stay hidden.
+- **Quiet ground is a rule, not a gap in the map.** No den moves within earshot of the supply road or of a doorstep, and none nearer to a village than its marker is. Whatever chases somebody follows them there all the same, so a traveller can still bring trouble to Barrow.
+- **The country hardens with the walk from Pebblewick,** in steps at 420, 650 and 1,050 m.
+- **What waits in ambush still surprises.** Crabs, lurkers and toads notice late on purpose.
+- **Each recolour has a manner of its own,** by the rule that a variant must be told apart by eye and by habit.
+
+**For the creator to judge:** whether 10 to 14 meetings in ten minutes is right or too much, whether archers should reach further now that most hunters notice first, and whether anybody in Pebblewick should say which way is gentle.
+
 ## 25 December · Quicker with the rats
 
 **Creator direction.** Fighters who train "should start killing the rats more and more efficiently" and "require less visits back to heal". Asked which comes first, this or Mab and a Fighter's coal: "Quicker rat kills".

@@ -319,7 +319,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl14_39a","creature":"bristleback","count":2,"at":[2726.5,7512.5],"variant":"rust_bristleback: 3, black_bristleback: 1"}
+		{"name":"Prowl14_39a","creature":"marmot","count":4,"at":[2726.5,7512.5],"variant":"moor_marmot"}
 	],
 	"residents": [],
 	"regions": [],

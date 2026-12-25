@@ -568,10 +568,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Broad14_15x","creature":"bear","count":1,"at":[2789.5,2968.5],"variant":"brown_bear"},
-		{"name":"Prowl14_15a","creature":"lynx","count":1,"at":[2740.5,3063.5],"variant":"wood_lynx: 3, shade_lynx: 1"},
-		{"name":"Prowl14_15b","creature":"wolf","count":3,"at":[2756.5,2907.5],"variant":"grey_wolf"},
-		{"name":"Prowl14_15c","creature":"bristleback","count":3,"at":[2851.5,3029.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
-		{"name":"Prowl14_15d","creature":"hound","count":3,"at":[2847.5,2917.5],"variant":"holt_hound"}
+		{"name":"Prowl14_15a","creature":"bristleback","count":3,"at":[2740.5,3063.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
+		{"name":"Prowl14_15b","creature":"stoat","count":2,"at":[2756.5,2907.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl14_15c","creature":"grouse","count":5,"at":[2851.5,3029.5],"variant":"wood_grouse"},
+		{"name":"Prowl14_15d","creature":"beetle","count":1,"at":[2847.5,2917.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [

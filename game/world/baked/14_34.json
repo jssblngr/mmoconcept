@@ -518,8 +518,8 @@
 	"dens": [
 		{"name":"Heath14_34a","creature":"marmot","count":4,"at":[2814.5,6546.5],"variant":"moor_marmot"},
 		{"name":"Heath14_34d","creature":"marmot","count":4,"at":[2843.5,6661.5],"variant":"moor_marmot"},
-		{"name":"Prowl14_34a","creature":"hound","count":2,"at":[2729.5,6638.5],"variant":"ash_hound"},
-		{"name":"Prowl14_34b","creature":"bristleback","count":1,"at":[2711.5,6550.5],"variant":"rust_bristleback: 3, black_bristleback: 1"}
+		{"name":"Prowl14_34a","creature":"marmot","count":5,"at":[2729.5,6638.5],"variant":"moor_marmot"},
+		{"name":"Prowl14_34b","creature":"wolf","count":3,"at":[2711.5,6550.5],"variant":"grey_wolf: 1, white_wolf: 2"}
 	],
 	"residents": [],
 	"regions": [],

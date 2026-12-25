@@ -800,8 +800,8 @@
 		{"name":"Beach4_8b","creature":"piper","count":5,"at":[811.5,1556.5],"variant":"shore_piper"},
 		{"name":"Broad4_8h","creature":"boar","count":2,"at":[947.5,1640.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Meadow4_8n","creature":"boar","count":2,"at":[830.5,1667.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl4_8a","creature":"bristleback","count":1,"at":[880.5,1556.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
-		{"name":"Prowl4_8b","creature":"wolf","count":3,"at":[901.5,1707.5],"variant":"grey_wolf"}
+		{"name":"Prowl4_8a","creature":"stoat","count":3,"at":[880.5,1556.5],"variant":"dusk_stoat"},
+		{"name":"Prowl4_8b","creature":"hound","count":3,"at":[901.5,1707.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

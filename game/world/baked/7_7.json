@@ -946,9 +946,9 @@
 	"dens": [
 		{"name":"Broad7_7a","creature":"deer","count":5,"at":[1383.5,1522.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Broad7_7c","creature":"hound","count":2,"at":[1354.5,1366.5],"variant":"holt_hound"},
-		{"name":"Prowl7_7a","creature":"bear","count":1,"at":[1409.5,1449.5],"variant":"brown_bear"},
-		{"name":"Prowl7_7b","creature":"lynx","count":1,"at":[1498.5,1485.5],"variant":"wood_lynx: 3, shade_lynx: 1"},
-		{"name":"Prowl7_7c","creature":"boar","count":4,"at":[1530.5,1404.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
+		{"name":"Prowl7_7a","creature":"deer","count":5,"at":[1409.5,1449.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl7_7b","creature":"fox","count":1,"at":[1498.5,1485.5],"variant":"red_fox: 5, black_fox: 1"},
+		{"name":"Prowl7_7c","creature":"fox","count":1,"at":[1530.5,1404.5],"variant":"red_fox: 5, black_fox: 1"}
 	],
 	"residents": [],
 	"regions": [

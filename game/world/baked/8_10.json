@@ -852,7 +852,7 @@
 		{"name":"Broad8_10d","creature":"boar","count":3,"at":[1657.5,2085.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Broad8_10h","creature":"deer","count":4,"at":[1627.5,1956.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Broad8_10m","creature":"boar","count":3,"at":[1549.5,1975.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl8_10a","creature":"wolf","count":3,"at":[1574.5,2080.5],"variant":"grey_wolf"}
+		{"name":"Prowl8_10a","creature":"lynx","count":1,"at":[1574.5,2080.5],"variant":"wood_lynx: 3, shade_lynx: 1"}
 	],
 	"residents": [],
 	"regions": [],

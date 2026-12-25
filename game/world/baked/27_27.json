@@ -535,11 +535,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow27_27j","creature":"strider","count":1,"at":[5237.5,5311.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl27_27a","creature":"boar","count":3,"at":[5272.5,5246.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
-		{"name":"Prowl27_27b","creature":"hound","count":3,"at":[5360.5,5264.5],"variant":"gloam_hound: 1, holt_hound: 1"},
-		{"name":"Prowl27_27c","creature":"grouse","count":3,"at":[5357.5,5190.5],"variant":"wood_grouse"},
-		{"name":"Prowl27_27d","creature":"crab","count":2,"at":[5194.5,5217.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"},
-		{"name":"Prowl27_27e","creature":"grouse","count":4,"at":[5289.5,5354.5],"variant":"meadow_grouse"}
+		{"name":"Prowl27_27a","creature":"hound","count":2,"at":[5194.5,5217.5],"variant":"surf_hound"},
+		{"name":"Prowl27_27b","creature":"hare","count":4,"at":[5272.5,5246.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl27_27c","creature":"hound","count":3,"at":[5360.5,5264.5],"variant":"gloam_hound: 1, holt_hound: 1"},
+		{"name":"Prowl27_27d","creature":"gulon","count":1,"at":[5357.5,5190.5],"variant":"gulon: 3, hoary_gulon: 1"},
+		{"name":"Prowl27_27e","creature":"hound","count":2,"at":[5289.5,5354.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

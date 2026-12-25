@@ -400,9 +400,8 @@
 	"dens": [
 		{"name":"Meadow19_20a","creature":"fox","count":1,"at":[3736.5,3958.5],"variant":"red_fox"},
 		{"name":"Meadow19_20z","creature":"deer","count":4,"at":[3813.5,3853.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl19_20a","creature":"wolf","count":3,"at":[3677.5,4018.5],"variant":"grey_wolf"},
-		{"name":"Prowl19_20b","creature":"fox","count":1,"at":[3687.5,3893.5],"variant":"red_fox"},
-		{"name":"Prowl19_20c","creature":"hare","count":4,"at":[3815.5,3947.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Prowl19_20a","creature":"hound","count":1,"at":[3677.5,4018.5],"variant":"surf_hound"},
+		{"name":"Prowl19_20b","creature":"deer","count":3,"at":[3687.5,3893.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [
 		{"name":"Mab","resident":"halfway","at":[3767.0,3882.0]}

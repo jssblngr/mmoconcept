@@ -372,9 +372,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow21_20b","creature":"fox","count":1,"at":[4130.5,3960.5],"variant":"red_fox"},
-		{"name":"Prowl21_20a","creature":"grouse","count":4,"at":[4208.5,3855.5],"variant":"meadow_grouse"},
-		{"name":"Prowl21_20b","creature":"fox","count":1,"at":[4086.5,3891.5],"variant":"red_fox"},
-		{"name":"Prowl21_20c","creature":"hare","count":3,"at":[4087.5,4014.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Prowl21_20a","creature":"hare","count":3,"at":[4072.5,3896.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl21_20b","creature":"deer","count":3,"at":[4213.5,3942.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl21_20c","creature":"deer","count":6,"at":[4091.5,4016.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl21_20d","creature":"grouse","count":6,"at":[4208.5,3855.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [

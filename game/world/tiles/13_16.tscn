@@ -114,4 +114,4 @@ count = 6
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 148.50, 6.90, -31.50)
 creature = "boar"
 variant = "sow: 3, tusker: 1, red_boar: 1"
-count = 1
+count = 2

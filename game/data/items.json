@@ -45,7 +45,7 @@
 		"lynx_pelt": {"title": "Lynx pelt", "slot": "", "note": "Spotted and very soft. Hardly anybody sees the one that wore it first.", "color": "a98456"},
 		"gulon_pelt": {"title": "Gulon pelt", "slot": "", "note": "Frost does not stick to it. Nothing else does either.", "color": "4a3324"},
 		"beetle_horn": {"title": "Beetle horn", "slot": "", "note": "As long as an arm, and forked. It rings when it is struck.", "color": "c9a868"},
-		"newt_skin": {"title": "Newt skin", "slot": "", "note": "Black and yellow, and never quite dry.", "color": "d9a02e"}
+		"newt_skin": {"title": "Newt skin", "slot": "", "note": "Brighter than you would think, and never quite dry.", "color": "d9a02e"}
 	},
 	"starting_bag": ["torch"],
 	"starting_clothes": {"Shirt": "flax", "Pants": "slate", "Boots": "hide"},

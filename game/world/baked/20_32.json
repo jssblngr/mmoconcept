@@ -484,11 +484,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow20_32a","creature":"hare","count":4,"at":[3921.5,6326.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl20_32a","creature":"bristleback","count":1,"at":[3960.5,6239.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl20_32b","creature":"grouse","count":6,"at":[3941.5,6161.5],"variant":"meadow_grouse"},
-		{"name":"Prowl20_32c","creature":"bristleback","count":1,"at":[4005.5,6181.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl20_32d","creature":"fox","count":1,"at":[3996.5,6297.5],"variant":"red_fox: 5, black_fox: 1"},
-		{"name":"Prowl20_32e","creature":"hare","count":4,"at":[3896.5,6216.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Prowl20_32a","creature":"beetle","count":2,"at":[3960.5,6239.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl20_32b","creature":"bristleback","count":2,"at":[3941.5,6161.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl20_32c","creature":"fox","count":1,"at":[4005.5,6181.5],"variant":"red_fox"},
+		{"name":"Prowl20_32d","creature":"lynx","count":1,"at":[3996.5,6297.5],"variant":"wood_lynx: 3, shade_lynx: 1"},
+		{"name":"Prowl20_32e","creature":"boar","count":3,"at":[3896.5,6216.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [

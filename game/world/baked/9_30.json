@@ -354,8 +354,8 @@
 	"dens": [
 		{"name":"Meadow9_30b","creature":"fox","count":1,"at":[1825.5,5928.5],"variant":"red_fox"},
 		{"name":"Beach9_30e","creature":"piper","count":7,"at":[1799.5,5852.5],"variant":"shore_piper"},
-		{"name":"Prowl9_30a","creature":"boar","count":2,"at":[1879.5,5841.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
-		{"name":"Prowl9_30b","creature":"strider","count":1,"at":[1743.5,5899.5],"variant":"grey_strider: 1, white_strider: 1"}
+		{"name":"Prowl9_30a","creature":"hound","count":1,"at":[1743.5,5899.5],"variant":"surf_hound"},
+		{"name":"Prowl9_30b","creature":"crab","count":3,"at":[1872.5,5823.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"}
 	],
 	"residents": [],
 	"regions": [],

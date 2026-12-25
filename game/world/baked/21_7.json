@@ -542,10 +542,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Marsh21_7a","creature":"moose","count":1,"at":[4118.5,1452.5],"variant":"cow_moose: 2, bull_moose: 1"},
-		{"name":"Prowl21_7a","creature":"bristleback","count":3,"at":[4081.5,1368.5],"variant":"moss_bristleback"},
-		{"name":"Prowl21_7b","creature":"bristleback","count":2,"at":[4207.5,1504.5],"variant":"moss_bristleback"},
-		{"name":"Prowl21_7c","creature":"newt","count":4,"at":[4044.5,1450.5],"variant":"spotted_newt: 3, red_newt: 1"},
-		{"name":"Prowl21_7d","creature":"newt","count":2,"at":[4066.5,1514.5],"variant":"spotted_newt: 3, red_newt: 1"}
+		{"name":"Prowl21_7a","creature":"toad","count":2,"at":[4184.5,1457.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"},
+		{"name":"Prowl21_7b","creature":"stoat","count":2,"at":[4212.5,1527.5],"variant":"reed_stoat"},
+		{"name":"Prowl21_7c","creature":"toad","count":2,"at":[4081.5,1368.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"},
+		{"name":"Prowl21_7d","creature":"deer","count":3,"at":[4044.5,1450.5],"variant":"doe: 3, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

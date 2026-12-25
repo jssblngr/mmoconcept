@@ -303,7 +303,7 @@
 	],
 	"groups": [1,1,1,1],
 	"dens": [
-		{"name":"Prowl24_19a","creature":"piper","count":4,"at":[4633.5,3783.5],"variant":"shore_piper"}
+		{"name":"Prowl24_19a","creature":"gull","count":3,"at":[4633.5,3783.5],"variant":"herring_gull"}
 	],
 	"residents": [],
 	"regions": [],

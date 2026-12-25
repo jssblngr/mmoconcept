@@ -446,8 +446,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl29_6a","creature":"bear","count":1,"at":[5650.5,1308.5],"variant":"brown_bear"},
-		{"name":"Prowl29_6b","creature":"lynx","count":1,"at":[5723.5,1281.5],"variant":"wood_lynx: 3, shade_lynx: 1"}
+		{"name":"Prowl29_6a","creature":"fox","count":1,"at":[5650.5,1308.5],"variant":"red_fox: 5, black_fox: 1"},
+		{"name":"Prowl29_6b","creature":"beetle","count":1,"at":[5723.5,1281.5],"variant":"horned_beetle: 3, midnight_beetle: 1"}
 	],
 	"residents": [],
 	"regions": [],

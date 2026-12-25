@@ -344,8 +344,8 @@
 		{"name":"NorthLane1085","creature":"hound","count":2,"at":[1986.5,4872.5],"variant":"holt_hound"},
 		{"name":"Wild10_25","creature":"hound","count":2,"at":[2026.0,4970.0],"variant":"holt_hound"},
 		{"name":"Meadow10_25c","creature":"grouse","count":6,"at":[2102.5,4831.5],"variant":"meadow_grouse"},
-		{"name":"Prowl10_25a","creature":"hound","count":3,"at":[2057.5,4887.5],"variant":"holt_hound"},
-		{"name":"Prowl10_25b","creature":"strider","count":1,"at":[1951.5,4963.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl10_25a","creature":"beetle","count":1,"at":[2057.5,4887.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl10_25b","creature":"bristleback","count":1,"at":[1951.5,4963.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -1060,8 +1060,8 @@
 	"dens": [
 		{"name":"Spruce27_19c","creature":"wolf","count":5,"at":[5303.5,3800.5],"variant":"grey_wolf: 3, black_wolf: 1"},
 		{"name":"Lights27_19","creature":"wisp","count":2,"at":[5368.5,3648.5],"variant":"far_wisp"},
-		{"name":"Prowl27_19a","creature":"fox","count":1,"at":[5231.5,3799.5],"variant":"red_fox"},
-		{"name":"Prowl27_19b","creature":"fox","count":1,"at":[5274.5,3708.5],"variant":"black_fox"}
+		{"name":"Prowl27_19a","creature":"boar","count":1,"at":[5231.5,3799.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl27_19b","creature":"lynx","count":1,"at":[5274.5,3708.5],"variant":"wood_lynx: 1, shade_lynx: 2"}
 	],
 	"residents": [],
 	"regions": [],

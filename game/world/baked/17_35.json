@@ -427,8 +427,8 @@
 	"dens": [
 		{"name":"Heath17_35a","creature":"mossback","count":1,"at":[3289.5,6887.5],"variant":"lichen_mossback"},
 		{"name":"Heath17_35g","creature":"wolf","count":4,"at":[3438.5,6848.5],"variant":"grey_wolf: 2, black_wolf: 1"},
-		{"name":"Prowl17_35a","creature":"hound","count":2,"at":[3388.5,6769.5],"variant":"ash_hound"},
-		{"name":"Prowl17_35b","creature":"beetle","count":3,"at":[3361.5,6842.5],"variant":"rust_beetle: 2, midnight_beetle: 1"}
+		{"name":"Prowl17_35a","creature":"stoat","count":4,"at":[3388.5,6769.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
+		{"name":"Prowl17_35b","creature":"gulon","count":1,"at":[3361.5,6842.5],"variant":"gulon: 2, hoary_gulon: 1"}
 	],
 	"residents": [],
 	"regions": [],

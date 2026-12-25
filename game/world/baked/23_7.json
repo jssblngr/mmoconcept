@@ -414,7 +414,8 @@
 	"dens": [
 		{"name":"Marsh23_7a","creature":"wisp","count":3,"at":[4472.5,1457.5],"variant":"marsh_wisp"},
 		{"name":"Shore23_7p","creature":"heron","count":1,"at":[4589.5,1464.5],"variant":"grey_heron"},
-		{"name":"Prowl23_7a","creature":"newt","count":2,"at":[4509.5,1402.5],"variant":"spotted_newt: 3, red_newt: 1"}
+		{"name":"Prowl23_7a","creature":"newt","count":2,"at":[4509.5,1402.5],"variant":"spotted_newt: 3, red_newt: 1"},
+		{"name":"Prowl23_7b","creature":"toad","count":4,"at":[4521.5,1509.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"}
 	],
 	"residents": [],
 	"regions": [],

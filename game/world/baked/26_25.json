@@ -414,9 +414,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow26_25a","creature":"boar","count":3,"at":[5085.5,4907.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl26_25a","creature":"lynx","count":1,"at":[5049.5,4849.5],"variant":"wood_lynx"},
-		{"name":"Prowl26_25b","creature":"deer","count":4,"at":[5100.5,4807.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl26_25c","creature":"hound","count":2,"at":[5015.5,4967.5],"variant":"gloam_hound: 1, holt_hound: 1"}
+		{"name":"Prowl26_25a","creature":"boar","count":3,"at":[5049.5,4849.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl26_25b","creature":"beetle","count":1,"at":[5100.5,4807.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl26_25c","creature":"bristleback","count":2,"at":[5015.5,4967.5],"variant":"pale_bristleback: 1, black_bristleback: 1, moss_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

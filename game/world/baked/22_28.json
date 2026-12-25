@@ -351,10 +351,10 @@
 	"dens": [
 		{"name":"Meadow22_28a","creature":"deer","count":5,"at":[4230.5,5509.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow22_28d","creature":"fox","count":1,"at":[4368.5,5559.5],"variant":"red_fox"},
-		{"name":"Prowl22_28a","creature":"bristleback","count":1,"at":[4287.5,5444.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl22_28b","creature":"hound","count":2,"at":[4290.5,5556.5],"variant":"holt_hound"},
-		{"name":"Prowl22_28c","creature":"hound","count":1,"at":[4382.5,5492.5],"variant":"surf_hound"},
-		{"name":"Prowl22_28d","creature":"wolf","count":3,"at":[4349.5,5421.5],"variant":"grey_wolf"}
+		{"name":"Prowl22_28a","creature":"hound","count":2,"at":[4287.5,5444.5],"variant":"holt_hound"},
+		{"name":"Prowl22_28b","creature":"wolf","count":3,"at":[4290.5,5556.5],"variant":"grey_wolf"},
+		{"name":"Prowl22_28c","creature":"beetle","count":2,"at":[4382.5,5492.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl22_28d","creature":"bristleback","count":1,"at":[4349.5,5421.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

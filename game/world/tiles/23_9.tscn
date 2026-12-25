@@ -94,7 +94,7 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 2.00
 region = "tamarak"
 
 [node name="Prowl23_9a" type="Node3D" parent="Markers" unique_id=353024195 instance=ExtResource("prowl_den")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 58.50, 0.00, -157.50)
-creature = "moose"
-variant = "cow_moose: 2, bull_moose: 1"
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 77.50, 0.00, -137.50)
+creature = "heron"
+variant = "grey_heron"
 count = 1

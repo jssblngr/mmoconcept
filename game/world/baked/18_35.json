@@ -401,11 +401,11 @@
 	"groups": [1,1,5,1,1,1,5,1,1,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Felled18_35a","creature":"hare","count":4,"at":[3556.5,6802.5],"variant":"field_hare"},
-		{"name":"Prowl18_35a","creature":"gulon","count":1,"at":[3642.5,6753.5],"variant":"gulon"},
-		{"name":"Prowl18_35b","creature":"boar","count":1,"at":[3480.5,6750.5],"variant":"sow: 2, red_boar: 2, tusker: 1"},
-		{"name":"Prowl18_35c","creature":"hound","count":2,"at":[3512.5,6884.5],"variant":"ash_hound: 2, holt_hound: 1"},
-		{"name":"Prowl18_35d","creature":"strider","count":1,"at":[3550.5,6735.5],"variant":"grey_strider"},
-		{"name":"Prowl18_35e","creature":"fox","count":1,"at":[3602.5,6850.5],"variant":"red_fox: 3, black_fox: 1"}
+		{"name":"Prowl18_35a","creature":"hound","count":2,"at":[3642.5,6753.5],"variant":"ash_hound: 2, holt_hound: 1"},
+		{"name":"Prowl18_35b","creature":"hound","count":3,"at":[3480.5,6750.5],"variant":"ash_hound: 2, holt_hound: 1"},
+		{"name":"Prowl18_35c","creature":"beetle","count":2,"at":[3512.5,6884.5],"variant":"horned_beetle: 1, rust_beetle: 2"},
+		{"name":"Prowl18_35d","creature":"grouse","count":3,"at":[3550.5,6735.5],"variant":"wood_grouse"},
+		{"name":"Prowl18_35e","creature":"hound","count":3,"at":[3602.5,6850.5],"variant":"ash_hound: 2, holt_hound: 1"}
 	],
 	"residents": [],
 	"regions": [],

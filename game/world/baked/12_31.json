@@ -352,11 +352,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow12_31d","creature":"hound","count":2,"at":[2475.5,5982.5],"variant":"surf_hound"},
-		{"name":"Prowl12_31a","creature":"beetle","count":2,"at":[2390.5,6057.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
-		{"name":"Prowl12_31b","creature":"lynx","count":1,"at":[2453.5,6089.5],"variant":"wood_lynx"},
-		{"name":"Prowl12_31c","creature":"grouse","count":4,"at":[2388.5,5981.5],"variant":"meadow_grouse"},
-		{"name":"Prowl12_31d","creature":"strider","count":1,"at":[2320.5,6114.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
-		{"name":"Prowl12_31e","creature":"boar","count":1,"at":[2321.5,5978.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
+		{"name":"Prowl12_31a","creature":"hare","count":3,"at":[2390.5,6057.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl12_31b","creature":"hound","count":2,"at":[2453.5,6089.5],"variant":"surf_hound"},
+		{"name":"Prowl12_31c","creature":"grouse","count":5,"at":[2388.5,5981.5],"variant":"meadow_grouse"},
+		{"name":"Prowl12_31d","creature":"hound","count":2,"at":[2320.5,6114.5],"variant":"surf_hound"},
+		{"name":"Prowl12_31e","creature":"deer","count":3,"at":[2321.5,5978.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

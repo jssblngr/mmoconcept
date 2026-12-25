@@ -403,7 +403,7 @@
 		{"name":"NorthLane765","creature":"stoat","count":3,"at":[1743.5,4666.5],"variant":"dusk_stoat"},
 		{"name":"NorthLane920","creature":"bristleback","count":2,"at":[1849.5,4780.5],"variant":"pale_bristleback"},
 		{"name":"NorthOrchard575","creature":"stoat","count":3,"at":[1898.5,4668.5],"variant":"dusk_stoat"},
-		{"name":"Prowl9_24a","creature":"fox","count":1,"at":[1822.5,4643.5],"variant":"red_fox"},
+		{"name":"Prowl9_24a","creature":"hound","count":2,"at":[1822.5,4643.5],"variant":"holt_hound"},
 		{"name":"Prowl9_24b","creature":"bristleback","count":1,"at":[1764.5,4738.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"}
 	],
 	"residents": [],

@@ -319,7 +319,7 @@
 	"groups": [1,1,1,1,5,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Beach4_16b","creature":"gull","count":3,"at":[887.5,3093.5],"variant":"herring_gull"},
-		{"name":"Prowl4_16a","creature":"crab","count":1,"at":[897.5,3175.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"}
+		{"name":"Prowl4_16a","creature":"crab","count":2,"at":[897.5,3175.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"}
 	],
 	"residents": [],
 	"regions": [],

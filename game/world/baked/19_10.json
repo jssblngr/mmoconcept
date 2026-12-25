@@ -380,9 +380,9 @@
 	"dens": [
 		{"name":"Meadow19_10a","creature":"deer","count":5,"at":[3714.5,2002.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Broad19_10c","creature":"bear","count":1,"at":[3810.5,2102.5],"variant":"brown_bear"},
-		{"name":"Prowl19_10a","creature":"stoat","count":3,"at":[3712.5,2101.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl19_10b","creature":"beetle","count":1,"at":[3802.5,2010.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
-		{"name":"Prowl19_10c","creature":"bristleback","count":1,"at":[3655.5,1926.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"}
+		{"name":"Prowl19_10a","creature":"bristleback","count":1,"at":[3712.5,2101.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl19_10b","creature":"toad","count":4,"at":[3814.5,1986.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"},
+		{"name":"Prowl19_10c","creature":"beetle","count":2,"at":[3655.5,1926.5],"variant":"horned_beetle: 3, midnight_beetle: 1"}
 	],
 	"residents": [],
 	"regions": [],

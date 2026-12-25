@@ -24,18 +24,18 @@ count = 6
 
 [node name="Prowl13_37a" type="Node3D" parent="Markers" unique_id=1945446443 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 132.50, 43.06, -73.50)
-creature = "hound"
-variant = "surf_hound"
+creature = "boar"
+variant = "sow: 2, tusker: 1"
 count = 2
 
 [node name="Prowl13_37b" type="Node3D" parent="Markers" unique_id=184131731 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 36.50, 33.88, -90.50)
-creature = "hare"
-variant = "white_hare: 2, jack_hare: 1"
-count = 3
+creature = "bristleback"
+variant = "rust_bristleback: 3, black_bristleback: 1"
+count = 2
 
 [node name="Prowl13_37c" type="Node3D" parent="Markers" unique_id=1864118188 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 19.50, 26.91, -167.50)
-creature = "strider"
-variant = "grey_strider: 1, crested_strider: 1, white_strider: 2"
-count = 2
+creature = "beetle"
+variant = "rust_beetle: 2, midnight_beetle: 1"
+count = 3

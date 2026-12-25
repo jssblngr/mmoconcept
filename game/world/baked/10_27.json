@@ -359,9 +359,9 @@
 		{"name":"Meadow10_27a","creature":"hare","count":4,"at":[2032.5,5369.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow10_27d","creature":"grouse","count":4,"at":[1963.5,5335.5],"variant":"meadow_grouse"},
 		{"name":"Meadow10_27t","creature":"grouse","count":4,"at":[1956.5,5250.5],"variant":"meadow_grouse"},
-		{"name":"Prowl10_27a","creature":"stoat","count":2,"at":[2095.5,5313.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl10_27b","creature":"bristleback","count":2,"at":[2085.5,5246.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl10_27c","creature":"bristleback","count":1,"at":[2010.5,5212.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
+		{"name":"Prowl10_27a","creature":"deer","count":4,"at":[2095.5,5313.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl10_27b","creature":"strider","count":2,"at":[2085.5,5246.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl10_27c","creature":"hound","count":2,"at":[2010.5,5212.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

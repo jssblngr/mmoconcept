@@ -370,9 +370,9 @@
 	"dens": [
 		{"name":"Meadow20_11a","creature":"strider","count":2,"at":[3993.5,2171.5],"variant":"grey_strider: 2, crested_strider: 1"},
 		{"name":"Meadow20_11r","creature":"stoat","count":2,"at":[4013.5,2289.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl20_11a","creature":"strider","count":1,"at":[3902.5,2269.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
-		{"name":"Prowl20_11b","creature":"hound","count":2,"at":[3898.5,2144.5],"variant":"holt_hound"},
-		{"name":"Prowl20_11c","creature":"beetle","count":1,"at":[3924.5,2206.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
+		{"name":"Prowl20_11a","creature":"bristleback","count":2,"at":[3902.5,2269.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl20_11b","creature":"fox","count":1,"at":[3898.5,2144.5],"variant":"red_fox"},
+		{"name":"Prowl20_11c","creature":"bristleback","count":1,"at":[3924.5,2206.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

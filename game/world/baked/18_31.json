@@ -817,9 +817,9 @@
 	"dens": [
 		{"name":"Spruce18_31a","creature":"deer","count":4,"at":[3505.5,6013.5],"variant":"stag: 2, doe: 3"},
 		{"name":"Broad18_31g","creature":"deer","count":6,"at":[3624.5,6075.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl18_31a","creature":"wolf","count":5,"at":[3556.5,6123.5],"variant":"grey_wolf: 3, black_wolf: 1"},
-		{"name":"Prowl18_31b","creature":"gulon","count":1,"at":[3596.5,5982.5],"variant":"gulon: 3, hoary_gulon: 1"},
-		{"name":"Prowl18_31c","creature":"strider","count":2,"at":[3482.5,6137.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl18_31a","creature":"grouse","count":3,"at":[3556.5,6123.5],"variant":"wood_grouse"},
+		{"name":"Prowl18_31b","creature":"hound","count":3,"at":[3596.5,5982.5],"variant":"gloam_hound: 1, holt_hound: 1"},
+		{"name":"Prowl18_31c","creature":"stoat","count":3,"at":[3482.5,6137.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

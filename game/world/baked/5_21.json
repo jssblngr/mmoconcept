@@ -424,8 +424,8 @@
 	"groups": [5,1,1,1,1,1,1,1,1,1,1,1,1,5,1,1,5,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Broad5_21b","creature":"fox","count":1,"at":[1013.5,4209.5],"variant":"red_fox"},
-		{"name":"Prowl5_21a","creature":"bristleback","count":1,"at":[1076.5,4167.5],"variant":"bristleback: 4, rust_bristleback: 1"},
-		{"name":"Prowl5_21b","creature":"piper","count":5,"at":[1117.5,4113.5],"variant":"shore_piper"}
+		{"name":"Prowl5_21a","creature":"crab","count":1,"at":[1045.5,4142.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 1"},
+		{"name":"Prowl5_21b","creature":"crab","count":3,"at":[1117.5,4113.5],"variant":"shingle_crab"}
 	],
 	"residents": [],
 	"regions": [],

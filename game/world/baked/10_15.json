@@ -344,7 +344,8 @@
 	"dens": [
 		{"name":"Wild10_15","creature":"hound","count":2,"at":[2027.0,3005.0],"variant":"holt_hound"},
 		{"name":"Marsh10_15b","creature":"heron","count":1,"at":[2002.5,2927.5],"variant":"grey_heron"},
-		{"name":"Prowl10_15a","creature":"toad","count":2,"at":[1934.5,3046.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"}
+		{"name":"Prowl10_15a","creature":"deer","count":1,"at":[1934.5,3046.5],"variant":"doe: 3, stag: 1"},
+		{"name":"Prowl10_15b","creature":"toad","count":4,"at":[2074.5,3066.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"}
 	],
 	"residents": [],
 	"regions": [],

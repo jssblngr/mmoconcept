@@ -731,10 +731,10 @@
 	"dens": [
 		{"name":"Meadow18_32a","creature":"hare","count":4,"at":[3465.5,6225.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow18_32b","creature":"strider","count":2,"at":[3528.5,6318.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl18_32a","creature":"hound","count":3,"at":[3547.5,6201.5],"variant":"holt_hound"},
-		{"name":"Prowl18_32b","creature":"grouse","count":3,"at":[3633.5,6168.5],"variant":"wood_grouse"},
-		{"name":"Prowl18_32c","creature":"bristleback","count":2,"at":[3607.5,6325.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl18_32d","creature":"fox","count":1,"at":[3612.5,6252.5],"variant":"red_fox: 5, black_fox: 1"}
+		{"name":"Prowl18_32a","creature":"strider","count":2,"at":[3547.5,6201.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl18_32b","creature":"boar","count":2,"at":[3633.5,6168.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl18_32c","creature":"bristleback","count":1,"at":[3607.5,6325.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl18_32d","creature":"beetle","count":1,"at":[3612.5,6252.5],"variant":"horned_beetle: 3, midnight_beetle: 1"}
 	],
 	"residents": [],
 	"regions": [],

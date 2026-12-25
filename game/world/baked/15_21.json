@@ -502,11 +502,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow15_21a","creature":"deer","count":3,"at":[2889.5,4122.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl15_21a","creature":"stoat","count":2,"at":[3007.5,4193.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
-		{"name":"Prowl15_21b","creature":"hound","count":3,"at":[2995.5,4119.5],"variant":"holt_hound"},
-		{"name":"Prowl15_21c","creature":"deer","count":5,"at":[2891.5,4055.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl15_21d","creature":"strider","count":1,"at":[2938.5,4182.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 2"},
-		{"name":"Prowl15_21e","creature":"hare","count":3,"at":[3012.5,4038.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Prowl15_21a","creature":"gulon","count":1,"at":[3007.5,4193.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl15_21b","creature":"stoat","count":4,"at":[2995.5,4119.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl15_21c","creature":"bristleback","count":1,"at":[2929.5,4054.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl15_21d","creature":"beetle","count":1,"at":[2938.5,4182.5],"variant":"rust_beetle: 2, midnight_beetle: 1"},
+		{"name":"Prowl15_21e","creature":"beetle","count":1,"at":[3012.5,4038.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

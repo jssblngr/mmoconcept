@@ -316,6 +316,9 @@ func places():
 	# Every eleventh is plenty, and reads the map in minutes no longer.
 	for i in range(0,e.actors.size(),11):
 		var s = e.actors[i]
+		# A heron may stand in the marsh itself, which is wet enough without open water.
+		if s.definition.kind=="heron" and s.origin.get_slice("/",1).begins_with("Marsh"):
+			continue
 		if s.definition.kind in ["seal","piper","gull","heron"] and not near_water(s.marker,44 if s.definition.kind!="heron" else 90):
 			stray[s.definition.kind] = s.marker
 	check(stray.is_empty(),"shore animals live by water %s" % [stray])

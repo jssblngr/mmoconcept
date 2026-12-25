@@ -321,7 +321,7 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Shore26_29b","creature":"piper","count":4,"at":[5109.5,5610.5],"variant":"shore_piper"},
-		{"name":"Prowl26_29a","creature":"hound","count":2,"at":[5129.5,5680.5],"variant":"surf_hound"}
+		{"name":"Prowl26_29a","creature":"crab","count":2,"at":[5129.5,5680.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"}
 	],
 	"residents": [],
 	"regions": [],

@@ -38,4 +38,4 @@ count = 1
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 66.50, 16.41, -83.50)
 creature = "hound"
 variant = "gloam_hound: 1, holt_hound: 1"
-count = 3
+count = 2

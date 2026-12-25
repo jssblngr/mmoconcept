@@ -331,7 +331,7 @@
 		{"name":"Wild8_28","creature":"hound","count":2,"at":[1566.0,5545.0],"variant":"gloam_hound"},
 		{"name":"Meadow8_28h","creature":"fox","count":1,"at":[1700.5,5560.5],"variant":"red_fox"},
 		{"name":"Meadow8_28v","creature":"deer","count":4,"at":[1580.5,5457.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl8_28a","creature":"bristleback","count":1,"at":[1637.5,5525.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
+		{"name":"Prowl8_28a","creature":"hound","count":2,"at":[1637.5,5525.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

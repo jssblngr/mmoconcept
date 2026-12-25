@@ -363,7 +363,7 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Shore23_8k","creature":"piper","count":5,"at":[4515.5,1668.5],"variant":"shore_piper"},
-		{"name":"Prowl23_8a","creature":"strider","count":2,"at":[4518.5,1550.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl23_8a","creature":"moose","count":1,"at":[4535.5,1588.5],"variant":"cow_moose: 2, bull_moose: 1"}
 	],
 	"residents": [],
 	"regions": [],

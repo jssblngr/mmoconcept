@@ -596,6 +596,6 @@ count = 1
 
 [node name="Prowl6_17b" type="Node3D" parent="Markers" unique_id=1704271198 instance=ExtResource("9_r9")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 20.50, 7.66, -41.50)
-creature = "boar"
-variant = "sow: 3, tusker: 1, red_boar: 1"
-count = 3
+creature = "hound"
+variant = "holt_hound"
+count = 2

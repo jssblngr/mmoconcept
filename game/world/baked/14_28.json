@@ -355,9 +355,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow14_28c","creature":"deer","count":3,"at":[2794.5,5519.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl14_28a","creature":"beetle","count":2,"at":[2763.5,5440.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
-		{"name":"Prowl14_28b","creature":"fox","count":1,"at":[2698.5,5533.5],"variant":"red_fox"},
-		{"name":"Prowl14_28c","creature":"beetle","count":2,"at":[2855.5,5493.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
+		{"name":"Prowl14_28a","creature":"strider","count":2,"at":[2741.5,5436.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl14_28b","creature":"hound","count":2,"at":[2698.5,5533.5],"variant":"surf_hound"},
+		{"name":"Prowl14_28c","creature":"fox","count":1,"at":[2825.5,5460.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

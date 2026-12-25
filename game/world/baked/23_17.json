@@ -352,10 +352,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow23_17b","creature":"hare","count":3,"at":[4518.5,3422.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl23_17a","creature":"beetle","count":2,"at":[4525.5,3324.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
-		{"name":"Prowl23_17b","creature":"stoat","count":4,"at":[4429.5,3316.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl23_17c","creature":"stoat","count":2,"at":[4594.5,3292.5],"variant":"reed_stoat: 2, dusk_stoat: 1"},
-		{"name":"Prowl23_17d","creature":"hound","count":2,"at":[4452.5,3389.5],"variant":"holt_hound"}
+		{"name":"Prowl23_17a","creature":"toad","count":3,"at":[4572.5,3352.5],"variant":"bog_toad: 2, red_toad: 1"},
+		{"name":"Prowl23_17b","creature":"deer","count":5,"at":[4511.5,3324.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl23_17c","creature":"boar","count":1,"at":[4429.5,3316.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl23_17d","creature":"beetle","count":2,"at":[4452.5,3389.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

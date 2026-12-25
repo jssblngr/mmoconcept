@@ -433,9 +433,9 @@
 	"dens": [
 		{"name":"Heath13_33a","creature":"wolf","count":4,"at":[2673.5,6427.5],"variant":"grey_wolf: 2, black_wolf: 1"},
 		{"name":"Heath13_33d","creature":"strider","count":2,"at":[2528.5,6407.5],"variant":"crested_strider"},
-		{"name":"Prowl13_33a","creature":"wolf","count":3,"at":[2630.5,6359.5],"variant":"grey_wolf: 1, white_wolf: 2"},
-		{"name":"Prowl13_33b","creature":"wolf","count":3,"at":[2629.5,6513.5],"variant":"grey_wolf: 1, white_wolf: 2"},
-		{"name":"Prowl13_33c","creature":"bristleback","count":2,"at":[2591.5,6430.5],"variant":"rust_bristleback: 3, black_bristleback: 1"}
+		{"name":"Prowl13_33a","creature":"stoat","count":3,"at":[2630.5,6359.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
+		{"name":"Prowl13_33b","creature":"hound","count":3,"at":[2629.5,6513.5],"variant":"ash_hound"},
+		{"name":"Prowl13_33c","creature":"bristleback","count":1,"at":[2591.5,6430.5],"variant":"rust_bristleback: 3, black_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

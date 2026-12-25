@@ -453,7 +453,7 @@
 	"dens": [
 		{"name":"SouthTide1850","creature":"mossback","count":1,"at":[1105.5,2294.5],"variant":"lichen_mossback"},
 		{"name":"SouthTide1980","creature":"hound","count":2,"at":[1072.5,2173.5],"variant":"surf_hound"},
-		{"name":"Prowl5_11a","creature":"hound","count":3,"at":[1134.5,2218.5],"variant":"holt_hound"}
+		{"name":"Prowl5_11a","creature":"stoat","count":3,"at":[1134.5,2218.5],"variant":"dusk_stoat"}
 	],
 	"residents": [],
 	"regions": [],

@@ -530,10 +530,10 @@
 	"dens": [
 		{"name":"Meadow18_21a","creature":"hare","count":3,"at":[3529.5,4131.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow18_21b","creature":"fox","count":1,"at":[3625.5,4217.5],"variant":"red_fox"},
-		{"name":"Prowl18_21a","creature":"hound","count":3,"at":[3506.5,4057.5],"variant":"holt_hound"},
-		{"name":"Prowl18_21b","creature":"deer","count":4,"at":[3602.5,4048.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl18_21c","creature":"bristleback","count":2,"at":[3470.5,4169.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl18_21d","creature":"bear","count":1,"at":[3601.5,4119.5],"variant":"brown_bear"}
+		{"name":"Prowl18_21a","creature":"beetle","count":1,"at":[3506.5,4057.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl18_21b","creature":"hound","count":3,"at":[3602.5,4048.5],"variant":"holt_hound"},
+		{"name":"Prowl18_21c","creature":"hound","count":2,"at":[3470.5,4169.5],"variant":"holt_hound"},
+		{"name":"Prowl18_21d","creature":"bristleback","count":1,"at":[3601.5,4119.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"}
 	],
 	"residents": [],
 	"regions": [],

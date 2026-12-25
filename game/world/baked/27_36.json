@@ -322,7 +322,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl27_36a","creature":"stoat","count":4,"at":[5227.5,7051.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl27_36a","creature":"hound","count":2,"at":[5227.5,7051.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

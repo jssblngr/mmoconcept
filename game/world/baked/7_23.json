@@ -589,8 +589,8 @@
 	"dens": [
 		{"name":"Wild7_23","creature":"hare","count":2,"at":[1438.0,4502.0],"variant":"field_hare"},
 		{"name":"Broad7_23v","creature":"grouse","count":3,"at":[1391.5,4562.5],"variant":"wood_grouse"},
-		{"name":"Prowl7_23a","creature":"rat","count":3,"at":[1431.5,4427.5],"variant":"barn_rat"},
-		{"name":"Prowl7_23b","creature":"stoat","count":3,"at":[1501.5,4444.5],"variant":"reed_stoat"}
+		{"name":"Prowl7_23a","creature":"rat","count":4,"at":[1431.5,4427.5],"variant":"barn_rat"},
+		{"name":"Prowl7_23b","creature":"newt","count":1,"at":[1501.5,4444.5],"variant":"pond_newt: 2, spotted_newt: 1"}
 	],
 	"residents": [],
 	"regions": [],

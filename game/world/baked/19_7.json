@@ -651,9 +651,10 @@
 	"dens": [
 		{"name":"Shore19_7b","creature":"piper","count":4,"at":[3763.5,1523.5],"variant":"shore_piper"},
 		{"name":"Broad19_7j","creature":"mossback","count":1,"at":[3761.5,1410.5],"variant":"mossback: 3, elder_mossback: 1"},
-		{"name":"Prowl19_7a","creature":"lynx","count":1,"at":[3683.5,1359.5],"variant":"wood_lynx: 3, shade_lynx: 1"},
-		{"name":"Prowl19_7b","creature":"deer","count":3,"at":[3830.5,1482.5],"variant":"doe: 3, stag: 1"},
-		{"name":"Prowl19_7c","creature":"hound","count":3,"at":[3709.5,1454.5],"variant":"holt_hound"}
+		{"name":"Prowl19_7a","creature":"toad","count":2,"at":[3805.5,1356.5],"variant":"bog_toad: 2, red_toad: 1"},
+		{"name":"Prowl19_7b","creature":"strider","count":1,"at":[3686.5,1480.5],"variant":"grey_strider: 1, white_strider: 1"},
+		{"name":"Prowl19_7c","creature":"stoat","count":3,"at":[3683.5,1359.5],"variant":"dusk_stoat"},
+		{"name":"Prowl19_7d","creature":"newt","count":2,"at":[3830.5,1482.5],"variant":"spotted_newt: 3, red_newt: 1"}
 	],
 	"residents": [],
 	"regions": [],

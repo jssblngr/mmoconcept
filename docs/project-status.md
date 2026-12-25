@@ -1,6 +1,45 @@
-# The Clearing · POC 0.71.0
+# The Clearing · POC 0.72.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.72 · Danger · 25 December
+
+**On the branch `claude/practical-sagan-gjeytf`, not yet on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.0`, protocol 62, archive 20 as before, tile check `376b2b5a2bfc`. **Host and players update together.** The creator asked for danger between the settlements, everywhere but on the road to Chum's Toll, and then for a review of what new players hunt and where. [Direction and choices](decisions.md#072--danger)
+
+![Lynx, gulon, beetles and newts](art/danger/kinds.jpg)
+
+- **Nearly twice the creatures:** 9,768 in 3,640 dens, where 5,172 lived in 1,732. Dens move about while nobody is near.
+- **They notice from further off, follow further, and run** a little quicker than a traveller, for a few seconds.
+- **Nine tempers,** drawn at random: some cut you off, some lie flat, some keep beside you, some call the rest.
+- **Four new kinds** (lynx, gulon, beetle, newt) **and eleven recolours** of old ones, each with a manner of its own.
+- **The country hardens in steps** with the walk from Pebblewick, and newcomers have twice as much to begin on. [Who hunts what, and where](hunting.md), with spoilers.
+- **The supply road stays quiet.**
+
+A fresh traveller who runs and never fights, measured in the server's own code with [crossings.gd](../game/tests/crossings.gd). Eight trips each now, three before. Every second one steers round whatever they can see.
+
+| Way | Dens that set upon them in 10 minutes, before | Now | Died on the way, before | Now | Longest quiet stretch, before | Now |
+| --- | ---: | ---: | --- | --- | ---: | ---: |
+| Cedarhearth by road | 5.1 | 9.7 | 3 of 3 | 8 of 8 | 486 s | 240 s |
+| Cedarhearth across country | 1.8 | 9.7 | 2 of 3 | 8 of 8 | 687 s | 463 s, once |
+| Tamarak by road | 6.0 | 11.0 | 3 of 3 | 8 of 8 | 343 s | 228 s |
+| Tamarak across country | 1.3 | 11.0 | none | 8 of 8 | 604 s | 267 s |
+| The North Wood | 0 | 11.4 | none | 6 of 8 | 213 s | 138 s |
+| The supply road, to the toll and on to the fort | | 0 | | none of 3 | | |
+
+Somebody careful and lucky can still have a quiet trip: one of the eight met only two dens on the way to Cedarhearth, and died to the second after nine minutes.
+
+**Mac playtest route (about 15 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. In GitHub Desktop choose the branch, pull, let the import finish and press **F5**. Press **F3** for the frame rate.
+2. With a new traveller, take the granary rats and a mill rat. Then walk west and north into the first fields, and along the shore. Is there enough to hunt that you can beat?
+3. Go on into North Farms until something is too much for you. Run. Did you get away, and did it feel like your own doing?
+4. Run for Cedarhearth by the north road without stopping. How far do you get?
+5. Do the same for ten minutes toward Chum's Toll. It should be dull.
+6. **F9** to the Southern Forest or the Blackspruce and walk about by day and by night. Look for a lynx beside you, something flat in the grass, a gulon that won't give up.
+7. Watch one creature for a while without going near.
+
+*To judge:* too much, or still too little? Can you tell the tempers apart? Does anything appear out of nothing? Is it fair to a newcomer who doesn't know? Is it as smooth as before?
+
+[How it works](technical-architecture.md#072--dens-that-move-and-tempers) · [Checks](playtesting.md#072--danger) · [Bestiary](bestiary.md#danger-since-072), with spoilers
 
 ## 0.71 · A light in the mist · 25 December
 

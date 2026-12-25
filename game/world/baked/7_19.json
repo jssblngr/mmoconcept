@@ -334,8 +334,8 @@
 	"dens": [
 		{"name":"SouthLane182","creature":"hare","count":2,"at":[1460.5,3718.5],"variant":"field_hare"},
 		{"name":"Meadow7_19j","creature":"deer","count":3,"at":[1386.5,3752.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl7_19a","creature":"beetle","count":1,"at":[1486.5,3654.5],"variant":"dor_beetle"},
-		{"name":"Prowl7_19b","creature":"beetle","count":1,"at":[1524.5,3757.5],"variant":"dor_beetle"},
+		{"name":"Prowl7_19a","creature":"newt","count":1,"at":[1486.5,3654.5],"variant":"pond_newt"},
+		{"name":"Prowl7_19b","creature":"stoat","count":1,"at":[1524.5,3757.5],"variant":"reed_stoat"},
 		{"name":"Prowl7_19c","creature":"stoat","count":1,"at":[1443.5,3786.5],"variant":"reed_stoat"}
 	],
 	"residents": [],

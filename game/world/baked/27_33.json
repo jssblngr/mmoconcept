@@ -436,9 +436,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow27_33f","creature":"hound","count":2,"at":[5270.5,6439.5],"variant":"surf_hound"},
-		{"name":"Prowl27_33a","creature":"beetle","count":2,"at":[5240.5,6509.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
-		{"name":"Prowl27_33b","creature":"lynx","count":1,"at":[5336.5,6437.5],"variant":"wood_lynx: 1, shade_lynx: 2"},
-		{"name":"Prowl27_33c","creature":"newt","count":2,"at":[5251.5,6370.5],"variant":"spotted_newt: 4, red_newt: 1"}
+		{"name":"Prowl27_33a","creature":"grouse","count":4,"at":[5336.5,6437.5],"variant":"wood_grouse"},
+		{"name":"Prowl27_33b","creature":"toad","count":2,"at":[5251.5,6370.5],"variant":"bog_toad: 2, red_toad: 1"},
+		{"name":"Prowl27_33c","creature":"strider","count":1,"at":[5240.5,6509.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

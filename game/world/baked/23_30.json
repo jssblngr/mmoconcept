@@ -394,11 +394,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Marsh23_30b","creature":"toad","count":4,"at":[4522.5,5833.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Prowl23_30a","creature":"deer","count":5,"at":[4428.5,5804.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl23_30b","creature":"beetle","count":1,"at":[4525.5,5942.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl23_30a","creature":"toad","count":4,"at":[4542.5,5934.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"},
+		{"name":"Prowl23_30b","creature":"grouse","count":6,"at":[4428.5,5804.5],"variant":"meadow_grouse"},
 		{"name":"Prowl23_30c","creature":"newt","count":3,"at":[4586.5,5783.5],"variant":"spotted_newt: 3, red_newt: 1"},
-		{"name":"Prowl23_30d","creature":"hare","count":3,"at":[4447.5,5924.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl23_30e","creature":"strider","count":2,"at":[4583.5,5860.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl23_30d","creature":"wolf","count":3,"at":[4447.5,5924.5],"variant":"grey_wolf"},
+		{"name":"Prowl23_30e","creature":"toad","count":2,"at":[4583.5,5860.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"}
 	],
 	"residents": [],
 	"regions": [],

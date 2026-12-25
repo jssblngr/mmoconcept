@@ -312,7 +312,9 @@
 		[3066.924,5370.663,0.725]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl15_27a","creature":"newt","count":4,"at":[2895.5,5218.5],"variant":"spotted_newt: 4, red_newt: 1"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

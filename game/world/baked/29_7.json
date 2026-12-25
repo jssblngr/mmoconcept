@@ -701,9 +701,9 @@
 		{"name":"Broad29_7a","creature":"boar","count":2,"at":[5737.5,1506.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Broad29_7b","creature":"deer","count":4,"at":[5611.5,1459.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Broad29_7i","creature":"boar","count":2,"at":[5735.5,1371.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl29_7a","creature":"hound","count":3,"at":[5673.5,1404.5],"variant":"holt_hound"},
-		{"name":"Prowl29_7b","creature":"hound","count":1,"at":[5603.5,1365.5],"variant":"surf_hound"},
-		{"name":"Prowl29_7c","creature":"bristleback","count":3,"at":[5664.5,1516.5],"variant":"pale_bristleback: 2, black_bristleback: 1, moss_bristleback: 2"}
+		{"name":"Prowl29_7a","creature":"boar","count":4,"at":[5673.5,1404.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl29_7b","creature":"strider","count":2,"at":[5603.5,1365.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl29_7c","creature":"wolf","count":4,"at":[5664.5,1516.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [],

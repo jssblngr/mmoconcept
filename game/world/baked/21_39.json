@@ -302,7 +302,7 @@
 	],
 	"groups": [1,1,1],
 	"dens": [
-		{"name":"Prowl21_39a","creature":"strider","count":1,"at":[4107.5,7499.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl21_39a","creature":"fox","count":1,"at":[4107.5,7499.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

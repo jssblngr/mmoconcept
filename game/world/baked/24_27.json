@@ -936,10 +936,10 @@
 	"dens": [
 		{"name":"Spruce24_27a","creature":"moose","count":2,"at":[4635.5,5216.5],"variant":"cow_moose: 2, bull_moose: 1"},
 		{"name":"Spruce24_27g","creature":"mossback","count":1,"at":[4729.5,5302.5],"variant":"lichen_mossback: 2, elder_mossback: 1"},
-		{"name":"Prowl24_27a","creature":"hound","count":3,"at":[4789.5,5233.5],"variant":"gloam_hound: 1, holt_hound: 1"},
-		{"name":"Prowl24_27b","creature":"stoat","count":2,"at":[4665.5,5322.5],"variant":"dusk_stoat: 2, white_stoat: 1"},
-		{"name":"Prowl24_27c","creature":"bristleback","count":1,"at":[4785.5,5356.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl24_27d","creature":"bristleback","count":2,"at":[4702.5,5237.5],"variant":"pale_bristleback: 1, black_bristleback: 1, moss_bristleback: 1"}
+		{"name":"Prowl24_27a","creature":"gulon","count":1,"at":[4789.5,5233.5],"variant":"gulon: 3, hoary_gulon: 1"},
+		{"name":"Prowl24_27b","creature":"moose","count":1,"at":[4665.5,5322.5],"variant":"cow_moose: 2, bull_moose: 1"},
+		{"name":"Prowl24_27c","creature":"fox","count":1,"at":[4785.5,5356.5],"variant":"red_fox"},
+		{"name":"Prowl24_27d","creature":"bristleback","count":1,"at":[4702.5,5237.5],"variant":"pale_bristleback: 1, black_bristleback: 1, moss_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

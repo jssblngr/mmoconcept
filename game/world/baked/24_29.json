@@ -391,9 +391,9 @@
 	"groups": [1,7,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Marsh24_29b","creature":"toad","count":2,"at":[4688.5,5703.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Prowl24_29a","creature":"bristleback","count":1,"at":[4640.5,5583.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl24_29a","creature":"grouse","count":6,"at":[4640.5,5583.5],"variant":"meadow_grouse"},
 		{"name":"Prowl24_29b","creature":"deer","count":3,"at":[4751.5,5604.5],"variant":"doe: 3, stag: 1"},
-		{"name":"Prowl24_29c","creature":"moose","count":2,"at":[4637.5,5659.5],"variant":"cow_moose: 2, bull_moose: 1"},
+		{"name":"Prowl24_29c","creature":"newt","count":4,"at":[4637.5,5659.5],"variant":"spotted_newt: 3, red_newt: 1"},
 		{"name":"Prowl24_29d","creature":"toad","count":2,"at":[4791.5,5672.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"}
 	],
 	"residents": [],

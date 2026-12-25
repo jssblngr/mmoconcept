@@ -32,4 +32,4 @@ count = 1
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 161.50, 16.24, -151.50)
 creature = "bristleback"
 variant = "bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"
-count = 2
+count = 1

@@ -346,9 +346,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow21_16a","creature":"grouse","count":5,"at":[4110.5,3209.5],"variant":"meadow_grouse"},
-		{"name":"Prowl21_16a","creature":"stoat","count":2,"at":[4193.5,3127.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl21_16b","creature":"bristleback","count":1,"at":[4213.5,3221.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl21_16c","creature":"beetle","count":2,"at":[4095.5,3102.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
+		{"name":"Prowl21_16a","creature":"strider","count":2,"at":[4193.5,3127.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl21_16b","creature":"hound","count":2,"at":[4213.5,3221.5],"variant":"holt_hound"},
+		{"name":"Prowl21_16c","creature":"stoat","count":3,"at":[4095.5,3102.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

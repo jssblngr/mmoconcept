@@ -103,7 +103,8 @@ func natures():
 		if not form.has("nature"):
 			continue
 		hunters += 1
-		check(form.nature.steady.often>0,"some %s are only themselves" % form.id)
+		# Lynx, gulons and some recolours always have a manner of their own.
+		check(form.nature.has("steady") or form.nature.size()>1,"no two %s need be alike" % form.id)
 		for name in form.nature:
 			var k: Dictionary = Temper.of(form,name)
 			for key in Content.NOTICING:
@@ -111,7 +112,9 @@ func natures():
 			check(k.id==form.id and k.damage==form.damage and k.health==form.health and k.xp==form.xp,"a %s %s bites, lasts and teaches as any other" % [name,form.id])
 			check(is_same(Temper.of(form,name),k),"and is made once")
 		if form.has("run_speed"):
-			check(form.run_speed>RUN and form.run_speed<8.6,"a %s runs a little faster than you (%.1f)" % [form.id,form.run_speed])
+			# Small newts are slow on land. The least a newcomer can do is outrun one.
+			var slow: bool = form.id in ["pond_newt","spotted_newt"]
+			check((form.run_speed<RUN)==slow and form.run_speed<8.6,"a %s runs a little faster than you (%.1f)" % [form.id,form.run_speed])
 	check(hunters>=15,"most of what bites has a temper (%d)" % hunters)
 	for name in told.tempers:
 		check(Encounter.FORMS.values().any(func(f): return f.get("nature",{}).has(name)),"somebody is %s" % name)
@@ -200,6 +203,10 @@ func same_again():
 	var few: Array = range(0,a.actors.size(),211)
 	motion.point = Vector2(-9000,-9000)
 	for i in few:
+		# A den only moves over land that has been read, as it is around a traveller.
+		for x in [-64,0,64]:
+			for y in [-64,0,64]:
+				motion.ensure_at(a.actors[i].marker+Vector2(x,y))
 		for e in [a,b,c]:
 			e.settle(e.actors[i])
 		same = same and a.actors[i].point==b.actors[i].point and a.actors[i].definition==b.actors[i].definition

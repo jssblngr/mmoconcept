@@ -40,19 +40,7 @@ variant = "field_hare: 4, jack_hare: 1"
 count = 3
 
 [node name="Prowl18_19a" type="Node3D" parent="Markers" unique_id=111964152 instance=ExtResource("5_r5")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 80.50, 12.21, -162.50)
-creature = "hare"
-variant = "field_hare: 4, jack_hare: 1"
-count = 4
-
-[node name="Prowl18_19b" type="Node3D" parent="Markers" unique_id=345552084 instance=ExtResource("5_r5")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 62.50, 11.77, -34.50)
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 72.50, 12.15, -59.50)
 creature = "deer"
 variant = "doe: 5, stag: 1"
-count = 6
-
-[node name="Prowl18_19c" type="Node3D" parent="Markers" unique_id=1448512868 instance=ExtResource("5_r5")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 99.50, 12.72, -92.50)
-creature = "grouse"
-variant = "meadow_grouse"
-count = 6
+count = 4

@@ -1029,7 +1029,7 @@
 	"dens": [
 		{"name":"Spruce28_34a","creature":"hound","count":3,"at":[5529.5,6581.5],"variant":"gloam_hound"},
 		{"name":"Meadow28_34c","creature":"fox","count":1,"at":[5421.5,6635.5],"variant":"red_fox"},
-		{"name":"Prowl28_34a","creature":"newt","count":3,"at":[5470.5,6682.5],"variant":"spotted_newt: 4, red_newt: 1"}
+		{"name":"Prowl28_34a","creature":"crab","count":3,"at":[5470.5,6682.5],"variant":"shingle_crab: 2, cove_crab: 1, blue_crab: 1"}
 	],
 	"residents": [],
 	"regions": [],

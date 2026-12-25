@@ -24,6 +24,6 @@ count = 4
 
 [node name="Prowl27_35a" type="Node3D" parent="Markers" unique_id=292274642 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 41.50, 0.01, -117.50)
-creature = "toad"
-variant = "bog_toad: 2, red_toad: 1"
-count = 2
+creature = "heron"
+variant = "grey_heron"
+count = 1

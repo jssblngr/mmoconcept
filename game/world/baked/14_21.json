@@ -368,9 +368,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow14_21b","creature":"deer","count":3,"at":[2784.5,4064.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl14_21a","creature":"stoat","count":4,"at":[2726.5,4200.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl14_21b","creature":"stoat","count":4,"at":[2830.5,4174.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl14_21c","creature":"grouse","count":6,"at":[2712.5,4106.5],"variant":"meadow_grouse"}
+		{"name":"Prowl14_21a","creature":"hound","count":3,"at":[2726.5,4200.5],"variant":"holt_hound"},
+		{"name":"Prowl14_21b","creature":"hare","count":4,"at":[2830.5,4174.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl14_21c","creature":"stoat","count":3,"at":[2712.5,4106.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

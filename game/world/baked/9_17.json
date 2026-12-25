@@ -423,7 +423,7 @@
 		{"name":"SouthOrchard340","creature":"stoat","count":3,"at":[1846.5,3352.5],"variant":"dusk_stoat"},
 		{"name":"Broad9_17e","creature":"grouse","count":3,"at":[1908.5,3407.5],"variant":"wood_grouse"},
 		{"name":"Meadow9_17i","creature":"hare","count":3,"at":[1776.5,3409.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl9_17a","creature":"stoat","count":3,"at":[1842.5,3418.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl9_17a","creature":"hound","count":1,"at":[1842.5,3418.5],"variant":"holt_hound"},
 		{"name":"Prowl9_17b","creature":"boar","count":1,"at":[1874.5,3280.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],

@@ -347,8 +347,8 @@
 		{"name":"SouthTide1570","creature":"bristleback","count":2,"at":[980.5,2542.5],"variant":"black_bristleback"},
 		{"name":"Wild5_13","creature":"bristleback","count":2,"at":[1079.0,2637.0],"variant":"black_bristleback"},
 		{"name":"Meadow5_13d","creature":"hare","count":3,"at":[1120.5,2560.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl5_13a","creature":"strider","count":1,"at":[1021.5,2604.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
-		{"name":"Prowl5_13b","creature":"stoat","count":2,"at":[1057.5,2503.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl5_13a","creature":"boar","count":1,"at":[1021.5,2604.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl5_13b","creature":"bristleback","count":1,"at":[1057.5,2503.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -662,7 +662,7 @@
 		{"name":"Meadow9_11a","creature":"deer","count":6,"at":[1852.5,2295.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Broad9_11b","creature":"deer","count":3,"at":[1876.5,2139.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Broad9_11i","creature":"deer","count":3,"at":[1777.5,2220.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl9_11a","creature":"bear","count":1,"at":[1855.5,2226.5],"variant":"brown_bear"}
+		{"name":"Prowl9_11a","creature":"stoat","count":2,"at":[1855.5,2226.5],"variant":"dusk_stoat"}
 	],
 	"residents": [],
 	"regions": [],

@@ -901,8 +901,8 @@
 		{"name":"Meadow21_37b","creature":"hare","count":4,"at":[4043.5,7272.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow21_37d","creature":"hare","count":4,"at":[4066.5,7120.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Broad21_37h","creature":"grouse","count":5,"at":[4183.5,7205.5],"variant":"wood_grouse"},
-		{"name":"Prowl21_37a","creature":"hound","count":2,"at":[4079.5,7202.5],"variant":"holt_hound"},
-		{"name":"Prowl21_37b","creature":"beetle","count":1,"at":[4175.5,7125.5],"variant":"horned_beetle: 3, midnight_beetle: 1"}
+		{"name":"Prowl21_37a","creature":"bristleback","count":3,"at":[4079.5,7202.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
+		{"name":"Prowl21_37b","creature":"hound","count":3,"at":[4175.5,7125.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

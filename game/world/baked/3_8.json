@@ -298,7 +298,7 @@
 	"circles": [],
 	"groups": [],
 	"dens": [
-		{"name":"Prowl3_8a","creature":"fox","count":1,"at":[751.5,1699.5],"variant":"red_fox"}
+		{"name":"Prowl3_8a","creature":"crab","count":4,"at":[752.5,1686.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"}
 	],
 	"residents": [],
 	"regions": [],

@@ -419,10 +419,10 @@
 	"dens": [
 		{"name":"Meadow15_23a","creature":"deer","count":6,"at":[2945.5,4596.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Heath15_23m","creature":"strider","count":1,"at":[2921.5,4464.5],"variant":"crested_strider"},
-		{"name":"Prowl15_23a","creature":"hound","count":2,"at":[2986.5,4436.5],"variant":"ash_hound"},
-		{"name":"Prowl15_23b","creature":"stoat","count":3,"at":[3050.5,4476.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
-		{"name":"Prowl15_23c","creature":"bristleback","count":2,"at":[2924.5,4531.5],"variant":"rust_bristleback: 3, black_bristleback: 1"},
-		{"name":"Prowl15_23d","creature":"grouse","count":5,"at":[3042.5,4551.5],"variant":"moor_grouse"}
+		{"name":"Prowl15_23a","creature":"gulon","count":1,"at":[2986.5,4436.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl15_23b","creature":"gulon","count":1,"at":[3050.5,4476.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl15_23c","creature":"marmot","count":4,"at":[2924.5,4531.5],"variant":"moor_marmot"},
+		{"name":"Prowl15_23d","creature":"hare","count":3,"at":[3042.5,4551.5],"variant":"white_hare: 2, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

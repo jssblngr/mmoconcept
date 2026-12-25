@@ -1002,8 +1002,8 @@
 	"dens": [
 		{"name":"Spruce26_37m","creature":"bristleback","count":3,"at":[5066.5,7241.5],"variant":"black_bristleback"},
 		{"name":"Prowl26_37a","creature":"gulon","count":1,"at":[5116.5,7157.5],"variant":"gulon: 3, hoary_gulon: 1"},
-		{"name":"Prowl26_37b","creature":"deer","count":4,"at":[5023.5,7146.5],"variant":"stag: 2, doe: 3"},
-		{"name":"Prowl26_37c","creature":"stoat","count":3,"at":[5133.5,7283.5],"variant":"dusk_stoat: 2, white_stoat: 1"}
+		{"name":"Prowl26_37b","creature":"bear","count":1,"at":[5023.5,7146.5],"variant":"brown_bear: 2, old_bear: 1"},
+		{"name":"Prowl26_37c","creature":"fox","count":1,"at":[5133.5,7283.5],"variant":"black_fox"}
 	],
 	"residents": [],
 	"regions": [],

@@ -557,7 +557,7 @@
 		{"name":"Broad11_22c","creature":"grouse","count":5,"at":[2137.5,4324.5],"variant":"wood_grouse"},
 		{"name":"Broad11_22i","creature":"deer","count":6,"at":[2204.5,4400.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Broad11_22z","creature":"fox","count":1,"at":[2134.5,4237.5],"variant":"red_fox"},
-		{"name":"Prowl11_22a","creature":"lynx","count":1,"at":[2127.5,4391.5],"variant":"wood_lynx: 3, shade_lynx: 1"}
+		{"name":"Prowl11_22a","creature":"fox","count":1,"at":[2127.5,4391.5],"variant":"red_fox: 5, black_fox: 1"}
 	],
 	"residents": [],
 	"regions": [],

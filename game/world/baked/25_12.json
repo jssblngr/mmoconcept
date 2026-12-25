@@ -354,9 +354,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow25_12c","creature":"grouse","count":4,"at":[4883.5,2418.5],"variant":"meadow_grouse"},
-		{"name":"Prowl25_12a","creature":"strider","count":1,"at":[4851.5,2350.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
-		{"name":"Prowl25_12b","creature":"boar","count":3,"at":[4927.5,2484.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
-		{"name":"Prowl25_12c","creature":"hare","count":4,"at":[4812.5,2461.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Prowl25_12a","creature":"strider","count":2,"at":[4873.5,2335.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl25_12b","creature":"bristleback","count":2,"at":[4812.5,2461.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

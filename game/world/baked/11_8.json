@@ -866,7 +866,8 @@
 	"dens": [
 		{"name":"Broad11_8b","creature":"bristleback","count":2,"at":[2219.5,1610.5],"variant":"pale_bristleback: 2, black_bristleback: 1"},
 		{"name":"Prowl11_8a","creature":"hare","count":4,"at":[2286.5,1631.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl11_8b","creature":"hound","count":3,"at":[2146.5,1602.5],"variant":"holt_hound"}
+		{"name":"Prowl11_8b","creature":"bear","count":1,"at":[2146.5,1602.5],"variant":"brown_bear"},
+		{"name":"Prowl11_8c","creature":"grouse","count":5,"at":[2198.5,1685.5],"variant":"wood_grouse"}
 	],
 	"residents": [
 		{"name":"Wynn","resident":"collier","at":[2258.0,1677.0]}

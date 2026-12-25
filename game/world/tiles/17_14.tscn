@@ -30,12 +30,12 @@ count = 1
 
 [node name="Prowl17_14b" type="Node3D" parent="Markers" unique_id=1985948485 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 19.50, 13.00, -40.50)
-creature = "beetle"
-variant = "horned_beetle: 3, rust_beetle: 2"
-count = 2
+creature = "strider"
+variant = "grey_strider: 3, crested_strider: 1, white_strider: 1"
+count = 1
 
 [node name="Prowl17_14c" type="Node3D" parent="Markers" unique_id=762826864 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 65.50, 16.14, -123.50)
-creature = "bristleback"
-variant = "bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"
-count = 1
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 4

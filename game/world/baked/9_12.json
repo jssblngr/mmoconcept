@@ -393,10 +393,10 @@
 	"dens": [
 		{"name":"Wild9_12","creature":"hound","count":2,"at":[1836.0,2436.0],"variant":"surf_hound"},
 		{"name":"Meadow9_12b","creature":"hare","count":3,"at":[1765.5,2413.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl9_12a","creature":"grouse","count":4,"at":[1764.5,2339.5],"variant":"meadow_grouse"},
-		{"name":"Prowl9_12b","creature":"beetle","count":1,"at":[1885.5,2490.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
-		{"name":"Prowl9_12c","creature":"wolf","count":4,"at":[1840.5,2369.5],"variant":"grey_wolf"},
-		{"name":"Prowl9_12d","creature":"strider","count":2,"at":[1904.5,2406.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl9_12a","creature":"stoat","count":3,"at":[1764.5,2339.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl9_12b","creature":"stoat","count":3,"at":[1885.5,2490.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl9_12c","creature":"hound","count":2,"at":[1840.5,2369.5],"variant":"surf_hound"},
+		{"name":"Prowl9_12d","creature":"grouse","count":4,"at":[1904.5,2406.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

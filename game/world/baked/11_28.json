@@ -306,7 +306,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl11_28a","creature":"strider","count":1,"at":[2251.5,5558.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl11_28a","creature":"beetle","count":1,"at":[2251.5,5558.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

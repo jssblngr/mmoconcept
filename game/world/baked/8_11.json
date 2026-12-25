@@ -710,8 +710,8 @@
 	"dens": [
 		{"name":"Wild8_11","creature":"hound","count":2,"at":[1601.0,2230.0],"variant":"surf_hound"},
 		{"name":"Broad8_11w","creature":"boar","count":2,"at":[1615.5,2146.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl8_11a","creature":"beetle","count":1,"at":[1671.5,2192.5],"variant":"horned_beetle: 3, midnight_beetle: 1"},
-		{"name":"Prowl8_11b","creature":"deer","count":3,"at":[1707.5,2260.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Prowl8_11a","creature":"bear","count":1,"at":[1671.5,2192.5],"variant":"brown_bear"},
+		{"name":"Prowl8_11b","creature":"beetle","count":2,"at":[1707.5,2260.5],"variant":"horned_beetle: 3, midnight_beetle: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -319,7 +319,7 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Shore23_21c","creature":"piper","count":5,"at":[4469.5,4100.5],"variant":"shore_piper"},
-		{"name":"Prowl23_21a","creature":"fox","count":1,"at":[4422.5,4048.5],"variant":"red_fox"}
+		{"name":"Prowl23_21a","creature":"hare","count":4,"at":[4422.5,4048.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

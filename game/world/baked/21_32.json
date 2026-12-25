@@ -377,10 +377,10 @@
 	"dens": [
 		{"name":"Meadow21_32a","creature":"stoat","count":2,"at":[4207.5,6167.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
 		{"name":"Meadow21_32b","creature":"fox","count":1,"at":[4068.5,6207.5],"variant":"red_fox"},
-		{"name":"Prowl21_32a","creature":"beetle","count":1,"at":[4132.5,6229.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
-		{"name":"Prowl21_32b","creature":"boar","count":1,"at":[4153.5,6293.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
-		{"name":"Prowl21_32c","creature":"stoat","count":2,"at":[4208.5,6255.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl21_32d","creature":"strider","count":1,"at":[4065.5,6299.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl21_32a","creature":"deer","count":6,"at":[4132.5,6229.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl21_32b","creature":"hound","count":3,"at":[4153.5,6293.5],"variant":"holt_hound"},
+		{"name":"Prowl21_32c","creature":"beetle","count":2,"at":[4208.5,6255.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl21_32d","creature":"hare","count":4,"at":[4065.5,6299.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

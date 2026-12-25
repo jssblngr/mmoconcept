@@ -335,7 +335,7 @@
 	],
 	"groups": [8,1,1,1,6,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl16_27a","creature":"newt","count":2,"at":[3191.5,5336.5],"variant":"spotted_newt: 4, red_newt: 1"}
+		{"name":"Prowl16_27a","creature":"toad","count":2,"at":[3191.5,5336.5],"variant":"bog_toad: 2, red_toad: 1"}
 	],
 	"residents": [],
 	"regions": [],

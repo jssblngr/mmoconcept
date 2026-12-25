@@ -643,7 +643,7 @@
 		{"name":"Meadow12_22d","creature":"fox","count":1,"at":[2474.5,4394.5],"variant":"red_fox"},
 		{"name":"Meadow12_22h","creature":"deer","count":3,"at":[2463.5,4284.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow12_22i","creature":"fox","count":1,"at":[2375.5,4405.5],"variant":"red_fox"},
-		{"name":"Prowl12_22a","creature":"strider","count":1,"at":[2405.5,4236.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl12_22a","creature":"bristleback","count":1,"at":[2405.5,4236.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

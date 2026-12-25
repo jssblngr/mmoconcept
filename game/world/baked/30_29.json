@@ -919,8 +919,8 @@
 		{"name":"Spruce30_29a","creature":"bristleback","count":2,"at":[5803.5,5671.5],"variant":"black_bristleback"},
 		{"name":"Spruce30_29c","creature":"bristleback","count":3,"at":[5937.5,5639.5],"variant":"black_bristleback"},
 		{"name":"Prowl30_29a","creature":"stoat","count":3,"at":[5896.5,5691.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl30_29b","creature":"hound","count":3,"at":[5870.5,5628.5],"variant":"gloam_hound: 1, holt_hound: 1"},
-		{"name":"Prowl30_29c","creature":"strider","count":2,"at":[5832.5,5742.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl30_29b","creature":"lynx","count":1,"at":[5870.5,5628.5],"variant":"wood_lynx: 1, shade_lynx: 2"},
+		{"name":"Prowl30_29c","creature":"hare","count":4,"at":[5832.5,5742.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

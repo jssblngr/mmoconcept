@@ -420,11 +420,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow14_31a","creature":"boar","count":2,"at":[2775.5,6022.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl14_31a","creature":"bristleback","count":2,"at":[2709.5,6038.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl14_31b","creature":"bristleback","count":1,"at":[2774.5,6089.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl14_31c","creature":"strider","count":1,"at":[2727.5,5970.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
-		{"name":"Prowl14_31d","creature":"boar","count":2,"at":[2846.5,5990.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
-		{"name":"Prowl14_31e","creature":"hound","count":2,"at":[2845.5,6088.5],"variant":"holt_hound"}
+		{"name":"Prowl14_31a","creature":"stoat","count":4,"at":[2709.5,6038.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl14_31b","creature":"strider","count":1,"at":[2774.5,6089.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl14_31c","creature":"fox","count":1,"at":[2727.5,5970.5],"variant":"red_fox"},
+		{"name":"Prowl14_31d","creature":"bristleback","count":2,"at":[2846.5,5990.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl14_31e","creature":"wolf","count":3,"at":[2845.5,6088.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [],

@@ -354,8 +354,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Shore22_11a","creature":"gull","count":4,"at":[4296.5,2212.5],"variant":"herring_gull"},
-		{"name":"Prowl22_11a","creature":"heron","count":2,"at":[4251.5,2284.5],"variant":"grey_heron"},
-		{"name":"Prowl22_11b","creature":"stoat","count":4,"at":[4396.5,2233.5],"variant":"reed_stoat: 1, dusk_stoat: 2"}
+		{"name":"Prowl22_11a","creature":"crab","count":4,"at":[4387.5,2211.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"},
+		{"name":"Prowl22_11b","creature":"deer","count":2,"at":[4251.5,2284.5],"variant":"doe: 3, stag: 1"},
+		{"name":"Prowl22_11c","creature":"strider","count":2,"at":[4344.5,2267.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [

@@ -657,8 +657,8 @@
 		{"name":"Broad27_26a","creature":"fox","count":1,"at":[5298.5,5159.5],"variant":"red_fox"},
 		{"name":"Meadow27_26n","creature":"hare","count":3,"at":[5248.5,5004.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Lights27_26","creature":"wisp","count":1,"at":[5240.5,5080.5],"variant":"far_wisp"},
-		{"name":"Prowl27_26a","creature":"fox","count":1,"at":[5340.5,5103.5],"variant":"red_fox: 5, black_fox: 1"},
-		{"name":"Prowl27_26b","creature":"deer","count":5,"at":[5222.5,5148.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Prowl27_26a","creature":"bristleback","count":1,"at":[5340.5,5103.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
+		{"name":"Prowl27_26b","creature":"bear","count":1,"at":[5222.5,5148.5],"variant":"brown_bear"}
 	],
 	"residents": [],
 	"regions": [],

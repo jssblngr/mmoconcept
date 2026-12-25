@@ -955,10 +955,10 @@
 	"dens": [
 		{"name":"Broad20_6a","creature":"boar","count":4,"at":[4022.5,1296.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Broad20_6j","creature":"bear","count":1,"at":[3999.5,1177.5],"variant":"brown_bear"},
-		{"name":"Prowl20_6a","creature":"hound","count":2,"at":[3962.5,1331.5],"variant":"holt_hound"},
-		{"name":"Prowl20_6b","creature":"deer","count":6,"at":[3925.5,1175.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl20_6c","creature":"lynx","count":1,"at":[3849.5,1207.5],"variant":"wood_lynx: 3, shade_lynx: 1"},
-		{"name":"Prowl20_6d","creature":"strider","count":1,"at":[3895.5,1284.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl20_6a","creature":"deer","count":6,"at":[3962.5,1331.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl20_6b","creature":"hare","count":4,"at":[3925.5,1175.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl20_6c","creature":"grouse","count":5,"at":[3849.5,1207.5],"variant":"wood_grouse"},
+		{"name":"Prowl20_6d","creature":"lynx","count":1,"at":[3895.5,1284.5],"variant":"wood_lynx"}
 	],
 	"residents": [],
 	"regions": [],

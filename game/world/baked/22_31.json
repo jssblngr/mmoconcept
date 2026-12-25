@@ -363,10 +363,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow22_31a","creature":"hound","count":1,"at":[4277.5,6036.5],"variant":"surf_hound"},
-		{"name":"Prowl22_31a","creature":"boar","count":3,"at":[4384.5,5974.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
-		{"name":"Prowl22_31b","creature":"strider","count":2,"at":[4383.5,6108.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
-		{"name":"Prowl22_31c","creature":"strider","count":2,"at":[4270.5,6137.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
-		{"name":"Prowl22_31d","creature":"strider","count":2,"at":[4351.5,6045.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl22_31a","creature":"boar","count":1,"at":[4384.5,5974.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl22_31b","creature":"boar","count":1,"at":[4383.5,6108.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl22_31c","creature":"strider","count":1,"at":[4270.5,6137.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl22_31d","creature":"beetle","count":2,"at":[4351.5,6045.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

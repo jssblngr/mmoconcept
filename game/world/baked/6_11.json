@@ -789,7 +789,7 @@
 	"dens": [
 		{"name":"Wild6_11","creature":"hound","count":2,"at":[1285.0,2149.0],"variant":"surf_hound"},
 		{"name":"Broad6_11d","creature":"deer","count":4,"at":[1214.5,2187.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl6_11a","creature":"boar","count":3,"at":[1298.5,2251.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
+		{"name":"Prowl6_11a","creature":"beetle","count":2,"at":[1298.5,2251.5],"variant":"horned_beetle: 3, midnight_beetle: 1"}
 	],
 	"residents": [],
 	"regions": [],

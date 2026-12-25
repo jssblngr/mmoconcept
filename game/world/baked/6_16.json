@@ -680,8 +680,8 @@
 		{"name":"Broad6_16a","creature":"grouse","count":4,"at":[1314.5,3192.5],"variant":"wood_grouse"},
 		{"name":"Broad6_16b","creature":"grouse","count":4,"at":[1253.5,3119.5],"variant":"wood_grouse"},
 		{"name":"Broad6_16m","creature":"fox","count":1,"at":[1178.5,3158.5],"variant":"red_fox"},
-		{"name":"Prowl6_16a","creature":"deer","count":6,"at":[1323.5,3082.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl6_16b","creature":"stoat","count":2,"at":[1184.5,3092.5],"variant":"dusk_stoat"}
+		{"name":"Prowl6_16a","creature":"stoat","count":3,"at":[1323.5,3082.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl6_16b","creature":"beetle","count":1,"at":[1184.5,3092.5],"variant":"horned_beetle: 3, midnight_beetle: 1"}
 	],
 	"residents": [],
 	"regions": [

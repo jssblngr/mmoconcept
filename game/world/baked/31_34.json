@@ -1216,10 +1216,10 @@
 	"dens": [
 		{"name":"Spruce31_34a","creature":"moose","count":1,"at":[5978.5,6636.5],"variant":"cow_moose: 2, bull_moose: 1"},
 		{"name":"Spruce31_34d","creature":"deer","count":4,"at":[6128.5,6641.5],"variant":"stag: 2, doe: 3"},
-		{"name":"Prowl31_34a","creature":"stoat","count":2,"at":[5971.5,6553.5],"variant":"dusk_stoat: 2, white_stoat: 1"},
-		{"name":"Prowl31_34b","creature":"grouse","count":3,"at":[6094.5,6710.5],"variant":"wood_grouse"},
-		{"name":"Prowl31_34c","creature":"deer","count":2,"at":[6047.5,6576.5],"variant":"stag: 2, doe: 3"},
-		{"name":"Prowl31_34d","creature":"bristleback","count":3,"at":[6134.5,6554.5],"variant":"pale_bristleback: 1, black_bristleback: 1, moss_bristleback: 1"}
+		{"name":"Prowl31_34a","creature":"bristleback","count":3,"at":[5971.5,6553.5],"variant":"pale_bristleback: 1, black_bristleback: 1, moss_bristleback: 1"},
+		{"name":"Prowl31_34b","creature":"lynx","count":1,"at":[6094.5,6710.5],"variant":"wood_lynx: 1, shade_lynx: 2"},
+		{"name":"Prowl31_34c","creature":"stoat","count":2,"at":[6047.5,6576.5],"variant":"dusk_stoat: 2, white_stoat: 1"},
+		{"name":"Prowl31_34d","creature":"deer","count":3,"at":[6134.5,6554.5],"variant":"stag: 2, doe: 3"}
 	],
 	"residents": [],
 	"regions": [],

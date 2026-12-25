@@ -801,3 +801,10 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 - **The coach** ([carriage.gd](../game/carriage.gd)) is only a picture. It trails him by its shafts, rolls by as far as it goes, and gets its passengers from the clock. Its two meshes are cut from the village's cart by `tools/looks/coach.gd`; run that again if the cart changes.
 - **A bandage** ([dressing.gd](../game/dressing.gd)): `use` in items.json marks a thing that is used up from the satchel.
 
+## 0.72 · Dens that move, and tempers
+
+- **Where a den is now** ([country.gd](../game/country.gd)). A den marker says what lives in a piece of country. While nobody is within 58 m, the server or solo play may move the den, up to the kind's `range` from its marker, over ground it can walk. `Country.quiet(p)` gives the distance to the supply road or the nearest home, from a 24 m grid made once. Clients are told nothing: they see creatures in the snapshot as before.
+- **Tempers** ([temper.gd](../game/temper.gd)). `Temper.give` picks one from the creature's id, how often it has come back and how often its den has moved, with dice of its own, so combat and spawn dice are untouched and a replay stays a replay. `Temper.of` keeps one worked-out form for each creature and temper. The ways of moving work for `territorial`, `pack` and `roamer`. The habits in wild.gd use only the numbers.
+- **Running** is in [encounter.gd](../game/encounter.gd): `run_speed` while there is `wind`, `chase_speed` close up.
+- **The dens of the open country** are rolled by [prowl.py](../tools/penobay/prowl.py) from open spots that `prowl.gd` finds with the game's own feet, kept in `prowl.json`, and written into the tiles by `patch`. `build_world.py` places them too, so building the world anew doesn't lose them.
+- **What it costs,** measured on Linux with four travellers: 833 µs a step where it was 806, 149 MB for the creatures where it was 102, and 290 ms to set them out at the start where it was 161.

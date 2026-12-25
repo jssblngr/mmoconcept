@@ -350,8 +350,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow20_22a","creature":"grouse","count":5,"at":[3952.5,4280.5],"variant":"meadow_grouse"},
-		{"name":"Prowl20_22a","creature":"boar","count":2,"at":[4021.5,4298.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
-		{"name":"Prowl20_22b","creature":"strider","count":2,"at":[3888.5,4318.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl20_22a","creature":"heron","count":2,"at":[3916.5,4336.5],"variant":"grey_heron"},
+		{"name":"Prowl20_22b","creature":"newt","count":3,"at":[3853.5,4360.5],"variant":"spotted_newt: 4, red_newt: 1"},
+		{"name":"Prowl20_22c","creature":"beetle","count":2,"at":[4021.5,4298.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

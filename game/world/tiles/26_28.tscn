@@ -38,13 +38,13 @@ things = PackedFloat32Array(6, -76.7, -0.03, 64.3, 336, 0.89, 10, -68.0, -0.04, 
 [node name="Markers" type="Node3D" parent="." unique_id=236459039]
 
 [node name="Prowl26_28a" type="Node3D" parent="Markers" unique_id=1673379097 instance=ExtResource("prowl_den")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 166.50, 0.23, -172.50)
-creature = "strider"
-variant = "grey_strider: 3, crested_strider: 1, white_strider: 1"
-count = 1
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 140.50, 0.00, -168.50)
+creature = "newt"
+variant = "spotted_newt: 4, red_newt: 1"
+count = 3
 
 [node name="Prowl26_28b" type="Node3D" parent="Markers" unique_id=1735493229 instance=ExtResource("prowl_den")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 181.50, 0.03, -97.50)
-creature = "beetle"
-variant = "horned_beetle: 3, rust_beetle: 2"
-count = 2
+creature = "grouse"
+variant = "meadow_grouse"
+count = 4

@@ -1087,9 +1087,9 @@
 	"dens": [
 		{"name":"Broad8_7a","creature":"bristleback","count":3,"at":[1598.5,1472.5],"variant":"pale_bristleback: 2, black_bristleback: 1"},
 		{"name":"Broad8_7f","creature":"wolf","count":4,"at":[1710.5,1462.5],"variant":"grey_wolf"},
-		{"name":"Prowl8_7a","creature":"bristleback","count":2,"at":[1673.5,1524.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
-		{"name":"Prowl8_7b","creature":"beetle","count":2,"at":[1619.5,1376.5],"variant":"horned_beetle: 3, midnight_beetle: 1"},
-		{"name":"Prowl8_7c","creature":"bristleback","count":2,"at":[1715.5,1390.5],"variant":"pale_bristleback: 2, black_bristleback: 1, moss_bristleback: 2"}
+		{"name":"Prowl8_7a","creature":"fox","count":1,"at":[1673.5,1524.5],"variant":"red_fox: 5, black_fox: 1"},
+		{"name":"Prowl8_7b","creature":"bear","count":1,"at":[1619.5,1376.5],"variant":"brown_bear"},
+		{"name":"Prowl8_7c","creature":"hound","count":2,"at":[1715.5,1390.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

@@ -728,8 +728,8 @@
 		{"name":"Broad8_9b","creature":"grouse","count":4,"at":[1577.5,1893.5],"variant":"wood_grouse"},
 		{"name":"Meadow8_9d","creature":"deer","count":4,"at":[1606.5,1795.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow8_9p","creature":"grouse","count":6,"at":[1717.5,1737.5],"variant":"meadow_grouse"},
-		{"name":"Prowl8_9a","creature":"lynx","count":1,"at":[1679.5,1903.5],"variant":"wood_lynx: 3, shade_lynx: 1"},
-		{"name":"Prowl8_9b","creature":"hare","count":4,"at":[1683.5,1798.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Prowl8_9a","creature":"boar","count":3,"at":[1679.5,1903.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl8_9b","creature":"deer","count":3,"at":[1683.5,1798.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

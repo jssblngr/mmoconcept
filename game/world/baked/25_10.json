@@ -318,7 +318,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl25_10a","creature":"toad","count":4,"at":[4909.5,1931.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"}
+		{"name":"Prowl25_10a","creature":"stoat","count":3,"at":[4889.5,1939.5],"variant":"reed_stoat: 1, dusk_stoat: 2"}
 	],
 	"residents": [],
 	"regions": [],

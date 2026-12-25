@@ -8,6 +8,7 @@ All numbers are prototype values. Since 0.38a they live in plain text: [creature
 | Mill rat or vicious rat | 12% one sun barley | Both count toward Orris’s first wage |
 | Bristleback | 22% one dusk silk, otherwise empty | Nib pays four for sieve thread |
 | 0.39 creatures | Hare pelt, shell, stoat fur, quill, hound hide or scute, 20–60% per kill | Nib pays 1, 1, 2, 2, 3 and 4. Raw things kept for the later Makers milestone |
+| 0.72 creatures | Newt skin, beetle horn, lynx pelt or gulon pelt, mostly 30% per kill. Recolours leave what their kind leaves | Nib pays 2, 4, 5 and 5. A guess, on the scale of the wolf pelt (4) and the bear hide (7). Nobody makes anything from them yet |
 | Orris | Three glints once after three rats, even before meeting him | One first purchase independent of luck |
 | Tarn in Gullcross | Madder shirt, oat pants and surf boots for one glint each | One set costs the first inn payment |
 | Iri and Vey | One Ember mantle if unowned, plus access to mantle stock at Vey and Ula | Return with the dye secret |

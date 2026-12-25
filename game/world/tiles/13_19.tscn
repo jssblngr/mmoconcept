@@ -131,4 +131,4 @@ count = 3
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 93.50, 7.58, -92.50)
 creature = "hare"
 variant = "field_hare: 4, jack_hare: 1"
-count = 4
+count = 3

@@ -490,9 +490,9 @@
 	"groups": [1,5,1,1,1,5,1,5,1,27,27,27,27,14,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Felled20_33e","creature":"grouse","count":4,"at":[4004.5,6407.5],"variant":"wood_grouse"},
-		{"name":"Prowl20_33a","creature":"hound","count":3,"at":[3889.5,6423.5],"variant":"ash_hound: 2, holt_hound: 1"},
-		{"name":"Prowl20_33b","creature":"beetle","count":1,"at":[3909.5,6503.5],"variant":"horned_beetle: 1, rust_beetle: 2"},
-		{"name":"Prowl20_33c","creature":"hound","count":3,"at":[3966.5,6461.5],"variant":"ash_hound: 2, holt_hound: 1"}
+		{"name":"Prowl20_33a","creature":"beetle","count":1,"at":[3889.5,6423.5],"variant":"horned_beetle: 1, rust_beetle: 2"},
+		{"name":"Prowl20_33b","creature":"fox","count":1,"at":[3909.5,6503.5],"variant":"red_fox: 3, black_fox: 1"},
+		{"name":"Prowl20_33c","creature":"stoat","count":3,"at":[3966.5,6461.5],"variant":"dusk_stoat"}
 	],
 	"residents": [],
 	"regions": [],

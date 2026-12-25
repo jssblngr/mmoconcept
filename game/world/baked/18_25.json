@@ -560,9 +560,9 @@
 	"dens": [
 		{"name":"Spruce18_25a","creature":"grouse","count":4,"at":[3610.5,4896.5],"variant":"wood_grouse"},
 		{"name":"Shore18_25b","creature":"toad","count":2,"at":[3486.5,4964.5],"variant":"bog_toad"},
-		{"name":"Prowl18_25a","creature":"hound","count":2,"at":[3560.5,4846.5],"variant":"surf_hound"},
-		{"name":"Prowl18_25b","creature":"hound","count":1,"at":[3566.5,4966.5],"variant":"surf_hound"},
-		{"name":"Prowl18_25c","creature":"hound","count":2,"at":[3501.5,4881.5],"variant":"holt_hound"}
+		{"name":"Prowl18_25a","creature":"stoat","count":3,"at":[3487.5,4892.5],"variant":"reed_stoat"},
+		{"name":"Prowl18_25b","creature":"hound","count":3,"at":[3560.5,4846.5],"variant":"holt_hound"},
+		{"name":"Prowl18_25c","creature":"deer","count":6,"at":[3566.5,4966.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

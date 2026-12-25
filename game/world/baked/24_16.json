@@ -358,7 +358,7 @@
 	"dens": [
 		{"name":"Shore24_16a","creature":"piper","count":4,"at":[4627.5,3220.5],"variant":"shore_piper"},
 		{"name":"Meadow24_16c","creature":"boar","count":1,"at":[4679.5,3119.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Prowl24_16a","creature":"newt","count":4,"at":[4751.5,3087.5],"variant":"spotted_newt: 4, red_newt: 1"}
+		{"name":"Prowl24_16a","creature":"strider","count":1,"at":[4751.5,3087.5],"variant":"grey_strider: 2, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

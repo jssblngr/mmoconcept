@@ -319,7 +319,7 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow21_22a","creature":"grouse","count":6,"at":[4119.5,4267.5],"variant":"meadow_grouse"},
-		{"name":"Prowl21_22a","creature":"strider","count":1,"at":[4195.5,4239.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
+		{"name":"Prowl21_22a","creature":"piper","count":5,"at":[4197.5,4252.5],"variant":"shore_piper"}
 	],
 	"residents": [],
 	"regions": [],

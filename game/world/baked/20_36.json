@@ -430,9 +430,9 @@
 	"dens": [
 		{"name":"Felled20_36b","creature":"hare","count":2,"at":[3887.5,6959.5],"variant":"field_hare"},
 		{"name":"Meadow20_36j","creature":"hare","count":4,"at":[3943.5,7077.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl20_36a","creature":"boar","count":2,"at":[3963.5,7007.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
-		{"name":"Prowl20_36b","creature":"grouse","count":3,"at":[3867.5,7031.5],"variant":"wood_grouse"},
-		{"name":"Prowl20_36c","creature":"beetle","count":1,"at":[3991.5,6946.5],"variant":"horned_beetle: 1, rust_beetle: 2"}
+		{"name":"Prowl20_36a","creature":"stoat","count":3,"at":[3963.5,7007.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl20_36b","creature":"bristleback","count":1,"at":[3867.5,7031.5],"variant":"rust_bristleback"},
+		{"name":"Prowl20_36c","creature":"bristleback","count":2,"at":[3991.5,6946.5],"variant":"rust_bristleback"}
 	],
 	"residents": [],
 	"regions": [],

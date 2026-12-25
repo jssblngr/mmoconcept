@@ -841,7 +841,7 @@
 		{"name":"NarrowsMoose","creature":"moose","count":1,"at":[5700.0,6560.0],"variant":"bull_moose"},
 		{"name":"Shore29_34b","creature":"gull","count":3,"at":[5583.5,6688.5],"variant":"herring_gull"},
 		{"name":"Spruce29_34q","creature":"deer","count":3,"at":[5704.5,6697.5],"variant":"stag: 2, doe: 3"},
-		{"name":"Prowl29_34a","creature":"piper","count":4,"at":[5651.5,6647.5],"variant":"shore_piper"}
+		{"name":"Prowl29_34a","creature":"strider","count":1,"at":[5651.5,6647.5],"variant":"grey_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [

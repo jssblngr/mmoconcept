@@ -226,12 +226,12 @@ count = 4
 
 [node name="Prowl12_14a" type="Node3D" parent="Markers" unique_id=914644974 instance=ExtResource("11_r11")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 175.50, 5.76, -72.50)
-creature = "wolf"
-variant = "grey_wolf"
-count = 4
+creature = "hound"
+variant = "surf_hound"
+count = 1
 
 [node name="Prowl12_14b" type="Node3D" parent="Markers" unique_id=1782711322 instance=ExtResource("11_r11")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 30.50, 5.05, -27.50)
-creature = "boar"
-variant = "sow: 3, tusker: 1, red_boar: 1"
+creature = "fox"
+variant = "red_fox"
 count = 1

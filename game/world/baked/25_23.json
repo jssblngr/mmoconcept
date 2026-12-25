@@ -378,9 +378,9 @@
 		{"name":"Meadow25_23c","creature":"deer","count":5,"at":[4947.5,4557.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow25_23e","creature":"bristleback","count":1,"at":[4839.5,4451.5],"variant":"bristleback: 3, pale_bristleback: 1"},
 		{"name":"Meadow25_23j","creature":"strider","count":2,"at":[4811.5,4570.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl25_23a","creature":"bristleback","count":2,"at":[4980.5,4455.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl25_23b","creature":"hound","count":3,"at":[4911.5,4439.5],"variant":"holt_hound"},
-		{"name":"Prowl25_23c","creature":"hound","count":2,"at":[4875.5,4538.5],"variant":"surf_hound"}
+		{"name":"Prowl25_23a","creature":"strider","count":2,"at":[4980.5,4455.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl25_23b","creature":"stoat","count":4,"at":[4911.5,4439.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl25_23c","creature":"boar","count":3,"at":[4875.5,4538.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

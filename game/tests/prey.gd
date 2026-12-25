@@ -75,7 +75,16 @@ func _initialize():
 					var pack := Duel.many(role,xp,id,many,SEEDS)
 					row["pack"] = [pack.rate,pack.taken,pack.seconds]
 			all.append(row)
-	var text := JSON.stringify({"rings":RINGS,"lives":lives,"rows":all})
+	# Until how many ranks each teaches a third of what it could, and anything.
+	var until := {}
+	for total in range(0,1201):
+		var at := Training.standing(Duel.experience(Balance.spread(role if role else "Fighter","even",total)),0)
+		for id in lives:
+			var teaches := Training.teaching(at,Encounter.FORMS[id].lesson)
+			var e: Array = until.get_or_add(id,[0,0])
+			if teaches>=Training.STANDING.little_below: e[0] = total
+			if Encounter.FORMS[id].xp*teaches>=1: e[1] = total
+	var text := JSON.stringify({"until":until,"rings":RINGS,"lives":lives,"rows":all})
 	if out:
 		FileAccess.open(out,FileAccess.WRITE).store_string(text)
 	print(role," ",all.size()," rows")

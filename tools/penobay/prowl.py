@@ -35,18 +35,19 @@ MARKER = "res://world/markers/den.tscn"
 APART = 66              # metres from any other den
 ROAD = 85               # hunters keep this far from the supply road and from people
 HOME = 420              # and this far from Pebblewick, where everybody begins
-GENTLE = .2             # share of them that hurt nobody
+GENTLE = .2             # share of them that hurt nobody,
+BEGIN = .3              # and nearer to Pebblewick than 650 m
 
 # The first corner gets harder with the walk from Pebblewick, in step with what
 # somebody has learned by then (tests/prey.gd, docs/hunting.md): inside HOME what
 # a newcomer can beat, to 650 m what a first evening can, to 1050 m the open
 # country's hunters with one fewer to a den, and past that whole packs.
 NEAR = {
-    "land":[("rat","barn_rat",2,3,4),("beetle","dor_beetle",1,2,3),("hare","jack_hare",1,2,2),("stoat","reed_stoat",1,1,2)],
+    "land":[("rat","barn_rat",2,3,4),("beetle","dor_beetle",1,2,3),("hare","jack_hare",1,2,2),("stoat","reed_stoat",1,1,2),("newt","pond_newt",1,2,2)],
     "water":[("crab","shingle_crab",1,3,4),("newt","pond_newt",1,3,4)],
 }
 FIRST = {
-    "land":[("stoat","reed_stoat",2,3,4),("bristleback","bristleback: 4, rust_bristleback: 1",1,1,3.5),("beetle","dor_beetle",2,3,2.5),("stoat","dusk_stoat",1,1,2),("rat","barn_rat",3,4,1.5)],
+    "land":[("stoat","reed_stoat",2,3,4),("bristleback","bristleback: 4, rust_bristleback: 1",1,1,3.5),("beetle","dor_beetle",2,3,2.5),("stoat","dusk_stoat",1,1,2),("rat","barn_rat",3,4,1.5),("newt","pond_newt: 2, spotted_newt: 1",1,2,2)],
     "water":[("newt","pond_newt: 2, spotted_newt: 1",1,2,4),("crab","shingle_crab: 3, cove_crab: 1, blue_crab: 1",1,2,3),("stoat","reed_stoat",2,3,2)],
 }
 TIMID = ("rat","hare")  # these only bite when cornered, and may live near the road
@@ -112,6 +113,7 @@ def roll():
     calm_tree = cKDTree([c[:2] for c in calm])
     dice = random.Random(7272)
     dice.shuffle(spots)
+    spots.sort(key=lambda s: not s[3])      # the water's edge is narrow: it chooses first
     rows,letters,kinds = [],Counter(),Counter()
     for x,n,_,wet,sand,quiet in spots:
         p = (x,n)
@@ -130,7 +132,7 @@ def roll():
         walk = math.dist(p,home) if old else min(math.dist(p,f) for f in fonts)
         tier = sum(walk>=w for w in ((650,1050,1500) if old else (0,700,1500)))
         home_far = math.dist(p,home)
-        gentle = dice.random()<GENTLE
+        gentle = dice.random()<(BEGIN if old and tier==0 else GENTLE)
         if home_far<HOME:
             pool = NEAR["water" if wet else "land"]
             if quiet<ROAD:
@@ -147,6 +149,8 @@ def roll():
             pool = FIRST["water" if wet or country=="marsh" else "land"]
         else:
             pool = [r for r in HUNTERS[country] if r[5]<=tier]
+        if not wet:
+            pool = [r for r in pool if r[0]!="heron"]
         kind,variant,low,high,*_ = dice.choices(pool,[r[4] for r in pool])[0]
         if old and tier==1 and high>1 and pool is not QUIET[country]:
             low,high = max(1,low-1),high-1

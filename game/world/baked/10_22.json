@@ -758,7 +758,7 @@
 		{"name":"Wild10_22","creature":"stoat","count":3,"at":[1982.0,4302.0],"variant":"dusk_stoat"},
 		{"name":"Broad10_22c","creature":"grouse","count":3,"at":[2028.5,4397.5],"variant":"wood_grouse"},
 		{"name":"Broad10_22e","creature":"deer","count":4,"at":[2055.5,4281.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl10_22a","creature":"stoat","count":3,"at":[1933.5,4250.5],"variant":"reed_stoat"}
+		{"name":"Prowl10_22a","creature":"fox","count":1,"at":[1933.5,4250.5],"variant":"red_fox: 5, black_fox: 1"}
 	],
 	"residents": [],
 	"regions": [],

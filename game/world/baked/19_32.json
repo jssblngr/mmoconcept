@@ -389,8 +389,8 @@
 		{"name":"Meadow19_32a","creature":"hound","count":1,"at":[3680.5,6293.5],"variant":"surf_hound"},
 		{"name":"Meadow19_32f","creature":"strider","count":2,"at":[3814.5,6270.5],"variant":"grey_strider: 2, crested_strider: 1"},
 		{"name":"Meadow19_32g","creature":"hare","count":4,"at":[3706.5,6173.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl19_32a","creature":"bristleback","count":2,"at":[3772.5,6323.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl19_32b","creature":"beetle","count":2,"at":[3821.5,6180.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl19_32a","creature":"boar","count":2,"at":[3772.5,6323.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl19_32b","creature":"hare","count":4,"at":[3821.5,6180.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Prowl19_32c","creature":"bristleback","count":2,"at":[3738.5,6255.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],

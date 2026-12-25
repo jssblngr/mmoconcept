@@ -449,10 +449,10 @@
 		{"name":"Heath15_37a","creature":"deer","count":7,"at":[2942.5,7112.5],"variant":"stag: 1, doe: 3"},
 		{"name":"Heath15_37b","creature":"grouse","count":5,"at":[3029.5,7281.5],"variant":"moor_grouse"},
 		{"name":"Heath15_37y","creature":"marmot","count":4,"at":[2903.5,7262.5],"variant":"moor_marmot"},
-		{"name":"Prowl15_37a","creature":"strider","count":1,"at":[3056.5,7189.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 2"},
-		{"name":"Prowl15_37b","creature":"fox","count":1,"at":[2917.5,7176.5],"variant":"moor_fox"},
-		{"name":"Prowl15_37c","creature":"stoat","count":4,"at":[3007.5,7127.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
-		{"name":"Prowl15_37d","creature":"beetle","count":1,"at":[2977.5,7214.5],"variant":"rust_beetle: 2, midnight_beetle: 1"}
+		{"name":"Prowl15_37a","creature":"grouse","count":5,"at":[3056.5,7189.5],"variant":"moor_grouse"},
+		{"name":"Prowl15_37b","creature":"boar","count":1,"at":[2917.5,7176.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl15_37c","creature":"stoat","count":3,"at":[3007.5,7127.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
+		{"name":"Prowl15_37d","creature":"hare","count":4,"at":[2977.5,7214.5],"variant":"white_hare: 2, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

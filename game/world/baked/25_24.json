@@ -681,9 +681,9 @@
 	"dens": [
 		{"name":"Meadow25_24a","creature":"grouse","count":5,"at":[4937.5,4758.5],"variant":"meadow_grouse"},
 		{"name":"Meadow25_24b","creature":"hare","count":4,"at":[4889.5,4655.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl25_24a","creature":"lynx","count":1,"at":[4849.5,4722.5],"variant":"wood_lynx: 1, shade_lynx: 2"},
-		{"name":"Prowl25_24b","creature":"bristleback","count":1,"at":[4812.5,4660.5],"variant":"pale_bristleback: 1, black_bristleback: 1, moss_bristleback: 1"},
-		{"name":"Prowl25_24c","creature":"boar","count":2,"at":[4977.5,4680.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
+		{"name":"Prowl25_24a","creature":"wolf","count":4,"at":[4849.5,4722.5],"variant":"grey_wolf: 3, black_wolf: 1"},
+		{"name":"Prowl25_24b","creature":"grouse","count":4,"at":[4812.5,4660.5],"variant":"wood_grouse"},
+		{"name":"Prowl25_24c","creature":"stoat","count":2,"at":[4977.5,4680.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

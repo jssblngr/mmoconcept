@@ -424,10 +424,10 @@
 	"dens": [
 		{"name":"Heath11_35a","creature":"grouse","count":6,"at":[2159.5,6890.5],"variant":"moor_grouse"},
 		{"name":"Heath11_35j","creature":"deer","count":4,"at":[2276.5,6784.5],"variant":"stag: 1, doe: 3"},
-		{"name":"Prowl11_35a","creature":"grouse","count":5,"at":[2147.5,6753.5],"variant":"moor_grouse"},
-		{"name":"Prowl11_35b","creature":"strider","count":2,"at":[2122.5,6832.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 2"},
-		{"name":"Prowl11_35c","creature":"wolf","count":4,"at":[2201.5,6831.5],"variant":"grey_wolf: 1, white_wolf: 2"},
-		{"name":"Prowl11_35d","creature":"bristleback","count":2,"at":[2216.5,6740.5],"variant":"rust_bristleback: 3, black_bristleback: 1"}
+		{"name":"Prowl11_35a","creature":"gulon","count":1,"at":[2147.5,6753.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl11_35b","creature":"gulon","count":1,"at":[2122.5,6832.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl11_35c","creature":"gulon","count":1,"at":[2201.5,6831.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl11_35d","creature":"hare","count":3,"at":[2216.5,6740.5],"variant":"white_hare: 2, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [

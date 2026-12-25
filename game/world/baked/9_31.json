@@ -326,8 +326,8 @@
 		{"name":"Meadow9_31a","creature":"fox","count":1,"at":[1900.5,6052.5],"variant":"red_fox"},
 		{"name":"Shore9_31d","creature":"gull","count":3,"at":[1827.5,6100.5],"variant":"herring_gull"},
 		{"name":"Meadow9_31o","creature":"deer","count":6,"at":[1827.5,6017.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl9_31a","creature":"hound","count":2,"at":[1894.5,5978.5],"variant":"holt_hound"},
-		{"name":"Prowl9_31b","creature":"deer","count":3,"at":[1889.5,6127.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Prowl9_31a","creature":"hound","count":3,"at":[1894.5,5978.5],"variant":"holt_hound"},
+		{"name":"Prowl9_31b","creature":"hound","count":1,"at":[1889.5,6127.5],"variant":"surf_hound"}
 	],
 	"residents": [],
 	"regions": [],

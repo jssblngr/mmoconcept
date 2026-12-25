@@ -388,7 +388,7 @@
 		{"name":"Wild6_18","creature":"hare","count":2,"at":[1318.0,3618.0],"variant":"field_hare"},
 		{"name":"Meadow6_18a","creature":"deer","count":5,"at":[1323.5,3524.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow6_18d","creature":"grouse","count":4,"at":[1249.5,3486.5],"variant":"meadow_grouse"},
-		{"name":"Prowl6_18a","creature":"fox","count":1,"at":[1178.5,3502.5],"variant":"red_fox"}
+		{"name":"Prowl6_18a","creature":"beetle","count":3,"at":[1178.5,3502.5],"variant":"dor_beetle"}
 	],
 	"residents": [],
 	"regions": [],

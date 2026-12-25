@@ -352,7 +352,7 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath11_38m","creature":"marmot","count":6,"at":[2223.5,7434.5],"variant":"moor_marmot"},
-		{"name":"Prowl11_38a","creature":"beetle","count":1,"at":[2291.5,7391.5],"variant":"rust_beetle: 2, midnight_beetle: 1"}
+		{"name":"Prowl11_38a","creature":"crab","count":3,"at":[2253.5,7363.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"}
 	],
 	"residents": [],
 	"regions": [],

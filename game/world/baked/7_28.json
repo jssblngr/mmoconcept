@@ -375,7 +375,7 @@
 		{"name":"Meadow7_28l","creature":"grouse","count":5,"at":[1381.5,5530.5],"variant":"meadow_grouse"},
 		{"name":"Meadow7_28n","creature":"deer","count":4,"at":[1398.5,5432.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Heath7_28p","creature":"marmot","count":4,"at":[1479.5,5401.5],"variant":"moor_marmot"},
-		{"name":"Prowl7_28a","creature":"hound","count":2,"at":[1447.5,5545.5],"variant":"surf_hound"}
+		{"name":"Prowl7_28a","creature":"hound","count":3,"at":[1447.5,5545.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

@@ -429,8 +429,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath13_35f","creature":"deer","count":5,"at":[2573.5,6841.5],"variant":"stag: 1, doe: 3"},
-		{"name":"Prowl13_35a","creature":"grouse","count":6,"at":[2630.5,6737.5],"variant":"moor_grouse"},
-		{"name":"Prowl13_35b","creature":"hound","count":3,"at":[2622.5,6891.5],"variant":"ash_hound"}
+		{"name":"Prowl13_35a","creature":"marmot","count":5,"at":[2630.5,6737.5],"variant":"moor_marmot"},
+		{"name":"Prowl13_35b","creature":"gulon","count":1,"at":[2622.5,6891.5],"variant":"gulon: 2, hoary_gulon: 1"}
 	],
 	"residents": [],
 	"regions": [],

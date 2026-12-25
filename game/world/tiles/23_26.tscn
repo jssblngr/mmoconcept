@@ -30,8 +30,8 @@ count = 3
 
 [node name="Prowl23_26a" type="Node3D" parent="Markers" unique_id=121111044 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 36.50, 17.23, -13.50)
-creature = "lynx"
-variant = "wood_lynx: 1, shade_lynx: 2"
+creature = "gulon"
+variant = "gulon: 3, hoary_gulon: 1"
 count = 1
 
 [node name="Prowl23_26b" type="Node3D" parent="Markers" unique_id=675882134 instance=ExtResource("3_r3")]
@@ -42,12 +42,12 @@ count = 2
 
 [node name="Prowl23_26c" type="Node3D" parent="Markers" unique_id=1349504334 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 36.50, 11.18, -186.50)
-creature = "strider"
-variant = "grey_strider: 3, crested_strider: 1, white_strider: 1"
-count = 1
+creature = "stoat"
+variant = "reed_stoat: 3, dusk_stoat: 1"
+count = 4
 
 [node name="Prowl23_26d" type="Node3D" parent="Markers" unique_id=1320353572 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 142.50, 9.23, -180.50)
-creature = "bear"
-variant = "brown_bear: 2, old_bear: 1"
+creature = "lynx"
+variant = "wood_lynx: 1, shade_lynx: 2"
 count = 1

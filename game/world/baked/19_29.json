@@ -561,7 +561,7 @@
 		{"name":"Meadow19_29a","creature":"grouse","count":5,"at":[3767.5,5601.5],"variant":"meadow_grouse"},
 		{"name":"Meadow19_29c","creature":"hound","count":1,"at":[3683.5,5753.5],"variant":"surf_hound"},
 		{"name":"Prowl19_29a","creature":"hare","count":4,"at":[3748.5,5704.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl19_29b","creature":"lynx","count":1,"at":[3680.5,5592.5],"variant":"wood_lynx: 3, shade_lynx: 1"}
+		{"name":"Prowl19_29b","creature":"hound","count":2,"at":[3680.5,5592.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

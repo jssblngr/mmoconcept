@@ -388,7 +388,7 @@
 		{"name":"Meadow6_9c","creature":"grouse","count":4,"at":[1192.5,1743.5],"variant":"meadow_grouse"},
 		{"name":"Meadow6_9h","creature":"grouse","count":4,"at":[1246.5,1894.5],"variant":"meadow_grouse"},
 		{"name":"Meadow6_9x","creature":"hare","count":4,"at":[1188.5,1831.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl6_9a","creature":"bristleback","count":2,"at":[1276.5,1749.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
+		{"name":"Prowl6_9a","creature":"fox","count":1,"at":[1276.5,1749.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

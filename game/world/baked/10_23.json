@@ -465,8 +465,8 @@
 	"dens": [
 		{"name":"Wild10_23","creature":"strider","count":1,"at":[1976.0,4565.0],"variant":"grey_strider"},
 		{"name":"Meadow10_23a","creature":"hare","count":3,"at":[2064.5,4535.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl10_23a","creature":"lynx","count":1,"at":[2094.5,4462.5],"variant":"wood_lynx: 3, shade_lynx: 1"},
-		{"name":"Prowl10_23b","creature":"hare","count":4,"at":[1931.5,4487.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl10_23a","creature":"bristleback","count":2,"at":[2094.5,4462.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"},
+		{"name":"Prowl10_23b","creature":"hare","count":2,"at":[1931.5,4487.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Prowl10_23c","creature":"beetle","count":1,"at":[1997.5,4501.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [

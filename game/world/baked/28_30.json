@@ -710,7 +710,7 @@
 	"dens": [
 		{"name":"Shore28_30b","creature":"heron","count":2,"at":[5405.5,5788.5],"variant":"grey_heron"},
 		{"name":"Shore28_30j","creature":"heron","count":2,"at":[5514.5,5836.5],"variant":"grey_heron"},
-		{"name":"Prowl28_30a","creature":"grouse","count":3,"at":[5479.5,5779.5],"variant":"wood_grouse"}
+		{"name":"Prowl28_30a","creature":"grouse","count":4,"at":[5479.5,5779.5],"variant":"wood_grouse"}
 	],
 	"residents": [],
 	"regions": [],

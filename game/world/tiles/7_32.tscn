@@ -112,6 +112,6 @@ transform = Transform3D(0.65301, 0, -0.89880, 0, 1.11097, 0, 0.89880, 0, 0.65301
 
 [node name="Prowl7_32a" type="Node3D" parent="Markers" unique_id=1571192299 instance=ExtResource("prowl_den")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 68.50, 0.00, -45.50)
-creature = "gull"
-variant = "herring_gull"
-count = 5
+creature = "piper"
+variant = "shore_piper"
+count = 4

@@ -392,9 +392,9 @@
 	"dens": [
 		{"name":"Meadow20_13a","creature":"wolf","count":4,"at":[3929.5,2577.5],"variant":"grey_wolf"},
 		{"name":"Prowl20_13a","creature":"strider","count":1,"at":[3953.5,2504.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
-		{"name":"Prowl20_13b","creature":"strider","count":2,"at":[3974.5,2669.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
-		{"name":"Prowl20_13c","creature":"lynx","count":1,"at":[3907.5,2645.5],"variant":"wood_lynx"},
-		{"name":"Prowl20_13d","creature":"beetle","count":1,"at":[3995.5,2555.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
+		{"name":"Prowl20_13b","creature":"hound","count":2,"at":[3974.5,2669.5],"variant":"surf_hound"},
+		{"name":"Prowl20_13c","creature":"strider","count":2,"at":[3907.5,2645.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl20_13d","creature":"bristleback","count":2,"at":[3995.5,2555.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

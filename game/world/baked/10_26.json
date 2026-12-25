@@ -347,7 +347,8 @@
 		{"name":"Meadow10_26c","creature":"grouse","count":6,"at":[1950.5,5169.5],"variant":"meadow_grouse"},
 		{"name":"Meadow10_26g","creature":"deer","count":5,"at":[1944.5,5082.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow10_26k","creature":"deer","count":5,"at":[2042.5,5078.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl10_26a","creature":"beetle","count":1,"at":[1990.5,5031.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
+		{"name":"Prowl10_26a","creature":"strider","count":1,"at":[2095.5,5021.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl10_26b","creature":"deer","count":3,"at":[1990.5,5031.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -351,8 +351,8 @@
 	"dens": [
 		{"name":"SouthTide1430","creature":"hound","count":2,"at":[934.5,2675.5],"variant":"holt_hound"},
 		{"name":"Meadow4_13b","creature":"deer","count":5,"at":[866.5,2638.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl4_13a","creature":"crab","count":4,"at":[887.5,2530.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"},
-		{"name":"Prowl4_13b","creature":"beetle","count":1,"at":[924.5,2593.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
+		{"name":"Prowl4_13a","creature":"strider","count":1,"at":[887.5,2530.5],"variant":"grey_strider: 1, white_strider: 1"},
+		{"name":"Prowl4_13b","creature":"wolf","count":4,"at":[924.5,2593.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [],

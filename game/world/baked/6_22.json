@@ -485,8 +485,8 @@
 	"dens": [
 		{"name":"NorthTide360","creature":"crab","count":3,"at":[1229.5,4265.5],"variant":"shingle_crab"},
 		{"name":"Wild6_22","creature":"bristleback","count":1,"at":[1260.0,4379.0],"variant":"bristleback"},
-		{"name":"Prowl6_22a","creature":"beetle","count":1,"at":[1319.5,4249.5],"variant":"dor_beetle"},
-		{"name":"Prowl6_22b","creature":"grouse","count":4,"at":[1202.5,4346.5],"variant":"meadow_grouse"}
+		{"name":"Prowl6_22a","creature":"hare","count":4,"at":[1319.5,4249.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl6_22b","creature":"beetle","count":2,"at":[1202.5,4346.5],"variant":"dor_beetle"}
 	],
 	"residents": [],
 	"regions": [],

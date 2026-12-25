@@ -366,7 +366,7 @@
 		{"name":"Bluff145","creature":"hound","count":1,"at":[1601.5,5041.5],"variant":"surf_hound"},
 		{"name":"Wild8_26","creature":"hound","count":2,"at":[1654.0,5149.0],"variant":"holt_hound"},
 		{"name":"Heath8_26q","creature":"grouse","count":7,"at":[1571.5,5122.5],"variant":"moor_grouse"},
-		{"name":"Prowl8_26a","creature":"grouse","count":4,"at":[1680.5,5046.5],"variant":"meadow_grouse"}
+		{"name":"Prowl8_26a","creature":"wolf","count":4,"at":[1680.5,5046.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [],

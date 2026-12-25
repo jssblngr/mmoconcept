@@ -347,7 +347,7 @@
 	],
 	"groups": [1,1,1,1,1,1,12,7,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl17_26a","creature":"strider","count":1,"at":[3440.5,5042.5],"variant":"grey_strider: 1, white_strider: 1"}
+		{"name":"Prowl17_26a","creature":"crab","count":3,"at":[3440.5,5042.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"}
 	],
 	"residents": [],
 	"regions": [

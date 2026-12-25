@@ -649,8 +649,9 @@
 	"dens": [
 		{"name":"Spruce25_25f","creature":"hound","count":3,"at":[4947.5,4900.5],"variant":"gloam_hound"},
 		{"name":"Shore25_25h","creature":"piper","count":4,"at":[4808.5,4827.5],"variant":"shore_piper"},
-		{"name":"Prowl25_25a","creature":"gulon","count":1,"at":[4905.5,4843.5],"variant":"gulon: 3, hoary_gulon: 1"},
-		{"name":"Prowl25_25b","creature":"wolf","count":4,"at":[4976.5,4825.5],"variant":"grey_wolf"}
+		{"name":"Prowl25_25a","creature":"moose","count":1,"at":[4852.5,4878.5],"variant":"cow_moose: 2, bull_moose: 1"},
+		{"name":"Prowl25_25b","creature":"stoat","count":2,"at":[4976.5,4825.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl25_25c","creature":"gulon","count":1,"at":[4878.5,4808.5],"variant":"gulon: 3, hoary_gulon: 1"}
 	],
 	"residents": [],
 	"regions": [],

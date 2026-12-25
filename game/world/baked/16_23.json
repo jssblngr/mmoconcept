@@ -432,9 +432,9 @@
 		{"name":"Heath16_23a","creature":"grouse","count":6,"at":[3252.5,4425.5],"variant":"moor_grouse"},
 		{"name":"Heath16_23b","creature":"strider","count":2,"at":[3133.5,4428.5],"variant":"crested_strider"},
 		{"name":"Meadow16_23n","creature":"hare","count":4,"at":[3177.5,4557.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl16_23a","creature":"gulon","count":1,"at":[3110.5,4558.5],"variant":"gulon: 2, hoary_gulon: 1"},
-		{"name":"Prowl16_23b","creature":"fox","count":1,"at":[3208.5,4475.5],"variant":"moor_fox"},
-		{"name":"Prowl16_23c","creature":"boar","count":1,"at":[3257.5,4548.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
+		{"name":"Prowl16_23a","creature":"marmot","count":4,"at":[3110.5,4558.5],"variant":"moor_marmot"},
+		{"name":"Prowl16_23b","creature":"gulon","count":1,"at":[3208.5,4475.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl16_23c","creature":"beetle","count":2,"at":[3257.5,4548.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

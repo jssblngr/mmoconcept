@@ -321,8 +321,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Prowl23_23a","creature":"strider","count":2,"at":[4577.5,4490.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
-		{"name":"Prowl23_23b","creature":"piper","count":6,"at":[4601.5,4587.5],"variant":"shore_piper"}
+		{"name":"Prowl23_23a","creature":"crab","count":2,"at":[4601.5,4587.5],"variant":"shingle_crab: 2, cove_crab: 1, blue_crab: 1"},
+		{"name":"Prowl23_23b","creature":"toad","count":2,"at":[4551.5,4495.5],"variant":"bog_toad: 2, red_toad: 1"}
 	],
 	"residents": [],
 	"regions": [],

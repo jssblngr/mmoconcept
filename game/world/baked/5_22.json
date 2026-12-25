@@ -629,7 +629,7 @@
 	"dens": [
 		{"name":"Meadow5_22m","creature":"hare","count":3,"at":[1117.5,4354.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Beach5_22u","creature":"piper","count":7,"at":[1046.5,4409.5],"variant":"shore_piper"},
-		{"name":"Prowl5_22a","creature":"grouse","count":3,"at":[1138.5,4278.5],"variant":"wood_grouse"}
+		{"name":"Prowl5_22a","creature":"deer","count":6,"at":[1107.5,4240.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [
 		{"name":"Cobb","resident":"keeper","at":[1062.55,4283.5]}

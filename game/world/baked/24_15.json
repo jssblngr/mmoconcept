@@ -536,10 +536,10 @@
 	"dens": [
 		{"name":"Broad24_15a","creature":"deer","count":6,"at":[4789.5,2941.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow24_15l","creature":"strider","count":2,"at":[4699.5,3008.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Prowl24_15a","creature":"lynx","count":1,"at":[4714.5,2928.5],"variant":"wood_lynx"},
-		{"name":"Prowl24_15b","creature":"bristleback","count":1,"at":[4624.5,3005.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
-		{"name":"Prowl24_15c","creature":"grouse","count":6,"at":[4614.5,2892.5],"variant":"meadow_grouse"},
-		{"name":"Prowl24_15d","creature":"boar","count":1,"at":[4768.5,3021.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
+		{"name":"Prowl24_15a","creature":"deer","count":3,"at":[4714.5,2928.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl24_15b","creature":"bristleback","count":2,"at":[4624.5,3005.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl24_15c","creature":"bristleback","count":2,"at":[4614.5,2892.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl24_15d","creature":"wolf","count":4,"at":[4768.5,3021.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [],

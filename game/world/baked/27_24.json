@@ -369,9 +369,9 @@
 	"dens": [
 		{"name":"Meadow27_24b","creature":"bristleback","count":2,"at":[5359.5,4752.5],"variant":"bristleback: 3, pale_bristleback: 1"},
 		{"name":"Meadow27_24e","creature":"grouse","count":6,"at":[5245.5,4675.5],"variant":"meadow_grouse"},
-		{"name":"Prowl27_24a","creature":"fox","count":1,"at":[5311.5,4678.5],"variant":"red_fox"},
-		{"name":"Prowl27_24b","creature":"strider","count":2,"at":[5277.5,4752.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
-		{"name":"Prowl27_24c","creature":"stoat","count":4,"at":[5213.5,4785.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
+		{"name":"Prowl27_24a","creature":"bristleback","count":1,"at":[5311.5,4678.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl27_24b","creature":"strider","count":1,"at":[5277.5,4752.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl27_24c","creature":"beetle","count":1,"at":[5213.5,4785.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

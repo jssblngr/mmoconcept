@@ -393,9 +393,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow25_22c","creature":"deer","count":5,"at":[4967.5,4353.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl25_22a","creature":"deer","count":4,"at":[4828.5,4380.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Prowl25_22b","creature":"stoat","count":4,"at":[4903.5,4280.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Prowl25_22c","creature":"beetle","count":2,"at":[4892.5,4356.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
+		{"name":"Prowl25_22a","creature":"hound","count":1,"at":[4828.5,4380.5],"variant":"surf_hound"},
+		{"name":"Prowl25_22b","creature":"beetle","count":1,"at":[4903.5,4280.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl25_22c","creature":"beetle","count":1,"at":[4892.5,4356.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

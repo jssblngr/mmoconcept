@@ -433,7 +433,7 @@
 		{"name":"Meadow7_16f","creature":"grouse","count":6,"at":[1434.5,3096.5],"variant":"meadow_grouse"},
 		{"name":"Meadow7_16m","creature":"deer","count":5,"at":[1515.5,3088.5],"variant":"doe: 5, stag: 1"},
 		{"name":"Meadow7_16q","creature":"grouse","count":6,"at":[1499.5,3180.5],"variant":"meadow_grouse"},
-		{"name":"Prowl7_16a","creature":"bristleback","count":2,"at":[1350.5,3253.5],"variant":"bristleback: 3, pale_bristleback: 2, moss_bristleback: 3"}
+		{"name":"Prowl7_16a","creature":"hound","count":2,"at":[1350.5,3253.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

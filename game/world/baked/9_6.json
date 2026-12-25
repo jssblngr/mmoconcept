@@ -738,10 +738,10 @@
 	"dens": [
 		{"name":"Meadow9_6b","creature":"hare","count":4,"at":[1913.5,1253.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow9_6k","creature":"hare","count":3,"at":[1768.5,1269.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Prowl9_6a","creature":"fox","count":1,"at":[1843.5,1237.5],"variant":"red_fox"},
-		{"name":"Prowl9_6b","creature":"strider","count":1,"at":[1831.5,1302.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
-		{"name":"Prowl9_6c","creature":"boar","count":2,"at":[1764.5,1336.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
-		{"name":"Prowl9_6d","creature":"wolf","count":4,"at":[1901.5,1327.5],"variant":"grey_wolf"},
+		{"name":"Prowl9_6a","creature":"hound","count":2,"at":[1843.5,1237.5],"variant":"holt_hound"},
+		{"name":"Prowl9_6b","creature":"hound","count":2,"at":[1831.5,1302.5],"variant":"holt_hound"},
+		{"name":"Prowl9_6c","creature":"boar","count":3,"at":[1764.5,1336.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl9_6d","creature":"lynx","count":1,"at":[1901.5,1327.5],"variant":"wood_lynx: 3, shade_lynx: 1"},
 		{"name":"Prowl9_6e","creature":"fox","count":1,"at":[1759.5,1193.5],"variant":"red_fox: 5, black_fox: 1"}
 	],
 	"residents": [],
