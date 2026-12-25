@@ -44,6 +44,7 @@ func run():
 	paying()
 	statues()
 	broken()
+	standing()
 	saves()
 	shared()
 	data()
@@ -144,6 +145,19 @@ func statues():
 	check(Earth.touch(book,far.at+Vector2(2,0),0)==Earth.WORDS.touched and Earth.touch(book,far.at+Vector2(2,0),0)=="","touched once")
 	check(Earth.nearest(book,far.at+Vector2(300,0)).id==far.id,"the nearest they have touched")
 	check(Earth.nearest(book,Earth.STATUES[0].at).id==far.id,"which may be far off")
+
+# Each stands where the rules say, solid, with room before it to come up.
+func standing():
+	var motion := Motion.new()
+	for s in Earth.STATUES:
+		motion.ensure_at(s.at)
+		if not motion.clear_spot(s.at,0):
+			set.append(s.id)
+			check(motion.clear_spot(Earth.lap(s),0),"room in front of him: "+s.id)
+			check(Earth.lap(s).distance_to(s.at)<Earth.DATA.touch,"and near enough to touch him: "+s.id)
+	for id in ["pebblewick","south_wood"]:
+		check(id in set,"he stands in "+id)
+var set := []
 
 func broken():
 	var book := fresh()

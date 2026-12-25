@@ -261,7 +261,8 @@ def grow(builders, land, roads):
                   (1680,2910,75),(1308,3928,52),(1460,5260,25),(1400,4112,29),(1752,4968,27),(1846,2960,17),(1066,4284,50),(1090,4246,34),(1110,4214,26),
                   *[(s["view"][0]+q*.5,s["view"][1]-q*.866,34) for s in CLIFFS for q in (-45,-10,25)],
                   (*frontier.CEDARHEARTH,70),(*frontier.ROSTOCK,66),(*frontier.TAMARAK,46),(4640,3850,36),(3078,5182,20),
-                  (4862,3944,46),(4640,6170,40),(3452,3792,24),(3768,3886,22),(3870,5992,10)]:
+                  (4862,3944,46),(4640,6170,40),(3452,3792,24),(3768,3886,22),(3870,5992,10),
+                  (2653,1693.6,12.5),(2650,1702,8.5)]:          # light falls on the shrine in the wood
         draw.ellipse((x-r,n-r,x+r,n+r),fill=1)
     for b in builders.values():
         for _,rp,lx,_,ln,_,_,*rest in [(*q,None) for q in b.props+b.markers]:

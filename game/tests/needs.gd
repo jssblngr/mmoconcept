@@ -77,7 +77,8 @@ func lots():
 		for line in people[id].slips:
 			check(not digits.search(line),"no figures: "+line)
 			for word in ["shrine to the sun","sun shrine","sun’s shrine","temple"]:
-				check(word not in line.to_lower(),"nobody says it outright: "+line)
+				# Bram may say that there is none here (lore, 24 December).
+				check(word not in line.to_lower() or id=="master" and "Not this one." in line,"nobody says it outright: "+line)
 
 # ------------------------------------------------------------ where things lie
 

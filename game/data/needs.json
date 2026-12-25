@@ -77,7 +77,7 @@
 			]
 		},
 		"master": {
-			"slips": ["I pass at night and the lamp’s lit. I pass at noon and there’s somebody up there with it. That’s a long shift, for a lamp.", "Every road I’ve guarded had a shrine on it somewhere. Not this one. We’ve a lighthouse. I’ve stopped asking."],
+			"slips": ["I pass at night and the lamp’s lit. I pass at noon and there’s somebody up there with it. That’s a long shift, for a lamp.", "Every road I’ve guarded had one of the Sun’s shrines on it somewhere. Not this one. We’ve a lighthouse. I’ve stopped asking."],
 			"needs": [
 				{"thing": "bootlace", "title": "a bootlace", "mutters": ["One boot’s flapping. It would be a boot.", "One lace. How do you lose one lace?"], "tell": "A bootlace. Leather, long as I am. I’ve been round the village all day in a boot and a half.", "look": "lace", "color": "e0b98a", "places": [[1431.6, 3917.4, "I felt it go somewhere on the south side of the green."], [1493.0, 3952.0, "I ran down the east road and back. I came back slower."]], "found": "You pick up a leather bootlace. It goes on for some time.", "give": "Here’s your bootlace", "thanks": ["That’s a whole boot again. You’ve no idea. One lap. Just a small one, to celebrate."]},
 				{"thing": "waterskin", "title": "a full waterskin", "mutters": ["Dry as a drum.", "I left it with somebody. Somebody wet."], "tell": "My waterskin. I left it with Sella to be filled. That was the day before yesterday. I’ve been too thirsty to go back.", "from": "care", "ask": "Is Bram’s waterskin here?", "handed": "It’s been full for two days, the poor thing. I’ve been talking to it. Take it to him slowly.", "give": "Sella filled your waterskin", "thanks": ["Ahh. She’s been talking to it, hasn’t she? You can taste it. It’s kinder."]}

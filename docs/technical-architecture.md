@@ -396,6 +396,8 @@ The habit `lure` in [wild.gd](../game/wild.gd) never attacks. It keeps ahead of 
 - **In the save** it is `earth`: how often and until when, what was owed and for how long, the shrines touched, the mud. It is read with care, so a spoilt one costs nothing but itself, and the archive keeps its number.
 - **Mud** is one bit of the byte for what is on their head. Each client lets it fade by itself ([mud.gd](../game/mud.gd)).
 
+The shrines themselves are two props, `props/shrine/whole` and `broken`, shaped by [earth_shrine.py](../tools/earth_shrine.py): the stone has its own look (`statue.gdshader`), and the tree wears the wild woods' leaf sheet, so it turns, falls and takes snow like any other. Where the game thinks they are (`earth.json`) and where they stand (the tiles, and `build_world.py` for a full build) must be changed together; `tests/earth.gd` looks for them.
+
 ## 0.62 · The lighthouse, the needs and the coal
 
 Protocol 56, archive 17. **Spoilers.**
