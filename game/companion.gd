@@ -57,6 +57,19 @@ func receive(row,tick,every:=1):
 	if samples.size()>10:
 		samples.pop_front()
 
+# In company of a few everybody is shown as well as can be. In a crowd that is for
+# the nearest (shared.gd); the others glide on every step like them, but are posed
+# every other step when they walk and every third when they don't, with their
+# cloth in one piece, as villagers are (neighbors.gd). Those the camera doesn't see
+# are not posed at all.
+var lively := true
+var turn := 0                    # so that they are not all posed on the same step
+var owed := 0.0                  # time and ground since they were last posed
+var walked := Vector2.ZERO
+var heard = null                 # the last that was told of them, and
+var shown_row = null             # what they are dressed by
+const OFF_SCREEN := 5.0          # metres beyond the edge, for their shadows
+
 func animate(coast,dt):
 	var last: int = samples.back()[0]
 	# Told of more often again: catch up little by little.
@@ -76,57 +89,53 @@ func animate(coast,dt):
 	if coast.stream and coast.stream.hides(point):
 		visible = false
 	if not visible:
+		owed = 0.0
+		walked = Vector2.ZERO
 		return
-	var spot := Vector3(point.x,coast.motion.map.height(point,storey),-point.y)
-	if coast.sea and storey==0:
-		var ground := spot.y
-		spot.y += coast.sea.footing(point,ground)-coast.pool_view.depth(point)
-		coast.sea.wade(self,point,ground)
-	if coast.doorway:
-		spot += coast.doorway.lift(point)
-	var jumped := position.distance_squared_to(spot)>2.25
-	position = spot
-	if jumped:
-		reset_physics_interpolation()
+	if not is_same(row,heard):
+		heard = row
+		if row.size()>=33:
+			follow_shot(coast,row[32],storey)
+	walked += point-before
+	owed += dt
+	var due := lively or not posed
+	if not due:
+		turn += 1
+		due = turn%(2 if walked.length_squared()>1e-8 else 3)==0
+	if due or point!=before:
+		var spot := Vector3(point.x,coast.motion.map.height(point,storey),-point.y)
+		if coast.sea and storey==0:
+			var ground := spot.y
+			spot.y += coast.sea.footing(point,ground)-coast.pool_view.depth(point)
+			coast.sea.wade(self,point,ground)
+		if coast.doorway:
+			spot += coast.doorway.lift(point)
+		var jumped := position.distance_squared_to(spot)>2.25
+		position = spot
+		if jumped:
+			reset_physics_interpolation()
+			due = true
+	if not due or not lively and posed and not in_view(coast.camera):
+		return
+	posed = true
+	if distant==lively:
+		distant = not lively
+		cast()
 	preload("res://prediction.gd").pose(state,row)
-	if row.size()>=21:
-		warm_ember((0.0 if row.size()>35 and row[35] else 1.0) if row[15]=="Healer" else coast.coal_heat(point))
-		show_stone(row[16])
-		from_water = row[13]
-		var condition := ""
-		if state.health<=0:
-			condition = " · Can be raised" if state.fall==1 else " · Deep fall"
-		tag.text = name_tag+" · "+row[15]+condition
-		update_health_bar()
+	if not is_same(row,shown_row):
+		shown_row = row
+		appear(row)
+	if row.size()>=21 and row[15]!="Healer":
+		warm_ember(coast.coal_heat(point))
 	state.cooldown = maxf(0,state.cooldown-elapsed/60)
-	if row.size()>=26 and row[25]!=body:
-		set_body(row[25])
-		tag.position.y = 2.15*lerpf(stature(),1,.25)
-	if row.size()>=34:
-		arm("Dagger" if row[33] else "Sword")
-	if row.size()>=35:
-		set_guise(row[34])
-	var outfit := [row[9],row[10]]
-	if row.size()>=25:
-		outfit.append_array(row.slice(21,25))
-	if clothing!=outfit:
-		clothing = outfit
-		dress.callv(outfit)
-	if row.size()>=29:
-		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "")
-	if row.size()>=37:
-		moonlit(row[36])
 	if row.size()>39:
-		mud = Mud.fade(mud,row[39],dt)
+		mud = Mud.fade(mud,row[39],owed)
 		Mud.advance(self,mud)
-	if row.size()>=33:
-		show_bow(row[29])
-		bow_drawn = row[30]
-		bow_loaded = row[31]>0
-		follow_shot(coast,row[32],storey)
 	if fallen and state.health>0:
 		pose(Vector2.ZERO,0,state)
-	pose(point-before,dt,state)
+	pose(walked,owed,state)
+	owed = 0.0
+	walked = Vector2.ZERO
 	if not streak and state.cooldown>state.interval*.65:
 		streak = coast.streak.duplicate()
 		add_child(streak)
@@ -134,6 +143,61 @@ func animate(coast,dt):
 		show_arc(streak,state)
 	var screen = coast.camera.unproject_position(position+Vector3.UP)
 	tag.visible = not coast.surveying and (selected or (bar.visible and point.distance_to(coast.motion.point)<8) or screen.distance_to(get_viewport().get_mouse_position())<44)
+
+var posed := false
+
+func in_view(camera: Camera3D) -> bool:
+	for plane in camera.get_frustum():
+		if plane.distance_to(position)>OFF_SCREEN:
+			return false
+	return true
+
+# In a crowd what they carry throws no shadow of its own, and neither does a beard:
+# half of what there was to draw of somebody was that. Everything else does.
+const SHADELESS := ["Sword","Beard","Mend"]
+func cast():
+	for part in SHADELESS:
+		var piece = skeleton.get_node_or_null(part)
+		if piece is GeometryInstance3D:
+			piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if distant else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+# What they are told to look like, whenever there is something new to go by.
+func appear(row):
+	if row.size()>=21:
+		if row[15]=="Healer":
+			warm_ember(0.0 if row.size()>35 and row[35] else 1.0)
+		show_stone(row[16])
+		from_water = row[13]
+		var condition := ""
+		if state.health<=0:
+			condition = " · Can be raised" if state.fall==1 else " · Deep fall"
+		tag.text = name_tag+" · "+row[15]+condition
+		update_health_bar()
+	if row.size()>=26 and row[25]!=body:
+		set_body(row[25])
+		tag.position.y = 2.15*lerpf(stature(),1,.25)
+	if row.size()>=34:
+		arm("Dagger" if row[33] else "Sword")
+	if row.size()>=35 and row[34]!=guise:
+		set_guise(row[34])
+		if distant:
+			cast()
+	var outfit := [row[9],row[10]]
+	if row.size()>=25:
+		outfit.append_array(row.slice(21,25))
+	if clothing!=outfit:
+		clothing = outfit
+		dress.callv(outfit)
+		if distant:
+			cast()
+	if row.size()>=29:
+		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "")
+	if row.size()>=37:
+		moonlit(row[36])
+	if row.size()>=33:
+		show_bow(row[29])
+		bow_drawn = row[30]
+		bow_loaded = row[31]>0
 
 # The server tells where an arrow left from, which way and how far it was sent.
 # Where it goes from there is worked out here, as for one's own.

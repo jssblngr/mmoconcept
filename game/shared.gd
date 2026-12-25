@@ -476,6 +476,7 @@ func teardown_world():
 	for other in others.values():
 		other.queue_free()
 	others.clear()
+	unmade.clear()
 	selected = ""
 	if coast.murmurs:
 		coast.murmurs.clear()
@@ -631,6 +632,27 @@ func _physics_process(dt):
 				close_peer()
 				fail("%s isn’t answering at %s. The server may be offline, or the address may have changed. Check with your host." % [server_name(),target.address])
 
+# A figure takes some milliseconds to make. A few are made at once. Out of a crowd
+# the rest follow over the next steps, the nearest first, or the game would stand
+# still for as long as they all take.
+const MAKING := 6000         # microseconds of a step for that
+var unmade := []             # the nearest first
+var about := {}              # rows of whoever is about, as last told,
+var about_tick := 0          # and when
+func make_others():
+	var began := Time.get_ticks_usec()
+	while unmade and (others.size()<LIVELY or Time.get_ticks_usec()-began<MAKING):
+		var name_tag: String = unmade.pop_front()
+		var data = about[name_tag]
+		var actor = preload("res://companion.gd").new()
+		coast.add_child(actor)
+		actor.setup(name_tag,data)
+		actor.set_selected(name_tag==selected)
+		actor.lively = others.size()<LIVELY
+		actor.turn = others.size()
+		others[name_tag] = actor
+		actor.receive(data,about_tick)
+
 func snapshot(frame: Array):
 	var f = coast.fight
 	if not prediction.accept(f,frame,who):
@@ -684,25 +706,39 @@ func snapshot(frame: Array):
 		if not frame[1].has(name_tag):
 			others[name_tag].queue_free()
 			others.erase(name_tag)
+	unmade.clear()
+	about = frame[1]
+	about_tick = frame[0]
 	for name_tag in frame[1]:
 		if name_tag==who:
 			continue
-		var data = frame[1][name_tag]
+		if not others.has(name_tag):
+			unmade.append(name_tag)
+			continue
 		# Whoever is not told of stands as they stood, or is told of less often.
 		var every: int = frame[15].get(name_tag,0) if frame.size()>15 else 1
-		if not others.has(name_tag):
-			every = maxi(every,1)
-			var actor = preload("res://companion.gd").new()
-			coast.add_child(actor)
-			actor.setup(name_tag,data)
-			actor.set_selected(name_tag==selected)
-			others[name_tag] = actor
 		if every:
-			others[name_tag].receive(data,frame[0],every)
+			others[name_tag].receive(frame[1][name_tag],frame[0],every)
+	if unmade:
+		if unmade.size()>1:
+			var from: Vector2 = f.motion.point
+			unmade.sort_custom(func(a,b): return about[a][0].distance_squared_to(from)<about[b][0].distance_squared_to(from))
+		make_others()
 
 	var wisps: Dictionary = frame[14] if frame.size()>14 else {}
 	if coast.drift and (wisps.get("lights",[]) or coast.drift.others):
 		coast.drift.receive(wisps.get("lights",[]).map(func(l): return [l[0],row[0]+l[1]]),frame[0])
+
+# In a crowd only the nearest are shown as well as can be, and whoever is selected
+# (companion.gd lively).
+const LIVELY := 12
+const LOOK := 10             # steps between one look about and the next
+static func look_about(there: Array,from: Vector2):
+	if there.size()>LIVELY:
+		there = there.duplicate()
+		there.sort_custom(func(a,b): return a.point.distance_squared_to(from)<b.point.distance_squared_to(from))
+	for i in there.size():
+		there[i].lively = i<LIVELY or there[i].selected
 
 func play(heading: Vector2,dt: float):
 	if not online:
@@ -723,6 +759,10 @@ func play(heading: Vector2,dt: float):
 	# The step may have led through a doorway of the hive.
 	if coast.doorway:
 		coast.doorway.look(coast.seen_at())
+	if unmade:
+		make_others()
+	if prediction.sequence%LOOK==0:
+		look_about(others.values(),coast.motion.point)
 	for other in others.values():
 		other.animate(coast,dt)
 	var display: Vector2 = f.motion.point+prediction.offset

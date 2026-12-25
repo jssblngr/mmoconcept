@@ -170,7 +170,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		fallen = minf(1,fallen+dt)
 	elif steer_body and not facing.is_zero_approx():
 		var angle := -atan2(facing.x,facing.y)
-		rotation.y = angle if dt==0 else lerp_angle(rotation.y,angle,.32)
+		# Whoever is posed less often (companion.gd) turns as quickly as anybody.
+		rotation.y = angle if dt==0 else lerp_angle(rotation.y,angle,.32 if dt<.02 else 1-pow(.68,dt*60))
 	var distance := travel.length()
 	speed = move_toward(speed,distance/dt if dt>0 else 0.0,dt*42)
 	# Walk and run share foot phase. Scale cadence with the shortened stride near idle.
