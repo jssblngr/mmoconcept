@@ -749,7 +749,7 @@ The pictures, and how each creature could play, are on `claude/lore-deep`, in `d
 - *Walking shakes it off.* With every step it ends sooner. Whoever stands keeps it at its strongest.
 - *The lie comes to you.* The Hollows walk up looking like friends who come to help. A healer who gives them a hand is mending a Hollow.
 
-**So you have to move and judge, and there is one thing to judge by: breath.** It's always cold there, and whoever is alive has breath before their mouth. The false one has none. Nobody says so.
+**So you have to move and judge, and there is one thing to judge by: breath.** It's always cold there, and whoever is alive has breath before their mouth. The false one has none. Nobody says so. *Breath may be too small to see from the play camera. The spare idea is that the false one throws no shadow in the torchlight. Try both.*
 
 **What ends it at once:** a scholar's blue light, which shows what is there, or a friend's hand.
 
