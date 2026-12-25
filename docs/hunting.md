@@ -4,7 +4,7 @@
 
 Asked by the creator on 25 December: *"What are the hunting zones and recommended prey for players by rank level? Rats until when?"* and *"where to find such creatures, and how that works out with the progression of surrounding areas around Pebblewick."*
 
-The numbers come from [tests/prey.gd](../game/tests/prey.gd): duels in the game's own server code, a Fighter and a Healer with their lessons spread evenly, one creature or a whole den at a time. The players in it fight steadily and never run, so a careful person does better and a careless one worse. "Ranks" are all of a traveller's ranks together. No creature's level is ever shown to a player.
+The numbers come from [tests/prey.gd](../game/tests/prey.gd): duels in the game's own server code, a Fighter and a Healer with their lessons spread evenly, one creature or a whole den at a time, with **the dagger** that everybody lands with since 0.76. The players in it fight steadily and never run, so a careful person does better and a careless one worse. "Ranks" are all of a traveller's ranks together. No creature's level is ever shown to a player.
 
 ## Rats until when?
 
@@ -41,14 +41,14 @@ So: **granary rats for the first few minutes, mill rats to about 30 ranks, vicio
 
 ## What to hunt, by ranks
 
-For a Fighter. "Alone" is one creature they beat every time and keep half their Health or more. "Careful" is one they nearly always beat, at a price. "A whole den" is one they win at least four times in five without help.
+For a Fighter with the dagger. A sword makes little difference against one creature and a good deal against two or three. "Alone" is one creature they beat every time and keep half their Health or more. "Careful" is one they nearly always beat, at a price. "A whole den" is one they win at least four times in five without help.
 
 | Ranks | Alone | Careful | A whole den | Leave |
 | --- | --- | --- | --- | --- |
-| **0–5** | rats, hares, crabs, pond and spotted newts, a dor beetle, one stoat, one bristleback | rust and pale bristlebacks, a sow | reed stoats, shingle crabs, pond newts, dor beetles | a whole shed of mill rats, dusk stoats together, any pack |
+| **0–5** | rats, hares, crabs, pond and spotted newts, a dor beetle, one stoat, one bristleback | rust and pale bristlebacks, a sow | reed stoats, shingle crabs, pond newts, dor beetles | two mill rats or more, dusk stoats together, any pack |
 | **6–20** | and a grey strider, a rust bristleback, one holt hound | pale and moss bristlebacks, a sow, a wood lynx, a red boar | the same | hounds, sows and wolves in numbers, black bristlebacks |
-| **20–50** | and a pale bristleback, a sow, a red newt, then a rust beetle, a wood lynx, a white strider | horned beetle, red boar, crested strider, king toad, tusker | and blue crabs | any wolf pack, two hounds, a black bristleback |
-| **50–100** | and a red boar, a moss bristleback | tusker, black bristleback, shade lynx, king toad, mossback | and dusk stoats, bog toads, spotted newts | wolf packs, gloam hounds, hoary gulons, moose, bears |
+| **20–50** | and a pale bristleback, a sow, a red newt, a rust beetle, a white strider, then a wood lynx | horned beetle, red boar, crested strider, king toad | from about 35, mill rats and blue crabs | any wolf pack, two hounds, a black bristleback |
+| **50–100** | and a red boar, a moss bristleback | tusker, black bristleback, king toad, mossback | and bristlebacks, dusk stoats, spotted newts, later bog toads | wolf packs, gloam hounds, hoary gulons, moose, bears |
 | **100** | and a horned beetle | the same, a gloam hound, a great cove crab | and holt hounds, sows | wolf packs, moose, bears, a lichen mossback |
 
 **Healers** mend themselves as they go, and since 0.72.1 their blows glance off what is beyond them when nobody keeps it busy. Alone:
@@ -57,7 +57,7 @@ For a Fighter. "Alone" is one creature they beat every time and keep half their 
 | --- | --- | --- |
 | **0–10** | rats, hares, shingle crabs, pond newts, dor beetles, reed stoats in any number, and from the first evening a spotted newt | one bristleback, which costs half their Health at any rank |
 | **10–20** | and a bog toad, a white stoat | a grey strider |
-| **20–100** | and a grey strider, a dusk stoat, blue crabs | a rust bristleback, and a pale one at about 75 ranks |
+| **20–100** | and a grey strider, a dusk stoat, blue crabs | a rust bristleback |
 
 Anything past that is for company, as 0.72.1 wants it. It leaves a Healer who only hunts alone the same half dozen creatures from 20 ranks to 100. All of them live within 1,050 m, and they still teach that long.
 
@@ -87,6 +87,6 @@ By number, what suits a beginner and bites (to lesson 4) went from 28 creatures 
 ## Left as it is, for the creator to judge
 
 - **Stoats pay little for their trouble.** A reed stoat gives 25 to a newcomer and a bristleback 50, a mill rat 44. If the fields should win over the sheds sooner, raise the reed stoat's `xp` from 20 to about 28.
-- **The sheds are the best place for the first hour,** eight biting rats that are back in twenty seconds. With four or more newcomers at once they would be in each other's way, and a third shed at the Wickless would be the cheapest answer.
+- **The sheds are the best place for the first hour,** eight biting rats that are back in twenty seconds. With the dagger two mill rats at once win against a newcomer about one time in three. With four or more newcomers they would be in each other's way, and a third shed at the Wickless would be the cheapest answer.
 - **Archers seldom get a first shot unseen.** A bow reaches 9 m and most hunters now notice from 12 to 19.
 - **Nobody tells a newcomer any of this.** Tarn, Orris or Wenna could say in their own words which way is gentle. Not written.
