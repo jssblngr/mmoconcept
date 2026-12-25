@@ -4,6 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.68.1 · Only sand · 25 December 2026
+
+- **The two old flat stones at Moonpool are gone.** They hadn’t done anything for a while. Ula has her own idea of where they went.
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.68 · Healers give of themselves · 25 December 2026
 
 ![A Healer out of Spirit goes on with their own Health, in red light, beside somebody mended in gold](art/healing/giving-day.jpg)
