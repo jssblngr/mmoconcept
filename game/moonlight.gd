@@ -114,13 +114,14 @@ static func lasts(book) -> float:
 	return GIFT.lasts+RANK.lasts*mini(ranks(book),LESSON.most)
 
 # What others may see of it (protocol.gd put_row): nothing, or how far up them it
-# stands and how far it reaches. climbing: how far it has come in the pool. The
-# pool's reaches as far for everybody. Their own sinks with the last of their Spirit.
+# stands, how far it reaches, and whether it is their own. climbing: how far it has
+# come in the pool. The pool's reaches as far for everybody. Their own sinks with the
+# last of their Spirit.
 static func shown(book,climbing:=0.0) -> Array:
-	var out := [maxf(level(book),climbing),float(GIFT.reach)]
+	var out := [maxf(level(book),climbing),float(GIFT.reach),false]
 	if book.moon.on:
 		var stands := clampf(book.fight.player.spirit/(cost(book)*GIFT.fades),.05,1.0)
-		out = [maxf(out[0],stands),maxf(own_reach(book),out[1] if out[0]>0 else 0.0)]
+		out = [maxf(out[0],stands),maxf(own_reach(book),out[1] if out[0]>0 else 0.0),true]
 	return out if out[0]>0 else []
 
 # ------------------------------------------------------------ their own
@@ -139,8 +140,10 @@ static func owns(book) -> bool:
 static func cost(book) -> float:
 	return OWN.costs-Training.mellow(RANK.saves,RANK.saves_limit,ranks(book)-OWN.from)
 
+# In steps as fine as others are told of (protocol.gd put_row), because it carries
+# them over the lagoon, and their own game has to know how far.
 static func own_reach(book) -> float:
-	return OWN.reach+Training.mellow(RANK.reach,RANK.reach_limit,ranks(book)-OWN.from)
+	return snappedf(OWN.reach+Training.mellow(RANK.reach,RANK.reach_limit,ranks(book)-OWN.from),.125)
 
 # Night, or rock or a roof overhead at any hour.
 static func dark_enough(motion,hour: float) -> bool:
@@ -161,12 +164,14 @@ static func turn(book,on: bool,dim: bool) -> String:
 	if no:
 		return no
 	book.moon.on = true
+	book.fight.motion.lit = own_reach(book)
 	return chill(book)
 
 static func put_out(book) -> String:
 	if not book.moon.on:
 		return ""
 	book.moon.on = false
+	book.fight.motion.lit = 0.0
 	return chill(book)
 
 # The cold begins, or begins again. Said only to somebody who was warm.
@@ -182,6 +187,7 @@ static func burn(book,dt: float) -> bool:
 	p.spirit = maxf(0.0,p.spirit-cost(book)*dt)
 	p.quiet = Training.SPIRIT.waits
 	if p.spirit>0 and p.health>0:
+		book.fight.motion.lit = own_reach(book)
 		return false
 	put_out(book)
 	return true
@@ -229,3 +235,12 @@ static func scolding(book,id: String,context: Dictionary) -> String:
 		return ""
 	book.moon.told = true
 	return POOL.scolds
+
+# What Seren says to somebody who was led over the rocks on a night that has no way
+# (lagoon.gd), once that night, if they know each other.
+static func brought(book,id: String,context: Dictionary) -> String:
+	if id!=DATA.way.keeper or book.led==NEVER or not context.has("day"):
+		return ""
+	var tonight_: bool = book.led==night_of(context.day+context.get("hour",0.0)/24.0)
+	book.led = NEVER
+	return DATA.way.brought if tonight_ else ""

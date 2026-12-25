@@ -33,8 +33,8 @@ const BOXES := {
 	# Round, so three boxes across each other, up to the boards of the gallery.
 	"buildings/lighthouse":[[0,0,5.5,2.3,22.6],[0,0,4.2,4.2,22.6],[0,0,2.3,5.5,22.6]],
 }
-# Room overhead, but only a strip along the eaves, a beam, a gateway or the
-# crown of a tree, which is bare in winter (the Earth's shrine).
+# Room overhead, but only a strip along the eaves, a beam, a gateway, or leaves,
+# which let the rain through like those of any tree.
 const OPEN := ["buildings/cottage_a","buildings/cottage_b","buildings/stilt_hut","buildings/stockade_gate",
 	"coastal/log_landing","coastal/pier_section","ruins/arch","shrine/whole","walls/stockade"]
 const MOST := 24             # to a tile, and round a traveller (art/roofed.gdshaderinc)
