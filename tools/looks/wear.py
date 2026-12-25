@@ -142,7 +142,10 @@ class Garment:
         self.under_cloak = under_cloak
         self.legged = slot == "Pants" and not open_below    # Trousers: all inside them is gone, whatever would come through.
         self.tuck = {"Pants": "boots", "Shirt": "gloves"}.get(slot)
-        self.mend = None                                   # A function of a body and the places on it, to put right what fitted() can't.
+        self.mend = None                                   # A function of a body, places and weights, to put right what fitted() can't.
+        self.hide = None                                   # A function of a body, its triangles' middles and the garment on it: more that isn't drawn.
+        self.light = None                                  # A function of a body's places and the ways they face, by triangle and corner, to change those.
+        self.cloaked = None                                # As drawn_in(body, places, ways, cuts), for what goes under a cloak in a way of its own.
         self.skirted = False                               # A skirt deep enough that nobody can see the linen shorts under it.
         self.hand = None                                   # wear_hand.py: gloves are made on every figure's own hands.
         self.level = .85                                   # How far what no view shows is brought to the usual light of its piece.
@@ -727,6 +730,8 @@ def covered(g, body, v, solid):
     hidden = (any_[one] == 0)[t].all(1)
     if g.hand is not None:
         hidden |= g.hand.under(body, len(t))
+    if g.hide:
+        hidden |= g.hide(body, p[t].mean(1), v) & (flag[:, 1] < 2)
     if g.skirted:
         # Legs of linen would come through it at every step.
         c = p[t].mean(1)
@@ -869,17 +874,20 @@ def dress(g, body):
     """One garment on one body, written out."""
     v, w = fitted(g, body)
     if g.mend:
-        v = g.mend(body, v)
+        v, w = g.mend(body, v, w)
     n = lit(g, v)
+    if g.light:
+        n = g.light(v, n)
     k, rest = stand(body)[3:]
     whole = np.zeros((g.one.max() + 1, 3))
-    np.add.at(whole, g.one, normals(v, g.tris))
+    np.add.at(whole, g.one, normals(v, g.tris) if not g.light else np.stack([np.bincount(g.tris.ravel(), n.reshape(-1, 3)[:, c], len(v)) for c in range(3)], 1))
     more, t = np.zeros((len(g.tris), 3, 4)), g.tris
     if g.under_cloak and "--draft" not in sys.argv:
         way = unit(whole)[g.one]
-        into, lost = drawn_in(g, body, v, way)
+        draw = g.cloaked or (lambda *a: drawn_in(g, *a))
+        into, lost = draw(body, v, way)
         more[..., 0] = np.clip(into, 0, 1)[t] + 2 * (lost[t].all(1) | (g.face["hidden"] > 0))[:, None]
-        more[..., 2] = np.clip(np.maximum(into, drawn_in(g, body, v, way, ("fall_long", "fall_tails"))[0]), 0, 1)[t]
+        more[..., 2] = np.clip(np.maximum(into, draw(body, v, way, ("fall_long", "fall_tails"))[0]), 0, 1)[t]
     if g.slot == "Pants":                                  # What the painted tunic hangs over is not drawn with it.
         more[..., 3] = over_tunic(body, v[t].mean(1))[:, None]
     if g.tuck:
