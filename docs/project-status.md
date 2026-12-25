@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** Of left and right: "felt good. hoping it scales well and curious how it works with fish you hook but can't catch". Of the proposal: "Build skill and rod".
 
-**On its branch, waiting for the creator's word to merge.** Built and tested on Linux, not tried on a Mac. Version `0.84.0`, protocol 74, archive 27, the land as it was. **Once 0.84 has saved a traveller, older versions can’t open them.**
+**On `main` since 25 December, at the creator’s word:** "merge away!" Built and tested on Linux, not tried on a Mac. Version `0.84.0`, protocol 74, archive 27, the land as it was. **Once 0.84 has saved a traveller, older versions can’t open them.**
 
 ![A pollock too strong for the line, the ash rod, and Tarn's answer](art/making/fishing_skill.jpg)
 
