@@ -4,7 +4,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## 0.73 · The sea chest · 25 December
 
-**On the branch `claude/funny-dirac-pakmsq`, not yet on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.73.0`, protocol 63, archive 21, tile check `1991ac30c6f5`. **Host and players update together.** Once 0.73 has saved a traveller, older versions can’t open them.
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.73.0`, protocol 63, archive 21, tile check `1991ac30c6f5`. **Host and players update together.** Once 0.73 has saved a traveller, older versions can’t open them.
 
 ![The chest, open beside the satchel](art/chest/open.jpg)
 
