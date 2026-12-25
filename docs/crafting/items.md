@@ -14,7 +14,7 @@ This goes further than [materials](materials.md) and [finished goods](goods.md):
 ## In two minutes
 
 1. **Twelve places on you,** where today there are eight. Two of the new ones hold a weapon ready, the others are a necklace and one ring (*all four decided*). No earrings, no bracelets, no second ring.
-2. **Bags stay as they are:** 8, 14 and 20 spaces. One more at 26, and that's the end. Twice as many goods fit in each space.
+2. **Bags stay as they are:** 8, 14 and 20 spaces. One more at 26, and that's the end. Twice as many goods fit in each space since 0.73.
 3. **Yes to a storage container: one sea chest,** which came off the Marigold with you (*decided*). It stands in one place, and moving it means putting it on Barrow's coach.
 4. **A creature gives only what it's made of,** or what it could have swallowed, worn or hoarded. Everything else comes from a person.
 5. **Rare drops are parts, not finished things.** Your healer's amulet starts as a warm stone out of a very old mossback. 1% turned out to be exactly the right size, and two such pieces as many as anybody should wear. [Why](named.md#what-1-is-worth)
@@ -63,17 +63,17 @@ This goes further than [materials](materials.md) and [finished goods](goods.md):
 | **Hide pack** | 20 | Tarn, 12 glints and four hound hides. Built. Later made |
 | **Expedition pack** | 26 | Made only, by all seven guilds. Two hours of work. Has a bedroll on it |
 
-- **Ten to a space, not five.** Goods are getting [three grades](making.md), and each grade takes its own space. With five to a space that shrinks a satchel to about a third of its use. Ten makes up for some of it. *One number in the code.*
+- **Ten to a space, not five.** *Built in 0.73.* Goods are getting [three grades](making.md), and each grade takes its own space. With five to a space that shrinks a satchel to about a third of its use. Ten makes up for some of it.
 - **Logs, ore, stone, sand and clay never go in a bag.** They're [carried in both hands](making.md#gathering). *Accepted on 23 December. Since [0.72](../decisions.md#25-december--making-things-simpler) wood in the satchel is being thought about again. If wood goes in, I'd leave ore and stone as they are.*
 - **No weights.** Weight is realistic, and it means arithmetic at the edge of every fight. Spaces say the same thing at a glance.
 - **Bigger bags give nothing but room.** A hide pack might show on your back, but it doesn't slow you.
 
 ## The sea chest
 
-*You came on a ship. Of course there was a chest. **One chest in one place, moved by coach: decided by the creator, 25 December.** The numbers are proposed.*
+*You came on a ship. Of course there was a chest. **One chest in one place, moved by coach: decided by the creator, 25 December.** Built in 0.73, but for the coach and the bound chest. The numbers are proposed.*
 
 - **40 spaces,** one for each traveller. A joiner can make a bound one of 60.
-- **It stands in the Copper Kettle.** Orris minds it, and minds it being there: "It's in the way. It's been in the way since you got here. Leave it."
+- **It stands in the Copper Kettle,** just inside the door to the street. Orris minds it, and minds it being there: "It's in the way. It's been in the way since you got here. Leave it."
 - **You have to stand beside it.** There's no window into it from elsewhere, and no second one in the next town with the same things in it.
 - **It can travel.** For three glints Barrow takes it to Fort Rostock, as he would a passenger. He leaves in the morning and is there by night, a bit over an hour. If he [falls on the way](../decisions.md#24-december--the-supply-road), your chest lies in the road with him until somebody raises him. *It can't be lost, opened or robbed.* Two friends with a handcart can move it too.
 - **It isn't shared between your own travellers.** If it were, four of them would be one person with four bags, and [three pairs of hands behind lifetime gear](README.md#decisions) would mean nothing.
@@ -185,6 +185,7 @@ Nothing on this list replaces what came before. The dagger is still at the hip o
 - **Two weapons ready,** at the hip and on the back. A third in the satchel needs a quiet moment.
 - **One sea chest in one place,** moved by coach. No storage in every town.
 - **Rare parts can be sold,** and so can what is made from them.
+- **The hook ring** adds 1% to fishing skill, once there is such a thing.
 - **Fort Rostock gets [an auction house](trade.md#the-auction-house)** at some point. That's a session of its own.
 
 Everything else on these pages is still a proposal: every number, name, recipe and habit.
@@ -199,13 +200,13 @@ Everything else on these pages is still a proposal: every number, name, recipe a
 
 | | | |
 | --- | --- | --- |
-| **Ten to a space** | Tiny | One number, and a test |
+| **Ten to a space** | *Built in 0.73* | One number, and a test |
 | **Hip and back** | Middling | The bar already changes what's in hand. New: more than one weapon exists at all, and the picture shows it hanging there |
 | **Neck and finger** | Small | Two more places like the mantle's, and one factor each |
-| **The chest** | Middling | A second bag that's saved with you, a window beside it, and a place it stands. *Moving it by coach can come later* |
+| **The chest** | *Built in 0.73* | A second bag that's saved with you, a window beside it, and a place it stands. *Not yet: moving it by coach, and the bound chest of 60* |
 | **Food at a fire** | Small | Bandages already do nearly this |
 
-**First, if you want to see something soon:** ten to a space, then the chest, then [Old Marrow's claw](named.md#what-it-costs-to-build). None of them needs the crafting system.
+**Next, if you want to see something soon:** [Old Marrow's claw](named.md#what-it-costs-to-build). It doesn't need the crafting system either.
 
 ## How it was measured
 

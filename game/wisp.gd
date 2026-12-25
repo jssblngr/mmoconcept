@@ -156,6 +156,10 @@ static func veil(world,viewer,frame: Array) -> Array:
 	for who in frame[1]:
 		if who==viewer.who or (frame[1][who][26]==0 and seen.call(frame[1][who][0])):
 			players[who] = frame[1][who]
+			# Nor whose own moonlight shows what lies under the water (lagoon.gd), and
+			# at the lagoon no moonlight at all.
+			if who!=viewer.who and players[who][36]:
+				players[who][36] = [] if world.lagoon.centre.distance_squared_to(players[who][0])<world.Lagoon.NEAR*world.Lagoon.NEAR else [players[who][36][0],players[who][36][1],false]
 	var row: Array = players[viewer.who]
 	row[0] = light.point
 	row[1] = light.velocity
