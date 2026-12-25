@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 69
+const PROTOCOL := 71
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -517,10 +517,12 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	# The highest bit of what they are says that a Healer's ember is dark (0.62).
 	# The same bit of what's on their head says that a Healer is giving their own
 	# Health, and of their shirt that it is to whoever is told (0.68).
-	# That of their pants says they are muddy (earth.gd).
+	# That of their pants says they are muddy (earth.gd), and of their boots that the
+	# ember in their hand burns lower than it could (coal.gd).
+	var low: bool = row.size()>40 and row[16] and row[40]<1.0
 	var giving: int = row[37] if row.size()>38 else 0
 	for k in [9,10,15,21,22,23]:
-		s.put_u8(token(row[k])|(128 if k==15 and row.size()>35 and row[35] or k==9 and moonlit or k==10 and giving>0 or k==21 and giving>1 or k==22 and row.size()>39 and row[39] else 0))
+		s.put_u8(token(row[k])|(128 if k==15 and row.size()>35 and row[35] or k==9 and moonlit or k==10 and giving>0 or k==21 and giving>1 or k==22 and row.size()>39 and row[39] or k==23 and low else 0))
 	s.put_u32(row[11])
 	# The creature this traveller is engaged with, by id; 0 for none.
 	s.put_u32(roster[row[12]].id if row[12]>=0 and row[12]<roster.size() else 0)
@@ -548,10 +550,12 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 		s.put_u8(roundi(clampf(row[36][1],0,15.875)*8)|(128 if row[36].size()>2 and row[36][2] else 0))
 	if giving>0:
 		s.put_u8(row[38])
+	if low:
+		s.put_u8(floori(clampf(row[40],0,1)*255))
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(40)
+	row.resize(41)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -569,6 +573,7 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[29] = flags&32!=0
 	row[33] = flags&128!=0
 	var moonlit := false
+	var low := false
 	row[37] = 0
 	row[38] = 0
 	row[39] = false
@@ -582,6 +587,8 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 			row[37] = 1 if k==10 else 2
 		elif k==22:
 			row[39] = n&128!=0
+		elif k==23:
+			low = n&128!=0
 		n &= 127
 		row[k] = STRINGS[n] if n<STRINGS.size() else ""
 	row[11] = s.get_u32()
@@ -610,6 +617,7 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 		row[36] = [level,(reach&127)*.125,reach&128!=0]
 	if row[37]:
 		row[38] = s.get_u8()
+	row[40] = s.get_u8()/255.0 if low else 1.0
 	return row
 
 # ---------------------------------------------------------------- weather

@@ -99,7 +99,7 @@ func solo(me: Array,foe: Array,dens: int,seed_: int) -> Dictionary:
 	var out := {"learned":0.0,"seconds":0.0,"homes":0,"fell":0,"lost":0.0,"fought":0.0}
 	var states := []
 	var trip: float = 2*foe[2]/PACE+20
-	var mends: bool = me[0]=="Healer"
+	var mends: bool = me[0]=="Healer" or me.size()>2     # or a Fighter with an ember
 	var worst := 0.0
 	hearth.linger = WALK if mends else 0.0
 	for i in dens:

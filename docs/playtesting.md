@@ -2542,6 +2542,44 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 
 **Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles were still made on others, so `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Since then tiles are made on the main thread there too, and [it no longer turns up](#without-a-screen-one-thread). Neither players nor the server were affected: a server draws nothing.
 
+## 0.81 · The chart in the ledger
+
+`tests/leaning.gd` checks where the marker goes and what never moves it, that far out isn't the same as advanced, that a class is found only by asking somebody who will deal with you, what must not be given away, that a server answers none of it and writes nothing down, and that a save keeps it. From `game/`:
+
+`XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/leaning.gd`
+
+Pictures of every page need a display: `tests/leaning_views.gd`, with how to run it at the top.
+
+**Linux results, 25 December.** Before and after: the seven suites, `tools/life.sh`, content, training, satchel, wire, halfway, bar, kindling and untraining, all without a failure. After only: `leaning.gd`, teachers (the run before was spoiled by an edit made while it ran) and `tools/shared.sh`. Pictures were drawn by a software renderer at 1280 × 720 and 2560 × 1440. All of them again, teachers and `tools/shared.sh` with them, once joined with 0.80.0. As 0.81.0, with only the numbers changed since: the seven suites, `tools/life.sh`, leaning, content, satchel, wire, chunking, training, halfway, kindling, accounts, sharing, select, `tools/shared.sh` and `tools/online.sh`, all without a failure. The fog's cost on an M1 Air and how the small triangles read on its screen still need the Mac.
+
+## 0.80 · Mab and a Fighter's ember
+
+From `game/`, each with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s`:
+
+| Run | What it covers |
+| --- | --- |
+| `tests/halfway.gd` | Passes or fails, in about a minute. How bright an ember burns. That sixty mixtures of today's Healer lessons give exactly the Healer of before. Mab's lessons for everybody, and that no Fighter's hand sinks with them. Sella, the coal and the lighthouse as a Fighter. That one without Tending mends nobody, that a dim ember is slower and dearer by as much as it is dim, that it warms anybody. The slow Spirit, the dearer wounds of one's own. Light falls and deep ones. Going dark and being lit. Saves from before and spoiled ones. What others are sent, to the byte |
+| `tests/embers.gd -- at=60 FFH EEE:0.5` | Three Fighters with embers beside two and a Healer. It prints numbers and passes no judgement. `hard` for one den at a time, `others` for embers that never mend their own. Run it before changing anything in `ember` or in Mab's lessons |
+| `sh tools/ember.sh` | At its end, two real clients: a Fighter's small ember, seen to be small, mends somebody |
+
+**The bots were wrong until 0.80.** A Healer in [evenings.gd](../game/tests/evenings.gd) chose the worst hurt anew at every step. Between two friends who were hurt alike they went to and fro and hardly mended either, because a hand rests a moment before it mends. Now they stay with one. It mattered where a group goes on at half its Health (`bold`, `climb.gd` in a three, `embers.gd`), and hardly at all in the two-hour evening and the hard fights. Three menders also ran after each other in rings.
+
+**Linux, Godot 4.7.2, isolated saves, first joined with 0.77.0: 0 failures** in the seven gameplay suites and `life.sh`, halfway, care, ember, giving, kindling, raising, training, teachers, untraining, first_ranks, moonstone, moonlight, wire, content, chunking, balance (alone and in company), group, hive, hive_fights (all three parts), archery, weapons, blows, named, chest, draw, creatures, tempers, danger, elusive, wild, pace, coach, barrow, needs, folk, toll, tibb, wisp, night, weather, bar, atlas, earth, crowd, indoors, hearths, signs, hands, chat, muse, haul, identity, accounts, sharing and select, and in `ember.sh`, `moon.sh`, `wisp.sh`, `chest.sh`, `shared.sh`, `online.sh` and `coach.sh`.
+
+**Again with 0.79.0 joined in, before it went to `main`:** 0 failures in all of these but the ones below, and in scribe, plots and display. `tests/picture.gd` compares the short way of telling with the whole picture some 150,000 times, now with small embers, dark ones and stowed ones among the crowd.
+
+**Fail here and on the untouched `main` alike,** one check each: `system` (**Z** isn't on the Keys page) and `hands` (a busy scene takes 0.34 to 0.37 ms a tick on this computer, where 0.3 is allowed). Not run: `walls`, `relief` and `expedition`, known to fail.
+
+**`leaks` failed too, and the fault was in the test.** It counted whoever left last, who is kept among those near until the next step: fourteen objects after a hundred joins and leaves, and the same after three hundred. It takes that step now and passes.
+
+**Changed on purpose:** the old check that a Fighter's coal never wakes, the number of teachers, and two old fixtures: a Healer made without the step that always follows a pledge, and one who knew nothing but fighting.
+
+**On the wire:** one byte more for each traveller nearby whose ember burns low, and none for anybody else.
+
+**Pictures,** at play zoom, by noon, at dusk and by night: a full ember and a dim one are told apart at once, two dim ones hardly. Mab's and Sella's windows, the Abilities page and the ledger were looked at too. With a stale shader cache every rendered run here ended in "Illegal instruction". `MESA_SHADER_CACHE_DISABLE=true` puts that right.
+
+**Not tried:** a Mac, people, bandages beside an ember, and what somebody of more than 300 ranks makes of it.
+
 ## 0.77 · Danger
 
 New suites, all without a display, from `game/`, each with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s`:

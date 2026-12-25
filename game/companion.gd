@@ -125,7 +125,7 @@ func animate(coast,dt):
 	if not is_same(row,shown_row):
 		shown_row = row
 		appear(row)
-	if row.size()>=21 and row[15]!="Healer":
+	if holds_coal(row):
 		warm_ember(coast.coal_heat(point))
 	state.cooldown = maxf(0,state.cooldown-elapsed/60)
 	if row.size()>39:
@@ -161,11 +161,17 @@ func cast():
 		if piece is GeometryInstance3D:
 			piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if distant else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
+# Whether what they have in their hand, if anything, is a coal that can be lit: a
+# Traveller's, a Fighter's that has gone dark, or one on its way to being theirs. A
+# Fighter's own ember never burns in full, so one that says nothing is no ember yet.
+static func holds_coal(row) -> bool:
+	return row.size()>=21 and (row[15]=="Traveller" or row[15]=="Fighter" and (row.size()<=40 or row[35] or row[40]>=1.0))
+
 # What they are told to look like, whenever there is something new to go by.
 func appear(row):
 	if row.size()>=21:
-		if row[15]=="Healer":
-			warm_ember(0.0 if row.size()>35 and row[35] else 1.0)
+		if not holds_coal(row):
+			warm_ember(float(not (row.size()>35 and row[35])),row[40] if row.size()>40 else 1.0)
 		show_stone(row[16])
 		from_water = row[13]
 		var condition := ""

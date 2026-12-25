@@ -7,6 +7,7 @@ const Training = preload("res://training.gd")
 const Voices = preload("res://voices.gd")
 const Fishing = preload("res://making/fishing.gd")
 const Needs = preload("res://needs.gd")
+const Lean = preload("res://lean.gd")
 const Coal = preload("res://coal.gd")
 const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
@@ -133,6 +134,13 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = Coal.DATA.sella.ready
 		elif Coal.carried(book):
 			message = Coal.DATA.sella.waits[book.coal]
+	elif id=="care" and book.profession=="Fighter":
+		if Coal.carried(book):
+			message = Coal.DATA.sella.ready if Coal.awake(book) else Coal.DATA.sella.waits[book.coal]
+		else:
+			var seen := Coal.shown_sella(book)
+			if seen:
+				message = seen
 	if id=="care" and Coal.dark(book):
 		message = Coal.DATA.sella.dark
 	if Coal.keeps(id) and Coal.hello(book):
@@ -164,7 +172,8 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		elif message!=person.hello:
 			message = (missed if missed else "Welcome back.")+" "+message
 		else:
-			message = missed if missed else Voices.greeting(book,id,message,context,chance)
+			var noticed := Lean.notice(book,id) if context.get("chart",false) and not missed else ""
+			message = missed if missed else noticed if noticed else Voices.greeting(book,id,message,context,chance)
 		var brought := Moonlight.brought(book,id,context)
 		if brought:
 			message = brought
@@ -351,6 +360,10 @@ static func hand_over(book,id: String) -> Array:
 
 static func answer(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
 	var result := reply(book,id,key,safe,context)
+	if context.get("chart",false) and allowed(book,id,context):
+		var found := Lean.learn(book,id,key)
+		if found:
+			book.fight.log_event(found)
 	result.offers = offers(book,id,context)+errands(book,id,context)
 	result.dearer = dearer(id,context)
 	if result.erase("drill"):
@@ -411,6 +424,17 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			book.reviewing = key
 			result.review = key
 			result.message = varn.terms if key=="Fighter" else Coal.DATA.sella.terms
+	elif id=="care" and key in ["coal","low"] and book.profession=="Fighter":
+		# A Fighter who would like to mend as well (coal.gd).
+		if key=="low" and book.has_ember():
+			result.message = Coal.DATA.sella.low
+		elif key=="coal" and not book.has_ember():
+			var told := Coal.ask_sella(book)
+			result.message = told.message
+			if told.log:
+				fight.log_event(told.log)
+	elif key=="alone" and book.profession=="Fighter" and book.has_ember() and Training.COURSES.get(id,{}).get("lines",{}).has("alone"):
+		result.message = Training.COURSES[id].lines.alone
 	elif key=="later":
 		result.message = "No hurry. Bram will teach you either way."
 	elif id=="ash" and key==Residents.ERRAND_TOPIC:
@@ -441,6 +465,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		result.message = Haul.words(Haul.asked(id,context.coach),context.coach.day)
 	elif person.topics.has(key):
 		result.message = Voices.topic(book,id,key,person.topics[key],chance)
+	elif context.get("chart",false) and allowed(book,id,context) and Lean.answer(id,key):
+		result.message = Lean.answer(id,key)
 	elif path=="Fighter" and key=="drill" and book.profession=="Traveller" and book.practice>0:
 		result.message = "A hound turns on a wounded friend. Your Balance is low. What do you do?"
 		result.drill = true

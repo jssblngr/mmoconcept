@@ -172,7 +172,7 @@ func read_block(s: StreamPeerBuffer,tick: int,mine: int):
 
 static func read_person(s: StreamPeerBuffer,base: Vector2) -> Array:
 	var row := []
-	row.resize(40)
+	row.resize(41)
 	row[0] = base+Vector2(s.get_u16(),s.get_u16())/Picture.GRAIN
 	row[1] = Vector2.ZERO
 	row[2] = Picture.way_of(s.get_u16())
@@ -229,13 +229,14 @@ static func read_person(s: StreamPeerBuffer,base: Vector2) -> Array:
 		row[1] = Vector2(s.get_half(),s.get_half())
 	row[26] = s.get_8() if marks&Picture.FLOOR else 0
 	row[16] = marks&Picture.STONE!=0
+	row[40] = s.get_u8()/255.0 if marks&Picture.LOW else 1.0
 	row[11] = 0
 	row[12] = -1
 	return row
 
 static func read_look(s: StreamPeerBuffer) -> Array:
 	var row := []
-	row.resize(40)
+	row.resize(41)
 	for k in [9,10,15,21,22,23,27,28]:
 		var n := s.get_u8()
 		row[k] = Protocol.STRINGS[n] if n<Protocol.STRINGS.size() else ""

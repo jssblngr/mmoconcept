@@ -8,6 +8,10 @@ extends RefCounted
 #
 # How awake it is lives in book.coal: -1 without one, then 0 up to enough. It
 # is only ever said in words (data/ember.json). Decided where the record lives.
+#
+# A Fighter may ask her for one as well. They wake it and light it in the same
+# way and stay a Fighter, and there is no pledge: once it is lit it is theirs. How
+# little it burns at first, and what makes it brighter, is in training.gd bright.
 
 const Content = preload("res://content.gd")
 const NONE := -1
@@ -21,7 +25,7 @@ static func enough() -> int:
 	return DATA.enough
 
 static func carried(book) -> bool:
-	return book.profession=="Traveller" and book.coal>=0
+	return book.coal>=0 and (book.profession=="Traveller" or book.profession=="Fighter" and LIT not in book.visits)
 
 static func awake(book) -> bool:
 	return carried(book) and book.coal>=enough()
@@ -42,13 +46,14 @@ static func warm(book) -> String:
 
 # Asked about healing, for whoever has nothing lit yet: {"message", "log"}.
 static func ask_sella(book) -> Dictionary:
+	var fights: bool = book.profession=="Fighter"
 	if CALLED in book.visits:
 		book.visits.erase(CALLED)
 		book.coal = enough()
 		return {"message":DATA.sella.spring,"log":DATA.coal[enough()].feels}
 	if not carried(book):
 		book.coal = 0
-		return {"message":DATA.sella.gives,"log":DATA.coal[0].feels}
+		return {"message":DATA.sella.gives_fighter if fights else DATA.sella.gives,"log":DATA.coal[0].feels}
 	return {"message":DATA.sella.ready if awake(book) else DATA.sella.waits[book.coal],"log":""}
 
 # The lighthouse has done it.
@@ -56,7 +61,25 @@ static func light(book):
 	book.coal = NONE
 	if LIT not in book.visits:
 		book.visits.append(LIT)
-	book.fight.log_event(DATA.done)
+	book.fight.log_event(DATA.done_fighter if book.profession=="Fighter" else DATA.done)
+	if book.profession=="Fighter":
+		# Nobody has to make it theirs.
+		book.show_stone(true)
+		book.apply_training()
+
+# What Sella says to a Fighter who has one: once while it is small, and once when
+# it has grown.
+static func shown_sella(book) -> String:
+	if book.profession!="Fighter" or not book.has_ember() or book.dark:
+		return ""
+	var now := "grow" if book.ember()<BRIGHT else "grown"
+	if now in book.heard.get("care/ember",[]):
+		return ""
+	book.heard["care/ember"] = book.heard.get("care/ember",[])+[now]
+	return DATA.sella[now]
+
+# As bright as this, it does somebody credit.
+const BRIGHT := .4
 
 # ------------------------------------------------------------ gone dark
 # A Healer's ember goes dark when they depart, and not when they are raised.
@@ -67,11 +90,11 @@ const TAKES := 1.6           # seconds of a lit ember held to a dark one
 const NEAR := 1.7            # and how close, m
 
 static func dark(book) -> bool:
-	return book.profession=="Healer" and book.ember()<=0
+	return book.dark and book.has_ember()
 
 # Services.depart, beside the new star. The line for the log, or nothing.
 static func put_out(book) -> String:
-	if book.profession!="Healer" or book.dark:
+	if not book.has_ember() or book.dark:
 		return ""
 	book.dark = true
 	return DATA.again.out

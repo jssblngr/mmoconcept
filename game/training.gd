@@ -28,6 +28,10 @@ static var MENDING: Dictionary = DATA.mending
 static var GIVING: Dictionary = DATA.giving
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).
 static var LANDING: Dictionary = DATA.landing
+# How bright an ember burns (coal.gd), by what somebody has learned.
+static var EMBER: Dictionary = DATA.ember
+# Where a lesson stands between Earth, Sun and Moon, if it leans anywhere (lean.gd).
+static var PLACES: Dictionary = DATA.places
 
 # Hidden combat standing (0.48): completed ranks weighted by skill, plus the
 # ranks saved experience would buy, on a scale where every step up takes
@@ -164,7 +168,7 @@ static func spirit_max(xp: Dictionary) -> float:
 const PHYSICAL := ["Endurance","Poise","Footwork","Aim","Dodge","Force"]
 # Skills that add a share of a rank to other skills (their ranks entry names
 # skills). Since 0.40 any number of them, in data.
-const BLENDS := ["Stewardship","Wellspring","Tidewalking","Kindling"]
+const BLENDS := ["Stewardship","Wellspring","Tidewalking","Kindling","Watch","Tending"]
 # A creature study and the kind of creature it is about (creatures.json).
 const LORE := {"Houndlore":"hound"}
 
@@ -230,7 +234,8 @@ static func wide(own: float,lesson: float,busy:=false) -> float:
 # It goes by what they have learned, not by what they call themselves: whoever
 # trains as much for fighting as for healing keeps all of it. What belongs to no
 # path (Endurance, Renewal, the Moon's light) turns nobody by itself. Beside
-# healing it counts as far as healing does, up to four times as much of it.
+# healing it counts as far as healing does, up to four times as much of it. Mab's
+# lessons (teachers.json ember, halves) are half the one and half the other.
 static var HEALING := lessons_of("Healer")
 static var FIGHTING := lessons_of("Fighter")
 
@@ -247,17 +252,38 @@ static func lessons_of(role: String) -> Array:
 				own.erase(skill)
 	return own.keys()
 
-static func turned(held: Dictionary) -> float:
-	var heals := 0.0
-	var fights := 0.0
-	var rest := 0.0
+# [healing, fighting, neither], in ranks. For the ember alone: the chart in the
+# ledger has a rule of its own (lean.gd), on purpose.
+static func leaning(held: Dictionary) -> Array:
+	var out := [0.0,0.0,0.0]
 	for skill in held:
-		if skill in HEALING:
-			heals += held[skill]
+		if skill in EMBER.halves:
+			out[0] += held[skill]*.5
+			out[1] += held[skill]*.5
+		elif skill in HEALING:
+			out[0] += held[skill]
 		elif skill in FIGHTING:
-			fights += held[skill]
+			out[1] += held[skill]
 		elif skill!="Fitness":
-			rest += held[skill]
+			out[2] += held[skill]
+	return out
+
+# How bright an ember burns in their hand, 0 to 1: by how much of what they have
+# learned is healing. Whoever has learned neither has a Healer's or a Fighter's. A
+# Traveller has only the one that Sella lends for practice.
+static func bright(role: String,held: Dictionary) -> float:
+	var on := leaning(held)
+	if role=="Traveller":
+		return 1.0
+	if on[0]+on[1]<=0:
+		return 1.0 if role=="Healer" else 0.0
+	return pow(on[0]/(on[0]+on[1]),EMBER.power)
+
+static func turned(held: Dictionary) -> float:
+	var on := leaning(held)
+	var heals: float = on[0]
+	var fights: float = on[1]
+	var rest: float = on[2]
 	if heals<=0:
 		return 0.0
 	var part := heals/(heals+fights)
@@ -305,7 +331,12 @@ static func apply(p,role: String,xp: Dictionary):
 	p.bonus_hit = mellow(e.Force.extra_damage,e.Force.extra_damage_limit,at.Force)
 	p.regen = minf(e.Renewal.health_per_second_limit,e.Renewal.health_per_second*at.get("Renewal",0.0))
 	p.spirit_max = 100+mellow(e.Spirit.spirit,e.Spirit.spirit_limit,at.get("Spirit",0.0))
-	p.spirit_rate = SPIRIT.returns+mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0))
+	# Spirit that hurries back is the Healers' own (0.80). A Fighter with an ember
+	# has it at everybody's pace, and pays more for their own wounds.
+	var healer := role=="Healer"
+	p.spirit_rate = SPIRIT.returns+(mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0)) if healer else 0.0)
+	p.self_rate = MENDING.own if healer else EMBER.own
+	p.self_cost = MENDING.own_spends if healer else EMBER.own_spends
 	p.ally_rate = MENDING.first+mellow(e.Mending.heal_others,e.Mending.heal_others_limit,at.get("Mending",0.0))
 	p.ally_cost = maxf(MENDING.cheapest,MENDING.spends/p.ally_rate)
 	p.self_speed = 1+mellow(e.Solace.heal_self,e.Solace.heal_self_limit,at.get("Solace",0.0))
@@ -327,4 +358,9 @@ static func apply(p,role: String,xp: Dictionary):
 		var known: float = at.get(skill,0.0)
 		if known>0:
 			p.lore[LORE[skill]] = [minf(e[skill].evasion_limit,e[skill].evasion*known),minf(e[skill].extra_damage_limit,e[skill].extra_damage*known)]
+	p.ember = bright(role,held)
 	p.raise_depth = raise_depth(xp)
+	if p.ember<EMBER.raises_from:
+		p.raise_depth = 0.0
+	elif role=="Fighter":
+		p.raise_depth = minf(p.raise_depth,RAISING.light)

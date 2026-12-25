@@ -4,6 +4,28 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.81 · Where you lean · 25 December 2026
+
+![The new page of the ledger, for a newcomer and for a Fighter](art/classes/lean.jpg)
+
+- **Your ledger has a second page.** Press L, then "Where you lean". It shows which way your training is taking you, and where else you could go.
+- **It begins almost empty.** People can tell you what they are, if you ask them.
+- **Beside each lesson stands a small triangle.** The dot is the lesson and the ring is you.
+- **It is for looking at.** It changes nothing about how you fight, mend or learn.
+- **Only when you play alone, for now.** Online everything is as it was.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.80 · Something from the fire · 25 December 2026
+
+![A cold coal, three small embers and a Healer’s](art/lighthouse/embers-dim.jpg)
+
+- **Fighters can carry an ember now,** and stay Fighters. Ask Sella. She will be surprised.
+- **It is small at first.** How bright an ember burns shows what somebody has learned, and you can see it in their hand: amber for a small one, gold and white for a Healer’s.
+- **Mab has something for everybody.** Sit down by the halfway fire on the East Road. She won’t call it lessons.
+- **It is for your friends more than for you.** You can close a wound, and then you wait. A group still wants a Healer.
+- **Healers mend exactly as before.** They may sit with Mab as well, if they’d like to be more use with a sword.
+- **Host and players update together.** Travelers are kept. Once 0.80 has saved a traveler, older versions can’t open them.
+
 ## 0.79 · Crowds · 25 December 2026
 
 ![Sixty others round the font, for show](art/online/crowd60.jpg)

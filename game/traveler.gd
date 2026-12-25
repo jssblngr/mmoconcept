@@ -88,7 +88,7 @@ func mount():
 	mantle_cloth = null
 	if painted:
 		ember = Ember.put_in(skeleton.get_node("Moonstone"))
-		Ember.warm(ember,ember_heat)
+		Ember.warm(ember,ember_heat,ember_low)
 		# Under blankets there is no cape to work out (garb.gd bundle()).
 		if Painted.has_cape(painted) and not garb.has("blankets"):
 			cape_cloth = Painted.cape(painted,skeleton)
@@ -355,10 +355,14 @@ func strides() -> Array:
 const Ember = preload("res://ember.gd")
 var ember := []              # its looks
 var ember_heat := 1.0
-func warm_ember(heat: float):
-	if absf(heat-ember_heat)>.004 or (heat!=ember_heat and heat in [0.0,1.0]):
+var ember_low := 0.0
+# brightness: how bright it burns once it is lit (training.gd bright).
+func warm_ember(heat: float,brightness:=1.0):
+	var low := 1-clampf(brightness,0,1)
+	if absf(heat-ember_heat)>.004 or (heat!=ember_heat and heat in [0.0,1.0]) or absf(low-ember_low)>.004:
 		ember_heat = heat
-		Ember.warm(ember,heat)
+		ember_low = low
+		Ember.warm(ember,heat,low)
 
 func holding_stone() -> bool:
 	return stone_wanted if painted else stone_hand!=null and stone_hand.visible
@@ -882,6 +886,7 @@ func show_stone(equipped: bool):
 	gem.mesh = Ember.bare(.05)
 	gem.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	ember = Ember.looks(ember_heat)
+	Ember.warm(ember,ember_heat,ember_low)
 	for i in 2:
 		gem.set_surface_override_material(i,ember[i])
 	palm.add_child(gem)

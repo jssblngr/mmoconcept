@@ -1,6 +1,59 @@
-# The Clearing · POC 0.79.0
+# The Clearing · POC 0.81.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.81 · The chart in the ledger · 25 December
+
+**Creator direction.** "I want players to see where they lean, and where they could potentially go." [Direction and choices](decisions.md#25-december--the-chart-in-the-ledger)
+
+**On `main` since 25 December, solo play only, at the creator's word:** "merge to main". Protocol 71, archive 24 as in 0.80. The messages between client and server are as they were. Tested on Linux, not tried on a Mac. All the new words are drafts for the creator.
+
+![A newcomer, a Fighter who has heard of two classes, and a healer who has found them all](art/classes/chart.jpg)
+
+![Orla's lessons, and Hale once he has been asked](art/classes/lessons.jpg)
+
+- **The ledger has a second page, "Where you lean":** Earth green, the Sun gold, a clear moon behind its fog, and you.
+- **Classes appear as people tell you about them.** Varn (Fighter), Tovin (Healer), Hale (Anchor), Brunna (Mauler), Hesk (Lifecaller), Oda (Beacon) and Mab (Wayfarer) can each be asked. Those who won't teach you yet won't say.
+- **A small triangle beside each lesson:** the dot is the lesson, the ring is you.
+- **Orla and Tovin** notice where you lean.
+
+**Mac playtest route (5 minutes, solo).**
+1. Pull `main`, let the import finish and press **F5**.
+2. Press **L**, then "Where you lean".
+3. Ask Hale in the Fighter's Yard "What do they call somebody like you?" Look at his name, then at the ledger again.
+4. Speak to Orla and Tovin, twice each.
+5. For the fog, look at it, close the ledger, press **Shift+F3** (it lends you what ten lessons on the hill would bring) and look again. Press it once more to give it back.
+
+*To judge:* does the marker stand where you feel you are? Can you read the small triangles at your screen's size? Does the moon make you curious, or does the fog look like something unfinished? Do the icons say what the classes are?
+
+[Checks](playtesting.md#081--the-chart-in-the-ledger)
+
+## 0.80 · Mab, and a Fighter's ember · 25 December
+
+**Creator direction.** "Start Mab and the coal", the first step towards classes without a lock. On the ember's strength: a Fighter's may mend anybody but refills very slowly, "since they don't really get access to spirit regen that's a core healer trainer". [Direction and choices](decisions.md#25-december--mab-and-a-fighters-ember)
+
+**On `main` since 25 December, at the creator's word:** "Put it on main". Built and tested on Linux, not yet tried on a Mac. Version `0.80.0`, protocol 70, archive 24, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.** Most of the new words are drafts for the creator.
+
+![Dark, three small ones and a Healer's](art/lighthouse/embers-dim.jpg)
+
+- **A Fighter can carry an ember,** and stays a Fighter: Sella, the coal and the lighthouse as for a Traveller, and no pledge at the end.
+- **It burns as brightly as what they have learned is healing,** and everybody can see it: amber while it is small, gold and white when it is full.
+- **Mab teaches everybody,** by the halfway fire: *Keeping watch* and *Tending*.
+- **A small ember mends slowly,** and a Fighter's Spirit comes back at everybody's untrained pace. From a third of full brightness it raises somebody from a light fall.
+- **Healers mend exactly as before.** One who also keeps watch burns a little lower.
+- **Three Fighters with embers don't do better than two and a Healer.** On long hunts each learns a third as much. *Bots, at 60, 150 and 300 ranks.* [Numbers](teachers.md#three-embers-or-two-fighters-and-a-healer), with spoilers.
+
+**Mac playtest route (10 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Then pull, let the import finish and press **F5** as a Fighter.
+2. Ask Sella for an ember. Help five people in Pebblewick.
+3. Light it in the lighthouse by day. Cobb helps.
+4. Go back to Sella. Is it plain that it is small, and what to do about it?
+5. Ride with Barrow or walk to the halfway fire. Sit with Mab and take Tending.
+6. After a few lessons press **Shift+F10** with the ember in your hand. It puts a hurt helper in front of you and empties your Spirit. Wait for it, and mend them.
+
+*To judge:* does it feel like something of your own, or like a poor copy of a Healer's? Is the wait for Spirit too long? Do Mab and Sella sound right?
+
+[How it works](technical-architecture.md#080--a-fighters-ember) · [Checks](playtesting.md#080--mab-and-a-fighters-ember)
 
 ## 0.79 · Many hundreds · 25 December
 

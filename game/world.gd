@@ -156,7 +156,7 @@ class Guest:
 	var taunt := 0.0         # Challenge, as in player.gd
 	var challenge := 0.0
 	var fights := false      # a creature before them, a blow on its way or the bow out
-	var heals := false       # a Healer with their stone in hand, or a pupil
+	var heals := false       # somebody with an ember (coal.gd), or a pupil
 	var rests := false       # at the font, or bandaged
 
 	func _init():
@@ -322,7 +322,7 @@ class Guest:
 					dirty = true
 		fights = f.engaged!=null or p.exhausted or p.raised!=null or not bow.idle()
 		rests = tending or p.dressed
-		heals = peer!=0 and (book.profession=="Healer" or f.care.practice_patient!=null)
+		heals = peer!=0 and (book.has_ember() or f.care.practice_patient!=null)
 
 	# Whatever their hands are at ends, and their feet go on (coast.gd).
 	func free_hands():
@@ -620,7 +620,7 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	elif verb=="mend" and f.care.equipped(g.book) and key in ["on","off"]:
 		g.tending = false
 		f.care.self_care(g.book,key=="on")
-	elif verb=="stone" and g.book.profession=="Healer" and key in ["on","off"]:
+	elif verb=="stone" and g.book.has_ember() and key in ["on","off"]:
 		f.care.release()
 		g.book.show_stone(key=="on")
 	elif verb=="light" and Moonlight.owns(g.book) and key in ["on","off"]:
@@ -1777,7 +1777,7 @@ func row_of(who: String) -> Array:
 		f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book),Moonlight.shown(g.book,pool.climbed(who)),
 		# Giving their own Health, 2 if it is to whoever sees this, and how
 		# many heartbeats that has taken, so that both hear the same (0.68).
-		1 if p.giving>0 else 0,p.beats if p.giving>0 else 0,g.book.earth.mud>0]
+		1 if p.giving>0 else 0,p.beats if p.giving>0 else 0,g.book.earth.mud>0,p.ember]
 
 # And as anybody else is told it.
 func row_seen(who: String) -> Array:
@@ -1791,6 +1791,7 @@ func row_seen(who: String) -> Array:
 	# A Traveller's coal is out in the lighthouse, for all to see.
 	if Coal.carried(g.book) and glass.present() and f.motion.storey==0 and f.motion.point.distance_to(glass.centre)<Sunglass.HALL:
 		row[16] = true
+		row[40] = 1.0     # not an ember that burns low (companion.gd holds_coal)
 	var shot: Dictionary = f.archery.latest
 	if shot:
 		row[32] = [shot.number&255,shot.from,shot.way,shot.far]

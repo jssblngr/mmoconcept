@@ -16,6 +16,7 @@ const Encounter = preload("res://encounter.gd")
 const Weigh = preload("res://tests/weigh.gd")
 var checks := 0
 var failures := 0
+var small := 0            # embers that burn low, of those compared
 var world
 var places: Dictionary
 
@@ -34,6 +35,8 @@ func _initialize():
 	for part in ["same","lost","crowd","rest"]:
 		if args.is_empty() or part in args:
 			call(part)
+	if args.is_empty() or "same" in args:
+		check(small>100,"with small embers among them (%d)" % small)
 	print("Picture: %d checks, failures %d" % [checks,failures])
 	quit(1 if failures else 0)
 
@@ -51,7 +54,25 @@ func begin(many: int,way: String,seed_: int,kinds:="bear,wolf,boar"):
 	w.bots.motion = world.habitat.motion
 	w.settle_in(many)
 	places = world.habitat.roster.places
+	embers()
 	return w
+
+# Some of the Fighters have an ember of their own (coal.gd), out or put away, and
+# one of them has let it go dark.
+func embers():
+	var n := 0
+	for g in world.people.values():
+		if g.book.profession!="Fighter":
+			continue
+		n += 1
+		if n%3:
+			continue
+		g.book.visits.append(preload("res://coal.gd").LIT)
+		g.book.lessons["Tending"] = g.book.Training.threshold(4+n) if n%2 else 0
+		g.book.apply_training()
+		g.book.show_stone(n%4!=0)
+		g.book.dark = n==9
+		g.changed = true
 
 func after():
 	for g in world.people.values():
@@ -84,7 +105,7 @@ class Client:
 			frame = album.take(b,places,g.who)
 		return frame
 
-const NAMES := ["point","velocity","facing","health","balance","cooldown","swing","flash","exhausted","mantle","head","simulated","engaged","tending","spirit","profession","stone","vitality","self care","fall","mending","shirt","pants","boots","hood","body","storey","left","right","bow","drawn","arrow","shot","dagger","guise","dark","moonlight","giving","beats","mud"]
+const NAMES := ["point","velocity","facing","health","balance","cooldown","swing","flash","exhausted","mantle","head","simulated","engaged","tending","spirit","profession","stone","vitality","self care","fall","mending","shirt","pants","boots","hood","body","storey","left","right","bow","drawn","arrow","shot","dagger","guise","dark","moonlight","giving","beats","mud","ember"]
 # How exact each is: what a byte or a half can hold.
 func alike(k: int,a,b,row: Array) -> bool:
 	match k:
@@ -100,6 +121,7 @@ func alike(k: int,a,b,row: Array) -> bool:
 		32: return a.size()==b.size() and (a.is_empty() or a[0]==b[0] and a[1]==b[1] and absf(a[2].angle_to(b[2]))<.001 and absf(a[3]-b[3])<.001)
 		36: return a.size()==b.size() and (a.is_empty() or absf(a[0]-b[0])<.005 and absf(a[1]-b[1])<.07 and a[2]==b[2])
 		38: return row[37]==0 or a==b
+		40: return absf(a-b)<.005
 	return a==b
 
 func compare(c: Client,frame: Array,where: String):
@@ -117,7 +139,8 @@ func compare(c: Client,frame: Array,where: String):
 			continue
 		var a: Array = old[1][name_tag]
 		var b: Array = frame[1][name_tag]
-		for k in 40:
+		small += int(a[40]<1.0)
+		for k in 41:
 			var same: bool = a[k]==b[k] if name_tag==g.who else alike(k,a[k],b[k],a)
 			if not same:
 				check(false,"%s, tick %d: %s has %s of %s as %s and not %s" % [where,world.tick,g.who,NAMES[k],name_tag,b[k],a[k]])

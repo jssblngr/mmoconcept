@@ -197,13 +197,13 @@ func waking():
 		check(not digits.search(step.title+step.feels),"never a figure: "+step.title)
 	for line in Coal.DATA.sella.values().filter(func(x): return x is String)+Coal.DATA.sella.waits:
 		check("lighthouse" not in line.to_lower() and "shrine" not in line.to_lower(),"Sella doesn’t give it away: "+line)
-	# Nothing notices when there is no coal, or for a Fighter.
+	# Nothing notices when there is no coal. A Fighter's does (tests/halfway.gd).
 	var b = w.people.Thorn
 	fresh(b)
 	check(Coal.warm(b.book)=="" and b.book.coal==Coal.NONE,"no coal, nothing to notice")
 	b.book.profession = "Fighter"
 	b.book.coal = 3
-	check(Coal.warm(b.book)=="" and Coal.title(b.book)=="","nor for a Fighter")
+	check(Coal.warm(b.book)==Coal.DATA.coal[4].feels and b.book.coal==4,"a Fighter’s wakes as well")
 	fresh(b)
 
 func tovin():

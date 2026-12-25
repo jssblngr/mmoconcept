@@ -232,6 +232,16 @@ If you go to ground, your ember goes dark, and mends nobody until it is lit agai
 
 Healers from before have an ember where their stone was, and everything else they had. If you were half way through the trial at Moonpool, ask Sella: nothing you did there is lost.
 
+### An ember for a Fighter
+
+A Fighter can carry an ember too, and stays a Fighter. Ask Sella for one. It wakes and is lit in the same way as a Healer’s.
+
+At first there is hardly any warmth in it. Go and sit with Mab, by the halfway fire on the East Road, if you want it to grow. The more of what you know is healing, the brighter it burns. You can see it in anybody’s hand: a small one is amber, a full one gold and white.
+
+With a small ember you can close a wound for a friend, slowly, and then you have to wait: a Fighter’s Spirit comes back at its own pace, whatever you learn. If it burns brightly enough you can lift somebody from a light fall. It does little for your own wounds. It is for the others, and it doesn’t take the place of a Healer.
+
+If you go to ground it goes dark, like a Healer’s, and is lit again in the same ways.
+
 ### Mending, and what to do when Spirit runs out
 
 Press into a hurt friend to mend them. It costs Spirit, and a little of your own Health. **5** on [your bar](#your-bar) mends you, quickly and for little Spirit. In the beginning you can hunt easy creatures by yourself that way. The more you learn of healing, the more you will want a Fighter beside you: alone, your blows glance off strong creatures. A new Healer mends slowly and has to wait between patients, so see Ena first: with her lessons Spirit comes back sooner and sooner. Tovin’s make your hands quicker.
@@ -246,6 +256,8 @@ Your friend hears the heartbeat too, softly. If it is you who hears it, somebody
 
 Find Bram in the training yard southeast of the font. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from its button at the lower right. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When a set runs out, new earnings go to waste until you start another set. Saved practice that did not fit stays available. A mastered set has taught you all it can. You can switch to materials you already carry or return to the named teacher for more.
 
+Playing alone, the ledger has a second page, **Where you lean**. It shows which way your training is taking you. It is for looking at and changes nothing. Ask people what they are, and what they tell you appears there.
+
 Bram also lends a heavy hilt. A hit with nearly full Balance lands a double blow. Every swing costs more Balance, even a miss. Return the fitting to Bram for your usual grip. Your clothes are up to you.
 
 Carry up to five sets. Switching preserves your unfinished work. To make room, choose **Remove** and confirm. You keep completed lessons and lose only the unfinished part of the current lesson.
@@ -256,11 +268,12 @@ Carry up to five sets. Switching preserves your unfinished work. To make room, c
 | Kest | Fighters | Poise for maximum Balance, Footwork for Balance recovery and Dodge |
 | Orla | Fighters | Aim, Force, Endurance for Health and Vanguard for all six skills after completing Fitness |
 | Ena | Travellers and Healers | Endurance for Health. For Healers also Kindling, the first lesson to take: Spirit that comes back sooner, and kinder hands |
+| Mab | Everyone | By the halfway fire: Keeping watch, some of what a sword is for, and Tending, some of what an ember is for |
 | Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 
 Fighters train in the yard, east of the font and just past Varn in his red plaid. Ena and Tovin teach Healers by the green. Talk to Varn now and then: he notices how far you’ve come. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
 
-These five are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on.
+These six are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on.
 
 The game never shows numbers for your training. Ask a teacher **How am I doing?** and they will tell you in their own words. They also say when you need fresh materials, and when they have nothing more for you for now.
 

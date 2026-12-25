@@ -54,6 +54,7 @@ const BOW := 8         # u8 drawn, u8 an arrow on it and whether a shot follows 
 const MOON := 16       # u8 level, u8 reach, 2 x half velocity
 const FLOOR := 32      # i8 storey
 const STONE := 64      # a stone in the hand, or a coal
+const LOW := 128       # u8 how bright the ember in it burns, when that is less than in full
 
 # ---------------------------------------------------------------- the server
 
@@ -163,6 +164,9 @@ static func person_row(world,g,base: Vector2) -> PackedByteArray:
 	# A Traveller's coal is out in the lighthouse, for all to see.
 	if g.book.stone or Coal.carried(g.book) and world.glass.present() and f.motion.storey==0 and f.motion.point.distance_to(world.glass.centre)<Sunglass.HALL:
 		marks |= STONE
+	if g.book.stone and p.ember<1.0:
+		marks |= LOW
+		b.append(floori(clampf(p.ember,0,1)*255))
 	b.encode_u8(8,marks)
 	return b
 
@@ -665,7 +669,8 @@ static func own_row(world,g) -> PackedByteArray:
 	b.encode_u8(67,look[2]|(marks>>2&1)<<7)
 	b.encode_u8(68,look[3])
 	b.encode_u8(69,look[4]|(marks>>3&1)<<7)
-	b.encode_u8(70,look[5])
+	var low: bool = g.book.stone and p.ember<1.0
+	b.encode_u8(70,look[5]|(128 if low else 0))
 	b.encode_u32(71,g.simulated)
 	b.encode_u32(75,f.engaged.id if f.engaged and world.place_of(f.engaged)>=0 else 0)
 	var guised := marks&16!=0
@@ -684,6 +689,8 @@ static func own_row(world,g) -> PackedByteArray:
 		b.append(roundi(clampf(lit[1],0,15.875)*8)|(128 if lit[2] else 0))
 	if giving:
 		b.append(p.beats)
+	if low:
+		b.append(floori(clampf(p.ember,0,1)*255))
 	return b
 
 # What there is besides, the same for most. extras: piles, finds, glass, eggs and

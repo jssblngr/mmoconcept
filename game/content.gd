@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -42,6 +42,8 @@ const RANKS := {
 	"Fitness":["physical"],
 	"Vanguard":["physical"],
 	"Kindling":["Flow","Mending","Solace"],
+	"Watch":["Force","Footwork","Poise","Endurance"],
+	"Tending":["Mending","Flow","Solace","Endurance"],
 	"Stewardship":["Spirit","Flow","Mending","Endurance"],
 	# 0.40 (training.gd apply, care.gd, encounter.gd, world.gd, motion.gd)
 	"Reach":["reach","reach_limit"],
@@ -195,6 +197,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"ember": return build_ember(c,source,raw("residents",sources),raw("names",sources))
 		"wisp": return build_wisp(c,source)
 		"weapons": return build_weapons(c,source,raw("teachers",sources),raw("creatures",sources))
+		"classes": return build_classes(c,source,raw("residents",sources),raw("teachers",sources))
 		"earth": return build_earth(c,source,raw("residents",sources))
 		"named": return build_named(c,source,raw("residents",sources),raw("items",sources),raw("creatures",sources))
 		"moonlight": return build_moonlight(c,source,raw("residents",sources),raw("names",sources))
@@ -902,11 +905,11 @@ static func build_needs(c: Checker,source: Dictionary,residents,names) -> Dictio
 # 0.62: the coal, and what is said while it is lit (coal.gd, sunglass.gd).
 const CALLS := ["begin","cloud","clear","up","down","half","nearly","lit","cold","night"]
 static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","enough","coal","sella","keeper","done","helped","dulled","again"],"the file")
+	c.only(source,["about","enough","coal","sella","keeper","done","done_fighter","helped","dulled","again"],"the file")
 	var known := section(residents,"residents")
 	var places := section(names,"places")
 	var out := {"enough":c.whole(source,"enough","the file",1),"coal":[],"sella":{},"keeper":{}}
-	for key in ["done","helped","dulled"]:
+	for key in ["done","done_fighter","helped","dulled"]:
 		out[key] = c.fill(c.text(source,key,"the file"),places,"the file")
 	if not source.get("coal") is Array or source.coal.size()!=out.enough+1:
 		c.say('"coal" should be a list with one entry more than "enough", which is %d.' % out.enough)
@@ -919,8 +922,9 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 		c.only(step,["title","feels"],where)
 		out.coal.append({"title":c.text(step,"title",where),"feels":c.fill(c.text(step,"feels",where),places,where)})
 	var sella: Dictionary = c.group(source,"sella","the file")
-	c.only(sella,["gives","waits","ready","spring","lit","terms","dark"],"sella")
-	for key in ["gives","ready","spring","lit","terms","dark"]:
+	var fighter := ["asks_fighter","gives_fighter","grow","grown","asks_low","low"]
+	c.only(sella,["gives","waits","ready","spring","lit","terms","dark"]+fighter,"sella")
+	for key in ["gives","ready","spring","lit","terms","dark"]+fighter:
 		out.sella[key] = c.fill(c.text(sella,key,"sella"),places,"sella")
 	out.sella["waits"] = c.lines(sella,"waits","sella",LINE,places)
 	if out.sella.waits.size()!=out.enough:
@@ -1059,7 +1063,7 @@ static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","standing","helping","titles","spirit","mending","giving","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","standing","helping","titles","spirit","mending","giving","ember","landing","raising","untraining","champion","progress","teachers","ranks","places"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
@@ -1081,6 +1085,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 	out["mending"] = build_mending(c,source)
 	out["giving"] = build_giving(c,source)
 	out["landing"] = build_landing(c,source)
+	out["ember"] = build_brightness(c,source)
 	out["raising"] = build_raising(c,source)
 	out["untraining"] = build_untraining(c,source,known)
 	out["champion"] = build_champion(c,source,known,section(names,"places"))
@@ -1116,13 +1121,14 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 			continue
 		if residents is Dictionary and not known.has(id):
 			c.say('%s: there is no resident with this id in residents.json.%s' % [where,c.guess(id,known.keys())])
-		c.only(d,["name","role","lessons","skills","caps","requires","remarks","lines"],where)
+		c.only(d,["name","role","calls","lessons","skills","caps","requires","remarks","lines"],where)
 		var course := {}
 		course["role"] = c.text(d,"role",where)
 		if d.get("role") is String and d.role not in ROLES:
 			c.say('%s: role "%s" should be Fighter, Healer or empty "".' % [where,d.role])
 		course["name"] = c.text(d,"name",where)
 		course["lessons"] = c.whole(d,"lessons",where,1)
+		course["calls"] = c.text(d,"calls",where) if d.has("calls") else "Training"
 		course["skills"] = c.texts(d,"skills",where)
 		for skill in course.skills:
 			if source.get("ranks") is Dictionary and not effects.has(skill):
@@ -1137,7 +1143,9 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 		course["requires"] = build_requires(c,d,where,known,teachers)
 		course["remarks"] = build_remarks(c,d,where)
 		var lines: Dictionary = c.texts(d,"lines",where)
-		c.only(lines,["fresh","done","refuse"],where+" lines")
+		c.only(lines,["gives","fresh","done","refuse","asks_alone","alone"],where+" lines")
+		if lines.has("alone")!=lines.has("asks_alone"):
+			c.say('%s lines: "asks_alone" is what a Fighter with an ember asks, and "alone" the answer. It needs both or neither.' % where)
 		for key in ["fresh","done"]:
 			if not lines.has(key):
 				c.say('%s lines: "%s" is missing.' % [where,key])
@@ -1158,6 +1166,141 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 					c.say('teachers "%s" and "%s" both teach %s to %ss. Give the skill to one of them.' % [taught[key],id,skill,role])
 				taught[key] = id
 	out["courses"] = courses
+	out["places"] = build_places(c,source,courses)
+	return out
+
+# Where each lesson stands between Earth, Sun and Moon (lean.gd). Only those that
+# lean somewhere are kept; [] stands in the middle.
+static func build_places(c: Checker,source: Dictionary,courses: Dictionary) -> Dictionary:
+	var out := {}
+	var given: Dictionary = c.group(source,"places","the file")
+	var taught := {}
+	for id in courses:
+		for skill in courses[id].skills:
+			taught[skill] = true
+	for skill in given:
+		if not taught.has(skill):
+			c.say('places: nobody teaches "%s".%s' % [skill,c.guess(skill,taught.keys())])
+		elif given[skill] is Array and given[skill].is_empty():
+			continue
+		else:
+			out[skill] = shares(c,given,skill,"places")
+	if source.get("places") is Dictionary:
+		for skill in taught:
+			if not given.has(skill):
+				c.say('places: "%s" is missing. Every lesson stands somewhere between Earth, Sun and Moon, or in the middle with [].' % skill)
+	return out
+
+# Three shares that add up to one: Earth, Sun, Moon.
+static func shares(c: Checker,d: Dictionary,key: String,where: String) -> Vector3:
+	var v := c.numbers(d,key,3,where)
+	if v.size()!=3:
+		return Vector3.ONE/3
+	if v.min()<0 or absf(v[0]+v[1]+v[2]-1)>.01:
+		c.say('%s: "%s" should be three shares, for Earth, Sun and Moon, that add up to 1.' % [where,key])
+	return Vector3(v[0],v[1],v[2])
+
+# The chart in the ledger (lean.gd, chart.gd): the classes, who tells about them,
+# and what people say to somebody by where they lean. Words only, no numbers.
+const SAID := 230            # letters that fit in a conversation
+static func build_classes(c: Checker,source: Dictionary,residents,teachers) -> Dictionary:
+	c.only(source,["about","middle","steps","near","far","fog","open","found","ask","classes","people","pure","stand"],"the file")
+	var people := section(residents,"residents")
+	var courses := section(teachers,"teachers")
+	var out := {"middle":c.whole(source,"middle","the file",1),"steps":c.whole(source,"steps","the file",3),
+		"near":c.number(source,"near","the file",0.0,1.0),"far":c.number(source,"far","the file",0.0,1.0),
+		"found":c.text(source,"found","the file"),"ask":c.text(source,"ask","the file"),"classes":{},"people":{},"pure":{},"stand":{}}
+	var fog: Dictionary = c.group(source,"fog","the file")
+	c.only(fog,["most","half"],"fog")
+	out["fog"] = {"most":c.number(fog,"most","fog",0.0,.9),"half":c.number(fog,"half","fog",1.0,1000.0)}
+	if out.far<=out.near:
+		c.say('"far" should be further out than "near".')
+	if not "{class}" in out.found:
+		c.say('found: say which class, with {class}.')
+	var plain := func(line: String,where: String):
+		if digits.search(line):
+			c.say('%s should not show numbers. Where somebody stands is never a sum.' % where)
+		if line.length()>SAID:
+			c.say('%s: "%s…" is too long to fit. Keep it under %d letters.' % [where,line.left(24),SAID])
+	# Somebody who never lets on to a traveller is not given away here either.
+	var known := func(id: String,where: String) -> bool:
+		if residents is Dictionary and not people.has(id):
+			c.say('%s: there is no resident "%s" in residents.json.%s' % [where,id,c.guess(id,people.keys())])
+			return false
+		if courses.get(id) is Dictionary and courses[id].get("requires") is Dictionary and courses[id].requires.has("moonlit"):
+			c.say('%s: "%s" is a secret, and the chart would give it away.' % [where,id])
+			return false
+		return true
+	var classes: Dictionary = c.group(source,"classes","the file")
+	for id in classes:
+		var where := 'class "%s"' % id
+		var d = classes[id]
+		if not d is Dictionary:
+			c.say("%s should be a group in { }." % where)
+			continue
+		c.only(d,["name","picture","spot","teller","asks","tells","note"],where)
+		var one := {"name":c.text(d,"name",where),"picture":c.text(d,"picture",where),"spot":shares(c,d,"spot",where),
+			"note":c.text(d,"note",where),"teller":"","asks":"","tells":""}
+		if d.has("teller"):
+			one.teller = c.text(d,"teller",where)
+			one.asks = c.text(d,"asks",where)
+			if known.call(one.teller,where):
+				var topics = people.get(one.teller,{}).get("topics")
+				var theirs: bool = topics is Dictionary and topics.has(one.asks)
+				if theirs and d.has("tells"):
+					c.say('%s: they already answer "%s" in residents.json, so leave "tells" out.' % [where,one.asks])
+				elif not theirs and residents is Dictionary:
+					one.tells = c.text(d,"tells",where)
+		elif d.has("asks") or d.has("tells"):
+			c.say('%s: "asks" and "tells" need a "teller".' % where)
+		for key in ["name","note","asks","tells"]:
+			plain.call(one[key],where+" "+key)
+		out.classes[id] = one
+	var open = source.get("open",[])
+	if not open is Array:
+		c.wrong("the file","open",'a list like ["traveller"]',open)
+		open = []
+	for id in open:
+		if not out.classes.has(id):
+			c.say('open: there is no class "%s".%s' % [id,c.guess(str(id),out.classes.keys())])
+	for id in out.classes:
+		if id not in open and not out.classes[id].teller:
+			c.say('class "%s": somebody has to tell about it. Give it a "teller", or put it in "open".' % id)
+	out["open"] = open
+	var stands: Dictionary = c.texts(source,"people","the file")
+	for id in stands:
+		if known.call(id,"people"):
+			out.people[id] = stands[id]
+		if not out.classes.has(stands[id]):
+			c.say('people: there is no class "%s".%s' % [stands[id],c.guess(stands[id],out.classes.keys())])
+	# Two lines each way: near, and far out.
+	var ways := func(d: Dictionary,keys: Array,where: String) -> Dictionary:
+		var made := {}
+		for key in keys:
+			made[key] = c.lines(d,key,where,SAID,{})
+			if made[key].size()!=2:
+				c.say('%s: "%s" should be two lines, for near and for far out.' % [where,key])
+				made[key] = [made[key][0],made[key][0]]
+			for line in made[key]:
+				plain.call(line,where+" "+key)
+		return made
+	var pure: Dictionary = c.group(source,"pure","the file")
+	for id in pure:
+		var where := 'pure "%s"' % id
+		if not pure[id] is Dictionary:
+			c.say("%s should be a group in { }." % where)
+			continue
+		c.only(pure[id],["middle","Earth","Sun"],where)
+		if known.call(id,where):
+			out.pure[id] = ways.call(pure[id],["Earth","Sun"],where)
+			out.pure[id]["middle"] = c.text(pure[id],"middle",where)
+			plain.call(out.pure[id].middle,where+" middle")
+	var stand: Dictionary = c.group(source,"stand","the file")
+	c.only(stand,["new","middle","between","Earth","Sun","Moon"],"stand")
+	out.stand = ways.call(stand,["Earth","Sun","Moon"],"stand")
+	for key in ["new","middle","between"]:
+		out.stand[key] = c.text(stand,key,"stand")
+		plain.call(out.stand[key],"stand "+key)
 	return out
 
 static var digits := RegEx.create_from_string("[0-9]")
@@ -1308,6 +1451,23 @@ static func build_giving(c: Checker,source: Dictionary) -> Dictionary:
 		out[key] = c.text(d,key,"giving")
 		if digits.search(out[key]):
 			c.say('giving: "%s" should not show numbers.' % key)
+	return out
+
+# How bright an ember burns by what somebody has learned (training.gd bright).
+static func build_brightness(c: Checker,source: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"ember","the file")
+	c.only(d,["about","power","raises_from","halves","own","own_spends","faint","low"],"ember")
+	var out := {"power":c.number(d,"power","ember",0.1,10.0),"raises_from":c.number(d,"raises_from","ember",0.0,1.0),"halves":[],
+		"own":c.number(d,"own","ember",0.01,100.0),"own_spends":c.number(d,"own_spends","ember",0.01,100.0)}
+	for skill in d.get("halves") if d.get("halves") is Array else []:
+		if not skill is String or skill not in RANKS:
+			c.say('ember halves: the game does not know the skill "%s".%s' % [skill,c.guess(str(skill),RANKS.keys())])
+		else:
+			out.halves.append(skill)
+	for key in ["faint","low"]:
+		out[key] = c.text(d,key,"ember")
+		if digits.search(out[key]):
+			c.say('ember: "%s" should not show numbers.' % key)
 	return out
 
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).

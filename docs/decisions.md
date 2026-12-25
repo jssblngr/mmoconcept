@@ -1203,6 +1203,23 @@ They are gone from today's files. The Git history still has them.
 
 **For the creator to judge:** whether 10 to 14 meetings in ten minutes is right or too much, whether archers should reach further now that most hunters notice first, and whether anybody in Pebblewick should say which way is gentle.
 
+## 25 December · Mab and a Fighter's ember
+
+**Creator direction.** "Start Mab and the coal", from the [plan for classes without a lock](#24-december--classes-without-a-lock). Asked whether a Fighter's ember should mend anybody but refill very slowly: "yes since they don't really get access to spirit regen that's a core healer trainer?"
+
+**So:** quick Spirit belongs to the Healers' own teacher. A Fighter's returns at everybody's untrained pace, and Tending makes their ember brighter and their hand quicker. [How it works, and the numbers](teachers.md#mab-and-a-fighters-ember-080), with spoilers.
+
+**Three other ways were tried or thought through:** embers that can't mend each other (two friends with a coal couldn't help each other), Spirit that comes back faster the brighter the ember (three embers then pass a Healer), and leaving it and counting only hard fights.
+
+**The first figures for that choice were wrong,** and spoke too well of embers. The bots' Healer ran to and fro between two friends who were hurt alike and hardly mended either, so two Fighters and a Healer seemed to learn a third of what they do. The creator chose with those in hand. The choice holds with the right ones, by a wide margin.
+
+**Chosen while building, open to change:**
+- A Fighter who had begun with Sella as a Traveller keeps the coal or the ember through the pledge.
+- An ember that isn't full is amber, never red. Red is a coal being lit, or a Healer giving their own Health.
+- A Fighter's ember goes dark when they go to ground, and theirs can light another's.
+
+**Open, for the day the pledge goes.** The creator wants a web without a lock in the end. The quick return of Spirit can't simply grow with the brightness of an ember: three who are half and half would then pass two Fighters and a Healer. Something else has to say whose Spirit hurries.
+
 ## 25 December · Healers not made to be alone
 
 **Creator direction.** Healers "should stop being able to solo stronger creatures due to lower damage output" and accuracy: from about 150 ranks they have a hard time with anything that still teaches them. Until 50 ranks they are to be as fast as Fighters or faster. Asked to confirm the change to Healers who exist: "Yes, change Healers".
@@ -1537,3 +1554,31 @@ They are gone from today's files. The Git history still has them.
 - **`max_players` stays at 24 by default** until a Mac has shown a crowd.
 - **What to do when it is full.** Today the 25th is turned away with a message. A waiting line would be the kinder answer.
 - **Saving while walking,** open since [0.76.1](#25-december--more-people-at-once), has gone away: saves no longer hold up anybody.
+
+## 25 December · The chart in the ledger
+
+**Creator direction.** "How do you feel about having the triangle venn diagram visible inside your training ledger, with an indicator of where you currently reside based on your training." Then, asked for thoughts first and given them:
+
+- **Show it.** "Yes, I want players to see where they lean, and where they could potentially go. That's not number mini maxing."
+- **Pure isn't advanced.** "The far corner/most pure representation of a trainer doesn't need to be an advanced trainer. For instance, a healer combo trainer that trains recovery and healing speed would be teaching pure healing skills, right? Just like Tovin teaches maximum mana?" So how far out a lesson stands says what it is about, never how hard it is to get. Ena's Kindling stands right in the Sun's corner.
+- **The Moon is on it.** "The moon can exist on the chart, but maybe some fog of war or something obscuring it? A clear moon at it's corner though."
+- **Class icons only as they're found,** and "one of the NPCs who represents that class teaches you about their class".
+- **The fog thins for whoever learns from Pip.** "Yes, the fog thins slightly." A little with each lesson, less each time, and never all of it. Nothing on the page says so. *The lore session's idea.*
+- **A trainer's class appears under their name once they have told you,** and not before. "Sure, I agree with that."
+- **Earth is green.** Beside each lesson stands a small triangle. A trainer's class stands under their name. Pure trainers speak to you by where you stand.
+
+**On `main` since 25 December as 0.81.0, in solo play only,** at the creator's word: "merge to main". It is for looking at: no lesson, price, blow, ember or door depends on it, and a server takes no notice of it. [How it works and how to try it](project-status.md#081--the-chart-in-the-ledger--25-december)
+
+**Chosen to try it out, not said by the creator:**
+
+| Choice | Why |
+| --- | --- |
+| The marker goes by hours, starts in the middle and is held there by the weight of 60 ranks | Later ranks take longer. By ranks alone, or without the weight, a first lesson or two would throw somebody into a corner |
+| Fitness, Renewal, Endurance, Pathfinding and Tidewalking don't move it | They belong to everybody. Otherwise training Health would look like walking back to the middle |
+| The marker stands on one of twenty steps to a side | So that it is a place and never a meter |
+| You always know your own class. A Fighter hears of Healers from Tovin, and a Healer of Fighters from Varn | Everything else has to be found |
+| The moon has no name, the fog no explanation, and Pip's lessons have no small triangle | How anybody gets there stays a secret |
+| Our own pictures for the Healer (an ember in an open hand), the Beacon (a fire in Oda’s ring of stones) and the Wayfarer (Mab’s kettle), the library’s for the rest | Each says what that person does, in this world and not in ours. Nothing on the page ties the Sun to a place, either |
+| Only Orla and Tovin remark on where you lean, once a session | They are the pure ones. Nobody stands at the Moon's corner yet, so nobody speaks for it |
+
+**If it goes online,** the server has to send the rounded spot and nothing finer, because what a client is told can be read. The spot of every lesson is in the game's files either way.
