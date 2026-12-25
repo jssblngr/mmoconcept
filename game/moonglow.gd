@@ -19,6 +19,7 @@ static var _haze: ArrayMesh
 static var _box: BoxMesh
 
 var shown := []              # what the server says of it (moonlight.gd shown)
+var own := false             # whether it is their own, and shows the rocks in the lagoon
 var level := 0.0             # how far up them it stands now
 var reach := 0.0
 var skin := ShaderMaterial.new()
@@ -69,6 +70,7 @@ func advance(actor,dt: float):
 	var goal: float = shown[0] if shown else 0.0
 	if shown:
 		reach = shown[1]
+		own = shown.size()>2 and shown[2]
 	# It has come all the way up.
 	if goal>=1.0 and _goal>.9 and _goal<1.0:
 		_crest = 0.0

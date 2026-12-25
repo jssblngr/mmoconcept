@@ -1,4 +1,4 @@
-"""More to meet between the places people live (0.72).
+"""More to meet between the places people live (0.75).
 
 wilds.py settled the frontier 112 m apart and gave the first corner only gentle
 animals, so somebody could run for ten minutes and meet nothing. This puts one

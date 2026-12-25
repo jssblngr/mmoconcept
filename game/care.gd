@@ -2,8 +2,8 @@ extends RefCounted
 
 const REACH := .92
 const WINDUP := .38
-const SELF_RATE := 3.0
-const SELF_SPIRIT_PER_HP := 1.6
+static var SELF_RATE: float = Training.MENDING.own
+static var SELF_SPIRIT_PER_HP: float = Training.MENDING.own_spends
 const HEALTH_PER_HP := .1
 const Training = preload("res://training.gd")
 # 0.40: how deep a fall can be raised comes from teachers.json "raising".
@@ -166,7 +166,9 @@ func select_patient(f,heading: Vector2,patients: Array):
 		if delta.length()<=REACH+f.player.reach and score>best:
 			var clear := true
 			for i in range(1,8):
-				if other!=practice_patient and not f.motion.clear_spot(f.motion.point+delta*(i/8.0)):
+				var between: Vector2 = f.motion.point+delta*(i/8.0)
+				# A way that carries them both (motion.gd opening) is ground as well.
+				if other!=practice_patient and not f.motion.clear_spot(between) and not (f.motion.storey==0 and f.motion.opening(between)):
 					clear = false
 					break
 			if clear:

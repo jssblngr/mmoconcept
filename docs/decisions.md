@@ -536,7 +536,7 @@ A player list already existed under **O**. It opened over the satchel and hid pa
 
 | Choice | Why | Where to change it |
 | --- | --- | --- |
-| 8, 14 and 20 spaces; five of a good to a space | The limit is met after about 130 creatures near town. [Worked out below](#how-soon-the-satchel-fills). | [items.json](data-files.md) |
+| 8, 14 and 20 spaces; five of a good to a space (ten [since 0.73](#25-december--the-sea-chest)) | The limit is met after about 130 creatures near town. [Worked out below](#how-soon-the-satchel-fills). | [items.json](data-files.md) |
 | Canvas pack 6 glints; hide pack 12 and 4 hound hides, both from Tarn | The first is about 25 creatures near town. The second gives a reason to face the Holt. | items.json |
 | The torch hangs at the belt and takes no space | A full satchel must never keep it in your hand | `spaces_for()` in wardrobe.gd |
 | A bag replaces the last one | One decision at a time, no bags within bags | code |
@@ -564,7 +564,7 @@ This counts creatures, not minutes, and assumes nothing is sold along the way. I
 
 ### Proposals, not built
 
-- **A chest at home**, or in the tavern, for clothing you aren't using. It would let the satchel stay small.
+- **A chest at home**, or in the tavern, for clothing you aren't using. It would let the satchel stay small. *[Built in 0.73](#25-december--the-sea-chest), for goods as well.*
 - **The largest bag from Tamarak's leatherworkers**, so that it is found rather than bought in town.
 - **Refusing a share, and ignoring someone.** Not needed among invited friends. Needed before strangers play.
 - **Looking at another traveler**, to admire their clothes at close range.
@@ -1111,14 +1111,14 @@ What was built, with numbers open to change ([haul.json](../game/data/haul.json)
 - **Creatures can bite him,** but only while a traveller is near, since otherwise nothing happens on the road at all. What lives by the road is used to him and takes a third as much notice of him as of a stranger. In eight simulated journeys with somebody walking along he fell once. Before that rule it was three in four.
 - **He lies where he falls until a Healer raises him.** The creator: "I'd say let him lie there until someone heals him.  And maybe vendor in Fort Rostock's prices go up higher the longer he stays dead?" Where and since when is all that is ever kept, so a restart doesn't raise him. His fall doesn't grow deeper, so any Healer can do it. He has no wisp.
 - **Hurt, he stands still for whoever comes within two metres,** in case it is a Healer. He mends by himself too, in under two minutes, so nobody can keep him there.
-- **Raising him teaches a Healer** as raising a traveller does, and one creature teaches it once, so nobody learns by letting him fall over and over.
+- **Only a Healer raises him.** Asked whether somebody without one could send Hesk for him instead, the creator: "No - players need to coordinate to raise him, and this is a small experience gain opportunity for healers". So nobody in the world does it for them, also when playing alone. One Healer is enough.
+- **Raising him teaches a Healer a little** (0.72.2): 40, as much as a mill rat teaches a beginner, the same for every Healer however much they know, and once a day of the world each. Until then it only taught whoever was there when the creature that felled him fell too, so a Healer who was fetched had nothing for it. That part is as it was, and one creature teaches it once. The number is a first guess.
 
 **Oswin sells something now:** bandages, for 3 glints. Each day of the world that Barrow lies on the road adds one glint, up to 6 more. The price comes down when the next full coach reaches the fort, not when he is raised. Nobody is ever paid more for anything, so nobody gains by leaving him there. Chum, Wenna, Mab, Tolliver and Rook, the sergeant at the gate, can say whether the coach has been by, each what they know.
 
 **The bandage** is a first guess, and nobody has played it. One Health a second up to half of full Health, only standing still with nothing after you. It is used up when it goes on, and a bite tears it off. It never raises anybody and teaches nothing. For comparison, a new Healer mends 2 a second, up to full and in a fight. The class session asked for less than an ember does, and for bandages to rise the least of all once there is more to sell.
 
 **Not built, and open:**
-- **Playing alone without being a Healer, nobody can raise him.** Proposal from the lore session: whoever finds him can tell Hesk under the broken arch, and he is back on the road the next dawn.
 - **Rations** wait for cooking. Arrows wait until everybody who can buy them can shoot them.
 
 ### An empty place costs nothing
@@ -1187,7 +1187,7 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
-## 0.72 · Danger
+## 0.75 · Danger
 
 **Creator direction, 25 December.** *"There's still large swaths of land with no danger. Creatures need to be more random and widespread in their environments. I shouldn't be able to run for 10 minutes and encounter only one or two creatures that are easily avoidable. There's almost no risk for a new character running to Cedarhearth or beyond. Those journeys need to be very risky especially for newer players. The exception should be the road to Chum's Toll, since Barrow travels that road, it should be infrequent that he dies."* Aggro and follow distances may grow "by quite a bit", with "new and random enemy AIs", more types of creatures and recolours. The same day the creator asked for a review of what new players hunt, where, and until when. It is in [hunting](hunting.md).
 
@@ -1203,6 +1203,21 @@ They are gone from today's files. The Git history still has them.
 
 **For the creator to judge:** whether 10 to 14 meetings in ten minutes is right or too much, whether archers should reach further now that most hunters notice first, and whether anybody in Pebblewick should say which way is gentle.
 
+## 25 December · Healers not made to be alone
+
+**Creator direction.** Healers "should stop being able to solo stronger creatures due to lower damage output" and accuracy: from about 150 ranks they have a hard time with anything that still teaches them. Until 50 ranks they are to be as fast as Fighters or faster. Asked to confirm the change to Healers who exist: "Yes, change Healers".
+
+**Chosen while building, open to change:**
+
+- **Nobody gets weaker against the same rat.** What a Healer loses with the ranks is only reach: a scout they could beat at 70 ranks is too much at 150.
+- **It goes by what somebody has learned,** not by what they are called. Whoever learns as much fighting as healing keeps their hand. Endurance and the like turn nobody by themselves.
+- **A Fighter who keeps a creature busy opens it for the Healer.** Without that, groups at gloam hounds came home 25% of the time and not 75.
+- **A blow that glances off still turns the creature on them.** So a Healer can step in for somebody, for Barrow on the road too.
+- **It is seen, and hardly explained:** "Your blow glances off the scout." Ena has one line for it, after some forty lessons with her.
+- **To keep up early on they mend themselves for half the Spirit and a third faster,** at every rank.
+
+**Left open.** A new Healer who only mends beside Fighters at the mill has less to do since the rats fall faster, because the Fighters are hurt less.
+
 ## 25 December · Quicker with the rats
 
 **Creator direction.** Fighters who train "should start killing the rats more and more efficiently" and "require less visits back to heal". Asked which comes first, this or Mab and a Fighter's coal: "Quicker rat kills".
@@ -1213,7 +1228,7 @@ They are gone from today's files. The Git history still has them.
 - **It comes with Aim and Force,** as hitting dangerous creatures does, and nobody has it before their first lessons.
 - **Only the sword.** A bow's arrows would be the next question.
 
-**Left open.** New Healers fall a little further behind, although they were to be as fast as Fighters or faster. Mostly it is what their ranks cost. Mending themselves for half the Spirit would win back about half of it, and hasn't been built.
+**Left open.** New Healers fall a little further behind, although they were to be as fast as Fighters or faster. Put right [the same day](#25-december--healers-not-made-to-be-alone).
 
 ## 0.68 · Healers give of themselves
 
@@ -1394,3 +1409,43 @@ They are gone from today's files. The Git history still has them.
 - **What somebody does not have is not shown,** on the bar or the page.
 - **Kept on the player's computer.** The server only ever hears what the keys always asked for, so the protocol and saves are unchanged. The price is that another computer starts with the first arrangement.
 - **F, Q, P and B still work.**
+
+## 25 December · Making things, simpler
+
+*The creator's first play of the forge, felling and fishing, on a Mac at 0.69.1.*
+
+**Creator direction.**
+- **The forge** "should take some skill, but not a lot. MMO players want to mindlessly grind some thing. Especially if it's building materials for later crafting steps. I do like warming and striking though!!"
+- **Felling** was "definitely too complicated. Just let me chop the tree down lol."
+- **Fishing** is "a neat system, but a little too clunky and cumbersome. I'd like some interaction, but simple", like FFXI's left and right "or even a stardew valley style system". It should "depend on your fishing ability, and fishing gear could make a difference as well (rods, lures, or bait)". They will try left and right first.
+
+**What that changes for later crafts.** Gathering and materials have to be easy to do many times over. The rule that careful hands must do 1.5 times as well as careless ones no longer holds for them ([build spec](crafting/build.md#finished-means)).
+
+**Chosen for the prototype, not yet by the creator.**
+- One press fells a tree, one splits it, and a falling tree hurts nobody.
+- At the forge every hot blow helps, bars never crack, and only the slowest ways take longer.
+- A fish needs 4 to 7 right answers, and three misses lose it. Fish no longer run from footsteps or torches. Catches always go in the satchel.
+
+**Proposals, not built.** Fishing skill and gear that change how many pulls a fish makes and how long each stays open ([fishing](crafting/fishing.md#not-built-yet-skill-and-gear)). A Stardew-style meter for the fight instead, if left and right feels dull. Wood in the satchel.
+
+## 25 December · The sea chest
+
+*Built as 0.73, from the [item plan](crafting/items.md#the-sea-chest). Spoilers there.*
+
+**Creator direction.** "One chest, one place", and "Build the ten goods to a space and the sea chest".
+
+**What that settles.** One chest for each traveller, in one place, and not a bank with a branch in every town. It keeps the distance between towns worth something.
+
+**Chosen for the prototype, not yet by the creator.**
+- **40 spaces.** Enough for one of every garment and 280 goods. If people make a second traveller just to store things, it is too small.
+- **Everybody's stands in the same spot,** just inside the street door of the Copper Kettle. One chest is drawn, and each traveller finds their own things in it.
+- **E at the chest ends a run,** unlike E to talk or gather. You would be past it before it was open. A click sets you off again and closes it.
+- **Not from outside, and not in a fight.** The ground it is opened from ends short of the wall.
+- **A torch stays at the belt,** and nobody goes about with two of a garment, though the chest may hold a spare.
+- **While it is open the satchel puts things in,** and doesn't set them down on the floor.
+- **A save with something unknown in the chest is refused,** as it is for the satchel, and the copy before it is used. A chest is where people keep what they value.
+- **Older versions refuse the new saves,** because they would have dropped the chest without a word.
+
+**Ten to a space, and what it costs.** Five was chosen in 0.47 so that the limit is felt. Near town, where a few goods drop again and again, a bag now takes about twice as many creatures to fill. On a hunt with many kinds of creature it hardly changes: a satchel fills after about 28 creatures where it was 26, because each kind takes a space of its own. That is my estimate from the drop rates, not from play. When [goods get grades](crafting/making.md), each grade will take a space too, which is what the ten are for. If nobody notices their bag any more before then, change `stack` in items.json.
+
+**Not built.** Barrow taking the chest to Fort Rostock, and a bound chest of 60 spaces.

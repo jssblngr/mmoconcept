@@ -24,7 +24,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","no_bow","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","chest_full","chest_second","no_bow","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -74,7 +74,7 @@ const CREATURE_CHOICES := ["underfoot","errand","nocturnal","diurnal"]
 const CREATURE_LISTS := ["hunts"]
 const BITES := ["damage","guard_reduction","bite_interval","wake_delay"]
 const CHASES := ["aggro_radius","wake_leash","chase_speed","give_up_distance","leash"]
-# How it runs somebody down before it fights them (0.72, temper.gd).
+# How it runs somebody down before it fights them (0.75, temper.gd).
 const RUNS := ["run_speed","wind"]
 # What a temper changes, and the ways of going about it that a programmer has written.
 const TEMPER := ["notice","follow","wait","run","wind"]
@@ -970,8 +970,10 @@ static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Di
 	if out.pool.near<out.pool.spoils+4:
 		c.say('pool: "near" should be at least four metres more than "spoils", or somebody running up with a torch is seen too late.')
 	var way: Dictionary = c.group(source,"way","the file")
-	c.only(way,["light"],"way")
-	out["way"] = {"light":c.number(way,"light","way",.001,1)}
+	c.only(way,["light","keeper","brought"],"way")
+	out["way"] = {"light":c.number(way,"light","way",.001,1),"keeper":c.text(way,"keeper","way"),"brought":c.fill(c.text(way,"brought","way"),places,"way")}
+	if residents is Dictionary and not known.has(out.way.keeper):
+		c.say('way: there is no resident "%s" in residents.json.%s' % [out.way.keeper,c.guess(out.way.keeper,known.keys())])
 	var gift: Dictionary = c.group(source,"gift","the file")
 	c.only(gift,["lasts","reach","fades"],"gift")
 	for key in ["lasts","reach","fades"]:
@@ -1275,11 +1277,13 @@ static func build_helping(c: Checker,source: Dictionary) -> Dictionary:
 static func build_mending(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"mending","the file")
 	var where := "mending"
-	c.only(d,["about","first","spends","cheapest","after","within","learned"],where)
+	c.only(d,["about","first","spends","cheapest","own","own_spends","after","within","learned"],where)
 	var out := {}
 	out.first = c.number(d,"first",where,0.1,100.0)
 	out.spends = c.number(d,"spends",where,0.0,100.0)
 	out.cheapest = c.number(d,"cheapest",where,0.1,100.0)
+	out.own = c.number(d,"own",where,0.1,100.0)
+	out.own_spends = c.number(d,"own_spends",where,0.01,100.0)
 	# As much as in the fight, or more, and leaving friends hurt would pay.
 	out.after = c.number(d,"after",where,0.0,0.9)
 	out.within = c.number(d,"within",where,0.0,600.0)
@@ -1307,9 +1311,9 @@ static func build_giving(c: Checker,source: Dictionary) -> Dictionary:
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).
 static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"landing","the file")
-	c.only(d,["about","base","fighter","aim","force","scale","knee","half","most","easy","sure_from","sure_half","sure_most","elusive_at","elusive_over"],"landing")
+	c.only(d,["about","base","fighter","aim","force","scale","knee","half","most","weak","weak_most","turns_from","turns_to","easy","sure_from","sure_half","sure_most","elusive_at","elusive_over"],"landing")
 	var out := {}
-	for key in ["base","fighter","aim","force","easy","sure_from"]:
+	for key in ["base","fighter","aim","force","weak","easy","sure_from"]:
 		out[key] = c.number(d,key,"landing",0.0,100.0)
 	for key in ["scale","knee","half","sure_half"]:
 		out[key] = c.number(d,key,"landing",0.1,100.0)
@@ -1318,6 +1322,11 @@ static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
 	out.elusive_at = c.number(d,"elusive_at","landing",0.0,100.0)
 	out.elusive_over = c.number(d,"elusive_over","landing",0.1,100.0)
 	out.sure_most = c.number(d,"sure_most","landing",0.0,1.0)
+	out.weak_most = c.number(d,"weak_most","landing",0.0,0.99)
+	out.turns_from = c.number(d,"turns_from","landing",0.0,10000.0)
+	out.turns_to = c.number(d,"turns_to","landing",0.0,10000.0)
+	if out.turns_to<=out.turns_from:
+		c.say("landing: turns_to must be more than turns_from.")
 	return out
 
 # Raising the fallen (0.40, care.gd).
@@ -1486,7 +1495,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","bags"],"the file")
+	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","bags","chest"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
@@ -1580,6 +1589,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 
 # 0.47: how much a traveller can carry (wardrobe.gd spaces and used).
 const MOST_SPACES := 30    # what the satchel page shows at once
+const MOST_IN_CHEST := 42  # and what the chest beside it does
 static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: Dictionary,catalogue: Dictionary):
 	out["stack"] = c.whole(source,"stack","the file",1)
 	out["first_bag"] = c.text(source,"first_bag","the file")
@@ -1611,6 +1621,14 @@ static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: 
 	if source.get("bags") is Dictionary and not built.has(out.first_bag):
 		c.say('first_bag: there is no bag with the id "%s".%s' % [out.first_bag,c.guess(out.first_bag,built.keys())])
 	out["bags"] = built
+	# 0.73: the sea chest (sea_chest.gd). at is where it stands and stand the middle
+	# of the ground it is opened from, reach metres to every side.
+	var chest: Dictionary = c.group(source,"chest","the file")
+	c.only(chest,["title","note","spaces","at","stand","reach"],"chest")
+	out["chest"] = {"title":c.text(chest,"title","chest"),"note":c.text(chest,"note","chest"),"spaces":c.whole(chest,"spaces","chest",1),
+		"at":c.point(chest,"at","chest"),"stand":c.point(chest,"stand","chest"),"reach":c.number(chest,"reach","chest",.5,4.0)}
+	if out.chest.spaces>MOST_IN_CHEST:
+		c.say('chest: spaces can be at most %d, which is what its page shows.' % MOST_IN_CHEST)
 
 # 0.55: the maps a traveller can own and the names written on them (atlas.gd).
 static func build_maps(c: Checker,source: Dictionary,residents,names,items) -> Dictionary:
@@ -1763,7 +1781,7 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 					form[key] = creature_number(c,e,key,there)
 			if e.has("drops"):
 				form["drops"] = creature_drops(c,e,there,items,catalogue)
-			# A coat of its own may mean manners of its own (0.72).
+			# A coat of its own may mean manners of its own (0.75).
 			if e.has("tempers"):
 				form["nature"] = creature_nature(c,e,there,habit,tempers)
 			var weight: float = c.number(e,"weight",there,0.0,1000.0)
@@ -1802,7 +1820,7 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 	# Kept apart from the kinds so a kind can never be called kill_lines.
 	return {"kinds":out,"kill_lines":lines}
 
-# What each temper makes of a creature (0.72): shares of its kind's own numbers, and
+# What each temper makes of a creature (0.75): shares of its kind's own numbers, and
 # for some a way of going about it, which is code (temper.gd).
 static func creature_tempers(c: Checker,source: Dictionary) -> Dictionary:
 	var out := {}

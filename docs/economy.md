@@ -8,7 +8,7 @@ All numbers are prototype values. Since 0.38a they live in plain text: [creature
 | Mill rat or vicious rat | 12% one sun barley | Both count toward Orris’s first wage |
 | Bristleback | 22% one dusk silk, otherwise empty | Nib pays four for sieve thread |
 | 0.39 creatures | Hare pelt, shell, stoat fur, quill, hound hide or scute, 20–60% per kill | Nib pays 1, 1, 2, 2, 3 and 4. Raw things kept for the later Makers milestone |
-| 0.72 creatures | Newt skin, beetle horn, lynx pelt or gulon pelt, mostly 30% per kill. Recolours leave what their kind leaves | Nib pays 2, 4, 5 and 5. A guess, on the scale of the wolf pelt (4) and the bear hide (7). Nobody makes anything from them yet |
+| 0.75 creatures | Newt skin, beetle horn, lynx pelt or gulon pelt, mostly 30% per kill. Recolours leave what their kind leaves | Nib pays 2, 4, 5 and 5. A guess, on the scale of the wolf pelt (4) and the bear hide (7). Nobody makes anything from them yet |
 | Orris | Three glints once after three rats, even before meeting him | One first purchase independent of luck |
 | Tarn in Gullcross | Madder shirt, oat pants and surf boots for one glint each | One set costs the first inn payment |
 | Iri and Vey | One Ember mantle if unowned, plus access to mantle stock at Vey and Ula | Return with the dye secret |
@@ -58,13 +58,15 @@ This is how most begin, as the creator expects: they strike easy creatures thems
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Healer, 0.67.1 | 4 | 20 | 42 | 60 | 95 | 119 |
 | Healer, 0.68 | 7 | 23 | 53 | 67 | 105 | 150 |
-| Fighter | 4 | 22 | 44 | 62 | 98 | 126 |
+| Fighter, 0.68 | 4 | 22 | 44 | 62 | 98 | 126 |
+| Fighter, now | 4 | 22 | 42 | 59 | 89 | 110 |
+| **Healer, now** | 7 | 21 | 47 | 60 | **88** | 124 |
 
-**The two were level, and 0.68 has put the Healer a little behind,** by 7% at 50 ranks and a fifth at 60. The creator would like them as fast or faster.
+**They are level again at 50 ranks,** as the creator wants them. 0.68 had put the Healer behind, and quicker rat kills further still. Now a Healer mends themselves for half the Spirit and a third faster (`own` and `own_spends` in teachers.json). Three runs: 84, 93 and 86 minutes, a Fighter 89, 90 and 87.
 
 *An earlier table here had the Fighter at 159 minutes. That was wrong. That bot walked back to the well whenever they had less than three quarters of their Health, which no player does. Now everybody goes on as long as another fight like the hardest so far would leave them something. And a Healer mends as they walk on, and doesn't stand still for it.*
 
-**Why a Healer is behind:** mostly because fifty ranks cost them 13% more experience. Ena's two lessons have become one, and a lesson gets dearer the more often it is taken. *Tried, not built:* mending oneself for half the Spirit brings them to 97 minutes. Twice the return of Spirit for beginners changed nothing.
+**Why they were behind:** mostly because fifty ranks cost a Healer 13% more experience. Ena's two lessons have become one, and a lesson gets dearer the more often it is taken. Twice the return of Spirit for beginners changed nothing.
 
 **What ranks change about the same rat, for a Fighter alone.** *40 fights each. After 0.68.1 a trained Fighter takes easy creatures with fewer blows, at the creator's wish.*
 
@@ -77,7 +79,39 @@ This is how most begin, as the creator expects: they strike easy creatures thems
 | Three at once: how often they fall, before | 75% | 68% | 28% | 25% | 20% | 3% |
 | now | 75% | 60% | 20% | 8% | 3% | 0% |
 
-With it a Fighter alone has 50 ranks after 90 minutes of hunting and not 98, and 60 after 112. A Healer's 105 and 150 are as they were, so new Healers are now a sixth behind at 50 ranks.
+**Its price:** Fighters who are hurt less leave less to mend. A Healer who only mends beside two of them at the mill has 11 ranks after two hours and not 19, if half their Health is enough for the three to go on.
+
+### An old Healer alone
+
+**Creator direction, 25 December:** Healers "should stop being able to solo stronger creatures due to lower damage output" and accuracy, and from about 150 ranks they should have a hard time with anything that still teaches them. Until 0.68 a Healer alone kept pace with a Fighter at any rank.
+
+*Experience in an hour at the best hunt, bots, 8 fights with each kind of creature, as many at once as live in one den.*
+
+| Ranks | Fighter | Healer | Healer built for the road | of a Fighter's |
+| ---: | ---: | ---: | ---: | ---: |
+| 50 | 6,000 | 5,800 | 5,600 | 96% |
+| 70 | 5,800 | 5,300 | 5,300 | 92% |
+| 100 | 5,500 | 4,000 | 4,000 | 73% |
+| 120 | 5,400 | 3,600 | | 68% |
+| 150 | 5,200 | 900 | 700 | 17% |
+| 200 | 15,100 | 300 | 400 | 2% |
+| 300 | 14,100 | 100 | 100 | 1% |
+| 650 | | 0 | 0 | |
+
+**Two things do it.**
+
+- **A weak hand finds stronger creatures too much.** The rule is [landing a blow](#landing-a-blow). For a hand weaker than a Fighter's on the first day the misses grow much faster, `weak` and `weak_most`. Their blows glance off.
+- **Whoever turns from fighting loses what Fitness lent to the hand,** between 50 and 150 ranks (`turns_from`, `turns_to`). Only healing does that. Lessons of no path, such as Endurance, count with it, up to four times as many. It never sinks below the first day's, and somebody who learns as much fighting as healing keeps all of it. Nothing a Fighter can learn costs them any of theirs.
+
+**What stays as it was.** Rats, stoats and everything else within a beginner's reach: a Healer strikes it as surely at 3,000 ranks as on the first day. Fighters, at every rank and against everything. **And Healers in company:** while somebody with a Fighter's hand has had a go at a creature in the last five seconds, a Healer's blows land almost as before, below.
+
+| What a Healer can beat alone, of what still teaches them | Before | Now |
+| --- | --- | --- |
+| 100 ranks | up to a single holt hound | up to a hive worker. A scout takes long |
+| 300 ranks | grey wolves one by one, broodlings, scouts, a holt hound | a scout, in a minute, and only just |
+| 650 ranks | a holt or surf hound | nothing |
+
+**Hard fights in company, before and after:** four holt hounds at 20 ranks 69 and 71% came home (48 tries), at 60, 150 and 400 ranks 63 and 56, 81 and 81, 19 and 13% (16 tries, so 12 points either way are chance). In the hive (`tests/hive_fights.gd`) nothing changed that can be measured: the Queen falls to four Fighters and a Healer of 600 in 30% of 40 tries and not 32, and to five Fighters and three Healers of 550 in 16 of 16 both times. A Healer's part of what a Fighter learns there: 52, 93, 112 and 108%.
 
 **What an hour of hunting brings, alone and in a three.** *Experience, two runs, each at the best of four to twelve kinds of creature. In a three the two runs lie up to a third apart, so read only the large differences.*
 
@@ -90,8 +124,8 @@ With it a Fighter alone has 50 ranks after 90 minutes of hunting and not 98, and
 | 100 | 5,500 | 5,700 | 11,200 | 5,200 | 9,500 | 5,300 |
 | 150 | 5,300 | 5,400 | 6,900 | 6,700 | 13,800 | 7,800 |
 
-- **Alone the two are level** all the way to 150 ranks, mostly on single scouts of the hive.
-- **For a Fighter company begins to pay at about 80 ranks,** for a Healer at 100 to 150.
+- **This table is from 0.68.** What is alone has [changed since](#an-old-healer-alone), what is in a three hasn't.
+- **For a Fighter company begins to pay at about 80 ranks,** for a Healer now at about 100.
 - **A Healer beside Fighters doesn't learn more than they do,** striking and mending afterwards included.
 - **In fights at the edge of what a group can do** the Healer's part is much larger, 93% of a Fighter's at 60 ranks and 110% at 150 (below). The hunts above are those that pay best by the hour, and there nobody is hurt much.
 
@@ -122,7 +156,7 @@ Two Fighters and a Healer, all new, for two hours, and the Healer never strikes.
 | 150 ranks, three gloam hounds | 81% | 81% |
 | 400 ranks, three lichen mossbacks | 19% | 19% |
 | The Queen, five Fighters and three Healers of 550 | won 3 of 3 | won 3 of 3 |
-| The Queen, four Fighters and one Healer of 600 | won 1 of 3 | won 2 of 3 |
+| The Queen, four Fighters and one Healer of 600 | won 1 of 3 | won 2 of 3. Later with 40 tries 32%, and 30% since [Healers aren't made to be alone](#an-old-healer-alone) |
 | The Queen, three Fighters and two Healers of 400 | won 0 of 3 | won 0 of 3 |
 | A Healer's part of what a Fighter learns, at 20, 60, 150 and 400 ranks | 27, 70, 103, 83% | 52, 93, 110, 111% |
 
@@ -309,7 +343,7 @@ The elder now takes 100 blows and stays away for ten minutes after it falls.
 
 Every creature has a lesson, which is also how dangerous it is. A traveller has a hidden *hand*, from Aim (counted twice) and Force, with what Fitness and Vanguard add to both. Fighters start with a head start on the day they choose. **A creature no more dangerous than your hand is no harder to hit than any other. Beyond that, the bigger the gap, the more swings miss.** With a gap of six lessons they lose about two fifths, and never quite 85%.
 
-`hand = 4.2 × ln(1 + (4.6 + 8 if a Fighter + 2 × Aim + Force) ÷ 2)`, and the part lost is `0.85 × gap² ÷ (gap² + 36)`. The values are `landing` in teachers.json.
+`hand = 4.2 × ln(1 + (4.6 + 8 if a Fighter + 2 × Aim + Force) ÷ 2)`, and the part lost is `0.85 × gap² ÷ (gap² + 36)`. The values are `landing` in teachers.json. *That is for a hand at least as good as a Fighter's on the first day, 8.35. For a weaker one the 6 in it (36 is its square) is divided by 1 + 1.7 × what is missing, and the 0.85 rises to 0.97, unless a Fighter keeps the creature busy.*
 
 **The other way round, a trained Fighter's sword drops easy creatures faster.** Against a creature with a lesson of at most 5 (`easy`), a blow counts double in `0.9 × gap² ÷ (gap² + 6.25)` of the cases, on top of what Force gives. The gap is how far the hand is beyond the creature's lesson plus 6.5, or beyond a Fighter's hand on the first day if that is more. So beginners, Healers and arrows don't have it, and nothing dangerous falls any sooner.
 
@@ -322,13 +356,13 @@ Every creature has a lesson, which is also how dangerous it is. A traveller has 
 | Dusk stoat, too dangerous for it | 3.0 | 2.9 | 2.8 | 2.8 | 2.6 |
 | Holt hound, likewise | 6.0 | 5.8 | 5.6 | 5.5 | 5.0 |
 
-| Swings that land | Fighter | Healer built for the road |
-|---|---:|---:|
-| Bristleback, 20 ranks | 93% | 93% |
-| Holt hound, 100 ranks | 96% | 75% |
-| Gloam hound, 150 ranks | 97% | 49% |
-| Lichen mossback, 300 ranks | 98% | 46% |
-| Elder mossback, 700 ranks (raised in 0.56) | 68% | 22% |
+| Swings that land | Fighter | Healer built for the road, until 0.68 | now, alone | now, while a Fighter keeps it busy |
+|---|---:|---:|---:|---:|
+| Bristleback, 20 ranks | 93% | 93% | 93% | 93% |
+| Holt hound, 100 ranks | 96% | 75% | 12% | 70% |
+| Gloam hound, 150 ranks | 97% | 49% | 4% | 40% |
+| Lichen mossback, 300 ranks | 98% | 46% | 4% | 38% |
+| Elder mossback, 700 ranks (raised in 0.56) | 68% | 22% | 3% | 20% |
 
 Healers only get what Fitness gives, and Fitness ends at seven lessons, so their hand stops growing while the country gets harder. Near Pebblewick nothing changed for anyone. It also gives Aim, which was used up within a few ranks, a longer life.
 
@@ -554,10 +588,10 @@ These rates are prototype tuning. Press toward an injured companion within 0.92 
 | --- | ---: | ---: | ---: |
 | Sella’s well on the visitor | — | +10 | 0 |
 | Companion only | +5 | −0.5 | 6 |
-| Self only | — | +3 | 6.6 |
-| Both | +5 | +2 | 12.6 |
+| Self only | — | +4 | 3.2 |
+| Both | +5 | +3 | 9.2 |
 
-While both run, spend 1 Health per second and recover 3. Charge only for actual healing and double the toll only during overlap. Give the companion priority on the last fraction of Spirit. Preserve one Health. After three seconds without payment, regain four Spirit per second while alive. Rejoining preserves that delay. Sella’s hand is repeatable private practice with real costs and no experience.
+While both run, spend 1 Health per second and recover 4. Charge only for actual healing and double the toll only during overlap. Give the companion priority on the last fraction of Spirit. Preserve one Health. After three seconds without payment, regain four Spirit per second while alive. Rejoining preserves that delay. Sella’s hand is repeatable private practice with real costs and no experience.
 
 A light rescue still restores 20 for 32 Spirit and five Health as one payment. The Spirit notch marks this reserve. A final blow after guard and exposure of at most 14 qualifies, even if only one Health remained. Older fallen records without damage qualify. Severe cases still have E. No advanced rescue or departure tax yet.
 

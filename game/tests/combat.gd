@@ -153,7 +153,7 @@ func _initialize():
 			break
 	check(saw_miss,"miss still costs balance")
 	reset()
-	# It runs after you now, as fast as you, until it is out of breath (0.72).
+	# It runs after you now, as fast as you, until it is out of breath (0.75).
 	for i in 900:
 		tick(Vector2.LEFT,true)
 	check(not fight.at_den("ReedSouth").alert,"pursuit ends")

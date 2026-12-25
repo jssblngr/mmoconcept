@@ -148,6 +148,7 @@ class Creature:
 	var intercept := ""
 	var intercept_until := 0
 	var contributors := {}
+	var held := -1000000     # the tick at which a practised hand last had a go at it
 	var bites := {}
 	# Since it last stood whole at home (0.48, world.gd award): the Health
 	# each traveller's blows took, how much of that came from travellers it
@@ -206,7 +207,7 @@ class Creature:
 	# Those it could bump into just now, by place in the roster, like mates.
 	var near := PackedInt32Array()
 	var looks := 0.0          # seconds until it looks again
-	# Where the den has moved to (0.72, country.gd). fresh: it is to be given a place
+	# Where the den has moved to (0.75, country.gd). fresh: it is to be given a place
 	# before anybody sees it. moved: how often it has. slept: since when it has lain
 	# down. seat: its own spot in the den, from the middle of it.
 	var fresh := false
@@ -435,7 +436,7 @@ func settle(s: Creature):
 		s.point = kept[0]
 		s.health = kept[1]
 
-# Where a den is living now (0.72, country.gd). All of a den goes together, those
+# Where a den is living now (0.75, country.gd). All of a den goes together, those
 # who have fallen too, and everybody still standing is placed afresh.
 func move_den(s: Creature):
 	var den: Array[Creature] = []
@@ -815,7 +816,7 @@ func place_creature(s: Creature):
 # Everyone starts afresh, each at a new spot near its den. Since 0.48 each is
 # given its spot when it is first woken, in the order they are met: a region
 # this size would otherwise be read from end to end before anyone could play.
-# Since 0.72 a den is given its place then too.
+# Since 0.75 a den is given its place then too.
 func populate():
 	roster.lived = true
 	for s in actors:
@@ -1500,14 +1501,17 @@ static func in_hearing(cry: Array,p: Vector2) -> bool:
 
 # An evasive animal sidesteps just after its bite. Aim reads that turn.
 # Creatures well beyond a traveller's hand are harder to hit (0.48).
-func miss_chance(target: Creature) -> float:
+# Those glance off it; without glances only the misses that anybody has. A weak
+# hand has it much easier while a practised one keeps the creature busy.
+const BUSY := 300
+func miss_chance(target: Creature,glances:=true,tick:=0) -> float:
 	var kind := target.definition
 	if kind.get("elusive",0.0)>0:
 		return 1-Training.finds(player.hand,kind.elusive)
 	var miss := player.miss
 	if kind.has("evade") and target.cooldown>kind.bite_interval-1.1:
 		miss += kind.evade/(1.0+player.precision)
-	var wide := Training.wide(player.hand,kind.lesson)
+	var wide := Training.wide(player.hand,kind.lesson,tick-target.held<=BUSY) if glances else 0.0
 	return miss if wide<=0 else 1-(1-miss)*(1-wide)
 
 func strike(who:="",tick:=0):
@@ -1517,13 +1521,21 @@ func strike(who:="",tick:=0):
 		var opening := player.heavy and player.balance>=.95*player.capacity
 		player.balance -= player.swing_cost
 		player.cooldown = Player.INTERVAL
-		if rng.randf()<miss_chance(target):
+		var roll := rng.randf()
+		if Training.able(player.hand):
+			target.held = tick
+		if roll<miss_chance(target,false):
 			log_event("Your swing misses.")
+			return
+		# What glances off does no harm, but it turns the creature on them. So
+		# anybody can step in for somebody.
+		if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
+			target.quarry = who
+		if roll<miss_chance(target,true,tick):
+			log_event("Your blow glances off the %s." % target.definition.name)
 		else:
 			if who:
 				target.contributors[who] = tick
-			if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
-				target.quarry = who
 			var sure := Training.sure(player.hand,target.definition.lesson)
 			var damage := 2 if opening or rng_double(target,sure) else 1
 			target.health = maxi(0,target.health-damage)
@@ -1558,7 +1570,9 @@ func dodges(target: Creature) -> bool:
 	return true
 
 func pierce(target: Creature,force: float,who:="",tick:=0) -> int:
-	var wide := Training.wide(player.hand,target.definition.lesson)
+	var wide := Training.wide(player.hand,target.definition.lesson,tick-target.held<=BUSY)
+	if Training.able(player.hand):
+		target.held = tick
 	var dealt := 0
 	if wide>0 and target.definition.get("elusive",0.0)<=0 and rng.randf()<wide:
 		log_event("Your arrow glances off the %s." % target.definition.name)

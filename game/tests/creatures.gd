@@ -21,6 +21,9 @@ var motion: Motion
 var map
 var digits := RegEx.create_from_string("[0-9]")
 
+# Alike on purpose: a light in the Blackspruce looks like one in the marsh.
+const TWINS := {"far_wisp":"marsh_wisp"}
+
 func check(ok,label):
 	if not ok:
 		printerr("FAIL ",label)
@@ -293,7 +296,7 @@ func along_the_pier():
 		if not h.alert:
 			break
 	check(offshore,"the hound follows onto the pier")
-	# Gone by boat: it follows nobody it cannot see (0.72, it used to tire sooner).
+	# Gone by boat: it follows nobody it cannot see (0.75, it used to tire sooner).
 	p = home+Vector2.LEFT*200
 	for i in 60*90:
 		tick(e,p)
@@ -407,7 +410,10 @@ func variants():
 					continue
 				check(same(f[key],kind[key]),"%s keeps its kind's %s" % [v,key])
 			check(is_equal_approx(f.radius,kind.radius*data.scale) and is_equal_approx(f.hold_off,kind.hold_off*data.scale),"%s's size scales its body" % v)
-			if v!=ids[0]:
+			if TWINS.has(v):
+				var twin: Dictionary = kind.variants[TWINS[v]]
+				check(data.tint==twin.tint and data.scale==twin.scale and f.lesson==first.lesson and f.xp==first.xp,"nobody can tell %s from %s by eye" % [v,TWINS[v]])
+			elif v!=ids[0]:
 				# Learnable by eye: a different coat or a clearly different size,
 				check(Color(data.tint).to_rgba32()!=Color(kind.variants[ids[0]].tint).to_rgba32() or absf(data.scale-kind.variants[ids[0]].scale)>=.15,"%s looks different from the %s" % [v,ids[0]])
 				# and one behavioural tell beyond how hard it hits.
@@ -416,7 +422,7 @@ func variants():
 				check(f.lesson>first.lesson and f.xp>first.xp,"%s teaches more than the %s" % [v,ids[0]])
 		for a in ids:
 			for b in ids:
-				if a<b:
+				if a<b and TWINS.get(a)!=b and TWINS.get(b)!=a:
 					var ca := Color(kind.variants[a].tint)
 					var cb := Color(kind.variants[b].tint)
 					var apart: float = Vector3(ca.r-cb.r,ca.g-cb.g,ca.b-cb.b).length()

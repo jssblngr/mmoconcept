@@ -136,6 +136,8 @@ var reviewing := ""
 # (voices.gd), when each last spoke, and the news they have been told.
 var heard := {}
 var greeted := {}
+# The night on which somebody's own moonlight led them over the lagoon. Not saved.
+var led := Moonlight.NEVER
 var told := []
 # What they have fetched for people in Pebblewick and for whom, each with the
 # day of the world it was (0.62, needs.gd), and how many odd things each has
@@ -177,6 +179,9 @@ var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Bo
 var bag: Dictionary = GOODS.bag.duplicate()
 # Which of BAGS holds it all (0.47). A larger one replaces the last.
 var pack := FIRST_BAG
+# What lies in their sea chest (0.73, sea_chest.gd), which came off the ship with
+# them: item id to how many, like the bag.
+var chest := {}
 # Maps bought or earned, by id, besides those everyone starts with.
 var charts := []
 var practice := 0
@@ -237,11 +242,23 @@ static func spaces_for(id: String,count: int) -> int:
 		"": return ceili(float(count)/STACK)
 	return count
 
-func used() -> int:
+# How many spaces a lot of things fill, in a bag or in the sea chest.
+static func filled(things: Dictionary) -> int:
 	var total := 0
-	for id in bag:
-		total += spaces_for(id,bag[id])
+	for id in things:
+		total += spaces_for(id,things[id])
 	return total
+
+func used() -> int:
+	return filled(bag)
+
+# How many more of something fit among other things, in so much room.
+static func fits(things: Dictionary,id: String,room: int) -> int:
+	var free := maxi(0,room-filled(things))
+	match ITEMS[id].slot:
+		"Hand": return 1
+		"": return posmod(-things.get(id,0),STACK)+free*STACK
+	return free
 
 func room_for(id: String) -> bool:
 	var held: int = bag.get(id,0)
@@ -875,6 +892,8 @@ func record() -> Dictionary:
 		data["pack"] = pack
 	if charts:
 		data["charts"] = charts
+	if chest:
+		data["chest"] = chest
 	# And these only for someone who came by ship, or is still aboard (0.58).
 	if voyage:
 		data["voyage"] = voyage
@@ -960,7 +979,7 @@ func view() -> Dictionary:
 		var p = fight.player
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max,"quick":p.quick}
 	var out := {"body":body,"guise":shown_guise(),"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
-		"pack":pack,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
+		"pack":pack,"chest":chest,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},"coal":Coal.title(self),"dark":dark,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
@@ -983,6 +1002,9 @@ func restore_view(data: Dictionary):
 	for id in bag:
 		bag[id] = int(bag[id])
 	pack = data.get("pack",FIRST_BAG) if BAGS.has(data.get("pack")) else FIRST_BAG
+	chest = data.get("chest",{}).duplicate()
+	for id in chest:
+		chest[id] = int(chest[id])
 	charts = data.get("charts",[])
 	glints = int(data.get("glints",0))
 	visits = data.get("visits",[])
@@ -1039,6 +1061,9 @@ func restore_record(data):
 	bag = data.bag.duplicate()
 	pack = data.get("pack",FIRST_BAG) if BAGS.has(data.get("pack")) else FIRST_BAG
 	charts = data.get("charts",[]).duplicate()
+	chest = data.get("chest",{}).duplicate()
+	for id in chest:
+		chest[id] = int(chest[id])
 	if data.get("version",1)<4:
 		worn.merge(BASICS)
 		if profession=="Healer":

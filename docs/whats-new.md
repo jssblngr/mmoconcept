@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.72 · Teeth · 25 December 2026
+## 0.75 · Teeth · 25 December 2026
 
 ![New creatures of the woods, the fields and the ponds](art/danger/kinds.jpg)
 
@@ -16,6 +16,42 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **More to begin on near Pebblewick,** in the first fields and along the shore.
 - **The road to Chum’s Toll is as quiet as ever.** Barrow would be the first to complain.
 - **Host and players update together.** Travelers are kept. A traveler who carries one of the new pelts can’t be opened by older versions.
+
+## 0.74 · Odds and ends · 25 December 2026
+
+- **Small things were put right.**
+- **Host and players update together.** Travelers are untouched.
+
+## 0.73 · Your sea chest · 25 December 2026
+
+![An old sea chest just inside the door of the Copper Kettle](art/chest/tavern.jpg)
+
+- **You have a sea chest.** It came off the ship with you, and it has stood in the Copper Kettle in Pebblewick ever since, just inside the door to the street. Stand beside it and press **E**.
+- **It holds 40 spaces.** Goods and spare clothes go in and out from your satchel. Nobody else can open it, and nothing in it is ever lost. Friends have theirs in the same place.
+- **It's the only one.** You can't reach into it from anywhere else.
+- **Ten of one good share a space,** where it was five. It counts for the satchel and the chest.
+- **Host and players update together.** Travelers are kept. Once 0.73 has saved a traveler, older versions can’t open them.
+
+## 0.72.2 · A hand for Barrow · 25 December 2026
+
+- **A Healer who raises Barrow learns a little by it,** once a day of the world, however much they know already. If you find him lying in the road and can't raise him yourself, go and find somebody who can.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.72.1 · Healers better in company · 25 December 2026
+
+- **Healers mend themselves faster, and for half the Spirit.** Hunting alone goes better in the beginning.
+- **Later on a Healer needs friends.** The more you have learned about healing, the more your blows glance off strong creatures when you face them alone. Rats are no harder than they ever were. And while a Fighter keeps a creature busy, you hit it as before.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.72 · Left, right, caught · 25 December 2026
+
+![A fish pulls left, and then right](art/making/fishing_pull.jpg)
+
+- **Fishing is simple now.** Cast with **E**, press **E** when the float goes under, and follow the arrows with the pointer or **←** and **→**. A few of those and the fish is in your satchel.
+- **Just chop the tree down.** **E** at the tree, **E** at the log. It won't fall on you.
+- **The forge is kinder.** Every blow on hot iron helps, and nothing cracks. When the iron goes cold, **E** puts it back in the fire, and the smith says when it is ready to quench.
+- **No rod?** You are told where Tarn is, by day and in the evening.
+- **Host and players update together.** Travelers are untouched.
 
 ## 0.71 · A light in the mist · 25 December 2026
 

@@ -1,10 +1,10 @@
-# The Clearing · POC 0.72.0
+# The Clearing · POC 0.75.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.72 · Danger · 25 December
+## 0.75 · Danger · 25 December
 
-**On the branch `claude/practical-sagan-gjeytf`, not yet on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.0`, protocol 62, archive 20 as before, tile check `376b2b5a2bfc`. **Host and players update together.** The creator asked for danger between the settlements, everywhere but on the road to Chum's Toll, and then for a review of what new players hunt and where. [Direction and choices](decisions.md#072--danger)
+**On the branch `claude/practical-sagan-gjeytf`, not yet on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.75.0`, protocol 65, archive 21 as before, tile check `TILECHECK`. **Host and players update together.** The creator asked for danger between the settlements, everywhere but on the road to Chum's Toll, and then for a review of what new players hunt and where. [Direction and choices](decisions.md#075--danger)
 
 ![Lynx, gulon, beetles and newts](art/danger/kinds.jpg)
 
@@ -41,7 +41,82 @@ Somebody careful and lucky can still have a quiet trip: one of the eight met onl
 
 *To judge:* too much, or still too little? Can you tell the tempers apart? Does anything appear out of nothing? Is it fair to a newcomer who doesn't know? Is it as smooth as before?
 
-[How it works](technical-architecture.md#072--dens-that-move-and-tempers) · [Checks](playtesting.md#072--danger) · [Bestiary](bestiary.md#danger-since-072), with spoilers
+[How it works](technical-architecture.md#075--dens-that-move-and-tempers) · [Checks](playtesting.md#075--danger) · [Bestiary](bestiary.md#danger-since-075), with spoilers
+
+## 0.74 · Odds and ends · 25 December
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.74.0`, protocol 64; archive 21 and tile check `1991ac30c6f5` as before. **Host and players update together.** Saves are untouched.
+
+What it is, with a picture and the Mac playtest route, is on the [spoiler page](teachers.md#a-playtest-route-for-both): step 6 of the second list, about five minutes, solo. No page a player reads says more than that small things were put right. [Checks](playtesting.md)
+
+## 0.73 · The sea chest · 25 December
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.73.0`, protocol 63, archive 21, tile check `1991ac30c6f5`. **Host and players update together.** Once 0.73 has saved a traveller, older versions can’t open them.
+
+![The chest, open beside the satchel](art/chest/open.jpg)
+
+- **Every traveller has a sea chest** of 40 spaces, inside the street door of the Copper Kettle. **E** opens it beside the satchel. The server decides what goes in and out, and only for somebody standing there.
+- **Ten goods to a space** in place of five. [What it changes](decisions.md#25-december--the-sea-chest)
+- **Orris has something to say about it,** if asked.
+- **Not built:** moving it by coach, and a bound chest of 60.
+
+**Mac playtest route, five minutes.**
+1. Gather a few things, then go into the Copper Kettle by the door facing the street. The chest is on your left. Press **E**.
+2. Put one in, put all in, and double-click something in each window. Is it clear which button does what?
+3. Run up to it and press **E** on the way: you should come to a halt beside it. Then click to run off with it open. Both windows should close and you should keep running.
+4. Talk to Orris, then ask about the chest. Does **E** ever pick the chest when you wanted a person, or the other way round?
+5. Quit, start again, and look inside.
+6. Hunt for a while near town. Do you still notice your satchel filling up?
+
+## 0.72.2 · A hand for Barrow · 25 December
+
+**Creator direction.** On whether somebody in the world should fetch him for a player who can't: "No - players need to coordinate to raise him, and this is a small experience gain opportunity for healers".
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.2`; protocol 62, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+
+- **Each Healer who lifts him learns 40,** as much as a mill rat teaches a beginner, however much they know, and once a day of the world. A first guess ([haul.json](../game/data/haul.json) `teaches`).
+- **Only a Healer raises him,** also when playing alone. One is enough. [Decision](decisions.md#24-december--the-supply-road)
+
+**Mac playtest route.** As a Healer, press into Barrow where he lies, and read the log: "You learn by raising them." He only falls now and then, so this may take a few journeys beside him.
+
+## 0.72.1 · Healers not made to be alone · 25 December
+
+**Creator direction.** "Healers should stop being able to solo stronger creatures due to lower damage output", with a hard time from about 150 ranks on, but the first 50 ranks as fast as a Fighter.
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.1`; protocol 62, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+
+- **Healers mend themselves for half the Spirit and a third faster.** Alone, both have 50 ranks after about 88 minutes of hunting. *Bots.*
+- **From about 100 ranks on a Healer needs company.** Alone their blows glance off whatever is beyond them. Of what a Fighter learns alone in an hour they get 92% at 70 ranks, 73% at 100, 17% at 150 and next to nothing from 200 on. *Bots.*
+- **As before:** a Healer against rats and stoats, at any rank. A Healer beside a Fighter, because a creature that a Fighter keeps busy can be hit. Hard fights in company. Fighters against anything dangerous.
+- **What it costs:** Healers who exist and hunt alone above 100 ranks will notice at once. Since rats fall faster (0.69.1), a new Healer who only mends beside two Fighters at the mill has less to do as well: 11 ranks after two hours and not 19.
+
+**Mac playtest route (about 5 minutes, solo).**
+1. A Healer above 100 ranks: rats first, then **F9** to a dusk stoat or a scout of the hive. Is it plain that this isn't for you alone, or does it look like bad luck?
+2. The same Healer, hurt: **5**. Is mending yourself quick enough, or too quick?
+3. A new Healer, alone with the rats for a quarter of an hour. Does it go well?
+
+[Numbers](economy.md#an-old-healer-alone) · [Decision](decisions.md#25-december--healers-not-made-to-be-alone)
+
+## 0.72 · Making things, simpler · 25 December
+
+**On `main` since 25 December, at the creator’s word.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.0`, protocol 62, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+
+**Creator direction** after playing all three: the forge a little too hard, felling "definitely too complicated", fishing "a little too clunky and cumbersome". [Their words](decisions.md#25-december--making-things-simpler)
+
+- **[Felling](crafting/felling.md):** E at the tree, E at the log. Nothing else.
+- **[The forge](crafting/forge.md):** warming and striking stay. Every hot blow brings it nearer, nothing cracks, and the smith says when it is done. About half a minute for a head.
+- **[Fishing](crafting/fishing.md):** cast, hook, follow the arrows left and right, caught. About 5 to 9 seconds a fish.
+- **Not built:** fishing skill and gear, which the creator wants to decide what can be landed.
+
+**Mac playtest route:** at the foot of each of the three pages, under ten minutes in all.
+
+## Planned: every item but clothing and armour · 25 December
+
+**Design only.** [Everything you can hold](crafting/items.md) leads to the weapons, the creatures with names and the whole list. **Spoilers.**
+
+**Decided by the creator:** a necklace and one ring. Two weapons ready, at the hip and on the back. One sea chest in one place, moved by coach. Rare parts can be sold. An auction house in Fort Rostock, later. Everything else there is a proposal.
+
+**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **Built since, in 0.73:** ten goods to a space, and the chest. **Next that needn't wait for crafting:** Old Marrow's claw.
 
 ## 0.71 · A light in the mist · 25 December
 
@@ -99,7 +174,7 @@ Somebody careful and lucky can still have a quiet trip: one of the eight met onl
 4. **F9** to Fort Rostock. Buy a bandage from Oswin, get hurt, and put it on from the satchel.
 5. As a Healer, if you find Barrow lying in the road, press into him.
 
-**Not solved:** somebody who plays alone and isn't a Healer can't get him up again. [What is proposed](decisions.md#24-december--the-supply-road)
+**Decided since:** only a Healer raises him, so that players look for one, and it teaches that Healer a little. That came with 0.72.2. [Decision](decisions.md#24-december--the-supply-road)
 
 ## 0.69.1 · Quicker with the rats · 25 December
 
@@ -144,7 +219,7 @@ What it is, the pictures and the Mac playtest route are on the [spoiler page](te
 - **Healers who exist keep every point** they earned. Spirit and Flow became Kindling. Tested with seventeen saves made by 0.62 itself.
 - **In a hard fight giving is worth a lot:** a group of twenty ranks each comes home 69% of the time, as before 0.68, and 42% if their Healer won't give. *Bots.*
 
-**Alone, a new Healer has the first 50 ranks about as fast as a Fighter:** after about 105 minutes of hunting, a Fighter after 98. Before 0.68 it was 95. *Bots, two or three runs each. An earlier figure of 158 for the Fighter was wrong.* [How, and why](economy.md#a-new-healer-alone)
+**Alone, a new Healer had the first 50 ranks about as fast as a Fighter in 0.68:** after about 105 minutes of hunting, a Fighter after 98. Before 0.68 it was 95. *Bots, two or three runs each. An earlier figure of 158 for the Fighter was wrong.* [How, and why](economy.md#a-new-healer-alone)
 
 **What I would watch: a Healer who joins two Fighters on the very first evening and only mends.** Hardly anybody will begin like that. They have 15 ranks after two hours, where it was 10 in 0.62. But from about 25 minutes to an hour and a half, one den to the next takes 101 seconds and not 66, and for 15 of them somebody is hurt while the Healer has nothing to give. The Fighters learn a third less in that stretch. If it bores people, let a new Healer mend 3 Health a second and not 2: that is one number, `first` in teachers.json, and it takes nearly all of the waiting away. [All the numbers](economy.md#a-first-evening-of-only-mending)
 

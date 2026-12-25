@@ -153,14 +153,14 @@ const FORMS := {
 	"gull":{"kin":"bird","model":"gull","shadow":[.6,.4],"belly":.45,"beat":2.7,"glides":true,"poses":{
 		Pose.FLY:{WING:1,LIFT:6.0,PITCH:2}}},
 	"weaver":{"kin":"bug","model":"weaver","shadow":[1.8,.5],"belly":.62,"shine":.9,"dye":.8,"poses":{
-		# Its belly on the ground and its knees in the air: one that lies in wait (0.72).
+		# Its belly on the ground and its knees in the air: one that lies in wait (0.75).
 		Pose.HIDE:{SINK:1.95,SPLAY:1.8,PITCH:-3,STIFF:1},Pose.STALK:{SINK:.9,SPLAY:.6,PITCH:-4}}},
 	"crab":{"kin":"bug","model":"crab","shadow":[1.3,.5],"belly":.50,"bury":.72,"sideways":true,"buries":true,"poses":{
 		Pose.WARN:{PITCH:12,JAW:1,STIFF:1},Pose.CALL:{PITCH:14,JAW:1},Pose.CHARGE:{PITCH:4,JAW:.8}}},
 	"ant":{"kin":"bug","model":{"scout":"scout","forager":"scout","worker":"scout","broodling":"scout",
 		"warrior":"warrior","maw":"warrior","guard":"warrior","warden":"warrior","queen":"warrior"},
 		"shadow":[1.6,.5],"belly":.62,"span":1.25,"bury":.55,"buries":true,"mire":Color("4f2c22"),"poses":{}},
-	# 0.72
+	# 0.75
 	"lynx":{"kin":"quad","model":"lynx","shadow":[1.2,.5],"belly":.26,"flex":12.0,"leap":.16,"shine":.6,"poses":{
 		Pose.WARN:{SINK:.22,NECK:-6,HEAD:6,JAW:.9,EAR:1.3,PITCH:-4,STIFF:1},
 		Pose.CALL:{NECK:20,HEAD:24,JAW:.8,EAR:.8,STIFF:1},

@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.72.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.75.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -13,7 +13,17 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**0.72 · Teeth.** The country between the settlements is wild now. Creatures are nearly everywhere, never quite where you left them, and quicker than they were. There are new ones too, and more to begin on near Pebblewick. The road to Chum's Toll is still quiet.
+**0.75 · Teeth.** The country between the settlements is wild now. Creatures are nearly everywhere, never quite where you left them, and quicker than they were. There are new ones too, and more to begin on near Pebblewick. The road to Chum's Toll is still quiet.
+
+**0.74 · Odds and ends.** Small things were put right.
+
+**0.73 · Your sea chest.** It came off the ship with you and stands in the Copper Kettle: 40 spaces that nobody else can open. Ten of one good now share a space.
+
+**0.72.2 · A hand for Barrow.** Healers learn a little by raising him.
+
+**0.72.1 · Healers better in company.** They mend themselves faster and start more quickly. Later on, strong creatures are too much for a Healer alone.
+
+**0.72 · Left, right, caught.** Fishing, felling and the forge are much simpler. Follow a fish left and right, chop a tree with one press, and beat an axe head in half a minute.
 
 **0.71 · A light in the mist.** When you fall, press Space and go for help as a small light. Or go to ground, and come up at one of the Earth's shrines. Find them: an old man in stone with a tree growing from his back.
 
@@ -92,7 +102,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 - Healing by contact, raising the fallen, and learning from a fight you shared.
 - A discovery that one person can never open alone.
 
-**Making things.** Fishing, felling trees and the forge can be tried. Each is a small game of its own. Nib buys the fish.
+**Making things.** Fishing, felling trees and the forge can be tried. Each is quick and easy to do many times over. Nib buys the fish.
 
 **Not built yet:** the advanced classes and guilds, the rest of the crafts and their trade, and the three northern lakes. [What comes next](docs/roadmap.md).
 

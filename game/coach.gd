@@ -18,6 +18,7 @@ const Residents = preload("res://residents.gd")
 const Encounter = preload("res://encounter.gd")
 const Motion = preload("res://motion.gd")
 const Folk = preload("res://folk.gd")
+const Care = preload("res://care.gd")
 const ID := "carrier"
 const NAME := "Barrow"
 const WHO := "@carrier"      # as creatures and wounds know him. No traveller can be called that
@@ -44,6 +45,7 @@ var sores := []
 
 var short := {}              # haul.gd dearer
 var changed := false         # short is to be saved
+var _taught := {}            # who has learned from raising him, and on which day
 var day := 0.0               # the clock's (haul.gd when)
 var s := 0.0                 # metres from the pier
 var out := true
@@ -318,6 +320,22 @@ func hurt(before: float):
 	walking = false
 	solid = false
 	_script.clear()
+
+# Whoever raised him learns a little by it, the same whoever they are: once a day
+# of the world each, so that nobody gains by letting him fall again. What felled
+# him teaches besides, as with any traveller (world.gd credit_raise).
+func teach(healer: String,book) -> int:
+	var today := floori(day)
+	if _taught.get(healer,-1)==today:
+		return 0
+	for one in _taught.keys():
+		if _taught[one]!=today:
+			_taught.erase(one)
+	_taught[healer] = today
+	var gain: int = book.absorb(int(Haul.PLAN.teaches))
+	if gain>0:
+		book.fight.log_event(Care.RAISING.learned)
+	return gain
 
 func rise():
 	var long: bool = floorf(day)>floorf(short.since)

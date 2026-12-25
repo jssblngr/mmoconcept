@@ -122,7 +122,7 @@ func aiming():
 
 func shots():
 	var s = reset("ReedSouth",20)
-	fight.only([])               # nobody to come and see what the noise is (0.72)
+	fight.only([])               # nobody to come and see what the noise is (0.75)
 	var way := Vector2.RIGHT
 	fight.archery.begin(fight)
 	fight.archery.point(fight,way,1.0)
@@ -273,7 +273,7 @@ func wounds():
 	# Behind the traveller, or past the end of the shot, nothing is struck.
 	s = reset("ReedSouth",12)
 	s.definition = s.definition.duplicate()
-	s.definition.aggro_radius = 0.0       # it would notice from there (0.72)
+	s.definition.aggro_radius = 0.0       # it would notice from there (0.75)
 	shoot(s.point)
 	tick(40)
 	check(s.health==whole and s.pierced==0,"out of range is out of range")

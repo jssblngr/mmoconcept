@@ -1,6 +1,6 @@
 extends SceneTree
 
-# How safe the supply road is for Barrow (0.72): days on the road with a traveller
+# How safe the supply road is for Barrow (0.75): days on the road with a traveller
 # walking beside him, in the server's own code, each in another world. The traveller is
 # never hurt here and never fights, so all that is measured is what the road does to him.
 # About a minute a day: run shares side by side with from=N.

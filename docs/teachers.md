@@ -180,11 +180,16 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 | --- | --- |
 | ![The rocks under a full moon](art/moonlight/way-over.jpg) | ![The same place by day](art/moonlight/way-over-by-day.jpg) |
 | ![Under a thin moon, just before it sets](art/moonlight/way-over-thin.jpg) | ![On the rocks, with the pool’s light on them](art/moonlight/on-the-way-lit.jpg) |
+| ![No moon, but a light of their own](art/moonlight/led.jpg) | |
 
 - **When.** On 20 of 28 nights. The whole night round the full moon, about 37 minutes of play. Around the half moon some 18, before the middle of the night while the moon grows and after it while it shrinks. At the thinnest crescent that counts, five. Never by day, and never for the eight nights round the new moon.
-- **The same for everybody.** The server goes by the hour and the moon and nothing else.
+- **The same for everybody.** The server goes by the hour and the moon.
+- **Unless somebody brings a moon.** On any other night [a light of their own](#a-light-of-their-own) shows the rocks as well, as far as it reaches. They come up out of the dark ahead and sink again behind. They carry whoever has it, and everybody who keeps close. Whoever falls behind stands before water, and so does everybody when it goes out half way. The way back stays open as always. The pool’s light does nothing to the water. *The creator, 25 December: “Yes, show the rocks.”*
+- **Seren notices.** To somebody she knows who was led over on a night without a moon she says, once: “There’s no moon. You brought one? Well. Wipe your feet.”
 - **Clouds** make the rocks hard to see. They still carry.
 - **Nobody is ever stranded.** Wading back to the south shore works at any hour, by day as well.
+- **Whoever falls out there** lies on the rocks as long as there are any, and a Healer who walks out can raise them. When the moon has set, or the light that led them is gone, the water brings them to the south shore, where anybody can get to them. It takes half a minute at most. A light of one’s own goes out when one falls, so on a night without a moon whoever carried it drifts in at once, unless a second light is near.
+- **A small light** ([the wisp](technical-architecture.md#getting-up-as-a-light)) is shown nothing of the rocks, nor of anybody’s moonlight on the lagoon, and whether a light elsewhere is somebody’s own it isn’t told. It can go to ground from out there as from anywhere.
 - **They stay faint,** also under a full moon, and never stand out of the water. Whoever walks on them stands in it up to the ankles.
 - **No ice.** The lagoon didn’t freeze over in three winters that were worked out, so nobody walks round the secret in the cold months.
 - **The two old stones** on the shore are gone since 0.68.1, at the creator’s word. The well between them went with 0.64.
@@ -255,6 +260,7 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 - **What it takes:** half a point of Spirit a second, and none comes back meanwhile. It sinks over the last 15 seconds and goes out with the last of it.
 - **Then they are cold.** For ten minutes Spirit comes back at a fifth of a point a second, whatever they have learned, and the bar is pale. Lighting it again begins the ten minutes again. It never adds up. The cold is kept when they sign out and passes only while they are in the world. Falling and going home by the font don’t warm anybody.
 - **So a Healer pays most for it,** because the cold holds back the Spirit they mend with.
+- **What nobody says:** on a night without a moon it leads over [the lagoon](#the-way-over-the-lagoon), them and their friends.
 - **When.** By night, and at any hour under the ground or a roof. Not while the pool’s is still on them. The day puts it out, and so do falling, signing out and having the lesson unpicked.
 - **What the log says:** “Cold. It goes all the way in.”, to whoever was warm. Else “It’s too light for that.”, “It’s still on you.”, “There isn’t enough Spirit in you for that.” and, in the morning, “The day has it.”
 - **More ranks** make it reach farther and take less, each time a little less than the time before.
@@ -292,6 +298,7 @@ Solo, about five minutes.
 3. By night, press **6**. Walk about with a sword in hand. Press **6** again and watch the Spirit bar.
 4. Light it and keep it until it goes out. Then try at once to light it again.
 5. Walk through town with it: the tavern, the yard, the lane.
+6. Press **Y** until the log says “New moon”, go to the lagoon’s south shore by night, and look at the water. Then press **6** and walk over. Watch what is behind you as well. Talk to Seren, twice if you haven’t met. Put it out and walk home. If you like, fall on the rocks (**X**), get up (**Space**), and see where your body is after half a minute.
 
 **For gold, red and blue together,** as a Healer: get the pool’s light, walk out, take the ember in hand and press **Shift+F10**. A helper stands there badly hurt, and your Spirit is out. Press into them, let go, and press again: red and blue. Rest for a quarter of a minute and press once more: gold and blue, for a second or two.
 

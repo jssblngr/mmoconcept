@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 62
+const PROTOCOL := 65
 const DEFAULT_PORT := 32732
 const CERT_NAME := "kettlewick-server"
 const MAX_AUTH_BYTES := 2048
@@ -475,7 +475,8 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 			s.put_u8(n)
 	if moonlit:
 		s.put_u8(ceili(clampf(row[36][0],0,1)*255))
-		s.put_u8(roundi(clampf(row[36][1],0,25.5)*10))
+		# Its highest bit says that it is their own (lagoon.gd).
+		s.put_u8(roundi(clampf(row[36][1],0,15.875)*8)|(128 if row[36].size()>2 and row[36][2] else 0))
 	if giving>0:
 		s.put_u8(row[38])
 
@@ -533,7 +534,11 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[34] = Guise.PLAIN
 	if guised:
 		row[34] = Guise.tidy(row[25],range(Guise.FIELDS.size()).map(func(_n): return s.get_u8()))
-	row[36] = [s.get_u8()/255.0,s.get_u8()*.1] if moonlit else []
+	row[36] = []
+	if moonlit:
+		var level := s.get_u8()/255.0
+		var reach := s.get_u8()
+		row[36] = [level,(reach&127)*.125,reach&128!=0]
 	if row[37]:
 		row[38] = s.get_u8()
 	return row

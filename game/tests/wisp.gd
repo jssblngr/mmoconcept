@@ -326,6 +326,16 @@ func moonlit():
 	for i in 60*10:
 		w.step()
 	check(absf(cold-a.book.moon.cold-10)<1.5,"the cold goes on passing meanwhile (%.1f)" % (cold-a.book.moon.cold))
+	# Somebody near with a light of their own: seen to shine, and not that it is theirs.
+	b.fight.player.spirit = b.fight.player.spirit_max
+	Moonlight.turn(b.book,true,true)
+	w.step()
+	w.step()
+	check(b.book.moon.on and w.snapshot(b)[1].Thorn[36][2],"another lights theirs")
+	check(read(a)[1].Thorn[36].size()==3 and not read(a)[1].Thorn[36][2],"a light sees it, and isn't told whose it is")
+	Moonlight.put_out(b.book)
+	b.book.moon.cold = 0.0
+	w.step()
 	# With the pool's light on them: it stays with the body.
 	a.book.moon.left = 100.0
 	a.light.point = TOWN+Vector2(12,0)

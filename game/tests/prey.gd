@@ -1,4 +1,4 @@
-# Who can hunt what, and where it lives (0.72). For a lone traveller of so many
+# Who can hunt what, and where it lives (0.75). For a lone traveller of so many
 # ranks: how much each creature still teaches, how a fight with one of them and
 # with a whole den of them goes in the real combat code (duel.gd), and how many
 # live at each distance from Pebblewick. A measurement, not a suite.

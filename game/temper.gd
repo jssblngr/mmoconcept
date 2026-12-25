@@ -1,6 +1,6 @@
 extends RefCounted
 
-# No two alike (0.72). Every creature that hunts draws a temper when it comes into the
+# No two alike (0.75). Every creature that hunts draws a temper when it comes into the
 # world, and another when it comes back: how far off it notices, how far it follows, and
 # for most of them a way of going about it. Tempers and how often each kind has them are
 # in data/creatures.json. The ways ("move") are here. This works for the habits

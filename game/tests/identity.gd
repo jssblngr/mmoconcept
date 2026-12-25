@@ -127,14 +127,14 @@ func run():
 	scene.bar.use(scene.bar.key_of("mend")-1)
 	for i in 60:
 		scene._physics_process(w.DT)
-	check(is_equal_approx(f.player.health,42.8) and is_equal_approx(f.player.spirit,59.2),"self-care from the bar")
+	check(is_equal_approx(f.player.health,43.8) and is_equal_approx(f.player.spirit,60.8),"self-care from the bar")
 	scene.bar.use(scene.bar.key_of("mend")-1)
 	scene._physics_process(w.DT)
-	check(not f.care.self_active and is_equal_approx(f.player.health,42.8),"stop mending")
+	check(not f.care.self_active and is_equal_approx(f.player.health,43.8),"stop mending")
 	scene.persist()
 	var restored = scene.Wardrobe.new()
 	restored.bind(scene.Encounter.new())
-	check(restored.restore(b.file) and restored.profession=="Healer" and restored.stone and is_equal_approx(restored.fight.player.health,42.8) and is_equal_approx(restored.fight.player.spirit,59.2),"solo reopen")
+	check(restored.restore(b.file) and restored.profession=="Healer" and restored.stone and is_equal_approx(restored.fight.player.health,43.8) and is_equal_approx(restored.fight.player.spirit,60.8),"solo reopen")
 	var saved = JSON.parse_string(FileAccess.get_file_as_string(b.file))
 	for value in [-1,101,"100",null]:
 		saved.state.spirit = value

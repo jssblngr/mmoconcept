@@ -2,6 +2,8 @@
 
 *Creator direction, 23 December 2026: build engaging mechanics wherever possible, "such as a fishing mechanic that's engaging". This page is the design. [How it gets built](build.md) says what exists. **Spoilers.** [Back to the overview](README.md).*
 
+**After playing the first three, 25 December,** the creator asked for much simpler ones, easy to do many times over: [what they said](../decisions.md#25-december--making-things-simpler). Fishing, felling and the forge below are the first design. What the game does now is on [their](fishing.md) [own](felling.md) [pages](forge.md).
+
 A craft should be something you would do for its own sake. This page gives each one a game of its own, and a way to tell whether it worked.
 
 ## The controls are the ones you know
