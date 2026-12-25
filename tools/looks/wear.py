@@ -751,8 +751,10 @@ def covered(g, body, v, solid):
                 hidden |= (lean == i) & (limb != 1) & (limb != 2) & (flag[:, 1] < 2) & (c[:, 1] > np.median(mine[:, 1]) + .012 * k) & (c[:, 1] < top - .012 * k)
         if g.legged:
             hidden |= flag[:, 1] == 1
-        # A tail comes out of the seat, over everything.
-        hidden &= ~((c[:, 2] > new["Hips"][2] + .16 * k) & (c[:, 1] < new["Hips"][1] + .1 * k) & (c[:, 1] > .3 * k)) | (limb > 2)
+        # A Minou's tail comes out of the seat, over everything. Nobody else has one, and some have more seat than others.
+        if body.startswith("fen"):
+            root = (c[:, 2] > new["Hips"][2] + .16 * k) | (c[:, 2] > new["Hips"][2] + .09 * k) & (abs(c[:, 0] - new["Hips"][0]) < .04 * k) & (flag[:, 1] == 0)
+            hidden &= ~(root & (c[:, 1] < new["Hips"][1] + .1 * k) & (c[:, 1] > .3 * k)) | (limb > 2)
     return hidden, t, uv
 
 
