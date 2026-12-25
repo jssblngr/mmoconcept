@@ -70,6 +70,7 @@ static func run(host,vault,line: String) -> String:
 			var lines := ["%d accounts · %d travelers · %d invitations" % [vault.accounts.size(),vault.owners.size(),vault.invites.size()]]
 			if live:
 				lines.append("%d connected · %d in the world" % [host.sessions.size(),host.by_character.size()])
+				lines.append(host.load_line())
 				for who in host.by_character:
 					var s = host.sessions.get(host.by_character[who])
 					lines.append("  %s (%s)" % [who,s.account.name if s else "?"])

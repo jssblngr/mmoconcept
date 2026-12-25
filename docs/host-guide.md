@@ -35,7 +35,13 @@ Home hosting is worth knowing about, but it is fragile:
 [1] docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/ (prices change; check before buying)
 [2] docs.oracle.com/iaas/Content/FreeTier/resourceref.htm
 
-The server is light. With ten players it spends under a millisecond per update and sends each player about 20 kB/s. The smallest VPS is plenty.
+**How big a computer.** The server uses one processor core, however many there are, so a fast core matters and more cores don't. It needs about 400 MB of memory. On a slow 2.1 GHz cloud core, 50 people in one crowd or 60 spread about ran at full speed, and 80 were too many ([measurements](playtesting.md#room-for-more-people)). Each player receives about 15 to 20 kB a second when people are spread about, and about 100 kB a second in a crowd of 50.
+
+`status` shows how hard it is working, over the last ten seconds:
+
+    Load: 11.5 ms a tick, 95 in 100 under 23.2, worst 34.7 (16.7 is all there is) · 60.0 of 60 ticks a second
+
+When the last number stays under 60, there are too many people for that computer. The world then runs slow for everybody, and the log says so. Lower `max_players` or move to a faster core.
 
 ## 2. Try it on your Mac first
 
@@ -208,7 +214,7 @@ sudo -u clearing /opt/clearing/admin.sh status
 
 | Command | Does |
 | --- | --- |
-| `status` | Who is online |
+| `status` | Who is online, and how hard the server is working |
 | `invite [uses] [days] [note]` | Make an invitation code |
 | `invites` / `revoke CODE` | List or cancel unused codes |
 | `accounts` | Accounts and their travelers |
@@ -304,6 +310,8 @@ Ready-made downloads of each published version, without any server address, are 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
 The 0.77.0 build uses protocol 67 and still traveler archive 23, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.76 refuses a traveler who carries one of the four new things creatures leave behind. The land is as it was, with nearly twice as many creatures on it. In our tests the server needed about 50 MB more memory for them and about as much time as before. Nothing needs setting up.
+
+The 0.76.1 build still uses protocol 66 and traveler archive 23, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
 
 The 0.76.0 build uses protocol 66 and traveler archive 23, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.76. The land is as it was. Since 0.75 the server writes one new small file in world-data, `named.json`, the first time it has something to put there, and keeps it in every backup. It holds no names of travelers. **It gives away a secret, so don’t read it if you play in your own world.** Nothing needs setting up.
 
@@ -424,7 +432,7 @@ Stop the server before editing world-data/server.cfg.
 | bind_address | * | Network interface. 127.0.0.1 keeps it on this computer. |
 | port | 32732 | UDP port |
 | registration | invite | invite, open (anyone who can reach the server) or closed |
-| max_players | 24 | Travelers in the world at once |
+| max_players | 24 | Travelers in the world at once, up to 200. Watch `status` as you raise it, and keep `max_connections` well above it. |
 | max_connections | 48 | Including people at the gate |
 | characters_per_account | 4 | |
 | idle_minutes | 60 | Save and sign out travelers left idle |

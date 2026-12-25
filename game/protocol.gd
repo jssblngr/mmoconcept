@@ -50,6 +50,13 @@ const CH_STEER := 1
 const CH_SNAPSHOT := 2
 const CH_WORK := 3
 
+# The most one message may hold and still go out as a single datagram. ENet cuts
+# an unreliable message above 1363 bytes in two (its MTU is 1392 before DTLS, less
+# its own headers and a byte of Godot's), and it is lost if either half is. This
+# stays a little below. Godot sends each message off by itself, so no two ever
+# share a datagram, however small. tests/hands.gd measures both.
+const DATAGRAM := 1350
+
 # Client and server must hold the same workshop tiles (world/baked). The
 # hello carries this digest and the server refuses a different one.
 static func map_digest() -> String:
@@ -207,17 +214,29 @@ static func token(code: String) -> int:
 # Numbers per creature: Encounter.Creature.WIDTH (the last two are its variant and pose).
 const BEAST := 11
 
-static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
+# packed: what has been written for somebody else already in this round of
+# sending (world.gd Look). The bytes come out the same with it or without.
+static func encode_snapshot(frame: Array,roster: Array,packed := {}) -> PackedByteArray:
 	var s := StreamPeerBuffer.new()
 	s.put_u8(S_SNAPSHOT)
 	s.put_u32(frame[0])
 	s.put_float(frame[4])
 	s.put_u8(frame[1].size())
-	for who in frame[1]:
+	var players: Dictionary = frame[1]
+	var written: Dictionary = packed.get("rows",{})
+	for who in players:
+		var row: Array = players[who]
+		var ready = written.get(who)
+		if ready and is_same(ready[0],row):
+			s.put_data(ready[1])
+			continue
+		var from := s.get_position()
 		var name_bytes: PackedByteArray = who.to_utf8_buffer()
 		s.put_u8(name_bytes.size())
 		s.put_data(name_bytes)
-		put_row(s,frame[1][who],roster)
+		put_row(s,row,roster)
+		if packed:
+			written[who] = [row,s.data_array.slice(from)]
 	var present: PackedByteArray = frame[5] if frame.size()>5 else PackedByteArray()
 	var beasts: PackedFloat32Array = frame[2]
 	var count := beasts.size()/BEAST
@@ -228,6 +247,19 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 				shown.append(i)
 	s.put_u16(shown.size())
 	for i in shown:
+		if packed:
+			var beast = packed.beasts.get(i)
+			if beast==null:
+				var apart := StreamPeerBuffer.new()
+				var fields := PackedFloat32Array()
+				fields.resize(BEAST)
+				roster[i].pack_into(fields,0)
+				apart.put_u32(roster[i].id)
+				put_beast(apart,fields,0)
+				beast = apart.data_array
+				packed.beasts[i] = beast
+			s.put_data(beast)
+			continue
 		s.put_u32(roster[i].id)
 		put_beast(s,beasts,i*BEAST)
 	s.put_u8(frame[3].size())
@@ -246,6 +278,11 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 	s.put_float(frame[9] if frame.size()>9 else 14.0)
 	s.put_u8(folk.size())
 	for r in folk:
+		var known = packed.folk.get(r[0]) if packed else null
+		if known:
+			s.put_data(known)
+			continue
+		var began := s.get_position()
 		s.put_u16(ids.find(r[0]))
 		s.put_float(r[1].x)
 		s.put_float(r[1].y)
@@ -254,6 +291,8 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 		for k in range(4,r.size()):
 			marks |= int(r[k])<<(k-3)
 		s.put_u8(marks)
+		if packed:
+			packed.folk[r[0]] = s.data_array.slice(began)
 	var finds: Dictionary = frame[10] if frame.size()>10 else {}
 	s.put_u8(finds.size())
 	for n in finds:

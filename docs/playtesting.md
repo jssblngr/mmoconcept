@@ -2515,7 +2515,7 @@ Linux, Godot 4.7.2, 22 December 2026.
 
 **0 failures on the finished change, with 0.63.0 merged in:** the seven gameplay suites, bar, system, satchel, atlas, identity, archery, stride, care, thunder, voyage, training, chat, night, display, landmarks, doorway, teachers, guise, ember, needs, lighthouse, evenings, tiles, chunking, accounts, sharing and select, with `life.sh`, `shared.sh`, `online.sh`, `hands.sh` and `ember.sh`. `ember.sh` exited 1 once beside another script, on the headless renderer's own leak, noted above, and 0 by itself. `online.sh` gave up once waiting for a server to start on a busy machine, and passed by itself. The seven, `life.sh`, `shared.sh`, system, identity, archery, stride, satchel, care and thunder also passed before it, on 0.61.
 
-**`tests/hands.gd` fails once, here and on `main` alike, at 0.62.0 and at 0.63.0:** "with a busy snapshot it is one datagram (1400 bytes)". Not looked into. Its timing check can fail too on a busy machine.
+**`tests/hands.gd` fails once, here and on `main` alike, at 0.62.0 and at 0.63.0:** "with a busy snapshot it is one datagram (1400 bytes)". Not looked into then, and [settled since](#one-message-one-datagram). Its timing check can fail too on a busy machine.
 
 Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --resolution 1280x720 -s tests/bar_views.gd`, with `-- client` for shared play.
 
@@ -2644,3 +2644,73 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 **Looked at:** each weapon from ready to struck on the Human, the Halfling woman, the Knott and the Frosk woman, and in the world at play zoom with a crab. **Changed after looking:** the maul's grip came down with its end in the face.
 
 **Needs the Mac.** Everything about how it feels, which is the whole question. The sounds are the sword's own, higher for the dagger and lower for the maul, and nobody has heard them.
+
+## One message, one datagram
+
+**Change.** `tests/hands.gd` had failed since 0.62 because a snapshot and the works beside it came to 1,394 bytes, over 1,350. They never travel together, so both the check and the server's sum were wrong. The server now gives the works a datagram of their own. No layout changed, so version and protocol stay as they are.
+
+**What the transport does,** measured with Godot 4.7.2, DTLS as the game sets it up, and a relay that noted every datagram:
+
+- Every `send_bytes` leaves at once in a datagram of its own (`put_packet` ends in a flush). Two messages of 1,000 bytes together are two datagrams, as are two of 1,394.
+- One message is cut in two above 1,363 bytes, and is lost if either half is. The 1,392 that Godot warns about is ENet's MTU with its headers in it. `Protocol.DATAGRAM` allows 1,350.
+
+**What it cost players.** The works got only what the snapshot left of 1,300 bytes. With eight or more people at the four ash trees, everybody missed 11 to 16% of what the trees beside them did. Now nobody misses any. There the snapshot is up to 1,232 bytes and the works up to 750. With fewer people nothing changes.
+
+**Checks in `hands`:**
+
+- The snapshot and the works each fit one datagram, counted as they leave a real connection. The limit itself is counted too: with 1,392 in its place the suite fails.
+- The time check keeps its 300 us. It timed one world after the other, so a slow second fell on one of them: 5 of 18 runs failed, on `main` and with this change alike, and the same code read from -107 to 423 us. The two worlds now take turns. 27 runs passed: 24 of them read 193 to 240 us, and three 254, 282 and 299 with the whole machine slower. With 120 us of extra work put in, it failed five times in five. A machine that is slow from beginning to end can still fail it, and `SLOW=1` is there for that.
+- "The page has its example" fails only where `docs/` isn't beside `game/`. It still fails there, and now says why.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures before and after in the seven core suites, wire, chunking, satchel, accounts, sharing, select, felling, ember, shared, chest, `life.sh`, `shared.sh`, `online.sh` and `hands.sh`, and after it in `fishing.sh`. All but `fishing.sh` again with 0.76.0 joined in, 0 failures.
+
+**One that comes and goes.** `forge.sh` fails on a busy machine, at "the camera is near" or "and answered": 5 of 12 on untouched `main` with six side by side. At the forge the server sends the very same bytes as before.
+
+**Not tested:** a Mac, and a real crowd over the internet.
+
+## Room for more people
+
+`sh tools/throng.sh many=60 way=mixed seconds=20` starts a real server with disposable storage and signs in that many real encrypted clients, who steer 60 times a second. `way` is `mixed` (three in ten in town, the rest in parties of five), `crowd` (all in one spot) or `apart`. `PACKAGE=/path/to/server/folder` measures an exported server. It reports the server's load, what the clients heard, and whether anybody was cut off. The clients are bots that walk and stand. They don't fight as players do.
+
+**Linux, Godot 4.7.2, 25 December 2026, one 2.1 GHz Xeon core whose speed swings by about half.** A tick may take 16.7 ms.
+
+The world and its sending alone, in one process, on 0.72.2, old and new turn about, the middle of three runs:
+
+| People | Where | Before | After |
+| ---: | --- | ---: | ---: |
+| 24 | mixed | 8.7 ms | 5.2 ms |
+| 50 | mixed | 22.5 ms | 10.0 ms |
+| 100 | mixed | 74.7 ms | 22.2 ms |
+| 50 | one crowd | 48.1 ms | 13.1 ms |
+| 100 | one crowd | 197.0 ms | 26.8 ms |
+| 50 | each alone | 37.7 ms | 14.0 ms |
+
+An exported server with real encrypted clients on the same computer. Before is 0.72.2, after is 0.76.0 with this work joined in:
+
+| People | Where | Before | After |
+| ---: | --- | --- | --- |
+| 60 | mixed | 18 cut off | nobody cut off, 60 of 60 ticks a second (14 ms), twice |
+| 80 | mixed | not run | nobody cut off, 51 of 60 |
+| 100 | mixed | 73 cut off (another test ran beside it for part of the time) | nobody cut off, 39 and 41 of 60 |
+| 50 | one crowd | 25 cut off | nobody cut off, 60 of 60 (12 ms) |
+| 100 | one crowd | not run | nobody cut off, 35 of 60 |
+
+An earlier run of 60 on a slower moment of the same machine reached 55 of 60 ticks. Memory stays under 400 MB. Each client hears 15 to 20 kB a second when people are spread about, 100 kB in a crowd of 50 and up to 200 kB in one of 100 that keeps its pace.
+
+**The same play.** Old and new code were run side by side from the same seeds, with 40 bots who fight, heal, fall and raise. After 700 ticks everything sent and everything kept was the same to the last byte: three seeds on 0.72.2 and two on 0.76.0.
+
+**Suites, on 0.76.0 with this joined in.** 0 failures in the seven gameplay suites and in accounts, sharing, select, care, raising, wire, giving, wisp, coach, doorway, draw, archery, ember, moonlight, satchel, night, folk, group, chest, named, weapons, lagoon and content, and in `life.sh`, `shared.sh`, `online.sh`, `coach.sh`, `wisp.sh`, `chest.sh` and `rocks.sh`.
+
+**As 0.76.1, with the works' own datagram joined in, before it went to `main`:** 0 failures in the seven gameplay suites, hands, accounts, sharing, select, care, raising, wire, giving, wisp, coach, draw, archery, chunking, lagoon, folk, chest, weapons, forge, fishing and felling, and in `life.sh`, `shared.sh`, `online.sh`, `hands.sh` and `coach.sh`.
+
+**Fail without this work too** (0.72.2, not tried again on 0.76.0): four checks in `creatures` about the far wisp, and two in `hive_fights`. Those two hang on chance: four Fighters and a Healer of 600 ranks lost all three of their fights with the Queen, and they win [30% of 40](economy.md#an-old-healer-alone). At that rate three in a row are lost about one time in three.
+
+**What still stands in the way of 100:**
+- **A faster core.** A tick at 100 people takes 23 ms here and may take 16.7. A core half as fast again should do it. Not measured.
+- **The players' own computers.** Without a screen, 99 others in view cost 36 ms of each frame on this processor and 49 cost 15 ms, nearly all of it moving their bodies. With the lighter way that far-off villagers already have, for all but the nearest twelve, 99 cost 13 ms. That is an experiment and not built. Nobody has seen such a crowd on a Mac.
+- **Everybody signing in at once.** A password takes 2.9 s to check here, two at a time, with 16 waiting. The rest are told that the server is busy.
+- **Rats.** About nineteen creatures near Pebblewick suit a newcomer, back after 19 to 26 s. By reckoning, not by test, that keeps five to eight newcomers busy at once.
+
+**What the land holds,** by reckoning: 26 km² and some 5,200 creatures. A hundred people in parties of four or five have about 1.2 km² to a party, with the next one some 500 m off. The world is large enough for 100. It is too large for ten.
+
+**Needs the Mac.** That nothing feels different, alone and on your own server.

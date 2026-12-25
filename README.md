@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.77 · Teeth.** The country between the settlements is wild now. Creatures are nearly everywhere, never quite where you left them, and quicker than they were. There are new ones too, and more to begin on near Pebblewick. The road to Chum's Toll is still quiet.
 
+**0.76.1 · Room for more people.** A full world slows down where it used to cut people off, and it takes many more to fill it.
+
 **0.76 · A real dagger.** Whoever steps ashore from now on fights with the captain’s dagger, and it is one: quick, light and close. Everybody else keeps their sword.
 
 **0.75 · Something for the neck.** There is a place for a necklace, and no shop that sells one.

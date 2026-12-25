@@ -4,7 +4,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## 0.77 · Danger · 25 December
 
-**On the branch `claude/practical-sagan-gjeytf`, not yet on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.77.0`, protocol 67, archive 23 as before, tile check `59afa3c37ae7`. **Host and players update together.** The creator asked for danger between the settlements, everywhere but on the road to Chum's Toll, and then for a review of what new players hunt and where. [Direction and choices](decisions.md#077--danger)
+**On `main` since 25 December, at the creator's word:** "merge it, i'll test on prod". Built and tested on Linux, not yet tried on a Mac. Version `0.77.0`, protocol 67, archive 23 as before, tile check `59afa3c37ae7`. **Host and players update together.** The creator asked for danger between the settlements, everywhere but on the road to Chum's Toll, and then for a review of what new players hunt and where. [Direction and choices](decisions.md#077--danger)
 
 ![Lynx, gulon, beetles and newts](art/danger/kinds.jpg)
 
@@ -31,7 +31,7 @@ A fresh traveller who runs and never fights, measured in the server's own code w
 Somebody careful and lucky can still have a quiet trip: one of the eight met only two dens on the way to Cedarhearth, and died to the second after nine minutes.
 
 **Mac playtest route (about 15 minutes, solo).**
-1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. In GitHub Desktop choose the branch, pull, let the import finish and press **F5**. Press **F3** for the frame rate.
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. In GitHub Desktop pull `main`, let the import finish and press **F5**. Press **F3** for the frame rate.
 2. With a new traveller, take the granary rats and a mill rat. Then walk west and north into the first fields, and along the shore. Is there enough to hunt that you can beat?
 3. Go on into North Farms until something is too much for you. Run. Did you get away, and did it feel like your own doing?
 4. Run for Cedarhearth by the north road without stopping. How far do you get?
@@ -42,6 +42,21 @@ Somebody careful and lucky can still have a quiet trip: one of the eight met onl
 *To judge:* too much, or still too little? Can you tell the tempers apart? Does anything appear out of nothing? Is it fair to a newcomer who doesn't know? Is it as smooth as before?
 
 [How it works](technical-architecture.md#077--dens-that-move-and-tempers) · [Checks](playtesting.md#077--danger) · [Bestiary](bestiary.md#danger-since-077), with spoilers
+
+## 0.76.1 · Room for more people · 25 December
+
+**Creator direction.** "We definitely need to address the player scale issue", with 100 or more on at a time as the wish.
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.76.1`; protocol 66, archive 23 and tile check `1991ac30c6f5` as before. **Host and players update together.** Saves are untouched.
+
+- **The server does the same work with much less of it.** On one slow core 60 people spread about, or 50 in one crowd, now play at full speed. Before, a third to a half of them lost their connection. *Bots.*
+- **With too much to do the world runs slow** and nobody is cut off. A hundred people spread about get two thirds of the pace on that core.
+- **`status` in the console** shows how hard the server works, and `sh tools/throng.sh` measures it with real clients.
+- **`max_players` is still 24 by default.** It is one line in server.cfg.
+
+**Mac playtest route.** Play as usual, alone and on your own server. Nothing should feel different. Type `status` in the server's window while two are in.
+
+[Measurements and what still stands in the way of 100](playtesting.md#room-for-more-people) · [Decisions waiting](decisions.md#25-december--more-people-at-once)
 
 ## 0.76 · Three weapons to tell apart · 25 December
 

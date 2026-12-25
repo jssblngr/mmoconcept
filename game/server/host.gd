@@ -172,6 +172,10 @@ func start(args):
 	mp.peer_disconnected.connect(depart)
 	mp.peer_packet.connect(receive)
 	mp.multiplayer_peer = peer
+	# With too much to do the world runs slow, and everybody stays in it.
+	# Eight ticks in a row to catch up, which is usual, left the network alone
+	# for so long that people were cut off.
+	Engine.max_physics_steps_per_frame = 2
 	if OS.get_stdin_type()!=OS.STD_HANDLE_INVALID and OS.get_stdin_type()!=OS.STD_HANDLE_UNKNOWN:
 		console.start(read_console)
 	started = true
@@ -839,9 +843,41 @@ func keep_sky():
 const WEATHER_EVERY := 120       # ticks between one word of the weather and the next
 const TRAILS_EVERY := 20         # and of the snow trodden down about each traveller
 
+# How hard the server works: what each of the last ticks took and when it
+# began, in millionths of a second, for the console's status. A tick may take a
+# sixtieth of a second. When they take more the world falls behind.
+const LOAD_TICKS := 600
+const BEHIND := 57.0             # ticks a second, and fewer is worth a line in the log
+var refilled := 0                # when the sessions' allowances last grew
+var warned := -36000             # the tick of the last such line
+var took := PackedInt64Array()
+var began := PackedInt64Array()
+
 func _physics_process(_dt):
 	if not started:
 		return
+	began.append(Time.get_ticks_usec())
+	run_tick()
+	took.append(Time.get_ticks_usec()-began[-1])
+	if took.size()>LOAD_TICKS:
+		took.remove_at(0)
+		began.remove_at(0)
+
+func pace() -> float:
+	return (began.size()-1)*1000000.0/(began[-1]-began[0]) if began.size()>1 else 60.0
+
+func load_line() -> String:
+	if took.size()<LOAD_TICKS:
+		return "Load: measured ten seconds after the start."
+	var sorted := took.duplicate()
+	sorted.sort()
+	var total := 0
+	for t in took:
+		total += t
+	return "Load: %.1f ms a tick, 95 in 100 under %.1f, worst %.1f (%.1f is all there is) · %.1f of 60 ticks a second" % [
+		total/1000.0/LOAD_TICKS,sorted[LOAD_TICKS*95/100]/1000.0,sorted[-1]/1000.0,1000.0/60,pace()]
+
+func run_tick():
 	pump_jobs()
 	world.step()
 	poll_admin()
@@ -895,9 +931,14 @@ func _physics_process(_dt):
 		return
 	if world.tick%3!=0:
 		return
+	# By the clock and not by ticks: when those come late, nobody has sent more
+	# than they should.
+	var now := Time.get_ticks_usec()
+	var gone := minf((now-refilled)/1000000.0,1.0)
+	refilled = now
 	for s in sessions.values():
-		s.steer_budget = minf(120,s.steer_budget+4.5)
-		s.command_budget = minf(20,s.command_budget+.6)
+		s.steer_budget = minf(120,s.steer_budget+90*gone)
+		s.command_budget = minf(20,s.command_budget+12*gone)
 		if s.strikes>0 and world.tick%180==0:
 			s.strikes -= 1
 	if roster_dirty:
@@ -907,6 +948,7 @@ func _physics_process(_dt):
 				send_roster(s)
 	var telling: bool = world.making.hurried or world.tick%World.Hands.EVERY==0
 	world.making.hurried = false
+	var once = world.look()
 	for s in sessions.values():
 		if not s.who or not world.people.has(s.who):
 			continue
@@ -914,10 +956,10 @@ func _physics_process(_dt):
 		if g.changed or g.fight.events:
 			send(s.peer,Protocol.S_RECORD,[g.book.view() if g.changed else {},g.fight.events,{},""])
 		if reachable(s.peer):
-			var picture := Protocol.encode_snapshot(world.snapshot(g),world.habitat.actors)
+			var picture := Protocol.encode_snapshot(world.snapshot(g,once),world.habitat.actors,once.packed)
 			multiplayer.send_bytes(picture,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_SNAPSHOT)
-			# The works in sight, in what room the snapshot leaves in one datagram.
-			var works: PackedByteArray = world.making.message(s.who,World.Hands.ROOM-picture.size()) if telling and not g.light else PackedByteArray()
+			# The works in sight go in a datagram of their own (Protocol.DATAGRAM).
+			var works: PackedByteArray = world.making.message(s.who) if telling and not g.light else PackedByteArray()
 			if works:
 				multiplayer.send_bytes(works,s.peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED,Protocol.CH_WORK)
 	for g in world.people.values():
@@ -926,6 +968,9 @@ func _physics_process(_dt):
 
 func housekeeping():
 	var now := Time.get_ticks_msec()
+	if took.size()==LOAD_TICKS and pace()<BEHIND and world.tick-warned>=18000:
+		warned = world.tick
+		log_line("The world is running slow with %d in it. %s" % [by_character.size(),load_line()])
 	if world.tick%300==0:
 		if not vault.owns_lock():
 			log_line("Another process took the world data lock. Closing without further saves.")

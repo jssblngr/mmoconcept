@@ -612,6 +612,12 @@ func about(p: Vector2,radius: float) -> Array:
 	for i in roster.up:
 		if actors[i].point.distance_to(p)<=radius:
 			out.append(i)
+	out.append_array(abed(p,radius))
+	return out
+
+# Those asleep near a place.
+func abed(p: Vector2,radius: float) -> Array:
+	var out := []
 	var cell := Vector2i((p/SLEEP).floor())
 	var around := ceili(radius/SLEEP)
 	for x in range(-around,around+1):

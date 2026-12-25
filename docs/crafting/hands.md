@@ -159,7 +159,7 @@ ffmpeg -i /tmp/forge.avi -vf "select='not(mod(n,12))',scale=480:-1,tile=5x6" -fr
 
 **Shutting in.** Before a shape is laid, `passage.gd` walks round it, a few places a tick. If that way is blocked it looks over the ground within six metres, closes small nooks and gives up on shapes that cut off more.
 
-**The wire.** `S_WORK` (110) goes on its own channel ten times a second, and at once when somebody begins or stops or a solid changes. It takes the room the snapshot leaves: a person's own work always, then the nearest, then the rest by turns.
+**The wire.** `S_WORK` (110) goes on its own channel ten times a second, and at once when somebody begins or stops or a solid changes. It goes in a datagram of its own, whatever the snapshot takes: a person's own work always, then the nearest, then the rest by turns if there are more than one datagram holds.
 
 ## Changed in the contract
 
@@ -182,7 +182,7 @@ NETEM="75 20 0.03" sh tools/hands.sh               # and over a poor connection
 | | |
 | --- | --- |
 | Server time | Eight works with ten people at them add 0.22 to 0.28 ms a tick, messages included. Saving Balance as it changes costs about as much again, as it does in a fight |
-| Message | 199 bytes with two works in sight and three people at them. 1,128 with a snapshot of ten people (one datagram holds about 1,350) |
+| Message | 199 bytes with two works in sight and three people at them. The snapshot of ten people beside it is 1,195 at 0.74. Each is one datagram, which holds 1,363 (`Protocol.DATAGRAM` allows 1,350) |
 | Walking round a falling post | No correction over 2 cm in 40 s at 80, 250 and 400 ms. At 150 ms with loss and jitter 224, and 235 on the same walk with no post |
 | Real server and clients | Loopback, and 40 to 60 ms and 75 to 95 ms each way with 1% and 3% lost: every step passed, no correction at the log |
 | Nobody shut in | 36 logs dropped against the houses of Pebblewick, 761 places tried: none shut in. Without the check, four were |
