@@ -1,0 +1,25 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/defence-of-gullcross.png",
+   "sha256": "2855afc62c98d1313d21ddd16005bda87e930e39fbf4892234efa07bdde27b0d"
+  }
+ ],
+ "prompt": "Dark folk-horror creature concept art for our own game. The reference picture shows the painting STYLE only (rich hand-painted detail, natural materials); do not copy its place, people, spiders, panels, bars, names or buttons. Much darker, quieter and more unsettling than the reference. NO interface, NO text, NO letters, NO border, NO signature.\nTHE HOLLOW: it stands perfectly still among dead trunks and one sees only slowly that it is not a trunk: a gaunt upright human-tall figure of grey dead wood. The bark down its front has split open from throat to belly like an unbuttoned coat, and inside it is quite empty, black, lined with fine white rootlets that all reach out toward the torch. Where the face should be the wood is stretched thin and smooth over the shape of a human face pressing from inside, mouth open in a silent cry, no eyes, only two shallow dents. One arm hangs far too long; the other is still a branch. Its feet are roots half torn from the soil.\nRules for the creature: uncanny, sickly, sad and frightening, slightly human but wrong; a spirit of corrupted earth that has grown itself a body out of rock, wood and fungus. It is the SIZE OF A PERSON OR SMALLER, thin, never a giant, never muscular, not a troll, not a golem, not a heroic tree man. No glowing eyes, no glowing parts, no lava, no magic light, no horns. Bloodless: no blood, no red flesh, no entrails, no nudity; the horror comes from wood, stone, roots and pale fungus growing where a body should be. It wants the warmth of the torch but cannot bear its light: it keeps to the shadow just past the edge of the light, turned half away, shielding itself. An original design, not resembling any known film or game monster.\nPlace: deep in an ancient black spruce forest at night, dead needles, rotten logs, grey rock, thin cold ground mist, hoarfrost. The torchlight is a small warm island; beyond it cold blue-black, with just enough pale moonlight to read the creature's outline clearly. One ordinary adult traveller in a green hooded cape with a torch, seen from behind at the side of the picture, for size. The creature is no taller than the traveller.",
+ "tokens": {
+  "input": 1605,
+  "output": 1680,
+  "thought": 3677
+ },
+ "sha256_as_painted": "2edec53bb3895b8343c0ed0a8c10be29a20f3ba7cb0232dea5991a62d6845f87",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2496,
+  "sha256": "b14f397d976fdfea7350299deacb7ba361bed78d20d8d3dba7162df25901051c"
+ }
+}

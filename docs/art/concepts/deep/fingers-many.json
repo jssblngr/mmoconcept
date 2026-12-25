@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "1K",
+ "references": [
+  {
+   "file": "docs/art/concepts/deep/fingers.jpg, before it was made smaller",
+   "sha256": "03b642098534025db6ead4c3108b388d84b261abcf3e994e532344618f1ab11d"
+  },
+  {
+   "file": "docs/art/concepts/scenes/trouble-in-the-orchard.png",
+   "sha256": "275c56b03b1aeb3f90613d4a878c9263c1ef003f1adda9ea482ec684d2ce1cc0"
+  }
+ ],
+ "prompt": "Painted concept art for our own game, dark folk horror, in the painted style of the first reference picture. Show MANY of the SAME kind of creature as in the first reference picture (person-sized figures of soil, root and stone with cracked rock heads pulling themselves out of the ground, among many reaching root hands) as during play: a raised, distant game camera looking steeply down at about 45 degrees, as in the camera angle of the second reference picture (use that one for camera angle, distance and size of people ONLY; none of its orchard, people, boars, bars, name tags, chat box or buttons may appear). Night in the ancient black spruce forest, pale frosty ground, thin mist, dark spruces seen from above. In the middle three small travellers with one torch stand back to back in a small warm pool of light. All around, just outside the edge of the light, about seven figures and forty hands of the creatures wait in an uneven ring between the trees, half out of the ground in a ring, the hands thickest at the edge of the light. The creatures are the size of a person or smaller, never bigger than the travellers. Each must read as a clear small shape against the pale ground. They do not enter the light. People are small: about one fifteenth of the picture's height. No glowing eyes, no magic light, no blood, no horns. NO interface, NO text, NO letters, NO border, NO signature.",
+ "tokens": {
+  "input": 2545,
+  "output": 1120,
+  "thought": 1850
+ },
+ "sha256_as_painted": "d921d60666523cbd83007e935ddba9ba152b5243e725a351a941380a0d3052d6",
+ "kept_as": {
+  "width": 1248,
+  "painted_width": 1248,
+  "sha256": "3e90025a8474f2bbf9486f635475b603a430536c945650d23abe373c565ac86b"
+ }
+}

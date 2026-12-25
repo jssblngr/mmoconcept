@@ -1,0 +1,25 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/defence-of-gullcross.png",
+   "sha256": "2855afc62c98d1313d21ddd16005bda87e930e39fbf4892234efa07bdde27b0d"
+  }
+ ],
+ "prompt": "Dark folk-horror creature concept art for our own game. The reference picture shows the painting STYLE only (rich hand-painted detail, natural materials); do not copy its place, people, spiders, panels, bars, names or buttons. Much darker, quieter and more unsettling than the reference. NO interface, NO text, NO letters, NO border, NO signature.\nTHE VEIL: a ghost made of fungus threads: a pale, translucent, drifting human-tall shape of fine white mycelium, like a torn wedding veil or cobweb hanging in the air between two spruces, with the hollow impression of a person in it: a bowed head, narrow shoulders, two long thin arms that fray out into threads. It has no feet; it trails off into threads that run into the ground and up the trunks. Caught inside it, hanging where the organs would be, are a few grey pebbles, dead leaves, a rusty buckle and one old empty helmet a little too low for the head. Where the torch warms it, the near edge of the veil shrinks and curls away; the rest leans closer.\nRules for the creature: uncanny, sickly, sad and frightening, slightly human but wrong; a spirit of corrupted earth that has grown itself a body out of rock, wood and fungus. It is the SIZE OF A PERSON OR SMALLER, thin, never a giant, never muscular, not a troll, not a golem, not a heroic tree man. No glowing eyes, no glowing parts, no lava, no magic light, no horns. Bloodless: no blood, no red flesh, no entrails, no nudity; the horror comes from wood, stone, roots and pale fungus growing where a body should be. It wants the warmth of the torch but cannot bear its light: it keeps to the shadow just past the edge of the light, turned half away, shielding itself. An original design, not resembling any known film or game monster.\nPlace: deep in an ancient black spruce forest at night, dead needles, rotten logs, grey rock, thin cold ground mist, hoarfrost. The torchlight is a small warm island; beyond it cold blue-black, with just enough pale moonlight to read the creature's outline clearly. One ordinary adult traveller in a green hooded cape with a torch, seen from behind at the side of the picture, for size. The creature is no taller than the traveller.",
+ "tokens": {
+  "input": 1615,
+  "output": 1680,
+  "thought": 3277
+ },
+ "sha256_as_painted": "d61368b18b3bc8360b9f40b54c9c98407aafe8472351a44c79a7a632839c0bc5",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2496,
+  "sha256": "3ff7ebd771d3d7d6fe6fc1218f6495228a05c83445794efc5dbd7416ed598103"
+ }
+}

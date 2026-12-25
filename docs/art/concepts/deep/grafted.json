@@ -1,0 +1,25 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/defence-of-gullcross.png",
+   "sha256": "2855afc62c98d1313d21ddd16005bda87e930e39fbf4892234efa07bdde27b0d"
+  }
+ ],
+ "prompt": "Dark folk-horror creature concept art for our own game. The reference picture shows the painting STYLE only (rich hand-painted detail, natural materials); do not copy its place, people, spiders, panels, bars, names or buttons. Much darker, quieter and more unsettling than the reference. NO interface, NO text, NO letters, NO border, NO signature.\nTHE GRAFTED, a pack of them. Each is LOW, only as high as the traveller's KNEE to THIGH, as big as a dog, and put together wrong: a cracked grey stone wrapped in spruce roots, carried on four or five thin arms of bark and root with elbows bending the wrong way, each ending in a small human-like hand with stone fingertips. In front hangs a smooth faceless wooden head on a thin neck, upside down, with one cracked seam for a mouth; pale shelf fungus grows where the parts join. Six of them at different distances: one creeps over a rotten log at the edge of the light with one hand raised, feeling for the warmth; one clings head-down to a spruce trunk; one drags itself out from under a boulder; the rest are half lost in the dark. All small beside the traveller.\nRules for the creature: uncanny, sickly, sad and frightening, slightly human but wrong; a spirit of corrupted earth that has grown itself a body out of rock, wood and fungus. It is the SIZE OF A PERSON OR SMALLER, thin, never a giant, never muscular, not a troll, not a golem, not a heroic tree man. No glowing eyes, no glowing parts, no lava, no magic light, no horns. Bloodless: no blood, no red flesh, no entrails, no nudity; the horror comes from wood, stone, roots and pale fungus growing where a body should be. It wants the warmth of the torch but cannot bear its light: it keeps to the shadow just past the edge of the light, turned half away, shielding itself. An original design, not resembling any known film or game monster.\nPlace: deep in an ancient black spruce forest at night, dead needles, rotten logs, grey rock, thin cold ground mist, hoarfrost. The torchlight is a small warm island; beyond it cold blue-black, with just enough pale moonlight to read the creature's outline clearly. One ordinary adult traveller in a green hooded cape with a torch, seen from behind at the side of the picture, for size. The creatures are clearly smaller or no taller than the traveller; keep them at the same distance from the viewer as the traveller or farther, never large in the foreground.",
+ "tokens": {
+  "input": 1665,
+  "output": 1680,
+  "thought": 3648
+ },
+ "sha256_as_painted": "c6292eaab35b3425c33a93347fa7e6531ecb795d21b54e260fcb7983abd5945b",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2496,
+  "sha256": "0125337075be8027bf1fe11c5505b677de4e444027398b6e80772b52de1ccf7f"
+ }
+}
