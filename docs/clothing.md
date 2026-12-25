@@ -207,6 +207,32 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - A thing whose two sides face apart, like a collar, tears when it draws in under a cloak: `add(cloaked=False)`.
 - Hands hang beside hips. Say `arm=0` for what is on the trunk or a leg there.
 
+### Leather
+
+![The leather set on nine bodies, from in front and behind, and running in a long cloak](art/clothing/leather.jpg)
+
+*25 December, on `claude/equip-leather`. Made by [wear_leather.py](../tools/looks/wear_leather.py) from [the painting](art/concepts/equipment/leather.jpg). Tested on Linux, not on a Mac. Only looks, and nobody can come by it yet: **U** in solo play to try it on.*
+
+| Piece | Made for | Triangles | What stands off the body |
+| --- | --- | ---: | --- |
+| **Jerkin** | all fourteen | 6,994 | Standing collar, a cap and two plates on each shoulder, belt with a brass buckle and its hanging end, short skirt, eighteen strips |
+| **Leggings** | all fourteen | 3,093 | Knee pads |
+| **Gloves** | all fourteen | up to 3,068 | Stiff cuffs, slit behind |
+| **Boots** | all but Halflings and Frosk | 3,232 | Folded cuffs, open over the laces |
+
+- **The sleeves are the jerkin's own,** of quilted linen, cream and not white. They alone would take a dye.
+- **What the painting hides was made up:** the leggings from the thighs up and under the boots, the straps under the arms, the sleeves inside the gloves.
+- **In a cloak the shoulder pieces and the collar aren't drawn.** They would stick through it.
+
+**Known flaws**
+- **Running, the front strips ride up on the leg that is in front.** They go with the thigh and nothing tears, but the thigh turns at the hip, well behind them, so they fold away under the short skirt.
+- **In a cloak, close up:** a few specks of leather or linen come through at the shoulders, most on the Human man and the Dwarf man. Women and the Minou show a scrap of skin or fur at the neck.
+- **The Frosk's throat** has a ragged edge over the collar, as it has over every shirt.
+- **The Dwarf man:** a speck of leather shows on his shoulder plates from behind, and one of legging between the strips.
+- **The Minou woman's short skirt** is pushed up a little by her tail.
+- **The linen has dark smudges** beside the seams, from the painting's shadows. The buckle on the boots is painted, and there is one on the inside too.
+- **In the painted boots** a little of the leggings may show at the back of the calf.
+
 ## Equipment
 
 **[The plan for clothing, armour and rare things](equipment.md)**, 25 December, and [the whole list](crafting/equipment-list.md).
