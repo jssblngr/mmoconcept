@@ -5,9 +5,11 @@ extends "res://making/work.gd"
 # The bar is a row of pieces. Each has a thickness and a heat, and everything
 # else follows from those: how it looks, how it moves and what it becomes. A
 # heavy blow thins one place and drives what it took to either side, more of it
-# to the BRIGHTER side. A light one only evens a place out. Nothing is ever
-# made: what a blow takes from one piece it puts in another, and only the fire
-# eats any of it.
+# to the BRIGHTER side. A light one only evens a place out. And every blow on
+# hot iron brings the whole bar some way toward the chalk, most of all where it
+# fell (guide). So whoever keeps it hot and keeps striking gets an axe head, and
+# whoever looks where they strike gets it sooner. Nothing is ever made: what a
+# blow takes from one piece it puts in another, and only the fire eats any of it.
 #
 # The smith stands and points. The way they point is the place on the bar, how
 # far is the weight of the blow, or the draught while it is in the fire. Well
@@ -18,6 +20,8 @@ const CENTRE := 4.0          # the piece over the middle of the anvil
 # The chalk: thick at the eye, thin at the edge, held by the eye. The last two
 # are past the end of it.
 const CHALK := [1.0,1.25,1.3,1.06,.80,.62,.46,.32,.19,0.0,0.0]
+
+const TRUE := .80            # near enough to the chalk to be called true to it (nearness)
 
 const FIRE := 0              # where the bar is
 const ANVIL := 1
@@ -30,8 +34,6 @@ const COLOURS := [[.28,"dark"],[.52,"red"],[.76,"orange"],[1.0,"yellow"],[99.0,"
 const TAP := 0
 const DRIVE := 1
 const DULL := 2              # struck cold
-const CRACK := 3
-const CLOSED := 4            # a flaw hammered shut
 
 # How the quench went.
 const SOFT := 1
@@ -43,7 +45,6 @@ var clock := 0.0             # seconds since the bar was last moved
 var idle := 0.0              # seconds with nobody at it
 var thick := []
 var heat := []
-var flaw := []               # 0 whole, above 0 a seam, 1 and more a crack
 var first := []              # as it came, to measure how much was gained
 var heats := 0               # times it has been laid in the fire
 var burnt := 0.0             # metal lost to a white heat
@@ -58,6 +59,7 @@ var _struck := ""            # who struck last
 var _since := 9.0            # seconds since any blow
 var reached := 0.0           # how near it was when last laid in the fire
 var advised := false
+var called := false          # they were told it is ready for the trough
 var worked := 0              # blows this bar has had
 var quench := 0
 var verdict := ""
@@ -73,7 +75,7 @@ func ready():
 	fresh()
 
 # A new bar, cold. No two come alike, and all of it can be seen. Nobody is
-# handed a lean one, or one with a seam, before they have ever beaten a bar.
+# handed a lean one before they have ever beaten a bar.
 func fresh(first_ever:=false):
 	state = FIRE
 	clock = 0
@@ -83,15 +85,14 @@ func fresh(first_ever:=false):
 	worked = 0
 	reached = 0
 	advised = false
+	called = false
 	quench = 0
 	verdict = ""
 	thick = []
 	heat = []
-	flaw = []
 	for i in PIECES:
 		thick.append(0.0)
 		heat.append(0.0)
-		flaw.append(0.0)
 	# Short and stout or long and lean, and lumpy either way.
 	var long := 7 if first_ever else rng.randi_range(6,8)
 	for i in long:
@@ -101,8 +102,6 @@ func fresh(first_ever:=false):
 	var all := metal()
 	for i in long:
 		thick[i] *= total(CHALK)*tuning.spare/all
-	if rng.randf()<.5 and not first_ever:
-		flaw[rng.randi_range(2,long-2)] = .5
 	first = thick.duplicate()
 
 static func total(list: Array) -> float:
@@ -168,10 +167,7 @@ func once(hand,line: String):
 
 # What there is to notice about this bar.
 func seen() -> String:
-	var line := "A long, lean bar, with little in the eye." if thick[7]>0 else ("A short, stout bar." if thick[6]<=0 else "A bar of iron.")
-	if flaw.any(func(f): return f>0):
-		line += " There is a seam in it: struck dull it will open, struck yellow it will close."
-	return line
+	return "A long, lean bar, with little in the eye." if thick[7]>0 else ("A short, stout bar." if thick[6]<=0 else "A bar of iron.")
 
 func part(hand,why: String):
 	arms.erase(hand.who)
@@ -220,7 +216,7 @@ func says(hand) -> String:
 	if hand!=smith():
 		return "Blow the fire" if state==FIRE else ("Strike" if state==ANVIL else "")
 	if state==FIRE:
-		return "Lift it out  ·  %s" % colour(heat.max())
+		return ("Lift it out  ·  %s" if hot_enough() else "Let it warm  ·  %s") % colour(heat.max())
 	if state==DONE:
 		return "Take another bar" if clock>1.5 else ""
 	var at_ := aim(hand)
@@ -231,13 +227,23 @@ func says(hand) -> String:
 	if at_[0]=="trough":
 		if worked==0:
 			return ""
-		return "Quench it  ·  the edge is %s" % colour(edge_heat())
+		return "Quench it  ·  %s" % colour(heat.max())
+	if gone_cold():
+		return "Too cold  ·  back into the fire"
 	var name := colour(warmth(at_[1]))
 	if on_end(at_[1]):
-		return "Strike the end  ·  too cold to swell" if name=="dark" else "Strike the end  ·  the %s swells" % name
+		return "Strike the end  ·  the %s swells" % name
 	return "Strike %s  ·  %s%s" % ["lightly" if at_[2]<.4 else ("hard" if at_[2]>.7 else "firmly"),name,", too cold" if name=="dark" else (", barely moves" if name=="red" and at_[2]>=.4 else "")]
 
 # ---------------------------------------------------------------- E
+
+# Not worth lifting before it is orange, and not worth striking once the best of
+# it is hardly red. In between, E is the hammer.
+func hot_enough() -> bool:
+	return heat.max()>=tuning.ready
+
+func gone_cold() -> bool:
+	return heat.max()<tuning.spent
 
 func press(hand):
 	if not arms.has(hand.who):
@@ -252,11 +258,10 @@ func press(hand):
 			arms[hand.who].wants = .35
 		return
 	if state==FIRE:
-		# Long enough that pressing twice to put it in doesn't take it out again.
-		if clock>.9:
+		if hot_enough():
 			state = ANVIL
 			clock = 0
-			once(hand,"Point along the bar to choose where the hammer falls. Near is light and smooths. Far is heavy and drives. The chalk is the shape you want.")
+			once(hand,"Point along the bar to choose where the hammer falls. Far is heavy, near is light. The chalk is the shape you want.")
 	elif state==DONE:
 		if clock>1.5:
 			fresh()
@@ -270,6 +275,8 @@ func press(hand):
 			# Never by a slip of the hand before it has been touched.
 			if worked>0:
 				plunge()
+		elif at_ and gone_cold():
+			lay_in()
 		elif at_:
 			# Pressed while the hammer is still coming up: it falls when it can.
 			arms[hand.who].wants = .35
@@ -285,7 +292,7 @@ func lay_in():
 # Once for each bar.
 func look_over():
 	var now := nearness()
-	if heats>=2 and not advised and now-reached<.025:
+	if heats>=2 and nearness()<TRUE and not advised and now-reached<.025:
 		advised = true
 		for hand in hands:
 			hand.say("You turn it over. "+fault()[0])
@@ -317,44 +324,67 @@ func strike(hand,place: float,weight: float):
 	arm.blow = 0.0
 	arm.weight = weight
 	var fell := hit(place,weight,tuning.company if paired else 1.0)
-	if fell==CRACK:
-		hand.say("It cracks.")
-	elif fell==CLOSED:
-		hand.say("The seam closes.")
-	elif fell==DULL and dull==1:
+	if fell==DULL and dull==1:
 		hand.say("It hardly marks. The iron is too cold for that.")
 	blows = (blows+1)%256
 	worked += 1
 	last = [place,weight,fell]
+	if not called and nearness()>=TRUE:
+		called = true
+		for h in hands:
+			h.say("That’s an axe head. Point left, at the trough, and press E to quench it.")
 
 # One blow on the bar. Only this, the fire and nothing else changes its shape.
 func hit(place: float,weight: float,more:=1.0) -> int:
 	var end := on_end(place)
-	var i := tip() if end else clampi(roundi(place),0,PIECES-1)
 	var hot := warmth(place)
 	var push := clampf((weight-.35)/.65,0,1)
 	var fell := DRIVE if push>.12 else TAP
 	if push>.12 and hot<tuning.cold:
 		fell = DULL
 		dull += 1
-		if not end:
-			flaw[i] += tuning.brittle*push*(1.0-hot/tuning.cold)*(1.6 if thick[i]<.5 else 1.0)
-	if flaw[i]>0 and flaw[i]<1 and fell!=DULL and not end:
-		if hot>.80:
-			flaw[i] = 0.0
-			fell = CLOSED
-		elif hot<.5 and push>.12:
-			flaw[i] += .35*push
-	if flaw[i]>=1 and flaw[i]<9:
-		flaw[i] = 9.0
-		fell = CRACK
+	# The nearer it is, the less one blow can put it out again.
+	var spoils := lerpf(1.0,.25,nearness())
 	if end:
-		knock_back(maxf(push,.12)*tuning.ram*more)
+		knock_back(maxf(push,.12)*tuning.ram*spoils*more)
+	elif push>0:
+		drive(place,push*tuning.drive*spoils*more)
+	guide(place,lerpf(.45,1.0,weight)*tuning.guide*pow(give(hot),1.6)*more)
+	if end:
 		return fell
-	if push>0:
-		drive(place,push*tuning.drive*more)
 	even(place,(1.0-smoothstep(.35,.65,weight))*tuning.even*more*smoothstep(0,.12,weight))
 	return fell
+
+# The smith's own hand: some of what stands over the chalk goes where it is
+# wanted, most of all what is under the hammer.
+func guide(place: float,force: float):
+	if force<=0:
+		return
+	var much := metal()/total(CHALK)
+	var moves := []
+	var over := 0.0
+	var short := 0.0
+	var warm := 0.0
+	for i in PIECES:
+		var gap: float = (CHALK[i]*much-thick[i])*minf(1,force)
+		if gap<0:
+			gap *= lerpf(.25,1.0,exp(-pow((i-place)/1.8,2)))
+		moves.append(gap)
+		if gap<0:
+			over -= gap
+			warm -= gap*heat[i]
+		else:
+			short += gap
+	var moved := minf(over,short)
+	if moved<=0:
+		return
+	warm /= over
+	for i in PIECES:
+		if moves[i]<0:
+			thick[i] += moves[i]*moved/over
+	for i in PIECES:
+		if moves[i]>0:
+			set_down(i,moves[i]*moved/short,warm)
 
 # Take from under the hammer, and set down on either side. The brighter side
 # takes more of it. The eye is in the tongs: nothing leaves by that end.
@@ -460,7 +490,7 @@ func cool(dt: float):
 # The heart of the fire is over one place on the bar. Blown gently it can never
 # burn. Blown hard it is quick, and the thin end burns first.
 func soak(dt: float,heart: float):
-	var top := lerpf(1.0,1.38,draught)
+	var top := lerpf(1.0,tuning.white,draught)
 	cool(dt*.4)
 	for i in PIECES:
 		if thick[i]<=.02:
@@ -522,7 +552,7 @@ func step(dt: float,at_it: Array,_air: Dictionary):
 		if state==ANVIL:
 			cool(dt)
 			if heat.max()<.5:
-				once(chief,"The colour is going. The fire is to the right of you, and the trough to the left for when the shape is done.")
+				once(chief,"The colour is going. When it is too cold, E puts it back into the fire.")
 
 # Where each stands, and which way they look. They are walked there gently, so
 # the way they point is the way to the bar.
@@ -564,22 +594,12 @@ func stand_well(hand,chief: bool,count: int):
 
 # ---------------------------------------------------------------- the end
 
-# The heat of what will be the edge.
-func edge_heat() -> float:
-	var end := tip()
-	return (heat[end]+heat[maxi(0,end-1)])*.5
-
 func plunge():
-	var hot := edge_heat()
+	var hot: float = heat.max()
 	state = DONE
 	clock = 0
-	# By the word the line showed: dark is too cold and yellow too hot.
-	quench = {"dark":SOFT,"red":GOOD,"orange":GOOD}.get(colour(hot),HARD)
-	if quench==HARD:
-		# The thinnest hot place gives, if there is a flaw for it to start from.
-		for i in PIECES:
-			if flaw[i]>0 and flaw[i]<9:
-				flaw[i] = 9.0
+	# By the word the line showed: only dark is too cold, and only white too hot.
+	quench = {"dark":SOFT,"white":HARD}.get(colour(hot),GOOD)
 	for i in PIECES:
 		heat[i] = 0.0
 	verdict = judge()
@@ -598,9 +618,6 @@ static func off(shape: Array) -> float:
 	for i in PIECES:
 		sum += absf(shape[i]-CHALK[i])
 	return sum
-
-func cracked() -> bool:
-	return flaw.any(func(f): return f>=1)
 
 # All of it from the shape and how it was treated. No numbers, and nobody
 # picked any of it.
@@ -621,16 +638,14 @@ func leanings() -> Array:
 
 func judge() -> String:
 	var near := nearness()
-	var close := "True to the chalk" if near>=.84 else ("Near the chalk" if near>=.68 else ("Some way off the chalk" if near>=.4 else "Nothing like the chalk"))
+	var close := "True to the chalk" if near>=TRUE else ("Near the chalk" if near>=.64 else ("Some way off the chalk" if near>=.4 else "Nothing like the chalk"))
 	var lean := leanings()
 	var how := "sound"
-	if cracked():
-		how = "cracked"
-	elif quench==HARD:
+	if quench==HARD:
 		how = "brittle: it went in too hot"
 	elif quench==SOFT:
 		how = "soft: it went in too cold"
-	elif burnt>.12:
+	elif burnt>.3:
 		how = "burnt in places"
 	return "An axe head, %s. %s, and %s." % [" and ".join(lean) if lean else "plain",close,how]
 
@@ -638,32 +653,20 @@ func judge() -> String:
 func lesson() -> String:
 	return " ".join(fault())
 
-# What is wrong with it, and what to do about it another time.
+# What is wrong with it, and what to do about it.
 func fault() -> Array:
-	const SWELL := "Heat the eye alone and strike the end of the bar: it swells where it is brightest."
-	if cracked() and dull>0:
-		return ["It was struck after the colour had gone.","Go back to the fire sooner."]
-	if cracked():
-		return ["The seam was never closed.","Strike it while it is yellow."]
-	if burnt>.25:
-		return ["The fire had the thin end before you did.","Blow gently once it is thin."]
-	if heats>=8:
-		return ["So many heats eat the iron.","Do more with each."]
-	if thick[9]+thick[10]>.10:
-		return ["It has run out past the chalk.",SWELL]
+	if burnt>.3:
+		return ["The fire had some of it before you did.","Lift it out at yellow."]
 	# The part farthest from the line, and which way.
-	var worst := 0.0
+	var worst := .30
 	var out := ["There is little to put right in it."]
-	for p in [[0,2,["The eye wants more metal.",SWELL],["There is too much in the eye.","Strike there, with the blade side bright."]],
-			[3,4,["The neck was driven too thin.","Strike beside it, with the neck bright."],["There is too much in the neck.","Drive it on, with the edge side bright."]],
-			[5,6,["The blade is starved in the middle.","Strike the neck, with the blade side bright."],["The blade is thick in the middle.","Draw it out toward the edge."]],
-			[7,10,["The edge never got its metal.","Heat the edge side, and it runs that way."],["The edge is too thick.","It wanted another pass."]]]:
+	for p in [[0,2,"eye"],[3,4,"neck"],[5,6,"blade"],[7,10,"edge"]]:
 		var gap := 0.0
 		for i in range(p[0],p[1]+1):
 			gap += thick[i]-CHALK[i]
-		if absf(gap)>maxf(worst,.22):
+		if absf(gap)>worst:
 			worst = absf(gap)
-			out = p[3] if gap>0 else p[2]
+			out = ["The %s is too %s yet." % [p[2],"thick" if gap>0 else "thin"],"Strike there while it glows."]
 	return out
 
 # ---------------------------------------------------------------- what is told
@@ -697,17 +700,10 @@ static func spread(list: Array) -> Array:
 	return out
 
 func shown() -> Array:
-	var seams := 0
-	var cracks := 0
-	for i in PIECES:
-		if flaw[i]>=1:
-			cracks |= 1<<i
-		elif flaw[i]>0:
-			seams |= 1<<i
 	var heart := CENTRE
 	if state==FIRE and hands:
 		heart = aim(smith())[1]
-	return [state,packed(),roundi(heart*20),roundi(draught*100),seams,cracks,
+	return [state,packed(),roundi(heart*20),roundi(draught*100),
 		blows,roundi(last[0]*10),roundi(last[1]*100),last[2],together,pumps,quench,heats,racked]
 
 # Where their own hammer would fall now, and how hard: [aim, place, weight].
@@ -740,7 +736,7 @@ func pose(hand) -> Array:
 static func problems(tuning_: Dictionary) -> Array:
 	var out := []
 	for key in ["turn","sweep","stand","piece","hearth","spare","left","tap_cost","blow_cost","tap_rest","blow_rest",
-			"company","cold","brittle","drive","ram","pull","even","cool","creep","soak","wide","scale","burn"]:
+			"company","cold","ready","spent","guide","white","drive","ram","pull","even","cool","creep","soak","wide","scale","burn"]:
 		if not tuning_.get(key) is float and not tuning_.get(key) is int:
 			out.append('tuning "%s" should be a number.' % key)
 	return out

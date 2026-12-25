@@ -305,6 +305,10 @@ To publish a version there: raise `config/version`, write its notes in `docs/rel
 
 The 0.73.0 build uses protocol 63 and still traveler archive 20, and the server and every player must update together. The land and the saves are as they were. Nothing needs setting up.
 
+The 0.72.1 build still uses protocol 62 and traveler archive 20, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
+
+The 0.72.0 build uses protocol 62 and the same traveler archive 20 and world tiles as 0.71.0, so the server and every player must update together. Nothing in world-data changes.
+
 The 0.71.0 build uses protocol 61 and traveler archive 20, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.71. The land has changed at the Earth’s shrines and in a few places further out. Everybody comes up in Pebblewick after going to ground until they have touched another shrine. Nothing needs setting up.
 
 The 0.70.0 build uses protocol 60 and traveler archive 19, so the server and every player must update together. Saves are as they were. The server writes one new file in world-data, `coach.json`, and keeps it in every backup: where and since when Barrow, who takes the goods to Fort Rostock, has been lying on the road. If a Healer can’t be found and you want him up again, stop the server, delete that file and start it. Nothing needs setting up.

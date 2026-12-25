@@ -15,6 +15,10 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.73 · Odds and ends.** Small things were put right.
 
+**0.72.1 · Healers better in company.** They mend themselves faster and start more quickly. Later on, strong creatures are too much for a Healer alone.
+
+**0.72 · Left, right, caught.** Fishing, felling and the forge are much simpler. Follow a fish left and right, chop a tree with one press, and beat an axe head in half a minute.
+
 **0.71 · A light in the mist.** When you fall, press Space and go for help as a small light. Or go to ground, and come up at one of the Earth's shrines. Find them: an old man in stone with a tree growing from his back.
 
 **0.70 · Barrow drives the coach.** The goods for Fort Rostock are on the road, and Barrow believes they are passengers. Oswin at the fort sells bandages. People you can't see no longer cost anything.
@@ -92,7 +96,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 - Healing by contact, raising the fallen, and learning from a fight you shared.
 - A discovery that one person can never open alone.
 
-**Making things.** Fishing, felling trees and the forge can be tried. Each is a small game of its own. Nib buys the fish.
+**Making things.** Fishing, felling trees and the forge can be tried. Each is quick and easy to do many times over. Nib buys the fish.
 
 **Not built yet:** the advanced classes and guilds, the rest of the crafts and their trade, and the three northern lakes. [What comes next](docs/roadmap.md).
 

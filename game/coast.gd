@@ -1088,6 +1088,8 @@ func _physics_process(dt: float):
 		drift.end()
 	var before: Vector2 = motion.point
 	var heading := screen_heading(offset,size.y)
+	if stage and not following:
+		heading = stage.steer(heading,offset)
 	if net:
 		net.play(heading,dt)
 		return

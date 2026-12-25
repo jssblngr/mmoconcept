@@ -225,7 +225,7 @@ Healers from before have an ember where their stone was, and everything else the
 
 ### Mending, and what to do when Spirit runs out
 
-Press into a hurt friend to mend them. It costs Spirit, and a little of your own Health. **5** on [your bar](#your-bar) mends you. A new Healer mends slowly and has to wait between patients, so see Ena first: with her lessons Spirit comes back sooner and sooner. Tovin’s make your hands quicker.
+Press into a hurt friend to mend them. It costs Spirit, and a little of your own Health. **5** on [your bar](#your-bar) mends you, quickly and for little Spirit. In the beginning you can hunt easy creatures by yourself that way. The more you learn of healing, the more you will want a Fighter beside you: alone, your blows glance off strong creatures. A new Healer mends slowly and has to wait between patients, so see Ena first: with her lessons Spirit comes back sooner and sooner. Tovin’s make your hands quicker.
 
 When your Spirit is out, your hand lets go. You can rest. Or let go of the mouse too, and press into your friend again: then you go on with your own Health. It helps them at once, and it costs you more than it gives. You can raise somebody that way too, when your Spirit falls short of it.
 
@@ -260,13 +260,13 @@ It is said that somewhere off the paths someone can take out everything you have
 Fishing and making
 ------------------
 
-Some things are done with your hands. Walk up and press **E** to begin. Then the pointer is your hands: where you point is what you aim at, and how far away you point is how hard you do it. **E** is the one thing that needs good timing. **Esc** stops, and so does clicking to walk away. The words above your buttons always say what **E** will do.
+Some things are done with your hands. Walk up and press **E** to begin. The words above your buttons always say what **E** will do. **Esc** stops, and so does clicking to walk away.
 
-- **Fishing.** Ask Tarn, by the West Pier, for a rod. The beach just north of the pier is the easiest place to start. Walk up softly.
-- **Felling a tree** in the meadow behind the tavern. Point at the trunk to swing and beside it to step round. When it goes, click and run.
-- **The forge** in the Fighters’ yard. Beat a bar of iron into shape. For now it is only for learning: you take nothing away.
+- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours.
+- **Felling a tree** in the meadow behind the tavern. **E** at a tree, and **E** at the log when it is down.
+- **The forge** in the Fighters’ yard. Point at the bar and warm it until it is yellow, press **E** to lift it out, and strike where it stands above the chalk line. When it goes cold, **E** puts it back in the fire. The smith says when it is ready to quench. For now it is only for learning: you take nothing away.
 
-Others can watch, and often help. The worst a mistake usually costs is time, but don’t stand where a tree is about to land.
+Others can watch, and at the tree and the forge they can help.
 
 Beyond Pebblewick
 -----------------

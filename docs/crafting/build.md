@@ -106,6 +106,8 @@ Every package, before it reports:
    - **hammering**, who presses and pulls flat out;
    - **middling**, who stands in for a person's first evening: the right idea, but half a second slow, somewhat off in aim, and surprised now and then.
 
+   *Since the creator's first play on 25 December this holds only where a thing is meant to test skill. Gathering and materials must be easy to do many times over: everybody who takes part gets there, and paying attention is only quicker ([decision](../decisions.md#25-december--making-things-simpler)).*
+
    Careful must do at least **1.5 times** as well as careless or hammering, and lose no more than a tenth of that at 150 ms delay. Middling must succeed more often than not at the first and easiest thing the activity offers, and whenever it fails the screen must have said why. Where it falls short, reward the right idea rather than making everything softer. Report the measured numbers.
 3. **A film** of a whole round in the running game, at a player's distance ([films](hands.md#films)), watched before reporting. And **real pictures** at play zoom of every state a person has to read, looked at before reporting, and kept under `docs/art/making/`, a few at most.
 4. No new errors in the logs. Script `.uid` files are committed. No editor caches, saves, keys or passwords.
