@@ -966,8 +966,10 @@ static func build_moonlight(c: Checker,source: Dictionary,residents,names) -> Di
 	if out.pool.near<out.pool.spoils+4:
 		c.say('pool: "near" should be at least four metres more than "spoils", or somebody running up with a torch is seen too late.')
 	var way: Dictionary = c.group(source,"way","the file")
-	c.only(way,["light"],"way")
-	out["way"] = {"light":c.number(way,"light","way",.001,1)}
+	c.only(way,["light","keeper","brought"],"way")
+	out["way"] = {"light":c.number(way,"light","way",.001,1),"keeper":c.text(way,"keeper","way"),"brought":c.fill(c.text(way,"brought","way"),places,"way")}
+	if residents is Dictionary and not known.has(out.way.keeper):
+		c.say('way: there is no resident "%s" in residents.json.%s' % [out.way.keeper,c.guess(out.way.keeper,known.keys())])
 	var gift: Dictionary = c.group(source,"gift","the file")
 	c.only(gift,["lasts","reach","fades"],"gift")
 	for key in ["lasts","reach","fades"]:

@@ -1,5 +1,5 @@
 """Draw game/icons/own/claw.svg and claw-cord.svg, Old Marrow's claw loose and
-on its cord (0.74). Ours, CC0.
+on its cord (0.75). Ours, CC0.
 
     python3 tools/claw_icon.py
 

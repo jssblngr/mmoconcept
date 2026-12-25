@@ -1,4 +1,4 @@
-# 0.74 Old Marrow's claw: how often he leaves it, who may have it, what Petra makes
+# 0.75 Old Marrow's claw: how often he leaves it, who may have it, what Petra makes
 # of it, where it is worn and the one thing it does. SPOILERS.
 #
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/named.gd

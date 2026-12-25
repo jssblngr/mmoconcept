@@ -1,7 +1,7 @@
 extends RefCounted
 
 # SPOILERS (docs/crafting/named.md). Creatures with names leave a part now and
-# then, somebody sets it, and it is worn at the neck (0.74). Old Marrow's claw is
+# then, somebody sets it, and it is worn at the neck (0.75). Old Marrow's claw is
 # the first. Words and numbers are in data/named.json.
 #
 # How often one has fallen without leaving anything belongs to the creature, not to

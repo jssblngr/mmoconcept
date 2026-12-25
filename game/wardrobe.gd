@@ -137,6 +137,8 @@ var reviewing := ""
 # (voices.gd), when each last spoke, and the news they have been told.
 var heard := {}
 var greeted := {}
+# The night on which somebody's own moonlight led them over the lagoon. Not saved.
+var led := Moonlight.NEVER
 var told := []
 # What they have fetched for people in Pebblewick and for whom, each with the
 # day of the world it was (0.62, needs.gd), and how many odd things each has
@@ -1089,7 +1091,7 @@ func restore_record(data):
 		if not bag.has(TORCH):
 			add(TORCH)
 	if data.get("version",1)<22:
-		worn.merge({"Neck":""})      # nor, before 0.74, anything at the neck
+		worn.merge({"Neck":""})      # nor, before 0.75, anything at the neck
 	for id in bag:
 		bag[id] = int(bag[id])
 	practice = int(data.practice)

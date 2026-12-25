@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Old Marrow's claw as it lies where he fell (0.74): a curved horn, pale at the
+# Old Marrow's claw as it lies where he fell (0.75): a curved horn, pale at the
 # point and dark at the root, leaning on its back. Made here, no file.
 
 const RINGS := 14

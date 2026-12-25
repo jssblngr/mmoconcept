@@ -20,7 +20,7 @@ static func before_hands(record: Dictionary) -> Dictionary:
 	record.bag.erase("torch")
 	return before_neck(record)
 
-# And before 0.74 nothing at the neck.
+# And before 0.75 nothing at the neck.
 static func before_neck(record: Dictionary) -> Dictionary:
 	record.worn.erase("Neck")
 	return record
