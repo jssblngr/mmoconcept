@@ -819,8 +819,10 @@ def covered(g, body, v, solid, group=None):
         lean = np.where((limb == 3) | (limb == 4), limb, np.where(c[:, 0] < 0, 3, 4))
         one_ = together(v)
         # Trousers may have plates on them, with edges of their own: their first piece is the cloth.
-        cloth = solid[group == 1] if g.legged else solid
-        ends = v[rims(cloth, one_)].mean(1) if len(e) else np.zeros((0, 3))
+        ends = v[rims(solid[group == 1] if g.legged else solid, one_)].mean(1) if len(e) else np.zeros((0, 3))
+        low = np.sign(ends[ends[:, 1] < new["ThighL"][1] * .80, 0])
+        if g.legged and len(e) and not ((low < 0).any() and (low > 0).any()):      # Each leg a piece of its own.
+            ends = v[rims(solid, one_)].mean(1)
         for i, s in ((3, -1), (4, 1)):
             mine = ends[(np.sign(ends[:, 0] - (new["BootL"] + new["BootR"])[0] / 2) == s) & (ends[:, 1] < new["ThighL"][1] * (.80 if g.legged else 2))]
             if g.slot == "Boots":

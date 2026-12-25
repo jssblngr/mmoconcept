@@ -49,7 +49,10 @@ def write():
     for s in E["sets"]:
         out += ["## " + s["title"], "", s["note"], ""]
         if s.get("sheet"):
-            out += ["![%s, as painted](../art/concepts/equipment/%s.jpg)" % (s["title"], s["sheet"]), ""]
+            if (I.ROOT / "docs/art/clothing" / (s["sheet"] + ".jpg")).exists():
+                out += ["![%s, as made](../art/clothing/%s.jpg)" % (s["title"], s["sheet"]), "", "[The painting it is made from](../art/concepts/equipment/%s.jpg)" % s["sheet"], ""]
+            else:
+                out += ["![%s, as painted](../art/concepts/equipment/%s.jpg)" % (s["title"], s["sheet"]), ""]
         out += ["| | Worn | Who | By | Made from | Work | Model | Found |", "| --- | --- | --- | --- | --- | ---: | --- | --- |"]
         total = 0
         for key, p in s["pieces"].items():

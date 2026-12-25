@@ -21,11 +21,13 @@ Anybody can own these. They are looks only, but for the quilted coat.
 
 Made by a Maker in Leatherworking, after about 25 hours at the craft.
 
-![Leather, as painted](../art/concepts/equipment/leather.jpg)
+![Leather, as made](../art/clothing/leather.jpg)
+
+[The painting it is made from](../art/concepts/equipment/leather.jpg)
 
 | | Worn | Who | By | Made from | Work | Model | Found |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
-| **Leather jerkin** | Shirt | Everyone | Leatherworking, Maker | 6 boiled leather, 6 leather, 3 padding, 4 straps and grips, 6 sinew thread, 2 brass fittings | 15 h | planned | |
+| **Leather jerkin** | Shirt | Everyone | Leatherworking, Maker | 6 boiled leather, 6 leather, 3 padding, 4 straps and grips, 6 sinew thread, 2 brass fittings | 15 h | made | |
 | **Leather leggings** | Pants | Everyone | Leatherworking, Maker | 4 unmarked hide, 6 leather, 1 padding, 5 sinew thread | 7.8 h | made | |
 | **Leather gloves** | Gloves | Everyone | Leatherworking, Maker | 2 unmarked hide, 2 leather, 3 sinew thread | 4.8 h | made | |
 | **Leather boots** | Boots | No Halflings, no Frosk | Leatherworking, Maker | 3 boiled leather, 3 leather, 2 straps and grips, 3 sinew thread, 2 nails and rivets | 7.0 h | made | |
@@ -36,15 +38,17 @@ Made by a Maker in Leatherworking, after about 25 hours at the craft.
 
 The sheets by Makers, as many as can be found. The hauberk is closed by a Master smith, after about 250 hours at the craft.
 
-![Mail, as painted](../art/concepts/equipment/mail.jpg)
+![Mail, as made](../art/clothing/mail.jpg)
+
+[The painting it is made from](../art/concepts/equipment/mail.jpg)
 
 | | Worn | Who | By | Made from | Work | Model | Found |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
-| **Mail hauberk** | Shirt | Everyone | Blacksmithing, Master | 40 sheet of riveted mail, 8 padding, 2 leather, 3 straps and grips | 53 h | planned | |
-| **Mail leggings** | Pants | Everyone | Blacksmithing, Maker | 18 sheet of riveted mail, 4 padding, 2 leather, 4 straps and grips | 24 h | planned | |
-| **Mail gloves** | Gloves | Everyone | Blacksmithing, Maker | 3 sheet of riveted mail, 1 unmarked hide, 2 leather, 2 sinew thread | 6.7 h | planned | |
-| **Mail-tongued boots** | Boots | No Halflings, no Frosk | Leatherworking, Maker | 3 sheet of riveted mail, 3 boiled leather, 2 straps and grips, 2 nails and rivets | 9.6 h | planned | |
-| **Mail coif** | Head | No Minou, no Frosk | Blacksmithing, Maker | 7 sheet of riveted mail, 1 padding | 9.5 h | planned | |
+| **Mail hauberk** | Shirt | Everyone | Blacksmithing, Master | 40 sheet of riveted mail, 8 padding, 2 leather, 3 straps and grips | 53 h | made | |
+| **Mail leggings** | Pants | Everyone | Blacksmithing, Maker | 18 sheet of riveted mail, 4 padding, 2 leather, 4 straps and grips | 24 h | made | |
+| **Mail gloves** | Gloves | Everyone | Blacksmithing, Maker | 3 sheet of riveted mail, 1 unmarked hide, 2 leather, 2 sinew thread | 6.7 h | made | |
+| **Mail-tongued boots** | Boots | No Halflings, no Frosk | Leatherworking, Maker | 3 sheet of riveted mail, 3 boiled leather, 2 straps and grips, 2 nails and rivets | 9.6 h | made | |
+| **Mail coif** | Head | No Minou, no Frosk | Blacksmithing, Maker | 7 sheet of riveted mail, 1 padding | 9.5 h | made | |
 
 **Altogether 102 hours of work.**
 
@@ -52,15 +56,17 @@ The sheets by Makers, as many as can be found. The hauberk is closed by a Master
 
 Every plate by a Master smith, with somebody to strike. The steel comes from the deepest floor.
 
-![Plate, as painted](../art/concepts/equipment/plate.jpg)
+![Plate, as made](../art/clothing/plate.jpg)
+
+[The painting it is made from](../art/concepts/equipment/plate.jpg)
 
 | | Worn | Who | By | Made from | Work | Model | Found |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
-| **Frontier harness** | Shirt | Everyone | Blacksmithing, Master | 40 deep steel, 10 padding, 10 straps and grips, 12 nails and rivets, 4 biting water | 95 h | planned | |
-| **Frontier leg plates** | Pants | Everyone | Blacksmithing, Master | 24 deep steel, 6 padding, 8 straps and grips, 8 nails and rivets, 2 biting water | 55 h | planned | |
-| **Frontier gauntlets** | Gloves | Everyone | Blacksmithing, Master | 8 deep steel, 2 leather, 8 nails and rivets, 1 biting water | 29 h | planned | |
-| **Frontier sabatons** | Boots | No Halflings, no Frosk | Blacksmithing, Master | 8 deep steel, 2 leather, 2 straps and grips, 6 nails and rivets, 1 biting water | 21 h | planned | |
-| **Frontier helm** | Head | No Minou, no Frosk | Blacksmithing, Master | 10 deep steel, 2 padding, 1 straps and grips, 4 nails and rivets, 1 biting water | 28 h | planned | |
+| **Frontier harness** | Shirt | Everyone | Blacksmithing, Master | 40 deep steel, 10 padding, 10 straps and grips, 12 nails and rivets, 4 biting water | 95 h | made | |
+| **Frontier leg plates** | Pants | Everyone | Blacksmithing, Master | 24 deep steel, 6 padding, 8 straps and grips, 8 nails and rivets, 2 biting water | 55 h | made | |
+| **Frontier gauntlets** | Gloves | Everyone | Blacksmithing, Master | 8 deep steel, 2 leather, 8 nails and rivets, 1 biting water | 29 h | made | |
+| **Frontier sabatons** | Boots | No Halflings, no Frosk | Blacksmithing, Master | 8 deep steel, 2 leather, 2 straps and grips, 6 nails and rivets, 1 biting water | 21 h | made | |
+| **Frontier helm** | Head | No Minou, no Frosk | Blacksmithing, Master | 10 deep steel, 2 padding, 1 straps and grips, 4 nails and rivets, 1 biting water | 28 h | made | |
 
 **Altogether 227 hours of work.**
 
