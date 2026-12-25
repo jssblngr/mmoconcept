@@ -148,6 +148,7 @@ class Garment:
         self.cloaked = None                                # As drawn_in(body, places, ways, cuts), for what goes under a cloak in a way of its own.
         self.skirted = False                               # A skirt deep enough that nobody can see the linen shorts under it.
         self.hand = None                                   # wear_hand.py: gloves are made on every figure's own hands.
+        self.barefoot = ()                                 # In place of boots, but the feet stay bare: its pieces that trousers go into.
         self.inner = ()                                    # Pieces whose open edges lie under others: skin beside those is as hidden as elsewhere.
         self.fit = None                                    # A function of the body that gives places and weights itself: what is on a head.
         self.thick = False                                 # So thick that a tabard lies further out over it (worn.gd).
@@ -833,7 +834,14 @@ def covered(g, body, v, solid, group=None):
         ends = v[e].reshape(-1, 3)
         ends = ends[ends[:, 1] < new["ThighL"][1]]
         hidden |= (flag[:, 1] == 1) & (c[:, 1] < new["Hips"][1]) & (c[:, 1] > np.percentile(ends[:, 1], 5) + .03 * k)
-    if g.legged or g.slot == "Boots":
+    if g.barefoot:
+        # Trousers go into its upper edge, which leans as the shin does, and feet stay.
+        r = rims(solid[np.isin(group, g.barefoot)], together(v))
+        r = v[r].mean(1)
+        r = r[r[:, 1] > np.median(r[:, 1])]
+        c = p[t].mean(1)
+        hidden |= (flag[:, 1] >= 2) & (flag[:, 1] <= 3) & (c[:, 1] < r[cKDTree(r[:, [0, 2]]).query(c[:, [0, 2]])[1], 1] - .010 * k)
+    elif g.legged or g.slot == "Boots":
         # Whatever is inside a boot or a trouser leg is gone, also where a paw or a calf is too big for it.
         c = p[t].mean(1)
         lean = np.where((limb == 3) | (limb == 4), limb, np.where(c[:, 0] < 0, 3, 4))
