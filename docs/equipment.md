@@ -115,6 +115,7 @@
 
 - **A way to make a garment once and fit it to all fourteen bodies,** with its colours from a painted sheet.
 - **The fine shirt.** Leather gloves, leggings and boots as a first draft.
+- **The mail,** all five pieces, on `claude/equip-mail`: [how it looks and what is wrong with it](clothing.md#mail).
 - **The rules:** who can wear boots, hats and skirts. A place for gloves, saved and shown to others.
 - **A trunk to try things on.** **U** in solo play, then choose on the character page. Nothing in it is yours or is saved.
 
