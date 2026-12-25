@@ -993,6 +993,58 @@ On his way back to the pier it's the same, the other way round.
 
 **What to take care of.** No marker, no sound, no list of what's been found. It mustn't be a collection. Each place should be worth lying down for in the dark even if there were nothing there.
 
+## Sinner's Refuge
+
+*The creator, 25 December. Their words come first, and everything marked as proposed is mine.*
+
+![Where it lies: round Longreach, at the northern end of the five lakes](art/lore/sinners-refuge.jpg)
+
+**Decided.**
+- **Where:** round Longreach, on both shores, in the woods and by the water.
+- **Who:** "Much like the sun has fanatics", these are "people who are deeply devoted to the moon" and "have retreated in order to study in secret". They live "in small wooden cabins hidden and secluded in the woods and on the shoreline".
+- **Moon pools** all over the place, "that function in the same way as the one near Pebblewick".
+- **The leader** "glows with a blue moonglow constantly".
+- **Small boats.** They cross the water in canoes, and can teach a traveller, "but it requires 25 ranks (?) in order to use one". From then on the whole waterway is open, from Longreach down to Aroo's River. "It's incredibly hard to paddle upstream."
+- **Fish.** They live on it, and in winter they fish through the ice, with traps "that automatically catch fish". Players will be able to use those later. A trap "never catches fish high enough for your skill level and takes a lot longer" than a rod.
+- **Open:** where boats get left, and how they are moved.
+
+**What was in the world already, waiting for them.**
+- **Tam,** in the tower, watches for "smoke, mostly", and says at night: "Three fires: camp, mill, fort. If you ever count four, shout." He also murmurs "Morning, Longreach", as if to somebody.
+- **The ice.** Whoever is out on a lake when it breaks is brought ashore, "rescued by a mysterious force", and the game has never said who helped. *Proposed: it's them, in a canoe.* Nobody ever sees more than a wet blanket, folded.
+- **The river** runs the right way: Longreach, Mudpool, Crosswind, Keg Lake, Talon Bend, Saint Jonn's River, Aroo's River, and past Tamarak, where Isk builds boats. "Let the water do the walking," says Brannoch.
+
+### Proposed
+
+**Why sinners.** Everybody is lent a dream at night and gives it back by breakfast. These are the people who kept one. That's the only thing in this world that comes near to a sin: not owing, which everybody does, but *not giving back*. The Sun's followers gave them the name and meant it. They liked it and put it over the door. And it says *sinner's*, for one. There was one before there were any others, and nobody there will say who.
+- *For us alone:* it was Pip. The moonstones "used to go to anybody with a kind face, and that was a mistake". Somebody gave the Moon's things away. The Refuge was built round that one sinner, who then couldn't bear being forgiven every day and went to live on an islet.
+
+**They live at night and light fires only by day.** So nobody sees a fire in the dark, and whoever looks north at noon sees a little smoke and thinks it's mist. Tam counts to three every night and is content. It keeps something else away as well: what hunts in the Blackspruce comes to warmth, and here there isn't any. That's how people can live at the edge of those woods with a door that doesn't lock.
+
+**What's wrong with them.** The Requited are loud and become unsettling. These are kind and quiet, and it takes longer to notice. They don't dream any more. Nobody has slept through a night there for years, they've stopped asking what day it is, and they're sorry for you, a little, because you still wake up.
+
+**The leader.** Working name **Neap**, for the smallest tide, at half moon. Nobody has seen Neap unlit, so nobody can say which people Neap belongs to, and Neap has forgotten to mention it.
+- *Meeting you:* "You came by water. Or you walked, and you're lost. Both are fine."
+- *About the light:* "It doesn't go off. I used to ask it to."
+- *About the cold after it:* "I stopped being cold years ago. That isn't the good news you think it is."
+- *About the Sun's followers:* "They write to us. It's always the same letter. We write back. It's always the weather."
+
+**What can be learned here.** This is where the scholars' way really goes on: Pip is the door, Seren the hallway, and these are the rooms. The deepest lessons of the Moon belong here and not nearer to town.
+
+**The canoes.** Three problems solve each other.
+- *A canoe is light, so you carry it.* On your back, at a walk, with no hand free for anything else. That's how you get upstream, and why somebody has to come along and watch.
+- *A canoe nobody comes back for* is taken by the water in the night, and all water ends in one place. Every lost canoe in the Reach turns up at **Isk's**, in Tamarak. He gives it back for a glint or two. "That's not one of mine. It came down on its own with a blanket in it. Folded." So nothing is ever lost, nothing stands about for ever, and whoever asks Isk where they come from has found the way in.
+- *Twenty-five lessons* needn't be a wall. With the first you can cross still water and drift down. With every further one the current pushes you back less, and at about twenty-five you can hold your own against it.
+
+**The traps** are for whoever has something else to do: set one, come back the next day of the world, and there's something small in it. In winter through a hole in the ice, where a rod is no use. The good fish stay with the rod, as the creator wants.
+
+**The pools** each have one egg at the bottom that has hatched. Together they hum, slightly out of tune. If any pool can put out one of [the free lamps](#the-free-lamps), then Pip's is only the nearest. *To be decided.*
+
+**It's on no map.** Not on the painted one and not on Tam's. The name appears only once you've been told it there.
+
+### What it needs
+
+The land round Longreach isn't built. It is drawn at its true size on the distant map, and nobody can walk there: "Future Region 2". So this is a large piece, with four new things in it: the land, boats, traps and the people. *The smallest first step* costs almost nothing and starts the story now: Isk's line about the canoe and one new thing for Tam to say about smoke at noon.
+
 ## Still to talk about
 
 1. **Whether other stars should slowly go out** over the years.
