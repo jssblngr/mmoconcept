@@ -39,6 +39,7 @@ def boot(b, sheet, top=.36, gap=.006, toe=.012, sole=.016, wide=1., turns=36, li
     mine = (b.arm < .3) & (b.sign > 0)
     q = W.sprinkle(b.p, b.tris[mine[b.tris].all(1)], size=.0025)[0]
     a = np.arange(turns) * 2 * np.pi / turns
+    a = a - .25 * np.sin(2 * a)                                             # More of them round the toes and the heel, which are far out.
     way = np.stack([np.sin(a), -np.cos(a)], 1)                              # 0 in front, on round his right.
     front = (1 + np.cos(a)) / 2
     ys = np.r_[np.linspace(top, .13, 7), .105, .085, .070, .058, .047, .037, .028, sole, sole - .001, 0]
@@ -68,7 +69,8 @@ def boot(b, sheet, top=.36, gap=.006, toe=.012, sole=.016, wide=1., turns=36, li
                 e = np.median([(q_[1] - q_[0]) / 2 for q_ in x]) - np.ptp(n[:, 0]) / 2
                 out += np.clip(e * wide - gap, 0, .05) * float(smooth(.10, .14, y))
         r = r + out + .004 * (y <= sole)
-        r = np.convolve(np.r_[r[-2:], r, r[:2]], [.1, .2, .4, .2, .1], "valid")
+        # Evened out, but never so that a heel comes through.
+        r = np.maximum(np.convolve(np.r_[r[-2:], r, r[:2]], [.1, .2, .4, .2, .1], "valid"), r - .002)
         rows.append(np.stack([mid[0] + r * way[:, 0], np.full(turns, y), mid[1] + r * way[:, 1]], 1))
     rows = np.array(rows)
     # Its top is turned in, so that nobody looks down behind it.
