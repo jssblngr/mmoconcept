@@ -1466,7 +1466,7 @@ It never lit the ground, because it is laid over the picture. What was too brigh
 
 **Where it still flickers.** Whoever runs ahead, along the very edge of a friend’s light, is off by a step or two now and then. So is whoever pushes against the water at the moment it is lit.
 
-**Results,** joined with 0.69.1. 55 suites, `life` among them, and `rocks.sh`, `moon.sh`, `shared.sh`, `ember.sh` and `online.sh`. All pass but `giving`, which expected two numbers where there are three now, was corrected and passes.
+**Results,** joined with 0.69.1. 54 suites, `life` among them, and `rocks.sh`, `moon.sh`, `shared.sh`, `ember.sh` and `online.sh`. All pass but `giving`, which expected two numbers where there are three now, was corrected and passes.
 
 **Looked at in a render** ([it](art/moonlight/led.jpg), software drawing, not the Mac). At first the rocks could be seen further off and not at their own feet, where the lit water outshone them. **Nothing of it was tried on a Mac.**
 
