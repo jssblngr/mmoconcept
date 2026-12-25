@@ -29,8 +29,10 @@ from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
+import under_beast  # noqa: E402
 import under_cloth  # noqa: E402
 import under_hands  # noqa: E402
+import under_hide  # noqa: E402
 import under_neck  # noqa: E402
 from gear_mend import surfaces  # noqa: E402
 from face_bodies import BODIES  # noqa: E402
@@ -45,7 +47,8 @@ DEEP = .09            # The most that anything draws in under a cloak, on somebo
 SKIN = {"human_m": (.599, .403, .284), "human_f": (.567, .363, .243), "elf_m": (.624, .421, .302), "elf_f": (.685, .484, .386),
         "dwarf_m": (.706, .459, .343), "dwarf_f": (.643, .415, .298), "halfling_m": (.665, .429, .276),
         "halfling_f": (.623, .385, .248), "zo_m": (.542, .351, .224), "zo_f": (.584, .364, .227)}
-BAREFOOT = ("halfling_m", "halfling_f")
+BAREFOOT = ("halfling_m", "halfling_f", "thoom_m", "thoom_f")
+BEASTS = under_beast.PEOPLE
 # How the sleeves of the clothed figures share a forearm among its bones, from the elbow (0) to the wrist (1): the twist of the
 # hand runs up the arm. Arm, Elbow, Roll1, Roll2, Hand.
 TWIST = ([-.3, -.1, 0, .1, .25, .4, .5, .6, .75, .9, 1, 1.08],
@@ -97,7 +100,7 @@ def parts(body):
     dye = cv2.imread(str(A / (body + "_gear_dye.png")), -1)[..., [2, 1, 0]] / 255.
     own = colours(dye, uv[tris])
     c = p[tris].mean(1)
-    of = lambda *names: sum((weights * (joints == bones.index(n))).sum(1) for n in bones if n.startswith(names))[tris].mean(1)
+    of = lambda *names: sum([(weights * (joints == bones.index(n))).sum(1) for n in bones if n.startswith(names)], np.zeros(len(p)))[tris].mean(1)
     # A scrap of a belt that moves with a hand is not a hand.
     hand_ = rests(A / (body + "_gear.glb"))["HandL"]
     stray = (abs(c[:, 0]) < abs(hand_[0]) * .62) | (c[:, 1] > hand_[1] + .22 * hand_[1])
@@ -118,30 +121,43 @@ def parts(body):
     kind[hand] = 0
     if body in BAREFOOT:
         kind[kind == 3] = 2
+    # A tail comes out of a slit in the tunic, and goes when that does: the bare body has one that comes out of the seat.
+    kind[of("Tail") > .02] = 1
     return uv, tris, p, kind, hand
 
 
-def hemmed(c, lowest, kind, new, k, sleeve):
+def hemmed(c, lowest, kind, new, k, sleeve, whole):
     """The tunic's edge evened out: where it was cut from the trousers it hung over, it was left in tatters. Gives how high it
-    is whole all round, how low most of it hangs, and which triangles hang from the belt."""
+    is whole all round, how low most of it hangs, and which triangles hang from the belt. whole: one that is open by design, and
+    stays as it is."""
     trunk = (kind == 1) & (sleeve < .2) & (abs(c[:, 0]) < abs(new["HandL"][0]) - .02 * k)
     skirt = trunk & (c[:, 1] < new["Hips"][1] + .10 * k)
     way = ((np.arctan2(c[:, 0], -c[:, 2]) / (2 * np.pi) + .5) * 24).astype(int) % 24
     ends = np.array([np.percentile(c[skirt & (way == i), 1], 4) if (skirt & (way == i)).sum() > 8 else np.nan for i in range(24)])
     hem = np.nanpercentile(ends, 95) + .004 * k
     hang = np.nanmedian(ends)
-    kind[skirt & ((c[:, 1] < hem) | (lowest < hang))] = 2
+    if not whole:
+        kind[skirt & ((c[:, 1] < hem) | (lowest < hang))] = 2
     return hem, hang, trunk & (kind == 1) & (c[:, 1] < hang + .24 * k)
 
 
-def topped(c, kind, new, k):
+def halves(new, beast):
+    """Which half of the figure places on the legs are on: -1 its left, 1 its right. The Minou woman's left foot stands right on
+    the middle line."""
+    if not beast:
+        return lambda q: np.sign(q[..., 0])
+    at = [(new[n + "L"] + new[n + "R"])[:2] / 2 for n in ("Boot", "Shin", "Thigh")]
+    return lambda q: np.where(q[..., 0] < np.interp(q[..., 1], [a[1] for a in at], [a[0] for a in at]), -1., 1.)
+
+
+def topped(c, kind, new, k, side):
     """The same for the boots, by leg: how high each is whole all round, how high most of it goes, along the shin from the
     ankle, and the axis. What stands up above that goes with the trousers."""
     out = {}
     for s in "LR":
         at, way = new["Boot" + s], new["Shin" + s] - new["Boot" + s]
         way = way / np.linalg.norm(way)
-        mine = (kind == 3) & (np.sign(c[:, 0]) == np.sign(at[0]))
+        mine = (kind == 3) & (side == (-1 if s == "L" else 1))
         along, turn, _, _ = around(c, at, way, np.array([1., 0, 0]))
         mine &= along > .10 * k
         tops = np.array([np.percentile(along[i], 96) if (i := mine & (abs((turn - a + 180) % 360 - 180) < 12)).sum() > 4 else np.nan for a in range(-180, 180, 15)])
@@ -283,12 +299,12 @@ class Skin:
     def __init__(self, fit, p, w):
         a = fit.A
         self.p, self.painted, self.arm, self.own, self.w = p, fit.p, a.arm, a.w, w
-        self.like, self.ends = np.zeros(len(p)), {}
+        self.like, self.ends, self.sign = np.zeros(len(p)), {}, a.sign.astype(float)
         self.tris, self.corner, self.uvs = a.tris, a.corner, a.uvs
 
     def grown(self, ends):
         skin, flat = ends
-        for name in ("p", "painted", "arm", "own", "w", "like"):
+        for name in ("p", "painted", "arm", "own", "w", "like", "sign"):
             v = getattr(self, name)
             if len(v) <= skin[0].max(initial=-1) or len(v) == self.many:
                 setattr(self, name, under_neck.joined(v, skin))
@@ -301,8 +317,8 @@ class Skin:
         self.grown(ends)
 
 
-def pack(tris, corner, uvs, p, dense):
-    """A place on one square picture for every piece of the anatomy's own layout, all to one scale but the trousers, which are plain. dense: how much of its size each triangle gets."""
+def pack(tris, corner, uvs, p, dense, room=.012):
+    """A place on one square picture for every piece of the anatomy's own layout, all to one scale but the trousers, which are plain. dense: how much of its size each triangle gets. room: between pieces."""
     corner = np.unique(corner, return_inverse=True)
     ids, corner = corner[0], corner[1].reshape(-1, 3)
     n = len(ids)
@@ -329,12 +345,12 @@ def pack(tris, corner, uvs, p, dense):
         x = y = tall = 0
         at = {}
         for h, w, k in boxes:
-            h, w = h * scale + .012, w * scale + .012
+            h, w = h * scale + room, w * scale + room
             if x + w > 1:
                 x, y, tall = 0, y + tall, 0
             if x + w > 1 or y + h > 1:
                 return None
-            at[k] = x + .006, y + .006
+            at[k] = x + room / 2, y + room / 2
             x, tall = x + w, max(tall, h)
         return at
     lo, hi = .01, 5.
@@ -357,7 +373,7 @@ def assemble(body, fit, new):
     guv, gt, gp, kind, hand = parts(body)
     _, joints, weights, _, bones, _ = pm.load(A / (body + "_gear.glb"))
     names = an.names + ["Roll%d%s" % (i, s) for s in "LR" for i in (1, 2)]
-    names += [b for b in bones if b.startswith(("Index", "Middle", "Ring", "Little", "Thumb"))]
+    names += [b for b in bones if b.startswith(("Index", "Middle", "Ring", "Little", "Thumb", "Tail"))]
     gw = np.stack([(weights * (joints == bones.index(b))).sum(1) for b in names], 1)
     gone = cv2.imread(str(A / "faces" / (body + "_gear_cut.png")), 0)
     ij = (guv[gt].mean(1) * WIDE).astype(int).clip(0, WIDE - 1)
@@ -366,25 +382,68 @@ def assemble(body, fit, new):
     shin = (kind == 3) & there & (c[:, 1] < new["ShinL"][1] + .12 * k)
     boots = np.percentile(gp[gt[shin]][..., 1], 97) if shin.any() else None
     sleeve = sum(gw[:, names.index(b + s)] for s in "LR" for b in ("Arm", "Elbow", "Roll1", "Roll2", "Hand"))[gt].mean(1)
-    hem, hang, skirt = hemmed(c, gp[gt][..., 1].min(1), kind, new, k, sleeve)
-    shafts = topped(c, kind, new, k) if boots is not None else {}
+    # The Minou woman's skirt is open in front and behind, and hangs in points. A tail goes with the tunic, but is none of it.
+    of_tail = sum([gw[:, i] for i, n in enumerate(names) if n.startswith("Tail")], np.zeros(len(gw)))[gt].mean(1) > .02
+    hem, hang, skirt = hemmed(c, gp[gt][..., 1].min(1), kind, new, k, np.where(of_tail, 1, sleeve), body == "fen_f")
+    half = halves(new, body in BEASTS)
+    # The boots and cuffs of the slim ones reach over the middle line. So a piece of theirs belongs to the leg it hangs on.
+    lean = sum(gw[:, names.index(b + "R")] - gw[:, names.index(b + "L")] for b in ("Thigh", "Shin", "Boot"))
+    side_v = np.where(lean < 0, -1., 1.) if body in BEASTS else half(gp)
+    side_t = np.where(lean[gt].mean(1) < 0, -1., 1.) if body in BEASTS else half(c)
+    shafts = topped(c, kind, new, k, side_t) if boots is not None else {}
     # The anatomy in the figure's own stance.
     trunk = there & (kind == 1) & (abs(c[:, 0]) < abs(new["ArmL"][0]) * .8)
-    x, z, low, tip = chin(body)
+    beast = body in BEASTS
+    if beast:
+        # Their heads are nothing like the painted ones: the neck stands where theirs does, and the shoulders where the bones are.
+        heads = under_beast.Heads(body, k)
+        x, z = heads.x, heads.z
+        y = np.linspace(P.at["chin"] - .01 * k, P.at["pit"] + .02 * k, 9)
+        low = P.at["chin"] + (new["ArmL"][1] + new["ArmR"][1]) / 2 - P.at["shoulder"]
+        side = P.fig.side
+        tip = -(side[P.marks["chin"] - 26:P.marks["chin"] - 6, 1].max() - P.back0) * P.metre + z - np.median(P.side(y, True) + P.side(y, False)) / 2
+        if body in BAREFOOT:
+            # The left foot of the Frosk man turns on a bone 12 cm in front of his ankle. The leg goes to where the foot is.
+            low_ = there & (c[:, 1] < new["ShinL"][1] * .70)
+            stand = under_beast.ankles([thick(gp, gt[low_ & (side_t == s)], 12) for s in (-1, 1)], new, k, P.at["ankle"] + .03 * k)
+            fit.rest = {**fit.rest, **stand}
+    else:
+        x, z, low, tip = chin(body)
     p = fit.settle(thick(gp, gt[trunk], 6), low, tip)
     S, E, W = fit.to
     w = forearms(an.w, names, np.where(fit.along < 1, (fit.along - 1) * np.linalg.norm(E - S) / np.linalg.norm(W - E), fit.along - 1))
     skin = Skin(fit, p, w)
-    palms = under_hands.hands(skin, new, (gp, gt, guv, gw), hand, around, k)
-    heads = under_neck.Heads(body, low, x, z, k)
+    stood = p.copy()
+    # The Frosk's hands were made to end in a ragged sleeve, which goes a little past the wrist.
+    palms = under_hands.hands(skin, new, (gp, gt, guv, gw), hand, around, k, steps=(.016, .046) if beast and body in BAREFOOT else (-.016, .034))
+    if beast:
+        legs_ = lambda skin: (skin.arm < .3) & (skin.p[:, 1] < new["ShinL"][1] + .05 * k)
+        if body in BAREFOOT:
+            # What is below the cuffs of the trousers is all their own.
+            palms += under_hands.hands(skin, {**new, **stand}, (gp, gt, guv, gw), there & (c[:, 1] < new["ShinL"][1] * .70), around, k, "Boot", "Shin", (-.10, -.03), legs_, side_t)
+        else:
+            *foot, claws, feet = under_beast.paws(body, fit, new, [thick(gp, gt[(kind == 3) & there & (side_t == s)], 8) for s in (-1, 1)], names)
+            palms += [dict(q, palm=q["palm"] & False) for q in under_hands.hands(skin, new, foot, np.ones(len(foot[1]), bool), around, k, "Boot", "Shin", (-.055, -.05), legs_, feet)]
+            # The tail, from just above the cleft of the seat.
+            y = {"fen_m": 1.035, "fen_f": .985}[body]
+            q = thick(p, an.tris[(an.arm < .2)[an.tris].all(1)], 8)
+            seat = q[(abs(q[:, 0]) < .02 * k) & (abs(q[:, 1] - y) < .012 * k), 2].max()
+            tail_ = under_beast.tail((gp, gt, guv, gw), of_tail & there & (sum(gw[:, i] for i, n in enumerate(names) if n.startswith("Tail"))[gt].mean(1) > .3), (np.array([0, y, seat - .030 * k]), np.array([0, -.18, 1.])), k, around, names)
+            tail_["painted"] = tail_["p"]
+            palms.append(tail_)
+    else:
+        heads = under_neck.Heads(body, low, x, z, k)
+    # How far a shin was led to its foot: the trousers go along.
+    led = cKDTree(fit.p), (skin.p[:len(stood)] - stood) * (an.arm < .3)[:, None]
     skin.many = len(skin.p)
-    p, tris, corner, w, rings, seam, line, ends = under_neck.join(skin.p, skin.tris, skin.corner, len(skin.uvs), skin.w, names.index("Head"), names.index("Chest"), skin.arm, heads, float(fit.up(P.at["pit"])), k)
+    p, tris, corner, w, rings, seam, line, ends = under_neck.join(skin.p, skin.tris, skin.corner, len(skin.uvs), skin.w, names.index("Head"), names.index("Chest"), skin.arm, heads, heads.pit if beast else float(fit.up(P.at["pit"])), k)
     skin.grown(ends)
     painted, arm, own, sheet = skin.painted, skin.arm, skin.own, skin.uvs
     # The linen, cut in the painted stance and moved with the skin.
     tailor = under_cloth.Tailor(fit)
     back = lambda h: np.interp(h, fit.up(np.linspace(0, 1, 2000) * P.tall), np.linspace(0, 1, 2000) * P.tall)
-    cuff = back(new["ShinL"][1] * (.52 if body in BAREFOOT else .28))
+    # The Frosk's end where those of the clothed figure do.
+    cuff = back(new["ShinL"][1] * (.74 if body in BAREFOOT and beast else .52 if body in BAREFOOT else .28))
     pieces = [(1, tailor.shorts())]
     hose, lower, loops = tailor.trousers(cuff, None if boots is None else back(boots + .040 * k))
     pieces.append((2, hose))
@@ -408,7 +467,11 @@ def assemble(body, fit, new):
     V, S, T, C, U, W, L = [p, ring_p], [painted, ring_s], [tris[show], ring_t], [corner[show], ring_c + len(sheet)], [sheet, ring_uv], [w, ring_w], [np.zeros(show.sum(), int), np.zeros(len(ring_t), int)]
     at, first = n + len(ring_p), len(sheet) + len(ring_uv)
     palm = [np.zeros(len(t), bool) for t in T]
-    for q in palms:
+    # What each of these is: 0 the body, 1 a hand, 2 a foot, 3 a tail, by triangle and by corner. down: how far down a tail.
+    of_, part_, down = [np.zeros(len(t), int) for t in T], [], []
+    for i, q in enumerate(palms):
+        kind_ = 1 if i < 2 else 2 if i < 4 else 3
+        of_.append(np.full(len(q["t"]), kind_)), part_.append(np.full(len(q["p"]), kind_)), down.append(q.get("along", np.zeros(len(q["p"]))))
         V.append(q["p"]), S.append(q["painted"]), T.append(np.where(q["t"] < q["base"], q["t"], q["t"] - q["base"] + at)), C.append(q["c"] + first)
         U.append(q["flat"]), W.append(q["w"]), L.append(np.zeros(len(q["t"]), int)), palm.append(q["palm"])
         at, first = at + len(q["p"]), first + len(q["flat"])
@@ -422,18 +485,22 @@ def assemble(body, fit, new):
     for layer, (q, t, c_, flat) in pieces:
         if layer == 2:
             legs_at, legs_t = at, sum(map(len, T))
-        V.append(fit.settled(q, np.where(q[:, 0] < 0, -1., 1.))), S.append(q), T.append(t + at), C.append(c_ + first), U.append(flat)
-        W.append(under_cloth.held(q, painted[used], skin_w[used], t, w[used], k)), L.append(np.full(len(t), layer))
+        at_ = fit.settled(q, np.where(q[:, 0] < 0, -1., 1.))
+        if layer == 2 and beast:
+            at_ = at_ + led[1][led[0].query(q, k=8)[1]].mean(1)
+        V.append(at_), S.append(q), T.append(t + at), C.append(c_ + first), U.append(flat)
+        apart = (lambda x: x + np.outer(np.sign(x[:, 0]) * .30 * smooth(P.at["crotch"] - .01 * k, P.at["crotch"] - .06 * k, x[:, 1]), [1, 0, 0])) if beast else (lambda x: x)
+        W.append(under_cloth.held(apart(q), apart(painted)[used], skin_w[used], t, w[used], k)), L.append(np.full(len(t), layer))
         at, first = at + len(q), first + len(flat)
     # Into the boots: made on the figure itself, where those are, and hung on their bones.
     of_boot = np.unique(gt[(kind == 3) & there])
     q, on, hose_w = (x[-1 - body.endswith("_f")] for x in (V, S, W))
     for s, loop in zip("LR", loops):
-        own_s = np.sign(q[loop, 0].mean())
-        s = "L" if np.sign(new["ShinL"][0]) == own_s else "R"
-        mine = of_boot[np.sign(gp[of_boot, 0]) == own_s]
+        own_s = half(q[loop].mean(0))
+        s = "L" if half(new["ShinL"]) == own_s else "R"
+        mine = of_boot[side_v[of_boot] == own_s]
         way = new["Boot" + s] - new["Shin" + s]
-        rows = under_cloth.tucked(loop, q, new["Boot" + s], boots, way / np.linalg.norm(way), gp[mine], k)
+        rows = under_cloth.tucked(loop, q, new["Boot" + s], boots, way / np.linalg.norm(way), thick(gp, gt[(kind == 3) & there & (side_t == own_s)], 8) if beast else gp[mine], k)
         many_, wide = len(rows), len(loop)
         grid = np.vstack([loop + legs_at, at + np.arange(many_ * wide).reshape(many_, wide)])
         grid = np.hstack([grid, grid[:, :1]])
@@ -451,16 +518,22 @@ def assemble(body, fit, new):
         W.append(mine_w * (1 - hung) + gw[mine][near].mean(1) * hung)
         at, first = at + len(pts), first + len(flat)
     # A clean edge where the boots and the tunic are torn, of their own cloth.
-    leg_ = thick(p, tris[((skin.arm < .3) & (p[:, 1] < new["ThighL"][1]))[tris].all(1)], 20)
+    own_leg = skin.sign if beast else half(skin.p)
+    of_leg_ = tris[((skin.arm < .3) & (p[:, 1] < new["ThighL"][1]))[tris].all(1)]
+    leg_ = thick(p, of_leg_, 20)
+    leg_side = np.repeat(np.sign(skin.sign[of_leg_].mean(1)), 20) if beast else half(leg_)
     if shafts:                        # And the ends of the trousers.
         between = lambda x: np.concatenate([x * (1 - u) + np.roll(x, -1, 1) * u for u in np.linspace(0, 1, 5)], 1)
         ends_ = [between(x.reshape(5, -1, 3)) for x in V[-2:]]
-        leg_ = np.concatenate([leg_, *[(x[:-1] * (1 - u) + x[1:] * u).reshape(-1, 3) for x in ends_ for u in np.linspace(0, 1, 5)]])
+        more = [(x[:-1] * (1 - u) + x[1:] * u).reshape(-1, 3) for x in ends_ for u in np.linspace(0, 1, 5)]
+        leg_side = np.concatenate([leg_side, *[np.full(len(x), own) if beast else half(x) for x, own in zip(more, np.repeat([half(q[loop].mean(0)) for loop in loops], 5))]])
+        leg_ = np.concatenate([leg_, *more])
     linen_ = np.concatenate([thick(x, t - t.min(), 12) for x, t in ((V[len(palms) + 2], T[len(palms) + 2]), (q, hose[1] + 0))])
-    trims = [(5, gt[m], under_cloth.edged(thick(gp, gt[m], 30), low_, axis, np.array([1., 0, 0]), most, whole - .020 * k, k, ((-.022, .012), (.000, .009), (-.003, .003)), leg_[np.sign(leg_[:, 0]) == np.sign(low_[0])]), low_ + axis * most)
-             for whole, most, low_, axis, m in shafts.values()]
+    trims = [(5, gt[m], under_cloth.edged(thick(gp, gt[m], 30), low_, axis, np.array([1., 0, 0]), most, whole - .020 * k, k, ((-.022, .012), (.000, .009), (-.003, .003)), leg_[leg_side == (-1 if s == "L" else 1)]), low_ + axis * most)
+             for s, (whole, most, low_, axis, m) in shafts.items()]
     middle = np.r_[0, 0, np.median(gp[gt[skirt]][..., 2])]
-    trims.append((6, gt[skirt], under_cloth.edged(thick(gp, gt[skirt], 30), middle, np.array([0, -1., 0]), np.array([1., 0, 0]), -hang, -hang - .19 * k, k, ((-.018, .010), (-.001, .007), (.003, .001)), linen_, 16, max(hem - hang + .020 * k, .050 * k), .15 if hang < new["Hips"][1] + .05 * k else .09), middle + [0, hang, 0]))
+    if body != "fen_f":
+        trims.append((6, gt[skirt], under_cloth.edged(thick(gp, gt[skirt], 30), middle, np.array([0, -1., 0]), np.array([1., 0, 0]), -hang, -hang - .19 * k, k, ((-.018, .010), (-.001, .007), (.003, .001)), linen_, 16, max(hem - hang + .020 * k, .050 * k), .15 if hang < new["Hips"][1] + .05 * k else .09), middle + [0, hang, 0]))
     worn = {}
     im = cv2.imread(str(A / (body + "_gear_color.jpg")))[..., ::-1]
     for layer, theirs, rows, centre in trims:
@@ -471,7 +544,7 @@ def assemble(body, fit, new):
         hung = gw[own_v][near].mean(1)
         if layer == 5:
             # Its upper edge goes with the leg in it, and the lower with the boot, or a knee would come through as it bends.
-            of_leg = np.nonzero((skin.arm < .3) & (np.sign(skin.p[:, 0]) == np.sign(centre[0])) & (skin.p[:, 1] < new["ThighL"][1]))[0]
+            of_leg = np.nonzero((skin.arm < .3) & (own_leg == half(centre)) & (skin.p[:, 1] < new["ThighL"][1]))[0]
             legs_w = w[of_leg][cKDTree(p[of_leg]).query(pts, k=6)[1]].mean(1)
             share = np.repeat([0, 0, 0, .05, .2, .4, .6, .8, 1, 1], rows.shape[1])[:, None]
             hung = legs_w * (1 - share) + hung * share
@@ -487,13 +560,16 @@ def assemble(body, fit, new):
     worn = {n: [np.concatenate(x) for x in zip(*v)] for n, v in worn.items()}
     p, spots, tris, corner, uvs, w, layer = [np.concatenate(v) for v in (V, S, T, C, U, W, L)]
     palm = np.r_[np.concatenate(palm), np.zeros(len(tris) - sum(map(len, palm)), bool)]
-    like = np.r_[skin.like, np.zeros(len(ring_p)), np.ones(many - n - len(ring_p)), np.zeros(len(p) - many)]
+    part_, down = [np.r_[np.zeros(n + len(ring_p)), np.concatenate(v), np.zeros(len(p) - many)] for v in (part_, down)]
+    of_ = np.r_[np.concatenate(of_), np.zeros(len(tris) - sum(map(len, of_)), int)]
+    # The heads of a Frosk or a Minou have no sheen, nor has any of their body.
+    like = np.r_[skin.like, np.zeros(len(ring_p)), np.ones(many - n - len(ring_p)), np.zeros(len(p) - many)] * (not beast)
     # Corners in one place move as one, or a seam would open there as a limb bends.
     _, one, many_of = np.unique(np.round(p, 5), axis=0, return_inverse=True, return_counts=True)
     whole = np.zeros((len(many_of), w.shape[1]))
     np.add.at(whole, one.reshape(-1), w / np.maximum(w.sum(1, keepdims=True), 1e-9))
     w = (whole / many_of[:, None])[one.reshape(-1)]
-    arm = np.r_[arm, np.zeros(len(ring_p)), np.ones(many - n - len(ring_p)), np.zeros(len(p) - many)]
+    arm = np.r_[arm, np.zeros(len(p) - n)] + (part_ == 1)
     # Which garments cover each triangle: near an edge two do, and it shows when either is off.
     cloth = (kind > 0) & there
     trees = [cKDTree(thick(gp, gt[cloth & (kind == g)], 10)) if (cloth & (kind == g)).any() else cKDTree([[0, 99, 0]]) for g in (1, 2, 3)]
@@ -503,20 +579,28 @@ def assemble(body, fit, new):
     for g in range(3):
         bits |= np.where(far[:, g] < far.min(1) + .045 * k, 1 << g, 0)
     bits = np.where(arm[tris].mean(1) > .3, 1, bits)            # An arm is the shirt's, wherever it hangs.
-    bits = np.where(layer == 3, 1, bits)
+    bits = np.where((layer == 3) | (of_ == 3), 1, bits)
     # Legs show with the trousers off, but not inside a boot (6: both have to be off), and feet with the boots off.
     in_boot = np.zeros(len(tris), bool)
-    for _, most, low_, axis, _ in shafts.values():
-        in_boot |= (np.sign(mid[:, 0]) == np.sign(low_[0])) & ((mid - low_) @ axis < most - .018 * k)
-    legs = (layer == 0) & (arm[tris].mean(1) < .3) & (mid[:, 1] < new["ThighL"][1] - .04 * k)
+    # The two of a pair are told apart by the leg, where they stand close.
+    if beast:
+        lean = sum(w[:, names.index(b + "R")] - w[:, names.index(b + "L")] for b in ("Thigh", "Shin", "Boot"))
+        near_leg = np.where(lean[tris].mean(1) < 0, -1., 1.)
+    else:
+        near_leg = half(mid)
+    for s, (_, most, low_, axis, _) in shafts.items():
+        in_boot |= (near_leg == (-1 if s == "L" else 1)) & ((mid - low_) @ axis < most - .018 * k)
+    legs = (layer == 0) & (of_ != 3) & (arm[tris].mean(1) < .3) & (mid[:, 1] < new["ThighL"][1] - .04 * k)
     bits = np.where(legs, np.where(spots[tris].mean(1)[:, 1] < cuff + .035 * k, 4, np.where(in_boot, 6, 2)), bits)
     # Trousers go down into the boots, and up under the tunic.
     long = np.zeros(len(tris), bool)
     long[legs_t:legs_t + len(lower)] = lower
-    over = mid[:, 1] > hang + .014 * k
+    # Behind an open skirt all of it can be seen, up to the sash.
+    over = mid[:, 1] > (new["Hips"][1] + .10 * k if body == "fen_f" else hang + .014 * k)
     bits = np.where((layer == 0) & ~legs & (arm[tris].mean(1) < .3), 1, np.where((layer == 1), np.where(over, 3, 2), bits))
     bits = np.where(layer == 2, np.where(long, 4, np.where(over, 1, 2)), np.where(layer == 4, 2, np.where(layer == 5, 4, np.where(layer == 6, 1, bits))))
-    uv = pack(tris, corner, uvs, p, np.where((layer == 2) | (layer == 4), .55, 1.0))
+    # Hands, paws and a tail come in very many small pieces.
+    uv = pack(tris, corner, uvs, p, np.where((layer == 2) | (layer == 4), .42 if beast else .55, 1.0), .0065 if beast else .012)
     normal, drawn = np.zeros_like(p), np.zeros_like(p)
     for g in range(7):
         if (layer == g).any():
@@ -542,13 +626,16 @@ def assemble(body, fit, new):
     # Along the line the skin is lit as if it went on, and not as where it turns in.
     a_, b_ = seam["row"]
     normal[n + a_:n + b_] = seam["lit"]
-    own_tones = tones(body, heads, line, seam["reach"])
-    paint(body, fit, tailor, heads, line, own_tones, skin.ends, seen, spots, drawn, tris, uv, np.where(layer == 4, 2, layer), arm, new, palm, uvs[corner], worn)
+    if beast:
+        light = under_hide.paint(body, fit, tailor, heads, line, p, spots, normal, drawn, tris, uv, np.where(layer == 4, 2, layer), arm, part_, down, new, worn, seam, claws if beast and body not in BAREFOOT else ())
+    else:
+        own_tones = tones(body, heads, line, seam["reach"])
+        paint(body, fit, tailor, heads, line, own_tones, skin.ends, seen, spots, drawn, tris, uv, np.where(layer == 4, 2, layer), arm, new, palm, uvs[corner], worn)
     flag = np.repeat(np.stack([bits / 8, np.array([0, 1, 2, 0, 3, 4, 5])[layer] / 8], 1), 3, 0)
     # For the shader to give it the colour of the one face that is worn: which way round, and how much. And the sheen of the
     # hands, near them.
     turn, share = near_line(seen, heads, line)
-    share = share * (arm < .3) * np.isin(np.arange(len(p)), tris[layer == 0])
+    share = share * (arm < .3) * (part_ == 0) * np.isin(np.arange(len(p)), tris[layer == 0])
     # Under a cloak it draws in: how much, in the rest of the eighth.
     bare = np.isin(np.arange(len(p)), tris[(layer == 0) | (layer == 3)])
     in_ = np.zeros(len(p))
@@ -574,7 +661,8 @@ def assemble(body, fit, new):
     write(OUT / (body + ".glb"), p, tris, uv, normal, w, names, {b: new[b] for b in names}, flag, around_)
     OUT.mkdir(exist_ok=True)
     r = lambda v: np.round(v, 4).tolist()
-    (OUT / (body + ".json")).write_text(json.dumps({"x": r(seam["x"]), "z": r(seam["z"]), "size": r(k), "line": r(seam["line"]), "reach": r(seam["reach"]), "hold": r(seam["hold"]), "normal": r(seam["normal"].ravel()), "tones": [r(q[::3].ravel()) for q in beside(own_tones, np.array(SKIN[body]))], "meets": [r(q[::3].ravel()) for q in own_tones]}, separators=(",", ":")) + "\n")
+    (OUT / (body + ".json")).write_text(json.dumps({"x": r(seam["x"]), "z": r(seam["z"]), "size": r(k), "line": r(seam["line"]), "reach": r(seam["reach"]), "hold": r(seam["hold"]), "normal": r(seam["normal"].ravel()),
+                                                    **({"ease": r(heads.ease), "tones": [r(np.repeat(q, 3)) for q in light]} if beast else {"tones": [r(q[::3].ravel()) for q in beside(own_tones, np.array(SKIN[body]))], "meets": [r(q[::3].ravel()) for q in own_tones]})}, separators=(",", ":")) + "\n")
     marks = np.zeros((WIDE, WIDE), np.uint8)
     marks[ij[:, 1], ij[:, 0]] = np.where(hand, 1, kind) * 60          # The bare body has these hands itself.
     # A dot a little wide of its mark still counts.
@@ -805,6 +893,39 @@ def near_line(p, heads, line):
     return turn, smooth(-.085 * k, -.004 * k, p[:, 1] - y) * smooth(.17 * k, .10 * k, far)
 
 
+def dressed(P, k, here, y, way, lay, skin, cloth, worn):
+    """The skin (lay 0) and what is worn on it, each in its own places on the picture."""
+    # Trousers are kept in grey, half as light as they are, and dyed in the game.
+    r = np.random.default_rng(3)
+    noise = lambda s: (lambda a: a / a.std())(ndimage.gaussian_filter(r.normal(0, 1, (SIZE, SIZE)), s, mode="wrap"))
+    grey = cloth.mean(-1)
+    above = smooth(P.at["hem"] - .01 * k, P.at["hem"] + .05 * k, y)
+    fold = grey / max(np.median(grey[lay == 1]), 1) - 1
+    knee = np.exp(-((y - P.at["knee"]) / (.06 * k)) ** 2) * smooth(.3, -.6, -way[..., 2])
+    ankle = np.exp(-((y - P.at["ankle"] - .05 * k) / (.05 * k)) ** 2)
+    turn_ = np.arctan2(way[..., 0], -way[..., 2])
+    crease = np.sin(y / k * 150 + 1.6 * np.sin(turn_ * 1.5 + 1)) * (knee * .8 + ankle * .35)
+    wool = 122 * (1 + .55 * fold * above + .06 * crease + .035 * noise(1) + .03 * noise(10))
+    out = np.where((lay == 0)[..., None], skin, np.where((lay == 2)[..., None], wool[..., None], cloth))
+    # An edge is of the cloth it goes round, as that is painted, for the same dye.
+    for n, (q, dots) in worn.items():
+        i = lay == n
+        far, near = cKDTree(q).query(here[i], k=12)
+        share = 1 / np.maximum(far, .002 * k) ** 2
+        out[i] = (dots[near] * (share / share.sum(1, keepdims=True))[..., None]).sum(1)
+    return out
+
+
+def raised(body, out, much):
+    """The relief of a picture. much: how far out what is lighter stands."""
+    high = ndimage.gaussian_filter(out.mean(-1), 1.6) - ndimage.gaussian_filter(out.mean(-1), 14)
+    high = high * much
+    gx, gy = cv2.Sobel(high, cv2.CV_64F, 1, 0) / 2, cv2.Sobel(high, cv2.CV_64F, 0, 1) / 2
+    v = np.stack([-gx, gy, np.ones_like(gx)], -1)
+    v /= np.linalg.norm(v, axis=-1, keepdims=True)
+    cv2.imwrite(str(OUT / (body + "_relief.jpg")), ((v * .5 + .5) * 255)[..., ::-1].astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 88])
+
+
 def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris, uv, layer, arm, rest, palm, own_uv, worn):
     """The paintings laid on from the front and the back, and from the side where those only graze: skin in the figure's own
     colour and linen as it is."""
@@ -910,36 +1031,13 @@ def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris
         past = (d @ axis / np.linalg.norm(axis) - np.linalg.norm(axis) - ends[s]) * side * palm
         share = (smooth(.001 * k, .016 * k, past) * palm * side)[..., None]
         skin = skin * (1 - share) + theirs * share
-    # Trousers are kept in grey, half as light as they are, and dyed in the game.
-    r = np.random.default_rng(3)
-    noise = lambda s: (lambda a: a / a.std())(ndimage.gaussian_filter(r.normal(0, 1, (SIZE, SIZE)), s, mode="wrap"))
-    grey = cloth.mean(-1)
-    above = smooth(P.at["hem"] - .01 * k, P.at["hem"] + .05 * k, y)
-    fold = grey / max(np.median(grey[lay == 1]), 1) - 1
-    knee = np.exp(-((y - P.at["knee"]) / (.06 * k)) ** 2) * smooth(.3, -.6, -way[..., 2])
-    ankle = np.exp(-((y - P.at["ankle"] - .05 * k) / (.05 * k)) ** 2)
-    turn_ = np.arctan2(way[..., 0], -way[..., 2])
-    crease = np.sin(y / k * 150 + 1.6 * np.sin(turn_ * 1.5 + 1)) * (knee * .8 + ankle * .35)
-    wool = 122 * (1 + .55 * fold * above + .06 * crease + .035 * noise(1) + .03 * noise(10))
-    out = np.where((lay == 0)[..., None], skin, np.where((lay == 2)[..., None], wool[..., None], cloth))
-    # An edge is of the cloth it goes round, as that is painted, for the same dye.
-    for n, (q, dots) in worn.items():
-        i = lay == n
-        far, near = cKDTree(q).query(here[i], k=12)
-        share = 1 / np.maximum(far, .002 * k) ** 2
-        out[i] = (dots[near] * (share / share.sum(1, keepdims=True))[..., None]).sum(1)
+    out = dressed(P, k, here, y, way, lay, skin, cloth, worn)
     OUT.mkdir(exist_ok=True)
     cv2.imwrite(str(OUT / (body + "_color.jpg")), out.clip(0, 255)[..., ::-1].astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
     seen = np.zeros((SIZE, SIZE, 3), np.uint8)
     seen[..., 1] = 255 * (lay == 0)
     cv2.imwrite(str(OUT / (body + "_look.png")), seen, [cv2.IMWRITE_PNG_COMPRESSION, 9])
-    # What is painted lighter stands out a little.
-    high = ndimage.gaussian_filter(out.mean(-1), 1.6) - ndimage.gaussian_filter(out.mean(-1), 14)
-    high = high * np.where(lay == 0, .012, .018)
-    gx, gy = cv2.Sobel(high, cv2.CV_64F, 1, 0) / 2, cv2.Sobel(high, cv2.CV_64F, 0, 1) / 2
-    v = np.stack([-gx, gy, np.ones_like(gx)], -1)
-    v /= np.linalg.norm(v, axis=-1, keepdims=True)
-    cv2.imwrite(str(OUT / (body + "_relief.jpg")), ((v * .5 + .5) * 255)[..., ::-1].astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 88])
+    raised(body, out, np.where(lay == 0, .012, .018))
 
 
 def write(path, p, tris, uv, n, w, names, rest, flag, colour):
@@ -989,4 +1087,5 @@ def write(path, p, tris, uv, n, w, names, rest, flag, colour):
 if __name__ == "__main__":
     cache, *who = sys.argv[1:]
     with ProcessPoolExecutor(4) as pool:
-        list(pool.map(make, [cache] * len(who or SKIN), who or SKIN))
+        who = who or [*SKIN, *BEASTS]
+        list(pool.map(make, [cache] * len(who), who))

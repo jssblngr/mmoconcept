@@ -87,21 +87,27 @@ def zipped(la, ta):
     return out
 
 
-def hands(skin, new, gear, hand, around, k):
-    """Cuts the arms of the skin. Gives for each side the corners that are new, their triangles (corners of the skin first), the
+def hands(skin, new, gear, hand, around, k, joint="Hand", after="Elbow", steps=(-.016, .034), of=None, side=None):
+    """Cuts the arms of the skin, or the legs for feet. gear: a skin with hands on it, and hand: which of its triangles those are.
+    side: which half each of its triangles is of (-1 left), if that isn't plain. joint: the bone they turn on, and after: the one before it. steps: where along the arm from there they may be cut. of: which
+    of the skin's corners are such a limb, if not the arms. Gives for each side the corners that are new, their triangles (corners of the skin first), the
     same laid flat (a hand as in the figure's own picture), weights by the figure's bones, and which triangles are the hand's."""
     gp, gt, guv, gw = gear
+    steps_ = steps
+    side = np.where(gp[gt].mean(1)[:, 0] < 0, -1, 1) if side is None else side
     out = []
+    of = of or (lambda skin: skin.arm > .5)
     for s in "LR":
-        at, axis = new["Hand" + s], new["Hand" + s] - new["Elbow" + s]
+        at, axis = new[joint + s], new[joint + s] - new[after + s]
         axis = axis / np.linalg.norm(axis)
+        half = -1 if s == "L" else 1
         round_ = lambda q: around(q, at, axis, np.array([0, 0, 1.]))
         r = np.random.default_rng(0).dirichlet((1, 1, 1), 20)
         cloud = lambda t: np.einsum("kc,tcu->tku", r, gp[t]).reshape(-1, 3)
-        mine = hand & (np.sign(gp[gt].mean(1)[:, 0]) == np.sign(at[0]))
+        mine = hand & (side == half)
         # Its narrowest place, and from there on how far up it still goes, every way round. It is cut where it is whole.
         along, turn, reach, _ = round_(cloud(gt[mine]))
-        steps = np.arange(-.016, .034, .004) * k
+        steps = np.arange(*steps_, .004) * k
         wide = [np.median(reach[i]) if (i := abs(along - x) < .004 * k).sum() > 40 else 9 for x in steps]
         cut = steps[int(np.argmin(wide))]
         mine &= round_(gp[gt].mean(1))[0] >= cut
@@ -125,12 +131,19 @@ def hands(skin, new, gear, hand, around, k):
         # The arm ends a little above, on its way to being as wide as the hand.
         start = end - .040 * k
         a_, turn_, reach_, out_ = round_(skin.p)
-        limb = (skin.arm > .5) & (np.sign(skin.p[:, 0]) == np.sign(at[0])) & (a_ > -.25 * k)
+        limb = of(skin) & (skin.sign * half > 0) & (a_ > -.25 * k)
+        if joint != "Hand":
+            # A shin may stand a little beside the foot: it is led there from the knee on.
+            near = limb & (abs(a_ - start) < .020 * k)
+            off = q[edge].mean(0) - axis * .040 * k - (skin.p[near].min(0) + skin.p[near].max(0)) / 2
+            off -= axis * (off @ axis)
+            skin.p = skin.p + np.outer(smooth(start - .32 * k, start, a_) * limb, off)
+            a_, turn_, reach_, out_ = round_(skin.p)
         i = limb & (abs(a_ - start) < .012 * k)
         table = lambda a, v, wide=14: np.array([np.median(v[j]) if (j := abs((a - x + 180) % 360 - 180) < wide).any() else np.nan for x in np.arange(MANY) * 360 / MANY - 180])
         own, goal = [ndimage.gaussian_filter1d(np.interp(np.arange(MANY), np.nonzero(np.isfinite(v))[0], v[np.isfinite(v)], period=MANY), 1, mode="wrap") for v in (table(turn_[i], reach_[i]), table(ta, reach[edge]))]
         read = lambda v, a: np.interp(a, np.arange(MANY) * 360 / MANY - 180, v, period=360)
-        shift = (read(goal, turn_) - read(own, turn_)) * .55 * smooth(start - .10 * k, start, a_) * limb
+        shift = (read(goal, turn_) - read(own, turn_)) * (.55 if joint == "Hand" else .9) * smooth(start - (.10 if joint == "Hand" else .18) * k, start, a_) * limb
         skin.p = skin.p + out_ / np.maximum(reach_, 1e-6)[:, None] * shift[:, None]
         before = len(skin.p)
         a_ = round_(skin.p)[0]
@@ -178,11 +191,11 @@ def hands(skin, new, gear, hand, around, k):
         flat_ids = np.unique(c)
         c = np.searchsorted(flat_ids, c)
         # Where the rings between are on the paintings: straight on from the arm.
-        near = np.nonzero((skin.arm > .5) & (np.sign(skin.p[:, 0]) == np.sign(at[0])) & (abs(round_(skin.p)[0] - start) < .06 * k))[0]
+        near = np.nonzero(of(skin) & (skin.sign * half > 0) & (abs(round_(skin.p)[0] - start) < .06 * k))[0]
         on, *_ = np.linalg.lstsq(np.c_[skin.p[near], np.ones(len(near))], skin.painted[near], rcond=None)
-        skin.ends[s] = end
+        skin.ends[s if joint == "Hand" else joint + s] = end
         a_ = round_(skin.p)[0]
-        limb = (skin.arm > .5) & (np.sign(skin.p[:, 0]) == np.sign(at[0])) & (a_ > -.25 * k)
+        limb = of(skin) & (skin.sign * half > 0) & (a_ > -.25 * k)
         skin.like = np.where(limb, smooth(end - .060 * k, end - .010 * k, a_), skin.like)
         hand_t = len(t)
         out.append(dict(p=P, w=W, t=np.concatenate([T[0], strip_t]), c=np.concatenate([c, strip_c + len(flat_ids)]),

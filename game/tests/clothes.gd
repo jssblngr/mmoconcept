@@ -95,6 +95,37 @@ func torn(piece: MeshInstance3D) -> int:
 				break
 	return out
 
+# Triangles below the knees that hang on both legs. They would be stretched between them at a run. A tunic may.
+func between_legs(piece: MeshInstance3D,rig: Skeleton3D) -> int:
+	var arrays := piece.mesh.surface_get_arrays(0)
+	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var flags: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV2]
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var each := bones.size()/at.size()
+	var knee: float = rig.get_bone_global_rest(rig.find_bone("ShinL")).origin.y*1.1
+	var side := {}
+	for bind in piece.skin.get_bind_count():
+		var name := String(piece.skin.get_bind_name(bind))
+		name = name if name else rig.get_bone_name(piece.skin.get_bind_bone(bind))
+		if name.left(-1) in ["Thigh","Shin","Boot"]:
+			side[bind] = 1.0 if name.ends_with("R") else -1.0
+	var out := 0
+	for n in range(0,index.size(),3):
+		var low := 1.0
+		var high := -1.0
+		for i in 3:
+			var c := index[n+i]
+			var held := 0.0
+			for k in each:
+				held += weights[c*each+k]*side.get(bones[c*each+k],0.0)
+			low = minf(low,held)
+			high = maxf(high,held)
+		if at[index[n]].y<knee and high-low>.5 and floori(flags[index[n]].y*8.0+.1)!=5:
+			out += 1
+	return out
+
 # How far below the line where it meets the neck any drawn corner of a face is, and how far off the neck it ends there.
 func off_neck(rig: Skeleton3D,body: String) -> Vector2:
 	var face: MeshInstance3D = rig.get_node("Face")
@@ -275,7 +306,14 @@ func run():
 				check(corners(rig.get_node("Face"))<neck,"%s %d with a neck that ends on the shoulders" % [body,face])
 				var gap := off_neck(rig,body)
 				check(gap.x<.001 and gap.y<.002,"%s %d ends on the neck, not %.1f mm below it and %.1f mm off" % [body,face,gap.x*1000,gap.y*1000])
-				check(rig.get_node("Face").material_override.get_shader_parameter("told")==1.0 and rig.get_node("Face").material_override.get_shader_parameter("meets")==rig.get_node("Under").material_override.get_shader_parameter("meets"),"%s %d and the neck fade to one colour" % [body,face])
+				if Guise.kind_of(body):
+					# Their coat or hide goes on from the head in the same colours and the same pattern.
+					var hide = rig.get_node("Face").material_override
+					var ours: ShaderMaterial = rig.get_node("Under").material_override
+					check(not hide is ShaderMaterial or ["own_skin","skin","mark","pale","patterned"].all(func(part): return hide.get_shader_parameter(part)==ours.get_shader_parameter(part)),"%s %d has one coat from head to foot" % [body,face])
+					check(ours.get_shader_parameter("told")==1.0 and ours.get_shader_parameter("ends")==null,"%s %d is as light as the head beside it" % [body,face])
+				else:
+					check(rig.get_node("Face").material_override.get_shader_parameter("told")==1.0 and rig.get_node("Face").material_override.get_shader_parameter("meets")==rig.get_node("Under").material_override.get_shader_parameter("meets"),"%s %d and the neck fade to one colour" % [body,face])
 				var bare_ := corners(rig.get_node("Outfit"))
 				var other: Array = next.duplicate()
 				other[Guise.FACE] = 1 if face!=1 else 2
@@ -299,11 +337,14 @@ func run():
 				check(not rig.has_node("Under") and corners(rig.get_node("Outfit"))==clothed and corners(rig.get_node("Face"))==neck,"%s %d dressed again" % [body,face])
 		if Under.made(body):
 			var by := Under.seam(body)
-			check([by.line,by.reach,by.hold,by.normal].all(func(list): return list.size()==72) and [by.tones,by.meets].all(func(list): return list.size()==5 and list.all(func(one): return one.size()==72)),body+" is told where the head goes all round")
+			check([by.line,by.reach,by.hold,by.normal].all(func(list): return list.size()==72) and ([by.tones] if Guise.kind_of(body) else [by.tones,by.meets]).all(func(list): return list.size()==5 and list.all(func(one): return one.size()==72)),body+" is told where the head goes all round")
 			actor.dress("","","","","")
 			rig = actor.skeleton
 			var under: MeshInstance3D = rig.get_node("Under")
 			check(torn(under)==0,"%s has %d corners that would tear" % [body,torn(under)])
+			check(between_legs(under,rig)==0,"%s has %d triangles between the legs" % [body,between_legs(under,rig)])
+			if Guise.people(body)=="fen":
+				check(has_bone(under,rig,"Tail5") and not has_bone(rig.get_node("Outfit"),rig,"Tail5"),body+" has one tail, out of the seat")
 			check(has_bone(under,rig,"Middle3L") and has_bone(under,rig,"Middle3R") and not has_bone(rig.get_node("Outfit"),rig,"Middle3L"),body+" has hands of one skin with the arms")
 			check(5 not in kinds(under) and under.material_override.get_shader_parameter("deep")==0.0,body+" as they are with no cloak")
 			var bare_all := corners(under)
@@ -313,7 +354,13 @@ func run():
 			actor.dress("ember","","","","")
 			check(actor.skeleton.get_node("Under").material_override.get_shader_parameter("deep_linen")>0,body+" and behind under a long one")
 			actor.dress("","","rust","","")
-			check(5 in kinds(actor.skeleton.get_node("Under")) and not has_bone(actor.skeleton.get_node("Under"),actor.skeleton,"Middle3L"),body+" with a whole hem to the tunic, and their own hands")
+			check((5 in kinds(actor.skeleton.get_node("Under")))==(body!="fen_f") and not has_bone(actor.skeleton.get_node("Under"),actor.skeleton,"Middle3L"),body+" with a whole hem to the tunic, and their own hands")
+			if Guise.people(body)=="fen":
+				check(has_bone(actor.skeleton.get_node("Outfit"),actor.skeleton,"Tail5") and not has_bone(actor.skeleton.get_node("Under"),actor.skeleton,"Tail5"),body+" has one tail, out of the tunic")
+			for worn in [["","","","oat","surf"],["","","","","surf"],["","","","oat",""]]:
+				actor.dress(worn[0],worn[1],worn[2],worn[3],worn[4])
+				check(between_legs(actor.skeleton.get_node("Under"),actor.skeleton)==0,"%s has %d triangles between the legs in %s" % [body,between_legs(actor.skeleton.get_node("Under"),actor.skeleton),worn])
+			actor.dress("","","rust","","")
 		# With nothing in them both hands hang thumbs forward. A sword is held as it was.
 		actor.dress("","","rust","oat","surf")
 		actor.arm("")

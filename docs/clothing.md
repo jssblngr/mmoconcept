@@ -41,14 +41,14 @@
 - **One way for all of it:** double-click it, or drag it off, on the Character page and in the satchel. Clothes go back in the bag. The bag itself stays and says why.
 - **What's put away looks put away.** The hand is empty, and the sword, torch and ember hang at the belt in the satchel, marked while they're in hand.
 - **The sword can be put away,** with 1 on the bar too. It comes out by itself for the first blow, so nobody is caught without it. Others see an empty hand. It isn't saved.
-- **Underwear and bare feet when everything is off,** the creator's choice, 24 December: "underwear and bare feet would be the standard, wouldn't they????" Built for Humans, Alder, Dwarves, Halflings and Knott.
+- **Underwear and bare feet when everything is off,** the creator's choice, 24 December: "underwear and bare feet would be the standard, wouldn't they????" Built for all fourteen bodies.
   - Linen shorts, with a band round the chest for the women, plain on purpose. Any mix works: a shirt and no trousers, trousers and bare feet, a cloak and nothing under it.
+  - **Frosk and Minou, 25 December.** [Beside their paintings](art/clothing/frosk-minou.jpg) and [in every pattern](art/clothing/coats.jpg). Fur or hide goes from head to foot in whatever coat, hide, pattern and marking colour was chosen at the mirror, for each of the twenty faces. The Minou have paws with claws, and a tail that comes out of the seat of the linen. The Frosk stand on their own webbed feet.
   - The bodies follow [painted sheets of each people](art/concepts/bodies/README.md) from the front, the side and the back. [Paintings and game side by side](art/clothing/bodies.jpg), [the necks up close](art/clothing/necks.jpg) and [half dressed, and in every cloak over nothing](art/clothing/half-dressed.jpg).
   - Neck, arms and hands are one skin. Head and neck fade into one colour where they meet, for each of the five faces and any skin colour chosen.
   - Trousers are one pair, down to the ankles over bare feet, or tucked into the boots. Boots have a whole cuff and tunics a whole hem, where the painted clothes were torn under each other.
   - Under a cloak, bare shoulders draw in to fit, and what no view can see is left out.
 - **Empty hands hang as in the paintings,** thumbs forward and backs of the hands outward, on everybody, clothed, Frosk and Minou too. They half close at a run. The grips for sword, torch, bow and moonstone are as they were.
-  - **Still to do: the Frosk and the Minou.** Their sheets are painted, but they have no bodies yet. An empty slot on them still shows the cloth they were painted with.
   - Halflings go barefoot whatever they own.
 
 **Kept from `character-quality-pass`:** the fourteen bodies in shirt sleeves, the dyes, the four cloaks in three cuts on live cloth, the circlet, the switch. **Left there:** its skins, hair, face shapes and head sizes, which 0.60 replaced, and its version numbers. That branch is untouched.
@@ -62,6 +62,10 @@
 ### Known flaws
 - **In a cloak over nothing:** a speck of skin on the Dwarf woman's chest and by the Dwarf man's collar, close up. In a swing the bare arm goes through the front edge of a short cloak.
 - **Tunic hems:** where the painted border was torn, the new hem is plain cloth, so a border may stop short. Close up a faint line shows where the new cloth begins. The Knott woman keeps a little dark fringe in front.
+- **The Minou stand flat on their paws.** The painted woman stands on her toes, but the walk was made for a flat foot.
+- **The Minou woman's skirt is open in front and behind,** so with no trousers on, the linen shows through it. Her points were kept as they were painted.
+- **The Frosk man's left shin is stretched** when he stands: its bone sits in front of his ankle. He has it in his clothes too.
+- **The Frosk woman's sleeves take the colour of her hide** while she wears a tunic. Older, and only on the clothed figure.
 - **Folds of skin behind the armpits** show from the back, close up, the Human man's most.
 - **Knees are always a little bent.** That is the standing pose of every figure, not the bodies. The paintings stand straight.
 - **The Halfling woman isn't finished.** The creator on her neck and shoulders, 24 December: "kind of better. Still not perfect but it'll do for now." Come back to her.
@@ -71,15 +75,15 @@
 - The Healer's white shows on whoever wears it, but only Healers can.
 
 ### What it costs
-- **About 64 MB** more to download. The ten bodies are 13 MB of that, about 1 MB each and their pictures.
-- **Triangles:** a bare body draws 15,500 to 16,400, its hands among them. The clothed figure draws none of its own then.
+- **About 75 MB** more to download. The fourteen bodies are 24 MB of that: about 1 MB each and their pictures, of which a Frosk or a Minou has eight more for the patterns. Only the one chosen is loaded.
+- **Triangles:** a bare body draws 15,500 to 16,400, its hands among them, a Frosk or a Minou 12,000 to 14,500. The clothed figure draws none of its own then.
 - **Moving the cloth:** six travellers running in long cloaks take 6 to 7 ms a frame on the Linux machine used here, against 2 to 3 ms in their painted outfits. That is a slow machine, but it is two to three times as much. The creator, told of this on 24 December: "frame rate is fine." No measurement with a long cloak has been reported, and cloaks aren't being cut down for speed. If it's ever needed, travellers further off can have theirs worked out every second frame.
 - Nothing extra while nobody shows their own clothes.
 
 ### Checked
 Linux, Godot 4.7.2: the new `tests/clothes.gd` (every body with every face, hair, beard, ornament and cloak), the core suites, saves, accounts, sharing, wire, voyage, mirror, select, `life.sh`, `shared.sh` and `online.sh`. `tests/hunt.gd` used to expect a cloak *not* to show and now expects it to. The long fishing, felling and forge simulations were not all run, since nothing there changed. **Nobody has seen it on a Mac.**
 
-*25 December, the bodies cleaned up, on `claude/body-cleanup`.* Linux, Godot 4.7.2: clothes, guise, voyage, hair, traveler, satchel, wire, chunking, archery and sharing pass, and `life.sh`. `tests/clothes.gd` now also checks that no seam of a body would tear as it bends, that each of the fifty faces ends on its neck, that hands hang thumbs forward and still close round a sword, and that cloaks, cuffs and hems are there when they should be. `tests/hands.gd` fails two checks, a packet's size and a page's example. It fails them just the same without this work. All ten bodies were looked at in rendered pictures: from four sides, all five faces, half dressed, in all four cloaks, running and swinging, and from the game's camera. Not looked at: every dye with every mix, and any of it at play on a Mac.
+*25 December, the bodies cleaned up, on `claude/body-cleanup`.* Linux, Godot 4.7.2: clothes, guise, voyage, hair, traveler, satchel, wire, chunking, archery and sharing pass, and `life.sh`. `tests/clothes.gd` now also checks that no seam of a body would tear as it bends, that each of the fifty faces ends on its neck, that hands hang thumbs forward and still close round a sword, and that cloaks, cuffs and hems are there when they should be. *Later that day the Frosk and the Minou.* The same suites pass, now for all fourteen. `tests/clothes.gd` also checks that a coat is the same on head and body, that nobody has two tails or none, and that no cloth is stretched between the legs at a run. The ten bodies from before come out of the changed builder byte for byte the same. `tests/hands.gd` fails two checks, a packet's size and a page's example. It fails them just the same without this work. All ten bodies were looked at in rendered pictures: from four sides, all five faces, half dressed, in all four cloaks, running and swinging, and from the game's camera. Not looked at: every dye with every mix, and any of it at play on a Mac.
 
 ### On the Mac (5 minutes, solo)
 1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first.
@@ -146,7 +150,7 @@ Asked for on 24 December, for the next time the villagers' cloth is worked on. N
 
 ## Where the bodies come from
 
-The bodies under the clothes start from MakeHuman's CC0 anatomy, already pinned and credited in [the character notes](traveler.md), with two more of its CC0 shapes from the same version (124 files in all, [makehuman.json](../tools/makehuman.json)). They are drawn out to the outlines of the sheets in `docs/art/concepts/bodies/flat`, and the paint is laid on from there. The hands are the clothed figures' own. Those sheets were made with Google's Nano Banana from the creator's own sheets, each with its prompt beside it. [What to check before such pictures ship](nano-banana.md#rules). `python3 tools/makehuman.py <scratch>` fetches the anatomy and `python3 tools/looks/under.py <scratch>` makes all ten.
+The bodies under the clothes start from MakeHuman's CC0 anatomy, already pinned and credited in [the character notes](traveler.md), with two more of its CC0 shapes from the same version (124 files in all, [makehuman.json](../tools/makehuman.json)). They are drawn out to the outlines of the sheets in `docs/art/concepts/bodies/flat`, and the paint is laid on from there. The hands are the clothed figures' own. Those sheets were made with Google's Nano Banana from the creator's own sheets, each with its prompt beside it. [What to check before such pictures ship](nano-banana.md#rules). `python3 tools/makehuman.py <scratch>` fetches the anatomy and `python3 tools/looks/under.py <scratch>` makes all fourteen.
 
 | Tool, in `tools/looks` | What it does |
 | --- | --- |
@@ -155,6 +159,14 @@ The bodies under the clothes start from MakeHuman's CC0 anatomy, already pinned 
 | [under_neck.py](../tools/looks/under_neck.py), [under_hands.py](../tools/looks/under_hands.py) | Take the neck up into the heads, and sew on the hands |
 | [under.py](../tools/looks/under.py) | Puts it together, says which garment hides what, and paints it |
 | [under_board.py](../tools/looks/under_board.py) | Pictures to judge by: beside the paintings, necks, faces, half dressed, cloaks, moving, the game's camera |
+
+### Fur and hide
+
+A skin has one colour, so its painting could be laid on. A Frosk or a Minou can be any of 15 hides or 17 coats in eight patterns, so [under_hide.py](../tools/looks/under_hide.py) takes the paintings apart: where they are pale, where they are marked, and how light they are beside that. The game's colours go through those parts, as on the heads. Near the neck each pattern goes over into the one on the heads. The spots of the Minou woman and the stripes of the man are the painter's own, the other patterns are made to the same measures as on the heads.
+
+There is no free anatomy of a paw, so [under_beast.py](../tools/looks/under_beast.py) makes one, from solid masses that melt into each other, as their heads were made. It also joins the tail, the Frosk's feet and the neck, which on these four meets the head lower down, where all five faces still have the same neck. It needs `pip install scikit-image meshoptimizer xatlas` besides the rest.
+
+The Minou were painted once more without the tail and with her feet flat (`fen_f_plain.jpg`, `fen_m_plain.jpg`), because the tail hid what had to be measured. Those two are only for that. Their likeness is in the sheets with the tail.
 
 ## The standard: a new garment
 

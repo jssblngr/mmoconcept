@@ -47,7 +47,7 @@ def hung(path):
         rows = np.arange(a["count"])[:, None] * (v.get("byteStride", 0) or size) + np.arange(size)
         out = np.frombuffer(np.frombuffer(bytes(d), np.uint8)[first + rows].tobytes(), kind).reshape(-1, 4)
         return out / np.iinfo(kind).max if a.get("normalized") else out
-    names = np.array([j["nodes"][n]["name"] == "Head" for n in j["skins"][0]["joints"]])
+    names = np.array([j["nodes"][n]["name"] in ("Head", "EarL", "EarR") for n in j["skins"][0]["joints"]])
     return (read("WEIGHTS_0") * names[read("JOINTS_0").astype(int)]).sum(1)
 
 
@@ -84,6 +84,7 @@ class Heads:
 
     def __init__(self, body, chin, x, z, k):
         self.chin, self.k, self.x, self.z, self.low_by = chin, k, x, z, lowered(body)
+        self.straight = False
         self.low, many = chin - .10 * k, int(.24 * k / STEP)
         self.grids, self.spread, hold = [], [], []
         for f in range(1, 6):
@@ -160,6 +161,27 @@ class Heads:
         return ndimage.gaussian_filter((out + out[:, ::-1]) / 2, (1.0, 1.0), mode=("nearest", "wrap"))
 
 
+def turn_of(q, mid):
+    return polar(q, mid)[0]
+
+
+def spread(tris, many, held, moves, free):
+    """How far every corner goes when some (held) are moved: the smoothest way, over those that are free to follow."""
+    from scipy import sparse
+    from scipy.sparse.linalg import splu
+    e = np.concatenate([tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]]])
+    near = sparse.coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), (many, many)).tocsr()
+    near.data[:] = 1
+    L = sparse.eye(many) - sparse.diags(1 / np.maximum(np.asarray(near.sum(1)).ravel(), 1)) @ near
+    Q = (L.T @ L).tocsr()
+    out = np.zeros((many, 3))
+    out[held] = moves
+    free = np.nonzero(free & ~np.isin(np.arange(many), held))[0]
+    a = Q[free][:, free] + sparse.eye(len(free)) * 1e-9
+    out[free] = splu(a.tocsc()).solve(-(Q[free][:, held] @ moves))
+    return out
+
+
 def ringed(turn, far, at):
     """An outline read off a ring of corners, as they lie, at some directions."""
     return np.interp(at, np.r_[turn - 360, turn, turn + 360], np.tile(far, 3))
@@ -222,29 +244,35 @@ def join(p, tris, corner, sheet, w, head, chest, arm, heads, pit, k):
         return low[0] + (top[0] - low[0]) * s, low[1] + (top[1] - low[1]) * s
     # How far out the anatomy is along the line, and how far it has to go. In front its own jaw begins there, so that is
     # measured a little lower, and once more when it has moved.
-    some = tris[neck[tris].all(1) & (p[tris][..., 1].max(1) > pit - .05 * k) & (p[tris][..., 1].min(1) < chin + .09 * k)]
+    some = tris[neck[tris].all(1) & (p[tris][..., 1].max(1) > pit - .05 * k) & (p[tris][..., 1].min(1) < max(chin + .09 * k, line.max() + .02 * k))]
     r_ = np.random.default_rng(2).dirichlet((1, 1, 1), 30)
 
     def far_at(heights):
         turn, far = polar(q := np.einsum("kc,tcu->tku", r_, p[some]).reshape(-1, 3), mid)
         out = []
-        for a, y in zip(EVERY, heights):
-            near = (abs((turn - a + 180) % 360 - 180) < 6) & (abs(q[:, 1] - y) < .005 * k)
+        for a, y, m in zip(EVERY, heights, most):
+            near = (abs((turn - a + 180) % 360 - 180) < 6) & (abs(q[:, 1] - y) < .005 * k) & (far < (1.6 * m if heads.straight else 9))
             out.append(np.median(far[near]) if near.any() else np.nan)
         ok = np.isfinite(out)
         return ndimage.gaussian_filter1d(np.interp(EVERY, EVERY[ok], np.array(out)[ok]), 1, mode="nearest")
-    front = abs(EVERY) < 70
+    # How far out the neck may reach at most, so that no shoulder is taken for it.
+    most = np.full(len(EVERY), .17 * k)
+    if heads.straight:
+        most = np.maximum(1.35 * heads.out(EVERY, line, throat), .11 * k) + .16 * k * smooth(65, 40, abs(EVERY))
+    M = lambda t: np.interp(t, EVERY, most)
+    # Where they meet lower down there is no jaw in the way (under_beast.py).
+    front = abs(EVERY) < (0 if heads.straight else 70)
     plain = max(chin - .036 * k, pit + .45 * (chin - pit))
     mine = far_at(np.where(front, np.minimum(line, plain), line))
     # In front no thicker than painted: the jaw closes to it.
     spare = np.maximum(heads.out(EVERY, line, throat) - mine - .002 * k, 0) * smooth(105, 65, abs(EVERY))
-    spare = ndimage.gaussian_filter1d((spare + spare[::-1]) / 2, 1.5, mode="nearest")
+    spare = ndimage.gaussian_filter1d((spare + spare[::-1]) / 2, 1.5, mode="nearest") * (not heads.straight)
 
     def out(t, y):
         return heads.out(t, y, throat) - np.interp(t, EVERY, spare)
-    low_ = lambda t: np.minimum(L(t) - .010 * k, plain + (chin + .002 * k - plain) * smooth(35, 90, abs(t)))
+    low_ = lambda t: np.minimum(L(t) - .010 * k, 9 if heads.straight else plain + (chin + .002 * k - plain) * smooth(35, 90, abs(t)))
     p = p.copy()
-    for turn_ in range(4):
+    for turn_ in range(0 if heads.straight else 4):
         gap = out(EVERY, line) - (mine if turn_ == 0 else far_at(low_(EVERY)))
         if turn_:
             gap = gap * smooth(100, 60, abs(EVERY))
@@ -256,19 +284,26 @@ def join(p, tris, corner, sheet, w, head, chest, arm, heads, pit, k):
         p[:, 2] -= np.cos(np.radians(turn)) * (new - far)
     # Cut off straight through whatever triangles lie across, low enough that the anatomy has no jaw or ears yet.
     turn, far = polar(p, mid)
-    over = np.where((arm < .5) & (far < .17 * k), p[:, 1] - low_(turn), -1)
-    over = np.where(p[:, 1] > chin + .08 * k, 1, over)
+    over = np.where((arm < .5) & (far < M(turn)), p[:, 1] - low_(turn), -1)
+    top_ = line.max() + .03 * k if heads.straight else chin + .08 * k
+    over = np.where(p[:, 1] > top_, 1, over)
     over = np.where(abs(over) < 1e-7, 1e-7, over)
     tris, corner, skin, flat = sliced(tris, corner, over, sheet)
     first = len(p)
     p, w, arm = joined(p, skin), joined(w, skin), joined(arm, skin)
     rim = np.unique(tris[tris >= first])
-    rim = rim[(p[rim, 1] < chin + .079 * k) & (arm[rim] < .5)]
+    rim = rim[(p[rim, 1] < top_ - .001 * k) & (arm[rim] < .5)]
     turn, far = polar(p, mid)
     rim = rim[np.argsort(turn[rim])]
     a = turn[rim]
     own = ndimage.gaussian_filter1d(ringed(a, far[rim], EVERY), 1.0, mode="wrap")
     place = lambda t, y, r: np.stack([mid(y)[0] + r * np.sin(np.radians(t)), y, mid(y)[1] - r * np.cos(np.radians(t))], 1)
+    if heads.straight:
+        # The end is brought to the heads, and the skin below follows as evenly as it can, down over the shoulders.
+        own = out(EVERY, line) + .010 * k * heads.slope
+        goal = place(a, low_(a), np.interp(a, EVERY, own))
+        free = np.isin(np.arange(len(p)), tris) & (arm < .5) & (p[:, 1] > L(turn_of(p, mid)) - .19 * k) & (polar(p, mid)[1] < M(turn_of(p, mid)) + .13 * k)
+        p = p + spread(tris, len(p), rim, goal - p[rim], free)
     p[rim] = place(a, low_(a), np.interp(a, EVERY, own))
     # From there an even skin of its own goes up to the line, and on inside the head, out of sight.
     many = 36

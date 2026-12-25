@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dgr2ncydme761"
+path="res://.godot/imported/fen_f_gear_parts.png-24c25e81e6361a20425945a5ebc3e61b.image"
+
+[deps]
+
+source_file="res://art/painted/fen_f_gear_parts.png"
+dest_files=["res://.godot/imported/fen_f_gear_parts.png-24c25e81e6361a20425945a5ebc3e61b.image"]
+
+[params]
+

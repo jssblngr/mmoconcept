@@ -19,12 +19,15 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 from face_bodies import BODIES  # noqa: E402
-from under_sheets import MARKS, SHEETS, TALL, Figure  # noqa: E402
+from under_sheets import MARKS, TALL, Figure, sheet  # noqa: E402
 
 BARE = [""] * 5                    # Cloak, head, shirt, trousers, boots.
 # How much of a figure a picture shows and where its middle is, in heights.
 CUT = {"whole": (1.10, .50), "chest": (.34, .70), "hips": (.34, .42), "feet": (.22, .09)}
-CHIN = {"dwarf_m": .80, "dwarf_f": .82, "halfling_m": .79, "halfling_f": .79}
+CHIN = {"dwarf_m": .80, "dwarf_f": .82, "halfling_m": .79, "halfling_f": .79, "thoom_m": .78, "thoom_f": .83}
+# As tall as the game has them (painted.gd CAST), where the painted heads are others than theirs.
+HIGH = {**TALL, "fen_m": 1.85, "fen_f": 1.80, "thoom_m": 1.44, "thoom_f": 1.52}
+HANDS = {"fen_m": .50, "fen_f": .50, "thoom_m": .34, "thoom_f": .43}
 
 
 def shoot(items, cell):
@@ -54,12 +57,12 @@ def shoot(items, cell):
 
 def view(b, turn, tall, mid, **more):
     hips = BODIES[b]["rest"]["Head"][1]
-    head = TALL[b] - hips
+    head = HIGH[b] - hips
     return dict(turn=turn, wide=TALL[b] * tall / head, up=(TALL[b] * mid - hips) / head, **more)
 
 
 def painted(b, turn, tall, mid, cell):
-    f, m, im = Figure(b), MARKS[b], Image.open(SHEETS / "flat" / (b + ".jpg"))
+    f, m, im = Figure(b), MARKS[b], Image.open(sheet(b))
     px, y = TALL[b] * tall / f.metre, m["sole"] - TALL[b] * mid / f.metre
     x = f.views["front" if turn == 180 else "back"]["mid"] if turn != 90 else float(f.side[int(m["waist"])].mean())
     return im.crop((int(x - px / 2), int(y - px / 2), int(x + px / 2), int(y + px / 2))).resize((cell, cell), Image.LANCZOS)
@@ -83,7 +86,7 @@ def rows(mode, who, cell):
         elif mode == "faces":
             each.append([dict(worn=BARE, guise=[f] + [0] * 9, views=[view(b, t, .17, mid) for t in (180, 90)]) for f in range(1, 6)])
         elif mode == "hands":
-            each.append([dict(worn=BARE, views=[view(b, t, .24, .47, aside=s * .21 * TALL[b] / 1.8 / (TALL[b] - BODIES[b]["rest"]["Head"][1])) for s, turns in ((-1, (180, 270, 0)), (1, (180, 90, 0))) for t in turns])])
+            each.append([dict(worn=BARE, views=[view(b, t, .24, HANDS.get(b, .47), aside=s * (.27 if b == "thoom_m" else .24 if b in HANDS else .21) * TALL[b] / 1.8 / (HIGH[b] - BODIES[b]["rest"]["Head"][1])) for s, turns in ((-1, (180, 270, 0)), (1, (180, 90, 0))) for t in turns])])
         elif mode == "mixed":
             worn = ((["", "", "", "slate", "hide"], ((180, .34, .24), (60, .34, .24))), (["", "", "", "", "hide"], ((180, .34, .24), (60, .34, .24))),
                     (["", "", "rust", "", ""], ((180, .36, .46), (90, .36, .46), (20, .36, .46))), (["", "", "rust", "slate", ""], ((150, .36, .46),)))
@@ -97,7 +100,7 @@ def rows(mode, who, cell):
                          dict(worn=["", "", "rust", "", ""], walk=5., views=[full(120)]), dict(worn=["", "", "", "slate", "hide"], walk=5., views=[full(120)]),
                          dict(worn=["", "", "", "slate", ""], walk=5., views=[full(120)])])
         elif mode == "camera":
-            each.append([dict(worn=w, views=[dict(turn=t, pitch=34, wide=TALL[b] * 1.7 / (TALL[b] - BODIES[b]["rest"]["Head"][1]), up=-(TALL[b] * .5) / (TALL[b] - BODIES[b]["rest"]["Head"][1]) + 0 * t) for t in (180, 60)])
+            each.append([dict(worn=w, views=[dict(turn=t, pitch=34, wide=TALL[b] * 1.7 / (HIGH[b] - BODIES[b]["rest"]["Head"][1]), up=-(TALL[b] * .5) / (HIGH[b] - BODIES[b]["rest"]["Head"][1]) + 0 * t) for t in (180, 60)])
                          for w in (BARE, ["", "", "", "slate", "hide"], ["", "", "rust", "", ""], ["ember", "", "", "", ""])])
         else:
             sys.exit(__doc__)

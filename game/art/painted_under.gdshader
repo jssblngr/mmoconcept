@@ -14,8 +14,9 @@ uniform vec3 usual = vec3(.3);
 // five. A corner's colour says which way round it is (sine and cosine) and how much of this it takes.
 uniform vec3 beside[24];
 uniform float told = 0.0;
-// At the line itself both are this, beside the skin's own colour, and coloured by the face's own rule (painted_face.gdshader).
+// At the line itself both are this, for people with a skin (ends), beside the skin's own colour, and coloured by the face's own rule (painted_face.gdshader).
 uniform vec3 meets[24];
+uniform float ends = 0.0;
 uniform vec3 face_skin_was = vec3(.6);
 uniform bool face_own_skin = false;
 
@@ -32,14 +33,17 @@ void fragment() {
 	vec3 raw = texture(picture,UV).rgb;
 	float turn = (atan(COLOR.r*2.0-1.0,COLOR.g*2.0-1.0)/TAU+.5)*24.0;
 	vec3 tone = mix(vec3(1.0),mix(beside[int(turn)%24],beside[(int(turn)+1)%24],fract(turn)),told*COLOR.b);
-	raw = OUTPUT_IS_SRGB ? raw*tone : pow(seen(raw,false)*tone,vec3(2.2));
-	vec3 now = guised(raw,UV,OUTPUT_IS_SRGB);
+	// A coat or a hide has its light in its look and not here, so for those it is laid on after.
+	if (kind==0) {
+		raw = OUTPUT_IS_SRGB ? raw*tone : pow(seen(raw,false)*tone,vec3(2.2));
+	}
+	vec3 now = guised(raw,UV,OUTPUT_IS_SRGB)*(kind==0 ? vec3(1.0) : tone);
 	vec3 end = face_skin_was*mix(meets[int(turn)%24],meets[(int(turn)+1)%24],fract(turn));
 	if (face_own_skin) {
 		vec3 flush = (end/max(lightness(end),.02))/(face_skin_was/lightness(face_skin_was));
 		end = lit(skin,lightness(end),lightness(face_skin_was))*mix(vec3(1.0),clamp(flush,.6,1.6),.6);
 	}
-	float close = told*smoothstep(.80,.98,COLOR.b);
+	float close = ends*smoothstep(.80,.98,COLOR.b);
 	now = mix(now,end,close);
 	// What it is, in eighths (under.gd).
 	int sort = int(UV2.y*8.0+.1);

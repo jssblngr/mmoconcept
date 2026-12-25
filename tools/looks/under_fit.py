@@ -27,10 +27,11 @@ from under_sheets import ARMS as EDGES, TALL, Figure  # noqa: E402
 NAVEL, NIPPLE, PIT, CHIN = 4121, 1782, 1524, 5296
 # Rows of the paintings, read by eye as those in under_sheets.py: the nipple, or where a band stands out most, and the navel.
 ROWS = {"human_m": (511, 695), "human_f": (545, 718), "elf_m": (504, 688), "elf_f": (512, 682), "dwarf_m": (543, 745),
-        "dwarf_f": (590, 755), "halfling_m": (595, 805), "halfling_f": (615, 795), "zo_m": (471, 663), "zo_f": (520, 690)}
+        "dwarf_f": (590, 755), "halfling_m": (595, 805), "halfling_f": (615, 795), "zo_m": (471, 663), "zo_f": (520, 690),
+        "fen_m": (500, 683), "fen_f": (505, 686), "thoom_m": (628, 818), "thoom_f": (580, 737)}
 # How long the nearer foot is, heel to toe, in metres.
 FOOT = {"human_m": .250, "human_f": .234, "elf_m": .266, "elf_f": .256, "dwarf_m": .256, "dwarf_f": .245, "halfling_m": .218,
-        "halfling_f": .200, "zo_m": .355, "zo_f": .330}
+        "halfling_f": .200, "zo_m": .355, "zo_f": .330, "fen_m": .262, "fen_f": .244, "thoom_m": .300, "thoom_f": .233}
 ARMS = ("Arm", "Elbow", "Hand")
 LEGS = ("Thigh", "Shin", "Boot")
 

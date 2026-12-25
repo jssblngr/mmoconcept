@@ -118,7 +118,8 @@ DETAILS = {
 UNDER = {k: {"gender": g, "muscle": m, "weight": w, "height": .5, "proportions": .5, "cup": c, "firmness": f} for k, (g, m, w, c, f) in {
     "human_m": (1., .78, .50, .5, .5), "human_f": (0., .60, .45, .5, .6), "elf_m": (1., .80, .42, .5, .5), "elf_f": (0., .66, .42, .5, .6),
     "dwarf_m": (1., 1., .78, .5, .5), "dwarf_f": (0., .82, .72, .5, .6), "halfling_m": (1., .62, .72, .5, .5),
-    "halfling_f": (0., .52, .66, .5, .6), "zo_m": (1., 1., .60, .5, .5), "zo_f": (0., .95, .54, .5, .6)}.items()}
+    "halfling_f": (0., .52, .66, .5, .6), "zo_m": (1., 1., .60, .5, .5), "zo_f": (0., .95, .54, .5, .6),
+    "fen_m": (1., .80, .42, .5, .5), "fen_f": (0., .66, .42, .5, .6), "thoom_m": (1., .70, .72, .5, .5), "thoom_f": (0., .55, .42, .5, .6)}.items()}
 UNDER_DETAILS = {}
 EARS = ["ears/l-ear-shape-pointed.target", "ears/r-ear-shape-pointed.target",
         "ears/l-ear-rot-backward.target", "ears/r-ear-rot-backward.target"]

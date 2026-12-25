@@ -47,14 +47,16 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 		var skin: ShaderMaterial = paint.call()
 		under.material_override = skin
 		if made(body):
-			# The neck takes on the colour of this one face, up to where it meets it. There both are one colour.
-			var which := clampi(face-1,0,4)
-			var meets := vectors(seam(body).meets[which])
-			skin.set_shader_parameter("beside",vectors(seam(body).tones[which]))
-			skin.set_shader_parameter("told",1.0)
-			skin.set_shader_parameter("meets",meets)
 			skin.set_shader_parameter("deep",DEEP*seam(body).size if gear[3]>0 else 0.0)
 			skin.set_shader_parameter("deep_linen",DEEP*seam(body).size if gear[3]>1 else 0.0)
+			# The neck takes on the colour of this one face, up to where it meets it.
+			skin.set_shader_parameter("beside",vectors(seam(body).tones[clampi(face-1,0,4)]))
+			skin.set_shader_parameter("told",1.0)
+		if made(body) and seam(body).has("meets"):
+			# There both are one colour.
+			var meets := vectors(seam(body).meets[clampi(face-1,0,4)])
+			skin.set_shader_parameter("ends",1.0)
+			skin.set_shader_parameter("meets",meets)
 			if head and off&1:
 				var paint_ := Face.painted(head.material_override,"%s_%d" % [body,face])
 				head.material_override = paint_
@@ -118,7 +120,8 @@ static func kept(key: Array) -> ArrayMesh:
 
 # The line the neck meets a head along, every five degrees from the back round (tools/looks/under_neck.py):
 # line is how high, reach how far out a face ends there from the middle of the head, x and z, hold how much of
-# it hangs on the head there, and not on the chest, and normal which way the skin faces. tones is every fifteen
+# it hangs on the head there, and not on the chest, and normal which way the skin faces. ease: over how much height
+# a head comes to it (Frosk and Minou, who have no meets: coat and hide are coloured alike on head and body). tones is every fifteen
 # degrees: how each of the five faces is coloured there, beside the middle one.
 static func seam(body: String) -> Dictionary:
 	if not _seams.has(body):
@@ -179,7 +182,15 @@ static func shortened(body: String,face: int,whole: ArrayMesh,seats: Array) -> A
 		gone.append(1 if above<0.0 else 0)
 		# What hangs across it is drawn up to it, so that the head ends in one clean curve on the neck.
 		# Just above it a thinner throat comes out as far as the neck inside it.
-		if above<.02*by.size:
+		if by.has("ease"):
+			# A Frosk's or a Minou's neck comes to the body's little by little, over so much of its height.
+			var reach: float = round_it(by.reach,way)
+			var share := smoothstep(0.0,by.ease,above)
+			far = lerpf(reach,far,share)
+			if share<1.0:
+				at[i] = Vector3(by.x+way.x*far,maxf(at[i].y,end),by.z+way.y*far)
+				normals[i] = normals[i].lerp(round_it(by.normal,way),1.0-smoothstep(0.0,by.ease*.7,above)).normalized()
+		elif above<.02*by.size:
 			var reach: float = round_it(by.reach,way)
 			var rim := reach-maxf(above-.007*by.size,0.0)*.8
 			# And a jaw comes in to it on a slope, steeper and steeper, without a ledge.

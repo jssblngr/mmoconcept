@@ -10,6 +10,7 @@ from scipy import ndimage
 from scipy.spatial import ConvexHull, cKDTree
 
 from under_fit import curve, smooth
+from under_sheets import LINEN
 
 ROUND = 40
 
@@ -31,16 +32,39 @@ def linen(fig, view):
     return ndimage.binary_opening(ndimage.binary_closing(on, iterations=4), iterations=4)
 
 
+def read_off(paint, view):
+    """The same for those whose linen was read by eye: between its edges, inside the outline and off the arms."""
+    f, m = paint.fig, paint.marks
+    v = f.views[view]
+    own = f.own[view]
+    row, col = np.mgrid[0:own.shape[0], 0:own.shape[1]]
+    s = np.clip(abs(col - v["mid"]) / (paint.half("trunk", paint.at["waist"]) / paint.metre) / .82, 0, 1) ** 2
+    between = lambda a, b: (row > a[0] + (a[1] - a[0]) * s + 4) & (row < b[0] + (b[1] - b[0]) * s - 2)
+    waist, *band = LINEN[paint.body][view]
+    on = between(waist, (m["hem"] + 10, m["hem"]))
+    if band:
+        on |= between(*band)
+    wide = np.where(np.arange(own.shape[0]) < m["crotch"] - 7, v["trunk"].T, np.stack([v["leg0"][:, 0], v["leg1"][:, 1]]))
+    return on & own & (col > wide[0][:, None] - 5) & (col < wide[1][:, None] + 5)
+
+
 class Edges:
     """The upper and lower edges of the shorts and of the band, front and back, as heights."""
 
     def __init__(self, paint):
         f, m = paint.fig, paint.marks
         self.paint = paint
-        self.masks = {v: linen(f, v) for v in ("front", "back")}
+        self.masks = {v: read_off(paint, v) if paint.body in LINEN else linen(f, v) for v in ("front", "back")}
         # From the middle of a side to the other, as shares of half the width there.
         self.at = np.linspace(-.82, .82, 15)
         self.waist, self.band = {}, {}
+        if paint.body in LINEN:
+            line = lambda q: self.paint.y(q[0] + (q[1] - q[0]) * (self.at / .82) ** 2)
+            for v, (waist, *band) in LINEN[paint.body].items():
+                self.waist[v] = line(waist)
+                if band:
+                    self.band[v] = tuple(line(q) for q in band)
+            return
         for v, on in self.masks.items():
             mid = f.views[v]["mid"]
             half = paint.half("trunk", paint.at["waist"]) / paint.metre

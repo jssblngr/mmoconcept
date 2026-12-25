@@ -415,7 +415,8 @@ static func wear(skeleton: Skeleton3D,body: String,guise: Array):
 		Under().wear(skeleton,body,guise[FACE],gear,func():
 			var all_ := full(body,guise)
 			all_[ORNAMENT] = 0
-			return dyed(FOLDER+"under/"+body,FOLDER+"under/"+body,bare(body),body,all_,[],gear))
+			# A Frosk's or a Minou's is coloured as made as the first of their heads is.
+			return dyed(FOLDER+"under/"+body,FOLDER+"under/"+body,Face.known(body,1) if kind_of(body) else bare(body),body,all_,[],gear))
 	if skeleton.has_node("Mend"):
 		skeleton.get_node("Mend").material_override = paint
 	if style:
