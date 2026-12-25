@@ -1520,7 +1520,13 @@ The full round passed, and wisp, ember, life, the sound trace and the views with
 
 **Results,** joined with 0.69.1. 54 suites, `life` among them, and `rocks.sh`, `moon.sh`, `shared.sh`, `ember.sh` and `online.sh`. All pass but `giving`, which expected two numbers where there are three now, was corrected and passes. **Joined with 0.70.0:** 51 suites, `coach`, `three`, `carriage` and `crowd` among them, and the same five with real connections. `shared.sh` failed once with “wrong RID”, the fault of clients without a screen that is described above, although every step passed; the second time it ran clean.
 
-**Looked at in a render** ([it](art/moonlight/led.jpg), software drawing, not the Mac). At first the rocks could be seen further off and not at their own feet, where the lit water outshone them. **Nothing of it was tried on a Mac.**
+**Joined with 0.71.0 to 0.72.2,** when whoever falls could get up as a light. After 0.72.1 one full round: 84 suites clean, `life` and all named above among them, and `rocks.sh`, `wisp.sh`, `moon.sh`, `shared.sh`, `ember.sh`, `online.sh` and `coach.sh` one after another. After 0.72.2 only `coach` and `chunking` again. What fails does so on `main` without this as well: `hands` twice as before; `roofs` once and `creatures` four times since 0.71, because the big shrine isn’t in [roofs.gd](../game/world/roofs.gd) and the two kinds of wisp are too alike for the suite; `hive_fights` twice since 0.72.1, where four Fighters and a Healer of 600 ranks no longer get the better of the Queen; `relief` and `expedition`, which expect the old map.
+
+**Found by it, and mended.** The water first left the body just where the sand begins, and there a Healer’s hand didn’t reach it. And out on the rocks nobody could be mended or raised at all, moon or no moon, since 0.64.
+
+**`wisp.sh` is too close to its limit, on `main` as well.** It allows a light to be put right by 66 cm once on the way, two steps. In 13 runs here it was 17 to 80 cm, four times over; in 11 on `main` without this 0 to 80, once over. That is a difference chance can make, and nothing of this change runs for a light on its way. In `tests/wisp.gd`, where no packet is late, both sides agree exactly.
+
+**Looked at in a render** ([it](art/moonlight/led.jpg), software drawing, not the Mac). At first the rocks could be seen further off and not at their own feet, where the lit water outshone them. A body brought ashore lies on dry sand, its feet towards the water. **Nothing of it was tried on a Mac.**
 
 ## A wisp's speed, and where you have walked
 
