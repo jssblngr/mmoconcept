@@ -5,7 +5,7 @@
 #   where    pool   a traveller beside the pool     east,north   a traveller there     glow   one in the pool, near the end of it
 #   view     the play camera's own turn (0, 30 or 45)
 #   turn...  a camera nobody has in play, looking at the house: degrees round it, down, and metres off
-# sketch=1440,6130,180 stands a house there that isn't in the tile yet.
+# sketch=1437.2,6130.6,0 stands a house there that isn't in the tile yet.
 extends SceneTree
 
 func _initialize():
@@ -51,7 +51,7 @@ func run():
 		var ground: float = scene.motion.map.height(Vector2(at_[0],at_[1]))
 		house.position = Vector3(at_[0],ground,-at_[1])
 		house.rotation_degrees.y = at_[2]
-		var lies := Transform3D(Basis(Vector3.BACK,PI),Vector3(-house.half.x-.52,house.ARM+.05+.30+.02,-.2))
+		var lies := Transform3D(Basis(Vector3.BACK,PI),Vector3(house.half.x+.52,house.ARM+.05+.30+.02,.2))
 		boat.transform = house.transform*lies
 		for one in [house,boat]:
 			one.reset_physics_interpolation()

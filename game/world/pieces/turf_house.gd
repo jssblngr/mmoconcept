@@ -3,8 +3,8 @@ extends "res://world/prop.gd"
 
 # SPOILERS (docs/teachers.md). A small low house of whole round logs with moss in
 # the gaps, under a turf roof that comes down to a traveller's shoulders. The gable
-# with the door and the one window is +z: turn that to the north, never to the
-# sunrise. Everything is made here from the few choices below, as one coloured mesh
+# with the door and the one window is +z: leave that to the south, where the camera
+# sees it (docs/look-review.md), and never turn it to the sunrise. Everything is made here from the few choices below, as one coloured mesh
 # and one scatter of grass, so the next one can be longer or wider for no new
 # model. The boat that belongs under the eaves is a piece of its own (canoe.gd).
 
@@ -42,7 +42,7 @@ static var _green: ShaderMaterial
 	set(value):
 		over = value
 		raise_logs()
-## Arms for a boat, on the -x side.
+## Arms for a boat, on the +x side, which is seen as well.
 @export var arms := true:
 	set(value):
 		arms = value
@@ -67,7 +67,7 @@ func automatic() -> Array:
 		row(out,Vector2(-half.x+.2,side*(half.y-.2)),Vector2(half.x-.2,side*(half.y-.2)),r)
 		row(out,Vector2(side*(half.x-.2),-half.y+.2),Vector2(side*(half.x-.2),half.y-.2),r)
 	if arms:
-		row(out,Vector2(-half.x-.5,-1.75),Vector2(-half.x-.5,1.75),.3)
+		row(out,Vector2(half.x+.5,-1.75),Vector2(half.x+.5,1.75),.3)
 	return out
 
 func row(out: Array,a: Vector2,b: Vector2,r: float):
@@ -258,13 +258,19 @@ func front():
 		log_(at+Vector3(-.32,s*.23,.06),at+Vector3(.32,s*.23,.06),.045,.045,DARK,6)
 	log_(at+Vector3(0,-.2,.075),at+Vector3(0,.2,.075),.018,.018,DARK,5)
 	if board_gone:
-		# As long as an arm, across two logs, with a hole at each end.
-		var y := -.30+R+5*ROW
+		# Hewn flat for it across two logs. Under it the wood has stayed paler than all
+		# the rest, and rust has run down from both nails.
+		var spot := Vector3(x,1.375,z+R*.62)
+		f.u_axis = Vector3.RIGHT
+		f.v_axis = Vector3.UP
 		for k in 2:
-			f.u_axis = Vector3.RIGHT
-			log_(Vector3(x-.44,y+k*ROW,z+.012),Vector3(x+.46,y+k*ROW,z+.012),R,R,PALE.lightened(.12))
+			f.box(spot+Vector3(0,(k-.5)*.15,0),Vector3(1.0,.148,R),Color(Color("d8bb8c").darkened(k*.05),.62+k*.2),Basis.IDENTITY,.03)
 		for s in [-1,1]:
-			f.box(Vector3(x+.01+s*.38,y+ROW*.5+.07,z+R+.005),Vector3(.035,.035,.03),Color(HOLE,.1))
+			var nail: Vector3 = spot+Vector3(s*.40,.05,R*.5+.004)
+			f.box(nail,Vector3(.052,.052,.012),Color(HOLE,.1),Basis(Vector3.BACK,.5))
+			for k in 3:
+				var long: float = [.13,.07,.10][k]
+				f.box(nail+Vector3((k-1)*.013,-.02-long*.5,-.004),Vector3(.014,long,.006),Color(Color("b98352"),.3))
 
 # Field stones under the lowest logs, more of them where the hill falls away.
 func footing():
@@ -298,9 +304,9 @@ func pipe():
 const ARM := .46              # how high a boat lies
 func brackets():
 	for z in [-1.15,1.15]:
-		log_(Vector3(-half.x+.05,ARM,z),Vector3(-half.x-.80,ARM+.05,z),.055,.045,WORN,7)
-		log_(Vector3(-half.x-.80,ARM+.0,z),Vector3(-half.x-.82,ARM+.16,z),.035,.03,WORN,6)
-		log_(Vector3(-half.x-.08,ARM-.42,z),Vector3(-half.x-.52,ARM,z),.04,.04,DARK,6)
+		log_(Vector3(half.x-.05,ARM,z),Vector3(half.x+.80,ARM+.05,z),.055,.045,WORN,7)
+		log_(Vector3(half.x+.80,ARM+.0,z),Vector3(half.x+.82,ARM+.16,z),.035,.03,WORN,6)
+		log_(Vector3(half.x+.08,ARM-.42,z),Vector3(half.x+.52,ARM,z),.04,.04,DARK,6)
 
 # ------------------------------------------------------------ what grows on it
 
