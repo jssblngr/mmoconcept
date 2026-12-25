@@ -4,6 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.74 · Odds and ends · 25 December 2026
+
+- **Small things were put right.**
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.73 · Your sea chest · 25 December 2026
 
 ![An old sea chest just inside the door of the Copper Kettle](art/chest/tavern.jpg)

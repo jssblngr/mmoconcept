@@ -60,7 +60,7 @@ static var CAPTAINS_PAY: int = PASSAGE.pay
 var voyage := {}
 # Whether the captain has already paid them off, which happens once.
 var sailed := false
-# What hangs at the right hip (weapons.gd). Travellers from before 0.74 have a
+# What hangs at the right hip (weapons.gd). Travellers from before 0.75 have a
 # sword, whoever has landed since the captain's dagger.
 var blade := "Sword"
 const BLADES := ["Sword","Dagger"]
@@ -178,6 +178,8 @@ var reviewing := ""
 # (voices.gd), when each last spoke, and the news they have been told.
 var heard := {}
 var greeted := {}
+# The night on which somebody's own moonlight led them over the lagoon. Not saved.
+var led := Moonlight.NEVER
 var told := []
 # What they have fetched for people in Pebblewick and for whom, each with the
 # day of the world it was (0.62, needs.gd), and how many odd things each has

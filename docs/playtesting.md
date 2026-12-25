@@ -1350,7 +1350,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 | Suite | Checks |
 | --- | --- |
 | `tests/wisp.gd` | Three times a runner, and no faster for a client that sends more; over what stops a runner; 100 s of wild steering that never leaves known ground, the end of a lane and a corner; what the owner is sent and what others are; seventeen things it may not do; hearing; the depth of a fall at seven times; raised while far away; signing out and in; spoilt saves; prediction against the server, edges and all; down and up the hive; the way over the lagoon (below); ten lights among ten travellers. Then solo play with the friend, from X to standing again. |
-| `sh tools/wisp.sh` | A server and two real clients. One falls 300 m off and drifts into town in 15 s, corrected by nothing, or now and then by the one step that a late packet costs a walker as well. The other sees a light without a name, speaks to it and is heard, and is told nothing of what it says or shares. He raises her while she is in town. |
+| `sh tools/wisp.sh` | A server and two real clients. One falls 300 m off and drifts into town in 15 s, corrected by nothing as a rule (the check allows 2 cm), and by a step or more when a word comes late, as it does a walker. On a choked machine that has been metres. The other sees a light without a name, speaks to it and is heard, and is told nothing of what it says or shares. He raises her while she is in town. |
 
 **Measured.** One of ten travellers together is sent 1,153 bytes; with ten lights among them 1,194. One of those lights is sent 1,255. A light costs the server about 10 to 60 microseconds a step (timings vary that much from run to run), and nothing when there is none.
 
@@ -1385,7 +1385,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 To take pictures: `tests/giving_views.gd`. To try it alone: hold an ember in solo play and press **Shift+F10**. It puts a badly hurt helper in front of you and empties your Spirit.
 
-**Linux, Godot 4.7.2, isolated saves, 0 failures after joining 0.67:** the seven gameplay suites and life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, moonlight, walks, content, wire, night, chunking, accounts, sharing, select, group, balance, hive, leaks, system, bar, giving, kindling, identity, departure, needs, guise, hair, folk, lagoon, water, ways, weather, archery, felling, forge, fishing, signs, mayors_house, tavern, delivery, danger, blows, new_stars, granary, hearths, atlas, landmarks, toll, satchel, lighthouse, pace, display, thunder, indoors, tiles, muse, splash and voyage. And `audio/trace.gd`, the hive's fights and `online.sh`.
+**Linux, Godot 4.7.2, isolated saves, 0 failures after joining 0.67:** the seven gameplay suites and life, care, raising, training, teachers, first ranks, untraining, ember, moonstone, moonlight, walks, content, wire, night, chunking, accounts, sharing, select, group, balance, hive, leaks, system, bar, giving, kindling, identity, departure, needs, guise, hair, folk, lagoon, water, ways, weather, archery, felling, forge, fishing, signs, mayors_house, tavern, delivery, danger, blows, new_stars, granary, hearths, atlas, landmarks, toll, satchel, lighthouse, pace, display, thunder, indoors, tiles, muse, splash and voyage. And `audio/trace.gd` and `online.sh`. *This page once named the hive's fights here too. What had run was `hive.gd`, which checks the hive and fights nobody. `hive_fights.gd` was run on 0.72.2, with and without what 0.68 to 0.72.1 changed for Healers alone: [no difference](economy.md#an-old-healer-alone).*
 
 **Two that come and go.** `shared.sh` and `ember.sh` each ended once with the complaint about meshes and leaked textures that [clients without a screen](#the-way-over-the-lagoon-and-the-pool-on-the-hill) make, with every check passed. Then each ran clean four times, and six times on `main` without this. `moon.sh` failed so too, and with an error of its own: its server looked for Mara after she had left again. After joining 0.67.1 all four ran clean, `shared.sh`, `online.sh`, `ember.sh` and `moon.sh`, and so did 34 suites run again. `snow.sh` now and then finds a step of about .08 m put right in deep snow, on `main` as well, once in seven.
 
@@ -1499,6 +1499,34 @@ The full round passed, and wisp, ember, life, the sound trace and the views with
 **Looked at in real renders** (software drawing, not the Mac): the light on the hill and in town with the interface about it, the pale Spirit bar, and the Abilities page with all eight things on it.
 
 **Guessed:** ten minutes of cold, eight metres, and whether anybody wants to pay that. **Nothing was tried on a Mac.**
+
+### The lagoon without a moon
+
+**Spoilers.** [What it is](teachers.md#the-way-over-the-lagoon) · [How it works](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both), steps 1 and 6 of the light
+
+**Change.** On a night without a way somebody’s own light shows the rocks, and carries them and whoever keeps close. Version 0.74.0, protocol 64, archive 21 as before.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/lagoon.gd` | At new moon: one over and back in their own light, each step foreseen exactly; just as far as it reaches, with ten lessons and with sixty; a friend led over and back; a friend who falls behind, goes back, or is fetched; the light going out half way, of itself, by hand and with whoever signs out; the pool’s light, a torch, the day and a client’s word, none of which do it; under a moon as before; Seren’s line; what is drawn. In 70 seconds |
+| the same, for whoever falls out there | Under a moon they lie where they fell and a Healer walks out and raises them; when it sets they are on dry ground within half a minute, and a Healer reaches them from the shore or from behind; the same when a light goes out or is carried away; nobody who lies on land is moved. As a light: told of no way and no moonlight there, the thread leads to wherever the body is by now, back into it, and to ground from the shore and from the middle of the water. All of it solo as well |
+| the same, over a delay | A friend 2.5 m behind and one at the very edge, at 0, 100 and 200 ms there and back: no correction at all |
+| `tests/wisp.gd` | A light that sees somebody with a light of their own isn’t told that it is theirs |
+| `sh tools/rocks.sh` | A real server and two real clients in a minute. One tries it alone, is led over, and goes home in the dark. Out on the rocks they were off by 0 and 2 cm, on a bad line (`NETEM="90 30 0.03"`) by 8 and 4 |
+
+**Measured.** With nobody alight it takes the server less than a millionth of a second a tick, and with ten lights far away eight.
+
+**Where it still flickers.** Whoever runs ahead, along the very edge of a friend’s light, is off by a step or two now and then. So is whoever pushes against the water at the moment it is lit.
+
+**Results,** joined with 0.69.1. 54 suites, `life` among them, and `rocks.sh`, `moon.sh`, `shared.sh`, `ember.sh` and `online.sh`. All pass but `giving`, which expected two numbers where there are three now, was corrected and passes. **Joined with 0.70.0:** 51 suites, `coach`, `three`, `carriage` and `crowd` among them, and the same five with real connections. `shared.sh` failed once with “wrong RID”, the fault of clients without a screen that is described above, although every step passed; the second time it ran clean.
+
+**Joined with 0.71.0 to 0.72.2,** when whoever falls could get up as a light. After 0.72.1 one full round: 84 suites clean, `life` and all named above among them, and `rocks.sh`, `wisp.sh`, `moon.sh`, `shared.sh`, `ember.sh`, `online.sh` and `coach.sh` one after another. After 0.72.2 only `coach` and `chunking` again. What fails does so on `main` without this as well: `hands` twice as before; `roofs` once and `creatures` four times since 0.71, because the big shrine isn’t in [roofs.gd](../game/world/roofs.gd) and the two kinds of wisp are too alike for the suite; `hive_fights` twice, because it gives the Queen only three tries: over a hundred fights four Fighters and a Healer of 600 ranks win a third, on 0.71.0 as on 0.72.2; `relief` and `expedition`, which expect the old map.
+
+**Found by it, and mended.** The water first left the body just where the sand begins, and there a Healer’s hand didn’t reach it. And out on the rocks nobody could be mended or raised at all, moon or no moon, since 0.64.
+
+**`wisp.sh` is too close to its limit, on `main` as well.** It allows a light to be put right by 66 cm once on the way, two steps. In 13 runs here it was 17 to 80 cm, four times over; in 11 on `main` without this 0 to 80, once over. That is a difference chance can make, and nothing of this change runs for a light on its way. In `tests/wisp.gd`, where no packet is late, both sides agree exactly.
+
+**Looked at in a render** ([it](art/moonlight/led.jpg), software drawing, not the Mac). At first the rocks could be seen further off and not at their own feet, where the lit water outshone them. A body brought ashore lies on dry sand, its feet towards the water. **Nothing of it was tried on a Mac.**
 
 ## A wisp's speed, and where you have walked
 
@@ -2548,21 +2576,23 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 
 **Needs the Mac.** Whether the chest is found without being told, whether moving things is quick enough with a trackpad, and whether anybody still notices their satchel filling up.
 
-## 0.74 · Three weapons to tell apart
+## 0.75 · Three weapons to tell apart
 
-*On the branch `claude/weapons`.* **Change.** What is in the hand decides a blow. A real dagger for newcomers, and a maul to try in solo play. [Status and Mac route](project-status.md#074--three-weapons-to-tell-apart--25-december) · [Choices](decisions.md#25-december--weapons-the-first-step).
+*On the branch `claude/weapons`.* **Change.** What is in the hand decides a blow. A real dagger for newcomers, and a maul to try in solo play. [Status and Mac route](project-status.md#075--three-weapons-to-tell-apart--25-december) · [Choices](decisions.md#25-december--weapons-the-first-step).
 
 **New suite,** `tests/weapons.gd` (8 s, isolated storage): the sword to the last number, two cuts to a blow, the maul's late landing and what it does when the creature has gone, changing in the middle of a swing, the three states, two hands against a torch, an ember and a bow, Bram's hilt, saves from before and after, what a client is told, and **Z** in solo play and online.
 
 **New numbers, which pass or fail nothing:** `tests/arms.gd` (what each weapon wins) and `tests/purse.gd` (what a newcomer earns in an hour). **For looking at:** `tests/weapon_views.gd`.
 
-**Linux, Godot 4.7.2, isolated saves, 25 December 2026. Not finished.** 0 failures before and after in route, combat, traveler, hunt, replay, settlement, respawn, blows, voyage, archery, bar, teachers, kindling, wire, satchel, character_studio, content and `life.sh`. After only: weapons, accounts, sharing, select, `online.sh`, care, identity, delivery, training, danger, elusive and coach.
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026. ** 0 failures before and after in route, combat, traveler, hunt, replay, settlement, respawn, blows, voyage, archery, bar, teachers, kindling, wire, satchel, character_studio, content and `life.sh`. After only: weapons, accounts, sharing, select, `online.sh`, care, identity, delivery, training, danger, elusive, coach, balance, wild, raising, moonlight, tibb, crowd, ember and earth.
 
-**`shared.sh` failed one check once,** "authority patrols away from players", and passed on the untouched copy. Being looked into.
+**`shared.sh` failed one check once,** "authority patrols away from players", and passed eight times after. It is chance, not weapons: on the untouched copy that creature strays outside what the test expects in 5 of 290 tries.
 
-**`hands` fails one check here and on the untouched copy:** with a busy snapshot the message is 1394 bytes.
+**`hands` fails one check here and on the untouched copy:** with a busy snapshot the message is 1394 bytes. `creatures`, `departure` and `expedition` fail on both copies too.
 
-**Expectations changed on purpose.** Protocol 64, archive 22, and one more number in what a client is told: what a shot costs, beside what a swing does.
+**Again with 0.74.0 joined in:** 0 failures in the seven core suites, weapons, wire, content, chunking, chest, needs, night, accounts, sharing, select, voyage, archery, blows, bar, satchel, kindling, teachers, wisp, untraining, `life.sh`, `shared.sh` and `online.sh`. **Not done:** `first_steps` was stopped at 500 seconds without a result, and wasn't tried on the untouched copy.
+
+**Expectations changed on purpose.** Protocol 65, archive 22, and one more number in what a client is told: what a shot costs, beside what a swing does.
 
 **Looked at:** each weapon from ready to struck on the Human, the Halfling woman, the Knott and the Frosk woman, and in the world at play zoom with a crab. **Changed after looking:** the maul's grip came down with its end in the face.
 

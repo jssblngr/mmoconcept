@@ -58,6 +58,7 @@ var ways := []           # concealed ways: {tile, name, rank, a, b, r, site}
 var sites := []          # parts of shared discoveries: {tile, name, site, part, at}
 var seams := []          # ways down and back up: {tile, name, to, at, in, r, shift}
 var open_sites := {}
+var bearers := []        # whose own moonlight falls on the ground: [where, how far] (lagoon.gd)
 var gates := []          # guarded gates (toll.gd): {tile, name, gate, at, along, half}
 var targets := []        # training targets (archery.gd): {tile, name, at}
 const SITES := ["lagoon","lighthouse"]

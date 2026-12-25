@@ -1,10 +1,10 @@
-# The Clearing · POC 0.74.0 on this branch, 0.73.0 on `main`
+# The Clearing · POC 0.75.0 on this branch, 0.74.0 on `main`
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.74 · Three weapons to tell apart · 25 December
+## 0.75 · Three weapons to tell apart · 25 December
 
-**On the branch `claude/weapons`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.74.0`, protocol 64, archive 22, tile check unchanged. The numbers may move when it joins `main`. **Once 0.74 has saved a traveller, 0.73 can’t open them,** so keep a copy of the save before trying it.
+**On the branch `claude/weapons`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.75.0`, protocol 65, archive 22, tile check unchanged. The numbers may move when it joins `main`. **Once 0.75 has saved a traveller, 0.74 can’t open them,** so keep a copy of the save before trying it.
 
 ![The dagger, the sword and the maul, each from ready to struck](art/weapons/three.jpg)
 
@@ -24,6 +24,12 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 7. Hold the maul and press **Shift+Z**, for the training you really have. Either it stays on the ground, or it swings you.
 8. With the maul in hand, press **F** for the torch. The maul should go.
 9. Turn the sound up for one more round. Do the three sound right?
+
+## 0.74 · Odds and ends · 25 December
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.74.0`, protocol 64; archive 21 and tile check `1991ac30c6f5` as before. **Host and players update together.** Saves are untouched.
+
+What it is, with a picture and the Mac playtest route, is on the [spoiler page](teachers.md#a-playtest-route-for-both): step 6 of the second list, about five minutes, solo. No page a player reads says more than that small things were put right. [Checks](playtesting.md)
 
 ## 0.73 · The sea chest · 25 December
 

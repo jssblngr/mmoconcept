@@ -193,7 +193,7 @@ func refused(saves: Dictionary):
 		spoil[1].call(bad)
 		check(not archive.valid(bad,Book.ITEMS,Book.LESSONS),"refused: "+spoil[0])
 	var newer: Dictionary = good.duplicate(true)
-	newer.version = 21.0
+	newer.version = float(load("res://archive.gd").NEWEST+1)
 	check(open(write(newer))==null and FileAccess.file_exists("user://old.json"),"what a later game wrote is left alone")
 
 # How slow it is without, how much each lesson helps, and a new Healer's hand.

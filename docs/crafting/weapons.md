@@ -14,7 +14,7 @@ This answers what [the class session](https://github.com/jssblngr/mmoconcept/blo
 
 ## Built: the first experiment
 
-*On `claude/weapons` as 0.74.0, not on `main`. Tested on Linux. **Nobody has played it.*** [Mac route](../project-status.md#074--three-weapons-to-tell-apart--25-december)
+*On `claude/weapons` as 0.75.0, not on `main`. Tested on Linux. **Nobody has played it.*** [Mac route](../project-status.md#075--three-weapons-to-tell-apart--25-december)
 
 ![The dagger, the sword and the maul, each from ready to struck](../art/weapons/three.jpg)
 
