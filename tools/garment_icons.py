@@ -73,12 +73,12 @@ def tabard():
     p.cut([(120, 306), (392, 306)], 15)
     p.cut([(256, 306), (256, 500)], 15)                      # the slit it rides with
     c = np.array([256, 188])                                 # the sun
-    p.dot(*c, 26)
+    p.dot(*c, 23)
     for i in range(12):
         a = i * np.pi / 6
         d, n = np.array([np.sin(a), -np.cos(a)]), np.array([np.cos(a), np.sin(a)])
-        far = 62 if i % 2 == 0 else 52
-        p.fill([c + d * 34 - n * 8, c + d * far, c + d * 34 + n * 8], on=0)
+        far = 66 if i % 2 == 0 else 58                       # The Requited's rays point inward.
+        p.fill([c + d * far - n * 10, c + d * 33, c + d * far + n * 10], on=0)
     p.write("sun-tabard")
 
 
