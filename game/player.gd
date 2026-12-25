@@ -39,6 +39,8 @@ var blow := 0.0
 # (instance id -> [lain when pressed, their reach]); help is the combined
 # reach of the Healers near (server); fall is the band a client is shown.
 var lain := 0.0
+var dressed := false         # a bandage on, and their Health a moment ago (dressing.gd)
+var dressed_at := 0.0
 var sinks := true         # whether a fall grows deeper the longer they lie (not coach.gd)
 var hands := {}
 var help := 0.0

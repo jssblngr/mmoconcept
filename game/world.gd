@@ -12,6 +12,7 @@ static var MENDING: Dictionary = Care.Training.MENDING
 const Lagoon = preload("res://lagoon.gd")
 const Folk = preload("res://folk.gd")
 const Coach = preload("res://coach.gd")
+const Dressing = preload("res://dressing.gd")
 const Clock = preload("res://clock.gd")
 const Weather = preload("res://weather.gd")
 const Hands = preload("res://making/hands.gd")
@@ -458,6 +459,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		if not g.book.change(id,key=="off"):
 			return {}
 		f.log_event("Changed your attire.")
+	elif verb=="use" and id==Dressing.ITEM:
+		if not Dressing.apply(g.book,g.threatened()):
+			return {}
 	elif verb=="body" and dev and Wardrobe.chosen(key) and key!=g.book.body:
 		# Who somebody is was settled aboard ship (0.58). Only a development
 		# server lets them change it here.
@@ -1000,6 +1004,8 @@ func step():
 		if hp>0:
 			f.retaliate(who,tick,awake)
 			g.tending = Services.recover(f,g.tending,g.active,g.safe(),DT)
+			if f.player.dressed:
+				Dressing.step(f,g.active,g.threatened(),DT)
 			if hp>f.player.health:
 				g.dirty = true
 				draw.note(who,f.motion.point)

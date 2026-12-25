@@ -13,6 +13,8 @@ const Residents = preload("res://residents.gd")
 const Content = preload("res://content.gd")
 const Protocol = preload("res://protocol.gd")
 const Care = preload("res://care.gd")
+const Services = preload("res://services.gd")
+const Dressing = preload("res://dressing.gd")
 const DT := 1.0/60
 var failures := 0
 var checks := 0
@@ -25,6 +27,10 @@ func check(ok: bool,what: String):
 		printerr("FAIL ",what)
 
 func _initialize():
+	go()
+
+func go():
+	await process_frame
 	Content.hint("no_bow")
 	words()
 	asked()
@@ -39,6 +45,9 @@ func _initialize():
 	no_farm()
 	left()
 	sent()
+	the_fort()
+	bandaged()
+	await left_alone()
 	print("Coach: %d checks, failures %d" % [checks,failures])
 	quit(1 if failures else 0)
 
@@ -422,3 +431,137 @@ func sent():
 	g.fight.motion.point = Haul.point(1500.0)+Vector2(0,60)
 	tick(w,5)
 	check(w.snapshot(g)[8].all(func(r): return r[0]!="carrier"),"and nobody is told who can't see him")
+
+# ---------------------------------------------------------------- the fort goes without
+
+func the_fort():
+	var w := fresh()
+	var g = w.guest()
+	g.who = "Mara"
+	g.peer = 7
+	w.people.Mara = g
+	g.fight.motion.point = Residents.PEOPLE.quartermaster.home+Vector2(0,1.2)
+	Residents.put("quartermaster",Residents.PEOPLE.quartermaster.home)
+	w.clock.day = at(100,20)
+	w.coach.day = w.clock.day
+	g.book.glints = 40
+	var said: Dictionary = w.interact(g,"meet","quartermaster","") if w.has_method("interact") else Services.greet(g.book,"quartermaster",w.context(g))
+	check(said.dearer==0,"three glints while all is well")
+	said = Services.answer(g.book,"quartermaster","bandage",false,w.context(g))
+	check(g.book.glints==37 and g.book.bag.get("bandage",0)==1,"a bandage for three: %s" % said.message)
+	Services.answer(g.book,"quartermaster","bandage",false,w.context(g))
+	check(g.book.bag.get("bandage",0)==2,"and another")
+	w.coach.short = {"since":at(98,12),"down":true,"s":1500.0,"out":true}
+	said = Services.greet(g.book,"quartermaster",w.context(g))
+	check(said.dearer==2 and said.message==Haul.PLAN.fort.dearer[1],"dearer by two after two days: %s" % said)
+	var before: int = g.book.glints
+	Services.answer(g.book,"quartermaster","bandage",false,w.context(g))
+	check(before-g.book.glints==5,"which is what is taken")
+	g.book.glints = 4
+	said = Services.answer(g.book,"quartermaster","bandage",false,w.context(g))
+	check(g.book.glints==4 and g.book.bag.bandage==3 and "short" in said.message,"four is not five: %s" % said.message)
+	w.coach.short.since = at(40,12)
+	check(Services.greet(g.book,"quartermaster",w.context(g)).dearer==Haul.PLAN.fort.most,"but never more than so much")
+	for id in ["quay","factor","loom","reed"]:
+		check(Services.greet(g.book,id,w.context(g)).dearer==0,id+" asks what they always asked")
+	var question: String = Haul.PLAN.asked.question
+	for id in Haul.PLAN.asked:
+		if id!="question":
+			check(Services.answer(g.book,id,question,false,w.context(g)).message==Haul.words(Haul.asked(id,w.coach.whereabouts()),w.coach.day),id+" can be asked")
+	check(not Services.answer(g.book,"loom",question,false,w.context(g)).has("message"),"and nobody else")
+
+func bandaged():
+	var w := fresh()
+	w.folk.start(9.0)
+	var on := scene(w)
+	var g = on[0]
+	var beast = on[1]
+	w.habitat.only([])
+	var p = g.fight.player
+	g.book.bag.bandage = 3
+	p.health = p.vitality*.8
+	check(not Dressing.apply(g.book,false) and g.book.bag.bandage==3,"no use to whoever is well enough")
+	p.health = 0
+	check(not Dressing.apply(g.book,false) and p.health==0,"nor to the fallen")
+	p.health = 10
+	check(not Dressing.apply(g.book,true),"nor with something after them")
+	check(Dressing.apply(g.book,false) and g.book.bag.bandage==2,"one is used up")
+	check(not Dressing.apply(g.book,false) and g.book.bag.bandage==2,"but not two at once")
+	tick(w,600)
+	check(absf(p.health-20.0)<.2,"a point of Health a second: %.2f" % p.health)
+	g.active = true
+	g.direction = Vector2.LEFT
+	g.received = 1<<30
+	tick(w,120)
+	check(absf(p.health-20.0)<.2,"not on the move")
+	g.active = false
+	tick(w,60*60)
+	check(absf(p.health-p.vitality*.5)<.1 and not p.dressed,"and up to half: %.1f" % p.health)
+	p.health = 10
+	Dressing.apply(g.book,false)
+	tick(w,30)
+	p.health -= 5
+	tick(w,60)
+	check(not p.dressed and p.health<6,"a bite is the end of it")
+	check(beast!=null and g.book.bag.bandage==1,"three less two")
+
+# ---------------------------------------------------------------- playing alone
+
+func left_alone():
+	var scene_ = load("res://coast.tscn").instantiate()
+	scene_.set_physics_process(false)
+	root.add_child(scene_)
+	await process_frame
+	scene_.set_physics_process(false)
+	check(scene_.coach!=null and scene_.fight.ward==scene_.coach,"he is there in solo play")
+	var f = scene_.fight
+	scene_.clock.day = at(100,9)
+	scene_.clock.hour = 9.0
+	scene_.folk.start(9.0)
+	var here := Haul.point(1500.0)
+	scene_.coach.short = {"since":at(98,20),"down":true,"s":1500.0,"out":true}
+	f.motion.point = here+Vector2(-4,0)
+	f.only([])
+	for i in 60:
+		scene_.live(DT)
+	check(me.fallen and scene_.coach.fight!=null,"and lies there as well")
+	check(scene_.down_here()!="","whoever stands there is told: %s" % scene_.down_here())
+	scene_.book.profession = "Healer"
+	scene_.book.stone = true
+	scene_.book.apply_training()
+	var up := false
+	for i in 240:
+		f.motion.point = here+Vector2(-.7,0)
+		f.care.press(scene_.book,Vector2.RIGHT,true,[scene_.coach.fight],DT)
+		scene_.live(DT)
+		if not me.fallen:
+			up = true
+			break
+	check(up and not scene_.coach.short.down,"a Healer playing alone can raise him")
+	check(not FileAccess.file_exists("user://coach.json"),"and a test keeps nothing")
+	# Something comes for him while the hero stands further off.
+	var beast = null
+	for c in f.actors:
+		if c.definition.habit=="territorial" and c.definition.bites:
+			beast = c
+			break
+	f.only([beast])
+	f.settle(beast)
+	beast.health = beast.definition.health
+	var place: Vector2 = scene_.coach.fight.motion.point
+	beast.home = place+Vector2(2.0,1.0)
+	beast.den = beast.home
+	beast.habitat = beast.home
+	beast.point = beast.home
+	f.motion.point = place+Vector2(0,18)
+	f.motion.ensure_at(f.motion.point)
+	var before: float = scene_.coach.fight.player.health
+	var hero: float = f.player.health
+	for i in 60*25:
+		scene_.live(DT)
+		f.step(Vector2.RIGHT,false,DT)
+		if scene_.coach.fight.player.health<before-3:
+			break
+	check(scene_.coach.fight.player.health<before,"what lives by the road can bite him there too")
+	check(f.player.health>=hero,"and not the hero")
+	scene_.free()

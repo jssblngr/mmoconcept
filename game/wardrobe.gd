@@ -433,7 +433,8 @@ var fight
 var checkpoint := {}
 var archive = preload("res://archive.gd").new()
 
-func trade(who: String,id: String,count:=1) -> bool:
+# dearer: what is asked on top of the price, just now (haul.gd).
+func trade(who: String,id: String,count:=1,dearer:=0) -> bool:
 	if who=="factor" and PRICES.has(id) and count>0 and bag.get(id,0)>=count:
 		glints += PRICES[id]*count
 		spend(id,count)
@@ -441,7 +442,9 @@ func trade(who: String,id: String,count:=1) -> bool:
 	if ITEMS.has(id) and ITEMS[id].slot=="Mantle" and "pattern" not in visits:
 		return false
 	var price: int = STOCK.get(who,{}).get(id,-1)
-	if price<0 or glints<price or bag.has(id) or worn.values().has(id) or not room_for(id):
+	if price>=0:
+		price += dearer
+	if price<0 or glints<price or bag.has(id) and ITEMS[id].slot or worn.values().has(id) or not room_for(id):
 		return false
 	glints -= price
 	add(id)

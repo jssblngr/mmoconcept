@@ -1334,7 +1334,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","slot","note","color","rare"],where)
+		c.only(d,["title","slot","note","color","rare","use"],where)
 		var item := {}
 		item["title"] = c.text(d,"title",where)
 		item["slot"] = c.text(d,"slot",where)
@@ -1350,6 +1350,12 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 				item["rare"] = d.rare
 			else:
 				c.wrong(where,"rare","true or false",d.rare)
+		# Gone once it has been used. What it does is in dressing.gd.
+		if d.has("use"):
+			if d.use is bool and not (d.use and item.slot):
+				item["use"] = d.use
+			else:
+				c.wrong(where,"use","true or false, and only for goods with an empty slot",d.use)
 		catalogue[id] = item
 	out["items"] = catalogue
 	var listed: bool = source.get("items") is Dictionary
@@ -1392,8 +1398,8 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 			wares[id] = c.whole(d,id,where,0)
 			if listed and not catalogue.has(id):
 				c.say('%s sells "%s", but there is no item with that id.%s' % [where,id,c.guess(id,catalogue.keys())])
-			elif listed and catalogue[id].slot=="":
-				c.say('%s sells "%s", which cannot be worn. Shops sell clothing; goods go under selling.' % [where,id])
+			elif listed and catalogue[id].slot=="" and not catalogue[id].get("use",false):
+				c.say('%s sells "%s", which cannot be worn or used. Goods go under selling.' % [where,id])
 		stock[who] = wares
 	out["stock"] = stock
 	var prices := {}

@@ -1,5 +1,5 @@
 {
-	"about": "The carrier's day and his words (haul.gd, coach.gd). One way along supply_road.json a day of the world: out from the pier to Fort Rostock on even days, back on odd ones, and he sleeps where he ends up. leaves is the hour he sets out, pace metres a second. Each stop is the place on his road nearest to near, for so many real seconds. passengers is the fewest and the most who get on in a day, odd the one that is counted by itself, and what it is called afterwards: both are the same all day, in everything anybody says. says: what he mutters, eighty letters at most. meets: who he talks to at a stop on the way out, in turn. asked: what the people along the road say when somebody asks whether he's been by. {Aboard} and {aboard} are how many passengers in words, {fewer} is three less, {odd} and {thing} the odd one.",
+	"about": "The carrier's day and his words (haul.gd, coach.gd). One way along supply_road.json a day of the world: out from the pier to Fort Rostock on even days, back on odd ones, and he sleeps where he ends up. leaves is the hour he sets out, pace metres a second. Each stop is the place on his road nearest to near, for so many real seconds. passengers is the fewest and the most who get on in a day, odd the one that is counted by itself, and what it is called afterwards: both are the same all day, in everything anybody says. fort: who sells there, the most glints anything of theirs goes up by, one a day, while Barrow lies on the road, and what they say of it. says: what he mutters, eighty letters at most. meets: who he talks to at a stop on the way out, in turn. asked: what the people along the road say when somebody asks whether he's been by. {Aboard} and {aboard} are how many passengers in words, {fewer} is three less, {odd} and {thing} the odd one.",
 	"leaves": 6.5,
 	"pace": 1.3,
 	"stops": {
@@ -59,6 +59,7 @@
 			"hat"
 		]
 	],
+	"fort": {"seller": "quartermaster", "most": 6, "dearer": ["It’s a bit more today. There’s a bit less of it.", "More again. I’ve been counting the same four things since breakfast."], "sold": "One bandage. I’ll write down that it left on purpose."},
 	"says": {
 		"off": [
 			"Everybody on? Good. Nobody says no.",

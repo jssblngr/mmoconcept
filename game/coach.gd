@@ -30,6 +30,7 @@ const CLEAR := 1.5           # metres he wants free ahead of him
 const TOUGH := 160.0         # Health. He is a Knott, and doesn't hit back
 const MENDS := 1.5           # Health a second, once nothing has bitten him for a while
 const EARSHOT := 16.0
+const KNOWN := 3.0           # so many times as far off as he is, to whatever lives by the road
 const PARTING := .12         # hours before he leaves, when Chum has something to say
 const EASY := 14.0           # as deep a fall as any Healer can raise somebody from, and his is no deeper
 
@@ -91,7 +92,7 @@ func whereabouts() -> Dictionary:
 # What anybody on the road can say of him (services.gd).
 func report() -> Dictionary:
 	var at := whereabouts()
-	return {"s":at.s,"out":at.out,"day":day}
+	return {"s":at.s,"out":at.out,"day":day,"dearer":mini(Haul.dearer(short,day),Haul.PLAN.fort.most)}
 
 func lies() -> bool:
 	return short.get("down",false)
@@ -335,7 +336,12 @@ func draws(c,nearest: float) -> bool:
 	var d: float = p.distance_to(c.point)
 	if d>Encounter.SLEEP:
 		return false
-	return c.quarry==WHO and c.alert and Encounter.keeps(c,p) or d<nearest and Encounter.heeds(c,p,fight.motion.velocity.length())
+	if c.quarry==WHO and c.alert and Encounter.keeps(c,p):
+		return true
+	# They have seen him go by every day of their lives, and let him, unless he is nearly upon
+	# them or somebody has stirred them up.
+	var seems: Vector2 = p if c.alert else c.point+(p-c.point)*KNOWN
+	return d<nearest and Encounter.heeds(c,seems,fight.motion.velocity.length())
 
 # ------------------------------------------------------------ what he says
 

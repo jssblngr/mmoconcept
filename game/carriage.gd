@@ -154,6 +154,7 @@ func build():
 	lantern.position = (Vector3(.37,1.02,.24)-AXLE)*SIZE
 	lantern.scale = Vector3.ONE*.62
 	driver = Driver.new()
+	driver.coach = self
 
 func seat_at(p: Vector3) -> Vector3:
 	return (Vector3(0,FLOOR,-.37)-AXLE)*SIZE+p
@@ -164,6 +165,10 @@ func part(path: String,paint: Material,onto: Node3D) -> MeshInstance3D:
 	m.material_override = paint
 	onto.add_child(m)
 	return m
+
+# Where he takes hold of it, 1 for the shaft on his left. A little above, for his wrist.
+func shaft(side: float) -> Vector3:
+	return body.global_transform*((Vector3(GRIP.x*side,GRIP.y,GRIP.z)-AXLE)*SIZE+Vector3(0,.05,0))
 
 func light_point() -> Vector3:
 	return lantern.global_position+Vector3(0,.25,0)
@@ -303,11 +308,20 @@ static func sit(on: Node3D,thing: String):
 class Driver extends "res://voyage/manners.gd":
 	var hold := 1.0       # 0 empty hands, 1 on the shafts
 	var pulls := 0.0
-	# Where his hands go, metres from his shoulders: outward, up, and back is +z.
-	var reach := Vector3(.12,-.38,.06)
+	var coach
 	func act(actor,dt: float):
 		lean = .13*pulls
 		super(actor,dt)
-		if hold>.01:
-			for side in ["L","R"]:
-				actor.hold_out(side,reach,Vector3(0,.25,-1),hold,Vector3(.45,-.6,.9))
+		if hold<=.01:
+			return
+		# The coach leans with the road and he doesn't, so his hands go where the shafts are.
+		var rig: Skeleton3D = actor.skeleton
+		var turn: Basis = (actor.model.transform.basis*actor.skeleton_turn()).orthonormalized()
+		for side in ["L","R"]:
+			var out := 1.0 if side=="R" else -1.0
+			var arm: Transform3D = rig.get_bone_global_pose(rig.find_bone("Arm"+side))
+			var elbow: Vector3 = rig.get_bone_global_pose(rig.find_bone("Elbow"+side)).origin
+			var wrist: Vector3 = rig.get_bone_global_pose(rig.find_bone("Hand"+side)).origin
+			var long := arm.origin.distance_to(elbow)+elbow.distance_to(wrist)
+			var to: Vector3 = turn*(rig.global_transform.affine_inverse()*coach.shaft(-out)-arm.origin)/(long/.515)
+			actor.hold_out(side,Vector3(to.x*out,to.y,to.z),Vector3(0,.25,-1),hold,Vector3(.45,-.6,.9))

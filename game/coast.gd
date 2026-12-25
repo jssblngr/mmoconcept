@@ -61,6 +61,7 @@ const Moonlight = preload("res://moonlight.gd")
 const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
 const Coach = preload("res://coach.gd")
+const Dressing = preload("res://dressing.gd")
 const Haul = preload("res://haul.gd")
 var neighbors := preload("res://neighbors.gd").new()
 # The way over the lagoon: solo play works it out, online the server says.
@@ -327,6 +328,7 @@ func _ready():
 		forecast.coast = self
 		add_child(forecast)
 	panel.request_drop.connect(set_down)
+	panel.request_use.connect(use_up)
 	panel.request_stone.connect(toggle_stone)
 	system.coast = self
 	add_child(system)
@@ -1837,6 +1839,14 @@ func collect():
 	persist()
 
 # Goods left on the ground: to make room, or for somebody else (world.gd).
+# Something that is gone once it has been used (dressing.gd).
+func use_up(id: String):
+	if net:
+		net.send("use",id)
+	elif id==Dressing.ITEM and Dressing.apply(book,threatened()):
+		refresh()
+		persist()
+
 func set_down(id: String,every: bool):
 	if fight.player.health<=0:
 		return
@@ -1941,6 +1951,8 @@ func gather():
 
 func recover(dt: float):
 	tending = Services.recover(fight,tending,following,safe(),dt)
+	if fight.player.dressed:
+		Dressing.step(fight,following,threatened(),dt)
 
 func update_actions(dt: float):
 	placing = maxf(0,placing-dt)
@@ -2073,6 +2085,7 @@ func apply_answer(result):
 		talk.message = result.message
 	if result.has("offers"):
 		talk.offers = result.offers
+	talk.dearer = int(result.get("dearer",talk.dearer))
 	if result.has("selected"):
 		panel.selected = result.selected
 	if result.has("tending"):
