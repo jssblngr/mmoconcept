@@ -45,13 +45,14 @@ func run():
 	if at_:
 		house = load("res://props/buildings/turf_house.tscn").instantiate()
 		house.board_gone = true
+		house.paddle = true
 		scene.add_child(house)
 		boat = load("res://props/coastal/canoe.tscn").instantiate()
 		scene.add_child(boat)
 		var ground: float = scene.motion.map.height(Vector2(at_[0],at_[1]))
 		house.position = Vector3(at_[0],ground,-at_[1])
 		house.rotation_degrees.y = at_[2]
-		var lies := Transform3D(Basis(Vector3.BACK,PI),Vector3(house.half.x+.52,house.ARM+.05+.30+.02,.2))
+		var lies := Transform3D(Basis(Vector3.BACK,PI),Vector3(house.half.x+.93,house.ARM+.05+.30+.02,.25))
 		boat.transform = house.transform*lies
 		for one in [house,boat]:
 			one.reset_physics_interpolation()

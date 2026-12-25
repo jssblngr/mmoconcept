@@ -46,6 +46,23 @@ func stick(a: Vector3,b: Vector3,ra: float,rb: float,colour: Color,sides:=6):
 		if ra>.001:
 			triangle(a,a+q*ra,a+p*ra,tone)
 
+# The same without its two ends, for whatever they are hidden in.
+func tube(a: Vector3,b: Vector3,ra: float,rb: float,colour: Color,sides:=6):
+	var along := (b-a).normalized()
+	var side := along.cross(Vector3.RIGHT if absf(along.x)<.8 else Vector3.UP).normalized()
+	var other := along.cross(side)
+	for i in sides:
+		var p := side*cos(i*TAU/sides)+other*sin(i*TAU/sides)
+		var q := side*cos((i+1)*TAU/sides)+other*sin((i+1)*TAU/sides)
+		quad(a+p*ra,a+q*ra,b+q*rb,b+p*rb,colour.darkened(rng.randf()*.22))
+
+# A round flat end, seen from out.
+func disc(at: Vector3,out: Vector3,r: float,colour: Color,sides:=8):
+	var side := out.cross(Vector3.RIGHT if absf(out.x)<.8 else Vector3.UP).normalized()
+	var other := out.cross(side)
+	for i in sides:
+		triangle(at,at+(side*cos(i*TAU/sides)+other*sin(i*TAU/sides))*r,at+(side*cos((i+1)*TAU/sides)+other*sin((i+1)*TAU/sides))*r,colour)
+
 # A box about its middle, turned by basis. Each side a shade of its own.
 func box(at: Vector3,size: Vector3,colour: Color,turn:=Basis.IDENTITY,vary:=.10):
 	var h := size*.5

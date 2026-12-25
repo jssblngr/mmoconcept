@@ -47,6 +47,11 @@ static var _green: ShaderMaterial
 	set(value):
 		arms = value
 		raise_logs()
+## A paddle leaning by the door.
+@export var paddle := false:
+	set(value):
+		paddle = value
+		raise_logs()
 ## Two nail holes and a paler patch over the door, where a board has been.
 @export var board_gone := false:
 	set(value):
@@ -67,7 +72,7 @@ func automatic() -> Array:
 		row(out,Vector2(-half.x+.2,side*(half.y-.2)),Vector2(half.x-.2,side*(half.y-.2)),r)
 		row(out,Vector2(side*(half.x-.2),-half.y+.2),Vector2(side*(half.x-.2),half.y-.2),r)
 	if arms:
-		row(out,Vector2(half.x+.5,-1.75),Vector2(half.x+.5,1.75),.3)
+		row(out,Vector2(half.x+.75,-1.9),Vector2(half.x+.75,1.9),.42)
 	return out
 
 func row(out: Array,a: Vector2,b: Vector2,r: float):
@@ -83,7 +88,7 @@ func _ready():
 func raise_logs():
 	if not is_inside_tree():
 		return
-	var key := [half,rows,over,arms,board_gone,number]
+	var key := [half,rows,over,arms,paddle,board_gone,number]
 	if not _made.has(key):
 		_made[key] = [build(),grass()]
 	var walls: MeshInstance3D = get_node_or_null("Logs")
@@ -141,12 +146,14 @@ func log_(a: Vector3,b: Vector3,ra: float,rb: float,colour:=LOG,sides:=9):
 
 # A log with its two ends sawn, paler and ringed.
 func whole(a: Vector3,b: Vector3,r: float,colour:=LOG):
-	log_(a,b,r,r*.96,colour)
 	var way := (b-a).normalized()
+	f.u_axis = way
+	f.v_axis = Vector3.UP if absf(way.y)<.7 else Vector3(.7,0,.7)
+	f.tube(a,b,r,r*.96,Jetty.tone(f,colour),8)
 	for end in [[a,-way,r],[b,way,r*.96]]:
-		var wood: Color = PALE.lerp(WORN,f.rng.randf_range(.3,.9))
-		log_(end[0]-end[1]*.02,end[0]+end[1]*.012,end[2]*.97,end[2]*.93,wood)
-		log_(end[0],end[0]+end[1]*.016,end[2]*.5,end[2]*.48,wood.darkened(.22),8)
+		var wood: Color = Jetty.tone(f,PALE.lerp(WORN,f.rng.randf_range(.3,.9)),.05)
+		f.disc(end[0],end[1],end[2],wood,8)
+		f.disc(end[0]+end[1]*.006,end[1],end[2]*.52,Color(wood.darkened(.22),wood.a),6)
 
 func weathered(i: int) -> Color:
 	# The lowest logs are the darkest, and drier under the eaves.
@@ -167,6 +174,8 @@ func build() -> ArrayMesh:
 	rim_()
 	if arms:
 		brackets()
+	if paddle:
+		blade()
 	var out: ArrayMesh = f.finish(Jetty.look())
 	f = Forge.new(500+number)
 	f.grain = 1.4
@@ -182,20 +191,22 @@ func walls():
 		var far: float = .16+.055*i+f.rng.randf()*.06
 		for s in [-1,1]:
 			whole(Vector3(s*half.x,y+ROW*.5,-half.y-far),Vector3(s*half.x,y+ROW*.5,half.y+far),R*f.rng.randf_range(.95,1.05),weathered(i))
-		cross(-1,y,half.x+far,i)
+		# Sawn short on the side where a boat goes past them.
+		var right: float = half.x+(.17 if arms else far)
+		cross(-1,y,half.x+far,right,i)
 		if y>1.22:
-			cross(1,y,half.x+far,i)
+			cross(1,y,half.x+far,right,i)
 		else:
 			# Round the door.
 			whole(Vector3(-half.x-far,y,half.y),Vector3(-1.02,y,half.y),R,weathered(i))
-			whole(Vector3(-.12,y,half.y),Vector3(half.x+far,y,half.y),R,weathered(i))
+			whole(Vector3(-.12,y,half.y),Vector3(right,y,half.y),R,weathered(i))
 	var h := rows*ROW
 	for s in [-1,1]:
 		f.box(Vector3(s*half.x,-.30+h*.5,0),Vector3(R*1.0,h,half.y*2),Color(DARK.darkened(.45),.3))
 		f.box(Vector3(0,-.30+h*.5,s*half.y),Vector3(half.x*2,h,R*1.0),Color(DARK.darkened(.45),.3))
 
-func cross(side: int,y: float,wide: float,i: int):
-	whole(Vector3(-wide,y,side*half.y),Vector3(wide,y,side*half.y),R*f.rng.randf_range(.95,1.05),weathered(i))
+func cross(side: int,y: float,left: float,right: float,i: int):
+	whole(Vector3(-left,y,side*half.y),Vector3(right,y,side*half.y),R*f.rng.randf_range(.95,1.05),weathered(i))
 
 # The gables go on in logs, each shorter than the last.
 func gable(side: int):
@@ -301,12 +312,36 @@ func pipe():
 		f.box(top+Vector3(s*.12,-.07,0),Vector3(.05,.14,.06),Color(STONE.darkened(.3),.2))
 	f.box(top+Vector3(0,.02,0),Vector3(.42,.05,.36),Color(STONE.lightened(.05),.8),Basis(Vector3.UP,.3))
 
-const ARM := .46              # how high a boat lies
+const ARM := .60              # how high a boat lies
 func brackets():
 	for z in [-1.15,1.15]:
-		log_(Vector3(half.x-.05,ARM,z),Vector3(half.x+.80,ARM+.05,z),.055,.045,WORN,7)
-		log_(Vector3(half.x+.80,ARM+.0,z),Vector3(half.x+.82,ARM+.16,z),.035,.03,WORN,6)
-		log_(Vector3(half.x+.08,ARM-.42,z),Vector3(half.x+.52,ARM,z),.04,.04,DARK,6)
+		log_(Vector3(half.x-.05,ARM,z),Vector3(half.x+1.28,ARM+.05,z),.055,.045,WORN,7)
+		log_(Vector3(half.x+1.28,ARM+.0,z),Vector3(half.x+1.30,ARM+.17,z),.035,.03,WORN,6)
+		log_(Vector3(half.x+.08,ARM-.62,z),Vector3(half.x+.86,ARM+.02,z),.04,.04,DARK,6)
+
+# Blade up, where the wall is dry.
+func blade():
+	var foot := Vector3(-half.x+.34,-.06,half.y+.46)
+	var top := Vector3(-half.x+.46,1.36,half.y+R+.03)
+	var wood := PALE.lerp(WORN,.25)
+	var up := (top-foot).normalized()
+	log_(foot+up*.03,foot.lerp(top,.72),.022,.022,wood,5)
+	log_(foot-Vector3(.07,0,0),foot+Vector3(.07,.01,0),.024,.024,wood,5)
+	f.u_axis = up
+	f.v_axis = Vector3.RIGHT
+	var wide := [.025,.09,.115,.10,.035]
+	var out := up.cross(Vector3.LEFT).normalized()
+	if out.z<0:
+		out = -out
+	var tone_: Color = Jetty.tone(f,wood.lightened(.1),.04)
+	for i in 4:
+		var a := foot.lerp(top,.66+i*.085)
+		var b := foot.lerp(top,.66+(i+1)*.085)
+		for s in [-1,1]:
+			var p := Vector3(s*wide[i],0,0)
+			var q := Vector3(s*wide[i+1],0,0)
+			f.plate(a+out*.022,b+out*.022,b+q,a+p,out,tone_.darkened(.10*float(s>0)))
+			f.plate(a-out*.01,b-out*.01,b+q,a+p,-out,tone_.darkened(.3))
 
 # ------------------------------------------------------------ what grows on it
 
@@ -344,11 +379,11 @@ func stuffed(a: Vector3,b: Vector3,out: Vector3):
 		var green_: Color = MOSS[f.rng.randi()%MOSS.size()].darkened(f.rng.randf()*.15)
 		f.u_axis = (b-a).normalized()
 		f.v_axis = Vector3.UP
-		f.stick(p,q,last,next,green_,6)
+		f.tube(p,q,last,next,green_,5)
 		last = next
 		if f.rng.randf()<.13:
 			var c := p.lerp(q,f.rng.randf())+out*.02
-			f.stick(c,c+Vector3(0,-f.rng.randf_range(.05,.11),0)+out*.03,.058,.045,green_.lightened(.06),6)
+			f.stick(c,c+Vector3(0,-f.rng.randf_range(.05,.11),0)+out*.03,.058,.045,green_.lightened(.06),4)
 
 const ACROSS := 22
 const ALONG := 20

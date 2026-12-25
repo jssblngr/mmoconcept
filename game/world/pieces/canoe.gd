@@ -9,13 +9,13 @@ extends "res://world/prop.gd"
 const Forge = preload("res://world/pieces/forge.gd")
 const Jetty = preload("res://world/pieces/jetty.gd")
 const FRESH := [Color("b98f5f"),Color("c9a878"),Color("a97c4e")]
-const GREY := [Color("c4bcaf"),Color("d8d0c1"),Color("aaa397"),Color("cdc2ae")]
+const GREY := [Color("cdc4b4"),Color("dad1c1"),Color("b9b0a1"),Color("d0c6b2")]
 const WOOD := Color("9c7f5c")
-const PITCH := Color("2a2522")
+const PITCH := Color("4a3f36")
 const DEPTH := .30
 static var _made := {}
 
-@export_range(2.5,7.0,.1,"suffix:m") var length := 3.9:
+@export_range(2.5,7.0,.1,"suffix:m") var length := 4.4:
 	set(value):
 		length = value
 		sew()
@@ -60,7 +60,7 @@ func sew():
 # t runs from one end (-1) to the other, s from one side (-1) over the keel.
 func skin(t: float,s: float) -> Vector3:
 	var a := absf(t)
-	var half := beam*.5*pow(maxf(0.0,1.0-pow(a,2.3)),.75)+.012
+	var half := beam*.5*pow(maxf(0.0,1.0-pow(a,1.7)),.85)+.012
 	var keel := .11*pow(smoothstep(.72,1.0,a),1.6)
 	var side := DEPTH+.17*pow(a,4.0)
 	var x := half*sin(clampf(s,-1,1)*PI*.5)
@@ -73,14 +73,14 @@ func skin(t: float,s: float) -> Vector3:
 func build() -> ArrayMesh:
 	f = Forge.new(900+number)
 	f.grain = 1.0
-	var along := 30
-	var around := 10
+	var along := 24
+	var around := 8
 	var sheet: Color
 	var lot := 0.0
 	f.u_axis = Vector3.BACK
 	f.v_axis = Vector3.RIGHT
 	for i in along:
-		if i%5==0:
+		if i%6==0:
 			sheet = FRESH[f.rng.randi()%FRESH.size()].lerp(GREY[f.rng.randi()%GREY.size()],aged)
 			lot = f.rng.randf()
 		var t0 := ends(float(i)/along)
@@ -99,45 +99,46 @@ func build() -> ArrayMesh:
 			f.plate(a,b,c,d,out,tone)
 			var in_ := out*.014
 			f.plate(a-in_,b-in_,c-in_,d-in_,-out,Color(WOOD.lerp(GREY[2],aged*.6).darkened(.30+f.rng.randf()*.1),lot))
-	# Seams across, and along each side where the bark was cut and lapped.
-	for i in range(5,along,5):
+	# Seams across, where one sheet laps the next.
+	for i in range(6,along,6):
 		var t := ends(float(i)/along)
 		for k in around:
 			var a := skin(t,float(k)/around*2-1)
 			var b := skin(t,float(k+1)/around*2-1)
 			var lift := Vector3(signf(a.x+b.x)*.004,-.006,0)
-			f.stick(a+lift,b+lift,.017,.017,Color(PITCH,.2),5)
-	for s in [-1,1]:
-		for i in range(4,along-4):
-			var a := skin(ends(float(i)/along),s*.62)
-			var b := skin(ends(float(i+1)/along),s*.62)
-			var lift := Vector3(s*.006,-.004,0)
-			if i%5<3:
-				f.stick(a+lift,b+lift,.010,.010,Color(PITCH.lightened(.12),.2),4)
-	# The gunwales, lashed with root, and the stems.
+			f.tube(a+lift,b+lift,.011,.011,Color(PITCH,.2),4)
+	# The gunwales, lashed with root, and the stems, blacked where the two sides meet:
+	# that is what shows from far off that it is a boat.
 	for s in [-1,1]:
 		for i in along:
 			var a := skin(ends(float(i)/along),s)
 			var b := skin(ends(float(i+1)/along),s)
-			f.stick(a,b,.022,.022,Jetty.tone(f,WOOD.lerp(GREY[1],aged*.7),.08),5)
-			if i%2==0:
+			f.tube(a,b,.026,.026,Jetty.tone(f,WOOD.lerp(GREY[2],aged*.35),.08),5)
+			if i%4==2:
 				var m := a.lerp(b,.5)
-				f.stick(m-Vector3(0,.045,0),m+Vector3(0,.028,0),.029,.029,Color(PITCH.lightened(.25),.3),5)
+				f.tube(m-Vector3(0,.045,0),m+Vector3(0,.028,0),.031,.031,Color(PITCH.lightened(.2),.3),4)
 	for q in [-1,1]:
-		var last := skin(q*1.0,0)
-		for k in range(1,6):
+		var last := skin(q*.93,0)
+		for k in range(0,6):
 			var p := skin(q*1.0,k/5.0)
 			p.x = 0
-			f.stick(last,p,.026,.024,Color(PITCH.lightened(.06),.2),5)
+			f.stick(last,p,.030,.028,Color(PITCH.darkened(.25),.2),5)
 			last = p
+		# And a gore of pitch on either cheek.
+		for s in [-1,1]:
+			for k in 3:
+				var a := skin(q*.86,s*(.30+k*.23))
+				var b := skin(q*.86,s*(.53+k*.23))
+				var out := Vector3(s*.006,-.002,0)
+				f.plate(a+out,b+out,skin(q*.985,s*(.53+k*.23))+out,skin(q*.985,s*(.30+k*.23))+out,Vector3(s,0,0),Color(PITCH.lightened(.05),.4))
 	# Ribs and three thwarts, for whoever looks into one the right way up.
 	var ribs := int(length/.26)
 	for i in ribs:
 		var t := lerpf(-.80,.80,float(i)/(ribs-1))
-		for k in 8:
-			var a := skin(t,k/4.0-1)*Vector3(.95,1,1)+Vector3(0,.022,0)
-			var b := skin(t,(k+1)/4.0-1)*Vector3(.95,1,1)+Vector3(0,.022,0)
-			f.stick(a,b,.014,.014,Jetty.tone(f,WOOD.lerp(GREY[1],aged*.5)),4)
+		for k in 6:
+			var a := skin(t,k/3.0-1)*Vector3(.95,1,1)+Vector3(0,.022,0)
+			var b := skin(t,(k+1)/3.0-1)*Vector3(.95,1,1)+Vector3(0,.022,0)
+			f.tube(a,b,.014,.014,Jetty.tone(f,WOOD.lerp(GREY[1],aged*.5)),4)
 	for t in [-.46,0.0,.46]:
 		var a := skin(t,-1)
 		var b := skin(t,1)
