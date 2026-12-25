@@ -74,7 +74,7 @@ Straight-line distance from the font. A den moves about while nobody is near ([c
 | **1,050–1,500 m** | the Low Meads, the Long Downs, the mouth of the hive, the old roadblocks | 200–600 | holt and surf hounds, black bristlebacks, wolves, tuskers, crested striders | 67 to 4, 51 to 6, 87 to 8, 86 to 10, 116 over |
 | **beyond** | the frontier | company, or 600 and more | everything, thicker toward the middle of nowhere and thinner by each settlement's own spring | |
 
-**Does it get harder in step?** Now it does. Before 0.75 it was almost flat: up to 420 m there were 134 creatures and most ran away. Three rules in [prowl.py](../tools/penobay/prowl.py) make the steps:
+**Does it get harder in step?** Now it does. Before 0.77 it was almost flat: up to 420 m there were 134 creatures and most ran away. Three rules in [prowl.py](../tools/penobay/prowl.py) make the steps:
 
 1. **To 420 m** a new den is only something a newcomer beats: barn rats, dor beetles, jack hares, one stoat, crabs and pond newts by the water. Within earshot of the road, only what runs away.
 2. **To 650 m** it is what a first evening has made them ready for. Bristlebacks and dusk stoats come one at a time.

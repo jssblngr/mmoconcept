@@ -1,4 +1,4 @@
-# Bestiary · for the creator · numbers from 0.75
+# Bestiary · for the creator · numbers from 0.77
 
 ## Spoilers
 
@@ -8,7 +8,7 @@ Everything here is prototype tuning (see [decisions](decisions.md#039--things-th
 
 ![Every creature and variant at play zoom 18](art/creatures-sheet.jpg)
 
-*The first eight kinds, from 0.39. The newest are under [danger](#danger-since-075).* The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [hounds at the forest edge](art/creatures-forest.jpg), [crabs on the north shore](art/creatures-coves.jpg), [striders on the Highsward](art/creatures-field.jpg).
+*The first eight kinds, from 0.39. The newest are under [danger](#danger-since-077).* The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [hounds at the forest edge](art/creatures-forest.jpg), [crabs on the north shore](art/creatures-coves.jpg), [striders on the Highsward](art/creatures-field.jpg).
 
 Who can hunt what, and where it is found round Pebblewick: [hunting](hunting.md).
 
@@ -26,7 +26,7 @@ Who can hunt what, and where it is found round Pebblewick: [hunting](hunting.md)
 - **Lesson** is how much it has to teach, on the same hidden scale as a traveller's combat standing ([economy](economy.md#039--what-a-kill-teaches)). It teaches in full while you are at or below it, fades as you outgrow it, and teaches nothing 3 levels past it. From 6 to 10 levels above you it teaches only as far as your own blows reach.
 - **Look** is what tells it apart at play zoom.
 
-## Danger, since 0.75
+## Danger, since 0.77
 
 The creator, on 25 December: *"There's still large swaths of land with no danger. Creatures need to be more random and widespread in their environments."* 9,768 creatures live in 3,640 dens, where 5,172 lived in 1,732.
 
@@ -109,7 +109,7 @@ The models were made for the game by [tools/fauna](../tools/fauna/species.py). N
 
 The elder mossback stays away for ten minutes after it falls. The two mill rats of 0.42.2 are not listed here: 2 and 3 hits, a bite of 20, 40 and 60 xp, lessons 2 and 3.
 
-### Noticing and following, since 0.75
+### Noticing and following, since 0.77
 
 Metres. "Gives up" is how far off it lets you go, "from home" how far it follows from its den. A temper changes these by a third or more either way.
 
@@ -166,7 +166,7 @@ Distances to notice and to call are walked along the tunnels.
 
 ![Deer, wolves, moose, Redjaw, boar and herons where they live](art/frontier/wild.jpg)
 
-The open frontier added fifteen kinds and nine habits. Since 0.75 there are 9,768 creatures in 3,640 dens, the hive included. Only those within 60 m of somebody are awake.
+The open frontier added fifteen kinds and nine habits. Since 0.77 there are 9,768 creatures in 3,640 dens, the hive included. Only those within 60 m of somebody are awake.
 
 **How the new habits think.** This is what players are meant to work out for themselves.
 
@@ -250,7 +250,7 @@ Old Marrow is one bear with one den. It appears only there.
 | rat | 39 | 12 | the farms, the malt yard and the first fields |
 | mill rat | 8 | 4 | the grain sheds |
 
-Which kinds share a country, and how they thicken with the walk from the nearest spring, is set in `TABLES` in [wilds.py](../tools/penobay/wilds.py), and for the 1,908 dens of 0.75 in [prowl.py](../tools/penobay/prowl.py).
+Which kinds share a country, and how they thicken with the walk from the nearest spring, is set in `TABLES` in [wilds.py](../tools/penobay/wilds.py), and for the 1,908 dens of 0.77 in [prowl.py](../tools/penobay/prowl.py).
 
 ## Where they lived in 0.39
 

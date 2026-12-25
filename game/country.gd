@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Where a den is living just now (0.75). A den marker says what lives in a piece of
+# Where a den is living just now (0.77). A den marker says what lives in a piece of
 # country, not on which square metre of it: while nobody is about, a den moves, as far
 # from its marker as the kind's range allows (data/creatures.json). So nobody passes the
 # same way twice, and nobody learns a safe line across the land by heart.

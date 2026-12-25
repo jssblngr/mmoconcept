@@ -199,7 +199,7 @@ func archive():
 	b.file = path
 	check(b.save(),"saved")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-	check(data.version==21 and data.unlearned==2 and data.seasoned==7.5,"archive version 21")
+	check(data.version==23 and data.unlearned==2 and data.seasoned==7.5,"archive version 23")
 	data.erase("unlearned")
 	data.erase("seasoned")
 	data.version = 9
@@ -210,7 +210,7 @@ func archive():
 	var old := Book.new()
 	old.bind(Encounter.new())
 	check(old.restore(path) and old.unlearned==0 and old.seasoned==0.0,"a version 9 file reads as never unpicked")
-	check(old.save() and JSON.parse_string(FileAccess.get_file_as_string(path)).version==21.0,"and saves as version 21")
+	check(old.save() and JSON.parse_string(FileAccess.get_file_as_string(path)).version==23.0,"and saves as version 23")
 	# Before 13 standing was the weighted ranks themselves (0.48).
 	data.version = 12
 	data.worn.merge({"Left":"","Right":""})

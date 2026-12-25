@@ -137,6 +137,7 @@ func saved():
 	var older: Dictionary = JSON.parse_string(text)
 	older.erase("guise")
 	older.version = 15.0
+	preload("res://tests/places.gd").before_neck(older)
 	check(Archive.new().valid(older,Wardrobe.ITEMS,Wardrobe.LESSONS),"a save from 0.58 is still good")
 	copy.restore_record(older)
 	check(copy.guise==Guise.plain("fen_m"),"somebody from before has a new face")

@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.75.0. The server uses protocol 65 and should report tile check `59afa3c37ae7`. Existing saves still work and are kept as archive 21 from then on, so **back up world-data first**: 0.72 and earlier cannot read a traveler saved since 0.73. Keep your world-data folder when updating.
+Update players and host together to 0.77.0. The server uses protocol 67 and should report tile check `59afa3c37ae7`. Existing saves still work and are kept as archive 23 from then on, so **back up world-data first**: 0.75 and earlier cannot read a traveler saved by 0.76. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -303,7 +303,9 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.75.0 build uses protocol 65 and still traveler archive 21, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.74 refuses a traveler who carries one of the four new things creatures leave behind. The land is as it was, with nearly twice as many creatures on it. In our tests the server needed about 50 MB more memory for them and no more time. Nothing needs setting up.
+The 0.77.0 build uses protocol 67 and still traveler archive 23, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.76 refuses a traveler who carries one of the four new things creatures leave behind. The land is as it was, with nearly twice as many creatures on it. In our tests the server needed about 50 MB more memory for them and no more time. Nothing needs setting up.
+
+The 0.76.0 build uses protocol 66 and traveler archive 23, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.76. The land is as it was. Since 0.75 the server writes one new small file in world-data, `named.json`, the first time it has something to put there, and keeps it in every backup. It holds no names of travelers. **It gives away a secret, so don’t read it if you play in your own world.** Nothing needs setting up.
 
 The 0.74.0 build uses protocol 64 and still traveler archive 21, and the server and every player must update together. The land and the saves are as they were. Nothing needs setting up.
 

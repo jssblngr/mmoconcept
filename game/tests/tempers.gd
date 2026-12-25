@@ -1,6 +1,6 @@
 extends SceneTree
 
-# No two alike (0.75): dens that move while nobody is near, tempers and what each does,
+# No two alike (0.77): dens that move while nobody is near, tempers and what each does,
 # running and running out of breath. temper.gd, country.gd and encounter.gd.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/tempers.gd
 

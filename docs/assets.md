@@ -16,7 +16,7 @@ Four libraries from a survey of free asset sources (17 December), merged into 0.
 
 The forge's eight sounds in `game/making/forge/` are original, written by `tools/forge_sounds.py` ([the forge](crafting/forge.md#sounds-and-models)).
 
-The lynx, gulon, beetle and newt (0.75) are original too, modelled and coloured in code by `tools/fauna/species.py` like the other animals. They use sounds the game already had, or none.
+The lynx, gulon, beetle and newt (0.77) are original too, modelled and coloured in code by `tools/fauna/species.py` like the other animals. They use sounds the game already had, or none.
 
 The ship, everything aboard it, the dagger and the hooded traveller (0.58) are original. The ship is built in code by `game/voyage/ship.gd` from props and textures the project already had, the hooded traveller by `tools/cloaked.py`, and the sleep picture `game/art/landfall.jpg` is a picture of the game itself.
 

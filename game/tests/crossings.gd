@@ -1,6 +1,6 @@
 extends SceneTree
 
-# How dangerous the country is to cross (0.75). A new traveller runs from Pebblewick to
+# How dangerous the country is to cross (0.77). A new traveller runs from Pebblewick to
 # each of the other places, along the roads and straight across the land, and never
 # stops to fight. Counted: how many dens come after them, how long the longest quiet
 # stretch is, and where they would have fallen. On the supply road it should be quiet.

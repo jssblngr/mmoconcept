@@ -1,9 +1,9 @@
-# Who can hunt what, and where it lives (0.75). For a lone traveller of so many
+# Who can hunt what, and where it lives (0.77). For a lone traveller of so many
 # ranks: how much each creature still teaches, how a fight with one of them and
 # with a whole den of them goes in the real combat code (duel.gd), and how many
 # live at each distance from Pebblewick. A measurement, not a suite.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/prey.gd -- role=Fighter
-# Healer is the other. ranks=0,3,6 for only those. out= writes all of it as JSON. The tables in docs/hunting.md are made from it.
+# Healer is the other. ranks=0,3,6 for only those. arm=Dagger is what a newcomer holds, the sword if left out. out= writes all of it as JSON. The tables in docs/hunting.md are made from it.
 extends SceneTree
 
 const Duel = preload("res://tests/duel.gd")
@@ -27,6 +27,7 @@ func _initialize():
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("role="): role = a.substr(5)
 		if a.begins_with("out="): out = a.substr(4)
+		if a.begins_with("arm="): Duel.arm = a.substr(4)
 		if a.begins_with("ranks="): wanted = Array(a.substr(6).split(",")).map(func(n): return int(n))
 	var map = preload("res://motion.gd").new().map
 	var home := Vector2.ZERO

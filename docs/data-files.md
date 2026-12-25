@@ -6,10 +6,12 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | --- | --- |
 | [names.json](../game/data/names.json) | Display names of places, the regions that rescue messages mention, the peoples (F7 bodies) and the creatures. Rename a place here and every line that uses it changes. |
 | [residents.json](../game/data/residents.json) | Each resident's title, greeting, topics and answers, [who they are and what they wear](art/looks/npcs/README.md#changing-somebodys-look). Where they stand is set by resident markers on the world tiles. `"waiting": true` is for somebody who is made and not in the world yet: a title and a `look`, and nothing else. Take it out when they have a place and something to say. |
+| [weapons.json](../game/data/weapons.json) | Since 0.76, what is held to fight with: how hard, how often, what it costs, what training it asks for, and what is said of it. How it moves is code (moves.gd) |
 | [earth.json](../game/data/earth.json) | Going to ground after a fall: the shrines, what it costs and for how long, and what is said |
 | [wisp.json](../game/data/wisp.json) | Getting up as a light after a fall: how fast, how far it sees, how the mist holds it, and what is said |
 | [teachers.json](../game/data/teachers.json) | Who teaches what, lessons per set, ledger slots, the Fitness cap, what one rank of each skill adds, (since 0.39) how combat standing is counted and how a kill's teaching fades, and (since 0.40) every teacher's remarks, conditions and caps, raising from a fall and untraining. See [Teachers, skills and remarks](#teachers-skills-and-remarks). |
 | [items.json](../game/data/items.json) | Every item's name, slot (since 0.46 also `Hand`, for either hand), note and colour, since 0.49.1 `"rare": true` for what is [drawn for](decisions.md#0491--the-draw) among those who fought instead of lying in the shared bundle, the starting clothes, `starting_bag` (what a new traveller carries, since 0.46 a torch), what each shop sells and for how much, what Nib pays for goods (including the creatures' drops), and Orris's first wage. Since 0.47 also how many of a good share a space (`stack`), the bags (`bags`: name, note, spaces up to 30, who sells it, price and any goods it needs) and the first one (`first_bag`). Since 0.73 also the sea chest (`chest`: name, note, spaces up to 42, where it stands, and the ground it is opened from). |
+| [named.json](../game/data/named.json) | **Spoilers.** Since 0.75, creatures with names: what one leaves and how likely it is, who makes something of it, for what, what that does, and every word said about it. |
 | [creatures.json](../game/data/creatures.json) | Since 0.56, twenty-four kinds of creature (nine in 0.47), each with a habit, a shape, its numbers and two or three variants; and the log's words when one falls. Where they live is set by den markers on the world tiles (since 0.38c). See [Creatures](#creatures). |
 | [needs.json](../game/data/needs.json) | Since 0.62, the small things people in Pebblewick are missing: who, what, where it lies or who has it, and every word said about it. See [Small needs](#small-needs). |
 | [ember.json](../game/data/ember.json) | **Spoilers.** Since 0.62, how a Traveller becomes a Healer: what is said at every step of it, and by whom. `enough` is how many people have to be helped. |
@@ -53,16 +55,16 @@ Each kind (`"rat"`, `"hound"`, …) has:
 | Field | Meaning |
 | --- | --- |
 | `habit` | How it behaves: `skittish`, `territorial`, `pack`, `ambusher`, `roamer` or `sentinel`, and since 0.48 `herd`, `flock`, `wary`, `prowler`, `guardian`, `stalker`, `lunger` or `lure`, and since 0.49 `swarm` (the redjaws). The file's `habits` section explains each one and lists its settings in plain words. |
-| `shape` | How it is drawn: `rodent`, `weaver` (the bristleback), `hopper`, `crab`, `stoat`, `strider`, `hound` or `mossback`, the wild animals of 0.48, and since 0.75 `lynx`, `gulon`, `newt` or `beetle`. |
+| `shape` | How it is drawn: `rodent`, `weaver` (the bristleback), `hopper`, `crab`, `stoat`, `strider`, `hound` or `mossback`, the wild animals of 0.48, and since 0.77 `lynx`, `gulon`, `newt` or `beetle`. |
 | `health` | Hits it takes. |
 | `radius`, `hold_off` | Its body for spacing, and how close a traveller can come. |
 | `respawn`, `spread` | Seconds before it comes back after falling, and how far from its den. |
 | `xp`, `lesson` | The experience a kill gives a fresh traveller, and how much it has to teach on the hidden standing scale ([what a kill teaches](economy.md#039--what-a-kill-teaches)). |
 | `drops` | Chance of each item per kill, for example `{"hare_pelt": 0.2}`. |
 | `underfoot`, `errand` | Optional. Small enough to slip past a standing traveller; counts for Orris's wage. |
-| `range` | Since 0.75. How far from its marker a den may be. While nobody is near, a den moves ([country.gd](../game/country.gd)). 0 keeps it on the marker. |
-| `run_speed`, `wind` | Since 0.75, for `territorial`, `pack` and `roamer`. How fast it runs at somebody from further off, and for how many seconds before it has to slow down for breath. `chase_speed` is for the last few steps. A traveller runs at 6.5. |
-| `tempers` | Since 0.75. How often it has each temper, compared with the others: `{"steady": 2, "bold": 1}`. The tempers are described in the file's own `tempers` section, where `notice`, `follow`, `wait`, `run` and `wind` multiply the creature's numbers. A variant may have its own. |
+| `range` | Since 0.77. How far from its marker a den may be. While nobody is near, a den moves ([country.gd](../game/country.gd)). 0 keeps it on the marker. |
+| `run_speed`, `wind` | Since 0.77, for `territorial`, `pack` and `roamer`. How fast it runs at somebody from further off, and for how many seconds before it has to slow down for breath. `chase_speed` is for the last few steps. A traveller runs at 6.5. |
+| `tempers` | Since 0.77. How often it has each temper, compared with the others: `{"steady": 2, "bold": 1}`. The tempers are described in the file's own `tempers` section, where `notice`, `follow`, `wait`, `run` and `wind` multiply the creature's numbers. A variant may have its own. |
 | the habit's settings | For example `aggro_radius`, `chase_speed`, `give_up_distance`, `leash`, `damage`, `bite_interval`, `flee_radius`, `call_radius`, `loop_radius`, `watch_radius`. Every distance at which it notices or chases must be under 50 m. |
 | `variants` | Two to five variants by id (the redjaws have nine, their castes). The first is the usual one. Each has `weight`, `tint` (a hex colour; `ffffff` leaves the coat alone) and `scale`, and may change any number above or any habit setting, and its drops. Leave a number out to keep the kind's. |
 
@@ -88,7 +90,7 @@ A variant may also have its own `respawn`, as the elder mossback does.
 
 **Add a kind.** Copy a whole kind with the habit and shape you want, give it a new id and its own first variant (the first variant's id is usually the kind's), and name every variant in names.json. New drops need an entry in items.json first (and a price under Nib's `buys` to make it sellable).
 
-**Dens of the open country** (0.75) are not placed by hand. [prowl.py](../tools/penobay/prowl.py) rolls 1,908 of them from its tables (`NEAR`, `FIRST`, `HUNTERS`, `QUIET`), and `python3 tools/penobay/prowl.py roll`, then `patch`, writes them into the tiles. Bake afterwards. Who suits which distance is in [hunting](hunting.md).
+**Dens of the open country** (0.77) are not placed by hand. [prowl.py](../tools/penobay/prowl.py) rolls 1,908 of them from its tables (`NEAR`, `FIRST`, `HUNTERS`, `QUIET`), and `python3 tools/penobay/prowl.py roll`, then `patch`, writes them into the tiles. Bake afterwards. Who suits which distance is in [hunting](hunting.md).
 
 **Add a den.** In a tile, drag in `world/markers/den.tscn` and choose the kind, how many and, optionally, a variant or a mix ([workshop](workshop.md#4-dens-residents-regions-ways-the-font-and-the-arrival-point)).
 

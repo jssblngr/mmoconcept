@@ -113,7 +113,7 @@ func animate(coast,dt):
 	if fallen and state.health>0:
 		pose(Vector2.ZERO,0,state)
 	pose(point-before,dt,state)
-	if not streak and state.cooldown>.55:
+	if not streak and state.cooldown>state.interval*.65:
 		streak = coast.streak.duplicate()
 		add_child(streak)
 	if streak:

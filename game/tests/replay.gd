@@ -25,7 +25,7 @@ func _initialize():
 	# The bow trial changed only the last, on purpose: bristlebacks notice
 	# from 8.5 m rather than 6 (docs/decisions.md). The same code with the
 	# earlier creatures.json gives all three as they were.
-	# 0.75 changed the last two, on purpose: bristlebacks notice from further off,
+	# 0.77 changed the last two, on purpose: bristlebacks notice from further off,
 	# follow further, walk wider rounds and run. The same code with the numbers of
 	# 0.71 (notice 8.5, wake_leash 12, give up 11, leash 14, rounds 5.4 and no
 	# run_speed) gives all three as they were.

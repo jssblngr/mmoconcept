@@ -125,7 +125,7 @@ func saves():
 	c.chest.grain = 1
 	check(b.chest.grain==200,"nobody shares a chest")
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(b.file))
-	check(d.version==21.0,"archive 21")
+	check(d.version==23.0,"archive 23")
 	var spoilt := func(chest) -> bool:
 		var e := d.duplicate(true)
 		e.chest = chest
@@ -136,6 +136,7 @@ func saves():
 	# Somebody from before there was one.
 	d.erase("chest")
 	d.version = 20.0
+	preload("res://tests/places.gd").before_neck(d)
 	var old := fresh()
 	old.chest = {"grain":5}
 	check(c.archive.valid(d,c.ITEMS,c.LESSONS),"archive 20 is still read")

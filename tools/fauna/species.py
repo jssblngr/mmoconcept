@@ -790,7 +790,7 @@ def ant(warrior=False):
     return c
 
 
-# ------------------------------------------------------------------ 0.75
+# ------------------------------------------------------------------ 0.77
 
 def lynx():
     """A big short-faced cat: high behind, black tassels on its ears, a ruff

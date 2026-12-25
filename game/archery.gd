@@ -26,7 +26,7 @@ const LOAN := "training_bow"  # the fletcher's mark on a traveller (services.gd)
 # Prototype tuning (docs/decisions.md). Training draws the bow sooner and
 # makes an arrow surer and heavier. It never sends one further.
 const NEAREST := 2.5         # metres, the shortest shot
-const FARTHEST := 9.0        # some creatures notice from twice as far now (0.75)
+const FARTHEST := 9.0        # some creatures notice from twice as far now (0.77)
 const DRAW := 1.5            # seconds for the whole of it, before any training
 const STANCE := 6.0          # seconds after aiming that the view stays level
 const SPEED := 22.0          # metres a second
@@ -128,7 +128,7 @@ func reach() -> float:
 # Whether letting go now would send an arrow. Back at the traveller, the
 # cursor takes the pull off the string and nothing flies.
 func ready(e) -> bool:
-	return nocked() and arrows>0 and e.player.balance>=e.player.swing_cost
+	return nocked() and arrows>0 and e.player.balance>=e.player.shot_cost
 
 func nocked() -> bool:
 	return aiming and bow and reach()>=NEAREST
@@ -142,7 +142,7 @@ func release(e):
 		launch(trace(e.motion,e.motion.point,e.player.facing,reach()),loosed)
 		if not foreseen:
 			arrows -= 1
-			e.player.balance -= e.player.swing_cost
+			e.player.balance -= e.player.shot_cost
 	elif foreseen:
 		pass                     # the server says why
 	elif nocked() and arrows<=0:
@@ -173,7 +173,7 @@ func advance(e,dt: float,who:="",tick:=0) -> Array:
 	if aiming:
 		drawn = minf(asked(),drawn+pace(e.player)*dt)
 	if bow:
-		e.player.exhausted = aiming and arrows>0 and e.player.balance<e.player.swing_cost
+		e.player.exhausted = aiming and arrows>0 and e.player.balance<e.player.shot_cost
 	if latest:
 		latest.left -= dt
 		if latest.left<=0:

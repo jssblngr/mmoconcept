@@ -296,7 +296,7 @@ func along_the_pier():
 		if not h.alert:
 			break
 	check(offshore,"the hound follows onto the pier")
-	# Gone by boat: it follows nobody it cannot see (0.75, it used to tire sooner).
+	# Gone by boat: it follows nobody it cannot see (0.77, it used to tire sooner).
 	p = home+Vector2.LEFT*200
 	for i in 60*90:
 		tick(e,p)
