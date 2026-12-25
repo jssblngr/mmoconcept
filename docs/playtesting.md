@@ -1420,7 +1420,7 @@ It never lit the ground, because it is laid over the picture. What was too brigh
 
 **Spoilers.** [The lesson](teachers.md#pips-lesson) · [The light](teachers.md#a-light-of-their-own) · [How it works](technical-architecture.md#the-way-over-the-lagoon-and-the-pool-on-the-hill) · [Mac route](teachers.md#a-playtest-route-for-both)
 
-**Change.** Pip teaches whoever has been in the pool. The tenth lesson puts a light of their own on the sixth place of the bar. It takes Spirit and leaves them cold for ten minutes. Protocol 59 and archive 19 on the branch `claude/lore-moon`, because an older game doesn’t know the lesson.
+**Change.** Pip teaches whoever has been in the pool. The tenth lesson puts a light of their own on the sixth place of the bar. It takes Spirit and leaves them cold for ten minutes. Version 0.70.0, protocol 60 and archive 19 on the branch `claude/lore-moon`, because an older game doesn’t know the lesson.
 
 | Run | What it covers |
 | --- | --- |
