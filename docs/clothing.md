@@ -228,7 +228,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 **Known flaws**
 - **Running, the front strips ride up on the leg that is in front.** They go with the thigh and nothing tears, but the thigh turns at the hip, well behind them, so they fold away under the short skirt.
-- **In a cloak, close up:** a few specks of leather or linen come through at the shoulders, most on the Human man and the Dwarf man. Women and the Minou show a scrap of skin or fur at the neck.
+- **In a cloak, close up:** a few specks of leather or linen come through at the shoulders, most on the Human man and the Dwarf man. 
 - **The Frosk's throat** has a ragged edge over the collar, as it has over every shirt.
 - **The Dwarf man:** a speck of leather shows on his shoulder plates from behind, and one of legging between the strips.
 - **The Minou woman's short skirt** is pushed up a little by her tail.
@@ -244,6 +244,33 @@ What the four plain garments taught, for whoever makes the next one. In the game
 **Two lessons for the next set**
 - `over={"hose": ...}` also pushes sleeves off the hip. Give it a function that leaves the arms out.
 - `trousers(swell=...)` has to stop above the boots, or they stand in front of them and the boots' front isn't painted.
+
+### Mail
+
+![The mail on several bodies](art/clothing/mail.jpg)
+
+*25 December, on `claude/equip-mail`. Tested on Linux, not on a Mac. Nobody can come by it yet: solo, **U**, then the character page.*
+
+- **Five pieces,** after [the painted sheet](art/concepts/equipment/mail.jpg): hauberk, leggings, gloves, boots and coif. Hauberk, leggings and gloves are for all fourteen bodies, boots and coif for the ten each that can wear them.
+- **The rings are one pattern everywhere,** drawn by [wear_mail.py](../tools/looks/wear_mail.py) and not taken from the painting, which only has them where it looks straight on. The cloth is laid out flat first, so they aren't smeared anywhere.
+- **The coif** lies close to all fifty faces. Hair draws in under it as under a raised hood. Beards hang out in front.
+- **Triangles:** hauberk 6,162, leggings 2,864, boots 3,480, coif 2,714, gloves 2,500 to 3,800 (most of that is each figure's own hands). One 1024 picture each.
+
+**Known flaws**
+- **Rings are bigger on broad bodies,** the Dwarf man's sleeves most: one picture serves everybody.
+- **A line down the back of the shoulder** where the sleeve meets the body, close up. The rows meet there, the rings don't.
+- **Full side whiskers** show a tuft through the cheeks of the coif, the Halfling man's most.
+- **In a cloak** the coif's shoulder part isn't drawn, so a little neck may show between the coif and the brooch.
+- **In a cloak** a sleeve may end in a dark rim at the cloak's edge.
+- **Long plaits** pass through the hauberk's shoulders, as they do through a shirt.
+- **At a run** a raised knee may show through the linen hem, and the hauberk may come through the belt for a moment.
+- **From far away** single rings can't be seen and it is a dark grey suit.
+- **The coif was made to go over** the hauberk, the painted tunics and the fine shirt. Over leather or plate it hasn't been tried.
+
+**For the next set**
+- Lay a pattern out with `laid()` and draw it in `finish()`, if it has to look the same from every side.
+- `wear_heads.npz` has the hull round every head that can wear something, with all its hairstyles ([wear_heads.py](../tools/looks/wear_heads.py)). A helm can be made on it.
+- The back of a hand is what `wear_hand.py` calls its palm on the picture.
 
 ### Plate
 

@@ -128,7 +128,7 @@ def calm(g, body, v):
     q = np.zeros((one.max() + 1, 3))
     q[one] = v - was
     most = np.zeros(len(q))
-    most[one] = np.where(g.of["arm"] > .9, .014, .030) * k
+    most[one] = np.where(g.of["arm"] > .9, .014, np.where(g.of["hang"] > 0, .030 + .030 * smooth(.76, .84, g.p[:, 1]), .030)) * k
     near = W.links(g.tris, len(v), one)
     far = np.linalg.norm(q, axis=1)
     wild = far > most
@@ -524,7 +524,7 @@ def collar(g, on):
     g.add(p, t, c, uv, gap=.006, reach=.05, arm=0, cloaked=False, dense=.6, own=(.36, .30, .21), **CLOTH)
     # Its two front edges have a border of the same.
     for e in (0, -1):
-        line = out[:, e][::-1]
+        line = out[1:, e][::-1]
         q = strip(line, W.unit(np.array([1., 0, .4]) * [1 if e == 0 else -1, 1, 1]), .007, .004, [0, 0, -1.])
         g.add(*q, own=(.36, .30, .21), dense=.6, **look, **CLOTH)
 
@@ -538,7 +538,8 @@ def leggings():
     b = W.base()
     g = W.Garment("mail_legs", "Pants", "mail")
     g.kind, g.finish = {}, lambda m: finish(g, m)
-    q, t, c, uv, gap = trousers(b, "mail", swell=lambda y: .8 * smooth(.63, .58, y) + 0 * y)
+    q, t, c, uv, gap = trousers(b, "mail", swell=lambda y: .5 * smooth(.63, .58, y) * smooth(.40, .47, y))   # Slim below the knee, to go into any boot.
+   
     t = t[(gap[t] > .0012).all(1)]                        # Without what is turned in, for now.
     used, t = np.unique(t, return_inverse=True)
     q, t, (gap,) = halved(q[used], t.reshape(-1, 3), 930, gap[used])
@@ -611,7 +612,14 @@ def ankles(g, v):
         end[one[(g.p[:, 1] < .1125) & (np.sign(g.p[:, 0]) == s)]] = True
         rise = np.median(q[end, 1]) - q[end, 1]
         q[end, 1] += rise
-    return q[one]
+    v = q[one]
+    # The caps lie on the knees, whatever knees they are.
+    cloth = W.Surface(v, g.tris[np.isin(g.face["group"], [k for k, n in g.kind.items() if n == "mail"])], size=.003)
+    for r in np.unique(g.of["rigid"][g.of["rigid"] > 0]):
+        i = np.nonzero(g.of["rigid"] == r)[0]
+        far, way = cloth.out(v[i[:20]])                                  # Its rim.
+        v[i] -= W.unit(way.mean(0)) * (np.percentile(far, 35) - .001)
+    return v
 
 
 def boots():

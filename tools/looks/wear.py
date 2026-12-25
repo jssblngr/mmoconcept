@@ -13,7 +13,7 @@ game/art/worn/<garment>: <body>.glb, <body>_hides.png (which of the bare body's 
 once color.jpg, relief.jpg, look.png (red takes the dye, green metal, blue roughness) and about.json.
 In a .glb the second UV says how far a corner draws in: x under a cloak, y under whatever goes over this garment (DEEP metres on
 a man of 1.80 m, 1 being all of it; 2 more for what is not drawn then), and red the same under the long back of a cloak. Green is
-what is not drawn under a painted tunic.
+what is not drawn under a painted tunic, blue what is not in a painted boot.
 game/worn.gd puts it on.
 """
 import importlib
@@ -908,8 +908,8 @@ def drawn_in(g, body, v, n, cuts=("cloak_short", "cloak_long", "cloak_tails")):
 # ---------------------------------------------------------------- writing it
 
 def glb(path, name, v, tris, uv, n, w, rest, more):
-    """One skinned piece, its bones named as the figure's. n, uv, more (cloak, tuck, long back, tunic): by triangle and corner."""
-    more = more.reshape(-1, 4)
+    """One skinned piece, its bones named as the figure's. n, uv, more (cloak, tuck, long back, tunic, painted boot): by triangle and corner."""
+    more = more.reshape(-1, 5)
     key = np.c_[tris.reshape(-1, 1), np.round(uv.reshape(-1, 2), 5), np.round(n.reshape(-1, 3), 2), np.round(more, 3)]
     _, first, index = np.unique(key, axis=0, return_index=True, return_inverse=True)
     index, at_ = index.reshape(-1), tris.reshape(-1)[first]
@@ -921,7 +921,7 @@ def glb(path, name, v, tris, uv, n, w, rest, more):
     bytes_ = bytes_.astype(np.uint8)
     data = [("POSITION", v[at_].astype("<f4"), "VEC3", 5126), ("NORMAL", n.reshape(-1, 3)[first].astype("<f4"), "VEC3", 5126),
             ("TEXCOORD_0", np.round((uv.reshape(-1, 2)[first] * [1, -1] + [0, 1]).clip(0, 1) * 65535).astype("<u2"), "VEC2", 5123), ("TEXCOORD_1", more[first, :2].astype("<f4"), "VEC2", 5126),
-            ("COLOR_0", np.round(np.c_[more[first, 2:], np.zeros(len(first)), np.ones(len(first))] * 255).astype(np.uint8), "VEC4", 5121),
+            ("COLOR_0", np.round(np.c_[more[first, 2:], np.ones(len(first))] * 255).astype(np.uint8), "VEC4", 5121),
             ("JOINTS_0", order[at_].astype(np.uint8), "VEC4", 5121), ("WEIGHTS_0", bytes_[at_], "VEC4", 5121)]
     blob, views, acc, at = b"", [], [], {}
 
@@ -998,14 +998,14 @@ def dress(g, body):
     if g.slot == "Shirt" and g.under_cloak:
         high = (v[t].mean(1)[:, 1] > throat(body)) & (g.of["arm"][t].max(1) < .5)
     if g.hand is not None:
-        whole_v, whole_t = g.hand.put_on(g, body, v, t, g.uv, n.reshape(-1, 3, 3), w, np.zeros((len(t), 3, 4)))[:2]
+        whole_v, whole_t = g.hand.put_on(g, body, v, t, g.uv, n.reshape(-1, 3, 3), w, np.zeros((len(t), 3, 5)))[:2]
         hidden, ut, uuv = covered(g, body, whole_v, whole_t)
     else:
         there = (g.face["hidden"] != 1) & ~high            # What is not drawn under a cloak hides nothing, or there would be a hole then.
         hidden, ut, uuv = covered(g, body, v, t[there], g.face["group"][there])
     whole = np.zeros((g.one.max() + 1, 3))
     np.add.at(whole, g.one, normals(v, g.tris) if not g.light else np.stack([np.bincount(g.tris.ravel(), n.reshape(-1, 3)[:, c], len(v)) for c in range(3)], 1))
-    more, t = np.zeros((len(g.tris), 3, 4)), g.tris
+    more, t = np.zeros((len(g.tris), 3, 5)), g.tris
     if g.under_cloak and "--draft" not in sys.argv:
         way = unit(whole)[g.one]
         draw = g.cloaked or (lambda *a: drawn_in(g, *a))
@@ -1033,6 +1033,8 @@ def dress(g, body):
         more[..., 2] = np.clip(np.maximum(into, draw(body, v, way, ("fall_long", "fall_tails"))[0]), 0, 1)[t]
     if g.slot == "Pants":                                  # What the painted tunic hangs over is not drawn with it.
         more[..., 3] = over_tunic(body, v[t].mean(1))[:, None]
+        # And what a painted boot is worn over: a calf is often wider than those, and would come through.
+        more[..., 4] = ((v[t].mean(1)[:, 1] < float(BODIES[body + "_boots"]) - .022 * k) & (g.of["stiff"][t].max(1) < 2))[:, None]
     if g.tuck:
         tuck, gone = tucked(g, body, v)
         more[..., 1] = np.clip(tuck / (DEEP * k), 0, 1)[t] + 2 * gone[t].all(1)[:, None]

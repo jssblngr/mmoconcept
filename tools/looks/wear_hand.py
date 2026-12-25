@@ -133,7 +133,7 @@ class Hands:
         huv = np.zeros((len(ht), 3, 2))
         for s, m in (("L", left), ("R", ~left)):
             huv[m] = flat(body, s, p[ht[m]], hn[ht[m]])[0]
-        return (np.r_[v, q], np.r_[t[i], ht + len(v)], np.concatenate([uv[i], huv]), np.concatenate([n[i], hn[ht]]), np.r_[w, hw], np.concatenate([more[i], np.zeros((len(ht), 3, 4))]))
+        return (np.r_[v, q], np.r_[t[i], ht + len(v)], np.concatenate([uv[i], huv]), np.concatenate([n[i], hn[ht]]), np.r_[w, hw], np.concatenate([more[i], np.zeros((len(ht), 3, more.shape[2]))]))
 
     def under(self, body, many):
         """Which triangles of the bare body the leather lies on."""

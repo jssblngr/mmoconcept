@@ -48,17 +48,17 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 			piece.set_meta("whole",piece.mesh)
 		var over: String = OVER.get(slot,"")
 		var tucked: bool = over!="" and (worn.has(over) or over=="Boots" and gear[2]!="")
-		piece.mesh = shown(folder+"/"+body,piece.get_meta("whole"),gear[3]>0,tucked,slot=="Pants" and gear[0]!="")
+		piece.mesh = shown(folder+"/"+body,piece.get_meta("whole"),gear[3]>0,tucked,slot=="Pants" and gear[0]!="",slot=="Pants" and gear[2]!="" and not worn.has("Boots") and body not in load("res://under.gd").BAREFOOT)
 		piece.material_override = paint(worn[slot],folder)
 		var size: float = load("res://painted.gd").stature(body)
 		piece.set_instance_shader_parameter(&"deep",DEEP*size*(-1.0 if gear[3]>1 else 1.0) if gear[3]>0 else 0.0)
 		piece.set_instance_shader_parameter(&"tuck",DEEP*size if tucked else 0.0)
 
 # Without what a cloak, a boot or a painted tunic would hide for certain, and might come through.
-static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirted: bool) -> ArrayMesh:
-	if not cloaked and not tucked and not skirted:
+static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirted: bool,booted := false) -> ArrayMesh:
+	if not cloaked and not tucked and not skirted and not booted:
 		return whole
-	var key := [name,cloaked,tucked,skirted]
+	var key := [name,cloaked,tucked,skirted,booted]
 	var was: WeakRef = _cut.get(key)
 	if was and was.get_ref():
 		return was.get_ref()
@@ -69,7 +69,7 @@ static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirt
 	var left := PackedInt32Array()
 	for i in range(0,index.size(),3):
 		var flag := flags[index[i]]
-		if not (cloaked and flag.x>1.9 or tucked and flag.y>1.9 or skirted and marks[index[i]].g>.5):
+		if not (cloaked and flag.x>1.9 or tucked and flag.y>1.9 or skirted and marks[index[i]].g>.5 or booted and marks[index[i]].b>.5):
 			left.append(index[i])
 			left.append(index[i+1])
 			left.append(index[i+2])
