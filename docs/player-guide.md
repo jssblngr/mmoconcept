@@ -80,6 +80,7 @@ Playing together
 | J / Shift+J | In solo play, step forward or back through the same bodies. G hides or draws the sword. H raises or lowers the hood where there is one. |
 | N | In solo play, sail in again and choose again who you are. You keep what you have. Aboard, it skips to the next step. |
 | Shift+C | In solo Alder and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
+| Z / Shift+Z | Solo play only: try the dagger, the sword and a maul in turn, as if you had the training. With Shift, the one in your hand with the training you really have. It is not kept. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
 | W | Solo play only: choose any month, weather, depth of snow and hour, to try them. It is not kept. |
 | F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |

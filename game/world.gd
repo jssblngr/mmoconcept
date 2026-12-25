@@ -1089,7 +1089,7 @@ func step():
 		sharing.advance(0.0)
 	for g in people.values():
 		var f = g.fight
-		if g.dirty or f.player.cooldown==f.player.INTERVAL or tick%15==0:
+		if g.dirty or f.player.cooldown==f.player.interval or tick%15==0:
 			checkpoint(g)
 
 # What people are doing with their hands (making/hands.gd).

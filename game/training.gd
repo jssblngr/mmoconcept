@@ -295,6 +295,7 @@ static func apply(p,role: String,xp: Dictionary):
 		p.swing_cost -= 2
 	elif role=="Healer":
 		p.swing_cost += 1+4*growth
+	p.shot_cost = p.swing_cost
 	p.precision = at.Aim
 	var lent: float = turned(held)*e.Fitness.physical*held.get("Fitness",0)/6.0
 	p.hand = hand(role,at.Aim-lent,at.Force-lent)

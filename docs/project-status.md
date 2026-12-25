@@ -1,6 +1,29 @@
-# The Clearing · POC 0.73.0
+# The Clearing · POC 0.74.0 on this branch, 0.73.0 on `main`
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.74 · Three weapons to tell apart · 25 December
+
+**On the branch `claude/weapons`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.74.0`, protocol 64, archive 22, tile check unchanged. The numbers may move when it joins `main`. **Once 0.74 has saved a traveller, 0.73 can’t open them,** so keep a copy of the save before trying it.
+
+![The dagger, the sword and the maul, each from ready to struck](art/weapons/three.jpg)
+
+- **The dagger is a dagger,** for everybody who lands from now on: quick, light, half a blow each. Travellers from before get a sword in their hand and strike as they always did.
+- **A maul to try,** in solo play only, with **Z**. Slow, two-handed, and it comes down late. Not saved, and not to be had online.
+- **[What is built and what isn’t](crafting/weapons.md#built-the-first-experiment)** · [Choices](decisions.md#25-december--weapons-the-first-step)
+
+**The question for this evening:** could you say with your eyes half shut which one is in your hand?
+
+**Mac playtest route, twenty to thirty minutes, solo.**
+1. Quit the game and copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` to your desktop. Put it back when you return to `main`.
+2. In GitHub Desktop switch to `claude/weapons`, pull, press **F5**.
+3. Press **Z** a few times. Dagger, sword, maul, round again. Run and turn with each. Does the maul look carried?
+4. Go to the mill rats in the malt yard, one den with each weapon. Then a crab on the beach. Then a bristleback. The same three dens each time.
+5. With the maul: hit something that runs away, such as a hare. The blow should come down on nothing.
+6. With the dagger: can you still catch a hare or a grouse? It takes twice as many cuts, and they flee from the first.
+7. Hold the maul and press **Shift+Z**, for the training you really have. Either it stays on the ground, or it swings you.
+8. With the maul in hand, press **F** for the torch. The maul should go.
+9. Turn the sound up for one more round. Do the three sound right?
 
 ## 0.73 · The sea chest · 25 December
 

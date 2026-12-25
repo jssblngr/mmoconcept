@@ -751,7 +751,7 @@ func solo():
 static func blade_out(actor) -> bool:
 	if not actor.painted:
 		return "Sword" in actor.wearing
-	return actor.skeleton.get_node("Sword").visible or (is_instance_valid(actor.dagger) and actor.dagger.visible)
+	return actor.skeleton.get_node("Sword").visible or (is_instance_valid(actor.made) and actor.made.visible)
 
 # ---------------------------------------------------------------- the bench
 

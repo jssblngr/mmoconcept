@@ -53,11 +53,15 @@ static func listed(coast,group: String) -> Array:
 	return ALL.keys().filter(func(id): return ALL[id].group==group and has(coast,id))
 
 static func title(coast,id: String) -> String:
-	var name_: String = coast.book.blade if id=="sword" else "Dark ember" if id=="stone" and coast.book.dark else coast.book.Training.title(Moonlight.LESSON.skill) if id=="still" else ALL[plain(id)].title
+	var name_: String = coast.book.Weapons.of(coast.book.wielded()).title if id=="sword" else "Dark ember" if id=="stone" and coast.book.dark else coast.book.Training.title(Moonlight.LESSON.skill) if id=="still" else ALL[plain(id)].title
 	return name_+(", %s hand" % pinned(id).to_lower() if pinned(id) else "")
 
 static func note(coast,id: String) -> String:
 	return "It has to be lit again. Ask Sella." if id=="stone" and coast.book.dark else ALL[plain(id)].note
+
+# The picture of it, for whatever weapon they have.
+static func picture(coast,id: String) -> String:
+	return coast.book.Weapons.of(coast.book.wielded()).picture if id=="sword" else ALL[plain(id)].picture
 
 # An ember gone out (coal.gd) can be held, and has no colour.
 static func dull(coast,id: String) -> bool:

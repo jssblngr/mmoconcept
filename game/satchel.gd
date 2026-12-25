@@ -413,7 +413,7 @@ func draw_character():
 					if book.worn.Right:
 						icon(book.worn.Right,rect.get_center(),32)
 					else:
-						glyph("sword",rect.get_center(),32,STEEL)
+						glyph(book.Weapons.of(book.wielded()).picture,rect.get_center(),32,STEEL)
 				"Left hand":
 					if book.worn.Left:
 						icon(book.worn.Left,rect.get_center(),32)
@@ -483,8 +483,10 @@ func draw_hand(y: float) -> Array:
 	var choices := []       # [picture, held here, what to ask for, name, note]
 	if right:
 		var heavy: bool = "weighted_hilt" in book.visits
-		choices.append(["sword",book.worn.Right=="",["","hold"],"Sword, heavy hilt" if heavy else "Sword",
-			"Opens with a heavy blow. Every swing costs more Balance." if heavy else "Light on your Balance. Bram lends a heavier hilt."])
+		var arm: Dictionary = book.Weapons.of(book.wielded())
+		heavy = heavy and arm.hands==1
+		choices.append(["sword",book.worn.Right=="",["","hold"],arm.title+(", heavy hilt" if heavy else ""),
+			"Opens with a heavy blow. Every swing costs more Balance." if heavy else arm.note+(" Bram lends a heavier hilt." if arm.hands==1 else "")])
 	else:
 		var stowed: bool = healer and not book.stone
 		choices.append(["close",book.worn.Left=="" and not book.stone,["","stone" if book.stone else "hold"],"Empty hand",
@@ -494,7 +496,7 @@ func draw_hand(y: float) -> Array:
 	for id in Wardrobe.ITEMS:
 		if Wardrobe.ITEMS[id].slot=="Hand" and (book.bag.has(id) or book.holding(id)):
 			choices.append([id,book.worn[hand]==id,[hand,"hold"],Wardrobe.ITEMS[id].title,
-				"Your sword is put away while you hold it here." if right else "Your ember is stowed while you hold it here." if healer else "Your sword stays out."])
+				"Your weapon is put away while you hold it here." if right else "Your ember is stowed while you hold it here." if healer else "Your other hand stays free."])
 	var told := ["",""]
 	for i in choices.size():
 		var c: Array = choices[i]
@@ -504,7 +506,7 @@ func draw_hand(y: float) -> Array:
 			controls[rect] = c[2]
 		socket(rect,c[1])
 		match c[0]:
-			"sword": glyph("sword",rect.get_center(),32,STEEL)
+			"sword": glyph(book.Weapons.of(book.wielded()).picture,rect.get_center(),32,STEEL)
 			"stone": glyph("stone",rect.get_center(),32,MUTED if book.dark else EMBER)
 			"close": glyph("close",rect.get_center(),16,MUTED)
 			_: icon(c[0],rect.get_center(),32)
@@ -726,7 +728,7 @@ func source_drawn(rect: Rect2,id: String) -> bool:
 # With the number that does it, if it is on the bar.
 func socketed(rect: Rect2,id: String,across: float):
 	frame(rect,Color("354334") if Deeds.lit(coast,id) else DARK,GOLD if source(hover)==id or Deeds.lit(coast,id) else Color("786440"))
-	emblem(id,rect.get_center(),across,1.0,Deeds.dull(coast,id))
+	emblem(id,rect.get_center(),across,1.0,Deeds.dull(coast,id),Deeds.picture(coast,id))
 	var n: int = coast.bar.key_of(id)
 	if n>0:
 		var tag := Rect2(rect.end-Vector2(15,15),Vector2(14,14))

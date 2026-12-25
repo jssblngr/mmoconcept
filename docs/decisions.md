@@ -1433,3 +1433,19 @@ They are gone from today's files. The Git history still has them.
 **Ten to a space, and what it costs.** Five was chosen in 0.47 so that the limit is felt. Near town, where a few goods drop again and again, a bag now takes about twice as many creatures to fill. On a hunt with many kinds of creature it hardly changes: a satchel fills after about 28 creatures where it was 26, because each kind takes a space of its own. That is my estimate from the drop rates, not from play. When [goods get grades](crafting/making.md), each grade will take a space too, which is what the ten are for. If nobody notices their bag any more before then, change `stack` in items.json.
 
 **Not built.** Barrow taking the chest to Fort Rostock, and a bound chest of 60 spaces.
+
+## 25 December · Weapons, the first step
+
+*On the branch `claude/weapons` as 0.74.0, from the [weapon plan](crafting/weapons.md). Spoilers there.*
+
+**Creator direction.** "Start a sub session to begin developing the weapons named in the spec", and "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec."
+
+**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **How much is open:** [40 glints is proposed](crafting/weapons.md#what-a-bought-one-costs), with what a newcomer earns.
+
+**Chosen for the experiment, not yet by the creator.**
+- **Whoever landed before 0.74 gets a sword in place of the dagger in their hand.** That dagger struck as a sword does. A real one would have halved their blows, and nobody is to lose anything.
+- **A heavy blow is decided when it lands,** not when it begins. Every other weapon still settles at once, as the sword always has. The seeded fights for the sword come out the same to the last number.
+- **Bram's heavy hilt fits what is held in one hand.** One place says whether somebody's blows are heavy: `heavy` in weapons.gd. Whatever is to change heavy blows asks that.
+- **An arrow costs what it always did,** whatever hangs at the hip. Bram's hilt no longer makes a shot dearer.
+- **The arms are moved in code** for the dagger and the maul, as for the torch and the bow. Nothing is fitted to a body, so the new bodies can come in underneath.
+- **A maul is lent by a key in solo play only,** and never saved. The server has no message for it.

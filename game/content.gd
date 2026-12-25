@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","weapons"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -189,6 +189,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"needs": return build_needs(c,source,raw("residents",sources),raw("names",sources))
 		"ember": return build_ember(c,source,raw("residents",sources),raw("names",sources))
 		"wisp": return build_wisp(c,source)
+		"weapons": return build_weapons(c,source,raw("teachers",sources),raw("creatures",sources))
 		"earth": return build_earth(c,source,raw("residents",sources))
 		"moonlight": return build_moonlight(c,source,raw("residents",sources),raw("names",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
@@ -1341,6 +1342,59 @@ static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 # Going to ground, and what it costs (earth.gd).
+# What is held to fight with (weapons.gd). How a weapon moves is code (moves.gd).
+static func build_weapons(c: Checker,source: Dictionary,teachers,creatures) -> Dictionary:
+	c.only(source,["about","changing","clumsy","covers","weapons"],"the file")
+	var out := {"changing":c.number(source,"changing","the file",0.0,5.0),"clumsy":{},"covers":{},"weapons":{}}
+	var clumsy: Dictionary = c.group(source,"clumsy","the file")
+	c.only(clumsy,["slower","lighter","dearer","wide"],"clumsy")
+	for key in ["slower","lighter","dearer","wide"]:
+		out.clumsy[key] = c.number(clumsy,key,"clumsy",0.0,.9)
+	var covers: Dictionary = c.group(source,"covers","the file")
+	for cover in covers:
+		if not covers[cover] is Array:
+			c.say('covers: "%s" should be a list of creatures.' % cover)
+			continue
+		out.covers[cover] = covers[cover].duplicate()
+		for id in covers[cover]:
+			if creatures is Dictionary and not section(creatures,"creatures").has(id):
+				c.say('covers, %s: there is no creature "%s" in creatures.json.' % [cover,id])
+	var all: Dictionary = c.group(source,"weapons","the file")
+	for id in ["Sword","Dagger"]:
+		if not all.has(id):
+			c.say('weapons: "%s" is missing, and saves say it.' % id)
+	for id in all:
+		var where := "weapon "+str(id)
+		if not all[id] is Dictionary:
+			c.say("%s should be a group in { }." % where)
+			continue
+		var w: Dictionary = all[id]
+		c.only(w,["title","picture","hands","blow","every","balance","lands","commits","asks","better_on","note","taken","badly","refused"],where)
+		var one := {"hands":c.whole(w,"hands",where,1),"commits":w.get("commits",false)==true,"asks":{},"better_on":{},"badly":"","refused":""}
+		if one.hands>2:
+			c.say('%s: "hands" should be 1 or 2.' % where)
+		const RANGE := {"blow":[.05,5.0],"every":[.2,5.0],"balance":[0.0,100.0],"lands":[.02,1.0]}
+		for key in RANGE:
+			one[key] = c.number(w,key,where,RANGE[key][0],RANGE[key][1])
+		if one.lands>=one.every:
+			c.say('%s: a blow has to get there before the next swing.' % where)
+		var asks: Dictionary = c.group(w,"asks",where) if w.has("asks") else {}
+		for skill in asks:
+			if teachers is Dictionary and not section(teachers,"ranks").has(skill):
+				c.say('%s asks for "%s", which nobody teaches.' % [where,skill])
+			one.asks[skill] = c.number(asks,skill,where+" asks",.1,1000.0)
+		var better: Dictionary = c.group(w,"better_on",where) if w.has("better_on") else {}
+		for cover in better:
+			if not covers.has(cover):
+				c.say('%s is better on "%s", which is not one of the covers.' % [where,cover])
+			one.better_on[cover] = c.number(better,cover,where+" better_on",0.0,3.0)
+		for key in ["title","picture","note","taken"]+(["badly","refused"] if asks else []):
+			one[key] = c.text(w,key,where)
+			if digits.search(one[key]):
+				c.say('%s: "%s" should not show numbers.' % [where,key])
+		out.weapons[id] = one
+	return out
+
 static func build_earth(c: Checker,source: Dictionary,residents) -> Dictionary:
 	c.only(source,["about","statues","remarks","reminders","touch","price","health","mud","words"],"the file")
 	var out := {"statues":[],"price":{},"words":{"ask":[]}}

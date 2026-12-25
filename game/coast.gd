@@ -566,6 +566,20 @@ func toggle_bow():
 		fight.log_event(book.bow_line())
 		persist()
 
+# Development, solo only, until there is a way to come by them: the weapons in
+# turn, as somebody holds them who has the training for it. With other, the one in
+# hand as they would hold it themselves, and back. It lasts until they leave.
+func try_weapon(other: bool):
+	if net or voyage or fight.player.health<=0 or stage.at_it:
+		return
+	var all: Array = book.Weapons.ALL.keys()
+	var next: String = book.wielded() if other else all[(all.find(book.wielded())+1)%all.size()]
+	var said: String = book.lend(next,not book.practised if other else true)
+	free_hands()
+	refresh()
+	fight.log_event(said)
+	fight.log_event("Development · %s, %s" % [book.Weapons.of(book.wielded()).title,"as if trained for it" if book.practised else "with your own training"])
+
 func steer(on: bool):
 	following = on
 	Input.set_default_cursor_shape(Input.CURSOR_CROSS if on else Input.CURSOR_ARROW)
@@ -762,6 +776,10 @@ func _unhandled_input(event):
 				if not net:
 					var cast: Array = Wardrobe.BODIES
 					play_as(cast[posmod(cast.find(hero.body)+(-1 if event.shift_pressed else 1),cast.size())])
+			KEY_Z:
+				# Development, solo only: the weapons in turn (0.74).
+				if not net and not event.is_command_or_control_pressed():
+					try_weapon(event.shift_pressed)
 			KEY_F7:
 				if event.shift_pressed and not net:
 					var previews := ["Painted traveler","Fern • G sword • H hood","Fern human • equipped gear",
@@ -1742,8 +1760,8 @@ func refresh():
 	for figure in [panel.actor] if voyage else [hero,panel.actor]:
 		figure.set_guise(book.shown_guise() if figure.body==book.body else Wardrobe.Guise.plain(figure.body))
 	hold_out(true)
-	hero.arm(book.blade)
-	panel.actor.arm(book.blade)
+	hero.arm(book.wielded())
+	panel.actor.arm(book.wielded())
 	hero.outfit_from(book)
 	hero.show_torch(book.holding(book.TORCH))
 	hero.show_bow(fight.archery.bow)

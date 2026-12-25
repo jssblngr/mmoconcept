@@ -1,6 +1,6 @@
 # Weapons and what they shoot
 
-*Design, 25 December 2026. **Spoilers.** Nothing here is built except the sword, the borrowed bow and its practice arrows. [Everything else](items.md) · [Recipes and work](catalogue.md#weapons)*
+*Design, 25 December 2026. **Spoilers.** Built: the sword, the borrowed bow and its practice arrows, and on the branch `claude/weapons` the [dagger and a trial of the maul](#built-the-first-experiment). The rest is a proposal. [Everything else](items.md) · [Recipes and work](catalogue.md#weapons)*
 
 This answers what [the class session](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/arms.md) left open: what each weapon does, one special thing for each, two hands, and what becomes of today's sword. Its decisions stand: training decides what you can hold, everybody starts with the captain's dagger, and the first sword is bought or made.
 
@@ -11,6 +11,23 @@ This answers what [the class session](https://github.com/jssblngr/mmoconcept/blo
 - **Each does one thing no other does.** Otherwise it's a picture with a number.
 - **Two hands cost you the torch.** That's the real price of a big weapon at night, and the reason to own a lantern.
 - **Arrows aren't used up by the shot.** You walk over them and pick them up. One in twelve breaks.
+
+## Built: the first experiment
+
+*On `claude/weapons` as 0.74.0, not on `main`. Tested on Linux. **Nobody has played it.*** [Mac route](../project-status.md#074--three-weapons-to-tell-apart--25-december)
+
+![The dagger, the sword and the maul, each from ready to struck](../art/weapons/three.jpg)
+
+- **What you hold decides the blow:** how hard, how often, what it costs in Balance and how long it takes to land. The numbers are in [weapons.json](../../game/data/weapons.json).
+- **The dagger is a real one** for everybody who lands from now on, aboard ship too. It stabs.
+- **The maul comes down late.** The spec didn't have this: its blow is only decided 0.4 seconds in, when it lands. If the creature has gone by then, it hits nothing. That is what makes it feel heavy, and it costs a little in fights.
+- **Three ways to tell them apart:** how they move, how they sound, and how hard the creature is thrown.
+- **The three states are in,** by the numbers in arms.md, and only the maul asks for anything yet.
+- **Two hands are real for the maul.** A torch, an ember or a bow puts it by.
+- **Nobody can get a maul in play.** **Z** in solo play goes round the three. It isn't saved, and online the key does nothing.
+- **Whoever is here already keeps a sword's blow.** Travellers who came by ship had a dagger that struck like a sword. They now carry a sword that shows it.
+
+**Not built:** the shop, two weapons ready at hip and back, giving and selling, and every other weapon on this page.
 
 ## The families
 
@@ -77,12 +94,25 @@ One evenly trained Fighter, alone, against the usual creatures one den at a time
 - **A tenth is a small difference.** Most players will feel the pace of a weapon and its one special thing, and not much else.
 - **I threw out** a rapier that was two fifths weaker on shell. It won 5 of 100 fights with a great crab, which isn't a weakness but a locked door.
 
+**Measured again in the game itself,** 40 fights each, with the maul's late landing. *Won, and Health left, over five or six kinds of den.* `tests/arms.gd`
+
+| | Newcomer | 100 ranks | 300 ranks |
+| --- | ---: | ---: | ---: |
+| Sword of today | 97%, 63% | 97%, 47% | 97%, 65% |
+| Dagger | 93%, 55% | 99%, 43% | 97%, 63% |
+| Maul that sits right | – | 81%, 25% | 94%, 58% |
+| Maul, half learned | – | 33%, 8% | – |
+| Maul, barely lifted | – | 13%, 3% | – |
+
+- **The maul is worse than in the table above** at 100 ranks, 81% where that says 89. Nobody has it sitting right by then, so I left it. At 300 it's within a tenth.
+- **Two mill rats at once** are where a newcomer feels the dagger: won 67% of the time, with a sword 82%.
+
 ## Where each one comes from
 
 | Weapon | How you get it | Made from | Work |
 | --- | --- | --- | ---: |
 | **Captain's dagger** | From the captain, on the voyage | – | – |
-| **Short sword** | Plain, 7 glints in the Fighter's Yard. Or made | steel, a grip, a haft | 1 h |
+| **Short sword** | Plain, in the Fighter's Yard, [for a good deal more than 7 glints](#what-a-bought-one-costs). Or made | steel, a grip, a haft | 1 h |
 | **Dirk** | Made | steel, antler or tusk for the grip | ½ h |
 | **Rapier** | Made, by a Maker | steel, flux, clay, biting water, brass, a grip | 2 h |
 | **Longsword** | Made, by a Maker | steel, flux, a grip, a haft | 2 h |
@@ -100,6 +130,27 @@ One evenly trained Fighter, alone, against the usual creatures one den at a time
 - **Handing down.** A made weapon can be given away or sold, with its maker's name on it. For most people the first good sword should be somebody's old one.
 - **A bought sword stays plain.** Only a made one has a maker, a grade and [a leaning](making.md): keen or stout, light or heavy, about a twentieth either way.
 - **Drops feed the maker instead.** Tusk and antler become grips and bow nocks. Sinew becomes string. Bear hide becomes a maul's lashing. So the boar does have something to do with your dirk, just not a dirk in its pocket.
+
+## What a bought one costs
+
+**Decided by the creator, 25 December:** "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec." They gave no number.
+
+*Proposed:* **short sword 40, rough axe 30, rough stave 20.** Not built, and waiting for the creator.
+
+**What a newcomer earns,** alone with the dagger, never stopping but for the walk back to the well. `tests/purse.gd`, 30 dens each:
+
+| Hunting | Glints an hour | Kills an hour |
+| --- | ---: | ---: |
+| One mill rat at a time | 10 | 40 |
+| Shingle crabs | 16 | 62 |
+| Reed stoats | 35 to 37 | 87 to 92 |
+
+- **7 glints was no price at all.** The captain and Orris pay exactly that between them, before any hunting.
+- **40 is two or three hours of ordinary play.** The wages cover 7. I count on half of what the table says for the way to Nib, looking about and talking. *That half is a guess.* Somebody who finds the stoats and does nothing else has it in an hour.
+- **It would be the dearest thing on the island.** Next come untraining at 15 and the hide pack at 12.
+- **It leaves room for makers.** A plain sword at 7 would undercut anything somebody spent an hour making.
+- **Newcomers keep the dagger longer, and that's fair one at a time.** Everybody wins those fights with it. For the weaker peoples two at once is too much at first: a Halfling won 25% in [the class session's trial](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/arms.md), and 57% after ten ranks. Ten ranks come long before 40 glints. So Bram's "One at a time" matters more now.
+- **What could go wrong:** 40 glints of saving may feel like a wall in front of the first real choice. If so, 25 is about one evening.
 
 ## The sword everybody has today
 
@@ -129,7 +180,7 @@ It hits like a longsword and asks for nothing. *Proposed:* it stays **the sword 
 - **The pike is the riskiest.** Its reach only pays with somebody in front, and [bots can't show that](https://github.com/jssblngr/mmoconcept/blob/claude/lore-classes/docs/classes.md). Try it last, with two people.
 - **The bows aren't measured.** Their numbers are chosen so that a longbow gives the same each second as a shortbow. An archer nobody can reach may still be too strong.
 
-**The smallest experiment:** the dagger, the sword and the maul in solo play, for one evening against the same three dens. If you couldn't tell from the feel alone which one is in your hand, more weapons won't help.
+**The smallest experiment,** [now built](#built-the-first-experiment): the dagger, the sword and the maul in solo play, for one evening against the same three dens. If you couldn't tell from the feel alone which one is in your hand, more weapons won't help.
 
 ## The strongest build a min-maxer would find
 
