@@ -2,7 +2,7 @@
 
 *Plan, 25 December 2026. **Spoilers.** **Creator** marks what was asked for. **Mine** marks what I decided while the creator slept, so any of it can be overruled with a word. Nothing here is on `main`.*
 
-[The whole list](crafting/equipment-list.md), with recipes and an empty column for where each thing is found · [How garments are built](clothing.md#the-standard-a-new-garment) · [Weapons](crafting/weapons.md) · [Necklaces and rings](crafting/named.md)
+[The whole list](crafting/equipment-list.md): clothes, armour, weapons, jewellery and bags, with recipes and an empty column for where each thing is found · [How garments are built](clothing.md#the-standard-a-new-garment) · [Weapons](crafting/weapons.md) · [Necklaces and rings](crafting/named.md)
 
 ## In two minutes
 

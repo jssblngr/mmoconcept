@@ -211,6 +211,7 @@ def mine(view, s, x, y):
 def jerkin():
     b = W.base()
     g = W.Garment("leather_chest", "Shirt", "leather", over={"hose": lambda g: np.where(g.of["arm"] > .3, -9, .005)})          # A hand hangs beside the hip, and is not pushed off it.
+    g.thick = True
     g.mine, g.finish = mine, finish_jerkin(g)
     p, y = b.p, b.p[:, 1]
     round_ = W.links(b.tris, len(p))

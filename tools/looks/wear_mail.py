@@ -295,6 +295,7 @@ def buckle(g, rows):
 def hauberk():
     b = W.base()
     g = W.Garment("mail_chest", "Shirt", "mail", over={"hose": .008, "skin": lambda g: np.where(g.of["gap"] < -8, g.of["stiff"] * .015 - 9 * (g.of["stiff"] < .9), -9)})
+    g.thick = True
     g.skirted = True
     g.cloaked = lambda body, v, way, *cuts: cloaked_mail(g, body, v, way, *cuts)
     g.hide = lambda body, c, v: inside(g, body, c, v)
