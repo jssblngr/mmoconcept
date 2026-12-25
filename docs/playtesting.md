@@ -1442,7 +1442,7 @@ It never lit the ground, because it is laid over the picture. What was too brigh
 
 **Joined to `main` on top of 0.63.0 and the bar,** with [where you have walked](#a-wisps-speed-and-where-you-have-walked): 28 runs of the way and the pool, then 13 with the walks as well, 0 failures on Linux.
 
-**`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. *From reading Godot's code by memory: the renderers that draw do allow it.*
+**`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. The renderers that draw do allow it. [Mended since](#without-a-screen-one-thread).
 
 ## 0.71 · The wisp, whole
 
@@ -1715,7 +1715,7 @@ To take pictures: `tests/lighthouse_views.gd`, `tests/needs_views.gd` and `tests
 
 **Run again on the merged 0.59.1, 0 failures:** stride, all of the suites named above, 0.59's weather, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/snow.sh`. `tests/hands.gd` was not run again. When spring buds and the lake rescue reached `main` the same day, they were merged too, and these ran once more, 0 failures: stride, the seven gameplay suites, system, atlas, archery, voyage, care, chunking, wire, select, accounts, sharing, weather, satchel, content, landmarks, delivery, shared, smooth and all four `tools/` runs.
 
-**`tools/shared.sh` can fail on a message that isn't the game's.** Over a poor link every check passed in all 5 runs, but 2 of them exited 1, on “1 RID allocations of type … DummyMesh” (or DummyTexture) “were leaked at exit”. The 0.59 on `main` did not show it in 4 runs. The cause is in Godot's stand-in renderer for `--headless`: making meshes and textures while a tile loads in the background loses a few. A small script doing only that, on the 0.59 from `main`, lost some in 5 of 5 runs, and in 0 of 5 with nothing loading in the background. A run that fails on that line alone, with every check passed, can be run again.
+**`tools/shared.sh` can fail on a message that isn't the game's.** Over a poor link every check passed in all 5 runs, but 2 of them exited 1, on “1 RID allocations of type … DummyMesh” (or DummyTexture) “were leaked at exit”. The 0.59 on `main` did not show it in 4 runs. The cause is in Godot's stand-in renderer for `--headless`: making meshes and textures while a tile loads in the background loses a few. A small script doing only that, on the 0.59 from `main`, lost some in 5 of 5 runs, and in 0 of 5 with nothing loading in the background. [Mended since](#without-a-screen-one-thread), so a run that fails now has a reason.
 
 **Load matters.** `shared.sh`, `online.sh` and `smooth.gd` each failed at least once here when other suites ran beside them, on the untouched copy too. Run one at a time, they pass.
 
@@ -1747,7 +1747,7 @@ All of that was run again after 0.58.1 was merged in.
 
 **The warning and its price, later still.** `tests/weather.gd` now plays a whole winter by the northern lakes and checks each thaw second by second: groans 250 s before, cracks 75 s before, never without a thaw after. It walks ashore from the first groan (147 m, bare ice and 40 cm of snow), runs from the cracks, stays on the ice, stays on an island, and checks what each costs. The same through a server's own world. `audio/trace.gd` hears the groans, cracks and the end; `-- ice` runs only that part. Two faults found this way: a bank under 20 cm of snow or more could be too slippery to leave the lake by, and a rescue could choose a shore that was still ice. 0 failures in `weather`, the seven gameplay suites, chunking, landmarks, accounts, sharing, wire, ways, lagoon, hive, water, night, voyage, leaks, system, blows, moonstone, outlook, wild, creatures and respawn, and in `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The replay plays out as before. Run again after 0.59.1 and 0.59.2 were merged in, with their own `stride`, `indoors`, `roofs` and `thunder`. The panel and the ice were seen in a real render. Nobody has heard the new sounds.
 
-**Seen twice.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, and later `Initializing already initialized RID`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer.
+**Seen twice.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, and later `Initializing already initialized RID`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer. [Mended since](#without-a-screen-one-thread).
 
 **Failing as on `main`, with the same lines:** `relief` (18), `walls` (5), `west` (1,682) and `expedition` (9). They describe retired maps.
 
@@ -2135,6 +2135,28 @@ A run varies: 0.61 took 156 ms at the hive's mouth another time, and 88 at the f
 
 **Still for the Mac:** the longest frame while running, the first time each new material is drawn, whether anything appears late, and whether the background setting is felt in heat and battery.
 
+### Without a screen, one thread
+
+**Change, on top of 0.70.0.** With `--headless`, clients read files and make tiles ready on the main thread: `stream.gd`, `tile_maker.gd` and `farland.gd`, where `apart` is false, as `neighbors.gd` does for residents. `hollow.gd` already did nothing there. With a screen nothing is different. The version stays, and neither host nor players have anything to do.
+
+**Why.** Godot's stand-in for the renderer, which it uses without a screen, breaks when two threads make meshes at once. Headless suites and shared scripts stopped now and then on `Parameter "m" is null`, `Attempting to initialize the wrong RID`, `unimplemented base type encountered in renderer scene cull` or meshes “leaked at exit”, with every check passed. **Such an error is now a reason to look, no longer to run it again.**
+
+**Linux, Godot 4.7.2, 25 December.** Runs with engine errors:
+
+| | `main` | With the change |
+| --- | --- | --- |
+| A small script, not kept: past new tiles at 24 m/s while the main thread makes 40 meshes a frame. 0.69.0 and 0.70.0 | 10 of 22 | 0 of 22 |
+| `sh tools/shared.sh`, up to three at a time on four cores. 0.69.0 | 1 of 6 | 0 of 10 |
+| The same. 0.70.0 | 0 of 5 | 0 of 10 |
+
+`shared.sh` met the error less often here than when it was first counted (two in five), so the first row says more than the other two.
+
+**0 failures and no renderer errors with the change, on 0.70.0:** tiles, walks, roofs, workshop, chunking, leaks, smooth, crowd, carriage, coach, lighthouse, the seven core suites, `life.sh`, `coach.sh`, `online.sh`, and `moon.sh` and `snow.sh` twice each. `relief` fails the same 18 checks as on `main`.
+
+**With a screen** (Xvfb, OpenGL), `main` and the change side by side: `tests/tiles.gd` passes on both. Past 28 tiles the work comes in the same order and takes 0.10 to 0.15 ms a frame in the mean on both. The longest frame is the ground of the first new tile, 24 to 72 ms, and varies as much with nothing changed: over 32 ms in 7 of 14 runs before, 7 of 14 with only comments added, 4 of 14 after.
+
+**What headless runs no longer try:** making tiles on other threads, which is what players have. After a change to `tile_maker.gd` or `stream.gd`, run `tests/tiles.gd` with a display too. The command is at the top of the file.
+
 ## 0.61 · Graphics settings
 
 **Change.** System has a Graphics page, and tiles are set down in smaller steps. Protocol 55, archive 16 and the tile check are unchanged. [Status](project-status.md#061--graphics-settings--24-december) · [How it works](technical-architecture.md#061--the-window-and-the-level-of-detail).
@@ -2490,5 +2512,5 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 
 **Fail on `main` too, and were left alone:** `walls`, `expedition`, `places`, `relief`, `west` and one check in `hands`. `cost` prints errors there as well.
 
-**Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles are still made on others, as since 0.63, so it can turn up again: `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Run it again when it stops without a FAIL line. Neither players nor the server are affected: a server draws nothing.
+**Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles were still made on others, so `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Since then tiles are made on the main thread there too, and [it no longer turns up](#without-a-screen-one-thread). Neither players nor the server were affected: a server draws nothing.
 
