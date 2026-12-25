@@ -322,6 +322,20 @@ def relaxed(p, tris, inside, gap, rounds=40, pull=.5, hold=None, edge_y=True, li
     return q[one]
 
 
+def thinned(p, tris, corner, uvs, many):
+    """The same surface with about so many triangles, and its open edges where they were. Gives places, triangles, corners, layout and
+    which of the old places are left."""
+    import meshoptimizer
+    pair, i = np.unique(np.c_[tris.reshape(-1, 1), corner.reshape(-1, 1)], axis=0, return_inverse=True)
+    i = i.reshape(-1).astype(np.uint32)
+    out = np.zeros(len(i), np.uint32)
+    n = meshoptimizer.simplify(out, i, p[pair[:, 0]].astype(np.float32).copy(), target_index_count=3 * many, target_error=.05, options=meshoptimizer.SIMPLIFY_LOCK_BORDER)
+    left = pair[out[:n].astype(int)]
+    used, t = np.unique(left[:, 0], return_inverse=True)
+    flat, c = np.unique(left[:, 1], return_inverse=True)
+    return p[used], t.reshape(-1, 3), c.reshape(-1, 3), uvs[flat], used
+
+
 def turned_in(p, tris, corner, deep=.006, some=None, inward=None):
     """An edge turned in all along the open rim, so that nobody looks behind it. Gives new places, triangles and corners to add to
     these: the new corners use the picture of the edge itself. some: by corner of the shape, where."""
