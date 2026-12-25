@@ -22,7 +22,7 @@
 1. [Crafts:](#g-crafts) may the work go on by itself for a while after a good piece by hand? Otherwise a grind like RuneScape's means thousands of bars beaten one by one.
 2. Fighters keep [only the plain lessons](#what-stays-in-pebblewick) in Pebblewick. Do the healers' later lessons move out as well?
 
-**Settled on 24 December:** the forge goes to Fort Rostock. Pip's pool is a secret and being built. Cobb and Seren may begin to notice.
+**Settled on 25 December:** [a chart in the ledger](#the-chart-in-the-ledger) shows everybody where they lean, with the moon in the fog. **On the 24th:** the forge goes to Fort Rostock. Pip's pool is a secret and being built. Cobb and Seren may begin to notice.
 
 Three words are used strictly here. **Decided** is the creator's. **Proposed** is mine, or another session's where it says so. For numbers, **measured** comes from fights in the game's own code, **calculated** from its formulas, and **guessed** means nobody has checked.
 
@@ -598,8 +598,8 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 
 *Decided: the further out, the harder they pull. The purest takes one and a third. Halfway between two sides leaves both alone. What is forgotten pays only what it cost. Proposed: how that works for every lesson, and not only for the three corners.*
 
-1. **Every lesson has a place** between Earth, Sun and Moon. It belongs to the lesson, not to the person: Orla and Ena both teach Endurance, and it stands in the middle whoever teaches it.
-2. **A lesson takes old ranks only from skills that stand far from it.** The less two have in common, the more it takes, up to one and a third. What stands furthest goes first.
+1. **Every lesson has a place** between Earth, Sun and Moon. It belongs to the lesson, not to the person: Orla and Ena both teach Endurance, and it stands in the middle whoever teaches it. **Its place is what it gives, not how advanced it is.** *The creator, 25 December:* "a healer combo trainer that trains recovery and healing speed would be teaching pure healing skills, right?"
+2. **A lesson takes old ranks only from skills that stand far from it.** The less two have in common, the more it takes, up to one and a third. What stands furthest goes first. **Less than a quarter of a rank is nothing at all.** *Added on 25 December: otherwise every lesson in Force or Mending would have nibbled a fifth of a rank off somebody's moonlight, and ten lessons of it would be gone after fifty.*
 3. **What a rank counts for your lean** is where it stands. A rank of Force counts for the Earth, one of Keeping watch half for the Earth and half for the Sun, one of Fitness or Endurance for nobody.
 4. **They say it first,** before the first lesson, and only to somebody who has something to lose.
 
@@ -669,7 +669,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 | **Kest** | Pebblewick | Poise, Footwork, Dodge | well out to the Earth | Sun and Moon 0.73 | 8 | nothing | the same |
 | **Hale** | Pebblewick | Challenge | Earth, a third towards the Sun | Moon 1.13 | 5 | nothing | leaves healing alone |
 | **Linnet** | Pebblewick | **Drawing** | near the middle | Moon 0.37 | 6 | having borrowed her bow | begins to teach |
-| **Ena** | Pebblewick | **Kindling**, Endurance | well out to the Sun | Earth and Moon 0.93 | 8 | a lit ember | in place of Flow and Spirit |
+| **Ena** | Pebblewick | **Kindling**, Endurance | the Sun's corner. Endurance: the middle | Earth and Moon 1.33 | 8 | a lit ember | in place of Flow and Spirit |
 | **Tovin** | Pebblewick | Mending, Solace, Stewardship | the Sun's corner | Earth and Moon 1.33 | 9 | a lit ember | as today |
 | **Maud** | Pebblewick | Reach, Surge | Sun, a third towards the Earth | Moon 1.13, Earth 0.13 | 6 | a lit ember | as today |
 | **Posy** *(new)* | Pebblewick, the tavern | **Throwing** | between Earth and Moon, near the middle | Sun 0.53 | 6 | nothing | with the first darts |
@@ -678,8 +678,8 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 | **Corrie** | the hive's mouth, 1.1 km | **Redjawlore** | the same | Sun 0.93 | 4 | something of theirs | begins to teach |
 | **Brunna** | the Reedsward, 1.2 km | Fury | the Earth's corner | Sun and Moon 1.33 | 4 | Varn's word | as today |
 | **Oda** | the stone ring, 1.3 km | Circle, Wellspring, **against the cold** | Sun, towards the Moon | Earth 1.13 to 1.33 | 5 | a companion | one lesson more |
-| **Seren** | the lagoon's islet, 2.1 km | Tidewalking, **the deep pool, sitting still** | towards the Moon, up to its corner | Earth and Sun 0.33 to 1.33 | 5 | the way over the water, on a night with a moon | two lessons more |
-| **Pip** | the lagoon's islet, 2.1 km | **Moonlight** | close to the middle, a little towards the Moon | Earth and Sun 0.21 | 4 | having been in the pool | begins to teach. *The creator's word* |
+| **Seren** | the lagoon's islet, 2.1 km | Tidewalking, **the deep pool, sitting still** | Tidewalking: the middle, since it gives what everybody uses. The others: the Moon's corner | nothing, or Earth and Sun 1.33 | 5 | the way over the water, on a night with a moon | two lessons more |
+| **Pip** | the lagoon's islet, 2.1 km | **Moonlight** | close to the middle, a little towards the Moon | nothing | 4 | having been in the pool | begins to teach. *The creator's word* |
 | **Mab** | the Halfway fire, 2.3 km | **Keeping watch, Tending** | halfway, Earth and Sun | Moon 1.33 | 8 | nothing | begins to teach |
 | **Moth** *(new)* | Cedarhearth, 3.7 km | **Answer, Flank** | well out to the Earth | Sun 1.13, Moon 0.73 | 5 | coming up behind her unheard | |
 | **Nettie** | Tamarak, 3.7 km | **Venom** | between Earth and Moon | Sun 1.13 | 5 | a toad's gland | with darts |
@@ -906,7 +906,7 @@ Today a dodger is weaker than everybody else, and this brings them most of the w
 | **Maud** | Reach | 25 | | 40, 1 h | 30 |
 | **Hesk** | Raising | 40 | | 50, 1 h | |
 | **Tovin,** second | Stewardship | 80 | | 91, 3 h | |
-| **Oda** | Circle, Wellspring | 80, and a companion | | 107, 4 h | |
+| **Oda** | Circle, Wellspring | 65 and a third of it, and a companion | | 99, 4 h | |
 | **Maud,** second | Surge | 150 | | 193, 13 h | 138, 7 h |
 | **Hesk,** second | Raising beyond four ranks | 220 | | 236, 18 h | |
 | **The Sun's late doors** | one more thing, below | 500 | | 481, 62 h | |
@@ -930,7 +930,7 @@ Today a dodger is weaker than everybody else, and this brings them most of the w
 
 ## How a player learns that a door is near
 
-No numbers, no marks on the map, nothing in the ledger. Four voices:
+No numbers and no marks on the map. [The chart in the ledger](#the-chart-in-the-ledger) shows where somebody stands, and never that a door is near. Four voices say that:
 
 1. **Somebody you know sends you.** A little before a door opens, the trainer you fetch your books from says so. *Drafts:*
    - **Bram,** early: "One at a time. They don't queue, so you'll have to."
@@ -1105,7 +1105,7 @@ Five questions. If one answer is no, it isn't a key.
 3. **Pip teaches.** Each lesson makes the pool's glow last longer, up to five minutes. Whoever learns this will think that's all there is to it.
 4. **With the tenth lesson it's yours.** You light it yourself, anywhere, from a key. The creator calls it **moonlight.**
 
-**It's for anybody who commits to it.** The lesson stands close to the middle and takes next to nothing away: about two ranks of a Fighter's for all ten. The price is the [cold](#the-cold).
+**It's for anybody who commits to it.** The lesson stands close to the middle and takes nothing away. The price is the [cold](#the-cold).
 
 | | A torch | A Fighter's moonlight, ten lessons | A scholar's, 150 ranks for the Moon |
 | --- | --- | --- | --- |
@@ -1159,7 +1159,7 @@ Everything else below is proposed.
 
 ## Ten lessons
 
-- **Where the lesson stands:** close to the middle, a little towards the Moon. It takes a fifth of a rank from a Fighter's or a healer's purest skill, and nothing at all from anybody near the middle. It counts for a third of a Moon rank.
+- **Where the lesson stands:** close to the middle, a little towards the Moon. It takes nothing from anybody, and nothing takes it away. It counts for a third of a Moon rank.
 - **What it costs:** as much experience as a Fighter of 100 ranks gathers in a quarter of an hour in good company, or in an hour alone. *That's no commitment by itself.*
 - **What makes it one is the way.** With four lessons in a book, ten take three visits, and each visit needs a night with a moon. So it's three evenings, on purpose, for something you believe is only a nicer bath. **Keep the book thin.**
 - **Nobody says what the tenth will do.** Pip, after the second book: "It stays on you longer. It's getting used to you. I don't know what happens after that. I never needed to know." *Draft.*
@@ -1238,6 +1238,7 @@ The creator wants a book of what you've learned, from which you put things on a 
 
 ## Keeping it a discovery
 
+- **The moon is on the chart,** in its corner, with fog before it. *The creator's decision, 25 December.* It has no name there, nothing happens when you point at it, and nothing says how to get there. The pool itself stays a secret.
 - **Nothing says "scholar".** Not the ledger, not Bram, not the page of abilities. The first person to use the word is somebody else's friend.
 - **Lessons have plain names** in the ledger. They sound like manners.
 - **It isn't locked, only unsaid.**
@@ -1452,7 +1453,7 @@ One page in the interface, beside the abilities. Seven rows, and for each a name
 
 ## In two minutes
 
-**Seven or eight people remark on how you lean, each a few times in a year of play, and always as if it had just struck them.** They are the only mirror there is, since the game shows no numbers.
+**Seven or eight people remark on how you lean, each a few times in a year of play, and always as if it had just struck them.** Since 25 December they aren't the only mirror any more: [the chart](#the-chart-in-the-ledger) shows the place, and they say what it's like to stand there.
 
 **When.** *Hours in a regular group of three.*
 
@@ -1464,8 +1465,8 @@ One page in the interface, beside the abilities. Seven rows, and for each a name
 | **Fourth** | after 80 to 120, 550 to 680 | after 420 to 670, 1,270 to 1,570 | A little in awe, or a little worried |
 | **A name** | at the [last door](#all-the-doors) | | "There goes the Mauler" |
 
-**Three rules keep it a mirror and not a meter.**
-1. **You're only told about a side you already lean to.** Nobody ever hears that there's another one. So the Moon stays hidden from everybody who hasn't found it.
+**Three rules for what people say:**
+1. **You're only told about a side you already lean to.** So nobody is told what's in the fog.
 2. **They notice at different times.** Whoever belongs to a side sees it early, the others late. So two people seldom agree, and nobody can count ranks by them.
 3. **Once each, and then it's only one of the things they say.** The first time it goes before the gossip. After that it comes up now and then.
 
@@ -1474,6 +1475,34 @@ One page in the interface, beside the abilities. Seven rows, and for each a name
 **The smallest experiment needs nothing new:** Cobb and Seren, for today's Fighters and healers, three remarks each. Both are in the game, and residents can already say different things to a Fighter and to a healer.
 
 **Decided by the creator, 24 December: yes, Cobb and Seren may begin.** Not built yet.
+
+## The chart in the ledger
+
+*The creator's idea and decision, 25 December. A session of its own is trying it out, in solo play only, on `claude/quirky-fermi-hwn15a`. It changes no rule.*
+
+> "How do you feel about having the triangle venn diagram visible inside your training ledger, with an indicator of where you currently reside based on your training."
+
+- **Everybody sees where they lean** "and where they could potentially go. That's not number mini maxing." A page of the ledger, with no numbers.
+- **A small triangle beside each lesson,** with the lesson's place in it and yours. *Proposed:* once the pull is there, the further apart the two, the more it takes.
+- **The Moon is on it:** "maybe some fog of war or something obscuring it? A clear moon at it's corner though."
+- **Class icons only as they're found:** "one of the NPCs who represents that class teaches you about their class."
+- **Under a trainer's name** stands what they're an expression of, and pure trainers speak to you by where you stand. *Proposed:* nothing under Pip's and Seren's names that says scholar.
+- **The Earth is green.**
+
+**How your spot is worked out.** *Proposed.* By hours, as the doors count them, or the page and the doors would contradict each other. With the weight of 60 ranks in the middle, so that a first lesson doesn't throw anybody into a corner. Without the lessons that belong to nobody: otherwise somebody who trains Health would seem to walk back to the middle, and an Anchor would never get further out than 37% of the way. Without them it's 63%.
+
+**Where the icons go,** as shares of Earth, Sun and Moon. *Calculated with today's caps. Moved a little where three would lie on top of each other.*
+
+| | Earth | Sun | Moon | Who tells you |
+| --- | ---: | ---: | ---: | --- |
+| Traveller | .33 | .33 | .33 | |
+| Fighter | .62 | .19 | .19 | |
+| Healer | .19 | .62 | .19 | |
+| Mauler | .91 | .05 | .04 | Brunna |
+| Anchor | .73 | .17 | .10 | Hale |
+| Lifecaller | .05 | .91 | .04 | Hesk |
+| Beacon | .04 | .80 | .16 | Oda |
+| Wayfarer | .49 | .49 | .02 | Mab |
 
 ## What the creator said
 
@@ -1556,9 +1585,9 @@ The words are [the lore session's](lore.md#who-notices-how-you-lean), and those 
    A list for each step, with one line or several. Whoever has fewer steps goes on saying the last one. A line that only fits some is written as `{"for": ["halfling", "thoom"], "say": "…"}`, with the peoples' ids as they are in the files.
 2. **One function** beside `ember()` in `wardrobe.gd` says how far somebody leans to each side. The first build and the doors need the same one. The steps stand in `teachers.json`.
 3. **`Voices.greeting`** gets some fifteen lines. What has been heard is kept for the session, like everything residents say. So nothing is added to the save except the name.
-4. **It is decided on the server.** The client gets the finished sentence, and never learns how far anybody leans.
+4. **It is decided on the server.** The client gets the finished sentence, and for the chart one rounded spot, its own.
 5. **`content.gd` checks** what it checks for teachers: no digits, and at least one line for each step. *Besides:* no o'clock.
-6. **Tests:** a newcomer hears none. Somebody who leans to one side never hears a line about another. A remark comes once before it joins the rest. Nothing about it is sent to a client. Old lines are still said. Nobody barefoot hears about boots, for every people, and `content.gd` refuses a step with nothing left to say to one of them.
+6. **Tests:** a newcomer hears none. Somebody who leans to one side never hears a line about another. A remark comes once before it joins the rest. Nothing is sent to a client but the sentence. Old lines are still said. Nobody barefoot hears about boots, for every people, and `content.gd` refuses a step with nothing left to say to one of them.
 
 **The first experiment, without the pull:** a Fighter counts as leaning to the Earth and a healer to the Sun, with the ranks they have today. No line for the Moon goes in yet, not even in the file.
 

@@ -269,15 +269,18 @@ PLACES = {
     'Draw': ('Linnet', (.42, .34, .24)), 'Answer': ('Moth', (.8, .05, .15)), 'Flank': ('Moth', (.8, .05, .15)),
     'Throwing': ('Posy', (.45, .2, .35)), 'Venom': ('Nettie', (.5, .05, .45)), 'Houndlore': ('Grell', (.5, .1, .4)),
     'Keeping watch': ('Mab', (.5, .5, 0)), 'Tending': ('Mab', (.5, .5, 0)), 'Amber': ('Osric', (.65, .35, 0)),
-    'Kindling': ('Ena', (.1, .8, .1)), 'Mending': ('Tovin', (0, 1, 0)), 'Solace': ('Tovin', (0, 1, 0)), 'Stewardship': ('Tovin', (0, 1, 0)),
+    'Kindling': ('Ena', (0, 1, 0)), 'Mending': ('Tovin', (0, 1, 0)), 'Solace': ('Tovin', (0, 1, 0)), 'Stewardship': ('Tovin', (0, 1, 0)),
     'Reach': ('Maud', (.3, .65, .05)), 'Surge': ('Maud', (.3, .65, .05)), 'Raising': ('Hesk', (0, 1, 0)), 'Circle': ('Oda', (.05, .65, .3)),
     'Wellspring': ('Oda', (0, .5, .5)), 'Warmth kept': ('Oda', (0, .5, .5)),
-    'Moonlight': ('Pip', (.28, .28, .44)), 'Tidewalking': ('Seren', (.25, .25, .5)), 'the deep pool': ('Seren', (0, .1, .9)), 'sitting still': ('Seren', (0, 0, 1)),
+    'Moonlight': ('Pip', (.28, .28, .44)), 'Tidewalking': ('Seren', MIDDLE), 'the deep pool': ('Seren', (0, .1, .9)), 'sitting still': ('Seren', (0, 0, 1)),
 }
 
+SLACK = .25
+
 def pulls(on, by):
-    """How many old ranks of a skill a lesson of another takes, by how little the two have in common."""
-    return PULL*max(0, 1-3*sum(map(min, PLACES[on][1], PLACES[by][1])))
+    """How many old ranks of a skill a lesson of another takes, by how little the two have in common. Less than a quarter is nothing at all."""
+    much = PULL*max(0, 1-3*sum(map(min, PLACES[on][1], PLACES[by][1])))
+    return much if much >= SLACK else 0
 
 def counts(skill):
     """What a rank counts for Earth, Sun and Moon: one in all, towards where it stands. Near the middle it counts less, in it nothing."""
@@ -338,7 +341,7 @@ def show_map():
              'PALADIN': (705, 1018), 'WAYFARER': (905, 1050), 'LIFECALLER': (1262, 1066), 'BEACON': (1140, 925), 'CONDUIT': (1030, 760), 'SCHOLAR': (800, 262)}
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="Verdana, DejaVu Sans, sans-serif">',
            '<defs>']
-    for name, (x, y), colour in (('e', E, '#c4714f'), ('s', S, '#d9a743'), ('m', M, '#5f7fb8')):
+    for name, (x, y), colour in (('e', E, '#6f9a52'), ('s', S, '#d9a743'), ('m', M, '#5f7fb8')):
         out.append(f'<radialGradient id="{name}" gradientUnits="userSpaceOnUse" cx="{x}" cy="{y}" r="760"><stop offset="0" stop-color="{colour}"/><stop offset="1" stop-color="{colour}" stop-opacity="0"/></radialGradient>')
     points = ' '.join(f'{x},{y}' for x, y in (E, S, M))
     out += ['</defs>', f'<rect width="{W}" height="{H}" fill="#f6efdf"/>', f'<polygon points="{points}" fill="#f8f1e0"/>']
@@ -360,7 +363,7 @@ def show_map():
 DOORS = [
     ('Hale', 'Challenge', 'Challenge', 25, 1/3), ('Brunna', 'Fury', 'Fury', 40, 1/2), ('Moth', 'Answer', 'Answer', 80, 1/2), ('Moth', 'Flank', 'Flank', 200, 1/2),
     ('Osric', 'Amber', 'Amber', 220, 1/2), ('Earth', 'the late door', 0, 500, 2/3), ('Earth', 'the last door', 0, 950, 2/3),
-    ('Maud', 'Reach', 'Reach', 25, 1/3), ('Hesk', 'Raising', 'Raising', 40, 1/2), ('Tovin', 'Stewardship', 'Mending', 80, 1/2), ('Oda', 'Circle', 'Circle', 80, 1/2),
+    ('Maud', 'Reach', 'Reach', 25, 1/3), ('Hesk', 'Raising', 'Raising', 40, 1/2), ('Tovin', 'Stewardship', 'Mending', 80, 1/2), ('Oda', 'Circle', 'Circle', 65, 1/3),
     ('Maud', 'Surge', 'Surge', 150, 1/2), ('Hesk', 'the deep falls', 'Raising', 220, 2/3), ('Sun', 'the late door', 1, 500, 2/3), ('Sun', 'the last door', 1, 950, 2/3),
     ('Mab', 'a second book', 'Tending', 200, 1/2), ('Mab', 'the late door', 'Tending', 500, 2/3), ('Mab', 'the last door', 'Tending', 950, 2/3)]
 LIVES = {'even fighter': {'Endurance': 1, 'Poise': 1, 'Footwork': 1, 'Dodge': 1, 'Aim': .5, 'Force': 1, 'Vanguard': 1}, 'guard': {'Endurance': 2, 'Poise': 1.2, 'Footwork': .8, 'Dodge': 1.6, 'Force': .3, 'Vanguard': 1},
@@ -385,9 +388,15 @@ def show_doors():
     for life in LIVES:
         opened = []
         for who, what, place, need, share in DOORS:
-            for n in range(1, 3001):
-                way, part = towards(lived(life, n), place)
-                if way >= need and part >= share: opened.append((n, f'{who} ({what})')); break
+            def in_(n):
+                way, part = towards(lived(life, n), place); return way >= need and part >= share
+            low, high = 0, 3000         # more ranks never close a door, for somebody who goes on as they are
+            if in_(high):
+                while high-low > 1:
+                    mid = (low+high)//2
+                    if in_(mid): high = mid
+                    else: low = mid
+                opened.append((high, f'{who} ({what})'))
         opened.sort()
         print(f'  {life:13}'+', '.join(f'{n} {name} {hours(n)}' for n, name in opened))
     print('Getting to 950 ranks towards the Earth by collecting cheap first ranks, beside six skills: what it would cost if doors counted ranks')

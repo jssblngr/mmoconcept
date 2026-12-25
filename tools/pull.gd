@@ -13,8 +13,10 @@ const PULL := 4.0/3
 # belongs into teachers.json, one for each skill.
 static var PLACES := {"Fitness":[1/3.0,1/3.0,1/3.0],"Renewal":[1/3.0,1/3.0,1/3.0],"Endurance":[1/3.0,1/3.0,1/3.0],"Pathfinding":[1/3.0,1/3.0,1/3.0],
 	"Force":[1,0,0],"Vanguard":[1,0,0],"Fury":[1,0,0],"Aim":[.8,.1,.1],"Poise":[.7,.15,.15],"Footwork":[.7,.15,.15],"Dodge":[.7,.15,.15],"Challenge":[.6,.35,.05],
-	"Mending":[0,1,0],"Solace":[0,1,0],"Stewardship":[0,1,0],"Raising":[0,1,0],"Kindling":[.1,.8,.1],"Spirit":[.1,.8,.1],"Flow":[.1,.8,.1],"Reach":[.3,.65,.05],"Surge":[.3,.65,.05],
-	"Circle":[.05,.65,.3],"Wellspring":[0,.5,.5],"Houndlore":[.5,.1,.4],"Tidewalking":[.25,.25,.5]}
+	"Mending":[0,1,0],"Solace":[0,1,0],"Stewardship":[0,1,0],"Raising":[0,1,0],"Kindling":[0,1,0],"Spirit":[.1,.8,.1],"Flow":[.1,.8,.1],"Reach":[.3,.65,.05],"Surge":[.3,.65,.05],
+	"Circle":[.05,.65,.3],"Wellspring":[0,.5,.5],"Houndlore":[.5,.1,.4],"Tidewalking":[1/3.0,1/3.0,1/3.0],"Watch":[.5,.5,0],"Tending":[.5,.5,0],"Moonlight":[.28,.28,.44]}
+# A pull weaker than this is none.
+const SLACK := .25
 
 const Training = preload("res://training.gd")
 const Wardrobe = preload("res://wardrobe.gd")
@@ -24,7 +26,8 @@ static func strength(on: String,by: String) -> float:
 	var common := 0.0
 	for i in 3:
 		common += minf(PLACES[on][i],PLACES[by][i])
-	return PULL*maxf(0,1-3*common)
+	var much := PULL*maxf(0,1-3*common)
+	return much if much>=SLACK else 0.0
 
 # One lesson was finished by hunting. Whole ranks go, the furthest first and
 # the highest of those, and all the experience in them goes into book.kept.
@@ -196,7 +199,8 @@ func random(seed_: int):
 				book.glints = 1000
 				book.unlearn()
 			elif roll<.035:
-				book.owe()
+				# A debt, as from going to ground.
+				book.debt += luck.randi_range(1,2000)
 			elif not book.focus:
 				var skill: String = skills[luck.randi()%skills.size()]
 				if PLACES[skill][liking]<.3 and luck.randf()<.8: continue

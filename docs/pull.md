@@ -39,7 +39,7 @@
 ### 1. A place for every lesson
 
 - One line for each skill in `teachers.json`: its share of Earth, Sun and Moon. The places are [in part C](classes.md#everybody-who-teaches). `content.gd` checks that they add up to one.
-- One function, `lean()`, says how far somebody leans to each side. The ember, the doors, the crafts and [whoever notices](classes.md#h-who-notices) all ask it, and nobody else works it out again.
+- One function, `lean()`, says how far somebody leans to each side. The doors, the crafts, [the chart](classes.md#the-chart-in-the-ledger) and [whoever notices](classes.md#h-who-notices) all ask it, and nobody else works it out again.
 - **Careful with the ember.** By the places alone, today's healers would find theirs a tenth dimmer overnight, some of them more. Even Reach and Surge stand a little towards the Earth. *So for the ember a lesson counts wholly for the Earth or for the Sun, whichever is nearer, and Mab's half for each.* That's how the first build does it. Hunting lore and the Moon's lessons count for neither. Then nothing a healer can learn today takes any light from them. *Agreed with the lore session.*
 - **Tests:** the places add up. A healer of today shines as before, with every lesson they could have.
 
@@ -89,16 +89,18 @@ Varn takes you in, Sella gives you a coal, and neither is for ever. The word "pe
 
 *For the session that builds them. **Only when the creator says so,** after Mab and a Fighter's coal are on `main`. Three commits, one for each step, and all three may go out together. Nobody may notice anything.*
 
-**Numbers.** The Spirit build takes archive 18 and protocol 57, the first build probably 19 and 58. Take the next free one of each, and look first.
+**Numbers.** On 25 December `claude/lore-spirit` stood at archive 24 and protocol 68, and it goes on. Take the next free one of each, and look first.
 
 ### Step 1, places
 
+*Taken on 25 December by the session that builds [the chart in the ledger](classes.md#the-chart-in-the-ledger), on `claude/quirky-fermi-hwn15a`. Look there first. `leaning()` is on `claude/lore-spirit` since 0.78 and answers for the ember. It keeps its name and what it says. `lean()` stands beside it, reads the places, and answers for everything else.*
+
 | File | What |
 | --- | --- |
-| `data/teachers.json` | `"places"`: for each skill that's taught, three shares of Earth, Sun and Moon. Copy them from `PLACES` in [tools/pull.gd](../tools/pull.gd). Add Mab's two, `[0.5, 0.5, 0]`. Two or three sentences in `about` |
+| `data/teachers.json` | `"places"`: for each skill that's taught, three shares of Earth, Sun and Moon. Copy them from `PLACES` in [tools/pull.gd](../tools/pull.gd). Two or three sentences in `about` |
 | `content.gd` | Every taught skill has a place, no other has one, no share is below nothing, and the three add up to 1 within a hundredth |
 | `training.gd` | `places`, and `lean(xp)`: ranks for the Earth, for the Sun and for the Moon, and in all. `strength(on, by)` as in the prototype |
-| `wardrobe.gd` | `ember()` asks `lean()` instead of its own list from the first build |
+| `wardrobe.gd` | nothing. The ember goes on asking `leaning()` |
 
 **For the ember** a skill counts one rank for whichever of Earth and Sun has the larger share, half for each if they're equal and larger than the Moon's, and nothing if all three are equal, if the Moon's is largest, or if it's in `LORE`. *Wellspring has as much Sun as Moon and counts for the Sun.* A lesson near the middle counts less: twice (1 − three times its smallest share), and never more than one. That changes nothing for today's lessons. It's for Drawing and Throwing, when they come, so that a healer's bow costs them little light.
 
@@ -179,6 +181,8 @@ Nothing was changed.
 | **The Spirit bar gets shorter** while it's full | More Spirit than there's room for, and the save is refused | Cut Health, Balance and Spirit down to size at once, as Ommet does |
 | **`Endurance` and `Poise` fall to nothing** | The archive wants both to be there | They stay, at nothing |
 | **One kill finishes two lessons** | Only one would pull | Count them |
+| **Lessons everybody has** | Tidewalking stood a little towards the Moon. Every lesson in Force or Mending would have taken a third of a rank of it from people who have it today. *Found on 25 December, by asking where it belongs* | It stands in the middle now. **Before step 4 somebody has to go through every lesson that's taught to all** |
+| **Tiny pulls** | Ten lessons of moonlight, worn away in fifty lessons of something else | Less than a quarter of a rank is nothing |
 | **Paid lessons pull as well** | One lesson would set off a landslide | Only lessons you earned pull |
 | **`kept` is treated as saved practice** | All of it would pour into the new lessons at once | Keep the two apart |
 | **Ommet forgets about `kept`** | A way round his price | He takes his part of it as well |
@@ -208,5 +212,5 @@ Never ahead, never behind. *The [lore page](lore.md#trainers-that-pull) says 144
 
 ## How it was tried
 
-- `sh tools/pull.sh turn` and `sh tools/pull.sh random 1`, up to 4. They copy the game's scripts into a temporary folder. Run on 0.63.0 and again on the Spirit branch, where Ena teaches Kindling. The lore session ran 720 more travellers. No faults. The lesson book is the game's own, and so is the check of the save.
+- `sh tools/pull.sh turn` and `sh tools/pull.sh random 1`, up to 4. They copy the game's scripts into a temporary folder. Run on 0.63.0 and again on the Spirit branch, where Ena teaches Kindling. The lore session ran 720 more travellers. Run again on 25 December on `claude/lore-spirit` 0.78, with Mab's and Pip's lessons and the new places, 960 travellers. No faults. The lesson book is the game's own, and so is the check of the save.
 - **Not tried:** anything in play, online, or on a Mac. The clamping of the bars is in the plan and not in the prototype, since there's nobody with bars in it.
