@@ -2540,7 +2540,7 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 
 **Again with 0.72.2 joined in:** 0 failures in the seven core suites, chest, satchel, accounts, sharing, select, wire, content, tavern, system, bar, chunking, identity, coach, haul, training, kindling, needs, night, untraining, `life.sh`, `chest.sh`, `shared.sh`, `online.sh` and `coach.sh`.
 
-**`roofs` fails one check here and on the untouched copy:** the Earth's shrine of 0.71 has room to stand under and isn't listed in `world/roofs.gd`.
+**`roofs` failed one check here and on the untouched copy, and passes since:** the Earth's shrine of 0.71 has room to stand under and wasn't listed in `world/roofs.gd`. All 57 m² of it is under the tree, whose leaves begin 4.3 m up, and none under the old man. In renders the crown has gaps in summer and is bare in winter, so it is in `OPEN` and rain and snow come through as before. Baking all 951 tiles again changes no file, so the version, protocol and tile check stay. Linux, Godot 4.7.2, 25 December 2026, on 0.73.0: 0 failures in `roofs`, `workshop`, `earth`, the seven core suites and `life.sh`. Nothing to try on a Mac.
 
 **Expectations changed on purpose.** Protocol 63, archive 21, and `tests/satchel.gd` counts in tens.
 
