@@ -15,7 +15,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Tarn sells an ash rod** that stands one more missed pull. It costs 10 glints since 0.84.1.
 - **[How it works and what was measured](crafting/fishing.md#skill-and-a-better-rod)** · [Choices](decisions.md#25-december--fishing-skill-and-a-better-rod) · [Checks](playtesting.md#084--fishing-skill)
 
-**0.84.1 · What fish are worth.** *Creator:* "Lower fish prices". Nib gives a glint for five small fish, three trout or eels, or two pollock, and keeps no change: what is left over stays yours. Fishing now pays a newcomer 30 to 35 glints an hour, as hunting does, where it was about 260. Protocol 75, saves as in 0.84.0. [Numbers](crafting/fishing.md#measured) · [Checks](playtesting.md#0841--what-fish-are-worth)
+**0.84.1 · What fish are worth.** On `main` since 25 December. *Creator:* "Lower fish prices", then "merge". Nib gives a glint for five small fish, three trout or eels, or two pollock, and keeps no change: what is left over stays yours. Fishing now pays a newcomer 30 to 35 glints an hour, as hunting does, where it was about 260. Protocol 75, saves as in 0.84.0. [Numbers](crafting/fishing.md#measured) · [Checks](playtesting.md#0841--what-fish-are-worth)
 
 **[Mac playtest route, ten minutes, solo](crafting/fishing.md#mac-route).** Copy `clearing-v1.json` first if you want to go back to an older version.
 
