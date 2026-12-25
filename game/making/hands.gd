@@ -154,8 +154,13 @@ func step(dt: float,sky: Dictionary):
 		for hand in w.hands.duplicate():
 			if hand.finished:
 				end(hand,"done")
+	towing = false
 	for hand in people.values():
-		hand.tow = hand.tow.limit_length(TOW) if hand.work and hand.tow.is_finite() else Vector2.ZERO
+		if hand.work:
+			hand.tow = hand.tow.limit_length(TOW) if hand.tow.is_finite() else Vector2.ZERO
+			towing = towing or hand.tow!=Vector2.ZERO
+		else:
+			hand.tow = Vector2.ZERO
 	if tick%EVERY==0:
 		solids.prune(tick)
 		look()
@@ -294,12 +299,20 @@ func stop(who: String,why: String):
 func busy(who: String) -> bool:
 	return people.has(who) and people[who].work!=null
 
+# Whether anybody at all is dragged along just now.
+var towing := false
+
 func tow(who: String) -> Vector2:
 	return people[who].tow if people.has(who) else Vector2.ZERO
 
 func forget(who: String):
 	stop(who,"gone")
 	people.erase(who)
+
+# Whether they have anything coming from a work: gossip, lines or goods.
+func owed(who: String) -> bool:
+	var hand = people.get(who)
+	return hand!=null and not (hand.news.is_empty() and hand.lines.is_empty() and hand.goods.is_empty())
 
 # What the village will talk about, once.
 func gossip(who: String) -> Array:

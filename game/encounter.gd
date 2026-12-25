@@ -521,14 +521,23 @@ func disturb(s: Creature):
 # Wake everyone within reach of these points, let the rest lie down where
 # they are, and return those who are up, in roster order. The dead stay up
 # until they are back, and so does anyone with business to finish.
-func waken(points: Array) -> Array[Creature]:
+func waken(points: Array,warm := {}) -> Array[Creature]:
 	var changed := false
 	for i in roster.stirred:
 		if actors[i].bedded:
 			get_up(actors[i])
 			changed = true
 	roster.stirred.clear()
-	var warm := {}
+	if warm:
+		var quiet := true
+		for key in warm:
+			if roster.beds.has(key):
+				quiet = false
+				break
+		if quiet:
+			points = []
+		else:
+			warm = {}
 	for p: Vector2 in points:
 		var cell := Vector2i((p/SLEEP).floor())
 		for x in range(-1,2):

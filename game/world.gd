@@ -102,6 +102,8 @@ class Guest:
 	var step_level := 0
 	var intent := Vector2.ZERO
 	var beset: Array[Encounter.Creature] = []   # the creatures near them this tick
+	var number := 0       # in the order they came, which is the order they act in
+	var trod := Vector2.INF   # where the snow last heard of them (trails.gd walk)
 	var changed := true
 	var dirty := true
 	var saved := []
@@ -273,6 +275,7 @@ func join(who: String,peer: int,owner:="") -> String:
 		if f.motion.rescued:
 			f.log_event(f.motion.rescued)
 		people[who] = g
+		g.number = counted()
 	g.who = who
 	g.peer = peer
 	g.request = 0
@@ -289,6 +292,11 @@ func join(who: String,peer: int,owner:="") -> String:
 	g.halt()
 	wake_around(g.fight.motion.point)
 	return ""
+
+var arrivals := 0
+func counted() -> int:
+	arrivals += 1
+	return arrivals
 
 # urgent news (a fall, a sensed region) also reaches the event log.
 func tell(who: String,line: String,urgent:=false):
@@ -726,12 +734,14 @@ func live():
 	if tick%3600==0:
 		news = news.filter(func(n): return tick-n.tick<NEWS_TICKS)
 
-# Who is where, made afresh every tick: with a hundred travellers,
-# everybody asking after everybody was most of the server's work. The lists
-# give the same answers as asking all of them did.
-var heeded := Vicinity.new(Encounter.SLEEP)    # names, wide enough for any creature or Healer
-var gathered := -1                             # the tick that was made on
+# Who is where: with a hundred travellers, everybody asking after everybody
+# was most of the server's work. The lists give the same answers as asking all
+# of them did. Kept from tick to tick, for most people are where they were.
+var heeded := Vicinity.new(Encounter.SLEEP)    # wide enough for any creature or Healer
+var gathered := -1                             # the tick they were last looked over on
 var elbows := Vicinity.new(ELBOW)              # for bodies in one another's way
+var hands := Vicinity.new(HAND)                # for blows and bites and a Healer's touch
+var beset: Array[Guest] = []                   # those with creatures near them this tick
 const ELBOW := 3.0
 const HAND := 16.0                             # further than any creature or sword reaches
 
@@ -745,9 +755,10 @@ func advance(s):
 	var closest := INF
 	var choice := ""
 	# Only people within SLEEP count here, and those are all in this list.
-	var about: Array = heeded.at(s.point) if gathered==tick else people.keys()
-	for who in about:
-		var f = people[who].fight
+	var about: Array = heeded.at(s.point) if gathered==tick else people.values()
+	for g: Guest in about:
+		var who := g.who
+		var f = g.fight
 		if f.player.health<=0 or f.motion.storey!=0:
 			continue
 		var p: Vector2 = f.motion.point
@@ -807,14 +818,14 @@ func taunting(s,about: Array) -> String:
 		return ""
 	var best := INF
 	var found := ""
-	for who in about:
-		var f = people[who].fight
+	for g: Guest in about:
+		var f = g.fight
 		if f.motion.storey!=0 or f.player.health<=0 or f.player.taunt<=0:
 			continue
 		var d: float = f.motion.point.distance_to(s.point)
 		if d<=f.player.taunt and d<best:
 			best = d
-			found = who
+			found = g.who
 	return found
 
 # Whose blows took a creature down, noted as they land so that leaving
@@ -1003,6 +1014,15 @@ func sync_chunks():
 			m.map.evict_chunk(k)
 			active_chunks.erase(k)
 
+# Whether a creature sleeps near anybody, and has to be woken.
+func beds_near() -> bool:
+	if heeded.squares.is_empty():
+		return false
+	for square in heeded.squares:
+		if habitat.roster.beds.has(square):
+			return true
+	return false
+
 func step():
 	tick += 1
 	making.settle(tick)
@@ -1015,9 +1035,12 @@ func step():
 		if tick>=drops[n].until:
 			hand_back(drops[n])
 			drops.erase(n)
-	elbows = Vicinity.new(ELBOW)
-	for g: Guest in people.values():
-		elbows.add(g.fight.motion.point,g)
+	var everybody := people.values()
+	for g: Guest in everybody:
+		if g.number==0:
+			g.number = counted()
+		elbows.follow(g,g.fight.motion.point)
+	elbows.keep(everybody)
 	for who in people.keys():
 		var g: Guest = people[who]
 		if not g.peer and tick>=g.expires:
@@ -1059,9 +1082,12 @@ func step():
 			if g.fight.archery.aiming:
 				m.velocity = Vector2.ZERO
 			g.intent = g.fight.prepare(g.direction,g.active,DT)
-			m.carry(making.tow(who)*DT)
-			m.block(origin,bodies(g,true))
-			if not weather.bare:
+			if making.towing:
+				m.carry(making.tow(who)*DT)
+			if m.point!=origin:
+				m.block(origin,bodies(g,true))
+			if not weather.bare and m.point!=g.trod:
+				g.trod = m.point
 				weather.trails.walk(who,m.point,m)
 			if m.point!=origin:
 				g.step_origin = origin
@@ -1070,9 +1096,13 @@ func step():
 				if m.map.gates and Toll.watch(g.book):
 					g.changed = true
 					g.dirty = true
-	heeded = Vicinity.new(Encounter.SLEEP)
-	for who in people:
-		heeded.add(people[who].fight.motion.point,who)
+	everybody = people.values()
+	for g: Guest in everybody:
+		var p: Vector2 = g.fight.motion.point
+		heeded.follow(g,p)
+		hands.follow(g,p)
+	heeded.keep(everybody)
+	hands.keep(everybody)
 	gathered = tick
 	tide()
 	shine()
@@ -1084,24 +1114,29 @@ func step():
 	habitat.roster.clock += DT
 	var awake: Array[Encounter.Creature] = []
 	alarmed.clear()
-	for s in habitat.waken(people.values().map(func(g): return g.fight.motion.point)):
+	for s in habitat.waken(everybody.map(func(g): return g.fight.motion.point) if beds_near() else [],heeded.squares):
 		advance(s)
 		if not s.asleep and s.health>0:
 			awake.append(s)
 			if s.alert:
 				alarmed.append(s)
 	# Each traveller fights with the creatures near them, in roster order.
-	var hands := Vicinity.new(HAND)
-	for g: Guest in people.values():
+	for g: Guest in beset:
 		g.beset.clear()
-		hands.add(g.fight.motion.point,g)
+	beset.clear()
 	for s in awake:
 		for g: Guest in hands.at(s.point):
+			if g.beset.is_empty():
+				beset.append(g)
 			g.beset.append(s)
 	for who in people:
 		var g: Guest = people[who]
 		var f = g.fight
 		if f.player.health<=0:
+			continue
+		# With no creature near, no blow on its way and the bow put by, there is
+		# nothing to fight.
+		if g.beset.is_empty() and f.engaged==null and not f.player.exhausted and not f.player.raised and f.archery.idle():
 			continue
 		var origin: Vector2 = f.motion.point
 		f.contact(g.intent,DT,false,g.beset)
@@ -1123,7 +1158,7 @@ func step():
 		var g: Guest = people[who]
 		var f = g.fight
 		var hp: float = f.player.health
-		if hp>0:
+		if hp>0 and (g.tending or f.player.dressed or not g.beset.is_empty()):
 			f.retaliate(who,tick,g.beset)
 			g.tending = Services.recover(f,g.tending,g.active,g.safe(),DT)
 			if f.player.dressed:
@@ -1179,7 +1214,8 @@ func make():
 		making.know(who,g.fight,g.book,g.direction,g.active,g.peer!=0,g.delay)
 	making.step(DT,{"hour":clock.hour,"moon":clock.moon,"tide":Tides.tide_at(clock.hour)})
 	for g in people.values():
-		paid(g)
+		if making.owed(g.who):
+			paid(g)
 
 # As Guest.threatened, from the few creatures that are after anybody.
 var alarmed: Array[Encounter.Creature] = []
@@ -1290,7 +1326,7 @@ func moonlit(p: Vector2,storey:=0) -> bool:
 # One Healer lights another's ember from their own (0.62, coal.gd).
 func kindle():
 	for g in people.values():
-		if not Coal.dark(g.book):
+		if g.book.profession!="Healer" or not Coal.dark(g.book):
 			continue
 		var from: Guest = null
 		if g.peer and g.fight.player.health>0:
@@ -1329,7 +1365,7 @@ func helpers():
 # Everybody a Healer's hand could concern from here, and some who are too far.
 # All there are, where no step has just been made (tests).
 func round_about(p: Vector2) -> Array:
-	return heeded.at(p).map(func(who): return people[who]) if gathered==tick else people.values()
+	return heeded.at(p) if gathered==tick else people.values()
 
 # How deep each Healer near somebody who lies there could reach.
 func hands_near(fight) -> Array:
@@ -1342,9 +1378,11 @@ func hands_near(fight) -> Array:
 func offer(g: Guest):
 	var f = g.fight
 	var patients := []
-	for other: Guest in round_about(f.motion.point):
-		if other!=g and other.peer:
-			patients.append(other.fight)
+	# Nobody else needs a hand, and nobody who doesn't press gives one (care.gd contact).
+	if g.active and g.direction.length()>=.18:
+		for other: Guest in hands.at(f.motion.point) if gathered==tick else people.values():
+			if other!=g and other.peer and other.fight.player.health<other.fight.player.vitality:
+				patients.append(other.fight)
 	if coach.fight:
 		patients.append(coach.fight)
 	if f.care.practice_patient:

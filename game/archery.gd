@@ -164,6 +164,10 @@ func noise(what: String,at: Vector2):
 	if noises.size()>8:
 		noises.pop_front()       # nobody is listening
 
+# Whether nothing of it is going on, and a moment more would change nothing.
+func idle() -> bool:
+	return not bow and not aiming and stance<=0 and latest.is_empty() and flights.is_empty() and spent.is_empty()
+
 # A moment of the bow and of every arrow in the air. who and tick are for the
 # server's notes on who struck what. Returns [creature, whole blows] for each
 # that lost any health.

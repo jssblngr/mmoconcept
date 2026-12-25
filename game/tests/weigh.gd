@@ -4,6 +4,8 @@
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/weigh.gd -- many=100 way=mixed
 # way    mixed: three in ten in Pebblewick, half of them walking, and the rest in
 #        parties of five among creatures. crowd: all in one place. hunt: all in parties.
+# kinds= what the parties hunt, and ranks= how practised they are: with
+#        kinds=bear,wolf ranks=8 many of them fall.
 # ticks  how many are measured, after warm= ticks to settle.
 # trace= a file for a line of digests every tick of everything sent, and
 #        in the end of everything saved. The same seed on two versions of the
@@ -18,7 +20,7 @@ const Training = preload("res://training.gd")
 const Party = preload("res://tests/party.gd")
 const Balance = preload("res://tests/balance.gd")
 const KINDS := ["bristleback","boar","stoat","hound","fox","wolf","strider"]
-var given := {"many":"100","way":"mixed","ticks":"600","warm":"600","seed":"1","trace":"","ranks":"60","watch":"","weather":""}
+var given := {"many":"100","way":"mixed","ticks":"600","warm":"600","seed":"1","trace":"","ranks":"60","watch":"","weather":"","kinds":",".join(KINDS)}
 var world
 var bots := Party.new()
 var parties := []            # {"den","people","foes"}
@@ -130,7 +132,8 @@ func run():
 
 func settle_in(many: int):
 	var home := many*3/10 if given.way=="mixed" else many if given.way=="crowd" else 0
-	var dens: Array = world.habitat.motion.map.dens.filter(func(d): return d.creature in KINDS and d.at.y>1200 and d.at.y<8000)
+	var kinds: PackedStringArray = given.kinds.split(",")
+	var dens: Array = world.habitat.motion.map.dens.filter(func(d): return d.creature in kinds and d.at.y>1200 and d.at.y<8000)
 	var teams := ceili((many-home)/5.0)
 	for i in many:
 		var who := called(i)
