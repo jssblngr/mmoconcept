@@ -81,7 +81,7 @@ func animate(coast,dt):
 		if row[15]=="Traveller" or out and row[15]=="Fighter":
 			warm_ember(coast.coal_heat(point))
 		else:
-			warm_ember(0.0 if out else Ember.heat(row[40] if row.size()>40 else 1.0))
+			warm_ember(float(not out),row[40] if row.size()>40 else 1.0)
 		show_stone(row[16])
 		from_water = row[13]
 		var condition := ""

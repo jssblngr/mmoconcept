@@ -56,7 +56,6 @@ const Services = preload("res://services.gd")
 const Content = preload("res://content.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
-const Ember = preload("res://ember.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Moonpool = preload("res://moonpool.gd")
@@ -1355,7 +1354,10 @@ func moonlit(p: Vector2,storey:=0) -> bool:
 # coal is out as well, as warm as it is by now.
 func hold_out(anyhow:=false):
 	var coal: bool = book.coal_title()!="" and in_the_hall(motion.point,motion.storey)
-	hero.warm_ember((0.0 if book.dark else Ember.heat(book.ember())) if book.has_ember() else coal_heat(motion.point))
+	if book.has_ember() and not (book.dark and book.profession=="Fighter"):
+		hero.warm_ember(float(not book.dark),1.0 if book.dark else book.ember())
+	else:
+		hero.warm_ember(coal_heat(motion.point))
 	if anyhow or hero.holding_stone()!=(book.stone or coal):
 		hero.show_stone(book.stone or coal)
 
