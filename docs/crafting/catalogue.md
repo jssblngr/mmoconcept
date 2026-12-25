@@ -304,7 +304,7 @@ One creature each. [Who they are](named.md)
 | **Nobody’s buckle** | Blacksmithing, maker | a collar with no name on it, 1 brass fittings, 1 dubbin | 1 | rare | 5 | Ring. Hounds and wolves bite 2% less hard |
 | **Healer’s amulet** | Stonecraft, maker | a warm stone, 1 brass fittings, 1 silk cord, 1 beeswax | 1 | rare | 5 | Necklace. Mending others gives 1% more |
 | **Marrow’s claw** | Blacksmithing, maker | Old Marrow’s claw, 1 nails and rivets, 1 rawhide | 1 | rare | 4 | Necklace. Two-handed blows cost 1% less Balance |
-| **Hook ring** | Blacksmithing, hand | a very old hook, 1 whetstone, ½ beeswax | 1 | rare | 3 | Ring. Leaves you 3% longer to answer each pull of a fish |
+| **Hook ring** | Blacksmithing, hand | a very old hook, 1 whetstone, ½ beeswax | 1 | rare | 3 | Ring. Fishing skill +1% |
 | **Heron ring** | Woodworking, hand | a heron’s long plume, 1 shafts and hafts, 1 lacquer | 1 | rare | 5 | Ring. Spirit comes back 1.5% sooner while you stand still |
 | **Clear amber, set** | Stonecraft, maker | clear amber, 1 brass fittings, 1 biting water, 1 silk cord | 1 | rare | 6 | Necklace. What Osric’s lesson needs. For Paladins |
 | **Queen’s amber, set** | Alchemy, maker | Queen’s amber, 1 biting water, 1 sinew thread | 1 | rare | 6 | Necklace. For the Blightblade. The trainer is hidden and unwritten |

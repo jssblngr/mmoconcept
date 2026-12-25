@@ -317,11 +317,12 @@ func told():
 	var back := Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(friend),roster),roster)
 	check(back[1][healer.who][9]=="ember" and back[1][healer.who][10]=="crown" and back[1][healer.who][37]==2,"dressed or not")
 	# And with the Moon's light on them, which has a bit and two bytes of its own.
-	var lit: Array = w.snapshot(friend)
-	lit[1][healer.who][36] = [1.0,9.0]
-	back = Protocol.decode_snapshot(Protocol.encode_snapshot(lit,roster),roster)
-	var both: Array = back[1][healer.who]
-	check(both[36]==[1.0,9.0] and both[37]==2 and both[38]==p.beats and both[9]=="ember" and both[10]=="crown","moonlit or not")
+	for shines in [[1.0,9.0,false],[1.0,8.0,true]]:
+		var lit: Array = w.snapshot(friend)
+		lit[1][healer.who][36] = shines
+		back = Protocol.decode_snapshot(Protocol.encode_snapshot(lit,roster),roster)
+		var both: Array = back[1][healer.who]
+		check(both[36]==shines and both[37]==2 and both[38]==p.beats and both[9]=="ember" and both[10]=="crown","moonlit or not, and whosever it is (%s)" % [both[36]])
 	press(.5,false)
 	check(w.snapshot(other)[1][healer.who][37]==0,"and it ends when they let go")
 

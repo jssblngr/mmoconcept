@@ -428,6 +428,18 @@ func carry(by: Vector2):
 # told to their own client for prediction. Creatures never pass.
 var passes := {}
 
+# How far their own moonlight reaches, or 0 (moonlight.gd turn, prediction.gd).
+var lit := 0.0
+const SHORE := 1.2           # m over which it thins out at its edge
+
+# How well somebody's own moonlight shows what lies under the water there, 0 to 1:
+# theirs, or that of anybody they keep close to (lagoon.gd).
+func shone_on(p: Vector2) -> float:
+	var out := smoothstep(lit,lit-SHORE,p.distance_to(point)) if lit>0 else 0.0
+	for b in map.bearers:
+		out = maxf(out,smoothstep(b[1],b[1]-SHORE,p.distance_to(b[0])))
+	return out
+
 # Whether a step from origin to p may use a way: one this walker knows, one
 # a shared discovery holds open, or, on a closed shared way, a step back
 # toward its shore end (so it can never trap anyone).
@@ -438,7 +450,7 @@ func opening(p: Vector2,origin:=Vector2.INF) -> bool:
 		if p.distance_to(Geometry2D.get_closest_point_to_segment(p,way.a,way.b))>way.r:
 			continue
 		if way.site:
-			if map.open_sites.has(way.site) or (origin.is_finite() and p.distance_to(way.a)<origin.distance_to(way.a)-1e-6):
+			if map.open_sites.has(way.site) or way.site=="lagoon" and shone_on(p)>0 or (origin.is_finite() and p.distance_to(way.a)<origin.distance_to(way.a)-1e-6):
 				return true
 		elif passes.has(way.name):
 			return true
