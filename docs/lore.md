@@ -859,7 +859,7 @@ On his way back to the pier it's the same, the other way round.
 - *When he's back:* "He's here! Old prices! Take the good rope. No. Not the good rope."
 
 **Three things to settle in the build**
-- *Whoever plays without a healer must not be stuck.* Proposed: find out where he lies and tell **Hesk,** under the broken arch, who reaches the deeply fallen. By the next dawn he's back on the road. So everybody can help, a healer at once and the others by legwork.
+- *Only a healer can raise him.* My proposal, that anybody could tell Hesk where he lies, is off. The creator: "No - players need to coordinate to raise him, and this is a small experience gain opportunity for healers." A healer learns a little by it, once a day of the world.
 - *Any healer should be able to raise him,* also a new one, however long he's been lying there. His fall doesn't get deeper: "He's only resting," as he'd say himself.
 - *The prices stop climbing* after a few days, and what somebody needs to get home, such as bandages, climbs least.
 
