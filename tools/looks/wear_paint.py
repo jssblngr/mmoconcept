@@ -280,5 +280,5 @@ def paint(garments, all_):
                 told.write_text(IMPORT["image"] % ("art/worn/%s/%s_hides.png" % (g.name, b)))
         i = m["on"] & (m["dye"] > .5)
         light = float((m["colour"][i] @ [.299, .587, .114]).mean() / 255) if i.any() else 0
-        (out / "about.json").write_text(json.dumps({"slot": g.slot, "light": round(light, 3), "who": g.who, "sheet": g.sheet}) + "\n")
+        (out / "about.json").write_text(json.dumps({"slot": g.slot, "light": round(light, 3), "who": g.who, "sheet": g.sheet, **({"deep": g.deep} if g.deep != 1 else {}), **g.told}) + "\n")
         print("%s painted: seen on %.0f%% of it, slid %s" % (g.name, 100 * m["seen"][m["on"]].mean(), {v: tuple(round(float(x), 1) for x in s) for v, s in sheet(g.sheet, g.on).slid.items()}), flush=True)
