@@ -710,9 +710,16 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **"I agree with your recommendations",** 25 December, to what follows here: the threads, the knights brought home, the quiet days, the finger fungus as a sign, and the Grafted that drag a fallen traveller. The Gilled and the Still Ones rest.
 
-The pictures, and how each creature could play, are on `claude/lore-deep`, in `docs/art/concepts/deep/` (README.md and the-veil.md). The next six will be painted by the creator with ChatGPT, from [these prompts](art/lore/veil-prompts.md).
+The pictures, and how each creature could play, are on `claude/lore-deep`, in `docs/art/concepts/deep/` (README.md and the-veil.md). **[Six more, painted by the creator](art/lore/veil/README.md)** with ChatGPT, 25 December.
+
+| | |
+| --- | --- |
+| ![The core asleep](art/lore/veil/core-cocoon.jpg) | ![The core awake](art/lore/veil/core-mourner.jpg) |
+| ![The Grafted dragging a knight](art/lore/veil/grafted-dragging.jpg) | ![The open pass and the monastery](art/lore/veil/open-pass.jpg) |
 
 **What it is.** The Earth takes the dead back and makes something new of them. The Veil takes them and keeps them. Rotting is his oldest work, and deep down, where no sun comes, it went on without its second half. The core is the fruit, as a mushroom is. The rest is in the ground under the whole forest.
+
+**The core has two shapes (proposed).** While it grows back it's the *cocoon*, small at first, and higher with every night. Whoever creeps down there early can stand before it and see the sleepers. When it's done, or when somebody touches it, it opens and stands up: the *mourner*, with the Grafted and the Hollow on its strings. So the pictures needn't compete, and the fight has a beginning. Cut a string and what hangs on it falls.
 
 **Three threads**
 - *Whoever falls has a thread of blue moonlight* from their wisp to their body, and only they can see it. The knights have theirs still. The Veil has hold of the other end. **That's why the lights drift east: something is reeling them in.** A traveller who falls out there and is dragged sees their own thread swing round to the east.
@@ -749,7 +756,7 @@ The pictures, and how each creature could play, are on `claude/lore-deep`, in `d
 - *Walking shakes it off.* With every step it ends sooner. Whoever stands keeps it at its strongest.
 - *The lie comes to you.* The Hollows walk up looking like friends who come to help. A healer who gives them a hand is mending a Hollow.
 
-**So you have to move and judge, and there is one thing to judge by: breath.** It's always cold there, and whoever is alive has breath before their mouth. The false one has none. Nobody says so. *Breath may be too small to see from the play camera. The spare idea is that the false one throws no shadow in the torchlight. Try both.*
+**So you have to move and judge, and there is one thing to judge by: breath.** It's always cold there, and whoever is alive has breath before their mouth. The false one has none. And it holds the other way round: *the Hollow that breathes is your friend.* [The picture](art/lore/veil/confusion.jpg) shows it just so. Nobody says so. *Breath may be too small to see from the play camera. The spare idea is that the false one throws no shadow in the torchlight. Try both.*
 
 **What ends it at once:** a scholar's blue light, which shows what is there, or a friend's hand.
 
