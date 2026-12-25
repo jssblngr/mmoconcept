@@ -1,6 +1,6 @@
 # M1 · Fishing
 
-*Built 23 December 2026, made much simpler on 25 December after the creator played it. [Back to the overview](README.md). The new version hasn't been played on a Mac yet. How it was before is in Git, up to 0.70.0.*
+*Built 23 December 2026, made much simpler on 25 December after the creator played it. [Back to the overview](README.md). The new version hasn't been played on a Mac yet. How it was before is in Git, up to 0.71.0.*
 
 **Creator direction, 25 December.** "It's a neat system, but a little too clunky and cumbersome. I'd like some interaction, but simple. think FFXI (left, right, left, right, caught... and depends on your fishing skill if you catch the level of fish on your line), or even a stardew valley style system." And: "Both systems should depend on your fishing ability, and fishing gear could make a difference as well (rods, lures, or bait)". They will try left and right first. A Stardew-style meter stays open.
 

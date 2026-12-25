@@ -1,10 +1,10 @@
-# The Clearing · POC 0.71.0
+# The Clearing · POC 0.72.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## On a branch · Making things, simpler · 25 December
+## 0.72 · Making things, simpler · 25 December
 
-**Not on `main` yet.** Branch `claude/determined-bell-i1xztb`, on top of 0.71.0, for the creator to try first. Built and tested on Linux, not yet tried on a Mac. Saves are untouched. What is sent about the three works has changed, so raise the version and the protocol together when it is merged.
+**On `main` since 25 December, at the creator’s word.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.0`, protocol 62, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
 
 **Creator direction** after playing all three: the forge a little too hard, felling "definitely too complicated", fishing "a little too clunky and cumbersome". [Their words](decisions.md#25-december--making-things-simpler)
 

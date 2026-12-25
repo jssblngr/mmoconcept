@@ -1,6 +1,6 @@
 # M2 · Felling and splitting
 
-*Built 23 December 2026, made much simpler on 25 December after the creator played it. [Back to the overview](README.md). The new version hasn't been played on a Mac yet. How it was before is in Git, up to 0.70.0.*
+*Built 23 December 2026, made much simpler on 25 December after the creator played it. [Back to the overview](README.md). The new version hasn't been played on a Mac yet. How it was before is in Git, up to 0.71.0.*
 
 **Creator direction, 25 December.** "definitely too complicated. Just let me chop the tree down lol."
 

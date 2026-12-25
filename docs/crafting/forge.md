@@ -1,6 +1,6 @@
 # M3 · The forge
 
-*Built 23 December 2026, made easier on 25 December after the creator played it. **Spoilers.** [Back to the overview](README.md). The new version hasn't been played on a Mac yet. How it was before is in Git, up to 0.70.0.*
+*Built 23 December 2026, made easier on 25 December after the creator played it. **Spoilers.** [Back to the overview](README.md). The new version hasn't been played on a Mac yet. How it was before is in Git, up to 0.71.0.*
 
 **Creator direction, 25 December.** "a bit too difficult to get just right. should take some skill, but not a lot. MMO players want to mindlessly grind some thing. Especially if it's building materials for later crafting steps. I do like warming and striking though!!"
 
