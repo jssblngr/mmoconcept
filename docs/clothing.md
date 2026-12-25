@@ -205,6 +205,8 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - Don't build a foot from the anatomy's toes. `boot()` goes round them all in one.
 - What hangs below the hips must be `hung`, or it follows the crotch.
 - A thing whose two sides face apart, like a collar, tears when it draws in under a cloak: `add(cloaked=False)`.
+- A plate needs `Garment.coarse`: large triangles are then kept clear of the skin between their corners too.
+- What is on a head brings its own `Garment.fit`. New faces rest up to 5 cm off the figure's own head bone: use `heads()`.
 - Hands hang beside hips. Say `arm=0` for what is on the trunk or a leg there.
 
 ### Leather
@@ -232,6 +234,30 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - **The Minou woman's short skirt** is pushed up a little by her tail.
 - **The linen has dark smudges** beside the seams, from the painting's shadows. The buckle on the boots is painted, and there is one on the inside too.
 - **In the painted boots** a little of the leggings may show at the back of the calf.
+
+### Plate
+
+![The frontier's plate on several bodies](art/clothing/plate.jpg)
+
+*Since 25 December. [wear_plate.py](../tools/looks/wear_plate.py), after [the painting](art/concepts/equipment/plate.jpg). Seen on Linux, not on a Mac.*
+
+| Piece | Who | Triangles |
+| --- | --- | ---: |
+| **Harness:** breast, back, collar, shoulders, arms, belt, hip plates over quilted linen | everybody | 8,100 |
+| **Leg plates:** thighs and knees over quilted linen | everybody | 4,300 |
+| **Gauntlets:** a cuff and three plates over a leather glove, with painted finger plates | everybody | 4,200, of which the hands themselves 3,000 |
+| **Sabatons:** greave and pointed foot | who can wear boots | 2,400 |
+| **Helm:** open in front, its visor pushed up | who can wear hats | 1,000 |
+
+- **The helm isn't in the painting.** *Mine:* a plain skull with cheeks and neck guard, and a raised visor with a slot, so that faces stay visible. It's laid round each body's five faces and all of its hair as a hood draws it in ([wear_head.py](../tools/looks/wear_head.py)).
+- **What doesn't bend has its own bones.** An elbow or knee cup goes half with the one bone and half with the other: `add(bones={"Arm": .5, "Elbow": .5})`. A cup hung on the skin's own weights would bend like cloth.
+- **Steel is half painted, half made.** Where the sheet shows a plate, its picture is used. Where it doesn't, `steel()` hammers some of the same grey. The linen is all drawn anew, or greaves would show on trousers.
+- **Under a cloak** the collar and shoulder plates are left out.
+
+**Known flaws**
+- With an arm raised high, linen shows through the front of the shoulder plate.
+- In the painted hide boots, a little linen can show behind the calf on thick legs.
+- The painted straps end where the painter's view did, so some are half as long as they should be.
 
 ## Equipment
 

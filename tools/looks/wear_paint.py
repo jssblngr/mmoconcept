@@ -40,11 +40,14 @@ class Sheet:
         rim = np.concatenate([lab[:40].reshape(-1, 3), lab[:, :40].reshape(-1, 3), lab[:, -40:].reshape(-1, 3)])
         self.lab = lab
         far = np.linalg.norm((lab - np.median(rim, 0)) * [.45, 1.7, 1.7], axis=-1)
-        on_ = ndimage.binary_opening(far > 8, iterations=2)
+        # Steel is as grey as the ground it is painted on, but never as even: what a line closes in and is of the ground's own
+        # colour is a gap, all else is somebody.
+        on_ = ndimage.binary_closing(far > 8, iterations=1)
         holes, n = ndimage.label(~on_)
         small = np.bincount(holes.ravel()) < 500
+        small[1:] |= ndimage.median(far, holes, np.arange(1, n + 1)) > 3.2
         small[0] = False
-        named, n = ndimage.label(on_ | small[holes])
+        named, n = ndimage.label(ndimage.binary_opening(on_ | small[holes], iterations=2))
         big = np.argsort(-np.bincount(named.ravel())[1:])[:3] + 1
         big = sorted(big, key=lambda q: np.nonzero(named == q)[1].mean())
         self.own = {v: named == q for v, q in zip(VIEWS, big)}

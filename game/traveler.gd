@@ -406,6 +406,7 @@ func fit_gear(cut: String,head: String,shirt: String,pants: String,boots: String
 		if Worn.cut(all[slot],painted):
 			pieces[slot] = all[slot]
 	skeleton.set_meta("worn",pieces)
+	tuck_head()
 	for slot in ["Shirt","Pants","Boots"]:
 		if pieces.has(slot):
 			all[slot] = ""
@@ -442,8 +443,13 @@ func raise_hood(raised: bool):
 		if index>=0:
 			outfit.set_blend_shape_value(index,1. if raised else 0.)
 	if painted:
-		# Only somebody with a hood to raise: hood_up is kept from one body to the next.
-		var under := raised and hood_cloth!=null
+		tuck_head()
+
+# Hair, beard and ears draw in under a raised hood, and under a coif, a helm or a hat (worn.gd).
+func tuck_head():
+	# Only somebody with a hood to raise: hood_up is kept from one body to the next.
+	var under: bool = hood_up and hood_cloth!=null or skeleton.get_meta("worn",{}).has("Head")
+	if under!=skeleton.get_meta("hooded",false):
 		Guise.Face.tuck(skeleton,under)
 
 # Swing the arm between its empty and carrying clips. The prop appears as the
