@@ -2413,5 +2413,5 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 
 **Fail on `main` too, and were left alone:** `walls`, `expedition`, `places`, `relief`, `west` and one check in `hands`. `cost` prints errors there as well.
 
-**Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles still are not, so it can turn up again. Neither players nor the server are affected: a server draws nothing.
+**Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles are still made on others, as since 0.63, so it can turn up again: `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Run it again when it stops without a FAIL line. Neither players nor the server are affected: a server draws nothing.
 
