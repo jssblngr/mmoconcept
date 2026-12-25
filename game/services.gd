@@ -5,7 +5,7 @@ const Residents = preload("res://residents.gd")
 const Encounter = preload("res://encounter.gd")
 const Training = preload("res://training.gd")
 const Voices = preload("res://voices.gd")
-const Fishing = preload("res://making/fishing.gd")
+const Angling = preload("res://angling.gd")
 const Needs = preload("res://needs.gd")
 const Lean = preload("res://lean.gd")
 const Coal = preload("res://coal.gd")
@@ -474,12 +474,14 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		if "root" not in book.visits:
 			book.visits.append("root")
 		result.message = person.topics[key]
-	elif id=="quay" and key==ROD_TOPIC and Fishing.ROD not in book.visits:
+	elif id=="quay" and key==ROD_TOPIC and Angling.LOAN not in book.visits:
 		# The loan is a mark on the traveller, not a thing in the satchel. The
 		# rod is in their hand only while they fish (making/fishing.gd).
-		book.visits.append(Fishing.ROD)
+		book.visits.append(Angling.LOAN)
 		result.message = Voices.topic(book,id,key,person.topics[key],chance)
 		fight.log_event("Tarn lends you a rod. Press E by the water.")
+	elif id=="quay" and key==Angling.CRAFT and Angling.has_rod(book):
+		result.message = Angling.remark(book)
 	elif id==ARCHER and key==BOW_TOPIC and Archery.LOAN not in book.visits:
 		# A loan like Tarn's rod: a mark on the traveller, and into their hands.
 		book.visits.append(Archery.LOAN)
@@ -550,6 +552,12 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.message = "Good stock. I’ll take %s. You’ve earned %s." % ["it" if count==1 else "all "+str(count),glints(earned)]
 		else:
 			result.message = "Bring some along next time."
+	elif Wardrobe.RODS.has(key) and Wardrobe.RODS[key].seller==id:
+		if book.buy_rod(id,key):
+			result.message = "There. Ash, and silk on the reel. It forgives more than I do."
+			fight.log_event("%s: yours from now on. It’s in your hands whenever you fish." % Wardrobe.RODS[key].title)
+		else:
+			result.message = "You’ve got it already. Look after it." if key in book.visits else "A few glints short. The willow one’ll wait with you."
 	elif Wardrobe.BAGS.has(key) and Wardrobe.BAGS[key].seller==id:
 		var wants: String = book.bag_wants(key)
 		if book.buy_bag(id,key):

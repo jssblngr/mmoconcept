@@ -11,6 +11,7 @@ const Residents = preload("res://residents.gd")
 const Services = preload("res://services.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
+const Angling = preload("res://angling.gd")
 const Neighbors = preload("res://neighbors.gd")
 const Haul = preload("res://haul.gd")
 const Named = preload("res://named.gd")
@@ -249,7 +250,12 @@ func groups() -> Array:
 		asks.append(row("plain","pay","About those rats…","glints"))
 	if speaker=="loom" and "root" in book.visits and "pattern" not in book.visits:
 		asks.append(row("plain","root","Iri uses madder roots.","root"))
+	if speaker=="quay" and Angling.has_rod(book):
+		asks.append(row("plain",Angling.CRAFT,Angling.numbers().tarn.asks))
 	var wares := []
+	for key in Wardrobe.RODS:
+		if Wardrobe.RODS[key].seller==speaker:
+			wares.append(row("ware",key,Wardrobe.RODS[key].title))
 	for key in Wardrobe.STOCK.get(speaker,{}):
 		wares.append(row("ware",key,Wardrobe.ITEMS[key].title))
 	for key in Wardrobe.BAGS:
@@ -441,8 +447,9 @@ func legend(from: Vector2):
 func ware(r: Dictionary,rect: Rect2):
 	var sack: bool = Wardrobe.BAGS.has(r.key)
 	var chart: bool = Wardrobe.CHARTS.has(r.key)
-	var thing: Dictionary = Wardrobe.CHARTS[r.key] if chart else Wardrobe.BAGS[r.key] if sack else Wardrobe.ITEMS[r.key]
-	var price: int = thing.price if sack or chart else Wardrobe.STOCK[speaker][r.key]+dearer
+	var rod: bool = Wardrobe.RODS.has(r.key)
+	var thing: Dictionary = Wardrobe.RODS[r.key] if rod else Wardrobe.CHARTS[r.key] if chart else Wardrobe.BAGS[r.key] if sack else Wardrobe.ITEMS[r.key]
+	var price: int = thing.price if sack or chart or rod else Wardrobe.STOCK[speaker][r.key]+dearer
 	var refused := ""
 	var note: String = thing.note
 	if sack:
@@ -452,6 +459,8 @@ func ware(r: Dictionary,rect: Rect2):
 			note = "Also %d %s. You have %d." % [thing.needs[item],Wardrobe.ITEMS[item].title.to_lower(),book.bag.get(item,0)]
 	elif chart:
 		refused = "Owned" if book.has_chart(r.key) else ""
+	elif rod:
+		refused = "Yours" if r.key in book.visits else ""
 	elif not thing.slot:
 		note = "%s %d carried." % [thing.note,book.bag.get(r.key,0)]
 	elif book.worn.values().has(r.key) or book.bag.has(r.key):

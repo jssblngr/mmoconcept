@@ -1813,7 +1813,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","bags","chest"],"the file")
+	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","rods","bags","chest"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
@@ -1939,6 +1939,19 @@ static func build_bags(c: Checker,source: Dictionary,out: Dictionary,residents: 
 	if source.get("bags") is Dictionary and not built.has(out.first_bag):
 		c.say('first_bag: there is no bag with the id "%s".%s' % [out.first_bag,c.guess(out.first_bag,built.keys())])
 	out["bags"] = built
+	# 0.83: rods to fish with, better than the one Tarn lends (angling.gd).
+	var rods: Dictionary = c.group(source,"rods","the file") if source.has("rods") else {}
+	out["rods"] = {}
+	for id in rods:
+		var where := 'rod "%s"' % id
+		var d: Dictionary = c.group(rods,id,"rods")
+		c.only(d,["title","note","misses","seller","price"],where)
+		var made := {"title":c.text(d,"title",where),"note":c.text(d,"note",where),"misses":c.whole(d,"misses",where,1),"seller":c.text(d,"seller",where),"price":c.whole(d,"price",where,0)}
+		if residents and made.seller and not residents.has(made.seller):
+			c.say('%s: there is no resident with the id "%s" in residents.json.%s' % [where,made.seller,c.guess(made.seller,residents.keys())])
+		if catalogue.has(id) or built.has(id):
+			c.say('%s: an item or a bag already has this id. Give the rod another.' % where)
+		out.rods[id] = made
 	# 0.73: the sea chest (sea_chest.gd). at is where it stands and stand the middle
 	# of the ground it is opened from, reach metres to every side.
 	var chest: Dictionary = c.group(source,"chest","the file")

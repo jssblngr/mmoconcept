@@ -19,6 +19,9 @@ static var FIRST_PAY: int = GOODS.first_pay
 # What travellers carry things in, and how many of one good share a space.
 static var BAGS: Dictionary = GOODS.bags
 static var STACK: int = GOODS.stack
+# Rods better than the borrowed one (0.83, angling.gd). Whoever has one has it as
+# a mark among their visits, and it is in their hands only while they fish.
+static var RODS: Dictionary = GOODS.get("rods",{})
 static var FIRST_BAG: String = GOODS.first_bag
 # The parts of the world map a traveller can own (0.55, data/maps.json).
 static var CHARTS: Dictionary = Content.data("maps").charts
@@ -403,6 +406,13 @@ func buy_bag(who: String,id: String) -> bool:
 
 # ---------------------------------------------------------------- maps
 
+func buy_rod(who: String,id: String) -> bool:
+	if not RODS.has(id) or RODS[id].seller!=who or id in visits or glints<RODS[id].price:
+		return false
+	glints -= RODS[id].price
+	visits.append(id)
+	return true
+
 func has_chart(id: String) -> bool:
 	return CHARTS.has(id) and (CHARTS[id].start or id in charts)
 
@@ -530,6 +540,18 @@ var earth := Earth.blank()
 var melted := 0
 # Where they have walked (walks.gd). Whoever keeps the save knows it, nobody else.
 var walks := preload("res://walks.gd").new()
+# What work with their hands has taught them, by craft (0.83): fishing so far
+# (angling.gd). Never part of practice or standing, and no client is told.
+var crafts := {}
+
+func craft(id: String) -> int:
+	return crafts.get(id,0)
+
+func practise(id: String,points: int):
+	if points>0:
+		crafts[id] = mini(craft(id)+points,MOST_CRAFT)
+
+const MOST_CRAFT := 100000000
 # Guarded gates (toll.gd): tolls paid and not yet used, and which keepers have
 # already spoken this visit (never saved or sent).
 const Toll = preload("res://toll.gd")
@@ -1009,6 +1031,8 @@ func record() -> Dictionary:
 		data["moon"] = Moonlight.kept(moon)
 	if not Earth.bare(earth):
 		data["earth"] = earth
+	if crafts:
+		data["crafts"] = crafts
 	if walks.tiles:
 		data["walks"] = walks.text()
 	if walks.found:
@@ -1202,6 +1226,13 @@ func restore_record(data):
 			slips[id] = clampi(int(let_slip[id]),0,999)
 	earth = Earth.read(data.get("earth"))
 	walks.read(data.get("walks",""),data.get("found",0))
+	# Read with care: a spoiled craft is forgotten and never loses the traveller.
+	crafts = {}
+	var skilled = data.get("crafts",{})
+	for id in skilled if skilled is Dictionary else {}:
+		var n = skilled[id]
+		if id is String and (n is float or n is int) and is_finite(n) and n>=1 and crafts.size()<32:
+			crafts[id] = int(minf(n,MOST_CRAFT))
 	visits = data.get("visits",[])
 	if data.get("version",1)<24 and profession=="Fighter":
 		# Before 24 no Fighter could have an ember, whatever they once began.

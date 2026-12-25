@@ -27,6 +27,7 @@ var tow := Vector2.ZERO      # metres a second something drags them (east, north
 var lines := []
 var goods := []
 var news := []
+var taught := []             # [craft, points]
 var presses := 0
 var rested := false          # has stood still since they began
 var finished := false        # the work is through with them
@@ -38,6 +39,11 @@ func say(line: String):
 func give(id: String,count:=1):
 	for i in count:
 		goods.append(id)
+
+# What this has taught them of a craft (wardrobe.gd crafts).
+func learn(craft: String,points: int):
+	if points>0:
+		taught.append([craft,points])
 
 # Something the whole village will talk about. The kind and its words are
 # listed under news in this activity's block of making.json.
