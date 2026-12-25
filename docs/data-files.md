@@ -146,7 +146,7 @@ The content check tells you when a line is too long to be read. After moving a p
 
 ## Guarded gates
 
-Since 0.70 **haul.json** holds Barrow's day: when he leaves, his pace and stops, how many passengers, what he and the others say, and `fort`, how much dearer Oswin gets. In **items.json**, `"use": true` marks a thing that is used up from the satchel.
+Since 0.70 **haul.json** holds Barrow's day: when he leaves, his pace and stops, how many passengers, what raising him teaches a Healer, what he and the others say, and `fort`, how much dearer Oswin gets. In **items.json**, `"use": true` marks a thing that is used up from the satchel.
 
 Since 0.48 **gates.json** holds the bar at Chum's Toll. A gate marker on a tile says where the bar stands and names an entry here.
 
