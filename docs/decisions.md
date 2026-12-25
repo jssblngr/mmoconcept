@@ -1463,7 +1463,26 @@ They are gone from today's files. The Git history still has them.
 - At the forge every hot blow helps, bars never crack, and only the slowest ways take longer.
 - A fish needs 4 to 7 right answers, and three misses lose it. Fish no longer run from footsteps or torches. Catches always go in the satchel.
 
-**Proposals, not built.** Fishing skill and gear that change how many pulls a fish makes and how long each stays open ([fishing](crafting/fishing.md#not-built-yet-skill-and-gear)). A Stardew-style meter for the fight instead, if left and right feels dull. Wood in the satchel.
+**Proposals, not built.** A Stardew-style meter for the fight instead, if left and right feels dull (it didn't, see below). Wood in the satchel.
+
+## 25 December · Fishing skill and a better rod
+
+*After the creator played the simpler fishing on a Mac.*
+
+**Creator direction.** "left/right felt good. hoping it scales well and curious how it works with fish you hook but can't catch". Then, of the proposal: "Build skill and rod".
+
+**What that settles.** Left and right stays. A fish above your skill wears the line at every pull, even when you answer it, and parts it if it is far too strong. There are no hidden dice. A better rod stands one more missed pull. A lost fish teaches a little. Big fish make more pulls, not quicker ones: in a simulation, arrows at 0.75 seconds let quick players land everything and ordinary ones 15%, so speed would test reflexes and the connection instead of the angler.
+
+**Chosen for the prototype, not yet by the creator** ([numbers](crafting/fishing.md#skill-and-a-better-rod)).
+- **Skill is told in words,** by Tarn and by a line when a new fish comes within reach.
+- **A beginner is ready for chub, mackerel and flounder.** Trout come after about a quarter of an hour of steady fishing, eels after 35 minutes, pollock after nearly two hours, and Old Arrears after many. *Bots, never stopping.*
+- **The ash rod costs 10 glints** since 0.84.1, about a quarter of an hour of a beginner's fishing. It was 40 for as long as fish were worth more. Tarn sells it only until woodworkers can make it.
+- **Tarn's loan is a willow rod now.** It was called ash, and the planned rod is the ash one.
+- **Skill is an experience total for each craft,** beside the ledger and never part of combat standing. Debt and untraining leave it alone. The other crafts can use the same place.
+
+**What fish are worth.** *Creator:* "Lower fish prices", told that fishing paid about 260 glints in a newcomer's first hour and hunting 10 to 37. In 0.84.1 Nib takes fish by the so many, five of the small ones for a glint, and fishing pays [about what hunting does](crafting/fishing.md#measured). How many make a glint, and the rod's new price, are the prototype's. Any other good that turns out too easy to gather can be bought the same way (`lots` in items.json).
+
+**Later, in this order.** Bait and lures, then the ice fishers' traps.
 
 ## 25 December · The sea chest
 
@@ -1513,7 +1532,7 @@ They are gone from today's files. The Git history still has them.
 
 **Creator direction.** "Start a sub session to begin developing the weapons named in the spec", and "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec."
 
-**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **The plain short sword costs 40 glints,** the creator's answer the same day. [What a newcomer earns](crafting/weapons.md#what-a-bought-one-costs). Hob's rough axe and stave have no price yet.
+**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **The plain short sword costs 40 glints at Fort Rostock and 100 in Pebblewick,** the creator's own idea, "due to supply/demand/travelling". Built in 0.83. [What a newcomer earns](crafting/weapons.md#what-a-bought-one-costs). Hob's rough axe and stave have no price yet.
 
 **Chosen for the experiment, not yet by the creator.**
 - **Whoever landed before 0.76 gets a sword in place of the dagger in their hand.** That dagger struck as a sword does. A real one would have halved their blows, and nobody is to lose anything.
@@ -1522,6 +1541,13 @@ They are gone from today's files. The Git history still has them.
 - **An arrow costs what it always did,** whatever hangs at the hip. Bram's hilt no longer makes a shot dearer.
 - **The arms are moved in code** for the dagger and the maul, as for the torch and the bow. Nothing is fitted to a body, so the new bodies can come in underneath.
 - **A maul is lent by a key in solo play only,** and never saved. The server has no message for it.
+
+**With the shop, 0.83, not yet by the creator.**
+- **What a people is born with counts towards lifting a weapon,** as the class session had it. A Knott takes up a maul sooner. The short sword asks for nothing.
+- **Linnet sells it in Pebblewick,** in the Fighters' Yard. Bram was the first choice, but his window is full. She says it comes from Fort Rostock and is cheaper there, and doesn't say that anybody there makes them: newcomers aren't to hear of makers yet.
+- **Petra sells it at the fort.** Her price doesn't rise when Barrow lies on the road. Hers is made there.
+- **Weapons hang ready and take no room.** 1 again takes the other.
+- **What is sold is taken in hand at once.**
 
 ## 25 December · More people at once
 

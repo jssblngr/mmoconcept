@@ -11,6 +11,7 @@ const Residents = preload("res://residents.gd")
 const Services = preload("res://services.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
+const Angling = preload("res://angling.gd")
 const Neighbors = preload("res://neighbors.gd")
 const Haul = preload("res://haul.gd")
 const Named = preload("res://named.gd")
@@ -249,7 +250,14 @@ func groups() -> Array:
 		asks.append(row("plain","pay","About those rats…","glints"))
 	if speaker=="loom" and "root" in book.visits and "pattern" not in book.visits:
 		asks.append(row("plain","root","Iri uses madder roots.","root"))
+	if speaker=="quay" and Angling.has_rod(book):
+		asks.append(row("plain",Angling.CRAFT,Angling.numbers().tarn.asks))
 	var wares := []
+	for key in Wardrobe.RODS:
+		if Wardrobe.RODS[key].seller==speaker:
+			wares.append(row("ware",key,Wardrobe.RODS[key].title))
+	for key in Wardrobe.Weapons.sold_by(speaker):
+		wares.append(row("ware",key,Wardrobe.Weapons.of(key).title))
 	for key in Wardrobe.STOCK.get(speaker,{}):
 		wares.append(row("ware",key,Wardrobe.ITEMS[key].title))
 	for key in Wardrobe.BAGS:
@@ -441,8 +449,10 @@ func legend(from: Vector2):
 func ware(r: Dictionary,rect: Rect2):
 	var sack: bool = Wardrobe.BAGS.has(r.key)
 	var chart: bool = Wardrobe.CHARTS.has(r.key)
-	var thing: Dictionary = Wardrobe.CHARTS[r.key] if chart else Wardrobe.BAGS[r.key] if sack else Wardrobe.ITEMS[r.key]
-	var price: int = thing.price if sack or chart else Wardrobe.STOCK[speaker][r.key]+dearer
+	var rod: bool = Wardrobe.RODS.has(r.key)
+	var arm: bool = r.key in Wardrobe.Weapons.sold_by(speaker)
+	var thing: Dictionary = Wardrobe.Weapons.of(r.key) if arm else Wardrobe.RODS[r.key] if rod else Wardrobe.CHARTS[r.key] if chart else Wardrobe.BAGS[r.key] if sack else Wardrobe.ITEMS[r.key]
+	var price: int = thing.sold[speaker].price if arm else thing.price if sack or chart or rod else Wardrobe.STOCK[speaker][r.key]+dearer
 	var refused := ""
 	var note: String = thing.note
 	if sack:
@@ -450,8 +460,15 @@ func ware(r: Dictionary,rect: Rect2):
 			refused = "Yours"
 		for item in thing.needs:
 			note = "Also %d %s. You have %d." % [thing.needs[item],Wardrobe.ITEMS[item].title.to_lower(),book.bag.get(item,0)]
+	elif arm:
+		refused = "Owned" if r.key in book.arms else ""
+		for other in thing.beside:
+			if other in book.arms:
+				note = thing.beside[other]
 	elif chart:
 		refused = "Owned" if book.has_chart(r.key) else ""
+	elif rod:
+		refused = "Yours" if r.key in book.visits else ""
 	elif not thing.slot:
 		note = "%s %d carried." % [thing.note,book.bag.get(r.key,0)]
 	elif book.worn.values().has(r.key) or book.bag.has(r.key):
@@ -462,6 +479,8 @@ func ware(r: Dictionary,rect: Rect2):
 	frame(spot,DARK,Color("5d5637"))
 	if chart:
 		glyph("map",spot.get_center(),27,Color(Color(thing.color).lightened(.35),.5 if refused else 1.0))
+	elif arm:
+		glyph(thing.picture,spot.get_center(),27,Color(Color("d8d4c4"),.5 if refused else 1.0))
 	else:
 		icon(r.key,spot.get_center(),29,.5 if refused else 1.0)
 	words(r.label,rect.position+Vector2(74,20),240,16,MUTED if refused else PAPER)
@@ -477,16 +496,19 @@ func ware(r: Dictionary,rect: Rect2):
 func sale(r: Dictionary,rect: Rect2):
 	var held: int = book.bag.get(r.key,0)
 	var price: int = Wardrobe.PRICES[r.key]
+	var lot := Wardrobe.lot(r.key)
+	var takes: int = book.sellable(r.key)
 	frame(rect,Color("1a2e29"),Color("4b553f"))
 	picks.append(r.key)
 	hint(str(picks.size()),rect)
 	icon(r.key,Vector2(LEFT+46,rect.get_center().y),28,1.0 if held else .4)
 	words(r.label,rect.position+Vector2(68,19),150,15,PAPER if held else MUTED)
-	words("%d held  ·  %d each" % [held,price] if held else "All sold",rect.position+Vector2(68,36),150,12,MUTED)
+	words(("%d held  ·  %d each" % [held,price] if lot==1 else "%d held  ·  %d for %d" % [held,lot,price]) if held else "All sold",rect.position+Vector2(68,36),150,12,MUTED)
 	var one := Rect2(rect.end.x-186,rect.position.y+6,68,30)
 	var every := Rect2(rect.end.x-112,rect.position.y+6,104,30)
 	if held:
+		# Too few to sell are still answered: he says how many he takes.
 		choices[one] = r.key
 		choices[every] = Services.ALL+r.key
-	press(one,"Sell 1",one.has_point(hover),held>0)
-	press(every,"Sell all  ·  %d" % (held*price) if held else "Sell all",every.has_point(hover),held>0)
+	press(one,"Sell %d" % lot,one.has_point(hover),takes>0)
+	press(every,("Sell all  ·  %d" if takes==held else "Sell %d  ·  %%d" % takes) % Wardrobe.worth(r.key,takes) if takes else "Sell all",every.has_point(hover),takes>0)

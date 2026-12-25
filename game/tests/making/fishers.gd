@@ -5,7 +5,8 @@ extends "res://tests/making/anglers.gd"
 #   sh tools/film.sh /tmp/trout.avi work=aroo_rocks mind=fishers way=plain fish=trout hour=15 view=0 seconds=30
 #
 # fish leaves only that kind in the water. fish=old puts a mackerel on the
-# hook near the pier head, for the old one to take.
+# hook near the pier head, for the old one to take. skill (0 to 100) is how good
+# they are, else as good as the fish asks, and rod=ash_rod gives them that one.
 
 const Fish = preload("res://making/fishing_fish.gd")
 const SPOTS := {"chub":Vector2(2015.2,3757),"trout":Vector2(2015.2,3764),"eel":Vector2(2015.2,3760),
@@ -36,6 +37,13 @@ func prepare(scene,asked: Dictionary):
 			rules.shoal.append_array(entry[1])
 		scene.motion.point = SPOTS[fish]
 	set_meta("fish",fish)
+	const Angling = preload("res://angling.gd")
+	var able := float(asked.get("skill",Angling.numbers().kinds[fish].level if fish else 0))
+	var s: Dictionary = Angling.numbers().skill
+	scene.book.crafts = {}
+	scene.book.practise(Angling.CRAFT,ceili((exp(able/s.slope)-1.0)/s.step*Angling.FISH))
+	if asked.has("rod"):
+		scene.book.visits.append(asked.rod)
 
 func act(sees: Dictionary) -> Array:
 	if sees.at_it and not began and get_meta("fish")=="old":

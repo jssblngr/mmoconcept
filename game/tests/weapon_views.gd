@@ -4,7 +4,7 @@ extends SceneTree
 
 const Moves = preload("res://moves.gd")
 const Weapons = preload("res://weapons.gd")
-const AT := {"Dagger":[-1.0,.04,.08,.14,.22,.35],"Sword":[-1.0,.05,.12,.18,.28,.4],"Maul":[-1.0,.15,.28,.36,.42,.52,.85,1.1]}
+const AT := {"Short":[-1.0,.05,.10,.16,.24,.36],"Dagger":[-1.0,.04,.08,.14,.22,.35],"Sword":[-1.0,.05,.12,.18,.28,.4],"Maul":[-1.0,.15,.28,.36,.42,.52,.85,1.1]}
 
 func _initialize():
 	run.call_deferred()
@@ -38,7 +38,7 @@ func run():
 				a.set_body(body)
 				a.arm(id)
 				a.dress("","","flax")
-				a.position = Vector3(i*2.2,0,row*2.9)
+				a.position = Vector3(i*2.2,0,row*2.4)
 				cast.append([a,id,AT[id][i]])
 			row += 1
 		for frame in 30:

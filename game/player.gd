@@ -17,6 +17,7 @@ var lag := 0.0            # seconds before a heavy blow gets there, and is decid
 var better_on := {}       # what it does more to
 var heavy := false        # whether their blows are heavy ones, whatever makes them so
 var hilt := false         # Bram's heavy one: the opening blow counts double
+var ready := .6           # seconds to take it in hand
 var drawing := 0.0        # seconds until what was just taken in hand can strike
 var raised                # the creature that a blow is on its way down to
 var due := 0.0            # and how long until it is there

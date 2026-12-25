@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 72
+const PROTOCOL := 75
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -209,8 +209,8 @@ static func token(code: String) -> int:
 # The body is one u8 index into Wardrobe.BODIES, followed by a signed storey
 # byte and what is in the left and right hands (0.46), then (0.57) how far a
 # bow is drawn, the arrows left, and for a moment after a shot where it left
-# from, which way and how far it was sent. The last field is whether they carry
-# a dagger rather than a sword (0.58), a bit of the flags. A Healer giving
+# from, which way and how far it was sent. Which weapon
+# they carry (0.83) is a bit of the flags and the highest bit of each hand. A Healer giving
 # their own Health (0.68) has one more byte at the very end, the count of
 # heartbeats it has taken. Creatures
 # travel by their stable id (encounter.gd), never by their place in the
@@ -511,7 +511,9 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	s.put_float(row[6].y)
 	for k in [7,14,17,19,20]:
 		s.put_float(row[k])
-	var flags := int(row[8])|int(row[13])<<1|int(row[16])<<2|int(row[18])<<3|int(row[24])<<4|int(row[29])<<5|int(not row[32].is_empty())<<6|int(row.size()>33 and row[33])<<7
+	# Which weapon (weapons.gd OWNED): this bit, and the highest of what is in each hand.
+	var arm: int = row[33] if row.size()>33 else 0
+	var flags := int(row[8])|int(row[13])<<1|int(row[16])<<2|int(row[18])<<3|int(row[24])<<4|int(row[29])<<5|int(not row[32].is_empty())<<6|(arm&1)<<7
 	s.put_u8(flags)
 	var moonlit: bool = row.size()>36 and not row[36].is_empty()
 	# The highest bit of what they are says that a Healer's ember is dark (0.62).
@@ -530,8 +532,8 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	var guised: bool = row.size()>34 and row[34]!=Guise.PLAIN
 	s.put_u8(maxi(0,BODIES.find(row[25]))|(128 if guised else 0))
 	s.put_8(row[26])
-	s.put_u8(token(row[27]))
-	s.put_u8(token(row[28]))
+	s.put_u8(token(row[27])|(arm>>1&1)<<7)
+	s.put_u8(token(row[28])|(arm>>2&1)<<7)
 	s.put_u8(0 if row[30]<0 else 1+roundi(clampf(row[30],0,1)*254))
 	s.put_u8(clampi(row[31],0,255))
 	if row[32]:
@@ -571,7 +573,7 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[18] = flags&8!=0
 	row[24] = flags&16!=0
 	row[29] = flags&32!=0
-	row[33] = flags&128!=0
+	row[33] = flags>>7&1
 	var moonlit := false
 	var low := false
 	row[37] = 0
@@ -600,6 +602,8 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	row[26] = s.get_8()
 	for k in [27,28]:
 		var n := s.get_u8()
+		row[33] |= (n>>7)<<(k-26)
+		n &= 127
 		row[k] = STRINGS[n] if n<STRINGS.size() else ""
 	var draw := s.get_u8()
 	row[30] = (draw-1)/254.0 if draw else -1.0

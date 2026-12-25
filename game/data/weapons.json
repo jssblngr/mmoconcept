@@ -1,5 +1,5 @@
 {
-	"about": "Weapons (docs/crafting/weapons.md). Every number is a trial and none is ever shown to a player. The id on the left is used by saves, so never rename one. hands: 2 leaves none for a torch, an ember or a bow. blow: how much of a blow of the sword it does; what is left over stays in the wound until it makes a whole one. every: seconds from one swing to the next. balance: what a swing costs somebody untrained. lands: seconds into a swing before it gets there. commits: whether the blow is only decided then, so that what has gone from there by that time isn't hit. asks: the skill it wants and how much of it before it sits right; from half of that on it can be taken up, badly. better_on: how much more it does to what has such a cover. picture: from the icon library. title, note, taken (it sits right), badly and refused are what players read. clumsy: how much slower, lighter and dearer it is at the lower end, and how many more swings go wide. changing: seconds to take in hand what hangs ready. covers: which creatures have what about them, by the ids in creatures.json.",
+	"about": "Weapons (docs/crafting/weapons.md). Every number is a trial and none is ever shown to a player. The id on the left is used by saves, so never rename one. hands: 2 leaves none for a torch, an ember or a bow. blow: how much of a blow of the sword it does; what is left over stays in the wound until it makes a whole one. every: seconds from one swing to the next. balance: what a swing costs somebody untrained. lands: seconds into a swing before it gets there. commits: whether the blow is only decided then, so that what has gone from there by that time isn't hit. asks: the skill it wants and how much of it before it sits right; from half of that on it can be taken up, badly. better_on: how much more it does to what has such a cover. picture: from the icon library. title, note, taken (it sits right), badly and refused are what players read. clumsy: how much slower, lighter and dearer it is at the lower end, and how many more swings go wide. changing: seconds to take in hand what hangs ready, and ready the same for one that comes sooner. beside: what a seller adds for somebody who has another weapon already, by its id. sold: which residents sell it, by their ids, for how many glints, what they say when it is bought and when it is not enough. covers: which creatures have what about them, by the ids in creatures.json.",
 	"changing": 0.6,
 	"clumsy": {"slower": 0.31, "lighter": 0.2, "dearer": 0.16, "wide": 0.15},
 	"covers": {"shell": ["crab", "mossback", "redjaw"]},
@@ -15,6 +15,17 @@
 			"blow": 1, "every": 0.85, "balance": 31, "lands": 0.12,
 			"note": "No bad day against anything.",
 			"taken": "Your sword is in your hand."
+		},
+		"Short": {
+			"title": "Short sword", "picture": "sword", "hands": 1,
+			"blow": 0.75, "every": 0.65, "balance": 23, "lands": 0.1, "ready": 0.3,
+			"note": "Plain, and quick to your hand.",
+			"taken": "Your short sword is in your hand.",
+			"beside": {"Sword": "Quicker than your sword, and lighter. No better."},
+			"sold": {
+				"armourer": {"price": 40, "thanks": "Plain, straight and paid for. If it bends, bring me what bent it.", "short": "Not yet. It’ll be here. I made more than one."},
+				"fletcher": {"price": 100, "thanks": "There. She’s called Margit. She comes to your hand quickly. One rat at a time still, mind. They don’t queue, so you’ll have to.", "short": "That’s not enough, and I can’t let her go for less. Somebody carried her here from Fort Rostock. She’d cost less there, if you can get there."}
+			}
 		},
 		"Maul": {
 			"title": "Maul", "picture": "maul", "hands": 2,

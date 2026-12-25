@@ -317,10 +317,10 @@ func forget(who: String):
 	stop(who,"gone")
 	people.erase(who)
 
-# Whether they have anything coming from a work: gossip, lines or goods.
+# Whether they have anything coming from a work: gossip, lines, goods or skill.
 func owed(who: String) -> bool:
 	var hand = people.get(who)
-	return hand!=null and not (hand.news.is_empty() and hand.lines.is_empty() and hand.goods.is_empty())
+	return hand!=null and not (hand.news.is_empty() and hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty())
 
 # What the village will talk about, once.
 func gossip(who: String) -> Array:
@@ -334,13 +334,17 @@ func gossip(who: String) -> Array:
 # spill(items). True when anything about the traveller changed.
 func settle_up(who: String,spill: Callable) -> bool:
 	var hand = people.get(who)
-	if not hand or (hand.lines.is_empty() and hand.goods.is_empty()):
+	if not hand or (hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty()):
 		return false
+	var wiser: bool = not hand.taught.is_empty()
+	for lesson in hand.taught:
+		hand.book.practise(lesson[0],lesson[1])
+	hand.taught = []
 	for line in hand.lines:
 		hand.fight.log_event(line)
 	hand.lines.clear()
 	if hand.goods.is_empty():
-		return false
+		return wiser
 	var got: Dictionary = hand.book.gather(hand.goods)
 	hand.goods = []
 	for id in got.taken:

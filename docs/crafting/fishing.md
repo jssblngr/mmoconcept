@@ -1,6 +1,6 @@
 # M1 · Fishing
 
-*Built 23 December 2026, made much simpler on 25 December after the creator played it. [Back to the overview](README.md). The new version hasn't been played on a Mac yet. How it was before is in Git, up to 0.71.0.*
+*Built 23 December 2026, made much simpler on 25 December after the creator played it. [Back to the overview](README.md). The creator has played left and right on a Mac: it "felt good". How it was before is in Git, up to 0.71.0.*
 
 **Creator direction, 25 December.** "It's a neat system, but a little too clunky and cumbersome. I'd like some interaction, but simple. think FFXI (left, right, left, right, caught... and depends on your fishing skill if you catch the level of fish on your line), or even a stardew valley style system." And: "Both systems should depend on your fishing ability, and fishing gear could make a difference as well (rods, lures, or bait)". They will try left and right first. A Stardew-style meter stays open.
 
@@ -30,27 +30,93 @@ Miss a pull and the line frays. Three misses and the fish is gone.
 
 **Gone:** pulling against tension, slack, posts and worn hooks, four kinds of bite, drawing the bait, fish that run from footsteps and torches, walking a heavy fish ashore, a friend lifting it out, and keeping or letting go.
 
-## Not built yet: skill and gear
+## Skill, and a better rod
 
-The creator wants both to decide what you can land. Neither exists: Tarn's rod is only a mark on the traveller. *Proposal:* skill and gear change the numbers in the table, and nothing else about the game. A fish above your level pulls more often and leaves you less time, and a better rod forgives another miss. Lures and bait decide what bites, and how soon. Both have to be saved with the character, so the archive version goes up.
+*Built 25 December 2026 for 0.84. Not yet played on a Mac.*
+
+**Creator direction.** Left and right "felt good. hoping it scales well and curious how it works with fish you hook but can't catch". Shown the way below, with its table, they answered: "Build skill and rod".
+
+**A fish above your skill wears your line at every pull, answered or not.** So one a little too strong can still be held by whoever makes no mistake, and one far too strong by nobody. There are no dice: what the line can stand is settled by the fish, your skill and your rod.
+
+| The fish is | What you see |
+| --- | --- |
+| Your level | The fight above |
+| A bit above | "It’s a strong one." The line reddens as you go, so there is less room for a mistake |
+| Out of reach | "It’s heavier than anything you’ve held." The line parts part of the way, and the beads show how far you got |
+| Well below | Fewer pulls, down to two |
+
+- **Skill is saved with the traveller,** from 0 to 100, and never shown as a number. It comes only from fishing: the first fish teach quickly, a fish at your level or above teaches most, one far below next to nothing. A lost fish teaches a little, by how far you got.
+- **Tarn tells you how you are doing.** Ask "How’s my fishing?" once you have a rod. A line on the screen also says when you are ready for a new kind.
+- **Tarn sells an ash rod and line** for 10 glints (40 in 0.84.0). It stands one more missed pull than the willow one they lend. It is yours for good, takes no room, and looks paler, with red thread. When there are woodworkers it is theirs to make ([catalogue](catalogue.md)).
+- **Fishing skill is not combat standing.** Debt and untraining don't touch it.
+
+| Fish | Level | Skill at which the willow rod can hold it | With the ash rod |
+| --- | --- | --- | --- |
+| Chub | 0 | 0 | 0 |
+| Mackerel | 3 | 0 | 0 |
+| Flounder | 8 | 0 | 0 |
+| Brook trout | 20 | just above 0 | 0 |
+| Eel | 30 | about 10 | about 4 |
+| Pollock | 45 | about 25 | about 19 |
+| Old Arrears | 85 | about 65 | about 60 |
+
+Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves room for one or two.
+
+*Prototype tuning, not the creator's:* every number here, the price, the words, and that a rod is a mark on the traveller instead of a thing in the satchel.
+
+**Next, not built.** Bait and lures, which decide what bites and how soon. Then the ice fishers' traps from the far north, which never bring in anything as good as you could land yourself. `angling.gd` can already say what somebody could hold.
 
 ## Tuning
 
-Under `fishing` in [`making.json`](../../game/data/making.json). For each kind `pulls`, `window` (seconds) and `misses`. For all of them `soaks` (how soon something comes), `stays` (how long the float is under) and `lull` (the breath between pulls).
+Under `fishing` in [`making.json`](../../game/data/making.json). For each kind `pulls`, `window` (seconds), `misses` and `level`, and Tarn’s words in `next` and `ready`. `skill` holds how fast it is learned and how far above you a fish can be. The rods are under `rods` in [`items.json`](../../game/data/items.json), and the rules in [`angling.gd`](../../game/angling.gd). For all of them `soaks` (how soon something comes), `stays` (how long the float is under) and `lull` (the breath between pulls).
 
 ## Measured
 
-Simulated anglers who see only what is on a screen (`tests/making/anglers.gd`), two minutes at a time, every kind.
+Simulated anglers who see only what is on a screen (`tests/making/anglers.gd`), two minutes at a time, every kind, each as good as the fish asks.
 
 | | Lands, of those hooked | Seconds from cast to hook | Seconds to land |
 | --- | --- | --- | --- |
-| Watches, answers after a third of a second | all, also with 150 ms of delay | 7 to 9 | 5 to 9 |
+| Watches, answers after a third of a second | all, also with 150 ms of delay | 6 to 8 | 5 to 9 |
 | New and slow: three quarters of a second, one in eight the wrong way | 97 in a hundred | 6 to 10 | 7 to 13 |
 | Presses E all the time, but answers the pulls | all | 5 to 7 | 4 to 8 |
 | Cursor always on one side | about one in eight | | |
 | Does nothing | none | | |
 
-One line out is 80 bytes in the middle of the range, four are 196. Six people fighting at once cost the server 0.14 to 0.19 ms a tick.
+**A pollock above whoever has it on the line,** 50 fights each by the new and slow one (`-- bands`). The one who watches lands every fish that can be held at all.
+
+| The pollock is above them by | Willow rod | Ash rod |
+| --- | ---: | ---: |
+| 0 | 90% | 94% |
+| 12 | 78% | 88% |
+| 18 | 62% | 78% |
+| 22 | 0% | 58% |
+| 40 | 0% | 0% |
+
+**Two hours by somebody new, never stopping,** from the beach by the pier (`-- evening`):
+
+| After | Landed | Lost | Glints | Newly ready for |
+| --- | ---: | ---: | ---: | --- |
+| 10 to 15 minutes | 32 to 47 | 11 to 17 | 5 to 9 | brook trout |
+| 35 minutes | 110 | 40 | 21 | eel |
+| 1 hour | 181 | 76 | 35 | |
+| 1 hour 50 | 385 | 82 | 90 | pollock |
+
+With the ash rod even the slow one is ready for eels after 30 minutes and pollock after 1 hour 45. Most of the lost ones are pollock, and Old Arrears taking a small fish.
+
+**What fish are worth, 0.84.1.** *Creator:* "Lower fish prices". Nib takes them by the so many: a glint for five chub, mackerel or flounder, for three brook trout or eels, and for two pollock. What is left over stays in the satchel. The numbers are the prototype's, chosen so that an hour of fishing pays about what an hour of hunting does.
+
+| Bots, never stopping | Glints in an hour |
+| --- | ---: |
+| Somebody new, first hour | 30 to 35 |
+| The same, second hour | 43 to 66 |
+| Somebody skilled, at the pier (45 or 85 of 100) | 70 to 74 |
+| [Hunting](weapons.md#what-a-bought-one-costs), somebody new | 10 to 35 |
+| Hunting, 50 ranks | 20 to 59 |
+| Hunting, 200 ranks | 33 to 108 |
+
+Before, fishing brought 338 to 399 glints an hour in 0.83, where every fish could be landed, and 225 to 264 in the first hour of 0.84.0.
+
+One line out is 80 bytes in the middle of the range, four are 196. Six people fighting at once cost the server 0.12 to 0.15 ms a tick.
 
 ## Tested
 
@@ -60,13 +126,16 @@ sh tools/fishing.sh                                # a real server and two clien
 sh tools/film.sh /tmp/fish.avi work=west_water mind=fishers way=plain fish=mackerel hour=15 view=0 seconds=22
 ```
 
-Filmed and looked at: one mackerel by day from cast to satchel. **Not tested:** anything on a Mac, a real hand, night, and how it sounds.
+Filmed and looked at: a mackerel by day from cast to satchel, a pollock lost by somebody not ready for it, both rods, and Tarn's window (`tests/fishing_views.gd`). **Not tested:** skill, the ash rod and the lost fish on a Mac, a real hand on them, night, and how a parting line sounds.
+
+![A pollock too strong for the line, the ash rod, and Tarn's answer](../art/making/fishing_skill.jpg)
 
 ## Mac route
 
-Solo, F5, about five minutes. F3 shows the coordinates.
+Solo, F5, about ten minutes. F3 shows the coordinates.
 
 1. **Tarn** lends the rod. By day they are on the West Pier, about (1300, 3927). After seven in the evening they are in the tavern. **T** skips an hour.
-2. **The beach** just north of the pier, about (1315, 3944). **E**, point at the water, **E**.
-3. Catch three. Try the cursor for one and the arrow keys for another.
-4. Would you do it a tenth time? Too easy, too slow, or about right?
+2. **The beach** just north of the pier, about (1315, 3944). Catch a few mackerel. Everything there can be landed from the first day.
+3. **The end of the pier at high water** (three o'clock, day or night). Hook a pollock. Is it clear at once that it is too strong? Is losing it a reason to come back, or only annoying?
+4. **Ask Tarn "How's my fishing?"** and see what the ash rod costs. With 10 glints, buy it and look at it in your hands.
+5. After a quarter of an hour a line should say you are ready for a brook trout. Too soon, too late, or about right?

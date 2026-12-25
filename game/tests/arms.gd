@@ -21,7 +21,7 @@ func _initialize():
 				held.append(["Maul",well])
 			table(100,held,fights)
 		elif word.is_valid_int():
-			table(int(word),(["Dagger","Sword"] if word=="0" else Duel.Weapons.ALL.keys()).map(func(id): return [id,1.0]),fights)
+			table(int(word),(["Dagger","Short","Sword"] if word=="0" else Duel.Weapons.ALL.keys()).map(func(id): return [id,1.0]),fights)
 	quit()
 
 func table(ranks: int,held: Array,fights: int):

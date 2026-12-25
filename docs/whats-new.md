@@ -4,6 +4,24 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.84 · The one that got away · 25 December 2026
+
+![A pollock too strong for the line, the ash rod, and Tarn's answer](art/making/fishing_skill.jpg)
+
+- **Some fish are too strong for you.** You will know as soon as you hook one. Your line reddens with every pull, and the big ones break it.
+- **You get better by fishing.** Even a lost fish teaches you a little. Small fish come in quicker as you improve. Ask Tarn how your fishing is going.
+- **Tarn has a better rod for sale.** It holds out a little longer than the one they lend.
+- **Fish are worth less** (0.84.1). Nib takes them by the handful now, five small ones for a glint. The better rod costs less too.
+- **Host and players update together.** Travelers are kept. Once 0.84 has saved a traveler, older versions can’t open them.
+
+## 0.83 · A short sword · 25 December 2026
+
+![Linnet in Pebblewick asks a hundred, Petra at Fort Rostock forty](art/weapons/shops.jpg)
+
+- **You can buy a plain short sword.** Linnet has one in the Fighters’ Yard. It has come a long way, and so has its price. Whoever makes the journey to Fort Rostock pays less than half.
+- **Your dagger stays yours.** Press the number of the weapon in your hand again to change to the other one. Neither takes any room in your satchel.
+- **It is for anybody.** It asks for no training.
+
 ## 0.82 · Born to it · 25 December 2026
 
 - **Playing alone, your people matter now.** A Knott isn’t a Halfling any more, and you will feel it on the first day. Ask the seven at breakfast what their people are good at.

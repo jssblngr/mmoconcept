@@ -196,7 +196,7 @@ func served():
 	check(book.body=="zo_m" and book.blade=="Dagger" and book.glints==Wardrobe.CAPTAINS_PAY,"as they landed")
 	check(w.people.Mara.fight.motion.point.distance_to(Plan.ASHORE)<3,"on the pier")
 	var row: Array = w.snapshot()[1].Mara
-	check(row[25]=="zo_m" and row[33]==true,"seen as a zo with a dagger")
+	check(row[25]=="zo_m" and row[33]==1,"seen as a zo with a dagger")
 	w.action(w.people.Mara,1,"body","","elf_f")
 	check(book.body=="zo_m","for good")
 

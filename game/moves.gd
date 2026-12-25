@@ -10,9 +10,11 @@ const Weapons = preload("res://weapons.gd")
 const Maul = preload("res://maul.gd")
 const CLIP := .12            # seconds into the clip that the blade is in front (blows.gd)
 # What is made in code, in place of the sword the figures came with.
-const MODELS := {"Dagger":preload("res://voyage/dagger.gd"),"Maul":Maul}
+const MODELS := {"Dagger":preload("res://voyage/dagger.gd"),"Maul":Maul,"Short":preload("res://short_sword.gd")}
+# How long an arc it draws in the air beside the sword's. A stab and a chop have none.
+const ARCS := {"Dagger":0.0,"Maul":0.0,"Short":.78}
 # How a swing and a blow of it sound beside the sword's: pitch, decibels.
-const TONES := {"Dagger":[1.28,-3.0],"Maul":[.62,2.5]}
+const TONES := {"Dagger":[1.28,-3.0],"Maul":[.62,2.5],"Short":[1.12,-1.0]}
 # How much flies when it lands, and how long the creature takes to get over it.
 const MESS := {"Dagger":.55,"Maul":1.7}
 const JOLTS := {"Dagger":.7,"Maul":1.9}

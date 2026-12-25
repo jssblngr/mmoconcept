@@ -119,6 +119,7 @@ The same pages open from the buttons at the lower right. Only one is open at a t
 The six places at the bottom of the screen are on the keys 1 to 6. Press one for what you want in your hand, and again to put it away. Whatever is in the way goes away by itself.
 
 - **Which hand.** The sword is always in the right, a Healer's ember in the left, and a bow takes both. A torch goes in the left, or in the right if an ember has the left. Your sword is put away then. Shift and the number put it in the other hand.
+- **Your other weapon.** Once you have two, press the number of the one in your hand again. It takes a moment.
 - **What you hold is lit,** with an L or an R for the hand.
 - **To change it,** press A. Drag something to the bar, or point at it and press a number. Drag it off to clear a place. The two small torches, L and R, are for one hand only.
 - **In a conversation** the numbers choose an answer, and the bar is away.
@@ -142,7 +143,7 @@ Your satchel
 
 You start with eight spaces. Ten of one good share a space. Each spare garment takes a whole one. The bar on the satchel button shows how full it is.
 
-Whatever doesn't fit stays on the ground, so make room and gather again. You can sell to Nib, one at a time or all at once. You can also choose a good in the satchel and set down one or all of it. Anyone may pick up what you set down, for about ninety seconds. After that it is gone.
+Whatever doesn't fit stays on the ground, so make room and gather again. You can sell to Nib, one at a time or all at once. Fish go by the handful: Nib’s window says how many make a glint, and what is left over stays yours. You can also choose a good in the satchel and set down one or all of it. Anyone may pick up what you set down, for about ninety seconds. After that it is gone.
 
 Something truly rare doesn't join the bundle. It lies glowing by itself, and whoever took part in the fight has ninety seconds to walk up and press **E** to reach for it. Press again to step back. Fighting, being bitten, mending and raising all count as taking part, and so does lying where you were felled. When the time is up it comes to one of those who reached, and everyone has the same chance. If you'd rather a friend had it, don't reach.
 
@@ -288,7 +289,7 @@ Fishing and making
 
 Some things are done with your hands. Walk up and press **E** to begin. The words above your buttons always say what **E** will do. **Esc** stops, and so does clicking to walk away.
 
-- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours.
+- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours. Some fish are too strong for you at first: your line reddens at every pull, and the bigger ones break it. You get better by fishing, and even a lost fish teaches you a little. Ask Tarn how your fishing is going. They also sell a better rod.
 - **Felling a tree** in the meadow behind the tavern. **E** at a tree, and **E** at the log when it is down.
 - **The forge** in the Fighters’ yard. Point at the bar and warm it until it is yellow, press **E** to lift it out, and strike where it stands above the chalk line. When it goes cold, **E** puts it back in the fire. The smith says when it is ready to quench. For now it is only for learning: you take nothing away.
 

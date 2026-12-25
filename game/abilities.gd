@@ -57,6 +57,8 @@ static func title(coast,id: String) -> String:
 	return name_+(", %s hand" % pinned(id).to_lower() if pinned(id) else "")
 
 static func note(coast,id: String) -> String:
+	if id=="sword" and coast.book.arms.size()>1:
+		return "Again for your %s." % coast.book.Weapons.of(coast.book.other_arm()).title.to_lower()
 	return "It has to be lit again. Ask Sella." if id=="stone" and coast.book.dark else ALL[plain(id)].note
 
 # The picture of it, for whatever weapon they have.
@@ -103,7 +105,7 @@ static func refusal(coast,id: String) -> String:
 	return ""
 
 # Press for what you want in your hand. Whatever is in the way goes away, and
-# what is there already is put away, all but the sword.
+# what is there already is put away, all but a weapon, which makes way for their other one.
 static func use(coast,id: String,other:=false):
 	var book = coast.book
 	match plain(id):
@@ -113,6 +115,8 @@ static func use(coast,id: String,other:=false):
 			elif book.worn.Right:
 				# The light is kept if there is a hand left for it.
 				coast.take_torch("Left" if book.worn.Left=="" and not book.stone else "")
+			elif book.other_arm():
+				coast.take_arm(book.other_arm())
 		"torch":
 			var want := pinned(id)
 			if want=="":

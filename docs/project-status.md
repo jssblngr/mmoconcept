@@ -1,6 +1,42 @@
-# Thrice Owed · POC 0.82.0
+# Thrice Owed · POC 0.84.1
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.84 · Fishing skill, and a better rod · 25 December
+
+**Creator direction.** Of left and right: "felt good. hoping it scales well and curious how it works with fish you hook but can't catch". Of the proposal: "Build skill and rod".
+
+**On `main` since 25 December, at the creator’s word:** "merge away!" Built and tested on Linux, not tried on a Mac. Version `0.84.0`, protocol 74, archive 27, the land as it was. **Once 0.84 has saved a traveller, older versions can’t open them.**
+
+![A pollock too strong for the line, the ash rod, and Tarn's answer](art/making/fishing_skill.jpg)
+
+- **A fish above your skill wears the line at every pull.** One a little too strong takes a clean fight. One far too strong parts the line, and you are told so when you hook it.
+- **Fishing makes you better at fishing,** and a lost fish teaches a little. No numbers are shown. Tarn tells you how you are doing.
+- **Tarn sells an ash rod** that stands one more missed pull. It costs 10 glints since 0.84.1.
+- **[How it works and what was measured](crafting/fishing.md#skill-and-a-better-rod)** · [Choices](decisions.md#25-december--fishing-skill-and-a-better-rod) · [Checks](playtesting.md#084--fishing-skill)
+
+**0.84.1 · What fish are worth.** On `main` since 25 December. *Creator:* "Lower fish prices", then "merge". Nib gives a glint for five small fish, three trout or eels, or two pollock, and keeps no change: what is left over stays yours. Fishing now pays a newcomer 30 to 35 glints an hour, as hunting does, where it was about 260. Protocol 75, saves as in 0.84.0. [Numbers](crafting/fishing.md#measured) · [Checks](playtesting.md#0841--what-fish-are-worth)
+
+**[Mac playtest route, ten minutes, solo](crafting/fishing.md#mac-route).** Copy `clearing-v1.json` first if you want to go back to an older version.
+
+## 0.83 · The short sword, and its price · 25 December
+
+**Creator direction.** "Build the short sword and its shop. Maybe 40 glints at the blacksmith shop in fort rostock, but 100 glints in Pebblewick due to supply/demand/travelling?"
+
+**On `main` since 25 December, at the creator’s word:** "Merge to main". Built and tested on Linux, not tried on a Mac. Version `0.83.0`, protocol 73, archive 26, the land as it was. **Once 0.83 has saved a traveller, older versions can’t open them.**
+
+![Linnet in Pebblewick asks a hundred, Petra at Fort Rostock forty](art/weapons/shops.jpg)
+
+- **The same plain sword from Linnet and from Petra.** Linnet says where it costs less.
+- **Weapons hang ready on you.** **1** again changes to the other. The short sword comes out in half the time.
+- **[What it is worth, and what the prices mean](crafting/weapons.md#the-short-sword-and-who-sells-it)** · [Choices](decisions.md#25-december--weapons-the-first-step) · [Checks](playtesting.md#083--the-short-sword)
+
+**Mac playtest route, ten minutes, solo.**
+1. Copy `clearing-v1.json` first if you want to go back to an older version.
+2. In Pebblewick, talk to Linnet, by the straw targets of the Fighters' Yard. Is it clear what the sword costs, and that there is another way? Ask her why it's so dear.
+3. **F9** and go inside Fort Rostock. Petra stands by the smithy. Buy it there if you have 40 glints.
+4. Press **1** a few times, then with a torch in your right hand (**Shift+F**), then with the bow out. Does it always do what you meant?
+5. **Z** goes round all four weapons without buying any. Dagger against short sword on the mill rats: do you feel a difference worth a hundred glints?
 
 ## 0.82 · The peoples · 25 December
 
