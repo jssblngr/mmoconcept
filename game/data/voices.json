@@ -1176,13 +1176,13 @@
 			"May I borrow a rod?": [
 				"You’ve got the ash one. I only have the ash one. I had two, and then I had visitors.",
 				"It’s yours until I remember to ask for it back. I’ve put a knot in my cuff. I’ve eleven knots in this cuff.",
-				"Same rod, same rules. Walk softly, strike late, and pull across a run."
+				"Same rod, same rules. Wait till the float goes under, then go whichever way the fish goes."
 			],
 			"What’s biting?": [
 				"High water’s at three, twice a day, and that’s when the pollock come in under the boards. Mackerel prefer the edges of the day. So do I.",
-				"If the float shivers, leave it be. Everybody strikes at the shiver. The fish have a word for us.",
-				"Sand for flounder, while the tide’s rising. Rocks for trout, over at {wend}. Eels in the dark, and no torch, they hate a torch.",
-				"Run down the beach and you’ll catch nothing but breath. Give the water a minute and it forgets you."
+				"If the float shivers, leave it be. When it goes under and stays under, that’s him. Everybody strikes at the shiver. The fish have a word for us.",
+				"Sand for flounder, while the tide’s rising. Rocks for trout, over at {wend}. Eels in the dark, over the same way.",
+				"He goes left, you go left. He goes right, you go right. It’s less like fishing than like walking a dog."
 			],
 			"Who owes you money?": [
 				"Old Arrears, off the end of the pier, high water. It’ll come for any small fish on your hook out there. Then it’s your problem, and good luck to the pair of you.",
@@ -1833,14 +1833,6 @@
 		]}
 	],
 	"news": {
-		"tree_bedded": [
-			"{who} laid an ash down on the brushwood bed behind the tavern, neat as a sleeping cat.",
-			"Did you hear it? That was {who}, putting a tree exactly where {who} meant to."
-		],
-		"under_tree": [
-			"{who} was standing under the tree when it came down. It had creaked and everything.",
-			"They say {who} felled an ash and the ash returned the favour."
-		],
 		"joined": [
 			"{who} is a Fighter now. Varn has told everyone twice.",
 			"Did you hear? Varn took {who} into his guild. Be kind. The first week is all bruises.",
@@ -1868,10 +1860,6 @@
 			"{who} had {fish} out of the water at the pier. All of it. Tarn asked about the purse before asking about {who}.",
 			"Did you hear? {who} landed {fish}. And then put it back! Tarn had to sit down.",
 			"They say {who} and {fish} looked at each other for a good long while. Neither of them paid."
-		],
-		"helped": [
-			"{who} caught {fish}, and {helper} went in to the knees and lifted it out. It took both of them, and it nearly took both of them.",
-			"{fish} came ashore. {who} had the rod and {helper} had the wet end. It’s back in the sea now, and so is Tarn’s purse."
 		]
 	}
 }

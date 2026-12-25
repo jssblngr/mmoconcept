@@ -1069,6 +1069,8 @@ func _physics_process(dt: float):
 	var offset := pointer()-size*.5
 	var before: Vector2 = motion.point
 	var heading := screen_heading(offset,size.y)
+	if stage and not following:
+		heading = stage.steer(heading,offset)
 	if net:
 		net.play(heading,dt)
 		return

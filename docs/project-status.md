@@ -2,6 +2,19 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## On a branch · Making things, simpler · 25 December
+
+**Not on `main` yet.** Branch `claude/determined-bell-i1xztb`, on top of 0.70.0, for the creator to try first. Built and tested on Linux, not yet tried on a Mac. Saves are untouched. What is sent about the three works has changed, so raise the version and the protocol together when it is merged.
+
+**Creator direction** after playing all three: the forge a little too hard, felling "definitely too complicated", fishing "a little too clunky and cumbersome". [Their words](decisions.md#25-december--making-things-simpler)
+
+- **[Felling](crafting/felling.md):** E at the tree, E at the log. Nothing else.
+- **[The forge](crafting/forge.md):** warming and striking stay. Every hot blow brings it nearer, nothing cracks, and the smith says when it is done. About half a minute for a head.
+- **[Fishing](crafting/fishing.md):** cast, hook, follow the arrows left and right, caught. About 5 to 9 seconds a fish.
+- **Not built:** fishing skill and gear, which the creator wants to decide what can be landed.
+
+**Mac playtest route:** at the foot of each of the three pages, under ten minutes in all.
+
 ## 0.70 · Barrow drives the coach, and an empty place costs nothing · 25 December
 
 **On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.70.0`, protocol 60, archive 19 and tile check `b135a052c048` as before. **Host and players update together.** Saves are untouched. The server keeps one new file, `coach.json`.

@@ -2442,3 +2442,14 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 
 **Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles are still made on others, as since 0.63, so it can turn up again: `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Run it again when it stops without a FAIL line. Neither players nor the server are affected: a server draws nothing.
 
+## Making things, simpler
+
+The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get right, felling too complicated, Tarn hard to find, fishing clunky. [Their words](decisions.md#25-december--making-things-simpler) are kept apart from the results here.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026, on 0.70.0.** 0 failures in the seven gameplay suites, content, folk, mayor, water, felling, forge and fishing, `life.sh`, `shared.sh`, `fishing.sh` and `forge.sh` (a real server and two clients each). The suites also ran on an untouched copy of 0.70.0 before, except mayor and water; of the scripts only `life.sh` did. Not run: `online.sh`, accounts, sharing and select, because nothing about accounts, saves or connecting has changed.
+
+**`hands` fails one check here and on the untouched copy:** with a busy snapshot the message is 1394 bytes.
+
+**Looked at:** a film of one mackerel by day, from cast to satchel, through the real cursor and **E**. Pictures of a tree cut, falling and split, and of the bar in the fire, half beaten, ready and quenched.
+
+**Needs the Mac.** All three with a real hand. Whether they are still worth doing a tenth time, now that they are easy. The sounds.
