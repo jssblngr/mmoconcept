@@ -1,6 +1,40 @@
-# The Clearing · POC 0.74.0
+# The Clearing · POC 0.76.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.76 · Three weapons to tell apart · 25 December
+
+**On `main` since 25 December, at the creator’s word:** "merge it to main, i'll test there". Built and tested on Linux, not yet tried on a Mac. Version `0.76.0`, protocol 66, archive 23; tile check `1991ac30c6f5` as before. **Host and players update together.** Once 0.76 has saved a traveller, older versions can’t open them.
+
+![The dagger, the sword and the maul, each from ready to struck](art/weapons/three.jpg)
+
+- **The dagger is a dagger,** for everybody who lands from now on: quick, light, half a blow each. Travellers from before get a sword in their hand and strike as they always did.
+- **A maul to try,** in solo play only, with **Z**. Slow, two-handed, and it comes down late. Not saved, and not to be had online.
+- **A newcomer can’t get a sword yet.** The shop is next: [40 glints](crafting/weapons.md#what-a-bought-one-costs), decided by the creator.
+- **[What is built and what isn’t](crafting/weapons.md#built-the-first-experiment)** · [Choices](decisions.md#25-december--weapons-the-first-step)
+
+**The question for this evening:** could you say with your eyes half shut which one is in your hand?
+
+**Mac playtest route, twenty to thirty minutes, solo.**
+1. If you want to be able to go back to an older version, first copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` to your desktop.
+2. In GitHub Desktop, pull `main`. Press **F5** in Godot and play alone.
+3. Press **Z** a few times. Dagger, sword, maul, round again. Run and turn with each. Does the maul look carried?
+4. Go to the mill rats in the malt yard, one den with each weapon. Then a crab on the beach. Then a bristleback. The same three dens each time.
+5. With the maul: hit something that runs away, such as a hare. The blow should come down on nothing.
+6. With the dagger: can you still catch a hare or a grouse? It takes twice as many cuts, and they flee from the first.
+7. Hold the maul and press **Shift+Z**, for the training you really have. Either it stays on the ground, or it swings you.
+8. With the maul in hand, press **F** for the torch. The maul should go.
+9. Turn the sound up for one more round. Do the three sound right?
+
+## 0.75 · Something for the neck · 25 December
+
+**On `main` since 25 December, at the creator’s word.** Built and tested on Linux, not yet tried on a Mac. Version `0.75.0`, protocol 65, archive 22; tile check `1991ac30c6f5` as before. **Host and players update together.** Once 0.75 has saved a traveller, older versions can’t open them.
+
+- **A place at the neck,** the ninth of the twelve in the [item plan](crafting/items.md#what-you-can-wear-and-carry), and one thing to wear there. What it is, how it is come by and **the Mac playtest route** are on the [spoiler page](crafting/named.md#built-old-marrows-claw): about eight minutes, solo.
+- **Rare things come back.** Set down and not taken, or left behind by somebody signing out, they return to whoever set them down.
+- **Not built:** what it looks like on anybody. That waits for [the real bodies](https://github.com/jssblngr/mmoconcept/tree/claude/body-cleanup), at the creator’s word. Until then nobody else can see it. Nor the ring, nor any other named creature.
+
+[Choices](decisions.md#25-december--the-first-necklace) · [Checks](playtesting.md#075--something-for-the-neck)
 
 ## 0.74 · Odds and ends · 25 December
 
@@ -75,7 +109,7 @@ What it is, with a picture and the Mac playtest route, is on the [spoiler page](
 
 **Decided by the creator:** a necklace and one ring. Two weapons ready, at the hip and on the back. One sea chest in one place, moved by coach. Rare parts can be sold. An auction house in Fort Rostock, later. Everything else there is a proposal.
 
-**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **Built since, in 0.73:** ten goods to a space, and the chest. **Next that needn't wait for crafting:** Old Marrow's claw.
+**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **Built since:** ten goods to a space and the chest in 0.73, and Old Marrow's claw in 0.75. **The weapons** have a session and a branch of their own, `claude/weapons`.
 
 ## 0.71 · A light in the mist · 25 December
 

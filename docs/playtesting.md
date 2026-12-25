@@ -1520,7 +1520,7 @@ The full round passed, and wisp, ember, life, the sound trace and the views with
 
 **Results,** joined with 0.69.1. 54 suites, `life` among them, and `rocks.sh`, `moon.sh`, `shared.sh`, `ember.sh` and `online.sh`. All pass but `giving`, which expected two numbers where there are three now, was corrected and passes. **Joined with 0.70.0:** 51 suites, `coach`, `three`, `carriage` and `crowd` among them, and the same five with real connections. `shared.sh` failed once with “wrong RID”, the fault of clients without a screen that is described above, although every step passed; the second time it ran clean.
 
-**Joined with 0.71.0 to 0.72.2,** when whoever falls could get up as a light. After 0.72.1 one full round: 84 suites clean, `life` and all named above among them, and `rocks.sh`, `wisp.sh`, `moon.sh`, `shared.sh`, `ember.sh`, `online.sh` and `coach.sh` one after another. After 0.72.2 only `coach` and `chunking` again. What fails does so on `main` without this as well: `hands` twice as before; `roofs` once and `creatures` four times since 0.71, because the big shrine isn’t in [roofs.gd](../game/world/roofs.gd) and the two kinds of wisp are too alike for the suite; `hive_fights` twice, because it gives the Queen only three tries: over a hundred fights four Fighters and a Healer of 600 ranks win a third, on 0.71.0 as on 0.72.2; `relief` and `expedition`, which expect the old map.
+**Joined with 0.71.0 to 0.72.2,** when whoever falls could get up as a light. After 0.72.1 one full round: 84 suites clean, `life` and all named above among them, and `rocks.sh`, `wisp.sh`, `moon.sh`, `shared.sh`, `ember.sh`, `online.sh` and `coach.sh` one after another. After 0.72.2 only `coach` and `chunking` again. What fails does so on `main` without this as well: `hands` twice as before; `roofs` once and `creatures` four times since 0.71, because the big shrine isn’t in [roofs.gd](../game/world/roofs.gd) and the two kinds of wisp are too alike for the suite (both [pass since](#073--the-sea-chest)); `hive_fights` twice, because it gives the Queen only three tries: over a hundred fights four Fighters and a Healer of 600 ranks win a third, on 0.71.0 as on 0.72.2; `relief` and `expedition`, which expect the old map.
 
 **Found by it, and mended.** The water first left the body just where the sand begins, and there a Healer’s hand didn’t reach it. And out on the rocks nobody could be mended or raised at all, moon or no moon, since 0.64.
 
@@ -2568,7 +2568,7 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 
 **Again with 0.72.2 joined in:** 0 failures in the seven core suites, chest, satchel, accounts, sharing, select, wire, content, tavern, system, bar, chunking, identity, coach, haul, training, kindling, needs, night, untraining, `life.sh`, `chest.sh`, `shared.sh`, `online.sh` and `coach.sh`.
 
-**`roofs` fails one check here and on the untouched copy:** the Earth's shrine of 0.71 has room to stand under and isn't listed in `world/roofs.gd`.
+**`roofs` failed one check here and on the untouched copy, and passes since:** the Earth's shrine of 0.71 has room to stand under and wasn't listed in `world/roofs.gd`. All 57 m² of it is under the tree, whose leaves begin 4.3 m up, and none under the old man. In renders the crown has gaps in summer and is bare in winter, so it is in `OPEN` and rain and snow come through as before. Baking all 951 tiles again changes no file, so the version, protocol and tile check stay. Linux, Godot 4.7.2, 25 December 2026, on 0.73.0 and again on 0.74.0: 0 failures in `roofs`, `workshop`, `earth`, the seven core suites and `life.sh`, and on 0.74.0 in `creatures`. Nothing to try on a Mac.
 
 **Expectations changed on purpose.** Protocol 63, archive 21, and `tests/satchel.gd` counts in tens.
 
@@ -2576,9 +2576,51 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 
 **Needs the Mac.** Whether the chest is found without being told, whether moving things is quick enough with a trackpad, and whether anybody still notices their satchel filling up.
 
+## 0.75 · Something for the neck
+
+**Change. Spoilers.** Old Marrow leaves his claw now and then, Petra hangs it on a cord, and it is worn at the neck. [What it is, and the Mac route](crafting/named.md#built-old-marrows-claw) · [Choices](decisions.md#25-december--the-first-necklace).
+
+**New suite,** `tests/named.gd` (10 s, isolated storage): ten kinds of mistake in the data are named. The odds over 60,000 of the world's days: 5.3 falls on average, never more than 20, once a day, and nothing counted that taught nobody. The memory through a restart, a backup and spoilt files. Petra's two steps, and what happens without the part, the hide, the glints or a free space. The effect on heavy blows and on nothing else. The save, from archive 21 and spoilt ones. In a shared world: the draw, setting it down, picking it up, and getting it back when nobody does, when its owner leaves and when the server stops. Alone: the find, the pages by real clicks, and the development key.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** Joined with 0.74.0, 0 failures in the seven core suites, named, chest, satchel, content, draw, accounts, sharing, select, wire, tavern, system, bar, chunking, identity, coach, haul, training, kindling, needs, night, untraining, cast, guise, archery, blows, raising, moonlight, earth, folk, hive, smooth, ember, atlas, danger, facing, roofs, landmarks, creatures, `life.sh`, `chest.sh`, `shared.sh`, `online.sh` and `coach.sh`. The seeded replay still ends without a mismatch. **Before,** on 0.73.0: 0 failures in the same ones where they were run, except `creatures` and `roofs`, which 0.74 has put right since.
+
+**`hands` fails one check here as before:** with a busy snapshot the message is 1394 bytes.
+
+**Expectations changed on purpose.** Protocol 65, archive 22. Older saves in the tests lose the place at the neck, which they never had (`tests/places.gd` `before_neck`). `tests/draw.gd` knows of two rare things. `tests/chest_peers.gd` no longer looks for a player who has already left; that was a race in the test.
+
+**Looked at,** in the painted software renderer: the claw on the ground from near and at play zoom, the satchel, the character page with five places on the left, and Petra's conversation.
+
+**Changed after trying it.** A lone traveller who can't be hurt had not brought him down after 400 seconds, so the playtest route could not have been walked. **Shift+K** now leaves him one blow from falling as well. With six ranks he then takes 0.3 to 5 seconds, and a brand-new traveller 15 seconds to more than 100.
+
+**Needs the Mac.** The whole route. Whether the claw is seen in the grass, whether the character page is too crowded, and whether anybody cares about something nobody can feel. **How long it takes real people to get one is only calculated.**
+
+## 0.76 · Three weapons to tell apart
+
+**Change.** What is in the hand decides a blow. A real dagger for newcomers, and a maul to try in solo play. [Status and Mac route](project-status.md#076--three-weapons-to-tell-apart--25-december) · [Choices](decisions.md#25-december--weapons-the-first-step).
+
+**New suite,** `tests/weapons.gd` (8 s, isolated storage): the sword to the last number, two cuts to a blow, the maul's late landing and what it does when the creature has gone, changing in the middle of a swing, the three states, two hands against a torch, an ember and a bow, Bram's hilt, saves from before and after, what a client is told, and **Z** in solo play and online.
+
+**New numbers, which pass or fail nothing:** `tests/arms.gd` (what each weapon wins) and `tests/purse.gd` (what a newcomer earns in an hour). **For looking at:** `tests/weapon_views.gd`.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures before and after in route, combat, traveler, hunt, replay, settlement, respawn, blows, voyage, archery, bar, teachers, kindling, wire, satchel, character_studio, content and `life.sh`. After only: weapons, accounts, sharing, select, `online.sh`, care, identity, delivery, training, danger, elusive, coach, balance, wild, raising, moonlight, tibb, crowd, ember and earth.
+
+**`shared.sh` failed one check once,** "authority patrols away from players", and passed eight times after. It is chance, not weapons: on the untouched copy that creature strays outside what the test expects in 5 of 290 tries.
+
+**`hands` fails one check here and on the untouched copy:** with a busy snapshot the message is 1394 bytes. `creatures`, `departure` and `expedition` fail on both copies too.
+
+**Again with 0.74.0 joined in:** 0 failures in the seven core suites, weapons, wire, content, chunking, chest, needs, night, accounts, sharing, select, voyage, archery, blows, bar, satchel, kindling, teachers, wisp, untraining, `life.sh`, `shared.sh` and `online.sh`. **Not done:** `first_steps` was stopped at 500 seconds without a result, and wasn't tried on the untouched copy.
+
+**Again with 0.75.0 and the claw joined in:** 0 failures in the seven core suites, weapons, named, wire, content, chunking, chest, needs, night, accounts, sharing, select, voyage, archery, blows, bar, satchel, kindling, teachers, untraining, identity, draw, `life.sh`, `shared.sh` and `online.sh`. `hands` was not run again.
+
+**Expectations changed on purpose.** Protocol 66, archive 23, and one more number in what a client is told: what a shot costs, beside what a swing does.
+
+**Looked at:** each weapon from ready to struck on the Human, the Halfling woman, the Knott and the Frosk woman, and in the world at play zoom with a crab. **Changed after looking:** the maul's grip came down with its end in the face.
+
+**Needs the Mac.** Everything about how it feels, which is the whole question. The sounds are the sword's own, higher for the dagger and lower for the maul, and nobody has heard them.
+
 ## One message, one datagram
 
-**Change.** `tests/hands.gd` had failed since 0.62 because a snapshot and the works beside it came to 1,394 bytes, over 1,350. They never travel together, so both the check and the server's sum were wrong. The server now gives the works a datagram of their own. No layout changed: version 0.74.0 and protocol 64 as before.
+**Change.** `tests/hands.gd` had failed since 0.62 because a snapshot and the works beside it came to 1,394 bytes, over 1,350. They never travel together, so both the check and the server's sum were wrong. The server now gives the works a datagram of their own. No layout changed, so version and protocol stay as they are.
 
 **What the transport does,** measured with Godot 4.7.2, DTLS as the game sets it up, and a relay that noted every datagram:
 
@@ -2590,10 +2632,10 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 **Checks in `hands`:**
 
 - The snapshot and the works each fit one datagram, counted as they leave a real connection. The limit itself is counted too: with 1,392 in its place the suite fails.
-- The time check keeps its 300 us. It timed one world after the other, so a slow second fell on one of them: 5 of 18 runs failed, on `main` and with this change alike, and the same code read from -107 to 423 us. The two worlds now take turns: 201 to 240 us in ten runs. With 120 us of extra work put in, it failed five times in five.
+- The time check keeps its 300 us. It timed one world after the other, so a slow second fell on one of them: 5 of 18 runs failed, on `main` and with this change alike, and the same code read from -107 to 423 us. The two worlds now take turns. 27 runs passed: 24 of them read 193 to 240 us, and three 254, 282 and 299 with the whole machine slower. With 120 us of extra work put in, it failed five times in five. A machine that is slow from beginning to end can still fail it, and `SLOW=1` is there for that.
 - "The page has its example" fails only where `docs/` isn't beside `game/`. It still fails there, and now says why.
 
-**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures before and after in the seven core suites, wire, chunking, satchel, accounts, sharing, select, felling, ember, shared, chest, `life.sh`, `shared.sh`, `online.sh` and `hands.sh`, and after it in `fishing.sh`.
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures before and after in the seven core suites, wire, chunking, satchel, accounts, sharing, select, felling, ember, shared, chest, `life.sh`, `shared.sh`, `online.sh` and `hands.sh`, and after it in `fishing.sh`. All but `fishing.sh` again with 0.76.0 joined in, 0 failures.
 
 **One that comes and goes.** `forge.sh` fails on a busy machine, at "the camera is near" or "and answered": 5 of 12 on untouched `main` with six side by side. At the forge the server sends the very same bytes as before.
 

@@ -143,6 +143,7 @@ func start(args):
 	world.weather.start(world.clock,args if dev else [],vault.weather_seed())
 	world.weather.new_stars.restore(vault.sky())
 	world.coach.short = World.Coach.Haul.read(vault.coach())
+	world.named.falls = World.Named.read(vault.named())
 	log_line("Weather · "+world.weather.describe())
 	world.folk.start(world.clock.hour)
 	muse = Muse.new()
@@ -830,6 +831,8 @@ func keep_sky():
 		world.weather.new_stars.changed = not vault.keep_sky(world.weather.new_stars.record())
 	if world.coach.changed:
 		world.coach.changed = not vault.keep_coach(world.coach.short)
+	if world.named.changed:
+		world.named.changed = not vault.keep_named(world.named.falls)
 
 # ---------------------------------------------------------------- loop
 
@@ -988,6 +991,7 @@ func shutdown(reason: String):
 	world.making.close()
 	for g in world.people.values():
 		world.paid(g)
+		world.give_back(g.who)
 	save_all()
 	backup("stop")
 	closing = 45

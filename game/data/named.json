@@ -1,0 +1,31 @@
+{
+	"about": "SPOILERS. Creatures with names, what they leave and what is made of it (named.gd, 0.75). creatures: the id of a creature or variant from creatures.json. leaves is a rare item from items.json, and found is what is said when it lies there. step: how likely it is the first time one falls, 0.05 being one in twenty. Each time it falls without leaving anything, the next chance is that much better again, and once it has, it starts over. rest: how many of the world's days pass before the same creature can count again. It never counts when it had nothing left to teach anybody there. pieces: a necklace from items.json, the part it is made of, who sets it (a resident), what else that takes and what it costs. heavy_balance: what a heavy blow costs whoever wears it, 1 being the usual. lines: what the setter says. shown is said when the part is held out, kept when it is taken away again, short when something is missing, second when you have one with you already, done when it is set. ask, set and keep are what you can answer. remarks: what somebody says to whoever wears it, once a visit to the world. Never a number in anything said, except the price.",
+	"step": 0.05,
+	"rest": 1,
+	"creatures": {
+		"old_marrow": {"leaves": "old_claw", "found": "Something long and pale lies where Old Marrow fell."}
+	},
+	"pieces": {
+		"marrows_claw": {
+			"part": "old_claw",
+			"setter": "armourer",
+			"needs": {"bear_hide": 1},
+			"price": 4,
+			"heavy_balance": 0.99,
+			"lines": {
+				"ask": "Do you know what this came off?",
+				"shown": "Put it down. Gently. That’s Old Marrow’s. I’ve hammered that hand out of eleven breastplates. I’ll hang it for you, for a bear hide and four glints. It’ll suit a heavy blow.",
+				"set": "Hang it on a cord for me",
+				"keep": "I’ll hold on to it",
+				"kept": "Then keep it wrapped. It’s still sharp, and I don’t think it knows.",
+				"short": "I’ll need a bear hide for the cord, and four glints. He’d want it to be bear.",
+				"second": "You’ve one with you already. One is a necklace. Two is a grudge.",
+				"done": "There. I’ve filed the point, for your sake. Wear it over your shirt. If a bear asks, you found it."
+			},
+			"remarks": {
+				"armourer": "It hangs well. I keep hearing it land on things. That’s not the claw. That’s eleven breastplates.",
+				"collier": "That’s his. I’d know it anywhere. He used to wave. I used to wave back, from inside."
+			}
+		}
+	}
+}

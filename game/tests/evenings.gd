@@ -104,6 +104,7 @@ class Hearth extends "res://tests/party.gd":
 			w.offer(g)
 
 	# One den, then mending until everyone is fit to go on. State carries over.
+	var holds := "Sword"     # what everybody strikes with
 	func den(party: Array,foe: Array,seed_: int,states: Array,patience: float) -> Dictionary:
 		var kind := ""
 		for k in Encounter.KINDS:
@@ -129,6 +130,7 @@ class Hearth extends "res://tests/party.gd":
 				g.book.lessons[skill] = Training.threshold(int(party[i][1][skill]))
 				g.book.practice += g.book.lessons[skill]
 			g.set_meta("initial",g.book.practice)
+			g.book.blade = holds
 			g.book.apply_training()
 			var p = g.fight.player
 			p.health = p.vitality

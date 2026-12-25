@@ -7,6 +7,7 @@ signal defeated(kind: Dictionary, position: Vector2)
 
 const Content = preload("res://content.gd")
 const Training = preload("res://training.gd")
+const Weapons = preload("res://weapons.gd")
 const Map = preload("res://world/map.gd")
 const Ground = preload("res://world/ground.gd")
 const Scent = preload("res://world/scent.gd")
@@ -1292,6 +1293,7 @@ func bite(s: Creature, direction: Vector2,share:=1.0):
 		player.blow = damage
 		player.lain = 0
 		player.hands.clear()
+		player.raised = null
 		player.mending = 0
 		care.release()
 	player.flash = .2
@@ -1351,6 +1353,8 @@ func prepare(heading: Vector2,active: bool,dt: float) -> Vector2:
 	player.flash = maxf(0,player.flash-dt)
 	message_time -= dt
 	player.cooldown = maxf(0,player.cooldown-dt)
+	player.drawing = maxf(0,player.drawing-dt)
+	player.due = maxf(0,player.due-dt)
 	player.balance = minf(player.capacity,player.balance+player.recovery*dt)
 	return orient(heading,active)
 
@@ -1429,41 +1433,69 @@ func miss_chance(target: Creature,glances:=true,tick:=0) -> float:
 	if kind.get("elusive",0.0)>0:
 		return 1-Training.finds(player.hand,kind.elusive)
 	var miss := player.miss
+	if player.awry>0:
+		miss = 1-(1-miss)*(1-player.awry)
 	if kind.has("evade") and target.cooldown>kind.bite_interval-1.1:
 		miss += kind.evade/(1.0+player.precision)
 	var wide := Training.wide(player.hand,kind.lesson,tick-target.held<=BUSY) if glances else 0.0
 	return miss if wide<=0 else 1-(1-miss)*(1-wide)
 
 func strike(who:="",tick:=0):
+	if player.raised:
+		if player.due<=0:
+			come_down(who,tick)
+		return
 	var target := engaged
-	if target and target.health>0 and player.cooldown<=0 and not player.exhausted:
+	if target and target.health>0 and player.cooldown<=0 and player.drawing<=0 and not player.exhausted:
 		player.swing_direction = motion.point.direction_to(target.point)
-		var opening := player.heavy and player.balance>=.95*player.capacity
+		var opening := player.hilt and player.balance>=.95*player.capacity
 		player.balance -= player.swing_cost
-		player.cooldown = Player.INTERVAL
-		var roll := rng.randf()
-		if Training.able(player.hand):
-			target.held = tick
-		if roll<miss_chance(target,false):
-			log_event("Your swing misses.")
-			return
-		# What glances off does no harm, but it turns the creature on them. So
-		# anybody can step in for somebody.
-		if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
-			target.quarry = who
-		if roll<miss_chance(target,true,tick):
-			log_event("Your blow glances off the %s." % target.definition.name)
+		player.cooldown = player.interval
+		if player.lag>0:
+			player.raised = target
+			player.due = player.lag
 		else:
-			if who:
-				target.contributors[who] = tick
-			var sure := Training.sure(player.hand,target.definition.lesson)
-			var damage := 2 if opening or rng_double(target,sure) else 1
-			target.health = maxi(0,target.health-damage)
-			target.flash = .16
-			if target.health==0:
-				fell(target)
-			else:
-				log_event("You strike the %s." % target.definition.name)
+			blow(target,opening,who,tick)
+
+# A heavy weapon takes its time to get there (weapons.gd lag). It falls on what it
+# was meant for, or on nothing when that has gone from there or is dead by then.
+const SLACK := .4             # metres further off than a blow could begin from
+func come_down(who: String,tick: int):
+	var target: Creature = player.raised
+	player.raised = null
+	if target.health<=0 or motion.storey!=0 or (target.pose and Wild.out_of_reach(target)) or target.point.distance_to(motion.point)>target.definition.reach+SLACK:
+		log_event("Your blow comes down on nothing.")
+		return
+	blow(target,false,who,tick)
+
+func blow(target: Creature,opening: bool,who: String,tick: int):
+	var roll := rng.randf()
+	if Training.able(player.hand):
+		target.held = tick
+	if roll<miss_chance(target,false):
+		log_event("Your swing misses.")
+		return
+	# What glances off does no harm, but it turns the creature on them. So
+	# anybody can step in for somebody.
+	if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
+		target.quarry = who
+	if roll<miss_chance(target,true,tick):
+		log_event("Your blow glances off the %s." % target.definition.name)
+	else:
+		if who:
+			target.contributors[who] = tick
+		var sure := Training.sure(player.hand,target.definition.lesson)
+		# A weapon may do part of a blow, or more than one. What is left over
+		# stays in the wound, as with an arrow.
+		target.pierced += (2 if opening or rng_double(target,sure) else 1)*Weapons.force(player,target.definition)
+		var damage := floori(target.pierced+1e-6)
+		target.pierced = maxf(0,target.pierced-damage)
+		target.health = maxi(0,target.health-damage)
+		target.flash = .16
+		if target.health==0:
+			fell(target)
+		else:
+			log_event("You strike the %s." % target.definition.name)
 
 func fell(target: Creature):
 	engaged = null

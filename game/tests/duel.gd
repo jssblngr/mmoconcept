@@ -5,7 +5,11 @@ extends RefCounted
 const Motion = preload("res://motion.gd")
 const Encounter = preload("res://encounter.gd")
 const Training = preload("res://training.gd")
+const Weapons = preload("res://weapons.gd")
 const DT := 1.0/60
+# What they hold, and how well it sits (tests/arms.gd). Nothing: the plain sword.
+static var arm := ""
+static var sits := 1.0
 
 # Flat ground with nothing in the way, so only the numbers decide.
 class Arena extends Motion:
@@ -44,8 +48,10 @@ static func fight(role: String,xp: Dictionary,id: String,count: int,seed: int,li
 	var form: Dictionary = Encounter.FORMS[id]
 	var p = e.player
 	Training.apply(p,role,xp)
+	if arm:
+		Weapons.apply(p,arm,sits)
 	if heavy:
-		p.heavy = true
+		p.hilt = true
 		p.swing_cost += 6.0
 	p.health = p.vitality
 	p.spirit = p.spirit_max

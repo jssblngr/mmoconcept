@@ -248,6 +248,7 @@ func show_self():
 	hero.set_body(body())
 	hero.set_guise([] if hooded() else trip.guise)
 	hero.arm("Dagger" if trip.stage>=RATS else "")
+	Wardrobe.Weapons.apply(fight.player,Wardrobe.Weapons.FIRST)
 	hero.show_torch("")
 	hero.show_stone(false)
 	hero.dress("","","flax")

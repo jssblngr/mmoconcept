@@ -8,11 +8,23 @@ const COST := 31.0
 const REGEN := 12.0
 const MISS_CHANCE := .08
 
-var heavy := false
+# What is in the hand (weapons.gd apply). As it stands here: the plain sword.
+var weapon := "Sword"
+var interval := INTERVAL  # seconds from one swing to the next
+var force := 1.0          # how much of a blow each does
+var awry := 0.0           # how many more go wide, in a hand that has too little training for it
+var lag := 0.0            # seconds before a heavy blow gets there, and is decided
+var better_on := {}       # what it does more to
+var heavy := false        # whether their blows are heavy ones, whatever makes them so
+var hilt := false         # Bram's heavy one: the opening blow counts double
+var drawing := 0.0        # seconds until what was just taken in hand can strike
+var raised                # the creature that a blow is on its way down to
+var due := 0.0            # and how long until it is there
 var precision := 0.0
 # How dangerous a creature they strike as surely as any other (0.48).
 var hand: float = Training.hand()
 var swing_cost := COST
+var shot_cost := COST     # and an arrow, which is the same whatever hangs at the hip
 var recovery := REGEN
 var health := MAX_HEALTH
 var balance := MAX_BALANCE

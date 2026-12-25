@@ -26,6 +26,7 @@ const TURN_GAP := 45      # ticks between them
 enum {WATCH,MAY,REACHING,YOURS,KEPT}
 
 const Wardrobe = preload("res://wardrobe.gd")
+const Named = preload("res://named.gd")
 
 # Weak, because the world owns this object; a strong pair would never free.
 var home: WeakRef
@@ -47,7 +48,7 @@ static func rare(id: String) -> bool:
 	return Wardrobe.ITEMS.get(id,{}).get("rare",false)
 
 static func carries(kind: Dictionary) -> bool:
-	return kind.get("drops",{}).keys().any(rare)
+	return kind.get("drops",{}).keys().any(rare) or Named.leaves(kind.get("id",""))!=""
 
 # ------------------------------------------------------------- taking part
 
@@ -95,7 +96,8 @@ func open(s,item: String,finisher: String):
 	world.serial += 1
 	world.drops[world.serial] = {"point":beside(s.point),"items":[item],"until":world.tick+int(SECONDS*60),
 		"draw":{"item":item,"for":names,"reached":[],"won":"","turns":{},"calm":-1}}
-	say(world.drops[world.serial],"%s glows where the %s fell. Those who fought may reach for it." % [title(item),s.definition.name])
+	var found: String = Named.CREATURES[s.definition.id].found if Named.leaves(s.definition.id)==item else "%s glows where the %s fell." % [title(item),s.definition.name]
+	say(world.drops[world.serial],found+" Those who fought may reach for it.")
 
 # The host sets one down by a traveller, for anyone there to try the draw with.
 # It goes through every step of a real one except the last: it crumbles, so no

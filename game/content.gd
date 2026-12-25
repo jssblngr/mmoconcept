@@ -8,8 +8,8 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth"]
-const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons"]
+const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
 # Residents' clothing styles, as traveler.gd names them.
@@ -24,7 +24,7 @@ const NEEDED := {
 	"regions":[],
 	"places":["tallowquay"],
 	"creatures":[],
-	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","chest_full","chest_second","no_bow","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
+	"hints":["first_steps","choose_path","satchel_first_steps","satchel_choose_path","ledger_empty","ledger_empty_where","sella_first_hunt","satchel_full","satchel_full_largest","chest_full","chest_second","keep_it","not_now","no_bow","no_arrows","map_fog","map_beyond","map_all","mayor_found","mayor_approved","mayor_first"],
 }
 # What one rank of each skill may set. training.gd reads exactly these.
 const RANKS := {
@@ -189,7 +189,9 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"needs": return build_needs(c,source,raw("residents",sources),raw("names",sources))
 		"ember": return build_ember(c,source,raw("residents",sources),raw("names",sources))
 		"wisp": return build_wisp(c,source)
+		"weapons": return build_weapons(c,source,raw("teachers",sources),raw("creatures",sources))
 		"earth": return build_earth(c,source,raw("residents",sources))
+		"named": return build_named(c,source,raw("residents",sources),raw("items",sources),raw("creatures",sources))
 		"moonlight": return build_moonlight(c,source,raw("residents",sources),raw("names",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
@@ -1343,6 +1345,59 @@ static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 # Going to ground, and what it costs (earth.gd).
+# What is held to fight with (weapons.gd). How a weapon moves is code (moves.gd).
+static func build_weapons(c: Checker,source: Dictionary,teachers,creatures) -> Dictionary:
+	c.only(source,["about","changing","clumsy","covers","weapons"],"the file")
+	var out := {"changing":c.number(source,"changing","the file",0.0,5.0),"clumsy":{},"covers":{},"weapons":{}}
+	var clumsy: Dictionary = c.group(source,"clumsy","the file")
+	c.only(clumsy,["slower","lighter","dearer","wide"],"clumsy")
+	for key in ["slower","lighter","dearer","wide"]:
+		out.clumsy[key] = c.number(clumsy,key,"clumsy",0.0,.9)
+	var covers: Dictionary = c.group(source,"covers","the file")
+	for cover in covers:
+		if not covers[cover] is Array:
+			c.say('covers: "%s" should be a list of creatures.' % cover)
+			continue
+		out.covers[cover] = covers[cover].duplicate()
+		for id in covers[cover]:
+			if creatures is Dictionary and not section(creatures,"creatures").has(id):
+				c.say('covers, %s: there is no creature "%s" in creatures.json.' % [cover,id])
+	var all: Dictionary = c.group(source,"weapons","the file")
+	for id in ["Sword","Dagger"]:
+		if not all.has(id):
+			c.say('weapons: "%s" is missing, and saves say it.' % id)
+	for id in all:
+		var where := "weapon "+str(id)
+		if not all[id] is Dictionary:
+			c.say("%s should be a group in { }." % where)
+			continue
+		var w: Dictionary = all[id]
+		c.only(w,["title","picture","hands","blow","every","balance","lands","commits","asks","better_on","note","taken","badly","refused"],where)
+		var one := {"hands":c.whole(w,"hands",where,1),"commits":w.get("commits",false)==true,"asks":{},"better_on":{},"badly":"","refused":""}
+		if one.hands>2:
+			c.say('%s: "hands" should be 1 or 2.' % where)
+		const RANGE := {"blow":[.05,5.0],"every":[.2,5.0],"balance":[0.0,100.0],"lands":[.02,1.0]}
+		for key in RANGE:
+			one[key] = c.number(w,key,where,RANGE[key][0],RANGE[key][1])
+		if one.lands>=one.every:
+			c.say('%s: a blow has to get there before the next swing.' % where)
+		var asks: Dictionary = c.group(w,"asks",where) if w.has("asks") else {}
+		for skill in asks:
+			if teachers is Dictionary and not section(teachers,"ranks").has(skill):
+				c.say('%s asks for "%s", which nobody teaches.' % [where,skill])
+			one.asks[skill] = c.number(asks,skill,where+" asks",.1,1000.0)
+		var better: Dictionary = c.group(w,"better_on",where) if w.has("better_on") else {}
+		for cover in better:
+			if not covers.has(cover):
+				c.say('%s is better on "%s", which is not one of the covers.' % [where,cover])
+			one.better_on[cover] = c.number(better,cover,where+" better_on",0.0,3.0)
+		for key in ["title","picture","note","taken"]+(["badly","refused"] if asks else []):
+			one[key] = c.text(w,key,where)
+			if digits.search(one[key]):
+				c.say('%s: "%s" should not show numbers.' % [where,key])
+		out.weapons[id] = one
+	return out
+
 static func build_earth(c: Checker,source: Dictionary,residents) -> Dictionary:
 	c.only(source,["about","statues","remarks","reminders","touch","price","health","mud","words"],"the file")
 	var out := {"statues":[],"price":{},"words":{"ask":[]}}
@@ -1400,6 +1455,73 @@ static func build_earth(c: Checker,source: Dictionary,residents) -> Dictionary:
 	for line in out.words.ask+out.reminders.values()+said.map(func(key): return out.words[key]):
 		if digits.search(line):
 			c.say('words: "%s" should not show numbers.' % line)
+	return out
+
+# Creatures with names, what they leave and what is made of it (named.gd). Spoilers.
+const SETTING := ["ask","shown","set","keep","kept","short","second","done"]
+static func build_named(c: Checker,source: Dictionary,residents,items,creatures) -> Dictionary:
+	c.only(source,["about","step","rest","creatures","pieces"],"the file")
+	var people := section(residents,"residents")
+	var catalogue := section(items,"items")
+	var forms := []
+	for id in section(creatures,"creatures"):
+		var d = creatures.creatures[id]
+		if d is Dictionary and d.get("variants") is Dictionary:
+			forms.append_array(d.variants.keys())
+	var digits := RegEx.create_from_string("[0-9]")
+	var out := {"step":c.number(source,"step","the file",.001,1.0),"rest":c.whole(source,"rest","the file"),"creatures":{},"pieces":{}}
+	var parts := []
+	var named: Dictionary = c.group(source,"creatures","the file")
+	for id in named:
+		var where := 'creature "%s"' % id
+		if not named[id] is Dictionary:
+			c.say("%s should be a group in { }." % where)
+			continue
+		if creatures is Dictionary and id not in forms:
+			c.say('%s: there is no creature or variant with that id in creatures.json.%s' % [where,c.guess(id,forms)])
+		c.only(named[id],["leaves","found"],where)
+		var one := {"leaves":c.text(named[id],"leaves",where),"found":c.text(named[id],"found",where)}
+		parts.append(one.leaves)
+		if items is Dictionary and (not catalogue.has(one.leaves) or catalogue[one.leaves].get("slot")!="" or not catalogue[one.leaves].get("rare",false)):
+			c.say('%s: "%s" should be a rare item in items.json that isn’t worn.%s' % [where,one.leaves,c.guess(one.leaves,catalogue.keys())])
+		out.creatures[id] = one
+	var pieces: Dictionary = c.group(source,"pieces","the file")
+	for id in pieces:
+		var where := 'piece "%s"' % id
+		var d = pieces[id]
+		if not d is Dictionary:
+			c.say("%s should be a group in { }." % where)
+			continue
+		c.only(d,["part","setter","needs","price","heavy_balance","lines","remarks"],where)
+		if items is Dictionary and catalogue.get(id,{}).get("slot")!="Neck":
+			c.say('%s should be an item in items.json worn at the Neck.' % where)
+		var p := {"part":c.text(d,"part",where),"setter":c.text(d,"setter",where),"price":c.whole(d,"price",where),"needs":{},"lines":{},"remarks":{}}
+		if d.get("part") is String and p.part not in parts:
+			c.say('%s: nothing with a name leaves "%s".%s' % [where,p.part,c.guess(p.part,parts)])
+		if residents is Dictionary and not people.has(p.setter):
+			c.say('%s: there is no resident "%s" in residents.json.%s' % [where,p.setter,c.guess(p.setter,people.keys())])
+		if d.has("heavy_balance"):
+			p["heavy_balance"] = c.number(d,"heavy_balance",where,.9,1.0)
+		var needs: Dictionary = c.group(d,"needs",where)
+		for item in needs:
+			if items is Dictionary and catalogue.get(item,{}).get("slot")!="":
+				c.say('%s needs "%s", which is not a trade good in items.json.%s' % [where,item,c.guess(item,catalogue.keys())])
+			p.needs[item] = c.whole(needs,item,where+" needs",1)
+		var lines: Dictionary = c.group(d,"lines",where)
+		c.only(lines,SETTING,where+" lines")
+		for key in SETTING:
+			p.lines[key] = c.text(lines,key,where+" lines")
+		var remarks: Dictionary = c.texts(d,"remarks",where)
+		for who in remarks:
+			if residents is Dictionary and not people.has(who):
+				c.say('%s remarks: there is no resident "%s" in residents.json.%s' % [where,who,c.guess(who,people.keys())])
+		p.remarks = remarks
+		for line in p.lines.values()+remarks.values():
+			if line.length()>LINE:
+				c.say('%s: "%s…" is too long to fit. Keep it under %d letters.' % [where,line.left(24),LINE])
+			if digits.search(line):
+				c.say('%s: "%s" should not show numbers.' % [where,line])
+		out.pieces[id] = p
 	return out
 
 # Somebody who has fallen and gets up as a small light (wisp.gd).
@@ -1506,7 +1628,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		item["title"] = c.text(d,"title",where)
 		item["slot"] = c.text(d,"slot",where)
 		if d.get("slot") is String and d.slot not in SLOTS:
-			c.say('%s: slot "%s" should be Shirt, Pants, Boots, Mantle, Head, Hand or empty "".' % [where,d.slot])
+			c.say('%s: slot "%s" should be Shirt, Pants, Boots, Mantle, Head, Neck, Hand or empty "".' % [where,d.slot])
 		item["note"] = c.text(d,"note",where)
 		item["color"] = c.text(d,"color",where)
 		if d.get("color") is String and not Color.html_is_valid(d.color):
