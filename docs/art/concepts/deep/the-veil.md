@@ -1,6 +1,6 @@
 # The Veil: how the creatures could play
 
-**Spoilers. For design only.** Nothing here is built. [The pictures](README.md)
+**Spoilers. For design only.** Nothing here is built. [The pictures](README.md) · [the newest six, by the creator with ChatGPT](https://github.com/jssblngr/mmoconcept/blob/claude/lore/docs/art/lore/veil/README.md)
 
 **The [lore page](https://github.com/jssblngr/mmoconcept/blob/claude/lore/docs/lore.md) leads.** On the branch `claude/lore`, under "The Veil", it has the creator's words, the story, the three threads, when the Veil grows back, the confusion and the way to the monastery. This page only holds what isn't there. **All of it is a proposal.**
 
@@ -32,8 +32,8 @@ One alone is as big as a dog. If they kill most knights, a traveller alone at th
 
 ## Watch out for
 
-- **Breath as the sign of a true friend** is a lovely idea, and may be too small to see from the play camera. Try it early. The spare sign: the false one throws no shadow in the torchlight.
-- **The Hollow** still looks like a famous film tree. New idea: no head at all, and the face presses out of the chest.
+- **Breath as the sign of a true friend** is a lovely idea, and is too small to see from the play camera: in the picture of the confusion it can hardly be found at that distance. Try it early. The spare sign: the false one throws no shadow in the torchlight.
+- **The Hollow** has lost its film-tree head, and the face in the chest works. It is still a box on strings. [Third try](next/README.md)
 - **The Veil** is see-through and costly to draw in crowds. A few at a time.
 - **There is no room yet.** Grey rock starts about 100 m east of the fort. [The layout](README.md#layout)
 - **Too much at once.** Smallest first step: a few Grafted at night at the forest's edge, and one torch.
