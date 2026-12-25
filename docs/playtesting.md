@@ -2398,9 +2398,13 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 | `tests/carriage.gd` | The coach as drawn: rolls as far as it goes, comes round, never under him when he falls, both hands on the shafts, and gone when nobody is near. |
 | `sh tools/coach.sh` | A real server and two real clients on the road with him. Both see him walk and fall, only the Healer is told to press, and the Healer raises him. Asking for things out of reach gives nothing. |
 
+**Linux, Godot 4.7.2, 25 December 2026, with 0.68.0 joined in.** 0 failures in the seven gameplay suites and some eighty others, among them care, raising, folk, training, hive_fights, accounts, sharing, select, chat, fishing and forge, and in `life.sh`, `shared.sh`, `online.sh` and `coach.sh`. Looked at in rendered stills: the coach by day and night, on the way home, at the fort and after a fall, Oswin's window and the bandage in the satchel. `tools/firsts.sh` at the hive's mouth is no slower than `main`.
+
+**Needs the Mac.** Whether anybody appears late when you run into the village, how Barrow looks in motion, and whether the bandage is worth its price.
+
 **`leaks.gd` found one fault in this work,** and it is corrected: after a fresh start in solo play the coach still held the old creatures.
 
-**Fail on `main` too, and were left alone:** `walls`, `expedition` and one check in `hands`. `cost` prints errors there as well.
+**Fail on `main` too, and were left alone:** `walls`, `expedition`, `places`, `relief`, `west` and one check in `hands`. `cost` prints errors there as well.
 
-**Seen once in eight runs of `tools/coach.sh`:** a client reported one mesh left over as it closed. Not explained.
+**Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles still are not, so it can turn up again. Neither players nor the server are affected: a server draws nothing.
 

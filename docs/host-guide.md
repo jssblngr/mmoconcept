@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.69.0. The server uses protocol 62 and should report tile check `d70f2497040b`. Existing saves still work and are kept as archive 18 from then on, so **back up world-data first**: 0.67 and earlier cannot read a traveler saved since 0.68. Keep your world-data folder when updating.
+Update players and host together to 0.69.0. The server uses protocol 59 and should report tile check `d70f2497040b`. Existing saves still work and are kept as archive 18 from then on, so **back up world-data first**: 0.67 and earlier cannot read a traveler saved since 0.68. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -303,7 +303,7 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.69.0 build uses protocol 62 and traveler archive 18, so the server and every player must update together. Saves are as they were. The server writes one new file in world-data, `coach.json`, and keeps it in every backup: where and since when Barrow, who takes the goods to Fort Rostock, has been lying on the road. If a Healer can’t be found and you want him up again, stop the server, delete that file and start it. Nothing needs setting up.
+The 0.69.0 build uses protocol 59 and traveler archive 18, so the server and every player must update together. Saves are as they were. The server writes one new file in world-data, `coach.json`, and keeps it in every backup: where and since when Barrow, who takes the goods to Fort Rostock, has been lying on the road. If a Healer can’t be found and you want him up again, stop the server, delete that file and start it. Nothing needs setting up.
 
 The 0.68.0 build uses protocol 58 and traveler archive 18, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.68. Healers keep everything they have learned. Their ranks in Spirit and Flow become Kindling the first time they sign in, for exactly what they cost. Some may notice that their Spirit bar holds less and fills faster: that is meant. Nothing needs setting up.
 

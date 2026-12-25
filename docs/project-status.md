@@ -4,7 +4,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## 0.69 · Barrow drives the coach, and an empty place costs nothing · 25 December
 
-**On a branch, not on `main` yet.** Built and tested on Linux, not yet tried on a Mac. Version `0.69.0`, protocol 62, archive 18 and tile check `d70f2497040b` as before. **Host and players update together.** Saves are untouched. The server keeps one new file, `coach.json`.
+**On a branch, not on `main` yet.** Built and tested on Linux, not yet tried on a Mac. Version `0.69.0`, protocol 59, archive 18 and tile check `d70f2497040b` as before. **Host and players update together.** Saves are untouched. The server keeps one new file, `coach.json`.
 
 ![Barrow on the road, in the evening at the fort, and lying where he fell](art/frontier/barrow.jpg)
 

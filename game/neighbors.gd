@@ -151,24 +151,29 @@ func look_round():
 		if not far.has(id) and _at.distance_to(Residents.PEOPLE[id].place)>GONE:
 			put_away(id)
 
+# Whether files are read on another thread. Without a screen they aren't: Godot's stand-in
+# for the renderer breaks when two threads make meshes at once. The real one doesn't.
+var apart := DisplayServer.get_name()!="headless"
+
 func ask(id: String):
 	if _asked.has(id) or _kept.has(id):
 		return
 	_asked[id] = Garb.files(Residents.PEOPLE[id].look)
 	if Residents.PEOPLE[id].drives:
 		_asked[id].append_array(Carriage.files())
-	for path in _asked[id]:
-		ResourceLoader.load_threaded_request(path)
+	if apart:
+		for path in _asked[id]:
+			ResourceLoader.load_threaded_request(path)
 
 func is_read(id: String) -> bool:
-	return _kept.has(id) or _asked.has(id) and _asked[id].all(func(path): return ResourceLoader.load_threaded_get_status(path)!=ResourceLoader.THREAD_LOAD_IN_PROGRESS)
+	return _kept.has(id) or _asked.has(id) and (not apart or _asked[id].all(func(path): return ResourceLoader.load_threaded_get_status(path)!=ResourceLoader.THREAD_LOAD_IN_PROGRESS))
 
 # One more part of somebody: the body, then how they look, then what they hold.
 func more(id: String):
 	if not _half.has(id):
 		if not _kept.has(id):
 			ask(id)
-			_kept[id] = _asked[id].map(func(path): return ResourceLoader.load_threaded_get(path))
+			_kept[id] = _asked[id].map(func(path): return ResourceLoader.load_threaded_get(path) if apart else load(path))
 			_asked.erase(id)
 		var body := Traveler.new()
 		likeness(body,id)
