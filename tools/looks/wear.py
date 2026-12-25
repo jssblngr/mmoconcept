@@ -144,6 +144,11 @@ class Garment:
         self.tuck = {"Pants": "boots", "Shirt": "gloves"}.get(slot)
         self.hand = None                                   # wear_hand.py: gloves are made on every figure's own hands.
         self.fit = None                                    # A function of the body that gives places and weights itself: what is on a head.
+        self.thick = False                                 # So thick that a tabard lies further out over it (worn.gd).
+        self.beneath = None                                # A function of the body: more that it has to lie clear of, by the names in over.
+        self.slim = None                                   # Of the body and the places: how far each corner draws in, in metres, over
+                                                           # something thick, and over anything else (two arrays).
+        self.facing = None                                 # Of the body and the way every corner of every triangle faces: ways of its own.
         self.coarse = False                                # True for large triangles: also kept clear between their corners.
         self.level = .85                                   # How far what no view shows is brought to the usual light of its piece.
         self.p, self.tris, self.corner, self.uvs = np.zeros((0, 3)), np.zeros((0, 3), int), np.zeros((0, 3), int), np.zeros((0, 2))
@@ -536,6 +541,8 @@ def under(body):
             out[name + "_own"] = Surface(p, t[(sort == 0) & (limb == i)], n)
     if (sort == 2).any():
         out["hose"] = Surface(p, t[(sort == 2) | (sort == 3)], n)
+        for i, name in ((3, "hoseL"), (4, "hoseR")):       # Legs may touch, and a boot is clear of its own only.
+            out[name] = Surface(p, t[((sort == 2) | (sort == 3)) & (limb == i)], n)
     marks = cv2.imread(str(A / (body + "_gear_parts.png")), 0)
     q, tq, uq = surfaces(A / (body + "_gear.glb"))[0]
     ij = (uq[tq].mean(1) * marks.shape[0]).astype(int).clip(0, marks.shape[0] - 1)
@@ -607,7 +614,7 @@ def fitted(g, body, rounds=5):
     """On this body, and clear of all that is under it."""
     v, w = moved(g, body)
     k = stand(body)[3]
-    here = under(body)[0]
+    here = {**under(body)[0], **(g.beneath(body) if g.beneath else {})}
     rigid, one = g.of["rigid"].astype(int), g.one
     m = links(g.tris, len(v), one)
     sizes = .45 + .55 * k                                  # Cloth is no thinner for being small.
@@ -902,6 +909,8 @@ def dress(g, body):
     """One garment on one body, written out."""
     v, w = g.fit(body) if g.fit else fitted(g, body)
     n = lit(g, v)
+    if g.facing:
+        n = g.facing(body, n.reshape(-1, 3, 3)).reshape(-1, 3)
     k, rest = stand(body)[3:]
     whole = np.zeros((g.one.max() + 1, 3))
     np.add.at(whole, g.one, normals(v, g.tris))
@@ -918,6 +927,8 @@ def dress(g, body):
         more[..., 2] = np.clip(np.maximum(into, drawn_in(g, body, v, way, ("fall_long", "fall_tails"))[0]), 0, 1)[t]
     if g.slot == "Pants":                                  # What the painted tunic hangs over is not drawn with it.
         more[..., 3] = over_tunic(body, v[t].mean(1))[:, None]
+    if g.slim:
+        more[..., 0], more[..., 1] = (np.clip(a / (DEEP * k), 0, 1)[t] for a in g.slim(body, v))
     if g.tuck:
         tuck, gone = tucked(g, body, v)
         more[..., 1] = np.clip(tuck / (DEEP * k), 0, 1)[t] + 2 * gone[t].all(1)[:, None]

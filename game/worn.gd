@@ -45,10 +45,15 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 			piece.set_meta("whole",piece.mesh)
 		var over: String = OVER.get(slot,"")
 		var tucked: bool = over!="" and (worn.has(over) or over=="Boots" and gear[2]!="")
+		var thick := false
+		if slot=="Mantle":
+			# A tabard is cut to clear a harness and the widest tunic, and draws in to whichever is there.
+			thick = worn.has("Shirt") and about(cut(worn.Shirt,body)).get("thick",false)
+			tucked = not thick
 		piece.mesh = shown(folder+"/"+body,piece.get_meta("whole"),gear[3]>0,tucked,slot=="Pants" and gear[0]!="")
 		piece.material_override = paint(worn[slot],folder)
 		var size: float = load("res://painted.gd").stature(body)
-		piece.set_instance_shader_parameter(&"deep",DEEP*size*(-1.0 if gear[3]>1 else 1.0) if gear[3]>0 else 0.0)
+		piece.set_instance_shader_parameter(&"deep",DEEP*size*(-1.0 if gear[3]>1 else 1.0) if gear[3]>0 or thick else 0.0)
 		piece.set_instance_shader_parameter(&"tuck",DEEP*size if tucked else 0.0)
 
 # Without what a cloak, a boot or a painted tunic would hide for certain, and might come through.
