@@ -5,8 +5,8 @@
 
 under_fit.py fits an anatomy to the creator's painted body from the front, the side and the back. under_cloth.py cuts the
 shorts, the band round the women's chest and a pair of trousers over it. under_neck.py takes the neck up to the heads. Here they
-are put on the figure's bones, given to the garments that hide them, and painted from the same three views (Paint). Head and
-hands stay the figure's. Writes, into game/art/painted: under/<body>.glb, _color.jpg, _relief.jpg, _look.png (green for skin, as
+are put on the figure's bones, given to the garments that hide them, and painted from the same three views (Paint). under_hands.py
+sews the figure's own hands to the arms. The head stays the figure's. Writes, into game/art/painted: under/<body>.glb, _color.jpg, _relief.jpg, _look.png (green for skin, as
 the other looks), .json (the line the head meets the neck along) and <body>_gear_parts.png, which garment each triangle of the
 clothed figure belongs to: 1 shirt, 2 trousers, 3 boots. A corner's second UV says which garments hide it (1 shirt, 2 trousers,
 4 boots, in eighths) and what it is (0 skin and band, 1 shorts, 2 trousers, in quarters).
@@ -27,6 +27,7 @@ from scipy.spatial import cKDTree
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import under_cloth  # noqa: E402
+import under_hands  # noqa: E402
 import under_neck  # noqa: E402
 from face_bodies import BODIES  # noqa: E402
 from face_cut import WIDE, colours  # noqa: E402
@@ -167,55 +168,6 @@ def forearms(w, names, along):
     return out
 
 
-def wrists(skin, new, gp, gt, kind, hand, k):
-    """Both arms cut off straight just past where the hands of the figure begin, and drawn to them, so that the ragged edge of
-    a hand lies inside. The scraps of its own wrist, which a sleeve hid, go with the shirt."""
-    way = normals(gp, gt)
-    for s in "LR":
-        at, axis = new["Hand" + s], new["Hand" + s] - new["Elbow" + s]
-        axis = axis / np.linalg.norm(axis)
-        side = np.array([0, 0, 1.])
-        mine = hand & (np.sign(gp[gt].mean(1)[:, 0]) == np.sign(at[0]))
-        along, turn, reach, _ = around(thick(gp, gt[mine]), at, axis, side)
-        # The narrowest place of its own wrist.
-        steps = np.arange(-.016, .034, .004) * k
-        wide = [ringed(turn[i], reach[i]).mean() if (i := abs(along - x) < .004 * k).sum() > 40 else 9 for x in steps]
-        cut = steps[int(np.argmin(wide))]
-        c, *_ = around(gp[gt].mean(1), at, axis, side)
-        kind[mine & (c < cut)] = 1
-        left = mine & (c >= cut)
-        along, turn, reach, _ = around(thick(gp, gt[left]), at, axis, side)
-        # Every way round, how far up the hand still goes. The arm ends where it is whole.
-        whole = np.array([along[abs((turn - a + 180) % 360 - 180) < 10].min(initial=9) for a in range(0, 360, 15)])
-        end = np.percentile(whole, 90) + .010 * k
-        # What lies wholly under the arm is not needed, and might show.
-        last = np.stack([around(gp[gt][:, i], at, axis, side)[0] for i in range(3)], 1).max(1)
-        kind[mine & (last < end - .004 * k)] = 1
-        i = abs(along - end) < .005 * k
-        goal = ndimage.gaussian_filter1d(ringed(turn[i], reach[i], many=36, part=96), .8, mode="wrap") + .0010 * k
-        along, turn, reach, out = around(skin.p, at, axis, side)
-        limb = (skin.arm > .5) & (np.sign(skin.p[:, 0]) == np.sign(at[0])) & (along > -.2 * k)
-        # The anatomy's own thumb begins a little further up: its wrist is drawn out until that lies past the end.
-        far = np.maximum(along - end + .07 * k, 0) * .67 * limb
-        skin.p = skin.p + np.outer(far, axis)
-        along = along + far
-        first = len(skin.p)
-        skin.slice(np.where(limb, np.where(abs(along - end) < 1e-6, 1e-6, along - end), -1))
-        along, turn, reach, out = around(skin.p, at, axis, side)
-        limb = (skin.arm > .5) & (np.sign(skin.p[:, 0]) == np.sign(at[0])) & (along > -.2 * k)
-        rim = np.arange(len(skin.p)) >= first
-        own = ndimage.gaussian_filter1d(ringed(turn[rim], reach[rim], many=36, top=False), 1.0, mode="wrap")
-        shift = (read(goal, turn) - read(own, turn)) * smooth(end - .085 * k, end, along) * limb
-        shift = np.where(rim, read(goal, turn) - reach, shift)
-        skin.p = skin.p + out / np.maximum(reach, 1e-6)[:, None] * shift[:, None]
-        # Lit as the hand is where they meet.
-        verts = np.unique(gt[left])
-        verts = verts[abs(around(gp[verts], at, axis, side)[0] - end) < .02 * k]
-        near = cKDTree(gp[verts]).query(skin.p[limb], k=5)[1]
-        skin.ends[s] = end
-        skin.lit[limb], skin.like[limb] = way[verts][near].mean(1), smooth(end - .030 * k, end - .002 * k, along[limb])
-
-
 class Skin:
     """The anatomy as it is worked on: places, where they are on the paintings, how much is arm, weights by its own bones and
     by the figure's, triangles, and the corners of its flat picture."""
@@ -223,12 +175,12 @@ class Skin:
     def __init__(self, fit, p, w):
         a = fit.A
         self.p, self.painted, self.arm, self.own, self.w = p, fit.p, a.arm, a.w, w
-        self.lit, self.like, self.ends = np.zeros_like(p), np.zeros(len(p)), {}
+        self.like, self.ends = np.zeros(len(p)), {}
         self.tris, self.corner, self.uvs = a.tris, a.corner, a.uvs
 
     def grown(self, ends):
         skin, flat = ends
-        for name in ("p", "painted", "arm", "own", "w", "lit", "like"):
+        for name in ("p", "painted", "arm", "own", "w", "like"):
             v = getattr(self, name)
             if len(v) <= skin[0].max(initial=-1) or len(v) == self.many:
                 setattr(self, name, under_neck.joined(v, skin))
@@ -295,7 +247,10 @@ def make(cache, body):
 def assemble(body, fit, new):
     k, P, an = fit.k, fit.paint, fit.A
     guv, gt, gp, kind, hand = parts(body)
+    _, joints, weights, _, bones, _ = pm.load(A / (body + "_gear.glb"))
     names = an.names + ["Roll%d%s" % (i, s) for s in "LR" for i in (1, 2)]
+    names += [b for b in bones if b.startswith(("Index", "Middle", "Ring", "Little", "Thumb"))]
+    gw = np.stack([(weights * (joints == bones.index(b))).sum(1) for b in names], 1)
     gone = cv2.imread(str(A / "faces" / (body + "_gear_cut.png")), 0)
     ij = (guv[gt].mean(1) * WIDE).astype(int).clip(0, WIDE - 1)
     there = gone[ij[:, 1], ij[:, 0]] < 128
@@ -310,7 +265,7 @@ def assemble(body, fit, new):
     S, E, W = fit.to
     w = forearms(an.w, names, np.where(fit.along < 1, (fit.along - 1) * np.linalg.norm(E - S) / np.linalg.norm(W - E), fit.along - 1))
     skin = Skin(fit, p, w)
-    wrists(skin, new, gp, gt, kind, hand, k)
+    palms = under_hands.hands(skin, new, (gp, gt, guv, gw), hand, around, k)
     heads = under_neck.Heads(body, low, x, z, k)
     skin.many = len(skin.p)
     p, tris, corner, w, rings, seam, line, ends = under_neck.join(skin.p, skin.tris, skin.corner, len(skin.uvs), skin.w, names.index("Head"), names.index("Chest"), skin.arm, heads, float(fit.up(P.at["pit"])), k)
@@ -341,7 +296,13 @@ def assemble(body, fit, new):
     # All of it as one: places, where they are on the paintings, triangles, corners of the picture, weights, what it is.
     V, S, T, C, U, W, L = [p, ring_p], [painted, ring_s], [tris[show], ring_t], [corner[show], ring_c + len(sheet)], [sheet, ring_uv], [w, ring_w], [np.zeros(show.sum(), int), np.zeros(len(ring_t), int)]
     at, first = n + len(ring_p), len(sheet) + len(ring_uv)
-    skin_w = np.c_[own, np.zeros((n, 4))]
+    palm = [np.zeros(len(t), bool) for t in T]
+    for q in palms:
+        V.append(q["p"]), S.append(q["painted"]), T.append(np.where(q["t"] < q["base"], q["t"], q["t"] - q["base"] + at)), C.append(q["c"] + first)
+        U.append(q["flat"]), W.append(q["w"]), L.append(np.zeros(len(q["t"]), int)), palm.append(q["palm"])
+        at, first = at + len(q["p"]), first + len(q["flat"])
+    many = at
+    skin_w = np.c_[own, np.zeros((n, len(names) - own.shape[1]))]
     for s in "LR":                          # No cloth hangs on an arm.
         for b in ("Arm", "Elbow", "Hand"):
             skin_w[:, names.index(b + s)] = 0
@@ -352,7 +313,9 @@ def assemble(body, fit, new):
         W.append(under_cloth.held(q, painted[used], skin_w[used], t)), L.append(np.full(len(t), layer))
         at, first = at + len(q), first + len(flat)
     p, spots, tris, corner, uvs, w, layer = [np.concatenate(v) for v in (V, S, T, C, U, W, L)]
-    arm = np.r_[arm, np.zeros(len(p) - n)]
+    palm = np.r_[np.concatenate(palm), np.zeros(len(tris) - sum(map(len, palm)), bool)]
+    like = np.r_[skin.like, np.zeros(len(ring_p)), np.ones(many - n - len(ring_p)), np.zeros(len(p) - many)]
+    arm = np.r_[arm, np.zeros(len(ring_p)), np.ones(many - n - len(ring_p)), np.zeros(len(p) - many)]
     # Which garments cover each triangle: near an edge two do, and it shows when either is off.
     cloth = (kind > 0) & there
     trees = [cKDTree(thick(gp, gt[cloth & (kind == g)], 10)) if (cloth & (kind == g)).any() else cKDTree([[0, 99, 0]]) for g in (1, 2, 3)]
@@ -378,7 +341,6 @@ def assemble(body, fit, new):
             normal += normals(p, tris[layer == g])
             drawn += normals(spots, tris[layer == g])
     normal /= np.maximum(np.linalg.norm(normal, axis=1), 1e-9)[:, None]
-    normal[:n] += (skin.lit - normal[:n]) * skin.like[:, None]
     # Round the cut the triangles are slivers, and light on them would be streaks.
     seen = p - np.outer(w[:, names.index("Head")] * heads.low_by * (arm < .5), [0, 1, 0])
     neck = np.nonzero((near_line(seen, heads, line)[1] > .01) & (arm < .3) & np.isin(np.arange(len(p)), tris[layer == 0]))[0]
@@ -391,19 +353,19 @@ def assemble(body, fit, new):
     a_, b_ = seam["row"]
     normal[n + a_:n + b_] = seam["lit"]
     own_tones = tones(body, heads, line, seam["reach"])
-    paint(body, fit, tailor, heads, line, own_tones, skin.ends, seen, spots, drawn, tris, uv, layer, arm, new)
+    paint(body, fit, tailor, heads, line, own_tones, skin.ends, seen, spots, drawn, tris, uv, layer, arm, new, palm, uvs[corner])
     flag = np.repeat(np.stack([bits / 8, np.where(layer == 3, 0, layer) / 4], 1), 3, 0)
     # For the shader to give it the colour of the one face that is worn: which way round, and how much. And the sheen of the
     # hands, near them.
     turn, share = near_line(seen, heads, line)
     share = share * (arm < .3) * np.isin(np.arange(len(p)), tris[layer == 0])
-    around_ = np.stack([.5 + .5 * np.sin(np.radians(turn)), .5 + .5 * np.cos(np.radians(turn)), share, np.r_[skin.like, np.zeros(len(p) - n)]], 1)
+    around_ = np.stack([.5 + .5 * np.sin(np.radians(turn)), .5 + .5 * np.cos(np.radians(turn)), share, like], 1)
     write(OUT / (body + ".glb"), p, tris, uv, normal, w, names, {b: new[b] for b in names}, flag, around_)
     OUT.mkdir(exist_ok=True)
     r = lambda v: np.round(v, 4).tolist()
     (OUT / (body + ".json")).write_text(json.dumps({"x": r(seam["x"]), "z": r(seam["z"]), "size": r(k), "line": r(seam["line"]), "reach": r(seam["reach"]), "hold": r(seam["hold"]), "normal": r(seam["normal"].ravel()), "tones": [r(q[::3].ravel()) for q in beside(own_tones, np.array(SKIN[body]))], "meets": [r(q[::3].ravel()) for q in own_tones]}, separators=(",", ":")) + "\n")
     marks = np.zeros((WIDE, WIDE), np.uint8)
-    marks[ij[:, 1], ij[:, 0]] = kind * 60
+    marks[ij[:, 1], ij[:, 0]] = np.where(hand, 1, kind) * 60          # The bare body has these hands itself.
     # A dot a little wide of its mark still counts.
     marks = np.where(marks > 0, marks, cv2.dilate(marks, np.ones((3, 3), np.uint8)))
     cv2.imwrite(str(A / (body + "_gear_parts.png")), marks, [cv2.IMWRITE_PNG_COMPRESSION, 9])
@@ -626,7 +588,7 @@ def near_line(p, heads, line):
     return turn, smooth(-.085 * k, -.004 * k, p[:, 1] - y) * smooth(.17 * k, .10 * k, far)
 
 
-def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris, uv, layer, arm, rest):
+def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris, uv, layer, arm, rest, palm, own_uv):
     """The paintings laid on from the front and the back, and from the side where those only graze: skin in the figure's own
     colour and linen as it is."""
     P, k = fit.paint, fit.k
@@ -634,12 +596,13 @@ def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris
     pm.SIZE = SIZE
     flat = uv.reshape(-1, 2) * [1, -1] + [0, 1]
     lay = np.repeat(layer, 3)
-    values = np.column_stack([p[tris].reshape(-1, 3), spots[tris].reshape(-1, 3), drawn[tris].reshape(-1, 3), lay, arm[tris].reshape(-1), np.ones(3 * t)])
+    values = np.column_stack([p[tris].reshape(-1, 3), spots[tris].reshape(-1, 3), drawn[tris].reshape(-1, 3), lay, arm[tris].reshape(-1), np.repeat(palm, 3), own_uv.reshape(-1, 2), np.ones(3 * t)])
     m = pm.spread(flat, np.arange(3 * t).reshape(-1, 3), values)
     on = m[..., -1] > 0
     near = ndimage.distance_transform_edt(~on, return_distances=False, return_indices=True)
     m = m[near[0], near[1]].astype(np.float32)
     here, at, way, lay, arm = m[..., :3], m[..., 3:6], m[..., 6:9], np.round(m[..., 9]), m[..., 10]
+    palm = m[..., 11] > .5
     way = way / np.maximum(np.linalg.norm(way, axis=-1, keepdims=True), 1e-6)
     tone = np.array(SKIN[body]) * 255
     front = smooth(-.30, .30, -way[..., 2] + .35 * np.maximum(way[..., 1], 0))[..., None]
@@ -699,6 +662,7 @@ def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris
     guv, gt, _gp, _kind, held = parts(body)
     im = cv2.imread(str(A / (body + "_gear_color.jpg")))[..., ::-1]
     u, c = guv[gt[held]].mean(1), _gp[gt[held]].mean(1)
+    theirs = cv2.remap(im, (m[..., 12] * im.shape[1] - .5).astype(np.float32), (m[..., 13] * im.shape[0] - .5).astype(np.float32), cv2.INTER_LINEAR).astype(np.float32)
     dots = im[(u[:, 1] * im.shape[0]).astype(int) % im.shape[0], (u[:, 0] * im.shape[1]).astype(int) % im.shape[1]].astype(float)
     for s in "LR":
         a, b = rest["Elbow" + s], rest["Hand" + s]
@@ -715,9 +679,13 @@ def paint(body, fit, tailor, heads, line, own_tones, ends, p, spots, drawn, tris
         want = np.stack([read(v, turn_) for v in ring], -1).reshape(here.shape)
         side = np.sign(here[..., 0]) == np.sign(b[0])
         down = (smooth(.60, .985, far) * side * (arm > .5) * (lay == 0))[..., None]
-        close = (down[..., 0] > .6) & on
+        close = (down[..., 0] > .6) & on & ~palm
         own = np.median(skin[close], 0) if close.any() else tone
         skin = skin * (1 - down) + (skin / own * .35 + .65) * want * down
+        # The hand itself is as the figure's.
+        past = (d @ axis / np.linalg.norm(axis) - np.linalg.norm(axis) - ends[s]) * side * palm
+        share = (smooth(.001 * k, .016 * k, past) * palm * side)[..., None]
+        skin = skin * (1 - share) + theirs * share
     # Trousers are kept in grey, half as light as they are, and dyed in the game.
     r = np.random.default_rng(3)
     noise = lambda s: (lambda a: a / a.std())(ndimage.gaussian_filter(r.normal(0, 1, (SIZE, SIZE)), s, mode="wrap"))

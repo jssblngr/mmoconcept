@@ -91,7 +91,7 @@ static func shown(body: String,whole: ArrayMesh,off: int,hose: bool) -> ArrayMes
 			left.append(index[i])
 			left.append(index[i+1])
 			left.append(index[i+2])
-	arrays[Mesh.ARRAY_INDEX] = left
+	arrays[Mesh.ARRAY_INDEX] = left if left else PackedInt32Array([0,0,0])
 	var out := rebuilt(whole,arrays)
 	_cut[key] = weakref(out)
 	return out
@@ -228,7 +228,8 @@ static func part(marks: String,name: String,whole: ArrayMesh,off: int,stays: Cal
 			left.append(index[i])
 			left.append(index[i+1])
 			left.append(index[i+2])
-	arrays[Mesh.ARRAY_INDEX] = left
+	# With everything off nothing is left, and a surface needs a triangle, if only of no size.
+	arrays[Mesh.ARRAY_INDEX] = left if left else PackedInt32Array([0,0,0])
 	var out := rebuilt(whole,arrays)
 	_cut[key] = weakref(out)
 	return out
