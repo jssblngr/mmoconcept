@@ -209,6 +209,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - What is on a head brings its own `Garment.fit`. New faces rest up to 5 cm off the figure's own head bone: use `heads()`.
 - Hands hang beside hips. Say `arm=0` for what is on the trunk or a leg there.
 - **Under a cloak** the tool now sees to four things by itself, for every garment: nothing is drawn above the cloak's collar, left-over scraps aren't either, no place draws in much further than the one beside it, and what lies under a piece goes in with it. Look all the same: at the throat, in the opening in front, and at the belt from behind.
+- **Judge pale cloth at noon in the game,** beside a healer, and not on the grey boards. The first fine shirt was a safe cream there and white in the sun. `tests/worn.gd` now wants undyed cloth and dyes below 0.60 (`light` in about.json); the shirt has 0.49.
 - **Build shape and picture together** when a set was made on another machine (no `--shape`). The layout may come out differently, and then the picture sits wrong.
 
 ### Leather

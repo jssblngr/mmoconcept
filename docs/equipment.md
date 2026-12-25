@@ -89,7 +89,7 @@
 ## Clothes
 
 - **Every garment is made undyed,** in cream wool or linen, and takes any of [the five dyes](clothing.md#proposed-clothing-and-dyes) and their mixes.
-- **White stays the healers'.** Undyed cloth is a good deal darker than theirs. A test fails if any garment or dye comes too near it.
+- **White stays the healers'.** Undyed cloth is beige beside theirs, looked at in the village at noon, where pale cloth bleaches. A test fails if any garment or dye comes too near it.
 - **Dyeing in play isn't built.** In the trunk (below) each garment is there undyed, in madder and in woad.
 - **Added by me:** the quilted coat, which goes under metal and is worn by itself too. The felt hat. The ankle wraps. Two shields. *Left out:* aprons, sandals, belts and sashes, which nobody would see from where this game is played.
 
@@ -117,7 +117,10 @@
 
 - **A way to make a garment once and fit it to all fourteen bodies,** with its colours from a painted sheet.
 - **The fine shirt,** the worked example for all the rest.
-- **Leather, mail and the frontier's plate,** fourteen pieces in all, looked at on everybody, at a run and in cloaks: [how they look and what is wrong with them](clothing.md#leather).
+- **Leather, mail, the frontier's plate and the Requited's with its sun tabard,** eighteen pieces in all, looked at on everybody standing, and on some of them at a run and in cloaks: [how they look and what is wrong with them](clothing.md#leather).
+
+![Leather, mail, plate and the Requited's on a Human, a Dwarf, a Minou and a Frosk](art/clothing/armour.jpg)
+
 - **The rules:** who can wear boots, hats and skirts. A place for gloves, saved and shown to others.
 - **Pictures** in the bag and on the character page for everything on the list that is worn.
 - **A trunk to try things on.** **U** in solo play, then choose on the character page. Nothing in it is yours or is saved.
@@ -128,8 +131,8 @@
 | --- | --- | --- |
 | Leather, *done and joined* | `claude/equip-leather` | Jerkin, leggings, gloves, boots |
 | Mail, *done and joined* | `claude/equip-mail` | Hauberk, leggings, gloves, boots, coif |
-| Plate, *done and joined;* the Requited's being made | `claude/equip-plate` | Harness, leg plates, gauntlets, sabatons, helm. Then the Requited's, with the tabard |
-| Clothes | `claude/equip-clothes` | Both skirts, the quilted coat, felt hat, ankle wraps |
+| Plate and the Requited's, *done and joined* | `claude/equip-plate` | Harness, leg plates, gauntlets, sabatons, helm. Then the Requited's, with the tabard |
+| Clothes, *being made* | `claude/equip-clothes` | Both skirts, the quilted coat, felt hat, ankle wraps |
 
 They start from this branch, and I join them back here. Nothing goes to `main` without the creator's word.
 

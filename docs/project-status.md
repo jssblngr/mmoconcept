@@ -4,7 +4,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## On a branch · Bodies, clothes and equipment · 25 December
 
-**Not on `main`.** `claude/body-cleanup`, built on 0.77.0. All fourteen bodies can show the clothes they wear, and have a whole body under them. **Shift+G** or the character page changes between that and the painted outfit. Tested on Linux, not on a Mac. [Pictures, costs, a playtest route and what is still to decide](clothing.md) · [The plan for clothing, armour and rare things](equipment.md).
+**Not on `main`.** `claude/body-cleanup`, built on 0.77.0. All fourteen bodies can show the clothes they wear, and have a whole body under them. **Shift+G** or the character page changes between that and the painted outfit. Tested on Linux, not on a Mac. [Pictures, costs, a playtest route and what is still to decide](clothing.md) · [The plan for clothing, armour and rare things](equipment.md). Since then a button-down shirt, leather, mail, plate and the Requited's with the sun tabard can be tried on in solo play with **U**. They are looks only, and nobody can come by them yet. Skirts, a quilted coat, a hat and ankle wraps are being made. [Every piece of equipment, for the creator to place](crafting/equipment-list.md).
 
 ## 0.77 · Danger · 25 December
 

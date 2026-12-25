@@ -11,7 +11,7 @@ const Worn = preload("res://worn.gd")
 const Guise = preload("res://guise.gd")
 const Vellum = preload("res://vellum.gd")
 const MOST := 9000           # triangles in one garment
-const BRIGHT := .80          # A healer's linen is about .95. Nothing else may come near it.
+const BRIGHT := .60          # A healer's linen is about .95. Noon makes .63 look just as white (25 December), and .49 plainly isn't.
 var failures := 0
 var checks := 0
 
