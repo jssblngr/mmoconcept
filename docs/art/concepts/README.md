@@ -57,4 +57,6 @@ For camera, interface and healing behaviour follow the [art direction](../../art
 
 These are AI-generated concept paintings made with the creator's direction and visual references for this project. They describe goals for future work. The [project status](../../project-status.md) records what runs in Godot. Keep the originals here outside the game import tree.
 
+Sheets can now be edited, a cape taken off or an outfit changed, with the figure staying in place: [Pictures from Nano Banana](../../nano-banana.md).
+
 Superseded studies are retained for comparison only. The first Thoom pass ([female](archive/thoom-female-1.png), [male](archive/thoom-male-1.png)) flattened the snout. The next ([female](archive/thoom-female-2.png), [male](archive/thoom-male-2.png)) exaggerated the dome. The [first orchard pass](archive/orchard-1.png) lost the sailor's distinctive profile at play distance.

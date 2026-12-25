@@ -1,0 +1,24 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "1K",
+ "references": [
+  {
+   "file": "docs/art/concepts/characters/dwarf-female.png",
+   "sha256": "1ef2e6e2d8b8f5c093e34a7a781ca3cecb7915901e5626c70eb311c985065848"
+  },
+  {
+   "file": "docs/art/concepts/scenes/tidal-gate.png",
+   "sha256": "3809bb0a6a3273a5b16bd138929d345fac72fd9b2e2f5f6bf846a24db8b3ab48"
+  }
+ ],
+ "prompt": "Paint one new concept illustration for a cosy cooperative fantasy adventure game.\n\nThe first reference image is a character sheet showing the front and back of ONE dwarf woman. Paint that same woman once, keeping her exact face, hair, build, proportions and clothing. The second reference image shows the world: match its painterly style, warm late-afternoon light, wet stone, moss, purple coastal flowers and aged brass and verdigris metalwork. Do not copy its composition or its other characters.\n\nScene: at low tide on a rocky cove, she kneels on one knee beside a barnacled brass tide marker set into wet flagstones, brushing sand from it with one hand. A thin line of turquoise light has just woken in the groove under her fingers and lights her face from below. She looks up, surprised and delighted, as if about to call to a friend. Behind her, tide pools, a small beached rowing boat and mossy cliffs.\n\nCamera: elevated three-quarter view, about 35 degrees above her, her whole body visible and large in the frame, clear space around her.\n\nNo text, no lettering, no user interface, no health bars, no border, no other people.",
+ "sha256": "785658846432a176713ddfe7a13c5e7e4e5e1f01249e3281abaaac211bc224cc",
+ "tokens": {
+  "input": 2491,
+  "output": 1120,
+  "thought": 607
+ }
+}
