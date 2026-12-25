@@ -673,12 +673,28 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 
 **Decided, 24 December.** What keeps everybody from the monastery finds you *by your warmth*. A healer needn't let their ember go dark, "they just can't be holding it for very long or it'll attract 'them'". The one light that doesn't draw them is a cold one: the scholars' blue glow.
 
+**Decided, 25 December: where they come from.** The creator:
+
+> "These enemies come from the blackspruce, deep in the woods, but originate from beneath the small mountains/ridges in the far east of the Blackspruce. Several passes open up to that eastern part of the blackspruce where these entities reside."
+>
+> "They come from deep in the earth as an expression of a corruption deep in the earth. Deep and dark, where the sun doesn't dare shine, the pure expression of earth energy has twisted and corrupted things there, and an entity is born of this corruption, who becomes a leader of these entities. He creates more in his own image, which are driven only by the corrupted earth values: strength, large bodies, anger, etc."
+
+- They are what the soldiers of Fort Rostock are fighting.
+- The ridges are low. They aren't on the painted map; the game's own map has a grey, mountainous patch about there, which can be revised later.
+- Pictures of them, of the leader and of the region are being made in a session of their own, on `claude/lore-deep`. At least three kinds to choose from. Nothing about their looks is decided yet.
+
+**Proposals to go with it**
+- *The Earth lends, and takes back in his time. What went wrong down there only takes, and keeps.* So besides strength, size and anger: weight, pressure, burying, hoarding, roots that grip, turning to stone, growth that doesn't stop, and a grudge where the Earth has patience.
+- *The leader makes them out of the bodies the Earth was never given back.* The knights refuse the Earth's shrine. Their lights drift east because their bodies went east. Nobody in the game says this.
+- *They hate what is warm because it is only lent,* and somebody is still enjoying it. That joins the warmth, which was decided first, to the anger.
+- *They are a dark mirror of the Earth's shrine:* the same clay, stone and root. Somebody who knows the old man with the tree should feel it before they understand it.
+
 **They're in the game already, and nobody noticed.** *(Proposals from here on.)* These lines are older than the idea:
 - Tam, on the watchtower: "Something at night that only leans. It leans for about an hour. Then it goes home."
 - Greta, who mends the fort's walls: "They lean on the walls, we send another trunk. I'd like to know what's that heavy."
 - Brannoch: "The crews in the Blackspruce stopped coming back for supper." Supper means a fire.
 
-They lean on Fort Rostock because it's the only warm thing in the forest. They aren't angry, and they aren't hunting. *They're cold.* They would like to be nearer, and they are very heavy.
+They lean on Fort Rostock because it's the only warm thing in the forest, and they are very heavy. *(An earlier proposal said they weren't angry, only cold. The creator's words of 25 December replace it. From inside the wall, the two would look the same for a long time.)*
 
 **How it might play**
 - *Warmth gathers while you hold it and fades when you put it away.* A torch gathers steadily, a campfire quickly, an ember while it's in the hand. The blue glow gathers none.
@@ -687,7 +703,7 @@ They lean on Fort Rostock because it's the only warm thing in the forest. They a
 - *The monks and the lost knights are safe from them,* since they have no warmth left. A wisp that shies away from nothing at all is a warning.
 - *A company needs all three:* somebody to fight, somebody to heal in short breaths, and somebody whom the Moon has taught to be a light.
 
-**Never named.** People say "them", or stop talking. No picture, no name over a head, no entry anywhere. At the fort there are rules that nobody explains: no fires on the east wall, and no singing after dark. The Requited sing.
+**Never named.** People say "them", or stop talking. No name over a head, no entry anywhere, and no picture that a player gets to see outside the forest. At the fort there are rules that nobody explains: no fires on the east wall, and no singing after dark. The Requited sing.
 
 **What others say**
 - A soldier at the fort: "They go in singing. We count them. We've stopped telling them the number."
