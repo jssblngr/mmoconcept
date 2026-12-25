@@ -198,7 +198,7 @@ def swung(body, rows, held, cloud, cloud_w, gap, soft=.004, rounds=40, hard=200.
     stand = np.array([4. if s.startswith("stand") else 1. for s in labels])
     much = np.broadcast_to(stand, (R * C, len(at))).copy()
     first = held[:, [W.NAMES.index(b) for b in HOLD]]
-    first = first / first.sum(1, keepdims=True)
+    first = first / np.maximum(first.sum(1, keepdims=True), 1e-6)
     # To begin with it goes with the leg it is nearest to, and is let go from there as far as nothing comes through.
     new = W.stand(body)[4]
     x_, y_ = (rows[..., 0] - mid[0]).ravel(), rows[..., 1].ravel()
