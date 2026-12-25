@@ -1,6 +1,12 @@
-# The Clearing · POC 0.68.1
+# The Clearing · POC 0.69.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.69 · After dark · 25 December
+
+**On `main` since 25 December.** The creator leaves it to the lore session to merge what it has read and tested. Built and tested on Linux, not yet tried on a Mac. Version `0.69.0`, protocol 59, archive 19, tile check `b135a052c048` as before. **Host and players update together.** Once 0.69 has saved a traveller, older versions can’t open them.
+
+What it is, the pictures and the Mac playtest route are on the [spoiler page](teachers.md#a-light-of-their-own), and no page a player reads says more than that not every light is a torch. [Checks](playtesting.md)
 
 ## 0.68.1 · Only sand · 25 December
 

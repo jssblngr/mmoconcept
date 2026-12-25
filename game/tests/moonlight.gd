@@ -1127,6 +1127,26 @@ func solo_own(scene):
 	scene.fight.events.clear()
 	bar.number(6,false)
 	check(not book.moon.on and scene.fight.events.is_empty(),"solo: and the key says nothing (%s)" % [scene.fight.events])
+	# Shift+F3 lends it for a try, in solo play alone, and leaves the save as it was.
+	var before: String = JSON.stringify(book.record().lessons)
+	scene.lend_light()
+	run_.call(.2)
+	check(bar.shown("still") and scene.hud.lender,"solo: lent, it is on the sixth key")
+	bar.number(6,false)
+	run_.call(.2)
+	check(book.moon.on and Moonlight.own_reach(book)==Moonlight.OWN.reach and Moonlight.cost(book)==Moonlight.OWN.costs,"solo: and shines as with ten lessons")
+	scene.lend_light()
+	run_.call(.2)
+	check(not Moonlight.lent and not book.moon.on and not bar.shown("still") and not scene.hud.lender,"solo: given back, it is gone")
+	check(JSON.stringify(book.record().lessons)==before,"solo: and no lesson with it")
+	scene.net = Node.new()
+	scene.lend_light()
+	check(not Moonlight.lent,"never online")
+	scene.net.free()
+	scene.net = null
+	book.moon.cold = 0.0
+	p.cold = false
+	p.spirit = p.spirit_max
 	book.absorb(Training.threshold(10)-book.lessons[skill])
 	run_.call(.2)
 	check(bar.shown("still") and scene.hud.lender and Abilities.listed(scene,"deeds").has("still"),"solo: with ten it is on the sixth key")

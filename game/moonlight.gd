@@ -129,8 +129,12 @@ static func shown(book,climbing:=0.0) -> Array:
 # Spirit hardly comes back, whatever they have learned about that. The cold is
 # never added up, only begun again, and it only passes while they are here.
 
+# lent: for a try in solo play, without the lessons (coast.gd lend_light). Never
+# saved, and never set where a server runs.
+static var lent := false
+
 static func owns(book) -> bool:
-	return ranks(book)>=OWN.from
+	return lent or ranks(book)>=OWN.from
 
 static func cost(book) -> float:
 	return OWN.costs-Training.mellow(RANK.saves,RANK.saves_limit,ranks(book)-OWN.from)

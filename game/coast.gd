@@ -695,7 +695,11 @@ func _unhandled_input(event):
 			KEY_F:
 				if not event.is_command_or_control_pressed():
 					toggle_torch(event.shift_pressed)
-			KEY_F3: set_readout(not debug)
+			KEY_F3:
+				if event.shift_pressed:
+					lend_light()
+				else:
+					set_readout(not debug)
 			KEY_F4: survey(not surveying)
 			KEY_H:
 				if not net and hero.hood_cloth:
@@ -1279,6 +1283,17 @@ func set_glass(state: Array):
 func tide():
 	if steps%World.LOOK_ROUND==0:
 		lagoon.look(motion.map,clock.hour,clock.moon)
+
+# Development, solo only: Shift+F3 lends them what ten lessons on the hill would
+# bring, until it is pressed again or the game is closed. SPOILERS: moonlight.gd.
+func lend_light():
+	if net:
+		return
+	if Moonlight.lent:
+		Moonlight.put_out(book)
+	Moonlight.lent = not Moonlight.lent
+	refresh()
+	fight.log_event("Lent until you quit. Shift+F3 gives it back." if Moonlight.lent else "Given back.")
 
 # Development, solo only: F10 leaves a helper standing where you are, or
 # moves them there; F10 beside them sends them away. They press whatever
