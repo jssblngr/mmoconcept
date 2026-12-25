@@ -388,8 +388,8 @@ func fight(line: Line,dt: float):
 			line.word = MISSED
 			lull(line)
 		if line.strain>=line.limit-.0001:
-			teach(line,tuning.skill.lost*line.done/line.needs)
 			lose(line,parted(line))
+			teach(hand,fish.spec,tuning.skill.lost*line.done/line.needs)
 			return
 	# Nearer with every pull answered, and off to one side while it pulls.
 	var goal: Vector2 = line.from.lerp(line.to,float(line.done)/line.needs)
@@ -414,10 +414,9 @@ func parted(line: Line) -> String:
 	return "The line parts. The %s is gone." % spec.title
 
 # What a fish has to teach, or this much of it.
-func teach(line: Line,share:=1.0):
-	var hand = line.hand
+func teach(hand,spec: Dictionary,share:=1.0):
 	var before: int = hand.book.craft(Angling.CRAFT)
-	var points := roundi(Angling.lesson(line.fish.spec,Angling.skill(before,tuning),tuning)*share)
+	var points := roundi(Angling.lesson(spec,Angling.skill(before,tuning),tuning)*share)
 	if points<=0:
 		return
 	hand.learn(Angling.CRAFT,points)
@@ -443,7 +442,7 @@ func land(line: Line):
 		hand.tell("landed",{"who":hand.who,"fish":fish.spec.title})
 	else:
 		hand.say("%s. %s" % [named(fish).left(1).to_upper()+named(fish).substr(1),weight(fish)])
-	teach(line)
+	teach(hand,fish.spec)
 
 static func named(fish) -> String:
 	return ("an " if fish.spec.title.left(1) in ["a","e","i","o","u"] else "a ")+fish.spec.title

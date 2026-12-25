@@ -4,6 +4,15 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.84 · The one that got away · 25 December 2026
+
+![A pollock too strong for the line, the ash rod, and Tarn's answer](art/making/fishing_skill.jpg)
+
+- **Some fish are too strong for you.** You will know as soon as you hook one. Your line reddens with every pull, and the big ones break it.
+- **You get better by fishing.** Even a lost fish teaches you a little. Small fish come in quicker as you improve. Ask Tarn how your fishing is going.
+- **Tarn has a better rod for sale.** It holds out a little longer than the one they lend.
+- **Host and players update together.** Travelers are kept. Once 0.84 has saved a traveler, older versions can’t open them.
+
 ## 0.83 · A short sword · 25 December 2026
 
 ![Linnet in Pebblewick asks a hundred, Petra at Fort Rostock forty](art/weapons/shops.jpg)

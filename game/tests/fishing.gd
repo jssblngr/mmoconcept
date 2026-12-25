@@ -2,7 +2,8 @@
 # old one, skill and rods, what is sent, and simulated anglers against every kind.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/fishing.gd
 # Name parts to run only those: -- place loan bite pulls hands old skill reach kept wire solo measure evening
-# evening is not run unless named: minutes=60 of fishing by somebody new, and what comes of it.
+# bands and evening are not run unless named. bands: how often a pollock is landed by
+# people below it, with both rods. evening: minutes=60 of fishing by somebody new, and what comes of it.
 # measure takes kinds=, styles=, delays= and seeds=, and prints a table.
 extends SceneTree
 
@@ -44,8 +45,8 @@ func run():
 			given[arg.get_slice("=",0)] = arg.get_slice("=",1)
 		else:
 			wanted.append(arg)
-	for part in ["place","loan","bite","pulls","hands","old","skill","reach","kept","wire","solo","measure","evening"]:
-		if wanted.is_empty() and part!="evening" or part in wanted:
+	for part in ["place","loan","bite","pulls","hands","old","skill","reach","kept","wire","solo","measure","bands","evening"]:
+		if wanted.is_empty() and part not in ["bands","evening"] or part in wanted:
 			var start := Time.get_ticks_msec()
 			await call(part)
 			print("  ",part," ",Time.get_ticks_msec()-start," ms")
@@ -366,6 +367,7 @@ func skill():
 		p.book.visits = [Fishing.ROD]
 		var line: String = Services.answer(p.book,"quay",Angling.CRAFT,true).message
 		check((line.ends_with(tuning.tarn.rod) or able==0) and line not in said,"Tarn has something to say at %d, and mentions the rod: %s" % [able,line])
+		check(line.length()<=Content.SAID,"and it fits in the window (%d letters)" % line.length())
 		check(not line.contains("%") and not RegEx.create_from_string("[0-9]").search(line),"and never a number")
 		said.append(line)
 		p.book.visits.append("ash_rod")
@@ -674,3 +676,38 @@ func evening():
 			print("    %3d min  skill %.1f  landed %d  lost %d  %d glints  ready for %s" % [minute+1,able,who.landed,who.lost,earned,
 				", ".join(Angling.ladder().filter(func(s): return Angling.ready(s,able,Angling.spare(Angling.rod(p.book)))).map(func(s): return s.title))])
 	check(who.landed>int(given.minutes)*.8,"fish come steadily (%d)" % who.landed)
+
+# How often a pollock comes in, by how far it is above whoever has it on the line.
+func bands():
+	var level: float = spec_of("pollock").level
+	var rate := {}
+	print("    | Above them by | Rod | Angler | Landed | Seconds |")
+	for style in ["plain","newcomer"]:
+		for gap in [0,12,18,22,40]:
+			for rod in ["","ash_rod"]:
+				var bench := water("pollock",21)
+				var who := Anglers.new(style,"west_water",bench.work("west_water").at,5)
+				var p = angler(bench,"Ann",BEACH,who.mind,.05)
+				if rod:
+					p.book.visits.append(rod)
+				bench.run(1)
+				var fights := 10 if style=="plain" else 50
+				var landed := 0
+				var spent := 0.0
+				for i in fights:
+					# Just as good every time, whatever the last one taught.
+					p.book.crafts = {}
+					p.book.practise(Angling.CRAFT,taught(level-gap))
+					var line = hooked(bench,"Ann","west_water","pollock",BEACH+offing("west_water")) if i==0 else again(bench.work("west_water"),bench.work("west_water").lines.values()[0],"pollock")
+					var ticks := 0
+					while line.phase==Fishing.FIGHT and ticks<3600:
+						bench.step()
+						ticks += 1
+					landed += int(line.phase==Fishing.HOLDING)
+					spent += ticks*DT
+					bench.run(.1)
+				var share := 100.0*landed/fights
+				rate[[style,gap,rod]] = share
+				print("    | %d | %s | %s | %d%% | %.1f |" % [gap,rod if rod else "loan",style,roundi(share),spent/fights])
+	for style in ["plain","newcomer"]:
+		check(rate[[style,0,""]]>=85 and rate[[style,22,""]]==0 and rate[[style,22,"ash_rod"]]>=30 and rate[[style,40,"ash_rod"]]==0,"%s: an even fight is won, one out of reach takes the better rod, and one far off can't be won" % style)

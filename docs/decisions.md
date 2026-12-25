@@ -1463,7 +1463,26 @@ They are gone from today's files. The Git history still has them.
 - At the forge every hot blow helps, bars never crack, and only the slowest ways take longer.
 - A fish needs 4 to 7 right answers, and three misses lose it. Fish no longer run from footsteps or torches. Catches always go in the satchel.
 
-**Proposals, not built.** Fishing skill and gear that change how many pulls a fish makes and how long each stays open ([fishing](crafting/fishing.md#not-built-yet-skill-and-gear)). A Stardew-style meter for the fight instead, if left and right feels dull. Wood in the satchel.
+**Proposals, not built.** A Stardew-style meter for the fight instead, if left and right feels dull (it didn't, see below). Wood in the satchel.
+
+## 25 December · Fishing skill and a better rod
+
+*After the creator played the simpler fishing on a Mac.*
+
+**Creator direction.** "left/right felt good. hoping it scales well and curious how it works with fish you hook but can't catch". Then, of the proposal: "Build skill and rod".
+
+**What that settles.** Left and right stays. A fish above your skill wears the line at every pull, even when you answer it, and parts it if it is far too strong. There are no hidden dice. A better rod stands one more missed pull. A lost fish teaches a little. Big fish make more pulls, not quicker ones: in a simulation, arrows at 0.75 seconds let quick players land everything and ordinary ones 15%, so speed would test reflexes and the connection instead of the angler.
+
+**Chosen for the prototype, not yet by the creator** ([numbers](crafting/fishing.md#skill-and-a-better-rod)).
+- **Skill is told in words,** by Tarn and by a line when a new fish comes within reach.
+- **A beginner is ready for chub, mackerel and flounder.** Trout come after about a quarter of an hour of steady fishing, eels after 35 minutes, pollock after nearly two hours, and Old Arrears after many. *Bots, never stopping.*
+- **The ash rod costs 40 glints,** about ten minutes of a beginner's fishing. Tarn sells it only until woodworkers can make it.
+- **Tarn's loan is a willow rod now.** It was called ash, and the planned rod is the ash one.
+- **Skill is an experience total for each craft,** beside the ledger and never part of combat standing. Debt and untraining leave it alone. The other crafts can use the same place.
+
+**Open, for the creator.** Fishing pays about 260 glints in a newcomer's first hour, where hunting pays 10 to 37. It was 338 to 399 before skill ([measured](crafting/fishing.md#measured)). *Proposal:* Nib pays one glint for several small fish.
+
+**Later, in this order.** Bait and lures, then the ice fishers' traps.
 
 ## 25 December · The sea chest
 

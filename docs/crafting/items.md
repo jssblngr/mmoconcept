@@ -185,7 +185,7 @@ Nothing on this list replaces what came before. The dagger is still at the hip o
 - **Two weapons ready,** at the hip and on the back. A third in the satchel needs a quiet moment.
 - **One sea chest in one place,** moved by coach. No storage in every town.
 - **Rare parts can be sold,** and so can what is made from them.
-- **The hook ring** adds 1% to fishing skill, once there is such a thing.
+- **The hook ring** adds 1% to [fishing skill](fishing.md#skill-and-a-better-rod), which exists since 0.84. The ring isn’t built.
 - **Fort Rostock gets [an auction house](trade.md#the-auction-house)** at some point. That's a session of its own.
 
 Everything else on these pages is still a proposal: every number, name, recipe and habit.

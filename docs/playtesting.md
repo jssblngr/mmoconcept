@@ -2846,3 +2846,15 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **Looked at:** both shops, the page and each weapon from ready to struck, at 1280 × 720. **Changed after looking:** the seller's answer about the price can be on a second page, so it is also said to whoever can't pay. **Changed after testing:** Bram had it at first, and his window ran over (`tests/needs.gd`). Linnet has it now.
 
 **Needs the Mac.** Whether **1** again is found without being told, and whether the sword feels worth its price.
+
+## 0.84 · Fishing skill
+
+**Change.** Skill for fishing, fish too strong for whoever hooks them, and a rod to buy. [How it works](crafting/fishing.md#skill-and-a-better-rod).
+
+**`tests/fishing.gd` has more in it:** `skill` (every kind at every skill with both rods, Tarn's words, no digits in them), `reach` (fifteen fights by somebody who makes no mistake, just inside and just outside what can be held), and `kept` (the rod bought once and only from Tarn, the save, seven spoiled records, a save from 0.83, and that no client is told). `bands` and `evening` measure and are run by name. `tests/fishing_views.gd` takes pictures.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026,** joined with 0.83.0. The seven core suites, hands, content, wire and fishing on 0.83.0 before and on 0.84.0 after: 0 failures, but for two in `hands` before, because that copy had no `docs` folder. Also 0 failures after: chest, born, night, halfway, untraining, needs, named, weapons, kindling, satchel, training, folk, felling, forge, accounts, sharing, chunking and `select -- client`. `life.sh`, `fishing.sh`, `hands.sh`, `shared.sh` and `online.sh` passed.
+
+**Expectations changed on purpose.** Protocol 74, archive 27. The simulated anglers are given the skill each fish asks for, as they were made to test the pulls. No message has grown.
+
+**Needs the Mac.** Whether a fish that can't be held is a reason to come back or a nuisance, and whether skill comes at a pleasant pace.

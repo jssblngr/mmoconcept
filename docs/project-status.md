@@ -1,6 +1,23 @@
-# Thrice Owed · POC 0.83.0
+# Thrice Owed · POC 0.84.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.84 · Fishing skill, and a better rod · 25 December
+
+**Creator direction.** Of left and right: "felt good. hoping it scales well and curious how it works with fish you hook but can't catch". Of the proposal: "Build skill and rod".
+
+**On its branch, waiting for the creator's word to merge.** Built and tested on Linux, not tried on a Mac. Version `0.84.0`, protocol 74, archive 27, the land as it was. **Once 0.84 has saved a traveller, older versions can’t open them.**
+
+![A pollock too strong for the line, the ash rod, and Tarn's answer](art/making/fishing_skill.jpg)
+
+- **A fish above your skill wears the line at every pull.** One a little too strong takes a clean fight. One far too strong parts the line, and you are told so when you hook it.
+- **Fishing makes you better at fishing,** and a lost fish teaches a little. No numbers are shown. Tarn tells you how you are doing.
+- **Tarn sells an ash rod** for 40 glints that stands one more missed pull.
+- **[How it works and what was measured](crafting/fishing.md#skill-and-a-better-rod)** · [Choices](decisions.md#25-december--fishing-skill-and-a-better-rod) · [Checks](playtesting.md#084--fishing-skill)
+
+**For the creator to decide.** Fishing pays about 260 glints in a newcomer's first hour, and hunting 10 to 37. It paid more still before this. [Numbers and a proposal](crafting/fishing.md#measured).
+
+**[Mac playtest route, ten minutes, solo](crafting/fishing.md#mac-route).** Copy `clearing-v1.json` first if you want to go back to an older version.
 
 ## 0.83 · The short sword, and its price · 25 December
 
