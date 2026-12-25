@@ -15,6 +15,11 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **People you can't see no longer cost anything,** so the game needs less memory and the world has room to grow.
 - **Host and players update together.** Travelers are untouched.
 
+## 0.68.1 · Only sand · 25 December 2026
+
+- **The two old flat stones at Moonpool are gone.** They hadn’t done anything for a while. Ula has her own idea of where they went.
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.68 · Healers give of themselves · 25 December 2026
 
 ![A Healer out of Spirit goes on with their own Health, in red light, beside somebody mended in gold](art/healing/giving-day.jpg)

@@ -186,7 +186,7 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 - **Nobody is ever stranded.** Wading back to the south shore works at any hour, by day as well.
 - **They stay faint,** also under a full moon, and never stand out of the water. Whoever walks on them stands in it up to the ankles.
 - **No ice.** The lagoon didn’t freeze over in three winters that were worked out, so nobody walks round the secret in the cold months.
-- **The two old stones** still lie on the shore, 56 m apart, and do nothing. The well between them is gone.
+- **The two old stones** on the shore are gone since 0.68.1, at the creator’s word. The well between them went with 0.64.
 
 **Who talks about it.** Ula remembers the stones, and drew the lagoon once by day and once by night. Ena knows that people used to go over there at night. Tarn showed Vey some rocks that weren’t there. Seren says it to whoever has come: “You came over the water. Everybody does. Hardly anybody looks down.”
 

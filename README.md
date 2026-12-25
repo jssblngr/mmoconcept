@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.69 · Barrow drives the coach.** The goods for Fort Rostock are on the road, and Barrow believes they are passengers. Oswin at the fort sells bandages. People you can't see no longer cost anything.
 
+**0.68.1 · Only sand.** The two old flat stones at Moonpool are gone.
+
 **0.68 · Healers give of themselves.** A new Healer begins with little, and Ena has one new lesson to begin with. When Spirit runs out, a Healer can let go, press again, and go on with their own Health. You will hear it.
 
 **0.67.1 · Pip, on toast.** Pip has something new to say about the eggs, and small things were put right.

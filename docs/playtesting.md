@@ -1343,6 +1343,12 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## 0.68.1 · Only sand
+
+**Change.** The two old stones on the lagoon's shore are gone: three markers in tile 7_31, their drawing in `lagoon_view.gd`, and Ula's line. One tile baked anew, tile check `b135a052c048`.
+
+**A trap.** `sh tools/west.sh` is not the test of that name. Without a word after it, it draws the tiles it thinks are missing, 140 of them and in an older size, and the game no longer starts until they are deleted again. The test is `tests/west.gd`.
+
 ## 0.68 · Healers give of themselves
 
 **Change.** Kindling, the slow return of Spirit, a new Healer's weaker hand, giving of oneself. Protocol 58, archive 18. [Numbers](economy.md#068--a-new-healer-begins-small) · [Status and route](project-status.md#068--healers-give-of-themselves--24-december)
@@ -1354,6 +1360,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 | `sh tools/ember.sh` | At its end, two real clients: one runs out, presses on for nothing, lets go, presses again and gives. The other is told so and feels it |
 | `audio/trace.gd` | A heartbeat for each the server counts, for the two of them and nobody else, and no sound of being hurt |
 | `tests/evenings.gd -- hounds never` | What a group does with a Healer who never gives |
+| `tests/climb.gd -- Healer seed=1`, `-- Fighter seed=1`, `-- at=100 seed=1` | How somebody gets on who hunts alone and strikes for themselves, and what an hour brings alone and in a three. Prints numbers, passes no judgement. A minute and a half to two minutes each |
 
 To take pictures: `tests/giving_views.gd`. To try it alone: hold an ember in solo play and press **Shift+F10**. It puts a badly hurt helper in front of you and empties your Spirit.
 

@@ -24066,7 +24066,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "d70f2497040b775f0326619e9e91aaff0329b063b15eb98246aa9f958aa3b099",
+	"digest": "b135a052c048f061b2bfba65ae49c6192782ffd47edbcde8dafc58e9951779e9",
 	"extent": [
 		384.0,
 		960.0,
@@ -26390,45 +26390,6 @@
 			],
 			"name": "LagoonCentre",
 			"part": "centre",
-			"site": "lagoon",
-			"tile": [
-				7,
-				31
-			]
-		},
-		{
-			"at": [
-				1412.0,
-				6008.0
-			],
-			"name": "WestStone",
-			"part": "stone",
-			"site": "lagoon",
-			"tile": [
-				7,
-				31
-			]
-		},
-		{
-			"at": [
-				1468.0,
-				6008.0
-			],
-			"name": "EastStone",
-			"part": "stone",
-			"site": "lagoon",
-			"tile": [
-				7,
-				31
-			]
-		},
-		{
-			"at": [
-				1440.0,
-				5994.0
-			],
-			"name": "LagoonSpring",
-			"part": "spring",
 			"site": "lagoon",
 			"tile": [
 				7,

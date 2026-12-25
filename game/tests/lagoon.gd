@@ -23,6 +23,7 @@ var w
 var way: Dictionary
 var beach: Vector2
 var islet: Vector2
+var shore := [Vector2(1412,6008),Vector2(1468,6008)]   # where the two old stones lay
 var request := 0
 
 func check(ok,label):
@@ -127,22 +128,23 @@ func place():
 	way = ways[0]
 	beach = way.a+Vector2(0,-1.5)
 	islet = way.b+Vector2(0,1.5)
-	check(w.lagoon.stones.size()==2 and w.lagoon.stones.all(w.habitat.motion.clear_spot),"the two old stones lie on open ground")
+	check(shore.all(w.habitat.motion.clear_spot),"where the two old stones lay is open ground")
+	check(w.habitat.motion.map.sites.filter(func(s): return s.site==Lagoon.SITE).map(func(s): return s.part)==["centre"],"and they are gone")
 	check(Residents.PEOPLE.tidekeeper.place.distance_to(way.b)<8,"the tidekeeper waits beyond")
 	check(Places.route(w.habitat.motion,beach,islet,90.0).is_empty(),"and there is no other way round to the islet")
 
-# Two people on the two stones, a Healer among them, for as long as they like.
+# Two people where the two stones lay, a Healer among them, as long as they like.
 func stones():
 	at(12.0)
-	var a = join("Aster",w.lagoon.stones[0])
-	var b = join("Briar",w.lagoon.stones[1])
+	var a = join("Aster",shore[0])
+	var b = join("Briar",shore[1])
 	a.book.profession = "Healer"
 	a.book.show_stone(true)
 	var news: int = w.news.size()
 	for i in 60*20:
 		w.steer(a,a.sequence+1,Vector2.ZERO,true)
 		w.step()
-	check(not open() and w.news.size()==news,"by day two people on two stones move nothing, and nobody hears of it")
+	check(not open() and w.news.size()==news,"by day two people on the old places move nothing, and nobody hears of it")
 	at(23.0,0.0)
 	for i in 60*10:
 		w.step()
@@ -154,7 +156,7 @@ func stones():
 func over():
 	at(23.0)
 	check(open(),"under a full moon the way is there")
-	var g = join("Cress",w.lagoon.stones[1])
+	var g = join("Cress",shore[1])
 	var client = Encounter.new(Motion.new())
 	client.motion.share_map(w.habitat.motion)
 	var prediction = load("res://prediction.gd").new()
@@ -284,7 +286,7 @@ func words():
 		for line: String in all:
 			for old in ["both of them or neither","Bring friends","hold the sea back","ask the sea to wait"]:
 				check(not line.contains(old),"%s no longer explains the old way (%s)" % [id,line])
-	check(Residents.PEOPLE.reed.topics["The northern lagoon"].contains("Two flat stones"),"but the stones are remembered")
+	check(Residents.PEOPLE.reed.topics["The northern lagoon"].contains("two flat stones"),"but the stones are remembered")
 
 func solo():
 	w.habitat.motion.map.open_sites.erase(Lagoon.SITE)
@@ -298,7 +300,7 @@ func solo():
 			scene.steps += 1
 			scene.tide()
 			view.advance(scene.motion.point,scene.lagoon.open,Lagoon.shine(scene.clock.hour,scene.clock.moon),cloud,DT)
-	check(view.stones.size()==2,"the old stones are still to be seen")
+	check(view.get_children()==[view.rocks],"there is nothing else to see at the shore")
 	scene.motion.point = beach
 	scene.clock.hour = 12.0
 	scene.clock.moon = 14.0
