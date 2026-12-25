@@ -357,7 +357,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow19_12a","creature":"deer","count":3,"at":[3783.5,2416.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow19_12v","creature":"fox","count":1,"at":[3669.5,2379.5],"variant":"red_fox"}
+		{"name":"Meadow19_12v","creature":"fox","count":1,"at":[3669.5,2379.5],"variant":"red_fox"},
+		{"name":"Prowl19_12a","creature":"strider","count":2,"at":[3705.5,2487.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl19_12b","creature":"wolf","count":3,"at":[3811.5,2347.5],"variant":"grey_wolf"},
+		{"name":"Prowl19_12c","creature":"strider","count":1,"at":[3725.5,2340.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl19_12d","creature":"hound","count":3,"at":[3776.5,2482.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

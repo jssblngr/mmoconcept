@@ -443,3 +443,15 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 6.50
 creature = "fox"
 variant = "red_fox"
 count = 1
+
+[node name="Prowl8_13a" type="Node3D" parent="Markers" unique_id=618593404 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 133.50, 11.34, -62.50)
+creature = "fox"
+variant = "red_fox: 5, black_fox: 1"
+count = 1
+
+[node name="Prowl8_13b" type="Node3D" parent="Markers" unique_id=592391329 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 20.50, 11.26, -177.50)
+creature = "beetle"
+variant = "horned_beetle: 3, midnight_beetle: 1"
+count = 2

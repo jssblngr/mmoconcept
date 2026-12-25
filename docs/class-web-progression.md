@@ -2,6 +2,21 @@
 
 *Design direction established 20 December 2026. Records creator decisions and system proposals for the expanded 18-node Class Web, granular Core Attributes, long-curve rank progression, and settlement trainer map. Nothing here is implemented yet in the playable 0.41 build ([project status](project-status.md)).*
 
+## Where every class stands · 25 December 2026
+
+**SPOILERS.** Green Earth for fighting, Sun for healing, Moon for scholars. All twenty: the eighteen of the web, Fighter and Healer.
+
+![All twenty classes between Earth, Sun and Moon, as of 25 December 2026](art/classes/all-classes-2026-12-25.jpg)
+
+- **The eight in the game** stand where the ledger shows them.
+- **The eight designed** stand where their lessons would lead, moved a little so that no two touch.
+- **Lancer, Blightblade, Herald and Geomancer** have no lessons yet. Their places are guesses.
+- **The Moon's circle is a little wider** than the other two, because classes that lean that way stay nearer the middle.
+
+*To be revised. A new version gets its own date and stands above this one: [how to draw it](art/classes/map/README.md).*
+
+## The web as first painted
+
 ![The Penobay Reach Class Web reference diagram](art/concepts/maps/class-web.png)
 
 *This picture was painted before 24 December and still has the old arrangement: healers under the Moon, scholars under the Sun. The page below is right.*

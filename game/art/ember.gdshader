@@ -3,6 +3,8 @@ shader_type spatial;
 // a red thread in every crack, 1 is gold with a white heart and a dark crust
 // here and there. It breathes a little and never flickers: a flame does that.
 uniform float heat = 1.0;
+// Lit, but burning low: a small amber, with more of the crust dark (training.gd bright).
+uniform float low = 0.0;
 // A Healer giving their own Health (0.68): deep red, from the heart out, and
 // brighter for a moment with each beat of it.
 uniform float own = 0.0;
@@ -34,6 +36,9 @@ void fragment() {
 	vec3 white = vec3(1., .86, .55);
 	vec3 fire = mix(red, mix(vec3(1., .55, .12), white, .35 + .65 * facing), gold);
 	float shown = mix(crack * awake * .9, mix(1., .42, smoothstep(.55, .85, crust)), gold);
+	float dim = smoothstep(.0, .5, low);
+	fire = mix(fire, mix(vec3(1., .40, .05), vec3(1., .58, .16), facing), dim);
+	shown *= mix(1., .62, dim) * mix(1., .8, low);
 	ALBEDO = mix(vec3(.022, .021, .024), vec3(.10, .05, .02), gold);
 	ROUGHNESS = mix(.38, .9, heat);
 	SPECULAR = .6;

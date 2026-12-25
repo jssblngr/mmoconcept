@@ -418,7 +418,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Marsh27_7b","creature":"toad","count":3,"at":[5190.5,1434.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Marsh27_7c","creature":"toad","count":2,"at":[5327.5,1411.5],"variant":"bog_toad: 3, king_toad: 1"}
+		{"name":"Marsh27_7c","creature":"toad","count":2,"at":[5327.5,1411.5],"variant":"bog_toad: 3, king_toad: 1"},
+		{"name":"Prowl27_7a","creature":"deer","count":3,"at":[5354.5,1479.5],"variant":"doe: 3, stag: 1"},
+		{"name":"Prowl27_7b","creature":"stoat","count":3,"at":[5256.5,1361.5],"variant":"reed_stoat"},
+		{"name":"Prowl27_7c","creature":"newt","count":4,"at":[5280.5,1491.5],"variant":"spotted_newt: 3, red_newt: 1"}
 	],
 	"residents": [],
 	"regions": [],

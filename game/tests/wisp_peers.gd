@@ -92,16 +92,25 @@ func mara():
 	var body: Vector2 = coast.motion.point
 	net.send("wisp","","on")
 	await until(func(): return coast.drift.down>1.6,"a moment to breathe")
-	coast.drift.ask()
+	# On a busy machine her first try may have come late enough to count. Then
+	# another would lay her down again.
+	if not coast.drift.out():
+		coast.drift.ask()
 	await until(func(): return coast.drift.out(),"up as a light")
 	var began := Time.get_ticks_msec()
-	var worst := [0.0]
+	var off := []                # how far each word of the server's moved her
+	var heard := [-1]
 	await until(func():
-		worst[0] = maxf(worst[0],net.prediction.correction)
+		if net.prediction.last_tick!=heard[0]:
+			heard[0] = net.prediction.last_tick
+			off.append(net.prediction.correction)
 		return coast.motion.point.distance_to(TOWN)<4,"in town",func(): return coast.motion.point.direction_to(TOWN))
-	print("%.0f m in %.1f s, corrected by %.3f m at most" % [body.distance_to(TOWN),(Time.get_ticks_msec()-began)/1000.0,worst[0]])
-	# A packet that comes a moment late costs one step, as it does a walker.
-	check(worst[0]<Wisp.TOP/60*2+.01,"her own eyes and the server agree to a step or two")
+	off.sort()
+	print("%.0f m in %.1f s, corrected by %.3f m as a rule and %.3f m at most, %d times told" % [body.distance_to(TOWN),(Time.get_ticks_msec()-began)/1000.0,off[off.size()/2],off.back(),off.size()])
+	# A word that comes late costs a step or more, as it does a walker, and on a
+	# busy machine some do. So it is the usual one that counts: a wrong reckoning
+	# would show in every one of them (tests/wisp.gd has it to the last digit).
+	check(off.size()>50 and off[off.size()/2]<.02,"her own eyes and the server agree, but for a late word now and then")
 	check(coast.drift.light.home.distance_to(body)<.5,"she knows where she lies")
 	await until(func(): return net.others.has("Thorn"),"she sees Thorn")
 	await until(func(): return coast.motion.velocity.length()<.1,"still")

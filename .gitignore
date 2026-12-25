@@ -18,3 +18,5 @@ voices.cfg
 /game/world/macro_ground.png.import
 # Left out of 0.44.1, so every checkout has already made its own.
 /game/world/room.gdshaderinc.uid
+# Paintings that would give the world away. This repository is public.
+/private/

@@ -804,7 +804,11 @@
 	],
 	"groups": [1,1,1,1,12,7,12,3,1,5,5,7,27,27,27,27,27,27,27,27,27,27,27,27,27,27,14,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"CampRats","creature":"rat","count":4,"at":[4668.0,6182.0],"variant":"barn_rat"}
+		{"name":"CampRats","creature":"rat","count":4,"at":[4668.0,6182.0],"variant":"barn_rat"},
+		{"name":"Prowl24_32a","creature":"stoat","count":2,"at":[4651.5,6281.5],"variant":"dusk_stoat"},
+		{"name":"Prowl24_32b","creature":"grouse","count":4,"at":[4716.5,6235.5],"variant":"wood_grouse"},
+		{"name":"Prowl24_32c","creature":"gulon","count":1,"at":[4764.5,6307.5],"variant":"gulon"},
+		{"name":"Prowl24_32d","creature":"fox","count":1,"at":[4617.5,6224.5],"variant":"red_fox: 3, black_fox: 1"}
 	],
 	"residents": [
 		{"name":"Brannoch","resident":"logboss","at":[4645.0,6165.0]}

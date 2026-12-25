@@ -334,7 +334,12 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow26_17i","creature":"hare","count":4,"at":[5103.5,3332.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow26_17i","creature":"hare","count":4,"at":[5103.5,3332.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl26_17a","creature":"strider","count":1,"at":[5166.5,3291.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl26_17b","creature":"bristleback","count":1,"at":[5026.5,3291.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl26_17c","creature":"beetle","count":1,"at":[5147.5,3449.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl26_17d","creature":"beetle","count":1,"at":[5083.5,3397.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl26_17e","creature":"stoat","count":4,"at":[5165.5,3359.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -311,7 +311,8 @@
 		{"name":"SouthLane585","creature":"bristleback","count":1,"at":[1622.5,3349.5],"variant":"bristleback"},
 		{"name":"SouthOrchard148","creature":"bristleback","count":1,"at":[1704.5,3445.5],"variant":"bristleback"},
 		{"name":"Meadow8_17a","creature":"hare","count":4,"at":[1703.5,3319.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow8_17d","creature":"fox","count":1,"at":[1618.5,3435.5],"variant":"red_fox"}
+		{"name":"Meadow8_17d","creature":"fox","count":1,"at":[1618.5,3435.5],"variant":"red_fox"},
+		{"name":"Prowl8_17a","creature":"grouse","count":4,"at":[1573.5,3273.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

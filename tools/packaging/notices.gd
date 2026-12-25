@@ -10,7 +10,7 @@ func _init():
 		quit(1)
 		return
 	var lines := PackedStringArray()
-	lines.append("The Clearing playtest build")
+	lines.append("Thrice Owed playtest build")
 	lines.append("Game code, artwork and writing: original project work. No public license is granted.")
 	lines.append("The traveler head derives from the MakeHuman hm08 base mesh, dedicated to CC0 1.0 (see docs/traveler.md).")
 	lines.append("")

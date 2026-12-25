@@ -332,7 +332,10 @@
 		[4098.0,1771.0,0.423]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl21_9a","creature":"strider","count":1,"at":[4056.5,1797.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl21_9b","creature":"bristleback","count":2,"at":[4129.5,1758.5],"variant":"moss_bristleback"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"RegCattail3","region":"cattail","at":[4110.0,1800.0]}

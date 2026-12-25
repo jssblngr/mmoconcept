@@ -7,11 +7,14 @@ signal defeated(kind: Dictionary, position: Vector2)
 
 const Content = preload("res://content.gd")
 const Training = preload("res://training.gd")
+const Weapons = preload("res://weapons.gd")
 const Map = preload("res://world/map.gd")
 const Ground = preload("res://world/ground.gd")
 const Scent = preload("res://world/scent.gd")
 const Wild = preload("res://wild.gd")
 const Pose = preload("res://pose.gd")
+const Temper = preload("res://temper.gd")
+const Country = preload("res://country.gd")
 # Creature kinds live in data/creatures.json, names in data/names.json, dens
 # on the workshop tiles (den markers). A kind is numbers plus a habit; every
 # habit is implemented below and nothing here names a particular kind.
@@ -31,6 +34,11 @@ const CRUMBS := 160
 # lies beyond what any client is sent (world.gd INTEREST, 50 m), so nobody
 # sees one stand still. The same rule on the server and in solo play.
 const SLEEP := 60.0
+# After so many seconds with nobody near, a den may be somewhere else (country.gd).
+const MOVES_ON := 150.0
+# Whom a creature can bump into is looked up this often, and this far round it.
+const JOSTLE := .75
+const ELBOWS := 14.0
 
 # What a den of the swarm habit does as one (0.49). Most of the time nothing.
 # Then, after a wait nobody can count on, it grows restless: a few seconds in
@@ -76,11 +84,13 @@ class Roster:
 	var list: Array[Creature] = []   # the same creatures, in roster order
 	var stirred := []         # places of sleepers somebody has touched
 	var places := {}          # creature id -> place
-	var homes := {}           # wider square -> places living there
-	var width := 1.0
-	var reach := PackedFloat32Array()
-	# Each comes back to a fresh spot when it is first woken (populate).
-	var scatter := false
+	# Whether this world is lived in (populate): its dens move about while nobody is
+	# near, and each creature has a temper of its own. Off in a bare encounter, where
+	# tests want every creature at its marker and as its numbers say.
+	var lived := false
+	var eyes := []            # where the travellers were at the last waking
+	var by_squares := {}      # who is up, by squares, and as of when (look_round)
+	var listed := -1.0
 	# The hour of the day, and seconds since this world began.
 	var hour := 14.0
 	var clock := 0.0
@@ -100,6 +110,9 @@ class Creature:
 			if bedded and not touched:
 				touched = true
 				stirred.append(place)
+	# Server only: what everybody was last told of it, and for how many rounds
+	# that has stood (picture.gd due).
+	var told := [null,0]
 	# Its place in the roster, whether it lies in a bed there, and whether
 	# somebody has moved or hurt it since it lay down.
 	var place := -1
@@ -197,10 +210,19 @@ class Creature:
 	var pinned := 0.0
 	# Far from every traveller and left alone this tick (SLEEP).
 	var asleep := false
-	# Creatures whose ground overlaps its own, the only ones it can ever
-	# bump into (set once, from the dens, the same on every peer), by place
-	# in the roster, like mates.
+	# Those it could bump into just now, by place in the roster, like mates.
 	var near := PackedInt32Array()
+	var looks := 0.0          # seconds until it looks again
+	# Where the den has moved to (0.77, country.gd). fresh: it is to be given a place
+	# before anybody sees it. moved: how often it has. slept: since when it has lain
+	# down. seat: its own spot in the den, from the middle of it.
+	var fresh := false
+	var moved := 0
+	var slept := 0.0
+	var seat := Vector2.ZERO
+	# Seconds it has run (temper.gd), and the den-mate whose temper a pack shares.
+	var winded := 0.0
+	var shared_mind := 0
 	# The swarm habit (0.49). Its den; whether the den is restless; whether it
 	# is out of its egg; how much further than usual it follows because it was
 	# called or was already far out; the shriek it is drawing breath for, or
@@ -233,6 +255,30 @@ class Creature:
 		den = start
 		point = home
 		reset_patrol()
+
+	# How far off the furthest is that it could ever mind (content.gd NOTICING).
+	func horizon() -> float:
+		if _horizon_of!=definition:
+			_horizon_of = definition
+			_horizon = 1.0
+			for key in Content.NOTICING:
+				_horizon = maxf(_horizon,definition.get(key,0.0)+1.0)
+		return _horizon
+	var _horizon := 0.0
+	var _horizon_of
+
+	# A moment passes.
+	func wear(dt: float):
+		just_spawned = false
+		flash = maxf(0,flash-dt)
+		lunge = maxf(0,lunge-dt)
+		fright = maxf(0,fright-dt)
+		clock += dt
+		looks -= dt
+
+	# Nothing on its mind: after nobody, hunted by nobody, and not on its way home.
+	func at_ease() -> bool:
+		return not alert and quarry=="" and chaser<0 and quarry_place<0 and not returning and not restless and fright<=0 and lunge<=0 and flash<=0
 
 	func forget_fight():
 		contributors.clear()
@@ -368,6 +414,8 @@ func _init(map_motion: Motion = Motion.new(),build_habitat:=true):
 			roster.places[creature.id] = creature.place
 			pack.append(actors.size())
 			actors.append(creature)
+			creature.shared_mind = actors[pack[0]].id
+			creature.seat = creature.habitat-den.at
 			if kind.bites:
 				spiders.append(creature)
 		var nest: Nest
@@ -383,52 +431,85 @@ func _init(map_motion: Motion = Motion.new(),build_habitat:=true):
 		for i in pack:
 			actors[i].mates = pack
 			actors[i].nest = nest
-	# Bucket homes by the greatest possible overlap, so each creature can
-	# find the few it could ever bump into when it is first woken (settle).
-	var grounds := {}
 	for s in actors:
-		var kind: String = s.definition.get("kind","")
-		if not grounds.has(kind):
-			grounds[kind] = ground(s)
-		roster.reach.append(grounds[kind]+s.home.distance_to(s.marker))
-	for r in roster.reach:
-		roster.width = maxf(roster.width,2*r+2)
-	for s in actors:
-		roster.homes.get_or_add(Vector2i((s.habitat/roster.width).floor()),PackedInt32Array()).append(s.place)
 		lie_down(s)
 
 # Look at its ground for the first time: whether its spot on the ring is
 # clear, its round if it roams, who its neighbours are, and a fresh spot if
-# the habitat was populated. Reads the map around its den, which is why it
-# waits until somebody is near.
+# the habitat was populated or the den has moved. Reads the map around its den,
+# which is why it waits until somebody is near.
 func settle(s: Creature):
 	if s.settled and not s.unplaced:
 		return
 	var by_hand := s.touched
 	var kept := [s.point,s.health]
+	if s.fresh:
+		move_den(s)
+		if not s.unplaced:
+			return                  # placed with the rest of its den
 	if not s.settled:
 		s.settled = true
-		if s.home!=s.marker and not motion.clear_spot(s.home,0):
-			s.home = s.marker
-			s.habitat = s.marker
-			s.den = s.marker
-			s.point = s.marker
+		var blocked: bool = s.habitat!=s.marker and not motion.clear_spot(s.habitat,0)
+		if blocked:
+			s.habitat = s.habitat-s.seat if s.moved else s.marker
+		if blocked or s.moved:
+			s.home = s.habitat
+			s.den = s.habitat
+			s.point = s.habitat
 			s.reset_patrol()
 		if s.definition.habit=="roamer":
 			plan_round(s)
-		var cell := Vector2i((s.habitat/roster.width).floor())
-		for dx in range(-1,2):
-			for dy in range(-1,2):
-				for j in roster.homes.get(cell+Vector2i(dx,dy),PackedInt32Array()):
-					if j!=s.place and actors[j].habitat.distance_to(s.habitat)<=roster.reach[s.place]+roster.reach[j]+2.0:
-						s.near.append(j)
-		s.near.sort()
 	if s.unplaced:
 		s.unplaced = false
 		place_creature(s)
 	if by_hand:
 		s.point = kept[0]
 		s.health = kept[1]
+
+# Where a den is living now (0.77, country.gd). All of a den goes together, those
+# who have fallen too, and everybody still standing is placed afresh.
+func move_den(s: Creature):
+	var den: Array[Creature] = []
+	for i in s.mates:
+		den.append(actors[i])
+	var by_hand := den.any(func(m): return m.touched)
+	var at := s.marker
+	if not by_hand:
+		var far := 0.0
+		var need := 0.0
+		for f in s.forms.size():
+			if s.mix[f]>0:
+				far = maxf(far,s.forms[f].range)
+				need = maxf(need,Country.room(s.forms[f]))
+		var dice := RandomNumberGenerator.new()
+		dice.seed = ("%d:%d:%d:den" % [spawn_rng.seed,den[0].id,s.moved]).hash()
+		at = Country.move(motion,s.marker,far,need,dice,roster.eyes)
+	for m in den:
+		m.fresh = false
+		if by_hand:
+			continue
+		m.moved += 1
+		m.habitat = at+m.seat
+		m.home = m.habitat
+		m.settled = false
+		m.settled_shore = false
+		m.unplaced = m.health>0
+	if by_hand:
+		return
+	# All of them, not only whoever was woken: the rest lie in beds where the den was.
+	for m in den:
+		if m.health>0:
+			settle(m)
+
+# Nobody has been near for a good while, and the whole den lies asleep.
+func moves_on(s: Creature) -> bool:
+	if not roster.lived or s.touched or s.unplaced or not s.settled or s.definition.get("range",0.0)<=0:
+		return false
+	for i in s.mates:
+		var m := actors[i]
+		if m.health>0 and (not m.bedded or m.touched or roster.clock-m.slept<MOVES_ON):
+			return false
+	return true
 
 # Every creature at once: for tests and tools that look at the whole region.
 func settle_all():
@@ -442,7 +523,6 @@ func add(s: Creature):
 	s.wild = Wild.handles(s.definition.habit)
 	actors.append(s)
 	roster.places[s.id] = s.place
-	roster.reach.append(ground(s))
 	roster.up[s.place] = true
 	roster.list.append(s)
 
@@ -452,8 +532,6 @@ func clear():
 	only([])
 	actors.clear()
 	roster.places.clear()
-	roster.homes.clear()
-	roster.reach.clear()
 
 # Take everyone else out of the world, for good: for tests and trials that
 # want a few creatures to themselves.
@@ -484,10 +562,11 @@ func lie_down(s: Creature):
 	s.asleep = true
 	s.touched = false
 	s.bedded = true
+	s.slept = roster.clock
+	s.mood = Wild.CALM
+	s.pose = Pose.EASY
+	s.since = 0
 	if s.wild:
-		s.mood = Wild.CALM
-		s.pose = Pose.EASY
-		s.since = 0
 		s.chaser = -1
 		s.quarry_place = -1
 
@@ -502,6 +581,8 @@ func get_up(s: Creature):
 		roster.beds[s.bed] = bed
 	# One struck down in its sleep is settled when it comes back.
 	if s.health>0:
+		if moves_on(s):
+			move_den(s)
 		settle(s)
 	s.bedded = false
 	s.touched = false
@@ -520,14 +601,24 @@ func disturb(s: Creature):
 # Wake everyone within reach of these points, let the rest lie down where
 # they are, and return those who are up, in roster order. The dead stay up
 # until they are back, and so does anyone with business to finish.
-func waken(points: Array) -> Array[Creature]:
+func waken(points: Array,warm := {}) -> Array[Creature]:
 	var changed := false
+	roster.eyes = points
 	for i in roster.stirred:
 		if actors[i].bedded:
 			get_up(actors[i])
 			changed = true
 	roster.stirred.clear()
-	var warm := {}
+	if warm:
+		var quiet := true
+		for key in warm:
+			if roster.beds.has(key):
+				quiet = false
+				break
+		if quiet:
+			points = []
+		else:
+			warm = {}
 	for p: Vector2 in points:
 		var cell := Vector2i((p/SLEEP).floor())
 		for x in range(-1,2):
@@ -559,6 +650,12 @@ func about(p: Vector2,radius: float) -> Array:
 	for i in roster.up:
 		if actors[i].point.distance_to(p)<=radius:
 			out.append(i)
+	out.append_array(abed(p,radius))
+	return out
+
+# Those asleep near a place.
+func abed(p: Vector2,radius: float) -> Array:
+	var out := []
 	var cell := Vector2i((p/SLEEP).floor())
 	var around := ceili(radius/SLEEP)
 	for x in range(-around,around+1):
@@ -725,6 +822,8 @@ func place_creature(s: Creature):
 	s.forget_fight()
 	s.intercept = ""
 	s.quarry = ""
+	s.near = PackedInt32Array(about(s.habitat,s.definition.spread*2+6))
+	s.near.erase(s.place)
 	s.den = spawn_point(s)
 	s.home = s.den
 	s.reset_patrol()
@@ -742,6 +841,7 @@ func place_creature(s: Creature):
 	s.swept = false
 	s.fright = 0
 	s.point = s.den
+	roster.listed = -1.0       # it is suddenly somewhere else (look_round)
 	s.health = s.definition.health
 	s.alert = false
 	s.cooldown = s.definition.get("wake_delay",0.0)
@@ -755,13 +855,19 @@ func place_creature(s: Creature):
 	s.felt = s.health
 	s.chaser = -1
 	s.quarry_place = -1
+	s.winded = 0
+	if roster.lived:
+		Temper.give(s)
 
 # Everyone starts afresh, each at a new spot near its den. Since 0.48 each is
 # given its spot when it is first woken, in the order they are met: a region
 # this size would otherwise be read from end to end before anyone could play.
+# Since 0.77 a den is given its place then too.
 func populate():
+	roster.lived = true
 	for s in actors:
 		s.unplaced = true
+		s.fresh = true
 		s.alert = false
 		s.returning = false
 		if s.bedded:
@@ -867,6 +973,8 @@ static func heeds(s: Creature,p: Vector2,pace:=6.5) -> bool:
 	if k.habit=="swarm":
 		var reach := notice(s)
 		return d<reach and p.distance_to(s.home)<maxf(k.wake_leash,reach)+roaming(s) and away(s,p)<reach
+	if Temper.is_after(s):
+		return d<=k.give_up_distance and p.distance_to(s.home)<=k.leash
 	match k.habit:
 		"skittish": return d<k.flee_radius
 		"sentinel": return d<maxf(k.watch_radius,k.aggro_radius) and p.distance_to(s.home)<k.wake_leash
@@ -904,11 +1012,10 @@ static func sleeps(s: Creature,nearest: float) -> bool:
 	return nearest>SLEEP and not s.alert and not s.returning
 
 func advance_creature(s: Creature, dt: float):
-	s.just_spawned = false
-	s.flash = maxf(0,s.flash-dt)
-	s.lunge = maxf(0,s.lunge-dt)
-	s.fright = maxf(0,s.fright-dt)
-	s.clock += dt
+	s.wear(dt)
+	if s.looks<=0:
+		s.looks = JOSTLE*(.7+.6*fposmod(s.id*.6180339,1.0))
+		look_round(s)
 	if s.wild:
 		Wild.advance(self,s,dt)
 	elif s.definition.habit=="skittish":
@@ -917,6 +1024,35 @@ func advance_creature(s: Creature, dt: float):
 		swarm(s,dt)
 	else:
 		hunt(s,dt)
+
+# Whom it could bump into before it next looks.
+func look_round(s: Creature):
+	s.near.clear()
+	if roster.list.size()<60:
+		for m in roster.list:
+			if m!=s and m.health>0 and m.point.distance_squared_to(s.point)<ELBOWS*ELBOWS:
+				s.near.append(m.place)
+		return
+	# Among many, only those in the squares round about. Two metres to spare, for
+	# they were listed when this second began and have moved since.
+	const WIDE := ELBOWS+4.0
+	if roster.listed!=roster.clock:
+		roster.listed = roster.clock
+		roster.by_squares.clear()
+		for m in roster.list:
+			var square := Vector2i((m.point/WIDE).floor())
+			var there = roster.by_squares.get(square)
+			if there==null:
+				roster.by_squares[square] = [m]
+			else:
+				there.append(m)
+	var middle := Vector2i((s.point/WIDE).floor())
+	for x in range(middle.x-1,middle.x+2):
+		for y in range(middle.y-1,middle.y+2):
+			for m in roster.by_squares.get(Vector2i(x,y),[]):
+				if m!=s and m.health>0 and m.point.distance_squared_to(s.point)<ELBOWS*ELBOWS:
+					s.near.append(m.place)
+	s.near.sort()
 
 # Forage in short dashes; run from a traveller who comes near; turn on one
 # who has it cornered. Foraging never consumes combat rolls.
@@ -968,18 +1104,23 @@ func skitter(s: Creature,dt: float):
 func hunt(s: Creature,dt: float):
 	var kind := s.definition
 	var distance := s.point.distance_to(motion.point) if motion.storey==0 else INF
+	s.since += dt
 	if s.alert and (motion.storey!=0 or not keeps(s,motion.point)):
 		s.alert = false
+		Temper.calm(s)
 		s.reset_patrol()
 		s.returning = true
 		log_event("The %s retreats." % kind.name)
-	elif not s.alert and distance<kind.aggro_radius and motion.point.distance_to(s.home)<kind.wake_leash:
-		s.alert = true
-		s.cooldown = kind.wake_delay
+	elif not s.alert and not Temper.is_after(s) and distance<kind.aggro_radius and motion.point.distance_to(s.home)<kind.wake_leash:
 		s.trail.clear()
-		log_event("A %s stirs." % kind.name)
+		if Temper.meet(self,s):
+			s.alert = true
+			s.cooldown = kind.wake_delay
 	if s.alert and kind.habit=="pack":
 		rally(s)
+	if not s.alert:
+		if Temper.idle(self,s,dt,distance):
+			return
 	if not s.alert and not s.returning and not s.hurt():
 		if kind.habit=="roamer":
 			roam(s,dt)
@@ -989,16 +1130,14 @@ func hunt(s: Creature,dt: float):
 			return
 		if kind.habit=="sentinel" and distance<kind.watch_radius:
 			s.facing = s.point.direction_to(motion.point)
-	var goal: Vector2 = motion.point if s.alert else s.home
 	if s.alert:
 		s.cooldown = maxf(0,s.cooldown-dt)
-		s.facing = s.point.direction_to(goal)
+		s.facing = s.point.direction_to(motion.point)
 		leave_crumb(s)
-	if not s.alert or distance>kind.hold_off:
-		if s.alert:
-			move_creature(s,goal,minf(kind.chase_speed*dt,maxf(0,distance-kind.hold_off)))
-		else:
-			go_home(s,kind.return_speed*dt)
+		if not Temper.apart(self,s,dt,distance) and distance>kind.hold_off:
+			move_creature(s,Temper.goal(self,s,distance),minf(Temper.speed(self,s,distance,dt)*dt,maxf(0,distance-kind.hold_off)))
+	else:
+		go_home(s,kind.return_speed*dt)
 	if not s.alert and s.point.distance_to(s.home)<.1:
 		s.health = kind.health
 		s.returning = false
@@ -1043,6 +1182,8 @@ func rally(s: Creature):
 				rouse(m,s.quarry,s.stretch)
 				continue
 			disturb(m)
+			Temper.calm(m)
+			m.winded = 0.0
 			m.alert = true
 			m.cooldown = m.definition.wake_delay
 			m.quarry = s.quarry
@@ -1072,6 +1213,8 @@ func provoke(s: Creature,who:=""):
 			rouse(s,who,VENGEFUL)
 		else:
 			s.stretch = VENGEFUL
+			Temper.calm(s)
+			s.winded = 0.0
 			s.alert = true
 			s.returning = false
 			s.retracing = false
@@ -1292,6 +1435,7 @@ func bite(s: Creature, direction: Vector2,share:=1.0):
 		player.blow = damage
 		player.lain = 0
 		player.hands.clear()
+		player.raised = null
 		player.mending = 0
 		care.release()
 	player.flash = .2
@@ -1348,10 +1492,8 @@ func minded(s: Creature):
 func prepare(heading: Vector2,active: bool,dt: float) -> Vector2:
 	_move(heading,active,dt)
 	care.advance(player,dt)
-	player.flash = maxf(0,player.flash-dt)
 	message_time -= dt
-	player.cooldown = maxf(0,player.cooldown-dt)
-	player.balance = minf(player.capacity,player.balance+player.recovery*dt)
+	player.steady(dt)
 	return orient(heading,active)
 
 # Prediction and the server turn from the same intent, even at a solid body.
@@ -1429,41 +1571,72 @@ func miss_chance(target: Creature,glances:=true,tick:=0) -> float:
 	if kind.get("elusive",0.0)>0:
 		return 1-Training.finds(player.hand,kind.elusive)
 	var miss := player.miss
+	if player.awry>0:
+		miss = 1-(1-miss)*(1-player.awry)
 	if kind.has("evade") and target.cooldown>kind.bite_interval-1.1:
 		miss += kind.evade/(1.0+player.precision)
 	var wide := Training.wide(player.hand,kind.lesson,tick-target.held<=BUSY) if glances else 0.0
 	return miss if wide<=0 else 1-(1-miss)*(1-wide)
 
 func strike(who:="",tick:=0):
+	if player.raised:
+		if player.due<=0:
+			come_down(who,tick)
+		return
 	var target := engaged
-	if target and target.health>0 and player.cooldown<=0 and not player.exhausted:
+	if target and target.health>0 and player.cooldown<=0 and player.drawing<=0 and not player.exhausted:
 		player.swing_direction = motion.point.direction_to(target.point)
-		var opening := player.heavy and player.balance>=.95*player.capacity
+		var opening := player.hilt and player.balance>=.95*player.capacity
 		player.balance -= player.swing_cost
-		player.cooldown = Player.INTERVAL
-		var roll := rng.randf()
-		if Training.able(player.hand):
-			target.held = tick
-		if roll<miss_chance(target,false):
-			log_event("Your swing misses.")
-			return
-		# What glances off does no harm, but it turns the creature on them. So
-		# anybody can step in for somebody.
-		if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
-			target.quarry = who
-		if roll<miss_chance(target,true,tick):
-			log_event("Your blow glances off the %s." % target.definition.name)
+		player.cooldown = player.interval
+		if player.lag>0:
+			player.raised = target
+			player.due = player.lag
 		else:
-			if who:
-				target.contributors[who] = tick
-			var sure := Training.sure(player.hand,target.definition.lesson)
-			var damage := 2 if opening or rng_double(target,sure) else 1
-			target.health = maxi(0,target.health-damage)
-			target.flash = .16
-			if target.health==0:
-				fell(target)
-			else:
-				log_event("You strike the %s." % target.definition.name)
+			blow(target,opening,who,tick)
+
+# A heavy weapon takes its time to get there (weapons.gd lag). It falls on what it
+# was meant for, or on nothing when that has gone from there or is dead by then.
+const SLACK := .4             # metres further off than a blow could begin from
+func come_down(who: String,tick: int):
+	var target: Creature = player.raised
+	player.raised = null
+	if target.health<=0 or motion.storey!=0 or (target.pose and Wild.out_of_reach(target)) or target.point.distance_to(motion.point)>target.definition.reach+SLACK:
+		log_event("Your blow comes down on nothing.")
+		return
+	blow(target,false,who,tick)
+
+func blow(target: Creature,opening: bool,who: String,tick: int):
+	var roll := rng.randf()
+	if Training.able(player.hand):
+		target.held = tick
+	if roll<miss_chance(target,false):
+		log_event("Your swing misses.")
+		return
+	# What glances off does no harm, but it turns the creature on them. So
+	# anybody can step in for somebody.
+	if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
+		target.quarry = who
+	if roll<miss_chance(target,true,tick):
+		log_event("Your blow glances off the %s." % target.definition.name)
+	elif player.feeble>0 and rng.randf()<player.feeble:
+		# It landed, but there was nothing behind it (0.82, training.gd birth).
+		log_event(Training.PEOPLES.hardly)
+	else:
+		if who:
+			target.contributors[who] = tick
+		var sure := Training.sure(player.hand,target.definition.lesson)
+		# A weapon may do part of a blow, or more than one. What is left over
+		# stays in the wound, as with an arrow.
+		target.pierced += (2 if opening or rng_double(target,sure) else 1)*Weapons.force(player,target.definition)
+		var damage := floori(target.pierced+1e-6)
+		target.pierced = maxf(0,target.pierced-damage)
+		target.health = maxi(0,target.health-damage)
+		target.flash = .16
+		if target.health==0:
+			fell(target)
+		else:
+			log_event("You strike the %s." % target.definition.name)
 
 func fell(target: Creature):
 	engaged = null

@@ -7,9 +7,11 @@ const Training = preload("res://training.gd")
 const Voices = preload("res://voices.gd")
 const Fishing = preload("res://making/fishing.gd")
 const Needs = preload("res://needs.gd")
+const Lean = preload("res://lean.gd")
 const Coal = preload("res://coal.gd")
 const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Named = preload("res://named.gd")
 const ROD_TOPIC := "May I borrow a rod?"
 const Archery = preload("res://archery.gd")
 const ARCHER := "fletcher"      # who lends the practice bow, to anybody
@@ -132,6 +134,13 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = Coal.DATA.sella.ready
 		elif Coal.carried(book):
 			message = Coal.DATA.sella.waits[book.coal]
+	elif id=="care" and book.profession=="Fighter":
+		if Coal.carried(book):
+			message = Coal.DATA.sella.ready if Coal.awake(book) else Coal.DATA.sella.waits[book.coal]
+		else:
+			var seen := Coal.shown_sella(book)
+			if seen:
+				message = seen
 	if id=="care" and Coal.dark(book):
 		message = Coal.DATA.sella.dark
 	if Coal.keeps(id) and Coal.hello(book):
@@ -163,7 +172,8 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 		elif message!=person.hello:
 			message = (missed if missed else "Welcome back.")+" "+message
 		else:
-			message = missed if missed else Voices.greeting(book,id,message,context,chance)
+			var noticed := Lean.notice(book,id) if context.get("chart",false) and not missed else ""
+			message = missed if missed else noticed if noticed else Voices.greeting(book,id,message,context,chance)
 		var brought := Moonlight.brought(book,id,context)
 		if brought:
 			message = brought
@@ -172,6 +182,8 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	var scolding := Moonlight.scolding(book,id,context)
 	if not scolding and message!=Content.hint("mayor_approved"):
 		var remark := Earth.remark(book,id,known)
+		if not remark and known:
+			remark = Named.remark(book,id)
 		if remark:
 			message = remark
 	if scolding:
@@ -191,7 +203,38 @@ static func dearer(id: String,context: Dictionary) -> int:
 	return context.coach.dearer if id==Haul.PLAN.fort.seller and context.get("coach") else 0
 
 static func errands(book,id: String,context: Dictionary) -> Array:
-	return Needs.offers(book,id,context.day) if context.has("day") else []
+	var asked: Array = Needs.offers(book,id,context.day) if context.has("day") else []
+	if id==SENDER and book.could_cross(context.get("births",false)):
+		var words: Dictionary = Training.PEOPLES.crossing
+		if book.reviewing==CROSS:
+			return [[CROSS+" yes",words.go],[CROSS+" no",words.stay]]
+		asked.append([CROSS,words.ask])
+	return asked
+
+# One more crossing (0.82): whoever came ashore before anybody was born to their
+# people may sail once more, and choose again. Tarn says what it means, and it
+# counts only straight after that. They keep all they have (wardrobe.gd land).
+# context.births: whether this world has births at all (peoples.json online).
+const CROSS := "cross"
+static func cross(book,key: String,context: Dictionary) -> Dictionary:
+	var warned: bool = book.reviewing==CROSS
+	var words: Dictionary = Training.PEOPLES.crossing
+	book.reviewing = ""
+	if not book.could_cross(context.get("births",false)):
+		return {}
+	if key==CROSS:
+		book.reviewing = CROSS
+		return {"message":words.warns,"review":""}
+	if key==CROSS+" yes" and warned:
+		return {"sails":true,"close":true,"review":""}
+	return {"message":words.later,"review":""}
+
+# Said once, as they come into the world.
+static func hail(book,births: bool):
+	if book.could_cross(births) and HAILED not in book.visits:
+		book.visits.append(HAILED)
+		book.fight.log_event(Training.PEOPLES.crossing.news)
+const HAILED := "hailed"
 
 # Whoever has the practice bow gets its arrows for nothing, by saying hello.
 static func fill_quiver(book):
@@ -278,7 +321,7 @@ static func offers(book,id: String,context:={}) -> Array:
 	if book.charts_due(id):
 		return [["map",ASK_MAP]]
 	if id not in Wardrobe.Training.COURSES:
-		return Toll.offers(book,id)
+		return Toll.offers(book,id)+Named.offers(book,id)
 	var course = Wardrobe.Training.COURSES[id]
 	if not allowed(book,id,context):
 		return list
@@ -348,6 +391,10 @@ static func hand_over(book,id: String) -> Array:
 
 static func answer(book,id: String,key: String,safe: bool,context:={}) -> Dictionary:
 	var result := reply(book,id,key,safe,context)
+	if context.get("chart",false) and allowed(book,id,context):
+		var found := Lean.learn(book,id,key)
+		if found:
+			book.fight.log_event(found)
 	result.offers = offers(book,id,context)+errands(book,id,context)
 	result.dearer = dearer(id,context)
 	if result.erase("drill"):
@@ -369,6 +416,11 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		return result
 	if id==Training.UNTRAINING.resident:
 		return unpick(book,key)
+	if Named.ours(key):
+		result.merge(Named.answer(book,id,key))
+		return result
+	if id==SENDER and key.get_slice(" ",0)==CROSS:
+		return cross(book,key,context)
 	book.reviewing = ""
 	result.review = ""
 	if Needs.is_ours(key) and context.has("day"):
@@ -405,6 +457,17 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			book.reviewing = key
 			result.review = key
 			result.message = varn.terms if key=="Fighter" else Coal.DATA.sella.terms
+	elif id=="care" and key in ["coal","low"] and book.profession=="Fighter":
+		# A Fighter who would like to mend as well (coal.gd).
+		if key=="low" and book.has_ember():
+			result.message = Coal.DATA.sella.low
+		elif key=="coal" and not book.has_ember():
+			var told := Coal.ask_sella(book)
+			result.message = told.message
+			if told.log:
+				fight.log_event(told.log)
+	elif key=="alone" and book.profession=="Fighter" and book.has_ember() and Training.COURSES.get(id,{}).get("lines",{}).has("alone"):
+		result.message = Training.COURSES[id].lines.alone
 	elif key=="later":
 		result.message = "No hurry. Bram will teach you either way."
 	elif id=="ash" and key==Residents.ERRAND_TOPIC:
@@ -435,6 +498,8 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		result.message = Haul.words(Haul.asked(id,context.coach),context.coach.day)
 	elif person.topics.has(key):
 		result.message = Voices.topic(book,id,key,person.topics[key],chance)
+	elif context.get("chart",false) and allowed(book,id,context) and Lean.answer(id,key):
+		result.message = Lean.answer(id,key)
 	elif path=="Fighter" and key=="drill" and book.profession=="Traveller" and book.practice>0:
 		result.message = "A hound turns on a wounded friend. Your Balance is low. What do you do?"
 		result.drill = true

@@ -46,6 +46,8 @@ func run():
 		w.step()
 		w.leave(who)
 		w.people.erase(who)
+	# Who is near whom is kept until the next step, and with it whoever left last.
+	w.step()
 	print("after 100 joins and leaves ",objects())
 	check(count()-before<=2,"joins and leaves keep no objects (%d more)" % (count()-before))
 	check(Performance.get_monitor(Performance.MEMORY_STATIC)-memory<2e6,"joins and leaves keep no memory")

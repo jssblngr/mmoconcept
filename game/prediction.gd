@@ -14,6 +14,7 @@ var heard := {}      # work -> the tick it was last told of
 # The light this traveller is while they lie somewhere (wisp.gd), or null, and
 # all it knows of where they have walked: what the server has told of lately.
 const Wisp = preload("res://wisp.gd")
+const Weapons = preload("res://weapons.gd")
 var light
 const FORGET := 90   # ticks without a word, and it is out of sight
 
@@ -43,6 +44,8 @@ static func pose(p,row):
 	p.swing_direction = row[6]
 	p.flash = row[7]
 	p.exhausted = row[8]
+	if row.size()>=34:
+		Weapons.show(p,"Dagger" if row[33] else "Sword")
 	if row.size()>=21:
 		p.spirit = row[14]
 		p.vitality = row[17]
@@ -52,6 +55,8 @@ static func pose(p,row):
 		p.giving = .24 if row[37]>0 else 0.0
 		p.for_me = row[37]>1
 		p.beats = row[38]
+	if row.size()>40:
+		p.ember = row[40]
 
 # tick is the one on which the server will take this step. planted: aiming a
 # bow or only turning on the spot (archery.gd), away from the cursor.

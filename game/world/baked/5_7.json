@@ -993,7 +993,8 @@
 	"dens": [
 		{"name":"Broad5_7a","creature":"grouse","count":4,"at":[1051.5,1529.5],"variant":"wood_grouse"},
 		{"name":"Meadow5_7d","creature":"boar","count":1,"at":[999.5,1411.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Broad5_7k","creature":"boar","count":3,"at":[1119.5,1436.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Broad5_7k","creature":"boar","count":3,"at":[1119.5,1436.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl5_7a","creature":"lynx","count":1,"at":[971.5,1498.5],"variant":"wood_lynx: 3, shade_lynx: 1"}
 	],
 	"residents": [],
 	"regions": [],

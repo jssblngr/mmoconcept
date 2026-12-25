@@ -322,7 +322,8 @@
 		{"name":"RyeBarnRats","creature":"rat","count":4,"at":[1545.0,4290.0],"variant":"barn_rat"},
 		{"name":"NorthLane395","creature":"stoat","count":2,"at":[1560.5,4344.5],"variant":"reed_stoat"},
 		{"name":"NorthOrchard135","creature":"stoat","count":2,"at":[1694.5,4354.5],"variant":"reed_stoat"},
-		{"name":"Wild8_22","creature":"hare","count":2,"at":[1642.0,4244.0],"variant":"field_hare"}
+		{"name":"Wild8_22","creature":"hare","count":2,"at":[1642.0,4244.0],"variant":"field_hare"},
+		{"name":"Prowl8_22a","creature":"hare","count":4,"at":[1712.5,4272.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

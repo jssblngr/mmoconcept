@@ -21,9 +21,13 @@ static func looks(heat:=1.0) -> Array:
 	warm([lump,glow],heat)
 	return [lump,glow]
 
-static func warm(both: Array,heat: float):
+# low: how far a lit ember is from burning full (training.gd bright). It goes
+# from gold and white to a small amber, never to red: red is a coal being lit,
+# or a Healer giving their own Health.
+static func warm(both: Array,heat: float,low:=0.0):
 	for look in both:
 		look.set_shader_parameter("heat",heat)
+		look.set_shader_parameter("low",low)
 
 # A Healer who goes on with their own Health: how far it has turned from gold to
 # deep red, and how much of the last heartbeat is left in it.

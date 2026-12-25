@@ -373,8 +373,9 @@ func dens_and_residents():
 	var placed: Array = e.actors
 	# Sleepers take their places when somebody comes near. Wake them all.
 	e.settle_all()
-	# The Reach has enough dens for every country (0.48), and the hive (0.49).
-	check(placed.size()==expected and expected>=4000 and expected<=7000,"den markers add %d creatures" % placed.size())
+	# The Reach has enough dens for every country (0.48), and the hive (0.49),
+	# and more between the settlements (0.77).
+	check(placed.size()==expected and expected>=8000 and expected<=12000,"den markers add %d creatures" % placed.size())
 	for s in placed:
 		check(s.tile and s.health==s.definition.health,"tile creature alive")
 		check(s.point.distance_to(s.habitat)<=s.definition.spread+.01 and not map.blocked(s.point),"tile creature near its den")
@@ -567,7 +568,7 @@ func edge():
 	# The creature crosses the line without a jump and comes back.
 	var crossed := 0
 	var biggest := 0.0
-	var speed: float = Encounter.FORMS.bristleback.chase_speed
+	var speed: float = Encounter.FORMS.bristleback.run_speed
 	for i in range(1,line.beast.size()):
 		var p: Vector2 = line.beast[i][0]
 		var before: Vector2 = line.beast[i-1][0]
@@ -576,7 +577,7 @@ func edge():
 			crossed += 1
 	check(line.beast.any(func(b): return b[1]),"the bristleback gives chase")
 	check(crossed>=1,"the bristleback crosses the tile edge (%d crossings)" % crossed)
-	check(biggest<=maxf(speed,Encounter.FORMS.bristleback.return_speed)*DT*1.5+.01,"no jump at the edge (largest step %.3f m)" % biggest)
+	check(biggest<=maxf(speed,Encounter.FORMS.bristleback.return_speed)*DT+.01,"no jump at the edge (largest step %.3f m)" % biggest)
 	print("Edge: steering %.6f m, pursuit %.6f m, %d crossings, largest step %.3f m, healed to %.1f" % [steering,chase,crossed,biggest,line.health[149]])
 
 # ------------------------------------------------------------ client streaming

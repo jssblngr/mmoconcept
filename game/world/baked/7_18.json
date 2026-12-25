@@ -345,7 +345,9 @@
 	"groups": [14,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Broad7_18b","creature":"deer","count":4,"at":[1461.5,3478.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow7_18g","creature":"grouse","count":4,"at":[1412.5,3541.5],"variant":"meadow_grouse"}
+		{"name":"Meadow7_18g","creature":"grouse","count":4,"at":[1412.5,3541.5],"variant":"meadow_grouse"},
+		{"name":"Prowl7_18a","creature":"beetle","count":1,"at":[1389.5,3640.5],"variant":"dor_beetle"},
+		{"name":"Prowl7_18b","creature":"rat","count":2,"at":[1473.5,3570.5],"variant":"barn_rat"}
 	],
 	"residents": [],
 	"regions": [],

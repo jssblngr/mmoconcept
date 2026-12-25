@@ -409,7 +409,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Marsh26_9b","creature":"toad","count":4,"at":[5013.5,1801.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Shore26_9k","creature":"piper","count":5,"at":[5140.5,1880.5],"variant":"shore_piper"}
+		{"name":"Shore26_9k","creature":"piper","count":5,"at":[5140.5,1880.5],"variant":"shore_piper"},
+		{"name":"Prowl26_9a","creature":"strider","count":2,"at":[5048.5,1867.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl26_9b","creature":"strider","count":1,"at":[5110.5,1761.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl26_9c","creature":"deer","count":2,"at":[5025.5,1735.5],"variant":"doe: 3, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

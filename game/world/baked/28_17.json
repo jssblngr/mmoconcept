@@ -1134,7 +1134,9 @@
 	"dens": [
 		{"name":"Spruce28_17a","creature":"bristleback","count":2,"at":[5383.5,3427.5],"variant":"black_bristleback"},
 		{"name":"Spruce28_17b","creature":"moose","count":2,"at":[5543.5,3439.5],"variant":"cow_moose: 2, bull_moose: 1"},
-		{"name":"Spruce28_17h","creature":"grouse","count":4,"at":[5524.5,3324.5],"variant":"wood_grouse"}
+		{"name":"Spruce28_17h","creature":"grouse","count":4,"at":[5524.5,3324.5],"variant":"wood_grouse"},
+		{"name":"Prowl28_17a","creature":"bristleback","count":2,"at":[5464.5,3428.5],"variant":"pale_bristleback: 1, black_bristleback: 1, moss_bristleback: 1"},
+		{"name":"Prowl28_17b","creature":"grouse","count":3,"at":[5442.5,3313.5],"variant":"wood_grouse"}
 	],
 	"residents": [],
 	"regions": [],

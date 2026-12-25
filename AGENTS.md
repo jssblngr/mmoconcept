@@ -1,4 +1,4 @@
-# Working on mmoconcept
+# Working on Thrice Owed
 
 Start with [current status](docs/project-status.md). Check the checkout, recent commits and local edits. Read only the topic pages and source needed for the task. The creator leads design and tests on a Mac. Codex handles engineering, design critique, verification and documentation.
 

@@ -393,7 +393,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow21_21a","creature":"strider","count":2,"at":[4090.5,4103.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Meadow21_21a","creature":"strider","count":2,"at":[4090.5,4103.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl21_21a","creature":"deer","count":3,"at":[4103.5,4168.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl21_21b","creature":"beetle","count":2,"at":[4171.5,4159.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl21_21c","creature":"wolf","count":4,"at":[4157.5,4047.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [],

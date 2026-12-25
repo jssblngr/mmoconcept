@@ -84,7 +84,7 @@ func focus(control: Control):
 
 func heading(subtitle: String):
 	var title := Label.new()
-	title.text = "F R O G   L O R D"      # here only, for the creator's friends. The town and the world keep their names.
+	title.text = "T H R I C E   O W E D"      # the game. The town and the server keep their names.
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_color",BRIGHT)
 	title.add_theme_font_size_override("font_size",26)

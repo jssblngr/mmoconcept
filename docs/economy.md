@@ -1,4 +1,4 @@
-# The Clearing · Economy and training · 0.54.0
+# Thrice Owed · Economy and training · 0.54.0
 
 All numbers are prototype values. Since 0.38a they live in plain text: [creatures](../game/data/creatures.json), [items, shops and prices](../game/data/items.json), [teachers and ranks](../game/data/teachers.json) and [residents](../game/data/residents.json). See [editing the data files](data-files.md). The rules that use them are in [encounter](../game/encounter.gd), [character ledger](../game/wardrobe.gd) and [training](../game/training.gd). Preserve existing possessions, including the old trophies. Do not put clothing back on animals.
 
@@ -8,6 +8,7 @@ All numbers are prototype values. Since 0.38a they live in plain text: [creature
 | Mill rat or vicious rat | 12% one sun barley | Both count toward Orris’s first wage |
 | Bristleback | 22% one dusk silk, otherwise empty | Nib pays four for sieve thread |
 | 0.39 creatures | Hare pelt, shell, stoat fur, quill, hound hide or scute, 20–60% per kill | Nib pays 1, 1, 2, 2, 3 and 4. Raw things kept for the later Makers milestone |
+| 0.77 creatures | Newt skin, beetle horn, lynx pelt or gulon pelt, mostly 30% per kill. Recolours leave what their kind leaves | Nib pays 2, 4, 5 and 5. A guess, on the scale of the wolf pelt (4) and the bear hide (7). Nobody makes anything from them yet |
 | Orris | Three glints once after three rats, even before meeting him | One first purchase independent of luck |
 | Tarn in Gullcross | Madder shirt, oat pants and surf boots for one glint each | One set costs the first inn payment |
 | Iri and Vey | One Ember mantle if unowned, plus access to mantle stock at Vey and Ula | Return with the dye secret |
@@ -110,22 +111,20 @@ This is how most begin, as the creator expects: they strike easy creatures thems
 | 300 ranks | grey wolves one by one, broodlings, scouts, a holt hound | a scout, in a minute, and only just |
 | 650 ranks | a holt or surf hound | nothing |
 
-**Hard fights in company, before and after:** four holt hounds at 20 ranks 69 and 71% came home (48 tries), at 60, 150 and 400 ranks 63 and 56, 81 and 81, 19 and 13% (16 tries, so 12 points either way are chance). A Healer's part of what a Fighter learns there: 52, 93, 112 and 108%.
+**Hard fights in company, before and after:** four holt hounds at 20 ranks 69 and 71% came home (48 tries), at 60, 150 and 400 ranks 63 and 56, 81 and 81, 19 and 13% (16 tries, so 12 points either way are chance). In the hive (`tests/hive_fights.gd`) nothing changed that can be measured: the Queen falls to four Fighters and a Healer of 600 in 30% of 40 tries and not 32, and to five Fighters and three Healers of 550 in 16 of 16 both times. A Healer's part of what a Fighter learns there: 52, 93, 112 and 108%.
 
-**What an hour of hunting brings, alone and in a three.** *Experience, two runs, each at the best of four to twelve kinds of creature. In a three the two runs lie up to a third apart, so read only the large differences.*
+**What an hour of hunting brings, alone and in a three.** *Experience, bots, each at the best of four to twelve kinds of creature, measured again with 0.80. Two runs at 60 and 150 ranks, one at 20 and 100. Two runs can lie as far apart as one to two or three, so read only the large differences.*
 
 | Ranks | Fighter alone | Healer alone | Fighter in a three | its Healer, who only mends | Fighter in a three | its Healer, who strikes too |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 20 | 6,600 | 6,400 | 4,000 | 1,300 | 5,900 | 3,500 |
-| 50 | 6,000 | 6,300 | 5,000 | 2,700 | 5,100 | 2,700 |
-| 60 | 5,900 | 6,100 | 5,800 | 3,300 | 5,300 | 2,900 |
-| 80 | 5,800 | 5,900 | 9,500 | 4,800 | 9,600 | 5,700 |
-| 100 | 5,500 | 5,700 | 11,200 | 5,200 | 9,500 | 5,300 |
-| 150 | 5,300 | 5,400 | 6,900 | 6,700 | 13,800 | 7,800 |
+| 20 | 6,600 | 5,600 | 7,300 | 3,100 | 10,400 | 4,600 |
+| 60 | 5,900 | 5,500 and 5,100 | 11,800 and 12,100 | 8,300 and 7,300 | 3,800 and 11,900 | 3,100 and 7,500 |
+| 100 | 5,500 | 3,800 | 7,100 | 6,600 | 7,100 | 7,100 |
+| 150 | 5,300 | 900 | 7,500 and 16,100 | 8,100 and 15,100 | 9,700 and 16,100 | 9,300 and 15,100 |
 
-- **This table is from 0.68.** What is alone has [changed since](#an-old-healer-alone), what is in a three hasn't.
-- **For a Fighter company begins to pay at about 80 ranks,** for a Healer now at about 100.
-- **A Healer beside Fighters doesn't learn more than they do,** striking and mending afterwards included.
+- **The table that stood here until 0.80 was wrong about company.** The bots' Healer ran to and fro between two friends who were hurt alike and hardly mended either ([more](playtesting.md#080--mab-and-a-fighters-ember)). It gave a Healer in a three of 60 ranks 3,300 an hour.
+- **Company pays a Fighter from the beginning,** and a Healer from somewhere between 20 and 60 ranks.
+- **A Healer beside Fighters hardly learns more than they do,** striking and mending afterwards included.
 - **In fights at the edge of what a group can do** the Healer's part is much larger, 93% of a Fighter's at 60 ranks and 110% at 150 (below). The hunts above are those that pay best by the hour, and there nobody is hurt much.
 
 ### A first evening of only mending
@@ -155,7 +154,7 @@ Two Fighters and a Healer, all new, for two hours, and the Healer never strikes.
 | 150 ranks, three gloam hounds | 81% | 81% |
 | 400 ranks, three lichen mossbacks | 19% | 19% |
 | The Queen, five Fighters and three Healers of 550 | won 3 of 3 | won 3 of 3 |
-| The Queen, four Fighters and one Healer of 600 | won 1 of 3 | won 2 of 3 |
+| The Queen, four Fighters and one Healer of 600 | won 1 of 3 | won 2 of 3. Later with 40 tries 32%, and 30% since [Healers aren't made to be alone](#an-old-healer-alone) |
 | The Queen, three Fighters and two Healers of 400 | won 0 of 3 | won 0 of 3 |
 | A Healer's part of what a Fighter learns, at 20, 60, 150 and 400 ranks | 27, 70, 103, 83% | 52, 93, 110, 111% |
 

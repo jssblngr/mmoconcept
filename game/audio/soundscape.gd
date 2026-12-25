@@ -1,6 +1,6 @@
 extends Node
 
-# Client-only sound for The Clearing. Added once as a child of the Clearing
+# Client-only sound for Thrice Owed. Added once as a child of the Clearing
 # scene (coast.tscn). It reads res://audio/sounds.json, watches what the scene
 # already shows (positions, stride, swings, creature flashes, the care glow,
 # the satchel and ledger, the message log) and plays what it sees. It never
@@ -22,6 +22,7 @@ const MANIFEST := "res://audio/sounds.json"
 const Ground = preload("res://world/ground.gd")
 const Content = preload("res://content.gd")
 const Profile = preload("res://client/profile.gd")
+const Moves = preload("res://moves.gd")
 const Blows = preload("res://blows.gd")
 # Regions (data/names.json) with a sound of their own; the rest is open
 # country. Markers stand far apart in the Reach and the nearest one to a
@@ -69,6 +70,9 @@ const VOICES := {
 	"bear":{"stir":"bear_growl","bite":"bear_growl","die":"bear_die"},
 	"fox":{"hurt":"rat_hurt","die":"rat_die"},
 	"marmot":{"hurt":"rat_hurt","die":"rat_die"},
+	"lynx":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
+	"gulon":{"stir":"bear_growl","bite":"bristle_bite","die":"bristle_die"},
+	"beetle":{},"newt":{},
 	"redjaw":{},"boar":{},"deer":{},"moose":{},"seal":{},"toad":{},
 	"grouse":{},"piper":{},"gull":{},"heron":{},"wisp":{},
 }
@@ -272,7 +276,8 @@ static func load_library() -> Dictionary:
 
 # ------------------------------------------------------------ playback
 
-func play(id: String, where = null, gain_db := 0.0):
+# tone: how much higher or lower than recorded.
+func play(id: String, where = null, gain_db := 0.0, tone := 1.0):
 	trace.append([frame,id,where])
 	if force and OS.is_stdout_verbose():
 		print("sound ",frame," ",id," ",where)
@@ -292,7 +297,7 @@ func play(id: String, where = null, gain_db := 0.0):
 		player.global_position = where
 	player.stream = entry.streams[pick]
 	player.volume_db = entry.volume_db+gain_db
-	player.pitch_scale = pow(2.0,rng.randf_range(-entry.pitch,entry.pitch)/12.0)
+	player.pitch_scale = pow(2.0,rng.randf_range(-entry.pitch,entry.pitch)/12.0)*tone
 	player.play()
 
 func pick_player(pool: Array):
@@ -567,7 +572,7 @@ func creatures(f):
 				# and the creature cries out then. An arrow is there already.
 				var by: Dictionary = Blows.landing(coast,s)
 				if by:
-					blows.append({"in":by.wait,"at":meeting(by.from,s.point),"spot":spot,"cry":cry,"gain":0.0 if by.who==coast.hero else -4.0})
+					blows.append({"in":by.wait,"at":meeting(by.from,s.point),"spot":spot,"cry":cry,"gain":(0.0 if by.who==coast.hero else -4.0)+Moves.tone(by.who)[1],"tone":Moves.tone(by.who)[0]})
 					was.struck = frame
 					was.by = by.who
 					cry = ""
@@ -606,7 +611,12 @@ func traveller(actor, state, hero: bool):
 					var where: Vector2 = coast.motion.point if hero else actor.point
 					play("step_"+surface(where),spot,lerpf(-3.0,1.0,run)+(0.0 if hero else -6.0))
 		if state.cooldown>was.cooldown+.3:
-			swings.append({"actor":actor,"at":frame,"until":frame+3})
+			# What takes its time is heard on its way down, whatever it meets.
+			var lag: float = Moves.Weapons.lag(state.weapon)
+			if lag>0:
+				swings.append({"actor":actor,"at":frame,"until":frame+roundi((lag-.17)*60),"slow":true})
+			else:
+				swings.append({"actor":actor,"at":frame,"until":frame+3})
 		if state.flash>was.flash+.05:
 			play("hit",spot,-2.0)
 		if state.health<=0 and was.health>0:
@@ -643,7 +653,7 @@ func arrive(dt: float):
 	for blow in blows.duplicate():
 		blow.in -= dt
 		if blow.in<=0:
-			play("strike",blow.at,blow.gain)
+			play("strike",blow.at,blow.gain,blow.tone)
 			if blow.cry:
 				play(blow.cry,blow.spot)
 			blows.erase(blow)
@@ -659,12 +669,18 @@ func resolve(f):
 		if not is_instance_valid(actor):
 			swings.erase(swing)
 			continue
+		var loud: float = (0.0 if actor==coast.hero else -4.0)+Moves.tone(actor)[1]
+		if swing.has("slow"):
+			if frame>=swing.until:
+				play("swing",actor.global_position+Vector3.UP*1.1,loud,Moves.tone(actor)[0])
+				swings.erase(swing)
+			continue
 		var landed := false
 		for i in animals:
 			if animals[i].get("struck",-99)>=swing.at-(1 if actor==coast.hero else BEHIND) and is_same(animals[i].by,actor):
 				landed = true
 		if landed or frame>=swing.until:
-			play("swing" if landed else "miss",actor.global_position+Vector3.UP*1.1,0.0 if actor==coast.hero else -4.0)
+			play("swing" if landed else "miss",actor.global_position+Vector3.UP*1.1,loud,Moves.tone(actor)[0])
 			swings.erase(swing)
 	for bite in bites.duplicate():
 		if f.player.flash>bite.flash+.05:

@@ -21,6 +21,9 @@ var motion: Motion
 var map
 var digits := RegEx.create_from_string("[0-9]")
 
+# Alike on purpose: a light in the Blackspruce looks like one in the marsh.
+const TWINS := {"far_wisp":"marsh_wisp"}
+
 func check(ok,label):
 	if not ok:
 		printerr("FAIL ",label)
@@ -293,6 +296,8 @@ func along_the_pier():
 		if not h.alert:
 			break
 	check(offshore,"the hound follows onto the pier")
+	# Gone by boat: it follows nobody it cannot see (0.77, it used to tire sooner).
+	p = home+Vector2.LEFT*200
 	for i in 60*90:
 		tick(e,p)
 		wet = wet or map.blocked(h.point)
@@ -383,12 +388,12 @@ func variants():
 	var names: Dictionary = Content.names().creatures
 	var habits: Dictionary = raw.habits
 	var total := 0
-	check(raw.creatures.size()==24,"twenty-four kinds (%d)" % raw.creatures.size())
+	check(raw.creatures.size()==28,"twenty-eight kinds (%d)" % raw.creatures.size())
 	for kind_id in raw.creatures:
 		var kind: Dictionary = raw.creatures[kind_id]
 		var ids: Array = kind.variants.keys()
 		# A hive is a people of its own: nine castes of redjaw (0.49).
-		check(ids.size()==9 if kind_id=="redjaw" else ids.size()>=2 and ids.size()<=3,"%s has two or three variants" % kind_id)
+		check(ids.size()==9 if kind_id=="redjaw" else ids.size()>=2 and ids.size()<=5,"%s has two to five variants" % kind_id)
 		var first: Dictionary = Encounter.FORMS[ids[0]]
 		for v in ids:
 			total += 1
@@ -397,15 +402,18 @@ func variants():
 			check(f.kind==kind_id and f.name==names[v],"%s is a %s called %s" % [v,kind_id,names[v]])
 			check(not digits.search(f.name),"%s's name has no numbers" % v)
 			for key in data:
-				if key in ["weight","tint","scale"]:
+				if key in ["weight","tint","scale","tempers"]:
 					continue
 				check(same(f[key],data[key]),"%s: %s is %s as the data says" % [v,key,data[key]])
 			for key in kind:
-				if key in ["variants","radius","hold_off"] or data.has(key):
+				if key in ["variants","radius","hold_off","tempers"] or data.has(key):
 					continue
 				check(same(f[key],kind[key]),"%s keeps its kind's %s" % [v,key])
 			check(is_equal_approx(f.radius,kind.radius*data.scale) and is_equal_approx(f.hold_off,kind.hold_off*data.scale),"%s's size scales its body" % v)
-			if v!=ids[0]:
+			if TWINS.has(v):
+				var twin: Dictionary = kind.variants[TWINS[v]]
+				check(data.tint==twin.tint and data.scale==twin.scale and f.lesson==first.lesson and f.xp==first.xp,"nobody can tell %s from %s by eye" % [v,TWINS[v]])
+			elif v!=ids[0]:
 				# Learnable by eye: a different coat or a clearly different size,
 				check(Color(data.tint).to_rgba32()!=Color(kind.variants[ids[0]].tint).to_rgba32() or absf(data.scale-kind.variants[ids[0]].scale)>=.15,"%s looks different from the %s" % [v,ids[0]])
 				# and one behavioural tell beyond how hard it hits.
@@ -414,12 +422,12 @@ func variants():
 				check(f.lesson>first.lesson and f.xp>first.xp,"%s teaches more than the %s" % [v,ids[0]])
 		for a in ids:
 			for b in ids:
-				if a<b:
+				if a<b and TWINS.get(a)!=b and TWINS.get(b)!=a:
 					var ca := Color(kind.variants[a].tint)
 					var cb := Color(kind.variants[b].tint)
 					var apart: float = Vector3(ca.r-cb.r,ca.g-cb.g,ca.b-cb.b).length()
 					check(apart>.15 or absf(kind.variants[a].scale-kind.variants[b].scale)>=.15,"%s and %s are told apart by eye" % [a,b])
-	check(total==62,"62 distinct creatures (%d)" % total)
+	check(total==85,"85 distinct creatures (%d)" % total)
 
 func mixes():
 	var a := Encounter.new(motion)

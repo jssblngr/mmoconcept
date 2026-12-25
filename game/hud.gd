@@ -1,6 +1,7 @@
 extends Control
 
-var healer := false
+var healer := false          # whether they have an ember
+var raises := true           # and whether it could lift anybody
 var lender := false          # can call up a light of their own, which takes Spirit (moonlight.gd)
 const SPIRIT := Color("55c5cb")
 const CHILLED := Color("a3b1bf")
@@ -84,10 +85,11 @@ func _draw():
 		draw_rect(bar,Color(1,.93,.86,.85*beat))
 		draw_rect(Rect2(104,25,155,19),Color(1,.32,.22,.9*beat),false,2.0)
 	gauge(54,"Balance",fight.player.balance,fight.player.capacity,Color("dfa343"))
-	draw_rect(Rect2(108+147*fight.player.swing_cost/fight.player.capacity,61,2,15),PAPER)
+	var next: float = fight.player.shot_cost if fight.archery and fight.archery.bow else fight.player.swing_cost
+	draw_rect(Rect2(108+147*next/fight.player.capacity,61,2,15),PAPER)
 	if healer or lender:
 		gauge(88,"Spirit",fight.player.spirit,fight.player.spirit_max,CHILLED if fight.player.cold else SPIRIT)
-	if healer:
+	if healer and raises:
 		draw_rect(Rect2(108+147*fight.care.RAISE_COST/fight.player.spirit_max,95,2,15),PAPER)
 	if fight.player.exhausted:
 		panel(Rect2(20,174,204,30))

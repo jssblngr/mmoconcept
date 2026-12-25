@@ -1,8 +1,8 @@
-# The Clearing
+# Thrice Owed
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.73.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.82.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -13,7 +13,27 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**0.73 · Odds and ends.** Small things were put right.
+**0.82 · Born to it.** Playing alone, it matters now whether you’re a Knott or a Halfling, above all on the first day. Travelers who are here already stay who they are.
+
+**After 0.81 · Thrice Owed.** The game has its name. Gawky has company on the loading screen: the Sun, the Moon and the Earth. There are [new maps](docs/world-map.md), painted to scale.
+
+**0.81 · Where you lean.** Your ledger has a second page when you play alone. It shows which way your training is taking you. Most of it is empty until you ask people what they are.
+
+**0.80 · Something from the fire.** Fighters can carry an ember now, and stay Fighters. Ask Sella. It is small at first, and Mab, by the halfway fire, has something for everybody. A group still wants a Healer.
+
+**0.79 · Crowds.** A server holds more than twice as many people at full speed, and your own game stays quicker with many others around you.
+
+**0.77 · Teeth.** The country between the settlements is wild now. Creatures are nearly everywhere, never quite where you left them, and quicker than they were. There are new ones too, and more to begin on near Pebblewick. The road to Chum's Toll is still quiet.
+
+**0.76.1 · Room for more people.** A full world slows down where it used to cut people off, and it takes many more to fill it.
+
+**0.76 · A real dagger.** Whoever steps ashore from now on fights with the captain’s dagger, and it is one: quick, light and close. Everybody else keeps their sword.
+
+**0.75 · Something for the neck.** There is a place for a necklace, and no shop that sells one.
+
+**0.74 · Odds and ends.** Small things were put right.
+
+**0.73 · Your sea chest.** It came off the ship with you and stands in the Copper Kettle: 40 spaces that nobody else can open. Ten of one good now share a space.
 
 **0.72.2 · A hand for Barrow.** Healers learn a little by raising him.
 
@@ -106,9 +126,9 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 | The world as painted | The lie of the land | How far you can walk today |
 | --- | --- | --- |
-| <a href="docs/art/concepts/maps/penobay-reach.png"><img src="docs/art/concepts/maps/penobay-reach.png" width="240" alt="The Penobay Reach, concept painting"></a> | <a href="docs/art/penobay-overview.png"><img src="docs/art/penobay-overview.png" width="257" alt="Chart of the whole region with lake sizes and a scale"></a> | <a href="docs/art/travel-map.jpg"><img src="docs/art/travel-map.jpg" width="324" alt="Everywhere a traveller can walk, drawn by the game"></a> |
+| <a href="docs/art/concepts/maps/thrice-owed-reach.jpg"><img src="docs/art/concepts/maps/thrice-owed-reach.jpg" width="270" alt="The Penobay Reach, painted to scale"></a> | <a href="docs/art/penobay-overview.png"><img src="docs/art/penobay-overview.png" width="257" alt="Chart of the whole region with lake sizes and a scale"></a> | <a href="docs/art/travel-map-painted.jpg"><img src="docs/art/travel-map-painted.jpg" width="270" alt="Everywhere a traveller can walk, with the rest under fog"></a> |
 
-The painting is where the world is going, and isn't to scale. The chart is, and includes the northern lakes and other country still to be built. The last is the game itself seen from above: everything bright inside the gold line is open on your first day. [About all three, and more maps](docs/world-map.md).
+The first two show the whole region to scale, with the northern lakes and other country still to be built. The last shows what is in the game: everything inside the gold line is open on your first day, and the rest is under fog. [About all three, and more maps](docs/world-map.md).
 
 ## Play
 

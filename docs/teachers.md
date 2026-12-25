@@ -24,6 +24,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Grell**, houndwife | beside the Holt hounds in Gloamholt, tile 16_10 | everyone | 4 | Houndlore | 8 | a hound hide in your satchel |
 | **Seren**, tidekeeper | on the islet in Moonpool Basin, tile 7_31 | everyone | 5 | Tidewalking | — | reaching her, [by moonlight](#the-way-over-the-lagoon) |
 | **Pip**, who keeps the moon eggs | the hill in Moonpool Basin, tile 7_31 | everyone | 4 | Moonlight | — | [having been in the pool](#pips-lesson). Until then Pip says nothing of teaching |
+| **Mab**, by the halfway fire (0.80) | the halfway house on the East Road | everyone | 8 | Keeping watch, Tending | — | nothing. She never calls it training |
 | **Ommet**, brain surgeon | the low-tide islet off the Netting, tile 1_9 | everyone | — | takes out every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
 
 **Varn** (0.48) teaches nothing himself. He stands at the Fighter’s Yard gate and [makes Fighters](decisions.md#creator-direction-varn-is-someone-to-look-up-to), as Sella makes Healers. He takes a Traveller at ten completed ranks in any skills, and his words to them change at 0, 4 and 10. What he tells a Fighter changes at combat standing 0, 2, 4, 5 (go to Brunna) and 9, once a session each. His words are under `champion` in teachers.json.
@@ -47,6 +48,8 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 | Skill | Teacher | What it does on the server | Numbers |
 |---|---|---|---|
 | **Kindling** (working name, 0.68) | Ena | A blend, and the first lesson for a Healer: Spirit comes back much sooner, with a little Mending and Solace. It replaced Spirit and Flow. The name players see is one line in teachers.json, `titles`. | per rank: 6 Flow, 0.4 Mending, 0.2 Solace |
+| **Keeping watch** (0.80) | Mab | A blend, half of the Earth. Counts half as fighting and half as healing. | per rank: 0.4 Force, 0.4 Footwork, 0.35 Poise, 0.15 Endurance |
+| **Tending** (0.80) | Mab | A blend, half of the Sun, and the only lesson that brightens a Fighter's ember. The Flow in it does something for Healers only. | per rank: 0.65 Mending, 4 Flow, 0.4 Solace, 0.1 Endurance |
 | **Reach** | Maud | A Healer's touch carries further than arm's length, for healing and raising. | +0.1 m per rank, at most +1.2 m |
 | **Surge** | Maud | Heals someone below 40% Health much faster, at a higher Spirit price per point healed. | +15% speed per rank (at most +200%), Spirit per point × (1 + 0.6) |
 | **Circle** | Oda | Others close beside your patient who are hurt get part of each moment's healing, paid only in Spirit (no support credit). | radius 1.6 m + 0.15 per rank (at most 3.2 m); share 20% + 4% per rank (at most 60%) |
@@ -169,6 +172,55 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 7. Find something that is too strong for you, fall, and return to the font. Look at your hand. Ask Sella, and get it lit again.
 
 **To judge.** Would you have worked out where the coal had to go, and when? Was a minute and a half in the light too long? Is it clear up on the ring what to do? Does Cobb say too much? Is a dark ember a fair price for departing, or only a nuisance?
+
+## Mab, and a Fighter's ember (0.80)
+
+**A Fighter may carry an ember, and stays a Fighter.** They ask Sella ("Could I carry an ember, too?"), wake the coal by helping people, and light it in the lighthouse, as a Traveller does. Then it is theirs, with a Spirit bar. There is no pledge. A Traveller who had begun with Sella and becomes a Fighter keeps the coal, or the ember. All words are in ember.json (`sella`) and teachers.json (`halfway`).
+
+**How bright it burns goes by what somebody has learned:** the part of it that is healing, to the power of 0.8. Mab's two lessons count half and half. Endurance, Fitness and what belongs to nobody's path count for neither. An ember that isn't full is amber and small, and everybody can see it.
+
+| Somebody with | Burns at |
+| --- | ---: |
+| 200 ranks of fighting, 80 of Tending | 21% |
+| only Mab's lessons, however many | 57% |
+| 300 of healing, 100 of Keeping watch | 90% |
+| only healing, like every Healer before 0.80 | 100% |
+| fighting and no Tending | nothing. It mends nobody |
+
+![Dark, 18, 30, 46 and 100%, by a full moon](art/lighthouse/embers-dim.jpg)
+
+**What a dim one does.** It mends as much slower as it is dimmer, for as much Spirit each second, so each Health costs that much more. It mends anybody, somebody with an ember of their own too. From a third of full brightness it raises, and in a Fighter's hand never more than a light fall. If a Fighter goes to ground it goes dark like a Healer's, and is lit again in the same ways.
+
+**A Fighter's Spirit comes back as slowly as everybody's untrained,** 0.8 a second, however much they learn. [The creator's choice](decisions.md#25-december--mab-and-a-fighters-ember). Their own wounds cost them 1.5 Spirit for each Health at full brightness, where a Healer pays 0.8, and close at 1.6 a second and not 4 (`ember` in teachers.json, `own` and `own_spends`). A full pool closes 20 to 25 Health on somebody else and takes two minutes to fill.
+
+### Three embers, or two Fighters and a Healer
+
+**The rule:** three Fighters with embers never do better than two and a Healer. *Measured with [embers.gd](../game/tests/embers.gd), bots, everybody with as many ranks. Learned in an hour by each, twelve dens in a row, twelve tries. ± is one standard error.*
+
+| Who | 60 ranks, two holt hounds | 150, three holt hounds | 300, two black bristlebacks |
+| --- | ---: | ---: | ---: |
+| Two Fighters and a Healer | **10,900** ±950 | **13,500** ±830 | **17,500** ±100 |
+| Three Fighters | 1,800 ±90 | 2,100 ±140 | 4,800 ±180 |
+| Two, and one with an ember (35% Tending) | 2,500 ±120 | 2,900 ±160 | 4,500 ±220 |
+| Three with embers, 35% Tending | 3,200 ±190 | 3,100 ±90 | 4,900 ±290 |
+| 50% | 3,400 ±240 | 2,900 ±150 | 4,900 ±160 |
+| 70% | 3,600 ±260 | 2,700 ±120 | 3,800 ±200 |
+| half Tending, half Keeping watch | **4,200** ±240 | **3,800** ±280 | **5,200** ±200 |
+
+*One den at a time from full, and everybody came home, of thirty tries (nine points either way are chance):*
+
+| Who | 60 ranks, three black bristlebacks | 150, three gloam hounds | 300, four gloam hounds |
+| --- | ---: | ---: | ---: |
+| Two Fighters and a Healer | 37% | **77%** | **83%** |
+| Three Fighters | 47% | 43% | 73% |
+| Two, and one with an ember | 33% | 47% | 73% |
+| Three with embers, the best of three mixes | 40% | 20% | 43% |
+
+- **On a short hunt from full,** six dens at 60 ranks: 12,500 ±400 against 10,700 ±500 for the best mix of embers.
+- **One ember among three** is worth two fifths more on a long hunt at 60 and 150 ranks, and nothing that can be measured at 300 or in a hard fight.
+- **Alone it is no use,** as Mab says. At 60 and at 150 ranks the best hunt brings as much with it as without, about 5,900 and 5,200 an hour. Harder ones bring up to two fifths less at 150, because those ranks aren't fighting.
+- **Three black bristlebacks at 60 ranks** are too much for everybody, and there nobody can be told apart.
+- **There is room.** If one ember feels too small in play, its Spirit could come back a little sooner before three come near a Healer. Measure it again first.
 
 ## The way over the lagoon
 

@@ -152,12 +152,32 @@ const FORMS := {
 		Pose.FLY:{WING:1,LIFT:4.2,PITCH:6}}},
 	"gull":{"kin":"bird","model":"gull","shadow":[.6,.4],"belly":.45,"beat":2.7,"glides":true,"poses":{
 		Pose.FLY:{WING:1,LIFT:6.0,PITCH:2}}},
-	"weaver":{"kin":"bug","model":"weaver","shadow":[1.8,.5],"belly":.62,"shine":.9,"dye":.8,"poses":{}},
+	"weaver":{"kin":"bug","model":"weaver","shadow":[1.8,.5],"belly":.62,"shine":.9,"dye":.8,"poses":{
+		# Its belly on the ground and its knees in the air: one that lies in wait (0.77).
+		Pose.HIDE:{SINK:1.95,SPLAY:1.8,PITCH:-3,STIFF:1},Pose.STALK:{SINK:.9,SPLAY:.6,PITCH:-4}}},
 	"crab":{"kin":"bug","model":"crab","shadow":[1.3,.5],"belly":.50,"bury":.72,"sideways":true,"buries":true,"poses":{
 		Pose.WARN:{PITCH:12,JAW:1,STIFF:1},Pose.CALL:{PITCH:14,JAW:1},Pose.CHARGE:{PITCH:4,JAW:.8}}},
 	"ant":{"kin":"bug","model":{"scout":"scout","forager":"scout","worker":"scout","broodling":"scout",
 		"warrior":"warrior","maw":"warrior","guard":"warrior","warden":"warrior","queen":"warrior"},
 		"shadow":[1.6,.5],"belly":.62,"span":1.25,"bury":.55,"buries":true,"mire":Color("4f2c22"),"poses":{}},
+	# 0.77
+	"lynx":{"kin":"quad","model":"lynx","shadow":[1.2,.5],"belly":.26,"flex":12.0,"leap":.16,"shine":.6,"poses":{
+		Pose.WARN:{SINK:.22,NECK:-6,HEAD:6,JAW:.9,EAR:1.3,PITCH:-4,STIFF:1},
+		Pose.CALL:{NECK:20,HEAD:24,JAW:.8,EAR:.8,STIFF:1},
+		Pose.FEED:{PITCH:-8,NECK:-52,HEAD:10,NIBBLE:.7}}},
+	"gulon":{"kin":"quad","model":"gulon","shadow":[1.3,.55],"belly":.52,"flex":9.0,"bound":true,"leap":.12,"poses":{
+		Pose.WARN:{PITCH:10,NECK:4,HEAD:-8,JAW:1,EAR:1,TAIL:34,STIFF:1},
+		Pose.FEED:{PITCH:-5,NECK:-34,HEAD:2,NIBBLE:1}}},
+	"newt":{"kin":"quad","model":"newt","shadow":[1.3,.5],"belly":.55,"flex":0.0,"leap":0.0,"span":1.5,"shine":.4,"poses":{
+		Pose.WATCH:{PITCH:7,NECK:10,STIFF:1},
+		Pose.WARN:{PITCH:9,NECK:12,JAW:.9,TAIL:26,STIFF:1},
+		Pose.FEED:{NECK:-12,NIBBLE:.6},
+		Pose.CHARGE:{NECK:-4,JAW:.7,PITCH:-2},
+		Pose.CALL:{PITCH:12,NECK:18,JAW:.8,STIFF:1},
+		Pose.HIDE:{SINK:1,NECK:-6,STIFF:1}}},
+	"beetle":{"kin":"bug","model":"beetle","shadow":[1.6,.55],"belly":.52,"poses":{
+		Pose.WARN:{PITCH:16,JAW:.8,REAR:.8,STIFF:1},
+		Pose.CHARGE:{PITCH:-9,SINK:.15}}},
 	"wisp":{"kin":"wisp","model":"","shadow":[.9,.12],"poses":{}},
 }
 const FALLBACK := "weaver"
@@ -232,6 +252,7 @@ var lunging := 0.0
 var struck := 0.0
 var due := 0.0           # seconds until a blade gets here (blows.gd), below 0 since it did
 var braced := false
+var jolt := 1.0          # how hard it was hit, beside a sword
 var cut_down := false    # it fell to a blade, so not before the blade was here
 var mud := 0.0
 var risen := 0.0
@@ -436,8 +457,8 @@ func show_state(s,land,dt:=0.0):
 	if braced:
 		# Not before the blade is here, and then for a little longer.
 		due -= dt
-		struck = .7*clampf(1+due/JOLT,0,1) if due<=0 else 0.0
-		braced = due>-JOLT
+		struck = .7*clampf(1+due/(JOLT*jolt),0,1) if due<=0 else 0.0
+		braced = due>-JOLT*jolt
 	if s.health>0:
 		cut_down = false
 	elif cut_down:
@@ -471,7 +492,8 @@ func show_state(s,land,dt:=0.0):
 	colour(s)
 
 # A blade is on its way round and will be here in a moment.
-func brace(wait: float,last:=false):
+func brace(wait: float,last:=false,hard:=1.0):
+	jolt = hard
 	due = wait
 	braced = true
 	cut_down = last

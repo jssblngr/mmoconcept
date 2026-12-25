@@ -350,7 +350,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow26_24a","creature":"hare","count":3,"at":[5086.5,4618.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow26_24d","creature":"deer","count":4,"at":[5139.5,4719.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow26_24d","creature":"deer","count":4,"at":[5139.5,4719.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl26_24a","creature":"bristleback","count":1,"at":[4998.5,4617.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl26_24b","creature":"hare","count":4,"at":[5164.5,4640.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl26_24c","creature":"stoat","count":4,"at":[5027.5,4756.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl26_24d","creature":"strider","count":1,"at":[5047.5,4674.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

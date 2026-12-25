@@ -319,7 +319,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath15_39a","creature":"fox","count":1,"at":[2926.5,7513.5],"variant":"moor_fox"}
+		{"name":"Heath15_39a","creature":"fox","count":1,"at":[2926.5,7513.5],"variant":"moor_fox"},
+		{"name":"Prowl15_39a","creature":"marmot","count":5,"at":[2992.5,7517.5],"variant":"moor_marmot"}
 	],
 	"residents": [],
 	"regions": [],

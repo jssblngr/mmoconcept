@@ -1,6 +1,6 @@
 # systemd unit for a Linux VPS. install-linux.sh fills in the folder.
 [Unit]
-Description=The Clearing dedicated server
+Description=Thrice Owed dedicated server
 After=network-online.target
 Wants=network-online.target
 

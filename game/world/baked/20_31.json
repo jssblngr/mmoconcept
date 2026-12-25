@@ -346,7 +346,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow20_31b","creature":"strider","count":1,"at":[3877.5,6132.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Meadow20_31c","creature":"fox","count":1,"at":[3968.5,5986.5],"variant":"red_fox"}
+		{"name":"Meadow20_31c","creature":"fox","count":1,"at":[3968.5,5986.5],"variant":"red_fox"},
+		{"name":"Prowl20_31a","creature":"bristleback","count":1,"at":[4025.5,6061.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl20_31b","creature":"wolf","count":3,"at":[3899.5,5993.5],"variant":"grey_wolf"},
+		{"name":"Prowl20_31c","creature":"beetle","count":2,"at":[3924.5,6082.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl20_31d","creature":"grouse","count":4,"at":[3850.5,6064.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

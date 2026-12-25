@@ -56,9 +56,11 @@ func run():
 			var actor = test.actors[index]
 			# Neighbours who are up may stand on the spot first. Leave them out.
 			test.settle(actor)
-			for i in actor.near:
-				test.actors[i].health = 0
-				test.actors[i].dead_time = -1e6
+			# So may the rest of its den, once somebody's coming wakes them.
+			for i in Array(actor.near)+Array(actor.mates):
+				if i!=index:
+					test.actors[i].health = 0
+					test.actors[i].dead_time = -1e6
 			world.point = world.START if mode=="away" else actor.den
 			if mode=="fallen":
 				test.player.health = 0

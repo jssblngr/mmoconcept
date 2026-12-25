@@ -70,7 +70,7 @@ func mount():
 		tree.free()
 		model.free()
 		stone_hand = null
-		dagger = null
+		made = null
 		torch = null
 		glow_strength = 0.0
 	rig = "" if painted else Character.RIGS[body]
@@ -88,7 +88,7 @@ func mount():
 	mantle_cloth = null
 	if painted:
 		ember = Ember.put_in(skeleton.get_node("Moonstone"))
-		Ember.warm(ember,ember_heat)
+		Ember.warm(ember,ember_heat,ember_low)
 		# Under blankets there is no cape to work out (garb.gd bundle()).
 		if Painted.has_cape(painted) and not garb.has("blankets"):
 			cape_cloth = Painted.cape(painted,skeleton)
@@ -161,15 +161,17 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		show_giving(state,dt)
 	if moon:
 		moon.advance(self,dt)
-	var elapsed: float = state.INTERVAL - state.cooldown
+	var elapsed: float = state.interval-state.cooldown
+	var beat := Moves.clip(weapon,elapsed)
 	# Corrections and collision slides move the feet but must never steer
 	# the character. Only the opening swing briefly faces its strike.
-	var facing: Vector2 = state.swing_direction if elapsed < .28 else state.facing
+	var facing: Vector2 = state.swing_direction if elapsed<Moves.faces(weapon) else state.facing
 	if state.health <= 0:
 		fallen = minf(1,fallen+dt)
 	elif steer_body and not facing.is_zero_approx():
 		var angle := -atan2(facing.x,facing.y)
-		rotation.y = angle if dt==0 else lerp_angle(rotation.y,angle,.32)
+		# Whoever is posed less often (companion.gd) turns as quickly as anybody.
+		rotation.y = angle if dt==0 else lerp_angle(rotation.y,angle,.32 if dt<.02 else 1-pow(.68,dt*60))
 	var distance := travel.length()
 	speed = move_toward(speed,distance/dt if dt>0 else 0.0,dt*42)
 	# Walk and run share foot phase. Scale cadence with the shortened stride near idle.
@@ -186,12 +188,12 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	sample("Walk",phase)
 	sample("Run",phase*player.get_animation("Run").length)
 	sample("Hit",reaction)
-	sample("Swing",elapsed)
+	sample("Swing",beat)
 	sample("Fall",fallen)
 	tree.set("parameters/Stride/blend_amount",run)
 	tree.set("parameters/Move/blend_amount",moving)
 	tree.set("parameters/Flinch/blend_amount",sin(PI*clampf(reaction/player.get_animation("Hit").length,0,1)))
-	tree.set("parameters/Attack/blend_amount",smoothstep(0,.05,elapsed)*(1-smoothstep(.31,.43,elapsed)))
+	tree.set("parameters/Attack/blend_amount",smoothstep(0,.05,beat)*(1-smoothstep(.31,.43,beat))*(.35 if weapon=="Maul" else 1.0))
 	tree.set("parameters/Down/blend_amount",smoothstep(0,.12,fallen))
 	tree.advance(0)
 	if painted:
@@ -205,6 +207,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 			roll_bow(run*moving)
 			raise_bow(dt)
 			Painted.left_fist(self)
+		if made and made.visible:
+			Moves.hold(self,elapsed,1.0-float(tree.get("parameters/Down/blend_amount")))
 		if acting:
 			acting.act(self,dt)
 		if distant:
@@ -351,10 +355,14 @@ func strides() -> Array:
 const Ember = preload("res://ember.gd")
 var ember := []              # its looks
 var ember_heat := 1.0
-func warm_ember(heat: float):
-	if absf(heat-ember_heat)>.004 or (heat!=ember_heat and heat in [0.0,1.0]):
+var ember_low := 0.0
+# brightness: how bright it burns once it is lit (training.gd bright).
+func warm_ember(heat: float,brightness:=1.0):
+	var low := 1-clampf(brightness,0,1)
+	if absf(heat-ember_heat)>.004 or (heat!=ember_heat and heat in [0.0,1.0]) or absf(low-ember_low)>.004:
 		ember_heat = heat
-		Ember.warm(ember,heat)
+		ember_low = low
+		Ember.warm(ember,heat,low)
 
 func holding_stone() -> bool:
 	return stone_wanted if painted else stone_hand!=null and stone_hand.visible
@@ -408,12 +416,14 @@ func carry(amount: float, item: String):
 	var shown: bool = amount>.6 and torch_hand!=Painted.HOLDS[item] and not (item=="Sword" and tool)
 	skeleton.get_node(item).visible = shown and (item!="Sword" or weapon=="Sword")
 	if item=="Sword":
-		show_dagger(shown and weapon=="Dagger")
+		show_made(shown and Moves.MODELS.has(weapon))
 
-# What a painted traveller carries in the right hand: Sword, Dagger or nothing.
-# Only a picture; what a swing does is the same (encounter.gd).
+# What a painted traveller carries in the right hand (weapons.gd), or nothing.
+# Only a picture: the rules go by the book.
+const Moves = preload("res://moves.gd")
 var weapon := "Sword"
-var dagger: BoneAttachment3D
+# Whichever is made in code (moves.gd MODELS), in the right fist.
+var made: BoneAttachment3D
 
 func arm(next: String):
 	if next!=weapon:
@@ -421,22 +431,23 @@ func arm(next: String):
 		redress_preview()
 		carry(held.Sword,"Sword")
 
-func show_dagger(shown: bool):
-	if not shown and not is_instance_valid(dagger):
+func show_made(shown: bool):
+	if not shown and not is_instance_valid(made):
 		return
-	if not is_instance_valid(dagger):
-		dagger = BoneAttachment3D.new()
-		dagger.name = "Dagger"
-		skeleton.add_child(dagger)
-		dagger.bone_name = "HandR"
-		var blade := MeshInstance3D.new()
-		blade.mesh = preload("res://voyage/dagger.gd").model()
-		dagger.add_child(blade)
-		blade.position = Painted.grip(painted)
-		blade.scale = Vector3.ONE*Painted.of(painted).hand
+	if not is_instance_valid(made):
+		made = BoneAttachment3D.new()
+		made.name = "Made"
+		skeleton.add_child(made)
+		made.bone_name = "HandR"
+		var piece := MeshInstance3D.new()
+		made.add_child(piece)
+		piece.position = Painted.grip(painted)
+		piece.scale = Vector3.ONE*Painted.of(painted).hand
 		if torch_hand:
-			blade.layers = 2
-	dagger.visible = shown
+			piece.layers = 2
+	if shown:
+		made.get_child(0).mesh = Moves.MODELS[weapon].model()
+	made.visible = shown
 
 # Wearable cuts by mantle id.
 const CUTS = {"": "", "ember": "Ember", "fern": "Fern", "dusk": "Dusk", "tide": "Tide"}
@@ -824,8 +835,9 @@ func dye(who: String):
 	outfit.material_override = cloth
 
 func show_arc(streak,state):
-	var elapsed: float = state.INTERVAL-state.cooldown
-	streak.visible = elapsed>=.08 and elapsed<.25 and state.health>0
+	# The arc is a sword's. A stab and a chop have none.
+	var elapsed: float = state.interval-state.cooldown
+	streak.visible = elapsed>=.08 and elapsed<.25 and state.health>0 and not Moves.MODELS.has(weapon)
 	if streak.visible:
 		var tip := arc_anchor()
 		streak.position.y = tip.y
@@ -874,6 +886,7 @@ func show_stone(equipped: bool):
 	gem.mesh = Ember.bare(.05)
 	gem.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	ember = Ember.looks(ember_heat)
+	Ember.warm(ember,ember_heat,ember_low)
 	for i in 2:
 		gem.set_surface_override_material(i,ember[i])
 	palm.add_child(gem)
@@ -989,6 +1002,33 @@ func hold_out(side: String,reaches: Vector3,stands: Vector3,amount: float,sags:=
 	turn_bone(arm,root.inverse()*upper_turn,amount)
 	turn_bone(elbow,upper_turn.inverse()*lower_turn,amount)
 	turn_bone(hand,lower_turn.inverse()*palm_turn,amount)
+
+# The left hand goes to a point on what is in the right fist, as far along it as
+# that says.
+func reach_for(on: Vector3,amount: float):
+	var right := skeleton.get_bone_global_pose(skeleton.find_bone("HandR"))
+	var size: float = Painted.of(painted).hand
+	var there: Vector3 = right*(fist()+on*size)
+	var along := (right.basis*Vector3.FORWARD).normalized()
+	var hand := skeleton.find_bone("HandL")
+	var elbow := skeleton.get_bone_parent(hand)
+	var arm_ := skeleton.get_bone_parent(elbow)
+	var upper := skeleton.get_bone_global_pose(arm_).origin
+	var long := upper.distance_to(skeleton.get_bone_global_pose(elbow).origin)+skeleton.get_bone_global_pose(elbow).origin.distance_to(skeleton.get_bone_global_pose(hand).origin)
+	var turn := (model.transform.basis*skeleton_turn()).orthonormalized()
+	# The palm is a hand's breadth short of what it holds.
+	var way := turn*(there-upper)
+	way -= way.normalized()*.07*size
+	way *= .515/long
+	var points := turn*along
+	hold_out("L",Vector3(-way.x,way.y,way.z),Vector3(-points.x,points.y,points.z),amount,Vector3(.7,-1,.1))
+
+# Bend forward at a bone, as seen by whoever faces the way they do.
+func tip(bone: int,angle: float):
+	var parent := skeleton.get_bone_global_pose(skeleton.get_bone_parent(bone)).basis.get_rotation_quaternion()
+	var side := (model.transform.basis*skeleton_turn()).orthonormalized().inverse()*Vector3.RIGHT
+	var turn := Quaternion((parent.inverse()*side).normalized(),-angle)
+	skeleton.set_bone_pose_rotation(bone,turn*skeleton.get_bone_pose_rotation(bone))
 
 # ------------------------------------------------------------ a tool at work
 # Something in the right fist in place of the sword while at a work

@@ -2,9 +2,11 @@
 
 ## The painted map
 
-![The Penobay Reach, labelled concept painting](art/concepts/maps/penobay-reach.png)
+[![The Penobay Reach, painted to scale](art/concepts/maps/thrice-owed-reach.jpg)](art/concepts/maps/thrice-owed-reach.jpg)
 
-The newest drawn map of the world, and the look to aim for. The [unlabelled painting](art/concepts/maps/penobay-reach-unlabeled.jpg) is the map players open with **M** in the game, under fog. It is not to scale: the painting gives places room by how much they matter. It also shows country that isn't built yet. [What each place is meant to be](penobay-reach.md).
+The whole region, painted over the game's own chart. Every shore, river, lake, road and village is where it is in the world. Buildings, trees and hills are drawn far larger than life. It also shows country that isn't built yet. [What each place is meant to be](penobay-reach.md), and [how it was painted and measured](art/concepts/maps/painted/README.md).
+
+**The map under M in the game is still [the older painting](art/concepts/maps/penobay-reach.png).** That one isn't to scale: it gives places room by how much they matter.
 
 ## The lie of the land
 
@@ -18,9 +20,9 @@ The whole region to scale, for judging sizes and distances. It shows the shape o
 
 ## How far you can go today
 
-[![Everywhere a traveller can walk](art/travel-map.jpg)](art/travel-map.jpg)
+[![Everywhere a traveller can walk, painted](art/travel-map-painted.jpg)](art/travel-map-painted.jpg)
 
-The world as built in 0.62, seen from straight above. The game drew it from its own tiles, trees and buildings. Everything bright inside the gold line can be walked on the first day, about 25 km².
+The world as built in 0.81. Everything inside the gold line can be walked on the first day, about 25 km². Fog covers what isn't in the game yet. The gold line, the routes and the minutes come from the game itself. [The same map, seen from straight above in the game](art/travel-map.jpg).
 
 | From Pebblewick to | Running, by the shortest line |
 | --- | --- |
@@ -35,7 +37,13 @@ The game's own movement code ran each of these, slopes included, with no creatur
 - **The edge is always cliff or water.** Nobody meets an invisible wall.
 - **Not built yet:** Crosswind, Mudpool and Longreach, the land past the eastern cliffs, and the forest beyond the southern edge.
 
-**Redraw it when the land changes** with `sh tools/penobay/travel_map.sh`. It takes about six minutes on Linux, and the script says what it needs.
+**Redraw it when the land changes** with `sh tools/penobay/travel_map.sh`. It takes about six minutes on Linux, and the script says what it needs. Then `python3 tools/penobay/painted_maps.py` moves the fog on the painted one.
+
+## The land so far
+
+[![The Penobay Reach, and fog over everything beyond it](art/concepts/maps/thrice-owed-world.jpg)](art/concepts/maps/thrice-owed-world.jpg)
+
+There is far more land than the Reach. Fog covers all of it except what is in the game, and it lifts as the world grows.
 
 ## Maps that give things away
 

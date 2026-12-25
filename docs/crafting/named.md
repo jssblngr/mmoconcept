@@ -1,6 +1,6 @@
 # Creatures with names, and what they leave
 
-*Design, 25 December 2026. **Spoilers, more than any other page.** Only Old Marrow, the Queen and the old fish are built. [Everything else](items.md) · [Weapons](weapons.md)*
+*Design, 25 December 2026. **Spoilers, more than any other page.** Only Old Marrow, the Queen and the old fish are built, and of the things to wear only [Marrow’s claw](#built-old-marrows-claw), since 0.75. [Everything else](items.md) · [Weapons](weapons.md)*
 
 **Asked for by the creator, 25 December:** "NM style horizontal progression rare drops. A rare creature may drop a crafting component that can be made into a healer's amulet that increases healing output by 1% (hidden numbers of course)."
 
@@ -41,7 +41,7 @@ Lessons add less and less as you get further. A percentage doesn't. So the same 
 | **Tithe,** a barn rat the size of a cat | North Farms grain sheds, after dark | Never fights. Takes something small from your satchel and runs. Catch it and you have it back, with a button that isn't yours | A gnawed button | Ring: **the button ring.** Balance comes back 1% sooner |
 | **Moonjack,** a white jack hare | The dunes and the moor, bright half of the moon | Can't be run down. Somebody has to drive it and somebody has to wait | A white hare's foot | Necklace: **Moonjack's foot.** One bite in 200 more goes wide |
 | **Old Pinch,** a great crab with one claw | The coves, at low water | Walks *into* the sea when hurt and comes out behind you | A crab's eye, a chalky bead | Ring: **the crab's-eye ring.** Bites take 1% less |
-| **Old Arrears,** the fish under the pier. *Built* | The West Pier, high water | You have to let him go. He leaves the hook he has carried for years | A very old hook | Ring: **the hook ring,** bent round and filed smooth. 3% longer to answer each pull |
+| **Old Arrears,** the fish under the pier. *Built* | The West Pier, high water | You have to let him go. He leaves the hook he has carried for years | A very old hook | Ring: **the hook ring,** bent round and filed smooth. Fishing skill +1%. *Creator, 25 December.* It waits for [fishing skill](fishing.md#not-built-yet-skill-and-gear) to exist |
 | **The Heron Who Was Here First** | A pool in Tamarak, at dawn | Nothing to kill. Stand still in the water beside it until it has finished. It takes a while | A long plume | Ring: **the heron ring,** the plume wound round ash and lacquered. Spirit comes back 1.5% sooner while you stand still |
 
 ### For regular groups
@@ -61,7 +61,7 @@ Lessons add less and less as you get further. A percentage doesn't. So the same 
 | --- | --- | --- | --- | --- |
 | **Basker,** an ancient mossback | A warm rock by the river, clear noon | Has lain in the sun so long that the stone in him is warm. He isn't angry. He'd like you to leave | A warm stone | Necklace: **the healer's amulet.** Mending others gives 1% more |
 | **Grey Aud,** a she-wolf | The downs, winter nights | Never bites first. Her pack does as she looks | A worn eye-tooth | Necklace: **Grey Aud's tooth.** One blow in 100 more counts double, while a friend is close |
-| **Old Marrow,** the bear. *Built* | His den in the Blackspruce | One bear, one den. He's the exception that is always at home | His claw | Necklace: **Marrow's claw.** Two-handed blows cost 1% less Balance |
+| **Old Marrow,** the bear. *Built* | His den in the Blackspruce | One bear, one den. He's the exception that is always at home | His claw | Necklace: **Marrow's claw.** Two-handed blows cost 1% less Balance. *[Built](#built-old-marrows-claw)* |
 | **The Sexton,** a Queen's warden | The hive's Bonepit | Buries the dead redjaws, and will bury you. Politely | Clear amber | Necklace: **clear amber, set.** For Paladins. Osric's lesson needs it |
 | **The Redjaw Queen.** *Built* | The hive, back after 90 to 144 minutes | As she is | Queen's amber | Necklace: **Queen's amber, set.** For the Blightblade, once somebody teaches one |
 
@@ -112,7 +112,7 @@ Lessons add less and less as you get further. A percentage doesn't. So the same 
 | **Two that heal** | 2% healing | No effect comes as both a necklace and a ring. *Keep to this with every new one* |
 | **Two that keep you standing:** the heart-bone and the crab's-eye ring | 1% more Health and bites 1% smaller, so about 2% harder to fell | Nothing. It's the closest anybody gets to wearing the same thing twice, and as far as I'd go |
 | **Buy them all** | Sixteen pieces | One necklace and one ring at a time |
-| **Camp Old Marrow** | He's always at home | He teaches fewer and fewer people, and the part only comes when somebody there still learns |
+| **Camp Old Marrow** | He's always at home | He counts once each of the world's days. He teaches fewer and fewer people, and the part only comes when somebody there still learns |
 
 **The rule for every one to come:** about 1% if it always works, 3 to 5% if it only works sometimes. Never running speed, never how far you see, never what you can carry. Those are the three everybody would have to have.
 
@@ -124,6 +124,35 @@ Lessons add less and less as you get further. A percentage doesn't. So the same 
 - **Sixteen small pictures,** and sixteen residents with something to say. That's more than all the code.
 
 **The smallest experiment: Old Marrow's claw.** He's there, he falls, the draw works. Give him the claw with rising odds, one place at the neck, and Petra to set it. The ring can wait. If three people talk about it for a week, build Basker.
+
+## Built: Old Marrow's claw
+
+*0.75, 25 December, at the creator's word. Not yet tried on a Mac.* [What I chose myself](../decisions.md#25-december--the-first-necklace)
+
+| | |
+| --- | --- |
+| ![A long pale claw on the stones beside a bundle](../art/named/claw.jpg) | ![Petra knows what it is, and the place at the neck](../art/named/petra.jpg) |
+
+1. **He falls.** Once each of the world's days (100 minutes), and only if he still teaches somebody there, there's a chance: one in twenty, then two, then three, until he has given it. Everybody who took part may reach for it.
+2. **Petra knows it.** Stand before her at Fort Rostock with it in the satchel and ask. She hangs it for a bear hide and four glints. He always leaves a hide.
+3. **It's worn at the neck.** A blow with Bram's heavy hilt costs 1% less Balance. To anybody without the hilt it's only a claw on a cord.
+4. **Petra and Wynn notice it,** once a visit.
+
+**Nobody else can see it yet.** It gets a model on the real bodies, once they're on `main`.
+
+### Mac playtest route
+
+Solo, about eight minutes. Nothing here can be reached in a shared world.
+
+1. Take a traveller who has had a few lessons. Press **F9** and choose *Old Marrow's country*. Press **K**, so nothing can hurt you, and **Shift+K**, so that one good blow brings him down and he is sure to leave it. The log confirms both.
+2. His den is about sixty steps south-east. Bring him down. Do you see the claw lying there, and would you know it for one? Pick everything up. *(A brand-new traveller mostly misses him, and may need a few minutes.)*
+3. Open the satchel (**I**) and choose the claw. Try to set it down.
+4. Press **F9** and go inside Fort Rostock. Talk to Petra and ask her. Say no first, then ask again. If you are short of glints, sell the other hides to Nib in Pebblewick.
+5. Open the character page (**C**), choose the neck, and put it on. Is the page too crowded with five places on the left?
+6. Talk to Petra once more. Then press **F9** for the Southern Forest and find Wynn, the charcoal burner, south-east of there at (2258, 1677). **F3** shows where you are. The first time you meet she only says hello.
+7. If you have Bram's hilt, fight something. You shouldn't feel a difference, and nobody should.
+
+**To judge.** Do you care about it? Would you wear it if you knew it was 1%, and does it matter that nobody tells you? Is a week of evenings right for it, or too long?
 
 ## To decide
 

@@ -248,6 +248,7 @@ func show_self():
 	hero.set_body(body())
 	hero.set_guise([] if hooded() else trip.guise)
 	hero.arm("Dagger" if trip.stage>=RATS else "")
+	take_after(trip.people)
 	hero.show_torch("")
 	hero.show_stone(false)
 	hero.dress("","","flax")
@@ -255,6 +256,18 @@ func show_self():
 		hero.raise_hood(body()==Wardrobe.HOODED)
 	ship.hang_cloak(not hooded())
 	coast.hud.visible = armed() and not coast.surveying
+
+# They fight in the hold as whoever they have said they are (0.82), so that a
+# Knott finds out here what a Knott is.
+func take_after(people_: String):
+	var p = fight.player
+	var had: float = p.vitality
+	if coast.births() and people_:
+		Wardrobe.Training.apply(p,"Traveller",{"Endurance":0,"Poise":0},Wardrobe.Training.PEOPLES.born[people_])
+	Wardrobe.Weapons.apply(p,Wardrobe.Weapons.FIRST)
+	if p.vitality!=had:
+		p.health = p.vitality
+		p.balance = p.capacity
 
 # ---------------------------------------------------------------- the story
 
@@ -1055,6 +1068,9 @@ func with_one_of(id: String,text: String):
 		rows.append(row("cloak",words.wonder))
 	if weighing!=id:
 		rows.append_array(asks(d))
+		if coast.births():
+			var ask: String = words.ours if mine else words.theirs
+			rows.append(row("good",ask))
 	var said := text
 	if not said:
 		if not hooded():
@@ -1121,9 +1137,12 @@ func answer(key: String):
 			match key:
 				"cloak":
 					talk(id,says.choices.closet)
+				"good":
+					talk(id,says.people[id].good)
 				"claim":
+					# They hear what that people is good at before it is settled.
 					weighing = id
-					talk(id,says.people[id].sure)
+					talk(id,says.people[id].sure+("\n\n"+says.people[id].good if coast.births() else ""))
 				"unsure":
 					weighing = ""
 					talk(id)

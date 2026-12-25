@@ -444,7 +444,8 @@
 	"dens": [
 		{"name":"Meadow23_20a","creature":"hare","count":4,"at":[4552.5,3905.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow23_20e","creature":"fox","count":1,"at":[4451.5,3986.5],"variant":"red_fox"},
-		{"name":"Shore23_20f","creature":"heron","count":2,"at":[4571.5,4023.5],"variant":"grey_heron"}
+		{"name":"Shore23_20f","creature":"heron","count":2,"at":[4571.5,4023.5],"variant":"grey_heron"},
+		{"name":"Prowl23_20a","creature":"fox","count":1,"at":[4464.5,3852.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

@@ -418,7 +418,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath11_34a","creature":"strider","count":2,"at":[2174.5,6688.5],"variant":"crested_strider"},
-		{"name":"Heath11_34b","creature":"grouse","count":5,"at":[2280.5,6598.5],"variant":"moor_grouse"}
+		{"name":"Heath11_34b","creature":"grouse","count":5,"at":[2280.5,6598.5],"variant":"moor_grouse"},
+		{"name":"Prowl11_34a","creature":"hare","count":4,"at":[2206.5,6582.5],"variant":"white_hare: 2, jack_hare: 1"},
+		{"name":"Prowl11_34b","creature":"stoat","count":2,"at":[2295.5,6702.5],"variant":"dusk_stoat: 1, white_stoat: 2"}
 	],
 	"residents": [],
 	"regions": [],

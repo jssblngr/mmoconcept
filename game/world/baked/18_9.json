@@ -480,7 +480,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow18_9a","creature":"hare","count":3,"at":[3486.5,1832.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Marsh18_9d","creature":"wisp","count":4,"at":[3620.5,1813.5],"variant":"marsh_wisp"}
+		{"name":"Marsh18_9d","creature":"wisp","count":4,"at":[3620.5,1813.5],"variant":"marsh_wisp"},
+		{"name":"Prowl18_9a","creature":"grouse","count":3,"at":[3586.5,1874.5],"variant":"wood_grouse"},
+		{"name":"Prowl18_9b","creature":"stoat","count":2,"at":[3553.5,1809.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl18_9c","creature":"hound","count":3,"at":[3512.5,1906.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

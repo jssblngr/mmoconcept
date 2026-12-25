@@ -6,6 +6,8 @@ const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Named = preload("res://named.gd")
+const Weapons = preload("res://weapons.gd")
 # Items, starting clothes, shop stock, selling prices and the first wage live
 # in data/items.json.
 static var GOODS: Dictionary = Content.data("items")
@@ -59,9 +61,49 @@ static var CAPTAINS_PAY: int = PASSAGE.pay
 var voyage := {}
 # Whether the captain has already paid them off, which happens once.
 var sailed := false
-# What hangs at the right hip. Only a picture: a blow is a blow.
+# What hangs at the right hip (weapons.gd). Travellers from before 0.76 have a
+# sword, whoever has landed since the captain's dagger.
 var blade := "Sword"
 const BLADES := ["Sword","Dagger"]
+# A weapon tried out (coast.gd try_weapon): development, solo only. It is never
+# saved or sent, and nothing the server does ever sets it. practised: as somebody
+# would hold it who has all the training it asks for.
+var lent := ""
+var practised := true
+
+func wielded() -> String:
+	return lent if lent else blade
+
+# Returns what is said of it.
+func lend(id: String,as_practised: bool) -> String:
+	if viewing or not Weapons.ALL.has(id):
+		return ""
+	var sits := 1.0 if as_practised else Weapons.fit(id,lessons)
+	if sits<0:
+		return Weapons.of(id).refused
+	if Weapons.two_handed(id):
+		for hand in HANDS:
+			if worn[hand]:
+				hold(worn[hand],"")
+		stone = false
+	elif worn.Right:
+		hold(worn.Right,"")
+	free_both()
+	lent = "" if id==blade else id
+	practised = as_practised
+	apply_training()
+	if fight:
+		Weapons.change(fight.player)
+	return Weapons.of(id).badly if sits<1 else Weapons.of(id).taken
+
+# Something else is wanted in a hand that a bow or a big weapon needs.
+func free_both():
+	stow_bow()
+	if lent and Weapons.two_handed(lent):
+		lent = ""
+		apply_training()
+		if fight:
+			Weapons.change(fight.player)
 # Who a hooded game master is underneath.
 var under := ""
 # The colours and pattern chosen at the barber's mirror (0.60, guise.gd). Like
@@ -97,18 +139,39 @@ static func choice(v: Dictionary) -> String:
 
 # Down the gangway: who they chose to be, for good, with what the captain gave
 # them. The same for everyone, whatever a client says happened on the way.
-func land(as_body: String,as_guise = null) -> bool:
+# births: whether somebody who lands here is one of their people from now on
+# (0.82, peoples.json). It is a mark among their visits, and stays.
+func land(as_body: String,as_guise = null,births:=false) -> bool:
 	if voyage.is_empty() or not chosen(as_body):
 		return false
 	body = as_body
 	guise = Guise.tidy(as_body,as_guise)
 	under = ""
 	if not sailed:
-		blade = "Dagger"
+		blade = Weapons.FIRST
 		glints += CAPTAINS_PAY
 	sailed = true
 	voyage = {}
+	var newly: bool = births and Training.BORN not in visits
+	if newly:
+		visits.append(Training.BORN)
+	apply_training()
+	if newly and fight:
+		# Rested, with as much Health as they have now, more or less than before.
+		fight.player.health = fight.player.vitality
+		fight.player.balance = fight.player.capacity
+		fight.player.spirit = fight.player.spirit_max
 	return true
+
+# What they were born with, and who they were born to be is the body they have. {}
+# for everybody who landed before 0.82.
+func birth() -> Dictionary:
+	return Training.birth(visits,body,under)
+
+# Somebody from before who could cross once more, to choose again and be born to
+# their people. births as in land.
+func could_cross(births: bool) -> bool:
+	return births and voyage.is_empty() and Training.BORN not in visits
 
 # Back aboard, already in port, with every door open: the host's way to let
 # somebody choose again (server/admin.gd sail).
@@ -161,11 +224,18 @@ func own_light() -> bool:
 func lit_up() -> bool:
 	return seen.get("light",[false])[0] if viewing else moon.on
 
-# How bright a Healer's ember burns, 0 to 1: how it looks in the hand and
-# whether it mends anybody (care.gd equipped). Whatever is ever to make one
-# burn lower than another belongs here.
+# Whether they have a sun ember of their own. A Healer has, and so has a Fighter
+# who asked Sella for a coal and lit it.
+func has_ember() -> bool:
+	return profession=="Healer" or profession=="Fighter" and Coal.LIT in visits
+
+# How bright it burns, 0 to 1: how it looks in the hand and how well it mends
+# (care.gd). It goes by what they have learned (training.gd bright).
 func ember() -> float:
-	return 0.0 if dark else 1.0
+	return 0.0 if dark or not has_ember() else fight.player.ember if fight else 1.0
+
+func ember_title() -> String:
+	return "Dark ember" if dark else "Dim ember" if ember()<Coal.BRIGHT else "Sun ember"
 var profession := "Traveller"
 var stone := false
 var hood := false
@@ -175,10 +245,13 @@ var body := PERSON
 # else is in that hand; a Healer's ember needs the left.
 const HANDS := ["Left","Right"]
 const TORCH := "torch"
-var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots,"Left":"","Right":""}
+var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots,"Left":"","Right":"","Neck":""}
 var bag: Dictionary = GOODS.bag.duplicate()
 # Which of BAGS holds it all (0.47). A larger one replaces the last.
 var pack := FIRST_BAG
+# What lies in their sea chest (0.73, sea_chest.gd), which came off the ship with
+# them: item id to how many, like the bag.
+var chest := {}
 # Maps bought or earned, by id, besides those everyone starts with.
 var charts := []
 var practice := 0
@@ -214,6 +287,8 @@ func change(id: String, remove: bool) -> bool:
 		bag[id] -= 1
 		if bag[id] == 0:
 			bag.erase(id)
+	if slot==Named.NECK:
+		apply_training()             # the one thing worn that does something
 	return true
 
 # Never refuses: gifts, pledges and older saves may overfill the bag. A full
@@ -239,11 +314,23 @@ static func spaces_for(id: String,count: int) -> int:
 		"": return ceili(float(count)/STACK)
 	return count
 
-func used() -> int:
+# How many spaces a lot of things fill, in a bag or in the sea chest.
+static func filled(things: Dictionary) -> int:
 	var total := 0
-	for id in bag:
-		total += spaces_for(id,bag[id])
+	for id in things:
+		total += spaces_for(id,things[id])
 	return total
+
+func used() -> int:
+	return filled(bag)
+
+# How many more of something fit among other things, in so much room.
+static func fits(things: Dictionary,id: String,room: int) -> int:
+	var free := maxi(0,room-filled(things))
+	match ITEMS[id].slot:
+		"Hand": return 1
+		"": return posmod(-things.get(id,0),STACK)+free*STACK
+	return free
 
 func room_for(id: String) -> bool:
 	var held: int = bag.get(id,0)
@@ -274,15 +361,25 @@ func gather(items: Array) -> Dictionary:
 		taken[id] = taken.get(id,0)+1
 	return {"taken":taken,"left":left}
 
-# Goods to leave on the ground: one, or all of a kind. Clothing stays.
+# Goods to leave on the ground: one, or all of a kind. Clothing stays, and a
+# necklace may go to somebody else (named.gd).
 func set_down(id: String,every: bool) -> Array:
-	if not ITEMS.has(id) or ITEMS[id].slot or bag.get(id,0)<=0:
+	if not ITEMS.has(id) or ITEMS[id].slot not in ["",Named.NECK] or bag.get(id,0)<=0:
 		return []
 	var items := []
 	items.resize(bag[id] if every else 1)
 	items.fill(id)
 	spend(id,items.size())
 	return items
+
+# Something of theirs that nobody took comes back, however full the bag. True if it
+# is in there, false if they have another by now: then it is in their sea chest.
+func recover(id: String) -> bool:
+	if ITEMS[id].slot and (bag.has(id) or worn.values().has(id)):
+		chest[id] = chest.get(id,0)+1
+		return false
+	add(id)
+	return true
 
 # What stands between this traveller and a larger bag, or "" when it is theirs
 # to have: "small", "glints" or the id of a good they are short of.
@@ -346,7 +443,7 @@ func hold(id: String,hand: String) -> bool:
 		worn[hand] = id
 		if hand=="Left":
 			stone = false
-		stow_bow()
+		free_both()
 	else:
 		add(id)
 	return true
@@ -360,13 +457,13 @@ func holding(id: String) -> String:
 func free_hand() -> String:
 	return "Right" if stone else "Left"
 
-# A Healer's ember in the palm, or stowed. A torch there changes hands.
+# Their ember in the palm, or stowed. A torch there changes hands.
 func show_stone(out: bool) -> bool:
-	if profession!="Healer":
+	if not has_ember():
 		return false
 	stone = out
 	if out:
-		stow_bow()
+		free_both()
 	if out and worn.Left:
 		var held: String = worn.Left
 		worn.Left = ""
@@ -388,6 +485,7 @@ func take_bow(out: bool) -> bool:
 			if worn[hand]:
 				hold(worn[hand],"")
 		stone = false
+		free_both()
 	archery.take_up(out)
 	return true
 
@@ -407,8 +505,8 @@ func torch_line() -> String:
 	if not hand:
 		return "You put out your torch."
 	if hand=="Right":
-		return "Torch lit, in your right hand. Your sword is put away."
-	return "Torch lit, in your left hand."+(" Your ember is stowed." if profession=="Healer" else "")
+		return "Torch lit, in your right hand. Your %s is put away." % Weapons.of(wielded()).title.to_lower()
+	return "Torch lit, in your left hand."+(" Your ember is stowed." if has_ember() else "")
 
 const Training = preload("res://training.gd")
 const Care = preload("res://care.gd")
@@ -485,19 +583,22 @@ func apply_training():
 		var p = fight.player
 		var stats: Dictionary = seen.get("stats",{})
 		p.capacity = stats.get("capacity",p.capacity)
+		Weapons.show(p,blade)
 		p.swing_cost = stats.get("swing_cost",p.swing_cost)
+		p.shot_cost = stats.get("shot_cost",p.swing_cost)
 		p.spirit_max = stats.get("spirit_max",p.spirit_max)
 		p.quick = stats.get("quick",p.quick)
+		p.ember = stats.get("ember",1.0)
 		p.cold = seen.get("light",[false,false])[1]
 		fight.motion.passes = {}
 		for way in seen.get("ways",[]):
 			fight.motion.passes[way] = true
 		return
-	Training.apply(fight.player,profession,lessons)
+	Training.apply(fight.player,profession,lessons,birth())
 	fight.player.cold = moon.cold>0
-	fight.player.heavy = "weighted_hilt" in visits
+	Weapons.apply(fight.player,wielded(),1.0 if lent and practised else clampf(Weapons.fit(wielded(),lessons),0,1),"weighted_hilt" in visits)
 	if fight.player.heavy:
-		fight.player.swing_cost += 6.0
+		fight.player.swing_cost *= Named.heavy_balance(worn)
 	fight.motion.passes = Training.passes(lessons,fight.motion.map.ways)
 	fight.motion.passes.merge(Toll.open(self,fight.motion.map.gates))
 
@@ -534,9 +635,11 @@ func choose(role: String) -> bool:
 		return false
 	if (role=="Healer" and RAW_STONE not in visits) or (role=="Fighter" and not seasoned_enough()):
 		return false
-	visits.erase(CALLED)
-	visits.erase(RAW_STONE)
-	coal = Coal.NONE
+	# A Fighter keeps what they had begun with Sella: she lights no less for them.
+	if role=="Healer":
+		visits.erase(CALLED)
+		visits.erase(RAW_STONE)
+		coal = Coal.NONE
 	profession = role
 	if fight:
 		fight.care.practice_patient = null
@@ -632,7 +735,7 @@ func collect(id: String,skill: String) -> String:
 	materials[skill] = limit
 	lessons.get_or_add(skill,0)
 	# Since 0.40 a teacher never says how many lessons a set holds.
-	return "Here are fresh materials in %s. Press L and select Train to begin." % Training.title(skill)
+	return Training.COURSES[id].lines.get("gives","Here are fresh materials in %s. Press L and select Train to begin." % Training.title(skill))
 
 func manage(skill: String,action: String) -> bool:
 	if skill not in materials:
@@ -758,6 +861,8 @@ func kill_line(kind: Dictionary) -> String:
 	elif gain<kind.xp*Training.STANDING.little_below:
 		key = "little"
 	var line: String = lines.get(key,"The {name} falls.")
+	if Named.CREATURES.has(kind.get("id","")):
+		line = line.replace("the {name}","{name}")       # it is a name
 	return line.format({"name":kind.name})
 
 # A negative amount uses the ordinary diminishing gain. Shared play may keep
@@ -843,21 +948,23 @@ func bind(encounter):
 	apply_training()
 
 func save() -> bool:
-	if file=="":
-		return true
+	return file=="" or archive.write(file,as_they_stand())
+
+# All that is kept of them, as of this moment.
+func as_they_stand() -> Dictionary:
 	if fight:
 		var p = fight.player
 		var point: Vector2 = fight.motion.point
 		# Retain a zero pulse timer for readers of the original v3 format.
 		checkpoint = {"x":point.x,"n":point.y,"storey":fight.motion.storey,"dx":p.facing.x,"dn":p.facing.y,
 			"spirit":p.spirit,"quiet":p.quiet,"pulse":0.0,"blow":Care.depth(p) if p.health<=0 else p.blow,
-			"hp":p.health,"balance":p.balance,"cooldown":p.cooldown,
+			"hp":p.health,"balance":p.balance,"cooldown":minf(p.cooldown,p.INTERVAL),
 			"sx":p.swing_direction.x,"sn":p.swing_direction.y}
 		if p.health<=0 and p.lain>0:
 			checkpoint.lain = p.lain
 		if fight.motion.crossed:
 			checkpoint.ice = true       # out over a frozen lake (motion.gd marooned)
-	return archive.write(file,record())
+	return record()
 
 func record() -> Dictionary:
 	var data := public_record()
@@ -877,6 +984,8 @@ func record() -> Dictionary:
 		data["pack"] = pack
 	if charts:
 		data["charts"] = charts
+	if chest:
+		data["chest"] = chest
 	# And these only for someone who came by ship, or is still aboard (0.58).
 	if voyage:
 		data["voyage"] = voyage
@@ -960,9 +1069,9 @@ func view() -> Dictionary:
 	var stats := {}
 	if fight:
 		var p = fight.player
-		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"spirit_max":p.spirit_max,"quick":p.quick}
+		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"shot_cost":p.shot_cost,"spirit_max":p.spirit_max,"quick":p.quick,"ember":snappedf(p.ember,.01)}
 	var out := {"body":body,"guise":shown_guise(),"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
-		"pack":pack,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
+		"pack":pack,"chest":chest,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},"coal":Coal.title(self),"dark":dark,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
@@ -985,6 +1094,9 @@ func restore_view(data: Dictionary):
 	for id in bag:
 		bag[id] = int(bag[id])
 	pack = data.get("pack",FIRST_BAG) if BAGS.has(data.get("pack")) else FIRST_BAG
+	chest = data.get("chest",{}).duplicate()
+	for id in chest:
+		chest[id] = int(chest[id])
 	charts = data.get("charts",[])
 	glints = int(data.get("glints",0))
 	visits = data.get("visits",[])
@@ -1033,6 +1145,10 @@ func restore_record(data):
 	hood = data.get("hood",false)
 	body = body_of(data.get("body"))
 	blade = data.get("blade") if data.get("blade") in BLADES else "Sword"
+	# Before 23 a dagger was only a picture of one and struck as a sword does.
+	# Whoever had it has a sword to show for it.
+	if data.get("version",1)<23:
+		blade = Weapons.PLAIN
 	voyage = passage(data.get("voyage",{}))
 	sailed = data.get("sailed",false)
 	under = data.get("under","") if chosen(data.get("under")) else ""
@@ -1041,6 +1157,9 @@ func restore_record(data):
 	bag = data.bag.duplicate()
 	pack = data.get("pack",FIRST_BAG) if BAGS.has(data.get("pack")) else FIRST_BAG
 	charts = data.get("charts",[]).duplicate()
+	chest = data.get("chest",{}).duplicate()
+	for id in chest:
+		chest[id] = int(chest[id])
 	if data.get("version",1)<4:
 		worn.merge(BASICS)
 		if profession=="Healer":
@@ -1051,6 +1170,8 @@ func restore_record(data):
 		worn.merge({"Left":"","Right":""})
 		if not bag.has(TORCH):
 			add(TORCH)
+	if data.get("version",1)<22:
+		worn.merge({"Neck":""})      # nor, before 0.75, anything at the neck
 	for id in bag:
 		bag[id] = int(bag[id])
 	practice = int(data.practice)
@@ -1081,11 +1202,17 @@ func restore_record(data):
 			slips[id] = clampi(int(let_slip[id]),0,999)
 	earth = Earth.read(data.get("earth"))
 	walks.read(data.get("walks",""),data.get("found",0))
+	visits = data.get("visits",[])
+	if data.get("version",1)<24 and profession=="Fighter":
+		# Before 24 no Fighter could have an ember, whatever they once began.
+		visits = visits.filter(func(id): return id not in [Coal.LIT,Coal.CALLED])
+	if data.get("version",1)<25:
+		visits = visits.filter(func(id): return id!=Training.BORN)
 	var out = data.get("dark",false)
-	dark = profession=="Healer" and out is bool and out
+	dark = has_ember() and out is bool and out
 	moon = Moonlight.read(data.get("moon"))
 	var warmth = data.get("coal")
-	coal = clampi(int(warmth),Coal.NONE,Coal.enough()) if profession=="Traveller" and (warmth is float or warmth is int) else Coal.NONE
+	coal = clampi(int(warmth),Coal.NONE,Coal.enough()) if profession!="Healer" and not has_ember() and (warmth is float or warmth is int) else Coal.NONE
 	if data.get("version",1)<6:
 		reserve = practice if not focus else 0
 		for skill in LESSONS:
@@ -1110,7 +1237,6 @@ func restore_record(data):
 	glints = int(data.get("glints",0))
 	rats = int(data.get("rats",0))
 	paid = data.get("paid",false)
-	visits = data.get("visits",[])
 	checkpoint = data.get("state",{})
 	apply_training()
 	if fight and checkpoint:

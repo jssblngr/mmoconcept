@@ -60,7 +60,7 @@ func run():
 		private_world.advance(scout)
 		extent = maxf(extent,scout.point.distance_to(scout.home))
 		check(map.clear_spot(scout.point),"patrol on open ground")
-	check(extent>3 and extent<=5.41,"authority patrols away from players")
+	check(extent>3 and extent<=scout.definition.patrol_reach+.01,"authority patrols away from players (%.1f m of %.1f)" % [extent,scout.definition.patrol_reach])
 	var b = w.people.Thorn
 	var c = w.people.Finn
 	var m = a.fight.motion

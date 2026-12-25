@@ -47,6 +47,7 @@ func _initialize():
 	press(40)
 	check(q.health==80,"unqualified")
 	a.book.profession = "Healer"
+	a.book.apply_training()
 	press(40)
 	check(q.health==80,"no tool")
 	w.action(a,1,"stone","","on")
@@ -216,6 +217,7 @@ func simultaneous():
 	middle.fight.player.health = 97
 	for g in [left,right]:
 		g.book.profession = "Healer"
+		g.book.apply_training()
 		g.book.stone = true
 		g.fight.motion.point = middle.fight.motion.point+Vector2(.82 if g==right else -.82,0)
 	var s = world.habitat.at_den("ReedSouth")
@@ -250,6 +252,7 @@ func combined():
 	a = w.people.Elm
 	b = w.people.Ash
 	a.book.profession = "Healer"
+	a.book.apply_training()
 	a.book.stone = true
 	a.fight.motion.point = Places.OPEN
 	b.fight.motion.point = Places.OPEN+Vector2(.82,0)
@@ -322,6 +325,7 @@ func split_wound():
 	check(first.contributors.has_all(["Sage","Rush"]),"split support")
 	check(second.bites[middle.who].aid.is_empty(),"same aid not counted again")
 	left.book.profession = "Healer"
+	left.book.apply_training()
 	left.book.stone = true
 	left.fight.player.circle_radius = 2
 	left.fight.player.circle_share = .5

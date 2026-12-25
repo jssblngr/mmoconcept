@@ -1,12 +1,242 @@
-# The Clearing · POC 0.73.0
+# Thrice Owed · POC 0.82.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.73 · Odds and ends · 25 December
+## 0.82 · The peoples · 25 December
 
-**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.73.0`, protocol 63; archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+**Creator direction.** "Build the peoples", after "Yes, I agree with that scaling." A people "should make a measurable difference, above all early", and after 1,000 ranks "that divide is almost impossible to notice". [Direction and choices](decisions.md#25-december--the-peoples)
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.82.0`, protocol 72, archive 25, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.**
+
+- **Newcomers in solo play are born to their people:** a Knott has nearly twice a Halfling's Health on the first day, and a Halfling is harder to hit.
+- **It fades by being outgrown.** Beside a Human a Halfling fights at 71% untrained, 89% with 50 ranks, 96% with 300, and level at 1,000. *Bots.* [All seven](peoples.md), with spoilers.
+- **Travellers who exist are exactly as they were.** Whoever wants to can ask Tarn for one more crossing and choose again, with everything they have.
+- **The seven aboard say what they are good at,** in words, before anything is settled.
+- **Shared worlds don't have it yet.** It is built and tested for them too, behind one word in the data.
+
+**Mac playtest route (20 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first, and put it back afterwards: this route changes your traveller. Then pull, let the import finish and press **F5**.
+2. Press **N** to sail in again. In the mess talk to Tansy, ask what halflings are good at, and be one.
+3. Feel the hold, then go ashore. Take one mill rat northeast of the font, then two at once.
+4. Press **N** again and be a Knott with Oru. The same rats.
+5. With your old save put back, talk to Tarn on the West Pier and ask whether you could sail again. Say no, or go.
+
+*To judge:* does the Halfling feel nimble, or only weak? Is the Knott too easy? Was it plain before you chose what each people is good at? Would you want that in your shared world?
+
+[How it works](technical-architecture.md#082--born-to-a-people) · [Checks](playtesting.md#082--the-peoples)
+
+## After 0.81 · Thrice Owed, and company for Gawky · 25 December
+
+**Creator decision.** "update the name to Thrice Owed.  No more Frog Lord or mmoconcept :)" [What has the new name, and what keeps the old](decisions.md#25-december--the-name)
+
+**Creator direction.** "Keep the confused looking frog, but add a earth, moon, and sun behind him. Use Google Nano Banana for the art for this." On `main`. Version, protocol, archive, tile check and saves are as in 0.81.
+
+**Tested on Linux, 0 failures:** splash, accounts, sharing, identity, select and `online.sh`. A Fighter saved under the old name opened under the new one with everything they had. Both screens were looked at in renders. Not tried on a Mac, and no package has been built under the new name.
+
+![The loading screen, and choosing a traveller](art/splash/screens.jpg)
+
+**New maps.** [The Penobay Reach](art/concepts/maps/thrice-owed-reach.jpg) and [how far a traveller can go](art/travel-map-painted.jpg), painted by Nano Banana over the game's own chart and [measured against it](art/concepts/maps/painted/README.md). The game's own travel maps are redrawn with the name, and every running time stayed the same. Nothing in the game changed: the M map is still the older painting. [The land so far](art/concepts/maps/thrice-owed-world.jpg) shows the Reach as a corner of a far bigger land, [under thick fog](decisions.md#25-december--the-maps-under-the-new-name).
+
+**Mac playtest route (two minutes).** Quit Godot first, because the project's own settings changed. Pull, open the project (it's now called Thrice Owed in the list), let the import finish and press **F5**.
+
+1. **Your solo traveller is there,** with everything they had. If you wake aboard the ship instead, stop and say so: nothing is lost, the game is looking in the wrong folder.
+2. Look at Gawky while the bar runs, in a window and full screen.
+3. Start your server and sign in: he moves over, and the panel covers a little of the Earth.
+
+*To judge:* is he still the first thing you look at? Is the Sun too close to his orange eye?
+
+[How it was made, and the terms](art/splash/README.md)
+
+## 0.81 · The chart in the ledger · 25 December
+
+**Creator direction.** "I want players to see where they lean, and where they could potentially go." [Direction and choices](decisions.md#25-december--the-chart-in-the-ledger)
+
+**On `main` since 25 December, solo play only, at the creator's word:** "merge to main". Protocol 71, archive 24 as in 0.80. The messages between client and server are as they were. Tested on Linux, not tried on a Mac. All the new words are drafts for the creator.
+
+![A newcomer, a Fighter who has heard of two classes, and a healer who has found them all](art/classes/chart.jpg)
+
+![Orla's lessons, and Hale once he has been asked](art/classes/lessons.jpg)
+
+- **The ledger has a second page, "Where you lean":** Earth green, the Sun gold, a clear moon behind its fog, and you.
+- **Classes appear as people tell you about them.** Varn (Fighter), Tovin (Healer), Hale (Anchor), Brunna (Mauler), Hesk (Lifecaller), Oda (Beacon) and Mab (Wayfarer) can each be asked. Those who won't teach you yet won't say.
+- **A small triangle beside each lesson:** the dot is the lesson, the ring is you.
+- **Orla and Tovin** notice where you lean.
+
+**Mac playtest route (5 minutes, solo).**
+1. Pull `main`, let the import finish and press **F5**.
+2. Press **L**, then "Where you lean".
+3. Ask Hale in the Fighter's Yard "What do they call somebody like you?" Look at his name, then at the ledger again.
+4. Speak to Orla and Tovin, twice each.
+5. For the fog, look at it, close the ledger, press **Shift+F3** (it lends you what ten lessons on the hill would bring) and look again. Press it once more to give it back.
+
+*To judge:* does the marker stand where you feel you are? Can you read the small triangles at your screen's size? Does the moon make you curious, or does the fog look like something unfinished? Do the icons say what the classes are?
+
+[Checks](playtesting.md#081--the-chart-in-the-ledger)
+
+## 0.80 · Mab, and a Fighter's ember · 25 December
+
+**Creator direction.** "Start Mab and the coal", the first step towards classes without a lock. On the ember's strength: a Fighter's may mend anybody but refills very slowly, "since they don't really get access to spirit regen that's a core healer trainer". [Direction and choices](decisions.md#25-december--mab-and-a-fighters-ember)
+
+**On `main` since 25 December, at the creator's word:** "Put it on main". Built and tested on Linux, not yet tried on a Mac. Version `0.80.0`, protocol 70, archive 24, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.** Most of the new words are drafts for the creator.
+
+![Dark, three small ones and a Healer's](art/lighthouse/embers-dim.jpg)
+
+- **A Fighter can carry an ember,** and stays a Fighter: Sella, the coal and the lighthouse as for a Traveller, and no pledge at the end.
+- **It burns as brightly as what they have learned is healing,** and everybody can see it: amber while it is small, gold and white when it is full.
+- **Mab teaches everybody,** by the halfway fire: *Keeping watch* and *Tending*.
+- **A small ember mends slowly,** and a Fighter's Spirit comes back at everybody's untrained pace. From a third of full brightness it raises somebody from a light fall.
+- **Healers mend exactly as before.** One who also keeps watch burns a little lower.
+- **Three Fighters with embers don't do better than two and a Healer.** On long hunts each learns a third as much. *Bots, at 60, 150 and 300 ranks.* [Numbers](teachers.md#three-embers-or-two-fighters-and-a-healer), with spoilers.
+
+**Mac playtest route (10 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Then pull, let the import finish and press **F5** as a Fighter.
+2. Ask Sella for an ember. Help five people in Pebblewick.
+3. Light it in the lighthouse by day. Cobb helps.
+4. Go back to Sella. Is it plain that it is small, and what to do about it?
+5. Ride with Barrow or walk to the halfway fire. Sit with Mab and take Tending.
+6. After a few lessons press **Shift+F10** with the ember in your hand. It puts a hurt helper in front of you and empties your Spirit. Wait for it, and mend them.
+
+*To judge:* does it feel like something of your own, or like a poor copy of a Healer's? Is the wait for Spirit too long? Do Mab and Sella sound right?
+
+[How it works](technical-architecture.md#080--a-fighters-ember) · [Checks](playtesting.md#080--mab-and-a-fighters-ember)
+
+## 0.79 · Many hundreds · 25 December
+
+**On `main` since 25 December, at the creator's word:** "Merge to main now". Built and tested on Linux, not yet tried on a Mac. Version `0.79.0`, protocol 69, archive 23 and tile check `59afa3c37ae7` as before. **Host and players update together.** Saves are untouched. 0.78 is left out: an unfinished branch already calls itself that.
+
+**Creator direction.** "have it do a strong optimization run of the current game: first to prepare for exponential server load, and also for client performance if able." Several hundred on one server, or a thousand.
+
+- **One server on a slow core holds about 140 people spread about at full speed,** or 200 in one crowd, where 60 and 50 were the limit. *Bots that hunt and heal.*
+- **It holds 300 at half speed** and nobody is cut off. The world itself is the limit, on one core. A faster core holds more.
+- **A player's own game with 99 others about** does a quarter of the work it did, and no longer stops when many arrive at once.
+- **Play is the same,** checked to the last byte against 0.77 from the same seeds. What somebody could notice is said [here](playtesting.md#room-for-many-hundreds).
+- **For more than one server holds:** [a faster core, a waiting line, then the world in regions](decisions.md#if-more-come-than-one-server-holds). A proposal, nothing built.
+- **`max_players` is still 24 by default.**
+
+**Mac playtest route (about 10 minutes).**
+1. In GitHub Desktop pull `main`, open Godot once and let the import finish.
+2. Double-click **Crowd Kettlewick.command** and press Return for 60 others. Walk through them, zoom out and in, and read the frame rate at the top. Nobody there is real and nothing is kept.
+3. Close it and try 100, then 30.
+4. Double-click **Kettlewick.command** and play as two for a while. Nothing should feel different.
+
+*To judge:* is it smooth with 30, 60 and 100? Do those further off look right when they walk and turn? Would you raise `max_players`, and to what?
+
+[Measurements](playtesting.md#room-for-many-hundreds) · [Decisions waiting](decisions.md#25-december--many-hundreds) · [How it works](technical-architecture.md#079--many-hundreds)
+
+## 0.77 · Danger · 25 December
+
+**On `main` since 25 December, at the creator's word:** "merge it, i'll test on prod". Built and tested on Linux, not yet tried on a Mac. Version `0.77.0`, protocol 67, archive 23 as before, tile check `59afa3c37ae7`. **Host and players update together.** The creator asked for danger between the settlements, everywhere but on the road to Chum's Toll, and then for a review of what new players hunt and where. [Direction and choices](decisions.md#077--danger)
+
+![Lynx, gulon, beetles and newts](art/danger/kinds.jpg)
+
+![A lynx keeping level in the grass and a horned beetle, and a gulon on the heath with a shade lynx behind](art/danger/world.jpg)
+
+- **Nearly twice the creatures:** 9,768 in 3,640 dens, where 5,172 lived in 1,732. Dens move about while nobody is near.
+- **They notice from further off, follow further, and run** a little quicker than a traveller, for a few seconds.
+- **Nine tempers,** drawn at random: some cut you off, some lie flat, some keep beside you, some call the rest.
+- **Four new kinds** (lynx, gulon, beetle, newt) **and eleven recolours** of old ones, each with a manner of its own.
+- **The country hardens in steps** with the walk from Pebblewick, and newcomers have twice as much to begin on (54 creatures that bite and suit them within 420 m, where there were 28). [Who hunts what, and where](hunting.md), with spoilers.
+- **The supply road stays quiet.**
+
+A fresh traveller who runs and never fights, measured in the server's own code with [crossings.gd](../game/tests/crossings.gd). Eight trips each now, three before. Every second one steers round whatever they can see.
+
+| Way | Dens that set upon them in 10 minutes, before | Now | Died on the way, before | Now | Longest quiet stretch, before | Now |
+| --- | ---: | ---: | --- | --- | ---: | ---: |
+| Cedarhearth by road | 5.1 | 9.7 | 3 of 3 | 8 of 8 | 486 s | 240 s |
+| Cedarhearth across country | 1.8 | 9.7 | 2 of 3 | 8 of 8 | 687 s | 463 s, once |
+| Tamarak by road | 6.0 | 11.0 | 3 of 3 | 8 of 8 | 343 s | 228 s |
+| Tamarak across country | 1.3 | 11.0 | none | 8 of 8 | 604 s | 267 s |
+| The North Wood | 0 | 11.4 | none | 6 of 8 | 213 s | 138 s |
+| The supply road, to the toll and on to the fort | | 0 | | none of 3 | | |
+
+Somebody careful and lucky can still have a quiet trip: one of the eight met only two dens on the way to Cedarhearth, and died to the second after nine minutes.
+
+**Mac playtest route (about 15 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. In GitHub Desktop pull `main`, let the import finish and press **F5**. Press **F3** for the frame rate.
+2. With a new traveller, take the granary rats and a mill rat. Then walk west and north into the first fields, and along the shore. Is there enough to hunt that you can beat?
+3. Go on into North Farms until something is too much for you. Run. Did you get away, and did it feel like your own doing?
+4. Run for Cedarhearth by the north road without stopping. How far do you get?
+5. Do the same for ten minutes toward Chum's Toll. It should be dull.
+6. **F9** to the Southern Forest or the Blackspruce and walk about by day and by night. Look for a lynx beside you, something flat in the grass, a gulon that won't give up.
+7. Watch one creature for a while without going near.
+
+*To judge:* too much, or still too little? Can you tell the tempers apart? Does anything appear out of nothing? Is it fair to a newcomer who doesn't know? Is it as smooth as before?
+
+[How it works](technical-architecture.md#077--dens-that-move-and-tempers) · [Checks](playtesting.md#077--danger) · [Bestiary](bestiary.md#danger-since-077), with spoilers
+
+## 0.76.1 · Room for more people · 25 December
+
+**Creator direction.** "We definitely need to address the player scale issue", with 100 or more on at a time as the wish.
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.76.1`; protocol 66, archive 23 and tile check `1991ac30c6f5` as before. **Host and players update together.** Saves are untouched.
+
+- **The server does the same work with much less of it.** On one slow core 60 people spread about, or 50 in one crowd, now play at full speed. Before, a third to a half of them lost their connection. *Bots.*
+- **With too much to do the world runs slow** and nobody is cut off. A hundred people spread about get two thirds of the pace on that core.
+- **`status` in the console** shows how hard the server works, and `sh tools/throng.sh` measures it with real clients.
+- **`max_players` is still 24 by default.** It is one line in server.cfg.
+
+**Mac playtest route.** Play as usual, alone and on your own server. Nothing should feel different. Type `status` in the server's window while two are in.
+
+[Measurements and what still stands in the way of 100](playtesting.md#room-for-more-people) · [Decisions waiting](decisions.md#25-december--more-people-at-once)
+
+## 0.76 · Three weapons to tell apart · 25 December
+
+**On `main` since 25 December, at the creator’s word:** "merge it to main, i'll test there". Built and tested on Linux, not yet tried on a Mac. Version `0.76.0`, protocol 66, archive 23; tile check `1991ac30c6f5` as before. **Host and players update together.** Once 0.76 has saved a traveller, older versions can’t open them.
+
+![The dagger, the sword and the maul, each from ready to struck](art/weapons/three.jpg)
+
+- **The dagger is a dagger,** for everybody who lands from now on: quick, light, half a blow each. Travellers from before get a sword in their hand and strike as they always did.
+- **A maul to try,** in solo play only, with **Z**. Slow, two-handed, and it comes down late. Not saved, and not to be had online.
+- **A newcomer can’t get a sword yet.** The shop is next: [40 glints](crafting/weapons.md#what-a-bought-one-costs), decided by the creator.
+- **[What is built and what isn’t](crafting/weapons.md#built-the-first-experiment)** · [Choices](decisions.md#25-december--weapons-the-first-step)
+
+**The question for this evening:** could you say with your eyes half shut which one is in your hand?
+
+**Mac playtest route, twenty to thirty minutes, solo.**
+1. If you want to be able to go back to an older version, first copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` to your desktop.
+2. In GitHub Desktop, pull `main`. Press **F5** in Godot and play alone.
+3. Press **Z** a few times. Dagger, sword, maul, round again. Run and turn with each. Does the maul look carried?
+4. Go to the mill rats in the malt yard, one den with each weapon. Then a crab on the beach. Then a bristleback. The same three dens each time.
+5. With the maul: hit something that runs away, such as a hare. The blow should come down on nothing.
+6. With the dagger: can you still catch a hare or a grouse? It takes twice as many cuts, and they flee from the first.
+7. Hold the maul and press **Shift+Z**, for the training you really have. Either it stays on the ground, or it swings you.
+8. With the maul in hand, press **F** for the torch. The maul should go.
+9. Turn the sound up for one more round. Do the three sound right?
+
+## 0.75 · Something for the neck · 25 December
+
+**On `main` since 25 December, at the creator’s word.** Built and tested on Linux, not yet tried on a Mac. Version `0.75.0`, protocol 65, archive 22; tile check `1991ac30c6f5` as before. **Host and players update together.** Once 0.75 has saved a traveller, older versions can’t open them.
+
+- **A place at the neck,** the ninth of the twelve in the [item plan](crafting/items.md#what-you-can-wear-and-carry), and one thing to wear there. What it is, how it is come by and **the Mac playtest route** are on the [spoiler page](crafting/named.md#built-old-marrows-claw): about eight minutes, solo.
+- **Rare things come back.** Set down and not taken, or left behind by somebody signing out, they return to whoever set them down.
+- **Not built:** what it looks like on anybody. That waits for [the real bodies](https://github.com/jssblngr/mmoconcept/tree/claude/body-cleanup), at the creator’s word. Until then nobody else can see it. Nor the ring, nor any other named creature.
+
+[Choices](decisions.md#25-december--the-first-necklace) · [Checks](playtesting.md#075--something-for-the-neck)
+
+## 0.74 · Odds and ends · 25 December
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.74.0`, protocol 64; archive 21 and tile check `1991ac30c6f5` as before. **Host and players update together.** Saves are untouched.
 
 What it is, with a picture and the Mac playtest route, is on the [spoiler page](teachers.md#a-playtest-route-for-both): step 6 of the second list, about five minutes, solo. No page a player reads says more than that small things were put right. [Checks](playtesting.md)
+
+## 0.73 · The sea chest · 25 December
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.73.0`, protocol 63, archive 21, tile check `1991ac30c6f5`. **Host and players update together.** Once 0.73 has saved a traveller, older versions can’t open them.
+
+![The chest, open beside the satchel](art/chest/open.jpg)
+
+- **Every traveller has a sea chest** of 40 spaces, inside the street door of the Copper Kettle. **E** opens it beside the satchel. The server decides what goes in and out, and only for somebody standing there.
+- **Ten goods to a space** in place of five. [What it changes](decisions.md#25-december--the-sea-chest)
+- **Orris has something to say about it,** if asked.
+- **Not built:** moving it by coach, and a bound chest of 60.
+
+**Mac playtest route, five minutes.**
+1. Gather a few things, then go into the Copper Kettle by the door facing the street. The chest is on your left. Press **E**.
+2. Put one in, put all in, and double-click something in each window. Is it clear which button does what?
+3. Run up to it and press **E** on the way: you should come to a halt beside it. Then click to run off with it open. Both windows should close and you should keep running.
+4. Talk to Orris, then ask about the chest. Does **E** ever pick the chest when you wanted a person, or the other way round?
+5. Quit, start again, and look inside.
+6. Hunt for a while near town. Do you still notice your satchel filling up?
 
 ## 0.72.2 · A hand for Barrow · 25 December
 
@@ -52,11 +282,11 @@ What it is, with a picture and the Mac playtest route, is on the [spoiler page](
 
 ## Planned: every item but clothing and armour · 25 December
 
-**Design only, nothing built.** [Everything you can hold](crafting/items.md) leads to the weapons, the creatures with names and the whole list. **Spoilers.**
+**Design only.** [Everything you can hold](crafting/items.md) leads to the weapons, the creatures with names and the whole list. **Spoilers.**
 
 **Decided by the creator:** a necklace and one ring. Two weapons ready, at the hip and on the back. One sea chest in one place, moved by coach. Rare parts can be sold. An auction house in Fort Rostock, later. Everything else there is a proposal.
 
-**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **First to build, without waiting for crafting:** ten goods to a space, the chest, Old Marrow's claw.
+**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **Built since:** ten goods to a space and the chest in 0.73, and Old Marrow's claw in 0.75. **The weapons** have a session and a branch of their own, `claude/weapons`.
 
 ## 0.71 · A light in the mist · 25 December
 

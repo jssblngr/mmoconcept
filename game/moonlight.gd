@@ -80,7 +80,7 @@ static func empty_handed(book) -> bool:
 
 # Whether they carry a light that others see by.
 static func warm(book) -> bool:
-	return book.holding(book.TORCH)!="" or book.profession=="Healer" and book.stone and book.ember()>0
+	return book.holding(book.TORCH)!="" or book.has_ember() and book.stone and not book.dark
 
 # Whether the pool has anything for them: not while they still have some.
 static func due(book) -> bool:

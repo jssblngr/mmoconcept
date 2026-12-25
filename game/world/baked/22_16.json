@@ -341,7 +341,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow22_16b","creature":"deer","count":4,"at":[4294.5,3219.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow22_16b","creature":"deer","count":4,"at":[4294.5,3219.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl22_16a","creature":"boar","count":3,"at":[4369.5,3170.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl22_16b","creature":"stoat","count":2,"at":[4359.5,3100.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl22_16c","creature":"stoat","count":2,"at":[4282.5,3129.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

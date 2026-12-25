@@ -356,7 +356,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow22_32a","creature":"grouse","count":5,"at":[4238.5,6318.5],"variant":"meadow_grouse"},
-		{"name":"Meadow22_32m","creature":"hare","count":4,"at":[4334.5,6167.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow22_32m","creature":"hare","count":4,"at":[4334.5,6167.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl22_32a","creature":"bristleback","count":1,"at":[4381.5,6326.5],"variant":"rust_bristleback"},
+		{"name":"Prowl22_32b","creature":"beetle","count":2,"at":[4265.5,6203.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl22_32c","creature":"bristleback","count":2,"at":[4342.5,6254.5],"variant":"rust_bristleback"}
 	],
 	"residents": [],
 	"regions": [],

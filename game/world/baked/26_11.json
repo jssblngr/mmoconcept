@@ -339,7 +339,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow26_11a","creature":"strider","count":1,"at":[5142.5,2232.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Shore26_11l","creature":"heron","count":2,"at":[5053.5,2133.5],"variant":"grey_heron"}
+		{"name":"Shore26_11l","creature":"heron","count":2,"at":[5053.5,2133.5],"variant":"grey_heron"},
+		{"name":"Prowl26_11a","creature":"piper","count":4,"at":[5143.5,2298.5],"variant":"shore_piper"},
+		{"name":"Prowl26_11b","creature":"hound","count":2,"at":[5163.5,2143.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

@@ -40,3 +40,27 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 164.
 creature = "deer"
 variant = "stag: 1, doe: 3"
 count = 4
+
+[node name="Prowl11_35a" type="Node3D" parent="Markers" unique_id=52019545 instance=ExtResource("6_r6")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 35.50, 36.90, -33.50)
+creature = "gulon"
+variant = "gulon: 2, hoary_gulon: 1"
+count = 1
+
+[node name="Prowl11_35b" type="Node3D" parent="Markers" unique_id=787775922 instance=ExtResource("6_r6")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 10.50, 40.30, -112.50)
+creature = "gulon"
+variant = "gulon: 2, hoary_gulon: 1"
+count = 1
+
+[node name="Prowl11_35c" type="Node3D" parent="Markers" unique_id=975187850 instance=ExtResource("6_r6")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 89.50, 34.13, -111.50)
+creature = "gulon"
+variant = "gulon: 2, hoary_gulon: 1"
+count = 1
+
+[node name="Prowl11_35d" type="Node3D" parent="Markers" unique_id=602149870 instance=ExtResource("6_r6")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 104.50, 33.03, -20.50)
+creature = "hare"
+variant = "white_hare: 2, jack_hare: 1"
+count = 3

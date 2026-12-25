@@ -72,10 +72,12 @@ func tick(e: Encounter,p: Vector2,pace:=0.0):
 	motion.point = p
 
 func beside(s,far: float) -> Vector2:
-	for i in 24:
-		var p: Vector2 = s.point+Vector2.from_angle(i*TAU/24)*far
-		if motion.clear_spot(p,0):
-			return p
+	# With nothing in the way first, or the charge ends at a tree.
+	for open in [true,false]:
+		for i in 24:
+			var along := Vector2.from_angle(i*TAU/24)
+			if motion.clear_spot(s.point+along*far,0) and (not open or range(1,int(far)+6).all(func(d): return motion.clear_spot(s.point+along*d,0))):
+				return s.point+along*far
 	return s.point+Vector2(far,0)
 
 # ------------------------------------------------------------ one by one
@@ -252,7 +254,7 @@ func toad():
 	for i in 30: tick(e,beside(t,30))
 	check(t.pose==Pose.HIDE,"a toad lies in the mud")
 	check(not Wild.out_of_reach(t),"where a blade can find it")
-	var at: Vector2 = beside(t,2.6)
+	var at: Vector2 = beside(t,4.4)
 	var leapt := false
 	for i in 60: tick(e,at)
 	check(t.mood==Wild.CALM,"it lets one who stands quite still be")
@@ -314,11 +316,14 @@ func places():
 	# Every eleventh is plenty, and reads the map in minutes no longer.
 	for i in range(0,e.actors.size(),11):
 		var s = e.actors[i]
+		# A heron may stand in the marsh itself, which is wet enough without open water.
+		if s.definition.kind=="heron" and s.origin.get_slice("/",1).begins_with("Marsh"):
+			continue
 		if s.definition.kind in ["seal","piper","gull","heron"] and not near_water(s.marker,44 if s.definition.kind!="heron" else 90):
 			stray[s.definition.kind] = s.marker
 	check(stray.is_empty(),"shore animals live by water %s" % [stray])
 	print("         ",count)
-	for kind in ["deer","fox","grouse","piper","gull","heron","marmot","seal","boar","bear","moose","wolf","toad","redjaw","wisp"]:
+	for kind in ["deer","fox","grouse","piper","gull","heron","marmot","seal","boar","bear","moose","wolf","toad","redjaw","wisp","lynx","gulon","newt","beetle"]:
 		check(count.get(kind,0)>0,"%s live somewhere" % kind)
 	check(e.actors.size()>4500,"the region is full of life (%d)" % e.actors.size())
 

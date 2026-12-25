@@ -9,8 +9,8 @@ See [the online world](multiplayer.md) for the protocol, accounts, authority, re
 ```mermaid
 flowchart LR
     subgraph Player computers
-        A[Windows client<br/>The Clearing.exe]
-        B[Mac client<br/>The Clearing.app]
+        A[Windows client<br/>Thrice Owed.exe]
+        B[Mac client<br/>Thrice Owed.app]
     end
     subgraph Host[Server computer: VPS, Mac or PC]
         H[host.gd<br/>gate, sessions, budgets]
@@ -31,7 +31,7 @@ flowchart LR
 | Shared rules | encounter, motion, care, services, wardrobe, archive, world, landscape and residents | Client prediction, solo play and server authority |
 | Protocol | [protocol.gd](../game/protocol.gd): version, message kinds, channels, size limits, packed snapshot and steering codecs, UTF-8 and JSON validation | Both ends |
 | Client | [shared.gd](../game/shared.gd) connection and presentation, [prediction](../game/prediction.gd), [companion](../game/companion.gd), [gate](../game/client/gate.gd) sign-in screens, [roster](../game/client/roster.gd) players and friends page, [profile](../game/client/profile.gd) remembered server and pinned identity | Player computers |
-| Server | [host.gd](../game/server/host.gd) connections and authentication, [sharing](../game/server/sharing.gd), world loop | Headless, no display needed |
+| Server | [host.gd](../game/server/host.gd) authentication and the loop, [doors](../game/server/doors.gd) the network on threads of its own, [picture](../game/picture.gd) what each is told, [scribe](../game/server/scribe.gd) saving on a thread, [sharing](../game/server/sharing.gd) | Headless, no display needed |
 | Storage | [vault.gd](../game/server/vault.gd) accounts, ownership, invitations, lock, backups, import. Character archives reuse [archive.gd](../game/archive.gd). | Server |
 | Administration | [admin.gd](../game/server/admin.gd) commands, [tool.gd](../game/server/tool.gd) admin tool, [settings.gd](../game/server/settings.gd) server.cfg and identity | Server machine only, never over the network |
 
@@ -602,6 +602,25 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **The list of keys** is the table `COLUMNS`, written by hand. When you add a key to the game, add it there: `tests/system.gd` reads the source for keys and fails if one is missing. The keys can’t be changed by the player yet.
 
+## 0.82 · Born to a people
+
+- **Where it lies.** `training.gd` `apply(p, role, xp, born)` puts born ranks on top of the effective ones (`with_birth`), after Fitness and the blends, and nowhere else. `hand`, `standing`, `turned` and `bright` still go by what was learned. `lean` is `mellow` that runs on below nothing.
+- **Who has one.** The word `born` among a traveller's `visits`, set by `land()` in wardrobe.gd where there are births. `Training.birth(visits, body, under)` gives what it means, for the record and for the archive, which has to know that a Frosk holds more Spirit than their lessons say. Without the word it is `{}`, and `apply` gives what it always gave.
+- **Less than no Force** becomes `player.feeble`, the part of the blows that land and do nothing (encounter.gd `blow`). It draws from the generator only when there is some, so seeded replays without it are unchanged.
+- **Nothing new crosses the network.** The server decides at the gangway, by `World.births()`, and a client only says which body. `Training.ABROAD` is `online` in peoples.json, or `births` after `--` for a development server and its clients.
+- **One more crossing.** `services.gd` `cross` is Tarn's part, two steps like Ommet's. Its answer has `sails`, which never goes to a client: `host.gd` `cross` takes them out of the world, puts them aboard (`sail_again`) and sends the passage as for any newcomer. A client that is told of a passage while in the world leaves it first (`shared.gd`).
+- **Saves.** Archive 25. The word in an older save is dropped.
+
+## 0.80 · A Fighter's ember
+
+- **Who has one.** `wardrobe.gd` `has_ember()`: every Healer, and a Fighter with `Coal.LIT` among their `visits`. For a Traveller the same mark still means an ember that is lit and not yet theirs.
+- **How bright.** `training.gd` `bright(role, held)`, from what somebody has learned (`leaning`), into `player.ember`. `apply` works it out again whenever training changes. A Healer who has learned nothing of the other path has exactly 1, and everything that uses it then multiplies by 1.
+- **What it does.** [care.gd](../game/care.gd) multiplies what is mended each second by `ember` and divides by it what each Health costs. `raise_depth` is 0 below `raises_from`, and in a Fighter's hand never more than a light fall. `spirit_rate`, `self_rate` and `self_cost` go by the path.
+- **On the wire.** [picture.gd](../game/picture.gd) has a mark, `LOW`, beside the one for what is in the hand, and one byte after it. It goes with what moves and not with the look, so an ember is never seen in full for a moment first, and nobody is told how bright one in a pocket is. In the whole picture (`put_row`) it is the highest bit of the boots byte and a byte at the end. A Fighter's own ember never burns in full, so a client takes one that says nothing for a coal (`companion.gd` `holds_coal`). The owner's own `stats` have it to a hundredth.
+- **Whose mending is looked after.** `heals` in [world.gd](../game/world.gd) (0.79) goes by `has_ember()`.
+- **Seen.** `ember.gd` `warm(looks, heat, low)`. `heat` is how far a coal is on its way to being lit, `low` how far a lit one is from full.
+- **Saves.** Archive 24 allows a Fighter to hold one. A Fighter from an older save who once began the trial as a Traveller has that mark taken out, or they would find themselves with an ember.
+
 ## 0.68 · Giving of oneself
 
 - **Decided in one place.** [care.gd](../game/care.gd) `contact` and `transfer`, for solo play and the server alike. `refused` is set when the hand lets go for want of Spirit, `free` when the Healer then stops steering, `chosen` at their next press, and `giving` holds whom it is for. `release()`, which everything that stops a hand calls, forgets all four, so whatever interrupts a Healer makes them choose again. So do five seconds (`ASKED`) in which nothing is given, or an old yes could be spent on the next one who falls.
@@ -677,7 +696,7 @@ The Open Frontier (0.48 on its branch) and `main` (0.55) joined. Protocol 47, ar
 
 **Creatures.** The frontier's beds of sleeping creatures and the hive's dens share one roster. `Encounter.waken` opens the beds round each traveller, and `disturb` wakes one that a den-mate's alarm, a shriek or the Queen's call concerns, however far it lies from anyone. Anything touched while asleep (struck, shown, set by a test) is put in `roster.stirred` and is awake from the next tick. A test that touches all 5,151 of them keeps them all awake and runs ten times slower.
 
-**A creature on the wire takes 21 bytes,** down from 44 (`put_beast` in [protocol.gd](../game/protocol.gd)). More creatures live near any one place now, and a busy snapshot with a works message has to fit one datagram (`Hands.ROOM`). Places stay exact; the rest is good to a thousandth.
+**A creature on the wire takes 21 bytes,** down from 44 (`put_beast` in [protocol.gd](../game/protocol.gd)). More creatures live near any one place now, and a busy snapshot has to fit one datagram (`Protocol.DATAGRAM`). Godot sends every message off by itself, so the works message beside it has a datagram of its own and takes nothing from it. [Measured](playtesting.md#one-message-one-datagram). Places stay exact; the rest is good to a thousandth.
 
 **Rolled dens are data.** [wilds.py](../tools/penobay/wilds.py) reads the frontier's scattered dens from [dens.json](../tools/penobay/dens.json), so a new clearing removes the dens it crowds and moves no others. `build_world.py --force --roll` throws the dice again.
 
@@ -810,3 +829,63 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 - **The coach** ([carriage.gd](../game/carriage.gd)) is only a picture. It trails him by its shafts, rolls by as far as it goes, and gets its passengers from the clock. Its two meshes are cut from the village's cart by `tools/looks/coach.gd`; run that again if the cart changes.
 - **A bandage** ([dressing.gd](../game/dressing.gd)): `use` in items.json marks a thing that is used up from the satchel.
 
+## 0.77 · Dens that move, and tempers
+
+- **Where a den is now** ([country.gd](../game/country.gd)). A den marker says what lives in a piece of country. While nobody is within 58 m, the server or solo play may move the den, up to the kind's `range` from its marker, over ground it can walk. `Country.quiet(p)` gives the distance to the supply road or the nearest home, from a 24 m grid made once. Clients are told nothing: they see creatures in the snapshot as before.
+- **Tempers** ([temper.gd](../game/temper.gd)). `Temper.give` picks one from the creature's id, how often it has come back and how often its den has moved, with dice of its own, so combat and spawn dice are untouched and a replay stays a replay. `Temper.of` keeps one worked-out form for each creature and temper. The ways of moving work for `territorial`, `pack` and `roamer`. The habits in wild.gd use only the numbers.
+- **Running** is in [encounter.gd](../game/encounter.gd): `run_speed` while there is `wind`, `chase_speed` close up.
+- **The dens of the open country** are rolled by [prowl.py](../tools/penobay/prowl.py) from open spots that `prowl.gd` finds with the game's own feet, kept in `prowl.json`, and written into the tiles by `patch`. `build_world.py` places them too, so building the world anew doesn't lose them.
+- **What it costs,** measured on Linux with four travellers: 770 to 910 µs a step in three runs, where one run before gave 806, 148 MB for the world alone where it was 102. A real server with sixty people held 595 MB where 0.76.1 held 462, and took 17.1 ms a step where that took 16.2, and 290 ms to set them out at the start where it was 161.
+
+## 0.73 · The sea chest
+
+**The rules** are in [sea_chest.gd](../game/sea_chest.gd), for solo play and the server alike: `beside()`, `put()` and `take()`. What lies in it is `chest` on the traveller's book ([wardrobe.gd](../game/wardrobe.gd)), item id to count like `bag`. `filled()` and `fits()` count spaces for both.
+
+**On the wire.** Two requests, `stow` and `fetch`, with an item and `one` or `all`. No number is ever sent. The server checks that the traveller stands there, is on their feet and isn't being hunted, and then moves what fits. The contents go to their owner only, in the record they already get after every change.
+
+**In the save.** `chest`, written once there is something in it. Archive 21, so that an older server refuses the traveller. It would have read the rest and saved it again without the chest.
+
+**In the world.** The chest is the workshop's own prop, `SeaChest` on tile 7_20. `chest` in [items.json](../game/data/items.json) says where it stands and from where it is opened. If the prop is moved, change both. [tests/chest.gd](../game/tests/chest.gd) fails when nothing solid stands there, or when it can be opened from the street.
+
+**On screen.** The chest is a second leaf of the satchel page in [satchel.gd](../game/satchel.gd), drawn to the left of the window. `_has_point()` lets the window take clicks there while it is open. `coast.chest_here()` decides whether **E** means the chest or somebody standing by: whichever is nearer.
+
+## 0.75 · Creatures with names
+
+**Spoilers.** *[What it is](crafting/named.md#built-old-marrows-claw)*
+
+**The rules** are in [named.gd](../game/named.gd), for solo play and the server alike; words and numbers are in [named.json](../game/data/named.json). `fell()` is asked once for each named creature that falls. It counts one fall each of the world's days, if somebody there still learned from it, and answers with the part it leaves or nothing.
+
+**What is kept.** `falls`: for each creature, how often it has fallen since it last left something, and the day that last counted. The server writes `named.json` in world-data with the sky's own file, and it is in every backup. Solo play has `user://named.json`. A spoilt file counts as none. Nothing of it is in a snapshot or a traveller's record.
+
+**The part** is an item marked `"rare": true`, so it goes to [the draw](decisions.md#0491--the-draw) like the amber. `draw.gd` counts whoever takes part around every creature that can leave a rare thing, now including those in `named.json`.
+
+**Setting it.** The setter's offers and answers go through `services.gd`, as the toll's do. It takes two steps: `show`, then `set`. The second does nothing unless the first was asked in the same conversation, and everything is checked again.
+
+**At the neck.** `worn` has a ninth place, `Neck`, from archive 22. `apply_training()` multiplies a heavy blow's Balance by the piece's `heavy_balance`. The server refuses a change while something is after them.
+
+**Set down and not taken.** `world.gd` `hand_back()` gives rare things back to whoever set them down when a pile's ninety seconds are over, and before a traveller who leaves is saved.
+
+**To try it,** solo only: **Shift+K** makes the next creature with a name leave its part, and holds all of them at one Health until then. **F9** has a stop in Old Marrow's country.
+
+**Not on the wire.** What somebody wears at the neck is told to nobody else, since no body can show it yet. `put_row` in [protocol.gd](../game/protocol.gd) has one free bit left, the highest of the boots byte, which could say that one more byte follows.
+
+## 0.79 · Many hundreds
+
+*[What it holds](playtesting.md#room-for-many-hundreds), [what each player receives, doors and saving](multiplayer.md#what-each-player-receives), [choices](decisions.md#25-december--many-hundreds).*
+
+**The step visits nobody for nothing.** `World.Guest` keeps in fields of its own what a step finds out early about each traveller: where they are, whether they have a creature before them, heal or rest. The loops after that skip whoever has nothing to do with them. In GDScript a class's own fields are many times quicker than going through another object, which is why `walk`, `told_to` and `note` are methods of `Guest`.
+
+**Who is near** comes from three lists kept from step to step ([vicinity.gd](../game/vicinity.gd)): `elbows` for bodies in the way, `hands` for blows, bites and healing, and `heeded` for creatures. They change only when somebody crosses into another square.
+
+**What the ground is** is remembered in plots of 4 m ([motion.gd](../game/motion.gd) `plots`): whether there is anything to push against, water, a doorway, a hidden way, a gate, a house or a bridge. On plain ground a step is a few sums. What moves (residents, works, snow) is never remembered, only asked.
+
+**A crowd on a player's own computer** ([companion.gd](../game/companion.gd) `lively`, [shared.gd](../game/shared.gd) `look_about`). With more than twelve others about, the nearest twelve and whoever is selected are shown in full. The others glide on every step, are posed every second or third, and not at all where the camera doesn't look. New figures are made for at most 6 ms of a step, the nearest first.
+
+**When you add something:**
+
+- Never go through everybody for each of everybody. Ask `hands.at(p)` or `heeded.at(p)`.
+- What each does every so often, let them do on steps of their own: `(tick+g.number)%N==0`.
+- What others should see of somebody goes into `person_row` or `look_of` in picture.gd, and what they see of themselves into `own_row`, beside `put_row` in protocol.gd. `tests/picture.gd` holds the two against each other.
+- `compose` in picture.gd runs on a door's thread. It may read the board and its letter, and nothing of the world.
+- If authored ground can change while the server runs, call `look_again` in motion.gd for its chunk.
+- `sh tools/weigh.sh many=100` before and after shows what it costs. `trace=` with the same seed shows whether play is still the same to the last byte.

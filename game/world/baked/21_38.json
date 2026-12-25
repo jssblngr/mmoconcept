@@ -484,7 +484,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Broad21_38a","creature":"bear","count":1,"at":[4204.5,7337.5],"variant":"brown_bear"},
-		{"name":"Meadow21_38b","creature":"strider","count":1,"at":[4103.5,7391.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Meadow21_38b","creature":"strider","count":1,"at":[4103.5,7391.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl21_38a","creature":"grouse","count":4,"at":[4164.5,7426.5],"variant":"meadow_grouse"},
+		{"name":"Prowl21_38b","creature":"strider","count":1,"at":[4051.5,7436.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl21_38c","creature":"boar","count":4,"at":[4139.5,7324.5],"variant":"sow: 3, tusker: 1, red_boar: 1"},
+		{"name":"Prowl21_38d","creature":"strider","count":1,"at":[4041.5,7344.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

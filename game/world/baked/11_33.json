@@ -374,7 +374,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow11_33b","creature":"hare","count":3,"at":[2217.5,6424.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow11_33b","creature":"hare","count":3,"at":[2217.5,6424.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl11_33a","creature":"fox","count":1,"at":[2284.5,6436.5],"variant":"moor_fox"},
+		{"name":"Prowl11_33b","creature":"hare","count":4,"at":[2234.5,6507.5],"variant":"white_hare: 2, jack_hare: 1"},
+		{"name":"Prowl11_33c","creature":"wolf","count":4,"at":[2267.5,6353.5],"variant":"grey_wolf"},
+		{"name":"Prowl11_33d","creature":"marmot","count":6,"at":[2159.5,6474.5],"variant":"moor_marmot"}
 	],
 	"residents": [],
 	"regions": [

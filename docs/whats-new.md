@@ -4,10 +4,107 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.73 · Odds and ends · 25 December 2026
+## 0.82 · Born to it · 25 December 2026
+
+- **Playing alone, your people matter now.** A Knott isn’t a Halfling any more, and you will feel it on the first day. Ask the seven at breakfast what their people are good at.
+- **It fades.** The longer you play, the more you are what you have learned.
+- **Your travelers are exactly who they were.** If you would like to be born to your people as well, or to another, Tarn on the pier knows how. You keep everything.
+- **Shared worlds have it later,** when it has been tried.
+- **Host and players update together.** Travelers are kept. Once 0.82 has saved a traveler, older versions can’t open them.
+
+## After 0.81 · Thrice Owed · 25 December 2026
+
+![The loading screen, and choosing a traveler](art/splash/screens.jpg)
+
+- **The game has its name: Thrice Owed.** It was called The Clearing, mmoconcept and Frog Lord, depending on where you looked. Your travelers are untouched.
+- **New maps, painted to scale.** [The whole Penobay Reach](art/concepts/maps/thrice-owed-reach.jpg), and [how far you can go today](art/travel-map-painted.jpg) with fog over the rest. The map under **M** hasn't changed.
+- **There's a lot more land out there.** [The Reach is one small corner of it](art/concepts/maps/thrice-owed-world.jpg). Nobody has been to the rest yet.
+- **Gawky isn’t alone any more.** The Sun, the Moon and the Earth are behind him while the game loads and when you sign in. He has an eye on two of them at most.
+
+## 0.81 · Where you lean · 25 December 2026
+
+![The new page of the ledger, for a newcomer and for a Fighter](art/classes/lean.jpg)
+
+- **Your ledger has a second page.** Press L, then "Where you lean". It shows which way your training is taking you, and where else you could go.
+- **It begins almost empty.** People can tell you what they are, if you ask them.
+- **Beside each lesson stands a small triangle.** The dot is the lesson and the ring is you.
+- **It is for looking at.** It changes nothing about how you fight, mend or learn.
+- **Only when you play alone, for now.** Online everything is as it was.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.80 · Something from the fire · 25 December 2026
+
+![A cold coal, three small embers and a Healer’s](art/lighthouse/embers-dim.jpg)
+
+- **Fighters can carry an ember now,** and stay Fighters. Ask Sella. She will be surprised.
+- **It is small at first.** How bright an ember burns shows what somebody has learned, and you can see it in their hand: amber for a small one, gold and white for a Healer’s.
+- **Mab has something for everybody.** Sit down by the halfway fire on the East Road. She won’t call it lessons.
+- **It is for your friends more than for you.** You can close a wound, and then you wait. A group still wants a Healer.
+- **Healers mend exactly as before.** They may sit with Mab as well, if they’d like to be more use with a sword.
+- **Host and players update together.** Travelers are kept. Once 0.80 has saved a traveler, older versions can’t open them.
+
+## 0.79 · Crowds · 25 December 2026
+
+![Sixty others round the font, for show](art/online/crowd60.jpg)
+
+- **Many more of us fit in one world.** The server keeps its full pace with more than twice as many people as before.
+- **Your own game has less to do in a crowd.** It no longer stops for a moment when many arrive at once. The nearest dozen look as they always did. Others move a little more simply.
+- **Nothing else has changed.** You walk, fight and heal as you did yesterday.
+- **Hosts:** above 100 players the server uses [more than one port](host-guide.md#more-than-100-people). Below that there is nothing to do.
+- **Host and players update together.** Travelers are untouched.
+
+There is no 0.78.
+
+## 0.77 · Teeth · 25 December 2026
+
+![New creatures of the woods, the fields and the ponds](art/danger/kinds.jpg)
+
+- **The country between the settlements is wild now.** There are nearly twice as many creatures, almost everywhere. If you are new, don’t run for Cedarhearth alone.
+- **They aren’t where you left them.** Creatures move about while nobody is looking, so there is no safe line to learn by heart.
+- **They notice you from further off, and they run.** Most are a little quicker than you, for a few seconds. Then they need their breath.
+- **No two are quite alike.** Watch how one behaves before you decide what to do about it.
+- **New ones to meet:** lynx and gulons, horned beetles, newts by the water, and old acquaintances in colours you haven’t seen.
+- **More to begin on near Pebblewick,** in the first fields and along the shore.
+- **The road to Chum’s Toll is as quiet as ever.** Barrow would be the first to complain.
+- **Host and players update together.** Travelers are kept. A traveler who carries one of the new pelts can’t be opened by older versions.
+
+## 0.76.1 · Room for more people · 25 December 2026
+
+- **More of us fit in one world.** The server does the same work with much less effort.
+- **When it is too full, it goes slower** and nobody is thrown out. Before, people lost their connection.
+- **Hosts:** type `status` to see how hard the server is working. [How many people yours can hold](host-guide.md)
+- **Host and players update together.** Travelers are untouched.
+
+## 0.76 · A real dagger · 25 December 2026
+
+![The dagger, the sword and the maul, each from ready to struck](art/weapons/three.jpg)
+
+- **New travelers fight with the captain’s dagger, and it is one now.** It is quick and light, and it takes more cuts. Go for one creature at a time in the beginning.
+- **If you were already here, nothing is weaker.** You have a sword in your hand and strike as you always did, even if it looked like a dagger until today.
+- **There is no sword to buy yet.** That comes next, and it will be something to save for.
+- **Playing alone, Z lets you try** the dagger, the sword and a big two-handed maul. It is only for trying: nothing of it is kept, and it does nothing online.
+- **Host and players update together.** Travelers are kept. Once 0.76 has saved a traveler, older versions can’t open them.
+
+## 0.75 · Something for the neck · 25 December 2026
+
+- **There is a place at your neck now,** on the character page and in the satchel. No shop sells anything that goes there. People say there are other ways to come by such things.
+- **What is truly rare isn't lost any more.** Set down for a friend who never picks it up, or left behind when you sign out, it comes back to you.
+- **Host and players update together.** Travelers are kept. Once 0.75 has saved a traveler, older versions can’t open them.
+
+## 0.74 · Odds and ends · 25 December 2026
 
 - **Small things were put right.**
 - **Host and players update together.** Travelers are untouched.
+
+## 0.73 · Your sea chest · 25 December 2026
+
+![An old sea chest just inside the door of the Copper Kettle](art/chest/tavern.jpg)
+
+- **You have a sea chest.** It came off the ship with you, and it has stood in the Copper Kettle in Pebblewick ever since, just inside the door to the street. Stand beside it and press **E**.
+- **It holds 40 spaces.** Goods and spare clothes go in and out from your satchel. Nobody else can open it, and nothing in it is ever lost. Friends have theirs in the same place.
+- **It's the only one.** You can't reach into it from anywhere else.
+- **Ten of one good share a space,** where it was five. It counts for the satchel and the chest.
+- **Host and players update together.** Travelers are kept. Once 0.73 has saved a traveler, older versions can’t open them.
 
 ## 0.72.2 · A hand for Barrow · 25 December 2026
 

@@ -62,7 +62,9 @@ const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
 const Coach = preload("res://coach.gd")
 const Dressing = preload("res://dressing.gd")
+const SeaChest = preload("res://sea_chest.gd")
 const Haul = preload("res://haul.gd")
+const Named = preload("res://named.gd")
 var neighbors := preload("res://neighbors.gd").new()
 # The way over the lagoon: solo play works it out, online the server says.
 const Lagoon = preload("res://lagoon.gd")
@@ -108,6 +110,7 @@ var sea          # sea.gd, tide, swell and what floats. Not on the server.
 var folk
 var muse         # muse.gd, open questions in solo play. Online the server asks.
 var coach        # coach.gd, Barrow. Solo only: online the server has him
+var named := Named.new()     # solo only: online the server keeps count
 var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
 # The passage from the mainland (0.58, voyage/voyage.gd): while a new traveller
 # is aboard ship it stands in for everything below. Never on the server.
@@ -184,6 +187,7 @@ func _ready():
 			fight.ward = coach
 			if get_tree().current_scene==self:
 				coach.short = Haul.read(Vault.read_json("user://"+Coach.FILE))
+				named.falls = Named.read(Vault.read_json("user://"+Named.FILE))
 		murmurs = preload("res://murmurs.gd").new()
 		add_child(murmurs)
 		murmurs.build(self)
@@ -337,6 +341,8 @@ func _ready():
 		add_child(forecast)
 	panel.request_drop.connect(set_down)
 	panel.request_use.connect(use_up)
+	panel.request_stow.connect(func(id,every): move_across("stow",id,every))
+	panel.request_fetch.connect(func(id,every): move_across("fetch",id,every))
 	panel.request_stone.connect(toggle_stone)
 	system.coast = self
 	add_child(system)
@@ -360,6 +366,7 @@ func _ready():
 			book.voyage = {}
 		elif book.fresh:
 			book.voyage = Wardrobe.embark()
+		Services.hail(book,births())
 		# Who they became on the way over (0.58).
 		for figure in [hero,panel.actor]:
 			figure.set_body(book.body)
@@ -453,7 +460,7 @@ func land_as(body: String,guise: Array):
 	if net:
 		net.land(body,guise)
 		return
-	if not book.land(body,guise):
+	if not book.land(body,guise,births()):
 		return
 	disembark()
 	motion.storey = 0
@@ -495,7 +502,7 @@ func mend_self():
 		fight.care.self_care(book,enabled)
 
 func toggle_stone():
-	if book.profession!="Healer" or fight.player.health<=0:
+	if not book.has_ember() or fight.player.health<=0:
 		return
 	free_hands()
 	if net:
@@ -563,6 +570,20 @@ func toggle_bow():
 		refresh()
 		fight.log_event(book.bow_line())
 		persist()
+
+# Development, solo only, until there is a way to come by them: the weapons in
+# turn, as somebody holds them who has the training for it. With other, the one in
+# hand as they would hold it themselves, and back. It lasts until they leave.
+func try_weapon(other: bool):
+	if net or voyage or fight.player.health<=0 or stage.at_it:
+		return
+	var all: Array = book.Weapons.ALL.keys()
+	var next: String = book.wielded() if other else all[(all.find(book.wielded())+1)%all.size()]
+	var said: String = book.lend(next,not book.practised if other else true)
+	free_hands()
+	refresh()
+	fight.log_event(said)
+	fight.log_event("Development · %s, %s" % [book.Weapons.of(book.wielded()).title,"as if trained for it" if book.practised else "with your own training"])
 
 func steer(on: bool):
 	following = on
@@ -760,6 +781,10 @@ func _unhandled_input(event):
 				if not net:
 					var cast: Array = Wardrobe.BODIES
 					play_as(cast[posmod(cast.find(hero.body)+(-1 if event.shift_pressed else 1),cast.size())])
+			KEY_Z:
+				# Development, solo only: the weapons in turn (0.76).
+				if not net and not event.is_command_or_control_pressed():
+					try_weapon(event.shift_pressed)
 			KEY_F7:
 				if event.shift_pressed and not net:
 					var previews := ["Painted traveler","Fern • G sword • H hood","Fern human • equipped gear",
@@ -789,6 +814,7 @@ func _unhandled_input(event):
 					net.send("body","",next)
 				else:
 					play_as(next)
+					try_birth(next)
 			KEY_B: fight.log_event(bearing())
 			KEY_F10:
 				if event.shift_pressed:
@@ -796,7 +822,13 @@ func _unhandled_input(event):
 				else:
 					place_helper()
 			KEY_K:
-				if not net and not event.is_command_or_control_pressed() and fight.player.health>0:
+				if event.shift_pressed:
+					# Development, solo only: the next creature with a name leaves
+					# its part (named.gd), and one good blow fells it.
+					if not net and not event.is_command_or_control_pressed():
+						named.sure = not named.sure
+						fight.log_event("Development · one blow fells the next one with a name, and it leaves its part" if named.sure else "Development · those with a name are themselves again")
+				elif not net and not event.is_command_or_control_pressed() and fight.player.health>0:
 					fight.invincible = not fight.invincible
 					fight.log_event("Invincibility on · K to turn off" if fight.invincible else "Invincibility off")
 			KEY_T:
@@ -1106,6 +1138,10 @@ func _physics_process(dt: float):
 		if fight.archery.aiming:
 			fight.archery.point(fight,heading,from_hero()/size.y)
 			heading = Vector2.ZERO
+		if named.sure:
+			for s in fight.roster.list:
+				if Named.CREATURES.has(s.definition.id):
+					s.health = mini(s.health,1)
 		fight.step(heading,following,dt)
 		if helper_hurt and helper_level==motion.storey:
 			motion.block(before,[helper_at])
@@ -1320,7 +1356,10 @@ func moonlit(p: Vector2,storey:=0) -> bool:
 # coal is out as well, as warm as it is by now.
 func hold_out(anyhow:=false):
 	var coal: bool = book.coal_title()!="" and in_the_hall(motion.point,motion.storey)
-	hero.warm_ember(book.ember() if book.profession=="Healer" else coal_heat(motion.point))
+	if book.has_ember() and not (book.dark and book.profession=="Fighter"):
+		hero.warm_ember(float(not book.dark),1.0 if book.dark else book.ember())
+	else:
+		hero.warm_ember(coal_heat(motion.point))
 	if anyhow or hero.holding_stone()!=(book.stone or coal):
 		hero.show_stone(book.stone or coal)
 
@@ -1565,7 +1604,7 @@ func present(travel: Vector2, dt: float):
 	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and not system.visible and fight.player.health>0
 	hint.text = "Click to steer or coast    ·    Press toward a foe to swing    ·    Watch your Balance"
 	if hud.healer:
-		hint.text = book.quest_hint() if book.dark else "Press toward a hurt companion   ·   The Spirit notch marks a light rescue" if book.stone else "Hold your ember to offer care"
+		hint.text = book.quest_hint() if book.dark else "Press toward a hurt companion"+("   ·   The Spirit notch marks a light rescue" if fight.player.raise_depth>0 else "") if book.stone else "Hold your ember to offer care"
 	if action.visible or (net and (net.lobby.input.visible or net.lobby.expanded or net.lobby.linger>0)):
 		hint.hide()
 	if book.profession=="Traveller":
@@ -1749,6 +1788,16 @@ func play_as(body: String):
 	if dev_bodies():
 		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
 
+# Somebody born to their people fights as one of those, until they learn a lesson or
+# come back another day (0.82). Who they are in their save stays as it is.
+func try_birth(body: String):
+	if Wardrobe.Training.BORN in book.visits and Wardrobe.chosen(body):
+		var own: String = book.body
+		book.body = body
+		book.apply_training()
+		book.body = own
+		fight.player.health = fight.player.vitality
+
 # Who you are is settled aboard ship. Only solo play and a development server
 # let F7 change it.
 func dev_bodies() -> bool:
@@ -1761,8 +1810,8 @@ func refresh():
 	for figure in [panel.actor] if voyage else [hero,panel.actor]:
 		figure.set_guise(book.shown_guise() if figure.body==book.body else Wardrobe.Guise.plain(figure.body))
 	hold_out(true)
-	hero.arm(book.blade)
-	panel.actor.arm(book.blade)
+	hero.arm(book.wielded())
+	panel.actor.arm(book.wielded())
 	hero.outfit_from(book)
 	hero.show_torch(book.holding(book.TORCH))
 	hero.show_bow(fight.archery.bow)
@@ -1891,11 +1940,18 @@ func reset(wipe: bool):
 
 func reward(kind: Dictionary, point: Vector2):
 	var first := book.practice==0
+	var part := named.fell(kind.get("id",""),book.gain_for(kind)>0,today())
+	if named.changed and get_tree().current_scene==self:
+		named.changed = not Vault.write_json("user://"+Named.FILE,named.falls)
 	if book.learn(kind)>0 and not book.exhausted:
 		fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 	panel.queue_redraw()
 	var items := book.spoils(kind)
 	persist()
+	# By itself, a step to the side, as in shared play (server/draw.gd).
+	if part:
+		fight.log_event(Named.CREATURES[kind.id].found)
+		mark_bundle(motion.resume(point+Vector2(1.1,0)) if items else point,[part])
 	if items.is_empty():
 		return
 	mark_bundle(point,items)
@@ -1925,11 +1981,17 @@ func mark_find(point,items,id: String):
 	var Piece = preload("res://world/pieces/hive.gd")
 	var lump := MeshInstance3D.new()
 	lump.name = "Lump"
-	lump.mesh = Piece.model("find",1)
-	var look: ShaderMaterial = Piece.skin("find").duplicate()
-	look.set_shader_parameter("shine",Color(paint))
-	look.set_shader_parameter("held",Vector4(0,.33,.02,.13))
-	lump.material_override = look
+	if id=="old_claw":
+		var Claw = preload("res://world/pieces/claw.gd")
+		lump.mesh = Claw.model()
+		lump.material_override = Claw.skin()
+		lump.position.y = .06
+	else:
+		lump.mesh = Piece.model("find",1)
+		var look: ShaderMaterial = Piece.skin("find").duplicate()
+		look.set_shader_parameter("shine",Color(paint))
+		look.set_shader_parameter("held",Vector4(0,.33,.02,.13))
+		lump.material_override = look
 	marker.add_child(lump)
 	var glint = land.part(marker,BoxMesh.new(),Vector3.UP*.95,Vector3(.13,.13,.13),"fff2c0")
 	glint.rotation.z = PI*.25
@@ -2019,6 +2081,38 @@ func use_up(id: String):
 		refresh()
 		persist()
 
+# Their sea chest, when they stand beside it (sea_chest.gd). Somebody nearer than it
+# is comes first, so that nobody has to be asked to step aside for a word.
+func chest_here() -> bool:
+	if voyage or fight.player.health<=0 or not SeaChest.beside(motion) or threatened():
+		return false
+	var id := nearby_resident()
+	return not id or motion.point.distance_to(SeaChest.DATA.at)<motion.point.distance_to(Residents.PEOPLE[id].place)
+
+# Done standing, as resting and the crafts are, so a runner slows to a halt. Running
+# on, they would be past it before it was open.
+func open_chest():
+	if not panel.by_chest:
+		steer(false)
+		survey(false)
+		free_hands()
+		talk.hide()
+		system.hide()
+		if landmarks:
+			landmarks.hide()
+		if forecast:
+			forecast.hide()
+	panel.unlock(not panel.by_chest)
+
+func move_across(verb: String,id: String,every: bool):
+	if not panel.by_chest or not SeaChest.beside(motion) or threatened() or fight.player.health<=0:
+		return
+	if net:
+		net.send(verb,id,"all" if every else "one")
+	elif SeaChest.put(book,id,every) if verb=="stow" else SeaChest.take(book,id,every):
+		refresh()
+		persist()
+
 func set_down(id: String,every: bool):
 	if fight.player.health<=0:
 		return
@@ -2028,6 +2122,10 @@ func set_down(id: String,every: bool):
 		return
 	if motion.storey!=0:
 		fight.log_event("Set things down outside.")
+		return
+	# Alone, nobody could ever pick it up again.
+	if Wardrobe.ITEMS.has(id) and Named.precious(Wardrobe.ITEMS[id]):
+		fight.log_event(Content.hint("keep_it"))
 		return
 	var items: Array = book.set_down(id,every)
 	if items.is_empty():
@@ -2068,6 +2166,8 @@ func interact():
 			drift.ground()
 		elif talk.visible:
 			talk.hide()
+		elif panel.by_chest:
+			open_chest()
 		elif bundles.any(waiting):
 			gather()
 		elif lost_here():
@@ -2078,6 +2178,8 @@ func interact():
 			if b.find[1] in [Draw.MAY,Draw.REACHING] and reaching<=0:
 				reaching = 1.0
 				net.send("reach",str(b.serial),"on" if b.find[1]==Draw.MAY else "off")
+		elif chest_here():
+			open_chest()
 		elif bundles.any(loose) and not nearby_resident() and not stage.offered():
 			gather()
 		elif nearby_resident():
@@ -2096,11 +2198,15 @@ func interact():
 		drift.ground()
 	elif talk.visible:
 		talk.hide()
-	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered()):
+	elif panel.by_chest:
+		open_chest()
+	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered() and not chest_here()):
 		free_hands()
 		collect()
 	elif lost_here():
 		pick_up()
+	elif chest_here():
+		open_chest()
 	elif nearby_resident():
 		converse(nearby_resident())
 	elif stage.offered():
@@ -2135,7 +2241,8 @@ func recover(dt: float):
 func update_actions(dt: float):
 	placing = maxf(0,placing-dt)
 	reaching = maxf(0,reaching-dt)
-	hud.healer = book.profession=="Healer"
+	hud.healer = book.has_ember()
+	hud.raises = fight.player.ember>=fight.care.EMBER.raises_from
 	hud.lender = book.own_light()
 	info.position.y = 146 if hud.healer or hud.lender else 112
 	for b in bundles.duplicate():
@@ -2150,17 +2257,23 @@ func update_actions(dt: float):
 	var id := nearby_resident()
 	if talk.visible and (not in_talk(talk.speaker) or fight.player.health<=0 or threatened()):
 		talk.hide()
+	if panel.by_chest and (not SeaChest.beside(motion) or fight.player.health<=0 or threatened()):
+		panel.unlock(false)
 	var prompt := ""
 	if fight.player.health<=0:
 		prompt = drift.prompt()
 	elif stage.at_it:
 		prompt = "E    "+stage.words if stage.words else "Esc    Stop"
+	elif panel.by_chest:
+		prompt = "E    Close your sea chest"
 	elif bundles.any(waiting):
 		prompt = "E    Gather what lies here"
 	elif lost_here():
 		prompt = "E    Pick up "+lost_here().title
 	elif find_here():
 		prompt = find_prompt(find_here())
+	elif chest_here():
+		prompt = "E    Open your sea chest"
 	elif id and not tending and not threatened():
 		prompt = "E    Speak to "+Residents.PEOPLE[id].title.split("  ·")[0]
 	elif stage.offered():
@@ -2179,7 +2292,7 @@ func down_here() -> String:
 	var man: Dictionary = Residents.PEOPLE[Coach.ID]
 	if not man.fallen or motion.storey!=0 or motion.point.distance_to(man.place)>4.0:
 		return ""
-	return "Press into Barrow to raise him" if hud.healer else "Barrow is down. A Healer could raise him."
+	return "Press into Barrow to raise him" if hud.healer and hud.raises else "Barrow is down. A Healer could raise him."
 
 func threatened() -> bool:
 	return motion.storey==0 and fight.roster.list.any(func(s): return s.health>0 and s.alert and s.definition.bites and motion.point.distance_to(s.point)<(8 if net else 40))
@@ -2201,7 +2314,13 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {}}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births(),
+		# The chart in the ledger (lean.gd) is on trial, and only here.
+		"chart":net==null}
+
+# Whether whoever lands here is born to their people (0.82, peoples.json).
+func births() -> bool:
+	return not net or Wardrobe.Training.ABROAD
 
 # The day of the world. Online the day comes with the weather and the hour with
 # every snapshot, so round midnight the hour decides (star_signs.gd moment).
@@ -2235,6 +2354,12 @@ func respond(key: String):
 		net.send("answer",id,key)
 		return
 	var result := Services.answer(book,id,key,safe(),context())
+	if result.erase("sails"):
+		# One more crossing: aboard, in port, with everything they have.
+		if book.sail_again():
+			persist()
+			sail(book.voyage)
+		return
 	if result.erase("turn"):
 		glass.ask("you")
 	if result.has("sits"):

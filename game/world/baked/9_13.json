@@ -419,7 +419,8 @@
 		{"name":"Wild9_13","creature":"strider","count":1,"at":[1879.0,2565.0],"variant":"crested_strider"},
 		{"name":"Meadow9_13b","creature":"grouse","count":6,"at":[1788.5,2513.5],"variant":"meadow_grouse"},
 		{"name":"Broad9_13e","creature":"fox","count":1,"at":[1734.5,2610.5],"variant":"red_fox"},
-		{"name":"Meadow9_13h","creature":"deer","count":4,"at":[1809.5,2603.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow9_13h","creature":"deer","count":4,"at":[1809.5,2603.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl9_13a","creature":"fox","count":1,"at":[1863.5,2657.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

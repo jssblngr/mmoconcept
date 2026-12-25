@@ -589,7 +589,8 @@
 	"dens": [
 		{"name":"Meadow13_17a","creature":"hare","count":3,"at":[2630.5,3393.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow13_17b","creature":"deer","count":5,"at":[2634.5,3278.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow13_17e","creature":"deer","count":3,"at":[2533.5,3313.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow13_17e","creature":"deer","count":3,"at":[2533.5,3313.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl13_17a","creature":"hare","count":4,"at":[2563.5,3410.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],
