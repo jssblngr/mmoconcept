@@ -399,6 +399,9 @@ class Fit:
                 t = t * (1 - foot) + half * (grow * (1.12 if WHO[self.body].get("feet") else 1.0)) * foot
             sign = -1 if left else 1
             at = np.maximum(abs(c), t + .002)
+            if cloth == "trousers":
+                # Two legs, and not a skirt.
+                at = at + .016 * smooth(r.up(m["crotch"]), r.up(m["hem"]) - .04, h[k])
             s_leg[k] = np.clip((p[k, 0] - c) / half, -1, 1)
             deepness = zc + (p[k, 2] - zc) * t / half
             if cloth is None:
@@ -670,7 +673,7 @@ def hemmed(c, kind, new):
     low = (kind == 1) & (c[:, 1] < new["ThighL"][1] - .02) & (abs(c[:, 0]) < abs(new["HandL"][0]) - .02)
     way = ((np.arctan2(c[:, 0], -c[:, 2]) / (2 * np.pi) + .5) * 24).astype(int) % 24
     ends = np.array([np.percentile(c[low & (way == k), 1], 6) if (low & (way == k)).sum() > 8 else np.nan for k in range(24)])
-    hem = np.nanpercentile(ends, 70)
+    hem = np.nanpercentile(ends, 95) + .004
     kind[low & (c[:, 1] < hem)] = 2
     print("  hem", np.round(np.nanpercentile(ends, [0, 25, 50, 75, 100]), 3))
 
@@ -822,8 +825,10 @@ def throat(body, p, tris, corner, new, rows):
     painted = np.hypot(px, pz)
     k_ = smooth(0, .22, rise)
     tube = tube * (1 - k_) + painted * k_
-    # Never outside the head it goes into: that is as wide as the middle one of the five there, all round.
+    # Never outside the head it goes into: that is as wide as the narrowest of the five there, all round.
     skull = np.full(a.shape, 9.)
+    # Well inside the jaw in front and at the sides, close under the hair at the back.
+    tuck = .80 + .165 * smooth(95, 135, abs(a[0]))
     for i_ in range(rows_):
         for j_ in range(round_ + 1):
             h_, t_ = max(real[i_, j_], flat_line(a[i_, j_]) + .004), a[i_, j_]
@@ -835,7 +840,7 @@ def throat(body, p, tris, corner, new, rows):
                 if q_.sum() > 3:
                     seen.append(np.percentile(re[q_], 80))
             if seen:
-                skull[i_, j_] = np.median(seen) * .965 + max(h_ - real[i_, j_], 0) * .9
+                skull[i_, j_] = (np.median(seen) if WHO[body].get("pinched") else np.min(seen)) * tuck[j_] + max(h_ - real[i_, j_], 0) * .9
     skull = ndimage.minimum_filter(skull, (1, 3), mode="nearest")
     tube = np.minimum(tube, skull)
     tube = np.concatenate([tube[:2], ndimage.gaussian_filter(tube, (.8, 1.2), mode=("nearest", "wrap"))[2:]])

@@ -39,11 +39,12 @@
 - **One way for all of it:** double-click it, or drag it off, on the Character page and in the satchel. Clothes go back in the bag. The bag itself stays and says why.
 - **What's put away looks put away.** The hand is empty, and the sword, torch and ember hang at the belt in the satchel, marked while they're in hand.
 - **The sword can be put away,** with 1 on the bar too. It comes out by itself for the first blow, so nobody is caught without it. Others see an empty hand. It isn't saved.
-- **Underwear and bare feet when everything is off,** the creator's choice, 24 December: "underwear and bare feet would be the standard, wouldn't they????" Built for Humans, Alder, Dwarves, Halflings and Knott. [The ten of them](art/clothing/nothing-on.jpg).
+- **Underwear and bare feet when everything is off,** the creator's choice, 24 December: "underwear and bare feet would be the standard, wouldn't they????" Built for Humans, Alder, Dwarves, Halflings and Knott.
   - Linen shorts, with a band round the chest for the women, plain on purpose. Any mix works: a shirt and no trousers, trousers and bare feet, a cloak and nothing under it.
-  - The body takes the skin colour chosen, and its neck closes on whichever face is worn.
-  - **Still to do: the Frosk and the Minou.** Hide, fur and tails need bodies of their own. An empty slot on them still shows the cloth they were painted with.
-  - Halflings keep their own big feet.
+  - The bodies follow [painted sheets of each people](art/concepts/bodies/README.md) from the front, the side and the back. [Paintings and game side by side](art/clothing/bodies.jpg), and [the necks up close](art/clothing/necks.jpg).
+  - The body takes the skin colour chosen, and the neck goes up under the jaw of whichever face is worn.
+  - **Still to do: the Frosk and the Minou.** Their sheets are painted, but they have no bodies yet. An empty slot on them still shows the cloth they were painted with.
+  - Halflings go barefoot whatever they own.
 
 **Kept from `character-quality-pass`:** the fourteen bodies in shirt sleeves, the dyes, the four cloaks in three cuts on live cloth, the circlet, the switch. **Left there:** its skins, hair, face shapes and head sizes, which 0.60 replaced, and its version numbers. That branch is untouched.
 
@@ -54,7 +55,9 @@
 - The circlet is fitted to today's skulls.
 
 ### Known flaws
-- **Without a shirt:** the seam at the neck, the wrists and the Halflings' ankles shows close up. The bottom edge of the shirt is ragged over bare legs. Alder and Human arms are thin. The Knott lose the painted muscles their sleeveless shirt shows.
+- **Without a shirt:** dark creases behind the armpits, a hard corner on the Dwarves' shoulders, a seam at the wrists. Bare shoulders come through a cloak worn over nothing.
+- **In a shirt and no trousers:** the shirt's bottom edge is ragged.
+- **The Dwarf woman's trousers** are too wide, and skin shows at the waistband.
 - **The Halfling woman isn't finished.** The creator on her neck and shoulders, 24 December: "kind of better. Still not perfect but it'll do for now." Come back to her.
 - Up close some shirt collars are ragged, the Halfling man's and the Knott woman's most. At play zoom it doesn't show.
 - Thick hair covers part of the circlet, and long hair may pass through a cloak.
@@ -132,7 +135,7 @@ Asked for on 24 December, for the next time the villagers' cloth is worked on. N
 
 ## Where the bodies come from
 
-The bodies under the clothes start from MakeHuman's CC0 anatomy, already pinned and credited in [the character notes](traveler.md). No new source. `python3 tools/makehuman.py <scratch>` fetches it and `python3 tools/looks/under.py <scratch>` makes all ten.
+The bodies under the clothes start from MakeHuman's CC0 anatomy, already pinned and credited in [the character notes](traveler.md). They are drawn out to the outlines of the sheets in `docs/art/concepts/bodies/flat`, and the paint is laid on from there. Those sheets were made with Google's Nano Banana from the creator's own sheets, each with its prompt beside it. [What to check before such pictures ship](nano-banana.md#rules). `python3 tools/makehuman.py <scratch>` fetches the anatomy and `python3 tools/looks/under.py <scratch>` makes all ten.
 
 ## Later: equipment
 

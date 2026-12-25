@@ -29,7 +29,8 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,gear: Array,paint: 
 	# a pair of the body's own is worn instead. Their feet are part of those trousers' figure.
 	var hose: bool = off and gear[1]!=""
 	var gone := off|2 if off else 0
-	if skeleton.get_meta("bare",0)!=gone:
+	# Another face puts the whole figure back, so this is seen to every time.
+	if gone or skeleton.get_meta("bare",0)!=gone:
 		skeleton.set_meta("bare",gone)
 		dress(skeleton,body,gone)
 	if off:
@@ -115,7 +116,7 @@ static func shortened(body: String,face: int,whole: ArrayMesh) -> ArrayMesh:
 		line.append(by.level+by.slope*way.y-.005*by.size)
 		# At the back it goes further up, as far as the neck itself: the jaw and the ears stay.
 		var nape: float = by.nape*smoothstep(-.1,.35,way.y)
-		gone.append(1 if p.y<line[-1] or p.y<line[-1]+nape and far<round_it(by.reach,way)*(1.7 if way.y>.12 else 1.3) else 0)
+		gone.append(1 if p.y<line[-1] or p.y<line[-1]+nape and far<round_it(by.reach,way)*(2.2 if way.y>-.05 else 1.3) else 0)
 	for i in range(0,index.size(),3):
 		if not (gone[index[i]] and gone[index[i+1]] and gone[index[i+2]]):
 			left.append_array(index.slice(i,i+3))

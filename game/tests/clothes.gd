@@ -191,6 +191,12 @@ func run():
 				check(rig.has_node("Under") and bound(rig.get_node("Under"),rig),"%s %d is there without them" % [body,face])
 				check(corners(rig.get_node("Outfit"))<clothed/2,"%s %d has taken them off" % [body,face])
 				check(corners(rig.get_node("Face"))<neck,"%s %d with a neck that ends on the shoulders" % [body,face])
+				var bare_ := corners(rig.get_node("Outfit"))
+				var other: Array = next.duplicate()
+				other[Guise.FACE] = 1 if face!=1 else 2
+				actor.set_guise(other)
+				check(corners(rig.get_node("Outfit"))==bare_ and rig.has_node("Under"),"%s %d changes faces undressed" % [body,face])
+				actor.set_guise(next)
 				var legs := corners(rig.get_node("Under"))
 				actor.dress("","","rust","","")
 				check(corners(rig.get_node("Under"))<legs and corners(rig.get_node("Face"))==neck,"%s %d only the legs" % [body,face])
