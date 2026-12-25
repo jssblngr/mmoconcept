@@ -2558,7 +2558,9 @@ From `game/`, each with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot -
 
 **Again with 0.79.0 joined in, before it went to `main`:** 0 failures in all of these but the ones below, and in scribe, plots and display. `tests/picture.gd` compares the short way of telling with the whole picture some 150,000 times, now with small embers, dark ones and stowed ones among the crowd.
 
-**Fail here and on the untouched `main` alike,** one check each: `system` (**Z** isn't on the Keys page), `leaks` (fourteen objects more than it allows after a hundred joins and leaves, twelve before 0.79) and `hands` (a busy scene takes 0.34 to 0.37 ms a tick on this computer, where 0.3 is allowed). Not run: `walls`, `relief` and `expedition`, known to fail.
+**Fail here and on the untouched `main` alike,** one check each: `system` (**Z** isn't on the Keys page) and `hands` (a busy scene takes 0.34 to 0.37 ms a tick on this computer, where 0.3 is allowed). Not run: `walls`, `relief` and `expedition`, known to fail.
+
+**`leaks` failed too, and the fault was in the test.** It counted whoever left last, who is kept among those near until the next step: fourteen objects after a hundred joins and leaves, and the same after three hundred. It takes that step now and passes.
 
 **Changed on purpose:** the old check that a Fighter's coal never wakes, the number of teachers, and two old fixtures: a Healer made without the step that always follows a pledge, and one who knew nothing but fighting.
 
