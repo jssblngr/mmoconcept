@@ -1478,7 +1478,7 @@ One page in the interface, beside the abilities. Seven rows, and for each a name
 
 ## The chart in the ledger
 
-*The creator's idea and decision, 25 December. A session of its own is trying it out, in solo play only, on `claude/quirky-fermi-hwn15a`. It changes no rule.*
+*The creator's idea and decision, 25 December. **On `main` since 0.81.** It changes no rule.*
 
 > "How do you feel about having the triangle venn diagram visible inside your training ledger, with an indicator of where you currently reside based on your training."
 

@@ -14,7 +14,7 @@
 
 | | Step | What a player notices | Size |
 | ---: | --- | --- | --- |
-| 1 | Every lesson has its place between Earth, Sun and Moon | nothing | small |
+| 1 | Every lesson has its place between Earth, Sun and Moon | [a chart in the ledger](classes.md#the-chart-in-the-ledger) | **done, 0.81** |
 | 2 | The save can hold what the pull needs | nothing | small |
 | 3 | The pull itself, switched off. The host can rehearse it | nothing | small |
 | 4 | **Switched on in solo play,** with everything the trainers say | Orla teaches a healer | middling |
@@ -93,7 +93,7 @@ Varn takes you in, Sella gives you a coal, and neither is for ever. The word "pe
 
 ### Step 1, places
 
-*Taken on 25 December by the session that builds [the chart in the ledger](classes.md#the-chart-in-the-ledger), on `claude/quirky-fermi-hwn15a`. Look there first. **Built there as a trial,** with the places in `teachers.json`, checked by `content.gd`, and the spot in `lean.gd`. A skill in the middle is written `[]`, and `Training.PLACES` holds only those that lean. *So whoever builds the pull has to read a missing skill as the middle.* `leaning()` is on `claude/lore-spirit` since 0.78 and answers for the ember. It keeps its name and what it says. `lean()` stands beside it, reads the places, and answers for everything else.*
+***Built, on `main` since 0.81,** with [the chart in the ledger](classes.md#the-chart-in-the-ledger), with the places in `teachers.json`, checked by `content.gd`, and the spot in `lean.gd`. A skill in the middle is written `[]`, and `Training.PLACES` holds only those that lean. *So whoever builds the pull has to read a missing skill as the middle.* `leaning()` is on `main` too, since 0.80, and answers for the ember. It keeps its name and what it says. `lean()` stands beside it, reads the places, and answers for everything else.*
 
 | File | What |
 | --- | --- |
