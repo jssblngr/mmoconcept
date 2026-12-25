@@ -113,7 +113,7 @@ This is how most begin, as the creator expects: they strike easy creatures thems
 
 **Hard fights in company, before and after:** four holt hounds at 20 ranks 69 and 71% came home (48 tries), at 60, 150 and 400 ranks 63 and 56, 81 and 81, 19 and 13% (16 tries, so 12 points either way are chance). In the hive (`tests/hive_fights.gd`) nothing changed that can be measured: the Queen falls to four Fighters and a Healer of 600 in 30% of 40 tries and not 32, and to five Fighters and three Healers of 550 in 16 of 16 both times. A Healer's part of what a Fighter learns there: 52, 93, 112 and 108%.
 
-**What an hour of hunting brings, alone and in a three.** *Experience, bots, each at the best of four to twelve kinds of creature, measured again with 0.78. Two runs at 60 and 150 ranks, one at 20 and 100. Two runs can lie as far apart as one to two or three, so read only the large differences.*
+**What an hour of hunting brings, alone and in a three.** *Experience, bots, each at the best of four to twelve kinds of creature, measured again with 0.80. Two runs at 60 and 150 ranks, one at 20 and 100. Two runs can lie as far apart as one to two or three, so read only the large differences.*
 
 | Ranks | Fighter alone | Healer alone | Fighter in a three | its Healer, who only mends | Fighter in a three | its Healer, who strikes too |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -122,7 +122,7 @@ This is how most begin, as the creator expects: they strike easy creatures thems
 | 100 | 5,500 | 3,800 | 7,100 | 6,600 | 7,100 | 7,100 |
 | 150 | 5,300 | 900 | 7,500 and 16,100 | 8,100 and 15,100 | 9,700 and 16,100 | 9,300 and 15,100 |
 
-- **The table that stood here until 0.78 was wrong about company.** The bots' Healer ran to and fro between two friends who were hurt alike and hardly mended either ([more](playtesting.md#078--mab-and-a-fighters-ember)). It gave a Healer in a three of 60 ranks 3,300 an hour.
+- **The table that stood here until 0.80 was wrong about company.** The bots' Healer ran to and fro between two friends who were hurt alike and hardly mended either ([more](playtesting.md#080--mab-and-a-fighters-ember)). It gave a Healer in a three of 60 ranks 3,300 an hour.
 - **Company pays a Fighter from the beginning,** and a Healer from somewhere between 20 and 60 ranks.
 - **A Healer beside Fighters hardly learns more than they do,** striking and mending afterwards included.
 - **In fights at the edge of what a group can do** the Healer's part is much larger, 93% of a Fighter's at 60 ranks and 110% at 150 (below). The hunts above are those that pay best by the hour, and there nobody is hurt much.

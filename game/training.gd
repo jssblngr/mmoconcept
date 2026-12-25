@@ -328,7 +328,7 @@ static func apply(p,role: String,xp: Dictionary):
 	p.bonus_hit = mellow(e.Force.extra_damage,e.Force.extra_damage_limit,at.Force)
 	p.regen = minf(e.Renewal.health_per_second_limit,e.Renewal.health_per_second*at.get("Renewal",0.0))
 	p.spirit_max = 100+mellow(e.Spirit.spirit,e.Spirit.spirit_limit,at.get("Spirit",0.0))
-	# Spirit that hurries back is the Healers' own (0.78). A Fighter with an ember
+	# Spirit that hurries back is the Healers' own (0.80). A Fighter with an ember
 	# has it at everybody's pace, and pays more for their own wounds.
 	var healer := role=="Healer"
 	p.spirit_rate = SPIRIT.returns+(mellow(e.Flow.spirit_per_second,e.Flow.spirit_per_second_limit,at.get("Flow",0.0)) if healer else 0.0)

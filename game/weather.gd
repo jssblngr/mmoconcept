@@ -61,6 +61,20 @@ static func look(kept: PackedFloat32Array,c: float) -> float:
 	var below := kept[i-1] if i>0 else 0.0
 	return lerpf(below,kept[i],x-i)
 
+# How cold a place must be before any snow lies there now. Asked at every step,
+# so kept until the snow is another.
+var _least := 0.0
+var _least_snow := PackedFloat32Array()
+func least() -> float:
+	if _least_snow!=snow:
+		_least_snow = snow.duplicate()
+		_least = INF
+		for i in KNOTS:
+			if snow[i]>0:
+				_least = STEP*i
+				break
+	return _least
+
 # ------------------------------------------------------------ what is told
 
 # Everything below is what S_WEATHER carries, already rounded as it is sent, so

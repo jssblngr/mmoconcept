@@ -36,18 +36,45 @@ func setup(who,row):
 	bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	bar.hide()
 
-func receive(row,tick):
-	if samples.is_empty() or point.distance_to(row[0])>3:
+# every: in every how many rounds of telling this one is told of (picture.gd).
+# The further behind they are shown, so that there is always a next place to go to.
+const ROUND := 3
+const STRIDE := .45              # nobody gets further than this in a round
+var loose := 9.0                 # ticks behind the last word of them, at most
+var patience := 9.0
+
+func receive(row,tick,every:=1):
+	if samples.is_empty() or point.distance_to(row[0])>3*every:
 		samples.clear()
 		cursor = tick-5
 		point = row[0]
+	elif tick-samples.back()[0]>every*ROUND and samples.back()[1][0].distance_to(row[0])<STRIDE*every:
+		# They stood there until now, or it would have been said.
+		samples.append([tick-every*ROUND,samples.back()[1]])
+	loose = maxf(loose,every*ROUND+6.0)
+	patience = every*ROUND+6.0
 	samples.append([tick,row])
 	if samples.size()>10:
 		samples.pop_front()
 
+# In company of a few everybody is shown as well as can be. In a crowd that is for
+# the nearest (shared.gd); the others glide on every step like them, but are posed
+# every other step when they walk and every third when they don't, with their
+# cloth in one piece, as villagers are (neighbors.gd). Those the camera doesn't see
+# are not posed at all.
+var lively := true
+var turn := 0                    # so that they are not all posed on the same step
+var owed := 0.0                  # time and ground since they were last posed
+var walked := Vector2.ZERO
+var heard = null                 # the last that was told of them, and
+var shown_row = null             # what they are dressed by
+const OFF_SCREEN := 5.0          # metres beyond the edge, for their shadows
+
 func animate(coast,dt):
 	var last: int = samples.back()[0]
-	cursor = clampf(cursor+dt*60,last-9,last)
+	# Told of more often again: catch up little by little.
+	loose = maxf(patience,loose-dt*15)
+	cursor = clampf(cursor+dt*60,last-loose,last)
 	while samples.size()>1 and samples[1][0]<=cursor:
 		samples.pop_front()
 	var row = samples[0][1]
@@ -62,62 +89,53 @@ func animate(coast,dt):
 	if coast.stream and coast.stream.hides(point):
 		visible = false
 	if not visible:
+		owed = 0.0
+		walked = Vector2.ZERO
 		return
-	var spot := Vector3(point.x,coast.motion.map.height(point,storey),-point.y)
-	if coast.sea and storey==0:
-		var ground := spot.y
-		spot.y += coast.sea.footing(point,ground)-coast.pool_view.depth(point)
-		coast.sea.wade(self,point,ground)
-	if coast.doorway:
-		spot += coast.doorway.lift(point)
-	var jumped := position.distance_squared_to(spot)>2.25
-	position = spot
-	if jumped:
-		reset_physics_interpolation()
+	if not is_same(row,heard):
+		heard = row
+		if row.size()>=33:
+			follow_shot(coast,row[32],storey)
+	walked += point-before
+	owed += dt
+	var due := lively or not posed
+	if not due:
+		turn += 1
+		due = turn%(2 if walked.length_squared()>1e-8 else 3)==0
+	if due or point!=before:
+		var spot := Vector3(point.x,coast.motion.map.height(point,storey),-point.y)
+		if coast.sea and storey==0:
+			var ground := spot.y
+			spot.y += coast.sea.footing(point,ground)-coast.pool_view.depth(point)
+			coast.sea.wade(self,point,ground)
+		if coast.doorway:
+			spot += coast.doorway.lift(point)
+		var jumped := position.distance_squared_to(spot)>2.25
+		position = spot
+		if jumped:
+			reset_physics_interpolation()
+			due = true
+	if not due or not lively and posed and not in_view(coast.camera):
+		return
+	posed = true
+	if distant==lively:
+		distant = not lively
+		cast()
 	preload("res://prediction.gd").pose(state,row)
-	if row.size()>=21:
-		# Gone dark, a Fighter's is a coal again, and like one it can be lit.
-		var out: bool = row.size()>35 and row[35]
-		if row[15]=="Traveller" or out and row[15]=="Fighter":
-			warm_ember(coast.coal_heat(point))
-		else:
-			warm_ember(float(not out),row[40] if row.size()>40 else 1.0)
-		show_stone(row[16])
-		from_water = row[13]
-		var condition := ""
-		if state.health<=0:
-			condition = " · Can be raised" if state.fall==1 else " · Deep fall"
-		tag.text = name_tag+" · "+row[15]+condition
-		update_health_bar()
+	if not is_same(row,shown_row):
+		shown_row = row
+		appear(row)
+	if holds_coal(row):
+		warm_ember(coast.coal_heat(point))
 	state.cooldown = maxf(0,state.cooldown-elapsed/60)
-	if row.size()>=26 and row[25]!=body:
-		set_body(row[25])
-		tag.position.y = 2.15*lerpf(stature(),1,.25)
-	if row.size()>=34:
-		arm("Dagger" if row[33] else "Sword")
-	if row.size()>=35:
-		set_guise(row[34])
-	var outfit := [row[9],row[10]]
-	if row.size()>=25:
-		outfit.append_array(row.slice(21,25))
-	if clothing!=outfit:
-		clothing = outfit
-		dress.callv(outfit)
-	if row.size()>=29:
-		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "")
-	if row.size()>=37:
-		moonlit(row[36])
 	if row.size()>39:
-		mud = Mud.fade(mud,row[39],dt)
+		mud = Mud.fade(mud,row[39],owed)
 		Mud.advance(self,mud)
-	if row.size()>=33:
-		show_bow(row[29])
-		bow_drawn = row[30]
-		bow_loaded = row[31]>0
-		follow_shot(coast,row[32],storey)
 	if fallen and state.health>0:
 		pose(Vector2.ZERO,0,state)
-	pose(point-before,dt,state)
+	pose(walked,owed,state)
+	owed = 0.0
+	walked = Vector2.ZERO
 	if not streak and state.cooldown>state.interval*.65:
 		streak = coast.streak.duplicate()
 		add_child(streak)
@@ -125,6 +143,67 @@ func animate(coast,dt):
 		show_arc(streak,state)
 	var screen = coast.camera.unproject_position(position+Vector3.UP)
 	tag.visible = not coast.surveying and (selected or (bar.visible and point.distance_to(coast.motion.point)<8) or screen.distance_to(get_viewport().get_mouse_position())<44)
+
+var posed := false
+
+func in_view(camera: Camera3D) -> bool:
+	for plane in camera.get_frustum():
+		if plane.distance_to(position)>OFF_SCREEN:
+			return false
+	return true
+
+# In a crowd what they carry throws no shadow of its own, and neither does a beard:
+# half of what there was to draw of somebody was that. Everything else does.
+const SHADELESS := ["Sword","Beard","Mend"]
+func cast():
+	for part in SHADELESS:
+		var piece = skeleton.get_node_or_null(part)
+		if piece is GeometryInstance3D:
+			piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if distant else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+# Whether what they have in their hand, if anything, is a coal that can be lit: a
+# Traveller's, a Fighter's that has gone dark, or one on its way to being theirs. A
+# Fighter's own ember never burns in full, so one that says nothing is no ember yet.
+static func holds_coal(row) -> bool:
+	return row.size()>=21 and (row[15]=="Traveller" or row[15]=="Fighter" and (row.size()<=40 or row[35] or row[40]>=1.0))
+
+# What they are told to look like, whenever there is something new to go by.
+func appear(row):
+	if row.size()>=21:
+		if not holds_coal(row):
+			warm_ember(float(not (row.size()>35 and row[35])),row[40] if row.size()>40 else 1.0)
+		show_stone(row[16])
+		from_water = row[13]
+		var condition := ""
+		if state.health<=0:
+			condition = " · Can be raised" if state.fall==1 else " · Deep fall"
+		tag.text = name_tag+" · "+row[15]+condition
+		update_health_bar()
+	if row.size()>=26 and row[25]!=body:
+		set_body(row[25])
+		tag.position.y = 2.15*lerpf(stature(),1,.25)
+	if row.size()>=34:
+		arm("Dagger" if row[33] else "Sword")
+	if row.size()>=35 and row[34]!=guise:
+		set_guise(row[34])
+		if distant:
+			cast()
+	var outfit := [row[9],row[10]]
+	if row.size()>=25:
+		outfit.append_array(row.slice(21,25))
+	if clothing!=outfit:
+		clothing = outfit
+		dress.callv(outfit)
+		if distant:
+			cast()
+	if row.size()>=29:
+		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "")
+	if row.size()>=37:
+		moonlit(row[36])
+	if row.size()>=33:
+		show_bow(row[29])
+		bow_drawn = row[30]
+		bow_loaded = row[31]>0
 
 # The server tells where an arrow left from, which way and how far it was sent.
 # Where it goes from there is worked out here, as for one's own.

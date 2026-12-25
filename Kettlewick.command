@@ -3,6 +3,7 @@
 #   Kettlewick.command        two windows on a private development server
 #   Kettlewick.command host   the real server from source, in this window
 #   Kettlewick.command join   one window that opens at the sign-in gate
+#   Kettlewick.command crowd  one window with a crowd of others, to see how that runs
 set -eu
 cd "$(dirname "$0")/game"
 engine="${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}"
@@ -16,7 +17,7 @@ if [ ! -x "$engine" ] || ! "$engine" --version | grep -q '^4\.7\.2\.'; then
     exit 1
 fi
 mode=${1:-local}
-case "$mode" in local|host|join) ;; *) exit 1 ;; esac
+case "$mode" in local|host|join|crowd) ;; *) exit 1 ;; esac
 visit=$(mktemp -d /tmp/kettlewick-visit.XXXXXXXX)
 if [ ! -f .godot/global_script_class_cache.cfg ]; then
     "$engine" --headless --import >"$visit/import.log" 2>&1
@@ -25,6 +26,14 @@ fi
 if [ "$mode" = join ]; then
     echo "Opening the gate. Logs are in $visit"
     exec "$engine" --max-fps 60 -- client >"$visit/client.log" 2>&1
+fi
+
+if [ "$mode" = crowd ]; then
+    # Nobody else is real, there is no server, and nothing is kept.
+    read -r -p "How many others? Press Return for 60: " many
+    case "$many" in ''|*[!0-9]*) many=60 ;; esac
+    echo "Opening the square with $many others. The frame rate is on the screen. Close the window to end."
+    exec "$engine" --resolution 1280x720 -s tests/crowd_views.gd -- stay "many=$many" >"$visit/crowd.log" 2>&1
 fi
 
 if [ "$mode" = host ]; then

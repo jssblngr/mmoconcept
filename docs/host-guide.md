@@ -3,7 +3,7 @@ The Clearing: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.78.0. The server uses protocol 68 and should report tile check `59afa3c37ae7`. Existing saves still work and are kept as archive 24 from then on, so **back up world-data first**: 0.77 and earlier cannot read a traveler saved by 0.78. Keep your world-data folder when updating.
+Update players and host together to 0.80.0. The server uses protocol 70 and should report tile check `59afa3c37ae7`. Existing saves still work and are kept as archive 24 from then on, so **back up world-data first**: 0.79 and earlier cannot read a traveler saved by 0.80. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -35,13 +35,25 @@ Home hosting is worth knowing about, but it is fragile:
 [1] docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/ (prices change; check before buying)
 [2] docs.oracle.com/iaas/Content/FreeTier/resourceref.htm
 
-**How big a computer.** The server uses one processor core, however many there are, so a fast core matters and more cores don't. It needs about 550 MB of memory since 0.77, which has twice the creatures. On a slow 2.1 GHz cloud core, 50 people in one crowd or 60 spread about ran at full speed, and 80 were too many ([measurements](playtesting.md#room-for-more-people)). Each player receives about 15 to 20 kB a second when people are spread about, and about 100 kB a second in a crowd of 50.
+**How big a computer.** One processor core does the world, and its speed decides how many people fit. Beside it the server uses about a third of a core for every hundred people (network, encryption, pictures of who is about) and very little for saving. So take two cores for up to 100 people and four for more, and rather faster ones than more of them.
+
+On a slow 2.1 GHz cloud core ([measurements](playtesting.md#room-for-many-hundreds)):
+
+| People at once | How it ran |
+| ---: | --- |
+| 100, spread about or in one crowd | Full speed, with a third of the time to spare or more |
+| 140 to 150 spread about, or 200 in one crowd | 56 to 59 steps of 60 a second: as good as full speed |
+| 200 spread about | 47 of 60: everything a little slower |
+| 300 spread about | 28 of 60: half speed |
+
+It needs about 450 MB of memory with 100 people and 480 MB with 300. Each player receives about 5 kB a second when people are spread about, and 15 to 25 kB in a crowd of 100 to 200.
 
 `status` shows how hard it is working, over the last ten seconds:
 
-    Load: 11.5 ms a tick, 95 in 100 under 23.2, worst 34.7 (16.7 is all there is) · 60.0 of 60 ticks a second
+    Load: 11.7 ms a tick, 95 in 100 under 19.0, worst 35.6 (16.7 is all there is) · 60.0 of 60 ticks a second
+    Beside it: 22% of a core at the doors · 0 saves waiting
 
-When the last number stays under 60, there are too many people for that computer. The world then runs slow for everybody, and the log says so. Lower `max_players` or move to a faster core.
+When the last number of the first line stays under 60, there are too many people for that computer. The world then runs slow for everybody, and the log says so. Lower `max_players` or move to a faster core. In the second line there is a number for each [port](#more-than-100-people). One that stays near 100% is as busy as it can be: use more ports. Saves waiting should be a handful.
 
 ## 2. Try it on your Mac first
 
@@ -239,7 +251,7 @@ On Windows use Admin.bat. On a Mac use Server Admin.command. In a server window,
 | Stop safely | `systemctl stop clearing` | type `stop` in its window, or Stop Server.bat | type `stop`, or press Ctrl+C in its window |
 | Logs | `journalctl -u clearing -f` | its window | its window |
 
-Stopping safely saves every traveler and writes a backup. If the computer loses power instead, the server will have saved within the last quarter second of play.
+Stopping safely saves every traveler and writes a backup. If the computer loses power instead, the server will have saved within the last quarter second of play or a little more.
 
 ## 7. Backups
 
@@ -309,7 +321,9 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.78.0 build uses protocol 68 and traveler archive 24, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by this one. The land is as it was. Nothing needs setting up.
+The 0.80.0 build uses protocol 70 and traveler archive 24, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by this one. The land is as it was. Nothing needs setting up.
+
+The 0.79.0 build uses protocol 69 and still traveler archive 23, so the server and every player must update together. The land and the saves are as they were. Up to 100 `max_players` nothing needs setting up. If yours is higher, the server now uses [more than one port](#more-than-100-people), and you have to open them.
 
 The 0.77.0 build uses protocol 67 and still traveler archive 23, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.76 refuses a traveler who carries one of the four new things creatures leave behind. The land is as it was, with nearly twice as many creatures on it. In our tests the server needed about 130 MB more memory for them, and about 5% more of its processor with sixty people on. Nothing needs setting up.
 
@@ -434,8 +448,9 @@ Stop the server before editing world-data/server.cfg.
 | bind_address | * | Network interface. 127.0.0.1 keeps it on this computer. |
 | port | 32732 | UDP port |
 | registration | invite | invite, open (anyone who can reach the server) or closed |
-| max_players | 24 | Travelers in the world at once, up to 200. Watch `status` as you raise it, and keep `max_connections` well above it. |
+| max_players | 24 | Travelers in the world at once, up to 1,000. Watch `status` as you raise it, and keep `max_connections` well above it. |
 | max_connections | 48 | Including people at the gate |
+| doors | 0 | How many UDP ports the server uses, from `port` on. 0 lets it choose: one for every hundred of `max_players`. See [below](#more-than-100-people). |
 | characters_per_account | 4 | |
 | idle_minutes | 60 | Save and sign out travelers left idle |
 | backup_hours | 6 | Automatic backup interval |
@@ -443,6 +458,19 @@ Stop the server before editing world-data/server.cfg.
 | auth_per_minute | 8 | Sign-in attempts per address each minute |
 | password_iterations | 600000 | Password hashing strength |
 | motd | (empty) | A short line at the gate |
+
+### More than 100 people
+
+Up to `max_players=100` nothing changes: one port. Above that the server opens another UDP port for each further hundred, right after the first. With `max_players=300` those are 32732, 32733 and 32734.
+
+1. Open all of them wherever you opened the first: the provider's firewall, `ufw allow 32732:32734/udp`, or your router.
+2. Restart the server. Its window names each port it listens on.
+
+Players still type or are sent the first one only. The server shows them on to the port with the fewest people before they sign in. If they can't reach that one, they stay at the first, which then has more to do.
+
+Raise `max_players` in steps, with `status` open while people play. Nobody has seen a real crowd of players yet. The numbers above come from programs that walk, hunt and heal.
+
+When many sign in within the same minute, for example after an update, some are asked to try again in a moment. Checking a password is slow on purpose. The server checks as many at once as it has cores beyond two.
 
 ## Open questions (optional)
 
@@ -500,5 +528,5 @@ Not covered yet:
 | Development mode only listens on this computer | `dev` is for testing only. Start without it. |
 | Unreadable account file … | Restore the newest backup (section 8). |
 | BACKUP FAILED | The disk is probably full. Free space. Older backups were kept. |
-| Friends cannot connect | Check that the server is running (`systemctl status clearing`). Check the firewall rule for UDP 32732 and the address in their download. |
+| Friends cannot connect | Check that the server is running (`systemctl status clearing`). Check the firewall rule for UDP 32732 and the address in their download. Above 100 `max_players` there are [more ports](#more-than-100-people). |
 | A friend sees "identity has changed" | Did you rebuild world-data without its identity folder? Restore identity/ from a backup, or send new downloads. |

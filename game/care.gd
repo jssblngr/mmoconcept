@@ -74,13 +74,7 @@ func advance(p,dt):
 	if practice_patient:
 		var hand = practice_patient.player
 		hand.mending = maxf(0,hand.mending-dt)
-	p.mending = maxf(0,p.mending-dt)
-	p.giving = maxf(0,p.giving-dt)
-	p.quiet = maxf(0,p.quiet-dt)
-	if p.health>0 and p.regen>0:
-		p.health = minf(p.vitality,p.health+p.regen*dt)
-	if p.health>0 and p.quiet<=0:
-		p.spirit = minf(p.spirit_max,p.spirit+(minf(p.spirit_rate,CHILLED) if p.cold else p.spirit_rate)*dt)
+	p.rest(dt,CHILLED)
 
 func self_care(book,enabled: bool):
 	var f = book.fight

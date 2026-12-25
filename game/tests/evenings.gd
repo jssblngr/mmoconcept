@@ -23,7 +23,7 @@ class Hearth extends "res://tests/party.gd":
 	var idle := 0.0          # seconds of a fight in which the Healer mended nobody
 	var given := 0.0         # Health of their own that went
 	var huddled := false
-	var stays := true        # false: as they were until 0.78
+	var stays := true        # false: as they were until 0.80
 	var alone_too := true    # whether a Fighter with an ember mends themselves
 	var rescues := .35       # below this a Fighter with an ember leaves the fight for a friend
 	func bot(w,g,party: Array,foes: Array) -> bool:
@@ -55,7 +55,7 @@ class Hearth extends "res://tests/party.gd":
 		# Stay with whoever they have begun with until they are well, or until
 		# somebody is much worse off. A hand has to rest a moment before it mends,
 		# so going to and fro between two who are hurt alike helps neither (until
-		# 0.78 these did, and a Healer in company looked far weaker than they are).
+		# 0.80 these did, and a Healer in company looked far weaker than they are).
 		var kept = g.get_meta("patient") if g.has_meta("patient") else null
 		if stays and kept!=null and kept!=patient and patient!=null and kept in here:
 			var part: float = kept.fight.player.health/kept.fight.player.vitality

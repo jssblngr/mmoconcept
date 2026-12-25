@@ -4,7 +4,7 @@
 # Then both are Healers, Mara goes home the hard way, and Thorn lights her
 # ember from theirs. Last (0.68), Mara runs out of Spirit beside Thorn, who is
 # hurt, lets go, presses again and gives of herself. And Thorn, as a Fighter
-# with a small ember (0.78), mends Mara a little.
+# with a small ember (0.80), mends Mara a little.
 extends SceneTree
 
 const Coal = preload("res://coal.gd")

@@ -1,4 +1,4 @@
-# Mab by the halfway fire, and a Fighter's ember (0.78, coal.gd, care.gd,
+# Mab by the halfway fire, and a Fighter's ember (0.80, coal.gd, care.gd,
 # training.gd bright). SPOILERS. Who may learn what, how bright an ember burns,
 # what a dim one can and can't do, that a Healer mends exactly as before, going
 # to ground, saves from before, and what is sent.
@@ -382,5 +382,42 @@ func sending():
 	var client := Book.new()
 	client.bind(Encounter.new())
 	client.restore_view(JSON.parse_string(JSON.stringify(g.book.view())))
-	check(client.has_ember() and near(client.ember(),g.book.ember(),.006) and client.ember_title()=="Dim ember","their own client knows")
-	check(not g.book.view().has("lessons") or not digits.search(str(g.book.view().get("coal",""))),"and no figure is shown")
+	var had: float = g.book.ember()
+	var view: Dictionary = g.book.view()
+	# As the server really tells it (picture.gd), and what is made of it.
+	var Picture = load("res://picture.gd")
+	var Companion = load("res://companion.gd")
+	var hears = load("res://album.gd").new()
+	var told := func() -> Array:
+		w.tick += Picture.ROUND
+		g.changed = true
+		var board = w.board()
+		var parts: Array = w.picture(b,board)
+		for card in w.introductions(b):
+			hears.learn(card)
+		var frame := []
+		for part in parts:
+			frame = hears.take(part,w.habitat.roster.places,"Thorn")
+		return frame[1].Mara
+	var seen: Array = told.call()
+	check(seen[16] and near(seen[40],g.fight.player.ember,.005) and not Companion.holds_coal(seen),"a small ember in the hand, told in the short way too (%.2f)" % seen[40])
+	g.book.show_stone(false)
+	seen = told.call()
+	check(not seen[16] and seen[40]==1.0,"nobody is told how bright one in a pocket is")
+	g.book.show_stone(true)
+	g.book.dark = true
+	seen = told.call()
+	check(seen[35] and Companion.holds_coal(seen),"gone dark, it is a coal again")
+	be(g,"Fighter",{"Force":60,"Tending":60})
+	g.book.coal = 3
+	stand(g,glass.centre+Vector2(1,1))
+	stand(b,glass.centre+Vector2(3,1))
+	seen = told.call()
+	check(seen[16] and Companion.holds_coal(seen) and not seen[35],"and so is one on its way, in the hall of the lighthouse")
+	check(Companion.holds_coal(row.call()),"told in either way")
+	be(g,"Healer",{"Kindling":10})
+	stand(g,glass.centre+Vector2(1,1))
+	seen = told.call()
+	check(seen[16] and seen[40]==1.0 and not Companion.holds_coal(seen),"a Healer’s is whole")
+	check(client.has_ember() and near(client.ember(),had,.006) and client.ember_title()=="Dim ember","their own client knows")
+	check(not digits.search(str(view.get("coal",""))),"and no figure is shown")
