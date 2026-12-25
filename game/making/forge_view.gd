@@ -218,13 +218,13 @@ func show_state(shown: Array,mine: Array,dt: float):
 	clock += dt
 	since_state += dt
 	jolt = move_toward(jolt,0,dt*7)
-	if shown.size()<15:
+	if shown.size()<13:
 		return
 	told = shown
 	var fresh_ := state<0
 	if shown[0]!=state:
 		if shown[0]==Rules.DONE and not fresh_:
-			douse(shown[12])
+			douse(shown[10])
 		elif shown[0]==Rules.FIRE and not fresh_:
 			burst(Vector3(tuning.hearth,COALS+.05,0),14,.5,.6)
 		state = shown[0]
@@ -237,23 +237,23 @@ func show_state(shown: Array,mine: Array,dt: float):
 		heat[i] = lerpf(heat[i],warmth[i],1.0 if fresh_ else minf(1,dt*9))
 	draught = shown[3]*.01 if fresh_ else move_toward(draught,shown[3]*.01,dt*3)
 	heart = shown[2]*.05 if fresh_ else lerpf(heart,shown[2]*.05,minf(1,dt*14))
-	if shown[6]!=blows:
+	if shown[4]!=blows:
 		if blows>=0:
-			land_blow(shown[7]*.1,shown[8]*.01,shown[9],shown[10])
-		blows = shown[6]
-	if shown[11]!=pumps:
+			land_blow(shown[5]*.1,shown[6]*.01,shown[7],shown[8])
+		blows = shown[4]
+	if shown[9]!=pumps:
 		if pumps>=0:
 			sound("breath",0,1)
 			burst(Vector3(tuning.hearth,COALS+.05,0),10,.7,.8)
 			jolt = 1
-		pumps = shown[11]
+		pumps = shown[9]
 	bellows.scale.y = 1.0-.35*sin(clampf(jolt,0,1)*PI)*float(state==Rules.FIRE)
 	move_bar(dt,fresh_)
 	draw_bar()
 	draw_chalk(mine)
 	draw_mark(mine)
-	if shown[14]!=drawn_rack:
-		drawn_rack = shown[14].duplicate(true)
+	if shown[12]!=drawn_rack:
+		drawn_rack = shown[12].duplicate(true)
 		draw_rack()
 	light(dt)
 	fly(dt)
@@ -296,7 +296,7 @@ static func outline(shape: Array,piece: float) -> PackedVector2Array:
 
 # A head seen from above is what the near face shows: a wedge. The thinner it
 # is beaten the wider it spreads away from the viewer, as an edge does.
-static func solid(batch: SurfaceTool,shape: Array,warm: Array,flaws: Array,piece: float,offset: Vector3,eye: bool,glint:=Vector2(-9,0)):
+static func solid(batch: SurfaceTool,shape: Array,warm: Array,piece: float,offset: Vector3,eye: bool,glint:=Vector2(-9,0)):
 	var line := outline(shape,piece)
 	var tone := func(x: float,lit: float,cut: float) -> Color:
 		var k := clampf(x/piece,0,PIECES-1.0)
@@ -314,19 +314,6 @@ static func solid(batch: SurfaceTool,shape: Array,warm: Array,flaws: Array,piece
 	for closing in [line[0],line[line.size()-1]]:
 		var z: float = back.call(closing.y)
 		face(batch,[Vector3(closing.x,0,NEAR),Vector3(closing.x,0,z),Vector3(closing.x,closing.y,z),Vector3(closing.x,closing.y,NEAR)],[tone.call(closing.x,.4,0),tone.call(closing.x,.4,0),tone.call(closing.x,.5,0),tone.call(closing.x,.5,0)],offset)
-	# Flaws: a dark line up the near face and over the top.
-	for flaw_ in flaws:
-		var x: float = flaw_[0]*piece
-		var h: float = shape[flaw_[0]]*TALL
-		var wide: float = .012 if flaw_[1] else .0035
-		var dark := Color(0,0,1.0 if flaw_[1] else .75)
-		for k in 3:
-			var y0 := h*k/3.0
-			var y1 := h*(k+1)/3.0
-			var j0 := (.012 if k%2 else -.012)
-			var j1 := -j0
-			face(batch,[Vector3(x+j0-wide,y0,NEAR+.004),Vector3(x+j0+wide,y0,NEAR+.004),Vector3(x+j1+wide,y1,NEAR+.004),Vector3(x+j1-wide,y1,NEAR+.004)],[dark,dark,dark,dark],offset)
-		face(batch,[Vector3(x-wide,h+.004,NEAR),Vector3(x+wide,h+.004,NEAR),Vector3(x+wide*3,h+.004,-.02),Vector3(x+wide,h+.004,-.02)],[dark,dark,dark,dark],offset)
 	if eye:
 		# The hole the haft goes through, on the near face.
 		var ring := []
@@ -344,19 +331,10 @@ static func face(batch: SurfaceTool,p: Array,c: Array,offset: Vector3):
 		batch.set_normal(n)
 		batch.add_vertex(p[i]+offset)
 
-func flaws() -> Array:
-	var out := []
-	for i in PIECES:
-		if told[5]&(1<<i):
-			out.append([i,true])
-		elif told[4]&(1<<i):
-			out.append([i,false])
-	return out
-
 func draw_bar():
 	var batch := SurfaceTool.new()
 	batch.begin(Mesh.PRIMITIVE_TRIANGLES)
-	solid(batch,thick,heat,flaws(),tuning.piece,Vector3.ZERO,state==Rules.DONE and since_state>1.3)
+	solid(batch,thick,heat,tuning.piece,Vector3.ZERO,state==Rules.DONE and since_state>1.3)
 	bar.mesh.clear_surfaces()
 	batch.commit(bar.mesh)
 
@@ -374,7 +352,7 @@ func draw_rack():
 		var shape: Array = drawn_rack[k].map(func(v): return v*.01*.55)
 		while shape.size()<PIECES:
 			shape.append(0.0)
-		solid(batch,shape,cold,[],tuning.piece*.52,rack_at()+Vector3(-.58+k*.72,.0,0),false)
+		solid(batch,shape,cold,tuning.piece*.52,rack_at()+Vector3(-.58+k*.72,.0,0),false)
 	batch.commit(rack.mesh)
 
 # ---------------------------------------------------------------- the chalk
@@ -457,7 +435,7 @@ func mark_end(end: Vector2,w: float):
 # ---------------------------------------------------------------- light and air
 
 func light(_dt: float):
-	var busy: bool = told[13]>0
+	var busy: bool = told[11]>0
 	var hot: float = heat.max()
 	var fire := (.35+.65*draught)*(1.0 if state==Rules.FIRE and busy else .45)
 	flame.burn(clampf(.30+fire*.7,0,1))
@@ -563,11 +541,6 @@ func land_blow(place: float,weight: float,fell: int,together: int):
 	match fell:
 		Rules.TAP: sound("tap",lerpf(-6,0,weight*2),pitch)
 		Rules.DULL: sound("dull",0,randf_range(.95,1.05))
-		Rules.CRACK: sound("crack",0,1)
-		Rules.CLOSED:
-			sound("blow",0,1.0)
-			sound("tap",0,1.5)
-			burst(from,30,1.3,1)
 		_: sound("blow",lerpf(-9,0,weight),pitch)
 
 func douse(how: int):

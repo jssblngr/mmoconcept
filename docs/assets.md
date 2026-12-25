@@ -10,11 +10,11 @@ Four libraries from a survey of free asset sources (17 December), merged into 0.
 | Weather sounds, 19 | `game/audio/weather/` | Original, made in code from noise by `tools/weather_sounds.py` (NumPy, ffmpeg). No recording used | Yes, in rain, storms and thunder, walking in snow, and on a lake before it thaws | [sound](sound.md#what-you-should-hear) |
 | Heartbeat, 2 | `game/audio/heart_*.ogg` | Original, made in code from sines by `tools/heart_sound.py` (NumPy, ffmpeg). No recording used | Yes, while a Healer gives their own Health, for them and for whoever has it | [sound](sound.md#what-you-should-hear) |
 | Steps in puddles, 6 | `game/audio/weather/step_wet_*` | Cut by `tools/puddle_sounds.py` from [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx), rubberduck, CC0 1.0 | Yes | [sound](sound.md#what-you-should-hear) |
-| Felling sounds, 13 | `game/making/felling_*.ogg` | OpenGameArt, CC0: [tree chop fall thud](https://opengameart.org/content/tree-chop-fall-thud) by kheetor, [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) by rubberduck. The creaks, knocks and leaves are original. Built by `tools/felling_sounds.py` | Yes, near somebody felling or splitting | [felling](crafting/felling.md) |
+| Felling sounds, 8 | `game/making/felling_*.ogg` | OpenGameArt, CC0: [tree chop fall thud](https://opengameart.org/content/tree-chop-fall-thud) by kheetor, [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) by rubberduck. The creaks and leaves are original. Built by `tools/felling_sounds.py` | Yes, near somebody felling or splitting | [felling](crafting/felling.md) |
 | Surfaces, 19 tileable | `game/art/textures/` | Poly Haven, CC0 | No. View with `game/art/textures/swatches.tscn` | [icons and textures](icons-and-textures.md) |
 | Icons, 195 | `game/icons/` | game-icons.net, CC BY 3.0 (one CC0) | No. View with `game/icons/sheet.tscn` | [icons and textures](icons-and-textures.md) |
 
-The forge's nine sounds in `game/making/forge/` are original, written by `tools/forge_sounds.py` ([the forge](crafting/forge.md#sounds-and-models)).
+The forge's eight sounds in `game/making/forge/` are original, written by `tools/forge_sounds.py` ([the forge](crafting/forge.md#sounds-and-models)).
 
 The ship, everything aboard it, the dagger and the hooded traveller (0.58) are original. The ship is built in code by `game/voyage/ship.gd` from props and textures the project already had, the hooded traveller by `tools/cloaked.py`, and the sleep picture `game/art/landfall.jpg` is a picture of the game itself.
 

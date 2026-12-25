@@ -1393,3 +1393,21 @@ They are gone from today's files. The Git history still has them.
 - **What somebody does not have is not shown,** on the bar or the page.
 - **Kept on the player's computer.** The server only ever hears what the keys always asked for, so the protocol and saves are unchanged. The price is that another computer starts with the first arrangement.
 - **F, Q, P and B still work.**
+
+## 25 December · Making things, simpler
+
+*The creator's first play of the forge, felling and fishing, on a Mac at 0.69.1.*
+
+**Creator direction.**
+- **The forge** "should take some skill, but not a lot. MMO players want to mindlessly grind some thing. Especially if it's building materials for later crafting steps. I do like warming and striking though!!"
+- **Felling** was "definitely too complicated. Just let me chop the tree down lol."
+- **Fishing** is "a neat system, but a little too clunky and cumbersome. I'd like some interaction, but simple", like FFXI's left and right "or even a stardew valley style system". It should "depend on your fishing ability, and fishing gear could make a difference as well (rods, lures, or bait)". They will try left and right first.
+
+**What that changes for later crafts.** Gathering and materials have to be easy to do many times over. The rule that careful hands must do 1.5 times as well as careless ones no longer holds for them ([build spec](crafting/build.md#finished-means)).
+
+**Chosen for the prototype, not yet by the creator.**
+- One press fells a tree, one splits it, and a falling tree hurts nobody.
+- At the forge every hot blow helps, bars never crack, and only the slowest ways take longer.
+- A fish needs 4 to 7 right answers, and three misses lose it. Fish no longer run from footsteps or torches. Catches always go in the satchel.
+
+**Proposals, not built.** Fishing skill and gear that change how many pulls a fish makes and how long each stays open ([fishing](crafting/fishing.md#not-built-yet-skill-and-gear)). A Stardew-style meter for the fight instead, if left and right feels dull. Wood in the satchel.

@@ -4,10 +4,20 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.71.1 · Healers better in company · 25 December 2026
+## 0.72.1 · Healers better in company · 25 December 2026
 
 - **Healers mend themselves faster, and for half the Spirit.** Hunting alone goes better in the beginning.
 - **Later on a Healer needs friends.** The more you have learned about healing, the more your blows glance off strong creatures when you face them alone. Rats are no harder than they ever were. And while a Fighter keeps a creature busy, you hit it as before.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.72 · Left, right, caught · 25 December 2026
+
+![A fish pulls left, and then right](art/making/fishing_pull.jpg)
+
+- **Fishing is simple now.** Cast with **E**, press **E** when the float goes under, and follow the arrows with the pointer or **←** and **→**. A few of those and the fish is in your satchel.
+- **Just chop the tree down.** **E** at the tree, **E** at the log. It won't fall on you.
+- **The forge is kinder.** Every blow on hot iron helps, and nothing cracks. When the iron goes cold, **E** puts it back in the fire, and the smith says when it is ready to quench.
+- **No rod?** You are told where Tarn is, by day and in the evening.
 - **Host and players update together.** Travelers are untouched.
 
 ## 0.71 · A light in the mist · 25 December 2026
