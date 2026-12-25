@@ -1351,7 +1351,7 @@ static func build_earth(c: Checker,source: Dictionary,residents) -> Dictionary:
 # Somebody who has fallen and gets up as a small light (wisp.gd).
 static func build_wisp(c: Checker,source: Dictionary) -> Dictionary:
 	var numbers := {"faster":[1.0,4.0],"gathers":[5.0,400.0],"settles":[5.0,400.0],"thickens":[1.0,30.0],"sees":[8.0,50.0],"rejoins":[1.0,20.0],"catches_breath":[0.0,10.0]}
-	var said := ["rise","lie","risen","lain","mute"]
+	var said := ["rise","lie","risen","lain","voiceless"]
 	c.only(source,["about","words","bonds_know","havens","unfound"]+numbers.keys(),"the file")
 	var out := {"words":{},"bonds_know":source.get("bonds_know")==true}
 	if not source.get("bonds_know") is bool:

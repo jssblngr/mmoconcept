@@ -1443,6 +1443,12 @@ It never lit the ground, because it is laid over the picture. What was too brigh
 
 **`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. *From reading Godot's code by memory: the renderers that draw do allow it.*
 
+## The wisp, whole, on 0.68.1
+
+**Linux, Godot 4.7.2, isolated saves.** 71 suites, and life, shared, wisp, ember, moon and online with real servers and clients. 0 failures, except: `hands` says "one datagram" as on `main`. `moon.sh` and `ember.sh` each ended once in the ways the 0.68 page describes, and passed when run again. `tests/west.gd` still expects the old map and fails on `main` in the same way (1,684 there, and one more for each of the 14 new dens). A Healer out of Spirit who raises with their own Health calls a light back like any other raise. The shrines were looked at in renders at play zoom, by day, at dusk, at night, in deep snow and blurred.
+
+**Not tried:** a Mac, people, the sound of the hum. **Not measured:** what a shrine costs a Mac to draw. It has about 22,000 triangles, the broken one 18,000, and is two draws.
+
 ## Wisps that cannot be caught
 
 `tests/elusive.gd`, 0 failures: how often a blade and an arrow find one, that nothing but a wisp is `elusive`, that a missed arrow flies on, that none bites or is faster than a runner, where the dens are, which hum, and three Fighters hunting one den for a minute (`-- hunt=1050 ranks=500` for longer).

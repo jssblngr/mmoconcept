@@ -109,7 +109,7 @@ func mara():
 	net.send("say","","It is me, Mara!")
 	net.send_json(["share","Thorn"])
 	net.send_json(["sense","Thorn"])
-	await until(func(): return coast.fight.events.any(func(e): return e==Wisp.WORDS.mute),"no voice")
+	await until(func(): return coast.fight.events.any(func(e): return e==Wisp.WORDS.voiceless),"no voice")
 	await until(func(): return net.lobby.lines.any(func(l): return "Hello, little light" in l),"she hears him")
 	check(not net.lobby.lines.any(func(l): return "It is me" in l),"her words went nowhere")
 	mark("lead")

@@ -658,7 +658,7 @@ func handle(s: Session,msg: Array):
 				return
 			if g.light:
 				# Sharing on and off is a way of speaking, and sensing one of asking.
-				g.fight.log_event(World.Wisp.WORDS.mute)
+				g.fight.log_event(World.Wisp.WORDS.voiceless)
 				return
 			var other := text_arg(msg,1).strip_edges().capitalize()
 			var line := ""
@@ -773,7 +773,7 @@ func act(s: Session,g,number: int,verb: String,id: String,key: String):
 			# A light has no voice, whatever its client says.
 			if world.tick-g.speech>=36:
 				g.speech = world.tick
-				g.fight.log_event(World.Wisp.WORDS.mute)
+				g.fight.log_event(World.Wisp.WORDS.voiceless)
 			return
 		var line := key.strip_edges().replace("\n"," ").replace("\r"," ").replace("\t"," ")
 		if line.is_empty() or line.length()>160 or world.tick-g.speech<36:
