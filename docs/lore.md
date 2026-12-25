@@ -682,8 +682,13 @@ Figures use today's rank costs, six fighting skills and five healing ones, and t
 - They are what the soldiers of Fort Rostock are fighting.
 - The ridges are low. They aren't on the painted map; the game's own map has a grey, mountainous patch about there, which can be revised later.
 - Pictures of them, of the leader and of the region are being made in a session of their own, on `claude/lore-deep`. At least three kinds to choose from. Nothing about their looks is decided yet.
+- **The first four pictures were turned down,** the same day: "i'm thinking something more horror, ghosty, etc. Some rock and tree spirits or elements, but with some body horror features maybe? Or, some creepy rock and mushroom creatures, hiding from the light? But slightly humanoid? Can't say I'm a huge fan of your current concepts, and they're too large". And: "we need to consider creatures that there will be lots of as players progress into this area". So: *many, no bigger than a person, slightly human, and they hide from the light.* The large body is the leader's at most.
 
 **Proposals to go with it**
+- *They want your warmth and can't bear your light.* A torch calls them and holds them off at the same time: they stand round it, just past its edge, and wait. A torch lasts about one night.
+- *An ember is the most of both.* It draws them from furthest away and hurts them most. So the healer is the bait and the best weapon, in short breaths.
+- *The blue glow is neither.* It isn't warm, so nobody comes. It isn't the Sun's, so nobody runs. By that light you may walk past them, and see how many there are.
+- *What leans on the fort at night is a hundred small ones,* pressed together against the warm wood. Nobody has ever looked over the wall at the right moment.
 - *The Earth lends, and takes back in his time. What went wrong down there only takes, and keeps.* So besides strength, size and anger: weight, pressure, burying, hoarding, roots that grip, turning to stone, growth that doesn't stop, and a grudge where the Earth has patience.
 - *The leader makes them out of the bodies the Earth was never given back.* The knights refuse the Earth's shrine. Their lights drift east because their bodies went east. Nobody in the game says this.
 - *They hate what is warm because it is only lent,* and somebody is still enjoying it. That joins the warmth, which was decided first, to the anger.
