@@ -8,6 +8,8 @@
 #                     whose Healer only mends, or strikes too while nobody is hurt
 #                     (with "alone", only the first)
 # same                one kind of creature again and again, as the ranks go up
+# lone at=150         everything they could hunt alone, as many at once as live in
+#                     one den: a Fighter, a Healer, and one built for the road
 extends "res://tests/evenings.gd"
 
 # Which, how many, and how far from the font (the middle one of the five nearest
@@ -15,6 +17,8 @@ extends "res://tests/evenings.gd"
 const PREY := [["mill_rat",1,120.0],["mill_rat",2,120.0],["shingle_crab",1,660.0],["reed_stoat",1,460.0],["reed_stoat",2,460.0],["bristleback",1,540.0],["dusk_stoat",1,790.0]]
 const BEYOND := [["pale_bristleback",1,736.0],["holt_hound",1,926.0],["black_bristleback",1,1159.0],["redjaw_scout",1,1393.0]]
 const COMPANY := [["mill_rat",3,110.0],["shingle_crab",3,574.0],["reed_stoat",2,422.0],["dusk_stoat",3,711.0],["pale_bristleback",2,736.0],["holt_hound",2,926.0],["holt_hound",3,819.0],["sow",3,950.0],["black_bristleback",2,1159.0],["grey_wolf",3,1450.0],["redjaw_warrior",2,1628.0],["gloam_hound",2,1614.0]]
+
+const LANDS := [["mill_rat",1,120.0],["shingle_crab",1,574.0],["reed_stoat",2,422.0],["bristleback",1,464.0],["cove_crab",1,1614.0],["redjaw_forager",2,1030.0],["bog_toad",1,1137.0],["grey_strider",1,764.0],["dusk_stoat",3,711.0],["redjaw_worker",1,1089.0],["pale_bristleback",1,736.0],["redjaw_scout",1,1393.0],["sow",1,950.0],["grey_wolf",3,1450.0],["mossback",1,721.0],["crested_strider",1,1169.0],["holt_hound",2,926.0],["redjaw_broodling",5,2772.0],["black_bristleback",1,1159.0],["surf_hound",1,1225.0],["redjaw_warrior",2,1628.0],["gloam_hound",2,1614.0],["lichen_mossback",1,1541.0],["brown_bear",1,2234.0],["redjaw_guard",1,2218.0]]
 
 class Keen extends Hearth:
 	var strikes := true
@@ -59,6 +63,7 @@ func _initialize():
 	var at := 0
 	var company := true
 	var rats := false
+	var all := false
 	for word in OS.get_cmdline_user_args():
 		if word in ["Fighter","Healer"]:
 			role = word
@@ -66,6 +71,8 @@ func _initialize():
 			base = int(word.trim_prefix("seed="))
 		elif word=="alone":
 			company = false
+		elif word=="lone":
+			all = true
 		elif word=="same":
 			rats = true
 		elif word.begins_with("at="):
@@ -73,6 +80,8 @@ func _initialize():
 	if rats:
 		for foe in [["mill_rat",1,120.0],["mill_rat",3,110.0],["reed_stoat",2,422.0]]:
 			same(role,foe,base)
+	elif all:
+		lone(at)
 	elif at:
 		hour(at,base,company)
 	else:
@@ -121,6 +130,17 @@ func same(role: String,foe: Array,seed_: int):
 		var n := 40
 		var r := solo(me,foe,n,seed_*1000)
 		print("%s, %d ranks, %s x%d: a fight %.1f s, costs %.0f%% of their Health, back to the well after %s fights, falls %d of %d, learns %d a fight, %d an hour" % [role,total,foe[0],foe[1],r.fought/n,100*r.lost/n,"%.1f" % (float(n)/r.homes) if r.homes else "no",r.fell,n,roundi(r.learned/n),r.learned/r.seconds*3600])
+
+func lone(total: int):
+	for me in [person("Fighter",total),person("Healer",total),["Healer",spread("Healer","wayfarer",total)]]:
+		var rows := []
+		for foe in LANDS:
+			if teaches(me[1],Encounter.FORMS[foe[0]])>0:
+				var r := solo(me,foe,8,5000)
+				if r.fell<=2:
+					rows.append([roundi(r.learned/r.seconds*3600),foe[0],roundi(r.fought/8)])
+		rows.sort_custom(func(a,b): return a[0]>b[0])
+		print("%d ranks, %s, experience an hour: %s" % [total,me[0]+(" for the road" if me[1].has("Tidewalking") and me[0]=="Healer" else ""),", ".join(rows.map(func(r): return "%s %d (%d s a fight)" % [r[1],r[0],r[2]])) if rows else "nothing that teaches them can be beaten"])
 
 func climb(role: String,base: int):
 	var xp := 0.0

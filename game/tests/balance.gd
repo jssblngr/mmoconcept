@@ -176,7 +176,8 @@ func builds():
 				count += sharp[1][skill]
 			check(absf(price(sharp[1])-sharp[0])<sharp[0]*.07,"the sharpest build costs what it says")
 			print("| %s, sharpest found, %s | %d | %.1f | %.2f |" % [role,grouped(sharp[0]),count,Training.standing(Duel.experience(sharp[1]),0),best])
-			check(best<=1.35,"the sharpest %s is not far beyond a sensible one (%.2f)" % [role,best])
+			# A mender alone is so little by now that anything looks like more.
+			check(best<=(1.35 if role=="Fighter" else 1.75),"the sharpest %s is not far beyond a sensible one (%.2f)" % [role,best])
 	print("")
 
 static func grouped(n: int) -> String:
@@ -201,13 +202,15 @@ func growth():
 	for total in seen:
 		var part: float = seen[total][2]/seen[total][0]
 		check(part<=.75 and seen[total][1]<seen[total][0],"a wayfarer is no Fighter (%d ranks: %.2f of one)" % [total,part])
-		check(part<=last+.03,"and falls further behind (%d ranks: %.2f)" % [total,part])
+		# Their first lessons in Fitness still bring them a little nearer.
+		check(part<=last+(.08 if total<100 else .03),"and falls further behind (%d ranks: %.2f)" % [total,part])
 		last = part
 	# Against what they'd really hunt alone: bristlebacks, then dusk stoats.
 	for row in [[30,5.0],[100,7.0]]:
 		var own: float = stand("Healer",spread("Healer","wayfarer",row[0]),6,row[1])/fresh
 		check(own>=1.2,"a young Healer can look after themselves (%d ranks: %.1f)" % [row[0],own])
-	check(seen[1000][2]>=.15*seen[1000][0],"an old one still leans on friends (%.2f)" % (seen[1000][2]/seen[1000][0]))
+	# The creator, 25 December: after about 150 ranks they need friends.
+	check(seen[300][2]<=.1*seen[300][0] and seen[1000][2]<=.05*seen[1000][0],"an old one is nothing alone (%.2f)" % (seen[1000][2]/seen[1000][0]))
 	print("")
 
 # Ranks ease off but never stop, and no build turns the heavy hilt's
@@ -279,26 +282,32 @@ func company():
 # Farther country is hard to strike without Aim and Force (0.48): Fighters
 # hardly notice, wayfarers do more and more.
 func landing():
-	print("| Swings that land | Fighter | Healer, wayfarer |")
-	print("|---|---:|---:|")
+	print("| Swings that land | Fighter | Healer, wayfarer, alone | while a Fighter keeps it busy |")
+	print("|---|---:|---:|---:|")
 	var last := 1.0
 	for row in [["bristleback",20],["holt_hound",100],["gloam_hound",150],["lichen_mossback",300],["elder_mossback",700]]:
 		var hits := []
+		var beside := 0.0
 		for role in ["Fighter","Healer"]:
 			var e := Encounter.new(Duel.arena(),false)
 			Training.apply(e.player,role,Duel.experience(spread(role,"even" if role=="Fighter" else "wayfarer",row[1])))
-			hits.append(1-e.miss_chance(Encounter.Creature.new(Encounter.FORMS[row[0]],Vector2(0,2))))
-		print("| %s, %d ranks | %d%% | %d%% |" % [row[0].replace("_"," "),row[1],roundi(hits[0]*100),roundi(hits[1]*100)])
+			var foe := Encounter.Creature.new(Encounter.FORMS[row[0]],Vector2(0,2))
+			hits.append(1-e.miss_chance(foe))
+			foe.held = 0
+			beside = 1-e.miss_chance(foe)
+		print("| %s, %d ranks | %d%% | %d%% | %d%% |" % [row[0].replace("_"," "),row[1],roundi(hits[0]*100),roundi(hits[1]*100),roundi(beside*100)])
 		# But for the four the creator chose to raise (0.56, docs/decisions.md):
 		# those stay hard to hit for years, though not hopeless.
 		check(hits[0]>=(.6 if row[0]=="elder_mossback" else .9),"a Fighter's training reaches a %s (%.2f)" % [row[0],hits[0]])
-		check(hits[1]<last and hits[1]>=.15,"a wayfarer finds each harder, never hopeless (%s: %.2f)" % [row[0],hits[1]])
+		check(hits[1]<last and hits[1]>0,"a wayfarer alone finds each harder (%s: %.2f)" % [row[0],hits[1]])
+		check(beside>=.15 and beside>=hits[1],"and is of some use beside a Fighter (%s: %.2f)" % [row[0],beside])
 		last = hits[1]
 	var e := Encounter.new(Duel.arena(),false)
 	Training.apply(e.player,"Traveller",{})
 	check(e.miss_chance(Encounter.Creature.new(Encounter.FORMS.bristleback,Vector2(0,2)))==e.player.miss,"nothing near home is harder to hit")
 	print("")
 	easy()
+	turning()
 
 # The other way round: easy creatures go down with fewer blows of a trained
 # Fighter's sword. Not a beginner's, not a Healer's, and nothing dangerous.
@@ -318,6 +327,61 @@ func easy():
 		for kind in SPREADS.Healer:
 			check(Training.sure(armed("Healer",kind,1000).player.hand,lesson)==0,"nor any Healer (%s)" % id)
 		check(lesson<6 or Training.sure(armed("Fighter","striker",3000).player.hand,lesson)==0,"nor anybody against something dangerous (%s)" % id)
+
+# Healers alone: as good as ever against what they began with, however
+# long they heal, and helpless against more, unless a Fighter keeps it busy.
+func turning():
+	for kind in SPREADS.Healer:
+		for total in [10,40,70,100,150,300,3000]:
+			var e = armed("Healer",kind,total)
+			for id in ["rat","mill_rat","reed_stoat","bristleback"]:
+				var foe := Encounter.Creature.new(Encounter.FORMS[id],Vector2(0,1))
+				check(e.miss_chance(foe)<=armed("Healer",kind,0).miss_chance(foe)+1e-6,"%s of %d ranks strikes a %s as surely as on the first day" % [kind,total,id])
+			check(e.player.hand>=Training.hand("Healer")-1e-6,"and their hand never sinks below that")
+			check(not Training.able(e.player.hand),"nor does it keep anything busy for others")
+	for kind in SPREADS.Fighter:
+		for total in [0,1,100,3000]:
+			var ranks := spread("Fighter",kind,total) if total else {}
+			check(Training.turned(ranks)==0 and Training.able(armed("Fighter",kind,total).player.hand),"a Fighter has turned from nothing (%s, %d)" % [kind,total])
+	# Nothing that a Fighter can learn ever costs them any of their hand.
+	check("Mending" in Training.HEALING and "Force" in Training.FIGHTING and "Endurance" not in Training.HEALING+Training.FIGHTING,"whose lesson is whose")
+	for start in [{},{"Fitness":7},{"Fitness":7,"Force":5},{"Fitness":7,"Aim":20,"Force":30,"Dodge":10},{"Fitness":7,"Endurance":90,"Moonlight":8}]:
+		for id in Training.COURSES:
+			for skill in Training.COURSES[id].skills:
+				if Training.COURSES[id].role=="Healer" or skill in Training.HEALING:
+					continue
+				var last := 0.0
+				for more in [0,1,10,50,100,150,400]:
+					var ranks: Dictionary = start.duplicate()
+					ranks[skill] = ranks.get(skill,0)+more
+					var e := Encounter.new(Duel.arena(),false)
+					Training.apply(e.player,"Fighter",Duel.experience(ranks))
+					check(e.player.hand>=last-1e-6,"a Fighter's hand never sinks with %s (%d on top of %s)" % [skill,more,start])
+					last = e.player.hand
+	check(Training.turned({"Fitness":7,"Kindling":70,"Mending":80,"Aim":50,"Force":50,"Footwork":50})==0,"nor has somebody half and half")
+	var scout := Encounter.Creature.new(Encounter.FORMS.redjaw_scout,Vector2(0,1))
+	var land := [40,100,150,300].map(func(n): return 1-armed("Healer","mender",n).miss_chance(scout))
+	check(land[0]>=.55 and land[1]>=.25 and land[1]<=.55 and land[2]<=.2 and land[3]<=land[2],"a scout is too much for them after about 150 ranks %s" % [land])
+	# What glances off still turns it on them.
+	var weak = armed("Healer","mender",150)
+	weak.rng.seed = 3
+	for i in 12:
+		weak.engaged = scout
+		weak.player.cooldown = 0.0
+		weak.player.balance = weak.player.capacity
+		weak.player.exhausted = false
+		scout.quarry = ""
+		scout.health = 99
+		weak.motion.point = scout.point+Vector2(.8,0)
+		weak.strike("Wren",10+i)
+		check(scout.quarry=="Wren" or weak.events.back()=="Your swing misses.","a glancing blow draws it (%s)" % weak.events.back())
+	check(scout.health>=99-3,"and does no harm (%d)" % scout.health)
+	scout.contributors.clear()
+	var friend = armed("Fighter","even",150)
+	friend.engaged = scout
+	friend.strike("Moss",1000)
+	var healer = armed("Healer","mender",150)
+	check(1-healer.miss_chance(scout,true,1010)>=.7 and 1-healer.miss_chance(scout,true,1000+Encounter.BUSY+1)<=.2,"but not while a Fighter keeps it busy")
 
 func armed(role: String,kind: String,total: int):
 	var e := Encounter.new(Duel.arena(),false)

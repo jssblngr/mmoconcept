@@ -1111,14 +1111,14 @@ What was built, with numbers open to change ([haul.json](../game/data/haul.json)
 - **Creatures can bite him,** but only while a traveller is near, since otherwise nothing happens on the road at all. What lives by the road is used to him and takes a third as much notice of him as of a stranger. In eight simulated journeys with somebody walking along he fell once. Before that rule it was three in four.
 - **He lies where he falls until a Healer raises him.** The creator: "I'd say let him lie there until someone heals him.  And maybe vendor in Fort Rostock's prices go up higher the longer he stays dead?" Where and since when is all that is ever kept, so a restart doesn't raise him. His fall doesn't grow deeper, so any Healer can do it. He has no wisp.
 - **Hurt, he stands still for whoever comes within two metres,** in case it is a Healer. He mends by himself too, in under two minutes, so nobody can keep him there.
-- **Raising him teaches a Healer** as raising a traveller does, and one creature teaches it once, so nobody learns by letting him fall over and over.
+- **Only a Healer raises him.** Asked whether somebody without one could send Hesk for him instead, the creator: "No - players need to coordinate to raise him, and this is a small experience gain opportunity for healers". So nobody in the world does it for them, also when playing alone. One Healer is enough.
+- **Raising him teaches a Healer a little** (0.72.2): 40, as much as a mill rat teaches a beginner, the same for every Healer however much they know, and once a day of the world each. Until then it only taught whoever was there when the creature that felled him fell too, so a Healer who was fetched had nothing for it. That part is as it was, and one creature teaches it once. The number is a first guess.
 
 **Oswin sells something now:** bandages, for 3 glints. Each day of the world that Barrow lies on the road adds one glint, up to 6 more. The price comes down when the next full coach reaches the fort, not when he is raised. Nobody is ever paid more for anything, so nobody gains by leaving him there. Chum, Wenna, Mab, Tolliver and Rook, the sergeant at the gate, can say whether the coach has been by, each what they know.
 
 **The bandage** is a first guess, and nobody has played it. One Health a second up to half of full Health, only standing still with nothing after you. It is used up when it goes on, and a bite tears it off. It never raises anybody and teaches nothing. For comparison, a new Healer mends 2 a second, up to full and in a fight. The class session asked for less than an ember does, and for bandages to rise the least of all once there is more to sell.
 
 **Not built, and open:**
-- **Playing alone without being a Healer, nobody can raise him.** Proposal from the lore session: whoever finds him can tell Hesk under the broken arch, and he is back on the road the next dawn.
 - **Rations** wait for cooking. Arrows wait until everybody who can buy them can shoot them.
 
 ### An empty place costs nothing
@@ -1187,6 +1187,21 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
+## 25 December · Healers not made to be alone
+
+**Creator direction.** Healers "should stop being able to solo stronger creatures due to lower damage output" and accuracy: from about 150 ranks they have a hard time with anything that still teaches them. Until 50 ranks they are to be as fast as Fighters or faster. Asked to confirm the change to Healers who exist: "Yes, change Healers".
+
+**Chosen while building, open to change:**
+
+- **Nobody gets weaker against the same rat.** What a Healer loses with the ranks is only reach: a scout they could beat at 70 ranks is too much at 150.
+- **It goes by what somebody has learned,** not by what they are called. Whoever learns as much fighting as healing keeps their hand. Endurance and the like turn nobody by themselves.
+- **A Fighter who keeps a creature busy opens it for the Healer.** Without that, groups at gloam hounds came home 25% of the time and not 75.
+- **A blow that glances off still turns the creature on them.** So a Healer can step in for somebody, for Barrow on the road too.
+- **It is seen, and hardly explained:** "Your blow glances off the scout." Ena has one line for it, after some forty lessons with her.
+- **To keep up early on they mend themselves for half the Spirit and a third faster,** at every rank.
+
+**Left open.** A new Healer who only mends beside Fighters at the mill has less to do since the rats fall faster, because the Fighters are hurt less.
+
 ## 25 December · Quicker with the rats
 
 **Creator direction.** Fighters who train "should start killing the rats more and more efficiently" and "require less visits back to heal". Asked which comes first, this or Mab and a Fighter's coal: "Quicker rat kills".
@@ -1197,7 +1212,7 @@ They are gone from today's files. The Git history still has them.
 - **It comes with Aim and Force,** as hitting dangerous creatures does, and nobody has it before their first lessons.
 - **Only the sword.** A bow's arrows would be the next question.
 
-**Left open.** New Healers fall a little further behind, although they were to be as fast as Fighters or faster. Mostly it is what their ranks cost. Mending themselves for half the Spirit would win back about half of it, and hasn't been built.
+**Left open.** New Healers fall a little further behind, although they were to be as fast as Fighters or faster. Put right [the same day](#25-december--healers-not-made-to-be-alone).
 
 ## 0.68 · Healers give of themselves
 

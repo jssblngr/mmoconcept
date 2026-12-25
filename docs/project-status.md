@@ -21,6 +21,35 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 5. Quit, start again, and look inside.
 6. Hunt for a while near town. Do you still notice your satchel filling up?
 
+## 0.72.2 · A hand for Barrow · 25 December
+
+**Creator direction.** On whether somebody in the world should fetch him for a player who can't: "No - players need to coordinate to raise him, and this is a small experience gain opportunity for healers".
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.2`; protocol 62, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+
+- **Each Healer who lifts him learns 40,** as much as a mill rat teaches a beginner, however much they know, and once a day of the world. A first guess ([haul.json](../game/data/haul.json) `teaches`).
+- **Only a Healer raises him,** also when playing alone. One is enough. [Decision](decisions.md#24-december--the-supply-road)
+
+**Mac playtest route.** As a Healer, press into Barrow where he lies, and read the log: "You learn by raising them." He only falls now and then, so this may take a few journeys beside him.
+
+## 0.72.1 · Healers not made to be alone · 25 December
+
+**Creator direction.** "Healers should stop being able to solo stronger creatures due to lower damage output", with a hard time from about 150 ranks on, but the first 50 ranks as fast as a Fighter.
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.1`; protocol 62, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+
+- **Healers mend themselves for half the Spirit and a third faster.** Alone, both have 50 ranks after about 88 minutes of hunting. *Bots.*
+- **From about 100 ranks on a Healer needs company.** Alone their blows glance off whatever is beyond them. Of what a Fighter learns alone in an hour they get 92% at 70 ranks, 73% at 100, 17% at 150 and next to nothing from 200 on. *Bots.*
+- **As before:** a Healer against rats and stoats, at any rank. A Healer beside a Fighter, because a creature that a Fighter keeps busy can be hit. Hard fights in company. Fighters against anything dangerous.
+- **What it costs:** Healers who exist and hunt alone above 100 ranks will notice at once. Since rats fall faster (0.69.1), a new Healer who only mends beside two Fighters at the mill has less to do as well: 11 ranks after two hours and not 19.
+
+**Mac playtest route (about 5 minutes, solo).**
+1. A Healer above 100 ranks: rats first, then **F9** to a dusk stoat or a scout of the hive. Is it plain that this isn't for you alone, or does it look like bad luck?
+2. The same Healer, hurt: **5**. Is mending yourself quick enough, or too quick?
+3. A new Healer, alone with the rats for a quarter of an hour. Does it go well?
+
+[Numbers](economy.md#an-old-healer-alone) · [Decision](decisions.md#25-december--healers-not-made-to-be-alone)
+
 ## 0.72 · Making things, simpler · 25 December
 
 **On `main` since 25 December, at the creator’s word.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.0`, protocol 62, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
@@ -98,7 +127,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 4. **F9** to Fort Rostock. Buy a bandage from Oswin, get hurt, and put it on from the satchel.
 5. As a Healer, if you find Barrow lying in the road, press into him.
 
-**Not solved:** somebody who plays alone and isn't a Healer can't get him up again. [What is proposed](decisions.md#24-december--the-supply-road)
+**Decided since:** only a Healer raises him, so that players look for one, and it teaches that Healer a little. That came with 0.72.2. [Decision](decisions.md#24-december--the-supply-road)
 
 ## 0.69.1 · Quicker with the rats · 25 December
 
@@ -143,7 +172,7 @@ What it is, the pictures and the Mac playtest route are on the [spoiler page](te
 - **Healers who exist keep every point** they earned. Spirit and Flow became Kindling. Tested with seventeen saves made by 0.62 itself.
 - **In a hard fight giving is worth a lot:** a group of twenty ranks each comes home 69% of the time, as before 0.68, and 42% if their Healer won't give. *Bots.*
 
-**Alone, a new Healer has the first 50 ranks about as fast as a Fighter:** after about 105 minutes of hunting, a Fighter after 98. Before 0.68 it was 95. *Bots, two or three runs each. An earlier figure of 158 for the Fighter was wrong.* [How, and why](economy.md#a-new-healer-alone)
+**Alone, a new Healer had the first 50 ranks about as fast as a Fighter in 0.68:** after about 105 minutes of hunting, a Fighter after 98. Before 0.68 it was 95. *Bots, two or three runs each. An earlier figure of 158 for the Fighter was wrong.* [How, and why](economy.md#a-new-healer-alone)
 
 **What I would watch: a Healer who joins two Fighters on the very first evening and only mends.** Hardly anybody will begin like that. They have 15 ranks after two hours, where it was 10 in 0.62. But from about 25 minutes to an hour and a half, one den to the next takes 101 seconds and not 66, and for 15 of them somebody is hurt while the Healer has nothing to give. The Fighters learn a third less in that stretch. If it bores people, let a new Healer mend 3 Health a second and not 2: that is one number, `first` in teachers.json, and it takes nearly all of the waiting away. [All the numbers](economy.md#a-first-evening-of-only-mending)
 

@@ -229,7 +229,7 @@ Healers from before have an ember where their stone was, and everything else the
 
 ### Mending, and what to do when Spirit runs out
 
-Press into a hurt friend to mend them. It costs Spirit, and a little of your own Health. **5** on [your bar](#your-bar) mends you. A new Healer mends slowly and has to wait between patients, so see Ena first: with her lessons Spirit comes back sooner and sooner. Tovin’s make your hands quicker.
+Press into a hurt friend to mend them. It costs Spirit, and a little of your own Health. **5** on [your bar](#your-bar) mends you, quickly and for little Spirit. In the beginning you can hunt easy creatures by yourself that way. The more you learn of healing, the more you will want a Fighter beside you: alone, your blows glance off strong creatures. A new Healer mends slowly and has to wait between patients, so see Ena first: with her lessons Spirit comes back sooner and sooner. Tovin’s make your hands quicker.
 
 When your Spirit is out, your hand lets go. You can rest. Or let go of the mouse too, and press into your friend again: then you go on with your own Health. It helps them at once, and it costs you more than it gives. You can raise somebody that way too, when your Spirit falls short of it.
 
@@ -281,7 +281,7 @@ Each settlement has a spring of its own. You can rest there.
 
 Soldiers hold the bridge at Chum's Toll. If they won't let you by, talk to the captain. She will tell you what she thinks of your chances, and Tolliver takes a toll from anyone who means to try all the same. Coming back is free.
 
-What the fort needs comes over the East Road with Barrow, who leaves the pier early in the morning and is there by night. The next day he goes back. If you find him lying in the road, he will stay there until a Healer presses into him, and things at the fort get a little dearer every day until he has been through again. People along the road can tell you whether he has been by.
+What the fort needs comes over the East Road with Barrow, who leaves the pier early in the morning and is there by night. The next day he goes back. If you find him lying in the road, he will stay there until a Healer presses into him, who learns a little by it, and things at the fort get a little dearer every day until he has been through again. People along the road can tell you whether he has been by.
 
 Oswin at the fort sells bandages. Pick one in your satchel and choose **Put one on**. It mends you slowly, up to half your Health, while you stand still with nothing after you. A bite tears it off.
 

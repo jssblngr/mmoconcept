@@ -15,6 +15,10 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.73 · Your sea chest.** It came off the ship with you and stands in the Copper Kettle: 40 spaces that nobody else can open. Ten of one good now share a space.
 
+**0.72.2 · A hand for Barrow.** Healers learn a little by raising him.
+
+**0.72.1 · Healers better in company.** They mend themselves faster and start more quickly. Later on, strong creatures are too much for a Healer alone.
+
 **0.72 · Left, right, caught.** Fishing, felling and the forge are much simpler. Follow a fish left and right, chop a tree with one press, and beat an axe head in half a minute.
 
 **0.71 · A light in the mist.** When you fall, press Space and go for help as a small light. Or go to ground, and come up at one of the Earth's shrines. Find them: an old man in stone with a tree growing from his back.

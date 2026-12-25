@@ -305,6 +305,10 @@ To publish a version there: raise `config/version`, write its notes in `docs/rel
 
 The 0.73.0 build uses protocol 63 and traveler archive 21, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.73, so that nobody loses what is in their sea chest. The chest is part of each traveler’s own file, so your backups already hold it. The land has changed in one spot, inside the Copper Kettle. Nothing needs setting up.
 
+The 0.72.2 build still uses protocol 62 and traveler archive 20, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
+
+The 0.72.1 build still uses protocol 62 and traveler archive 20, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
+
 The 0.72.0 build uses protocol 62 and the same traveler archive 20 and world tiles as 0.71.0, so the server and every player must update together. Nothing in world-data changes.
 
 The 0.71.0 build uses protocol 61 and traveler archive 20, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by 0.71. The land has changed at the Earth’s shrines and in a few places further out. Everybody comes up in Pebblewick after going to ground until they have touched another shrine. Nothing needs setting up.

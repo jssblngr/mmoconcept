@@ -1381,7 +1381,7 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 | `sh tools/ember.sh` | At its end, two real clients: one runs out, presses on for nothing, lets go, presses again and gives. The other is told so and feels it |
 | `audio/trace.gd` | A heartbeat for each the server counts, for the two of them and nobody else, and no sound of being hurt |
 | `tests/evenings.gd -- hounds never` | What a group does with a Healer who never gives |
-| `tests/climb.gd -- Healer seed=1`, `-- Fighter seed=1`, `-- at=100 seed=1` | How somebody gets on who hunts alone and strikes for themselves, and what an hour brings alone and in a three. Prints numbers, passes no judgement. A minute and a half to two minutes each |
+| `tests/climb.gd -- Healer seed=1`, `-- Fighter seed=1`, `-- at=100 seed=1`, `-- lone at=150` | How somebody gets on who hunts alone and strikes for themselves, and what an hour brings alone and in a three. Prints numbers, passes no judgement. A minute and a half to two minutes each |
 
 To take pictures: `tests/giving_views.gd`. To try it alone: hold an ember in solo play and press **Shift+F10**. It puts a badly hurt helper in front of you and empties your Spirit.
 
@@ -2537,6 +2537,8 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 **New suite,** `tests/chest.gd` (8 s, isolated storage): one and all in and out, a full satchel, a full chest, spares, nonsense, and 3,000 random moves after which everything is still there. The save, from archive 20 and spoilt ones. The prop stands where the data says, and it can't be opened from the street. The server's answers to whatever a client asks. Both windows by real clicks, and what **E**, **Esc**, **I** and walking off do. **New script,** `sh tools/chest.sh` (16 s): a real server and two clients at the same chest, each with their own things, one of them asking for what isn't theirs. The server's file on disk is read afterwards.
 
 **Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures, before and after, in the seven core suites, satchel, accounts, sharing, select, wire, content, tavern, system, bar, hearths, identity, `life.sh`, `shared.sh` and `online.sh`. After only: chest, chunking, kindling, needs, night, untraining, workshop, walks, voyage, mayors_house, leaks, teachers, haul, earth, group, tiles and `chest.sh`. The seeded replay still ends without a mismatch. The server reports tile check `1991ac30c6f5`.
+
+**Again with 0.72.2 joined in:** 0 failures in the seven core suites, chest, satchel, accounts, sharing, select, wire, content, tavern, system, bar, chunking, identity, coach, haul, training, kindling, needs, night, untraining, `life.sh`, `chest.sh`, `shared.sh`, `online.sh` and `coach.sh`.
 
 **`roofs` fails one check here and on the untouched copy:** the Earth's shrine of 0.71 has room to stand under and isn't listed in `world/roofs.gd`.
 

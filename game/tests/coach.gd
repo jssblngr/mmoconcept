@@ -43,6 +43,7 @@ func go():
 	bitten()
 	raised()
 	no_farm()
+	little()
 	left()
 	sent()
 	the_fort()
@@ -349,6 +350,7 @@ func raised():
 	check(heard.any(func(l): return l[1]==Haul.PLAN.says.thanks),"he thanks them: %s" % [heard])
 	check(w.coach.s>1505 and me.walking,"and goes on")
 	check(w.news.any(func(n): return n.kind=="raised" and n.words.who=="Barrow"),"people talk of it")
+	check(g.book.practice==int(Haul.PLAN.teaches),"and they learned a little: %s" % g.book.practice)
 	check(Haul.dearer(w.coach.short,w.clock.day)==1,"things are as dear as they were")
 	w.clock.day = Haul.arrives(100.0)+.001
 	check(Haul.dearer(w.coach.short,w.clock.day)==0,"until he is there")
@@ -402,6 +404,53 @@ func no_farm():
 		most[times] = beast.raisers.get("Orrin",0.0)
 		check(c.fall.is_empty() and c.sores.is_empty(),"nothing else is owed")
 	check(most[1]>0 and is_equal_approx(most[1],most[12]),"twelve times teach what once does: %s" % most)
+
+# Raising him teaches each Healer the same, once a day, and nobody else at all.
+func little():
+	var gain := int(Haul.PLAN.teaches)
+	var w := fresh()
+	w.folk.start(9.0)
+	w.clock.day = at(100,9)
+	w.clock.hour = 9.0
+	w.habitat.only([])
+	var first = healer(w,"Orrin")
+	var second = healer(w,"Sable")
+	var other = healer(w,"Mara")
+	other.book.profession = "Fighter"
+	var here := Haul.point(1500.0)
+	# Down, and somebody at him, or two. True once he is up.
+	var go_ := func(day_: float,hands: Array) -> bool:
+		w.clock.day = day_
+		w.coach.day = day_
+		w.coach.short = {"since":day_,"down":true,"s":1500.0,"out":true}
+		if w.coach.fight:
+			w.coach.fight.player.health = 0.0
+			w.coach.fight.player.blow = 10.0
+		for g in [first,second,other]:
+			g.active = false
+			g.fight.motion.point = here+Vector2(0,40)
+			g.fight.player.spirit = g.fight.player.spirit_max
+		for i in 60*8:
+			for k in hands.size():
+				press(hands[k],here)
+				if k:
+					hands[k].fight.motion.point = here+Vector2(.7,0)
+					hands[k].direction = Vector2.LEFT
+			w.step()
+			if not w.coach.short.down:
+				return true
+		return false
+	check(not go_.call(at(100,9),[other]) and other.book.practice==0,"no hand but a Healer's")
+	check(go_.call(at(100,9.2),[first]) and first.book.practice==gain,"the first time: %s" % first.book.practice)
+	check(go_.call(at(100,9.4),[first]) and first.book.practice==gain,"not again the same day: %s" % first.book.practice)
+	check(go_.call(at(100,9.6),[second]) and second.book.practice==gain,"another Healer does learn: %s" % second.book.practice)
+	check(go_.call(at(101,9),[first]) and first.book.practice==2*gain,"and the first again the next day: %s" % first.book.practice)
+	check(w.coach._taught.keys()==["Orrin"],"nobody is remembered longer than a day")
+	# Whoever has learned a great deal has just as much for it.
+	first.book.lessons["Mending"] = 32800
+	var had: int = first.book.practice
+	check(go_.call(at(102,9),[first]) and first.book.practice==had+gain,"however much they know: %s" % (first.book.practice-had))
+	check(other.book.practice==0,"and nobody else learns by it")
 
 # Nobody comes: nothing changes but the price.
 func left():
@@ -549,14 +598,16 @@ func left_alone():
 	scene_.book.stone = true
 	scene_.book.apply_training()
 	var up := false
+	var knew: int = scene_.book.practice
 	for i in 240:
 		f.motion.point = here+Vector2(-.7,0)
-		f.care.press(scene_.book,Vector2.RIGHT,true,[scene_.coach.fight],DT)
+		scene_.tend(Vector2.RIGHT,true,DT)
 		scene_.live(DT)
 		if not me.fallen:
 			up = true
 			break
 	check(up and not scene_.coach.short.down,"a Healer playing alone can raise him")
+	check(scene_.book.practice==knew+int(Haul.PLAN.teaches),"and learns as much by it: %s" % (scene_.book.practice-knew))
 	check(not FileAccess.file_exists("user://coach.json"),"and a test keeps nothing")
 	# Something comes for him while the hero stands further off.
 	var beast = null

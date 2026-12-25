@@ -1270,11 +1270,13 @@ static func build_helping(c: Checker,source: Dictionary) -> Dictionary:
 static func build_mending(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"mending","the file")
 	var where := "mending"
-	c.only(d,["about","first","spends","cheapest","after","within","learned"],where)
+	c.only(d,["about","first","spends","cheapest","own","own_spends","after","within","learned"],where)
 	var out := {}
 	out.first = c.number(d,"first",where,0.1,100.0)
 	out.spends = c.number(d,"spends",where,0.0,100.0)
 	out.cheapest = c.number(d,"cheapest",where,0.1,100.0)
+	out.own = c.number(d,"own",where,0.1,100.0)
+	out.own_spends = c.number(d,"own_spends",where,0.01,100.0)
 	# As much as in the fight, or more, and leaving friends hurt would pay.
 	out.after = c.number(d,"after",where,0.0,0.9)
 	out.within = c.number(d,"within",where,0.0,600.0)
@@ -1302,9 +1304,9 @@ static func build_giving(c: Checker,source: Dictionary) -> Dictionary:
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).
 static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"landing","the file")
-	c.only(d,["about","base","fighter","aim","force","scale","knee","half","most","easy","sure_from","sure_half","sure_most","elusive_at","elusive_over"],"landing")
+	c.only(d,["about","base","fighter","aim","force","scale","knee","half","most","weak","weak_most","turns_from","turns_to","easy","sure_from","sure_half","sure_most","elusive_at","elusive_over"],"landing")
 	var out := {}
-	for key in ["base","fighter","aim","force","easy","sure_from"]:
+	for key in ["base","fighter","aim","force","weak","easy","sure_from"]:
 		out[key] = c.number(d,key,"landing",0.0,100.0)
 	for key in ["scale","knee","half","sure_half"]:
 		out[key] = c.number(d,key,"landing",0.1,100.0)
@@ -1313,6 +1315,11 @@ static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
 	out.elusive_at = c.number(d,"elusive_at","landing",0.0,100.0)
 	out.elusive_over = c.number(d,"elusive_over","landing",0.1,100.0)
 	out.sure_most = c.number(d,"sure_most","landing",0.0,1.0)
+	out.weak_most = c.number(d,"weak_most","landing",0.0,0.99)
+	out.turns_from = c.number(d,"turns_from","landing",0.0,10000.0)
+	out.turns_to = c.number(d,"turns_to","landing",0.0,10000.0)
+	if out.turns_to<=out.turns_from:
+		c.say("landing: turns_to must be more than turns_from.")
 	return out
 
 # Raising the fallen (0.40, care.gd).

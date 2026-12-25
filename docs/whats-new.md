@@ -14,6 +14,17 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Ten of one good share a space,** where it was five. It counts for the satchel and the chest.
 - **Host and players update together.** Travelers are kept. Once 0.73 has saved a traveler, older versions can’t open them.
 
+## 0.72.2 · A hand for Barrow · 25 December 2026
+
+- **A Healer who raises Barrow learns a little by it,** once a day of the world, however much they know already. If you find him lying in the road and can't raise him yourself, go and find somebody who can.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.72.1 · Healers better in company · 25 December 2026
+
+- **Healers mend themselves faster, and for half the Spirit.** Hunting alone goes better in the beginning.
+- **Later on a Healer needs friends.** The more you have learned about healing, the more your blows glance off strong creatures when you face them alone. Rats are no harder than they ever were. And while a Fighter keeps a creature busy, you hit it as before.
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.72 · Left, right, caught · 25 December 2026
 
 ![A fish pulls left, and then right](art/making/fishing_pull.jpg)
