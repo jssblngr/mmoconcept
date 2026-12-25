@@ -1578,13 +1578,21 @@ They are gone from today's files. The Git history still has them.
 **Tried and left out.**
 
 - **Spreading the world over several cores inside one server.** Godot's script language gains almost nothing from it. Four threads did plain sums 1.8 times as fast, and looking up who is near took nearly twice as *long*. So one world on one server is as quick as one core.
-- **A native module.** Not built and not measured. It would mean writing walking, creatures and fights again in C++, with a build for each platform, and it only pays if the travellers and creatures live there as well. It is the one way to a thousand people in *one* place.
+- **A native module.** Not built, and not measured then. [One loop has been since](review-0.84-scale.md#should-it-be-rewritten), 28 times as fast. It would mean writing walking, creatures and fights again in C++, with a build for each platform, and it only pays if the travellers and creatures live there as well. It is the one way to a thousand people in *one* place.
 
 ### If more come than one server holds
 
 **The recommendation:** a faster computer first, then a waiting line, then the world in regions. Never copies of it.
 
-**Reviewed for 1,000 players on 25 December:** [player limits, costs, and why neither the rules nor Godot should go](review-0.84-scale.md). A proposal, awaiting the creator.
+**Reviewed for 1,000 players on 25 December:** [player limits, costs, big battles, and why neither the rules nor Godot should go](review-0.84-scale.md).
+
+**Creator decisions, 25 December.**
+
+- **The world in regions:** "I agree with splitting the world into regions - that makes sense and we should do that, especially with how large our world is already." None is built. The review proposes the experiment below first.
+- **Pauses between them:** "Short pauses and loading for major regions is reasonable if it's required for scalability."
+- **Where:** "The game is based in the US currently."
+- **How large:** open. "I'm genuinely not sure what the goal is." The creator expects little and would "like to be prepared just in case".
+- **Asked for, not decided:** "100-200 people in one place fighting a big giant monster, or a huge invasion of tons of enemies". [Measured](review-0.84-scale.md#a-giant-or-an-invasion): the giant nearly fits, the invasion needs native code.
 
 | Way | What a player notices | What it costs | How far it goes |
 | --- | --- | --- | --- |

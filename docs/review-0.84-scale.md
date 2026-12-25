@@ -2,6 +2,8 @@
 
 Requested by the creator on 25 December 2026: player limits, servers, costs, whether to rewrite everything and whether to leave Godot. Nothing in the game changed. Every recommendation here is a **proposal** until you accept it.
 
+**Changed the same day, after the creator's questions.** The first version told you to keep native code in reserve. That was wrong for big battles: I had only measured crowds that were mostly not fighting. New here: [a giant and an invasion](#a-giant-or-an-invasion), [everybody in one place](#when-everybody-is-in-one-place), [how many the game itself can feed](#how-many-the-game-itself-can-feed) and prices for the United States. Regions and short pauses between them are now [decided](decisions.md#if-more-come-than-one-server-holds).
+
 **How to read this.** **Measured** means I ran it for this review on a cloud computer with four 2.1 GHz Xeon cores, Godot 4.7.2, using the editor build on a copy of the project. **Read** means I saw it in the code. **Estimate** is arithmetic on top of those. Prices are from 25 December 2026, without tax.
 
 ## The decisions
@@ -10,9 +12,10 @@ Requested by the creator on 25 December 2026: player limits, servers, costs, whe
 | --- | --- |
 | Rewrite the whole architecture? | **No.** Keep the game and its rules. Split the server into several copies of itself, one for each region, around one shared record of who owns what. |
 | Leave Godot? | **No,** neither for the game nor for the server. |
-| How many players? | **Design for 1,000 at once in one world.** One server holds about 100 today on a slow core, and an estimated 150 to 200 on a fast one. |
-| How does it grow past one server? | **Regions of one world, and a waiting line.** Never copies of the world. |
-| What does it cost? | About **€6 a month** for friends, **€99** for a few hundred at once, **€259** for 1,000 at once. |
+| How many players? | **The server: up to 1,000 at once in one world,** in regions. One server holds about 100 today on a slow core, and an estimated 150 to 200 on a fast one. **The game: about 200 at once** with today's land and creatures, and only 25 to 70 in the newcomers' fields. |
+| How does it grow past one server? | **Regions of one world** (creator's decision, 25 December), and a waiting line (proposal). |
+| 100 to 200 people against a giant or a horde? | **A giant nearly works today. A horde of 300 is five times too slow,** and needs the busiest rules in native code. |
+| What does it cost in the US? | About **$51 a month** to begin, **$260 to $400** for a whole fast server. |
 | Where does the data live? | **Move from files to a SQLite database** before strangers play or anybody can trade. |
 | What first? | **Fix five faults** that don't hurt with 5 players and would stop the world with 1,000 accounts. |
 
@@ -37,15 +40,17 @@ A developer at CipSoft, who make *Tibia*, [reported](https://forum.godotengine.o
 
 **No, because the rules exist once and both sides use them.** The world's rules are about 24,100 lines, and solo play loads every one of those files. Only about 1,800 lines belong to the server alone. A server in another language would mean writing the rules a second time and keeping both the same for ever, or giving up solo play. About 40,800 lines of tests would stop guarding the server.
 
-**What a faster language would buy.** I wrote the same toy world (walkers pushing past each other, creatures chasing) three times:
+**What a faster language would buy: a great deal, and it doesn't take a rewrite.** Godot can load a piece of native code (C++ or Rust) and call it from the same scripts. I tried that on the real game: the loop in `move_creature` that keeps creatures from standing inside each other, in an invasion of 300 hounds against 100 people.
 
-| Walkers and creatures, each | GDScript | Go | C++ |
-| ---: | ---: | ---: | ---: |
-| 100 | 0.58 ms | 0.15 ms | 0.05 ms |
-| 1,000 | 14.3 ms | 1.7 ms | 1.1 ms |
-| 3,000 | 96.6 ms | 5.4 ms | 3.4 ms |
+| That loop (measured) | It alone | The whole step |
+| --- | ---: | ---: |
+| As it is | 25.2 ms | 58.6 ms |
+| Same language, looking only at close neighbours | 6.6 ms | 39.4 ms |
+| Native, in Rust, inside Godot 4.7.2 | **0.9 ms** | 32.7 ms |
 
-So 4 to 28 times faster. That is real, but it is a toy and not your game. It matters only if many hundreds must stand in *one place*. For that, move the busiest few functions into a native Godot module that solo play and the server both load. Keep that in reserve.
+- **28 times faster is real,** the same as in the toy comparison I first showed (4 to 28 times). In a smaller fight I ran the plain and the native loop side by side: the same answer every time.
+- **The whole step only became 1.8 times faster,** because everything else still ran at the old speed. The gain grows with each part that moves.
+- **So the choice was never "Godot or C++".** It is which rules to move into native code, and when.
 
 | Alternative | Why not |
 | --- | --- |
@@ -54,7 +59,26 @@ So 4 to 28 times faster. That is real, but it is a toy and not your game. It mat
 | **SpacetimeDB** | Also a full rewrite of the rules. Its makers [say](https://bitcraftonline.com/news/spacetimedb-and-bitcraft) it doesn't solve one endless world, and split their own MMO by area. |
 | **Nakama, PlayFab, Photon** | They sell accounts, matchmaking and relays. You have accounts, and your hard part is the world itself. |
 
-**What would change my mind:** you give up solo play, you want 500 people in one battle, or the crossing experiment below fails.
+**What would change my mind:** you give up solo play, or the crossing experiment below fails.
+
+## A giant, or an invasion
+
+Bots in the real server code, all in one place, on this slow computer. A step may take 16.7 ms. **Past that nobody is cut off, but the world runs in slow motion.**
+
+| Battle (measured) | A step | What players would see |
+| --- | ---: | --- |
+| 100 people, one elder mossback | 8.3 ms | Full speed |
+| 200 people, one elder mossback | 17.9 ms | Just under full speed |
+| 100 people, 100 hounds | 24.9 ms | Two thirds speed |
+| 100 people, 300 hounds | 59 to 65 ms | About a quarter speed |
+| **200 people, 300 hounds** | **85 to 87 ms** | **A fifth of full speed** |
+| The same, with only the loop above in native code | 59 ms | Between a quarter and a third |
+
+- **A faster computer alone won't do it.** At 1.5 to 2 times this core, 200 against 300 still takes 43 to 57 ms *(estimate)*.
+- **Most of the step would have to move:** how creatures choose and walk, how people walk round each other, and what each is told. I estimate 15 to 20 ms here and about 10 on a fast core. That is weeks of work, not days.
+- **Start with sums that have one right answer,** like the loop above. The script version stays, a test holds the two equal, and only the server loads the native one. Solo play and F5 on a Mac need no new file. Creatures' choices come second, because those would then exist only in native code and every platform would need its own build.
+- **The giant has a problem no language solves: room.** Only 16 people could reach the elder mossback, with 100 there and with 200. People are solid and take 0.78 m each. For 100 to strike at once, a creature must be about 25 m across. Otherwise give it several places to strike, work for bows and healers, and smaller creatures to hold off.
+- **Not measured: whether a player's computer can draw it.** That could be the tighter limit. Test it on the M1 Air before building such a fight.
 
 ## The shape to build
 
@@ -77,6 +101,35 @@ flowchart LR
 
 **What is hard about it:** Barrow's coach drives through what would be two regions, sharing pays somebody who may be in another one, creatures chase across borders, and things set down belong to one region. Put borders only where there is already a doorway: the hive, Chum's Toll, the crossing.
 
+## When everybody is in one place
+
+Regions don't help with this. A crowd in one square is in one region. In the order I'd use them:
+
+1. **Pebblewick and its fields get a core to themselves,** the fastest there is.
+2. **The ship is the waiting line.** Newcomers already sail on their own computer and take no place in the world until they land. When the fields are full, the crossing lasts a little longer, and people come ashore a few at a time.
+3. **Creatures near town come back faster when more people hunt them,** and there are more of them. See the next part: the fields fill up long before the server does.
+4. **The native module,** if the town still runs slow.
+5. **Last, and only for a launch: a second copy of the newcomers' fields for some weeks,** never of the world. *World of Warcraft Classic* [did this for its launch and removed it](https://blizzardwatch.com/2019/10/08/wow-classic-gradually-cutting-layers/) *(seen in search results)*. It goes against one world, so it is the creator's call.
+
+**Landing newcomers at the other settlements won't work yet.** What lives round Tamarak, Cedarhearth and Fort Rostock is far too strong for them, and [32 of 32](hunting.md) fresh travellers died on the way there.
+
+## How many the game itself can feed
+
+*An estimate from real data:* every den, how soon its creatures come back, what they teach, which of them a bot can beat, and how fast [ranks come with hours](economy.md#ranks-over-years-of-play). "Comfortable" means that no more than one creature in three is lying dead when you arrive. The land counted is up to 1,500 m from Pebblewick, 1,050 m round each other settlement, and the hive.
+
+| When (at 5 hours a week) | Ranks | Creatures that suit them | Comfortable, online at once |
+| --- | --- | ---: | ---: |
+| **First evening** | 0–50 | 31, then 77 | **about 25,** perhaps 70 if people are slower or roam further than the bots |
+| First week | 0–110 | 163 | 75 to 90 |
+| Weeks 2 to 10 | 150–350 | 1,236 | about 350 |
+| Months 3 to 6 | 350–560 | 768 | about 210, or 480 if they use the wilds too |
+
+- **So about 200 online at once is what this game holds for six months.** If one player in twelve is on at the busiest hour, that is some 2,500 regular players *(estimate)*.
+- **The first evening is the narrow door.** The sheds hold eight biting rats. A wave of 200 newcomers would find nothing alive, though the server might carry them.
+- **It is only a wave that hurts.** People leave those fields after about two hours, so they can take 12 to 35 new players every hour, all year.
+- **It is cheap to widen.** Four times as many starter creatures, or four times as fast a return, gives about 90 on the first evening. That is data, not code.
+- **Left out:** fishing, crafts, quests and mending, which ease the crowding, and queues for one teacher or one fishing spot, which don't.
+
 ## Player limits
 
 | Limit | Now | Proposed |
@@ -87,24 +140,26 @@ flowchart LR
 | One world | – | 1,000, then a waiting line |
 | Second world | – | Only for another continent, never because the first is full |
 
-- **The town is the tightest spot.** The repo's test crowd keeps three in ten in Pebblewick. With 1,000 online that is 300 in one region. A crowd in town costs less than people hunting: the repo's 0.79 test held 200 in one crowd at 57 of 60 on this slow core. So 300 should just fit on a fast one. Past that you need a second real town, or the native module.
+- **The town is the tightest spot.** The repo's test crowd keeps three in ten in Pebblewick. With 1,000 online that is 300 in one region. A crowd in town costs less than people hunting: the repo's 0.79 test held 200 in one crowd at 57 of 60 on this slow core. So 300 should just fit on a fast one. Past that you need the native module, or a second real town.
 - **The land is large enough.** 25 km² can be walked, with about 5,500 creatures that bite.
 - **Don't open extra worlds in a good week.** *Project Gorgon* reportedly peaked near [4,100 on Steam](https://massivelyop.com/2026/02/23/project-gorgon-blasts-past-4000-concurrent-players-opens-a-fifth-server-revamps-spawn-density/) in February with five servers, and by September had [merged four of them](https://massivelyop.com/2026/09/04/project-gorgon-voltrons-a-few-servers-together-into-one-while-giving-extra-temporary-character-slots/) because groups were hard to find. *I saw these in search results and couldn't open the pages.*
 - **For scale:** *Old School RuneScape* allows [2,000 on a world](https://oldschool.runescape.wiki/w/Update:More_Worlds,_More_Power:_The_Road_To_Greater_Capacity) and steps it every 0.6 seconds. Yours steps 36 times as often. Halving your rate would hold about 1.5 times as many *(estimate)*, but it touches how movement feels, so I'd leave it alone.
 
 ## What it costs
 
+The game is based in the United States, so these are American machines.
+
 | At once | Server | A month | Setup |
 | --- | --- | ---: | ---: |
-| Friends, up to about 25 | [Hetzner CX23](https://webhosting.today/2026/06/18/hetzners-price-increases-reached-209-the-30-headline-applied-to-a-different-tier/), shared cores | about €6 | – |
-| Up to about 500, in regions | [Hetzner AX42](https://www.hetzner.com/_resources/app/data/app/live_data_finder.md), 8 cores | €99 | €49 |
-| Up to about 1,200, in regions | [Hetzner AX102](https://www.hetzner.com/_resources/app/data/app/live_data_finder.md), 16 fast cores | €259 | €129 |
-| The same, in North America | [OVH Game-2](https://us.ovhcloud.com/bare-metal/game/), 16 fast cores, protection against attacks on game servers included | $401 | $401 |
+| Friends, up to about 50 | [Hetzner cloud, CCX13](https://webhosting.today/2026/06/18/hetzners-price-increases-reached-209-the-30-headline-applied-to-a-different-tier/), Virginia or Oregon | $51 | – |
+| Up to about 1,200, in regions | [Loafhosts](https://loafhosts.com/dedicated/), Dallas, 16 cores (9950X), 100 TB a month | $290 | none |
+| The same, from a larger company | [OVH Game-2](https://us.ovhcloud.com/bare-metal/game/), Virginia or Oregon, 16 cores (9950X3D), unmetered | $401 | $401 |
+| *For comparison:* the same in Germany or Finland | [Hetzner AX102](https://www.hetzner.com/_resources/app/data/app/live_data_finder.md) | €259 | €129 |
 
+- **OVH and Loafhosts both include protection against attacks.** I know OVH's record and not Loafhosts', so try them for a month before trusting them with a launch.
 - **The player numbers are estimates.** I measured 1.25 slow cores for every 100 people, and assume a Ryzen core does 1.5 to 2 times the work. Nobody has run your server on one.
-- **Hetzner's dedicated servers are in Germany and Finland only.** If most players are in North America, pay for OVH or accept the delay.
-- **Rent a whole server, not cloud cores.** After Hetzner's June rise, four dedicated cloud cores cost €86, nearly the price of the AX42.
-- **Avoid AWS and its like.** They charge for what you send, about [$0.09 a GB](https://www.digitalocean.com/resources/articles/aws-egress-costs). With 1,000 at the busiest hour that is roughly $750 a month spread about, and over $2,000 if people crowd together *(estimate: 8 to 25 kB a second each, 400 online on average)*. Hetzner's dedicated servers and OVH's game servers don't meter it.
+- **For more than friends, rent a whole server and not cloud cores.** Hetzner's CCX23 in America now costs $103, and the 16 fast cores in Dallas $290.
+- **Avoid AWS and its like.** They charge for what you send, about [$0.09 a GB](https://www.digitalocean.com/resources/articles/aws-egress-costs). With 1,000 at the busiest hour that is roughly $750 a month spread about, and over $2,000 if people crowd together *(estimate: 8 to 25 kB a second each, 400 online on average)*. OVH's game servers don't meter it, and 100 TB is more than 1,000 players would use.
 - **Add about €10 a month** for a small test server and backups kept elsewhere *(estimate)*.
 
 Hosting isn't what makes an MMO expensive. Support, moderation and new things to do are.
@@ -134,17 +189,19 @@ Each step is useful even if the next never happens.
 | **3. The ledger** | SQLite behind [vault.gd](../game/server/vault.gd), which was kept as the only way to storage for this. Exchanges in one step. Places saved every few seconds and not four times a second | Before trade or an open sign-up |
 | **4. The crossing experiment** | The hive on a second server. One traveller in and out. Kill either server at any moment | After 3 |
 | **5. Regions** | Pebblewick, the west, Fort Rostock, the hive | When 100 at once is a normal evening |
-| **6. A native module** | The busiest functions only | If one *place* must hold more than about 300 |
+| **6. A native module** | A battle test in the repository, then the sums with one right answer, then the creatures | **Before** designing an invasion or a giant for 100. Not needed for ordinary evenings |
+| **7. Wider newcomers' fields** | More starter creatures, back sooner when many hunt | Before any public launch, whatever the server can do |
 
 Step 4 has worked if the pause is under a second and exactly one server ever holds the traveller, with everything they carried. If it can't be made to, stop and look at this review again.
 
-**I'd do 1 to 4 and then stop until players arrive.** You said there may never be more than five. Steps 1 to 3 make the world safer for five as well, and step 4 proves the rest is possible without paying for it.
+**I'd do 1 to 4 and then stop until players arrive.** Steps 1 to 3 make the world safer for five people as well. Step 4 proves that regions work without paying for all of them.
 
 ## For you to decide
 
-1. **Is 1,000 in one world the goal?** If 100 is enough, stop after step 3.
-2. **Where are your players?** It decides Germany or North America, and about $100 a month.
-3. **May there be a short pause at the hive, the toll and the crossing?** Regions need it.
+Answered on 25 December: regions yes, short pauses yes, the United States. The goal is open, and you want to be prepared.
+
+1. **Do you want battles for 100 or more?** If so, the native module moves up to follow step 2, and the first thing to test is whether your Mac can draw one.
+2. **May the newcomers' fields be copied for a launch,** if everything else has been tried?
 
 ## Not checked
 
@@ -152,4 +209,5 @@ Step 4 has worked if the pause is under a second and exactly one server ever hol
 - The exported server. I used the editor build, which is slower.
 - Whether the free [SQLite add-on for Godot](https://github.com/2shady4u/godot-sqlite) runs with 4.7.2. Its listing names Godot 4.5. My SQLite timings are from outside Godot.
 - How well Hetzner's protection handles attacks on a game's UDP port.
-- How many creatures suit each strength of player. Room to stand isn't the same as enough to do.
+- A battle with real clients. The bots here ran inside the server, and were kept on their feet so that the fight went on.
+- What real people do in their first evening. The land's numbers come from bots that always pick the best hunt.
