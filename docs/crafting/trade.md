@@ -77,6 +77,32 @@ Every settlement has one board, and every board shows all notices. Goods stay wh
 
 Meeting in person works too. Two travellers side by side can open an exchange that both must accept.
 
+## The auction house
+
+**Decided by the creator, 25 December:** Fort Rostock gets one, "at some point". Rare parts, necklaces and rings can be sold.
+
+**Not specified yet.** What follows is my starting point for that session.
+
+**What it's for.** The board is for things you can name a price for. An auction is for the one-off: a warm stone, a ring with three names on it, a longbow by somebody who has stopped playing. Salt and arrows stay on the shelf and the board, or the other towns' markets empty out.
+
+**What I'd start from**
+
+- **A sale once a week, not a stall that's always open.** With twenty players [25 to 110 rare parts](named.md#how-one-turns-up) come into the world each year. That's one every three days to two weeks, and not all of them are for sale. An open auction house would look empty. One evening with four things on the table is an event.
+- **Bids all week, written and sealed.** Nobody has to be there at the hour, and nobody wins by clicking last. It also suits a game that hides its numbers: you have to know what a thing is worth.
+- **The thing is really there.** You bring it to the fort, people can look at it, and the winner fetches it or pays Barrow. *Goods stay where they were left,* as [decided](README.md#decisions).
+- **The house keeps a share.** Glints leave the world, which it will need by then.
+
+**What that session has to settle**
+
+1. **Who can reach it.** Chum's Toll asks 12 glints of anybody under 500 ranks. So a newcomer who finds Tithe's button can't easily sell it there. Can one bid, or send something in, from another town?
+2. **A sale with one bidder.** Does the seller set a lowest price, or does the house?
+3. **What may be sold.** Only rare and made things, or everything?
+4. **Whether past prices can be seen.** It helps newcomers and spoils the guessing.
+5. **Friends bidding each other up,** and one account selling to itself to move glints.
+6. **Who runs it.** Somebody for the lore session. They should enjoy it far too much.
+
+**What it needs first:** safe exchanges, and something worth bidding on. So after [step 4](README.md#order-of-work), and once the first few named creatures exist.
+
 ## When few people play
 
 If a third of players craft seriously, with two focus crafts each and no plan between them:

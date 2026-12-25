@@ -178,13 +178,12 @@ Nothing on this list replaces what came before. The dagger is still at the hip o
 
 ## To decide
 
-*Decided on 25 December: a necklace and one ring, in place of the two charms I had first (neck and belt).*
+*Decided by the creator on 25 December:* a necklace and one ring, in place of the two charms I had first (neck and belt). Rare parts, and what is made from them, can be sold. And Fort Rostock gets [an auction house](trade.md#the-auction-house) at some point.
 
 | | Question | I'd say |
 | --- | --- | --- |
 | 1 | **Only two weapons ready,** a third with a pause? | Yes. If it feels tight, make the pause shorter, don't add a place |
 | 2 | **One chest in one place,** moved by coach? | Yes, and watch whether people make a traveller to store things |
-| 3 | **May the rare parts, and what is made from them, be sold?** | Yes. [For and against](named.md#to-decide) |
 
 ## What I would challenge
 

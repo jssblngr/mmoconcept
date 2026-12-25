@@ -100,7 +100,7 @@ Lessons add less and less as you get further. A percentage doesn't. So the same 
 2. **A maker sets it.** That needs a Maker in one craft (a Hand for the hook and the plume) and a few ordinary goods, mostly brass, and silk cord for what hangs at the neck. It can't fail.
 3. **You wear it.** The maker's name stays on it, and so does the evening it was found. "Taken by Tamsin, Orrin and Pell in the month of the Kettle, in rain."
 
-**Parts can be given and sold, and so can what is made from them.** That way makers have work, friends can give each other something that matters, and an old one can be handed down. *This is a real choice: see [below](#to-decide).*
+**Parts can be given and sold, and so can what is made from them.** *Decided by the creator, 25 December.* That way makers have work, friends can give each other something that matters, and an old one can be handed down. One day most will change hands at [the auction house in Fort Rostock](trade.md#the-auction-house).
 
 ## The strongest build a min-maxer would find
 
@@ -127,7 +127,6 @@ Lessons add less and less as you get further. A percentage doesn't. So the same 
 
 ## To decide
 
-- **Can they be sold?** I say yes. Against it: with glints one could buy what others earned. For it: it gives makers and unlucky people a way, and nobody can wear more than one of each.
 - **Should everyone who helped get a part?** I say no, the draw stays. One part and five people makes a better evening than five parts.
 
 ## How it was measured
