@@ -12,6 +12,8 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ![The loading screen, and choosing a traveller](art/splash/screens.jpg)
 
+**New maps, same branch.** [The Penobay Reach](art/concepts/maps/thrice-owed-reach.jpg) and [how far a traveller can go](art/travel-map-painted.jpg), painted by Nano Banana over the game's own chart and [measured against it](art/concepts/maps/painted/README.md). The game's own travel maps are redrawn with the name, and every running time stayed the same. Nothing in the game changed: the M map is still the older painting. A map of the land beyond is [waiting on the creator](decisions.md#25-december--the-maps-under-the-new-name).
+
 **Mac playtest route (two minutes).** Quit Godot first, because the project's own settings changed. Pull, open the project (it's now called Thrice Owed in the list), let the import finish and press **F5**.
 
 1. **Your solo traveller is there,** with everything they had. If you wake aboard the ship instead, stop and say so: nothing is lost, the game is looking in the wrong folder.

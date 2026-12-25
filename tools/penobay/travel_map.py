@@ -245,6 +245,11 @@ def draw():
         return np.isin(marks,1+np.flatnonzero(ndimage.sum(m,marks,range(1,n+1))>60))
 
     first = area(data["first"])
+    # For the painted map (painted_maps.py): the same land, ways and minutes.
+    Image.fromarray(np.uint8(first)*255).resize((W//2,H//2)).convert("1").save(ROOT/"tools/penobay/walk.png",optimize=True)
+    ways = json.loads((WORK/"routes.json").read_text())
+    (ROOT/"tools/penobay/walk.json").write_text(json.dumps({"version":TILES["version"],"frame":[WEST,SOUTH,EAST,NORTH],"km2":round(data["first"].sum()*STEP*STEP/1e6),
+        "ways":{k:{"minutes":round(walked[k]["minutes"],1),"points":[[round(a) for a in p] for p in v["points"][::12]+v["points"][-1:]]} for k,v in ways.items()}}))
     taught = lasting(area(data["taught"]&~data["first"])&~first)
     shared = lasting(area(data["all"]&~data["taught"])&~first&~taught)
     size = round(data["first"].sum()*STEP*STEP/1e6)

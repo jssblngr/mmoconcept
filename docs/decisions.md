@@ -1592,6 +1592,16 @@ They are gone from today's files. The Git history still has them.
 - **These keep their old names,** because something depends on them and players don't see them: `clearing-server`, the Linux service and user `clearing`, `/opt/clearing`, `clearing-v1.json`, the certificate name, the Mac bundle id, the tools' download caches and the seed "mmoconcept" in `tools/west/generate.gd`.
 - **Kettlewick is untouched:** the default name of a server, and the `.command` files.
 - **The repository is still `mmoconcept`.** Renaming it on GitHub is the creator's to do. GitHub forwards the old address.
-- **Old release notes and old entries say what was true then.** The two travel maps say The Clearing until they are next redrawn.
+- **Old release notes and old entries say what was true then.** The travel maps were redrawn with the new name the same day.
 
 **Not checked:** no trademark search has been made. Quick web searches found no game, book, band or song of this name.
+
+## 25 December · The maps under the new name
+
+**Creator's request.** New concept and travel maps by Nano Banana with the new name, "true to the world layout".
+
+- **The game's chart is the drawing, and the painter colours it in.** Names, routes, the gold line and the fog are put on by `tools/penobay/painted_maps.py` from the game's own coordinates. Left to itself Nano Banana moved shores and added a second lighthouse.
+- **Measured against the chart:** 95% of the lake and river shore is within 13 m, and of the sea coast within 128 m, on a map 7.7 km wide. [Method and pictures](art/concepts/maps/painted/README.md).
+- **The M map in the game is unchanged.** Its fog, names and the traveler's arrow are fitted to the older painting. A painting to scale would make that fitting much simpler, so it is worth a try on its own. **Proposal.**
+
+**Creator's idea, not settled:** a map of the whole land beyond the Reach, under fog but for what is in the game. Drafts are with the creator and not in Git, because the repository is public and a coastline can't be taken back.
