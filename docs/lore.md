@@ -764,7 +764,7 @@ The pictures, and how each creature could play, are on `claude/lore-deep`, in `d
 
 *To take care of:* some people get seasick. The swaying needs a setting that turns it down, while the change of places stays.
 
-*The smallest try:* one key in solo play, at night, with the pretend friend and two or three creatures standing in for Hollows. Twelve seconds of it on the creator's Mac tell us whether it's frightening, whether it's sickening, and what it costs in frames.
+*The smallest try* (the creator, 25 December: "Build the test"; on `claude/lore-confusion`): one key in solo play, at night, with the pretend friend and two or three creatures standing in for Hollows. Twelve seconds of it on the creator's Mac tell us whether it's frightening, whether it's sickening, and what it costs in frames.
 
 ##### The way to the monastery
 
