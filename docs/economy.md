@@ -110,7 +110,7 @@ This is how most begin, as the creator expects: they strike easy creatures thems
 | 300 ranks | grey wolves one by one, broodlings, scouts, a holt hound | a scout, in a minute, and only just |
 | 650 ranks | a holt or surf hound | nothing |
 
-**Hard fights in company, before and after:** four holt hounds at 20 ranks 69 and 67% came home (48 tries), at 60, 150 and 400 ranks 63 and 63, 81 and 75, 19 and 25% (16 tries). A Healer's part of what a Fighter learns there: 52, 93, 112 and 108%.
+**Hard fights in company, before and after:** four holt hounds at 20 ranks 69 and 71% came home (48 tries), at 60, 150 and 400 ranks 63 and 56, 81 and 81, 19 and 13% (16 tries, so 12 points either way are chance). A Healer's part of what a Fighter learns there: 52, 93, 112 and 108%.
 
 **What an hour of hunting brings, alone and in a three.** *Experience, two runs, each at the best of four to twelve kinds of creature. In a three the two runs lie up to a third apart, so read only the large differences.*
 

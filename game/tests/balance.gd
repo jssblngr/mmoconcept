@@ -347,6 +347,21 @@ func turning():
 	var scout := Encounter.Creature.new(Encounter.FORMS.redjaw_scout,Vector2(0,1))
 	var land := [40,100,150,300].map(func(n): return 1-armed("Healer","mender",n).miss_chance(scout))
 	check(land[0]>=.55 and land[1]>=.25 and land[1]<=.55 and land[2]<=.2 and land[3]<=land[2],"a scout is too much for them after about 150 ranks %s" % [land])
+	# What glances off still turns it on them.
+	var weak = armed("Healer","mender",150)
+	weak.rng.seed = 3
+	for i in 12:
+		weak.engaged = scout
+		weak.player.cooldown = 0.0
+		weak.player.balance = weak.player.capacity
+		weak.player.exhausted = false
+		scout.quarry = ""
+		scout.health = 99
+		weak.motion.point = scout.point+Vector2(.8,0)
+		weak.strike("Wren",10+i)
+		check(scout.quarry=="Wren" or weak.events.back()=="Your swing misses.","a glancing blow draws it (%s)" % weak.events.back())
+	check(scout.health>=99-3,"and does no harm (%d)" % scout.health)
+	scout.contributors.clear()
 	var friend = armed("Fighter","even",150)
 	friend.engaged = scout
 	friend.strike("Moss",1000)

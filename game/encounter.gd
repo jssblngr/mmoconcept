@@ -1442,13 +1442,18 @@ func strike(who:="",tick:=0):
 		var roll := rng.randf()
 		if Training.able(player.hand):
 			target.held = tick
+		if roll<miss_chance(target,false):
+			log_event("Your swing misses.")
+			return
+		# What glances off does no harm, but it turns the creature on them. So
+		# anybody can step in for somebody.
+		if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
+			target.quarry = who
 		if roll<miss_chance(target,true,tick):
-			log_event("Your swing misses." if roll<miss_chance(target,false) else "Your blow glances off the %s." % target.definition.name)
+			log_event("Your blow glances off the %s." % target.definition.name)
 		else:
 			if who:
 				target.contributors[who] = tick
-			if target.definition.bites and target.point.distance_to(motion.point)<=target.definition.reach:
-				target.quarry = who
 			var sure := Training.sure(player.hand,target.definition.lesson)
 			var damage := 2 if opening or rng_double(target,sure) else 1
 			target.health = maxi(0,target.health-damage)

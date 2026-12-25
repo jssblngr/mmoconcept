@@ -1196,6 +1196,7 @@ They are gone from today's files. The Git history still has them.
 - **Nobody gets weaker against the same rat.** What a Healer loses with the ranks is only reach: a scout they could beat at 70 ranks is too much at 150.
 - **It goes by what somebody has learned,** not by what they are called. Whoever learns as much fighting as healing keeps their hand.
 - **A Fighter who keeps a creature busy opens it for the Healer.** Without that, groups at gloam hounds came home 25% of the time and not 75.
+- **A blow that glances off still turns the creature on them.** So a Healer can step in for somebody, for Barrow on the road too.
 - **It is seen, and hardly explained:** "Your blow glances off the scout." Ena has one line for it, after some forty lessons with her.
 - **To keep up early on they mend themselves for half the Spirit and a third faster,** at every rank.
 
