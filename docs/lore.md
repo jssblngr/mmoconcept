@@ -1033,11 +1033,11 @@ On his way back to the pier it's the same, the other way round.
 **The canoes.** Three problems solve each other.
 - *A canoe is light, so you carry it.* On your back, at a walk, with no hand free for anything else. That's how you get upstream, and why somebody has to come along and watch.
 - *A canoe nobody comes back for* is taken by the water in the night, and all water ends in one place. Every lost canoe in the Reach turns up at **Isk's**, in Tamarak. He gives it back for a glint or two. "That's not one of mine. It came down on its own with a blanket in it. Folded." So nothing is ever lost, nothing stands about for ever, and whoever asks Isk where they come from has found the way in.
-- *Twenty-five lessons* needn't be a wall. With the first you can cross still water and drift down. With every further one the current pushes you back less, and at about twenty-five you can hold your own against it.
+- *Twenty-five lessons* needn't be a wall. With the first you can cross still water and drift down. With every further one the current pushes you back less, and at about twenty-five you can hold your own against it. For a Fighter of 200 ranks that is about an hour of play in good company. It belongs to no side, since anybody may want to cross a lake, and pulls on nothing (the class session).
 
 **The traps** are for whoever has something else to do: set one, come back the next day of the world, and there's something small in it. In winter through a hole in the ice, where a rod is no use. The good fish stay with the rod, as the creator wants.
 
-**The pools** each have one egg at the bottom that has hatched. Together they hum, slightly out of tune. If any pool can put out one of [the free lamps](#the-free-lamps), then Pip's is only the nearest. *To be decided.*
+**The pools** each have one egg at the bottom that has hatched. Together they hum, slightly out of tune. *From the class session, and I like it very much:* each pool teaches one small thing of its own, so that the way round the lake is the scholars' book. If any pool can put out one of [the free lamps](#the-free-lamps), then Pip's is only the nearest. *To be decided.*
 
 **It's on no map.** Not on the painted one and not on Tam's. The name appears only once you've been told it there.
 
