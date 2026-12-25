@@ -1496,3 +1496,13 @@ They are gone from today's files. The Git history still has them.
 - **`max_players` stays at 24 by default** until a Mac has shown how a crowd looks and runs. It is one line in server.cfg.
 - **Saving while walking.** Everybody is saved four times a second. That is the largest single cost left that is not play, about a seventh of the server's work at 50 people. Once a second for mere walking, with gains, wounds and belongings still saved at once, would cost a crash up to a second of steps.
 - **A crowd of 100 in one spot** needs less said about those further off, or only what changed. Both change the protocol and how far-off people move.
+
+## 25 December · Armour and clothes
+
+*On `claude/body-cleanup`, not on `main`. The whole plan is in [equipment](equipment.md). Spoilers there.*
+
+**Creator direction.** "Armor should be exceedingly expensive and rare. Not 'a few hours and I got some' rare. Like, only a handful of people in the game have armor after dozens or hundreds of hours." No boots on Halflings and Frosk, no helmets or hats on Minou and Frosk, skirts for women. "No clothing can match the bright healer white."
+
+**What that settles.** No creature drops armour. Leather takes 34 hours of everybody's work together, mail 102, plate 227 by a Master smith. Among twenty regular players the first leather suits are reckoned to come after three to six months, mail within a year and plate in the second. Asked about it, the creator said the same day: **"Rarity is right."**
+
+**Chosen in the plan, not yet by the creator.** They are marked *mine* there: a place for gloves, armour in place of shirt and trousers, the sun tabard in place of a cloak, what armour does, the four rare finds, and that plate from the Requited has to be refitted by a Master.

@@ -47,7 +47,7 @@
 | **Plate** | 227 hours | A **Master** smith for every piece | Ore from the deepest floor: 270 loads, each carried in both hands |
 | **The Requited's** | 53 hours, on plate they give | A **Master** smith fits it to one body | Being somebody they give it to |
 
-*Mine, from the goods in [the catalogue](crafting/catalogue.md). It counts work at the bench and gathering, not the walk. `python3 tools/equipment.py` works it out.*
+***Creator, 25 December:** "Rarity is right."* The costs are mine, from the goods in [the catalogue](crafting/catalogue.md). It counts work at the bench and gathering, not the walk. `python3 tools/equipment.py` works it out.
 
 **How many there would be.** Each player is reckoned to have an hour a week over for lasting things ([the budget](crafting/trade.md#a-first-budget)). If a quarter to a half of all that goes into armour:
 
@@ -56,7 +56,7 @@
 | 20 | none or 1 leather | 2 to 5 leather | 3 leather, 1 mail, perhaps 1 plate | 4 to 6 leather, 1 to 3 mail, 1 plate |
 | 50 | 1 to 3 leather | 6 to 13 leather | 4 to 8 leather, 1 to 3 mail, 1 or 2 plate | 9 to 16 leather, 4 to 7 mail, 2 to 5 plate |
 
-*Calculated, from guesses.* Suits come a piece at a time, so more people will own a single glove or a jerkin. **To make it rarer,** raise one number: how many hides are unmarked, or how many loads of ore a plate eats.
+*Calculated, from guesses.* Suits come a piece at a time, so more people will own a single glove or a jerkin. **If play shows otherwise,** change one number: how many hides are unmarked, or how many loads of ore a plate eats.
 
 - **It never breaks and never drops off you.** It gets tired and wants [looking after](crafting/goods.md#care).
 - **It's cut to one body.** Handed down, it needs refitting at about a third of the work.
@@ -139,6 +139,7 @@ They start from this branch, and I join them back here. Nothing goes to `main` w
 ## To decide, for the creator
 
 1. **When and how players come by each thing:** [the list](crafting/equipment-list.md) has the column.
-2. **Is that rare enough?** Or too rare: is leather after a few months right?
-3. **The four finds:** the creatures, the effects, and whether two of them are enough.
-4. **Does plate from the Requited have to be refitted** by a Master?
+2. **The four finds:** the creatures, the effects, and whether two of them are enough.
+3. **Does plate from the Requited have to be refitted** by a Master?
+
+**Decided.** How rare armour is: *"Rarity is right"* (25 December), asked about the first leather suits after three to six months among twenty regular players.
