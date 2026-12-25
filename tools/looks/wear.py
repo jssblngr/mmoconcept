@@ -150,6 +150,11 @@ class Garment:
         self.hand = None                                   # wear_hand.py: gloves are made on every figure's own hands.
         self.inner = ()                                    # Pieces whose open edges lie under others: skin beside those is as hidden as elsewhere.
         self.fit = None                                    # A function of the body that gives places and weights itself: what is on a head.
+        self.thick = False                                 # So thick that a tabard lies further out over it (worn.gd).
+        self.beneath = None                                # A function of the body: more that it has to lie clear of, by the names in over.
+        self.slim = None                                   # Of the body and the places: how far each corner draws in, in metres, over
+                                                           # something thick, and over anything else (two arrays).
+        self.facing = None                                 # Of the body and the way every corner of every triangle faces: ways of its own.
         self.coarse = False                                # True for large triangles: also kept clear between their corners.
         self.level = .85                                   # How far what no view shows is brought to the usual light of its piece.
         self.p, self.tris, self.corner, self.uvs = np.zeros((0, 3)), np.zeros((0, 3), int), np.zeros((0, 3), int), np.zeros((0, 2))
@@ -557,6 +562,8 @@ def under(body):
             out[name + "_own"] = Surface(p, t[(sort == 0) & (limb == i)], n)
     if (sort == 2).any():
         out["hose"] = Surface(p, t[(sort == 2) | (sort == 3)], n)
+        for i, name in ((3, "hoseL"), (4, "hoseR")):       # Legs may touch, and a boot is clear of its own only.
+            out[name] = Surface(p, t[((sort == 2) | (sort == 3)) & (limb == i)], n)
     marks = cv2.imread(str(A / (body + "_gear_parts.png")), 0)
     q, tq, uq = surfaces(A / (body + "_gear.glb"))[0]
     ij = (uq[tq].mean(1) * marks.shape[0]).astype(int).clip(0, marks.shape[0] - 1)
@@ -564,6 +571,9 @@ def under(body):
     for i, name in ((1, "tunic"), (2, "breeches"), (3, "boots")):
         if (kind == i).sum() > 50:
             out[name] = Surface(q, tq[kind == i])
+            if name == "boots":                            # By side as well, for legs that touch.
+                mid, x = (stand(body)[4]["BootL"][0] + stand(body)[4]["BootR"][0]) / 2, q[tq].mean(1)[:, 0]
+                out["bootsL"], out["bootsR"] = Surface(q, tq[(kind == i) & (x < mid)]), Surface(q, tq[(kind == i) & (x >= mid)])
     return out, (p, t, uv, flag, limb, deep)
 
 
@@ -628,7 +638,7 @@ def fitted(g, body, rounds=5):
     """On this body, and clear of all that is under it."""
     v, w = moved(g, body)
     k = stand(body)[3]
-    here = under(body)[0]
+    here = {**under(body)[0], **(g.beneath(body) if g.beneath else {})}
     rigid, one = g.of["rigid"].astype(int), g.one
     m = links(g.tris, len(v), one)
     sizes = .45 + .55 * k                                  # Cloth is no thinner for being small.
@@ -649,6 +659,8 @@ def fitted(g, body, rounds=5):
         steel, deep = np.zeros(one.max() + 1, bool), np.zeros(one.max() + 1, bool)
         steel[one[g.tris[g.face["metal"] > .5]]] = True
         deep[one[(arm > .1) & (arm < .9)]] = True
+        stuck, last, began = np.zeros(one.max() + 1, bool), np.zeros(one.max() + 1), np.zeros((one.max() + 1, 3))
+        began[one] = v
         deep[one[g.p[:, 1] < .30]] = True                  # Nor at a hem, which has feet below it.
         edges = edges[steel[edges].all(1) | ~deep[edges].any(1)]
     for turn in range(rounds):
@@ -680,6 +692,10 @@ def fitted(g, body, rounds=5):
             need = np.where(more, lack, need)
             go = np.where(more[:, None], way, go)
         need = np.clip(need, 0, .05 * k)
+        if g.coarse:
+            # What a push hasn't helped won't be helped by more of it: a leg that touches the other, or a fold.
+            stuck |= (turn > 0) & (need > .002 * k) & (need > last * .85)
+            need, last = np.where(stuck, 0, need), need
         if need.max() < .0004:
             break
         spread = need
@@ -691,6 +707,10 @@ def fitted(g, body, rounds=5):
             for _ in range(4):
                 way = np.where(steel[:, None], unit(way + 2 * (m @ way)), way)
         q = q + way * spread[:, None]
+        if g.coarse:
+            off = q - began
+            far = np.linalg.norm(off, axis=1)
+            q = np.where((steel & (far > .035 * k))[:, None], began + off * (.035 * k / np.maximum(far, 1e-9))[:, None], q)
         v = q[one]
         for r in np.unique(rigid[rigid > 0]):
             i = rigid == r
@@ -1020,6 +1040,8 @@ def dress(g, body):
     n = lit(g, v)
     if g.light:
         n = g.light(v, n)
+    if g.facing:
+        n = g.facing(body, n.reshape(-1, 3, 3)).reshape(-1, 3)
     k, rest = stand(body)[3:]
     t = g.tris
     high = np.zeros(len(t), bool)
@@ -1063,6 +1085,8 @@ def dress(g, body):
         more[..., 3] = over_tunic(body, v[t].mean(1))[:, None]
         # And what a painted boot is worn over: a calf is often wider than those, and would come through.
         more[..., 4] = ((v[t].mean(1)[:, 1] < float(BODIES[body + "_boots"]) - .022 * k) & (g.of["stiff"][t].max(1) < 2))[:, None]
+    if g.slim:
+        more[..., 0], more[..., 1] = (np.clip(a / (DEEP * k), 0, 1)[t] for a in g.slim(body, v))
     if g.tuck:
         tuck, gone = tucked(g, body, v)
         more[..., 1] = np.clip(tuck / (DEEP * k), 0, 1)[t] + 2 * gone[t].all(1)[:, None]

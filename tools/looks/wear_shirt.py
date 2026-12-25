@@ -92,8 +92,9 @@ def shirt():
 
 
 def finish(m):
-    """Unbleached: nothing but a healer's linen is white, so this is a good deal darker and warmer than it was painted."""
-    m["colour"] = m["colour"] * [.86, .82, .74]
+    """Unbleached: nothing but a healer's linen is white, and noon in the game takes whatever is pale to white. So this is much darker
+    and browner than it was painted: judge it there, beside a healer, and not on the grey boards. A dye isn't touched by it."""
+    m["colour"] = m["colour"] * [.70, .62, .50]
 
 
 GARMENTS = [shirt]

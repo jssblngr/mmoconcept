@@ -522,7 +522,8 @@ func draw_character():
 	button(Rect2(244,330,34,26),"-.6","turn","›")
 	# What others see: the clothes in these slots, or the outfit their people are painted in.
 	var look := "People’s outfit" if book.geared else "Own clothes"
-	if book.worn.Mantle:
+	var cloak: String = book.outfit().Mantle
+	if cloak and not Wardrobe.ITEMS[cloak].has("cut"):        # A tabard has no hood.
 		button(Rect2(82,362,104,26),"","outfit",look)
 		button(Rect2(190,362,100,26),"","hood","Lower hood" if book.hood else "Raise hood")
 	else:
