@@ -1,6 +1,16 @@
-# The Clearing · POC 0.74.0
+# The Clearing · POC 0.75.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.75 · Something for the neck · 25 December
+
+**On the branch `claude/funny-dirac-pakmsq`, not yet on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.75.0`, protocol 65, archive 22; tile check `1991ac30c6f5` as before. **Host and players update together.** Once 0.75 has saved a traveller, older versions can’t open them.
+
+- **A place at the neck,** the ninth of the twelve in the [item plan](crafting/items.md#what-you-can-wear-and-carry), and one thing to wear there. What it is, how it is come by and **the Mac playtest route** are on the [spoiler page](crafting/named.md#built-old-marrows-claw): about eight minutes, solo.
+- **Rare things come back.** Set down and not taken, or left behind by somebody signing out, they return to whoever set them down.
+- **Not built:** what it looks like on anybody. That waits for [the real bodies](https://github.com/jssblngr/mmoconcept/tree/claude/body-cleanup), at the creator’s word. Until then nobody else can see it. Nor the ring, nor any other named creature.
+
+[Choices](decisions.md#25-december--the-first-necklace) · [Checks](playtesting.md#075--something-for-the-neck)
 
 ## 0.74 · Odds and ends · 25 December
 
@@ -75,7 +85,7 @@ What it is, with a picture and the Mac playtest route, is on the [spoiler page](
 
 **Decided by the creator:** a necklace and one ring. Two weapons ready, at the hip and on the back. One sea chest in one place, moved by coach. Rare parts can be sold. An auction house in Fort Rostock, later. Everything else there is a proposal.
 
-**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **Built since, in 0.73:** ten goods to a space, and the chest. **Next that needn't wait for crafting:** Old Marrow's claw.
+**For the armour session:** the [twelve places](crafting/items.md#what-you-can-wear-and-carry), with room for a shield in the left hand or on the back. **Built since:** ten goods to a space and the chest in 0.73, and Old Marrow's claw in 0.75. **The weapons** have a session and a branch of their own, `claude/weapons`.
 
 ## 0.71 · A light in the mist · 25 December
 

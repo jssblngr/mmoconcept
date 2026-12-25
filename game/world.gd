@@ -321,6 +321,13 @@ func untended(g: Guest):
 
 # A find or a necklace set down for somebody, and not taken, goes back to whoever
 # set it down, when its time is up or when they leave. Ordinary goods don't.
+func give_back(who: String):
+	for n in drops.keys():
+		if drops[n].get("who","")==who:
+			hand_back(drops[n])
+			if drops[n].items.is_empty():
+				drops.erase(n)
+
 func hand_back(b: Dictionary):
 	var g: Guest = people.get(b.get("who",""))
 	if not g:
@@ -334,11 +341,7 @@ func hand_back(b: Dictionary):
 
 func leave(who: String):
 	var g: Guest = people[who]
-	for n in drops.keys():
-		if drops[n].get("who","")==who:
-			hand_back(drops[n])
-			if drops[n].items.is_empty():
-				drops.erase(n)
+	give_back(who)
 	sharing.leave(who)
 	interrupt(g)
 	making.stop(who,"gone")

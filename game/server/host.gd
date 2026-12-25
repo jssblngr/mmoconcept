@@ -991,6 +991,7 @@ func shutdown(reason: String):
 	world.making.close()
 	for g in world.people.values():
 		world.paid(g)
+		world.give_back(g.who)
 	save_all()
 	backup("stop")
 	closing = 45

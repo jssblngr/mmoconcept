@@ -141,6 +141,10 @@ Whatever doesn't fit stays on the ground, so make room and gather again. You can
 
 Something truly rare doesn't join the bundle. It lies glowing by itself, and whoever took part in the fight has ninety seconds to walk up and press **E** to reach for it. Press again to step back. Fighting, being bitten, mending and raising all count as taking part, and so does lying where you were felled. When the time is up it comes to one of those who reached, and everyone has the same chance. If you'd rather a friend had it, don't reach.
 
+Such a find can be set down for somebody, like any good. If nobody takes it, it comes back to you. Playing alone, you can't set it down at all, since nobody could ever pick it up.
+
+**Something for your neck** goes on from the character page or the satchel, like clothing, and only in a quiet moment. No shop sells such things.
+
 Tarn on the West Pier makes larger packs. The larger one takes hides as well as glints.
 
 If your traveler already carried more than fits, nothing is lost. You just can't take on more until there is room.

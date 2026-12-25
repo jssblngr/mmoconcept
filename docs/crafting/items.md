@@ -30,7 +30,7 @@ This goes further than [materials](materials.md) and [finished goods](goods.md):
 | **Left hand** | A torch, an ember, a shield, or nothing | Built, without the shield |
 | **Hip** | One weapon or tool for one hand, ready | New. *Decided by the creator, 25 December* |
 | **Back** | One long thing, ready: a bow with its quiver, a pike, a maul, a shield. Or a pouch of darts or pots | New. *Decided by the creator, 25 December* |
-| **Neck** | One necklace | New. *Decided by the creator, 25 December* |
+| **Neck** | One necklace | New. *Decided by the creator, 25 December. Built in 0.75* |
 | **Finger** | One ring | New. *Decided by the creator, 25 December* |
 | **Bag** | The satchel, or a better one | Built |
 
@@ -202,11 +202,11 @@ Everything else on these pages is still a proposal: every number, name, recipe a
 | --- | --- | --- |
 | **Ten to a space** | *Built in 0.73* | One number, and a test |
 | **Hip and back** | Middling | The bar already changes what's in hand. New: more than one weapon exists at all, and the picture shows it hanging there |
-| **Neck and finger** | Small | Two more places like the mantle's, and one factor each |
+| **Neck and finger** | *The neck built in 0.75* | Two more places like the mantle's, and one factor each. *Not yet: the ring, and how a necklace looks on anybody* |
 | **The chest** | *Built in 0.73* | A second bag that's saved with you, a window beside it, and a place it stands. *Not yet: moving it by coach, and the bound chest of 60* |
 | **Food at a fire** | Small | Bandages already do nearly this |
 
-**Next, if you want to see something soon:** [Old Marrow's claw](named.md#what-it-costs-to-build). It doesn't need the crafting system either.
+**Built since:** the chest and ten goods to a space in 0.73, and [Old Marrow's claw](named.md#built-old-marrows-claw) in 0.75, with the place at the neck.
 
 ## How it was measured
 

@@ -309,6 +309,12 @@ func giving():
 	pass_time(91)
 	check(w.drops.is_empty() and m.book.bag=={PART:1},"the find comes back: %s" % [m.book.bag])
 	check(said(m.fight,"Nobody took it"),"and says so")
+	# When the host stops the server meanwhile.
+	act("Mara","drop",PART,"one")
+	w.give_back("Thorn")
+	check(not m.book.bag.has(PART) and w.drops.size()==1,"not for somebody else's sake")
+	w.give_back("Mara")
+	check(m.book.bag=={PART:1} and w.drops.is_empty(),"it is theirs before the world is saved")
 	# And when they leave before it is taken.
 	act("Mara","drop",PART,"one")
 	check(not m.book.bag.has(PART),"set down once more")
@@ -359,6 +365,14 @@ func solo():
 	e.pressed = true
 	scene._unhandled_input(e)
 	check(scene.named.sure and not scene.fight.invincible,"Shift+K, for trying it")
+	scene.motion.point = scene.motion.resume(Vector2(3478,1417))
+	scene.fight.step(Vector2.ZERO,false,1.0/60)
+	var bear = scene.fight.roster.list.filter(func(s): return s.definition.id==HIM)
+	check(bear.size()==1 and bear[0].health==100,"he is himself")
+	scene._physics_process(1.0/60)
+	check(bear and bear[0].health==1,"and then one blow from falling")
+	scene._unhandled_input(e)
+	check(not scene.named.sure,"until it is pressed again")
 	b.bag = {PART:1,CLAW:1,"torch":1}
 	for id in [PART,CLAW]:
 		scene.set_down(id,false)
@@ -369,8 +383,14 @@ func solo():
 	var panel = scene.panel
 	await click(panel,panel.slots.find_key([CLAW,false]))
 	check(panel.controls.find_key([CLAW,"one"])!=null,"it can be set down")
+	bear[0].alert = true
+	check(scene.threatened(),"with him beside them")
 	await click(panel,panel.controls.find_key([CLAW,"wear"]))
-	check(b.worn.Neck==CLAW,"and worn, from the satchel")
+	check(b.worn.Neck=="" and said(scene.fight,Content.hint("not_now")),"but not worn")
+	scene.motion.point = scene.motion.START
+	bear[0].alert = false
+	await click(panel,panel.controls.find_key([CLAW,"wear"]))
+	check(b.worn.Neck==CLAW,"and worn, from the satchel, in a quiet place")
 	await click(panel,panel.slots.find_key([CLAW,true]))
 	await click(panel,panel.controls.find_key([CLAW,"bare"]))
 	check(b.worn.Neck=="" and b.bag.has(CLAW),"and taken off")

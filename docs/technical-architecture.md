@@ -821,3 +821,23 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 **In the world.** The chest is the workshop's own prop, `SeaChest` on tile 7_20. `chest` in [items.json](../game/data/items.json) says where it stands and from where it is opened. If the prop is moved, change both. [tests/chest.gd](../game/tests/chest.gd) fails when nothing solid stands there, or when it can be opened from the street.
 
 **On screen.** The chest is a second leaf of the satchel page in [satchel.gd](../game/satchel.gd), drawn to the left of the window. `_has_point()` lets the window take clicks there while it is open. `coast.chest_here()` decides whether **E** means the chest or somebody standing by: whichever is nearer.
+
+## 0.75 · Creatures with names
+
+**Spoilers.** *[What it is](crafting/named.md#built-old-marrows-claw)*
+
+**The rules** are in [named.gd](../game/named.gd), for solo play and the server alike; words and numbers are in [named.json](../game/data/named.json). `fell()` is asked once for each named creature that falls. It counts one fall each of the world's days, if somebody there still learned from it, and answers with the part it leaves or nothing.
+
+**What is kept.** `falls`: for each creature, how often it has fallen since it last left something, and the day that last counted. The server writes `named.json` in world-data with the sky's own file, and it is in every backup. Solo play has `user://named.json`. A spoilt file counts as none. Nothing of it is in a snapshot or a traveller's record.
+
+**The part** is an item marked `"rare": true`, so it goes to [the draw](decisions.md#0491--the-draw) like the amber. `draw.gd` counts whoever takes part around every creature that can leave a rare thing, now including those in `named.json`.
+
+**Setting it.** The setter's offers and answers go through `services.gd`, as the toll's do. It takes two steps: `show`, then `set`. The second does nothing unless the first was asked in the same conversation, and everything is checked again.
+
+**At the neck.** `worn` has a ninth place, `Neck`, from archive 22. `apply_training()` multiplies a heavy blow's Balance by the piece's `heavy_balance`. The server refuses a change while something is after them.
+
+**Set down and not taken.** `world.gd` `hand_back()` gives rare things back to whoever set them down when a pile's ninety seconds are over, and before a traveller who leaves is saved.
+
+**To try it,** solo only: **Shift+K** makes the next creature with a name leave its part, and holds all of them at one Health until then. **F9** has a stop in Old Marrow's country.
+
+**Not on the wire.** What somebody wears at the neck is told to nobody else, since no body can show it yet. `put_row` in [protocol.gd](../game/protocol.gd) has one free bit left, the highest of the boots byte, which could say that one more byte follows.

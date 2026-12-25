@@ -804,10 +804,10 @@ func _unhandled_input(event):
 			KEY_K:
 				if event.shift_pressed:
 					# Development, solo only: the next creature with a name leaves
-					# its part (named.gd).
+					# its part (named.gd), and one good blow fells it.
 					if not net and not event.is_command_or_control_pressed():
 						named.sure = not named.sure
-						fight.log_event("Development · the next one with a name "+("leaves its part" if named.sure else "decides for itself"))
+						fight.log_event("Development · one blow fells the next one with a name, and it leaves its part" if named.sure else "Development · those with a name are themselves again")
 				elif not net and not event.is_command_or_control_pressed() and fight.player.health>0:
 					fight.invincible = not fight.invincible
 					fight.log_event("Invincibility on · K to turn off" if fight.invincible else "Invincibility off")
@@ -1118,6 +1118,10 @@ func _physics_process(dt: float):
 		if fight.archery.aiming:
 			fight.archery.point(fight,heading,from_hero()/size.y)
 			heading = Vector2.ZERO
+		if named.sure:
+			for s in fight.roster.list:
+				if Named.CREATURES.has(s.definition.id):
+					s.health = mini(s.health,1)
 		fight.step(heading,following,dt)
 		if helper_hurt and helper_level==motion.storey:
 			motion.block(before,[helper_at])
