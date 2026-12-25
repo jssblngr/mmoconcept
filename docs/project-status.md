@@ -20,11 +20,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Healers who exist keep every point** they earned. Spirit and Flow became Kindling. Tested with seventeen saves made by 0.62 itself.
 - **In a hard fight giving is worth a lot:** a group of twenty ranks each comes home 69% of the time, as before 0.68, and 42% if their Healer won't give. *Bots.*
 
-**Alone, a new Healer still has the first 50 ranks sooner than a Fighter:** after about 117 minutes of hunting, a Fighter after about 158. *Bots, two runs each.*
+**Alone, a new Healer has the first 50 ranks about as fast as a Fighter:** after about 105 minutes of hunting, a Fighter after 98. Before 0.68 it was 95. *Bots, two or three runs each. An earlier figure of 158 for the Fighter was wrong.* [How, and why](economy.md#a-new-healer-alone)
 
 **What I would watch: a Healer who joins two Fighters on the very first evening and only mends.** Hardly anybody will begin like that. They have 15 ranks after two hours, where it was 10 in 0.62. But from about 25 minutes to an hour and a half, one den to the next takes 101 seconds and not 66, and for 15 of them somebody is hurt while the Healer has nothing to give. The Fighters learn a third less in that stretch. If it bores people, let a new Healer mend 3 Health a second and not 2: that is one number, `first` in teachers.json, and it takes nearly all of the waiting away. [All the numbers](economy.md#a-first-evening-of-only-mending)
-
-**Not as intended, and older than 0.68: alone, a Fighter doesn't last longer than a Healer.** From about 60 ranks on they learn less than half as much an hour, because they walk back to the well and a Healer mends on the spot. In company both do well from 100 ranks on. [Measured with bots](economy.md#a-new-healer-alone)
 
 **Mac playtest route (about 10 minutes, solo).**
 1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Pull, let the import finish, press **F5**, with a traveller who is a Healer. Turn the sound up.

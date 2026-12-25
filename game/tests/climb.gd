@@ -6,6 +6,8 @@
 # Fighter or Healer   alone, from nothing to sixty ranks
 # at=80               what an hour brings at so many ranks: alone, and in a three
 #                     whose Healer only mends, or strikes too while nobody is hurt
+#                     (with "alone", only the first)
+# same                one kind of creature again and again, as the ranks go up
 extends "res://tests/evenings.gd"
 
 # Which, how many, and how far from the font (the middle one of the five nearest
@@ -34,12 +36,13 @@ class Keen extends Hearth:
 				if o!=g and not o.has_meta("gone") and (q.health<q.vitality*mend_below):
 					return super.bot(w,g,party,foes)
 			g.set_meta("patient",null)
-		elif between:
-			if g.book.profession=="Healer" and p.health<p.vitality*.98 and p.spirit>2 and not f.care.self_active:
+		else:
+			if g.book.profession=="Healer" and p.health<p.vitality*.95 and p.spirit>2 and not f.care.self_active:
 				request += 1
 				w.action(g,request,"mend","","on")
-			w.steer(g,g.sequence+1,Vector2.ZERO,false)
-			return true
+			if between:
+				w.steer(g,g.sequence+1,Vector2.ZERO,false)
+				return true
 		var near = nearest(f,foes)
 		if near:
 			w.steer(g,g.sequence+1,f.motion.point.direction_to(near.point),true)
@@ -54,15 +57,24 @@ func _initialize():
 	var role := "Fighter"
 	var base := 1
 	var at := 0
+	var company := true
+	var rats := false
 	for word in OS.get_cmdline_user_args():
 		if word in ["Fighter","Healer"]:
 			role = word
 		elif word.begins_with("seed="):
 			base = int(word.trim_prefix("seed="))
+		elif word=="alone":
+			company = false
+		elif word=="same":
+			rats = true
 		elif word.begins_with("at="):
 			at = int(word.trim_prefix("at="))
-	if at:
-		hour(at,base)
+	if rats:
+		for foe in [["mill_rat",1,120.0],["mill_rat",3,110.0],["reed_stoat",2,422.0]]:
+			same(role,foe,base)
+	elif at:
+		hour(at,base,company)
 	else:
 		climb(role,base)
 	quit(0)
@@ -70,22 +82,45 @@ func _initialize():
 func person(role: String,total: int) -> Array:
 	return [role,fighter(total) if role=="Fighter" else healer(total)]
 
-# One after another, alone, back to the well when they are too badly hurt.
+# One after another, alone, with 25 seconds between two. A Healer mends in the
+# fight and as they walk on, and waits only if that wasn't enough. Everybody goes
+# on as long as another fight like the hardest so far would leave them something,
+# and only then back to the well.
 func solo(me: Array,foe: Array,dens: int,seed_: int) -> Dictionary:
-	var out := {"learned":0.0,"seconds":0.0,"homes":0}
+	var out := {"learned":0.0,"seconds":0.0,"homes":0,"fell":0,"lost":0.0,"fought":0.0}
 	var states := []
 	var trip: float = 2*foe[2]/PACE+20
+	var mends: bool = me[0]=="Healer"
+	var worst := 0.0
+	hearth.linger = WALK if mends else 0.0
 	for i in dens:
-		var r := hearth.den([me],[foe[0],foe[1]],seed_+i,states,minf(trip,90) if me[0]=="Healer" else 1.0)
+		var had: float = states[0][0] if states else 1.0
+		hearth.fit_at = clampf(worst*1.2+.1,.2,.95) if mends else .02
+		var r := hearth.den([me],[foe[0],foe[1]],seed_+i,states,WALK+minf(trip,90) if mends else 1.0)
+		var spent: float = had-(r.after[0] if r.after else 0.0)
+		worst = maxf(worst,spent)
+		out.lost += maxf(0,spent)
 		out.learned += r.learned[0]
-		out.seconds += r.seconds+WALK
-		if r.fit:
-			states = r.states.map(func(s): return [s[0],minf(s[2],s[1]+s[3]*WALK)])
+		out.seconds += r.seconds+(0.0 if mends else WALK)
+		out.fought += r.fought
+		out.fell += int(not r.home)
+		if r.fit and r.states[0][0]>worst*1.2+.1-.02:
+			states = r.states.map(func(s): return [s[0],s[1]])
 		else:
 			out.homes += 1
 			out.seconds += trip+(60 if not r.home else 0)
 			states = []
+	hearth.fit_at = .75
+	hearth.linger = 0.0
 	return out
+
+# The same creature again and again, as the ranks go up.
+func same(role: String,foe: Array,seed_: int):
+	for total in [0,5,10,20,30,40,60]:
+		var me := person(role,total)
+		var n := 40
+		var r := solo(me,foe,n,seed_*1000)
+		print("%s, %d ranks, %s x%d: a fight %.1f s, costs %.0f%% of their Health, back to the well after %s fights, falls %d of %d, learns %d a fight, %d an hour" % [role,total,foe[0],foe[1],r.fought/n,100*r.lost/n,"%.1f" % (float(n)/r.homes) if r.homes else "no",r.fell,n,roundi(r.learned/n),r.learned/r.seconds*3600])
 
 func climb(role: String,base: int):
 	var xp := 0.0
@@ -114,7 +149,7 @@ func climb(role: String,base: int):
 		t += step/best
 	print("%s %d: %s of hunting. To the well after %d%% of fights" % [role,base,", ".join(line),100.0*homes/maxi(1,dens)])
 
-func hour(total: int,base: int):
+func hour(total: int,base: int,company: bool):
 	var line := []
 	for role in ["Fighter","Healer"]:
 		var me := person(role,total)
@@ -126,6 +161,9 @@ func hour(total: int,base: int):
 			if r.learned/r.seconds*3600>best.rate:
 				best = {"rate":r.learned/r.seconds*3600,"where":"%s x%d, to the well %d%%" % [foe[0],foe[1],r.homes*10]}
 		line.append("%s alone %d (%s)" % [role,best.rate,best.where])
+	if not company:
+		print("%d ranks, seed %d, experience an hour: %s" % [total,base,"; ".join(line)])
+		return
 	var members := [person("Fighter",total),person("Fighter",total),person("Healer",total)]
 	for strikes in [false,true]:
 		hearth.strikes = strikes
@@ -145,6 +183,9 @@ func hour(total: int,base: int):
 	print("%d ranks, seed %d, experience an hour: %s" % [total,base,"; ".join(line)])
 
 func together(members: Array,foe: Array,dens: int,seed_: int) -> Dictionary:
+	# They go on with half their Health, not only with three quarters.
+	hearth.fit_at = .5
 	var c := chain(members,foe,foe[2],dens,seed_)
+	hearth.fit_at = .75
 	var hours: float = c.seconds/3600
 	return {"F":(c.learned[0]+c.learned[1])/2.0/hours,"H":c.learned[2]/hours,"all":(c.learned[0]+c.learned[1]+c.learned[2])/hours,"fell":c.fell,"homes":c.homes}
