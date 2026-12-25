@@ -6,6 +6,7 @@ const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Named = preload("res://named.gd")
 const Weapons = preload("res://weapons.gd")
 # Items, starting clothes, shop stock, selling prices and the first wage live
 # in data/items.json.
@@ -60,7 +61,7 @@ static var CAPTAINS_PAY: int = PASSAGE.pay
 var voyage := {}
 # Whether the captain has already paid them off, which happens once.
 var sailed := false
-# What hangs at the right hip (weapons.gd). Travellers from before 0.75 have a
+# What hangs at the right hip (weapons.gd). Travellers from before 0.76 have a
 # sword, whoever has landed since the captain's dagger.
 var blade := "Sword"
 const BLADES := ["Sword","Dagger"]
@@ -217,7 +218,7 @@ var body := PERSON
 # else is in that hand; a Healer's ember needs the left.
 const HANDS := ["Left","Right"]
 const TORCH := "torch"
-var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots,"Left":"","Right":""}
+var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots,"Left":"","Right":"","Neck":""}
 var bag: Dictionary = GOODS.bag.duplicate()
 # Which of BAGS holds it all (0.47). A larger one replaces the last.
 var pack := FIRST_BAG
@@ -259,6 +260,8 @@ func change(id: String, remove: bool) -> bool:
 		bag[id] -= 1
 		if bag[id] == 0:
 			bag.erase(id)
+	if slot==Named.NECK:
+		apply_training()             # the one thing worn that does something
 	return true
 
 # Never refuses: gifts, pledges and older saves may overfill the bag. A full
@@ -331,15 +334,25 @@ func gather(items: Array) -> Dictionary:
 		taken[id] = taken.get(id,0)+1
 	return {"taken":taken,"left":left}
 
-# Goods to leave on the ground: one, or all of a kind. Clothing stays.
+# Goods to leave on the ground: one, or all of a kind. Clothing stays, and a
+# necklace may go to somebody else (named.gd).
 func set_down(id: String,every: bool) -> Array:
-	if not ITEMS.has(id) or ITEMS[id].slot or bag.get(id,0)<=0:
+	if not ITEMS.has(id) or ITEMS[id].slot not in ["",Named.NECK] or bag.get(id,0)<=0:
 		return []
 	var items := []
 	items.resize(bag[id] if every else 1)
 	items.fill(id)
 	spend(id,items.size())
 	return items
+
+# Something of theirs that nobody took comes back, however full the bag. True if it
+# is in there, false if they have another by now: then it is in their sea chest.
+func recover(id: String) -> bool:
+	if ITEMS[id].slot and (bag.has(id) or worn.values().has(id)):
+		chest[id] = chest.get(id,0)+1
+		return false
+	add(id)
+	return true
 
 # What stands between this traveller and a larger bag, or "" when it is theirs
 # to have: "small", "glints" or the id of a good they are short of.
@@ -556,6 +569,8 @@ func apply_training():
 	Training.apply(fight.player,profession,lessons)
 	fight.player.cold = moon.cold>0
 	Weapons.apply(fight.player,wielded(),1.0 if lent and practised else clampf(Weapons.fit(wielded(),lessons),0,1),"weighted_hilt" in visits)
+	if fight.player.heavy:
+		fight.player.swing_cost *= Named.heavy_balance(worn)
 	fight.motion.passes = Training.passes(lessons,fight.motion.map.ways)
 	fight.motion.passes.merge(Toll.open(self,fight.motion.map.gates))
 
@@ -816,6 +831,8 @@ func kill_line(kind: Dictionary) -> String:
 	elif gain<kind.xp*Training.STANDING.little_below:
 		key = "little"
 	var line: String = lines.get(key,"The {name} falls.")
+	if Named.CREATURES.has(kind.get("id","")):
+		line = line.replace("the {name}","{name}")       # it is a name
 	return line.format({"name":kind.name})
 
 # A negative amount uses the ordinary diminishing gain. Shared play may keep
@@ -1096,9 +1113,9 @@ func restore_record(data):
 	hood = data.get("hood",false)
 	body = body_of(data.get("body"))
 	blade = data.get("blade") if data.get("blade") in BLADES else "Sword"
-	# Before 22 a dagger was only a picture of one and struck as a sword does.
+	# Before 23 a dagger was only a picture of one and struck as a sword does.
 	# Whoever had it has a sword to show for it.
-	if data.get("version",1)<22:
+	if data.get("version",1)<23:
 		blade = Weapons.PLAIN
 	voyage = passage(data.get("voyage",{}))
 	sailed = data.get("sailed",false)
@@ -1121,6 +1138,8 @@ func restore_record(data):
 		worn.merge({"Left":"","Right":""})
 		if not bag.has(TORCH):
 			add(TORCH)
+	if data.get("version",1)<22:
+		worn.merge({"Neck":""})      # nor, before 0.75, anything at the neck
 	for id in bag:
 		bag[id] = int(bag[id])
 	practice = int(data.practice)

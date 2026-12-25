@@ -166,6 +166,11 @@ func hands():
 	var cost: float = e.player.swing_cost
 	b.lend("Maul",true)
 	check(not e.player.hilt and e.player.heavy,"a maul has none, and makes them all the same")
+	var bare: float = e.player.swing_cost
+	b.worn.Neck = "marrows_claw"
+	b.apply_training()
+	check(is_equal_approx(e.player.swing_cost,bare*Book.Named.heavy_balance(b.worn)) and e.player.swing_cost<bare,"and the claw eases it")
+	b.worn.Neck = ""
 	b.lend("Sword",true)
 	check(b.lent=="" and is_equal_approx(e.player.swing_cost,cost),"and it is on the sword again")
 
@@ -178,11 +183,11 @@ func saves():
 	b.fight.player.cooldown = 1.6
 	check(b.save(),"saved with a maul on their shoulder")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(b.file))
-	check(data.blade=="Dagger" and not JSON.stringify(data).contains("Maul") and data.version==22,"nothing of it is kept")
+	check(data.blade=="Dagger" and not JSON.stringify(data).contains("Maul") and data.version==23,"nothing of it is kept")
 	var again := bound(bout("Sword"))
 	check(again.restore("user://arms.json") and again.wielded()=="Dagger" and again.fight.player.force==.5 and again.fight.player.interval==.5,"a newcomer's dagger is one")
-	# Before 22 it was a picture of a dagger, and struck as a sword does.
-	data.version = 21
+	# Before 23 it was a picture of a dagger, and struck as a sword does.
+	data.version = 22
 	var file := FileAccess.open("user://older.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(data))
 	file.close()

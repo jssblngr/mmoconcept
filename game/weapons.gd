@@ -11,7 +11,7 @@ static var DATA: Dictionary = Content.data("weapons")
 static var ALL: Dictionary = DATA.weapons
 static var CLUMSY: Dictionary = DATA.clumsy
 static var CHANGING: float = DATA.changing
-const PLAIN := "Sword"       # what travellers from before 0.75 have
+const PLAIN := "Sword"       # what travellers from before 0.76 have
 const FIRST := "Dagger"      # and what everybody since comes ashore with
 
 static func of(id) -> Dictionary:

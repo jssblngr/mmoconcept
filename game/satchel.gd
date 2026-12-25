@@ -336,6 +336,10 @@ func _get_drag_data(point: Vector2):
 	return {"ability":id}
 
 func ask(id: String,remove: bool):
+	# As the server has it (world.gd): what does something takes a quiet moment.
+	if not request_change.has_connections() and coast and Wardrobe.ITEMS.get(id,{}).get("slot","")=="Neck" and coast.threatened():
+		coast.fight.log_event(Content.hint("not_now"))
+		return
 	if request_change.has_connections():
 		request_change.emit(id,remove)
 	elif book.change(id,remove):
@@ -392,7 +396,7 @@ func socket(rect: Rect2,active: bool,fill:=DARK,edge:=Color("786440")):
 # ---- character
 
 # Where each thing is worn, down the two sides of the glass.
-const SIDES := [["Head","Mantle","Shirt","Pants"],["Right hand","Left hand","Boots","Bag"]]
+const SIDES := [["Head","Neck","Mantle","Shirt","Pants"],["Right hand","Left hand","Boots","Bag"]]
 
 func draw_character():
 	var people: String = Content.names().peoples.get(book.body,"")
@@ -403,9 +407,9 @@ func draw_character():
 	draw_arc(Vector2(186,236),108,0,TAU,96,Color("af905766"),1,true)
 	draw_texture_rect(mirror.get_texture(),GLASS,false)
 	for side in 2:
-		for i in 4:
+		for i in SIDES[side].size():
 			var place: String = SIDES[side][i]
-			var rect := Rect2(LEFT+4 if side==0 else WIDE-LEFT-52,104+66*i,48,48)
+			var rect := Rect2(LEFT+6 if side==0 else WIDE-LEFT-50,100+59*i,44,44)
 			controls[rect] = [place,"part"]
 			socket(rect,place==part)
 			match place:
@@ -423,7 +427,7 @@ func draw_character():
 				_:
 					if book.worn[place]:
 						icon(book.worn[place],rect.get_center(),34)
-			words(place,Vector2(rect.position.x-14,rect.end.y+13),76,12,GOLD if place==part else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+			words(place,Vector2(rect.position.x-16,rect.end.y+12),76,12,GOLD if place==part else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 	button(Rect2(94,360,34,26),".6","turn","‹")
 	button(Rect2(244,360,34,26),"-.6","turn","›")
 	if book.worn.Mantle:
@@ -466,7 +470,7 @@ func draw_part(y: float):
 				if rect.has_point(hover):
 					shown = own[i]
 			name_tag = Wardrobe.ITEMS[shown].title if shown else "Nothing worn"
-			note = Wardrobe.ITEMS[shown].note if shown else ("Residents sell clothing around the coast." if own.is_empty() else "Choose something to wear.")
+			note = Wardrobe.ITEMS[shown].note if shown else ("Nothing you have goes here." if part=="Neck" else "Residents sell clothing around the coast." if own.is_empty() else "Choose something to wear.")
 			if bare.has_point(hover) and on:
 				name_tag = "Go without"
 				note = "It goes back into your bag."
@@ -563,7 +567,7 @@ func draw_satchel():
 	draw_card(card())
 	var y := card().end.y+22
 	caption("Wearing",LEFT,y,ACROSS)
-	var places := ["Head","Mantle","Shirt","Pants","Boots","At belt"]
+	var places := ["Head","Neck","Mantle","Shirt","Pants","Boots","At belt"]
 	for i in places.size():
 		var place: String = places[i]
 		var id: String = book.worn.get(place,"")
@@ -574,13 +578,13 @@ func draw_satchel():
 			on = book.holding(book.TORCH)!=""
 			if on:
 				place = book.holding(book.TORCH)+" hand"
-		var rect := Rect2(LEFT+57*i+1.5,y+8,48,46)
+		var rect := Rect2(LEFT+49*i+1,y+8,44,44)
 		if id:
 			slots[rect] = [id,on]
 		socket(rect,id!="" and id==selected and worn==on)
 		if id:
 			icon(id,rect.get_center(),32)
-		words(place,Vector2(rect.position.x-9,rect.end.y+13),66,12,MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+		words(place,Vector2(rect.position.x-11,rect.end.y+13),66,12,MUTED,HORIZONTAL_ALIGNMENT_CENTER)
 	# What somebody is missing and will have back (needs.gd). It takes no room.
 	var pocket: String = Wardrobe.Needs.pocket(book)
 	if pocket:
@@ -610,11 +614,15 @@ func draw_card(rect: Rect2):
 		for i in 2:
 			button(Rect2(ACTION.position+Vector2(i*(ACTION.size.x+8)*.5,0),Vector2((ACTION.size.x-8)*.5,ACTION.size.y)),ways[i][1],"hold",ways[i][0])
 		return
-	words((("Worn  ·  " if worn else "")+item.slot+"  ·  Looks only") if item.slot else ("Used up  ·  %d carried" if item.get("use",false) else "Trade good  ·  %d carried") % book.bag.get(selected,0),rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
+	words((("Worn  ·  " if worn else "")+item.slot+("" if item.slot=="Neck" else "  ·  Looks only")) if item.slot else ("Used up  ·  %d carried" if item.get("use",false) else "Trade good  ·  %d carried") % book.bag.get(selected,0),rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
 	var half := (ACTION.size.x-8)*.5
 	if by_chest and not worn:
 		# Beside the chest, that is what somebody is there for.
 		pair_of(ACTION,selected,book.bag.get(selected,0),["stow","Put one in the chest"],["stow_all","Put in all %d"])
+	elif item.slot=="Neck" and not worn:
+		# It may go to somebody else.
+		button(Rect2(ACTION.position,Vector2(half,ACTION.size.y)),selected,"wear","Wear")
+		button(Rect2(ACTION.position+Vector2(half+8,0),Vector2(half,ACTION.size.y)),selected,"one","Set it down")
 	elif item.slot:
 		button(ACTION,selected,"bare" if worn else "wear","Take off" if worn else "Wear")
 	else:

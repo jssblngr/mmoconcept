@@ -216,7 +216,7 @@ Neither rain nor snow comes where [roofs.gd](../game/world/roofs.gd) says there 
 
 - **For a new prop with a roof,** add a line there and rebake (F5). Turning and scaling the prop on a tile is taken care of.
 - **Keep the top just under the roof itself,** or the roof loses its own snow. A slope takes two or three boxes, lower toward the eaves.
-- **If you forget,** `tests/roofs.gd` fails with the prop's name and how many square metres can be stood in. If it is only an eave or a gateway, name it in `OPEN` instead.
+- **If you forget,** `tests/roofs.gd` fails with the prop's name and how many square metres can be stood in. If it is only an eave, a gateway or the crown of a tree, name it in `OPEN` instead.
 - A cave works its own out from what is dug (`dry_boxes()` in [cave.gd](../game/world/pieces/cave.gd)).
 - A tile can hold 24 boxes (`MOST`). The fullest has 17.
 
