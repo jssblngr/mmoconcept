@@ -974,6 +974,9 @@
 				"Sit, sit. You were halfway to somewhere. It’ll wait."
 			]
 		},
+		"hermit": {
+			"any": ["You’re clean again. Good. Mind where I’ve swept.", "He hasn’t moved. I’d have noticed."]
+		},
 		"collier": {
 			"any": [
 				"Don’t talk too loud. It’ll flare. The fire, not me.",

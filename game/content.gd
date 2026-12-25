@@ -1290,7 +1290,7 @@ static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 
 # Going to ground, and what it costs (earth.gd).
 static func build_earth(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","statues","reminders","touch","price","health","mud","words"],"the file")
+	c.only(source,["about","statues","remarks","reminders","touch","price","health","mud","words"],"the file")
 	var out := {"statues":[],"price":{},"words":{"ask":[]}}
 	out["touch"] = c.number(source,"touch","the file",1.0,10.0)
 	out["health"] = c.number(source,"health","the file",1.0,100.0)
@@ -1321,6 +1321,20 @@ static func build_earth(c: Checker,source: Dictionary,residents) -> Dictionary:
 		if residents is Dictionary and not section(residents,"residents").has(id):
 			c.say('reminders: there is no resident "%s" in residents.json.' % id)
 		out.reminders[id] = c.text(reminders,id,"reminders")
+	out["remarks"] = []
+	for r in source.get("remarks") if source.get("remarks") is Array else []:
+		if not r is Dictionary:
+			c.say("each of the remarks should be a group in { }.")
+			continue
+		c.only(r,["who","after","line"],"remarks")
+		var one := {"who":c.text(r,"who","remarks"),"after":c.text(r,"after","remarks"),"line":c.text(r,"line","remarks")}
+		if residents is Dictionary and not section(residents,"residents").has(one.who):
+			c.say('remarks: there is no resident "%s" in residents.json.' % one.who)
+		if one.after not in ["mud","whole","broken"]:
+			c.say('remarks: "after" should be mud, whole or broken, not "%s".' % one.after)
+		if digits.search(one.line):
+			c.say('remarks: "%s" should not show numbers.' % one.line)
+		out.remarks.append(one)
 	var words: Dictionary = c.group(source,"words","the file")
 	var said := ["yes","no","offer","touched","up","owed","paid"]
 	c.only(words,said+["ask"],"words")

@@ -24262,7 +24262,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "0aa20987a69b16ff48fa20634cdf9d884042cb902aa830f0c4905d3a48fba2c2",
+	"digest": "e78cef1f4e30b09bf0402200ecc5cdeeb8fdd5e5e70e41eabd57951887b2ea56",
 	"extent": [
 		384.0,
 		960.0,
@@ -25655,6 +25655,18 @@
 			"resident": "collier",
 			"tile": [
 				11,
+				8
+			]
+		},
+		{
+			"at": [
+				2654.6,
+				1696.4
+			],
+			"name": "Hodge",
+			"resident": "hermit",
+			"tile": [
+				13,
 				8
 			]
 		},

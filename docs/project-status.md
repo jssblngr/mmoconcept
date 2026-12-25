@@ -14,23 +14,28 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **Others see a small light without a name.** It can't speak, share or sense.
 - **Raised, you are back at once,** wherever the light was.
 - **A fall gets deeper** as before for two minutes, and then ten times slower.
-- **E goes to ground,** from anywhere, in place of returning to the font. What the Earth wants for it is said first, without numbers. His shrines stand in Pebblewick, west of Chum's Toll, in Tamarak and in the Southern Forest.
+- **E goes to ground,** from anywhere, in place of returning to the font. What the Earth wants for it is said first, without numbers. His shrines stand in Pebblewick, west of Chum's Toll, in Tamarak and in the Southern Forest, where Hodge sweeps him. Touch one, and it can be where you come up.
+- **Wisps in the marsh never attack now.** They run as fast as you do, and hardly anybody ever hits one.
+
+![His shrines in Pebblewick, at the toll, in Tamarak and in the Southern Forest](art/wisp/places.jpg)
 
 ![The thread, and the edge of the mist](art/wisp/mist.jpg)
 
 ![Two settlements, far off, by night and by day](art/wisp/ways.jpg)
 
-**Mac playtest route (about 6 minutes, solo).**
+**Mac playtest route (about 10 minutes, solo).**
 1. In GitHub Desktop choose `claude/lore-wisp`, pull, let the import finish and press **F5**. Press **F3** for the frame rate.
 2. By the font press **F10**: a friend waits there. Then run out of town for a minute or more, over a bridge if you like. Only what you walk from now on counts.
 3. Press **X** to fall. After a moment press **Space**. Click to steer, as when you run.
 4. Drift about. Try to leave the way you came by. Then follow the warm glow back to town and stop beside your friend.
 5. Lead them to your body, slowly enough for a runner. Wait there.
 6. Do it again at night (**T** skips an hour).
+7. Fall once more and press **E**. Read what is said, then **Esc** or **E**. You come up before the old man north of the font, muddy.
+8. Look at him from a few sides, by day and at night. Talk to Tarn on the pier, twice.
+9. **F9**, *The Southern Forest*, then run east and a little north for a minute and a half, to a clearing with a hut. Talk to Hodge, clean, and if you like fall there, press **E** and talk to Hodge muddy.
+10. At night, from Tamarak about 400 m south into the marsh, to the small lights: run at one, stop, run again. Try to hit it.
 
-7. Fall once more and press **E**. Read what is said, then **Esc** or **E**. You come up north of the font, muddy.
-
-*To judge:* is the thread the most beautiful thing there? Can you find your way? Is it too fast to steer, or too slow? Does coming back feel good? Does it stay smooth?
+*To judge:* is the thread the most beautiful thing there? Can you find your way? Is it too fast to steer, or too slow? Does coming back feel good? Would you know him from far off? Does it stay smooth beside him and in the mist?
 
 [How it works](technical-architecture.md#getting-up-as-a-light) · [Checks](playtesting.md#getting-up-as-a-light)
 

@@ -42,7 +42,7 @@ static func read(d) -> Dictionary:
 				e.touched.append(id)
 	if d.get("reminded") is Array:
 		for id in d.reminded:
-			if id is String and DATA.reminders.has(id) and not id in e.reminded:
+			if id is String and (DATA.reminders.has(id) or DATA.remarks.any(func(r): return id==told(r))) and not id in e.reminded:
 				e.reminded.append(id)
 	return e
 
@@ -80,6 +80,24 @@ static func reminder(book,who: String) -> String:
 		return ""
 	book.earth.reminded.append(who)
 	return DATA.reminders[who]
+
+# What somebody says to whoever comes after something of his: with his earth
+# still on them, every time, or once they have touched him, once and not at a
+# first meeting (known).
+static func remark(book,who: String,known: bool) -> String:
+	for r in DATA.remarks:
+		if r.who!=who:
+			continue
+		if r.after=="mud":
+			if book.earth.mud>0:
+				return r.line
+		elif known and not told(r) in book.earth.reminded and STATUES.any(func(s): return s.id in book.earth.touched and (s.broken!="")==(r.after=="broken")):
+			book.earth.reminded.append(told(r))
+			return r.line
+	return ""
+
+static func told(r: Dictionary) -> String:
+	return r.who+"/"+r.after
 
 # In front of his lap.
 static func lap(s: Dictionary) -> Vector2:

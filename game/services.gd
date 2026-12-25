@@ -151,6 +151,7 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = "I teach "+role+"s. Bram teaches everyone in the yard. Varn or Sella can help you choose a path."
 	if id==ARCHER:
 		fill_quiver(book)
+	var known: bool = id in book.visits
 	if id in book.visits:
 		# Guidance they still need is repeated as it stands. Otherwise a
 		# returning traveller hears something new (0.43, voices.gd).
@@ -165,6 +166,10 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	else:
 		book.visits.append(id)
 	var scolding := Moonlight.scolding(book,id,context)
+	if not scolding and message!=Content.hint("mayor_approved"):
+		var remark := Earth.remark(book,id,known)
+		if remark:
+			message = remark
 	if scolding:
 		message = scolding
 	else:

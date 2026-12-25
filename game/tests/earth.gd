@@ -5,6 +5,7 @@
 extends SceneTree
 
 const World = preload("res://world.gd")
+const Residents = preload("res://residents.gd")
 const Motion = preload("res://motion.gd")
 const Book = preload("res://wardrobe.gd")
 const Encounter = preload("res://encounter.gd")
@@ -45,6 +46,7 @@ func run():
 	statues()
 	broken()
 	standing()
+	remarks()
 	saves()
 	shared()
 	data()
@@ -145,6 +147,28 @@ func statues():
 	check(Earth.touch(book,far.at+Vector2(2,0),0)==Earth.WORDS.touched and Earth.touch(book,far.at+Vector2(2,0),0)=="","touched once")
 	check(Earth.nearest(book,far.at+Vector2(300,0)).id==far.id,"the nearest they have touched")
 	check(Earth.nearest(book,Earth.STATUES[0].at).id==far.id,"which may be far off")
+
+# What somebody says to whoever comes to them with his earth on, or after him.
+func remarks():
+	var book := fresh(30)
+	var said := func(who): return Services.greet(book,who,{}).message
+	var line := func(who): return Earth.DATA.remarks.filter(func(r): return r.who==who)[0].line
+	check(said.call("hermit")==Residents.PEOPLE.hermit.hello,"clean, to Hodge")
+	book.earth.mud = 20.0
+	check(said.call("hermit")==line.call("hermit") and said.call("hermit")==line.call("hermit"),"muddy, as often as they come")
+	check(Services.greet(fresh(30),"hermit",{}).message==Residents.PEOPLE.hermit.hello,"somebody else is clean")
+	book.earth.mud = 0.0
+	check(said.call("hermit")!=line.call("hermit"),"and clean again")
+	for row in [["sawyer","cedarhearth"],["quay","pebblewick"]]:
+		said.call(row[0])
+		check(said.call(row[0])!=line.call(row[0]),"nothing about it before: "+row[0])
+		book.earth.touched.append(row[1])
+		if row[0]=="sawyer":
+			check(said.call("quay")!=line.call("quay"),"a broken one is no use to Tarn")
+		check(said.call(row[0])==line.call(row[0]),"then "+row[0]+" says it")
+		check(said.call(row[0])!=line.call(row[0]),"once")
+	var kept := Earth.read(JSON.parse_string(JSON.stringify(book.earth)))
+	check("sawyer/broken" in kept.reminded and "quay/whole" in kept.reminded,"and that is saved")
 
 # Each stands where the rules say, solid, with room before it to come up.
 func standing():

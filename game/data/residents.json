@@ -15,7 +15,7 @@
 		"quay": {
 			"title": "Tarn  ·  Sailmaker",
 			"look": {"body": "human_m", "face": 3, "hair": 21, "beard": 7, "cloth": {"outer": "31475d", "under": "aa8e6c", "third": "3d3b37"}, "hat": ["cap", "7a2f26"]},
-			"hello": "Welcome to {netting}. One pier, three good shirts between us. New, are you? You’ll want to see the mayor, then. Everybody does.",
+			"hello": "Welcome to {netting}. First time ashore? Go and see the old man. Stone fellow, up past the font. Put your hand on him. It matters. Then the mayor.",
 			"topics": {
 				"Where do I find the mayor?": "Ask anybody. They’ll all point somewhere.",
 				"Anywhere worth seeing?": "Ask Ula. She’s just down the shore, she’s purple, and she sells maps. I’ve only heard things. South along the coast there’s a cove with one way in, they say. A woman lives there who’ll tell you there are always others.",
@@ -423,6 +423,15 @@
 			"topics": {
 				"How far to the river?": "Two minutes to {tollboard}. Four more to {fort_rostock}, with the mill on your left as you come off the bridge.",
 				"Is it safe out here?": "By day. The deer will tell you. When every head comes up at once, look where they’re looking."
+			}
+		},
+		"hermit": {
+			"title": "Hodge  ·  Hermit",
+			"look": {"body": "human_m", "face": 4, "hair": 21, "beard": 5, "cloth": {"outer": "5d5443", "under": "8a7a5c", "third": "3b352a"}},
+			"hello": "You’re clean. You walked, then. Most people arrive the other way.",
+			"topics": {
+				"Why do you live here?": "I kept ending up here. In the end I brought a chair.",
+				"Do you look after him?": "I sweep him. He never says thank you. He’s got lovely manners for a stone."
 			}
 		},
 		"collier": {
