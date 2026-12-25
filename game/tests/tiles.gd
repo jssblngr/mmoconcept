@@ -1,6 +1,8 @@
 # A tile made ready while the game goes on (world/tile_maker.gd) is the same as
 # one made in one go, whenever it is hurried, and nothing is left of one that is
 # given up.
+# Without a display everything is made on the main thread (stream.gd, apart), so
+# only a run with one tries the work on other threads, which is what players have.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/tiles.gd
 # With a display the trees, the corn and the caves are held against each other too:
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -a godot --audio-driver Dummy \
@@ -113,7 +115,8 @@ func whole(key: Vector2i) -> Array:
 
 func begin(key: Vector2i) -> Maker:
 	forget(key)
-	ResourceLoader.load_threaded_request(Map.scene_path(key))
+	if stream.apart:
+		ResourceLoader.load_threaded_request(Map.scene_path(key))
 	return Maker.new(stream,key,Map.scene_path(key))
 
 func finished(maker: Maker) -> Array:

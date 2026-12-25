@@ -41,6 +41,10 @@ var roofs := {}
 # The house the viewer is inside of, or in the doorway of (world/pieces/
 # walk_in.gd), if it is one that hides the street.
 var house: Node3D
+# Whether tiles are read and made ready on other threads. Without a screen they
+# aren't: Godot's stand-in for the renderer breaks when two threads make meshes
+# at once. The real one doesn't.
+var apart := DisplayServer.get_name()!="headless"
 var _clock := 0.0
 
 func _ready():
@@ -56,6 +60,13 @@ func focus() -> Vector2:
 	if coast.net and coast.net.get("prediction"):
 		p += coast.net.prediction.offset
 	return p
+
+# Who is in a house, and has it opened for them: not a light going by.
+func steps_in() -> Vector2:
+	return Vector2(-1e5,0) if away() else focus()
+
+func away() -> bool:
+	return coast.get("drift")!=null and coast.drift.out()
 
 func focus_storey() -> int:
 	return coast.motion.storey
@@ -101,6 +112,10 @@ func update(p: Vector2,quick:=false):
 	# What lies beyond a seam close by must be there before it is crossed (0.49).
 	var places: Array = [p]+map.beyond_seams(p,SOON)
 	var must: Array = map.beyond_seams(p,SEAM)
+	# Where the body lies, so that all is there when they come back to it.
+	if away():
+		places.append(coast.drift.light.home)
+		must.append(coast.drift.light.home)
 	var span := ceili((LOAD+far)/Map.TILE)
 	for there in places:
 		var here := Map.key_at(there)
@@ -138,12 +153,13 @@ func update(p: Vector2,quick:=false):
 			continue
 		var path := Map.scene_path(key)
 		if d<MUST:
-			place(key,ResourceLoader.load_threaded_get(path) if asked.erase(key) else load(path))
+			place(key,ResourceLoader.load_threaded_get(path) if asked.erase(key) and apart else load(path))
 			continue
 		if not asked.has(key):
 			if quick:
 				continue
-			ResourceLoader.load_threaded_request(path)
+			if apart:
+				ResourceLoader.load_threaded_request(path)
 			asked[key] = path
 		if d<near:
 			near = d
@@ -183,8 +199,9 @@ func _exit_tree():
 	if maker:
 		maker.drop()
 		maker = null
-	for key in asked:
-		ResourceLoader.load_threaded_get(asked[key])
+	if apart:
+		for key in asked:
+			ResourceLoader.load_threaded_get(asked[key])
 	asked.clear()
 
 func place(key: Vector2i,scene):

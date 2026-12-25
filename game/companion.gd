@@ -2,6 +2,8 @@ extends "res://traveler.gd"
 
 var state = preload("res://player.gd").new()
 var point: Vector2
+const Mud = preload("res://mud.gd")
+var mud := 0.0
 var samples := []
 var cursor := 0.0
 var name_tag := ""
@@ -100,6 +102,9 @@ func animate(coast,dt):
 		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "")
 	if row.size()>=37:
 		moonlit(row[36])
+	if row.size()>39:
+		mud = Mud.fade(mud,row[39],dt)
+		Mud.advance(self,mud)
 	if row.size()>=33:
 		show_bow(row[29])
 		bow_drawn = row[30]

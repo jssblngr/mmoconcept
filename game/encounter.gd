@@ -361,7 +361,7 @@ func _init(map_motion: Motion = Motion.new(),build_habitat:=true):
 			creature.mix = mix
 			choose_form(creature)
 			creature.health = creature.definition.health
-			creature.cooldown = creature.definition.wake_delay
+			creature.cooldown = creature.definition.get("wake_delay",0.0)
 			if kind.habit=="skittish":
 				creature.clock = den.at.x*2.7+i
 			roster.places[creature.id] = creature.place
@@ -1422,6 +1422,8 @@ static func in_hearing(cry: Array,p: Vector2) -> bool:
 # Creatures well beyond a traveller's hand are harder to hit (0.48).
 func miss_chance(target: Creature) -> float:
 	var kind := target.definition
+	if kind.get("elusive",0.0)>0:
+		return 1-Training.finds(player.hand,kind.elusive)
 	var miss := player.miss
 	if kind.has("evade") and target.cooldown>kind.bite_interval-1.1:
 		miss += kind.evade/(1.0+player.precision)
@@ -1466,10 +1468,19 @@ func fell(target: Creature):
 # often as a swing goes wide of one. Returns the whole blows it has made up:
 # only those take Health, and only those count toward what a kill teaches.
 const BLUNTED := .25         # below this it barely marks what it hits
+
+# Whether an arrow goes by something elusive, for whoever watches no more than
+# any arrow that finds nothing. It only makes the thing run.
+func dodges(target: Creature) -> bool:
+	if target.definition.get("elusive",0.0)<=0 or rng.randf()>=miss_chance(target):
+		return false
+	target.fright = FRIGHT
+	return true
+
 func pierce(target: Creature,force: float,who:="",tick:=0) -> int:
 	var wide := Training.wide(player.hand,target.definition.lesson)
 	var dealt := 0
-	if wide>0 and rng.randf()<wide:
+	if wide>0 and target.definition.get("elusive",0.0)<=0 and rng.randf()<wide:
 		log_event("Your arrow glances off the %s." % target.definition.name)
 	else:
 		target.pierced += force*(2 if rng_double(target) else 1)

@@ -1343,6 +1343,27 @@ The last row is there to stay lost: the gloam hounds are for later. Two den mark
 
 **Needs the Mac.** Whether the first ranks still feel worth having, whether the farther dens feel like a next step, and whether helping a friend is fun.
 
+## Getting up as a light
+
+**Linux, Godot 4.7.2, isolated saves.** Two new suites, 0 failures:
+
+| Suite | Checks |
+| --- | --- |
+| `tests/wisp.gd` | Three times a runner, and no faster for a client that sends more; over what stops a runner; 100 s of wild steering that never leaves known ground, the end of a lane and a corner; what the owner is sent and what others are; seventeen things it may not do; hearing; the depth of a fall at seven times; raised while far away; signing out and in; spoilt saves; prediction against the server, edges and all; down and up the hive; the way over the lagoon (below); ten lights among ten travellers. Then solo play with the friend, from X to standing again. |
+| `sh tools/wisp.sh` | A server and two real clients. One falls 300 m off and drifts into town in 15 s, corrected by nothing, or now and then by the one step that a late packet costs a walker as well. The other sees a light without a name, speaks to it and is heard, and is told nothing of what it says or shares. He raises her while she is in town. |
+
+**Measured.** One of ten travellers together is sent 1,153 bytes; with ten lights among them 1,194. One of those lights is sent 1,255. A light costs the server about 10 to 60 microseconds a step (timings vary that much from run to run), and nothing when there is none.
+
+**Also run after it, 0 failures:** route, combat, traveler, hunt, replay, settlement, respawn, care, raising, training, teachers, content, wire, weather, needs, ember, bar, leaks, chunking, tiles, accounts, sharing, select, departure, night, mayors_house, tavern, lighthouse, voyage, balance, group, walks, `life.sh`, `shared.sh`, `ember.sh` and `online.sh`. `online.sh` failed once at "Sella greets", at eight in the evening of the world, [as it may](#mending-after-the-fight), and passed at ten. `tests/hands.gd` fails "one datagram" as on `main`, and its time per tick by chance on both. Two checks changed with the rule: `raising.gd` now waits four hours for the deepest fall, and reads the depth across a restart.
+
+**Hidden places, with spoilers.** A square is 32 m wide. Two of them reached from the shore over the water to the islet's beach, and three from the top of the southern cliff down into the cove. So both places are shut to a light whose owner has never stood in them. Checked for the islet from four places, the tips of the shore and half way over the rocks among them, by day and with the way open, and for the cove from the cliff: never there, nobody and nothing of it told, and never stuck. Whoever has been there drifts back at noon. **How they were found:** for every resident outside Pebblewick, each square near them was searched for ground more than 160 m away on foot. The two fords, the low-tide islet, the crack and the decks of the hive share nothing that isn't seen on foot from the same spot.
+
+**The way to help.** Along a road with three corners the glow leads back the way they came and gets whoever follows it to town. The nearer of two is the brighter, one never visited has none. For somebody who has been everywhere, five ways are worked out in 36 seconds, 0.14 ms a tick, the nearest first.
+
+**On top of 0.67.0:** all of the above again, balance and group included, with lagoon, moonstone, moonlight, folk, water, ways, satchel, system, display and `moon.sh`.
+
+**Looked at in renders** (`tests/wisp_views.gd`): the thread, the edge of the mist, a town from both sides and coming home, by night and by day. **Not measured:** what the mist costs a Mac to draw, and how any of it feels.
+
 ## 0.68.1 · Only sand
 
 **Change.** The two old stones on the lagoon's shore are gone: three markers in tile 7_31, their drawing in `lagoon_view.gd`, and Ula's line. One tile baked anew, tile check `b135a052c048`.
@@ -1421,7 +1442,36 @@ It never lit the ground, because it is laid over the picture. What was too brigh
 
 **Joined to `main` on top of 0.63.0 and the bar,** with [where you have walked](#a-wisps-speed-and-where-you-have-walked): 28 runs of the way and the pool, then 13 with the walks as well, 0 failures on Linux.
 
-**`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. *From reading Godot's code by memory: the renderers that draw do allow it.*
+**`moon.sh` may fail with "unimplemented base type" or "wrong RID"** although every line says Pass. It did so twice out of three times. Since 0.63 the ground's meshes are made on another core, and Godot's renderer for `--headless` doesn't allow two threads to make meshes at once. It concerns clients without a screen, which only tests are. The server builds no stream of tiles (`coast.gd`, `serving`), and its log was clean. The renderers that draw do allow it. [Mended since](#without-a-screen-one-thread).
+
+## 0.71 · The wisp, whole
+
+**Linux, Godot 4.7.2, isolated saves,** on top of 0.70.0: 75 suites, and life, shared, wisp, ember, moon, online and coach with real servers and clients. 0 failures, except: `hands` says "one datagram" as on `main`, and `shared.sh` stopped once with the renderer's own complaint about meshes and passed when run again. `tests/fishing.gd`, which takes a quarter of an hour, was last run on 0.68.1. `tests/west.gd` still expects the old map and fails on `main` in the same way (1,684 on 0.68.1, and one more for each of the 14 new dens). A Healer out of Spirit who raises with their own Health calls a light back like any other raise. Somebody's own moonlight goes out when they fall, none of it is on the body or on the light, and the cold goes on passing meanwhile. The pool's light stays with the body, and a light is told nothing of the pool. The shrines were looked at in renders at play zoom, by day, at dusk, at night, in deep snow and blurred.
+
+**Not tried:** a Mac, people, the sound of the hum. **Not measured:** what a shrine costs a Mac to draw. It has about 22,000 triangles, the broken one 18,000, and is two draws.
+
+![Mud close up, under the light of mending, and from play zoom](art/wisp/mud.jpg)
+
+Barrow has no light of his own, and a light sees him lying there if he is near and on ground it knows.
+
+## Wisps that cannot be caught
+
+`tests/elusive.gd`, 0 failures: how often a blade and an arrow find one, that nothing but a wisp is `elusive`, that a missed arrow flies on, that none bites or is faster than a runner, where the dens are, which hum, and three Fighters hunting one den for a minute (`-- hunt=1050 ranks=500` for longer).
+
+| Evenly spread ranks | Swings that hit before | now |
+| ---: | ---: | ---: |
+| 0 | 92% | 0.8% |
+| 100 | 96% | 6.1% |
+| 500 | 99% | 14.5% |
+| 1,000 | 99% | 16.0% |
+
+**Measured with stand-ins, so only roughly:** one of three chases and two cut it off. Over 17 minutes, half a night, they put out 3 at 100 ranks, none at 500 (they never got within reach) and 2 at 1,000. So it is luck and legwork more than ranks. At 4% that makes less than one wisplight in a night. Real players may be cleverer. The hunt paid the 100-rank Fighters 44 to 88 each and the others nothing, for whom a wisp has nothing left to teach.
+
+The full round passed, and wisp, ember, life, the sound trace and the views with a display. `tests/cost.gd` stops at an old mistake of its own (it adds a dictionary to a list). **Guessed:** the curve, the drop and the number of lights. **Not tried on a Mac,** and nobody has listened to the hum.
+
+## Going to ground
+
+`tests/earth.gd`, in place of `departure.gd`, 0 failures: the price at five sizes of traveller, up to forty times; the star that goes out; what is said before; ten hours of play for somebody who learns nothing, and none for standing about; the debt before the lesson; touching a shrine, the nearest one, the default; spoilt and old saves; the server's asking and doing, from the body and from a light far off; mud for all to see, for not a byte; a raise that costs nothing; and solo play from E to standing up. hunt, life, ember, care and shared expected one press and the font, and were changed with the rule. The full round passed afterwards, on top of 0.67. **Guessed:** every number. **Not tried on a Mac.** Where the five shrines stand, that each is solid with room to come up before it, and what Hodge, Hob and Tarn say to whom were added with the shrines. The broken shrine and the reminders in town came after and are in the same suite; earth, content, wire, needs, folk, ember, teachers and mayor passed with them, the full round was not run again.
 
 ### Pip’s lesson, and a light of their own
 
@@ -1685,7 +1735,7 @@ To take pictures: `tests/lighthouse_views.gd`, `tests/needs_views.gd` and `tests
 
 **Run again on the merged 0.59.1, 0 failures:** stride, all of the suites named above, 0.59's weather, `tools/life.sh`, `tools/shared.sh`, `tools/online.sh` and `tools/snow.sh`. `tests/hands.gd` was not run again. When spring buds and the lake rescue reached `main` the same day, they were merged too, and these ran once more, 0 failures: stride, the seven gameplay suites, system, atlas, archery, voyage, care, chunking, wire, select, accounts, sharing, weather, satchel, content, landmarks, delivery, shared, smooth and all four `tools/` runs.
 
-**`tools/shared.sh` can fail on a message that isn't the game's.** Over a poor link every check passed in all 5 runs, but 2 of them exited 1, on “1 RID allocations of type … DummyMesh” (or DummyTexture) “were leaked at exit”. The 0.59 on `main` did not show it in 4 runs. The cause is in Godot's stand-in renderer for `--headless`: making meshes and textures while a tile loads in the background loses a few. A small script doing only that, on the 0.59 from `main`, lost some in 5 of 5 runs, and in 0 of 5 with nothing loading in the background. A run that fails on that line alone, with every check passed, can be run again.
+**`tools/shared.sh` can fail on a message that isn't the game's.** Over a poor link every check passed in all 5 runs, but 2 of them exited 1, on “1 RID allocations of type … DummyMesh” (or DummyTexture) “were leaked at exit”. The 0.59 on `main` did not show it in 4 runs. The cause is in Godot's stand-in renderer for `--headless`: making meshes and textures while a tile loads in the background loses a few. A small script doing only that, on the 0.59 from `main`, lost some in 5 of 5 runs, and in 0 of 5 with nothing loading in the background. [Mended since](#without-a-screen-one-thread), so a run that fails now has a reason.
 
 **Load matters.** `shared.sh`, `online.sh` and `smooth.gd` each failed at least once here when other suites ran beside them, on the untouched copy too. Run one at a time, they pass.
 
@@ -1717,7 +1767,7 @@ All of that was run again after 0.58.1 was merged in.
 
 **The warning and its price, later still.** `tests/weather.gd` now plays a whole winter by the northern lakes and checks each thaw second by second: groans 250 s before, cracks 75 s before, never without a thaw after. It walks ashore from the first groan (147 m, bare ice and 40 cm of snow), runs from the cracks, stays on the ice, stays on an island, and checks what each costs. The same through a server's own world. `audio/trace.gd` hears the groans, cracks and the end; `-- ice` runs only that part. Two faults found this way: a bank under 20 cm of snow or more could be too slippery to leave the lake by, and a rescue could choose a shore that was still ice. 0 failures in `weather`, the seven gameplay suites, chunking, landmarks, accounts, sharing, wire, ways, lagoon, hive, water, night, voyage, leaks, system, blows, moonstone, outlook, wild, creatures and respawn, and in `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` and `sh tools/snow.sh`. The replay plays out as before. Run again after 0.59.1 and 0.59.2 were merged in, with their own `stride`, `indoors`, `roofs` and `thunder`. The panel and the ice were seen in a real render. Nobody has heard the new sounds.
 
-**Seen twice.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, and later `Initializing already initialized RID`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer.
+**Seen twice.** `sh tools/snow.sh` ended in an error though every check passed: `Parameter "t" is null`, and later `Initializing already initialized RID`, from the stand-in renderer that Godot uses without a screen, as a tile's ground was loaded. That code is unchanged, and the game with a screen doesn't use that renderer. [Mended since](#without-a-screen-one-thread).
 
 **Failing as on `main`, with the same lines:** `relief` (18), `walls` (5), `west` (1,682) and `expedition` (9). They describe retired maps.
 
@@ -2105,6 +2155,28 @@ A run varies: 0.61 took 156 ms at the hive's mouth another time, and 88 at the f
 
 **Still for the Mac:** the longest frame while running, the first time each new material is drawn, whether anything appears late, and whether the background setting is felt in heat and battery.
 
+### Without a screen, one thread
+
+**Change, on top of 0.70.0.** With `--headless`, clients read files and make tiles ready on the main thread: `stream.gd`, `tile_maker.gd` and `farland.gd`, where `apart` is false, as `neighbors.gd` does for residents. `hollow.gd` already did nothing there. With a screen nothing is different. The version stays, and neither host nor players have anything to do.
+
+**Why.** Godot's stand-in for the renderer, which it uses without a screen, breaks when two threads make meshes at once. Headless suites and shared scripts stopped now and then on `Parameter "m" is null`, `Attempting to initialize the wrong RID`, `unimplemented base type encountered in renderer scene cull` or meshes “leaked at exit”, with every check passed. **Such an error is now a reason to look, no longer to run it again.**
+
+**Linux, Godot 4.7.2, 25 December.** Runs with engine errors:
+
+| | `main` | With the change |
+| --- | --- | --- |
+| A small script, not kept: past new tiles at 24 m/s while the main thread makes 40 meshes a frame. 0.69.0 and 0.70.0 | 10 of 22 | 0 of 22 |
+| `sh tools/shared.sh`, up to three at a time on four cores. 0.69.0 | 1 of 6 | 0 of 10 |
+| The same. 0.70.0 | 0 of 5 | 0 of 10 |
+
+`shared.sh` met the error less often here than when it was first counted (two in five), so the first row says more than the other two.
+
+**0 failures and no renderer errors with the change, on 0.70.0:** tiles, walks, roofs, workshop, chunking, leaks, smooth, crowd, carriage, coach, lighthouse, the seven core suites, `life.sh`, `coach.sh`, `online.sh`, and `moon.sh` and `snow.sh` twice each. `relief` fails the same 18 checks as on `main`.
+
+**With a screen** (Xvfb, OpenGL), `main` and the change side by side: `tests/tiles.gd` passes on both. Past 28 tiles the work comes in the same order and takes 0.10 to 0.15 ms a frame in the mean on both. The longest frame is the ground of the first new tile, 24 to 72 ms, and varies as much with nothing changed: over 32 ms in 7 of 14 runs before, 7 of 14 with only comments added, 4 of 14 after.
+
+**What headless runs no longer try:** making tiles on other threads, which is what players have. After a change to `tile_maker.gd` or `stream.gd`, run `tests/tiles.gd` with a display too. The command is at the top of the file.
+
 ## 0.61 · Graphics settings
 
 **Change.** System has a Graphics page, and tiles are set down in smaller steps. Protocol 55, archive 16 and the tile check are unchanged. [Status](project-status.md#061--graphics-settings--24-december) · [How it works](technical-architecture.md#061--the-window-and-the-level-of-detail).
@@ -2460,5 +2532,5 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 
 **Fail on `main` too, and were left alone:** `walls`, `expedition`, `places`, `relief`, `west` and one check in `hands`. `cost` prints errors there as well.
 
-**Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles are still made on others, as since 0.63, so it can turn up again: `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Run it again when it stops without a FAIL line. Neither players nor the server are affected: a server draws nothing.
+**Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles were still made on others, so `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Since then tiles are made on the main thread there too, and [it no longer turns up](#without-a-screen-one-thread). Neither players nor the server were affected: a server draws nothing.
 

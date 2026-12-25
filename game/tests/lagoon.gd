@@ -4,7 +4,8 @@
 # somebody half way, home by day from the islet, two old stones that do nothing,
 # clouds, creatures, forged messages, signing out on the rocks, what is sent and
 # what is drawn. Every step is steered. And on a night without a moon, somebody who
-# has a light of their own, and whom they lead.
+# has a light of their own, and whom they lead. Whoever falls out there lies where
+# a Healer can get to them, and gets up as a light like anywhere else.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/lagoon.gd
 extends SceneTree
 
@@ -63,6 +64,8 @@ func run_all():
 	not_theirs()
 	delayed()
 	greeted()
+	fallen()
+	adrift()
 	costs()
 	await solo()
 	print("Lagoon failures ",failures)
@@ -353,7 +356,7 @@ func alone_by_it():
 	gone("Holt")
 	var g = lit("Ives",beach)
 	var client = client_of(g)
-	Prediction.new().light(client.motion,told(g)[1],"Ives")
+	Prediction.new().shine(client.motion,told(g)[1],"Ives")
 	check(client.motion.lit==8.0 and g.fight.motion.lit==8.0,"their own game knows how far (%s)" % client.motion.lit)
 	check(walk(g,[islet],client,load("res://prediction.gd").new())==0.0,"but somebody with a light of their own does, and foresees every step (at %s)" % g.fight.motion.point)
 	check(not open(),"and there is still no way for anybody else")
@@ -568,6 +571,157 @@ func greeted():
 	check(act(b,"meet","tidekeeper").message==Residents.PEOPLE.tidekeeper.hello,"a stranger hears who she is first")
 	gone("Willow")
 
+func down(g):
+	g.fight.player.health = 0
+	g.fight.player.blow = 9.0
+	g.fight.player.lain = 2
+	g.halt()
+
+func healer(who: String,to: Vector2,ranks:=0,on:=false):
+	var g = lit(who,to,ranks,on) if on else join(who,to)
+	g.book.profession = "Healer"
+	g.book.show_stone(true)
+	g.book.apply_training()
+	g.fight.player.health = g.fight.player.vitality
+	g.fight.player.spirit = g.fight.player.spirit_max
+	return g
+
+# A Healer walks up to where they lie and presses into them until they rise.
+func raise_(h,g) -> bool:
+	for i in 60*30:
+		var to: Vector2 = h.fight.motion.point.direction_to(g.fight.motion.point)
+		w.steer(h,h.sequence+1,to,true)
+		w.step()
+		if g.fight.player.health>0:
+			return true
+	return false
+
+# Somebody falls out on the rocks. They lie there as long as there are rocks, and
+# whoever gets there can raise them. After that the water brings them to the shore.
+func fallen():
+	var m = w.habitat.motion
+	var out: Vector2 = way.a.lerp(way.b,.6)
+	# Under a moon.
+	at(23.0,14.0)
+	var g = join("Yarrow",out)
+	var h = healer("Zinnia",beach)
+	down(g)
+	for i in 60*10:
+		w.step()
+	check(g.fight.motion.point==out and raise_(h,g),"under a moon they lie on the rocks, and a Healer walks out to them (at %s)" % g.fight.motion.point)
+	# It sets.
+	down(g)
+	put(g,out)
+	put(h,beach)
+	at(12.0,14.0)
+	for i in 60*30:
+		w.step()
+	var lies: Vector2 = g.fight.motion.point
+	check(m.clear_spot(lies) and lies.distance_to(way.a)<5 and g.fight.player.health<=0,"when it has set they are brought to the shore, on dry ground (%s)" % lies)
+	for i in 60*5:
+		w.step()
+	check(g.fight.motion.point==lies,"and no further")
+	check(raise_(h,g),"where a Healer raises them by day")
+	put(h,beach+Vector2(6,-4))
+	check(walk(g,[beach+Vector2(-3,-2)])==0.0,"and they walk away")
+	gone("Yarrow")
+	gone("Zinnia")
+	# On a night without one: whoever carried the light falls, and it goes out.
+	at(23.0,0.0)
+	var a = lit("Alder",out)
+	h = healer("Briony",way.a.lerp(way.b,.55))
+	w.step()
+	down(a)
+	for i in 3:
+		w.step()
+	check(not a.book.moon.on and m.map.bearers.is_empty(),"whoever falls carries no light")
+	check(raise_(h,a) and a.fight.motion.point.distance_to(way.a)<5,"a Healer who was with them follows them in and raises them (at %s, from %s)" % [a.fight.motion.point,h.fight.motion.point])
+	check(walk(a,[beach+Vector2(2,0)])==0.0 and walk(h,[beach])==0.0,"and both come home")
+	put(a,out)
+	down(a)
+	for i in 60*30:
+		w.step()
+	check(raise_(h,a),"or on the shore, if they weren’t there")
+	gone("Alder")
+	gone("Briony")
+	# Somebody they led falls: they lie in the light, for as long as it stays.
+	h = healer("Clover",way.a.lerp(way.b,.5),10,true)
+	g = join("Dill",out)
+	w.step()
+	down(g)
+	for i in 60*8:
+		w.step()
+	check(g.fight.motion.point==out and h.book.moon.on,"in somebody’s light they lie where they fell")
+	check(raise_(h,g),"where whoever carries it can raise them")
+	down(g)
+	put(g,out)
+	walk(h,[beach+Vector2(0,-8)])
+	h.halt()
+	for i in 60*30:
+		w.step()
+	check(m.clear_spot(g.fight.motion.point),"and come ashore once it has gone (%s)" % g.fight.motion.point)
+	gone("Clover")
+	gone("Dill")
+	# On the islet and on the shore nobody is moved.
+	at(12.0,14.0)
+	for p: Vector2 in [islet,islet+Vector2(0,2),beach,shore[0]]:
+		g = join("Elm",p)
+		p = g.fight.motion.point
+		down(g)
+		for i in 60*4:
+			w.step()
+		check(g.fight.motion.point==p,"nobody is moved who lies on land (%s)" % p)
+		gone("Elm")
+
+# And gets up as a light while the way is gone: from the body, wherever the water
+# has it, told nothing of the rocks or of anybody's light, and home by the font.
+func adrift():
+	at(23.0,0.0)
+	var out: Vector2 = way.a.lerp(way.b,.6)
+	var a = lit("Fennel",beach)
+	check(walk(a,[out])==0.0,"out on the rocks on foot")
+	var b = lit("Gorse",way.a.lerp(way.b,.5))
+	w.step()
+	down(a)
+	w.step()
+	act(a,"wisp","","on")
+	check(a.light!=null,"they get up as a light out there")
+	var frame: Array = told(a)
+	check(not frame[6] and frame[1].has("Gorse") and frame[1].Gorse[36].is_empty(),"and see somebody near, and nothing of their moonlight (%s)" % [frame[1].Gorse[36] if frame[1].has("Gorse") else "nobody"])
+	var client = client_of(a)
+	var known := reckon(func(): Prediction.new().shine(client.motion,frame[1],"Fennel"),[])
+	check(known.is_empty(),"nor does their own game light the water by it")
+	check(told(b)[1].has("Fennel") or a.light.at_home(),"while the body lies there for the other one")
+	act(b,"light","","off")
+	w.steer(a,a.sequence+1,Vector2.DOWN,true)
+	for i in 60*30:
+		w.steer(a,a.sequence+1,a.light.point.direction_to(a.light.home),a.light.point.distance_to(a.light.home)>1)
+		w.step()
+		if i%20==0:
+			check(a.light.home==a.fight.motion.point,"the light knows where its body is")
+			if a.light.home!=a.fight.motion.point:
+				break
+	check(w.habitat.motion.clear_spot(a.light.home) and told(a)[14].own[0].distance_to(a.fight.motion.point)<.01,"on the shore, in the end (%s)" % a.light.home)
+	check(a.light.at_home(),"with the light beside it (%.1f m)" % a.light.point.distance_to(a.light.home))
+	act(a,"wisp","","off")
+	check(a.light==null and a.fight.player.health<=0,"they lie down in it again")
+	act(a,"wisp","","on")
+	act(a,"ground")
+	act(a,"return")
+	w.step()
+	check(a.light==null and w.adrift.is_empty() and a.fight.player.health>0 and a.fight.motion.point.distance_to(beach)>500,"and go to ground from there as from anywhere (%s)" % a.fight.motion.point)
+	# From the middle of the water too, before it has brought them in.
+	put(a,out)
+	down(a)
+	w.step()
+	act(a,"wisp","","on")
+	act(a,"ground")
+	act(a,"return")
+	w.step()
+	check(a.light==null and a.fight.player.health>0 and a.fight.motion.point.distance_to(beach)>500,"from out on the water as well (%s)" % a.fight.motion.point)
+	gone("Fennel")
+	gone("Gorse")
+
 # Nobody with a light costs nothing.
 func costs():
 	at(23.0,0.0)
@@ -674,6 +828,41 @@ func solo():
 	scene.hero.moonlit([])
 	draw_.call(4.0)
 	check(not view.rocks.visible,"solo: and are gone with it")
+	# Falling out there, as in play.
+	scene.book.voyage = {}
+	scene.disembark()
+	scene.fight.invincible = true
+	var tick := func(seconds: float):
+		for i in int(seconds*60):
+			scene._physics_process(DT)
+	var out: Vector2 = way.a.lerp(way.b,.4)
+	scene.clock.hour = 23.0
+	scene.clock.moon = 14.0
+	scene.motion.point = out
+	tick.call(1.0)
+	key(scene,KEY_X)
+	tick.call(6.0)
+	check(scene.fight.player.health<=0 and scene.motion.point.distance_to(out)<.2 and view.visible and view.rocks.visible,"solo: under a moon one lies on the rocks (%s)" % scene.motion.point)
+	key(scene,KEY_SPACE)
+	tick.call(1.0)
+	check(scene.drift.out() and not view.visible,"solo: a light sees nothing of them")
+	scene.clock.hour = 12.0
+	scene.tide()
+	tick.call(25.0)
+	var lies: Vector2 = scene.drift.own.home
+	check(scene.motion.clear_spot(lies) and lies.distance_to(way.a)<5,"solo: and the body is brought ashore (%s)" % lies)
+	check(scene.drift.out() and scene.motion.point.distance_to(out)<1,"solo: while the light stays where it is (%s)" % scene.motion.point)
+	scene.interact()
+	tick.call(.7)
+	scene.interact()
+	tick.call(.5)
+	check(scene.fight.player.health>0 and not scene.drift.out() and scene.motion.point.distance_to(beach)>500 and view.visible,"solo: to ground from there as from anywhere (%s)" % scene.motion.point)
 	scene.queue_free()
 	await process_frame
 	scene = null
+
+func key(scene,code: int):
+	var e := InputEventKey.new()
+	e.keycode = code
+	e.pressed = true
+	scene._unhandled_input(e)

@@ -8,6 +8,7 @@ const Voices = preload("res://voices.gd")
 const Fishing = preload("res://making/fishing.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
+const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
 const ROD_TOPIC := "May I borrow a rod?"
 const Archery = preload("res://archery.gd")
@@ -27,36 +28,49 @@ const ASK_MAP := "Did you say something about a map?"
 static func glints(count: int) -> String:
 	return "1 glint" if count==1 else "%d glints" % count
 
-# Choosing to return to the font. Solo play and the server both come here;
-# a Healer's raise does not. Departing adds hidden debt (wardrobe.gd owe()).
+# Going to ground. Solo play and the server both come here; a Healer's raise
+# does not. What it costs is hidden, and told in words beforehand (earth.gd).
 static func depart(book):
 	var fight = book.fight
 	var motion = fight.motion
+	var day: float = motion.weather.day if motion.weather else 0.0
 	if motion.weather:
-		motion.weather.new_stars.light(motion.weather.day)
+		motion.weather.new_stars.light(day)
 	# And a Healer's ember goes dark (coal.gd).
 	var gone := Coal.put_out(book)
-	# The font nearest to where they fell (0.48), not always the first.
+	var from := Earth.nearest(book,motion.point)
 	motion.storey = 0
-	motion.point = motion.return_point(motion.point)
 	motion.crossed = false
+	motion.point = motion.resume(Earth.lap(from))
 	var prior = fight.player
 	fight.player = Encounter.Player.new()
 	fight.player.spirit = prior.spirit
 	fight.player.quiet = prior.quiet
+	fight.player.facing = from.at.direction_to(motion.point)
 	fight.care.release()
 	if fight.archery:
 		fight.archery.lower()
 	book.bind(fight)
 	fight.player.balance = fight.player.capacity
-	fight.player.health = 25
+	fight.player.health = Earth.DATA.health
 	fight.engaged = null
 	motion.velocity = Vector2.ZERO
-	fight.log_event("The font calls you home.")
+	book.earth.mud = Earth.DATA.mud
+	fight.log_event(Earth.WORDS.up)
 	if gone:
 		fight.log_event(gone)
-	if book.owe()>0:
-		fight.log_event(Wardrobe.Training.DEPARTURE.on_depart)
+	if Earth.owe(book,day)>0:
+		fight.log_event(Earth.WORDS.owed)
+
+# Once a second for whoever is on their feet: his statue under their hand, and
+# what they owe him wearing off. True when it is worth saving.
+static func grounded(book,seconds: float,busy: bool) -> bool:
+	if book.fight.player.health<=0:
+		return false
+	var line := Earth.touch(book,book.fight.motion.point,book.fight.motion.storey)
+	if line:
+		book.fight.log_event(line)
+	return Earth.wear(book,seconds,busy) or line!=""
 
 # A lake and whoever is out on it, once a second: what its ice says before it
 # goes, and when it does, the shore (motion.gd). Busy is in the middle of a fight,
@@ -138,6 +152,7 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = "I teach "+role+"s. Bram teaches everyone in the yard. Varn or Sella can help you choose a path."
 	if id==ARCHER:
 		fill_quiver(book)
+	var known: bool = id in book.visits
 	if id in book.visits:
 		# Guidance they still need is repeated as it stands. Otherwise a
 		# returning traveller hears something new (0.43, voices.gd).
@@ -155,8 +170,16 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	else:
 		book.visits.append(id)
 	var scolding := Moonlight.scolding(book,id,context)
+	if not scolding and message!=Content.hint("mayor_approved"):
+		var remark := Earth.remark(book,id,known)
+		if remark:
+			message = remark
 	if scolding:
 		message = scolding
+	else:
+		var reminded := Earth.reminder(book,id)
+		if reminded:
+			message = reminded+" "+message
 	var more := dearer(id,context)
 	if more>0:
 		message = Haul.PLAN.fort.dearer[0 if more==1 else 1]

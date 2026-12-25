@@ -331,6 +331,16 @@ def populate_world(builders, land):
     prop("res://props/buildings/shrine_gazebo.tscn", 1451.0, 3944.0, -30, 1.45, "MoonstoneShrine")
     marker("resident", 1448.0, 3941.5, "Ena",   0, {"resident": "spring"})
     marker("resident", 1454.5, 3942.0, "Tovin", 0, {"resident": "hospice"})
+
+    # Hodge, who sweeps the one in the wood.
+    prop("res://props/buildings/cabin_log.tscn", 2662.5, 1709.5, 30, 1.35, "HodgesHut")
+    prop("res://props/village/stool.tscn", 2655.6, 1698.4, 40, 1.2, "HodgesChair")
+    marker("resident", 2654.6, 1696.4, "Hodge", 0, {"resident": "hermit"})
+    # The Earth's shrines (tools/earth_shrine.py). The game knows where they are
+    # from data/earth.json: move one there too.
+    for e, n, name in [(1452, 3985, "EarthsShrinePebblewick"), (2650, 1700, "EarthsShrineWood"), (4597, 3865, "EarthsShrineToll"),
+                       (4341, 1790, "EarthsShrineTamarak"), (3830, 6700, "EarthsShrineCedarhearth")]:
+        prop("res://props/shrine/%s.tscn" % ("broken" if "Cedar" in name else "whole"), e, n, 25, 1.0, name, y=land.elevation(e, n)-.08)
     marker("resident", 1451.5, 3949.5, "Maud",  0, {"resident": "bonesetter"})
 
     # Two planted crescents frame the Font, leaving the cardinal paths

@@ -21,3 +21,9 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 65.5
 creature = "grouse"
 variant = "meadow_grouse"
 count = 4
+
+[node name="Lights29_8" type="Node3D" parent="Markers" unique_id=1069797759 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 120.50, 18.81, -160.50)
+creature = "wisp"
+variant = "far_wisp"
+count = 2

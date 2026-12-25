@@ -4,6 +4,18 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.71 · A light in the mist · 25 December 2026
+
+![Four shrines of an old man in stone, with a tree growing from his back](art/wisp/places.jpg)
+
+- **When you fall, you needn't lie there.** Press **Space** and drift up as a small light. You go fast, over water and walls, but only where you have walked before. A blue thread leads back to your body, and a warm glow to the settlements you know. Find somebody, and lead them to you.
+- **To everybody else you are a light without a name.** You can't speak. If you see a small light that behaves as if it wants something, it may.
+- **Or go to ground.** Press **E** and the Earth takes you back, and gives you up again at one of his shrines. He wants something for it, and more if you ask often. You'll be muddy.
+- **Find his shrines and put your hand on them.** An old man in stone, with a tree growing from his back. You come up at the nearest one you've touched.
+- **Tarn, Hodge and others** have something to say about him.
+- **The lights in the marsh** don't touch you any more. Try and touch one.
+- **Host and players update together.** Travelers are kept. Where you have walked is remembered from 0.64 on. Once 0.71 has saved a traveler, older versions can’t open them.
+
 ## 0.70 · Barrow drives the coach · 25 December 2026
 
 ![Barrow on the road, in the evening at the fort, and lying where he fell](art/frontier/barrow.jpg)

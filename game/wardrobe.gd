@@ -4,6 +4,7 @@ const Content = preload("res://content.gd")
 const Guise = preload("res://guise.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
+const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
 # Items, starting clothes, shop stock, selling prices and the first wage live
 # in data/items.json.
@@ -415,7 +416,7 @@ var materials := {}
 var starts := {}
 var reserve := 0
 var exhausted := ""
-# Hidden experience owed after choosing to depart instead of waiting for a
+# Hidden experience owed after choosing to go to ground instead of waiting for a
 # Healer. Paid from later gains before any lesson or saved practice. Kept in
 # the save and on the server only: never in public_record, never shown.
 var debt := 0
@@ -424,6 +425,8 @@ var debt := 0
 var unlearned := 0
 var seasoned := 0.0
 var former_ranks := 0
+# Going to ground (earth.gd): how often, how long it is owed, whom they touched.
+var earth := Earth.blank()
 # How many ranks fewer they have since Spirit and Flow became Kindling (0.68).
 # The captain at the toll still counts them.
 var melted := 0
@@ -770,38 +773,25 @@ func warn_exhausted():
 	if fight:
 		fight.log_event(Training.title(exhausted)+" training material exhausted.")
 
-# Choosing to depart. A Healer's raise never comes here. The price is part of
-# the next lesson in the skill being trained, or in the most advanced skill,
-# or a small flat amount for a traveller with nothing trained. Completed
-# lessons are untouched. Returns what was added.
-func owe() -> int:
-	var rule: Dictionary = Training.DEPARTURE
-	if rule.fraction<=0 or rule.cap<=0:
-		return 0
+# What the next lesson takes in the skill being trained, or in the most
+# advanced one. Nothing for somebody with neither. The Earth reckons in it.
+func next_lesson() -> int:
 	var skill := focus
 	if not skill:
 		for key in lessons:
 			if level(key)>0 and (not skill or level(key)>level(skill)):
 				skill = key
-	var add: int = rule.untrained
-	var most: int = rule.untrained
-	if skill:
-		var next := Training.threshold(level(skill)+1)-Training.threshold(level(skill))
-		add = roundi(rule.fraction*next)
-		most = roundi(rule.cap*next)
-	var before := debt
-	debt = maxi(debt,mini(debt+add,most))
-	return debt-before
+	return Training.threshold(level(skill)+1)-Training.threshold(level(skill)) if skill else 0
 
 func absorb(gain: int) -> int:
 	if debt>0 and gain>0:
-		# Paying the debt adds nothing to practice or standing, so departing
+		# Paying the debt adds nothing to practice or standing, so going to ground
 		# costs time, never what creatures still have to teach.
 		var paid_now := mini(debt,gain)
 		debt -= paid_now
 		gain -= paid_now
 		if debt==0 and fight:
-			fight.log_event(Training.DEPARTURE.on_cleared)
+			fight.log_event(Earth.WORDS.paid)
 		if gain==0:
 			return 0
 	if exhausted:
@@ -863,6 +853,8 @@ func save() -> bool:
 			"spirit":p.spirit,"quiet":p.quiet,"pulse":0.0,"blow":Care.depth(p) if p.health<=0 else p.blow,
 			"hp":p.health,"balance":p.balance,"cooldown":p.cooldown,
 			"sx":p.swing_direction.x,"sn":p.swing_direction.y}
+		if p.health<=0 and p.lain>0:
+			checkpoint.lain = p.lain
 		if fight.motion.crossed:
 			checkpoint.ice = true       # out over a frozen lake (motion.gd marooned)
 	return archive.write(file,record())
@@ -906,8 +898,12 @@ func record() -> Dictionary:
 		data["dark"] = true
 	if not Moonlight.bare(moon):
 		data["moon"] = Moonlight.kept(moon)
+	if not Earth.bare(earth):
+		data["earth"] = earth
 	if walks.tiles:
 		data["walks"] = walks.text()
+	if walks.found:
+		data["found"] = walks.found
 	return data
 
 # Words for how far a set of materials has gone, in ledger order (0.40).
@@ -1083,7 +1079,8 @@ func restore_record(data):
 	for id in let_slip if let_slip is Dictionary else {}:
 		if id is String and (let_slip[id] is float or let_slip[id] is int) and slips.size()<64:
 			slips[id] = clampi(int(let_slip[id]),0,999)
-	walks.read(data.get("walks",""))
+	earth = Earth.read(data.get("earth"))
+	walks.read(data.get("walks",""),data.get("found",0))
 	var out = data.get("dark",false)
 	dark = profession=="Healer" and out is bool and out
 	moon = Moonlight.read(data.get("moon"))
@@ -1133,6 +1130,11 @@ func restore_record(data):
 		p.spirit = minf(c.get("spirit",100),p.spirit_max)
 		p.quiet = c.get("quiet",0)
 		p.blow = c.get("blow",0)
+		# How long they had lain, so that a fall doesn't begin to hurry again.
+		var lain = c.get("lain",0.0)
+		if p.health<=0 and (lain is float or lain is int) and is_finite(lain) and lain>0:
+			p.lain = minf(lain,1e7)
+			p.blow = maxf(0,p.blow-Care.deepened(p.lain))
 		p.facing = Vector2(c.dx,c.dn).normalized()
 		p.swing_direction = Vector2(c.sx,c.sn).normalized()
 	return true

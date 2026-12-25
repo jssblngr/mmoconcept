@@ -166,7 +166,9 @@ func select_patient(f,heading: Vector2,patients: Array):
 		if delta.length()<=REACH+f.player.reach and score>best:
 			var clear := true
 			for i in range(1,8):
-				if other!=practice_patient and not f.motion.clear_spot(f.motion.point+delta*(i/8.0)):
+				var between: Vector2 = f.motion.point+delta*(i/8.0)
+				# A way that carries them both (motion.gd opening) is ground as well.
+				if other!=practice_patient and not f.motion.clear_spot(between) and not (f.motion.storey==0 and f.motion.opening(between)):
 					clear = false
 					break
 			if clear:
@@ -273,6 +275,13 @@ func transfer(f,patient,dt: float) -> bool:
 	flowing = true
 	return true
 
+# How much deeper a fall has got after so many seconds: quickly at first, so
+# that a Healer in the fight has to hurry, and then slowly.
+static func deepened(lain: float) -> float:
+	var minutes := lain/60.0
+	var hurry: float = RAISING.hurry_minutes
+	return RAISING.deepen_per_minute*(minf(minutes,hurry)+maxf(0,minutes-hurry)*RAISING.then_slower)
+
 # One for every so much of their own that goes, twice as many near the end.
 static func heartbeat(p,own: float):
 	p.giving = .24
@@ -287,7 +296,7 @@ static func heartbeat(p,own: float):
 static func depth(p) -> float:
 	if p.health>0:
 		return 0.0
-	return minf(RAISING.deepest,p.blow+(RAISING.deepen_per_minute*p.lain/60.0 if p.sinks else 0.0))
+	return minf(RAISING.deepest,p.blow+(deepened(p.lain) if p.sinks else 0.0))
 
 # How much of a creature's lesson raising someone it felled is worth: the
 # harder the blow, the more. How long they lay is left out, so that nobody
