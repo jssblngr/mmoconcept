@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "1:1",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/characters/halfling-female.png",
+   "sha256": "86753a67ce0b84484ed32f6477e6f5d1209dd4e8c2bf8ae8fafad29112a7680b"
+  }
+ ],
+ "prompt": "Edit this character sheet. It shows the front and the back of the same halfling woman.\n\nTake off the green embroidered cape and its brass brooch in BOTH views, and paint what was underneath: a plain cream linen blouse with a simple gathered round neckline, full sleeves that continue naturally up to the shoulder seams, and the rust red laced bodice with two broad shoulder straps. In the back view show the back of the blouse and the back of the bodice.\n\nHer neck is a plain, upright, slim neck, clearly visible from the jaw to the collarbones, evenly lit, with no heavy shadow under the jaw. Her shoulders are level and symmetrical, sloping gently. Also remove the hanging tails of the headscarf where they cover the neck and back, keeping the red band in her hair.\n\nChange nothing else. Keep the same canvas, the same framing and scale, the same position and pose of both figures, and the same face, hair, hands, belt, pouch, bodice, tunic skirt, breeches, bare feet, grass and background, exactly where they are. No text.",
+ "sha256": "e67853bda119b07fab0dcbdf2fbe78c724289185472b34eda2a402fc205d53e0",
+ "tokens": {
+  "input": 1344,
+  "output": 1680,
+  "thought": 585
+ }
+}
