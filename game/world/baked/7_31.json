@@ -359,9 +359,6 @@
 		{"name":"Causeway","rank":1,"a":[1440.0,6000.0],"b":[1440.0,6040.0],"r":2.1,"site":"lagoon"}
 	],
 	"sites": [
-		{"name":"LagoonCentre","site":"lagoon","part":"centre","at":[1440.0,6048.0]},
-		{"name":"WestStone","site":"lagoon","part":"stone","at":[1412.0,6008.0]},
-		{"name":"EastStone","site":"lagoon","part":"stone","at":[1468.0,6008.0]},
-		{"name":"LagoonSpring","site":"lagoon","part":"spring","at":[1440.0,5994.0]}
+		{"name":"LagoonCentre","site":"lagoon","part":"centre","at":[1440.0,6048.0]}
 	]
 }

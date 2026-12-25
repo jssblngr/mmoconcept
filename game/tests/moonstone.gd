@@ -59,7 +59,7 @@ func _initialize():
 	var a = w.people.Mica
 	a.book.profession = "Healer"
 	a.book.show_stone(true)
-	a.fight.motion.point = w.lagoon.stones[0]
+	a.fight.motion.point = Vector2(1468,6008)
 	var before: Array = g.book.visits.duplicate()
 	walk(Vector2(1440,6042))
 	check(g.book.visits==before and not g.book.quest_hint(),"nobody is called by anything on the way over")

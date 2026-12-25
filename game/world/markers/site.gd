@@ -3,16 +3,15 @@ extends "res://world/marker.gd"
 
 ## A part of a shared discovery (0.40): something the world can respond to.
 ## site names the discovery (code gives each its rules: world/site.gd);
-## part says what this marker is to it. The lagoon pool uses "stone"
-## (stand on it to press it), "spring" (the third stone) and "centre"
-## (where the water and its stepping stones are drawn). The lighthouse has
-## one, "glass", at the middle of its tower.
+## part says what this marker is to it. The lagoon has one, "centre", in the
+## middle of its islet. The lighthouse has one, "glass", at the middle of its
+## tower.
 
 @export var site := "lagoon":
 	set(value):
 		site = value
 		show_marker()
-@export_enum("stone","spring","centre","glass") var part := "stone":
+@export_enum("centre","glass") var part := "centre":
 	set(value):
 		part = value
 		show_marker()

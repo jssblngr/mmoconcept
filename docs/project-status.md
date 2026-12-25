@@ -1,6 +1,12 @@
-# The Clearing · POC 0.68.0
+# The Clearing · POC 0.68.1
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.68.1 · Only sand · 25 December
+
+**On `main`, asked for by the creator:** "the old buttons are still near the moonpool and should be removed lol". The two flat stones on the lagoon's shore, which did nothing since 0.64, are gone with their markers and their code. Ula says a gale had them. Built and tested on Linux, not yet tried on a Mac. Version `0.68.1`, protocol 58 and archive 18 as before, tile check `b135a052c048`. **Host and players update together.** Saves are untouched.
+
+**Mac playtest route (one minute, solo).** **F9**, *Moonpool Basin*, and north to the water. Walk along the shore both ways.
 
 ## 0.68 · Healers give of themselves · 25 December
 
