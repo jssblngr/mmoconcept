@@ -235,6 +235,16 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - **The linen has dark smudges** beside the seams, from the painting's shadows. The buckle on the boots is painted, and there is one on the inside too.
 - **In the painted boots** a little of the leggings may show at the back of the calf.
 
+**Checked,** on Linux. No Mac, and no frame rate was measured.
+- **Tests on the final build:** worn (698 checks), clothes, guise, content, wire, traveler and `life.sh`, all without failures. `tests/worn.gd` wasn't changed.
+- **Looked at in the final build:** the set at full length from two sides on ten bodies. The jerkin close up from the front, the side and the back, and in the green cloak, on the Human man and woman, the Elf woman and the Knott man. Running in the long orange cloak on the Human and Minou women.
+- **Only in builds shortly before it:** the set from the front, the side and the back on all fourteen. The other cloaks, running, swinging a sword, and the mixes with the painted clothes and the fine shirt, each on some bodies. The game's own camera, on four.
+- **Not looked at:** every mix on every body, and running in a mix with the painted clothes.
+
+**Two lessons for the next set**
+- `over={"hose": ...}` also pushes sleeves off the hip. Give it a function that leaves the arms out.
+- `trousers(swell=...)` has to stop above the boots, or they stand in front of them and the boots' front isn't painted.
+
 ### Plate
 
 ![The frontier's plate on several bodies](art/clothing/plate.jpg)
