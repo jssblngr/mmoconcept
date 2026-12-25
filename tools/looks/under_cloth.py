@@ -460,12 +460,15 @@ def strip(rows, at, facing):
     return t, quads, np.array([(x, y) for y in v for x in u])
 
 
-def held(p, skin_p, skin_w, tris, times=14):
-    """Cloth hangs on the bones of the skin under it, evened out along the cloth."""
+def held(p, skin_p, skin_w, tris, skin_all, k, times=14):
+    """Cloth hangs on the bones of the skin under it, evened out along the cloth. Where it lies close on the skin (a waist, a
+    band) it goes just as that does (skin_all: with the share of the arms), or the skin would come through in a bend."""
     from scipy import sparse
     far, i = cKDTree(skin_p).query(p, k=6)
     w = 1 / np.maximum(far, 1e-3)
     out = np.einsum("ij,ijk->ik", w / w.sum(1, keepdims=True), skin_w[i])
+    near = np.einsum("ij,ijk->ik", w / w.sum(1, keepdims=True), skin_all[i])
+    close = smooth(.030 * k, .015 * k, far[:, 0])[:, None]
     e = np.concatenate([tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]]])
     n = len(p)
     m = sparse.coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), (n, n)).tocsr()
@@ -473,4 +476,5 @@ def held(p, skin_p, skin_w, tris, times=14):
     many = np.maximum(np.asarray(m.sum(1)), 1)
     for _ in range(times):
         out = .5 * out + .5 * np.asarray(m @ out) / many
-    return out / out.sum(1, keepdims=True)
+    out = out / out.sum(1, keepdims=True)
+    return out * (1 - close) + near / near.sum(1, keepdims=True) * close

@@ -153,31 +153,32 @@ def topped(c, kind, new, k):
 
 def cloaked(body, p, n, tris, k, free, most, cuts=("cloak_short", "cloak_long", "cloak_tails")):
     """How far each place has to draw in, along the way it faces, to lie inside whatever cloak is worn: the cloaks were cut to
-    go over a shirt. free: where nothing may move. most: how far any may, or a thin arm would be drawn through itself. Little by little round about, so that no step shows. And which places lie so far
-    under every one of the cloaks that nobody sees them."""
+    go over a shirt. free: where nothing may move. most: how far any may, or a thin arm would be drawn through itself. Little
+    by little round about, so that no step shows. And which places nobody can see under any of the cloaks."""
     need = np.zeros(len(p))
-    over = np.zeros((len(cuts), len(p)), bool)
     tree = cKDTree(p)
-    for which, cut in enumerate(cuts):
-        for q, t, *_ in surfaces(A / ("%s_%s.glb" % (body, cut)))[:1]:
-            c = thick(q, t, 14)
-            # A fold of skin may face any way, close under the cloth.
-            over[which] = cKDTree(c).query(p)[0] < .030 * k
-            m = np.repeat(np.cross(q[t[:, 1]] - q[t[:, 0]], q[t[:, 2]] - q[t[:, 0]])[None], 14, 0).reshape(-1, 3)
-            m /= np.maximum(np.linalg.norm(m, axis=1), 1e-12)[:, None]
-            out = c - np.stack([0 * c[:, 0], c[:, 1] - .12 * k, 0 * c[:, 0] + np.median(q[:, 2])], 1)
-            m *= np.where((m * out).sum(1) < 0, -1, 1)[:, None]
-            # Along the way a place faces, how far off the inmost of the cloth is.
-            for i, near in enumerate(tree.query_ball_point(c, .10 * k)):
-                near = np.array(near, int)
-                if not len(near):
-                    continue
-                d = c[i] - p[near]
-                s = (d * n[near]).sum(1)
-                aside, faces = np.linalg.norm(d - s[:, None] * n[near], axis=1), n[near] @ m[i]
-                over[which, near[(aside < .020 * k) & (faces > 0) & (s < .05 * k)]] = True
-                ok = (aside < .013 * k) & (faces > .3) & (s < .026 * k)
-                need[near[ok]] = np.maximum(need[near[ok]], .026 * k - s[ok])
+    cloths = []
+    for cut in cuts:
+        q, t = surfaces(A / ("%s_%s.glb" % (body, cut)))[0][:2]
+        # The long ones have a back of their own, which covers but is not what a shoulder has to fit into.
+        back = A / ("%s_%s.glb" % (body, cut.replace("cloak", "fall")))
+        c = np.concatenate([thick(q, t, 60)] + ([thick(*surfaces(back)[0][:2], 60)] if back.exists() else []))
+        cloths.append(c[np.unique(np.floor(c / (.0045 * k)).astype(int), axis=0, return_index=True)[1]])
+        c = thick(q, t, 14)
+        m = np.repeat(np.cross(q[t[:, 1]] - q[t[:, 0]], q[t[:, 2]] - q[t[:, 0]])[None], 14, 0).reshape(-1, 3)
+        m /= np.maximum(np.linalg.norm(m, axis=1), 1e-12)[:, None]
+        out = c - np.stack([0 * c[:, 0], c[:, 1] - .12 * k, 0 * c[:, 0] + np.median(q[:, 2])], 1)
+        m *= np.where((m * out).sum(1) < 0, -1, 1)[:, None]
+        # Along the way a place faces, how far off the inmost of the cloth is.
+        for i, near in enumerate(tree.query_ball_point(c, .10 * k)):
+            near = np.array(near, int)
+            if not len(near):
+                continue
+            d = c[i] - p[near]
+            s = (d * n[near]).sum(1)
+            ok = (np.linalg.norm(d - s[:, None] * n[near], axis=1) < .013 * k) & (n[near] @ m[i] > .3) & (s < .036 * k)
+            need[near[ok]] = np.maximum(need[near[ok]], .036 * k - s[ok])
+    proud = need.copy()
     need = np.minimum(need, most) * (1 - free)
     e = np.concatenate([tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]]])
     # The same place may be two corners, where two pieces meet.
@@ -188,16 +189,46 @@ def cloaked(body, p, n, tris, k, free, most, cuts=("cloak_short", "cloak_long", 
     np.maximum.at(top, one, need)
     e = np.unique(one[np.concatenate([e, e[:, ::-1]])], axis=0)
     e = e[e[:, 0] != e[:, 1]]
-    link = coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (many, many)).tocsr()
-    each = np.maximum(np.asarray(link.sum(1)).ravel(), 1)
+    link = lambda e: coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (many, many)).tocsr()
+    each = np.maximum(np.asarray(link(e).sum(1)).ravel(), 1)
+    # Not across a crease: drawn in, skin that faces the other way would come out through the cloth.
+    way = np.zeros((many, 3))
+    np.add.at(way, one, n)
+    way /= np.maximum(np.linalg.norm(way, axis=1), 1e-9)[:, None]
+    same = link(e[(way[e[:, 0]] * way[e[:, 1]]).sum(1) > .45])
     out = top.copy()
     for _ in range(14):
-        out = np.maximum(top, link @ out / each)
-    deep = np.ones(many, bool)
-    np.logical_and.at(deep, one, over.all(0) & (free < .9))
+        out = np.maximum(top, same @ out / each)
+    out = np.minimum(out[one], most) * (1 - free)
+    # Looked at from all round, from a little below to well above: seen wherever no cloth is in front, for any of the cloaks.
+    # Cloth a little behind counts as well, or what comes through it would be taken for seen.
+    drawn, seen = p - n * out[:, None], np.zeros(len(p), bool)
+    cell, left = .006 * k, np.maximum(proud - out, 0)          # What could not be drawn in all the way.
+    for up in np.radians([-10, 12, 34, 56]):
+        for turn in np.radians(np.arange(0, 360, 24)):
+            d = np.array([np.sin(turn) * np.cos(up), np.sin(up), np.cos(turn) * np.cos(up)])
+            u = np.array([np.cos(turn), 0, -np.sin(turn)])
+            flat = np.stack([u, np.cross(d, u)], 1)
+            ij = np.floor((drawn @ flat) / cell).astype(int)
+            low = ij.min(0) - 2
+            size = ij.max(0) - low + 3
+            for c in cloths:
+                at = np.floor((c @ flat) / cell).astype(int) - low
+                ok = ((at >= 0) & (at < size)).all(1)
+                depth = np.full(size, -9.)
+                np.maximum.at(depth, (at[ok, 0], at[ok, 1]), c[ok] @ d)
+                depth = ndimage.grey_closing(depth, (3, 3))
+                # What faces away has the body in front of it.
+                seen |= (depth[ij[:, 0] - low[0], ij[:, 1] - low[1]] < drawn @ d - .035 * k - left) & (n @ d > .05)
+    shown = np.zeros(many)
+    np.maximum.at(shown, one, seen.astype(float))
+    # And a little round about, for when the cloak sways, but for what would only come through it.
+    out_ = np.zeros(many)
+    np.maximum.at(out_, one, proud)
     for _ in range(2):
-        deep &= np.asarray(link @ (~deep).astype(float)).ravel() == 0
-    return np.minimum(out[one], most) * (1 - free), deep[one]
+        shown = np.maximum(shown, (link(e) @ shown > 0) & (out_ < .040 * k))
+    # Nothing of the neck, which goes on into the head.
+    return out, (shown == 0)[one] & (free < .02)
 
 
 def around(c, at, axis, side):
@@ -363,7 +394,7 @@ def assemble(body, fit, new):
     edge = tailor.edges
     turn = np.arctan2(painted[:, 0], -(painted[:, 2] - (P.side(painted[:, 1], True) + P.side(painted[:, 1], False)) / 2))
     y = painted[:, 1]
-    hidden = (arm < .3) & (y < edge.read(edge.waist, turn) - .016 * k) & (y > tailor.hem + .035 * k)
+    hidden = (arm < .3) & (y < edge.read(edge.waist, turn) - .008 * k) & (y > tailor.hem + .035 * k)
     if body.endswith("_f"):
         high, low_ = edge.read({v: e[0] for v, e in edge.band.items()}, turn), edge.read({v: e[1] for v, e in edge.band.items()}, turn)
         hidden |= (arm < .30) & (y < high - .014 * k) & (y > low_ + .014 * k)
@@ -392,7 +423,7 @@ def assemble(body, fit, new):
         if layer == 2:
             legs_at, legs_t = at, sum(map(len, T))
         V.append(fit.settled(q, np.where(q[:, 0] < 0, -1., 1.))), S.append(q), T.append(t + at), C.append(c_ + first), U.append(flat)
-        W.append(under_cloth.held(q, painted[used], skin_w[used], t)), L.append(np.full(len(t), layer))
+        W.append(under_cloth.held(q, painted[used], skin_w[used], t, w[used], k)), L.append(np.full(len(t), layer))
         at, first = at + len(q), first + len(flat)
     # Into the boots: made on the figure itself, where those are, and hung on their bones.
     of_boot = np.unique(gt[(kind == 3) & there])
@@ -522,7 +553,11 @@ def assemble(body, fit, new):
             a, b = new[a + s], new[b + s]
             u = np.clip((p - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
             limb = np.minimum(limb, np.linalg.norm(p - a - np.outer(u, b - a), axis=1))
-    most = np.minimum(.088 * k, .088 * k + (.42 * limb - .088 * k) * smooth(.25, .75, arm))
+    most = np.minimum(.088 * k, .088 * k + (.50 * limb - .088 * k) * smooth(.30, .70, arm))
+    # Nor may a neck, under a snug hood.
+    pit = float(fit.up(P.at["pit"]))
+    round_ = np.hypot(p[:, 0] - x, p[:, 2] - z)
+    most = np.minimum(most, .088 * k + (.16 * round_ - .088 * k) * smooth(pit - .035 * k, pit + .015 * k, p[:, 1]) * smooth(.12 * k, .085 * k, round_))
     lost = np.zeros(len(p), bool)
     in_[bare], lost[bare] = cloaked(body, p[bare], normal[bare], np.searchsorted(np.nonzero(bare)[0], tris[(layer == 0) | (layer == 3)]), k, smooth(.15, .55, share[bare]), most[bare])
     # And the linen under a long back.
