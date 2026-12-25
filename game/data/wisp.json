@@ -1,0 +1,20 @@
+{
+	"about": "What becomes of somebody who has fallen and gets up as a small light (wisp.gd). All of it is a first try. faster: how many times as fast as a runner it goes. gathers and settles: metres a second it gains each second, and loses when it is let go. thickens: metres before unknown ground at which the mist begins to hold it. sees: metres round it in which people show; the server tells it of nobody further off. rejoins: how near its body it must be to lie down in it again. catches_breath: seconds after a fall before a key can get them up, since people are still hammering keys then. bonds_know: whether those who share with somebody are told when they fall, and roughly where; false keeps that from everybody. havens: the middle of each settlement, east and north. Whoever has been there sees a warm glow in the mist, along ground they know. Never add a place that players are to find. unfound: SPOILERS. Places that share a square of 32 metres with ground from which nobody has found them yet: east, north, and how many metres round. A light is kept out of each until its owner has stood in it, alive. Saves count them by their place in this list, so add at the end and never move one. words: what its owner is told, without numbers.",
+	"faster": 3.0,
+	"gathers": 46.0,
+	"settles": 34.0,
+	"thickens": 7.0,
+	"sees": 34.0,
+	"rejoins": 4.0,
+	"catches_breath": 1.5,
+	"bonds_know": true,
+	"unfound": [[1443, 6118, 97], [913, 2037, 34]],
+	"havens": [[1440, 3936], [4640, 3850], [5520, 4180], [3860, 6720], [4418, 1770]],
+	"words": {
+		"rise": "Space    Drift up as a light",
+		"lie": "Space    Lie down again",
+		"risen": "You drift up, light as breath. The blue thread leads back to you.",
+		"lain": "You lie down where you fell.",
+		"voiceless": "You have no voice to say it with."
+	}
+}

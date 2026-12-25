@@ -978,6 +978,9 @@
 				"Sit, sit. You were halfway to somewhere. It’ll wait."
 			]
 		},
+		"hermit": {
+			"any": ["You’re clean again. Good. Mind where I’ve swept.", "He hasn’t moved. I’d have noticed."]
+		},
 		"collier": {
 			"any": [
 				"Don’t talk too loud. It’ll flare. The fire, not me.",
@@ -1844,8 +1847,8 @@
 			"{who} owes {helper} a drink, from what I hear. Several."
 		],
 		"fell": [
-			"{who} fell and came home by the font. It happens to all of us. It just happened to {who} loudest.",
-			"I saw {who} come up out of the font, wet and cross. The water does like {who}."
+			"{who} fell and went to ground. It happens to all of us. It just happened to {who} loudest.",
+			"I saw {who} come up out of the ground with half of it in both ears. The Earth does like {who}."
 		],
 		"hunt": [
 			"{who} came back from the {beast} with everything still attached. Good for {who}.",

@@ -108,6 +108,7 @@ const SNOWY := 2.0          # centimetres underfoot from which a step creaks
 static var force := false
 
 const Hum = preload("res://audio/hum.gd")
+const Wild = preload("res://wild.gd")
 var coast
 var map
 var library := {}
@@ -118,6 +119,7 @@ var flats: Array[AudioStreamPlayer] = []
 var beds := {}
 var care: Hum
 var warm_spot: Hum
+var afar: Hum               # a light that hums (wild.gd hums)
 var somebody: Hum            # a person humming to himself (murmurs.gd)
 var hums := [null,0.0]       # who, and for how much longer
 var volume_db := 0.0
@@ -218,6 +220,11 @@ func start():
 		warm_spot.rises = 2.5
 		warm_spot.fades = 2.0
 		add_child(warm_spot)
+		afar = Hum.new()
+		afar.voice(library.care,5.0,.84,22.0)
+		afar.rises = 1.5
+		afar.fades = 1.5
+		add_child(afar)
 		somebody = Hum.new()
 		somebody.voice(library.care,9.0,1.35,14.0)
 		somebody.rises = .9
@@ -471,7 +478,7 @@ func _process(_dt: float):
 
 func place_listener():
 	if listener and coast.camera:
-		var focus: Vector3 = coast.hero.get_global_transform_interpolated().origin if coast.hero.is_inside_tree() else coast.hero.position
+		var focus: Vector3 = coast.centre_stage() if coast.hero.is_inside_tree() else coast.hero.position
 		listener.global_transform = Transform3D(coast.camera.global_transform.basis,focus+Vector3.UP*1.6)
 
 func observe(dt: float):
@@ -747,8 +754,22 @@ func update_care(dt: float):
 	var inside: bool = heat>0 and coast.in_the_hall(coast.motion.point,coast.motion.storey)
 	note("warm_spot",warm_spot.at(tower.spot_place() if inside else null,.45+.55*heat,dt),warm_spot)
 
+	note("afar",afar.at(humming(),1.0,dt),afar)
 	hums[1] = maxf(0.0,hums[1]-dt)
 	note("somebody",somebody.at(hums[0].global_position+Vector3.UP*.8 if hums[1]>0 and is_instance_valid(hums[0]) else null,1.0,dt),somebody)
+
+# The nearest light that hums, or null.
+func humming():
+	var found = null
+	var near := 16.0
+	for place in coast.creatures:
+		var s = coast.fight.actors[place]
+		if s.definition.get("hums",0.0)>0 and Wild.hums(s):
+			var d: float = coast.motion.point.distance_to(s.point)
+			if d<near:
+				near = d
+				found = coast.creatures[place].global_position+Vector3.UP
+	return found
 
 func hum_to_himself(who: Node3D,seconds: float):
 	hums = [who,seconds]

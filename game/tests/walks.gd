@@ -54,6 +54,21 @@ func squares():
 		var back := Walks.new()
 		back.read(one.text())
 		check(back.tiles==one.tiles and one.text().length()<=12,"and come back from a save")
+	for i in Walks.UNFOUND.size():
+		var o: Vector3 = Walks.UNFOUND[i]
+		var seeker := Walks.new()
+		seeker.tread(Vector2(o.x+o.z+1,o.y))
+		seeker.tread(Vector2(o.x+o.z-1,o.y))
+		check(seeker.found==0,"by its edge a hidden place is not found")
+		seeker.tread(Vector2(o.x+o.z-14,o.y))
+		check(seeker.found==1<<i,"in it, it is")
+		var again := Walks.new()
+		again.read(seeker.text(),float(seeker.found))
+		check(again.found==seeker.found,"and stays found")
+	for bad in ["x",-1.0,1e30,INF,[],null,{}]:
+		var spoilt_ := Walks.new()
+		spoilt_.read("",bad)
+		check(spoilt_.found==0,"a spoilt count finds nothing")
 	check(not walk.tread(Vector2(1e6,0)) and walk.count()==1,"beyond any land nothing is ticked")
 
 func spoilt():

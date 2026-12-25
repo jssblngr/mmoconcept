@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cg35w4463273s" path="res://world/prop.gd" id="1_prop"]
+[ext_resource type="PackedScene" path="res://art/props/shrine/broken.glb" id="2_model"]
+[ext_resource type="Material" path="res://props/shrine/stone.tres" id="3_stone"]
+[ext_resource type="Material" path="res://art/flora/trees.tres" id="4_flora"]
+[ext_resource type="PackedScene" uid="uid://bj7omvdke8nfb" path="res://world/markers/footprint.tscn" id="5_foot"]
+
+[node name="ShrineBroken" type="Node3D"]
+script = ExtResource("1_prop")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Stone" parent="Model" index="0"]
+material_override = ExtResource("3_stone")
+
+[node name="Tree" parent="Model" index="1"]
+material_override = ExtResource("4_flora")
+
+[node name="Footprint1" parent="." instance=ExtResource("5_foot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0, 0.6)
+radius = 0.72
+
+[node name="Footprint2" parent="." instance=ExtResource("5_foot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
+radius = 0.74
+
+[node name="Footprint3" parent="." instance=ExtResource("5_foot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0, 0.6)
+radius = 0.72
+
+[node name="Footprint4" parent="." instance=ExtResource("5_foot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.75)
+radius = 1.25
+
+[node name="Footprint5" parent="." instance=ExtResource("5_foot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.05)
+radius = 1.0
+
+[node name="Footprint6" parent="." instance=ExtResource("5_foot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.42, 0, 1.55)
+radius = 0.5
+
+[editable path="Model"]

@@ -182,6 +182,11 @@ func advance(e,dt: float,who:="",tick:=0) -> Array:
 		var from: float = shot.gone
 		shot.gone = minf(shot.reach,from+SPEED*dt)
 		var met = first_met(e,shot,from,shot.gone)
+		# What is elusive lets it by, and it flies on (encounter.gd dodges).
+		# Whoever only foresees it leaves that to the server.
+		while met and met.definition.get("elusive",0.0)>0 and (foreseen or e.dodges(met)):
+			shot.past = shot.get("past",[])+[met]
+			met = first_met(e,shot,from,shot.gone)
 		if met:
 			flights.erase(shot)
 			if not foreseen:
@@ -297,7 +302,7 @@ static func first_met(e,shot: Dictionary,from: float,to: float):
 	var best := INF
 	var found = null
 	for s in e.roster.list:
-		if s.health<=0 or s.asleep or (s.pose and Wild.out_of_reach(s)):
+		if s.health<=0 or s.asleep or (s.pose and Wild.out_of_reach(s)) or s in shot.get("past",[]):
 			continue
 		var there: Vector2 = s.point-shot.from
 		var d := clampf(there.dot(shot.way),from,to)
@@ -310,6 +315,8 @@ static func first_met(e,shot: Dictionary,from: float,to: float):
 func sight(e) -> Dictionary:
 	var shot := trace(e.motion,e.motion.point,e.player.facing,maxf(STEP,reach()))
 	shot.met = first_met(e,shot,0.0,shot.reach)
+	if shot.met and shot.met.definition.get("elusive",0.0)>0:
+		shot.met = null          # as with a light that is somebody (wisp.gd)
 	return shot
 
 # And where it would go once drawn as far as the cursor asks.

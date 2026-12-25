@@ -65,6 +65,13 @@ CHOSEN = [
     ("CampRats",4668,6182,"rat","barn_rat",4),("MillRats",4893,3970,"rat","barn_rat",4),
     ("LastWalkWisps",4952,1690,"wisp","marsh_wisp",5),("NarrowsMoose",5700,6560,"moose","bull_moose",1),
     ("KingstonesDeer",3428,3770,"deer","stag: 1, doe: 4",6),
+    # Lights in the Blackspruce, after dark: well off the road and from anybody's
+    # door, one here and there along its edge and more the further in.
+    ("Lights29_26",5720.5,5048.5,"wisp","far_wisp",3),("Lights30_19",5800.5,3776.5,"wisp","far_wisp",3),("Lights29_24",5624.5,4608.5,"wisp","far_wisp",3),
+    ("Lights29_28",5584.5,5400.5,"wisp","far_wisp",3),("Lights29_10",5688.5,2016.5,"wisp","far_wisp",3),("Lights30_28",5944.5,5520.5,"wisp","far_wisp",2),
+    ("Lights27_20",5336.5,3880.5,"wisp","far_wisp",2),("Lights27_15",5336.5,2880.5,"wisp","far_wisp",2),("Lights29_8",5688.5,1696.5,"wisp","far_wisp",2),
+    ("Lights27_19",5368.5,3648.5,"wisp","far_wisp",2),("Lights27_12",5216.5,2400.5,"wisp","far_wisp",1),("Lights27_26",5240.5,5080.5,"wisp","far_wisp",1),
+    ("Lights27_9",5280.5,1760.5,"wisp","far_wisp",1),("Lights27_16",5304.5,3256.5,"wisp","far_wisp",1),
 ]
 
 
@@ -254,7 +261,8 @@ def grow(builders, land, roads):
                   (1680,2910,75),(1308,3928,52),(1460,5260,25),(1400,4112,29),(1752,4968,27),(1846,2960,17),(1066,4284,50),(1090,4246,34),(1110,4214,26),
                   *[(s["view"][0]+q*.5,s["view"][1]-q*.866,34) for s in CLIFFS for q in (-45,-10,25)],
                   (*frontier.CEDARHEARTH,70),(*frontier.ROSTOCK,66),(*frontier.TAMARAK,46),(4640,3850,36),(3078,5182,20),
-                  (4862,3944,46),(4640,6170,40),(3452,3792,24),(3768,3886,22),(3870,5992,10)]:
+                  (4862,3944,46),(4640,6170,40),(3452,3792,24),(3768,3886,22),(3870,5992,10),
+                  (2653,1693.6,12.5),(2650,1702,8.5),(2662.5,1709.5,7.5)]:          # light falls on the shrine in the wood
         draw.ellipse((x-r,n-r,x+r,n+r),fill=1)
     for b in builders.values():
         for _,rp,lx,_,ln,_,_,*rest in [(*q,None) for q in b.props+b.markers]:

@@ -15,6 +15,8 @@ class Viewer extends Node3D:
 	var map
 	func focus() -> Vector2:
 		return point
+	func steps_in() -> Vector2:
+		return point
 
 var failures := 0
 var world

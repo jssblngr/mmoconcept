@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -90,7 +90,7 @@ static var HABITS := {
 	"guardian":["watch_radius","warn_radius","aggro_radius","warn_for","bluffs","charge_speed","charge_reach","daze","give_up_distance","leash","patrol_speed","patrol_reach"]+BITES,
 	"stalker":["watch_radius","aggro_radius","circle_radius","chase_speed","call_radius","courage","hunt_radius","give_up_distance","leash","patrol_speed","patrol_reach"]+BITES,
 	"lunger":["aggro_radius","warn_for","charge_speed","charge_reach","daze","give_up_distance","leash"]+BITES,
-	"lure":["watch_radius","lead_radius","aggro_radius","chase_speed","leash","hide_for","patrol_speed"]+BITES,
+	"lure":["watch_radius","lead_radius","flee_radius","flee_speed","leash","patrol_speed","elusive","hums"],
 }
 # How each kind is drawn (beast.gd).
 const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback",
@@ -188,6 +188,8 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"routines": return build_routines(c,source,raw("residents",sources))
 		"needs": return build_needs(c,source,raw("residents",sources),raw("names",sources))
 		"ember": return build_ember(c,source,raw("residents",sources),raw("names",sources))
+		"wisp": return build_wisp(c,source)
+		"earth": return build_earth(c,source,raw("residents",sources))
 		"moonlight": return build_moonlight(c,source,raw("residents",sources),raw("names",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
@@ -1048,23 +1050,11 @@ static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","departure","standing","helping","titles","spirit","mending","giving","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","standing","helping","titles","spirit","mending","giving","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
 	out["fitness_cap"] = c.whole(source,"fitness_cap","the file",1)
-	var leaving: Dictionary = c.group(source,"departure","the file")
-	c.only(leaving,["fraction_of_next_lesson","untrained","cap_in_lessons","on_depart","on_cleared"],"departure")
-	out["departure"] = {
-		"fraction":c.number(leaving,"fraction_of_next_lesson","departure",0.0,10.0),
-		"untrained":c.whole(leaving,"untrained","departure",0),
-		"cap":c.number(leaving,"cap_in_lessons","departure",0.0,100.0),
-		"on_depart":c.text(leaving,"on_depart","departure"),
-		"on_cleared":c.text(leaving,"on_cleared","departure"),
-	}
-	for key in ["on_depart","on_cleared"]:
-		if RegEx.create_from_string("[0-9]").search(out.departure[key]):
-			c.say('departure: "%s" should not show numbers. Progress stays hidden.' % key)
 	out["standing"] = build_standing(c,source)
 	out["helping"] = build_helping(c,source)
 	out["titles"] = c.texts(source,"titles","the file")
@@ -1312,7 +1302,7 @@ static func build_giving(c: Checker,source: Dictionary) -> Dictionary:
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).
 static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"landing","the file")
-	c.only(d,["about","base","fighter","aim","force","scale","knee","half","most","easy","sure_from","sure_half","sure_most"],"landing")
+	c.only(d,["about","base","fighter","aim","force","scale","knee","half","most","easy","sure_from","sure_half","sure_most","elusive_at","elusive_over"],"landing")
 	var out := {}
 	for key in ["base","fighter","aim","force","easy","sure_from"]:
 		out[key] = c.number(d,key,"landing",0.0,100.0)
@@ -1320,6 +1310,8 @@ static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
 		out[key] = c.number(d,key,"landing",0.1,100.0)
 	# At one, some creatures could never be hit at all.
 	out.most = c.number(d,"most","landing",0.0,0.95)
+	out.elusive_at = c.number(d,"elusive_at","landing",0.0,100.0)
+	out.elusive_over = c.number(d,"elusive_over","landing",0.1,100.0)
 	out.sure_most = c.number(d,"sure_most","landing",0.0,1.0)
 	return out
 
@@ -1327,7 +1319,7 @@ static func build_landing(c: Checker,source: Dictionary) -> Dictionary:
 static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 	var d: Dictionary = c.group(source,"raising","the file")
 	var where := "raising"
-	var numbers := ["light","per_mending","deepen_per_minute","deepest","helpers","together","cost","cost_per_depth","learn_whole"]
+	var numbers := ["light","per_mending","deepen_per_minute","hurry_minutes","then_slower","deepest","helpers","together","cost","cost_per_depth","learn_whole"]
 	var lines := ["beyond","almost","wait","alone","depart","learned"]
 	c.only(d,["about","learn_light"]+numbers+lines,where)
 	var out := {}
@@ -1339,6 +1331,98 @@ static func build_raising(c: Checker,source: Dictionary) -> Dictionary:
 		out[key] = c.text(d,key,where)
 		if digits.search(out[key]):
 			c.say('raising: "%s" should not show numbers.' % key)
+	return out
+
+# Going to ground, and what it costs (earth.gd).
+static func build_earth(c: Checker,source: Dictionary,residents) -> Dictionary:
+	c.only(source,["about","statues","remarks","reminders","touch","price","health","mud","words"],"the file")
+	var out := {"statues":[],"price":{},"words":{"ask":[]}}
+	out["touch"] = c.number(source,"touch","the file",1.0,10.0)
+	out["health"] = c.number(source,"health","the file",1.0,100.0)
+	out["mud"] = c.number(source,"mud","the file",0.0,3600.0)
+	var price: Dictionary = c.group(source,"price","the file")
+	var kept := {"first":[0.0,20.0],"second":[0.0,20.0],"less":[0.0,1.0],"most":[0.0,20.0],"hours":[0.1,100.0],"newcomer":[0.0,1000.0]}
+	c.only(price,kept.keys(),"price")
+	for key in kept:
+		out.price[key] = c.number(price,key,"price",kept[key][0],kept[key][1])
+	var ids := []
+	if not source.get("statues") is Array or source.statues.is_empty():
+		c.say('"statues" should be a list with at least one in it.')
+	for s in source.statues if source.get("statues") is Array else []:
+		if not s is Dictionary:
+			c.say("each of the statues should be a group in { }.")
+			continue
+		c.only(s,["id","at","faces","broken"],"statues")
+		var id := c.text(s,"id","statues")
+		if id in ids:
+			c.say('statues: "%s" is there twice.' % id)
+		ids.append(id)
+		out.statues.append({"id":id,"at":c.point(s,"at","statue "+id),"faces":c.number(s,"faces","statue "+id,-360.0,360.0),"broken":c.text(s,"broken","statue "+id) if s.has("broken") else ""})
+	if out.statues and out.statues[0].broken:
+		c.say('"statues": the first is where everybody comes up, so it can’t be broken.')
+	out["reminders"] = {}
+	var reminders: Dictionary = c.group(source,"reminders","the file")
+	for id in reminders:
+		if residents is Dictionary and not section(residents,"residents").has(id):
+			c.say('reminders: there is no resident "%s" in residents.json.' % id)
+		out.reminders[id] = c.text(reminders,id,"reminders")
+	out["remarks"] = []
+	for r in source.get("remarks") if source.get("remarks") is Array else []:
+		if not r is Dictionary:
+			c.say("each of the remarks should be a group in { }.")
+			continue
+		c.only(r,["who","after","line"],"remarks")
+		var one := {"who":c.text(r,"who","remarks"),"after":c.text(r,"after","remarks"),"line":c.text(r,"line","remarks")}
+		if residents is Dictionary and not section(residents,"residents").has(one.who):
+			c.say('remarks: there is no resident "%s" in residents.json.' % one.who)
+		if one.after not in ["mud","whole","broken"]:
+			c.say('remarks: "after" should be mud, whole or broken, not "%s".' % one.after)
+		if digits.search(one.line):
+			c.say('remarks: "%s" should not show numbers.' % one.line)
+		out.remarks.append(one)
+	var words: Dictionary = c.group(source,"words","the file")
+	var said := ["yes","no","offer","touched","up","owed","paid"]
+	c.only(words,said+["ask"],"words")
+	for key in said:
+		out.words[key] = c.text(words,key,"words")
+	out.words.ask = c.lines(words,"ask","words",LINE,{})
+	if out.words.ask.size()!=3:
+		c.say('words: "ask" should have 3 lines: the first time, the second, and after that.')
+	for line in out.words.ask+out.reminders.values()+said.map(func(key): return out.words[key]):
+		if digits.search(line):
+			c.say('words: "%s" should not show numbers.' % line)
+	return out
+
+# Somebody who has fallen and gets up as a small light (wisp.gd).
+static func build_wisp(c: Checker,source: Dictionary) -> Dictionary:
+	var numbers := {"faster":[1.0,4.0],"gathers":[5.0,400.0],"settles":[5.0,400.0],"thickens":[1.0,30.0],"sees":[8.0,50.0],"rejoins":[1.0,20.0],"catches_breath":[0.0,10.0]}
+	var said := ["rise","lie","risen","lain","voiceless"]
+	c.only(source,["about","words","bonds_know","havens","unfound"]+numbers.keys(),"the file")
+	var out := {"words":{},"bonds_know":source.get("bonds_know")==true}
+	if not source.get("bonds_know") is bool:
+		c.wrong("the file","bonds_know","true or false",source.get("bonds_know"))
+	for key in numbers:
+		out[key] = c.number(source,key,"the file",numbers[key][0],numbers[key][1])
+	out["unfound"] = []
+	var unfound = source.get("unfound")
+	if not unfound is Array or unfound.size()>30 or unfound.any(func(h): return not h is Array or h.size()!=3 or h.any(func(n): return not n is float)):
+		c.wrong("the file","unfound","a list of at most 30 places like [1443, 6118, 97]",unfound)
+	else:
+		for h in unfound:
+			out.unfound.append(Vector3(h[0],h[1],h[2]))
+	out["havens"] = []
+	var havens = source.get("havens")
+	if not havens is Array or havens.size()>12 or havens.any(func(h): return not h is Array or h.size()!=2 or h.any(func(n): return not n is float)):
+		c.wrong("the file","havens","a list of at most 12 places like [1440, 3936]",havens)
+	else:
+		for h in havens:
+			out.havens.append(Vector2(h[0],h[1]))
+	var words: Dictionary = c.group(source,"words","the file")
+	c.only(words,said,"words")
+	for key in said:
+		out.words[key] = c.text(words,key,"words")
+		if digits.search(out.words[key]):
+			c.say('words: "%s" should not show numbers.' % key)
 	return out
 
 # The unteacher (0.40, wardrobe.gd unlearn).
