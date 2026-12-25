@@ -4,6 +4,12 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.75 · Something for the neck · 25 December 2026
+
+- **There is a place at your neck now,** on the character page and in the satchel. No shop sells anything that goes there. People say there are other ways to come by such things.
+- **What is truly rare isn't lost any more.** Set down for a friend who never picks it up, or left behind when you sign out, it comes back to you.
+- **Host and players update together.** Travelers are kept. Once 0.75 has saved a traveler, older versions can’t open them.
+
 ## 0.74 · Odds and ends · 25 December 2026
 
 - **Small things were put right.**

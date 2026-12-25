@@ -2575,3 +2575,21 @@ The creator's own play of the three, at 0.69.1 on a Mac: the forge hard to get r
 **Looked at:** the chest in the room, and both windows open, at 1280 × 720. **Changed after looking:** the chest's window covered the prompt at the foot of the screen.
 
 **Needs the Mac.** Whether the chest is found without being told, whether moving things is quick enough with a trackpad, and whether anybody still notices their satchel filling up.
+
+## 0.75 · Something for the neck
+
+**Change. Spoilers.** Old Marrow leaves his claw now and then, Petra hangs it on a cord, and it is worn at the neck. [What it is, and the Mac route](crafting/named.md#built-old-marrows-claw) · [Choices](decisions.md#25-december--the-first-necklace).
+
+**New suite,** `tests/named.gd` (10 s, isolated storage): ten kinds of mistake in the data are named. The odds over 60,000 of the world's days: 5.3 falls on average, never more than 20, once a day, and nothing counted that taught nobody. The memory through a restart, a backup and spoilt files. Petra's two steps, and what happens without the part, the hide, the glints or a free space. The effect on heavy blows and on nothing else. The save, from archive 21 and spoilt ones. In a shared world: the draw, setting it down, picking it up, and getting it back when nobody does, when its owner leaves and when the server stops. Alone: the find, the pages by real clicks, and the development key.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** Joined with 0.74.0, 0 failures in the seven core suites, named, chest, satchel, content, draw, accounts, sharing, select, wire, tavern, system, bar, chunking, identity, coach, haul, training, kindling, needs, night, untraining, cast, guise, archery, blows, raising, moonlight, earth, folk, hive, smooth, ember, atlas, danger, facing, roofs, landmarks, creatures, `life.sh`, `chest.sh`, `shared.sh`, `online.sh` and `coach.sh`. The seeded replay still ends without a mismatch. **Before,** on 0.73.0: 0 failures in the same ones where they were run, except `creatures` and `roofs`, which 0.74 has put right since.
+
+**`hands` fails one check here as before:** with a busy snapshot the message is 1394 bytes.
+
+**Expectations changed on purpose.** Protocol 65, archive 22. Older saves in the tests lose the place at the neck, which they never had (`tests/places.gd` `before_neck`). `tests/draw.gd` knows of two rare things. `tests/chest_peers.gd` no longer looks for a player who has already left; that was a race in the test.
+
+**Looked at,** in the painted software renderer: the claw on the ground from near and at play zoom, the satchel, the character page with five places on the left, and Petra's conversation.
+
+**Changed after trying it.** A lone traveller who can't be hurt had not brought him down after 400 seconds, so the playtest route could not have been walked. **Shift+K** now leaves him one blow from falling as well. With six ranks he then takes 0.3 to 5 seconds, and a brand-new traveller 15 seconds to more than 100.
+
+**Needs the Mac.** The whole route. Whether the claw is seen in the grass, whether the character page is too crowded, and whether anybody cares about something nobody can feel. **How long it takes real people to get one is only calculated.**

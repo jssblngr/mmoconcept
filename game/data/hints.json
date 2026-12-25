@@ -19,6 +19,8 @@
 		"mayor_first": "First time ashore? Go and see the old man. Put your hand on him. Then the mayor.",
 		"satchel_full_largest": "No room left. Sell something to Nib, or put it in your sea chest in the Copper Kettle.",
 		"chest_full": "Your sea chest is full.",
-		"chest_second": "You have one of those with you already."
+		"chest_second": "You have one of those with you already.",
+		"keep_it": "Nobody’s here to leave it for. Better keep that.",
+		"not_now": "Not now. Something is after you."
 	}
 }

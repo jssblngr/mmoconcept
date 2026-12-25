@@ -64,6 +64,7 @@ const Coach = preload("res://coach.gd")
 const Dressing = preload("res://dressing.gd")
 const SeaChest = preload("res://sea_chest.gd")
 const Haul = preload("res://haul.gd")
+const Named = preload("res://named.gd")
 var neighbors := preload("res://neighbors.gd").new()
 # The way over the lagoon: solo play works it out, online the server says.
 const Lagoon = preload("res://lagoon.gd")
@@ -109,6 +110,7 @@ var sea          # sea.gd, tide, swell and what floats. Not on the server.
 var folk
 var muse         # muse.gd, open questions in solo play. Online the server asks.
 var coach        # coach.gd, Barrow. Solo only: online the server has him
+var named := Named.new()     # solo only: online the server keeps count
 var murmurs      # murmurs.gd, what residents say aloud nearby. Not on the server.
 # The passage from the mainland (0.58, voyage/voyage.gd): while a new traveller
 # is aboard ship it stands in for everything below. Never on the server.
@@ -185,6 +187,7 @@ func _ready():
 			fight.ward = coach
 			if get_tree().current_scene==self:
 				coach.short = Haul.read(Vault.read_json("user://"+Coach.FILE))
+				named.falls = Named.read(Vault.read_json("user://"+Named.FILE))
 		murmurs = preload("res://murmurs.gd").new()
 		add_child(murmurs)
 		murmurs.build(self)
@@ -799,7 +802,13 @@ func _unhandled_input(event):
 				else:
 					place_helper()
 			KEY_K:
-				if not net and not event.is_command_or_control_pressed() and fight.player.health>0:
+				if event.shift_pressed:
+					# Development, solo only: the next creature with a name leaves
+					# its part (named.gd), and one good blow fells it.
+					if not net and not event.is_command_or_control_pressed():
+						named.sure = not named.sure
+						fight.log_event("Development · one blow fells the next one with a name, and it leaves its part" if named.sure else "Development · those with a name are themselves again")
+				elif not net and not event.is_command_or_control_pressed() and fight.player.health>0:
 					fight.invincible = not fight.invincible
 					fight.log_event("Invincibility on · K to turn off" if fight.invincible else "Invincibility off")
 			KEY_T:
@@ -1109,6 +1118,10 @@ func _physics_process(dt: float):
 		if fight.archery.aiming:
 			fight.archery.point(fight,heading,from_hero()/size.y)
 			heading = Vector2.ZERO
+		if named.sure:
+			for s in fight.roster.list:
+				if Named.CREATURES.has(s.definition.id):
+					s.health = mini(s.health,1)
 		fight.step(heading,following,dt)
 		if helper_hurt and helper_level==motion.storey:
 			motion.block(before,[helper_at])
@@ -1894,11 +1907,18 @@ func reset(wipe: bool):
 
 func reward(kind: Dictionary, point: Vector2):
 	var first := book.practice==0
+	var part := named.fell(kind.get("id",""),book.gain_for(kind)>0,today())
+	if named.changed and get_tree().current_scene==self:
+		named.changed = not Vault.write_json("user://"+Named.FILE,named.falls)
 	if book.learn(kind)>0 and not book.exhausted:
 		fight.log_event("Visit Sella to choose a path." if first else "You learn from the hunt.")
 	panel.queue_redraw()
 	var items := book.spoils(kind)
 	persist()
+	# By itself, a step to the side, as in shared play (server/draw.gd).
+	if part:
+		fight.log_event(Named.CREATURES[kind.id].found)
+		mark_bundle(motion.resume(point+Vector2(1.1,0)) if items else point,[part])
 	if items.is_empty():
 		return
 	mark_bundle(point,items)
@@ -1928,11 +1948,17 @@ func mark_find(point,items,id: String):
 	var Piece = preload("res://world/pieces/hive.gd")
 	var lump := MeshInstance3D.new()
 	lump.name = "Lump"
-	lump.mesh = Piece.model("find",1)
-	var look: ShaderMaterial = Piece.skin("find").duplicate()
-	look.set_shader_parameter("shine",Color(paint))
-	look.set_shader_parameter("held",Vector4(0,.33,.02,.13))
-	lump.material_override = look
+	if id=="old_claw":
+		var Claw = preload("res://world/pieces/claw.gd")
+		lump.mesh = Claw.model()
+		lump.material_override = Claw.skin()
+		lump.position.y = .06
+	else:
+		lump.mesh = Piece.model("find",1)
+		var look: ShaderMaterial = Piece.skin("find").duplicate()
+		look.set_shader_parameter("shine",Color(paint))
+		look.set_shader_parameter("held",Vector4(0,.33,.02,.13))
+		lump.material_override = look
 	marker.add_child(lump)
 	var glint = land.part(marker,BoxMesh.new(),Vector3.UP*.95,Vector3(.13,.13,.13),"fff2c0")
 	glint.rotation.z = PI*.25
@@ -2063,6 +2089,10 @@ func set_down(id: String,every: bool):
 		return
 	if motion.storey!=0:
 		fight.log_event("Set things down outside.")
+		return
+	# Alone, nobody could ever pick it up again.
+	if Wardrobe.ITEMS.has(id) and Named.precious(Wardrobe.ITEMS[id]):
+		fight.log_event(Content.hint("keep_it"))
 		return
 	var items: Array = book.set_down(id,every)
 	if items.is_empty():

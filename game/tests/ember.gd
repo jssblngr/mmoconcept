@@ -490,6 +490,7 @@ func saves():
 	# Half way through the old trial: the spring had answered.
 	var old := kept.duplicate(true)
 	old.version = 16
+	preload("res://tests/places.gd").before_neck(old)
 	old.erase("coal")
 	old.visits = ["care",Coal.CALLED]
 	var g = w.people.Mara
@@ -511,6 +512,7 @@ func saves():
 	# Healers keep everything.
 	var healer := kept.duplicate(true)
 	healer.version = 16
+	preload("res://tests/places.gd").before_neck(healer)
 	healer.erase("coal")
 	healer.profession = "Healer"
 	healer.stone = true
