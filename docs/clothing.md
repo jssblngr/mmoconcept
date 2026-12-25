@@ -208,12 +208,14 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - A plate needs `Garment.coarse`: large triangles are then kept clear of the skin between their corners too.
 - What is on a head brings its own `Garment.fit`. New faces rest up to 5 cm off the figure's own head bone: use `heads()`.
 - Hands hang beside hips. Say `arm=0` for what is on the trunk or a leg there.
+- **Under a cloak** the tool now sees to four things by itself, for every garment: nothing is drawn above the cloak's collar, left-over scraps aren't either, no place draws in much further than the one beside it, and what lies under a piece goes in with it. Look all the same: at the throat, in the opening in front, and at the belt from behind.
+- **Build shape and picture together** when a set was made on another machine (no `--shape`). The layout may come out differently, and then the picture sits wrong.
 
 ### Leather
 
 ![The leather set on nine bodies, from in front and behind, and running in a long cloak](art/clothing/leather.jpg)
 
-*25 December, on `claude/equip-leather`. Made by [wear_leather.py](../tools/looks/wear_leather.py) from [the painting](art/concepts/equipment/leather.jpg). Tested on Linux, not on a Mac. Only looks, and nobody can come by it yet: **U** in solo play to try it on.*
+*Since 25 December. Made by [wear_leather.py](../tools/looks/wear_leather.py) from [the painting](art/concepts/equipment/leather.jpg). Tested on Linux, not on a Mac. Only looks, and nobody can come by it yet: **U** in solo play to try it on.*
 
 | Piece | Made for | Triangles | What stands off the body |
 | --- | --- | ---: | --- |
@@ -228,18 +230,12 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 **Known flaws**
 - **Running, the front strips ride up on the leg that is in front.** They go with the thigh and nothing tears, but the thigh turns at the hip, well behind them, so they fold away under the short skirt.
-- **In a cloak, close up:** a few specks of leather or linen come through at the shoulders, most on the Human man and the Dwarf man. 
+- **In a cloak, close up:** a speck of leather comes through at the Dwarf man's shoulder, and the Minou woman's belt has a thin ragged line behind.
 - **The Frosk's throat** has a ragged edge over the collar, as it has over every shirt.
 - **The Dwarf man:** a speck of leather shows on his shoulder plates from behind, and one of legging between the strips.
 - **The Minou woman's short skirt** is pushed up a little by her tail.
 - **The linen has dark smudges** beside the seams, from the painting's shadows. The buckle on the boots is painted, and there is one on the inside too.
 - **In the painted boots** a little of the leggings may show at the back of the calf.
-
-**Checked,** on Linux. No Mac, and no frame rate was measured.
-- **Tests on the final build:** worn (698 checks), clothes, guise, content, wire, traveler and `life.sh`, all without failures. `tests/worn.gd` wasn't changed.
-- **Looked at in the final build:** the set at full length from two sides on ten bodies. The jerkin close up from the front, the side and the back, and in the green cloak, on the Human man and woman, the Elf woman and the Knott man. Running in the long orange cloak on the Human and Minou women.
-- **Only in builds shortly before it:** the set from the front, the side and the back on all fourteen. The other cloaks, running, swinging a sword, and the mixes with the painted clothes and the fine shirt, each on some bodies. The game's own camera, on four.
-- **Not looked at:** every mix on every body, and running in a mix with the painted clothes.
 
 **Two lessons for the next set**
 - `over={"hose": ...}` also pushes sleeves off the hip. Give it a function that leaves the arms out.
@@ -249,7 +245,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 
 ![The mail on several bodies](art/clothing/mail.jpg)
 
-*25 December, on `claude/equip-mail`. Tested on Linux, not on a Mac. Nobody can come by it yet: solo, **U**, then the character page.*
+*Since 25 December. Tested on Linux, not on a Mac. Nobody can come by it yet: solo, **U**, then the character page.*
 
 - **Five pieces,** after [the painted sheet](art/concepts/equipment/mail.jpg): hauberk, leggings, gloves, boots and coif. Hauberk, leggings and gloves are for all fourteen bodies, boots and coif for the ten each that can wear them.
 - **The rings are one pattern everywhere,** drawn by [wear_mail.py](../tools/looks/wear_mail.py) and not taken from the painting, which only has them where it looks straight on. The cloth is laid out flat first, so they aren't smeared anywhere.

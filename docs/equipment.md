@@ -116,8 +116,8 @@
 ![The fine shirt in woad on all fourteen bodies](art/clothing/fine-shirt.jpg)
 
 - **A way to make a garment once and fit it to all fourteen bodies,** with its colours from a painted sheet.
-- **The fine shirt.** Leather gloves, leggings and boots as a first draft.
-- **The mail,** all five pieces, on `claude/equip-mail`: [how it looks and what is wrong with it](clothing.md#mail).
+- **The fine shirt,** the worked example for all the rest.
+- **Leather, mail and the frontier's plate,** fourteen pieces in all, looked at on everybody, at a run and in cloaks: [how they look and what is wrong with them](clothing.md#leather).
 - **The rules:** who can wear boots, hats and skirts. A place for gloves, saved and shown to others.
 - **Pictures** in the bag and on the character page for everything on the list that is worn.
 - **A trunk to try things on.** **U** in solo play, then choose on the character page. Nothing in it is yours or is saved.
@@ -126,9 +126,9 @@
 
 | Session | Branch | Makes |
 | --- | --- | --- |
-| Leather | `claude/equip-leather` | Jerkin, leggings, gloves, boots |
-| Mail | `claude/equip-mail` | Hauberk, leggings, gloves, boots, coif |
-| Plate | `claude/equip-plate` | Harness, leg plates, gauntlets, sabatons, helm. Then the Requited's, with the tabard |
+| Leather, *done and joined* | `claude/equip-leather` | Jerkin, leggings, gloves, boots |
+| Mail, *done and joined* | `claude/equip-mail` | Hauberk, leggings, gloves, boots, coif |
+| Plate, *done and joined;* the Requited's being made | `claude/equip-plate` | Harness, leg plates, gauntlets, sabatons, helm. Then the Requited's, with the tabard |
 | Clothes | `claude/equip-clothes` | Both skirts, the quilted coat, felt hat, ankle wraps |
 
 They start from this branch, and I join them back here. Nothing goes to `main` without the creator's word.

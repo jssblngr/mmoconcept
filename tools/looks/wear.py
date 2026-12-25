@@ -954,6 +954,32 @@ def glb(path, name, v, tris, uv, n, w, rest, more):
     return len(at_)
 
 
+def gentle(g, v, into, most, out, deep, slope=.6):
+    """Next to a place that may not draw in far, the others don't either: more than so much of the way between them would tear the cloth.
+    And what another piece lies over goes in with it, or it would come through. most: how far each may. out: how far it is off the skin."""
+    one = g.one
+    piece = np.zeros(len(v), int)
+    piece[g.tris.ravel()] = np.repeat(g.face["group"].astype(int), 3)
+    far, i = cKDTree(v).query(v, k=24)
+    drawn = np.zeros(len(v), bool)
+    drawn[g.tris[g.face["hidden"] == 0]] = True
+    gap = out[i] - out[:, None]
+    above = (piece[i] != piece[:, None]) & drawn[i] & (gap > .001) & (far < gap + .25 * deep)
+    into = np.minimum(np.maximum(into, np.where(above, into[i] - .5 * gap / deep, 0).max(1)), most)
+    e = np.unique(np.sort(one[np.concatenate([g.tris[:, [0, 1]], g.tris[:, [1, 2]], g.tris[:, [2, 0]]])], 1), axis=0)
+    e = e[e[:, 0] != e[:, 1]]
+    at = np.zeros((one.max() + 1, 3))
+    at[one] = v
+    step = slope * np.linalg.norm(at[e[:, 0]] - at[e[:, 1]], axis=1) / deep
+    low = np.full(len(at), 9.)
+    np.minimum.at(low, one, into)
+    for _ in range(12):
+        was = low.copy()
+        np.minimum.at(low, e[:, 0], was[e[:, 1]] + step)
+        np.minimum.at(low, e[:, 1], was[e[:, 0]] + step)
+    return np.minimum(into, low[one])
+
+
 @lru_cache(None)
 def throat(body):
     """How high the middle of a cloak's collar lies in front. A shirt that shows above it would only be shreds of a neckline."""
@@ -1016,7 +1042,7 @@ def dress(g, body):
         d, i = cKDTree(p_[shown]).query(v)
         out_ = np.maximum(under(body)[0]["skin"].out(v)[0], 0)
         most = np.where(d < .03 * k + 1.5 * out_, deep[shown][i] + np.maximum(.65 * out_ - .002 * k, 0) / (DEEP * k), 9)
-        into = into if g.cloaked else np.minimum(into, most)
+        into = into if g.cloaked else gentle(g, v, into, most, out_, DEEP * k)
         # What would be torn by it, as an edge that is turned in, isn't drawn there either.
         side = lambda p: np.linalg.norm(p - np.roll(p, -1, 1), axis=2).max(1)
         torn = side(v[t] - n.reshape(-1, 3, 3) * (np.clip(into, 0, 1) * DEEP * k)[t][..., None]) > side(v[t]) * 1.6 + .012 * k
