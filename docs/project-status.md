@@ -2,6 +2,18 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.80 · Company for Gawky · 25 December
+
+**Creator direction.** "Keep the confused looking frog, but add a earth, moon, and sun behind him. Use Google Nano Banana for the art for this." On `claude/stoic-goodall-1meu28`, not yet on `main`. Built and tested on Linux, not yet tried on a Mac. One picture changed and nothing else: version, protocol, archive, tile check and saves are as before.
+
+![The loading screen, and choosing a traveller](art/splash/screens.jpg)
+
+**Mac playtest route (one minute).** Pull, open Godot once and let the import finish, then press **F5**. Look at him while the bar runs, in a window and full screen. Then start your server and sign in: he moves over, and the panel covers a little of the Earth.
+
+*To judge:* is he still the first thing you look at? Is the Sun too close to his orange eye?
+
+[How it was made, and the terms](art/splash/README.md)
+
 ## 0.80 · Mab, and a Fighter's ember · 25 December
 
 **Creator direction.** "Start Mab and the coal", the first step towards classes without a lock. On the ember's strength: a Fighter's may mend anybody but refills very slowly, "since they don't really get access to spirit regen that's a core healer trainer". [Direction and choices](decisions.md#25-december--mab-and-a-fighters-ember)

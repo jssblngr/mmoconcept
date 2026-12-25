@@ -1,0 +1,24 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "16:9",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/splash/layout.png",
+   "sha256": "06209e02734defdfd6e5f6d72e577c133c41326b6d338a0cd698373bc5ad3007"
+  },
+  {
+   "file": "docs/art/splash/study.jpg",
+   "sha256": "edf2afcce2e56e529b6bc70eb6ce99afd2e2124b7b30ee4c581dabee172fe471"
+  }
+ ],
+ "prompt": "Paint a wide theatre backdrop for a fantasy game's title picture. A frog will be placed in front of it later, so do not paint him: no frog, no person, no figure, no silhouette.\n\nThe FIRST picture is an exact layout sketch: three plain discs on dark green. Keep every disc exactly where it is and exactly that size, and paint each one:\n- Gold disc on the left: THE SUN. Gold leaf and fine engraved hatching, with short, wavy, hand-drawn rays all round it and a soft amber glow. No face.\n- Pale disc in the middle at the top: THE MOON. A plain old rock, chalky silver, cratered, full, with a faint cold glow. No face.\n- Teal disc on the right: THE EARTH OF AN INVENTED WORLD. It is NOT our planet: no Africa, no Americas, no Europe, no Asia, no Australia, nothing that looks like a real map. One big crooked mossy green island in the middle, shaped a little like a crab's claw, with forests, brown hills and a white mountain top, and a scatter of small round isles about it in a deep teal sea. Verdigris and moss, a few curls of white cloud, a faint sea-green glow.\n\nOne thin brass orbit line runs behind the three in a single gentle arc from the Sun through the Moon to the Earth and fades away soon after each end.\n\nThe SECOND picture is a small finished study of this very painting. Paint it again, large and with finer detail: the same Sun and rays, the same Moon, the same Earth with the same crooked green island and small isles, the same thin arc, the same mist and stars, all in the same places. It is a hand-coloured almanac engraving come to life: fine ink outlines and hatching over rich painted colour, warm light from the upper left.\n\nBetween the bodies is dim, painterly, mossy green mist, a little lighter in the centre of the picture, and a very few faint small stars.\n\nThe background is very dark green, exactly #13211e. The left and right edges, the corners, the top edge and the whole lower half of the picture are nothing but that flat dark green, with no lines, no vignette and no texture there.\n\nNo text, no letters, no border, no frame.",
+ "sha256": "267311903210dcbf562339e0d65548c25cad78fcda2a9b8b733126bf07695152",
+ "tokens": {
+  "input": 2738,
+  "output": 1680,
+  "thought": 777
+ }
+}

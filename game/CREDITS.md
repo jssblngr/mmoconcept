@@ -234,6 +234,12 @@ after no real person.
 The Frosk heads (thoom_* in the same folder) begin from no one's mesh, scan or photograph. Their
 shape, hide, eyes and crowns are drawn by tools/looks/frosk_*.py.
 
+## The loading screen
+
+The Sun, the Moon and the Earth behind Gawky in game/art/splash.png were painted by Google's
+Nano Banana, a generative AI, from the project's own words and sketch. Gawky is the game's own
+model. The record is in docs/art/splash of the source repository.
+
 ## Engine
 
 Made with Godot Engine (https://godotengine.org/license), MIT licence.

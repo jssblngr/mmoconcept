@@ -3,6 +3,8 @@ extends SceneTree
 # Gawky, the Frosk whose eyes look two ways, sitting for his likeness.
 #   cd game; xvfb-run -a godot --audio-driver Dummy --rendering-driver opengl3 -s ../tools/splash.gd
 # It writes game/art/splash.png. The edges are splash.gd's GROUND, so that it has no edge on a wider screen.
+# Behind him hang the Sun, the Moon and the Earth, who lent everybody what they have. Google's Nano Banana
+# painted those (docs/art/splash/README.md). He is the game's own, and nothing of him was painted over.
 const Traveler = preload("res://traveler.gd")
 const Guise = preload("res://guise.gd")
 const Painted = preload("res://painted.gd")
@@ -12,6 +14,7 @@ const GROUND := Color("13211e")
 const SIZE := Vector2i(1920,1080)
 const ONE := 1080                        # the portrait, square
 const TOP := -38                         # and where its top edge is
+const BEHIND := "res://../docs/art/splash/lenders.jpg"
 
 func _init():
 	run()
@@ -59,6 +62,9 @@ func run():
 		await process_frame
 	var likeness := glass.get_texture().get_image()
 	likeness.resize(ONE,ONE,Image.INTERPOLATE_LANCZOS)
+	var lenders := Image.load_from_file(ProjectSettings.globalize_path(BEHIND))
+	lenders.convert(Image.FORMAT_RGB8)
+	lenders.resize(SIZE.x,SIZE.y,Image.INTERPOLATE_LANCZOS)
 	# The painter's cloth behind him, lit in the middle, and the dark he fades into.
 	var cloth := FastNoiseLite.new()
 	cloth.seed = 7
@@ -72,6 +78,10 @@ func run():
 			var away := Vector2((x-SIZE.x*.5)/640.0,(y-400.0)/470.0).length()
 			var lit := pow(clampf(1.0-away,0.0,1.0),1.25)*(1.0+.55*cloth.get_noise_2d(x,y))
 			var c := GROUND.lerp(glow,clampf(lit,0.0,1.0))
+			# The painting on the cloth, wherever it is the brighter, and none of it near an edge.
+			var hung := smoothstep(0.0,140.0,x)*smoothstep(0.0,140.0,SIZE.x-1.0-x)*smoothstep(0.0,30.0,y)*(1.0-smoothstep(560.0,680.0,y))
+			var painted := GROUND.lerp(lenders.get_pixel(x,y),hung)
+			c = Color(maxf(c.r,painted.r),maxf(c.g,painted.g),maxf(c.b,painted.b))
 			var at := Vector2i(x-left,y-TOP)
 			if at.x>=0 and at.x<ONE and at.y>=0 and at.y<ONE:
 				var p := likeness.get_pixelv(at)
