@@ -438,7 +438,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath15_22a","creature":"marmot","count":6,"at":[2970.5,4288.5],"variant":"moor_marmot"}
+		{"name":"Heath15_22a","creature":"marmot","count":6,"at":[2970.5,4288.5],"variant":"moor_marmot"},
+		{"name":"Prowl15_22a","creature":"stoat","count":2,"at":[3031.5,4378.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
+		{"name":"Prowl15_22b","creature":"boar","count":2,"at":[2902.5,4395.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl15_22c","creature":"wolf","count":4,"at":[3036.5,4264.5],"variant":"grey_wolf: 1, white_wolf: 2"},
+		{"name":"Prowl15_22d","creature":"gulon","count":1,"at":[2892.5,4290.5],"variant":"gulon: 2, hoary_gulon: 1"}
 	],
 	"residents": [],
 	"regions": [

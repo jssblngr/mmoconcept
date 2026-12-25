@@ -349,7 +349,8 @@
 	"dens": [
 		{"name":"Wild7_29","creature":"hound","count":2,"at":[1477.0,5715.0],"variant":"gloam_hound"},
 		{"name":"Meadow7_29c","creature":"deer","count":4,"at":[1394.5,5627.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow7_29h","creature":"grouse","count":5,"at":[1496.5,5608.5],"variant":"meadow_grouse"}
+		{"name":"Meadow7_29h","creature":"grouse","count":5,"at":[1496.5,5608.5],"variant":"meadow_grouse"},
+		{"name":"Prowl7_29a","creature":"strider","count":1,"at":[1393.5,5717.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

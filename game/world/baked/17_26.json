@@ -346,7 +346,9 @@
 		[3406.683,5127.173,0.802]
 	],
 	"groups": [1,1,1,1,1,1,12,7,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl17_26a","creature":"crab","count":3,"at":[3440.5,5042.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"RegJonnsBridge2","region":"jonns_bridge","at":[3390.0,5176.0]}

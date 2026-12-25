@@ -4,6 +4,26 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.77 · Teeth · 25 December 2026
+
+![New creatures of the woods, the fields and the ponds](art/danger/kinds.jpg)
+
+- **The country between the settlements is wild now.** There are nearly twice as many creatures, almost everywhere. If you are new, don’t run for Cedarhearth alone.
+- **They aren’t where you left them.** Creatures move about while nobody is looking, so there is no safe line to learn by heart.
+- **They notice you from further off, and they run.** Most are a little quicker than you, for a few seconds. Then they need their breath.
+- **No two are quite alike.** Watch how one behaves before you decide what to do about it.
+- **New ones to meet:** lynx and gulons, horned beetles, newts by the water, and old acquaintances in colours you haven’t seen.
+- **More to begin on near Pebblewick,** in the first fields and along the shore.
+- **The road to Chum’s Toll is as quiet as ever.** Barrow would be the first to complain.
+- **Host and players update together.** Travelers are kept. A traveler who carries one of the new pelts can’t be opened by older versions.
+
+## 0.76.1 · Room for more people · 25 December 2026
+
+- **More of us fit in one world.** The server does the same work with much less effort.
+- **When it is too full, it goes slower** and nobody is thrown out. Before, people lost their connection.
+- **Hosts:** type `status` to see how hard the server is working. [How many people yours can hold](host-guide.md)
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.76 · A real dagger · 25 December 2026
 
 ![The dagger, the sword and the maul, each from ready to struck](art/weapons/three.jpg)

@@ -358,7 +358,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow24_22a","creature":"fox","count":1,"at":[4764.5,4363.5],"variant":"red_fox"},
-		{"name":"Meadow24_22q","creature":"hare","count":4,"at":[4716.5,4248.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow24_22q","creature":"hare","count":4,"at":[4716.5,4248.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl24_22a","creature":"crab","count":2,"at":[4627.5,4288.5],"variant":"shingle_crab: 2, cove_crab: 1, blue_crab: 1"},
+		{"name":"Prowl24_22b","creature":"stoat","count":4,"at":[4658.5,4402.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl24_22c","creature":"strider","count":1,"at":[4793.5,4280.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl24_22d","creature":"bristleback","count":1,"at":[4682.5,4333.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="2_r2"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="prowl_den"]
 
 [node name="Tile" type="Node3D" unique_id=660953333]
 script = ExtResource("1_r1")
@@ -12,3 +13,5 @@ script = ExtResource("1_r1")
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
 kinds = PackedStringArray("plants/cattails_a", "plants/heather_a", "plants/marsh_reeds", "plants/sedge_a", "rocks/glacial_b", "rocks/mossy_rock_e", "trees/sapling_a")
 things = PackedFloat32Array(6, 88.8, 0.17, 12.9, 285, 1.12, 1, 85.6, 0.02, 18.5, 7, 1.30, 1, 92.9, 0.31, 4.8, 351, 0.86, 2, 90.6, -0.04, 37.6, 166, 0.82, 5, 90.4, -0.03, 33.1, 110, 0.95, 3, 88.1, -0.02, 26.2, 27, 1.18, 3, 78.3, -0.03, 2.0, 332, 1.09, 3, 85.9, -0.04, -14.0, 229, 1.20, 0, 91.6, -0.03, -12.4, 263, 0.85, 4, 89.8, -0.04, -15.9, 50, 1.37)
+
+[node name="Markers" type="Node3D" parent="." unique_id=1730522526]

@@ -55,15 +55,18 @@ Each kind (`"rat"`, `"hound"`, …) has:
 | Field | Meaning |
 | --- | --- |
 | `habit` | How it behaves: `skittish`, `territorial`, `pack`, `ambusher`, `roamer` or `sentinel`, and since 0.48 `herd`, `flock`, `wary`, `prowler`, `guardian`, `stalker`, `lunger` or `lure`, and since 0.49 `swarm` (the redjaws). The file's `habits` section explains each one and lists its settings in plain words. |
-| `shape` | How it is drawn: `rodent`, `weaver` (the bristleback), `hopper`, `crab`, `stoat`, `strider`, `hound` or `mossback`. |
+| `shape` | How it is drawn: `rodent`, `weaver` (the bristleback), `hopper`, `crab`, `stoat`, `strider`, `hound` or `mossback`, the wild animals of 0.48, and since 0.77 `lynx`, `gulon`, `newt` or `beetle`. |
 | `health` | Hits it takes. |
 | `radius`, `hold_off` | Its body for spacing, and how close a traveller can come. |
 | `respawn`, `spread` | Seconds before it comes back after falling, and how far from its den. |
 | `xp`, `lesson` | The experience a kill gives a fresh traveller, and how much it has to teach on the hidden standing scale ([what a kill teaches](economy.md#039--what-a-kill-teaches)). |
 | `drops` | Chance of each item per kill, for example `{"hare_pelt": 0.2}`. |
 | `underfoot`, `errand` | Optional. Small enough to slip past a standing traveller; counts for Orris's wage. |
+| `range` | Since 0.77. How far from its marker a den may be. While nobody is near, a den moves ([country.gd](../game/country.gd)). 0 keeps it on the marker. |
+| `run_speed`, `wind` | Since 0.77, for `territorial`, `pack` and `roamer`. How fast it runs at somebody from further off, and for how many seconds before it has to slow down for breath. `chase_speed` is for the last few steps. A traveller runs at 6.5. |
+| `tempers` | Since 0.77. How often it has each temper, compared with the others: `{"steady": 2, "bold": 1}`. The tempers are described in the file's own `tempers` section, where `notice`, `follow`, `wait`, `run` and `wind` multiply the creature's numbers. A variant may have its own. |
 | the habit's settings | For example `aggro_radius`, `chase_speed`, `give_up_distance`, `leash`, `damage`, `bite_interval`, `flee_radius`, `call_radius`, `loop_radius`, `watch_radius`. Every distance at which it notices or chases must be under 50 m. |
-| `variants` | Two or three variants by id (the redjaws have nine, their castes). The first is the usual one. Each has `weight`, `tint` (a hex colour; `ffffff` leaves the coat alone) and `scale`, and may change any number above or any habit setting, and its drops. Leave a number out to keep the kind's. |
+| `variants` | Two to five variants by id (the redjaws have nine, their castes). The first is the usual one. Each has `weight`, `tint` (a hex colour; `ffffff` leaves the coat alone) and `scale`, and may change any number above or any habit setting, and its drops. Leave a number out to keep the kind's. |
 
 `kill_lines` holds what the log says when a creature falls: `defeat` while it still teaches, `little` when it barely does, `slaughter` when it teaches nothing. Each needs `{name}` and may not contain digits.
 
@@ -86,6 +89,8 @@ A variant may also have its own `respawn`, as the elder mossback does.
 **Add a variant.** Under the kind's `variants`, copy an existing entry and give it a new id, for example `"marsh_hare"`. Change its `tint`, `scale` and any numbers. Add its name under `"creatures"` in names.json: `"marsh_hare": "marsh hare"`. Give it `"weight": 0` if it should appear only where a den asks for it. Press F5.
 
 **Add a kind.** Copy a whole kind with the habit and shape you want, give it a new id and its own first variant (the first variant's id is usually the kind's), and name every variant in names.json. New drops need an entry in items.json first (and a price under Nib's `buys` to make it sellable).
+
+**Dens of the open country** (0.77) are not placed by hand. [prowl.py](../tools/penobay/prowl.py) rolls 1,908 of them from its tables (`NEAR`, `FIRST`, `HUNTERS`, `QUIET`), and `python3 tools/penobay/prowl.py roll`, then `patch`, writes them into the tiles. Bake afterwards. Who suits which distance is in [hunting](hunting.md).
 
 **Add a den.** In a tile, drag in `world/markers/den.tscn` and choose the kind, how many and, optionally, a variant or a mix ([workshop](workshop.md#4-dens-residents-regions-ways-the-font-and-the-arrival-point)).
 

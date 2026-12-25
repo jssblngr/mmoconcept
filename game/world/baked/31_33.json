@@ -1260,7 +1260,9 @@
 	"dens": [
 		{"name":"Spruce31_33a","creature":"wolf","count":4,"at":[6092.5,6481.5],"variant":"grey_wolf: 3, black_wolf: 1"},
 		{"name":"Spruce31_33e","creature":"bear","count":1,"at":[6076.5,6361.5],"variant":"brown_bear: 2, old_bear: 1"},
-		{"name":"Spruce31_33g","creature":"grouse","count":4,"at":[5983.5,6445.5],"variant":"wood_grouse"}
+		{"name":"Spruce31_33g","creature":"grouse","count":4,"at":[5983.5,6445.5],"variant":"wood_grouse"},
+		{"name":"Prowl31_33a","creature":"hound","count":3,"at":[6133.5,6416.5],"variant":"gloam_hound: 1, holt_hound: 1"},
+		{"name":"Prowl31_33b","creature":"gulon","count":1,"at":[6026.5,6508.5],"variant":"gulon: 3, hoary_gulon: 1"}
 	],
 	"residents": [],
 	"regions": [],

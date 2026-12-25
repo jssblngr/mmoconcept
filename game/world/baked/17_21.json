@@ -392,7 +392,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath17_21a","creature":"fox","count":1,"at":[3349.5,4112.5],"variant":"moor_fox"}
+		{"name":"Heath17_21a","creature":"fox","count":1,"at":[3349.5,4112.5],"variant":"moor_fox"},
+		{"name":"Prowl17_21a","creature":"stoat","count":4,"at":[3387.5,4175.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
+		{"name":"Prowl17_21b","creature":"strider","count":1,"at":[3277.5,4150.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 2"},
+		{"name":"Prowl17_21c","creature":"hound","count":3,"at":[3390.5,4056.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

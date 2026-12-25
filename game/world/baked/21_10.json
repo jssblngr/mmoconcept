@@ -310,7 +310,9 @@
 		[4051.054,2108.709,0.616]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl21_10a","creature":"moose","count":2,"at":[4069.5,2104.5],"variant":"cow_moose: 2, bull_moose: 1"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

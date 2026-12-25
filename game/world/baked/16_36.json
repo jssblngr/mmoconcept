@@ -418,7 +418,10 @@
 	"dens": [
 		{"name":"Heath16_36a","creature":"grouse","count":7,"at":[3240.5,7033.5],"variant":"moor_grouse"},
 		{"name":"Heath16_36c","creature":"mossback","count":1,"at":[3144.5,6953.5],"variant":"lichen_mossback"},
-		{"name":"Heath16_36i","creature":"deer","count":7,"at":[3121.5,7092.5],"variant":"stag: 1, doe: 3"}
+		{"name":"Heath16_36i","creature":"deer","count":7,"at":[3121.5,7092.5],"variant":"stag: 1, doe: 3"},
+		{"name":"Prowl16_36a","creature":"bristleback","count":2,"at":[3102.5,7025.5],"variant":"rust_bristleback: 3, black_bristleback: 1"},
+		{"name":"Prowl16_36b","creature":"bristleback","count":2,"at":[3237.5,6956.5],"variant":"rust_bristleback: 3, black_bristleback: 1"},
+		{"name":"Prowl16_36c","creature":"strider","count":2,"at":[3172.5,7016.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 2"}
 	],
 	"residents": [],
 	"regions": [],

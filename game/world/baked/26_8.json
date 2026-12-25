@@ -488,7 +488,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Marsh26_8b","creature":"heron","count":1,"at":[5096.5,1693.5],"variant":"grey_heron"}
+		{"name":"Marsh26_8b","creature":"heron","count":1,"at":[5096.5,1693.5],"variant":"grey_heron"},
+		{"name":"Prowl26_8a","creature":"heron","count":2,"at":[5025.5,1565.5],"variant":"grey_heron"},
+		{"name":"Prowl26_8b","creature":"newt","count":3,"at":[5134.5,1575.5],"variant":"spotted_newt: 3, red_newt: 1"},
+		{"name":"Prowl26_8c","creature":"strider","count":1,"at":[5034.5,1660.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [

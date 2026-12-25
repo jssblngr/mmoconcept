@@ -102,7 +102,7 @@ Keep even the old free Ember mantle. Stripping it would change an established si
 - **Passwords.** PBKDF2-HMAC-SHA256 at 600,000 rounds, built on Godot's HMAC and checked against RFC test vectors. Argon2 or bcrypt would need a native extension, and this is the established standard that is available.
 - **Registration.** By invitation code from the host's console. Recovery is a host-issued one-time code. No email.
 - **Storage.** Atomic JSON files behind one storage interface, not SQLite yet. See [multiplayer](multiplayer.md#saving) for the trade-off and the point where SQLite earns its cost.
-- **Replication.** Per-viewer snapshots within 50 m, packed binary. That fits 10 players easily. A spatial grid, shared row encoding and deltas are the measured next step toward 100 ([numbers](playtesting.md#036--the-online-world)).
+- **Replication.** Per-viewer snapshots within 50 m, packed binary. That fits 10 players easily. The spatial grid and shared row encoding came with [more people at once](#25-december--more-people-at-once). Deltas are still to do.
 - **Hosting.** Recommend a small Linux VPS for the always-on world, and rehearse on the Mac. A sleeping laptop cannot keep the world alive, and home hosting means opening a port. Packages exist for Linux (x86-64 and ARM), Windows and Mac servers, so the world can move.
 - **Clients.** Unsigned and ad-hoc signed for the private playtest. Signing and notarization cost money and can wait for a wider audience.
 
@@ -1187,6 +1187,22 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
 
 They are gone from today's files. The Git history still has them.
 
+## 0.77 · Danger
+
+**Creator direction, 25 December.** *"There's still large swaths of land with no danger. Creatures need to be more random and widespread in their environments. I shouldn't be able to run for 10 minutes and encounter only one or two creatures that are easily avoidable. There's almost no risk for a new character running to Cedarhearth or beyond. Those journeys need to be very risky especially for newer players. The exception should be the road to Chum's Toll, since Barrow travels that road, it should be infrequent that he dies."* Aggro and follow distances may grow "by quite a bit", with "new and random enemy AIs", more types of creatures and recolours. The same day the creator asked for a review of what new players hunt, where, and until when. It is in [hunting](hunting.md).
+
+**Chosen for the prototype, open to change.**
+
+- **Dens move while nobody looks,** instead of creatures appearing out of nothing near a traveller. What lives somewhere is still decided on the map, so a place keeps its character. Where exactly it stands today is luck.
+- **Quicker than you, but not for long.** Most of what hunts runs at 7 to 7.8 where a traveller runs at 6.5, for three to five seconds. A gulon is barely quicker and hardly tires. The small newts are slower than a runner, for a newcomer’s sake. Constant speed above the traveller's would make every meeting a fight, and below it none.
+- **Tempers in place of more statistics.** Nine ways of behaving, drawn at random for each creature each time it comes back. Each has something to see, because numbers stay hidden.
+- **Quiet ground is a rule, not a gap in the map.** No den moves within earshot of the supply road or of a doorstep, and none nearer to a village than its marker is. Whatever chases somebody follows them there all the same, so a traveller can still bring trouble to Barrow.
+- **The country hardens with the walk from Pebblewick,** in steps at 420, 650 and 1,050 m.
+- **What waits in ambush still surprises.** Crabs, lurkers and toads notice late on purpose.
+- **Each recolour has a manner of its own,** by the rule that a variant must be told apart by eye and by habit.
+
+**For the creator to judge:** whether 10 to 14 meetings in ten minutes is right or too much, whether archers should reach further now that most hunters notice first, and whether anybody in Pebblewick should say which way is gentle.
+
 ## 25 December · Healers not made to be alone
 
 **Creator direction.** Healers "should stop being able to solo stronger creatures due to lower damage output" and accuracy: from about 150 ranks they have a hard time with anything that still teaches them. Until 50 ranks they are to be as fast as Fighters or faster. Asked to confirm the change to Healers who exist: "Yes, change Healers".
@@ -1469,3 +1485,14 @@ They are gone from today's files. The Git history still has them.
 - **An arrow costs what it always did,** whatever hangs at the hip. Bram's hilt no longer makes a shot dearer.
 - **The arms are moved in code** for the dagger and the maul, as for the torch and the bow. Nothing is fitted to a body, so the new bodies can come in underneath.
 - **A maul is lent by a key in solo play only,** and never saved. The server has no message for it.
+
+## 25 December · More people at once
+
+**Creator direction.** "I'd love to have 100+ players on at a time", "I intentionally force group play for this old school, almost sandbox mmo", and "We definitely need to address the player scale issue."
+
+**Chosen by engineering, with no change to play.** Look only at who is near, write each traveller down once for everybody who sees them, spread the saves over the ticks, and let an overloaded world run slow instead of losing people. The [measurements](playtesting.md#room-for-more-people) say what that gives.
+
+**Open, for the creator.**
+- **`max_players` stays at 24 by default** until a Mac has shown how a crowd looks and runs. It is one line in server.cfg.
+- **Saving while walking.** Everybody is saved four times a second. That is the largest single cost left that is not play, about a seventh of the server's work at 50 people. Once a second for mere walking, with gains, wounds and belongings still saved at once, would cost a crash up to a second of steps.
+- **A crowd of 100 in one spot** needs less said about those further off, or only what changed. Both change the protocol and how far-off people move.

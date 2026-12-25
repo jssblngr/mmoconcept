@@ -359,7 +359,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow16_13a","creature":"hare","count":4,"at":[3225.5,2661.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow16_13h","creature":"wolf","count":4,"at":[3146.5,2566.5],"variant":"grey_wolf"}
+		{"name":"Meadow16_13h","creature":"wolf","count":4,"at":[3146.5,2566.5],"variant":"grey_wolf"},
+		{"name":"Prowl16_13a","creature":"hound","count":2,"at":[3249.5,2576.5],"variant":"holt_hound"},
+		{"name":"Prowl16_13b","creature":"bristleback","count":2,"at":[3150.5,2665.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl16_13c","creature":"stoat","count":2,"at":[3204.5,2504.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl16_13d","creature":"beetle","count":1,"at":[3097.5,2625.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

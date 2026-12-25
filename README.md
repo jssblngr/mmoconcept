@@ -2,7 +2,7 @@
 
 A small cooperative fantasy MMORPG in the making, built in Godot and played with friends. You steer into creatures to fight them and into friends to mend them. The world keeps its secrets, and some of them take two of you.
 
-**Now: 0.76.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
+**Now: 0.77.0, 25 December 2026.** It is played from the `main` branch, alone or together. It is still a prototype: names, numbers and prices will change, and new things usually reach `main` before anybody has played them.
 
 [What's new](docs/whats-new.md) · [Play](#play) · [Maps](docs/world-map.md) · [Player guide](docs/player-guide.md) · [Host a world](docs/host-guide.md) · [Project status](docs/project-status.md)
 
@@ -12,6 +12,10 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 | ![The map, by the font in Pebblewick](docs/art/map/page.jpg) | ![Sunset from the cliffs](docs/art/alive/viewpoint-sunset.jpg) |
 
 ## What's new
+
+**0.77 · Teeth.** The country between the settlements is wild now. Creatures are nearly everywhere, never quite where you left them, and quicker than they were. There are new ones too, and more to begin on near Pebblewick. The road to Chum's Toll is still quiet.
+
+**0.76.1 · Room for more people.** A full world slows down where it used to cut people off, and it takes many more to fill it.
 
 **0.76 · A real dagger.** Whoever steps ashore from now on fights with the captain’s dagger, and it is one: quick, light and close. Everybody else keeps their sword.
 

@@ -422,7 +422,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow17_27a","creature":"fox","count":1,"at":[3368.5,5204.5],"variant":"red_fox"},
-		{"name":"Shore17_27g","creature":"heron","count":2,"at":[3281.5,5278.5],"variant":"grey_heron"}
+		{"name":"Shore17_27g","creature":"heron","count":2,"at":[3281.5,5278.5],"variant":"grey_heron"},
+		{"name":"Prowl17_27a","creature":"wolf","count":4,"at":[3443.5,5234.5],"variant":"grey_wolf"},
+		{"name":"Prowl17_27b","creature":"stoat","count":3,"at":[3355.5,5320.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl17_27c","creature":"stoat","count":3,"at":[3430.5,5312.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

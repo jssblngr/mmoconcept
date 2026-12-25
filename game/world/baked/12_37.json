@@ -425,7 +425,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath12_37b","creature":"grouse","count":6,"at":[2449.5,7285.5],"variant":"moor_grouse"},
-		{"name":"Heath12_37e","creature":"grouse","count":7,"at":[2429.5,7160.5],"variant":"moor_grouse"}
+		{"name":"Heath12_37e","creature":"grouse","count":7,"at":[2429.5,7160.5],"variant":"moor_grouse"},
+		{"name":"Prowl12_37a","creature":"gulon","count":1,"at":[2364.5,7175.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl12_37b","creature":"beetle","count":3,"at":[2384.5,7256.5],"variant":"rust_beetle: 2, midnight_beetle: 1"}
 	],
 	"residents": [],
 	"regions": [],

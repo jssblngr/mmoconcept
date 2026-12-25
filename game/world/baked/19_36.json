@@ -382,7 +382,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Felled19_36a","creature":"hare","count":3,"at":[3795.5,7027.5],"variant":"field_hare"},
-		{"name":"Felled19_36f","creature":"hare","count":2,"at":[3742.5,6918.5],"variant":"field_hare"}
+		{"name":"Felled19_36f","creature":"hare","count":2,"at":[3742.5,6918.5],"variant":"field_hare"},
+		{"name":"Prowl19_36a","creature":"hare","count":2,"at":[3781.5,7095.5],"variant":"field_hare"},
+		{"name":"Prowl19_36b","creature":"fox","count":1,"at":[3801.5,6960.5],"variant":"red_fox: 3, black_fox: 1"},
+		{"name":"Prowl19_36c","creature":"grouse","count":4,"at":[3668.5,6969.5],"variant":"wood_grouse"},
+		{"name":"Prowl19_36d","creature":"boar","count":1,"at":[3723.5,7011.5],"variant":"sow: 2, red_boar: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

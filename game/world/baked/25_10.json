@@ -317,7 +317,9 @@
 		[4981.656,1933.489,0.793]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl25_10a","creature":"stoat","count":3,"at":[4889.5,1939.5],"variant":"reed_stoat: 1, dusk_stoat: 2"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

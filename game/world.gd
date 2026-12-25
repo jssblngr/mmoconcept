@@ -36,6 +36,7 @@ const Draw = preload("res://server/draw.gd")
 const REST: float = preload("res://world/map.gd").REST
 const Archery = preload("res://archery.gd")
 const Wisp = preload("res://wisp.gd")
+const Vicinity = preload("res://vicinity.gd")
 # How near whoever fought a creature must be when it falls to learn from it:
 # as far as a bow reaches, and a few steps more.
 const CREDIT := 12.0
@@ -100,6 +101,7 @@ class Guest:
 	var moved_tick := -1
 	var step_level := 0
 	var intent := Vector2.ZERO
+	var beset: Array[Encounter.Creature] = []   # the creatures near them this tick
 	var changed := true
 	var dirty := true
 	var saved := []
@@ -724,6 +726,15 @@ func live():
 	if tick%3600==0:
 		news = news.filter(func(n): return tick-n.tick<NEWS_TICKS)
 
+# Who is where, made afresh every tick: with a hundred travellers,
+# everybody asking after everybody was most of the server's work. The lists
+# give the same answers as asking all of them did.
+var heeded := Vicinity.new(Encounter.SLEEP)    # names, wide enough for any creature or Healer
+var gathered := -1                             # the tick that was made on
+var elbows := Vicinity.new(ELBOW)              # for bodies in one another's way
+const ELBOW := 3.0
+const HAND := 16.0                             # further than any creature or sword reaches
+
 func advance(s):
 	if s.health<=0:
 		habitat.advance_respawn(s,DT)
@@ -733,7 +744,9 @@ func advance(s):
 	var nearest := INF
 	var closest := INF
 	var choice := ""
-	for who in people:
+	# Only people within SLEEP count here, and those are all in this list.
+	var about: Array = heeded.at(s.point) if gathered==tick else people.keys()
+	for who in about:
 		var f = people[who].fight
 		if f.player.health<=0 or f.motion.storey!=0:
 			continue
@@ -761,7 +774,7 @@ func advance(s):
 	if s.asleep:
 		s.quarry = ""
 		return
-	var taunter := taunting(s)
+	var taunter := taunting(s,about)
 	if not s.alert or s.quarry!=choice or tick>s.intercept_until:
 		s.intercept = ""
 	if taunter:
@@ -789,12 +802,12 @@ func pass_on(owner):
 
 # Challenge (0.40): a roused creature turns to the nearest challenger who
 # stands within their taunt, whoever it was after.
-func taunting(s) -> String:
+func taunting(s,about: Array) -> String:
 	if not s.alert or not s.definition.bites:
 		return ""
 	var best := INF
 	var found := ""
-	for who in people:
+	for who in about:
 		var f = people[who].fight
 		if f.motion.storey!=0 or f.player.health<=0 or f.player.taunt<=0:
 			continue
@@ -1002,6 +1015,9 @@ func step():
 		if tick>=drops[n].until:
 			hand_back(drops[n])
 			drops.erase(n)
+	elbows = Vicinity.new(ELBOW)
+	for g: Guest in people.values():
+		elbows.add(g.fight.motion.point,g)
 	for who in people.keys():
 		var g: Guest = people[who]
 		if not g.peer and tick>=g.expires:
@@ -1044,7 +1060,7 @@ func step():
 				m.velocity = Vector2.ZERO
 			g.intent = g.fight.prepare(g.direction,g.active,DT)
 			m.carry(making.tow(who)*DT)
-			m.block(origin,neighbors(g,true))
+			m.block(origin,bodies(g,true))
 			if not weather.bare:
 				weather.trails.walk(who,m.point,m)
 			if m.point!=origin:
@@ -1054,6 +1070,10 @@ func step():
 				if m.map.gates and Toll.watch(g.book):
 					g.changed = true
 					g.dirty = true
+	heeded = Vicinity.new(Encounter.SLEEP)
+	for who in people:
+		heeded.add(people[who].fight.motion.point,who)
+	gathered = tick
 	tide()
 	shine()
 	kindle()
@@ -1070,15 +1090,23 @@ func step():
 			awake.append(s)
 			if s.alert:
 				alarmed.append(s)
+	# Each traveller fights with the creatures near them, in roster order.
+	var hands := Vicinity.new(HAND)
+	for g: Guest in people.values():
+		g.beset.clear()
+		hands.add(g.fight.motion.point,g)
+	for s in awake:
+		for g: Guest in hands.at(s.point):
+			g.beset.append(s)
 	for who in people:
 		var g: Guest = people[who]
 		var f = g.fight
 		if f.player.health<=0:
 			continue
 		var origin: Vector2 = f.motion.point
-		f.contact(g.intent,DT,false,awake)
+		f.contact(g.intent,DT,false,g.beset)
 		if origin!=f.motion.point:
-			f.motion.block(origin,neighbors(g))
+			f.motion.block(origin,bodies(g))
 		var target = f.engaged
 		var stood: int = target.health if target else 0
 		var struck: Array = f.archery.advance(f,DT,who,tick)
@@ -1096,7 +1124,7 @@ func step():
 		var f = g.fight
 		var hp: float = f.player.health
 		if hp>0:
-			f.retaliate(who,tick,awake)
+			f.retaliate(who,tick,g.beset)
 			g.tending = Services.recover(f,g.tending,g.active,g.safe(),DT)
 			if f.player.dressed:
 				Dressing.step(f,g.active,g.threatened(),DT)
@@ -1132,9 +1160,13 @@ func step():
 		sharing.advance(1.0)
 	elif sharing.pending:
 		sharing.advance(0.0)
+	# Four times a second each, but not all on the same tick: writing a
+	# hundred files at once held up everybody's next step.
+	var turn := tick%15
 	for g in people.values():
+		turn = (turn+1)%15
 		var f = g.fight
-		if g.dirty or f.player.cooldown==f.player.interval or tick%15==0:
+		if g.dirty or f.player.cooldown==f.player.interval or turn==0:
 			checkpoint(g)
 
 # What people are doing with their hands (making/hands.gd).
@@ -1294,18 +1326,23 @@ func helpers():
 			g.fight.log_event(Care.RAISING.wait if band==1 else Care.RAISING.alone)
 		p.fall = band
 
+# Everybody a Healer's hand could concern from here, and some who are too far.
+# All there are, where no step has just been made (tests).
+func round_about(p: Vector2) -> Array:
+	return heeded.at(p).map(func(who): return people[who]) if gathered==tick else people.values()
+
 # How deep each Healer near somebody who lies there could reach.
 func hands_near(fight) -> Array:
 	var reaches := []
-	for other in people.values():
-		if other.fight!=fight and other.peer and other.fight.care.equipped(other.book) and fight.motion.shares_space(other.fight.motion) and other.fight.motion.point.distance_to(fight.motion.point)<=HELP_NEAR:
+	for other: Guest in round_about(fight.motion.point):
+		if other.fight!=fight and other.peer and other.fight.motion.point.distance_to(fight.motion.point)<=HELP_NEAR and other.fight.care.equipped(other.book) and fight.motion.shares_space(other.fight.motion):
 			reaches.append(other.fight.player.raise_depth)
 	return reaches
 
 func offer(g: Guest):
 	var f = g.fight
 	var patients := []
-	for other in people.values():
+	for other: Guest in round_about(f.motion.point):
 		if other!=g and other.peer:
 			patients.append(other.fight)
 	if coach.fight:
@@ -1420,15 +1457,120 @@ func credit_sores(patient,helper: Guest,amount: float,full: bool):
 	for g in learned.values():
 		g.fight.log_event(MENDING.learned)
 
+# What is the same for everybody told of this moment, worked out once however
+# many look. The server makes one for each round of sending and lets it
+# go before the next step.
+class Look:
+	var beasts := {}         # square -> places of the creatures who are up
+	var people := Vicinity.new(INTEREST)
+	var piles := Vicinity.new(INTEREST)
+	var rows := {}           # who -> how others see them
+	var folk := {}           # and the same of each resident
+	var glow := 0.0
+	# Already as it is sent (protocol.gd encode_snapshot).
+	var packed := {"rows":{},"beasts":{},"folk":{}}
+
+func look() -> Look:
+	var out := Look.new()
+	for i in habitat.roster.up:
+		var square := Vector2i((habitat.actors[i].point/INTEREST).floor())
+		if out.beasts.has(square):
+			out.beasts[square].append(i)
+		else:
+			out.beasts[square] = [i]
+	for who in people:
+		out.people.add(people[who].fight.motion.point,who)
+	for n in drops:
+		out.piles.add(drops[n].point,n)
+	out.glow = sella_glow()
+	return out
+
+func sella_glow() -> float:
+	var glow := 0.0
+	for g: Guest in people.values():
+		if g.peer and g.fight.care.practice_patient:
+			glow = maxf(glow,g.fight.care.practice_patient.player.mending)
+	return glow
+
+# The creatures within INTEREST of a place, asleep or not.
+func beasts_about(p: Vector2,once: Look) -> Array:
+	if not once:
+		return habitat.about(p,INTEREST)
+	var out: Array = habitat.abed(p,INTEREST)
+	var middle := Vector2i((p/INTEREST).floor())
+	for x in range(middle.x-1,middle.x+2):
+		for y in range(middle.y-1,middle.y+2):
+			for i in once.beasts.get(Vector2i(x,y),Vicinity.NOBODY):
+				if habitat.actors[i].point.distance_to(p)<=INTEREST:
+					out.append(i)
+	return out
+
+# Who or what may be within INTEREST of any of these places, each once.
+static func gathered_at(list: Vicinity,places: Array) -> Array:
+	var out: Array = list.at(places[0])
+	for k in range(1,places.size()):
+		var more := list.at(places[k]).filter(func(x): return x not in out)
+		if more:
+			out = out+more
+	return out
+
+# Where a creature stands in the roster, which it mostly knows itself. To look
+# for it among five thousand, for everybody and every time, took longer than
+# all the rest of what is said about a traveller.
+func place_of(s: Encounter.Creature) -> int:
+	if not s:
+		return -1
+	return s.place if s.place>=0 and s.place<habitat.actors.size() and habitat.actors[s.place]==s else habitat.actors.find(s)
+
+# Everything about a traveller, as they are told it themselves.
+func row_of(who: String) -> Array:
+	var g: Guest = people[who]
+	var f = g.fight
+	var p = f.player
+	return [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
+		p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
+		g.book.worn.Head,g.simulated,place_of(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
+		f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book),Moonlight.shown(g.book,pool.climbed(who)),
+		# Giving their own Health, 2 if it is to whoever sees this, and how
+		# many heartbeats that has taken, so that both hear the same (0.68).
+		1 if p.giving>0 else 0,p.beats if p.giving>0 else 0,g.book.earth.mud>0,p.ember]
+
+# And as anybody else is told it.
+func row_seen(who: String) -> Array:
+	var g: Guest = people[who]
+	var f = g.fight
+	var p = f.player
+	var row := row_of(who)
+	# Only whether there is an arrow on the string, and their last
+	# shot, which their own client has shown them already.
+	row[31] = mini(1,f.archery.arrows)
+	# A Traveller's coal is out in the lighthouse, for all to see.
+	if Coal.carried(g.book) and glass.present() and f.motion.storey==0 and f.motion.point.distance_to(glass.centre)<Sunglass.HALL:
+		row[16] = true
+		row[35] = true
+	var shot: Dictionary = f.archery.latest
+	if shot:
+		row[32] = [shot.number&255,shot.from,shot.way,shot.far]
+	# Others are seen in shares of their bars, never their maxima,
+	# which follow from their training (0.40, tests/wire.gd).
+	row[3] = 100.0*p.health/p.vitality
+	row[4] = 100.0*p.balance/p.capacity
+	row[14] = 100.0*p.spirit/p.spirit_max
+	row[17] = 100.0
+	return row
+
 # Without a viewer, everything is included for in-process fixtures. With one,
 # only nearby travelers, creatures and bundles are sent. frame[5] marks which
-# roster creatures are present.
-func snapshot(viewer: Guest = null) -> Array:
+# roster creatures are present. With a Look (the server's own sends), frame[2]
+# and frame[5] stay empty: frame[11] says who is there, and the creatures are
+# packed straight from the roster.
+func snapshot(viewer: Guest = null,once: Look = null) -> Array:
 	var width: int = Encounter.Creature.WIDTH
 	var beasts := PackedFloat32Array()
-	beasts.resize(habitat.actors.size()*width)
 	var present := PackedByteArray()
-	present.resize(habitat.actors.size())
+	if not once:
+		beasts.resize(habitat.actors.size()*width)
+		present.resize(habitat.actors.size())
 	var centre: Vector2 = viewer.eye() if viewer else Vector2.ZERO
 	var reach := INTEREST*INTEREST
 	# By a doorway of the hive also what is on its other side, which can be
@@ -1440,7 +1582,7 @@ func snapshot(viewer: Guest = null) -> Array:
 	elif viewer:
 		# Whoever is about to be seen has to be settled first.
 		for place: Vector2 in [centre]+beyond:
-			for i in habitat.about(place,INTEREST):
+			for i in beasts_about(place,once):
 				var s = habitat.actors[i]
 				if s.bedded and (not s.settled or s.unplaced):
 					habitat.settle(s)
@@ -1448,46 +1590,34 @@ func snapshot(viewer: Guest = null) -> Array:
 					shown.append(i)
 	else:
 		shown = range(habitat.actors.size())
-	for i in shown:
-		habitat.actors[i].pack_into(beasts,i*width)
-		present[i] = 1
+	if not once:
+		for i in shown:
+			habitat.actors[i].pack_into(beasts,i*width)
+			present[i] = 1
 	var players := {}
-	var sella_glow := 0.0
-	for who in people:
-		var g: Guest = people[who]
-		var f = g.fight
-		var p = f.player
-		if g.peer and f.care.practice_patient:
-			sella_glow = maxf(sella_glow,f.care.practice_patient.player.mending)
-		if viewer and g!=viewer and f.motion.point.distance_squared_to(centre)>reach and not near_any(f.motion.point,beyond):
+	var rows: Dictionary = once.rows if once else {}
+	for who in gathered_at(once.people,[centre]+beyond) if once else people.keys():
+		if not viewer or people[who]==viewer:
+			players[who] = row_of(who)
 			continue
-		var row := [f.motion.point,f.motion.velocity,p.facing,p.health,p.balance,
-			p.cooldown,p.swing_direction,p.flash,p.exhausted,g.book.worn.Mantle,
-			g.book.worn.Head,g.simulated,f.actors.find(f.engaged),g.tending,p.spirit,g.book.profession,g.book.stone,p.vitality,f.care.self_active,p.fall,p.mending,g.book.worn.Shirt,g.book.worn.Pants,g.book.worn.Boots,g.book.hood,g.book.body,f.motion.storey,g.book.worn.Left,g.book.worn.Right,
-			f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],g.book.blade=="Dagger",g.book.shown_guise(),Coal.dark(g.book),Moonlight.shown(g.book,pool.climbed(who)),
-			# Giving their own Health, 2 if it is to whoever sees this, and how
-			# many heartbeats that has taken, so that both hear the same (0.68).
-			(2 if viewer and p.given_to==viewer.fight.get_instance_id() else 1) if p.giving>0 else 0,p.beats if p.giving>0 else 0,g.book.earth.mud>0,p.ember]
-		if viewer and g!=viewer:
-			# Only whether there is an arrow on the string, and their last
-			# shot, which their own client has shown them already.
-			row[31] = mini(1,f.archery.arrows)
-			# A Traveller's coal is out in the lighthouse, for all to see.
-			if Coal.carried(g.book) and glass.present() and f.motion.storey==0 and f.motion.point.distance_to(glass.centre)<Sunglass.HALL:
-				row[16] = true
-				row[35] = true
-			var shot: Dictionary = f.archery.latest
-			if shot:
-				row[32] = [shot.number&255,shot.from,shot.way,shot.far]
-			# Others are seen in shares of their bars, never their maxima,
-			# which follow from their training (0.40, tests/wire.gd).
-			row[3] = 100.0*p.health/p.vitality
-			row[4] = 100.0*p.balance/p.capacity
-			row[14] = 100.0*p.spirit/p.spirit_max
-			row[17] = 100.0
+		var row = rows.get(who)
+		if row==null:
+			var there: Vector2 = people[who].fight.motion.point
+			if there.distance_squared_to(centre)>reach and not near_any(there,beyond):
+				continue
+			row = row_seen(who)
+			rows[who] = row
+		elif centre.distance_squared_to(row[0])>reach and not near_any(row[0],beyond):
+			continue
+		if row[37] and people[who].fight.player.given_to==viewer.fight.get_instance_id():
+			row = row.duplicate()
+			row[37] = 2
 		players[who] = row
+	# Somebody who is a light sees from there, and is told where they lie.
+	if viewer and people.has(viewer.who) and not players.has(viewer.who):
+		players[viewer.who] = row_of(viewer.who)
 	var piles := {}
-	var heaps := drops.keys().filter(func(n): return not viewer or drops[n].point.distance_squared_to(centre)<=reach or near_any(drops[n].point,beyond))
+	var heaps: Array = (gathered_at(once.piles,[centre]+beyond) if once else drops.keys()).filter(func(n): return not viewer or drops[n].point.distance_squared_to(centre)<=reach or near_any(drops[n].point,beyond))
 	if heaps.size()>PILES_SEEN:
 		heaps.sort_custom(func(a,b): return drops[a].point.distance_squared_to(centre)<drops[b].point.distance_squared_to(centre))
 		heaps.resize(PILES_SEEN)
@@ -1498,9 +1628,14 @@ func snapshot(viewer: Guest = null) -> Array:
 			finds[n] = draw.shown(drops[n],viewer)
 	var residents := []
 	for id in Residents.near(centre,sqrt(reach)) if viewer else Residents.PEOPLE.keys():
-		var r: Dictionary = Residents.PEOPLE[id]
-		residents.append([id,r.place,r.heading,r.walking,r.solid,r.get("seated",false),r.get("fallen",false),r.get("hurt",false),r.get("mending",false)])
-	var frame := [tick,players,beasts,piles,sella_glow,present,lagoon.open,clock.hour,residents,clock.moon,finds,shown,
+		var row = once.folk.get(id) if once else null
+		if row==null:
+			var r: Dictionary = Residents.PEOPLE[id]
+			row = [id,r.place,r.heading,r.walking,r.solid,r.get("seated",false),r.get("fallen",false),r.get("hurt",false),r.get("mending",false)]
+			if once:
+				once.folk[id] = row
+		residents.append(row)
+	var frame := [tick,players,beasts,piles,once.glow if once else sella_glow(),present,lagoon.open,clock.hour,residents,clock.moon,finds,shown,
 		glass.state() if glass.present() and (not viewer or glass.centre.distance_squared_to(centre)<Sunglass.SEEN*Sunglass.SEEN) and glass.busy() else [],
 		pool.eggs if pool.eggs>0 and (not viewer or pool.within(centre,INTEREST)) else 0.0]
 	if viewer and viewer.light:
@@ -1527,6 +1662,22 @@ func neighbors(guest,reserve:=false) -> Array:
 			# during contact. Don't let a following ally claim that space.
 			if reserve and g.moved_tick==tick and guest.fight.motion.map.connected(guest.fight.motion.point,guest.fight.motion.storey,g.step_origin,g.step_level):
 				points.append(g.step_origin)
+	return points
+
+# As neighbors, but only those near enough to be walked into: all that a step
+# needs to know. Nobody gets further than ELBOW from their square in a tick.
+func bodies(guest: Guest,reserve:=false) -> Array:
+	var points := []
+	var m = guest.fight.motion
+	var here: Vector2 = m.point
+	for g: Guest in elbows.at(here):
+		if g==guest:
+			continue
+		var there = g.fight.motion
+		if here.distance_squared_to(there.point)<1.0 and m.shares_space(there):
+			points.append(there.point)
+		if reserve and g.moved_tick==tick and here.distance_squared_to(g.step_origin)<1.0 and m.map.connected(here,m.storey,g.step_origin,g.step_level):
+			points.append(g.step_origin)
 	return points
 
 func make_room(m,guest):

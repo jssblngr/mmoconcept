@@ -349,7 +349,12 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow14_13a","creature":"fox","count":1,"at":[2861.5,2673.5],"variant":"red_fox"}
+		{"name":"Meadow14_13a","creature":"fox","count":1,"at":[2861.5,2673.5],"variant":"red_fox"},
+		{"name":"Prowl14_13a","creature":"beetle","count":1,"at":[2742.5,2659.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl14_13b","creature":"bristleback","count":2,"at":[2752.5,2511.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl14_13c","creature":"hound","count":1,"at":[2803.5,2615.5],"variant":"surf_hound"},
+		{"name":"Prowl14_13d","creature":"beetle","count":2,"at":[2732.5,2583.5],"variant":"horned_beetle: 3, rust_beetle: 2"},
+		{"name":"Prowl14_13e","creature":"stoat","count":4,"at":[2871.5,2568.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

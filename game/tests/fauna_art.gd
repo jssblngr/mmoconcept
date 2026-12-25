@@ -10,9 +10,10 @@ const Encounter = preload("res://encounter.gd")
 # Every shape, with the variants that look different.
 const KINDS := [["rodent",""],["weaver",""],["hopper",""],["crab",""],["stoat",""],["strider",""],["hound",""],["mossback",""],
 	["deer","doe"],["deer","stag"],["moose",""],["boar",""],["bear",""],["wolf",""],["fox",""],["marmot",""],["seal",""],
-	["heron",""],["piper",""],["grouse",""],["toad",""],["ant","scout"],["ant","warrior"],["wisp",""],["gull",""]]
+	["heron",""],["piper",""],["grouse",""],["toad",""],["ant","scout"],["ant","warrior"],["wisp",""],["gull",""],
+	["lynx",""],["gulon",""],["newt",""],["beetle",""]]
 const MOST := 3000
-const LEGS := {"weaver":8,"crab":8,"ant":6,"seal":0,"wisp":0,"strider":2,"heron":2,"piper":2,"grouse":2,"gull":2}
+const LEGS := {"weaver":8,"crab":8,"ant":6,"beetle":6,"seal":0,"wisp":0,"strider":2,"heron":2,"piper":2,"grouse":2,"gull":2}
 
 class Slope:
 	func at(x: float,n: float,y:=0.0) -> Vector3:

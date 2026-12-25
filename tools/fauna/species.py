@@ -790,10 +790,168 @@ def ant(warrior=False):
     return c
 
 
+# ------------------------------------------------------------------ 0.77
+
+def lynx():
+    """A big short-faced cat: high behind, black tassels on its ears, a ruff
+    down its cheeks and hardly any tail."""
+    c = Clay("lynx",vox=.0112,tris=2000,soft=.06,skin=.04)
+    B,D,P = "9a7650","2a211b","e2d5bd"
+    c.bone("root",(0,.66,.32)); c.bone("spine",(0,.66,.05),"root"); c.bone("chest",(0,.62,-.22),"spine")
+    c.bone("neck",(0,.68,-.34),"chest"); c.bone("head",(0,.80,-.49),"neck"); c.bone("jaw",(0,.755,-.55),"head"); c.bone("tail1",(0,.70,.48),"root")
+    c.ball((0,.64,.30),(.125,.155,.19),"root",B); c.cone((0,.64,.26),(0,.61,-.18),.120,.130,("root","chest"),B,sx=.86)
+    c.ball((0,.60,-.21),(.125,.165,.17),"chest",B); c.ball((0,.53,-.05),(.09,.09,.26),"spine",P)
+    c.cone((0,.65,-.28),(0,.785,-.47),.110,.085,("chest","neck"),B,sx=.88)
+    c.ball((0,.815,-.505),(.105,.092,.10),"head",B,k=.045); c.cone((0,.795,-.56),(0,.775,-.615),.055,.040,"head",P,k=.03,fur=.3)
+    c.cone((0,.755,-.55),(0,.745,-.60),.036,.024,"jaw",P,k=.018,fur=.3); c.ball((0,.797,-.652),(.017,.013,.012),"head","6a3b34",SKIN,0,k=.006,tag="nose")
+    for s in (-1,1):
+        c.ball((s*.078,.765,-.49),(.045,.062,.055),"head",P,k=.04)
+        c.ball((s*.024,.775,-.632),(.024,.019,.022),"head",P,k=.012,fur=.3)
+    limbs(c,0,[(.080,.58,-.23),(.098,.36,-.15),(.092,.12,-.205),(.092,0,-.23)],[.088,.055,.038,.043],[B,B,B],"chest",paw=P,bulk=((0,0,0),(.055,.14,.10)))
+    limbs(c,1,[(.080,.63,.31),(.105,.40,.18),(.092,.20,.40),(.092,0,.345)],[.118,.066,.036,.043],[B,B,B],"root",paw=P,bulk=((0,-.05,0),(.058,.17,.13)))
+    def paint(p,n,k,t):
+        k = mix(k,hexed("7b5a3c"),ease(.1,.9,up(n))*ease(.45,.6,p[:,1])*.6)
+        k = mix(k,hexed(P),ease(-.1,-.75,up(n))*ease(.25,.45,p[:,1])*.9)
+        m = noise(p*[1,1,.8],.052,3)
+        k = mix(k,hexed(D),ease(.55,.64,m)*ease(-.45,.1,up(n))*ease(.12,.25,p[:,1])*ease(-.44,-.34,p[:,2])*.9)
+        k = mix(k,hexed(D),ease(.62,.72,noise(p*[1,2,1],.03,9))*ease(.5,.3,p[:,1])*.6)
+        x = np.abs(p[:,0])
+        k = mix(k,hexed(D),ease(.012,.004,np.abs(x-.052-.4*(p[:,2]+.56)))*ease(-.55,-.50,p[:,2])*ease(.79,.83,p[:,1])*(p[:,2]<-.44)*.8)
+        return k*(.86+.28*noise(p*[1,1,.5],.045,4))[:,None]
+    c.paint = paint; c.model()
+    def ears(s,tag,m):
+        c.bone("ear"+tag,m((.062,.885,-.485)),"head")
+        c.ear(m((.060,.870,-.485)),m((.098,.985,-.470)),.045,"ear"+tag,"4b3a2c","c9b196",m((.25,0,-1)))
+        c.tube([m((.096,.972,-.470)),m((.106,1.02,-.462)),m((.110,1.065,-.448))],[.008,.007,.001],"ear"+tag,D,FUR,.6,sides=4,steps=2)
+        # Cheeks: two long tufts, pale with a dark edge.
+        c.tube([m((.092,.795,-.475)),m((.118,.725,-.462)),m((.112,.655,-.455))],[.032,.030,.002],"head",P,FUR,.9,sides=5,steps=3,tip=D,flat=.5)
+    c.twin(ears)
+    for s,tag in SIDES:
+        c.eye((s*.052,.832,-.580),.0165,"head","0d0b08","d8c04a",(s*.5,.12,-.85))
+    claws(c,0,(.092,0,-.23),.043,"c9bca2",.028)
+    c.tube([(0,.70,.45),(0,.72,.53),(0,.69,.60)],[.040,.040,.012],"tail1",B,FUR,.8,sides=6,steps=3,tip=D)
+    c.tufts(lambda p,n: ease(-.15,-.27,p[:,2])*ease(-.50,-.42,p[:,2])*ease(.55,.42,p[:,1]),(0,-1,.4),.07,.018,34,color=P,tip="b9a88c",lift=.3,seed=7)
+    c.tufts(lambda p,n: ease(-.2,.1,p[:,2])*ease(.45,.55,p[:,1])*ease(-.6,.2,up(n)),(0,-.4,1),.05,.015,46,lift=.16,seed=8)
+    return c
+
+
+def gulon():
+    """The old books' glutton: a small bear with a bush of a tail, a pale band
+    down each side and a mask. Low, broad and in no hurry."""
+    c = Clay("gulon",vox=.0118,tris=1450,soft=.075,skin=.045)
+    B,D,P = "33231a","17100d","b98f58"
+    c.bone("root",(0,.40,.30)); c.bone("spine",(0,.43,.05),"root"); c.bone("chest",(0,.40,-.21),"spine")
+    c.bone("neck",(0,.42,-.33),"chest"); c.bone("head",(0,.45,-.48),"neck"); c.bone("jaw",(0,.405,-.535),"head")
+    c.bone("tail1",(0,.42,.48),"root"); c.bone("tail2",(0,.37,.63),"tail1"); c.bone("tail3",(0,.30,.76),"tail2")
+    c.ball((0,.40,.28),(.165,.175,.20),"root",B); c.cone((0,.41,.24),(0,.40,-.18),.170,.150,("root","chest"),B)
+    c.ball((0,.385,-.20),(.150,.155,.17),"chest",B); c.ball((0,.50,.04),(.10,.09,.20),"spine",B,k=.10)
+    c.cone((0,.40,-.27),(0,.455,-.46),.125,.095,("chest","neck"),B)
+    c.ball((0,.470,-.500),(.100,.083,.105),"head",B,k=.05); c.cone((0,.452,-.565),(0,.430,-.655),.056,.036,"head",D,k=.03,fur=.4)
+    c.cone((0,.410,-.55),(0,.400,-.635),.036,.022,"jaw",D,k=.018,fur=.4); c.ball((0,.447,-.692),(.022,.017,.015),"head","0c0908",SKIN,0,k=.006,tag="nose")
+    limbs(c,0,[(.110,.36,-.21),(.140,.21,-.14),(.128,.065,-.20),(.128,0,-.215)],[.105,.070,.050,.052],[B,D,D],"chest",paw=D,fur=.7,bulk=((0,0,0),(.05,.12,.10)))
+    limbs(c,1,[(.110,.37,.29),(.145,.21,.20),(.130,.08,.33),(.130,0,.30)],[.130,.080,.050,.052],[B,D,D],"root",paw=D,fur=.7,bulk=((0,-.03,0),(.05,.13,.12)))
+    def paint(p,n,k,t):
+        x,y,z = np.abs(p[:,0]),p[:,1],p[:,2]
+        # The band runs from the shoulder along the flank and up over the rump.
+        mid = .43+.09*ease(.10,.42,z)-.03*ease(-.05,-.25,z)
+        band = ease(.055,.025,np.abs(y-mid))*ease(-.30,-.20,z)*ease(.05,.10,x)
+        k = mix(k,hexed(P),np.clip(band,0,1)*.95)
+        k = mix(k,hexed("d6b98a"),ease(.485,.510,y)*ease(-.565,-.545,z)*ease(-.45,-.48,z)*ease(.02,.05,x)*.9)
+        k = mix(k,hexed(P),ease(.030,.012,np.abs(y-.36))*ease(-.30,-.34,z)*ease(-.46,-.42,z)*ease(.06,.02,x)*.8)
+        return k*(.78+.44*noise(p*[1,1,.5],.05,4))[:,None]
+    c.paint = paint; c.model()
+    c.twin(lambda s,tag,m: (c.bone("ear"+tag,m((.070,.535,-.465)),"head"),c.ear(m((.068,.525,-.465)),m((.098,.582,-.455)),.036,"ear"+tag,D,"6b4c36",m((.2,0,-1)),round_=True)))
+    for s,tag in SIDES:
+        c.eye((s*.046,.486,-.590),.0125,"head","0f0a07","6e3c18",(s*.5,.15,-.8))
+        c.tube([(s*.030,.425,-.640),(s*.031,.405,-.648),(s*.029,.388,-.644)],[.008,.007,.001],"head","efe6d0",HORN,0,sides=4,steps=2)
+    claws(c,0,(.128,0,-.215),.052,"d9ccb0",.060); claws(c,1,(.130,0,.30),.052,"d9ccb0",.036)
+    c.tube([(0,.43,.44),(0,.40,.56),(0,.33,.70),(0,.24,.82),(0,.18,.87)],[.045,.075,.095,.080,.004],["root","tail1","tail2","tail3"],B,FUR,1.,sides=7,steps=7,back=P,tip=D,face=(0,1,.6))
+    c.tufts(lambda p,n: ease(.24,.36,p[:,1])*ease(.8,.2,up(n))*(p[:,2]>-.38),(0,-.7,1),.085,.022,120,lift=.18,seed=2)
+    c.tufts(lambda p,n: ease(.10,0,np.abs(p[:,0]))*ease(.3,.8,up(n))*(p[:,2]>-.42)*(p[:,2]<.35),(0,.1,1),.07,.018,34,color=D,tip="5b4030",lift=.38,seed=3)
+    return c
+
+
+def newt():
+    """A newt as long as a man is tall: black, wet and spotted like a warning."""
+    c = Clay("newt",vox=.0112,tris=1400,soft=.055,skin=.035)
+    B,D,Y = "24262a","121316","e3a52a"
+    c.bone("root",(0,.165,.26)); c.bone("spine",(0,.175,.03),"root"); c.bone("chest",(0,.170,-.20),"spine")
+    c.bone("neck",(0,.175,-.31),"chest"); c.bone("head",(0,.180,-.41),"neck"); c.bone("jaw",(0,.145,-.42),"head")
+    c.bone("tail1",(0,.150,.42),"root"); c.bone("tail2",(0,.120,.66),"tail1"); c.bone("tail3",(0,.090,.90),"tail2")
+    c.ball((0,.165,.22),(.115,.092,.20),"root",B,SKIN); c.cone((0,.170,.18),(0,.170,-.18),.108,.104,("root","chest"),B,SKIN); c.ball((0,.165,-.18),(.120,.092,.14),"chest",B,SKIN)
+    c.cone((0,.170,-.24),(0,.180,-.38),.092,.088,("chest","neck"),B,SKIN)
+    c.ball((0,.190,-.455),(.128,.062,.120),"head",B,SKIN,k=.04); c.ball((0,.180,-.54),(.092,.044,.070),"head",B,SKIN,k=.035); c.ball((0,.140,-.47),(.110,.032,.125),"jaw",Y,SKIN,k=.02)
+    c.cone((0,.155,.32),(0,.120,.62),.088,.060,("tail1","tail2"),B,SKIN,k=.05,sx=.8); c.cone((0,.120,.62),(0,.085,.98),.060,.014,("tail2","tail3"),B,SKIN,k=.05,sx=.6)
+    limbs(c,0,[(.095,.150,-.19),(.225,.155,-.135),(.250,.045,-.215),(.255,0,-.240)],[.050,.036,.028,.026],[B,B,B],"chest",kind=SKIN,paw=B)
+    limbs(c,1,[(.095,.150,.25),(.235,.160,.190),(.260,.045,.285),(.265,0,.245)],[.060,.042,.030,.027],[B,B,B],"root",kind=SKIN,paw=B)
+    def paint(p,n,k,t):
+        x,y,z = np.abs(p[:,0]),p[:,1],p[:,2]
+        # Two broken rows of spots down the back, and a bright belly.
+        row = ease(.050,.022,np.abs(x-.058+.03*ease(.3,.9,z)))*ease(.1,.55,up(n))
+        blot = ease(.46,.58,noise(np.stack([np.sign(p[:,0])*2.,0*y,z],-1)*[.2,1,1],.085,6))
+        k = mix(k,hexed(Y),np.clip(row*blot,0,1)*.98)
+        k = mix(k,hexed(Y),ease(.60,.70,noise(p,.055,11))*ease(.6,.1,np.abs(up(n)))*.75)
+        k = mix(k,hexed("b9561c"),ease(-.35,-.8,up(n))*.85)
+        return k*(.88+.24*noise(p,.04,8))[:,None]
+    c.paint = paint; c.model(); c.body["fur"][:] = .45
+    # A low crest, highest over the tail.
+    for a,b,bones in [((-.10,.250),(.30,.262),["chest","spine","root"]),((.30,.255),(.92,.130),["root","tail1","tail2","tail3"])]:
+        n = 5
+        pts = [(0,a[1]+(b[1]-a[1])*i/n+.018*math.sin(math.pi*i/n),a[0]+(b[0]-a[0])*i/n) for i in range(n+1)]
+        c.tube(pts,[.006,.030,.040,.036,.026,.002],bones,D,SKIN,.3,sides=4,steps=8,flat=.18,face=(1,0,0),tip=Y)
+    for s,tag in SIDES:
+        c.eye((s*.090,.232,-.485),.024,"head","0e0b06","f0c030",(s*.85,.45,-.4))
+        for pair,at,reach in ((0,(.255,.010,-.240),.075),(1,(.265,.010,.245),.085)):
+            for a in (-40,0,38):
+                d = turned([0,0,-1],yaw=a-24*s)
+                o = np.array([at[0]*s,at[1]+.008,at[2]])
+                c.tube([o,o+d*reach*.6,o+d*reach],[.013,.010,.009],f"leg{pair}c{tag}",B,SKIN,.3,sides=4,steps=2,tip=Y)
+    return c
+
+
+def beetle():
+    """A beetle the size of a calf with a horn like a plough: a long ridged
+    shell close to the ground on six short legs."""
+    c = Clay("beetle",vox=.0140,tris=1500,soft=.045,skin=.030)
+    B,D,L,H = "34402b","14120e","8b9850","c9a868"
+    c.bone("root",(0,.34,.04)); c.bone("tail1",(0,.38,.16),"root"); c.bone("tail2",(0,.36,.46),"tail1"); c.bone("neck",(0,.36,-.30),"root"); c.bone("head",(0,.33,-.50),"neck")
+    c.ball((0,.36,.30),(.290,.225,.50),"tail1",B,SHELL,k=.02,pitch=-4); c.ball((0,.26,.18),(.23,.10,.46),"root",D,SHELL,k=.03)
+    # The two halves of the shell part along the back, with a ridge on each.
+    c.cone((0,.605,-.10),(0,.555,.62),.020,.016,"tail1",D,SHELL,k=.018,carve=True)
+    for s in (-1,1):
+        for x,h in ((.105,.565),(.200,.475)):
+            c.cone((s*x,h,-.06),(s*x*.8,h-.075,.62),.020,.012,"tail1",L,SHELL,k=.022)
+    c.ball((0,.37,-.26),(.275,.200,.20),"root",B,SHELL,k=.015,pitch=-8); c.ball((0,.53,-.28),(.07,.05,.12),"root",B,SHELL,k=.05)
+    for s in (-1,1):
+        c.cone((s*.17,.47,-.30),(s*.235,.56,-.44),.050,.010,"root",H,SHELL,k=.03)
+    c.ball((0,.31,-.50),(.165,.115,.150),"head",D,SHELL,k=.02)
+    def paint(p,n,k,t):
+        x,y,z = np.abs(p[:,0]),p[:,1],p[:,2]
+        k = mix(k,hexed(D),ease(-.045,-.055,z)*ease(-.085,-.070,z)*.9)
+        k = mix(k,hexed(L),ease(.5,.98,up(n))*ease(-.44,-.36,z)*.30)
+        k = mix(k,hexed(D),ease(.022,.008,x)*ease(-.05,.0,z)*ease(.1,.4,up(n))*.95)
+        k = mix(k,hexed(H),ease(.25,.05,up(n))*ease(.07,.03,np.abs(y-.30))*ease(-.02,.06,z)*.55)
+        k = mix(k,hexed(D),ease(-.1,-.7,up(n))*.7)
+        return k*(.88+.24*noise(p,.07,4))[:,None]
+    c.paint = paint; c.model(); c.body["fur"][:] = .12
+    for i,q in enumerate([[(.19,.27,-.28),(.36,.33,-.44),(.42,.13,-.58),(.45,0,-.66)],[(.23,.26,.04),(.44,.33,.02),(.54,.13,.09),(.59,0,.11)],[(.21,.26,.32),(.41,.33,.48),(.50,.13,.70),(.54,0,.80)]]):
+        bugleg(c,i,q,[.066,.054,.036,.014],[D,D,D,D],"root",bristle="5a4830")
+    # The horn, long and forked at the end, sweeping up from between the eyes.
+    c.tube([(0,.36,-.56),(0,.37,-.76),(0,.47,-.98),(0,.68,-1.12)],[.088,.068,.052,.038],"head",D,HORN,.1,sides=8,steps=7,tip=H)
+    for s,tag in SIDES:
+        c.tube([(0,.64,-1.095),(s*.075,.74,-1.150),(s*.160,.84,-1.130)],[.036,.028,.002],"head",H,HORN,.1,sides=5,steps=3,tip="efe0b8")
+        c.bone("jaw"+tag,(s*.07,.27,-.60),"head"); c.bone("ant"+tag,(s*.12,.33,-.58),"head")
+        c.tube([(s*.07,.27,-.60),(s*.120,.26,-.69),(s*.05,.25,-.75)],[.028,.024,.002],"jaw"+tag,D,SHELL,.1,sides=5,steps=3)
+        c.tube([(s*.12,.33,-.58),(s*.23,.39,-.67),(s*.31,.37,-.75)],[.011,.010,.022],"ant"+tag,"5a4428",SHELL,.2,sides=4,steps=3)
+        c.eye((s*.138,.355,-.565),.026,"head","0c0908",None,(s,.3,-.4))
+    return c
+
+
 # ------------------------------------------------------------------ list
 
 ALL = {
     "rodent":rodent,"weaver":weaver,"hopper":hopper,"crab":crab,"stoat":stoat,"strider":strider,"hound":hound,"mossback":mossback,
     "boar":boar,"doe":deer,"stag":lambda: deer(True),"moose":moose,"bear":bear,"wolf":wolf,"fox":fox,"marmot":marmot,"seal":seal,
     "heron":heron,"piper":piper,"grouse":grouse,"toad":toad,"scout":ant,"warrior":lambda: ant(True),"gull":gull,
+    "lynx":lynx,"gulon":gulon,"newt":newt,"beetle":beetle,
 }

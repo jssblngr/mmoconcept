@@ -322,7 +322,10 @@
 		[4993.919,5485.547,0.73]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl26_28a","creature":"newt","count":3,"at":[5132.5,5544.5],"variant":"spotted_newt: 4, red_newt: 1"},
+		{"name":"Prowl26_28b","creature":"grouse","count":4,"at":[5173.5,5473.5],"variant":"meadow_grouse"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],
