@@ -16,6 +16,7 @@ import wear_plate as P
 from under_fit import smooth
 
 GILT = (201., 160, 78)
+THREAD = (170., 118, 38)                                 # The gold on the wool.
 LOOK = dict(edge=GILT, clean=.85, pale=1.08)
 WAIST, HEM, SLIT = 1.082, .565, .963                    # Where the skirts begin, how low they hang, and where the back opens.
 SUN = np.array([0., 1.252])                              # The middle of the disc, on chest and back.
@@ -317,7 +318,8 @@ def finish(g):
         sure = np.clip(blur(good, 16) * 2 - 1, 0, 1)
         fold = np.clip((near / usual) * sure + (1 - sure), .72, 1.12)
         weave = 1 + .020 * P.noise(p, .004, 41) + .035 * P.noise(p * [1, .3, 1], .030, 42)
-        cream = np.array([209., 189, 150])
+        # Deeper than it was painted: noon in the game takes anything paler to white, and white is the healers'.
+        cream = np.array([184., 156, 106])
         colour = cream * (fold * weave)[..., None]
         # A band of gold along every edge, with a line on its inner side.
         far = np.full(wool.shape, 1.)
@@ -325,7 +327,7 @@ def finish(g):
         far[i] = g.tree.query(p[i])[0]
         band = smooth(.0125, .0115, far)
         seam = smooth(.0145, .0130, far) * (1 - smooth(.0118, .0108, far))
-        gilt = np.array(GILT) * (.93 + .06 * P.noise(p, .006, 43) + .05 * np.sin(p[..., 1] * 900) * 0)[..., None]
+        gilt = np.array(THREAD) * (.95 + .06 * P.noise(p, .006, 43))[..., None]
         gold, line, lit = sun(p[..., 0], p[..., 1] - SUN[1])
         flat = smooth(.12, .3, abs(m["way"][..., 2])) * chest
         gold, line = gold * flat, line * flat

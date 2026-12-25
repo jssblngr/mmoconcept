@@ -229,6 +229,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - **Under a cloak** the collar and shoulder plates are left out.
 
 **Known flaws**
+- The Frosk woman's hands hang against her hips, so her hip plates and the tabard lie closer than on the others.
 - With an arm raised high, linen shows through the front of the shoulder plate.
 - In the painted hide boots, a little linen can show behind the calf on thick legs.
 - The painted straps end where the painter's view did, so some are half as long as they should be.
@@ -243,10 +244,13 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - **The sun tabard** (2,600 triangles) goes where a cloak would. Cream wool, gold along every edge, one belt, open in front and behind. Each half goes along with its own leg.
 - **The sun is drawn, not painted:** a disc and twelve arrows whose tips all point at it, the same on chest and back.
 - **One cut, two fits.** It's laid out to clear a harness and the widest tunic both, and draws in to whichever is there. A shirt that is thick says so with `Garment.thick`. Until mail or a quilted coat does that, the tabard lies too close over them.
+- **Its cream is deeper than painted.** Noon in the game bleached the first one white. Judge pale cloth there, not on the grey boards.
 - **It has no hood,** so the character page offers none with it.
 
 **Known flaws**
-- With a knee raised high, a corner of a hip plate can show through the wool.
+- With a knee raised high, a corner of a hip plate can show through the wool. On the Frosk man two small spots of it show even when he stands.
+- Bits of the widest painted tunics show through here and there.
+- The Minou woman's legs touch, and so do her greaves: they overlap at the knee.
 - What hangs from the belt of a painted tunic hangs outside the wool: a pouch on most, a bottle on the Frosk.
 - On wide bellies the sun is a little wider than it is high.
 
