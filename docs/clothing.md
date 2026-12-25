@@ -224,6 +224,7 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - **Full side whiskers** show a tuft through the cheeks of the coif, the Halfling man's most.
 - **In a cloak** the coif's shoulder part isn't drawn, so a little neck may show between the coif and the brooch.
 - **In a cloak without the coif** the top of the hauberk is a little ragged at the throat, the Minou woman's and the Frosk woman's most, and a sleeve may end in a dark rim at the cloak's edge.
+- **In a swing in a long cloak** the mail arm comes through the cloth behind the shoulder, the Knott man's and the Dwarf man's most.
 - **Long plaits** pass through the hauberk's shoulders, as they do through a shirt.
 - **At a run** a raised knee may show through the linen hem, and the hauberk may come through the belt for a moment.
 - **From far away** single rings can't be seen and it is a dark grey suit.
