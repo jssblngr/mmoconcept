@@ -204,11 +204,18 @@ func own_light() -> bool:
 func lit_up() -> bool:
 	return seen.get("light",[false])[0] if viewing else moon.on
 
-# How bright a Healer's ember burns, 0 to 1: how it looks in the hand and
-# whether it mends anybody (care.gd equipped). Whatever is ever to make one
-# burn lower than another belongs here.
+# Whether they have a sun ember of their own. A Healer has, and so has a Fighter
+# who asked Sella for a coal and lit it.
+func has_ember() -> bool:
+	return profession=="Healer" or profession=="Fighter" and Coal.LIT in visits
+
+# How bright it burns, 0 to 1: how it looks in the hand and how well it mends
+# (care.gd). It goes by what they have learned (training.gd bright).
 func ember() -> float:
-	return 0.0 if dark else 1.0
+	return 0.0 if dark or not has_ember() else fight.player.ember if fight else 1.0
+
+func ember_title() -> String:
+	return "Dark ember" if dark else "Dim ember" if ember()<Coal.BRIGHT else "Sun ember"
 var profession := "Traveller"
 var stone := false
 var hood := false
@@ -430,9 +437,9 @@ func holding(id: String) -> String:
 func free_hand() -> String:
 	return "Right" if stone else "Left"
 
-# A Healer's ember in the palm, or stowed. A torch there changes hands.
+# Their ember in the palm, or stowed. A torch there changes hands.
 func show_stone(out: bool) -> bool:
-	if profession!="Healer":
+	if not has_ember():
 		return false
 	stone = out
 	if out:
@@ -479,7 +486,7 @@ func torch_line() -> String:
 		return "You put out your torch."
 	if hand=="Right":
 		return "Torch lit, in your right hand. Your %s is put away." % Weapons.of(wielded()).title.to_lower()
-	return "Torch lit, in your left hand."+(" Your ember is stowed." if profession=="Healer" else "")
+	return "Torch lit, in your left hand."+(" Your ember is stowed." if has_ember() else "")
 
 const Training = preload("res://training.gd")
 const Care = preload("res://care.gd")
@@ -561,6 +568,7 @@ func apply_training():
 		p.shot_cost = stats.get("shot_cost",p.swing_cost)
 		p.spirit_max = stats.get("spirit_max",p.spirit_max)
 		p.quick = stats.get("quick",p.quick)
+		p.ember = stats.get("ember",1.0)
 		p.cold = seen.get("light",[false,false])[1]
 		fight.motion.passes = {}
 		for way in seen.get("ways",[]):
@@ -607,9 +615,11 @@ func choose(role: String) -> bool:
 		return false
 	if (role=="Healer" and RAW_STONE not in visits) or (role=="Fighter" and not seasoned_enough()):
 		return false
-	visits.erase(CALLED)
-	visits.erase(RAW_STONE)
-	coal = Coal.NONE
+	# A Fighter keeps what they had begun with Sella: she lights no less for them.
+	if role=="Healer":
+		visits.erase(CALLED)
+		visits.erase(RAW_STONE)
+		coal = Coal.NONE
 	profession = role
 	if fight:
 		fight.care.practice_patient = null
@@ -1037,7 +1047,7 @@ func view() -> Dictionary:
 	var stats := {}
 	if fight:
 		var p = fight.player
-		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"shot_cost":p.shot_cost,"spirit_max":p.spirit_max,"quick":p.quick}
+		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"shot_cost":p.shot_cost,"spirit_max":p.spirit_max,"quick":p.quick,"ember":snappedf(p.ember,.01)}
 	var out := {"body":body,"guise":shown_guise(),"blade":blade,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"chest":chest,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},"coal":Coal.title(self),"dark":dark,
@@ -1170,11 +1180,15 @@ func restore_record(data):
 			slips[id] = clampi(int(let_slip[id]),0,999)
 	earth = Earth.read(data.get("earth"))
 	walks.read(data.get("walks",""),data.get("found",0))
+	visits = data.get("visits",[])
+	if data.get("version",1)<24 and profession=="Fighter":
+		# Before 24 no Fighter could have an ember, whatever they once began.
+		visits = visits.filter(func(id): return id not in [Coal.LIT,Coal.CALLED])
 	var out = data.get("dark",false)
-	dark = profession=="Healer" and out is bool and out
+	dark = has_ember() and out is bool and out
 	moon = Moonlight.read(data.get("moon"))
 	var warmth = data.get("coal")
-	coal = clampi(int(warmth),Coal.NONE,Coal.enough()) if profession=="Traveller" and (warmth is float or warmth is int) else Coal.NONE
+	coal = clampi(int(warmth),Coal.NONE,Coal.enough()) if profession!="Healer" and not has_ember() and (warmth is float or warmth is int) else Coal.NONE
 	if data.get("version",1)<6:
 		reserve = practice if not focus else 0
 		for skill in LESSONS:
@@ -1199,7 +1213,6 @@ func restore_record(data):
 	glints = int(data.get("glints",0))
 	rats = int(data.get("rats",0))
 	paid = data.get("paid",false)
-	visits = data.get("visits",[])
 	checkpoint = data.get("state",{})
 	apply_training()
 	if fight and checkpoint:

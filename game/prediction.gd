@@ -55,6 +55,8 @@ static func pose(p,row):
 		p.giving = .24 if row[37]>0 else 0.0
 		p.for_me = row[37]>1
 		p.beats = row[38]
+	if row.size()>40:
+		p.ember = row[40]
 
 # tick is the one on which the server will take this step. planted: aiming a
 # bow or only turning on the spot (archery.gd), away from the cursor.

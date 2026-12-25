@@ -22,11 +22,22 @@ class Hearth extends "res://tests/party.gd":
 	var helpless := 0.0      # seconds somebody was hurt and the Healer couldn't help
 	var idle := 0.0          # seconds of a fight in which the Healer mended nobody
 	var given := 0.0         # Health of their own that went
+	var rescues := .35       # below this a Fighter with an ember leaves the fight for a friend
 	func bot(w,g,party: Array,foes: Array) -> bool:
-		if g.book.profession!="Healer" or g.fight.player.health<=0:
+		if not g.book.has_ember() or g.fight.player.health<=0:
 			return super.bot(w,g,party,foes)
 		var f = g.fight
 		var p = f.player
+		if g.book.profession=="Fighter":
+			# A Fighter with an ember of their own (coal.gd) mends themselves as they
+			# fight, leaves it for somebody close to falling, or fallen, and mends
+			# everybody afterwards.
+			if p.ember>0 and p.health<p.vitality*.85 and p.spirit>2 and not f.care.self_active:
+				request += 1
+				w.action(g,request,"mend","","on")
+			var urgent := party.filter(func(o): return o!=g and not o.has_meta("gone") and (o.fight.player.health<=0 and o.fight.player.fall==1 and p.raise_depth>0 or o.fight.player.health>0 and o.fight.player.health<o.fight.player.vitality*rescues and p.spirit>8 and p.ember>.2))
+			if not between and urgent.is_empty():
+				return super.bot(w,g,party,foes)
 		var here := party.filter(func(o): return o!=g and not o.has_meta("gone"))
 		var patient = null
 		var worst := 1.0
@@ -92,7 +103,7 @@ class Hearth extends "res://tests/party.gd":
 		if here.any(func(g): return g.fight.player.health<=0):
 			w.helpers()
 		for g in here:
-			if g.book.profession!="Healer" or g.fight.player.health<=0:
+			if not g.book.has_ember() or g.fight.player.health<=0:
 				continue
 			var patient = g.get_meta("patient") if g.has_meta("patient") else null
 			if patient==null or patient.has_meta("gone"):
@@ -104,6 +115,7 @@ class Hearth extends "res://tests/party.gd":
 			w.offer(g)
 
 	# One den, then mending until everyone is fit to go on. State carries over.
+	# party: [role, ranks], and true for a Fighter with an ember of their own.
 	var holds := "Sword"     # what everybody strikes with
 	func den(party: Array,foe: Array,seed_: int,states: Array,patience: float) -> Dictionary:
 		var kind := ""
@@ -125,7 +137,9 @@ class Hearth extends "res://tests/party.gd":
 			var g = w.people[NAMES[i]]
 			g.book.file = ""
 			g.book.profession = party[i][0]
-			g.book.stone = party[i][0]=="Healer"
+			if party[i].size()>2 and party[i][2]:
+				g.book.visits.append(preload("res://coal.gd").LIT)
+			g.book.stone = g.book.has_ember()
 			for skill in party[i][1]:
 				g.book.lessons[skill] = Training.threshold(int(party[i][1][skill]))
 				g.book.practice += g.book.lessons[skill]

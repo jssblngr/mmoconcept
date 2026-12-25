@@ -10,6 +10,7 @@ signal asked(question: String)
 const Residents = preload("res://residents.gd")
 const Services = preload("res://services.gd")
 const Needs = preload("res://needs.gd")
+const Coal = preload("res://coal.gd")
 const Neighbors = preload("res://neighbors.gd")
 const Haul = preload("res://haul.gd")
 const Named = preload("res://named.gd")
@@ -219,13 +220,19 @@ func groups() -> Array:
 	if acts:
 		out.append(["Decide" if acts.size()>1 else "Do",acts])
 	if lessons:
-		out.append(["Training",lessons])
+		out.append([course.get("calls","Training"),lessons])
 	if speaker==book.Training.CHAMPION.resident and book.profession=="Traveller" and business.is_empty():
 		out.append(["Choose a path",[row("plain","Fighter","Tell me about the Fighter","Fighter")]])
 	if speaker=="care" and business.is_empty():
 		if book.profession=="Traveller":
 			out.append(["Choose a path",[row("plain","Healer","Tell me about the Healer","Healer")]])
 		var care := []
+		if book.profession=="Fighter":
+			if not book.has_ember():
+				if book.coal_title()=="":
+					asks.append(row("plain","coal",Coal.DATA.sella.asks_fighter,"stone"))
+			elif not book.dark and book.ember()<Coal.BRIGHT:
+				asks.append(row("plain","low",Coal.DATA.sella.asks_low,"stone"))
 		if book.stone and book.ember()>0:
 			care.append(row("plain","practice","Practise on Sella’s sore hand","stone"))
 		care.append(row("plain","aid","Tend my wounds","aid"))

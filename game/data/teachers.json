@@ -1,5 +1,5 @@
 {
-	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Kindling, Stewardship, Wellspring and Tidewalking add a share of a rank to each skill they name. Mending is in Health a second. Nobody teaches Spirit or Flow by themselves; other lessons give them. titles: what players see in place of a skill's id, if it is to be called something else. Rename a skill there and nowhere else, because saves keep the id. A value with a _limit beside it is what the first rank gives; later ranks give a little less each, always approaching the limit and never reaching it, so there is always something left to learn. Skills with a cap reach their limit at the cap instead. A new skill name needs a programmer, because the game must be told what it does (see docs/data-files.md). caps: the most ranks a skill can ever reach with this teacher's materials. requires: what a hidden teacher asks before they teach (company: how many other travellers must stand near; standing: hidden combat standing; carrying: an item id from items.json; trained_with and trained_ranks: ranks completed with another teacher; moonlit: a secret, and such a teacher needs no refuse line, because they never let on that they teach). remarks: what the teacher says when asked how you are doing, as [ranks completed in this teacher's skills, words], at least four, starting at 0, in uneven steps and never with numbers. lines: fresh (said with a remark when a set of theirs is spent), done (when every skill they teach is at its cap) and refuse (a hidden teacher whose condition is not met; hint, never state the rule). progress: the question a traveller asks every teacher.",
+	"about": "Teachers and what each skill rank gives. teachers: the id must match a resident in residents.json. role is Fighter, Healer, or empty for everyone. lessons is how many lessons one set of training materials holds. skills lists each skill taught with the line shown beside it. ranks: what one completed rank of each skill adds. Fitness and Vanguard add part of a rank to all six physical skills (Endurance, Poise, Footwork, Aim, Dodge, Force): 1 spreads one rank evenly across the six. Kindling, Stewardship, Wellspring and Tidewalking add a share of a rank to each skill they name. Mending is in Health a second. Nobody teaches Spirit or Flow by themselves; other lessons give them. titles: what players see in place of a skill's id, if it is to be called something else. Rename a skill there and nowhere else, because saves keep the id. A value with a _limit beside it is what the first rank gives; later ranks give a little less each, always approaching the limit and never reaching it, so there is always something left to learn. Skills with a cap reach their limit at the cap instead. A new skill name needs a programmer, because the game must be told what it does (see docs/data-files.md). calls: what stands over their lessons in place of Training. caps: the most ranks a skill can ever reach with this teacher's materials. requires: what a hidden teacher asks before they teach (company: how many other travellers must stand near; standing: hidden combat standing; carrying: an item id from items.json; trained_with and trained_ranks: ranks completed with another teacher; moonlit: a secret, and such a teacher needs no refuse line, because they never let on that they teach). remarks: what the teacher says when asked how you are doing, as [ranks completed in this teacher's skills, words], at least four, starting at 0, in uneven steps and never with numbers. lines: gives (what they say with a new set, if they have words of their own for it), fresh (said with a remark when a set of theirs is spent), done (when every skill they teach is at its cap) and refuse (a hidden teacher whose condition is not met; hint, never state the rule). progress: the question a traveller asks every teacher.",
 	"ledger_slots": 5,
 	"fitness_cap": 7,
 	"progress": "How am I doing?",
@@ -20,6 +20,8 @@
 			"Challenge": 0.4,
 			"Mending": 0.5,
 			"Kindling": 0.5,
+			"Watch": 0.9,
+			"Tending": 0.5,
 			"Spirit": 0.5,
 			"Flow": 0.5,
 			"Solace": 0.5,
@@ -53,7 +55,7 @@
 		"learned": "You learn by helping.",
 		"wasted": "They would learn more from their own blows."
 	},
-	"titles": {"Kindling": "Kindling", "Moonlight": "Moonlight"},
+	"titles": {"Kindling": "Kindling", "Moonlight": "Moonlight", "Watch": "Keeping watch"},
 	"spirit": {
 		"about": "How Spirit comes back by itself. returns is how much a second for anybody who has trained nothing; Flow, which Kindling, Stewardship and Wellspring give, adds to it (ranks). It waits this many seconds, three at most, after it was last used.",
 		"returns": 0.8,
@@ -69,6 +71,14 @@
 		"after": 0.67,
 		"within": 60,
 		"learned": "You learn by mending them."
+	},
+	"ember": {
+		"about": "How bright somebody's ember burns (coal.gd). It goes by what they have learned: the part of it that is healing, to the power of power. The lessons in halves count half for fighting and half for healing, and what belongs to no path (Endurance, Fitness) counts for neither. So a Healer who learns no fighting burns as bright as can be, and a Fighter hardly at all until they learn Tending. A dim ember mends slower and gives as much less for the same Spirit. Below raises_from it raises nobody, and a Fighter's never raises more than a light fall. faint: the log line for somebody who tries to mend with an ember that gives nothing yet; low: for somebody who tries to raise with one too dim for it.",
+		"power": 0.8,
+		"raises_from": 0.3333,
+		"halves": ["Watch", "Tending"],
+		"faint": "There’s hardly any warmth in it yet. Sella may know who could help.",
+		"low": "It burns too low to lift anybody."
 	},
 	"giving": {
 		"about": "What a Healer can still do when their Spirit is out. The hand lets go, as it always does, and says spent. If they let go too and press again, that is a choice: they go on with their own Health, least Health a second or as fast as they mend if that is faster, and each costs them cost of their own. A raise takes what is missing of its Spirit as Health, one for one. They can't give the last one. yours is said each time they begin. A heartbeat is heard for every beat Health that goes, and for every half of that once they are down to pale of all they have. No numbers in the lines.",
@@ -127,7 +137,7 @@
 		"ranks": 10,
 		"before": "Everyone in my guild began with a rat, and so will you. Go to the malt yard, northeast of {font}. Steer into one until it falls. Then come back and tell me.",
 		"not_yet": "You’ve met a rat! Good. Now get stronger. Learn all the Fitness Bram has, by the yard, and some of Ena’s Endurance. Hunt between lessons. Then come and shake my hand.",
-		"terms": "Fighters swing longer and recover Balance faster. No ember. Permanent even through untraining. Keep your training and gear.",
+		"terms": "Fighters swing longer and get their breath back sooner! And if you want to carry a coal about as well, that’s between you and Sella. She’ll be nicer about it than I am.",
 		"welcome": "Shake this hand. You’re one of mine now! Keep pressing, watch your Balance, and guard your healer. Kest and Orla will train you in the yard. Then come and tell me everything.",
 		"joined": "Varn takes you into his guild. You are a Fighter.",
 		"travellers": [
@@ -162,6 +172,29 @@
 		"home": "The font calls you home, lighter than you left."
 	},
 	"teachers": {
+		"halfway": {
+			"name": "Mab",
+			"role": "",
+			"calls": "By the fire",
+			"lessons": 8,
+			"skills": {
+				"Watch": "Some of what a sword is for",
+				"Tending": "Some of what an ember is for"
+			},
+			"remarks": [
+				[0, "You’ve only just sat down."],
+				[2, "You looked up when the deer did. That’s most of it."],
+				[5, "You’ve stopped telling me which one you are. People do, by the second cup."],
+				[9, "Sword on one side, kettle on the other. That’s how I’d sit, if I had to."],
+				[16, "You can stay halfway as long as you like. People think you have to arrive."],
+				[30, "They’ll tell you to pick one, up the road and down it. I’ve had both ends in here. They both want tea."]
+			],
+			"lines": {
+				"gives": "Sit down, then. It isn’t lessons. You’ll just find you can do more afterwards. Press L when you’ve a mind to.",
+				"fresh": "That’s that lot gone. There’s always more in the pot.",
+				"done": "You’ve had the lot. Stay anyway."
+			}
+		},
 		"master": {
 			"name": "Bram",
 			"role": "",
@@ -464,6 +497,8 @@
 		"Spirit": {"spirit": 3.5, "spirit_limit": 900},
 		"Flow": {"spirit_per_second": 0.1, "spirit_per_second_limit": 14},
 		"Kindling": {"Flow": 6, "Mending": 0.4, "Solace": 0.2},
+		"Watch": {"Force": 0.4, "Footwork": 0.4, "Poise": 0.35, "Endurance": 0.15},
+		"Tending": {"Mending": 0.65, "Flow": 4, "Solace": 0.4, "Endurance": 0.1},
 		"Mending": {"heal_others": 0.184, "heal_others_limit": 12.3},
 		"Solace": {"heal_self": 0.03, "heal_self_limit": 4},
 		"Fitness": {"physical": 1},

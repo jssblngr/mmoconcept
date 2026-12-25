@@ -21,6 +21,11 @@ static func looks(heat:=1.0) -> Array:
 	warm([lump,glow],heat)
 	return [lump,glow]
 
+# How a lit ember looks that burns so bright (training.gd bright): from a red
+# thread in the cracks to gold. A dark one is a coal again, at nothing.
+static func heat(brightness: float) -> float:
+	return lerpf(.28,1.0,clampf(brightness,0,1))
+
 static func warm(both: Array,heat: float):
 	for look in both:
 		look.set_shader_parameter("heat",heat)

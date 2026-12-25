@@ -56,6 +56,7 @@ const Services = preload("res://services.gd")
 const Content = preload("res://content.gd")
 const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
+const Ember = preload("res://ember.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Moonpool = preload("res://moonpool.gd")
@@ -501,7 +502,7 @@ func mend_self():
 		fight.care.self_care(book,enabled)
 
 func toggle_stone():
-	if book.profession!="Healer" or fight.player.health<=0:
+	if not book.has_ember() or fight.player.health<=0:
 		return
 	free_hands()
 	if net:
@@ -1354,7 +1355,7 @@ func moonlit(p: Vector2,storey:=0) -> bool:
 # coal is out as well, as warm as it is by now.
 func hold_out(anyhow:=false):
 	var coal: bool = book.coal_title()!="" and in_the_hall(motion.point,motion.storey)
-	hero.warm_ember(book.ember() if book.profession=="Healer" else coal_heat(motion.point))
+	hero.warm_ember((0.0 if book.dark else Ember.heat(book.ember())) if book.has_ember() else coal_heat(motion.point))
 	if anyhow or hero.holding_stone()!=(book.stone or coal):
 		hero.show_stone(book.stone or coal)
 
@@ -2226,7 +2227,8 @@ func recover(dt: float):
 func update_actions(dt: float):
 	placing = maxf(0,placing-dt)
 	reaching = maxf(0,reaching-dt)
-	hud.healer = book.profession=="Healer"
+	hud.healer = book.has_ember()
+	hud.raises = fight.player.ember>=fight.care.EMBER.raises_from
 	hud.lender = book.own_light()
 	info.position.y = 146 if hud.healer or hud.lender else 112
 	for b in bundles.duplicate():

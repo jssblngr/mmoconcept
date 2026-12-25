@@ -50,6 +50,9 @@ var self_speed := 1.0
 var spirit := 100.0
 var mending := 0.0
 var quiet := 0.0
+# How bright their ember burns, 0 to 1 (training.gd bright). A dim one mends that
+# much slower, and gives as much less for the same Spirit.
+var ember := 1.0
 # Giving of oneself (care.gd): how long it still shows, as with mending, and
 # how many heartbeats it has taken, which others are told so that they hear
 # the same ones.

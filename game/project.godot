@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The Clearing"
-config/version="0.76.0"
+config/version="0.77.0"
 run/main_scene="res://boot.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.07451, 0.129412, 0.117647, 1)

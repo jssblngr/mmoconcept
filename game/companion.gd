@@ -76,7 +76,12 @@ func animate(coast,dt):
 		reset_physics_interpolation()
 	preload("res://prediction.gd").pose(state,row)
 	if row.size()>=21:
-		warm_ember((0.0 if row.size()>35 and row[35] else 1.0) if row[15]=="Healer" else coast.coal_heat(point))
+		# Gone dark, a Fighter's is a coal again, and like one it can be lit.
+		var out: bool = row.size()>35 and row[35]
+		if row[15]=="Traveller" or out and row[15]=="Fighter":
+			warm_ember(coast.coal_heat(point))
+		else:
+			warm_ember(0.0 if out else Ember.heat(row[40] if row.size()>40 else 1.0))
 		show_stone(row[16])
 		from_water = row[13]
 		var condition := ""

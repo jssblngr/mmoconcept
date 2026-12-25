@@ -43,7 +43,7 @@ static func has(coast,id: String) -> bool:
 	match plain(id):
 		"sword","where": return true
 		"torch": return book.bag.has(book.TORCH) or book.holding(book.TORCH)!=""
-		"stone","mend": return book.profession=="Healer"
+		"stone","mend": return book.has_ember()
 		"still": return book.own_light()
 		"bow": return coast.fight.archery!=null and coast.fight.archery.LOAN in book.visits
 		"places": return coast.net!=null
@@ -53,7 +53,7 @@ static func listed(coast,group: String) -> Array:
 	return ALL.keys().filter(func(id): return ALL[id].group==group and has(coast,id))
 
 static func title(coast,id: String) -> String:
-	var name_: String = coast.book.Weapons.of(coast.book.wielded()).title if id=="sword" else "Dark ember" if id=="stone" and coast.book.dark else coast.book.Training.title(Moonlight.LESSON.skill) if id=="still" else ALL[plain(id)].title
+	var name_: String = coast.book.Weapons.of(coast.book.wielded()).title if id=="sword" else coast.book.ember_title() if id=="stone" and coast.book.has_ember() else coast.book.Training.title(Moonlight.LESSON.skill) if id=="still" else ALL[plain(id)].title
 	return name_+(", %s hand" % pinned(id).to_lower() if pinned(id) else "")
 
 static func note(coast,id: String) -> String:

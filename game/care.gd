@@ -11,6 +11,7 @@ static var RAISING: Dictionary = Training.RAISING
 static var LIGHT_BLOW: float = RAISING.light
 static var RAISE_COST: float = RAISING.cost
 static var GIVING: Dictionary = Training.GIVING
+static var EMBER: Dictionary = Training.EMBER
 static var CHILLED: float = preload("res://content.gd").data("moonlight").cold.returns
 const MIN_SUPPORT := 8.0
 # How hurt Sella's hand is, to practise on.
@@ -69,7 +70,7 @@ func practice():
 	release()
 
 static func equipped(book) -> bool:
-	return book.profession=="Healer" and book.stone and book.ember()>0 and book.fight.player.health>0
+	return book.has_ember() and book.stone and not book.dark and book.fight.player.health>0
 
 func advance(p,dt):
 	if practice_patient:
@@ -85,6 +86,9 @@ func advance(p,dt):
 
 func self_care(book,enabled: bool):
 	var f = book.fight
+	if enabled and equipped(book) and f.player.ember<=0:
+		f.log_event(EMBER.faint)
+		return
 	self_active = enabled and equipped(book) and f.player.health<f.player.vitality
 	if self_active:
 		f.log_event("Mending with Spirit.")
@@ -184,6 +188,10 @@ func transfer(f,patient,dt: float) -> bool:
 	var ally = patient.player
 	var raising: bool = ally.health<=0
 	var cost_of_raise := RAISE_COST
+	# An ember that burns low (training.gd bright).
+	if p.ember<=0 or raising and p.raise_depth<=0:
+		f.log_event(EMBER.faint if p.ember<=0 else EMBER.low)
+		return false
 	if raising:
 		var verdict := reach_fall(f,ally)
 		if verdict=="":
@@ -201,8 +209,9 @@ func transfer(f,patient,dt: float) -> bool:
 			return false
 	var missing: float = ally.vitality-ally.health
 	# Surge (0.40): quicker on someone badly hurt, at a higher Spirit price.
-	var rate: float = p.ally_rate
-	var per_hp: float = p.ally_cost
+	# A dim ember takes as much Spirit each second as a bright one, for less.
+	var rate: float = p.ally_rate*p.ember
+	var per_hp: float = p.ally_cost/p.ember
 	if not raising and p.surge>0 and ally.health<ally.vitality*p.surge_below:
 		rate *= 1+p.surge
 		per_hp *= 1+p.surge_spirit
@@ -215,7 +224,7 @@ func transfer(f,patient,dt: float) -> bool:
 	var own := 0.0
 	var bare: bool = chosen and not raising and p.spirit<per_hp*rate*dt
 	if bare:
-		rate = maxf(rate,GIVING.least)
+		rate = maxf(rate,GIVING.least*p.ember)
 	var amount := minf(missing,rate*dt)
 	var cost := 0.0
 	var toll := 0.0
@@ -360,10 +369,10 @@ func spread(f,patient,patients: Array,amount: float):
 		if o.health<=0 or o.health>=o.vitality or other.motion.point.distance_to(patient.motion.point)>p.circle_radius:
 			continue
 		var give := minf(o.vitality-o.health,amount*p.circle_share)
-		give = minf(give,p.spirit/p.ally_cost)
+		give = minf(give,p.spirit*p.ember/p.ally_cost)
 		if give<=1e-9:
 			break
-		p.spirit -= give*p.ally_cost
+		p.spirit -= give*p.ally_cost/p.ember
 		o.health = o.vitality if o.vitality-o.health-give<1e-9 else o.health+give
 		o.glow()
 		spread_amount += give
@@ -372,21 +381,22 @@ func spread(f,patient,patients: Array,amount: float):
 func mend_self(f,dt: float):
 	var p = f.player
 	var missing: float = p.vitality-p.health
-	if missing<=0 or p.spirit<1e-9:
+	if missing<=0 or p.spirit<1e-9 or p.ember<=0:
 		self_active = false
-		if missing>0:
+		if missing>0 and p.ember>0:
 			f.log_event("Low Spirit. Rest and retry.")
 		return
 	# Double the ally toll only during overlap. A partial last tick can
 	# end either stream early. A raise has its own fixed cost.
-	var ally_rate: float = p.ally_rate
-	var self_rate: float = SELF_RATE*p.self_speed
+	var ally_rate: float = p.ally_rate*p.ember
+	var self_rate: float = SELF_RATE*p.self_speed*p.ember
+	var per_hp: float = SELF_SPIRIT_PER_HP/p.ember
 	var overlap := 0.0 if raised else last_amount/ally_rate
 	var extra_rate := ally_rate*HEALTH_PER_HP
-	var seconds := minf(dt,p.spirit/(self_rate*SELF_SPIRIT_PER_HP))
+	var seconds := minf(dt,p.spirit/(self_rate*per_hp))
 	seconds = minf(seconds,missing/(self_rate-extra_rate))
 	seconds = minf(seconds,(missing+overlap*extra_rate)/self_rate)
-	p.spirit = maxf(0,p.spirit-seconds*self_rate*SELF_SPIRIT_PER_HP)
+	p.spirit = maxf(0,p.spirit-seconds*self_rate*per_hp)
 	p.health += seconds*self_rate-minf(seconds,overlap)*extra_rate
 	p.quiet = Training.SPIRIT.waits
 	p.glow()

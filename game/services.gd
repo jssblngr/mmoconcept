@@ -133,6 +133,13 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 			message = Coal.DATA.sella.ready
 		elif Coal.carried(book):
 			message = Coal.DATA.sella.waits[book.coal]
+	elif id=="care" and book.profession=="Fighter":
+		if Coal.carried(book):
+			message = Coal.DATA.sella.ready if Coal.awake(book) else Coal.DATA.sella.waits[book.coal]
+		else:
+			var seen := Coal.shown_sella(book)
+			if seen:
+				message = seen
 	if id=="care" and Coal.dark(book):
 		message = Coal.DATA.sella.dark
 	if Coal.keeps(id) and Coal.hello(book):
@@ -411,6 +418,15 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			book.reviewing = key
 			result.review = key
 			result.message = varn.terms if key=="Fighter" else Coal.DATA.sella.terms
+	elif id=="care" and key in ["coal","low"] and book.profession=="Fighter":
+		# A Fighter who would like to mend as well (coal.gd).
+		if key=="low" and book.has_ember():
+			result.message = Coal.DATA.sella.low
+		elif key=="coal" and not book.has_ember():
+			var told := Coal.ask_sella(book)
+			result.message = told.message
+			if told.log:
+				fight.log_event(told.log)
 	elif key=="later":
 		result.message = "No hurry. Bram will teach you either way."
 	elif id=="ash" and key==Residents.ERRAND_TOPIC:

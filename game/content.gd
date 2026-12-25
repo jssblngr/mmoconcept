@@ -42,6 +42,8 @@ const RANKS := {
 	"Fitness":["physical"],
 	"Vanguard":["physical"],
 	"Kindling":["Flow","Mending","Solace"],
+	"Watch":["Force","Footwork","Poise","Endurance"],
+	"Tending":["Mending","Flow","Solace","Endurance"],
 	"Stewardship":["Spirit","Flow","Mending","Endurance"],
 	# 0.40 (training.gd apply, care.gd, encounter.gd, world.gd, motion.gd)
 	"Reach":["reach","reach_limit"],
@@ -897,11 +899,11 @@ static func build_needs(c: Checker,source: Dictionary,residents,names) -> Dictio
 # 0.62: the coal, and what is said while it is lit (coal.gd, sunglass.gd).
 const CALLS := ["begin","cloud","clear","up","down","half","nearly","lit","cold","night"]
 static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","enough","coal","sella","keeper","done","helped","dulled","again"],"the file")
+	c.only(source,["about","enough","coal","sella","keeper","done","done_fighter","helped","dulled","again"],"the file")
 	var known := section(residents,"residents")
 	var places := section(names,"places")
 	var out := {"enough":c.whole(source,"enough","the file",1),"coal":[],"sella":{},"keeper":{}}
-	for key in ["done","helped","dulled"]:
+	for key in ["done","done_fighter","helped","dulled"]:
 		out[key] = c.fill(c.text(source,key,"the file"),places,"the file")
 	if not source.get("coal") is Array or source.coal.size()!=out.enough+1:
 		c.say('"coal" should be a list with one entry more than "enough", which is %d.' % out.enough)
@@ -914,8 +916,9 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 		c.only(step,["title","feels"],where)
 		out.coal.append({"title":c.text(step,"title",where),"feels":c.fill(c.text(step,"feels",where),places,where)})
 	var sella: Dictionary = c.group(source,"sella","the file")
-	c.only(sella,["gives","waits","ready","spring","lit","terms","dark"],"sella")
-	for key in ["gives","ready","spring","lit","terms","dark"]:
+	var fighter := ["asks_fighter","gives_fighter","grow","grown","asks_low","low"]
+	c.only(sella,["gives","waits","ready","spring","lit","terms","dark"]+fighter,"sella")
+	for key in ["gives","ready","spring","lit","terms","dark"]+fighter:
 		out.sella[key] = c.fill(c.text(sella,key,"sella"),places,"sella")
 	out.sella["waits"] = c.lines(sella,"waits","sella",LINE,places)
 	if out.sella.waits.size()!=out.enough:
@@ -1054,7 +1057,7 @@ static func build_making(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dictionary:
-	c.only(source,["about","ledger_slots","fitness_cap","standing","helping","titles","spirit","mending","giving","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
+	c.only(source,["about","ledger_slots","fitness_cap","standing","helping","titles","spirit","mending","giving","ember","landing","raising","untraining","champion","progress","teachers","ranks"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	out["slots"] = c.whole(source,"ledger_slots","the file",1)
@@ -1076,6 +1079,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 	out["mending"] = build_mending(c,source)
 	out["giving"] = build_giving(c,source)
 	out["landing"] = build_landing(c,source)
+	out["ember"] = build_brightness(c,source)
 	out["raising"] = build_raising(c,source)
 	out["untraining"] = build_untraining(c,source,known)
 	out["champion"] = build_champion(c,source,known,section(names,"places"))
@@ -1111,13 +1115,14 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 			continue
 		if residents is Dictionary and not known.has(id):
 			c.say('%s: there is no resident with this id in residents.json.%s' % [where,c.guess(id,known.keys())])
-		c.only(d,["name","role","lessons","skills","caps","requires","remarks","lines"],where)
+		c.only(d,["name","role","calls","lessons","skills","caps","requires","remarks","lines"],where)
 		var course := {}
 		course["role"] = c.text(d,"role",where)
 		if d.get("role") is String and d.role not in ROLES:
 			c.say('%s: role "%s" should be Fighter, Healer or empty "".' % [where,d.role])
 		course["name"] = c.text(d,"name",where)
 		course["lessons"] = c.whole(d,"lessons",where,1)
+		course["calls"] = c.text(d,"calls",where) if d.has("calls") else "Training"
 		course["skills"] = c.texts(d,"skills",where)
 		for skill in course.skills:
 			if source.get("ranks") is Dictionary and not effects.has(skill):
@@ -1132,7 +1137,7 @@ static func build_teachers(c: Checker,source: Dictionary,residents,names) -> Dic
 		course["requires"] = build_requires(c,d,where,known,teachers)
 		course["remarks"] = build_remarks(c,d,where)
 		var lines: Dictionary = c.texts(d,"lines",where)
-		c.only(lines,["fresh","done","refuse"],where+" lines")
+		c.only(lines,["gives","fresh","done","refuse"],where+" lines")
 		for key in ["fresh","done"]:
 			if not lines.has(key):
 				c.say('%s lines: "%s" is missing.' % [where,key])
@@ -1303,6 +1308,22 @@ static func build_giving(c: Checker,source: Dictionary) -> Dictionary:
 		out[key] = c.text(d,key,"giving")
 		if digits.search(out[key]):
 			c.say('giving: "%s" should not show numbers.' % key)
+	return out
+
+# How bright an ember burns by what somebody has learned (training.gd bright).
+static func build_brightness(c: Checker,source: Dictionary) -> Dictionary:
+	var d: Dictionary = c.group(source,"ember","the file")
+	c.only(d,["about","power","raises_from","halves","faint","low"],"ember")
+	var out := {"power":c.number(d,"power","ember",0.1,10.0),"raises_from":c.number(d,"raises_from","ember",0.0,1.0),"halves":[]}
+	for skill in d.get("halves") if d.get("halves") is Array else []:
+		if not skill is String or skill not in RANKS:
+			c.say('ember halves: the game does not know the skill "%s".%s' % [skill,c.guess(str(skill),RANKS.keys())])
+		else:
+			out.halves.append(skill)
+	for key in ["faint","low"]:
+		out[key] = c.text(d,key,"ember")
+		if digits.search(out[key]):
+			c.say('ember: "%s" should not show numbers.' % key)
 	return out
 
 # How much harder a dangerous creature is to hit (0.48, encounter.gd).
