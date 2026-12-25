@@ -144,6 +144,9 @@ class Garment:
         self.tuck = {"Pants": "boots", "Shirt": "gloves"}.get(slot)
         self.mend = None                                   # A function of a body, places and weights, to put right what fitted() can't.
         self.hide = None                                   # A function of a body, its triangles' middles and the garment on it: more that isn't drawn.
+        self.barefoot = False                              # Something round the ankles, with the foot bare below it.
+        self.hose = False                                  # Whether hide() is asked about the plain trousers too.
+        self.spares = None                                 # A function of a body, by triangle of it: what is always drawn, like hands beside a skirt.
         self.light = None                                  # A function of a body's places and the ways they face, by triangle and corner, to change those.
         self.cloaked = None                                # As drawn_in(body, places, ways, cuts), for what goes under a cloak in a way of its own.
         self.skirted = False                               # A skirt deep enough that nobody can see the linen shorts under it.
@@ -809,14 +812,14 @@ def covered(g, body, v, solid, group=None):
     if g.hand is not None:
         hidden |= g.hand.under(body, len(t))
     if g.hide:
-        hidden |= g.hide(body, p[t].mean(1), v) & (flag[:, 1] < 2)
+        hidden |= g.hide(body, p[t].mean(1), v) & (flag[:, 1] < (4 if g.hose else 2))
     if g.skirted:
         # Legs of linen would come through it at every step.
         c = p[t].mean(1)
         ends = v[e].reshape(-1, 3)
         ends = ends[ends[:, 1] < new["ThighL"][1]]
         hidden |= (flag[:, 1] == 1) & (c[:, 1] < new["Hips"][1]) & (c[:, 1] > np.percentile(ends[:, 1], 5) + .03 * k)
-    if g.legged or g.slot == "Boots":
+    if g.legged or g.slot == "Boots" and not g.barefoot:
         # Whatever is inside a boot or a trouser leg is gone, also where a paw or a calf is too big for it.
         c = p[t].mean(1)
         lean = np.where((limb == 3) | (limb == 4), limb, np.where(c[:, 0] < 0, 3, 4))
@@ -837,6 +840,8 @@ def covered(g, body, v, solid, group=None):
         if body.startswith("fen"):
             root = (c[:, 2] > new["Hips"][2] + .16 * k) | (c[:, 2] > new["Hips"][2] + .09 * k) & (abs(c[:, 0] - new["Hips"][0]) < .04 * k)
             hidden &= ~(root & (c[:, 1] < new["Hips"][1] + .1 * k) & (c[:, 1] > .3 * k)) | (limb > 2) | (flag[:, 1] == 1)
+    if g.spares:
+        hidden &= ~g.spares(body)
     return hidden, t, uv
 
 
