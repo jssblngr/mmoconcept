@@ -382,7 +382,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Felled19_36a","creature":"hare","count":3,"at":[3795.5,7027.5],"variant":"field_hare"},
-		{"name":"Felled19_36f","creature":"hare","count":2,"at":[3742.5,6918.5],"variant":"field_hare"}
+		{"name":"Felled19_36f","creature":"hare","count":2,"at":[3742.5,6918.5],"variant":"field_hare"},
+		{"name":"Prowl19_36a","creature":"boar","count":2,"at":[3696.5,6991.5],"variant":"sow: 3, tusker: 1"},
+		{"name":"Prowl19_36b","creature":"grouse","count":4,"at":[3781.5,7095.5],"variant":"wood_grouse"},
+		{"name":"Prowl19_36c","creature":"boar","count":2,"at":[3808.5,6926.5],"variant":"sow: 3, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

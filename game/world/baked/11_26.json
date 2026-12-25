@@ -379,7 +379,8 @@
 	"dens": [
 		{"name":"NorthLane1360","creature":"bristleback","count":2,"at":[2221.5,5014.5],"variant":"black_bristleback"},
 		{"name":"Wild11_26","creature":"strider","count":1,"at":[2236.0,5122.0],"variant":"crested_strider"},
-		{"name":"Meadow11_26a","creature":"deer","count":4,"at":[2153.5,5089.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow11_26a","creature":"deer","count":4,"at":[2153.5,5089.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl11_26a","creature":"fox","count":1,"at":[2152.5,5018.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [

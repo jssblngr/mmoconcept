@@ -346,7 +346,10 @@
 		[3406.683,5127.173,0.802]
 	],
 	"groups": [1,1,1,1,1,1,12,7,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl17_26a","creature":"gull","count":4,"at":[3440.5,5042.5],"variant":"herring_gull"},
+		{"name":"Prowl17_26b","creature":"strider","count":1,"at":[3429.5,5176.5],"variant":"grey_strider: 2, crested_strider: 1"}
+	],
 	"residents": [],
 	"regions": [
 		{"name":"RegJonnsBridge2","region":"jonns_bridge","at":[3390.0,5176.0]}

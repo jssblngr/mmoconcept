@@ -1142,7 +1142,8 @@
 	"dens": [
 		{"name":"Broad16_6a","creature":"fox","count":1,"at":[3129.5,1324.5],"variant":"red_fox"},
 		{"name":"Broad16_6b","creature":"bear","count":1,"at":[3147.5,1172.5],"variant":"brown_bear"},
-		{"name":"Broad16_6k","creature":"hound","count":2,"at":[3236.5,1260.5],"variant":"holt_hound"}
+		{"name":"Broad16_6k","creature":"hound","count":2,"at":[3236.5,1260.5],"variant":"holt_hound"},
+		{"name":"Prowl16_6a","creature":"wolf","count":4,"at":[3217.5,1182.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [],

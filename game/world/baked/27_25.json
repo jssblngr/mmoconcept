@@ -493,7 +493,11 @@
 	"groups": [14,27,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow27_25a","creature":"grouse","count":5,"at":[5202.5,4877.5],"variant":"meadow_grouse"},
-		{"name":"Spruce27_25b","creature":"mossback","count":1,"at":[5368.5,4976.5],"variant":"lichen_mossback: 2, elder_mossback: 1"}
+		{"name":"Spruce27_25b","creature":"mossback","count":1,"at":[5368.5,4976.5],"variant":"lichen_mossback: 2, elder_mossback: 1"},
+		{"name":"Prowl27_25a","creature":"hound","count":2,"at":[5311.5,4887.5],"variant":"holt_hound"},
+		{"name":"Prowl27_25b","creature":"hare","count":3,"at":[5201.5,4957.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl27_25c","creature":"hound","count":2,"at":[5296.5,4952.5],"variant":"holt_hound"},
+		{"name":"Prowl27_25d","creature":"hound","count":2,"at":[5359.5,4826.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

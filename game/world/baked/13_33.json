@@ -432,7 +432,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath13_33a","creature":"wolf","count":4,"at":[2673.5,6427.5],"variant":"grey_wolf: 2, black_wolf: 1"},
-		{"name":"Heath13_33d","creature":"strider","count":2,"at":[2528.5,6407.5],"variant":"crested_strider"}
+		{"name":"Heath13_33d","creature":"strider","count":2,"at":[2528.5,6407.5],"variant":"crested_strider"},
+		{"name":"Prowl13_33a","creature":"strider","count":1,"at":[2630.5,6359.5],"variant":"grey_strider: 1, crested_strider: 1"},
+		{"name":"Prowl13_33b","creature":"strider","count":1,"at":[2592.5,6431.5],"variant":"grey_strider: 1, crested_strider: 1"},
+		{"name":"Prowl13_33c","creature":"marmot","count":6,"at":[2653.5,6506.5],"variant":"moor_marmot"}
 	],
 	"residents": [],
 	"regions": [],

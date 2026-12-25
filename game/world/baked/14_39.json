@@ -318,7 +318,9 @@
 		[2878.327,7524.196,2.051]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl14_39a","creature":"bristleback","count":1,"at":[2726.5,7512.5],"variant":"bristleback: 1, black_bristleback: 1"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

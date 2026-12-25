@@ -506,7 +506,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,5,1,1,1,1,5,1,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Felled21_34b","creature":"fox","count":1,"at":[4158.5,6656.5],"variant":"red_fox"},
-		{"name":"Felled21_34l","creature":"hare","count":4,"at":[4202.5,6552.5],"variant":"field_hare"}
+		{"name":"Felled21_34l","creature":"hare","count":4,"at":[4202.5,6552.5],"variant":"field_hare"},
+		{"name":"Prowl21_34a","creature":"stoat","count":2,"at":[4039.5,6645.5],"variant":"dusk_stoat"},
+		{"name":"Prowl21_34b","creature":"boar","count":3,"at":[4129.5,6582.5],"variant":"sow: 3, tusker: 1"},
+		{"name":"Prowl21_34c","creature":"stoat","count":4,"at":[4078.5,6700.5],"variant":"dusk_stoat"},
+		{"name":"Prowl21_34d","creature":"strider","count":1,"at":[4043.5,6550.5],"variant":"grey_strider"}
 	],
 	"residents": [],
 	"regions": [],

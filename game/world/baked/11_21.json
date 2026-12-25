@@ -475,7 +475,9 @@
 	"dens": [
 		{"name":"HighStriders","creature":"strider","count":2,"at":[2150.0,4040.0],"variant":"grey_strider"},
 		{"name":"Wild11_21","creature":"strider","count":1,"at":[2212.0,4204.0],"variant":"grey_strider"},
-		{"name":"Meadow11_21h","creature":"deer","count":5,"at":[2241.5,4071.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow11_21h","creature":"deer","count":5,"at":[2241.5,4071.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl11_21a","creature":"hound","count":2,"at":[2149.5,4123.5],"variant":"holt_hound"},
+		{"name":"Prowl11_21b","creature":"hare","count":3,"at":[2274.5,4144.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

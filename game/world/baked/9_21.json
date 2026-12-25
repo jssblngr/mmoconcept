@@ -642,7 +642,9 @@
 	"dens": [
 		{"name":"Wild9_21","creature":"bristleback","count":1,"at":[1889.0,4054.0],"variant":"bristleback"},
 		{"name":"Broad9_21b","creature":"fox","count":1,"at":[1798.5,4055.5],"variant":"red_fox"},
-		{"name":"Broad9_21j","creature":"deer","count":5,"at":[1823.5,4193.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Broad9_21j","creature":"deer","count":5,"at":[1823.5,4193.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl9_21a","creature":"stoat","count":3,"at":[1855.5,4120.5],"variant":"dusk_stoat"},
+		{"name":"Prowl9_21b","creature":"deer","count":4,"at":[1747.5,4119.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

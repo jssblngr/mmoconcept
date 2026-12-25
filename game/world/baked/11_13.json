@@ -345,7 +345,8 @@
 		{"name":"Wild11_13","creature":"mossback","count":1,"at":[2211.0,2636.0],"variant":"lichen_mossback"},
 		{"name":"Meadow11_13a","creature":"boar","count":3,"at":[2135.5,2603.5],"variant":"sow: 2, tusker: 1"},
 		{"name":"Meadow11_13b","creature":"boar","count":1,"at":[2148.5,2512.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Meadow11_13e","creature":"fox","count":1,"at":[2283.5,2610.5],"variant":"red_fox"}
+		{"name":"Meadow11_13e","creature":"fox","count":1,"at":[2283.5,2610.5],"variant":"red_fox"},
+		{"name":"Prowl11_13a","creature":"fox","count":1,"at":[2272.5,2541.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

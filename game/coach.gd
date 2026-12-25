@@ -30,7 +30,7 @@ const CLEAR := 1.5           # metres he wants free ahead of him
 const TOUGH := 160.0         # Health. He is a Knott, and doesn't hit back
 const MENDS := 1.5           # Health a second, once nothing has bitten him for a while
 const EARSHOT := 16.0
-const KNOWN := 3.0           # so many times as far off as he is, to whatever lives by the road
+const KNOWN := 5.0           # so many times as far off as he is, to whatever lives by the road
 const PARTING := .12         # hours before he leaves, when Chum has something to say
 const EASY := 14.0           # as deep a fall as any Healer can raise somebody from, and his is no deeper
 

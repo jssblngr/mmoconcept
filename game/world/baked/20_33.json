@@ -489,7 +489,10 @@
 	],
 	"groups": [1,5,1,1,1,5,1,5,1,27,27,27,27,14,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Felled20_33e","creature":"grouse","count":4,"at":[4004.5,6407.5],"variant":"wood_grouse"}
+		{"name":"Felled20_33e","creature":"grouse","count":4,"at":[4004.5,6407.5],"variant":"wood_grouse"},
+		{"name":"Prowl20_33a","creature":"strider","count":2,"at":[3902.5,6405.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl20_33b","creature":"strider","count":1,"at":[3939.5,6471.5],"variant":"grey_strider"},
+		{"name":"Prowl20_33c","creature":"strider","count":2,"at":[3858.5,6502.5],"variant":"grey_strider"}
 	],
 	"residents": [],
 	"regions": [],

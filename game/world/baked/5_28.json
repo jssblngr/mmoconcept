@@ -351,7 +351,8 @@
 		{"name":"NorthBeachHares","creature":"hare","count":3,"at":[1140.0,5480.0],"variant":"dune_hare"},
 		{"name":"NorthTide1650","creature":"hound","count":1,"at":[1029.5,5478.5],"variant":"surf_hound"},
 		{"name":"Meadow5_28h","creature":"grouse","count":4,"at":[1139.5,5403.5],"variant":"meadow_grouse"},
-		{"name":"Meadow5_28q","creature":"deer","count":3,"at":[1054.5,5393.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow5_28q","creature":"deer","count":3,"at":[1054.5,5393.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl5_28a","creature":"grouse","count":5,"at":[967.5,5411.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

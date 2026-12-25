@@ -441,7 +441,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath16_38a","creature":"wolf","count":3,"at":[3239.5,7402.5],"variant":"grey_wolf: 2, black_wolf: 1"}
+		{"name":"Heath16_38a","creature":"wolf","count":3,"at":[3239.5,7402.5],"variant":"grey_wolf: 2, black_wolf: 1"},
+		{"name":"Prowl16_38a","creature":"bristleback","count":1,"at":[3180.5,7305.5],"variant":"bristleback: 1, black_bristleback: 1"},
+		{"name":"Prowl16_38b","creature":"stoat","count":2,"at":[3127.5,7437.5],"variant":"dusk_stoat"},
+		{"name":"Prowl16_38c","creature":"wolf","count":3,"at":[3093.5,7303.5],"variant":"grey_wolf: 2, black_wolf: 1"},
+		{"name":"Prowl16_38d","creature":"strider","count":2,"at":[3164.5,7382.5],"variant":"grey_strider: 1, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

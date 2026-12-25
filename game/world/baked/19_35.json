@@ -649,7 +649,10 @@
 	],
 	"groups": [1,5,27,1,5,27,5,27,1,1,1,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,1,1,5,1,1,1,1,1,1,1,27,27,27,27,27,27,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Felled19_35a","creature":"stoat","count":3,"at":[3716.5,6783.5],"variant":"dusk_stoat"}
+		{"name":"Felled19_35a","creature":"stoat","count":3,"at":[3716.5,6783.5],"variant":"dusk_stoat"},
+		{"name":"Prowl19_35a","creature":"hound","count":3,"at":[3655.5,6875.5],"variant":"holt_hound"},
+		{"name":"Prowl19_35b","creature":"stoat","count":3,"at":[3833.5,6847.5],"variant":"dusk_stoat"},
+		{"name":"Prowl19_35c","creature":"strider","count":1,"at":[3654.5,6807.5],"variant":"grey_strider"}
 	],
 	"residents": [],
 	"regions": [],

@@ -608,7 +608,8 @@
 		{"name":"Wild10_21","creature":"hare","count":2,"at":[1964.0,4110.0],"variant":"field_hare"},
 		{"name":"Broad10_21a","creature":"grouse","count":4,"at":[1934.5,4181.5],"variant":"wood_grouse"},
 		{"name":"Broad10_21b","creature":"deer","count":6,"at":[2025.5,4207.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Broad10_21k","creature":"deer","count":6,"at":[2087.5,4153.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Broad10_21k","creature":"deer","count":6,"at":[2087.5,4153.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl10_21a","creature":"grouse","count":3,"at":[2075.5,4067.5],"variant":"wood_grouse"}
 	],
 	"residents": [],
 	"regions": [],

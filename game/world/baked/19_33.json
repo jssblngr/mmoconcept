@@ -380,7 +380,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Felled19_33a","creature":"hare","count":3,"at":[3656.5,6471.5],"variant":"field_hare"},
-		{"name":"Felled19_33j","creature":"hare","count":3,"at":[3806.5,6453.5],"variant":"field_hare"}
+		{"name":"Felled19_33j","creature":"hare","count":3,"at":[3806.5,6453.5],"variant":"field_hare"},
+		{"name":"Prowl19_33a","creature":"boar","count":3,"at":[3824.5,6348.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl19_33b","creature":"fox","count":1,"at":[3766.5,6516.5],"variant":"red_fox"},
+		{"name":"Prowl19_33c","creature":"hound","count":2,"at":[3730.5,6450.5],"variant":"holt_hound"},
+		{"name":"Prowl19_33d","creature":"boar","count":3,"at":[3703.5,6371.5],"variant":"sow: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -338,7 +338,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow16_20a","creature":"fox","count":1,"at":[3170.5,3998.5],"variant":"red_fox"}
+		{"name":"Meadow16_20a","creature":"fox","count":1,"at":[3170.5,3998.5],"variant":"red_fox"},
+		{"name":"Prowl16_20a","creature":"deer","count":3,"at":[3132.5,3909.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl16_20b","creature":"stoat","count":4,"at":[3106.5,4025.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl16_20c","creature":"bristleback","count":2,"at":[3205.5,3891.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl16_20d","creature":"grouse","count":5,"at":[3234.5,3962.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

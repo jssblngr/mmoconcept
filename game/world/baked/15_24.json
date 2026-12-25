@@ -372,7 +372,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow15_24a","creature":"hare","count":4,"at":[2961.5,4712.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow15_24j","creature":"fox","count":1,"at":[3059.5,4789.5],"variant":"red_fox"}
+		{"name":"Meadow15_24j","creature":"fox","count":1,"at":[3059.5,4789.5],"variant":"red_fox"},
+		{"name":"Prowl15_24a","creature":"stoat","count":2,"at":[3020.5,4645.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl15_24b","creature":"bristleback","count":1,"at":[2940.5,4782.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl15_24c","creature":"wolf","count":3,"at":[3041.5,4720.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [

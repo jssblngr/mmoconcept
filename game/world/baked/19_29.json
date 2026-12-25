@@ -559,7 +559,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow19_29a","creature":"grouse","count":5,"at":[3767.5,5601.5],"variant":"meadow_grouse"},
-		{"name":"Meadow19_29c","creature":"hound","count":1,"at":[3683.5,5753.5],"variant":"surf_hound"}
+		{"name":"Meadow19_29c","creature":"hound","count":1,"at":[3683.5,5753.5],"variant":"surf_hound"},
+		{"name":"Prowl19_29a","creature":"boar","count":1,"at":[3730.5,5677.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl19_29b","creature":"strider","count":2,"at":[3821.5,5641.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl19_29c","creature":"bristleback","count":2,"at":[3680.5,5592.5],"variant":"bristleback: 3, pale_bristleback: 2"},
+		{"name":"Prowl19_29d","creature":"strider","count":1,"at":[3831.5,5710.5],"variant":"grey_strider: 2, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://0atsa6jxr21h" path="res://props/goods/barrel_a.tscn" id="10_r10"]
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="11_r11"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="12_r12"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="prowl_den"]
 
 [node name="Tile" type="Node3D" unique_id=49510539]
 script = ExtResource("1_r1")
@@ -73,3 +74,15 @@ things = PackedFloat32Array(7, 90.0, -0.04, 59.1, 233, 1.17, 7, 85.5, -0.04, 37.
 [node name="RegJonnsBridge2" type="Node3D" parent="Markers" unique_id=812108610 instance=ExtResource("12_r12")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 126.00, 0.02, -184.00)
 region = "jonns_bridge"
+
+[node name="Prowl17_26a" type="Node3D" parent="Markers" unique_id=320168742 instance=ExtResource("prowl_den")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 176.50, 0.00, -50.50)
+creature = "gull"
+variant = "herring_gull"
+count = 4
+
+[node name="Prowl17_26b" type="Node3D" parent="Markers" unique_id=659786050 instance=ExtResource("prowl_den")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 165.50, 0.98, -184.50)
+creature = "strider"
+variant = "grey_strider: 2, crested_strider: 1"
+count = 1

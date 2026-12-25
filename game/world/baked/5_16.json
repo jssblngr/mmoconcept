@@ -466,7 +466,10 @@
 		{"name":"SouthTide780","creature":"stoat","count":2,"at":[1049.5,3235.5],"variant":"reed_stoat"},
 		{"name":"SouthTide955","creature":"stoat","count":3,"at":[962.5,3085.5],"variant":"dusk_stoat"},
 		{"name":"Meadow5_16a","creature":"grouse","count":6,"at":[1064.5,3100.5],"variant":"meadow_grouse"},
-		{"name":"Shore5_16i","creature":"piper","count":6,"at":[975.5,3195.5],"variant":"shore_piper"}
+		{"name":"Shore5_16i","creature":"piper","count":6,"at":[975.5,3195.5],"variant":"shore_piper"},
+		{"name":"Prowl5_16a","creature":"bristleback","count":1,"at":[1108.5,3180.5],"variant":"bristleback: 3, pale_bristleback: 2"},
+		{"name":"Prowl5_16b","creature":"bristleback","count":2,"at":[1144.5,3254.5],"variant":"bristleback: 3, pale_bristleback: 2"},
+		{"name":"Prowl5_16c","creature":"fox","count":1,"at":[1038.5,3167.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

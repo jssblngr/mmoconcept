@@ -376,7 +376,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow21_32a","creature":"stoat","count":2,"at":[4207.5,6167.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Meadow21_32b","creature":"fox","count":1,"at":[4068.5,6207.5],"variant":"red_fox"}
+		{"name":"Meadow21_32b","creature":"fox","count":1,"at":[4068.5,6207.5],"variant":"red_fox"},
+		{"name":"Prowl21_32a","creature":"bristleback","count":2,"at":[4130.5,6278.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl21_32b","creature":"hound","count":2,"at":[4192.5,6249.5],"variant":"holt_hound"},
+		{"name":"Prowl21_32c","creature":"stoat","count":4,"at":[4133.5,6180.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

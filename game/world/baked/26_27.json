@@ -334,7 +334,10 @@
 		[5040.961,5361.632,1.312]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl26_27a","creature":"hound","count":3,"at":[5030.5,5264.5],"variant":"holt_hound"},
+		{"name":"Prowl26_27b","creature":"strider","count":2,"at":[5043.5,5340.5],"variant":"grey_strider: 2, crested_strider: 1"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

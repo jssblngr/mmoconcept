@@ -334,7 +334,8 @@
 		{"name":"NorthOrchard356","creature":"bristleback","count":1,"at":[1858.5,4470.5],"variant":"bristleback"},
 		{"name":"Meadow9_23a","creature":"hare","count":3,"at":[1785.5,4503.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow9_23o","creature":"deer","count":5,"at":[1892.5,4571.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow9_23r","creature":"deer","count":5,"at":[1743.5,4585.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow9_23r","creature":"deer","count":5,"at":[1743.5,4585.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl9_23a","creature":"bristleback","count":1,"at":[1773.5,4427.5],"variant":"bristleback: 3, pale_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

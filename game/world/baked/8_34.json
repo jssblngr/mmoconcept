@@ -305,7 +305,9 @@
 		[1725.031,6595.383,1.403]
 	],
 	"groups": [1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl8_34a","creature":"hound","count":1,"at":[1709.5,6584.5],"variant":"surf_hound"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

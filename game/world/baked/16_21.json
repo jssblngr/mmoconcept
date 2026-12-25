@@ -421,7 +421,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath16_21a","creature":"marmot","count":5,"at":[3087.5,4137.5],"variant":"moor_marmot"},
-		{"name":"Heath16_21f","creature":"wolf","count":5,"at":[3203.5,4127.5],"variant":"grey_wolf: 2, black_wolf: 1"}
+		{"name":"Heath16_21f","creature":"wolf","count":5,"at":[3203.5,4127.5],"variant":"grey_wolf: 2, black_wolf: 1"},
+		{"name":"Prowl16_21a","creature":"hound","count":2,"at":[3088.5,4213.5],"variant":"surf_hound"},
+		{"name":"Prowl16_21b","creature":"hound","count":2,"at":[3156.5,4191.5],"variant":"surf_hound"},
+		{"name":"Prowl16_21c","creature":"hound","count":2,"at":[3146.5,4091.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

@@ -27,3 +27,21 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 155.
 creature = "marmot"
 variant = "moor_marmot"
 count = 4
+
+[node name="Prowl14_34a" type="Node3D" parent="Markers" unique_id=613644863 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 60.50, 28.41, -49.50)
+creature = "stoat"
+variant = "dusk_stoat"
+count = 2
+
+[node name="Prowl14_34b" type="Node3D" parent="Markers" unique_id=220265141 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 87.50, 36.72, -167.50)
+creature = "strider"
+variant = "grey_strider: 1, crested_strider: 1"
+count = 2
+
+[node name="Prowl14_34c" type="Node3D" parent="Markers" unique_id=284994725 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 31.50, 30.79, -112.50)
+creature = "grouse"
+variant = "moor_grouse"
+count = 6

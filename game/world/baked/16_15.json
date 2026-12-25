@@ -525,7 +525,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow16_15a","creature":"deer","count":4,"at":[3255.5,3031.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Broad16_15f","creature":"grouse","count":4,"at":[3176.5,2919.5],"variant":"wood_grouse"}
+		{"name":"Broad16_15f","creature":"grouse","count":4,"at":[3176.5,2919.5],"variant":"wood_grouse"},
+		{"name":"Prowl16_15a","creature":"bristleback","count":1,"at":[3080.5,2948.5],"variant":"bristleback: 3, pale_bristleback: 2"},
+		{"name":"Prowl16_15b","creature":"hound","count":1,"at":[3172.5,3016.5],"variant":"surf_hound"},
+		{"name":"Prowl16_15c","creature":"hound","count":3,"at":[3106.5,3009.5],"variant":"holt_hound"},
+		{"name":"Prowl16_15d","creature":"fox","count":1,"at":[3255.5,2924.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

@@ -429,7 +429,10 @@
 	"groups": [1,1,1,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Felled20_36b","creature":"hare","count":2,"at":[3887.5,6959.5],"variant":"field_hare"},
-		{"name":"Meadow20_36j","creature":"hare","count":4,"at":[3943.5,7077.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow20_36j","creature":"hare","count":4,"at":[3943.5,7077.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl20_36a","creature":"strider","count":1,"at":[3948.5,7008.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl20_36b","creature":"stoat","count":4,"at":[3873.5,7055.5],"variant":"dusk_stoat"},
+		{"name":"Prowl20_36c","creature":"boar","count":1,"at":[3991.5,6946.5],"variant":"sow: 3, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

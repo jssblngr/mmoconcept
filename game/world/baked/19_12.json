@@ -357,7 +357,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow19_12a","creature":"deer","count":3,"at":[3783.5,2416.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow19_12v","creature":"fox","count":1,"at":[3669.5,2379.5],"variant":"red_fox"}
+		{"name":"Meadow19_12v","creature":"fox","count":1,"at":[3669.5,2379.5],"variant":"red_fox"},
+		{"name":"Prowl19_12a","creature":"hound","count":1,"at":[3732.5,2313.5],"variant":"surf_hound"},
+		{"name":"Prowl19_12b","creature":"boar","count":3,"at":[3808.5,2345.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl19_12c","creature":"hound","count":3,"at":[3692.5,2474.5],"variant":"holt_hound"},
+		{"name":"Prowl19_12d","creature":"boar","count":1,"at":[3776.5,2482.5],"variant":"sow: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

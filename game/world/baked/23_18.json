@@ -484,7 +484,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow23_18a","creature":"hare","count":3,"at":[4454.5,3564.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow23_18a","creature":"hare","count":3,"at":[4454.5,3564.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl23_18a","creature":"bristleback","count":1,"at":[4437.5,3635.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl23_18b","creature":"boar","count":3,"at":[4526.5,3582.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl23_18c","creature":"wolf","count":3,"at":[4430.5,3492.5],"variant":"grey_wolf"},
+		{"name":"Prowl23_18d","creature":"hound","count":3,"at":[4509.5,3517.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

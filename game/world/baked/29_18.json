@@ -1155,7 +1155,11 @@
 	"dens": [
 		{"name":"FarHiveScouts","creature":"redjaw","count":4,"at":[5744.0,3536.0],"variant":"redjaw_scout"},
 		{"name":"FarHiveWarriors","creature":"redjaw","count":4,"at":[5756.0,3588.0],"variant":"redjaw_warrior"},
-		{"name":"Meadow29_18e","creature":"fox","count":1,"at":[5576.5,3618.5],"variant":"red_fox"}
+		{"name":"Meadow29_18e","creature":"fox","count":1,"at":[5576.5,3618.5],"variant":"red_fox"},
+		{"name":"Prowl29_18a","creature":"hound","count":3,"at":[5603.5,3485.5],"variant":"gloam_hound: 1, holt_hound: 1"},
+		{"name":"Prowl29_18b","creature":"wolf","count":4,"at":[5626.5,3570.5],"variant":"grey_wolf: 3, black_wolf: 1"},
+		{"name":"Prowl29_18c","creature":"hound","count":2,"at":[5684.5,3639.5],"variant":"gloam_hound: 1, holt_hound: 1"},
+		{"name":"Prowl29_18d","creature":"grouse","count":4,"at":[5676.5,3502.5],"variant":"wood_grouse"}
 	],
 	"residents": [],
 	"regions": [],

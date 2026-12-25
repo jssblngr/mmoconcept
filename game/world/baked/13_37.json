@@ -444,7 +444,12 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath13_37a","creature":"marmot","count":6,"at":[2587.5,7260.5],"variant":"moor_marmot"}
+		{"name":"Heath13_37a","creature":"marmot","count":6,"at":[2587.5,7260.5],"variant":"moor_marmot"},
+		{"name":"Prowl13_37a","creature":"hare","count":3,"at":[2671.5,7154.5],"variant":"jack_hare: 1, dune_hare: 2"},
+		{"name":"Prowl13_37b","creature":"marmot","count":4,"at":[2539.5,7168.5],"variant":"moor_marmot"},
+		{"name":"Prowl13_37c","creature":"stoat","count":3,"at":[2520.5,7232.5],"variant":"dusk_stoat"},
+		{"name":"Prowl13_37d","creature":"boar","count":2,"at":[2639.5,7213.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl13_37e","creature":"hound","count":2,"at":[2603.5,7130.5],"variant":"surf_hound"}
 	],
 	"residents": [],
 	"regions": [],

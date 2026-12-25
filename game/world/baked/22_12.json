@@ -375,7 +375,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow22_12a","creature":"grouse","count":4,"at":[4230.5,2402.5],"variant":"meadow_grouse"},
-		{"name":"Meadow22_12b","creature":"bristleback","count":2,"at":[4387.5,2394.5],"variant":"bristleback: 3, pale_bristleback: 1"}
+		{"name":"Meadow22_12b","creature":"bristleback","count":2,"at":[4387.5,2394.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl22_12a","creature":"toad","count":3,"at":[4341.5,2325.5],"variant":"bog_toad: 3, king_toad: 1"},
+		{"name":"Prowl22_12b","creature":"hound","count":3,"at":[4323.5,2425.5],"variant":"holt_hound"},
+		{"name":"Prowl22_12c","creature":"stoat","count":3,"at":[4266.5,2331.5],"variant":"reed_stoat: 1, dusk_stoat: 2"},
+		{"name":"Prowl22_12d","creature":"stoat","count":4,"at":[4374.5,2476.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

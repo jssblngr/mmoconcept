@@ -473,7 +473,9 @@
 	"dens": [
 		{"name":"HoltSouth","creature":"bristleback","count":1,"at":[2220.0,3620.0],"variant":"black_bristleback"},
 		{"name":"Wild11_18","creature":"stoat","count":3,"at":[2255.0,3521.0],"variant":"dusk_stoat"},
-		{"name":"Shore11_18e","creature":"piper","count":5,"at":[2139.5,3496.5],"variant":"shore_piper"}
+		{"name":"Shore11_18e","creature":"piper","count":5,"at":[2139.5,3496.5],"variant":"shore_piper"},
+		{"name":"Prowl11_18a","creature":"fox","count":1,"at":[2167.5,3573.5],"variant":"red_fox"},
+		{"name":"Prowl11_18b","creature":"bristleback","count":3,"at":[2294.5,3588.5],"variant":"bristleback: 3, pale_bristleback: 2"}
 	],
 	"residents": [],
 	"regions": [],

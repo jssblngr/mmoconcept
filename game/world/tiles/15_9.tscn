@@ -21,3 +21,15 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 81.5
 creature = "fox"
 variant = "red_fox"
 count = 1
+
+[node name="Prowl15_9a" type="Node3D" parent="Markers" unique_id=1264454420 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 128.50, 6.21, -58.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 5
+
+[node name="Prowl15_9b" type="Node3D" parent="Markers" unique_id=848452548 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 41.50, 5.02, -66.50)
+creature = "deer"
+variant = "doe: 5, stag: 1"
+count = 6

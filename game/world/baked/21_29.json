@@ -389,7 +389,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow21_29a","creature":"strider","count":1,"at":[4048.5,5731.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Meadow21_29a","creature":"strider","count":1,"at":[4048.5,5731.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl21_29a","creature":"grouse","count":6,"at":[4056.5,5663.5],"variant":"meadow_grouse"},
+		{"name":"Prowl21_29b","creature":"bristleback","count":2,"at":[4165.5,5737.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl21_29c","creature":"hound","count":1,"at":[4144.5,5664.5],"variant":"surf_hound"},
+		{"name":"Prowl21_29d","creature":"bristleback","count":1,"at":[4179.5,5597.5],"variant":"bristleback: 3, pale_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

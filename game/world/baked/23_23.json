@@ -320,7 +320,10 @@
 		[4594.492,4579.096,0.847]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl23_23a","creature":"deer","count":3,"at":[4574.5,4485.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl23_23b","creature":"toad","count":3,"at":[4601.5,4587.5],"variant":"bog_toad"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

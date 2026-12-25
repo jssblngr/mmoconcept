@@ -461,7 +461,12 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow18_12a","creature":"strider","count":2,"at":[3537.5,2386.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Meadow18_12a","creature":"strider","count":2,"at":[3537.5,2386.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl18_12a","creature":"grouse","count":4,"at":[3623.5,2479.5],"variant":"meadow_grouse"},
+		{"name":"Prowl18_12b","creature":"boar","count":1,"at":[3465.5,2426.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl18_12c","creature":"stoat","count":3,"at":[3539.5,2468.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl18_12d","creature":"hound","count":3,"at":[3577.5,2326.5],"variant":"holt_hound"},
+		{"name":"Prowl18_12e","creature":"strider","count":2,"at":[3600.5,2416.5],"variant":"grey_strider: 2, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

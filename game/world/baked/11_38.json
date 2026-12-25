@@ -351,7 +351,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath11_38m","creature":"marmot","count":6,"at":[2223.5,7434.5],"variant":"moor_marmot"}
+		{"name":"Heath11_38m","creature":"marmot","count":6,"at":[2223.5,7434.5],"variant":"moor_marmot"},
+		{"name":"Prowl11_38a","creature":"grouse","count":5,"at":[2296.5,7405.5],"variant":"moor_grouse"}
 	],
 	"residents": [],
 	"regions": [],

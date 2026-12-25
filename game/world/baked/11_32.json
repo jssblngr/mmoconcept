@@ -346,7 +346,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow11_32a","creature":"strider","count":1,"at":[2246.5,6195.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Meadow11_32h","creature":"deer","count":4,"at":[2167.5,6320.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow11_32h","creature":"deer","count":4,"at":[2167.5,6320.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl11_32a","creature":"boar","count":3,"at":[2229.5,6277.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl11_32b","creature":"hound","count":2,"at":[2137.5,6217.5],"variant":"surf_hound"},
+		{"name":"Prowl11_32c","creature":"stoat","count":3,"at":[2295.5,6292.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl11_32d","creature":"hound","count":2,"at":[2184.5,6168.5],"variant":"surf_hound"}
 	],
 	"residents": [],
 	"regions": [],

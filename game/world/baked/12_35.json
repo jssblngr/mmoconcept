@@ -415,7 +415,12 @@
 		[2483.822,6909.495,1.941]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl12_35a","creature":"hare","count":3,"at":[2446.5,6818.5],"variant":"jack_hare: 1, dune_hare: 2"},
+		{"name":"Prowl12_35b","creature":"bristleback","count":2,"at":[2480.5,6744.5],"variant":"bristleback: 1, black_bristleback: 1"},
+		{"name":"Prowl12_35c","creature":"strider","count":2,"at":[2354.5,6852.5],"variant":"grey_strider: 1, crested_strider: 1"},
+		{"name":"Prowl12_35d","creature":"boar","count":2,"at":[2352.5,6765.5],"variant":"sow: 2, tusker: 1"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

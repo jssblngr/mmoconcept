@@ -394,7 +394,10 @@
 	"dens": [
 		{"name":"Meadow14_32a","creature":"grouse","count":6,"at":[2791.5,6160.5],"variant":"meadow_grouse"},
 		{"name":"Meadow14_32f","creature":"deer","count":5,"at":[2725.5,6289.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow14_32n","creature":"grouse","count":5,"at":[2872.5,6265.5],"variant":"meadow_grouse"}
+		{"name":"Meadow14_32n","creature":"grouse","count":5,"at":[2872.5,6265.5],"variant":"meadow_grouse"},
+		{"name":"Prowl14_32a","creature":"boar","count":1,"at":[2867.5,6191.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl14_32b","creature":"strider","count":1,"at":[2741.5,6224.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl14_32c","creature":"marmot","count":4,"at":[2799.5,6289.5],"variant":"moor_marmot"}
 	],
 	"residents": [],
 	"regions": [],

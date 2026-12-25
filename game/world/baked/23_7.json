@@ -413,7 +413,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Marsh23_7a","creature":"wisp","count":3,"at":[4472.5,1457.5],"variant":"marsh_wisp"},
-		{"name":"Shore23_7p","creature":"heron","count":1,"at":[4589.5,1464.5],"variant":"grey_heron"}
+		{"name":"Shore23_7p","creature":"heron","count":1,"at":[4589.5,1464.5],"variant":"grey_heron"},
+		{"name":"Prowl23_7a","creature":"strider","count":1,"at":[4509.5,1402.5],"variant":"grey_strider: 1, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

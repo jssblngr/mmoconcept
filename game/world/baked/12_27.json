@@ -330,7 +330,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow12_27a","creature":"hound","count":1,"at":[2426.5,5225.5],"variant":"surf_hound"}
+		{"name":"Meadow12_27a","creature":"hound","count":1,"at":[2426.5,5225.5],"variant":"surf_hound"},
+		{"name":"Prowl12_27a","creature":"bristleback","count":2,"at":[2329.5,5211.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl12_27b","creature":"bristleback","count":1,"at":[2490.5,5206.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl12_27c","creature":"crab","count":2,"at":[2329.5,5281.5],"variant":"shingle_crab: 3, cove_crab: 1"}
 	],
 	"residents": [],
 	"regions": [],

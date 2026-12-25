@@ -434,7 +434,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath16_33a","creature":"marmot","count":4,"at":[3203.5,6397.5],"variant":"moor_marmot"}
+		{"name":"Heath16_33a","creature":"marmot","count":4,"at":[3203.5,6397.5],"variant":"moor_marmot"},
+		{"name":"Prowl16_33a","creature":"stoat","count":3,"at":[3120.5,6488.5],"variant":"dusk_stoat"},
+		{"name":"Prowl16_33b","creature":"grouse","count":4,"at":[3163.5,6343.5],"variant":"meadow_grouse"},
+		{"name":"Prowl16_33c","creature":"bristleback","count":1,"at":[3236.5,6477.5],"variant":"bristleback: 1, black_bristleback: 1"},
+		{"name":"Prowl16_33d","creature":"marmot","count":5,"at":[3105.5,6412.5],"variant":"moor_marmot"}
 	],
 	"residents": [],
 	"regions": [],

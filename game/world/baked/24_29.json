@@ -390,7 +390,11 @@
 	],
 	"groups": [1,7,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Marsh24_29b","creature":"toad","count":2,"at":[4688.5,5703.5],"variant":"bog_toad: 3, king_toad: 1"}
+		{"name":"Marsh24_29b","creature":"toad","count":2,"at":[4688.5,5703.5],"variant":"bog_toad: 3, king_toad: 1"},
+		{"name":"Prowl24_29a","creature":"strider","count":1,"at":[4776.5,5584.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl24_29b","creature":"heron","count":1,"at":[4695.5,5628.5],"variant":"grey_heron"},
+		{"name":"Prowl24_29c","creature":"stoat","count":4,"at":[4618.5,5635.5],"variant":"reed_stoat: 1, dusk_stoat: 2"},
+		{"name":"Prowl24_29d","creature":"strider","count":2,"at":[4782.5,5661.5],"variant":"grey_strider: 1, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

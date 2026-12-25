@@ -655,7 +655,9 @@
 	"groups": [1,1,5,27,1,5,27,1,5,1,5,1,1,27,27,4,27,1,1,1,1,1,5,1,1,1,1,1,1,1,1,5,1,1,1,1,1,1,1,1,1,1,5,1,1,1,1,1,27,27,27,27,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Felled20_34b","creature":"hare","count":4,"at":[3858.5,6585.5],"variant":"field_hare"},
-		{"name":"Felled20_34c","creature":"stoat","count":3,"at":[3975.5,6545.5],"variant":"dusk_stoat"}
+		{"name":"Felled20_34c","creature":"stoat","count":3,"at":[3975.5,6545.5],"variant":"dusk_stoat"},
+		{"name":"Prowl20_34a","creature":"hound","count":3,"at":[3966.5,6655.5],"variant":"holt_hound"},
+		{"name":"Prowl20_34b","creature":"stoat","count":4,"at":[4008.5,6709.5],"variant":"dusk_stoat"}
 	],
 	"residents": [],
 	"regions": [

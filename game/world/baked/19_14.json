@@ -354,7 +354,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow19_14a","creature":"bristleback","count":2,"at":[3830.5,2715.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Meadow19_14i","creature":"hare","count":3,"at":[3727.5,2776.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow19_14i","creature":"hare","count":3,"at":[3727.5,2776.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl19_14a","creature":"stoat","count":4,"at":[3666.5,2808.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl19_14b","creature":"bristleback","count":1,"at":[3801.5,2796.5],"variant":"bristleback: 3, pale_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

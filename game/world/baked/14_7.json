@@ -1034,7 +1034,8 @@
 	"dens": [
 		{"name":"Broad14_7a","creature":"hound","count":3,"at":[2840.5,1478.5],"variant":"holt_hound"},
 		{"name":"Broad14_7i","creature":"fox","count":1,"at":[2728.5,1386.5],"variant":"red_fox"},
-		{"name":"Broad14_7y","creature":"hound","count":2,"at":[2718.5,1521.5],"variant":"holt_hound"}
+		{"name":"Broad14_7y","creature":"hound","count":2,"at":[2718.5,1521.5],"variant":"holt_hound"},
+		{"name":"Prowl14_7a","creature":"stoat","count":3,"at":[2852.5,1395.5],"variant":"dusk_stoat"}
 	],
 	"residents": [],
 	"regions": [],

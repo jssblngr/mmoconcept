@@ -717,7 +717,9 @@
 	"dens": [
 		{"name":"SouthBeachCrabs1","creature":"crab","count":3,"at":[1188.0,3420.0],"variant":"shingle_crab"},
 		{"name":"SouthTide600","creature":"bristleback","count":1,"at":[1162.5,3375.5],"variant":"bristleback"},
-		{"name":"Wild6_17","creature":"bristleback","count":1,"at":[1284.0,3306.0],"variant":"bristleback"}
+		{"name":"Wild6_17","creature":"bristleback","count":1,"at":[1284.0,3306.0],"variant":"bristleback"},
+		{"name":"Prowl6_17a","creature":"stoat","count":2,"at":[1187.5,3311.5],"variant":"dusk_stoat"},
+		{"name":"Prowl6_17b","creature":"bristleback","count":1,"at":[1282.5,3420.5],"variant":"bristleback: 3, pale_bristleback: 2"}
 	],
 	"residents": [],
 	"regions": [],

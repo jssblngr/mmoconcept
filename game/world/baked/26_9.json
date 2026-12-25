@@ -409,7 +409,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Marsh26_9b","creature":"toad","count":4,"at":[5013.5,1801.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Shore26_9k","creature":"piper","count":5,"at":[5140.5,1880.5],"variant":"shore_piper"}
+		{"name":"Shore26_9k","creature":"piper","count":5,"at":[5140.5,1880.5],"variant":"shore_piper"},
+		{"name":"Prowl26_9a","creature":"toad","count":3,"at":[5072.5,1838.5],"variant":"bog_toad: 3, king_toad: 1"},
+		{"name":"Prowl26_9b","creature":"heron","count":1,"at":[5161.5,1783.5],"variant":"grey_heron"},
+		{"name":"Prowl26_9c","creature":"moose","count":1,"at":[5033.5,1736.5],"variant":"cow_moose: 2, bull_moose: 1"}
 	],
 	"residents": [],
 	"regions": [],

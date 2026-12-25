@@ -353,7 +353,12 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow16_25a","creature":"hare","count":4,"at":[3151.5,4916.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow16_25c","creature":"grouse","count":4,"at":[3245.5,4841.5],"variant":"meadow_grouse"}
+		{"name":"Meadow16_25c","creature":"grouse","count":4,"at":[3245.5,4841.5],"variant":"meadow_grouse"},
+		{"name":"Prowl16_25a","creature":"boar","count":3,"at":[3155.5,4811.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl16_25b","creature":"hound","count":1,"at":[3114.5,4979.5],"variant":"surf_hound"},
+		{"name":"Prowl16_25c","creature":"hound","count":2,"at":[3086.5,4900.5],"variant":"surf_hound"},
+		{"name":"Prowl16_25d","creature":"stoat","count":3,"at":[3221.5,4907.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl16_25e","creature":"toad","count":2,"at":[3242.5,4972.5],"variant":"bog_toad"}
 	],
 	"residents": [],
 	"regions": [],

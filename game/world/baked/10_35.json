@@ -422,7 +422,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath10_35b","creature":"marmot","count":5,"at":[2044.5,6843.5],"variant":"moor_marmot"}
+		{"name":"Heath10_35b","creature":"marmot","count":5,"at":[2044.5,6843.5],"variant":"moor_marmot"},
+		{"name":"Prowl10_35a","creature":"hound","count":2,"at":[1971.5,6899.5],"variant":"surf_hound"},
+		{"name":"Prowl10_35b","creature":"wolf","count":4,"at":[2030.5,6766.5],"variant":"grey_wolf: 2, black_wolf: 1"},
+		{"name":"Prowl10_35c","creature":"strider","count":1,"at":[1964.5,6776.5],"variant":"grey_strider: 1, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

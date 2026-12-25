@@ -293,6 +293,8 @@ func along_the_pier():
 		if not h.alert:
 			break
 	check(offshore,"the hound follows onto the pier")
+	# Gone by boat: it follows nobody it cannot see (0.72, it used to tire sooner).
+	p = home+Vector2.LEFT*200
 	for i in 60*90:
 		tick(e,p)
 		wet = wet or map.blocked(h.point)
@@ -401,7 +403,7 @@ func variants():
 					continue
 				check(same(f[key],data[key]),"%s: %s is %s as the data says" % [v,key,data[key]])
 			for key in kind:
-				if key in ["variants","radius","hold_off"] or data.has(key):
+				if key in ["variants","radius","hold_off","tempers"] or data.has(key):
 					continue
 				check(same(f[key],kind[key]),"%s keeps its kind's %s" % [v,key])
 			check(is_equal_approx(f.radius,kind.radius*data.scale) and is_equal_approx(f.hold_off,kind.hold_off*data.scale),"%s's size scales its body" % v)

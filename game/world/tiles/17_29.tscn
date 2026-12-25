@@ -27,3 +27,9 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 93.5
 creature = "mossback"
 variant = "mossback: 3, elder_mossback: 1"
 count = 1
+
+[node name="Prowl17_29a" type="Node3D" parent="Markers" unique_id=927035675 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 169.50, 21.54, -122.50)
+creature = "hound"
+variant = "gloam_hound: 1, holt_hound: 1"
+count = 2

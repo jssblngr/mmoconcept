@@ -346,7 +346,9 @@
 		{"name":"Wild9_27","creature":"strider","count":1,"at":[1840.0,5292.0],"variant":"crested_strider"},
 		{"name":"Meadow9_27a","creature":"grouse","count":6,"at":[1765.5,5307.5],"variant":"meadow_grouse"},
 		{"name":"Meadow9_27q","creature":"deer","count":3,"at":[1745.5,5218.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow9_27r","creature":"deer","count":6,"at":[1877.5,5356.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow9_27r","creature":"deer","count":6,"at":[1877.5,5356.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl9_27a","creature":"hare","count":4,"at":[1820.5,5194.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl9_27b","creature":"strider","count":2,"at":[1886.5,5240.5],"variant":"grey_strider: 2, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

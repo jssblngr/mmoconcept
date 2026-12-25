@@ -535,7 +535,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Broad24_15a","creature":"deer","count":6,"at":[4789.5,2941.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow24_15l","creature":"strider","count":2,"at":[4699.5,3008.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Meadow24_15l","creature":"strider","count":2,"at":[4699.5,3008.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl24_15a","creature":"strider","count":1,"at":[4624.5,3005.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl24_15b","creature":"wolf","count":3,"at":[4649.5,2901.5],"variant":"grey_wolf"},
+		{"name":"Prowl24_15c","creature":"fox","count":1,"at":[4792.5,3022.5],"variant":"red_fox"},
+		{"name":"Prowl24_15d","creature":"boar","count":3,"at":[4714.5,2928.5],"variant":"sow: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

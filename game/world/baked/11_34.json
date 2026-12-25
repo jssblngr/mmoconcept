@@ -418,7 +418,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath11_34a","creature":"strider","count":2,"at":[2174.5,6688.5],"variant":"crested_strider"},
-		{"name":"Heath11_34b","creature":"grouse","count":5,"at":[2280.5,6598.5],"variant":"moor_grouse"}
+		{"name":"Heath11_34b","creature":"grouse","count":5,"at":[2280.5,6598.5],"variant":"moor_grouse"},
+		{"name":"Prowl11_34a","creature":"strider","count":2,"at":[2175.5,6577.5],"variant":"grey_strider: 1, crested_strider: 1"},
+		{"name":"Prowl11_34b","creature":"hound","count":2,"at":[2243.5,6670.5],"variant":"surf_hound"}
 	],
 	"residents": [],
 	"regions": [],

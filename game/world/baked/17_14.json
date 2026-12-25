@@ -373,7 +373,12 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow17_14d","creature":"boar","count":3,"at":[3367.5,2755.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Meadow17_14d","creature":"boar","count":3,"at":[3367.5,2755.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl17_14a","creature":"hound","count":2,"at":[3433.5,2712.5],"variant":"holt_hound"},
+		{"name":"Prowl17_14b","creature":"strider","count":2,"at":[3289.5,2748.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl17_14c","creature":"stoat","count":3,"at":[3385.5,2819.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl17_14d","creature":"wolf","count":3,"at":[3289.5,2814.5],"variant":"grey_wolf"},
+		{"name":"Prowl17_14e","creature":"stoat","count":2,"at":[3450.5,2849.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

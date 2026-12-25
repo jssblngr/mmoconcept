@@ -435,7 +435,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow27_33f","creature":"hound","count":2,"at":[5270.5,6439.5],"variant":"surf_hound"}
+		{"name":"Meadow27_33f","creature":"hound","count":2,"at":[5270.5,6439.5],"variant":"surf_hound"},
+		{"name":"Prowl27_33a","creature":"grouse","count":5,"at":[5198.5,6496.5],"variant":"meadow_grouse"},
+		{"name":"Prowl27_33b","creature":"deer","count":4,"at":[5336.5,6437.5],"variant":"stag: 2, doe: 3"},
+		{"name":"Prowl27_33c","creature":"strider","count":1,"at":[5208.5,6413.5],"variant":"grey_strider: 2, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

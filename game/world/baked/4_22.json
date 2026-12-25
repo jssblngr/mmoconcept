@@ -305,7 +305,8 @@
 	],
 	"groups": [5,1],
 	"dens": [
-		{"name":"Beach4_22b","creature":"seal","count":5,"at":[935.5,4294.5],"variant":"grey_seal"}
+		{"name":"Beach4_22b","creature":"seal","count":5,"at":[935.5,4294.5],"variant":"grey_seal"},
+		{"name":"Prowl4_22a","creature":"strider","count":1,"at":[950.5,4377.5],"variant":"grey_strider: 2, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

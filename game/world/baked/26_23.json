@@ -346,7 +346,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow26_23a","creature":"boar","count":2,"at":[5055.5,4494.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Meadow26_23a","creature":"boar","count":2,"at":[5055.5,4494.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl26_23a","creature":"bristleback","count":1,"at":[5176.5,4590.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl26_23b","creature":"boar","count":2,"at":[5131.5,4508.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl26_23c","creature":"bristleback","count":1,"at":[5028.5,4584.5],"variant":"bristleback: 3, pale_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

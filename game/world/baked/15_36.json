@@ -426,7 +426,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath15_36e","creature":"deer","count":4,"at":[2980.5,6985.5],"variant":"stag: 1, doe: 3"}
+		{"name":"Heath15_36e","creature":"deer","count":4,"at":[2980.5,6985.5],"variant":"stag: 1, doe: 3"},
+		{"name":"Prowl15_36a","creature":"hound","count":3,"at":[2889.5,7027.5],"variant":"holt_hound"},
+		{"name":"Prowl15_36b","creature":"bristleback","count":2,"at":[3046.5,6949.5],"variant":"bristleback: 1, black_bristleback: 1"},
+		{"name":"Prowl15_36c","creature":"bristleback","count":1,"at":[3059.5,7058.5],"variant":"bristleback: 1, black_bristleback: 1"},
+		{"name":"Prowl15_36d","creature":"boar","count":3,"at":[2908.5,6945.5],"variant":"sow: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

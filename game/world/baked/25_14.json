@@ -364,7 +364,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow25_14a","creature":"deer","count":5,"at":[4934.5,2851.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Shore25_14l","creature":"heron","count":1,"at":[4984.5,2740.5],"variant":"grey_heron"}
+		{"name":"Shore25_14l","creature":"heron","count":1,"at":[4984.5,2740.5],"variant":"grey_heron"},
+		{"name":"Prowl25_14a","creature":"grouse","count":5,"at":[4856.5,2791.5],"variant":"meadow_grouse"},
+		{"name":"Prowl25_14b","creature":"strider","count":2,"at":[4921.5,2768.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl25_14c","creature":"grouse","count":4,"at":[4847.5,2861.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [

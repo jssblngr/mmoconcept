@@ -428,7 +428,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow23_11a","creature":"hare","count":4,"at":[4587.5,2206.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow23_11f","creature":"grouse","count":6,"at":[4465.5,2281.5],"variant":"meadow_grouse"}
+		{"name":"Meadow23_11f","creature":"grouse","count":6,"at":[4465.5,2281.5],"variant":"meadow_grouse"},
+		{"name":"Prowl23_11a","creature":"stoat","count":3,"at":[4511.5,2222.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl23_11b","creature":"heron","count":1,"at":[4509.5,2132.5],"variant":"grey_heron"}
 	],
 	"residents": [],
 	"regions": [],

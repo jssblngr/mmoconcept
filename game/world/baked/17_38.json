@@ -462,7 +462,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath17_38b","creature":"grouse","count":7,"at":[3438.5,7410.5],"variant":"moor_grouse"}
+		{"name":"Heath17_38b","creature":"grouse","count":7,"at":[3438.5,7410.5],"variant":"moor_grouse"},
+		{"name":"Prowl17_38a","creature":"wolf","count":4,"at":[3342.5,7380.5],"variant":"grey_wolf: 2, black_wolf: 1"},
+		{"name":"Prowl17_38b","creature":"fox","count":1,"at":[3406.5,7308.5],"variant":"moor_fox"},
+		{"name":"Prowl17_38c","creature":"bristleback","count":1,"at":[3298.5,7307.5],"variant":"bristleback: 1, black_bristleback: 1"},
+		{"name":"Prowl17_38d","creature":"wolf","count":4,"at":[3327.5,7446.5],"variant":"grey_wolf: 2, black_wolf: 1"}
 	],
 	"residents": [],
 	"regions": [],

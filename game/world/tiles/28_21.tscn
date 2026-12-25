@@ -35,6 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="34_r34"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="35_r35"]
 [ext_resource type="PackedScene" uid="uid://h670tja5dxod" path="res://props/village/fingerpost.tscn" id="sign"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="prowl_den"]
 
 [node name="Tile" type="Node3D" unique_id=355186400]
 script = ExtResource("1_r1")
@@ -460,3 +461,9 @@ resident = "fortbow"
 [node name="RegFortRostock1" type="Node3D" parent="Markers" unique_id=1130378459 instance=ExtResource("35_r35")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 144.00, 13.00, -148.00)
 region = "fort_rostock"
+
+[node name="Prowl28_21a" type="Node3D" parent="Markers" unique_id=173079200 instance=ExtResource("prowl_den")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 29.50, 16.13, -101.50)
+creature = "grouse"
+variant = "wood_grouse"
+count = 3

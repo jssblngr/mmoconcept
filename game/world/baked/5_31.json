@@ -315,7 +315,8 @@
 	"groups": [5,1,1,1,5,1,1],
 	"dens": [
 		{"name":"Shore5_31h","creature":"gull","count":4,"at":[1033.5,6025.5],"variant":"herring_gull"},
-		{"name":"Beach5_31k","creature":"gull","count":4,"at":[1002.5,6104.5],"variant":"herring_gull"}
+		{"name":"Beach5_31k","creature":"gull","count":4,"at":[1002.5,6104.5],"variant":"herring_gull"},
+		{"name":"Prowl5_31a","creature":"bristleback","count":1,"at":[971.5,5983.5],"variant":"bristleback: 3, pale_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

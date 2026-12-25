@@ -804,7 +804,9 @@
 	],
 	"groups": [1,1,1,1,12,7,12,3,1,5,5,7,27,27,27,27,27,27,27,27,27,27,27,27,27,27,14,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"CampRats","creature":"rat","count":4,"at":[4668.0,6182.0],"variant":"barn_rat"}
+		{"name":"CampRats","creature":"rat","count":4,"at":[4668.0,6182.0],"variant":"barn_rat"},
+		{"name":"Prowl24_32a","creature":"bear","count":1,"at":[4707.5,6297.5],"variant":"brown_bear"},
+		{"name":"Prowl24_32b","creature":"grouse","count":4,"at":[4617.5,6224.5],"variant":"wood_grouse"}
 	],
 	"residents": [
 		{"name":"Brannoch","resident":"logboss","at":[4645.0,6165.0]}

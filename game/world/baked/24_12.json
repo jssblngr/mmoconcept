@@ -403,7 +403,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow24_12a","creature":"hare","count":3,"at":[4741.5,2460.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow24_12e","creature":"bristleback","count":2,"at":[4776.5,2348.5],"variant":"bristleback: 3, pale_bristleback: 1"}
+		{"name":"Meadow24_12e","creature":"bristleback","count":2,"at":[4776.5,2348.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl24_12a","creature":"hound","count":2,"at":[4637.5,2480.5],"variant":"holt_hound"},
+		{"name":"Prowl24_12b","creature":"bristleback","count":1,"at":[4681.5,2426.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl24_12c","creature":"strider","count":2,"at":[4631.5,2353.5],"variant":"grey_strider: 2, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

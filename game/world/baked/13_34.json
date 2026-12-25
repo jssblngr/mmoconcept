@@ -460,7 +460,8 @@
 	"dens": [
 		{"name":"Heath13_34a","creature":"deer","count":5,"at":[2638.5,6664.5],"variant":"stag: 1, doe: 3"},
 		{"name":"Heath13_34b","creature":"strider","count":1,"at":[2521.5,6690.5],"variant":"crested_strider"},
-		{"name":"Heath13_34g","creature":"deer","count":4,"at":[2532.5,6539.5],"variant":"stag: 1, doe: 3"}
+		{"name":"Heath13_34g","creature":"deer","count":4,"at":[2532.5,6539.5],"variant":"stag: 1, doe: 3"},
+		{"name":"Prowl13_34a","creature":"wolf","count":3,"at":[2585.5,6582.5],"variant":"grey_wolf: 2, black_wolf: 1"}
 	],
 	"residents": [],
 	"regions": [],

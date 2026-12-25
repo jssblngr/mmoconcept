@@ -322,7 +322,10 @@
 		[4993.919,5485.547,0.73]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl26_28a","creature":"hound","count":3,"at":[5173.5,5473.5],"variant":"holt_hound"},
+		{"name":"Prowl26_28b","creature":"grouse","count":6,"at":[5155.5,5548.5],"variant":"meadow_grouse"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

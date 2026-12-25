@@ -441,7 +441,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow20_16a","creature":"grouse","count":4,"at":[3998.5,3224.5],"variant":"meadow_grouse"}
+		{"name":"Meadow20_16a","creature":"grouse","count":4,"at":[3998.5,3224.5],"variant":"meadow_grouse"},
+		{"name":"Prowl20_16a","creature":"bristleback","count":1,"at":[3878.5,3236.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl20_16b","creature":"strider","count":1,"at":[3899.5,3138.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl20_16c","creature":"stoat","count":2,"at":[3938.5,3192.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl20_16d","creature":"stoat","count":4,"at":[3987.5,3107.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

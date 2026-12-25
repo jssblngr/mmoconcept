@@ -409,7 +409,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow19_30a","creature":"strider","count":2,"at":[3828.5,5862.5],"variant":"grey_strider: 2, crested_strider: 1"},
-		{"name":"Meadow19_30b","creature":"fox","count":1,"at":[3681.5,5945.5],"variant":"red_fox"}
+		{"name":"Meadow19_30b","creature":"fox","count":1,"at":[3681.5,5945.5],"variant":"red_fox"},
+		{"name":"Prowl19_30a","creature":"bristleback","count":1,"at":[3795.5,5767.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl19_30b","creature":"boar","count":3,"at":[3710.5,5885.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl19_30c","creature":"stoat","count":2,"at":[3783.5,5926.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl19_30d","creature":"bristleback","count":2,"at":[3729.5,5819.5],"variant":"bristleback: 3, pale_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

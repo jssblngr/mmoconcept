@@ -1007,7 +1007,8 @@
 	"dens": [
 		{"name":"Broad26_36a","creature":"fox","count":1,"at":[5157.5,7038.5],"variant":"red_fox"},
 		{"name":"Broad26_36c","creature":"wolf","count":3,"at":[5059.5,6966.5],"variant":"grey_wolf"},
-		{"name":"Broad26_36k","creature":"bear","count":1,"at":[5046.5,7084.5],"variant":"brown_bear"}
+		{"name":"Broad26_36k","creature":"bear","count":1,"at":[5046.5,7084.5],"variant":"brown_bear"},
+		{"name":"Prowl26_36a","creature":"wolf","count":4,"at":[5122.5,6929.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [

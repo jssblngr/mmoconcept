@@ -413,7 +413,12 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow26_25a","creature":"boar","count":3,"at":[5085.5,4907.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Meadow26_25a","creature":"boar","count":3,"at":[5085.5,4907.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl26_25a","creature":"grouse","count":4,"at":[5015.5,4967.5],"variant":"wood_grouse"},
+		{"name":"Prowl26_25b","creature":"hare","count":4,"at":[5015.5,4826.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl26_25c","creature":"hound","count":2,"at":[5136.5,4979.5],"variant":"holt_hound"},
+		{"name":"Prowl26_25d","creature":"strider","count":1,"at":[5017.5,4892.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl26_25e","creature":"boar","count":2,"at":[5155.5,4812.5],"variant":"sow: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

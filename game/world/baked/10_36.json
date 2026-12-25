@@ -420,7 +420,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath10_36a","creature":"marmot","count":6,"at":[2054.5,7023.5],"variant":"moor_marmot"}
+		{"name":"Heath10_36a","creature":"marmot","count":6,"at":[2054.5,7023.5],"variant":"moor_marmot"},
+		{"name":"Prowl10_36a","creature":"strider","count":2,"at":[1930.5,6996.5],"variant":"grey_strider: 1, crested_strider: 1"},
+		{"name":"Prowl10_36b","creature":"boar","count":2,"at":[1987.5,7048.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl10_36c","creature":"strider","count":1,"at":[2066.5,7091.5],"variant":"grey_strider: 1, crested_strider: 1"},
+		{"name":"Prowl10_36d","creature":"marmot","count":5,"at":[2058.5,6939.5],"variant":"moor_marmot"}
 	],
 	"residents": [],
 	"regions": [],

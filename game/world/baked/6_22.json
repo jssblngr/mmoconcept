@@ -484,7 +484,9 @@
 	"groups": [1,1,12,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"NorthTide360","creature":"crab","count":3,"at":[1229.5,4265.5],"variant":"shingle_crab"},
-		{"name":"Wild6_22","creature":"bristleback","count":1,"at":[1260.0,4379.0],"variant":"bristleback"}
+		{"name":"Wild6_22","creature":"bristleback","count":1,"at":[1260.0,4379.0],"variant":"bristleback"},
+		{"name":"Prowl6_22a","creature":"bristleback","count":1,"at":[1183.5,4357.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl6_22b","creature":"deer","count":6,"at":[1319.5,4249.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -394,7 +394,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow13_32a","creature":"bristleback","count":1,"at":[2606.5,6215.5],"variant":"bristleback: 3, pale_bristleback: 1"}
+		{"name":"Meadow13_32a","creature":"bristleback","count":1,"at":[2606.5,6215.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl13_32a","creature":"strider","count":2,"at":[2522.5,6212.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl13_32b","creature":"wolf","count":4,"at":[2658.5,6281.5],"variant":"grey_wolf: 2, black_wolf: 1"},
+		{"name":"Prowl13_32c","creature":"wolf","count":4,"at":[2672.5,6155.5],"variant":"grey_wolf"},
+		{"name":"Prowl13_32d","creature":"hound","count":2,"at":[2557.5,6274.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

@@ -490,7 +490,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"SingingStones","creature":"wolf","count":5,"at":[5333.0,4602.0],"variant":"black_wolf: 1, grey_wolf: 2"},
-		{"name":"Meadow27_23a","creature":"bristleback","count":2,"at":[5273.5,4482.5],"variant":"bristleback: 3, pale_bristleback: 1"}
+		{"name":"Meadow27_23a","creature":"bristleback","count":2,"at":[5273.5,4482.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl27_23a","creature":"bristleback","count":2,"at":[5196.5,4442.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl27_23b","creature":"grouse","count":5,"at":[5275.5,4553.5],"variant":"meadow_grouse"},
+		{"name":"Prowl27_23c","creature":"boar","count":2,"at":[5342.5,4463.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl27_23d","creature":"strider","count":1,"at":[5211.5,4526.5],"variant":"grey_strider: 2, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

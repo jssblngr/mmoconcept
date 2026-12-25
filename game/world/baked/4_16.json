@@ -318,7 +318,8 @@
 	],
 	"groups": [1,1,1,1,5,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Beach4_16b","creature":"gull","count":3,"at":[887.5,3093.5],"variant":"herring_gull"}
+		{"name":"Beach4_16b","creature":"gull","count":3,"at":[887.5,3093.5],"variant":"herring_gull"},
+		{"name":"Prowl4_16a","creature":"strider","count":1,"at":[897.5,3175.5],"variant":"grey_strider"}
 	],
 	"residents": [],
 	"regions": [],

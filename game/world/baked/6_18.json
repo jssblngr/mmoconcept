@@ -387,7 +387,8 @@
 		{"name":"SouthTide390","creature":"crab","count":3,"at":[1236.5,3567.5],"variant":"shingle_crab"},
 		{"name":"Wild6_18","creature":"hare","count":2,"at":[1318.0,3618.0],"variant":"field_hare"},
 		{"name":"Meadow6_18a","creature":"deer","count":5,"at":[1323.5,3524.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow6_18d","creature":"grouse","count":4,"at":[1249.5,3486.5],"variant":"meadow_grouse"}
+		{"name":"Meadow6_18d","creature":"grouse","count":4,"at":[1249.5,3486.5],"variant":"meadow_grouse"},
+		{"name":"Prowl6_18a","creature":"stoat","count":3,"at":[1181.5,3503.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

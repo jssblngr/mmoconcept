@@ -349,7 +349,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow20_22a","creature":"grouse","count":5,"at":[3952.5,4280.5],"variant":"meadow_grouse"}
+		{"name":"Meadow20_22a","creature":"grouse","count":5,"at":[3952.5,4280.5],"variant":"meadow_grouse"},
+		{"name":"Prowl20_22a","creature":"boar","count":2,"at":[3875.5,4312.5],"variant":"sow: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

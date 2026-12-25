@@ -358,7 +358,9 @@
 	"dens": [
 		{"name":"Heath8_33c","creature":"deer","count":5,"at":[1645.5,6494.5],"variant":"stag: 1, doe: 3"},
 		{"name":"Shore8_33d","creature":"heron","count":2,"at":[1573.5,6353.5],"variant":"grey_heron"},
-		{"name":"Heath8_33g","creature":"deer","count":5,"at":[1602.5,6428.5],"variant":"stag: 1, doe: 3"}
+		{"name":"Heath8_33g","creature":"deer","count":5,"at":[1602.5,6428.5],"variant":"stag: 1, doe: 3"},
+		{"name":"Prowl8_33a","creature":"hound","count":2,"at":[1720.5,6516.5],"variant":"surf_hound"},
+		{"name":"Prowl8_33b","creature":"boar","count":3,"at":[1651.5,6380.5],"variant":"sow: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

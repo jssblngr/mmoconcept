@@ -373,7 +373,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"LastWalkWisps","creature":"wisp","count":5,"at":[4952.0,1690.0],"variant":"marsh_wisp"},
-		{"name":"Shore25_8q","creature":"heron","count":1,"at":[4814.5,1666.5],"variant":"grey_heron"}
+		{"name":"Shore25_8q","creature":"heron","count":1,"at":[4814.5,1666.5],"variant":"grey_heron"},
+		{"name":"Prowl25_8a","creature":"toad","count":3,"at":[4881.5,1721.5],"variant":"bog_toad: 3, king_toad: 1"},
+		{"name":"Prowl25_8b","creature":"strider","count":1,"at":[4880.5,1625.5],"variant":"grey_strider: 1, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [

@@ -422,7 +422,9 @@
 	"groups": [2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"BarrowMossback","creature":"mossback","count":1,"at":[3192.0,4252.0],"variant":"elder_mossback"},
-		{"name":"Heath16_22f","creature":"marmot","count":4,"at":[3083.5,4322.5],"variant":"moor_marmot"}
+		{"name":"Heath16_22f","creature":"marmot","count":4,"at":[3083.5,4322.5],"variant":"moor_marmot"},
+		{"name":"Prowl16_22a","creature":"hound","count":2,"at":[3245.5,4333.5],"variant":"surf_hound"},
+		{"name":"Prowl16_22b","creature":"strider","count":2,"at":[3176.5,4349.5],"variant":"grey_strider: 1, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

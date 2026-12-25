@@ -318,7 +318,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Shore23_21c","creature":"piper","count":5,"at":[4469.5,4100.5],"variant":"shore_piper"}
+		{"name":"Shore23_21c","creature":"piper","count":5,"at":[4469.5,4100.5],"variant":"shore_piper"},
+		{"name":"Prowl23_21a","creature":"strider","count":2,"at":[4422.5,4048.5],"variant":"grey_strider: 2, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

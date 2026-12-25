@@ -410,7 +410,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath15_34a","creature":"deer","count":7,"at":[3027.5,6709.5],"variant":"stag: 1, doe: 3"}
+		{"name":"Heath15_34a","creature":"deer","count":7,"at":[3027.5,6709.5],"variant":"stag: 1, doe: 3"},
+		{"name":"Prowl15_34a","creature":"stoat","count":3,"at":[2955.5,6596.5],"variant":"dusk_stoat"},
+		{"name":"Prowl15_34b","creature":"grouse","count":6,"at":[3028.5,6583.5],"variant":"moor_grouse"},
+		{"name":"Prowl15_34c","creature":"wolf","count":4,"at":[2948.5,6705.5],"variant":"grey_wolf: 2, black_wolf: 1"}
 	],
 	"residents": [],
 	"regions": [],

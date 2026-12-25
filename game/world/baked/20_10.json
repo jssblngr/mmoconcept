@@ -347,7 +347,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Marsh20_10o","creature":"heron","count":1,"at":[3896.5,1976.5],"variant":"grey_heron"}
+		{"name":"Marsh20_10o","creature":"heron","count":1,"at":[3896.5,1976.5],"variant":"grey_heron"},
+		{"name":"Prowl20_10a","creature":"strider","count":1,"at":[3953.5,2094.5],"variant":"grey_strider: 1, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

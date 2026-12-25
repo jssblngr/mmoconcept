@@ -240,3 +240,9 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 12.5
 creature = "deer"
 variant = "doe: 5, stag: 1"
 count = 3
+
+[node name="Prowl5_9a" type="Node3D" parent="Markers" unique_id=217066748 instance=ExtResource("11_r11")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 132.50, 31.50, -110.50)
+creature = "boar"
+variant = "sow: 2, tusker: 1"
+count = 2

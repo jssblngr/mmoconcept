@@ -346,7 +346,9 @@
 	"dens": [
 		{"name":"SouthTide1570","creature":"bristleback","count":2,"at":[980.5,2542.5],"variant":"black_bristleback"},
 		{"name":"Wild5_13","creature":"bristleback","count":2,"at":[1079.0,2637.0],"variant":"black_bristleback"},
-		{"name":"Meadow5_13d","creature":"hare","count":3,"at":[1120.5,2560.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow5_13d","creature":"hare","count":3,"at":[1120.5,2560.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl5_13a","creature":"bristleback","count":2,"at":[1051.5,2517.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl5_13b","creature":"hound","count":3,"at":[1003.5,2636.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

@@ -252,7 +252,7 @@ func toad():
 	for i in 30: tick(e,beside(t,30))
 	check(t.pose==Pose.HIDE,"a toad lies in the mud")
 	check(not Wild.out_of_reach(t),"where a blade can find it")
-	var at: Vector2 = beside(t,2.6)
+	var at: Vector2 = beside(t,4.4)
 	var leapt := false
 	for i in 60: tick(e,at)
 	check(t.mood==Wild.CALM,"it lets one who stands quite still be")

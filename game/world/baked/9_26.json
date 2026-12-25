@@ -341,7 +341,8 @@
 	"dens": [
 		{"name":"Wild9_26","creature":"bristleback","count":2,"at":[1857.0,5139.0],"variant":"black_bristleback"},
 		{"name":"Meadow9_26a","creature":"grouse","count":6,"at":[1860.5,5057.5],"variant":"meadow_grouse"},
-		{"name":"Meadow9_26c","creature":"grouse","count":5,"at":[1742.5,5136.5],"variant":"meadow_grouse"}
+		{"name":"Meadow9_26c","creature":"grouse","count":5,"at":[1742.5,5136.5],"variant":"meadow_grouse"},
+		{"name":"Prowl9_26a","creature":"fox","count":1,"at":[1792.5,5089.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

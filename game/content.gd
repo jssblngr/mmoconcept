@@ -68,18 +68,23 @@ const HEADS := {"chum":"heavy_m","tibb":"child_m","three":"human_m"}
 const REQUIRES := ["company","standing","carrying","trained_with","trained_ranks","moonlit"]
 # Creature settings every kind has, and those each habit adds. The habits
 # themselves are code (encounter.gd); creatures.json explains each setting.
-const CREATURE := ["habit","shape","health","radius","hold_off","respawn","spread","xp","lesson","drops","return_speed","variants"]
+const CREATURE := ["habit","shape","health","radius","hold_off","respawn","spread","range","xp","lesson","drops","return_speed","variants"]
 const CREATURE_CHOICES := ["underfoot","errand","nocturnal","diurnal"]
 # Optional lists of other creatures, by id (0.48): what it hunts.
 const CREATURE_LISTS := ["hunts"]
 const BITES := ["damage","guard_reduction","bite_interval","wake_delay"]
 const CHASES := ["aggro_radius","wake_leash","chase_speed","give_up_distance","leash"]
+# How it runs somebody down before it fights them (0.72, temper.gd).
+const RUNS := ["run_speed","wind"]
+# What a temper changes, and the ways of going about it that a programmer has written.
+const TEMPER := ["notice","follow","wait","run","wind"]
+const MOVES := ["cut","lurk","skulk","dart","call","flee","track"]
 static var HABITS := {
 	"skittish":["forage_beat","forage_reach","flee_radius","flee_speed","flee_leash"]+BITES,
-	"territorial":CHASES+["patrol_speed","patrol_reach"]+BITES,
-	"pack":CHASES+["patrol_speed","patrol_reach","call_radius"]+BITES,
+	"territorial":CHASES+RUNS+["patrol_speed","patrol_reach"]+BITES,
+	"pack":CHASES+RUNS+["patrol_speed","patrol_reach","call_radius"]+BITES,
 	"ambusher":CHASES+BITES,
-	"roamer":CHASES+["patrol_speed","loop_radius","loop_points"]+BITES,
+	"roamer":CHASES+RUNS+["patrol_speed","loop_radius","loop_points"]+BITES,
 	"sentinel":["watch_radius"]+CHASES+BITES,
 	"swarm":CHASES+["patrol_speed","patrol_reach","call_radius","scream_radius","scream_delay","stir_every","stir_for","surge_radius","surge_reach","lies_low","brood_calls","sweep"]+BITES,
 	# 0.56, from the open frontier (wild.gd)
@@ -1680,7 +1685,8 @@ static func build_maps(c: Checker,source: Dictionary,residents,names,items) -> D
 	return out
 
 static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictionary:
-	c.only(source,["about","settings","habits","kill_lines","creatures"],"the file")
+	c.only(source,["about","settings","habits","tempers","kill_lines","creatures"],"the file")
+	var tempers := creature_tempers(c,source)
 	var called := section(names,"creatures")
 	var catalogue := section(items,"items")
 	explain_creatures(c,source)
@@ -1711,7 +1717,7 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 			c.say('%s: shape "%s" is not one the game can draw (%s). A new shape needs a programmer.%s' % [where,shape,", ".join(SHAPES),c.guess(shape,SHAPES)])
 		var settings: Array = HABITS.get(habit,[])
 		var numbers: Array = CREATURE.filter(func(k): return k not in ["habit","shape","drops","variants"])+settings
-		c.only(d,CREATURE+CREATURE_CHOICES+CREATURE_LISTS+settings,where+" ("+habit+")" if HABITS.has(habit) else where)
+		c.only(d,CREATURE+CREATURE_CHOICES+CREATURE_LISTS+["tempers"]+settings,where+" ("+habit+")" if HABITS.has(habit) else where)
 		var base := {"habit":habit,"shape":shape,"kind":id}
 		for key in CREATURE_CHOICES:
 			base[key] = false
@@ -1730,6 +1736,8 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 				if not creatures.has(other):
 					c.say('%s hunts "%s", but there is no creature with that id.%s' % [where,other,c.guess(str(other),creatures.keys())])
 			base["hunts"] = prey
+		if d.has("tempers"):
+			base["nature"] = creature_nature(c,d,where,habit,tempers)
 		base["drops"] = creature_drops(c,d,where,items,catalogue)
 		if settings.has("loop_points") and d.get("loop_points") is float and (d.loop_points<2 or d.loop_points>12):
 			c.say('%s: "loop_points" should be 2 to 12.' % where)
@@ -1791,11 +1799,55 @@ static func build_creatures(c: Checker,source: Dictionary,names,items) -> Dictio
 	# Kept apart from the kinds so a kind can never be called kill_lines.
 	return {"kinds":out,"kill_lines":lines}
 
+# What each temper makes of a creature (0.72): shares of its kind's own numbers, and
+# for some a way of going about it, which is code (temper.gd).
+static func creature_tempers(c: Checker,source: Dictionary) -> Dictionary:
+	var out := {}
+	var given: Dictionary = c.group(source,"tempers","the file")
+	for id in given:
+		var where := 'temper "%s"' % id
+		var d = given[id]
+		if not d is Dictionary:
+			c.say('%s should be a group in { }.' % where)
+			continue
+		c.only(d,["about","move"]+TEMPER,where)
+		c.text(d,"about",where)
+		var one := {"move":""}
+		for key in TEMPER:
+			one[key] = c.number(d,key,where,.1,4.0)
+		if d.has("move"):
+			one.move = c.text(d,"move",where)
+			if d.move is String and d.move not in MOVES:
+				c.say('%s: move "%s" is not one the game knows (%s). A new one needs a programmer.%s' % [where,d.move,", ".join(MOVES),c.guess(d.move,MOVES)])
+		out[id] = one
+	return out
+
+# How often a kind has each temper. Some ways of going about it need a creature that
+# runs people down (run_speed); what charges can only "cut".
+static func creature_nature(c: Checker,d: Dictionary,where: String,habit: String,tempers: Dictionary) -> Dictionary:
+	var out := {}
+	var given: Dictionary = c.group(d,"tempers",where)
+	var runs: bool = "run_speed" in HABITS.get(habit,[])
+	var total := 0.0
+	for id in given:
+		if not tempers.has(id):
+			c.say('%s has the temper "%s", but there is no temper with that id.%s' % [where,id,c.guess(str(id),tempers.keys())])
+			continue
+		if tempers[id].move and not runs and not (tempers[id].move=="cut" and habit in ["guardian","lunger"]):
+			c.say('%s: the habit "%s" cannot have the temper "%s".' % [where,habit,id])
+		var one: Dictionary = tempers[id].duplicate()
+		one["often"] = c.number(given,id,where+" tempers",0.0,1000.0)
+		total += one.often
+		out[id] = one
+	if total<=0:
+		c.say('%s: at least one temper needs a number above 0.' % where)
+	return out
+
 # The habits and settings the file explains must be the ones the game has.
 static func explain_creatures(c: Checker,source: Dictionary):
 	var settings: Dictionary = c.texts(source,"settings","the file")
-	c.only(settings,CREATURE+CREATURE_CHOICES+CREATURE_LISTS+VARIANT_BONUSES,"settings")
-	for key in CREATURE+CREATURE_CHOICES+CREATURE_LISTS:
+	c.only(settings,CREATURE+CREATURE_CHOICES+CREATURE_LISTS+["tempers"]+VARIANT_BONUSES,"settings")
+	for key in CREATURE+CREATURE_CHOICES+CREATURE_LISTS+["tempers"]:
 		if source.get("settings") is Dictionary and not settings.has(key):
 			c.say('settings: "%s" is not explained.' % key)
 	var habits: Dictionary = c.group(source,"habits","the file")

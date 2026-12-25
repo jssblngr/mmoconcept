@@ -309,7 +309,10 @@
 		{"name":"NorthLane590","creature":"bristleback","count":1,"at":[1657.5,4514.5],"variant":"bristleback"},
 		{"name":"Meadow8_23c","creature":"grouse","count":4,"at":[1581.5,4422.5],"variant":"meadow_grouse"},
 		{"name":"Meadow8_23h","creature":"deer","count":6,"at":[1667.5,4434.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow8_23j","creature":"deer","count":5,"at":[1556.5,4553.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow8_23j","creature":"deer","count":5,"at":[1556.5,4553.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl8_23a","creature":"stoat","count":3,"at":[1593.5,4488.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl8_23b","creature":"grouse","count":4,"at":[1721.5,4486.5],"variant":"meadow_grouse"},
+		{"name":"Prowl8_23c","creature":"boar","count":1,"at":[1674.5,4578.5],"variant":"sow: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [

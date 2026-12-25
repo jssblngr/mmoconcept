@@ -335,7 +335,9 @@
 		{"name":"MoonpoolCrabs","creature":"crab","count":3,"at":[1240.0,5720.0],"variant":"shingle_crab"},
 		{"name":"NorthTide1900","creature":"hound","count":2,"at":[1208.5,5639.5],"variant":"surf_hound"},
 		{"name":"NorthTide2030","creature":"bristleback","count":2,"at":[1325.5,5697.5],"variant":"black_bristleback"},
-		{"name":"Meadow6_29a","creature":"hare","count":4,"at":[1329.5,5588.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow6_29a","creature":"hare","count":4,"at":[1329.5,5588.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl6_29a","creature":"bristleback","count":2,"at":[1274.5,5640.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl6_29b","creature":"stoat","count":4,"at":[1167.5,5752.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

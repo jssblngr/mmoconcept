@@ -321,7 +321,9 @@
 		[5203.489,6953.252,1.312]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl27_36a","creature":"deer","count":6,"at":[5227.5,7051.5],"variant":"doe: 5, stag: 1"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

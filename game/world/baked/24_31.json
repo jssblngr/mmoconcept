@@ -361,7 +361,12 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Felled24_31a","creature":"fox","count":1,"at":[4768.5,6057.5],"variant":"red_fox"}
+		{"name":"Felled24_31a","creature":"fox","count":1,"at":[4768.5,6057.5],"variant":"red_fox"},
+		{"name":"Prowl24_31a","creature":"bear","count":1,"at":[4688.5,6034.5],"variant":"brown_bear"},
+		{"name":"Prowl24_31b","creature":"hare","count":4,"at":[4629.5,6082.5],"variant":"field_hare"},
+		{"name":"Prowl24_31c","creature":"boar","count":2,"at":[4732.5,6121.5],"variant":"sow: 3, tusker: 1"},
+		{"name":"Prowl24_31d","creature":"gull","count":4,"at":[4670.5,5968.5],"variant":"herring_gull"},
+		{"name":"Prowl24_31e","creature":"hare","count":3,"at":[4790.5,5981.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

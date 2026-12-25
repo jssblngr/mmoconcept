@@ -541,7 +541,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Heath14_36a","creature":"mossback","count":1,"at":[2839.5,6923.5],"variant":"lichen_mossback"},
-		{"name":"Broad14_36k","creature":"grouse","count":5,"at":[2814.5,7069.5],"variant":"wood_grouse"}
+		{"name":"Broad14_36k","creature":"grouse","count":5,"at":[2814.5,7069.5],"variant":"wood_grouse"},
+		{"name":"Prowl14_36a","creature":"strider","count":1,"at":[2732.5,6929.5],"variant":"grey_strider: 1, crested_strider: 1"},
+		{"name":"Prowl14_36b","creature":"bear","count":1,"at":[2830.5,6994.5],"variant":"brown_bear"},
+		{"name":"Prowl14_36c","creature":"strider","count":1,"at":[2750.5,7095.5],"variant":"grey_strider: 1, crested_strider: 1"},
+		{"name":"Prowl14_36d","creature":"boar","count":2,"at":[2702.5,7044.5],"variant":"sow: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

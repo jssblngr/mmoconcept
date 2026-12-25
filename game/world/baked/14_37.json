@@ -474,7 +474,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath14_37a","creature":"marmot","count":4,"at":[2761.5,7190.5],"variant":"moor_marmot"}
+		{"name":"Heath14_37a","creature":"marmot","count":4,"at":[2761.5,7190.5],"variant":"moor_marmot"},
+		{"name":"Prowl14_37a","creature":"hound","count":1,"at":[2832.5,7206.5],"variant":"surf_hound"},
+		{"name":"Prowl14_37b","creature":"wolf","count":3,"at":[2831.5,7275.5],"variant":"grey_wolf: 2, black_wolf: 1"},
+		{"name":"Prowl14_37c","creature":"bristleback","count":2,"at":[2714.5,7246.5],"variant":"bristleback: 1, black_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

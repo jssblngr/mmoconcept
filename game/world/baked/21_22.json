@@ -318,7 +318,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow21_22a","creature":"grouse","count":6,"at":[4119.5,4267.5],"variant":"meadow_grouse"}
+		{"name":"Meadow21_22a","creature":"grouse","count":6,"at":[4119.5,4267.5],"variant":"meadow_grouse"},
+		{"name":"Prowl21_22a","creature":"bristleback","count":1,"at":[4048.5,4277.5],"variant":"bristleback: 3, pale_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -355,7 +355,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow25_13a","creature":"fox","count":1,"at":[4959.5,2594.5],"variant":"red_fox"},
-		{"name":"Meadow25_13c","creature":"grouse","count":6,"at":[4827.5,2550.5],"variant":"meadow_grouse"}
+		{"name":"Meadow25_13c","creature":"grouse","count":6,"at":[4827.5,2550.5],"variant":"meadow_grouse"},
+		{"name":"Prowl25_13a","creature":"hound","count":3,"at":[4893.5,2660.5],"variant":"holt_hound"},
+		{"name":"Prowl25_13b","creature":"strider","count":2,"at":[4814.5,2645.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl25_13c","creature":"fox","count":1,"at":[4914.5,2530.5],"variant":"red_fox"},
+		{"name":"Prowl25_13d","creature":"toad","count":3,"at":[4983.5,2532.5],"variant":"bog_toad"}
 	],
 	"residents": [],
 	"regions": [],

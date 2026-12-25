@@ -362,7 +362,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow22_31a","creature":"hound","count":1,"at":[4277.5,6036.5],"variant":"surf_hound"}
+		{"name":"Meadow22_31a","creature":"hound","count":1,"at":[4277.5,6036.5],"variant":"surf_hound"},
+		{"name":"Prowl22_31a","creature":"strider","count":2,"at":[4342.5,6080.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl22_31b","creature":"bristleback","count":1,"at":[4394.5,5964.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl22_31c","creature":"hound","count":2,"at":[4342.5,6007.5],"variant":"holt_hound"},
+		{"name":"Prowl22_31d","creature":"boar","count":3,"at":[4273.5,6117.5],"variant":"sow: 2, tusker: 1"}
 	],
 	"residents": [],
 	"regions": [],

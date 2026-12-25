@@ -297,7 +297,9 @@
 	],
 	"circles": [],
 	"groups": [],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl3_8a","creature":"wolf","count":3,"at":[751.5,1699.5],"variant":"grey_wolf"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

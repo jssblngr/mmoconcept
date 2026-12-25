@@ -520,7 +520,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow18_15a","creature":"stoat","count":2,"at":[3633.5,2968.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
-		{"name":"Meadow18_15d","creature":"strider","count":2,"at":[3504.5,2966.5],"variant":"grey_strider: 2, crested_strider: 1"}
+		{"name":"Meadow18_15d","creature":"strider","count":2,"at":[3504.5,2966.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl18_15a","creature":"hound","count":3,"at":[3614.5,3050.5],"variant":"holt_hound"},
+		{"name":"Prowl18_15b","creature":"bristleback","count":1,"at":[3558.5,2926.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl18_15c","creature":"boar","count":2,"at":[3471.5,3026.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl18_15d","creature":"stoat","count":4,"at":[3568.5,2992.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

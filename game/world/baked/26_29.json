@@ -320,7 +320,9 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Shore26_29b","creature":"piper","count":4,"at":[5109.5,5610.5],"variant":"shore_piper"}
+		{"name":"Shore26_29b","creature":"piper","count":4,"at":[5109.5,5610.5],"variant":"shore_piper"},
+		{"name":"Prowl26_29a","creature":"stoat","count":3,"at":[5152.5,5674.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl26_29b","creature":"stoat","count":4,"at":[5178.5,5613.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

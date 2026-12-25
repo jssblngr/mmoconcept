@@ -355,7 +355,8 @@
 	"dens": [
 		{"name":"Wild10_18","creature":"bristleback","count":2,"at":[2032.0,3517.0],"variant":"pale_bristleback"},
 		{"name":"Meadow10_18c","creature":"hare","count":4,"at":[1995.5,3581.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow10_18k","creature":"fox","count":1,"at":[1941.5,3528.5],"variant":"red_fox"}
+		{"name":"Meadow10_18k","creature":"fox","count":1,"at":[1941.5,3528.5],"variant":"red_fox"},
+		{"name":"Prowl10_18a","creature":"bristleback","count":1,"at":[1942.5,3623.5],"variant":"bristleback: 3, pale_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -367,7 +367,11 @@
 	"dens": [
 		{"name":"Meadow21_18c","creature":"grouse","count":6,"at":[4154.5,3580.5],"variant":"meadow_grouse"},
 		{"name":"Meadow21_18h","creature":"hare","count":4,"at":[4042.5,3631.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow21_18p","creature":"fox","count":1,"at":[4055.5,3503.5],"variant":"red_fox"}
+		{"name":"Meadow21_18p","creature":"fox","count":1,"at":[4055.5,3503.5],"variant":"red_fox"},
+		{"name":"Prowl21_18a","creature":"bristleback","count":1,"at":[4162.5,3475.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl21_18b","creature":"hare","count":4,"at":[4215.5,3550.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl21_18c","creature":"hare","count":3,"at":[4109.5,3640.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl21_18d","creature":"hound","count":3,"at":[4211.5,3626.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

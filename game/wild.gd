@@ -91,6 +91,13 @@ static func open(e,a: Vector2,b: Vector2) -> bool:
 			return false
 	return true
 
+# Where somebody will be by the time it could reach them, going on as they are.
+static func ahead_of(from: Vector2,there: Vector2,velocity: Vector2,pace: float) -> Vector2:
+	var t := 0.0
+	for i in 3:
+		t = minf(2.6,from.distance_to(there+velocity*t)/pace)
+	return there+velocity*t
+
 # Walk toward a goal. True once there, or once it can get no further.
 static func go(e,s,goal: Vector2,speed: float,dt: float) -> bool:
 	if s.point.distance_to(goal)<.35:
@@ -670,6 +677,9 @@ static func charging(e,s,dt: float):
 			s.cooldown = maxf(s.cooldown,.2)
 			if s.since>k.get("warn_for",.5) if k.habit=="lunger" else s.since>k.wake_delay:
 				var reach: float = k.get("charge_reach",7.0)
+				if k.get("move","")=="cut":
+					# This one doesn't run at you but at where you will be.
+					s.facing = s.point.direction_to(ahead_of(s.point,e.motion.point,e.motion.velocity,speed))
 				s.aim = s.point+s.facing*minf(reach,d+4.5)
 				s.fled = s.point
 				turn_to(s,CHARGE)

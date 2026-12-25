@@ -70,12 +70,12 @@ func check_wildlife():
 	check(fight.player.health==100 and fight.rng.state==rolls and fight.events.is_empty(),"quiet rat yard")
 	reset()
 	var spider = fight.at_den("ReedSouth")
-	world.point = spider.home + Vector2.LEFT*8.6
+	world.point = spider.home + Vector2.LEFT*(spider.definition.aggro_radius+.1)
 	tick()
-	check(not spider.alert,"outside expanded spider range")
-	world.point = spider.home + Vector2.LEFT*8.4
+	check(not spider.alert,"outside a spider's notice")
+	world.point = spider.home + Vector2.LEFT*(spider.definition.aggro_radius-.1)
 	tick()
-	check(spider.alert and spider.point!=spider.home,"spider pursues from just under eight and a half metres")
+	check(spider.alert and spider.point!=spider.home,"spider pursues from just inside it")
 	reset()
 	world.point = roadside()
 	for i in 180:
@@ -153,13 +153,17 @@ func _initialize():
 			break
 	check(saw_miss,"miss still costs balance")
 	reset()
-	for i in 240:
+	# It runs after you now, as fast as you, until it is out of breath (0.72).
+	for i in 900:
 		tick(Vector2.LEFT,true)
 	check(not fight.at_den("ReedSouth").alert,"pursuit ends")
 	var spider = fight.at_den("ReedSouth")
+	# Near enough that it stays up, far enough that it lets them be.
+	world.point = spider.home+Vector2.LEFT*40
+	world.velocity = Vector2.ZERO
 	var returned := false
 	var resumed := false
-	for i in 720:
+	for i in 2400:
 		tick()
 		var radius: float = spider.point.distance_to(spider.home)
 		if radius<.1:
@@ -173,7 +177,7 @@ func _initialize():
 	for i in 1200:
 		fight.advance_creature(wild,DT)
 		farthest = maxf(farthest,wild.point.distance_to(wild.home))
-	check(farthest>3 and farthest<5.5 and rolls==fight.rng.state,"bounded roaming without combat rolls")
+	check(farthest>3 and farthest<=wild.definition.patrol_reach+.1 and rolls==fight.rng.state,"bounded roaming without combat rolls")
 	reset()
 	for i in 1800:
 		tick()

@@ -487,7 +487,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow17_16b","creature":"fox","count":1,"at":[3424.5,3210.5],"variant":"red_fox"},
-		{"name":"Meadow17_16e","creature":"hound","count":1,"at":[3340.5,3118.5],"variant":"surf_hound"}
+		{"name":"Meadow17_16e","creature":"hound","count":1,"at":[3340.5,3118.5],"variant":"surf_hound"},
+		{"name":"Prowl17_16a","creature":"boar","count":2,"at":[3323.5,3237.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl17_16b","creature":"hound","count":3,"at":[3271.5,3158.5],"variant":"holt_hound"},
+		{"name":"Prowl17_16c","creature":"bristleback","count":2,"at":[3415.5,3093.5],"variant":"bristleback: 3, pale_bristleback: 2"}
 	],
 	"residents": [],
 	"regions": [],

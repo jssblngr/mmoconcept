@@ -463,7 +463,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow23_33a","creature":"grouse","count":4,"at":[4477.5,6364.5],"variant":"meadow_grouse"}
+		{"name":"Meadow23_33a","creature":"grouse","count":4,"at":[4477.5,6364.5],"variant":"meadow_grouse"},
+		{"name":"Prowl23_33a","creature":"bristleback","count":1,"at":[4491.5,6469.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl23_33b","creature":"wolf","count":4,"at":[4576.5,6470.5],"variant":"grey_wolf"},
+		{"name":"Prowl23_33c","creature":"grouse","count":5,"at":[4587.5,6377.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

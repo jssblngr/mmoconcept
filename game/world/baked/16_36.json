@@ -418,7 +418,9 @@
 	"dens": [
 		{"name":"Heath16_36a","creature":"grouse","count":7,"at":[3240.5,7033.5],"variant":"moor_grouse"},
 		{"name":"Heath16_36c","creature":"mossback","count":1,"at":[3144.5,6953.5],"variant":"lichen_mossback"},
-		{"name":"Heath16_36i","creature":"deer","count":7,"at":[3121.5,7092.5],"variant":"stag: 1, doe: 3"}
+		{"name":"Heath16_36i","creature":"deer","count":7,"at":[3121.5,7092.5],"variant":"stag: 1, doe: 3"},
+		{"name":"Prowl16_36a","creature":"stoat","count":2,"at":[3146.5,7022.5],"variant":"dusk_stoat"},
+		{"name":"Prowl16_36b","creature":"stoat","count":2,"at":[3199.5,7095.5],"variant":"dusk_stoat"}
 	],
 	"residents": [],
 	"regions": [],

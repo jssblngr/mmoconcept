@@ -152,7 +152,9 @@ const FORMS := {
 		Pose.FLY:{WING:1,LIFT:4.2,PITCH:6}}},
 	"gull":{"kin":"bird","model":"gull","shadow":[.6,.4],"belly":.45,"beat":2.7,"glides":true,"poses":{
 		Pose.FLY:{WING:1,LIFT:6.0,PITCH:2}}},
-	"weaver":{"kin":"bug","model":"weaver","shadow":[1.8,.5],"belly":.62,"shine":.9,"dye":.8,"poses":{}},
+	"weaver":{"kin":"bug","model":"weaver","shadow":[1.8,.5],"belly":.62,"shine":.9,"dye":.8,"poses":{
+		# Its belly on the ground and its knees in the air: one that lies in wait (0.72).
+		Pose.HIDE:{SINK:1.95,SPLAY:1.8,PITCH:-3,STIFF:1},Pose.STALK:{SINK:.9,SPLAY:.6,PITCH:-4}}},
 	"crab":{"kin":"bug","model":"crab","shadow":[1.3,.5],"belly":.50,"bury":.72,"sideways":true,"buries":true,"poses":{
 		Pose.WARN:{PITCH:12,JAW:1,STIFF:1},Pose.CALL:{PITCH:14,JAW:1},Pose.CHARGE:{PITCH:4,JAW:.8}}},
 	"ant":{"kin":"bug","model":{"scout":"scout","forager":"scout","worker":"scout","broodling":"scout",

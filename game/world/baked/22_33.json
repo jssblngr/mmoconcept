@@ -362,7 +362,9 @@
 	"dens": [
 		{"name":"Meadow22_33a","creature":"hare","count":4,"at":[4364.5,6512.5],"variant":"field_hare: 4, jack_hare: 1"},
 		{"name":"Meadow22_33h","creature":"hound","count":1,"at":[4263.5,6442.5],"variant":"surf_hound"},
-		{"name":"Meadow22_33z","creature":"hare","count":4,"at":[4370.5,6398.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow22_33z","creature":"hare","count":4,"at":[4370.5,6398.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl22_33a","creature":"bristleback","count":2,"at":[4288.5,6367.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl22_33b","creature":"hound","count":3,"at":[4409.5,6463.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

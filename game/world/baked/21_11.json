@@ -379,7 +379,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Marsh21_11e","creature":"heron","count":2,"at":[4119.5,2178.5],"variant":"grey_heron"}
+		{"name":"Marsh21_11e","creature":"heron","count":2,"at":[4119.5,2178.5],"variant":"grey_heron"},
+		{"name":"Prowl21_11a","creature":"toad","count":2,"at":[4161.5,2293.5],"variant":"bog_toad: 3, king_toad: 1"},
+		{"name":"Prowl21_11b","creature":"moose","count":1,"at":[4059.5,2212.5],"variant":"cow_moose: 2, bull_moose: 1"},
+		{"name":"Prowl21_11c","creature":"strider","count":2,"at":[4190.5,2194.5],"variant":"grey_strider: 1, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

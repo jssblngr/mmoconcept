@@ -400,7 +400,11 @@
 	],
 	"groups": [5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow23_19b","creature":"deer","count":3,"at":[4562.5,3721.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow23_19b","creature":"deer","count":3,"at":[4562.5,3721.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl23_19a","creature":"deer","count":3,"at":[4512.5,3788.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl23_19b","creature":"hare","count":3,"at":[4584.5,3802.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl23_19c","creature":"grouse","count":6,"at":[4424.5,3727.5],"variant":"meadow_grouse"},
+		{"name":"Prowl23_19d","creature":"wolf","count":3,"at":[4487.5,3694.5],"variant":"grey_wolf"}
 	],
 	"residents": [],
 	"regions": [],

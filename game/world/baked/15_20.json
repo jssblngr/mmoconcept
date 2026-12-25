@@ -386,7 +386,8 @@
 	"groups": [14,1,1,1,1,12,3,1,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow15_20a","creature":"hound","count":1,"at":[3018.5,3969.5],"variant":"surf_hound"},
-		{"name":"Meadow15_20c","creature":"grouse","count":5,"at":[2969.5,3864.5],"variant":"meadow_grouse"}
+		{"name":"Meadow15_20c","creature":"grouse","count":5,"at":[2969.5,3864.5],"variant":"meadow_grouse"},
+		{"name":"Prowl15_20a","creature":"grouse","count":5,"at":[2892.5,4018.5],"variant":"meadow_grouse"}
 	],
 	"residents": [],
 	"regions": [],

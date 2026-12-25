@@ -483,7 +483,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow20_32a","creature":"hare","count":4,"at":[3921.5,6326.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow20_32a","creature":"hare","count":4,"at":[3921.5,6326.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl20_32a","creature":"strider","count":2,"at":[3921.5,6191.5],"variant":"grey_strider: 2, crested_strider: 1"},
+		{"name":"Prowl20_32b","creature":"fox","count":1,"at":[4001.5,6184.5],"variant":"red_fox"},
+		{"name":"Prowl20_32c","creature":"deer","count":4,"at":[3947.5,6252.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl20_32d","creature":"stoat","count":2,"at":[4003.5,6291.5],"variant":"dusk_stoat"}
 	],
 	"residents": [],
 	"regions": [

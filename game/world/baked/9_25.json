@@ -715,7 +715,9 @@
 		{"name":"RedjawDiggers","creature":"redjaw","count":2,"at":[1838.0,4950.0],"variant":"redjaw_worker"},
 		{"name":"RedjawHall","creature":"redjaw","count":1,"at":[1762.6,4973.4],"variant":"redjaw_forager"},
 		{"name":"NorthOrchard815","creature":"redjaw","count":2,"at":[1838.5,4891.5],"variant":"redjaw_worker"},
-		{"name":"Meadow9_25s","creature":"deer","count":3,"at":[1911.5,4910.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow9_25s","creature":"deer","count":3,"at":[1911.5,4910.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl9_25a","creature":"hound","count":3,"at":[1770.5,4811.5],"variant":"holt_hound"},
+		{"name":"Prowl9_25b","creature":"hound","count":2,"at":[1909.5,4827.5],"variant":"holt_hound"}
 	],
 	"residents": [
 		{"name":"Corrie","resident":"holewatch","at":[1733.0,4947.0]}

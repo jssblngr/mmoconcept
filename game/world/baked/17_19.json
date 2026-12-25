@@ -345,7 +345,10 @@
 	],
 	"groups": [1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"KingstonesDeer","creature":"deer","count":6,"at":[3428.0,3770.0],"variant":"stag: 1, doe: 4"}
+		{"name":"KingstonesDeer","creature":"deer","count":6,"at":[3428.0,3770.0],"variant":"stag: 1, doe: 4"},
+		{"name":"Prowl17_19a","creature":"deer","count":6,"at":[3315.5,3698.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl17_19b","creature":"fox","count":1,"at":[3350.5,3793.5],"variant":"red_fox"},
+		{"name":"Prowl17_19c","creature":"deer","count":3,"at":[3396.5,3685.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [

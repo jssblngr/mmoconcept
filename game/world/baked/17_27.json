@@ -422,7 +422,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow17_27a","creature":"fox","count":1,"at":[3368.5,5204.5],"variant":"red_fox"},
-		{"name":"Shore17_27g","creature":"heron","count":2,"at":[3281.5,5278.5],"variant":"grey_heron"}
+		{"name":"Shore17_27g","creature":"heron","count":2,"at":[3281.5,5278.5],"variant":"grey_heron"},
+		{"name":"Prowl17_27a","creature":"wolf","count":4,"at":[3305.5,5358.5],"variant":"grey_wolf"},
+		{"name":"Prowl17_27b","creature":"hare","count":3,"at":[3421.5,5270.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl17_27c","creature":"hound","count":1,"at":[3350.5,5276.5],"variant":"surf_hound"},
+		{"name":"Prowl17_27d","creature":"strider","count":2,"at":[3381.5,5358.5],"variant":"grey_strider: 2, crested_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],
