@@ -103,8 +103,8 @@ static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirt
 		# Slim down to the hem over it, and out to its own width in the next two hands' breadths. If it ends
 		# hardly lower than that, it is under there altogether.
 		var box := whole.get_aabb()
-		var ease := .25*box.end.y
-		if hem-box.position.y>ease*.4:
+		var ease := .16*box.end.y
+		if hem-box.position.y>ease*.6:
 			for i in flags.size():
 				flags[i].y *= smoothstep(hem-ease,hem-.01*box.end.y,at[i].y)
 		arrays[Mesh.ARRAY_TEX_UV2] = flags

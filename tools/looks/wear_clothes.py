@@ -331,7 +331,7 @@ def skirt(name):
         q, _ = under_her(body, rows[..., 1].min(), False)
         far = slices(q, mid[[0, 2]], rows[..., 1].mean(1), ways, .012 * k)
         r = ((rows - mid)[..., [0, 2]] * ways).sum(-1)
-        need = np.maximum(r - far - .001 * k, 0)
+        need = np.maximum(r - far + .005 * k, 0)
         need[-2:] = need[-3]                                  # What is turned in goes with the hem.
         out_[n:n + m] = need.ravel()
         out_[n + m:] = .02 * k                                # The buttons.
@@ -348,6 +348,18 @@ def skirt(name):
         last = len(top) * COLUMNS + len(rows0) * COLUMNS
         for i in range(2):
             of[last + i * COLUMNS:last + (i + 1) * COLUMNS] -= (i + 1) * COLUMNS
+        # Where it goes slim under a shirt it goes straight in, all folds alike, or one would cross the next.
+        m_ = len(all_)
+        grid_ = v[n0:n0 + m_ * COLUMNS].reshape(m_, COLUMNS, 3)
+        out_ = W.unit((grid_ - grid_.mean(1, keepdims=True)) * [1, 0, 1])
+        share = np.zeros(len(v))
+        share[n0:n0 + m_ * COLUMNS] = np.repeat(np.r_[.92 * smooth(.95, .55, np.linspace(0, 1, m_ - 2)), 0, 0], COLUMNS)
+        flat_ = np.zeros_like(v)
+        flat_[n0:n0 + m_ * COLUMNS] = out_.reshape(-1, 3)
+        one_ = W.unit(whole)
+        whole = np.where(share[:, None] > 0, W.unit(one_ * (1 - share)[:, None] + flat_ * share[:, None]), one_)
+        hangs_ = (g.face["group"] == 2) & outer
+        n[hangs_] = whole[g.tris[hangs_]]
         n[~outer] = W.unit(whole[of[g.tris[~outer]]])
         return n.reshape(-1, 3)
     rows0 = rows
@@ -382,7 +394,8 @@ def skirt(name):
         turn = (np.pi - np.arctan2(d[:, 0], -d[:, 2])) / (2 * np.pi) * COLUMNS
         edge = ndimage.map_coordinates(far, [np.interp(p[:, 1], ys, np.arange(40)), turn % COLUMNS], order=1, mode="grid-wrap")
         outside = np.hypot(d[:, 0], d[:, 2]) > edge - .008 * k
-        return outside[t].any(1) & (sort == 1) & inside[t].all(1) | (bad[one] & inside)[t].any(1) & inside[t].all(1) | (sort == 1) & (y.max(1) < rows[0, :, 1].max() + .03 * k) & (y.max(1) > rows[0, :, 1].min() - .07 * k)
+        high = p[:, 1] > low + (.030 if name == "skirt_short" else .30) * k          # And of her thighs, for the same reason.
+        return outside[t].any(1) & ((sort == 1) | high[t].all(1)) & inside[t].all(1) | (bad[one] & inside)[t].any(1) & inside[t].all(1) | (sort == 1) & (y.max(1) < rows[0, :, 1].max() + .03 * k) & (y.max(1) > rows[0, :, 1].min() - .07 * k)
     g.hide = hide
     g.deep = 1.7
     g.spares = hands

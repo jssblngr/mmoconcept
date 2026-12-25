@@ -292,6 +292,44 @@ What the four plain garments taught, for whoever makes the next one. In the game
 - In the painted hide boots, a little linen can show behind the calf on thick legs.
 - The painted straps end where the painter's view did, so some are half as long as they should be.
 
+### Clothes
+
+![Both skirts on all seven women, standing, running and in cloaks](art/clothing/skirts.jpg)
+
+![Quilted coat, felt hat and ankle wraps on all fourteen bodies](art/clothing/clothes.jpg)
+
+*Since 25 December. Made by [wear_clothes.py](../tools/looks/wear_clothes.py). Tested on Linux, not on a Mac. Only looks, and nobody can come by them yet: solo, **U**, then the character page.*
+
+| Piece | Who | Triangles | |
+| --- | --- | ---: | --- |
+| **Short skirt** | women | 2,822 | To just above the knee, with a band and two buttons |
+| **Long skirt** | women | 3,398 | To the ankles, clear of the ground |
+| **Quilted coat** | everybody | 4,829 | To mid thigh, long sleeves, low collar, five buttons |
+| **Felt hat** | who can wear hats | 1,153 | Turned up in front, so that faces are seen from above |
+| **Ankle wraps** | everybody, Halflings and Frosk too | 1,968 | One band round each shin and twice across the instep. Toes and heel are bare |
+
+- **The skirts follow the legs without live cloth.** For every step of each woman's own walk and run it is worked out where cloth would lie, and each corner hangs on her bones so as to come nearest to that ([wear_moves.py](../tools/looks/wear_moves.py)). The coat's skirts do the same, for everybody.
+- **The skirts' folds are the painter's.** Where the painting is dark, the cloth goes in.
+- **The coat, the hat and the wraps have no painting.** The coat's linen is after the padding in the leather, mail and plate.
+- **All take a dye.** Undyed, the brightest is about 0.67, where a healer's linen is 0.95. *The wraps have no dyed item yet.*
+- **A skirt goes slim under what hangs over it,** down to the hem of that. **Trousers are wound into the wraps.**
+- **The linen shorts stay under the skirts,** but for the outside of them, which would come through.
+
+**Known flaws**
+- **Running in the short skirt,** a kneecap may show through just above the hem when the knee is highest, a little more with a shirt over it.
+- **Running in the long skirt,** the sole of the foot that is kicked up may show through behind, and a Frosk's feet get ahead of the hem.
+- **At a run** a raised thigh in trousers may show through the coat just above its hem.
+- **The coat over a skirt** pinches the skirt at mid thigh, and it flares out again below.
+- **In a long cloak** a thin line of the coat's hem may show behind, on the Dwarf man and the Frosk man.
+- **The Frosk have no band across the instep,** and the man's wraps sit high on his bent left shin.
+- **The hat hides all long hair,** as a hood does. The coat's collar is a little ragged on broad shoulders.
+- With the armour only the leather boots and leggings have been looked at. The rest hasn't been tried.
+
+**For the next set**
+- Skirts made now know the hem of every shirt there is. **After a new shirt, build both skirts again,** or theirs is taken to end where the painted tunic does.
+- `swung()` in wear_moves.py gives the weights for anything that hangs round both legs. After new clips run `wear_moves.py` first.
+- What `Garment.hide` leaves out must spare the fingers, which have bones of their own and hang beside a hip.
+
 ## Equipment
 
 **[The plan for clothing, armour and rare things](equipment.md)**, 25 December, and [the whole list](crafting/equipment-list.md).
