@@ -2514,3 +2514,23 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 
 **Without a screen, Godot's stand-in for the renderer breaks when two threads make meshes at once:** three runs of a small test crashed in all three, and with OpenGL 216,000 meshes came out right. It explains the renderer error seen now and then in headless suites. Residents' files are read on the main thread there. Tiles were still made on others, so `shared.sh` stopped on it in two runs of five on `main` and two of four here, with every check passed. Since then tiles are made on the main thread there too, and [it no longer turns up](#without-a-screen-one-thread). Neither players nor the server were affected: a server draws nothing.
 
+## 0.72 · Danger
+
+New suites, all without a display, from `game/`, each with `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s`:
+
+| Suite | What it does |
+| --- | --- |
+| `tests/tempers.gd` | Passes or fails, in a quarter of a minute. That dens move, and keep off the supply road and doorsteps. That hunters stand in every 200 m of open country. Each temper by what it does: cuts off, lies flat, skulks, springs away, calls, runs hurt. That whoever turns away early gets away |
+| `tests/crossings.gd` | A fresh traveller runs seven ways through the world. Name one, `seeds=8`, `ranks=100`. `measure` only prints. Every second one steers round whatever they can see within 26 m |
+| `tests/barrow.gd` | Barrow's days on the road with a traveller beside him, about a minute each: `days=1 from=N`, even days out, odd days back |
+| `tests/prey.gd` | Who can hunt what: `role=Fighter ranks=0,3,6 out=file.json`. The tables in [hunting](hunting.md) |
+
+**Linux, Godot 4.7.2, isolated saves.**
+
+RESULTS
+
+**Barrow:** eight days, four out and four back. Nothing went for him.
+
+**Changed on purpose:** the replay's first digest, because what bites notices from further off and moves faster. The 0.71 numbers in creatures.json still give the old one. `shared.gd` reads how far a bristleback wanders from its own numbers, where 5.4 m was written in. `wild.gd` lets a heron stand in the marsh, away from open water, as one always has.
+
+**Not tried:** a Mac, people, the frame rate with so many more creatures about, and whether anybody can tell the tempers apart.

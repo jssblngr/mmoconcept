@@ -37,7 +37,7 @@ A creature stops teaching as you outgrow it. "Good until" is where it teaches a 
 | old tusker, ash hound | 719 | 946 | 984 | over 1,200 |
 | black wolf, cow moose, midnight beetle | 831 | 1,104 | 1,134 | over 1,200 |
 
-So: **granary rats for the first few minutes, mill rats to about 30 ranks, vicious rats to about 50.** The biting rats pay well for as long as they last (44 and 69 experience for a newcomer, against 25 for a stoat) and are back within twenty seconds. The gap was what else there was. Within 420 m only about 25 creatures were a fair fight for a newcomer, eight of them those rats, among some 70 deer and hares that ran away. The first fields now fill it.
+So: **granary rats for the first few minutes, mill rats to about 30 ranks, vicious rats to about 50.** The biting rats pay well for as long as they last (44 and 69 experience for a newcomer, against 25 for a stoat) and are back within twenty seconds. The gap was what else there was. Within 420 m only 28 creatures that bite were a fair fight for a newcomer, eight of them those rats, among twice as many deer, hares and grouse that ran away. The first fields now fill it.
 
 ## What to hunt, by ranks
 
@@ -72,7 +72,7 @@ Straight-line distance from the font. A den moves about while nobody is near ([c
 2. **To 650 m** it is what a first evening has made them ready for. Bristlebacks and dusk stoats come one at a time.
 3. **To 1,050 m** the open country's hunters begin, with one fewer to a den than further out. After that, whole packs.
 
-By number, what suits a beginner and bites (to lesson 4) went from about 25 creatures within 420 m to 54.
+By number, what suits a beginner and bites (to lesson 4) went from 28 creatures within 420 m to 54.
 
 **What the walk costs.** A fresh traveller who runs from Pebblewick for Cedarhearth or Tamarak dies on the way, usually after two to seven minutes, where the table says they have no business (32 trips of 32). The road to Chum's Toll stays quiet all the way, so a newcomer has one safe road and can see the country beside it.
 

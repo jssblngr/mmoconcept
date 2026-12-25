@@ -8,11 +8,13 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ![Lynx, gulon, beetles and newts](art/danger/kinds.jpg)
 
+![A lynx keeping level in the grass and a horned beetle, and a gulon on the heath with a shade lynx behind](art/danger/world.jpg)
+
 - **Nearly twice the creatures:** 9,768 in 3,640 dens, where 5,172 lived in 1,732. Dens move about while nobody is near.
 - **They notice from further off, follow further, and run** a little quicker than a traveller, for a few seconds.
 - **Nine tempers,** drawn at random: some cut you off, some lie flat, some keep beside you, some call the rest.
 - **Four new kinds** (lynx, gulon, beetle, newt) **and eleven recolours** of old ones, each with a manner of its own.
-- **The country hardens in steps** with the walk from Pebblewick, and newcomers have twice as much to begin on. [Who hunts what, and where](hunting.md), with spoilers.
+- **The country hardens in steps** with the walk from Pebblewick, and newcomers have twice as much to begin on (54 creatures that bite and suit them within 420 m, where there were 28). [Who hunts what, and where](hunting.md), with spoilers.
 - **The supply road stays quiet.**
 
 A fresh traveller who runs and never fights, measured in the server's own code with [crossings.gd](../game/tests/crossings.gd). Eight trips each now, three before. Every second one steers round whatever they can see.

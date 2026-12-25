@@ -8,7 +8,7 @@ Everything here is prototype tuning (see [decisions](decisions.md#039--things-th
 
 ![Every creature and variant at play zoom 18](art/creatures-sheet.jpg)
 
-The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [hounds at the forest edge](art/creatures-forest.jpg), [crabs on the north shore](art/creatures-coves.jpg), [striders on the Highsward](art/creatures-field.jpg).
+*The first eight kinds, from 0.39. The newest are under [danger](#danger-since-072).* The same sheet at [zoom 22](art/creatures-sheet-zoom22.jpg). In the world: [hounds at the forest edge](art/creatures-forest.jpg), [crabs on the north shore](art/creatures-coves.jpg), [striders on the Highsward](art/creatures-field.jpg).
 
 Who can hunt what, and where it is found round Pebblewick: [hunting](hunting.md).
 
