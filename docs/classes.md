@@ -1200,6 +1200,14 @@ With 62% every company would learn it and forget what a torch is. With a third i
 
 Seren's two lessons stand at the Moon's corner and pull hard, more than a rank for each. **That's where the path really parts,** and not at Pip's.
 
+## The rooms behind the hallway
+
+*The creator, 25 December:* people "deeply devoted to the moon" live in hidden cabins round Longreach and "study in secret", with moon pools all over the place and a leader who glows blue all the time. **Sinner's Refuge.** The story is in [the lore](lore.md), under that name. The land isn't built.
+
+- **The Moon's deepest lessons belong there.** Pip is the door, Seren the hallway, these are the rooms. So no more trainers for the Moon's corner in town, until the creator has said who teaches what there. Seren's two lessons, the deep pool and sitting still, are enough to live on until then.
+- **It gives scholars what they lacked:** somewhere to go by day, and people who are awake at night.
+- **Canoes,** "it requires 25 ranks (?) in order to use one". *Proposed:* that lesson stands in the middle, like finding ways and wading, since anybody may want to cross a lake. So it pulls on nothing, and nothing takes it away. In one skill 25 lessons cost what a Fighter of 200 ranks gathers in about an hour of play in good company.
+
 ## The book
 
 The creator wants a book of what you've learned, from which you put things on a key. **The hotkey session has built that page:** it lists what you have and nothing you don't. Moonlight and sitting still are two more entries. The page never says that there might be more.
