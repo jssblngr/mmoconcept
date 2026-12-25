@@ -206,9 +206,10 @@ def steel(m, light, warm=1.):
     return tone[..., None] * (np.array([1., 1., 1.01]) * (1 - brown * .5) + np.array([1.06, .98, .88]) * brown * .5)
 
 
-def finish(m, g, edge=None, clean=0., bare=0.):
+def finish(m, g, edge=None, clean=0., bare=0., pale=1.):
     """Linen is painted anew, and steel wherever the sheet shows something else or nothing. Every plate gets its edge: a worn bright rim
-    and a dark line inside it. edge: a colour for the rim. clean: how much less worn, 0 to 1. bare: the light of steel that is on no sheet."""
+    and a dark line inside it. edge: a colour for the rim. clean: how much less worn, 0 to 1. bare: the light of steel that is on no sheet.
+    pale: how much lighter the steel is than painted."""
     lab = cv2.cvtColor((m["colour"] / 255).clip(0, 1).astype(np.float32), cv2.COLOR_RGB2LAB)
     linen, plates = m["rough"] > .93, m["metal"] > .9
     soft = lambda v, s=2: cv2.GaussianBlur(v.astype(np.float32), (0, 0), s)
@@ -226,7 +227,7 @@ def finish(m, g, edge=None, clean=0., bare=0.):
     usual = bare or np.median(painted[plates & m["on"] & seen & ~cream & ~hide])
     made = steel(m, usual * 1.04, 1 - clean)
     strap = hide & seen & plates
-    grey = m["colour"] * (1 - .5 * clean) + painted[..., None] * np.array([.99, 1., 1.02]) * .5 * clean
+    grey = m["colour"] * (1 - .95 * clean) + (usual + (painted[..., None] - usual) * (1 - .35 * clean)) * np.array([.99, 1., 1.02]) * .95 * clean
     m["colour"] = np.where(plates[..., None], np.where(strap[..., None], m["colour"], grey * good + made * (1 - good)), m["colour"])
     soft_strap = soft(strap, 1)
     m["metal"] = np.where(plates, .88 * (1 - soft_strap), m["metal"])
@@ -262,7 +263,7 @@ def finish(m, g, edge=None, clean=0., bare=0.):
         m["rough"] = m["rough"] * (1 - rim) + .36 * rim
     m["high"] = m["high"] + 4 * rim
     # At play distance only the light on it is left, and that has to be grey and not chrome.
-    m["colour"] = m["colour"] * np.where(plates & ~strap, .87 + .13 * clean, 1)[..., None]
+    m["colour"] = m["colour"] * np.where(plates & ~strap, (.87 + .13 * clean) * pale * (1 - rim) + rim * (.87 if edge is None else 1), 1)[..., None]
 
 
 # ---------------------------------------------------------------- the harness
@@ -485,7 +486,22 @@ def quilting(g):
 
 def harness(name="plate_chest", sheet="plate", **looks):
     g = made_of(name, "Shirt", looks, sheet, over={"hose": lambda g: np.where((g.p[:, 1] < 1.06) & (g.of["arm"] < .5), .004, -9.)})
+    g.thick = True
     quilting(g), cuirass(g), fauld(g), tassets(g), gorget(g), pauldron(g), arms(g), belt(g)
+
+    def fit(body):
+        v, w = W.fitted(g, body)
+        if body == "thoom_f":
+            # Her hands hang against her hips, and would be inside the hip plates.
+            k, here = W.stand(body)[3], W.under(body)[0]
+            i = np.zeros(len(v), bool)
+            i[np.unique(g.tris[np.isin(g.face["group"], range(4, 9))])] = True
+            for name, side in (("legL", v[:, 0] < 0), ("legR", v[:, 0] >= 0)):
+                j = np.nonzero(i & side)[0]
+                d, way = here[name].out(v[j], near=.2)
+                v[j] -= way * (np.clip(d - .012 * k, 0, None) * .62 * smooth(.055, .095, abs(v[j, 0])))[:, None]
+        return v, w
+    g.fit = fit
     return g
 
 
@@ -588,7 +604,7 @@ def gauntlets(name="plate_gloves", sheet="plate", **looks):
 
 def sabatons(name="plate_boots", sheet="plate", **looks):
     b = W.base()
-    g = made_of(name, "Boots", looks, sheet, who=W.SHOD, over={"hose": lambda g: np.where(g.p[:, 1] > .10, .004, -9.)})
+    g = made_of(name, "Boots", looks, sheet, who=W.SHOD, over={"hose" + s: (lambda g, i=i: np.where((g.p[:, 1] > .10) & (g.p[:, 0] * i > 0), .004, -9.)) for s, i in (("L", -1), ("R", 1))})
     rows, gaps, ys = boot(b, "plate", .418, gap=.009, toe=.014, sole=.012, turns=32, wide=.9, lip=.026)
     gaps[0] = .0015                                        # Its lip closes round whatever is in it.
     n = rows.shape[1]
