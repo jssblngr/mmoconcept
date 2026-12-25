@@ -4,11 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## Healers better in company · 25 December 2026
+## 0.71.1 · Healers better in company · 25 December 2026
 
 - **Healers mend themselves faster, and for half the Spirit.** Hunting alone goes better in the beginning.
 - **Later on a Healer needs friends.** The more you have learned about healing, the more your blows glance off strong creatures when you face them alone. Rats are no harder than they ever were. And while a Fighter keeps a creature busy, you hit it as before.
-- The version is still 0.71.0, but the server decides it, so it begins when your host has updated.
+- **Host and players update together.** Travelers are untouched.
 
 ## 0.71 · A light in the mist · 25 December 2026
 

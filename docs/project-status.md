@@ -1,12 +1,12 @@
-# The Clearing · POC 0.71.0
+# The Clearing · POC 0.71.1
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## Healers not made to be alone · 25 December
+## 0.71.1 · Healers not made to be alone · 25 December
 
 **Creator direction.** "Healers should stop being able to solo stronger creatures due to lower damage output", with a hard time from about 150 ranks on, but the first 50 ranks as fast as a Fighter.
 
-**On the branch `claude/lore-spirit`, not on `main`.** Built and tested on Linux, not yet tried on a Mac. Only the server and solo play decide it, so the version, the protocol and saves are those of 0.71.
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.71.1`; protocol 61, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
 
 - **Healers mend themselves for half the Spirit and a third faster.** Alone, both have 50 ranks after about 88 minutes of hunting. *Bots.*
 - **From about 100 ranks on a Healer needs company.** Alone their blows glance off whatever is beyond them. Of what a Fighter learns alone in an hour they get 92% at 70 ranks, 73% at 100, 17% at 150 and next to nothing from 200 on. *Bots.*
