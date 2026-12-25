@@ -32,6 +32,7 @@ const Moonlight = preload("res://moonlight.gd")
 const Sunglass = preload("res://sunglass.gd")
 
 const SQUARE := 16.0
+const WIDE := 64.0
 const GRAIN := 65536.0/SQUARE      # a quarter of a millimetre
 const STILL := 4                   # rounds between one word of what has not changed and the next
 const TWICE := 3                   # a change is told in so many rounds, for some are lost
@@ -66,6 +67,8 @@ class Square:
 	var whole: Array[PackedByteArray] = []    # and all of them
 	var about: Array[PackedByteArray] = []    # and of creatures and residents, only what is due
 	var about_whole: Array[PackedByteArray] = []
+	var about_size := 0              # bytes of the one
+	var about_whole_size := 0        # and of the other
 	var weight := 0                  # bytes of all the people
 	var roll := 0                    # who is in it and in what clothes, as one number
 
@@ -74,6 +77,9 @@ class Board:
 	var tick := 0
 	var round := 0
 	var squares := {}
+	var wide := {}                   # the same by squares of WIDE metres, to find them by
+	var round_about := {}            # square -> those that may be in sight from it (around)
+	var shines := false              # the glass on the lighthouse is at work
 	var gone := PackedInt32Array()   # numbers of people who are not where they were
 	var givers := []                 # guests who give of themselves
 	var glow := 0.0
@@ -318,6 +324,8 @@ static func board(world) -> Board:
 	var ids := Protocol.resident_ids()
 	for n in ids.size():
 		var r: Dictionary = world.Residents.PEOPLE[ids[n]]
+		if world.gathered==world.tick and not world.heeded.squares.has(Vector2i((r.place/world.heeded.width).floor())) and world.habitat.motion.map.beyond_seams(r.place,world.INTEREST-2).is_empty():
+			continue                 # nobody anywhere near, or beyond a doorway close by
 		var key := Vector2i((r.place/SQUARE).floor())
 		var square: Square = out.squares.get(key)
 		if square==null:
@@ -329,13 +337,24 @@ static func board(world) -> Board:
 		square.folk.append([r.place,row])
 		if due(world.folk_told.get_or_add(n,[null,0]),row,n,out.round):
 			news[key][2].append(row)
-	for key in out.squares:
+	for key: Vector2i in out.squares:
 		var square: Square = out.squares[key]
 		square.news = blocks(key,news[key][0],[],[])
 		square.about = blocks(key,[],news[key][1],news[key][2])
 		if square.people:
 			square.whole = blocks(key,square.rows,[],[])
 		square.about_whole = blocks(key,[],square.beast_rows,square.folk.map(func(f): return f[1]))
+		for b: PackedByteArray in square.about:
+			square.about_size += b.size()
+		for b: PackedByteArray in square.about_whole:
+			square.about_whole_size += b.size()
+		var larger := Vector2i((Vector2(key)*SQUARE/WIDE).floor())
+		var there = out.wide.get(larger)
+		if there==null:
+			out.wide[larger] = [square]
+		else:
+			there.append(square)
+	out.shines = world.glass.present() and world.glass.busy()
 	out.glow = world.sella_glow()
 	out.piles = world.Vicinity.new(world.INTEREST)
 	for n in world.drops:
@@ -343,24 +362,27 @@ static func board(world) -> Board:
 	out.plain = tail(world,out,[{},{},[],0.0,[]])
 	return out
 
-# Where to look, nearest first: [square from one's own, which ring].
-static var _rings := []
-static func rings() -> Array:
-	if _rings.is_empty():
-		for x in range(-4,5):
-			for y in range(-4,5):
-				_rings.append([Vector2i(x,y),mini(3,maxi(absi(x),absi(y)))])
-		_rings.sort_custom(func(a,b): return a[0].length_squared()<b[0].length_squared() if a[0].length_squared()!=b[0].length_squared() else a[0]<b[0])
-	return _rings
-
-# One square as one traveller is told of it.
-class Sight:
-	var ring := 0
-	var phase := 0                   # so that not all of a ring comes in the same round
-	var news: Array[PackedByteArray] = []
-	var whole: Array[PackedByteArray] = []
-	var about: Array[PackedByteArray] = []
-	var weight := 0
+# Which squares may be in sight from anywhere in this one, nearest first, and how
+# far off each lies: [square, ring]. The same for everybody who stands in it.
+static func around(world,board: Board,middle: Vector2i) -> Array:
+	var known = board.round_about.get(middle)
+	if known!=null:
+		return known
+	var out := []
+	var steps := ceili(world.INTEREST/SQUARE)
+	var low := Vector2i((Vector2(middle-Vector2i.ONE*steps)*SQUARE/WIDE).floor())
+	var high := Vector2i((Vector2(middle+Vector2i.ONE*steps)*SQUARE/WIDE).floor())
+	for x in range(low.x,high.x+1):
+		for y in range(low.y,high.y+1):
+			for square: Square in board.wide.get(Vector2i(x,y),[]):
+				var off := square.key-middle
+				var ring := maxi(absi(off.x),absi(off.y))
+				if ring<=steps:
+					out.append([square,mini(3,ring),off.length_squared()])
+	if out.size()>1:
+		out.sort_custom(func(a,b): return a[2]<b[2] if a[2]!=b[2] else a[0].key<b[0].key)
+	board.round_about[middle] = out
+	return out
 
 # What this traveller is told in this round: datagrams, the main one last. Whom
 # they have yet to be introduced to is left in g.strangers.
@@ -374,42 +396,43 @@ static func compose(world,g,board: Board) -> Array[PackedByteArray]:
 		g.fresh = board.round
 	g.seen_from = centre
 	var all: bool = board.round-g.fresh<TWICE
-	var sights: Array[Sight] = []
+	var sights: Array[Square] = []
+	var rings := PackedInt32Array()
 	var weights := [0,0,0,0]
 	var rest := 0
-	var seen := {}
-	for place: Vector2 in [centre]+beyond:
+	var place := centre
+	for turn in 1+beyond.size():
+		if turn>0:
+			place = beyond[turn-1]
 		var middle := Vector2i((place/SQUARE).floor())
-		var fraction := place-Vector2(middle)*SQUARE
-		for step in rings():
-			var square: Square = board.squares.get(middle+step[0])
-			if square==null or beyond and seen.has(square.key):
+		for near: Array in around(world,board,middle):
+			var square: Square = near[0]
+			var ring: int = near[1]
+			if beyond and square in sights:
 				continue
-			# How near the nearest of it is, and how far the farthest.
-			var low: Vector2 = Vector2(step[0])*SQUARE-fraction
-			if Vector2(maxf(0,maxf(low.x,-low.x-SQUARE)),maxf(0,maxf(low.y,-low.y-SQUARE))).length_squared()>limit:
-				continue
-			var sight := Sight.new()
-			if Vector2(maxf(-low.x,low.x+SQUARE),maxf(-low.y,low.y+SQUARE)).length_squared()<=limit:
-				seen[square.key] = true
-				sight.news = square.news
-				sight.whole = square.whole
-				sight.about = square.about_whole if all else square.about
-				sight.weight = square.weight
-				if square.people and g.met.get(square.key)!=square.roll:
+			if ring>1:
+				# How near the nearest of it is, and how far the farthest.
+				var low := Vector2(square.key)*SQUARE-place
+				var x0 := maxf(0,maxf(low.x,-low.x-SQUARE))
+				var y0 := maxf(0,maxf(low.y,-low.y-SQUARE))
+				if x0*x0+y0*y0>limit:
+					continue
+				var x1 := maxf(-low.x,low.x+SQUARE)
+				var y1 := maxf(-low.y,low.y+SQUARE)
+				if x1*x1+y1*y1>limit:
+					square = across(square,place,limit)
+			if square.people and g.met.get(square.key)!=square.roll:
+				if square.roll:
 					g.met[square.key] = square.roll
-					meet(g,square.people)
-			else:
-				across(g,square,place,limit,sight)
-			sight.ring = step[1]
-			sight.phase = square.key.x*7+square.key.y*13
-			sights.append(sight)
-			weights[sight.ring] += sight.weight
-			for b: PackedByteArray in sight.about:
-				rest += b.size()
+				meet(g,square.people)
+			sights.append(square)
+			rings.append(ring)
+			weights[ring] += square.weight
+			rest += square.about_whole_size if all else square.about_size
 	# Whatever sleeps on the far side of a doorway is up for nobody, but to be seen.
-	for place: Vector2 in beyond:
-		sights.append(asleep(world,place,reach,limit))
+	for there: Vector2 in beyond:
+		sights.append(asleep(world,there,reach,limit))
+		rings.append(0)
 	var crowded := 0
 	while crowded<PACES.size()-1:
 		var p: Array = PACES[crowded]
@@ -417,17 +440,23 @@ static func compose(world,g,board: Board) -> Array[PackedByteArray]:
 			break
 		crowded += 1
 	var paces: Array = PACES[crowded]
-	var main := main_part(world,g,board)
+	var main := main_part(world,g,board,crowded,beyond)
 	var spare: Array[PackedByteArray] = []     # what did not fit into the main part
-	for sight in sights:
-		var pace: int = paces[sight.ring]
-		var people := sight.whole if all or pace>1 else sight.news
-		for k in people.size():
-			if pace==1 or all or posmod(sight.phase+k+board.round,pace)==0:
-				put(main,people[k],spare)
-		for b: PackedByteArray in sight.about:
+	for i in sights.size():
+		var square := sights[i]
+		var pace: int = paces[rings[i]]
+		if square.weight>0:
+			if pace==1 or all:
+				for b: PackedByteArray in square.whole if all else square.news:
+					put(main,b,spare)
+			else:
+				# So that not all of a ring comes in the same round.
+				var phase: int = square.key.x*7+square.key.y*13+board.round
+				for k in square.whole.size():
+					if posmod(phase+k,pace)==0:
+						put(main,square.whole[k],spare)
+		for b: PackedByteArray in square.about_whole if all else square.about:
 			put(main,b,spare)
-	main.encode_u8(6,crowded)
 	var parts: Array[PackedByteArray] = []
 	if spare:
 		var part := head(board,crowded)
@@ -448,31 +477,35 @@ static func put(main: PackedByteArray,b: PackedByteArray,spare: Array[PackedByte
 	else:
 		spare.append(b)
 
-# A square across the line: only those on this side of it.
-static func across(g,square: Square,place: Vector2,limit: float,sight: Sight):
-	var rows := []
-	var people := []
+# A square that lies across the line: only those on this side of it. It has no
+# roll, for who is on this side changes with whoever looks.
+static func across(square: Square,place: Vector2,limit: float) -> Square:
+	var out := Square.new()
+	out.key = square.key
 	for i in square.people.size():
 		if square.people[i].fight.motion.point.distance_squared_to(place)<=limit:
-			people.append(square.people[i])
-			rows.append(square.rows[i])
-			sight.weight += square.rows[i].size()
-	var beasts := []
+			out.people.append(square.people[i])
+			out.rows.append(square.rows[i])
+			out.weight += square.rows[i].size()
 	for i in square.beasts.size():
 		if square.beasts[i].point.distance_squared_to(place)<=limit:
-			beasts.append(square.beast_rows[i])
+			out.beast_rows.append(square.beast_rows[i])
 	var folk := []
 	for f in square.folk:
 		if f[0].distance_squared_to(place)<=limit:
 			folk.append(f[1])
-	if people:
-		meet(g,people)
-		sight.whole = blocks(square.key,rows,[],[])
-		sight.news = sight.whole
-	if beasts or folk:
-		sight.about = blocks(square.key,[],beasts,folk)
+	if out.people:
+		out.whole = blocks(out.key,out.rows,[],[])
+		out.news = out.whole
+	if out.beast_rows or folk:
+		out.about = blocks(out.key,[],out.beast_rows,folk)
+		out.about_whole = out.about
+		for b: PackedByteArray in out.about:
+			out.about_size += b.size()
+		out.about_whole_size = out.about_size
+	return out
 
-static func asleep(world,place: Vector2,reach: float,limit: float) -> Sight:
+static func asleep(world,place: Vector2,reach: float,limit: float) -> Square:
 	var rows := {}
 	for i in world.habitat.abed(place,reach):
 		var s = world.habitat.actors[i]
@@ -481,9 +514,10 @@ static func asleep(world,place: Vector2,reach: float,limit: float) -> Sight:
 		if s.point.distance_squared_to(place)<=limit:
 			var key := Vector2i((s.point/SQUARE).floor())
 			rows.get_or_add(key,[]).append(beast_row(s,i,Vector2(key)*SQUARE))
-	var out := Sight.new()
+	var out := Square.new()
 	for key in rows:
 		out.about.append_array(blocks(key,[],rows[key],[]))
+	out.about_whole = out.about
 	return out
 
 # Introduce whoever they have not met, or not in these clothes.
@@ -519,31 +553,86 @@ static func head(board: Board,pace: int) -> PackedByteArray:
 	b.encode_u8(6,pace)
 	return b
 
-static func main_part(world,g,board: Board) -> PackedByteArray:
-	var s := StreamPeerBuffer.new()
-	s.put_u8(Protocol.S_PICTURE)
-	s.put_u32(board.tick)
-	s.put_u8(1)
-	s.put_u8(0)
-	s.put_u16(g.number&0xFFFF)
-	var length_at := s.get_position()
-	s.put_u8(0)
-	Protocol.put_row(s,world.row_of(g.who),world.habitat.actors)
-	var end := s.get_position()
-	s.seek(length_at)
-	s.put_u8(end-length_at-1)
-	s.seek(end)
-	var me: int = g.fight.get_instance_id()
-	var to_me := []
-	for giver in board.givers:
-		if giver.fight.player.given_to==me:
-			to_me.append(giver.number&0xFFFF)
-	s.put_u8(to_me.size())
-	for number in to_me:
-		s.put_u16(number)
-	var extras: Array = world.extras(g,board.piles)
-	s.put_data(tail(world,board,extras) if extras else board.plain)
-	return s.data_array
+static func main_part(world,g,board: Board,crowded: int,beyond: Array) -> PackedByteArray:
+	var row := own_row(world,g)
+	var b := PackedByteArray()
+	b.resize(10)
+	b.encode_u8(0,Protocol.S_PICTURE)
+	b.encode_u32(1,board.tick)
+	b.encode_u8(5,1)
+	b.encode_u8(6,crowded)
+	b.encode_u16(7,g.number&0xFFFF)
+	b.encode_u8(9,row.size())
+	b.append_array(row)
+	b.append(0)
+	if board.givers:
+		var me: int = g.fight.get_instance_id()
+		var count_at := b.size()-1
+		for giver in board.givers:
+			if giver.fight.player.given_to==me:
+				b.append(giver.number&255)
+				b.append(giver.number>>8&255)
+				b[count_at] += 1
+	var extras := []
+	if board.shines or world.pool.eggs>0 or world.adrift or world.drops and (beyond or board.piles.at(g.eye())):
+		extras = world.extras(g,board.piles)
+	b.append_array(tail(world,board,extras) if extras else board.plain)
+	return b
+
+# The same bytes as Protocol.put_row of world.row_of (tests/picture.gd), without
+# going through forty values first. g.look is as of this round (board).
+static func own_row(world,g) -> PackedByteArray:
+	var f = g.fight
+	var p = f.player
+	var bow = f.archery
+	var look: PackedByteArray = g.look
+	var b := PackedByteArray()
+	b.resize(85)
+	b.encode_float(0,f.motion.point.x)
+	b.encode_float(4,f.motion.point.y)
+	b.encode_float(8,f.motion.velocity.x)
+	b.encode_float(12,f.motion.velocity.y)
+	b.encode_float(16,p.facing.x)
+	b.encode_float(20,p.facing.y)
+	b.encode_float(24,p.health)
+	b.encode_float(28,p.balance)
+	b.encode_float(32,p.cooldown)
+	b.encode_float(36,p.swing_direction.x)
+	b.encode_float(40,p.swing_direction.y)
+	b.encode_float(44,p.flash)
+	b.encode_float(48,p.spirit)
+	b.encode_float(52,p.vitality)
+	b.encode_float(56,p.fall)
+	b.encode_float(60,p.mending)
+	var marks := look[9]
+	var lit: Array = Moonlight.shown(g.book,world.pool.climbed(g.who)) if g.book.moon.on or g.book.moon.left>0 or world.pool.bathing else []
+	var giving: bool = p.giving>0
+	b.encode_u8(64,int(p.exhausted)|int(g.tending)<<1|int(g.book.stone)<<2|int(f.care.self_active)<<3|(marks&1)<<4|int(bow.bow)<<5|(marks>>1&1)<<7)
+	b.encode_u8(65,look[0]|(128 if lit else 0))
+	b.encode_u8(66,look[1]|(128 if giving else 0))
+	b.encode_u8(67,look[2]|(marks>>2&1)<<7)
+	b.encode_u8(68,look[3])
+	b.encode_u8(69,look[4]|(marks>>3&1)<<7)
+	b.encode_u8(70,look[5])
+	b.encode_u32(71,g.simulated)
+	b.encode_u32(75,f.engaged.id if f.engaged and world.place_of(f.engaged)>=0 else 0)
+	var guised := marks&16!=0
+	b.encode_u8(79,look[8]|(128 if guised else 0))
+	b.encode_s8(80,f.motion.storey)
+	b.encode_u8(81,look[6])
+	b.encode_u8(82,look[7])
+	var drawn: float = bow.shown() if bow.bow else -1.0
+	b.encode_u8(83,0 if drawn<0 else 1+roundi(clampf(drawn,0,1)*254))
+	b.encode_u8(84,clampi(bow.arrows,0,255))
+	# One's own shot is not told: they have seen it (world.gd row_of).
+	if guised:
+		b.append_array(look.slice(10))
+	if lit:
+		b.append(ceili(clampf(lit[0],0,1)*255))
+		b.append(roundi(clampf(lit[1],0,15.875)*8)|(128 if lit[2] else 0))
+	if giving:
+		b.append(p.beats)
+	return b
 
 # What there is besides, the same for most. extras: piles, finds, glass, eggs and
 # lights, as in the frame that world.gd snapshot makes.

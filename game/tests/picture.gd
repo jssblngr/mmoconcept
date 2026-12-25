@@ -104,6 +104,9 @@ func alike(k: int,a,b,row: Array) -> bool:
 
 func compare(c: Client,frame: Array,where: String):
 	var g = c.g
+	var long := StreamPeerBuffer.new()
+	Protocol.put_row(long,world.row_of(g.who),world.habitat.actors)
+	check(Picture.own_row(world,g)==long.data_array,"%s, tick %d: one's own row, written directly\n %s\n %s" % [where,world.tick,Picture.own_row(world,g).hex_encode(),long.data_array.hex_encode()])
 	var old: Array = Protocol.decode_snapshot(Protocol.encode_snapshot(world.snapshot(g),world.habitat.actors),places)
 	check(frame.size()==16 and frame[0]==old[0],where+": a frame every round")
 	if frame.size()!=16:
