@@ -48,7 +48,7 @@ The client reconnects quietly after a short loss using its resume token. A serve
 
 ## Authority and limits
 
-Every client message is untrusted. Steering is a fixed 14-byte packet: a sequence number and a finite heading no longer than one. Commands are short JSON arrays with at most six plain values. The server spends a per-session budget on both, refilled each tick. Repeated floods end the session. Authentication messages are limited per connection, must be valid UTF-8 and stay under 2 KB. A refused connection is dropped within half a second, and further messages cannot delay that.
+Every client message is untrusted. Steering is a fixed 14-byte packet: a sequence number and a finite heading no longer than one. Commands are short JSON arrays with at most six plain values. The server spends a per-session budget on both, refilled by the clock, so a server that runs slow doesn't take honest players for a flood. Repeated floods end the session. Authentication messages are limited per connection, must be valid UTF-8 and stay under 2 KB. A refused connection is dropped within half a second, and further messages cannot delay that.
 
 Movement, contact, damage, Balance, care, raising, possessions, purchases, clothing, discoveries, experience and sharing all run on the server. Clients predict only their own movement and replay it on correction (below).
 
@@ -56,9 +56,13 @@ Movement, contact, damage, Balance, care, raising, possessions, purchases, cloth
 
 Snapshots go out 20 times a second, built per viewer. They include travelers, creatures and drops within 50 m, packed into binary fields. A presence mask tells the client who is in range. Typical sizes are 437 bytes for two players together and about 1.1 kB for ten, one datagram each. Private ledger changes go only to their owner. The player list carries names only: no positions, Health, profession or level. Since 0.47 it also carries the account’s own friends list, to that account alone. Speech reaches 16 m.
 
+**Said once, sent to many (0.73).** In each round of sending, a traveller, creature or resident is written down once and the same bytes go to everybody who sees them (`World.Look`, `packed` in protocol.gd). Who is near whom comes from squares on the ground ([vicinity.gd](../game/vicinity.gd)) and not from comparing everybody with everybody. The bytes are the same as before.
+
+**With too much to do** the server runs at most two late ticks in a row and then looks after the network again. The world goes slower and people stay connected.
+
 ## Saving
 
-The [archive format](technical-architecture.md#local-persistence) is unchanged, with an owner id added. Characters checkpoint every 0.25 s while changed and immediately on significant events. Accounts and invitations write through the same verified temporary-file, rename and fallback scheme. A write is confirmed by reading back its length before the old copy rotates, so a full disk cannot replace a good file with an empty one. A lock file stops two servers sharing one world. Backups run at start, at a clean stop and every 6 hours, and each is verified before old ones are pruned.
+The [archive format](technical-architecture.md#local-persistence) is unchanged, with an owner id added. Characters checkpoint every 0.25 s while changed, not all on the same tick, and immediately on significant events. Accounts and invitations write through the same verified temporary-file, rename and fallback scheme. A write is confirmed by reading back its length before the old copy rotates, so a full disk cannot replace a good file with an empty one. A lock file stops two servers sharing one world. Backups run at start, at a clean stop and every 6 hours, and each is verified before old ones are pruned.
 
 **Why files and not SQLite yet.** Godot has no built-in SQLite. Adding a GDExtension brings native binaries for every platform, a new build dependency and its own upgrade path. With one server process, a few dozen accounts and per-character archives, atomic files are simpler to back up, inspect and move. They also survive crashes and reuse the tested archive migrations. SQLite becomes worthwhile when two characters must change in one transaction: trading, a shared bank, durable floor items or an audit trail. Keep vault.gd the only storage interface so that switch stays contained.
 

@@ -2,6 +2,14 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## Room for more people · 25 December · on a branch
+
+**Creator direction.** "We definitely need to address the player scale issue", with 100 or more on at a time as the wish.
+
+**On `claude/exciting-bardeen-eybsua`, not on `main`.** The server does the same work with much less of it: at 100 people about 22 ms a tick where it was 75. Nothing about play, saves, the protocol or the version changes. A server with too much to do now runs slow where it used to cut people off. `status` in the console shows how hard it works, and `sh tools/throng.sh` measures it with real clients. [Measurements and what still stands in the way of 100](playtesting.md#room-for-more-people) · [Decisions waiting](decisions.md#25-december--more-people-at-once)
+
+**Mac playtest route.** Play as usual, alone and on your own server. Nothing should feel different. Type `status` in the server's window while two are in.
+
 ## 0.72.2 · A hand for Barrow · 25 December
 
 **Creator direction.** On whether somebody in the world should fetch him for a player who can't: "No - players need to coordinate to raise him, and this is a small experience gain opportunity for healers".

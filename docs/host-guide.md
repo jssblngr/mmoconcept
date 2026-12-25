@@ -35,7 +35,13 @@ Home hosting is worth knowing about, but it is fragile:
 [1] docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/ (prices change; check before buying)
 [2] docs.oracle.com/iaas/Content/FreeTier/resourceref.htm
 
-The server is light. With ten players it spends under a millisecond per update and sends each player about 20 kB/s. The smallest VPS is plenty.
+**How big a computer.** The server uses one processor core, however many there are, so a fast core matters and more cores don't. It needs about 400 MB of memory. On a slow 2.1 GHz cloud core, 50 people in one crowd ran at full speed and 60 spread about were already a little too many ([measurements](playtesting.md#room-for-more-people)). Each player receives about 15 to 20 kB a second when people are spread about, and about 100 kB a second in a crowd of 50.
+
+`status` shows how hard it is working, over the last ten seconds:
+
+    Load: 11.5 ms a tick, 95 in 100 under 23.2, worst 34.7 (16.7 is all there is) · 60.0 of 60 ticks a second
+
+When the last number stays under 60, there are too many people for that computer. The world then runs slow for everybody, and the log says so. Lower `max_players` or move to a faster core.
 
 ## 2. Try it on your Mac first
 
@@ -208,7 +214,7 @@ sudo -u clearing /opt/clearing/admin.sh status
 
 | Command | Does |
 | --- | --- |
-| `status` | Who is online |
+| `status` | Who is online, and how hard the server is working |
 | `invite [uses] [days] [note]` | Make an invitation code |
 | `invites` / `revoke CODE` | List or cancel unused codes |
 | `accounts` | Accounts and their travelers |
@@ -416,7 +422,7 @@ Stop the server before editing world-data/server.cfg.
 | bind_address | * | Network interface. 127.0.0.1 keeps it on this computer. |
 | port | 32732 | UDP port |
 | registration | invite | invite, open (anyone who can reach the server) or closed |
-| max_players | 24 | Travelers in the world at once |
+| max_players | 24 | Travelers in the world at once, up to 200. Watch `status` as you raise it, and keep `max_connections` well above it. |
 | max_connections | 48 | Including people at the gate |
 | characters_per_account | 4 | |
 | idle_minutes | 60 | Save and sign out travelers left idle |

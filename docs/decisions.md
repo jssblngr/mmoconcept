@@ -102,7 +102,7 @@ Keep even the old free Ember mantle. Stripping it would change an established si
 - **Passwords.** PBKDF2-HMAC-SHA256 at 600,000 rounds, built on Godot's HMAC and checked against RFC test vectors. Argon2 or bcrypt would need a native extension, and this is the established standard that is available.
 - **Registration.** By invitation code from the host's console. Recovery is a host-issued one-time code. No email.
 - **Storage.** Atomic JSON files behind one storage interface, not SQLite yet. See [multiplayer](multiplayer.md#saving) for the trade-off and the point where SQLite earns its cost.
-- **Replication.** Per-viewer snapshots within 50 m, packed binary. That fits 10 players easily. A spatial grid, shared row encoding and deltas are the measured next step toward 100 ([numbers](playtesting.md#036--the-online-world)).
+- **Replication.** Per-viewer snapshots within 50 m, packed binary. That fits 10 players easily. The spatial grid and shared row encoding came with [more people at once](#25-december--more-people-at-once). Deltas are still to do.
 - **Hosting.** Recommend a small Linux VPS for the always-on world, and rehearse on the Mac. A sleeping laptop cannot keep the world alive, and home hosting means opening a port. Packages exist for Linux (x86-64 and ARM), Windows and Mac servers, so the world can move.
 - **Clients.** Unsigned and ad-hoc signed for the private playtest. Signing and notarization cost money and can wait for a wider audience.
 
@@ -1411,3 +1411,14 @@ They are gone from today's files. The Git history still has them.
 - A fish needs 4 to 7 right answers, and three misses lose it. Fish no longer run from footsteps or torches. Catches always go in the satchel.
 
 **Proposals, not built.** Fishing skill and gear that change how many pulls a fish makes and how long each stays open ([fishing](crafting/fishing.md#not-built-yet-skill-and-gear)). A Stardew-style meter for the fight instead, if left and right feels dull. Wood in the satchel.
+
+## 25 December · More people at once
+
+**Creator direction.** "I'd love to have 100+ players on at a time", "I intentionally force group play for this old school, almost sandbox mmo", and "We definitely need to address the player scale issue."
+
+**Chosen by engineering, with no change to play.** Look only at who is near, write each traveller down once for everybody who sees them, spread the saves over the ticks, and let an overloaded world run slow instead of losing people. The [measurements](playtesting.md#room-for-more-people) say what that gives.
+
+**Open, for the creator.**
+- **`max_players` stays at 24 by default** until a Mac has shown how a crowd looks and runs. It is one line in server.cfg.
+- **Saving while walking.** Everybody is saved four times a second. That is the largest single cost left that is not play, about a sixth of the server's work at 50 people. Once a second for mere walking, with gains, wounds and belongings still saved at once, would cost a crash up to a second of steps.
+- **A crowd of 100 in one spot** needs less said about those further off, or only what changed. Both change the protocol and how far-off people move.
