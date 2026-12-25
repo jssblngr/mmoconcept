@@ -33,7 +33,7 @@ func looks():
 	check(not Splash.wanted([]),"no loading screen without a screen")
 	var version := str(ProjectSettings.get_setting("application/config/version"))
 	check(version.begins_with(Splash.number().trim_prefix("v")),"it says which version this is: %s of %s" % [Splash.number(),version])
-	# The game was called The Clearing until after 0.80, and everybody's travelers are in the folder of that name.
+	# The game was called The Clearing until after 0.81, and everybody's travelers are in the folder of that name.
 	check(OS.get_user_data_dir().ends_with("/godot/app_userdata/The Clearing") or OS.get_name()!="Linux","travelers are looked for where they always were: %s" % OS.get_user_data_dir())
 	check(ProjectSettings.get_setting("application/config/custom_user_dir_name")=="Godot/app_userdata/The Clearing","and on a Mac and Windows too")
 	check(ProjectSettings.get_setting("application/boot_splash/image")==Splash.PICTURE,"the engine shows the same picture while it starts")

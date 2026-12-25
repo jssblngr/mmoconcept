@@ -4,12 +4,23 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## After 0.80 · Thrice Owed · 25 December 2026
+## After 0.81 · Thrice Owed · 25 December 2026
 
 ![The loading screen, and choosing a traveler](art/splash/screens.jpg)
 
 - **The game has its name: Thrice Owed.** It was called The Clearing, mmoconcept and Frog Lord, depending on where you looked. Your travelers are untouched.
 - **Gawky isn’t alone any more.** The Sun, the Moon and the Earth are behind him while the game loads and when you sign in. He has an eye on two of them at most.
+
+## 0.81 · Where you lean · 25 December 2026
+
+![The new page of the ledger, for a newcomer and for a Fighter](art/classes/lean.jpg)
+
+- **Your ledger has a second page.** Press L, then "Where you lean". It shows which way your training is taking you, and where else you could go.
+- **It begins almost empty.** People can tell you what they are, if you ask them.
+- **Beside each lesson stands a small triangle.** The dot is the lesson and the ring is you.
+- **It is for looking at.** It changes nothing about how you fight, mend or learn.
+- **Only when you play alone, for now.** Online everything is as it was.
+- **Host and players update together.** Travelers are untouched.
 
 ## 0.80 · Something from the fire · 25 December 2026
 

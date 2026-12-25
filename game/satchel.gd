@@ -4,7 +4,7 @@ extends "res://vellum.gd"
 #   character  who they are, what they wear, what they are learning
 #   satchel    what they carry and how much more fits
 #   abilities  what they can take in hand or do, and which key does it
-#   ledger     training materials
+#   ledger     training materials, and a chart of where they lean (chart.gd)
 #   map        the painted world and where they stand in it (0.55)
 #   travelers  who is in the world and who their friends are (shared play)
 # Drawn here except for travelers, which is client/roster.gd placed inside,
@@ -26,6 +26,7 @@ signal changed
 signal dismissed
 signal turned                # another page is showing
 const Content = preload("res://content.gd")
+const Lean = preload("res://lean.gd")
 const WIDE := 372.0
 const HIGH := 612.0
 const LEFT := 18.0
@@ -45,6 +46,8 @@ var coast                    # for the Abilities page: what is in hand, and the 
 var who := ""                # shared play: this traveller's name
 var guest: Control           # the travelers page, when there is one
 var atlas := preload("res://atlas.gd").new()
+var chart := preload("res://chart.gd").new()
+var leaning := false         # the ledger is open at the chart
 var hover := Vector2(-1,-1)
 var controls := {}           # rect -> [subject, verb] on the page showing
 var slots := {}              # rect -> [item id, worn] on the page showing
@@ -74,6 +77,9 @@ func _ready():
 	position = Vector2(position.x-WIDE-20,20)
 	hide()
 	add_child(atlas)
+	add_child(chart)
+	chart.position = Vector2(LEFT,88)
+	chart.hide()
 	mirror.size = Vector2i(376,524)
 	mirror.own_world_3d = true
 	mirror.transparent_bg = true
@@ -101,6 +107,8 @@ func look():
 func refresh(profile):
 	book = profile
 	atlas.know(book)
+	chart.book = book
+	chart.queue_redraw()
 	look()
 	actor.show_stone(book.stone)
 	actor.outfit_from(book)
@@ -147,6 +155,7 @@ func unlock(on: bool):
 func settle():
 	mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS if visible and page=="character" else SubViewport.UPDATE_DISABLED
 	atlas.visible = page=="map"
+	chart.visible = page=="ledger" and leaning and Lean.here(book)
 	if visible and atlas.visible:
 		atlas.opened()
 	if guest:
@@ -307,6 +316,10 @@ func act(pair: Array):
 			else:
 				confirm = ""
 				ledger_action.emit(pair[0],"remove")
+		"leaf":
+			leaning = pair[0]=="chart"
+			confirm = ""
+			settle()
 		"cancel": confirm = ""
 		"train":
 			confirm = ""
@@ -745,9 +758,41 @@ func socketed(rect: Rect2,id: String,across: float):
 
 # ---- ledger
 
+func leaf_tab(rect: Rect2,id: String,label: String,on: bool):
+	if not on:
+		controls[rect] = [id,"leaf"]
+	frame(rect,Color("27403a") if on else DARK,GOLD if on else Color("4b553f"))
+	words(label,Vector2(rect.position.x,rect.position.y+19),rect.size.x,14,GOLD if on else PAPER if rect.has_point(hover) else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+
+# Under the chart: where they stand, and what they know about one class: the
+# one under the pointer, or else their own.
+func draw_chart():
+	var on: String = chart.find(hover-chart.position)
+	if on!=chart.chosen:
+		chart.chosen = on
+		chart.queue_redraw()
+	var line := Lean.stand(book.lessons)
+	draw_multiline_string(ThemeDB.fallback_font,Vector2(LEFT+10,428),line,HORIZONTAL_ALIGNMENT_CENTER,ACROSS-20,16,3,PAPER)
+	var about: Dictionary = Lean.DATA.classes[on if on else book.profession.to_lower()]
+	var box := Rect2(LEFT,476,ACROSS,78)
+	frame(box,DARK,Color("706447"))
+	chart.emboss(self,about,box.position+Vector2(36,39),22)
+	words(about.name,box.position+Vector2(74,28),ACROSS-86,18,GOLD)
+	passage(about.note,box.position+Vector2(74,48),ACROSS-86,14,PAPER,2)
+	title(Lean.DATA.ask,584,13,MUTED,0,int(WIDE))
+
 func draw_ledger():
-	words("Training materials",Vector2(LEFT,72),200,17,GOLD)
-	words("%d of %d places" % [book.materials.size(),book.Training.SLOTS],Vector2(LEFT,72),ACROSS,13,MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
+	var count := "%d of %d" % [book.materials.size(),book.Training.SLOTS]
+	if Lean.here(book):
+		# Two leaves: what they are learning, and where it has led them.
+		leaf_tab(Rect2(LEFT,51,ACROSS*.5-3,27),"books","Training  ·  "+count,not leaning)
+		leaf_tab(Rect2(LEFT+ACROSS*.5+3,51,ACROSS*.5-3,27),"chart","Where you lean",leaning)
+		if leaning:
+			draw_chart()
+			return
+	else:
+		words("Training materials",Vector2(LEFT,72),200,17,GOLD)
+		words(count+" places",Vector2(LEFT,72),ACROSS,13,MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
 	# Since 0.40 a set shows how far it has gone in words, not lesson counts,
 	# and rows are compact so a larger ledger fits (wardrobe.gd ledger_rows).
 	var y := 84.0

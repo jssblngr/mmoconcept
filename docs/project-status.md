@@ -1,12 +1,14 @@
-# Thrice Owed · POC 0.80.0
+# Thrice Owed · POC 0.81.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## After 0.80 · Thrice Owed, and company for Gawky · 25 December
+## After 0.81 · Thrice Owed, and company for Gawky · 25 December
 
 **Creator decision.** "update the name to Thrice Owed.  No more Frog Lord or mmoconcept :)" [What has the new name, and what keeps the old](decisions.md#25-december--the-name)
 
-**Creator direction.** "Keep the confused looking frog, but add a earth, moon, and sun behind him. Use Google Nano Banana for the art for this." On `claude/stoic-goodall-1meu28`, not yet on `main`. Built and tested on Linux, not yet tried on a Mac. Version, protocol, archive, tile check and saves are as before.
+**Creator direction.** "Keep the confused looking frog, but add a earth, moon, and sun behind him. Use Google Nano Banana for the art for this." On `claude/stoic-goodall-1meu28`, not yet on `main`. Version, protocol, archive, tile check and saves are as in 0.81.
+
+**Tested on Linux, 0 failures:** splash, accounts, sharing, identity, select and `online.sh`. A Fighter saved under the old name opened under the new one with everything they had. Both screens were looked at in renders. Not tried on a Mac, and no package has been built under the new name.
 
 ![The loading screen, and choosing a traveller](art/splash/screens.jpg)
 
@@ -19,6 +21,32 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 *To judge:* is he still the first thing you look at? Is the Sun too close to his orange eye?
 
 [How it was made, and the terms](art/splash/README.md)
+
+## 0.81 · The chart in the ledger · 25 December
+
+**Creator direction.** "I want players to see where they lean, and where they could potentially go." [Direction and choices](decisions.md#25-december--the-chart-in-the-ledger)
+
+**On `main` since 25 December, solo play only, at the creator's word:** "merge to main". Protocol 71, archive 24 as in 0.80. The messages between client and server are as they were. Tested on Linux, not tried on a Mac. All the new words are drafts for the creator.
+
+![A newcomer, a Fighter who has heard of two classes, and a healer who has found them all](art/classes/chart.jpg)
+
+![Orla's lessons, and Hale once he has been asked](art/classes/lessons.jpg)
+
+- **The ledger has a second page, "Where you lean":** Earth green, the Sun gold, a clear moon behind its fog, and you.
+- **Classes appear as people tell you about them.** Varn (Fighter), Tovin (Healer), Hale (Anchor), Brunna (Mauler), Hesk (Lifecaller), Oda (Beacon) and Mab (Wayfarer) can each be asked. Those who won't teach you yet won't say.
+- **A small triangle beside each lesson:** the dot is the lesson, the ring is you.
+- **Orla and Tovin** notice where you lean.
+
+**Mac playtest route (5 minutes, solo).**
+1. Pull `main`, let the import finish and press **F5**.
+2. Press **L**, then "Where you lean".
+3. Ask Hale in the Fighter's Yard "What do they call somebody like you?" Look at his name, then at the ledger again.
+4. Speak to Orla and Tovin, twice each.
+5. For the fog, look at it, close the ledger, press **Shift+F3** (it lends you what ten lessons on the hill would bring) and look again. Press it once more to give it back.
+
+*To judge:* does the marker stand where you feel you are? Can you read the small triangles at your screen's size? Does the moon make you curious, or does the fog look like something unfinished? Do the icons say what the classes are?
+
+[Checks](playtesting.md#081--the-chart-in-the-ledger)
 
 ## 0.80 · Mab, and a Fighter's ember · 25 December
 
