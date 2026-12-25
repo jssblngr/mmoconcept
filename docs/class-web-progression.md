@@ -12,6 +12,12 @@
 
 *Creator decision, [24 December](decisions.md#24-december--earth-sun-and-moon): fighters lean on the Earth, healers on the **Sun** and scholars on the **Moon**. Sun and Moon were the other way round until then, as in the picture above. The lock between paths is being talked over again; what this page says of it is how it stands today.*
 
+**Newer than the web below, 25 December 2026. SPOILERS.** Green Earth for fighting, Sun for healing, Moon for scholars. In the older drawing the Moon still heals and the Sun studies.
+
+![All twenty classes between Earth, Sun and Moon](art/classes/all-classes.jpg)
+
+*The eight in the game stand where the ledger shows them. The rest are where the class session's maps have them, moved a little so that no two touch. Lancer and Blightblade had no place yet: theirs are guesses. Icons from [game-icons.net](https://game-icons.net) (CC BY 3.0), but for our own kettle, ember and ring of fire. The background was made with Google's Gemini image model.*
+
 ## 1. Core Identity, Active Discipline & Switching Rules
 
 - **Permanent Core Guild:** Choosing **Fighter** or **Healer** remains permanent through untraining ([puddleopedia.md](puddleopedia.md)). Remaining an uncommitted **Traveller** is also a valid long-term path.
