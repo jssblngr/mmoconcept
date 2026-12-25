@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Build the peoples", after "Yes, I agree with that scaling." A people "should make a measurable difference, above all early", and after 1,000 ranks "that divide is almost impossible to notice". [Direction and choices](decisions.md#25-december--the-peoples)
 
-**On `claude/lore-spirit`, not yet on `main`.** Built and tested on Linux, not tried on a Mac. Version `0.82.0`, protocol 72, archive 25, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.**
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.82.0`, protocol 72, archive 25, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.**
 
 - **Newcomers in solo play are born to their people:** a Knott has nearly twice a Halfling's Health on the first day, and a Halfling is harder to hit.
 - **It fades by being outgrown.** Beside a Human a Halfling fights at 71% untrained, 89% with 50 ranks, 96% with 300, and level at 1,000. *Bots.* [All seven](peoples.md), with spoilers.
