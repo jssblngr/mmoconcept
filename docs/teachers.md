@@ -296,7 +296,7 @@ Solo, about five minutes.
 3. By night, press **6**. Walk about with a sword in hand. Press **6** again and watch the Spirit bar.
 4. Light it and keep it until it goes out. Then try at once to light it again.
 5. Walk through town with it: the tavern, the yard, the lane.
-6. Press **Y** until the log says “New moon”, go to the lagoon’s south shore by night, and look at the water. Then press **6** and walk over. Talk to Seren. Put it out and walk home.
+6. Press **Y** until the log says “New moon”, go to the lagoon’s south shore by night, and look at the water. Then press **6** and walk over. Watch what is behind you as well. Talk to Seren, twice if you haven’t met. Put it out and walk home.
 
 **For gold, red and blue together,** as a Healer: get the pool’s light, walk out, take the ember in hand and press **Shift+F10**. A helper stands there badly hurt, and your Spirit is out. Press into them, let go, and press again: red and blue. Rest for a quarter of a minute and press once more: gold and blue, for a second or two.
 
