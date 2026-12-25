@@ -74,7 +74,7 @@ const COLUMNS := [
 			["N","Sail in again. Aboard: skip on","solo"],
 			["Shift + F7","Next concept look","solo"],
 			["Shift + C","A look’s cloak","solo"],
-			["G, H","A look’s sword, or its hood","solo"],
+			["G, H","A look’s sword, and its hood","solo"],
 		]],
 	],
 ]

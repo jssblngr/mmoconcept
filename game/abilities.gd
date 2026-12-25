@@ -43,7 +43,7 @@ static func has(coast,id: String) -> bool:
 	match plain(id):
 		"sword","where": return true
 		"torch": return book.bag.has(book.TORCH) or book.holding(book.TORCH)!=""
-		"stone","mend": return book.profession=="Healer"
+		"stone","mend": return book.has_ember()
 		"still": return book.own_light()
 		"bow": return coast.fight.archery!=null and coast.fight.archery.LOAN in book.visits
 		"places": return coast.net!=null
@@ -53,10 +53,12 @@ static func listed(coast,group: String) -> Array:
 	return ALL.keys().filter(func(id): return ALL[id].group==group and has(coast,id))
 
 static func title(coast,id: String) -> String:
-	var name_: String = coast.book.Weapons.of(coast.book.wielded()).title if id=="sword" else "Dark ember" if id=="stone" and coast.book.dark else coast.book.Training.title(Moonlight.LESSON.skill) if id=="still" else ALL[plain(id)].title
+	var name_: String = coast.book.Weapons.of(coast.book.wielded()).title if id=="sword" else coast.book.ember_title() if id=="stone" and coast.book.has_ember() else coast.book.Training.title(Moonlight.LESSON.skill) if id=="still" else ALL[plain(id)].title
 	return name_+(", %s hand" % pinned(id).to_lower() if pinned(id) else "")
 
 static func note(coast,id: String) -> String:
+	if id=="sword" and coast.book.arms.size()>1:
+		return "Again for your %s." % coast.book.Weapons.of(coast.book.other_arm()).title.to_lower()
 	return "It has to be lit again. Ask Sella." if id=="stone" and coast.book.dark else ALL[plain(id)].note
 
 # The picture of it, for whatever weapon they have.
@@ -103,12 +105,18 @@ static func refusal(coast,id: String) -> String:
 	return ""
 
 # Press for what you want in your hand. Whatever is in the way goes away, and
-# what is there already is put away. The sword comes out by itself for a blow.
+# what is there already is put away. A weapon makes way for their other one first,
+# if they have two, and comes out by itself for a blow.
 static func use(coast,id: String,other:=false):
 	var book = coast.book
 	match plain(id):
 		"sword":
-			coast.draw_blade(not lit(coast,id))
+			if not lit(coast,id):
+				coast.draw_blade(true)
+			elif book.other_arm():
+				coast.take_arm(book.other_arm())
+			else:
+				coast.draw_blade(false)
 		"torch":
 			var want := pinned(id)
 			if want=="":

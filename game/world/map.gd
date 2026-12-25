@@ -220,13 +220,29 @@ func through(from: Vector2,to: Vector2) -> Vector2:
 		return to+seam.shift
 	return to
 
-# The same place seen from the far side of every seam within reach.
+# The same place seen from the far side of every seam within reach. Few places
+# are near one, so they are looked up by squares.
+const DOORS := 48.0
+var _doors := {}             # square -> the seams that may be within DOORS of it
+var _doors_of := -1          # how many there were when that was made
 func beyond_seams(p: Vector2,reach: float) -> Array:
 	var out := []
-	for seam in seams:
+	var by := seams
+	if reach<=DOORS:
+		if _doors_of!=seams.size():
+			_doors.clear()
+			_doors_of = seams.size()
+			for seam in seams:
+				var middle := Vector2i((seam.at/DOORS).floor())
+				for x in [-1,0,1]:
+					for y in [-1,0,1]:
+						_doors.get_or_add(middle+Vector2i(x,y),[]).append(seam)
+		by = _doors.get(Vector2i((p/DOORS).floor()),NO_DOORS)
+	for seam in by:
 		if seam.shift!=Vector2.ZERO and p.distance_squared_to(seam.at)<reach*reach:
 			out.append(p+seam.shift)
 	return out
+const NO_DOORS := []
 
 func has_chunk(key: Vector2i) -> bool:
 	return tile_keys.has(key) or tiles.has(key)

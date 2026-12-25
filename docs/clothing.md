@@ -1,6 +1,6 @@
 # Clothing, dyes and equipment
 
-*Started 24 December 2026. **Decided** is the creator's own word. **Built** is on the branch `claude/clothing-and-equipment`, not on `main`. **Proposed** waits for an answer.* **Spoilers:** for the creator and whoever builds it.
+*Started 24 December 2026. **Decided** is the creator's own word. **Built** is on the branch `claude/body-cleanup`, not on `main`. **Proposed** waits for an answer.* **Spoilers:** for the creator and whoever builds it.
 
 [What was decided about equipment before](crafting-and-equipment.md) · [Who makes what](crafting/goods.md) · [Characters](traveler.md)
 
@@ -32,7 +32,7 @@
 - **What you wear is what everyone sees:** shirt, trousers, boots, four cloaks, the circlet and the Healer's white, on all fourteen bodies, with every face, hair, beard, hide and coat from Plash's mirror.
 - **Two looks, one switch.** Your people's painted outfit is kept whole. **Shift+G**, or the button under your figure on the character page, changes between it and your own clothes. Changing a garment shows it by itself. A newcomer is in their own clothes from the moment the hood comes off, at the mirror and on deck too. Travellers from before stay in the painted outfit until they change something.
 - **A dye is only a colour.** The paint keeps its folds, weave and stitching. A new one is one line in [tailoring.gd](../game/tailoring.gd).
-- **Saved and shared.** One bit a traveller on the wire, protocol 61, version 0.67.0 for now. The real numbers are settled when this joins `main`. Saves stay archive 17.
+- **Saved and shared.** Others are told whether somebody shows their own clothes, what they wear and whether their weapon is away, in the short messages for a crowd too. The branch calls itself version 0.90.0, protocol 90 and archive 30, clear of `main`’s next numbers. The real version is settled when it joins `main`. Saves of `main` up to archive 27 open here, but not the other way round.
 
 **Everything comes off** *("need to be able to unequip stuff fully anyway", the creator, 24 December)*
 
@@ -85,13 +85,24 @@ Linux, Godot 4.7.2: the new `tests/clothes.gd` (every body with every face, hair
 
 *25 December, the bodies cleaned up, on `claude/body-cleanup`.* Linux, Godot 4.7.2: clothes, guise, voyage, hair, traveler, satchel, wire, chunking, archery and sharing pass, and `life.sh`. `tests/clothes.gd` now also checks that no seam of a body would tear as it bends, that each of the fifty faces ends on its neck, that hands hang thumbs forward and still close round a sword, and that cloaks, cuffs and hems are there when they should be. *Later that day the Frosk and the Minou.* The same suites pass, now for all fourteen. `tests/clothes.gd` also checks that a coat is the same on head and body, that nobody has two tails or none, and that no cloth is stretched between the legs at a run. The ten bodies from before come out of the changed builder byte for byte the same. `tests/hands.gd` fails two checks, a packet's size and a page's example. It fails them just the same without this work. All ten bodies were looked at in rendered pictures: from four sides, all five faces, half dressed, in all four cloaks, running and swinging, and from the game's camera. Not looked at: every dye with every mix, and any of it at play on a Mac.
 
+*25 December, joined with `main` 0.84.0.* Two things were new for both sides, and both hold:
+
+- **A crowd.** `main` tells of a crowd in a few bytes a head and had no word for gloves, own clothes or a weapon put away. Now it has: one byte more for each person's looks, sent only when they change, and one for one's own row. `tests/picture.gd` compares both kinds of message with half of its people in their own clothes. Thirty others in clothes and armour take 904 draw calls on the screen, against 717 in their painted outfits, and 3% more triangles (`tests/crowd_views.gd -- dressed`). *Counted on Linux. The frame rate on a Mac isn't known.*
+- **Two weapons and a Fighter's ember.** **1** goes from one weapon to the other. With only one it is put away, as before. A weapon that is away comes out when it is asked for by name. A Fighter's ember has its place at the belt, as a Healer's has.
+
+**Linux, Godot 4.7.2, isolated saves, after the join.** 0 failures in about eighty suites, the long ones among them (forge, felling, fishing, teachers, balance, group, hive fights, workshop), and in `life.sh`, `shared.sh` and `online.sh`. `tests/worn.gd` makes 3,663 checks and `tests/picture.gd` about 150,000. The first run of `shared.sh`, on a machine busy with four other suites, lost sight of a player for a moment as they changed bodies. Two runs after it did not.
+
+**These fail on plain `main` 0.84.0 just the same,** compared side by side: `crossings` (in the wild North wood one newcomer in three falls, and it expects two), `west` (3,615, the same lines), `walls`, `relief`, `expedition`, `cost`, and a time limit in `hands` that this machine misses either way. `tests/atlas.gd` had counted Tarn's goods without the new rod. That is put right here.
+
+![Thirty others at the font, each in clothes or armour of their own](art/clothing/crowd.jpg)
+
 ### On the Mac (5 minutes, solo)
 1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first.
-2. In GitHub Desktop switch to `claude/clothing-and-equipment`, pull, let the longer import finish and press **F5**.
+2. In GitHub Desktop switch to `claude/body-cleanup`, pull, let the longer import finish and press **F5**.
 3. **Shift+G**. Then **C** and change shirt, trousers and cloak. Run, turn hard, stop, swing at a rat in a long cloak.
 4. **J** steps through the peoples. Is anybody's neck or collar wrong at your usual distance?
 5. **F3** in the square with a long cloak on. What is the frame rate, beside your painted outfit?
-6. On `claude/body-cleanup`: **C**, and take everything off, a piece at a time. Look at the neck from the front, the side and behind, zoomed right in. Then only trousers, only boots, only the shirt, and a cloak over nothing. Run and swing in each.
+6. **C**, and take everything off, a piece at a time. Look at the neck from the front, the side and behind, zoomed right in. Then only trousers, only boots, only the shirt, and a cloak over nothing. Run and swing in each.
 7. Stand still with nothing in your hands. Do they hang as you wanted?
 
 ## The villagers' dyes

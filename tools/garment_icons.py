@@ -1,4 +1,4 @@
-"""Draw game/icons/own/{sun-tabard,skirt-long,coif,shirt-fine,pin}.svg (0.80). Ours, CC0.
+"""Draw game/icons/own/{sun-tabard,skirt-long,coif,shirt-fine,pin}.svg. Ours, CC0.
 
     python3 tools/garment_icons.py
 

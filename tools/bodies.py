@@ -1,4 +1,4 @@
-"""Shape and pose the CC0 MakeHuman body for The Clearing. NumPy only.
+"""Shape and pose the CC0 MakeHuman body for Thrice Owed. NumPy only.
 
 The character generator (tools/characters.py) calls build() inside Blender.
 It can also run on its own for quick checks:

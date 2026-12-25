@@ -245,6 +245,11 @@ def draw():
         return np.isin(marks,1+np.flatnonzero(ndimage.sum(m,marks,range(1,n+1))>60))
 
     first = area(data["first"])
+    # For the painted map (painted_maps.py): the same land, ways and minutes.
+    Image.fromarray(np.uint8(first)*255).resize((W//2,H//2)).convert("1").save(ROOT/"tools/penobay/walk.png",optimize=True)
+    ways = json.loads((WORK/"routes.json").read_text())
+    (ROOT/"tools/penobay/walk.json").write_text(json.dumps({"version":TILES["version"],"frame":[WEST,SOUTH,EAST,NORTH],"km2":round(data["first"].sum()*STEP*STEP/1e6),
+        "ways":{k:{"minutes":round(walked[k]["minutes"],1),"points":[[round(a) for a in p] for p in v["points"][::12]+v["points"][-1:]]} for k,v in ways.items()}}))
     taught = lasting(area(data["taught"]&~data["first"])&~first)
     shared = lasting(area(data["all"]&~data["taught"])&~first&~taught)
     size = round(data["first"].sum()*STEP*STEP/1e6)
@@ -333,7 +338,7 @@ def annotate(world, data, walked, size, secrets):
 
 def legend(d, size, secrets):
     d.text((76,66),"How far a traveller can go",font=font(54 if secrets else 44,"Serif-Bold"),fill=(255,240,205))
-    d.text((76,128),f"The Clearing {TILES['version']}  ·  overhead view drawn by the game",font=font(24,"Sans"),fill=(210,210,210))
+    d.text((76,128),f"Thrice Owed {TILES['version']}  ·  overhead view drawn by the game",font=font(24,"Sans"),fill=(210,210,210))
     items = [(GOLD,f"Bright, inside gold: open on day one, {size} km²"),(WHITE,"White line: routes walked, no toll"),
              (ORANGE,"Orange line: the short way, by Chum's Toll"),(PURPLE,"Purple: way down to the hive"),
              ((52,58,62),"Dark: water, cliff, or land not built yet")]

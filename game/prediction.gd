@@ -45,7 +45,7 @@ static func pose(p,row):
 	p.flash = row[7]
 	p.exhausted = row[8]
 	if row.size()>=34:
-		Weapons.show(p,"Dagger" if row[33] else "Sword")
+		Weapons.show(p,Weapons.at(row[33]))
 	if row.size()>=21:
 		p.spirit = row[14]
 		p.vitality = row[17]
@@ -55,8 +55,10 @@ static func pose(p,row):
 		p.giving = .24 if row[37]>0 else 0.0
 		p.for_me = row[37]>1
 		p.beats = row[38]
-	if row.size()>=42:
-		p.sheathed = row[41]
+	if row.size()>40:
+		p.ember = row[40]
+	if row.size()>42:
+		p.sheathed = row[42]
 
 # tick is the one on which the server will take this step. planted: aiming a
 # bow or only turning on the spot (archery.gd), away from the cursor.

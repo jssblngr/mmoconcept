@@ -4,6 +4,74 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.84 · The one that got away · 25 December 2026
+
+![A pollock too strong for the line, the ash rod, and Tarn's answer](art/making/fishing_skill.jpg)
+
+- **Some fish are too strong for you.** You will know as soon as you hook one. Your line reddens with every pull, and the big ones break it.
+- **You get better by fishing.** Even a lost fish teaches you a little. Small fish come in quicker as you improve. Ask Tarn how your fishing is going.
+- **Tarn has a better rod for sale.** It holds out a little longer than the one they lend.
+- **Host and players update together.** Travelers are kept. Once 0.84 has saved a traveler, older versions can’t open them.
+
+## 0.83 · A short sword · 25 December 2026
+
+![Linnet in Pebblewick asks a hundred, Petra at Fort Rostock forty](art/weapons/shops.jpg)
+
+- **You can buy a plain short sword.** Linnet has one in the Fighters’ Yard. It has come a long way, and so has its price. Whoever makes the journey to Fort Rostock pays less than half.
+- **Your dagger stays yours.** Press the number of the weapon in your hand again to change to the other one. Neither takes any room in your satchel.
+- **It is for anybody.** It asks for no training.
+
+## 0.82 · Born to it · 25 December 2026
+
+- **Playing alone, your people matter now.** A Knott isn’t a Halfling any more, and you will feel it on the first day. Ask the seven at breakfast what their people are good at.
+- **It fades.** The longer you play, the more you are what you have learned.
+- **Your travelers are exactly who they were.** If you would like to be born to your people as well, or to another, Tarn on the pier knows how. You keep everything.
+- **Shared worlds have it later,** when it has been tried.
+- **Host and players update together.** Travelers are kept. Once 0.82 has saved a traveler, older versions can’t open them.
+
+## After 0.81 · Thrice Owed · 25 December 2026
+
+![The loading screen, and choosing a traveler](art/splash/screens.jpg)
+
+- **The game has its name: Thrice Owed.** It was called The Clearing, mmoconcept and Frog Lord, depending on where you looked. Your travelers are untouched.
+- **New maps, painted to scale.** [The whole Penobay Reach](art/concepts/maps/thrice-owed-reach.jpg), and [how far you can go today](art/travel-map-painted.jpg) with fog over the rest. The map under **M** hasn't changed.
+- **There's a lot more land out there.** [The Reach is one small corner of it](art/concepts/maps/thrice-owed-world.jpg). Nobody has been to the rest yet.
+- **Gawky isn’t alone any more.** The Sun, the Moon and the Earth are behind him while the game loads and when you sign in. He has an eye on two of them at most.
+
+## 0.81 · Where you lean · 25 December 2026
+
+![The new page of the ledger, for a newcomer and for a Fighter](art/classes/lean.jpg)
+
+- **Your ledger has a second page.** Press L, then "Where you lean". It shows which way your training is taking you, and where else you could go.
+- **It begins almost empty.** People can tell you what they are, if you ask them.
+- **Beside each lesson stands a small triangle.** The dot is the lesson and the ring is you.
+- **It is for looking at.** It changes nothing about how you fight, mend or learn.
+- **Only when you play alone, for now.** Online everything is as it was.
+- **Host and players update together.** Travelers are untouched.
+
+## 0.80 · Something from the fire · 25 December 2026
+
+![A cold coal, three small embers and a Healer’s](art/lighthouse/embers-dim.jpg)
+
+- **Fighters can carry an ember now,** and stay Fighters. Ask Sella. She will be surprised.
+- **It is small at first.** How bright an ember burns shows what somebody has learned, and you can see it in their hand: amber for a small one, gold and white for a Healer’s.
+- **Mab has something for everybody.** Sit down by the halfway fire on the East Road. She won’t call it lessons.
+- **It is for your friends more than for you.** You can close a wound, and then you wait. A group still wants a Healer.
+- **Healers mend exactly as before.** They may sit with Mab as well, if they’d like to be more use with a sword.
+- **Host and players update together.** Travelers are kept. Once 0.80 has saved a traveler, older versions can’t open them.
+
+## 0.79 · Crowds · 25 December 2026
+
+![Sixty others round the font, for show](art/online/crowd60.jpg)
+
+- **Many more of us fit in one world.** The server keeps its full pace with more than twice as many people as before.
+- **Your own game has less to do in a crowd.** It no longer stops for a moment when many arrive at once. The nearest dozen look as they always did. Others move a little more simply.
+- **Nothing else has changed.** You walk, fight and heal as you did yesterday.
+- **Hosts:** above 100 players the server uses [more than one port](host-guide.md#more-than-100-people). Below that there is nothing to do.
+- **Host and players update together.** Travelers are untouched.
+
+There is no 0.78.
+
 ## 0.77 · Teeth · 25 December 2026
 
 ![New creatures of the woods, the fields and the ponds](art/danger/kinds.jpg)

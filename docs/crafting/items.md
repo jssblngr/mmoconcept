@@ -169,7 +169,7 @@ In minutes of work by others. [The aim](trade.md#a-first-budget) was ten at most
 
 | | Has | Wants next |
 | --- | --- | --- |
-| **First evening** | The dagger, a torch, a satchel of 8 | The short sword off the rack |
+| **First evening** | The dagger, a torch, a satchel of 8 | The short sword, when there are glints enough |
 | **First week** | A sword, a borrowed bow or rod, bandages | A canvas pack |
 | **First month** | A longsword or a stave with somebody's name on it, a lantern | Something of their own style: spear, bow, dirk |
 | **First half-year** | Both weapon places filled, a first ring or necklace, a craft at Hand | The other one. The amber, for a Paladin |
@@ -185,7 +185,7 @@ Nothing on this list replaces what came before. The dagger is still at the hip o
 - **Two weapons ready,** at the hip and on the back. A third in the satchel needs a quiet moment.
 - **One sea chest in one place,** moved by coach. No storage in every town.
 - **Rare parts can be sold,** and so can what is made from them.
-- **The hook ring** adds 1% to fishing skill, once there is such a thing.
+- **The hook ring** adds 1% to [fishing skill](fishing.md#skill-and-a-better-rod), which exists since 0.84. The ring isn’t built.
 - **Fort Rostock gets [an auction house](trade.md#the-auction-house)** at some point. That's a session of its own.
 
 Everything else on these pages is still a proposal: every number, name, recipe and habit.

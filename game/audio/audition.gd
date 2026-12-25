@@ -29,7 +29,7 @@ func _ready():
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(column)
 	var title := Label.new()
-	title.text = "The Clearing · listening room   (%d sounds)" % sounds.size()
+	title.text = "Thrice Owed · listening room   (%d sounds)" % sounds.size()
 	title.add_theme_font_size_override("font_size",22)
 	column.add_child(title)
 	var stop := Button.new()

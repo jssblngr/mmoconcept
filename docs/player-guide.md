@@ -1,5 +1,5 @@
-The Clearing: joining a friend's world
-======================================
+Thrice Owed: joining a friend's world
+=====================================
 
 This is a small private playtest. You need the download your host sent you, an invitation code and about five minutes. You do not need Godot, a VPN or any other software.
 
@@ -8,16 +8,16 @@ This is a small private playtest. You need the download your host sent you, an i
 
 Windows: right-click the ZIP and choose Extract All, then open the new folder. Do not run the game from inside the ZIP.
 
-Mac: double-click the ZIP. Keep The Clearing.app and connect.cfg together in the same folder.
+Mac: double-click the ZIP. Keep Thrice Owed.app and connect.cfg together in the same folder.
 
 2. Open it the first time
 -------------------------
 
 This build is not signed by Microsoft or Apple yet, so your computer will be cautious once. Only continue if the file came directly from your host.
 
-Windows: open The Clearing.exe. If you see "Windows protected your PC", choose More info, then Run anyway.
+Windows: open Thrice Owed.exe. If you see "Windows protected your PC", choose More info, then Run anyway.
 
-Mac: open The Clearing.app. If macOS says it cannot verify the app, choose Done. Open System Settings, go to Privacy & Security, scroll down and choose Open Anyway next to The Clearing. Confirm with your password.
+Mac: open Thrice Owed.app. If macOS says it cannot verify the app, choose Done. Open System Settings, go to Privacy & Security, scroll down and choose Open Anyway next to Thrice Owed. Confirm with your password.
 
 3. Create your account
 ----------------------
@@ -40,7 +40,7 @@ Your first steps
 You wake aboard a ship, in a hooded cloak. Nobody can tell who you are yet. Click to walk toward the pointer, further out to go faster, and click again to stop. Press E, or click, to talk to people and use things. The line at the top of the screen says what is next.
 
 1. Freshen up in the men's or the women's washroom. That makes you a man or a woman.
-2. In the mess, talk to one of the people you would like to be, and tell them so.
+2. In the mess, talk to one of the people you would like to be. Ask what their people are good at, then tell them you’re one of theirs.
 3. See the barber. She takes your hood down and turns you to the mirror.
 4. See the captain on deck. She has a small job for you in the hold.
 5. Sleep in your bunk until you land.
@@ -49,7 +49,11 @@ The mirror has two pages. On the first you choose a hairstyle and its colour, a 
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 
-If you were ashore before 0.60, your traveler has the first of the new faces. Alone, press N to sail in again and choose. Online, ask your host to put you back aboard.
+If you were ashore before 0.60, your traveler has the first of the new faces. Alone, press N to sail in again and choose; whoever comes ashore that way is born to their people. Online, ask your host to put you back aboard.
+
+**Who your people are matters a little.** Playing alone it does since 0.82, and in shared worlds it will. A Knott can take more than a Halfling, and a Halfling is harder to hit. It shows most on the first days. The longer you play, the more you are what you have learned. The seven at breakfast tell you what their people are good at, and what they aren’t. Choose the one you like: there is no wrong one, and in good company nobody is a burden.
+
+If your traveler was here before that, nothing about them changes. If you would like to be born to your people as well, or to another, ask Tarn at the pier whether you could sail with the Marigold again. You keep everything you have and know. She does it once.
 
 Playing together
 ----------------
@@ -115,6 +119,7 @@ The same pages open from the buttons at the lower right. Only one is open at a t
 The six places at the bottom of the screen are on the keys 1 to 6. Press one for what you want in your hand, and again to put it away. Whatever is in the way goes away by itself.
 
 - **Which hand.** The sword is always in the right, a Healer's ember in the left, and a bow takes both. A torch goes in the left, or in the right if an ember has the left. Your sword is put away then. Shift and the number put it in the other hand.
+- **Your other weapon.** Once you have two, press the number of the one in your hand again. It takes a moment.
 - **What you hold is lit,** with an L or an R for the hand.
 - **To change it,** press A. Drag something to the bar, or point at it and press a number. Drag it off to clear a place. The two small torches, L and R, are for one hand only.
 - **In a conversation** the numbers choose an answer, and the bar is away.
@@ -232,6 +237,16 @@ If you go to ground, your ember goes dark, and mends nobody until it is lit agai
 
 Healers from before have an ember where their stone was, and everything else they had. If you were half way through the trial at Moonpool, ask Sella: nothing you did there is lost.
 
+### An ember for a Fighter
+
+A Fighter can carry an ember too, and stays a Fighter. Ask Sella for one. It wakes and is lit in the same way as a Healer’s.
+
+At first there is hardly any warmth in it. Go and sit with Mab, by the halfway fire on the East Road, if you want it to grow. The more of what you know is healing, the brighter it burns. You can see it in anybody’s hand: a small one is amber, a full one gold and white.
+
+With a small ember you can close a wound for a friend, slowly, and then you have to wait: a Fighter’s Spirit comes back at its own pace, whatever you learn. If it burns brightly enough you can lift somebody from a light fall. It does little for your own wounds. It is for the others, and it doesn’t take the place of a Healer.
+
+If you go to ground it goes dark, like a Healer’s, and is lit again in the same ways.
+
 ### Mending, and what to do when Spirit runs out
 
 Press into a hurt friend to mend them. It costs Spirit, and a little of your own Health. **5** on [your bar](#your-bar) mends you, quickly and for little Spirit. In the beginning you can hunt easy creatures by yourself that way. The more you learn of healing, the more you will want a Fighter beside you: alone, your blows glance off strong creatures. A new Healer mends slowly and has to wait between patients, so see Ena first: with her lessons Spirit comes back sooner and sooner. Tovin’s make your hands quicker.
@@ -246,6 +261,8 @@ Your friend hears the heartbeat too, softly. If it is you who hears it, somebody
 
 Find Bram in the training yard southeast of the font. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from its button at the lower right. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When a set runs out, new earnings go to waste until you start another set. Saved practice that did not fit stays available. A mastered set has taught you all it can. You can switch to materials you already carry or return to the named teacher for more.
 
+Playing alone, the ledger has a second page, **Where you lean**. It shows which way your training is taking you. It is for looking at and changes nothing. Ask people what they are, and what they tell you appears there.
+
 Bram also lends a heavy hilt. A hit with nearly full Balance lands a double blow. Every swing costs more Balance, even a miss. Return the fitting to Bram for your usual grip. Your clothes are up to you.
 
 Carry up to five sets. Switching preserves your unfinished work. To make room, choose **Remove** and confirm. You keep completed lessons and lose only the unfinished part of the current lesson.
@@ -256,11 +273,12 @@ Carry up to five sets. Switching preserves your unfinished work. To make room, c
 | Kest | Fighters | Poise for maximum Balance, Footwork for Balance recovery and Dodge |
 | Orla | Fighters | Aim, Force, Endurance for Health and Vanguard for all six skills after completing Fitness |
 | Ena | Travellers and Healers | Endurance for Health. For Healers also Kindling, the first lesson to take: Spirit that comes back sooner, and kinder hands |
+| Mab | Everyone | By the halfway fire: Keeping watch, some of what a sword is for, and Tending, some of what an ember is for |
 | Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 
 Fighters train in the yard, east of the font and just past Varn in his red plaid. Ena and Tovin teach Healers by the green. Talk to Varn now and then: he notices how far you’ve come. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
 
-These five are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on.
+These six are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on.
 
 The game never shows numbers for your training. Ask a teacher **How am I doing?** and they will tell you in their own words. They also say when you need fresh materials, and when they have nothing more for you for now.
 
@@ -271,7 +289,7 @@ Fishing and making
 
 Some things are done with your hands. Walk up and press **E** to begin. The words above your buttons always say what **E** will do. **Esc** stops, and so does clicking to walk away.
 
-- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours.
+- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours. Some fish are too strong for you at first: your line reddens at every pull, and the bigger ones break it. You get better by fishing, and even a lost fish teaches you a little. Ask Tarn how your fishing is going. They also sell a better rod.
 - **Felling a tree** in the meadow behind the tavern. **E** at a tree, and **E** at the log when it is down.
 - **The forge** in the Fighters’ yard. Point at the bar and warm it until it is yellow, press **E** to lift it out, and strike where it stands above the chalk line. When it goes cold, **E** puts it back in the fire. The smith says when it is ready to quench. For now it is only for learning: you take nothing away.
 

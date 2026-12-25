@@ -149,7 +149,8 @@ func run():
 		check(m.point==Places.OPEN and p.facing==Vector2.LEFT,"exact position and facing")
 		check(p.health==39.25 and p.balance==18.5 and is_equal_approx(p.cooldown,.65),"no free recovery")
 		check(book.glints>=2 and book.paid and book.worn.Mantle=="fern" and not book.bag.has("ember"),"trade and equipment survive")
-		check(book.visits.size()==7 and book.focus=="Poise" and absf(p.vitality-102.98)<.01,"discovery and lessons")
+		# Not counting that they have heard about the Marigold (0.82, services.gd hail).
+		check(book.visits.filter(func(id): return id!="hailed").size()==7 and book.focus=="Poise" and absf(p.vitality-102.98)<.01,"discovery and lessons")
 		p.health = 0
 		scene._physics_process(DT)
 	elif phase=="fallen":

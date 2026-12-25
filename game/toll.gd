@@ -45,6 +45,13 @@ static func pay(book,id: String) -> bool:
 	book.apply_training()
 	return true
 
+# Whether any keeper could have something to say to somebody here.
+static func close(map,p: Vector2) -> bool:
+	for gate in map.gates:
+		if p.distance_squared_to(gate.at)<NEAR*NEAR:
+			return true
+	return false
+
 # After each step: the keeper speaks to whoever walks up, and a toll is used
 # up once its traveller is well across. True when the traveller's own record
 # changed. book.hailed is never saved or sent.

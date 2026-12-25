@@ -89,6 +89,8 @@ class Roster:
 	# tests want every creature at its marker and as its numbers say.
 	var lived := false
 	var eyes := []            # where the travellers were at the last waking
+	var by_squares := {}      # who is up, by squares, and as of when (look_round)
+	var listed := -1.0
 	# The hour of the day, and seconds since this world began.
 	var hour := 14.0
 	var clock := 0.0
@@ -108,6 +110,9 @@ class Creature:
 			if bedded and not touched:
 				touched = true
 				stirred.append(place)
+	# Server only: what everybody was last told of it, and for how many rounds
+	# that has stood (picture.gd due).
+	var told := [null,0]
 	# Its place in the roster, whether it lies in a bed there, and whether
 	# somebody has moved or hurt it since it lay down.
 	var place := -1
@@ -250,6 +255,30 @@ class Creature:
 		den = start
 		point = home
 		reset_patrol()
+
+	# How far off the furthest is that it could ever mind (content.gd NOTICING).
+	func horizon() -> float:
+		if _horizon_of!=definition:
+			_horizon_of = definition
+			_horizon = 1.0
+			for key in Content.NOTICING:
+				_horizon = maxf(_horizon,definition.get(key,0.0)+1.0)
+		return _horizon
+	var _horizon := 0.0
+	var _horizon_of
+
+	# A moment passes.
+	func wear(dt: float):
+		just_spawned = false
+		flash = maxf(0,flash-dt)
+		lunge = maxf(0,lunge-dt)
+		fright = maxf(0,fright-dt)
+		clock += dt
+		looks -= dt
+
+	# Nothing on its mind: after nobody, hunted by nobody, and not on its way home.
+	func at_ease() -> bool:
+		return not alert and quarry=="" and chaser<0 and quarry_place<0 and not returning and not restless and fright<=0 and lunge<=0 and flash<=0
 
 	func forget_fight():
 		contributors.clear()
@@ -572,7 +601,7 @@ func disturb(s: Creature):
 # Wake everyone within reach of these points, let the rest lie down where
 # they are, and return those who are up, in roster order. The dead stay up
 # until they are back, and so does anyone with business to finish.
-func waken(points: Array) -> Array[Creature]:
+func waken(points: Array,warm := {}) -> Array[Creature]:
 	var changed := false
 	roster.eyes = points
 	for i in roster.stirred:
@@ -580,7 +609,16 @@ func waken(points: Array) -> Array[Creature]:
 			get_up(actors[i])
 			changed = true
 	roster.stirred.clear()
-	var warm := {}
+	if warm:
+		var quiet := true
+		for key in warm:
+			if roster.beds.has(key):
+				quiet = false
+				break
+		if quiet:
+			points = []
+		else:
+			warm = {}
 	for p: Vector2 in points:
 		var cell := Vector2i((p/SLEEP).floor())
 		for x in range(-1,2):
@@ -803,6 +841,7 @@ func place_creature(s: Creature):
 	s.swept = false
 	s.fright = 0
 	s.point = s.den
+	roster.listed = -1.0       # it is suddenly somewhere else (look_round)
 	s.health = s.definition.health
 	s.alert = false
 	s.cooldown = s.definition.get("wake_delay",0.0)
@@ -973,12 +1012,7 @@ static func sleeps(s: Creature,nearest: float) -> bool:
 	return nearest>SLEEP and not s.alert and not s.returning
 
 func advance_creature(s: Creature, dt: float):
-	s.just_spawned = false
-	s.flash = maxf(0,s.flash-dt)
-	s.lunge = maxf(0,s.lunge-dt)
-	s.fright = maxf(0,s.fright-dt)
-	s.clock += dt
-	s.looks -= dt
+	s.wear(dt)
 	if s.looks<=0:
 		s.looks = JOSTLE*(.7+.6*fposmod(s.id*.6180339,1.0))
 		look_round(s)
@@ -994,9 +1028,31 @@ func advance_creature(s: Creature, dt: float):
 # Whom it could bump into before it next looks.
 func look_round(s: Creature):
 	s.near.clear()
-	for m in roster.list:
-		if m!=s and m.health>0 and m.point.distance_squared_to(s.point)<ELBOWS*ELBOWS:
-			s.near.append(m.place)
+	if roster.list.size()<60:
+		for m in roster.list:
+			if m!=s and m.health>0 and m.point.distance_squared_to(s.point)<ELBOWS*ELBOWS:
+				s.near.append(m.place)
+		return
+	# Among many, only those in the squares round about. Two metres to spare, for
+	# they were listed when this second began and have moved since.
+	const WIDE := ELBOWS+4.0
+	if roster.listed!=roster.clock:
+		roster.listed = roster.clock
+		roster.by_squares.clear()
+		for m in roster.list:
+			var square := Vector2i((m.point/WIDE).floor())
+			var there = roster.by_squares.get(square)
+			if there==null:
+				roster.by_squares[square] = [m]
+			else:
+				there.append(m)
+	var middle := Vector2i((s.point/WIDE).floor())
+	for x in range(middle.x-1,middle.x+2):
+		for y in range(middle.y-1,middle.y+2):
+			for m in roster.by_squares.get(Vector2i(x,y),[]):
+				if m!=s and m.health>0 and m.point.distance_squared_to(s.point)<ELBOWS*ELBOWS:
+					s.near.append(m.place)
+	s.near.sort()
 
 # Forage in short dashes; run from a traveller who comes near; turn on one
 # who has it cornered. Foraging never consumes combat rolls.
@@ -1436,12 +1492,8 @@ func minded(s: Creature):
 func prepare(heading: Vector2,active: bool,dt: float) -> Vector2:
 	_move(heading,active,dt)
 	care.advance(player,dt)
-	player.flash = maxf(0,player.flash-dt)
 	message_time -= dt
-	player.cooldown = maxf(0,player.cooldown-dt)
-	player.drawing = maxf(0,player.drawing-dt)
-	player.due = maxf(0,player.due-dt)
-	player.balance = minf(player.capacity,player.balance+player.recovery*dt)
+	player.steady(dt)
 	return orient(heading,active)
 
 # Prediction and the server turn from the same intent, even at a solid body.
@@ -1568,6 +1620,9 @@ func blow(target: Creature,opening: bool,who: String,tick: int):
 		target.quarry = who
 	if roll<miss_chance(target,true,tick):
 		log_event("Your blow glances off the %s." % target.definition.name)
+	elif player.feeble>0 and rng.randf()<player.feeble:
+		# It landed, but there was nothing behind it (0.82, training.gd birth).
+		log_event(Training.PEOPLES.hardly)
 	else:
 		if who:
 			target.contributors[who] = tick

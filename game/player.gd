@@ -17,6 +17,7 @@ var lag := 0.0            # seconds before a heavy blow gets there, and is decid
 var better_on := {}       # what it does more to
 var heavy := false        # whether their blows are heavy ones, whatever makes them so
 var hilt := false         # Bram's heavy one: the opening blow counts double
+var ready := .6           # seconds to take it in hand
 var drawing := 0.0        # seconds until what was just taken in hand can strike
 var raised                # the creature that a blow is on its way down to
 var due := 0.0            # and how long until it is there
@@ -41,6 +42,7 @@ var vitality := MAX_HEALTH
 var miss := MISS_CHANCE
 var dodge := 0.0
 var bonus_hit := 0.0
+var feeble := 0.0         # the part of the blows that land and do nothing, by birth
 var quick := 0.0          # how much sooner than anyone they draw a bow (archery.gd)
 var regen := 0.0
 var spirit_max := 100.0
@@ -50,9 +52,14 @@ var cold := false         # Spirit hardly comes back (moonlight.gd)
 var ally_rate: float = Training.MENDING.first
 var ally_cost: float = Training.MENDING.spends/Training.MENDING.first
 var self_speed := 1.0
+var self_rate: float = Training.MENDING.own         # their own Health a second, before self_speed
+var self_cost: float = Training.MENDING.own_spends  # and the Spirit for each
 var spirit := 100.0
 var mending := 0.0
 var quiet := 0.0
+# How bright their ember burns, 0 to 1 (training.gd bright). A dim one mends that
+# much slower, and gives as much less for the same Spirit.
+var ember := 1.0
 # Giving of oneself (care.gd): how long it still shows, as with mending, and
 # how many heartbeats it has taken, which others are told so that they hear
 # the same ones.
@@ -85,6 +92,25 @@ var fury := 0.0           # extra chance of a double blow when badly hurt
 var fury_below := 0.35
 var lore := {}            # creature kind -> [evasion, extra double-blow chance]
 var raise_depth := 14.0   # the deepest fall this Healer can raise alone
+
+# A moment passes: what fades, fades, and what comes back, comes back. chilled:
+# how fast Spirit returns to somebody whom the Moon has made cold (care.gd).
+func rest(dt: float,chilled: float):
+	mending = maxf(0,mending-dt)
+	giving = maxf(0,giving-dt)
+	quiet = maxf(0,quiet-dt)
+	if health>0 and regen>0:
+		health = minf(vitality,health+regen*dt)
+	if health>0 and quiet<=0:
+		spirit = minf(spirit_max,spirit+(minf(spirit_rate,chilled) if cold else spirit_rate)*dt)
+
+# And the breath and the arm (encounter.gd prepare).
+func steady(dt: float):
+	flash = maxf(0,flash-dt)
+	cooldown = maxf(0,cooldown-dt)
+	drawing = maxf(0,drawing-dt)
+	due = maxf(0,due-dt)
+	balance = minf(capacity,balance+recovery*dt)
 
 # Long enough to bridge consecutive snapshots and fade on release.
 func glow():

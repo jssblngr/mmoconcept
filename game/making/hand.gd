@@ -16,6 +16,7 @@ var book                     # wardrobe.gd, to look at (visits, profession). Nev
 var delay := 0.0             # their connection there and back in seconds, .25 at most
 var here := true             # connected
 var level := 0               # the storey they are on
+var close := true            # a work is within their sight, or not far beyond it
 var fight                    # encounter.gd
 
 var work                     # the work they are at, or null
@@ -26,6 +27,7 @@ var tow := Vector2.ZERO      # metres a second something drags them (east, north
 var lines := []
 var goods := []
 var news := []
+var taught := []             # [craft, points]
 var presses := 0
 var rested := false          # has stood still since they began
 var finished := false        # the work is through with them
@@ -37,6 +39,11 @@ func say(line: String):
 func give(id: String,count:=1):
 	for i in count:
 		goods.append(id)
+
+# What this has taught them of a craft (wardrobe.gd crafts).
+func learn(craft: String,points: int):
+	if points>0:
+		taught.append([craft,points])
 
 # Something the whole village will talk about. The kind and its words are
 # listed under news in this activity's block of making.json.

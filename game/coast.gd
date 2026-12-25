@@ -368,6 +368,7 @@ func _ready():
 			book.voyage = {}
 		elif book.fresh:
 			book.voyage = Wardrobe.embark()
+		Services.hail(book,births())
 		# Who they became on the way over (0.58).
 		for figure in [hero,panel.actor]:
 			figure.set_body(book.body)
@@ -461,7 +462,7 @@ func land_as(body: String,guise: Array):
 	if net:
 		net.land(body,guise)
 		return
-	if not book.land(body,guise):
+	if not book.land(body,guise,births()):
 		return
 	disembark()
 	motion.storey = 0
@@ -504,7 +505,7 @@ func mend_self():
 		fight.care.self_care(book,enabled)
 
 func toggle_stone():
-	if book.profession!="Healer" or fight.player.health<=0:
+	if not book.has_ember() or fight.player.health<=0:
 		return
 	free_hands()
 	if net:
@@ -524,6 +525,7 @@ func draw_blade(out: bool):
 		refresh()
 		fight.log_event(book.blade_line())
 		persist()
+
 # The light somebody can call up themselves (moonlight.gd), once they have it.
 func toggle_light():
 	if fight.player.health<=0 or not book.own_light():
@@ -583,7 +585,18 @@ func toggle_bow():
 		fight.log_event(book.bow_line())
 		persist()
 
-# Development, solo only, until there is a way to come by them: the weapons in
+# Another of their own weapons in hand (0.83). The server decides online.
+func take_arm(id: String):
+	if voyage or fight.player.health<=0 or stage.at_it:
+		return
+	if net:
+		net.send("arm","",id)
+	elif book.draw(id):
+		refresh()
+		fight.log_event(book.Weapons.of(id).taken)
+		persist()
+
+# Development, solo only, until there is a way to come by them all: the weapons in
 # turn, as somebody holds them who has the training for it. With other, the one in
 # hand as they would hold it themselves, and back. It lasts until they leave.
 func try_weapon(other: bool):
@@ -840,6 +853,7 @@ func _unhandled_input(event):
 					net.send("body","",next)
 				else:
 					play_as(next)
+					try_birth(next)
 			KEY_B: fight.log_event(bearing())
 			KEY_F10:
 				if event.shift_pressed:
@@ -1383,7 +1397,10 @@ func moonlit(p: Vector2,storey:=0) -> bool:
 # coal is out as well, as warm as it is by now.
 func hold_out(anyhow:=false):
 	var coal: bool = book.coal_title()!="" and in_the_hall(motion.point,motion.storey)
-	hero.warm_ember(book.ember() if book.profession=="Healer" else coal_heat(motion.point))
+	if book.has_ember() and not (book.dark and book.profession=="Fighter"):
+		hero.warm_ember(float(not book.dark),1.0 if book.dark else book.ember())
+	else:
+		hero.warm_ember(coal_heat(motion.point))
 	if anyhow or hero.holding_stone()!=(book.stone or coal):
 		hero.show_stone(book.stone or coal)
 
@@ -1638,7 +1655,7 @@ func present(travel: Vector2, dt: float):
 	hint.visible = (age < 12 or (book.profession=="Traveller" and age<25)) and not following and not panel.visible and not talk.visible and not system.visible and fight.player.health>0
 	hint.text = "Click to steer or coast    ·    Press toward a foe to swing    ·    Watch your Balance"
 	if hud.healer:
-		hint.text = book.quest_hint() if book.dark else "Press toward a hurt companion   ·   The Spirit notch marks a light rescue" if book.stone else "Hold your ember to offer care"
+		hint.text = book.quest_hint() if book.dark else "Press toward a hurt companion"+("   ·   The Spirit notch marks a light rescue" if fight.player.raise_depth>0 else "") if book.stone else "Hold your ember to offer care"
 	if action.visible or (net and (net.lobby.input.visible or net.lobby.expanded or net.lobby.linger>0)):
 		hint.hide()
 	if book.profession=="Traveller":
@@ -1835,6 +1852,16 @@ func play_as(body: String):
 	panel.refresh(book)
 	if dev_bodies():
 		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
+
+# Somebody born to their people fights as one of those, until they learn a lesson or
+# come back another day (0.82). Who they are in their save stays as it is.
+func try_birth(body: String):
+	if Wardrobe.Training.BORN in book.visits and Wardrobe.chosen(body):
+		var own: String = book.body
+		book.body = body
+		book.apply_training()
+		book.body = own
+		fight.player.health = fight.player.vitality
 
 # Who you are is settled aboard ship. Only solo play and a development server
 # let F7 change it.
@@ -2278,7 +2305,8 @@ func recover(dt: float):
 func update_actions(dt: float):
 	placing = maxf(0,placing-dt)
 	reaching = maxf(0,reaching-dt)
-	hud.healer = book.profession=="Healer"
+	hud.healer = book.has_ember()
+	hud.raises = fight.player.ember>=fight.care.EMBER.raises_from
 	hud.lender = book.own_light()
 	info.position.y = 146 if hud.healer or hud.lender else 112
 	for b in bundles.duplicate():
@@ -2328,7 +2356,7 @@ func down_here() -> String:
 	var man: Dictionary = Residents.PEOPLE[Coach.ID]
 	if not man.fallen or motion.storey!=0 or motion.point.distance_to(man.place)>4.0:
 		return ""
-	return "Press into Barrow to raise him" if hud.healer else "Barrow is down. A Healer could raise him."
+	return "Press into Barrow to raise him" if hud.healer and hud.raises else "Barrow is down. A Healer could raise him."
 
 func threatened() -> bool:
 	return motion.storey==0 and fight.roster.list.any(func(s): return s.health>0 and s.alert and s.definition.bites and motion.point.distance_to(s.point)<(8 if net else 40))
@@ -2350,7 +2378,13 @@ func converse(id: String):
 func context() -> Dictionary:
 	# The solo helper (F10) counts as company.
 	var near := 1 if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<=World.COMPANY else 0
-	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {}}
+	return {"company":near,"hour":clock.hour,"moon":clock.moon,"health":fight.player.health/fight.player.vitality,"day":today(),"glass":glass.outlook(),"coach":coach.report() if coach else {},"births":births(),
+		# The chart in the ledger (lean.gd) is on trial, and only here.
+		"chart":net==null}
+
+# Whether whoever lands here is born to their people (0.82, peoples.json).
+func births() -> bool:
+	return not net or Wardrobe.Training.ABROAD
 
 # The day of the world. Online the day comes with the weather and the hour with
 # every snapshot, so round midnight the hour decides (star_signs.gd moment).
@@ -2384,6 +2418,12 @@ func respond(key: String):
 		net.send("answer",id,key)
 		return
 	var result := Services.answer(book,id,key,safe(),context())
+	if result.erase("sails"):
+		# One more crossing: aboard, in port, with everything they have.
+		if book.sail_again():
+			persist()
+			sail(book.voyage)
+		return
 	if result.erase("turn"):
 		glass.ask("you")
 	if result.has("sits"):

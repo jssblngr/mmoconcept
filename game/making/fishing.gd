@@ -8,7 +8,8 @@ extends "res://making/work.gd"
 
 const Fish = preload("res://making/fishing_fish.gd")
 const Sea = preload("res://sea.gd")
-const ROD := "rod"           # Tarn's mark on a traveller who has borrowed one (services.gd)
+const Angling = preload("res://angling.gd")
+const ROD := Angling.LOAN    # Tarn's mark on a traveller who has borrowed one (services.gd)
 const ROOM := 6              # rods at one water
 const NOTHING := 7           # no kind to be seen
 
@@ -20,7 +21,7 @@ const FIGHT := 3
 const HOLDING := 4           # the fish is out, for everyone to see
 
 # What the angler is told in a few words while they fish (mine).
-enum {QUIET,BITE,ON,LEFT,RIGHT,GOOD,MISSED,THIEF}
+enum {QUIET,BITE,ON,LEFT,RIGHT,GOOD,MISSED,THIEF,STRONG,HEAVY,FRAYS}
 const WORDS := {
 	QUIET:"",
 	BITE:"Bite!",
@@ -30,11 +31,15 @@ const WORDS := {
 	GOOD:"Good!",
 	MISSED:"Missed it. The line’s fraying",
 	THIEF:"Something enormous wants your fish",
+	STRONG:"It’s a strong one. Follow the arrows",
+	HEAVY:"It’s heavier than anything you’ve held",
+	FRAYS:"Good! But the line’s going",
 }
 
 const HOLD := .12            # seconds on the right side that make an answer
 const LEAN := .3             # how far aside the cursor has to be
 const SWING := 2.0           # metres it darts to either side
+const TELLS := .25           # wear at a pull from which they are told that a fish is strong
 
 class Line:
 	var hand
@@ -61,7 +66,10 @@ class Line:
 	var held := 0.0          # seconds they have answered it
 	var done := 0            # pulls answered
 	var needs := 1           # and how many bring it in
-	var missed := 0
+	var strain := 0.0        # what the line has taken: 1 for a missed pull, and wear for one answered
+	var wear := 0.0          # more than nothing when the fish is above them (angling.gd)
+	var limit := 3.0         # and what it can take
+	var beyond := false      # nobody as good as they are could hold this one with this rod
 
 var lines := {}              # hand -> Line
 var shoal := []              # every fish of this water, here or not
@@ -138,7 +146,7 @@ func offer(_hand) -> String:
 	return "Fish here"
 
 func refuses(hand) -> String:
-	if ROD not in hand.book.visits:
+	if not Angling.has_rod(hand.book):
 		return "You need a rod. Ask Tarn: the West Pier by day, the tavern after seven."
 	return "There’s no room for another line here." if hands.size()>=ROOM else ""
 
@@ -328,11 +336,15 @@ func hooked(line: Line,fish):
 	while line.to.distance_to(line.hand.point)>2.2 and water(line.to+toward*.5):
 		line.to += toward*.5
 	line.done = 0
-	line.missed = 0
-	line.needs = int(fish.spec.pulls)
-	line.time = 1.1
+	line.strain = 0
+	var odds := Angling.fight(fish.spec,Angling.skill_of(line.hand.book,tuning),Angling.spare(Angling.rod(line.hand.book)),tuning)
+	line.needs = odds.needs
+	line.wear = odds.wear
+	line.limit = odds.limit
+	line.beyond = odds.beyond
+	line.time = 1.8 if line.beyond else 1.1
 	line.last = 1 if rng.randf()<.5 else -1
-	line.word = ON
+	line.word = HEAVY if line.beyond else STRONG if line.wear>=TELLS else ON
 
 func lose(line: Line,said: String):
 	line.hand.say(said)
@@ -365,18 +377,20 @@ func fight(line: Line,dt: float):
 		line.held = line.held+dt if answer(hand.heading)==line.side else 0.0
 		if line.held>=HOLD:
 			line.done += 1
-			line.word = GOOD
+			line.word = GOOD if line.wear<TELLS else FRAYS
 			lull(line)
 			if line.done>=line.needs:
 				land(line)
 				return
+			line.strain += line.wear
 		elif line.time<=0:
-			line.missed += 1
+			line.strain += 1
 			line.word = MISSED
 			lull(line)
-			if line.missed>=int(fish.spec.misses):
-				lose(line,"The line parts. The %s is gone." % fish.spec.title if fish.kind!="old" else "The line parts. It was never going to be easy.")
-				return
+		if line.strain>=line.limit-.0001:
+			lose(line,parted(line))
+			teach(hand,fish.spec,tuning.skill.lost*line.done/line.needs)
+			return
 	# Nearer with every pull answered, and off to one side while it pulls.
 	var goal: Vector2 = line.from.lerp(line.to,float(line.done)/line.needs)
 	var aside := 0.0
@@ -386,6 +400,28 @@ func fight(line: Line,dt: float):
 	line.spot = line.spot.lerp(goal,1-exp(-dt*(5.0 if line.side else 2.5)))
 	fish.spot = line.spot
 	fish.face(Vector2(line.side,0) if line.side else line.spot-hand.point,9*dt)
+
+# Why it is gone, in words.
+func parted(line: Line) -> String:
+	var spec: Dictionary = line.fish.spec
+	if line.fish.kind=="old":
+		return "The line parts. It was never going to be easy."
+	if line.beyond:
+		var better := Angling.fight(spec,Angling.skill_of(line.hand.book,tuning),Angling.best_spare(),tuning)
+		return "The line parts. That was %s, and too strong for you yet.%s" % [named(line.fish),"" if better.beyond else " A better rod might have held it."]
+	if line.needs-line.done==1:
+		return "The line parts. One more pull and the %s was yours." % spec.title
+	return "The line parts. The %s is gone." % spec.title
+
+# What a fish has to teach, or this much of it.
+func teach(hand,spec: Dictionary,share:=1.0):
+	var before: int = hand.book.craft(Angling.CRAFT)
+	var points := roundi(Angling.lesson(spec,Angling.skill(before,tuning),tuning)*share)
+	if points<=0:
+		return
+	hand.learn(Angling.CRAFT,points)
+	for said in Angling.news(Angling.skill(before,tuning),Angling.skill(before+points,tuning),Angling.spare(Angling.rod(hand.book)),tuning):
+		hand.say(said)
 
 func lull(line: Line):
 	line.side = 0
@@ -405,7 +441,11 @@ func land(line: Line):
 		hand.say(fish.spec.lands)
 		hand.tell("landed",{"who":hand.who,"fish":fish.spec.title})
 	else:
-		hand.say(("An %s. %s" if fish.kind=="eel" else "A %s. %s") % [fish.spec.title,weight(fish)])
+		hand.say("%s. %s" % [named(fish).left(1).to_upper()+named(fish).substr(1),weight(fish)])
+	teach(hand,fish.spec)
+
+static func named(fish) -> String:
+	return ("an " if fish.spec.title.left(1) in ["a","e","i","o","u"] else "a ")+fish.spec.title
 
 static func weight(fish) -> String:
 	if fish.pounds<1:
@@ -577,7 +617,7 @@ func shown() -> Array:
 			"angle":turn_bits(fish.way,64) if on else 0,"size":roundi(fish.size()*15) if on else 0,
 			"kind":KINDS.find(fish.kind) if on and line.phase==HOLDING else NOTHING,
 			"dips":line.dips%8,"splashes":line.splashes%8,"done":mini(line.done,15),"needs":mini(line.needs,15),
-			"strain":clampi(roundi(15.0*line.missed/fish.spec.misses),0,15) if on else 0,
+			"strain":clampi(roundi(15.0*line.strain/line.limit),0,15) if on else 0,
 			"sink":clampi(roundi(line.sink*15),0,15)}))
 	# Only what is near enough the surface to be seen from the bank.
 	var pair := 0
@@ -642,13 +682,15 @@ func mine(hand) -> Array:
 	var line: Line = lines.get(hand)
 	return [line.slot,line.word] if line else []
 
-# The rod's name says whose line it is, so the view can start the line at the
+# The rod's name says which rod and whose line it is, so the view can start the line at the
 # right tip without being told a name.
+const PLAIN := "rod"
+const FINE := "ashrod"
 func pose(hand) -> Array:
 	var line: Line = lines.get(hand)
 	if not line:
 		return []
-	var rod := "rod%d" % line.slot
+	var rod := (FINE if Angling.rod(hand.book) else PLAIN)+str(line.slot)
 	match line.phase:
 		READY: return [rod,.35,.30]
 		FLYING: return [rod,lerpf(1.0,.4,clampf(line.clock*2.5,0,1)),lerpf(0.0,.7,clampf(line.clock*2.5,0,1))]
@@ -667,6 +709,7 @@ static func problems(tuning_: Dictionary) -> Array:
 			wrong.append('tuning "kinds" has no "%s".' % kind_)
 		elif spec.get("pulls",0)<1 or spec.get("pulls",0)>15 or spec.get("misses",0)<1 or spec.get("window",0)<=0:
 			wrong.append('kinds "%s" needs pulls from 1 to 15, misses and a window.' % kind_)
+	wrong.append_array(Angling.problems(tuning_))
 	for row in tuning_.get("stock",[]):
 		if row.get("kind") not in KINDS:
 			wrong.append('stock: there is no fish "%s".' % row.get("kind"))

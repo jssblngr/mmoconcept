@@ -1203,6 +1203,43 @@ They are gone from today's files. The Git history still has them.
 
 **For the creator to judge:** whether 10 to 14 meetings in ten minutes is right or too much, whether archers should reach further now that most hunters notice first, and whether anybody in Pebblewick should say which way is gentle.
 
+## 25 December · The peoples
+
+**Creator decisions.** The gifts and shortfalls were accepted on 24 December: "Yes, I agree with that scaling." After seeing them measured again, with travellers who exist left as they are: "Build the peoples". [The numbers](peoples.md), with spoilers.
+
+**Until now a people was only a look.** [That was said on purpose in 0.60.](#060--plashs-mirror) This replaces it for the people. Colours, hair and the choice between man and woman still change nothing.
+
+**Settled before the yes:**
+- **Travellers who exist stay exactly as they are.** They chose a face and not a fate. Whoever wants to be born asks Tarn for one more crossing.
+- **Quick Spirit counts for Healers only,** as the creator decided for [a Fighter's ember](#25-december--mab-and-a-fighters-ember). A Minou Fighter's ten born ranks of it do nothing until they turn.
+- **What somebody is born with is outgrown** and never taken away.
+
+**Chosen while building, open to change:**
+- **Solo play first.** One word in peoples.json turns it on for shared worlds, once the creator has tried a Halfling and a Knott.
+- **The seven say what they are good at when somebody claims to be one of theirs,** whether they were asked or not, before it is settled.
+- **A blow with nothing behind it** says "It hardly noticed." It teaches nothing, and the creature minds it all the same.
+- **Whoever comes ashore born is rested,** so that a Knott doesn't land with a third of their Health missing.
+- **N in solo play** lets somebody be born as well, since it is the whole passage once more.
+
+**Not built, and a choice of its own:** a Health bar that is longer for whoever has more. Today a Knott's looks exactly like a Halfling's.
+
+## 25 December · Mab and a Fighter's ember
+
+**Creator direction.** "Start Mab and the coal", from the [plan for classes without a lock](#24-december--classes-without-a-lock). Asked whether a Fighter's ember should mend anybody but refill very slowly: "yes since they don't really get access to spirit regen that's a core healer trainer?"
+
+**So:** quick Spirit belongs to the Healers' own teacher. A Fighter's returns at everybody's untrained pace, and Tending makes their ember brighter and their hand quicker. [How it works, and the numbers](teachers.md#mab-and-a-fighters-ember-080), with spoilers.
+
+**Three other ways were tried or thought through:** embers that can't mend each other (two friends with a coal couldn't help each other), Spirit that comes back faster the brighter the ember (three embers then pass a Healer), and leaving it and counting only hard fights.
+
+**The first figures for that choice were wrong,** and spoke too well of embers. The bots' Healer ran to and fro between two friends who were hurt alike and hardly mended either, so two Fighters and a Healer seemed to learn a third of what they do. The creator chose with those in hand. The choice holds with the right ones, by a wide margin.
+
+**Chosen while building, open to change:**
+- A Fighter who had begun with Sella as a Traveller keeps the coal or the ember through the pledge.
+- An ember that isn't full is amber, never red. Red is a coal being lit, or a Healer giving their own Health.
+- A Fighter's ember goes dark when they go to ground, and theirs can light another's.
+
+**Open, for the day the pledge goes.** The creator wants a web without a lock in the end. The quick return of Spirit can't simply grow with the brightness of an ember: three who are half and half would then pass two Fighters and a Healer. Something else has to say whose Spirit hurries.
+
 ## 25 December · Healers not made to be alone
 
 **Creator direction.** Healers "should stop being able to solo stronger creatures due to lower damage output" and accuracy: from about 150 ranks they have a hard time with anything that still teaches them. Until 50 ranks they are to be as fast as Fighters or faster. Asked to confirm the change to Healers who exist: "Yes, change Healers".
@@ -1426,7 +1463,26 @@ They are gone from today's files. The Git history still has them.
 - At the forge every hot blow helps, bars never crack, and only the slowest ways take longer.
 - A fish needs 4 to 7 right answers, and three misses lose it. Fish no longer run from footsteps or torches. Catches always go in the satchel.
 
-**Proposals, not built.** Fishing skill and gear that change how many pulls a fish makes and how long each stays open ([fishing](crafting/fishing.md#not-built-yet-skill-and-gear)). A Stardew-style meter for the fight instead, if left and right feels dull. Wood in the satchel.
+**Proposals, not built.** A Stardew-style meter for the fight instead, if left and right feels dull (it didn't, see below). Wood in the satchel.
+
+## 25 December · Fishing skill and a better rod
+
+*After the creator played the simpler fishing on a Mac.*
+
+**Creator direction.** "left/right felt good. hoping it scales well and curious how it works with fish you hook but can't catch". Then, of the proposal: "Build skill and rod".
+
+**What that settles.** Left and right stays. A fish above your skill wears the line at every pull, even when you answer it, and parts it if it is far too strong. There are no hidden dice. A better rod stands one more missed pull. A lost fish teaches a little. Big fish make more pulls, not quicker ones: in a simulation, arrows at 0.75 seconds let quick players land everything and ordinary ones 15%, so speed would test reflexes and the connection instead of the angler.
+
+**Chosen for the prototype, not yet by the creator** ([numbers](crafting/fishing.md#skill-and-a-better-rod)).
+- **Skill is told in words,** by Tarn and by a line when a new fish comes within reach.
+- **A beginner is ready for chub, mackerel and flounder.** Trout come after about a quarter of an hour of steady fishing, eels after 35 minutes, pollock after nearly two hours, and Old Arrears after many. *Bots, never stopping.*
+- **The ash rod costs 40 glints,** about ten minutes of a beginner's fishing. Tarn sells it only until woodworkers can make it.
+- **Tarn's loan is a willow rod now.** It was called ash, and the planned rod is the ash one.
+- **Skill is an experience total for each craft,** beside the ledger and never part of combat standing. Debt and untraining leave it alone. The other crafts can use the same place.
+
+**Open, for the creator.** Fishing pays about 260 glints in a newcomer's first hour, where hunting pays 10 to 37. It was 338 to 399 before skill ([measured](crafting/fishing.md#measured)). *Proposal:* Nib pays one glint for several small fish.
+
+**Later, in this order.** Bait and lures, then the ice fishers' traps.
 
 ## 25 December · The sea chest
 
@@ -1476,7 +1532,7 @@ They are gone from today's files. The Git history still has them.
 
 **Creator direction.** "Start a sub session to begin developing the weapons named in the spec", and "I also think the vendor bought ones should be a lot more expensive glint wise than in the spec."
 
-**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **The plain short sword costs 40 glints,** the creator's answer the same day. [What a newcomer earns](crafting/weapons.md#what-a-bought-one-costs). Hob's rough axe and stave have no price yet.
+**What that settles.** A sword from a vendor is something to save for. It is no longer bought with the first two wages. **The plain short sword costs 40 glints at Fort Rostock and 100 in Pebblewick,** the creator's own idea, "due to supply/demand/travelling". Built in 0.83. [What a newcomer earns](crafting/weapons.md#what-a-bought-one-costs). Hob's rough axe and stave have no price yet.
 
 **Chosen for the experiment, not yet by the creator.**
 - **Whoever landed before 0.76 gets a sword in place of the dagger in their hand.** That dagger struck as a sword does. A real one would have halved their blows, and nobody is to lose anything.
@@ -1485,6 +1541,13 @@ They are gone from today's files. The Git history still has them.
 - **An arrow costs what it always did,** whatever hangs at the hip. Bram's hilt no longer makes a shot dearer.
 - **The arms are moved in code** for the dagger and the maul, as for the torch and the bow. Nothing is fitted to a body, so the new bodies can come in underneath.
 - **A maul is lent by a key in solo play only,** and never saved. The server has no message for it.
+
+**With the shop, 0.83, not yet by the creator.**
+- **What a people is born with counts towards lifting a weapon,** as the class session had it. A Knott takes up a maul sooner. The short sword asks for nothing.
+- **Linnet sells it in Pebblewick,** in the Fighters' Yard. Bram was the first choice, but his window is full. She says it comes from Fort Rostock and is cheaper there, and doesn't say that anybody there makes them: newcomers aren't to hear of makers yet.
+- **Petra sells it at the fort.** Her price doesn't rise when Barrow lies on the road. Hers is made there.
+- **Weapons hang ready and take no room.** 1 again takes the other.
+- **What is sold is taken in hand at once.**
 
 ## 25 December · More people at once
 
@@ -1496,6 +1559,102 @@ They are gone from today's files. The Git history still has them.
 - **`max_players` stays at 24 by default** until a Mac has shown how a crowd looks and runs. It is one line in server.cfg.
 - **Saving while walking.** Everybody is saved four times a second. That is the largest single cost left that is not play, about a seventh of the server's work at 50 people. Once a second for mere walking, with gains, wounds and belongings still saved at once, would cost a crash up to a second of steps.
 - **A crowd of 100 in one spot** needs less said about those further off, or only what changed. Both change the protocol and how far-off people move.
+
+## 25 December · Many hundreds
+
+**Creator direction.** "have it do a strong optimization run of the current game: first to prepare for exponential server load, and also for client performance if able. There maybe never be more than 5 players on this game, but we should prepare for whatever the world and gameplay systems can handle - several hundred or 1000 per server potentially? I'd prefer this was one server but we need contigency because, well, you never know."
+
+**On `main` since 25 December as 0.79.0,** at the creator's word: "Merge to main now". [What it holds](playtesting.md#room-for-many-hundreds) · [How it works](multiplayer.md#what-each-player-receives)
+
+**Chosen by engineering.** Rules, numbers, what is saved and who is seen are as they were.
+
+- **Each looks only at who could matter to them,** on the ground they stand on, and remembers what does not change.
+- **A crowd is told of a crowd in a few bytes a head,** and those further off less often once there is more to tell than fits. Without a crowd everybody is told of twenty times a second as before.
+- **Network, encryption and saving have threads of their own.** Above 100 people the server uses a second UDP port, and one more for each hundred after that.
+- **Short of time, the server first thinks less often of calm creatures** (20 times a second and not 60). Only then does the world run slow.
+- **In a crowd a player's own game shows the nearest twelve as well as can be** and the others as it shows villagers: posed every second or third step, the cape in one piece, no shadow from a sword. With twelve or fewer others about nothing changes.
+- **Passwords are checked as strongly as before,** as many at once as there are cores to spare.
+
+**Tried and left out.**
+
+- **Spreading the world over several cores inside one server.** Godot's script language gains almost nothing from it. Four threads did plain sums 1.8 times as fast, and looking up who is near took nearly twice as *long*. So one world on one server is as quick as one core.
+- **A native module.** Not built and not measured. It would mean writing walking, creatures and fights again in C++, with a build for each platform, and it only pays if the travellers and creatures live there as well. It is the one way to a thousand people in *one* place.
+
+### If more come than one server holds
+
+**The recommendation:** a faster computer first, then a waiting line, then the world in regions. Never copies of it.
+
+| Way | What a player notices | What it costs | How far it goes |
+| --- | --- | --- | --- |
+| **A faster core** | Nothing | Some euros a month | About as many more as the core is faster. Twice as fast is easy to find. |
+| **A waiting line** | "You are 12th in line" when it is full | A few days of work | It keeps those inside well. It holds nobody more. |
+| **The world in regions,** each a server of its own on a core of its own, with the way from one to the next at a place that is a doorway already: Chum's Toll, the hive, the crossing | A short pause at the doorway, as at a cave mouth. You see nobody through it. | Weeks. Accounts, names, sharing, friends and speech must reach across, and a traveller must never be in two places or none. | About as many again for each region, if people spread out. A crowd in one square is no better off than before. |
+| **Copies of the world** | You stand at the font and your friend does too, and you don't see each other | The least work | Without end, but it is no longer one world. It goes against "I'd prefer this was one server". |
+
+**Why regions work where threads don't:** separate servers share nothing. Three worlds of 100 people each, side by side on the test computer, took 13 to 15 ms a step. One alone took 13 to 14. All 300 in one world take 35.
+
+**The smallest experiment that would prove it:** two servers on one computer, the hive in the second. One traveller goes in at the mouth, comes out in the other server and walks back. It has worked if the pause is under a second, and if killing either server at any moment of the crossing leaves exactly one of them with everything they carried. The client can already be shown from one port to another, which is half of the way there.
+
+**Open, for the creator.**
+
+- **`max_players` stays at 24 by default** until a Mac has shown a crowd.
+- **What to do when it is full.** Today the 25th is turned away with a message. A waiting line would be the kinder answer.
+- **Saving while walking,** open since [0.76.1](#25-december--more-people-at-once), has gone away: saves no longer hold up anybody.
+
+## 25 December · The chart in the ledger
+
+**Creator direction.** "How do you feel about having the triangle venn diagram visible inside your training ledger, with an indicator of where you currently reside based on your training." Then, asked for thoughts first and given them:
+
+- **Show it.** "Yes, I want players to see where they lean, and where they could potentially go. That's not number mini maxing."
+- **Pure isn't advanced.** "The far corner/most pure representation of a trainer doesn't need to be an advanced trainer. For instance, a healer combo trainer that trains recovery and healing speed would be teaching pure healing skills, right? Just like Tovin teaches maximum mana?" So how far out a lesson stands says what it is about, never how hard it is to get. Ena's Kindling stands right in the Sun's corner.
+- **The Moon is on it.** "The moon can exist on the chart, but maybe some fog of war or something obscuring it? A clear moon at it's corner though."
+- **Class icons only as they're found,** and "one of the NPCs who represents that class teaches you about their class".
+- **The fog thins for whoever learns from Pip.** "Yes, the fog thins slightly." A little with each lesson, less each time, and never all of it. Nothing on the page says so. *The lore session's idea.*
+- **A trainer's class appears under their name once they have told you,** and not before. "Sure, I agree with that."
+- **Earth is green.** Beside each lesson stands a small triangle. A trainer's class stands under their name. Pure trainers speak to you by where you stand.
+
+**On `main` since 25 December as 0.81.0, in solo play only,** at the creator's word: "merge to main". It is for looking at: no lesson, price, blow, ember or door depends on it, and a server takes no notice of it. [How it works and how to try it](project-status.md#081--the-chart-in-the-ledger--25-december)
+
+**Chosen to try it out, not said by the creator:**
+
+| Choice | Why |
+| --- | --- |
+| The marker goes by hours, starts in the middle and is held there by the weight of 60 ranks | Later ranks take longer. By ranks alone, or without the weight, a first lesson or two would throw somebody into a corner |
+| Fitness, Renewal, Endurance, Pathfinding and Tidewalking don't move it | They belong to everybody. Otherwise training Health would look like walking back to the middle |
+| The marker stands on one of twenty steps to a side | So that it is a place and never a meter |
+| You always know your own class. A Fighter hears of Healers from Tovin, and a Healer of Fighters from Varn | Everything else has to be found |
+| The moon has no name, the fog no explanation, and Pip's lessons have no small triangle | How anybody gets there stays a secret |
+| Our own pictures for the Healer (an ember in an open hand), the Beacon (a fire in Oda’s ring of stones) and the Wayfarer (Mab’s kettle), the library’s for the rest | Each says what that person does, in this world and not in ours. Nothing on the page ties the Sun to a place, either |
+| Only Orla and Tovin remark on where you lean, once a session | They are the pure ones. Nobody stands at the Moon's corner yet, so nobody speaks for it |
+
+**If it goes online,** the server has to send the rounded spot and nothing finer, because what a client is told can be read. The spot of every lesson is in the game's files either way.
+
+## 25 December · The name
+
+**Creator decision.** The game is called **Thrice Owed**: "pretty awesome, and hits on debt to all three celestial bodies in the origin story". Then: "update the name to Thrice Owed.  No more Frog Lord or mmoconcept :)". This replaces the heading Frog Lord and the word on the loading screen ([0.66](#066--gawky-and-the-bar)).
+
+- **The name is written once,** as `config/name` in `game/project.godot`. The loading screen reads it there. The heading at sign-in is spelled out in `gate.gd`, because its letters are spaced.
+- **Saves stay in the folder `The Clearing`.** Godot names that folder after the game, so a plain rename would have made every solo traveller and development world seem lost. `custom_user_dir_name` holds the old path, and `tests/splash.gd` fails if it moves. Don't tidy it up.
+- **These keep their old names,** because something depends on them and players don't see them: `clearing-server`, the Linux service and user `clearing`, `/opt/clearing`, `clearing-v1.json`, the certificate name, the Mac bundle id, the tools' download caches and the seed "mmoconcept" in `tools/west/generate.gd`.
+- **Kettlewick is untouched:** the default name of a server, and the `.command` files.
+- **The repository is still `mmoconcept`.** Renaming it on GitHub is the creator's to do. GitHub forwards the old address.
+- **Old release notes and old entries say what was true then.** The travel maps were redrawn with the new name the same day.
+
+**Not checked:** no trademark search has been made. Quick web searches found no game, book, band or song of this name.
+
+## 25 December · The maps under the new name
+
+**Creator's request.** New concept and travel maps by Nano Banana with the new name, "true to the world layout".
+
+- **The game's chart is the drawing, and the painter colours it in.** Names, routes, the gold line and the fog are put on by `tools/penobay/painted_maps.py` from the game's own coordinates. Left to itself Nano Banana moved shores and added a second lighthouse.
+- **Measured against the chart:** 95% of the lake and river shore is within 13 m, and of the sea coast within 128 m, on a map 7.7 km wide. [Method and pictures](art/concepts/maps/painted/README.md).
+- **The M map in the game is unchanged.** Its fog, names and the traveler's arrow are fitted to the older painting. A painting to scale would make that fitting much simpler, so it is worth a try on its own. **Proposal.**
+
+**Creator decision.** The Reach is a corner of a far bigger land, shown on [a map of its own](art/concepts/maps/thrice-owed-world.jpg) under fog but for what is in the game. Offered a thin fog with the whole coast faintly showing, or a thick one with only a river running off and one far peak, the creator chose the thick.
+
+- **Under the fog the picture is solid,** so the coast can still change until the fog lifts there.
+- **The unfogged painting is with the creator and not in Git,** because the repository is public.
+- **How large the land is, and what is in it, isn't settled.**
 
 ## 25 December · Armour and clothes
 

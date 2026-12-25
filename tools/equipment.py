@@ -26,11 +26,14 @@ KIND = lambda kind: [k for k, m in I.MADE.items() if m["kind"] == kind]
 REST = [
     ("Weapons", "No creature drops one. [What each does](weapons.md).", KIND("weapon")),
     ("Arrows, darts and what holds them", "Arrows are picked up again; one in twelve breaks.", KIND("ammo") + ["quiver", "dartcase"]),
+    ("Fishing", "Tarn lends everybody a first rod.", ["rod"]),
     ("Lights and instruments", "A torch takes a hand. A lantern hangs at the belt.", ["torch", "cagelantern", "glasslantern", "instrument"]),
     ("Bags", "Everybody lands with a satchel of eight spaces.", ["canvas_pack", "hide_pack", "expedition"]),
     ("Necklaces and rings", "One of each is worn. The part comes from [a creature with a name](named.md), and somebody else sets it.", KIND("jewel")),
 ]
-BUILT = {"dagger": "built", "longsword": "today's sword", "maul": "built, on trial", "c_claw": "built", "blunts": "built"}
+BUILT = {"dagger": "built", "longsword": "today's sword", "maul": "built, on trial", "c_claw": "built", "blunts": "built", "shortsword": "built", "rod": "built"}
+# What the creator has settled already, and the game does.
+FOUND = {"shortsword": "Linnet in Pebblewick, 100 glints. Petra at Fort Rostock, 40", "rod": "Tarn on the West Pier, 40 glints"}
 
 
 def cost(key):
@@ -57,7 +60,7 @@ def write():
     live = json.loads((I.ROOT / "game/data/items.json").read_text())["items"]
     out = ["# All equipment", "",
            "*Everything to wear, hold or carry things in. Written by `python3 tools/equipment.py` from [equipment.json](equipment.json) and [catalogue.json](catalogue.json). Change those, not this page. **Spoilers.** [The plan behind it](../equipment.md) · [Weapons](weapons.md) · [Necklaces and rings](named.md) · [Everything else](catalogue.md)*", "",
-           "*Work* is everybody's time together, gathering included. *Depth* is how far somebody has to be in the craft. **Where, when and from whom is the creator's to say,** so the last column is empty.", "",
+           "*Work* is everybody's time together, gathering included. *Depth* is how far somebody has to be in the craft. **Where, when and from whom is the creator's to say,** so the last column is empty but for what is on sale already.", "",
            "**Model:** *made* is a garment that fits everybody and can be tried on in solo play with **U**. *Built* is in the game. *Planned* is only written down.", ""]
     for s in E["sets"]:
         out += ["## " + s["title"], "", s["note"], ""]
@@ -86,8 +89,8 @@ def write():
         for key in keys:
             m = I.MADE[key]
             place = "<br/>*%s.* " % m["place"] if "place" in m else "<br/>"
-            out.append("| **%s**%s%s | %s | %s | %s | %s | |" % (m["title"], place, m["does"], m["by"] + (", " + DEPTH[m["depth"]] if m["depth"] else ""), ", ".join("%s %s" % (I.amount(n), title(k)) for k, n in m["in"].items()) or "–",
-                                                               said(I.cost(key) / 60) if m["in"] else "–", BUILT.get(key, "built" if m.get("live") else "planned")))
+            out.append("| **%s**%s%s | %s | %s | %s | %s | %s|" % (m["title"], place, m["does"], m["by"] + (", " + DEPTH[m["depth"]] if m["depth"] else ""), ", ".join("%s %s" % (I.amount(n), title(k)) for k, n in m["in"].items()) or "–",
+                                                               said(I.cost(key) / 60) if m["in"] else "–", BUILT.get(key, "built" if m.get("live") else "planned"), FOUND.get(key, "") + " " if key in FOUND else ""))
         out.append("")
     out += ["## Four to keep for life", "", "*Creator, 25 December: \"All four finds.\"* One of each in about a year, in a world of twenty people. [How each is come by, as proposed](../equipment.md#four-things-to-keep-for-life).", "",
             "![All four](../art/clothing/finds.jpg)", "", "| | Worn | Who | Part, as proposed | Model | Found |", "| --- | --- | --- | --- | --- | --- |"]

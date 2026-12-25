@@ -70,10 +70,10 @@ func run():
 	print("Teacher failures ",failures)
 	quit(1 if failures else 0)
 
-# Fifteen teachers, each a resident with a marker, at least four hidden.
+# Sixteen teachers, each a resident with a marker, at least four hidden.
 func roster():
 	var courses: Dictionary = Training.COURSES
-	check(courses.size()==14 and Residents.PEOPLE.has(Training.UNTRAINING.resident),"fourteen teachers and the unteacher (%d)" % courses.size())
+	check(courses.size()==15 and Residents.PEOPLE.has(Training.UNTRAINING.resident),"fifteen teachers and the unteacher (%d)" % courses.size())
 	var hidden := 0
 	for id in courses:
 		check(Residents.ON_TILES.has(id),"%s stands on a tile" % id)

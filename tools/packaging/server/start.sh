@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run The Clearing server in this terminal. Type stop and press Return, or
+# Run Thrice Owed server in this terminal. Type stop and press Return, or
 # press Ctrl+C, to save everyone, back up and close. World data lives in
 # world-data/ beside this script. Extra words are passed to the server,
 # for example: ./start.sh port=32733

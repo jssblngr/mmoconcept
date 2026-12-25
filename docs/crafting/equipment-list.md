@@ -2,7 +2,7 @@
 
 *Everything to wear, hold or carry things in. Written by `python3 tools/equipment.py` from [equipment.json](equipment.json) and [catalogue.json](catalogue.json). Change those, not this page. **Spoilers.** [The plan behind it](../equipment.md) · [Weapons](weapons.md) · [Necklaces and rings](named.md) · [Everything else](catalogue.md)*
 
-*Work* is everybody's time together, gathering included. *Depth* is how far somebody has to be in the craft. **Where, when and from whom is the creator's to say,** so the last column is empty.
+*Work* is everybody's time together, gathering included. *Depth* is how far somebody has to be in the craft. **Where, when and from whom is the creator's to say,** so the last column is empty but for what is on sale already.
 
 **Model:** *made* is a garment that fits everybody and can be tried on in solo play with **U**. *Built* is in the game. *Planned* is only written down.
 
@@ -124,7 +124,7 @@ No creature drops one. [What each does](weapons.md).
 | **Captain’s dagger**<br/>Everybody’s first. Can’t be sold, lost or left behind | The captain | – | – | built | |
 | **Dirk**<br/>The dagger, made properly | Blacksmithing, Hand | 2 steel, 1 horn scales | 29 min | planned | |
 | **Rapier**<br/>Finds the gap. Poor on shell | Blacksmithing, Maker | 3 steel, 1 welding flux, ½ blue clay, 1 biting water, 2 brass fittings, 1 straps and grips | 1.8 h | planned | |
-| **Short sword**<br/>Quick, cheap and never wrong | Blacksmithing, Hand | 3 steel, 1 straps and grips, ½ shafts and hafts | 54 min | planned | |
+| **Short sword**<br/>Quick, cheap and never wrong | Blacksmithing, Hand | 3 steel, 1 straps and grips, ½ shafts and hafts | 54 min | built | Linnet in Pebblewick, 100 glints. Petra at Fort Rostock, 40 |
 | **Longsword**<br/>The measure everything else is judged by | Blacksmithing, Maker | 4 steel, 1 welding flux, 1 straps and grips, ½ shafts and hafts | 1.8 h | today's sword | |
 | **Woodcutter’s axe**<br/>Fells trees. Hits things second best | Blacksmithing, Anybody | 1 steel, 1 iron bars, 1 shafts and hafts | 22 min | planned | |
 | **Battle axe**<br/>Opens hide. Two hands | Blacksmithing, Maker | 5 steel, 1 welding flux, 1 shafts and hafts, 1 straps and grips | 1.9 h | planned | |
@@ -148,6 +148,14 @@ Arrows are picked up again; one in twelve breaks.
 | **Case of darts**<br/>Twelve. One hand, half a bow’s reach. The spine holds venom | Woodworking, Hand | ½ shafts and hafts, 4 bristle spine, 1 barred feather, ½ hide glue | 4 min | planned | |
 | **Quiver**<br/>Two sheaves, of two kinds, where the borrowed one holds twenty | Leatherworking, Hand | 1 leather, 1 straps and grips, 1 thread and cord | 14 min | planned | |
 | **Pouch**<br/>New. Slung in place of a bow: two cases of darts, or six pots to throw | Leatherworking, Hand | 1 leather, 1 thread and cord | 10 min | planned | |
+
+## Fishing
+
+Tarn lends everybody a first rod.
+
+| | By | Made from | Work | Model | Found |
+| --- | --- | --- | ---: | --- | --- |
+| **Ash rod and line**<br/>Forgives one more missed pull than Tarn’s loan | Woodworking, Hand | 2 shafts and hafts, 1 silk cord, 1 brass fittings | 15 min | built | Tarn on the West Pier, 40 glints |
 
 ## Lights and instruments
 

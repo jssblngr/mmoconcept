@@ -41,6 +41,7 @@ class Rod:
 	var float_: Node3D
 	var fish: Node3D
 	var kind := -1
+	var fine := false        # a better rod than the borrowed one
 	var now := {}            # the line as last told
 	var spot := Vector2.ZERO
 	var way := Vector2.RIGHT
@@ -354,7 +355,7 @@ func follow(rod: Rod,line: Dictionary,dt: float):
 # Who has this rod in hand. stage.gd put it there under the name pose gave it.
 func actor(slot: int) -> Node3D:
 	for who in coast.stage._wielding:
-		if coast.stage._wielding[who][1]=="rod%d" % slot and is_instance_valid(coast.stage._wielding[who][0]):
+		if coast.stage._wielding[who][1] in [Fishing.PLAIN+str(slot),Fishing.FINE+str(slot)] and is_instance_valid(coast.stage._wielding[who][0]):
 			return coast.stage._wielding[who][0]
 	return null
 
@@ -373,11 +374,13 @@ func tool(name_: String) -> Node3D:
 	reel.radial_segments = 10
 	var drum: MeshInstance3D = land.part(thing,reel,Vector3(0,-.09,-.16),Vector3(1,.07,1),"8a6f3c")
 	drum.rotation.z = PI*.5
-	var slot := int(name_.trim_prefix("rod"))
+	var fine := name_.begins_with(Fishing.FINE)
+	var slot := int(name_.trim_prefix(Fishing.FINE if fine else Fishing.PLAIN))
 	if not rods.has(slot):
 		rods[slot] = Rod.new()
 		rods[slot].now = {"slot":slot,"phase":0,"side":0,"dips":0,"splashes":0,"done":0,"needs":1,"strain":0.0,"spot":at,"size":0.0,"kind":Fishing.NOTHING}
 	rods[slot].node = thing
+	rods[slot].fine = fine
 	return thing
 
 func pressed():
@@ -462,8 +465,11 @@ func draw_rod(rod: Rod,n: int,dark: float) -> int:
 	var points := PackedVector3Array()
 	var widths := PackedFloat32Array()
 	var paints := PackedColorArray()
-	var wood := Color("8a5828")*lerpf(1.0,bright,.6)
-	var tip_wood := Color("e8c98a")*lerpf(1.0,bright,.6)
+	# Willow is brown. Ash is pale, and bound in red.
+	var wood := Color("d9bd86" if rod.fine else "8a5828")*lerpf(1.0,bright,.6)
+	var tip_wood := Color("f3e6c0" if rod.fine else "e8c98a")*lerpf(1.0,bright,.6)
+	var thread := Color("a8322a")*lerpf(1.0,bright,.6)
+	thread.a = 1
 	wood.a = 1
 	tip_wood.a = 1
 	var curl := 1.0-exp(-load_*1.5)
@@ -472,7 +478,7 @@ func draw_rod(rod: Rod,n: int,dark: float) -> int:
 		var bent := pow(t,2.1)*curl
 		points.append(from+(ahead*(1.0-.38*bent)*t+toward*bent*TIP)*ROD)
 		widths.append(lerpf(4.6,1.9,t))
-		paints.append(wood.lerp(tip_wood,t))
+		paints.append(thread if rod.fine and i in [2,5] else wood.lerp(tip_wood,t))
 	if fighting and rod.strain>.15:
 		# It shudders.
 		for i in range(5,11):
@@ -757,7 +763,7 @@ func draw_words():
 	var rod: Rod = rods[own]
 	label.text = said
 	label.pixel_size = coast.zoom/720.0*.44
-	label.modulate = Color("ffb066") if word in [Fishing.MISSED,Fishing.THIEF] else Color("c9f2a0") if word in [Fishing.GOOD,Fishing.ON,Fishing.BITE] else Color("ffe08a")
+	label.modulate = Color("ffb066") if word in [Fishing.MISSED,Fishing.THIEF,Fishing.HEAVY,Fishing.FRAYS] else Color("c9f2a0") if word in [Fishing.GOOD,Fishing.ON,Fishing.BITE] else Color("ffe08a")
 	if rod.now.phase==Fishing.FIGHT:
 		label.position = beside(Vector2(0,4.6)*coast.zoom/22.0)
 	else:

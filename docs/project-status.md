@@ -1,10 +1,167 @@
-# The Clearing · POC 0.77.0
+# Thrice Owed · POC 0.84.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
 ## On a branch · Bodies, clothes and equipment · 25 December
 
-**Not on `main`.** `claude/body-cleanup`, built on 0.77.0. All fourteen bodies can show the clothes they wear, and have a whole body under them. **Shift+G** or the character page changes between that and the painted outfit. Tested on Linux, not on a Mac. [Pictures, costs, a playtest route and what is still to decide](clothing.md) · [The plan for clothing, armour and rare things](equipment.md). Since then a button-down shirt, leather, mail, plate and the Requited's with the sun tabard can be tried on in solo play with **U**. So can two skirts, a quilted coat, a felt hat, ankle wraps and the four rare finds. They are looks only, and nobody can come by them yet. Two shields are planned and not made: nothing can be held in the left hand but a light or an ember. [Every piece of equipment, for the creator to place](crafting/equipment-list.md).
+**Not on `main`.** `claude/body-cleanup`, joined with 0.84.0. All fourteen bodies can show the clothes they wear, and have a whole body under them. **Shift+G** or the character page changes between that and the painted outfit. Tested on Linux, not on a Mac. [Pictures, costs, a playtest route and what is still to decide](clothing.md) · [The plan for clothing, armour and rare things](equipment.md). Since then a button-down shirt, leather, mail, plate and the Requited's with the sun tabard can be tried on in solo play with **U**. So can two skirts, a quilted coat, a felt hat, ankle wraps and the four rare finds. They are looks only, and nobody can come by them yet. Two shields are planned and not made: nothing can be held in the left hand but a light or an ember. Version `0.90.0`, protocol 90 and archive 30, well clear of `main`’s next numbers so that nobody takes one for the other. **Once this branch has saved a traveller, no version on `main` can open them:** copy `clearing-v1.json` first. [Every piece of equipment, for the creator to place](crafting/equipment-list.md).
+
+## 0.84 · Fishing skill, and a better rod · 25 December
+
+**Creator direction.** Of left and right: "felt good. hoping it scales well and curious how it works with fish you hook but can't catch". Of the proposal: "Build skill and rod".
+
+**On `main` since 25 December, at the creator’s word:** "merge away!" Built and tested on Linux, not tried on a Mac. Version `0.84.0`, protocol 74, archive 27, the land as it was. **Once 0.84 has saved a traveller, older versions can’t open them.**
+
+![A pollock too strong for the line, the ash rod, and Tarn's answer](art/making/fishing_skill.jpg)
+
+- **A fish above your skill wears the line at every pull.** One a little too strong takes a clean fight. One far too strong parts the line, and you are told so when you hook it.
+- **Fishing makes you better at fishing,** and a lost fish teaches a little. No numbers are shown. Tarn tells you how you are doing.
+- **Tarn sells an ash rod** for 40 glints that stands one more missed pull.
+- **[How it works and what was measured](crafting/fishing.md#skill-and-a-better-rod)** · [Choices](decisions.md#25-december--fishing-skill-and-a-better-rod) · [Checks](playtesting.md#084--fishing-skill)
+
+**For the creator to decide.** Fishing pays about 260 glints in a newcomer's first hour, and hunting 10 to 37. It paid more still before this. [Numbers and a proposal](crafting/fishing.md#measured).
+
+**[Mac playtest route, ten minutes, solo](crafting/fishing.md#mac-route).** Copy `clearing-v1.json` first if you want to go back to an older version.
+
+## 0.83 · The short sword, and its price · 25 December
+
+**Creator direction.** "Build the short sword and its shop. Maybe 40 glints at the blacksmith shop in fort rostock, but 100 glints in Pebblewick due to supply/demand/travelling?"
+
+**On `main` since 25 December, at the creator’s word:** "Merge to main". Built and tested on Linux, not tried on a Mac. Version `0.83.0`, protocol 73, archive 26, the land as it was. **Once 0.83 has saved a traveller, older versions can’t open them.**
+
+![Linnet in Pebblewick asks a hundred, Petra at Fort Rostock forty](art/weapons/shops.jpg)
+
+- **The same plain sword from Linnet and from Petra.** Linnet says where it costs less.
+- **Weapons hang ready on you.** **1** again changes to the other. The short sword comes out in half the time.
+- **[What it is worth, and what the prices mean](crafting/weapons.md#the-short-sword-and-who-sells-it)** · [Choices](decisions.md#25-december--weapons-the-first-step) · [Checks](playtesting.md#083--the-short-sword)
+
+**Mac playtest route, ten minutes, solo.**
+1. Copy `clearing-v1.json` first if you want to go back to an older version.
+2. In Pebblewick, talk to Linnet, by the straw targets of the Fighters' Yard. Is it clear what the sword costs, and that there is another way? Ask her why it's so dear.
+3. **F9** and go inside Fort Rostock. Petra stands by the smithy. Buy it there if you have 40 glints.
+4. Press **1** a few times, then with a torch in your right hand (**Shift+F**), then with the bow out. Does it always do what you meant?
+5. **Z** goes round all four weapons without buying any. Dagger against short sword on the mill rats: do you feel a difference worth a hundred glints?
+
+## 0.82 · The peoples · 25 December
+
+**Creator direction.** "Build the peoples", after "Yes, I agree with that scaling." A people "should make a measurable difference, above all early", and after 1,000 ranks "that divide is almost impossible to notice". [Direction and choices](decisions.md#25-december--the-peoples)
+
+**On `main` since 25 December.** Built and tested on Linux, not yet tried on a Mac. Version `0.82.0`, protocol 72, archive 25, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.**
+
+- **Newcomers in solo play are born to their people:** a Knott has nearly twice a Halfling's Health on the first day, and a Halfling is harder to hit.
+- **It fades by being outgrown.** Beside a Human a Halfling fights at 71% untrained, 89% with 50 ranks, 96% with 300, and level at 1,000. *Bots.* [All seven](peoples.md), with spoilers.
+- **Travellers who exist are exactly as they were.** Whoever wants to can ask Tarn for one more crossing and choose again, with everything they have.
+- **The seven aboard say what they are good at,** in words, before anything is settled.
+- **Shared worlds don't have it yet.** It is built and tested for them too, behind one word in the data.
+
+**Mac playtest route (20 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first, and put it back afterwards: this route changes your traveller. Then pull, let the import finish and press **F5**.
+2. Press **N** to sail in again. In the mess talk to Tansy, ask what halflings are good at, and be one.
+3. Feel the hold, then go ashore. Take one mill rat northeast of the font, then two at once.
+4. Press **N** again and be a Knott with Oru. The same rats.
+5. With your old save put back, talk to Tarn on the West Pier and ask whether you could sail again. Say no, or go.
+
+*To judge:* does the Halfling feel nimble, or only weak? Is the Knott too easy? Was it plain before you chose what each people is good at? Would you want that in your shared world?
+
+[How it works](technical-architecture.md#082--born-to-a-people) · [Checks](playtesting.md#082--the-peoples)
+
+## After 0.81 · Thrice Owed, and company for Gawky · 25 December
+
+**Creator decision.** "update the name to Thrice Owed.  No more Frog Lord or mmoconcept :)" [What has the new name, and what keeps the old](decisions.md#25-december--the-name)
+
+**Creator direction.** "Keep the confused looking frog, but add a earth, moon, and sun behind him. Use Google Nano Banana for the art for this." On `main`. Version, protocol, archive, tile check and saves are as in 0.81.
+
+**Tested on Linux, 0 failures:** splash, accounts, sharing, identity, select and `online.sh`. A Fighter saved under the old name opened under the new one with everything they had. Both screens were looked at in renders. Not tried on a Mac, and no package has been built under the new name.
+
+![The loading screen, and choosing a traveller](art/splash/screens.jpg)
+
+**New maps.** [The Penobay Reach](art/concepts/maps/thrice-owed-reach.jpg) and [how far a traveller can go](art/travel-map-painted.jpg), painted by Nano Banana over the game's own chart and [measured against it](art/concepts/maps/painted/README.md). The game's own travel maps are redrawn with the name, and every running time stayed the same. Nothing in the game changed: the M map is still the older painting. [The land so far](art/concepts/maps/thrice-owed-world.jpg) shows the Reach as a corner of a far bigger land, [under thick fog](decisions.md#25-december--the-maps-under-the-new-name).
+
+**Mac playtest route (two minutes).** Quit Godot first, because the project's own settings changed. Pull, open the project (it's now called Thrice Owed in the list), let the import finish and press **F5**.
+
+1. **Your solo traveller is there,** with everything they had. If you wake aboard the ship instead, stop and say so: nothing is lost, the game is looking in the wrong folder.
+2. Look at Gawky while the bar runs, in a window and full screen.
+3. Start your server and sign in: he moves over, and the panel covers a little of the Earth.
+
+*To judge:* is he still the first thing you look at? Is the Sun too close to his orange eye?
+
+[How it was made, and the terms](art/splash/README.md)
+
+## 0.81 · The chart in the ledger · 25 December
+
+**Creator direction.** "I want players to see where they lean, and where they could potentially go." [Direction and choices](decisions.md#25-december--the-chart-in-the-ledger)
+
+**On `main` since 25 December, solo play only, at the creator's word:** "merge to main". Protocol 71, archive 24 as in 0.80. The messages between client and server are as they were. Tested on Linux, not tried on a Mac. All the new words are drafts for the creator.
+
+![A newcomer, a Fighter who has heard of two classes, and a healer who has found them all](art/classes/chart.jpg)
+
+![Orla's lessons, and Hale once he has been asked](art/classes/lessons.jpg)
+
+- **The ledger has a second page, "Where you lean":** Earth green, the Sun gold, a clear moon behind its fog, and you.
+- **Classes appear as people tell you about them.** Varn (Fighter), Tovin (Healer), Hale (Anchor), Brunna (Mauler), Hesk (Lifecaller), Oda (Beacon) and Mab (Wayfarer) can each be asked. Those who won't teach you yet won't say.
+- **A small triangle beside each lesson:** the dot is the lesson, the ring is you.
+- **Orla and Tovin** notice where you lean.
+
+**Mac playtest route (5 minutes, solo).**
+1. Pull `main`, let the import finish and press **F5**.
+2. Press **L**, then "Where you lean".
+3. Ask Hale in the Fighter's Yard "What do they call somebody like you?" Look at his name, then at the ledger again.
+4. Speak to Orla and Tovin, twice each.
+5. For the fog, look at it, close the ledger, press **Shift+F3** (it lends you what ten lessons on the hill would bring) and look again. Press it once more to give it back.
+
+*To judge:* does the marker stand where you feel you are? Can you read the small triangles at your screen's size? Does the moon make you curious, or does the fog look like something unfinished? Do the icons say what the classes are?
+
+[Checks](playtesting.md#081--the-chart-in-the-ledger)
+
+## 0.80 · Mab, and a Fighter's ember · 25 December
+
+**Creator direction.** "Start Mab and the coal", the first step towards classes without a lock. On the ember's strength: a Fighter's may mend anybody but refills very slowly, "since they don't really get access to spirit regen that's a core healer trainer". [Direction and choices](decisions.md#25-december--mab-and-a-fighters-ember)
+
+**On `main` since 25 December, at the creator's word:** "Put it on main". Built and tested on Linux, not yet tried on a Mac. Version `0.80.0`, protocol 70, archive 24, tile check `59afa3c37ae7` as before. **Host and players update together, and world-data is backed up first.** Most of the new words are drafts for the creator.
+
+![Dark, three small ones and a Healer's](art/lighthouse/embers-dim.jpg)
+
+- **A Fighter can carry an ember,** and stays a Fighter: Sella, the coal and the lighthouse as for a Traveller, and no pledge at the end.
+- **It burns as brightly as what they have learned is healing,** and everybody can see it: amber while it is small, gold and white when it is full.
+- **Mab teaches everybody,** by the halfway fire: *Keeping watch* and *Tending*.
+- **A small ember mends slowly,** and a Fighter's Spirit comes back at everybody's untrained pace. From a third of full brightness it raises somebody from a light fall.
+- **Healers mend exactly as before.** One who also keeps watch burns a little lower.
+- **Three Fighters with embers don't do better than two and a Healer.** On long hunts each learns a third as much. *Bots, at 60, 150 and 300 ranks.* [Numbers](teachers.md#three-embers-or-two-fighters-and-a-healer), with spoilers.
+
+**Mac playtest route (10 minutes, solo).**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Then pull, let the import finish and press **F5** as a Fighter.
+2. Ask Sella for an ember. Help five people in Pebblewick.
+3. Light it in the lighthouse by day. Cobb helps.
+4. Go back to Sella. Is it plain that it is small, and what to do about it?
+5. Ride with Barrow or walk to the halfway fire. Sit with Mab and take Tending.
+6. After a few lessons press **Shift+F10** with the ember in your hand. It puts a hurt helper in front of you and empties your Spirit. Wait for it, and mend them.
+
+*To judge:* does it feel like something of your own, or like a poor copy of a Healer's? Is the wait for Spirit too long? Do Mab and Sella sound right?
+
+[How it works](technical-architecture.md#080--a-fighters-ember) · [Checks](playtesting.md#080--mab-and-a-fighters-ember)
+
+## 0.79 · Many hundreds · 25 December
+
+**On `main` since 25 December, at the creator's word:** "Merge to main now". Built and tested on Linux, not yet tried on a Mac. Version `0.79.0`, protocol 69, archive 23 and tile check `59afa3c37ae7` as before. **Host and players update together.** Saves are untouched. 0.78 is left out: an unfinished branch already calls itself that.
+
+**Creator direction.** "have it do a strong optimization run of the current game: first to prepare for exponential server load, and also for client performance if able." Several hundred on one server, or a thousand.
+
+- **One server on a slow core holds about 140 people spread about at full speed,** or 200 in one crowd, where 60 and 50 were the limit. *Bots that hunt and heal.*
+- **It holds 300 at half speed** and nobody is cut off. The world itself is the limit, on one core. A faster core holds more.
+- **A player's own game with 99 others about** does a quarter of the work it did, and no longer stops when many arrive at once.
+- **Play is the same,** checked to the last byte against 0.77 from the same seeds. What somebody could notice is said [here](playtesting.md#room-for-many-hundreds).
+- **For more than one server holds:** [a faster core, a waiting line, then the world in regions](decisions.md#if-more-come-than-one-server-holds). A proposal, nothing built.
+- **`max_players` is still 24 by default.**
+
+**Mac playtest route (about 10 minutes).**
+1. In GitHub Desktop pull `main`, open Godot once and let the import finish.
+2. Double-click **Crowd Kettlewick.command** and press Return for 60 others. Walk through them, zoom out and in, and read the frame rate at the top. Nobody there is real and nothing is kept.
+3. Close it and try 100, then 30.
+4. Double-click **Kettlewick.command** and play as two for a while. Nothing should feel different.
+
+*To judge:* is it smooth with 30, 60 and 100? Do those further off look right when they walk and turn? Would you raise `max_players`, and to what?
+
+[Measurements](playtesting.md#room-for-many-hundreds) · [Decisions waiting](decisions.md#25-december--many-hundreds) · [How it works](technical-architecture.md#079--many-hundreds)
 
 ## 0.77 · Danger · 25 December
 

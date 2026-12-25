@@ -4,7 +4,7 @@ extends "res://vellum.gd"
 #   character  who they are, what they wear, what they are learning
 #   satchel    what they carry and how much more fits
 #   abilities  what they can take in hand or do, and which key does it
-#   ledger     training materials
+#   ledger     training materials, and a chart of where they lean (chart.gd)
 #   map        the painted world and where they stand in it (0.55)
 #   travelers  who is in the world and who their friends are (shared play)
 # Drawn here except for travelers, which is client/roster.gd placed inside,
@@ -28,6 +28,7 @@ signal changed
 signal dismissed
 signal turned                # another page is showing
 const Content = preload("res://content.gd")
+const Lean = preload("res://lean.gd")
 const WIDE := 372.0
 const HIGH := 612.0
 const LEFT := 18.0
@@ -47,6 +48,8 @@ var coast                    # for the Abilities page: what is in hand, and the 
 var who := ""                # shared play: this traveller's name
 var guest: Control           # the travelers page, when there is one
 var atlas := preload("res://atlas.gd").new()
+var chart := preload("res://chart.gd").new()
+var leaning := false         # the ledger is open at the chart
 var hover := Vector2(-1,-1)
 var controls := {}           # rect -> [subject, verb] on the page showing
 var slots := {}              # rect -> [item id, worn] on the page showing
@@ -79,6 +82,9 @@ func _ready():
 	position = Vector2(position.x-WIDE-20,20)
 	hide()
 	add_child(atlas)
+	add_child(chart)
+	chart.position = Vector2(LEFT,88)
+	chart.hide()
 	mirror.size = Vector2i(376,524)
 	mirror.own_world_3d = true
 	mirror.transparent_bg = true
@@ -106,11 +112,13 @@ func look():
 func refresh(profile):
 	book = profile
 	atlas.know(book)
+	chart.book = book
+	chart.queue_redraw()
 	look()
 	actor.show_stone(book.stone)
 	actor.outfit_from(book)
 	actor.show_torch(book.holding(book.TORCH))
-	if selected=="stone" and book.profession!="Healer":
+	if selected=="stone" and not book.has_ember():
 		selected = "sword"
 	if selected not in ["sword","stone"] and not book.bag.has(selected) and not book.outfit().values().has(selected):
 		var held := cells()
@@ -154,6 +162,7 @@ func unlock(on: bool):
 func settle():
 	mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS if visible and page=="character" else SubViewport.UPDATE_DISABLED
 	atlas.visible = page=="map"
+	chart.visible = page=="ledger" and leaning and Lean.here(book)
 	if visible and atlas.visible:
 		atlas.opened()
 	if guest:
@@ -311,6 +320,7 @@ func act(pair: Array):
 		"over": coast.bar.start_over()
 		"blade": request_blade.emit(pair[0]=="on")
 		"hold": request_hold.emit(pair[0])
+		"arm": coast.take_arm(pair[0])
 		"page": open(pair[0])
 		"turn": actor.rotation.y += float(pair[0])
 		"more": bag_page = (bag_page+1)%page_count()
@@ -324,6 +334,10 @@ func act(pair: Array):
 			else:
 				confirm = ""
 				ledger_action.emit(pair[0],"remove")
+		"leaf":
+			leaning = pair[0]=="chart"
+			confirm = ""
+			settle()
 		"cancel": confirm = ""
 		"train":
 			confirm = ""
@@ -397,6 +411,10 @@ func on_them(place: String) -> String:
 		"Ember": return "stone" if book.stone else ""
 		"Sword": return "sword" if book.worn.Right=="" and not book.sheathed else ""
 	return book.outfit()[place]
+
+# All of them, as the satchel shows them. An ember is anybody's who has lit one.
+func on_and_about() -> Array:
+	return ["Head","Neck","Mantle","Shirt","Gloves","Pants","Boots","Sword","Torch"]+(["Ember"] if book.has_ember() else [])
 
 # Whatever it is, off it goes. What has to stay says why.
 func take_off(place: String) -> bool:
@@ -511,8 +529,8 @@ func draw_character():
 				"Left hand":
 					if book.worn.Left:
 						icon(book.worn.Left,rect.get_center(),32)
-					elif book.stone:
-						glyph("stone",rect.get_center(),32,MUTED if book.dark else EMBER)
+					elif book.has_ember():
+						glyph("stone",rect.get_center(),32,MUTED if book.dark else EMBER if book.stone else Color(EMBER,.33))
 				"Bag": icon(book.pack,rect.get_center(),32)
 				_:
 					if book.outfit()[place]:
@@ -586,7 +604,7 @@ func draw_part(y: float):
 func draw_hand(y: float) -> Array:
 	var right := part=="Right hand"
 	var hand := "Right" if right else "Left"
-	var healer: bool = book.profession=="Healer"
+	var healer: bool = book.has_ember()
 	var choices := []       # [picture, held here, what to ask for, name, note]
 	if right:
 		var heavy: bool = "weighted_hilt" in book.visits
@@ -596,12 +614,16 @@ func draw_hand(y: float) -> Array:
 		choices.append(["close",book.worn.Right=="" and book.sheathed,["off","blade"],"Empty hand","Your %s is away. It comes out by itself when you strike." % called if book.sheathed else "Your %s would be put away." % called])
 		choices.append(["sword",book.worn.Right=="" and not book.sheathed,["on","blade"],arm.title+(", heavy hilt" if heavy else ""),
 			"Opens with a heavy blow. Every swing costs more Balance." if heavy else arm.note+(" Bram lends a heavier hilt." if arm.hands==1 else "")])
+		for id in book.arms:
+			if id!=book.wielded():
+				var more: Dictionary = book.Weapons.of(id)
+				choices.append(["arm:"+more.picture,false,[id,"arm"],more.title,more.note])
 	else:
 		var stowed: bool = healer and not book.stone
 		choices.append(["close",book.worn.Left=="" and not book.stone,["","stone" if book.stone else "hold"],"Empty hand",
 			"Your ember is stowed."+("" if book.dark else " Hold it to offer care.") if stowed else "Your ember would be stowed." if healer else "Healers hold a sun ember in this hand."])
 		if healer:
-			choices.append(["stone",book.stone,["","stone"],"Dark ember" if book.dark else "Sun ember","It has to be lit again. Ask Sella." if book.dark else "In your palm, ready to mend." if book.stone else "Hold it to offer care."])
+			choices.append(["stone",book.stone,["","stone"],book.ember_title(),"It has to be lit again. Ask Sella." if book.dark else "In your palm, ready to mend." if book.stone else "Hold it to offer care."])
 	for id in Wardrobe.ITEMS:
 		if Wardrobe.ITEMS[id].slot=="Hand" and (book.bag.has(id) or book.holding(id)):
 			choices.append([id,book.worn[hand]==id,[hand,"hold"],Wardrobe.ITEMS[id].title,
@@ -618,6 +640,7 @@ func draw_hand(y: float) -> Array:
 			"sword": glyph(book.Weapons.of(book.wielded()).picture,rect.get_center(),32,STEEL)
 			"stone": glyph("stone",rect.get_center(),32,MUTED if book.dark else EMBER)
 			"close": glyph("close",rect.get_center(),16,MUTED)
+			_ when c[0].begins_with("arm:"): glyph(c[0].trim_prefix("arm:"),rect.get_center(),32,STEEL)
 			_: icon(c[0],rect.get_center(),32)
 		if under or (c[1] and not told[0]):
 			told = [c[3],c[4]]
@@ -674,7 +697,7 @@ func draw_satchel():
 	caption("Wearing",LEFT,y,ACROSS*.62)
 	caption("At your belt",LEFT+ACROSS*.64,y,ACROSS*.36)
 	# What hangs at the belt says which hand it is in while it is out.
-	var row := ["Head","Neck","Mantle","Shirt","Gloves","Pants","Boots","Sword","Torch"]+(["Ember"] if book.profession=="Healer" else [])
+	var row := on_and_about()
 	var wide := floorf((ACROSS-4)/row.size())
 	for i in row.size():
 		var place: String = row[i]
@@ -809,7 +832,7 @@ func pair_of(rect: Rect2,id: String,count: int,one: Array,all: Array):
 func draw_belt_card(rect: Rect2):
 	var on := on_them("Sword" if selected=="sword" else "Ember")!=""
 	emblem(selected,rect.position+Vector2(36,40),46,1.0,selected=="stone" and book.dark,book.Weapons.of(book.wielded()).picture if selected=="sword" else "")
-	words(book.Weapons.of(book.wielded()).title if selected=="sword" else "Dark ember" if book.dark else "Sun ember",rect.position+Vector2(72,27),ACROSS-84,17,PAPER)
+	words(book.Weapons.of(book.wielded()).title if selected=="sword" else book.ember_title(),rect.position+Vector2(72,27),ACROSS-84,17,PAPER)
 	snug("It comes out by itself when you strike." if selected=="sword" else "It has to be lit again. Ask Sella." if book.dark else "Hold it to offer care.",rect.position+Vector2(72,46),ACROSS-80,13,MUTED)
 	words(("In your right hand" if selected=="sword" else "In your left hand") if on else "Put away",rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
 	button(ACTION,"off" if on else "on","blade" if selected=="sword" else "stone","Put away" if on else "Take in hand")
@@ -867,9 +890,41 @@ func socketed(rect: Rect2,id: String,across: float):
 
 # ---- ledger
 
+func leaf_tab(rect: Rect2,id: String,label: String,on: bool):
+	if not on:
+		controls[rect] = [id,"leaf"]
+	frame(rect,Color("27403a") if on else DARK,GOLD if on else Color("4b553f"))
+	words(label,Vector2(rect.position.x,rect.position.y+19),rect.size.x,14,GOLD if on else PAPER if rect.has_point(hover) else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
+
+# Under the chart: where they stand, and what they know about one class: the
+# one under the pointer, or else their own.
+func draw_chart():
+	var on: String = chart.find(hover-chart.position)
+	if on!=chart.chosen:
+		chart.chosen = on
+		chart.queue_redraw()
+	var line := Lean.stand(book.lessons)
+	draw_multiline_string(ThemeDB.fallback_font,Vector2(LEFT+10,428),line,HORIZONTAL_ALIGNMENT_CENTER,ACROSS-20,16,3,PAPER)
+	var about: Dictionary = Lean.DATA.classes[on if on else book.profession.to_lower()]
+	var box := Rect2(LEFT,476,ACROSS,78)
+	frame(box,DARK,Color("706447"))
+	chart.emboss(self,about,box.position+Vector2(36,39),22)
+	words(about.name,box.position+Vector2(74,28),ACROSS-86,18,GOLD)
+	passage(about.note,box.position+Vector2(74,48),ACROSS-86,14,PAPER,2)
+	title(Lean.DATA.ask,584,13,MUTED,0,int(WIDE))
+
 func draw_ledger():
-	words("Training materials",Vector2(LEFT,72),200,17,GOLD)
-	words("%d of %d places" % [book.materials.size(),book.Training.SLOTS],Vector2(LEFT,72),ACROSS,13,MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
+	var count := "%d of %d" % [book.materials.size(),book.Training.SLOTS]
+	if Lean.here(book):
+		# Two leaves: what they are learning, and where it has led them.
+		leaf_tab(Rect2(LEFT,51,ACROSS*.5-3,27),"books","Training  ·  "+count,not leaning)
+		leaf_tab(Rect2(LEFT+ACROSS*.5+3,51,ACROSS*.5-3,27),"chart","Where you lean",leaning)
+		if leaning:
+			draw_chart()
+			return
+	else:
+		words("Training materials",Vector2(LEFT,72),200,17,GOLD)
+		words(count+" places",Vector2(LEFT,72),ACROSS,13,MUTED,HORIZONTAL_ALIGNMENT_RIGHT)
 	# Since 0.40 a set shows how far it has gone in words, not lesson counts,
 	# and rows are compact so a larger ledger fits (wardrobe.gd ledger_rows).
 	var y := 84.0

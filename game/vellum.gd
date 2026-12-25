@@ -77,10 +77,11 @@ const PICTURES := {
 	"glints":"goods/glints","stone":"own/ember","still":"own/crescent","sword":"goods/sword","knife":"tools/knife","maul":"tools/hammer","shield":"goods/shield",
 	"Fitness":"skills/fitness","Renewal":"skills/renewal","Poise":"skills/poise","Footwork":"skills/footwork","Dodge":"skills/dodge",
 	"Aim":"skills/aim","Force":"skills/force","Endurance":"skills/endurance","Vanguard":"skills/vanguard","Flow":"skills/flow","Kindling":"skills/flow",
-	"Mending":"skills/mending","Solace":"skills/solace","Stewardship":"skills/stewardship","Spirit":"hud/spirit",
+	"Mending":"skills/mending","Solace":"skills/solace","Watch":"markers/watchtower","Tending":"markers/campfire","Stewardship":"skills/stewardship","Spirit":"hud/spirit",
 	"Raising":"care/raise","Houndlore":"creatures/wolf","Pathfinding":"markers/signpost","Challenge":"goods/shield",
 	"Traveller":"professions/traveller","Fighter":"professions/fighter","Healer":"professions/healer",
-	"map":"hud/map","satchel":"hud/satchel","chest":"dock/crate","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","system":"hud/settings","speak":"hud/speak",
+	"class_anchor":"dock/anchor","class_beacon":"own/ring-fire","class_wayfarer":"own/kettle","class_healer":"own/ember-hand",
+	"ash_rod":"professions/fishing","map":"hud/map","satchel":"hud/satchel","chest":"dock/crate","ledger":"hud/ledger","character":"hud/character","travelers":"hud/online","system":"hud/settings","speak":"hud/speak",
 	"abilities":"hud/balance","where":"hud/facing",
 	"close":"hud/close","leave":"hud/leave","aid":"care/bandage","root":"herbs/root","lesson":"hud/lesson-time","note":"hud/note",
 	"share":"care/share","sense":"hud/sense","friend":"hud/letter",
@@ -129,6 +130,8 @@ func icon(id: String,center: Vector2,across:=36.0,fade:=1.0):
 		tint.a = fade
 		if not glyph(id,center,across,tint):
 			sketch(id,center)
+	elif Wardrobe.RODS.has(id):
+		glyph(id,center,across,Color(ROD_TINT,fade))
 	elif Wardrobe.BAGS.has(id):
 		glyph("satchel",center,across,Color(BAG_TINTS[mini(Wardrobe.BAGS.keys().find(id),BAG_TINTS.size()-1)],fade))
 
@@ -160,6 +163,7 @@ func draw_bow(center: Vector2,across: float,tint: Color):
 		draw_colored_polygon([tip+away*barb*.6,tip-away*barb*.7+away.orthogonal()*barb*.75,tip-away*barb*.7-away.orthogonal()*barb*.75],ink)
 
 const BAG_TINTS := ["c9a56b","ddd3b4","b07a4b"]
+const ROD_TINT := "e6cf9c"
 
 # Drawn by hand, for anything the library has no picture of.
 func sketch(id: String, center: Vector2):

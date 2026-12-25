@@ -251,7 +251,7 @@ func rules():
 	a.book.worn.Gloves = "leather_gloves"
 	a.book.worn.Shirt = "fine_shirt"
 	var row: Array = Protocol.decode_snapshot(Protocol.encode_snapshot(w.snapshot(t),w.habitat.actors),w.habitat.actors)[1].Mara
-	check(row[42]=="leather_gloves" and row[21]=="fine_shirt" and row[41]==false,"others see them")
+	check(row[43]=="leather_gloves" and row[21]=="fine_shirt" and row[42]==false,"others see them")
 	w.checkpoint(a)
 	w.leave("Mara")
 	check(w.join("Mara",3)=="" and w.people.Mara.book.worn.Gloves=="leather_gloves" and w.people.Mara.book.worn.Shirt=="fine_shirt","still on after a save")

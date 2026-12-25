@@ -1,14 +1,16 @@
-The Clearing: host guide
-========================
+Thrice Owed: host guide
+=======================
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.77.0. The server uses protocol 67 and should report tile check `59afa3c37ae7`. Existing saves still work and are kept as archive 23 from then on, so **back up world-data first**: 0.75 and earlier cannot read a traveler saved by 0.76. Keep your world-data folder when updating.
+Update players and host together to 0.84.0. The server uses protocol 74 and should report tile check `59afa3c37ae7`. Existing saves still work and are kept as archive 27 from then on, so **back up world-data first**: 0.83 and earlier cannot read a traveler saved by 0.84. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
-- The program is `clearing-server` on Linux, `The Clearing Server.exe` on Windows, or `The Clearing.app` with Start Server.command on a Mac.
+- The program is `clearing-server` on Linux, `Thrice Owed Server.exe` on Windows, or `Thrice Owed.app` with Start Server.command on a Mac.
 - The world-data folder holds accounts, travelers, invitations, settings, the server identity and backups.
+
+The game was called The Clearing before, and its packages up to 0.36.3 still are. World-data, `clearing-server` and the Linux service `clearing` keep their names, so an existing server updates as usual. On Windows the firewall asks once more, because the program has a new name.
 
 Copy world-data to another computer and the same world continues there. Everything else can be downloaded again.
 
@@ -35,13 +37,25 @@ Home hosting is worth knowing about, but it is fragile:
 [1] docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/ (prices change; check before buying)
 [2] docs.oracle.com/iaas/Content/FreeTier/resourceref.htm
 
-**How big a computer.** The server uses one processor core, however many there are, so a fast core matters and more cores don't. It needs about 550 MB of memory since 0.77, which has twice the creatures. On a slow 2.1 GHz cloud core, 50 people in one crowd or 60 spread about ran at full speed, and 80 were too many ([measurements](playtesting.md#room-for-more-people)). Each player receives about 15 to 20 kB a second when people are spread about, and about 100 kB a second in a crowd of 50.
+**How big a computer.** One processor core does the world, and its speed decides how many people fit. Beside it the server uses about a third of a core for every hundred people (network, encryption, pictures of who is about) and very little for saving. So take two cores for up to 100 people and four for more, and rather faster ones than more of them.
+
+On a slow 2.1 GHz cloud core ([measurements](playtesting.md#room-for-many-hundreds)):
+
+| People at once | How it ran |
+| ---: | --- |
+| 100, spread about or in one crowd | Full speed, with a third of the time to spare or more |
+| 140 to 150 spread about, or 200 in one crowd | 56 to 59 steps of 60 a second: as good as full speed |
+| 200 spread about | 47 of 60: everything a little slower |
+| 300 spread about | 28 of 60: half speed |
+
+It needs about 450 MB of memory with 100 people and 480 MB with 300. Each player receives about 5 kB a second when people are spread about, and 15 to 25 kB in a crowd of 100 to 200.
 
 `status` shows how hard it is working, over the last ten seconds:
 
-    Load: 11.5 ms a tick, 95 in 100 under 23.2, worst 34.7 (16.7 is all there is) · 60.0 of 60 ticks a second
+    Load: 11.7 ms a tick, 95 in 100 under 19.0, worst 35.6 (16.7 is all there is) · 60.0 of 60 ticks a second
+    Beside it: 22% of a core at the doors · 0 saves waiting
 
-When the last number stays under 60, there are too many people for that computer. The world then runs slow for everybody, and the log says so. Lower `max_players` or move to a faster core.
+When the last number of the first line stays under 60, there are too many people for that computer. The world then runs slow for everybody, and the log says so. Lower `max_players` or move to a faster core. In the second line there is a number for each [port](#more-than-100-people). One that stays near 100% is as busy as it can be: use more ports. Saves waiting should be a handful.
 
 ## 2. Try it on your Mac first
 
@@ -66,7 +80,7 @@ This is a good proof that everything works, and good for evenings at home. The w
    - Avoid Desktop, Documents and Downloads if OneDrive syncs them. Syncing can lock a save file while the server is writing it.
    - Avoid Program Files, because writing there needs administrator rights.
 4. Double-click **Start Server.bat**. The window should say `Kettlewick listening * UDP 32732`.
-   - The first time, Windows Defender Firewall asks about The Clearing Server. Tick **Private networks** only and choose Allow. If you dismissed it, open Windows Security, then Firewall & network protection, then Allow an app through firewall.
+   - The first time, Windows Defender Firewall asks about Thrice Owed Server. Tick **Private networks** only and choose Allow. If you dismissed it, open Windows Security, then Firewall & network protection, then Allow an app through firewall.
    - A `world-data` folder appears beside the program. That folder is your world.
 5. Type `invite 3 7` and press Enter. You get one code that works three times for seven days, enough for you and a test account. If typing in the server window does nothing, double-click **Admin.bat** and type it there instead.
 
@@ -76,7 +90,7 @@ Leave the server window open while anyone plays.
 
 **On the same PC.**
 
-1. Extract the Windows client ZIP to another folder and open The Clearing.exe.
+1. Extract the Windows client ZIP to another folder and open Thrice Owed.exe.
 2. At the Server screen, enter address `127.0.0.1` and port `32732`, then choose Save.
 3. Choose Create an account, use the invitation code, make a traveler and Enter.
 
@@ -92,7 +106,7 @@ Leave the server window open while anyone plays.
 2. Check that you are not behind carrier-grade NAT (section 1).
 3. Find your public address with a site such as whatismyip.
 4. Type `stop` in the server window. Open `world-data\server.cfg` in Notepad, set `public_address="YOUR.PUBLIC.ADDRESS"` and save. Start the server again.
-5. `world-data\connect.cfg` now holds that address and the server's identity. Copy it into the client folder, beside The Clearing.exe. Zip the folder and send it to your friend. No rebuild is needed; `package.sh --connect` does the same thing in one step.
+5. `world-data\connect.cfg` now holds that address and the server's identity. Copy it into the client folder, beside Thrice Owed.exe. Zip the folder and send it to your friend. No rebuild is needed; `package.sh --connect` does the same thing in one step.
 6. Make your friend their own invitation with `invite` and send the code separately.
 
 At home, keep using the PC's local address. Many routers can't reach their own public address from inside the house.
@@ -239,7 +253,7 @@ On Windows use Admin.bat. On a Mac use Server Admin.command. In a server window,
 | Stop safely | `systemctl stop clearing` | type `stop` in its window, or Stop Server.bat | type `stop`, or press Ctrl+C in its window |
 | Logs | `journalctl -u clearing -f` | its window | its window |
 
-Stopping safely saves every traveler and writes a backup. If the computer loses power instead, the server will have saved within the last quarter second of play.
+Stopping safely saves every traveler and writes a backup. If the computer loses power instead, the server will have saved within the last quarter second of play or a little more.
 
 ## 7. Backups
 
@@ -308,6 +322,18 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.84.0 build uses protocol 74 and traveler archive 27, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by this one. The land is as it was. Nothing needs setting up.
+
+The 0.83.0 build uses protocol 73 and traveler archive 26, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by this one. The land is as it was. Nothing needs setting up.
+
+The 0.82.0 build uses protocol 72 and traveler archive 25, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by this one. The land is as it was. In a shared world nothing else changes yet: what a people is born with is for playing alone until it has been tried. Nothing needs setting up.
+
+The 0.80.0 build uses protocol 70 and traveler archive 24, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by this one. The land is as it was. Nothing needs setting up.
+
+The 0.81.0 build uses protocol 71 and traveler archive 24, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): every earlier version refuses a traveler saved by this one. The land is as it was. Nothing needs setting up.
+
+The 0.79.0 build uses protocol 69 and still traveler archive 23, so the server and every player must update together. The land and the saves are as they were. Up to 100 `max_players` nothing needs setting up. If yours is higher, the server now uses [more than one port](#more-than-100-people), and you have to open them.
 
 The 0.77.0 build uses protocol 67 and still traveler archive 23, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder): 0.76 refuses a traveler who carries one of the four new things creatures leave behind. The land is as it was, with nearly twice as many creatures on it. In our tests the server needed about 130 MB more memory for them, and about 5% more of its processor with sixty people on. Nothing needs setting up.
 
@@ -432,8 +458,9 @@ Stop the server before editing world-data/server.cfg.
 | bind_address | * | Network interface. 127.0.0.1 keeps it on this computer. |
 | port | 32732 | UDP port |
 | registration | invite | invite, open (anyone who can reach the server) or closed |
-| max_players | 24 | Travelers in the world at once, up to 200. Watch `status` as you raise it, and keep `max_connections` well above it. |
+| max_players | 24 | Travelers in the world at once, up to 1,000. Watch `status` as you raise it, and keep `max_connections` well above it. |
 | max_connections | 48 | Including people at the gate |
+| doors | 0 | How many UDP ports the server uses, from `port` on. 0 lets it choose: one for every hundred of `max_players`. See [below](#more-than-100-people). |
 | characters_per_account | 4 | |
 | idle_minutes | 60 | Save and sign out travelers left idle |
 | backup_hours | 6 | Automatic backup interval |
@@ -441,6 +468,19 @@ Stop the server before editing world-data/server.cfg.
 | auth_per_minute | 8 | Sign-in attempts per address each minute |
 | password_iterations | 600000 | Password hashing strength |
 | motd | (empty) | A short line at the gate |
+
+### More than 100 people
+
+Up to `max_players=100` nothing changes: one port. Above that the server opens another UDP port for each further hundred, right after the first. With `max_players=300` those are 32732, 32733 and 32734.
+
+1. Open all of them wherever you opened the first: the provider's firewall, `ufw allow 32732:32734/udp`, or your router.
+2. Restart the server. Its window names each port it listens on.
+
+Players still type or are sent the first one only. The server shows them on to the port with the fewest people before they sign in. If they can't reach that one, they stay at the first, which then has more to do.
+
+Raise `max_players` in steps, with `status` open while people play. Nobody has seen a real crowd of players yet. The numbers above come from programs that walk, hunt and heal.
+
+When many sign in within the same minute, for example after an update, some are asked to try again in a moment. Checking a password is slow on purpose. The server checks as many at once as it has cores beyond two.
 
 ## Open questions (optional)
 
@@ -498,5 +538,5 @@ Not covered yet:
 | Development mode only listens on this computer | `dev` is for testing only. Start without it. |
 | Unreadable account file … | Restore the newest backup (section 8). |
 | BACKUP FAILED | The disk is probably full. Free space. Older backups were kept. |
-| Friends cannot connect | Check that the server is running (`systemctl status clearing`). Check the firewall rule for UDP 32732 and the address in their download. |
+| Friends cannot connect | Check that the server is running (`systemctl status clearing`). Check the firewall rule for UDP 32732 and the address in their download. Above 100 `max_players` there are [more ports](#more-than-100-people). |
 | A friend sees "identity has changed" | Did you rebuild world-data without its identity folder? Restore identity/ from a backup, or send new downloads. |

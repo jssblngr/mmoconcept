@@ -40,7 +40,7 @@ class Conn:
 		mp.connected_to_server.connect(func(): state = "connected")
 		mp.connection_failed.connect(func(): state = "failed")
 		mp.server_disconnected.connect(func(): state = "closed")
-		mp.peer_packet.connect(func(_id,b): packets.append([b[0],b if b[0] in [Protocol.S_SNAPSHOT,Protocol.S_WEATHER,Protocol.S_SKY] else Protocol.read_message(b)]))
+		mp.peer_packet.connect(func(_id,b): packets.append([b[0],b if b[0] in [Protocol.S_PICTURE,Protocol.S_LOOKS,Protocol.S_WEATHER,Protocol.S_SKY] else Protocol.read_message(b)]))
 		var peer := ENetMultiplayerPeer.new()
 		peer.create_client("127.0.0.1",port)
 		if dtls:
@@ -147,7 +147,7 @@ func passage(c: Conn):
 	check(berth.name=="Ember" and berth.voyage=={"stage":0,"sex":"","people":"","rats":0,"guise":[0,0,0,0,0,0,0,0,0,0]},"a new traveler starts at sea")
 	check(berth.get("hour") is float and berth.hour>=0 and berth.hour<24 and berth.get("moon") is float,"and is told the hour ashore, for when they land")
 	await create_timer(.4).timeout
-	check(c.of(Protocol.S_ENTERED).is_empty() and c.of(Protocol.S_SNAPSHOT).is_empty(),"and is told nothing of the world")
+	check(c.of(Protocol.S_ENTERED).is_empty() and c.of(Protocol.S_PICTURE).is_empty(),"and is told nothing of the world")
 	# Neither nobody, nor the hood, nor something else.
 	for body in ["cloaked","giant"]:
 		c.json(["land",body])
@@ -379,8 +379,8 @@ func first():
 	check(ash.of(Protocol.S_CHARACTERS).back().characters[0].aboard,"who is still at sea")
 	await passage(ash)
 	check(ash.of(Protocol.S_ENTERED).size()==1,"enter owned traveler")
-	await wait(func(): return ash.of(Protocol.S_SNAPSHOT).size()>3)
-	check(ash.of(Protocol.S_SNAPSHOT).size()>3,"snapshots flow")
+	await wait(func(): return ash.of(Protocol.S_PICTURE).size()>3)
+	check(ash.of(Protocol.S_PICTURE).size()>3,"snapshots flow")
 	await ask(ash)
 
 	var ash_token: String = ""
@@ -531,7 +531,7 @@ func ask(c: Conn):
 	var steps := 0
 	for i in 1800:
 		steps = i
-		var away: Vector2 = Residents.PEOPLE[WHO].place-place(c.of(Protocol.S_SNAPSHOT).back(),"Ember")
+		var away: Vector2 = Residents.PEOPLE[WHO].place-place(c.of(Protocol.S_PICTURE).back(),"Ember")
 		# Right up to her: in the evening somebody else sits a step west of the
 		# font, and whoever is nearest is the one who answers.
 		if away.length()<1.0:
@@ -544,7 +544,7 @@ func ask(c: Conn):
 	await wait(func(): return c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]==WHO))
 	var greeted: bool = c.of(Protocol.S_RECORD).any(func(r): return r[2].has("message") and r[3]==WHO)
 	if not greeted:
-		print("After %d steps at %s; Sella is at %s" % [steps,place(c.of(Protocol.S_SNAPSHOT).back(),"Ember"),Residents.PEOPLE[WHO].place])
+		print("After %d steps at %s; Sella is at %s" % [steps,place(c.of(Protocol.S_PICTURE).back(),"Ember"),Residents.PEOPLE[WHO].place])
 	check(greeted,"Sella greets")
 	c.json(["act",number+1,"ask",WHO,"Is Ember a good name?"])
 	await wait(func(): return service.is_connection_available())
@@ -556,13 +556,8 @@ func ask(c: Conn):
 	service.stop()
 
 # Where a traveller stands, from the raw snapshot (Protocol.put_row).
-func place(b: PackedByteArray,who: String) -> Vector2:
-	var name_bytes := who.to_utf8_buffer()
-	var at := 10
-	if b.size()<at+1+name_bytes.size()+8 or b[9]<1 or b.slice(at+1,at+1+b[at])!=name_bytes:
-		return Vector2.INF
-	at += 1+b[at]
-	return Vector2(b.decode_float(at),b.decode_float(at+4))
+func place(b: PackedByteArray,_who: String) -> Vector2:
+	return Vector2(b.decode_float(10),b.decode_float(14)) if b.size()>18 and b[5]&1 else Vector2.INF
 
 func answer(service: TCPServer,words: String) -> String:
 	var s := service.take_connection()
