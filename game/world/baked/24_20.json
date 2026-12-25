@@ -367,7 +367,9 @@
 		[4620.7,3941.5,0.856]
 	],
 	"groups": [30,1,2,1,6,1,1,1,1,1,1,1,1,1,1,2,7,1,2,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl24_20a","creature":"hare","count":4,"at":[4616.5,3922.5],"variant":"field_hare: 4, jack_hare: 1"}
+	],
 	"residents": [
 		{"name":"Tolliver","resident":"tollkeeper","at":[4645.0,3858.4]},
 		{"name":"Edda","resident":"tollcaptain","at":[4657.2,3852.1]},

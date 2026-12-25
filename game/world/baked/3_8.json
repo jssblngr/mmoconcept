@@ -297,7 +297,9 @@
 	],
 	"circles": [],
 	"groups": [],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl3_8a","creature":"crab","count":4,"at":[752.5,1686.5],"variant":"shingle_crab: 3, cove_crab: 1, blue_crab: 2"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

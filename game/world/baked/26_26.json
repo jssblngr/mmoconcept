@@ -320,7 +320,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow26_26a","creature":"fox","count":1,"at":[5151.5,5106.5],"variant":"red_fox"},
-		{"name":"Meadow26_26k","creature":"deer","count":4,"at":[5075.5,5020.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow26_26k","creature":"deer","count":4,"at":[5075.5,5020.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl26_26a","creature":"bristleback","count":2,"at":[5151.5,5001.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

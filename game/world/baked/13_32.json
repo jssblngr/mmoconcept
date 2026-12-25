@@ -394,7 +394,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow13_32a","creature":"bristleback","count":1,"at":[2606.5,6215.5],"variant":"bristleback: 3, pale_bristleback: 1"}
+		{"name":"Meadow13_32a","creature":"bristleback","count":1,"at":[2606.5,6215.5],"variant":"bristleback: 3, pale_bristleback: 1"},
+		{"name":"Prowl13_32a","creature":"hound","count":3,"at":[2580.5,6300.5],"variant":"ash_hound"},
+		{"name":"Prowl13_32b","creature":"hare","count":4,"at":[2522.5,6265.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl13_32c","creature":"hound","count":2,"at":[2658.5,6267.5],"variant":"surf_hound"},
+		{"name":"Prowl13_32d","creature":"fox","count":1,"at":[2541.5,6165.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

@@ -422,7 +422,9 @@
 	"groups": [2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"BarrowMossback","creature":"mossback","count":1,"at":[3192.0,4252.0],"variant":"elder_mossback"},
-		{"name":"Heath16_22f","creature":"marmot","count":4,"at":[3083.5,4322.5],"variant":"moor_marmot"}
+		{"name":"Heath16_22f","creature":"marmot","count":4,"at":[3083.5,4322.5],"variant":"moor_marmot"},
+		{"name":"Prowl16_22a","creature":"grouse","count":4,"at":[3250.5,4305.5],"variant":"moor_grouse"},
+		{"name":"Prowl16_22b","creature":"stoat","count":4,"at":[3176.5,4349.5],"variant":"dusk_stoat: 1, white_stoat: 2"}
 	],
 	"residents": [],
 	"regions": [],

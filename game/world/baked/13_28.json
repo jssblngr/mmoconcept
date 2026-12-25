@@ -334,7 +334,8 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Shore13_28a","creature":"heron","count":1,"at":[2646.5,5458.5],"variant":"grey_heron"},
-		{"name":"Shore13_28o","creature":"heron","count":1,"at":[2527.5,5459.5],"variant":"grey_heron"}
+		{"name":"Shore13_28o","creature":"heron","count":1,"at":[2527.5,5459.5],"variant":"grey_heron"},
+		{"name":"Prowl13_28a","creature":"fox","count":1,"at":[2597.5,5513.5],"variant":"red_fox"}
 	],
 	"residents": [],
 	"regions": [],

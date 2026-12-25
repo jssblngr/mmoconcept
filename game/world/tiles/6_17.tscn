@@ -587,3 +587,15 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 132.
 creature = "bristleback"
 variant = "bristleback"
 count = 1
+
+[node name="Prowl6_17a" type="Node3D" parent="Markers" unique_id=1489129119 instance=ExtResource("9_r9")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 148.50, 14.36, -112.50)
+creature = "bristleback"
+variant = "bristleback: 4, rust_bristleback: 1"
+count = 1
+
+[node name="Prowl6_17b" type="Node3D" parent="Markers" unique_id=1704271198 instance=ExtResource("9_r9")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 20.50, 7.66, -41.50)
+creature = "hound"
+variant = "holt_hound"
+count = 2

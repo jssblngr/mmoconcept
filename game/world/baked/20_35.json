@@ -1009,7 +1009,10 @@
 	],
 	"groups": [1,1,1,96,8,8,5,7,27,27,27,27,27,27,1,5,27,1,1,14,2,1,1,5,1,5,1,5,1,27,27,27,3,2,1,2,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,1,1,1,1,1,1,1,1,1,1,1,1,27,27,27,27,27,27,27,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Felled20_35a","creature":"grouse","count":5,"at":[3954.5,6767.5],"variant":"wood_grouse"}
+		{"name":"Felled20_35a","creature":"grouse","count":5,"at":[3954.5,6767.5],"variant":"wood_grouse"},
+		{"name":"Prowl20_35a","creature":"beetle","count":3,"at":[3915.5,6834.5],"variant":"horned_beetle: 1, rust_beetle: 2"},
+		{"name":"Prowl20_35b","creature":"beetle","count":1,"at":[3960.5,6885.5],"variant":"horned_beetle: 1, rust_beetle: 2"},
+		{"name":"Prowl20_35c","creature":"boar","count":2,"at":[4019.5,6792.5],"variant":"sow: 2, red_boar: 2, tusker: 1"}
 	],
 	"residents": [
 		{"name":"Hob","resident":"sawyer","at":[3891.0,6741.0]},

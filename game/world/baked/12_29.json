@@ -355,7 +355,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow12_29a","creature":"deer","count":4,"at":[2339.5,5696.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow12_29b","creature":"hare","count":3,"at":[2440.5,5608.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow12_29b","creature":"hare","count":3,"at":[2440.5,5608.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl12_29a","creature":"fox","count":1,"at":[2464.5,5718.5],"variant":"red_fox"},
+		{"name":"Prowl12_29b","creature":"strider","count":2,"at":[2405.5,5681.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl12_29c","creature":"boar","count":3,"at":[2329.5,5628.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

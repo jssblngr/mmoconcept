@@ -328,7 +328,8 @@
 	"groups": [5,5,1,1,1,1,1,1,5,1,1,1,2,1,1],
 	"dens": [
 		{"name":"Marsh11_15a","creature":"toad","count":2,"at":[2127.5,3000.5],"variant":"bog_toad: 3, king_toad: 1"},
-		{"name":"Shore11_15y","creature":"piper","count":6,"at":[2271.5,3028.5],"variant":"shore_piper"}
+		{"name":"Shore11_15y","creature":"piper","count":6,"at":[2271.5,3028.5],"variant":"shore_piper"},
+		{"name":"Prowl11_15a","creature":"toad","count":3,"at":[2121.5,2933.5],"variant":"bog_toad: 3, king_toad: 1, red_toad: 2"}
 	],
 	"residents": [],
 	"regions": [],

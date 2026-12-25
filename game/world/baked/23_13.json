@@ -405,7 +405,11 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow23_13a","creature":"grouse","count":5,"at":[4546.5,2571.5],"variant":"meadow_grouse"},
-		{"name":"Meadow23_13n","creature":"hare","count":3,"at":[4424.5,2563.5],"variant":"field_hare: 4, jack_hare: 1"}
+		{"name":"Meadow23_13n","creature":"hare","count":3,"at":[4424.5,2563.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl23_13a","creature":"hound","count":2,"at":[4465.5,2626.5],"variant":"holt_hound"},
+		{"name":"Prowl23_13b","creature":"hound","count":2,"at":[4579.5,2512.5],"variant":"holt_hound"},
+		{"name":"Prowl23_13c","creature":"stoat","count":2,"at":[4482.5,2519.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl23_13d","creature":"bristleback","count":1,"at":[4601.5,2646.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

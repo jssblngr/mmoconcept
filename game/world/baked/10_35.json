@@ -422,7 +422,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath10_35b","creature":"marmot","count":5,"at":[2044.5,6843.5],"variant":"moor_marmot"}
+		{"name":"Heath10_35b","creature":"marmot","count":5,"at":[2044.5,6843.5],"variant":"moor_marmot"},
+		{"name":"Prowl10_35a","creature":"bristleback","count":1,"at":[1958.5,6870.5],"variant":"rust_bristleback: 3, black_bristleback: 1"},
+		{"name":"Prowl10_35b","creature":"gulon","count":1,"at":[1972.5,6773.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl10_35c","creature":"grouse","count":6,"at":[2056.5,6757.5],"variant":"moor_grouse"}
 	],
 	"residents": [],
 	"regions": [],

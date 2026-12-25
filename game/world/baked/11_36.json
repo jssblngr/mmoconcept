@@ -454,7 +454,12 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath11_36b","creature":"deer","count":4,"at":[2270.5,6935.5],"variant":"stag: 1, doe: 3"}
+		{"name":"Heath11_36b","creature":"deer","count":4,"at":[2270.5,6935.5],"variant":"stag: 1, doe: 3"},
+		{"name":"Prowl11_36a","creature":"bristleback","count":1,"at":[2135.5,7079.5],"variant":"rust_bristleback: 3, black_bristleback: 1"},
+		{"name":"Prowl11_36b","creature":"grouse","count":6,"at":[2287.5,6999.5],"variant":"moor_grouse"},
+		{"name":"Prowl11_36c","creature":"hound","count":2,"at":[2196.5,7012.5],"variant":"ash_hound"},
+		{"name":"Prowl11_36d","creature":"hound","count":3,"at":[2278.5,7070.5],"variant":"ash_hound"},
+		{"name":"Prowl11_36e","creature":"stoat","count":4,"at":[2144.5,6967.5],"variant":"dusk_stoat: 1, white_stoat: 2"}
 	],
 	"residents": [],
 	"regions": [],

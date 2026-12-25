@@ -319,7 +319,8 @@
 	"groups": [5,3,1,1,1,2,5,1],
 	"dens": [
 		{"name":"NorthBeachCrabs2","creature":"crab","count":3,"at":[904.0,4910.0],"variant":"shingle_crab: 4, cove_crab: 1"},
-		{"name":"Beach4_25f","creature":"piper","count":7,"at":[899.5,4836.5],"variant":"shore_piper"}
+		{"name":"Beach4_25f","creature":"piper","count":7,"at":[899.5,4836.5],"variant":"shore_piper"},
+		{"name":"Prowl4_25a","creature":"piper","count":4,"at":[844.5,4943.5],"variant":"shore_piper"}
 	],
 	"residents": [],
 	"regions": [],

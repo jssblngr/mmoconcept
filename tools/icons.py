@@ -62,6 +62,26 @@ CATALOGUE = {
         ("cape-short", "lucasms/cloak", "Short cape or coat", ["tide"]),
         ("circlet", "delapouite/jewel-crown", "Head slot, circlet", ["crown"]),
         ("hood", "lorc/hood", "Raise or lower hood", ["hood"]),
+        ("skirt-short", "delapouite/skirt", "Pants slot, short skirt", ["skirt_short"]),
+        ("coat-quilted", "delapouite/moncler-jacket", "Shirt slot, quilted coat", ["quilted_coat"]),
+        ("hat-felt", "delapouite/outback-hat", "Head slot, felt hat", ["felt_hat"]),
+        ("ankle-wraps", "delapouite/foot-plaster", "Boots slot, for feet no boot fits", ["ankle_wraps"]),
+    ],
+    "armour": [
+        ("leather-chest", "delapouite/leather-armor", "Leather jerkin", ["leather_chest"]),
+        ("leather-legs", "delapouite/greaves", "Leather leggings", ["leather_legs"]),
+        ("leather-gloves", "delapouite/gloves", "Leather gloves", ["leather_gloves"]),
+        ("leather-boots", "lorc/boots", "Leather boots", ["leather_boots"]),
+        ("mail-chest", "lorc/mail-shirt", "Mail shirt", ["mail_chest"]),
+        ("mail-legs", "delapouite/armor-cuisses", "Mail leggings", ["mail_legs"]),
+        ("mail-gloves", "delapouite/winter-gloves", "Mail mittens", ["mail_gloves"]),
+        ("mail-boots", "lorc/steeltoe-boots", "Boots plated down the front", ["mail_boots"]),
+        ("plate-chest", "delapouite/chest-armor", "Breastplate", ["plate_chest"]),
+        ("plate-legs", "delapouite/leg-armor", "Plate for the legs", ["plate_legs", "requited_legs"]),
+        ("plate-gloves", "delapouite/gauntlet", "Gauntlets", ["plate_gloves"]),
+        ("plate-boots", "delapouite/metal-boot", "Plate shoes", ["plate_boots", "requited_boots"]),
+        ("plate-helm", "lorc/visored-helm", "Closed helm", ["plate_helm"]),
+        ("requited-chest", "lorc/breastplate", "The Requited's breastplate", ["requited_chest"]),
     ],
     "goods": [
         ("barley", "lorc/wheat", "Sun barley trade good", ["grain"]),
@@ -338,62 +358,23 @@ SITES = {
 
 
 def write_credits():
-    """Write game/CREDITS.md from icons.json and the texture manifest."""
+    """Bring the icon rows of game/CREDITS.md up to date. The rest of that file is
+    written by hand and by other tools, so nothing else in it is touched."""
     icons = json.loads((OUT / "icons.json").read_text())["icons"]
-    tex_path = ROOT / "game" / "art" / "textures" / "textures.json"
-    textures = json.loads(tex_path.read_text())["textures"] if tex_path.exists() else []
     by_author = {}
     for e in icons:
         by_author.setdefault((e["author"], e["licence"]), []).append(e["original_name"])
-    lines = [
-        "# Credits",
-        "",
-        "Credits for the icon and surface libraries in game/icons and game/art/textures.",
-        "Provenance for the project's other art is recorded in docs/art.md and",
-        "docs/traveler.md.",
-        "",
-        "## Icons · game-icons.net",
-        "",
-        "Icons made by Lorc, Delapouite, Caro Asercion, Skoll, Lucas, Sbed, Faithtoken,",
-        "Willdabeast, Carl Olsen and Zeromancer, from https://game-icons.net.",
-        "",
-        "Licensed under Creative Commons Attribution 3.0 (CC BY 3.0),",
-        "https://creativecommons.org/licenses/by/3.0/, except Zeromancer's icon, which is",
-        "CC0. Changes: the black background was removed and each icon recoloured to a",
-        "single white shape so the game can tint it. Source: https://github.com/game-icons/icons",
-        f"at commit {COMMIT[:12]}. Per-icon sources are in game/icons/icons.json.",
-        "",
-        "Icon titles below are as published on game-icons.net, where each can be found",
-        "at https://game-icons.net/1x1/<author>/<title>.html.",
-        "",
-        "| Author | Licence | Icons |",
-        "| --- | --- | --- |",
-    ]
+    rows = []
     for (author, licence), ids in sorted(by_author.items(), key=lambda kv: -len(kv[1])):
         name = f"[{author}]({SITES[author]})" if author in SITES else author
-        lines.append(f"| Icons made by {name} | {licence} | {len(ids)}: {', '.join(sorted(ids))} |")
-    if textures:
-        lines += [
-            "",
-            "## Surface textures · Poly Haven",
-            "",
-            "Courtesy credit; these are CC0 1.0 (https://polyhaven.com/license) and need no",
-            "attribution. Downscaled, softened and recoloured by tools/textures.py.",
-            "",
-            "| Surface | Source | Authors |",
-            "| --- | --- | --- |",
-        ]
-        for t in textures:
-            authors = "; ".join(f"{a} ({r})" if r != "All" else a for a, r in t["author_roles"].items())
-            lines.append(f"| {t['id']} | [{t['source']}]({t['source_url']}) | {authors} |")
-    lines += [
-        "",
-        "## Engine",
-        "",
-        "Made with Godot Engine (https://godotengine.org/license), MIT licence.",
-        "",
-    ]
-    (ROOT / "game" / "CREDITS.md").write_text("\n".join(lines))
+        rows.append(f"| Icons made by {name} | {licence} | {len(ids)}: {', '.join(sorted(ids))} |")
+    path = ROOT / "game" / "CREDITS.md"
+    lines = path.read_text().split("\n")
+    mine = [i for i, line in enumerate(lines) if line.startswith("| Icons made by ")]
+    if not mine or mine != list(range(mine[0], mine[-1] + 1)):
+        sys.exit("game/CREDITS.md: the icon table is not where it was; put it right by hand")
+    lines[mine[0]:mine[-1] + 1] = rows
+    path.write_text("\n".join(lines))
 
 
 def main():

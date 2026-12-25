@@ -314,7 +314,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Shore26_15n","creature":"heron","count":2,"at":[5146.5,2926.5],"variant":"grey_heron"}
+		{"name":"Shore26_15n","creature":"heron","count":2,"at":[5146.5,2926.5],"variant":"grey_heron"},
+		{"name":"Prowl26_15a","creature":"stoat","count":4,"at":[5121.5,3001.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

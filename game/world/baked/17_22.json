@@ -424,7 +424,9 @@
 	"dens": [
 		{"name":"Heath17_22b","creature":"marmot","count":5,"at":[3361.5,4359.5],"variant":"moor_marmot"},
 		{"name":"Heath17_22m","creature":"marmot","count":4,"at":[3309.5,4232.5],"variant":"moor_marmot"},
-		{"name":"Heath17_22t","creature":"marmot","count":6,"at":[3428.5,4268.5],"variant":"moor_marmot"}
+		{"name":"Heath17_22t","creature":"marmot","count":6,"at":[3428.5,4268.5],"variant":"moor_marmot"},
+		{"name":"Prowl17_22a","creature":"stoat","count":3,"at":[3425.5,4405.5],"variant":"dusk_stoat: 1, white_stoat: 2"},
+		{"name":"Prowl17_22b","creature":"bristleback","count":2,"at":[3448.5,4341.5],"variant":"rust_bristleback: 3, black_bristleback: 1"}
 	],
 	"residents": [],
 	"regions": [],

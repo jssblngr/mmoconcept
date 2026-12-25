@@ -353,7 +353,12 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow16_25a","creature":"hare","count":4,"at":[3151.5,4916.5],"variant":"field_hare: 4, jack_hare: 1"},
-		{"name":"Meadow16_25c","creature":"grouse","count":4,"at":[3245.5,4841.5],"variant":"meadow_grouse"}
+		{"name":"Meadow16_25c","creature":"grouse","count":4,"at":[3245.5,4841.5],"variant":"meadow_grouse"},
+		{"name":"Prowl16_25a","creature":"heron","count":2,"at":[3245.5,4953.5],"variant":"grey_heron"},
+		{"name":"Prowl16_25b","creature":"strider","count":1,"at":[3181.5,4824.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl16_25c","creature":"deer","count":4,"at":[3082.5,4935.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl16_25d","creature":"hound","count":2,"at":[3083.5,4852.5],"variant":"surf_hound"},
+		{"name":"Prowl16_25e","creature":"boar","count":2,"at":[3164.5,4981.5],"variant":"sow: 3, tusker: 1, red_boar: 1"}
 	],
 	"residents": [],
 	"regions": [],

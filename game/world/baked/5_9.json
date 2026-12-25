@@ -420,7 +420,8 @@
 	"dens": [
 		{"name":"Meadow5_9a","creature":"grouse","count":5,"at":[1031.5,1892.5],"variant":"meadow_grouse"},
 		{"name":"Meadow5_9b","creature":"fox","count":1,"at":[1068.5,1763.5],"variant":"red_fox"},
-		{"name":"Meadow5_9c","creature":"deer","count":3,"at":[972.5,1762.5],"variant":"doe: 5, stag: 1"}
+		{"name":"Meadow5_9c","creature":"deer","count":3,"at":[972.5,1762.5],"variant":"doe: 5, stag: 1"},
+		{"name":"Prowl5_9a","creature":"stoat","count":4,"at":[1104.5,1891.5],"variant":"reed_stoat: 3, dusk_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -434,7 +434,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Heath16_33a","creature":"marmot","count":4,"at":[3203.5,6397.5],"variant":"moor_marmot"}
+		{"name":"Heath16_33a","creature":"marmot","count":4,"at":[3203.5,6397.5],"variant":"moor_marmot"},
+		{"name":"Prowl16_33a","creature":"gulon","count":1,"at":[3107.5,6435.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl16_33b","creature":"gulon","count":1,"at":[3256.5,6467.5],"variant":"gulon: 2, hoary_gulon: 1"},
+		{"name":"Prowl16_33c","creature":"marmot","count":4,"at":[3135.5,6522.5],"variant":"moor_marmot"},
+		{"name":"Prowl16_33d","creature":"marmot","count":5,"at":[3189.5,6466.5],"variant":"moor_marmot"}
 	],
 	"residents": [],
 	"regions": [],

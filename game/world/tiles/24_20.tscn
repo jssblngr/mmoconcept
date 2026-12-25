@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://duqk3p6lgkuef" path="res://world/markers/resident.tscn" id="17_r17"]
 [ext_resource type="PackedScene" path="res://world/markers/gate.tscn" id="18_r18"]
 [ext_resource type="PackedScene" uid="uid://pnyx5poi74lm" path="res://world/markers/region.tscn" id="19_r19"]
+[ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="prowl_den"]
 
 [node name="Tile" type="Node3D" unique_id=138299447]
 script = ExtResource("1_r1")
@@ -148,3 +149,9 @@ resident = "tollbow"
 [node name="RegChumsToll1" type="Node3D" parent="Markers" unique_id=1050222417 instance=ExtResource("19_r19")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 32.00, 0.00, -10.00)
 region = "chums_toll"
+
+[node name="Prowl24_20a" type="Node3D" parent="Markers" unique_id=935997324 instance=ExtResource("prowl_den")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 8.50, 0.00, -82.50)
+creature = "hare"
+variant = "field_hare: 4, jack_hare: 1"
+count = 4

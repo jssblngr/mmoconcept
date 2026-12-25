@@ -372,7 +372,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Meadow25_19a","creature":"bristleback","count":1,"at":[4926.5,3774.5],"variant":"bristleback: 3, pale_bristleback: 1"},
-		{"name":"Shore25_19p","creature":"toad","count":3,"at":[4818.5,3712.5],"variant":"bog_toad"}
+		{"name":"Shore25_19p","creature":"toad","count":3,"at":[4818.5,3712.5],"variant":"bog_toad"},
+		{"name":"Prowl25_19a","creature":"heron","count":1,"at":[4846.5,3807.5],"variant":"grey_heron"},
+		{"name":"Prowl25_19b","creature":"bristleback","count":2,"at":[4969.5,3699.5],"variant":"bristleback: 3, pale_bristleback: 1, rust_bristleback: 1"},
+		{"name":"Prowl25_19c","creature":"beetle","count":2,"at":[4886.5,3681.5],"variant":"horned_beetle: 3, rust_beetle: 2"}
 	],
 	"residents": [],
 	"regions": [],

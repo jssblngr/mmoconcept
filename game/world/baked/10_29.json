@@ -315,7 +315,9 @@
 		[2102.434,5700.258,1.718]
 	],
 	"groups": [5,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl10_29a","creature":"toad","count":2,"at":[2090.5,5708.5],"variant":"bog_toad: 2, red_toad: 1"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

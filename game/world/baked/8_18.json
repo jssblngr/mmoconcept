@@ -321,7 +321,10 @@
 	"dens": [
 		{"name":"SouthFarmHares","creature":"hare","count":4,"at":[1570.0,3560.0],"variant":"field_hare"},
 		{"name":"SouthLane390","creature":"stoat","count":2,"at":[1539.5,3525.5],"variant":"reed_stoat"},
-		{"name":"Wild8_18","creature":"hare","count":2,"at":[1686.0,3609.0],"variant":"field_hare"}
+		{"name":"Wild8_18","creature":"hare","count":2,"at":[1686.0,3609.0],"variant":"field_hare"},
+		{"name":"Prowl8_18a","creature":"hare","count":4,"at":[1630.5,3506.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl8_18b","creature":"rat","count":3,"at":[1552.5,3626.5],"variant":"barn_rat"},
+		{"name":"Prowl8_18c","creature":"hare","count":3,"at":[1697.5,3530.5],"variant":"field_hare: 4, jack_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -418,7 +418,13 @@
 		[2815.062,6526.405,1.712]
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-	"dens": [],
+	"dens": [
+		{"name":"Prowl14_33a","creature":"boar","count":1,"at":[2836.5,6474.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl14_33b","creature":"beetle","count":1,"at":[2755.5,6497.5],"variant":"rust_beetle: 2, midnight_beetle: 1"},
+		{"name":"Prowl14_33c","creature":"marmot","count":5,"at":[2841.5,6347.5],"variant":"moor_marmot"},
+		{"name":"Prowl14_33d","creature":"strider","count":2,"at":[2768.5,6346.5],"variant":"grey_strider: 1, crested_strider: 1, white_strider: 2"},
+		{"name":"Prowl14_33e","creature":"hound","count":2,"at":[2788.5,6418.5],"variant":"surf_hound"}
+	],
 	"residents": [],
 	"regions": [],
 	"arrivals": [],

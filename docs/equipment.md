@@ -113,10 +113,13 @@
 
 *On `claude/body-cleanup`. Tested on Linux, not on a Mac.*
 
+![The fine shirt in woad on all fourteen bodies](art/clothing/fine-shirt.jpg)
+
 - **A way to make a garment once and fit it to all fourteen bodies,** with its colours from a painted sheet.
 - **The fine shirt.** Leather gloves, leggings and boots as a first draft.
 - **The mail,** all five pieces, on `claude/equip-mail`: [how it looks and what is wrong with it](clothing.md#mail).
 - **The rules:** who can wear boots, hats and skirts. A place for gloves, saved and shown to others.
+- **Pictures** in the bag and on the character page for everything on the list that is worn.
 - **A trunk to try things on.** **U** in solo play, then choose on the character page. Nothing in it is yours or is saved.
 
 ## The sessions

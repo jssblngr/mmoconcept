@@ -1187,7 +1187,9 @@
 	"dens": [
 		{"name":"Broad17_6a","creature":"fox","count":1,"at":[3439.5,1173.5],"variant":"red_fox"},
 		{"name":"Broad17_6e","creature":"boar","count":3,"at":[3302.5,1168.5],"variant":"sow: 2, tusker: 1"},
-		{"name":"Broad17_6w","creature":"boar","count":4,"at":[3441.5,1291.5],"variant":"sow: 2, tusker: 1"}
+		{"name":"Broad17_6w","creature":"boar","count":4,"at":[3441.5,1291.5],"variant":"sow: 2, tusker: 1"},
+		{"name":"Prowl17_6a","creature":"stoat","count":2,"at":[3346.5,1238.5],"variant":"dusk_stoat"},
+		{"name":"Prowl17_6b","creature":"deer","count":6,"at":[3293.5,1306.5],"variant":"doe: 5, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

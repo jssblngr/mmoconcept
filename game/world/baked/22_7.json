@@ -363,7 +363,9 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"Marsh22_7a","creature":"wisp","count":4,"at":[4402.5,1357.5],"variant":"marsh_wisp"},
-		{"name":"Shore22_7n","creature":"heron","count":2,"at":[4236.5,1355.5],"variant":"grey_heron"}
+		{"name":"Shore22_7n","creature":"heron","count":2,"at":[4236.5,1355.5],"variant":"grey_heron"},
+		{"name":"Prowl22_7a","creature":"grouse","count":3,"at":[4319.5,1373.5],"variant":"wood_grouse"},
+		{"name":"Prowl22_7b","creature":"deer","count":3,"at":[4391.5,1435.5],"variant":"doe: 3, stag: 1"}
 	],
 	"residents": [],
 	"regions": [],

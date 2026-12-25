@@ -21,3 +21,27 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 131.
 creature = "marmot"
 variant = "moor_marmot"
 count = 4
+
+[node name="Prowl16_33a" type="Node3D" parent="Markers" unique_id=1697275659 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 35.50, 34.61, -99.50)
+creature = "gulon"
+variant = "gulon: 2, hoary_gulon: 1"
+count = 1
+
+[node name="Prowl16_33b" type="Node3D" parent="Markers" unique_id=1546629609 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 184.50, 33.86, -131.50)
+creature = "gulon"
+variant = "gulon: 2, hoary_gulon: 1"
+count = 1
+
+[node name="Prowl16_33c" type="Node3D" parent="Markers" unique_id=1902116376 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 63.50, 39.09, -186.50)
+creature = "marmot"
+variant = "moor_marmot"
+count = 4
+
+[node name="Prowl16_33d" type="Node3D" parent="Markers" unique_id=1377099598 instance=ExtResource("3_r3")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 117.50, 31.97, -130.50)
+creature = "marmot"
+variant = "moor_marmot"
+count = 5

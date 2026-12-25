@@ -459,7 +459,11 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Meadow20_21a","creature":"fox","count":1,"at":[3897.5,4078.5],"variant":"red_fox"}
+		{"name":"Meadow20_21a","creature":"fox","count":1,"at":[3897.5,4078.5],"variant":"red_fox"},
+		{"name":"Prowl20_21a","creature":"stoat","count":3,"at":[3922.5,4156.5],"variant":"reed_stoat: 3, dusk_stoat: 1"},
+		{"name":"Prowl20_21b","creature":"hound","count":3,"at":[3966.5,4213.5],"variant":"holt_hound"},
+		{"name":"Prowl20_21c","creature":"hare","count":3,"at":[3979.5,4111.5],"variant":"field_hare: 4, jack_hare: 1"},
+		{"name":"Prowl20_21d","creature":"hound","count":3,"at":[3854.5,4208.5],"variant":"holt_hound"}
 	],
 	"residents": [],
 	"regions": [],

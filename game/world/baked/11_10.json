@@ -360,7 +360,9 @@
 	"dens": [
 		{"name":"Wild11_10","creature":"hound","count":2,"at":[2244.0,2059.0],"variant":"gloam_hound"},
 		{"name":"Meadow11_10a","creature":"deer","count":5,"at":[2156.5,2099.5],"variant":"doe: 5, stag: 1"},
-		{"name":"Meadow11_10c","creature":"grouse","count":4,"at":[2171.5,1938.5],"variant":"meadow_grouse"}
+		{"name":"Meadow11_10c","creature":"grouse","count":4,"at":[2171.5,1938.5],"variant":"meadow_grouse"},
+		{"name":"Prowl11_10a","creature":"strider","count":2,"at":[2243.5,1961.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"},
+		{"name":"Prowl11_10b","creature":"strider","count":1,"at":[2181.5,2009.5],"variant":"grey_strider: 3, crested_strider: 1, white_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],
