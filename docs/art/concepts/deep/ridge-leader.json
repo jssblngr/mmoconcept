@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/deep/ridge.jpg, before it was made smaller",
+   "sha256": "5458922e8639e5e5ce18d6be34c68a12804b7e56abcaf4b0852590ea30182d48"
+  },
+  {
+   "file": "docs/art/wisp/shrine.jpg, its first panel",
+   "sha256": "2b0b89edecb18965406c62919452d2ffb98e714dc4bd19cfbedd3a4bf69dc381"
+  }
+ ],
+ "prompt": "Painted fantasy concept art for our own game, in exactly the painted style of the first reference picture. The picture must contain NO interface, NO text, NO letters, NO labels, NO border, NO signature.\nA new painting: THE LEADER, the first of these creatures, in whose image the others were made. He sits deep under the ridge in a huge dark cavern of rock and roots, lit only by faint cold grey daylight falling from a crack far above and by one tiny traveller with a torch in the near foreground seen from behind, very small. He is NOT a man sitting in a cave: he IS the cave. At first glance the picture shows only a cavern under a wooded ridge. Then one sees it: the far wall is a colossal bowed blank face-shape of bedrock strata, thirty times the height of the traveller, with no eyes, just a brow ledge and a long frozen waterfall of stone and roots hanging from it like a beard to the floor. The cavern roof is his hunched shoulders, continuing with no edge into rock on both sides; crooked trunks and roots of the spruce forest above stick down through it, upside down. To the left and right two rock outcrops as big as houses are his closed fists, half buried in the floor, knuckles of layered boulders, holding on tight and giving nothing. Between the fists lies a flat natural slab of stone like an altar table, bare and frosted. He is a dark mirror of the kindly stone shrine in the second reference picture (seated old man of earth, long beard, open hands, stone table, tree on his back; use the idea only, do not copy its game-engine look). Everything in rough natural bedrock, boulders, roots, turf; no skin, no muscles, no ears, no bald head. The traveller is tiny.\nIt gives off no light and no warmth: NO glowing eyes, NO glowing cracks, NO lava, NO magic glow, NO horns, NO gore, NO blood, no bones. Only cold: hoarfrost and dead ground round it. The traveller has two arms and two legs.",
+ "tokens": {
+  "input": 2666,
+  "output": 1680,
+  "thought": 3109
+ },
+ "sha256_as_painted": "cbab8639597fe39436716137e3368b3dac4381570c5e1f6c30b84401187f71f4",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2496,
+  "sha256": "ec6f754a0951f2ff6058475377143e10e6a9377330f4853031330a336a2175f0"
+ }
+}

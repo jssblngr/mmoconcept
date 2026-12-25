@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "16:9",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/tidal-gate.png",
+   "sha256": "3809bb0a6a3273a5b16bd138929d345fac72fd9b2e2f5f6bf846a24db8b3ab48"
+  },
+  {
+   "file": "docs/art/concepts/scenes/trouble-in-the-orchard.png",
+   "sha256": "275c56b03b1aeb3f90613d4a878c9263c1ef003f1adda9ea482ec684d2ce1cc0"
+  }
+ ],
+ "prompt": "Painted landscape concept art for our own game. The first two reference pictures show the painting STYLE only: rich hand-painted detail, natural materials, warm light only where people are. Copy how they are painted, not their places, people, panels, bars, names or buttons. NO interface, NO text, NO letters, NO border, NO signature. No creature is visible anywhere, no eyes, no face in the rocks. NO lava, NO glowing cracks, NO coloured magic light. The place where the deep black spruce forest meets the ridges, seen from a slightly raised viewpoint in cold late afternoon light. The dense dark spruces thin out, lean and die in a grey belt of standing dead trunks; behind it the ground buckles up into long low parallel ridges of grey layered rock with scrubby spruces on their backs. Three separate narrow gaps, passes, open between the ridges, at the left, the middle and the right, each with mist lying in it and each with a pressed lane leading into it from the forest. Boulders and thrown earth lie at the foot. Snow patches. Behind the ridges, far away and faint in the haze, one single higher snowy mountain. In the foreground two tiny travellers with a small lantern look at the three gaps. The land is like northern Maine: low, worn, wooded ridges of grey broken rock, at most as high as six or eight spruces on top of each other. The ridges themselves are NOT high mountains; no towers, no ruins, no carvings.",
+ "tokens": {
+  "input": 2549,
+  "output": 1680,
+  "thought": 671
+ },
+ "sha256_as_painted": "cd97d535df418dd8b8ddb176392aea9fdc688703bff44f8becefc5178e092e93",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2720,
+  "sha256": "dab0c8d36d1d06b9499e19aeddf28270155717c6fd10ab4fc1acefa00c36fd79"
+ }
+}

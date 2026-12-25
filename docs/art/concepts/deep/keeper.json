@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/tidal-gate.png",
+   "sha256": "3809bb0a6a3273a5b16bd138929d345fac72fd9b2e2f5f6bf846a24db8b3ab48"
+  },
+  {
+   "file": "docs/art/concepts/scenes/defence-of-gullcross.png",
+   "sha256": "2855afc62c98d1313d21ddd16005bda87e930e39fbf4892234efa07bdde27b0d"
+  }
+ ],
+ "prompt": "Painted fantasy concept art for our own game. The first two reference pictures show the painting STYLE only: rich hand-painted detail, natural materials, warm light on the people. Copy the way they are painted, not their places, people, panels, bars, names or buttons. The picture must contain NO interface, NO text, NO letters, NO labels, NO border, NO signature.\nMain creature concept. A KEEPER: a tall gaunt giant about two and a half times the height of a person, stooped, made of thick dead grey roots twisted round each other like rope, with stony clay in the joints. Its clear distinguishing shape: the torso is a big HOLLOW CAGE of curved roots like the ribs of an upturned boat, and you can see pale mist straight through it. Inside the cage it hoards what it has taken and will not give back: one dented empty steel breastplate hanging tangled in rootlets, a strip of dirty white tabard with a small embroidered plain golden sun, an old belt buckle, a dead lantern, some spoons. No body and no bones in the cage. Its arms are very long, reaching to its ankles, and its huge many-fingered root hands are closed tight. It has no face, only a smooth knot of root bowed low between high shoulders. It stands half turned, folding one closed hand against its cage like a miser. Behind it long drag furrows in the earth. The feeling is greed and grief, something that holds and never lets go.\nImportant: the creature gives off no light and no warmth. It has NO glowing eyes, NO eyes at all, NO glowing cracks, NO lava, NO magic glow, NO horns, NO gore, NO blood. It is a cold hole in the picture where the warmth is missing: hoarfrost on the ground around it, dead needles, no moss, no flowers. It must be easy to read as one clear dark shape against paler cold mist behind it. An original design, not resembling any known film or game monster.\nPlace: deep in an ancient dense black spruce forest at blue dusk, low rocky wooded ridge behind in mist. One ordinary human traveller, in green hooded shoulder cape, linen shirt, brown breeches and boots, holding a small burning torch, stands in the near foreground seen from behind, small, for size; the torch is the only warm light in the picture and it barely reaches the creature. One traveller only, two arms, two legs.",
+ "tokens": {
+  "input": 2749,
+  "output": 1680,
+  "thought": 3496
+ },
+ "sha256_as_painted": "4a87e055f6edbf8610be0b309eb2b8e51228b5b972f08e032a89287673965ef9",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2496,
+  "sha256": "5ee1d3ddd5a5e72bb0cd3dc185dc72bf9bd0a2584c375b338b4061883b931d6b"
+ }
+}

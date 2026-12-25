@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/tidal-gate.png",
+   "sha256": "3809bb0a6a3273a5b16bd138929d345fac72fd9b2e2f5f6bf846a24db8b3ab48"
+  },
+  {
+   "file": "docs/art/concepts/scenes/defence-of-gullcross.png",
+   "sha256": "2855afc62c98d1313d21ddd16005bda87e930e39fbf4892234efa07bdde27b0d"
+  }
+ ],
+ "prompt": "Painted fantasy concept art for our own game. The first two reference pictures show the painting STYLE only: rich hand-painted detail, natural materials, warm light on the people. Copy the way they are painted, not their places, people, panels, bars, names or buttons. The picture must contain NO interface, NO text, NO letters, NO labels, NO border, NO signature.\nMain creature concept. A RISEN RIDGE: a piece of the low hillside itself has got up. A gigantic long hill-shaped body, as big as a barn or bigger, eight times the height of a person, its back still covered with a whole stand of living and dead black spruces, turf, boulders and snow patches, so that when it lies still it is only one more ridge. It has just heaved itself up on two colossal forelimbs of broken bedrock and hanging roots, earth and stones pouring from underneath, the rear half still part of the ground. Under the raised front edge, where a face might be, there is only a deep black overhang like the mouth of a cave, with roots hanging in it like a curtain. The trees on its back all tilt at wrong angles. Mist runs off it. Leave air round the body so the outline shows clearly: a hill with trees on it, on two arms. The feeling is that the land itself has a grudge.\nImportant: the creature gives off no light and no warmth. It has NO glowing eyes, NO eyes at all, NO glowing cracks, NO lava, NO magic glow, NO horns, NO gore, NO blood. It is a cold hole in the picture where the warmth is missing: hoarfrost on the ground around it, dead needles, no moss, no flowers. It must be easy to read as one clear dark shape against paler cold mist behind it. An original design, not resembling any known film or game monster.\nPlace: deep in an ancient dense black spruce forest at blue dusk, low rocky wooded ridge behind in mist. One ordinary human traveller, in green hooded shoulder cape, linen shirt, brown breeches and boots, holding a small burning torch, stands in the near foreground seen from behind, small, for size; the torch is the only warm light in the picture and it barely reaches the creature. One traveller only, two arms, two legs.",
+ "tokens": {
+  "input": 2719,
+  "output": 1680,
+  "thought": 2976
+ },
+ "sha256_as_painted": "5458922e8639e5e5ce18d6be34c68a12804b7e56abcaf4b0852590ea30182d48",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2496,
+  "sha256": "35c06c696090ff6a89bdd585e89235032f3c46142d702899bc17319a421e3a0a"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/deep/pressed.jpg, before it was made smaller",
+   "sha256": "da057208b1f39154f775aee1127beb690b885dc2006eec4d55e222f59cabe06b"
+  },
+  {
+   "file": "docs/art/wisp/shrine.jpg, its first panel",
+   "sha256": "2b0b89edecb18965406c62919452d2ffb98e714dc4bd19cfbedd3a4bf69dc381"
+  }
+ ],
+ "prompt": "Painted fantasy concept art for our own game, in exactly the painted style of the first reference picture. The picture must contain NO interface, NO text, NO letters, NO labels, NO border, NO signature.\nA new painting: THE LEADER, the first of these creatures, in whose image the others were made. He sits deep under the ridge in a huge dark cavern of rock and roots, lit only by faint cold grey daylight falling from a crack far above and by one tiny traveller with a torch in the near foreground seen from behind, very small. He is an enormous, very WIDE, very LOW mass of folded rock layers, exactly the same stuff as the creature in the first reference picture: thin beds of dark slate, dull iron ore and black slag, buckled in tight waves like a crumpled stack of stone pages. He fills the whole width of a low cavern from wall to wall and is squeezed between floor and roof, carrying the entire ridge on his flat back; three times as wide as he is high, and seated so long that he has been pressed broad. Where a bowed head would be there is only one overhanging block of layered stone, square, pushed down between the shoulders, blank, with thin folded layers hanging from it straight down to the floor like a square stone beard. In front of him a long low stone table; on it lie two huge square blocks of folded rock, his closed fists, pressed shut like vices. Between his back and the roof a tree turned to grey stone is crushed flat, upside down, its roots spread out sideways along the roof. From the layered walls left and right slabs on short stone stumps, like the creature in the first picture, are splitting loose. White hoarfrost everywhere. He is a dark mirror of the kindly stone shrine in the second reference picture (seated old man of earth, long beard, open giving hands on a stone table, green tree growing from his back; use the idea only, do not copy its game-engine look). NOT a man, NOT a statue of a man: no muscles, no skin, no bald head, no nose, no eyes, no fingers with nails. The traveller is tiny. It gives off no light and no warmth: NO glowing eyes, NO glowing cracks, NO lava, NO magic glow, NO horns, NO gore, NO blood, no bones. Only cold: hoarfrost and dead ground round it. The traveller has two arms and two legs.",
+ "tokens": {
+  "input": 2742,
+  "output": 1680,
+  "thought": 4377
+ },
+ "sha256_as_painted": "26313a819e527547ce6091db04da1f85fb45300dce5643edabfcbd3f0ab87c8c",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2496,
+  "sha256": "a3d0bb3e08d849ba42b8b4f27f4af70a5a6804ae0d8ec80ae7ab3ef9196dff77"
+ }
+}

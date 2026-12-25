@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "16:9",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/tidal-gate.png",
+   "sha256": "3809bb0a6a3273a5b16bd138929d345fac72fd9b2e2f5f6bf846a24db8b3ab48"
+  },
+  {
+   "file": "docs/art/concepts/scenes/trouble-in-the-orchard.png",
+   "sha256": "275c56b03b1aeb3f90613d4a878c9263c1ef003f1adda9ea482ec684d2ce1cc0"
+  }
+ ],
+ "prompt": "Painted landscape concept art for our own game. The first two reference pictures show the painting STYLE only: rich hand-painted detail, natural materials, warm light only where people are. Copy how they are painted, not their places, people, panels, bars, names or buttons. NO interface, NO text, NO letters, NO border, NO signature. No creature is visible anywhere, no eyes, no face in the rocks. NO lava, NO glowing cracks, NO coloured magic light. The deep Blackspruce at dusk: an ancient, dense, never logged black spruce forest where the sun does not reach the ground. Trunks close together, dead lower branches, bare ground of dead needles with no moss, no flowers, thin hoarfrost. Something enormous and heavy passes here often: a wide lane pressed into the forest floor, the trunks along both sides bent outward and polished smooth at shoulder height by heavy bodies, some snapped, wet clay smeared on the bark three times higher than a person can reach. Far back between the trees seven or eight tiny pale dim drifting lights, like little lost lamps the size of a fist, all strung out in one direction, away to the right. In the near foreground three small travellers with one torch, seen from behind, standing very still at the edge of the lane. The torch is the only warm light. The land is like northern Maine: low, worn, wooded ridges of grey broken rock, at most as high as six or eight spruces on top of each other. NOT high mountains, no peaks, no alpine summits, no towers, no ruins, no carvings.",
+ "tokens": {
+  "input": 2568,
+  "output": 1680,
+  "thought": 2935
+ },
+ "sha256_as_painted": "39950b06f2fd09a030deb1d054e4e8a64cdf9d8b3e81396dba49447faee662ac",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2720,
+  "sha256": "c56535f427947c14a29f9c49ab4b4a3e58f34bbef107465cae0f7fd1fa745711"
+ }
+}

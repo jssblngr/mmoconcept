@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "1K",
+ "references": [
+  {
+   "file": "docs/art/concepts/deep/pressed.jpg, before it was made smaller",
+   "sha256": "da057208b1f39154f775aee1127beb690b885dc2006eec4d55e222f59cabe06b"
+  },
+  {
+   "file": "docs/art/concepts/scenes/trouble-in-the-orchard.png",
+   "sha256": "275c56b03b1aeb3f90613d4a878c9263c1ef003f1adda9ea482ec684d2ce1cc0"
+  }
+ ],
+ "prompt": "Painted fantasy concept art for our own game, in exactly the painted style of the first reference picture. The picture must contain NO interface, NO text, NO letters, NO labels, NO border, NO signature.\nShow the SAME creature as in the first reference picture (the low wide slab of folded rock, rushing along a furrow it has ploughed) as it would look during play: a raised, distant game camera looking steeply down at about 45 degrees, the wide view of a top-down adventure game, as in the camera angle of the second reference picture (use that picture for camera angle, distance and size of the people ONLY; none of its orchard, characters, boars, bars, name tags, chat box or buttons may appear). Night in the black spruce forest, moonlit cold blue ground with patches of frost, a clearing of dead needles, dark spruces standing round it seen from above. One small traveller in a green hooded cape with a torch stands near it; his little pool of torchlight is the only warm colour, and the people are small: the traveller is only about one fifteenth of the picture's height. Keep the creature's size against the traveller as in the first picture. The creature must read at once as one clear dark shape against the pale frosty ground, edged by thin moonlight and by a ring of white frost.\nIt gives off no light and no warmth: NO glowing eyes, NO glowing cracks, NO lava, NO magic glow, NO horns, NO gore, NO blood, no bones. Only cold: hoarfrost and dead ground round it.",
+ "tokens": {
+  "input": 2568,
+  "output": 1120,
+  "thought": 1523
+ },
+ "sha256_as_painted": "fcbcc8459a6a6e30d6e3bfdf17cde881d4e8f47d4befa358f033367c4ec5c29b",
+ "kept_as": {
+  "width": 1248,
+  "painted_width": 1248,
+  "sha256": "9fbad81b3a46653a288f29169f443a62a36f3b0a607b591798bb3f9aa0194d0d"
+ }
+}

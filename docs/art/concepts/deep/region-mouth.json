@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "16:9",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/tidal-gate.png",
+   "sha256": "3809bb0a6a3273a5b16bd138929d345fac72fd9b2e2f5f6bf846a24db8b3ab48"
+  },
+  {
+   "file": "docs/art/concepts/scenes/trouble-in-the-orchard.png",
+   "sha256": "275c56b03b1aeb3f90613d4a878c9263c1ef003f1adda9ea482ec684d2ce1cc0"
+  }
+ ],
+ "prompt": "Painted landscape concept art for our own game. The first two reference pictures show the painting STYLE only: rich hand-painted detail, natural materials, warm light only where people are. Copy how they are painted, not their places, people, panels, bars, names or buttons. NO interface, NO text, NO letters, NO border, NO signature. No creature is visible anywhere, no eyes, no face in the rocks. NO lava, NO glowing cracks, NO coloured magic light. A mouth going under the ridge: at the end of a pass, at the foot of a low wooded rock ridge, a wide low black opening leads down under the earth, as wide as a barn and rather flat, like something pressed down on by the hill above. The rock layers over it sag. From the edge hang thick dead roots like a curtain. The floor slopes down inside into complete darkness. Cold breath of mist flows OUT of it along the ground and everything it touches is white with frost: a fan of frost and dead ground spreads from the mouth, and the spruces around it are dead and all bend AWAY from the mouth. In front of it lies one flat slab of natural stone like an empty altar table, and beside it one dead spruce stuck upside down in the ground, roots in the air. Two small travellers with one torch stand well back in the foreground, seen from behind; the torch flame leans toward the mouth.  The land is like northern Maine: low, worn, wooded ridges of grey broken rock, at most as high as six or eight spruces on top of each other. NOT high mountains, no peaks, no alpine summits, no towers, no ruins, no carvings.",
+ "tokens": {
+  "input": 2585,
+  "output": 1680,
+  "thought": 691
+ },
+ "sha256_as_painted": "08433b51c9c0106c29073fcc6dcf682cb9a4a9c7b6789675c22ec1641a09d15e",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2720,
+  "sha256": "5a8e94c76510b84d96b07dc9e0526110be933e0b1d67c6f9ef4d24a8efc9b636"
+ }
+}

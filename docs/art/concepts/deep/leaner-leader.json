@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/deep/leaner.jpg, before it was made smaller",
+   "sha256": "a8beca8a09c2f42868cf618bdcd91f073c56364a3bb0ee858acc5f235e3efd84"
+  },
+  {
+   "file": "docs/art/wisp/shrine.jpg, its first panel",
+   "sha256": "2b0b89edecb18965406c62919452d2ffb98e714dc4bd19cfbedd3a4bf69dc381"
+  }
+ ],
+ "prompt": "Painted fantasy concept art for our own game, in exactly the painted style of the first reference picture. The picture must contain NO interface, NO text, NO letters, NO labels, NO border, NO signature.\nA new painting: THE LEADER, the first of these creatures, in whose image the others were made. He sits deep under the ridge in a huge dark cavern of rock and roots, lit only by faint cold grey daylight falling from a crack far above and by one tiny traveller with a torch in the near foreground seen from behind, very small. He is a MOUNTAIN OF SLUMPED WET CLAY, as high as a church, made of exactly the same stuff as the creature in the first reference picture: grey-brown grave-clay, buried field stones, turf, torn roots. His body is one huge landslide coming out of the back wall of the cavern, and it leans far forward right over a long stone table and over the traveller, as if it is about to come down; the top is a smooth rounded hump, bowed, with no face, and from it long set runs of clay hang down like a beard to the table. Two vast blunt clay arms rest on the table, each ending in a closed lump that grips; between the clay one sees, squeezed tight and held, the corner of a steel breastplate and a rag of white cloth. The stone table is cracking under the weight. On his back a dead spruce is stuck in UPSIDE DOWN, trunk down, bare roots spread up in the dark like a crown. Along both walls stand unfinished smaller clay heaps of the same wave shape, wet with long hand-smears, some only half pulled out of the wall. He is a dark mirror of the kindly stone shrine in the second reference picture (seated old man of earth, long beard, open giving hands on a stone table, green tree growing from his back; use the idea only, do not copy its game-engine look). NOT a man, NOT a statue of a man: no muscles, no skin, no bald head, no nose, no eyes, no fingers with nails. The traveller is tiny. It gives off no light and no warmth: NO glowing eyes, NO glowing cracks, NO lava, NO magic glow, NO horns, NO gore, NO blood, no bones. Only cold: hoarfrost and dead ground round it. The traveller has two arms and two legs.",
+ "tokens": {
+  "input": 2737,
+  "output": 1680,
+  "thought": 746
+ },
+ "sha256_as_painted": "cdb634d871620574f1e2d001e178b9c24656c5841536d763c52b773bf9c0d36f",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2496,
+  "sha256": "d5ad6af58b5c08e75bb3f73f58de77316b0d432aa7c99281f2404a74c76b2997"
+ }
+}

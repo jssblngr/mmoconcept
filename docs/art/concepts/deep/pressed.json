@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/tidal-gate.png",
+   "sha256": "3809bb0a6a3273a5b16bd138929d345fac72fd9b2e2f5f6bf846a24db8b3ab48"
+  },
+  {
+   "file": "docs/art/concepts/scenes/defence-of-gullcross.png",
+   "sha256": "2855afc62c98d1313d21ddd16005bda87e930e39fbf4892234efa07bdde27b0d"
+  }
+ ],
+ "prompt": "Painted fantasy concept art for our own game. The first two reference pictures show the painting STYLE only: rich hand-painted detail, natural materials, warm light on the people. Copy the way they are painted, not their places, people, panels, bars, names or buttons. The picture must contain NO interface, NO text, NO letters, NO labels, NO border, NO signature.\nMain creature concept. A PRESSED ONE. Think of a slab of cliff that charges, NOT of an animal: it is not a dinosaur, not a turtle, not a rhinoceros. No head, no face, no mouth, no snout, no tail, no claws, no toes, no scales, no shell. A very wide, very low, flat block of deep rock, twice as wide as the traveller is tall and only as high as the traveller's chest, made of many thin horizontal layers of dark slate, dull grey iron ore and black slag, folded and buckled into tight waves as if squeezed for ten thousand years: like a thick stack of crumpled stone pages. The front is one flat vertical broken cliff-face, battered and chipped, wide as a wall. It moves on four short plain square stone stumps under the slab, spread wide like the legs of a heavy table, each punching a cracked hole in the frozen ground. White hoarfrost creeps over the layers like on a cellar wall, and frost spreads outward from it in rings. It is rushing at us between the spruces, ploughing up a bow wave of frozen dirt and stones before its front, and a snapped spruce is falling behind it. The feeling is pressure, hardness and sudden rage.\nImportant: the creature gives off no light and no warmth. It has NO glowing eyes, NO eyes at all, NO glowing cracks, NO lava, NO magic glow, NO horns, NO gore, NO blood. It is a cold hole in the picture where the warmth is missing: hoarfrost on the ground around it, dead needles, no moss, no flowers. It must be easy to read as one clear dark shape against paler cold mist behind it. An original design, not resembling any known film or game monster.\nPlace: deep in an ancient dense black spruce forest at blue dusk, low rocky wooded ridge behind in mist. One ordinary human traveller, in green hooded shoulder cape, linen shirt, brown breeches and boots, holding a small burning torch, stands in the near foreground seen from behind, small, for size; the torch is the only warm light in the picture and it barely reaches the creature. One traveller only, two arms, two legs.",
+ "tokens": {
+  "input": 2776,
+  "output": 1680,
+  "thought": 750
+ },
+ "sha256_as_painted": "da057208b1f39154f775aee1127beb690b885dc2006eec4d55e222f59cabe06b",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2496,
+  "sha256": "7824f5288c74d1c16b1fad643359594e6fa8efa1ba40ec9cc36a7f64b50bf34b"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/tidal-gate.png",
+   "sha256": "3809bb0a6a3273a5b16bd138929d345fac72fd9b2e2f5f6bf846a24db8b3ab48"
+  },
+  {
+   "file": "docs/art/concepts/scenes/defence-of-gullcross.png",
+   "sha256": "2855afc62c98d1313d21ddd16005bda87e930e39fbf4892234efa07bdde27b0d"
+  }
+ ],
+ "prompt": "Painted fantasy concept art for our own game. The first two reference pictures show the painting STYLE only: rich hand-painted detail, natural materials, warm light on the people. Copy the way they are painted, not their places, people, panels, bars, names or buttons. The picture must contain NO interface, NO text, NO letters, NO labels, NO border, NO signature.\nMain creature concept. A LEANER. Think of a burial mound or a collapsed riverbank that walks, NOT of a man, troll, ape or golem: no muscles, no anatomy, no neck, no neck stump, no head, no face, no fingers, no toes, no feet. One huge smooth slumped heap of wet grey-brown grave-clay, three times as tall as the traveller, shaped like a steep wedge or a breaking wave that leans far forward: the highest point is a rounded hump at the very front, a smooth unbroken curve of clay, and from it the back slopes down behind to the ground like a landslide, dragging a tail of turf, roots and stones along the forest floor. From the front hang two extremely thick blunt arms like clay-caked tree boles, ending in plain rounded clubs of packed earth and embedded stones. Courses of buried field stones, broken roots and a slab of dead turf show in its side like the cut face of a dug pit. It has put its whole front against one big living spruce and just leans, slowly; the trunk bends in a long bow and begins to splinter. Wet clay smears where it touches the bark. The feeling is patient, silent, enormous weight and a dull stubborn anger.\nImportant: the creature gives off no light and no warmth. It has NO glowing eyes, NO eyes at all, NO glowing cracks, NO lava, NO magic glow, NO horns, NO gore, NO blood. It is a cold hole in the picture where the warmth is missing: hoarfrost on the ground around it, dead needles, no moss, no flowers. It must be easy to read as one clear dark shape against paler cold mist behind it. An original design, not resembling any known film or game monster.\nPlace: deep in an ancient dense black spruce forest at blue dusk, low rocky wooded ridge behind in mist. One ordinary human traveller, in green hooded shoulder cape, linen shirt, brown breeches and boots, holding a small burning torch, stands in the near foreground seen from behind, small, for size; the torch is the only warm light in the picture and it barely reaches the creature. One traveller only, two arms, two legs.",
+ "tokens": {
+  "input": 2773,
+  "output": 1680,
+  "thought": 3701
+ },
+ "sha256_as_painted": "a8beca8a09c2f42868cf618bdcd91f073c56364a3bb0ee858acc5f235e3efd84",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2496,
+  "sha256": "d18dc9f3301f30866c4ffa1547c9725941214a954f2aa0c9e1212192bd481ed1"
+ }
+}

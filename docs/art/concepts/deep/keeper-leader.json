@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/deep/keeper.jpg, before it was made smaller",
+   "sha256": "4a87e055f6edbf8610be0b309eb2b8e51228b5b972f08e032a89287673965ef9"
+  },
+  {
+   "file": "docs/art/wisp/shrine.jpg, its first panel",
+   "sha256": "2b0b89edecb18965406c62919452d2ffb98e714dc4bd19cfbedd3a4bf69dc381"
+  }
+ ],
+ "prompt": "Painted fantasy concept art for our own game, in exactly the painted style of the first reference picture. The picture must contain NO interface, NO text, NO letters, NO labels, NO border, NO signature.\nA new painting: THE LEADER, the first of these creatures, in whose image the others were made. He sits deep under the ridge in a huge dark cavern of rock and roots, lit only by faint cold grey daylight falling from a crack far above and by one tiny traveller with a torch in the near foreground seen from behind, very small. He is at least three times bigger than the creature in the first reference and made of exactly the same stuff in the same way. He is the dark mirror of the kindly stone shrine in the second reference picture (a seated old man of earth with a long beard, open giving hands on a stone table and a green living tree growing from his back; that picture is for the idea and pose only, do not copy its game-engine look). Here everything is the same and gone wrong: the same seated pose, seen from the front; the bowed head a worn blank with no eyes; the beard now a frozen flood running down into the floor; both hands lie on the stone table but are CLOSED into huge tight fists that hold on and give nothing; and out of his back grows a dead spruce UPSIDE DOWN, its bare roots spreading up into the dark like a crown, its trunk driven down into him. He is made of thick grey roots twisted like rope, and his torso is an enormous HOLLOW CAGE of curved roots. In the cage hang many empty steel breastplates, helmets, dead lanterns and strips of white tabard with a small plain golden sun, dozens of them, grown over with rootlets, no bodies. More empty armour lies along the walls, woven into roots, waiting.\nIt gives off no light and no warmth: NO glowing eyes, NO glowing cracks, NO lava, NO magic glow, NO horns, NO gore, NO blood, no bones. Only cold: hoarfrost and dead ground round it. The traveller has two arms and two legs.",
+ "tokens": {
+  "input": 2674,
+  "output": 1680,
+  "thought": 816
+ },
+ "sha256_as_painted": "8cd637376e74aab82bccd6cb7c71553e77cedca1af1b45bc86069db0467ac2a1",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2496,
+  "sha256": "11a50fae6e179ef34fae39ae78fd4934e930c6d296f7c45b8e5dc2c836677370"
+ }
+}

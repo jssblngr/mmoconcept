@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "1K",
+ "references": [
+  {
+   "file": "docs/art/concepts/deep/leaner.jpg, before it was made smaller",
+   "sha256": "a8beca8a09c2f42868cf618bdcd91f073c56364a3bb0ee858acc5f235e3efd84"
+  },
+  {
+   "file": "docs/art/concepts/scenes/trouble-in-the-orchard.png",
+   "sha256": "275c56b03b1aeb3f90613d4a878c9263c1ef003f1adda9ea482ec684d2ce1cc0"
+  }
+ ],
+ "prompt": "Painted fantasy concept art for our own game, in exactly the painted style of the first reference picture. The picture must contain NO interface, NO text, NO letters, NO labels, NO border, NO signature.\nShow the SAME creature as in the first reference picture (the leaning clay heap) as it would look during play: a raised, distant game camera looking steeply down at about 45 degrees, the wide view of a top-down adventure game, as in the camera angle of the second reference picture (use that picture for camera angle, distance and size of the people ONLY; none of its orchard, characters, boars, bars, name tags, chat box or buttons may appear). Night in the black spruce forest, moonlit cold blue ground with patches of frost, a clearing of dead needles, dark spruces standing round it seen from above. One small traveller in a green hooded cape with a torch stands near it; his little pool of torchlight is the only warm colour, and the people are small: the traveller is only about one fifteenth of the picture's height. Keep the creature's size against the traveller as in the first picture. The creature must read at once as one clear dark shape against the pale frosty ground, edged by thin moonlight and by a ring of white frost.\nIt gives off no light and no warmth: NO glowing eyes, NO glowing cracks, NO lava, NO magic glow, NO horns, NO gore, NO blood, no bones. Only cold: hoarfrost and dead ground round it. Match the first picture's body exactly: seen from the side, a steep heap of clay whose back runs DOWN to the ground behind it as a long landslide of turf, stones and roots. It has NO legs, NO feet, NO muscles, NO fingers; only two thick club arms in front. It is leaning its smooth blunt front against a tall spruce that bows and splinters. Behind it a long smeared trail of dragged earth crosses the frost.",
+ "tokens": {
+  "input": 2647,
+  "output": 1120,
+  "thought": 3377
+ },
+ "sha256_as_painted": "b4d1231da8953e90e92e6734d63c785cfba99adba360ba9c0d1d3f06a417936e",
+ "kept_as": {
+  "width": 1248,
+  "painted_width": 1248,
+  "sha256": "c68d67e97e19be230f312e4b2577683a365aa05832daab365627b1abea6e1774"
+ }
+}

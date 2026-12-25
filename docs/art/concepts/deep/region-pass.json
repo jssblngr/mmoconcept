@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "16:9",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/scenes/tidal-gate.png",
+   "sha256": "3809bb0a6a3273a5b16bd138929d345fac72fd9b2e2f5f6bf846a24db8b3ab48"
+  },
+  {
+   "file": "docs/art/concepts/scenes/trouble-in-the-orchard.png",
+   "sha256": "275c56b03b1aeb3f90613d4a878c9263c1ef003f1adda9ea482ec684d2ce1cc0"
+  }
+ ],
+ "prompt": "Painted landscape concept art for our own game. The first two reference pictures show the painting STYLE only: rich hand-painted detail, natural materials, warm light only where people are. Copy how they are painted, not their places, people, panels, bars, names or buttons. NO interface, NO text, NO letters, NO border, NO signature. No creature is visible anywhere, no eyes, no face in the rocks. NO lava, NO glowing cracks, NO coloured magic light. Inside one of the passes: a narrow crooked gap between two low rock ridges, walls three or four times the height of a person, of folded grey slate layers and torn roots, black spruces leaning over from both rims so that only a strip of cold evening sky is left. The path floor is pressed flat and hard like a threshing floor by enormous weight. Both walls are rubbed smooth up to a great height, as if something very wide squeezes through here again and again. Hoarfrost, icicles, mist on the ground. Halfway along, on a stone, lie a few quiet things that somebody left: one rusty helmet, a strip of white cloth with a small plain golden sun, a cold dead lantern; no body, no bones. One small traveller with a torch seen from behind walks in, the torch warm against the blue cold. The land is like northern Maine: low, worn, wooded ridges of grey broken rock, at most as high as six or eight spruces on top of each other. NOT high mountains, no peaks, no alpine summits, no towers, no ruins, no carvings.",
+ "tokens": {
+  "input": 2568,
+  "output": 1680,
+  "thought": 2804
+ },
+ "sha256_as_painted": "118fee159fd46655f2103feaab2393d2a228941db0f0647b7af61e8edb9d5507",
+ "kept_as": {
+  "width": 1920,
+  "painted_width": 2720,
+  "sha256": "d466baba5791f7885e457a0bc9b9fae87c4ef6c84f708f983eb1b8c7c62c5da8"
+ }
+}

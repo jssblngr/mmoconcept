@@ -1,0 +1,29 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "1K",
+ "references": [
+  {
+   "file": "docs/art/concepts/deep/keeper.jpg, before it was made smaller",
+   "sha256": "4a87e055f6edbf8610be0b309eb2b8e51228b5b972f08e032a89287673965ef9"
+  },
+  {
+   "file": "docs/art/concepts/scenes/trouble-in-the-orchard.png",
+   "sha256": "275c56b03b1aeb3f90613d4a878c9263c1ef003f1adda9ea482ec684d2ce1cc0"
+  }
+ ],
+ "prompt": "Painted fantasy concept art for our own game, in exactly the painted style of the first reference picture. The picture must contain NO interface, NO text, NO letters, NO labels, NO border, NO signature.\nShow the SAME creature as in the first reference picture (the stooped root giant with the hollow cage torso, seen a little from the side so that the hole through its chest still shows, one arm closed over what it hoards) as it would look during play: a raised, distant game camera looking steeply down at about 45 degrees, the wide view of a top-down adventure game, as in the camera angle of the second reference picture (use that picture for camera angle, distance and size of the people ONLY; none of its orchard, characters, boars, bars, name tags, chat box or buttons may appear). Night in the black spruce forest, moonlit cold blue ground with patches of frost, a clearing of dead needles, dark spruces standing round it seen from above. One small traveller in a green hooded cape with a torch stands near it; his little pool of torchlight is the only warm colour, and the people are small: the traveller is only about one fifteenth of the picture's height. Keep the creature's size against the traveller as in the first picture. The creature must read at once as one clear dark shape against the pale frosty ground, edged by thin moonlight and by a ring of white frost.\nIt gives off no light and no warmth: NO glowing eyes, NO glowing cracks, NO lava, NO magic glow, NO horns, NO gore, NO blood, no bones. Only cold: hoarfrost and dead ground round it.",
+ "tokens": {
+  "input": 2587,
+  "output": 1120,
+  "thought": 3850
+ },
+ "sha256_as_painted": "2e9c2588750e63f532b2f052c48fe7bfe052e0325f48683b7e9a5c365b9cc473",
+ "kept_as": {
+  "width": 1248,
+  "painted_width": 1248,
+  "sha256": "b003fc45c07037953078efc3d47a213ec56eb2c4cbc817eb4eb9a76fe12e6cd8"
+ }
+}
