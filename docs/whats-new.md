@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.85 · Your own clothes · 25 December 2026
+
+![Thirty others at the font, each in clothes of their own](art/clothing/crowd.jpg)
+
+- **What you wear is what everybody sees.** Shirt, trousers, boots and cloak each show, in their own colours. A button under your figure on the character page changes between them and your people’s painted outfit, and so does **Shift+G**.
+- **Everything comes off.** Double-click a piece, or drag it off you. There is a place for gloves, though nobody sells any yet.
+- **Your hands are free.** Press the number of your weapon to put it away. It comes out by itself when you strike. If you have two, the number still goes from one to the other.
+- **Newcomers come ashore in plain clothes.** Halflings and Frosk go barefoot, as they always have.
+- **There are better clothes than these in the world to come.** Nobody has made any yet.
+- **Host and players update together.** Travelers are kept. Once 0.85 has saved a traveler, older versions can’t open them.
+
 ## 0.84 · The one that got away · 25 December 2026
 
 ![A pollock too strong for the line, the ash rod, and Tarn's answer](art/making/fishing_skill.jpg)
@@ -11,6 +22,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Some fish are too strong for you.** You will know as soon as you hook one. Your line reddens with every pull, and the big ones break it.
 - **You get better by fishing.** Even a lost fish teaches you a little. Small fish come in quicker as you improve. Ask Tarn how your fishing is going.
 - **Tarn has a better rod for sale.** It holds out a little longer than the one they lend.
+- **Fish are worth less** (0.84.1). Nib takes them by the handful now, five small ones for a glint. The better rod costs less too.
 - **Host and players update together.** Travelers are kept. Once 0.84 has saved a traveler, older versions can’t open them.
 
 ## 0.83 · A short sword · 25 December 2026

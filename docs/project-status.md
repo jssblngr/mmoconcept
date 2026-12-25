@@ -1,10 +1,31 @@
-# Thrice Owed · POC 0.84.0
+# Thrice Owed · POC 0.85.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## On a branch · Bodies, clothes and equipment · 25 December
+## 0.85 · Your own clothes · 25 December
 
-**Not on `main`.** `claude/body-cleanup`, joined with 0.84.0. All fourteen bodies can show the clothes they wear, and have a whole body under them. **Shift+G** or the character page changes between that and the painted outfit. Tested on Linux, not on a Mac. [Pictures, costs, a playtest route and what is still to decide](clothing.md) · [The plan for clothing, armour and rare things](equipment.md). Since then a button-down shirt, leather, mail, plate and the Requited's with the sun tabard can be tried on in solo play with **U**. So can two skirts, a quilted coat, a felt hat, ankle wraps and the four rare finds. They are looks only, and nobody can come by them yet. Two shields are planned and not made: nothing can be held in the left hand but a light or an ember. Version `0.90.0`, protocol 90 and archive 30, well clear of `main`’s next numbers so that nobody takes one for the other. **Once this branch has saved a traveller, no version on `main` can open them:** copy `clearing-v1.json` first. [Every piece of equipment, for the creator to place](crafting/equipment-list.md).
+**Creator direction.** "need to be able to unequip stuff fully anyway", and of armour: "exceedingly expensive and rare". Of the plan: "Rarity is right", and "All four finds, and yes to the refitting."
+
+**On `main` since 25 December, at the creator’s word:** "merge". Built and tested on Linux. Nobody has said yet how it looks or runs on a Mac. Version `0.85.0`, protocol 76, archive 30, the land as it was. **Once 0.85 has saved a traveller, older versions can’t open them.** Archives 28 and 29 were never written.
+
+![Thirty others at the font, each in clothes or armour of their own](art/clothing/crowd.jpg)
+
+- **All fourteen bodies show the clothes they wear,** and have a whole body under them. The character page or **Shift+G** changes between that and the painted outfit.
+- **Everything comes off,** the weapon too, and hands hang free at the sides.
+- **Leather, mail, plate, the Requited's with the sun tabard,** a button-down shirt, two skirts, a quilted coat, a felt hat, ankle wraps and four rare finds are modelled for everybody who can wear them. **They are looks only, and nobody can come by one yet:** solo, **U** opens a trunk with all of them.
+- **[Every piece of equipment, for the creator to place](crafting/equipment-list.md)** · [The plan for clothing, armour and rare things](equipment.md), with spoilers · [How clothes are made, what they cost and their known flaws](clothing.md) · [Checks](playtesting.md#085--your-own-clothes)
+
+**For the creator to say.** How each piece is come by, in the list's "Found" column. Two shields are planned and not made: nothing can be held in the left hand yet but a light or an ember.
+
+**Mac playtest route, ten minutes, solo.**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Quit Godot, pull `main`, open the project, let the longer import finish and press **F5**.
+2. **C**, and take everything off, a piece at a time. Look at the neck and hands, zoomed right in.
+3. **U**, and try on whole suits. Run in the long skirt. Swing a sword in plate, with a cloak over it. **Z** goes round the weapons.
+4. **J** steps through the peoples. Is anybody's collar wrong at your usual distance?
+5. **F3** in the square in plate and a long cloak: what is the frame rate, beside your painted outfit?
+6. Double-click **Crowd Kettlewick.command**, type 30 and press Return twice: thirty others in clothes and armour. Then once more, with n for their painted outfits. What is the frame rate at the top in each?
+
+*To judge:* would you want to be seen in it? Does the armour look worth a year? Is anything torn, floating or poking through?
 
 ## 0.84 · Fishing skill, and a better rod · 25 December
 
@@ -16,10 +37,10 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 - **A fish above your skill wears the line at every pull.** One a little too strong takes a clean fight. One far too strong parts the line, and you are told so when you hook it.
 - **Fishing makes you better at fishing,** and a lost fish teaches a little. No numbers are shown. Tarn tells you how you are doing.
-- **Tarn sells an ash rod** for 40 glints that stands one more missed pull.
+- **Tarn sells an ash rod** that stands one more missed pull. It costs 10 glints since 0.84.1.
 - **[How it works and what was measured](crafting/fishing.md#skill-and-a-better-rod)** · [Choices](decisions.md#25-december--fishing-skill-and-a-better-rod) · [Checks](playtesting.md#084--fishing-skill)
 
-**For the creator to decide.** Fishing pays about 260 glints in a newcomer's first hour, and hunting 10 to 37. It paid more still before this. [Numbers and a proposal](crafting/fishing.md#measured).
+**0.84.1 · What fish are worth.** On `main` since 25 December. *Creator:* "Lower fish prices", then "merge". Nib gives a glint for five small fish, three trout or eels, or two pollock, and keeps no change: what is left over stays yours. Fishing now pays a newcomer 30 to 35 glints an hour, as hunting does, where it was about 260. Protocol 75, saves as in 0.84.0. [Numbers](crafting/fishing.md#measured) · [Checks](playtesting.md#0841--what-fish-are-worth)
 
 **[Mac playtest route, ten minutes, solo](crafting/fishing.md#mac-route).** Copy `clearing-v1.json` first if you want to go back to an older version.
 

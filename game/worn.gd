@@ -98,7 +98,7 @@ static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirt
 	var key := [name,cloaked,tucked,skirted,booted,hem,winds]
 	var was: WeakRef = _cut.get(key)
 	if was and was.get_ref():
-		return was.get_ref()
+		return load("res://under.gd").lately(was.get_ref())
 	var arrays := whole.surface_get_arrays(0)
 	var flags: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV2]
 	var marks: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
@@ -141,13 +141,13 @@ static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirt
 	arrays[Mesh.ARRAY_INDEX] = left if left else PackedInt32Array([0,0,0])
 	var out: ArrayMesh = load("res://under.gd").rebuilt(whole,arrays)
 	_cut[key] = weakref(out)
-	return out
+	return load("res://under.gd").lately(out)
 
 # One material for everybody with the same thing in the same colour.
 static func paint(id: String,folder: String) -> ShaderMaterial:
 	var had := Face.kept([id,"worn"])
 	if had:
-		return had
+		return load("res://under.gd").lately(had)
 	var m := ShaderMaterial.new()
 	m.shader = load("res://art/painted_worn.gdshader")
 	m.set_shader_parameter("picture",load(FOLDER+folder+"/color.jpg"))
@@ -158,7 +158,7 @@ static func paint(id: String,folder: String) -> ShaderMaterial:
 	if item.has("dye"):
 		m.set_shader_parameter("dye",Color(item.dye))
 	Face._paints[[id,"worn"]] = weakref(m)
-	return m
+	return load("res://under.gd").lately(m)
 
 # Which triangles of the bare body a garment covers: a dot for each, at the middle of its place in
 # the body's picture. They are not drawn, so they can't come through.

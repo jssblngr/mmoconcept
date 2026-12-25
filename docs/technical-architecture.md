@@ -5,9 +5,9 @@ The standard Godot project lives under [game](../game). The main scene is [boot.
 See [the online world](multiplayer.md) for the protocol, accounts, authority, replication and persistence. Operating a server is in the [host guide](host-guide.md).
 
 
-## 0.66 · The clothes a traveller wears
+## 0.85 · The clothes a traveller wears
 
-On the branch `claude/body-cleanup`. Cosmetic only. [What it is](clothing.md).
+Cosmetic only. [What it is](clothing.md).
 
 - **Kept and sent.** `geared` in [wardrobe.gd](../game/wardrobe.gd), saved only when true. In a row it is field 41, on the wire the second highest bit of the byte that says which people they are. Field 42 says that what hangs at the hip is away (`player.sheathed`, never saved, action `blade`) and field 43 which gloves: one byte together, with the first in its highest bit. `look_of` and `own_row` in [picture.gd](../game/picture.gd) say the same as `put_row`. A blow brings the weapon out without any other change, so `sheathed` is looked at every round. Gloves are a place in `worn` from archive 30. `outfit` (`gear` or `painted`) is an action anybody may ask for. A hooded game master never shows it.
 - **On the figure.** `in_gear()` in [traveler.gd](../game/traveler.gd) decides which model is mounted. The skeleton's `gear` meta holds the dyes. [guise.gd](../game/guise.gd) then paints dyes and skin as one material, shared by all who look the same, with [painted_gear.gdshader](../game/art/painted_gear.gdshader). What both shaders share is in `painted_guise.gdshaderinc`.

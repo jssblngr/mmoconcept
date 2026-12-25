@@ -1476,11 +1476,11 @@ They are gone from today's files. The Git history still has them.
 **Chosen for the prototype, not yet by the creator** ([numbers](crafting/fishing.md#skill-and-a-better-rod)).
 - **Skill is told in words,** by Tarn and by a line when a new fish comes within reach.
 - **A beginner is ready for chub, mackerel and flounder.** Trout come after about a quarter of an hour of steady fishing, eels after 35 minutes, pollock after nearly two hours, and Old Arrears after many. *Bots, never stopping.*
-- **The ash rod costs 40 glints,** about ten minutes of a beginner's fishing. Tarn sells it only until woodworkers can make it.
+- **The ash rod costs 10 glints** since 0.84.1, about a quarter of an hour of a beginner's fishing. It was 40 for as long as fish were worth more. Tarn sells it only until woodworkers can make it.
 - **Tarn's loan is a willow rod now.** It was called ash, and the planned rod is the ash one.
 - **Skill is an experience total for each craft,** beside the ledger and never part of combat standing. Debt and untraining leave it alone. The other crafts can use the same place.
 
-**Open, for the creator.** Fishing pays about 260 glints in a newcomer's first hour, where hunting pays 10 to 37. It was 338 to 399 before skill ([measured](crafting/fishing.md#measured)). *Proposal:* Nib pays one glint for several small fish.
+**What fish are worth.** *Creator:* "Lower fish prices", told that fishing paid about 260 glints in a newcomer's first hour and hunting 10 to 37. In 0.84.1 Nib takes fish by the so many, five of the small ones for a glint, and fishing pays [about what hunting does](crafting/fishing.md#measured). How many make a glint, and the rod's new price, are the prototype's. Any other good that turns out too easy to gather can be bought the same way (`lots` in items.json).
 
 **Later, in this order.** Bait and lures, then the ice fishers' traps.
 
@@ -1658,7 +1658,7 @@ They are gone from today's files. The Git history still has them.
 
 ## 25 December · Armour and clothes
 
-*On `claude/body-cleanup`, not on `main`. The whole plan is in [equipment](equipment.md). Spoilers there.*
+*On `main` since the same day as 0.85.0, at the creator’s word: "merge". The looks are there. How anything is made, found or bought isn’t. The whole plan is in [equipment](equipment.md). Spoilers there.*
 
 **Creator direction.** "Armor should be exceedingly expensive and rare. Not 'a few hours and I got some' rare. Like, only a handful of people in the game have armor after dozens or hundreds of hours." No boots on Halflings and Frosk, no helmets or hats on Minou and Frosk, skirts for women. "No clothing can match the bright healer white."
 

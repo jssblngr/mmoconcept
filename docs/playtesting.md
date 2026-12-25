@@ -2858,3 +2858,31 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **Expectations changed on purpose.** Protocol 74, archive 27. The simulated anglers are given the skill each fish asks for, as they were made to test the pulls. No message has grown.
 
 **Needs the Mac.** Whether a fish that can't be held is a reason to come back or a nuisance, and whether skill comes at a pleasant pace.
+
+### 0.84.1 · What fish are worth
+
+**Change.** Nib buys fish by the so many, and the ash rod costs 10 glints. [Numbers](crafting/fishing.md#measured).
+
+**`tests/fishing.gd` has a part `sold`:** what he won't take, one lot, all he can take with some left over, too few, every one, and barley one at a time as ever. `evening` sells to Nib now and says what was sold, and `able=85` starts it with somebody skilled. `tests/content.gd` checks a wrong name under `lots`. `tests/fishing_views.gd -- nib` takes a picture of his window, and it was looked at.
+
+**`atlas` failed on 0.84.0 and nobody had run it.** It counted Tarn's goods and didn't know about the rod. Everything could be reached all the time. It counts bags and rods itself now.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures in the seven core suites, content, wire, satchel, training, needs, named, weapons, chest, folk, atlas, accounts, sharing, chunking, night, halfway, `select -- client`, fishing with `measure`, and some thirty others that touch shops, talk or saves. `life.sh`, `fishing.sh`, `shared.sh` and `online.sh` passed. `hands` missed its speed limit once (307 of 300 microseconds) with other tests beside it, and passed the next time. `expedition` fails here and on an untouched 0.83.0 alike, as it has for a while.
+
+**Expectations changed on purpose.** Protocol 75, and the count in `atlas`.
+
+## 0.85 · Your own clothes
+
+**Change.** Whole bodies, clothes and armour that show, everything off, a place for gloves, a weapon that can be put away. [What it is](clothing.md) · [Status and Mac route](project-status.md#085--your-own-clothes--25-december).
+
+**New suites.** `tests/clothes.gd` (one minute): every body with every face, hair, beard and cloak, seams, necks, hands, the outfit switch, putting away and drawing, saves. `tests/worn.gd` (three minutes, or `-- cut` for one garment): every garment on everybody it is made for, whole at the seams, over nothing that pokes through, darker than a healer's linen, and kept from those who can't wear it. `tests/crowd_views.gd -- dressed` has a crowd in clothes and armour. `tests/picture.gd` compares both kinds of message with half of its people dressed.
+
+**Counted, at 1280 × 720:** thirty others in clothes and armour take 904 draw calls and 1,734 thousand triangles, in painted outfits 717 and 1,682. Frame rates here say nothing about a Mac.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** Joined with 0.84.0, 0 failures in about 85 suites, the long simulations among them, and in `life.sh`, `shared.sh` and `online.sh`. BATCH
+
+**Failing on `main` before this just the same,** compared side by side with 0.84.0: `crossings` (in the wild North wood one newcomer in three falls, and it expects two), `west` (3,615, the same lines), `walls`, `relief`, `expedition`, `cost`, and a time limit in `hands` that this machine misses either way.
+
+**Expectations changed on purpose.** Protocol 76, archive 30, and one byte more in a traveller's row. Older saves in the tests lose the place for gloves, which they never had. **1** puts a single weapon away, where it did nothing. The view has one more word, `geared`.
+
+**Needs the Mac.** All of it: how it looks near and at play zoom, how a run in a long skirt or cloak feels, and the frame rate alone and in a dressed crowd.

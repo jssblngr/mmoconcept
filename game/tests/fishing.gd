@@ -1,9 +1,9 @@
 # M1 Fishing (docs/crafting/fishing.md): the rules, the bite, the pulls, the
 # old one, skill and rods, what is sent, and simulated anglers against every kind.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/fishing.gd
-# Name parts to run only those: -- place loan bite pulls hands old skill reach kept wire solo measure evening
+# Name parts to run only those: -- place loan bite pulls hands old skill reach kept sold wire solo measure evening
 # bands and evening are not run unless named. bands: how often a pollock is landed by
-# people below it, with both rods. evening: minutes=60 of fishing by somebody new, and what comes of it.
+# people below it, with both rods. evening: minutes=60 of fishing by somebody new (or able=85), and what comes of it.
 # measure takes kinds=, styles=, delays= and seeds=, and prints a table.
 extends SceneTree
 
@@ -25,7 +25,7 @@ const KINDS := ["chub","mackerel","flounder","pollock","trout","eel"]
 const DT := 1.0/60
 
 var failures := 0
-var given := {"kinds":",".join(KINDS),"seeds":"2","delays":"0,.15","styles":"","minutes":"60","rod":""}
+var given := {"kinds":",".join(KINDS),"seeds":"2","delays":"0,.15","styles":"","minutes":"60","rod":"","able":"0"}
 
 func check(ok,label):
 	if not ok:
@@ -45,7 +45,7 @@ func run():
 			given[arg.get_slice("=",0)] = arg.get_slice("=",1)
 		else:
 			wanted.append(arg)
-	for part in ["place","loan","bite","pulls","hands","old","skill","reach","kept","wire","solo","measure","bands","evening"]:
+	for part in ["place","loan","bite","pulls","hands","old","skill","reach","kept","sold","wire","solo","measure","bands","evening"]:
 		if wanted.is_empty() and part not in ["bands","evening"] or part in wanted:
 			var start := Time.get_ticks_msec()
 			await call(part)
@@ -470,6 +470,33 @@ func kept():
 	older.bind(Encounter.new(Motion.new(),false))
 	check(older.restore(path) and older.crafts.is_empty() and Angling.has_rod(older),"whoever fished before 0.84 has the rod and everything to learn")
 
+# Nib takes fish by the so many, and what is too little stays theirs.
+func sold():
+	for kind in KINDS:
+		if kind!="old":
+			var id: String = "brook_trout" if kind=="trout" else kind
+			check(Wardrobe.lot(id)>1 and Wardrobe.PRICES[id]==1,"%s: several for a glint" % id)
+	check(Wardrobe.lot("grain")==1 and Wardrobe.worth("grain",3)==3*Wardrobe.PRICES.grain,"everything else goes one at a time, as ever")
+	var book := Wardrobe.new()
+	book.bind(Encounter.new(Motion.new(),false))
+	var lot := Wardrobe.lot("mackerel")
+	book.bag = {"mackerel":lot*2+3,"grain":2}
+	book.glints = 0
+	for count in [1,lot-1,lot+1,0,-lot,lot*3]:
+		check(not book.trade("factor","mackerel",count) and book.glints==0 and book.bag.mackerel==lot*2+3,"he won't take %d" % count)
+	var told: Dictionary = Services.answer(book,"factor","mackerel",true)
+	check(book.glints==1 and book.bag.mackerel==lot+3 and "those %d" % lot in told.message,"one lot: "+told.message)
+	told = Services.answer(book,"factor",Services.ALL+"mackerel",true)
+	check(book.glints==2 and book.bag.mackerel==3 and "those %d" % lot in told.message,"all he can take: "+told.message)
+	for key in ["mackerel",Services.ALL+"mackerel"]:
+		told = Services.answer(book,"factor",key,true)
+		check(book.glints==2 and book.bag.mackerel==3 and "%d at a time" % lot in told.message,"too few: "+told.message)
+	book.bag.mackerel = lot*4
+	told = Services.answer(book,"factor",Services.ALL+"mackerel",true)
+	check(book.glints==6 and not book.bag.has("mackerel") and "all %d" % (lot*4) in told.message,"every one: "+told.message)
+	told = Services.answer(book,"factor","grain",true)
+	check(book.glints==6+Wardrobe.PRICES.grain and book.bag.grain==1 and "take it" in told.message,"and one barley: "+told.message)
+
 # What is sent, and how much of it.
 func wire():
 	for count in [1,2,3,4]:
@@ -660,22 +687,28 @@ func measure():
 func evening():
 	var who := Anglers.new(given.styles if given.styles else "plain","west_water",Vector2(1303,3932),4)
 	var bench := water("",11)
-	var p = angler(bench,"Ann",BEACH,who.mind,.08)
+	var p = angler(bench,"Ann",BEACH,who.mind,.08,float(given.able))
 	if given.rod:
 		p.book.visits.append(given.rod)
 	bench.hour = 6.0
 	var earned := 0
+	var kinds := {}
 	for minute in int(given.minutes):
 		bench.run(60)
 		bench.hour = fposmod(bench.hour+.24,24)
 		for id in p.book.bag.keys():
 			if Wardrobe.PRICES.has(id):
-				earned += Wardrobe.PRICES[id]*p.book.bag[id]
-				p.book.bag.erase(id)
+				# What is too little to sell stays in the satchel.
+				var sold: int = p.book.sellable(id)
+				var had: int = p.book.glints
+				if p.book.trade("factor",id,sold):
+					earned += p.book.glints-had
+					kinds[id] = kinds.get(id,0)+sold
 		if minute%5==4:
 			var able := Angling.skill_of(p.book)
 			print("    %3d min  skill %.1f  landed %d  lost %d  %d glints  ready for %s" % [minute+1,able,who.landed,who.lost,earned,
 				", ".join(Angling.ladder().filter(func(s): return Angling.ready(s,able,Angling.spare(Angling.rod(p.book)))).map(func(s): return s.title))])
+	print("    sold: %s" % [kinds])
 	check(who.landed>int(given.minutes)*.8,"fish come steadily (%d)" % who.landed)
 
 # How often a pollock comes in, by how far it is above whoever has it on the line.

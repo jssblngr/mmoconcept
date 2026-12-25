@@ -33,7 +33,9 @@ REST = [
 ]
 BUILT = {"dagger": "built", "longsword": "today's sword", "maul": "built, on trial", "c_claw": "built", "blunts": "built", "shortsword": "built", "rod": "built"}
 # What the creator has settled already, and the game does.
-FOUND = {"shortsword": "Linnet in Pebblewick, 100 glints. Petra at Fort Rostock, 40", "rod": "Tarn on the West Pier, 40 glints"}
+SOLD = json.loads((I.ROOT / "game/data/weapons.json").read_text())["weapons"]["Short"]["sold"]
+FOUND = {"shortsword": "Linnet in Pebblewick, %d glints. Petra at Fort Rostock, %d" % (SOLD["fletcher"]["price"], SOLD["armourer"]["price"]),
+         "rod": "Tarn on the West Pier, %d glints" % json.loads((I.ROOT / "game/data/items.json").read_text())["rods"]["ash_rod"]["price"]}
 
 
 def cost(key):

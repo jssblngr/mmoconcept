@@ -1830,7 +1830,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","first_pay","stack","first_bag","rods","bags","chest","barred"],"the file")
+	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","lots","first_pay","stack","first_bag","rods","bags","chest","barred"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
@@ -1942,6 +1942,14 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		elif listed and catalogue[id].slot!="":
 			c.say('selling: "%s" is clothing. Only goods with an empty slot can be sold.' % id)
 	out["prices"] = prices
+	# 0.84.1: what goes for a glint only by the so many.
+	var lots := {}
+	var by_the: Dictionary = c.group(source,"lots","the file") if source.has("lots") else {}
+	for id in by_the:
+		lots[id] = c.whole(by_the,id,"lots",2)
+		if not selling.has(id):
+			c.say('lots: "%s" is not under selling, so nobody buys it.%s' % [id,c.guess(id,selling.keys())])
+	out["lots"] = lots
 	out["first_pay"] = c.whole(source,"first_pay","the file",0)
 	build_bags(c,source,out,known if residents is Dictionary else {},catalogue)
 	return out

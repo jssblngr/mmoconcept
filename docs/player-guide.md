@@ -75,6 +75,8 @@ Playing together
 | O | Show who is online, and your friends |
 | Ctrl-click (Windows) or ⌘-click (Mac) a traveler | Select them. Selecting never moves, attacks or heals. |
 | S / U | Share / unshare experience with your selected traveler |
+| Shift+G | Show the clothes you wear, or your people’s painted outfit |
+| U | Solo play only: a trunk with every garment there is, to try on from the character page. Press it again and you are back in your own. It is not kept, and it spoils a few surprises. |
 | P | Change places with the traveler closest to you. Run up behind someone, press it, and run on past them. |
 | V | Change the camera angle |
 | M | Open your map. You are the gold arrowhead. |
@@ -119,7 +121,8 @@ The same pages open from the buttons at the lower right. Only one is open at a t
 The six places at the bottom of the screen are on the keys 1 to 6. Press one for what you want in your hand, and again to put it away. Whatever is in the way goes away by itself.
 
 - **Which hand.** The sword is always in the right, a Healer's ember in the left, and a bow takes both. A torch goes in the left, or in the right if an ember has the left. Your sword is put away then. Shift and the number put it in the other hand.
-- **Your other weapon.** Once you have two, press the number of the one in your hand again. It takes a moment.
+- **Put it away.** Press the number of the weapon in your hand. It comes out by itself when you strike, or when you press again.
+- **Your other weapon.** Once you have two, press the number of the one in your hand again. It takes a moment. The character page has an empty hand to choose for that one.
 - **What you hold is lit,** with an L or an R for the hand.
 - **To change it,** press A. Drag something to the bar, or point at it and press a number. Drag it off to clear a place. The two small torches, L and R, are for one hand only.
 - **In a conversation** the numbers choose an answer, and the bar is away.
@@ -143,11 +146,13 @@ Your satchel
 
 You start with eight spaces. Ten of one good share a space. Each spare garment takes a whole one. The bar on the satchel button shows how full it is.
 
-Whatever doesn't fit stays on the ground, so make room and gather again. You can sell to Nib, one at a time or all at once. You can also choose a good in the satchel and set down one or all of it. Anyone may pick up what you set down, for about ninety seconds. After that it is gone.
+Whatever doesn't fit stays on the ground, so make room and gather again. You can sell to Nib, one at a time or all at once. Fish go by the handful: Nib’s window says how many make a glint, and what is left over stays yours. You can also choose a good in the satchel and set down one or all of it. Anyone may pick up what you set down, for about ninety seconds. After that it is gone.
 
 Something truly rare doesn't join the bundle. It lies glowing by itself, and whoever took part in the fight has ninety seconds to walk up and press **E** to reach for it. Press again to step back. Fighting, being bitten, mending and raising all count as taking part, and so does lying where you were felled. When the time is up it comes to one of those who reached, and everyone has the same chance. If you'd rather a friend had it, don't reach.
 
 Such a find can be set down for somebody, like any good. If nobody takes it, it comes back to you. Playing alone, you can't set it down at all, since nobody could ever pick it up.
+
+**What you wear shows,** piece by piece. Choose a place on the character page to see what you have for it. Double-click a piece, or drag it off you, and it goes back into your bag. If your people can’t wear something, the page says so: Halflings and Frosk have no use for boots, and nothing sits on a Minou’s or a Frosk’s head. The button under your figure changes between your clothes and your people’s painted outfit.
 
 **Something for your neck** goes on from the character page or the satchel, like clothing, and only in a quiet moment. No shop sells such things.
 

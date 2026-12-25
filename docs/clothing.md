@@ -1,6 +1,6 @@
 # Clothing, dyes and equipment
 
-*Started 24 December 2026. **Decided** is the creator's own word. **Built** is on the branch `claude/body-cleanup`, not on `main`. **Proposed** waits for an answer.* **Spoilers:** for the creator and whoever builds it.
+*Started 24 December 2026. **Decided** is the creator's own word. **Built** is on `main` since 0.85.0, 25 December. **Proposed** waits for an answer.* **Spoilers:** for the creator and whoever builds it.
 
 [What was decided about equipment before](crafting-and-equipment.md) · [Who makes what](crafting/goods.md) · [Characters](traveler.md)
 
@@ -32,7 +32,7 @@
 - **What you wear is what everyone sees:** shirt, trousers, boots, four cloaks, the circlet and the Healer's white, on all fourteen bodies, with every face, hair, beard, hide and coat from Plash's mirror.
 - **Two looks, one switch.** Your people's painted outfit is kept whole. **Shift+G**, or the button under your figure on the character page, changes between it and your own clothes. Changing a garment shows it by itself. A newcomer is in their own clothes from the moment the hood comes off, at the mirror and on deck too. Travellers from before stay in the painted outfit until they change something.
 - **A dye is only a colour.** The paint keeps its folds, weave and stitching. A new one is one line in [tailoring.gd](../game/tailoring.gd).
-- **Saved and shared.** Others are told whether somebody shows their own clothes, what they wear and whether their weapon is away, in the short messages for a crowd too. The branch calls itself version 0.90.0, protocol 90 and archive 30, clear of `main`’s next numbers. The real version is settled when it joins `main`. Saves of `main` up to archive 27 open here, but not the other way round.
+- **Saved and shared.** Others are told whether somebody shows their own clothes, what they wear and whether their weapon is away, in the short messages for a crowd too. Version 0.85.0, protocol 76, archive 30. Older saves open, but not the other way round.
 
 **Everything comes off** *("need to be able to unequip stuff fully anyway", the creator, 24 December)*
 
@@ -98,7 +98,7 @@ Linux, Godot 4.7.2: the new `tests/clothes.gd` (every body with every face, hair
 
 ### On the Mac (5 minutes, solo)
 1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first.
-2. In GitHub Desktop switch to `claude/body-cleanup`, pull, let the longer import finish and press **F5**.
+2. In GitHub Desktop pull `main`, let the longer import finish and press **F5**.
 3. **Shift+G**. Then **C** and change shirt, trousers and cloak. Run, turn hard, stop, swing at a rat in a long cloak.
 4. **J** steps through the peoples. Is anybody's neck or collar wrong at your usual distance?
 5. **F3** in the square with a long cloak on. What is the frame rate, beside your painted outfit?

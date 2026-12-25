@@ -238,6 +238,7 @@ func welcome(peer: ENetPacketPeer,id: int):
 	if id<2 or ids.has(id):
 		peer.reset()
 		return
+	steady(peer)
 	count += 1
 	var link := Link.new()
 	link.number = count*Protocol.MOST_DOORS+index
@@ -249,6 +250,14 @@ func welcome(peer: ENetPacketPeer,id: int):
 	links[link.number] = link
 	by_peer[peer] = link
 	news.append(["knock",link.number,peer.get_remote_address()])
+
+# Whoever's game runs slowly for a moment answers late, as when somebody in armour comes
+# into sight and has to be loaded. ENet takes that for a crowded line and leaves out more
+# and more of what may be lost, sometimes nearly all of it for many seconds, and always
+# the same things: one friend is gone while the rest goes on (tests/stall.gd). How much is
+# told is settled in picture.gd (BUDGET), so nothing is held back here.
+static func steady(peer: ENetPacketPeer):
+	peer.throttle_configure(5000,2,0)
 
 func farewell(link: Link):
 	if link==null:

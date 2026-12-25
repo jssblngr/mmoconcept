@@ -753,6 +753,27 @@ func set_guise(next: Array):
 	if painted and skeleton:
 		colour_in()
 
+# Somebody else altogether: who they are, what they look like and what they wear, for
+# whoever comes in sight (companion.gd). One thing after another would make them twice
+# or three times over. outfit is what dress() takes.
+var waiting := false
+func become(next: String,look: Array,gear: bool,outfit: Array):
+	if not Painted.has(next) or next==body and gear==geared and painted==next:
+		set_body(next)
+		set_guise(look)
+		wear_gear(gear)
+		dress.callv(outfit)
+		return
+	waiting = true
+	garb = {}
+	geared = gear
+	guise = look.duplicate()
+	attire = outfit.slice(0,1)      # The cloak hangs on the figure from the start.
+	shape(next)
+	attire = []
+	waiting = false
+	dress.callv(outfit)
+
 # Somebody the game has made up (content.gd build_look): their body, who they are and
 # what they wear. Best before they join the tree, so that nothing is loaded twice.
 func play(look: Dictionary):
@@ -766,6 +787,8 @@ func play(look: Dictionary):
 var bare := false
 
 func colour_in():
+	if waiting:
+		return
 	if garb:
 		Garb.wear(skeleton,painted,guise,garb)
 	else:

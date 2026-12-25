@@ -14,6 +14,11 @@ const DEEP := .09          # The most a bare body draws in under a cloak, which 
 const PARTS := 60          # one garment's step in the picture of parts
 static var _cut := {}
 static var _seams := {}
+static var _middles := {}
+static var _kinds := {}
+# The last few that were made, so that somebody who comes back into sight is there at once.
+const MANY := 96
+static var _lately := []
 
 static func made(body: String) -> bool:
 	return ResourceLoader.exists(FOLDER+body+".glb")
@@ -93,26 +98,14 @@ static func shown(body: String,whole: ArrayMesh,off: int,hose: bool,cloaked: boo
 	if had:
 		return had
 	var arrays := whole.surface_get_arrays(0)
-	var flags: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV2]
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
-	var left := PackedInt32Array()
 	var feet := 4 if body in BAREFOOT else 0
-	var covers: Array = worn.map(func(id): return Worn.hides(id,body))
-	# Grey is what a collar covers, which isn't drawn under a cloak.
-	var least := .5 if cloaked else .2
-	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
-	for i in range(0,index.size(),3):
-		var flag := flags[index[i]]
-		var hides := floori(flag.x*8.0)
-		var sort := floori(flag.y*8.0+.1)
-		# Deep under a cloak.
-		if cloaked and flag.y*8.0-sort>.3:
-			continue
-		# Or under something that covers it whole.
-		if covers:
-			var at := (uv[index[i]]+uv[index[i+1]]+uv[index[i+2]])/3.0
-			if covers.any(func(marks): return marks.get_pixel(clampi(int(at.x*marks.get_width()),0,marks.get_width()-1),clampi(int(at.y*marks.get_height()),0,marks.get_height()-1)).r>least):
-				continue
+	# What there is of each kind of triangle is settled once, and not for all sixteen thousand.
+	var stays := PackedByteArray()
+	stays.resize(256)
+	for kind in 256:
+		var hides := kind&7
+		var sort := kind>>3&15
 		var seen := off|feet
 		if sort==1:
 			seen = 0 if hose else seen
@@ -122,18 +115,82 @@ static func shown(body: String,whole: ArrayMesh,off: int,hose: bool,cloaked: boo
 			# With boots on, the end of a leg goes into them.
 			seen = 0 if not hose or (sort==3 and off&4) else seen|2
 		# Some of the legs and of the linen show only when both of the clothes over them are off.
-		if (seen&hides==hides) if sort==0 and hides==6 or sort==1 and hides==3 else hides&seen:
-			left.append(index[i])
-			left.append(index[i+1])
-			left.append(index[i+2])
+		var shows: bool = (seen&hides==hides) if sort==0 and hides==6 or sort==1 and hides==3 else hides&seen!=0
+		# And nothing deep under a cloak.
+		stays[kind] = int(shows and not (cloaked and kind>127))
+	var kinds := kinds_of(body,arrays)
+	var left := PackedInt32Array()
+	left.resize(index.size())
+	var n := 0
+	# Or under something that covers it whole. Grey is what a collar covers, which isn't drawn under a cloak.
+	var least := 127 if cloaked else 51
+	var covers := []
+	var middles: PackedInt32Array
+	for id in worn:
+		var marks: Image = Worn.hides(id,body)
+		covers.append(marks.get_data())
+		middles = middles_of(body+"_under",arrays,marks.get_width())
+	for t in kinds.size():
+		if not stays[kinds[t]]:
+			continue
+		var hidden := false
+		for marks: PackedByteArray in covers:
+			if marks[middles[t]]>least:
+				hidden = true
+				break
+		if not hidden:
+			left[n] = index[t*3]
+			left[n+1] = index[t*3+1]
+			left[n+2] = index[t*3+2]
+			n += 3
+	left.resize(n)
 	arrays[Mesh.ARRAY_INDEX] = left if left else PackedInt32Array([0,0,0])
-	var out := rebuilt(whole,arrays)
-	_cut[key] = weakref(out)
-	return out
+	return keep(key,rebuilt(whole,arrays))
+
+# What each triangle of a bare body is, once for each body: which garments hide it, its sort, and
+# in the highest bit whether it is deep under a cloak.
+static func kinds_of(body: String,arrays: Array) -> PackedByteArray:
+	if not _kinds.has(body):
+		var flags: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV2]
+		var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		var out := PackedByteArray()
+		out.resize(index.size()/3)
+		for t in out.size():
+			var flag := flags[index[t*3]]
+			var sort := floori(flag.y*8.0+.1)
+			out[t] = floori(flag.x*8.0)&7|(sort&15)<<3|(128 if flag.y*8.0-sort>.3 else 0)
+		_kinds[body] = out
+	return _kinds[body]
+
+# Where in a square picture so wide the middle of each triangle is. name: whose triangles they are.
+static func middles_of(name: String,arrays: Array,wide: int) -> PackedInt32Array:
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var key := [name,wide,index.size()]
+	if not _middles.has(key):
+		var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+		var out := PackedInt32Array()
+		out.resize(index.size()/3)
+		for t in out.size():
+			var at := (uv[index[t*3]]+uv[index[t*3+1]]+uv[index[t*3+2]])/3.0*wide
+			out[t] = clampi(int(at.y),0,wide-1)*wide+clampi(int(at.x),0,wide-1)
+		_middles[key] = out
+	return _middles[key]
 
 static func kept(key: Array) -> ArrayMesh:
 	var was: WeakRef = _cut.get(key)
-	return was.get_ref() if was else null
+	return lately(was.get_ref()) if was and was.get_ref() else null
+
+static func keep(key: Array,made_: ArrayMesh) -> ArrayMesh:
+	_cut[key] = weakref(made_)
+	return lately(made_)
+
+# Whatever has just been used is let go last.
+static func lately(thing):
+	_lately.erase(thing)
+	_lately.push_back(thing)
+	if _lately.size()>MANY:
+		_lately.pop_front()
+	return thing
 
 # The line the neck meets a head along, every five degrees from the back round (tools/looks/under_neck.py):
 # line is how high, reach how far out a face ends there from the middle of the head, x and z, hold how much of
@@ -235,9 +292,7 @@ static func shortened(body: String,face: int,whole: ArrayMesh,seats: Array) -> A
 	arrays[Mesh.ARRAY_BONES] = bones
 	arrays[Mesh.ARRAY_WEIGHTS] = weights
 	arrays[Mesh.ARRAY_COLOR] = near
-	var out := rebuilt(whole,arrays)
-	_cut[key] = weakref(out)
-	return out
+	return keep(key,rebuilt(whole,arrays))
 
 static func rebuilt(whole: ArrayMesh,arrays: Array) -> ArrayMesh:
 	var out := ArrayMesh.new()
@@ -263,17 +318,18 @@ static func part(marks: String,name: String,whole: ArrayMesh,off: int,stays: Cal
 	var wide := picture.get_width()
 	var answer := range(256).map(stays)
 	var arrays := whole.surface_get_arrays(0)
-	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var middles := middles_of(name,arrays,wide)
 	var left := PackedInt32Array()
-	for i in range(0,index.size(),3):
-		var at := (uv[index[i]]+uv[index[i+1]]+uv[index[i+2]])/3.0*wide
-		if answer[from[clampi(int(at.y),0,wide-1)*wide+clampi(int(at.x),0,wide-1)]]:
-			left.append(index[i])
-			left.append(index[i+1])
-			left.append(index[i+2])
+	left.resize(index.size())
+	var n := 0
+	for t in middles.size():
+		if answer[from[middles[t]]]:
+			left[n] = index[t*3]
+			left[n+1] = index[t*3+1]
+			left[n+2] = index[t*3+2]
+			n += 3
+	left.resize(n)
 	# With everything off nothing is left, and a surface needs a triangle, if only of no size.
 	arrays[Mesh.ARRAY_INDEX] = left if left else PackedInt32Array([0,0,0])
-	var out := rebuilt(whole,arrays)
-	_cut[key] = weakref(out)
-	return out
+	return keep(key,rebuilt(whole,arrays))

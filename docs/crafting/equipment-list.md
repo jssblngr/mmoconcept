@@ -155,7 +155,7 @@ Tarn lends everybody a first rod.
 
 | | By | Made from | Work | Model | Found |
 | --- | --- | --- | ---: | --- | --- |
-| **Ash rod and line**<br/>Forgives one more missed pull than Tarn’s loan | Woodworking, Hand | 2 shafts and hafts, 1 silk cord, 1 brass fittings | 15 min | built | Tarn on the West Pier, 40 glints |
+| **Ash rod and line**<br/>Forgives one more missed pull than Tarn’s loan | Woodworking, Hand | 2 shafts and hafts, 1 silk cord, 1 brass fittings | 15 min | built | Tarn on the West Pier, 10 glints |
 
 ## Lights and instruments
 

@@ -32,8 +32,10 @@ if [ "$mode" = crowd ]; then
     # Nobody else is real, there is no server, and nothing is kept.
     read -r -p "How many others? Press Return for 60: " many
     case "$many" in ''|*[!0-9]*) many=60 ;; esac
+    read -r -p "In clothes and armour of their own? Press Return for yes, or type n: " plain
+    case "$plain" in [nN]*) dressed=painted ;; *) dressed=dressed ;; esac
     echo "Opening the square with $many others. The frame rate is on the screen. Close the window to end."
-    exec "$engine" --resolution 1280x720 -s tests/crowd_views.gd -- stay "many=$many" >"$visit/crowd.log" 2>&1
+    exec "$engine" --resolution 1280x720 -s tests/crowd_views.gd -- stay "$dressed" "many=$many" >"$visit/crowd.log" 2>&1
 fi
 
 if [ "$mode" = host ]; then
