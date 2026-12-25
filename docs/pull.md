@@ -93,7 +93,7 @@ Varn takes you in, Sella gives you a coal, and neither is for ever. The word "pe
 
 ### Step 1, places
 
-*Taken on 25 December by the session that builds [the chart in the ledger](classes.md#the-chart-in-the-ledger), on `claude/quirky-fermi-hwn15a`. Look there first. `leaning()` is on `claude/lore-spirit` since 0.78 and answers for the ember. It keeps its name and what it says. `lean()` stands beside it, reads the places, and answers for everything else.*
+*Taken on 25 December by the session that builds [the chart in the ledger](classes.md#the-chart-in-the-ledger), on `claude/quirky-fermi-hwn15a`. Look there first. **Built there as a trial,** with the places in `teachers.json`, checked by `content.gd`, and the spot in `lean.gd`. A skill in the middle is written `[]`, and `Training.PLACES` holds only those that lean. *So whoever builds the pull has to read a missing skill as the middle.* `leaning()` is on `claude/lore-spirit` since 0.78 and answers for the ember. It keeps its name and what it says. `lean()` stands beside it, reads the places, and answers for everything else.*
 
 | File | What |
 | --- | --- |
