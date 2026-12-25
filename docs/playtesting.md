@@ -2349,3 +2349,21 @@ Linux, Godot 4.7.2, 22 December 2026.
 Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --resolution 1280x720 -s tests/bar_views.gd`, with `-- client` for shared play.
 
 **Not tested.** A Mac, a trackpad, and a keyboard where the numbers need Shift.
+
+## Empty places, and Barrow
+
+| Test | Checks |
+| --- | --- |
+| `tests/crowd.gd` | 5,000 more residents cost nothing. Who is near is found by place, bodies are made and put away, and after a jump the nearest come first. |
+| `tests/three.gd` | The shivering monk by Mab's fire. |
+| `tests/haul.gd` | The timetable, the passengers and what people say of him. |
+| `tests/coach.gd` | A whole day with nobody near and with somebody there. In the way, spoken to, bitten, lying there, over a restart, raised, and not raised over and over. The price at the fort. The bandage. Playing alone. |
+| `tests/carriage.gd` | The coach as drawn: rolls as far as it goes, comes round, never under him when he falls, both hands on the shafts, and gone when nobody is near. |
+| `sh tools/coach.sh` | A real server and two real clients on the road with him. Both see him walk and fall, only the Healer is told to press, and the Healer raises him. Asking for things out of reach gives nothing. |
+
+**`leaks.gd` found one fault in this work,** and it is corrected: after a fresh start in solo play the coach still held the old creatures.
+
+**Fail on `main` too, and were left alone:** `walls`, `expedition` and one check in `hands`. `cost` prints errors there as well.
+
+**Seen once in eight runs of `tools/coach.sh`:** a client reported one mesh left over as it closed. Not explained.
+

@@ -14,7 +14,7 @@
 		"tide": {"title": "Tidekeeper’s cape", "slot": "Mantle", "note": "A grain porter’s short coat, edged in gold.", "color": "39b9b7"},
 		"crown": {"title": "Bristle circlet", "slot": "Head", "note": "Two lacquered spines in a brass band.", "color": "f5a54e"},
 		"torch": {"title": "Torch", "slot": "Hand", "note": "Pitch and rag. Burns as long as you hold it.", "color": "ffa64a"},
-		"bandage": {"title": "Bandage", "slot": "", "note": "Clean linen over bog moss. Keep still, and it mends you up to half.", "color": "e9e2cc", "use": true},
+		"bandage": {"title": "Bandage", "slot": "", "note": "Keep still and it mends you, up to half.", "color": "e9e2cc", "use": true},
 		"grain": {"title": "Sun barley", "slot": "", "note": "Sweet grain from the ruined malt house.", "color": "f6c269"},
 		"silk": {"title": "Dusk silk", "slot": "", "note": "A fine coil with a faint violet sheen.", "color": "cfb2ee"},
 		"hare_pelt": {"title": "Hare pelt", "slot": "", "note": "Soft and light, still smelling of clover.", "color": "b08a62"},

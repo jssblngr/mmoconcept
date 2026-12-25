@@ -100,7 +100,7 @@ That is eight Knott, seven each of Humans, Alder, Halflings and Minou, six Dwarv
 
 ![Three, by Mab's fire](three.jpg)
 
-Chum fishes at the end of the pier, Tibb wanders, and Three sits by Mab's fire at the halfway house. `carrier` is made and not in the world yet: he has `"waiting": true` in residents.json.
+Chum fishes at the end of the pier, Tibb wanders, and Three sits by Mab's fire at the halfway house. `carrier` is Barrow, on the road between the pier and Fort Rostock since 0.69.
 
 | Who | Now | Why |
 | --- | --- | --- |

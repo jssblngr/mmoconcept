@@ -4,6 +4,17 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.69 · Barrow drives the coach · 25 December 2026
+
+![Barrow on the road, in the evening at the fort, and lying where he fell](art/frontier/barrow.jpg)
+
+- **Barrow takes the coach to Fort Rostock.** He leaves the pier early in the morning and comes back the next day. Mind the passengers.
+- **The road is not safe, and he doesn't hit back.** If you find him lying there, he needs a Healer, and the fort needs him.
+- **Oswin at the fort sells bandages.** They mend you slowly, up to half, while you keep still. The longer the fort goes without the coach, the more he asks.
+- **Somebody new sits by Mab's fire,** and is cold.
+- **People you can't see no longer cost anything,** so the game needs less memory and the world has room to grow.
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.67.1 · Pip, on toast · 25 December 2026
 
 - **Pip has something new to say about the eggs.** It has to do with breakfast, and with cheese.

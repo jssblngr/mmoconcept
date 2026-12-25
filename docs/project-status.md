@@ -1,6 +1,27 @@
-# The Clearing · POC 0.67.1
+# The Clearing · POC 0.69.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.69 · Barrow drives the coach, and an empty place costs nothing · 25 December
+
+**On a branch, not on `main` yet.** Built and tested on Linux, not yet tried on a Mac. Version `0.69.0`, protocol 62, archive 17 and tile check `d70f2497040b` as before. **Host and players update together.** Saves are untouched. The server keeps one new file, `coach.json`.
+
+![Barrow on the road, in the evening at the fort, and lying where he fell](art/frontier/barrow.jpg)
+
+- **Barrow pulls the coach from the pier to Fort Rostock,** one way a day, in 65 real minutes. The goods are his passengers.
+- **He can be killed, and stays there until a Healer raises him.** The creator: "let him lie there until someone heals him."
+- **Oswin at the fort sells bandages,** and they get dearer each day Barrow lies on the road. The numbers are a first guess.
+- **People cost nothing while nobody is near.** Creator direction, for the world to grow. The world starts with 294 MB in use where it had 457 MB, and 5,000 more residents would cost no more than today's 50. [Measured](decisions.md#an-empty-place-costs-nothing)
+- **A monk of the Requited** shivers by Mab's fire at the halfway house.
+
+**Mac playtest route (about 15 minutes).**
+1. Press **F5** and look round Pebblewick. Is it as smooth as before, or smoother? Run through the village and look ahead: does anybody appear out of nothing?
+2. Be at the pier about half past six in the morning, or walk east until you meet him. Walk with him a while, stand in his way, and talk to him.
+3. Ask Wenna or Mab whether the coach has been by.
+4. **F9** to Fort Rostock. Buy a bandage from Oswin, get hurt, and put it on from the satchel.
+5. As a Healer, if you find Barrow lying in the road, press into him.
+
+**Not solved:** somebody who plays alone and isn't a Healer can't get him up again. [What is proposed](decisions.md#24-december--the-supply-road)
 
 ## 0.67.1 · After the first evening on a Mac · 25 December
 
@@ -32,7 +53,7 @@ The creator crossed the lagoon and talked to Pip, and what they found there didn
 4. Find Tibb and follow him a while.
 5. **F9**, *Chum's Toll, at the bar*. Look at Tolliver. Run back towards Pebblewick as far as the halfway house, then on from the toll to the fort. Is the road wide enough, or too wide?
 
-**Not in it:** Barrow and his cart. His day is reckoned, but he isn't on the road yet. Bodies for all residents are still made at the start. [What is planned](decisions.md#an-empty-place-costs-nothing)
+**Not in it:** Barrow and his cart, and bodies made only when somebody comes near. Both came with 0.69.
 
 ## 0.66 · Gawky and the bar · 24 December
 

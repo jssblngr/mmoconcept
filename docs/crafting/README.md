@@ -38,7 +38,7 @@ Taken as agreed on 23 December. The first three shape everything else.
 | 4 | **Where does brass come from?** | Smiths melt glints. A glint is already "a stamped brass flake". | Coins leave the world whenever people make things, and a glint is always worth something. |
 | 5 | **When does making teach you?** | Half when you finish a thing, half when somebody uses it. | Otherwise people make a hundred bad daggers to learn, and flood the market. |
 | 6 | **Are logs, ore and stone carried in the satchel?** | No. They are **loads**: both hands, slower walking, no fighting. | Hauling becomes something friends do together, and it pays to burn charcoal and smelt iron out in the wilds. |
-| 7 | **Do bandages and teas work in a fight?** | No, only at rest, and they never raise the fallen. | Healers must stay needed. |
+| 7 | **Do bandages and teas work in a fight?** | No, only at rest, and they never raise the fallen. Built that way in 0.69 for the bandages Oswin sells at Fort Rostock, until tailors make them. [Numbers, untried](../decisions.md#24-december--the-supply-road) | Healers must stay needed. |
 | 8 | **One market or four?** | Notices can be read in every town, but goods stay where they were left. | Four separate markets would each be empty with twenty players. One shared market would make distance meaningless. |
 
 ## Changes to the 20 December map
