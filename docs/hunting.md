@@ -51,7 +51,15 @@ For a Fighter. "Alone" is one creature they beat every time and keep half their 
 | **50–100** | and a red boar, a moss bristleback | tusker, black bristleback, shade lynx, king toad, mossback | and dusk stoats, bog toads, spotted newts | wolf packs, gloam hounds, hoary gulons, moose, bears |
 | **100** | and a horned beetle | the same, a gloam hound, a great cove crab | and holt hounds, sows | wolf packs, moose, bears, a lichen mossback |
 
-**Healers** hold out longer and hit softer. Alone, a Healer of 0 to 100 ranks hunts the same few things safely: rats, crabs, pond and spotted newts, dor beetles, stoats, and from about 10 ranks a grey strider. A single bristleback costs about half their Health at any of those ranks. That is as designed: they learn by mending, in company.
+**Healers** mend themselves as they go, and since 0.72.1 their blows glance off what is beyond them when nobody keeps it busy. Alone:
+
+| Ranks | A Healer alone, safely | At a price |
+| --- | --- | --- |
+| **0–10** | rats, hares, shingle crabs, pond newts, dor beetles, reed stoats in any number, and from the first evening a spotted newt | one bristleback, which costs half their Health at any rank |
+| **10–20** | and a bog toad, a white stoat | a grey strider |
+| **20–100** | and a grey strider, a dusk stoat, blue crabs | a rust bristleback, and a pale one at about 75 ranks |
+
+Anything past that is for company, as 0.72.1 wants it. It leaves a Healer who only hunts alone the same half dozen creatures from 20 ranks to 100. All of them live within 1,050 m, and they still teach that long.
 
 ## Where, around Pebblewick
 

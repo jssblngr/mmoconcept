@@ -4,7 +4,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ## 0.75 · Danger · 25 December
 
-**On the branch `claude/practical-sagan-gjeytf`, not yet on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.75.0`, protocol 65, archive 21 as before, tile check `TILECHECK`. **Host and players update together.** The creator asked for danger between the settlements, everywhere but on the road to Chum's Toll, and then for a review of what new players hunt and where. [Direction and choices](decisions.md#075--danger)
+**On the branch `claude/practical-sagan-gjeytf`, not yet on `main`.** Built and tested on Linux, not yet tried on a Mac. Version `0.75.0`, protocol 65, archive 21 as before, tile check `59afa3c37ae7`. **Host and players update together.** The creator asked for danger between the settlements, everywhere but on the road to Chum's Toll, and then for a review of what new players hunt and where. [Direction and choices](decisions.md#075--danger)
 
 ![Lynx, gulon, beetles and newts](art/danger/kinds.jpg)
 
