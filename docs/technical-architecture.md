@@ -605,6 +605,8 @@ Protocol 49, archive 15. A new traveller wakes aboard ship and is not in the sha
 
 **What a job may touch.** Only its own dictionary, which nobody else reads until the job is waited for. Tables that are shared are made beforehand by `Ground.prime()` and only read after that. A job may fill an `ArrayMesh` (the engine queues the upload for the main thread) but never touches a node.
 
+**Without a screen there is no other core.** Godot's stand-in for the renderer, which `--headless` uses, breaks when two threads make meshes at once. So where `apart` is false (`stream.gd`, `farland.gd`, `neighbors.gd`), files are read and jobs done on the main thread, in the same order. Only tests are clients without a screen. New background work that loads models or makes meshes has to do the same.
+
 **The same tile either way.** `Ground.survey` with `Ground.raise`, `Stand.lay` and `Harvest.sow` serve [tile.gd](../game/world/tile.gd) too, which still makes a tile in one go: for arrivals, for the editor, and for anything nearer than `MUST`. What blocks at a tile's edge depends on which neighbours are loaded, so `Map.adopt` works it out again if they changed meanwhile.
 
 **Jobs go in as high priority.** Godot lets only a third of its worker threads take the other kind, and everything the engine loads is that kind. One tile of the hive takes 0.9 s to dig ([hollow.gd](../game/world/hollow.gd)), and while it dug, nothing else could load on four cores.

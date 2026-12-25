@@ -41,6 +41,10 @@ var roofs := {}
 # The house the viewer is inside of, or in the doorway of (world/pieces/
 # walk_in.gd), if it is one that hides the street.
 var house: Node3D
+# Whether tiles are read and made ready on other threads. Without a screen they
+# aren't: Godot's stand-in for the renderer breaks when two threads make meshes
+# at once. The real one doesn't.
+var apart := DisplayServer.get_name()!="headless"
 var _clock := 0.0
 
 func _ready():
@@ -138,12 +142,13 @@ func update(p: Vector2,quick:=false):
 			continue
 		var path := Map.scene_path(key)
 		if d<MUST:
-			place(key,ResourceLoader.load_threaded_get(path) if asked.erase(key) else load(path))
+			place(key,ResourceLoader.load_threaded_get(path) if asked.erase(key) and apart else load(path))
 			continue
 		if not asked.has(key):
 			if quick:
 				continue
-			ResourceLoader.load_threaded_request(path)
+			if apart:
+				ResourceLoader.load_threaded_request(path)
 			asked[key] = path
 		if d<near:
 			near = d
@@ -183,8 +188,9 @@ func _exit_tree():
 	if maker:
 		maker.drop()
 		maker = null
-	for key in asked:
-		ResourceLoader.load_threaded_get(asked[key])
+	if apart:
+		for key in asked:
+			ResourceLoader.load_threaded_get(asked[key])
 	asked.clear()
 
 func place(key: Vector2i,scene):
