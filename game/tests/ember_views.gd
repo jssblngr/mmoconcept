@@ -160,6 +160,7 @@ func run():
 		scene.fight.player.facing = Vector2(-.75,-.66) if part[0] in ["healer","mend","hall","done"] else Vector2(0,1)
 		for i in 30:
 			scene.hero.pose(Vector2.ZERO,.05,scene.fight.player)
+		scene.neighbors.everybody(at)
 		scene.neighbors.animate(at,.1)
 		if part[0]=="mend":
 			company(scene,at)

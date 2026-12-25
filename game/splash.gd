@@ -30,6 +30,7 @@ const CHECKED := .03
 const READ := .35
 const BUILT := .53
 const LAID := .60
+const MET := .64
 const READIED := .78
 const SEEN := .97
 # How much of it goes to looking everything over first, when that is needed.
@@ -193,9 +194,12 @@ func finish(coast):
 	if _done:
 		return
 	coast.stream.set_process(true)
+	await gather(coast)
+	if _done:
+		return
 	var stage = Firsts.new()
 	add_child(stage)
-	await stage.show_all(coast,func(share): reach(lerpf(LAID,READIED,share)))
+	await stage.show_all(coast,func(share): reach(lerpf(MET,READIED,share)))
 	stage.queue_free()
 	if _done:
 		return
@@ -215,6 +219,18 @@ func lay(stream):
 		await breath()
 	stream.update(p)
 	stream.coverage_changed.emit()
+
+# Whoever is about, one at a time.
+func gather(coast):
+	var p: Vector2 = coast.stream.focus()
+	var who: Array = coast.neighbors.missing(p)
+	for id in who:
+		coast.neighbors.ask(id)
+	for i in who.size():
+		coast.neighbors.somebody(who[i])
+		reach(lerpf(LAID,MET,(i+1.0)/who.size()))
+		await breath()
+	coast.neighbors.animate(p,0.0,coast.stream)
 
 # The first time a thing is drawn is when the computer works out how, which
 # takes far longer than drawing it. So the world is let in a few kinds of

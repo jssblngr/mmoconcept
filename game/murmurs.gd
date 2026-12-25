@@ -8,13 +8,26 @@ const Speech = preload("res://speech.gd")
 const NEAR := 17.0
 var coast
 var bubbles := {}
+# A line that begins like this is hummed for a while before it is said.
+const HUM := "Mm-mm-mm"
+const HUMMED := 2.8
+var coming := []         # [seconds, id, line]
 
 func build(owner_coast):
 	coast = owner_coast
 	layer = -1      # over the world, under the panels
 
 func say(id: String,line: String):
-	if not coast.neighbors.actors.has(id):
+	if not coast.Residents.PEOPLE.has(id):
+		return
+	# They may have no figure just now (neighbors.gd). What they say is kept, and shown
+	# over them once they have one.
+	var actor = coast.neighbors.actors.get(id)
+	if line.begins_with(HUM) and coming.is_empty():
+		var sounds = coast.get_node_or_null("Soundscape")
+		if sounds and actor and coast.motion.point.distance_to(coast.Residents.PEOPLE[id].place)<NEAR:
+			sounds.hum_to_himself(actor,HUMMED)
+		coming.append([HUMMED,id,line])
 		return
 	# Called up through the floors of the lighthouse (sunglass.gd).
 	if coast.motion.storey>0 and id==coast.Coal.DATA.keeper.resident:
@@ -41,8 +54,14 @@ func clear():
 	for bubble in bubbles.values():
 		bubble.queue_free()
 	bubbles.clear()
+	coming.clear()
 
 func _process(dt):
+	if coming:
+		coming[0][0] -= dt
+		if coming[0][0]<=0:
+			say(coming[0][1],coming[0][2])
+			coming.clear()
 	if bubbles.is_empty():
 		return
 	var occupied := []
@@ -53,6 +72,6 @@ func _process(dt):
 			bubbles.erase(id)
 			bubble.queue_free()
 			continue
-		var actor = coast.neighbors.actors[id]
+		var actor = coast.neighbors.actors.get(id)
 		var near: bool = coast.motion.point.distance_to(coast.Residents.PEOPLE[id].place)<NEAR
 		bubble.follow(actor if near and not (coast.talk.visible and coast.talk.speaker==id) else null,coast.camera,occupied)

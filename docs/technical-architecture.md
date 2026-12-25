@@ -753,3 +753,22 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 - **Apart** (residents.json). `Residents.nearest` and `within` pass such a resident over, so neither the window nor the server can open a conversation with one, and nobody else's prompt is hidden.
 - **Stray** (routines.json, `stray_on` in [folk.gd](../game/folk.gd)). Stops only where there is room to pass, never at a gate or beside another resident. The way between two spots is looked for once, straight over the grass, and kept in `ways` until the world closes. Every search now looks at a place only once, which helps everybody.
 - **When** (voices.json, `Voices.fits`). `folk.present` says what is so: the hour, the day, the moon and whether the sky is clear. A line whose facts aren't known isn't said. The server chooses and sends the words, so everybody near hears the same.
+- **Nobody near, nothing done.** Without a traveller within 110 m a resident only has their distance looked at, and a world with nobody in it for 30 seconds not even that. `catch_up` puts everyone where the hour has them when somebody comes.
+- **Sits and shivers** (residents.json). `seated` was already sent for Tovin. The shiver is drawn by each client in [sitting.gd](../game/sitting.gd). A line that begins "Mm-mm-mm" is hummed first ([murmurs.gd](../game/murmurs.gd), `Hum`), then said.
+- **A talk between residents** isn't overheard again for seven minutes (`AGAIN`), so those who always stand together mutter in between.
+
+## 0.70 · An empty place costs nothing
+
+- **Residents by place** ([residents.gd](../game/residents.gd)). A resident is moved with `Residents.put(id,p)` and in no other way: it keeps a grid of squares, and `near(p,reach)` reads only the squares round a traveller. `folk.gd` steps the lives of those squares and nobody else's. A resident whose traveller has left is put where the hour has them when one comes back.
+- **Figures on demand** ([neighbors.gd](../game/neighbors.gd)). `actors` holds only who is near, so always ask with `actors.get(id)`, or `somebody(id)` to have one made. Files are read from 80 m on another thread, the body is made from 60 m, at most one part of it a frame unless they are close already, and put away beyond 100 m. After a jump the nearest come first.
+- **Bodies without what clothes hide** (`tools/looks/bare.gd`) are baked for the residents. Run it again after changing a body or what somebody wears.
+
+## 0.70 · Barrow and his coach
+
+- **The timetable** ([haul.gd](../game/haul.gd)). `when(day)` gives his place on the supply road, which way he is going and whether he walks, from the clock and nothing else. So do `aboard` (how many are on the coach) and `dearer` (what the fort asks extra).
+- **The man** ([coach.gd](../game/coach.gd)). On the server online, in `coast.gd` alone. With nobody within 110 m he has no body. When somebody comes he gets an encounter and a player like a traveller's, under the name `@carrier`, so that biting, wounds, mending and raising are the rules everybody else has. `World.soul(who)` answers for a traveller or for him. He is never in `World.people`.
+- **What is kept:** `coach.json` in world-data and in every backup, and only since he last fell. Solo play has its own.
+- **What is sent:** three more marks on his row in the snapshot (fallen, hurt, being mended), and residents by a number of two bytes. A `use` verb for what is used up. The server decides whether it may be.
+- **The coach** ([carriage.gd](../game/carriage.gd)) is only a picture. It trails him by its shafts, rolls by as far as it goes, and gets its passengers from the clock. Its two meshes are cut from the village's cart by `tools/looks/coach.gd`; run that again if the cart changes.
+- **A bandage** ([dressing.gd](../game/dressing.gd)): `use` in items.json marks a thing that is used up from the satchel.
+

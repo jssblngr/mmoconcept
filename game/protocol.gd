@@ -234,18 +234,22 @@ static func encode_snapshot(frame: Array,roster: Array) -> PackedByteArray:
 	s.put_u8(int(frame.size()>6 and frame[6]))
 	# The hour, the moon's age in days (0.46), and the residents near enough to see (0.43): their place in
 	# the sorted list of ids, where they are, which way they face, and
-	# whether they walk or stand in the way.
+	# whether they walk, stand in the way, sit, lie fallen, are hurt or are being
+	# mended (the last three only for Barrow, coach.gd).
 	var folk: Array = frame[8] if frame.size()>8 else []
 	var ids := resident_ids()
 	s.put_float(frame[7] if frame.size()>7 else 16.0)
 	s.put_float(frame[9] if frame.size()>9 else 14.0)
 	s.put_u8(folk.size())
 	for r in folk:
-		s.put_u8(ids.find(r[0]))
+		s.put_u16(ids.find(r[0]))
 		s.put_float(r[1].x)
 		s.put_float(r[1].y)
 		s.put_u8(roundi(fposmod(r[2].angle(),TAU)/TAU*256.0)%256)
-		s.put_u8(int(r[3])|int(r[4])<<1|int(r.size()>5 and r[5])<<2)
+		var marks := int(r[3])
+		for k in range(4,r.size()):
+			marks |= int(r[k])<<(k-3)
+		s.put_u8(marks)
 	var finds: Dictionary = frame[10] if frame.size()>10 else {}
 	s.put_u8(finds.size())
 	for n in finds:
@@ -346,12 +350,12 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 	var folk := []
 	var ids := resident_ids()
 	for i in s.get_u8():
-		var n := s.get_u8()
+		var n := s.get_u16()
 		var at := Vector2(s.get_float(),s.get_float())
 		var look := Vector2.from_angle(s.get_u8()/256.0*TAU)
 		var marks := s.get_u8()
 		if n<ids.size():
-			folk.append([ids[n],at,look,marks&1!=0,marks&2!=0,marks&4!=0])
+			folk.append([ids[n],at,look,marks&1!=0,marks&2!=0,marks&4!=0,marks&8!=0,marks&16!=0,marks&32!=0])
 	var finds := {}
 	for i in s.get_u8():
 		var n := s.get_u32()

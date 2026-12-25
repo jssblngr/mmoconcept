@@ -391,21 +391,32 @@ func wandering(motion):
 	print("three days · %d m · stops %d · longest stand %.0f s · near home at night %.2f · time %s" % [walked,stops,longest,home_at_night/float(night),time])
 	folk.home()
 
-# With nobody by he still changes place, and never into anybody's sight.
+# With nobody by there is nothing to work out. When somebody comes he is
+# somewhere else, and never appears out of thin air.
 func unseen(motion):
 	var folk := alone(motion)
 	folk.start(12.0)
 	var life = mine(folk)
 	var places := {}
-	for i in 6000:
-		folk.step(.25,12.0,[Vector2(4640,3850)],{})
-		places[life.person.place] = true
-	check(places.size()>8,"unseen, he is somewhere else before long (%d)" % places.size())
-	var there: Vector2 = folk.spots["north sand"].at
-	for i in 4000:
+	# From here every place of his is within WATCHED. Once he stood beyond it,
+	# nobody would be near, and he would rightly stay for good.
+	var away := Vector2(1377,3935)
+	for name in folk.spots_now(life):
+		check(folk.at(name,life).distance_to(away)<Folk.WATCHED-4,"whoever comes is near enough to "+name)
+	for i in 40:
 		var was: Vector2 = life.person.place
-		folk.step(.25,12.0,[there],{})
-		check(life.person.place==was or was.distance_to(life.person.place)<=Folk.PACE*.25+.01 or life.person.place.distance_to(there)>=Folk.UNSEEN,"never out of thin air")
+		for k in 200:
+			folk.step(.25,12.0,[Vector2(4640,3850)],{})
+			check(life.person.place==was,"nobody near, nothing done")
+		folk.step(.25,12.0,[away],{})
+		places[life.person.place] = true
+		check(life.person.place==was or life.person.place.distance_to(away)>=Folk.UNSEEN,"never out of thin air")
+	check(places.size()>8,"he is somewhere else by then (%d)" % places.size())
+	# An empty world stands still, and the day is caught up with.
+	for i in 4000:
+		folk.step(.25,fposmod(12.0+i*.003,24.0),[],{})
+	folk.step(.25,0.0,[Vector2(1440,3936)],{})
+	check(folk.lives.host.spot in ["home","behind the bar","bar end","tavern hearth side"] and folk.lives.host.hour_entry==Folk.entry(folk.lives.host,0.0),"Orris is where midnight has him (%s)" % folk.lives.host.spot)
 	folk.home()
 
 func manners(motion):
@@ -499,7 +510,7 @@ func untouchable():
 	var g = w.people.Mara
 	w.clock.start(["hour=12"])
 	var he: Dictionary = Residents.PEOPLE[WHO]
-	he.place = Vector2(1396,3929)
+	Residents.put(WHO,Vector2(1396,3929))
 	g.fight.motion.point = he.place+Vector2(.8,0)
 	check(Residents.nearest(g.fight.motion.point)=="" and not Residents.within(g.fight.motion.point,WHO),"nobody to speak to")
 	var n := 1
@@ -510,14 +521,14 @@ func untouchable():
 			check(not answer.has("message") and not answer.has("offers") and g.speaker=="","a changed client gets nothing with %s %s (%s)" % [verb,key,answer])
 	# Between a traveller and Vey he hides nobody.
 	var vey: Dictionary = Residents.PEOPLE.loom
-	he.place = vey.place+Vector2(1.2,0)
+	Residents.put(WHO,vey.place+Vector2(1.2,0))
 	g.fight.motion.point = vey.place+Vector2(1.9,0)
 	check(Residents.nearest(g.fight.motion.point)=="loom","Vey is still there to speak to")
 	check(w.action(g,n,"meet","loom","").has("message") and g.speaker=="loom","and answers")
 	for id in Residents.PEOPLE:
 		check(not "Tibb (" in Muse.character(id,12.0),"nobody is sent to him with a question (%s)" % id)
 	check(preload("res://server/vault.gd").reserved(he.title.split(" ")[0]),"and nobody can take his name")
-	he.place = he.home
+	Residents.put(WHO,he.home)
 
 # Two travellers beside him see him in the same place, and hear the same.
 func together():
@@ -564,9 +575,9 @@ func window():
 		var most := 0.0
 		for i in 900:
 			scene.neighbors.animate(scene.motion.point,1.0/30)
-			most = maxf(most,absf(angle_difference(scene.neighbors.actors[who].rotation.y,-atan2(person.heading.x,person.heading.y))))
+			most = maxf(most,absf(angle_difference(scene.neighbors.somebody(who).rotation.y,-atan2(person.heading.x,person.heading.y))))
 		check(most<.4 if who==WHO else most>1,"%s %s (%.2f)" % [who,"goes on looking where he was" if who==WHO else "turns to you",most])
-	check(scene.neighbors.actors[WHO]!=null and he.place==he.home and vey.place==vey.home,"standing at home")
+	check(scene.neighbors.somebody(WHO)!=null and he.place==he.home and vey.place==vey.home,"standing at home")
 	check(Folk.manner(Folk.ROUTINES.spots["stars on the path"].at).get("manner","")=="up" and Folk.manner(he.home).is_empty(),"he has places to look up from")
 	scene.queue_free()
 	await process_frame

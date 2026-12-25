@@ -52,7 +52,7 @@ func run():
 	for id in put:
 		var spot: Array = spots[put[id]]
 		var person: Dictionary = Residents.PEOPLE[id]
-		person.place = Vector2(spot[0],spot[1])
+		Residents.put(id,Vector2(spot[0],spot[1]))
 		person.heading = person.place.direction_to(Vector2(spot[2],spot[3]))
 		person.walking = false
 	for shot in shots:
@@ -72,13 +72,14 @@ func run():
 		scene.motion.velocity = Vector2.ZERO
 		scene.motion.ensure_at(at)
 		scene.stream.update(at,false)
+		scene.neighbors.everybody(at)
 		scene.sync_view()
 		scene.vista.update(at,10.0)
 		scene.vista.update(at,10.0)
 		# Held where they were put, or they'd be on their way home.
 		for i in 12:
 			for id in put:
-				Residents.PEOPLE[id].place = Vector2(spots[put[id]][0],spots[put[id]][1])
+				Residents.put(id,Vector2(spots[put[id]][0],spots[put[id]][1]))
 				Residents.PEOPLE[id].walking = false
 			await process_frame
 		if shot.size()>3 and shot[3]=="talk":

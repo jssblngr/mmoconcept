@@ -13,7 +13,6 @@ const FOLDER := "res://art/painted/"
 const FACES := "res://art/painted/faces/"
 const PIECES := ["Face","FaceHair","Hair","Beard","Back","Mend","Ornament"]
 static var _known := {}
-static var _bodies := {}
 static var _paints := {}
 
 # How each face is coloured as made: skin, hair (its brows) and eyes, the hands to
@@ -177,33 +176,36 @@ static func hang(skeleton: Skeleton3D,path: String,name: String):
 
 # The painted body without its head and neck. <body>_cut.png has a dot for every
 # triangle that goes, at the middle of its place in the body's picture, so it
-# holds however the importer orders them. Shared by everybody with that body.
-static func headless(body: String,whole: ArrayMesh) -> ArrayMesh:
-	var kept: WeakRef = _bodies.get(body)
-	if kept and kept.get_ref():
-		return kept.get_ref()
-	var out := cut(whole,0,load(FACES+body+"_cut.png"),false)
-	_bodies[body] = weakref(out)
+# holds however the importer orders them. Shared by everybody with that body. Cut
+# beforehand (tools/looks/bare.gd): in play it took longer than a frame has.
+static func headless(body: String,_whole: ArrayMesh) -> ArrayMesh:
+	return load(FACES+body+"_bare.res")
+
+static func cut_head(body: String) -> ArrayMesh:
+	# A head made for one person goes on somebody's body.
+	var figure := body
+	var heads: Dictionary = load("res://garb.gd").HEADS
+	for who in heads:
+		if heads[who][0]==body:
+			figure = load("res://content.gd").HEADS[who]
+	var source: Node3D = load(FOLDER+figure+".glb").instantiate()
+	var out := cut(source.get_node("Traveler/Skeleton3D/Outfit").mesh,0,load(FACES+body+"_cut.png"),false)
+	source.free()
 	return out
 
 # A tail painted over a cloak was one piece with it. The hair session took those off
 # and made the cloth beneath: only that cloth, on the cloak's own bones.
 static func mend(skeleton: Skeleton3D,body: String):
-	if not ResourceLoader.exists(FACES+body+"_back_cut.png"):
+	if not ResourceLoader.exists(FACES+body+"_back_bare.res"):
 		return
-	var was: WeakRef = _bodies.get(body+"_back")
-	var cloth: ArrayMesh = was.get_ref() if was else null
-	if cloth==null:
-		var bald := Hair.bald(body)
-		cloth = cut(bald.mesh,1,load(FACES+body+"_back_cut.png"),true)
+	var cloth: ArrayMesh = load(FACES+body+"_back_bare.res")
+	if cloth.surface_get_material(0)==null:
 		var wool := StandardMaterial3D.new()          # as painted.gd figure() has it
-		wool.albedo_texture = load(bald.scalp)
+		wool.albedo_texture = load(Hair.PIECES+body+"_scalp.jpg")
 		wool.roughness = .85
 		wool.metallic_specular = .3
 		wool.cull_mode = BaseMaterial3D.CULL_DISABLED
 		cloth.surface_set_material(0,wool)
-		cloth.set_meta("skin",bald.skin)
-		_bodies[body+"_back"] = weakref(cloth)
 	var back := MeshInstance3D.new()
 	back.name = "Back"
 	back.mesh = cloth
@@ -211,6 +213,13 @@ static func mend(skeleton: Skeleton3D,body: String):
 	back.layers = skeleton.get_node("Outfit").layers
 	skeleton.add_child(back)
 	back.skeleton = NodePath("..")
+
+static func cut_back(body: String) -> ArrayMesh:
+	var bald := Hair.bald(body)
+	var out := cut(bald.mesh,1,load(FACES+body+"_back_cut.png"),true)
+	out.set_meta("skin",bald.skin.duplicate())
+	out.surface_set_material(0,null)
+	return out
 
 # One surface of a figure, with only the triangles that have a dot, or only the others.
 static func cut(whole: ArrayMesh,surface: int,dots: Image,dotted: bool) -> ArrayMesh:
@@ -226,12 +235,32 @@ static func cut(whole: ArrayMesh,surface: int,dots: Image,dotted: bool) -> Array
 			left.append(index[i])
 			left.append(index[i+1])
 			left.append(index[i+2])
+	# And without the points that nothing is left of.
+	var place := {}
+	var used := PackedInt32Array()
+	for i in left.size():
+		if not place.has(left[i]):
+			place[left[i]] = used.size()
+			used.append(left[i])
+		left[i] = place[left[i]]
+	arrays[Mesh.ARRAY_INDEX] = null
+	var shapes := whole.surface_get_blend_shape_arrays(surface)
+	var points: int = uv.size()
+	for list in [arrays]+shapes:
+		for kind in list.size():
+			if list[kind]==null:
+				continue
+			var each := int(list[kind].size()/points)
+			var fewer = list[kind].slice(0,0)
+			for i in used:
+				fewer.append_array(list[kind].slice(i*each,(i+1)*each))
+			list[kind] = fewer
 	arrays[Mesh.ARRAY_INDEX] = left
 	var out := ArrayMesh.new()
 	out.blend_shape_mode = whole.blend_shape_mode
 	for i in whole.get_blend_shape_count():
 		out.add_blend_shape(whole.get_blend_shape_name(i))
-	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,whole.surface_get_blend_shape_arrays(surface),{},
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,shapes,{},
 		whole.surface_get_format(surface)&(Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS|Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES))
 	out.surface_set_material(0,whole.surface_get_material(surface))
 	return out
