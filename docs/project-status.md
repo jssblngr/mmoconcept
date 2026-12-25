@@ -8,6 +8,17 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 What it is, with a picture and the Mac playtest route, is on the [spoiler page](teachers.md#a-playtest-route-for-both): step 6 of the second list, about five minutes, solo. No page a player reads says more than that small things were put right. [Checks](playtesting.md)
 
+## 0.72.2 · A hand for Barrow · 25 December
+
+**Creator direction.** On whether somebody in the world should fetch him for a player who can't: "No - players need to coordinate to raise him, and this is a small experience gain opportunity for healers".
+
+**On `main` since 25 December, at the creator's word.** Built and tested on Linux, not yet tried on a Mac. Version `0.72.2`; protocol 62, archive 20 and tile check `e78cef1f4e30` as before. **Host and players update together.** Saves are untouched.
+
+- **Each Healer who lifts him learns 40,** as much as a mill rat teaches a beginner, however much they know, and once a day of the world. A first guess ([haul.json](../game/data/haul.json) `teaches`).
+- **Only a Healer raises him,** also when playing alone. One is enough. [Decision](decisions.md#24-december--the-supply-road)
+
+**Mac playtest route.** As a Healer, press into Barrow where he lies, and read the log: "You learn by raising them." He only falls now and then, so this may take a few journeys beside him.
+
 ## 0.72.1 · Healers not made to be alone · 25 December
 
 **Creator direction.** "Healers should stop being able to solo stronger creatures due to lower damage output", with a hard time from about 150 ranks on, but the first 50 ranks as fast as a Fighter.
@@ -103,7 +114,7 @@ What it is, with a picture and the Mac playtest route, is on the [spoiler page](
 4. **F9** to Fort Rostock. Buy a bandage from Oswin, get hurt, and put it on from the satchel.
 5. As a Healer, if you find Barrow lying in the road, press into him.
 
-**Not solved:** somebody who plays alone and isn't a Healer can't get him up again. [What is proposed](decisions.md#24-december--the-supply-road)
+**Decided since:** only a Healer raises him, so that players look for one, and it teaches that Healer a little. That came with 0.72.2. [Decision](decisions.md#24-december--the-supply-road)
 
 ## 0.69.1 · Quicker with the rats · 25 December
 

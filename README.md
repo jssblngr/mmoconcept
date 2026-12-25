@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.73 · Odds and ends.** Small things were put right.
 
+**0.72.2 · A hand for Barrow.** Healers learn a little by raising him.
+
 **0.72.1 · Healers better in company.** They mend themselves faster and start more quickly. Later on, strong creatures are too much for a Healer alone.
 
 **0.72 · Left, right, caught.** Fishing, felling and the forge are much simpler. Follow a fish left and right, chop a tree with one press, and beat an axe head in half a minute.

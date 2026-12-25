@@ -9,6 +9,11 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Small things were put right.**
 - **Host and players update together.** Travelers are untouched.
 
+## 0.72.2 · A hand for Barrow · 25 December 2026
+
+- **A Healer who raises Barrow learns a little by it,** once a day of the world, however much they know already. If you find him lying in the road and can't raise him yourself, go and find somebody who can.
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.72.1 · Healers better in company · 25 December 2026
 
 - **Healers mend themselves faster, and for half the Spirit.** Hunting alone goes better in the beginning.

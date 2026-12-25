@@ -305,6 +305,8 @@ To publish a version there: raise `config/version`, write its notes in `docs/rel
 
 The 0.73.0 build uses protocol 63 and still traveler archive 20, and the server and every player must update together. The land and the saves are as they were. Nothing needs setting up.
 
+The 0.72.2 build still uses protocol 62 and traveler archive 20, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
+
 The 0.72.1 build still uses protocol 62 and traveler archive 20, and the server and every player must update together, because their versions have to match. The land and the saves are as they were. Nothing needs setting up.
 
 The 0.72.0 build uses protocol 62 and the same traveler archive 20 and world tiles as 0.71.0, so the server and every player must update together. Nothing in world-data changes.

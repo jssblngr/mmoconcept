@@ -1287,6 +1287,11 @@ func offer(g: Guest):
 				for h in lifters:
 					draw.note(h.who,other.fight.motion.point)
 				credit_raise(lifters,other)
+				if other==coach:
+					for h in lifters:
+						coach.teach(h.who,h.book)
+						h.changed = true
+						h.dirty = true
 			credit_aid(g,other,f.care.last_amount)
 		else:
 			var amount: float = f.care.shared_care.get(other.fight.get_instance_id(),0.0)
