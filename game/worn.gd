@@ -47,23 +47,40 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 			piece.set_meta("item",worn[slot])
 			piece.set_meta("whole",piece.mesh)
 		var over: String = OVER.get(slot,"")
+		# A skirt goes into no boot, but it is drawn in under whatever hangs over it, as far down as that goes.
+		var hem: float = hem(folder,body,worn,gear) if slot=="Pants" and about(folder).has("tops") else 0.0
+		if about(folder).has("tops"):
+			over = ""
+		# Whatever is wound round the shins goes over trousers, and takes the place of so much of them.
+		var winds := []
+		if slot=="Pants" and over!="" and worn.has("Boots"):
+			winds = about(cut(worn.Boots,body)).get("winds",{}).get(body,[])
+			over = "" if winds else over
 		var tucked: bool = over!="" and (worn.has(over) or over=="Boots" and gear[2]!="")
 		var thick := false
 		if slot=="Mantle":
 			# A tabard is cut to clear a harness and the widest tunic, and draws in to whichever is there.
 			thick = worn.has("Shirt") and about(cut(worn.Shirt,body)).get("thick",false)
 			tucked = not thick
-		piece.mesh = shown(folder+"/"+body,piece.get_meta("whole"),gear[3]>0,tucked,slot=="Pants" and gear[0]!="",slot=="Pants" and gear[2]!="" and not worn.has("Boots") and body not in load("res://under.gd").BAREFOOT)
+		piece.mesh = shown(folder+"/"+body,piece.get_meta("whole"),gear[3]>0,tucked,slot=="Pants" and gear[0]!="",over!="" and slot=="Pants" and gear[2]!="" and not worn.has("Boots") and body not in load("res://under.gd").BAREFOOT,hem,winds)
 		piece.material_override = paint(worn[slot],folder)
-		var size: float = load("res://painted.gd").stature(body)
+		var size: float = load("res://painted.gd").stature(body)*about(folder).get("deep",1.0)
 		piece.set_instance_shader_parameter(&"deep",DEEP*size*(-1.0 if gear[3]>1 else 1.0) if gear[3]>0 or thick else 0.0)
-		piece.set_instance_shader_parameter(&"tuck",DEEP*size if tucked else 0.0)
+		piece.set_instance_shader_parameter(&"tuck",DEEP*size if tucked or hem>0.0 else 0.0)
+
+# How high what hangs over a skirt ends, at rest, or 0 for bare skin. A skirt's about.json has that for every
+# shirt there was when it was made, and for the painted tunics.
+static func hem(folder: String,body: String,worn: Dictionary,gear: Array) -> float:
+	var tops: Dictionary = about(folder).tops
+	if worn.has("Shirt"):
+		return tops.get(cut(worn.Shirt,body),tops.painted)[body]
+	return tops.painted[body] if gear[0]!="" else 0.0
 
 # Without what a cloak, a boot or a painted tunic would hide for certain, and might come through.
-static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirted: bool,booted := false) -> ArrayMesh:
-	if not cloaked and not tucked and not skirted and not booted:
+static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirted: bool,booted := false,hem := 0.0,winds := []) -> ArrayMesh:
+	if not cloaked and not tucked and not skirted and not booted and hem<=0.0 and not winds:
 		return whole
-	var key := [name,cloaked,tucked,skirted,booted]
+	var key := [name,cloaked,tucked,skirted,booted,hem,winds]
 	var was: WeakRef = _cut.get(key)
 	if was and was.get_ref():
 		return was.get_ref()
@@ -71,9 +88,37 @@ static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirt
 	var flags: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV2]
 	var marks: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var left := PackedInt32Array()
+	# A shirt's tails are higher at the sides, a painted tunic is as long all round.
+	var gone := hem+(.02 if skirted else .085)*whole.get_aabb().end.y
+	if winds:
+		# Cut clean along the band's edges. What would end right behind its lower one is all in it.
+		var low: float = -1.0 if winds[0]-whole.get_aabb().position.y<.035*whole.get_aabb().end.y else winds[0]
+		for i in range(0,index.size(),3):
+			var y := [at[index[i]].y,at[index[i+1]].y,at[index[i+2]].y]
+			if y.min()>low and y.max()<winds[1]:
+				index[i+1] = index[i]
+				index[i+2] = index[i]
+		for i in at.size():
+			if at[i].y>low and at[i].y<winds[1]:
+				at[i].y = winds[1] if low<0.0 or at[i].y>(low+winds[1])*.5 else low
+		arrays[Mesh.ARRAY_VERTEX] = at
+	if hem>0.0:
+		# Slim down to the hem over it, and out to its own width in the next two hands' breadths. If it ends
+		# hardly lower than that, it is under there altogether.
+		var box := whole.get_aabb()
+		var ease := .16*box.end.y
+		if hem-box.position.y>ease*.6:
+			for i in flags.size():
+				flags[i].y *= smoothstep(hem-ease,hem-.01*box.end.y,at[i].y)
+		arrays[Mesh.ARRAY_TEX_UV2] = flags
 	for i in range(0,index.size(),3):
 		var flag := flags[index[i]]
+		if hem>0.0 and minf(at[index[i]].y,minf(at[index[i+1]].y,at[index[i+2]].y))>gone:
+			continue
+		if winds and index[i]==index[i+1]:
+			continue
 		if not (cloaked and flag.x>1.9 or tucked and flag.y>1.9 or skirted and marks[index[i]].g>.5 or booted and marks[index[i]].b>.5):
 			left.append(index[i])
 			left.append(index[i+1])

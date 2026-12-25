@@ -267,12 +267,24 @@ def kept(path, a, how, good=False, normal=0):
         told.write_text(IMPORT[how] % at if how == "image" else IMPORT[how] % (at, "true" if good else "false", normal))
 
 
+PALE = .49                   # As bright as undyed cloth may be, of 1. A healer's linen is .95, and noon in the game makes .63 as white as that.
+
+
+def unbleached(m):
+    """Undyed cloth that came out paler than it may be, browner. A dye isn't touched by it: that is measured against the cloth."""
+    i = m["on"] & (m["dye"] > .5)
+    light = float((m["colour"][i] @ [.299, .587, .114]).mean() / 255) if i.any() else 0
+    if light > PALE + .01:
+        m["colour"] = m["colour"] * (1 + ((PALE / light) ** np.array([.82, 1.02, 1.45]) - 1) * m["dye"][..., None])
+
+
 def paint(garments, all_):
     for g in garments:
         m = baked(g, all_)
         out = W.OUT / g.name
-        kept(out / "color.jpg", m["colour"], "texture", True)
         kept(out / "relief.jpg", relief(m), "texture", False, 1)
+        unbleached(m)
+        kept(out / "color.jpg", m["colour"], "texture", True)
         kept(out / "look.png", np.stack([m["dye"], m["metal"], m["rough"]], -1) * 255, "texture", True)
         for b in g.who:
             told = out / (b + "_hides.png.import")
@@ -280,5 +292,5 @@ def paint(garments, all_):
                 told.write_text(IMPORT["image"] % ("art/worn/%s/%s_hides.png" % (g.name, b)))
         i = m["on"] & (m["dye"] > .5)
         light = float((m["colour"][i] @ [.299, .587, .114]).mean() / 255) if i.any() else 0
-        (out / "about.json").write_text(json.dumps({"slot": g.slot, "light": round(light, 3), "who": g.who, "sheet": g.sheet, **({"thick": True} if g.thick else {})}) + "\n")
+        (out / "about.json").write_text(json.dumps({"slot": g.slot, "light": round(light, 3), "who": g.who, "sheet": g.sheet, **({"deep": g.deep} if g.deep != 1 else {}), **({"thick": True} if g.thick else {}), **g.told}) + "\n")
         print("%s painted: seen on %.0f%% of it, slid %s" % (g.name, 100 * m["seen"][m["on"]].mean(), {v: tuple(round(float(x), 1) for x in s) for v, s in sheet(g.sheet, g.on).slid.items()}), flush=True)
