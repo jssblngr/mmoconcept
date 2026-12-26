@@ -110,7 +110,8 @@ func refresh_server():
 		gate.server_line = (label+"  ·  " if label else "")+target.address+("" if target.port==Protocol.DEFAULT_PORT else ":"+str(target.port))
 
 func server_name() -> String:
-	return welcome.get("name",target.get("name","Kettlewick"))
+	var called: String = welcome.get("name",target.get("name",""))
+	return called if called else "Kettlewick"     # An address typed in has no name yet.
 
 # ---------------------------------------------------------------- connect
 
