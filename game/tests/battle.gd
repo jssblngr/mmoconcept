@@ -76,6 +76,16 @@ func field(motion) -> Vector2:
 			return d.at
 	return Vector2.ZERO
 
+# Three to a den, and the dens in a square.
+func camp(map,ground: Vector2,foes: int,kind: String) -> Array:
+	var dens := []
+	var side := ceili(sqrt(foes/3.0))
+	while dens.size()*3<foes:
+		var n := dens.size()
+		dens.append({"tile":map.key_at(ground),"name":"Battle%d" % n,"creature":kind,"count":mini(3,foes-n*3),"variant":given.variant,
+			"at":ground+Vector2((n%side-side/2.0)*2.6,(n/side-side/2.0)*2.6)})
+	return dens
+
 func run():
 	var many := clampi(int(given.many),1,676)
 	var foes := maxi(1,int(given.foes))
@@ -85,14 +95,8 @@ func run():
 	var motion := Motion.new()
 	motion.index_map()
 	var ground := field(motion)
-	# Three to a den, and the dens in a square.
-	var dens := []
 	var side := ceili(sqrt(foes/3.0))
-	while dens.size()*3<foes:
-		var n := dens.size()
-		dens.append({"tile":motion.map.key_at(ground),"name":"Battle%d" % n,"creature":kind,"count":mini(3,foes-n*3),"variant":given.variant,
-			"at":ground+Vector2((n%side-side/2.0)*2.6,(n/side-side/2.0)*2.6)})
-	motion.map.dens = dens
+	motion.map.dens = camp(motion.map,ground,foes,kind)
 	var world := World.new(motion,given.data)
 	# Every die there is, or it is another fight each time.
 	var threat: Callable = world.making.threat
@@ -171,6 +175,11 @@ func soldier(world,motion,i: int,ground: Vector2,ring: float):
 	var g = world.people[called(i)]
 	g.fight.rng.seed = int(given.seed)*1000+i
 	g.fight.motion.point = motion.resume(ground+Vector2.from_angle(TAU*i*.381966)*(ring+.75*sqrt(i)))
+	arm(g,i)
+	return g
+
+# Practised, rested, and every fourth a Healer.
+func arm(g,i: int):
 	g.book.profession = "Healer" if i%4==0 else "Fighter"
 	g.book.stone = i%4==0
 	var lessons := Balance.spread(g.book.profession,"even",int(given.ranks))
@@ -182,7 +191,6 @@ func soldier(world,motion,i: int,ground: Vector2,ring: float):
 	p.health = p.vitality
 	p.spirit = p.spirit_max
 	p.balance = p.capacity
-	return g
 
 func stand(world,people: Array,all: Array,giant: bool):
 	for g in people:
@@ -202,11 +210,19 @@ func stand(world,people: Array,all: Array,giant: bool):
 func steer(world,bots,people: Array,all: Array,t: int):
 	for i in people.size():
 		var g = people[i]
+		var back := called_back(g)
+		if back:
+			world.steer(g,g.sequence+1,back,true)
+			continue
 		if (i+t)%6!=0:
 			world.steer(g,g.sequence+1,g.direction,g.active)
 			continue
 		var near: Array = world.habitat.about(g.fight.motion.point,60.0).map(func(k): return all[k]).filter(func(s): return s.health>0)
 		bots.bot(world,g,people.slice(i/8*8,i/8*8+8),near)
+
+# Which way for whoever has gone too far after something. Nobody here (battlefield.gd).
+func called_back(_g) -> Vector2:
+	return Vector2.ZERO
 
 # As server/host.gd tells everybody, twenty times a second. How many bytes.
 func tell(world,people: Array) -> int:

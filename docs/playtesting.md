@@ -3078,6 +3078,55 @@ Linux, Godot 4.7.2 (editor build), 26 December 2026, the same cloud computer as 
 
 **Not tried:** building it on a Mac, on Windows or for ARM. The whole of `tools/package.sh`, because only the Linux template was at hand. A battle of real players.
 
+## 0.88.1 · A battle to stand in
+
+**Change.** A big battle with a window, to see and to measure. It found two faults in the game itself, a crash and a crowd that couldn't be drawn, and both are mended.
+
+### The battle
+
+**Battle Kettlewick.command** asks how many people, how many hounds (1 is a giant) and whether to walk about in it or have it measured. It starts two programs, as in real play:
+
+- **A development server** in the visit's folder, with bots for people. They are dressed and practised as real ones are, and every fourth heals. Fallen hounds are followed by others from outside, so it never ends. It uses the native part if that is built.
+- **The game itself,** which signs in and is set down in the middle. It draws and works out all it would in play.
+
+A line every ten seconds, on the screen and in Terminal. The second line in Terminal says what it is made of:
+
+| It says | It is |
+| --- | --- |
+| frames a second, 95 in 100 within so many ms, the longest | How smooth it is. 60 a second is 17 ms |
+| people and creatures in view, the world at so many of 60 | How much there was to see, and whether the server kept up |
+| ms of 16.7 to move everybody | The game's own step, 60 times a second. **Over 16.7 it can't keep up,** whatever the graphics |
+| ms to draw them, and on the graphics chip | Each picture. The chip's part is left out where Godot can't tell |
+
+Measuring starts on open ground out of sight, to compare with, then takes the battle from as far out as the game zooms, at each level of detail. It draws as often as it can, not only as often as the screen changes. It waits until everybody is there, and measures again if the server was lost meanwhile. `tests/battlefield.gd` has the other choices, one of them for a computer without a graphics chip (`blind`).
+
+### Measured
+
+Linux, Godot 4.7.2 (editor build), 26 December 2026, the same cloud computer as for 0.88. It has no graphics chip, so this is only the step, which may take 16.7 ms. Zoom 18, everybody dressed.
+
+| Battle | The step | Of it, other people | Creatures |
+| --- | ---: | ---: | ---: |
+| Open ground, nobody near | 1 ms | 0 | 0 |
+| 20 people, 20 hounds | 9.5 ms | 6 | 1.5 |
+| 50 people, 50 hounds | 16 ms | 10 | 4 |
+| 100 people, 100 hounds | 25 to 33 ms | 22 | 8 |
+
+**Nothing here says how fast a Mac is.** If an M1 does this work two to three times as fast *(a guess)*, 100 against 100 take 8 to 17 ms there, so it may just fit or just not.
+
+### The two faults
+
+- **A crash.** A blow is seen to land a moment after the swing, and the game asked the one who struck what they had in their hand. If they had gone out of sight by then, all of Godot went down. It happened in the first battle, 40 against 40. `tests/blows.gd` has it now, and crashes on the old code.
+- **Too many values.** The renderer has room for 256 things with a shader value of their own. A dressed traveller took 3.9 on average, one in the painted outfit 1.2, each creature one. In the square 50 dressed others were drawn right and 60 were not. With 100 hounds about it would be about 40, by the same sums. **Crowd Kettlewick.command** with its usual 60 was such a crowd. Now none of these takes any, and `tests/water.gd` keeps it so.
+- **It looks as it did.** 28 dressed people of all bodies, running, and 24 creatures, some of them struck, from near and far: not one dot differs between the old code and the new.
+
+### Checks
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures in the seven core suites, accounts, sharing, `select -- client`, `chat -- client`, respawn, scribe, steady, wire, clothes, stall, danger, wild, tempers, creatures, archery, care, chunking, daze, training, system, landmarks, guise, blows and water, and `life.sh`, `shared.sh` and `online.sh`. `shared.sh` failed the first time, because it reads who struck a blow, and that had changed its name. All five battles of `sh tools/battle.sh` end with the same digests as in 0.88.0.
+
+**Battle Kettlewick.command** was run on Linux from start to end, measuring, with a stand-in that opens the window unseen. It closed its server, and the player's folder held nothing afterwards but Godot's log.
+
+**Needs the Mac.** All that counts: how many frames a second, and whether such a fight can be played.
+
 ## Something in the Blackspruce · the body only
 
 Step 1 of 3. Only how it looks and moves; nothing about it crosses the network yet. Linux, Godot 4.7.2, after the change. No run was made on the unchanged branch for comparison.
@@ -3100,11 +3149,14 @@ The Mac's frame rate is unknown until it's tried.
 
 ## Something in the Blackspruce · how it hunts
 
-Step 2 of 3, joined with main 0.88.0. Linux, Godot 4.7.2. Not tried on a Mac.
+Step 2 of 3, version 0.89.0, protocol 80, joined with main 0.88.1. Linux, Godot 4.7.2. Not tried on a Mac.
 
 | Check | Result |
 | --- | --- |
 | `tests/shun.gd` | 0 failures. Torch, rain and shadow; leaning on a stone; which are stones, over eight days; what is told by day and night; the edge of the light, the dart from behind, the dark; one for a light; the ember; being shot at; where the dens lie. |
 | `sh tools/shun.sh` | A real server and two real clients at night. Neither was told of one it couldn't see. It was heard first, had no name, and came when the torch went out. |
-| `tests/shun_fights.gd` | The [strength tables](bestiary.md#how-strong-beside-its-neighbours). Bots, and few of them. |
-| the seven suites, creatures, content, wild, hive, wisp, blows, daze, tempers, danger, fauna_art, accounts, sharing, select, `sh tools/shared.sh`, `sh tools/online.sh` | 0 failures. Some ran before the last small changes (where the stones lie, the first sound, the view that stays down); shun, wild, fauna_art and grafted_start ran after them. `tests/picture.gd` passed and ended with the usual lines about resources. Not run: `sh tools/melee.sh`, which compares the native part of a big battle. |
+| `tests/shun_fights.gd` | The [strength tables](bestiary.md#how-strong-beside-its-neighbours). Bots, forty fights a row, all eight clearings. |
+| route, combat, traveler, hunt, replay, settlement, respawn, creatures, content, wild, hive, wisp, blows, daze, tempers, danger, care, chunking, water, fauna_art, grafted_start, accounts, sharing, `select -- client` | 0 failures. respawn found stones lying half in one another, and a grouse under one. Mended, then respawn, shun, creatures, wild, tempers, replay, hunt, fauna_art and `tools/shun.sh` once more. |
+| `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` | Passed, before that mend. |
+| `sh tools/melee.sh` | The native part and the scripts end the same, in 75,009 sums and ten battles. These creatures are not among the ten. |
+| `tests/walls.gd` | 5 failures, the same five as on main 0.88.1 without this work. |

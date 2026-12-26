@@ -206,6 +206,7 @@ const CASTES := {
 }
 
 static var _skin: ShaderMaterial
+var fur: ShaderMaterial
 static var _rigs := {}     # model name -> Rig, measured once
 static var _asked := {}    # form/pose -> what the body is asked
 
@@ -290,6 +291,7 @@ var caste: Array = []
 var restless := false
 var egg := false
 var shell: MeshInstance3D
+var toward := Vector3.ZERO  # which way the flame is that it catches (grafted.gd)
 var puppet                  # what moves a body no family fits (grafted.gd)
 var swinging := 0.0          # seconds of its strike still to come
 var shell_skin: ShaderMaterial
@@ -402,7 +404,9 @@ func build(definition: Dictionary):
 		add_child(made)
 		skeleton = made.find_children("*","Skeleton3D",true,false)[0]
 		skin = made.find_children("*","MeshInstance3D",true,false)[0]
-		skin.material_override = _skin
+		# A coat of its own: it says how hurt or muddy this one is (0.88.1, hair.gd give).
+		fur = _skin.duplicate()
+		skin.material_override = fur
 		basis_of.resize(rig.parent.size())
 		spot_of.resize(rig.parent.size())
 	if form=="grafted" and not puppet:
@@ -411,6 +415,7 @@ func build(definition: Dictionary):
 	shade.scale = Vector3.ONE
 	worn = Vector3(-1,-1,-1)
 	dyed = Color(0,0,0,-1)
+	toward = Vector3.ZERO
 	now.resize(CHANNELS)
 	now.fill(0)
 	want.resize(CHANNELS)
@@ -590,17 +595,19 @@ func colour(s):
 	var dye := Color(coat.r,coat.g,coat.b,0.0 if coat==Color.WHITE else look.get("dye",.62))
 	if dye!=dyed:
 		dyed = dye
-		skin.set_instance_shader_parameter("dye",dye)
+		fur.set_shader_parameter("dye",dye)
 		var mire: Color = look.get("mire",Color(.55,.50,.40))
-		skin.set_instance_shader_parameter("mire",Vector3(mire.r,mire.g,mire.b))
+		fur.set_shader_parameter("mire",Vector3(mire.r,mire.g,mire.b))
 	var shine: float = look.get("shine",0.0)*(1.0 if s.alert else .25)
 	var mood := Vector3(snappedf(struck,.02),snappedf(mud,.02),snappedf(shine,.05))
 	if puppet:
 		mood.z = snappedf(puppet.caught,.01)
-		skin.set_instance_shader_parameter("mire",puppet.flame)
+		if puppet.flame.distance_squared_to(toward)>.002:
+			toward = puppet.flame
+			fur.set_shader_parameter("mire",toward)
 	if mood!=worn:
 		worn = mood
-		skin.set_instance_shader_parameter("mood",mood)
+		fur.set_shader_parameter("mood",mood)
 
 # ------------------------------------------------------------------ bones
 

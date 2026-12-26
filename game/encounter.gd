@@ -488,7 +488,7 @@ func settle(s: Creature):
 		s.settled = true
 		var blocked: bool = s.habitat!=s.marker and not motion.clear_spot(s.habitat,0)
 		if blocked and Shun.is_one(s):
-			s.habitat = Shun.room(motion,s)
+			s.habitat = Shun.room(self,s)
 		elif blocked:
 			s.habitat = s.habitat-s.seat if s.moved else s.marker
 		if blocked or s.moved:
@@ -867,7 +867,7 @@ func spawn_point(s: Creature) -> Vector2:
 		var occupied := false
 		for i in s.near:
 			var other := actors[i]
-			if other.health>0 and not other.unplaced and p.distance_to(other.point)<s.definition.radius+other.definition.radius+.25:
+			if other.health>0 and (not other.unplaced or Shun.is_one(other)) and p.distance_to(other.point)<s.definition.radius+other.definition.radius+.25:
 				occupied = true
 				break
 		if not occupied:

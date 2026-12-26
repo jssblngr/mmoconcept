@@ -34,6 +34,7 @@ var nod := Vector2.ZERO   # the head hangs and swings: pitch and roll, degrees
 var swing := Vector2.ZERO
 var jerk := 0.0
 var thread: MeshInstance3D
+var hair: ShaderMaterial
 var slack := 0.0
 var shown := Vector2(-1,-1)
 var felt := Vector2.INF
@@ -61,7 +62,8 @@ func _init(beast):
 		_hair.shader = preload("res://art/thread.gdshader")
 		_strand = strand()
 	thread.mesh = _strand
-	thread.material_override = _hair
+	hair = _hair.duplicate()       # its own, to say how slack it is (hair.gd give)
+	thread.material_override = hair
 	thread.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	thread.custom_aabb = AABB(Vector3(-17,-3,-17),Vector3(34,8,34))
 	b.add_child(thread)
@@ -396,4 +398,4 @@ func tell(seen: float):
 	var now := Vector2(snappedf(slack,.01),snappedf(seen,.02))
 	if now!=shown:
 		shown = now
-		thread.set_instance_shader_parameter("state",now)
+		hair.set_shader_parameter("state",now)

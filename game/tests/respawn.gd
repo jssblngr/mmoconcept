@@ -41,7 +41,7 @@ func run():
 			for k in s.near:
 				var other = fight.actors[k]
 				if s!=other:
-					check(s.point.distance_to(other.point)>=s.definition.radius+other.definition.radius,"spawn separation")
+					check(s.point.distance_to(other.point)>=s.definition.radius+other.definition.radius,"spawn separation (%s %d and %s %d, %.2f apart)" % [s.definition.id,s.id,other.definition.id,other.id,s.point.distance_to(other.point)])
 	check(fight.rng.state==rolls,"spawns do not consume combat rolls")
 	# One of each kind and count of den.
 	var kinds := {}
@@ -71,7 +71,8 @@ func run():
 			test.step(Vector2.ZERO,false,DT)
 			check(actor.health==actor.definition.health and actor.dead_time==0 and not actor.alert,"on-time return "+mode)
 			check(actor.home==actor.point and actor.den==actor.point,"new home")
-			check(actor.point!=actor.habitat,"randomized position")
+			# A stone lies where it always lay (shun.gd).
+			check(actor.definition.habit=="shunner" or actor.point!=actor.habitat,"randomized position (%s)" % actor.definition.id)
 			points.append(actor.point)
 		check(points[0]==points[1] and points[1]==points[2],"same seed independent of player (%s, %s)" % [fight.actors[index].definition.id,points])
 	print("Respawn failures ", failures)

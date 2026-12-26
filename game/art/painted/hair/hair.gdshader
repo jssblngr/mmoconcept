@@ -11,9 +11,9 @@ uniform vec3 tint : source_color = vec3(.25,.17,.11);
 // How bright the hair on the sheet is on the whole (tools/looks/hair_paint.py).
 uniform vec3 painted : source_color = vec3(.560);
 uniform float detail = .72;
-instance uniform vec3 swing = vec3(0.0);
+uniform vec3 swing = vec3(0.0);
 // A headscarf's cloth. Deep madder unless another colour is chosen.
-instance uniform vec3 dye : source_color = vec3(.46,.090,.075);
+uniform vec3 dye : source_color = vec3(.46,.090,.075);
 
 void vertex() {
 	VERTEX += swing*COLOR.a;

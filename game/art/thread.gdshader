@@ -5,7 +5,7 @@ shader_type spatial;
 render_mode world_vertex_coords, cull_disabled, depth_draw_never, shadows_disabled;
 
 // How slack it lies, and how much of it shows.
-instance uniform vec2 state : instance_index(0) = vec2(0.0, 1.0);
+uniform vec2 state = vec2(0.0, 1.0);
 const float LONG = 15.0;
 varying float faint;
 

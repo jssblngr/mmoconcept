@@ -24,6 +24,8 @@ var den := ""
 var loud := false
 var again := 0
 var kin := -1
+var cell := PackedStringArray()     # who, ranks, plan, torch or none: one row of many fights
+var lots := []
 var everything := []
 var count := 0          # so many of them, whatever the den holds
 
@@ -42,6 +44,7 @@ func _initialize():
 		if a.begins_with("den="): den = a.substr(4)
 		elif a.begins_with("seeds="): seeds = a.substr(6).to_int()
 		elif a.begins_with("kin="): kin = a.substr(4).to_int()
+		elif a.begins_with("cell="): cell = a.substr(5).split(",")
 		elif a=="loud": loud = true
 		elif "=" in a:
 			for form in Encounter.KINDS.grafted.forms:
@@ -51,9 +54,10 @@ func _initialize():
 	if not all.any(func(d): return d.name==den):
 		den = all[0].name
 	everything = motion.map.dens
+	lots = all
 	motion.map.dens = all.filter(func(d): return d.name==den)
-	for part in ["alone","light","company","dark","neighbours"]:
-		if parts.is_empty() and part!="neighbours" or part in parts:
+	for part in ["alone","light","company","dark","neighbours","row_of_many"]:
+		if parts.is_empty() and part not in ["neighbours","row_of_many"] or part in parts:
 			call(part)
 	print("Shun fight failures ",failures)
 	quit(1 if failures else 0)
@@ -242,3 +246,19 @@ func neighbours():
 				through += int(meet(try[0],try[1],"fight",i+1,false,90.0).standing==try[0].length())
 			said.append("%d%%" % roundi(100.0*through/seeds))
 		print("| %d %s | %.1f | %s |" % [k[3] if k[1]!="grafted" else 0,k[0],Encounter.FORMS[k[2]].lesson," | ".join(said)])
+
+# One row, of so many fights, going round all the lots of stones. From cell=FFH,150,stand,torch
+#   ... -- row_of_many cell=F,60,fight,none seeds=40
+func row_of_many():
+	var all_up := 0
+	var some_up := 0
+	var kills := 0
+	var hurt := 0.0
+	for i in seeds:
+		motion.map.dens = [lots[i%lots.size()]]
+		var r := meet(cell[0],int(cell[1]),cell[2],i+1,cell[3]=="torch")
+		all_up += int(r.standing==cell[0].length())
+		some_up += int(r.standing>0)
+		kills += r.kills
+		hurt += r.hurt
+	print("CELL %s | all up %d of %d | anyone up %d | fallen of them %.1f | Health lost %.0f" % [" ".join(cell),all_up,seeds,some_up,float(kills)/seeds,hurt/seeds])

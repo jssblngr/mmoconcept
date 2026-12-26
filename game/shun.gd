@@ -224,18 +224,34 @@ static func pack(e,s) -> Array:
 static func folded(s) -> bool:
 	return is_one(s) and (s.mood==STONE and not s.unseen)
 
-# Room for a stone near its marker, not on top of a tree (encounter.gd settle).
-static func room(motion,s) -> Vector2:
-	for i in 24:
+# Room for a stone near its marker, not on top of a tree, another stone or whoever
+# lives there (encounter.gd settle).
+static func room(e,s) -> Vector2:
+	for i in 32:
 		var p: Vector2 = s.habitat+Vector2.from_angle(i*2.4+s.id%7)*(.8+.35*i)
-		if motion.clear_spot(p,0):
-			return p
+		if not e.motion.clear_spot(p,0):
+			continue
+		if Array(s.mates).any(func(k): return e.actors[k]!=s and e.actors[k].habitat.distance_to(p)<s.definition.radius*2+.1):
+			continue
+		if Array(s.near).any(func(k): return e.actors[k]!=s and e.actors[k].health>0 and not e.actors[k].unplaced and e.actors[k].point.distance_to(p)<s.definition.radius+e.actors[k].definition.radius+.1):
+			continue
+		return p
 	return s.marker
 
 # Where the i-th of a den lies: anyhow, never in a ring.
+const APART := 1.3
 static func scattered(name_: String,i: int) -> Vector2:
 	var a := fposmod(sin((name_+str(i)).hash()%9973*.37)*43758.5453,1.0)
-	return Vector2.from_angle(i*2.39996+a*1.5)*(2.2+2.1*sqrt(i*1.6)+a*1.8)
+	var p := Vector2.from_angle(i*2.39996+a*1.5)*(2.2+2.1*sqrt(i*1.6)+a*1.8)
+	# Further out where one lies already.
+	var j := 0
+	while j<i:
+		if p.distance_to(scattered(name_,j))<APART:
+			p += p.normalized()*.4
+			j = 0
+		else:
+			j += 1
+	return p
 
 # ------------------------------------------------------------ the pines
 

@@ -58,25 +58,40 @@ Eight lots of nine stones lie in the forest east and northeast of Fort Rostock, 
 
 ### How strong, beside its neighbours
 
-*Bots on the server's own rules, six fights a row, so a row can be off by a good deal. "Comes through" means that all of them still stand.*
+*Bots on the server's own rules, forty fights a row, going round all eight clearings. A row can still be off by some 15 in 100. People will do better or worse than bots.*
 
-| Den, met with no light and no plan | Lesson | Fighter alone, 60 ranks | 200 | 600 | Two Fighters and a Healer, 60 | 150 | 300 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| **Three to five of these** | 11 | 0% | 33% | 100% | 50% | 0% | 33% |
-| Three grey wolves | 9 | 100% | 100% | 100% | 100% | 100% | 100% |
-| Three black wolves | 12 | 0% | 100% | 100% | 100% | 100% | 100% |
-| Two Holt hounds | 10 | 0% | 83% | 100% | 67% | 50% | 50% |
-| A gulon | 10.5 | 83% | 100% | 100% | 100% | 100% | 100% |
-| Two black bristlebacks | 11 | 0% | 0% | 33% | 33% | 100% | 33% |
-| A moose | 12 | 0% | 50% | 100% | 17% | 33% | 83% |
-| Two gloam hounds | 13.5 | 0% | 0% | 0% | 0% | 67% | 33% |
+| Three to five of these | Nobody falls | Somebody still stands | Health lost | Of them fallen |
+|---|---:|---:|---:|---:|
+| **In the dark, no plan** | | | | |
+| Fighter alone, 60 ranks | 0% | 0% | 130 | 0.8 |
+| Fighter alone, 200 ranks | 38% | 38% | 179 | 2.2 |
+| Fighter alone, 600 ranks | 100% | 100% | 123 | 3.6 |
+| Two Fighters and a Healer, 60 ranks | 75% | 98% | 170 | 2.8 |
+| Two Fighters and a Healer, 150 ranks | 73% | 100% | 190 | 3.3 |
+| Two Fighters and a Healer, 300 ranks | 55% | 100% | 215 | 3.6 |
+| **With one torch, back to back** | | | | |
+| Two Fighters and a Healer, 60, 150 or 300 ranks | 100% | 100% | 20 to 24 | 0.8 |
+| **With one torch, always looking one way** | | | | |
+| Fighter alone, 60 ranks | 33% | 33% | 120 | 0.3 |
+| Fighter alone, 200 ranks | 100% | 100% | 103 | 1.0 |
+| Fighter alone, 600 ranks | 100% | 100% | 62 | 1.0 |
+| **With one torch, turning round and round** | | | | |
+| Fighter alone, 60 ranks | 93% | 93% | 92 | 0.1 |
+| Fighter alone, 200 ranks | 100% | 100% | 78 | 0.3 |
 
-| The same ones, with one torch, for two and a half minutes | Comes through | Health lost | Of them fallen |
-|---|---:|---:|---:|
-| Fighter alone, 60 ranks, always looks one way | 0 to 33% | 120 to 130 | 0 to 0.3 |
-| Fighter alone, 200 ranks, always looks one way | 100% | 105 to 113 | 1.0 |
-| Fighter alone, 60 ranks, turns round and round | 67 to 100% | 82 to 99 | 0 |
-| Two Fighters and a Healer, 60 ranks, back to back | 100% | 27 | 0.7 |
+What holds: a torch matters more than ranks, looking round matters nearly as much, and somebody new and alone in the dark dies. That a company of 300 ranks loses more people in the dark than one of 60 is too small a difference to be sure of. It stays longer and kills more of them.
+
+*For comparison, their neighbours met with no light and no plan. Only six fights a row, so rough:*
+
+| Den | Lesson | Fighter alone, 60 ranks | 200 | 600 |
+|---|---:|---:|---:|---:|
+| Three grey wolves | 9 | 100% | 100% | 100% |
+| Three black wolves | 12 | 0% | 100% | 100% |
+| Two Holt hounds | 10 | 0% | 83% | 100% |
+| A gulon | 10.5 | 83% | 100% | 100% |
+| Two black bristlebacks | 11 | 0% | 0% | 33% |
+| A moose | 12 | 0% | 50% | 100% |
+| Two gloam hounds | 13.5 | 0% | 0% | 0% |
 
 **To look at them on a Mac, solo, unharmed:** **Shift+W** takes you to a clearing northeast of Fort Rostock, late in the evening. The wolves that live there keep out of sight for as long as it lasts, and nothing can hurt you. Light your torch with **F**. Five of them come and keep to the edge of your light. You can't hurt them either. Each further **Shift+W** asks for something else: fold up, strike, fall apart, and at last it takes you to a real lot of stones, where nothing is held back.
 

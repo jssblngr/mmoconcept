@@ -5,7 +5,7 @@ shader_type spatial;
 render_mode cull_disabled;
 
 uniform sampler2D sheet : source_color, filter_linear_mipmap, repeat_disable;
-instance uniform vec3 swing = vec3(0.0);
+uniform vec3 swing = vec3(0.0);
 
 void vertex() {
 	VERTEX += swing*COLOR.a;

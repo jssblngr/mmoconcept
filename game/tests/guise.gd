@@ -297,7 +297,7 @@ func combed(bodies: Array):
 				# A headscarf takes the colour itself, and the hair beside it stays as it was.
 				var chosen_ink := Color(Guise.entry(body,Guise.TONE,guise[Guise.TONE])[1])
 				var worn_ink: Color = hair.get_surface_override_material(0).get_shader_parameter("tint")
-				var cloth = hair.get_instance_shader_parameter("dye")
+				var cloth = hair.get_surface_override_material(0).get_shader_parameter("dye")
 				check(bones.get_node("Hair")==hair and worn_ink==(natural if style==Hair.SCARF else chosen_ink) and (cloth==chosen_ink if style==Hair.SCARF else cloth.is_equal_approx(Hair.MADDER)),"%s %d in another" % [body,style])
 				check((Guise.title(body,Guise.TONE,guise)=="Scarf colour")==(style==Hair.SCARF),"%s %d: the mirror says what it colours" % [body,style])
 			check(bones_face(actor)!=null and outfit.mesh.get_surface_count()==1,"%s %d: no painted scalp" % [body,style])
@@ -425,7 +425,8 @@ func adorned():
 					for i in range(0,weights.size(),4):
 						held = held and absf(weights[i]+weights[i+1]+weights[i+2]+weights[i+3]-1.0)<.02
 					check(held and Array(arrays[Mesh.ARRAY_VERTEX]).all(func(p): return p.is_finite()),name+" is held everywhere")
-					var paint: Material = piece.get_surface_override_material(0)
+					# Everybody has a copy of the one there is, to swing by (hair.gd give).
+					var paint: Material = piece.get_meta("of") if piece.get_surface_override_material(0)!=piece.get_meta("of") else null
 					check(paint is ShaderMaterial and (coat==null or coat==paint),name+" shares one paint")
 					coat = paint
 		# As a new face comes, with nothing chosen but the ornament.
@@ -440,9 +441,9 @@ func adorned():
 			var own_ink: Color = bones.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint")
 			actor.set_guise([1,0,Hair.SCARF,15,0,0,0,0,0,0])
 			var scarf: MeshInstance3D = bones.get_node("Hair")
-			check(scarf.get_instance_shader_parameter("dye")==Color(Guise.entry(body,Guise.TONE,15)[1]) and scarf.get_surface_override_material(0).get_shader_parameter("tint")==own_ink and bones.get_node("Face").material_override==own_paint,body+": a dyed scarf over her own hair")
+			check(scarf.get_surface_override_material(0).get_shader_parameter("dye")==Color(Guise.entry(body,Guise.TONE,15)[1]) and scarf.get_surface_override_material(0).get_shader_parameter("tint")==own_ink and bones.get_node("Face").material_override==own_paint,body+": a dyed scarf over her own hair")
 			actor.set_guise([1,0,Hair.SCARF,0,0,0,0,0,0,0])
-			check(bones.get_node("Hair").get_instance_shader_parameter("dye").is_equal_approx(Hair.MADDER) and Guise.swatch(body,Guise.TONE,0,[1,0,Hair.SCARF,0,0,0,0,0,0,0])==[Hair.MADDER],body+": and madder when nobody has dyed it")
+			check(bones.get_node("Hair").get_surface_override_material(0).get_shader_parameter("dye").is_equal_approx(Hair.MADDER) and Guise.swatch(body,Guise.TONE,0,[1,0,Hair.SCARF,0,0,0,0,0,0,0])==[Hair.MADDER],body+": and madder when nobody has dyed it")
 		# Under a hood it goes, and comes back. It is no paint, and costs none.
 		var own: int = Hair.styles(body).slice(1).filter(func(s): return Ornament.goes(body,s,1))[0]
 		actor.set_guise([1,0,own,0,0,0,0,0,0,1])
@@ -464,7 +465,7 @@ func adorned():
 		check(Guise.material(body,[1,0,own,0,0,0,0,0,0,3])==Guise.material(body,[1,0,own,0,0,0,0,0,0,0]),body+": it is no paint")
 		for i in 20:
 			actor.pose(Vector2(.0,.09),1/60.,preload("res://player.gd").new())
-		check(bones.get_node("Ornament").get_instance_shader_parameter("swing")==bones.get_node("Hair").get_instance_shader_parameter("swing"),body+": it swings with the hair")
+		check(bones.get_node("Ornament").get_surface_override_material(0).get_shader_parameter("swing")==bones.get_node("Hair").get_surface_override_material(0).get_shader_parameter("swing"),body+": it swings with the hair")
 		actor.set_guise(Guise.PLAIN)
 		check(bones.get_node_or_null("Ornament")==null,body+": and nothing is left of it")
 		check(Guise.carry(body,"human_m",[0,0,own,0,0,0,0,0,0,1])[Guise.ORNAMENT]==0,body+": and none for a man")
