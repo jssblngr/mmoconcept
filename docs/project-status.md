@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Build the Mac battle".
 
-**On the branch `claude/dreamy-planck-d422kb`, not on `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.88.1`, protocol 79, saves and land as in 0.88.0.
+**On `main` since 26 December, at the creator’s word:** "Merge to main". Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.88.1`, protocol 79, saves and land as in 0.88.0.
 
 ![A hundred dressed travellers among a hundred hounds, seen from the middle](art/battle/hundred.jpg)
 
@@ -16,7 +16,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **What is slow now** is moving the other players about, two thirds of a client's step in such a fight. On the test computer 100 against 100 take twice the time there is. Only the Mac can say what that means on a Mac. [Results](playtesting.md#0881--a-battle-to-stand-in)
 
 **Mac route, five minutes.**
-1. Quit Godot, switch to the branch, open the project once, let the import finish and quit.
+1. Quit Godot, pull `main`, open the project once, let the import finish and quit.
 2. Double-click **Battle Kettlewick.command**. Press Return twice, then type `m` and press Return. Touch nothing until the window closes, about two minutes later.
 3. *To send:* the lines that begin with "Battle".
 4. Once more, with Return three times. Walk about, fight, zoom out. *To judge:* is it a fight you could play? What bothers you first: stutter, or not seeing who is who?
