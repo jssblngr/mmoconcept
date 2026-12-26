@@ -1589,6 +1589,7 @@ func strike(who:="",tick:=0):
 		var opening := player.hilt and player.balance>=.95*player.capacity
 		player.balance -= player.swing_cost
 		player.cooldown = player.interval
+		player.sheathed = false
 		if player.lag>0:
 			player.raised = target
 			player.due = player.lag

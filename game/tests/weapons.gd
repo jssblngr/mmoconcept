@@ -189,11 +189,12 @@ func saves():
 	b.fight.player.cooldown = 1.6
 	check(b.save(),"saved with a maul on their shoulder")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(b.file))
-	check(data.blade=="Dagger" and not JSON.stringify(data).contains("Maul") and data.version==27,"nothing of it is kept")
+	check(data.blade=="Dagger" and not JSON.stringify(data).contains("Maul") and data.version==preload("res://archive.gd").NEWEST,"nothing of it is kept")
 	var again := bound(bout("Sword"))
 	check(again.restore("user://arms.json") and again.wielded()=="Dagger" and again.fight.player.force==.5 and again.fight.player.interval==.5,"a newcomer's dagger is one")
 	# Before 23 it was a picture of a dagger, and struck as a sword does.
 	data.version = 22
+	data.worn.erase("Gloves")      # which nobody had a place for before 30
 	var file := FileAccess.open("user://older.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(data))
 	file.close()
@@ -315,7 +316,9 @@ func keys():
 	scene.book.blade = "Dagger"
 	scene.book.arms = ["Dagger"]
 	scene.bar.Deeds.use(scene,"sword")
-	check(scene.book.blade=="Dagger" and not scene.book.other_arm(),"nothing to change for")
+	check(scene.book.blade=="Dagger" and not scene.book.other_arm() and scene.book.sheathed,"nothing to change for, so it goes away")
+	scene.bar.Deeds.use(scene,"sword")
+	check(not scene.book.sheathed,"and comes out again")
 	scene.book.arms = ["Dagger","Short"]
 	scene.bar.Deeds.use(scene,"sword")
 	check(scene.book.blade=="Short" and scene.hero.weapon=="Short","1, and there is the other")

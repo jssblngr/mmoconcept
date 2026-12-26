@@ -17,7 +17,7 @@ Requested by the creator on 25 December 2026: player limits, servers, costs, whe
 | 100 to 200 people against a giant or a horde? | **A giant nearly works today. A horde of 300 is five times too slow,** and needs the busiest rules in native code. |
 | What does it cost in the US? | About **$51 a month** to begin, **$260 to $400** for a whole fast server. |
 | Where does the data live? | **Move from files to a SQLite database** before strangers play or anybody can trade. |
-| What first? | **Five faults,** which don't hurt with 5 players and would have stopped the world with 1,000 accounts. [Fixed in 0.85.0](#what-breaks-first). |
+| What first? | **Five faults,** which don't hurt with 5 players and would have stopped the world with 1,000 accounts. [Fixed in 0.87.0](#what-breaks-first). |
 
 1,000 is far above your own [vision](vision.md) of 20 to 100. It is still a sensible ceiling: large enough for a real success, and reachable without starting again.
 
@@ -168,7 +168,7 @@ Hosting isn't what makes an MMO expensive. Support, moderation and new things to
 
 Harmless with a few friends.
 
-**All five are fixed in 0.85.0,** on 26 December, at the creator's word: "Fix faults, then battles". "Before" and "now" were measured with the same script on the same computer. [How they work](technical-architecture.md#a-server-that-is-let-down) · [Checks](playtesting.md#085--faults-and-battles)
+**All five are fixed in 0.87.0,** on 26 December, at the creator's word: "Fix faults, then battles". "Before" and "now" were measured with the same script on the same computer. [How they work](technical-architecture.md#a-server-that-is-let-down) · [Checks](playtesting.md#087--faults-and-battles)
 
 | | Fault | Before | Now |
 | --- | --- | --- | --- |
@@ -188,12 +188,12 @@ Each step is useful even if the next never happens.
 
 | Step | What | Start it when |
 | --- | --- | --- |
-| **1. The faults** | The table above: done in 0.85.0. Still open: the test suites on every push | Now |
+| **1. The faults** | The table above: done in 0.87.0. Still open: the test suites on every push | Now |
 | **2. A fast core and a waiting line** | Rent one for a month, run `sh tools/throng.sh`, set the limits from what it shows | Before inviting more than about 50 |
 | **3. The ledger** | SQLite behind [vault.gd](../game/server/vault.gd), which was kept as the only way to storage for this. Exchanges in one step. Places saved every few seconds and not four times a second | Before trade or an open sign-up |
 | **4. The crossing experiment** | The hive on a second server. One traveller in and out. Kill either server at any moment | After 3 |
 | **5. Regions** | Pebblewick, the west, Fort Rostock, the hive | When 100 at once is a normal evening |
-| **6. A native module** | [A battle test](playtesting.md#085--faults-and-battles) in the repository: done in 0.85.0. Then the sums with one right answer, then the creatures | **Before** designing an invasion or a giant for 100. Not needed for ordinary evenings |
+| **6. A native module** | [A battle test](playtesting.md#087--faults-and-battles) in the repository: done in 0.87.0. Then the sums with one right answer, then the creatures | **Before** designing an invasion or a giant for 100. Not needed for ordinary evenings |
 | **7. Wider newcomers' fields** | More starter creatures, back sooner when many hunt | Before any public launch, whatever the server can do |
 
 Step 4 has worked if the pause is under a second and exactly one server ever holds the traveller, with everything they carried. If it can't be made to, stop and look at this review again.

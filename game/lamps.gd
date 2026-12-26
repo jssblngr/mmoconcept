@@ -64,6 +64,8 @@ const KINDS := {
 		"panes":[["+z",-2.75,1.52,3.03,"wide"],["+z",1.15,1.52,3.03,"wide"],["+z",2.95,1.52,3.03,"wide"],
 			["-z",-1.7,1.52,3.03,"wide"],["-z",1.9,1.52,3.03,"wide"],["+x",0.0,3.8,4.33,"small"],["-x",1.75,1.5,4.33,"wide"],
 			["+z",1.55,4.41,2.385,"small"]]},
+	# Never lit, and smoke from its pipe round noon only.
+	"res://props/buildings/turf_house.tscn":{"noon":true},
 	"res://props/buildings/mayors_house.tscn":{
 		"lights":[[Vector3(0,2.3,8.4),LAMP,3.8,11.0,.02,0.0],[Vector3(0,2.5,-1),LAMP,3.4,10.0,.02,0.0],
 			[Vector3(0,5.7,-2),LAMP,3.4,10.0,.02,0.0],[Vector3(0,-.9,-3),LAMP,3.4,9.0,.03,0.0]],
@@ -158,10 +160,18 @@ func build(owner_):
 		coast.stream.coverage_changed.connect(gather)
 	gather()
 
+# How much smoke there is from a pipe that only smokes round noon: a cooking fire,
+# lit before it and out again by three.
+static func noon(hour: float) -> float:
+	return smoothstep(10.75,11.5,hour)*smoothstep(14.5,13.25,hour)
+var noons := []              # those in sight
+var _smoked := -1.0
+
 # Look over the placed tiles again: only when one is placed or freed.
 func gather():
 	places.clear()
 	fires.clear()
+	noons.clear()
 	_told = -1.0
 	panes = panes.filter(func(p): return is_instance_valid(p) and not p.is_queued_for_deletion())
 	if not coast.stream:
@@ -182,6 +192,9 @@ func gather():
 				var frame = prop.get_node_or_null("Frame")
 				if frame:
 					frame.layers = OWN
+			if kind.get("noon",false):
+				noons.append(prop.get_node("_Smoke"))
+				_smoked = -1.0
 			for look in kind.get("lights",[]):
 				places.append({"at":prop.global_transform*look[0],"look":look,"fire":fire,"lit":lit,"under":Ground.deep(tile.key),"prop":prop})
 			for look in kind.get("within",[]):
@@ -295,6 +308,13 @@ func advance(hour: float,point: Vector3,dt: float):
 				fire.node.burn(burning(fire.lit))
 		if Flame.look:
 			Flame.look.set_shader_parameter("dark",_told)
+	if noons:
+		var smoking := noon(hour)
+		if absf(smoking-_smoked)>.01:
+			_smoked = smoking
+			for pipe in noons:
+				if is_instance_valid(pipe):
+					pipe.burn(smoking)
 	follow()
 	if _clock>=.5:
 		_clock = 0.0

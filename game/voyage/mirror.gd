@@ -95,6 +95,9 @@ func watch(on: bool):
 	for view in [glass,small]:
 		view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
 
+# How whoever sits there is dressed (voyage.gd in_clothes()).
+var dressed := func(actor): actor.dress("","","flax")
+
 func open(who: String,now: Array,said: String):
 	body = who
 	guise = Guise.tidy(who,now)
@@ -116,7 +119,7 @@ func open(who: String,now: Array,said: String):
 	sitter.set_body(body)
 	sitter.guise = guise.duplicate()
 	glass.add_child(sitter)
-	sitter.dress("","","flax")
+	dressed.call(sitter)
 	sitter.arm("")
 	place_lens()
 	watch(true)

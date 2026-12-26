@@ -91,8 +91,10 @@ func draw(id: String) -> bool:
 	if viewing or id not in arms:
 		return false
 	var strung: bool = fight!=null and fight.archery!=null and fight.archery.bow
-	if id==wielded() and not worn.Right and not strung:
+	if id==wielded() and not worn.Right and not strung and not sheathed:
 		return false
+	if fight:
+		fight.player.sheathed = false
 	if worn.Right:
 		var held: String = worn.Right
 		worn.Right = ""
@@ -151,6 +153,7 @@ func lend(id: String,as_practised: bool) -> String:
 	practised = as_practised
 	apply_training()
 	if fight:
+		fight.player.sheathed = false
 		Weapons.change(fight.player)
 	return Weapons.of(id).badly if sits<1 else Weapons.of(id).taken
 
@@ -209,6 +212,12 @@ func land(as_body: String,as_guise = null,births:=false) -> bool:
 		blade = Weapons.FIRST
 		arms = [blade]
 		glints += CAPTAINS_PAY
+		# A newcomer is seen in their own plain clothes (the creator, 24 December).
+		geared = true
+		# Nobody ever gave a Halfling or a Frosk boots.
+		if barred(worn.Boots,body):
+			worn.Boots = ""
+	put_by_barred()
 	sailed = true
 	voyage = {}
 	var newly: bool = births and Training.BORN not in visits
@@ -252,6 +261,9 @@ func cloak(on: bool) -> bool:
 		body = under if chosen(under) else PERSON
 		under = ""
 	return true
+static func outfit_line(gear: bool) -> String:
+	return "You show the clothes you wear." if gear else "You show your people’s own outfit."
+
 # Session only. Entry, leaving the well and other replies cancel a review.
 var reviewing := ""
 # Also session only: what residents have already said to this traveller
@@ -299,12 +311,62 @@ var profession := "Traveller"
 var stone := false
 var hood := false
 var body := PERSON
+# Whether others see the clothes they wear, or the outfit their people are painted
+# in (0.66, docs/clothing.md). Changing a garment shows it.
+var geared := false
 # Left and Right are the hands (0.46). An item whose slot is Hand goes in
 # either. The sword is always at the right hip and is put away while something
 # else is in that hand; a Healer's ember needs the left.
 const HANDS := ["Left","Right"]
+# What others see on them. A client is told of nothing else that is worn.
+const SEEN := ["Mantle","Head","Shirt","Pants","Boots","Gloves"]
 const TORCH := "torch"
-var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots,"Left":"","Right":"","Neck":""}
+var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots,"Left":"","Right":"","Neck":"","Gloves":""}
+# Development, solo only (coast.gd try_clothes): every garment there is can be put on
+# from the character page, whoever has it. It is never saved or sent, and what they
+# really wear and own stays as it is.
+var trying := false
+var tried := {}
+# And the body they do it in, which solo play can change for a look (J, F7).
+var shown_body := ""
+
+func fitting() -> String:
+	return shown_body if trying and shown_body else body
+
+# What is on them, by place: what they wear, or what they are trying on.
+func outfit() -> Dictionary:
+	if not trying:
+		return worn
+	var out := worn.duplicate()
+	out.merge(tried,true)
+	return out
+
+func try_on(on: bool):
+	trying = on and not viewing
+	tried = {}
+	geared = geared or trying
+	hood = hood and not trying
+
+# ---- who can wear what (data/items.json barred, only, band)
+
+static var BARRED: Dictionary = GOODS.barred
+
+# Why somebody with this body can't wear something, a key of data/hints.json, or "".
+static func barred(id: String,as_body: String) -> String:
+	var item: Dictionary = ITEMS.get(id,{})
+	if item.get("only","") and as_body.right(1)!=item.only:
+		return "not_your_cut"
+	if not item.get("band",false) and as_body.left(-2) in BARRED.get(item.get("slot",""),[]):
+		return {"Boots":"no_boots","Head":"no_hats"}.get(item.slot,"not_your_cut")
+	return ""
+
+# Whatever is on them that nobody of their people can wear goes back in the bag.
+func put_by_barred():
+	for slot in SEEN:
+		if worn.get(slot,"") and barred(worn[slot],under if chosen(under) else body):
+			add(worn[slot])
+			worn[slot] = ""
+			hood = hood and slot!="Mantle"
 var bag: Dictionary = GOODS.bag.duplicate()
 # Which of BAGS holds it all (0.47). A larger one replaces the last.
 var pack := FIRST_BAG
@@ -323,7 +385,7 @@ var viewing := false
 var seen := {}
 
 func change(id: String, remove: bool) -> bool:
-	if id=="hood" and worn.Mantle:
+	if id=="hood" and worn.Mantle and not ITEMS[worn.Mantle].has("cut"):
 		hood = not remove
 		return true
 	if not ITEMS.has(id) or (id=="white" and profession!="Healer"):
@@ -331,6 +393,11 @@ func change(id: String, remove: bool) -> bool:
 	var slot: String = ITEMS[id].slot
 	if slot=="Hand":
 		return hold(id,"" if remove else free_hand())
+	if not remove and barred(id,fitting()):
+		return false
+	if trying and slot in SEEN:
+		tried[slot] = "" if remove else id
+		return true
 	if slot == "" or (remove and worn[slot]!=id) or (not remove and not bag.has(id)):
 		return false
 	# Changing one garment for another always fits: they trade places.
@@ -340,6 +407,7 @@ func change(id: String, remove: bool) -> bool:
 	if worn[slot] != "":
 		add(worn[slot])
 	worn[slot] = "" if remove else id
+	geared = true
 	if slot=="Mantle" and remove:
 		hood = false
 	if not remove:
@@ -513,6 +581,35 @@ func hold(id: String,hand: String) -> bool:
 	else:
 		add(id)
 	return true
+
+# The sword goes away and leaves the right hand empty, or comes out again. Whatever
+# else is in that hand has to go first, when it comes out.
+var sheathed: bool:
+	get: return fight!=null and fight.player.sheathed
+
+func sheathe(away: bool) -> bool:
+	if not fight or (away and sheathed and not worn.Right):
+		return false
+	if not away and not sheathed and not worn.Right and not (fight.archery and fight.archery.bow):
+		return false
+	fight.player.sheathed = away
+	if away and worn.Right:
+		hold(worn.Right,"")
+	if not away:
+		if worn.Right:
+			var held: String = worn.Right
+			worn.Right = ""
+			# The light is kept if there is a hand left for it.
+			if worn.Left=="" and not stone:
+				worn.Left = held
+			else:
+				add(held)
+		stow_bow()
+	return true
+
+func blade_line() -> String:
+	var called: String = Weapons.of(wielded()).title.to_lower()
+	return "You put your %s away. It comes out by itself when you strike." % called if sheathed else "Your %s is in your hand." % called
 
 # Which hand something is in, or "".
 func holding(id: String) -> String:
@@ -1089,6 +1186,8 @@ func record() -> Dictionary:
 		data["under"] = under
 	if guise!=Guise.PLAIN:
 		data["guise"] = guise
+	if geared:
+		data["geared"] = true
 	if not Needs.bare(errands):
 		data["errands"] = errands
 	if slips:
@@ -1164,7 +1263,7 @@ func view() -> Dictionary:
 	if fight:
 		var p = fight.player
 		stats = {"capacity":p.capacity,"swing_cost":p.swing_cost,"shot_cost":p.shot_cost,"spirit_max":p.spirit_max,"quick":p.quick,"ember":snappedf(p.ember,.01)}
-	var out := {"body":body,"guise":shown_guise(),"blade":blade,"arms":arms,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
+	var out := {"body":body,"geared":geared,"guise":shown_guise(),"blade":blade,"arms":arms,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"chest":chest,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},"coal":Coal.title(self),"dark":dark,
 		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
@@ -1182,6 +1281,7 @@ func restore_view(data: Dictionary):
 	hood = data.get("hood",false)
 	body = body_of(data.get("body"))
 	guise = Guise.tidy(body,data.get("guise"))
+	geared = data.get("geared",false)
 	blade = data.get("blade") if data.get("blade") in BLADES else "Sword"
 	arms = armoury(data.get("arms"),blade)
 	worn = data.get("worn",worn).duplicate()
@@ -1261,6 +1361,7 @@ func restore_record(data):
 		if profession=="Healer":
 			add("white")
 			change("white",false)
+	geared = data.get("geared",false)
 	if data.get("version",1)<12:
 		# Before 0.46 nobody had hands to hold things in, or a torch.
 		worn.merge({"Left":"","Right":""})
@@ -1268,6 +1369,9 @@ func restore_record(data):
 			add(TORCH)
 	if data.get("version",1)<22:
 		worn.merge({"Neck":""})      # nor, before 0.75, anything at the neck
+	if data.get("version",1)<30:
+		worn.merge({"Gloves":""})    # or gloves
+	put_by_barred()
 	for id in bag:
 		bag[id] = int(bag[id])
 	practice = int(data.practice)

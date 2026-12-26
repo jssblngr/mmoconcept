@@ -167,6 +167,15 @@ func cast():
 static func holds_coal(row) -> bool:
 	return row.size()>=21 and (row[15]=="Traveller" or row[15]=="Fighter" and (row.size()<=40 or row[35] or row[40]>=1.0))
 
+# As dress() has it.
+static func clothes_of(row) -> Array:
+	var out := [row[9],row[10]]
+	if row.size()>=25:
+		out.append_array(row.slice(21,25))
+	if row.size()>43:
+		out.append_array([false,row[43]])
+	return out
+
 # What they are told to look like, whenever there is something new to go by.
 func appear(row):
 	if row.size()>=21:
@@ -179,18 +188,22 @@ func appear(row):
 			condition = " · Can be raised" if state.fall==1 else " · Deep fall"
 		tag.text = name_tag+" · "+row[15]+condition
 		update_health_bar()
-	if row.size()>=26 and row[25]!=body:
+	if row.size()>43 and (row[25]!=body or row[41]!=geared):
+		clothing = clothes_of(row)
+		become(row[25],row[34],row[41],clothing)
+		tag.position.y = 2.15*lerpf(stature(),1,.25)
+		if distant:
+			cast()
+	elif row.size()>=26 and row[25]!=body:
 		set_body(row[25])
 		tag.position.y = 2.15*lerpf(stature(),1,.25)
 	if row.size()>=34:
-		arm(Moves.Weapons.at(row[33]))
+		arm("" if state.sheathed else Moves.Weapons.at(row[33]))
 	if row.size()>=35 and row[34]!=guise:
 		set_guise(row[34])
 		if distant:
 			cast()
-	var outfit := [row[9],row[10]]
-	if row.size()>=25:
-		outfit.append_array(row.slice(21,25))
+	var outfit := clothes_of(row)
 	if clothing!=outfit:
 		clothing = outfit
 		dress.callv(outfit)

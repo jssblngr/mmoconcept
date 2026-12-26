@@ -1528,6 +1528,21 @@ The full round passed, and wisp, ember, life, the sound trace and the views with
 
 **Looked at in a render** ([it](art/moonlight/led.jpg), software drawing, not the Mac). At first the rocks could be seen further off and not at their own feet, where the lit water outshone them. A body brought ashore lies on dry sand, its feet towards the water. **Nothing of it was tried on a Mac.**
 
+### The house on the hill
+
+**Spoilers.** [What it is, and the Mac route](teachers.md#the-house-on-the-hill)
+
+**Change, on top of 0.84.1.** Two new props in one tile (7_31), smoke by the clock, and two questions for whoever has been in the pool. Version 0.85.0, protocol 76, archive 27 as before, tile check `8fb6ab7abb0b`.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/cabin.gd`, 9 seconds | Neither question is offered to a stranger, nor answered when a client asks all the same; both are to whoever has been in the pool; nobody else is asked. From 32 sides nobody walks into the house or over the boat, or sticks to them. There is a way all round it, and up to the pool as before. In none of the three views does it stand before the pool. Smoke at noon and at no other time, and nothing to do for it far off. In solo play the window shows the questions once they may be asked |
+| `tests/cabin_views.gd` and `tests/weather_views.gd` | Looked at by day, at dusk, at night with somebody in the pool, coming up the hill, in the three views, in autumn and in 20 cm of snow (software drawing) |
+
+**Results.** 106 suites clean, `life`, `lagoon`, `moonlight`, `roads`, `roofs`, `leaks` and `cabin` among them, and `rocks.sh`, `wisp.sh`, `moon.sh`, `shared.sh`, `ember.sh`, `online.sh`, `coach.sh` and `chest.sh` with real servers and clients, one after another. `smooth`, which measures even frames, failed once while other work ran beside it, and passed twice by itself. Three fail on `main` without this in just the same way: `crossings` once (the north wood, three tries), and `relief` and `walls`, which expect the old map. `expedition` and `west`, which do too, weren't run.
+
+**Not tried on a Mac,** so nobody knows yet what it does to the frame rate there. The house has about 9,600 triangles, the boat 2,600, and the roof 304 tufts of grass. The [travel map](world-map.md) wasn't drawn again: a few metres of hill are fewer to walk on, and it would only show where to look.
+
 ## A wisp's speed, and where you have walked
 
 **Can the land keep up with a wisp?** `tests/swift.gd` carries somebody through the whole solo game at a given speed and times each frame's own work. Linux, four cores, without drawing, 60 frames a second:
@@ -2871,7 +2886,36 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 
 **Expectations changed on purpose.** Protocol 75, and the count in `atlas`.
 
-## 0.85 · Faults and battles
+## 0.86 · Your own clothes
+
+**Change.** Whole bodies, clothes and armour that show, everything off, a place for gloves, a weapon that can be put away. [What it is](clothing.md) · [Status and Mac route](project-status.md#086--your-own-clothes--25-december).
+
+**New suites.** `tests/clothes.gd` (one minute): every body with every face, hair, beard and cloak, seams, necks, hands, the outfit switch, putting away and drawing, saves. `tests/worn.gd` (three minutes, or `-- cut` for one garment): every garment on everybody it is made for, whole at the seams, over nothing that pokes through, darker than a healer's linen, and kept from those who can't wear it. `tests/crowd_views.gd -- dressed` has a crowd in clothes and armour. `tests/picture.gd` compares both kinds of message with half of its people dressed.
+
+**Counted, at 1280 × 720:** thirty others in clothes and armour take 904 draw calls and 1,734 thousand triangles, in painted outfits 717 and 1,682. Frame rates here say nothing about a Mac.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** Joined with 0.84.0, 0 failures in about 85 suites, the long simulations among them. Again with 0.85.0: 0 failures in the seven core suites and some forty others, and in `life.sh`, `shared.sh` and `online.sh`. With 0.84.1 also in the two-player scripts for the ember, the chest, fishing, hands, births, the moon, the wisp, the forge, rocks, snow, Tibb and the coach.
+
+**Found by running `shared.sh` on a busy machine, where one traveller lost sight of the other for two to four seconds:**
+
+- **Somebody dressed took long to load,** and the game stood still meanwhile. Milliseconds on the test computer, for somebody who comes into sight:
+
+  | | Before | Now, the first of their kind | Now, after that |
+  | --- | ---: | ---: | ---: |
+  | In a painted outfit | 17–47 | 18–48 | as before |
+  | In plain clothes | 88–126 | 22–42 | less |
+  | In plate with a tabard | 163–201 | 83–105 | 35–45 |
+
+  They were made in their painted outfit first and then again, and script went through sixteen thousand triangles the slow way. 980 combinations on all fourteen bodies come out triangle for triangle as they did.
+- **ENet held back what a slow client was told.** That was so on `main` too. When a game answers more slowly than its line did before, ENet leaves out more and more of what may be lost, always the same things. `tests/stall.gd` (16 s) has a client that gets three times slower: with `-- bare`, as ENet does it, some of it never comes, and with `steady()` in [door.gd](../game/server/door.gd) all of it does. After that `shared.sh` held out six times of six, two at once and beside other work.
+
+**Failing on `main` before this just the same,** compared side by side with 0.84.0: `crossings` (in the wild North wood one newcomer in three falls, and it expects two), `west` (3,615, the same lines), `walls`, `relief`, `expedition`, `cost`, and a time limit in `hands` that this machine misses either way.
+
+**Expectations changed on purpose.** Protocol 77, archive 30, and one byte more in a traveller's row. Older saves in the tests lose the place for gloves, which they never had. **1** puts a single weapon away, where it did nothing. The view has one more word, `geared`.
+
+**Needs the Mac.** All of it: how it looks near and at play zoom, how a run in a long skirt or cloak feels, and the frame rate alone and in a dressed crowd.
+
+## 0.87 · Faults and battles
 
 **Change.** The five faults of the [back-end review](review-0.84-scale.md#what-breaks-first), and a battle that can be fought again and again. [How it works](technical-architecture.md#a-server-that-is-let-down). Play itself is as it was.
 
@@ -2887,7 +2931,7 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 
 ### Measured, before and now
 
-Linux, Godot 4.7.2 (editor build), 26 December 2026, a cloud computer with four 2.1 GHz Xeon cores. The same script on 0.84.1 and on 0.85.0.
+Linux, Godot 4.7.2 (editor build), 26 December 2026, a cloud computer with four 2.1 GHz Xeon cores. The same script on 0.84.1, and on 0.84.1 with this work. It joined 0.86 afterwards.
 
 | Accounts | A backup before, the world standing still | Now, beside the world |
 | ---: | ---: | ---: |
@@ -2905,9 +2949,9 @@ The world itself waits 0.17 ms. While a backup runs, handing over saves takes 1.
 | 500 | 98.6 ms | 0.94 ms |
 | 1,000 | 420 ms and 15.8 MB | 2.4 ms and 40 kB |
 
-- **A world that stood still for 38 s,** and an invitation asked for from another window meanwhile: 0.84.1 lost its lock and would have closed without saving. 0.85.0 keeps it, and the admin tool says that nothing was done.
+- **A world that stood still for 38 s,** and an invitation asked for from another window meanwhile: 0.84.1 lost its lock and would have closed without saving. Now it keeps it, and the admin tool says that nothing was done.
 - **After a restart** a real client was back 13 s after the server went, and 25 s after it was killed. Nothing was typed.
-- **Power cuts,** simulated by copying a virtual ext4 disk in mid-play, 60 travellers: 0.84.1 lost all 60 at the first cut while they were new, twice out of twice, and none at the later ones. With a disk that is slower to write down (`noauto_da_alloc,commit=15`) it lost all 60 at each of four cuts. 0.85.0 lost none in eight cuts, four of each kind, and its oldest save was 4.7 s old.
+- **Power cuts,** simulated by copying a virtual ext4 disk in mid-play, 60 travellers: 0.84.1 lost all 60 at the first cut while they were new, twice out of twice, and none at the later ones. With a disk that is slower to write down (`noauto_da_alloc,commit=15`) it lost all 60 at each of four cuts. With this work none were lost in eight cuts, four of each kind, and its oldest save was 4.7 s old.
 
 ### The five battles
 
@@ -2929,12 +2973,12 @@ Two runs each. "Of full speed" is on the computer as it was at that moment, a li
 
 **With 100 people and 300 hounds** 32 of 74 ms are `move_creature` in [encounter.gd](../game/encounter.gd), which keeps the hounds out of each other, and 6 are `contact`, their bites. That is where native code would begin.
 
-**Play is as it was.** The first and the third battle on 0.84.1 end on the same digests as here.
+**Play is as it was.** The first and the third battle end on the same digests on 0.84.1, on 0.86.0 and here.
 
 ### Checks
 
-**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** On 0.84.1 before and on 0.85.0 after, 0 failures: the seven core suites, accounts, sharing, `select -- client`, `chat -- client` and respawn, and `life.sh`, `shared.sh` and `online.sh`. Also 0 failures after: scribe, steady and `returning.sh`.
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures on 0.84.1 before, on 0.84.1 with this work, and again joined with 0.86.0: the seven core suites, accounts, sharing, `select -- client`, `chat -- client` and respawn, and `life.sh`, `shared.sh` and `online.sh`. Also 0 failures after: scribe, steady and `returning.sh`, and on the joined version wire, clothes and stall.
 
-**Expectations changed on purpose.** Protocol 76 with two new messages, `S_CAME` and `S_SHARES`. A server that closes is no longer the end of a visit: the game waits for it. `online.sh` expects both.
+**Expectations changed on purpose.** Protocol 78 with two new messages, `S_CAME` and `S_SHARES`. A server that closes is no longer the end of a visit: the game waits for it. `online.sh` expects both.
 
 **Not tried:** a Mac, Windows, an exported server, a real power cut, and a real crowd all coming back at once.

@@ -426,7 +426,7 @@ func first():
 			await wait(func(): return birch.of(Protocol.S_ENTERED).size()>0)
 			await wait(func(): return ash2.of(Protocol.S_NOTICE).any(func(n): return "Fennel has arrived" in n[1]))
 			check(ash2.of(Protocol.S_NOTICE).filter(func(n): return "Fennel has arrived" in n[1]).size()==1,"a friend's arrival is told")
-			# Everybody's name once, and then only who has come and gone (0.85).
+			# Everybody's name once, and then only who has come and gone (0.87).
 			await wait(func(): return ash2.of(Protocol.S_CAME).any(func(n): return "Fennel" in n[0]))
 			check(ash2.of(Protocol.S_CAME).any(func(n): return "Fennel" in n[0] and n[1]==[]),"everybody hears who has come")
 			check(ash2.of(Protocol.S_ROSTER).size()==2 and birch.of(Protocol.S_ROSTER).size()==1 and birch.of(Protocol.S_ROSTER)[0].names==["Ember","Fennel"],"and is sent all the names only on coming in, or when they ask")

@@ -74,7 +74,7 @@ static func lit(coast,id: String) -> bool:
 	var book = coast.book
 	var bow: bool = coast.fight.archery!=null and coast.fight.archery.bow
 	match plain(id):
-		"sword": return book.worn.Right=="" and not bow
+		"sword": return book.worn.Right=="" and not bow and not book.sheathed
 		"torch": return book.holding(book.TORCH)!="" and pinned(id) in ["",book.holding(book.TORCH)]
 		"stone": return book.stone
 		"bow": return bow
@@ -105,18 +105,18 @@ static func refusal(coast,id: String) -> String:
 	return ""
 
 # Press for what you want in your hand. Whatever is in the way goes away, and
-# what is there already is put away, all but a weapon, which makes way for their other one.
+# what is there already is put away. A weapon makes way for their other one first,
+# if they have two, and comes out by itself for a blow.
 static func use(coast,id: String,other:=false):
 	var book = coast.book
 	match plain(id):
 		"sword":
-			if coast.fight.archery.bow:
-				coast.toggle_bow()
-			elif book.worn.Right:
-				# The light is kept if there is a hand left for it.
-				coast.take_torch("Left" if book.worn.Left=="" and not book.stone else "")
+			if not lit(coast,id):
+				coast.draw_blade(true)
 			elif book.other_arm():
 				coast.take_arm(book.other_arm())
+			else:
+				coast.draw_blade(false)
 		"torch":
 			var want := pinned(id)
 			if want=="":

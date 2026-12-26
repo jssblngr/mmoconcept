@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "4:5",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/characters/fen-neko-female.png",
+   "sha256": "dc9ec1458bae3e46ecff79c17baedbceb9c5afae737f2f722544bbb4c8533c88"
+  }
+ ],
+ "prompt": "Edit this character sheet. It shows the front and the back of the same cat woman.\n\nChange only her clothes, in BOTH views. Replace the red embroidered coat, the sash and all coins with a plain newcomer's outfit: a simple undyed cream linen shirt with a small round neckline and sleeves to just below the elbow, hanging loose to the hip, and plain brown wool trousers ending just below the knee, with an opening for the tail at the back. Take off the boots and show her bare lower legs and feet, covered in the same golden spotted fur as her forearms, with human-shaped heels and soft furred toes. No jewellery on the clothes, no embroidery, no belt.\n\nChange nothing else. Keep the same canvas, framing and scale, the same position, pose, height and slim build of both figures, and the same head, ears, earrings, markings, neck, forearms, hands, tail, grass and background, exactly where they are. No text.",
+ "sha256": "7491e8184028d2436ed3b970614d28692f66a332861d592b48fb2e054e031faa",
+ "tokens": {
+  "input": 1323,
+  "output": 1680,
+  "thought": 1084
+ }
+}

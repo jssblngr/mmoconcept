@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c2dm5q3e32duc"
+path="res://.godot/imported/elf_f_hides.png-bb2ba9e5a79a4a34bd60930b534f5d8f.image"
+
+[deps]
+
+source_file="res://art/worn/plate_chest/elf_f_hides.png"
+dest_files=["res://.godot/imported/elf_f_hides.png-bb2ba9e5a79a4a34bd60930b534f5d8f.image"]
+
+[params]
+

@@ -57,6 +57,8 @@ static func pose(p,row):
 		p.beats = row[38]
 	if row.size()>40:
 		p.ember = row[40]
+	if row.size()>42:
+		p.sheathed = row[42]
 
 # tick is the one on which the server will take this step. planted: aiming a
 # bow or only turning on the spot (archery.gd), away from the cursor.

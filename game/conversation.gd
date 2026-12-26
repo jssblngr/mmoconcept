@@ -214,6 +214,9 @@ func groups() -> Array:
 		if Needs.is_ours(offer[0]):
 			(acts if offer[0]==Needs.GIVE else asks).append(row("plain",offer[0],offer[1]))
 			continue
+		if speaker==Wardrobe.Moonlight.POOL.keeper and Wardrobe.Moonlight.DATA.asked.has(offer[0]):
+			asks.append(row("plain",offer[0],offer[1]))
+			continue
 		var parts: PackedStringArray = offer[1].split("  ·  ")
 		var aside := parts[1] if parts.size()>1 else ""
 		if offer[0] in course.get("skills",{}):

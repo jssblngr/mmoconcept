@@ -1,22 +1,53 @@
-# Thrice Owed · POC 0.85.0
+# Thrice Owed · POC 0.87.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.85 · Five faults, and a battle to measure · 26 December
+## 0.87 · Five faults, and a battle to measure · 26 December
 
 **Creator direction.** Of the [back-end review](review-0.84-scale.md): "Fix faults, then battles".
 
-**On the branch `claude/dreamy-planck-d422kb`, not on `main`.** Built and tested on Linux, not tried on a Mac or on Windows. Version `0.85.0`, protocol 76, saves as in 0.84, the land as it was. Nothing about play has changed.
+**On the branch `claude/dreamy-planck-d422kb`, not on `main`.** Built and tested on Linux, not tried on a Mac or on Windows. Version `0.87.0`, protocol 78, saves and land as in 0.86. Nothing about play has changed.
 
 - **The five faults are fixed:** backups that stopped the world, a lock that ran out, every name sent to everybody, signing in again after a restart, and saves lost to a power cut. [Before and now](review-0.84-scale.md#what-breaks-first) · [How](technical-architecture.md#a-server-that-is-let-down)
-- **`sh tools/battle.sh` fights five big battles,** the same ones every time, and says what each costs the server. 200 people against 300 hounds run at a sixth of full speed on the test computer. [Results](playtesting.md#085--faults-and-battles)
+- **`sh tools/battle.sh` fights five big battles,** the same ones every time, and says what each costs the server. 200 people against 300 hounds run at a sixth of full speed on the test computer. [Results](playtesting.md#087--faults-and-battles)
 - **Next, if big battles are wanted:** the native code the review describes. The battle test says whether it helped, and whether the fight stayed the same.
 
 **Mac route, ten minutes.**
-1. In Terminal, in the project folder: `sh tools/battle.sh`. It takes about two minutes and needs nobody at the keyboard. Send me its five lines: they are the first numbers from a fast computer.
+1. In GitHub Desktop choose the branch `claude/dreamy-planck-d422kb` and fetch. Open the project in Godot once, let the import finish and quit. Then in Terminal, in the project folder: `sh tools/battle.sh`. It takes a minute or two by itself. Its five lines are the first numbers from a fast computer.
 2. Double-click **Host Kettlewick.command**, then **Join Kettlewick.command**. The address is `127.0.0.1`, and typing `invite` in the server's window gives you a code. Go into the world.
 3. Type `stop` in the server's window. Once it has closed, open **Host Kettlewick.command** again within three minutes.
 4. *To judge:* do you come back by yourself, where you stood? Is it clear meanwhile what is going on?
+
+## 0.86 · Your own clothes · 25 December
+
+**Creator direction.** "need to be able to unequip stuff fully anyway", and of armour: "exceedingly expensive and rare". Of the plan: "Rarity is right", and "All four finds, and yes to the refitting."
+
+**On `main` since 25 December, at the creator’s word:** "merge". Built and tested on Linux. Nobody has said yet how it looks or runs on a Mac. Version `0.86.0`, protocol 77, archive 30, the land as in 0.85. **Once 0.86 has saved a traveller, older versions can’t open them.** Archives 28 and 29 were never written.
+
+![Thirty others at the font, each in clothes or armour of their own](art/clothing/crowd.jpg)
+
+- **All fourteen bodies show the clothes they wear,** and have a whole body under them. The character page or **Shift+G** changes between that and the painted outfit.
+- **Everything comes off,** the weapon too, and hands hang free at the sides.
+- **Leather, mail, plate, the Requited's with the sun tabard,** a button-down shirt, two skirts, a quilted coat, a felt hat, ankle wraps and four rare finds are modelled for everybody who can wear them. **They are looks only, and nobody can come by one yet:** solo, **U** opens a trunk with all of them.
+- **[Every piece of equipment, for the creator to place](crafting/equipment-list.md)** · [The plan for clothing, armour and rare things](equipment.md), with spoilers · [How clothes are made, what they cost and their known flaws](clothing.md) · [Checks](playtesting.md#086--your-own-clothes)
+
+**For the creator to say.** How each piece is come by, in the list's "Found" column. Two shields are planned and not made: nothing can be held in the left hand yet but a light or an ember.
+
+**Mac playtest route, ten minutes, solo.**
+1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first. Quit Godot, pull `main`, open the project, let the longer import finish and press **F5**.
+2. **C**, and take everything off, a piece at a time. Look at the neck and hands, zoomed right in.
+3. **U**, and try on whole suits. Run in the long skirt. Swing a sword in plate, with a cloak over it. **Z** goes round the weapons.
+4. **J** steps through the peoples. Is anybody's collar wrong at your usual distance?
+5. **F3** in the square in plate and a long cloak: what is the frame rate, beside your painted outfit?
+6. Double-click **Crowd Kettlewick.command**, type 30 and press Return twice: thirty others in clothes and armour. Then once more, with n for their painted outfits. What is the frame rate at the top in each?
+
+*To judge:* would you want to be seen in it? Does the armour look worth a year? Is anything torn, floating or poking through?
+
+## 0.85 · Small things on a hill · 25 December
+
+**On `main` since 25 December, at the creator’s word.** Built and tested on Linux, not tried on a Mac. Version `0.85.0`, protocol 76, archive 27 as before, tile check `8fb6ab7abb0b`. **Host and players update together.** Saves are untouched.
+
+What it is, with pictures and the Mac playtest route, is on the [spoiler page](teachers.md#the-house-on-the-hill). It takes about three minutes, solo. No page a player reads says more than the title. [Checks](playtesting.md)
 
 ## 0.84 · Fishing skill, and a better rod · 25 December
 

@@ -106,6 +106,7 @@ static func wear(rig: Skeleton3D,body: String,face: int,style: int,color: Color,
 	drop(rig)
 	beard = piece(body,face,style,color,deep)
 	beard.layers = rig.get_node("Outfit").layers
+	load("res://face.gd").seat(rig,beard)
 	rig.add_child(beard)
 	tuck(rig,rig.get_meta("hooded",false))
 

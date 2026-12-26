@@ -180,9 +180,12 @@ static func look_of(g) -> PackedByteArray:
 		b.append(Protocol.token(what))
 	var guise: Array = book.shown_guise()
 	var guised: bool = guise!=Protocol.Guise.PLAIN
-	b.append(maxi(0,Protocol.BODIES.find(book.body)))
+	# Whether they show the clothes they wear goes with who they are, and that what
+	# hangs at their hip is away with their gloves (protocol.gd put_row).
+	b.append(maxi(0,Protocol.BODIES.find(book.body))|(64 if book.geared and book.body!=Protocol.Wearables.HOODED else 0))
 	var arm := Weapons.place(book.blade)
 	b.append(int(book.hood)|(arm&1)<<1|int(Coal.dark(book))<<2|int(book.earth.mud>0)<<3|int(guised)<<4|(arm>>1&3)<<5)
+	b.append(Protocol.token(worn.get("Gloves",""))|(128 if book.sheathed else 0))
 	if guised:
 		for n in guise:
 			b.append(n)
@@ -303,10 +306,11 @@ static func board(world) -> Board:
 			out.gone.append(g.number&0xFFFF)
 		if g.fight.player.giving>0:
 			out.givers.append(g)
-		# What they look like changes with their record or with the mud on them. And
-		# looked at once a second whatever happens.
-		if g.changed or (g.book.earth.mud>0)!=g.muddy or g.look.is_empty() or (g.number+out.round)%20==0:
+		# What they look like changes with their record, with the mud on them or with
+		# a sword drawn or put away. And looked at once a second whatever happens.
+		if g.changed or (g.book.earth.mud>0)!=g.muddy or g.book.sheathed!=g.away or g.look.is_empty() or (g.number+out.round)%20==0:
 			g.muddy = g.book.earth.mud>0
+			g.away = g.book.sheathed
 			var look := look_of(g)
 			if look!=g.look:
 				g.look = look
@@ -645,7 +649,7 @@ static func own_row(world,g) -> PackedByteArray:
 	var bow = f.archery
 	var look: PackedByteArray = g.look
 	var b := PackedByteArray()
-	b.resize(85)
+	b.resize(86)
 	b.encode_float(0,f.motion.point.x)
 	b.encode_float(4,f.motion.point.y)
 	b.encode_float(8,f.motion.velocity.x)
@@ -673,19 +677,20 @@ static func own_row(world,g) -> PackedByteArray:
 	b.encode_u8(69,look[4]|(marks>>3&1)<<7)
 	var low: bool = g.book.stone and p.ember<1.0
 	b.encode_u8(70,look[5]|(128 if low else 0))
-	b.encode_u32(71,g.simulated)
-	b.encode_u32(75,f.engaged.id if f.engaged and world.place_of(f.engaged)>=0 else 0)
+	b.encode_u8(71,look[10])
+	b.encode_u32(72,g.simulated)
+	b.encode_u32(76,f.engaged.id if f.engaged and world.place_of(f.engaged)>=0 else 0)
 	var guised := marks&16!=0
-	b.encode_u8(79,look[8]|(128 if guised else 0))
-	b.encode_s8(80,f.motion.storey)
-	b.encode_u8(81,look[6]|(marks>>5&1)<<7)
-	b.encode_u8(82,look[7]|(marks>>6&1)<<7)
+	b.encode_u8(80,look[8]|(128 if guised else 0))
+	b.encode_s8(81,f.motion.storey)
+	b.encode_u8(82,look[6]|(marks>>5&1)<<7)
+	b.encode_u8(83,look[7]|(marks>>6&1)<<7)
 	var drawn: float = bow.shown() if bow.bow else -1.0
-	b.encode_u8(83,0 if drawn<0 else 1+roundi(clampf(drawn,0,1)*254))
-	b.encode_u8(84,clampi(bow.arrows,0,255))
+	b.encode_u8(84,0 if drawn<0 else 1+roundi(clampf(drawn,0,1)*254))
+	b.encode_u8(85,clampi(bow.arrows,0,255))
 	# One's own shot is not told: they have seen it (world.gd row_of).
 	if guised:
-		b.append_array(look.slice(10))
+		b.append_array(look.slice(11))
 	if lit:
 		b.append(ceili(clampf(lit[0],0,1)*255))
 		b.append(roundi(clampf(lit[1],0,15.875)*8)|(128 if lit[2] else 0))

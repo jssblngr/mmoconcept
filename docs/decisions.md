@@ -1593,9 +1593,9 @@ They are gone from today's files. The Git history still has them.
 - **Where:** "The game is based in the US currently."
 - **How large:** open. "I'm genuinely not sure what the goal is." The creator expects little and would "like to be prepared just in case".
 - **Asked for, not decided:** "100-200 people in one place fighting a big giant monster, or a huge invasion of tons of enemies". [Measured](review-0.84-scale.md#a-giant-or-an-invasion): the giant nearly fits, the invasion needs native code.
-- **First:** "Fix faults, then battles". Both are [built in 0.85.0](project-status.md#085--five-faults-and-a-battle-to-measure--26-december).
+- **First:** "Fix faults, then battles". Both are [built in 0.87.0](project-status.md#087--five-faults-and-a-battle-to-measure--26-december).
 
-**Chosen to try it out in 0.85.0, not said by the creator:**
+**Chosen to try it out in 0.87.0, not said by the creator:**
 
 | Choice | Why |
 | --- | --- |
@@ -1674,3 +1674,15 @@ They are gone from today's files. The Git history still has them.
 - **Under the fog the picture is solid,** so the coast can still change until the fog lifts there.
 - **The unfogged painting is with the creator and not in Git,** because the repository is public.
 - **How large the land is, and what is in it, isn't settled.**
+
+## 25 December · Armour and clothes
+
+*On `main` since the same day as 0.86.0, at the creator’s word: "merge". The looks are there. How anything is made, found or bought isn’t. The whole plan is in [equipment](equipment.md). Spoilers there.*
+
+**Creator direction.** "Armor should be exceedingly expensive and rare. Not 'a few hours and I got some' rare. Like, only a handful of people in the game have armor after dozens or hundreds of hours." No boots on Halflings and Frosk, no helmets or hats on Minou and Frosk, skirts for women. "No clothing can match the bright healer white."
+
+**What that settles.** No creature drops armour. Leather takes 34 hours of everybody's work together, mail 102, plate 227 by a Master smith. Among twenty regular players the first leather suits are reckoned to come after three to six months, mail within a year and plate in the second. Asked about it, the creator said the same day: **"Rarity is right."**
+
+**Chosen in the plan, not yet by the creator.** They are marked *mine* there: a place for gloves, armour in place of shirt and trousers, the sun tabard in place of a cloak, and what armour does.
+
+**Decided the same day.** "All four finds, and yes to the refitting": Hanna's wraps, the Bishop's pin, Nell's coat and the Knuckle gloves go ahead, and the plate the Requited give away has to be refitted by a Master smith. How each find is come by is still to be said.

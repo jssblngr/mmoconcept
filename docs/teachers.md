@@ -286,6 +286,40 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 
 **Is this place lit by moonlight?** One question, `moonlit` in world.gd and coast.gd, for whatever is only ever to show in it. Nothing asks yet.
 
+### The house on the hill
+
+*The creator, 25 December, about Pip: “cast out by those who were already cast out. Maybe he has a small cabin near his moon pool”, built as they build theirs.* So there is one, ten metres north-west of the pool, a little below the crown and before the two spruces. Who they are is in the lore session’s notes and named nowhere here. Whoever finds them one day has seen such a house before.
+
+| | |
+| --- | --- |
+| ![From the pool](art/moonlight/cabin-day.jpg) | ![Closer](art/moonlight/cabin-near.jpg) |
+| ![The front, with a camera nobody has in play](art/moonlight/cabin-door.jpg) | ![The boat, likewise](art/moonlight/cabin-canoe.jpg) |
+| ![At night](art/moonlight/cabin-night.jpg) | ![In snow](art/moonlight/cabin-snow.jpg) |
+| ![From further off, as one plays](art/moonlight/cabin-play-zoom.jpg) | |
+
+- **How they build.** Whole round logs with moss in the gaps, the ends crossed at the corners. A turf roof down to a traveller’s shoulders, with the hill’s own grass and flowers on it, and a white edge of birch bark under the turf. One low door and one window, to the south and never to the sunrise. *The creator: doors face “toward the south or east so players could see them”.*
+- **What is missing.** Over the door is a pale place with two nail holes and a little rust, where a board has been. *The creator: “should be able to see that.”* Where he comes from there is one over every door. Who took his down is open, so nobody says anything about it.
+- **A canoe,** of bark over ribs, lies upside down on two arms by the eaves, long dry. Nobody in Pebblewick builds such a thing. The paddle leans by the door.
+- **Smoke** for an hour or two round noon and at no other time. No light in the window, ever.
+- **Nobody can go in.** From the south one sees Pip and the pool first, and the house some five metres later.
+
+**Two questions, for whoever has been in the pool.** To anybody else Pip doesn’t offer them.
+
+| Asked | Pip says |
+| --- | --- |
+| “What an odd little house.” | “It’s the only way I know to build one.” |
+| “Is that a boat?” | “It got me here. It was very good about it.” |
+
+**A playtest route,** solo, about three minutes.
+
+1. **F9**, Moonpool Basin. Press **T** until it is night, walk over the water and up the hill. If the log says “New moon”, press **Y** until it says “Full moon”.
+2. What do you see first, and when do you see the house? Walk round it, and try to walk into it and over the boat.
+3. Stand still in the pool until it’s on you, without a torch. Then talk to Pip and ask both questions.
+4. Press **T** until noon and look at the pipe. Then once more until the evening.
+5. Press **V** for the other two views.
+
+*To judge:* would you know this house again at the other end of the world? Does it take anything away from the pool? Is the pale place over the door plain enough, or too plain? Does it run as smoothly there as before?
+
 ### Pip’s lesson
 
 **Pip teaches whoever has been in the pool.** Before that Pip doesn’t let on, not even to a changed client: whatever it asks, it gets the same silence as for nonsense. The lesson is called **Moonlight** for now. That word is in one place, `titles` in [teachers.json](../game/data/teachers.json). The saves keep their own word for it, so it can be changed at any time.

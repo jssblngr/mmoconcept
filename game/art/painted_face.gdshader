@@ -25,6 +25,11 @@ uniform float bristly = 0.0;
 uniform sampler2D undergrowth : filter_linear_mipmap, repeat_disable, hint_default_black;
 uniform vec4 under = vec4(0.0);
 
+// Over a bare body (under.gd) the last of it takes on one colour with the neck, all round from the back, beside the skin's.
+// A corner's colour says which way round it is (sine and cosine) and how far from the neck. Dressed heads have none.
+uniform vec3 meets[24];
+uniform float told = 0.0;
+
 float lightness(vec3 c) {
 	return dot(c,vec3(.299,.587,.114));
 }
@@ -44,6 +49,10 @@ vec3 lit(vec3 colour,float light,float was) {
 void fragment() {
 	vec4 part = texture(look,UV);
 	vec3 was = seen(texture(picture,UV).rgb,OUTPUT_IS_SRGB);
+	float turn = (atan(COLOR.r*2.0-1.0,COLOR.g*2.0-1.0)/TAU+.5)*24.0;
+	float close = told*(1.0-smoothstep(.12,1.0,COLOR.b));
+	was = mix(was,skin_was*mix(meets[int(turn)%24],meets[(int(turn)+1)%24],fract(turn)),close);
+	part = mix(part,vec4(0.0,1.0,0.0,0.0),close);
 	float light = lightness(was);
 	vec3 now = was;
 	// Between the hairs of a brow there is skin, and it takes the skin's colour.
@@ -67,12 +76,12 @@ void fragment() {
 	float shade = clamp(light/max(lightness(skin_was),.02),.25,1.3);
 	now = mix(now,stubble*mix(shade,1.0,.25),part.a*bristly);
 	if (under!=vec4(0.0)) {
-		vec4 grown = texture(undergrowth,UV)*under;
+		vec4 grown = texture(undergrowth,UV)*under*(1.0-close);
 		now = mix(now,stubble*mix(shade,1.0,.25),clamp(max(max(grown.r,grown.g),max(grown.b,grown.a)),0.0,1.0));
 	}
 	now = clamp(now,0.0,1.0);
 	ALBEDO = OUTPUT_IS_SRGB ? now : pow(now,vec3(2.2));
-	NORMAL_MAP = texture(relief,UV).rgb;
+	NORMAL_MAP = mix(texture(relief,UV).rgb,vec3(.5,.5,1.0),close);
 	ROUGHNESS = .85;
 	// Its light is in the picture. Any sheen shows as grey slivers where a fold turns away.
 	SPECULAR = 0.0;

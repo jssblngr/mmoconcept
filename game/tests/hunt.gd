@@ -117,7 +117,8 @@ func run():
 	await process_frame
 	scene.panel._gui_input(click)
 	check(book.worn.Mantle=="tide" and not book.bag.has("ember"),"panel swaps mantles")
-	check(outfit.mesh==original,"a painted figure keeps its own clothes")
+	for figure in [scene.hero,scene.panel.actor]:
+		check(figure.skeleton.get_node("Outfit").mesh!=original and "Tide" in figure.wearing,"a cape put on shows")
 	await process_frame
 	scene.panel._gui_input(click)
 	check(book.worn.Mantle=="" and book.bag.has("tide"),"unequip to tunic")

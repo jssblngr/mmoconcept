@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/bodies/flat/human_m.jpg",
+   "sha256": "295046b4920aee222d26f9611b26da14f92d7f677a85deac98b771b55f82ffc6"
+  }
+ ],
+ "prompt": "Edit this reference sheet. Keep everything exactly as it is, in the same place, at the same size and in the same painted style: the three views of the man (front, right side, back), the head, face, hair and neck, the pose, the arms hanging at the sides away from the body, the hands, the outline of the body, and the plain grey background in flat even light.\n\nChange only what is worn. He now wears a plain suit of riveted iron mail made by a frontier smith, in four separate pieces. One: a hauberk of fine dull grey mail with a mail collar round the neck, sleeves to just below the elbow, and an even hem at the middle of the thigh, belted at the waist with a plain brown leather belt. Under it a quilted arming coat of undyed linen, whose long sleeves show from the elbow to the wrist and whose hem shows a hand's width below the mail. Two: leggings of the same mail over the thighs and shins, with a round stitched leather cap on each knee. Three: leather gloves with mail over the backs of the hands and short leather cuffs. Four: brown leather boots to the middle of the calf, with a strip of mail down the front of the foot. Dull iron, oiled, a little worn, not shiny. The rings are small and even everywhere.\n\nPaint it the way the rest of the sheet is painted: fine dark outlines, soft shading, flat even light, the same garment in all three views. No cloak, no hat or helmet, no weapon, no bag, no text, no labels, no emblem, no shadow on the ground, no extra figures.",
+ "sha256": "20360e0e7725f4c66a8a98f747791d3c384c63f094306e35a4814e3a51ac15c8",
+ "tokens": {
+  "input": 1467,
+  "output": 1680,
+  "thought": 1601
+ }
+}

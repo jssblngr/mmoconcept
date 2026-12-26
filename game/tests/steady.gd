@@ -1,4 +1,4 @@
-# What a server for many people has to get right when nobody is looking (0.85): a
+# What a server for many people has to get right when nobody is looking (0.87): a
 # backup while the world goes on, the lock while it stands still, coming back in
 # after a restart, and a power cut.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/steady.gd

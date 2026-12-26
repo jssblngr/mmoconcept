@@ -33,6 +33,9 @@ var facing := Vector2.DOWN
 var cooldown := 0.0
 var flash := 0.0
 var exhausted := false
+# The sword is put away and the hand is empty. It comes out by itself for the first blow, so
+# nobody is ever caught without it. Not saved.
+var sheathed := false
 var swing_direction := Vector2.DOWN
 var capacity := MAX_BALANCE
 var vitality := MAX_HEALTH

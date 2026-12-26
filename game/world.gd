@@ -117,6 +117,7 @@ class Guest:
 	var look := PackedByteArray()
 	var look_turn := 0
 	var muddy := false
+	var away := false         # what hangs at their hip, which a blow brings out by itself
 	var sign := []            # [number, look_turn, their card], a new one whenever it changes
 	# And what they have been told themselves.
 	var reader := Picture.Reader.new()
@@ -624,6 +625,10 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 	elif verb=="stone" and g.book.has_ember() and key in ["on","off"]:
 		f.care.release()
 		g.book.show_stone(key=="on")
+	elif verb=="blade" and key in ["on","off"]:
+		if making.busy(g.who) or not g.book.sheathe(key=="off"):
+			return {}
+		f.log_event(g.book.blade_line())
 	elif verb=="light" and Moonlight.owns(g.book) and key in ["on","off"]:
 		var word := Moonlight.turn(g.book,key=="on",Moonlight.dark_enough(f.motion,clock.hour))
 		if word:
@@ -688,6 +693,9 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		g.book.guise = Wardrobe.Guise.carry(g.book.body,key,g.book.guise)
 		g.book.body = key
 		g.book.apply_training()
+	elif verb=="outfit" and key in ["gear","painted"] and g.book.geared!=(key=="gear"):
+		g.book.geared = key=="gear"
+		f.log_event(Wardrobe.outfit_line(g.book.geared))
 	elif verb=="rest" and g.safe():
 		making.stop(g.who,"left")
 		g.halt()
@@ -1788,7 +1796,10 @@ func row_of(who: String) -> Array:
 		f.archery.bow,f.archery.shown() if f.archery.bow else -1.0,f.archery.arrows,[],Wardrobe.Weapons.place(g.book.blade),g.book.shown_guise(),Coal.dark(g.book),Moonlight.shown(g.book,pool.climbed(who)),
 		# Giving their own Health, 2 if it is to whoever sees this, and how
 		# many heartbeats that has taken, so that both hear the same (0.68).
-		1 if p.giving>0 else 0,p.beats if p.giving>0 else 0,g.book.earth.mud>0,p.ember]
+		1 if p.giving>0 else 0,p.beats if p.giving>0 else 0,g.book.earth.mud>0,p.ember,
+		# Whether they show the clothes they wear, whether what hangs at their hip
+		# is away, and their gloves.
+		g.book.geared and g.book.body!=Wardrobe.HOODED,g.book.sheathed,g.book.worn.get("Gloves","")]
 
 # And as anybody else is told it.
 func row_seen(who: String) -> Array:

@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/bodies/flat/human_f.jpg",
+   "sha256": "830751bdd39fb561906e7caff69cd6ba783aea62e1900489d7bc7298c5ac637c"
+  }
+ ],
+ "prompt": "Edit this reference sheet. Keep everything exactly as it is, in the same place, at the same size and in the same painted style: the three views of the woman (front, right side, back), the head, face, hair and neck, the pose, the arms hanging at the sides away from the body, the hands, the outline of the body, and the plain grey background in flat even light.\n\nChange only what is worn. She now wears a long skirt. Plain undyed cream wool, not white. A broad flat waistband with two small horn buttons at the side, at the height of her shorts' waistband. From it soft full folds fall all the way round, and the skirt widens gently towards an even hem at the ankles, with a broad turned-up border and one row of stitching. It hides the linen shorts and her legs completely, down to the ankles, and her bare feet show below it. Everything else stays as it is: the plain linen band round her chest and bare arms.\n\nPaint it the way the rest of the sheet is painted: fine dark outlines, soft shading, flat even light, the same garment in all three views. No cloak, no hat or helmet, no weapon, no bag, no text, no labels, no emblem, no shadow on the ground, no extra figures.",
+ "sha256": "0091999ac4169bff1312ee61164ac7d517533f6d7c08da46562dc8fc6d209160",
+ "tokens": {
+  "input": 1394,
+  "output": 1680,
+  "thought": 1095
+ }
+}

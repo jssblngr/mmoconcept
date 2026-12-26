@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/bodies/flat/fen_f.jpg",
+   "sha256": "fc2f4d47796adcc0c53d1be8020d4c653445706f2a734a633db975f152839b06"
+  }
+ ],
+ "prompt": "Edit this reference sheet. Keep everything exactly as it is, in the same place, at the same size, in the same colours and the same painted style: the three views of the cat woman (front, right side, back), her head, arms, hands, linen band and linen shorts, the spots of her coat and the plain grey background.\n\nChange only two things.\n1. Take her tail away completely, in all three views. Where it was, paint what lies behind it: plain grey background, the spotted fur of her legs, and the linen of the shorts, which are whole and closed at the back.\n2. Let her stand flat on the ground. In all three views the heels are down on the same line as the toes, as a person stands barefoot. Each foot is a broad, short cat's paw covered in fur, with four round toes and small claws, and a flat sole. Her legs, knees and height stay as they are.\n\nNo text, no labels, no lines, no shadow on the ground, no extra figures.",
+ "sha256": "0cb12435bda2d6d63a8066a1aed6a5d24aadb3a5d623bf965fb273add103812f",
+ "tokens": {
+  "input": 1341,
+  "output": 1680,
+  "thought": 1403
+ }
+}

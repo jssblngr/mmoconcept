@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "ref_dwarf_m.jpg",
+   "sha256": "17d2895ecab817be4b11ffb9a7c745d69417e8d2975ecf2a61641bbc05a0172b"
+  }
+ ],
+ "prompt": "Redraw the dwarf man in the reference picture as a modelling and texture reference sheet for a 3D game character. Three full-body views of him side by side, evenly spaced, on one plain flat mid-grey background: exact FRONT on the left, exact right-facing SIDE PROFILE in the middle, exact BACK on the right. All three at the same scale, with the feet on one line and the top of the head on one line. Level camera, orthographic, no perspective.\n\nThe same dwarf man: the same height, very broad, stocky build and proportions, the same short thick neck, massive shoulders and arms, strong forearms, broad chest and belly, short sturdy legs, the same reddish skin tone and orange hair, and the same plain off-white linen shorts with waistband and seams, reaching mid thigh. For this sheet he is clean-shaven, with no beard and no moustache, so that the chest and the whole neck are clearly seen, and his hair is tied up in a small knot on top of the head, so that the whole neck, nape and shoulders are bare and clearly seen from every side.\n\nPose: standing straight and relaxed, head level, looking straight ahead. In front and back view the arms hang straight down, held a little away from the body, with clear background between the arms and the body and between the legs. In the side view the arm hangs straight down along the middle of the body, so that the outline of chest, belly, back, neck and nape is fully visible.\n\nLight: completely flat and even from all sides, like a texture scan. No cast shadows, no dark side, no highlights, no shine, no shadow on the ground. The form is shown only by soft, slight changes of skin colour.\n\nPainted fantasy illustration style as in the reference. No text, no labels, no lines, no extra figures.",
+ "sha256": "0947296b89b8ed28060c60e7a75bec29754446b3ded5e095f03c49f565eb63c9",
+ "tokens": {
+  "input": 1510,
+  "output": 1680,
+  "thought": 1617
+ }
+}

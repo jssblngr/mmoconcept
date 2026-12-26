@@ -331,6 +331,7 @@ func _ready():
 	panel.changed.connect(equip)
 	panel.ledger_action.connect(manage_lesson)
 	panel.request_hold.connect(take_torch)
+	panel.request_blade.connect(draw_blade)
 	panel.dismissed.connect(panel.toggle)
 	if not net:
 		landmarks = preload("res://landmarks.gd").new()
@@ -344,6 +345,7 @@ func _ready():
 	panel.request_stow.connect(func(id,every): move_across("stow",id,every))
 	panel.request_fetch.connect(func(id,every): move_across("fetch",id,every))
 	panel.request_stone.connect(toggle_stone)
+	panel.request_outfit.connect(show_gear)
 	system.coast = self
 	add_child(system)
 	add_child(bar)
@@ -482,11 +484,12 @@ func disembark():
 	var ship = voyage
 	voyage = null
 	ship.put_back()
-	hero.arm(book.blade)
+	hero.arm(book.wielded())
 	# And the one in the satchel, who was somebody else until now.
 	for figure in [hero,panel.actor]:
 		figure.set_body(book.body)
 		figure.set_guise(book.shown_guise())
+		figure.outfit_from(book)
 
 func mend_self():
 	if Coal.dark(book) and not panel.visible and not talk.visible and fight.player.health>0:
@@ -510,6 +513,17 @@ func toggle_stone():
 	else:
 		book.show_stone(not book.stone)
 		refresh()
+		persist()
+
+# The sword in hand, or away (0.67). Online the server decides.
+func draw_blade(out: bool):
+	if fight.player.health<=0 or stage.at_it:
+		return
+	if net:
+		net.send("blade","","on" if out else "off")
+	elif book.sheathe(not out):
+		refresh()
+		fight.log_event(book.blade_line())
 		persist()
 
 # The light somebody can call up themselves (moonlight.gd), once they have it.
@@ -595,6 +609,18 @@ func try_weapon(other: bool):
 	refresh()
 	fight.log_event(said)
 	fight.log_event("Development · %s, %s" % [book.Weapons.of(book.wielded()).title,"as if trained for it" if book.practised else "with your own training"])
+
+# Development, solo only: a trunk with every garment there is, on the character
+# page. Nothing of it is theirs, and what they really wear comes back with the lid.
+func try_clothes():
+	if net or voyage or fight.player.health<=0 or stage.at_it:
+		return
+	book.try_on(not book.trying)
+	book.shown_body = hero.body
+	refresh()
+	fight.log_event("Development · every garment there is, on the character page. U puts them away." if book.trying else "Development · back in your own clothes.")
+	if book.trying and not (panel.visible and panel.page=="character"):
+		open_page("character")
 
 func steer(on: bool):
 	following = on
@@ -783,7 +809,9 @@ func _unhandled_input(event):
 					var pair: Array = hero.cloak_pair()
 					fight.log_event(["Outfit cloak",pair[0]+" cloak",pair[1]+" cloak","No cloak"][hero.cloak_cut])
 			KEY_G:
-				if not net and (hero.fern_preview or hero.painted):
+				if event.shift_pressed:
+					show_gear(not book.geared)
+				elif not net and (hero.fern_preview or hero.painted):
 					var stow: bool = not hero.blade_stowed
 					hero.preview_blade(stow)
 					panel.actor.preview_blade(stow)
@@ -872,7 +900,9 @@ func _unhandled_input(event):
 			KEY_O:
 				open_page("travelers")
 			KEY_S, KEY_U:
-				if net and not event.is_command_or_control_pressed():
+				if not net and event.keycode==KEY_U and not event.is_command_or_control_pressed():
+					try_clothes()
+				elif net and not event.is_command_or_control_pressed():
 					if net.selected:
 						net.toggle_share(net.selected,event.keycode==KEY_S)
 					else:
@@ -1559,7 +1589,17 @@ func door_moved():
 	for b in bundles:
 		b.marker.position = land.at(b.point.x,b.point.y)
 
+# What is in the right hand of both pictures of them. A blow brings the sword out.
+func arm_self():
+	for figure in [panel.actor] if voyage else [hero,panel.actor]:
+		var now: String = "" if book.sheathed else book.wielded()
+		if figure.weapon!=now:
+			figure.arm(now)
+			panel.queue_redraw()
+
 func present(travel: Vector2, dt: float):
+	if not voyage:
+		arm_self()
 	if doorway and light:
 		doorway.look(seen_at())
 	neighbors.dark = clock.dark(clock.hour)
@@ -1791,12 +1831,26 @@ func go_under(now: bool):
 	if motes:
 		motes.visible = now
 
+# The clothes they wear, or the outfit their people are painted in. Anyone may
+# choose, and others see it.
+func show_gear(on: bool):
+	if voyage:
+		return
+	if net:
+		net.send("outfit","","gear" if on else "painted")
+		return
+	book.geared = on
+	refresh()
+	persist()
+	fight.log_event(Wardrobe.outfit_line(on))
+
 func play_as(body: String):
 	for figure in [hero,panel.actor]:
 		figure.set_guise(Wardrobe.Guise.plain(body))
 		figure.set_body(body)
 		if body==book.body:
 			figure.set_guise(book.shown_guise())
+	book.shown_body = body
 	panel.refresh(book)
 	if dev_bodies():
 		fight.log_event("Playing as the %s. F7 switches%s." % [Content.names().peoples[body],"" if net else " (development)"])
@@ -1823,8 +1877,7 @@ func refresh():
 	for figure in [panel.actor] if voyage else [hero,panel.actor]:
 		figure.set_guise(book.shown_guise() if figure.body==book.body else Wardrobe.Guise.plain(figure.body))
 	hold_out(true)
-	hero.arm(book.wielded())
-	panel.actor.arm(book.wielded())
+	arm_self()
 	hero.outfit_from(book)
 	hero.show_torch(book.holding(book.TORCH))
 	hero.show_bow(fight.archery.bow)

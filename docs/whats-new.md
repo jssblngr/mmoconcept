@@ -4,12 +4,29 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.85 · Back where you stood · 26 December 2026
+## 0.87 · Back where you stood · 26 December 2026
 
 - **If your host restarts the server, you come back by yourself.** The game goes on trying for three minutes, and there is no password to type. Press **Esc** if you don’t want to wait.
 - **The world no longer holds its breath** while the server makes a backup.
 - **If the power goes out at your host’s,** a traveler loses a few seconds at most, if the server runs on Linux.
 - **Host and players update together.** Travelers are as they were.
+
+## 0.86 · Your own clothes · 25 December 2026
+
+![Thirty others at the font, each in clothes of their own](art/clothing/crowd.jpg)
+
+- **What you wear is what everybody sees.** Shirt, trousers, boots and cloak each show, in their own colours. A button under your figure on the character page changes between them and your people’s painted outfit, and so does **Shift+G**.
+- **Everything comes off.** Double-click a piece, or drag it off you. There is a place for gloves, though nobody sells any yet.
+- **Your hands are free.** Press the number of your weapon to put it away. It comes out by itself when you strike. If you have two, the number still goes from one to the other.
+- **Newcomers come ashore in plain clothes.** Halflings and Frosk go barefoot, as they always have.
+- **There are better clothes than these in the world to come.** Nobody has made any yet.
+- **Friends stay in sight.** When your game stuttered, somebody beside you could be gone for a few seconds.
+- **Host and players update together.** Travelers are kept. Once 0.86 has saved a traveler, older versions can’t open them.
+
+## 0.85 · Small things on a hill · 25 December 2026
+
+- **Small things on a hill.** If you know which one, have a look.
+- **Host and players update together.** Travelers are untouched.
 
 ## 0.84 · The one that got away · 25 December 2026
 
