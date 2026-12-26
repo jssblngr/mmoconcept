@@ -19,6 +19,9 @@ const float SKIN = 3.0;
 const float SHELL = 4.0;
 const float HORN = 5.0;
 const float EYE = 6.0;
+const float STONE = 7.0;
+const float BARK = 8.0;
+const float WOOD = 9.0;
 
 varying vec3 rest;
 varying vec3 facing;
@@ -32,7 +35,9 @@ void vertex() {
 
 void fragment() {
 	float k = floor(kind + 0.5);
-	vec3 w = pow(abs(normalize(facing)), vec3(3.0));
+	// A stone that has come loose has turned over: ask the stone, not the world.
+	vec3 lay = k == STONE ? cross(dFdx(rest), dFdy(rest)) + vec3(1e-9) : facing;
+	vec3 w = pow(abs(normalize(lay)), vec3(3.0));
 	w /= w.x + w.y + w.z;
 	vec3 color = COLOR.rgb;
 	float shag = COLOR.a;
@@ -44,7 +49,7 @@ void fragment() {
 		spec = 0.75;
 	} else {
 		// Hair lies from nose to tail on the body and downward on the legs.
-		vec2 side = k == LEG ? rest.zy : rest.yz;
+		vec2 side = k == LEG || k >= BARK ? rest.zy : rest.yz;
 		float tile = k == FEATHER ? 2.6 : k >= SKIN ? 2.2 : 1.7;
 		vec4 s = texture(coat, side * tile) * w.x + texture(coat, rest.xz * tile) * w.y + texture(coat, rest.xy * tile) * w.z;
 		float broad = texture(coat, rest.yz * 0.55 + rest.xx * 0.31).a;
@@ -66,6 +71,21 @@ void fragment() {
 			color *= mix(1.0, 0.72 + 0.40 * grain, 0.2 + 0.8 * shag);
 			rough = 0.46;
 			spec = 0.5;
+		} else if (k == STONE) {
+			grain = 0.55 * s.a + 0.45 * s.b;
+			color *= 0.62 + 0.72 * grain;
+			rough = 0.9;
+			spec = 0.3;
+		} else if (k == BARK) {
+			grain = s.r;
+			color *= mix(1.0, 0.42 + 1.05 * grain, 0.4 + 0.5 * shag);
+			rough = 0.95;
+			spec = 0.15;
+		} else if (k == WOOD) {
+			grain = s.r;
+			color *= 0.74 + 0.48 * grain;
+			rough = 0.62;
+			spec = 0.35;
 		} else {
 			color *= 0.86 + 0.24 * s.r;
 			rough = 0.4;
@@ -93,11 +113,16 @@ void fragment() {
 		vec3 dy = dFdy(p);
 		vec3 r1 = cross(dy, n);
 		float det = dot(dx, r1);
-		float h = grain * (k == HORN ? 0.002 : (k == FEATHER ? 0.0025 : 0.0055) * (0.4 + shag)) * seen;
+		float h = grain * (k == HORN || k == WOOD ? 0.002 : k == STONE ? 0.011 : k == BARK ? 0.007 : (k == FEATHER ? 0.0025 : 0.0055) * (0.4 + shag)) * seen;
 		vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * cross(n, dx));
 		NORMAL = normalize(abs(det) * n - g);
 	} else {
 		EMISSION = COLOR.rgb * mood.z;
+	}
+	if (k == WOOD) {
+		// Old wood that has kept a little light of its own: enough to tell that
+		// something hangs there, just past the edge of a torch.
+		EMISSION = COLOR.rgb * mood.z * 0.035;
 	}
 	ROUGHNESS = rough;
 	SPECULAR = spec;

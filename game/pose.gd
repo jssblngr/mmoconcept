@@ -15,4 +15,5 @@ const REST := 7      # lying down
 const CALL := 8      # howling, whistling, summoning
 const HIDE := 9      # under the water, in the burrow, or faded by daylight
 const STALK := 10    # low and slow
-const COUNT := 11
+const CLIMB := 11    # coming down a trunk, head first
+const COUNT := 12

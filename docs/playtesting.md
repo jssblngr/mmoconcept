@@ -2936,3 +2936,19 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **Not judged:** whether it frightens or sickens, frames on the Mac, and the footsteps from the wrong side, which nobody has heard.
 
 **Joined with 0.86.0, 26 December.** The tree was remade nearer to the chosen picture: it leans, its top is torn higher on one side, and it has one long arm and one stump. 0 failures again in all thirteen runs named above. The film and the costs are from before this.
+
+## Something in the Blackspruce · the body only
+
+Step 1 of 3. Only how it looks and moves; nothing about it crosses the network yet. Linux, Godot 4.7.2, after the change. No run was made on the unchanged branch for comparison.
+
+| Check | Result |
+| --- | --- |
+| route, combat, traveler, hunt, replay, settlement, respawn | 0 failures. The seeded replay is unchanged. |
+| creatures, wild, hive, blows, wisp, content | 0 failures |
+| `sh tools/life.sh` | passed |
+| `tests/fauna_art.gd` | 0 failures. It now holds the new form too: one skinned mesh, 2,688 triangles, 38 bones, every pose finite, the pieces lie about for nine seconds and then are gone. |
+| `tests/grafted_views.gd` | Pictures and two films to judge by eye. Not pass or fail. |
+
+**Twenty of them in sight,** 1280 × 720, night with a torch, software drawing on Linux: 264 draw calls instead of 168, 641,000 triangles instead of 492,000, and 1.6 ms a frame to move their limbs.
+
+The Mac's frame rate is unknown until it's tried. Not run: accounts, sharing, select, shared and online, because nothing sent or saved has changed.

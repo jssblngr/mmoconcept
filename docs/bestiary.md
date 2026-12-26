@@ -26,6 +26,20 @@ Who can hunt what, and where it is found round Pebblewick: [hunting](hunting.md)
 - **Lesson** is how much it has to teach, on the same hidden scale as a traveller's combat standing ([economy](economy.md#039--what-a-kill-teaches)). It teaches in full while you are at or below it, fades as you outgrow it, and teaches nothing 3 levels past it. From 6 to 10 levels above you it teaches only as far as your own blows reach.
 - **Look** is what tells it apart at play zoom.
 
+## Something in the Blackspruce
+
+**Step 1 of 3: only the body.** No den holds one, no server knows of one and nobody can be hurt by one. The creator has yet to say yes to how it looks. How it hunts and the dragging come after that.
+
+![By night with a torch, by day, close up, and coming down a pine](art/grafted/sheet.jpg)
+
+- **What it is.** Nine cracked stones wrapped in roots, as big as a dog. It crawls on four arms, no two alike: one far too long, which hauls the rest along, and one too short, which makes it limp. A fifth is dead and drags. A sixth grows out of its back and feels about. The head hangs upside down, has no face, and swings after the stone has stopped.
+- **By day,** or when nobody has woken it, the arms and head are drawn in and it is a stone with some fungus on it. The thread to the east shows only when it's awake.
+- **When it dies** the thread goes slack, the stones roll apart, and the needles have them after nine seconds.
+- **It has no name in the game** and never gets one. In the files it is `grafted`.
+- **Made here:** the model by [grafted.py](../tools/fauna/grafted.py), its movement in [grafted.gd](../game/grafted.gd), the thread in [thread.gdshader](../game/art/thread.gdshader). Nothing bought or downloaded.
+
+**To look at them on a Mac, solo:** **Shift+W** takes you to a clearing east of Fort Rostock, late in the evening. Light your torch with **F**. Five of them come and keep to the edge of your light. They can't hurt you, nor you them. Each further **Shift+W** asks for something else: fold up, strike, fall apart, gone.
+
 ## Danger, since 0.77
 
 The creator, on 25 December: *"There's still large swaths of land with no danger. Creatures need to be more random and widespread in their environments."* 9,768 creatures live in 3,640 dens, where 5,172 lived in 1,732.

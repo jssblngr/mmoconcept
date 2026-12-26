@@ -84,6 +84,7 @@ var landmarks                    # F9's list; solo play only (landmarks.gd)
 var sights       # archery_view.gd, a bow's line and everybody's arrows
 var drift        # wisp_view.gd, whoever gets up as a small light. Not on the server.
 var friend       # friend.gd, solo development only: F10's helper follows such a light
+var wood_show    # grafted_show.gd, solo development only: null unless Shift+W has begun it
 var daze         # daze/daze.gd, solo development only: null unless D has begun it
 var blows        # blows.gd, what a blow that lands looks like
 
@@ -888,8 +889,12 @@ func _unhandled_input(event):
 					weather.follow(clock)
 					fight.log_event("Development · %s" % clock.phase(clock.moon).capitalize())
 			KEY_W:
-				# Development, solo only: any season and weather at once.
-				if forecast and not event.is_command_or_control_pressed():
+				# Development, solo only: any season and weather at once. With Shift,
+				# what lives in the Blackspruce, to look at (grafted_show.gd).
+				if event.shift_pressed:
+					if not net and not voyage and not event.is_command_or_control_pressed() and fight.player.health>0:
+						look_at_them()
+				elif forecast and not event.is_command_or_control_pressed():
 					open_forecast()
 			KEY_F9:
 				# Solo only: the landmark list. With Shift, the next named region.
@@ -1483,6 +1488,14 @@ func friend_here():
 		friend.coast = self
 	return friend
 
+func look_at_them():
+	if not wood_show:
+		wood_show = load("res://grafted_show.gd").new()
+		add_child(wood_show)
+	if not wood_show.next(self):
+		wood_show.queue_free()
+		wood_show = null
+
 # Development, solo only: D begins about twelve seconds in which the eyes are not to
 # be trusted, and clears them again. Shift+D changes what kind (daze/daze.gd). Loaded
 # here, so that there is nothing of it anywhere before the key.
@@ -1542,7 +1555,7 @@ func show_creatures(dt: float):
 	for animal in in_sight():
 		if animal.hidden or stream and stream.hides(animal.point) or motion.point.distance_squared_to(doorway.seen(animal.point) if doorway else animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
 			continue
-		if animal.health<=0 and animal.dead_time>=1.0:
+		if animal.health<=0 and animal.dead_time>=preload("res://beast.gd").FORMS.get(animal.definition.shape,{}).get("linger",1.0):
 			continue
 		var model = creatures.get(animal.place)
 		# A new one of its kind may have come back in its place.

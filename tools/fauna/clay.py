@@ -15,7 +15,7 @@ import fast_simplification
 from skimage.measure import marching_cubes
 
 # Surface kinds, read by game/art/fur.gdshader from UV2.y.
-FUR, LEG, FEATHER, SKIN, SHELL, HORN, EYE = range(7)
+FUR, LEG, FEATHER, SKIN, SHELL, HORN, EYE, STONE, BARK, WOOD = range(10)
 SIDES = ((-1,"_L"),(1,"_R"))
 
 
