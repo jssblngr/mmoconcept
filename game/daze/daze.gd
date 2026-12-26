@@ -8,21 +8,14 @@ extends Node3D
 # they are taken for. One is lost grain by grain as the other comes, and the second
 # outline that lies over everything (screen.gdshader) hides the grain.
 #
-# coast.gd makes this when the key is pressed and forgets it when it is over. Until
-# then nothing of it is loaded. Nothing here is saved, sent or known to a server.
+# ready.gd makes this a little in each frame and then begins it. coast.gd forgets it when
+# it is over. Nothing here is saved, sent or known to a server.
 
 const Snag = preload("res://daze/snag.gd")
-const Traveler = preload("res://traveler.gd")
 const Player = preload("res://player.gd")
 const Motion = preload("res://motion.gd")
 const Moves = preload("res://moves.gd")
 const Clock = preload("res://clock.gd")
-
-# What Shift+D goes through: what gives the false ones away, and how much of the
-# swaying there is. 0 leaves the change of places and nothing that moves the view.
-const KINDS := [["breath",1.0],["shadow",1.0],["breath",0.0],["shadow",0.0]]
-const TOLD := {"breath":"the living have breath","shadow":"the false ones throw no shadow"}
-static var choice := 0
 
 # Seconds. It comes in to WHOLE, they change places from TURNS to TURNED, and back
 # from BACK to RIGHT. It is over at GONE, and the trees stay until LEAVES.
@@ -51,6 +44,7 @@ const PUFF := 1.8              # and that each can be seen
 
 class One:
 	var friend := false
+	var brought := false       # and whether they have only just come
 	var at := Vector2.ZERO
 	var level := 0
 	var motion
@@ -72,6 +66,9 @@ class One:
 	var steps := 0.0           # phase when last looked at
 
 var coast
+var given                      # ready.gd
+var others := []               # the two false bodies, as ready.gd made them
+var trees := []
 var ones: Array[One] = []
 var age := 0.0                 # on the timeline above, which does not run evenly
 var beat := 0.0
@@ -83,6 +80,7 @@ var struck := false            # whether the friend has been
 var over := false
 var last := Vector2.INF         # where the traveller was after the step before
 var puffs := []                # [node, who breathes, how far into it they are]
+var thinner := {}              # piece -> its materials that can lose their grain
 var undo := []                 # [piece, surface, material], as it was on the friend
 var veil := CanvasLayer.new()
 var screen := ColorRect.new()
@@ -90,8 +88,8 @@ var threads := MeshInstance2D.new()
 var feet := MeshInstance3D.new()
 static var _skins := {}
 
-func begin(owner_):
-	coast = owner_
+# What it is all made of, but for the friend. Nothing of it shows yet.
+func build():
 	name = "Daze"
 	add_child(veil)
 	veil.layer = -1             # over the world and under every word
@@ -110,14 +108,12 @@ func begin(owner_):
 	feet.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	feet.visible = false
 	add_child(feet)
-	bring_friend()
-	# Out of the dark at the top of the view, one from either side.
-	var taken: Array[Vector2] = []
-	for turn in [48.0,-55.0]:
-		var at := somewhere(turn,taken)
-		taken.append(at)
-		bring_tree(at,taken.size())
-	for who in ["you",ones[0]]:
+	for i in 3:
+		var tree := Snag.new(3 if i==0 else i)
+		tree.visible = false
+		add_child(tree)
+		trees.append(tree)
+	for i in 2:
 		var puff := MeshInstance3D.new()
 		var quad := QuadMesh.new()
 		quad.size = Vector2(2,2)
@@ -127,25 +123,31 @@ func begin(owner_):
 		puff.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		puff.custom_aabb = AABB(Vector3(-1,-1,-1),Vector3(2,2,2))
 		add_child(puff)
-		puffs.append([puff,who,0.0 if who is String else .9])
-	tell()
+		puff.visible = false
+		puffs.append([puff,"you",.9*i])
+	for sheet in [screen,threads]:
+		sheet.visible = false
+
+# What lies over the world, to be drawn once before it is wanted (ready.gd). As it is
+# before it begins, none of it changes anything that is seen.
+func sheets() -> Array:
+	threads.material.set_shader_parameter("grown",0.0)
+	return [screen,threads,feet,puffs[0][0]]
+
+func begin():
+	bring_friend()
+	# Out of the dark at the top of the view, one from either side.
+	var taken: Array[Vector2] = []
+	for turn in [48.0,-55.0]:
+		var at := somewhere(turn,taken)
+		taken.append(at)
+		bring_tree(at,taken.size())
+	puffs[1][1] = ones[0]
 
 static func paint(path: String) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = load(path)
 	return m
-
-func clue() -> String:
-	return KINDS[choice][0]
-
-func sway() -> float:
-	return KINDS[choice][1]
-
-func tell():
-	coast.fight.log_event("Development · Dazed: %s, %s. Shift+D changes that, D clears it." % [TOLD[clue()],"swaying" if sway()>0 else "no swaying"])
-
-static func next_kind():
-	choice = (choice+1)%KINDS.size()
 
 # D again: it clears now, as it would have by itself.
 func clear():
@@ -172,14 +174,14 @@ func bring_friend():
 		coast.motion.point = spot
 		coast.place_helper()
 		coast.motion.point = here
+		one.brought = true
 	one.at = coast.helper_at
 	one.level = coast.helper_level
 	one.state = coast.helper_state
 	one.facing = one.at.direction_to(coast.motion.point)
 	one.body = coast.helper
-	one.guise = Snag.new(3)
-	add_child(one.guise)
-	one.here = 1.0
+	one.guise = trees[0]
+	one.here = 0.0 if one.brought else 1.0
 	grain(one,one.body,true)
 	grain(one,one.guise,false)
 	join(one)
@@ -191,13 +193,8 @@ func bring_tree(at: Vector2,number: int):
 	one.level = coast.motion.storey
 	one.state = Player.new()
 	one.facing = at.direction_to(coast.motion.point)
-	one.body = Snag.new(number)
-	add_child(one.body)
-	var other := Traveler.new()
-	other.play({"body":"human_m","guise":[1,0,0,0,7,0,0,0,0,0],"cloth":{"outer":"4a4f58","under":"8a7b5e"}} if number==1
-		else {"body":"human_f","guise":[2,0,0,0,4,0,0,0,0,0],"cloth":{"outer":"4f5a44","under":"8a7b5e"}})
-	add_child(other)
-	one.guise = other
+	one.body = trees[number]
+	one.guise = others[number-1]
 	grain(one,one.body,false)
 	grain(one,one.guise,false)
 	join(one)
@@ -211,6 +208,7 @@ func join(one: One):
 	ones.append(one)
 	place(one)
 	for body in [one.body,one.guise]:
+		body.visible = true
 		pose(one,body,0.0)
 		body.reset_physics_interpolation()
 	show_one(one)
@@ -228,23 +226,33 @@ func somewhere(turn: float,taken: Array[Vector2]) -> Vector2:
 # ---------------------------------------------------------------- grain by grain
 
 # A body that can be lost a grain at a time. Its own shaders are kept word for word,
-# with one line before the rest. borrowed: it is given back as it was (finish).
+# with one line before the rest. borrowed: it is given back as it was (finish), unless
+# they were brought here for this: nobody has seen them in other paint, and to work that
+# out as it ends would be felt.
 func grain(one: One,body: Node3D,borrowed: bool):
 	var mats := []
 	for piece in body.find_children("*","MeshInstance3D",true,false):
-		if piece==body.get("shade") or not piece.mesh:
-			continue
-		for i in piece.mesh.get_surface_count():
-			var was: Material = piece.get_active_material(i)
-			if not was:
-				continue
-			var now := thinned(was)
-			if borrowed:
-				undo.append([piece,i,piece.get_surface_override_material(i),piece.material_override])
-			piece.material_override = null
-			piece.set_surface_override_material(i,now)
-			mats.append(now)
+		if piece!=body.get("shade") and piece.mesh:
+			if borrowed and not one.brought:
+				for i in piece.mesh.get_surface_count():
+					undo.append([piece,i,piece.get_surface_override_material(i),piece.material_override])
+			mats.append_array(thin(piece))
 	one.looks[body] = mats
+
+# Once for each piece: ready.gd has seen to most of them by the time they are wanted.
+func thin(piece: MeshInstance3D) -> Array:
+	if thinner.has(piece):
+		return thinner[piece]
+	var mats := []
+	for i in piece.mesh.get_surface_count():
+		var was: Material = piece.get_active_material(i)
+		if was:
+			mats.append(was if was.has_meta("thin") else thinned(was))
+			mats[-1].set_meta("thin",true)
+			piece.set_surface_override_material(i,mats[-1])
+	piece.material_override = null
+	thinner[piece] = mats
+	return mats
 
 const LINE := """
 	if (fract(52.9829189 * fract(dot(floor(FRAGCOORD.xy), vec2(.06711056, .00583715)))) %s daze_there) discard;
@@ -303,7 +311,7 @@ func show_one(one: One):
 	var on: float = one.here*smoothstep(.05,.88,one.lie)
 	var off: float = one.here*(1.0-smoothstep(.12,.95,one.lie))
 	show_body(one,one.body,off,true)
-	show_body(one,one.guise,on,one.friend or clue()!="shadow")
+	show_body(one,one.guise,on,one.friend or given.clue()!="shadow")
 
 # ---------------------------------------------------------------- as time goes
 
@@ -339,7 +347,7 @@ func advance(before: Vector2,heading: Vector2,pressing: bool,dt: float):
 			coast.motion.move_to(coast.motion.constrain(coast.motion.point,one.at-there.normalized()*Motion.BODY))
 	for one in ones:
 		var leaves := 1.0 if one.friend else 1.0-smoothstep(LEAVES,LEFT,age)
-		one.here = minf(1.0 if one.friend else smoothstep(0.0,1.6,age),leaves)
+		one.here = minf(1.0 if one.friend and not one.brought else smoothstep(0.0,1.6,age),leaves)
 		one.lie = change*(1.0-lit(one.at))
 		move(one,dt)
 		strike(one,heading,pressing,dt)
@@ -477,7 +485,7 @@ func one_side(at: Vector2) -> Vector2:
 # ---------------------------------------------------------------- what is seen
 
 func _process(dt: float):
-	if over:
+	if over or not ones:
 		return
 	if coast.voyage:
 		finish()
@@ -486,14 +494,14 @@ func _process(dt: float):
 	var size := get_viewport().get_visible_rect().size
 	var turning := maxf(sin(PI*smoothstep(TURNS-.4,TURNED+.4,age)),sin(PI*smoothstep(BACK-.4,RIGHT+.4,age)))
 	var twice := strength*lerpf(.42,1.0,turning)
-	var rocks := strength*sway()
+	var rocks: float = strength*given.sway()
 	var look: ShaderMaterial = screen.material
 	look.set_shader_parameter("strength",strength)
 	look.set_shader_parameter("twice",twice)
 	look.set_shader_parameter("soft",1.6*maxf(turning,.25)*strength*maxf(1.0,size.y/900.0))
 	# Without the swaying the second outline only goes out and comes back, to one side.
-	var way := Vector2.from_angle(.5+(.9*sin(beat*.37) if sway()>0 else 0.0))
-	look.set_shader_parameter("slide",way*strength*(.008+.030*turning+.006*sway()*sin(beat*.71)))
+	var way := Vector2.from_angle(.5+(.9*sin(beat*.37) if given.sway()>0 else 0.0))
+	look.set_shader_parameter("slide",way*strength*(.008+.030*turning+.006*given.sway()*sin(beat*.71)))
 	look.set_shader_parameter("roll",rocks*(.024*sin(beat*.80)+.010*sin(beat*1.31)))
 	look.set_shader_parameter("swell",Vector2(.007,.006)*rocks)
 	look.set_shader_parameter("over",.088*rocks)
@@ -501,7 +509,7 @@ func _process(dt: float):
 	var bright := lerpf(1.0,.55,coast.lamps.dark if coast.lamps else 0.0)
 	var strands: ShaderMaterial = threads.material
 	strands.set_shader_parameter("grown",strength)
-	strands.set_shader_parameter("beat",beat if sway()>0 else beat*.5)
+	strands.set_shader_parameter("beat",beat if given.sway()>0 else beat*.5)
 	strands.set_shader_parameter("view",size)
 	strands.set_shader_parameter("light",bright)
 	threads.visible = strength>.01
@@ -534,7 +542,7 @@ func breathe(dt: float,bright: float):
 		var it: MeshInstance3D = puff[0]
 		var was: float = puff[2]
 		puff[2] = fposmod(was+dt,BREATHS)
-		it.visible = clue()=="breath" and age<GONE+1.5 and puff[2]<PUFF
+		it.visible = given.clue()=="breath" and age<GONE+1.5 and puff[2]<PUFF
 		if not it.visible:
 			continue
 		var who: Node3D = coast.hero if puff[1] is String else (puff[1].guise if puff[1].lie>.5 else puff[1].body)
@@ -567,6 +575,7 @@ func finish():
 			row[0].material_override = row[3]
 	var friend = ones[0].body
 	if is_instance_valid(friend):
+		show_body(ones[0],friend,1.0,true)
 		friend.model.visible = true
 		friend.shade.scale = friend.get_meta("shade",friend.shade.scale)
 		friend.reset_physics_interpolation()
@@ -579,6 +588,7 @@ func _exit_tree():
 	# The world is going, or somebody took this away.
 	for one in ones:
 		one.looks.clear()
+	thinner.clear()
 
 # ---------------------------------------------------------------- ribbons
 

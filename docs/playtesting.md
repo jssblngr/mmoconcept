@@ -2937,6 +2937,25 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 
 **Joined with 0.86.0, 26 December.** The tree was remade nearer to the chosen picture: it leans, its top is torn higher on one side, and it has one long arm and one stump. 0 failures again in all thirteen runs named above. The film and the costs are from before this.
 
+### Its first second, without the stutter
+
+**Creator, on the Mac:** "it stutters for a good second or so the first time when it loads the resources, but then works awesome!! love it!"
+
+**Where the second went,** on a fresh start, software drawing on Linux:
+
+- Reading files for the two figures: about 0.9 s in one go from a cold disk, and little when the disk has them in memory.
+- Drawing everything for the first time, which is when shaders are worked out: one frame of 10.1 s beyond the usual, where a frame takes 1.3 s. By far the most of it here.
+- Building bodies and trees 12 ms, changing the shaders 14 ms, the scripts 38 ms.
+- **There was a second one nobody had named,** at the very end: 5.6 s here, as the friend went back to paint that had never been drawn.
+
+**Now** `daze/ready.gd` does it a little in each frame: files one at a time on another thread, then each part of a body, then each new shader drawn on a figure two millimetres high. It takes about 100 frames, and then the confusion begins. The longest frame is 1.9 s beyond the usual, a fifth of what it was. Ten frames are over a third of an ordinary one, and after it has begun there are none. A second press takes 35 frames. Nothing of it shows: 98 frames looked through by number, and one by eye.
+
+**What can't be seen here:** how long a Mac takes for one shader. One can't be split, so ten small hitches may still be felt in the first two seconds. Sending pictures to a graphics card isn't measured either.
+
+**For whoever wants it sooner:** `prepare()` well before, `is_ready()`, `begin()`, and `drop()` to let go of what is held. Until then it holds the files of both figures. `tests/daze_start.gd` takes the times.
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures before and after in the seven core suites, daze, system, wisp, leaks, `life.sh` and `shared.sh`.
+
 ## 0.87 · Faults and battles
 
 **Change.** The five faults of the [back-end review](review-0.84-scale.md#what-breaks-first), and a battle that can be fought again and again. [How it works](technical-architecture.md#a-server-that-is-let-down). Play itself is as it was.
@@ -3039,7 +3058,7 @@ Linux, Godot 4.7.2 (editor build), 26 December 2026, the same cloud computer as 
 
 ### Checks
 
-**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures on 0.88.0: the seven core suites, accounts, sharing, `select -- client`, `chat -- client`, respawn, scribe, steady, wire, clothes, stall, danger, wild, tempers, creatures, archery and care, and `life.sh`, `shared.sh` and `online.sh`. In those last two the server had the library.
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures on 0.88.0: the seven core suites, accounts, sharing, `select -- client`, `chat -- client`, respawn, scribe, steady, wire, clothes, stall, danger, wild, tempers, creatures, archery and care, and `life.sh`, `shared.sh` and `online.sh`. In those last two the server had the library. Once more, with 0 failures, after joining the smoother start of the eyes that lie from `main`, and chunking and daze as well.
 
 **An exported Linux server** started with the library, without it, with `native=off` and with a library that isn't the right one, and closed as it should each time. A library cut short took it down at first, which is why there is now a `.sha256` to check. Since then it says that the library is damaged and goes on without.
 
