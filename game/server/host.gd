@@ -993,6 +993,15 @@ func run_tick():
 				var about: Array = world.weather.trails.news(g.fight.motion.point,g.paths)
 				if about:
 					doors.send(s.peer,PackedByteArray([Protocol.S_TRAILS])+world.weather.trails.pack(about))
+	if world.tick%30==0:
+		for s in sessions.values():
+			var g = world.people.get(s.who) if s.who else null
+			if g==null or not reachable(s.peer) or not (world.furrows.lines or g.furrowed):
+				continue
+			var shows: Array = [] if g.light or g.fight.motion.storey!=0 else world.furrows.about(g.fight.motion.point,world.habitat.roster.clock,world.habitat.roster.sight)
+			if shows or g.furrowed:
+				g.furrowed = not shows.is_empty()
+				doors.send(s.peer,PackedByteArray([Protocol.S_FURROWS])+world.Furrows.pack(shows))
 	for line in world.folk.said:
 		var from: Vector2 = World.Residents.PEOPLE[line[0]].place
 		for listener in world.people.values():

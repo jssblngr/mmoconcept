@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 80
+const PROTOCOL := 81
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -57,6 +57,9 @@ const S_LOOKS := 116
 const S_CAME := 117
 # [out, in]: this traveller's own shares, whenever they change (0.87).
 const S_SHARES := 118
+# Where somebody was dragged, as far as it shows from here: the bytes of furrows.gd
+# pack(), all of them, twice a second while there are any, and once with none.
+const S_FURROWS := 119
 
 const CH_RELIABLE := 0
 const CH_STEER := 1

@@ -341,6 +341,52 @@ func hunting():
 		await process_frame
 	await shoot("stones-by-day")
 
+# Somebody lies there and is taken away (dragged.gd): by the moon, close by, and then the
+# furrow by day and in a torch's light.
+func dragging():
+	var den: Dictionary = scene.motion.map.dens.filter(func(d): return d.creature=="grafted")[0]
+	stand(den.at+Vector2(3,-7),23.5,false,14,20,1.0)
+	scene.clock.running = false
+	scene.fight.populate()
+	scene.fight.player.health = 0
+	scene.fight.player.lain = 5
+	var t := 0
+	while t<60*100 and not (scene.fight.hold and scene.fight.hold.held and scene.fight.hold.gone>9):
+		scene._physics_process(1/60.0)
+		t += 1
+	RenderingServer.render_loop_enabled = true
+	for i in 12:
+		scene._physics_process(1/60.0)
+		await process_frame
+	await shoot("dragging")
+	hush()
+	var c := near(scene.motion.point+Vector2(.6,0),7.5,26,20,.3)
+	var lamp := OmniLight3D.new()
+	scene.add_child(lamp)
+	lamp.position = scene.land.at(scene.motion.point.x+.5,scene.motion.point.y-1.6)+Vector3(0,2.6,0)
+	lamp.omni_range = 9
+	lamp.light_energy = 1.6
+	for i in 6:
+		scene._physics_process(1/60.0)
+		await process_frame
+	await shoot("dragging-close")
+	print("furrow: ",scene.furrows.lines.map(func(l): return l.points.size())," shown ",scene.furrowed.map(func(q): return q.size())," ",scene.furrow_view.visible," ",scene.furrow_view.mesh.get_aabb() if scene.furrow_view.mesh else null," at ",scene.furrow_view.position," hero ",scene.hero.position)
+	c.queue_free()
+	lamp.queue_free()
+	root.canvas_cull_mask = 0xFFFFFFFF
+	for i in 60*8:
+		scene._physics_process(1/60.0)
+	scene.fight.player.health = 60
+	for hour in [23.5,13.0]:
+		if hour<20:
+			stand(Vector2(scene.furrows.lines[0].points[8].x,scene.furrows.lines[0].points[8].y)+Vector2(0,-2.2),hour,false,14,20)
+		stand(scene.motion.point+Vector2(-1,-1.2),hour,hour>20,14,20)
+		for i in 40:
+			scene._physics_process(1/60.0)
+		for i in 5:
+			await process_frame
+		await shoot("furrow-day" if hour<20 else "furrow-torch")
+
 func once(done: Dictionary,what: String) -> bool:
 	if done.has(what):
 		return false

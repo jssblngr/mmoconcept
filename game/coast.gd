@@ -58,6 +58,7 @@ const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Dragged = preload("res://dragged.gd")
 const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
 const Coach = preload("res://coach.gd")
@@ -82,6 +83,9 @@ var helper_hurt             # their fight, once Shift+F10 has hurt them
 var talk := preload("res://conversation.gd").new()
 var landmarks                    # F9's list; solo play only (landmarks.gd)
 var sights       # archery_view.gd, a bow's line and everybody's arrows
+var furrows = preload("res://furrows.gd").new()     # solo: where a body was dragged
+var furrowed := []       # and what shows of it from here (furrows.gd about)
+var furrow_view          # furrow_view.gd. Not on the server.
 var drift        # wisp_view.gd, whoever gets up as a small light. Not on the server.
 var friend       # friend.gd, solo development only: F10's helper follows such a light
 var wood_show    # grafted_show.gd, solo development only: null unless Shift+W has begun it
@@ -313,6 +317,9 @@ func _ready():
 	blows.coast = self
 	add_child(blows)
 	if not serving:
+		furrow_view = preload("res://furrow_view.gd").new()
+		furrow_view.coast = self
+		add_child(furrow_view)
 		drift = preload("res://wisp_view.gd").new()
 		drift.name = "Drift"
 		drift.coast = self
@@ -1235,6 +1242,15 @@ func _physics_process(dt: float):
 		make(Vector2.ZERO)
 		var body: Vector2 = drift.own.home if drift.own else motion.point
 		var lies: Vector2 = lagoon.bring(motion,body,dt) if (drift.own.level if drift.own else motion.storey)==0 else body
+		if (drift.own.level if drift.own else motion.storey)==0:
+			lies = Dragged.advance(fight,lies,[],dt)
+			for cry in fight.cries:
+				if cry[2]!=Dragged.DRAGGED:
+					fight.log_event(cry[2])
+			fight.cries.clear()
+			if fight.hold and fight.hold.held:
+				book.walks.tread(lies)
+				furrows.press("",lies,fight.roster.clock)
 		if lies!=body:
 			if drift.own:
 				drift.own.home = lies
@@ -1244,6 +1260,12 @@ func _physics_process(dt: float):
 		if drift.own:
 			drift.drift(heading,following,dt)
 			save_clock += dt
+	if fight.player.health>0 and fight.hold:
+		Dragged.over(fight)
+	if steps%30==0:
+		if furrows.lines:
+			furrows.tidy(fight.roster.clock)
+		furrowed = [] if drift and drift.out() else furrows.about(motion.point,fight.roster.clock,fight.roster.sight)
 	if friend:
 		friend.advance(dt)
 	if daze:
@@ -1689,6 +1711,8 @@ func present(travel: Vector2, dt: float):
 	hero.from_water = tending
 	hero.pose(Vector2.ZERO if drift and drift.out() else travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
+	if furrow_view:
+		furrow_view.advance()
 	if drift:
 		drift.advance(dt)
 	sync_view()

@@ -24,7 +24,7 @@ const Pose = preload("res://pose.gd")
 const Clock = preload("res://clock.gd")
 const HABIT := "shunner"
 # Creature.mood. STONE is what lie_down leaves everybody in.
-enum {STONE,WAKING=41,CLIMBING,ALOFT,DOWN,GATHER,DART,RUSH,BACK,STUNG,HOME,REEL}
+enum {STONE,WAKING=41,CLIMBING,ALOFT,DOWN,GATHER,DART,RUSH,BACK,STUNG,HOME,REEL,HAUL}
 
 const TORCH := 7.6           # metres a torch in the hand keeps them off, with nothing between
 const EMBER := 4.2           # and an ember
@@ -64,6 +64,8 @@ class Sight:
 	var moon := 0.0
 	var mornings := 0
 	var clock := 0.0
+	var stones := []          # the places of all of them, and among how many (dragged.gd)
+	var all_of := -1
 	var on := {}              # encounter -> [when, how deep in the light its traveller stands]
 
 	# rows: [where, facing, a torch, an ember, how hard it rains] for whoever stands.
@@ -328,6 +330,10 @@ static func advance(e,s,dt: float):
 		return
 	s.since += dt
 	s.cooldown = maxf(0,s.cooldown-dt)
+	if s.mood==HAUL:
+		if sight.clock-s.hauled<.3:
+			return               # dragged.gd moves it
+		turn_to(s,BACK)
 	if s.mood==STUNG:
 		stung(e,s,dt)
 	elif sight.night:
@@ -752,7 +758,7 @@ static func shot(e,s):
 	first.wary_until = maxf(first.wary_until,e.roster.sight.clock+35.0)
 	first.wary_at = e.motion.point
 	for m in pack(e,s):
-		if m.mood in [GATHER,DOWN,DART,BACK]:
+		if m.mood in [GATHER,DOWN,DART,BACK,HAUL]:
 			m.alert = false
 			m.post = Vector2.INF
 			turn_to(m,CLIMBING)

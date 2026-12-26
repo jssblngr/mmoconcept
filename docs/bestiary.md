@@ -28,7 +28,7 @@ Who can hunt what, and where it is found round Pebblewick: [hunting](hunting.md)
 
 ## Something in the Blackspruce
 
-**Steps 1 and 2 of 3: the body, and how it hunts.** The dragging comes later. The creator on the body and the ring at the torch's edge: "this is terrifying and awesome". **The strength is a proposal** until the creator has seen the table below.
+**The body, how it hunts, and the dragging.** The creator on the body and the ring at the torch's edge: "this is terrifying and awesome". **The strength is a proposal** until the creator has seen the table below.
 
 ![Twenty round a torch, by day, close up, and coming down a pine](art/grafted/sheet.jpg)
 
@@ -55,6 +55,21 @@ Eight lots of nine stones lie in the forest east and northeast of Fort Rostock, 
 - **It leaves nothing yet.** Drops are for the crafting session.
 
 **What a player's computer is told.** By day a stone and one that isn't are told in the same words. By night nobody is told of one up a tree, nor of one they couldn't see: further than 9 m in the dark, or 14 m from any flame. Moonlight stretches that to 26 m.
+
+### The dragging
+
+They want what is warm. The rules are in [dragged.gd](../game/dragged.gd), and every number is a first try.
+
+![One pulling a fallen traveller by the ankle, and the furrow by day](art/grafted/dragged.jpg)
+
+- **When.** Somebody has fallen in their wood, by night, whatever felled them. They have lain there nine seconds, no light falls on them, and nobody on their feet is within 15 m.
+- **How.** One comes, out of the nearest pine if need be, takes an ankle with the long arm and crawls east at 0.85 m a second, in heaves. You run at 6.5.
+- **It lets go** when somebody comes within 10 m, when any light falls on either of them, when it is shot at, and in the morning. Twelve seconds later one may come again.
+- **How far.** 60 m in all, and never more than 95 m from their stones. When it can go no further it leaves them for good.
+- **Always where a friend can walk.** Every step is dry open ground that somebody on foot could take, off the roads, and never into a place that hides a secret.
+- **The way.** The body leaves a furrow in the needles: bare earth, with needles pushed up on both sides. It breaks up and is gone after four minutes. Whoever is near hears "Something heavy is dragged through the needles."
+- **Whoever is dragged** reads "Something has you by the ankle." They are hurt no further and lose nothing. They can go to ground at any moment. Up as a light, their blue thread leads to where the body is now, and in the mist nothing can be seen pulling it. The ground they are dragged over counts as walked, so that the light can always get back.
+- **What a player's computer is told** of a furrow is what shows from where they stand: 44 m by day, in the dark only 9 m, or 14 m from a flame.
 
 ### How strong, beside its neighbours
 

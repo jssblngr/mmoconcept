@@ -416,6 +416,14 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **The picture:** the mist is one quad over the whole view that reads the depth of what was drawn, clears round warm things (up to 24) and closes on unknown ground. Grass, beasts, weather and what floats in the air aren't drawn meanwhile. The thread is one mesh laid out in its vertex shader. Both are made the first time somebody needs them. The tiles about the body stay loaded, so coming home loads nothing.
 - **Solo play** has a friend for it: the helper of F10 follows the light and raises you ([friend.gd](../game/friend.gd)). X falls at will.
 
+## Bodies that are moved
+
+Two things move somebody who has fallen: the lagoon (`lagoon.gd bring`) and, **spoiler**, what lives in the Blackspruce ([dragged.gd](../game/dragged.gd)). Both run on the server in `world.gd` (`walk`, `drag`) and in solo play in `coast.gd`, take where the body lies and give back where it lies next. A light's `home` follows by itself in the next step.
+
+`dragged.gd advance` keeps one `Hold` for each who lies there, on their Encounter. It goes in steps under 3 cm, asks `may` for every one of them, and looks ahead 3.2 m with `constrain`, as a walker would. Nobody's step moves creatures when nobody near is on their feet, so it moves its own, and sends the rest of the pack up the trees (`disperse`).
+
+[furrows.gd](../game/furrows.gd) keeps the lines, at most twelve in the world, unsaved. The server sends each client the parts that show from where it stands, whole, twice a second while there are any (`S_FURROWS`). [furrow_view.gd](../game/furrow_view.gd) lays them on the ground as one strip, one draw call.
+
 ## Wisps that cannot be caught
 
 *Since 0.71.* A creature with `elusive` in [creatures.json](../game/data/creatures.json) is hit as often as `Training.finds` says and no oftener: a curve over the traveller's hand (`landing` in teachers.json) that ends at `elusive`. `miss_chance` answers for a blade. For an arrow the server asks `Encounter.dodges` when the two meet. A miss flies on to where it was going, and the archer's own machine, which only foresees flights, always lets it fly on. The line on the ground doesn't mark such a creature either. Nothing else in the game takes health from a creature, so there is no way round it.

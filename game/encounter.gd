@@ -269,6 +269,8 @@ class Creature:
 	var bold := 0.0
 	var post := Vector2.INF
 	var looks_at := 0.0
+	var hauled := -100.0      # when it last had somebody in tow (dragged.gd), and when
+	var moved_at := -100.0    # it was last moved with nobody on their feet to mind
 	var cast := -1
 	var wary_at := Vector2.INF
 	var wary_until := 0.0
@@ -384,6 +386,7 @@ var spiders: Array[Creature] = []
 var actors: Array[Creature] = []
 var spawn_rng := RandomNumberGenerator.new()
 var rng := RandomNumberGenerator.new()
+var hold                      # who has hold of them while they lie there (dragged.gd)
 var care = preload("res://care.gd").new()
 var player := Player.new()
 # Solo playtest switch. Lives only for this encounter, outside player saves.

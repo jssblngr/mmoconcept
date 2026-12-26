@@ -3147,6 +3147,19 @@ The Mac's frame rate is unknown until it's tried.
 
 **Joined with main 0.87.0** and run again: the same suites, daze and life, 0 failures. Not run: accounts, sharing, select, shared and online, because this changes nothing that is sent or saved.
 
+## Something in the Blackspruce · the dragging
+
+Step 3 of 3, on top of 0.89.0, with 0.90.0 and protocol 81 as placeholders. Linux, Godot 4.7.2. Not tried on a Mac.
+
+| Check | Result |
+| --- | --- |
+| `tests/dragged.gd` | 0 failures. The first moments; a friend near; a friend coming; light; morning; an arrow; going to ground; as a light; the furrow, what is told of it and how it goes. Then 96 bodies, twelve round each clearing: half went the whole 60 m, and a walker could follow every one. |
+| `sh tools/dragged.sh` | A real server and two real clients. Mara was dragged 37 m as a light and saw nothing pulling. Thorn, far off, was told nothing. Then Thorn found Mara by the furrow alone. |
+| the seven suites, creatures, wild, hive, blows, daze, tempers, danger, accounts, sharing, care, chunking, walks, wisp, lagoon, haul, content, shun, fauna_art, grafted_start, picture | 0 failures. picture ends with its usual lines about resources. |
+| `tools/shun.sh`, `online.sh`, `shared.sh`, `life.sh`, `wisp.sh` | Passed. After them the list of stones was mended (it kept old worlds in memory); dragged, daze, shun, chunking, wisp and `tools/dragged.sh` ran again. |
+
+The furrow and the pull were looked at in renders, close up, by day and by torch. Not made yet: a sound of its own for the dragging.
+
 ## Something in the Blackspruce · how it hunts
 
 Step 2 of 3, version 0.89.0, protocol 80, joined with main 0.88.1. Linux, Godot 4.7.2. Not tried on a Mac.

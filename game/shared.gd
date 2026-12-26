@@ -13,6 +13,7 @@ const Roster = preload("res://client/roster.gd")
 const Profile = preload("res://client/profile.gd")
 const Protocol = preload("res://protocol.gd")
 const Album = preload("res://album.gd")
+const Furrows = preload("res://furrows.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 # Close reasons that should not trigger an automatic reconnect.
 const FINAL := ["elsewhere","idle","kicked","disabled","logout","flood","protocol"]
@@ -380,6 +381,9 @@ func on_packet(_id: int,bytes: PackedByteArray):
 		return
 	if bytes[0]==Protocol.S_TRAILS:
 		coast.weather.trails.take(bytes.slice(1))
+		return
+	if bytes[0]==Protocol.S_FURROWS:
+		coast.furrowed = Furrows.unpack(bytes.slice(1))
 		return
 	if bytes[0]==Protocol.S_SKY:
 		coast.weather.new_stars.take(bytes.slice(1))

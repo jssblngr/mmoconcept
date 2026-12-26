@@ -49,6 +49,7 @@ var shy := 0.0
 static var fires := []          # [where, how strong], what burns near the traveller here
 static var watcher := Vector2.INF
 static var gaze := Vector2(0,1)
+var tow := 0.0          # 1 while its long arm has hold of something behind it (dragged.gd)
 var side := INF          # how far the ground tips it over
 
 static var _hair: ShaderMaterial
@@ -188,6 +189,7 @@ func move(s,land,dt: float,travel: float):
 			b.moving = move_toward(b.moving,1.0 if gone>.0008 else 0.0,dt*12)
 		elif was<=0:
 			b.reset_physics_interpolation()      # it is suddenly up there
+	tow = move_toward(tow,1.0 if pose==Pose.HAUL else 0.0,dt*2.2)
 	b.rotation.z = side*(1-aloft)
 	b.shade.visible = aloft<.3
 	b.shade.scale = Vector3.ONE*(1-.25*fold)
@@ -281,6 +283,10 @@ func limb(i: int,now: PackedFloat32Array,go: float,fold: float,low: float,warn: 
 			var a := clampf(tip.x/GIRTH*.72,-1.9,1.9)
 			tip = tip.lerp(Vector3(sin(a)*GIRTH,tip.y*.6+(cos(a)-1)*GIRTH,tip.z),aloft)
 			foot = foot.slerp(b.tilt(0,0,-rad_to_deg(a)),aloft)
+		if i==LONG and tow>0:
+			# Behind it, low, stretched out to an ankle.
+			tip = tip.lerp(Vector3(.10+.03*sin(b.stride*TAU),.13,1.02/b.size),smoothstep(0,1,tow))
+			foot = foot.slerp(b.tilt(-150,10),tow)
 		if i==LONG and maxf(warn,lunge)>0:
 			# Up and back, and then over the top.
 			var raised := Vector3(.42+.03*b.wave(6.0),1.42+.03*b.wave(7.0,1),-.10)
