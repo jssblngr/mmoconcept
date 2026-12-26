@@ -2915,6 +2915,28 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 
 **Needs the Mac.** All of it: how it looks near and at play zoom, how a run in a long skirt or cloak feels, and the frame rate alone and in a dressed crowd.
 
+## A test of eyes that lie · solo development only
+
+**What it is.** **D** in solo play: about twelve seconds in which a friend is seen as a walking dead tree, and two such trees as friends. A test for the creator's Mac, not a feature. No version, protocol or save changed. All of it is in `game/daze/`, and `coast.gd` loads it when the key is pressed.
+
+- **D** begins it, and pressed again clears it. **Shift+D** goes through four kinds: breath or shadow as the clue, each with the swaying and without.
+- Standing still holds it at its strongest, about 18 seconds in all. Walking, it is over in about 11. The trees stand about for another seven, so you can see whom you stood beside.
+- A press into somebody is a blow, as with any foe. They stagger. Nobody loses Health.
+
+**`tests/daze.gd`** (isolated storage, half a minute): nothing is loaded before the key and nothing is left after, never in shared play, nobody loses Health, the feet go where they are told, standing costs Balance and walking doesn't, their own moonlight shows who is who, a struck friend staggers, and F10, R, a fall or a jump elsewhere ends it cleanly. **`tests/daze_views.gd`** takes the pictures and, with `cost=1`, times one frame with and without each part.
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures before and after in the seven core suites, system, wisp, leaks, `life.sh` and `shared.sh`, and after in daze. The Keys page was full, so **T** and **Y** share a line. After those runs only `daze/` and its own tests changed, and daze passed again. The network suites were not run: nothing they cover changed.
+
+**Cost here.** Software drawing at 1280 × 720, one run, in the middle of the change, when it costs the most: a frame took 2,092 ms with it and 1,809 without, so a sixth more. Nearly all of that is the second bodies. The pass over the whole screen is about 4%. A step of the world took about 0.5 ms longer. **The Mac's own number is unknown.**
+
+**Looked at:** 217 frames of one run, 15 a second. Nobody changes at once. **Changed after looking:** the friend turned too fast, the blur left a weave, and walking into somebody stopped you dead.
+
+**The two clues.** Breath can be seen in moonlight and torchlight, softly. The missing shadow is plain on a dark night and faint under a full moon, and on Low and Medium a torch throws no shadows at all (`display.gd`), so there it can't be the only clue.
+
+**Not judged:** whether it frightens or sickens, frames on the Mac, and the footsteps from the wrong side, which nobody has heard.
+
+**Joined with 0.86.0, 26 December.** The tree was remade nearer to the chosen picture: it leans, its top is torn higher on one side, and it has one long arm and one stump. 0 failures again in all thirteen runs named above. The film and the costs are from before this.
+
 ## 0.87 · Faults and battles
 
 **Change.** The five faults of the [back-end review](review-0.84-scale.md#what-breaks-first), and a battle that can be fought again and again. [How it works](technical-architecture.md#a-server-that-is-let-down). Play itself is as it was.
@@ -2978,6 +3000,8 @@ Two runs each. "Of full speed" is on the computer as it was at that moment, a li
 ### Checks
 
 **Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures on 0.84.1 before, on 0.84.1 with this work, and again joined with 0.86.0: the seven core suites, accounts, sharing, `select -- client`, `chat -- client` and respawn, and `life.sh`, `shared.sh` and `online.sh`. Also 0 failures after: scribe, steady and `returning.sh`, and on the joined version wire, clothes and stall.
+
+**Once more on what went to `main`,** with the test of eyes that lie: 0 failures in all of these and in daze. `shared.sh` failed once, at "two travelers ready", just after the test computer had been restarted, and passed both times it was run again. Its server waits 17.5 s for two players, and a computer with nothing loaded yet can need longer.
 
 **Expectations changed on purpose.** Protocol 78 with two new messages, `S_CAME` and `S_SHARES`. A server that closes is no longer the end of a visit: the game waits for it. `online.sh` expects both.
 

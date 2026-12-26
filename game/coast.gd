@@ -84,6 +84,7 @@ var landmarks                    # F9's list; solo play only (landmarks.gd)
 var sights       # archery_view.gd, a bow's line and everybody's arrows
 var drift        # wisp_view.gd, whoever gets up as a small light. Not on the server.
 var friend       # friend.gd, solo development only: F10's helper follows such a light
+var daze         # daze/daze.gd, solo development only: null unless D has begun it
 var blows        # blows.gd, what a blow that lands looks like
 
 var net
@@ -822,6 +823,10 @@ func _unhandled_input(event):
 				if not net:
 					var cast: Array = Wardrobe.BODIES
 					play_as(cast[posmod(cast.find(hero.body)+(-1 if event.shift_pressed else 1),cast.size())])
+			KEY_D:
+				# Development, solo only: a test of eyes that lie (daze/daze.gd).
+				if not net and not event.is_command_or_control_pressed():
+					be_dazed(event.shift_pressed)
 			KEY_Z:
 				# Development, solo only: the weapons in turn (0.76).
 				if not net and not event.is_command_or_control_pressed():
@@ -1222,6 +1227,8 @@ func _physics_process(dt: float):
 			save_clock += dt
 	if friend:
 		friend.advance(dt)
+	if daze:
+		daze.advance(before,heading,following,dt)
 	tide()
 	shine(dt)
 	steep(dt)
@@ -1478,6 +1485,24 @@ func friend_here():
 		friend.coast = self
 	return friend
 
+# Development, solo only: D begins about twelve seconds in which the eyes are not to
+# be trusted, and clears them again. Shift+D changes what kind (daze/daze.gd). Loaded
+# here, so that there is nothing of it anywhere before the key.
+func be_dazed(other: bool):
+	if net or voyage or fight.player.health<=0:
+		return
+	if other:
+		load("res://daze/daze.gd").next_kind()
+	if daze:
+		if other:
+			daze.tell()
+		else:
+			daze.clear()
+		return
+	daze = load("res://daze/daze.gd").new()
+	add_child(daze)
+	daze.begin(self)
+
 # Development, solo only: Shift+F10 puts them badly hurt before a Healer who has
 # no Spirit left, to try by oneself what otherwise takes two (0.68, care.gd).
 func hurt_helper():
@@ -1612,7 +1637,7 @@ func present(travel: Vector2, dt: float):
 		b.marker.visible = motion.storey==0
 	if helper:
 		helper.visible = helper_level==motion.storey and drift.shows(helper_at)
-		if not friend or not friend.walks(dt):
+		if not (daze and daze.walks(dt)) and not (friend and friend.walks(dt)):
 			helper.pose(Vector2.ZERO,dt,helper_state,false)
 	update_actions(dt)
 	blows.advance(dt)
