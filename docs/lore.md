@@ -767,7 +767,7 @@ The pictures, and how each creature could play, are on `claude/lore-deep`, in `d
 
 *To take care of:* some people get seasick. The swaying needs a setting that turns it down, while the change of places stays.
 
-*The smallest try* (the creator, 25 December: "Build the test"; on `claude/lore-confusion`): one key in solo play, at night, with the pretend friend and two or three creatures standing in for Hollows. Twelve seconds of it on the creator's Mac tell us whether it's frightening, whether it's sickening, and what it costs in frames.
+**Tried on the Mac, 25 December:** "it stutters for a good second or so the first time when it loads the resources, but then works awesome!! love it!" So it stays. It's **D** in solo play on `main` (game/daze/), with stand-ins for the Hollows. The real thing must be made ready while a Veil is still far off, so that it never stutters. Breath can be seen from the play camera, softly. The missing shadow can't on Low and Medium graphics, so it can only be the second clue.
 
 ##### The way to the monastery
 
