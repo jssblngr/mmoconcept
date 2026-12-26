@@ -14,7 +14,7 @@ Status: **75 CC0 props built and verified on Linux (`9.7 MiB` in `game/art/props
 
 | Folder in `game/props` | Props |
 |---|---|
-| `buildings/` | `cottage_a`–`c`, `thatched_cottage` (0.44), `tavern`, `smithy`, `shrine_gazebo`, `sawmill`, `cabin_log`, `stilt_hut`, `watchtower`, `palisade_wall`, `palisade_gate`, `palisade_tower` |
+| `buildings/` | `cottage_a`–`c`, `thatched_cottage` (0.44), `turf_house` (0.85, sizes and trimmings in the Inspector), `tavern`, `smithy`, `shrine_gazebo`, `sawmill`, `cabin_log`, `stilt_hut`, `watchtower`, `palisade_wall`, `palisade_gate`, `palisade_tower` |
 | `coastal/` | `pier_section`, `pier_planks`, `rowboat_a`, `rowboat_b`, `fish_rack`, `bridge_wood`, `bridge_stone` |
 | `village/` | `well`, `fountain`, `tent_a`, `tent_b`, `campfire`, `lit_campfire`, `torch`, `wall_torch`, `loom`, `drying_line` (last four 0.44), `picnic_table`, `bench`, `stool`, `fence_wood`, `fence_gate`, `signpost`, `cart`, `market_stall`, `anvil_bench`, `grindstone`, `cauldron`, `archery_range` |
 | `rocks/` (beside `boulder`, `shale_flat`, `shale_round`) | `mossy_rock_a`–`e`, `mossy_slab`, `pitted_boulder`, `rock_face_a`, `rock_face_b`, `coast_rock`, `shore_rocks_a`, `shore_rocks_b`, `standing_stone_a`, `standing_stone_b`, `burrow_mound`, `crags` (0.44, laid by the world generator) |

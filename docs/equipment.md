@@ -1,6 +1,6 @@
 # Clothing, armour and things people keep
 
-*Plan, 25 December 2026. **Spoilers.** **Creator** marks what was asked for. **Mine** marks what I decided while the creator slept, so any of it can be overruled with a word. **On `main` since 0.85.0:** what everything looks like, to try on in solo play with **U**. How it is made, found and bought is only written down.*
+*Plan, 25 December 2026. **Spoilers.** **Creator** marks what was asked for. **Mine** marks what I decided while the creator slept, so any of it can be overruled with a word. **On `main` since 0.86.0:** what everything looks like, to try on in solo play with **U**. How it is made, found and bought is only written down.*
 
 [The whole list](crafting/equipment-list.md): clothes, armour, weapons, jewellery and bags, with recipes and an empty column for where each thing is found · [How garments are built](clothing.md#the-standard-a-new-garment) · [Weapons](crafting/weapons.md) · [Necklaces and rings](crafting/named.md)
 
@@ -145,7 +145,7 @@
 | Clothes, *done and joined* | `claude/equip-clothes` | Both skirts, the quilted coat, felt hat, ankle wraps |
 | The four finds, *done and joined* | `claude/equip-finds` | Knuckle gloves, the Bishop's pin, Nell's coat, Hanna's wraps |
 
-All are joined, and on `main` since 0.85.0 at the creator's word.
+All are joined, and on `main` since 0.86.0 at the creator's word.
 
 ## To decide, for the creator
 

@@ -1,19 +1,19 @@
-# Thrice Owed · POC 0.85.0
+# Thrice Owed · POC 0.86.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.85 · Your own clothes · 25 December
+## 0.86 · Your own clothes · 25 December
 
 **Creator direction.** "need to be able to unequip stuff fully anyway", and of armour: "exceedingly expensive and rare". Of the plan: "Rarity is right", and "All four finds, and yes to the refitting."
 
-**On `main` since 25 December, at the creator’s word:** "merge". Built and tested on Linux. Nobody has said yet how it looks or runs on a Mac. Version `0.85.0`, protocol 76, archive 30, the land as it was. **Once 0.85 has saved a traveller, older versions can’t open them.** Archives 28 and 29 were never written.
+**On `main` since 25 December, at the creator’s word:** "merge". Built and tested on Linux. Nobody has said yet how it looks or runs on a Mac. Version `0.86.0`, protocol 77, archive 30, the land as in 0.85. **Once 0.86 has saved a traveller, older versions can’t open them.** Archives 28 and 29 were never written.
 
 ![Thirty others at the font, each in clothes or armour of their own](art/clothing/crowd.jpg)
 
 - **All fourteen bodies show the clothes they wear,** and have a whole body under them. The character page or **Shift+G** changes between that and the painted outfit.
 - **Everything comes off,** the weapon too, and hands hang free at the sides.
 - **Leather, mail, plate, the Requited's with the sun tabard,** a button-down shirt, two skirts, a quilted coat, a felt hat, ankle wraps and four rare finds are modelled for everybody who can wear them. **They are looks only, and nobody can come by one yet:** solo, **U** opens a trunk with all of them.
-- **[Every piece of equipment, for the creator to place](crafting/equipment-list.md)** · [The plan for clothing, armour and rare things](equipment.md), with spoilers · [How clothes are made, what they cost and their known flaws](clothing.md) · [Checks](playtesting.md#085--your-own-clothes)
+- **[Every piece of equipment, for the creator to place](crafting/equipment-list.md)** · [The plan for clothing, armour and rare things](equipment.md), with spoilers · [How clothes are made, what they cost and their known flaws](clothing.md) · [Checks](playtesting.md#086--your-own-clothes)
 
 **For the creator to say.** How each piece is come by, in the list's "Found" column. Two shields are planned and not made: nothing can be held in the left hand yet but a light or an ember.
 
@@ -26,6 +26,12 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 6. Double-click **Crowd Kettlewick.command**, type 30 and press Return twice: thirty others in clothes and armour. Then once more, with n for their painted outfits. What is the frame rate at the top in each?
 
 *To judge:* would you want to be seen in it? Does the armour look worth a year? Is anything torn, floating or poking through?
+
+## 0.85 · Small things on a hill · 25 December
+
+**On `main` since 25 December, at the creator’s word.** Built and tested on Linux, not tried on a Mac. Version `0.85.0`, protocol 76, archive 27 as before, tile check `8fb6ab7abb0b`. **Host and players update together.** Saves are untouched.
+
+What it is, with pictures and the Mac playtest route, is on the [spoiler page](teachers.md#the-house-on-the-hill). It takes about three minutes, solo. No page a player reads says more than the title. [Checks](playtesting.md)
 
 ## 0.84 · Fishing skill, and a better rod · 25 December
 

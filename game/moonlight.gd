@@ -236,6 +236,14 @@ static func scolding(book,id: String,context: Dictionary) -> String:
 	book.moon.told = true
 	return POOL.scolds
 
+# What whoever has been in the pool may ask its keeper besides: [key, question] pairs,
+# and the answers. To anybody else neither is ever let on (services.gd).
+static func questions(book,id: String) -> Array:
+	return DATA.asked.keys().map(func(key): return [key,DATA.asked[key].ask]) if id==POOL.keeper and been(book) else []
+
+static func answer(book,id: String,key: String) -> String:
+	return DATA.asked[key].says if id==POOL.keeper and been(book) and DATA.asked.has(key) else ""
+
 # What Seren says to somebody who was led over the rocks on a night that has no way
 # (lagoon.gd), once that night, if they know each other.
 static func brought(book,id: String,context: Dictionary) -> String:

@@ -203,7 +203,7 @@ static func dearer(id: String,context: Dictionary) -> int:
 	return context.coach.dearer if id==Haul.PLAN.fort.seller and context.get("coach") else 0
 
 static func errands(book,id: String,context: Dictionary) -> Array:
-	var asked: Array = Needs.offers(book,id,context.day) if context.has("day") else []
+	var asked: Array = (Needs.offers(book,id,context.day) if context.has("day") else [])+Moonlight.questions(book,id)
 	if id==SENDER and book.could_cross(context.get("births",false)):
 		var words: Dictionary = Training.PEOPLES.crossing
 		if book.reviewing==CROSS:
@@ -441,6 +441,10 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 	var gate := Toll.answer(book,id,key)
 	if gate:
 		result.merge(gate)
+		return result
+	var told_ := Moonlight.answer(book,id,key)
+	if told_:
+		result.message = told_
 		return result
 	if Coal.keeps(id) and Coal.carried(book) and key in ["glass","how"]:
 		result.merge(Coal.ask_keeper(book,key,context.get("glass","")))

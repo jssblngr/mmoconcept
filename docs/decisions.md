@@ -1658,7 +1658,7 @@ They are gone from today's files. The Git history still has them.
 
 ## 25 December · Armour and clothes
 
-*On `main` since the same day as 0.85.0, at the creator’s word: "merge". The looks are there. How anything is made, found or bought isn’t. The whole plan is in [equipment](equipment.md). Spoilers there.*
+*On `main` since the same day as 0.86.0, at the creator’s word: "merge". The looks are there. How anything is made, found or bought isn’t. The whole plan is in [equipment](equipment.md). Spoilers there.*
 
 **Creator direction.** "Armor should be exceedingly expensive and rare. Not 'a few hours and I got some' rare. Like, only a handful of people in the game have armor after dozens or hundreds of hours." No boots on Halflings and Frosk, no helmets or hats on Minou and Frosk, skirts for women. "No clothing can match the bright healer white."
 

@@ -1,6 +1,6 @@
 # Clothing, dyes and equipment
 
-*Started 24 December 2026. **Decided** is the creator's own word. **Built** is on `main` since 0.85.0, 25 December. **Proposed** waits for an answer.* **Spoilers:** for the creator and whoever builds it.
+*Started 24 December 2026. **Decided** is the creator's own word. **Built** is on `main` since 0.86.0, 25 December. **Proposed** waits for an answer.* **Spoilers:** for the creator and whoever builds it.
 
 [What was decided about equipment before](crafting-and-equipment.md) · [Who makes what](crafting/goods.md) · [Characters](traveler.md)
 
@@ -32,7 +32,7 @@
 - **What you wear is what everyone sees:** shirt, trousers, boots, four cloaks, the circlet and the Healer's white, on all fourteen bodies, with every face, hair, beard, hide and coat from Plash's mirror.
 - **Two looks, one switch.** Your people's painted outfit is kept whole. **Shift+G**, or the button under your figure on the character page, changes between it and your own clothes. Changing a garment shows it by itself. A newcomer is in their own clothes from the moment the hood comes off, at the mirror and on deck too. Travellers from before stay in the painted outfit until they change something.
 - **A dye is only a colour.** The paint keeps its folds, weave and stitching. A new one is one line in [tailoring.gd](../game/tailoring.gd).
-- **Saved and shared.** Others are told whether somebody shows their own clothes, what they wear and whether their weapon is away, in the short messages for a crowd too. Version 0.85.0, protocol 76, archive 30. Older saves open, but not the other way round.
+- **Saved and shared.** Others are told whether somebody shows their own clothes, what they wear and whether their weapon is away, in the short messages for a crowd too. Version 0.86.0, protocol 77, archive 30. Older saves open, but not the other way round.
 
 **Everything comes off** *("need to be able to unequip stuff fully anyway", the creator, 24 December)*
 
@@ -90,7 +90,7 @@ Linux, Godot 4.7.2: the new `tests/clothes.gd` (every body with every face, hair
 - **A crowd.** `main` tells of a crowd in a few bytes a head and had no word for gloves, own clothes or a weapon put away. Now it has: one byte more for each person's looks, sent only when they change, and one for one's own row. `tests/picture.gd` compares both kinds of message with half of its people in their own clothes. Thirty others in clothes and armour take 904 draw calls on the screen, against 717 in their painted outfits, and 3% more triangles (`tests/crowd_views.gd -- dressed`). *Counted on Linux. The frame rate on a Mac isn't known.*
 - **Two weapons and a Fighter's ember.** **1** goes from one weapon to the other. With only one it is put away, as before. A weapon that is away comes out when it is asked for by name. A Fighter's ember has its place at the belt, as a Healer's has.
 
-**Linux, Godot 4.7.2, isolated saves, after the join.** 0 failures in about eighty suites, the long ones among them (forge, felling, fishing, teachers, balance, group, hive fights, workshop), and in `life.sh`, `shared.sh` and `online.sh`. `tests/worn.gd` makes 3,663 checks and `tests/picture.gd` about 150,000. The first run of `shared.sh`, on a machine busy with four other suites, lost sight of a player for a moment as they changed bodies. Two runs after it did not.
+**Linux, Godot 4.7.2, isolated saves, after the join.** 0 failures in about eighty suites, the long ones among them (forge, felling, fishing, teachers, balance, group, hive fights, workshop), and in `life.sh`, `shared.sh` and `online.sh`. `tests/worn.gd` makes 3,663 checks and `tests/picture.gd` about 150,000. The first run of `shared.sh`, on a machine busy with four other suites, lost sight of a player as they changed bodies. That was a fault, and [what was wrong](playtesting.md#086--your-own-clothes) is put right.
 
 **These fail on plain `main` 0.84.0 just the same,** compared side by side: `crossings` (in the wild North wood one newcomer in three falls, and it expects two), `west` (3,615, the same lines), `walls`, `relief`, `expedition`, `cost`, and a time limit in `hands` that this machine misses either way. `tests/atlas.gd` had counted Tarn's goods without the new rod. That is put right here.
 

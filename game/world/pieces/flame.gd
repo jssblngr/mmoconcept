@@ -28,6 +28,8 @@ extends MeshInstance3D
 @export var logs := false
 ## Burns only after dark: lit at dusk, out at dawn.
 @export var by_night := false
+## Smokes for an hour or two round noon and at no other time (lamps.gd).
+@export var by_noon := false
 
 static var look: ShaderMaterial
 static var _beds := {}
