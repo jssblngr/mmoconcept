@@ -612,6 +612,15 @@ func try_weapon(other: bool):
 	fight.log_event(said)
 	fight.log_event("Development · %s, %s" % [book.Weapons.of(book.wielded()).title,"as if trained for it" if book.practised else "with your own training"])
 
+# Development, solo only: experience for the asking, to try out a build. Unlike what
+# is lent, it is theirs and is saved.
+func cram(count: int):
+	if net or voyage or fight.player.health<=0:
+		return
+	fight.log_event("Development · "+book.cram(count))
+	refresh()
+	persist()
+
 # Development, solo only: a trunk with every garment there is, on the character
 # page. Nothing of it is theirs, and what they really wear comes back with the lid.
 func try_clothes():
@@ -908,6 +917,9 @@ func _unhandled_input(event):
 			KEY_S, KEY_U:
 				if not net and event.keycode==KEY_U and not event.is_command_or_control_pressed():
 					try_clothes()
+				elif not net and event.keycode==KEY_S and not event.is_command_or_control_pressed():
+					# Development, solo only: a lesson learned, or with Shift ten.
+					cram(10 if event.shift_pressed else 1)
 				elif net and not event.is_command_or_control_pressed():
 					if net.selected:
 						net.toggle_share(net.selected,event.keycode==KEY_S)

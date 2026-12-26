@@ -64,6 +64,7 @@ const COLUMNS := [
 			["K, X","Invincible, and to fall","solo"],
 			["R","Restart at full strength","solo"],
 			["Ctrl + Shift + R","Erase all and start fresh","solo"],
+			["S","Learn a lesson. Shift: ten","solo"],
 			["T, Y","Hour, and moon. Shift: back","solo"],
 			["W","Seasons and weather","solo"],
 			["F9","Places. Shift: next region","solo"],
@@ -73,8 +74,7 @@ const COLUMNS := [
 			["U, Z","All clothes, and each weapon","solo"],
 			["N","Sail in again. Aboard: skip on","solo"],
 			["Shift + F7","Next concept look","solo"],
-			["Shift + C","A look’s cloak","solo"],
-			["G, H","A look’s sword, and its hood","solo"],
+			["Shift + C, G, H","A look’s cloak, sword, hood","solo"],
 		]],
 	],
 ]

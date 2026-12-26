@@ -3026,6 +3026,20 @@ Two runs each. "Of full speed" is on the computer as it was at that moment, a li
 
 **Not tried:** a Mac, Windows, an exported server, a real power cut, and a real crowd all coming back at once.
 
+## After 0.87 · Lessons for the asking
+
+**Change.** **S** and **Shift+S** in solo play ([status](project-status.md)). Nothing shared play uses is touched.
+
+**Added to `tests/training.gd`:** every skill of both paths is trained past 60 ranks or to its cap, and the ledger can be saved after every press. A set goes on by itself, creatures still teach afterwards, and what is past a cap is saved practice. The key does nothing for the fallen or online.
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** Before and after: 0 failures in the seven core suites, `training`, `system`, `landmarks` and `life.sh`. After it also in `content`, `wire`, `kindling`, `leaning`, `untraining` and `teachers`. In a real solo game under Xvfb, 21 lessons in Force were there again when the save was read back. The ledger and the Keys page were looked at in renders.
+
+**Joined with the test of eyes that lie, 26 December.** That took **D**, which this had first, so this is on **S**. Online **S** still shares. 0 failures again in the seven core suites, `training`, `system`, `landmarks`, `daze`, `wire`, `content`, `sharing`, `select` and `life.sh`. The Keys page was full, so the three keys for a concept look share a line.
+
+**On what went to `main`, joined with 0.87.0:** 0 failures in all of these again, and in `accounts` and `shared.sh`. `online.sh` was not run: nothing of this is in the server.
+
+**Needs the Mac.** Whether one and ten are the right steps for trying builds.
+
 ## 0.88 · The first native code
 
 **Change.** Who is in whose way, and who is near whom, can be worked out by a small library in Rust on a server that has it. [How it works](technical-architecture.md#the-native-part-of-a-big-battle). One sum in `advance` in [world.gd](../game/world.gd) is also done in a better order, for every server. Play itself is as it was.
@@ -3058,9 +3072,8 @@ Linux, Godot 4.7.2 (editor build), 26 December 2026, the same cloud computer as 
 
 ### Checks
 
-**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures on 0.88.0: the seven core suites, accounts, sharing, `select -- client`, `chat -- client`, respawn, scribe, steady, wire, clothes, stall, danger, wild, tempers, creatures, archery and care, and `life.sh`, `shared.sh` and `online.sh`. In those last two the server had the library. Once more, with 0 failures, after joining the smoother start of the eyes that lie from `main`, and chunking and daze as well.
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures on 0.88.0: the seven core suites, accounts, sharing, `select -- client`, `chat -- client`, respawn, scribe, steady, wire, clothes, stall, danger, wild, tempers, creatures, archery and care, and `life.sh`, `shared.sh` and `online.sh`. In those last two the server had the library. Once more, with 0 failures, after joining the smoother start of the eyes that lie from `main`, and chunking and daze as well. And again on what went to `main`, with the lessons for the asking: 0 failures in all of these and in training, system, landmarks and `melee.sh`.
 
 **An exported Linux server** started with the library, without it, with `native=off` and with a library that isn't the right one, and closed as it should each time. A library cut short took it down at first, which is why there is now a `.sha256` to check. Since then it says that the library is damaged and goes on without.
 
 **Not tried:** building it on a Mac, on Windows or for ARM. The whole of `tools/package.sh`, because only the Linux template was at hand. A battle of real players.
-

@@ -10,6 +10,10 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Fights are as they were,** and an ordinary evening is no different.
 - **Host and players update together.** Travelers are as they were.
 
+## After 0.87 · Lessons for the asking · 26 December 2026
+
+- **Playing alone, you can try out a build.** Collect materials, choose **Train** in your ledger, and press **S** for a lesson or **Shift+S** for ten. The materials don’t run out. What you learn this way stays learned.
+
 ## 0.87 · Back where you stood · 26 December 2026
 
 - **If your host restarts the server, you come back by yourself.** The game goes on trying for three minutes, and there is no password to type. Press **Esc** if you don’t want to wait.
