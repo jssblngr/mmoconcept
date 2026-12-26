@@ -331,7 +331,12 @@ func advance(before: Vector2,heading: Vector2,pressing: bool,dt: float):
 			coast.motion.carry((before-coast.motion.point)*DRAG*held)
 		if p.balance>LEAST:
 			p.balance = maxf(LEAST,p.balance-(p.recovery+PULL)*held*dt)
-	coast.motion.block(before,ones.filter(func(o): return o.here>.5).map(func(o): return o.at))
+	# Round whoever is in the way, as round a creature (encounter.gd contact), so that
+	# nobody is hemmed in where standing still is punished.
+	for one in ones:
+		var there: Vector2 = one.at-coast.motion.point
+		if one.here>.5 and there.length()<Motion.BODY and not there.is_zero_approx():
+			coast.motion.move_to(coast.motion.constrain(coast.motion.point,one.at-there.normalized()*Motion.BODY))
 	for one in ones:
 		var leaves := 1.0 if one.friend else 1.0-smoothstep(LEAVES,LEFT,age)
 		one.here = minf(1.0 if one.friend else smoothstep(0.0,1.6,age),leaves)

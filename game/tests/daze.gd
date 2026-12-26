@@ -146,6 +146,16 @@ func run():
 	check(went.held==0 and went.low>99,"and nothing takes hold of whoever walks")
 	check(went.off<plain+.06,"the feet go where they are told (%.2f off, %.2f without it)" % [went.off,plain])
 
+	# Hemmed in, and out again past somebody.
+	fresh()
+	key(KEY_D)
+	play(6.5)
+	var at: Vector2 = scene.motion.point
+	var past: Vector2 = at.direction_to(scene.daze.ones[1].at).rotated(.45)
+	play(2.5,func(_d,_t): steer(past))
+	check(scene.motion.point.distance_to(at)>5.0,"nobody is hemmed in (%.1f m)" % scene.motion.point.distance_to(at))
+	play(30.0)
+
 	# Their own moonlight.
 	fresh()
 	key(KEY_D)

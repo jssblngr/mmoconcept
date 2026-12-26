@@ -2880,3 +2880,13 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 - A press into somebody is a blow, as with any foe. They stagger. Nobody loses Health.
 
 **`tests/daze.gd`** (isolated storage, half a minute): nothing is loaded before the key and nothing is left after, never in shared play, nobody loses Health, the feet go where they are told, standing costs Balance and walking doesn't, their own moonlight shows who is who, a struck friend staggers, and F10, R, a fall or a jump elsewhere ends it cleanly. **`tests/daze_views.gd`** takes the pictures and, with `cost=1`, times one frame with and without each part.
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures before and after in the seven core suites, system, wisp, leaks, `life.sh` and `shared.sh`, and after in daze. The Keys page was full, so **T** and **Y** share a line. After those runs only `daze/` and its own tests changed, and daze passed again. The network suites were not run: nothing they cover changed.
+
+**Cost here.** Software drawing at 1280 × 720, one run, in the middle of the change, when it costs the most: a frame took 2,092 ms with it and 1,809 without, so a sixth more. Nearly all of that is the second bodies. The pass over the whole screen is about 4%. A step of the world took about 0.5 ms longer. **The Mac's own number is unknown.**
+
+**Looked at:** 217 frames of one run, 15 a second. Nobody changes at once. **Changed after looking:** the friend turned too fast, the blur left a weave, and walking into somebody stopped you dead.
+
+**The two clues.** Breath can be seen in moonlight and torchlight, softly. The missing shadow is plain on a dark night and faint under a full moon, and on Low and Medium a torch throws no shadows at all (`display.gd`), so there it can't be the only clue.
+
+**Not judged:** whether it frightens or sickens, frames on the Mac, and the footsteps from the wrong side, which nobody has heard.

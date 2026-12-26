@@ -81,7 +81,7 @@ func run():
 				picture.save_jpg(name_+".jpg",.93)
 		if scene.daze and int(time)!=int(last) and given.has("tell"):
 			var d = scene.daze
-			print("%.2f s  age %.2f  strength %.2f  change %.2f  held %.2f  balance %.0f  %s" % [time,d.age,d.strength,d.change,d.held,scene.fight.player.balance,
+			print(scene.motion.point.round()," cooldown %.1f " % scene.fight.player.cooldown,"%.2f s  age %.2f  strength %.2f  change %.2f  held %.2f  balance %.0f  %s" % [time,d.age,d.strength,d.change,d.held,scene.fight.player.balance,
 				d.ones.map(func(o): return "%.1f m %.2f" % [o.at.distance_to(scene.motion.point),o.lie])])
 		last = time
 		if given.has("cost") and time>=4.3:
@@ -129,7 +129,7 @@ func frame_time() -> float:
 	return took[took.size()/2]
 
 func steer(time: float):
-	var size := Vector2(root.size)
+	var size: Vector2 = root.get_visible_rect().size
 	var way := Vector2.ZERO
 	match given.way:
 		"walk":
