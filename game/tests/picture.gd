@@ -17,6 +17,7 @@ const Weigh = preload("res://tests/weigh.gd")
 var checks := 0
 var failures := 0
 var small := 0            # embers that burn low, of those compared
+var dressed := 0          # and those who show their gloves and have their sword away
 var world
 var places: Dictionary
 
@@ -37,6 +38,7 @@ func _initialize():
 			call(part)
 	if args.is_empty() or "same" in args:
 		check(small>100,"with small embers among them (%d)" % small)
+		check(dressed>100,"and people in their own clothes (%d)" % dressed)
 	print("Picture: %d checks, failures %d" % [checks,failures])
 	quit(1 if failures else 0)
 
@@ -55,6 +57,7 @@ func begin(many: int,way: String,seed_: int,kinds:="bear,wolf,boar"):
 	w.settle_in(many)
 	places = world.habitat.roster.places
 	embers()
+	clothes()
 	return w
 
 # Some of the Fighters have an ember of their own (coal.gd), out or put away, and
@@ -72,6 +75,17 @@ func embers():
 		g.book.apply_training()
 		g.book.show_stone(n%4!=0)
 		g.book.dark = n==9
+		g.changed = true
+
+# And some show the clothes they wear, with gloves among them or a sword away.
+func clothes():
+	var n := 0
+	for g in world.people.values():
+		n += 1
+		g.book.geared = n%2==0
+		g.book.worn.Gloves = "leather_gloves" if n%3 else ""
+		if n%4==0 and g.book.worn.Right=="":
+			g.book.sheathe(true)
 		g.changed = true
 
 func after():
@@ -105,7 +119,7 @@ class Client:
 			frame = album.take(b,places,g.who)
 		return frame
 
-const NAMES := ["point","velocity","facing","health","balance","cooldown","swing","flash","exhausted","mantle","head","simulated","engaged","tending","spirit","profession","stone","vitality","self care","fall","mending","shirt","pants","boots","hood","body","storey","left","right","bow","drawn","arrow","shot","dagger","guise","dark","moonlight","giving","beats","mud","ember"]
+const NAMES := ["point","velocity","facing","health","balance","cooldown","swing","flash","exhausted","mantle","head","simulated","engaged","tending","spirit","profession","stone","vitality","self care","fall","mending","shirt","pants","boots","hood","body","storey","left","right","bow","drawn","arrow","shot","dagger","guise","dark","moonlight","giving","beats","mud","ember","geared","sheathed","gloves"]
 # How exact each is: what a byte or a half can hold.
 func alike(k: int,a,b,row: Array) -> bool:
 	match k:
@@ -140,7 +154,8 @@ func compare(c: Client,frame: Array,where: String):
 		var a: Array = old[1][name_tag]
 		var b: Array = frame[1][name_tag]
 		small += int(a[40]<1.0)
-		for k in 41:
+		dressed += int(a[41] and a[42] and a[43]!="")
+		for k in 44:
 			var same: bool = a[k]==b[k] if name_tag==g.who else alike(k,a[k],b[k],a)
 			if not same:
 				check(false,"%s, tick %d: %s has %s of %s as %s and not %s" % [where,world.tick,g.who,NAMES[k],name_tag,b[k],a[k]])

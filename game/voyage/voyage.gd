@@ -243,6 +243,18 @@ func heading_of(id: String) -> Vector2:
 	var to: Vector2 = TABLE[faces][0] if faces is String else faces
 	return people[id].at.direction_to(to)
 
+# Who they are shows in their own clothes, as it will ashore. Somebody sent round again
+# who showed their people's outfit still does.
+func in_clothes(actor):
+	if not actor.is_node_ready():
+		# Only once there is a figure to put them on.
+		actor.ready.connect(in_clothes.bind(actor),CONNECT_ONE_SHOT)
+		return
+	var own: bool = coast.book.geared or not coast.paid_off()
+	var w: Dictionary = coast.book.worn
+	actor.wear_gear(own and actor.painted!=Wardrobe.HOODED)
+	actor.dress(w.Mantle if own else "",w.Head if own else "",w.Shirt,w.Pants,w.Boots)
+
 func show_self():
 	var hero = coast.hero
 	hero.set_body(body())
@@ -251,7 +263,7 @@ func show_self():
 	take_after(trip.people)
 	hero.show_torch("")
 	hero.show_stone(false)
-	hero.dress("","","flax")
+	in_clothes(hero)
 	if hero.hood_cloth:
 		hero.raise_hood(body()==Wardrobe.HOODED)
 	ship.hang_cloak(not hooded())
@@ -954,6 +966,7 @@ func own_face(actor):
 		actor.hood_up = true
 	else:
 		actor.set_guise(trip.guise)
+		in_clothes(actor)
 
 # Which picture that is: a new one whenever they look any different.
 func likeness() -> String:
@@ -993,7 +1006,8 @@ func at_the_gangway():
 	show_page("gangway",d.title,upper(who_am_i()),d.hello,[row("yes",d.yes.replace("<who>",who_am_i()),"character","",true)],d.no,
 		func(a):
 			a.set_body(Wardrobe.choice(trip))
-			a.set_guise(trip.guise),"ashore "+likeness(),d.warning)
+			a.set_guise(trip.guise)
+			in_clothes(a),"ashore "+likeness(),d.warning)
 
 func with_barber(text: String):
 	var d: Dictionary = says.barber
@@ -1019,6 +1033,7 @@ func sit_down(first:=false):
 	var kind := Guise.people(who)
 	parley.hide()
 	coast.dock.hide()
+	mirror.dressed = in_clothes
 	mirror.open(who,trip.guise,says.barber.mirror[kind if says.barber.mirror.has(kind) else "hair"])
 
 func dressed(next: Array):

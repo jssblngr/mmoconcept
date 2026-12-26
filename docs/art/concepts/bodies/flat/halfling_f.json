@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "ref_halfling_f.jpg",
+   "sha256": "60295e3f14eef63c75b17e922df9b8b7b5e3f329adfd37ee7c8b2ccba44f12d2"
+  }
+ ],
+ "prompt": "Redraw the halfling woman in the reference picture as a modelling and texture reference sheet for a 3D game character. Three full-body views of her side by side, evenly spaced, on one plain flat mid-grey background: exact FRONT on the left, exact right-facing SIDE PROFILE in the middle, exact BACK on the right. All three at the same scale, with the feet on one line and the top of the head on one line. Level camera, orthographic, no perspective.\n\nThe same halfling woman: the same height, small, compact adult build and proportions with the large head, the same short neck, soft waist, short sturdy legs and broad bare feet with a little hair on top, the same skin tone, pointed ears and brown curls, and the same plain off-white linen shorts reaching mid thigh, and the same plain off-white linen band wrapped flat round the chest. Her curls are tied up on top of the head, with no scarf, so that the whole neck, nape and shoulders are bare and clearly seen from every side.\n\nPose: standing straight and relaxed, head level, looking straight ahead. In front and back view the arms hang straight down, held a little away from the body, with clear background between the arms and the body and between the legs. In the side view the arm hangs straight down along the middle of the body, so that the outline of chest, belly, back, neck and nape is fully visible.\n\nLight: completely flat and even from all sides, like a texture scan. No cast shadows, no dark side, no highlights, no shine, no shadow on the ground. The form is shown only by soft, slight changes of skin colour.\n\nPainted fantasy illustration style as in the reference. No text, no labels, no lines, no extra figures.",
+ "sha256": "78cb73c2d97f764dbf59ae789734f7ad195b365ee4eb6be5e45efe78044e230d",
+ "tokens": {
+  "input": 1495,
+  "output": 1680,
+  "thought": 1675
+ }
+}

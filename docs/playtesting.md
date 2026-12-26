@@ -1528,6 +1528,21 @@ The full round passed, and wisp, ember, life, the sound trace and the views with
 
 **Looked at in a render** ([it](art/moonlight/led.jpg), software drawing, not the Mac). At first the rocks could be seen further off and not at their own feet, where the lit water outshone them. A body brought ashore lies on dry sand, its feet towards the water. **Nothing of it was tried on a Mac.**
 
+### The house on the hill
+
+**Spoilers.** [What it is, and the Mac route](teachers.md#the-house-on-the-hill)
+
+**Change, on top of 0.84.1.** Two new props in one tile (7_31), smoke by the clock, and two questions for whoever has been in the pool. Version 0.85.0, protocol 76, archive 27 as before, tile check `8fb6ab7abb0b`.
+
+| Run | What it covers |
+| --- | --- |
+| `tests/cabin.gd`, 9 seconds | Neither question is offered to a stranger, nor answered when a client asks all the same; both are to whoever has been in the pool; nobody else is asked. From 32 sides nobody walks into the house or over the boat, or sticks to them. There is a way all round it, and up to the pool as before. In none of the three views does it stand before the pool. Smoke at noon and at no other time, and nothing to do for it far off. In solo play the window shows the questions once they may be asked |
+| `tests/cabin_views.gd` and `tests/weather_views.gd` | Looked at by day, at dusk, at night with somebody in the pool, coming up the hill, in the three views, in autumn and in 20 cm of snow (software drawing) |
+
+**Results.** 106 suites clean, `life`, `lagoon`, `moonlight`, `roads`, `roofs`, `leaks` and `cabin` among them, and `rocks.sh`, `wisp.sh`, `moon.sh`, `shared.sh`, `ember.sh`, `online.sh`, `coach.sh` and `chest.sh` with real servers and clients, one after another. `smooth`, which measures even frames, failed once while other work ran beside it, and passed twice by itself. Three fail on `main` without this in just the same way: `crossings` once (the north wood, three tries), and `relief` and `walls`, which expect the old map. `expedition` and `west`, which do too, weren't run.
+
+**Not tried on a Mac,** so nobody knows yet what it does to the frame rate there. The house has about 9,600 triangles, the boat 2,600, and the roof 304 tufts of grass. The [travel map](world-map.md) wasn't drawn again: a few metres of hill are fewer to walk on, and it would only show where to look.
+
 ## A wisp's speed, and where you have walked
 
 **Can the land keep up with a wisp?** `tests/swift.gd` carries somebody through the whole solo game at a given speed and times each frame's own work. Linux, four cores, without drawing, 60 frames a second:
@@ -2871,6 +2886,35 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 
 **Expectations changed on purpose.** Protocol 75, and the count in `atlas`.
 
+## 0.86 · Your own clothes
+
+**Change.** Whole bodies, clothes and armour that show, everything off, a place for gloves, a weapon that can be put away. [What it is](clothing.md) · [Status and Mac route](project-status.md#086--your-own-clothes--25-december).
+
+**New suites.** `tests/clothes.gd` (one minute): every body with every face, hair, beard and cloak, seams, necks, hands, the outfit switch, putting away and drawing, saves. `tests/worn.gd` (three minutes, or `-- cut` for one garment): every garment on everybody it is made for, whole at the seams, over nothing that pokes through, darker than a healer's linen, and kept from those who can't wear it. `tests/crowd_views.gd -- dressed` has a crowd in clothes and armour. `tests/picture.gd` compares both kinds of message with half of its people dressed.
+
+**Counted, at 1280 × 720:** thirty others in clothes and armour take 904 draw calls and 1,734 thousand triangles, in painted outfits 717 and 1,682. Frame rates here say nothing about a Mac.
+
+**Linux, Godot 4.7.2, isolated saves, 25 December 2026.** Joined with 0.84.0, 0 failures in about 85 suites, the long simulations among them. Again with 0.85.0: 0 failures in the seven core suites and some forty others, and in `life.sh`, `shared.sh` and `online.sh`. With 0.84.1 also in the two-player scripts for the ember, the chest, fishing, hands, births, the moon, the wisp, the forge, rocks, snow, Tibb and the coach.
+
+**Found by running `shared.sh` on a busy machine, where one traveller lost sight of the other for two to four seconds:**
+
+- **Somebody dressed took long to load,** and the game stood still meanwhile. Milliseconds on the test computer, for somebody who comes into sight:
+
+  | | Before | Now, the first of their kind | Now, after that |
+  | --- | ---: | ---: | ---: |
+  | In a painted outfit | 17–47 | 18–48 | as before |
+  | In plain clothes | 88–126 | 22–42 | less |
+  | In plate with a tabard | 163–201 | 83–105 | 35–45 |
+
+  They were made in their painted outfit first and then again, and script went through sixteen thousand triangles the slow way. 980 combinations on all fourteen bodies come out triangle for triangle as they did.
+- **ENet held back what a slow client was told.** That was so on `main` too. When a game answers more slowly than its line did before, ENet leaves out more and more of what may be lost, always the same things. `tests/stall.gd` (16 s) has a client that gets three times slower: with `-- bare`, as ENet does it, some of it never comes, and with `steady()` in [door.gd](../game/server/door.gd) all of it does. After that `shared.sh` held out six times of six, two at once and beside other work.
+
+**Failing on `main` before this just the same,** compared side by side with 0.84.0: `crossings` (in the wild North wood one newcomer in three falls, and it expects two), `west` (3,615, the same lines), `walls`, `relief`, `expedition`, `cost`, and a time limit in `hands` that this machine misses either way.
+
+**Expectations changed on purpose.** Protocol 77, archive 30, and one byte more in a traveller's row. Older saves in the tests lose the place for gloves, which they never had. **1** puts a single weapon away, where it did nothing. The view has one more word, `geared`.
+
+**Needs the Mac.** All of it: how it looks near and at play zoom, how a run in a long skirt or cloak feels, and the frame rate alone and in a dressed crowd.
+
 ## A test of eyes that lie · solo development only
 
 **What it is.** **D** in solo play: about twelve seconds in which a friend is seen as a walking dead tree, and two such trees as friends. A test for the creator's Mac, not a feature. No version, protocol or save changed. All of it is in `game/daze/`, and `coast.gd` loads it when the key is pressed.
@@ -2890,3 +2934,5 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **The two clues.** Breath can be seen in moonlight and torchlight, softly. The missing shadow is plain on a dark night and faint under a full moon, and on Low and Medium a torch throws no shadows at all (`display.gd`), so there it can't be the only clue.
 
 **Not judged:** whether it frightens or sickens, frames on the Mac, and the footsteps from the wrong side, which nobody has heard.
+
+**Joined with 0.86.0, 26 December.** The tree was remade nearer to the chosen picture: it leans, its top is torn higher on one side, and it has one long arm and one stump. 0 failures again in all thirteen runs named above. The film and the costs are from before this.

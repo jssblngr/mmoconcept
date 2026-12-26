@@ -220,7 +220,7 @@ func saves():
 		book.land(id+"_f",null,true)
 		check(book.save(),"a %s is saved, with all their Spirit" % id)
 		var d = book.archive.read(book.file,Book.ITEMS,Book.LESSONS)
-		check(d is Dictionary and d.get("version")==27.0,"and opens again")
+		check(d is Dictionary and d.get("version")==float(preload("res://archive.gd").NEWEST),"and opens again")
 		var again := reread(d)
 		check(numbers(again.fight.player)==numbers(book.fight.player) and near(again.fight.player.health,again.fight.player.vitality,1e-3),"as they were, "+id)
 		# More Spirit than anybody of theirs could have is still refused.

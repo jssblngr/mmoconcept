@@ -201,7 +201,7 @@ func saves():
 	b.worn.Neck = CLAW
 	check(b.save(),"saved")
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(b.file))
-	check(d.version==27.0 and d.worn.Neck==CLAW,"archive 27")
+	check(d.version==float(preload("res://archive.gd").NEWEST) and d.worn.Neck==CLAW,"the newest archive")
 	check(not str(d).contains("falls"),"and nothing in it of how often he fell")
 	var c := fresh()
 	check(c.restore(b.file) and c.worn==b.worn and c.bag==b.bag,"round trip")
@@ -210,6 +210,7 @@ func saves():
 		e.worn.Neck = bad
 		check(not c.archive.valid(e,c.ITEMS,c.LESSONS),"not at the neck: %s" % [bad])
 	d.worn.erase("Neck")
+	d.worn.erase("Gloves")
 	check(not c.archive.valid(d,c.ITEMS,c.LESSONS),"nor a record without one")
 	d.version = 21.0
 	check(c.archive.valid(d,c.ITEMS,c.LESSONS),"but one from 0.73 opens")

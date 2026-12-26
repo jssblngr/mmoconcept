@@ -13,6 +13,7 @@ const FOLDER := "res://art/painted/"
 const FACES := "res://art/painted/faces/"
 const PIECES := ["Face","FaceHair","Hair","Beard","Back","Mend","Ornament"]
 static var _known := {}
+static var _bodies := {}
 static var _paints := {}
 
 # How each face is coloured as made: skin, hair (its brows) and eyes, the hands to
@@ -48,7 +49,9 @@ static func wear(skeleton: Skeleton3D,body: String,face: int,inks: Array,style :
 	var name := "%s_%d" % [body,face]
 	beard = Beard.worn(body,face,beard)
 	var dye: Color = tint(body,face,inks[1] if chin==null else chin)
-	skeleton.get_node("Face").material_override = paint(name,inks,beard,dye if inks[1]!=null or chin!=null or beard>0 else null)
+	# A new neck (NECKS) has a picture of its own, without the shadow of a deep collar.
+	var neck := "_neck" if skeleton.has_meta("gear") and NECKS.has(body) else ""
+	skeleton.get_node("Face").material_override = paint(name,neck,inks,beard,dye if inks[1]!=null or chin!=null or beard>0 else null)
 	groom(skeleton,body,face,inks[1],style)
 	# Of the hair's own colour, it has to look like the hair that is beside it.
 	var hair := Hair.fitting(body,style) if Hair.fitting(body,style) else int(known(body,face).get("style",0))
@@ -74,16 +77,22 @@ static func swap(skeleton: Skeleton3D,body: String,face: int):
 		var whole: ArrayMesh = skeleton.get_meta("painted_mesh")
 		var tucks := range(outfit.get_blend_shape_count()).map(func(i): return outfit.get_blend_shape_value(i))
 		var paint := outfit.get_surface_override_material(0)
-		outfit.mesh = headless(body,whole) if face else whole
+		# In the clothes they wear the figure is another one, with no cloak of its own to mend.
+		var geared := skeleton.has_meta("gear")
+		outfit.mesh = headless(body+("_gear" if geared else ""),whole) if face else whole
 		outfit.set_surface_override_material(0,paint)
 		for i in tucks.size():
 			outfit.set_blend_shape_value(i,tucks[i])
 		skeleton.set_meta("face",face)
 		if face:
 			hang(skeleton,"%s%s_%d" % [FACES,body,face],"Face")
-			mend(skeleton,body)
+			if geared:
+				broaden(skeleton,"%s_%d" % [body,face],body)
+				unfold(skeleton,"%s_%d" % [body,face],body)
+			else:
+				mend(skeleton,body)
 			# A sheet under a rip that a painted plait left in the cloak: of the figure's own cloth, in its colours.
-			if ResourceLoader.exists(FACES+body+"_mend.glb"):
+			if not geared and ResourceLoader.exists(FACES+body+"_mend.glb"):
 				hang(skeleton,FACES+body+"_mend","Mend")
 				skeleton.get_node("Mend").set_surface_override_material(0,paint)
 			tuck(skeleton,skeleton.get_meta("hooded",false))
@@ -112,6 +121,13 @@ static func tuck(skeleton: Skeleton3D,away: bool):
 	var head: MeshInstance3D = skeleton.get_node_or_null("Face")
 	if head and head.get_blend_shape_count()>0:
 		head.set_blend_shape_value(0,1.0 if away else 0.0)
+	hat(skeleton)
+
+# The hair that the first three men came with has no shape to draw in to, so nothing of it is seen under a hat.
+static func hat(skeleton: Skeleton3D):
+	var own: MeshInstance3D = skeleton.get_node_or_null("FaceHair")
+	if own:
+		own.visible = not load("res://worn.gd").covers(skeleton.get_meta("worn",{}))
 
 static func drop(skeleton: Skeleton3D,name: String):
 	var old := skeleton.get_node_or_null(name)
@@ -130,6 +146,7 @@ static func groom(skeleton: Skeleton3D,body: String,face: int,ink,style: int):
 		drop(skeleton,"Hair")
 		if not skeleton.has_node("FaceHair"):
 			hang(skeleton,"%s%s_%d_hair" % [FACES,body,face],"FaceHair")
+			hat(skeleton)
 		skeleton.get_node("FaceHair").material_override = strands("%s_%d" % [body,face],ink)
 		return
 	drop(skeleton,"FaceHair")
@@ -144,6 +161,7 @@ static func top(skeleton: Skeleton3D,body: String,face: int,style: int,tint: Col
 		hair.set_meta("style",style)
 		hair.layers = skeleton.get_node("Outfit").layers
 		hair.skin = fitted(hair.skin,known(body,face).get("hang",[]))
+		seat(skeleton,hair)
 		skeleton.add_child(hair)
 		Hair.tuck(skeleton,skeleton.get_meta("hooded",false))
 	hair.get_surface_override_material(0).set_shader_parameter("tint",tint)
@@ -162,6 +180,87 @@ static func fitted(skin: Skin,move: Array) -> Skin:
 			out.set_bind_pose(i,out.get_bind_pose(i)*to)
 	return out
 
+# Long hair and beards lie on the painted cloak and move with its cloth. In the clothes they
+# wear there is no such cloak, so there it lies on the shoulders.
+static func seat(skeleton: Skeleton3D,piece: MeshInstance3D):
+	if not skeleton.has_meta("gear"):
+		return
+	var skin: Skin = piece.skin.duplicate()
+	for i in skin.get_bind_count():
+		if skeleton.find_bone(skin.get_bind_name(i))<0:
+			skin.set_bind_name(i,"Chest")
+			skin.set_bind_pose(i,skeleton.get_bone_global_rest(skeleton.find_bone("Chest")).affine_inverse())
+	piece.skin = skin
+
+# The Halfling woman's neck was made to vanish in the thick collar of the painted cloak. Over a
+# shirt it was a thin bent pipe with her head floating on it. In the clothes they wear it is thrown
+# away for a new one: a straight round tube, shaped like the Halfling man's but slimmer, and her
+# head sits on her shoulders as his does. from and to: heights where it meets the skull and the
+# shirt, and join where it stops following the chest. top and collar: how far it reaches there to the front, the back and the sides, about the
+# middle (x, z). low: how much lower the head sits.
+# tools/looks/gear_mend.py has the same numbers and the same sum, to cut the shirt.
+const NECKS := {"halfling_f": {"from": .940, "join": .862, "to": .788, "top": Vector3(.045,.061,.050), "collar": Vector3(.034,.068,.064), "x": .006, "z": .0, "low": .036}}
+
+static func broaden(skeleton: Skeleton3D,name: String,body: String):
+	if not NECKS.has(body):
+		return
+	var head: MeshInstance3D = skeleton.get_node("Face")
+	var was: WeakRef = _bodies.get(name+"_broad")
+	var broad: ArrayMesh = was.get_ref() if was else null
+	if broad==null:
+		broad = let_out(head.mesh,head.skin,NECKS[body])
+		_bodies[name+"_broad"] = weakref(broad)
+	head.mesh = broad
+
+static func let_out(whole: ArrayMesh,skin: Skin,by: Dictionary) -> ArrayMesh:
+	var chest := range(skin.get_bind_count()).filter(func(i): return skin.get_bind_name(i)=="Chest")
+	var arrays := whole.surface_get_arrays(0)
+	var shapes := whole.surface_get_blend_shape_arrays(0)
+	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var n := bones.size()/at.size()
+	var moved := {}
+	for i in at.size():
+		var held := 0.0
+		for k in n:
+			if bones[i*n+k] in chest:
+				held += weights[i*n+k]
+		var p := at[i]
+		# All that follows the chest is neck, and the nape and the sides below the ears, but
+		# nothing of the jaw.
+		var neck := maxf(held,smoothstep(by.from+.012,by.from-.022,p.y)*smoothstep(by.z-.030,by.z+.004,p.z))
+		if neck<.001:
+			continue
+		var much := smoothstep(by.from,by.to,p.y)
+		var wide: Vector3 = by.top.lerp(by.collar,much)
+		# What hangs on below, to close the collar, is drawn in under the shirt.
+		wide *= 1.0-.45*smoothstep(by.to,by.to-.030,p.y)
+		var way := Vector2(p.x-by.x,p.z-by.z).normalized()
+		var deep := wide.x if way.y<0.0 else wide.y
+		var round := 1.0/sqrt(way.x*way.x/(wide.z*wide.z)+way.y*way.y/(deep*deep))
+		# Under the skull it only fills the hollow.
+		round = lerpf(maxf(round,Vector2(p.x-by.x,p.z-by.z).length()),round,held)
+		# The head sits lower by itself. What follows the chest closes up to it.
+		at[i] = p.lerp(Vector3(by.x+way.x*round,p.y,by.z+way.y*round),neck)+Vector3.DOWN*by.low*held*smoothstep(by.to,by.join,p.y)
+		normals[i] = normals[i].lerp(Vector3(way.x/(wide.z*wide.z),0,way.y/(deep*deep)).normalized(),neck).normalized()
+		moved[i] = at[i]-p
+	arrays[Mesh.ARRAY_VERTEX] = at
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	if whole.blend_shape_mode==Mesh.BLEND_SHAPE_MODE_NORMALIZED:
+		for shape in shapes:
+			var to: PackedVector3Array = shape[Mesh.ARRAY_VERTEX]
+			for i in moved:
+				to[i] += moved[i]
+			shape[Mesh.ARRAY_VERTEX] = to
+	var out := ArrayMesh.new()
+	out.blend_shape_mode = whole.blend_shape_mode
+	for i in whole.get_blend_shape_count():
+		out.add_blend_shape(whole.get_blend_shape_name(i))
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,shapes,{},whole.surface_get_format(0)&(Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS|Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES))
+	return out
+
 static func hang(skeleton: Skeleton3D,path: String,name: String):
 	var source: Node3D = load(path+".glb").instantiate()
 	var from: MeshInstance3D = source.find_children("*","MeshInstance3D",true,false)[0]
@@ -171,6 +270,7 @@ static func hang(skeleton: Skeleton3D,path: String,name: String):
 	piece.skin = from.skin
 	source.free()
 	piece.layers = skeleton.get_node("Outfit").layers
+	seat(skeleton,piece)
 	skeleton.add_child(piece)
 	piece.skeleton = NodePath("..")
 
@@ -192,6 +292,24 @@ static func cut_head(body: String) -> ArrayMesh:
 	var out := cut(source.get_node("Traveler/Skeleton3D/Outfit").mesh,0,load(FACES+body+"_cut.png"),false)
 	source.free()
 	return out
+
+# The Alder faces bring the inner fold of the painted cloak with them (tools/looks/face_fold.py),
+# in one corner of their picture. A shirt has a collar of its own.
+const FOLDED := ["elf_m","elf_f"]
+const FOLD := Rect2i(43,118,20,10)     # of 128
+
+static func unfold(skeleton: Skeleton3D,name: String,body: String):
+	if body not in FOLDED:
+		return
+	var head: MeshInstance3D = skeleton.get_node("Face")
+	var was: WeakRef = _bodies.get(name+"_unfolded")
+	var bare: ArrayMesh = was.get_ref() if was else null
+	if bare==null:
+		var dots := Image.create_empty(128,128,false,Image.FORMAT_L8)
+		dots.fill_rect(FOLD,Color.WHITE)
+		bare = cut(head.mesh,0,dots,false)
+		_bodies[name+"_unfolded"] = weakref(bare)
+	head.mesh = bare
 
 # A tail painted over a cloak was one piece with it. The hair session took those off
 # and made the cloth beneath: only that cloth, on the cloak's own bones.
@@ -271,18 +389,18 @@ static func kept(key: Array) -> Material:
 
 # One material for everybody with the same face in the same colours. beard is the style
 # worn, or 0 for the stubble it was made with, and dye is what shows of it in the skin.
-static func paint(name: String,inks: Array,beard := 0,dye = null) -> Material:
-	var key := [name,beard,dye]+inks
+static func paint(name: String,neck: String,inks: Array,beard := 0,dye = null) -> Material:
+	var key := [name,neck,beard,dye]+inks
 	var m := kept(key)
 	if m:
 		return m
 	var was: Dictionary = facts(name)
 	if inks==[null,null,null] and beard==0 and not was.has("stubble"):
-		return plain(name)
+		return plain(name,neck)
 	else:
 		var dyed := ShaderMaterial.new()
 		dyed.shader = load("res://art/painted_face.gdshader")
-		dyed.set_shader_parameter("picture",load(FACES+name+"_color.jpg"))
+		dyed.set_shader_parameter("picture",load(FACES+name+neck+"_color.jpg"))
 		dyed.set_shader_parameter("relief",load(FACES+name+"_relief.jpg"))
 		dyed.set_shader_parameter("look",load(FACES+name+"_look.png"))
 		for i in 3:
@@ -304,19 +422,37 @@ static func paint(name: String,inks: Array,beard := 0,dye = null) -> Material:
 	return m
 
 # A new head just as it was made.
-static func plain(name: String) -> Material:
-	var was := kept([name,"plain"])
+static func plain(name: String,neck := "") -> Material:
+	var was := kept([name,neck,"plain"])
 	if was:
 		return was
 	var m := StandardMaterial3D.new()
-	m.albedo_texture = load(FACES+name+"_color.jpg")
+	m.albedo_texture = load(FACES+name+neck+"_color.jpg")
 	m.normal_enabled = true
 	m.normal_texture = load(FACES+name+"_relief.jpg")
 	m.roughness = .85
 	m.metallic_specular = 0.0          # see painted_face.gdshader
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_paints[[name,"plain"]] = weakref(m)
+	_paints[[name,neck,"plain"]] = weakref(m)
 	return m
+
+# The same, by the shader that can fade it to a neck (under.gd). Any other is that already.
+static func painted(m: Material,name: String) -> ShaderMaterial:
+	if m is ShaderMaterial:
+		return m
+	var key := [name,"painted",m.albedo_texture]
+	var was := kept(key)
+	if was:
+		return was
+	var out := ShaderMaterial.new()
+	out.shader = load("res://art/painted_face.gdshader")
+	out.set_shader_parameter("picture",m.albedo_texture)
+	out.set_shader_parameter("relief",m.normal_texture)
+	out.set_shader_parameter("look",load(FACES+name+"_look.png"))
+	for part in ["skin","hair","eyes"]:
+		out.set_shader_parameter(part+"_was",colour(facts(name)[part]))
+	_paints[key] = weakref(out)
+	return out
 
 static func strands(name: String,ink) -> Material:
 	var key := [name,"hair",ink]

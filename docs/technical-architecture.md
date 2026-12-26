@@ -4,6 +4,16 @@ The standard Godot project lives under [game](../game). The main scene is [boot.
 
 See [the online world](multiplayer.md) for the protocol, accounts, authority, replication and persistence. Operating a server is in the [host guide](host-guide.md).
 
+
+## 0.86 · The clothes a traveller wears
+
+Cosmetic only. [What it is](clothing.md).
+
+- **Kept and sent.** `geared` in [wardrobe.gd](../game/wardrobe.gd), saved only when true. In a row it is field 41, on the wire the second highest bit of the byte that says which people they are. Field 42 says that what hangs at the hip is away (`player.sheathed`, never saved, action `blade`) and field 43 which gloves: one byte together, with the first in its highest bit. `look_of` and `own_row` in [picture.gd](../game/picture.gd) say the same as `put_row`. A blow brings the weapon out without any other change, so `sheathed` is looked at every round. Gloves are a place in `worn` from archive 30. `outfit` (`gear` or `painted`) is an action anybody may ask for. A hooded game master never shows it.
+- **On the figure.** `in_gear()` in [traveler.gd](../game/traveler.gd) decides which model is mounted. The skeleton's `gear` meta holds the dyes. [guise.gd](../game/guise.gd) then paints dyes and skin as one material, shared by all who look the same, with [painted_gear.gdshader](../game/art/painted_gear.gdshader). What both shaders share is in `painted_guise.gdshaderinc`.
+- **Heads.** Each gear body has its own `faces/<body>_gear_cut.png`. Hair that hung on the painted cloak's bones is hung on the chest instead (`Face.seat`). `Face.NECKS` redraws a neck that doesn't suit a shirt, and [gear_mend.py](../tools/looks/gear_mend.py) must have the same numbers.
+- **If a face, neck or skull changes,** run `python3 tools/looks/gear.py <folder>` again, with `game/art/painted` of the branch `character-quality-pass` as the folder.
+
 ## One project, four roles
 
 ```mermaid
@@ -352,6 +362,11 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 **An empty place costs nothing.** Twice a second the server asks who is within 14 m, one distance for each traveller, and with nobody there it does no more. The view leaves off beyond 60 m. Only the seconds of whoever has the light are counted, once a second, with the weather.
 
 **In the snapshot.** The byte that says whether the lighthouse’s glass is at work has a second bit for the pool, and then one byte more: how bright the eggs are, for viewers within 50 m. The first name in a traveller’s row says by its highest bit that two bytes follow: how far up them the light stands, and how far it reaches. Whoever has none costs nothing. `view()` says nothing of the pool’s light, so a client knows no more of its own than anybody can see.
+
+**The house beside it** (0.85) is two pieces built in code, for use elsewhere in other sizes. [turf_house.gd](../game/world/pieces/turf_house.gd): width, length, logs to the eaves, overhang, arms for a boat, a paddle, and the place where a board has been. Its door is +z, which stays to the south. [canoe.gd](../game/world/pieces/canoe.gd): length, width and how weathered. About 9,600 and 2,600 triangles, each one mesh, and the grass on the roof is one MultiMesh of the meadow’s cards ([turf.gdshader](../game/art/turf.gdshader)). Snow, autumn and the empty floor under it come by themselves, as for every building.
+
+- **Smoke by the clock.** `lamps.gd` lists the pipes in sight (`noons`) when a tile comes or goes, and tells them how much they smoke when that changes. With none in sight it does nothing.
+- **Two questions** are in moonlight.json (`asked`). `Moonlight.questions` puts them among the offers of whoever has been in the pool, and `Moonlight.answer` answers nobody else. The server does both.
 
 **In the save** it is `moon`, and only for somebody who has been in it. It is read with care, like a pocket: a spoilt one is as if it had never been. An older game drops it and opens the traveller all the same.
 

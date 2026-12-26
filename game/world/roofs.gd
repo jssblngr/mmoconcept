@@ -35,7 +35,7 @@ const BOXES := {
 }
 # Room overhead, but only a strip along the eaves, a beam, a gateway, or leaves,
 # which let the rain through like those of any tree.
-const OPEN := ["buildings/cottage_a","buildings/cottage_b","buildings/stilt_hut","buildings/stockade_gate",
+const OPEN := ["buildings/cottage_a","buildings/cottage_b","buildings/stilt_hut","buildings/stockade_gate","buildings/turf_house",
 	"coastal/log_landing","coastal/pier_section","ruins/arch","shrine/whole","walls/stockade"]
 const MOST := 24             # to a tile, and round a traveller (art/roofed.gdshaderinc)
 

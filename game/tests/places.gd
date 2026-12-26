@@ -23,6 +23,7 @@ static func before_hands(record: Dictionary) -> Dictionary:
 # And before 0.75 nothing at the neck.
 static func before_neck(record: Dictionary) -> Dictionary:
 	record.worn.erase("Neck")
+	record.worn.erase("Gloves")      # nor any gloves before 30
 	return record
 
 # A walking route between two open points as a few straight legs, found on a

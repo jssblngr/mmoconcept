@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "ref_dwarf_f.jpg",
+   "sha256": "1e617f30650d2e6504386cb460167926716ddb1aabf5f14aa288ac8cbbca882d"
+  }
+ ],
+ "prompt": "Redraw the dwarf woman in the reference picture as a modelling and texture reference sheet for a 3D game character. Three full-body views of her side by side, evenly spaced, on one plain flat mid-grey background: exact FRONT on the left, exact right-facing SIDE PROFILE in the middle, exact BACK on the right. All three at the same scale, with the feet on one line and the top of the head on one line. Level camera, orthographic, no perspective.\n\nThe same dwarf woman: the same height, broad, stocky, strong build and proportions, the same short sturdy neck, round strong shoulders and arms, short sturdy legs, the same skin tone and copper hair, and the same plain off-white linen shorts reaching mid thigh, and the same plain off-white linen band wrapped flat round the chest. Her hair is tied up in a small knot on top of the head, so that the whole neck, nape and shoulders are bare and clearly seen from every side.\n\nPose: standing straight and relaxed, head level, looking straight ahead. In front and back view the arms hang straight down, held a little away from the body, with clear background between the arms and the body and between the legs. In the side view the arm hangs straight down along the middle of the body, so that the outline of chest, belly, back, neck and nape is fully visible.\n\nLight: completely flat and even from all sides, like a texture scan. No cast shadows, no dark side, no highlights, no shine, no shadow on the ground. The form is shown only by soft, slight changes of skin colour.\n\nPainted fantasy illustration style as in the reference. No text, no labels, no lines, no extra figures.",
+ "sha256": "7040a1b6c2a88693356975551b51b60ecd914d5fa193c9c1584494ee89fba24c",
+ "tokens": {
+  "input": 1482,
+  "output": 1680,
+  "thought": 2201
+ }
+}

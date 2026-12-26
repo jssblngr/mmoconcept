@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/characters/human-male.png",
+   "sha256": "4a925b28c23ce420c8173db381b0b6a30aa24788a221176c6b15835759182045"
+  }
+ ],
+ "prompt": "Redraw the man in the reference picture as a modelling and texture reference sheet for a 3D game character. Three full-body views of him side by side, evenly spaced, on one plain flat mid-grey background: exact FRONT on the left, exact right-facing SIDE PROFILE in the middle, exact BACK on the right. All three at the same scale, with the feet on one line and the top of the head on one line. Level camera, orthographic, no perspective.\n\nThe same man as in the reference, with the same face, but wearing nothing of that outfit: no cloak, no clothes, no belt, no jewellery and no boots, only plain off-white linen shorts with a waistband and seams, reaching mid thigh, and bare feet. The body: ordinary, healthy, medium build of a traveller, a normal strong neck of ordinary length, natural shoulders, the same skin tone and brown curly hair. The same height and proportions as in the reference. His hair is cut short at the back and sides, so that the whole neck, nape and shoulders are clearly seen from every side.\n\nPose: standing straight and relaxed, head level, looking straight ahead. In front and back view the arms hang straight down, held a little away from the body, with clear background between the arms and the body and between the legs. In the side view the arm hangs straight down along the middle of the body, so that the outline of chest, belly, back, neck and nape is fully visible.\n\nLight: completely flat and even from all sides, like a texture scan. No cast shadows, no dark side, no highlights, no shine, no shadow on the ground. The form is shown only by soft, slight changes of skin colour.\n\nPainted fantasy illustration style as in the reference. No text, no labels, no lines, no extra figures.",
+ "sha256": "295046b4920aee222d26f9611b26da14f92d7f677a85deac98b771b55f82ffc6",
+ "tokens": {
+  "input": 1503,
+  "output": 1680,
+  "thought": 1323
+ }
+}

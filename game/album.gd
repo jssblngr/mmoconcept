@@ -172,7 +172,7 @@ func read_block(s: StreamPeerBuffer,tick: int,mine: int):
 
 static func read_person(s: StreamPeerBuffer,base: Vector2) -> Array:
 	var row := []
-	row.resize(41)
+	row.resize(44)
 	row[0] = base+Vector2(s.get_u16(),s.get_u16())/Picture.GRAIN
 	row[1] = Vector2.ZERO
 	row[2] = Picture.way_of(s.get_u16())
@@ -236,17 +236,23 @@ static func read_person(s: StreamPeerBuffer,base: Vector2) -> Array:
 
 static func read_look(s: StreamPeerBuffer) -> Array:
 	var row := []
-	row.resize(41)
+	row.resize(44)
 	for k in [9,10,15,21,22,23,27,28]:
 		var n := s.get_u8()
 		row[k] = Protocol.STRINGS[n] if n<Protocol.STRINGS.size() else ""
 	var body := s.get_u8()
+	row[41] = body&64!=0
+	body &= 63
 	row[25] = Protocol.BODIES[body] if body<Protocol.BODIES.size() else Protocol.BODIES[0]
 	var marks := s.get_u8()
 	row[24] = marks&1!=0
 	row[33] = marks>>1&1|(marks>>5&3)<<1
 	row[35] = marks&4!=0
 	row[39] = marks&8!=0
+	var gloves := s.get_u8()
+	row[42] = gloves&128!=0
+	gloves &= 127
+	row[43] = Protocol.STRINGS[gloves] if gloves<Protocol.STRINGS.size() else ""
 	row[34] = Protocol.Guise.PLAIN
 	if marks&16:
 		var numbers := []
@@ -255,7 +261,7 @@ static func read_look(s: StreamPeerBuffer) -> Array:
 		row[34] = Protocol.Guise.tidy(row[25],numbers)
 	return row
 
-const LOOK := [9,10,15,21,22,23,24,25,27,28,33,34,35,39]
+const LOOK := [9,10,15,21,22,23,24,25,27,28,33,34,35,39,41,42,43]
 static func put_on(row: Array,look: Array):
 	for k in LOOK:
 		row[k] = look[k]

@@ -34,10 +34,10 @@ const COLUMNS := [
 		]],
 		["Windows",[
 			["C","Character"],
-			["I","Satchel"],
+			["I / L","Satchel, ledger"],
 			["A","Abilities, and your bar"],
-			["L","Ledger"],
 			["M","Map"],
+			["Shift + G","Show your own clothes"],
 			["O","Travelers","online"],
 		]],
 		["With others",[
@@ -70,7 +70,7 @@ const COLUMNS := [
 			["F10","A helper stands here","solo"],
 			["D","Dazed. Shift: another kind","solo"],
 			["J","Painted look. Shift: back","solo"],
-			["Z","Weapons. Shift: own training","solo"],
+			["U, Z","All clothes, and each weapon","solo"],
 			["N","Sail in again. Aboard: skip on","solo"],
 			["Shift + F7","Next concept look","solo"],
 			["Shift + C","A look’s cloak","solo"],

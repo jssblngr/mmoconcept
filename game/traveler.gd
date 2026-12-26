@@ -4,6 +4,7 @@ const Character = preload("res://character.gd")
 const Painted = preload("res://painted.gd")
 const Guise = preload("res://guise.gd")
 const Garb = preload("res://garb.gd")
+const Worn = preload("res://worn.gd")
 const CLIPS = ["Idle","Walk","Run","Hit","Swing","Fall"]
 # Two kinds of figure. Travellers and residents are painted (painted.gd): one
 # figure each, body and clothes together, with its own clips. The character studio
@@ -75,7 +76,7 @@ func mount():
 		glow_strength = 0.0
 	rig = "" if painted else Character.RIGS[body]
 	if painted:
-		model = Painted.figure(painted,garb.is_empty())
+		model = Painted.figure(painted,garb.is_empty(),in_gear())
 	else:
 		model = Character.scene(rig).instantiate()
 		model.scale = Vector3.ONE*Character.DRAW[body]
@@ -86,17 +87,26 @@ func mount():
 	cape_cloth = null
 	hood_cloth = null
 	mantle_cloth = null
+	crown = null
+	cloak_worn = ""
+	cloak_cloth = []
 	if painted:
 		ember = Ember.put_in(skeleton.get_node("Moonstone"))
 		Ember.warm(ember,ember_heat,ember_low)
-		# Under blankets there is no cape to work out (garb.gd bundle()).
-		if Painted.has_cape(painted) and not garb.has("blankets"):
-			cape_cloth = Painted.cape(painted,skeleton)
-		# Residents never raise theirs, so nothing is loaded for it.
-		if garb.is_empty() and Painted.has_hood(painted):
-			hood_cloth = Painted.hood(painted,skeleton)
-		if Painted.has_mantle(painted):
-			mantle_cloth = Painted.mantle(painted,skeleton)
+		if in_gear():
+			var cut: String = attire[0] if attire else ""
+			if Painted.CLOAKS.has(cut):
+				cloak_cloth = Painted.cloak(painted,cut,skeleton)
+				cloak_worn = cut
+		else:
+			# Under blankets there is no cape to work out (garb.gd bundle()).
+			if Painted.has_cape(painted) and not garb.has("blankets"):
+				cape_cloth = Painted.cape(painted,skeleton)
+			# Residents never raise theirs, so nothing is loaded for it.
+			if garb.is_empty() and Painted.has_hood(painted):
+				hood_cloth = Painted.hood(painted,skeleton)
+			if Painted.has_mantle(painted):
+				mantle_cloth = Painted.mantle(painted,skeleton)
 		raise_hood(hood_up)
 	if not painted:
 		# The imported pieces are a library. One merged, dyed mesh is what draws.
@@ -197,6 +207,7 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 	tree.set("parameters/Down/blend_amount",smoothstep(0,.12,fallen))
 	tree.advance(0)
 	if painted:
+		let_hands_hang(run*moving)
 		if torch and not (tool and torch_hand=="Right"):
 			raise_torch(dt)
 			if torch_hand=="Left":
@@ -212,7 +223,7 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		if acting:
 			acting.act(self,dt)
 		if distant:
-			for cloth in [cape_cloth,mantle_cloth]:
+			for cloth in [cape_cloth,mantle_cloth]+cloak_cloth:
 				if cloth:
 					cloth.carry()
 			return
@@ -222,6 +233,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 			cape_cloth.advance(travel,rotation.y,dt)
 		if mantle_cloth:
 			mantle_cloth.advance(travel,rotation.y,dt)
+		for piece in cloak_cloth:
+			piece.advance(travel,rotation.y,dt)
 		if hood_cloth and hood_cloth.piece.visible:
 			hood_cloth.advance(travel,rotation.y,dt)
 		Guise.Hair.move(skeleton,travel,rotation.y,dt)
@@ -367,6 +380,59 @@ func warm_ember(heat: float,brightness:=1.0):
 func holding_stone() -> bool:
 	return stone_wanted if painted else stone_hand!=null and stone_hand.visible
 
+# Painted travellers have two looks: the outfit they were painted in, and the clothes
+# they wear, which are on the same person in shirt sleeves. The hooded traveller has
+# only the one, and residents are always as painted.
+var geared := false
+var crown: Node3D
+var cloak_worn := ""
+var cloak_cloth: Array[Painted.Cloth] = []  # The cloak they put on, and its long back.
+
+func in_gear() -> bool:
+	return geared and Painted.LIGHT.has(painted) and garb.is_empty()
+
+func wear_gear(on: bool):
+	if on==geared:
+		return
+	var before := in_gear()
+	geared = on
+	if in_gear()!=before and is_inside_tree():
+		mount()
+		redress_preview()
+
+# Shirt, trousers, boots, cloak and circlet over the figure in shirt sleeves.
+func fit_gear(cut: String,head: String,shirt: String,pants: String,boots: String,gloves: String):
+	if cloak_worn!=(cut if Painted.CLOAKS.has(cut) else ""):
+		mount()
+	# What is a piece of its own is put on over the bare body, and not dyed on the painted figure.
+	var pieces := {}
+	var all := {"Shirt":shirt,"Pants":pants,"Boots":boots,"Gloves":gloves,"Head":head,"Mantle":cut}
+	for slot in all:
+		if all[slot] and Worn.barred(all[slot],painted):  # The server lets nobody put it on. Never a hole where it would have been.
+			all[slot] = ""
+		if Worn.cut(all[slot],painted):
+			pieces[slot] = all[slot]
+	head = all.Head
+	skeleton.set_meta("worn",pieces)
+	tuck_head()
+	for slot in ["Shirt","Pants","Boots"]:
+		if pieces.has(slot):
+			all[slot] = ""
+	Painted.dye(skeleton,all.Shirt,all.Pants,all.Boots,0 if cloak_worn=="" else 1 if Painted.CLOAKS.get(cloak_worn,"short")=="short" else 2)
+	head = "" if pieces.has("Head") else head
+	if (head!="")!=(crown!=null):
+		if crown:
+			crown.free()
+			crown = null
+		else:
+			crown = Painted.crown(painted,skeleton)
+	wearing.append("Gear")
+	if cloak_worn:
+		wearing.append(CUTS.get(cloak_worn,"Sealskin"))
+	if crown:
+		wearing.append("Circlet")
+	wearing.append_array(pieces.values())
+
 var stone_wanted := false
 var acting                     # voyage/manners.gd, for people with something to do
 var cape_cloth: Painted.Cloth  # The cape that is part of a painted figure.
@@ -385,8 +451,13 @@ func raise_hood(raised: bool):
 		if index>=0:
 			outfit.set_blend_shape_value(index,1. if raised else 0.)
 	if painted:
-		# Only somebody with a hood to raise: hood_up is kept from one body to the next.
-		var under := raised and hood_cloth!=null
+		tuck_head()
+
+# Hair, beard and ears draw in under a raised hood, and under a coif, a helm or a hat (worn.gd).
+func tuck_head():
+	# Only somebody with a hood to raise: hood_up is kept from one body to the next.
+	var under: bool = hood_up and hood_cloth!=null or Worn.covers(skeleton.get_meta("worn",{}))
+	if under!=skeleton.get_meta("hooded",false):
 		Guise.Face.tuck(skeleton,under)
 
 # Swing the arm between its empty and carrying clips. The prop appears as the
@@ -653,8 +724,9 @@ var hooded := false
 var garb := {}
 
 func outfit_from(book):
-	var w = book.worn
-	dress(w.Mantle,w.Head,w.Shirt,w.Pants,w.Boots,book.hood)
+	var w: Dictionary = book.outfit()
+	wear_gear(book.geared)
+	dress(w.Mantle,w.Head,w.Shirt,w.Pants,w.Boots,book.hood,false,w.get("Gloves",""))
 
 # Another body, keeping what is worn and held: a painted figure, or one made of
 # pieces for a name only those have. plain asks for the one made of pieces.
@@ -681,6 +753,27 @@ func set_guise(next: Array):
 	if painted and skeleton:
 		colour_in()
 
+# Somebody else altogether: who they are, what they look like and what they wear, for
+# whoever comes in sight (companion.gd). One thing after another would make them twice
+# or three times over. outfit is what dress() takes.
+var waiting := false
+func become(next: String,look: Array,gear: bool,outfit: Array):
+	if not Painted.has(next) or next==body and gear==geared and painted==next:
+		set_body(next)
+		set_guise(look)
+		wear_gear(gear)
+		dress.callv(outfit)
+		return
+	waiting = true
+	garb = {}
+	geared = gear
+	guise = look.duplicate()
+	attire = outfit.slice(0,1)      # The cloak hangs on the figure from the start.
+	shape(next)
+	attire = []
+	waiting = false
+	dress.callv(outfit)
+
 # Somebody the game has made up (content.gd build_look): their body, who they are and
 # what they wear. Best before they join the tree, so that nothing is loaded twice.
 func play(look: Dictionary):
@@ -694,6 +787,8 @@ func play(look: Dictionary):
 var bare := false
 
 func colour_in():
+	if waiting:
+		return
 	if garb:
 		Garb.wear(skeleton,painted,guise,garb)
 	else:
@@ -717,14 +812,16 @@ func shape(next: String,plain := false):
 			show_stone(stone)
 			fit_stone()
 
-func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=false, explicit_dyes:=false):
-	var next := [cut,head,shirt,pants,boots,hood,explicit_dyes]
+func dress(cut: String, head: String, shirt:="npc", pants:="", boots:="", hood:=false, explicit_dyes:=false, gloves:=""):
+	var next := [cut,head,shirt,pants,boots,hood,explicit_dyes,gloves]
 	if attire==next:
 		return
 	attire = next
 	if painted:
 		wearing = ["Painted"]
 		hooded = false
+		if in_gear():
+			fit_gear(cut,head,shirt,pants,boots,gloves)
 		var armed := shirt!="npc" and weapon!="" and not blade_stowed and not tool and not bow
 		# The hand that carries a blade also closes round a torch or a tool.
 		var busy: bool = torch_hand=="Right" or tool!=null
@@ -1123,6 +1220,13 @@ func roll_bow(amount: float):
 
 func turn_bone(bone: int,to: Quaternion,amount: float):
 	skeleton.set_bone_pose_rotation(bone,skeleton.get_bone_pose_rotation(bone).slerp(to.normalized(),amount))
+
+# A hand with nothing in it hangs at ease, but for a swing and a fall.
+func let_hands_hang(run: float):
+	var calm: float = (1.0-float(tree.get("parameters/Attack/blend_amount")))*(1.0-float(tree.get("parameters/Down/blend_amount")))
+	var lifted: float = smoothstep(0,1,_raised) if torch else 0.0
+	Painted.let_hang(self,"R",calm*(1.0-held.Sword)*(0.0 if tool else 1.0-lifted if torch_hand=="Right" else 1.0),run)
+	Painted.let_hang(self,"L",calm*(1.0-held.Moonstone)*(0.0 if bow or acting and acting.holds else 1.0-lifted if torch_hand=="Left" else 1.0),run)
 
 func skeleton_turn() -> Basis:
 	return (model.get_node("Traveler") as Node3D).transform.basis*skeleton.transform.basis

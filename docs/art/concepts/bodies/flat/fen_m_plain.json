@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/bodies/flat/fen_m.jpg",
+   "sha256": "80446c3b0702b78c3b4a05a66091c7d48796bf5e056439740b9a3baeb9947c39"
+  }
+ ],
+ "prompt": "Edit this reference sheet. Keep everything exactly as it is, in the same place, at the same size, in the same colours and the same painted style: the three views of the cat man (front, right side, back), his head, arms, hands, feet and linen shorts, the stripes of his coat and the plain grey background.\n\nChange only one thing: take his tail away completely, in all three views. Where it was, paint what lies behind it: plain grey background, the striped fur of his legs, and the linen of the shorts, which are whole and closed at the back, with one plain seam down the middle.\n\nNo text, no labels, no lines, no shadow on the ground, no extra figures.",
+ "sha256": "0092cbea9a13797f1a981e9ae3a2d26a6f654691a4e2d4631fcf38a49821e688",
+ "tokens": {
+  "input": 1273,
+  "output": 1680,
+  "thought": 425
+ }
+}

@@ -7,3 +7,11 @@ shader_type spatial;
 render_mode cull_disabled;
 
 #include "res://art/painted_guise.gdshaderinc"
+
+void fragment() {
+	vec3 now = guised(texture(picture,UV).rgb,UV,OUTPUT_IS_SRGB);
+	ALBEDO = OUTPUT_IS_SRGB ? now : pow(now,vec3(2.2));
+	NORMAL_MAP = texture(relief,UV).rgb;
+	ROUGHNESS = .85;
+	SPECULAR = sheen;
+}

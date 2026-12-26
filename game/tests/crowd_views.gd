@@ -1,5 +1,6 @@
 # A crowd of other travellers in the square, as a player sees it: pictures, and how
 # much there is to draw. With "stay many=60" the window stays open to walk about in.
+# With "dressed" everybody shows clothes and armour of their own, and not their people's outfit.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -a godot --audio-driver Dummy --resolution 1280x720 -s tests/crowd_views.gd -- out=/tmp/views
 # Frame rates of software drawing say nothing about a Mac. The counts do.
 extends SceneTree
@@ -8,12 +9,19 @@ const Companion = preload("res://companion.gd")
 const Shared = preload("res://shared.gd")
 const Protocol = preload("res://protocol.gd")
 const Guise = preload("res://guise.gd")
+const Wardrobe = preload("res://wardrobe.gd")
 const DT := 1.0/60
 var out := ""
 var counts := [0,12,30,60,99]
 var scene
 var others := []
 var faces := []              # [body, how they look], some of everybody
+# Shirt, trousers, boots, head, gloves and cloak, and one whose sword is away.
+const CLOTHES := [["fine_shirt","slate","hide","","","fern"],["quilted_coat_woad","slate","ankle_wraps","felt_hat","",""],
+	["leather_chest","leather_legs","leather_boots","","leather_gloves",""],["mail_chest","mail_legs","mail_boots","mail_coif","mail_gloves","ember"],
+	["plate_chest","plate_legs","plate_boots","","plate_gloves",""],["requited_chest","requited_legs","requited_boots","","plate_gloves","sun_tabard"],
+	["flax","skirt_long_madder","hide","","",""],["fine_shirt_madder","skirt_short_woad","hide","","","tide"]]
+var dressed := false
 
 func _initialize():
 	for arg in OS.get_cmdline_user_args():
@@ -22,6 +30,7 @@ func _initialize():
 			DirAccess.make_dir_recursive_absolute(out)
 		elif arg.begins_with("many="):
 			counts = Array(arg.trim_prefix("many=").split(",")).map(func(n): return int(n))
+	dressed = "dressed" in OS.get_cmdline_user_args()
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 5
 	for i in 24:
@@ -32,6 +41,13 @@ func _initialize():
 # As album.gd gives it (protocol.gd get_row).
 func row_of(i: int,at: Vector2,facing: Vector2) -> Array:
 	var healer := i%3==0
+	if dressed:
+		var body: String = faces[i%faces.size()][0]
+		var on: Array = CLOTHES[(i+i/8)%CLOTHES.size()]
+		var fits := func(id: String) -> String: return "" if id and Wardrobe.barred(id,body) else id
+		return [at,Vector2.ZERO,facing,100,100,0,Vector2.RIGHT,0,false,on[5],fits.call(on[3]),0,-1,false,100.0,
+			"Healer" if healer else "Fighter",healer,100.0,false,0,0.0,fits.call(on[0]),fits.call(on[1]) if fits.call(on[1]) else "slate",fits.call(on[2]),false,body,0,"","",
+			false,-1.0,0,[],0,faces[i%faces.size()][1],false,[],0,0,false,1.0,true,i%4==0,fits.call(on[4])]
 	return [at,Vector2.ZERO,facing,100,100,0,Vector2.RIGHT,0,false,["fern","ember","dusk","tide"][i%4],"",0,-1,false,100.0,
 		"Healer" if healer else "Fighter",healer,100.0,false,0,0.0,"","","",false,faces[i%faces.size()][0],0,"","",
 		false,-1.0,0,[],false,faces[i%faces.size()][1],false,[],0,0,false]

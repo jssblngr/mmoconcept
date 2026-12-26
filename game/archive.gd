@@ -4,7 +4,8 @@ const Training = preload("res://training.gd")
 const Coal = preload("res://coal.gd")
 
 # The newest record this game writes and reads. Anything later is left alone.
-const NEWEST := 27
+# 30, and not 28: clothes and armour were made beside main, which numbers its own up to here. 28 and 29 were never written.
+const NEWEST := 30
 
 func valid_ledger(d) -> bool:
 	if not d.get("materials") is Dictionary or d.materials.size()>Training.SLOTS or not count(d.get("reserve")):
@@ -68,7 +69,7 @@ func valid(d,items,subjects) -> bool:
 	if not d is Dictionary or not d.get("bag") is Dictionary or not d.get("worn") is Dictionary:
 		return false
 	var slots := ["Mantle","Head"]
-	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0]:
+	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,30.0]:
 		slots.append_array(["Shirt","Pants","Boots"])
 		if not d.get("hood") is bool or (d.hood and not d.worn.get("Mantle")):
 			return false
@@ -82,6 +83,9 @@ func valid(d,items,subjects) -> bool:
 		# And a place at the neck, from version 22.
 		if d.version>=22:
 			slots.append("Neck")
+		# And gloves, from version 30.
+		if d.version>=30:
+			slots.append("Gloves")
 	if d.has("body") and not d.body is String:
 		return false
 	# Still aboard ship, what they carry, and who a hooded one is (0.58). Missing
@@ -99,6 +103,9 @@ func valid(d,items,subjects) -> bool:
 	# What they look like (0.60). Missing means as painted, and a number that
 	# means nothing to them is left out (guise.gd tidy).
 	if d.has("guise") and not d.guise is Array:
+		return false
+	# Whether their clothes show (0.66). Missing means their people's own outfit.
+	if d.has("geared") and not d.geared is bool:
 		return false
 	# The larger bag (0.47). Missing means the one everyone starts with. How
 	# full it is never makes a save invalid.
@@ -130,7 +137,7 @@ func valid(d,items,subjects) -> bool:
 			return false
 	if not d.has("version"):
 		return d.size()==3 and d.practice<=10000
-	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
+	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,30.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
 		return false
 	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or (d.version<6 and d.lessons.size()!=2):
 		return false

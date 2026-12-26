@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/characters/fen-neko-female.png",
+   "sha256": "dc9ec1458bae3e46ecff79c17baedbceb9c5afae737f2f722544bbb4c8533c88"
+  }
+ ],
+ "prompt": "Redraw the cat woman in the reference picture as a modelling and texture reference sheet for a 3D game character. Three full-body views of her side by side, evenly spaced, on one plain flat mid-grey background: exact FRONT on the left, exact right-facing SIDE PROFILE in the middle, exact BACK on the right. All three at the same scale, with the feet on one line and the top of the head on one line. Level camera, orthographic, no perspective.\n\nThe same cat woman as in the reference, with the same face, but wearing nothing of that outfit: no cloak, no clothes, no belt, no jewellery and no boots, only plain off-white linen shorts reaching mid thigh, and a plain off-white linen band wrapped flat round the chest, and bare feet. The body: the same tall, slim cat-like body covered in short fur with the same colours and markings, pale chest and belly, furred hands, furred cat feet with digits and pads, and the same long tail. The same height and proportions as in the reference. Her ears and head are as in the reference, so that the whole neck, nape and shoulders are clearly seen from every side.\n\nPose: standing straight and relaxed, head level, looking straight ahead. In front and back view the arms hang straight down, held a little away from the body, with clear background between the arms and the body and between the legs. In the side view the arm hangs straight down along the middle of the body, so that the outline of chest, belly, back, neck and nape is fully visible.\n\nLight: completely flat and even from all sides, like a texture scan. No cast shadows, no dark side, no highlights, no shine, no shadow on the ground. The form is shown only by soft, slight changes of skin colour.\n\nPainted fantasy illustration style as in the reference. No text, no labels, no lines, no extra figures.",
+ "sha256": "fc2f4d47796adcc0c53d1be8020d4c653445706f2a734a633db975f152839b06",
+ "tokens": {
+  "input": 1526,
+  "output": 1680,
+  "thought": 859
+ }
+}

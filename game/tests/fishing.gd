@@ -452,7 +452,7 @@ func kept():
 	back.bind(Encounter.new(Motion.new(),false))
 	check(back.restore(path) and back.craft(Angling.CRAFT)==1234 and Angling.rod(back)=="ash_rod","and read again")
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-	check(d.version==27.0,"archive 27")
+	check(d.version==float(preload("res://archive.gd").NEWEST),"the newest archive")
 	for spoilt in [null,5,"x",{"fishing":-4},{"fishing":"many"},{"fishing":[1]},{"fishing":1e99}]:
 		var bad := d.duplicate(true)
 		bad.crafts = spoilt
@@ -463,6 +463,7 @@ func kept():
 	# Somebody saved by 0.83.
 	d.erase("crafts")
 	d.version = 26
+	d.worn.erase("Gloves")        # which nobody had a place for before 30
 	d.visits = [Fishing.ROD]
 	FileAccess.open(path,FileAccess.WRITE).store_string(JSON.stringify(d))
 	var older := Wardrobe.new()

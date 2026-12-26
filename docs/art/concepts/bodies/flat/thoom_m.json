@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/characters/thoom-male.png",
+   "sha256": "e0d08763d29270c382255b1e2b4eb0d2f0f42dc9c2e35ffdc6942ccc7031bae4"
+  }
+ ],
+ "prompt": "Redraw the frog man in the reference picture as a modelling and texture reference sheet for a 3D game character. Three full-body views of him side by side, evenly spaced, on one plain flat mid-grey background: exact FRONT on the left, exact right-facing SIDE PROFILE in the middle, exact BACK on the right. All three at the same scale, with the feet on one line and the top of the head on one line. Level camera, orthographic, no perspective.\n\nThe same frog man as in the reference, with the same face, but wearing nothing of that outfit: no cloak, no clothes, no belt, no jewellery and no boots, only plain off-white linen shorts with a waistband and seams, reaching mid thigh, and bare feet. The body: the same squat, broad frog body, smooth wet skin with the same colours and markings, wide throat, pale belly, webbed hands and long webbed feet; no tail. The same height and proportions as in the reference. He has no hair, so that the whole neck, nape and shoulders are clearly seen from every side.\n\nPose: standing straight and relaxed, head level, looking straight ahead. In front and back view the arms hang straight down, held a little away from the body, with clear background between the arms and the body and between the legs. In the side view the arm hangs straight down along the middle of the body, so that the outline of chest, belly, back, neck and nape is fully visible.\n\nLight: completely flat and even from all sides, like a texture scan. No cast shadows, no dark side, no highlights, no shine, no shadow on the ground. The form is shown only by soft, slight changes of skin colour.\n\nPainted fantasy illustration style as in the reference. No text, no labels, no lines, no extra figures.",
+ "sha256": "d5c22be065ae9cf5f5ab6f9121975883bc704d11bca21971718f6c4be55b185b",
+ "tokens": {
+  "input": 1505,
+  "output": 1680,
+  "thought": 2559
+ }
+}

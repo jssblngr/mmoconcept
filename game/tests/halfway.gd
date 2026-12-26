@@ -334,7 +334,7 @@ func keeping():
 	var g = w.people.Mara
 	be(g,"Fighter",{"Force":30,"Tending":30},true)
 	var kept: Dictionary = g.book.record()
-	check(kept.version==27 and g.book.save() and g.book.archive.read(g.book.file,Book.ITEMS,Book.LESSONS).version==27.0,"it is saved")
+	check(kept.version==preload("res://archive.gd").NEWEST and g.book.save() and g.book.archive.read(g.book.file,Book.ITEMS,Book.LESSONS).version==float(preload("res://archive.gd").NEWEST),"it is saved")
 	var again := reread(kept)
 	check(again.has_ember() and again.stone and again.level("Tending")==30 and near(again.ember(),g.book.ember(),1e-6),"and comes back as bright")
 	kept.dark = true
@@ -343,6 +343,7 @@ func keeping():
 	var on_disk: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(g.book.file))
 	var old := on_disk.duplicate(true)
 	old.version = 23.0
+	old.worn.erase("Gloves")      # which nobody had a place for before 30
 	old.stone = false
 	check(g.book.archive.valid(old,Book.ITEMS,Book.LESSONS),"a save from before opens")
 	check(not reread(old).has_ember(),"and no Fighter had an ember then")
@@ -354,6 +355,7 @@ func keeping():
 	be(g,"Healer",{"Kindling":30,"Mending":30})
 	var healer: Dictionary = g.book.record()
 	healer.version = 23
+	healer.worn.erase("Gloves")
 	var same := reread(healer)
 	check(same.profession=="Healer" and same.stone and same.ember()==1 and same.fight.player.spirit_rate==g.fight.player.spirit_rate,"a Healer from before is as they were")
 	var walked := reread(healer.merged({"profession":"Traveller","stone":false,"visits":["care",Coal.LIT]},true))

@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "ref_elf_f.jpg",
+   "sha256": "91b1b66a1dea687e75265cef458fa0fc5a62dc0ea69011780ad9e9d3ec383d07"
+  }
+ ],
+ "prompt": "Redraw the woman in the reference picture as a modelling and texture reference sheet for a 3D game character. Three full-body views of her side by side, evenly spaced, on one plain flat mid-grey background: exact FRONT on the left, exact right-facing SIDE PROFILE in the middle, exact BACK on the right. All three at the same scale, with the feet on one line and the top of the head on one line. Level camera, orthographic, no perspective.\n\nThe same woman: the same height, lean build and proportions, the same tall slender neck, sloping shoulders and collarbones, the same skin tone, pointed ears and silver hair, and the same plain off-white linen shorts reaching mid thigh, and the same plain off-white linen band wrapped flat round the chest. Her hair is tied up in a small knot on top of the head, so that the whole neck, nape and shoulders are bare and clearly seen from every side.\n\nPose: standing straight and relaxed, head level, looking straight ahead. In front and back view the arms hang straight down, held a little away from the body, with clear background between the arms and the body and between the legs. In the side view the arm hangs straight down along the middle of the body, so that the outline of chest, belly, back, neck and nape is fully visible.\n\nLight: completely flat and even from all sides, like a texture scan. No cast shadows, no dark side, no highlights, no shine, no shadow on the ground. The form is shown only by soft, slight changes of skin colour.\n\nPainted fantasy illustration style as in the reference. No text, no labels, no lines, no extra figures.",
+ "sha256": "065cc2abbeb92c6114bdba9c0d916607495d95b6a849be09115231f36b0e471c",
+ "tokens": {
+  "input": 1474,
+  "output": 1680,
+  "thought": 1535
+ }
+}

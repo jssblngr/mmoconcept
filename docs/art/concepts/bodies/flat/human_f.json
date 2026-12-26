@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/characters/human-female.png",
+   "sha256": "6ae744619167cb8e0a1098b97e1fa405b03be6031b7eb250b4bef475c742beff"
+  }
+ ],
+ "prompt": "Redraw the woman in the reference picture as a modelling and texture reference sheet for a 3D game character. Three full-body views of her side by side, evenly spaced, on one plain flat mid-grey background: exact FRONT on the left, exact right-facing SIDE PROFILE in the middle, exact BACK on the right. All three at the same scale, with the feet on one line and the top of the head on one line. Level camera, orthographic, no perspective.\n\nThe same woman as in the reference, with the same face, but wearing nothing of that outfit: no cloak, no clothes, no belt, no jewellery and no boots, only plain off-white linen shorts reaching mid thigh, and a plain off-white linen band wrapped flat round the chest, and bare feet. The body: ordinary, healthy, medium build of a traveller, a normal neck of ordinary length, natural shoulders, the same skin tone and dark curly hair. The same height and proportions as in the reference. Her hair is tied up on top of the head, so that the whole neck, nape and shoulders are clearly seen from every side.\n\nPose: standing straight and relaxed, head level, looking straight ahead. In front and back view the arms hang straight down, held a little away from the body, with clear background between the arms and the body and between the legs. In the side view the arm hangs straight down along the middle of the body, so that the outline of chest, belly, back, neck and nape is fully visible.\n\nLight: completely flat and even from all sides, like a texture scan. No cast shadows, no dark side, no highlights, no shine, no shadow on the ground. The form is shown only by soft, slight changes of skin colour.\n\nPainted fantasy illustration style as in the reference. No text, no labels, no lines, no extra figures.",
+ "sha256": "830751bdd39fb561906e7caff69cd6ba783aea62e1900489d7bc7298c5ac637c",
+ "tokens": {
+  "input": 1510,
+  "output": 1680,
+  "thought": 1351
+ }
+}

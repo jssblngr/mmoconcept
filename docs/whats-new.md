@@ -4,6 +4,23 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.86 · Your own clothes · 25 December 2026
+
+![Thirty others at the font, each in clothes of their own](art/clothing/crowd.jpg)
+
+- **What you wear is what everybody sees.** Shirt, trousers, boots and cloak each show, in their own colours. A button under your figure on the character page changes between them and your people’s painted outfit, and so does **Shift+G**.
+- **Everything comes off.** Double-click a piece, or drag it off you. There is a place for gloves, though nobody sells any yet.
+- **Your hands are free.** Press the number of your weapon to put it away. It comes out by itself when you strike. If you have two, the number still goes from one to the other.
+- **Newcomers come ashore in plain clothes.** Halflings and Frosk go barefoot, as they always have.
+- **There are better clothes than these in the world to come.** Nobody has made any yet.
+- **Friends stay in sight.** When your game stuttered, somebody beside you could be gone for a few seconds.
+- **Host and players update together.** Travelers are kept. Once 0.86 has saved a traveler, older versions can’t open them.
+
+## 0.85 · Small things on a hill · 25 December 2026
+
+- **Small things on a hill.** If you know which one, have a look.
+- **Host and players update together.** Travelers are untouched.
+
 ## 0.84 · The one that got away · 25 December 2026
 
 ![A pollock too strong for the line, the ash rod, and Tarn's answer](art/making/fishing_skill.jpg)

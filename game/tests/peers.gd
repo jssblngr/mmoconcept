@@ -149,7 +149,7 @@ func run():
 	await until(func():return spoken().any(func(line):return line.begins_with(net.who)),"local echo")
 	print("Speech round trip us ",Time.get_ticks_usec()-sent)
 	net.send("wear","hide","off")
-	await until(func():return spoken().size()==2 and net.others[buddy].clothing==["","","flax","slate","",false],"speech and equipment")
+	await until(func():return spoken().size()==2 and net.others[buddy].clothing==["","","flax","slate","",false,false,""],"speech and equipment")
 	# F7 online: a request the server answers; the choice is kept and shown.
 	if lead:
 		var f7 := InputEventKey.new()
@@ -217,7 +217,7 @@ func run():
 		coast.respond("aid")
 		await until(func():return coast.fight.player.health>=100,"care")
 	else:
-		await until(func():return net.others.has(buddy) and net.others[buddy].clothing==["fern","","flax","slate","",true],"other mantle")
+		await until(func():return net.others.has(buddy) and net.others[buddy].clothing==["fern","","flax","slate","",true,false,""],"other mantle")
 		await until(func():return seen("distant"),"outside earshot")
 		net.send("say","","Out of earshot")
 		await until(func():return spoken().size()==3,"speaker echo")

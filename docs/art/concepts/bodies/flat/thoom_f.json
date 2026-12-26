@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-25",
+ "by": "Google Nano Banana, through the Gemini API",
+ "model": "gemini-nano-banana-3",
+ "aspect_ratio": "3:2",
+ "image_size": "2K",
+ "references": [
+  {
+   "file": "docs/art/concepts/characters/thoom-female.png",
+   "sha256": "55a212f56329d74381360f140b2fc2db0ee120e2f588ade5064ab2e7e26e72c8"
+  }
+ ],
+ "prompt": "Redraw the frog woman in the reference picture as a modelling and texture reference sheet for a 3D game character. Three full-body views of her side by side, evenly spaced, on one plain flat mid-grey background: exact FRONT on the left, exact right-facing SIDE PROFILE in the middle, exact BACK on the right. All three at the same scale, with the feet on one line and the top of the head on one line. Level camera, orthographic, no perspective.\n\nThe same frog woman as in the reference, with the same face, but wearing nothing of that outfit: no cloak, no clothes, no belt, no jewellery and no boots, only plain off-white linen shorts reaching mid thigh, and a plain off-white linen band wrapped flat round the chest, and bare feet. The body: the same slender frog body, smooth skin with the same colours and markings, pale throat and belly, webbed hands and long webbed feet; no tail. The same height and proportions as in the reference. She has no hair, so that the whole neck, nape and shoulders are clearly seen from every side.\n\nPose: standing straight and relaxed, head level, looking straight ahead. In front and back view the arms hang straight down, held a little away from the body, with clear background between the arms and the body and between the legs. In the side view the arm hangs straight down along the middle of the body, so that the outline of chest, belly, back, neck and nape is fully visible.\n\nLight: completely flat and even from all sides, like a texture scan. No cast shadows, no dark side, no highlights, no shine, no shadow on the ground. The form is shown only by soft, slight changes of skin colour.\n\nPainted fantasy illustration style as in the reference. No text, no labels, no lines, no extra figures.",
+ "sha256": "c23bc0e7a9982820b04b10efe1c9a67bd10efaaec4188b21f4d4a2f5376ec531",
+ "tokens": {
+  "input": 1509,
+  "output": 1680,
+  "thought": 1467
+ }
+}

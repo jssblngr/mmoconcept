@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 75
+const PROTOCOL := 77
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -84,7 +84,10 @@ static func pem(cert: X509Certificate) -> String:
 # Item and profession tables for packed rows. Append only.
 const BODIES: Array = preload("res://wardrobe.gd").BODIES
 const Guise = preload("res://guise.gd")
-const STRINGS := ["","flax","white","rust","slate","oat","hide","surf","ember","fern","dusk","tide","crown","npc","Traveller","Fighter","Healer","torch"]
+# Whatever else can be worn for all to see comes after these, in the order of data/items.json.
+static var STRINGS: Array = CODES+Wearables.ITEMS.keys().filter(func(id): return Wearables.SEEN.has(Wearables.ITEMS[id].slot) and id not in CODES)
+const Wearables = preload("res://wardrobe.gd")
+const CODES := ["","flax","white","rust","slate","oat","hide","surf","ember","fern","dusk","tide","crown","npc","Traveller","Fighter","Healer","torch"]
 
 # While the right button or Space is held (archery.gd) the heading is where the
 # cursor is, and pull how far off, 0 to 1. let_go counts the times the string
@@ -525,12 +528,16 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	var giving: int = row[37] if row.size()>38 else 0
 	for k in [9,10,15,21,22,23]:
 		s.put_u8(token(row[k])|(128 if k==15 and row.size()>35 and row[35] or k==9 and moonlit or k==10 and giving>0 or k==21 and giving>1 or k==22 and row.size()>39 and row[39] or k==23 and low else 0))
+	# Their gloves, and in the highest bit that what hangs at their hip is away.
+	s.put_u8(token(row[43] if row.size()>43 else "")|(128 if row.size()>42 and row[42] else 0))
 	s.put_u32(row[11])
 	# The creature this traveller is engaged with, by id; 0 for none.
 	s.put_u32(roster[row[12]].id if row[12]>=0 and row[12]<roster.size() else 0)
 	# A traveller in colours of their own (0.60) has ten numbers after the row.
 	var guised: bool = row.size()>34 and row[34]!=Guise.PLAIN
-	s.put_u8(maxi(0,BODIES.find(row[25]))|(128 if guised else 0))
+	# The bit below that one says that they show the clothes they wear, and not
+	# their people's outfit.
+	s.put_u8(maxi(0,BODIES.find(row[25]))|(64 if row.size()>41 and row[41] else 0)|(128 if guised else 0))
 	s.put_8(row[26])
 	s.put_u8(token(row[27])|(arm>>1&1)<<7)
 	s.put_u8(token(row[28])|(arm>>2&1)<<7)
@@ -557,7 +564,7 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(41)
+	row.resize(44)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -593,11 +600,16 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 			low = n&128!=0
 		n &= 127
 		row[k] = STRINGS[n] if n<STRINGS.size() else ""
+	var gloves := s.get_u8()
+	row[42] = gloves&128!=0
+	gloves &= 127
+	row[43] = STRINGS[gloves] if gloves<STRINGS.size() else ""
 	row[11] = s.get_u32()
 	row[12] = places.get(s.get_u32(),-1)
 	var body := s.get_u8()
 	var guised := body&128!=0
-	body &= 127
+	row[41] = body&64!=0
+	body &= 63
 	row[25] = BODIES[body] if body<BODIES.size() else BODIES[0]
 	row[26] = s.get_8()
 	for k in [27,28]:

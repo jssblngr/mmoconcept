@@ -1,5 +1,6 @@
-// What a painted figure's colours are made of. painted_guise.gdshader is a traveller,
-// painted_garb.gdshader a resident, whose cloth has colours of its own too.
+// What a painted figure's colours are made of. painted_guise.gdshader is a traveller in the
+// painted outfit, painted_gear.gdshader and painted_under.gdshader one in clothes of their own
+// and without, painted_garb.gdshader a resident, whose cloth has colours of its own too.
 uniform sampler2D picture : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D relief : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D look : filter_linear_mipmap, repeat_enable, hint_default_black;
@@ -54,15 +55,7 @@ uniform sampler2D scars : filter_linear_mipmap, repeat_enable, hint_default_blac
 uniform sampler2D wear : filter_linear_mipmap, repeat_enable, hint_default_black;
 #endif
 
-float lightness(vec3 c) {
-	return dot(c,vec3(.299,.587,.114));
-}
-
-// All of this is done in the picture's own space, where its light was mixed.
-// The Compatibility renderer works there throughout. Any other would not.
-vec3 seen(vec3 c,bool same) {
-	return same ? c : pow(max(c,vec3(0.0)),vec3(1.0/2.2));
-}
+#include "res://art/painted_dye.gdshaderinc"
 
 // A colour under the painted light. Pale hair and skin show less of the shadow
 // than dark does, so a dark head can go white without looking like marble.
@@ -91,10 +84,10 @@ vec3 worsted(vec3 colour,vec3 now,float light,vec3 was) {
 }
 #endif
 
-void fragment() {
-	vec3 raw = texture(picture,UV).rgb;
-	vec4 part = texture(look,UV);
-	vec3 was = seen(raw,OUTPUT_IS_SRGB);
+// The picture's colour here with everything they chose laid on, in the picture's own space.
+vec3 guised(vec3 raw,vec2 at,bool same) {
+	vec4 part = texture(look,at);
+	vec3 was = seen(raw,same);
 	float light = lightness(was);
 	vec3 now = was;
 	if (own_skin) {
@@ -108,10 +101,10 @@ void fragment() {
 			float grain;
 			if (kind==1) {
 				grain = part.a*2.0;
-				tone = patterned ? texture(pattern,UV).r : .5*smoothstep(.62,.88,light/max(part.a*2.0*tones.x,.02));
+				tone = patterned ? texture(pattern,at).r : .5*smoothstep(.62,.88,light/max(part.a*2.0*tones.x,.02));
 			} else {
 				grain = 1.0+(part.a-.5)*1.25;
-				tone = patterned ? texture(pattern,UV).r :
+				tone = patterned ? texture(pattern,at).r :
 					(light<tones.y ? .5*smoothstep(tones.x,tones.y,light) : .5+.5*smoothstep(mix(tones.y,tones.z,.25),tones.z,light));
 			}
 			vec3 coat = tone<.5 ? mix(mark,skin,tone*2.0) : mix(skin,pale,tone*2.0-1.0);
@@ -139,13 +132,13 @@ void fragment() {
 		now = mix(now,eyes*min(pow(light/max(lightness(eyes_was),.02),.9),1.45)*(kind==1 ? 1.0 : .82),part.b);
 	}
 #ifdef GARB
-	vec4 worn = texture(cloth,UV);
+	vec4 worn = texture(cloth,at);
 	now = mix(now,worsted(outer,was,light,outer_was),worn.r*dyed.x);
 	now = mix(now,worsted(under,was,light,under_was),worn.g*dyed.y);
 	now = mix(now,worsted(third,was,light,third_was),worn.b*dyed.z);
-	vec2 healed = texture(scars,UV).rg;
+	vec2 healed = texture(scars,at).rg;
 	now = mix(now*(1.0-.42*healed.g),now*1.25+vec3(.17,.10,.085),healed.r*.85);
-	vec3 use = texture(wear,UV).rgb;
+	vec3 use = texture(wear,at).rgb;
 	now *= mix(vec3(1.0),vec3(.50,.43,.35),use.r);
 	// Mended with what was left over: the breeches' cloth on a cloak, the cloak's on all else.
 	vec3 below = worn.r>.5 ? outer_was : (worn.g>.5 ? under_was : third_was);
@@ -154,9 +147,5 @@ void fragment() {
 	now = mix(now,patched*.45+vec3(.26,.21,.14),use.b*.8);
 	now = mix(now,stain.rgb*(.35+.65*light/lightness(skin_was)),worn.a*stain.a);
 #endif
-	now = clamp(now,0.0,1.0);
-	ALBEDO = OUTPUT_IS_SRGB ? now : pow(now,vec3(2.2));
-	NORMAL_MAP = texture(relief,UV).rgb;
-	ROUGHNESS = .85;
-	SPECULAR = sheen;
+	return clamp(now,0.0,1.0);
 }
