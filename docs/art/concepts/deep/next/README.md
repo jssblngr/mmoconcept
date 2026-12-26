@@ -2,7 +2,7 @@
 
 **The six pictures of the Veil are painted:** by the creator with ChatGPT, on 25 December 2026. [See them](https://github.com/jssblngr/mmoconcept/blob/claude/lore/docs/art/lore/veil/README.md) on the branch `claude/lore`, with [their prompts](https://github.com/jssblngr/mmoconcept/blob/claude/lore/docs/art/lore/veil-prompts.md).
 
-**Still wanted: the Hollow, third try.** [Prompt for ChatGPT](hollow-third-try.txt), with the second try (`hollow.jpg` on that page) attached.
+**The Hollow is done:** [the third try](../hollow-chosen.jpg), painted by the creator with ChatGPT from [this prompt](hollow-third-try.txt) and changes of their own. Nothing is waiting to be painted now.
 
 The five briefs below are the older versions for Nano Banana. **None of them was painted,** because the Google credit was used up.
 

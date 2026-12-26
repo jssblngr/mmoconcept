@@ -2,7 +2,7 @@
 
 **Spoilers. For design only.** Concept pictures of the hidden threat that the soldiers at Fort Rostock are fighting, of its leader, and of the land it comes from. Nothing here is in the game.
 
-**Chosen by the creator, 25 December 2026:** the Veil is the great enemy and controls all the others. Players meet the Grafted first, then the Hollow, then the Veil. **[The Veil: the story and how it could play](the-veil.md)** · [pictures still to be painted](next/README.md)
+**Chosen by the creator, 25 December 2026:** the Veil is the great enemy and controls all the others. Players meet the Grafted first, then the Hollow, then the Veil. The Hollow has a **[new look](hollow-chosen.jpg)**, painted by the creator with ChatGPT; the one further down is the old one. **[The Veil: the story and how it could play](the-veil.md)** · [pictures still to be painted](next/README.md)
 
 ![Six creatures side by side, each alone and as a crowd from the play camera](contact-sheet.jpg)
 

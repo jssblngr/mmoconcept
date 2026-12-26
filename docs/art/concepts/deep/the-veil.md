@@ -9,7 +9,7 @@
 | | What it does | What players can work out |
 | --- | --- | --- |
 | **The Grafted** | They fetch | The furrows in the needles all lead east |
-| **The Hollow** | A dead tree a body has been put into. The face pressing from inside is somebody's | There's a breastplate in the wood, with a sun on it |
+| **The Hollow** | [A dead tree a body has been put into](hollow-chosen.jpg). The face in the chest is somebody's | There's a breastplate in the wood, with a sun on it |
 | **The Veil** | What is left when nothing of the body remains but the threads | The helmet hangs a little too low for the head |
 | **The core** | Where all threads lead | It has been trying to make one whole person, and can't |
 
@@ -33,7 +33,7 @@ One alone is as big as a dog. If they kill most knights, a traveller alone at th
 ## Watch out for
 
 - **Breath as the sign of a true friend** is a lovely idea, and is too small to see from the play camera: in the picture of the confusion it can hardly be found at that distance. Try it early. The spare sign: the false one throws no shadow in the torchlight.
-- **The Hollow** has lost its film-tree head, and the face in the chest works. It is still a box on strings. [Third try](next/README.md)
+- **The Hollow** has its look now: ["I kinda love the last one actually"](hollow-chosen.jpg), the creator, 26 December. Whoever is inside holds the bark open with both hands. Two small things for the model: the sun should sit on a breastplate and not look like a little shield, and the face should have bark grown over its edges, so that it doesn't read as a mask.
 - **The Veil** is see-through and costly to draw in crowds. A few at a time.
 - **There is no room yet.** Grey rock starts about 100 m east of the fort. [The layout](README.md#layout)
 - **Too much at once.** Smallest first step: a few Grafted at night at the forest's edge, and one torch.
