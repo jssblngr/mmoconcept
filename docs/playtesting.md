@@ -2934,3 +2934,5 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **The two clues.** Breath can be seen in moonlight and torchlight, softly. The missing shadow is plain on a dark night and faint under a full moon, and on Low and Medium a torch throws no shadows at all (`display.gd`), so there it can't be the only clue.
 
 **Not judged:** whether it frightens or sickens, frames on the Mac, and the footsteps from the wrong side, which nobody has heard.
+
+**Joined with 0.86.0, 26 December.** The tree was remade nearer to the chosen picture: it leans, its top is torn higher on one side, and it has one long arm and one stump. 0 failures again in all thirteen runs named above. The film and the costs are from before this.

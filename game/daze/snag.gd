@@ -1,8 +1,8 @@
 extends Node3D
 
 # Development, solo only (daze.gd): a dead spruce that walks. A narrow, crooked,
-# broken trunk with a ragged top, two dead branches held like arms, and two roots
-# to walk on. No head. Made in code, once, and only to look at.
+# broken trunk that leans, with a top torn higher on one side, one long branch for an
+# arm and the stump of another, and two roots to walk on. No head. Made in code, once, and only to look at.
 
 const Daylight = preload("res://daylight.gd")
 const STRIDE := 1.25          # metres to a pair of steps
@@ -20,7 +20,7 @@ var speed := 0.0
 
 func _init(seed_:=0):
 	if not _made:
-		_made = {"trunk":wood(0),"arm":wood(1),"leg":wood(2)}
+		_made = {"trunk":wood(0),"arm":wood(1),"stump":wood(3),"leg":wood(2)}
 	time = seed_*1.7
 	add_child(trunk)
 	trunk.position.y = .62
@@ -28,8 +28,8 @@ func _init(seed_:=0):
 	for side in [-1.0,1.0]:
 		var arm := Node3D.new()
 		trunk.add_child(arm)
-		arm.position = Vector3(.13*side,.74+.09*side,0)
-		piece(arm,"arm").scale = Vector3(side,1.0+.12*side,1)
+		arm.position = Vector3(.13*side,.98-.10*side,0)
+		piece(arm,"arm" if side<0 else "stump").scale.x = side
 		arms.append(arm)
 		var leg := Node3D.new()
 		add_child(leg)
@@ -61,12 +61,12 @@ func pose(travel: Vector2,dt: float,facing: Vector2):
 	var step := sin(phase*TAU)
 	var hurt := exp(-struck*3.2)*sin(minf(struck*14.0,PI))
 	# It rocks from root to root, and creaks a little when it stands.
-	trunk.rotation = Vector3(-.10*walking+.03*sin(time*.9)+.55*hurt,.10*step*walking,.09*cos(phase*TAU)*walking+.03*sin(time*.63))
+	trunk.rotation = Vector3(-.10*walking+.03*sin(time*.9)+.55*hurt,.10*step*walking,.12+.09*cos(phase*TAU)*walking+.03*sin(time*.63))
 	trunk.position.y = .62+.035*absf(step)*walking
 	for i in 2:
 		var side := -1.0 if i==0 else 1.0
 		legs[i].rotation = Vector3(.62*step*side*walking,0,0)
-		arms[i].rotation = Vector3(.30+.24*sin(phase*TAU+PI*i)*walking+.05*sin(time*1.1+i)+.6*hurt,0,.05*sin(time*.8+i*2))
+		arms[i].rotation = Vector3(.10+.24*sin(phase*TAU+PI*i)*walking+.05*sin(time*1.1+i)+.6*hurt,0,.05*sin(time*.8+i*2))
 
 # ---------------------------------------------------------------- the wood
 
@@ -86,7 +86,7 @@ static func limb(st: SurfaceTool,line: Array,sides: int,dice: RandomNumberGenera
 			var p: Vector3 = at+(out*cos(a)+up*sin(a))*line[i][1]*ridge
 			var torn := 0.0
 			if broken and i==line.size()-1:
-				p += way*[.42,.04,.24,.0,.60,.10,.02,.34,.06][k%9]
+				p += way*([.16,.02,.10,.0,.20,.04,.01,.13,.03][k%9]+.27*pow(maxf(0.0,-p.x/.13),1.4))
 				torn = 1.0
 			ring.append([p,Color(torn,clampf((1.0-ridge)*1.6,0,1),0)])
 		rings.append(ring)
@@ -111,16 +111,20 @@ static func wood(which: int) -> ArrayMesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	match which:
 		0:
-			limb(st,[[Vector3(0,-.08,0),.135],[Vector3(.03,.14,.01),.105],[Vector3(-.06,.42,.05),.10],[Vector3(-.03,.70,-.01),.135],[Vector3(.07,.94,-.07),.105],[Vector3(.05,1.18,-.04),.095],[Vector3(-.01,1.36,0),.10]],9,dice,true)
+			limb(st,[[Vector3(0,-.08,0),.135],[Vector3(.03,.14,.01),.10],[Vector3(-.05,.40,.05),.115],[Vector3(-.02,.66,.0),.155],[Vector3(.05,.92,-.05),.165],[Vector3(.03,1.14,-.04),.145],[Vector3(-.01,1.30,0),.12]],9,dice,true)
 			# Stubs of old branches.
 			for stub in [[Vector3(.10,.30,.02),Vector3(.30,.40,.05)],[Vector3(-.10,.52,.06),Vector3(-.25,.68,.16)],[Vector3(.02,.98,.05),Vector3(.12,1.12,.24)],[Vector3(-.05,.10,.10),Vector3(-.13,.17,.27)]]:
 				limb(st,[[stub[0],.035],[stub[0].lerp(stub[1],.6)+Vector3(0,-.02,0),.022],[stub[1],.006]],5,dice)
 		1:
-			# Ahead and a little out, bent at an elbow, and thin fingers of twig.
-			limb(st,[[Vector3(-.03,0,0),.062],[Vector3(.17,-.10,-.02),.050],[Vector3(.29,-.36,-.07),.042],[Vector3(.27,-.52,-.27),.032],[Vector3(.24,-.56,-.46),.022]],6,dice)
-			for tip in [Vector3(.36,-.62,-.66),Vector3(.24,-.70,-.70),Vector3(.14,-.56,-.68),Vector3(.30,-.44,-.64)]:
-				limb(st,[[Vector3(.24,-.56,-.45),.016],[Vector3(.24,-.56,-.45).lerp(tip,.55)+Vector3(.02,.02,0),.011],[tip,.003]],4,dice)
-			limb(st,[[Vector3(.26,-.32,-.05),.022],[Vector3(.42,-.27,.05),.013],[Vector3(.50,-.14,.09),.003]],4,dice)
+			# Out, and then hanging almost to the ground, with twigs along it.
+			limb(st,[[Vector3(-.04,.02,0),.070],[Vector3(.16,.02,-.03),.052],[Vector3(.34,-.24,-.07),.040],[Vector3(.40,-.60,-.12),.032],[Vector3(.36,-.94,-.20),.024],[Vector3(.42,-1.20,-.30),.012]],6,dice)
+			for twig in [[Vector3(.25,-.11,-.05),Vector3(.44,.02,.02)],[Vector3(.36,-.36,-.09),Vector3(.24,-.56,-.20)],[Vector3(.40,-.58,-.12),Vector3(.58,-.72,-.10)],
+					[Vector3(.37,-.90,-.19),Vector3(.24,-1.16,-.32)],[Vector3(.37,-.94,-.20),Vector3(.52,-1.22,-.20)]]:
+				limb(st,[[twig[0],.018],[twig[0].lerp(twig[1],.55)+Vector3(.02,.02,0),.012],[twig[1],.003]],4,dice)
+		3:
+			limb(st,[[Vector3(-.04,-.02,0),.062],[Vector3(.14,.05,-.04),.050],[Vector3(.25,.07,-.07),.044]],6,dice)
+			for splinter in [Vector3(.36,.11,-.10),Vector3(.33,.03,-.05),Vector3(.32,.14,-.04)]:
+				limb(st,[[Vector3(.23,.07,-.06),.024],[splinter,.004]],4,dice)
 		2:
 			limb(st,[[Vector3(-.03,.04,0),.105],[Vector3(.05,-.20,-.05),.082],[Vector3(.045,-.44,.02),.062],[Vector3(.06,-.64,-.02),.055],[Vector3(.08,-.70,-.10),.036]],7,dice)
 			for tip in [Vector3(.02,-.715,-.33),Vector3(.21,-.715,-.27),Vector3(.15,-.71,.14),Vector3(-.07,-.71,.05)]:
