@@ -1,6 +1,22 @@
-# Thrice Owed · POC 0.86.0
+# Thrice Owed · POC 0.87.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.87 · Five faults, and a battle to measure · 26 December
+
+**Creator direction.** Of the [back-end review](review-0.84-scale.md): "Fix faults, then battles".
+
+**On `main` since 26 December, at the creator’s word:** "Merge to main". Built and tested on Linux, not tried on a Mac or on Windows. **Host and players update together.** Version `0.87.0`, protocol 78, saves and land as in 0.86. Nothing about play has changed.
+
+- **The five faults are fixed:** backups that stopped the world, a lock that ran out, every name sent to everybody, signing in again after a restart, and saves lost to a power cut. [Before and now](review-0.84-scale.md#what-breaks-first) · [How](technical-architecture.md#a-server-that-is-let-down)
+- **`sh tools/battle.sh` fights five big battles,** the same ones every time, and says what each costs the server. 200 people against 300 hounds run at a sixth of full speed on the test computer. [Results](playtesting.md#087--faults-and-battles)
+- **Next, if big battles are wanted:** the native code the review describes. The battle test says whether it helped, and whether the fight stayed the same.
+
+**Mac route, ten minutes.**
+1. Quit Godot, pull `main`, open the project once, let the import finish and quit. Then in Terminal, in the project folder: `sh tools/battle.sh`. It takes a minute or two by itself. Its five lines are the first numbers from a fast computer.
+2. Double-click **Host Kettlewick.command**, then **Join Kettlewick.command**. The address is `127.0.0.1`, and typing `invite` in the server's window gives you a code. Go into the world.
+3. Type `stop` in the server's window. Once it has closed, open **Host Kettlewick.command** again within three minutes.
+4. *To judge:* do you come back by yourself, where you stood? Is it clear meanwhile what is going on?
 
 ## 0.86 · Your own clothes · 25 December
 

@@ -2955,3 +2955,73 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **For whoever wants it sooner:** `prepare()` well before, `is_ready()`, `begin()`, and `drop()` to let go of what is held. Until then it holds the files of both figures. `tests/daze_start.gd` takes the times.
 
 **Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures before and after in the seven core suites, daze, system, wisp, leaks, `life.sh` and `shared.sh`.
+
+## 0.87 · Faults and battles
+
+**Change.** The five faults of the [back-end review](review-0.84-scale.md#what-breaks-first), and a battle that can be fought again and again. [How it works](technical-architecture.md#a-server-that-is-let-down). Play itself is as it was.
+
+### New tests
+
+| Run | What it does | Time |
+| --- | --- | ---: |
+| `tests/steady.gd` | A backup of one moment beside a busy world, damaged ZIPs, the lock while the world stands still and when somebody takes it, coming back after a restart, a save without the disk's word, asking the disk. `-- many=1000` times a backup of that many accounts | 15 s |
+| `sh tools/returning.sh` | The real client through a stop and a start, then through a `kill -9` and a start, then Esc | 1 min |
+| `sh tools/battle.sh` | Five battles, below. Not pass or fail | 1½ min here |
+
+`steady` writes to `user://`, so give it a place of its own: `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/steady.gd` from `game/`. `online.sh` now also brings 45 people back at once after a restart and makes a backup while they play.
+
+### Measured, before and now
+
+Linux, Godot 4.7.2 (editor build), 26 December 2026, a cloud computer with four 2.1 GHz Xeon cores. The same script on 0.84.1, and on 0.84.1 with this work. It joined 0.86 afterwards.
+
+| Accounts | A backup before, the world standing still | Now, beside the world |
+| ---: | ---: | ---: |
+| 250 | 1.13 s | 0.09 s |
+| 500 | 4.31 s | 0.19 s |
+| 1,000 | 16.6 s | 0.36 s |
+| 5,000 | not measured | 1.8 s |
+
+The world itself waits 0.17 ms. While a backup runs, handing over saves takes 1.4 ms a step where it is 1.0.
+
+| Online | One arrival told to everybody, before | Now |
+| ---: | ---: | ---: |
+| 100 | 4.6 ms | 0.16 ms |
+| 200 | 16.3 ms | 0.33 ms |
+| 500 | 98.6 ms | 0.94 ms |
+| 1,000 | 420 ms and 15.8 MB | 2.4 ms and 40 kB |
+
+- **A world that stood still for 38 s,** and an invitation asked for from another window meanwhile: 0.84.1 lost its lock and would have closed without saving. Now it keeps it, and the admin tool says that nothing was done.
+- **After a restart** a real client was back 13 s after the server went, and 25 s after it was killed. Nothing was typed.
+- **Power cuts,** simulated by copying a virtual ext4 disk in mid-play, 60 travellers: 0.84.1 lost all 60 at the first cut while they were new, twice out of twice, and none at the later ones. With a disk that is slower to write down (`noauto_da_alloc,commit=15`) it lost all 60 at each of four cuts. With this work none were lost in eight cuts, four of each kind, and its oldest save was 4.7 s old.
+
+### The five battles
+
+`sh tools/battle.sh` puts bots round one elder mossback, or among hounds, on open ground at Holt East, in the server's own code and without a network. Nobody drops out: whoever is nearly down gets strength, and a fallen hound is replaced. So it says what a battle costs, and nothing about who would win. A step may take 16.7 ms.
+
+| Battle | A step, on the cloud core | Of full speed | Fighting at any moment | Sent to each | Digest |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 100 people, one elder mossback | 8 ms | 100% | 14 | 15 kB/s | `0bb3b677` |
+| 200 people, one elder mossback | 17 ms | 95% | 14 | 23 kB/s | `ed2101b5` |
+| 100 people, 100 hounds | 25 to 28 ms | 57% | 44 | 52 kB/s | `18ad9fe9` |
+| 100 people, 300 hounds | 68 to 71 ms | 23% | 39 | 67 kB/s | `9e19d341` |
+| 200 people, 300 hounds | 91 to 93 ms | 18% | 53 | 71 kB/s | `5b1f2741` |
+
+Two runs each. "Of full speed" is on the computer as it was at that moment, a little slower than the usual cloud core. The last battle took 85 to 87 ms for the [review](review-0.84-scale.md#a-giant-or-an-invasion) with an earlier form of this test.
+
+- **On another computer** each line also says what the 2.1 GHz cloud core would have taken, so that lines from a Mac can be compared with this table.
+- **The last word of a line is a digest** of where everybody stood in the end and how they were. Two runs give the same one. A change that only makes the server faster must leave it as it was. If the rules change on purpose, it changes too.
+- **One of your own:** `sh tools/battle.sh many=150 foes=80 creature=wolf`. **Where the time goes:** `sh tools/battle.sh where many=100 foes=300`.
+
+**With 100 people and 300 hounds** 32 of 74 ms are `move_creature` in [encounter.gd](../game/encounter.gd), which keeps the hounds out of each other, and 6 are `contact`, their bites. That is where native code would begin.
+
+**Play is as it was.** The first and the third battle end on the same digests on 0.84.1, on 0.86.0 and here.
+
+### Checks
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures on 0.84.1 before, on 0.84.1 with this work, and again joined with 0.86.0: the seven core suites, accounts, sharing, `select -- client`, `chat -- client` and respawn, and `life.sh`, `shared.sh` and `online.sh`. Also 0 failures after: scribe, steady and `returning.sh`, and on the joined version wire, clothes and stall.
+
+**Once more on what went to `main`,** with the test of eyes that lie: 0 failures in all of these and in daze. `shared.sh` failed once, at "two travelers ready", just after the test computer had been restarted, and passed both times it was run again. Its server waits 17.5 s for two players, and a computer with nothing loaded yet can need longer.
+
+**Expectations changed on purpose.** Protocol 78 with two new messages, `S_CAME` and `S_SHARES`. A server that closes is no longer the end of a visit: the game waits for it. `online.sh` expects both.
+
+**Not tried:** a Mac, Windows, an exported server, a real power cut, and a real crowd all coming back at once.

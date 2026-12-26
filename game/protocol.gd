@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 77
+const PROTOCOL := 78
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -26,7 +26,8 @@ const S_HEAR := 103
 const S_CHARACTERS := 104
 const S_CLOSE := 105
 # {names, out, in, friends}: who is online, shares each way, and (0.47) the
-# account's own friends list, away or not. Never a place, Health or path.
+# account's own friends list, away or not. Never a place, Health or path. On coming
+# in and when asked. In between S_CAME and S_SHARES say what has changed.
 const S_ROSTER := 106
 const S_NOTICE := 107
 const S_ENTERED := 108
@@ -52,6 +53,10 @@ const S_SKY := 114
 # S_SNAPSHOT is left to whoever is a small light (wisp.gd).
 const S_PICTURE := 115
 const S_LOOKS := 116
+# [came, went]: names, everybody's in half a second (0.87).
+const S_CAME := 117
+# [out, in]: this traveller's own shares, whenever they change (0.87).
+const S_SHARES := 118
 
 const CH_RELIABLE := 0
 const CH_STEER := 1

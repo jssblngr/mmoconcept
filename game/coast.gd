@@ -680,6 +680,8 @@ func _unhandled_input(event):
 		voyage.input(event)
 		return
 	if net and not net.online:
+		if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:
+			net.give_up()
 		return
 	var typing: bool = net!=null and net.lobby.input.visible
 	var writing: LineEdit = talk.question if talk.typing() else net.roster.find if net and panel.typing() else null

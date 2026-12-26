@@ -4,6 +4,13 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.87 · Back where you stood · 26 December 2026
+
+- **If your host restarts the server, you come back by yourself.** The game goes on trying for three minutes, and there is no password to type. Press **Esc** if you don’t want to wait.
+- **The world no longer holds its breath** while the server makes a backup.
+- **If the power goes out at your host’s,** a traveler loses a few seconds at most, if the server runs on Linux.
+- **Host and players update together.** Travelers are as they were.
+
 ## 0.86 · Your own clothes · 25 December 2026
 
 ![Thirty others at the font, each in clothes of their own](art/clothing/crowd.jpg)

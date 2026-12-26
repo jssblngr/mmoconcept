@@ -6,6 +6,7 @@ extends RefCounted
 #   accounts/         one JSON file per account, keyed by lowercase name
 #   characters/       one archive per traveler, keyed by display name
 #   invites.json      outstanding invitation codes
+#   sessions.json     who may come straight back in, for half a day. Not in backups
 #   backups/          automatic ZIP snapshots, newest kept
 #   admin/inbox       commands from the admin tool while the server runs
 #   connect.cfg       public address and certificate for client packages
@@ -15,6 +16,7 @@ extends RefCounted
 
 const Archive = preload("res://archive.gd")
 const Wardrobe = preload("res://wardrobe.gd")
+const Bundle = preload("res://server/bundle.gd")
 const KDF := "pbkdf2-sha256"
 const DEFAULT_ITERATIONS := 600000
 const MIN_PASSWORD := 8
@@ -51,7 +53,16 @@ func lock_path() -> String:
 # The lock holds "pid unix-time". A running server refreshes the time every
 # few seconds, so a lock left by a crash goes stale on its own. Process
 # lookups are not portable (Godot only sees its own children).
+#
+# It does so on a thread of its own (hold). When the world's thread did, a world
+# that stood still for longer than this looked like one that had crashed: the
+# admin tool then changed its files, and the server gave up without saving.
 const LOCK_STALE := 20
+const LOCK_EVERY := 2000     # ms
+
+var lost := false            # somebody else has taken the world over
+var _holding := Thread.new()
+var _over := false
 
 func holder() -> int:
 	if not FileAccess.file_exists(lock_path()):
@@ -71,15 +82,38 @@ func acquire() -> bool:
 		return false
 	return refresh_lock()
 
+# Written over in place when it is ours already: whoever looks never finds it
+# empty, and a full disk has room for it.
 func refresh_lock() -> bool:
-	var file := FileAccess.open(lock_path(),FileAccess.WRITE)
+	var file := FileAccess.open(lock_path(),FileAccess.READ_WRITE if owns_lock() else FileAccess.WRITE)
 	if not file:
 		return false
 	file.store_string("%d %d" % [OS.get_process_id(),int(Time.get_unix_time_from_system())])
 	file.close()
 	return true
 
+# Keeps the lock fresh from now on, whatever the world is doing, until release().
+func hold():
+	lost = false
+	_over = false
+	_holding.start(_beat)
+
+func _beat():
+	var since := Time.get_ticks_msec()
+	while not _over:
+		OS.delay_msec(50)
+		if Time.get_ticks_msec()-since<LOCK_EVERY:
+			continue
+		since = Time.get_ticks_msec()
+		if not owns_lock():
+			lost = true
+			return
+		refresh_lock()
+
 func release():
+	if _holding.is_started():
+		_over = true
+		_holding.wait_to_finish()
 	if owns_lock():
 		DirAccess.remove_absolute(lock_path())
 
@@ -90,14 +124,13 @@ static func write_json(file_path: String,data) -> bool:
 	if not Archive.put_checked(base,JSON.stringify(data,"\t",true,true)):
 		return false
 	# Only a readable current file becomes the fallback copy.
+	var good := false
 	if FileAccess.file_exists(base):
 		var parser := JSON.new()
-		if parser.parse(FileAccess.get_file_as_string(base))==OK and parser.data is Dictionary:
-			if DirAccess.rename_absolute(base,base+".bak")!=OK:
-				return false
-		else:
+		good = parser.parse(FileAccess.get_file_as_string(base))==OK and parser.data is Dictionary
+		if not good:
 			DirAccess.remove_absolute(base)
-	return DirAccess.rename_absolute(base+".new",base)==OK
+	return Archive.take_place(base,good)
 
 static func read_json(file_path: String):
 	for suffix in [".new","",".bak"]:
@@ -127,6 +160,7 @@ func load_all() -> String:
 		owners[who] = owner if owner is String else ""
 	var saved = read_json(path("invites.json"))
 	invites = saved if saved else {}
+	load_tokens()
 	return ""
 
 func character_names() -> Array:
@@ -309,6 +343,80 @@ func touch_login(account: Dictionary):
 	account.last_login = Time.get_datetime_string_from_system(true)
 	save_account(account)
 
+# ---------------------------------------------------------------- coming back in
+
+# Whoever has signed in may come straight back after a dropped connection, by a
+# token that only their game knows, for half a day. It is kept here so that
+# a restart does not send everybody to look for their password. Only its digest is, from
+# which nobody can find the token.
+const TOKENS := "sessions.json"
+const TOKEN_HOURS := 12
+const TOKENS_EACH := 4       # an account's newest
+
+var tokens := {}             # sha256(token) -> {"account": name, "expires": unix}
+var tokens_changed := false
+var _token_file := Archive.new()
+
+static func digest(text: String) -> String:
+	return text.sha256_text()
+
+func load_tokens():
+	tokens.clear()
+	tokens_changed = false
+	_token_file.primary_ok = false
+	var found = read_json(path(TOKENS))
+	var saved: Dictionary = found if found else {}
+	_token_file.primary_ok = FileAccess.file_exists(path(TOKENS)) and JSON.parse_string(FileAccess.get_file_as_string(path(TOKENS))) is Dictionary
+	var now := Time.get_unix_time_from_system()
+	for key in saved:
+		var t = saved[key]
+		if key.length()==64 and t is Dictionary and accounts.has(t.get("account")) and t.get("expires") is float and t.expires>now and t.expires<now+TOKEN_HOURS*3600+60:
+			tokens[key] = {"account":t.account,"expires":t.expires}
+
+func new_token(account_name: String) -> String:
+	var token := random_hex(32)
+	var theirs := tokens.keys().filter(func(key): return tokens[key].account==account_name)
+	if theirs.size()>=TOKENS_EACH:
+		theirs.sort_custom(func(a,b): return tokens[a].expires<tokens[b].expires)
+		for key in theirs.slice(0,theirs.size()-TOKENS_EACH+1):
+			tokens.erase(key)
+	tokens[digest(token)] = {"account":account_name,"expires":Time.get_unix_time_from_system()+TOKEN_HOURS*3600}
+	tokens_changed = true
+	return token
+
+# Whose token this is, or nothing. It is good for another half a day from now.
+func returning(token: String):
+	var t = tokens.get(digest(token))
+	if not t or Time.get_unix_time_from_system()>t.expires or not accounts.has(t.account):
+		return null
+	t.expires = Time.get_unix_time_from_system()+TOKEN_HOURS*3600
+	tokens_changed = true
+	return accounts[t.account]
+
+func revoke_tokens(account_name: String):
+	for key in tokens.keys():
+		if tokens[key].account==account_name:
+			tokens.erase(key)
+			tokens_changed = true
+	keep_tokens()
+
+func expire_tokens():
+	var now := Time.get_unix_time_from_system()
+	for key in tokens.keys():
+		if now>tokens[key].expires:
+			tokens.erase(key)
+			tokens_changed = true
+
+func keep_tokens():
+	if not tokens_changed:
+		return
+	tokens_changed = false
+	var scribe = Archive.scribe
+	if scribe:
+		scribe.put(path(TOKENS),TOKENS,tokens,_token_file)
+	elif not _token_file.put(path(TOKENS),tokens):
+		tokens_changed = true
+
 # ---------------------------------------------------------------- invites
 
 # The number the weather follows from (weather.gd), drawn once and kept with the
@@ -393,72 +501,76 @@ func recovery_ok(account: Dictionary,code: String) -> bool:
 static func stamp() -> String:
 	return Time.get_datetime_string_from_system(true).replace(":","").replace("-","").replace("T","-")
 
-func backup_files() -> Array:
-	var files := ["server.cfg","invites.json","weather.json","sky.json","coach.json","named.json"]
-	for dir in ["accounts","characters","identity"]:
-		for file in DirAccess.get_files_at(path(dir)):
-			if not file.ends_with(".new"):
-				files.append(dir+"/"+file)
-	return files.filter(func(f): return FileAccess.file_exists(path(f)))
+# What a backup holds, and nothing else is put back from one.
+const KEPT_FILES := ["server.cfg","invites.json","weather.json","sky.json","coach.json","named.json"]
+const KEPT_FOLDERS := ["accounts","characters","identity"]
 
+static func backed_up(file: String) -> bool:
+	return not file.ends_with(".new") and (file in KEPT_FILES or file.get_base_dir() in KEPT_FOLDERS)
+
+func backup_files() -> Array:
+	var files := KEPT_FILES.duplicate()
+	for dir in KEPT_FOLDERS:
+		for file in DirAccess.get_files_at(path(dir)):
+			files.append(dir+"/"+file)
+	return files.filter(func(f): return backed_up(f) and FileAccess.file_exists(path(f)))
+
+# At once, and whoever asks waits. A running server has better (host.gd begin_backup).
 func backup(label:="") -> String:
-	var name := "backups/world-"+stamp()+("-"+label if label else "")+".zip"
-	var zip := ZIPPacker.new()
-	if zip.open(ProjectSettings.globalize_path(path(name)))!=OK:
-		return ""
-	for file in backup_files():
-		zip.start_file(file)
-		zip.write_file(FileAccess.get_file_as_bytes(path(file)))
-		zip.close_file()
-	zip.close()
-	# Confirm the archive reads back whole before anyone relies on it.
-	var files := backup_files()
-	var reader := ZIPReader.new()
-	var ok := reader.open(ProjectSettings.globalize_path(path(name)))==OK
-	if ok:
-		ok = Array(reader.get_files()).filter(func(f): return not f.ends_with("/")).size()==files.size()
-		for file in files:
-			if ok and reader.read_file(file).size()!=FileAccess.get_file_as_bytes(path(file)).size():
-				ok = false
-		reader.close()
-	if not ok:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(path(name)))
-		return ""
+	var bundle := Bundle.new(self,label)
+	bundle.open(Archive.scribe)
+	var name: String = bundle.run()
+	if not name:
+		push_error("Backup failed: "+bundle.problem)
 	return name
 
+# Not while one is being made: what is left of one that never got done goes too.
 func prune_backups(keep: int):
-	var zips := Array(DirAccess.get_files_at(path("backups"))).filter(func(f): return f.begins_with("world-") and f.ends_with(".zip"))
+	var all := Array(DirAccess.get_files_at(path("backups"))).filter(func(f): return f.begins_with("world-"))
+	for part in all.filter(func(f): return f.ends_with(".zip.part")):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path("backups/"+part)))
+	var zips := all.filter(func(f): return f.ends_with(".zip"))
 	zips.sort()
 	while zips.size()>keep:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path("backups/"+zips.pop_front())))
 
 # Server must be stopped. Current data moves aside, never deleted.
 func restore(zip_path: String) -> String:
-	var reader := ZIPReader.new()
-	if reader.open(zip_path)!=OK:
+	if not FileAccess.file_exists(zip_path):
 		return "Cannot open "+zip_path
-	# ZIPReader lists folders as entries too.
-	var files := Array(reader.get_files()).filter(func(f): return not f.ends_with("/"))
+	# All of it is unpacked once before anything here is touched.
+	var files := []
+	var sound := Bundle.unpack(zip_path,func(file: String,_bytes: PackedByteArray):
+		files.append(file)
+		return true)
+	for f in files:
+		if f.begins_with("/") or ".." in f or not (f in KEPT_FILES or f.get_base_dir() in KEPT_FOLDERS):
+			return "Unexpected entry "+f+" in backup."
+	if not sound:
+		return "That archive is damaged, or is not a ZIP. Nothing here has changed."
 	if not files.any(func(f): return f.begins_with("accounts/")) or not files.any(func(f): return f.begins_with("characters/")):
 		return "That archive does not look like a world backup."
-	for f in files:
-		if f.begins_with("/") or ".." in f or not (f in ["server.cfg","invites.json","weather.json","sky.json","coach.json","named.json"] or f.get_base_dir() in ["accounts","characters","identity"]):
-			return "Unexpected entry "+f+" in backup."
 	var aside := "replaced-"+stamp()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path(aside)))
-	for entry in ["accounts","characters","identity","invites.json","weather.json","sky.json","coach.json","named.json","server.cfg"]:
+	# Nobody is signed in to the world as it was then.
+	for entry in KEPT_FOLDERS+KEPT_FILES+[TOKENS,TOKENS+".bak"]:
 		var from := ProjectSettings.globalize_path(path(entry))
 		if FileAccess.file_exists(from) or DirAccess.dir_exists_absolute(from):
 			DirAccess.rename_absolute(from,ProjectSettings.globalize_path(path(aside+"/"+entry)))
+	tokens.clear()
+	tokens_changed = false
+	_token_file.primary_ok = false
 	prepare()
-	for f in files:
-		var out := FileAccess.open(path(f),FileAccess.WRITE)
-		if not out:
-			reader.close()
-			return "Could not write %s (%s). Previous data is in %s; move it back by hand." % [f,error_string(FileAccess.get_open_error()),path(aside)]
-		out.store_buffer(reader.read_file(f))
+	var failed := [""]
+	Bundle.unpack(zip_path,func(file: String,bytes: PackedByteArray):
+		var out := FileAccess.open(path(file),FileAccess.WRITE)
+		if not out or not out.store_buffer(bytes) and bytes:
+			failed[0] = "Could not write %s (%s). Previous data is in %s; move it back by hand." % [file,error_string(FileAccess.get_open_error()),path(aside)]
+			return false
 		out.close()
-	reader.close()
+		return true)
+	if failed[0]:
+		return failed[0]
 	return "Restored "+str(files.size())+" files. Previous data kept in "+path(aside)
 
 # ---------------------------------------------------------------- import

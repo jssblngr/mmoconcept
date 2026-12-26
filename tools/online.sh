@@ -66,9 +66,13 @@ godot --headless -s tests/online.gd -- "port=$port" "data=$data" phase=first >"$
 admin status >"$XDG_DATA_HOME/status.txt"
 stop
 start second
+# While it runs: made beside the world, and the admin tool waits for it.
+admin backup >"$XDG_DATA_HOME/backup.txt"
+if ! grep -q "Backup written" "$XDG_DATA_HOME/backup.txt" || ! grep -q "Backup .*-manual.zip in " "$XDG_DATA_HOME/second.log"; then echo "FAIL a backup while it runs"; status=1; fi
 godot --headless -s tests/online.gd -- "port=$port" "data=$data" phase=second >"$XDG_DATA_HOME/client2.log" 2>&1 || status=1
 stop
 cat "$XDG_DATA_HOME"/first.log "$XDG_DATA_HOME"/status.txt "$XDG_DATA_HOME"/client1.log "$XDG_DATA_HOME"/second.log "$XDG_DATA_HOME"/client2.log
 if grep -E 'SCRIPT ERROR|FAIL' "$XDG_DATA_HOME"/*.log; then exit 1; fi
+if [ "$(ls "$data"/backups/*-stop.zip | wc -l)" -ne 2 ]; then echo "FAIL a backup when it closes"; exit 1; fi
 if grep -q "embers in the grate\|birch bark letters" "$XDG_DATA_HOME"/*.log "$data"/accounts/*.json; then echo "FAIL plaintext password found"; exit 1; fi
 exit $status
