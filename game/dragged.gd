@@ -25,6 +25,7 @@ const REACH := 34.0          # how far one comes for them
 const FAR := 60.0            # metres, all together
 const LEASH := 95.0
 const PACE := .85            # metres a second
+const HEAVES := 3.6          # how fast one follows another
 const ROPE := 1.15           # from the body to whatever pulls it
 const HEARD := 26.0
 const EAST := Vector2(1,0)
@@ -106,7 +107,7 @@ static func pull(e,h: Hold,s,body: Vector2,dt: float) -> Vector2:
 		let_go(e,h)
 		return body
 	# It goes in heaves.
-	var step: float = PACE*(1.0+.75*sin(h.since*3.6))*dt
+	var step: float = PACE*(1.0+.75*sin(h.since*HEAVES))*dt
 	var next: Vector2 = s.point+h.way*step
 	if may(e,s,next):
 		s.point = next

@@ -3160,7 +3160,7 @@ Step 3 of 3, on top of 0.89.0, with 0.90.0 and protocol 81 as placeholders. Linu
 | the seven suites, creatures, wild, hive, blows, daze, tempers, danger, accounts, sharing, care, chunking, walks, wisp, lagoon, haul, content, shun, fauna_art, grafted_start, picture | 0 failures. picture ends with its usual lines about resources. |
 | `tools/shun.sh`, `online.sh`, `shared.sh`, `life.sh`, `wisp.sh` | Passed. After them the list of stones was mended (it kept old worlds in memory); dragged, daze, shun, chunking, wisp and `tools/dragged.sh` ran again. |
 
-The furrow and the pull were looked at in renders, close up, by day and by torch. Not made yet: a sound of its own for the dragging.
+The furrow and the pull were looked at in renders, close up, by day and by torch. Joined with main 6468be7b, and given a sound: dragged (now also in solo play, with one scrape for each pull), blows, thunder, chunking, shun, content and `tools/dragged.sh` ran after that, 0 failures. Nobody has listened to the scrape yet: only its loudness is measured.
 
 ## Something in the Blackspruce · how it hunts
 

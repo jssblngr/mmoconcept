@@ -9,6 +9,8 @@ const Services = preload("res://services.gd")
 const Wisp = preload("res://wisp.gd")
 const Protocol = preload("res://protocol.gd")
 
+const Soundscape = preload("res://audio/soundscape.gd")
+
 func _initialize():
 	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
 		quit(2)
@@ -26,6 +28,39 @@ func _initialize():
 	shot_off()
 	furrow()
 	everywhere(dens)
+	solo.call_deferred()
+
+# Alone, in the game itself: the same, and one scrape for each pull.
+func solo():
+	Soundscape.force = true
+	var scene = load("res://coast.tscn").instantiate()
+	root.add_child(scene)
+	for i in 3:
+		await physics_frame
+	scene.set_physics_process(false)
+	scene.clock.running = false
+	scene.clock.hour = 23.5
+	var at: Vector2 = scene.motion.map.dens.filter(func(d): return d.creature=="grafted")[0].at
+	scene.motion.ensure_at(at)
+	scene.motion.point = scene.motion.resume(at+Vector2(3,-7))
+	scene.stream.update(scene.motion.point,false)
+	scene.fight.populate()
+	scene.fight.player.health = 0
+	var from: Vector2 = scene.motion.point
+	var ear = scene.get_node("Soundscape")
+	var pulled := 0.0
+	var scrapes := 0
+	for i in 60*45:
+		ear.trace.clear()
+		scene._physics_process(DT)
+		ear.observe(DT)
+		scrapes += ear.trace.filter(func(t): return t[1]=="scrape").size()
+		if scene.fight.hold and scene.fight.hold.held:
+			pulled += DT
+	check(scene.motion.point.distance_to(from)>8,"alone they are dragged as well (%.1f m)" % scene.motion.point.distance_to(from))
+	check(absf(scrapes-pulled*Dragged.HEAVES/TAU)<=2,"a scrape for each pull (%d in %.0f s)" % [scrapes,pulled])
+	check(scene.furrowed.size()>0,"and the furrow shows")
+	Soundscape.force = false
 	print("Dragged failures ",failures)
 	quit(1 if failures else 0)
 

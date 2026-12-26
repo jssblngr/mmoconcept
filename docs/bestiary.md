@@ -67,7 +67,7 @@ They want what is warm. The rules are in [dragged.gd](../game/dragged.gd), and e
 - **It lets go** when somebody comes within 10 m, when any light falls on either of them, when it is shot at, and in the morning. Twelve seconds later one may come again.
 - **How far.** 60 m in all, and never more than 95 m from their stones. When it can go no further it leaves them for good.
 - **Always where a friend can walk.** Every step is dry open ground that somebody on foot could take, off the roads, and never into a place that hides a secret.
-- **The way.** The body leaves a furrow in the needles: bare earth, with needles pushed up on both sides. It breaks up and is gone after four minutes. Whoever is near hears "Something heavy is dragged through the needles."
+- **The way.** The body leaves a furrow in the needles: bare earth, with needles pushed up on both sides. It breaks up and is gone after four minutes. Whoever is near hears "Something heavy is dragged through the needles." Close by there is a slow dry scrape for each pull, never louder than the patter on bark.
 - **Whoever is dragged** reads "Something has you by the ankle." They are hurt no further and lose nothing. They can go to ground at any moment. Up as a light, their blue thread leads to where the body is now, and in the mist nothing can be seen pulling it. The ground they are dragged over counts as walked, so that the light can always get back.
 - **What a player's computer is told** of a furrow is what shows from where they stand: 44 m by day, in the dark only 9 m, or 14 m from a flame.
 

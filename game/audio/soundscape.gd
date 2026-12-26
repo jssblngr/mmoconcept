@@ -96,6 +96,7 @@ const WEATHER := {
 	"ice_break":[["ice_break"],-13.0,0.0,"place"],
 	# Something on bark, above (tools/bark_sounds.py).
 	"patter":[["patter_1","patter_2","patter_3"],-11.0,1.2,"place"],
+	"scrape":[["scrape_1","scrape_2","scrape_3"],-17.0,1.0,"place"],
 }
 # A Healer giving their own Health (0.68, care.gd): a heartbeat for every so much
 # of it that goes, made by tools/heart_sound.py. They hear it themselves, louder
@@ -115,6 +116,8 @@ static var force := false
 
 const Hum = preload("res://audio/hum.gd")
 const Wild = preload("res://wild.gd")
+const Pose = preload("res://pose.gd")
+const Dragged = preload("res://dragged.gd")
 var coast
 var map
 var library := {}
@@ -518,6 +521,7 @@ func observe(dt: float):
 	log_cues(f)
 	cracking(point,dt)
 	creatures(f)
+	drag_cues(dt)
 	for pair in travellers():
 		traveller(pair[0],pair[1],pair[0]==coast.hero)
 	arrows(f)
@@ -722,6 +726,25 @@ func log_cues(f):
 			# From somewhere up behind them. Where it really is they aren't told.
 			var back: Vector2 = -coast.fight.player.facing.rotated(rng.randf_range(-.9,.9))*rng.randf_range(4.0,7.0)
 			play("patter",at(coast.motion.point+back,5.0))
+
+# Whoever is dragged through the needles (dragged.gd), once for each pull. Only for one
+# that this client is told of.
+const LEVEL := 7.0
+var pulls := {}              # place -> seconds until the next
+func drag_cues(dt: float):
+	for place in coast.creatures:
+		var s = coast.fight.actors[place]
+		if s.pose!=Pose.HAUL or s.health<=0 or s.hidden:
+			continue
+		pulls[place] = pulls.get(place,0.0)-dt
+		if pulls[place]<=0:
+			pulls[place] = TAU/Dragged.HEAVES
+			# Beside whoever is dragged as loud as from LEVEL metres, and never above the patter.
+			var far: float = maxf(1.0,s.point.distance_to(coast.motion.point))
+			play("scrape",at(s.point,.2),minf(0.0,20.0*log(far/LEVEL)/log(10.0)))
+	for place in pulls.keys():
+		if not coast.creatures.has(place) or coast.fight.actors[place].pose!=Pose.HAUL:
+			pulls.erase(place)
 
 func ice_cues(lines: Array):
 	for line in lines:
