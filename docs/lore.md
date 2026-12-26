@@ -715,7 +715,8 @@ The pictures, and how each creature could play, are on `claude/lore-deep`, in `d
 | | |
 | --- | --- |
 | ![The core asleep](art/lore/veil/core-cocoon.jpg) | ![The core awake](art/lore/veil/core-mourner.jpg) |
-| ![The Grafted dragging a knight](art/lore/veil/grafted-dragging.jpg) | ![The open pass and the monastery](art/lore/veil/open-pass.jpg) |
+| ![The Grafted dragging a knight](art/lore/veil/grafted-dragging.jpg) | ![The Hollow, chosen](art/lore/veil/hollow-chosen.jpg) |
+| ![The open pass and the monastery](art/lore/veil/open-pass.jpg) | ![The confusion](art/lore/veil/confusion.jpg) |
 
 **What it is.** The Earth takes the dead back and makes something new of them. The Veil takes them and keeps them. Rotting is his oldest work, and deep down, where no sun comes, it went on without its second half. The core is the fruit, as a mushroom is. The rest is in the ground under the whole forest.
 
