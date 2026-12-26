@@ -68,7 +68,7 @@ if [ "$mode" = battle ]; then
     else
         echo "Walk about, fight and zoom. There is a line here every ten seconds. Close the window to end."
     fi
-    "$engine" --resolution 1280x720 -s tests/battlefield.gd -- client name=Mara "port=$port" \
+    "$engine" --resolution 1280x720 -s tests/battlefield.gd -- client name=Mara address=127.0.0.1 "port=$port" \
         "many=$many" "foes=$foes" "$how" 2>&1 | tee "$visit/battle.log" | grep --line-buffered '^Battle' || true
     exit 0
 fi
@@ -86,7 +86,8 @@ if [ "$mode" = host ]; then
     exit 0
 fi
 
-# Local development: loopback only, open registration, quick sign-in.
+# Local development: loopback only, open registration, quick sign-in. The address is said
+# each time, or a window would go to whichever server was last joined from here.
 echo "Opening Kettlewick. Logs are in $visit"
 "$engine" --headless -- server dev "stop=$visit/close" >"$visit/world.log" 2>&1 &
 server=$!
@@ -105,7 +106,7 @@ until grep -q 'Kettlewick listening' "$visit/world.log"; do
     sleep 1
 done
 traveler() {
-    "$engine" --resolution 800x450 --position "$2" --max-fps 60 -- client "quick=$1" >"$visit/$1-$$-$RANDOM.log" 2>&1 &
+    "$engine" --resolution 800x450 --position "$2" --max-fps 60 -- client "quick=$1" address=127.0.0.1 port=32732 >"$visit/$1-$$-$RANDOM.log" 2>&1 &
 }
 traveler Mara 20,45
 traveler Thorn 585,340

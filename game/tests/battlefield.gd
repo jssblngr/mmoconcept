@@ -4,7 +4,7 @@
 # both. tests/battle.gd is the same battle without a window, for what it costs the server.
 #
 #   godot --headless -s tests/battlefield.gd -- server dev data=/tmp/somewhere port=N many=100 foes=100
-#   godot --resolution 1280x720 -s tests/battlefield.gd -- client name=Mara port=N many=100 foes=100
+#   godot --resolution 1280x720 -s tests/battlefield.gd -- client name=Mara address=127.0.0.1 port=N many=100 foes=100
 #
 # many=, foes=, creature=, variant=, ranks= and seed= are as in tests/battle.gd, and have to
 #            be the same for both, because each works out by itself which creatures there are
@@ -47,6 +47,11 @@ func _initialize():
 	for arg in args:
 		if "=" in arg:
 			given[arg.get_slice("=",0)] = arg.get_slice("=",1)
+	# The game would go to whichever server was last joined from this computer.
+	if "client" in args and not given.has("address"):
+		print("Battle · say which server: address=127.0.0.1")
+		quit(2)
+		return
 	run.call_deferred()
 
 func run():
@@ -211,8 +216,12 @@ func watch(many: int,foes: int):
 	root.add_child(before)
 	root.add_child(clock)
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
+	var patience := Time.get_ticks_msec()+30000
 	while not net.online:
 		await process_frame
+		if patience and Time.get_ticks_msec()>patience:
+			patience = 0
+			print("Battle · nobody answers at %s:%d. Close the window, and send world.log from the folder named above." % [net.target.address,net.target.port])
 	# Not slower because the Terminal is in front.
 	coast.display.eases = false
 	coast.display.slacken()

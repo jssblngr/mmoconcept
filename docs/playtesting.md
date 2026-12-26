@@ -3125,4 +3125,6 @@ Linux, Godot 4.7.2 (editor build), 26 December 2026, the same cloud computer as 
 
 **Battle Kettlewick.command** was run on Linux from start to end, measuring, with a stand-in that opens the window unseen. It closed its server, and the player's folder held nothing afterwards but Godot's log.
 
+**First try on the Mac, 26 December: it never got to the battle.** The window stood at the gate and said that 192.168.40.186 isn't answering. The launcher named only the port, so the game took the address from the server last joined on that Mac. It had only been tried with an empty profile here. Both **Battle Kettlewick.command** and the two windows of **Kettlewick.command** now name this computer's own address each time. Tried on Linux with such a profile: the old launcher fails the same way, the new ones get in, and the saved server stays as it was. `select`, `chat`, `accounts`, `sharing`, `shared.sh` and `online.sh` have 0 failures with it.
+
 **Needs the Mac.** All that counts: how many frames a second, and whether such a fight can be played.
