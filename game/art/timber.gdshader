@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 // Weathered timber (world/pieces/jetty.gd). The colour is each piece's own.
 // UV is metres along the piece and across it, and the colour's alpha is a lot
 // number, so that no two boards share their streaks.
@@ -16,4 +17,5 @@ void fragment() {
 	ALBEDO = wood;
 	ROUGHNESS = .92;
 	SPECULAR = .2;
+	TONE_PAINTED
 }

@@ -1,6 +1,7 @@
 // The same threads round the feet of somebody who does not move (daze/daze.gd).
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 uniform float held = 0.;         // how far they have closed in, 0 to 1
 uniform float beat = 0.;
 uniform float light = 1.;
@@ -29,4 +30,5 @@ void vertex() {
 void fragment() {
 	ALBEDO = vec3(.86, .92, .94) * light;
 	ALPHA = (1. - smoothstep(.2, 1., abs(across))) * shows * .9;
+	TONE_LAID
 }

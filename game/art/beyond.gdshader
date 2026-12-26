@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 // What lies outside the region (vista.gd): hills by their own colour, and
 // sea where the vertex alpha is 0.
 varying vec3 world;
@@ -25,4 +26,6 @@ void fragment() {
 	ALBEDO = color;
 	ROUGHNESS = 1.;
 	SPECULAR = .1;
+	TONE_PAINTED
+	TONE_SHONE
 }

@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_back;
+#include "res://art/tone.gdshaderinc"
 // Pebblewick's lighthouse (world/pieces/lighthouse.gd), outside and in. UV2.x
 // says what a face is made of: 0 plain, 1 limewash over old stone, 2 bare
 // stone, 3 wood with its grain along UV.x, 4 a window or a lamp, 5 metal,
@@ -130,4 +131,6 @@ void fragment() {
 	EMISSION += colour * inside * .13 * (1. - .85 * lit);
 	ROUGHNESS = rough;
 	SPECULAR = shine;
+	TONE_PAINTED
+	TONE_SHONE
 }

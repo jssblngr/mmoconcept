@@ -7,6 +7,7 @@ extends Node3D
 #
 # A node may be handed from one creature to another: build() again.
 
+const Tone = preload("res://tone.gd")
 const Pose = preload("res://pose.gd")
 const FOLDER := "res://art/fauna/"
 
@@ -595,7 +596,7 @@ func colour(s):
 	var dye := Color(coat.r,coat.g,coat.b,0.0 if coat==Color.WHITE else look.get("dye",.62))
 	if dye!=dyed:
 		dyed = dye
-		fur.set_shader_parameter("dye",dye)
+		fur.set_shader_parameter("dye",Tone.ink4(dye))
 		var mire: Color = look.get("mire",Color(.55,.50,.40))
 		fur.set_shader_parameter("mire",Vector3(mire.r,mire.g,mire.b))
 	var shine: float = look.get("shine",0.0)*(1.0 if s.alert else .25)
@@ -965,7 +966,7 @@ func clutch():
 		shell_skin = Piece.skin("broodling","brood").duplicate()
 		shell.material_override = shell_skin
 	if shell_skin:
-		shell_skin.set_shader_parameter("flash",Color(1,.76,.51,struck))
+		shell_skin.set_shader_parameter("flash",Vector4(1,.76,.51,struck))
 	shell.position = Vector3(0,.011*wave(4.0)+.07*lunging-.06*struck-.14*collapse,-.06*lunging+.03*struck)
 	shell.rotation = Vector3(.030*sin(clock*1.7+position.x)+.25*struck,position.x*3,.026*sin(clock*1.3+position.z))
 	shell.scale = Vector3(1+.30*collapse,1-.70*collapse,1+.30*collapse)
@@ -1024,6 +1025,7 @@ func light_up():
 		_halo.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 		_halo.billboard_keep_scale = true
 		_halo.vertex_color_use_as_albedo = true
+		_halo.vertex_color_is_srgb = true
 		_halo.albedo_texture = fade
 		_halo.disable_fog = true
 	glow = MultiMeshInstance3D.new()

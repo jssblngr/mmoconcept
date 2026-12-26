@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 uniform float strength = 1.0;
 // What does the healing: an ember is gold, with a white heart (0.62), and the
 // water of the font is blue as it always was.
@@ -34,4 +35,5 @@ void fragment() {
 	// In the dark the ground would cut it off in a straight line.
 	ALBEDO *= in_the_dark(0.24) * mix(smoothstep(-0.1, 0.9, above), 1.0, light_about());
 	ALPHA = 1.0;
+	TONE_ADDED
 }

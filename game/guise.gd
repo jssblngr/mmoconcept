@@ -6,6 +6,7 @@
 # patterns that tools/looks makes. docs/looks.md has the whole of it.
 extends RefCounted
 
+const Tone = preload("res://tone.gd")
 const Content = preload("res://content.gd")
 const Face = preload("res://face.gd")
 const Hair = preload("res://hair.gd")
@@ -324,7 +325,7 @@ static func dyed(files: String,marks: String,was: Dictionary,body: String,guise:
 		m.shader = load("res://art/painted_under.gdshader")
 		for i in 3:
 			if Tailoring.DYES.has(hose[i]):
-				m.set_shader_parameter(["shirt","trousers","boots"][i],Tailoring.DYES[hose[i]])
+				m.set_shader_parameter(["shirt","trousers","boots"][i],Tone.ink4(Tailoring.DYES[hose[i]]))
 		m.set_shader_parameter("usual",figures().LIGHT[body])
 	if gear:
 		var Painted := figures()
@@ -333,7 +334,7 @@ static func dyed(files: String,marks: String,was: Dictionary,body: String,guise:
 		m.set_shader_parameter("tuck",.028*Painted.stature(body) if gear[3] else 0.0)
 		for i in 3:
 			if Tailoring.DYES.has(gear[i]):
-				m.set_shader_parameter(["shirt","trousers","boots"][i],Tailoring.DYES[gear[i]])
+				m.set_shader_parameter(["shirt","trousers","boots"][i],Tone.ink4(Tailoring.DYES[gear[i]]))
 	m.set_shader_parameter("picture",load(files+"_color.jpg"))
 	m.set_shader_parameter("relief",load(files+"_relief.jpg"))
 	m.set_shader_parameter("look",load(files+"_look.png"))

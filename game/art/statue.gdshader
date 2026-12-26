@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 // The Earth's statue (tools/earth_statue.py): the colours are painted on the
 // model, and the stone's own grain and roughness are laid over them here. Snow
 // lies on him as on any other stone.
@@ -38,4 +39,5 @@ void fragment() {
 	NORMAL_MAP_DEPTH = .9;
 	ROUGHNESS = .95;
 	SPECULAR = .25;
+	TONE_PAINTED
 }

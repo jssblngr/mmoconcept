@@ -10,6 +10,7 @@ extends Node3D
 # ready by tile_maker.gd, one tile at a time (0.63). The server never loads
 # tile scenes; it reads world/baked only.
 
+const Reading = preload("res://reading.gd")
 const Map = preload("res://world/map.gd")
 const Maker = preload("res://world/tile_maker.gd")
 const LOAD := 120.0
@@ -153,13 +154,13 @@ func update(p: Vector2,quick:=false):
 			continue
 		var path := Map.scene_path(key)
 		if d<MUST:
-			place(key,ResourceLoader.load_threaded_get(path) if asked.erase(key) and apart else load(path))
+			place(key,Reading.take(path) if asked.erase(key) and apart else load(path))
 			continue
 		if not asked.has(key):
 			if quick:
 				continue
 			if apart:
-				ResourceLoader.load_threaded_request(path)
+				Reading.ask(path)
 			asked[key] = path
 		if d<near:
 			near = d
@@ -201,7 +202,7 @@ func _exit_tree():
 		maker = null
 	if apart:
 		for key in asked:
-			ResourceLoader.load_threaded_get(asked[key])
+			Reading.take(asked[key])
 	asked.clear()
 
 func place(key: Vector2i,scene):

@@ -114,6 +114,7 @@ func haze() -> StandardMaterial3D:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.albedo_color.a = .34
 	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	m.albedo_texture = soft_dot()
 	return m

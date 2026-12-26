@@ -1,12 +1,15 @@
 // A thread as thin as a hair that runs away to the east (grafted.gd). The mesh
 // is only a strip: UV.x is how far along it a point is, UV.y which edge. It
-// never gets thinner than a pixel, so it doesn't flicker; it gets fainter.
+// is as wide as a hair, so from the play camera only glints of it show.
 shader_type spatial;
 render_mode world_vertex_coords, cull_disabled, depth_draw_never, shadows_disabled;
+#include "res://art/tone.gdshaderinc"
 
 // How slack it lies, and how much of it shows.
 uniform vec2 state = vec2(0.0, 1.0);
 const float LONG = 15.0;
+const float HAIR = 0.0022;        // metres to either side
+
 varying float faint;
 
 vec3 along(vec3 from, float t) {
@@ -25,9 +28,13 @@ void vertex() {
 	vec3 way = normalize(along(from, t + 0.02) - at);
 	vec3 look = CAMERA_POSITION_WORLD - at;
 	float far = length(look);
-	float pixel = 2.0 * far / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
-	float wide = max(0.0022, pixel * 0.8);
-	faint = min(1.0, 0.0022 / wide + 0.45);
+	float wide = HAIR;
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
+	// Metal makes a row of beads of what is thinner than a pixel. So never thinner, and as
+	// much fainter as it is wider.
+	wide = max(HAIR, 1.2 * far / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y));
+#endif
+	faint = HAIR / wide;
 	VERTEX = at + normalize(cross(way, look)) * wide * UV.y;
 	NORMAL = normalize(look + vec3(0.0, far * 0.6, 0.0));
 }
@@ -37,4 +44,6 @@ void fragment() {
 	ROUGHNESS = 0.6;
 	EMISSION = vec3(0.030, 0.036, 0.042);
 	ALPHA = 0.55 * faint * state.y * (1.0 - smoothstep(0.35, 1.0, UV.x));
+	TONE_SHONE
+	TONE_LAID_LIT
 }

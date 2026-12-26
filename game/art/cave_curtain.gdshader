@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled, shadows_disabled, depth_draw_never, depth_test_disabled, cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // Inside a cave nobody sees out (creator, 0.46; world/pieces/cave.gd). Drawn
 // last over the whole view while the traveller is under the arch: whatever
 // stands beyond the knoll's own outline, or beyond its mouth, goes black.
@@ -36,4 +37,5 @@ void fragment() {
 	beyond *= dot(door.zw, door.zw) > .5 ? smoothstep(-.8, .2, dot(drawn.xz - door.xy, door.zw)) : 1.;
 	ALBEDO = vec3(0.);
 	ALPHA = beyond * amount;
+	TONE_LAID
 }

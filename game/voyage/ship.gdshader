@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // The Marigold's timber (voyage/ship.gd): art/timber.gdshader's look, for
 // parts that must make way for the traveller. cut fades a wall that stands
 // between the eye and the room; peep opens a ragged hole in whatever hangs in
@@ -33,4 +34,5 @@ void fragment() {
 	ALBEDO = wood;
 	ROUGHNESS = .88;
 	SPECULAR = .25;
+	TONE_PAINTED
 }

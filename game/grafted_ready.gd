@@ -8,6 +8,7 @@ extends Node
 #
 # begin() does it once in a run of the game and calls then() when all is done.
 
+const Reading = preload("res://reading.gd")
 const MODEL := "res://art/fauna/grafted.glb"
 const TINY := .002
 const FAR := 13.0
@@ -40,15 +41,15 @@ func begin(scene,after: Callable):
 		finish()
 		return
 	# Without a screen nothing is read on another thread (neighbors.gd).
-	asked = DisplayServer.get_name()!="headless" and ResourceLoader.load_threaded_request(MODEL)==OK
+	asked = DisplayServer.get_name()!="headless" and Reading.ask(MODEL)==OK
 
 func _process(dt: float):
 	if done:
 		return
 	if frame<0:
-		if asked and ResourceLoader.load_threaded_get_status(MODEL)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		if asked and not Reading.is_read(MODEL):
 			return
-		kept = ResourceLoader.load_threaded_get(MODEL) if asked else load(MODEL)
+		kept = Reading.take(MODEL) if asked else load(MODEL)
 		asked = false
 		frame = 0
 	elif frame==0:
@@ -79,6 +80,6 @@ func finish():
 
 func _exit_tree():
 	if asked:
-		ResourceLoader.load_threaded_get(MODEL)
+		Reading.take(MODEL)
 	if beast:
 		beast.queue_free()

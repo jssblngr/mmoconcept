@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled, shadows_disabled, depth_draw_never, depth_test_disabled, cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // Indoors nobody sees the street (0.58, walk_in.gd). Drawn last over the whole
 // view: whatever stands outside the walls goes, but for a few steps of ground
 // round each doorway. Not black, as a cave's is (art/cave_curtain.gdshader): a
@@ -22,8 +23,8 @@ uniform float whole : hint_range(0., 1.) = 0.;  // all but the traveller, from o
 uniform vec3 stands = vec3(0.);
 uniform float ring = 0.;   // a round house, from its middle to its wall (lighthouse.gd)
 uniform vec4 hull = vec4(0.);  // a ship's stern, bow, half her beam, and how far in her bow begins
-uniform vec3 close_by : source_color = vec3(.165, .112, .076);
-uniform vec3 far_off : source_color = vec3(.052, .036, .028);
+uniform vec3 close_by = vec3(.165, .112, .076);
+uniform vec3 far_off = vec3(.052, .036, .028);
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 1., 1.);
@@ -91,4 +92,5 @@ void fragment() {
 	ALBEDO = mix(ALBEDO, far_off, whole);
 	float all_round = whole * smoothstep(1.2, 4.5, distance(there, stands) * unit);
 	ALPHA = max(all_round, beyond * min(amount * 1.08, 1.));
+	TONE_LAID
 }

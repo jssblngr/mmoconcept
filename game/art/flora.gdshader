@@ -1,13 +1,14 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // Trees, deadwood and standing plants of the wild woods (tools/flora). One
 // painted sheet holds bark and leaves, so a tree is a single draw. Vertex
 // colour: red sky light, green sway, blue its own shade, alpha moss.
 //
 // Whatever stands between the camera and the traveller thins out to a fine
 // screen of dots, and so does a crown right in front of the camera.
-uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_enable;
-uniform sampler2D buds : source_color, filter_linear_mipmap, repeat_disable;   // what they wear in spring
+uniform sampler2D atlas : filter_linear_mipmap, repeat_enable;
+uniform sampler2D buds : filter_linear_mipmap, repeat_disable;   // what they wear in spring
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 uniform vec3 walker = vec3(0., -1000., 0.);    // the traveller (meadow.gd)
 uniform vec2 sheet = vec2(2048., 1024.);
@@ -142,4 +143,5 @@ void fragment() {
 	SPECULAR = leaf ? .22 : .1;
 	// Both faces of a spray keep the light its crown gives it.
 	if (!FRONT_FACING) NORMAL = -NORMAL;
+	TONE_PAINTED
 }

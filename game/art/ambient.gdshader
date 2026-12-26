@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // Butterflies, dragonflies and falling leaves (ambient.gd), drawn from sums.
 // INSTANCE_CUSTOM: 0 butterfly, 1 dragonfly, 2 leaf; then its own beat.
 varying flat vec2 what;
@@ -48,4 +49,5 @@ void fragment() {
 	ROUGHNESS = .9;
 	SPECULAR = .1;
 	BACKLIGHT = ink * .3;
+	TONE_PAINTED
 }

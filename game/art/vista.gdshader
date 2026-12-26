@@ -1,8 +1,9 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // A streamed tile owns its entire footprint, even on a steep slope. The
 // paint is clear (alpha 0) where there is water.
-uniform sampler2D paint : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D paint : filter_linear_mipmap, repeat_disable;
 uniform sampler2D coverage : filter_nearest, repeat_disable;
 uniform bool seam = false;
 // world/biome.png: woods, needles, marsh and heath, as the ground near by has them.
@@ -72,4 +73,6 @@ void fragment() {
 	ALBEDO = color;
 	ROUGHNESS = 1.0;
 	SPECULAR = .1;
+	TONE_PAINTED
+	TONE_SHONE
 }

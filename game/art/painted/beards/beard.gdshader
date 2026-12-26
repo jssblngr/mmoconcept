@@ -4,11 +4,12 @@ shader_type spatial;
 // bare cheek. Vertex colour: red is shade, green fades the edge, blue marks rings and cords,
 // which keep their own colours, alpha is how freely the point swings.
 render_mode cull_disabled, alpha_to_coverage;
+#include "res://art/tone.gdshaderinc"
 
-uniform sampler2D sheet : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
-uniform vec3 tint : source_color = vec3(.25,.17,.11);
+uniform sampler2D sheet : filter_linear_mipmap_anisotropic, repeat_disable;
+uniform vec3 tint = vec3(.25,.17,.11);
 // How bright the hair on the sheet is on the whole (tools/looks/beard_paint.py).
-uniform vec3 painted : source_color = vec3(.480);
+uniform vec3 painted = vec3(.480);
 uniform float detail = .64;
 // How much deeper the hair beside it lies in its own shadow than a beard does (beard.gd DEPTH).
 uniform float hollow = 0.0;
@@ -56,4 +57,5 @@ void fragment() {
 	}
 	ROUGHNESS = .95;
 	SPECULAR = .08;
+	TONE_PAINTED
 }

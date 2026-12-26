@@ -5,15 +5,16 @@ shader_type spatial;
 // fades the edge, blue marks ties and pins that keep their own colours (1) and cloth
 // that is dyed (.75), alpha is how freely the point swings.
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 
-uniform sampler2D sheet : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
-uniform vec3 tint : source_color = vec3(.25,.17,.11);
+uniform sampler2D sheet : filter_linear_mipmap_anisotropic, repeat_disable;
+uniform vec3 tint = vec3(.25,.17,.11);
 // How bright the hair on the sheet is on the whole (tools/looks/hair_paint.py).
-uniform vec3 painted : source_color = vec3(.560);
+uniform vec3 painted = vec3(.560);
 uniform float detail = .72;
 uniform vec3 swing = vec3(0.0);
 // A headscarf's cloth. Deep madder unless another colour is chosen.
-uniform vec3 dye : source_color = vec3(.46,.090,.075);
+uniform vec3 dye = vec3(.46,.090,.075);
 
 void vertex() {
 	VERTEX += swing*COLOR.a;
@@ -62,4 +63,5 @@ void fragment() {
 	}
 	ROUGHNESS = .95;
 	SPECULAR = .08;
+	TONE_PAINTED
 }

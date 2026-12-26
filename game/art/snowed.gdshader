@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode depth_draw_never, shadows_disabled;
+#include "res://art/tone.gdshaderinc"
 // Snow on whatever has a plain painted material of its own: roofs, fences,
 // carts and barrels (skies.gd lays it over them as a second pass, only while
 // snow lies in sight).
@@ -25,4 +26,5 @@ void fragment() {
 	ROUGHNESS = .9;
 	SPECULAR = .2;
 	ALPHA = cover;
+	TONE_LAID_LIT
 }

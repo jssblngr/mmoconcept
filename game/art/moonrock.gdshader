@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, shadows_disabled, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 // The rocks under the lagoon (lagoon_view.gd). They are made of the light that
 // falls on them: no more than a paler place in the water, with the net of the
 // ripples on it, so that one has to look. light: 0 when they aren't there. lights:
@@ -33,4 +34,5 @@ void fragment() {
 	vec3 seen = MOON_BLUE * .16 * top + MOON_PALE * top * (.115 * grain + net * .16);
 	ALBEDO = seen * max(light, carried) * mix(.62, 1.15, COLOR.r) * breath;
 	ALPHA = 1.;
+	TONE_ADDED
 }

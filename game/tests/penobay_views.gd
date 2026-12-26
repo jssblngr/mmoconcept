@@ -86,7 +86,7 @@ func run():
 					continue
 				if not scene.stream.shown.has(key):
 					var tile_path := Map.scene_path(key)
-					var tile = ResourceLoader.load_threaded_get(tile_path) if scene.stream.asked.erase(key) else load(tile_path)
+					var tile = preload("res://reading.gd").take(tile_path) if scene.stream.asked.erase(key) else load(tile_path)
 					scene.stream.place(key,tile)
 			for mesh in scene.stream.find_children("*", "GeometryInstance3D", true, false):
 				mesh.visibility_range_end = 0

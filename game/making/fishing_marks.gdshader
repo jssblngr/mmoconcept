@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, depth_draw_never, shadows_disabled, cull_disabled, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 // What a fish or a float does to the surface (making/fishing_view.gd), one
 // flat square each. INSTANCE_CUSTOM: x which mark, y its age or strength 0 to
 // 1, z a number of its own, w the fish's shape.
@@ -64,4 +65,5 @@ void fragment() {
 	}
 	ALBEDO = paint.rgb * mix(.06, 1., paint_line);
 	ALPHA = clamp(a, 0., 1.) * paint.a;
+	TONE_LAID
 }

@@ -13,6 +13,7 @@ extends RefCounted
 # Without a screen all of it is done on the main thread, in the same order
 # (stream.gd, apart).
 
+const Reading = preload("res://reading.gd")
 const Map = preload("res://world/map.gd")
 const Ground = preload("res://world/ground.gd")
 const Harvest = preload("res://world/harvest.gd")
@@ -74,7 +75,7 @@ func drop():
 	_todo.clear()
 	if stream.apart:
 		for model in _wanted:
-			ResourceLoader.load_threaded_get(model)
+			Reading.take(model)
 	_wanted.clear()
 	if tile:
 		for piece in tile.waiting:
@@ -150,9 +151,9 @@ func take_in() -> int:
 	return DONE
 
 func unpack() -> int:
-	if stream.apart and not hurried and ResourceLoader.load_threaded_get_status(path)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	if stream.apart and not hurried and not Reading.is_read(path):
 		return WAIT
-	var scene = ResourceLoader.load_threaded_get(path) if stream.asked.erase(key) and stream.apart else load(path)
+	var scene = Reading.take(path) if stream.asked.erase(key) and stream.apart else load(path)
 	if not scene is PackedScene:
 		push_error("Could not load workshop tile "+path)
 		failed = true
@@ -175,7 +176,7 @@ func unpack() -> int:
 				if not model in _wanted:
 					_wanted.append(model)
 					if stream.apart:
-						ResourceLoader.load_threaded_request(model)
+						Reading.ask(model)
 	return DONE
 
 # The models it needs that nobody has seen yet.
@@ -183,9 +184,9 @@ func fetch() -> int:
 	if _wanted.is_empty():
 		return DONE
 	var model: String = _wanted[0]
-	if stream.apart and not hurried and ResourceLoader.load_threaded_get_status(model)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	if stream.apart and not hurried and not Reading.is_read(model):
 		return WAIT
-	_held.append(ResourceLoader.load_threaded_get(model) if stream.apart else load(model))
+	_held.append(Reading.take(model) if stream.apart else load(model))
 	_wanted.pop_front()
 	return MORE
 

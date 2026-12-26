@@ -5,13 +5,15 @@ shader_type spatial;
 // fourth channel is the beard, or on Thoom and Fen the skin's own light with
 // the painted markings lifted out, so that others can go on.
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 
 #include "res://art/painted_guise.gdshaderinc"
 
 void fragment() {
-	vec3 now = guised(texture(picture,UV).rgb,UV,OUTPUT_IS_SRGB);
-	ALBEDO = OUTPUT_IS_SRGB ? now : pow(now,vec3(2.2));
+	vec3 now = guised(texture(picture,UV).rgb,UV);
+	ALBEDO = now;
 	NORMAL_MAP = texture(relief,UV).rgb;
 	ROUGHNESS = .85;
 	SPECULAR = sheen;
+	TONE_PAINTED
 }

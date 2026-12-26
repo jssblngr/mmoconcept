@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled;
+#include "res://art/tone.gdshaderinc"
 // Sparks, the shine round hot iron, and steam, in one draw (forge_view.gd).
 // UV.x is 0 for a streak and 1 for something soft and round. COLOR.a is how
 // much it hides: nothing for light, a little for steam.
@@ -13,4 +14,5 @@ void fragment() {
 	ALBEDO = pow(COLOR.rgb, vec3(2.2)) * soft * much;
 	ALPHA = COLOR.a * soft;
 	FOG = misted(VERTEX, COLOR.a * soft);
+	TONE_MELTED
 }

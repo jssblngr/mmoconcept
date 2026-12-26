@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 // The eggs in the pool on the hill (moonpool_view.gd): pale and cloudy, with a
 // light far down in them that comes up. COLOR.r says which egg it is, COLOR.g
 // how far up its own side.
@@ -22,4 +23,6 @@ void fragment() {
 	float breath = 1. + .06 * sin(TIME * .9 + float(which) * 1.7);
 	vec3 awake = mix(MOON_BLUE * 1.1 + .06, vec3(.86, .92, 1.), pow(facing, 1.4)) * mix(.85, 1.15, cloud) * 1.25 * breath;
 	EMISSION = mix(asleep * mix(.35, 1., night), awake, own * night);
+	TONE_PAINTED
+	TONE_SHONE
 }

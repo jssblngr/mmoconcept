@@ -95,6 +95,7 @@ func build():
 	white.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	white.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	white.vertex_color_use_as_albedo = true
+	white.vertex_color_is_srgb = true
 	white.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	white.billboard_keep_scale = true
 	bead.material = white
@@ -108,6 +109,7 @@ func build():
 	plain.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	plain.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	plain.vertex_color_use_as_albedo = true
+	plain.vertex_color_is_srgb = true
 	plain.cull_mode = BaseMaterial3D.CULL_DISABLED
 	string.material_override = plain
 	add_child(string)

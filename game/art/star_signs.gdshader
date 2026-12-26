@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, skip_vertex_transform, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 // The figures in the stars (star_signs.gd). VERTEX is a direction on the sphere
 // of the sky, which the node turns; UV the corner of a star's square, or a thread's edge in x; UV2
 // how bright the star, and 1 for a thread.
@@ -27,4 +28,5 @@ void fragment() {
 		float core = smoothstep(.42, .10, r) + .34 * pow(max(1. - r, 0.), 2.);
 		ALBEDO = mix(vec3(.72, .84, 1.), vec3(1., .95, .84), fract(UV2.x * 7.)) * core * mix(.62, 1.15, UV2.x) * twinkle * shown * clear;
 	}
+	TONE_ADDED
 }

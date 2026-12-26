@@ -1,11 +1,12 @@
 shader_type spatial;
 render_mode cull_disabled, skip_vertex_transform;
+#include "res://art/tone.gdshaderinc"
 // Low plants on open ground (meadow.gd): tufts of painted cards standing up to
 // face the camera, stirred by the wind and parted by whoever walks through.
 // INSTANCE_CUSTOM: column and row on the sheet, mirrored or not, and how far
 // the tuft's three cards spread. The transform's columns hold the width and
 // height, and in the third the slope of the ground.
-uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D atlas : filter_linear_mipmap, repeat_disable;
 uniform vec3 walker = vec3(0., -1000., 0.);
 uniform float reach = 40.;
 // Creatures and dropped goods nearby: plants lie down round them so that
@@ -91,4 +92,5 @@ void fragment() {
 	// Both faces of a spray look up. Without this the side toward the camera
 	// was lit from below: dark beside a torch, bright once the sun had set.
 	if (!FRONT_FACING) NORMAL = -NORMAL;
+	TONE_PAINTED
 }

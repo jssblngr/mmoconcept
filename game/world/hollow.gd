@@ -15,6 +15,7 @@ extends Node3D
 # and stray comb. That is looks only, set back into the earth, and no more
 # than a few draws to a patch. Client only.
 
+const Tone = preload("res://tone.gd")
 const Ground = preload("res://world/ground.gd")
 const Map = preload("res://world/map.gd")
 const Cave = preload("res://world/pieces/cave.gd")
@@ -213,9 +214,9 @@ static func look(at: Vector2i) -> ShaderMaterial:
 		mat.set_shader_parameter("chewed",WALL)
 		mat.set_shader_parameter("embers",1.0 if which=="warrens" else 0.0)
 		var earth: Array = EARTHS[which]
-		mat.set_shader_parameter("clay_here",Color(earth[0]))
-		mat.set_shader_parameter("dark_here",Color(earth[1]))
-		mat.set_shader_parameter("about_here",Color(earth[2])*earth[3])
+		mat.set_shader_parameter("clay_here",Tone.ink(Color(earth[0])))
+		mat.set_shader_parameter("dark_here",Tone.ink(Color(earth[1])))
+		mat.set_shader_parameter("about_here",Tone.ink(Color(earth[2])*earth[3]))
 		_looks[which] = mat
 	return _looks[which]
 

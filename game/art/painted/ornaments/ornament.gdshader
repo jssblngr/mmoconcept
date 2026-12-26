@@ -3,8 +3,9 @@ shader_type spatial;
 // material. Vertex colour: red is shade, green marks bone, which takes the light from
 // above on either side, alpha is how freely the point swings with the hair it hangs on.
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 
-uniform sampler2D sheet : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D sheet : filter_linear_mipmap, repeat_disable;
 uniform vec3 swing = vec3(0.0);
 
 void vertex() {
@@ -27,4 +28,5 @@ void fragment() {
 	NORMAL = normalize(mix(NORMAL,(VIEW_MATRIX*vec4(0.0,1.0,0.0,0.0)).xyz,.75*COLOR.g));
 	ROUGHNESS = .9;
 	SPECULAR = .1;
+	TONE_PAINTED
 }

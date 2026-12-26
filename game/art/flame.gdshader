@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled, world_vertex_coords;
+#include "res://art/tone.gdshaderinc"
 // A fire (0.44): tongues of flame, embers, a little smoke and the glow round
 // it, all in one draw. Built by world/pieces/flame.gd. Every quad turns to
 // the camera; CUSTOM0 says what it is:
@@ -110,4 +111,5 @@ void fragment() {
 	ALBEDO = color;
 	ALPHA = cover;
 	FOG = misted(VERTEX, cover);
+	TONE_MELTED
 }

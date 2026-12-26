@@ -1596,6 +1596,8 @@ They are gone from today's files. The Git history still has them.
 - **First:** "Fix faults, then battles". Both are [built in 0.87.0](project-status.md#087--five-faults-and-a-battle-to-measure--26-december).
 - **Then, 26 December:** "Start native code". [Begun in 0.88.0](project-status.md#088--the-first-native-code--26-december).
 - **Then, 26 December:** "Build the Mac battle". [Built in 0.88.1](project-status.md#0881--a-battle-to-stand-in--26-december). What it says decides whether drawing or the server comes next.
+- **Then, 26 December:** the battle ran at 1 to 2 frames a second on the creator's M1 Air. "Move Macs to Metal". [Done after 0.88.1](project-status.md#macs-draw-by-metal--26-december). Windows and Linux stay as they are.
+- **On the look, the same day:** "just me or does the game look way better on metal", of Metal without its colours matched. Offered a softer light for everybody, or today's: **"Keep today's look".** So Macs are matched to the others, and the light is not to be softened unasked. [The three looks](project-status.md#macs-draw-by-metal--26-december).
 
 **Chosen in 0.88.0, not said by the creator:** Rust rather than C++, the scripts stay what counts, and only servers use the library. [Why](technical-architecture.md#the-native-part-of-a-big-battle). The step offered before it, looking only at close neighbours in Godot's own language, was left out: a person can be pushed five metres in one step of a crush, so a short list would sometimes have been wrong, and the library is quick enough to look at everybody.
 

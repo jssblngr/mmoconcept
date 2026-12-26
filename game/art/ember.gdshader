@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 // A coal, and what it turns into (ember.gd). heat 0 is black and cold, .5 has
 // a red thread in every crack, 1 is gold with a white heart and a dark crust
 // here and there. It breathes a little and never flickers: a flame does that.
@@ -44,4 +45,6 @@ void fragment() {
 	SPECULAR = .6;
 	vec3 blood = mix(vec3(.55, .008, .012), vec3(1., .06, .03), .25 + .75 * facing);
 	EMISSION = mix(fire * shown * mix(1.1, 1.75, gold), blood * mix(.75, 1., shown) * (.9 + 1.1 * pulse), own) * breath;
+	TONE_PAINTED
+	TONE_SHONE
 }

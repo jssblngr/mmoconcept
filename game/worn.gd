@@ -5,6 +5,7 @@ extends RefCounted
 # has one when data/items.json gives it a cut, the name of its folder in art/worn. The four plain
 # garments every people is painted in are not here: those are painted.gd dye().
 
+const Tone = preload("res://tone.gd")
 const Face = preload("res://face.gd")
 const Tailoring = preload("res://tailoring.gd")
 const FOLDER := "res://art/worn/"
@@ -171,7 +172,7 @@ static func cloth(id: String,folder: String) -> ShaderMaterial:
 	m.set_shader_parameter("usual",maxf(about(folder).light,.05))
 	var item: Dictionary = items()[id]
 	if item.has("dye"):
-		m.set_shader_parameter("dye",Color(item.dye))
+		m.set_shader_parameter("dye",Tone.ink4(Color(item.dye)))
 	Face._paints[[id,"worn"]] = weakref(m)
 	return load("res://under.gd").lately(m)
 

@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode depth_draw_never, shadows_disabled, cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // Snow trodden down into a path (skies.gd draw_paths, trails.gd). COLOR.a is how
 // hard it is packed. The sheet is drawn a little nearer than it lies, so that
 // the ground it is laid on never shows through.
@@ -29,4 +30,5 @@ void fragment() {
 	ROUGHNESS = .8;
 	SPECULAR = .25;
 	ALPHA = clamp(max(trod * .85, side * .55), 0., 1.) * smoothstep(1.5, 6., lying);
+	TONE_LAID_LIT
 }

@@ -3,15 +3,16 @@ shader_type spatial;
 // its light, weave and wear; the cloak, hair and skin change hue where its mask
 // says so (tools/painted_masks.py). Everything else is as painted.
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 
-uniform sampler2D picture : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D picture : filter_linear_mipmap, repeat_enable;
 uniform sampler2D relief : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D mask : filter_linear_mipmap, repeat_enable;
-uniform vec3 wool : source_color = vec3(.6);
-uniform vec3 hair : source_color = vec3(.3);
-uniform vec3 skin : source_color = vec3(.7);
+uniform vec3 wool = vec3(.6);
+uniform vec3 hair = vec3(.3);
+uniform vec3 skin = vec3(.7);
 // How bright each part is as painted: cloak, hair, skin (painted.gd AS_PAINTED).
-uniform vec3 painted : source_color = vec3(.25,.2,.45);
+uniform vec3 painted = vec3(.25,.2,.45);
 
 float lightness(vec3 c) {
 	return dot(c,vec3(.299,.587,.114));
@@ -33,4 +34,5 @@ void fragment() {
 	NORMAL_MAP = texture(relief,UV).rgb;
 	ROUGHNESS = .85;
 	SPECULAR = .3;
+	TONE_PAINTED
 }

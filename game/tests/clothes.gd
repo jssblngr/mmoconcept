@@ -14,6 +14,11 @@ const Tailoring = preload("res://tailoring.gd")
 const Under = preload("res://under.gd")
 var failures := 0
 
+# A colour a shader was given, which it gets as plain numbers (tone.gd).
+static func hue(paint: ShaderMaterial,what: String) -> Color:
+	var v = paint.get_shader_parameter(what)
+	return Color(v.x,v.y,v.z,v.w if v is Vector4 else 1.0)
+
 func check(ok,label):
 	if not ok:
 		failures += 1
@@ -281,7 +286,7 @@ func run():
 		check(rig.has_node("Face"),body+" with a face of today")
 		var outfit: MeshInstance3D = rig.get_node("Outfit")
 		var paint: ShaderMaterial = outfit.material_override
-		check(paint and paint.shader.resource_path.ends_with("painted_gear.gdshader") and paint.get_shader_parameter("shirt")==Tailoring.DYES.flax and paint.get_shader_parameter("garments")!=null,body+" dyed")
+		check(paint and paint.shader.resource_path.ends_with("painted_gear.gdshader") and hue(paint,"shirt")==Tailoring.DYES.flax and paint.get_shader_parameter("garments")!=null,body+" dyed")
 		var n: int = outfit.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()
 		check(n<rig.get_meta("painted_mesh").surface_get_arrays(0)[Mesh.ARRAY_INDEX].size(),body+" without the old head")
 		for field in [Guise.FACE,Guise.HAIR,Guise.BEARD,Guise.ORNAMENT]:
@@ -339,7 +344,7 @@ func run():
 				check(corners(rig.get_node("Under"))<legs and corners(rig.get_node("Face"))==neck,"%s %d only the legs" % [body,face])
 				actor.dress("","","","oat","")
 				var hose := kinds(rig.get_node("Under"))
-				check(rig.get_node("Under").material_override.get_shader_parameter("trousers")==Tailoring.DYES.oat and 2 in hose and not 1 in hose,body+" in trousers alone")
+				check(hue(rig.get_node("Under").material_override,"trousers")==Tailoring.DYES.oat and 2 in hose and not 1 in hose,body+" in trousers alone")
 				check(lowest(rig.get_node("Under"))<.03,body+" still has feet in them")
 				actor.dress("","","","","surf")
 				check(1 in kinds(rig.get_node("Under")) and not 2 in kinds(rig.get_node("Under")),body+" in linen")

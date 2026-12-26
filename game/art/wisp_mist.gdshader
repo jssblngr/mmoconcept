@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled, shadows_disabled, depth_draw_never, depth_test_disabled, cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // What somebody sees who is only a light (wisp_view.gd). Drawn over the whole
 // view: the land close by is a shape in the mist, further off there is nothing,
 // and where its owner has never walked it stands like a bank. Warm things,
@@ -8,9 +9,9 @@ uniform sampler2D depth_map : hint_depth_texture, repeat_disable, filter_nearest
 uniform sampler2D known : repeat_disable, filter_linear;  // metres into known land, 0 to 1
 uniform vec4 box;            // its west, its south (as z) and how wide it is
 uniform vec3 at;             // the light, or after it the body
-uniform vec3 thin : source_color = vec3(.30, .38, .52);
-uniform vec3 thick : source_color = vec3(.44, .52, .64);
-uniform vec3 fire : source_color = vec3(1., .62, .30);
+uniform vec3 thin = vec3(.30, .38, .52);
+uniform vec3 thick = vec3(.44, .52, .64);
+uniform vec3 fire = vec3(1., .62, .30);
 uniform float amount : hint_range(0., 1.) = 0.;
 uniform float opened = 0.;   // metres round the body that have cleared again
 uniform float dense = 0.;    // 1: earth over everything, not mist
@@ -19,7 +20,7 @@ uniform vec4 warm[24];       // where, and how much
 uniform int warms = 0;
 uniform vec4 calling[8];     // a settlement: east, north, how bright
 uniform int calls = 0;
-uniform vec3 hearth : source_color = vec3(1., .66, .36);
+uniform vec3 hearth = vec3(1., .66, .36);
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 1., 1.);
@@ -89,4 +90,5 @@ void fragment() {
 	veil *= opened > 0. ? smoothstep(opened - 9., opened + 8., away) : 1.;
 	ALBEDO = mix(mist, vec3(1., .74, .36), max(rim * .85, gold * exp(-away / 9.)));
 	ALPHA = clamp(max(veil * amount, max(rim * .30 * gold, gold * (.12 + .62 * exp(-away / 5.))) * amount), 0., 1.);
+	TONE_LAID
 }

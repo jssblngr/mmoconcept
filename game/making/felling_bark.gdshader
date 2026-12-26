@@ -2,6 +2,7 @@
 // the colour is how much bark: 1 is furrowed, 0 is bare wood with its rings.
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 varying vec3 here;
 
 void vertex() {
@@ -26,4 +27,5 @@ void fragment() {
 	ALBEDO = COLOR.rgb * rough;
 	ROUGHNESS = 1.;
 	SPECULAR = .1;
+	TONE_PAINTED
 }

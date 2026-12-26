@@ -1,6 +1,7 @@
 // Dead spruce wood (daze/snag.gd): grey, split along the grain, pale where it broke.
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 varying vec3 at;
 
 float spot(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); }
@@ -22,4 +23,5 @@ void fragment() {
 	ALBEDO = wood * (1. - .85 * COLOR.g);
 	ROUGHNESS = .95;
 	SPECULAR = .15;
+	TONE_PAINTED
 }

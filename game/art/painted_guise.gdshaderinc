@@ -1,7 +1,7 @@
 // What a painted figure's colours are made of. painted_guise.gdshader is a traveller in the
 // painted outfit, painted_gear.gdshader and painted_under.gdshader one in clothes of their own
 // and without, painted_garb.gdshader a resident, whose cloth has colours of its own too.
-uniform sampler2D picture : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D picture : filter_linear_mipmap, repeat_enable;
 uniform sampler2D relief : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D look : filter_linear_mipmap, repeat_enable, hint_default_black;
 // Dark markings at 0, the coat's own colour in the middle, its pale parts at 1.
@@ -85,9 +85,8 @@ vec3 worsted(vec3 colour,vec3 now,float light,vec3 was) {
 #endif
 
 // The picture's colour here with everything they chose laid on, in the picture's own space.
-vec3 guised(vec3 raw,vec2 at,bool same) {
+vec3 guised(vec3 was,vec2 at) {
 	vec4 part = texture(look,at);
-	vec3 was = seen(raw,same);
 	float light = lightness(was);
 	vec3 now = was;
 	if (own_skin) {

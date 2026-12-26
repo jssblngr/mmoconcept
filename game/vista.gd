@@ -21,6 +21,7 @@ extends Node3D
 # pixel every 16 m), the sea and the hills outside it, a sky, and haze that
 # begins beyond the ordinary view. All of it is prototype tuning.
 
+const Tone = preload("res://tone.gd")
 const Ground = preload("res://world/ground.gd")
 const Map = preload("res://world/map.gd")
 const Shun = preload("res://shun.gd")
@@ -150,8 +151,8 @@ func build(owner_):
 	sky.mesh = dome
 	var air := ShaderMaterial.new()
 	air.shader = preload("res://art/sky.gdshader")
-	air.set_shader_parameter("haze",HAZE)
-	air.set_shader_parameter("zenith",ZENITH)
+	air.set_shader_parameter("haze",Tone.ink(HAZE))
+	air.set_shader_parameter("zenith",Tone.ink(ZENITH))
 	sky.material_override = air
 	sky.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sky.extra_cull_margin = 20000

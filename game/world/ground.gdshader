@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // Ground of one workshop tile. kinds holds one painted pixel per metre
 // (0 grass, 1 earth, 2 cobbles, 3 sand, 4 water, 5 cliff, 6 deck over water,
 // stored as 40 × kind).
@@ -10,13 +11,13 @@ render_mode cull_disabled;
 // point wins. Edges read as a trodden verge or a wandering shoreline rather
 // than a blur. Steering, footing and collision still use the painted pixels.
 uniform sampler2D kinds : filter_nearest, repeat_disable;
-uniform sampler2D causeway : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D causeway : filter_linear_mipmap, repeat_disable;
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
-uniform sampler2D shingle : source_color, repeat_enable, filter_linear_mipmap;
+uniform sampler2D shingle : repeat_enable, filter_linear_mipmap;
 uniform sampler2D glare : repeat_enable, filter_linear; // art/waves.gdshader
 uniform sampler2D lanes : filter_linear, repeat_disable;
 uniform sampler2D biome : filter_linear, repeat_disable, hint_default_transparent;
-uniform sampler2DArray floors : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2DArray floors : filter_linear_mipmap, repeat_enable;
 #include "res://world/room.gdshaderinc"
 uniform float dim = 1.0;
 uniform float pixel_size = 1.0;
@@ -353,4 +354,6 @@ void fragment() {
 	ALBEDO = color * dim * light;
 	ROUGHNESS = rough;
 	SPECULAR = shine;
+	TONE_PAINTED
+	TONE_SHONE
 }

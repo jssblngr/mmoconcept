@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode ambient_light_disabled;
+#include "res://art/tone.gdshaderinc"
 // Inside a cave (0.46, world/pieces/cave.gd). The rock of the sea cliffs with
 // nothing growing on it, and a damp earth floor where the vertex says so (no
 // alpha). What light there is outside falls in through the mouth, widening and
@@ -108,6 +109,8 @@ void fragment() {
 	EMISSION = ALBEDO * ((min(sky, vec3(3.2)) + hint) * spill * takes + hang);
 	// The sun itself stops at the arch.
 	day = .6 * (1. - smoothstep(-.5, 3.5, deep)) * takes;
+	TONE_PAINTED
+	TONE_SHONE
 }
 
 void light() {

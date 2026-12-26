@@ -18,6 +18,7 @@ extends RefCounted
 # world darkens round them. Prototype tuning.
 
 const Clock = preload("res://clock.gd")
+const Tone = preload("res://tone.gd")
 # hour, lamp colour, lamp energy, fill colour, fill energy, haze, zenith,
 # saturation, contrast. Blended between rows, round midnight.
 const HOURS := [
@@ -251,6 +252,7 @@ func show_hour(h: float):
 	sun.visible = now.energy>.01
 	env.ambient_light_color = now.fill
 	env.ambient_light_energy = now.fill_energy
+	Tone.sun(sun,env)
 	env.adjustment_saturation = now.saturation
 	env.adjustment_contrast = now.contrast
 	env.fog_light_color = now.haze
@@ -278,8 +280,8 @@ func show_hour(h: float):
 	RenderingServer.global_shader_parameter_set("air_sun",disc if glow>dark and h>12.0 else seen)
 	RenderingServer.global_shader_parameter_set("air_road",ROAD*glow*clear*float(h>12.0) if glow>dark else MOON_ROAD*dark*Clock.moonlight(h,moon)*clear)
 	if sky:
-		sky.set_shader_parameter("haze",now.haze)
-		sky.set_shader_parameter("zenith",now.zenith)
+		sky.set_shader_parameter("haze",Tone.ink(now.haze))
+		sky.set_shader_parameter("zenith",Tone.ink(now.zenith))
 		sky.set_shader_parameter("night",dark)
 		sky.set_shader_parameter("sun",disc)
 		sky.set_shader_parameter("moon",seen)

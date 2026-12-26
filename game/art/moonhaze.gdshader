@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 // The air about somebody who has some moonlight on them (moonglow.gd), and a few
 // specks of it that drift up out of the ground and go out. Faces the viewer.
 // One quad for the air and one for each speck: UV2.x is 0 or the speck's number.
@@ -36,4 +37,5 @@ void fragment() {
 	vec3 spark = MOON_PALE * smoothstep(1., .2, d) * 1.1;
 	ALBEDO = mix(air, spark, speck) * bright * strength;
 	ALPHA = 1.;
+	TONE_ADDED
 }

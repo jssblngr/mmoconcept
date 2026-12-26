@@ -2,12 +2,13 @@ shader_type spatial;
 // The plain body under the clothes (under.gd): skin and linen as painted, in their own colours,
 // and the trousers that are worn over it when there is no tunic or no boots to go with them.
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 
 #include "res://art/painted_guise.gdshaderinc"
-uniform vec4 trousers : source_color = vec4(.5,.5,.5,1.0);
+uniform vec4 trousers = vec4(.5,.5,.5,1.0);
 // The clean edges of the clothes beside it are dyed as those are (painted_gear.gdshader).
-uniform vec4 shirt : source_color = vec4(0.0);
-uniform vec4 boots : source_color = vec4(0.0);
+uniform vec4 shirt = vec4(0.0);
+uniform vec4 boots = vec4(0.0);
 uniform vec3 usual = vec3(.3);
 
 // How the face that is worn is coloured where the neck meets it, all round from the back, beside the middle one of the
@@ -35,9 +36,9 @@ void fragment() {
 	vec3 tone = mix(vec3(1.0),mix(beside[int(turn)%24],beside[(int(turn)+1)%24],fract(turn)),told*COLOR.b);
 	// A coat or a hide has its light in its look and not here, so for those it is laid on after.
 	if (kind==0) {
-		raw = OUTPUT_IS_SRGB ? raw*tone : pow(seen(raw,false)*tone,vec3(2.2));
+		raw *= tone;
 	}
-	vec3 now = guised(raw,UV,OUTPUT_IS_SRGB)*(kind==0 ? vec3(1.0) : tone);
+	vec3 now = guised(raw,UV)*(kind==0 ? vec3(1.0) : tone);
 	vec3 end = face_skin_was*mix(meets[int(turn)%24],meets[(int(turn)+1)%24],fract(turn));
 	if (face_own_skin) {
 		vec3 flush = (end/max(lightness(end),.02))/(face_skin_was/lightness(face_skin_was));
@@ -48,16 +49,17 @@ void fragment() {
 	// What it is, in eighths (under.gd).
 	int sort = int(UV2.y*8.0+.1);
 	if (sort==2 || sort==3) {
-		now = seen(dyed(raw,trousers,.478,1.0),OUTPUT_IS_SRGB);
+		now = dyed(raw,trousers,.478,1.0);
 	} else if (sort==4) {
-		now = seen(dyed(raw,boots,usual.b,1.0),OUTPUT_IS_SRGB);
+		now = dyed(raw,boots,usual.b,1.0);
 	} else if (sort==5) {
-		now = seen(dyed(raw,shirt,usual.r,1.0),OUTPUT_IS_SRGB);
+		now = dyed(raw,shirt,usual.r,1.0);
 	}
-	ALBEDO = OUTPUT_IS_SRGB ? now : pow(now,vec3(2.2));
+	ALBEDO = now;
 	NORMAL_MAP = mix(texture(relief,UV).rgb,vec3(.5,.5,1.0),close);
 	// As on a face (painted_face.gdshader): any sheen greys the skin, and the neck would not match.
 	// The hands are the clothed figure's, which has some (painted_gear.gdshader).
 	ROUGHNESS = .85;
 	SPECULAR = .3*COLOR.a;
+	TONE_PAINTED
 }

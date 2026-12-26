@@ -5,12 +5,13 @@
 // position, so weave and grain stay fixed on the cloth while it moves.
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 
-uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D atlas : filter_linear_mipmap, repeat_disable;
 // R wool twill, G linen weave, B leather grain, A wear (tools/fabric.py).
 uniform sampler2D detail : hint_default_white, filter_linear_mipmap, repeat_enable;
 // Development dye: multiplies everything.
-uniform vec4 tint : source_color = vec4(1.0);
+uniform vec4 tint = vec4(1.0);
 
 const float PAINTED = 0.0;
 const float WOOL = 1.0;
@@ -147,4 +148,5 @@ void fragment() {
 	METALLIC = metal;
 	RIM = rim;
 	RIM_TINT = 0.7;
+	TONE_PAINTED
 }

@@ -15,6 +15,11 @@ const FAR := {"short": .30, "medium": .50, "long": .95, "waist": .95, "none": 0.
 var checks := 0
 var failures := 0
 
+# A colour a shader was given, which it gets as plain numbers (tone.gd).
+static func hue(paint: ShaderMaterial,what: String) -> Color:
+	var v = paint.get_shader_parameter(what)
+	return Color(v.x,v.y,v.z,v.w if v is Vector4 else 1.0)
+
 func _initialize():
 	run.call_deferred()
 
@@ -89,7 +94,7 @@ func run():
 			check(box.end.y>head.y and box.end.y<head.y+.45,name+" sits on the head")
 			check(box.position.y>head.y-FAR[Hair.STYLES[style].length],"%s hangs %.2f m"%[name,head.y-box.position.y])
 			var paint: ShaderMaterial = hair.get_surface_override_material(0)
-			check(paint and paint.get_shader_parameter("sheet") is Texture2D and paint.get_shader_parameter("tint")==Hair.NATURAL[body],name+" is tinted")
+			check(paint and paint.get_shader_parameter("sheet") is Texture2D and hue(paint,"tint")==Hair.NATURAL[body],name+" is tinted")
 			whole(hair.mesh,name)
 			round_plaits(hair.mesh,name)
 			Hair.tuck(rig,true)

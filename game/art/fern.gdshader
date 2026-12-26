@@ -1,8 +1,9 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley;
+#include "res://art/tone.gdshaderinc"
 
-uniform sampler2D cloth : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
-uniform sampler2D face : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D cloth : filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D face : filter_linear_mipmap_anisotropic, repeat_disable;
 
 #include "res://art/mantle_motion.gdshaderinc"
 
@@ -208,4 +209,6 @@ void fragment() {
 	ROUGHNESS = 0.86 - polish * 0.5;
 	SPECULAR = 0.17 + polish * 0.2;
 	EMISSION = ALBEDO * (vec3(0.18, 0.15, 0.12) + embroidery + rim * vec3(0.10, 0.07, 0.024));
+	TONE_PAINTED
+	TONE_SHONE
 }

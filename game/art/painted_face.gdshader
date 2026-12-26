@@ -4,8 +4,9 @@ shader_type spatial;
 // each part is. Red is brows and lashes, green skin, blue the iris. The fourth
 // channel is stubble, which is not in the picture, so a chin can be clean.
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 
-uniform sampler2D picture : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D picture : filter_linear_mipmap, repeat_disable;
 uniform sampler2D relief : hint_normal, filter_linear_mipmap, repeat_disable;
 uniform sampler2D look : filter_linear_mipmap, repeat_disable, hint_default_black;
 
@@ -34,10 +35,6 @@ float lightness(vec3 c) {
 	return dot(c,vec3(.299,.587,.114));
 }
 
-vec3 seen(vec3 c,bool same) {
-	return same ? c : pow(max(c,vec3(0.0)),vec3(1.0/2.2));
-}
-
 vec3 lit(vec3 colour,float light,float was) {
 	float r = max(light,.004)/max(was,.02);
 	float lift = clamp((lightness(colour)-was)*1.1,0.0,.5);
@@ -48,7 +45,7 @@ vec3 lit(vec3 colour,float light,float was) {
 
 void fragment() {
 	vec4 part = texture(look,UV);
-	vec3 was = seen(texture(picture,UV).rgb,OUTPUT_IS_SRGB);
+	vec3 was = texture(picture,UV).rgb;
 	float turn = (atan(COLOR.r*2.0-1.0,COLOR.g*2.0-1.0)/TAU+.5)*24.0;
 	float close = told*(1.0-smoothstep(.12,1.0,COLOR.b));
 	was = mix(was,skin_was*mix(meets[int(turn)%24],meets[(int(turn)+1)%24],fract(turn)),close);
@@ -80,9 +77,10 @@ void fragment() {
 		now = mix(now,stubble*mix(shade,1.0,.25),clamp(max(max(grown.r,grown.g),max(grown.b,grown.a)),0.0,1.0));
 	}
 	now = clamp(now,0.0,1.0);
-	ALBEDO = OUTPUT_IS_SRGB ? now : pow(now,vec3(2.2));
+	ALBEDO = now;
 	NORMAL_MAP = mix(texture(relief,UV).rgb,vec3(.5,.5,1.0),close);
 	ROUGHNESS = .85;
 	// Its light is in the picture. Any sheen shows as grey slivers where a fold turns away.
 	SPECULAR = 0.0;
+	TONE_PAINTED
 }

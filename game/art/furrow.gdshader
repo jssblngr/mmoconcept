@@ -3,6 +3,7 @@ render_mode depth_draw_never, shadows_disabled;
 // Where something heavy was dragged through the needles (furrow_view.gd). UV.x: metres
 // along it. UV.y: across, from -1 to 1. COLOR.r: how old, COLOR.g: 0 at either end.
 #include "res://art/weather.gdshaderinc"
+#include "res://art/tone.gdshaderinc"
 varying float old;
 varying float end;
 
@@ -29,4 +30,5 @@ void fragment() {
 	// It goes in patches, and never all at once.
 	float left = smoothstep(old * 1.25 - .25, old * 1.25, rough * .7 + fine * .3 + .02);
 	ALPHA = max(bare * .9, bank * .8) * left * end * (1. - smoothstep(.8, 1., old));
+	TONE_LAID_LIT
 }

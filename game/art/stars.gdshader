@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, skip_vertex_transform, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 // The ordinary stars (star_signs.gd). VERTEX is a direction on the sphere of the
 // sky, which the node turns. Each star is a small ball of light cut by that
 // sphere: UV is how far from its middle, UV2.y how far off the middle was cut,
@@ -27,4 +28,5 @@ void fragment() {
 	// Behind the moon, also behind its dark side.
 	float bare = smoothstep(.95, 1.03, distance(normalize(toward), moon) / .0205);
 	ALBEDO = tint * light * bare * (1. - smoothstep(.1, .5, length(vec3(UV, UV2.y))));
+	TONE_ADDED
 }

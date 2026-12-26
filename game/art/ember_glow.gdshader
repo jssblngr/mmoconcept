@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 // The soft light about an ember in the hand (ember.gd). Always faces the
 // viewer. Small and even: a torch's light belongs to lamps.gd.
 uniform float heat = 1.0;
@@ -28,4 +29,5 @@ void fragment() {
 	// Light on light, but a mirror with nothing behind it (satchel.gd) has to
 	// be told how much of it there is.
 	ALPHA = glow * .4;
+	TONE_MELTED
 }

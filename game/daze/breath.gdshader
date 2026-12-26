@@ -1,6 +1,7 @@
 // One breath in the cold, seen from any side (daze/daze.gd).
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 uniform float age = 1.;          // 0 as it leaves the mouth, 1 when it has gone
 uniform float light = 1.;
 uniform float seed = 0.;
@@ -24,4 +25,5 @@ void fragment() {
 	float body = smoothstep(1., .25, far + .75 * (cloud(UV * 4. + seed - age) - .5));
 	ALBEDO = vec3(.90, .95, 1.) * light;
 	ALPHA = body * smoothstep(0., .10, age) * (1. - age * age) * .95;
+	TONE_LAID
 }

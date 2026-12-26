@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, depth_test_disabled, cull_front, shadows_disabled, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 // Moonlight on the ground about somebody (moonglow.gd): ripples of light over
 // everything near them, and a ring that spreads from each step, as on water.
 // A box round them is drawn from the inside. For each point of it the depth
@@ -50,4 +51,5 @@ void fragment() {
 	// Faded in the colour, as in healing.gdshader.
 	ALBEDO = lit * strength;
 	ALPHA = 1.;
+	TONE_ADDED
 }

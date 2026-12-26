@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 varying vec3 world;
 void vertex() {
@@ -12,4 +13,5 @@ void fragment() {
 	vec3 bark = mix(vec3(.135,.084,.059),vec3(.51,.37,.23),furrow);
 	ALBEDO = mix(bark,vec3(.21,.24,.11),root)*(.52+.95*grain_light);
 	ROUGHNESS = 1.;
+	TONE_PAINTED
 }

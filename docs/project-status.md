@@ -2,18 +2,43 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## Macs draw by Metal · 26 December
+
+**Creator direction.** "Move Macs to Metal".
+
+**On `main` since 26 December, at the creator’s word:** "merge and then lets run that mac test again and compare". Built and tested on Linux, parts of it on the creator's Mac. Version, protocol, saves and land as in 0.88.1, so nobody has to update together.
+
+- **Macs draw by Metal, Apple's own way,** instead of its old OpenGL. On the creator's M1 Air 20 people against 20 hounds went from 6 to 74 frames a second, and 100 against 100 from 2 to 7, both measured before the colours were matched. [Results](playtesting.md#on-the-mac)
+- **It looks as it did.** The two renderers add light up differently, so every shader and lamp now says what it means in both. [How](technical-architecture.md#macs-draw-by-metal)
+- **A fault in Godot would have frozen the game for good** now and then on a Mac. It is worked around, and shown to be on the creator's Mac. [The freeze](playtesting.md#the-freeze)
+- **The first start takes longer,** up to a minute or two behind the loading bar. After that it is quicker than before.
+- **Windows and Linux are as they were.**
+
+**The look stays as it is, at the creator's word.** Seen without the matching, Metal had looked "way better" to the creator: softer sun, less acid greens, more to see in the shadows, though boats and barrels go too dark, the sea milky and hounds grey. Offered that softer light for everybody or today's look, the creator chose: "Keep today's look".
+
+![Today, Metal as it comes, and Metal matched](art/metal/three-looks.jpg)
+
+**Still proposed, not begun:** pose everybody once a picture instead of once a step, which is most of what is left in the biggest fights.
+
+**Mac route, ten minutes.**
+1. Quit Godot, pull `main`, open the project once, let the import finish and quit.
+2. Start the game. The first start may take a minute or two. The second should be quick.
+3. Walk about in Pebblewick by day and at night, go indoors, look at the sea. *To judge:* is anything the wrong colour, too bright or too dark?
+4. Double-click **Battle Kettlewick.command**, Return twice, `m`, Return. *To send:* the lines that begin with "Battle". The first now says "by metal".
+
 ## 0.88.1 · A battle to stand in · 26 December
 
 **Creator direction.** "Build the Mac battle".
 
-**On `main` since 26 December, at the creator’s word:** "Merge to main". Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.88.1`, protocol 79, saves and land as in 0.88.0.
+**On `main` since 26 December, at the creator’s word:** "Merge to main". Built and tested on Linux, then measured on the creator’s Mac. **Host and players update together.** Version `0.88.1`, protocol 79, saves and land as in 0.88.0.
 
 ![A hundred dressed travellers among a hundred hounds, seen from the middle](art/battle/hundred.jpg)
 
 - **Battle Kettlewick.command** sets you down in the middle of 100 people and 100 hounds, or as many as you type, with the real game and a server of its own. It says how smoothly it runs, on the screen and in Terminal. Nobody else is real, you can't stay down, and your travellers and worlds are not touched.
 - **A crash is gone.** The game closed if another player went out of sight between their swing and the moment it landed.
 - **A crowd can be drawn.** With 60 dressed players in the square the picture fell into shards: the renderer has room for about 250 things with a value of their own, and each of them took about four. Now none does. It looks the same, dot for dot. [How](technical-architecture.md#056--one-world)
-- **What is slow now** is moving the other players about, two thirds of a client's step in such a fight. On the test computer 100 against 100 take twice the time there is. Only the Mac can say what that means on a Mac. [Results](playtesting.md#0881--a-battle-to-stand-in)
+- **Tried on the creator's M1 Air the same day: 1 to 2 frames a second,** and 6 with 20 against 20. Nearly all of it is Apple's old OpenGL putting each piece of clothing into its pose. By Metal, Apple's own way, 20 against 20 run at 74 and 100 against 100 at 7. [Results](playtesting.md#on-the-mac)
+- **Next:** [draw by Metal on Macs](#macs-draw-by-metal--26-december).
 
 **Mac route, five minutes.**
 1. Quit Godot, pull `main`, open the project once, let the import finish and quit.

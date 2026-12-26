@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, depth_draw_never, shadows_disabled, cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // A foot in a puddle (skies.gd splash): a ring that widens, and a few drops
 // thrown up. COLOR: rg which way a drop goes, b how fast, a 1 for a drop and 0
 // for the ring. INSTANCE_CUSTOM: x how large, y when, in seconds.
@@ -37,4 +38,5 @@ void fragment() {
 	ALBEDO = pow(max(light, vec3(0.)), vec3(2.2));
 	float ring = smoothstep(.16, 0., abs(r - .84)) + .45 * smoothstep(.12, 0., abs(r - .52));
 	ALPHA = mix(ring * .55 * (1. - smoothstep(.15, .75, age)), smoothstep(1., .55, r) * .8, step(.5, drop));
+	TONE_LAID
 }

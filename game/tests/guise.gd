@@ -14,6 +14,11 @@ const World = preload("res://world.gd")
 var failures := 0
 var checks := 0
 
+# A colour a shader was given, which it gets as plain numbers (tone.gd).
+static func hue(paint: ShaderMaterial,what: String) -> Color:
+	var v = paint.get_shader_parameter(what)
+	return Color(v.x,v.y,v.z,v.w if v is Vector4 else 1.0)
+
 func check(ok: bool,label: String):
 	checks += 1
 	if not ok:
@@ -289,15 +294,15 @@ func combed(bodies: Array):
 			var hair: MeshInstance3D = bones.get_node_or_null("Hair")
 			check((hair==null)==(style==Hair.NO_CREST) and bones.find_children("Hair*","MeshInstance3D",true,false).size()==(0 if hair==null else 1),"%s %d is worn, and only that" % [body,style])
 			if hair:
-				check(hair.get_surface_override_material(0).get_shader_parameter("tint")==natural,"%s %d in their own colour" % [body,style])
+				check(hue(hair.get_surface_override_material(0),"tint")==natural,"%s %d in their own colour" % [body,style])
 			guise[Guise.TONE] = Guise.offers(body,Guise.TONE)[-1]
 			guise[Guise.SKIN] = Guise.offers(body,Guise.SKIN)[2]
 			actor.set_guise(guise)
 			if hair:
 				# A headscarf takes the colour itself, and the hair beside it stays as it was.
 				var chosen_ink := Color(Guise.entry(body,Guise.TONE,guise[Guise.TONE])[1])
-				var worn_ink: Color = hair.get_surface_override_material(0).get_shader_parameter("tint")
-				var cloth = hair.get_surface_override_material(0).get_shader_parameter("dye")
+				var worn_ink: Color = hue(hair.get_surface_override_material(0),"tint")
+				var cloth = hue(hair.get_surface_override_material(0),"dye")
 				check(bones.get_node("Hair")==hair and worn_ink==(natural if style==Hair.SCARF else chosen_ink) and (cloth==chosen_ink if style==Hair.SCARF else cloth.is_equal_approx(Hair.MADDER)),"%s %d in another" % [body,style])
 				check((Guise.title(body,Guise.TONE,guise)=="Scarf colour")==(style==Hair.SCARF),"%s %d: the mirror says what it colours" % [body,style])
 			check(bones_face(actor)!=null and outfit.mesh.get_surface_count()==1,"%s %d: no painted scalp" % [body,style])
@@ -316,7 +321,7 @@ func combed(bodies: Array):
 		other.set_guise(chosen)
 		chosen[Guise.TONE] = Guise.offers(body,Guise.TONE)[-1]
 		other.set_guise(chosen)
-		check(bones.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint")==natural,body+": dyeing one leaves the other")
+		check(hue(bones.get_node("Hair").get_surface_override_material(0),"tint")==natural,body+": dyeing one leaves the other")
 		other.queue_free()
 		for i in 20:
 			actor.pose(Vector2(.0,.09),1/60.,preload("res://player.gd").new())
@@ -333,7 +338,7 @@ func combed(bodies: Array):
 				pair[i].dress("","","flax")
 				pair[i].set_body(body)
 				pair[i].set_guise([1,0,last,0,0,0,0,0,0])
-			var tints := func(): return pair.map(func(who): return who.skeleton.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint"))
+			var tints := func(): return pair.map(func(who): return hue(who.skeleton.get_node("Hair").get_surface_override_material(0),"tint"))
 			var both: Array = tints.call()
 			pair[1].set_guise([1,0,last,Guise.offers(body,Guise.TONE)[-1],0,0,0,0,0])
 			var then: Array = tints.call()
@@ -364,7 +369,7 @@ func crowns(actor: Node3D,body: String,offers: Array):
 			guise[Guise.HAIR] = style
 			var wants: int = style if style else comes
 			var name := "%s_%d, crown %d" % [body,face,style]
-			var tint := func(): return bones.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint")
+			var tint := func(): return hue(bones.get_node("Hair").get_surface_override_material(0),"tint")
 			actor.set_guise(guise)
 			check(heads_of_hair(bones)==int(wants>0 and wants!=Guise.Hair.NO_CREST),name+" is worn, or none")
 			if heads_of_hair(bones)==0:
@@ -438,12 +443,12 @@ func adorned():
 		if Hair.SCARF in Hair.styles(body):
 			actor.set_guise([1,0,Hair.SCARF,0,0,0,0,0,0,0])
 			var own_paint: Material = bones.get_node("Face").material_override
-			var own_ink: Color = bones.get_node("Hair").get_surface_override_material(0).get_shader_parameter("tint")
+			var own_ink: Color = hue(bones.get_node("Hair").get_surface_override_material(0),"tint")
 			actor.set_guise([1,0,Hair.SCARF,15,0,0,0,0,0,0])
 			var scarf: MeshInstance3D = bones.get_node("Hair")
-			check(scarf.get_surface_override_material(0).get_shader_parameter("dye")==Color(Guise.entry(body,Guise.TONE,15)[1]) and scarf.get_surface_override_material(0).get_shader_parameter("tint")==own_ink and bones.get_node("Face").material_override==own_paint,body+": a dyed scarf over her own hair")
+			check(hue(scarf.get_surface_override_material(0),"dye")==Color(Guise.entry(body,Guise.TONE,15)[1]) and hue(scarf.get_surface_override_material(0),"tint")==own_ink and bones.get_node("Face").material_override==own_paint,body+": a dyed scarf over her own hair")
 			actor.set_guise([1,0,Hair.SCARF,0,0,0,0,0,0,0])
-			check(bones.get_node("Hair").get_surface_override_material(0).get_shader_parameter("dye").is_equal_approx(Hair.MADDER) and Guise.swatch(body,Guise.TONE,0,[1,0,Hair.SCARF,0,0,0,0,0,0,0])==[Hair.MADDER],body+": and madder when nobody has dyed it")
+			check(hue(bones.get_node("Hair").get_surface_override_material(0),"dye").is_equal_approx(Hair.MADDER) and Guise.swatch(body,Guise.TONE,0,[1,0,Hair.SCARF,0,0,0,0,0,0,0])==[Hair.MADDER],body+": and madder when nobody has dyed it")
 		# Under a hood it goes, and comes back. It is no paint, and costs none.
 		var own: int = Hair.styles(body).slice(1).filter(func(s): return Ornament.goes(body,s,1))[0]
 		actor.set_guise([1,0,own,0,0,0,0,0,0,1])
@@ -596,9 +601,9 @@ func bearded():
 				check(count<=(2500 if really in range(8,15) else 1300) and beard.mesh.get_surface_count()==1,"%s: %d triangles" % [name,count])
 				# As the hair, and then as chosen.
 				var hair: Color = Face.tint(body,face,null)
-				check(beard.get_surface_override_material(0).get_shader_parameter("tint")==hair,name+": like the hair")
+				check(hue(beard.get_surface_override_material(0),"tint")==hair,name+": like the hair")
 			var dyed := [face,0,0,9,7,0,0,0,0,0]
-			var tint := func(): return bones.get_node("Beard").get_surface_override_material(0).get_shader_parameter("tint")
+			var tint := func(): return hue(bones.get_node("Beard").get_surface_override_material(0),"tint")
 			actor.set_guise(dyed)
 			check(tint.call()==Color(Guise.LISTS.hairs[8][1]),"%s_%d: dyed with the hair" % [body,face])
 			dyed[Guise.BEARD_TONE] = 14
@@ -630,7 +635,7 @@ func bearded():
 		other.dress("","","flax")
 		other.set_body(body)
 		other.set_guise([2,0,0,0,8,3,0,0,0,0])
-		check(long.get_surface_override_material(0).get_shader_parameter("tint")==Face.tint(body,2,null),body+": dyeing one beard leaves the other")
+		check(hue(long.get_surface_override_material(0),"tint")==Face.tint(body,2,null),body+": dyeing one beard leaves the other")
 		other.queue_free()
 		actor.set_guise([])
 		check(bones.get_node_or_null("Beard")==null,body+": gone with the face")

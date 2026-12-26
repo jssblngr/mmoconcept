@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, unshaded;
+#include "res://art/tone.gdshaderinc"
 // A roof lifted for the eye still keeps the sun out (0.58, walk_in.gd). This is
 // drawn into the shadow map only: the whole house, less whatever stands between
 // the light and a window or a doorway. Everything a ray would have to pass on
@@ -65,4 +66,5 @@ void fragment() {
 		discard;
 	}
 	ALBEDO = vec3(0.);
+	TONE_PAINTED
 }

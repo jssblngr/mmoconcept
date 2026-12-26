@@ -3149,9 +3149,18 @@ The Mac's frame rate is unknown until it's tried.
 
 **Joined with main 0.87.0** and run again: the same suites, daze and life, 0 failures. Not run: accounts, sharing, select, shared and online, because this changes nothing that is sent or saved.
 
+## Something in the Blackspruce · joined with Metal
+
+Version 0.89.0, protocol 80, all three steps on main 40a5be5e. Linux, Godot 4.7.2.
+
+- 0 failures: tone, dragged, shun, fauna_art, grafted_start, the seven suites, respawn, creatures, content, chunking, wisp, daze, water, blows. `tools/online.sh`, `tools/shun.sh` and `tools/dragged.sh` passed. The thread's shader changed after that; tone, fauna_art and grafted_start ran again.
+- **Drawn both ways on Linux:** `grafted_views.gd` with OpenGL and with `--rendering-method mobile` on a software Vulkan. The pale heads, the pull and the furrow look the same. The thread turned into a row of beads with Mobile and has a rule of its own there now. This is Vulkan and not Metal, so a Mac still has to show it.
+- **Not ours, but seen on the way:** by day the spruces round a clearing (5648, 3390) come out far darker with Mobile than with OpenGL. `dragging` in `grafted_views.gd` shows it in `furrow-day.png`.
+- **On the Mac, look at** the row of pale heads at the edge of a torch's light, the hair-thin thread by the flame, and the furrow by torch and by day.
+
 ## Something in the Blackspruce · the dragging
 
-Step 3 of 3, on top of 0.89.0, with 0.90.0 and protocol 81 as placeholders. Linux, Godot 4.7.2. Not tried on a Mac.
+Step 3 of 3, in 0.89.0 with the other two. Linux, Godot 4.7.2. Not tried on a Mac.
 
 | Check | Result |
 | --- | --- |
@@ -3175,3 +3184,63 @@ Step 2 of 3, version 0.89.0, protocol 80, joined with main 0.88.1. Linux, Godot 
 | `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` | Passed, before that mend. |
 | `sh tools/melee.sh` | The native part and the scripts end the same, in 75,009 sums and ten battles. These creatures are not among the ten. |
 | `tests/walls.gd` | 5 failures, the same five as on main 0.88.1 without this work. |
+
+### On the Mac
+
+**What the creator sent,** 26 December, M1 Air, measured by **Battle Kettlewick.command**, 100 against 100 at 1920 × 1080: 80 frames a second on open ground, 1 to 2 in the battle, the same at every level of detail. 13 to 26 ms to move everybody, 410 to 497 to draw them.
+
+**Why.** Measured the same day on the same Mac with a probe that is not in the repository. The Compatibility renderer puts every animated piece into its pose with a pass of its own, on every frame (`update_mesh_instances` in Godot's `mesh_storage.cpp`), and one more for each blend shape in use. A dressed person has six or seven such pieces. By Apple's OpenGL each pass costs about 0.4 ms.
+
+| One frame, in ms | OpenGL, as the game is | Metal (`--rendering-method mobile`) |
+| --- | ---: | ---: |
+| Open ground | 13 | 9 |
+| 20 people, 20 hounds | **168** | **14** |
+| 100 people, 100 hounds | **577** | **146** |
+| The same, nobody moving | 29 | 19 |
+| The same, one piece on each person | 228 | 137 |
+
+- **It is not the triangles, the shadows or the level of detail.** The same picture with everybody standing still takes 29 ms.
+- **OpenGL by way of Metal (`opengl3_angle`) is no way out.** It waited for the graphics chip at nearly every draw, and wasn't in the world after four minutes.
+- **What is left with Metal is mostly our own.** A slow frame has to make up for lost time with up to eight steps, 14 ms each, and poses everybody again in each of them. That is 110 of the 146 ms.
+- **With Metal it looks nearly the same, not quite.** Seen in one picture only: the hounds are grey instead of brown and black, and the light is flatter. Nothing else has been looked at: water, night, caves, indoors, the crossing.
+
+**Still to be judged by hand:** whether such a fight can be played.
+
+## Macs draw by Metal
+
+**Change, after 0.88.1.** Macs draw by Godot's Mobile renderer and Metal, matched to look as the game looks with OpenGL. Everybody else draws as before. [How](technical-architecture.md#macs-draw-by-metal). Nothing about play, saves or what is sent has changed, so 0.88.1 with and without it play together.
+
+### The freeze
+
+A small project that does nothing but read files and throw materials away, run on the creator's M1 Air with Metal, 26 December 2026:
+
+| | Slots for background work | Result |
+| --- | --- | --- |
+| Eight files at once, as the game did | 2 | **Froze for good** in 2 of 3 runs, once in the first round and once in the 34th. The third got through only 12 slow rounds |
+| Two files at once | 2 | 1,500 rounds without a freeze |
+| Two files at once, more slots: **as the game does now** | 7 | 1,500 rounds without a freeze, and it closed as it should |
+
+The game itself came to a stand here on Linux with the same renderer before the cure, in two picture runs: in a storm and in the hive. Both get through since.
+
+### How long it takes to start
+
+The loading screen on the same Mac, playing alone, 1280 × 720, with `main` as it was:
+
+| | First start | Second start |
+| --- | ---: | ---: |
+| OpenGL | 14 s | 11 s |
+| Metal | 20 s | **5 s** |
+
+The very first start with Metal on that Mac, some hours before, took about a minute and a half. macOS keeps some of that work, so it couldn't be measured again.
+
+### The same picture
+
+Taken with both renderers on Linux and laid side by side, about 130 pairs: the square and the pier at noon, dusk, by moonlight and by torch; indoors, the ship, snow and a storm, the hive, the lighthouse, the forge, felling, fishing, Tibb, the mirror, clothes, hands, wisps, the eyes that lie. **Mostly 1 to 10 shades of 255 apart on average,** and by eye the same. Metal's darkest greens and blues are a little lighter. Metal on the Mac and its stand-in on Linux gave the same shades in two small scenes.
+
+- **OpenGL's picture is as it was before.** Five places from this version and from `main` differ by 0.3 shades at most, and two runs of `main` by 0.2: fish and waves move.
+- **Not compared:** the mayor's house and the caves other than the hive. The needs, the mirror and the eyes that lie only in part, because the stand-in is slow.
+- **Not seen on a Mac:** any of the matched pictures.
+
+A new picture script should wait a few drawn frames before its first picture with Metal's stand-in, or the sun is missing from it. The game's loading screen does so already.
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures in the seven core suites, `life.sh`, accounts, sharing, `select -- client`, `chat -- client`, `online.sh`, respawn, scribe, steady, wire, danger, wild, tempers, creatures, archery, care, clothes, stall, chunking, daze, landmarks, water, splash, display, tiles, cabin, ember and the new `tone`, which looks at all 89 shaders, the strength of the lamps and the reading of files. `shared.sh` ran out of time while the players were still loading, once with pictures being made at the same time and once just after the computer had started. By itself it has 0 failures.

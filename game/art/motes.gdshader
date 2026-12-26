@@ -1,11 +1,12 @@
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 // Dust and spores hanging in the air of the hive (0.49, world/motes.gd). Each
 // keeps to its own place in the world and drifts there; those left behind come
 // round again in front, so a few hundred do for the whole of it.
 uniform vec3 middle = vec3(0.);          // where the traveller is
 uniform vec3 box = vec3(34., 4.2, 30.);  // how far round they are drawn
-uniform vec3 light : source_color = vec3(1., .8, .5);
+uniform vec3 light = vec3(1., .8, .5);
 varying float shown;
 
 void vertex() {
@@ -26,4 +27,5 @@ void vertex() {
 void fragment() {
 	float d = clamp(1. - length(UV - .5) * 2., 0., 1.);
 	ALBEDO = light * d * d * shown * .85;
+	TONE_ADDED
 }

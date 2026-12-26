@@ -8,6 +8,7 @@
 # A figure and its two pictures load when it is chosen and are released after.
 extends RefCounted
 
+const Tone = preload("res://tone.gd")
 const Cloth = preload("res://drape_cloth.gd")
 const Tailoring = preload("res://tailoring.gd")
 const FOLDER := "res://art/painted/"
@@ -356,9 +357,9 @@ static func dyed(id: String,look: Array) -> ShaderMaterial:
 	m.set_shader_parameter("picture",load(FOLDER+id+"_color.jpg"))
 	m.set_shader_parameter("relief",load(FOLDER+id+"_relief.jpg"))
 	m.set_shader_parameter("mask",load(FOLDER+id+"_mask.png"))
-	m.set_shader_parameter("painted",AS_PAINTED[id])
+	m.set_shader_parameter("painted",Tone.ink(AS_PAINTED[id]))
 	for i in 3:
-		m.set_shader_parameter(["wool","hair","skin"][i],Color(look[i]))
+		m.set_shader_parameter(["wool","hair","skin"][i],Tone.ink(Color(look[i])))
 	_dyed[key] = weakref(m)
 	return m
 

@@ -1,8 +1,9 @@
 shader_type spatial;
 render_mode cull_disabled, skip_vertex_transform;
+#include "res://art/tone.gdshaderinc"
 // Grass on a turf roof (world/pieces/turf_house.gd): the meadow's own cards
 // (meadow.gdshader), standing on a roof, where nobody walks through them.
-uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D atlas : filter_linear_mipmap, repeat_disable;
 varying vec2 world_xz;
 varying float height;
 varying float light;
@@ -49,4 +50,5 @@ void fragment() {
 	ROUGHNESS = 1.;
 	SPECULAR = .1;
 	if (!FRONT_FACING) NORMAL = -NORMAL;
+	TONE_PAINTED
 }

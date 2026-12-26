@@ -6,6 +6,7 @@
 # tools/looks/face_build.sh; docs/looks.md and docs/art/looks/faces say how.
 extends RefCounted
 
+const Tone = preload("res://tone.gd")
 const Hair = preload("res://hair.gd")
 const Ornament = preload("res://ornament.gd")
 const Beard = preload("res://beard.gd")
@@ -164,7 +165,7 @@ static func top(skeleton: Skeleton3D,body: String,face: int,style: int,tint: Col
 		seat(skeleton,hair)
 		skeleton.add_child(hair)
 		Hair.tuck(skeleton,skeleton.get_meta("hooded",false))
-	hair.get_surface_override_material(0).set_shader_parameter("tint",tint)
+	hair.get_surface_override_material(0).set_shader_parameter("tint",Tone.ink(tint))
 
 # Hair is cut to the painted heads, which look a little aside and are not quite even.
 # A new face looks straight ahead and has two sides alike, so what hangs on its head

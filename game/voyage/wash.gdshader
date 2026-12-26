@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
+#include "res://art/tone.gdshaderinc"
 // White water along the Marigold's sides and behind her while she sails.
 // UV.x runs from her side outward, UV.y in metres back from the bow. Colour red
 // is how much of it there is.
@@ -22,4 +23,5 @@ void fragment() {
 	float white = smoothstep(1. - much, 1.25 - much * .8, web + .12 * froth);
 	ALBEDO = mix(vec3(.42, .58, .59), vec3(.78, .82, .81), clamp(white * .6 + froth * .5, 0., 1.)) * daylit(vec3(0., 1., 0.));
 	ALPHA = white * .92;
+	TONE_LAID
 }

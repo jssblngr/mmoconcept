@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 // Crags and sea stacks (world/pieces/crags.gd), in the same rock as the
 // ground they stand on.
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
@@ -21,4 +22,5 @@ void fragment() {
 	ALBEDO = rock * cloud_light(world.xz);
 	ROUGHNESS = 1.;
 	SPECULAR = .1;
+	TONE_PAINTED
 }

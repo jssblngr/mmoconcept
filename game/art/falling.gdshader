@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, skip_vertex_transform, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 // Rain and snow in the air (skies.gd). One mesh of loose cards. Each card's
 // place in a box of air is its VERTEX, 0 to 1, and the box is laid end to end
 // so that walking on never carries the weather along.
@@ -47,4 +48,5 @@ void fragment() {
 		ALBEDO = min(light * vec3(.95, 1.02, 1.10) + .04, vec3(1.));
 	}
 	ALPHA = ink * faint;
+	TONE_LAID
 }

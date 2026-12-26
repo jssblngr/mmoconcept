@@ -19,6 +19,7 @@ extends Node3D
 # eye: a faint pool round the traveller, a few steps wide, that no one else
 # sees and that a torch, the moon or the day puts out.
 
+const Tone = preload("res://tone.gd")
 const Clock = preload("res://clock.gd")
 const Weather = preload("res://weather.gd")
 const Ground = preload("res://world/ground.gd")
@@ -358,6 +359,11 @@ func advance(hour: float,point: Vector3,dt: float):
 		lamp.light_energy = place.look[2]*slot.level*drowned*(1.0+sway*wobble)
 		lamp.omni_range = place.look[3]*lerpf(.55,1.0,drowned)
 	throw_shadows(point,dt)
+	if Tone.sums():
+		var all := slots.map(func(s): return s.lamp)
+		for slot in slots:
+			if slot.place!=null and slot.lamp.visible:
+				Tone.fire(slot.lamp,slot.place.look[1],coast.light.env,all)
 
 # Torches in hand: found on the travellers themselves, so an actor who goes
 # away takes the light along.
