@@ -85,6 +85,7 @@ var sights       # archery_view.gd, a bow's line and everybody's arrows
 var drift        # wisp_view.gd, whoever gets up as a small light. Not on the server.
 var friend       # friend.gd, solo development only: F10's helper follows such a light
 var daze         # daze/daze.gd, solo development only: null unless D has begun it
+var dazing       # daze/ready.gd, which makes that ready: null until D is first pressed
 var blows        # blows.gd, what a blow that lands looks like
 
 var net
@@ -1489,17 +1490,11 @@ func friend_here():
 func be_dazed(other: bool):
 	if net or voyage or fight.player.health<=0:
 		return
-	if other:
-		load("res://daze/daze.gd").next_kind()
-	if daze:
-		if other:
-			daze.tell()
-		else:
-			daze.clear()
-		return
-	daze = load("res://daze/daze.gd").new()
-	add_child(daze)
-	daze.begin(self)
+	if not dazing:
+		dazing = load("res://daze/ready.gd").new()
+		dazing.coast = self
+		add_child(dazing)
+	dazing.key(other)
 
 # Development, solo only: Shift+F10 puts them badly hurt before a Healer who has
 # no Spirit left, to try by oneself what otherwise takes two (0.68, care.gd).

@@ -36,6 +36,15 @@ func key(code: int,shift:=false,ctrl:=false):
 func looks(who) -> Array:
 	return who.find_children("*","MeshInstance3D",true,false).map(func(p): return [p.name,p.material_override]+range(p.mesh.get_surface_count() if p.mesh else 0).map(func(i): return p.get_surface_override_material(i)))
 
+# D, and what has to be made ready first: a little in each frame.
+func press(shift:=false) -> int:
+	key(KEY_D,shift)
+	var frames := 0
+	while not scene.daze and frames<1000:
+		scene.dazing._process(DT)
+		frames += 1
+	return frames
+
 func steer(way: Vector2):
 	var size: Vector2 = scene.get_viewport().get_visible_rect().size
 	scene.following = way!=Vector2.ZERO
@@ -60,7 +69,7 @@ func fresh():
 	scene.fight.only([])
 	scene.fight.player.health = scene.fight.player.vitality
 	scene.fight.player.balance = scene.fight.player.capacity
-	load("res://daze/daze.gd").choice = 0
+	scene.dazing.choice = 0
 
 func run():
 	scene = Pointed.new()
@@ -75,7 +84,7 @@ func run():
 	scene.fight.only([])
 	for i in 5:
 		scene._physics_process(DT)
-	check(scene.daze==null and not ResourceLoader.has_cached("res://daze/daze.gd") and not ResourceLoader.has_cached("res://daze/screen.gdshader"),"nothing of it is loaded before the key")
+	check(scene.daze==null and not ResourceLoader.has_cached("res://daze/ready.gd") and not ResourceLoader.has_cached("res://daze/screen.gdshader"),"nothing of it is loaded before the key")
 
 	# With somebody else's world it does nothing at all.
 	var other := Node.new()
@@ -84,7 +93,7 @@ func run():
 	scene.be_dazed(true)
 	scene.net = null
 	other.free()
-	check(scene.daze==null and not ResourceLoader.has_cached("res://daze/daze.gd"),"never in shared play")
+	check(scene.daze==null and not ResourceLoader.has_cached("res://daze/ready.gd"),"never in shared play")
 	key(KEY_D,false,true)
 	check(scene.daze==null,"Ctrl+D is not D")
 
@@ -92,10 +101,10 @@ func run():
 	scene.place_helper()
 	scene.motion.point = scene.helper_at+Vector2(2,0)
 	var before := looks(scene.helper)
-	var things: int = scene.get_child_count()
 	var p = scene.fight.player
 	var health: float = p.health
-	key(KEY_D)
+	press()
+	var things: int = scene.get_child_count()-1
 	check(scene.daze!=null and scene.daze.ones.size()==3,"D begins it, with a friend and two trees")
 	var seen := {"low":p.balance,"held":0.0,"lies":0.0,"jump":0.0,"was":[0.0,0.0,0.0],"near":INF,"spent":[]}
 	var stood := play(40.0,func(d,_t):
@@ -121,7 +130,7 @@ func run():
 
 	# Walking.
 	fresh()
-	key(KEY_D)
+	press()
 	var went := {"low":100.0,"held":0.0,"far":0.0,"off":0.0}
 	var walked := play(40.0,func(d,t):
 		var way := Vector2.from_angle(t*.4)
@@ -146,9 +155,34 @@ func run():
 	check(went.held==0 and went.low>99,"and nothing takes hold of whoever walks")
 	check(went.off<plain+.06,"the feet go where they are told (%.2f off, %.2f without it)" % [went.off,plain])
 
+	# Again, with the friend it brought along.
+	check(scene.helper.find_children("*","MeshInstance3D",true,false).all(func(m): return m==scene.helper.shade or m.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_ON or not m.visible),"whoever was brought along throws a shadow after it")
+
+	# Asked for well before, as by something still far off, it is there at once.
+	fresh()
+	scene.dazing.prepare()
+	for i in 1000:
+		if scene.dazing.is_ready():
+			break
+		scene.dazing._process(DT)
+	check(scene.dazing.is_ready() and scene.daze==null,"it can be made ready and not begun")
+	check(press()==1,"and then begins at once")
+	play(3.0)
+	scene.daze.finish()
+	await process_frame
+	scene.dazing.prepare()
+	scene.dazing._process(DT)
+	scene.dazing.drop()
+	check(scene.dazing.kept.is_empty() and scene.dazing.next==null,"and can be let go of")
+	key(KEY_D)
+	key(KEY_D)
+	for i in 300:
+		scene.dazing._process(DT) if scene.dazing.at_it else null
+	check(scene.daze==null,"D twice, before it has begun, is nothing at all")
+
 	# Hemmed in, and out again past somebody.
 	fresh()
-	key(KEY_D)
+	press()
 	play(6.5)
 	var at: Vector2 = scene.motion.point
 	var past: Vector2 = at.direction_to(scene.daze.ones[1].at).rotated(.45)
@@ -158,7 +192,7 @@ func run():
 
 	# Their own moonlight.
 	fresh()
-	key(KEY_D)
+	press()
 	play(6.0)
 	check(scene.daze.ones.all(func(o): return o.lie>.9),"it is at its strongest")
 	scene.lend_light()
@@ -175,7 +209,7 @@ func run():
 
 	# A blow at what looks like a foe.
 	fresh()
-	key(KEY_D)
+	press()
 	play(5.4)
 	var staggers := {"swings":0,"reels":0.0,"was":0.0,"least":999.0}
 	play(3.5,func(d,_t):
@@ -191,7 +225,7 @@ func run():
 	# Whatever else happens, it lets go.
 	for what in ["F10 and gone","R","a fall","another place"]:
 		fresh()
-		key(KEY_D)
+		press()
 		play(5.0)
 		check(scene.daze!=null,"begun before "+what)
 		match what:
@@ -204,8 +238,9 @@ func run():
 		check(scene.daze==null,"over after "+what)
 		await process_frame
 	fresh()
-	key(KEY_D,true)
-	check(load("res://daze/daze.gd").choice==1 and scene.daze,"Shift+D is the next kind")
+	var frames := press(true)
+	print("made ready again in %d frames" % frames)
+	check(scene.dazing.choice==1 and scene.daze,"Shift+D is the next kind")
 	play(5.0)
 	check(scene.daze.ones[1].guise.find_children("*","MeshInstance3D",true,false).all(func(m): return m.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF),"in which the false ones throw no shadow")
 
