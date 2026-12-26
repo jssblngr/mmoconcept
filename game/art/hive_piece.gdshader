@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 // Everything that stands in the Redjaw Hive (tools/hive_art.py says how a
 // corner is written). One skin for clay, wax, honey, eggs, fungus, shell and
 // root, so whatever a piece is made of it is a single draw.
@@ -8,11 +9,11 @@ shader_type spatial;
 // UV2.y: a number of its own. INSTANCE_CUSTOM: what glows on it where it
 // stands, for pieces laid by the hundred (world/hollow.gd).
 uniform sampler2D relief : repeat_enable, filter_linear_mipmap; // lean, shade, height
-uniform vec3 earth : source_color = vec3(.62, .40, .25);        // the clay of this deck
-uniform vec3 shine : source_color = vec3(1., .66, .27);         // what its light is like
+uniform vec3 earth = vec3(.62, .40, .25);        // the clay of this deck
+uniform vec3 shine = vec3(1., .66, .27);         // what its light is like
 uniform float life = 1.; // how much it stirs
 uniform vec4 held = vec4(0.); // amber with something in it: where, and how big
-uniform vec4 flash : source_color = vec4(1., .76, .51, 0.); // struck
+uniform vec4 flash = vec4(1., .76, .51, 0.); // struck
 #ifdef DOORWAY
 #include "res://art/doorway.gdshaderinc"
 #endif
@@ -161,6 +162,8 @@ void fragment() {
 	vec3 up = normalize((VIEW_MATRIX * vec4(0., 1., 0., 0.)).xyz);
 	ALBEDO = mix(ALBEDO, flash.rgb, flash.a);
 	EMISSION = (lit * (.4 + .6 * open) + tone * near_glow * open * (.45 + .55 * clamp(dot(bent, normalize(up + vec3(0., 0., .8))), 0., 1.))) * there;
+	TONE_PAINTED
+	TONE_SHONE
 }
 
 void light() {

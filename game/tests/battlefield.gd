@@ -241,7 +241,7 @@ func watch(many: int,foes: int):
 		await look("")
 
 static func computer() -> String:
-	return "%s, %s, Godot %s" % [OS.get_processor_name(),RenderingServer.get_video_adapter_name(),Engine.get_version_info().string]
+	return "%s, %s by %s, Godot %s" % [OS.get_processor_name(),RenderingServer.get_video_adapter_name(),RenderingServer.get_current_rendering_driver_name(),Engine.get_version_info().string]
 
 func by_itself():
 	# As often as it can be drawn, or a fast computer would only say how often its screen changes.

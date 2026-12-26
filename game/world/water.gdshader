@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_always, cull_disabled, shadows_disabled;
+#include "res://art/tone.gdshaderinc"
 // The water's surface (0.54), a clear skin over the bed that ground.gdshader
 // draws. It adds only what a surface has: the sky it mirrors, sparks of the
 // sun, foam, and light through the top of a breaking wave. What is seen
@@ -176,4 +177,5 @@ void fragment() {
 	ALBEDO = light * wet;
 	ALPHA = clamp(solid * wet, 0., 1.);
 	FOG = misted(VERTEX, ALPHA);
+	TONE_MELTED
 }

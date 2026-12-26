@@ -143,7 +143,7 @@ func solo():
 		for key in stream.map.tile_keys:
 			if not stream.shown.has(key) and Rect2(Vector2(key)*192.0,Vector2(192,192)).has_point(p):
 				var path: String = stream.Map.scene_path(key)
-				stream.place(key,ResourceLoader.load_threaded_get(path) if stream.asked.erase(key) else load(path))
+				stream.place(key,preload("res://reading.gd").take(path) if stream.asked.erase(key) else load(path))
 		stream.coverage_changed.emit()
 		scene.sync_view()
 	scene.lamps.advance(12.0,scene.hero.position,.1)

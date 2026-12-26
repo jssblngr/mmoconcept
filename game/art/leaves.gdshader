@@ -1,8 +1,9 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // Leaf sprays on the crowns of the wood's trees (world/foliage.gd). The
 // colours come from the tree itself; only the shapes come from the atlas.
-uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D atlas : filter_linear_mipmap, repeat_disable;
 
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
@@ -21,4 +22,5 @@ void fragment() {
 	ROUGHNESS = 1.;
 	SPECULAR = .1;
 	if (!FRONT_FACING) NORMAL = -NORMAL;
+	TONE_PAINTED
 }

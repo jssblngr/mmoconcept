@@ -13,6 +13,7 @@ extends Node3D
 # It reads the very scenes the world is built from, so nothing here can be out
 # of date.
 
+const Reading = preload("res://reading.gd")
 const Map = preload("res://world/map.gd")
 const Ground = preload("res://world/ground.gd")
 const Stand = preload("res://world/pieces/stand.gd")
@@ -101,12 +102,12 @@ func begin(p: Vector2):
 func collect():
 	for key in asked.keys():
 		var path: String = asked[key]
-		var status := ResourceLoader.load_threaded_get_status(path)
-		if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		if not Reading.is_read(path):
 			continue
 		asked.erase(key)
-		if status==ResourceLoader.THREAD_LOAD_LOADED:
-			lay(key,ResourceLoader.load_threaded_get(path))
+		var land := Reading.take(path)
+		if land:
+			lay(key,land)
 		return      # one a frame
 	while active and waiting and asked.size()<AT_ONCE:
 		var key: Vector2i = waiting.pop_back()
@@ -114,7 +115,7 @@ func collect():
 		if not apart:
 			lay(key,load(path))
 			return
-		if ResourceLoader.load_threaded_request(path)==OK:
+		if Reading.ask(path)==OK:
 			asked[key] = path
 
 # All at once, for pictures and tests.
@@ -124,7 +125,7 @@ func finish():
 			var key = asked.keys()[0]
 			var path: String = asked[key]
 			asked.erase(key)
-			lay(key,ResourceLoader.load_threaded_get(path))
+			lay(key,Reading.take(path))
 		else:
 			collect()
 
@@ -139,7 +140,7 @@ func clear():
 
 func _exit_tree():
 	for path in asked.values():
-		ResourceLoader.load_threaded_get(path)
+		Reading.take(path)
 	asked.clear()
 
 # What one tile looks like from a long way off, read from its scene without

@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode depth_draw_opaque, cull_back;
+#include "res://art/tone.gdshaderinc"
 // The water of the pool on the hill (moonpool_view.gd). Dark teal with a little
 // light of its own. When the eggs in it wake it goes over to the Moon's blue,
 // and the ripples show. bright: 0 as always, 1 when it gives.
@@ -32,4 +33,6 @@ void fragment() {
 	SPECULAR = .6;
 	NORMAL = normalize(NORMAL + vec3(ring * .22, 0., ring * .16));
 	EMISSION = mix(own * mix(.45, 1., night), thrown, bright * night) + MOON_PALE * max(0., ring) * bright * night * .35;
+	TONE_PAINTED
+	TONE_SHONE
 }

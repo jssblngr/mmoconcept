@@ -15,6 +15,7 @@
 # Who wears what is in data/residents.json. Only pictures: a server never asks.
 extends RefCounted
 
+const Tone = preload("res://tone.gd")
 const Guise = preload("res://guise.gd")
 const Face = preload("res://face.gd")
 const Hair = preload("res://hair.gd")
@@ -171,7 +172,7 @@ static func apron(skeleton: Skeleton3D,body: String,colour: String):
 	Face.hang(skeleton,FOLK+body+"_apron","Apron")
 	var piece: MeshInstance3D = skeleton.get_node("Apron")
 	piece.material_override = Headgear.paint()
-	piece.set_instance_shader_parameter("dye",Color(colour))
+	piece.set_instance_shader_parameter("dye",Tone.ink(Color(colour)))
 
 # Three of them, over the head, round the shoulders and over the legs, for somebody who sits by a
 # fire (tools/looks/blankets.py). They were draped on him as sitting.gd has him, so standing up he

@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
-uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
+#include "res://art/tone.gdshaderinc"
+uniform sampler2D atlas : filter_linear_mipmap, repeat_disable;
 varying vec2 world_xz;
 #include "res://art/patches.gdshaderinc"
 
@@ -18,4 +19,5 @@ void fragment() {
 	ALPHA = ink.a;
 	ALPHA_SCISSOR_THRESHOLD = .36;
 	ROUGHNESS = 1.;
+	TONE_PAINTED
 }

@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, shadows_disabled, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 // The Moon's light on somebody (moonglow.gd), over whatever they wear. It stands
 // on them like water: up to their knees at first, and then higher.
 #include "res://art/moonlight.gdshaderinc"
@@ -28,4 +29,5 @@ void fragment() {
 	glow = mix(glow, (MOON_BLUE * .24 + MOON_PALE * (.05 + net * .12)) * (1. - .85 * edge * edge), shared);
 	ALBEDO = (glow * under + MOON_PALE * brim * mix(.65, 1.1, rising)) * strength;
 	ALPHA = 1.;
+	TONE_ADDED
 }

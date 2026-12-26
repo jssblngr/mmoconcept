@@ -106,7 +106,7 @@ Motion checks bounds, channel, circles and expanded wall rectangles. Try 24 dire
 
 The obstacle RNG is still consumed in the original order. Landscape sends visual-only trees to [thicket.gd](../game/thicket.gd) with an independent seed. One MultiMesh each holds woody limbs, shadow-casting canopy and non-casting ground cover. Instance custom data selects the atlas cell. These cutouts rely on the locked camera direction. Terrain reads a unique patch in world coordinates. Stone and bark share one noise texture. Original scattered geometry is batched in 24 m cells so offscreen coastal and meadow instances can be culled. In 0.30 the three plant batches are split into 18 m cells for culling. The field shader mirrors strips from the original approach at path junctions. Additional timber and water shaders use the existing seamless noise. The original bounds remain. In 0.31 the western plots replace some scattered obstacles with solid architecture and residents.
 
-**Since 26 December there is a reason to leave Compatibility on Macs:** Apple's OpenGL takes about 0.4 ms to put one animated piece into its pose, and a dressed person has six or seven. [Measured](playtesting.md#on-the-mac). Until that is decided: stay on Compatibility through the paired M1 test. Forward+ could add screen-space occlusion and fog options but would change lighting, shader compilation and GPU cost simultaneously. Painted contact shading works for fixed foundations. It cannot follow moving actors.
+**Since 26 December Macs draw by another renderer,** because Apple's OpenGL takes about 0.4 ms to put one animated piece into its pose, and a dressed person has six or seven. [How](#macs-draw-by-metal). Everybody else stays on Compatibility. Forward+ could add screen-space occlusion and fog options but would change lighting, shader compilation and GPU cost simultaneously. Painted contact shading works for fixed foundations. It cannot follow moving actors.
 
 ### Habitat placement
 
@@ -921,6 +921,30 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 - Raise `EDITION` in both files when a function in the library takes, gives or means something else.
 - Keep to sums with one right answer that a test can hold against a script. Creatures' choices are another matter: they would have to be written twice, or exist only there and be built for every kind of computer.
 - Places are kept in 32 bits and other numbers in 64. The library goes between them exactly where the scripts do, so don't tidy that.
+
+## Macs draw by Metal
+
+**After 0.88.1.** One line in [project.godot](../game/project.godot) (`rendering_method.macos="mobile"`) has Macs draw by Godot's Mobile renderer, which uses Metal, Apple's own way. Windows and Linux keep Compatibility, which uses OpenGL. Where Metal can't start, Godot goes back to OpenGL by itself, and everything below follows. [Why, and what it gave](playtesting.md#on-the-mac).
+
+To see a Mac the old way, add `--rendering-method gl_compatibility` when starting it from Terminal.
+
+**The two mix light differently.** Compatibility paints in the picture's own colours and adds light up on the screen. Mobile wants amounts of light. The world was painted for the first, so the second is told what to do to look the same:
+
+- **Every shader in the world ends with a word** from [tone.gdshaderinc](../game/art/tone.gdshaderinc): `TONE_PAINTED` for something solid, others for what shines, is seen through, adds or darkens. For Compatibility they are nothing at all, so Windows and Linux see the same picture as before. No uniform says `source_color`.
+- **A colour goes to a shader through `Tone.ink`** or `Tone.ink4` ([tone.gd](../game/tone.gd)). A plain `Color` would be changed on its way there.
+- **The sun, the moon and the one fire that throws shadows are made stronger on a Mac** (`Tone.sun`, `Tone.fire`), because Compatibility adds just those in another way. What comes out is the same for level ground, and within a few shades for the rest.
+- **A colour kept in a mesh's corners** needs `vertex_color_is_srgb` on a plain material.
+- `use_debanding` is on, or dark ground shows rings on a Mac. Compatibility takes no notice of it.
+
+`tests/tone.gd` checks that every shader has its word and no script hands one a plain `Color`. What it can't see is whether a new thing looks right on a Mac, so look at it there.
+
+**A fault in Godot could freeze such a game for good.** With Metal, Godot gets ready on background threads how each kind of material is drawn. When the last material of a kind is thrown away, it shuts the list of kinds and waits for that work (`BaseMaterial3D::~BaseMaterial3D`, 4.7.2, and still so in the version being written). Only two threads may do such work on a Mac with eight cores. If both are reading files that want the list, nothing ever moves again. A small project of our own [froze on the creator's Mac](playtesting.md#macs-draw-by-metal) in seconds. So:
+
+- **No file is read behind the game's back except through [reading.gd](../game/reading.gd):** `ask`, `is_read`, `take`. On a Mac it reads two at a time, elsewhere as many as are asked for. Don't call `ResourceLoader.load_threaded_request` anywhere else.
+- **Macs may use nearly all their threads for such work** (`low_priority_thread_ratio.macos`), so there is always one left.
+- `Reading.close()` runs as the game closes. Without it a Mac could hang there, from a second fault of the same kind.
+
+**The first start after an update takes longer on a Mac,** because Metal has to be told once how each thing is drawn. It happens behind the loading bar and is remembered.
 
 ## A server that is let down
 

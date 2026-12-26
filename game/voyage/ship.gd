@@ -15,6 +15,7 @@ extends Node3D
 # are shut in by a dark as houses ashore are (world/pieces/walk_in.gd), and what
 # daylight there is falls in at the portholes. The hold has none.
 
+const Tone = preload("res://tone.gd")
 const Plan = preload("res://voyage/plan.gd")
 const Forge = preload("res://world/pieces/forge.gd")
 const Jetty = preload("res://world/pieces/jetty.gd")
@@ -129,7 +130,7 @@ static func cloth_look(peep: float,dye:="d9cfb6",flutter:=0.0,mark:=0.0) -> Shad
 	m.shader = SAIL
 	m.set_shader_parameter("grain",GRAIN)
 	m.set_shader_parameter("peep",peep)
-	m.set_shader_parameter("dye",Color(dye))
+	m.set_shader_parameter("dye",Tone.ink(Color(dye)))
 	m.set_shader_parameter("flutter",flutter)
 	m.set_shader_parameter("mark",mark)
 	return m

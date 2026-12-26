@@ -1,13 +1,14 @@
 shader_type spatial;
 render_mode unshaded, cull_front, fog_disabled, depth_draw_never, shadows_disabled;
+#include "res://art/tone.gdshaderinc"
 // A plain sky round the camera (vista.gd): haze at the horizon, clearing
 // upward. Only seen when the camera lifts on high ground. Since 0.43 its
 // colours, the setting sun, the moon and the stars follow the hour, and since
 // 0.46 the moon shows its phase (daylight.gd sets every uniform). The stars are
 // a mesh of their own in front of it (star_signs.gd).
 #include "res://art/high_cloud.gdshaderinc"
-uniform vec3 haze : source_color = vec3(.76, .83, .85);
-uniform vec3 zenith : source_color = vec3(.44, .61, .78);
+uniform vec3 haze = vec3(.76, .83, .85);
+uniform vec3 zenith = vec3(.44, .61, .78);
 uniform vec3 sun = vec3(0., 1., 0.);
 uniform vec3 moon = vec3(0., 1., 0.);
 uniform float age = 3.14159;    // the moon's: 0 new, PI full, TAU new again
@@ -57,4 +58,5 @@ void fragment() {
 		}
 	}
 	ALBEDO = air;
+	TONE_PAINTED
 }

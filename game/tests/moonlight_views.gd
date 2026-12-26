@@ -225,7 +225,7 @@ func settle(scene,at: Vector2,hour: float,moon: float):
 	for key in stream.map.tile_keys:
 		if not stream.shown.has(key) and stream.reach(at,key)<stream.LOAD and not scene.Ground.deep(key):
 			var path: String = stream.Map.scene_path(key)
-			stream.place(key,ResourceLoader.load_threaded_get(path) if stream.asked.erase(key) else load(path))
+			stream.place(key,preload("res://reading.gd").take(path) if stream.asked.erase(key) else load(path))
 	stream.coverage_changed.emit()
 	scene.light.moon = moon
 	scene.light.advance(hour,1.0)

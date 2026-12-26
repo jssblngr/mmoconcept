@@ -4,6 +4,12 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## After 0.88.1 · Quicker on a Mac · 26 December 2026
+
+- **Fights with others run far smoother on a Mac.** Twenty of you against twenty hounds used to be a slide show there.
+- **The first start takes longer,** a minute or two on some Macs, while the game gets ready. After that it starts sooner than it did.
+- **It looks as it did,** and nothing changes on Windows or Linux.
+
 ## 0.88.1 · Everybody in one piece · 26 December 2026
 
 - **A big crowd looks right.** With about sixty of you in one place, in clothes of your own, the picture used to fall to pieces.

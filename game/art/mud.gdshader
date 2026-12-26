@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_never, shadows_disabled;
+#include "res://art/tone.gdshaderinc"
 // The earth on somebody who has just come up out of it (mud.gd), over whatever
 // they wear. It dries paler and falls off in patches.
 #include "res://art/weather.gdshaderinc"
@@ -19,4 +20,5 @@ void fragment() {
 	ALBEDO = mix(dry, wet, smoothstep(.25, .9, left)) * (.75 + .5 * patch_);
 	ROUGHNESS = mix(1., .45, smoothstep(.4, 1., left));
 	ALPHA = on * smoothstep(0., .08, left) * .93;
+	TONE_LAID_LIT
 }

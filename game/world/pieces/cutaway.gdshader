@@ -1,6 +1,7 @@
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 
-uniform sampler2D paint : source_color;
+uniform sampler2D paint;
 uniform bool tinted = false;
 uniform float top = 8.2;
 uniform float reveal = 0.0;
@@ -29,4 +30,5 @@ void fragment() {
 		float cover = smoothstep(0., .5, lying * .16 - rough * .8 + .05) * smoothstep(.30, .62, up + (rough - .5) * .2);
 		ALBEDO = mix(ALBEDO, snow_color(.55 + .4 * rough), cover);
 	}
+	TONE_PAINTED
 }

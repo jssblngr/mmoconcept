@@ -6,6 +6,8 @@
 # are released with it. Made by tools/looks/hair*.py; see docs/art/looks/hair.
 extends RefCounted
 
+const Tone = preload("res://tone.gd")
+
 const FOLDER := "res://art/painted/"
 const PIECES := "res://art/painted/hair/"
 const NO_CREST := 30             # The bald figure and nothing on it.
@@ -230,8 +232,8 @@ static func strands(style: int, color: Color) -> Material:
 	paint.shader = load(PIECES+"hair.gdshader")
 	paint.set_shader_parameter("sheet",load(PIECES+sheet))
 	if style in CRESTS:
-		paint.set_shader_parameter("painted",Color(.43,.43,.43))
-	paint.set_shader_parameter("tint",color)
+		paint.set_shader_parameter("painted",Vector3(.43,.43,.43))
+	paint.set_shader_parameter("tint",Tone.ink(color))
 	return keep(key,paint)
 
 # Whatever swings has a copy of the shared paint to itself, to say how far. The renderer
@@ -259,7 +261,7 @@ static func swing(piece: MeshInstance3D, off: Vector3):
 static func dye(rig: Skeleton3D, cloth):
 	var hair: MeshInstance3D = rig.get_node_or_null("Hair")
 	if hair:
-		hair.get_surface_override_material(0).set_shader_parameter("dye",cloth if cloth!=null else MADDER)
+		hair.get_surface_override_material(0).set_shader_parameter("dye",Tone.ink(cloth if cloth!=null else MADDER))
 
 # Under a raised hood or a helm the hair draws in close and the length goes inside
 # the collar, as the painted hair does.

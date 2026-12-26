@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // Hot iron (docs/crafting/forge.md). COLOR.r is the heat of the metal here,
 // halved, .g how much of the light this face would catch, .b a flaw in it.
 // The steps between the colours are where forge.gd changes their names.
@@ -36,4 +37,6 @@ void fragment() {
 	ROUGHNESS = .6;
 	METALLIC = .25;
 	EMISSION = glow(heat) * mix(.70, 1.2, lit) * (1. - skin) * (1. - COLOR.b * .85);
+	TONE_PAINTED
+	TONE_SHONE
 }

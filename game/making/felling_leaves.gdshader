@@ -2,9 +2,10 @@ shader_type spatial;
 // art/leaves.gdshader for an ash that is felled (making/felling_view.gd): the
 // sprays thin out one by one when they hang between you and whoever you follow.
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // How many are gone, 0 to 1. ALPHA of the colour is each spray's own place in line.
 instance uniform float ghost = 0.0;
-uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D atlas : filter_linear_mipmap, repeat_disable;
 
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
@@ -24,4 +25,5 @@ void fragment() {
 	ROUGHNESS = 1.;
 	SPECULAR = .1;
 	if (!FRONT_FACING) NORMAL = -NORMAL;
+	TONE_PAINTED
 }

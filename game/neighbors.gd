@@ -1,4 +1,5 @@
 extends Node3D
+const Reading = preload("res://reading.gd")
 const Residents = preload("res://residents.gd")
 const Traveler = preload("res://traveler.gd")
 const Painted = preload("res://painted.gd")
@@ -163,17 +164,17 @@ func ask(id: String):
 		_asked[id].append_array(Carriage.files())
 	if apart:
 		for path in _asked[id]:
-			ResourceLoader.load_threaded_request(path)
+			Reading.ask(path)
 
 func is_read(id: String) -> bool:
-	return _kept.has(id) or _asked.has(id) and (not apart or _asked[id].all(func(path): return ResourceLoader.load_threaded_get_status(path)!=ResourceLoader.THREAD_LOAD_IN_PROGRESS))
+	return _kept.has(id) or _asked.has(id) and (not apart or _asked[id].all(func(path): return Reading.is_read(path)))
 
 # One more part of somebody: the body, then how they look, then what they hold.
 func more(id: String):
 	if not _half.has(id):
 		if not _kept.has(id):
 			ask(id)
-			_kept[id] = _asked[id].map(func(path): return ResourceLoader.load_threaded_get(path) if apart else load(path))
+			_kept[id] = _asked[id].map(func(path): return Reading.take(path) if apart else load(path))
 			_asked.erase(id)
 		var body := Traveler.new()
 		likeness(body,id)
@@ -226,12 +227,12 @@ func everybody(p: Vector2):
 		somebody(id)
 
 func put_away(id: String):
-	for path in _asked.get(id,[]):
+	for path in _asked.get(id,[]) if apart else []:
 		# Not while it is still being read, or this would wait for it.
-		if ResourceLoader.load_threaded_get_status(path)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		if not Reading.is_read(path):
 			return
-	for path in _asked.get(id,[]):
-		ResourceLoader.load_threaded_get(path)
+	for path in _asked.get(id,[]) if apart else []:
+		Reading.take(path)
 	_asked.erase(id)
 	var actor = actors.get(id,_half.get(id))
 	if actor:
@@ -245,9 +246,9 @@ func put_away(id: String):
 	few.erase(id)
 
 func _exit_tree():
-	for id in _asked:
+	for id in _asked if apart else {}:
 		for path in _asked[id]:
-			ResourceLoader.load_threaded_get(path)
+			Reading.take(path)
 	_asked.clear()
 
 # His coach, behind where he is drawn.

@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // Fish (0.54, fish.gd), seen through the water over them. The nose points along
 // -z. Instance colour: the back, and in alpha how silver the sides are.
 // Custom data: where the tail is in its beat, how hard it beats, how far the
@@ -47,4 +48,5 @@ void fragment() {
 	ALBEDO = mix(body, skin * clear + body * (1. - clear), shown);
 	ROUGHNESS = 1.;
 	SPECULAR = 0.;
+	TONE_PAINTED
 }

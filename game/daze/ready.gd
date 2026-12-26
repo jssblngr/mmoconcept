@@ -10,6 +10,7 @@ extends Node
 # wants it sooner calls prepare() well before, and begin() when it is time. begin() without
 # it prepares first and begins after. drop() lets go of what is held.
 
+const Reading = preload("res://reading.gd")
 const Garb = preload("res://garb.gd")
 const Painted = preload("res://painted.gd")
 const Traveler = preload("res://traveler.gd")
@@ -106,7 +107,7 @@ func drop():
 
 func settle():
 	if reading:
-		ResourceLoader.load_threaded_get(reading)
+		Reading.take(reading)
 		reading = ""
 
 func _exit_tree():
@@ -115,16 +116,16 @@ func _exit_tree():
 # One thing in a frame, and no more.
 func _process(_dt: float):
 	if reading:
-		if ResourceLoader.load_threaded_get_status(reading)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		if not Reading.is_read(reading):
 			return
-		kept[reading] = ResourceLoader.load_threaded_get(reading)
+		kept[reading] = Reading.take(reading)
 		reading = ""
 	while unread and ResourceLoader.has_cached(unread[0]):
 		var known: String = unread.pop_front()
 		kept[known] = load(known)
 	if unread:
 		var path: String = unread.pop_front()
-		if apart and ResourceLoader.load_threaded_request(path)==OK:
+		if apart and Reading.ask(path)==OK:
 			reading = path
 		else:
 			kept[path] = load(path)

@@ -11,6 +11,7 @@ extends "res://world/prop.gd"
 # against it. That is looks only: none of it stands in anyone's way, and
 # where the tile put it stays true for lamps, light and the server.
 
+const Tone = preload("res://tone.gd")
 const Map = preload("res://world/map.gd")
 const Ground = preload("res://world/ground.gd")
 const KINDS := ["glowworms","glowcaps","fungus_bed","resin","amber","eggs","larder","husk","spoil","pillar","roots","timbers","throne"]
@@ -164,8 +165,8 @@ static func skin(what: String,where:="runs") -> ShaderMaterial:
 		var mat := ShaderMaterial.new()
 		mat.shader = preload("res://art/hive_piece.gdshader")
 		mat.set_shader_parameter("relief",preload("res://art/hive/wall.png"))
-		mat.set_shader_parameter("shine",Color(light))
-		mat.set_shader_parameter("earth",Color(preload("res://world/hollow.gd").EARTHS[where][0]))
+		mat.set_shader_parameter("shine",Tone.ink(Color(light)))
+		mat.set_shader_parameter("earth",Tone.ink(Color(preload("res://world/hollow.gd").EARTHS[where][0])))
 		_skins[id] = mat
 	return _skins[id]
 
@@ -174,7 +175,7 @@ static func air(what: String) -> QuadMesh:
 		var mat := ShaderMaterial.new()
 		mat.shader = preload("res://art/hive_halo.gdshader")
 		var light := Color(SHINE[what])
-		mat.set_shader_parameter("light",light)
+		mat.set_shader_parameter("light",Tone.ink(light))
 		mat.set_shader_parameter("strength",HALO[what][1])
 		var quad := QuadMesh.new()
 		quad.size = Vector2.ONE*HALO[what][0]*2

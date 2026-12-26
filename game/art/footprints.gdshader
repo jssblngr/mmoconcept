@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode depth_draw_never, shadows_disabled, cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // Steps in the snow (skies.gd). INSTANCE_CUSTOM: x how deep it was pressed, y
 // when, in seconds, z 1 for a paw.
 uniform float clock = 0.;
@@ -24,4 +25,5 @@ void fragment() {
 	ROUGHNESS = 1.;
 	SPECULAR = 0.;
 	ALPHA = smoothstep(1., .55, shape) * faint * .62;
+	TONE_LAID_LIT
 }

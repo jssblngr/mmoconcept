@@ -1,5 +1,7 @@
 extends Node3D
 
+const Reading = preload("res://reading.gd")
+const Tone = preload("res://tone.gd")
 const Character = preload("res://character.gd")
 const Encounter = preload("res://encounter.gd")
 var motion = preload("res://motion.gd").new()
@@ -683,6 +685,7 @@ func _notification(what):
 
 func _exit_tree():
 	persist()
+	Reading.close()
 
 func _unhandled_input(event):
 	if voyage:
@@ -2087,7 +2090,7 @@ func mark_find(point,items,id: String):
 	else:
 		lump.mesh = Piece.model("find",1)
 		var look: ShaderMaterial = Piece.skin("find").duplicate()
-		look.set_shader_parameter("shine",Color(paint))
+		look.set_shader_parameter("shine",Tone.ink(Color(paint)))
 		look.set_shader_parameter("held",Vector4(0,.33,.02,.13))
 		lump.material_override = look
 	marker.add_child(lump)

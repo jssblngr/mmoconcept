@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 // The outside of a cave's hill (0.46, world/pieces/cave.gd): the sea cliffs'
 // rock with turf on its ledges. It sinks away as the traveller goes in, and a
 // traveller behind it is seen through a dithered hole (interior.gdshader).
@@ -39,4 +40,5 @@ void fragment() {
 	ALBEDO = rock * COLOR.rgb * step(.5, COLOR.a);
 	ROUGHNESS = 1.;
 	SPECULAR = .1 * step(.5, COLOR.a);
+	TONE_PAINTED
 }

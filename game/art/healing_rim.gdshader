@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 uniform float strength = 1.0;
 uniform float water = 0.0;    // as in healing.gdshader
 uniform float own = 0.0;
@@ -20,4 +21,5 @@ void fragment() {
 	// Brighter than the light about them, so that one can see who it is.
 	ALBEDO *= mix(in_the_dark(0.5), 1.0, moonlit);
 	ALPHA = 1.0;
+	TONE_ADDED
 }

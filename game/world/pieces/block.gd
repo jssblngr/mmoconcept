@@ -69,6 +69,7 @@ static func material() -> StandardMaterial3D:
 	if not shared.has("block material"):
 		var made := StandardMaterial3D.new()
 		made.vertex_color_use_as_albedo = true
+		made.vertex_color_is_srgb = true
 		made.roughness = .92
 		shared["block material"] = made
 	return shared["block material"]

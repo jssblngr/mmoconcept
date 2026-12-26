@@ -1,10 +1,11 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // Sailcloth and flags aboard the Marigold (voyage/ship.gd). UV runs across and
 // down the cloth, UV2 is metres. Light comes through it from behind, and it
 // makes way for the traveller like the timber (ship.gdshader).
-uniform vec3 dye : source_color = vec3(.80, .74, .60);
-uniform vec3 paint : source_color = vec3(.70, .42, .13);
+uniform vec3 dye = vec3(.80, .74, .60);
+uniform vec3 paint = vec3(.70, .42, .13);
 uniform float mark = 0.;         // the flower on her main topsail
 uniform float flutter = 0.;
 uniform float peep = 0.;
@@ -57,4 +58,5 @@ void fragment() {
 	ROUGHNESS = .95;
 	SPECULAR = .08;
 	BACKLIGHT = cloth * .55;
+	TONE_PAINTED
 }

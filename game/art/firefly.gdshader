@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+#include "res://art/tone.gdshaderinc"
 // Fireflies (ambient.gd): a small warm light with a glow about it that comes
 // on, lingers and goes out, each to its own time.
 varying float lit;
@@ -24,4 +25,5 @@ void fragment() {
 	ALBEDO = COLOR.rgb * COLOR.rgb * clamp(glow * lit, 0., 1.);
 	ALPHA = 1.;
 	FOG = misted(VERTEX, 0.);
+	TONE_ADDED
 }

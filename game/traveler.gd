@@ -1,5 +1,6 @@
 extends Node3D
 
+const Tone = preload("res://tone.gd")
 const Character = preload("res://character.gd")
 const Painted = preload("res://painted.gd")
 const Guise = preload("res://guise.gd")
@@ -928,7 +929,7 @@ func dye(who: String):
 		return
 	var outfit = skeleton.get_node("Outfit")
 	var cloth = Character.material(body).duplicate()
-	cloth.set_shader_parameter("tint",Color(["fff4df","d4ebff","ffdbbd","dbffde"][who.hash()%4]))
+	cloth.set_shader_parameter("tint",Tone.ink4(Color(["fff4df","d4ebff","ffdbbd","dbffde"][who.hash()%4])))
 	outfit.material_override = cloth
 
 func show_arc(streak,state):
@@ -1272,7 +1273,7 @@ func show_mending(remaining: float):
 		rim.shader = preload("res://art/healing_rim.gdshader")
 	if fed and from_water!=_watered:
 		_watered = from_water
-		ripple.material_override.set_shader_parameter("tint",WATER if _watered else GILT)
+		ripple.material_override.set_shader_parameter("tint",Tone.ink(WATER if _watered else GILT))
 		for look in [halo.material_override,rim]:
 			look.set_shader_parameter("water",float(_watered))
 	var strength := smoothstep(0,.21,remaining)
@@ -1321,14 +1322,14 @@ func show_giving(state,dt: float):
 		for look in [halo.material_override,rim]:
 			look.set_shader_parameter("own",giving)
 			look.set_shader_parameter("pulse",pulse)
-		ripple.material_override.set_shader_parameter("tint",GILT.lerp(Color("c81e14"),giving))
+		ripple.material_override.set_shader_parameter("tint",Tone.ink(GILT.lerp(Color("c81e14"),giving)))
 	if not _blanch:
 		_blanch = ShaderMaterial.new()
 		_blanch.shader = preload("res://art/pale.gdshader")
 		_blanch_of = []
 	if _blanch_of!=[painted,guise]:
 		_blanch_of = [painted,guise.duplicate()]
-		_blanch.set_shader_parameter("ashen",drained(Guise.swatch(painted,Guise.SKIN,guise[Guise.SKIN],guise)[0]) if guise.size()>Guise.SKIN and Guise.painted().has(painted) else Color(.6,.6,.6))
+		_blanch.set_shader_parameter("ashen",Tone.ink(drained(Guise.swatch(painted,Guise.SKIN,guise[Guise.SKIN],guise)[0]) if guise.size()>Guise.SKIN and Guise.painted().has(painted) else Color(.6,.6,.6)))
 	_blanch.set_shader_parameter("pale",pale)
 	overlay()
 

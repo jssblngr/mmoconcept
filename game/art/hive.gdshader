@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode ambient_light_disabled;
+#include "res://art/tone.gdshaderinc"
 // The inside of the Redjaw Hive (0.49, world/hollow.gd): clay that a thousand
 // small jaws have worked, trodden floors that crack as they dry, and the raw
 // cut of the earth above. COLOR is what glows on it, worked out once, and
@@ -12,9 +13,9 @@ uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 uniform sampler2D trodden : repeat_enable, filter_linear_mipmap;
 uniform sampler2D rubble : repeat_enable, filter_linear_mipmap;
 uniform sampler2D chewed : repeat_enable, filter_linear_mipmap;
-uniform vec3 clay_here : source_color = vec3(.66, .40, .24);
-uniform vec3 dark_here : source_color = vec3(.29, .16, .10);
-uniform vec3 about_here : source_color = vec3(.3); // what light there is everywhere
+uniform vec3 clay_here = vec3(.66, .40, .24);
+uniform vec3 dark_here = vec3(.29, .16, .10);
+uniform vec3 about_here = vec3(.3); // what light there is everywhere
 uniform float embers = 0.; // resin that still smoulders down in the cracks
 #ifdef DOORWAY
 #include "res://art/doorway.gdshaderinc"
@@ -193,6 +194,8 @@ void fragment() {
 	vec3 eye = normalize(CAMERA_POSITION_WORLD - world);
 	float glint = pow(max(dot(n, normalize(way + eye)), 0.), 38.) * sure * gloss;
 	EMISSION = (tone * lit + own_light + COLOR.rgb * glint * .55) * seen;
+	TONE_PAINTED
+	TONE_SHONE
 }
 
 void light() {

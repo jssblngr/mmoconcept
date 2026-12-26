@@ -3,6 +3,8 @@ extends MultiMeshInstance3D
 # Dust and spores in the air of the hive (0.49): one draw that goes along with
 # the traveller (art/motes.gdshader). Client only and only for show.
 
+const Tone = preload("res://tone.gd")
+
 const COUNT := 260
 # By deck (hollow.gd): what colour it takes from what glows there.
 const LIGHTS := {"runs":"d8cc90","gardens":"70dccc","warrens":"ff6a44","brood":"ffb860","cut":"3c4048"}
@@ -33,4 +35,4 @@ func advance(at: Vector3,deck: String,dt: float):
 	position = at
 	tone = tone.lerp(Color(LIGHTS[deck]),minf(1,dt*1.5))
 	look.set_shader_parameter("middle",at)
-	look.set_shader_parameter("light",tone)
+	look.set_shader_parameter("light",Tone.ink(tone))

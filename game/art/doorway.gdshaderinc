@@ -18,9 +18,9 @@ float past_door(vec3 drawn) {
 }
 
 // The two clays run into each other for some steps: half and half at the line.
-uniform vec3 meets_clay : source_color = vec3(.5);
-uniform vec3 meets_dark : source_color = vec3(.3);
-uniform vec3 meets_about : source_color = vec3(.3);
+uniform vec3 meets_clay = vec3(.5);
+uniform vec3 meets_dark = vec3(.3);
+uniform vec3 meets_about = vec3(.3);
 float mingled(vec3 drawn) {
 	return dims > .5 ? 0. : .5 * opened * smoothstep(5.5, 0., abs(past_door(drawn)));
 }

@@ -1,13 +1,8 @@
+// All of this is done in the picture's own space, where its light was mixed (tone.gdshaderinc).
 // A garment in another dye: for the painted clothes (painted_gear.gdshader, painted_under.gdshader)
 // and for those that are a piece of their own (painted_worn.gdshader).
 float lightness(vec3 c) {
 	return dot(c,vec3(.299,.587,.114));
-}
-
-// All of this is done in the picture's own space, where its light was mixed.
-// The Compatibility renderer works there throughout. Any other would not.
-vec3 seen(vec3 c,bool same) {
-	return same ? c : pow(max(c,vec3(0.0)),vec3(1.0/2.2));
 }
 
 #ifndef GARB

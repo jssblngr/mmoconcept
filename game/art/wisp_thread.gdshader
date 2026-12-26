@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, fog_disabled, shadows_disabled, depth_draw_never, depth_test_disabled, cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // The way back (wisp_view.gd): fine strands of moonlight that wind round each
 // other in the air from the light towards the body, and motes that drift along
 // them, always homeward. Nothing on the ground, and no light of its own on it.
@@ -97,4 +98,5 @@ void fragment() {
 	}
 	ALBEDO = tint * light * ends * shown;
 	ALPHA = 1.;
+	TONE_ADDED
 }

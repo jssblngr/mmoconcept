@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // Lengths of dyed cloth hung out to dry (0.44). UV.y is how far down from the
 // line, in metres; UV.x and COLOR.a tell one length from the next.
 varying float fold;
@@ -23,4 +24,5 @@ void fragment() {
 	// Thin enough for the sun to come through a little.
 	BACKLIGHT = COLOR.rgb * .35;
 	if (!FRONT_FACING) NORMAL = -NORMAL;
+	TONE_PAINTED
 }

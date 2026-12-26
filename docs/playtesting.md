@@ -3147,3 +3147,42 @@ Linux, Godot 4.7.2 (editor build), 26 December 2026, the same cloud computer as 
 - **With Metal it looks nearly the same, not quite.** Seen in one picture only: the hounds are grey instead of brown and black, and the light is flatter. Nothing else has been looked at: water, night, caves, indoors, the crossing.
 
 **Still to be judged by hand:** whether such a fight can be played.
+
+## Macs draw by Metal
+
+**Change, after 0.88.1.** Macs draw by Godot's Mobile renderer and Metal, matched to look as the game looks with OpenGL. Everybody else draws as before. [How](technical-architecture.md#macs-draw-by-metal). Nothing about play, saves or what is sent has changed, so 0.88.1 with and without it play together.
+
+### The freeze
+
+A small project that does nothing but read files and throw materials away, run on the creator's M1 Air with Metal, 26 December 2026:
+
+| | Slots for background work | Result |
+| --- | --- | --- |
+| Eight files at once, as the game did | 2 | **Froze for good** in 2 of 3 runs, once in the first round and once in the 34th. The third got through only 12 slow rounds |
+| Two files at once | 2 | 1,500 rounds without a freeze |
+| Two files at once, more slots: **as the game does now** | 7 | 1,500 rounds without a freeze, and it closed as it should |
+
+The game itself came to a stand here on Linux with the same renderer before the cure, in two picture runs: in a storm and in the hive. Both get through since.
+
+### How long it takes to start
+
+The loading screen on the same Mac, playing alone, 1280 × 720, with `main` as it was:
+
+| | First start | Second start |
+| --- | ---: | ---: |
+| OpenGL | 14 s | 11 s |
+| Metal | 20 s | **5 s** |
+
+The very first start with Metal on that Mac, some hours before, took about a minute and a half. macOS keeps some of that work, so it couldn't be measured again.
+
+### The same picture
+
+Taken with both renderers on Linux and laid side by side, about 130 pairs: the square and the pier at noon, dusk, by moonlight and by torch; indoors, the ship, snow and a storm, the hive, the lighthouse, the forge, felling, fishing, Tibb, the mirror, clothes, hands, wisps, the eyes that lie. **Mostly 1 to 10 shades of 255 apart on average,** and by eye the same. Metal's darkest greens and blues are a little lighter. Metal on the Mac and its stand-in on Linux gave the same shades in two small scenes.
+
+- **OpenGL's picture is as it was before.** Five places from this version and from `main` differ by 0.3 shades at most, and two runs of `main` by 0.2: fish and waves move.
+- **Not compared:** the mayor's house and the caves other than the hive. The needs, the mirror and the eyes that lie only in part, because the stand-in is slow.
+- **Not seen on a Mac:** any of the matched pictures.
+
+A new picture script should wait a few drawn frames before its first picture with Metal's stand-in, or the sun is missing from it. The game's loading screen does so already.
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures in the seven core suites, `life.sh`, accounts, sharing, `select -- client`, `chat -- client`, `online.sh`, respawn, scribe, steady, wire, danger, wild, tempers, creatures, archery, care, clothes, stall, chunking, daze, landmarks, water, splash, display, tiles, cabin, ember and the new `tone`, which looks at all 89 shaders, the strength of the lamps and the reading of files. `shared.sh` ran out of time while the players were still loading, once with pictures being made at the same time and once just after the computer had started. By itself it has 0 failures.

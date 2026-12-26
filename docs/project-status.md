@@ -2,6 +2,30 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## Macs draw by Metal · 26 December
+
+**Creator direction.** "Move Macs to Metal".
+
+**On the branch `claude/dreamy-planck-d422kb`, not on `main`.** Built and tested on Linux, parts of it on the creator's Mac. Version, protocol, saves and land as in 0.88.1, so nobody has to update together.
+
+- **Macs draw by Metal, Apple's own way,** instead of its old OpenGL. On the creator's M1 Air 20 people against 20 hounds went from 6 to 74 frames a second, and 100 against 100 from 2 to 7, both measured before the colours were matched. [Results](playtesting.md#on-the-mac)
+- **It looks as it did.** The two renderers add light up differently, so every shader and lamp now says what it means in both. [How](technical-architecture.md#macs-draw-by-metal)
+- **A fault in Godot would have frozen the game for good** now and then on a Mac. It is worked around, and shown to be on the creator's Mac. [The freeze](playtesting.md#the-freeze)
+- **The first start takes longer,** up to a minute or two behind the loading bar. After that it is quicker than before.
+- **Windows and Linux are as they were.**
+
+**Open: which look?** The creator saw Metal without the matching and said "just me or does the game look way better on metal". Outdoors it does: softer sun, less acid greens, more to see in the shadows. Left as it is, though, boats and barrels go nearly black, the sea milky and hounds grey. Since both renderers now give the same picture, a softer light could be painted once for everybody. Not decided, not begun.
+
+![Today, Metal as it comes, and Metal matched](art/metal/three-looks.jpg)
+
+**Still proposed, not begun:** pose everybody once a picture instead of once a step, which is most of what is left in the biggest fights.
+
+**Mac route, ten minutes.**
+1. Quit Godot, switch to the branch, open the project once, let the import finish and quit.
+2. Start the game. The first start may take a minute or two. The second should be quick.
+3. Walk about in Pebblewick by day and at night, go indoors, look at the sea. *To judge:* is anything the wrong colour, too bright or too dark?
+4. Double-click **Battle Kettlewick.command**, Return twice, `m`, Return. *To send:* the lines that begin with "Battle". The first now says "by metal".
+
 ## 0.88.1 · A battle to stand in · 26 December
 
 **Creator direction.** "Build the Mac battle".
@@ -14,7 +38,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **A crash is gone.** The game closed if another player went out of sight between their swing and the moment it landed.
 - **A crowd can be drawn.** With 60 dressed players in the square the picture fell into shards: the renderer has room for about 250 things with a value of their own, and each of them took about four. Now none does. It looks the same, dot for dot. [How](technical-architecture.md#056--one-world)
 - **Tried on the creator's M1 Air the same day: 1 to 2 frames a second,** and 6 with 20 against 20. Nearly all of it is Apple's old OpenGL putting each piece of clothing into its pose. By Metal, Apple's own way, 20 against 20 run at 74 and 100 against 100 at 7. [Results](playtesting.md#on-the-mac)
-- **Proposed, not begun:** draw by Metal on Macs, once the colours match. Then pose everybody once a picture instead of once a step, which is most of what is left in the biggest fights.
+- **Next:** [draw by Metal on Macs](#macs-draw-by-metal--26-december).
 
 **Mac route, five minutes.**
 1. Quit Godot, pull `main`, open the project once, let the import finish and quit.

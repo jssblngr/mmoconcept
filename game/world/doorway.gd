@@ -12,6 +12,7 @@ extends Node
 # crack in the South Farms leads from the open air straight into the dark:
 # there the one view melts into the other.
 
+const Tone = preload("res://tone.gd")
 const Map = preload("res://world/map.gd")
 const Ground = preload("res://world/ground.gd")
 const Hollow = preload("res://world/hollow.gd")
@@ -177,7 +178,7 @@ func buttress():
 	var first: String = seam.name if seam.name<seam.to else seam.to
 	# Half of the one clay and half of the other, and damp.
 	var clay: ShaderMaterial = Piece.skin("spur",Hollow.deck(Map.key_at(deep_side))).duplicate()
-	clay.set_shader_parameter("earth",Color(earth_at(seam.at)[0]).lerp(Color(earth_at(seam.at+seam.shift)[0]),.5).darkened(.28))
+	clay.set_shader_parameter("earth",Tone.ink(Color(earth_at(seam.at)[0]).lerp(Color(earth_at(seam.at+seam.shift)[0]),.5).darkened(.28)))
 	ribs = Node3D.new()
 	add_child(ribs)
 	for i in 3:
@@ -313,9 +314,9 @@ func skin(from: ShaderMaterial,far: bool) -> ShaderMaterial:
 	# What the clay on the other side of the line is like.
 	var other: Vector2 = seam.at if far else seam.at+seam.shift
 	var earth := earth_at(other)
-	mat.set_shader_parameter("meets_clay",Color(earth[0]))
-	mat.set_shader_parameter("meets_dark",Color(earth[1]))
-	mat.set_shader_parameter("meets_about",Color(earth[2])*earth[3])
+	mat.set_shader_parameter("meets_clay",Tone.ink(Color(earth[0])))
+	mat.set_shader_parameter("meets_dark",Tone.ink(Color(earth[1])))
+	mat.set_shader_parameter("meets_about",Tone.ink(Color(earth[2])*earth[3]))
 	for word in ["mouth","way_out"]:
 		if from.get_shader_parameter(word)!=null:
 			mat.set_shader_parameter(word,from.get_shader_parameter(word))

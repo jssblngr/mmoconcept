@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 // The lighthouse glass (lighthouse_view.gd): thick greenish glass in rings. By
 // day it holds the sky, at night the lamp under it.
 uniform float lamp = 0.0;       // the lamp at night, 0 to 1
@@ -27,4 +28,6 @@ void fragment() {
 	EMISSION = (sky * mix(vec3(.55, .78, .74), vec3(1.), rim) * (.42 + .4 * rim)) * (1. - .8 * lamp) + vec3(1., .92, .7) * glint * .8 + warm * (lamp * (1.05 - .45 * UV.x) + sun * (1.2 - .7 * UV.x));
 	ROUGHNESS = .15;
 	SPECULAR = .6;
+	TONE_PAINTED
+	TONE_SHONE
 }

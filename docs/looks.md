@@ -43,7 +43,7 @@ A traveller's looks are ten small whole numbers, in this order, saved and sent t
 - A client sends a guise as one line of text (`Guise.spell`, `Guise.read`), because its messages may hold no lists.
 - **One skull for each body.** Every face of a body has the skull, hairline and ear places of `hair/<body>_bald.glb`, and every hairstyle is cut to them. Change that skull and both have to be made again.
 - With a new face on, `Face.wear` hangs the hairstyle and moves it to fit the even skull. `Hair.wear` and the bald figure are only for the painted face.
-- The Compatibility renderer works in the picture's own colour space throughout. Don't add a gamma step to the shader.
+- The shaders paint in the picture's own colours, as the Compatibility renderer does. Don't add a gamma step to one. Macs draw by another renderer, and the words from `art/tone.gdshaderinc` at the end of each shader see to that. [How](technical-architecture.md#macs-draw-by-metal)
 - The look pictures import with `compress/high_quality` on and `fix_alpha_border` off. Without the first, brows and hairlines turn blocky.
 
 **A Thoom's or a Fen's new head brings its colours along.** A person's face sets the colour of their hands. A Thoom's or Fen's comes with a hide or coat, markings, eyes and perhaps a crown, and hands, feet and tail wear the same (`Guise.full`). Whatever the player picks comes first. The game is ready for these heads. None is made yet: it was tried with the painted heads cut out as stand-ins.

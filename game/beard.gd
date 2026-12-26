@@ -6,6 +6,7 @@
 # Made by tools/looks/beard_*.py; see docs/art/looks/beards.
 extends RefCounted
 
+const Tone = preload("res://tone.gd")
 const Hair = preload("res://hair.gd")
 const PIECES := "res://art/painted/beards/"
 const MEN := ["human_m","elf_m","halfling_m","zo_m","dwarf_m"]
@@ -90,7 +91,7 @@ static func strands(color: Color,deep := 0.0) -> Material:
 	var paint := ShaderMaterial.new()
 	paint.shader = load(PIECES+"beard.gdshader")
 	paint.set_shader_parameter("sheet",load(PIECES+"beard.png"))
-	paint.set_shader_parameter("tint",color)
+	paint.set_shader_parameter("tint",Tone.ink(color))
 	paint.set_shader_parameter("hollow",deep)
 	_shared[[color,deep]] = weakref(paint)
 	return paint

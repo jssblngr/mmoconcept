@@ -5,6 +5,7 @@ extends Node3D
 # far away that its tile isn't there. Client only. It shows what lighthouse.gd
 # says and decides nothing.
 
+const Tone = preload("res://tone.gd")
 const Lighthouse = preload("res://world/pieces/lighthouse.gd")
 const Sunglass = preload("res://sunglass.gd")
 const SITE := "lighthouse"
@@ -145,7 +146,7 @@ func build_light():
 	halo.mesh = dot
 	var look := ShaderMaterial.new()
 	look.shader = preload("res://art/glint.gdshader")
-	look.set_shader_parameter("tint",Color("ffe0a0"))
+	look.set_shader_parameter("tint",Tone.ink(Color("ffe0a0")))
 	look.set_shader_parameter("wide",20.0)
 	look.set_shader_parameter("least",.082)
 	look.render_priority = 2      # after the sky and its stars
@@ -178,7 +179,7 @@ func build_day():
 	var air := ShaderMaterial.new()
 	air.shader = preload("res://art/beam.gdshader")
 	air.render_priority = 2
-	air.set_shader_parameter("tint",Color("ffd894"))
+	air.set_shader_parameter("tint",Tone.ink(Color("ffd894")))
 	shaft.material_override = air
 	pool = patch(.95,1.0)
 	pool.name = "Pool"

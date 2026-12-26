@@ -103,7 +103,7 @@ func settle():
 	stream.update(at,false)
 	for key in stream.map.tile_keys:
 		if not stream.shown.has(key) and stream.reach(at,key)<60 and not scene.Ground.deep(key):
-			stream.place(key,ResourceLoader.load_threaded_get(stream.Map.scene_path(key)) if stream.asked.erase(key) else load(stream.Map.scene_path(key)))
+			stream.place(key,preload("res://reading.gd").take(stream.Map.scene_path(key)) if stream.asked.erase(key) else load(stream.Map.scene_path(key)))
 	stream.coverage_changed.emit()
 	for i in 90:
 		scene.present(Vector2.ZERO,1.0/60)

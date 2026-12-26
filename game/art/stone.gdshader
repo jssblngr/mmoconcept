@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 #include "res://art/weather.gdshaderinc"
 varying vec3 world;
@@ -21,4 +22,5 @@ void fragment() {
 	float lying = snow_lying(world);
 	if (lying > .05) ALBEDO = mix(ALBEDO, snow_color(.75), snow_cover(lying, chips, up));
 	ROUGHNESS = .96;
+	TONE_PAINTED
 }

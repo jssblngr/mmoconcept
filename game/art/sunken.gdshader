@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, shadows_disabled;
+#include "res://art/tone.gdshaderinc"
 // Laid over whatever stands in the water (piles, hulls, boulders), between the
 // thing itself and the surface: the deeper a part of it lies, the more of the
 // water's colour is in the way (0.54, sea.gd).
@@ -25,4 +26,5 @@ void fragment() {
 	vec3 body = water_body(column + bed_drop(here) * .5, here);
 	ALBEDO = body * daylit(vec3(0., 1., 0.)) * .70;
 	ALPHA = 1. - exp(-under * 1.35);
+	TONE_LAID
 }

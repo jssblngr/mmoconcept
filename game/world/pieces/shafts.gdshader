@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
+#include "res://art/tone.gdshaderinc"
 // Light in the air under each window that the sun or the moon looks in at
 // (0.58, walk_in.gd). One ribbon a window, laid along the light down to the
 // floor or the far wall and turned to the eye.
@@ -34,4 +35,5 @@ void fragment() {
 	float soft = exp(-UV.x * UV.x * 3.2) * (1. - smoothstep(.7, 1., abs(UV.x)));
 	float along = smoothstep(0., .5, UV.y) * (1. - .55 * smoothstep(.75, 1., UV.y));
 	ALBEDO = pow(max(air_lamp, vec3(0.)), vec3(2.2)) * gain * strength * soft * along * amount;
+	TONE_ADDED
 }

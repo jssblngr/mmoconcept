@@ -5,6 +5,7 @@ extends Node3D
 # those in the marsh, without a name. Client and solo play only. Everything is
 # made the first time it is needed, and until then nothing here runs.
 
+const Tone = preload("res://tone.gd")
 const Wisp = preload("res://wisp.gd")
 const Walks = preload("res://walks.gd")
 const Encounter = preload("res://encounter.gd")
@@ -396,13 +397,13 @@ func draw(dt: float):
 	var night: float = Clock.dark(coast.clock.hour)
 	if coast.below:
 		night = 1.0
-	look.set_shader_parameter("thin",THIN[1].lerp(THIN[0],night))
-	look.set_shader_parameter("thick",THICK[1].lerp(THICK[0],night))
+	look.set_shader_parameter("thin",Tone.ink(THIN[1].lerp(THIN[0],night)))
+	look.set_shader_parameter("thick",Tone.ink(THICK[1].lerp(THICK[0],night)))
 	if not out():
 		var t := home/(UPWARD if soiled else HOMEWARD)
 		if soiled:
-			look.set_shader_parameter("thin",SOIL[0])
-			look.set_shader_parameter("thick",SOIL[1])
+			look.set_shader_parameter("thin",Tone.ink(SOIL[0]))
+			look.set_shader_parameter("thick",Tone.ink(SOIL[1]))
 			look.set_shader_parameter("dense",1.0)
 			look.set_shader_parameter("opened",.01+maxf(0,t-.18)*maxf(0,t-.18)*60.0)
 			look.set_shader_parameter("gold",0.0)

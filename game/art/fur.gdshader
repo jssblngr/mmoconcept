@@ -4,6 +4,7 @@
 // and UV2.x, so the coat stays on the animal while it moves. COLOR.a is how
 // shaggy it is.
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 
 uniform sampler2D coat : hint_default_white, filter_linear_mipmap, repeat_enable;
 // Every animal has a paint of its own for these (beast.gd).
@@ -103,4 +104,6 @@ void fragment() {
 	ROUGHNESS = rough;
 	SPECULAR = spec;
 	METALLIC = 0.0;
+	TONE_PAINTED
+	TONE_SHONE
 }

@@ -4,11 +4,12 @@
 // (blue) and metal (alpha).
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://art/tone.gdshaderinc"
 
-uniform sampler2D albedo : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D albedo : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D detail : filter_linear_mipmap_anisotropic, repeat_disable;
 // Development dye: multiplies everything.
-uniform vec4 tint : source_color = vec4(1.0);
+uniform vec4 tint = vec4(1.0);
 
 void fragment() {
 	vec4 colour = texture(albedo, UV);
@@ -29,4 +30,5 @@ void fragment() {
 	RIM_TINT = 0.7;
 	ALPHA = colour.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
+	TONE_PAINTED
 }

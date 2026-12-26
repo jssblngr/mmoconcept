@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://art/tone.gdshaderinc"
 
 // Keep the local traveller visible behind a stair or a wall.
 // Only cut material in front of them, above their feet. Dither the rim
@@ -27,4 +28,6 @@ void fragment() {
 	if (COLOR.r > 0.98 && COLOR.g > 0.75 && COLOR.b > 0.32) {
 		EMISSION = COLOR.rgb * 0.4;
 	}
+	TONE_PAINTED
+	TONE_SHONE
 }

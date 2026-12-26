@@ -116,7 +116,7 @@ func whole(key: Vector2i) -> Array:
 func begin(key: Vector2i) -> Maker:
 	forget(key)
 	if stream.apart:
-		ResourceLoader.load_threaded_request(Map.scene_path(key))
+		preload("res://reading.gd").ask(Map.scene_path(key))
 	return Maker.new(stream,key,Map.scene_path(key))
 
 func finished(maker: Maker) -> Array:
