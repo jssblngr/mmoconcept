@@ -15,7 +15,8 @@ const Protocol = preload("res://protocol.gd")
 const Album = preload("res://album.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 # Close reasons that should not trigger an automatic reconnect.
-const FINAL := ["elsewhere","idle","shutdown","kicked","disabled","logout","flood","protocol"]
+const FINAL := ["elsewhere","idle","kicked","disabled","logout","flood","protocol"]
+const PATIENCE := 180.0      # seconds to go on knocking: a server that starts again needs a while
 
 var coast
 var world
@@ -228,7 +229,8 @@ func on_failed():
 		door = 0
 		return dial(dial_ip)
 	if phase=="lost":
-		retry_in = 2
+		# Not everybody at the same moment.
+		retry_in = randf_range(1.5,3.5)
 		return
 	# A lost or reordered handshake packet fails the secure connection on
 	# poor links. Retry quietly before blaming the server.
@@ -258,6 +260,8 @@ func on_lost():
 		token = token if code not in ["logout","elsewhere","disabled"] else ""
 		return fail(text if text else "The connection to %s closed." % server_name(),code not in ["logout"])
 	lose()
+	if code=="shutdown":
+		lobby.status(text+"\nIf it opens again soon, you come straight back in. Esc to stop waiting.")
 
 # Keep the world on screen and retry with the session token.
 func lose():
@@ -267,9 +271,15 @@ func lose():
 	phase = "lost"
 	online = false
 	coast.stop()
-	lost_until = Time.get_ticks_msec()/1000.0+45
-	retry_in = .5
-	lobby.status("Connection lost. Reconnecting…")
+	lost_until = Time.get_ticks_msec()/1000.0+PATIENCE
+	retry_in = randf_range(.3,1.5)
+	lobby.status("Connection lost. Reconnecting…   Esc to stop.")
+
+# Tired of waiting for a server that may not come back.
+func give_up():
+	if phase=="lost":
+		token = ""
+		fail("You can sign in again when %s is back." % server_name(),false)
 
 func fail(text: String,warn:=true):
 	teardown()
@@ -444,8 +454,19 @@ func on_packet(_id: int,bytes: PackedByteArray):
 				coast.murmurs.say(data[0],data[1])
 		Protocol.S_CLOSE:
 			closed = data
-		Protocol.S_ROSTER:
-			shares = data
+		Protocol.S_ROSTER, Protocol.S_CAME, Protocol.S_SHARES:
+			if bytes[0]==Protocol.S_ROSTER:
+				shares = data
+			elif bytes[0]==Protocol.S_SHARES:
+				shares.out = data[0]
+				shares.in = data[1]
+			else:
+				for one in data[0]:
+					if one not in shares.names:
+						shares.names.append(one)
+				for one in data[1]:
+					shares.names.erase(one)
+				shares.names.sort()
 			if selected and selected not in shares.names and selected not in shares.get("friends",[]):
 				select("")
 			roster.refresh()

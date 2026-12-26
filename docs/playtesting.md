@@ -2937,14 +2937,105 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 
 **Joined with 0.86.0, 26 December.** The tree was remade nearer to the chosen picture: it leans, its top is torn higher on one side, and it has one long arm and one stump. 0 failures again in all thirteen runs named above. The film and the costs are from before this.
 
-## After 0.86 · Lessons for the asking
+### Its first second, without the stutter
 
-**Change.** **S** and **Shift+S** in solo play ([status](project-status.md)). Nothing shared play uses is touched, so `shared.sh` and `online.sh` were not run.
+**Creator, on the Mac:** "it stutters for a good second or so the first time when it loads the resources, but then works awesome!! love it!"
+
+**Where the second went,** on a fresh start, software drawing on Linux:
+
+- Reading files for the two figures: about 0.9 s in one go from a cold disk, and little when the disk has them in memory.
+- Drawing everything for the first time, which is when shaders are worked out: one frame of 10.1 s beyond the usual, where a frame takes 1.3 s. By far the most of it here.
+- Building bodies and trees 12 ms, changing the shaders 14 ms, the scripts 38 ms.
+- **There was a second one nobody had named,** at the very end: 5.6 s here, as the friend went back to paint that had never been drawn.
+
+**Now** `daze/ready.gd` does it a little in each frame: files one at a time on another thread, then each part of a body, then each new shader drawn on a figure two millimetres high. It takes about 100 frames, and then the confusion begins. The longest frame is 1.9 s beyond the usual, a fifth of what it was. Ten frames are over a third of an ordinary one, and after it has begun there are none. A second press takes 35 frames. Nothing of it shows: 98 frames looked through by number, and one by eye.
+
+**What can't be seen here:** how long a Mac takes for one shader. One can't be split, so ten small hitches may still be felt in the first two seconds. Sending pictures to a graphics card isn't measured either.
+
+**For whoever wants it sooner:** `prepare()` well before, `is_ready()`, `begin()`, and `drop()` to let go of what is held. Until then it holds the files of both figures. `tests/daze_start.gd` takes the times.
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures before and after in the seven core suites, daze, system, wisp, leaks, `life.sh` and `shared.sh`.
+
+## 0.87 · Faults and battles
+
+**Change.** The five faults of the [back-end review](review-0.84-scale.md#what-breaks-first), and a battle that can be fought again and again. [How it works](technical-architecture.md#a-server-that-is-let-down). Play itself is as it was.
+
+### New tests
+
+| Run | What it does | Time |
+| --- | --- | ---: |
+| `tests/steady.gd` | A backup of one moment beside a busy world, damaged ZIPs, the lock while the world stands still and when somebody takes it, coming back after a restart, a save without the disk's word, asking the disk. `-- many=1000` times a backup of that many accounts | 15 s |
+| `sh tools/returning.sh` | The real client through a stop and a start, then through a `kill -9` and a start, then Esc | 1 min |
+| `sh tools/battle.sh` | Five battles, below. Not pass or fail | 1½ min here |
+
+`steady` writes to `user://`, so give it a place of its own: `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/steady.gd` from `game/`. `online.sh` now also brings 45 people back at once after a restart and makes a backup while they play.
+
+### Measured, before and now
+
+Linux, Godot 4.7.2 (editor build), 26 December 2026, a cloud computer with four 2.1 GHz Xeon cores. The same script on 0.84.1, and on 0.84.1 with this work. It joined 0.86 afterwards.
+
+| Accounts | A backup before, the world standing still | Now, beside the world |
+| ---: | ---: | ---: |
+| 250 | 1.13 s | 0.09 s |
+| 500 | 4.31 s | 0.19 s |
+| 1,000 | 16.6 s | 0.36 s |
+| 5,000 | not measured | 1.8 s |
+
+The world itself waits 0.17 ms. While a backup runs, handing over saves takes 1.4 ms a step where it is 1.0.
+
+| Online | One arrival told to everybody, before | Now |
+| ---: | ---: | ---: |
+| 100 | 4.6 ms | 0.16 ms |
+| 200 | 16.3 ms | 0.33 ms |
+| 500 | 98.6 ms | 0.94 ms |
+| 1,000 | 420 ms and 15.8 MB | 2.4 ms and 40 kB |
+
+- **A world that stood still for 38 s,** and an invitation asked for from another window meanwhile: 0.84.1 lost its lock and would have closed without saving. Now it keeps it, and the admin tool says that nothing was done.
+- **After a restart** a real client was back 13 s after the server went, and 25 s after it was killed. Nothing was typed.
+- **Power cuts,** simulated by copying a virtual ext4 disk in mid-play, 60 travellers: 0.84.1 lost all 60 at the first cut while they were new, twice out of twice, and none at the later ones. With a disk that is slower to write down (`noauto_da_alloc,commit=15`) it lost all 60 at each of four cuts. With this work none were lost in eight cuts, four of each kind, and its oldest save was 4.7 s old.
+
+### The five battles
+
+`sh tools/battle.sh` puts bots round one elder mossback, or among hounds, on open ground at Holt East, in the server's own code and without a network. Nobody drops out: whoever is nearly down gets strength, and a fallen hound is replaced. So it says what a battle costs, and nothing about who would win. A step may take 16.7 ms.
+
+| Battle | A step, on the cloud core | Of full speed | Fighting at any moment | Sent to each | Digest |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 100 people, one elder mossback | 8 ms | 100% | 14 | 15 kB/s | `0bb3b677` |
+| 200 people, one elder mossback | 17 ms | 95% | 14 | 23 kB/s | `ed2101b5` |
+| 100 people, 100 hounds | 25 to 28 ms | 57% | 44 | 52 kB/s | `18ad9fe9` |
+| 100 people, 300 hounds | 68 to 71 ms | 23% | 39 | 67 kB/s | `9e19d341` |
+| 200 people, 300 hounds | 91 to 93 ms | 18% | 53 | 71 kB/s | `5b1f2741` |
+
+Two runs each. "Of full speed" is on the computer as it was at that moment, a little slower than the usual cloud core. The last battle took 85 to 87 ms for the [review](review-0.84-scale.md#a-giant-or-an-invasion) with an earlier form of this test.
+
+- **On another computer** each line also says what the 2.1 GHz cloud core would have taken, so that lines from a Mac can be compared with this table.
+- **The last word of a line is a digest** of where everybody stood in the end and how they were. Two runs give the same one. A change that only makes the server faster must leave it as it was. If the rules change on purpose, it changes too.
+- **One of your own:** `sh tools/battle.sh many=150 foes=80 creature=wolf`. **Where the time goes:** `sh tools/battle.sh where many=100 foes=300`.
+
+**With 100 people and 300 hounds** 32 of 74 ms are `move_creature` in [encounter.gd](../game/encounter.gd), which keeps the hounds out of each other, and 6 are `contact`, their bites. That is where native code would begin.
+
+**Play is as it was.** The first and the third battle end on the same digests on 0.84.1, on 0.86.0 and here.
+
+### Checks
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures on 0.84.1 before, on 0.84.1 with this work, and again joined with 0.86.0: the seven core suites, accounts, sharing, `select -- client`, `chat -- client` and respawn, and `life.sh`, `shared.sh` and `online.sh`. Also 0 failures after: scribe, steady and `returning.sh`, and on the joined version wire, clothes and stall.
+
+**Once more on what went to `main`,** with the test of eyes that lie: 0 failures in all of these and in daze. `shared.sh` failed once, at "two travelers ready", just after the test computer had been restarted, and passed both times it was run again. Its server waits 17.5 s for two players, and a computer with nothing loaded yet can need longer.
+
+**Expectations changed on purpose.** Protocol 78 with two new messages, `S_CAME` and `S_SHARES`. A server that closes is no longer the end of a visit: the game waits for it. `online.sh` expects both.
+
+**Not tried:** a Mac, Windows, an exported server, a real power cut, and a real crowd all coming back at once.
+
+## After 0.87 · Lessons for the asking
+
+**Change.** **S** and **Shift+S** in solo play ([status](project-status.md)). Nothing shared play uses is touched.
 
 **Added to `tests/training.gd`:** every skill of both paths is trained past 60 ranks or to its cap, and the ledger can be saved after every press. A set goes on by itself, creatures still teach afterwards, and what is past a cap is saved practice. The key does nothing for the fallen or online.
 
 **Linux, Godot 4.7.2, isolated saves, 26 December 2026.** Before and after: 0 failures in the seven core suites, `training`, `system`, `landmarks` and `life.sh`. After it also in `content`, `wire`, `kindling`, `leaning`, `untraining` and `teachers`. In a real solo game under Xvfb, 21 lessons in Force were there again when the save was read back. The ledger and the Keys page were looked at in renders.
 
 **Joined with the test of eyes that lie, 26 December.** That took **D**, which this had first, so this is on **S**. Online **S** still shares. 0 failures again in the seven core suites, `training`, `system`, `landmarks`, `daze`, `wire`, `content`, `sharing`, `select` and `life.sh`. The Keys page was full, so the three keys for a concept look share a line.
+
+**On what went to `main`, joined with 0.87.0:** 0 failures in all of these again, and in `accounts` and `shared.sh`. `online.sh` was not run: nothing of this is in the server.
 
 **Needs the Mac.** Whether one and ten are the right steps for trying builds.

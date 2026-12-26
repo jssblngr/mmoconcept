@@ -48,9 +48,18 @@ func run():
 	scene.hand = root.get_visible_rect().size*.5
 	for i in 240:       # until the tiles are there and the eye is used to the dark
 		await physics_frame
-	load("res://daze/daze.gd").choice = int(given.kind)
-	print("ready after %.1f s" % (Time.get_ticks_msec()*.001))
 	scene.be_dazed(false)
+	scene.dazing.choice = int(given.kind)
+	# pre=1 keeps what is seen while it is made ready, which should be nothing.
+	var waits := 0
+	while not scene.daze:
+		RenderingServer.render_loop_enabled = given.has("pre")
+		await process_frame
+		if given.has("pre"):
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png(given.out.path_join("pre%03d.png" % waits))
+			waits += 1
+	print("ready after %.1f s" % (Time.get_ticks_msec()*.001))
 	var time := 0.0
 	var count := 0
 	if given.has("times"):

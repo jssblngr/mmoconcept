@@ -904,3 +904,19 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 - `compose` in picture.gd runs on a door's thread. It may read the board and its letter, and nothing of the world.
 - If authored ground can change while the server runs, call `look_again` in motion.gd for its chunk.
 - `sh tools/weigh.sh many=100` before and after shows what it costs. `trace=` with the same seed shows whether play is still the same to the last byte.
+
+## A server that is let down
+
+**Since 0.87.** What the server does so that a backup, a long pause, a restart or a power cut costs players little. The [review](review-0.84-scale.md#what-breaks-first) found each of these. `tests/steady.gd` and `tools/returning.sh` hold them.
+
+**A backup beside the world** ([bundle.gd](../game/server/bundle.gd)). The world says "now" and goes on. Nothing is copied at that moment. From then on, whoever is about to write over a file has the old one kept for the backup first (`Archive.put_checked`), and what the [scribe](../game/server/scribe.gd) had not written yet goes in from memory. So a backup never holds one traveller from before an exchange and the other from after it. The ZIP is read back in one pass, because Godot's reader starts from the top for every file. Only a sound one loses its `.part`.
+
+**The lock** ([vault.gd](../game/server/vault.gd) `hold`). A thread writes the time into `server.lock` every two seconds, whatever the world is doing. If the lock is somebody else's, the server closes without saving, as before. A command to a server that is running but doesn't answer within ten seconds is taken back, and the admin tool says that nothing was done.
+
+**A power cut** ([disk.gd](../game/server/disk.gd)). An operating system says a file is written while it only remembers it. Godot can't ask for more, so a small shell stands by and runs `sync` for us: every five seconds from the scribe's thread, and within a second for a file that has no older copy. What is written in between never takes the place of the `.bak`, so that one is always a copy the disk really has. The world never waits for it. Linux only waits until it is done. A Mac may answer early, and Windows has no such command.
+
+**When you add something:**
+
+- Write every file of the world through `Vault.write_json` or an `Archive`. Anything else is missing from the promise above, and a backup may catch it half done.
+- A new file that belongs in backups goes into `KEPT_FILES`, which is also the list of what a restore accepts.
+- If the names in `S_ROSTER` should say more one day, say it in `S_CAME` as well.
