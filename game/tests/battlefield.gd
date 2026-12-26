@@ -216,11 +216,16 @@ func watch(many: int,foes: int):
 	root.add_child(before)
 	root.add_child(clock)
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
-	var patience := Time.get_ticks_msec()+30000
+	# The first start on a Mac can stand still for a minute while Metal gets ready. Only time in
+	# which somebody could have answered counts.
+	var waited := 0.0
+	var told := false
 	while not net.online:
+		var began := Time.get_ticks_msec()
 		await process_frame
-		if patience and Time.get_ticks_msec()>patience:
-			patience = 0
+		waited += minf(Time.get_ticks_msec()-began,200)
+		if waited>30000 and not told:
+			told = true
 			print("Battle · nobody answers at %s:%d. Close the window, and send world.log from the folder named above." % [net.target.address,net.target.port])
 	# Not slower because the Terminal is in front.
 	coast.display.eases = false

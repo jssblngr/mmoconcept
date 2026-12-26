@@ -8,7 +8,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **On `main` since 26 December, at the creator’s word:** "merge and then lets run that mac test again and compare". Built and tested on Linux, parts of it on the creator's Mac. Version, protocol, saves and land as in 0.88.1, so nobody has to update together.
 
-- **Macs draw by Metal, Apple's own way,** instead of its old OpenGL. On the creator's M1 Air 20 people against 20 hounds went from 6 to 74 frames a second, and 100 against 100 from 2 to 7, both measured before the colours were matched. [Results](playtesting.md#on-the-mac)
+- **Macs draw by Metal, Apple's own way,** instead of its old OpenGL. On the creator's M1 Air 20 people against 20 hounds went from 6 to 72 frames a second and more, and 100 against 100 from 1 or 2 to about 10. [Results](playtesting.md#on-the-mac-before-and-after)
 - **It looks as it did.** The two renderers add light up differently, so every shader and lamp now says what it means in both. [How](technical-architecture.md#macs-draw-by-metal)
 - **A fault in Godot would have frozen the game for good** now and then on a Mac. It is worked around, and shown to be on the creator's Mac. [The freeze](playtesting.md#the-freeze)
 - **The first start takes longer,** up to a minute or two behind the loading bar. After that it is quicker than before.
@@ -20,11 +20,11 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Still proposed, not begun:** pose everybody once a picture instead of once a step, which is most of what is left in the biggest fights.
 
-**Mac route, ten minutes.**
+**Mac route, ten minutes.** The battle itself has been measured there.
 1. Quit Godot, pull `main`, open the project once, let the import finish and quit.
 2. Start the game. The first start may take a minute or two. The second should be quick.
 3. Walk about in Pebblewick by day and at night, go indoors, look at the sea. *To judge:* is anything the wrong colour, too bright or too dark?
-4. Double-click **Battle Kettlewick.command**, Return twice, `m`, Return. *To send:* the lines that begin with "Battle". The first now says "by metal".
+4. Double-click **Battle Kettlewick.command** and press Return three times to walk about in the big one. *To judge:* is it a fight you could play now?
 
 ## 0.88.1 · A battle to stand in · 26 December
 

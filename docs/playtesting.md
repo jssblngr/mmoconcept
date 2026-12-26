@@ -3152,6 +3152,24 @@ Linux, Godot 4.7.2 (editor build), 26 December 2026, the same cloud computer as 
 
 **Change, after 0.88.1.** Macs draw by Godot's Mobile renderer and Metal, matched to look as the game looks with OpenGL. Everybody else draws as before. [How](technical-architecture.md#macs-draw-by-metal). Nothing about play, saves or what is sent has changed, so 0.88.1 with and without it play together.
 
+### On the Mac, before and after
+
+**Battle Kettlewick.command**, measured, on the creator's M1 Air at 1920 × 1080, 26 December 2026, on `main` at `40a5be5e`. Frames a second:
+
+| | OpenGL, before | Metal, now |
+| --- | ---: | ---: |
+| Open ground | 80 | **108** |
+| 100 people, 100 hounds, Max | 1 | **11** |
+| High · Medium · Low | 2 · 2 · 2 | **9 · 9 · 8** |
+| 20 people, 20 hounds, Max | 6 | **72** |
+| High · Medium · Low | not measured | **84 · 84 · 87** |
+
+- **To draw 100 against 100 took 411 to 497 ms a frame, and takes 6 to 16 now,** 59 in the run on Low, which nothing explains yet.
+- **What holds the big fight back is our own step.** To move everybody takes 12.4 to 13.5 ms of the 16.7 there are, sixty times a second. Too little is left to draw in, so the game falls behind and does up to eight steps for each picture. With 20 against 20 it takes 6.
+- **The level of detail makes no difference** in the big fight, for the same reason.
+- The first number for 20 against 20 comes from the probe described [above](#on-the-mac), the others from the launcher.
+- **A false alarm:** "nobody answers", and then the battle came. The first start with Metal stood still for longer than the 30 seconds that allows. Only time in which somebody could have answered counts now.
+
 ### The freeze
 
 A small project that does nothing but read files and throw materials away, run on the creator's M1 Air with Metal, 26 December 2026:
@@ -3181,7 +3199,7 @@ Taken with both renderers on Linux and laid side by side, about 130 pairs: the s
 
 - **OpenGL's picture is as it was before.** Five places from this version and from `main` differ by 0.3 shades at most, and two runs of `main` by 0.2: fish and waves move.
 - **Not compared:** the mayor's house and the caves other than the hive. The needs, the mirror and the eyes that lie only in part, because the stand-in is slow.
-- **Not seen on a Mac:** any of the matched pictures.
+- **On a Mac nobody has judged the matched look yet.** The battle ran with it, without errors.
 
 A new picture script should wait a few drawn frames before its first picture with Metal's stand-in, or the sun is missing from it. The game's loading screen does so already.
 
