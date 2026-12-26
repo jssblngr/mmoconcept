@@ -18999,6 +18999,19 @@
 		},
 		{
 			"at": [
+				5644.5,
+				3396.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_17a",
+			"tile": [
+				29,
+				17
+			]
+		},
+		{
+			"at": [
 				5803.5,
 				3437.5
 			],
@@ -19024,6 +19037,32 @@
 				17
 			],
 			"variant": "wood_grouse"
+		},
+		{
+			"at": [
+				5800.5,
+				3444.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones30_17a",
+			"tile": [
+				30,
+				17
+			]
+		},
+		{
+			"at": [
+				5788.5,
+				3330.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones30_17b",
+			"tile": [
+				30,
+				17
+			]
 		},
 		{
 			"at": [
@@ -20497,6 +20536,19 @@
 		},
 		{
 			"at": [
+				5560.5,
+				3468.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones28_18a",
+			"tile": [
+				28,
+				18
+			]
+		},
+		{
+			"at": [
 				5744.0,
 				3536.0
 			],
@@ -20564,6 +20616,19 @@
 				18
 			],
 			"variant": "cow_moose: 2, bull_moose: 1"
+		},
+		{
+			"at": [
+				5572.5,
+				3624.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_18a",
+			"tile": [
+				29,
+				18
+			]
 		},
 		{
 			"at": [
@@ -22023,6 +22088,19 @@
 		},
 		{
 			"at": [
+				5560.5,
+				3816.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones28_19a",
+			"tile": [
+				28,
+				19
+			]
+		},
+		{
+			"at": [
 				5729.5,
 				3812.5
 			],
@@ -22093,6 +22171,32 @@
 		},
 		{
 			"at": [
+				5722.5,
+				3804.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_19a",
+			"tile": [
+				29,
+				19
+			]
+		},
+		{
+			"at": [
+				5638.5,
+				3732.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_19b",
+			"tile": [
+				29,
+				19
+			]
+		},
+		{
+			"at": [
 				5808.5,
 				3697.5
 			],
@@ -22118,6 +22222,19 @@
 				19
 			],
 			"variant": "far_wisp"
+		},
+		{
+			"at": [
+				5794.5,
+				3696.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones30_19a",
+			"tile": [
+				30,
+				19
+			]
 		},
 		{
 			"at": [
@@ -23423,6 +23540,19 @@
 		},
 		{
 			"at": [
+				5566.5,
+				3990.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones28_20a",
+			"tile": [
+				28,
+				20
+			]
+		},
+		{
+			"at": [
 				5617.5,
 				4017.5
 			],
@@ -23476,6 +23606,19 @@
 				20
 			],
 			"variant": "meadow_grouse"
+		},
+		{
+			"at": [
+				5638.5,
+				3888.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_20a",
+			"tile": [
+				29,
+				20
+			]
 		},
 		{
 			"at": [
@@ -28057,6 +28200,19 @@
 		},
 		{
 			"at": [
+				5626.5,
+				4356.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_22a",
+			"tile": [
+				29,
+				22
+			]
+		},
+		{
+			"at": [
 				1050.0,
 				4476.0
 			],
@@ -29454,6 +29610,19 @@
 				23
 			],
 			"variant": "gulon: 3, hoary_gulon: 1"
+		},
+		{
+			"at": [
+				5584.5,
+				4524.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_23a",
+			"tile": [
+				29,
+				23
+			]
 		},
 		{
 			"at": [
@@ -50974,7 +51143,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "8fb6ab7abb0b70f57698e530725e564c574b36c4b5186db6f551ef265b5dfe5a",
+	"digest": "96a1b365b421794dd3e738eea25dfd3981564c5490be06a558b7be9eab754f7d",
 	"extent": [
 		384.0,
 		960.0,

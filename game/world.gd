@@ -974,6 +974,8 @@ func advance(s,dt:=DT):
 				continue
 			# Challenge (0.40): a challenger counts as nearer than they are.
 			var seems: float = d-g.challenge
+			if s.wild and Encounter.Shun.is_one(s):
+				seems += Encounter.Shun.seems(g.fight,s,g.at,g.fight.player.facing)
 			if seems<nearest and Encounter.heeds(s,g.at,g.fight.motion.velocity.length()):
 				nearest = seems
 				choice = g.who
@@ -1278,6 +1280,7 @@ func step():
 	# precise distance check in advance and the roster order.
 	habitat.roster.hour = clock.hour
 	habitat.roster.clock += DT
+	look_about(everybody)
 	var awake: Array[Encounter.Creature] = []
 	alarmed.clear()
 	for s in habitat.waken(eyes,heeded.squares):
@@ -1377,6 +1380,15 @@ func step():
 		turn = (turn+1)%15
 		if g.dirty or turn==0 or g.fights and g.fight.player.cooldown==g.fight.player.interval:
 			checkpoint(g)
+
+# Whose torch burns where, and who looks which way (shun.gd). Only for those out there.
+func look_about(everybody: Array):
+	var rows := []
+	for g: Guest in everybody:
+		if g.up and g.fight.motion.storey==0:
+			var f = g.fight
+			rows.append([g.at,f.player.facing,g.book.holding(Wardrobe.TORCH)!="",f.care.equipped(g.book),f.motion.rain()])
+	habitat.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),habitat.roster.clock,rows)
 
 # Each traveller fights with the creatures near them, in roster order.
 func pair(everybody: Array,eyes: Array,awake: Array[Encounter.Creature]):
@@ -1884,7 +1896,7 @@ func snapshot(viewer: Guest = null,once: Look = null) -> Array:
 				var s = habitat.actors[i]
 				if s.bedded and (not s.settled or s.unplaced):
 					habitat.settle(s)
-				if s.point.distance_squared_to(place)<=reach:
+				if s.point.distance_squared_to(place)<=reach and (not Encounter.Shun.is_one(s) or Encounter.Shun.shown(s,centre,habitat.roster.sight)):
 					shown.append(i)
 	else:
 		shown = range(habitat.actors.size())

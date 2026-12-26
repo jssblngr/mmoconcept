@@ -72,7 +72,7 @@ const VOICES := {
 	"marmot":{"hurt":"rat_hurt","die":"rat_die"},
 	"lynx":{"stir":"bristle_stir","bite":"bristle_bite","die":"bristle_die"},
 	"gulon":{"stir":"bear_growl","bite":"bristle_bite","die":"bristle_die"},
-	"beetle":{},"newt":{},
+	"beetle":{},"newt":{},"grafted":{},
 	"redjaw":{},"boar":{},"deer":{},"moose":{},"seal":{},"toad":{},
 	"grouse":{},"piper":{},"gull":{},"heron":{},"wisp":{},
 }
@@ -94,6 +94,8 @@ const WEATHER := {
 	"ice_groan":[["ice_groan_1","ice_groan_2","ice_groan_3"],-16.0,1.5,"place"],
 	"ice_crack":[["ice_crack_1","ice_crack_2","ice_crack_3","ice_crack_4"],-14.0,2.0,"place"],
 	"ice_break":[["ice_break"],-13.0,0.0,"place"],
+	# Something on bark, above (tools/bark_sounds.py).
+	"patter":[["patter_1","patter_2","patter_3"],-11.0,1.2,"place"],
 }
 # A Healer giving their own Health (0.68, care.gd): a heartbeat for every so much
 # of it that goes, made by tools/heart_sound.py. They hear it themselves, louder
@@ -716,6 +718,10 @@ func log_cues(f):
 	for line in lines:
 		if String(line).ends_with(LESSON_LINE) and settle<=0:
 			play("lesson")
+		if String(line)==preload("res://shun.gd").PATTER and settle<=0:
+			# From somewhere up behind them. Where it really is they aren't told.
+			var back: Vector2 = -coast.fight.player.facing.rotated(rng.randf_range(-.9,.9))*rng.randf_range(4.0,7.0)
+			play("patter",at(coast.motion.point+back,5.0))
 
 func ice_cues(lines: Array):
 	for line in lines:

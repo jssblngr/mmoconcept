@@ -1204,7 +1204,9 @@
 		{"name":"Spruce29_19b","creature":"grouse","count":4,"at":[5638.5,3725.5],"variant":"wood_grouse"},
 		{"name":"Prowl29_19a","creature":"gulon","count":1,"at":[5707.5,3725.5],"variant":"gulon: 3, hoary_gulon: 1"},
 		{"name":"Prowl29_19b","creature":"wolf","count":4,"at":[5575.5,3827.5],"variant":"grey_wolf: 3, black_wolf: 1"},
-		{"name":"Prowl29_19c","creature":"stoat","count":4,"at":[5661.5,3825.5],"variant":"dusk_stoat: 2, white_stoat: 1"}
+		{"name":"Prowl29_19c","creature":"stoat","count":4,"at":[5661.5,3825.5],"variant":"dusk_stoat: 2, white_stoat: 1"},
+		{"name":"Stones29_19a","creature":"grafted","count":9,"at":[5722.5,3804.5]},
+		{"name":"Stones29_19b","creature":"grafted","count":9,"at":[5638.5,3732.5]}
 	],
 	"residents": [],
 	"regions": [],

@@ -1196,6 +1196,7 @@ func _physics_process(dt: float):
 	if book.moon.on and Moonlight.burn(book,dt):
 		persist()
 	fight.roster.hour = clock.hour
+	fight.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),fight.roster.clock,[[motion.point,fight.player.facing,book.holding(Wardrobe.TORCH)!="",fight.care.equipped(book),motion.rain()]] if fight.player.health>0 and motion.storey==0 else [])
 	if fight.player.health>0:
 		var spirit: float = fight.player.spirit
 		var hp: float = fight.player.health
@@ -1565,7 +1566,7 @@ func show_creatures(dt: float):
 	preload("res://grafted.gd").look_round(lamps.slots,motion.point,fight.player.facing)
 	var seen := {}
 	for animal in in_sight():
-		if animal.hidden or stream and stream.hides(animal.point) or motion.point.distance_squared_to(doorway.seen(animal.point) if doorway else animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
+		if animal.hidden or animal.unseen or stream and stream.hides(animal.point) or motion.point.distance_squared_to(doorway.seen(animal.point) if doorway else animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
 			continue
 		if animal.health<=0 and animal.dead_time>=preload("res://beast.gd").FORMS.get(animal.definition.shape,{}).get("linger",1.0):
 			continue

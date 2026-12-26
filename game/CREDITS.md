@@ -189,7 +189,8 @@ and so are the ten fishing sounds (tools/fishing_sounds.py), the nine of the for
 
 The sounds of rain, a snowstorm and steps in snow are the project's own, made from noise by
 tools/weather_sounds.py. No recording was used. So is the heartbeat of a Healer giving their own
-Health, made from sines by tools/heart_sound.py.
+Health, made from sines by tools/heart_sound.py. What patters on bark (patter_1 to 3) is made from noise
+and damped tones by tools/bark_sounds.py.
 
 ## Painted travellers
 

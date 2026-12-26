@@ -291,6 +291,56 @@ func film():
 			for s in [climber,other,third]: s.pose = Pose.EASY; s.goal = s.point+HERE.direction_to(s.point)*9; s.pace = 1.6
 		work(dt)
 
+# The real thing, hunting by itself (shun.gd): a torch, somebody who looks one way, and
+# then no torch. Nobody is hurt.
+func hunt():
+	var den: Dictionary = scene.motion.map.dens.filter(func(d): return d.name=="Stones29_19a")[0]
+	stand(den.at+Vector2(0,-9),23.5,true,18,20)
+	scene.fight.invincible = true
+	scene.clock.running = false
+	scene.fight.populate()
+	for i in 60*13:
+		tick()
+	var t := 0.0
+	while t<20:
+		await process_frame
+		t += 1/FILMED
+		if t>12 and scene.book.worn.Left:
+			scene.book.worn.Left = ""
+			scene.refresh()
+
+func tick():
+	var f = scene.fight
+	f.roster.hour = scene.clock.hour
+	f.roster.sight.look(scene.clock.hour,0.0,f.roster.clock,[[scene.motion.point,f.player.facing,scene.book.worn.Left!="",false,0.0]])
+	f.step(Vector2.ZERO,false,1/60.0)
+
+func hunting():
+	var den: Dictionary = scene.motion.map.dens.filter(func(d): return d.name=="Stones29_19a")[0]
+	stand(den.at+Vector2(0,-9),23.5,true,18,20)
+	scene.fight.invincible = true
+	scene.fight.populate()
+	for k in 4:
+		for i in 60*[9,6,7,8][k]:
+			tick()
+		if k==2:
+			scene.book.worn.Left = ""
+			scene.refresh()
+			for i in 90:
+				tick()
+		RenderingServer.render_loop_enabled = true
+		for i in 4:
+			await process_frame
+		await shoot("hunting%d" % k)
+		print(scene.fight.roster.list.filter(func(s): return s.definition.id=="grafted" and not s.decoy).map(func(s): return [s.mood,s.unseen,snappedf(s.point.distance_to(scene.motion.point),.1)]))
+	stand(den.at+Vector2(0,-3),14,false,18,20)
+	scene.fight.populate()
+	for i in 10:
+		tick()
+	for i in 4:
+		await process_frame
+	await shoot("stones-by-day")
+
 func once(done: Dictionary,what: String) -> bool:
 	if done.has(what):
 		return false

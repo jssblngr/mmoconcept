@@ -3097,3 +3097,13 @@ The Mac's frame rate is unknown until it's tried.
 **The first one seen.** `tests/grafted_start.gd`, software drawing, no remembered shaders, an ordinary frame 1,200 ms. Without making ready, the frame in which they come is 1,620 ms longer than that. With [grafted_ready.gd](../game/grafted_ready.gd) the longest is 590 ms, in three parts, and all of it falls before anything can be seen. One run each. What a Mac feels is unknown.
 
 **Joined with main 0.87.0** and run again: the same suites, daze and life, 0 failures. Not run: accounts, sharing, select, shared and online, because this changes nothing that is sent or saved.
+
+## Something in the Blackspruce · how it hunts
+
+Step 2 of 3, joined with main 0.88.0. Linux, Godot 4.7.2. Not tried on a Mac.
+
+| Check | Result |
+| --- | --- |
+| `tests/shun.gd` | 0 failures. Torch, rain and shadow; leaning on a stone; which are stones, over eight days; what is told by day and night; the edge of the light, the dart from behind, the dark; one for a light; the ember; being shot at; where the dens lie. |
+| `sh tools/shun.sh` | A real server and two real clients at night. Neither was told of one it couldn't see. It was heard first, had no name, and came when the torch went out. |
+| `tests/shun_fights.gd` | The [strength tables](bestiary.md#how-strong-beside-its-neighbours). Bots, and few of them. |

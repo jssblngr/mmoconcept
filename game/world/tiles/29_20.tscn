@@ -39,3 +39,8 @@ transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 115.
 creature = "grouse"
 variant = "meadow_grouse"
 count = 6
+
+[node name="Stones29_20a" type="Node3D" parent="Markers" instance=ExtResource("3_r3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.50, 0, -48.50)
+creature = "grafted"
+count = 9

@@ -28,7 +28,7 @@ Who can hunt what, and where it is found round Pebblewick: [hunting](hunting.md)
 
 ## Something in the Blackspruce
 
-**Step 1 of 3: only the body.** No den holds one, no server knows of one and nobody can be hurt by one. The creator has yet to say yes to how it looks. How it hunts and the dragging come after that.
+**Steps 1 and 2 of 3: the body, and how it hunts.** The dragging comes later. The creator's answer to the body was "😮". **The strength is a proposal** until the creator has seen the table below.
 
 ![Twenty round a torch, by day, close up, and coming down a pine](art/grafted/sheet.jpg)
 
@@ -38,9 +38,47 @@ Who can hunt what, and where it is found round Pebblewick: [hunting](hunting.md)
 - **When it dies** the thread goes slack, the stones roll apart, and the needles have them after nine seconds.
 - **It has no name in the game** and never gets one. In the files it is `grafted`.
 - **Made here:** the model by [grafted.py](../tools/fauna/grafted.py), its movement in [grafted.gd](../game/grafted.gd), the thread in [thread.gdshader](../game/art/thread.gdshader). Nothing bought or downloaded.
-- **For the dens to come:** the play camera looks down through the trees, and among close spruces it shows almost none of them. A clearing with bare pines shows them all, and a trunk to come down.
 
-**To look at them on a Mac, solo:** **Shift+W** takes you to a clearing northeast of Fort Rostock, late in the evening. The wolves that live there keep out of sight for as long as it lasts, and nothing can hurt you. Light your torch with **F**. Five of them come and keep to the edge of your light. You can't hurt them either. Each further **Shift+W** asks for something else: fold up, strike, fall apart, gone.
+### How it hunts
+
+Thirteen lots of nine stones lie in the forest east and northeast of Fort Rostock, each in a clearing with bare pines, off the road, never near the gates, and with the dens of other hunters moved away from them ([stones.py](../tools/penobay/stones.py) chooses them). In each, three to five aren't stones. Which ones is drawn afresh every morning, and they always lie where they lay. The rules are in [shun.gd](../game/shun.gd), the numbers in creatures.json.
+
+- **By day** they do nothing. Walk into one and nothing happens. Lean on it for a second and you strike it, and the blow rings off. If it wasn't a stone, it gets up, and so do the others by it, for seven seconds.
+- **At night** those that aren't stones are up in the pines. Something patters on bark above you, and then they come down, head first.
+- **They stand where your torch gives out:** 7.6 m off in the open, less in the rain, and nearer wherever a trunk throws a shadow.
+- **Whoever you look at keeps still. The others creep closer.** One that nobody has watched for eight seconds or so runs in, raises its arm, strikes once and is gone.
+- **Step out of the light, or let the torch go out, and all of them come.**
+- **An ember in the hand** draws them from 46 m instead of 32, and they rather go for whoever holds it. A blow on one within 4 m of an ember counts double.
+- **How a company wins:** when two people strike the same one in the light it reels for a second and a half. Let one in, fall on it together, and the rest leave.
+- **Nobody takes them one after another.** When one falls by a light, the others go up into the trees and don't come to that light again until it has moved 14 m or gone out, or four minutes have passed. Shoot at one and all of them are gone.
+- **The Moon's blue light** neither draws them nor keeps them off.
+- **It leaves nothing yet.** Drops are for the crafting session.
+
+**What a player's computer is told.** By day a stone and one that isn't are told in the same words. By night nobody is told of one up a tree, nor of one they couldn't see: further than 9 m in the dark, or 14 m from any flame. Moonlight stretches that to 26 m.
+
+### How strong, beside its neighbours
+
+*Bots on the server's own rules, six fights a row, so a row can be off by a good deal. "Comes through" means that all of them still stand.*
+
+| Den, met with no light and no plan | Lesson | Fighter alone, 60 ranks | 200 | 600 | Two Fighters and a Healer, 60 | 150 | 300 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Three to five of these** | 11 | 0% | 33% | 100% | 50% | 0% | 33% |
+| Three grey wolves | 9 | 100% | 100% | 100% | 100% | 100% | 100% |
+| Three black wolves | 12 | 0% | 100% | 100% | 100% | 100% | 100% |
+| Two Holt hounds | 10 | 0% | 83% | 100% | 67% | 50% | 50% |
+| A gulon | 10.5 | 83% | 100% | 100% | 100% | 100% | 100% |
+| Two black bristlebacks | 11 | 0% | 0% | 33% | 33% | 100% | 33% |
+| A moose | 12 | 0% | 50% | 100% | 17% | 33% | 83% |
+| Two gloam hounds | 13.5 | 0% | 0% | 0% | 0% | 67% | 33% |
+
+| The same ones, with one torch, for two and a half minutes | Comes through | Health lost | Of them fallen |
+|---|---:|---:|---:|
+| Fighter alone, 60 ranks, always looks one way | 33% | 120 | 0.3 |
+| Fighter alone, 200 ranks, always looks one way | 100% | 105 | 1.0 |
+| Fighter alone, 60 ranks, turns round and round | 100% | 82 | 0 |
+| Two Fighters and a Healer, 60 ranks, back to back | 100% | 27 | 0.7 |
+
+**To look at them on a Mac, solo, unharmed:** **Shift+W** takes you to a clearing northeast of Fort Rostock, late in the evening. The wolves that live there keep out of sight for as long as it lasts, and nothing can hurt you. Light your torch with **F**. Five of them come and keep to the edge of your light. You can't hurt them either. Each further **Shift+W** asks for something else: fold up, strike, fall apart, gone.
 
 ## Danger, since 0.77
 

@@ -170,6 +170,9 @@ func move(s,land,dt: float,travel: float):
 	if pose==Pose.CLIMB:
 		up = height(since)
 		aloft = smoothstep(.10,.95,up)
+	elif pose==Pose.MOUNT:
+		up = TOP*smoothstep(-.12,1.0,since/2.4)
+		aloft = maxf(aloft,smoothstep(0,.35,since))
 	else:
 		up = move_toward(up,0,dt*5)
 		aloft = minf(aloft,smoothstep(0,.8,up))

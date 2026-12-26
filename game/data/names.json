@@ -103,6 +103,7 @@
 		"cloaked": "hooded traveller"
 	},
 	"creatures": {
+		"grafted": "something",
 		"rat": "granary rat",
 		"barn_rat": "barn rat",
 		"mill_rat": "mill rat",

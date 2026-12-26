@@ -16,4 +16,5 @@ const CALL := 8      # howling, whistling, summoning
 const HIDE := 9      # under the water, in the burrow, or faded by daylight
 const STALK := 10    # low and slow
 const CLIMB := 11    # coming down a trunk, head first
-const COUNT := 12
+const MOUNT := 12    # and going up it again, backwards
+const COUNT := 13

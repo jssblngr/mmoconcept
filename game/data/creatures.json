@@ -274,6 +274,21 @@
 				"wake_delay": "Seconds between turning on a traveller and the first bite."
 			}
 		},
+		"shunner": {
+			"about": "By day it lies about as a stone among stones, and some of them are only stones. By night it wants whoever is warm and can't bear light: a pack keeps to the edge of a torch, runs in behind somebody's back, and comes all together for whoever has no light. Strike the stone by day and it gets up. When one falls by a light, the others leave that light alone.",
+			"settings": {
+				"watch_radius": "How close a traveller comes before it follows them.",
+				"ember_radius": "The same for somebody with an ember in their hand.",
+				"chase_speed": "How fast it comes for somebody. A traveller runs at 6.5.",
+				"flee_speed": "How fast it gets out of the light.",
+				"give_up_distance": "It gives up once its quarry is this far away.",
+				"leash": "It gives up once its quarry is this far from its home.",
+				"damage": "Health one blow takes from a traveller who is not guarding (0: it never strikes).",
+				"guard_reduction": "How much a traveller's full Balance takes off each blow.",
+				"bite_interval": "Seconds between blows.",
+				"wake_delay": "Seconds between turning on a traveller and the first blow."
+			}
+		},
 		"lure": {
 			"about": "A light that keeps just ahead of whoever follows it, toward bad ground, and waits if they stop. It never attacks. Come at it and it runs from you. Hidden by day.",
 			"settings": {
@@ -1645,6 +1660,34 @@
 				"pond_newt": {"weight": 0.0, "tint": "75824e", "scale": 0.62, "health": 2, "xp": 22, "lesson": 2.8, "damage": 6.0, "guard_reduction": 2.0, "aggro_radius": 7.5, "wake_leash": 20.0, "chase_speed": 2.8, "run_speed": 5.0, "give_up_distance": 13.0, "leash": 24.0, "call_radius": 8.0, "drops": {"newt_skin": 0.12}, "tempers": {"lurker": 3, "steady": 2}},
 				"spotted_newt": {"weight": 3.0, "tint": "ffffff", "scale": 1.0, "aggro_radius": 10.0},
 				"red_newt": {"weight": 1.0, "tint": "c23a24", "scale": 1.18, "health": 6, "xp": 52, "lesson": 8.5, "damage": 15.0, "guard_reduction": 6.0, "aggro_radius": 13.0, "chase_speed": 4.0, "run_speed": 7.0, "tempers": {"bold": 3, "caller": 3, "lurker": 1}}
+			}
+		},
+		"grafted": {
+			"habit": "shunner",
+			"shape": "grafted",
+			"nocturnal": true,
+			"health": 8,
+			"radius": 0.38,
+			"hold_off": 1.0,
+			"respawn": 900.0,
+			"spread": 1.0,
+			"range": 0,
+			"xp": 72,
+			"lesson": 11.0,
+			"drops": {},
+			"return_speed": 3.4,
+			"watch_radius": 32.0,
+			"ember_radius": 46.0,
+			"chase_speed": 6.2,
+			"flee_speed": 6.4,
+			"give_up_distance": 46.0,
+			"leash": 78.0,
+			"damage": 17.0,
+			"guard_reduction": 6.0,
+			"bite_interval": 1.7,
+			"wake_delay": 0.4,
+			"variants": {
+				"grafted": {"weight": 1.0, "tint": "ffffff", "scale": 1.0}
 			}
 		}
 	}

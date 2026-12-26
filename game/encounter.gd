@@ -15,6 +15,7 @@ const Wild = preload("res://wild.gd")
 const Pose = preload("res://pose.gd")
 const Temper = preload("res://temper.gd")
 const Country = preload("res://country.gd")
+const Shun = preload("res://shun.gd")
 # Creature kinds live in data/creatures.json, names in data/names.json, dens
 # on the workshop tiles (den markers). A kind is numbers plus a habit; every
 # habit is implemented below and nothing here names a particular kind.
@@ -94,6 +95,10 @@ class Roster:
 	# The hour of the day, and seconds since this world began.
 	var hour := 14.0
 	var clock := 0.0
+	# Everybody's lights and eyes, for what can't bear them (shun.gd), and dice that
+	# no client can roll after us.
+	var sight := Shun.Sight.new()
+	var secret := randi()
 	# On a server that has it, the native part (server/melee.gd). It knows where every
 	# creature is because each of them says so, whoever moves it.
 	var melee: RefCounted
@@ -250,6 +255,25 @@ class Creature:
 	var step_left := 0.0
 	# It struck this tick with a blow wide enough for whoever stands beside.
 	var swept := false
+	# What lives among the stones (shun.gd). decoy: only a stone, and nobody but the
+	# server knows. unseen: up in a tree, where nobody is told of it. bold: how near it
+	# dares, from 0 to 1. post: where it is going. The rest is kept by the first of a
+	# den for all of it: the morning the lots were drawn, the light they won't come
+	# to again and until when, when they were last heard, and whose turn it is.
+	var sight: RefCounted
+	var decoy := false
+	var unseen := false
+	var reeled := false
+	var last_by := ""
+	var last_at := -100.0
+	var bold := 0.0
+	var post := Vector2.INF
+	var looks_at := 0.0
+	var cast := -1
+	var wary_at := Vector2.INF
+	var wary_until := 0.0
+	var heard := -1000.0
+	var quiet := 0.0
 	# Struck from afar (archery.gd): the part of a blow not yet a whole one,
 	# and how long whatever lived through it goes on minding who did it.
 	var pierced := 0.0
@@ -410,6 +434,7 @@ func _init(map_motion: Motion = Motion.new(),build_habitat:=true):
 			var creature := Creature.new(kind.forms[0],den_ring(den,kind.forms[0],i,count))
 			creature.place = actors.size()
 			creature.stirred = roster.stirred
+			creature.sight = roster.sight
 			creature.settled = false
 			creature.marker = den.at
 			creature.wild = Wild.handles(kind.habit)
@@ -462,7 +487,9 @@ func settle(s: Creature):
 	if not s.settled:
 		s.settled = true
 		var blocked: bool = s.habitat!=s.marker and not motion.clear_spot(s.habitat,0)
-		if blocked:
+		if blocked and Shun.is_one(s):
+			s.habitat = Shun.room(motion,s)
+		elif blocked:
 			s.habitat = s.habitat-s.seat if s.moved else s.marker
 		if blocked or s.moved:
 			s.home = s.habitat
@@ -532,6 +559,7 @@ func settle_all():
 func add(s: Creature):
 	s.place = actors.size()
 	s.stirred = roster.stirred
+	s.sight = roster.sight
 	s.wild = Wild.handles(s.definition.habit)
 	actors.append(s)
 	roster.places[s.id] = s.place
@@ -763,6 +791,8 @@ func choose_form(s: Creature):
 func den_ring(den: Dictionary,kind: Dictionary,i: int,count: int) -> Vector2:
 	if count==1:
 		return den.at
+	if kind.habit==Shun.HABIT:
+		return den.at+Shun.scattered(str(den.name),i)
 	var turn: float = (str(den.name).hash() & 1023)/1024.0
 	return den.at+Vector2.from_angle((turn+float(i)/count)*TAU)*kind.spread*1.6
 
@@ -824,6 +854,8 @@ func den(den_name: String,tile:="") -> Array:
 
 # Sample around the original habitat, never the last kill or the player.
 func spawn_point(s: Creature) -> Vector2:
+	if Shun.is_one(s):
+		return s.habitat         # a stone lies where it always lay
 	for attempt in 32:
 		var distance: float = sqrt(spawn_rng.randf())*s.definition.spread
 		var p := s.habitat+Vector2.from_angle(spawn_rng.randf()*TAU)*distance
@@ -884,6 +916,9 @@ func place_creature(s: Creature):
 	s.chaser = -1
 	s.quarry_place = -1
 	s.winded = 0
+	s.unseen = false
+	s.bold = 0.0
+	s.post = Vector2.INF
 	if roster.lived:
 		Temper.give(s)
 
@@ -927,6 +962,9 @@ func advance_respawn(s: Creature,dt: float):
 		s.just_spawned = true
 
 func log_event(message: String):
+	# What nobody has a name for is only ever "something".
+	if "omething" in message:
+		message = message.replace("The something","Something").replace("A something","Something").replace("the something","something").replace("a something","something")
 	events.append(message)
 	if events.size()>3:
 		events.pop_front()
@@ -1473,7 +1511,7 @@ func bite(s: Creature, direction: Vector2,share:=1.0):
 		player.mending = 0
 		care.release()
 	player.flash = .2
-	log_event("You fall." if player.health<=0 else "The %s bites you." % s.definition.name)
+	log_event("You fall." if player.health<=0 else "Something strikes you." if Shun.is_one(s) else "The %s bites you." % s.definition.name)
 
 # Absorb sideways drift only while actively pressing into the same opponent.
 # Keep the original speed for a natural coast after releasing the toggle.
@@ -1538,8 +1576,20 @@ func orient(heading: Vector2,active: bool) -> Vector2:
 		player.facing = intent.normalized()
 	return intent
 
+var leaned := -1             # the stone they lean on, since when, and until when
+var leaned_from := 0.0
+var leaned_at := -1.0
+
 # Whom they are fighting, once everybody near has been looked at.
 func take_on(target: Creature):
+	# Nobody means to hit a stone by walking into it. Lean on one and you do.
+	if target and Shun.is_one(target) and target.pose==Pose.HIDE:
+		if leaned!=target.place or roster.clock-leaned_at>.2:
+			leaned = target.place
+			leaned_from = roster.clock
+		leaned_at = roster.clock
+		if leaned_at-leaned_from<Shun.PRESSED:
+			target = null
 	if archery and archery.bow:
 		target = null            # the sword is away
 	engaged = target
@@ -1660,6 +1710,8 @@ func come_down(who: String,tick: int):
 	blow(target,false,who,tick)
 
 func blow(target: Creature,opening: bool,who: String,tick: int):
+	if Shun.rung(self,target,who):
+		return
 	var roll := rng.randf()
 	if Training.able(player.hand):
 		target.held = tick
@@ -1681,7 +1733,7 @@ func blow(target: Creature,opening: bool,who: String,tick: int):
 		var sure := Training.sure(player.hand,target.definition.lesson)
 		# A weapon may do part of a blow, or more than one. What is left over
 		# stays in the wound, as with an arrow.
-		target.pierced += (2 if opening or rng_double(target,sure) else 1)*Weapons.force(player,target.definition)
+		target.pierced += (2 if opening or rng_double(target,sure) else 1)*Weapons.force(player,target.definition)*Shun.softened(self,target)
 		var damage := floori(target.pierced+1e-6)
 		target.pierced = maxf(0,target.pierced-damage)
 		target.health = maxi(0,target.health-damage)
@@ -1690,6 +1742,8 @@ func blow(target: Creature,opening: bool,who: String,tick: int):
 			fell(target)
 		else:
 			log_event("You strike the %s." % target.definition.name)
+			if Shun.is_one(target):
+				Shun.struck(self,target,who)
 
 func fell(target: Creature):
 	engaged = null
@@ -1698,6 +1752,8 @@ func fell(target: Creature):
 	log_event(judge.call(target.definition) if judge.is_valid() else "The %s falls." % target.definition.name)
 	if target.definition.get("brood_calls",0.0)>0:
 		hush(target)
+	if Shun.is_one(target):
+		Shun.fallen(self,target)
 	defeated.emit(target.definition,target.point)
 
 # An arrow finds a creature. force is how much of a blow it does, twice that
@@ -1716,6 +1772,9 @@ func dodges(target: Creature) -> bool:
 	return true
 
 func pierce(target: Creature,force: float,who:="",tick:=0) -> int:
+	if Shun.folded(target):
+		log_event("Your arrow skips off a stone.")
+		return 0
 	var wide := Training.wide(player.hand,target.definition.lesson,tick-target.held<=BUSY)
 	if Training.able(player.hand):
 		target.held = tick

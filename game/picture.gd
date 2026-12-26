@@ -31,6 +31,7 @@ const Weapons = preload("res://weapons.gd")
 const Coal = preload("res://coal.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Sunglass = preload("res://sunglass.gd")
+const Shun = preload("res://shun.gd")
 
 const REACH := 50.0                # World.INTEREST
 const SQUARE := 16.0
@@ -88,6 +89,7 @@ class Board:
 	var wide := {}                   # the same by squares of WIDE metres, to find them by
 	var shines := false              # the glass on the lighthouse is at work
 	var gone := PackedInt32Array()   # numbers of people who are not where they were
+	var dim := PackedInt32Array()    # creatures not everybody near them can see (shun.gd)
 	var givers := []                 # guests who give of themselves
 	var glow := 0.0
 	var piles                        # squares of what lies about (vicinity.gd)
@@ -330,6 +332,11 @@ static func board(world) -> Board:
 		# through a doorway.
 		if s.asleep and map.beyond_seams(s.point,REACH-2).is_empty():
 			continue
+		# Not everybody who is near sees these: letter() tells each what they do.
+		if (s.unseen or world.habitat.roster.sight.night) and Shun.is_one(s):
+			if not s.unseen:
+				out.dim.append(i)
+			continue
 		var key := Vector2i((s.point/SQUARE).floor())
 		var square: Square = out.squares.get(key)
 		if square==null:
@@ -393,6 +400,7 @@ class Letter:
 	var eye := Vector2.ZERO
 	var beyond := []                 # the same place seen from the far side of a doorway
 	var asleep: Square               # and what sleeps there
+	var dim: Square                  # and what of the dark they can see
 	var afresh := false              # they have been somewhere else, as a small light (wisp.gd)
 	var main := PackedByteArray()    # the main part, up to the blocks
 
@@ -404,6 +412,8 @@ static func letter(world,g,board: Board) -> Letter:
 	out.beyond = world.habitat.motion.map.beyond_seams(out.eye,world.DOORWAY)
 	if out.beyond:
 		out.asleep = asleep(world,out.beyond)
+	if board.dim:
+		out.dim = made_out(world,board,out.eye)
 	out.afresh = g.afresh
 	g.afresh = false
 	out.main = main_part(world,g,board,out.beyond)
@@ -481,6 +491,10 @@ static func compose(letter_: Letter,board: Board,kept: Dictionary) -> Array[Pack
 	if letter_.asleep:
 		sights.append(letter_.asleep)
 		rings.append(0)
+	if letter_.dim:
+		sights.append(letter_.dim)
+		rings.append(0)
+		rest += letter_.dim.about_size
 	var crowded := 0
 	while crowded<PACES.size()-1:
 		var p: Array = PACES[crowded]
@@ -578,6 +592,25 @@ static func asleep(world,beyond: Array) -> Square:
 	var out := Square.new()
 	for key in rows:
 		out.about.append_array(blocks(key,[],rows[key],[]))
+	out.whole = out.news
+	out.about_whole = out.about
+	return out
+
+# What this one can make out in the dark (shun.gd).
+static func made_out(world,board: Board,eye: Vector2) -> Square:
+	var rows := {}
+	for i in board.dim:
+		var s = world.habitat.actors[i]
+		if s.point.distance_squared_to(eye)<=REACH*REACH and Shun.shown(s,eye,world.habitat.roster.sight):
+			var key := Vector2i((s.point/SQUARE).floor())
+			rows.get_or_add(key,[]).append(beast_row(s,i,Vector2(key)*SQUARE))
+	if not rows:
+		return null
+	var out := Square.new()
+	for key in rows:
+		out.about.append_array(blocks(key,[],rows[key],[]))
+	for b: PackedByteArray in out.about:
+		out.about_size += b.size()
 	out.whole = out.news
 	out.about_whole = out.about
 	return out
