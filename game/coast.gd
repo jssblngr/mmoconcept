@@ -1562,6 +1562,7 @@ const SIGHT := 46.0
 func show_creatures(dt: float):
 	if serving or drift and drift.out():
 		return
+	preload("res://grafted.gd").look_round(lamps.slots,motion.point,fight.player.facing)
 	var seen := {}
 	for animal in in_sight():
 		if animal.hidden or stream and stream.hides(animal.point) or motion.point.distance_squared_to(doorway.seen(animal.point) if doorway else animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):

@@ -72,8 +72,10 @@ void fragment() {
 			rough = 0.46;
 			spec = 0.5;
 		} else if (k == STONE) {
-			grain = 0.55 * s.a + 0.45 * s.b;
-			color *= 0.62 + 0.72 * grain;
+			// Grit, from the soft mottling alone: pebbles this large look like writing.
+			vec3 q = rest * 4.7;
+			grain = 0.4 * s.a + 0.6 * (texture(coat, q.yz).a * w.x + texture(coat, q.xz).a * w.y + texture(coat, q.xy).a * w.z);
+			color *= 0.52 + 0.92 * grain;
 			rough = 0.9;
 			spec = 0.3;
 		} else if (k == BARK) {
@@ -120,9 +122,10 @@ void fragment() {
 		EMISSION = COLOR.rgb * mood.z;
 	}
 	if (k == WOOD) {
-		// Old wood that has kept a little light of its own: enough to tell that
-		// something hangs there, just past the edge of a torch.
-		EMISSION = COLOR.rgb * mood.z * 0.035;
+		// Pale worn wood catches a flame from further off than the rest of it
+		// (grafted.gd): mood.z is how much, mire which way the flame is.
+		vec3 way = normalize((VIEW_MATRIX * vec4(mire, 0.0)).xyz);
+		EMISSION = COLOR.rgb * vec3(1.0, 0.66, 0.36) * mood.z * 0.42 * (0.30 + 0.70 * clamp(dot(n, way) * 0.7 + 0.3, 0.0, 1.0));
 	}
 	ROUGHNESS = rough;
 	SPECULAR = spec;

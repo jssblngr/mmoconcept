@@ -590,8 +590,11 @@ func colour(s):
 		skin.set_instance_shader_parameter("dye",dye)
 		var mire: Color = look.get("mire",Color(.55,.50,.40))
 		skin.set_instance_shader_parameter("mire",Vector3(mire.r,mire.g,mire.b))
-	var shine: float = look.get("shine",0.0)*(1.0 if s.alert else .25) if not puppet else 1-smoothstep(0,.5,now[SINK])
+	var shine: float = look.get("shine",0.0)*(1.0 if s.alert else .25)
 	var mood := Vector3(snappedf(struck,.02),snappedf(mud,.02),snappedf(shine,.05))
+	if puppet:
+		mood.z = snappedf(puppet.caught,.01)
+		skin.set_instance_shader_parameter("mire",puppet.flame)
 	if mood!=worn:
 		worn = mood
 		skin.set_instance_shader_parameter("mood",mood)

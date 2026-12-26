@@ -3049,10 +3049,10 @@ Step 1 of 3. Only how it looks and moves; nothing about it crosses the network y
 | route, combat, traveler, hunt, replay, settlement, respawn | 0 failures. The seeded replay is unchanged. |
 | creatures, wild, hive, blows, wisp, content | 0 failures |
 | `sh tools/life.sh` | passed |
-| `tests/fauna_art.gd` | 0 failures. It now holds the new form too: one skinned mesh, 2,688 triangles, 38 bones, every pose finite, the pieces lie about for nine seconds and then are gone. |
+| `tests/fauna_art.gd` | 0 failures. It now holds the new form too: one skinned mesh, 2,992 triangles, 38 bones, every pose finite, the pieces lie about for nine seconds and then are gone. |
 | `tests/grafted_views.gd` | Pictures and two films to judge by eye. Not pass or fail. |
 
-**Twenty of them in sight,** 1280 × 720, night with a torch, software drawing on Linux: 264 draw calls instead of 168, 641,000 triangles instead of 492,000, and 1.6 ms a frame to move their limbs.
+**Twenty of them in sight,** 1280 × 720, night with a torch, software drawing on Linux: 286 draw calls instead of 180, 670,000 triangles instead of 476,000, and 1.7 to 2.1 ms a frame to move their limbs.
 
 The Mac's frame rate is unknown until it's tried.
 

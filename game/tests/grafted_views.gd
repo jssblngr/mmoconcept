@@ -9,8 +9,8 @@ extends SceneTree
 const Beast = preload("res://beast.gd")
 const Pose = preload("res://pose.gd")
 const Grafted = preload("res://grafted.gd")
-const HERE := Vector2(5632,4163)
-const TREE := Vector2(5629.1,4158.3)      # a pine: bare bark a long way up
+const HERE := Vector2(5720,3908)
+const TREE := Vector2(5714.6,3907.3)      # a pine: bare bark a long way up
 
 class State:
 	var point := Vector2.ZERO
@@ -57,6 +57,9 @@ func clear():
 	all.clear()
 
 func work(dt: float):
+	# The wolves of this clearing, out of the picture.
+	for animal in scene.in_sight():
+		animal.hidden = true
 	for q in all:
 		var s: State = q[1]
 		s.clock += dt
@@ -147,7 +150,7 @@ func run():
 
 func night():
 	stand(HERE,23.5,true,18,20)
-	ring([Pose.WATCH,Pose.STALK,Pose.WATCH,Pose.EASY,Pose.WARN,Pose.STALK],4.7)
+	ring([Pose.WATCH,Pose.STALK,Pose.WATCH,Pose.EASY,Pose.WARN,Pose.STALK],6.4)
 	put(trunk_spot(TREE,HERE),HERE,Pose.CLIMB)
 	await live(2.4)
 	await shoot("night")
@@ -157,7 +160,7 @@ func night():
 
 func moon():
 	stand(HERE,23.5,true,18,20,14.5)
-	ring([Pose.WATCH,Pose.STALK,Pose.WATCH,Pose.EASY,Pose.WARN,Pose.STALK],4.9)
+	ring([Pose.WATCH,Pose.STALK,Pose.WATCH,Pose.EASY,Pose.WARN,Pose.STALK],6.4)
 	await live(2)
 	await shoot("moon")
 
@@ -217,11 +220,9 @@ func many():
 	await live(1.5)
 	await shoot("many-none")
 	for i in 20:
-		var at := HERE+Vector2.from_angle(i*2.4)*(5.5+i*.42)
+		var at := HERE+Vector2.from_angle(i*2.4)*(6.0+i*.17)
 		put(at,HERE,[Pose.WATCH,Pose.STALK,Pose.EASY][i%3])
-		all[-1][1].goal = at+Vector2.from_angle(i*2.4+1.4)*9
-		all[-1][1].pace = .7
-	await live(1.5)
+	await live(3.5)
 	var began := Time.get_ticks_usec()
 	for i in 200:
 		work(1/60.0)
@@ -262,24 +263,24 @@ func show():
 func film():
 	# One frame here is one frame of the film.
 	var dt := 1/FILMED
-	stand(HERE,23.5,true,15,20)
+	stand(HERE,23.5,true,16,20)
 	var climber := put(trunk_spot(TREE,HERE),HERE,Pose.CLIMB)
-	var sleeper := put(HERE+Vector2(-3.7,-1.2),HERE,Pose.HIDE)
-	var other := put(HERE+Vector2(1.4,5.4),HERE,Pose.HIDE)
-	var third := put(HERE+Vector2(-6.5,4.0),HERE,Pose.STALK)
-	third.goal = HERE+Vector2(-3.6,3.6); third.pace = .8
+	var sleeper := put(HERE+Vector2(4.6,3.4),HERE,Pose.HIDE)
+	var other := put(HERE+Vector2(-1.4,6.6),HERE,Pose.HIDE)
+	var third := put(HERE+Vector2(-8.5,5.0),HERE,Pose.STALK)
+	third.goal = HERE+Vector2(-4.8,4.0); third.pace = .8
 	var t := 0.0
 	var done := {}
 	while t<19:
 		await process_frame
 		t += dt
 		if t>4.7 and once(done,"down"): climber.pose = Pose.WATCH
-		if t>5.8 and once(done,"round"): climber.pose = Pose.STALK; climber.goal = HERE+Vector2(2.2,-3.3); climber.pace = .9
+		if t>5.8 and once(done,"round"): climber.pose = Pose.STALK; climber.goal = HERE+Vector2(-3.6,-4.4); climber.pace = .9
 		if t>3.0 and once(done,"wake"): sleeper.pose = Pose.WATCH
-		if t>5.0 and once(done,"creep"): sleeper.pose = Pose.STALK; sleeper.goal = HERE+Vector2(-2.2,-3.6); sleeper.pace = .7
-		if t>6.0 and once(done,"wake2"): other.pose = Pose.EASY; other.goal = HERE+Vector2(-1.4,3.4); other.pace = 1.1
+		if t>5.0 and once(done,"creep"): sleeper.pose = Pose.STALK; sleeper.goal = HERE+Vector2(3.4,.6); sleeper.pace = .7
+		if t>6.0 and once(done,"wake2"): other.pose = Pose.EASY; other.goal = HERE+Vector2(1.6,5.0); other.pace = 1.1
 		if t>9.5 and once(done,"warn"): sleeper.goal = Vector2.INF; sleeper.facing = sleeper.point.direction_to(HERE); sleeper.pose = Pose.WARN
-		if t>10.5 and once(done,"rush"): sleeper.pose = Pose.CHARGE; sleeper.goal = HERE+Vector2(-.7,-1.0); sleeper.pace = 4.2
+		if t>10.5 and once(done,"rush"): sleeper.pose = Pose.CHARGE; sleeper.goal = HERE+Vector2(1.2,.2); sleeper.pace = 4.2
 		if t>11.4 and once(done,"hit"): sleeper.lunge = .28
 		if t>12.3 and once(done,"hit2"): sleeper.pose = Pose.WARN
 		if t>12.9 and once(done,"hit3"): sleeper.pose = Pose.CHARGE; sleeper.lunge = .28

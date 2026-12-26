@@ -38,6 +38,16 @@ var slack := 0.0
 var shown := Vector2(-1,-1)
 var felt := Vector2.INF
 var lean := 0.0
+# What the pale head catches of the nearest flame, though the stone is dark
+# already, and which way that flame is. When whoever holds the camera turns to
+# look at it, it ducks behind its stone and the light on it goes out.
+const REACH := 14.0
+var caught := 0.0
+var flame := Vector3.UP
+var shy := 0.0
+static var fires := []          # [where, how strong], what burns near the traveller here
+static var watcher := Vector2.INF
+static var gaze := Vector2(0,1)
 var side := INF          # how far the ground tips it over
 
 static var _hair: ShaderMaterial
@@ -67,8 +77,34 @@ func reset():
 	nod = Vector2.ZERO
 	swing = Vector2.ZERO
 	slack = 0
+	caught = 0
+	shy = 0
 	felt = Vector2.INF
 	side = INF
+
+# Once a frame, before they are shown (coast.gd).
+static func look_round(slots: Array,me: Vector2,facing: Vector2):
+	fires.clear()
+	for slot in slots:
+		if slot.lamp.visible and slot.place!=null and slot.place.fire:
+			fires.append([slot.lamp.global_position,clampf(slot.level,0,1)])
+	watcher = me
+	gaze = facing
+
+func catch_light(dt: float,fold: float):
+	var here: Vector3 = b.position+Vector3(0,.35,0)
+	var best := 0.0
+	for fire in fires:
+		var far: float = here.distance_to(fire[0])
+		var part: float = fire[1]*(1-smoothstep(3.0,REACH,far))
+		if part>best:
+			best = part
+			flame = here.direction_to(fire[0])
+	var at: Vector2 = b.last
+	var seen: bool = watcher!=Vector2.INF and at.distance_to(watcher)>2.2 and gaze.dot(watcher.direction_to(at))>.86
+	# Down at once, and up again slowly.
+	shy = move_toward(shy,1.0 if seen and b.moving<.9 else 0.0,dt*(2.6 if seen else .5))
+	caught = lerpf(caught,best*(1-.85*shy)*(1-smoothstep(0,.5,fold)),minf(1,dt*6))
 
 # A strip whose shape the shader makes: UV.x is how far along, UV.y which side.
 static func strand() -> ArrayMesh:
@@ -126,6 +162,7 @@ func move(s,land,dt: float,travel: float):
 		return
 	var fold: float = smoothstep(0,1,now[b.SINK])
 	var low: float = now[b.SPLAY]
+	catch_light(dt,fold)
 	var warn: float = now[b.REAR]
 	var sway: float = now[b.SWAY]
 	# On the trunk, head down, until its hands reach the ground.
@@ -176,7 +213,7 @@ func move(s,land,dt: float,travel: float):
 func hang(now: PackedFloat32Array,dt: float,tip_up: float,roll: float,fold: float,pull: float,lunge: float):
 	var plumb: float = -tip_up-rad_to_deg(b.rotation.x)
 	var look: float = now[b.NECK]
-	var goal := Vector2(plumb+look+2.0*b.wave(.7),-roll+6*b.wave(.43))
+	var goal := Vector2(plumb+lerpf(look,-48.0,shy*(1-now[b.REAR]))+2.0*b.wave(.7),-roll+6*b.wave(.43))
 	var kick := (pull-jerk)*26
 	jerk = pull
 	var left := minf(dt,.1)
@@ -313,6 +350,7 @@ func fall_apart(s):
 		flat.y = .015
 		b.reach(l,l.tip.lerp(flat,drop)+sunk,b.tilt(-25*drop*(1 if i%2 else -1),0),1.0)
 	slack = minf(1,t0/1.1)
+	caught *= .9
 	tell(1-smoothstep(3.0,5.0,t0))
 
 func bounce(t: float,at: float,long: float) -> float:

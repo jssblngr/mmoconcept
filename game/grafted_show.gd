@@ -8,9 +8,9 @@ extends Node3D
 const Beast = preload("res://beast.gd")
 const Pose = preload("res://pose.gd")
 const Grafted = preload("res://grafted.gd")
-const HERE := Vector2(5632,4163)
-const PINE := Vector2(5629.1,4158.3)
-const EDGE := 4.2        # metres from whoever they follow, about where a torch gives out
+const HERE := Vector2(5720,3908)      # open enough to see them, with a bare pine by
+const PINE := Vector2(5714.6,3907.3)
+const EDGE := 6.2        # metres from whoever they follow: where a torch gives out, in the open
 const COUNT := 5
 const TOLD := ["They come, and keep to the edge of your light. Walk about.",
 	"They fold up. T goes on an hour, to see them by day.",
@@ -34,6 +34,8 @@ class One:
 var coast
 var step := -1
 var since := 0.0
+var unseen := []
+var guarded := false     # whether they were beyond harm already (K)
 var waiting := false     # until they are ready to be seen (grafted_ready.gd)
 var all := []            # [model, state]
 
@@ -52,6 +54,10 @@ func next(scene) -> bool:
 	since = 0
 	if step==0:
 		coast.arrive(HERE)
+		# The wolves that do live there mustn't spoil it: out of sight, and
+		# nobody can be hurt.
+		guarded = coast.fight.invincible
+		coast.fight.invincible = true
 		coast.clock.hour = 23.4
 		coast.weather.follow(coast.clock)
 		for i in COUNT:
@@ -59,7 +65,7 @@ func next(scene) -> bool:
 			s.definition = s.definition.duplicate()
 			s.definition.scale = [1.0,.92,1.08,.96,1.04][i]
 			s.clock = i*3.7
-			s.point = HERE+Vector2.from_angle(i*1.35)*11 if i else PINE+PINE.direction_to(HERE)*(.27+Grafted.OUT)
+			s.point = HERE+Vector2.from_angle(i*1.35)*13 if i else PINE+PINE.direction_to(HERE)*(.27+Grafted.OUT)
 			s.facing = s.point.direction_to(HERE)
 			s.pose = Pose.EASY if i else Pose.CLIMB
 			var b := Beast.new()
@@ -67,6 +73,9 @@ func next(scene) -> bool:
 			add_child(b)
 			all.append([b,s])
 	if step>=TOLD.size():
+		coast.fight.invincible = guarded
+		for animal in unseen:
+			animal.hidden = false
 		return false
 	coast.fight.log_event("Development · %s Shift+W goes on." % TOLD[step])
 	return true
@@ -75,6 +84,10 @@ func _process(dt: float):
 	if waiting:
 		return
 	since += dt
+	for animal in coast.in_sight():
+		if not animal.hidden:
+			animal.hidden = true
+			unseen.append(animal)
 	var me: Vector2 = coast.motion.point
 	for i in all.size():
 		var s: One = all[i][1]

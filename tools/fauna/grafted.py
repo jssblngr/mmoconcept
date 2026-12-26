@@ -78,13 +78,21 @@ def rock(c,name,mid,q,rng):
             out = unit(p-mid)
             v.append(p+MID); n.append(unit(e[:3]+out*.35))
     v,n = np.array(v),np.array(n)
-    col = np.tile(hexed("8f7d60"),(len(v),1))*tone
-    col = mix(col,hexed("6c5b44"),ease(.45,.7,noise(v,.11,3)))
+    col = np.tile(hexed("98805a"),(len(v),1))*tone
+    col = mix(col,hexed("735d40"),ease(.45,.7,noise(v,.11,3)))
     # Lichen above, damp and dirt below.
     col = mix(col,hexed("a19f82"),ease(.55,.75,noise(v,.07,8))*ease(.1,.7,n[:,1])*.75)
     col = mix(col,hexed("625c30"),ease(.40,.62,noise(v,.13,12))*ease(.15,.8,n[:,1])*.8)
     col = mix(col,hexed("3d3a36"),ease(.0,-.7,n[:,1])*.7)
     c.piece(v,n,np.arange(len(v)).reshape(-1,3),col,STONE,.6,c.weigh(name,len(v)))
+
+
+def gnarl(part,r,seed):
+    """Lumps, hollows and a ridge that winds round: nothing in it is straight."""
+    v = part["v"]
+    lump = noise(v,.055,seed)-.5
+    part["v"] = v+part["n"]*(lump*r*.95)[:,None]
+    part["c"] = np.clip(part["c"]*(.72+.62*noise(v,.045,seed+3))[:,None],0,1)
 
 
 def on(a,b,r=1.02):
@@ -160,9 +168,18 @@ def grafted():
         for i,seg in enumerate("ab"):
             a,b = p[i],p[i+1]
             d = b-a
-            off = unit(np.cross(d,[.3*(-1)**k,1,.2]))*np.linalg.norm(d)*(.055 if i else -.05)
+            long = np.linalg.norm(d)
+            off = unit(np.cross(d,[.3*(-1)**k,1,.2]))*long
+            up = unit(np.cross(d,off))*long
             r0,r1 = r[i],r[i+1]
-            c.tube([a,a+d*.33+off,a+d*.68-off*.5,b],[r0*1.05,r0*.72,r1*.80,r1*1.28],pair+seg+tag,B if k%2 else "775741",BARK,.9,sides=5,steps=4,back=D,face=(0,1,0),flat=.86)
+            # The forearm is broken a hand's breadth below the elbow and has
+            # grown on crooked. That's where it bends; the joint hardly shows.
+            way = ([a,a+d*.24+off*.09,a+d*.52+up*.05,a+d*.78-off*.05,b] if i==0 else
+                [a-unit(d)*r0*.7,a+d*.22-off*.13,a+d*.45+up*.06+off*.05,a+d*.74+off*.02,b])
+            fat = ([1.18,.80,1.02,.74,1.12,.95] if i==0 else [.95,1.16,.70,.92,.62,.66])
+            rr = [(r0+(r1-r0)*j/5)*f for j,f in enumerate(fat)]
+            c.tube(way,rr,pair+seg+tag,B if k%2 else "775741",BARK,.9,sides=6 if k<4 else 5,steps=6 if k<4 else 5,back=D,face=(0,1,0),flat=.80)
+            gnarl(c.pieces[-1],r0,k*7+i)
         e = p[1]; o = unit(p[1]-(p[0]+p[2])/2)
         if k>3:
             c.tube([e-o*.02,e+o*.06],[r[1]*.8,.002],pair+"a"+tag,B,BARK,.7,sides=4,steps=1)      # snags on the two that carry nothing
