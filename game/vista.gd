@@ -23,6 +23,7 @@ extends Node3D
 
 const Ground = preload("res://world/ground.gd")
 const Map = preload("res://world/map.gd")
+const Shun = preload("res://shun.gd")
 
 # Prominence (m above the land around) at which the lift starts and is full.
 const RISE_FROM := 6.0
@@ -85,6 +86,7 @@ var facing := 0.0           # which way the gallery's view looks, as VIEWS count
 var low := GAZE             # how far down it looks when it has risen
 var swung := 0.0            # and how far it has taken over, 0 to 1
 var _seen := Vector2(-1e6,0)
+var beset := false
 var far_land: MeshInstance3D
 var _clock := 1.0
 var _coverage: Image
@@ -224,6 +226,9 @@ func fighting() -> bool:
 	if coast.get("drift") and coast.drift.out():
 		return true
 	var fight = coast.get("fight")
+	# Nor while something stands round them in the dark, as far as they can see it.
+	if fight!=null and beset:
+		return true
 	return fight!=null and (fight.engaged!=null or (fight.archery!=null and fight.archery.stance>0))
 
 func update(p: Vector2,dt: float):
@@ -232,6 +237,7 @@ func update(p: Vector2,dt: float):
 	_clock += dt
 	if _clock>=.1:
 		_clock = 0.0
+		beset = Shun.about(coast.get("fight"),p)
 		prominence = measure(p,storey() if gallery(p) else 0)
 	come_round(p,dt)
 	rested = rested+dt if resting() else 0.0

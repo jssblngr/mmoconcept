@@ -76,6 +76,12 @@ func next(scene) -> bool:
 		coast.fight.invincible = guarded
 		for animal in unseen:
 			animal.hidden = false
+		# And now the real ones, a little way off, if there are any.
+		var near: Array = coast.motion.map.dens.filter(func(d): return d.creature=="grafted")
+		near.sort_custom(func(a,b): return a.at.distance_to(HERE)<b.at.distance_to(HERE))
+		if near:
+			coast.arrive(near[0].at+Vector2(0,-24))
+			coast.fight.log_event("Development · These were only to look at. The real ones lie just north of you, and they can hurt you.")
 		return false
 	coast.fight.log_event("Development · %s Shift+W goes on." % TOLD[step])
 	return true

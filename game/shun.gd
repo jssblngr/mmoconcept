@@ -48,6 +48,7 @@ const DARK_SIGHT := 9.0      # how far one is seen with no light at all
 const PALE := 14.0           # how far off a flame its head can still be seen
 const MOONSIGHT := 26.0
 const PATTER := "Something patters on bark, above you."
+const RUSTLE := "Out in the dark, something is dragging itself through the needles."
 
 static func is_one(s) -> bool:
 	return s.definition.habit==HABIT
@@ -153,6 +154,16 @@ static func shown(s,from: Vector2,sight: Sight) -> bool:
 		return true
 	for f in sight.fires:
 		if f[0].distance_to(s.point)<PALE:
+			return true
+	return false
+
+# Whether any that this one can see is up and near them (vista.gd). For a client as well,
+# which goes by what it has been told.
+static func about(fight,p: Vector2) -> bool:
+	if fight==null:
+		return false
+	for s in fight.roster.list:
+		if s.definition.habit==HABIT and s.health>0 and not s.hidden and not s.unseen and s.pose!=Pose.HIDE and s.point.distance_to(p)<22.0:
 			return true
 	return false
 
@@ -502,6 +513,9 @@ static func way_up(e,s,there: Vector2) -> Vector2:
 			found = p
 	return found
 
+static func sight_clock(e) -> float:
+	return e.roster.sight.clock
+
 # In the trees, where nobody sees it and it can't be reached.
 static func aloft(e,s,dt: float,mates: Array,first,minds: bool,deep: float):
 	var there: Vector2 = e.motion.point
@@ -524,6 +538,10 @@ static func aloft(e,s,dt: float,mates: Array,first,minds: bool,deep: float):
 				var p: Vector2 = there+way*far
 				if e.motion.clear_spot(p,0) and lit(e.motion,e.roster.sight,p)<=0:
 					s.point = s.point.move_toward(p,6.0*dt)
+					if s.point.distance_to(p)<.3 and sight_clock(e)-first.heard>25.0:
+						first.heard = sight_clock(e)
+						e.cries.append([s.point,20.0,RUSTLE])
+						s.since = 2.5-order
 					if s.point.distance_to(p)<.3 and s.since>5.0+order:
 						s.unseen = false
 						turn_to(s,GATHER)
@@ -540,7 +558,7 @@ static func aloft(e,s,dt: float,mates: Array,first,minds: bool,deep: float):
 		s.since = 0.0
 		if e.roster.sight.clock-first.heard>25.0:
 			first.heard = e.roster.sight.clock
-			e.cries.append([s.point,16.0,PATTER])
+			e.cries.append([s.point,21.0,PATTER])
 	elif s.since>2.4+1.3*order*(1.0 if deep>0 else .6):
 		s.unseen = false
 		s.facing = nearest_trunk(s.post).direction_to(s.post)

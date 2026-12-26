@@ -45,14 +45,14 @@ func flame() -> Vector2:
 	return net.others.Mara.point if net.others.has("Mara") else Vector2.INF
 
 func mara():
-	await until(func(): return seen("night") and coast.motion.point.distance_to(den())<16,"at the stones")
+	await until(func(): return seen("night") and coast.motion.point.distance_to(den())<30,"at the stones")
 	await until(func(): return coast.book.holding("torch")!="","with a torch")
 	var got: Dictionary = await watch(40,flame)
 	check(got.seen>0,"something is told of (%d)" % got.seen)
 	check(got.up,"and it is up and about")
 	# A step or so, for what has moved since it was told.
 	check(got.far<1.5,"never one beyond the light and the dark round her (%.1f m)" % got.far)
-	check(got.words.has(Shun.PATTER),"it was heard first")
+	check(got.words.has(Shun.PATTER) or got.words.has(Shun.RUSTLE),"it was heard first")
 	check(not got.words.keys().any(func(l): return "rafted" in l or "The something" in l),"and has no name")
 	mark("out")
 	await until(func(): return seen("dark") and coast.book.holding("torch")=="","the torch is out")
@@ -60,7 +60,7 @@ func mara():
 	check(got.words.keys().any(func(l): return "Something strikes you" in l or "You fall" in l or "evade" in l),"and they come")
 
 func thorn():
-	await until(func(): return seen("night") and coast.motion.point.distance_to(den())>25,"further off")
+	await until(func(): return seen("night") and coast.motion.point.distance_to(den())>45,"further off")
 	var got: Dictionary = await watch(35,flame)
 	check(got.far<1.5,"told of none he couldn't see (%.1f m)" % got.far)
 
@@ -76,7 +76,7 @@ func serve():
 		var m = g.fight.motion
 		m.ensure_at(at)
 		m.storey = 0
-		m.point = m.resume(at+(Vector2(0,-12) if who=="Mara" else Vector2(0,-42)))
+		m.point = m.resume(at+(Vector2(0,-25) if who=="Mara" else Vector2(0,-55)))
 		g.fight.player.vitality = 400
 		g.fight.player.health = 400
 	var her = world.people.Mara
