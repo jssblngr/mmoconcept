@@ -34,14 +34,23 @@ class One:
 var coast
 var step := -1
 var since := 0.0
+var waiting := false     # until they are ready to be seen (grafted_ready.gd)
 var all := []            # [model, state]
 
 # Whether there is anything left to ask of them.
 func next(scene) -> bool:
+	if step<0 and not coast:
+		coast = scene
+		waiting = true
+		var first := preload("res://grafted_ready.gd").new()
+		add_child(first)
+		first.begin(scene,func():
+			waiting = false
+			next(scene))
+		return true
 	step += 1
 	since = 0
 	if step==0:
-		coast = scene
 		coast.arrive(HERE)
 		coast.clock.hour = 23.4
 		coast.weather.follow(coast.clock)
@@ -63,6 +72,8 @@ func next(scene) -> bool:
 	return true
 
 func _process(dt: float):
+	if waiting:
+		return
 	since += dt
 	var me: Vector2 = coast.motion.point
 	for i in all.size():

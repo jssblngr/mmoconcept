@@ -86,6 +86,7 @@ var drift        # wisp_view.gd, whoever gets up as a small light. Not on the se
 var friend       # friend.gd, solo development only: F10's helper follows such a light
 var wood_show    # grafted_show.gd, solo development only: null unless Shift+W has begun it
 var daze         # daze/daze.gd, solo development only: null unless D has begun it
+var dazing       # daze/ready.gd, which makes that ready: null until D is first pressed
 var blows        # blows.gd, what a blow that lands looks like
 
 var net
@@ -612,6 +613,15 @@ func try_weapon(other: bool):
 	fight.log_event(said)
 	fight.log_event("Development · %s, %s" % [book.Weapons.of(book.wielded()).title,"as if trained for it" if book.practised else "with your own training"])
 
+# Development, solo only: experience for the asking, to try out a build. Unlike what
+# is lent, it is theirs and is saved.
+func cram(count: int):
+	if net or voyage or fight.player.health<=0:
+		return
+	fight.log_event("Development · "+book.cram(count))
+	refresh()
+	persist()
+
 # Development, solo only: a trunk with every garment there is, on the character
 # page. Nothing of it is theirs, and what they really wear comes back with the lid.
 func try_clothes():
@@ -680,6 +690,8 @@ func _unhandled_input(event):
 		voyage.input(event)
 		return
 	if net and not net.online:
+		if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:
+			net.give_up()
 		return
 	var typing: bool = net!=null and net.lobby.input.visible
 	var writing: LineEdit = talk.question if talk.typing() else net.roster.find if net and panel.typing() else null
@@ -910,6 +922,9 @@ func _unhandled_input(event):
 			KEY_S, KEY_U:
 				if not net and event.keycode==KEY_U and not event.is_command_or_control_pressed():
 					try_clothes()
+				elif not net and event.keycode==KEY_S and not event.is_command_or_control_pressed():
+					# Development, solo only: a lesson learned, or with Shift ten.
+					cram(10 if event.shift_pressed else 1)
 				elif net and not event.is_command_or_control_pressed():
 					if net.selected:
 						net.toggle_share(net.selected,event.keycode==KEY_S)
@@ -1492,6 +1507,8 @@ func look_at_them():
 	if not wood_show:
 		wood_show = load("res://grafted_show.gd").new()
 		add_child(wood_show)
+	if wood_show.waiting:
+		return
 	if not wood_show.next(self):
 		wood_show.queue_free()
 		wood_show = null
@@ -1502,17 +1519,11 @@ func look_at_them():
 func be_dazed(other: bool):
 	if net or voyage or fight.player.health<=0:
 		return
-	if other:
-		load("res://daze/daze.gd").next_kind()
-	if daze:
-		if other:
-			daze.tell()
-		else:
-			daze.clear()
-		return
-	daze = load("res://daze/daze.gd").new()
-	add_child(daze)
-	daze.begin(self)
+	if not dazing:
+		dazing = load("res://daze/ready.gd").new()
+		dazing.coast = self
+		add_child(dazing)
+	dazing.key(other)
 
 # Development, solo only: Shift+F10 puts them badly hurt before a Healer who has
 # no Spirit left, to try by oneself what otherwise takes two (0.68, care.gd).

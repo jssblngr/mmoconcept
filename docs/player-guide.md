@@ -88,6 +88,7 @@ Playing together
 | Shift+C | In solo Alder and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
 | Z / Shift+Z | Solo play only: try the dagger, the sword and a maul in turn, as if you had the training. With Shift, the one in your hand with the training you really have. It is not kept. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
+| S / Shift+S | Solo play only: learn one lesson at once in the skill you are training, or ten. Materials don't run out. With nothing in training, the experience is saved for whatever you train next. **It is kept in your save.** |
 | W | Solo play only: choose any month, weather, depth of snow and hour, to try them. It is not kept. |
 | F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
 | F6 | Return to your traveler list |
@@ -382,6 +383,6 @@ If something goes wrong
 | You signed in from another place | Your account was opened in another window or computer. Only one is allowed at a time. |
 | This server’s identity has changed | Stop and tell your host. If they moved the server, they will send a new download. Otherwise it may not be their server. |
 
-If your connection drops, the game tries to reconnect by itself for a short while. Your traveler stays where you left them.
+If your connection drops, or your host restarts the server, the game goes on trying for three minutes and brings you back by itself. There is nothing to type. Your traveler stays where you left them. If you don’t want to wait, press **Esc** to go back to the sign-in screen.
 
 Your host can see your account name, your traveler and the internet address you connect from. Your host cannot see your password.
