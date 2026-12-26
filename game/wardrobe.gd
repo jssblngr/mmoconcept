@@ -1119,6 +1119,33 @@ func absorb(gain: int) -> int:
 			reconcile_lessons()
 	return earned
 
+# Development, solo only (coast.gd cram): so many more lessons at once in the
+# skill in training. A set that runs out is made fresh, so nobody has to go back
+# to the teacher. With nothing to train it is saved practice, as much as the first
+# lessons in a new skill take. Returns what to say.
+func cram(count: int) -> String:
+	var skill := focus if focus else exhausted
+	var left := Training.remaining(skill,lessons) if skill in materials else 0
+	if left==0 or not Training.eligible(profession,skill,lessons):
+		var gift := Training.threshold(count)
+		practice += gift
+		reserve += gift
+		return "%s Experience saved for what you train next (L)." % ("%s is mastered." % Training.title(skill) if skill and Training.remaining(skill,lessons)==0 else "Nothing in training.")
+	var goal := level(skill)+(count if left<0 else mini(count,left))
+	practice += Training.threshold(goal)-lessons[skill]
+	lessons[skill] = Training.threshold(goal)
+	if goal>=materials[skill]:
+		left = Training.remaining(skill,lessons)
+		starts[skill] = goal if left else goal-1
+		materials[skill] = Training.limit(profession,skill,goal)
+		if left>=0:
+			materials[skill] = mini(materials[skill],goal+left)
+	focus = skill
+	exhausted = ""
+	reconcile_lessons()
+	apply_training()
+	return "%s %d. Ranks in all: %d" % [Training.title(skill),level(skill),ranks()]
+
 func spoils(kind: Dictionary) -> Array[String]:
 	var found: Array[String] = []
 	for id in kind.drops:

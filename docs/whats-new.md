@@ -4,6 +4,10 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## After 0.86 · Lessons for the asking · 25 December 2026
+
+- **Playing alone, you can try out a build.** Collect materials, choose **Train** in your ledger, and press **D** for a lesson or **Shift+D** for ten. The materials don’t run out. What you learn this way stays learned.
+
 ## 0.86 · Your own clothes · 25 December 2026
 
 ![Thirty others at the font, each in clothes of their own](art/clothing/crowd.jpg)

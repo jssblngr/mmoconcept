@@ -2914,3 +2914,13 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **Expectations changed on purpose.** Protocol 77, archive 30, and one byte more in a traveller's row. Older saves in the tests lose the place for gloves, which they never had. **1** puts a single weapon away, where it did nothing. The view has one more word, `geared`.
 
 **Needs the Mac.** All of it: how it looks near and at play zoom, how a run in a long skirt or cloak feels, and the frame rate alone and in a dressed crowd.
+
+## After 0.86 · Lessons for the asking
+
+**Change.** **D** and **Shift+D** in solo play ([status](project-status.md)). Nothing shared play uses is touched, so `shared.sh` and `online.sh` were not run.
+
+**Added to `tests/training.gd`:** every skill of both paths is trained past 60 ranks or to its cap, and the ledger can be saved after every press. A set goes on by itself, creatures still teach afterwards, and what is past a cap is saved practice. The key does nothing for the fallen or online.
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** Before and after: 0 failures in the seven core suites, `training`, `system`, `landmarks` and `life.sh`. After it also in `content`, `wire`, `kindling`, `leaning`, `untraining` and `teachers`. In a real solo game under Xvfb, 21 lessons in Force were there again when the save was read back. The ledger and the Keys page were looked at in renders.
+
+**Needs the Mac.** Whether one and ten are the right steps for trying builds.

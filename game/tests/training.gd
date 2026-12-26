@@ -203,6 +203,8 @@ func run():
 		scene.talk._gui_input(click)
 	check(seen.has_all(Book.PRICES.keys()) and b.bag.size()==Book.ITEMS.size(),"browse every sale without selling")
 	rested()
+	crammed()
+	asked(scene)
 	print("Training failures ",failures)
 	quit(failures)
 
@@ -243,3 +245,76 @@ func rested():
 		for ending in ["",".bak",".new"]:
 			DirAccess.remove_absolute(ProjectSettings.globalize_path("user://rested.json"+ending))
 	check(shut.is_empty(),"every rested Healer comes back as they were, not %s" % [shut])
+
+# Whether they can sign out and in again as they are, with nothing lost.
+func kept(book) -> bool:
+	return book.archive.valid_ledger(JSON.parse_string(JSON.stringify(book.record())))
+
+# Solo's D key (wardrobe.gd cram): lessons for the asking, in any skill there is,
+# past the end of a set and up to a cap, and always a traveller who can be saved.
+func crammed():
+	for role in ["Fighter","Healer"]:
+		for id in Training.COURSES:
+			for skill in Training.COURSES[id].skills:
+				if Training.teacher(role,skill)!=id:
+					continue
+				var b := Book.new()
+				b.bind(Encounter.new())
+				b.profession = role
+				if skill=="Vanguard":
+					b.lessons["Fitness"] = Training.threshold(Training.FITNESS_CAP)
+					b.practice = b.lessons.Fitness
+				b.collect(id,skill)
+				check(b.manage(skill,"train"),"start "+skill)
+				b.absorb(7)
+				var most := Training.cap(skill)
+				b.cram(1)
+				check(b.level(skill)==1 and kept(b),"one lesson in "+skill)
+				b.cram(10)
+				check(b.level(skill)==(mini(11,most) if most else 11) and kept(b),"ten more in %s, not %d" % [skill,b.level(skill)])
+				for i in 5:
+					b.cram(10)
+				check(b.level(skill)==(mini(61,most) if most else 61) and kept(b),"and on, in %s, not %d" % [skill,b.level(skill)])
+				if most:
+					check(not b.focus and b.reserve>0,"past the cap of %s it is saved" % skill)
+				else:
+					check(b.focus==skill and not b.reserve and b.ledger_rows()[0][2]<4,"%s goes on by itself" % skill)
+					var had: int = b.lessons[skill]
+					b.absorb(20)
+					check(b.lessons[skill]==had+20 and kept(b),"and creatures still teach "+skill)
+	# A set spent the usual way goes on too, and what was saved is not lost.
+	var spent := Book.new()
+	spent.bind(Encounter.new())
+	spent.profession = "Fighter"
+	spent.cram(10)
+	check(spent.reserve==2200 and spent.ranks()==0 and kept(spent),"nothing in training: saved")
+	spent.collect("guard","Poise")
+	spent.manage("Poise","train")
+	check(spent.level("Poise")==5 and spent.exhausted=="Poise" and spent.reserve==1600,"a set takes what it holds")
+	spent.cram(1)
+	check(spent.level("Poise")>=6 and spent.practice==spent.lessons.Poise+spent.reserve and kept(spent),"a spent set goes on")
+
+# The key itself. Online it does nothing: the server would never be asked.
+func asked(scene):
+	var b := Book.new()
+	b.bind(scene.fight)
+	b.profession = "Fighter"
+	scene.book = b
+	b.collect("guard","Poise")
+	b.manage("Poise","train")
+	var event := InputEventKey.new()
+	event.pressed = true
+	event.keycode = KEY_D
+	scene._unhandled_input(event)
+	check(b.level("Poise")==1 and "Poise 1" in scene.fight.events.back(),"D teaches a lesson and says so")
+	event.shift_pressed = true
+	scene._unhandled_input(event)
+	check(b.level("Poise")==11 and scene.fight.player.capacity>100,"Shift+D ten, and they count at once")
+	scene.fight.player.health = 0
+	scene._unhandled_input(event)
+	check(b.level("Poise")==11,"not for the fallen")
+	scene.fight.player.health = 50
+	scene.net = RefCounted.new()
+	scene.cram(1)
+	check(b.level("Poise")==11,"nor online")
+	scene.net = null

@@ -88,6 +88,7 @@ Playing together
 | Shift+C | In solo Alder and Dwarf previews, cycle cloak styles, including no cloak. This leaves your inventory unchanged. |
 | Z / Shift+Z | Solo play only: try the dagger, the sword and a maul in turn, as if you had the training. With Shift, the one in your hand with the training you really have. It is not kept. |
 | K | Toggle invincibility in solo play while standing. The health bar turns gold and reads **Invincible**. Creatures still attack. Resetting with R or restarting turns it off. |
+| D / Shift+D | Solo play only: learn one lesson at once in the skill you are training, or ten. Materials don't run out. With nothing in training, the experience is saved for whatever you train next. **It is kept in your save.** |
 | W | Solo play only: choose any month, weather, depth of snow and hour, to try them. It is not kept. |
 | F9 | Solo play only: open the list of landmarks and click one to go there. Shift+F9 steps through every region of the map in turn. |
 | F6 | Return to your traveler list |

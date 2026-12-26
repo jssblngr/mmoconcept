@@ -2,6 +2,19 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## After 0.86 · Lessons for the asking, solo · 25 December
+
+**Creator direction.** "like just a button I can press to get exp so I can test builds"
+
+On the branch `claude/jolly-heisenberg-qdtuw7`, not on `main`. Not tried on a Mac. Version, protocol and saves are as in 0.86.0. [Checks](playtesting.md#after-086--lessons-for-the-asking)
+
+- **D** teaches one lesson in the skill in training, **Shift+D** ten. The log says how many ranks that makes, in the skill and in all.
+- **A set never runs out this way,** so each teacher has to be seen once for each skill. Caps, paths and what a teacher asks first still hold.
+- **With nothing in training** the experience is saved, and goes into whatever is trained next.
+- **The ranks are real and saved.** Creatures judge the traveller by them, and Ommet’s price and share still apply. Copy `clearing-v1.json` first to come back to the traveller as they were.
+
+**Mac playtest route, two minutes, solo.** **F9** to the Fighter’s Yard, collect a skill from Kest or Orla, **L**, **Train**, then **Shift+D** a few times and fight something.
+
 ## 0.86 · Your own clothes · 25 December
 
 **Creator direction.** "need to be able to unequip stuff fully anyway", and of armour: "exceedingly expensive and rare". Of the plan: "Rarity is right", and "All four finds, and yes to the refitting."
