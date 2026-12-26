@@ -6,7 +6,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 
 ## 0.89 · Quiet no more · 26 December 2026
 
-- **The woods by Fort Rostock are less quiet at night.** Take a torch.
+- **The woods by Fort Rostock are less quiet at night.**
 - **Host and players update together.** Travelers are as they were.
 
 ## 0.88.1 · Everybody in one piece · 26 December 2026
