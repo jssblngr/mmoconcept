@@ -28,7 +28,7 @@ Who can hunt what, and where it is found round Pebblewick: [hunting](hunting.md)
 
 ## Something in the Blackspruce
 
-**Steps 1 and 2 of 3: the body, and how it hunts.** The dragging comes later. The creator's answer to the body was "😮". **The strength is a proposal** until the creator has seen the table below.
+**Steps 1 and 2 of 3: the body, and how it hunts.** The dragging comes later. The creator on the body and the ring at the torch's edge: "this is terrifying and awesome". **The strength is a proposal** until the creator has seen the table below.
 
 ![Twenty round a torch, by day, close up, and coming down a pine](art/grafted/sheet.jpg)
 
