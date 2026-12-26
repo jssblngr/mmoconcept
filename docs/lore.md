@@ -740,6 +740,11 @@ The pictures, and how each creature could play, are on `claude/lore-deep`, in `d
 
 **The Grafted drag whoever has fallen,** a traveller too. Slowly, east, only while no standing friend is near, never through light, and never past the first Hollows. You can go to ground whenever you choose.
 
+**They come first.** The creator, 25 December: "Build the Grafted". They're being built on `claude/lore-grafted`, in the strip of forest there is today, east of Fort Rostock: first the body, then how they hunt, then the dragging. By day they're folded up and look like rocks. *Proposed, for the fort:*
+- Tam: "I count the rocks out there, mornings. It's never the same number."
+- Greta: "I wouldn't sit on that. ... No, I don't know. I just wouldn't."
+- Brannoch: "If your torch gutters, walk. If it goes out, run. If you hear something over you, don't look up. Nobody's ever been glad they did."
+
 ##### The confusion
 
 **Decided:** it changes what you see. The creator: "Confusion could change your vision - if that's possible to make happen in game, that would be so cool. It would have to be disorienting and smooth, otherwise players would just stand still when confused to avoid hitting anything."
