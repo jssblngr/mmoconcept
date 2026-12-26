@@ -411,6 +411,8 @@ func reset_stride():
 	bank = 0
 	turned = 0
 	risen = 0
+	owed = 0
+	moved = false
 	float_ = 0
 	now.fill(0)
 	rotation = Vector3.ZERO
@@ -424,7 +426,17 @@ func asks(pose: int) -> Dictionary:
 		_asked[key] = own.get(pose,family.get(pose,{}))
 	return _asked[key]
 
+# Everything about it at once. The game itself moves a creature on every step and shapes
+# it once a picture, however many steps that took, as it does people (companion.gd).
 func show_state(s,land,dt:=0.0):
+	move(s,land,dt)
+	take_shape(land)
+
+var actor                # the creature this is a picture of
+var owed := 0.0          # seconds since it last took shape
+var moved := false       # whether there has been a step since
+
+func move(s,land,dt: float):
 	if not is_same(s.definition,known):
 		known = s.definition
 		if form!=known.get("shape","") or model_for(known)!=model or caste!=CASTES.get(known.get("id",""),[]):
@@ -439,21 +451,44 @@ func show_state(s,land,dt:=0.0):
 		last = s.point
 		rotation.y = yaw
 		settle(s)
-	var step: Vector2 = s.point-last
-	last = s.point
-	var spot: Vector3 = land.at(s.point.x,s.point.y)
+	var spot: Vector3 = land.at(s.point.x,s.point.y)+Vector3.UP*float_
 	var jumped := position.distance_squared_to(spot)>2.25
 	position = spot
 	if jumped:
-		step = Vector2.ZERO
+		last = s.point
 		reset_physics_interpolation()
+	actor = s
+	owed += dt
+	moved = true
+
+# A step's worth of easing toward something, for as many steps as there were.
+static func share(rate: float,dt: float) -> float:
+	return 1.0-pow(1.0-rate/60.0,dt*60.0)
+
+const OFF_SCREEN := 5.0  # metres beyond the edge, for its shadow
+
+# view: the camera's frustum. Nothing is worked out for a creature outside it. It has the
+# time it was away behind it when it comes in.
+func take_shape(land,view:=[]):
+	if not moved:
+		return
+	for plane in view:
+		if plane.distance_to(position)>OFF_SCREEN*maxf(1,size):
+			return
+	moved = false
+	var s = actor
+	var dt := owed
+	owed = 0
+	var yaw := -atan2(s.facing.x,s.facing.y)
+	var step: Vector2 = s.point-last
+	last = s.point
 	var travel := step.length()
 	if dt>0:
 		speed = lerpf(speed,travel/dt,1-exp(-dt*9))
-	moving = move_toward(moving,1.0 if travel>.0008 else 0.0,dt*6)
+	moving = move_toward(moving,1.0 if travel>.0008*maxf(1,dt*60) else 0.0,dt*6)
 	if dt>0:
-		bank = lerpf(bank,clampf(angle_difference(rotation.y,yaw)*4.0,-.7,.7),minf(1,dt*4))
-	rotation.y = lerp_angle(rotation.y,yaw,minf(1,dt*14))
+		bank = lerpf(bank,clampf(angle_difference(rotation.y,yaw)*4.0,-.7,.7),share(4,dt))
+	rotation.y = lerp_angle(rotation.y,yaw,share(14,dt))
 	clock = s.clock
 	lie_on(land,s.point,dt)
 	collapse = smoothstep(.02,.57,s.dead_time) if s.health<=0 else 0.0
@@ -490,8 +525,9 @@ func show_state(s,land,dt:=0.0):
 	if water>0 or float_>0:
 		# Feet reach the bottom until it is over their hips; then they swim.
 		var deep: float = rig.leg*size*(.95 if look.kin=="bird" else .8) if rig else 9.0
-		float_ = lerpf(float_,maxf(0,water-deep),minf(1,dt*5))
-		position.y += float_
+		var was := float_
+		float_ = lerpf(float_,maxf(0,water-deep),share(5,dt))
+		position.y += float_-was
 	scale = Vector3.ONE*size*(1-.99*smoothstep(.63,.86,s.dead_time if s.health<=0 else 0.0))
 	colour(s)
 
@@ -514,7 +550,7 @@ func lie_on(land,p: Vector2,dt: float):
 		var ahead := Vector2(-sin(rotation.y),cos(rotation.y))*.5*size
 		var rise: float = land.at(p.x+ahead.x,p.y+ahead.y).y-land.at(p.x-ahead.x,p.y-ahead.y).y
 		slope = clampf(atan2(rise,size),-.5,.5)*look.get("lean",.85)
-	rotation.x = lerpf(rotation.x,slope,minf(1,dt*8)) if dt>0 else slope
+	rotation.x = lerpf(rotation.x,slope,share(8,dt)) if dt>0 else slope
 
 # Ease every part of the body toward what the pose asks.
 func feel(s,dt: float):

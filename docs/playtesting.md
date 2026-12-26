@@ -3204,3 +3204,35 @@ Taken with both renderers on Linux and laid side by side, about 130 pairs: the s
 A new picture script should wait a few drawn frames before its first picture with Metal's stand-in, or the sun is missing from it. The game's loading screen does so already.
 
 **Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures in the seven core suites, `life.sh`, accounts, sharing, `select -- client`, `chat -- client`, `online.sh`, respawn, scribe, steady, wire, danger, wild, tempers, creatures, archery, care, clothes, stall, chunking, daze, landmarks, water, splash, display, tiles, cabin, ember and the new `tone`, which looks at all 89 shaders, the strength of the lamps and the reading of files. `shared.sh` ran out of time while the players were still loading, once with pictures being made at the same time and once just after the computer had started. By itself it has 0 failures.
+
+## Everybody posed once a picture
+
+**Change, after 0.88.1.** The step moves people and creatures, the picture poses them. [How](technical-architecture.md#a-step-moves-a-picture-poses). Nothing about play, saves or what is sent has changed.
+
+**Battle Kettlewick**, measured, on the slow test computer, 26 December 2026. It has no graphics chip, so nothing was drawn: this is only what the computer has to work out. Each battle was run before and after, one at a time.
+
+| | Before | Now |
+| --- | ---: | ---: |
+| 100 people, 100 hounds: a step | 33.3 ms | **4.3 ms** |
+| Poses and the rest, for each picture | 4.7 ms | 37.6 ms |
+| Pictures a second | 3 | **13** |
+| 20 people, 20 hounds: a step | 10.2 ms | **1.8 ms** |
+| Poses and the rest, for each picture | 1.1 ms | 3.7 ms |
+| Pictures a second | 127 | **170** |
+
+- **Where a step went before,** at 100 against 100: 17 ms to pose the other people, 8 to pose the hounds, about 3 to move everybody. Nearly a third of that for people was their name tags, which asked where the mouse was, once for each of them. Now it is asked once.
+- **The world on the player's screen keeps its pace again.** At 3 pictures a second it had run in slow motion, a little over half as fast as it should.
+- **Not measured on a Mac yet.** There it was 11, 9, 9 and 8 frames a second from Max to Low.
+
+`tests/poses.gd` is new. Twins go through the same movements, one posed on every step and one once a picture:
+
+| Steps to a picture | Poses | Joints apart, walking | Standing |
+| ---: | ---: | ---: | ---: |
+| 1 | 175 of 175 | 0 | 0 |
+| 2 | 88 | 9 cm, 3% of a stride | 0 |
+| 4 | 44 | 5 cm | 0 |
+| 8 | 22 | 3 cm | 0 |
+
+That is somebody close by, whose cloak hangs up to 9 cm differently as well. Hounds, rodents, herons, spiders, seals and wisps are the same with a picture for every step, and within 18 cm with four or eight. It also holds the game itself up, and sees that all the steps it missed go into one pose.
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures in the seven core suites, `life.sh`, `online.sh`, `shared.sh`, accounts, sharing, `select -- client`, `chat -- client`, `company -- client`, `draw -- client`, respawn, scribe, steady, wire, danger, wild, tempers, creatures, archery, care, clothes, stall, chunking, daze, training, system, landmarks, tone, splash, display, tiles, cabin, ember, voyage, hive, folk, hearths, outlook, raising, muse, night, coach, carriage, moonlight, tibb, forge, felling, fishing, blows, facing, delivery, smooth, lagoon, water, wisp, fauna_art and the new `poses`. `hands` fails one check here, with this change and without it: ten people at eight works should add under 0.3 ms to the server's step, and add 0.42 on this slow computer. `hive_fights` only measures, and was stopped after 200 seconds.

@@ -2,6 +2,23 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## Everybody posed once a picture · 26 December
+
+**Creator direction.** "Speed up the big fight".
+
+**Built and tested on Linux, not on `main`,** on the branch `claude/dreamy-planck-d422kb`. Not measured on the creator's Mac yet. Version, protocol, saves and land as in 0.88.1, so nobody has to update together.
+
+- **People and creatures are posed once for every picture,** not sixty times a second. A computer that fell behind used to pose everybody up to eight times before it drew them once, and fell further behind by it. [How](technical-architecture.md#a-step-moves-a-picture-poses)
+- **On the slow test computer 100 people against 100 hounds went from 3 to 13 pictures a second,** and the step that moves everybody from 33 to 4 ms. What it draws is not in that. [Results](playtesting.md#everybody-posed-once-a-picture)
+- **When the computer keeps up it looks as it did,** joint for joint. When it doesn't, whoever walks is a little ahead or behind in their stride.
+- **It helps everywhere people or creatures come together,** on Windows and Linux as well.
+
+**Mac route, five minutes.**
+1. Quit Godot, get this version, open the project once, let the import finish and quit.
+2. Double-click **Battle Kettlewick.command**. Press Return twice, then type `m` and press Return. Touch nothing until the window closes, about two minutes later.
+3. *To send:* the lines that begin with "Battle". They were 11, 9, 9 and 8 frames a second before.
+4. Once more, with Return three times, to walk about in it. *To judge:* is it a fight you could play now? Does anybody move oddly?
+
 ## Macs draw by Metal · 26 December
 
 **Creator direction.** "Move Macs to Metal".
@@ -18,7 +35,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 ![Today, Metal as it comes, and Metal matched](art/metal/three-looks.jpg)
 
-**Still proposed, not begun:** pose everybody once a picture instead of once a step, which is most of what is left in the biggest fights.
+**Next:** [pose everybody once a picture](#everybody-posed-once-a-picture--26-december), which was most of what was left in the biggest fights.
 
 **Mac route, ten minutes.** The battle itself has been measured there.
 1. Quit Godot, pull `main`, open the project once, let the import finish and quit.

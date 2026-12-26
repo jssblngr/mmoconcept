@@ -13,6 +13,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
+**After 0.88.1 · Smoother big fights.** Crowds and packs run smoother, on every kind of computer.
+
 **After 0.88.1 · Quicker on a Mac.** Fights with others run far smoother there. The first start takes a little longer.
 
 **0.88.1 · Everybody in one piece.** A big crowd in clothes of their own no longer falls to pieces on the screen, and a crash in fights with others is gone.

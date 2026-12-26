@@ -798,7 +798,7 @@ func play(heading: Vector2,dt: float):
 	if prediction.sequence%LOOK==0:
 		look_about(others.values(),coast.motion.point)
 	for other in others.values():
-		other.animate(coast,dt)
+		other.move(coast,dt)
 	var display: Vector2 = f.motion.point+prediction.offset
 	var travel := display-previous
 	previous = display

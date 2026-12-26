@@ -122,10 +122,23 @@ func advance(dt: float):
 		if blow.wait<=0:
 			coming.erase(blow)
 			spill(blow)
+	owed += dt
+	if not Engine.is_in_physics_frame():
+		fall()
+
+# Where the drops have got to, once a picture, for as many steps as there were.
+var owed := 0.0
+func _process(_dt: float):
+	fall()
+
+func fall():
+	if owed<=0:
+		return
 	if flying or drops.visible:
-		fly(dt)
+		fly(owed)
 	if stains or marks.visible:
-		settle(dt)
+		settle(owed)
+	owed = 0.0
 
 func watch():
 	var fight = coast.fight

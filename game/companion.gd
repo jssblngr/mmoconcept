@@ -70,7 +70,19 @@ var heard = null                 # the last that was told of them, and
 var shown_row = null             # what they are dressed by
 const OFF_SCREEN := 5.0          # metres beyond the edge, for their shadows
 
+# Every step says where they are, and every picture what they look like there, for as
+# many steps as there were since the last one (coast.gd pose_everybody). A computer that
+# falls behind takes several steps to a picture, and nobody sees the poses in between.
 func animate(coast,dt):
+	move(coast,dt)
+	take_shape(coast,coast.camera.get_frustum(),get_viewport().get_mouse_position())
+
+var newest = null                # what they were last told to be,
+var late := 0.0                  # how many ticks ago,
+var shown_turn := 0              # and the turn they were last looked at for a picture
+var at_once := false
+
+func move(coast,dt):
 	var last: int = samples.back()[0]
 	# Told of more often again: catch up little by little.
 	loose = maxf(patience,loose-dt*15)
@@ -98,11 +110,10 @@ func animate(coast,dt):
 			follow_shot(coast,row[32],storey)
 	walked += point-before
 	owed += dt
-	var due := lively or not posed
-	if not due:
-		turn += 1
-		due = turn%(2 if walked.length_squared()>1e-8 else 3)==0
-	if due or point!=before:
+	turn += 1
+	newest = row
+	late = elapsed
+	if lively or not posed or point!=before or turn%pace()==0:
 		var spot := Vector3(point.x,coast.motion.map.height(point,storey),-point.y)
 		if coast.sea and storey==0:
 			var ground := spot.y
@@ -114,20 +125,33 @@ func animate(coast,dt):
 		position = spot
 		if jumped:
 			reset_physics_interpolation()
-			due = true
-	if not due or not lively and posed and not in_view(coast.camera):
+			at_once = true
+
+# How many steps there are from one pose to the next, for those farther off in a crowd.
+func pace() -> int:
+	return 2 if walked.length_squared()>1e-8 else 3
+
+# view: the camera's frustum, and pointer the mouse, the same for everybody.
+func take_shape(coast,view: Array,pointer: Vector2):
+	if not visible or newest==null or turn==shown_turn:
 		return
+	var due := lively or not posed or at_once or turn/pace()!=shown_turn/pace()
+	shown_turn = turn
+	if not due or not lively and posed and not in_view(view):
+		return
+	var row = newest
+	at_once = false
 	posed = true
 	if distant==lively:
 		distant = not lively
 		cast()
-	preload("res://prediction.gd").pose(state,row)
 	if not is_same(row,shown_row):
 		shown_row = row
+		preload("res://prediction.gd").pose(state,row)
 		appear(row)
 	if holds_coal(row):
 		warm_ember(coast.coal_heat(point))
-	state.cooldown = maxf(0,state.cooldown-elapsed/60)
+	state.cooldown = maxf(0,row[5]-late/60)
 	if row.size()>39:
 		mud = Mud.fade(mud,row[39],owed)
 		Mud.advance(self,mud)
@@ -142,12 +166,12 @@ func animate(coast,dt):
 	if streak:
 		show_arc(streak,state)
 	var screen = coast.camera.unproject_position(position+Vector3.UP)
-	tag.visible = not coast.surveying and (selected or (bar.visible and point.distance_to(coast.motion.point)<8) or screen.distance_to(get_viewport().get_mouse_position())<44)
+	tag.visible = not coast.surveying and (selected or (bar.visible and point.distance_to(coast.motion.point)<8) or screen.distance_to(pointer)<44)
 
 var posed := false
 
-func in_view(camera: Camera3D) -> bool:
-	for plane in camera.get_frustum():
+func in_view(view: Array) -> bool:
+	for plane in view:
 		if plane.distance_to(position)>OFF_SCREEN:
 			return false
 	return true

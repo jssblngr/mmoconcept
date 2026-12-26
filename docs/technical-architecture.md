@@ -946,6 +946,20 @@ To see a Mac the old way, add `--rendering-method gl_compatibility` when startin
 
 **The first start after an update takes longer on a Mac,** because Metal has to be told once how each thing is drawn. It happens behind the loading bar and is remembered.
 
+## A step moves, a picture poses
+
+**After 0.88.1.** The world takes sixty steps a second, however often it is drawn. A computer that falls behind takes up to eight steps before the next picture. Until now every step also worked out what everybody looks like: legs, cloth, the tail of a hound. In a crowd that was four fifths of a step, for poses nobody ever saw.
+
+- **The step says where they are.** `move` in [companion.gd](../game/companion.gd) and [beast.gd](../game/beast.gd) sets the place, and adds up the time and the ground gone since the last pose. Godot smooths places between two steps, so those can't wait.
+- **The picture says what they look like there.** `pose_everybody` in [coast.gd](../game/coast.gd) runs before each picture, and `take_shape` works out one pose for all of that time. The drops of a blow ([blows.gd](../game/blows.gd)) wait for it as well.
+- **The pace is as it was.** In a crowd the nearest dozen are posed for every step there was a picture of, the others every second step when they walk and every third when they stand.
+- **What the camera doesn't see is not posed,** creatures too now.
+- **`animate` and `show_state` still do both at once,** for tests and for whoever else shows a figure by hand. So does `present` outside the game's own step.
+
+The traveller themselves, residents, and everybody on the ship are still posed on every step. They are few.
+
+Whatever eases toward something in `take_shape` has to allow for any number of steps: `1-exp(-dt*rate)`, or `share(rate,dt)`, never `dt*rate` alone. `tests/poses.gd` holds a picture for every step equal to how it was, and eight steps to a picture close to it.
+
 ## A server that is let down
 
 **Since 0.87.** What the server does so that a backup, a long pause, a restart or a power cut costs players little. The [review](review-0.84-scale.md#what-breaks-first) found each of these. `tests/steady.gd` and `tools/returning.sh` hold them.

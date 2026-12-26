@@ -1570,10 +1570,24 @@ func show_creatures(dt: float):
 				add_child(model)
 			creatures[animal.place] = model
 		seen[animal.place] = true
-		model.show_state(animal,land,dt)
+		model.move(animal,land,dt)
 	for place in creatures.keys():
 		if not seen.has(place):
 			put_away(place)
+
+# What people and creatures look like is worked out once for every picture, not on
+# every step: it is most of what a crowd takes. A step asked for by hand, outside the
+# game's own, is shown at once.
+func pose_everybody():
+	if serving:
+		return
+	var view := camera.get_frustum()
+	if net and net.get("others"):
+		var pointer := get_viewport().get_mouse_position()
+		for other in net.others.values():
+			other.take_shape(self,view,pointer)
+	for model in creatures.values():
+		model.take_shape(land,view)
 
 # Online the server tells of all there is to see. In solo play whoever stands
 # beyond a doorway of the hive is seen too, though nobody is near enough to
@@ -1652,6 +1666,8 @@ func present(travel: Vector2, dt: float):
 	update_actions(dt)
 	blows.advance(dt)
 	show_creatures(dt)
+	if not Engine.is_in_physics_frame():
+		pose_everybody()
 	if motion.map.gates:
 		work_bars(dt)
 	hud.adrift = drift!=null and drift.out()
@@ -1781,6 +1797,7 @@ func _process(dt: float):
 		if voyage and skies:
 			skies.signs.advance(voyage.hour,clock.moon,skies.cloud,skies.fall,vista.lift,dt)
 		return
+	pose_everybody()
 	if light and not (net and net.name=="Host"):
 		if not net:
 			clock.advance()
