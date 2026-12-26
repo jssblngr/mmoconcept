@@ -744,7 +744,9 @@ The pictures, and how each creature could play, are on `claude/lore-deep`, in `d
 
 **Decided:** it changes what you see. The creator: "Confusion could change your vision - if that's possible to make happen in game, that would be so cool. It would have to be disorienting and smooth, otherwise players would just stand still when confused to avoid hitting anything."
 
-**It can be done.** Each player's own computer draws their picture, so the lie is only in the picture. The server goes on knowing who is who. Somebody who switches the lie off in a changed game spares themselves and harms nobody.
+**It can be done.** Each player's own computer draws their picture, so what you see can change while everybody else sees the truth.
+
+**But the server has to know of it.** *(Found while the test was built. An earlier note here said the lie is only in the picture, and that was wrong.)* There is no key to strike in this game: you strike by pressing toward a foe, and the server decides who is a foe. If only the picture lied, you would swing by yourself at the false friend and never at the disguised one, and that would give it away at once. So for as long as somebody is confused, the server keeps who looks like what to them. Pressing toward whatever looks like a foe is a blow. Whoever looks like a friend is struck only if you go on leaning on them.
 
 **Smooth (proposed).** Nobody sees the moment it begins. About twelve seconds in all.
 1. Threads drift in at the edge of your view. The colours drain. The ground sways a little, like a deck.
