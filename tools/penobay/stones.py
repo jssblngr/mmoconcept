@@ -42,10 +42,13 @@ def tiles():
 
 
 def settled():
-    """Dens of what bites and never moves, such as the redjaws by their crack."""
+    """Dens of what bites: [where, how far to keep]. Some never move, such as the redjaws
+    by their crack. The others move away from the stones by themselves (country.gd), but
+    no further than their marker lets them."""
     index = json.loads((GAME/"world/baked/index.json").read_text())
     kinds = json.loads((GAME/"data/creatures.json").read_text())["creatures"]
-    return [tuple(d["at"]) for d in index["dens"] if kinds[d["creature"]].get("damage", 0) > 0 and kinds[d["creature"]]["range"] == 0 and d["creature"] != "grafted"]
+    return [(d["at"], 75 if kinds[d["creature"]]["range"] == 0 else 52) for d in index["dens"]
+            if kinds[d["creature"]].get("damage", 0) > 0 and kinds[d["creature"]]["lesson"] > 4 and d["creature"] != "grafted"]
 
 
 def growing():
@@ -89,7 +92,7 @@ def choose():
     found = []
     for x in range(WEST, EAST, 6):
         for y in range(SOUTH, NORTH, 6):
-            if not open_(x, y) or math.dist((x, y), GATE[:2]) < GATE[2] or math.dist((x, y), LOOKOUT[:2]) < LOOKOUT[2] or min(math.dist((x, y), q) for q in noisy) < QUIET or min(math.dist((x, y), q) for q in fixed) < 75:
+            if not open_(x, y) or math.dist((x, y), GATE[:2]) < GATE[2] or math.dist((x, y), LOOKOUT[:2]) < LOOKOUT[2] or min(math.dist((x, y), q) for q in noisy) < QUIET or any(math.dist((x, y), q) < far for q, far in fixed):
                 continue
             near = [(math.dist((x, y), t[1:3]), t) for t in trees if abs(t[1]-x) < 24 and abs(t[2]-y) < 24]
             if len(near) < 12 or sum(1 for g in solid if math.dist((x, y), g[1:3]) < 3.2):

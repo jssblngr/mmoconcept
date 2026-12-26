@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Something on bark, above you: game/audio/patter_1..3.ogg (shun.gd PATTER).
+"""Something on bark, above you: game/audio/weather/patter_1..3.ogg (shun.gd PATTER).
 
     python3 tools/bark_sounds.py
 
@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 32000
-OUT = Path(__file__).resolve().parent.parent/"game"/"audio"
+OUT = Path(__file__).resolve().parent.parent/"game"/"audio"/"weather"
 
 
 def tap(rng, hard):

@@ -19040,25 +19040,12 @@
 		},
 		{
 			"at": [
-				5800.5,
-				3444.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "Stones30_17a",
-			"tile": [
-				30,
-				17
-			]
-		},
-		{
-			"at": [
 				5788.5,
 				3330.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
-			"name": "Stones30_17b",
+			"name": "Stones30_17a",
 			"tile": [
 				30,
 				17
@@ -20537,7 +20524,7 @@
 		{
 			"at": [
 				5560.5,
-				3468.5
+				3498.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -22088,19 +22075,6 @@
 		},
 		{
 			"at": [
-				5560.5,
-				3816.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "Stones28_19a",
-			"tile": [
-				28,
-				19
-			]
-		},
-		{
-			"at": [
 				5729.5,
 				3812.5
 			],
@@ -22171,25 +22145,12 @@
 		},
 		{
 			"at": [
-				5722.5,
-				3804.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "Stones29_19a",
-			"tile": [
-				29,
-				19
-			]
-		},
-		{
-			"at": [
 				5638.5,
 				3732.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
-			"name": "Stones29_19b",
+			"name": "Stones29_19a",
 			"tile": [
 				29,
 				19
@@ -23540,19 +23501,6 @@
 		},
 		{
 			"at": [
-				5566.5,
-				3990.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "Stones28_20a",
-			"tile": [
-				28,
-				20
-			]
-		},
-		{
-			"at": [
 				5617.5,
 				4017.5
 			],
@@ -23609,12 +23557,25 @@
 		},
 		{
 			"at": [
-				5638.5,
-				3888.5
+				5584.5,
+				3882.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
 			"name": "Stones29_20a",
+			"tile": [
+				29,
+				20
+			]
+		},
+		{
+			"at": [
+				5614.5,
+				3996.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_20b",
 			"tile": [
 				29,
 				20
@@ -28200,19 +28161,6 @@
 		},
 		{
 			"at": [
-				5626.5,
-				4356.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "Stones29_22a",
-			"tile": [
-				29,
-				22
-			]
-		},
-		{
-			"at": [
 				1050.0,
 				4476.0
 			],
@@ -29610,19 +29558,6 @@
 				23
 			],
 			"variant": "gulon: 3, hoary_gulon: 1"
-		},
-		{
-			"at": [
-				5584.5,
-				4524.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "Stones29_23a",
-			"tile": [
-				29,
-				23
-			]
 		},
 		{
 			"at": [
@@ -51143,7 +51078,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "96a1b365b421794dd3e738eea25dfd3981564c5490be06a558b7be9eab754f7d",
+	"digest": "c380fff530a0193e8e12196cd078a65917b3967cc677d6382dc143c530ea50d2",
 	"extent": [
 		384.0,
 		960.0,

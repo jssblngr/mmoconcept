@@ -41,7 +41,7 @@ Who can hunt what, and where it is found round Pebblewick: [hunting](hunting.md)
 
 ### How it hunts
 
-Thirteen lots of nine stones lie in the forest east and northeast of Fort Rostock, each in a clearing with bare pines, off the road, never near the gates, and with the dens of other hunters moved away from them ([stones.py](../tools/penobay/stones.py) chooses them). In each, three to five aren't stones. Which ones is drawn afresh every morning, and they always lie where they lay. The rules are in [shun.gd](../game/shun.gd), the numbers in creatures.json.
+Eight lots of nine stones lie in the forest east and northeast of Fort Rostock, each in a clearing with bare pines, off the road, never near the gates, and with the dens of other hunters moved away from them ([stones.py](../tools/penobay/stones.py) chooses them). In each, three to five aren't stones. Which ones is drawn afresh every morning, and they always lie where they lay. The rules are in [shun.gd](../game/shun.gd), the numbers in creatures.json.
 
 - **By day** they do nothing. Walk into one and nothing happens. Lean on it for a second and you strike it, and the blow rings off. If it wasn't a stone, it gets up, and so do the others by it, for seven seconds.
 - **At night** those that aren't stones are up in the pines. Something patters on bark above you, and then they come down, head first.

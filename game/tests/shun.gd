@@ -30,9 +30,7 @@ func _initialize():
 	motion.index_map()
 	everything = motion.map.dens
 	places()
-	motion.map.dens = everything.filter(func(d): return d.name=="Stones29_19a")
-	if motion.map.dens.is_empty():
-		motion.map.dens = everything.filter(func(d): return d.creature=="grafted").slice(0,1)
+	motion.map.dens = everything.filter(func(d): return d.creature=="grafted").slice(0,1)
 	light()
 	stones()
 	mornings()

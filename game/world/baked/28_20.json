@@ -1143,8 +1143,7 @@
 		{"name":"Prowl28_20a","creature":"gulon","count":1,"at":[5555.5,3967.5],"variant":"gulon: 3, hoary_gulon: 1"},
 		{"name":"Prowl28_20b","creature":"lynx","count":1,"at":[5488.5,3852.5],"variant":"wood_lynx: 1, shade_lynx: 2"},
 		{"name":"Prowl28_20c","creature":"wolf","count":3,"at":[5413.5,3972.5],"variant":"grey_wolf: 3, black_wolf: 1"},
-		{"name":"Prowl28_20d","creature":"hound","count":2,"at":[5507.5,3917.5],"variant":"gloam_hound: 1, holt_hound: 1"},
-		{"name":"Stones28_20a","creature":"grafted","count":9,"at":[5566.5,3990.5]}
+		{"name":"Prowl28_20d","creature":"hound","count":2,"at":[5507.5,3917.5],"variant":"gloam_hound: 1, holt_hound: 1"}
 	],
 	"residents": [],
 	"regions": [],

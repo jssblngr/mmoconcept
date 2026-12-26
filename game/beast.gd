@@ -449,9 +449,9 @@ func show_state(s,land,dt:=0.0):
 			build(known)
 	visible = s.health>0 or (s.dead_time<look.get("linger",.86) and s.flash>0)
 	size = s.definition.scale
-	if puppet:
+	if puppet and s.get("id"):
 		# No two the same size, and always the same for the same one.
-		size *= .9+.2*fposmod((s.get("id") if s.get("id") else 0)*.6180339,1.0)
+		size *= .9+.2*fposmod(s.id*.6180339,1.0)
 	if not visible:
 		reset_stride()
 		return

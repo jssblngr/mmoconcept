@@ -888,7 +888,8 @@
 		{"name":"Spruce29_20c","creature":"bristleback","count":3,"at":[5642.5,3889.5],"variant":"black_bristleback"},
 		{"name":"Prowl29_20a","creature":"wolf","count":3,"at":[5726.5,3925.5],"variant":"grey_wolf: 3, black_wolf: 1"},
 		{"name":"Prowl29_20b","creature":"grouse","count":6,"at":[5683.5,4001.5],"variant":"meadow_grouse"},
-		{"name":"Stones29_20a","creature":"grafted","count":9,"at":[5638.5,3888.5]}
+		{"name":"Stones29_20a","creature":"grafted","count":9,"at":[5584.5,3882.5]},
+		{"name":"Stones29_20b","creature":"grafted","count":9,"at":[5614.5,3996.5]}
 	],
 	"residents": [],
 	"regions": [],

@@ -1163,7 +1163,7 @@
 		{"name":"Prowl28_18a","creature":"hound","count":3,"at":[5392.5,3533.5],"variant":"gloam_hound: 1, holt_hound: 1"},
 		{"name":"Prowl28_18b","creature":"moose","count":2,"at":[5447.5,3493.5],"variant":"cow_moose: 2, bull_moose: 1"},
 		{"name":"Prowl28_18c","creature":"moose","count":1,"at":[5485.5,3559.5],"variant":"cow_moose: 2, bull_moose: 1"},
-		{"name":"Stones28_18a","creature":"grafted","count":9,"at":[5560.5,3468.5]}
+		{"name":"Stones28_18a","creature":"grafted","count":9,"at":[5560.5,3498.5]}
 	],
 	"residents": [],
 	"regions": [

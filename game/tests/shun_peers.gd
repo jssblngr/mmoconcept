@@ -6,11 +6,10 @@ extends "res://tests/ember_peers.gd"
 
 const Shun = preload("res://shun.gd")
 const Pose = preload("res://pose.gd")
-const DEN := "Stones29_19a"
 
 func den() -> Vector2:
 	for d in coast.motion.map.dens:
-		if d.name==DEN:
+		if d.creature=="grafted":
 			return d.at
 	return Vector2.INF
 

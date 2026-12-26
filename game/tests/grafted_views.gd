@@ -294,7 +294,7 @@ func film():
 # The real thing, hunting by itself (shun.gd): a torch, somebody who looks one way, and
 # then no torch. Nobody is hurt.
 func hunt():
-	var den: Dictionary = scene.motion.map.dens.filter(func(d): return d.name=="Stones29_19a")[0]
+	var den: Dictionary = scene.motion.map.dens.filter(func(d): return d.creature=="grafted")[0]
 	stand(den.at+Vector2(0,-9),23.5,true,18,20)
 	scene.fight.invincible = true
 	scene.clock.running = false
@@ -316,7 +316,7 @@ func tick():
 	f.step(Vector2.ZERO,false,1/60.0)
 
 func hunting():
-	var den: Dictionary = scene.motion.map.dens.filter(func(d): return d.name=="Stones29_19a")[0]
+	var den: Dictionary = scene.motion.map.dens.filter(func(d): return d.creature=="grafted")[0]
 	stand(den.at+Vector2(0,-9),23.5,true,18,20)
 	scene.fight.invincible = true
 	scene.fight.populate()

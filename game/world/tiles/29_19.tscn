@@ -47,11 +47,6 @@ variant = "dusk_stoat: 2, white_stoat: 1"
 count = 4
 
 [node name="Stones29_19a" type="Node3D" parent="Markers" instance=ExtResource("3_r3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154.50, 0, -156.50)
-creature = "grafted"
-count = 9
-
-[node name="Stones29_19b" type="Node3D" parent="Markers" instance=ExtResource("3_r3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.50, 0, -84.50)
 creature = "grafted"
 count = 9
