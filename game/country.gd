@@ -6,7 +6,7 @@ extends RefCounted
 # same way twice, and nobody learns a safe line across the land by heart.
 #
 # Some ground stays quiet. Dens keep out of earshot of the supply road, where Barrow
-# goes by, and of the places people live in, and never move nearer to a village than
+# goes by, of the places people live in, and of certain stones, and never move nearer to a village than
 # their marker is. What chases somebody follows them there all the same.
 #
 # Only whoever decides for the creatures asks: the server, or solo play.
@@ -41,6 +41,11 @@ static func quiet(p: Vector2) -> float:
 			hush(map.residents[id].at,0.0)
 		for f in map.fonts:
 			hush(f.at,TOWN)
+		# Nor does anything else care to live by certain stones (shun.gd).
+		var kinds: Dictionary = preload("res://content.gd").data("creatures").get("kinds",{})
+		for d in map.dens:
+			if kinds.has(d.creature) and kinds[d.creature].habit=="shunner":
+				hush(d.at,0.0)
 	return _quiet.get(Vector2i((p/CELL).floor()),HEARD)
 
 static func hush(at: Vector2,wide: float):

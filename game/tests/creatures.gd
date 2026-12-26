@@ -388,12 +388,13 @@ func variants():
 	var names: Dictionary = Content.names().creatures
 	var habits: Dictionary = raw.habits
 	var total := 0
-	check(raw.creatures.size()==28,"twenty-eight kinds (%d)" % raw.creatures.size())
+	check(raw.creatures.size()==29,"twenty-nine kinds (%d)" % raw.creatures.size())
 	for kind_id in raw.creatures:
 		var kind: Dictionary = raw.creatures[kind_id]
 		var ids: Array = kind.variants.keys()
 		# A hive is a people of its own: nine castes of redjaw (0.49).
-		check(ids.size()==9 if kind_id=="redjaw" else ids.size()>=2 and ids.size()<=5,"%s has two to five variants" % kind_id)
+		# One look for what passes for a stone: two would be a way to tell them apart (shun.gd).
+		check(ids.size()==9 if kind_id=="redjaw" else ids.size()>=2 and ids.size()<=5 or kind.habit=="shunner","%s has two to five variants" % kind_id)
 		var first: Dictionary = Encounter.FORMS[ids[0]]
 		for v in ids:
 			total += 1
@@ -427,7 +428,7 @@ func variants():
 					var cb := Color(kind.variants[b].tint)
 					var apart: float = Vector3(ca.r-cb.r,ca.g-cb.g,ca.b-cb.b).length()
 					check(apart>.15 or absf(kind.variants[a].scale-kind.variants[b].scale)>=.15,"%s and %s are told apart by eye" % [a,b])
-	check(total==85,"85 distinct creatures (%d)" % total)
+	check(total==86,"86 distinct creatures (%d)" % total)
 
 func mixes():
 	var a := Encounter.new(motion)

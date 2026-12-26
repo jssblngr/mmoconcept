@@ -3127,6 +3127,64 @@ Linux, Godot 4.7.2 (editor build), 26 December 2026, the same cloud computer as 
 
 **First try on the Mac, 26 December: it never got to the battle.** The window stood at the gate and said that 192.168.40.186 isn't answering. The launcher named only the port, so the game took the address from the server last joined on that Mac. It had only been tried with an empty profile here. Both **Battle Kettlewick.command** and the two windows of **Kettlewick.command** now name this computer's own address each time. Tried on Linux with such a profile: the old launcher fails the same way, the new ones get in, and the saved server stays as it was. `select`, `chat`, `accounts`, `sharing`, `shared.sh` and `online.sh` have 0 failures with it.
 
+**Needs the Mac.** All that counts: how many frames a second, and whether such a fight can be played.
+
+## Something in the Blackspruce · the body only
+
+Step 1 of 3. Only how it looks and moves; nothing about it crosses the network yet. Linux, Godot 4.7.2, after the change. No run was made on the unchanged branch for comparison.
+
+| Check | Result |
+| --- | --- |
+| route, combat, traveler, hunt, replay, settlement, respawn | 0 failures. The seeded replay is unchanged. |
+| creatures, wild, hive, blows, wisp, content | 0 failures |
+| `sh tools/life.sh` | passed |
+| `tests/fauna_art.gd` | 0 failures. It now holds the new form too: one skinned mesh, 2,992 triangles, 38 bones, every pose finite, the pieces lie about for nine seconds and then are gone. |
+| `tests/grafted_views.gd` | Pictures and two films to judge by eye. Not pass or fail. |
+
+**Twenty of them in sight,** 1280 × 720, night with a torch, software drawing on Linux: 286 draw calls instead of 180, 670,000 triangles instead of 476,000, and 1.7 to 2.1 ms a frame to move their limbs.
+
+The Mac's frame rate is unknown until it's tried.
+
+**The first one seen.** `tests/grafted_start.gd`, software drawing, no remembered shaders, an ordinary frame 1,200 ms. Without making ready, the frame in which they come is 1,620 ms longer than that. With [grafted_ready.gd](../game/grafted_ready.gd) the longest is 590 ms, in three parts, and all of it falls before anything can be seen. One run each. What a Mac feels is unknown.
+
+**Joined with main 0.87.0** and run again: the same suites, daze and life, 0 failures. Not run: accounts, sharing, select, shared and online, because this changes nothing that is sent or saved.
+
+## Something in the Blackspruce · joined with Metal
+
+Version 0.89.0, protocol 80, all three steps on main 40a5be5e. Linux, Godot 4.7.2.
+
+- 0 failures: tone, dragged, shun, fauna_art, grafted_start, the seven suites, respawn, creatures, content, chunking, wisp, daze, water, blows. `tools/online.sh`, `tools/shun.sh` and `tools/dragged.sh` passed. The thread's shader changed after that; tone, fauna_art and grafted_start ran again.
+- **Drawn both ways on Linux:** `grafted_views.gd` with OpenGL and with `--rendering-method mobile` on a software Vulkan. The pale heads, the pull and the furrow look the same. The thread turned into a row of beads with Mobile and has a rule of its own there now. This is Vulkan and not Metal, so a Mac still has to show it.
+- **Not ours, but seen on the way:** by day the spruces round a clearing (5648, 3390) come out far darker with Mobile than with OpenGL. `dragging` in `grafted_views.gd` shows it in `furrow-day.png`.
+- **On the Mac, look at** the row of pale heads at the edge of a torch's light, the hair-thin thread by the flame, and the furrow by torch and by day.
+
+## Something in the Blackspruce · the dragging
+
+Step 3 of 3, in 0.89.0 with the other two. Linux, Godot 4.7.2. Not tried on a Mac.
+
+| Check | Result |
+| --- | --- |
+| `tests/dragged.gd` | 0 failures. The first moments; a friend near; a friend coming; light; morning; an arrow; going to ground; as a light; the furrow, what is told of it and how it goes. Then 96 bodies, twelve round each clearing: half went the whole 60 m, and a walker could follow every one. |
+| `sh tools/dragged.sh` | A real server and two real clients. Mara was dragged 37 m as a light and saw nothing pulling. Thorn, far off, was told nothing. Then Thorn found Mara by the furrow alone. |
+| the seven suites, creatures, wild, hive, blows, daze, tempers, danger, accounts, sharing, care, chunking, walks, wisp, lagoon, haul, content, shun, fauna_art, grafted_start, picture | 0 failures. picture ends with its usual lines about resources. |
+| `tools/shun.sh`, `online.sh`, `shared.sh`, `life.sh`, `wisp.sh` | Passed. After them the list of stones was mended (it kept old worlds in memory); dragged, daze, shun, chunking, wisp and `tools/dragged.sh` ran again. |
+
+The furrow and the pull were looked at in renders, close up, by day and by torch. Joined with main 6468be7b, and given a sound: dragged (now also in solo play, with one scrape for each pull), blows, thunder, chunking, shun, content and `tools/dragged.sh` ran after that, 0 failures. Nobody has listened to the scrape yet: only its loudness is measured.
+
+## Something in the Blackspruce · how it hunts
+
+Step 2 of 3, version 0.89.0, protocol 80, joined with main 0.88.1. Linux, Godot 4.7.2. Not tried on a Mac.
+
+| Check | Result |
+| --- | --- |
+| `tests/shun.gd` | 0 failures. Torch, rain and shadow; leaning on a stone; which are stones, over eight days; what is told by day and night; the edge of the light, the dart from behind, the dark; one for a light; the ember; being shot at; where the dens lie. |
+| `sh tools/shun.sh` | A real server and two real clients at night. Neither was told of one it couldn't see. It was heard first, had no name, and came when the torch went out. |
+| `tests/shun_fights.gd` | The [strength tables](bestiary.md#how-strong-beside-its-neighbours). Bots, forty fights a row, all eight clearings. |
+| route, combat, traveler, hunt, replay, settlement, respawn, creatures, content, wild, hive, wisp, blows, daze, tempers, danger, care, chunking, water, fauna_art, grafted_start, accounts, sharing, `select -- client` | 0 failures. respawn found stones lying half in one another, and a grouse under one. Mended, then respawn, shun, creatures, wild, tempers, replay, hunt, fauna_art and `tools/shun.sh` once more. |
+| `sh tools/life.sh`, `sh tools/shared.sh`, `sh tools/online.sh` | Passed, before that mend. |
+| `sh tools/melee.sh` | The native part and the scripts end the same, in 75,009 sums and ten battles. These creatures are not among the ten. |
+| `tests/walls.gd` | 5 failures, the same five as on main 0.88.1 without this work. |
+
 ### On the Mac
 
 **What the creator sent,** 26 December, M1 Air, measured by **Battle Kettlewick.command**, 100 against 100 at 1920 × 1080: 80 frames a second on open ground, 1 to 2 in the battle, the same at every level of detail. 13 to 26 ms to move everybody, 410 to 497 to draw them.
@@ -3207,7 +3265,7 @@ A new picture script should wait a few drawn frames before its first picture wit
 
 ## Everybody posed once a picture
 
-**Change, after 0.88.1.** The step moves people and creatures, the picture poses them. [How](technical-architecture.md#a-step-moves-a-picture-poses). Nothing about play, saves or what is sent has changed.
+**Change, after 0.89.0.** The step moves people and creatures, the picture poses them. [How](technical-architecture.md#a-step-moves-a-picture-poses). Nothing about play, saves or what is sent has changed.
 
 **Battle Kettlewick**, measured, on the slow test computer, 26 December 2026. It has no graphics chip, so nothing was drawn: this is only what the computer has to work out. Each battle was run before and after, one at a time.
 
@@ -3221,6 +3279,7 @@ A new picture script should wait a few drawn frames before its first picture wit
 | Pictures a second | 127 | **170** |
 
 - **Where a step went before,** at 100 against 100: 17 ms to pose the other people, 8 to pose the hounds, about 3 to move everybody. Nearly a third of that for people was their name tags, which asked where the mouse was, once for each of them. Now it is asked once.
+- **Joined with 0.89.0,** one more run of 100 against 100 each: 3 pictures a second on `main`, 11 with this, and a step went from 31.9 to 5.0 ms.
 - **The world on the player's screen keeps its pace again.** At 3 pictures a second it had run in slow motion, a little over half as fast as it should.
 - **Not measured on a Mac yet.** There it was 11, 9, 9 and 8 frames a second from Max to Low.
 
@@ -3233,6 +3292,11 @@ A new picture script should wait a few drawn frames before its first picture wit
 | 4 | 44 | 5 cm | 0 |
 | 8 | 22 | 3 cm | 0 |
 
-That is somebody close by, whose cloak hangs up to 9 cm differently as well. Hounds, rodents, herons, spiders, seals and wisps are the same with a picture for every step, and within 18 cm with four or eight. It also holds the game itself up, and sees that all the steps it missed go into one pose.
+That is somebody close by, whose cloak hangs up to 9 cm differently as well. Hounds, rodents, herons, spiders, seals and wisps are the same with a picture for every step, and within 18 cm with four or eight. What hunts in the Blackspruce, with its trunk and its thread, came with 0.89.0 while this was being made. It is moved the same way now: through two whole lives, down a trunk, hunting, hauling, up again and falling apart, every bone of it was exactly where `main` had it. With eight steps to a picture it is within 20 cm once their strides are lined up, and as high up the trunk to the centimetre. Its hands may set out up to half a stride later. It also holds the game itself up, and sees that all the steps it missed go into one pose.
 
-**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures in the seven core suites, `life.sh`, `online.sh`, `shared.sh`, accounts, sharing, `select -- client`, `chat -- client`, `company -- client`, `draw -- client`, respawn, scribe, steady, wire, danger, wild, tempers, creatures, archery, care, clothes, stall, chunking, daze, training, system, landmarks, tone, splash, display, tiles, cabin, ember, voyage, hive, folk, hearths, outlook, raising, muse, night, coach, carriage, moonlight, tibb, forge, felling, fishing, blows, facing, delivery, smooth, lagoon, water, wisp, fauna_art and the new `poses`. `hands` fails one check here, with this change and without it: ten people at eight works should add under 0.3 ms to the server's step, and add 0.42 on this slow computer. `hive_fights` only measures, and was stopped after 200 seconds.
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026, joined with 0.89.0.** 0 failures in the seven core suites, `life.sh`, `online.sh`, `shared.sh`, `tools/shun.sh`, `tools/dragged.sh`, accounts, sharing, `select -- client`, `chat -- client`, `company -- client`, respawn, dragged, shun, grafted_start, content, scribe, steady, wire, danger, wild, tempers, creatures, archery, care, clothes, stall, chunking, daze, training, system, landmarks, tone, splash, display, tiles, cabin, ember, voyage, hive, folk, hearths, outlook, raising, muse, night, coach, carriage, moonlight, tibb, felling, fishing, blows, facing, delivery, smooth, lagoon, water, walks, haul, picture, thunder, wisp, fauna_art and the new `poses`.
+
+- **`draw -- client` and `forge`** passed before it was joined with 0.89.0, and were not run again.
+- **`archery` failed on `main` too.** It shot every kind of creature and wanted an answer, and the one in the Blackspruce is a stone while it is folded up. Now it shoots one that is up, and sees that the stone gives nothing away. The game itself was right.
+- **`hands` fails one check here,** with this change and without it: ten people at eight works should add under 0.3 ms to the server's step, and add 0.42 on this slow computer.
+- **`hive_fights` was stopped** after 200 seconds, with nothing failed until then.

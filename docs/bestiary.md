@@ -26,6 +26,90 @@ Who can hunt what, and where it is found round Pebblewick: [hunting](hunting.md)
 - **Lesson** is how much it has to teach, on the same hidden scale as a traveller's combat standing ([economy](economy.md#039--what-a-kill-teaches)). It teaches in full while you are at or below it, fades as you outgrow it, and teaches nothing 3 levels past it. From 6 to 10 levels above you it teaches only as far as your own blows reach.
 - **Look** is what tells it apart at play zoom.
 
+## Something in the Blackspruce
+
+**The body, how it hunts, and the dragging.** The creator on the body and the ring at the torch's edge: "this is terrifying and awesome". On the strength in the table below, on 26 December: "Keep this strength".
+
+![Twenty round a torch, by day, close up, and coming down a pine](art/grafted/sheet.jpg)
+
+- **What it is.** Nine cracked stones wrapped in roots, as big as a dog. It crawls on four arms, no two alike: one far too long, which hauls the rest along, and one too short, which makes it limp. A fifth is dead and drags. A sixth grows out of its back and feels about. The head hangs upside down, has no face, and swings after the stone has stopped.
+- **By day,** or when nobody has woken it, the arms and head are drawn in and it is a stone with some fungus on it. The thread to the east shows only when it's awake.
+- **At the edge of a light** the pale head catches the flame when the stone no longer does, so a crowd shows as a row of dim ovals. It has no glow of its own. Turn to look at one and it ducks behind its stone.
+- **When it dies** the thread goes slack, the stones roll apart, and the needles have them after nine seconds.
+- **It has no name in the game** and never gets one. In the files it is `grafted`.
+- **Made here:** the model by [grafted.py](../tools/fauna/grafted.py), its movement in [grafted.gd](../game/grafted.gd), the thread in [thread.gdshader](../game/art/thread.gdshader). Nothing bought or downloaded.
+
+### How it hunts
+
+Eight lots of nine stones lie in the forest east and northeast of Fort Rostock, each in a clearing with bare pines, off the road, never near the gates, and with the dens of other hunters moved away from them ([stones.py](../tools/penobay/stones.py) chooses them). In each, three to five aren't stones. Which ones is drawn afresh every morning, and they always lie where they lay. The rules are in [shun.gd](../game/shun.gd), the numbers in creatures.json.
+
+- **By day** they do nothing. Walk into one and nothing happens. Lean on it for a second and you strike it, and the blow rings off. If it wasn't a stone, it gets up, and so do the others by it, for seven seconds.
+- **At night** those that aren't stones are up in the pines. Something patters on bark above you, and then they come down, head first.
+- **They stand where your torch gives out:** 7.6 m off in the open, less in the rain, and nearer wherever a trunk throws a shadow.
+- **Whoever you look at keeps still. The others creep closer.** One that nobody has watched for eight seconds or so runs in, raises its arm, strikes once and is gone.
+- **Step out of the light, or let the torch go out, and all of them come.**
+- **An ember in the hand** draws them from 46 m instead of 32, and they rather go for whoever holds it. A blow on one within 4 m of an ember counts double.
+- **How a company wins:** when two people strike the same one in the light it reels for a second and a half. Let one in, fall on it together, and the rest leave.
+- **Nobody takes them one after another.** When one falls by a light, the others go up into the trees and don't come to that light again until it has moved 14 m or gone out, or four minutes have passed. Shoot at one and all of them are gone.
+- **The Moon's blue light** neither draws them nor keeps them off.
+- **It leaves nothing yet.** Drops are for the crafting session.
+
+**What a player's computer is told.** By day a stone and one that isn't are told in the same words. By night nobody is told of one up a tree, nor of one they couldn't see: further than 9 m in the dark, or 14 m from any flame. Moonlight stretches that to 26 m.
+
+### The dragging
+
+They want what is warm. The rules are in [dragged.gd](../game/dragged.gd), and every number is a first try.
+
+![One pulling a fallen traveller by the ankle, and the furrow by day](art/grafted/dragged.jpg)
+
+- **When.** Somebody has fallen in their wood, by night, whatever felled them. They have lain there nine seconds, no light falls on them, and nobody on their feet is within 15 m.
+- **How.** One comes, out of the nearest pine if need be, takes an ankle with the long arm and crawls east at 0.85 m a second, in heaves. You run at 6.5.
+- **It lets go** when somebody comes within 10 m, when any light falls on either of them, when it is shot at, and in the morning. Twelve seconds later one may come again.
+- **How far.** 60 m in all, and never more than 95 m from their stones. When it can go no further it leaves them for good.
+- **Always where a friend can walk.** Every step is dry open ground that somebody on foot could take, off the roads, and never into a place that hides a secret.
+- **The way.** The body leaves a furrow in the needles: bare earth, with needles pushed up on both sides. It breaks up and is gone after four minutes. Whoever is near hears "Something heavy is dragged through the needles." Close by there is a slow dry scrape for each pull, never louder than the patter on bark.
+- **Whoever is dragged** reads "Something has you by the ankle." They are hurt no further and lose nothing. They can go to ground at any moment. Up as a light, their blue thread leads to where the body is now, and in the mist nothing can be seen pulling it. The ground they are dragged over counts as walked, so that the light can always get back.
+- **What a player's computer is told** of a furrow is what shows from where they stand: 44 m by day, in the dark only 9 m, or 14 m from a flame.
+
+### How strong, beside its neighbours
+
+*Bots on the server's own rules, forty fights a row, going round all eight clearings. A row can still be off by some 15 in 100. People will do better or worse than bots.*
+
+| Three to five of these | Nobody falls | Somebody still stands | Health lost | Of them fallen |
+|---|---:|---:|---:|---:|
+| **In the dark, no plan** | | | | |
+| Fighter alone, 60 ranks | 0% | 0% | 130 | 0.8 |
+| Fighter alone, 200 ranks | 38% | 38% | 179 | 2.2 |
+| Fighter alone, 600 ranks | 100% | 100% | 123 | 3.6 |
+| Two Fighters and a Healer, 60 ranks | 75% | 98% | 170 | 2.8 |
+| Two Fighters and a Healer, 150 ranks | 73% | 100% | 190 | 3.3 |
+| Two Fighters and a Healer, 300 ranks | 55% | 100% | 215 | 3.6 |
+| **With one torch, back to back** | | | | |
+| Two Fighters and a Healer, 60, 150 or 300 ranks | 100% | 100% | 20 to 24 | 0.8 |
+| **With one torch, always looking one way** | | | | |
+| Fighter alone, 60 ranks | 33% | 33% | 120 | 0.3 |
+| Fighter alone, 200 ranks | 100% | 100% | 103 | 1.0 |
+| Fighter alone, 600 ranks | 100% | 100% | 62 | 1.0 |
+| **With one torch, turning round and round** | | | | |
+| Fighter alone, 60 ranks | 93% | 93% | 92 | 0.1 |
+| Fighter alone, 200 ranks | 100% | 100% | 78 | 0.3 |
+
+What holds: a torch matters more than ranks, looking round matters nearly as much, and somebody new and alone in the dark dies. That a company of 300 ranks loses more people in the dark than one of 60 is too small a difference to be sure of. It stays longer and kills more of them.
+
+*For comparison, their neighbours met with no light and no plan. Only six fights a row, so rough:*
+
+| Den | Lesson | Fighter alone, 60 ranks | 200 | 600 |
+|---|---:|---:|---:|---:|
+| Three grey wolves | 9 | 100% | 100% | 100% |
+| Three black wolves | 12 | 0% | 100% | 100% |
+| Two Holt hounds | 10 | 0% | 83% | 100% |
+| A gulon | 10.5 | 83% | 100% | 100% |
+| Two black bristlebacks | 11 | 0% | 0% | 33% |
+| A moose | 12 | 0% | 50% | 100% |
+| Two gloam hounds | 13.5 | 0% | 0% | 0% |
+
+**To look at them on a Mac, solo, unharmed:** **Shift+W** takes you to a clearing northeast of Fort Rostock, late in the evening. The wolves that live there keep out of sight for as long as it lasts, and nothing can hurt you. Light your torch with **F**. Five of them come and keep to the edge of your light. You can't hurt them either. Each further **Shift+W** asks for something else: fold up, strike, fall apart, and at last it takes you to a real lot of stones, where nothing is held back.
+
 ## Danger, since 0.77
 
 The creator, on 25 December: *"There's still large swaths of land with no danger. Creatures need to be more random and widespread in their environments."* 9,768 creatures live in 3,640 dens, where 5,172 lived in 1,732.

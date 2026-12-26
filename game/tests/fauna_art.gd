@@ -11,9 +11,9 @@ const Encounter = preload("res://encounter.gd")
 const KINDS := [["rodent",""],["weaver",""],["hopper",""],["crab",""],["stoat",""],["strider",""],["hound",""],["mossback",""],
 	["deer","doe"],["deer","stag"],["moose",""],["boar",""],["bear",""],["wolf",""],["fox",""],["marmot",""],["seal",""],
 	["heron",""],["piper",""],["grouse",""],["toad",""],["ant","scout"],["ant","warrior"],["wisp",""],["gull",""],
-	["lynx",""],["gulon",""],["newt",""],["beetle",""]]
+	["lynx",""],["gulon",""],["newt",""],["beetle",""],["grafted",""]]
 const MOST := 3000
-const LEGS := {"weaver":8,"crab":8,"ant":6,"beetle":6,"seal":0,"wisp":0,"strider":2,"heron":2,"piper":2,"grouse":2,"gull":2}
+const LEGS := {"weaver":8,"crab":8,"ant":6,"beetle":6,"grafted":6,"seal":0,"wisp":0,"strider":2,"heron":2,"piper":2,"grouse":2,"gull":2}
 
 class Slope:
 	func at(x: float,n: float,y:=0.0) -> Vector3:
@@ -104,7 +104,7 @@ func run():
 		if k[0]=="wisp":
 			check(b.glow and b.glow.multimesh.instance_count<=16 and not b.skeleton,"a wisp is light and nothing else")
 		else:
-			var skins := b.find_children("*","MeshInstance3D",true,false).filter(func(m): return m!=b.shade)
+			var skins := b.find_children("*","MeshInstance3D",true,false).filter(func(m): return m!=b.shade and not (b.puppet and m==b.puppet.thread))
 			check(skins.size()==1 and skins[0].mesh.get_surface_count()==1,label+" is one mesh with one surface")
 			check(b.skeleton!=null and b.skeleton.get_bone_count()>=10,label+" has bones")
 			check(b.rig.limbs.size()==LEGS.get(k[0],4),label+" has %d legs" % b.rig.limbs.size())
@@ -137,6 +137,15 @@ func run():
 			s.dead_time = f/60.0
 			b.show_state(s,land,1/60.0)
 			check(sound(b),label+" falls") if not sound(b) else null
+		if b.look.has("linger"):
+			# Its pieces lie about for a while.
+			check(b.visible and b.look.linger==b.puppet.LINGER,label+" lies there in pieces")
+			for t in [2.0,5.0,b.look.linger-.1]:
+				s.dead_time = t
+				b.show_state(s,land,1/60.0)
+				check(sound(b),label+" lies still")
+			s.dead_time = b.look.linger+.01
+			b.show_state(s,land,1/60.0)
 		check(not b.visible,label+" is gone once it has fallen")
 		b.free()
 	still_feet()
@@ -193,7 +202,7 @@ func handed_on(land):
 			s.definition = kind(k[0],k[1])
 			b.build(s.definition)
 			check(advance(b,s,land,2),k[0]+" on a used node")
-			check(b.get_child_count()<=children+1,"%s leaves %d children" % [k[0],b.get_child_count()])
+			check(b.get_child_count()<=children+(2 if k[0]=="grafted" else 1),"%s leaves %d children" % [k[0],b.get_child_count()])
 			check(b.find_children("*","Skeleton3D",true,false).size()==(0 if k[0]=="wisp" else 1),k[0]+" is the only animal there")
 	# The same animal again keeps its body.
 	s.definition = kind("wolf","")

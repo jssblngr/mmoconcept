@@ -26,6 +26,8 @@ const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Dragged = preload("res://dragged.gd")
+const Furrows = preload("res://furrows.gd")
 const Moonpool = preload("res://moonpool.gd")
 const DT := 1.0/60
 # Where travellers rest: the font marker on the tiles (world/map.gd).
@@ -59,6 +61,7 @@ var habitat
 var people := {}
 var dev := false      # a development server (host.gd): F7 changes bodies
 var drops := {}
+var furrows = Furrows.new()     # where bodies were dragged
 var adrift := {}      # who is a small light just now (wisp.gd): who -> Guest
 var serial := 0
 var tick := 0
@@ -130,6 +133,7 @@ class Guest:
 	var last_health := 1.0
 	var idle_tick := 0
 	var kindled := 0.0     # seconds a lit ember has been held to their dark one
+	var furrowed := false # whether they have been told of any furrow (furrows.gd)
 	var paths := {}       # what they have been told of trails.gd
 	# Whom this traveller mended lately: who -> [tick, Health] (0.48).
 	var mended := {}
@@ -480,6 +484,7 @@ func join(who: String,peer: int,owner:="") -> String:
 	g.pending.clear()
 	g.speaker = ""
 	g.paths.clear()
+	g.furrowed = false
 	g.book.reviewing = ""
 	g.changed = true
 	g.dirty = true
@@ -974,6 +979,8 @@ func advance(s,dt:=DT):
 				continue
 			# Challenge (0.40): a challenger counts as nearer than they are.
 			var seems: float = d-g.challenge
+			if s.wild and Encounter.Shun.is_one(s):
+				seems += Encounter.Shun.seems(g.fight,s,g.at,g.fight.player.facing)
 			if seems<nearest and Encounter.heeds(s,g.at,g.fight.motion.velocity.length()):
 				nearest = seems
 				choice = g.who
@@ -1007,6 +1014,8 @@ func soul(who: String):
 func pass_on(owner):
 	for cry in owner.cries:
 		for g in people.values():
+			if cry[2]==Dragged.DRAGGED and g.fight.player.health<=0:
+				continue         # whoever it is knows already, and a light hears nothing
 			if g.peer and g.fight.motion.storey==0 and Encounter.in_hearing(cry,g.fight.motion.point):
 				g.fight.log_event(cry[2])
 	owner.cries.clear()
@@ -1278,6 +1287,7 @@ func step():
 	# precise distance check in advance and the roster order.
 	habitat.roster.hour = clock.hour
 	habitat.roster.clock += DT
+	look_about(everybody)
 	var awake: Array[Encounter.Creature] = []
 	alarmed.clear()
 	for s in habitat.waken(eyes,heeded.squares):
@@ -1348,6 +1358,7 @@ func step():
 				people[who].dirty = true
 				if people[who].fight.player.health<hp:
 					draw.note(who,s.point)
+	drag(everybody)
 	make()
 	helpers()
 	look_for_wounds(everybody)
@@ -1377,6 +1388,42 @@ func step():
 		turn = (turn+1)%15
 		if g.dirty or turn==0 or g.fights and g.fight.player.cooldown==g.fight.player.interval:
 			checkpoint(g)
+
+# Whoever lies in the dark among the stones may be taken (dragged.gd). A body is moved
+# only here and by the lagoon.
+func drag(everybody: Array):
+	var now: float = habitat.roster.clock
+	var standing := []
+	for g: Guest in everybody:
+		if g.fight.player.health>0:
+			if g.fight.hold:
+				Dragged.over(g.fight)
+		elif g.peer and g.fight.motion.storey==0:
+			if not habitat.roster.sight.night and g.fight.hold==null:
+				continue
+			if standing.is_empty():
+				standing = everybody.filter(func(o): return o.up).map(func(o): return o.fight.motion.point)
+			var m = g.fight.motion
+			var lies: Vector2 = Dragged.advance(g.fight,m.point,standing,DT)
+			if lies!=m.point:
+				m.point = lies
+				g.dirty = true
+				# They have been there now, and their light has to be able to come back to them.
+				g.book.walks.tread(lies)
+				furrows.press(g.who,lies,now)
+			if g.fight.cries:
+				pass_on(g.fight)
+	if furrows.lines and tick%60==0:
+		furrows.tidy(now)
+
+# Whose torch burns where, and who looks which way (shun.gd). Only for those out there.
+func look_about(everybody: Array):
+	var rows := []
+	for g: Guest in everybody:
+		if g.up and g.fight.motion.storey==0:
+			var f = g.fight
+			rows.append([g.at,f.player.facing,g.book.holding(Wardrobe.TORCH)!="",f.care.equipped(g.book),f.motion.rain()])
+	habitat.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),habitat.roster.clock,rows)
 
 # Each traveller fights with the creatures near them, in roster order.
 func pair(everybody: Array,eyes: Array,awake: Array[Encounter.Creature]):
@@ -1884,7 +1931,7 @@ func snapshot(viewer: Guest = null,once: Look = null) -> Array:
 				var s = habitat.actors[i]
 				if s.bedded and (not s.settled or s.unplaced):
 					habitat.settle(s)
-				if s.point.distance_squared_to(place)<=reach:
+				if s.point.distance_squared_to(place)<=reach and (not Encounter.Shun.is_one(s) or Encounter.Shun.shown(s,centre,habitat.roster.sight)):
 					shown.append(i)
 	else:
 		shown = range(habitat.actors.size())

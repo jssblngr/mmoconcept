@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Speed up the big fight".
 
-**Built and tested on Linux, not on `main`,** on the branch `claude/dreamy-planck-d422kb`. Not measured on the creator's Mac yet. Version, protocol, saves and land as in 0.88.1, so nobody has to update together.
+**Built and tested on Linux, not on `main`,** on the branch `claude/dreamy-planck-d422kb`. Not measured on the creator's Mac yet. Joined with 0.89.0. Version, protocol, saves and land as there, so nobody on 0.89.0 has to update together.
 
 - **People and creatures are posed once for every picture,** not sixty times a second. A computer that fell behind used to pose everybody up to eight times before it drew them once, and fell further behind by it. [How](technical-architecture.md#a-step-moves-a-picture-poses)
 - **On the slow test computer 100 people against 100 hounds went from 3 to 13 pictures a second,** and the step that moves everybody from 33 to 4 ms. What it draws is not in that. [Results](playtesting.md#everybody-posed-once-a-picture)

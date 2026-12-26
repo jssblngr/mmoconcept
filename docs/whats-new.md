@@ -4,10 +4,15 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## After 0.88.1 · Smoother big fights · 26 December 2026
+## After 0.89 · Smoother big fights · 26 December 2026
 
 - **Crowds and packs run smoother,** on every kind of computer. The bigger the fight, the more it helps.
 - **It looks as it did.** Nobody has to update together.
+
+## 0.89 · Quiet no more · 26 December 2026
+
+- **The woods by Fort Rostock are less quiet at night.**
+- **Host and players update together.** Travelers are as they were.
 
 ## After 0.88.1 · Quicker on a Mac · 26 December 2026
 

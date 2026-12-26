@@ -717,7 +717,7 @@
 				"A deer looked at me for an hour today. I think I won."
 			],
 			"dawn": [
-				"Mist in the valley. It looks like the lakes got up and went for a walk."
+				"Mist in the valley. It looks like the lakes got up and went for a walk.", "I count the rocks out there, mornings. It’s never the same number."
 			],
 			"day": [
 				"All five lakes, clear as buttons. Don’t ask me to point at Mudpool. I’m being polite."
@@ -748,7 +748,7 @@
 				"Fire’s lit. Sit upwind, unless you’d like to smell like me."
 			],
 			"night": [
-				"Something swam past an hour ago. It was in no hurry, so neither was I."
+				"Something swam past an hour ago. It was in no hurry, so neither was I.", "If your torch gutters, walk. If it goes out, run. If you hear something over you, don’t look up. Nobody’s ever been glad they did."
 			],
 			"hurt": [
 				"Seen worse. It was wearing a tree at the time. Sit by the fire."
@@ -924,7 +924,7 @@
 				"Can’t hear you. Say it again when the blade’s through. No? Must have been private."
 			],
 			"dusk": [
-				"Sweep up. Dust like this only needs one idea from one spark."
+				"Sweep up. Dust like this only needs one idea from one spark.", "I wouldn’t sit on that. ... No, I don’t know. I just wouldn’t."
 			],
 			"night": [
 				"Something’s been scratching at the stacks. It’s welcome to try. That’s good spruce."

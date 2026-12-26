@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+from grafted import grafted
 from clay import Clay, FUR, LEG, FEATHER, SKIN, SHELL, HORN, EYE, SIDES, ease, hexed, mix, noise, turned, unit
 
 
@@ -953,5 +954,5 @@ ALL = {
     "rodent":rodent,"weaver":weaver,"hopper":hopper,"crab":crab,"stoat":stoat,"strider":strider,"hound":hound,"mossback":mossback,
     "boar":boar,"doe":deer,"stag":lambda: deer(True),"moose":moose,"bear":bear,"wolf":wolf,"fox":fox,"marmot":marmot,"seal":seal,
     "heron":heron,"piper":piper,"grouse":grouse,"toad":toad,"scout":ant,"warrior":lambda: ant(True),"gull":gull,
-    "lynx":lynx,"gulon":gulon,"newt":newt,"beetle":beetle,
+    "lynx":lynx,"gulon":gulon,"newt":newt,"beetle":beetle,"grafted":grafted,
 }

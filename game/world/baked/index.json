@@ -18999,6 +18999,19 @@
 		},
 		{
 			"at": [
+				5644.5,
+				3396.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_17a",
+			"tile": [
+				29,
+				17
+			]
+		},
+		{
+			"at": [
 				5803.5,
 				3437.5
 			],
@@ -19024,6 +19037,19 @@
 				17
 			],
 			"variant": "wood_grouse"
+		},
+		{
+			"at": [
+				5788.5,
+				3330.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones30_17a",
+			"tile": [
+				30,
+				17
+			]
 		},
 		{
 			"at": [
@@ -20497,6 +20523,19 @@
 		},
 		{
 			"at": [
+				5560.5,
+				3498.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones28_18a",
+			"tile": [
+				28,
+				18
+			]
+		},
+		{
+			"at": [
 				5744.0,
 				3536.0
 			],
@@ -20564,6 +20603,19 @@
 				18
 			],
 			"variant": "cow_moose: 2, bull_moose: 1"
+		},
+		{
+			"at": [
+				5572.5,
+				3624.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_18a",
+			"tile": [
+				29,
+				18
+			]
 		},
 		{
 			"at": [
@@ -22093,6 +22145,19 @@
 		},
 		{
 			"at": [
+				5638.5,
+				3732.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_19a",
+			"tile": [
+				29,
+				19
+			]
+		},
+		{
+			"at": [
 				5808.5,
 				3697.5
 			],
@@ -22118,6 +22183,19 @@
 				19
 			],
 			"variant": "far_wisp"
+		},
+		{
+			"at": [
+				5794.5,
+				3696.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones30_19a",
+			"tile": [
+				30,
+				19
+			]
 		},
 		{
 			"at": [
@@ -23476,6 +23554,32 @@
 				20
 			],
 			"variant": "meadow_grouse"
+		},
+		{
+			"at": [
+				5584.5,
+				3882.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_20a",
+			"tile": [
+				29,
+				20
+			]
+		},
+		{
+			"at": [
+				5614.5,
+				3996.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "Stones29_20b",
+			"tile": [
+				29,
+				20
+			]
 		},
 		{
 			"at": [
@@ -50974,7 +51078,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "8fb6ab7abb0b70f57698e530725e564c574b36c4b5186db6f551ef265b5dfe5a",
+	"digest": "c380fff530a0193e8e12196cd078a65917b3967cc677d6382dc143c530ea50d2",
 	"extent": [
 		384.0,
 		960.0,

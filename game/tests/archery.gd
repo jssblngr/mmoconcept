@@ -9,6 +9,7 @@ const Encounter = preload("res://encounter.gd")
 const Archery = preload("res://archery.gd")
 const Motion = preload("res://motion.gd")
 const Wild = preload("res://wild.gd")
+const Shun = preload("res://shun.gd")
 const Training = preload("res://training.gd")
 const World = preload("res://world.gd")
 const Services = preload("res://services.gd")
@@ -311,6 +312,13 @@ func answers():
 		s.mood = Wild.CALM
 		s.health = 50              # it lives
 		seen[k.id] = true
+		if k.habit==Shun.HABIT:
+			# Folded up it is a stone, and an arrow skips off it. One that is up and
+			# about doesn't stay to be shot (shun.gd).
+			var stone := [s.mood,s.alert,s.fright]
+			fight.pierce(s,Archery.PROPER)
+			check(stone==[s.mood,s.alert,s.fright],"a stone gives nothing away")
+			s.mood = Shun.GATHER
 		var was := [s.mood,s.alert,s.fright]
 		fight.pierce(s,Archery.PROPER)
 		if was==[s.mood,s.alert,s.fright]:

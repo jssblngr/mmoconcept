@@ -9,6 +9,7 @@ const DT := 1.0/60
 const Companion = preload("res://companion.gd")
 const Beast = preload("res://beast.gd")
 const Guise = preload("res://guise.gd")
+const Pose = preload("res://pose.gd")
 const Fauna = preload("res://tests/fauna_art.gd")
 
 var failures := 0
@@ -53,6 +54,10 @@ const LOOSE := ["Cloak","Cape","Mantle","Hood"]
 # It stands, sets off, runs round in a ring, and stands again.
 func go(s,t: int):
 	s.clock += DT
+	if s.definition.shape=="grafted":
+		# Down a trunk first (grafted.gd).
+		s.pose = Pose.CLIMB if t<300 else Pose.EASY
+		t -= 240
 	if t>=60 and t<240:
 		s.facing = Vector2.from_angle((t-60)*.02)
 		s.point += s.facing*DT*3.6
@@ -61,7 +66,7 @@ func a_(shape: String) -> Dictionary:
 	return {"shape":shape,"id":"","tint":Color.WHITE,"scale":1.0,"habit":"roamer","name":shape}
 
 func creatures():
-	for kind in ["hound","rodent","heron","weaver","seal","wisp"]:
+	for kind in ["hound","rodent","heron","weaver","seal","wisp","grafted"]:
 		var land := Fauna.Slope.new()
 		for many in [1,2,4,8]:
 			var pair := []
@@ -76,18 +81,30 @@ func creatures():
 				pair.append([b,s])
 			var worst := 0.0
 			var turned := 0.0
-			for t in 360:
+			var high := 0.0
+			var climbs: bool = kind=="grafted"
+			for t in 600 if climbs else 360:
 				for one in pair:
 					go(one[1],t)
 				pair[0][0].show_state(pair[0][1],land,DT)
 				pair[1][0].move(pair[1][1],land,DT)
-				check(pair[0][0].position.is_equal_approx(pair[1][0].position),"%s, %d steps to a picture: the same place at %d" % [kind,many,t])
+				check(climbs or pair[0][0].position.is_equal_approx(pair[1][0].position),"%s, %d steps to a picture: the same place at %d" % [kind,many,t])
 				if t%many==many-1:
 					pair[1][0].take_shape(land)
+					check(pair[0][0].position.distance_to(pair[1][0].position)<=(.4 if climbs and many>1 else .0001),"%s, %d steps to a picture: as high up at %d" % [kind,many,t])
+					high = maxf(high,pair[1][0].position.y)
+					if climbs and t in [many-1,311]:
+						# The first picture of it on the trunk counts no steps, so its hands set out
+						# from elsewhere in the stride; setting off on the ground adds a little. Lined
+						# up here, after which they must stay so.
+						check(absf(pair[0][0].stride-pair[1][0].stride)<.5,"%s, %d steps to a picture: less than half a stride behind" % [kind,many])
+						pair[1][0].stride = pair[0][0].stride
+						continue
 					if pair[0][0].skeleton:
 						worst = maxf(worst,apart(pair[0][0].skeleton,pair[1][0].skeleton).x/pair[0][0].size)
 					turned = maxf(turned,absf(angle_difference(pair[0][0].rotation.y,pair[1][0].rotation.y)))
 			print("%-7s %d steps to a picture: joints within %.3f m, turned within %.1f degrees" % [kind,many,worst,rad_to_deg(turned)])
+			check(high>5 if climbs else high<1,"%s: up a trunk, or on the ground: %.1f m" % [kind,high])
 			if many==1:
 				check(worst==0 and turned==0,"%s: a picture for every step is as it was" % kind)
 			check(turned<.12 and worst<.2,"%s, %d steps to a picture: as good as the same" % [kind,many])

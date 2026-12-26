@@ -60,6 +60,7 @@ const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Dragged = preload("res://dragged.gd")
 const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
 const Coach = preload("res://coach.gd")
@@ -84,8 +85,12 @@ var helper_hurt             # their fight, once Shift+F10 has hurt them
 var talk := preload("res://conversation.gd").new()
 var landmarks                    # F9's list; solo play only (landmarks.gd)
 var sights       # archery_view.gd, a bow's line and everybody's arrows
+var furrows = preload("res://furrows.gd").new()     # solo: where a body was dragged
+var furrowed := []       # and what shows of it from here (furrows.gd about)
+var furrow_view          # furrow_view.gd. Not on the server.
 var drift        # wisp_view.gd, whoever gets up as a small light. Not on the server.
 var friend       # friend.gd, solo development only: F10's helper follows such a light
+var wood_show    # grafted_show.gd, solo development only: null unless Shift+W has begun it
 var daze         # daze/daze.gd, solo development only: null unless D has begun it
 var dazing       # daze/ready.gd, which makes that ready: null until D is first pressed
 var blows        # blows.gd, what a blow that lands looks like
@@ -314,6 +319,9 @@ func _ready():
 	blows.coast = self
 	add_child(blows)
 	if not serving:
+		furrow_view = preload("res://furrow_view.gd").new()
+		furrow_view.coast = self
+		add_child(furrow_view)
 		drift = preload("res://wisp_view.gd").new()
 		drift.name = "Drift"
 		drift.coast = self
@@ -903,8 +911,12 @@ func _unhandled_input(event):
 					weather.follow(clock)
 					fight.log_event("Development · %s" % clock.phase(clock.moon).capitalize())
 			KEY_W:
-				# Development, solo only: any season and weather at once.
-				if forecast and not event.is_command_or_control_pressed():
+				# Development, solo only: any season and weather at once. With Shift,
+				# what lives in the Blackspruce, to look at (grafted_show.gd).
+				if event.shift_pressed:
+					if not net and not voyage and not event.is_command_or_control_pressed() and fight.player.health>0:
+						look_at_them()
+				elif forecast and not event.is_command_or_control_pressed():
 					open_forecast()
 			KEY_F9:
 				# Solo only: the landmark list. With Shift, the next named region.
@@ -1194,6 +1206,7 @@ func _physics_process(dt: float):
 	if book.moon.on and Moonlight.burn(book,dt):
 		persist()
 	fight.roster.hour = clock.hour
+	fight.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),fight.roster.clock,[[motion.point,fight.player.facing,book.holding(Wardrobe.TORCH)!="",fight.care.equipped(book),motion.rain()]] if fight.player.health>0 and motion.storey==0 else [])
 	if fight.player.health>0:
 		var spirit: float = fight.player.spirit
 		var hp: float = fight.player.health
@@ -1232,6 +1245,15 @@ func _physics_process(dt: float):
 		make(Vector2.ZERO)
 		var body: Vector2 = drift.own.home if drift.own else motion.point
 		var lies: Vector2 = lagoon.bring(motion,body,dt) if (drift.own.level if drift.own else motion.storey)==0 else body
+		if (drift.own.level if drift.own else motion.storey)==0:
+			lies = Dragged.advance(fight,lies,[],dt)
+			for cry in fight.cries:
+				if cry[2]!=Dragged.DRAGGED:
+					fight.log_event(cry[2])
+			fight.cries.clear()
+			if fight.hold and fight.hold.held:
+				book.walks.tread(lies)
+				furrows.press("",lies,fight.roster.clock)
 		if lies!=body:
 			if drift.own:
 				drift.own.home = lies
@@ -1241,6 +1263,12 @@ func _physics_process(dt: float):
 		if drift.own:
 			drift.drift(heading,following,dt)
 			save_clock += dt
+	if fight.player.health>0 and fight.hold:
+		Dragged.over(fight)
+	if steps%30==0:
+		if furrows.lines:
+			furrows.tidy(fight.roster.clock)
+		furrowed = [] if drift and drift.out() else furrows.about(motion.point,fight.roster.clock,fight.roster.sight)
 	if friend:
 		friend.advance(dt)
 	if daze:
@@ -1501,6 +1529,16 @@ func friend_here():
 		friend.coast = self
 	return friend
 
+func look_at_them():
+	if not wood_show:
+		wood_show = load("res://grafted_show.gd").new()
+		add_child(wood_show)
+	if wood_show.waiting:
+		return
+	if not wood_show.next(self):
+		wood_show.queue_free()
+		wood_show = null
+
 # Development, solo only: D begins about twelve seconds in which the eyes are not to
 # be trusted, and clears them again. Shift+D changes what kind (daze/daze.gd). Loaded
 # here, so that there is nothing of it anywhere before the key.
@@ -1550,11 +1588,12 @@ const SIGHT := 46.0
 func show_creatures(dt: float):
 	if serving or drift and drift.out():
 		return
+	preload("res://grafted.gd").look_round(lamps.slots,motion.point,fight.player.facing)
 	var seen := {}
 	for animal in in_sight():
-		if animal.hidden or stream and stream.hides(animal.point) or motion.point.distance_squared_to(doorway.seen(animal.point) if doorway else animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
+		if animal.hidden or animal.unseen or stream and stream.hides(animal.point) or motion.point.distance_squared_to(doorway.seen(animal.point) if doorway else animal.point)>SIGHT*SIGHT or (motion.storey!=0 and motion.map.building_at(animal.point)!=null):
 			continue
-		if animal.health<=0 and animal.dead_time>=1.0:
+		if animal.health<=0 and animal.dead_time>=preload("res://beast.gd").FORMS.get(animal.definition.shape,{}).get("linger",1.0):
 			continue
 		var model = creatures.get(animal.place)
 		# A new one of its kind may have come back in its place.
@@ -1691,6 +1730,8 @@ func present(travel: Vector2, dt: float):
 	hero.from_water = tending
 	hero.pose(Vector2.ZERO if drift and drift.out() else travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
+	if furrow_view:
+		furrow_view.advance()
 	if drift:
 		drift.advance(dt)
 	sync_view()

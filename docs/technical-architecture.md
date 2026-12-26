@@ -416,6 +416,14 @@ The speeds are scaled so that quick water runs at about 3 m a second. The patter
 - **The picture:** the mist is one quad over the whole view that reads the depth of what was drawn, clears round warm things (up to 24) and closes on unknown ground. Grass, beasts, weather and what floats in the air aren't drawn meanwhile. The thread is one mesh laid out in its vertex shader. Both are made the first time somebody needs them. The tiles about the body stay loaded, so coming home loads nothing.
 - **Solo play** has a friend for it: the helper of F10 follows the light and raises you ([friend.gd](../game/friend.gd)). X falls at will.
 
+## Bodies that are moved
+
+Two things move somebody who has fallen: the lagoon (`lagoon.gd bring`) and, **spoiler**, what lives in the Blackspruce ([dragged.gd](../game/dragged.gd)). Both run on the server in `world.gd` (`walk`, `drag`) and in solo play in `coast.gd`, take where the body lies and give back where it lies next. A light's `home` follows by itself in the next step.
+
+`dragged.gd advance` keeps one `Hold` for each who lies there, on their Encounter. It goes in steps under 3 cm, asks `may` for every one of them, and looks ahead 3.2 m with `constrain`, as a walker would. Nobody's step moves creatures when nobody near is on their feet, so it moves its own, and sends the rest of the pack up the trees (`disperse`).
+
+[furrows.gd](../game/furrows.gd) keeps the lines, at most twelve in the world, unsaved. The server sends each client the parts that show from where it stands, whole, twice a second while there are any (`S_FURROWS`). [furrow_view.gd](../game/furrow_view.gd) lays them on the ground as one strip, one draw call.
+
 ## Wisps that cannot be caught
 
 *Since 0.71.* A creature with `elusive` in [creatures.json](../game/data/creatures.json) is hit as often as `Training.finds` says and no oftener: a curve over the traveller's hand (`landing` in teachers.json) that ends at `elusive`. `miss_chance` answers for a blade. For an arrow the server asks `Encounter.dodges` when the two meet. A miss flies on to where it was going, and the archer's own machine, which only foresees flights, always lets it fly on. The line on the ground doesn't mark such a creature either. Nothing else in the game takes health from a creature, so there is no way round it.
@@ -948,12 +956,12 @@ To see a Mac the old way, add `--rendering-method gl_compatibility` when startin
 
 ## A step moves, a picture poses
 
-**After 0.88.1.** The world takes sixty steps a second, however often it is drawn. A computer that falls behind takes up to eight steps before the next picture. Until now every step also worked out what everybody looks like: legs, cloth, the tail of a hound. In a crowd that was four fifths of a step, for poses nobody ever saw.
+**After 0.89.0.** The world takes sixty steps a second, however often it is drawn. A computer that falls behind takes up to eight steps before the next picture. Until now every step also worked out what everybody looks like: legs, cloth, the tail of a hound. In a crowd that was four fifths of a step, for poses nobody ever saw.
 
 - **The step says where they are.** `move` in [companion.gd](../game/companion.gd) and [beast.gd](../game/beast.gd) sets the place, and adds up the time and the ground gone since the last pose. Godot smooths places between two steps, so those can't wait.
 - **The picture says what they look like there.** `pose_everybody` in [coast.gd](../game/coast.gd) runs before each picture, and `take_shape` works out one pose for all of that time. The drops of a blow ([blows.gd](../game/blows.gd)) wait for it as well.
 - **The pace is as it was.** In a crowd the nearest dozen are posed for every step there was a picture of, the others every second step when they walk and every third when they stand.
-- **What the camera doesn't see is not posed,** creatures too now.
+- **What the camera doesn't see is not posed,** creatures too now. The one that trails a thread always is, because its thread may be in sight when it isn't.
 - **`animate` and `show_state` still do both at once,** for tests and for whoever else shows a figure by hand. So does `present` outside the game's own step.
 
 The traveller themselves, residents, and everybody on the ship are still posed on every step. They are few.

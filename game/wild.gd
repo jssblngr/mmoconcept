@@ -17,7 +17,8 @@ const Ground = preload("res://world/ground.gd")
 # What a creature is about just now. pose is what it looks like; mood is why.
 enum {CALM,LOOK,BOLT,AIR,HIDDEN,CREEP,POUNCE,EAT,WARN,WIND,CHARGE,DAZED,SHADOW,RING,ROUT}
 
-const HABITS := ["herd","flock","wary","prowler","guardian","stalker","lunger","lure"]
+const Shun = preload("res://shun.gd")
+const HABITS := ["herd","flock","wary","prowler","guardian","stalker","lunger","lure","shunner"]
 # Where nothing can reach it: in the air, down its hole or under the water.
 const GONE := ["wary","lure"]
 const CALLING := 30.0        # how far one kind's alarm makes others look up
@@ -28,7 +29,7 @@ static func handles(habit: String) -> bool:
 	return habit in HABITS
 
 static func out_of_reach(s) -> bool:
-	return s.pose==Pose.FLY or (s.pose==Pose.HIDE and s.definition.habit in GONE)
+	return s.unseen or s.pose in [Pose.CLIMB,Pose.MOUNT] or s.pose==Pose.FLY or (s.pose==Pose.HIDE and s.definition.habit in GONE)
 
 # ------------------------------------------------------------ noticing
 
@@ -41,6 +42,8 @@ static func by_night(hour: float) -> bool:
 
 static func heeds(s,p: Vector2,pace: float) -> bool:
 	var k: Dictionary = s.definition
+	if k.habit==Shun.HABIT:
+		return Shun.heeds(s,p,s.sight)
 	var d: float = p.distance_to(s.point)
 	# Once it has noticed you, going quiet does not make it forget.
 	var ear: float = loud(pace) if s.mood==CALM else 1.0
@@ -51,6 +54,8 @@ static func heeds(s,p: Vector2,pace: float) -> bool:
 
 static func keeps(s,p: Vector2) -> bool:
 	var k: Dictionary = s.definition
+	if k.habit==Shun.HABIT:
+		return Shun.keeps(s,p)
 	var far: float = k.get("give_up_distance",k.get("watch_radius",10.0)*1.3)
 	return p.distance_to(s.point)<=far and p.distance_to(s.home)<=k.get("leash",1e9)
 
@@ -164,6 +169,7 @@ static func provoke(e,s):
 	var k: Dictionary = s.definition
 	var from: Vector2 = e.motion.point
 	match k.habit:
+		Shun.HABIT: Shun.shot(e,s)
 		"herd": startle(e,s,from)
 		"flock": flush(e,s,from)
 		"wary": bolt(e,s,from)
@@ -186,6 +192,9 @@ static func provoke(e,s):
 # ------------------------------------------------------------ the day
 
 static func advance(e,s,dt: float):
+	if s.definition.habit==Shun.HABIT:
+		Shun.advance(e,s,dt)
+		return
 	s.since += dt
 	var k: Dictionary = s.definition
 	if not s.settled_shore and (k.habit=="lure" or k.get("shore",0.0)>0):

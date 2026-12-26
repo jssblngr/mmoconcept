@@ -179,6 +179,17 @@ const FORMS := {
 	"beetle":{"kin":"bug","model":"beetle","shadow":[1.6,.55],"belly":.52,"poses":{
 		Pose.WARN:{PITCH:16,JAW:.8,REAR:.8,STIFF:1},
 		Pose.CHARGE:{PITCH:-9,SINK:.15}}},
+	# Its body is moved by grafted.gd. SINK folds it up into a stone, SPLAY keeps
+	# it low, REAR raises the long arm, NECK lifts the hanging head to look.
+	"grafted":{"kin":"grafted","model":"grafted","shadow":[1.15,.55],"span":1.9,"reach":2.3,"lean":.8,"linger":9.0,"poses":{
+		Pose.WATCH:{NECK:38,STIFF:1},
+		Pose.WARN:{REAR:1,NECK:52,STIFF:1},
+		Pose.CHARGE:{SPLAY:.35,PITCH:-5,NECK:24},
+		Pose.DAZED:{SWAY:1,SPLAY:.4,NECK:-10},
+		Pose.REST:{SINK:1,STIFF:1},Pose.HIDE:{SINK:1,STIFF:1},
+		Pose.STALK:{SPLAY:1,NECK:16},
+		Pose.CALL:{PITCH:10,NECK:60,STIFF:1},
+		Pose.FEED:{SPLAY:.7,NECK:-6}}},
 	"wisp":{"kin":"wisp","model":"","shadow":[.9,.12],"poses":{}},
 }
 const FALLBACK := "weaver"
@@ -246,6 +257,8 @@ var asked := {}
 var pose_ := -1
 
 var last := Vector2.ZERO
+var stood := Vector3.INF     # the ground under it, last time,
+var raised := Vector3.ZERO   # and how far above that it was drawn: afloat, or up a trunk
 var stride := 0.0        # how many strides it has walked
 var speed := 0.0
 var moving := 0.0
@@ -280,6 +293,9 @@ var caste: Array = []
 var restless := false
 var egg := false
 var shell: MeshInstance3D
+var toward := Vector3.ZERO  # which way the flame is that it catches (grafted.gd)
+var puppet                  # what moves a body no family fits (grafted.gd)
+var swinging := 0.0          # seconds of its strike still to come
 var shell_skin: ShaderMaterial
 
 static func model_for(definition: Dictionary) -> String:
@@ -369,6 +385,9 @@ func build(definition: Dictionary):
 		shade.mesh.size = Vector2.ONE*look.shadow[0]
 		shade.material_override = preload("res://daylight.gd").shade_of(look.shadow[1])
 	var wanted := model_for(definition)
+	if puppet and form!="grafted":
+		puppet.let_go()
+		puppet = null
 	if glow:
 		glow.visible = form=="wisp"
 	if form=="wisp":
@@ -392,10 +411,13 @@ func build(definition: Dictionary):
 		skin.material_override = fur
 		basis_of.resize(rig.parent.size())
 		spot_of.resize(rig.parent.size())
+	if form=="grafted" and not puppet:
+		puppet = preload("res://grafted.gd").new(self)
 	shade.visible = true
 	shade.scale = Vector3.ONE
 	worn = Vector3(-1,-1,-1)
 	dyed = Color(0,0,0,-1)
+	toward = Vector3.ZERO
 	now.resize(CHANNELS)
 	now.fill(0)
 	want.resize(CHANNELS)
@@ -413,9 +435,13 @@ func reset_stride():
 	risen = 0
 	owed = 0
 	moved = false
+	raised = Vector3.ZERO
 	float_ = 0
 	now.fill(0)
 	rotation = Vector3.ZERO
+	if puppet:
+		puppet.reset()
+		puppet.mend()
 
 # What a pose asks of this form: the family's own, then the form's.
 func asks(pose: int) -> Dictionary:
@@ -441,8 +467,11 @@ func move(s,land,dt: float):
 		known = s.definition
 		if form!=known.get("shape","") or model_for(known)!=model or caste!=CASTES.get(known.get("id",""),[]):
 			build(known)
-	visible = s.health>0 or (s.dead_time<.86 and s.flash>0)
+	visible = s.health>0 or (s.dead_time<look.get("linger",.86) and s.flash>0)
 	size = s.definition.scale
+	if puppet and s.get("id"):
+		# No two the same size, and always the same for the same one.
+		size *= .9+.2*fposmod(s.id*.6180339,1.0)
 	if not visible:
 		reset_stride()
 		return
@@ -451,9 +480,10 @@ func move(s,land,dt: float):
 		last = s.point
 		rotation.y = yaw
 		settle(s)
-	var spot: Vector3 = land.at(s.point.x,s.point.y)+Vector3.UP*float_
-	var jumped := position.distance_squared_to(spot)>2.25
-	position = spot
+	var spot: Vector3 = land.at(s.point.x,s.point.y)
+	var jumped := stood.distance_squared_to(spot)>2.25
+	stood = spot
+	position = spot+raised
 	if jumped:
 		last = s.point
 		reset_physics_interpolation()
@@ -465,20 +495,22 @@ func move(s,land,dt: float):
 static func share(rate: float,dt: float) -> float:
 	return 1.0-pow(1.0-rate/60.0,dt*60.0)
 
-const OFF_SCREEN := 5.0  # metres beyond the edge, for its shadow
+const OFF_SCREEN := 10.0 # metres beyond the edge: some fly, and all have a shadow
 
 # view: the camera's frustum. Nothing is worked out for a creature outside it. It has the
-# time it was away behind it when it comes in.
+# time it was away behind it when it comes in. What trails a thread is never left out,
+# for the thread may be in sight when it isn't (grafted.gd).
 func take_shape(land,view:=[]):
 	if not moved:
 		return
-	for plane in view:
+	for plane in view if not puppet else []:
 		if plane.distance_to(position)>OFF_SCREEN*maxf(1,size):
 			return
 	moved = false
 	var s = actor
 	var dt := owed
 	owed = 0
+	position = stood
 	var yaw := -atan2(s.facing.x,s.facing.y)
 	var step: Vector2 = s.point-last
 	last = s.point
@@ -502,6 +534,7 @@ func take_shape(land,view:=[]):
 		cut_down = false
 	elif cut_down:
 		collapse = smoothstep(.14,.60,s.dead_time)
+	swinging = s.lunge
 	lunging = sin(PI*s.lunge/.28)*(1-collapse)
 	if form=="ant":
 		restless = s.restless
@@ -521,14 +554,15 @@ func take_shape(land,view:=[]):
 			else:
 				bug(s,dt)
 		"seal": seal()
+		"grafted": puppet.move(s,land,dt,travel)
 		"wisp": wisp(s,dt)
 	if water>0 or float_>0:
 		# Feet reach the bottom until it is over their hips; then they swim.
 		var deep: float = rig.leg*size*(.95 if look.kin=="bird" else .8) if rig else 9.0
-		var was := float_
 		float_ = lerpf(float_,maxf(0,water-deep),share(5,dt))
-		position.y += float_-was
-	scale = Vector3.ONE*size*(1-.99*smoothstep(.63,.86,s.dead_time if s.health<=0 else 0.0))
+		position.y += float_
+	raised = position-stood
+	scale = Vector3.ONE*size*(1-.99*smoothstep(.63,.86,s.dead_time if s.health<=0 and not look.has("linger") else 0.0))
 	colour(s)
 
 # A blade is on its way round and will be here in a moment.
@@ -607,6 +641,11 @@ func colour(s):
 		fur.set_shader_parameter("mire",Vector3(mire.r,mire.g,mire.b))
 	var shine: float = look.get("shine",0.0)*(1.0 if s.alert else .25)
 	var mood := Vector3(snappedf(struck,.02),snappedf(mud,.02),snappedf(shine,.05))
+	if puppet:
+		mood.z = snappedf(puppet.caught,.01)
+		if puppet.flame.distance_squared_to(toward)>.002:
+			toward = puppet.flame
+			fur.set_shader_parameter("mire",toward)
 	if mood!=worn:
 		worn = mood
 		fur.set_shader_parameter("mood",mood)
@@ -635,14 +674,16 @@ func seat(offset: Vector3,by: Basis):
 	skeleton.set_bone_pose_rotation(0,by.get_rotation_quaternion())
 
 # Bend a leg so its foot stands at a spot, its last bone turned by foot.
-func reach(l: Leg,tip: Vector3,foot: Basis):
+func reach(l: Leg,tip: Vector3,foot: Basis,grown:=1.0):
 	var up: int = l.up
 	var frame := basis_of[up]
 	var hip := spot_of[up]+frame*rig.place[l.a]
-	var ankle := tip-foot*l.foot
+	var ankle := tip-foot*l.foot*grown
 	var line := ankle-hip
-	var one: float = l.one
-	var two: float = l.two
+	var one: float = l.one*grown
+	var two: float = l.two*grown
+	if look.kin=="grafted":
+		skeleton.set_bone_pose_scale(l.a,Vector3.ONE*grown)
 	var far := clampf(line.length(),absf(one-two)*1.06+.001,(one+two)*.998)
 	line = line.normalized() if not line.is_zero_approx() else Vector3.DOWN
 	var bend: Vector3 = frame*l.bend
