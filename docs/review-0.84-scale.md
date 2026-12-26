@@ -17,7 +17,7 @@ Requested by the creator on 25 December 2026: player limits, servers, costs, whe
 | 100 to 200 people against a giant or a horde? | **A giant nearly works today. A horde of 300 is five times too slow,** and needs the busiest rules in native code. |
 | What does it cost in the US? | About **$51 a month** to begin, **$260 to $400** for a whole fast server. |
 | Where does the data live? | **Move from files to a SQLite database** before strangers play or anybody can trade. |
-| What first? | **Fix five faults** that don't hurt with 5 players and would stop the world with 1,000 accounts. |
+| What first? | **Five faults,** which don't hurt with 5 players and would have stopped the world with 1,000 accounts. [Fixed in 0.85.0](#what-breaks-first). |
 
 1,000 is far above your own [vision](vision.md) of 20 to 100. It is still a sensible ceiling: large enough for a real success, and reachable without starting again.
 
@@ -166,15 +166,19 @@ Hosting isn't what makes an MMO expensive. Support, moderation and new things to
 
 ## What breaks first
 
-Harmless with a few friends. In order of how soon they bite:
+Harmless with a few friends.
 
-| | Fault | Evidence | Fix |
+**All five are fixed in 0.85.0,** on 26 December, at the creator's word: "Fix faults, then battles". "Before" and "now" were measured with the same script on the same computer. [How they work](technical-architecture.md#a-server-that-is-let-down) · [Checks](playtesting.md#085--faults-and-battles)
+
+| | Fault | Before | Now |
 | --- | --- | --- | --- |
-| 1 | **A backup stops the world.** It runs on the same thread every 6 hours, and checking it gets slower with the square of the number of accounts. | Measured: 0.06 s with 100 accounts, **4 s with 1,000, 102 s with 5,000** | Run it beside the world. With SQLite, 21,000 travellers took 0.07 s |
-| 2 | **While the world stands still for over 20 s, the admin tool takes it for stopped.** It then changes the files directly, and the server closes without saving. | Read: [vault.gd](../game/server/vault.gd) `LOCK_STALE`, [tool.gd](../game/server/tool.gd) | Refresh the lock from a thread of its own |
-| 3 | **Everybody is sent every name whenever anybody arrives, leaves or gets a notice.** | Measured: 14 ms with 200 online, **88 ms with 500, 382 ms with 1,000** | Send only who came or went |
-| 4 | **Getting back in is capped at 120 a minute for the whole server,** quiet reconnects included. After a restart everybody needs their password again. 1,000 people need over 8 minutes, and about 15 hostile addresses can use up the whole allowance. | Read: [host.gd](../game/server/host.gd) `rate_ok`, `tokens` | Keep the tokens on disk. Don't count reconnects as sign-ins |
-| 5 | **A power cut can lose saves the server believes are safe,** because nothing makes the disk finish writing. | Measured: the file calls it uses never ask for it | SQLite can, and still managed 8,000 saves a second here |
+| 1 | **A backup stopped the world** every 6 hours | 4.3 s with 500 accounts, 17 s with 1,000. More would take minutes | The world waits 0.0002 s. The backup itself takes 0.4 s with 1,000 accounts, 1.8 s with 5,000 |
+| 2 | **While the world stood still for over 20 s, the admin tool took it for stopped,** changed the files, and the server closed without saving | It happened when I tried it: 38 s of standing still, and the world was taken | The server keeps its world. The tool says it is busy and does nothing |
+| 3 | **Everybody was sent every name whenever anybody arrived or left** | 16 ms with 200 online, 99 ms with 500, 420 ms with 1,000 | 0.3 ms, 0.9 ms and 2.4 ms |
+| 4 | **Getting back in was capped at 120 a minute for everybody together,** and a restart asked everybody for their password | 1,000 people needed over 8 minutes | Players come back by themselves after a restart, uncapped. 45 at once were all back; 1,000 at once wasn't tried |
+| 5 | **A power cut could lose saves** the server believed were safe | All 60 brand-new travellers were lost at the first cut, twice out of twice | None lost in 8 cuts. The oldest save was 4.7 s old |
+
+**One claim here was too broad.** On a usual Linux disk, travellers who had been saved for a while mostly survived a power cut before as well. New ones didn't, and with less forgiving disk settings nobody did. The cuts were simulated on a virtual disk. A Mac's protection is weaker and wasn't tried, and Windows has none.
 
 **Before strangers come in,** also missing: exchanges that save both travellers in one step (a crash between two saves can lose or double an item), any way to mute or report somebody, recovering a password without asking you, updates that reach players by themselves (client and server must match exactly), and tests that run on every push. Selling through Steam would cover sign-in and updates.
 
@@ -184,12 +188,12 @@ Each step is useful even if the next never happens.
 
 | Step | What | Start it when |
 | --- | --- | --- |
-| **1. The faults** | The table above, and the test suites on every push | Now |
+| **1. The faults** | The table above: done in 0.85.0. Still open: the test suites on every push | Now |
 | **2. A fast core and a waiting line** | Rent one for a month, run `sh tools/throng.sh`, set the limits from what it shows | Before inviting more than about 50 |
 | **3. The ledger** | SQLite behind [vault.gd](../game/server/vault.gd), which was kept as the only way to storage for this. Exchanges in one step. Places saved every few seconds and not four times a second | Before trade or an open sign-up |
 | **4. The crossing experiment** | The hive on a second server. One traveller in and out. Kill either server at any moment | After 3 |
 | **5. Regions** | Pebblewick, the west, Fort Rostock, the hive | When 100 at once is a normal evening |
-| **6. A native module** | A battle test in the repository, then the sums with one right answer, then the creatures | **Before** designing an invasion or a giant for 100. Not needed for ordinary evenings |
+| **6. A native module** | [A battle test](playtesting.md#085--faults-and-battles) in the repository: done in 0.85.0. Then the sums with one right answer, then the creatures | **Before** designing an invasion or a giant for 100. Not needed for ordinary evenings |
 | **7. Wider newcomers' fields** | More starter creatures, back sooner when many hunt | Before any public launch, whatever the server can do |
 
 Step 4 has worked if the pause is under a second and exactly one server ever holds the traveller, with everything they carried. If it can't be made to, stop and look at this review again.

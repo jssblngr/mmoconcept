@@ -1593,6 +1593,15 @@ They are gone from today's files. The Git history still has them.
 - **Where:** "The game is based in the US currently."
 - **How large:** open. "I'm genuinely not sure what the goal is." The creator expects little and would "like to be prepared just in case".
 - **Asked for, not decided:** "100-200 people in one place fighting a big giant monster, or a huge invasion of tons of enemies". [Measured](review-0.84-scale.md#a-giant-or-an-invasion): the giant nearly fits, the invasion needs native code.
+- **First:** "Fix faults, then battles". Both are [built in 0.85.0](project-status.md#085--five-faults-and-a-battle-to-measure--26-december).
+
+**Chosen to try it out in 0.85.0, not said by the creator:**
+
+| Choice | Why |
+| --- | --- |
+| A game goes on trying to come back for three minutes, and Esc ends it | A restart takes well under a minute, an update a little more |
+| Up to about five seconds of play may be lost to a power cut on Linux | Asking the disk after every save would wear it and slow the thread that saves. A database can do better, and comes before trade |
+| Whoever comes back without a password isn't counted against the cap | There is nothing to check, and after a restart that is everybody |
 
 | Way | What a player notices | What it costs | How far it goes |
 | --- | --- | --- | --- |

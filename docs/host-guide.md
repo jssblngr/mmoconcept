@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.84.1. The server uses protocol 75 and should report tile check `59afa3c37ae7`. Existing saves still work and are kept as archive 27 from then on, so **back up world-data first**: 0.83 and earlier cannot read a traveler saved by 0.84. Keep your world-data folder when updating.
+Update players and host together to 0.85.0. The server uses protocol 76 and should report tile check `59afa3c37ae7`. Existing saves still work and are kept as archive 27 from then on, so **back up world-data first**: 0.83 and earlier cannot read a traveler saved by 0.84. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -253,7 +253,11 @@ On Windows use Admin.bat. On a Mac use Server Admin.command. In a server window,
 | Stop safely | `systemctl stop clearing` | type `stop` in its window, or Stop Server.bat | type `stop`, or press Ctrl+C in its window |
 | Logs | `journalctl -u clearing -f` | its window | its window |
 
-Stopping safely saves every traveler and writes a backup. If the computer loses power instead, the server will have saved within the last quarter second of play or a little more.
+Stopping safely saves every traveler and writes a backup. If the server crashes instead, it will have saved within the last quarter second of play or a little more.
+
+If the computer loses power, a Linux server loses about the last five seconds, and in our tests it never lost a traveler. It asks the disk every few seconds to finish writing. On a Mac it asks too, but a Mac may say yes too early. On Windows it can't ask, and the server says so when it starts: there a power cut can cost the last half minute, and in the worst case a traveler has to come from a backup.
+
+**Players come back by themselves.** When the server stops, their game waits for three minutes. If it is up again by then, they are back where they stood without a password. After a crash it takes about half a minute before the server can start again.
 
 ## 7. Backups
 
@@ -264,6 +268,8 @@ The server backs up world-data by itself:
 - every 6 hours
 
 It keeps the newest 30. Each backup is a ZIP in `world-data/backups/`. It checks that each new backup reads back whole before it deletes any old one.
+
+Backups are made while the world goes on, and nobody notices one. Each holds the world as it was at one moment. The one made at a start comes before anybody can join: it takes a third of a second with 1,000 accounts and two seconds with 5,000.
 
 A backup on the same machine does not protect you if that machine is lost. Copy the backups to your Mac at least weekly. From a Mac Terminal:
 
@@ -322,6 +328,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.85.0 build uses protocol 76, so the server and every player must update together. Saves are as in 0.84. The server writes one new file in world-data, `sessions.json`: who may come back in without a password, for twelve hours. It holds no passwords and nothing anybody could sign in with, and it isn't in backups. Deleting it while the server is stopped makes everybody sign in again. Nothing needs setting up.
 
 The 0.84.1 build uses protocol 75, so the server and every player must update together. Saves are as in 0.84.0. Fish sell for less, and nothing needs setting up.
 
@@ -540,5 +548,7 @@ Not covered yet:
 | Development mode only listens on this computer | `dev` is for testing only. Start without it. |
 | Unreadable account file … | Restore the newest backup (section 8). |
 | BACKUP FAILED | The disk is probably full. Free space. Older backups were kept. |
+| The server is running but too busy to answer | Nothing was done. Try the command again in a moment. If it says so every time, look at the log: the world may have stopped. |
+| This computer can’t be asked to finish writing to the disk | Expected on Windows. See [the power going out](#6-everyday-commands). |
 | Friends cannot connect | Check that the server is running (`systemctl status clearing`). Check the firewall rule for UDP 32732 and the address in their download. Above 100 `max_players` there are [more ports](#more-than-100-people). |
 | A friend sees "identity has changed" | Did you rebuild world-data without its identity folder? Restore identity/ from a backup, or send new downloads. |

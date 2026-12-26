@@ -6,6 +6,8 @@ extends RefCounted
 
 const Vault = preload("res://server/vault.gd")
 const Protocol = preload("res://protocol.gd")
+# Not an answer: there will be one when it is done (host.gd answer).
+const WHEN_DONE := "(when it is done)"
 const HELP := """Commands
   status                       Who is online and server details
   invite [uses] [days] [note]  Make an invitation code (default 1 use, 7 days)
@@ -125,8 +127,8 @@ static func run(host,vault,line: String) -> String:
 			if not account:
 				return "No such account."
 			account.disabled = verb=="disable"
-			if host and account.disabled:
-				host.revoke_tokens(account.name)
+			if account.disabled:
+				vault.revoke_tokens(account.name)
 			vault.save_account(account)
 			if live and account.disabled:
 				for s in host.sessions.values():
@@ -191,8 +193,7 @@ static func run(host,vault,line: String) -> String:
 			return host.world.draw.practice(rest[0].capitalize() if rest else host.world.people.keys()[0])
 		"backup":
 			if live:
-				var name: String = host.backup("manual")
-				return "Backup written: "+vault.path(name) if name else "Backup failed."
+				return host.ask_backup()
 			var name: String = vault.backup("manual")
 			return "Backup written: "+vault.path(name) if name else "Backup failed."
 		"legacy":
@@ -211,8 +212,6 @@ static func run(host,vault,line: String) -> String:
 				return "import FILE ACCOUNT [Name]"
 			var source: String = rest[0]
 			var result: String = vault.import_character(source,rest[1],rest[2].capitalize() if rest.size()>2 else "")
-			if live and result.begins_with("Imported"):
-				host.roster_dirty = true
 			return result
 		"restore":
 			if live:

@@ -377,6 +377,6 @@ If something goes wrong
 | You signed in from another place | Your account was opened in another window or computer. Only one is allowed at a time. |
 | This server’s identity has changed | Stop and tell your host. If they moved the server, they will send a new download. Otherwise it may not be their server. |
 
-If your connection drops, the game tries to reconnect by itself for a short while. Your traveler stays where you left them.
+If your connection drops, or your host restarts the server, the game goes on trying for three minutes and brings you back by itself. There is nothing to type. Your traveler stays where you left them. If you don’t want to wait, press **Esc** to go back to the sign-in screen.
 
 Your host can see your account name, your traveler and the internet address you connect from. Your host cannot see your password.

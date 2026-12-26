@@ -199,6 +199,60 @@ func valid(d,items,subjects) -> bool:
 # Who writes travellers down in the background, on a server (server/scribe.gd).
 # Whatever waits there for a file is written before anybody here touches it.
 static var scribe
+# A backup being made just now (server/bundle.gd). It keeps what is about to be
+# written over.
+static var bundle
+
+# What a server has written since the disk last said that it has everything
+# (server/disk.gd): file -> which write that was. After a power cut such a file may
+# be blank. So it never takes the place of the copy before it, and that one always
+# reads. Travellers are saved several times a second, and before this both
+# copies were always as new as that.
+static var minding := false
+static var hurry := false    # something has been written that has no copy before it at all
+static var _unsure := {}
+static var _writes := 0
+static var _unsure_lock := Mutex.new()
+
+# How many writes there have been, for sure().
+static func written_so_far() -> int:
+	_unsure_lock.lock()
+	var out := _writes
+	_unsure_lock.unlock()
+	return out
+
+# The disk has everything up to that write.
+static func sure(up_to: int):
+	_unsure_lock.lock()
+	for base in _unsure.keys():
+		if _unsure[base]<=up_to:
+			_unsure.erase(base)
+	hurry = false
+	_unsure_lock.unlock()
+
+static func anything_unsure() -> bool:
+	_unsure_lock.lock()
+	var out := not _unsure.is_empty()
+	_unsure_lock.unlock()
+	return out
+
+# base.new becomes base. What was there becomes the copy to fall back on, if it was
+# good and the disk is known to have it.
+static func take_place(base: String,good: bool) -> bool:
+	_unsure_lock.lock()
+	var blank: bool = _unsure.has(base)
+	_unsure_lock.unlock()
+	if good and not blank and DirAccess.rename_absolute(base,base+".bak")!=OK:
+		return false
+	if DirAccess.rename_absolute(base+".new",base)!=OK:
+		return false
+	if minding:
+		_unsure_lock.lock()
+		_writes += 1
+		_unsure[base] = _writes
+		hurry = hurry or not good
+		_unsure_lock.unlock()
+	return true
 
 func read(path,items,subjects):
 	if scribe:
@@ -219,16 +273,21 @@ func read(path,items,subjects):
 			if suffix==".new":
 				# Keep the recovered record intact if the next save also fails.
 				var base := ProjectSettings.globalize_path(path)
+				if bundle:
+					bundle.keep(base)
 				primary_ok = DirAccess.rename_absolute(base+".new",base)==OK
 			else:
 				primary_ok = suffix==""
 			return d
 	return {} if missing else null
 
-# Write text to base.new and confirm the whole of it reached the disk. A full
+# Write words to base.new and confirm the whole of it reached the disk. A full
 # disk can leave an empty file while every FileAccess call reports success.
-static func put_checked(base: String,text: String) -> bool:
-	var bytes := text.to_utf8_buffer()
+static func put_checked(base: String,words: String) -> bool:
+	var backup = bundle
+	if backup:
+		backup.keep(base)
+	var bytes := words.to_utf8_buffer()
 	var temp := FileAccess.open(base+".new",FileAccess.WRITE)
 	if not temp:
 		return false
@@ -250,12 +309,13 @@ func write(path,data) -> bool:
 		scribe.settle(path)
 	return put(path,data)
 
+static func text(data) -> String:
+	return JSON.stringify(data,"",true,true)
+
 # On whichever thread. Nobody else may be at this file (scribe.gd sees to it).
 func put(path,data) -> bool:
 	var base := ProjectSettings.globalize_path(path)
-	if not put_checked(base,JSON.stringify(data,"",true,true)):
+	if not put_checked(base,text(data)):
 		return false
-	if primary_ok and DirAccess.rename_absolute(base,base+".bak")!=OK:
-		return false
-	primary_ok = DirAccess.rename_absolute(base+".new",base)==OK
+	primary_ok = take_place(base,primary_ok)
 	return primary_ok

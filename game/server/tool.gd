@@ -55,15 +55,27 @@ func execute(vault,line: String) -> String:
 		out.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(vault.path("admin/inbox/"+id+".tmp")),ProjectSettings.globalize_path(vault.path("admin/inbox/"+id+".cmd")))
 		var reply_path: String = vault.path("admin/outbox/"+id+".out")
-		for i in 200:
+		var command: String = ProjectSettings.globalize_path(vault.path("admin/inbox/"+id+".cmd"))
+		var taken := false
+		var waited := 0
+		while waited<200 or taken and vault.holder():
 			await get_tree().create_timer(.05).timeout
+			waited += 1
 			if FileAccess.file_exists(reply_path):
 				var text := FileAccess.get_file_as_string(reply_path)
 				DirAccess.remove_absolute(ProjectSettings.globalize_path(reply_path))
 				return text
-		return "The server did not answer. Is it still running?"
+			taken = not FileAccess.file_exists(command)
+			# A server that is only busy still gets to it. Nobody waits for that
+			# here, and it had better not happen when nobody expects it any more.
+			if waited>=200 and not taken:
+				if DirAccess.remove_absolute(command)==OK:
+					return "The server is running but too busy to answer. Nothing was done. Try again in a moment."
+				taken = true
+		return "The server has stopped without an answer."
 	if not vault.acquire():
 		return "Another process holds the world data."
+	vault.hold()
 	var problem: String = vault.load_all()
 	var settings = Settings.new()
 	if not problem:

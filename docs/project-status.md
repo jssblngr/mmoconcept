@@ -1,6 +1,22 @@
-# Thrice Owed · POC 0.84.1
+# Thrice Owed · POC 0.85.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.85 · Five faults, and a battle to measure · 26 December
+
+**Creator direction.** Of the [back-end review](review-0.84-scale.md): "Fix faults, then battles".
+
+**On the branch `claude/dreamy-planck-d422kb`, not on `main`.** Built and tested on Linux, not tried on a Mac or on Windows. Version `0.85.0`, protocol 76, saves as in 0.84, the land as it was. Nothing about play has changed.
+
+- **The five faults are fixed:** backups that stopped the world, a lock that ran out, every name sent to everybody, signing in again after a restart, and saves lost to a power cut. [Before and now](review-0.84-scale.md#what-breaks-first) · [How](technical-architecture.md#a-server-that-is-let-down)
+- **`sh tools/battle.sh` fights five big battles,** the same ones every time, and says what each costs the server. 200 people against 300 hounds run at a sixth of full speed on the test computer. [Results](playtesting.md#085--faults-and-battles)
+- **Next, if big battles are wanted:** the native code the review describes. The battle test says whether it helped, and whether the fight stayed the same.
+
+**Mac route, ten minutes.**
+1. In Terminal, in the project folder: `sh tools/battle.sh`. It takes about two minutes and needs nobody at the keyboard. Send me its five lines: they are the first numbers from a fast computer.
+2. Double-click **Host Kettlewick.command**, then **Join Kettlewick.command**. The address is `127.0.0.1`, and typing `invite` in the server's window gives you a code. Go into the world.
+3. Type `stop` in the server's window. Once it has closed, open **Host Kettlewick.command** again within three minutes.
+4. *To judge:* do you come back by yourself, where you stood? Is it clear meanwhile what is going on?
 
 ## 0.84 · Fishing skill, and a better rod · 25 December
 

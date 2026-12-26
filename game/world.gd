@@ -1222,7 +1222,7 @@ func step():
 			if people.has(who):
 				unsaved(people[who])
 			else:
-				push_error("Unable to save %s, who has left." % who)
+				push_error("Unable to save %s." % who)
 	making.settle(tick)
 	if tick%30==0:
 		sync_chunks()

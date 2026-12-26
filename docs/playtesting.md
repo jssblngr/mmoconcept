@@ -2870,3 +2870,71 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures in the seven core suites, content, wire, satchel, training, needs, named, weapons, chest, folk, atlas, accounts, sharing, chunking, night, halfway, `select -- client`, fishing with `measure`, and some thirty others that touch shops, talk or saves. `life.sh`, `fishing.sh`, `shared.sh` and `online.sh` passed. `hands` missed its speed limit once (307 of 300 microseconds) with other tests beside it, and passed the next time. `expedition` fails here and on an untouched 0.83.0 alike, as it has for a while.
 
 **Expectations changed on purpose.** Protocol 75, and the count in `atlas`.
+
+## 0.85 · Faults and battles
+
+**Change.** The five faults of the [back-end review](review-0.84-scale.md#what-breaks-first), and a battle that can be fought again and again. [How it works](technical-architecture.md#a-server-that-is-let-down). Play itself is as it was.
+
+### New tests
+
+| Run | What it does | Time |
+| --- | --- | ---: |
+| `tests/steady.gd` | A backup of one moment beside a busy world, damaged ZIPs, the lock while the world stands still and when somebody takes it, coming back after a restart, a save without the disk's word, asking the disk. `-- many=1000` times a backup of that many accounts | 15 s |
+| `sh tools/returning.sh` | The real client through a stop and a start, then through a `kill -9` and a start, then Esc | 1 min |
+| `sh tools/battle.sh` | Five battles, below. Not pass or fail | 1½ min here |
+
+`steady` writes to `user://`, so give it a place of its own: `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/steady.gd` from `game/`. `online.sh` now also brings 45 people back at once after a restart and makes a backup while they play.
+
+### Measured, before and now
+
+Linux, Godot 4.7.2 (editor build), 26 December 2026, a cloud computer with four 2.1 GHz Xeon cores. The same script on 0.84.1 and on 0.85.0.
+
+| Accounts | A backup before, the world standing still | Now, beside the world |
+| ---: | ---: | ---: |
+| 250 | 1.13 s | 0.09 s |
+| 500 | 4.31 s | 0.19 s |
+| 1,000 | 16.6 s | 0.36 s |
+| 5,000 | not measured | 1.8 s |
+
+The world itself waits 0.17 ms. While a backup runs, handing over saves takes 1.4 ms a step where it is 1.0.
+
+| Online | One arrival told to everybody, before | Now |
+| ---: | ---: | ---: |
+| 100 | 4.6 ms | 0.16 ms |
+| 200 | 16.3 ms | 0.33 ms |
+| 500 | 98.6 ms | 0.94 ms |
+| 1,000 | 420 ms and 15.8 MB | 2.4 ms and 40 kB |
+
+- **A world that stood still for 38 s,** and an invitation asked for from another window meanwhile: 0.84.1 lost its lock and would have closed without saving. 0.85.0 keeps it, and the admin tool says that nothing was done.
+- **After a restart** a real client was back 13 s after the server went, and 25 s after it was killed. Nothing was typed.
+- **Power cuts,** simulated by copying a virtual ext4 disk in mid-play, 60 travellers: 0.84.1 lost all 60 at the first cut while they were new, twice out of twice, and none at the later ones. With a disk that is slower to write down (`noauto_da_alloc,commit=15`) it lost all 60 at each of four cuts. 0.85.0 lost none in eight cuts, four of each kind, and its oldest save was 4.7 s old.
+
+### The five battles
+
+`sh tools/battle.sh` puts bots round one elder mossback, or among hounds, on open ground at Holt East, in the server's own code and without a network. Nobody drops out: whoever is nearly down gets strength, and a fallen hound is replaced. So it says what a battle costs, and nothing about who would win. A step may take 16.7 ms.
+
+| Battle | A step, on the cloud core | Of full speed | Fighting at any moment | Sent to each | Digest |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 100 people, one elder mossback | 8 ms | 100% | 14 | 15 kB/s | `0bb3b677` |
+| 200 people, one elder mossback | 17 ms | 95% | 14 | 23 kB/s | `ed2101b5` |
+| 100 people, 100 hounds | 25 to 28 ms | 57% | 44 | 52 kB/s | `18ad9fe9` |
+| 100 people, 300 hounds | 68 to 71 ms | 23% | 39 | 67 kB/s | `9e19d341` |
+| 200 people, 300 hounds | 91 to 93 ms | 18% | 53 | 71 kB/s | `5b1f2741` |
+
+Two runs each. "Of full speed" is on the computer as it was at that moment, a little slower than the usual cloud core. The last battle took 85 to 87 ms for the [review](review-0.84-scale.md#a-giant-or-an-invasion) with an earlier form of this test.
+
+- **On another computer** each line also says what the 2.1 GHz cloud core would have taken, so that lines from a Mac can be compared with this table.
+- **The last word of a line is a digest** of where everybody stood in the end and how they were. Two runs give the same one. A change that only makes the server faster must leave it as it was. If the rules change on purpose, it changes too.
+- **One of your own:** `sh tools/battle.sh many=150 foes=80 creature=wolf`. **Where the time goes:** `sh tools/battle.sh where many=100 foes=300`.
+
+**With 100 people and 300 hounds** 32 of 74 ms are `move_creature` in [encounter.gd](../game/encounter.gd), which keeps the hounds out of each other, and 6 are `contact`, their bites. That is where native code would begin.
+
+**Play is as it was.** The first and the third battle on 0.84.1 end on the same digests as here.
+
+### Checks
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** On 0.84.1 before and on 0.85.0 after, 0 failures: the seven core suites, accounts, sharing, `select -- client`, `chat -- client` and respawn, and `life.sh`, `shared.sh` and `online.sh`. Also 0 failures after: scribe, steady and `returning.sh`.
+
+**Expectations changed on purpose.** Protocol 76 with two new messages, `S_CAME` and `S_SHARES`. A server that closes is no longer the end of a visit: the game waits for it. `online.sh` expects both.
+
+**Not tried:** a Mac, Windows, an exported server, a real power cut, and a real crowd all coming back at once.

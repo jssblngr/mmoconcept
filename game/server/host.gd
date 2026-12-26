@@ -20,8 +20,9 @@ const Muse = preload("res://muse.gd")
 const Scribe = preload("res://server/scribe.gd")
 const Archive = preload("res://archive.gd")
 const Doors = preload("res://server/doors.gd")
+const Disk = preload("res://server/disk.gd")
+const Bundle = preload("res://server/bundle.gd")
 const DEV_PASSWORD := "kettlewick-dev"
-const TOKEN_HOURS := 12
 const GATE_MINUTES := 15
 const MOST_JOBS := 6            # passwords being checked at once, on a computer with cores to spare
 const MAX_QUEUE := 64
@@ -29,7 +30,8 @@ const PATIENCE := 20000         # ms anybody may have to wait for their turn: th
 const MAX_GATE_MESSAGES := 6    # hello plus a few sign-in attempts per connection
 const FRIEND_GAP := 30          # ticks between changes to a friends list, each of which is saved
 const RETURN_TICKS := 3600      # back within a minute: friends are not told again
-const MAX_AUTH_PER_MINUTE := 120 # across every address, protects the hashing workers
+const MAX_AUTH_PER_MINUTE := 120 # passwords across every address, or as many as this computer can check if that is more
+const ROSTER_EVERY := 30         # ticks between one word of who has come and gone and the next
 
 class Session:
 	var peer := 0
@@ -40,6 +42,7 @@ class Session:
 	var gate_tick := 0
 	var command_budget := 20.0
 	var strikes := 0
+	var shared := []                 # whom they share with and who with them, as they were last told
 	var sky := PackedByteArray()     # the last S_SKY they were sent
 	var befriended := -FRIEND_GAP
 	# Their traveller who has not landed yet (world.gd passenger), and when the
@@ -60,7 +63,6 @@ var gates := {}        # peer -> {"ip","hello","busy","account","since"}
 var refused := {}   # peer -> address, until it has read why and gone
 var sessions := {}     # peer -> Session in the world or choosing a character
 var by_character := {} # character -> peer
-var tokens := {}       # sha256(token) -> {"account": name, "expires": unix}
 var jobs := []         # [{"peer","kind","task","result",...}]
 var queue := []
 var failures := {}     # account -> {"count", "until"}
@@ -70,7 +72,11 @@ var drops := {}        # peer -> tick to disconnect
 var doors := Doors.new()   # everybody's connections
 var closing := -1
 var close_reason := ""
-var roster_dirty := false
+var came := {}         # who has come into the world and
+var went := {}         # who has left it since everybody was last told
+var packing            # the backup being made just now (server/bundle.gd),
+var packer: Thread     # on this thread,
+var awaiting := []     # and who wants to hear that it is done: a reply's file, or "" for the console
 var departed := {}     # character -> tick they last left the world
 var last_backup := 0
 var console := Thread.new()
@@ -117,6 +123,11 @@ func start(args):
 		return fail(problem)
 	if not vault.acquire():
 		return fail("Another server (process %d) is using %s. Stop it first." % [vault.holder(),ProjectSettings.globalize_path(root)])
+	vault.hold()
+	# What was asked of a server that is no more is not asked of this one.
+	for box in ["admin/inbox/","admin/outbox/"]:
+		for file in DirAccess.get_files_at(vault.path(box)):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(vault.path(box+file)))
 	problem = settings.load_from(vault.path("server.cfg"),overrides)
 	if not problem:
 		problem = vault.load_all()
@@ -144,7 +155,10 @@ func start(args):
 	world.dev = dev
 	world.scribe = Scribe.new()
 	Archive.scribe = world.scribe
-	world.scribe.start()
+	var disk := Disk.new()
+	world.scribe.start(disk if disk.start(vault.root) else null)
+	if not world.scribe.disk:
+		log_line("This computer can’t be asked to finish writing to the disk. A power cut may cost the last half minute of play.")
 	world.clock.start(args)
 	# weather=, cold= and snow= are for a development server (weather.gd).
 	world.weather.start(world.clock,args if dev else [],vault.weather_seed())
@@ -228,7 +242,7 @@ func poll_admin():
 	console_lock.unlock()
 	for line in lines:
 		if line:
-			print(run_admin(line))
+			answer(run_admin(line),"")
 	if world.tick%30!=0:
 		return
 	for file in DirAccess.get_files_at(vault.path("admin/inbox")):
@@ -237,11 +251,20 @@ func poll_admin():
 		var source: String = vault.path("admin/inbox/"+file)
 		var command := FileAccess.get_file_as_string(source).strip_edges()
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(source))
-		var reply := run_admin(command)
-		var out := FileAccess.open(vault.path("admin/outbox/"+file.get_basename()+".out"),FileAccess.WRITE)
+		answer(run_admin(command),vault.path("admin/outbox/"+file.get_basename()+".out"))
+
+# To the console, or into a file for the admin tool. Whole, or not there yet.
+func answer(text: String,where: String):
+	if text==Admin.WHEN_DONE:
+		awaiting.append(where)
+	elif not where:
+		print(text)
+	else:
+		var out := FileAccess.open(where+".new",FileAccess.WRITE)
 		if out:
-			out.store_string(reply)
+			out.store_string(text)
 			out.close()
+			DirAccess.rename_absolute(ProjectSettings.globalize_path(where+".new"),ProjectSettings.globalize_path(where))
 
 # ---------------------------------------------------------------- gate
 
@@ -294,7 +317,9 @@ func drop(peer: int,ticks: int):
 	var at: int = (world.tick if world else 0)+ticks
 	drops[peer] = mini(drops.get(peer,at),at)
 
-func rate_ok(ip: String) -> bool:
+# Everything counts against the address it comes from. Only what has a password to
+# check counts against everybody together.
+func rate_ok(ip: String,costly:=true) -> bool:
 	if ip in ["127.0.0.1","::1"] and dev:
 		return true
 	var now := Time.get_ticks_msec()
@@ -302,10 +327,11 @@ func rate_ok(ip: String) -> bool:
 	var history: Array = attempts.get(key,[]).filter(func(t): return now-t<60000)
 	attempts[key] = history
 	all_attempts = all_attempts.filter(func(t): return now-t<60000)
-	if history.size()>=settings.values.auth_per_minute or all_attempts.size()>=MAX_AUTH_PER_MINUTE:
+	if history.size()>=settings.values.auth_per_minute or costly and all_attempts.size()>=maxi(MAX_AUTH_PER_MINUTE,int(at_once*60000/takes)):
 		return false
 	history.append(now)
-	all_attempts.append(now)
+	if costly:
+		all_attempts.append(now)
 	return true
 
 # A household may sign in two people at once; more waits its turn.
@@ -353,17 +379,22 @@ func authenticate(peer: int,data: PackedByteArray):
 		return
 	if not gate.hello:
 		return deny(peer,"malformed","Say hello first.")
+	# Whoever was here a moment ago comes straight back in, however many do at once:
+	# after a restart that is everybody. There is no password to check.
+	if msg.op=="resume":
+		var token := str(msg.get("token",""))
+		var known = vault.returning(token)
+		if known:
+			return accept(peer,known,token)
+		if not rate_ok(gate.ip,false):
+			return deny(peer,"slow","Too many attempts from your connection. Wait a minute and try again.")
+		return deny(peer,"expired","Please sign in again.")
 	if job_pending(gate.ip) or not rate_ok(gate.ip):
 		return deny(peer,"slow","Too many attempts from your connection. Wait a minute and try again.")
 	if str(msg.get("password","")).length()>Vault.MAX_PASSWORD:
 		return deny(peer,"credentials","That account name and password don’t match.")
 	var account_name := Vault.canonical(str(msg.get("account","")))
 	match op:
-		"resume":
-			var entry = tokens.get(digest(str(msg.get("token",""))))
-			if not entry or Time.get_unix_time_from_system()>entry.expires or not vault.accounts.has(entry.account):
-				return deny(peer,"expired","Please sign in again.")
-			accept(peer,vault.accounts[entry.account],false)
 		"login":
 			var lock = failures.get(account_name,{})
 			if lock and Time.get_unix_time_from_system()<lock.until:
@@ -398,12 +429,6 @@ func authenticate(peer: int,data: PackedByteArray):
 			queue_job(peer,"recover",{"account":account_name,"password":password})
 		_:
 			deny(peer,"malformed","The server did not understand this client.")
-
-func digest(text: String) -> String:
-	var ctx := HashingContext.new()
-	ctx.start(HashingContext.HASH_SHA256)
-	ctx.update(text.to_utf8_buffer())
-	return ctx.finish().hex_encode()
 
 # ---------------------------------------------------------------- hashing
 
@@ -449,11 +474,6 @@ func pump_jobs():
 		job.result = job.out[0]
 		finish_job(job)
 
-func revoke_tokens(account_name: String):
-	for key in tokens.keys():
-		if tokens[key].account==account_name:
-			tokens.erase(key)
-
 func finish_job(job: Dictionary):
 	var peer: int = job.peer
 	var name: String = job.account
@@ -483,7 +503,7 @@ func finish_job(job: Dictionary):
 			failures.erase(name)
 			if int(account.hash.iterations)<vault.iterations:
 				queue.append({"peer":0,"kind":"upgrade","account":name,"password":job.password,"old_salt":account.hash.salt})
-			accept(peer,account,true)
+			accept(peer,account)
 		"register":
 			if vault.accounts.has(name):
 				return deny(peer,"taken","That account name is taken.")
@@ -496,27 +516,27 @@ func finish_job(job: Dictionary):
 			if settings.values.registration=="invite":
 				vault.spend_invite(job.invite)
 			log_line("New account %s from %s" % [name,gates[peer].ip])
-			accept(peer,account,true)
+			accept(peer,account)
 		"recover":
 			var account = vault.accounts[name]
 			account.hash = {"kdf":Vault.KDF,"iterations":job.iterations,"salt":job.salt,"key":job.result}
 			account.erase("recovery")
 			vault.save_account(account)
 			failures.erase(name)
-			revoke_tokens(name)
+			vault.revoke_tokens(name)
 			log_line("Password reset for %s" % name)
-			accept(peer,account,true)
+			accept(peer,account)
 
-func accept(peer: int,account: Dictionary,fresh: bool):
+# With the token they came back by, or none when they have just given their password.
+func accept(peer: int,account: Dictionary,token:=""):
 	if account.disabled:
 		return deny(peer,"disabled","This account is paused. Contact your host.")
 	for other in sessions.values():
 		if other.account.id==account.id:
 			close(other.peer,"elsewhere","You signed in from another place.")
 			release(other)
-	var token: String = vault.random_hex(32)
-	tokens[digest(token)] = {"account":account.name,"expires":Time.get_unix_time_from_system()+TOKEN_HOURS*3600}
-	if fresh:
+	if not token:
+		token = vault.new_token(account.name)
 		vault.touch_login(account)
 	gates[peer].account = account
 	gates[peer].busy = false
@@ -553,10 +573,11 @@ func release(s: Session):
 		log_line("Depart "+s.who)
 		by_character.erase(s.who)
 		departed[s.who] = world.tick
+		came.erase(s.who)
+		went[s.who] = true
 		if world.people.has(s.who):
 			world.leave(s.who)
 		muse.forget(s.who)
-		roster_dirty = true
 	s.who = ""
 
 # ---------------------------------------------------------------- messages
@@ -658,7 +679,7 @@ func handle(s: Session,msg: Array):
 			s.gate_tick = world.tick
 			send_characters(s)
 		"logout":
-			revoke_tokens(s.account.name)
+			vault.revoke_tokens(s.account.name)
 			close(s.peer,"logout","Signed out.")
 		"act":
 			if g and msg.size()==5 and msg[1] is float:
@@ -677,7 +698,7 @@ func handle(s: Session,msg: Array):
 			else: line = world.sharing.sense(s.who,other)
 			if line:
 				world.tell(s.who,line)
-			roster_dirty = true
+			tell_shares(s)
 		"friend","unfriend":
 			if not g or world.tick-s.befriended<FRIEND_GAP:
 				return
@@ -730,8 +751,10 @@ func enter(s: Session,who: String):
 	doors.send(s.peer,s.sky)
 	send(s.peer,Protocol.S_ENTERED,{"name":who,"motd":settings.values.motd,"asking":muse.enabled})
 	send(s.peer,Protocol.S_RECORD,[world.people[who].book.view(),[],{},""])
+	went.erase(who)
+	came[who] = true
+	send_roster(s)
 	herald(who)
-	roster_dirty = true
 
 # How far a newcomer's passage has got: a bookmark for next time and a sign that
 # somebody is there. Nothing aboard is worth anything ashore, so what it says is
@@ -835,12 +858,31 @@ func answered(line: String,who: String,id: String):
 	if g and g.peer and g.speaker==id:
 		send(g.peer,Protocol.S_RECORD,[{},[],{"message":line if line else World.Services.Voices.shrug(g.book,World.Services.chance)},id])
 
+# Everybody's name, once, on coming in, and whenever they ask. After that only who
+# has come and gone (tell_who). It used to be every name to everybody each time.
 func send_roster(s: Session):
-	var names := []
-	for who in by_character:
-		names.append(who)
+	var names := by_character.keys()
 	names.sort()
-	send(s.peer,Protocol.S_ROSTER,{"names":names,"out":world.sharing.outgoing(s.who),"in":world.sharing.incoming(s.who),"friends":vault.friends_of(s.account)})
+	s.shared = [world.sharing.outgoing(s.who),world.sharing.incoming(s.who)]
+	send(s.peer,Protocol.S_ROSTER,{"names":names,"out":s.shared[0],"in":s.shared[1],"friends":vault.friends_of(s.account)})
+
+func tell_who():
+	if not came and not went:
+		return
+	var news := Protocol.message(Protocol.S_CAME,[came.keys(),went.keys()])
+	came.clear()
+	went.clear()
+	for s in sessions.values():
+		if s.who:
+			doors.send(s.peer,news)
+
+# Whom they share with, if that has changed. Whenever it does, whoever it concerns
+# has done it or has been told of it (server/sharing.gd).
+func tell_shares(s: Session):
+	var now := [world.sharing.outgoing(s.who),world.sharing.incoming(s.who)]
+	if now!=s.shared:
+		s.shared = now
+		send(s.peer,Protocol.S_SHARES,now)
 
 # Whoever counts this traveller as a friend hears that they have arrived.
 # Not again when they are only back from a dropped connection.
@@ -848,7 +890,7 @@ func herald(who: String):
 	if world.tick-departed.get(who,-RETURN_TICKS)<RETURN_TICKS:
 		return
 	for s in sessions.values():
-		if s.who and s.who!=who and who in vault.friends_of(s.account):
+		if s.who and s.who!=who and s.account.get("friends") is Array and who in s.account.friends:
 			world.tell(s.who,World.Sharing.MARK+who+" has arrived.")
 
 func keep_sky():
@@ -955,9 +997,11 @@ func run_tick():
 		var peer = by_character.get(note[0])
 		if peer:
 			send(peer,Protocol.S_NOTICE,["alert" if note[2] else "social",note[1]])
-	if world.notices:
-		roster_dirty = true
+			if sessions.has(peer):
+				tell_shares(sessions[peer])
 	world.notices.clear()
+	if world.tick%ROSTER_EVERY==0:
+		tell_who()
 	for peer in drops.keys():
 		if world.tick>=drops[peer]:
 			drops.erase(peer)
@@ -980,11 +1024,6 @@ func run_tick():
 		s.command_budget = minf(20,s.command_budget+12*gone)
 		if s.strikes>0 and world.tick%180==0:
 			s.strikes -= 1
-	if roster_dirty:
-		roster_dirty = false
-		for s in sessions.values():
-			if s.who:
-				send_roster(s)
 	var telling: bool = world.making.hurried or world.tick%World.Hands.EVERY==0
 	world.making.hurried = false
 	var board = world.board()
@@ -1021,14 +1060,15 @@ func housekeeping():
 	if took.size()==LOAD_TICKS and pace()<BEHIND and world.tick-warned>=18000:
 		warned = world.tick
 		log_line("The world is running slow with %d in it. %s" % [by_character.size(),load_line().get_slice("\n",0)])
-	if world.tick%300==0:
-		if not vault.owns_lock():
-			log_line("Another process took the world data lock. Closing without further saves.")
-			started = false
-			world.scribe.close(false)
-			get_tree().quit(1)
-			return
-		vault.refresh_lock()
+	if vault.lost:
+		log_line("Another process took the world data lock. Closing without further saves.")
+		started = false
+		world.scribe.close(false)
+		get_tree().quit(1)
+		return
+	world.scribe.nudge()
+	if packer and not packer.is_alive():
+		end_backup()
 	for peer in gates.keys():
 		if now-gates[peer].since>40000 and not drops.has(peer):
 			drop(peer,0)
@@ -1051,32 +1091,55 @@ func housekeeping():
 	for key in failures.keys():
 		if unix>maxf(failures[key].until,failures[key].get("last",0))+900:
 			failures.erase(key)
-	for key in tokens.keys():
-		if unix>tokens[key].expires:
-			tokens.erase(key)
+	vault.expire_tokens()
+	vault.keep_tokens()
 	if stop_file and FileAccess.file_exists(stop_file):
 		stop_file = ""
 		shutdown("The server is closing. Your traveler is saved.")
-	if now-last_backup>settings.values.backup_hours*3600000:
-		backup("auto")
+	if not packer and closing<0 and now-last_backup>settings.values.backup_hours*3600000:
+		begin_backup("auto")
 
 func save_all():
 	keep_sky()
+	vault.keep_tokens()
 	for g in world.people.values():
 		g.dirty = true
 		world.checkpoint(g)
 
-func backup(label: String) -> String:
-	save_all()
-	world.scribe.flush()
+# The world as it is at this moment, on a thread of its own, and nobody waits for it
+# (server/bundle.gd). Everything that has changed is handed over first.
+func begin_backup(label: String):
+	keep_sky()
+	for g in world.people.values():
+		if g.dirty:
+			world.checkpoint(g)
 	last_backup = Time.get_ticks_msec()
-	var name: String = vault.backup(label)
+	packing = Bundle.new(vault,label)
+	packing.open(world.scribe)
+	packer = Thread.new()
+	packer.start(packing.run,Thread.PRIORITY_LOW)
+
+# When it is done, or else this waits until it is.
+func end_backup():
+	var name: String = packer.wait_to_finish()
+	packer = null
 	if name:
-		vault.prune_backups(settings.values.backup_keep)
-		log_line("Backup "+vault.path(name))
+		if not vault.lost:
+			vault.prune_backups(settings.values.backup_keep)
+		log_line("Backup %s in %.1f s" % [vault.path(name),packing.seconds])
 	else:
-		log_line("BACKUP FAILED. Older backups were kept. Check free disk space.")
-	return name
+		log_line("BACKUP FAILED: %s. Older backups were kept. Check free disk space." % packing.problem)
+	for where in awaiting:
+		answer("Backup written: "+vault.path(name) if name else "Backup failed: "+packing.problem,where)
+	awaiting.clear()
+	packing = null
+
+# For the console and the admin tool, which hear of it when it is done.
+func ask_backup() -> String:
+	if packer:
+		return "A backup is being made already. Ask again in a moment."
+	begin_backup("manual")
+	return Admin.WHEN_DONE
 
 func shutdown(reason: String):
 	if closing>=0:
@@ -1089,7 +1152,9 @@ func shutdown(reason: String):
 		world.paid(g)
 		world.give_back(g.who)
 	save_all()
-	backup("stop")
+	if packer:
+		end_backup()
+	begin_backup("stop")
 	closing = 45
 
 func _exit_tree():
@@ -1102,6 +1167,8 @@ func _exit_tree():
 	if world and world.scribe:
 		world.scribe.close()
 		Archive.scribe = null
+	if packer:
+		end_backup()
 	if vault:
 		vault.release()
 	doors.close()

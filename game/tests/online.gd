@@ -426,6 +426,13 @@ func first():
 			await wait(func(): return birch.of(Protocol.S_ENTERED).size()>0)
 			await wait(func(): return ash2.of(Protocol.S_NOTICE).any(func(n): return "Fennel has arrived" in n[1]))
 			check(ash2.of(Protocol.S_NOTICE).filter(func(n): return "Fennel has arrived" in n[1]).size()==1,"a friend's arrival is told")
+			# Everybody's name once, and then only who has come and gone (0.85).
+			await wait(func(): return ash2.of(Protocol.S_CAME).any(func(n): return "Fennel" in n[0]))
+			check(ash2.of(Protocol.S_CAME).any(func(n): return "Fennel" in n[0] and n[1]==[]),"everybody hears who has come")
+			check(ash2.of(Protocol.S_ROSTER).size()==2 and birch.of(Protocol.S_ROSTER).size()==1 and birch.of(Protocol.S_ROSTER)[0].names==["Ember","Fennel"],"and is sent all the names only on coming in, or when they ask")
+			ash2.json(["share","Fennel"])
+			await wait(func(): return ash2.of(Protocol.S_SHARES).size()>0 and birch.of(Protocol.S_SHARES).size()>0)
+			check(ash2.of(Protocol.S_SHARES)==[[["Fennel"],[]]] and birch.of(Protocol.S_SHARES)==[[[],["Ember"]]],"both hear of a share")
 			check(not birch.of(Protocol.S_NOTICE).any(func(n): return "Ember" in n[1] and "friend" in n[1]) and birch.of(Protocol.S_ROSTER).all(func(e): return e.friends==[]),"nobody learns who added them")
 			await weathers(birch,ash2)
 			# Malformed and hostile messages after sign-in. The server
@@ -446,7 +453,7 @@ func first():
 			check(birch.state=="connected" and birch.of(Protocol.S_CLOSE).is_empty(),"bad messages ignored without harm")
 			var roster := false
 			birch.json(["roster"])
-			await wait(func(): return birch.of(Protocol.S_ROSTER).size()>0)
+			await wait(func(): return birch.of(Protocol.S_ROSTER).size()>1)
 			for entry in birch.of(Protocol.S_ROSTER):
 				roster = entry.names==["Ember","Fennel"] and not "ash" in JSON.stringify(entry) and not "point" in JSON.stringify(entry)
 			check(roster,"player list names travelers only")
@@ -471,6 +478,8 @@ func first():
 			huge.resize(1500)
 			birch.raw(huge)
 			birch.shut()
+			await wait(func(): return ash2.of(Protocol.S_CAME).any(func(n): return "Fennel" in n[1]))
+			check(ash2.of(Protocol.S_CAME).any(func(n): return "Fennel" in n[1] and n[0]==[]),"everybody hears who has gone")
 			break
 		probe[0].shut()
 		await create_timer(5.0).timeout
@@ -499,6 +508,12 @@ func first():
 	r[0].shut()
 	r = await attempt({"op":"resume","token":"0".repeat(64)})
 	check(r[1].get("code")=="expired","forged token refused")
+	r[0].shut()
+	# Signed in when the server closes, for second().
+	r = await attempt({"op":"login","account":"ash","password":"embers in the grate"})
+	var kept := FileAccess.open(data+"/token.txt",FileAccess.WRITE)
+	kept.store_string(r[1].get("token",""))
+	kept.close()
 	r[0].shut()
 
 	# Address rate limit (lowered for this run in server.cfg).
@@ -581,6 +596,15 @@ func answer(service: TCPServer,words: String) -> String:
 
 # After a server restart, accounts, travelers and position persist.
 func second():
+	# Straight back in, with no password, and more often than anybody may try one.
+	var token := FileAccess.get_file_as_string(data+"/token.txt")
+	var back := 0
+	for i in 45:
+		var again: Array = await attempt({"op":"resume","token":token})
+		back += int(again[1].get("op")=="accepted" and again[1].get("token")==token)
+		again[0].shut()
+	check(token.length()==64 and back==45,"back in after a restart without a password (%d of 45)" % back)
+	check(not token in FileAccess.get_file_as_string(data+"/sessions.json"),"the server never writes a token down")
 	var r: Array = await attempt({"op":"login","account":"ash","password":"embers in the grate"})
 	check(r[1].get("op")=="accepted","account survives restart")
 	var c: Conn = r[0]
