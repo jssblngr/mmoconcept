@@ -20,6 +20,8 @@ The lynx, gulon, beetle and newt (0.77) are original too, modelled and coloured 
 
 The ship, everything aboard it, the dagger and the hooded traveller (0.58) are original. The ship is built in code by `game/voyage/ship.gd` from props and textures the project already had, the hooded traveller by `tools/cloaked.py`, and the sleep picture `game/art/landfall.jpg` is a picture of the game itself.
 
+**Code, not an asset:** the server's optional library for big battles is built with [godot-rust](https://github.com/godot-rust/gdext) 0.5.6 (MPL 2.0, unchanged). None of it is in the repository. Cargo fetches it when somebody builds, and [the notices](../native/NOTICES.txt) go with the server package.
+
 **Rules followed.** Only CC0 and CC BY are accepted, because the repository is public and every file is redistributed as-is ([decision](decisions.md#third-party-assets-cc0-or-cc-by-only)). No share-alike, non-commercial or custom-licence assets. Downloaded originals stay outside Git; each library rebuilds from pinned, hash-checked sources.
 
 | Library | Build | Sources and record |

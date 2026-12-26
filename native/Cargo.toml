@@ -1,0 +1,18 @@
+[package]
+name = "melee"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Who stands in whose way in a big battle: the sums of Thrice Owed's server that have one right answer"
+
+[lib]
+crate-type = ["cdylib"]
+
+# godot-rust, MPL-2.0: https://github.com/godot-rust/gdext
+[dependencies]
+godot = "=0.5.6"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1

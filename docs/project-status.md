@@ -1,6 +1,24 @@
-# Thrice Owed · POC 0.87.0
+# Thrice Owed · POC 0.88.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.88 · The first native code · 26 December
+
+**Creator direction.** "Start native code".
+
+**On the branch `claude/dreamy-planck-d422kb`, not on `main`.** Built and tested on Linux, not tried on a Mac or on Windows. **Host and players update together.** Version `0.88.0`, protocol 79, saves and land as in 0.87. Nothing about play has changed.
+
+- **A small library in Rust does the heaviest sums of a big battle,** on a server that has it. 100 people against 100 hounds now run at full speed on the slow test computer, 100 against 300 at two thirds instead of a quarter, and 200 against 300 at two fifths instead of a fifth. [Results](playtesting.md#088--the-first-native-code)
+- **Every battle ends exactly as before.** The scripts can still do everything themselves, and a test holds the two equal. [How](technical-architecture.md#the-native-part-of-a-big-battle)
+- **An ordinary evening is no faster,** and solo play never uses it.
+- **Next, if hordes of 300 are wanted:** what each player is told, a third of the step now. Then how creatures choose. Before either, see whether a player's computer can draw such a fight.
+
+**Mac route, ten minutes, most of it waiting.**
+1. Quit Godot, switch to the branch in GitHub Desktop, open the project once, let the import finish and quit.
+2. In Terminal, in the project folder: `sh tools/battle.sh`. Keep the five lines.
+3. Install Rust from [rustup.rs](https://rustup.rs) and open a new Terminal window. Then `sh tools/native.sh`, once.
+4. `sh tools/melee.sh` has to say "failures 0" and "Pass" ten times. Then `sh tools/battle.sh` again.
+5. *To send:* both sets of five lines, and anything that says FAIL.
 
 ## 0.87 · Five faults, and a battle to measure · 26 December
 

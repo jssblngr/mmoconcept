@@ -905,6 +905,23 @@ Tibb of Pebblewick. No new message, protocol, archive number or tile.
 - If authored ground can change while the server runs, call `look_again` in motion.gd for its chunk.
 - `sh tools/weigh.sh many=100` before and after shows what it costs. `trace=` with the same seed shows whether play is still the same to the last byte.
 
+## The native part of a big battle
+
+**Since 0.88.** In a crowded fight most of a step went on two questions: who is in whose way, and who is near whom. A small library in Rust ([native/src/lib.rs](../native/src/lib.rs)) answers them for the server. Nothing else is in it: no dice, no damage, no choice of whom to go after.
+
+- **The scripts are what counts.** Everything the library does is also in [encounter.gd](../game/encounter.gd) (`look_round`, `move_creature`, `contact`, `retaliate`) and [world.gd](../game/world.gd) (`pair`), and comes to the same to the last bit. Solo play, players' own games and F5 never load it.
+- **A server uses it if it is there.** [melee.gd](../game/server/melee.gd) looks in `native/built` beside the source, or in `native` beside a packaged server. It checks the file against its `.sha256`, because half a library would take the server down with it. If anything is wrong the server says so in one line and goes on with the scripts. `native=off` after `server` leaves it out.
+- **It lies outside `game/`** on purpose. Godot would otherwise look for it on every computer, and complain on each one where nobody has built it.
+- **It knows where the creatures are because they say so.** `point`, `health` and `definition` of a creature pass every change on. People are handed over once a step.
+- **Rust and not C++:** as fast, a mistake in it can't quietly spoil the server's memory, and one command builds it with nothing to set up. It is written with [godot-rust](https://github.com/godot-rust/gdext) 0.5.6, under MPL 2.0, unchanged. [Notices](../native/NOTICES.txt) go into the server package.
+
+**When you change something:**
+
+- A change to one of those five functions has to be made in both places. `sh tools/melee.sh` says whether they still agree, and `sh tools/battle.sh` whether it helped.
+- Raise `EDITION` in both files when a function in the library takes, gives or means something else.
+- Keep to sums with one right answer that a test can hold against a script. Creatures' choices are another matter: they would have to be written twice, or exist only there and be built for every kind of computer.
+- Places are kept in 32 bits and other numbers in 64. The library goes between them exactly where the scripts do, so don't tidy that.
+
 ## A server that is let down
 
 **Since 0.87.** What the server does so that a backup, a long pause, a restart or a power cut costs players little. The [review](review-0.84-scale.md#what-breaks-first) found each of these. `tests/steady.gd` and `tools/returning.sh` hold them.
