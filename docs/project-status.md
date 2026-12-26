@@ -1,6 +1,18 @@
-# Thrice Owed · POC 0.88.1
+# Thrice Owed · POC 0.90.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.90 · Warm and cold · 26 December
+
+**Creator direction.** After playing 0.89: "works great!", a question about what draws the new creatures and what keeps them off, and then "Yes, match the story".
+
+**On `main` since 26 December.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.90.0`, protocol 81, saves and land as in 0.89. What changed, with the figures and the Mac route, is on the [bestiary's spoiler page](bestiary.md#something-in-the-blackspruce).
+
+## 0.89 · Quiet no more · 26 December
+
+**Creator direction.** "Build the Grafted", of a picture from the game "this is terrifying and awesome", and of the figures "Keep this strength".
+
+**On `main` since 26 December.** Built and tested on Linux, then played by the creator on the Mac: "works great!" Version `0.89.0`, protocol 80, archive 30 as before, tile check `c380fff530a0`. **Host and players update together.** Everything about it is on the [bestiary's spoiler page](bestiary.md#something-in-the-blackspruce). No page a player reads says more than that the woods by Fort Rostock are less quiet at night.
 
 ## Macs draw by Metal · 26 December
 
