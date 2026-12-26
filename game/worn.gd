@@ -78,10 +78,9 @@ static func wear(skeleton: Skeleton3D,body: String,worn: Dictionary,gear: Array)
 			low += .17 if body=="thoom_f" else 0.0  # Her feet come out in front of it, and would float.
 			hem = low if low+.04<piece.get_meta("whole").get_aabb().end.y else 0.0
 		piece.mesh = shown(folder+"/"+body,piece.get_meta("whole"),gear[3]>0,tucked,slot=="Pants" and gear[0]!="",over!="" and slot=="Pants" and gear[2]!="" and not worn.has("Boots") and body not in load("res://under.gd").BAREFOOT,hem,winds)
-		piece.material_override = paint(worn[slot],folder)
 		var size: float = load("res://painted.gd").stature(body)*about(folder).get("deep",1.0)
-		piece.set_instance_shader_parameter(&"deep",DEEP*size*(-1.0 if gear[3]>1 else 1.0) if gear[3]>0 or thick else 0.0)
-		piece.set_instance_shader_parameter(&"tuck",DEEP*size if tucked or hem>0.0 else 0.0)
+		piece.material_override = paint(worn[slot],folder,DEEP*size*(-1.0 if gear[3]>1 else 1.0) if gear[3]>0 or thick else 0.0,
+			DEEP*size if tucked or hem>0.0 else 0.0)
 
 # How high what hangs over a skirt ends, at rest, or 0 for bare skin. A skirt's about.json has that for every
 # shirt there was when it was made, and for the painted tunics.
@@ -144,7 +143,23 @@ static func shown(name: String,whole: ArrayMesh,cloaked: bool,tucked: bool,skirt
 	return load("res://under.gd").lately(out)
 
 # One material for everybody with the same thing in the same colour.
-static func paint(id: String,folder: String) -> ShaderMaterial:
+# deep and tuck are the shader's: how far it draws in under what is over it. Everybody who has
+# the same garment on in the same way has the same paint.
+static func paint(id: String,folder: String,deep := 0.0,tuck := 0.0) -> ShaderMaterial:
+	var plain := cloth(id,folder)
+	if deep==0.0 and tuck==0.0:
+		return plain
+	var key := [id,"worn",deep,tuck]
+	var had := Face.kept(key)
+	if had:
+		return had
+	var m: ShaderMaterial = plain.duplicate()
+	m.set_shader_parameter("deep",deep)
+	m.set_shader_parameter("tuck",tuck)
+	Face._paints[key] = weakref(m)
+	return m
+
+static func cloth(id: String,folder: String) -> ShaderMaterial:
 	var had := Face.kept([id,"worn"])
 	if had:
 		return load("res://under.gd").lately(had)

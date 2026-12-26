@@ -291,7 +291,7 @@ func run():
 			if -sin(healer.rotation.y)>.99:
 				saw_pair = true
 		var hitter = coast.hero if lead else net.others[buddy]
-		saw_blow = saw_blow or coast.blows.coming.any(func(b): return b.who==hitter)
+		saw_blow = saw_blow or coast.blows.coming.any(func(b): return b.by==hitter.get_instance_id())
 		await physics_frame
 		if spider.health==0:
 			break

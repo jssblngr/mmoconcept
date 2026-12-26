@@ -203,8 +203,22 @@ func friends():
 	check(absi(first.get("strike",-99)-14)<=1 and absi(first.get("drops",-99)-14)<=1,"and lands with their blade: %s" % first)
 	friend.bow = self
 	check(Blows.landing(scene,s).is_empty(),"unless they have a bow out")
+	# Whoever strikes and is out of sight before it lands: the blow lands all the same, and
+	# nobody's game stops over it (0.88.1).
+	friend.bow = null
+	scene.blows.flying.clear()
+	s.flash = 0
+	scene.blows.advance(DT)
+	s.flash = .16
+	scene.blows.advance(DT)
+	check(scene.blows.coming.size()==1,"a blow is on its way")
+	link.others.clear()
+	friend.free()
+	for i in 30:
+		s.flash = maxf(0,s.flash-DT)
+		scene.blows.advance(DT)
+	check(scene.blows.coming.is_empty() and not scene.blows.flying.is_empty(),"and lands though they have gone")
 	scene.net = null
-	friend.queue_free()
 	link.free()
 
 # It costs nothing once it is over, and never grows.

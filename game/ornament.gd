@@ -50,7 +50,7 @@ static func wear(skeleton: Skeleton3D,body: String,style: int,ornament: int,face
 			bone = "Chest"     # face.gd seat()
 		skin.add_named_bind(bone,skeleton.get_bone_global_rest(skeleton.find_bone(bone)).affine_inverse())
 	piece.skin = hang.call(skin)
-	piece.set_surface_override_material(0,paint())
+	preload("res://hair.gd").give(piece,paint())
 	piece.layers = skeleton.get_node("Outfit").layers
 	skeleton.add_child(piece)
 	piece.skeleton = NodePath("..")

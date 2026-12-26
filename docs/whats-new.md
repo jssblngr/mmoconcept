@@ -4,6 +4,12 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.88.1 · Everybody in one piece · 26 December 2026
+
+- **A big crowd looks right.** With about sixty of you in one place, in clothes of your own, the picture used to fall to pieces.
+- **The game no longer closes by itself** when somebody strikes and is out of sight the next moment.
+- **Host and players update together.** Travelers are as they were.
+
 ## 0.88 · Room for a crowd · 26 December 2026
 
 - **Big battles keep up better.** If your host runs the server on Linux, a hundred of you against a hundred hounds no longer slows the world down.

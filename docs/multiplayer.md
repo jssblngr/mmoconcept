@@ -13,6 +13,7 @@ One headless server holds the world. Players sign in with accounts and own their
 | The real server from source | Host Kettlewick.command. The Terminal window is the admin console. |
 | A client from source | Join Kettlewick.command, which opens at the sign-in gate |
 | To see how a crowd runs | Crowd Kettlewick.command: one window with others who aren't real, no server, nothing kept |
+| To stand in a big battle | Battle Kettlewick.command: a server of its own with bots, the real game in the middle, and how smoothly it runs. Nothing kept |
 | Friends over the internet | The packaged server on a VPS or an always-on computer, and the packaged clients. See the [host guide](host-guide.md). |
 
 Manual commands from game/ after import:

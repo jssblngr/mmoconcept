@@ -54,9 +54,12 @@ func same_numbers():
 
 # Every six metres of the walkable Reach: painted water is water on the chart.
 # The renderer has room for about 250 things with a shader value of their own.
-# What there are many of has to share its materials instead (0.56).
+# What there are many of has to share its materials instead (0.56), or have one of its
+# own (0.88.1): a crowd's hair, beards and clothes and the animals round it ran out of
+# them, and then nobody was drawn right any more.
 func shared_out(scene):
-	for path in ["res://art/sunken.gdshader","res://art/footing.gdshader"]:
+	for path in ["res://art/sunken.gdshader","res://art/footing.gdshader","res://art/fur.gdshader","res://art/painted_worn.gdshader",
+			"res://art/painted/hair/hair.gdshader","res://art/painted/beards/beard.gdshader","res://art/painted/ornaments/ornament.gdshader"]:
 		check(not FileAccess.get_file_as_string(path).contains("instance uniform"),"%s holds no value for each thing" % path.get_file())
 	check(scene.sea._sunk.size()<=20,"what stands in the water shares %d materials" % scene.sea._sunk.size())
 

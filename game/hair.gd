@@ -125,13 +125,13 @@ static func wear(rig: Skeleton3D, body: String, style: int, color: Color, paint:
 		outfit.set_surface_override_material(1,scalp(own,PIECES+body+"_scalp.jpg"))
 	var hair: MeshInstance3D = rig.get_node_or_null("Hair")
 	if hair and hair.get_meta("cut",[])==[body,style]:
-		hair.set_surface_override_material(0,strands(style,color))
+		give(hair,strands(style,color))
 		return hair
 	drop(rig)
 	hair = piece(body,style,color)
 	if hair:
 		even(hair,false)
-		hair.set_surface_override_material(0,strands(style,color))
+		give(hair,strands(style,color))
 		hair.layers = outfit.layers
 		rig.add_child(hair)
 		tuck(rig,rig.get_meta("hooded",false))
@@ -206,7 +206,7 @@ static func piece(body: String, style: int, color: Color) -> MeshInstance3D:
 	hair.mesh = found.mesh
 	hair.skin = found.skin
 	source.free()
-	hair.set_surface_override_material(0,strands(style,color).duplicate())
+	give(hair,strands(style,color))
 	hair.set_meta("cut",[body,style])
 	hair.skeleton = NodePath("..")
 	even(hair,true)
@@ -219,7 +219,7 @@ static func even(hair: MeshInstance3D, on: bool):
 	if shape>=0:
 		hair.set_blend_shape_value(shape,1.0 if on else 0.0)
 
-# One material for everybody with hair of this colour. Never change it: ask for another.
+# One material for hair of this colour, which everybody has a copy of (give). Never change it: ask for another.
 static func strands(style: int, color: Color) -> Material:
 	var sheet := "crest.png" if style in CRESTS else "locks.png"
 	var key := [sheet,color]
@@ -234,11 +234,32 @@ static func strands(style: int, color: Color) -> Material:
 	paint.set_shader_parameter("tint",color)
 	return keep(key,paint)
 
-# The colour of a headscarf. Null is the cloth's own. Each has its own, whoever shares the paint.
+# Whatever swings has a copy of the shared paint to itself, to say how far. The renderer
+# has room for about 250 values that belong to a thing and not to its paint, and a crowd
+# with hair, beards and clothes ran out of them: then nobody could be made out any more
+# (0.88.1, docs/technical-architecture.md). of is the shared one it was copied from.
+static func give(piece: MeshInstance3D, paint: Material):
+	if piece.has_meta("of") and piece.get_meta("of")==paint:
+		return
+	var own: ShaderMaterial = paint.duplicate()
+	var was: ShaderMaterial = piece.get_surface_override_material(0)
+	if was:
+		for what in ["swing","dye"]:
+			if was.get_shader_parameter(what)!=null:
+				own.set_shader_parameter(what,was.get_shader_parameter(what))
+	piece.set_meta("of",paint)
+	piece.set_surface_override_material(0,own)
+
+static func swing(piece: MeshInstance3D, off: Vector3):
+	var paint: ShaderMaterial = piece.get_surface_override_material(0)
+	if paint.get_shader_parameter("swing")!=off:
+		paint.set_shader_parameter("swing",off)
+
+# The colour of a headscarf. Null is the cloth's own.
 static func dye(rig: Skeleton3D, cloth):
 	var hair: MeshInstance3D = rig.get_node_or_null("Hair")
 	if hair:
-		hair.set_instance_shader_parameter("dye",cloth)
+		hair.get_surface_override_material(0).set_shader_parameter("dye",cloth if cloth!=null else MADDER)
 
 # Under a raised hood or a helm the hair draws in close and the length goes inside
 # the collar, as the painted hair does.
@@ -284,4 +305,4 @@ static func sway(rig: Skeleton3D, off: Vector3):
 	for name in ["Hair","Ornament"]:
 		var piece: MeshInstance3D = rig.get_node_or_null(name)
 		if piece:
-			piece.set_instance_shader_parameter("swing",off)
+			swing(piece,off)

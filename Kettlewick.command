@@ -4,6 +4,7 @@
 #   Kettlewick.command host   the real server from source, in this window
 #   Kettlewick.command join   one window that opens at the sign-in gate
 #   Kettlewick.command crowd  one window with a crowd of others, to see how that runs
+#   Kettlewick.command battle one window in the middle of a big battle, and what drawing it costs
 set -eu
 cd "$(dirname "$0")/game"
 engine="${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}"
@@ -17,7 +18,7 @@ if [ ! -x "$engine" ] || ! "$engine" --version | grep -q '^4\.7\.2\.'; then
     exit 1
 fi
 mode=${1:-local}
-case "$mode" in local|host|join|crowd) ;; *) exit 1 ;; esac
+case "$mode" in local|host|join|crowd|battle) ;; *) exit 1 ;; esac
 visit=$(mktemp -d /tmp/kettlewick-visit.XXXXXXXX)
 if [ ! -f .godot/global_script_class_cache.cfg ]; then
     "$engine" --headless --import >"$visit/import.log" 2>&1
@@ -36,6 +37,40 @@ if [ "$mode" = crowd ]; then
     case "$plain" in [nN]*) dressed=painted ;; *) dressed=dressed ;; esac
     echo "Opening the square with $many others. The frame rate is on the screen. Close the window to end."
     exec "$engine" --resolution 1280x720 -s tests/crowd_views.gd -- stay "$dressed" "many=$many" >"$visit/crowd.log" 2>&1
+fi
+
+if [ "$mode" = battle ]; then
+    # A server of its own with nobody real on it, in the visit's folder, and the game in the
+    # middle of it. Your own travelers, worlds and servers are not touched.
+    read -r -p "How many people? Press Return for 100: " many
+    case "$many" in ''|*[!0-9]*) many=100 ;; esac
+    read -r -p "Against how many hounds? Press Return for 100, or type 1 for a giant: " foes
+    case "$foes" in ''|*[!0-9]*) foes=100 ;; esac
+    read -r -p "Press Return to walk about in it, or type m to have it measured (about two minutes): " how
+    case "$how" in [mM]*) how=measure ;; *) how=visit ;; esac
+    port=$((41000 + RANDOM % 8000))
+    mkdir "$visit/world"
+    echo "Gathering everybody. Logs are in $visit"
+    "$engine" --headless -s tests/battlefield.gd -- server dev hour=14 weather=fair "data=$visit/world" "port=$port" \
+        "stop=$visit/close" "many=$many" "foes=$foes" "$how" >"$visit/world.log" 2>&1 &
+    server=$!
+    trap 'touch "$visit/close"; wait "$server" || true' EXIT
+    trap 'exit' INT TERM HUP
+    until grep -q 'Battle field ready' "$visit/world.log"; do
+        if ! kill -0 "$server" 2>/dev/null; then
+            cat "$visit/world.log"
+            exit 1
+        fi
+        sleep 1
+    done
+    if [ "$how" = measure ]; then
+        echo "Leave the window in front and touch nothing until it closes. Then copy the lines below."
+    else
+        echo "Walk about, fight and zoom. There is a line here every ten seconds. Close the window to end."
+    fi
+    "$engine" --resolution 1280x720 -s tests/battlefield.gd -- client name=Mara "port=$port" \
+        "many=$many" "foes=$foes" "$how" 2>&1 | tee "$visit/battle.log" | grep --line-buffered '^Battle' || true
+    exit 0
 fi
 
 if [ "$mode" = host ]; then

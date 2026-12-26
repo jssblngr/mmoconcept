@@ -10,8 +10,8 @@ uniform sampler2D relief : hint_normal, filter_linear_mipmap, repeat_disable;
 uniform sampler2D look : filter_linear_mipmap, repeat_disable, hint_default_black;
 uniform vec4 dye : source_color = vec4(0.0);       // Colour, and 1 when a dye covers the paint.
 uniform float usual = .7;                          // How bright what is dyed is as painted.
-instance uniform float deep = 0.0;                       // Metres it draws in under a cloak, below 0 for one with a long back,
-instance uniform float tuck = 0.0;                       // and under what is worn over it.
+uniform float deep = 0.0;                          // Metres it draws in under a cloak, below 0 for one with a long back,
+uniform float tuck = 0.0;                          // and under what is worn over it.
 uniform float shine = 1.0;                         // How much of sky and ground steel shows.
 
 void vertex() {

@@ -6,12 +6,13 @@
 shader_type spatial;
 
 uniform sampler2D coat : hint_default_white, filter_linear_mipmap, repeat_enable;
+// Every animal has a paint of its own for these (beast.gd).
 // A variant's own colour, and how far the coat turns toward it.
-instance uniform vec4 dye : instance_index(0) = vec4(1.0, 1.0, 1.0, 0.0);
+uniform vec4 dye = vec4(1.0, 1.0, 1.0, 0.0);
 // Struck, hidden in mud, eyeshine.
-instance uniform vec3 mood : instance_index(1) = vec3(0.0);
+uniform vec3 mood = vec3(0.0);
 // The ground it hides in.
-instance uniform vec3 mire : instance_index(2) = vec3(0.55, 0.50, 0.40);
+uniform vec3 mire = vec3(0.55, 0.50, 0.40);
 
 const float LEG = 1.0;
 const float FEATHER = 2.0;

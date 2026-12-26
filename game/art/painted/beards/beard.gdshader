@@ -12,7 +12,7 @@ uniform vec3 painted : source_color = vec3(.480);
 uniform float detail = .64;
 // How much deeper the hair beside it lies in its own shadow than a beard does (beard.gd DEPTH).
 uniform float hollow = 0.0;
-instance uniform vec3 swing = vec3(0.0);
+uniform vec3 swing = vec3(0.0);
 
 void vertex() {
 	VERTEX += swing*COLOR.a;

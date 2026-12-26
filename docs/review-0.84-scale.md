@@ -90,7 +90,7 @@ On a core 1.5 to 2 times as fast, 100 against 300 would fit and 200 against 300 
 - **Most of the step would have to move:** how creatures choose and walk, how people walk round each other, and what each is told. I estimate 15 to 20 ms here and about 10 on a fast core. That is weeks of work, not days.
 - **Start with sums that have one right answer,** like the loop above. The script version stays, a test holds the two equal, and only the server loads the native one. Solo play and F5 on a Mac need no new file. Creatures' choices come second, because those would then exist only in native code and every platform would need its own build.
 - **The giant has a problem no language solves: room.** Only 16 people could reach the elder mossback, with 100 there and with 200. People are solid and take 0.78 m each. For 100 to strike at once, a creature must be about 25 m across. Otherwise give it several places to strike, work for bows and healers, and smaller creatures to hold off.
-- **Not measured: whether a player's computer can draw it.** That could be the tighter limit. Test it on the M1 Air before building such a fight.
+- **Whether a player's computer can draw it** could be the tighter limit. At first it couldn't at all: the picture fell apart, [until 0.88.1](playtesting.md#0881--a-battle-to-stand-in). Now **Battle Kettlewick.command** measures it. Do that on the M1 Air before building such a fight.
 
 ## The shape to build
 

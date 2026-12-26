@@ -145,7 +145,9 @@ func watch():
 				var model = model_of(s.place)
 				if model:
 					model.brace(by.wait,s.health<=0,Moves.JOLTS.get(by.who.get("weapon"),1.0))
-				coming.append({"wait":by.wait,"creature":s,"from":by.from,"who":by.who,"last":s.health<=0})
+				# Only the number of who it was: they may be gone from sight before it lands,
+				# and asking somebody who is gone brings the whole game down.
+				coming.append({"wait":by.wait,"creature":s,"from":by.from,"by":by.who.get_instance_id(),"mess":Moves.MESS.get(by.who.get("weapon"),1.0),"last":s.health<=0})
 	seen = here
 
 func model_of(place: int):
@@ -168,7 +170,7 @@ func spill(blow: Dictionary):
 	var tall := clampf(model.rig.leg*size,.16,1.15) if model and model.rig else .3
 	var from := ground(s.point-way*minf(.35,s.definition.radius*.6),tall)
 	var big := clampf(.75+tall*.45,.8,1.25)
-	for i in roundi((LAST if blow.last else EACH)*Moves.MESS.get(blow.who.get("weapon"),1.0)):
+	for i in roundi((LAST if blow.last else EACH)*blow.mess):
 		var flat := (way*rng.randf_range(.1,1.0)+across*rng.randf_range(-.25,1.25)).normalized()*rng.randf_range(.5,3.0)
 		var speed := Vector3(flat.x,rng.randf_range(1.0,3.6),-flat.y)
 		var shade: Color = paint.darkened(rng.randf()*.3)

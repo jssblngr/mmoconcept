@@ -6,6 +6,7 @@
 # Made by tools/looks/beard_*.py; see docs/art/looks/beards.
 extends RefCounted
 
+const Hair = preload("res://hair.gd")
 const PIECES := "res://art/painted/beards/"
 const MEN := ["human_m","elf_m","halfling_m","zo_m","dwarf_m"]
 const DWARVES := ["dwarf_m"]
@@ -74,14 +75,14 @@ static func piece(body: String,face: int,style: int,color: Color,deep := 0.0) ->
 	beard.skin = found.skin
 	source.free()
 	beard.skeleton = NodePath("..")
-	beard.set_surface_override_material(0,strands(color,deep))
+	Hair.give(beard,strands(color,deep))
 	beard.set_blend_shape_value(beard.find_blend_shape_by_name("Face%d" % face),1.0)
 	beard.set_meta("cut",[body,face,style])
 	return beard
 
 static var _shared := {}
 
-# One material for everybody with a beard of this colour. Never change it: ask for another.
+# One material for beards of this colour, which everybody has a copy of (hair.gd give). Never change it: ask for another.
 static func strands(color: Color,deep := 0.0) -> Material:
 	var old: WeakRef = _shared.get([color,deep])
 	if old and old.get_ref():
@@ -101,7 +102,7 @@ static func wear(rig: Skeleton3D,body: String,face: int,style: int,color: Color,
 		return
 	var beard: MeshInstance3D = rig.get_node_or_null("Beard")
 	if beard and beard.get_meta("cut")==[body,face,style]:
-		beard.set_surface_override_material(0,strands(color,deep))
+		Hair.give(beard,strands(color,deep))
 		return
 	drop(rig)
 	beard = piece(body,face,style,color,deep)
@@ -145,7 +146,7 @@ static func move(rig: Skeleton3D,travel: Vector2,yaw: float,dt: float):
 	var at := rig.get_bone_global_pose(rig.find_bone("Head"))*Vector3(0,-.05,-.08)
 	if was.is_empty() or dt<=0. or dt>.16 or travel.length()>dt*12.:
 		beard.set_meta("motion",{"at": at,"yaw": yaw,"speed": Vector3.ZERO,"off": Vector3.ZERO,"rate": Vector3.ZERO})
-		beard.set_instance_shader_parameter("swing",Vector3.ZERO)
+		Hair.swing(beard,Vector3.ZERO)
 		return
 	var turn := clampf(angle_difference(was.yaw,yaw)/dt,-7.,7.)
 	var speed: Vector3 = Vector3(travel.x,0,-travel.y).rotated(Vector3.UP,-yaw)/dt+(at-was.at)/dt+Vector3(at.z,0,-at.x)*turn
@@ -159,4 +160,4 @@ static func move(rig: Skeleton3D,travel: Vector2,yaw: float,dt: float):
 		off = (off+rate*(dt/steps)).limit_length(REACH)
 	off.z = minf(off.z,.002)
 	beard.set_meta("motion",{"at": at,"yaw": yaw,"speed": speed,"off": off,"rate": rate})
-	beard.set_instance_shader_parameter("swing",off)
+	Hair.swing(beard,off)
