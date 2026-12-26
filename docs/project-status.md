@@ -6,14 +6,15 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Build the Mac battle".
 
-**On `main` since 26 December, at the creator’s word:** "Merge to main". Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.88.1`, protocol 79, saves and land as in 0.88.0.
+**On `main` since 26 December, at the creator’s word:** "Merge to main". Built and tested on Linux, then measured on the creator’s Mac. **Host and players update together.** Version `0.88.1`, protocol 79, saves and land as in 0.88.0.
 
 ![A hundred dressed travellers among a hundred hounds, seen from the middle](art/battle/hundred.jpg)
 
 - **Battle Kettlewick.command** sets you down in the middle of 100 people and 100 hounds, or as many as you type, with the real game and a server of its own. It says how smoothly it runs, on the screen and in Terminal. Nobody else is real, you can't stay down, and your travellers and worlds are not touched.
 - **A crash is gone.** The game closed if another player went out of sight between their swing and the moment it landed.
 - **A crowd can be drawn.** With 60 dressed players in the square the picture fell into shards: the renderer has room for about 250 things with a value of their own, and each of them took about four. Now none does. It looks the same, dot for dot. [How](technical-architecture.md#056--one-world)
-- **What is slow now** is moving the other players about, two thirds of a client's step in such a fight. On the test computer 100 against 100 take twice the time there is. Only the Mac can say what that means on a Mac. [Results](playtesting.md#0881--a-battle-to-stand-in)
+- **Tried on the creator's M1 Air the same day: 1 to 2 frames a second,** and 6 with 20 against 20. Nearly all of it is Apple's old OpenGL putting each piece of clothing into its pose. By Metal, Apple's own way, 20 against 20 run at 74 and 100 against 100 at 7. [Results](playtesting.md#on-the-mac)
+- **Proposed, not begun:** draw by Metal on Macs, once the colours match. Then pose everybody once a picture instead of once a step, which is most of what is left in the biggest fights.
 
 **Mac route, five minutes.**
 1. Quit Godot, pull `main`, open the project once, let the import finish and quit.

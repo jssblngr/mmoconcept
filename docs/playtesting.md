@@ -3127,4 +3127,23 @@ Linux, Godot 4.7.2 (editor build), 26 December 2026, the same cloud computer as 
 
 **First try on the Mac, 26 December: it never got to the battle.** The window stood at the gate and said that 192.168.40.186 isn't answering. The launcher named only the port, so the game took the address from the server last joined on that Mac. It had only been tried with an empty profile here. Both **Battle Kettlewick.command** and the two windows of **Kettlewick.command** now name this computer's own address each time. Tried on Linux with such a profile: the old launcher fails the same way, the new ones get in, and the saved server stays as it was. `select`, `chat`, `accounts`, `sharing`, `shared.sh` and `online.sh` have 0 failures with it.
 
-**Needs the Mac.** All that counts: how many frames a second, and whether such a fight can be played.
+### On the Mac
+
+**What the creator sent,** 26 December, M1 Air, measured by **Battle Kettlewick.command**, 100 against 100 at 1920 × 1080: 80 frames a second on open ground, 1 to 2 in the battle, the same at every level of detail. 13 to 26 ms to move everybody, 410 to 497 to draw them.
+
+**Why.** Measured the same day on the same Mac with a probe that is not in the repository. The Compatibility renderer puts every animated piece into its pose with a pass of its own, on every frame (`update_mesh_instances` in Godot's `mesh_storage.cpp`), and one more for each blend shape in use. A dressed person has six or seven such pieces. By Apple's OpenGL each pass costs about 0.4 ms.
+
+| One frame, in ms | OpenGL, as the game is | Metal (`--rendering-method mobile`) |
+| --- | ---: | ---: |
+| Open ground | 13 | 9 |
+| 20 people, 20 hounds | **168** | **14** |
+| 100 people, 100 hounds | **577** | **146** |
+| The same, nobody moving | 29 | 19 |
+| The same, one piece on each person | 228 | 137 |
+
+- **It is not the triangles, the shadows or the level of detail.** The same picture with everybody standing still takes 29 ms.
+- **OpenGL by way of Metal (`opengl3_angle`) is no way out.** It waited for the graphics chip at nearly every draw, and wasn't in the world after four minutes.
+- **What is left with Metal is mostly our own.** A slow frame has to make up for lost time with up to eight steps, 14 ms each, and poses everybody again in each of them. That is 110 of the 146 ms.
+- **With Metal it looks nearly the same, not quite.** Seen in one picture only: the hounds are grey instead of brown and black, and the light is flatter. Nothing else has been looked at: water, night, caves, indoors, the crossing.
+
+**Still to be judged by hand:** whether such a fight can be played.
