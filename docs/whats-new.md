@@ -4,6 +4,12 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.88 · Room for a crowd · 26 December 2026
+
+- **Big battles keep up better.** If your host runs the server on Linux, a hundred of you against a hundred hounds no longer slows the world down.
+- **Fights are as they were,** and an ordinary evening is no different.
+- **Host and players update together.** Travelers are as they were.
+
 ## After 0.87 · Lessons for the asking · 26 December 2026
 
 - **Playing alone, you can try out a build.** Collect materials, choose **Train** in your ledger, and press **S** for a lesson or **Shift+S** for ten. The materials don’t run out. What you learn this way stays learned.

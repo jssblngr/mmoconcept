@@ -1578,7 +1578,7 @@ They are gone from today's files. The Git history still has them.
 **Tried and left out.**
 
 - **Spreading the world over several cores inside one server.** Godot's script language gains almost nothing from it. Four threads did plain sums 1.8 times as fast, and looking up who is near took nearly twice as *long*. So one world on one server is as quick as one core.
-- **A native module.** Not built, and not measured then. [One loop has been since](review-0.84-scale.md#should-it-be-rewritten), 28 times as fast. It would mean writing walking, creatures and fights again in C++, with a build for each platform, and it only pays if the travellers and creatures live there as well. It is the one way to a thousand people in *one* place.
+- **A native module.** Not built, and not measured then. (Begun in 0.88.0.) [One loop has been since](review-0.84-scale.md#should-it-be-rewritten), 28 times as fast. It would mean writing walking, creatures and fights again in C++, with a build for each platform, and it only pays if the travellers and creatures live there as well. It is the one way to a thousand people in *one* place.
 
 ### If more come than one server holds
 
@@ -1594,6 +1594,9 @@ They are gone from today's files. The Git history still has them.
 - **How large:** open. "I'm genuinely not sure what the goal is." The creator expects little and would "like to be prepared just in case".
 - **Asked for, not decided:** "100-200 people in one place fighting a big giant monster, or a huge invasion of tons of enemies". [Measured](review-0.84-scale.md#a-giant-or-an-invasion): the giant nearly fits, the invasion needs native code.
 - **First:** "Fix faults, then battles". Both are [built in 0.87.0](project-status.md#087--five-faults-and-a-battle-to-measure--26-december).
+- **Then, 26 December:** "Start native code". [Begun in 0.88.0](project-status.md#088--the-first-native-code--26-december).
+
+**Chosen in 0.88.0, not said by the creator:** Rust rather than C++, the scripts stay what counts, and only servers use the library. [Why](technical-architecture.md#the-native-part-of-a-big-battle). The step offered before it, looking only at close neighbours in Godot's own language, was left out: a person can be pushed five metres in one step of a crush, so a short list would sometimes have been wrong, and the library is quick enough to look at everybody.
 
 **Chosen to try it out in 0.87.0, not said by the creator:**
 

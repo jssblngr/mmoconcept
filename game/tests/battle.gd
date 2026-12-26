@@ -9,6 +9,7 @@
 # ranks=     how practised the people are
 # ticks=     how many steps are measured, after warm= steps for everybody to meet
 # seed=      another fight
+# native=    off: only the scripts, even if the native part is built (tools/native.sh)
 # data=      an empty folder for the people's saves, which are written as on a server
 #
 # Nobody drops out, or the end of a battle would be cheaper than its beginning: whoever
@@ -25,12 +26,13 @@ const Protocol = preload("res://protocol.gd")
 const Training = preload("res://training.gd")
 const Archive = preload("res://archive.gd")
 const Scribe = preload("res://server/scribe.gd")
+const Melee = preload("res://server/melee.gd")
 const Party = preload("res://tests/party.gd")
 const Balance = preload("res://tests/balance.gd")
 const FIELD := "HoltEast"    # a den with open ground all about it
 const STEP := 1000.0/60      # ms there are for one
 
-var given := {"many":"100","foes":"1","creature":"","variant":"","ticks":"180","warm":"180","ranks":"300","seed":"1","data":""}
+var given := {"many":"100","foes":"1","creature":"","variant":"","ticks":"180","warm":"180","ranks":"300","seed":"1","native":"","data":""}
 
 # Other programs, and other computers, are faster or slower. The same small errand,
 # done again and again between the steps, says by how much. It took 970 microseconds on
@@ -105,6 +107,11 @@ func run():
 	world.scribe = Scribe.new()
 	Archive.scribe = world.scribe
 	world.scribe.start()
+	var native: Array = [null,""] if given.native=="off" else Melee.find()
+	if native[1]:
+		printerr("ERROR: ",native[1])
+	if native[0]:
+		world.rely_on(native[0])
 	var bots := Party.new()
 	bots.motion = motion
 	var people := []

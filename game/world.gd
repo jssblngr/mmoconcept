@@ -954,27 +954,29 @@ func advance(s,dt:=DT):
 	var choice := ""
 	# Only people within SLEEP count here, and those are all in this list.
 	var here: Vector2 = s.point
-	var horizon: float = s.horizon()
 	var about: Array = round_about(here)
-	for g: Guest in about:
-		if not g.up:
-			continue
-		var d: float = g.at.distance_to(here)
-		if d<closest:
-			closest = d
-		# Struck from afar, it minds who did it, noticed or not (0.57).
-		if g.who==s.quarry and d<=Encounter.SLEEP and (s.fright>0 or s.alert and Encounter.keeps(s,g.at)):
-			choice = g.who
-			closest = 0
-			break
-		# Nothing notices or keeps after anyone this far.
-		if d>horizon:
-			continue
-		# Challenge (0.40): a challenger counts as nearer than they are.
-		var seems: float = d-g.challenge
-		if seems<nearest and Encounter.heeds(s,g.at,g.fight.motion.velocity.length()):
-			nearest = seems
-			choice = g.who
+	# Whoever it is after already comes first, and if it keeps after them nobody else
+	# is looked at. Struck from afar, it minds who did it, noticed or not (0.57).
+	var after: Guest = people.get(s.quarry) if s.fright>0 or s.alert else null
+	if after and after.up and after.at.distance_to(here)<=Encounter.SLEEP and (s.fright>0 or Encounter.keeps(s,after.at)):
+		choice = s.quarry
+		closest = 0
+	else:
+		var horizon: float = s.horizon()
+		for g: Guest in about:
+			if not g.up:
+				continue
+			var d: float = g.at.distance_to(here)
+			if d<closest:
+				closest = d
+			# Nothing notices or keeps after anyone this far.
+			if d>horizon:
+				continue
+			# Challenge (0.40): a challenger counts as nearer than they are.
+			var seems: float = d-g.challenge
+			if seems<nearest and Encounter.heeds(s,g.at,g.fight.motion.velocity.length()):
+				nearest = seems
+				choice = g.who
 	# Barrow is there to be bitten too, but nothing stays up for his sake.
 	if coach.fight and closest>0 and coach.draws(s,nearest):
 		choice = Coach.WHO
@@ -1288,20 +1290,10 @@ func step():
 			awake.append(s)
 			if s.alert:
 				alarmed.append(s)
-	# Each traveller fights with the creatures near them, in roster order.
-	for g: Guest in beset:
-		g.beset.clear()
-	beset.clear()
-	for s in awake:
-		for g: Guest in hands.at(s.point):
-			# Beyond it nothing can touch the other this tick.
-			if g.at.distance_squared_to(s.point)>TOUCH*TOUCH:
-				continue
-			if g.beset.is_empty():
-				beset.append(g)
-				g.fights = true
-			g.beset.append(s)
+	pair(everybody,eyes,awake)
+	var n := -1
 	for g: Guest in everybody:
+		n += 1
 		# With no creature near, no blow on its way and the bow put by, there is
 		# nothing to fight.
 		if not g.fights:
@@ -1311,7 +1303,10 @@ func step():
 		if f.player.health<=0:
 			continue
 		var origin: Vector2 = f.motion.point
-		f.contact(g.intent,DT,false,g.beset)
+		if melee:
+			f.jostle(n,g.intent)
+		else:
+			f.contact(g.intent,DT,false,g.beset)
 		if origin!=f.motion.point:
 			f.motion.block(origin,bodies(g))
 		var target = f.engaged
@@ -1326,14 +1321,16 @@ func step():
 				award(hit[0],g)
 				if f.cries:
 					pass_on(f)
+	n = -1
 	for g: Guest in everybody:
+		n += 1
 		if not (g.fights or g.rests):
 			continue
 		var who := g.who
 		var f = g.fight
 		var hp: float = f.player.health
 		if hp>0:
-			f.retaliate(who,tick,g.beset)
+			f.retaliate(who,tick,at_hand(n,g) if melee else g.beset)
 			g.tending = Services.recover(f,g.tending,g.active,g.safe(),DT)
 			if f.player.dressed:
 				Dressing.step(f,g.active,g.threatened(),DT)
@@ -1380,6 +1377,41 @@ func step():
 		turn = (turn+1)%15
 		if g.dirty or turn==0 or g.fights and g.fight.player.cooldown==g.fight.player.interval:
 			checkpoint(g)
+
+# Each traveller fights with the creatures near them, in roster order.
+func pair(everybody: Array,eyes: Array,awake: Array[Encounter.Creature]):
+	if melee:
+		var places := PackedInt32Array()
+		var hidden := PackedInt32Array()
+		for s in awake:
+			places.append(s.place)
+			if s.pose and Encounter.Wild.out_of_reach(s):
+				hidden.append(s.place)
+		for i in melee.pair(places,hidden,PackedVector2Array(eyes),TOUCH):
+			everybody[i].fights = true
+		return
+	for g: Guest in beset:
+		g.beset.clear()
+	beset.clear()
+	for s in awake:
+		for g: Guest in hands.at(s.point):
+			# Beyond it nothing can touch the other this tick.
+			if g.at.distance_squared_to(s.point)>TOUCH*TOUCH:
+				continue
+			if g.beset.is_empty():
+				beset.append(g)
+				g.fights = true
+			g.beset.append(s)
+
+# The native part, on a server that has it (server/melee.gd). It does the sums above and
+# some of encounter.gd's, and comes to the same.
+var melee: RefCounted
+func rely_on(part: RefCounted):
+	melee = part
+	habitat.rely_on(part)
+
+func at_hand(n: int,g: Guest) -> Array:
+	return Array(melee.biters(n,g.fight.motion.point)).map(func(i): return habitat.actors[i])
 
 # What people are doing with their hands (making/hands.gd).
 var making

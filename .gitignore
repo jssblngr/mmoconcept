@@ -20,3 +20,6 @@ voices.cfg
 /game/world/room.gdshaderinc.uid
 # Paintings that would give the world away. This repository is public.
 /private/
+# What tools/native.sh builds. Each computer makes its own.
+/native/target/
+/native/built/

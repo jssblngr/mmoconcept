@@ -106,6 +106,13 @@ fi
 
 if [ "$only" != clients ]; then
     s="$root/tools/packaging/server"
+    # For very big battles (native/src/lib.rs). It can only be built on the kind of
+    # computer it is for, so a server packaged anywhere else goes without.
+    if [ "$(uname -s)" = Linux ] && sh "$root/tools/native.sh" >"$work/native.log" 2>&1; then
+        echo "  built the native part for Linux $(uname -m)"
+    else
+        echo "  no native part: this is not Linux, or Rust is missing. Very big battles are slower."
+    fi
     for arch in x86_64 arm64; do
         l="$work/Thrice Owed Server $version Linux $arch"
         mkdir -p "$l"
@@ -113,6 +120,10 @@ if [ "$only" != clients ]; then
         export_preset "$preset" "$l/clearing-server"
         cp "$s/start.sh" "$s/stop.sh" "$s/admin.sh" "$s/install-linux.sh" "$s/clearing.service" "$l/"
         cp "$root/docs/host-guide.md" "$l/README.txt"
+        if [ -f "$root/native/built/libmelee-linux-$arch.so" ]; then
+            mkdir -p "$l/native"
+            cp "$root/native/built/libmelee-linux-$arch.so" "$root/native/built/libmelee-linux-$arch.so.sha256" "$root/native/melee.gdextension" "$root/native/NOTICES.txt" "$l/native/"
+        fi
         chmod 755 "$l/clearing-server" "$l"/*.sh
         finish "$l" "ThriceOwedServer-$version-Linux-$arch"
     done

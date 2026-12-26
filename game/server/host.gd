@@ -21,6 +21,7 @@ const Scribe = preload("res://server/scribe.gd")
 const Archive = preload("res://archive.gd")
 const Doors = preload("res://server/doors.gd")
 const Disk = preload("res://server/disk.gd")
+const Melee = preload("res://server/melee.gd")
 const Bundle = preload("res://server/bundle.gd")
 const DEV_PASSWORD := "kettlewick-dev"
 const GATE_MINUTES := 15
@@ -166,6 +167,12 @@ func start(args):
 	world.coach.short = World.Coach.Haul.read(vault.coach())
 	world.named.falls = World.Named.read(vault.named())
 	log_line("Weather · "+world.weather.describe())
+	var native: Array = [null,""] if "native=off" in args else Melee.find()
+	if native[0]:
+		world.rely_on(native[0])
+		log_line("The native part is here, for big battles.")
+	elif native[1]:
+		log_line(native[1]+" Big battles are slower without it. Nothing else changes.")
 	world.folk.start(world.clock.hour)
 	muse = Muse.new()
 	add_child(muse)

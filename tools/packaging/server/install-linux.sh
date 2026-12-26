@@ -18,6 +18,9 @@ mkdir -p "$dir/world-data"
 for f in clearing-server start.sh stop.sh admin.sh README.txt NOTICES.txt; do
     [ -f "$here/$f" ] && cp "$here/$f" "$dir/"
 done
+# For very big battles. Never one from another version.
+rm -rf "$dir/native"
+[ -d "$here/native" ] && cp -r "$here/native" "$dir/native"
 chmod 755 "$dir/clearing-server" "$dir"/*.sh
 chown -R clearing:clearing "$dir/world-data"
 sed "s#@DIR@#$dir#g" "$here/clearing.service" >/etc/systemd/system/clearing.service

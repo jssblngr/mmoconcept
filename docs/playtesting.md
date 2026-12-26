@@ -3040,6 +3040,44 @@ Two runs each. "Of full speed" is on the computer as it was at that moment, a li
 
 **Needs the Mac.** Whether one and ten are the right steps for trying builds.
 
+## 0.88 · The first native code
+
+**Change.** Who is in whose way, and who is near whom, can be worked out by a small library in Rust on a server that has it. [How it works](technical-architecture.md#the-native-part-of-a-big-battle). One sum in `advance` in [world.gd](../game/world.gd) is also done in a better order, for every server. Play itself is as it was.
+
+### New tests
+
+| Run | What it does | Time |
+| --- | --- | ---: |
+| `sh tools/native.sh` | Builds the library. It needs Rust | Some minutes the first time |
+| `sh tools/melee.sh` | Library against scripts. First `tests/melee.gd`: 90 creatures of every kind and 14 people thrown together at random 300 times, 75,009 comparisons to the last bit. Then ten battles of 40 against 60, each with another kind of creature, fought both ways | 45 s |
+
+`tests/melee.gd` says "no native part to compare" and ends with 3 if nobody has built it. That is not a pass. To see that it notices, the script was changed on purpose in small ways: a creature that may be hit under water, spacing a thousandth less, a reach a thousandth shorter, and a choice of target worth .088 where it is .09. Each was caught. Differences ten times smaller than that in the choice of target were not.
+
+### Measured
+
+Linux, Godot 4.7.2 (editor build), 26 December 2026, the same cloud computer as for 0.87. A step may take 16.7 ms. All in one run after another, on the cloud core.
+
+| Battle | 0.87.0 | 0.88 on scripts alone | 0.88 with the library | Digest, all three |
+| --- | ---: | ---: | ---: | --- |
+| 100 people, one elder mossback | 8 ms | 8 to 9 ms | 8 to 9 ms | `0bb3b677` |
+| 200 people, one elder mossback | 17 ms | 19 ms | 17 to 18 ms | `ed2101b5` |
+| 100 people, 100 hounds | 25 to 28 ms | 26 to 27 ms | **14 to 15 ms** | `18ad9fe9` |
+| 100 people, 300 hounds | 68 to 71 ms | 60 ms | **23 to 24 ms** | `9e19d341` |
+| 200 people, 300 hounds | 91 to 93 ms | 77 ms | **41 to 44 ms** | `5b1f2741` |
+
+- **Every battle ends as before,** with everybody in the same place.
+- **An ordinary evening gains nothing.** An exported server with 100 real encrypted clients hunting all over took 14.4 ms a step with the library and 14.3 without, at 60 steps a second both times. There is no crowd in which to look for anybody.
+- **What is slow now,** with 200 against 300, in a step of 42 ms: telling everybody what they see, 14 ms. Copying travellers to be saved, 5. The rest is spread thin over how people walk and creatures choose.
+- **People are pushed a long way in a crush.** Up to 5 m in one step with 100 hounds, 4 m with 300. That was so before. It is why a list of only the nearest would have been wrong now and then.
+
+### Checks
+
+**Linux, Godot 4.7.2, isolated saves, 26 December 2026.** 0 failures on 0.88.0: the seven core suites, accounts, sharing, `select -- client`, `chat -- client`, respawn, scribe, steady, wire, clothes, stall, danger, wild, tempers, creatures, archery and care, and `life.sh`, `shared.sh` and `online.sh`. In those last two the server had the library. Once more, with 0 failures, after joining the smoother start of the eyes that lie from `main`, and chunking and daze as well. And again on what went to `main`, with the lessons for the asking: 0 failures in all of these and in training, system, landmarks and `melee.sh`.
+
+**An exported Linux server** started with the library, without it, with `native=off` and with a library that isn't the right one, and closed as it should each time. A library cut short took it down at first, which is why there is now a `.sha256` to check. Since then it says that the library is damaged and goes on without.
+
+**Not tried:** building it on a Mac, on Windows or for ARM. The whole of `tools/package.sh`, because only the Linux template was at hand. A battle of real players.
+
 ## Something in the Blackspruce · the body only
 
 Step 1 of 3. Only how it looks and moves; nothing about it crosses the network yet. Linux, Godot 4.7.2, after the change. No run was made on the unchanged branch for comparison.

@@ -94,19 +94,31 @@ class Roster:
 	# The hour of the day, and seconds since this world began.
 	var hour := 14.0
 	var clock := 0.0
+	# On a server that has it, the native part (server/melee.gd). It knows where every
+	# creature is because each of them says so, whoever moves it.
+	var melee: RefCounted
 
 class Creature:
 	var home: Vector2
 	var point: Vector2:
 		set(value):
 			point = value
+			if melee:
+				melee.stand(place,value)
 			if bedded and not touched:
 				touched = true
 				stirred.append(place)
-	var definition: Dictionary
+	var definition: Dictionary:
+		set(value):
+			definition = value
+			if melee:
+				melee.know(place,value.radius,value.hold_off,value.reach,value.underfoot)
+	var melee: RefCounted     # as in the roster
 	var health: int:
 		set(value):
 			health = value
+			if melee:
+				melee.live(place,value>0)
 			if bedded and not touched:
 				touched = true
 				stirred.append(place)
@@ -525,6 +537,8 @@ func add(s: Creature):
 	roster.places[s.id] = s.place
 	roster.up[s.place] = true
 	roster.list.append(s)
+	if roster.melee:
+		rely_on(roster.melee)
 
 # Nobody at all, and room to begin again: a ship's stores once the rats are
 # dealt with (voyage/voyage.gd).
@@ -551,6 +565,8 @@ func only(keep: Array):
 		else:
 			s.health = 0
 			s.dead_time = -1e9
+	if roster.melee:
+		rely_on(roster.melee)
 
 func lie_down(s: Creature):
 	s.bed = Vector2i((s.point/SLEEP).floor())
@@ -642,7 +658,19 @@ func waken(points: Array,warm := {}) -> Array[Creature]:
 		roster.list.clear()
 		for i in order:
 			roster.list.append(actors[i])
+		if roster.melee:
+			roster.melee.muster(order)
 	return roster.list
+
+# From here on the native part does the sums it can (server/melee.gd).
+func rely_on(melee: RefCounted):
+	roster.melee = melee
+	for s in actors:
+		s.melee = melee
+		s.definition = s.definition
+		melee.stand(s.place,s.point)
+		melee.live(s.place,s.health>0)
+	melee.muster(PackedInt32Array(roster.list.map(func(s): return s.place)))
 
 # Everyone near a place, asleep or not, without waking them.
 func about(p: Vector2,radius: float) -> Array:
@@ -1027,6 +1055,9 @@ func advance_creature(s: Creature, dt: float):
 
 # Whom it could bump into before it next looks.
 func look_round(s: Creature):
+	if roster.melee:
+		s.near = roster.melee.look(s.place,ELBOWS)
+		return
 	s.near.clear()
 	if roster.list.size()<60:
 		for m in roster.list:
@@ -1392,11 +1423,14 @@ func move_creature(s: Creature,goal: Vector2,step: float):
 		next = slither(s,goal,step)
 	if not s.alert and step < goal.distance_to(s.point):
 		s.facing = s.point.direction_to(goal)
-	for i in s.near:
-		var other := actors[i]
-		var spacing: float = s.definition.radius + other.definition.radius
-		if other.health>0 and next.distance_to(other.point)<spacing:
-			next = other.point + other.point.direction_to(next)*spacing
+	if roster.melee:
+		next = roster.melee.settle(s.place,next,s.near)
+	else:
+		for i in s.near:
+			var other := actors[i]
+			var spacing: float = s.definition.radius + other.definition.radius
+			if other.health>0 and next.distance_to(other.point)<spacing:
+				next = other.point + other.point.direction_to(next)*spacing
 	if next != s.point:
 		s.point = motion.constrain(s.point,next,false)
 
@@ -1504,6 +1538,27 @@ func orient(heading: Vector2,active: bool) -> Vector2:
 		player.facing = intent.normalized()
 	return intent
 
+# Whom they are fighting, once everybody near has been looked at.
+func take_on(target: Creature):
+	if archery and archery.bow:
+		target = null            # the sword is away
+	engaged = target
+	player.exhausted = target!=null and player.balance<player.swing_cost
+
+# contact() for the n-th traveller of this tick, among the creatures the native part has
+# found near them (world.gd step). It says who shoves them, and they are shoved here.
+func jostle(n: int,intent: Vector2):
+	var melee := roster.melee
+	melee.face(n,player.facing,intent,intent.is_zero_approx(),engaged.place if engaged else -1)
+	while motion.storey==0:
+		var i: int = melee.meet(motion.point)
+		if i<0:
+			break
+		var s := actors[i]
+		motion.move_to(motion.constrain(motion.point,s.point-(s.point-motion.point).normalized()*s.definition.hold_off))
+	var found: int = melee.target()
+	take_on(actors[found] if found>=0 else null)
+
 # nearby: the creatures to look at; by default everyone who is up.
 func contact(intent: Vector2,dt: float,advance:=false,nearby=null):
 	if nearby==null:
@@ -1548,10 +1603,7 @@ func contact(intent: Vector2,dt: float,advance:=false,nearby=null):
 		if direction.length()<=kind.reach and score>best and not intent.is_zero_approx():
 			target = s
 			best = score
-	if archery and archery.bow:
-		target = null            # the sword is away
-	engaged = target
-	player.exhausted = target!=null and player.balance<player.swing_cost
+	take_on(target)
 	if advance:
 		for cry in cries:
 			if motion.storey==0 and in_hearing(cry,motion.point):

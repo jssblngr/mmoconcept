@@ -14,7 +14,7 @@ Requested by the creator on 25 December 2026: player limits, servers, costs, whe
 | Leave Godot? | **No,** neither for the game nor for the server. |
 | How many players? | **The server: up to 1,000 at once in one world,** in regions. One server holds about 100 today on a slow core, and an estimated 150 to 200 on a fast one. **The game: about 200 at once** with today's land and creatures, and only 25 to 70 in the newcomers' fields. |
 | How does it grow past one server? | **Regions of one world** (creator's decision, 25 December), and a waiting line (proposal). |
-| 100 to 200 people against a giant or a horde? | **A giant nearly works today. A horde of 300 is five times too slow,** and needs the busiest rules in native code. |
+| 100 to 200 people against a giant or a horde? | **A giant nearly works, and since 0.88.0 so do 100 hounds.** A horde of 300 runs at two thirds speed for 100 people and at two fifths for 200, [with the first native code](#a-giant-or-an-invasion). |
 | What does it cost in the US? | About **$51 a month** to begin, **$260 to $400** for a whole fast server. |
 | Where does the data live? | **Move from files to a SQLite database** before strangers play or anybody can trade. |
 | What first? | **Five faults,** which don't hurt with 5 players and would have stopped the world with 1,000 accounts. [Fixed in 0.87.0](#what-breaks-first). |
@@ -73,6 +73,18 @@ Bots in the real server code, all in one place, on this slow computer. A step ma
 | 100 people, 300 hounds | 59 to 65 ms | About a quarter speed |
 | **200 people, 300 hounds** | **85 to 87 ms** | **A fifth of full speed** |
 | The same, with only the loop above in native code | 59 ms | Between a quarter and a third |
+
+**Since then, in 0.88.0:** the first sums are in native code, and nothing about the fights has changed.
+
+| Battle (measured, on the same core) | 0.87 | 0.88 with the native part | Speed |
+| --- | ---: | ---: | --- |
+| 100 people, one elder mossback | 8 ms | 8 ms | Full |
+| 200 people, one elder mossback | 17 ms | 17 to 18 ms | Just under full |
+| 100 people, 100 hounds | 25 to 28 ms | **14 to 15 ms** | **Full** |
+| 100 people, 300 hounds | 68 to 71 ms | **24 ms** | **Two thirds** |
+| 200 people, 300 hounds | 91 to 93 ms | **41 to 44 ms** | **Two fifths** |
+
+On a core 1.5 to 2 times as fast, 100 against 300 would fit and 200 against 300 would nearly *(estimate)*. The points below were written before it.
 
 - **A faster computer alone won't do it.** At 1.5 to 2 times this core, 200 against 300 still takes 43 to 57 ms *(estimate)*.
 - **Most of the step would have to move:** how creatures choose and walk, how people walk round each other, and what each is told. I estimate 15 to 20 ms here and about 10 on a fast core. That is weeks of work, not days.
@@ -193,7 +205,7 @@ Each step is useful even if the next never happens.
 | **3. The ledger** | SQLite behind [vault.gd](../game/server/vault.gd), which was kept as the only way to storage for this. Exchanges in one step. Places saved every few seconds and not four times a second | Before trade or an open sign-up |
 | **4. The crossing experiment** | The hive on a second server. One traveller in and out. Kill either server at any moment | After 3 |
 | **5. Regions** | Pebblewick, the west, Fort Rostock, the hive | When 100 at once is a normal evening |
-| **6. A native module** | [A battle test](playtesting.md#087--faults-and-battles) in the repository: done in 0.87.0. Then the sums with one right answer, then the creatures | **Before** designing an invasion or a giant for 100. Not needed for ordinary evenings |
+| **6. A native module** | [A battle test](playtesting.md#087--faults-and-battles) in the repository: done in 0.87.0. The sums with one right answer: [begun in 0.88.0](technical-architecture.md#the-native-part-of-a-big-battle). Then what each is told, and the creatures | **Before** designing an invasion or a giant for 100. Not needed for ordinary evenings |
 | **7. Wider newcomers' fields** | More starter creatures, back sooner when many hunt | Before any public launch, whatever the server can do |
 
 Step 4 has worked if the pause is under a second and exactly one server ever holds the traveller, with everything they carried. If it can't be made to, stop and look at this review again.

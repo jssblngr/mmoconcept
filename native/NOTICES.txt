@@ -1,0 +1,12 @@
+The native part of a big battle, libmelee. Its own source is original project work,
+like the rest of the game's code. It is built with these libraries:
+
+godot-rust (crates godot, godot-core, godot-cell, godot-ffi, godot-macros) 0.5.6
+  Mozilla Public License 2.0, https://mozilla.org/MPL/2.0/
+  Unchanged. Source: https://github.com/godot-rust/gdext and https://crates.io/crates/godot/0.5.6
+glam 0.32.1
+  MIT or Apache License 2.0. Source: https://github.com/bitshifter/glam-rs
+libc 0.2.192
+  MIT or Apache License 2.0. Source: https://github.com/rust-lang/libc
+The Rust standard library
+  MIT or Apache License 2.0. Source: https://github.com/rust-lang/rust
