@@ -6,7 +6,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 
 ## After 0.86 · Lessons for the asking · 25 December 2026
 
-- **Playing alone, you can try out a build.** Collect materials, choose **Train** in your ledger, and press **D** for a lesson or **Shift+D** for ten. The materials don’t run out. What you learn this way stays learned.
+- **Playing alone, you can try out a build.** Collect materials, choose **Train** in your ledger, and press **S** for a lesson or **Shift+S** for ten. The materials don’t run out. What you learn this way stays learned.
 
 ## 0.86 · Your own clothes · 25 December 2026
 

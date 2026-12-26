@@ -250,7 +250,7 @@ func rested():
 func kept(book) -> bool:
 	return book.archive.valid_ledger(JSON.parse_string(JSON.stringify(book.record())))
 
-# Solo's D key (wardrobe.gd cram): lessons for the asking, in any skill there is,
+# Solo's S key (wardrobe.gd cram): lessons for the asking, in any skill there is,
 # past the end of a set and up to a cap, and always a traveller who can be saved.
 func crammed():
 	for role in ["Fighter","Healer"]:
@@ -304,12 +304,12 @@ func asked(scene):
 	b.manage("Poise","train")
 	var event := InputEventKey.new()
 	event.pressed = true
-	event.keycode = KEY_D
+	event.keycode = KEY_S
 	scene._unhandled_input(event)
-	check(b.level("Poise")==1 and "Poise 1" in scene.fight.events.back(),"D teaches a lesson and says so")
+	check(b.level("Poise")==1 and "Poise 1" in scene.fight.events.back(),"S teaches a lesson and says so")
 	event.shift_pressed = true
 	scene._unhandled_input(event)
-	check(b.level("Poise")==11 and scene.fight.player.capacity>100,"Shift+D ten, and they count at once")
+	check(b.level("Poise")==11 and scene.fight.player.capacity>100,"Shift+S ten, and they count at once")
 	scene.fight.player.health = 0
 	scene._unhandled_input(event)
 	check(b.level("Poise")==11,"not for the fallen")
