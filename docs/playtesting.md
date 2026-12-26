@@ -2870,3 +2870,13 @@ An earlier run of 60 on a slower moment of the same machine reached 55 of 60 tic
 **Linux, Godot 4.7.2, isolated saves, 25 December 2026.** 0 failures in the seven core suites, content, wire, satchel, training, needs, named, weapons, chest, folk, atlas, accounts, sharing, chunking, night, halfway, `select -- client`, fishing with `measure`, and some thirty others that touch shops, talk or saves. `life.sh`, `fishing.sh`, `shared.sh` and `online.sh` passed. `hands` missed its speed limit once (307 of 300 microseconds) with other tests beside it, and passed the next time. `expedition` fails here and on an untouched 0.83.0 alike, as it has for a while.
 
 **Expectations changed on purpose.** Protocol 75, and the count in `atlas`.
+
+## A test of eyes that lie · solo development only
+
+**What it is.** **D** in solo play: about twelve seconds in which a friend is seen as a walking dead tree, and two such trees as friends. A test for the creator's Mac, not a feature. No version, protocol or save changed. All of it is in `game/daze/`, and `coast.gd` loads it when the key is pressed.
+
+- **D** begins it, and pressed again clears it. **Shift+D** goes through four kinds: breath or shadow as the clue, each with the swaying and without.
+- Standing still holds it at its strongest, about 18 seconds in all. Walking, it is over in about 11. The trees stand about for another seven, so you can see whom you stood beside.
+- A press into somebody is a blow, as with any foe. They stagger. Nobody loses Health.
+
+**`tests/daze.gd`** (isolated storage, half a minute): nothing is loaded before the key and nothing is left after, never in shared play, nobody loses Health, the feet go where they are told, standing costs Balance and walking doesn't, their own moonlight shows who is who, a struck friend staggers, and F10, R, a fall or a jump elsewhere ends it cleanly. **`tests/daze_views.gd`** takes the pictures and, with `cost=1`, times one frame with and without each part.
