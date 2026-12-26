@@ -18,16 +18,28 @@ extends RefCounted
 #   go up and wait until it moves or goes out. So nobody stands in it for ever
 #   and takes them one after another.
 #
+# A flame calls them from further off than somebody in the dark, and keeps them off when
+# they have come. The Moon's blue light (moonlight.gd) is cold, and so is whoever stands
+# in it: they are noticed only from near. While nobody else is about, the pack stands
+# waiting among the stones, and turns after them. It keeps nobody off once they have
+# noticed, and a flame anywhere in it undoes it.
+#
 # e is the encounter of the traveller it minds, as in wild.gd.
 
 const Pose = preload("res://pose.gd")
 const Clock = preload("res://clock.gd")
 const HABIT := "shunner"
 # Creature.mood. STONE is what lie_down leaves everybody in.
-enum {STONE,WAKING=41,CLIMBING,ALOFT,DOWN,GATHER,DART,RUSH,BACK,STUNG,HOME,REEL,HAUL}
+enum {STONE,WAKING=41,CLIMBING,ALOFT,DOWN,GATHER,DART,RUSH,BACK,STUNG,HOME,REEL,HAUL,WAITS}
 
 const TORCH := 7.6           # metres a torch in the hand keeps them off, with nothing between
 const EMBER := 4.2           # and an ember
+const COLD_NEAR := 6.0       # how near somebody in the blue light is noticed
+const COLD_TURNS := 12.0     # and from where they lift their heads and turn
+const COLD_ABOUT := 44.0     # one of them so near, and nobody warm: they come down and wait
+const BEYOND := 3.0          # metres past the blue light in which they still show
+const SLOW := 1.5            # seconds more it takes one of them that stood waiting
+const ROUSED := 20.0         # seconds after they last minded somebody until cold helps again
 const LOOKS := .74           # how squarely somebody faces it to be looking at it
 const LOOKED := 15.0         # and from how near
 const NERVE := 8.5           # seconds unwatched until it dares
@@ -59,6 +71,8 @@ static func is_one(s) -> bool:
 class Sight:
 	var fires := []           # [where, how far it reaches, whether it is an ember]
 	var people := []          # [where, facing]
+	var blues := []           # [where, how far it reaches], the Moon's light on somebody
+	var homes := []           # the middle of every lot of stones in the world
 	var night := false
 	var dark := 0.0           # as Clock.deep: 1 when the last of the daylight has gone
 	var moon := 0.0
@@ -68,7 +82,8 @@ class Sight:
 	var all_of := -1
 	var on := {}              # encounter -> [when, how deep in the light its traveller stands]
 
-	# rows: [where, facing, a torch, an ember, how hard it rains] for whoever stands.
+	# rows: [where, facing, a torch, an ember, how hard it rains, how far their blue
+	# light reaches or 0] for whoever stands.
 	func look(hour: float,moonlight: float,now: float,rows: Array):
 		# Only when it is as dark as it gets. While there is light to see by, somebody
 		# would notice which stone goes.
@@ -81,12 +96,26 @@ class Sight:
 		clock = now
 		fires.clear()
 		people.clear()
+		blues.clear()
 		for r in rows:
+			if r.size()>5 and r[5]>0:
+				blues.append([r[0],r[5]])
 			people.append([r[0],r[1]])
 			if r[3]:
 				fires.append([r[0],EMBER,true])
 			if r[2]:
 				fires.append([r[0],TORCH*(1.0-.3*clampf(r[4],0,1)),false])
+
+	# Whether whoever stands here is as cold as the light on them. Not with a flame in it.
+	func cold(p: Vector2) -> bool:
+		for b in blues:
+			if p.distance_to(b[0])<=b[1] and fires.all(func(f): return f[0].distance_to(b[0])>b[1]):
+				return true
+		return false
+
+# How far this one's blue light reaches (moonlight.gd shown), if it stands on them fully.
+static func blue(shown_: Array) -> float:
+	return shown_[1] if shown_ and shown_[0]>.5 else 0.0
 
 # How deep in the light somewhere lies, in metres, or 0. A trunk or a rock between
 # throws a shadow, and they know how to use one.
@@ -147,15 +176,19 @@ static func seems(e,s,p: Vector2,facing: Vector2) -> float:
 # Whether whoever looks from here would see it, so that nobody's own computer knows
 # more than they do. By day a stone is a stone, whichever kind.
 static func shown(s,from: Vector2,sight: Sight) -> bool:
-	if s.unseen:
-		return false
+	return not s.unseen and seen_at(s.point,from,sight)
+
+static func seen_at(p: Vector2,from: Vector2,sight: Sight) -> bool:
 	if not sight.night:
 		return true
-	var d: float = from.distance_to(s.point)
+	var d: float = from.distance_to(p)
 	if d<=DARK_SIGHT or d<MOONSIGHT*sight.moon:
 		return true
 	for f in sight.fires:
-		if f[0].distance_to(s.point)<PALE:
+		if f[0].distance_to(p)<PALE:
+			return true
+	for b in sight.blues:
+		if b[0].distance_to(p)<b[1]+BEYOND:
 			return true
 	return false
 
@@ -176,10 +209,31 @@ static func heeds(s,p: Vector2,sight: Sight) -> bool:
 		return s.mood==STUNG and p.distance_to(s.point)<8.0
 	var k: Dictionary = s.definition
 	var far: float = k.watch_radius
+	if sight.blues and s.roused<sight.clock and sight.cold(p):
+		far = COLD_NEAR
 	for f in sight.fires:
-		if f[2] and f[0].distance_to(p)<.1:
-			far = k.ember_radius
+		if f[0].distance_to(p)<.1:
+			far = maxf(far,k.ember_radius if f[2] else k.torch_radius)
+			# One flame between two lots of stones calls the nearer one only.
+			if not nearest_home(s,p,sight):
+				return false
 	return p.distance_to(s.point)<far and p.distance_to(s.home)<k.leash
+
+static func nearest_home(s,p: Vector2,sight: Sight) -> bool:
+	var mine := INF
+	for h: Vector2 in sight.homes:
+		mine = minf(mine,h.distance_to(s.home))
+	for h: Vector2 in sight.homes:
+		if h.distance_to(s.home)>mine+1.0 and h.distance_to(p)<s.home.distance_to(p)-14.0:
+			return false
+	return true
+
+# The whole pack minds somebody now: whoever is cold is as good as warm for a while.
+static func rouse(e,s):
+	var until: float = e.roster.sight.clock+ROUSED
+	if s.roused<until-1.0:
+		for m in pack(e,s):
+			m.roused = until
 
 static func keeps(s,p: Vector2) -> bool:
 	var k: Dictionary = s.definition
@@ -321,6 +375,10 @@ static func face(s,p: Vector2,dt: float,rate:=6.0):
 static func advance(e,s,dt: float):
 	draw_lots(e,s)
 	var sight: Sight = e.roster.sight
+	if sight.homes.is_empty():
+		for den in e.motion.map.dens:
+			if den.creature==s.definition.get("kind","grafted"):
+				sight.homes.append(den.at)
 	if s.decoy:
 		s.alert = false
 		s.unseen = false
@@ -411,6 +469,8 @@ static func night(e,s,dt: float,sight: Sight):
 	var there: Vector2 = e.motion.point
 	var minds: bool = d<INF and heeds(s,there,sight)
 	var deep := covered(e) if minds else 0.0
+	if minds:
+		rouse(e,s)
 	# One of them fell by a light, or was shot at from one: not that light again.
 	var wary: bool = first.wary_until>sight.clock
 	if wary and minds and first.wary_at!=Vector2.INF and (first.wary_at.distance_to(there)>WARY or deep<=0):
@@ -431,7 +491,8 @@ static func night(e,s,dt: float,sight: Sight):
 			s.pose = Pose.WATCH
 			face(s,there,dt,2.0)
 			if s.since>1.5:
-				turn_to(s,BACK if lit(e.motion,sight,s.point)>0 else GATHER)
+				turn_to(s,BACK if lit(e.motion,sight,s.point)>0 else GATHER if minds or not cold_about(sight,s.den) else WAITS)
+		WAITS: waits(s,dt,minds,sight,mates.find(s))
 		ALOFT: aloft(e,s,dt,mates,first,minds and not wary,deep)
 		DOWN:
 			s.pose = Pose.CLIMB
@@ -549,6 +610,12 @@ static func aloft(e,s,dt: float,mates: Array,first,minds: bool,deep: float):
 	if not minds:
 		s.post = Vector2.INF
 		s.point = s.point.move_toward(s.den,4.0*dt)
+		var sight: Sight = e.roster.sight
+		if s.since>1.0 and sight.blues and s.roused<sight.clock and cold_about(sight,s.den) and unseen_by_all(sight,s.den):
+			s.point = s.den
+			s.unseen = false
+			turn_to(s,WAITS)
+			s.pose = Pose.EASY
 		return
 	var order := mates.find(s)
 	if s.post==Vector2.INF or lit(e.motion,e.roster.sight,s.post)>0 or s.post.distance_to(there)>18.0:
@@ -587,6 +654,37 @@ static func aloft(e,s,dt: float,mates: Array,first,minds: bool,deep: float):
 		s.point = s.post
 		turn_to(s,DOWN)
 		s.pose = Pose.CLIMB
+
+static func cold_about(sight: Sight,p: Vector2) -> bool:
+	return sight.people.any(func(q): return q[0].distance_to(p)<COLD_ABOUT and sight.cold(q[0]))
+
+static func unseen_by_all(sight: Sight,p: Vector2) -> bool:
+	return not sight.people.any(func(q): return seen_at(p,q[0],sight))
+
+# On its hands among the stones, with nobody warm about. It knows that something is
+# there, and not what.
+static func waits(s,dt: float,minds: bool,sight: Sight,order: int):
+	s.alert = false
+	if minds:
+		# It was at rest. In the dark they would still have to come down: whoever blunders
+		# into them by blue light is not to be worse off for it.
+		turn_to(s,WAKING)
+		s.since = -SLOW-.5*order
+		s.bold = 0.0
+		return
+	var best := INF
+	var there := Vector2.ZERO
+	for q in sight.people:
+		if q[0].distance_to(s.point)<best:
+			best = q[0].distance_to(s.point)
+			there = q[0]
+	s.pose = Pose.WATCH if best<COLD_TURNS else Pose.EASY
+	if best<COLD_TURNS:
+		face(s,there,dt,2.2)
+	if cold_about(sight,s.den):
+		s.since = 0.0
+	elif s.since>3.0 and unseen_by_all(sight,s.point):
+		vanish(s)
 
 # Its place on the edge of what the flame lights: from outside inward along its own
 # bearing, and through every shadow, until the light begins.
@@ -730,6 +828,7 @@ static func softened(e,s) -> float:
 	return SOFT[0] if lit(e.motion,sight,s.point)>.5 else 1.0
 
 static func struck(e,s,who: String):
+	rouse(e,s)
 	var now: float = e.roster.sight.clock
 	var other: bool = s.last_by!=who and now-s.last_at<TOGETHER
 	s.last_by = who
@@ -754,6 +853,7 @@ static func fallen(e,s):
 static func shot(e,s):
 	if folded(s):
 		return
+	rouse(e,s)
 	var first = lead(e,s)
 	first.wary_until = maxf(first.wary_until,e.roster.sight.clock+35.0)
 	first.wary_at = e.motion.point

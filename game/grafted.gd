@@ -45,8 +45,10 @@ var lean := 0.0
 const REACH := 14.0
 var caught := 0.0
 var flame := Vector3.UP
+var blue := 0.0          # and of the Moon's light on somebody: from that it doesn't duck
 var shy := 0.0
 static var fires := []          # [where, how strong], what burns near the traveller here
+static var blues := []          # [where, how far it reaches, how strong], the Moon's light on people
 static var watcher := Vector2.INF
 static var gaze := Vector2(0,1)
 var tow := 0.0          # 1 while its long arm has hold of something behind it (dragged.gd)
@@ -81,12 +83,14 @@ func reset():
 	swing = Vector2.ZERO
 	slack = 0
 	caught = 0
+	blue = 0
 	shy = 0
 	felt = Vector2.INF
 	side = INF
 
 # Once a frame, before they are shown (coast.gd).
-static func look_round(slots: Array,me: Vector2,facing: Vector2):
+static func look_round(slots: Array,me: Vector2,facing: Vector2,moonlit:=[]):
+	blues = moonlit
 	fires.clear()
 	for slot in slots:
 		if slot.lamp.visible and slot.place!=null and slot.place.fire:
@@ -107,6 +111,13 @@ func catch_light(dt: float,fold: float):
 	var seen: bool = watcher!=Vector2.INF and at.distance_to(watcher)>2.2 and gaze.dot(watcher.direction_to(at))>.86
 	# Down at once, and up again slowly.
 	shy = move_toward(shy,1.0 if seen and b.moving<.9 else 0.0,dt*(2.6 if seen else .5))
+	var cold := 0.0
+	for light in blues:
+		var far: float = here.distance_to(light[0])
+		cold = maxf(cold,light[2]*(1-smoothstep(light[1],light[1]+4.0,far)))
+		if cold>best and far>.1:
+			flame = here.direction_to(light[0])
+	blue = lerpf(blue,cold*(1-best)*(1-smoothstep(0,.5,fold)),minf(1,dt*4))
 	caught = lerpf(caught,best*(1-.85*shy)*(1-smoothstep(0,.5,fold)),minf(1,dt*6))
 
 # A strip whose shape the shader makes: UV.x is how far along, UV.y which side.
@@ -362,6 +373,7 @@ func fall_apart(s):
 		b.reach(l,l.tip.lerp(flat,drop)+sunk,b.tilt(-25*drop*(1 if i%2 else -1),0),1.0)
 	slack = minf(1,t0/1.1)
 	caught *= .9
+	blue *= .9
 	tell(1-smoothstep(3.0,5.0,t0))
 
 func bounce(t: float,at: float,long: float) -> float:

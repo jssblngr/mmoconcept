@@ -123,7 +123,12 @@ void fragment() {
 	} else {
 		EMISSION = COLOR.rgb * mood.z;
 	}
-	if (k == WOOD) {
+	if (mood.z < 0.0 && k >= STONE) {
+		// The Moon's light on somebody: all of it shows a little, and the pale wood most.
+		vec3 way = normalize((VIEW_MATRIX * vec4(mire, 0.0)).xyz);
+		float lit = 0.35 + 0.65 * clamp(dot(n, way) * 0.7 + 0.3, 0.0, 1.0);
+		EMISSION = mix(vec3(dot(color, vec3(0.333))), color, 0.4) * vec3(0.55, 0.76, 1.15) * -mood.z * lit * (k == WOOD ? 1.0 : 0.85);
+	} else if (k == WOOD) {
 		// Pale worn wood catches a flame from further off than the rest of it
 		// (grafted.gd): mood.z is how much, mire which way the flame is.
 		vec3 way = normalize((VIEW_MATRIX * vec4(mire, 0.0)).xyz);

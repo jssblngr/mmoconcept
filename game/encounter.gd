@@ -269,6 +269,7 @@ class Creature:
 	var bold := 0.0
 	var post := Vector2.INF
 	var looks_at := 0.0
+	var roused := -100.0      # until when the cold of a blue light hides nobody from it
 	var hauled := -100.0      # when it last had somebody in tow (dragged.gd), and when
 	var moved_at := -100.0    # it was last moved with nobody on their feet to mind
 	var cast := -1

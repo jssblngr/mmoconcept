@@ -11,6 +11,7 @@ const Pose = preload("res://pose.gd")
 const Picture = preload("res://picture.gd")
 const Country = preload("res://country.gd")
 const Wardrobe = preload("res://wardrobe.gd")
+const Moonlight = preload("res://moonlight.gd")
 const DT := 1.0/60
 
 var failures := 0
@@ -41,6 +42,9 @@ func _initialize():
 	one_for_a_light()
 	ember()
 	shot()
+	called()
+	cold()
+	cold_undone()
 	print("Shun failures ",failures)
 	quit(1 if failures else 0)
 
@@ -325,3 +329,121 @@ func shot():
 		check(real(w).all(func(m): return m.unseen or m.health<=0),"they don't stand there to be shot")
 	else:
 		check(false,"none stood at the edge to be shot at")
+
+# Somebody with a flame, or without, so far from every one of them: does any come?
+func comes(far: float,carry: String) -> bool:
+	var w := fresh(23.0)
+	var a = w.people.Ada
+	if carry=="torch":
+		torch(a)
+	if carry=="blue":
+		moonlit(a)
+	var at := middle()
+	run(w,.1,func(): a.fight.motion.point = middle()+Vector2(0,-120))
+	for i in 400:
+		at += Vector2(0,-.25)
+		if real(w).all(func(s): return s.den.distance_to(at)>far):
+			break
+	run(w,3.0,func(): a.fight.motion.point = at)
+	return real(w).any(func(s): return s.roused>0)
+
+func moonlit(g):
+	Moonlight.lent = true
+	g.book.moon.on = true
+	g.fight.player.spirit_max = 1e5
+	g.fight.player.spirit = 1e5
+
+func called():
+	check(not comes(36.0,"") and comes(29.0,""),"in the dark they mind whoever is within 32 m")
+	check(comes(39.0,"torch") and not comes(44.0,"torch"),"a torch calls them from 42")
+	# Between two lots of stones only the nearer hears the call.
+	var sight := Shun.Sight.new()
+	sight.homes = [Vector2(0,0),Vector2(60,0)]
+	var one = Encounter.Creature.new(Encounter.KINDS.grafted.forms[0],Vector2(5,0))
+	var other = Encounter.Creature.new(Encounter.KINDS.grafted.forms[0],Vector2(55,0))
+	for s in [one,other]:
+		s.home = s.point
+	sight.look(23.0,0.0,1.0,[[Vector2(20,0),Vector2.UP,true,false,0.0]])
+	check(Shun.heeds(one,Vector2(20,0),sight) and not Shun.heeds(other,Vector2(20,0),sight),"one torch never calls two lots of them")
+	var w := fresh(23.0)
+	run(w,1.0)
+	check(w.habitat.roster.sight.homes.size()==1,"they know where their stones are")
+
+# In the Moon's blue light: seen, turned after, and left alone but from near.
+func cold():
+	check(not comes(10.0,"blue"),"whoever stands in blue light at 10 m is not noticed")
+	var w := fresh(23.0,3)
+	var a = w.people.Ada
+	var b = w.people.Bo
+	var c = w.people.Cy
+	moonlit(a)
+	# Off to the side of the nearest of them, with a friend at the edge of the light.
+	var where := [middle()+Vector2(0,-45)]
+	var place := func():
+		a.fight.motion.point = where[0]
+		b.fight.motion.point = where[0]+Vector2(-3,-5)
+		c.fight.motion.point = middle()+Vector2(0,-200)
+	run(w,8.0,place)
+	where[0] = middle()+Vector2(0,-32)
+	run(w,8.0,place)
+	var sight = w.habitat.roster.sight
+	check(real(w).filter(func(s): return s.health>0).all(func(s): return s.mood==Shun.WAITS and not s.unseen),"with nobody warm about they stand and wait")
+	check(real(w).all(func(s): return not Shun.shown(s,where[0],sight)),"and from afar nobody is told")
+	# Nearer, until the first of them is at nine metres.
+	for i in 200:
+		if real(w).any(func(s): return s.point.distance_to(where[0])<9.0):
+			break
+		where[0] += Vector2(0,.2)
+	run(w,10.0,place)
+	var near = null
+	for s in real(w):
+		if near==null or s.point.distance_to(where[0])<near.point.distance_to(where[0]):
+			near = s
+	check(near.mood==Shun.WAITS and near.pose==Pose.WATCH and near.facing.dot(near.point.direction_to(where[0]))>.9,"at nine metres it lifts its head and turns after them")
+	check(real(w).all(func(s): return s.roused<0),"and none has noticed anybody, the friend neither")
+	check(Shun.shown(near,where[0],sight),"by blue light it is seen")
+	check(real(w).all(func(s): return Shun.shown(s,where[0],sight)==(s.point.distance_to(where[0])<8.0+Shun.BEYOND or s.point.distance_to(where[0])<=Shun.DARK_SIGHT)),"as far as the light goes and a little further, and no more")
+	for s in real(w):
+		if s.point.distance_to(where[0])>8.0+Shun.BEYOND+1.0:
+			var told: Array = w.snapshot(a)[11]
+			check(not s.place in told,"nor told of")
+	where[0] += where[0].direction_to(near.point)*(where[0].distance_to(near.point)-5.0)
+	run(w,1.0,place)
+	check(real(w).all(func(s): return s.roused>0),"at five it has, and so have all of them")
+	where[0] = middle()+Vector2(0,-24)
+	run(w,6.0,place)
+	check(real(w).any(func(s): return s.mood in [Shun.GATHER,Shun.RUSH]),"and then blue light keeps nobody off")
+
+# What undoes it: a flame in it, a blow, somebody warm.
+func cold_undone():
+	for what in ["torch","ember","blow","gone","day"]:
+		var w := fresh(23.0,2)
+		var a = w.people.Ada
+		var b = w.people.Bo
+		moonlit(a)
+		var where := [middle()+Vector2(0,-45)]
+		var place := func():
+			a.fight.motion.point = where[0]
+			b.fight.motion.point = where[0]+Vector2(3,0)
+		run(w,6.0,place)
+		where[0] = middle()+Vector2(0,-24)
+		run(w,6.0,place)
+		check(real(w).all(func(s): return s.mood==Shun.WAITS),what+": they wait")
+		if what=="torch":
+			torch(b)
+		elif what=="ember":
+			b.book.profession = "Healer"
+			b.book.stone = true
+		elif what=="blow":
+			Shun.struck(a.fight,real(w)[0],"Bo")
+		elif what=="gone":
+			a.book.moon.on = false
+		else:
+			w.clock.hour = 9.0
+		run(w,2.0,place)
+		if what=="day":
+			run(w,3.0,place)
+			check(real(w).all(func(s): return s.mood==Shun.STONE and s.pose==Pose.HIDE),"by day they are stones again")
+		else:
+			check(real(w).all(func(s): return s.roused>0),what+": and that's the end of it")
+	Moonlight.lent = false
