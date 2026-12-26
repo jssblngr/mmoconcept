@@ -14,7 +14,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **The first start takes longer,** up to a minute or two behind the loading bar. After that it is quicker than before.
 - **Windows and Linux are as they were.**
 
-**Open: which look?** The creator saw Metal without the matching and said "just me or does the game look way better on metal". Outdoors it does: softer sun, less acid greens, more to see in the shadows. Left as it is, though, boats and barrels go nearly black, the sea milky and hounds grey. Since both renderers now give the same picture, a softer light could be painted once for everybody. Not decided, not begun.
+**The look stays as it is, at the creator's word.** Seen without the matching, Metal had looked "way better" to the creator: softer sun, less acid greens, more to see in the shadows, though boats and barrels go too dark, the sea milky and hounds grey. Offered that softer light for everybody or today's look, the creator chose: "Keep today's look".
 
 ![Today, Metal as it comes, and Metal matched](art/metal/three-looks.jpg)
 
