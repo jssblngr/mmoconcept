@@ -73,9 +73,9 @@ Eight lots of nine stones lie in the forest east and northeast of Fort Rostock, 
 
 | The same ones, with one torch, for two and a half minutes | Comes through | Health lost | Of them fallen |
 |---|---:|---:|---:|
-| Fighter alone, 60 ranks, always looks one way | 33% | 120 | 0.3 |
-| Fighter alone, 200 ranks, always looks one way | 100% | 105 | 1.0 |
-| Fighter alone, 60 ranks, turns round and round | 100% | 82 | 0 |
+| Fighter alone, 60 ranks, always looks one way | 0 to 33% | 120 to 130 | 0 to 0.3 |
+| Fighter alone, 200 ranks, always looks one way | 100% | 105 to 113 | 1.0 |
+| Fighter alone, 60 ranks, turns round and round | 67 to 100% | 82 to 99 | 0 |
 | Two Fighters and a Healer, 60 ranks, back to back | 100% | 27 | 0.7 |
 
 **To look at them on a Mac, solo, unharmed:** **Shift+W** takes you to a clearing northeast of Fort Rostock, late in the evening. The wolves that live there keep out of sight for as long as it lasts, and nothing can hurt you. Light your torch with **F**. Five of them come and keep to the edge of your light. You can't hurt them either. Each further **Shift+W** asks for something else: fold up, strike, fall apart, and at last it takes you to a real lot of stones, where nothing is held back.
