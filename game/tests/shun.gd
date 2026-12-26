@@ -36,6 +36,7 @@ func _initialize():
 	light()
 	stones()
 	mornings()
+	dusk()
 	told()
 	edge()
 	dark()
@@ -170,8 +171,11 @@ func mornings():
 		w.people.Ada.fight.motion.point = middle()+Vector2(0,-14)
 		run(w,6)
 		w.clock.hour = 12.0
-		w.people.Ada.fight.motion.point = middle()+Vector2(0,-40)
-		run(w,45)
+		# Nobody is by at sunrise, and then somebody comes walking.
+		var south := [90.0]
+		run(w,9,func():
+			south[0] -= 6.5*DT
+			w.people.Ada.fight.motion.point = middle()+Vector2(0,-south[0]))
 		check(range(lay.size()).all(func(i): return w.habitat.actors[i].point.distance_to(lay[i])<.01),"on day %d they lie where they lay" % day)
 	check(drawn.size()>=4,"but it isn't always the same ones (%d of 8)" % drawn.size())
 	# The secret is the server's: two worlds with the same ground differ.
@@ -179,6 +183,21 @@ func mornings():
 	var other := fresh(12.0)
 	run(other,.2)
 	check(other.habitat.actors.map(func(s): return s.id)==a,"what a client knows of them is the same in every world")
+
+# While there is daylight to see by, none of them moves.
+func dusk():
+	var w := fresh(20.9)
+	run(w,20)
+	check(w.habitat.actors.all(func(s): return not s.unseen and s.pose==Pose.HIDE),"at dusk they still lie there, all of them")
+	w.clock.hour = 23.0
+	run(w,20)
+	check(real(w).any(func(s): return s.mood!=Shun.STONE),"and later they don't")
+	# Beaten in the dark, they stay away for a while.
+	var first = Shun.lead(w.habitat,w.habitat.actors[0])
+	first.wary_until = w.habitat.roster.clock+60.0
+	first.wary_at = Vector2.INF
+	run(w,30)
+	check(real(w).all(func(s): return s.unseen),"when most of them have fallen the rest stay away")
 
 # What is told, and what isn't.
 func told():
@@ -286,11 +305,14 @@ func ember():
 		var g = w.people.Ada
 		g.book.profession = "Healer"
 		g.book.dark = false
-		g.fight.motion.point = motion.resume(middle()+Vector2(0,-43))
-		w.steer(g,1,Vector2.ZERO,false)
+		g.fight.motion.point = motion.resume(middle()+Vector2(0,-50))
+		run(w,.2)
+		# Forty metres from the nearest that isn't a stone.
+		var nearest: float = real(w).map(func(s): return s.den.distance_to(g.fight.motion.point)).min()
+		g.fight.motion.point += Vector2(0,nearest-40)
 		run(w,14,func(): g.book.stone = held)
 		var came: bool = real(w).any(func(s): return s.post!=Vector2.INF or s.mood in [Shun.DOWN,Shun.GATHER,Shun.RUSH])
-		check(came==held,"an ember in the hand is felt at 43 m" if held else "without it nobody that far is")
+		check(came==held,"an ember in the hand is felt at 40 m" if held else "without it nobody that far is")
 
 # Shot at, they are gone.
 func shot():

@@ -21,7 +21,7 @@ extends RefCounted
 # e is the encounter of the traveller it minds, as in wild.gd.
 
 const Pose = preload("res://pose.gd")
-const Ground = preload("res://world/ground.gd")
+const Clock = preload("res://clock.gd")
 const HABIT := "shunner"
 # Creature.mood. STONE is what lie_down leaves everybody in.
 enum {STONE,WAKING=41,CLIMBING,ALOFT,DOWN,GATHER,DART,RUSH,BACK,STUNG,HOME,REEL}
@@ -59,6 +59,7 @@ class Sight:
 	var fires := []           # [where, how far it reaches, whether it is an ember]
 	var people := []          # [where, facing]
 	var night := false
+	var dark := 0.0           # as Clock.deep: 1 when the last of the daylight has gone
 	var moon := 0.0
 	var mornings := 0
 	var clock := 0.0
@@ -66,10 +67,13 @@ class Sight:
 
 	# rows: [where, facing, a torch, an ember, how hard it rains] for whoever stands.
 	func look(hour: float,moonlight: float,now: float,rows: Array):
-		var dark: bool = hour<5.2 or hour>=20.8
-		if night and not dark:
+		# Only when it is as dark as it gets. While there is light to see by, somebody
+		# would notice which stone goes.
+		dark = Clock.deep(hour)
+		var late: bool = dark>.97
+		if night and not late:
 			mornings += 1
-		night = dark
+		night = late
 		moon = moonlight
 		clock = now
 		fires.clear()
@@ -317,13 +321,15 @@ static func lie(s):
 
 static func day(e,s,dt: float,sight: Sight):
 	s.alert = false
-	if s.unseen:
-		# Down again when nobody is by to see which stone comes back.
-		if nobody_by(sight,s.den,20.0):
-			lie(s)
-		return
-	if s.mood==STONE:
+	if s.mood==STONE and not s.unseen and s.point.distance_squared_to(s.den)<.01:
 		s.pose = Pose.HIDE
+		return
+	# Back in its place at once when nobody is by to see which stone comes back.
+	# One that lay down to sleep on its way (encounter.gd lie_down) does the same.
+	if nobody_by(sight,s.den,14.0 if sight.dark>.9 else 50.0) and (s.unseen or nobody_by(sight,s.point,50.0)):
+		lie(s)
+		return
+	if s.unseen:
 		return
 	s.pose = Pose.EASY
 	if s.mood!=HOME:
@@ -374,12 +380,12 @@ static func night(e,s,dt: float,sight: Sight):
 	var deep := covered(e) if minds else 0.0
 	# One of them fell by a light, or was shot at from one: not that light again.
 	var wary: bool = first.wary_until>sight.clock
-	if wary and minds and (first.wary_at.distance_to(there)>WARY or deep<=0 and first.wary_at!=Vector2.INF):
+	if wary and minds and first.wary_at!=Vector2.INF and (first.wary_at.distance_to(there)>WARY or deep<=0):
 		first.wary_until = 0.0
 		wary = false
 	match s.mood:
 		STONE,HOME:
-			if s.unseen or nobody_by(sight,s.point,13.0):
+			if s.unseen or not sight.people.any(func(q): return shown(s,q[0],sight)):
 				s.unseen = true
 				s.alert = false
 				turn_to(s,ALOFT)
@@ -431,7 +437,13 @@ static func night(e,s,dt: float,sight: Sight):
 				return
 			s.alert = true
 			strike_at(e,s,dt,d,k.chase_speed*1.12)
-		RUSH: rush(e,s,dt,d,mates,first,minds,deep,sight)
+		RUSH:
+			if wary:
+				s.alert = false
+				s.post = Vector2.INF
+				turn_to(s,CLIMBING)
+			else:
+				rush(e,s,dt,d,mates,first,minds,deep,sight)
 		REEL:
 			s.alert = false
 			s.pose = Pose.DAZED
