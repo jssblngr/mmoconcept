@@ -956,7 +956,7 @@ To see a Mac the old way, add `--rendering-method gl_compatibility` when startin
 
 ## A step moves, a picture poses
 
-**After 0.89.0.** The world takes sixty steps a second, however often it is drawn. A computer that falls behind takes up to eight steps before the next picture. Until now every step also worked out what everybody looks like: legs, cloth, the tail of a hound. In a crowd that was four fifths of a step, for poses nobody ever saw.
+**After 0.90.0.** The world takes sixty steps a second, however often it is drawn. A computer that falls behind takes up to eight steps before the next picture. Until now every step also worked out what everybody looks like: legs, cloth, the tail of a hound. In a crowd that was four fifths of a step, for poses nobody ever saw.
 
 - **The step says where they are.** `move` in [companion.gd](../game/companion.gd) and [beast.gd](../game/beast.gd) sets the place, and adds up the time and the ground gone since the last pose. Godot smooths places between two steps, so those can't wait.
 - **The picture says what they look like there.** `pose_everybody` in [coast.gd](../game/coast.gd) runs before each picture, and `take_shape` works out one pose for all of that time. The drops of a blow ([blows.gd](../game/blows.gd)) wait for it as well.

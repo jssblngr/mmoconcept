@@ -14,6 +14,7 @@ const Encounter = preload("res://encounter.gd")
 const Shun = preload("res://shun.gd")
 const Wardrobe = preload("res://wardrobe.gd")
 const Care = preload("res://care.gd")
+const Moonlight = preload("res://moonlight.gd")
 const NAMES := ["Brand","Corin","Dara","Ewan","Fenn"]
 const DT := 1.0/60
 
@@ -56,8 +57,8 @@ func _initialize():
 	everything = motion.map.dens
 	lots = all
 	motion.map.dens = all.filter(func(d): return d.name==den)
-	for part in ["alone","light","company","dark","neighbours","row_of_many"]:
-		if parts.is_empty() and part not in ["neighbours","row_of_many"] or part in parts:
+	for part in ["alone","light","company","dark","neighbours","row_of_many","led"]:
+		if parts.is_empty() and part not in ["neighbours","row_of_many","led"] or part in parts:
 			call(part)
 	print("Shun fight failures ",failures)
 	quit(1 if failures else 0)
@@ -262,3 +263,82 @@ func row_of_many():
 		kills += r.kills
 		hurt += r.hurt
 	print("CELL %s | all up %d of %d | anyone up %d | fallen of them %.1f | Health lost %.0f" % [" ".join(cell),all_up,seeds,some_up,float(kills)/seeds,hurt/seeds])
+
+# Somebody with a blue light goes across a clearing, alone or with others behind them.
+#   ... -- led cell=FFFF,150,round,run seeds=40     plan: round or straight; pace: run or walk;
+# and dark for the same without the light
+# round: they see who stands in the light and keep away from them, as a person would.
+func led():
+	Moonlight.lent = true
+	var fell := 0
+	var stuck := 0
+	var quiet := 0
+	var hurt := 0.0
+	for i in seeds:
+		motion.map.dens = [lots[i%lots.size()]]
+		var r := cross(cell[0].length(),int(cell[1]),cell[2],cell[3],i+1)
+		fell += int(r.fell)
+		stuck += int(not r.through and not r.fell)
+		quiet += int(r.quiet)
+		hurt += r.hurt
+	print("CELL led %s | nobody falls %d of %d | but stuck on a tree %d | never noticed %d | Health lost %.0f" % [" ".join(cell),seeds-fell,seeds,stuck,quiet,hurt/seeds])
+
+func cross(many: int,ranks: int,plan: String,pace: String,seed_: int) -> Dictionary:
+	seed(seed_)
+	again += 1
+	var w := World.new(motion,"user://shun%d" % again)
+	w.clock.running = false
+	w.clock.hour = 23.0
+	w.clock.moon = 0.0
+	w.habitat.rng.seed = seed_
+	w.habitat.spawn_rng.seed = seed_
+	w.habitat.roster.secret = seed_
+	w.habitat.populate()
+	var middle: Vector2 = motion.map.dens[0].at
+	var way := Vector2.from_angle(seed_*2.39996)
+	var party := []
+	for i in many:
+		w.join(NAMES[i],i+2)
+		var g = w.people[NAMES[i]]
+		g.book.profession = "Fighter"
+		var skills: Dictionary = Balance.spread("Fighter","even",ranks)
+		for skill in skills:
+			g.book.lessons[skill] = Training.threshold(skills[skill])
+			g.book.practice += g.book.lessons[skill]
+		g.book.apply_training()
+		g.fight.player.health = g.fight.player.vitality
+		g.fight.player.spirit = g.fight.player.spirit_max
+		g.fight.motion.point = motion.resume(middle-way*(46+1.5*i))
+		party.append(g)
+	party[0].book.moon.on = not (cell.size()>4 and cell[4]=="dark")
+	var hurt := 0.0
+	var goal := middle+way*48.0
+	for t in 60*60:
+		for i in many:
+			var g = party[i]
+			g.set_meta("was",g.fight.player.health)
+			if g.fight.player.health<=0:
+				continue
+			var at: Vector2 = g.fight.motion.point
+			var to: Vector2 = at.direction_to(goal)
+			if i:
+				var before: Vector2 = party[i-1].fight.motion.point
+				to = at.direction_to(before)*clampf((at.distance_to(before)-1.3)*1.2,0,1)
+			elif plan=="round":
+				# What the light shows them, and no more.
+				for s in w.habitat.actors:
+					if s.health>0 and Shun.shown(s,at,w.habitat.roster.sight) and s.pose!=9:
+						var d: float = s.point.distance_to(at)
+						if d<11.0:
+							var off: Vector2 = s.point.direction_to(at)
+							var past := off.orthogonal()
+							to += (off*1.1+past*(1.0 if past.dot(at.direction_to(goal))>0 else -1.0)*.9)*(11.0-d)/3.2
+			var speed := 1.0 if pace=="run" else .5
+			w.steer(g,g.sequence+1,to.limit_length(1.0)*speed,to.length()>.05)
+		w.step()
+		for g in party:
+			hurt += maxf(0,g.get_meta("was")-g.fight.player.health)
+		if party.all(func(g): return g.fight.player.health<=0 or g.fight.motion.point.distance_to(goal)<9.0):
+			break
+	return {"fell":party.any(func(g): return g.fight.player.health<=0),"through":party.all(func(g): return g.fight.player.health>0 and g.fight.motion.point.distance_to(middle)>34.0 and (g.fight.motion.point-middle).dot(way)>0),
+		"quiet":w.habitat.actors.all(func(s): return s.decoy or s.roused<0),"hurt":hurt}

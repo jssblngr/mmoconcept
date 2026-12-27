@@ -1422,7 +1422,7 @@ func look_about(everybody: Array):
 	for g: Guest in everybody:
 		if g.up and g.fight.motion.storey==0:
 			var f = g.fight
-			rows.append([g.at,f.player.facing,g.book.holding(Wardrobe.TORCH)!="",f.care.equipped(g.book),f.motion.rain()])
+			rows.append([g.at,f.player.facing,g.book.holding(Wardrobe.TORCH)!="",f.care.equipped(g.book),f.motion.rain(),Encounter.Shun.blue(Moonlight.shown(g.book)) if not Moonlight.idle(g.book) else 0.0])
 	habitat.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),habitat.roster.clock,rows)
 
 # Each traveller fights with the creatures near them, in roster order.

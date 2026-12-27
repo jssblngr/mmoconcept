@@ -642,7 +642,8 @@ func colour(s):
 	var shine: float = look.get("shine",0.0)*(1.0 if s.alert else .25)
 	var mood := Vector3(snappedf(struck,.02),snappedf(mud,.02),snappedf(shine,.05))
 	if puppet:
-		mood.z = snappedf(puppet.caught,.01)
+		# Below nothing: it is blue light that it catches.
+		mood.z = snappedf(puppet.caught if puppet.caught>=puppet.blue else -puppet.blue,.01)
 		if puppet.flame.distance_squared_to(toward)>.002:
 			toward = puppet.flame
 			fur.set_shader_parameter("mire",toward)

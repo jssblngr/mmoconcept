@@ -1,4 +1,4 @@
-# Thrice Owed · POC 0.88.1
+# Thrice Owed · POC 0.90.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Speed up the big fight".
 
-**Built and tested on Linux, not on `main`,** on the branch `claude/dreamy-planck-d422kb`. Not measured on the creator's Mac yet. Joined with 0.89.0. Version, protocol, saves and land as there, so nobody on 0.89.0 has to update together.
+**On `main` since 27 December, at the creator's word:** "Merge, update and test". Built and tested on Linux, joined with 0.90.0. Version, protocol, saves and land as there, so nobody on 0.90.0 has to update together.
 
 - **People and creatures are posed once for every picture,** not sixty times a second. A computer that fell behind used to pose everybody up to eight times before it drew them once, and fell further behind by it. [How](technical-architecture.md#a-step-moves-a-picture-poses)
 - **On the slow test computer 100 people against 100 hounds went from 3 to 13 pictures a second,** and the step that moves everybody from 33 to 4 ms. What it draws is not in that. [Results](playtesting.md#everybody-posed-once-a-picture)
@@ -14,10 +14,22 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **It helps everywhere people or creatures come together,** on Windows and Linux as well.
 
 **Mac route, five minutes.**
-1. Quit Godot, get this version, open the project once, let the import finish and quit.
+1. Quit Godot, pull `main`, open the project once, let the import finish and quit.
 2. Double-click **Battle Kettlewick.command**. Press Return twice, then type `m` and press Return. Touch nothing until the window closes, about two minutes later.
 3. *To send:* the lines that begin with "Battle". They were 11, 9, 9 and 8 frames a second before.
 4. Once more, with Return three times, to walk about in it. *To judge:* is it a fight you could play now? Does anybody move oddly?
+
+## 0.90 · Warm and cold · 26 December
+
+**Creator direction.** After playing 0.89: "works great!", a question about what draws the new creatures and what keeps them off, and then "Yes, match the story".
+
+**On `main` since 26 December.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.90.0`, protocol 81, saves and land as in 0.89. What changed, with the figures and the Mac route, is on the [bestiary's spoiler page](bestiary.md#something-in-the-blackspruce).
+
+## 0.89 · Quiet no more · 26 December
+
+**Creator direction.** "Build the Grafted", of a picture from the game "this is terrifying and awesome", and of the figures "Keep this strength".
+
+**On `main` since 26 December.** Built and tested on Linux, then played by the creator on the Mac: "works great!" Version `0.89.0`, protocol 80, archive 30 as before, tile check `c380fff530a0`. **Host and players update together.** Everything about it is on the [bestiary's spoiler page](bestiary.md#something-in-the-blackspruce). No page a player reads says more than that the woods by Fort Rostock are less quiet at night.
 
 ## Macs draw by Metal · 26 December
 

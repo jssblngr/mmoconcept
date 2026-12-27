@@ -3149,6 +3149,16 @@ The Mac's frame rate is unknown until it's tried.
 
 **Joined with main 0.87.0** and run again: the same suites, daze and life, 0 failures. Not run: accounts, sharing, select, shared and online, because this changes nothing that is sent or saved.
 
+## Something in the Blackspruce · warm and cold
+
+Version 0.90.0, protocol 81. The creator, after playing 0.89.0: "works great!" And on what didn't fit the story: "Yes, match the story".
+
+- `tests/shun.gd` has three new parts, 0 failures: how far a torch calls and that it calls one lot only; what stands in blue light, who is noticed, what is told; what undoes it (a torch, an ember, a blow, the light going out, morning).
+- [Crossing a clearing by blue light](bestiary.md#how-strong-beside-its-neighbours), eleven rows of forty. Bots are clumsy: in 6 to 8 of 40 they stuck on a tree on the way round.
+- The first try was the wrong way round: they stand on the ground by blue light, so a blunder cost more than running through in the dark. Now one that was waiting takes 3 seconds or more to be up.
+- They could hardly be seen by blue light. Now all of it catches some. Looked at with OpenGL and with Mobile on Linux.
+- **On the Mac, solo:** Shift+F3 lends a blue light. Then look whether you can count them by it.
+
 ## Something in the Blackspruce · joined with Metal
 
 Version 0.89.0, protocol 80, all three steps on main 40a5be5e. Linux, Godot 4.7.2.
@@ -3300,3 +3310,5 @@ That is somebody close by, whose cloak hangs up to 9 cm differently as well. Hou
 - **`archery` failed on `main` too.** It shot every kind of creature and wanted an answer, and the one in the Blackspruce is a stone while it is folded up. Now it shoots one that is up, and sees that the stone gives nothing away. The game itself was right.
 - **`hands` fails one check here,** with this change and without it: ten people at eight works should add under 0.3 ms to the server's step, and add 0.42 on this slow computer.
 - **`hive_fights` was stopped** after 200 seconds, with nothing failed until then.
+
+**Joined with 0.90.0, 27 December 2026,** and run again on Linux with 0 failures: the seven core suites, `life.sh`, `shared.sh`, `online.sh`, `tools/shun.sh`, `tools/dragged.sh`, accounts, sharing, `select`, `chat` and `company -- client`, poses, respawn, dragged, shun, grafted_start, content, fauna_art, creatures, blows, tone, wisp, daze, tempers, danger, wild, hive, care, clothes, stall, chunking, training, system, landmarks, facing, delivery, smooth, scribe, steady, wire, archery, lagoon, water, walks, haul, picture, moonlight, night, coach, splash, display, tiles, cabin, ember, voyage and folk. The Moon's blue light on what hunts in the Blackspruce is eased the same way as the flame's, and with a picture for every step it is exactly as in 0.90.0.

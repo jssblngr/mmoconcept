@@ -48,13 +48,15 @@ Eight lots of nine stones lie in the forest east and northeast of Fort Rostock, 
 - **They stand where your torch gives out:** 7.6 m off in the open, less in the rain, and nearer wherever a trunk throws a shadow.
 - **Whoever you look at keeps still. The others creep closer.** One that nobody has watched for eight seconds or so runs in, raises its arm, strikes once and is gone.
 - **Step out of the light, or let the torch go out, and all of them come.**
-- **An ember in the hand** draws them from 46 m instead of 32, and they rather go for whoever holds it. A blow on one within 4 m of an ember counts double.
+- **A flame calls them.** They want what is warm. They come to a torch from 42 m, to somebody without one from 32. When they have come, its light keeps them off. One torch never calls two lots of them.
+- **An ember in the hand** draws them from 46 m, and they rather go for whoever holds it. A blow on one within 4 m of an ember counts double.
 - **How a company wins:** when two people strike the same one in the light it reels for a second and a half. Let one in, fall on it together, and the rest leave.
 - **Nobody takes them one after another.** When one falls by a light, the others go up into the trees and don't come to that light again until it has moved 14 m or gone out, or four minutes have passed. Shoot at one and all of them are gone.
-- **The Moon's blue light** neither draws them nor keeps them off.
+- **The Moon's blue light is cold,** and so is everybody inside its reach, whoever carries it. They are noticed only within 6 m. While nobody warm is about, the pack stands waiting among the stones. From 12 m they lift their heads and turn after you, and stay where they are. It keeps nobody off: once one has noticed you, all of them have, and they forget it only after 20 seconds without you. A torch lit or an ember raised inside the light, or a blow on one, undoes it at once. The light the pool lends counts the same.
+  ![One of them turned after somebody in blue light](art/grafted/cold.jpg)
 - **It leaves nothing yet.** Drops are for the crafting session.
 
-**What a player's computer is told.** By day a stone and one that isn't are told in the same words. By night nobody is told of one up a tree, nor of one they couldn't see: further than 9 m in the dark, or 14 m from any flame. Moonlight stretches that to 26 m.
+**What a player's computer is told.** By day a stone and one that isn't are told in the same words. By night nobody is told of one up a tree, nor of one they couldn't see: further than 9 m in the dark, or 14 m from any flame. The moon in the sky stretches that to 26 m. Somebody's blue light shows what stands within its reach and 3 m beyond, so whoever leads others past can see how many there are.
 
 ### The dragging
 
@@ -95,6 +97,26 @@ They want what is warm. The rules are in [dragged.gd](../game/dragged.gd), and e
 | Fighter alone, 200 ranks | 100% | 100% | 78 | 0.3 |
 
 What holds: a torch matters more than ranks, looking round matters nearly as much, and somebody new and alone in the dark dies. That a company of 300 ranks loses more people in the dark than one of 60 is too small a difference to be sure of. It stays longer and kills more of them.
+
+*Since 0.90 a torch calls them from further off. The rows with a torch were fought again and came out the same, within 1 in 40.*
+
+**Across a clearing, from one side to the other.** Forty times a row. The Moon's light is a scholar's own, 8 m. "Round" sees them by it and keeps away. "Straight" runs through the middle.
+
+| Fighters of 150 ranks | Nobody falls | Nobody noticed | Health lost |
+|---|---:|---:|---:|
+| Alone, blue light, round, running | 95% | 45% | 9 |
+| Alone, blue light, round, half as fast | 93% | 48% | 13 |
+| Alone, blue light, straight, running | 98% | 3% | 9 |
+| Alone, blue light, straight, half as fast | 83% | 3% | 50 |
+| Alone, no light, straight, running | 95% | 0% | 9 |
+| Alone, no light, straight, half as fast | 88% | 0% | 25 |
+| Leading three, blue light, round, running | 93% | 45% | 43 |
+| Leading three, blue light, round, half as fast | 93% | 48% | 49 |
+| Leading three, blue light, straight, running | 90% | 3% | 66 |
+| No light, four, straight, running | 90% | 0% | 51 |
+| No light, four, straight, half as fast | 85% | 0% | 90 |
+
+What holds: by blue light, whoever keeps away from them goes unnoticed about half the time, and without it never. What doesn't: that more people live through a single crossing. Whoever keeps running mostly gets through either way. The blue light is worth most to somebody who goes slowly or has to stop.
 
 *For comparison, their neighbours met with no light and no plan. Only six fights a row, so rough:*
 

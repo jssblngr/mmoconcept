@@ -387,6 +387,35 @@ func dragging():
 			await process_frame
 		await shoot("furrow-day" if hour<20 else "furrow-torch")
 
+# By the Moon's blue light: they stand among their stones and turn after whoever it is.
+func cold():
+	var Moon = preload("res://moonlight.gd")
+	var den: Dictionary = scene.motion.map.dens.filter(func(d): return d.creature=="grafted")[0]
+	Moon.lent = true
+	scene.clock.running = false
+	stand(den.at+Vector2(0,-30),23.5,false,14,200)
+	scene.fight.populate()
+	scene.book.moon.on = true
+	for i in 60*6:
+		scene.fight.player.spirit = 90
+		scene._physics_process(1/60.0)
+	var at: Vector2 = den.at+Vector2(0,-30)
+	for i in 400:
+		if scene.fight.roster.list.any(func(s): return s.definition.id=="grafted" and not s.decoy and s.point.distance_to(at)<7.6):
+			break
+		at += Vector2(0,.1)
+	stand(at,23.5,false,14,200)
+	for i in 60*3:
+		scene.fight.player.spirit = 90
+		scene._physics_process(1/60.0)
+	RenderingServer.render_loop_enabled = true
+	for i in 40:
+		scene.fight.player.spirit = 90
+		await process_frame
+	await shoot("cold")
+	print("cold: ",scene.fight.roster.list.filter(func(s): return s.definition.id=="grafted" and not s.decoy).map(func(s): return [s.mood,s.unseen,s.roused,snappedf(s.point.distance_to(scene.motion.point),.1)]))
+	Moon.lent = false
+
 func once(done: Dictionary,what: String) -> bool:
 	if done.has(what):
 		return false
