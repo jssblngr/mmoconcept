@@ -173,12 +173,13 @@ func advance(point: Vector2,standing: Vector3):
 			finish()
 
 # Nothing worth seeing may hide in the grass: it lies down round creatures,
-# dropped goods and what somebody is missing (needs_view.gd), nearest first.
+# dropped goods and what somebody is missing (needs_view.gd), nearest first. Not round
+# anybody who isn't drawn: up a tree (shun.gd), or not to be seen from here.
 func lie_low(point: Vector2):
 	_look_again -= 1
 	if _look_again<=0:
 		_look_again = 15
-		near_by = coast.fight.roster.list.filter(func(c): return c.point.distance_squared_to(point)<900.0 and (c.health>0 or c.dead_time<4.0))
+		near_by = coast.fight.roster.list.filter(func(c): return not c.unseen and not c.hidden and c.point.distance_squared_to(point)<900.0 and (c.health>0 or c.dead_time<4.0))
 		near_by.sort_custom(func(a,b): return a.point.distance_squared_to(point)<b.point.distance_squared_to(point))
 	var spots := PackedVector4Array()
 	for b in coast.bundles:
@@ -188,7 +189,7 @@ func lie_low(point: Vector2):
 		if spots.size()<LOW-4 and Vector2(lost.position.x,-lost.position.z).distance_squared_to(point)<900.0:
 			spots.append(Vector4(lost.position.x,lost.position.z,LOW_WIDE*.7,0))
 	for c in near_by:
-		if spots.size()<LOW:
+		if spots.size()<LOW and not c.unseen and not c.hidden:
 			spots.append(Vector4(c.point.x,-c.point.y,LOW_WIDE,0))
 	spots.resize(LOW)
 	look.set_shader_parameter("low",spots)
