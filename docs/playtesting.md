@@ -3291,7 +3291,23 @@ A new picture script should wait a few drawn frames before its first picture wit
 - **Where a step went before,** at 100 against 100: 17 ms to pose the other people, 8 to pose the hounds, about 3 to move everybody. Nearly a third of that for people was their name tags, which asked where the mouse was, once for each of them. Now it is asked once.
 - **Joined with 0.89.0,** one more run of 100 against 100 each: 3 pictures a second on `main`, 11 with this, and a step went from 31.9 to 5.0 ms.
 - **The world on the player's screen keeps its pace again.** At 3 pictures a second it had run in slow motion, a little over half as fast as it should.
-- **Not measured on a Mac yet.** There it was 11, 9, 9 and 8 frames a second from Max to Low.
+
+**On the creator's M1 Air,** the same launcher at 1920 × 1080 with Metal, 27 December 2026, at `ecaa2856` (this change on 0.89.0). Before is [26 December](#on-the-mac-before-and-after), at `40a5be5e`. Frames a second:
+
+| | Before | Now |
+| --- | ---: | ---: |
+| Open ground | 108 | 108 |
+| 100 people, 100 hounds: Max · High · Medium · Low | 11 · 9 · 9 · 8 | **27 · 28 · 27 · 27** |
+| A step there | 12.4 to 13.5 ms | **4.5 to 4.7 ms** |
+| 20 people, 20 hounds: Max · High · Medium · Low | 72 · 84 · 84 · 87 | 72 · 83 · 83 · 86 |
+| A step there | 6.2 ms | **2.3 ms** |
+
+- **About three times as fast in the big fight.** 40 to 50 had been the guess, so the guess was too high.
+- **The small fight gained no frames.** It hardly ever had to catch up. Its slowest pictures are a little quicker: 95 in 100 within 17 ms on Max, 21 before.
+- **A picture of the big fight takes about 36 ms now:** some 10 for the steps that fell due meanwhile, 16 to pose and draw everybody, and 10 that these figures don't cover. On open ground 8 are not covered either. Waiting for the graphics chip is likely, but not shown: Metal gives no figure for it here.
+- **The level of detail still makes no difference** in the big fight.
+- **Not quite alike:** this time the Mac ran on its battery, last time on mains. Open ground came out the same.
+- **The private server beside it ran at 46 to 50 of 60 steps** in the big fight, with a hundred bots on the same Mac and without the native part. So everybody moved in slight slow motion. Real players have their server elsewhere.
 
 `tests/poses.gd` is new. Twins go through the same movements, one posed on every step and one once a picture:
 

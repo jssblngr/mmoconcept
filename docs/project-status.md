@@ -11,13 +11,12 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **People and creatures are posed once for every picture,** not sixty times a second. A computer that fell behind used to pose everybody up to eight times before it drew them once, and fell further behind by it. [How](technical-architecture.md#a-step-moves-a-picture-poses)
 - **On the slow test computer 100 people against 100 hounds went from 3 to 13 pictures a second,** and the step that moves everybody from 33 to 4 ms. What it draws is not in that. [Results](playtesting.md#everybody-posed-once-a-picture)
 - **When the computer keeps up it looks as it did,** joint for joint. When it doesn't, whoever walks is a little ahead or behind in their stride.
+- **On the creator's M1 Air 100 against 100 went from 8 to 11 frames a second to 27.** 20 against 20 stayed at 72 to 86, where it was smooth already. [Measured there](playtesting.md#everybody-posed-once-a-picture) on 27 December.
 - **It helps everywhere people or creatures come together,** on Windows and Linux as well.
 
-**Mac route, five minutes.**
+**Mac route, five minutes.** The measuring is done.
 1. Quit Godot, pull `main`, open the project once, let the import finish and quit.
-2. Double-click **Battle Kettlewick.command**. Press Return twice, then type `m` and press Return. Touch nothing until the window closes, about two minutes later.
-3. *To send:* the lines that begin with "Battle". They were 11, 9, 9 and 8 frames a second before.
-4. Once more, with Return three times, to walk about in it. *To judge:* is it a fight you could play now? Does anybody move oddly?
+2. Double-click **Battle Kettlewick.command** and press Return three times, to walk about and fight in it. *To judge:* is it a fight you could play now? Can you tell who is who? Does anybody move oddly?
 
 ## 0.90 · Warm and cold · 26 December
 
