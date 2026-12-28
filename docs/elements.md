@@ -128,40 +128,50 @@ A Mauler takes about 22% more from a gloam hound and 17% less from a mossback. *
 
 And how you get them: "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?"
 
-**The chart says the same.** Put a pair together and see where it lies:
+**The creator on the first draft:** "Yes, borrow and pay is great. I just don't like that both healer and scholar borrow from earth. Wonder if that's worth reworking for balance somehow." *So borrow and pay is decided. The rest is proposed.*
 
-| | Earth | Sun | Moon | So it's kept by | And wanted by |
-| --- | ---: | ---: | ---: | --- | --- |
-| Flourish | **.50** | .25 | .25 | the Earth | healers, on the Sun's side |
-| Kindle | 0 | **.75** | .25 | the Sun | Fighters, on the Earth's side |
-| Fortify | **.50** | 0 | **.50** | the Earth and the Moon | scholars, who have half of it already |
+### Who lends to whom
 
-Nobody arranged that. What each side wants most is kept on the other side. **And borrowing is what this whole world is about:** a body from the Earth, warmth from the Sun, dreams from the Moon.
+**Everybody borrows from the next corner round, and lends to the one before.** So each of the three lends once.
 
-### How a loan could work
+| | Borrows from | Because it lends | And the pair needs it |
+| --- | --- | --- | --- |
+| **Fighters,** at the Earth | the **Sun** | warmth | *Kindle* is Wind and Flame, three quarters hers |
+| **Healers,** at the Sun | the **Moon** | dreams. Sleep is the oldest medicine | *Flourish* is Water and Root. They have half of Root themselves. What they lack is Water, and the Moon is what moves it |
+| **Scholars,** at the Moon | the **Earth** | a body that keeps still | *Fortify* is Frost and Stone. Frost they have, and Stone is his |
+
+There are only two ways round in which nobody lends to their own. The other way asks the Sun for Frost and Stone, and she has neither. *In the first draft the Earth lent twice and the Moon never.*
+
+### What you get, and what you owe
+
+*Proposed.* **You borrow about one full bar, and you pay back about two.** Fifteen seconds of having it, two minutes of owing.
+
+| | For fifteen seconds | Worth | For two minutes after | Costs |
+| --- | --- | --- | --- | --- |
+| **A Fighter: Kindle** | blows half as heavy again | 4 to 9 blows, one full bar of Balance | **burnt out:** Balance comes back a quarter slower | about two bars |
+| **A healer: Flourish** | mending costs no Spirit | one full pool | **cold:** Spirit hardly comes back | about two pools |
+| **A scholar: Fortify** | what you hold stays held. One bite doesn't wake you from sitting or end the veil | | **heavy:** slower on your feet | |
+| **A Traveller** | any of the three, half as strong | | that lender's price | |
+
+*Calculated:* `python3 tools/elements.py harmony`. The healer's gift is worth 0.8 to 1.1 pools at every rank from 20 to 1,000, and after two minutes of cold they're down by about one. With ten minutes, as after moonlight, they'd be down by nearly nine, and nobody would ever borrow.
+
+- **Each price hits what that class lives on:** Balance, Spirit, and for a scholar, who can't fight, the legs.
+- **Nobody lends to somebody who still owes them.** So it never adds up. *The cold is one and the same, whether from moonlight or from Flourish: a healer who has lit the blue light can't borrow from the Moon until they're warm again.* A scholar can, since they borrow from the Earth.
+- **In a long fight you pay before it's over.** So it's for finishing something, or for saving somebody, and not for beginning.
+- **You can owe all three only if you belong to none of them.** A Traveller who borrows from everybody at once is, for two minutes, *thrice owed*. Nobody ever says so.
+- **Fortify does nothing in a fight,** so it keeps to "we don't want scholar's to be impactful on combat".
+
+### How it's used
 
 *Proposed.*
 
-1. **You borrow, and it's there at once,** for as long as a hard moment lasts: about 15 seconds.
-2. **Then you owe,** for about ten minutes, and it's the lender who decides what you feel.
-3. **Nobody lends to somebody who owes.** So it never adds up, and there's no pressing it before every fight.
-4. **The game has one such loan already: moonlight.** It gives you light, and then you're cold. The cold is the Moon's price. The other two would be made the same way.
-
-| Who | Borrows from | Gets, for a short while | And then |
-| --- | --- | --- | --- |
-| **A Fighter** | the Sun | *Kindle:* blows a quarter heavier, about four more blows' worth | **burnt out:** Health hardly comes back by itself |
-| **A healer** | the Earth | *Flourish:* a quarter more mended for the same Spirit | **heavy:** slower on your feet |
-| **A scholar** | the Earth | *Fortify:* what you hold stays held. One bite doesn't wake you from sitting or end the veil | **heavy** |
-| **A Traveller** | whoever they like | any of the three, half as strong | that lender's price |
-
-- **Fortify does nothing in a fight,** so it keeps to "we don't want scholar's to be impactful on combat".
 - **One key.** That's within "one or two maybe at best". I'd let it take the place of the two arts I had proposed for the last doors, [the shout and the flare](classes.md#what-an-art-on-a-key-has-to-be). One idea that everybody shares is better than two that nobody sees for a year.
-- **Everybody can see it:** a warm shimmer on a Fighter, green at a healer's feet. So friends know that now is the moment.
-- **You learn it from somebody across the chart.** A Fighter has to go and ask a healers' teacher for one lesson. *That's the friendliest thing in here, I think.*
-- **Later, perhaps:** a companion who leans the lender's way and stands beside you vouches for you, and you owe for half as long. So a Fighter borrows best next to a healer.
+- **Everybody can see it:** a warm shimmer on a Fighter, blue-green at a healer's hands. So friends know that now is the moment.
+- **You learn it from somebody on the lender's side.** A Fighter asks a healers' teacher for one lesson, a healer goes to the Moon's people, a scholar to a Fighters' captain.
+- **Later, perhaps:** a companion who leans the lender's way and stands beside you vouches for you, and you owe for half as long. So a Fighter borrows best next to a healer, a healer next to a scholar, and a scholar next to a Fighter.
 
 **What to watch**
-- **It must stay a decision.** With no price everybody would press it every time. With too high a price nobody ever would. The ten minutes are the number to try.
+- **It must stay a decision.** If everybody presses it at the start of every fight, the price is too low. If nobody does, it's too high. The two minutes are the number to try.
 - **Kindle is close to Kindling,** the lesson Ena teaches healers, and means the opposite trade. One of the two needs another name. The lesson is easier to change than the picture.
 - **Fortify sounds like armour.** With this meaning perhaps *Steady*.
 

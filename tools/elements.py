@@ -58,7 +58,26 @@ def show_harmony():
     place = dict(WHEEL)
     for name, a, b in (('Flourish', 'Water', 'Root'), ('Kindle', 'Wind', 'Flame'), ('Fortify', 'Frost', 'Stone')):
         print(f"  {name:9}{a+' and '+b:16}"+'  '.join(f'{side} {(x+y)/2:.2f}' for side, x, y in zip(('Earth', 'Sun', 'Moon'), place[a], place[b])))
-    print(f'  A quarter heavier for 15 seconds at a swing every .85: {15/.85*.25:.1f} blows more')
+    import classes
+    def mended(n, cold, free, minutes=15, dt=.1):
+        """Health a healer mends in a quarter of an hour, somebody hurt for the first half of each minute. free: this many seconds cost no Spirit, and then they are cold."""
+        pool, back, speed, price = classes.way(False, n); spirit, quiet, out = pool, 0, 0
+        for i in range(int(minutes*60/dt)):
+            t = i*dt; gift = t < free
+            if t % 60 < 30 and (gift or spirit >= price*speed*dt):
+                out += speed*dt
+                if not gift: spirit -= price*speed*dt; quiet = 3
+            else: quiet -= dt
+            if quiet <= 0 and not gift: spirit = min(pool, spirit+(.2 if free <= t < free+cold else back)*dt)
+        return out
+    print('A healer borrows: 15 seconds of mending cost no Spirit. In full pools: what that is worth, and what is won or lost over a quarter of an hour if they are cold afterwards for')
+    for n in (20, 60, 150, 400, 1000):
+        pool, back, speed, price = classes.way(False, n); one_ = pool/price; plain = mended(n, 0, 0)
+        print(f'  {n:5} ranks {15*speed/one_:4.1f}   '+', '.join(f'{m} min {(mended(n, m*60, 15)-plain)/one_:+.1f}' for m in (1, 2, 3, 5, 10)))
+    print('A Fighter borrows: blows half as heavy again for 15 seconds. Then Balance comes back a quarter slower for two minutes, seventy seconds of them fighting')
+    for n in (0, 60, 150, 400, 1000):
+        k = n/6; back = 12+classes.mellow(.12, 14, k); full = 100+classes.mellow(2, 300, k); swings = min(15/.85, (full+15*back)/31)
+        print(f'  {n:5} ranks {swings:4.0f} swings, {swings*.5:3.1f} blows more, that is {swings*.5*31/full:3.1f} full bars of Balance. The price {back*70*.25/full:3.1f} bars')
 
 def show_blows():
     print('Whole blows until it falls: plain, with what beats it, with its own kind')
