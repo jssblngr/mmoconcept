@@ -1,7 +1,6 @@
-# Fixed places in the west region that the mechanics suites borrow.
-# The generator keeps the Highsward green (Rect2(736,656,50,76)) empty and
-# tests/west.gd checks that it stays open and level, so a tile edit that
-# fills it is reported in plain words instead of as a puzzling care or
+# Fixed places east of Pebblewick that the mechanics suites borrow.
+# tests/reach.gd checks that the green stays open and level, so a tile edit
+# that fills it is reported in plain words instead of as a puzzling care or
 # training failure.
 extends RefCounted
 

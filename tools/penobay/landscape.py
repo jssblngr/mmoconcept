@@ -9,8 +9,9 @@ from scipy.interpolate import PchipInterpolator, CubicSpline
 from scipy.ndimage import binary_closing, binary_dilation, distance_transform_edt, map_coordinates
 
 if __package__:
-    from . import frontier
+    from . import deep, frontier
 else:
+    import deep
     import frontier
 
 GRASS, EARTH, COBBLES, SAND, WATER, CLIFF = range(6)
@@ -359,6 +360,7 @@ class Landscape:
         self.verges = []
         for site in CLIFFS:
             self.face(site,draw)
+        deep.press(self.detail)
         # Distant mountain silhouettes rather than a rectangular cliff wall.
         peaks = Image.fromarray(np.uint8((self.posts>39) & frontier.bare_rock())*255).resize((WIDTH,HEIGHT),0)
         self.ground.paste(CLIFF,mask=peaks)
@@ -384,6 +386,7 @@ class Landscape:
                     draw.rectangle((x+max(dx,0)*177,y+max(dy,0)*177,
                                     x+191+min(dx,0)*177,y+191+min(dy,0)*177),fill=CLIFF)
         self.ground.paste(WATER,mask=wet)
+        deep.tidy(self.ground,CLIFF)
         self.crops.paste(0,mask=wet)
 
     def spline(self,posts,x,n):

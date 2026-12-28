@@ -62,9 +62,32 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 | `crossings` | Judged the North wood by three newcomers, of whom one fell. Of twelve, ten fall | Twelve there |
 | `rocks.sh` | Looked for Thorn on the server at the moment Thorn's own game arrived, some six steps early. The gap is the same as in 0.87 | Waits for the last steps |
 | `character_studio` | Knew nothing of hands that hang at ease, or of a tabard and a coat without a hood, all made on 25 December | Allows an empty hand 16 degrees at a run, where the most is 15.4. Before the arms were put right it was 40 |
-| `expedition`, `relief`, `west` | They walk the land as it was before the map was redrawn | **Left out until somebody moves them.** `hive` checks its own dens. For the rest of the land nothing else does |
+| `expedition`, `relief`, `west` | They walked the land as it was before the map was redrawn | [Moved to today's land](#the-land-can-be-walked) the same day |
+| `hands`, later that day | Red on two branches by luck. It allowed a busy scene of works 0.3 ms a step by the stopwatch, and GitHub's machines aren't equally fast: 0.314 and 0.317 ms on two slow ones, where the step without works was slower as well (0.29 and 0.33 ms, against 0.22 on the test computer). On every machine looked at, the works cost about as much as the rest of the step | A slower machine is allowed as much more as it is slower, up to twice. With the works slowed on purpose it still fails, on a quiet computer and on a busy one |
 
 **Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
+
+### The land can be walked
+
+Three tests walked the map from before it was redrawn. Since 28 December they walk today's, and run by themselves with the rest. No new version: the game is as it was.
+
+| Test | What it says | Time |
+| --- | --- | --- |
+| `reach` (it was `west`) | Every den, creature, resident, font and gate can be reached on foot | 24 s |
+| `relief` | How high the land lies, that water lies lowest, how slopes slow a traveller and a creature, what the camera shows from a height | 12 s |
+| `expedition` | A Fighter and a Healer cross the country together and come home with what they wore, carried and learned | 16 s |
+
+**Nobody and nothing is out of reach.** `reach` lays out all 951 tiles in half-metre squares, which it compares with a traveller's own feet at 24,000 places, and walks outward from where a newcomer arrives. On the first day that is 25.35 km². It holds all 3,648 dens, 53 residents and 9,840 creatures but these, which are meant to be hidden: 3 dens and the unweaver on Ebbrock (low tide), 5 dens, the tidekeeper and the moonwright on the islet (the causeway), and 2 dens in the hive (its crack). With those ways open there is nothing left over. (Birds and seals out in the shallows are left out of it: only the eye follows them there.) So a den walled in by a tile edit, or a newcomer's shortcut to a hidden place, fails by name.
+
+It also holds that whoever wakes at a font is left alone (the nearest thing that bites is at least 40 m short of noticing them), that danger grows with every ring round Pebblewick, that a road goes on where the next tile begins, that the outer edge is closed, that the four long bridges bear a traveller and a creature both ways, that the green the other tests borrow is open and level, and that a save from the old map wakes at the font with everything in it.
+
+**Slopes, on a hillside of 28 in 100 south-west of Pebblewick:** 6.5 m a second on the level and straight across, 3.5 up, 7.3 down. 30 m up takes 8.4 seconds and down 4.2. Of 179,506 places looked at, 315 climb more than 40 in 100.
+
+**The journey is the same every time.** Every die is loaded and the clock stands still, and three runs in a row printed the same to the last figure. Nine more with other dice passed as well: `tests/expedition.gd -- 8` is another journey. More than 400 m from the font nothing in it bites, because it is about the country and not about a fight. With the wild as it is, that pair, steered straight at whatever came, fell on the way from the Wend to Iri or on the way home in most tries, even with 12 to 16 ranks in what they used. A person plays better than that, so it says little about the balance. It may be worth a look by somebody who has walked there.
+
+**Do they notice?** Seven mistakes were made on purpose, one at a time: cliff all round the den at the farm's edge, the East Road's paint taken out beside a tile edge, no slowing uphill, a camera that asks for nothing further off, a wall across the East Road, a Healer who mends nothing, and a bag that is lost with the save. Each failed the test it should, in words that say what is wrong.
+
+**One oddity in the land, left as it is.** Off the cliffs at 788, 5234 the height picture laps some metres out to sea, so the ground there stands up to 2 m too high under the water. Nobody can stand there, and in pictures from the beach and the clifftop nothing shows.
 
 ## Automated baseline
 
@@ -3413,6 +3436,16 @@ Version 0.92.0, protocol 83, archive 30 as before. The creator, of fishing with 
 - **`hands` misses its speed limit on the slow cloud computer,** with this and without it: five turns each on 0.90.0 and on this gave 330 to 341 and 329 to 363 microseconds a step, where 300 is the limit. On GitHub it passes.
 
 **Needs the Mac.** Whether **Q** is easy to find, whether the colours of the float read at a glance, whether losing a lure is a sting or a nuisance, and the whole [route](crafting/fishing.md#mac-route).
+
+## 0.94 · The woods go on
+
+Version 0.94.0, protocol 85, archive 31, tile check `26aca9ccfc54`. Everything about it is on [its spoiler page](deep-forest.md).
+
+`tests/deep.gd` is new: every place can be reached, nobody gets out at the far side or behind a curtain, no ground is cut off, the lanes can be walked, and how many wake in a pack. `tests/deep_views.gd` draws pictures.
+
+**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** 0 failures in the seven core suites (route, combat, traveler, hunt, replay, settlement, respawn), `life.sh`, `shared.sh`, `online.sh`, `tools/shun.sh`, `tools/torches.sh`, accounts, sharing, `select -- client`, deep, dragged, shun, torches, tiles, chunking, workshop, content, creatures, roads, danger, folk, needs, tone, wire, shared, named, weapons, night, satchel, relief, reach, expedition, hands and balance. The bake: 1026 tiles, 0 problems.
+
+**Not tried on a Mac.** Nobody has heard its sounds, and nobody knows how smoothly it runs there.
 
 ## 0.93 · Torches burn out
 

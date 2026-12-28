@@ -279,6 +279,7 @@
 			"topics": {
 				"Tell me about the walls.": "Cedarhearth pine. Floated down two rivers, sawn at the mill by {tollboard}, carted here with an escort. Every trunk taller than it needs to be. I asked for that.",
 				"What’s past the east gate?": "The Blackspruce, and then the mountains. There’s boar on the edge, wolves further in, and something red that digs. Go in company.",
+				"What’s beyond the trees?": "There’s three ways through the ridge. The Long One, the Narrow One, and the Easy One.\nDon’t take the Easy One.",
 				"Is there a shrine here?": "There’s one out by the toll. That’s near enough. I don’t like how it looks into your soul with its cold stone eyes."
 			}
 		},
@@ -297,7 +298,8 @@
 			"hello": "Rope, pitch, salt pork, blankets. Everything here arrived on somebody’s back, so I count it twice.",
 			"topics": {
 				"Why four blockhouses?": "So that every wall has two of them looking along it. The top floor leans out so you can see your own feet, and whatever is chewing on them.",
-				"Quiet posting?": "I had one of those once. Lovely. Nobody to blame for anything."
+				"Quiet posting?": "I had one of those once. Lovely. Nobody to blame for anything.",
+				"Who’s on that list?": "I’ve forty on the list who went out that way. I haven’t crossed them off. It’s bad for the paper."
 			}
 		},
 		"boatwright": {
@@ -349,7 +351,8 @@
 			"kit": "shield",
 			"hello": "That side of the gate’s the interesting side. I’d finish your dinner first.",
 			"topics": {
-				"What comes at the walls?": "Boar, when they’re angry. Redjaw, when they’re organised. And something at night that only leans. It leans for about an hour. Then it goes home."
+				"What comes at the walls?": "Boar, when they’re angry. Redjaw, when they’re organised. And something at night that only leans. It leans for about an hour. Then it goes home.",
+				"Who comes in by this gate?": "The east gate’s never shut. Nobody’s ever come in by it."
 			}
 		},
 		"fortbow": {

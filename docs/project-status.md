@@ -1,6 +1,14 @@
-# Thrice Owed · POC 0.93.0
+# Thrice Owed · POC 0.94.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.94 · The woods go on · 28 December
+
+**Creator direction.** "Go ahead and create a version of the deep forest based on our lore and plan. Be creative and include some creepy areas with dead Requisite etc :)" On the packs of five to seven from about 900 m in: "yes".
+
+**On `main` since 28 December.** A first version of the forest east of Fort Rostock. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.94.0`, protocol 85, archive 31 as in 0.93, and a new land: tile check `26aca9ccfc54`. Everything about it, with a map, pictures and what is still open, is on [its spoiler page](deep-forest.md).
+
+**Mac route, spoiler free, fifteen minutes, solo.** Quit Godot, get the version, open the project once, let the import finish and quit. Then start the game as usual, press F9 and choose "Fort Rostock, inside" (or walk there), take a torch, and go out by the new gate in its east wall. Go as far as you like. *To judge:* does it still run smoothly far in, and at which point did you want to turn round?
 
 ## 0.93 · Torches burn out · 28 December
 
@@ -90,9 +98,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **On `main` since 28 December, at the creator's word.** Nothing in the game changes.
 
-- **GitHub runs 122 suites and 18 longer tests, most with a real server and two players,** for every change to `main` and to the branches changes are made on. A green or red mark stands beside each commit. [How to read it](playtesting.md#tests-that-run-by-themselves)
+- **GitHub runs 127 suites and 19 longer tests, most with a real server and two players,** for every change to `main` and to the branches changes are made on. A green or red mark stands beside each commit. [How to read it](playtesting.md#tests-that-run-by-themselves)
 - **Four tests that had been failing are mended.** One of them, for sliding along walls, had tested nothing since 0.42.
-- **Three are left out:** `expedition`, `relief` and `west` walk the land as it was before the map was redrawn. Moving them to today's land is the next thing worth doing here, because outside the hive nothing else checks that every den and everybody can be reached on foot.
+- **Three that walked the old map walk today's:** "Move the old tests". They check that every den and everybody can be reached on foot, how slopes and heights work, and a journey for two across the country and home. **Nothing was found out of reach.** On `main` since 28 December, at the creator's word: "Merge when green". [What they check](playtesting.md#the-land-can-be-walked)
 
 ## Everybody posed once a picture · 26 December
 

@@ -14,6 +14,7 @@ extends Node3D
 
 const Ground = preload("res://world/ground.gd")
 const Harvest = preload("res://world/harvest.gd")
+const Deep = preload("res://deep.gd")
 const CELL := 16.0           # a twelfth of a tile, so a cell lies in one tile
 const REACH := 60.0
 const PER_CELL := 900        # places tried in each cell
@@ -36,6 +37,8 @@ const REEDS := [[6,2,1.10,1.60,.80,.30,1.0],[4,2,.80,1.15,.9,.34,.7]]
 const HEATH := [[0,3,.34,.58,1.35,.30,3.8],[1,3,.30,.50,1.35,.30,1.6],[2,3,.26,.44,1.3,.26,1.2],[5,3,.32,.54,1.2,.34,2.8],[7,3,.24,.36,1.6,.0,.5],[6,3,.48,.80,.95,.0,.18]]
 const DUNE := [[3,3,.60,.98,1.0,.34,3.0],[4,3,.44,.74,1.15,.36,2.4]]
 const LANE := [[1,0,.16,.30,1.5,.26,3.0],[3,0,.12,.20,1.6,.18,1.0],[7,3,.20,.32,1.6,.0,.6]]
+# In the deep Blackspruce (deep.gd): cones among the needles, and dark cushions of moss.
+const HUSHED := [[1,2,.30,.46,1.9,.22,1.6],[0,2,.24,.40,2.0,.0,.9]]
 const STONY := [[7,3,.26,.42,1.6,.0,1.0]]
 
 var coast
@@ -75,7 +78,7 @@ func build(owner_coast):
 	look.shader = preload("res://art/meadow.gdshader")
 	look.set_shader_parameter("atlas",preload("res://art/flora/undergrowth.png"))
 	look.set_shader_parameter("reach",REACH-3.0)
-	for list in [TURF,FLOWERS,HAY,BROADLEAF,SPRUCE,MARSH,REEDS,HEATH,DUNE,LANE,STONY]:
+	for list in [HUSHED,TURF,FLOWERS,HAY,BROADLEAF,SPRUCE,MARSH,REEDS,HEATH,DUNE,LANE,STONY]:
 		var total := 0.0
 		for plant in list:
 			total += plant[6]
@@ -325,6 +328,9 @@ func lay(count: int) -> bool:
 	var taken: PackedByteArray = job.shut
 	var wild: bool = job.wild
 	var tidal: bool = job.tidal
+	var middle: Vector2 = corner+Vector2.ONE*CELL*.5
+	var hushed := Deep.depth(middle)>0.0
+	var pale := Deep.pale(middle)
 	for i in count:
 		if job.tried>=PER_CELL*share:
 			return true
@@ -356,7 +362,13 @@ func lay(count: int) -> bool:
 		var grown := 1.0
 		var light := lerpf(.84,1.10,tone)
 		var tint := Color(light,light,light)
-		if kind==Ground.GRASS:
+		var hush := gone_at(p) if hushed else 0.0
+		if hush>0 and tone<hush:
+			if kind==Ground.EARTH or dice>.13*(1.25-pale)+close*.12:
+				continue
+			plant = pick(HUSHED,roll)
+			tint = Color(light*.92,light*.90,light*.84)
+		elif kind==Ground.GRASS:
 			var b := region(p,rng) if wild else Color(0,0,0,0)
 			var side := rng.randf()
 			# A sown strip keeps only a few weeds and poppies.
@@ -387,7 +399,11 @@ func lay(count: int) -> bool:
 					continue
 				# Flowers come in drifts of one or two kinds, hay in swathes.
 				var bloom := drift.get_noise_2d(p.x*1.7+900,p.y*1.7)
-				if roll<.045+maxf(0.0,bloom-.08)*.95:
+				if hushed:
+					# Under the one hole in the roof of needles: short grass, and yellow flowers.
+					plant = FLOWERS[2] if roll<.10 else TURF[1]
+					grown = .85
+				elif roll<.045+maxf(0.0,bloom-.08)*.95:
 					plant = FLOWERS[(int(absf(drift.get_noise_2d(p.x*.35+400,p.y*.35))*17.0)+(1 if tone>.72 else 0))%FLOWERS.size()]
 				elif roll>1.0-maxf(0.0,-broad-.10)*1.1:
 					plant = HAY[0]
@@ -448,6 +464,10 @@ static func beside(kinds: PackedByteArray,col: int,row: int,low:=Ground.EARTH,hi
 		return true
 	k = kinds[maxi(row-1,0)*Ground.PIXELS+col]
 	return k>=low and k<=high
+
+# As the ground is painted (art/deep.gdshaderinc).
+static func gone_at(p: Vector2) -> float:
+	return Deep.hush(p)*smoothstep(9.0,15.0,p.distance_to(Vector2(Deep.NOON.x,Deep.NOON.y)))
 
 func near(p: Vector2,kind: int,reach: float) -> bool:
 	for i in 6:

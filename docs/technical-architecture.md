@@ -997,6 +997,15 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - A new file that belongs in backups goes into `KEPT_FILES`, which is also the list of what a restore accepts.
 - If the names in `S_ROSTER` should say more one day, say it in `S_CAME` as well.
 
+## The woods past Fort Rostock
+
+*(Spoilers are on [their own page](deep-forest.md), with the tools and tests.)*
+
+- **75 more tiles,** 1,026 in all. The world's canvas already had the room, so relief, regional map, sea and distant view keep their size, and only `extent` in the baked index grew, to x 7,296. What an old save says about where somebody has walked holds as it is.
+- **How far in somebody is** comes from their place alone ([deep.gd](../game/deep.gd)), and the ground works out the same ([deep.gdshaderinc](../game/art/deep.gdshaderinc)). Light, sounds and undergrowth go by it, no rule does. In [daylight.gd](../game/daylight.gd) it comes after the weather and before rock overhead. In [lamps.gd](../game/lamps.gd) it counts as dark, so that flames show by day.
+- **`drifts`** is a new setting of the habit `lure` ([wild.gd](../game/wild.gd)): so many metres along, out, and again.
+- **Lots of stones** are kept in `tools/penobay/stones.json`, and a full build places them.
+
 ## A canoe to try
 
 **Since 28 December, solo play only.** One canoe on Talon Bend, from F9's list, to find out whether gliding about on a lake is any fun. A stop in [landmarks.json](../game/data/landmarks.json) may end in `"canoe"`, and only then does `coast.gd bring_canoe` load the folder. Before that nothing of it is in memory, and whoever jumps away, sets sail or starts over has it thrown away.

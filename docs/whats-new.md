@@ -4,6 +4,11 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.94 · The woods go on · 28 December 2026
+
+- **Fort Rostock has a gate in its east wall,** and the forest goes on behind it. Take a torch, or several.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.93 · Torches burn out · 28 December 2026
 
 ![One torch, from fresh to out](art/torches/strip.jpg)

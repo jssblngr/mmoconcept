@@ -29,6 +29,7 @@ varying vec3 facing;
 #include "res://art/cliff.gdshaderinc"
 #include "res://art/weather.gdshaderinc"
 #include "res://art/roofed.gdshaderinc"
+#include "res://art/deep.gdshaderinc"
 
 // How far the water's surface stands over the ground here.
 varying float over;
@@ -109,6 +110,9 @@ vec4 region(vec2 field, vec2 dx, vec2 dy, float g, inout float pools) {
 	// Grass comes through in the lighter places of a wood.
 	float glade = smoothstep(.50, .72, patchy) * .55;
 	b *= vec4(1. - glade, 1. - glade * .8, 1., 1.);
+	// Deep in the Blackspruce only needles.
+	float gone = deep_in(world.xz).x;
+	b = mix(b, vec4(0., 1., 0., 0.), gone);
 	float share[6];
 	share[0] = max(1. - dot(b, vec4(1.)), 0.) + .06;
 	share[1] = b.x;
@@ -251,8 +255,29 @@ void fragment() {
 	}
 	color /= total;
 	color *= mix(patch_tint(world.xz), vec3(.96), water);
-	float rough = 1.;
-	float shine = .2;
+	vec2 deep = deep_in(world.xz);
+	float sodden = 0.;
+	if (deep.x > 0.) {
+		// Old needles, no moss in the light, and rock that has been wet for years.
+		float bright = dot(color, vec3(.35, .50, .15));
+		vec3 dull = mix(vec3(bright) * vec3(1.16, .92, .74), vec3(bright) * vec3(.94, .97, .99), clamp(share[5] + deep.y, 0., 1.));
+		// Needles have blown together in long drifts, and between them the soil shows.
+		float drift = textureGrad(grain, field * vec2(.034, .061) + .2, dx * .034, dy * .061).r * .70 + textureGrad(grain, field * .13, dx * .13, dy * .13).r * .30;
+		float piled = smoothstep(.40, .66, drift) * (1. - share[5]);
+		dull *= mix(vec3(.74, .71, .72), vec3(1.26, 1.06, .84), piled);
+		float close = textureGrad(grain, field * .9, dx * .9, dy * .9).r;
+		float cushion = smoothstep(.54, .74, textureGrad(grain, field * .041 + .55, dx * .041, dy * .041).r + (close - .5) * .30) * (1. - deep.y) * (1. - share[5]);
+		dull = mix(dull, vec3(.11, .135, .055) * (.55 + close), cushion * .60);
+		// Hollows that never dry.
+		sodden = smoothstep(.58, .70, textureGrad(grain, field * .038 + .83, dx * .038, dy * .038).r + (close - .5) * .06) * (1. - cushion) * (1. - share[5]) * deep.x;
+		dull *= 1. - .55 * sodden;
+		color = mix(color, dull * mix(.92, .62, share[5]), deep.x * .88);
+		// Past the last living tree it is white in every season: rime, and threads.
+		float rime = textureGrad(grain, field * .037 + .3, dx * .037, dy * .037).r * .6 + textureGrad(grain, field * .41, dx * .41, dy * .41).r * .5;
+		color = mix(color, vec3(.60, .64, .65), smoothstep(.56, .84, rime + deep.y * .10 - share[1] * .12) * deep.y * .55);
+	}
+	float rough = mix(1., .34, sodden);
+	float shine = mix(.2, .5, sodden);
 	// Turf goes to straw by winter. What grows in the woods keeps its colour.
 	float turf = share[0] * smoothstep(.02, .14, color.g - color.b) * year_state.z;
 	color = mix(color, vec3(dot(color, vec3(.40, .52, .08))) * vec3(1.30, 1.06, .62), turf * .62);

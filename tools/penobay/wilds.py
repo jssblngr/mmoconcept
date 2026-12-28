@@ -15,8 +15,9 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt, label, map_coordinates
 
 if __package__:
-    from . import frontier
+    from . import deep, frontier
 else:
+    import deep
     import frontier
 
 TILE = 192
@@ -146,6 +147,8 @@ def settle(builders, land, roads):
         # The first corner keeps its own monsters: it gains only gentle ones.
         if near(x,n,(62 if coast else 74) if old else 100 if coast else 112):
             continue
+        if deep.depth(x,n)>0:       # deep_places.py settles those
+            continue
         if any(math.dist((x,n),q[:2])<q[2] for q in quiet) or lane[j,i]<(9 if attempt%3 else 22):
             continue
         if len(props) and np.hypot(props[:,0]-x,props[:,1]-n).min()<5:
@@ -251,6 +254,15 @@ def grow(builders, land, roads):
     draw = ImageDraw.Draw(clear)
     for line,r in roads:
         draw.line(line,fill=1,width=int(2*r+7),joint="curve")
+    for line,r in deep.clear_lines():
+        draw.line(line,fill=1,width=int(2*r),joint="curve")
+    for x,n in deep.cairns():
+        draw.ellipse((x-3,n-3,x+3,n+3),fill=1)
+        draw.polygon([(x-3,n),(x+3,n),(x+9,n-11),(x+1,n-11)],fill=1)      # nothing between it and the camera
+    for x,n in deep.glades():
+        draw.ellipse((x-6,n-6,x+6,n+6),fill=1)
+    for x,n,w,h in deep.shapes():
+        draw.ellipse((x-w,n-h,x+w,n+h),fill=1)
     if __package__:
         from .landscape import CLIFFS, FIELDS
     else:
@@ -318,7 +330,7 @@ def grow(builders, land, roads):
         def trees(x,n,kind,edge,free,f,wet,p,q):
             open_ = (kind==GRASS)&free&(edge>=0)
             wood = np.maximum(f["broad"],f["spruce"])
-            chance = tree_chance(f,wet,near(reach,x,n) if crossing else 1.)
+            chance = deep.growing(x,n,tree_chance(f,wet,near(reach,x,n) if crossing else 1.))
             if crossing:
                 open_ &= apart(x,n,2.6)
                 if not old:
@@ -327,10 +339,13 @@ def grow(builders, land, roads):
                 chance = np.where(wood<.3,.004,chance*.62)
             # The tangle past the border: too thick to walk into.
             wall = (kind==CLIFF)&(edge<0)&(edge>-46)&(wet>5)&(not crossing)
-            for k in np.flatnonzero((open_&(p<chance))|(wall&(p<.62))):
+            for k in np.flatnonzero((open_&(p<chance))|(wall&(p<np.where(x>7060,np.where((n>3250)&(n<5100),.13,.62),.62)))):
                 a = f["broad"][k]; c = f["spruce"][k]
                 table = (HEATH if f["heath"][k]>.4 and wood[k]<.3 else MARSH if f["marsh"][k]>.4 or (wet[k]<20 and wood[k]<.5) else
                          SPRUCE if c>a and c>.12 else BROAD if a>.12 else EDGE if wall[k] else OPEN)
+                far = deep.depth(x[k],n[k])>0
+                if far:
+                    table = deep.trees(x[k],n[k])
                 which = pick(table)
                 if wall[k] and q[k]<.2:
                     which = pick(EDGE)
@@ -340,14 +355,23 @@ def grow(builders, land, roads):
                 add(which,x[k],n[k],size)
                 spots.append((x[k],n[k]))
         scatter(6.4 if not old else 6.8,trees)
+        def dead(x,n,kind,edge,free,f,wet,p,q):
+            for k in np.flatnonzero((kind==GRASS)&free&(p<deep.poles(x,n))):
+                if apart(x[k:k+1],n[k:k+1],2.0)[0]:
+                    add("deep/pole_"+"abcd"[int(q[k]*3.99)],x[k],n[k],rng.uniform(.85,1.25))
+                    spots.append((x[k],n[k]))
         def under(x,n,kind,edge,free,f,wet,p,q):
             open_ = (kind==GRASS)&free&(edge>=-6)
             chance,top,high = under_chance(f,near(reach,x,n) if crossing else 1.)
+            chance = np.where(deep.depth(x,n)>deep.QUIET-60,.42,chance)
             if crossing and not old:
                 chance = chance-under_chance(f["before"])[0]
             elif old and not crossing:
                 chance = chance*.35
             for k in np.flatnonzero(open_&(p<chance)&apart(x,n,1.9)):
+                if deep.depth(x[k],n[k])>deep.QUIET-60:
+                    add(pick(deep.BARE if deep.edge_of_belt(x[k],n[k])>0 else deep.UNDER),x[k],n[k],rng.uniform(.8,1.5))
+                    continue
                 name = ("broad","spruce","marsh","heath","felled")[top[k]] if high[k]>.3 else "meadow"
                 add(pick(UNDER[name]),x[k],n[k],rng.uniform(.8,1.5))
             if crossing:
@@ -357,6 +381,13 @@ def grow(builders, land, roads):
                 add(pick([("plants/cattails_a",4),("plants/sedge_a",3),("plants/marsh_reeds",3),("rocks/mossy_rock_e",1.2),("rocks/glacial_b",.5)]),x[k],n[k],rng.uniform(.8,1.4))
         many = len(rows)
         scatter(7.2,under)
+        if deep.depth(ox+TILE-1,oy+TILE/2)>0:
+            # Its own dice, so that the rest of the world stays as it was.
+            before,rng = rng,np.random.default_rng(595000+gy*100+gx)
+            scatter(4.6,dead)
+            scatter(6.1,under)
+            rows += deep.across(gx,gy,rng)
+            rng = before
         # Both sides of the old border (0.58.1). What grew before keeps its
         # place: the first corner only gains, the frontier also thins.
         rng = np.random.default_rng(581000+gy*100+gx)
@@ -375,6 +406,7 @@ def grow(builders, land, roads):
             crossing = True
             scatter(6.4,trees)
             scatter(7.2,under)
+        rows += deep.threaded(rows,np.random.default_rng(590000+gy*100+gx))
         if not rows:
             continue
         kinds = sorted({r[0] for r in rows})

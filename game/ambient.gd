@@ -6,6 +6,7 @@ extends Node3D
 # keeps none, nothing here is shared, and nothing can be struck or picked up.
 # Two draws at most: winged things and leaves in one, lights in the other.
 const Ground = preload("res://world/ground.gd")
+const Deep = preload("res://deep.gd")
 const REACH := 17.0
 const NEAREST := 2.0
 const TRIES := 3          # places looked at in a frame
@@ -110,6 +111,8 @@ func native(p: Vector2,hour: float) -> int:
 	return -1
 
 func hatch(centre: Vector2,hour: float):
+	if Deep.hush(centre)>.3:
+		return
 	var p := centre+Vector2.from_angle(chance.randf()*TAU)*sqrt(chance.randf_range(NEAREST*NEAREST,REACH*REACH))
 	var kind := native(p,hour)
 	if kind<0 or many[kind]>=MOST[kind]:

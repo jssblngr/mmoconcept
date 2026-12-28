@@ -235,10 +235,10 @@ def place(prop, marker, land, water):
     # Floated down as Cedarhearth's timber, and never once stormed.
     x,n = frontier.ROSTOCK
     spring(x, n, "RostockWell")
-    # A high stockade with its step inside, broken by three gates, and a
+    # A high stockade with its step inside, broken by four gates, and a
     # blockhouse standing out from each corner to shoot along the walls.
     side = [(-41,-41,41,-41),(46,-36,46,36),(41,41,-41,41),(-46,36,-46,-36)]
-    gates = {0:-6.,2:-4.5,3:0.}
+    gates = {0:-6.,1:17.,2:-4.5,3:0.}      # the second looks at the trees (deep.py)
     for k,(ax,an,bx,bn) in enumerate(side):
         long = math.hypot(bx-ax,bn-an)
         ux,un = (bx-ax)/long,(bn-an)/long
@@ -298,7 +298,8 @@ def place(prop, marker, land, water):
     sign(x-57, n+8, -80)
     # Sharpened stakes and a ditch of stumps on the side that faces the trees.
     for k in range(15):
-        p("wood/stump_tall", x+56+4*math.sin(k*1.9), n-44+k*6.2, k*50, 1.2)
+        if abs(k*6.2-61)>6:         # but not before the gate
+            p("wood/stump_tall", x+56+4*math.sin(k*1.9), n-44+k*6.2, k*50, 1.2)
     someone("sergeant","Rook",x-38,n+4.5)
     someone("armourer","Petra",x+20,n+11)
     someone("quartermaster","Oswin",x-12,n+9.5)

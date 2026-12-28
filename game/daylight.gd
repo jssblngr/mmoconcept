@@ -19,6 +19,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const Tone = preload("res://tone.gd")
+const Deep = preload("res://deep.gd")
 # hour, lamp colour, lamp energy, fill colour, fill energy, haze, zenith,
 # saturation, contrast. Blended between rows, round midnight.
 const HOURS := [
@@ -66,6 +67,8 @@ var sky: ShaderMaterial     # set by vista.gd
 var hour := -1.0
 var moon := Clock.FULL
 var shelter := 0.0         # how much rock is overhead, 0 to 1 (coast.gd)
+var closed := 0.0          # and how thickly needles close over the traveller (deep.gd)
+var pale := 0.0            # among dead trees, in standing mist
 var housed := 0.0          # how far indoors, 0 to 1 (world/stream.gd)
 var back := 40.6           # how far the camera stands off (coast.gd)
 var now := {}
@@ -74,6 +77,7 @@ var _clock := STEP
 var _shown := Vector4(-1,-1,-1,-1)
 var _under := Vector4(-1,0,0,0)
 var _lit := 0.0
+var _wood := Vector2(-1,-1)
 
 # Still scenes (the studio, the prop shelf) only want the lamp at CALM.
 static func build(parent: Node, camera: Camera3D) -> DirectionalLight3D:
@@ -224,6 +228,8 @@ func same() -> bool:
 		return false
 	if weather and absf(weather.flash-_lit)>.008:
 		return false
+	if absf(closed-_wood.x)>.004 or absf(pale-_wood.y)>.004:
+		return false
 	return absf(moon-_shown.x)<.02 and absf(shelter-_shown.y)<.004 and absf(back-_shown.z)<.02 and absf(housed-_shown.w)<.004
 
 func sky_now() -> Vector4:
@@ -235,6 +241,7 @@ func show_hour(h: float):
 		return
 	hour = h
 	_shown = Vector4(moon,shelter,back,housed)
+	_wood = Vector2(closed,pale)
 	now = under(h,moon)
 	_under = sky_now()
 	# No rain or snow hangs in the air of a room.
@@ -243,6 +250,7 @@ func show_hour(h: float):
 		weather.cast(now.sun_part)
 		_lit = weather.flash
 		now = struck(now,_lit)
+	now = Deep.under(now,closed,pale)
 	# What the sky gives to the first steps of a cave (art/cave.gdshader).
 	var fill: Color = now.fill.srgb_to_linear()*now.fill_energy+now.light.srgb_to_linear()*now.energy*.35
 	now = beneath(inside(now,housed),shelter)
