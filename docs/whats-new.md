@@ -4,12 +4,19 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.91 · Something better than bread · 28 December 2026
+## 0.92 · Something better than bread · 28 December 2026
 
 - **Tarn sells bait,** twenty for a glint. It brings what lives on the bottom.
 - **And lures,** once they think you are ready. A lure brings what hunts, and lasts until something gets away with it.
 - **Q at the water** changes what is on your hook. Bread is still free and still works.
 - **Host and players update together.** Copy your saves first: older versions can’t open a traveler who carries bait or a lure.
+
+## 0.91 · Born to it, together · 28 December 2026
+
+- **In shared worlds your people matter now too.** Whoever comes ashore new is born to them. Ask the seven at breakfast what theirs are good at.
+- **Your travelers are exactly who they were.** If you would like to be born to your people as well, or to another, ask Tarn on the pier. You keep everything. He tells you what it means first, and it can only be done once.
+- **It fades.** The longer you play, the more you are what you have learned. In company nobody is a burden.
+- **Host and players update together.**
 
 ## After 0.90 · Smoother big fights · 26 December 2026
 
@@ -100,7 +107,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Playing alone, your people matter now.** A Knott isn’t a Halfling any more, and you will feel it on the first day. Ask the seven at breakfast what their people are good at.
 - **It fades.** The longer you play, the more you are what you have learned.
 - **Your travelers are exactly who they were.** If you would like to be born to your people as well, or to another, Tarn on the pier knows how. You keep everything.
-- **Shared worlds have it later,** when it has been tried.
+- **Shared worlds have it since 0.91.**
 - **Host and players update together.** Travelers are kept. Once 0.82 has saved a traveler, older versions can’t open them.
 
 ## After 0.81 · Thrice Owed · 25 December 2026

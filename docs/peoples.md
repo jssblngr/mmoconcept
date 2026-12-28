@@ -1,4 +1,4 @@
-# The peoples · creator's spoiler page (0.82)
+# The peoples · creator's spoiler page (0.82, shared worlds since 0.91)
 
 **Spoilers.** What it means to be born a Knott or a Halfling, with the numbers. Players hear it in words, from the seven aboard the Marigold, before they choose.
 
@@ -40,9 +40,11 @@ The numbers live in [peoples.json](../game/data/peoples.json), the seven answers
 | **How often** | once. The captain doesn't pay twice |
 | **Who gets weaker by it** | in Health an Alder, a Minou, a Halfling and a Frosk: 15 to 25 on the first day, less the more they have learned |
 
-**Solo play only, for now.** `online` in peoples.json is `false`: in a shared world nobody is born with anything yet, the seven aren't asked and Tarn has nothing to say. `true` turns all of it on, for the server and every player, who have the same file. For a trial on a development server put `births` after `--` for both.
+**In shared worlds since 0.91.** `online` in peoples.json is `true`. With `false`, for the server and every player, nobody new would be born with anything there, the seven wouldn't be asked and Tarn would have nothing to say. Whoever is born by then keeps it.
 
-**N in solo play** sails anybody in from the beginning, so whoever lands that way is born as well.
+**The host's `sail NAME`** puts somebody back aboard as often as the host likes. They come ashore born as well, and Tarn doesn't warn them first, so the host should.
+
+**N in solo play** does the same for whoever plays alone.
 
 ## A newcomer
 
@@ -88,6 +90,24 @@ Two Fighters born with nothing and one of these. How often all came home, of 36 
 | Frosk | 72% | **47%** | 56% |
 
 **No people is a burden to a group,** and an Alder or a Frosk makes the better Healer in a hard fight.
+
+## Three embers, or two Fighters and a Healer
+
+**[The rule](teachers.md#three-embers-or-two-fighters-and-a-healer) holds for each people:** three Fighters with embers never do better than two and a Healer. *Measured with [embers.gd](../game/tests/embers.gd) `born=zo`, bots, all three of one people and with as many ranks. Learned in an hour by each, twelve dens in a row, twelve tries at 60 ranks and eight at 150. The embers have half their ranks in Tending, or 35% where that did better.*
+
+| All three are | 60 ranks: with a Healer | three embers | 150 ranks: with a Healer | three embers |
+| --- | ---: | ---: | ---: | ---: |
+| Human | 12,700 ±300 | 3,700 ±220 | 13,900 ±1,010 | 3,300 ±190 |
+| Halfling | 12,000 ±590 | 2,900 ±210 | 13,900 ±1,000 | 2,800 ±190 |
+| Dwarf | 11,700 ±630 | 3,500 ±200 | 13,800 ±1,000 | 3,100 ±80 |
+| Alder | 12,600 ±470 | 3,800 ±170 | 13,900 ±1,010 | 3,100 ±130 |
+| **Knott** | 12,600 ±270 | **9,200** ±430 | 13,600 ±1,010 | **5,800** ±430 |
+| Minou | 12,000 ±630 | 3,000 ±230 | 13,400 ±1,040 | 2,900 ±190 |
+| Frosk | 12,700 ±240 | 5,900 ±400 | 13,700 ±980 | 3,800 ±260 |
+
+- **Three Knotts come nearest.** They heal a little by themselves, the embers do the rest, and they hardly ever have to walk home. With their ranks in Tending and Keeping watch, half and half, they learn 10,000 ±410 at 60 ranks and 7,600 ±780 at 150. At 300, against two black bristlebacks, it is 10,600 ±730 against 17,700 ±80, and three without embers learn as much.
+- **In a hard fight** from full, three Knotts with embers all came home 24, 12 and 16 times of thirty (60, 150 and 300 ranks), two and a Healer 25, 28 and 30.
+- If Knotts turn out too good in play, look at their ten ranks of Renewal first.
 
 ## The first evenings, alone
 

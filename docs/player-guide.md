@@ -49,11 +49,11 @@ The mirror has two pages. On the first you choose a hairstyle and its colour, a 
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 
-If you were ashore before 0.60, your traveler has the first of the new faces. Alone, press N to sail in again and choose; whoever comes ashore that way is born to their people. Online, ask your host to put you back aboard.
+If you were ashore before 0.60, your traveler has the first of the new faces. Alone, press N to sail in again and choose; whoever comes ashore that way is born to their people. Online, ask Tarn, once, or your host, who can always put you back aboard.
 
-**Who your people are matters a little.** Playing alone it does since 0.82, and in shared worlds it will. A Knott can take more than a Halfling, and a Halfling is harder to hit. It shows most on the first days. The longer you play, the more you are what you have learned. The seven at breakfast tell you what their people are good at, and what they aren’t. Choose the one you like: there is no wrong one, and in good company nobody is a burden.
+**Who your people are matters a little.** A Knott can take more than a Halfling, and a Halfling is harder to hit. It shows most on the first days. The longer you play, the more you are what you have learned. The seven at breakfast tell you what their people are good at, and what they aren’t. Choose the one you like: there is no wrong one, and in good company nobody is a burden.
 
-If your traveler was here before that, nothing about them changes. If you would like to be born to your people as well, or to another, ask Tarn at the pier whether you could sail with the Marigold again. You keep everything you have and know. She does it once.
+If your traveler came ashore before 0.82, or into a shared world before 0.91, nothing about them changes. If you would like to be born to your people as well, or to another, ask Tarn at the pier whether you could sail with the Marigold again. You keep everything you have and know. She does it once.
 
 Playing together
 ----------------

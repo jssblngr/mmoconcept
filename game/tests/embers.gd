@@ -9,6 +9,7 @@
 # foe=holt_hound*2    without it, a hunt that suits so many ranks
 # n=16 dens=12        so many hunts of so many dens in a row: what each learns in an hour
 # others              Fighters with embers never mend themselves, only each other
+# born=zo             all three are born to a people (0.82); without it to none
 # hard                one den at a time from full, and how often all of them come home
 extends "res://tests/climb.gd"
 
@@ -38,6 +39,7 @@ func _initialize():
 	var dens := 12
 	var foe := []
 	var hard := false
+	var people := ""
 	var who := []
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("at="): total = int(a.trim_prefix("at="))
@@ -46,7 +48,10 @@ func _initialize():
 		elif a.begins_with("foe="): foe = [a.trim_prefix("foe=").get_slice("*",0),int(a.get_slice("*",1))]
 		elif a=="hard": hard = true
 		elif a=="others": pass
+		elif a.begins_with("born="): people = a.trim_prefix("born=")
 		else: who.append(a)
+	if people:
+		print("born: "+people)
 	if foe.is_empty():
 		foe = (HARD if hard else SUITS).get(total,["holt_hound",2])
 	for w in who:
@@ -54,6 +59,7 @@ func _initialize():
 		for c in w.get_slice(":",0):
 			var mixed := with_ember(total,float(w.get_slice(":",1)),float(w.get_slice(":",2)) if w.get_slice_count(":")>2 else 0.0)
 			band.append(["Fighter",fighter(total)] if c=="F" else ["Healer",healer(total)] if c=="H" else mixed if c=="E" else mixed.slice(0,2))
+			band[-1] = [band[-1][0],band[-1][1],band[-1].size()>2,people]
 		if hard:
 			come_home(total,w,band,foe,n)
 		else:

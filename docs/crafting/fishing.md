@@ -66,7 +66,7 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 
 ## Bait and lures
 
-*Built 28 December 2026 for 0.91. Not yet played on a Mac.*
+*Built 28 December 2026 for 0.92. Not yet played on a Mac.*
 
 **Creator direction, 28 December.** Of fishing as it was in 0.84.1: "it's good enough to work on progression with". Bait and lures were [their idea](../decisions.md#25-december--making-things-simpler) and next in the plan.
 

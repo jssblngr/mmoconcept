@@ -427,8 +427,9 @@ func on_packet(_id: int,bytes: PackedByteArray):
 			told = 0.0
 			gate.hide_gate()
 			lobby.status("")
-			if quick and not "aboard" in OS.get_cmdline_user_args():
-				# The development shortcut has no time for breakfast.
+			if quick and not "aboard" in OS.get_cmdline_user_args() and coast.Wardrobe.passage(sailing).get("stage",0)<coast.Wardrobe.STAGES.size()-1:
+				# The development shortcut has no time for breakfast. Whoever is in port
+				# already sails again (wardrobe.gd sail_again) and is there to choose.
 				land(coast.Wardrobe.PERSON,coast.Wardrobe.Guise.PLAIN)
 			elif coast.voyage:
 				# Back after a lost connection, further on than the server knew.
