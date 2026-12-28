@@ -12,9 +12,14 @@ const Archive = preload("res://archive.gd")
 const Loan = preload("res://loan.gd")
 const Shun = preload("res://shun.gd")
 const Bar = preload("res://bar.gd")
+const Services = preload("res://services.gd")
+const World = preload("res://world.gd")
+const Protocol = preload("res://protocol.gd")
+const Picture = preload("res://picture.gd")
+const Album = preload("res://album.gd")
 const Places = preload("res://tests/places.gd")
 const DT := 1.0/60
-const PARTS := ["kindle","blows","arrows","ember","balance","falling","whose","records","flourish","two_healers","cold","bars","solo"]
+const PARTS := ["kindle","blows","arrows","ember","balance","falling","whose","records","flourish","two_healers","cold","teachers","shared","bars","solo"]
 
 var failures := 0
 var checks := 0
@@ -339,6 +344,145 @@ func cold():
 
 func b_moon():
 	return load("res://moonlight.gd")
+
+# Everything they answer, one after another, as the game or the server asks for it.
+func talk(b,id: String,keys: Array) -> Array:
+	var said := []
+	for k in keys:
+		said.append(Services.answer(b,id,k,true,{}).get("message",""))
+	return said
+
+func offered(b,id: String) -> Array:
+	return Services.errands(b,id,{}).map(func(o): return o[0])
+
+func teachers():
+	for kind in Loan.ALL:
+		var words: Dictionary = Loan.ALL[kind]
+		var id: String = words.teacher
+		var ask: String = Loan.MARK+kind
+		var b := book_of(words.role)
+		b.visits.clear()
+		check(offered(b,id).is_empty(),"%s: nobody thinks of asking on their first day" % kind)
+		check(talk(b,id,[ask,ask+" yes"])==["",""] and not Loan.learned(b,kind),"nor gets it by asking all the same")
+		var skills: Array = Loan.TRIES[words.role]
+		for skill in skills:
+			b.lessons[skill] = b.Training.threshold(9)
+		check(Loan.ranks(b)==36 and offered(b,id)==[ask] and talk(b,id,[ask,ask+" yes"])==[words.soon,""] and not Loan.learned(b,kind),"with thirty-six ranks they are told not yet")
+		for skill in skills:
+			b.lessons[skill] = b.Training.threshold(10)
+		check(talk(b,id,[ask+" yes"])==[""] and not Loan.learned(b,kind),"with forty nobody has it without having asked")
+		var held: Dictionary = b.lessons.duplicate()
+		check(talk(b,id,[ask])==[words.says] and offered(b,id)==[ask+" yes"],"but they are told how")
+		check(talk(b,"quay",[ask+" yes"])==[""] or not Loan.learned(b,kind),"by nobody else")
+		check(talk(b,id,[ask,ask+" yes"])==[words.says,words.learned] and Loan.has(b,kind),"and learn it")
+		check(b.lessons==held and offered(b,id).is_empty(),"once, and it pulls at nothing")
+		check(archive_ok(b),"and it is kept")
+	var h := healer(25)
+	h.visits.clear()
+	check(talk(h,"spring",[Loan.MARK+"kindle"])==[Loan.ALL.kindle.wrong] and offered(h,"spring").is_empty(),"a healer lives there already, and hears it once")
+	var f := book_of()
+	f.visits.clear()
+	for skill in Loan.TRIES.Fighter:
+		f.lessons[skill] = f.Training.threshold(20)
+	check(talk(f,"tidekeeper",[Loan.MARK+"flourish"])==[Loan.ALL.flourish.wrong] and not Loan.learned(f,"flourish"),"and a Fighter smells of noon")
+	var t := book_of("Traveller")
+	t.visits.clear()
+	t.lessons.Watch = t.Training.threshold(20)
+	t.lessons.Tending = t.Training.threshold(20)
+	var both: Array = talk(t,"spring",[Loan.MARK+"kindle",Loan.MARK+"kindle yes"])
+	check(both[1]==Loan.ALL.kindle.learned+" "+Loan.ALL.kindle.halfway and Loan.has(t,"kindle"),"a Traveller gets what they can carry")
+	check(talk(t,"tidekeeper",[Loan.MARK+"flourish",Loan.MARK+"flourish yes"])==[Loan.ALL.flourish.halfway,""] and not Loan.learned(t,"flourish"),"and nothing from the Moon, without an ember")
+	check(book_of().Training.title("Kindling")=="Open Hand","Ena's first lesson has another name")
+
+func archive_ok(b) -> bool:
+	b.practice = b.lessons.values().reduce(func(sum,xp): return sum+xp,0)
+	return Archive.new().valid(kept(b),Wardrobe.ITEMS,Wardrobe.LESSONS)
+
+var asked := 0
+func act(w,g,verb: String,id:="",k:=""):
+	asked += 1
+	return w.action(g,asked,verb,id,k)
+
+# On the server: who gets what, what is told and to whom, what mending teaches, and
+# that signing out is no way round it.
+func shared():
+	var w = World.new(motion,"user://loans/")
+	w.habitat.only([])
+	w.clock.running = false
+	w.clock.hour = 13.0
+	w.weather.start(w.clock,["weather=clear"])
+	for who in ["Mara","Thorn","Kit"]:
+		check(w.join(who,w.people.size()+2)=="","join "+who)
+	var m = w.people.Mara
+	var t = w.people.Thorn
+	var k = w.people.Kit
+	for g in [m,t,k]:
+		g.fight.motion.point = Places.OPEN+Vector2([m,t,k].find(g)*.8,0)
+	t.book.profession = "Fighter"
+	k.book.profession = "Fighter"
+	m.book.profession = "Healer"
+	m.book.lessons["Mending"] = m.book.Training.threshold(20)
+	m.book.stone = true
+	for g in [m,t,k]:
+		g.book.apply_training()
+	# Whoever has not learned it asks for nothing, whatever they call it.
+	for id in ["kindle","flourish","","sun","loan kindle"]:
+		check(act(w,t,"borrow",id,"on").is_empty() and t.book.loan.on=="" and t.fight.player.kindled==1.0,"asking gives nobody “%s”" % id)
+	check(not t.book.view().has("loan"),"nor tells them of anything")
+	Loan.learn(t.book,"kindle")
+	Loan.learn(m.book,"flourish")
+	act(w,t,"borrow","flourish")
+	check(t.book.loan.on=="","nor somebody else's")
+	act(w,t,"borrow","kindle")
+	check(t.book.loan.on=="kindle" and near(t.fight.player.kindled,1.5) and t.book.view().loan==["kindle",[]],"whoever has learned it does")
+	act(w,m,"borrow","flourish")
+	t.fight.player.vitality = 400.0
+	t.fight.player.health = 40.0
+	t.sores = [{"kind":Encounter.FORMS.sow,"taught":1.0,"had":{},"aid":{},"tick":w.tick}]
+	for i in 40:
+		w.steer(m,i+1,Vector2(1,0),true)
+		w.step()
+	check(Loan.shown(m.book)==Loan.HANDS and Loan.shown(t.book)==Loan.WARM|Loan.GROWS,"the Moon's at her hands, and both on him")
+	w.steer(m,41,Vector2.ZERO,false)
+	for i in 3:
+		w.step()
+	var health: float = t.fight.player.health
+	var spirit: float = m.fight.player.spirit
+	var aid: float = m.mended.get("Thorn",[0,0.0])[1]
+	for i in 60:
+		w.step()
+	check(near(t.fight.player.health-health,m.fight.player.ally_rate,.1),"he goes on when she has let go: %.2f of %.2f" % [t.fight.player.health-health,m.fight.player.ally_rate])
+	check(m.fight.player.spirit>=spirit and near(m.mended.Thorn[1]-aid,t.fight.player.health-health,1.2),"at no cost, and it counts as hers: %.2f" % (m.mended.Thorn[1]-aid))
+	var learned: int = m.book.practice
+	for i in 240:
+		w.step()
+	check(m.book.practice>learned,"and teaches her as if she had held on")
+	# What goes over the wire: to Kit, who only looks on, and to each of them.
+	var stream := StreamPeerBuffer.new()
+	stream.data_array = Picture.person_row(w,t,Vector2.ZERO).slice(2)
+	check(w.row_of("Thorn")[45]==Loan.shown(t.book) and w.row_seen("Thorn")[45]==Loan.shown(t.book),"it is in his row")
+	stream.data_array = Picture.person_row(w,t,Places.OPEN-Vector2(8,8))
+	stream.get_u16()
+	check(Album.read_person(stream,Places.OPEN-Vector2(8,8))[45]==Loan.WARM|Loan.GROWS,"and as others are told it")
+	stream = StreamPeerBuffer.new()
+	Protocol.put_row(stream,w.row_of("Mara"),w.habitat.actors)
+	stream.seek(0)
+	check(Protocol.get_row(stream,{})[45]==Loan.HANDS and stream.get_available_bytes()==0,"and in the older form")
+	# And away.
+	w.leave("Thorn")
+	check(t.book.loan.on=="" and t.book.loan.sun==Loan.DATA.owes and t.fight.player.kindled==1.0,"signing out ends it, and all of it is owed")
+	w.leave("Mara")
+	check(m.book.moon.cold==Loan.DATA.owes and t.fight.player.grows.is_empty(),"hers too, and what goes on by it")
+	var owed: float = t.book.loan.sun
+	for i in 300:
+		w.step()
+	check(t.book.loan.sun==owed and w.join("Thorn",9)=="" and w.people.Thorn.book.loan.sun==owed,"none of which is paid by staying away")
+	t = w.people.Thorn
+	for i in 180:
+		w.step()
+	check(owed-t.book.loan.sun>=2 and t.fight.player.low<1 and t.book.view().loan==["",["kindle"]],"only by being here")
+	act(w,t,"borrow","kindle")
+	check(t.book.loan.on=="" and Loan.ALL.kindle.again in str(t.fight.events.back()),"and the door stays shut for whoever asks again")
 
 func bars():
 	check("kindle" in Bar.later("sword,torch,stone,bow,mend,still|",Bar.FIRST),"a bar from before will have it once it is learned")

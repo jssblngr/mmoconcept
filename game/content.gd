@@ -202,7 +202,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"earth": return build_earth(c,source,raw("residents",sources))
 		"named": return build_named(c,source,raw("residents",sources),raw("items",sources),raw("creatures",sources))
 		"moonlight": return build_moonlight(c,source,raw("residents",sources),raw("names",sources))
-		"loans": return build_loans(c,source)
+		"loans": return build_loans(c,source,raw("residents",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -992,11 +992,13 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 	return out
 
 # Borrowing from the Sun and the Moon, and paying it back (loan.gd). Spoilers.
-const LOANS := {"kindle":["role","more","slower","begins","over","again","paid"],"flourish":["role","begins","mended","again","hand"]}
-static func build_loans(c: Checker,source: Dictionary) -> Dictionary:
-	c.only(source,["about","lasts","owes","traveller","busy","loans"],"the file")
+const LOANS := {"kindle":["role","more","slower","begins","over","again","paid"]+LENT,"flourish":["role","begins","mended","again","hand"]+LENT}
+const LENT := ["teacher","ask","says","yes","learned","soon","wrong","halfway"]
+static func build_loans(c: Checker,source: Dictionary,residents) -> Dictionary:
+	c.only(source,["about","lasts","owes","traveller","from","asks_from","busy","loans"],"the file")
 	var out := {"lasts":c.number(source,"lasts","the file",1,120),"owes":c.number(source,"owes","the file",1,600),
-		"traveller":c.number(source,"traveller","the file",0,1),"busy":c.text(source,"busy","the file"),"loans":{}}
+		"traveller":c.number(source,"traveller","the file",0,1),"from":c.whole(source,"from","the file",1),"asks_from":c.whole(source,"asks_from","the file",0),"busy":c.text(source,"busy","the file"),"loans":{}}
+	var known := section(residents,"residents")
 	var loans: Dictionary = c.group(source,"loans","the file")
 	c.only(loans,LOANS.keys(),"loans")
 	for id in LOANS:
@@ -1007,6 +1009,8 @@ static func build_loans(c: Checker,source: Dictionary) -> Dictionary:
 			out.loans[id][key] = c.number(one,key,id,0,3) if key=="more" else c.number(one,key,id,.05,1) if key=="slower" else c.text(one,key,id)
 		if out.loans[id].role not in ["Fighter","Healer"]:
 			c.say('%s: "role" should be Fighter or Healer.' % id)
+		if residents is Dictionary and not known.has(out.loans[id].teacher):
+			c.say('%s: there is no resident "%s" in residents.json.%s' % [id,out.loans[id].teacher,c.guess(out.loans[id].teacher,known.keys())])
 	return out
 
 # The pool on the hill and the light that comes off it (moonlight.gd). Spoilers.

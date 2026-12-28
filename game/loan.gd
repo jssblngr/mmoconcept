@@ -120,6 +120,53 @@ static func shown(book) -> int:
 static func growing(fight) -> int:
 	return GROWS if fight and fight.player.grows and fight.player.health>0 else 0
 
+# ------------------------------------------------- who tells them how
+
+# Which of them this resident knows about, or "".
+static func taught_by(id: String) -> String:
+	for kind in ALL:
+		if ALL[kind].teacher==id:
+			return kind
+	return ""
+
+# Ranks towards their own side, as the ember counts them. A Traveller has both.
+static func ranks(book) -> float:
+	var on: Array = book.Training.leaning(book.Training.levels(book.lessons))
+	return on[1] if book.profession=="Fighter" else on[0] if book.profession=="Healer" else on[0]+on[1]
+
+# What can be asked of them about it: [key, words] pairs. Decided where the record
+# lives. Nobody thinks of it on their first days, and whoever has heard that it is
+# nothing for them has asked enough for today.
+static func offers(book,id: String) -> Array:
+	var kind := taught_by(id)
+	if kind=="" or learned(book,kind) or book.Training.ranks_in(book.lessons)<DATA.asks_from:
+		return []
+	if book.reviewing==MARK+kind:
+		return [[MARK+kind+" yes",ALL[kind].yes]]
+	return [] if book.heard.has(id+"/loan") else [[MARK+kind,ALL[kind].ask]]
+
+static func answer(book,id: String,key: String) -> Dictionary:
+	var kind := taught_by(id)
+	var offered := offers(book,id).any(func(o): return o[0]==key)
+	book.reviewing = ""
+	if not offered:
+		return {}
+	var words: Dictionary = ALL[kind]
+	var line: String = words.learned
+	if part(book,kind)<=0 or kind==FLOURISH and not book.has_ember():
+		line = words.halfway if book.profession=="Traveller" else words.wrong
+		book.heard[id+"/loan"] = [line]
+	elif ranks(book)<DATA.from:
+		line = words.soon
+	elif key==MARK+kind:
+		book.reviewing = key
+		line = words.says
+	else:
+		learn(book,kind)
+		if book.profession=="Traveller":
+			line += " "+words.halfway
+	return {"message":line,"review":""}
+
 # ------------------------------------------------- what goes on mending by itself
 
 # A healer's hand is on somebody (care.gd contact). They go on at that healer's own
