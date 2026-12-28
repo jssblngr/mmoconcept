@@ -1,6 +1,6 @@
 # Sinners' Refuge, and what scholars can do
 
-*Begun 27 December 2026. **A first draft, and nothing in it is built.** **Spoilers:** for the creator and whoever builds it. Don't link it from anything players read. Before anything goes to `main` this file and its picture need duller names, because a file name gives away as much as a page.*
+*Begun 27 December 2026. **A first draft, and nothing in it is built.** **Spoilers:** for the creator and whoever builds it. Don't link it from anything players read. This file has a dull name on purpose. The picture on the lore page needs one too before anything goes to `main`.*
 
 **Decided** is the creator's. **Proposed** is mine, or another session's where it says so. For numbers, **measured** comes from the game's own files, **calculated** from its formulas, and **guessed** means nobody has checked.
 
@@ -12,7 +12,7 @@
 
 **A scholar's best skill, I think, is looking twice.** Most creatures that hunt already have a temper of their own: one calls the others, one lies flat in the grass, one runs to where you're *going* to be. The game never says so. Somebody who stands still and watches learns which one it is, and the company hears it before the fight. It works by day, needs no key, no Spirit and no cold.
 
-**It closes the gap in ranks as well.** By night a scholar learns from what falls in their light. By day they'd learn from what they've looked at, by the same rule. After a year that's about 610 ranks instead of 430, where a fighter has 1,000. *Calculated.*
+**It closes the gap in ranks as well.** By night a scholar learns from what falls in their light. By day they'd learn from what they've looked at, by the same rule. After a year that's perhaps 500 to 550 ranks instead of 430, where a fighter has 1,000. *Guessed, from a calculated 610.*
 
 **Three more skills,** all smaller: lend your light, follow a wisp's thread, know the weather.
 
@@ -129,10 +129,11 @@ So a scholar has two keys, the light and sitting still. That's the most the crea
 
 - **Never the name of a temper,** and no number. A company has to work out what the line means. Then they remember it.
 - **It wears off by itself.** What comes back after a fall has another temper, so nobody can write a list of dens.
-- **It pays like the light.** When something falls that you looked at, you learn two thirds of its lesson, once, and never more than one whole lesson with everything else you did. You must be near, and it must still have something to teach.
+- **It pays like the light.** When something falls that you looked at, you learn two thirds of its lesson, once, and never more than one whole lesson with everything else you did. It must still have something to teach.
+- **Two rules against looking from a hill** *(the class session's):* it counts only if you looked while the creature was still at peace, and only if you were there when it fell.
 - **Lessons make it quicker, and you're noticed later while you stand there.** Without that it can't work: a hound sees you from 17 metres, and that's about where the edge of the screen is.
 - **Who teaches it: Seren.** She has been saying it all along: "Shut one eye. Now the other. The path is where they disagree." So it begins long before the Refuge, just when a scholar needs it.
-- **Where it stands:** well towards the Moon, not in the corner. *A wish for the class session:* .15, .15, .70. A lesson then takes three quarters of a rank from a pure fighter's or healer's skills, and nothing from Kest's, Pip's or Seren's.
+- **Where it stands:** well towards the Moon, not in the corner. .15, .15, .70. *The class session agrees, and enters it once the creator has said yes to the skill.* A lesson takes three quarters of a rank from a pure fighter's or healer's skills, and nothing from Kest's, Mab's, Hale's, Maud's, Pip's or Seren's. So a guard or somebody halfway can keep it, and a pure Mauler or healer can't.
 
 **What it does for the ranks,** in the same company and the same hours. *Calculated.*
 
@@ -142,6 +143,8 @@ So a scholar has two keys, the light and sitting still. That's the most the crea
 | Lighting the way only | 122 | 182 | 429 |
 | **and looking twice at half of what falls by day** | **175** | **260** | **610** |
 | at three quarters | 196 | 291 | 683 |
+
+**In play it will be less, perhaps 500 to 550 after a year.** *The class session's guess.* Watching takes time: half a minute for a den makes a new company about a third slower, an old one a tenth. And a scholar who strikes as well has had part of that lesson already.
 
 A fighter stays ahead. With the marks, and friends who share, that should be enough.
 

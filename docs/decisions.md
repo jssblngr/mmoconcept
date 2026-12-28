@@ -1183,7 +1183,7 @@ They are gone from today's files. The Git history still has them.
 
 ## 27 December · Sinners' Refuge and the scholars
 
-*Spoilers. The draft is in [refuge.md](refuge.md).*
+*Spoilers. The draft is in [longreach.md](longreach.md).*
 
 - **The Refuge and the scholars' skills are talked over in a session of their own.** "Agree with canoes being a middle of the chart traveller skill. Lets spin up a sub session to start spec'ing Sinner's Refuge. I'll pick it up from there and we can start discussing some Scholar skills." *Said to the class session, which passed it on.*
 - Nothing else is decided here yet. Everything in the draft that isn't in the creator's words is a proposal.
