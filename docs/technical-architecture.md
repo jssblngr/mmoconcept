@@ -981,6 +981,18 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **By Metal** a lamp that throws shadows is made stronger to look the same ([tone.gd](../game/tone.gd)). That went by the light at 1.5 and at 4 m. A low torch doesn't reach 4 m, so for one that small it goes by a nearer place.
 - **Shift+L, solo only,** burns a night in about a minute. What is saved meanwhile is what they had before, and pressing it again puts that back.
 
+## 0.95 · Borrowing
+
+[loan.gd](../game/loan.gd) has all of it, and [loans.json](../game/data/loans.json) the numbers and words. Only the server, or solo play, changes `book.loan`: which one somebody has, for how many seconds more, and how many they owe the Sun. What is owed to the Moon is the cold there was already ([moonlight.gd](../game/moonlight.gd)).
+
+- **A client only asks** (`borrow` in [world.gd](../game/world.gd) `action`). Whether they have learned it is a mark among their visits. A client is told which it has and which it owes, and no seconds.
+- **What it does** is three numbers on the player, set by `settle`: `kindled` (every blow and arrow, [encounter.gd](../game/encounter.gd)), `low` (how fast Balance returns) and `planting` (a healer's hand). They are set anew whenever training is.
+- **Who goes on mending** has it on them: `grows`, a rate for each healer. The quickest counts. The healer remembers whom they touched, and `uproot` takes it back when theirs is over. What it mends is credited to the healer four times a second.
+- **Saved** is only what is owed: `sun`, and `cold` in `moon`. Somebody who has a gift at that moment is saved as owing all of it, so a crash is no way round it either. A missing or spoilt number is nobody owing anything. Archive 32.
+- **Others are told one byte:** warm, at the hands, goes on mending. It is the last byte of a traveller's own row, and in `CARE` of anybody else's ([picture.gd](../game/picture.gd)), so it costs nothing while nobody has any.
+- **It is drawn** by [borrowed.gd](../game/borrowed.gd), with two shaders that lie over the figure and light nothing. They are drawn once behind the loading screen ([firsts.gd](../game/firsts.gd)), so that the first time doesn't stutter.
+- **Shift+B, solo only,** puts the traveller by (`before`) and writes nothing until they are back.
+
 ## A server that is let down
 
 **Since 0.87.** What the server does so that a backup, a long pause, a restart or a power cut costs players little. The [review](review-0.84-scale.md#what-breaks-first) found each of these. `tests/steady.gd` and `tools/returning.sh` hold them.

@@ -267,6 +267,18 @@ You will know when you are doing it. You hear a heartbeat, and each beat is a pa
 
 Your friend hears the heartbeat too, softly. If it is you who hears it, somebody is paying for you.
 
+### Borrowing
+
+One day, when you have learned enough, you can borrow. It is one key on [your bar](#your-bar), and it lasts fifteen seconds.
+
+- **A Fighter's** blows are half as heavy again. For two minutes after, Balance comes back a quarter slower.
+- **A healer** has only to touch somebody. They go on mending by themselves when you let go, as fast as in your hand. Stay with them and it is both together. For two minutes after, you are cold: hardly any Spirit comes back.
+- **A Traveller** may get half of the first, and pays all of it.
+
+You can't borrow again until you have paid, and the bar that pays is pale until then. It is paid only while you are in the world. If you fall or sign out in the middle of it, you still owe all of it. So keep it for when it counts.
+
+Who teaches it is for you to find out.
+
 ### Lessons
 
 Find Bram in the training yard southeast of the font. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from its button at the lower right. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When a set runs out, new earnings go to waste until you start another set. Saved practice that did not fit stays available. A mastered set has taught you all it can. You can switch to materials you already carry or return to the named teacher for more.
@@ -282,7 +294,7 @@ Carry up to five sets. Switching preserves your unfinished work. To make room, c
 | Bram | Everyone | Fitness improves six physical skills over seven lessons. Renewal restores Health very slowly. |
 | Kest | Fighters | Poise for maximum Balance, Footwork for Balance recovery and Dodge |
 | Orla | Fighters | Aim, Force, Endurance for Health and Vanguard for all six skills after completing Fitness |
-| Ena | Travellers and Healers | Endurance for Health. For Healers also Kindling, the first lesson to take: Spirit that comes back sooner, and kinder hands |
+| Ena | Travellers and Healers | Endurance for Health. For Healers also Open Hand, the first lesson to take: Spirit that comes back sooner, and kinder hands |
 | Mab | Everyone | By the halfway fire: Keeping watch, some of what a sword is for, and Tending, some of what an ember is for |
 | Tovin | Healers | Mending for others, Solace for yourself and Stewardship for Spirit, recovery, healing speed and Health |
 

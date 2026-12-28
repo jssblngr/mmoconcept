@@ -4,6 +4,18 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.95 · Something borrowed · 28 December 2026
+
+![A Fighter who has borrowed, by day and by night, and a healer whose friends go on mending](art/borrowing/strip.jpg)
+
+- **Fighters and healers can borrow one day,** once they have learned enough. It is one key, and lasts for a few breaths.
+- **A Fighter's blows are half as heavy again.** Afterwards their Balance comes back more slowly, for two minutes.
+- **Whoever a healer touches goes on mending** when the hand has let go. Afterwards the healer is cold for two minutes, and hardly any Spirit comes back.
+- **The bar that pays turns pale.** Everybody near can see who has borrowed.
+- **Nobody tells you where to ask.** Somebody knows.
+- **Ena's lesson Kindling is called Open Hand now.** It does what it did.
+- **Host and players update together.** Travelers keep everything. Copy your saves first: older versions can’t open them afterwards.
+
 ## 0.94 · The woods go on · 28 December 2026
 
 - **Fort Rostock has a gate in its east wall,** and the forest goes on behind it. Take a torch, or several.
@@ -289,7 +301,7 @@ There is no 0.78.
 - **You will hear it:** a heartbeat for each bit of you that goes, louder as you grow pale, and double when there’s little left. Your friend hears it too, softly. Everybody near sees your ember turn from gold to deep red.
 - **The glow of mending is fainter in the dark.** It shows who mends whom. To find your way, carry a light.
 - **It is always a choice.** Nothing you do by accident begins it.
-- **Ena teaches one lesson in place of two: Kindling.** It is mostly Spirit that comes back sooner. Take it first, because Spirit comes back slowly until you do.
+- **Ena teaches one lesson in place of two: Kindling** (called Open Hand since 0.95)**.** It is mostly Spirit that comes back sooner. Take it first, because Spirit comes back slowly until you do.
 - **A new Healer begins small.** Mending is slower and costs more at first, and grows with lessons in Mending.
 - **Healers you already have** keep everything. Your ranks in Spirit and Flow have become Kindling, for exactly what they cost you, and unfinished lessons go on. Your Spirit bar holds less than before and fills much faster.
 - **Host and players update together.** Once 0.68 has saved a traveler, older versions can’t open them.

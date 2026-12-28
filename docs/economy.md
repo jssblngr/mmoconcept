@@ -25,9 +25,9 @@ A glint is a stamped brass flake. New purse starts empty. Nib buys one unit per 
 
 **Spirit comes back slowly until you learn to call it.** 0.8 a second for everybody untrained, where it was 4. As before it waits three seconds after you last used it.
 
-**Kindling** *(working name)* is Ena's one lesson in place of Spirit and Flow. A rank is worth 6 of Flow, 0.4 of Mending and 0.2 of Solace. It leans toward the same limit as Flow does, so it slows down by itself. *Calculated:*
+**Open Hand** (until 0.95 Kindling, which is still its id) is Ena's one lesson in place of Spirit and Flow. A rank is worth 6 of Flow, 0.4 of Mending and 0.2 of Solace. It leans toward the same limit as Flow does, so it slows down by itself. *Calculated:*
 
-| Lessons in Kindling | 0 | 1 | 4 | 7 | 20 | 60 | Before 0.68, untrained |
+| Lessons in Open Hand | 0 | 1 | 4 | 7 | 20 | 60 | Before 0.68, untrained |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Empty to full, seconds | 125 | 73 | 35 | 25 | 14 | 9 | 25 |
 

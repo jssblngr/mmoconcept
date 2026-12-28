@@ -1,6 +1,32 @@
-# Thrice Owed · POC 0.94.0
+# Thrice Owed · POC 0.95.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.95 · Something borrowed · 28 December
+
+**Creator direction.** Of the idea: "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?" Then: "Yes, borrow and pay is great." Of who lends to whom, the prices and the healer's gift: "like it! ship it!"
+
+**On the branch `claude/lore-loan`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.95.0`, protocol 86, archive 32, the land as in 0.94. **Once 0.95 has saved a traveller, older versions can’t open them.**
+
+![A Fighter who has borrowed, by day and by night, and a healer whose friends go on mending](art/borrowing/strip.jpg)
+
+- **One key on the bar, fifteen seconds of it, two minutes of paying.**
+- **A Fighter's blows are half as heavy again.** Then Balance comes back a quarter slower.
+- **Whoever a healer touches goes on mending** when the hand lets go. Then the healer is cold, as after moonlight.
+- **Signing out, falling or a crash** turns it into the whole debt, and the debt is paid only in the world.
+- **It is worth keeping for when it's needed.** Bots, a company of three, 240 hard fights with an easy one before each: 124 won without, 116 when they borrowed whenever they could, 206 when they waited. [All of it](playtesting.md#095--something-borrowed)
+- [Who teaches it, with spoilers](teachers.md#borrowing-from-next-door) · [Choices](decisions.md#28-december--something-borrowed) · [How it works](technical-architecture.md#095--borrowing)
+
+**Not in it:** the scholars' part of it, which waits until sitting still is in the game, and a sound of its own.
+
+**Mac route, ten minutes, solo.**
+1. Quit Godot, get the version, open the project once, let the import finish and quit. Then start the game as usual.
+2. Press **F9** and choose **The Low Meads**. Press **Shift+B**: you are a Fighter who can borrow, and the words at the lower left say on which key.
+3. Boars live 60 to 80 metres south. Fight one without it, and the next one with it. Watch the Balance bar afterwards.
+4. Press **Shift+B** again: a healer, with three friends who are hurt. Press the key, touch each of them for a moment and step back.
+5. Press **Shift+B** a third time. You are yourself again, and nothing of it was saved.
+6. Go to Ena, by the green in Pebblewick, and ask her as yourself. If she sends you away you have too little behind you yet. Play on as you like.
+7. *To judge:* does the moment feel big enough? Do you notice the bar turning pale? Are two minutes too long, or too short?
 
 ## 0.94 · The woods go on · 28 December
 
