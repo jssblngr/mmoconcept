@@ -820,7 +820,7 @@ About 1.3 km of forest east of Fort Rostock where bare rock is today, then a bel
 11. **The white belt.** Standing dead trees, frost in every season, threads from trunk to trunk like linen.
 12. **The three passes.** At the fort they have names for them. Rook: "There's three ways through the ridge. The Long One, the Narrow One, and Don't." *Don't* is the broadest and the easiest to walk, and trodden quite flat. All three end at a curtain of threads that nobody gets through yet. By night the lights go to the one in Don't, one after another, and go out.
 
-**Where each pass leads (proposed, 28 December).** The creator asked where one gets to the monastery. All three are shut by a curtain today.
+**Where each pass leads.** The creator asked where one gets to the monastery, and of this: "Yes I like that, but don't needs a different name." (28 December.) *Proposed instead of Don't:* **the Easy One.** Rook: "There's three ways through the ridge. The Long One, the Narrow One, and the Easy One. ... Don't take the Easy One." All three are shut by a curtain today.
 - **Don't** goes *down.* It's broad and flat because of what has been dragged along it. At its end is the mouth, and under it the core.
 - **The Long One** goes *up:* a stair of snow and stone, round the mountain, to the monastery. Its curtain hangs dead and torn while the core is dead, and only then.
 - **The Narrow One** goes *beside.* A crack one can only pass one behind the other. It ends on a ledge high in the wall of the core's chamber. From there two or three people who are quiet can see how far the cocoon has grown, and nobody can reach it, or them. *So the smallest pass is for the smallest company, and it's the one that tells the others when to come.*
