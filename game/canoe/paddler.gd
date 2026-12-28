@@ -18,6 +18,7 @@ var glide: Glide             # what to do with the paddle
 var water := .05             # how high the lake stands over the floor
 var gunwale := .31           # and the side of the canoe
 var half := .36              # half its width
+var duck := 0.0              # 1 bent right down, under a bridge
 var paddle: Node3D
 var blade := Vector3.ZERO    # the tip of it, in the world
 var _part := 0.0
@@ -60,14 +61,14 @@ func act(actor,dt: float):
 	var phase: float = glide.stroke
 	_busy = move_toward(_busy,1.0 if glide.paddling or glide.holding or phase>0 else 0.0,dt*(3.5 if glide.paddling else 1.4))
 	_held = move_toward(_held,1.0 if glide.holding and phase<=0 else 0.0,dt*3.0)
-	var at_work := smoothstep(0.0,1.0,_busy)*x
+	var at_work := smoothstep(0.0,1.0,_busy)*x*(1.0-duck)
 	sit(s,x,tall)
 	# The shoulders go with the stroke, and the head keeps looking ahead.
 	var over := change(phase,dt)
 	var twist := lerpf(-.26,.30,reach(phase))*over*at_work
-	var bend := (.10+.13*reach(phase)*at_work)*x
+	var bend := (.10+.13*reach(phase)*at_work+1.05*duck)*x
 	swing(s,s.find_bone("Chest"),Quaternion(Vector3.UP,twist)*Quaternion(Vector3.RIGHT,-bend))
-	swing(s,s.find_bone("Head"),Quaternion(Vector3.UP,-twist*.8)*Quaternion(Vector3.RIGHT,bend*.7))
+	swing(s,s.find_bone("Head"),Quaternion(Vector3.UP,-twist*.8)*Quaternion(Vector3.RIGHT,minf(bend*.7,.35)))
 	if not is_instance_valid(paddle):
 		return
 	paddle.visible = x>.35

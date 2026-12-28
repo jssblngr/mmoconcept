@@ -45,6 +45,7 @@ func run():
 	feel(motion)
 	shores(motion)
 	edges(motion)
+	down_the_river(motion)
 	await outing()
 	print("Canoe: %d checks, failures %d" % [checks,failures])
 	quit(1 if failures else 0)
@@ -155,21 +156,6 @@ func shores(motion):
 	check(stuck==0,"and never stuck (%d)" % stuck)
 
 func edges(motion):
-	# To where the water runs, and there it is turned back.
-	for to in [Vector2(5080,5600),Vector2(5200,5700),Vector2(4950,5900)]:
-		var g = out_there(Vector2(5380,5980),-120)
-		var well := true
-		var fastest := 0.0
-		for i in 60*180:
-			g.step(motion,(to-g.at).normalized(),true,DT)
-			well = well and lies_well(motion,g)
-			var w := Ground.water_here(g.at)
-			fastest = maxf(fastest,Vector2(w.x,w.y).length())
-		check(well and fastest<.2,"running water turns it back (%.2f m/s at most, at %s)" % [fastest,g.at.snappedf(1)])
-		var from: Vector2 = g.at
-		for i in 60*15:
-			g.step(motion,Vector2.from_angle(PI*.35),true,DT)
-		check(g.at.distance_to(from)>15,"and lets it go again")
 	# North by the thoroughfare, to where the land ends.
 	var g = out_there(Vector2(5590,6480),90)
 	var well := lies_well(motion,g)
@@ -177,6 +163,57 @@ func edges(motion):
 		g.step(motion,Vector2(0,1),true,DT)
 		well = well and lies_well(motion,g)
 	check(well,"nor over the edge of the land (%s)" % g.at.snappedf(1))
+
+# ---------------------------------------------------------------- the river
+
+func down_the_river(motion):
+	# Every still lake is as it was: the river adds nothing there at all.
+	var g = out_there(Vector2(5640,6110),40)
+	for i in 900:
+		g.step(motion,Vector2.from_angle(i*.004),true,DT)
+	check(g.carried==Vector2.ZERO and g._veers==0.0 and g.turned_back==0.0,"on a lake there is no river in it")
+	# Letting go of everything, from just below the lake: down to the end, by itself.
+	g = out_there(Vector2(5012,5519),-80)
+	var well := true
+	var most := 0.0
+	var far := 0.0
+	for i in 60*60*2:
+		var from: Vector2 = g.at
+		g.step(motion,Vector2.ZERO,false,DT)
+		most = maxf(most,g.at.distance_to(from)/DT)
+		far += g.at.distance_to(from)
+		well = well and lies_well(motion,g)
+	check(well and far>380 and g.at.y<5250,"it is carried, and under the log bridge (%.0f m in two minutes)" % far)
+	check(most<4.3,"as fast as the water and no faster (%.1f m/s)" % most)
+	# With the river and against it.
+	for up in [false,true]:
+		g = out_there(Vector2(4711,3700),90 if up else -90)
+		g.carried = Glide.runs(g.at)
+		for i in 60*20:
+			g.step(motion,-Glide.runs(g.at).normalized() if up else Glide.runs(g.at).normalized(),true,DT)
+		var gone: float = absf(g.at.y-3700.0)
+		check(gone<25 if up else gone>120,"paddling %s the river (%.0f m in twenty seconds)" % ["against" if up else "with",gone])
+	# Right at the trunks of both bridges, and at the banks, and away again.
+	for start in [[Vector2(5034,5440),Vector2(5042,5400)],[Vector2(4700,3875),Vector2(4700,3830)],[Vector2(4722,3875),Vector2(4722,3830)]]:
+		for shift in [-2.0,-1.0,0.0,1.0,2.0]:
+			g = out_there(start[0]+Vector2(shift,0),-90)
+			well = lies_well(motion,g)
+			var nearest := 9.0
+			for i in 60*25:
+				g.step(motion,(start[1]+Vector2(shift,0)-g.at).normalized() if g.at.y>start[1].y else Vector2(0,-1),true,DT)
+				well = well and lies_well(motion,g)
+				for post in Glide.posts(motion,g.at):
+					var arm: Vector2 = g.ahead()*1.95
+					nearest = minf(nearest,post.distance_to(Geometry2D.get_closest_point_to_segment(post,g.at-arm,g.at+arm)))
+			check(well and g.at.y<start[1].y,"it gets past the bridge, from %s" % (start[0]+Vector2(shift,0)))
+			check(nearest>.30,"and never through a trunk (%.2f m)" % nearest)
+	# To the end of it, whatever they do: held back above the boardwalks, with land by.
+	for how in 3:
+		g = out_there(Vector2(4900+how*30,2170),-120)
+		for i in 60*150:
+			g.step(motion,Vector2(0,-1) if how else Vector2.ZERO,how>0,DT)
+			well = well and lies_well(motion,g)
+		check(well and not Glide.closed(g.at) and g.at.y<2000,"it ends above the white water (%s)" % g.at.snappedf(1))
 
 # ---------------------------------------------------------------- an outing
 
@@ -423,6 +460,7 @@ func outing():
 	check(motion.map.kind_at(motion.point)!=Ground.WATER and motion.mainland(motion.point),"and a thaw brings them ashore")
 	scene.canoe.put_away()
 	check(scene.canoe==null,"put away, it is gone")
+	await down_there()
 	# Shared play has none of it.
 	scene.net = Node.new()
 	scene.go_see("A canoe",Vector2(5662,5937),"canoe")
@@ -430,6 +468,41 @@ func outing():
 	scene.net.free()
 	scene.net = null
 	scene.free()
+
+# The other line in the list: by the log bridge, with the river running.
+func down_there():
+	var motion = scene.motion
+	scene.weather.start(scene.clock,[])
+	scene.go_see("A canoe by the log bridge",Vector2(5005.7,5464.8),"river")
+	await steps(.3)
+	check(motion.point.distance_to(Vector2(5005.7,5464.8))<1.0 and "canoe" in scene.action.text,"one lies by the bridge as well (%s, %s)" % [motion.point,scene.action.text])
+	key(KEY_E)
+	await steps(2.5)
+	await paddle(6,-10)
+	check(scene.aboard() and motion.velocity.y<-2.0,"the river has it (%s)" % motion.velocity)
+	var ducked := 0.0
+	scene.toggle_torch(false)
+	for i in 60*25:
+		await physics_frame
+		ducked = maxf(ducked,scene.canoe.paddler.duck)
+		if Glide.boards(motion,motion.point):
+			check(scene.canoe.paddler.duck>.8,"their head is down under the bridge (%.2f)" % scene.canoe.paddler.duck)
+	check(ducked>.9 and motion.point.y<5410,"under it they went (%s)" % motion.point)
+	check(scene.canoe.paddler.duck<.1,"and sit up again")
+	scene.persist()
+	var state: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("user://canoe.json")).state
+	check(motion.clear_spot(Vector2(state.x,state.n),0),"a save says the shore here too")
+	# Where one may land, by the land as it is.
+	var Trip = scene.canoe.get_script()
+	var bare := Vector2(5005.7,5464.8)
+	check(Trip.refuses(motion,bare,Vector2(-1,0))=="","open bank is a landing")
+	for k in 3:
+		motion.index_circle(Vector3(bare.x-1.5-k*.8,bare.y+k-1,.5),motion.props)
+	check(Trip.refuses(motion,bare,Vector2(-1,0))==Trip.WOOD,"close trunks are none")
+	for k in 3:
+		motion._unindex_circle(Vector3(bare.x-1.5-k*.8,bare.y+k-1,.5),motion.props)
+	scene.arrive(Vector2(5236,5722))
+	await steps(.3)
 
 func everybody():
 	var glide = scene.canoe.glide

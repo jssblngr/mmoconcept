@@ -1119,17 +1119,16 @@ func go_see(title: String,at: Vector2,what:=""):
 		return
 	arrive(at)
 	fight.log_event("Landmark · "+title)
-	if what=="canoe":
-		bring_canoe()
+	if what in ["canoe","river"]:
+		bring_canoe(what)
 
 # Development, solo only: a canoe on the shore, to try out (canoe/trip.gd). Loaded here,
 # so that there is nothing of it anywhere before it is asked for.
-func bring_canoe():
+func bring_canoe(place:="canoe"):
 	canoe = load("res://canoe/trip.gd").new()
 	add_child(canoe)
 	canoe.begin(self)
-	canoe.put_out()
-	arrive_at(canoe.BESIDE)
+	arrive_at(canoe.put_out(place))
 
 # Whether they sit in it, with both hands on the paddle.
 func aboard() -> bool:
