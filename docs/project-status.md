@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** Of the idea: "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?" Then: "Yes, borrow and pay is great." Of who lends to whom, the prices and the healer's gift: "like it! ship it!"
 
-**On the branch `claude/lore-loan`, not on `main` yet.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.95.0`, protocol 86, archive 32, the land as in 0.94. **Once 0.95 has saved a traveller, older versions can’t open them.**
+**On `main` since 28 December.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.95.0`, protocol 86, archive 32, the land as in 0.94. **Once 0.95 has saved a traveller, older versions can’t open them.**
 
 ![A Fighter who has borrowed, by day and by night, and a healer whose friends go on mending](art/borrowing/strip.jpg)
 
