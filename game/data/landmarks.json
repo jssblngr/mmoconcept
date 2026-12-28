@@ -1,5 +1,5 @@
 {
-	"about": "The landmark list that F9 opens in solo play (0.48, landmarks.gd). Each stop is [\"what the list says\", metres east, metres north]. Names in { } come from names.json. You land on the nearest open ground. Add, move or rename a stop here and nothing else needs to change. It never opens in shared play.",
+	"about": "The landmark list that F9 opens in solo play (0.48, landmarks.gd). Each stop is [\"what the list says\", metres east, metres north]. Names in { } come from names.json. You land on the nearest open ground. One stop also has \"canoe\" at its end: something to try out waits there. Add, move or rename a stop here and nothing else needs to change. It never opens in shared play.",
 	"groups": [
 		{"title": "The frontier", "stops": [
 			["{tollboard}, at the bar", 4648, 3850],
@@ -15,6 +15,7 @@
 		]},
 		{"title": "Lakes and wild country", "stops": [
 			["{talon}", 5236, 5722],
+			["A canoe on {talon}", 5665.2, 5937.4, "canoe"],
 			["{keg}", 5576, 6708],
 			["The Long Downs", 3420, 3740],
 			["The Low Meads", 3600, 2560],

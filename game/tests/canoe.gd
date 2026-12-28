@@ -1,0 +1,443 @@
+# The canoe on Talon Bend (canoe/): how it goes, what stops it, getting in and out, and
+# that nothing of it is left afterwards. Solo play only.
+# XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless --fixed-fps 60 -s tests/canoe.gd
+extends SceneTree
+
+const Glide = preload("res://canoe/glide.gd")
+const Motion = preload("res://motion.gd")
+const Ground = preload("res://world/ground.gd")
+const DT := 1.0/60
+var failures := 0
+var checks := 0
+var scene
+
+class Coast extends "res://coast.gd":
+	var way := Vector2.ZERO
+	func screen_heading(_offset: Vector2,_height: float) -> Vector2:
+		return way
+
+func check(ok,label):
+	checks += 1
+	if not ok:
+		failures += 1
+		printerr("FAIL ",label)
+
+func _initialize():
+	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
+		quit(2)
+		return
+	run.call_deferred()
+
+func key(code: int,shift:=false):
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.pressed = true
+	event.shift_pressed = shift
+	scene._unhandled_input(event)
+
+func steps(seconds: float):
+	for i in roundi(seconds*60):
+		await physics_frame
+
+func run():
+	var motion := Motion.new()
+	motion.index_map()
+	feel(motion)
+	shores(motion)
+	edges(motion)
+	await outing()
+	print("Canoe: %d checks, failures %d" % [checks,failures])
+	quit(1 if failures else 0)
+
+# ---------------------------------------------------------------- how it goes
+
+func out_there(at: Vector2,degrees: float):
+	var g := Glide.new()
+	g.at = at
+	g.heading = deg_to_rad(degrees)
+	return g
+
+func feel(motion):
+	var open := Vector2(5640,6110)
+	var g = out_there(open,135)
+	var north_west := Vector2.from_angle(deg_to_rad(135))
+	var most := 0.0
+	var seen := []
+	for i in 720:
+		g.step(motion,north_west,true,DT)
+		most = maxf(most,g.velocity.length())
+		if i==59:
+			check(g.velocity.length()<Glide.TOP*.5,"it gathers way slowly (%.1f m/s after a second)" % g.velocity.length())
+		if g.stroke>=Glide.IN and g.stroke<Glide.OUT and (seen.is_empty() or seen[-1]!=g.side):
+			seen.append(g.side)
+	check(most<=Glide.TOP+.01 and most>Glide.TOP*.9,"up to its top speed and no more (%.2f)" % most)
+	check(seen.size()>=6,"one stroke right and one left (%s)" % [seen])
+	var from: Vector2 = g.at
+	var speed: float = g.velocity.length()
+	for i in 120:
+		g.step(motion,Vector2.ZERO,false,DT)
+	check(g.velocity.length()>speed*.6,"let go of, it glides on (%.2f m/s two seconds later)" % g.velocity.length())
+	for i in 1500:
+		g.step(motion,Vector2.ZERO,false,DT)
+	check(g.velocity.length()<.02,"and comes to rest in the end")
+	check(g.at.distance_to(from)>12 and g.at.distance_to(from)<40,"a good way off (%.1f m)" % g.at.distance_to(from))
+	# Round to the other way: an arc, not on the spot.
+	g = out_there(open,135)
+	for i in 480:
+		g.step(motion,north_west,true,DT)
+	var begins: Vector2 = g.at
+	var wide := 0.0
+	var turns := 0
+	while absf(angle_difference(g.heading,deg_to_rad(-45)))>.1 and turns<900:
+		g.step(motion,Vector2.from_angle(deg_to_rad(-44)),true,DT)
+		wide = maxf(wide,absf((g.at-begins).dot(north_west.orthogonal())))
+		turns += 1
+	check(turns>150 and turns<600 and wide>3,"it turns about in an arc (%.1f s, %.1f m wide)" % [turns*DT,wide])
+	# And with the cursor on the boat, it is held.
+	for i in 480:
+		g.step(motion,north_west,true,DT)
+	begins = g.at
+	for i in 300:
+		g.step(motion,Vector2.ZERO,true,DT)
+	check(g.velocity.length()<.1 and g.at.distance_to(begins)<9,"held, it stops sooner (%.1f m)" % g.at.distance_to(begins))
+	# The same sums give the same way, or no server could run it.
+	var a = out_there(open,20)
+	var b = out_there(open,20)
+	for i in 600:
+		var want := Vector2.from_angle(sin(i*.02)*3)
+		a.step(motion,want,i%200<150,DT)
+		b.step(motion,want,i%200<150,DT)
+	check(a.at==b.at and a.heading==b.heading,"twice the same way is the same")
+
+# ---------------------------------------------------------------- what stops it
+
+func lies_well(motion,g) -> bool:
+	return Glide.fits(motion,g.at,g.heading)
+
+func shores(motion):
+	# Straight at the shore, from all sides of the big islet and at the mainland.
+	for degrees in range(0,360,30):
+		var g = out_there(Vector2(5464,6205)+Vector2.from_angle(deg_to_rad(degrees))*130,degrees+180)
+		if not lies_well(motion,g):
+			continue
+		var well := true
+		for i in 60*50:
+			g.step(motion,(Vector2(5464,6205)-g.at).normalized(),true,DT)
+			well = well and lies_well(motion,g)
+		check(well,"never onto the islet, from %d°" % degrees)
+		check(g.velocity.length()<.8,"and it stops there (%.2f)" % g.velocity.length())
+		var there: Vector2 = g.at
+		for i in 60*14:
+			g.step(motion,Vector2.from_angle(deg_to_rad(degrees)),true,DT)
+		check(g.at.distance_to(there)>12,"it comes away again, from %d° (%.1f m)" % [degrees,g.at.distance_to(there)])
+	# Anywhere at all, along the shores, by whoever paddles without looking.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var stuck := 0
+	for go in 10:
+		var g = out_there(Vector2(5640,6010),90)
+		var way := rng.randf()*TAU
+		var well := true
+		for i in 60*60:
+			if i%240==0:
+				way = rng.randf()*TAU if i%720==0 else way+rng.randf_range(-.8,.8)
+				if go%2:
+					way = (Vector2(5664,5938)-g.at).angle()+rng.randf_range(-1.4,1.4)
+			g.step(motion,Vector2.from_angle(way),true,DT)
+			well = well and lies_well(motion,g)
+		check(well,"always on open, still water (%d)" % go)
+		var from: Vector2 = g.at
+		var home := (Vector2(5560,6060)-from).normalized()
+		for i in 60*20:
+			g.step(motion,home,true,DT)
+		if g.at.distance_to(from)<8 and from.distance_to(Vector2(5560,6060))>15:
+			stuck += 1
+	check(stuck==0,"and never stuck (%d)" % stuck)
+
+func edges(motion):
+	# To where the water runs, and there it is turned back.
+	for to in [Vector2(5080,5600),Vector2(5200,5700),Vector2(4950,5900)]:
+		var g = out_there(Vector2(5380,5980),-120)
+		var well := true
+		var fastest := 0.0
+		for i in 60*180:
+			g.step(motion,(to-g.at).normalized(),true,DT)
+			well = well and lies_well(motion,g)
+			var w := Ground.water_here(g.at)
+			fastest = maxf(fastest,Vector2(w.x,w.y).length())
+		check(well and fastest<.2,"running water turns it back (%.2f m/s at most, at %s)" % [fastest,g.at.snappedf(1)])
+		var from: Vector2 = g.at
+		for i in 60*15:
+			g.step(motion,Vector2.from_angle(PI*.35),true,DT)
+		check(g.at.distance_to(from)>15,"and lets it go again")
+	# North by the thoroughfare, to where the land ends.
+	var g = out_there(Vector2(5590,6480),90)
+	var well := lies_well(motion,g)
+	for i in 60*180:
+		g.step(motion,Vector2(0,1),true,DT)
+		well = well and lies_well(motion,g)
+	check(well,"nor over the edge of the land (%s)" % g.at.snappedf(1))
+
+# ---------------------------------------------------------------- an outing
+
+func as_it_was() -> Dictionary:
+	var h = scene.hero
+	return {"tool":h.tool!=null,"acting":h.acting!=null,"shade":h.shade.visible,"tilt":Vector2(h.rotation.x,h.rotation.z),
+		"shown":h.visible,"children":h.get_child_count(),"bones":h.skeleton.get_child_count(),"held":h.held.duplicate(),
+		"torch":h.torch_hand,"bow":h.bow!=null,"scale":h.scale,"layers":h.skeleton.get_node("Outfit").layers,"bodies":scene.motion.bodies.size()}
+
+func same(before: Dictionary,label: String):
+	var now := as_it_was()
+	for k in before:
+		if k!="bodies":
+			check(now[k]==before[k] or now[k] is Vector3 and now[k].is_equal_approx(before[k]),"%s: %s as before (%s, was %s)" % [label,k,now[k],before[k]])
+
+func to_the_lake():
+	scene.go_see("A canoe",list_stop()[1],"canoe")
+	await steps(.2)
+
+func list_stop() -> Array:
+	for group in scene.landmarks.groups:
+		for stop in group.stops:
+			if stop[2]=="canoe":
+				return stop
+	return []
+
+func paddle(seconds: float,degrees: float):
+	scene.following = true
+	scene.way = Vector2.from_angle(deg_to_rad(degrees))
+	await steps(seconds)
+	scene.following = false
+
+func outing():
+	scene = Coast.new()
+	root.add_child(scene)
+	await process_frame
+	scene.clock.running = false
+	scene.book.file = "user://canoe.json"
+	var book = scene.book
+	var motion = scene.motion
+	check(scene.canoe==null and not ResourceLoader.has_cached("res://canoe/trip.gd"),"nothing of it is loaded before it is asked for")
+	check(list_stop().size()==3 and "Talon Bend" in list_stop()[0],"F9 lists it")
+	scene.arrive(Vector2(5236,5722))
+	await steps(1)
+	var before := as_it_was()
+
+	await to_the_lake()
+	check(scene.canoe!=null and motion.point.distance_to(list_stop()[1])<1,"it lies there, and they beside it")
+	check(scene.action.text.begins_with("E") and "canoe" in scene.action.text,"E is offered (%s)" % scene.action.text)
+	# On foot, as ever.
+	var stood: Vector2 = motion.point
+	await paddle(1,-60)
+	check(motion.point.distance_to(stood)>2 and not scene.aboard(),"walking by it is walking")
+	await to_the_lake()
+	key(KEY_E)
+	check(scene.aboard(),"E gets in")
+	await steps(3)
+	var trod: int = book.walks.hash() if book.walks is Dictionary else 0
+	await paddle(8,150)
+	check(motion.point.distance_to(stood)>14 and scene.aboard(),"and away it goes (%.1f m)" % motion.point.distance_to(stood))
+	check(scene.hero.position.distance_to(scene.canoe.boat.position)<1.2,"they sit in it")
+	check(absf(scene.hero.position.y+.45)<.2,"on the water and not under it (%.2f)" % scene.hero.position.y)
+	check(scene.hero.speed<.05,"without walking")
+	check(trod==(book.walks.hash() if book.walks is Dictionary else 0),"and leave no path on the map")
+	# What the keys do out there.
+	var out: Vector2 = motion.point
+	key(KEY_E)
+	check(scene.aboard(),"nobody steps out into the lake")
+	key(KEY_SPACE)
+	check(not scene.fight.archery.aiming,"nor draws a bow")
+	key(KEY_Q)
+	check(not scene.fight.archery.bow,"nor takes one up")
+	key(KEY_F10)
+	check(scene.helper==null,"nor leaves a helper on the water")
+	key(KEY_D)
+	check(scene.dazing==null,"nor is dazed")
+	key(KEY_I)
+	check(scene.panel.visible,"the satchel opens")
+	key(KEY_I)
+	scene.toggle_torch(false)
+	check(scene.canoe.light!=null and scene.hero.torch==null and book.holding(book.TORCH)!="","a torch burns at the bow and not in the hand")
+	await steps(.5)
+	scene.play_as("zo_m")
+	await steps(.3)
+	check(scene.hero.tool!=null and scene.hero.acting!=null and scene.canoe.paddler.paddle!=null,"another body paddles on")
+	scene.play_as(book.body)
+	await steps(.3)
+	scene.toggle_torch(false)
+	check(scene.canoe.light==null,"and out it goes")
+	# Every body, sitting: both hands on the paddle, all through a stroke.
+	await everybody()
+	check(motion.point.distance_to(out)<60,"meanwhile it drifts and no more")
+	# The lake's own way of fetching people doesn't fetch them.
+	for i in 3:
+		scene.weathered()
+	check(scene.aboard(),"the lake leaves them alone")
+
+	# A save says the shore, wherever they are.
+	scene.persist()
+	var saved = JSON.parse_string(FileAccess.get_file_as_string("user://canoe.json"))
+	var state: Dictionary = saved.get("state",{})
+	var woke := Vector2(state.get("x",0),state.get("n",0))
+	check(motion.map.kind_at(woke)!=Ground.WATER and motion.clear_spot(woke,0) and motion.mainland(woke),"a save says the shore (%s)" % woke)
+	check(motion.point.distance_to(woke)>3 and scene.aboard(),"and they paddle on")
+	check(not state.has("ice"),"and nothing about ice")
+	# Quitting out there: the game is closed, and opened again.
+	var other = load("res://wardrobe.gd").new()
+	var fight2 = load("res://encounter.gd").new(Motion.new())
+	fight2.motion.index_map()
+	other.bind(fight2)
+	check(other.restore("user://canoe.json") and fight2.motion.point.distance_to(woke)<.6 and fight2.motion.rescued=="","whoever quits out there wakes on the shore, and dry")
+
+	# Back to land, and out.
+	for i in 90:
+		if scene.canoe.prompt():
+			break
+		scene.following = true
+		scene.way = (Vector2(5664,5938)-motion.point).normalized()
+		await steps(.5)
+	scene.following = false
+	check("ashore" in scene.canoe.prompt(),"by the shore E steps out")
+	key(KEY_E)
+	check(not scene.aboard() and motion.map.kind_at(motion.point)!=Ground.WATER,"onto dry land")
+	await steps(1.2)
+	same(before,"stepped out")
+	check(scene.hero.position.distance_to(Vector3(motion.point.x,scene.hero.position.y,-motion.point.y))<.2,"drawn where they stand")
+	var lies: Vector2 = scene.canoe.glide.at
+	await steps(2)
+	check(scene.canoe.glide.at==lies,"and it stays there")
+	# In again, and jump away.
+	key(KEY_E)
+	check(scene.aboard(),"in again")
+	await steps(1)
+	await paddle(3,150)
+	scene.toggle_torch(false)
+	scene.go_see("elsewhere",Vector2(5236,5722))
+	check(scene.canoe==null and motion.point.distance_to(Vector2(5236,5722))<3,"a jump leaves it behind")
+	await steps(.3)
+	check(not scene.has_node("Canoe"),"and it is gone")
+	check(scene.hero.torch!=null,"with the torch in their hand again")
+	scene.toggle_torch(false)
+	await steps(.3)
+	same(before,"jumped away")
+	var at: Vector2 = motion.point
+	await paddle(1,-90)
+	check(motion.point.distance_to(at)>3,"walking is walking (%.1f m)" % motion.point.distance_to(at))
+	# Fallen out there.
+	await to_the_lake()
+	key(KEY_E)
+	await steps(2)
+	await paddle(6,150)
+	scene.fight.player.health = 0
+	await steps(.2)
+	check(not scene.aboard() and motion.map.kind_at(motion.point)!=Ground.WATER and motion.mainland(motion.point),"whoever falls lies on the shore")
+	check(scene.hero.visible and scene.hero.tool==null,"to be seen, and without a paddle")
+	scene.reset(false)
+	await steps(.5)
+	check(scene.canoe==null and scene.fight.player.health>0,"starting over leaves it behind")
+	scene.arrive(Vector2(5236,5722))
+	await steps(.8)
+	same(before,"after a fall")
+	# F9 twice, out on the lake.
+	await to_the_lake()
+	key(KEY_E)
+	await steps(2)
+	await paddle(5,150)
+	await to_the_lake()
+	check(scene.find_children("Canoe*","Node3D",false,false).filter(func(n): return n.has_method("put_out") and not n.is_queued_for_deletion()).size()==1 and not scene.aboard(),"asked for again there is one, on the shore")
+	# Fighting afterwards.
+	scene.arrive(Vector2(5236,5722))
+	scene.fight.player.balance = scene.fight.player.capacity
+	check(scene.fight.player.health>0 and not scene.fight.invincible,"and they can be hurt as ever")
+	# An islet: out and back in, and tomorrow on the far shore.
+	await to_the_lake()
+	key(KEY_E)
+	await steps(2.5)
+	scene.canoe.glide.at = Vector2(5608,6250)
+	scene.canoe.glide.velocity = Vector2.ZERO
+	for i in 60:
+		if scene.canoe.prompt():
+			break
+		scene.following = true
+		scene.way = (Vector2(5606,6288)-motion.point).normalized()
+		await steps(.5)
+	scene.following = false
+	key(KEY_E)
+	check(not scene.aboard() and not motion.mainland(motion.point),"an islet can be landed on")
+	var stands: Vector2 = motion.point
+	for i in 3:
+		scene.weathered()
+	check(motion.point==stands,"and they may stay")
+	fight2.motion.index_map()
+	check(other.restore("user://canoe.json") and fight2.motion.mainland(fight2.motion.point),"but wake on the far shore, where there is a way on")
+	key(KEY_E)
+	check(scene.aboard(),"and paddle off again")
+	# The lake freezes under them, which only the weather panel can do so quickly.
+	await steps(1)
+	await paddle(5,-20)
+	scene.weather.running = false
+	for i in scene.weather.ice.size():
+		scene.weather.ice[i] = 80.0
+	scene.weather.bare = false
+	await steps(.3)
+	check(not scene.aboard() and motion.frozen(motion.point),"when it freezes they climb out onto the ice")
+	check("frozen" in scene.canoe.prompt(),"and the canoe has to wait (%s)" % scene.canoe.prompt())
+	key(KEY_E)
+	check(not scene.aboard(),"frozen in, nobody gets it off")
+	for i in scene.weather.ice.size():
+		scene.weather.ice[i] = 0.0
+	scene.weather.bare = true
+	motion.thaw()
+	check(motion.map.kind_at(motion.point)!=Ground.WATER and motion.mainland(motion.point),"and a thaw brings them ashore")
+	scene.canoe.put_away()
+	check(scene.canoe==null,"put away, it is gone")
+	# Shared play has none of it.
+	scene.net = Node.new()
+	scene.go_see("A canoe",Vector2(5662,5937),"canoe")
+	check(scene.canoe==null,"none of it in shared play")
+	scene.net.free()
+	scene.net = null
+	scene.free()
+
+func everybody():
+	var glide = scene.canoe.glide
+	var paddler = scene.canoe.paddler
+	var h = scene.hero
+	scene.set_physics_process(false)
+	for body in scene.Wardrobe.BODIES:
+		h.set_body(body)
+		scene.canoe.dress()
+		var worst := 0.0
+		var passing := 0.0
+		var dips := 9.0
+		for side in [1,-1]:
+			for k in 20:
+				glide.paddling = true
+				glide.stroke = k/20.0
+				glide.side = side
+				glide.next_side = -side
+				paddler._busy = 1.0
+				paddler._part = 1.0
+				h.pose(Vector2.ZERO,DT,scene.fight.player)
+				var s: Skeleton3D = h.skeleton
+				var top: Vector3 = paddler.paddle.global_position
+				var along: Vector3 = -paddler.paddle.global_basis.y.normalized()
+				for hand in ["R","L"]:
+					var fist: Vector3 = s.global_transform*s.get_bone_global_pose(s.find_bone("Hand"+hand))*(h.fist()*Vector3(1 if hand=="R" else -1,1,1))
+					var off := (fist-top)-along*(fist-top).dot(along)
+					if k<13:
+						worst = maxf(worst,off.length())
+					else:
+						# The hands change places here, and one lets go.
+						passing = maxf(passing,off.length())
+				if k>=4 and k<=9:
+					dips = minf(dips,(-.435)-paddler.blade.y)
+		check(passing<.20,"%s: nor far from it as they change over (%.0f mm)" % [body,passing*1000])
+		check(worst<.05,"%s: both hands stay on the paddle (%.0f mm off)" % [body,worst*1000])
+		check(dips>.03,"%s: the blade is in the water when it pulls (%.2f m)" % [body,dips])
+	h.set_body(scene.book.body)
+	h.outfit_from(scene.book)
+	scene.canoe.dress()
+	glide.paddling = false
+	glide.stroke = 0.0
+	scene.set_physics_process(true)

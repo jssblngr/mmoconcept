@@ -2,6 +2,25 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## A canoe to try, solo · 28 December
+
+**Creator direction.** "Let's start making some of that happen. I'd love to play with a canoe to start, even on one of the existing lakes :)"
+
+**On `main` since 28 December, to be tried.** Built and tested on Linux, not tried on a Mac. Version, protocol, saves and land as in 0.91.0, so nobody has to update together. Online there is none of it.
+
+- **F9, "A canoe on Talon Bend".** A canoe lies half on the bank. **E** gets in, a click steers it as in walking, **E** by any shore gets out again, islets included. A torch you carry burns at the bow.
+- **It is slow to start and glides on after you let go.** It turns in an arc. The cursor on the boat holds the paddle still, to stop. Against a shore it backs off by itself.
+- **The numbers that make the feel** are the first six in [glide.gd](../game/canoe/glide.gd). [How it works](technical-architecture.md#a-canoe-to-try) · [Tests](playtesting.md#a-canoe-to-try)
+- **It is only for trying.** Whoever quits out there wakes on the shore, and the canoe is gone. Nobody teaches it, nothing carries it, and no water moves it.
+- **Not right yet:** one walks through the canoe on the bank, the paddle changes hands in a blur, and the torch is a hard round spot on calm water.
+
+**Mac route, two minutes.**
+1. Start solo, press **F9** and click **A canoe on Talon Bend**. Press **E**.
+2. Click, and point out onto the lake. Click again and let it glide. Turn right about. Go round the islets to the north-west.
+3. Press **T** until it is dark, and **F** for the torch.
+4. Paddle to any shore and press **E**.
+5. *To judge:* is the glide too long or too short? Does it turn as you meant? Would you go round the lake once more?
+
 ## 0.91 · Born to it, together · 28 December
 
 **Creator direction.** After trying the peoples alone: "Feels good. Lets merge it". They were on `main` for solo play already, so this was taken as the yes to shared worlds.

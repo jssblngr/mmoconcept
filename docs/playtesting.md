@@ -3377,3 +3377,21 @@ Version 0.91.0, protocol 82, archive 30 as before. The creator, after trying the
 - **Not run:** `melee`, which needs the native part built (it does no sums a birth changes), and `walls`, `relief` and `expedition`, known to fail.
 
 **Needs the Mac.** Two people of different peoples together, and whether Tarn's words are plain enough.
+
+## A canoe to try
+
+**Solo, on `claude/lore-canoe`.** From `game/`: `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless --fixed-fps 60 -s tests/canoe.gd`. Half a minute. It says "failures 0", and checks:
+
+- **The feel:** no more than its top speed, slow to gather way, a glide of about 21 m from full speed, about in five seconds and an arc.
+- **What stops it:** straight at the large islet from twelve sides and away again, ten blind minutes along the shores without once leaving the lake or sticking, the running water in the south-west from three sides, the edge of the land in the north.
+- **Every body** in the game, sitting: both hands on the paddle, the blade in the water when it pulls.
+- **Getting out of it in every way:** ashore, onto an islet, F9, falling, R, quitting, a lake that freezes. Afterwards the traveller is as before: walking, torch, hands and all that hangs on them.
+
+`tests/canoe_views.gd` makes pictures and films of it. How is written at its top.
+
+**Linux, Godot 4.7.2, 28 December.** 0 failures in each of these, on the version without the canoe and again with it: route, combat, traveler, replay, hunt, `life.sh`, landmarks, content, tone, water, weather, walks, smooth, stride, steady, display, voyage, archery, daze, moonlight, wisp, leaks, poses, plots and fishing.
+
+- **`shared.sh` was run only with the canoe,** with 0 failures.
+- **After the wake was made smaller,** which is five numbers in `trip.gd`, the canoe's own test, route, combat, traveler, replay, hunt, plots and fishing were run once more. The rest were not.
+- **Not run:** accounts, sharing, select and `online.sh`.
+- **Not tried on a Mac:** how it feels under a real hand, how smoothly it runs and the colours by Metal. Nobody has heard the sounds yet, not even here.

@@ -651,6 +651,7 @@ static func build_gates(c: Checker,source: Dictionary,residents,names) -> Dictio
 	return out
 
 # 0.48: the places F9 lists in solo play (landmarks.gd).
+const WAITING := ["canoe"]   # what a stop may have waiting there (coast.gd go_see)
 static func build_landmarks(c: Checker,source: Dictionary,names) -> Dictionary:
 	c.only(source,["about","groups"],"the file")
 	var places := section(names,"places")
@@ -662,11 +663,11 @@ static func build_landmarks(c: Checker,source: Dictionary,names) -> Dictionary:
 		c.only(d,["title","stops"],'group "%s"' % d.title)
 		var stops := []
 		for stop in d.stops:
-			if not (stop is Array and stop.size()==3 and stop[0] is String and stop[1] is float and stop[2] is float):
-				c.say('group "%s": each stop is ["what the list says", metres east, metres north].' % d.title)
+			if not (stop is Array and stop.size() in [3,4] and (stop.size()==3 or stop[3] in WAITING) and stop[0] is String and stop[1] is float and stop[2] is float):
+				c.say('group "%s": each stop is ["what the list says", metres east, metres north], and perhaps "canoe".' % d.title)
 				continue
 			var label: String = c.fill(stop[0],places,'landmark "%s"' % stop[0])
-			stops.append([label.left(1).to_upper()+label.substr(1),Vector2(stop[1],stop[2])])
+			stops.append([label.left(1).to_upper()+label.substr(1),Vector2(stop[1],stop[2]),stop[3] if stop.size()==4 else ""])
 		groups.append({"title":c.fill(d.title,places,'group "%s"' % d.title),"stops":stops})
 	if groups.is_empty():
 		c.say('"groups" needs at least one group.')

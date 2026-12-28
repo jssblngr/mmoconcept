@@ -3,7 +3,7 @@
 # never built in shared play, where travelling is up to the server.
 extends "res://vellum.gd"
 
-signal chosen(title: String,at: Vector2)
+signal chosen(title: String,at: Vector2,what: String)   # what waits there, or nothing
 const Content = preload("res://content.gd")
 const COLUMN := 268
 const ROW := 34
@@ -34,7 +34,7 @@ func _gui_input(event):
 		for rect in choices:
 			if rect.has_point(event.position):
 				hide()
-				chosen.emit(choices[rect][0],choices[rect][1])
+				chosen.emit(choices[rect][0],choices[rect][1],choices[rect][2])
 				return
 
 func _draw():
