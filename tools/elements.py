@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Six elements laid over Earth, Sun and Moon. Proposed, nothing is built. The page is docs/elements.md.
+"""Six elements laid over Earth, Sun and Moon. Who beats whom is decided, the rest is proposed, nothing is built. The page is docs/elements.md.
 
     python3 tools/elements.py wheel      who beats whom, and by how much
     python3 tools/elements.py who        where the classes and lessons land on it

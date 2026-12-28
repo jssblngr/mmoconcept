@@ -10,8 +10,9 @@
 - "Tide is a force - we should use water if it's for water."
 - "Roots also break dirt and stone."
 - "We don't want scholar's to be impactful on combat."
+- **"Keep this chart."** So the six elements, where they stand and who beats whom are decided.
 
-*Everything else on this page is proposed.*
+*Everything else on this page is proposed: how much it does, what lends an element, which creature is what, and what it does to you.*
 
 ![Six elements in a ring round the triangle of Earth, Sun and Moon, with twelve arrows](art/classes/elements.png)
 
