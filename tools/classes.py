@@ -133,7 +133,7 @@ def show_born():
 
 # The proposal of docs/classes.md, part B.
 BACK, KINDLING, QUIET = .8, {'Flow': 6, 'Mending': .4, 'Solace': .2}, 3
-SIT = (.267, .8)           # what sitting still adds a second: the first rank .2, the limit. Marginally, says the creator (28 December)
+SIT = (.05, .2)            # what sitting still adds a second: the first rank .04, the limit a quarter of BACK. The creator's cap to begin with (28 December)
 GIVE, GIVE_COST = 5, 1.5  # Health a second out of your own, and what it costs you
 COLD, AGAINST = 10, (.5, 7)  # minutes a Moon art keeps Spirit away, and what lessons take off
 

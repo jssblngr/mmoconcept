@@ -323,7 +323,7 @@ At least three for every area, and the Human for all of them.
 | --- | --- | --- |
 | **How much** | A small pool | A large one, up to four times the size |
 | **How it comes back** | By itself, fast. Empty to full in about a quarter of a minute | Hardly at all while you walk about, some 5 to 13 minutes |
-| **How to hurry it** | You don't | Sit still with your eyes shut. That's a little faster: three to seven minutes. Anything that finds you there bites hard |
+| **How to hurry it** | You don't | Sit still with your eyes shut. That's a little faster, 4 to 11 minutes, and it works though you're cold. Anything that finds you there bites hard |
 | **What it suits** | Short bursts, again and again | One long, steady thing |
 
 **Somebody new has neither.** Empty to full takes two minutes, five times as long as today.
@@ -503,7 +503,8 @@ So it hurts and doesn't cripple, and nobody is sent home for it. A whole evening
 
 - **The pool** grows as Spirit does today: 134 after ten lessons, 247 after 50, 432 after 150, 648 after 400.
 - **Walking about it hardly returns,** 0.8 a second for ever, and 0.2 while cold. 432 takes nine minutes, or more than half an hour.
-- **Sitting still.** You stop, sit down and shut your eyes. After three seconds it returns a little faster: a quarter faster after the first lesson, twice as fast at the very most. 432 takes four and a half minutes instead of nine. *The creator, 28 December: "slightly faster. Not much, but marginally." It was two to four times here before. The quarter and the twice are proposed.*
+- **Sitting still.** You stop, sit down and shut your eyes. After three seconds it returns a little faster: a twentieth faster after the first lesson, a quarter faster at the most. 432 takes a little over seven minutes instead of nine. *The creator, 28 December: "slightly faster. Not much, but marginally", and then: "I'd go even less than that. Maybe 25% faster as a cap to begin. Just enough to make it worth doing." It was two to four times here before. The twentieth is proposed.*
+- **What makes it worth doing is the cold.** It doesn't count while you sit. A scholar who has just used the light gets 0.2 a second walking about and four to five times that sitting. *Proposed, and the skill depends on it:* without that rule nobody would sit down for a quarter. It also means that the first lesson brings most of the good, and a few more are enough.
 - **What it costs.** Your screen goes dark but for what you can hear. You have no guard, so a bite lands as if from behind. It wakes you, and you begin again.
 - **Together beats alone.** Somebody has to stand by a scholar who sits. That's a reason to bring one along, and a reason to be nice to them.
 
@@ -1110,8 +1111,8 @@ Five questions. If one answer is no, it isn't a key.
 | | A torch | A Fighter's moonlight, ten lessons | A scholar's, 150 ranks for the Moon |
 | --- | --- | --- | --- |
 | **Reaches** | 12½ metres | 8 | 11 |
-| **Lasts** | for ever | a little over 3 minutes, then about 8 in the dark | 11 minutes, then about 3 of sitting |
-| **Of a night, it's lit** | all of it, unless it rains | three tenths | four fifths |
+| **Lasts** | for ever | a little over 3 minutes, then about 8 in the dark | 11 minutes, then between 4 and 5 of sitting |
+| **Of a night, it's lit** | all of it, unless it rains | three tenths | seven tenths |
 | **Hands** | one | none | none |
 | **Leaves you** | as you were | cold | cold, and it doesn't matter to them |
 
@@ -1194,7 +1195,7 @@ With 62% every company would learn it and forget what a torch is. With three ten
 | | Whose lesson | What it does |
 | --- | --- | --- |
 | **The deep pool** | Seren | Up to four times the Spirit, so 11 minutes of light after 150 ranks and 30 after 1,000 |
-| **Sitting still** | Seren | The pool back in two to seven minutes, straight through the cold. A Fighter who's cold waits eight for 100 points |
+| **Sitting still** | Seren | The pool back in 3 to 11 minutes, straight through the cold. Walking about cold it would take four to five times as long. A Fighter who's cold waits eight for 100 points |
 | **A wider light** | more from Pip | As far as a torch's after about 150 lessons, never past 14 metres. *As built* |
 | **Reading** | nobody | [What's written in it](#what-earns-a-scholar-their-ranks) teaches only somebody who studies the Moon |
 
@@ -1226,7 +1227,7 @@ The creator wants a book of what you've learned, from which you put things on a 
 
 [As in part B.](#the-moons-way) From a key and only from a key, so that standing still to look at something never puts you to sleep. You sit, your eyes close, and the screen goes dark but for what you can hear. Any step or bite ends it.
 
-- **Marginally faster,** by the creator's word of 28 December. So it's a rest and not a second healer's way: somebody of 150 ranks sits about 3 minutes for 11 of light.
+- **Marginally faster,** by the creator's word of 28 December. So it's a rest and not a second healer's way: somebody of 150 ranks sits between 4 and 5 minutes for 11 of light.
 - **From Seren,** because the tide taught her. *Proposed. The creator wants a trainer for it and hasn't said who.* "Sit. No, further out. It'll come up to you. It always has, so far."
 - **It's better with company.** Somebody has to watch. That's worth something to them, too: guarding a sitting scholar could count as [helping](economy.md#who-learns-from-a-kill) does today.
 
