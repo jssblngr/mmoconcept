@@ -1430,6 +1430,7 @@ func weathered():
 			weather.new_stars.changed = not Vault.write_json("user://"+weather.new_stars.FILE,weather.new_stars.record())
 	if Loan.pay(book,World.WEATHER_TICKS*World.DT):
 		persist()
+	Sunfire.rained_on(book,motion.rain())
 	if Sunfire.tend(book):
 		refresh()
 		persist()

@@ -9,7 +9,7 @@ const Sunfire = preload("res://sunfire.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Torch = preload("res://torch.gd")
 const Coal = preload("res://coal.gd")
-const OURS := ["asking","catching","flame","kept_","road","company","called","told","served","played"]
+const OURS := ["asking","catching","flame","shared_","kept_","road","company","called","told","served","played"]
 const ASK := "loan kindle"
 
 func run_all():
@@ -126,6 +126,31 @@ func flame():
 	b = sent(true)
 	b.add("torch")
 	check(Sunfire.hers(b),"and another at the belt does nothing to it")
+
+# Fire is there to be shared, with whoever has been told to bring some.
+func shared_():
+	var s := Sunfire.new()
+	var a := sent(true)
+	var b := sent()
+	var c := sent()
+	c.fire.asked = false
+	for one in [a,b,c]:
+		one.fight.motion = Motion.new()
+		one.fight.motion.share_map(motion)
+		put(one,Places.OPEN)
+	b.fight.motion.point += Vector2(4,0)
+	b.burned = 500.0
+	for i in 6:
+		s.pass_on([a,b,c])
+	check(not b.fire.hers and not c.fire.hers,"not from four metres off, and not for somebody who was never asked")
+	b.fight.motion.point = Places.OPEN+Vector2(1.2,0)
+	check(s.pass_on([a,b,c]).is_empty() and s.pass_on([a,b,c]).is_empty() and s.pass_on([a,b,c])==[b],"close by it takes a moment")
+	check(b.fire.hers and b.burned==500.0 and Sunfire.WORDS.takes in said(b) and Sunfire.WORDS.gives in said(a) and Sunfire.hers(a),"then both burn with it, and theirs is as far down as it was")
+	check(not c.fire.hers and s.pass_on([a,b,c]).is_empty(),"and nobody else's")
+	for i in 3:
+		Sunfire.rained_on(a,.5)
+		Sunfire.rained_on(c,.5)
+	check(said(a).count(Sunfire.WORDS.rain)==1 and not Sunfire.WORDS.rain in said(c),"it doesn't mind the rain, which is said once")
 
 func kept_():
 	var b := sent(true)
@@ -291,6 +316,10 @@ func told():
 	var b := sent()
 	check(Sunfire.welcome(b,"spring")=="","nobody has smelled of anything yet")
 	b.fire.done = true
+	b.fight.player.health = 0.0
+	b = back(kept(b))
+	Services.depart(b)
+	check(b.fire.done,"whoever falls on the way home has still done it")
 	check(Sunfire.welcome(b,"tidekeeper")=="","and nobody else notices")
 	var hello: Dictionary = Services.greet(b,"spring",{"hour":12.0})
 	check(hello.message==Sunfire.WORDS.smoke and Loan.EARNED+"kindle" in b.visits,"she does")

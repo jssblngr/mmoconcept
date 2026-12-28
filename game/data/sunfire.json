@@ -1,5 +1,5 @@
 {
-	"about": "SPOILERS: no page a player reads may explain any of this. What a Fighter does before anybody teaches them to borrow from the Sun (sunfire.gd, loan.gd): a torch lit by her own light in the lighthouse, carried alive to the dead fire of the kneeling company in the deep Blackspruce. hearth is where that fire is and gap the place left free in the ring, both [east, north]. near is how close to the gap one has to stand, in metres, and catches for how many seconds. burns is for how many seconds it burns then, for everybody to see. warms is how far its light keeps off what lives there, in metres. words: tells is what the teacher says instead of the lesson the first time, and again after that. ask and where are a question to them after it, and the answer. lit is the line in the log when a torch catches in the lighthouse, out when that flame has gone out. taking and caught are for the dead fire, and cold for whoever brings an ordinary flame. smoke is what the teacher says to whoever has done it. flame is what the satchel says of such a torch, and next what the log says as it gutters, to whoever has another.",
+	"about": "SPOILERS: no page a player reads may explain any of this. What a Fighter does before anybody teaches them to borrow from the Sun (sunfire.gd, loan.gd): a torch lit by her own light in the lighthouse, carried alive to the dead fire of the kneeling company in the deep Blackspruce. hearth is where that fire is and gap the place left free in the ring, both [east, north]. near is how close to the gap one has to stand, in metres, and catches for how many seconds. burns is for how many seconds it burns then, for everybody to see. warms is how far its light keeps off what lives there, in metres. words: tells is what the teacher says instead of the lesson the first time, and again after that. ask and where are a question to them after it, and the answer. lit is the line in the log when a torch catches in the lighthouse, takes when it is lit from somebody else’s that burns so, and gives for whoever that is. rain is said once, when it rains on it and it burns on, and out when that flame has gone out. taking and caught are for the dead fire, and cold for whoever brings an ordinary flame. smoke is what the teacher says to whoever has done it. flame is what the satchel says of such a torch, and next what the log says as it gutters, to whoever has another.",
 	"hearth": [6322, 4292],
 	"gap": [6323.6, 4289.0],
 	"near": 1.4,
@@ -12,6 +12,9 @@
 		"ask": "Brought what?",
 		"where": "Twelve of them sat on that bench once, on their way out past Fort Rostock. They said they’d keep a fire going. I can’t feel it any more. Take them one. Follow the little suns on the stones. And not off my stove. It has to be hers.",
 		"lit": "Your torch goes out in the light, and catches again by itself. It’s hers now.",
+		"takes": "Your torch takes from theirs. It’s hers now.",
+		"gives": "Theirs takes from yours. Yours burns no lower for it.",
+		"rain": "It doesn’t mind the rain.",
 		"out": "It’s out. The next one would only be yours.",
 		"next": "Your torch is guttering. F lights the next from it.",
 		"taking": "It smokes. Stay with it.",

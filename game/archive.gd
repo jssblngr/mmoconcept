@@ -4,7 +4,7 @@ const Training = preload("res://training.gd")
 const Coal = preload("res://coal.gd")
 
 # The newest record this game writes and reads. Anything later is left alone.
-# 34 since somebody can carry the Sun's fire (0.98, sunfire.gd).
+# 34 since somebody can carry the Sun's fire (0.97, sunfire.gd).
 # 33 since somebody can be on an errand for the Moon (0.96, strays.gd).
 # 32 since somebody can owe the Sun, or be cold without having been in the pool (0.95, loan.gd).
 # 31 since torches burn down and there can be a few (0.93, torch.gd).
@@ -157,7 +157,7 @@ func valid(d,items,subjects) -> bool:
 	# What they have fetched and for whom, and how warm their coal is (0.62),
 	# are read with care instead (wardrobe.gd restore_record): a spoiled pocket
 	# empties itself and never loses the traveller. So are moon (moonlight.gd)
-	# and sun, what is owed there (0.95, loan.gd), strays (0.96, strays.gd) and fire (0.98, sunfire.gd).
+	# and sun, what is owed there (0.95, loan.gd), strays (0.96, strays.gd) and fire (0.97, sunfire.gd).
 	# Untraining, from version 10: times unpicked and the standing kept.
 	if d.version>=10 and (not count(d.get("unlearned")) or d.unlearned>1000 or not number(d.get("seasoned"),0,1000)):
 		return false

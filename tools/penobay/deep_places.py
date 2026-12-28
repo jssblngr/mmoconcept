@@ -65,7 +65,8 @@ def place(prop, marker, land):
     den("DeepGrouse",5905.5,4262.5,"grouse","wood_grouse",4)
     den("DeepLynx",5872.5,4078.5,"lynx","shade_lynx",1)
     den("DeepBristles",5925.5,4395.5,"bristleback","black_bristleback",2)
-    den("DeepWolves",5945.5,4205.5,"wolf","black_wolf",3)
+    # Well off the lane (0.97): whoever keeps to it by day is mostly left alone.
+    den("DeepWolves",5990.5,4360.5,"wolf","black_wolf",3)
 
     # ------------------------------------------------ 1. the last stumps
     way = deep.wound(deep.MOUTH)

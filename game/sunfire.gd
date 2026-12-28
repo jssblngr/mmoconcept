@@ -3,8 +3,9 @@ extends RefCounted
 # SPOILERS. The Sun's fire that a Fighter carries to the dead fire of the kneeling company
 # (data/sunfire.json). It catches in the lighthouse (sunglass.gd), and from then on it is
 # a torch like any other that burns down and can go out (torch.gd), only that it is hers.
-# The next may be lit from the last. When it goes out it begins again there. Rain does it
-# no harm: nobody could do anything about that.
+# The next may be lit from the last, and somebody else's from it, if they have been told to
+# bring one too. When it goes out it begins again there. Rain does it no harm: nobody could
+# do anything about that, and it is one more way to tell.
 #
 # Whose flame it is lives in book.fire, and is only ever changed where the record lives: on
 # the server, or in solo play. A client is told that a torch burns so, and how high the
@@ -34,9 +35,10 @@ var _colds := {}              # who has been told that theirs won't do
 # ---------------------------------------------------------------- what is kept
 
 # asked: whether the teacher has told them. hers: whether the torch in their hand burns with
-# her fire. done: whether the company's has caught from it. gone: it has just gone out.
+# her fire. done: whether the company's has caught from it. gone: it has just gone
+# out. rained: they have noticed that it doesn't mind the rain.
 static func blank() -> Dictionary:
-	return {"asked":false,"hers":false,"done":false,"gone":false}
+	return {"asked":false,"hers":false,"done":false,"gone":false,"rained":false}
 
 static func bare(book) -> bool:
 	return not book.fire.asked
@@ -84,10 +86,19 @@ static func wants(book) -> bool:
 	return on(book) and not book.fire.hers and book.holding(TORCH)!=""
 
 static func light(book):
+	book.burned = 0.0
+	take(book,WORDS.lit)
+
+static func take(book,line: String):
 	book.fire.hers = true
 	book.fire.gone = false
-	book.burned = 0.0
-	book.fight.log_event(WORDS.lit)
+	book.fight.log_event(line)
+
+# Rain falls on it, and nothing comes of it. Said once.
+static func rained_on(book,rain: float):
+	if hers(book) and not book.fire.rained and rain>.1:
+		book.fire.rained = true
+		book.fight.log_event(WORDS.rain)
 
 static func hers(book) -> bool:
 	return book.seen.get("hers",false) if book.viewing else book.fire.hers and book.holding(TORCH)!=""
@@ -108,6 +119,33 @@ static func tend(book) -> bool:
 	if not book.fire.done:
 		book.fight.log_event(WORDS.out)
 	return true
+
+# Twice a second, in shared play: whoever holds a torch close to somebody's that burns so has
+# it too, after a moment. people: books of whoever is here and on their feet. Returns the
+# books whose torch has just taken.
+const NEAR := 1.7            # metres
+const LOOKS := 3
+var _held := {}              # who holds theirs to one, and for how many looks
+func pass_on(people: Array) -> Array:
+	var out := []
+	var held := {}
+	var lit := people.filter(func(b): return hers(b))
+	if lit:
+		for book in people:
+			if not wants(book):
+				continue
+			for other in lit:
+				if other.fight.motion.shares_space(book.fight.motion) and other.fight.motion.point.distance_to(book.fight.motion.point)<NEAR:
+					var id: int = book.get_instance_id()
+					held[id] = _held.get(id,0)+1
+					if held[id]>=LOOKS:
+						held.erase(id)
+						take(book,WORDS.takes)
+						other.fight.log_event(WORDS.gives)
+						out.append(book)
+					break
+	_held = held
+	return out
 
 # ---------------------------------------------------------------- the company's fire
 

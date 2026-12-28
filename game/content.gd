@@ -1061,7 +1061,7 @@ static func build_strays(c: Checker,source: Dictionary,residents) -> Dictionary:
 	return out
 
 # The Sun's fire that a Fighter takes to the kneeling company (sunfire.gd). Spoilers.
-const SUNFIRE := ["tells","again","ask","where","lit","out","next","taking","caught","cold","smoke","flame"]
+const SUNFIRE := ["tells","again","ask","where","lit","takes","gives","rain","out","next","taking","caught","cold","smoke","flame"]
 static func build_sunfire(c: Checker,source: Dictionary) -> Dictionary:
 	var numbers := ["near","catches","burns","warms"]
 	c.only(source,["about","hearth","gap","words"]+numbers,"the file")

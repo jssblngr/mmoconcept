@@ -422,7 +422,7 @@ def cairns():
     return out
 
 
-# Where the candle road goes on without candles (0.96): further along the lane, off it to the
+# Where the candle road goes on without candles (0.97): further along the lane, off it to the
 # north, round the rock and in to the kneeling company. The last is at the edge of their clearing.
 ONWARD = [(6188,4112),(6226,4157),(6243,4204),(6262,4238),(6251,4268),(6251,4302),(6279,4321),(6302,4306)]
 

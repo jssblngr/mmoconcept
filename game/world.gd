@@ -859,10 +859,11 @@ func remember(kind: String,words: Dictionary):
 	if news.size()>NEWS_KEPT:
 		news.pop_front()
 
-# Once a second: what the weather does to a traveller. Rain puts a torch out
+# Once a second: what the weather does to a traveller. The Sun's own fire doesn't mind it. Rain puts a torch out
 # sooner or later (weather.gd douses); snow never does.
 const WEATHER_TICKS := 60
 func rained_on(g: Guest):
+	Sunfire.rained_on(g.book,g.fight.motion.rain())
 	if g.fight.player.health<=0 or g.book.holding(Wardrobe.TORCH)=="" or g.book.fire.hers:
 		return
 	if Weather.douses(g.fight.motion.rain(),WEATHER_TICKS*DT,randf()) and g.book.hold(Wardrobe.TORCH,""):
@@ -986,6 +987,12 @@ func live():
 
 # The kneeling company's fire (sunfire.gd): who stands there with what in their hand.
 func rekindle(everybody: Array):
+	if tick%30==0:
+		for book in sunfire.pass_on(everybody.filter(func(g): return g.peer and g.up and g.book.fire.asked).map(func(g): return g.book)):
+			for g: Guest in everybody:
+				if g.book==book:
+					g.changed = true
+					g.dirty = true
 	var there := []
 	for g: Guest in everybody:
 		if g.peer and g.up and g.fight.motion.storey==0 and g.at.distance_squared_to(Sunfire.hearth())<INTEREST*INTEREST:
