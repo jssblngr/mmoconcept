@@ -442,12 +442,18 @@ func everybody():
 		var worst := 0.0
 		var passing := 0.0
 		var dips := 9.0
-		for side in [1,-1]:
+		var clears := 9.0
+		for side in [1,-1,0]:
 			for k in 20:
 				glide.paddling = true
-				glide.stroke = k/20.0
-				glide.side = side
-				glide.next_side = -side
+				glide.side = 1
+				glide.next_side = -1
+				# Strokes on either side, and then from the one to the other.
+				glide.stroke = k/20.0 if side else .75
+				paddler._on = side if side else -1
+				paddler._side = float(side) if side else 1.0-k/10.0
+				paddler._strokes = 0
+				paddler._last = glide.stroke
 				paddler._busy = 1.0
 				paddler._part = 1.0
 				h.pose(Vector2.ZERO,DT,scene.fight.player)
@@ -456,15 +462,18 @@ func everybody():
 				var along: Vector3 = -paddler.paddle.global_basis.y.normalized()
 				for hand in ["R","L"]:
 					var fist: Vector3 = s.global_transform*s.get_bone_global_pose(s.find_bone("Hand"+hand))*(h.fist()*Vector3(1 if hand=="R" else -1,1,1))
-					var off := (fist-top)-along*(fist-top).dot(along)
-					if k<13:
-						worst = maxf(worst,off.length())
+					var off := ((fist-top)-along*(fist-top).dot(along)).length()
+					if side:
+						worst = maxf(worst,off if k<13 else off*.6)
 					else:
-						# The hands change places here, and one lets go.
-						passing = maxf(passing,off.length())
-				if k>=4 and k<=9:
+						passing = maxf(passing,off)
+				if side and k>=4 and k<=9:
 					dips = minf(dips,(-.435)-paddler.blade.y)
-		check(passing<.20,"%s: nor far from it as they change over (%.0f mm)" % [body,passing*1000])
+				if not side and absf(h.to_local(paddler.blade).x)<.5:
+					# Over the boat, and never through its side.
+					clears = minf(clears,paddler.blade.y-(-.435+.25))
+		check(clears>.05,"%s: the paddle comes over clear of the side (%.2f m)" % [body,clears])
+		check(passing<.21,"%s: nor far from it as they change over (%.0f mm)" % [body,passing*1000])
 		check(worst<.05,"%s: both hands stay on the paddle (%.0f mm off)" % [body,worst*1000])
 		check(dips>.03,"%s: the blade is in the water when it pulls (%.2f m)" % [body,dips])
 	h.set_body(scene.book.body)

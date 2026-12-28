@@ -21,6 +21,10 @@ var half := .36              # half its width
 var paddle: Node3D
 var blade := Vector3.ZERO    # the tip of it, in the world
 var _part := 0.0
+var _side := 1.0             # where the paddle is now, 1 right to -1 left
+var _on := 1                 # which side it works on
+var _strokes := 0            # how many it has done there
+var _last := 0.0
 var _busy := 0.0             # 0 the paddle across the knees, 1 at work
 var _held := 0.0             # and still in the water, to stop
 var _long := 1.4
@@ -59,7 +63,7 @@ func act(actor,dt: float):
 	var at_work := smoothstep(0.0,1.0,_busy)*x
 	sit(s,x,tall)
 	# The shoulders go with the stroke, and the head keeps looking ahead.
-	var over := crossing(phase)
+	var over := change(phase,dt)
 	var twist := lerpf(-.26,.30,reach(phase))*over*at_work
 	var bend := (.10+.13*reach(phase)*at_work)*x
 	swing(s,s.find_bone("Chest"),Quaternion(Vector3.UP,twist)*Quaternion(Vector3.RIGHT,-bend))
@@ -80,7 +84,7 @@ func act(actor,dt: float):
 	var way := pose(phase,over,middle,arm,at_work)
 	var top: Vector3 = way[0]
 	var along: Vector3 = way[1]
-	var apart := arm*.80
+	var apart := arm*lerpf(.80,.56,1.0-over*over)
 	# The hands change places as the paddle comes over.
 	var low := smoothstep(-1.0,1.0,over)
 	var resting := 1.0-at_work
@@ -105,10 +109,6 @@ func sit(s: Skeleton3D,x: float,tall: float):
 		if boot>=0:
 			swing(s,boot,Quaternion(Vector3.RIGHT,-.55*x))
 
-# How far ahead the blade is, 1 where it goes in and 0 where it comes out.
-static func reach(phase: float) -> float:
-	if phase<Glide.IN:
-		return 1.0
 # A long cloak lies in the boat and not through its side. The net it hangs from
 # (drape_cloth.gd) has been worked out by now, and knows nothing of a canoe.
 const HEM := .07             # metres it keeps from the bark
@@ -140,13 +140,37 @@ func tuck(actor,seat: float,length: float):
 			cloth.at[i] = p
 			s.set_bone_pose_position(cloth.bones[i],p)
 
+# How far ahead the blade is, 1 where it goes in and 0 where it comes out.
+static func reach(phase: float) -> float:
+	if phase<Glide.IN:
+		return 1.0
 	if phase<Glide.OUT:
 		return 1.0-smoothstep(Glide.IN,Glide.OUT,phase)
 	return smoothstep(Glide.OUT+.04,1.0,phase)
 
 # Which side it is on, 1 right to -1 left, and between them as it comes over the bow.
-func crossing(phase: float) -> float:
-	return lerpf(glide.side,glide.next_side,smoothstep(Glide.CROSS,.97,phase))
+# A few strokes on one side and then on the other, as anybody does it: every stroke
+# would be a blur of hands. In a turn it is the outer side. The boat goes by glide.gd,
+# whose strokes these are, and minds nothing of this.
+const EACH := 3              # strokes on a side
+const OVER := .95            # seconds to bring it across
+func change(phase: float,dt: float) -> float:
+	if phase>=Glide.OUT and _last<Glide.OUT:
+		_strokes += 1
+		var turning: bool = glide.next_side==glide.side
+		var to: int = glide.side if turning else -_on if _strokes>=EACH else _on
+		if absf(glide.spin)>.25:
+			to = 1 if glide.spin>0 else -1
+		if to!=_on:
+			_on = to
+			_strokes = 0
+	_last = phase
+	_side = move_toward(_side,float(_on),dt*2.0/OVER)
+	return sin(_side*PI*.5)
+
+# Whether the blade is where it can pull.
+func across() -> bool:
+	return absf(_side)<.92
 
 # The places the paddle goes through in one stroke: when, the hand at its top, and where
 # the blade points. Right side; the left is the same mirrored.
@@ -183,9 +207,10 @@ func pose(phase: float,over: float,middle: Vector3,arm: float,at_work: float) ->
 	tip = tip.lerp(all[2][2],_held)
 	top.x *= over
 	tip.x *= over
-	# Over the bow it swings high and forward.
-	var high := 1.0-over*over
-	tip += Vector3(0,.30*high,-.35*arm*high)
+	# Over the bow it goes low and forward, clear of the side and of the water.
+	var high := smoothstep(0.0,.5,1.0-over*over)
+	top = top.lerp(Vector3(top.x,middle.y-.42*arm,middle.z-.46*arm),high)
+	tip = tip.lerp(Vector3(tip.x,gunwale+.44,middle.z-2.1*arm),high)
 	# Across the knees when there is nothing to do.
 	var knees := maxf(middle.y-.62*arm,gunwale+.09)
 	var ease := 1.0-at_work
@@ -229,7 +254,10 @@ func grasp(actor,here: Transform3D,side: String,there: Vector3,up: Vector3,amoun
 	var goal: Vector3 = there+back*.082*float(Painted.of(actor.painted).hand)
 	var out := -1.0 if side=="L" else 1.0
 	# Once, and then again by as much as the fist has missed it.
-	for turn in 3 if amount>=1.0 else 1:
+	for turn in 10 if amount>=1.0 else 1:
 		var way := (goal-shoulder)*ARM/long
 		actor.hold_out(side,Vector3(way.x*out,way.y,way.z),Vector3(up.x*out,up.y,up.z),amount,Vector3(.6,-1,.25))
-		goal += there-here*(s.get_bone_global_pose(s.find_bone("Hand"+side))*(actor.fist()*Vector3(out,1,1)))
+		var missed: Vector3 = there-here*(s.get_bone_global_pose(s.find_bone("Hand"+side))*(actor.fist()*Vector3(out,1,1)))
+		if missed.length()<.012:
+			break
+		goal += missed*.6

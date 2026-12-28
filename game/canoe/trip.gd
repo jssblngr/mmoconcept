@@ -49,7 +49,7 @@ var _shade := true
 var _islet := false          # they stand on one, and it waits for them
 var _told := 0.0
 var _wet := 0.0              # seconds the blade drips on
-var _was := 0.0
+var _dipped := false         # whether the blade is in the water
 var _trail := 0
 var drips: CPUParticles3D
 var voices := {}
@@ -421,6 +421,10 @@ func float_there(dt: float):
 	_roll = lerpf(_roll,clampf(goal,-.14,.14),1.0-exp(-dt*4.0))
 	boat.transform = Transform3D(Basis.from_euler(Vector3(.010*sin(_time*1.1),glide.heading-PI*.5,_roll)),at)
 
+# How high the lake stands.
+func at_rest() -> float:
+	return coast.sea.LOW+.015
+
 func seat() -> Vector3:
 	return boat.transform*Vector3(0,FLOOR,SEAT)
 
@@ -430,12 +434,12 @@ func hold():
 	if afloat:
 		hero.position = seat()+_from
 		hero.basis = boat.basis
+		if paddler:
+			paddler.tuck(hero,SEAT,Glide.LENGTH)
 	elif _from!=Vector3.ZERO:
 		hero.position += _from
 
 # Whether they are on the way in or out, and are not to appear at once.
-		if paddler:
-			paddler.tuck(hero,SEAT,Glide.LENGTH)
 func carries() -> bool:
 	return afloat or _from!=Vector3.ZERO
 
@@ -455,22 +459,23 @@ func stir(dt: float):
 		var tip: Vector3 = paddler.blade
 		var p := Vector2(tip.x,-tip.z)
 		drips.position = tip
-		if _was<Glide.IN and phase>=Glide.IN:
+		var under: bool = tip.y<at_rest()-.03 and not paddler.across()
+		if under and not _dipped:
 			sound("stroke_%d" % (1+randi()%4),-9.0,tip)
 			if ripples:
 				ripples.drop(p,.24,.026)
-		elif phase>Glide.IN and phase<Glide.OUT and ripples:
+		elif under and ripples:
 			ripples.drop(p,.20,.006)
-		if _was<Glide.OUT and phase>=Glide.OUT:
+		if _dipped and not under:
 			sound("out_%d" % (1+randi()%2),-15.0,tip)
 			_wet = 1.7
 			if ripples:
 				ripples.drop(p,.22,-.022)
 		elif ripples and _wet>0 and randf()<dt*7.0*_wet:
 			ripples.drop(p,.10,.016)
-	_was = phase
+		_dipped = under
 	_wet = maxf(0,_wet-dt)
-	drips.emitting = afloat and _wet>0 and (phase<=0 or phase>Glide.OUT)
+	drips.emitting = afloat and _wet>0 and not _dipped
 	# White by day, and hardly to be seen by night.
 	drips.mesh.material.albedo_color = Color(.86,.93,.95,.75)*lerpf(1.0,.34,coast.lamps.dark if coast.lamps else 0.0)
 	if lap:
