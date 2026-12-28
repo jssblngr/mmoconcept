@@ -39,6 +39,33 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." Then: "Almost musical. It should just be a splash, 'psh' sound. No 'ker plunk ker plunk' with it." Then, of plain noise: "more like running through crunchy snow. Need to sound a bit more wet." It did measure almost the same as the step in snow. The steps are now cut from recorded splashes, in three versions. The creator chose the light one from clips. Not yet reported on in the game. |
 | 0.63 · smoother roads | On the M1 Air: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." "First time loading takes a long time also." "still definitely a 2 second hiccup when loading into the hive the first time, however loading in from the crack in south farms was pretty quick". The crack was used after the mouth, so the hive was ready by then. The start and the hive are answered in [0.66](#066--gawky-and-the-bar). Not yet seen by the creator. |
 
+## Tests that run by themselves
+
+Since 28 December GitHub runs the tests for every change pushed to `main` or to a `claude/` branch. Nobody has to start them. The repository is public, so its machines cost nothing.
+
+**Where to look.** On the [Actions page](https://github.com/jssblngr/mmoconcept/actions/workflows/tests.yml), or at the small mark beside a commit on GitHub: green is good, red is not, amber is still running. Open a red one and its first page says which test failed and what it said. What each test printed can be downloaded there for a week.
+
+**What is run,** in twelve groups side by side: every suite in `game/tests` that passes or fails, eighteen scripts in `tools` that play the real thing through, most with a server and two players, and the [native part](technical-architecture.md) against the scripts. It takes about MINUTES minutes. When pictures, models or sounds have changed Godot has to import them first, which takes up to seven more.
+
+**What it can't say:** how anything looks, sounds or feels, whether it runs well, and anything about a Mac or Windows. Those still need eyes.
+
+- **A new `game/tests/*.gd` is picked up by itself.** [checks.txt](../tools/checks.txt) says which take long, which need words after `--`, and which are left out and why. A line there for something that is gone is a mistake, and is reported.
+- **On Linux by hand:** `python3 tools/check.py`, or with names, `python3 tools/check.py combat blows`. `--together` for those with two players, `--list` for what there is.
+- **A test with two players that fails is run once more,** because it plays in real time and a slow moment can spoil it. If it passes then, the run is green with a warning that names it. A suite gets one try.
+- **Don't push over a red mark** without knowing why it is red, and don't take a test out to be rid of it.
+
+**What the first run found.** 119 of 124 suites passed and 17 of the 18 scripts. With `character_studio`, found on the way, seven failed. Five of them had been noted here as "fails on `main` too", some of them many times, and left:
+
+| Test | What was wrong | Now |
+| --- | --- | --- |
+| `walls` | It had tested nothing since 0.42: the map loads piece by piece, and its list of walls was empty | Tests the shores, walls and railings about Pebblewick, and today's movement passes. With the runs taken out it fails 74 times |
+| `crossings` | Judged the North wood by three newcomers, of whom one fell. Of twelve, ten fall | Twelve there |
+| `rocks.sh` | Looked for Thorn on the server at the moment Thorn's own game arrived, some six steps early. The gap is the same as in 0.87 | Waits for the last steps |
+| `character_studio` | Knew nothing of hands that hang at ease, or of a tabard and a coat without a hood, all made on 25 December | Allows an empty hand 16 degrees at a run, where the most is 15.4. Before the arms were put right it was 40 |
+| `expedition`, `relief`, `west` | They walk the land as it was before the map was redrawn | **Left out until somebody moves them.** `hive` checks its own dens. For the rest of the land nothing else does |
+
+**Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
+
 ## Automated baseline
 
 From the repository root with Godot 4.7.2 on PATH, run these commands.

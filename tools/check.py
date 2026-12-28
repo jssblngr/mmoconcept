@@ -17,6 +17,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GAME = ROOT / "game"
 USUAL = 15            # seconds, for a suite nobody has given a line
 BAD = re.compile(r"SCRIPT ERROR|Parse Error|\bFAIL\b")
+# When a script won't load, a test that needs it neither fails nor ends.
+BROKEN = re.compile(r"Parse Error|Compile Error|Compilation failed")
+PATIENCE = 15         # seconds more, to say the rest
 
 
 def plan():
@@ -75,10 +78,13 @@ def one(name, words, together, limit, logs, meant=0):
         # A group of its own, so that a server it started goes with it.
         job = subprocess.Popen(what, cwd=where, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                                env={**os.environ, "XDG_DATA_HOME": home}, start_new_session=True)
-        try:
-            code = job.wait(limit)
-        except subprocess.TimeoutExpired:
-            code = None
+        code, stuck = None, 0.0
+        while code is None and time.monotonic() - began < limit and not (stuck and time.monotonic() - stuck > PATIENCE):
+            try:
+                code = job.wait(1)
+            except subprocess.TimeoutExpired:
+                if not stuck and BROKEN.search(log.read_text(errors="replace")):
+                    stuck = time.monotonic()
         try:
             os.killpg(job.pid, signal.SIGKILL)
         except ProcessLookupError:
@@ -89,7 +95,7 @@ def one(name, words, together, limit, logs, meant=0):
     if len(wrong) == meant:
         wrong = []
     if code is None:
-        wrong.append(f"not done after {limit} seconds")
+        wrong.append("a script has a mistake in it, and Godot never ends then" if stuck else f"not done after {limit} seconds")
     elif code:
         wrong.append(f"ended with {code}")
     return wrong, time.monotonic() - began, lines
@@ -102,7 +108,7 @@ def main():
     ask.add_argument("--together", action="store_true")
     ask.add_argument("--part", default="1/1")
     ask.add_argument("--jobs", type=int, default=2)
-    ask.add_argument("--limit", type=int, default=900, help="seconds for each")
+    ask.add_argument("--limit", type=int, default=600, help="seconds for each")
     ask.add_argument("--logs", default=str(ROOT / "dist/checks"))
     ask.add_argument("--list", action="store_true")
     given = ask.parse_args()

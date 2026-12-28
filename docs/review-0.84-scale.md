@@ -200,7 +200,7 @@ Each step is useful even if the next never happens.
 
 | Step | What | Start it when |
 | --- | --- | --- |
-| **1. The faults** | The table above: done in 0.87.0. Still open: the test suites on every push | Now |
+| **1. The faults** | The table above: done in 0.87.0. The test suites on every push: [done on 28 December](playtesting.md#tests-that-run-by-themselves) | Done |
 | **2. A fast core and a waiting line** | Rent one for a month, run `sh tools/throng.sh`, set the limits from what it shows | Before inviting more than about 50 |
 | **3. The ledger** | SQLite behind [vault.gd](../game/server/vault.gd), which was kept as the only way to storage for this. Exchanges in one step. Places saved every few seconds and not four times a second | Before trade or an open sign-up |
 | **4. The crossing experiment** | The hive on a second server. One traveller in and out. Kill either server at any moment | After 3 |
@@ -233,6 +233,8 @@ Answered on 25 December: regions yes, short pauses yes, the United States. The g
 | Traffic to each player | 5 kB a second spread about, 15 to 24 in a crowd, 52 to 71 in the big battles | Whoever moves |
 
 **Already left out,** so nobody looks for it twice: creatures with nobody near sleep, and those at ease think less often. What stands still is told every fourth round, what is far off less often, and a square's news is written once for everybody. Whoever is off the screen isn't posed, and nobody more than once a picture.
+
+**Clothes are the player's computer's work already.** The creator asked on 28 December whether dressing could move from the server to local files, with the server only saying what combination to use. That is how it is: about eleven bytes for a person's clothes, looks and what they hold (`picture.gd look_of`), and up to ten more for colours of their own. They are told once, and again when something changes. Models, cloth and colours are all on the player's computer. So the server has nothing left to gain there, and the first two ideas below are about what those clothes cost to draw.
 
 **Ideas, the most promising first**
 
