@@ -1065,6 +1065,8 @@ Drafts, pictures and the list of what is still open are on the [lore page](lore.
   - Each lesson has a small triangle beside it, and trainers have the class they stand for under their name.
   - **A lesson's place is what it gives, not how advanced it is.** "The far corner/most pure representation of a trainer doesn't need to be an advanced trainer."
   - This changes the earlier rule that only what people say shows how far you lean.
+- **Paddling a canoe is "a middle of the chart traveller skill".** It pulls on nothing and belongs to no side. 27 December.
+- **Sinners' Refuge gets a session of its own,** and the scholars' skills are talked over there. 27 December.
 - **Cobb and Seren may begin to notice how you lean.** "Yes to Cobb and Seren." A remark about boots is never made to a Halfling or a Frosk. [Part H](classes.md#h-who-notices)
 - **Three new trainers:** Moth, a Minou in Cedarhearth, for dodgers; Posy, a Halfling in the Copper Kettle, for things that are thrown; Osric, the old knight by Fort Rostock's east gate, for Paladins. "Yes those new trainers sound good." *Said in another session and passed on.* [Part C](classes.md#c-trainers)
 - **What is built first without the lock:** Mab teaches everybody a fighting and a healing lesson, and a Fighter may carry an ember. After Spirit and before the peoples. "Yes, build that first." *Passed on too.* [How](classes.md#the-first-build-mab-and-a-fighters-coal)
