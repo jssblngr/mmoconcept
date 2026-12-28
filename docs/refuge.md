@@ -16,7 +16,7 @@
 
 **Three more skills,** all smaller: lend your light, follow a wisp's thread, know the weather.
 
-**Canoes.** The rivers below the lakes already run at 3.8 metres a second in the middle, and at about 2 along the bank. *Measured.* So "incredibly hard to paddle upstream" comes for free. Drifting down takes about one night.
+**Canoes.** The rivers below the lakes already run at 3.8 metres a second in the middle, and at about 2 along the bank. *Measured.* So "incredibly hard to paddle upstream" comes for free. For somebody trained, the way down fits inside one night. *Its pace is guessed.*
 
 **What it costs.** The rule for looking twice is small, and giving the creatures habits worth watching is middling. The canoe is large. The land is the largest thing here: 80 new squares of the world for the shores of Longreach, about 165 with a way to walk there.
 
