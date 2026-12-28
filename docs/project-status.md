@@ -67,7 +67,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Let's start making some of that happen. I'd love to play with a canoe to start, even on one of the existing lakes :)"
 
-**On `main` since 28 December, at the creator's word:** "merge it to main so I can try it". Built and tested on Linux, not tried on a Mac. Version, protocol, saves and land as in 0.92.0. Online there is none of it.
+**On `main` since 28 December, at the creator's word:** "merge it to main so I can try it". Built and tested on Linux, then paddled by the creator on the Mac. Version, protocol, saves and land as in 0.92.0. Online there is none of it.
 
 - **F9, "A canoe on Talon Bend".** A canoe lies half on the bank. **E** gets in, a click steers it as in walking, **E** by any shore gets out again, islets included. A torch you carry burns at the bow.
 - **It is slow to start and glides on after you let go.** It turns in an arc. The cursor on the boat holds the paddle still, to stop. Against a shore it backs off by itself.
@@ -80,7 +80,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 2. Click, and point out onto the lake. Click again and let it glide. Turn right about. Go round the islets to the north-west.
 3. Press **T** until it is dark, and **F** for the torch.
 4. Paddle to any shore and press **E**.
-5. *To judge:* is the glide too long or too short? Does it turn as you meant? Would you go round the lake once more?
+5. *Answered on 28 December:* "the canoe glide was perfect. You hit that out of the park." The glide stays as it is.
 
 ## 0.92 · Bait and lures · 28 December
 

@@ -4,6 +4,7 @@ extends RefCounted
 # asks nothing but the map, so a server could run it as it runs walking (motion.gd).
 #
 # THE FEEL. These are the numbers to change. Save, and press F5.
+# The creator, after paddling it: "the canoe glide was perfect". Leave them unless asked.
 const TOP := 4.0          # metres a second, paddling straight ahead with all you have
 const GATHER := 2.6       # seconds to gather way. More is heavier.
 const GLIDE := 7.0        # seconds it glides on after you let go. More is longer.
