@@ -28,7 +28,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Go ahead and setup some automatic tests. The project is definitely large enough to benefit from that now."
 
-**On the branch `claude/dreamy-planck-d422kb`, not on `main`.** Nothing in the game changes.
+**On `main` since 28 December, at the creator's word.** Nothing in the game changes.
 
 - **GitHub runs 122 suites and 18 longer tests, most with a real server and two players,** for every change to `main` and to the branches changes are made on. A green or red mark stands beside each commit. [How to read it](playtesting.md#tests-that-run-by-themselves)
 - **Four tests that had been failing are mended.** One of them, for sliding along walls, had tested nothing since 0.42.
