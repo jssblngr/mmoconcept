@@ -395,7 +395,7 @@ Solo, about five minutes.
 
 ## Borrowing from next door
 
-Since 0.95. *The idea, the ring of lenders, the prices and the healer's gift are the creator's ("like it! ship it!", 28 December). Who teaches it, the forty ranks and the words are proposals.* Every number and word is in [loans.json](../game/data/loans.json).
+Since 0.95. *The idea, the ring of lenders, the prices and the healer's gift are the creator's ("like it! ship it!", 28 December). So is when: "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you". Who teaches it and the words are proposals.* Every number and word is in [loans.json](../game/data/loans.json).
 
 | | A Fighter, from the Sun | A healer, from the Moon |
 | --- | --- | --- |
@@ -404,11 +404,13 @@ Since 0.95. *The idea, the ring of lenders, the prices and the healer's gift are
 | For 15 seconds | every blow does half as much again | whoever they touch goes on mending at that healer's speed, without Spirit |
 | For 120 seconds after | Balance comes back a quarter slower | the cold that follows moonlight, with 0.2 Spirit a second |
 
-- **When:** at forty ranks towards their own side, counted as the ember counts them ([training.gd](../game/training.gd) `leaning`): lessons only Fighters or only healers have, Mab's half and half. Fitness, Endurance and Renewal don't count. The question comes up from ten ranks in anything. Before forty they hear that it's too soon.
+- **When:** at 500 ranks over every skill together, counted as at [the toll](../game/data/gates.json). Below that neither of them says a word about it, whatever a client asks.
+- **Then a quest, which isn't in the game yet.** Until it is, **nobody can learn it.** Ena says "Not empty handed." and Seren "Not yet. It's waiting for something." The question is asked in one place, `may_learn` in [loan.gd](../game/loan.gd): the quest has to put `earned kindle` or `earned flourish` among their visits.
+- **Half of it, and half the debt,** for every Traveller, and for a Fighter or healer with less than two thirds of what they know of fighting and healing on their own side ([training.gd](../game/training.gd) `leaning`).
 - **It is learned once and is no lesson.** It takes no place in the ledger and pulls towards nobody.
 - **At the wrong door** a healer hears from Ena that they live there already, and a Fighter from Seren that they smell of noon. Once a session.
-- **A Traveller** gets half of Kindle and pays all of it. From Seren they get nothing: without an ember they can mend nobody.
+- **A Traveller** gets nothing from Seren: without an ember they can mend nobody. She says so.
 - **A touch is enough,** even when the healer has no Spirit left. Two healers' never add up, and the quicker counts. It raises nobody.
 - **Against the Grafted** Kindle adds nothing near an ember, where a blow counts double already. The cold hides nobody from them.
 - **Nobody says** what it's called when somebody owes all three. The Earth's door isn't in the game yet.
-- **To try it alone:** Shift+B. Once for the Fighter, again for a healer with three friends who are hurt, and again for yourself. Nothing is saved in between.
+- **To try it alone:** Shift+B. Once for a Fighter of 500 ranks, again for a healer with three friends who are hurt, and again for yourself. Nothing is saved in between.

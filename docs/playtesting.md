@@ -3473,6 +3473,8 @@ Version 0.95.0, protocol 86, archive 32, tile check `26aca9ccfc54` as in 0.94. [
 
 ![A Fighter who has borrowed, by day and by night, and a healer whose friends go on mending](art/borrowing/strip.jpg)
 
+*The table below is from before the creator set it at 500 ranks. The same at 500, 1,000 and 2,000 is being measured and will take its place.*
+
 **Is it worth it?** `tests/borrowing.gd`: two Fighters and a healer, all bots, on the real server world. Forty hard fights a row, each after an easy one, with a minute's rest after every fight. What is owed is still owed in the next. *Never* is without it, *free* as soon as they are in a fight and owe nothing, and *needed* when somebody is below half (Fighters) or two are hurt and one of them badly (the healer). Won means everything was felled, clean that all three were standing.
 
 | Ranks | Against | Never: won, clean | Free | Needed | Only the Fighters', needed | Only the healer's, needed |

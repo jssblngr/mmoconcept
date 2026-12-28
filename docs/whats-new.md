@@ -6,13 +6,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 
 ## 0.95 · Something borrowed · 28 December 2026
 
-![A Fighter who has borrowed, by day and by night, and a healer whose friends go on mending](art/borrowing/strip.jpg)
-
-- **Fighters and healers can borrow one day,** once they have learned enough. It is one key, and lasts for a few breaths.
-- **A Fighter's blows are half as heavy again.** Afterwards their Balance comes back more slowly, for two minutes.
-- **Whoever a healer touches goes on mending** when the hand has let go. Afterwards the healer is cold for two minutes, and hardly any Spirit comes back.
-- **The bar that pays turns pale.** Everybody near can see who has borrowed.
-- **Nobody tells you where to ask.** Somebody knows.
+- **Something waits for those who have come a long way.**
 - **Ena's lesson Kindling is called Open Hand now.** It does what it did.
 - **Host and players update together.** Travelers keep everything. Copy your saves first: older versions can’t open them afterwards.
 

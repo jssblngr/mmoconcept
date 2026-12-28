@@ -269,11 +269,11 @@ Your friend hears the heartbeat too, softly. If it is you who hears it, somebody
 
 ### Borrowing
 
-One day, when you have learned enough, you can borrow. It is one key on [your bar](#your-bar), and it lasts fifteen seconds.
+One day, when you have come a long way, you may be able to borrow. It is one key on [your bar](#your-bar), and it lasts fifteen seconds.
 
 - **A Fighter's** blows are half as heavy again. For two minutes after, Balance comes back a quarter slower.
 - **A healer** has only to touch somebody. They go on mending by themselves when you let go, as fast as in your hand. Stay with them and it is both together. For two minutes after, you are cold: hardly any Spirit comes back.
-- **A Traveller** may get half of the first, and pays all of it.
+- **Whoever stands between the two** gets half as much, and pays for one minute.
 
 You can't borrow again until you have paid, and the bar that pays is pale until then. It is paid only while you are in the world. If you fall or sign out in the middle of it, you still owe all of it. So keep it for when it counts.
 

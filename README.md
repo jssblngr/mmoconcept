@@ -13,7 +13,7 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 ## What's new
 
-**0.95 · Something borrowed.** Fighters and healers can borrow one day: a few breaths of more than they have, and two minutes of paying for it.
+**0.95 · Something borrowed.** Something waits for those who have come a long way.
 
 **0.94 · The woods go on.** Fort Rostock has a gate in its east wall now, and the forest goes on behind it.
 

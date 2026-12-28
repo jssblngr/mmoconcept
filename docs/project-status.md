@@ -19,13 +19,15 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Not in it:** the scholars' part of it, which waits until sitting still is in the game, and a sound of its own.
 
+**Nobody can learn it in the game yet.** The creator, 28 December: "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you." The 500 ranks are in. The quest isn't built.
+
 **Mac route, ten minutes, solo.**
 1. Quit Godot, get the version, open the project once, let the import finish and quit. Then start the game as usual.
-2. Press **F9** and choose **The Low Meads**. Press **Shift+B**: you are a Fighter who can borrow, and the words at the lower left say on which key.
-3. Boars live 60 to 80 metres south. Fight one without it, and the next one with it. Watch the Balance bar afterwards.
-4. Press **Shift+B** again: a healer, with three friends who are hurt. Press the key, touch each of them for a moment and step back.
-5. Press **Shift+B** a third time. You are yourself again, and nothing of it was saved.
-6. Ask for it as yourself, in the game as it is played. [Whom, with spoilers](teachers.md#borrowing-from-next-door). If you are sent away you have too little behind you yet. Play on as you like.
+2. Press **F9** and choose **The Northern Forest**. Press **Shift+B**: you are a Fighter of 500 ranks who can borrow, and the words at the lower left say on which key.
+3. A brown bear lives about 85 metres east. Begin the fight, press the key and stay on it. Watch the Balance bar afterwards.
+4. Press **R** to be well again and owe nothing, go back with F9, and fight it without the key. Expect to lose. **R** helps again.
+5. Press **Shift+B**: a healer, with three friends who are hurt. Press the key, touch each of them for a moment and step back.
+6. Press **Shift+B** a third time. You are yourself again, and nothing of it was saved. Play on as you like.
 7. *To judge:* does the moment feel big enough? Do you notice the bar turning pale? Are two minutes too long, or too short?
 
 ## 0.94 · The woods go on · 28 December

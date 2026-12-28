@@ -1745,9 +1745,12 @@ They are gone from today's files. The Git history still has them.
 
 **Decided by that:** a Fighter borrows from the Sun, a healer from the Moon and, later, a scholar from the Earth. Half as heavy again and then Balance a quarter slower; mending that goes on by itself and then the cold. Fifteen seconds of having it, 120 of owing it. A Traveller gets half.
 
+**And who can have it:** "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you." The quest is not decided and not built, so nobody can learn it yet.
+
 **Chosen for the prototype, not yet by the creator.**
-- **Who teaches it, at forty ranks, and all the words.** [With spoilers](teachers.md#borrowing-from-next-door).
+- **Who teaches it, and all the words.** [With spoilers](teachers.md#borrowing-from-next-door).
 - **A touch is enough,** even from a healer whose Spirit is out. Otherwise it would be no use in the moment it's meant for.
+- **Half the gift, half the debt:** whoever stands between fighting and healing owes for 60 seconds.
 - **A Traveller learns nothing from the Moon.** Without an ember they can mend nobody, so half of it would be half of nothing.
 - **All of it is owed, however little one had of it.** So nobody can sign out to pay less, and falling is dear.
 - **The debt is paid only in the world.** The cold is now kept for everybody who is cold. Until 0.94 it was forgotten for whoever had never been where it usually comes from.
