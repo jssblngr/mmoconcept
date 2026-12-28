@@ -2,6 +2,12 @@
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
+## The woods go on · 28 December
+
+**Creator direction.** "Go ahead and create a version of the deep forest based on our lore and plan."
+
+**On `claude/lore-deep-forest`, not on `main`.** A first version of the forest east of Fort Rostock, built and tested on Linux and never seen on a Mac. It has no version number yet. Everything about it, with a map, pictures and what is still open, is on [its spoiler page](deep-forest.md).
+
 ## Everybody posed once a picture · 26 December
 
 **Creator direction.** "Speed up the big fight".

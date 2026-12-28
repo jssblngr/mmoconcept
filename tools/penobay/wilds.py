@@ -256,6 +256,9 @@ def grow(builders, land, roads):
         draw.line(line,fill=1,width=int(2*r+7),joint="curve")
     for line,r in deep.clear_lines():
         draw.line(line,fill=1,width=int(2*r),joint="curve")
+    for x,n in deep.cairns():
+        draw.ellipse((x-3,n-3,x+3,n+3),fill=1)
+        draw.polygon([(x-3,n),(x+3,n),(x+9,n-11),(x+1,n-11)],fill=1)      # nothing between it and the camera
     for x,n in deep.glades():
         draw.ellipse((x-6,n-6,x+6,n+6),fill=1)
     for x,n,r in deep.CLEARINGS.values():

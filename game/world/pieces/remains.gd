@@ -414,15 +414,22 @@ func grave() -> Array:
 	return [plain(g)]
 
 func heap() -> Array:
+	# Earth that was thrown up and has long settled.
 	var g := Forge.new(60+number)
-	var top := Vector3(0,.42,0)
-	for i in 12:
-		var a := i*TAU/12
-		var b := (i+1)*TAU/12
-		var ring := func(t: float,r: float,y: float) -> Vector3:
-			return Vector3(cos(t)*r*1.35*(1+.12*sin(t*3+number)),y,sin(t)*r*(1+.10*sin(t*5)))
-		g.plate(ring.call(a,.72,0),ring.call(b,.72,0),ring.call(b,.40,.29),ring.call(a,.40,.29),Vector3.UP,g.shade(EARTH,.25))
-		g.plate(ring.call(a,.40,.29),ring.call(b,.40,.29),top,top,Vector3.UP,g.shade(EARTH.lightened(.05),.25))
+	const RINGS := 6
+	const ROUND := 20
+	var points := []
+	for r in RINGS+1:
+		for i in ROUND:
+			var a := i*TAU/ROUND
+			var t := float(r)/RINGS
+			var far := .76*t*(1+.13*sin(a*3+number)+.06*sin(a*7.0))
+			points.append(Vector3(cos(a)*far*1.35,.42*pow(cos(t*PI*.5),1.4)*(1+.10*sin(a*5+r*1.3)),sin(a)*far))
+	for r in RINGS:
+		for i in ROUND:
+			var k := r*ROUND+i
+			var l := r*ROUND+(i+1)%ROUND
+			g.plate(points[k],points[l],points[l+ROUND],points[k+ROUND],Vector3.UP,EARTH.darkened(.12+.05*r+g.rng.randf()*.16))
 	return [plain(g)]
 
 # ------------------------------------------------------------ the noon chapel

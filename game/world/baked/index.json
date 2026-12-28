@@ -30534,6 +30534,20 @@
 		},
 		{
 			"at": [
+				5606.5,
+				4566.5
+			],
+			"count": 3.0,
+			"creature": "bristleback",
+			"name": "Spruce29_23a",
+			"tile": [
+				29,
+				23
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
 				6061.5,
 				4452.5
 			],
@@ -32195,20 +32209,6 @@
 		},
 		{
 			"at": [
-				5624.5,
-				4608.5
-			],
-			"count": 3.0,
-			"creature": "wisp",
-			"name": "Lights29_24",
-			"tile": [
-				29,
-				24
-			],
-			"variant": "far_wisp"
-		},
-		{
-			"at": [
 				5610.5,
 				4757.5
 			],
@@ -32220,6 +32220,20 @@
 				24
 			],
 			"variant": "grey_wolf: 3, black_wolf: 1"
+		},
+		{
+			"at": [
+				5624.5,
+				4608.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "Lights29_24",
+			"tile": [
+				29,
+				24
+			],
+			"variant": "far_wisp"
 		},
 		{
 			"at": [
@@ -35864,6 +35878,20 @@
 				26
 			],
 			"variant": "wood_grouse"
+		},
+		{
+			"at": [
+				5704.5,
+				5096.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "Spruce29_26a",
+			"tile": [
+				29,
+				26
+			],
+			"variant": "black_bristleback"
 		},
 		{
 			"at": [
@@ -52526,7 +52554,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "c0802c5c02a80ee60732d824784bbc543b5c7a5a680ca5afa103384ba583314b",
+	"digest": "8d127b4f3aab9e86063d971d06742ab824a7d553dcdd19927566221f0ecbb15f",
 	"extent": [
 		384.0,
 		960.0,

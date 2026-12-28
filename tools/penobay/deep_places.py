@@ -100,16 +100,11 @@ def place(prop, marker, land):
     p("boots",x+3.4,n+3.6,8,walk=True,number=1)
 
     # ------------------------------------------------ 3. the candle road
-    way = deep.wound(deep.MIDDLE)
-    metres,k = 72.,0
-    for gap in [8,8,8,9,8,9,9,10,14,20,27,30,30,34,40,46,62,80]:
-        x,n,(ux,un) = along(way,metres)
-        side = 5.4 if k%2 else -5.4
-        last = k==17
-        # What is scratched on it looks back the way one comes, as far as the camera sees that.
-        p("cairn",x-un*side,n+ux*side,18+dice.uniform(-14,14),1.35+.4*last,pose="over" if last else "candle" if k<15 else "",number=k)
-        metres += gap
-        k += 1
+    road = deep.cairns()
+    for k,(x,n) in enumerate(road):
+        last = k==len(road)-1
+        # What is scratched on it looks at the camera.
+        p("cairn",x,n,18+dice.uniform(-14,14),1.35+.4*last,pose="over" if last else "candle" if k<15 else "",number=k)
 
     # ------------------------------------------------ 4. the lanterns
     way = deep.wound(deep.ASTRAY[1])

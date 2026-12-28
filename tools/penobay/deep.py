@@ -356,3 +356,21 @@ def glades():
 
 
 NOON = CLEARINGS["noon"]
+
+
+def cairns():
+    """The candle road along the middle lane: (x, n), first every ten steps, then further and further apart."""
+    way = wound(MIDDLE)
+    out,metres = [],72.
+    for k,gap in enumerate([8,8,8,9,8,9,9,10,14,20,27,30,30,34,40,46,62,80]):
+        left = metres
+        for a,b in zip(way,way[1:]):
+            long = math.dist(a,b)
+            if left<=long:
+                t = left/long
+                side = 5.4 if k%2 else -5.4
+                out.append((a[0]+(b[0]-a[0])*t-(b[1]-a[1])/long*side,a[1]+(b[1]-a[1])*t+(b[0]-a[0])/long*side))
+                break
+            left -= long
+        metres += gap
+    return out

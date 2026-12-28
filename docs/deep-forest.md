@@ -77,6 +77,14 @@ No blood, no bones, no wounds. The armour is empty. The only faces are asleep un
 - **After a change:** `python3 tools/penobay/build_world.py --force`, then `python3 tools/penobay/stones.py roll` if clearings moved (and build again), `cd game && godot --headless --import && godot --headless -s world/rebake.gd`. `python3 tools/penobay/deep_map.py` draws the map above.
 - **`tests/deep.gd`** finds out on foot that every place can be reached and left, that there is one way in, that the curtains hold, that no ground is cut off, that nobody is dragged out of reach, and that no animal has its home past the quiet. `-- walk` walks the lanes and times them. `tests/deep_views.gd` makes the pictures.
 
+## Not right yet
+
+- **Nobody has seen it on a Mac.** Darkness, mist and the threads above all have to be judged there.
+- **The painted map ends at the fort,** and so do the travel map and the chart. The ledger's marker walks off the painted country. On the paintings the mountains right behind the fort would have to become forest and low ridges.
+- **The faces are small** at play zoom by night. That may be right.
+- **The outer ridges** are bare slopes with few trees. Nobody stands there, but one sees them from the passes.
+- **Nobody at the fort speaks of the gate,** or of the three ways through the ridge.
+
 ## What it costs
 
 Measured on Linux without a graphics card, so the Mac's own figures are unknown.
