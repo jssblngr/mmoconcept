@@ -1,10 +1,11 @@
 {
-	"about": "SPOILERS for who teaches it. Borrowing from the next door along (loan.gd): a Fighter from the Sun, a healer from the Moon. lasts is how many seconds somebody has it, and owes how many they pay for it afterwards. Those only pass while they are in the world, and signing out turns what is left of the first into the second. traveller is how much of it a Traveller gets: 0.5 is half. They pay all of it. busy is what the log says to somebody who has one of them still. loans: the id is also what it is called on the bar and the Abilities page, with a capital. role is whose it is. more is how much heavier every blow and arrow gets, 0.5 for half as heavy again. slower is how much of their Balance comes back while they owe the Sun, 0.75 for a quarter slower. from is how many ranks somebody needs towards their own side (training.gd leaning) before teacher tells them how, once, and asks_from how many ranks in anything before they think of asking (ask). says is the answer, yes what they do then, learned the end of it, soon what they hear with too few ranks, and wrong whoever has no business there. halfway is for a Traveller: added to learned where they can use it, and said instead of everything where they can’t, because without an ember nobody mends anybody. hand is said to a healer whose ember is put away. mended is what somebody is told who goes on mending. The Moon's price is the cold of moonlight.json (returns there), only for as long as owes says. begins, over and paid are lines in the log, and again is said to somebody who asks while they still owe it. Whoever owes the Moon is told the same words as after moonlight, from moonlight.json: that is the clue.",
+	"about": "SPOILERS for who teaches it. Borrowing from the next door along (loan.gd): a Fighter from the Sun, a healer from the Moon. lasts is how many seconds somebody has it, and owes how many they pay for it afterwards. Those only pass while they are in the world, and signing out turns what is left of the first into the second. half is how much of it somebody gets who stands between, which every Traveller does, and owes_half how many seconds they pay. whole_from is which part of what they have learned of fighting and healing has to be their own side for all of it (training.gd leaning). busy is what the log says to somebody who has one of them still. loans: the id is also what it is called on the bar and the Abilities page, with a capital. role is whose it is. more is how much heavier every blow and arrow gets, 0.5 for half as heavy again. slower is how much of their Balance comes back while they owe the Sun, 0.75 for a quarter slower. from is how many ranks somebody needs, over every skill together, as at the toll (gates.json). Below that teacher says nothing of it, and players are never told. ask is the question, says the answer, yes what they do then, and learned the end of it. soon is what they hear until they have done what comes before it, and wrong whoever has no business there. halfway is for a Traveller: added to learned where they can use it, and said instead of everything where they can’t, because without an ember nobody mends anybody. hand is said to a healer whose ember is put away. mended is what somebody is told who goes on mending. The Moon's price is the cold of moonlight.json (returns there), only for as long as owes says. begins, over and paid are lines in the log, and again is said to somebody who asks while they still owe it. Whoever owes the Moon is told the same words as after moonlight, from moonlight.json: that is the clue.",
 	"lasts": 15,
 	"owes": 120,
-	"traveller": 0.5,
-	"from": 40,
-	"asks_from": 10,
+	"half": 0.5,
+	"owes_half": 60,
+	"whole_from": 0.6667,
+	"from": 500,
 	"busy": "You’ve something on you already that isn’t yours.",
 	"loans": {
 		"kindle": {
@@ -20,7 +21,7 @@
 			"says": "In you? Yes. So ask next door. She has every window open. Breathe in, for once. All of it. That’s hers, and she’ll want it back before you’ve sat down.",
 			"yes": "(Breathe in.)",
 			"learned": "There. That isn’t you, that’s her. Don’t be proud of it, and don’t be long.",
-			"soon": "Not yet. You haven’t anything she could take back.",
+			"soon": "Not empty handed.",
 			"wrong": "You live there already. Nobody borrows at home.",
 			"halfway": "You’ll get what you can carry. It isn’t much, with a hand in every pocket."
 		},
@@ -35,9 +36,9 @@
 			"says": "The tide has none, and look what it carries. Put yours on somebody, and then take it away. Something stays. You’ll know whose it is by the cold.",
 			"yes": "(Hold out your hands.)",
 			"learned": "There. It came in. It’ll go out again, and it takes something with it. It always does.",
-			"soon": "You’d go out with it. Come back when there’s more of you.",
+			"soon": "Not yet. It’s waiting for something.",
 			"wrong": "It won’t come to you. You smell of noon.",
-			"halfway": "It’s never sure about you either. And you’ve no ember for it to come in by."
+			"halfway": "You’ve nothing to put it in. Come back with a coal that’s lit."
 		}
 	}
 }

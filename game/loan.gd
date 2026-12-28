@@ -32,10 +32,20 @@ static func learn(book,id: String) -> bool:
 	book.visits.append(MARK+id)
 	return true
 
-# How much of it they get: all, a Traveller's part, or nothing at home, where
-# nobody borrows.
+# How much of it they get: all if most of what they know is their own side's, half if
+# they stand between, and nothing at home, where nobody borrows.
 static func part(book,id: String) -> float:
-	return 1.0 if book.profession==ALL[id].role else float(DATA.traveller) if book.profession=="Traveller" else 0.0
+	if book.profession=="Traveller":
+		return DATA.half
+	if book.profession!=ALL[id].role:
+		return 0.0
+	var on: Array = book.Training.leaning(book.Training.levels(book.lessons))
+	var own: float = on[1] if book.profession=="Fighter" else on[0]
+	return 1.0 if own>=DATA.whole_from*(on[0]+on[1]) else float(DATA.half)
+
+# And for how many seconds they owe it.
+static func debt(book,id: String) -> float:
+	return float(DATA.owes if part(book,id)>=1 else DATA.owes_half)
 
 static func has(book,id: String) -> bool:
 	return learned(book,id) and part(book,id)>0 and (id!=FLOURISH or book.has_ember())
@@ -80,8 +90,8 @@ static func end(book) -> String:
 	if id==FLOURISH:
 		uproot(book.fight)
 		settle(book)
-		return Moonlight.chill(book,float(DATA.owes))
-	book.loan.sun = float(DATA.owes)
+		return Moonlight.chill(book,debt(book,id))
+	book.loan.sun = debt(book,id)
 	settle(book)
 	return ALL[id].over
 
@@ -129,17 +139,23 @@ static func taught_by(id: String) -> String:
 			return kind
 	return ""
 
-# Ranks towards their own side, as the ember counts them. A Traveller has both.
-static func ranks(book) -> float:
-	var on: Array = book.Training.leaning(book.Training.levels(book.lessons))
-	return on[1] if book.profession=="Fighter" else on[0] if book.profession=="Healer" else on[0]+on[1]
+# May they learn this? The one place where it is asked. SILENT: nobody lets on that there
+# is anything. NOT_YET: they have come far enough, and something is still to be done first.
+# What that is isn't in the game yet, so nothing ever puts EARNED among their visits.
+const SILENT := 0
+const NOT_YET := 1
+const YES := 2
+const EARNED := "earned "      # in book.visits, before the loan's id
+static func may_learn(book,id: String) -> int:
+	if learned(book,id) or book.ranks()<DATA.from:
+		return SILENT
+	return YES if EARNED+id in book.visits else NOT_YET
 
 # What can be asked of them about it: [key, words] pairs. Decided where the record
-# lives. Nobody thinks of it on their first days, and whoever has heard that it is
-# nothing for them has asked enough for today.
+# lives. Whoever has heard that it is nothing for them has asked enough for today.
 static func offers(book,id: String) -> Array:
 	var kind := taught_by(id)
-	if kind=="" or learned(book,kind) or book.Training.ranks_in(book.lessons)<DATA.asks_from:
+	if kind=="" or may_learn(book,kind)==SILENT:
 		return []
 	if book.reviewing==MARK+kind:
 		return [[MARK+kind+" yes",ALL[kind].yes]]
@@ -156,7 +172,7 @@ static func answer(book,id: String,key: String) -> Dictionary:
 	if part(book,kind)<=0 or kind==FLOURISH and not book.has_ember():
 		line = words.halfway if book.profession=="Traveller" else words.wrong
 		book.heard[id+"/loan"] = [line]
-	elif ranks(book)<DATA.from:
+	elif may_learn(book,kind)!=YES:
 		line = words.soon
 	elif key==MARK+kind:
 		book.reviewing = key
@@ -225,26 +241,40 @@ static func force(p,near: bool) -> float:
 # ---------------------------------------------------------------- for a try
 
 # Development, solo only (coast.gd try_loan): somebody of the right kind with as many
-# ranks as it takes, who has learned it. As they were is put by, and nothing at all is
-# saved until they are that again (wardrobe.gd save).
-const TRIES := {"Fighter":["Force","Aim","Poise","Footwork"],"Healer":["Mending","Kindling","Stewardship","Reach"]}
-const RANKS := 40
+# ranks as it takes, who has learned it. Whoever is of that kind and has as many keeps
+# their own. As they were is put by, and nothing at all is saved until they are that
+# again (wardrobe.gd save).
+const EVEN := {"Fighter":{"Endurance":1.0,"Poise":1.0,"Footwork":1.0,"Dodge":1.0,"Aim":.5,"Force":1.0,"Vanguard":1.0},
+	"Healer":{"Kindling":1.5,"Endurance":1.0,"Mending":1.1,"Solace":.4,"Stewardship":.7,"Raising":.8,"Wellspring":.3}}
+
+# Exactly so many ranks in all, spread evenly over what their side has.
+static func even(role: String,ranks: int) -> Dictionary:
+	var out := {"Fitness":mini(7,ranks)}
+	var left: int = ranks-out.Fitness
+	var weight: float = EVEN[role].values().reduce(func(sum,w): return sum+w,0.0)
+	for skill in EVEN[role]:
+		var some := mini(left,roundi(left*EVEN[role][skill]/weight))
+		out[skill] = some
+		left -= some
+		weight -= EVEN[role][skill]
+	return out
 
 static func try_on(book,id: String):
 	if not book.before:
 		book.before = book.as_they_stand().duplicate(true)
 	var role: String = ALL[id].role
 	var Training = book.Training
+	if book.profession!=role or book.ranks()<DATA.from:
+		var ranks_ := even(role,DATA.from)
+		book.lessons = {"Endurance":0,"Poise":0}
+		for skill in ranks_:
+			book.lessons[skill] = Training.threshold(ranks_[skill])
+		book.melted = 0
 	if book.profession!=role:
 		book.profession = role
 		book.stone = false
 		if role=="Healer":
 			book.show_stone(true)
-	var side: int = {"Healer":0,"Fighter":1}[role]
-	if Training.leaning(Training.levels(book.lessons))[side]<RANKS:
-		for skill in TRIES[role]:
-			var each: int = maxi(book.level(skill),RANKS/TRIES[role].size())
-			book.lessons[skill] = Training.threshold(each)
 	book.focus = ""
 	book.exhausted = ""
 	book.materials = {}
@@ -276,11 +306,11 @@ static func give_back(book):
 
 # Seconds owed to the Sun, as it is kept. 0 is not written at all.
 static func kept(book) -> float:
-	return maxf(book.loan.sun,float(DATA.owes) if book.loan.on==KINDLE else 0.0)
+	return maxf(book.loan.sun,debt(book,KINDLE) if book.loan.on==KINDLE else 0.0)
 
 # And how long they will be cold for what they have of the Moon's.
 static func chills(book) -> float:
-	return float(DATA.owes) if book.loan.on==FLOURISH else 0.0
+	return debt(book,FLOURISH) if book.loan.on==FLOURISH else 0.0
 
 # A save's word for it. Whatever is missing or spoilt is nobody owing anything.
 static func read(saved) -> Dictionary:

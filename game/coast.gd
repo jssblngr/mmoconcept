@@ -1623,7 +1623,7 @@ func lend_light():
 	refresh()
 	fight.log_event("Lent until you quit. Shift+F3 gives it back." if Moonlight.lent else "Given back.")
 
-# Development, solo only: Shift+B makes them a Fighter of forty ranks who can borrow
+# Development, solo only: Shift+B makes them a Fighter of 500 ranks who can borrow
 # from the Sun, pressed again a healer who can from the Moon, with three friends who
 # are hurt, and then whoever they were. Nothing is saved in between.
 var hurt_friends             # hurt_friends.gd
@@ -2253,6 +2253,7 @@ func reset(wipe: bool):
 	hud.fight = fight
 	tending = false
 	age = 0
+	book.loan = Loan.blank()       # at full strength is owing nobody
 	for place in creatures.keys():
 		put_away(place)
 	if wipe:

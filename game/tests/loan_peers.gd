@@ -180,7 +180,7 @@ func serve():
 	check(left>90 and left<Loan.DATA.owes,"it was paid only while they were here (%.0f s left)" % left)
 	await until(func(): return seen("Mara done"),"both are done",3600)
 
-# Somebody of that calling with forty ranks, who has learned nothing else yet.
+# Somebody of that calling who has learned nothing else yet.
 func be(g,role: String,skill: String):
 	var book = g.book
 	book.profession = role

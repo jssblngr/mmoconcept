@@ -185,7 +185,14 @@ func whose():
 	Loan.begin(b,"kindle")
 	check(near(b.fight.player.kindled,1.25),"a Traveller gets half of it")
 	out(b)
-	check(near(b.fight.player.low,.75) and b.loan.sun==Loan.DATA.owes,"and pays all of it")
+	check(near(b.fight.player.low,.75) and b.loan.sun==Loan.DATA.owes_half,"and pays for half as long")
+	b = book_of()
+	b.lessons.Force = b.Training.threshold(65)
+	b.lessons.Mending = b.Training.threshold(35)
+	check(Loan.part(b,"kindle")==.5 and Loan.debt(b,"kindle")==Loan.DATA.owes_half,"so does a Fighter who stands between")
+	b.lessons.Force = b.Training.threshold(70)
+	b.lessons.Mending = b.Training.threshold(30)
+	check(Loan.part(b,"kindle")==1.0 and Loan.debt(b,"kindle")==Loan.DATA.owes,"and not one who has two thirds on their own side")
 	b = book_of("Healer")
 	check(not Loan.has(b,"kindle") and Loan.begin(b,"kindle")=="" and b.fight.player.kindled==1.0,"nobody borrows at home")
 	b = book_of()
@@ -364,35 +371,40 @@ func teachers():
 		b.visits.clear()
 		check(offered(b,id).is_empty(),"%s: nobody thinks of asking on their first day" % kind)
 		check(talk(b,id,[ask,ask+" yes"])==["",""] and not Loan.learned(b,kind),"nor gets it by asking all the same")
-		var skills: Array = Loan.TRIES[words.role]
-		for skill in skills:
-			b.lessons[skill] = b.Training.threshold(9)
-		check(Loan.ranks(b)==36 and offered(b,id)==[ask] and talk(b,id,[ask,ask+" yes"])==[words.soon,""] and not Loan.learned(b,kind),"with thirty-six ranks they are told not yet")
-		for skill in skills:
-			b.lessons[skill] = b.Training.threshold(10)
-		check(talk(b,id,[ask+" yes"])==[""] and not Loan.learned(b,kind),"with forty nobody has it without having asked")
+		ranked(b,words.role,499)
+		check(offered(b,id).is_empty() and talk(b,id,[ask,ask+" yes"])==["",""],"with 499 ranks nobody lets on that there is anything")
+		ranked(b,words.role,500)
+		check(b.ranks()==500 and offered(b,id)==[ask] and talk(b,id,[ask,ask+" yes"])==[words.soon,""] and not Loan.learned(b,kind),"with five hundred they are told not yet")
+		b.visits.append(Loan.EARNED+kind)
+		check(talk(b,id,[ask+" yes"])==[""] and not Loan.learned(b,kind),"and with the rest done nobody has it without having asked")
 		var held: Dictionary = b.lessons.duplicate()
 		check(talk(b,id,[ask])==[words.says] and offered(b,id)==[ask+" yes"],"but they are told how")
 		check(talk(b,"quay",[ask+" yes"])==[""] or not Loan.learned(b,kind),"by nobody else")
 		check(talk(b,id,[ask,ask+" yes"])==[words.says,words.learned] and Loan.has(b,kind),"and learn it")
 		check(b.lessons==held and offered(b,id).is_empty(),"once, and it pulls at nothing")
 		check(archive_ok(b),"and it is kept")
-	var h := healer(25)
+	var h := healer(250)
 	h.visits.clear()
 	check(talk(h,"spring",[Loan.MARK+"kindle"])==[Loan.ALL.kindle.wrong] and offered(h,"spring").is_empty(),"a healer lives there already, and hears it once")
 	var f := book_of()
 	f.visits.clear()
-	for skill in Loan.TRIES.Fighter:
-		f.lessons[skill] = f.Training.threshold(20)
+	ranked(f,"Fighter",500)
 	check(talk(f,"tidekeeper",[Loan.MARK+"flourish"])==[Loan.ALL.flourish.wrong] and not Loan.learned(f,"flourish"),"and a Fighter smells of noon")
 	var t := book_of("Traveller")
 	t.visits.clear()
-	t.lessons.Watch = t.Training.threshold(20)
-	t.lessons.Tending = t.Training.threshold(20)
+	t.lessons.Watch = t.Training.threshold(250)
+	t.lessons.Tending = t.Training.threshold(250)
+	t.visits.append(Loan.EARNED+"kindle")
 	var both: Array = talk(t,"spring",[Loan.MARK+"kindle",Loan.MARK+"kindle yes"])
 	check(both[1]==Loan.ALL.kindle.learned+" "+Loan.ALL.kindle.halfway and Loan.has(t,"kindle"),"a Traveller gets what they can carry")
 	check(talk(t,"tidekeeper",[Loan.MARK+"flourish",Loan.MARK+"flourish yes"])==[Loan.ALL.flourish.halfway,""] and not Loan.learned(t,"flourish"),"and nothing from the Moon, without an ember")
 	check(book_of().Training.title("Kindling")=="Open Hand","Ena's first lesson has another name")
+
+func ranked(b,role: String,many: int):
+	var ranks := Loan.even(role,many)
+	b.lessons = {"Endurance":0,"Poise":0}
+	for skill in ranks:
+		b.lessons[skill] = b.Training.threshold(ranks[skill])
 
 func archive_ok(b) -> bool:
 	b.practice = b.lessons.values().reduce(func(sum,xp): return sum+xp,0)
@@ -519,7 +531,7 @@ func solo():
 	key(KEY_B,true)
 	for i in 3:
 		await process_frame
-	check(book.profession=="Fighter" and Loan.has(book,"kindle") and book.Training.leaning(book.Training.levels(book.lessons))[1]>=40,"Shift+B: a Fighter of forty ranks who has learned it")
+	check(book.profession=="Fighter" and Loan.has(book,"kindle") and book.ranks()==500 and Loan.part(book,"kindle")==1.0,"Shift+B: a Fighter of 500 ranks who has learned it")
 	var slot: int = scene.bar.key_of("kindle")
 	check(slot>0,"and finds it on their bar")
 	key(KEY_0+slot)
@@ -545,7 +557,7 @@ func solo():
 	for i in 3:
 		await process_frame
 	check(book.profession=="Healer" and Loan.has(book,"flourish") and book.stone and scene.hurt_friends.friends.size()==3,"Shift+B again: a healer, with three friends who are hurt")
-	check(book.Training.leaning(book.Training.levels(book.lessons))[0]>=40 and not scene.fight.player.low<1,"of forty ranks, who owes nobody")
+	check(book.ranks()==500 and not scene.fight.player.low<1,"of 500 ranks, who owes nobody")
 	slot = scene.bar.key_of("flourish")
 	check(slot>0,"with it on their bar")
 	key(KEY_0+slot)

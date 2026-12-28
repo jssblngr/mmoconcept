@@ -995,9 +995,9 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 const LOANS := {"kindle":["role","more","slower","begins","over","again","paid"]+LENT,"flourish":["role","begins","mended","again","hand"]+LENT}
 const LENT := ["teacher","ask","says","yes","learned","soon","wrong","halfway"]
 static func build_loans(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","lasts","owes","traveller","from","asks_from","busy","loans"],"the file")
+	c.only(source,["about","lasts","owes","half","owes_half","whole_from","from","busy","loans"],"the file")
 	var out := {"lasts":c.number(source,"lasts","the file",1,120),"owes":c.number(source,"owes","the file",1,600),
-		"traveller":c.number(source,"traveller","the file",0,1),"from":c.whole(source,"from","the file",1),"asks_from":c.whole(source,"asks_from","the file",0),"busy":c.text(source,"busy","the file"),"loans":{}}
+		"half":c.number(source,"half","the file",0,1),"owes_half":c.number(source,"owes_half","the file",1,600),"whole_from":c.number(source,"whole_from","the file",0,1),"from":c.whole(source,"from","the file",0),"busy":c.text(source,"busy","the file"),"loans":{}}
 	var known := section(residents,"residents")
 	var loans: Dictionary = c.group(source,"loans","the file")
 	c.only(loans,LOANS.keys(),"loans")

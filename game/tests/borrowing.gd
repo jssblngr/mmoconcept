@@ -2,7 +2,7 @@
 # The scripted parties of party.gd on the real server world, one fight after another with
 # a short rest between, so that what is owed is still owed in the next.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/borrowing.gd -- \
-#     ranks=60 foe=boar:2 way=never|free|needed fights=40 [party=FFH] [from=1] [rest=20] [gift=kindle|flourish]
+#     ranks=500 foe=brown_bear:1 way=never|free|needed fights=40 [party=FFH] [from=1] [rest=20] [gift=kindle|flourish]
 # way  never: nobody borrows. free: as soon as they are at a creature and don't owe.
 #      needed: a Fighter when somebody is below half or down, a healer when two are hurt and
 #      one of them badly.
@@ -65,17 +65,6 @@ class Borrowers extends "res://tests/party.gd":
 		for g in people:
 			owed[g.who] = [Loan.kept(g.book),maxf(g.book.moon.cold,Loan.chills(g.book))]
 
-# So many ranks as somebody would have them who goes one way (balance.gd has its own).
-static func build(role: String,ranks: int) -> Dictionary:
-	var parts := {"Force":3,"Aim":3,"Poise":2,"Footwork":2,"Endurance":2,"Dodge":1} if role=="F" else {"Mending":3,"Kindling":4,"Endurance":2,"Stewardship":2,"Solace":1} if role=="H" else {"Fitness":1}
-	var out := {}
-	var whole: int = parts.values().reduce(func(sum,n): return sum+n,0)
-	for skill in parts:
-		out[skill] = roundi(float(ranks)*parts[skill]/whole)
-	if role=="F":
-		out["Fitness"] = mini(7,ranks/8)
-	return out
-
 func _initialize():
 	if not OS.get_user_data_dir().begins_with("/tmp/shared."):
 		quit(2)
@@ -99,7 +88,7 @@ func run():
 	bots.gift = given.gift
 	var party := []
 	for role in given.party:
-		party.append([{"F":"Fighter","H":"Healer","T":"Traveller"}[role],build(role,int(given.ranks))])
+		party.append([{"F":"Fighter","H":"Healer"}[role],Loan.even({"F":"Fighter","H":"Healer"}[role],int(given.ranks))])
 	var sums := {"won":0.0,"clean":0.0,"seconds":0.0,"raises":0.0,"fell":0.0,"health":0.0}
 	var fights := int(given.fights)
 	var early := 0
