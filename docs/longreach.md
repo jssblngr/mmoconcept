@@ -114,13 +114,13 @@ Always in words. Each step adds a line.
 
 | Ranks | Against | Misses in 100 blows | in moonlight | Blows that land |
 | ---: | --- | ---: | ---: | ---: |
-| 20 | a lichen mossback | 30 | 25 | 7% more |
-| 60 | a Redjaw guard | 27 | 22 | 6% more |
-| 150 | a Redjaw warden | 19 | 16 | 4% more |
-| 150 | a lichen mossback | 3 | 3 | nothing to speak of |
-| 400 | the Queen | 39 | 32 | 10% more |
+| 20 | a gloam hound | 26 | 21 | 6% more |
+| 60 | a gloam hound | 8 | 6 | 1% more |
+| 20 | a moss bristleback | 7 | 6 | 1% more |
 
-- **Why the limit** *(the class session's)*: the weaker somebody is, the more they miss, and the more one in six would give them. Without it, somebody of 150 ranks would land 25% more on the Queen, and one of 60 ranks 41% more on an elder mossback. With it nobody gets more than 10%, and the Queen needn't be an exception.
+*Which creatures respond:* by the class session's chart of 28 December, those of Water and of Root: blue crab, midnight beetle, gloam hound, black fox, moss bristleback and horned beetle. **Not the mossbacks, and not the Redjaws or their Queen.** The chart is still open with the creator.
+
+- **Why the limit** *(the class session's)*: the weaker somebody is, the more they miss, and the more one in six would give them. Without it, somebody of 150 ranks would land 25% more on the Queen, and one of 60 ranks 41% more on an elder mossback. With it nobody gets more than 10%. *By today's chart neither of the two responds, so the limit is there for whatever comes later.*
 - **To see it:** a faint blue line along a seam in the shell, only while the light is on it. That's the whole of the telling.
 - **It waits for the chart of elements,** which isn't decided. Without that there's nothing for a creature to respond to.
 
