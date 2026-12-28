@@ -3392,5 +3392,6 @@ Version 0.92.0, protocol 83, archive 31. [What was decided](decisions.md#28-dece
 
 - **`expedition` fails nine checks,** and the same nine without this change. It is one of the three that are left out until somebody moves them to today's land.
 - **Expectations changed on purpose.** A new traveller has three torches. Nib's stall has a second thing for sale, so what he buys begins at number 3, four goods to a page.
-- **Not run:** hive_fights, throng, melee and battle, which need the native part or many minutes.
+- **Joined with 0.91.0 the same day,** and all thirteen groups of the [tests that run by themselves](#tests-that-run-by-themselves) are green on `689f274c`, the native part and `tools/torches.sh` among them.
+- **Not run:** throng and battle, which only measure.
 - **Not tried on a Mac.** The pictures were drawn on Linux, both ways the game can draw. Nobody has heard the crackling yet, and nobody has played a whole night with one torch.
