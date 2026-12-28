@@ -3389,6 +3389,8 @@ Version 0.92.0, protocol 83, archive 30 as before. The creator, of fishing with 
 - **Tarn's two new answers were too long for the window.** The test that measures them said so, and they are shorter now.
 - **A rod you have already goes to the end of Tarn's goods,** so what you come back for is on the first page.
 
-**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** Before, on 0.90.0, and after: 0 failures in the seven core suites and `life.sh`.
+**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** Before, on 0.90.0, and after: 0 failures in the seven core suites and `life.sh`. Joined with 0.91.0, the whole [automatic run](#tests-that-run-by-themselves) on GitHub was green: every suite, every script with two players, and the native part.
+
+- **`hands` misses its speed limit on the slow cloud computer,** with this and without it: five turns each on 0.90.0 and on this gave 330 to 341 and 329 to 363 microseconds a step, where 300 is the limit. On GitHub it passes.
 
 **Needs the Mac.** Whether **Q** is easy to find, whether the colours of the float read at a glance, whether losing a lure is a sting or a nuisance, and the whole [route](crafting/fishing.md#mac-route).

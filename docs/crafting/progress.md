@@ -5,7 +5,7 @@
 | Package | State | Branch | On `main` |
 | --- | --- | --- | --- |
 | **M0** Hands | Built, reviewed | `claude/making-hands` | 0.50.0 |
-| **M1** [Fishing](fishing.md) | Played by the creator, simplified, liked. With skill and a better rod "good enough to work on progression with". Bait and lures built, not played yet. Traps next | `claude/determined-bell-i1xztb` | 0.52.0, 0.53.1. The simple one: 0.72.0. Skill: 0.84.0, prices: 0.84.1. Bait and lures: 0.92.0, not yet |
+| **M1** [Fishing](fishing.md) | Played by the creator, simplified, liked. With skill and a better rod "good enough to work on progression with". Bait and lures built, not played yet. Traps next | `claude/determined-bell-i1xztb` | 0.52.0, 0.53.1. The simple one: 0.72.0. Skill: 0.84.0, prices: 0.84.1. Bait and lures: 0.92.0 |
 | **M2** [Felling and splitting](felling.md) | Played by the creator, simplified | `claude/determined-bell-i1xztb` | 0.53.0, 0.53.1. The simple one: 0.72.0 |
 | **M3** [The forge](forge.md) | Played by the creator, simplified | `claude/determined-bell-i1xztb` | 0.51.0, 0.53.1. The simple one: 0.72.0 |
 | **M4** Goods that remember | Built, reviewed, accepted. Held for M5 | `claude/making-goods` | Not yet, on purpose |
@@ -13,7 +13,7 @@
 
 ## Log
 
-**28 December.** The creator on fishing with skill and the ash rod: "it's good enough to work on progression with". [Bait and lures](fishing.md#bait-and-lures) built as 0.92.0, protocol 83, archive 30 as before. A work can now answer **Q** (`swap`), use up goods (`hand.use`) and remember what somebody had ready (`hand.habits`). Shops can sell by the so many (`by_the`), and an item can have a stack of its own (`stack`). The next makers can use all of that.
+**28 December.** The creator on fishing with skill and the ash rod: "it's good enough to work on progression with". [Bait and lures](fishing.md#bait-and-lures) built as 0.92.0, protocol 83, archive 30 as before, and merged at their word. A work can now answer **Q** (`swap`), use up goods (`hand.use`) and remember what somebody had ready (`hand.habits`). Shops can sell by the so many (`by_the`), and an item can have a stack of its own (`stack`). The next makers can use all of that.
 
 **25 December.** Left and right "felt good", and the creator said "Build skill and rod". [Built as 0.84.0](fishing.md#skill-and-a-better-rod), protocol 74, archive 27, merged at their word ("merge away!"). Crafts have a place in the save now (`crafts` in wardrobe.gd), told in words and never as numbers, which the other crafts can use. Found on the way: fishing paid about ten times what hunting does. "Lower fish prices", said the creator, and since 0.84.1 it pays [about the same](fishing.md#measured).
 

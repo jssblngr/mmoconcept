@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** Of fishing with skill, the ash rod and the lower prices: "it's good enough to work on progression with".
 
-**On its branch, waiting for the creator's word.** Built and tested on Linux, not tried on a Mac. Version `0.92.0`, protocol 83, archive 30 and the land as before. **Host and players update together.** Once a traveller carries bait or a lure, 0.91 and earlier can’t open them.
+**On `main` since 28 December, at the creator’s word:** "Merge to main". Built and tested on Linux, not tried on a Mac. Version `0.92.0`, protocol 83, archive 30 and the land as before. **Host and players update together.** Once a traveller carries bait or a lure, 0.91 and earlier can’t open them.
 
 ![What is on the hook, and what Tarn sells](art/making/fishing_hooks.jpg)
 
