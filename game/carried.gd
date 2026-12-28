@@ -85,7 +85,7 @@ func go_out(where: Node):
 	thread.name = "Smoke"
 	thread.tongues = 0
 	thread.embers = 0
-	thread.smoke = 5
+	thread.smoke = 10
 	thread.bed = .22
 	where.add_child(thread)
 	thread.global_transform = Transform3D(Basis.IDENTITY,flame.global_position)

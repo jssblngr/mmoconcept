@@ -116,7 +116,7 @@ func smoke():
 	close.fov = scene.camera.fov*.4
 	close.look_at(scene.hero.position+Vector3(0,1.6,0))
 	close.current = true
-	for s in [["close_fresh",0.0],["close_low",.9],["close_guttering",.985]]:
+	for s in [["close_fresh",0.0],["close_half",.74],["close_low",.9],["close_guttering",.985]]:
 		burnt(s[1])
 		await settle(90)
 		await shoot(s[0])

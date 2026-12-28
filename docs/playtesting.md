@@ -3320,3 +3320,20 @@ That is somebody close by, whose cloak hangs up to 9 cm differently as well. Hou
 - **`hive_fights` was stopped** after 200 seconds, with nothing failed until then.
 
 **Joined with 0.90.0, 27 December 2026,** and run again on Linux with 0 failures: the seven core suites, `life.sh`, `shared.sh`, `online.sh`, `tools/shun.sh`, `tools/dragged.sh`, accounts, sharing, `select`, `chat` and `company -- client`, poses, respawn, dragged, shun, grafted_start, content, fauna_art, creatures, blows, tone, wisp, daze, tempers, danger, wild, hive, care, clothes, stall, chunking, training, system, landmarks, facing, delivery, smooth, scribe, steady, wire, archery, lagoon, water, walks, haul, picture, moonlight, night, coach, splash, display, tiles, cabin, ember, voyage and folk. The Moon's blue light on what hunts in the Blackspruce is eased the same way as the flame's, and with a picture for every step it is exactly as in 0.90.0.
+
+## 0.92 · Torches burn out
+
+Version 0.92.0, protocol 83, archive 31. [What was decided](decisions.md#28-december--torches-burn-out) · [How it works](technical-architecture.md#092--torches-burn-down)
+
+`tests/torches.gd` is new: how long it lasts against the length of a night, that it burns only when lit and only while somebody is there, each line once, the next one from the last, the save after a crash and after signing out, older saves and spoilt numbers, what each client is told, the belt, Nib and those who give one away, what minds the light, the key that hurries it, and the game itself with its light and smoke. `sh tools/torches.sh` plays it with a real server and two clients: both see the same of one torch, a client that claims a fresh one gets nothing by it, and it comes back as far burned as it was. `tests/torch_views.gd` draws it.
+
+![Fresh, two thirds burned, low, guttering, out, as a Mac draws it](art/torches/strip.jpg)
+
+**With a fresh torch nothing has changed** for what minds one. `tests/shun_fights.gd -- light company` before and after, the same nights: every figure in all twelve rows is the same.
+
+**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** 0 failures in the seven core suites (route, combat, traveler, hunt, replay, settlement, respawn), `life.sh`, `online.sh`, `shared.sh`, `tools/shun.sh`, `tools/dragged.sh`, `tools/torches.sh`, accounts, sharing, `select -- client`, torches, night, picture, wire, content, satchel, shared, chunking, weather, moonlight, dragged, shun, chest, bar, clothes, weapons, archery, system, untraining, training, needs, named, kindling, fishing, forge, hands, born, ember, embers, care, coach, crowd, voyage, hearths, indoors, tavern, roofs, halfway, lagoon, wisp, earth, granary, signs, scribe, tone, teachers, toll, tibb, mayors_house, cabin, lighthouse, guise, giving, blows, daze, delivery, atlas, worn, hive, barrow, poses and creatures.
+
+- **`expedition` fails nine checks,** and the same nine without this change.
+- **Expectations changed on purpose.** A new traveller has three torches. Nib's stall has a second thing for sale, so what he buys begins at number 3, four goods to a page.
+- **Not run:** hive_fights, throng, melee and battle, which need the native part or many minutes.
+- **Not tried on a Mac.** The pictures were drawn on Linux, both ways the game can draw. Nobody has heard the crackling yet, and nobody has played a whole night with one torch.
