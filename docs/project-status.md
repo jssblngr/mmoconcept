@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you." What a Fighter does for it is a proposal, built so that it can be tried.
 
-**Ready for `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.97.0`, protocol 88, archive 34, and new land in five tiles past Fort Rostock: tile check `749682fc1d70`. **Once 0.97 has saved a traveller, older versions can’t open them.**
+**On `main` since 28 December.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.97.0`, protocol 88, archive 34, and new land in five tiles past Fort Rostock: tile check `749682fc1d70`. **Once 0.97 has saved a traveller, older versions can’t open them.**
 
 - **Fighters can earn it and learn it now,** from 500 ranks on. It is one journey, 17 minutes at a run, and may be begun again as often as somebody likes.
 - **By day a Fighter alone gets through.** Bots of 500 ranks, on the last and hardest part: 8 of 8. By night as well, which is easier than expected. [Figures](playtesting.md#097--and-for-fighters)
