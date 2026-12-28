@@ -3464,3 +3464,38 @@ Version 0.93.0, protocol 84, archive 31. [What was decided](decisions.md#28-dece
 - **Joined with 0.91.0 the same day,** and all thirteen groups of the [tests that run by themselves](#tests-that-run-by-themselves) are green on `689f274c`, the native part and `tools/torches.sh` among them.
 - **Not run:** throng and battle, which only measure.
 - **Not tried on a Mac.** The pictures were drawn on Linux, both ways the game can draw. Nobody has heard the crackling yet, and nobody has played a whole night with one torch.
+
+## 0.95 · Something borrowed
+
+Version 0.95.0, protocol 86, archive 32, tile check `26aca9ccfc54` as in 0.94. [What was decided](decisions.md#28-december--something-borrowed) · [How it works](technical-architecture.md#095--borrowing) · [Who teaches it, with spoilers](teachers.md#borrowing-from-next-door)
+
+`tests/loan.gd` is new: how long, how much, what is owed and for how long, that falling, signing out and a crash don't get round it, spoilt and older saves, what lives in the Blackspruce, a healer's hand with and without Spirit, two healers on one friend, both teachers, a shared world, the bar, and Shift+B with nothing of it saved. `sh tools/loan.sh` plays it with a real server and two clients. One claims a gift they never learned and gets nothing. Each sees the other's. One signs out with it on them and comes back owing all of it. `tests/loan_views.gd` draws pictures.
+
+![A Fighter who has borrowed, by day and by night, and a healer whose friends go on mending](art/borrowing/strip.jpg)
+
+**Is it worth it?** `tests/borrowing.gd`: two Fighters and a healer, all bots, on the real server world. Forty hard fights a row, each after an easy one, with a minute's rest after every fight. What is owed is still owed in the next. *Never* is without it, *free* as soon as they are in a fight and owe nothing, and *needed* when somebody is below half (Fighters) or two are hurt and one of them badly (the healer). Won means everything was felled, clean that all three were standing.
+
+| Ranks | Against | Never: won, clean | Free | Needed | Only the Fighters', needed | Only the healer's, needed |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 60 | six hounds | 11, 9 | 7, 5 | 28, 27 | 24, 20 | 19, 15 |
+| 60 | three mossbacks | 13, 3 | 16, 8 | 36, 28 | 31, 12 | 30, 18 |
+| 150 | seven hounds | 32, 30 | 35, 35 | 38, 36 | 38, 37 | 37, 33 |
+| 150 | a brown bear | 30, 14 | 16, 4 | 37, 34 | 37, 31 | 33, 19 |
+| 400 | eleven hounds | 28, 24 | 29, 26 | 36, 33 | 36, 32 | 33, 30 |
+| 400 | two brown bears | 10, 4 | 13, 3 | 31, 17 | 24, 14 | 19, 9 |
+| | **of 240** | **124, 84** | **116, 81** | **206, 175** | 190, 146 | 171, 124 |
+
+- **It is right by the measure that was set:** waiting for the moment wins clearly more, and pressing it whenever one can wins no more than never.
+- **It is strong when it's kept.** From about half of the hard fights to more than four fifths. The Fighters' part is the larger, but there are two of them.
+- **One hard fight right after another** is different. With nothing easy between and a minute's rest, whoever borrows in one goes into the next owing. Then 150 ranks against seven hounds won 32 of 40 without it and 31 with it kept for need, and against the bear 30 and 23.
+- **These are bots.** They never step back, and the fights were chosen so that a company without it loses about half.
+
+**No standing still the first time.** Counted with Mesa on Linux: without the loading screen the first press has 10 programs to work out, and with it none.
+
+**Drawn both ways on Linux,** with OpenGL and with `--rendering-method mobile` on a software Vulkan, on a bare ground: the colours agree. By night the air about somebody is a little stronger with Mobile.
+
+**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** GitHub ran every suite, all the scripts with a server and two players, `tools/loan.sh` among them, and the native part. Only two expectations failed, which still named 0.94's protocol and archive, and they were put right.
+
+- **Expectations changed on purpose.** What waits for a place on the bar now has two more in it.
+- **Not tried on a Mac.** Nobody has felt it in a fight yet, and it has no sound of its own.
+- **Not measured:** groups of more than three, Travellers in a company, and what lives in the Blackspruce beyond a blow by itself.

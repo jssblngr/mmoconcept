@@ -1,6 +1,6 @@
 # SPOILERS. What borrowing looks like, for review. Needs a display (Xvfb works). Not a pass/fail suite.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \
-#   --rendering-driver opengl3 --audio-driver Dummy -s tests/loan_views.gd -- out=/tmp/loan kindle:13:14 kindle:0:0
+#   --rendering-driver opengl3 --audio-driver Dummy -s tests/loan_views.gd -- out=/tmp/loan [size=2560x1440] kindle:13:14 kindle:0:0
 # Each shot is what:hour:moon[:zoom[:seconds since it began[:body]]]
 #   plain   nothing, to compare     kindle  a Fighter who has it     owes  and once it is over
 #   touch   a healer mending a friend by hand who will go on     row   all three go on, with nobody's hand on them     cold  and once it is over
@@ -19,6 +19,8 @@ func run():
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("out="):
 			out = arg.trim_prefix("out=")
+		elif arg.begins_with("size="):
+			root.size = Vector2i(int(arg.trim_prefix("size=").get_slice("x",0)),int(arg.get_slice("x",1)))
 		elif ":" in arg:
 			shots.append(arg)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
