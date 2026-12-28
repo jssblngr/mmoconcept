@@ -124,7 +124,10 @@ static func use(coast,id: String,other:=false):
 				return
 			if other:
 				want = "Right" if want=="Left" else "Left"
-			coast.take_torch("" if book.holding(book.TORCH)==want else want)
+			if book.holding(book.TORCH)==want:
+				coast.take_torch("next" if coast.next_due() else "")
+			else:
+				coast.take_torch(want)
 		"stone": coast.toggle_stone()
 		"bow": coast.toggle_bow()
 		"mend": coast.mend_self()

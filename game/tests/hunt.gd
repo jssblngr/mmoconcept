@@ -163,7 +163,7 @@ func run():
 	scene.reset(false)
 	check(scene.book.worn.Head=="crown" and scene.bundles.is_empty(),"encounter reset")
 	scene.reset(true)
-	check(restored.restore(path) and restored.practice==0 and restored.bag=={"torch":1} and restored.worn.Mantle=="","full reset")
+	check(restored.restore(path) and restored.practice==0 and restored.bag=={"torch":3} and restored.worn.Mantle=="","full reset")
 	scene.reward(Encounter.FORMS.rat,scene.motion.point)
 	scene.reward(Encounter.FORMS.rat,scene.motion.point)
 	scene.collect()

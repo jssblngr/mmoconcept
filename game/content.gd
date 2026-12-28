@@ -1838,7 +1838,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","lots","first_pay","stack","first_bag","rods","bags","chest","barred"],"the file")
+	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","lots","first_pay","stack","first_bag","rods","bags","chest","barred","torches"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
@@ -1917,11 +1917,18 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 	for id in packed:
 		if not id is String or (listed and not catalogue.has(id)):
 			c.say('starting_bag: "%s" is not an item.%s' % [id,c.guess(str(id),catalogue.keys())])
-		elif bag.has(id) or basics.values().has(id):
+		elif bag.has(id) and catalogue.get(id,{}).get("slot","")!="Hand" or basics.values().has(id):
 			c.say('starting_bag: "%s" is given twice.' % id)
 		else:
-			bag[id] = 1
+			bag[id] = bag.get(id,0)+1
 	out["bag"] = bag
+	# Who gives a torch after dark to whoever has none, and what they say with it (torch.gd).
+	out["torches"] = {}
+	var lights: Dictionary = c.group(source,"torches","the file") if source.has("torches") else {}
+	for who in lights:
+		if residents is Dictionary and not known.has(who):
+			c.say('torches: there is no resident with the id "%s" in residents.json.%s' % [who,c.guess(who,known.keys())])
+		out.torches[who] = c.text(lights,who,"torches")
 	var stock := {}
 	var shops: Dictionary = c.group(source,"shops","the file")
 	for who in shops:

@@ -117,7 +117,7 @@ func refresh(profile):
 	look()
 	actor.show_stone(book.stone)
 	actor.outfit_from(book)
-	actor.show_torch(book.holding(book.TORCH))
+	actor.show_torch(book.holding(book.TORCH),book.Torch.about(book.torch_stage()))
 	if selected=="stone" and not book.has_ember():
 		selected = "sword"
 	if selected not in ["sword","stone"] and not book.bag.has(selected) and not book.outfit().values().has(selected):
@@ -715,6 +715,8 @@ func draw_satchel():
 			emblem(id,rect.get_center(),28,1.0,id=="stone" and book.dark,book.Weapons.of(book.wielded()).picture if id=="sword" else "")
 		elif id:
 			icon(id,rect.get_center(),28)
+			if id==book.TORCH and book.torches()>1:
+				tally(book.torches(),rect)
 		if on and i>6:
 			draw_rect(Rect2(rect.position+Vector2(8,rect.size.y-4),Vector2(rect.size.x-16,2)),GOLD)
 		words(label,Vector2(rect.position.x-4,rect.end.y+13),wide+5,11,GOLD if on and i>6 else MUTED,HORIZONTAL_ALIGNMENT_CENTER)
@@ -729,6 +731,14 @@ func tally(count: int,rect: Rect2):
 	draw_rect(Rect2(rect.end-Vector2(wide+2,17),Vector2(wide,15)),Color("0b1414e0"))
 	words(str(count),Vector2(rect.end.x-wide-2,rect.end.y-5),wide,12,GOLD if count==Wardrobe.STACK else PAPER,HORIZONTAL_ALIGNMENT_CENTER)
 
+# How far the begun one has burned, in words, and how many are left besides.
+func torch_note() -> String:
+	var spare: int = book.torches()-1
+	var words_: String = book.Torch.WORDS[book.torch_stage()]
+	if not words_:
+		return Wardrobe.ITEMS[book.TORCH].note
+	return words_+("." if spare<1 else ". Another at your belt." if spare==1 else ". %s more at your belt." % ["Two","Three","Four","Five"][mini(spare,5)-2])
+
 func draw_card(rect: Rect2):
 	frame(rect,Color("0c1a18"),Color("5d5637"))
 	if selected in ["sword","stone"]:
@@ -740,12 +750,15 @@ func draw_card(rect: Rect2):
 		return
 	icon(selected,rect.position+Vector2(36,40),46)
 	words(item.title,rect.position+Vector2(72,27),ACROSS-84,17,PAPER)
-	snug(item.note,rect.position+Vector2(72,46),ACROSS-80,13,MUTED)
+	snug(torch_note() if item.slot=="Hand" else item.note,rect.position+Vector2(72,46),ACROSS-80,13,MUTED)
 	if item.slot=="Hand":
 		var held: String = book.holding(selected)
 		var ways := [["Left hand","Left"],["Right hand","Right"]]
 		if held:
 			ways = [["Right hand","Right"] if held=="Left" else ["Left hand","Left"],["Put out",""]]
+			# From one that has burned low the next can be lit (torch.gd).
+			if book.torch_stage()>=book.Torch.LITTLE and book.bag.has(selected):
+				ways[0] = ["Light the next","next"]
 		words("Lit, in your %s hand" % held.to_lower()+("  ·  Sword away" if held=="Right" else "") if held else "Either hand  ·  F lights it",rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
 		for i in 2:
 			button(Rect2(ACTION.position+Vector2(i*(ACTION.size.x+8)*.5,0),Vector2((ACTION.size.x-8)*.5,ACTION.size.y)),ways[i][1],"hold",ways[i][0])

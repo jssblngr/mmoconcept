@@ -343,6 +343,7 @@ func keeping():
 	var on_disk: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(g.book.file))
 	var old := on_disk.duplicate(true)
 	old.version = 23.0
+	preload("res://tests/places.gd").before_burning(old)
 	old.worn.erase("Gloves")      # which nobody had a place for before 30
 	old.stone = false
 	check(g.book.archive.valid(old,Book.ITEMS,Book.LESSONS),"a save from before opens")
@@ -355,6 +356,7 @@ func keeping():
 	be(g,"Healer",{"Kindling":30,"Mending":30})
 	var healer: Dictionary = g.book.record()
 	healer.version = 23
+	preload("res://tests/places.gd").before_burning(healer)
 	healer.worn.erase("Gloves")
 	var same := reread(healer)
 	check(same.profession=="Healer" and same.stone and same.ember()==1 and same.fight.player.spirit_rate==g.fight.player.spirit_rate,"a Healer from before is as they were")

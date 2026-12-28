@@ -331,10 +331,14 @@ func dress():
 		light.position = TORCH
 		light.rotation.x = PI*.5+.16
 		boat.add_child(light)
+		light.start(coast.torch_gives())
 		light.reset_physics_interpolation()
 	elif not lit and light:
+		light.go_out(self)
 		light.queue_free()
 		light = null
+	elif light:
+		light.burn(coast.torch_gives())     # it burns down there as in the hand (torch.gd)
 
 # ---------------------------------------------------------------- a step
 

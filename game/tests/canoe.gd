@@ -258,6 +258,16 @@ func outing():
 	key(KEY_I)
 	scene.toggle_torch(false)
 	check(scene.canoe.light!=null and scene.hero.torch==null and book.holding(book.TORCH)!="","a torch burns at the bow and not in the hand")
+	check(scene.canoe.light.told==1.0,"a fresh one gives all it has there")
+	var began: float = book.burned
+	book.burned = 33*60.0
+	await steps(14)
+	var bow = scene.canoe.light
+	var lamp: Array = scene.lamps.carried.filter(func(p): return p.by==bow.get_instance_id())
+	check(is_equal_approx(bow.told,book.torch_gives()) and bow.gives<.7,"and it burns down there as in the hand (%.2f)" % bow.gives)
+	check(lamp.size()==1 and lamp[0].gives==bow.gives,"its light sinks with it")
+	book.burned = began
+	await steps(1)
 	await steps(.5)
 	scene.play_as("zo_m")
 	await steps(.3)

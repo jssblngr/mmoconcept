@@ -13,6 +13,7 @@ All numbers are prototype values. Since 0.38a they live in plain text: [creature
 | Tarn in Gullcross | Madder shirt, oat pants and surf boots for one glint each | One set costs the first inn payment |
 | Iri and Vey | One Ember mantle if unowned, plus access to mantle stock at Vey and Ula | Return with the dye secret |
 | Vey | Fern mantle for three or Tidekeeper’s cape for six | Appearance, mutually exclusive mantle slot |
+| Nib | Torch for one glint, since 0.92. It burns for 36 minutes of being lit, and a belt holds six | A night of light. After dark whoever has none is given one |
 | Nib | Bristle circlet for five | Appearance, head slot |
 | Special merchant | Nine for an exclusive cut | Save and explore |
 

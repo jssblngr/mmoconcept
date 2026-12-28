@@ -8,6 +8,7 @@ const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Named = preload("res://named.gd")
 const Weapons = preload("res://weapons.gd")
+const Torch = preload("res://torch.gd")
 # Items, starting clothes, shop stock, selling prices and the first wage live
 # in data/items.json.
 static var GOODS: Dictionary = Content.data("items")
@@ -320,7 +321,27 @@ var geared := false
 const HANDS := ["Left","Right"]
 # What others see on them. A client is told of nothing else that is worn.
 const SEEN := ["Mantle","Head","Shirt","Pants","Boots","Gloves"]
-const TORCH := "torch"
+const TORCH := Torch.ITEM
+# Seconds the torch they have begun has burned (0.92, torch.gd): the one in their hand,
+# or the first they will light again. A client is told only how it looks (view).
+var burned := 0.0
+var hurried := {}            # development, solo only (torch.gd hurry). Never saved
+
+# All they have, lit or not.
+func torches() -> int:
+	return int(bag.get(TORCH,0))+int(holding(TORCH)!="")
+
+func torch_stage() -> int:
+	return maxi(Torch.FRESH,Torch.WORDS.find(seen.get("torch",""))) if viewing else Torch.stage(burned)
+
+# What the one in their hand gives (torch.gd), or nothing.
+func torch_gives() -> float:
+	return Torch.gives(burned) if holding(TORCH) else 0.0
+
+# Whether they can do with no more of something that is worn or held. Nobody goes
+# about with two of a garment, but a few torches hang at the belt.
+func has_enough(id: String) -> bool:
+	return torches()>=Torch.AT_BELT if id==TORCH else ITEMS[id].slot!="" and (bag.has(id) or worn.values().has(id))
 var worn := {"Mantle":"","Head":"","Shirt":BASICS.Shirt,"Pants":BASICS.Pants,"Boots":BASICS.Boots,"Left":"","Right":"","Neck":"","Gloves":""}
 # Development, solo only (coast.gd try_clothes): every garment there is can be put on
 # from the character page, whoever has it. It is never saved or sent, and what they
@@ -455,7 +476,7 @@ func used() -> int:
 static func fits(things: Dictionary,id: String,room: int) -> int:
 	var free := maxi(0,room-filled(things))
 	match ITEMS[id].slot:
-		"Hand": return 1
+		"Hand": return maxi(0,Torch.AT_BELT-things.get(id,0))
 		"": return posmod(-things.get(id,0),STACK)+free*STACK
 	return free
 
@@ -480,8 +501,7 @@ func gather(items: Array) -> Dictionary:
 	var taken := {}
 	var left := []
 	for id in items:
-		var second: bool = ITEMS[id].slot!="" and (bag.has(id) or worn.values().has(id))
-		if second or not room_for(id):
+		if has_enough(id) or not room_for(id):
 			left.append(id)
 			continue
 		add(id)
@@ -744,7 +764,7 @@ func trade(who: String,id: String,count:=1,dearer:=0) -> bool:
 	var price: int = STOCK.get(who,{}).get(id,-1)
 	if price>=0:
 		price += dearer
-	if price<0 or glints<price or bag.has(id) and ITEMS[id].slot or worn.values().has(id) or not room_for(id):
+	if price<0 or glints<price or has_enough(id) or not room_for(id):
 		return false
 	glints -= price
 	add(id)
@@ -1229,6 +1249,13 @@ func record() -> Dictionary:
 		data["earth"] = earth
 	if crafts:
 		data["crafts"] = crafts
+	if hurried:
+		# As if it had never been (torch.gd hurry).
+		data.bag = bag.duplicate()
+		if hurried.spent>0:
+			data.bag[TORCH] = data.bag.get(TORCH,0)+hurried.spent
+	if hurried.burned if hurried else burned:
+		data["burned"] = hurried.burned if hurried else burned
 	if walks.tiles:
 		data["walks"] = walks.text()
 	if walks.found:
@@ -1293,7 +1320,7 @@ func view() -> Dictionary:
 	var out := {"body":body,"geared":geared,"guise":shown_guise(),"blade":blade,"arms":arms,"hood":hood,"profession":profession,"stone":stone,"worn":worn,"bag":bag,
 		"pack":pack,"chest":chest,"charts":charts,"glints":glints,"visits":visits,"focus":focus,"exhausted":exhausted,"paid":paid,
 		"errands":{"held":errands.held.keys(),"helped":errands.helped.keys()},"coal":Coal.title(self),"dark":dark,
-		"learned":practice>0,"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
+		"learned":practice>0,"torch":Torch.WORDS[torch_stage()],"known":known(),"wage":wage_due(),"rows":ledger_rows(),"stats":stats,
 		"ways":fight.motion.passes.keys() if fight else []}
 	if Moonlight.owns(self):
 		out["light"] = [moon.on,moon.cold>0]
@@ -1398,6 +1425,10 @@ func restore_record(data):
 		worn.merge({"Neck":""})      # nor, before 0.75, anything at the neck
 	if data.get("version",1)<30:
 		worn.merge({"Gloves":""})    # or gloves
+	# Before 0.92 a torch never burned down. Theirs is a fresh one, and they get two more.
+	if data.get("version",1)<31:
+		bag[TORCH] = bag.get(TORCH,0)+2
+	burned = Torch.read(data.get("burned",0.0))
 	put_by_barred()
 	for id in bag:
 		bag[id] = int(bag[id])

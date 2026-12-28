@@ -24,7 +24,7 @@ const ROW := WIDE-2*LEFT
 const TOP := 202.0        # where the first group starts
 const MOST := 612.0       # tallest it gets, clear of the dock below
 const LEAST := 252.0
-const ON_STALL := 5       # goods shown at once
+const ON_STALL := 4       # goods shown at once
 var speaker := ""
 var review := ""
 var message := ""
@@ -474,6 +474,9 @@ func ware(r: Dictionary,rect: Rect2):
 		refused = "Yours" if r.key in book.visits else ""
 	elif not thing.slot:
 		note = "%s %d carried." % [thing.note,book.bag.get(r.key,0)]
+	elif r.key==book.TORCH:
+		note = "%s You have %d." % [thing.note,book.torches()]
+		refused = "Belt full" if book.has_enough(r.key) else ""
 	elif book.worn.values().has(r.key) or book.bag.has(r.key):
 		refused = "Owned"
 	elif thing.slot=="Mantle" and "pattern" not in book.visits:

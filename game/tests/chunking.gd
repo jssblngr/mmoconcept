@@ -40,8 +40,8 @@ func lazy_boot():
 	check(map.tile_keys.size()==951,"951 authored tiles, 17 of them underground, indexed (%d)" % map.tile_keys.size())
 	check(map.tiles.is_empty(),"zero tile bodies loaded before first query (%d)" % map.tiles.size())
 	check(map.digest.length()==64 and Protocol.map_digest()==map.digest,"digest matches index")
-	check(Protocol.PROTOCOL==82,"protocol 82")
-	check(Protocol.version()=="0.91.0","version 0.91.0")
+	check(Protocol.PROTOCOL==83,"protocol 83")
+	check(Protocol.version()=="0.92.0","version 0.92.0")
 
 func server_chunk_lifecycle():
 	Map.reread()
@@ -165,7 +165,7 @@ func migration_v10_to_v11():
 	check(again.join("Maren",3)=="","v10 Tallowquay save opens cleanly")
 	var m = again.people.Maren
 	check(m.fight.motion.point.distance_to(Map.shared().start_point())<1.5,"v10 traveller relocates to Pebblewick font (%s)" % m.fight.motion.point)
-	check(m.book.glints==24 and m.book.debt==7 and m.book.unlearned==1 and absf(m.book.seasoned-preload("res://training.gd").measure(4.5))<.01 and m.book.bag.get("silk",0)==1 and m.book.bag.get("torch",0)==1,"all v10 traveller state preserved")
+	check(m.book.glints==24 and m.book.debt==7 and m.book.unlearned==1 and absf(m.book.seasoned-preload("res://training.gd").measure(4.5))<.01 and m.book.bag.get("silk",0)==1 and m.book.bag.get("torch",0)==3,"all v10 traveller state preserved")
 	# Solo wardrobe migration check
 	var fight := Encounter.new(Motion.new())
 	var solo := Wardrobe.new()

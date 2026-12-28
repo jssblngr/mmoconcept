@@ -463,6 +463,7 @@ func kept():
 	# Somebody saved by 0.83.
 	d.erase("crafts")
 	d.version = 26
+	preload("res://tests/places.gd").before_burning(d)
 	d.worn.erase("Gloves")        # which nobody had a place for before 30
 	d.visits = [Fishing.ROD]
 	FileAccess.open(path,FileAccess.WRITE).store_string(JSON.stringify(d))

@@ -33,6 +33,7 @@ run teachers 145
 run tibb 60
 run workshop 100
 run worn 60
+run torches 30
 
 together born 58
 together chest 18
@@ -51,6 +52,7 @@ together shared 102
 together shun 78
 together snow 33
 together tibb 24
+together torches 30
 together wisp 29
 
 meant walls 1 is given a broken script, to see that it is noticed

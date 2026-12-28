@@ -500,10 +500,10 @@ A push alone stops nobody: at a run anyone crosses anywhere. Three things togeth
 **Prototype tuning or engineering choices,** open to change.
 
 - **The phase is worked out from the server's clock, not saved.** It can't be lost, set back or differ between players. It is sent with every snapshot, and conversations and future systems can ask for it.
-- **Everyone has a torch and it never burns out.** Darkness is a reason to choose a hand, not to manage supplies.
+- **Everyone has a torch.** Until 28 December 2026 it never burned out: "Darkness is a reason to choose a hand, not to manage supplies." The creator has decided otherwise since: [it lasts about a night](#28-december--torches-burn-out).
 - **A hand costs something.** The left stows a Healer's moonstone, which ends any healing under way. The right puts the sword away, in looks only: striking is unchanged.
 - **Without a torch you still see a few steps** round your own feet, so a dark night slows you but never strands you.
-- **A torch doesn't draw creatures** or change what they notice.
+- **A torch doesn't draw creatures** or change what they notice. *(Some it does, since 0.89.)*
 - **The cave's name, the Wickless, is a placeholder.**
 
 **Questions for the creator.**
@@ -1692,3 +1692,31 @@ They are gone from today's files. The Git history still has them.
 **Chosen in the plan, not yet by the creator.** They are marked *mine* there: a place for gloves, armour in place of shirt and trousers, the sun tabard in place of a cloak, and what armour does.
 
 **Decided the same day.** "All four finds, and yes to the refitting": Hanna's wraps, the Bishop's pin, Nell's coat and the Knuckle gloves go ahead, and the plate the Requited give away has to be refitted by a Master smith. How each find is come by is still to be said.
+
+## 28 December · Torches burn out
+
+*Version 0.92.0, on `main` since that day. This replaces the line of [0.46](#046--dark-nights-the-moon-and-a-cave) that a torch never burns out.*
+
+**Creator direction.** "torches can last about one night. I think that's fair :)" And: "Yup lets build torches that burn out. Needs some indication that it's getting low. Maybe light gets dimmer/smaller the closer it gets to being burned out."
+
+**Prototype tuning,** all of it in [torch.gd](../game/torch.gd), open to change.
+
+| | |
+| --- | --- |
+| It burns for | 36 minutes of being lit. The dark of a night is about 34 |
+| Full light for | 20 of them |
+| Then it sinks, slowly | to a little over two fifths of its reach, and redder |
+| It gutters for | the last 2 minutes, down to a quarter |
+| New travellers have | 3 |
+| A belt holds | 6, the lit one too |
+| Nib asks | 1 glint |
+
+- **It burns only while it is in your hand,** and not while you are away.
+- **You are told in words how far it has burned,** never by a number or a bar.
+- **One begun torch at a time.** Whichever you light, it is the begun one first. So nobody has to sort half-burned torches.
+- **F lights the next from the last once it gutters.** From when it has burned low the satchel offers it as well, for whoever wants good light at once. What was left of the old one is gone.
+- **After dark somebody in every settlement gives one** to whoever has none at all: Orris, Mab, Tolliver, Brin, Aldous, Tam, Brannoch, Nettie and Wick. Only by speaking to them, and only one.
+- **Rain, campfires, wall torches, embers, lamps and the Moon's light** are as they were.
+- **Whoever was here before** has a fresh one, and got two more.
+
+**Not in the game:** making a torch. The catalogue plans two from half a firewood and a resin, and neither of those can be gathered yet.
