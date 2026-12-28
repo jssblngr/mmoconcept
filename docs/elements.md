@@ -119,6 +119,7 @@ A Mauler takes about 22% more from a gloam hound and 17% less from a mossback. *
 - **No numbers, no arrows over heads, no word such as "weak".** You hear it and see it: a hiss, a crack, steam, a duller thud. One line in the log, the first time only.
 - **A scholar's looking tells it.** That skill was accepted on 28 December, to show a creature's "strength, and weaknesses". Until now there was hardly anything for it to say. *"It doesn't like the warm."*
 - **The ring grows on the ledger's chart.** An element appears there when you've met it, an arrow when you've seen it work. It's how the class icons get there today.
+- **People say what they've seen outdoors,** and never that there's a chart. One line for each arrow is written, on [the lore page](lore.md) under "What people say about stone, fire and rain". Tam: "Stand behind the wall. The wind hasn't learned to go round yet."
 
 ## What I would challenge
 
@@ -131,7 +132,9 @@ A Mauler takes about 22% more from a gloam hound and 17% less from a mossback. *
 
 ## The first build
 
-**Small.** The game has one place already where a blow near a light gets stronger, for the thing in the Blackspruce (`softened` in `shun.gd`, used by `blow` in `encounter.gd`). It would look at a creature's element as well.
+**Small.** The game has one place already where a blow near a light gets stronger, for the thing in the Blackspruce (`softened` in `shun.gd`, used by `blow` in `encounter.gd`). The same kind of rule would stand beside it for creatures with an element. `shun.gd` itself stays as it is, since what lives there lies off the chart.
+
+**When:** on `main` after 0.93.0, where a torch that burns down gives less light, and after 0.94.0, the deep forest. A torch then lends as much Flame as it still gives. *Agreed with the lore session, 28 December.*
 
 1. **Two colours, one light.** The white ones are Frost and the green ones Root. Ember and torch lend Flame. One word for each creature in `creatures.json`, and a sound.
 2. **Play it for some evenings.** The question isn't whether the numbers are right. It's whether anybody says "hold on, do that again".
