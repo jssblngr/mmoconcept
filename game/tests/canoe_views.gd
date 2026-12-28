@@ -99,3 +99,4 @@ func keep(path: String):
 	await process_frame
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(path)
+	RenderingServer.render_loop_enabled = false
