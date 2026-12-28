@@ -54,7 +54,7 @@ func ahead() -> Vector2:
 	return Vector2.from_angle(heading)
 
 func right() -> Vector2:
-	return ahead().orthogonal()*-1.0
+	return ahead().orthogonal()
 
 # want points where to go, as a heading on foot does (motion.gd steer), 0 to 1 long.
 func step(motion: Motion,want: Vector2,active: bool,dt: float):

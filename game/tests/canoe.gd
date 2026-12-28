@@ -495,10 +495,11 @@ func down_there():
 	# Where one may land, by the land as it is.
 	var Trip = scene.canoe.get_script()
 	var bare := Vector2(5005.7,5464.8)
-	check(Trip.refuses(motion,bare,Vector2(-1,0))=="","open bank is a landing")
+	var about := func(): return Trip.trunks_about(motion,bare,6.0)
+	check(Trip.refuses(motion,bare,Vector2(-1,0),about.call())=="","open bank is a landing")
 	for k in 3:
 		motion.index_circle(Vector3(bare.x-1.5-k*.8,bare.y+k-1,.5),motion.props)
-	check(Trip.refuses(motion,bare,Vector2(-1,0))==Trip.WOOD,"close trunks are none")
+	check(Trip.refuses(motion,bare,Vector2(-1,0),about.call())==Trip.WOOD,"close trunks are none")
 	for k in 3:
 		motion._unindex_circle(Vector3(bare.x-1.5-k*.8,bare.y+k-1,.5),motion.props)
 	scene.arrive(Vector2(5236,5722))

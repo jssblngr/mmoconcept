@@ -198,6 +198,7 @@ func prompt() -> String:
 # Whether E was for the canoe.
 func press() -> bool:
 	if afloat:
+		_spot_at = -9.0          # as it is now, not as it was a moment ago
 		var shore := ashore_from_here()
 		if shore.is_finite():
 			leave(true,shore)
@@ -218,7 +219,8 @@ var _spot_from := Vector3.INF
 var _spot_at := -9.0
 func ashore_from_here() -> Vector2:
 	var here := Vector3(glide.at.x,glide.at.y,glide.heading)
-	if _spot_from.distance_to(here)>.15 or _time-_spot_at>.5:
+	var since := _time-_spot_at
+	if since<0 or since>.6 or _spot_from.distance_to(here)>2.0 or since>.15 and _spot_from.distance_to(here)>.15:
 		_spot_from = here
 		_spot_at = _time
 		_spot = look_for_a_landing()
@@ -229,40 +231,56 @@ func look_for_a_landing() -> Vector2:
 	_refused = FAR
 	if Ground.from_shore(glide.at.x,glide.at.y)>14.0:
 		return Vector2.INF
-	for ring in range(3,int(STEP/.25)+1):
+	var trunks := trunks_about(motion,glide.at,2.0+STEP+AROUND)
+	for ring in range(2,int(STEP/.4)+1):
 		var best := Vector2.INF
-		for rib: float in [1.95,1.0,0.0,-1.0,-1.95]:
-			for i in 20:
-				var p: Vector2 = glide.at+glide.ahead()*rib+Vector2.from_angle(i*TAU/20)*ring*.25
-				if not motion.map.covers(p) or motion.map.kind_at(p) in [Ground.WATER,Ground.DECK]:
+		for rib: float in [1.95,0.0,-1.95]:
+			for i in 14:
+				var p: Vector2 = glide.at+glide.ahead()*rib+Vector2.from_angle(i*TAU/14)*ring*.4
+				if not motion.map.covers(p):
 					continue
-				if motion.map.kind_at(p)==Ground.CLIFF:
+				var kind: int = motion.map.kind_at(p)
+				if kind==Ground.WATER or kind==Ground.DECK:
+					continue
+				if kind==Ground.CLIFF:
 					_refused = HIGH
-				elif motion.clear_spot(p,0) and away(p)>=STANDS:
-					var why := refuses(motion,p,p-glide.at)
+				elif away(p)>=STANDS and (not best.is_finite() or p.distance_squared_to(glide.at)<best.distance_squared_to(glide.at)):
+					var why := refuses(motion,p,p-glide.at,trunks)
 					if why:
 						_refused = why
-					elif not best.is_finite() or p.distance_squared_to(glide.at)<best.distance_squared_to(glide.at):
+					elif motion.clear_spot(p,0):
 						best = p
 		if best.is_finite():
 			_refused = ""
 			return best
 	return Vector2.INF
 
+static func trunks_about(motion: Motion,p: Vector2,reach: float) -> Array:
+	var found := {}
+	var lo := motion.cell_at(p-Vector2.ONE*reach)
+	var hi := motion.cell_at(p+Vector2.ONE*reach)
+	for x in range(lo.x,hi.x+1):
+		for y in range(lo.y,hi.y+1):
+			for o: Vector3 in motion.props.get(Vector2i(x,y),[]):
+				if p.distance_to(Vector2(o.x,o.y))<reach:
+					found[o] = true
+	return found.keys()
+
 # Why nobody lands at p, coming from the water that way, or nothing. It goes by the
 # land as it is: a bank that stands high, or trunks too close to get through.
-static func refuses(motion: Motion,p: Vector2,inland: Vector2) -> String:
+static func refuses(motion: Motion,p: Vector2,inland: Vector2,trunks:=[]) -> String:
+	var close := 0
+	for o: Vector3 in trunks:
+		if p.distance_to(Vector2(o.x,o.y))<AROUND+o.z*.5:
+			close += 1
+			if close>=THICK:
+				return WOOD
 	var way := inland.normalized()
-	for far: float in [0.0,1.0,2.0,3.0]:
-		if motion.map.kind_at(p+way*far)!=Ground.WATER and motion.map.height(p+way*far)>RISES:
+	for far: float in [0.0,1.5,3.0]:
+		var q := p+way*far
+		if motion.map.kind_at(q)==Ground.CLIFF or motion.map.kind_at(q)!=Ground.WATER and motion.map.height(q)>RISES:
 			return HIGH
-	var trunks := {}
-	for x: float in [-1.0,1.0]:
-		for y: float in [-1.0,1.0]:
-			for o: Vector3 in motion.props.get(motion.cell_at(p+Vector2(x,y)*AROUND),[]):
-				if p.distance_to(Vector2(o.x,o.y))<AROUND+o.z*.5:
-					trunks[o] = true
-	return WOOD if trunks.size()>=THICK else ""
+	return ""
 
 func get_in():
 	coast.talk.hide()

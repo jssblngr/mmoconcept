@@ -3504,3 +3504,13 @@ Version 0.95.0, protocol 86, archive 32, tile check `26aca9ccfc54` as in 0.94. [
 - **Expectations changed on purpose.** What waits for a place on the bar now has two more in it.
 - **Not tried on a Mac.** Nobody has felt it in a fight yet, and it has no sound of its own.
 - **Not measured:** groups of more than three, Travellers in a company, and what lives in the Blackspruce beyond a blow by itself.
+
+## Down the river
+
+**Solo, on `main` since 28 December.** `tests/canoe.gd` as [before](#a-canoe-to-try), with 405 checks now: the river, both bridges and their trunks, the end of the ride, landings, ducking, and that nobody walks through the canoe.
+
+- **The glide is what it was.** 14 outings on still water, 42,000 steps, compared before and after: the same to the sixth decimal.
+- **Bots, from the lake to the end:** paddled down the middle about 9½ minutes, drifting about 20. Along the banks, blind, asleep on and off, against the current and pressed at the bridge: never off the water, 7.9 m/s at most, and free again from every bank and trunk. The river lets go at about (4502, 1915), beside open bank.
+- **Linux, Godot 4.7.2, with the ride and the fixes: 0 failures** in route, combat, traveler, replay, hunt, `life.sh`, `shared.sh`, landmarks, content, tone, water, weather, walks, smooth, stride, steady, display, voyage, archery, daze, moonlight, wisp, leaks, poses, fishing, clothes, lagoon, satchel and torches. After that only `trip.gd`, one word in `glide.gd` and one number in the water shader changed, and the canoe's own test was run again.
+- **Not run:** accounts, sharing, select and `online.sh`.
+- **Not tried on a Mac,** and nobody has heard the river yet.
