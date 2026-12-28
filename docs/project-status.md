@@ -6,7 +6,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** On what a healer has to do before anybody teaches them to borrow: "the healer's quest sounds too difficult." Of a shorter one: "I like it, but since it's shorter and easier, we should make healers repeat it 3 times with similarly short destinations, as long as it's clear where the healer needs to bring it."
 
-**Ready for `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.96.0`, protocol 87, archive 33, the land as in 0.94. **Once 0.96 has saved a traveller, older versions can’t open them.**
+**On `main` since 28 December.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.96.0`, protocol 87, archive 33, the land as in 0.94. **Once 0.96 has saved a traveller, older versions can’t open them.**
 
 - **Healers can earn it and learn it now,** from 500 ranks on. For Fighters it stays shut until theirs is built, and nobody says a word to them.
 - **It is three short walks,** two to three and a half minutes each at a run, in any order and over as many nights as somebody likes. None of it can fail, and nothing that is done is lost.
