@@ -173,6 +173,8 @@ func pose(travel: Vector2, dt: float, state, steer_body:=true):
 		show_giving(state,dt)
 	if moon:
 		moon.advance(self,dt)
+	if loan:
+		loan.advance(self,dt)
 	var elapsed: float = state.interval-state.cooldown
 	var beat := Moves.clip(weapon,elapsed)
 	# Corrections and collision slides move the feet but must never steer
@@ -1357,6 +1359,11 @@ func overlay():
 	var over := [light,light]          # what they wear, and the face
 	if light:
 		light.set_shader_parameter("moonlit",float(moon!=null and moon.visible))
+	if loan and loan.visible:
+		loan.skin.set_shader_parameter("shared",float(light!=null))
+		loan.skin.next_pass = light
+		light = loan.skin
+		over = [light,light]
 	if moon and moon.visible:
 		over = [moon.skin,moon.mask]
 		for look in over:
@@ -1376,6 +1383,16 @@ func overlay():
 		if pale>.004:
 			_blanch.next_pass = over[1]
 			face.material_overlay = _blanch
+
+# What they have borrowed (loan.gd shown), or "".
+var loan                     # borrowed.gd
+func borrow(what: String):
+	if not loan and what=="":
+		return
+	if not loan:
+		loan = preload("res://borrowed.gd").new()
+		add_child(loan)
+	loan.tell(what)
 
 # The Moon's light on them, as moonlight.gd shown() has it: how far up them it
 # stands and how far it reaches, or nothing.

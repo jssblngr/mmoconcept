@@ -6,6 +6,7 @@ const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Loan = preload("res://loan.gd")
 const Named = preload("res://named.gd")
 const Weapons = preload("res://weapons.gd")
 const Torch = preload("res://torch.gd")
@@ -290,6 +291,15 @@ var dark := false
 # until they can call it up themselves, and then only whether it is on and whether
 # they are cold.
 var moon := Moonlight.blank()
+# What they have borrowed, and what they owe for it (loan.gd). view() tells a client
+# which it has now and which it owes, and no seconds.
+var loan := Loan.blank()
+
+func borrowed() -> String:
+	return seen.get("loan",[""])[0] if viewing else Loan.shown(self)
+
+func owing(id: String) -> bool:
+	return id in seen.get("loan",["",[]])[1] if viewing else Loan.owes(self,id)
 
 func own_light() -> bool:
 	return seen.has("light") if viewing else Moonlight.owns(self)
@@ -810,12 +820,14 @@ func apply_training():
 		p.quick = stats.get("quick",p.quick)
 		p.ember = stats.get("ember",1.0)
 		p.cold = seen.get("light",[false,false])[1]
+		p.low = Loan.ALL.kindle.slower if owing(Loan.KINDLE) else 1.0
 		fight.motion.passes = {}
 		for way in seen.get("ways",[]):
 			fight.motion.passes[way] = true
 		return
 	Training.apply(fight.player,profession,lessons,birth())
 	fight.player.cold = moon.cold>0
+	Loan.settle(self)
 	Weapons.apply(fight.player,wielded(),1.0 if lent and practised else clampf(Weapons.fit(wielded(),lessons,birth()),0,1),"weighted_hilt" in visits)
 	if fight.player.heavy:
 		fight.player.swing_cost *= Named.heavy_balance(worn)
@@ -1194,8 +1206,10 @@ func bind(encounter):
 	fight.judge = kill_line
 	apply_training()
 
+var before := {}             # development, solo only (loan.gd try_on): as they were. Never saved
+
 func save() -> bool:
-	return file=="" or archive.write(file,as_they_stand())
+	return not before.is_empty() or file=="" or archive.write(file,as_they_stand())
 
 # All that is kept of them, as of this moment.
 func as_they_stand() -> Dictionary:
@@ -1258,6 +1272,8 @@ func record() -> Dictionary:
 		data["dark"] = true
 	if not Moonlight.bare(moon):
 		data["moon"] = Moonlight.kept(moon)
+	if Loan.kept(self)>0:
+		data["sun"] = Loan.kept(self)
 	if not Earth.bare(earth):
 		data["earth"] = earth
 	if crafts:
@@ -1337,6 +1353,9 @@ func view() -> Dictionary:
 		"ways":fight.motion.passes.keys() if fight else []}
 	if Moonlight.owns(self):
 		out["light"] = [moon.on,moon.cold>0]
+	var owed := Loan.ALL.keys().filter(func(id): return Loan.owes(self,id))
+	if loan.on or owed:
+		out["loan"] = [loan.on,owed]
 	return out
 
 # Online clients only. Never used by the server or solo play.
@@ -1489,6 +1508,7 @@ func restore_record(data):
 	var out = data.get("dark",false)
 	dark = has_ember() and out is bool and out
 	moon = Moonlight.read(data.get("moon"))
+	loan = Loan.read(data.get("sun"))
 	var warmth = data.get("coal")
 	coal = clampi(int(warmth),Coal.NONE,Coal.enough()) if profession!="Healer" and not has_ember() and (warmth is float or warmth is int) else Coal.NONE
 	if data.get("version",1)<6:

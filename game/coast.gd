@@ -60,6 +60,7 @@ const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Loan = preload("res://loan.gd")
 const Dragged = preload("res://dragged.gd")
 const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
@@ -555,6 +556,18 @@ func toggle_light():
 		fight.log_event(word)
 	persist()
 
+# Something from the next door along (loan.gd), once they have learned how to ask.
+func borrow(id: String):
+	if fight.player.health<=0:
+		return
+	if net:
+		net.send("borrow",id)
+		return
+	var word := Loan.begin(book,id)
+	if word:
+		fight.log_event(word)
+	persist()
+
 # F lights the torch or puts it out; with Shift it goes to the other hand. The
 # server decides online, as it does for clothes.
 func toggle_torch(other: bool):
@@ -932,7 +945,12 @@ func _unhandled_input(event):
 				else:
 					play_as(next)
 					try_birth(next)
-			KEY_B: fight.log_event(bearing())
+			KEY_B:
+				# With Shift, development, solo only: borrowing, for a try.
+				if not event.shift_pressed:
+					fight.log_event(bearing())
+				elif not net and not event.is_command_or_control_pressed():
+					try_loan()
 			KEY_F10:
 				if event.shift_pressed:
 					hurt_helper()
@@ -1277,6 +1295,8 @@ func _physics_process(dt: float):
 	making.settle(steps)
 	if book.moon.on and Moonlight.burn(book,dt):
 		persist()
+	if book.loan.on and Loan.run(book,dt):
+		persist()
 	fight.roster.hour = clock.hour
 	fight.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),fight.roster.clock,[[motion.point,fight.player.facing,book.torch_gives(),fight.care.equipped(book),motion.rain(),preload("res://shun.gd").blue(Moonlight.shown(book))]] if fight.player.health>0 and motion.storey==0 else [])
 	if fight.player.health>0:
@@ -1382,6 +1402,8 @@ func weathered():
 		weather.new_stars.tidy(weather.day)
 		if weather.new_stars.changed:
 			weather.new_stars.changed = not Vault.write_json("user://"+weather.new_stars.FILE,weather.new_stars.record())
+	if Loan.pay(book,World.WEATHER_TICKS*World.DT):
+		persist()
 	if fight.player.health>0 and book.holding(book.TORCH) and weather.douses(motion.rain(),World.WEATHER_TICKS*World.DT,randf()) and book.hold(book.TORCH,""):
 		refresh()
 		fight.log_event(weather.DOUSED)
@@ -1592,6 +1614,25 @@ func lend_light():
 	Moonlight.lent = not Moonlight.lent
 	refresh()
 	fight.log_event("Lent until you quit. Shift+F3 gives it back." if Moonlight.lent else "Given back.")
+
+# Development, solo only: Shift+B makes them a Fighter of forty ranks who can borrow
+# from the Sun, and pressed again whoever they were. Nothing is saved in between.
+func try_loan():
+	if net or voyage or aboard() or fight.player.health<=0 or stage.at_it:
+		return
+	if book.lent or book.trying:
+		fight.log_event("Development · first give back what U or Z lent you")
+		return
+	free_hands()
+	fight.care.release()
+	if book.before:
+		Loan.give_back(book)
+		fight.log_event("Development · you are yourself again, and owe nobody")
+		persist()
+	else:
+		Loan.try_on(book,Loan.KINDLE)
+		fight.log_event("Development · a Fighter who can borrow from the Sun. Nothing is saved until you press Shift+B again")
+	refresh()
 
 # Development, solo only: F10 leaves a helper standing where you are, or
 # moves them there; F10 beside them sends them away. They press whatever
@@ -1828,6 +1869,7 @@ func present(travel: Vector2, dt: float):
 	hero.from_water = tending
 	if canoe:
 		canoe.advance(dt)
+	hero.borrow(book.borrowed())
 	hero.pose(Vector2.ZERO if drift and drift.out() or aboard() else travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	if furrow_view:

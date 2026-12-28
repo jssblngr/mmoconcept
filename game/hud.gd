@@ -5,6 +5,7 @@ var raises := true           # and whether it could lift anybody
 var lender := false          # can call up a light of their own, which takes Spirit (moonlight.gd)
 const SPIRIT := Color("55c5cb")
 const CHILLED := Color("a3b1bf")
+const BURNED := Color("b8aca0")
 var shared := false
 var adrift := false          # a small light, far from the body the words are about
 var fight
@@ -84,7 +85,7 @@ func _draw():
 		var bar := Rect2(108,29,147*fight.player.health/fight.player.vitality,11)
 		draw_rect(bar,Color(1,.93,.86,.85*beat))
 		draw_rect(Rect2(104,25,155,19),Color(1,.32,.22,.9*beat),false,2.0)
-	gauge(54,"Balance",fight.player.balance,fight.player.capacity,Color("dfa343"))
+	gauge(54,"Balance",fight.player.balance,fight.player.capacity,BURNED if fight.player.low<1 else Color("dfa343"))
 	var next: float = fight.player.shot_cost if fight.archery and fight.archery.bow else fight.player.swing_cost
 	draw_rect(Rect2(108+147*next/fight.player.capacity,61,2,15),PAPER)
 	if healer or lender:

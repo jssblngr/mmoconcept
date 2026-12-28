@@ -82,6 +82,7 @@ leave roles pictures to look at, and they need a screen
 leave arms measures, and passes or fails nothing
 leave battle measures, and passes or fails nothing: tools/battle.sh
 leave battlefield a battle to stand in: Battle Kettlewick.command
+leave borrowing measures, and passes or fails nothing
 leave climb measures, and passes or fails nothing
 leave cost measures, and passes or fails nothing
 leave daze_start measures, and passes or fails nothing

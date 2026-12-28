@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -202,6 +202,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"earth": return build_earth(c,source,raw("residents",sources))
 		"named": return build_named(c,source,raw("residents",sources),raw("items",sources),raw("creatures",sources))
 		"moonlight": return build_moonlight(c,source,raw("residents",sources),raw("names",sources))
+		"loans": return build_loans(c,source)
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -988,6 +989,24 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 	out.keeper["calls"] = {}
 	for key in CALLS:
 		out.keeper.calls[key] = c.lines(calls,key,"keeper calls",SPOKEN,places)
+	return out
+
+# Borrowing from the Sun and the Moon, and paying it back (loan.gd). Spoilers.
+const LOANS := {"kindle":["role","more","slower","begins","over","again","paid"]}
+static func build_loans(c: Checker,source: Dictionary) -> Dictionary:
+	c.only(source,["about","lasts","owes","traveller","busy","loans"],"the file")
+	var out := {"lasts":c.number(source,"lasts","the file",1,120),"owes":c.number(source,"owes","the file",1,600),
+		"traveller":c.number(source,"traveller","the file",0,1),"busy":c.text(source,"busy","the file"),"loans":{}}
+	var loans: Dictionary = c.group(source,"loans","the file")
+	c.only(loans,LOANS.keys(),"loans")
+	for id in LOANS:
+		var one: Dictionary = c.group(loans,id,"loans")
+		c.only(one,LOANS[id],id)
+		out.loans[id] = {}
+		for key in LOANS[id]:
+			out.loans[id][key] = c.number(one,key,id,0,3) if key=="more" else c.number(one,key,id,.05,1) if key=="slower" else c.text(one,key,id)
+		if out.loans[id].role not in ["Fighter","Healer"]:
+			c.say('%s: "role" should be Fighter or Healer.' % id)
 	return out
 
 # The pool on the hill and the light that comes off it (moonlight.gd). Spoilers.
