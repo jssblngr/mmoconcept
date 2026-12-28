@@ -300,7 +300,8 @@
 				"leash": "It goes no further than this from its home, and drifts back once its follower is further off than that.",
 				"patrol_speed": "How fast it goes about its day.",
 				"elusive": "The best chance anybody has of hitting it with a swing or an arrow, from 0 to 1. Most have far less: it grows with a traveller's hand (teachers.json, landing).",
-				"hums": "Which part of them hum, low, for whoever is near, from 0 to 1."
+				"hums": "Which part of them hum, low, for whoever is near, from 0 to 1.",
+				"drifts": "While nobody follows it, it goes slowly along for so many metres, goes out, and begins again. 0: it keeps to its place."
 			}
 		}
 	},
@@ -1524,6 +1525,7 @@
 			"patrol_speed": 0.7,
 			"elusive": 0.1667,
 			"hums": 0.0,
+			"drifts": 0.0,
 			"variants": {"marsh_wisp": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
 				"blue_wisp": {"weight": 1.0, "tint": "7fa8ff", "scale": 1.1, "xp": 54, "lesson": 8.5, "lead_radius": 10.0},
 				"far_wisp": {"weight": 0.0, "tint": "ffffff", "scale": 1.0, "hums": 0.3},

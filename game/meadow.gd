@@ -399,7 +399,11 @@ func lay(count: int) -> bool:
 					continue
 				# Flowers come in drifts of one or two kinds, hay in swathes.
 				var bloom := drift.get_noise_2d(p.x*1.7+900,p.y*1.7)
-				if roll<.045+maxf(0.0,bloom-.08)*.95:
+				if hushed:
+					# Under the one hole in the roof of needles: short grass, and yellow flowers.
+					plant = FLOWERS[2] if roll<.10 else TURF[1]
+					grown = .85
+				elif roll<.045+maxf(0.0,bloom-.08)*.95:
 					plant = FLOWERS[(int(absf(drift.get_noise_2d(p.x*.35+400,p.y*.35))*17.0)+(1 if tone>.72 else 0))%FLOWERS.size()]
 				elif roll>1.0-maxf(0.0,-broad-.10)*1.1:
 					plant = HAY[0]

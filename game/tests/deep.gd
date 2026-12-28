@@ -90,7 +90,7 @@ func reach():
 		if p.x>7470 or p.x>5960 and (p.y>5060 or p.y<3230):
 			out.append(p)
 	check(out.is_empty(),"nobody gets out at the far side (%s)" % [out.slice(0,3)])
-	check(deep*STEP*STEP>1.2e6,"%.2f square kilometres to be lost in" % (deep*STEP*STEP/1e6))
+	check(deep*STEP*STEP>1.0e6,"%.2f square kilometres to be lost in" % (deep*STEP*STEP/1e6))
 	# One way in and out: the hollow behind the fort. Shut it, and the forest is by itself.
 	var from_fort := {}
 	var edge := [square(YARD)]

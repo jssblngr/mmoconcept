@@ -30,12 +30,13 @@ const Threads = preload("res://world/pieces/threads.gd")
 		set_up()
 
 const WOOD := Color("6d5d49")
+const PLANK := Color("a59580")
 const GREY := Color("77736a")
 const IRON := Color("4b4a48")
-const STEEL := Color("8f9698")
+const STEEL := Color("aab1b3")
 const GOLD := Color("a48a48")
 const EARTH := Color("54402c")
-const STONE := Color("77756c")
+const STONE := Color("605d54")
 const LINEN := Color("a9a48f")
 const WAX := Color("cfc6a6")
 const COATS := [Color("4d3f30"),Color("3f4738"),Color("5a4632"),Color("45403c"),Color("38424a"),Color("5b3a2e")]
@@ -190,12 +191,12 @@ func table() -> Array:
 	f.grain = 1.0
 	Jetty.grained(f,Vector3.RIGHT)
 	for i in 4:
-		f.box(Vector3(0,.76,-.315+i*.21),Vector3(5.4,.055,.20),Jetty.tone(f,WOOD,.25))
+		f.box(Vector3(0,.76,-.315+i*.21),Vector3(5.4,.055,.20),Jetty.tone(f,PLANK,.25))
 	for x in [-2.2,0.0,2.2]:
 		Jetty.grained(f,Vector3.UP)
 		for s in [-1.0,1.0]:
-			f.stick(Vector3(x,0,s*.42),Vector3(x,.73,-s*.18),.045,.045,Jetty.tone(f,WOOD.darkened(.2)),6)
-		f.box(Vector3(x,.70,0),Vector3(.10,.07,.80),Jetty.tone(f,WOOD.darkened(.2)))
+			f.stick(Vector3(x,0,s*.42),Vector3(x,.73,-s*.18),.045,.045,Jetty.tone(f,PLANK.darkened(.2)),6)
+		f.box(Vector3(x,.70,0),Vector3(.10,.07,.80),Jetty.tone(f,PLANK.darkened(.2)))
 	var g := Forge.new(12)
 	# Six on one side and five on the other.
 	for i in 11:
@@ -227,10 +228,10 @@ func bench() -> Array:
 	var f := Forge.new(13+number)
 	f.grain = 1.0
 	Jetty.grained(f,Vector3.RIGHT)
-	f.box(Vector3(0,.44,0),Vector3(5.0,.06,.28),Jetty.tone(f,WOOD,.2))
+	f.box(Vector3(0,.44,0),Vector3(5.0,.06,.28),Jetty.tone(f,PLANK,.2))
 	Jetty.grained(f,Vector3.UP)
 	for x in [-2.0,0.0,2.0]:
-		f.box(Vector3(x,.21,0),Vector3(.07,.42,.24),Jetty.tone(f,WOOD.darkened(.2)))
+		f.box(Vector3(x,.21,0),Vector3(.07,.42,.24),Jetty.tone(f,PLANK.darkened(.2)))
 	return [timber(f)]
 
 func coats() -> Array:
@@ -238,10 +239,10 @@ func coats() -> Array:
 	f.grain = 1.0
 	Jetty.grained(f,Vector3.UP)
 	for x in [-2.75,0.0,2.75]:
-		f.stick(Vector3(x,0,0),Vector3(x,1.95,0),.07,.055,Jetty.tone(f,WOOD),7)
+		f.stick(Vector3(x,0,0),Vector3(x,1.95,0),.07,.055,Jetty.tone(f,PLANK),7)
 	Jetty.grained(f,Vector3.RIGHT)
-	f.stick(Vector3(-2.95,1.80,.02),Vector3(2.95,1.80,.02),.05,.045,Jetty.tone(f,WOOD),7)
-	f.box(Vector3(0,2.02,.10),Vector3(6.1,.035,.62),Jetty.tone(f,GREY,.2),Basis(Vector3.RIGHT,.24))
+	f.stick(Vector3(-2.95,1.80,.02),Vector3(2.95,1.80,.02),.05,.045,Jetty.tone(f,PLANK),7)
+	f.box(Vector3(0,2.02,.10),Vector3(6.1,.035,.62),Jetty.tone(f,PLANK,.2),Basis(Vector3.RIGHT,.24))
 	var g := Forge.new(15)
 	for i in 11:
 		var x := -2.5+i*.5
@@ -312,14 +313,23 @@ func cairn() -> Array:
 	return [plain(g)]
 
 static func stone(g,at: Vector3,s: float,c:=STONE):
-	# A lump of eight corners, no two alike.
+	# A lump, no two alike: three rings of six and what closes them.
 	var tone: Color = c.darkened(g.rng.randf()*.35)
-	var corners := []
-	for k in 8:
-		var v := Vector3(1 if k&1 else -1,.62 if k&2 else -.62,1 if k&4 else -1)*s*.55
-		corners.append(at+v*Vector3(g.rng.randf_range(.65,1.1),g.rng.randf_range(.8,1.1),g.rng.randf_range(.65,1.1)))
-	for q in [[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]]:
-		g.plate(corners[q[0]],corners[q[1]],corners[q[2]],corners[q[3]],(corners[q[0]]+corners[q[2]])*.5-at,tone.darkened(g.rng.randf()*.12))
+	var rings := []
+	var long: float = g.rng.randf_range(.9,1.35)
+	var turn: float = g.rng.randf()*TAU
+	for r in 3:
+		var ring := []
+		for k in 6:
+			var a := k*TAU/6+turn+r*.5
+			var far: float = s*[.42,.56,.34][r]*g.rng.randf_range(.8,1.12)
+			ring.append(at+Vector3(cos(a)*far*long,s*[-.30,-.02,.27][r]*g.rng.randf_range(.85,1.15),sin(a)*far))
+		rings.append(ring)
+	var top := at+Vector3(0,s*.35,0)
+	for k in 6:
+		for r in 2:
+			g.plate(rings[r][k],rings[r][(k+1)%6],rings[r+1][(k+1)%6],rings[r+1][k],rings[r][k]-at,tone.darkened(g.rng.randf()*.14))
+		g.plate(rings[2][k],rings[2][(k+1)%6],top,top,Vector3.UP,tone.lightened(.05))
 
 static func sun(g,at: Vector3,out: Vector3,r: float,c: Color):
 	var side := Vector3.UP.cross(out).normalized()
@@ -377,24 +387,30 @@ func lantern() -> Array:
 func grave() -> Array:
 	# Sunk in the middle, with nothing dug at the edges. North is the head.
 	var g := Forge.new(50+number)
-	const COLS := 9
-	const ROWS := 13
-	var at := func(i: int,j: int) -> Vector3:
-		var u := i/float(COLS-1)*2-1
-		var v := j/float(ROWS-1)*2-1
-		var far := maxf(absf(u),absf(v))
-		var rim := exp(-pow((far-.72)/.17,2))*.17*(1.0+.35*sin(i*2.3+number)+.3*sin(j*1.7))
-		return Vector3(u*.78,.012+rim*(1.0 if far<1.0 else 0.0),v*1.32)
-	for j in ROWS-1:
-		for i in COLS-1:
-			var p: Vector3 = at.call(i,j)
-			var u: float = (i+.5)/(COLS-1)*2-1
-			var v: float = (j+.5)/(ROWS-1)*2-1
-			var far := maxf(absf(u),absf(v))
-			# The middle is the darkest: it has gone down.
-			g.plate(p,at.call(i+1,j),at.call(i+1,j+1),at.call(i,j+1),Vector3.UP,EARTH.darkened(.62 if far<.45 else .38 if far<.62 else .08+g.rng.randf()*.14))
+	const COLS := 16
+	const ROWS := 24
+	var points := []
+	var deep := []
+	for j in ROWS+1:
+		for i in COLS+1:
+			var u := i/float(COLS)*2-1
+			var v := j/float(ROWS)*2-1
+			# No spade cuts so straight an edge that years don't round it.
+			var far := maxf(absf(u),absf(v))+.10*(absf(u)*absf(v))+.045*sin(u*7.0+number*2.0+v*3.0)+.03*sin(v*17.0+number)
+			var rim := exp(-pow((far-.74)/.13,2))*(.13+.035*sin(i*2.3+number)+.03*sin(j*1.7+i))
+			points.append(Vector3(u*.86,.010+rim if far<1.02 else .004,v*1.38))
+			deep.append(far)
+	for j in ROWS:
+		for i in COLS:
+			var k := j*(COLS+1)+i
+			var far: float = (deep[k]+deep[k+COLS+2])*.5
+			if far>1.0:
+				continue
+			# The middle is the darkest: it has gone down. The rim has long been the forest's.
+			var c := EARTH.darkened(lerpf(.80,.20,smoothstep(.40,.72,far))+g.rng.randf()*.16)
+			g.plate(points[k],points[k+1],points[k+COLS+2],points[k+COLS+1],Vector3.UP,c)
 	if pose!="open":
-		blade(g,Vector3(sin(number*1.9)*.05,1.02,-1.42),Vector3(sin(number*2.7)*.06,-1,.05).normalized())
+		blade(g,Vector3(sin(number*1.9)*.05,1.02,-1.46),Vector3(sin(number*2.7)*.06,-1,.05).normalized())
 	return [plain(g)]
 
 func heap() -> Array:
@@ -476,8 +492,8 @@ static func sleeping(u: float,v: float) -> float:
 	out += .092*exp(-pow(u/.13,2))*smoothstep(-.30,-.16,v)*(1.0-smoothstep(.05,.34,v))   # nose
 	out += .028*exp(-pow(u/.20,2)-pow((v+.17)/.08,2))
 	for s in [-1.0,1.0]:
-		out -= .046*exp(-pow((u-s*.33)/.17,2)-pow((v-.12)/.11,2))             # where the eyes lie
-		out += .032*exp(-pow((u-s*.33)/.14,2)-pow((v-.09)/.060,2))             # lids, shut
+		out -= .024*exp(-pow((u-s*.33)/.17,2)-pow((v-.12)/.11,2))             # where the eyes lie
+		out += .036*exp(-pow((u-s*.33)/.15,2)-pow((v-.09)/.075,2))             # lids, shut
 		out += .026*exp(-pow((u-s*.46)/.22,2)-pow((v+.14)/.19,2))               # cheeks
 	out += .032*exp(-pow(u/.24,2)-pow((v+.44)/.055,2))                         # lips
 	out += .030*exp(-pow(u/.21,2)-pow((v+.55)/.055,2))
@@ -491,6 +507,7 @@ func trunk(face: Callable,seed_: int,high: float,torn:=.8) -> Array:
 	const COLS := 84
 	const ROWS := 78
 	var points := []
+	var shades := []
 	for j in ROWS+1:
 		var y := high*j/ROWS
 		for i in COLS:
@@ -499,7 +516,10 @@ func trunk(face: Callable,seed_: int,high: float,torn:=.8) -> Array:
 			var a := PI*.5+PI*(t*.42+.58*t*t*t)
 			var r := .43+.20*exp(-y/.22)*(1+.35*sin(a*5+seed_))-.035*y
 			r += .017*sin(a*19+3.0*sin(y*1.7+seed_)+seed_)+.010*sin(a*37+y*4.0)+.014*sin(y*3.1+a*2)
-			r += face.call(a-PI*.5,y)
+			var under: float = face.call(a-PI*.5,y)
+			r += under
+			# How it stands beside what is round it.
+			shades.append(under-.25*(face.call(a-PI*.5+.14,y)+face.call(a-PI*.5-.14,y)+face.call(a-PI*.5,y+.06)+face.call(a-PI*.5,y-.06)))
 			# Broken off, in splinters.
 			var up := y
 			if j==ROWS:
@@ -511,29 +531,33 @@ func trunk(face: Callable,seed_: int,high: float,torn:=.8) -> Array:
 			var q: Vector3 = points[j*COLS+(i+1)%COLS]
 			var r_: Vector3 = points[(j+1)*COLS+(i+1)%COLS]
 			var s: Vector3 = points[(j+1)*COLS+i]
-			var groove: float = .5+.5*sin((i/float(COLS))*TAU*9+seed_)
-			var c := Color("6f6b62").darkened(.10+.22*groove).lerp(Color("4c4f3a"),.35*exp(-p.y/.5))
-			for t in [p,r_,q,p,s,r_]:
-				st.set_color(c)
+			for t in [[p,i,j],[q,i+1,j],[r_,i+1,j+1],[p,i,j],[r_,i+1,j+1],[s,i,j+1]]:
+				var k: int = t[1]%COLS
+				# Dark where it goes in, so that what lies under the bark can be made out.
+				var shade_: float = shades[t[2]*COLS+k]
+				st.set_color(Color(clampf(.64+shade_*5.0,.26,1.0),0,.5,.30+.55*exp(-t[0].y/.4)-.4*absf(shade_)*8.0))
+				# The grey strip of the woods' own bark (tools/flora), there and back round the trunk.
+				st.set_uv(Vector2(.3145+.058*absf(fposmod(t[1]/float(COLS)*4.0,2.0)-1.0),t[0].y*.55))
 				st.set_smooth_group(0)
-				st.add_vertex(t)
+				st.add_vertex(t[0])
 	# Dark within.
 	for i in COLS:
 		for t in [points[ROWS*COLS+i],points[ROWS*COLS+(i+1)%COLS],Vector3(0,high-1.1,0)]:
-			st.set_color(Color("1d1813"))
+			st.set_color(Color(.10,0,.5,0))
+			st.set_uv(Vector2(.34,t.y))
 			st.set_smooth_group(-1)
 			st.add_vertex(t)
 	st.index()
 	st.generate_normals()
-	return [st.commit(),matt()]
+	return [st.commit(),load("res://art/flora/trees.tres")]
 
 func sleeper() -> Array:
 	var tilt: float = [0.0,.20,-.26,.12][number%4]
 	var high: float = [1.42,1.18,1.55,1.30][number%4]
 	return [trunk(func(a: float,y: float) -> float:
-		var u := a*.43/.21
-		var v := (y-high)/.235
-		return sleeping(u*cos(tilt)+v*sin(tilt),v*cos(tilt)-u*sin(tilt)) if absf(u)<1.6 and absf(v)<1.7 else 0.0,number*3+1,[2.9,2.4,3.3,2.7][number%4])]
+		var u := a*.43/.25
+		var v := (y-high)/.285
+		return 1.25*sleeping(u*cos(tilt)+v*sin(tilt),v*cos(tilt)-u*sin(tilt)) if absf(u)<1.6 and absf(v)<1.7 else 0.0,number*3+1,[2.9,2.4,3.3,2.7][number%4])]
 
 func swallowed() -> Array:
 	# A bit of a breastplate that the wood has closed over.
@@ -545,7 +569,7 @@ func swallowed() -> Array:
 				var a := k*TAU/16
 				var far: float = [0.0,.09,.165,.22][r]
 				return at+Vector3(cos(a)*far*.85,sin(a)*far,.075*(1.0-pow(far/.23,2))-.03)
-			g.plate(spot.call(i,ring),spot.call(i+1,ring),spot.call(i+1,ring+1),spot.call(i,ring+1),Vector3.BACK,g.shade(STEEL.darkened(.12),.12))
+			g.plate(spot.call(i,ring),spot.call(i+1,ring),spot.call(i+1,ring+1),spot.call(i,ring+1),Vector3.BACK,g.shade(STEEL.darkened(.55),.2))
 	sun(g,at+Vector3(0,0,.052),Vector3.BACK,.085,GOLD)
 	return [trunk(func(a: float,y: float) -> float:
 		# Lips of bark all round it.
@@ -583,11 +607,11 @@ func sledge() -> Array:
 	f.grain = 1.0
 	Jetty.grained(f,Vector3.FORWARD)
 	for s in [-1.0,1.0]:
-		f.box(Vector3(s*.36,.09,0),Vector3(.07,.13,1.9),Jetty.tone(f,WOOD))
-		f.stick(Vector3(s*.36,.10,-.92),Vector3(s*.36,.42,-1.18),.045,.03,Jetty.tone(f,WOOD),6)
+		f.box(Vector3(s*.36,.09,0),Vector3(.07,.13,1.9),Jetty.tone(f,PLANK))
+		f.stick(Vector3(s*.36,.10,-.92),Vector3(s*.36,.42,-1.18),.045,.03,Jetty.tone(f,PLANK),6)
 	Jetty.grained(f,Vector3.RIGHT)
 	for i in 6:
-		f.box(Vector3(0,.18,-.75+i*.30),Vector3(.86,.035,.20),Jetty.tone(f,WOOD,.3))
+		f.box(Vector3(0,.18,-.75+i*.30),Vector3(.86,.035,.20),Jetty.tone(f,PLANK,.3))
 	return [timber(f)]
 
 func roll() -> Array:
@@ -620,7 +644,7 @@ func post() -> Array:
 	var f := Forge.new(100)
 	f.grain = 1.0
 	Jetty.grained(f,Vector3.UP)
-	f.stick(Vector3(0,-.2,0),Vector3(.03,2.05,0),.07,.055,Jetty.tone(f,GREY),7)
+	f.stick(Vector3(0,-.2,0),Vector3(.03,2.05,0),.07,.055,Jetty.tone(f,PLANK),7)
 	return [timber(f)]
 
 func stump() -> Array:
@@ -632,4 +656,4 @@ func stump() -> Array:
 		var b := (i+1)*TAU/14
 		var y := size-.06
 		g.plate(Vector3(0,y+.03,0),Vector3(cos(a)*.40,y-.02*sin(a*2),sin(a)*.40),Vector3(cos(b)*.40,y-.02*sin(b*2),sin(b)*.40),Vector3(0,y+.03,0),Vector3.UP,Color("8d7a58").darkened(.06*(i%3)+.10))
-	return [[st,matt()],plain(g)]
+	return [[st,load("res://art/flora/trees.tres")],plain(g)]
