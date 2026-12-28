@@ -1757,5 +1757,5 @@ They are gone from today's files. The Git history still has them.
 - **Against what lives in the Blackspruce** a Fighter's gift adds nothing near an ember. The creator chose how strong they are.
 - **Ena's lesson Kindling is shown as Open Hand,** because the gift is called Kindle. Its id stays.
 
-**Not decided:** whether it is too strong when it's kept for the right moment. In the measured fights it was worth more than a third of them.
+**Not decided:** whether it is too strong when it's kept for the right moment, and the quest. With bots it took a company of three from about half of the hard fights to nearly nine in ten, and a little less for the Fighters hardly changed that ([figures](playtesting.md#095--something-borrowed)).
 

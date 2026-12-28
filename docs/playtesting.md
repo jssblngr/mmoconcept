@@ -3473,30 +3473,31 @@ Version 0.95.0, protocol 86, archive 32, tile check `26aca9ccfc54` as in 0.94. [
 
 ![A Fighter who has borrowed, by day and by night, and a healer whose friends go on mending](art/borrowing/strip.jpg)
 
-*The table below is from before the creator set it at 500 ranks. The same at 500, 1,000 and 2,000 is being measured and will take its place.*
+**Is it worth it?** `tests/borrowing.gd`: two Fighters and a healer, all bots, on the real server world. Forty hard fights a row, each after an easy one, with a minute's rest after every fight. What is owed is still owed in the next. *Never* is without it, *free* as soon as they are in a fight and owe nothing, and *needed* when somebody is below half (Fighters) or two are hurt and one of them badly (the healer). Won means everything was felled, clean that all three were standing. In the last column a Fighter's blows are two fifths heavier and not half.
 
-**Is it worth it?** `tests/borrowing.gd`: two Fighters and a healer, all bots, on the real server world. Forty hard fights a row, each after an easy one, with a minute's rest after every fight. What is owed is still owed in the next. *Never* is without it, *free* as soon as they are in a fight and owe nothing, and *needed* when somebody is below half (Fighters) or two are hurt and one of them badly (the healer). Won means everything was felled, clean that all three were standing.
+| Ranks | Against | Never: won, clean | Free | Needed | Needed, at 0.4 |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 500 | three lichen mossbacks | 16, 16 | 2, 2 | 40, 40 | 36, 36 |
+| 500 | three brown bears | 7, 5 | 5, 3 | 29, 27 | 27, 25 |
+| 1,000 | four lichen mossbacks | 24, 24 | 26, 26 | 40, 39 | 39, 38 |
+| 1,000 | four brown bears | 21, 15 | 23, 20 | 36, 28 | 34, 29 |
+| 2,000 | five lichen mossbacks | 32, 32 | 28, 28 | 39, 37 | 38, 36 |
+| 2,000 | six brown bears | 12, 10 | 14, 11 | 27, 22 | 28, 23 |
+| | **of 240** | **112, 102** | **98, 90** | **211, 193** | 202, 187 |
 
-| Ranks | Against | Never: won, clean | Free | Needed | Only the Fighters', needed | Only the healer's, needed |
-| ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 60 | six hounds | 11, 9 | 7, 5 | 28, 27 | 24, 20 | 19, 15 |
-| 60 | three mossbacks | 13, 3 | 16, 8 | 36, 28 | 31, 12 | 30, 18 |
-| 150 | seven hounds | 32, 30 | 35, 35 | 38, 36 | 38, 37 | 37, 33 |
-| 150 | a brown bear | 30, 14 | 16, 4 | 37, 34 | 37, 31 | 33, 19 |
-| 400 | eleven hounds | 28, 24 | 29, 26 | 36, 33 | 36, 32 | 33, 30 |
-| 400 | two brown bears | 10, 4 | 13, 3 | 31, 17 | 24, 14 | 19, 9 |
-| | **of 240** | **124, 84** | **116, 81** | **206, 175** | 190, 146 | 171, 124 |
-
-- **It is right by the measure that was set:** waiting for the moment wins clearly more, and pressing it whenever one can wins no more than never.
-- **It is strong when it's kept.** From about half of the hard fights to more than four fifths. The Fighters' part is the larger, but there are two of them.
-- **One hard fight right after another** is different. With nothing easy between and a minute's rest, whoever borrows in one goes into the next owing. Then 150 ranks against seven hounds won 32 of 40 without it and 31 with it kept for need, and against the bear 30 and 23.
-- **These are bots.** They never step back, and the fights were chosen so that a company without it loses about half.
+- **It is right by the measure that was set:** waiting for the moment wins clearly more, and pressing it whenever one can wins no more than never. At 500 ranks that even loses fights.
+- **It is strong when it's kept.** From about half of the hard fights to nearly nine in ten.
+- **Two fifths in place of half hardly changes that.** So if it is too strong, the size of a Fighter's part is not the number to change.
+- **At 2,000 ranks the price is still felt:** *free* won 42 of 80 there, and *never* 44.
+- **Alone at 500 ranks,** sixteen fights each: a brown bear was felled twice without it and eight times with it. A lichen mossback took 18.7 seconds without and 13.1 with it.
+- **With hard fights back to back,** nothing easy between, *free* and *needed* are the same thing, and whoever borrows in one goes into the next owing. Measured at 60 to 400 ranks, before the creator set it at 500, that could lose more than it won.
+- **These are bots.** They never step back, and they press at exactly the right moment. The fights were chosen so that a company without it loses about half.
 
 **No standing still the first time.** Counted with Mesa on Linux: without the loading screen the first press has 10 programs to work out, and with it none.
 
 **Drawn both ways on Linux,** with OpenGL and with `--rendering-method mobile` on a software Vulkan, on a bare ground: the colours agree. By night the air about somebody is a little stronger with Mobile.
 
-**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** GitHub ran every suite, all the scripts with a server and two players, `tools/loan.sh` among them, and the native part. The first time two expectations failed, which still named 0.94's protocol and archive. With those put right all thirteen groups are green on `2a24f7a7`.
+**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** GitHub ran every suite, all the scripts with a server and two players, `tools/loan.sh` among them, and the native part. The first time two expectations failed, which still named 0.94's protocol and archive. With those put right all thirteen groups are green, last on `0d5f75ed`.
 
 - **Expectations changed on purpose.** What waits for a place on the bar now has two more in it.
 - **Not tried on a Mac.** Nobody has felt it in a fight yet, and it has no sound of its own.

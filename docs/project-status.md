@@ -14,7 +14,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **A Fighter's blows are half as heavy again.** Then Balance comes back a quarter slower.
 - **Whoever a healer touches goes on mending** when the hand lets go. Then the healer is cold, as after moonlight.
 - **Signing out, falling or a crash** turns it into the whole debt, and the debt is paid only in the world.
-- **It is worth keeping for when it's needed.** Bots, a company of three, 240 hard fights with an easy one before each: 124 won without, 116 when they borrowed whenever they could, 206 when they waited. [All of it](playtesting.md#095--something-borrowed)
+- **It is worth keeping for when it's needed.** Bots, a company of three at 500, 1,000 and 2,000 ranks, 240 hard fights with an easy one before each: 112 won without, 98 when they borrowed whenever they could, 211 when they waited. [All of it](playtesting.md#095--something-borrowed)
 - [Who teaches it, with spoilers](teachers.md#borrowing-from-next-door) · [Choices](decisions.md#28-december--something-borrowed) · [How it works](technical-architecture.md#095--borrowing)
 
 **Not in it:** the scholars' part of it, which waits until sitting still is in the game, and a sound of its own.
