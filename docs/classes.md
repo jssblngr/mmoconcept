@@ -1228,8 +1228,8 @@ The creator wants a book of what you've learned, from which you put things on a 
 [As in part B.](#the-moons-way) From a key and only from a key, so that standing still to look at something never puts you to sleep. You sit, your eyes close, and the screen goes dark but for what you can hear. Any step or bite ends it.
 
 - **Marginally faster,** by the creator's word of 28 December. So it's a rest and not a second healer's way: somebody of 150 ranks sits between 4 and 5 minutes for 11 of light.
-- **From somebody new,** "who's on the island in the lake near Sinners Refuge". *Decided by the creator, 28 December.* So it comes late, by canoe or over the ice. Seren doesn't teach it.
-- **Until then a scholar has no quick rest,** and that's all right. At 150 ranks they still have light for not quite half of the night:
+- **From somebody new,** "who's on the island in the lake near Sinners Refuge". *Decided by the creator, 28 December.* So it comes late, by canoe or over the ice. *"Yes, late is fine."* Seren doesn't teach it.
+- **Until then a scholar has no quick rest.** At 150 ranks they still have light for not quite half of the night:
 
   | Ranks for the Moon | The light lasts | Then, without sitting | Of a night, lit | Then, sitting | Of a night, lit |
   | ---: | ---: | ---: | ---: | ---: | ---: |
