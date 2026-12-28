@@ -1521,6 +1521,7 @@ One page in the interface, beside the abilities. Seven rows, and for each a name
 - **Class icons only as they're found:** "one of the NPCs who represents that class teaches you about their class."
 - **Under a trainer's name** stands what they're an expression of, and pure trainers speak to you by where you stand. *Proposed:* nothing under Pip's and Seren's names that says scholar.
 - **The Earth is green.**
+- **Six elements could lie on the same chart.** The creator's idea, 28 December: [worked out on a page of its own](elements.md). Not decided.
 
 **How your spot is worked out.** *Proposed.* By hours, as the doors count them, or the page and the doors would contradict each other. With the weight of 60 ranks in the middle, so that a first lesson doesn't throw anybody into a corner. Without the lessons that belong to nobody: otherwise somebody who trains Health would seem to walk back to the middle, and an Anchor would never get further out than 37% of the way. Without them it's 63%.
 
