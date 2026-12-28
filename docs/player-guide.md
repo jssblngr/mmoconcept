@@ -68,7 +68,7 @@ Playing together
 | 1 to 6 | Your bar: sword, torch, ember, bow, mend yourself, and one to spare. [More below](#your-bar) |
 | A | Abilities: what you can take in hand or do. Change your bar here. |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
-| Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. |
+| Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. While fishing, change what is on your hook. |
 | Hold the right button, or Space | Stop and turn your back on the pointer. With a bow, aim: move the pointer further from you for a longer shot, wait for the bright line to grow, and let go to shoot. An orange ring marks what you would hit. |
 | L | Open your Training Ledger |
 | 1 to 9 | In a conversation, make the choice with that number |

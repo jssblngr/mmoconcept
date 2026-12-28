@@ -82,7 +82,7 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 - **It begins with bread,** so nothing is used up that nobody asked for. What you had on last is on again at the next water, until you leave the game.
 - **A fish that likes it** comes from two and a half to three times as far, takes it without looking twice, and others of its kind come back to those waters sooner. The rest come only when there is nothing else. Hours and tides hold: no bait brings an eel by day.
 - **Everybody near can see it:** the cap of the float is red for bread, green for bait and violet for a lure.
-- **Tarn sells both,** to whoever has a rod. They won't sell a lure until you are ready for trout. Before that it only brings pollock that take it: a simulated beginner lost 53 in twenty minutes. Their answers to "How's my fishing?" say what to use.
+- **Tarn sells both,** to whoever has a rod. They won't sell a lure until you are ready for trout. Before that it only brings pollock that take it: a simulated beginner lost 63 in twenty minutes. Their answers to "How's my fishing?" say what to use.
 - **Tarn sells them only until** cooks can make bait and smiths lures ([catalogue](catalogue.md)).
 
 **What it is for.** With bread you fish for glints. With the right thing on the hook you fish for one kind, and learn faster.
@@ -104,7 +104,7 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 
 **A lure is a gamble with a fish you can only just hold.** At skill 28 the slow bot lost 31 lures to pollock in twenty minutes. A person would stop after two. It isn't a trap, because the line reddens and Tarn says what a lost line costs, but it is the first thing to ask after a playtest. *One run each, so a few fish either way are chance.*
 
-*Prototype tuning, not the creator's:* the key, the prices, how many a tin holds, how strongly each draws, and all the words.
+*Prototype tuning, not the creator's:* the key, the prices, how many you get, how strongly each draws, and all the words.
 
 **Next, not built.** The ice fishers' traps from the far north, which never bring in anything as good as you could land yourself. `angling.gd` can already say what somebody could hold.
 
