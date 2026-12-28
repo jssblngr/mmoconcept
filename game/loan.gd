@@ -141,18 +141,15 @@ static func taught_by(id: String) -> String:
 
 # May they learn this? The one place where it is asked. SILENT: nobody lets on that there
 # is anything. NOT_YET: they have come far enough, and something is still to be done first.
-# What that is puts EARNED among their visits (strays.gd for the Moon). While there is
-# nothing in the game that does, its "quest" in loans.json is false, and it is SILENT for
+# What that is puts EARNED among their visits (strays.gd for the Moon, sunfire.gd for the
+# Sun). "quest" in loans.json, one for each, can shut that again: then it is SILENT for
 # everybody.
 const SILENT := 0
 const NOT_YET := 1
 const YES := 2
 const EARNED := "earned "      # in book.visits, before the loan's id
-# opened: for a try in solo play, while a switch in loans.json is off. Never saved, and
-# never set where a server runs.
-static var opened := false
 static func may_learn(book,id: String) -> int:
-	if not (ALL[id].quest or opened) or learned(book,id) or book.ranks()<DATA.from:
+	if not ALL[id].quest or learned(book,id) or book.ranks()<DATA.from:
 		return SILENT
 	return YES if EARNED+id in book.visits else NOT_YET
 

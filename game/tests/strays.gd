@@ -371,12 +371,14 @@ func played():
 		for i in 240:
 			scene._physics_process(DT)
 		check(scene.strays.out.has("you") and scene.strays.out.you.mode==Strays.GOES and scene.drift.others.size()==1,"and it comes, to be seen")
-	key(KEY_E,true)
-	await process_frame
+	# The Sun's errands come after them (tests/sunfire.gd).
+	for i in 1+scene.ERRANDS.size():
+		key(KEY_E,true)
+		await process_frame
 	var after := kept(book)
 	for data in [before,after]:
 		data.erase("state")
-	check(after==before and not Loan.opened and scene.motion.point.distance_to(Places.OPEN)<1 and absf(scene.clock.hour-13.0)<.1,"and then back, as they were, where and when they were")
+	check(after==before and scene.motion.point.distance_to(Places.OPEN)<1 and absf(scene.clock.hour-13.0)<.1,"and then back, as they were, where and when they were")
 	check(scene.strays.out.is_empty(),"with no light about")
 	scene.queue_free()
 	await process_frame

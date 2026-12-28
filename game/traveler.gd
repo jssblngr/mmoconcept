@@ -60,7 +60,7 @@ func mount():
 		return
 	var stone := holding_stone()
 	var lit := torch_hand
-	var gives: float = torch.told if torch else 1.0
+	var gives: float = torch.said() if torch else 1.0
 	torch_hand = ""
 	var strung := bow!=null
 	bow = null
@@ -715,7 +715,7 @@ func preview_fern(mode: int):
 	# The torch goes into this model's own fist.
 	if torch_hand:
 		var lit := torch_hand
-		var gives: float = torch.told if torch else 1.0
+		var gives: float = torch.said() if torch else 1.0
 		if torch:
 			torch.told = 1.0         # it isn’t going out
 		show_torch("")

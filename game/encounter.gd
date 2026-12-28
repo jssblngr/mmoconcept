@@ -669,6 +669,16 @@ func disturb(s: Creature):
 		s.touched = true
 		roster.stirred.append(s.place)
 
+# Whoever is up, in the order of the roster.
+func list_up():
+	var order := PackedInt32Array(roster.up.keys())
+	order.sort()
+	roster.list.clear()
+	for i in order:
+		roster.list.append(actors[i])
+	if roster.melee:
+		roster.melee.muster(order)
+
 # Wake everyone within reach of these points, let the rest lie down where
 # they are, and return those who are up, in roster order. The dead stay up
 # until they are back, and so does anyone with business to finish.
@@ -708,13 +718,7 @@ func waken(points: Array,warm := {}) -> Array[Creature]:
 			lie_down(s)
 			changed = true
 	if changed:
-		var order := PackedInt32Array(roster.up.keys())
-		order.sort()
-		roster.list.clear()
-		for i in order:
-			roster.list.append(actors[i])
-		if roster.melee:
-			roster.melee.muster(order)
+		list_up()
 	return roster.list
 
 # From here on the native part does the sums it can (server/melee.gd).

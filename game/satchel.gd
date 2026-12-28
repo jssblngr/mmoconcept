@@ -117,7 +117,7 @@ func refresh(profile):
 	look()
 	actor.show_stone(book.stone)
 	actor.outfit_from(book)
-	actor.show_torch(book.holding(book.TORCH),book.Torch.about(book.torch_stage()))
+	actor.show_torch(book.holding(book.TORCH),book.Torch.told(book.Torch.about(book.torch_stage()),book.Sunfire.hers(book)))
 	if selected=="stone" and not book.has_ember():
 		selected = "sword"
 	if selected not in ["sword","stone"] and not book.bag.has(selected) and not book.outfit().values().has(selected):
@@ -743,6 +743,8 @@ func tally(count: int,rect: Rect2,full:=Wardrobe.STACK):
 func torch_note() -> String:
 	var spare: int = book.torches()-1
 	var words_: String = book.Torch.WORDS[book.torch_stage()]
+	if book.Sunfire.hers(book):
+		return book.Sunfire.WORDS.flame+(" "+words_+"." if words_ else "")
 	if not words_:
 		return Wardrobe.ITEMS[book.TORCH].note
 	return words_+("." if spare<1 else ". Another at your belt." if spare==1 else ". %s more at your belt." % ["Two","Three","Four","Five"][mini(spare,5)-2])

@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays","sunfire"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -204,6 +204,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"moonlight": return build_moonlight(c,source,raw("residents",sources),raw("names",sources))
 		"loans": return build_loans(c,source,raw("residents",sources))
 		"strays": return build_strays(c,source,raw("residents",sources))
+		"sunfire": return build_sunfire(c,source)
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -1057,6 +1058,27 @@ static func build_strays(c: Checker,source: Dictionary,residents) -> Dictionary:
 				c.say("%s: what somebody says aloud should be under %d letters." % [where,SPOKEN])
 			made.notices.append(n)
 		out.lights.append(made)
+	return out
+
+# The Sun's fire that a Fighter takes to the kneeling company (sunfire.gd). Spoilers.
+const SUNFIRE := ["tells","again","ask","where","lit","out","next","taking","caught","cold","smoke","flame"]
+static func build_sunfire(c: Checker,source: Dictionary) -> Dictionary:
+	var numbers := ["near","catches","burns","warms"]
+	c.only(source,["about","hearth","gap","words"]+numbers,"the file")
+	var out := {"words":{}}
+	for key in numbers:
+		out[key] = c.number(source,key,"the file",.5,3600)
+	for key in ["hearth","gap"]:
+		var at = source.get(key)
+		if at is Array and at.size()==2 and at.all(func(v): return v is float or v is int):
+			out[key] = Vector2(at[0],at[1])
+		else:
+			out[key] = Vector2.ZERO
+			c.say('"%s" should be a place, [east, north].' % key)
+	var words: Dictionary = c.group(source,"words","the file")
+	c.only(words,SUNFIRE,"words")
+	for key in SUNFIRE:
+		out.words[key] = c.text(words,key,"words")
 	return out
 
 # The pool on the hill and the light that comes off it (moonlight.gd). Spoilers.

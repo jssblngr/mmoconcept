@@ -28,6 +28,7 @@ const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
+const Sunfire = preload("res://sunfire.gd")
 const Dragged = preload("res://dragged.gd")
 const Furrows = preload("res://furrows.gd")
 const Moonpool = preload("res://moonpool.gd")
@@ -66,6 +67,7 @@ var dev := false      # a development server (host.gd): F7 changes bodies
 var drops := {}
 var furrows = Furrows.new()     # where bodies were dragged
 var strays := Strays.new()   # the lost lights that healers bring home
+var sunfire := Sunfire.new()  # the kneeling company's fire
 var adrift := {}      # who is a small light just now (wisp.gd): who -> Guest
 var serial := 0
 var tick := 0
@@ -861,7 +863,7 @@ func remember(kind: String,words: Dictionary):
 # sooner or later (weather.gd douses); snow never does.
 const WEATHER_TICKS := 60
 func rained_on(g: Guest):
-	if g.fight.player.health<=0 or g.book.holding(Wardrobe.TORCH)=="":
+	if g.fight.player.health<=0 or g.book.holding(Wardrobe.TORCH)=="" or g.book.fire.hers:
 		return
 	if Weather.douses(g.fight.motion.rain(),WEATHER_TICKS*DT,randf()) and g.book.hold(Wardrobe.TORCH,""):
 		g.fight.log_event(Weather.DOUSED)
@@ -870,6 +872,9 @@ func rained_on(g: Guest):
 
 # Their torch burns down while it is lit and they are here (torch.gd).
 func burned_down(g: Guest):
+	if Sunfire.tend(g.book):
+		g.changed = true
+		g.dirty = true
 	if not g.peer or g.book.holding(Wardrobe.TORCH)=="":
 		return
 	var was: int = g.book.torch_stage()
@@ -978,6 +983,19 @@ func live():
 		grew(coach)
 	if tick%3600==0:
 		news = news.filter(func(n): return tick-n.tick<NEWS_TICKS)
+
+# The kneeling company's fire (sunfire.gd): who stands there with what in their hand.
+func rekindle(everybody: Array):
+	var there := []
+	for g: Guest in everybody:
+		if g.peer and g.up and g.fight.motion.storey==0 and g.at.distance_squared_to(Sunfire.hearth())<INTEREST*INTEREST:
+			there.append([g.who,g.book])
+	if there.is_empty() and not sunfire.busy():
+		return
+	for who in sunfire.step(DT,there,habitat.roster):
+		people[who].changed = true
+		people[who].dirty = true
+		checkpoint(people[who])
 
 # The lost lights (strays.gd), for whoever is here.
 func bring_home(everybody: Array):
@@ -1353,6 +1371,7 @@ func step():
 	shine()
 	kindle()
 	steep()
+	rekindle(everybody)
 	# Only creatures near somebody are up (encounter.gd waken). Keep the
 	# precise distance check in advance and the roster order.
 	habitat.roster.hour = clock.hour
@@ -1495,6 +1514,7 @@ func look_about(everybody: Array):
 			var f = g.fight
 			rows.append([g.at,f.player.facing,g.book.torch_gives(),f.care.equipped(g.book),f.motion.rain(),Encounter.Shun.blue(Moonlight.shown(g.book)) if not Moonlight.idle(g.book) else 0.0])
 	habitat.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),habitat.roster.clock,rows)
+	sunfire.shine(habitat.roster.sight)
 
 # Each traveller fights with the creatures near them, in roster order.
 func pair(everybody: Array,eyes: Array,awake: Array[Encounter.Creature]):
@@ -1614,9 +1634,11 @@ func shine():
 		var g: Guest = people.get(event[1])
 		if not g:
 			continue
-		if event[0] in ["lit","lamp"]:
+		if event[0] in ["lit","lamp","torch"]:
 			if event[0]=="lit":
 				Coal.light(g.book)
+			elif event[0]=="torch":
+				Sunfire.light(g.book)
 			else:
 				Coal.rekindle(g.book,"lamp")
 			g.changed = true
@@ -1973,7 +1995,7 @@ func row_of(who: String) -> Array:
 		# is away, and their gloves.
 		g.book.geared and g.book.body!=Wardrobe.HOODED,g.book.sheathed,g.book.worn.get("Gloves",""),
 		# What a torch in their hand gives.
-		g.book.torch_gives(),Loan.shown(g.book)]
+		g.book.torch_told(),Loan.shown(g.book)]
 
 # And as anybody else is told it.
 func row_seen(who: String) -> Array:
@@ -2070,6 +2092,8 @@ func snapshot(viewer: Guest = null,once: Look = null) -> Array:
 	if viewer and viewer.light:
 		return Wisp.veil(self,viewer,frame)
 	frame.append({"lights":extras[4]} if adrift or strays.out else {})
+	if extras[5]>0:
+		frame[14].hearth = extras[5]
 	return frame
 
 # What else there is to see from somewhere: piles, finds among them, the glass on
@@ -2094,9 +2118,10 @@ func extras(viewer: Guest,about: Vicinity = null,always:=false) -> Array:
 	var lights: Array = Wisp.about(self,viewer,centre,reach_of(viewer)) if adrift else []
 	if strays.out:
 		lights += strays.about(centre,reach_of(viewer))
-	if not always and piles.is_empty() and shines.is_empty() and eggs<=0 and lights.is_empty():
+	var hearth: float = sunfire.high if sunfire.high>0 and (not viewer or Sunfire.hearth().distance_squared_to(centre)<Sunfire.SEEN*Sunfire.SEEN) else 0.0
+	if not always and piles.is_empty() and shines.is_empty() and eggs<=0 and lights.is_empty() and hearth<=0:
 		return []
-	return [piles,finds,shines,eggs,lights]
+	return [piles,finds,shines,eggs,lights,hearth]
 
 # One round of telling everybody what is about (picture.gd), made once for all.
 var folk_told := {}          # residents, by number: their row and for how many rounds it has stood

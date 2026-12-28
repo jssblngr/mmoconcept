@@ -26,7 +26,6 @@ func run():
 	var given := {"light":"fort","party":"H","nights":"6","way":"looks","fights":"no","ranks":"500","from":"1","moon":"14"}
 	for arg in OS.get_cmdline_user_args():
 		given[arg.get_slice("=",0)] = arg.get_slice("=",1)
-	Loan.opened = true
 	var light := Strays.find(given.light)
 	var motion := Motion.new()
 	motion.index_map()

@@ -69,6 +69,10 @@ func burn(how: float):
 func sink(how: float):
 	set_instance_shader_parameter("low",how)
 
+# How far it is the Sun's own (sunfire.gd), 0 not at all to 1.
+func gild(how: float):
+	set_instance_shader_parameter("gold",how)
+
 # Logs leaning together over a bed of coals, charred where they meet.
 static var _stacks := {}
 static func stack(wide: float) -> ArrayMesh:

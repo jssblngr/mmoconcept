@@ -88,6 +88,8 @@ func take(bytes: PackedByteArray,places: Dictionary,who: String) -> Array:
 		var lights := {}
 		if s.get_u8()>0:
 			lights = {"lights":Protocol.get_light_rows(s,s.get_u8())}
+		if glass[2]>0:
+			lights.hearth = glass[2]
 		frame = [tick,{},beasts,piles,glow,present,way,hour,[],moon,finds,[],glass[0],glass[1],lights,{}]
 	while s.get_available_bytes()>=7:
 		read_block(s,tick,mine)
@@ -261,7 +263,7 @@ static func read_look(s: StreamPeerBuffer) -> Array:
 		for i in Protocol.Guise.FIELDS.size():
 			numbers.append(s.get_u8())
 		row[34] = Protocol.Guise.tidy(row[25],numbers)
-	row[44] = s.get_u8()/Protocol.Torch.STEPS if Protocol.TORCH in [row[27],row[28]] else 0.0
+	row[44] = Protocol.torch_from(s.get_u8()) if Protocol.TORCH in [row[27],row[28]] else 0.0
 	return row
 
 const LOOK := [9,10,15,21,22,23,24,25,27,28,33,34,35,39,41,42,43,44]

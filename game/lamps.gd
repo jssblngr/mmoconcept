@@ -100,6 +100,9 @@ const HELD := [Vector3.ZERO,FLAME,6.2,12.5,.11,.10]
 # Burned down it is redder (torch.gd), and what is left of its strength.
 const DYING := Color("ff5526")
 const WEAK := .5
+# The Sun's own fire, on a torch or at the kneeling company (sunfire.gd).
+const HERS := Color("ffdc9a")
+const HEARTH := [Vector3.ZERO,HERS,7.4,15.0,.12,.45]
 # The Moon's light on somebody (moonglow.gd), which reaches as far as it is said
 # to, and the eggs in the pool it comes from. The eye makes less of blue than of a
 # torch's orange, so it lights less for all its strength. It neither flickers nor
@@ -381,7 +384,8 @@ func burning_down(place: Dictionary,torch: Node3D):
 	place.at = torch.light_point()
 	place.gives = torch.gives
 	place.flick = torch.flick
-	place.tint = FLAME.lerp(DYING,clampf((1.0-place.gives)/(1.0-Torch.LAST),0,1))
+	place.tint = FLAME.lerp(DYING,clampf((1.0-place.gives)/(1.0-Torch.LAST),0,1)).lerp(HERS,torch.gold)
+	place.flick *= 1.0+.35*torch.gold
 
 # Torches in hand: found on the travellers themselves, so an actor who goes
 # away takes the light along.
@@ -404,6 +408,10 @@ func follow():
 			held.append(cold(-actor.get_instance_id(),MOONLIT,actor.moon.reach,actor.moon.light_point(),actor.moon.level,actor==coast.hero))
 	if coast.pool_view and coast.pool_view.glow>0:
 		held.append(cold(-coast.pool_view.get_instance_id(),EGGS,EGGS[3],coast.pool_view.light_point(),coast.pool_view.glow,false))
+	if coast.hearth_view and coast.hearth_view.glow>.02:
+		var fire := cold(-coast.hearth_view.get_instance_id(),HEARTH,HEARTH[3],coast.hearth_view.light_point(),coast.hearth_view.glow,false)
+		fire.fire = true
+		held.append(fire)
 	# The lost lights that healers bring home throw a little on the ground (strays.gd), or
 	# nobody could follow one on a night without a moon.
 	if coast.drift:

@@ -62,7 +62,10 @@ const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
 const Strays = preload("res://strays.gd")
+const Sunfire = preload("res://sunfire.gd")
 var strays := Strays.new()   # solo play's (world.gd bring_home)
+var sunfire := Sunfire.new() # and the kneeling company's fire (world.gd rekindle)
+var hearth_view       # hearth_view.gd, that fire. Not on the server.
 const Dragged = preload("res://dragged.gd")
 const Deep = preload("res://deep.gd")
 const Moonpool = preload("res://moonpool.gd")
@@ -221,6 +224,10 @@ func _ready():
 		pool_view.name = "Pool"
 		add_child(pool_view)
 		pool_view.build(motion.map,land)
+		hearth_view = preload("res://hearth_view.gd").new()
+		hearth_view.name = "Hearth"
+		add_child(hearth_view)
+		hearth_view.build(land)
 	if not net:
 		making = Hands.new(motion)
 		making.threat = func(_who): return threatened()
@@ -604,6 +611,10 @@ func torch_gives() -> float:
 	if not net:
 		return book.torch_gives()
 	return hero.torch.told if hero.torch else Torch.about(book.torch_stage())
+
+# And as it is shown, with whose fire it is (torch.gd told).
+func torch_told() -> float:
+	return book.torch_told() if not net else hero.torch.said() if hero.torch else Torch.told(torch_gives(),book.Sunfire.hers(book))
 
 # Development, solo only: a night of their torch in a minute (torch.gd hurry), and then
 # their own torches back as they were.
@@ -1306,6 +1317,7 @@ func _physics_process(dt: float):
 		persist()
 	fight.roster.hour = clock.hour
 	fight.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),fight.roster.clock,[[motion.point,fight.player.facing,book.torch_gives(),fight.care.equipped(book),motion.rain(),preload("res://shun.gd").blue(Moonlight.shown(book))]] if fight.player.health>0 and motion.storey==0 else [])
+	sunfire.shine(fight.roster.sight)
 	if fight.player.health>0:
 		var spirit: float = fight.player.spirit
 		var hp: float = fight.player.health
@@ -1418,7 +1430,10 @@ func weathered():
 			weather.new_stars.changed = not Vault.write_json("user://"+weather.new_stars.FILE,weather.new_stars.record())
 	if Loan.pay(book,World.WEATHER_TICKS*World.DT):
 		persist()
-	if fight.player.health>0 and book.holding(book.TORCH) and weather.douses(motion.rain(),World.WEATHER_TICKS*World.DT,randf()) and book.hold(book.TORCH,""):
+	if Sunfire.tend(book):
+		refresh()
+		persist()
+	if fight.player.health>0 and book.holding(book.TORCH) and not book.fire.hers and weather.douses(motion.rain(),World.WEATHER_TICKS*World.DT,randf()) and book.hold(book.TORCH,""):
 		refresh()
 		fight.log_event(weather.DOUSED)
 		persist()
@@ -1435,7 +1450,7 @@ func weathered():
 			if aboard():
 				canoe.burn()         # theirs stands at the bow
 			else:
-				hero.show_torch(book.holding(book.TORCH),book.torch_gives())
+				hero.show_torch(book.holding(book.TORCH),book.torch_told())
 			dirty = dirty or fposmod(book.burned,Torch.KEEPS_COUNT)<1.0
 	var from: Vector2 = motion.point
 	var line := "" if canoe and canoe.minds() else Services.ice(book,fight.engaged!=null)
@@ -1479,6 +1494,7 @@ func work(key: String):
 # Solo: the residents go about their day, and stop for whoever speaks.
 func live(dt: float):
 	bring_home(dt)
+	rekindle(dt)
 	if not folk or not folk.active:
 		return
 	var near := [motion.point] if fight.player.health>0 and motion.storey==0 else []
@@ -1493,6 +1509,14 @@ func live(dt: float):
 		if not Needs.settled(book,line,today()):
 			murmurs.say(line[0],line[1])
 	folk.said.clear()
+
+# The kneeling company's fire (sunfire.gd), playing alone.
+func rekindle(dt: float):
+	var by: bool = fight.player.health>0 and motion.storey==0 and motion.point.distance_to(Sunfire.hearth())<World.INTEREST
+	if (by or sunfire.busy()) and sunfire.step(dt,[["you",book]] if by else [],fight.roster):
+		refresh()
+		persist()
+	hearth_view.high = sunfire.high
 
 # The lost lights (strays.gd), playing alone. Drawn like anybody's (wisp_view.gd).
 func bring_home(dt: float):
@@ -1555,6 +1579,9 @@ func shine(dt: float):
 				persist()
 			elif event[0]=="lamp":
 				Coal.rekindle(book,"lamp")
+				persist()
+			elif event[0]=="torch":
+				Sunfire.light(book)
 				persist()
 			else:
 				fight.log_event(Coal.DATA[event[0]])
@@ -1672,10 +1699,13 @@ func try_loan():
 		fight.log_event("Development · a Fighter who can borrow from the Sun. Nothing is saved. Shift+B: a healer")
 	refresh()
 
-# Development, solo only: Shift+E puts a healer of 500 ranks at each of the lost lights in
-# turn, on a clear night under a full moon, with nothing lit. After the last they are back
-# where they stood, as they were, at the hour it was. Nothing is saved in between.
+# Development, solo only: Shift+E goes through what comes before borrowing (strays.gd,
+# sunfire.gd). First a healer of 500 ranks at each of the lost lights, by night with nothing
+# lit, then a Fighter in the lighthouse at noon, and near the kneeling company at noon, there
+# by night, and with their teacher. The sky is clear. After the last they are back where they
+# stood, as they were, at the hour it was. Nothing is saved in between.
 var errand := {}             # the hour and the place before, and which is being tried
+const ERRANDS := ["glass","noon","night","told"]
 func try_errand():
 	if net or voyage or aboard() or fight.player.health<=0 or stage.at_it:
 		return
@@ -1684,17 +1714,17 @@ func try_errand():
 		return
 	free_hands()
 	strays.out.clear()
+	sunfire = Sunfire.new()
 	fight.led = false
+	var lights: int = Strays.LIGHTS.size()
+	var all := lights+ERRANDS.size()
 	if errand.is_empty():
 		errand = {"at":motion.point,"hour":clock.hour,"moon":clock.moon,"held":weather.held,"next":0}
 		weather.held = "clear"
-		Loan.try_on(book,Loan.FLOURISH)
-		book.visits.erase(Loan.MARK+Loan.FLOURISH)
+		try_as(Loan.FLOURISH)
 		book.strays = Strays.blank()
 		book.strays.asked = true
-		Loan.opened = true
-	elif errand.next>=Strays.LIGHTS.size():
-		Loan.opened = false
+	elif errand.next>=all:
 		Loan.give_back(book)
 		clock.hour = errand.hour
 		clock.moon = errand.moon
@@ -1707,17 +1737,59 @@ func try_errand():
 		fight.log_event("Development · you are yourself again, where and when you were")
 		persist()
 		return
-	var light: Dictionary = Strays.LIGHTS[errand.next]
+	var n: int = errand.next
 	errand.next += 1
-	book.strays.done.erase(light.id)
-	book.show_stone(false)
-	book.hold(book.TORCH,"")
-	clock.hour = 22.5
+	var line := ""
+	if n<lights:
+		var light: Dictionary = Strays.LIGHTS[n]
+		book.strays.done.erase(light.id)
+		book.show_stone(false)
+		book.hold(book.TORCH,"")
+		turn_to(22.5)
+		arrive(light.way[0]+light.way[1].direction_to(light.way[0]).rotated(.9)*9.0)
+		line = "Stand still in the dark."
+	else:
+		if n==lights:
+			Loan.give_back(book)
+			try_as(Loan.KINDLE)
+		var step: String = ERRANDS[n-lights]
+		book.fire = Sunfire.blank()
+		book.fire.asked = true
+		if step!="told":
+			if book.torches()<2:
+				book.add(book.TORCH)
+				book.add(book.TORCH)
+			if book.holding(book.TORCH)=="":
+				book.hold(book.TORCH,"Left")
+			book.burned = 0.0
+		if step=="glass":
+			turn_to(12.0)
+			arrive(glass.centre+Vector2(0,-Sunglass.HALL+1.4))
+			line = "Take your torch to the pale round."
+		elif step=="told":
+			book.hold(book.TORCH,"")
+			book.fire.done = true
+			turn_to(12.0)
+			arrive(Residents.PEOPLE[Loan.ALL.kindle.teacher].place+Vector2(0,-2.0))
+			line = "Talk to %s." % Residents.PEOPLE[Loan.ALL.kindle.teacher].title.get_slice(" ",0)
+		else:
+			book.fire.hers = true
+			turn_to(12.0 if step=="noon" else 23.0)
+			arrive(Sunfire.TRY)
+			line = "Follow the stones to the fire that is out, and stand in the gap."
+	refresh()
+	fight.log_event("Development · %d of %d. %s Shift+E: %s" % [errand.next,all,line,"the next" if errand.next<all else "back to yourself"])
+
+# Somebody who could borrow this, and hasn't learned how.
+func try_as(id: String):
+	Loan.try_on(book,id)
+	book.visits.erase(Loan.MARK+id)
+	book.visits.erase(Loan.EARNED+id)
+
+func turn_to(hour: float):
+	clock.hour = hour
 	clock.moon = 14.0
 	weather.follow(clock)
-	arrive(light.way[0]+light.way[1].direction_to(light.way[0]).rotated(.9)*9.0)
-	refresh()
-	fight.log_event("Development · %d of %d. Stand still in the dark. Shift+E: %s" % [errand.next,Strays.LIGHTS.size(),"the next" if errand.next<Strays.LIGHTS.size() else "back to yourself"])
 
 # Development, solo only: F10 leaves a helper standing where you are, or
 # moves them there; F10 beside them sends them away. They press whatever
@@ -1946,6 +2018,7 @@ func present(travel: Vector2, dt: float):
 		needs_view.advance(dt)
 	if pool_view:
 		pool_view.advance(motion.point,dt)
+		hearth_view.advance(motion.point,dt)
 		lagoon_view.visible = drift==null or not drift.out()     # nothing of it in the mist
 		lagoon_view.advance(motion.point,lagoon.open,Lagoon.shine(clock.hour,clock.moon),skies.cloud if skies else 0.0,dt,lights_of_their_own)
 	if dt>0:
@@ -2215,7 +2288,7 @@ func refresh():
 	hold_out(true)
 	arm_self()
 	hero.outfit_from(book)
-	hero.show_torch(book.holding(book.TORCH),torch_gives())
+	hero.show_torch(book.holding(book.TORCH),torch_told())
 	hero.show_bow(fight.archery.bow)
 	if canoe:
 		canoe.dress()

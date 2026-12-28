@@ -770,6 +770,9 @@ func snapshot(frame: Array):
 	var wisps: Dictionary = frame[14] if frame.size()>14 else {}
 	if coast.drift and (wisps.get("lights",[]) or coast.drift.others):
 		coast.drift.receive(wisps.get("lights",[]).map(func(l): return [l[0],row[0]+l[1]]),frame[0])
+	# Whoever is a small light isn't told how that is.
+	if coast.hearth_view and not wisps.has("own"):
+		coast.hearth_view.high = wisps.get("hearth",0.0)
 
 # In a crowd only the nearest are shown as well as can be, and whoever is selected
 # (companion.gd lively).

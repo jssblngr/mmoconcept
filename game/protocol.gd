@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 87
+const PROTOCOL := 89
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -216,7 +216,7 @@ static func token(code: String) -> int:
 # u8 whether the lighthouse's glass is at work, and if so { u8 strength, u16 glass, u16 gleam,
 # u16 how far the light has crept, u8 heat, u8 flash } (0.62, sunglass.gd state). The
 # second bit of that u8 says that a u8 follows, how bright the eggs in the pool on
-# the hill are (moonpool.gd). A row whose first name has its highest bit set ends in
+# the hill are (moonpool.gd), and the third for the company's fire (sunfire.gd). A row whose first name has its highest bit set ends in
 # { u8 how far up them the Moon's light stands, u8 how far it reaches in 10 cm }.
 # A row keeps the 37-field array contract used by Prediction and Companion.
 # The body is one u8 index into Wardrobe.BODIES, followed by a signed storey
@@ -311,8 +311,8 @@ static func encode_snapshot(frame: Array,roster: Array,packed := {}) -> PackedBy
 		if packed:
 			packed.folk[r[0]] = s.data_array.slice(began)
 	put_finds(s,frame[10] if frame.size()>10 else {})
-	put_glass(s,frame[12] if frame.size()>12 else [],frame[13] if frame.size()>13 else 0.0)
 	var wisps: Dictionary = frame[14] if frame.size()>14 else {}
+	put_glass(s,frame[12] if frame.size()>12 else [],frame[13] if frame.size()>13 else 0.0,wisps.get("hearth",0.0))
 	if wisps.get("lights",[]) or wisps.has("own"):
 		put_lights(s,wisps.lights,wisps.get("own",[]))
 	return s.data_array
@@ -350,8 +350,8 @@ static func get_finds(s: StreamPeerBuffer,piles: Dictionary) -> Dictionary:
 			finds[n] = [item_ids()[item]]+told
 	return finds
 
-static func put_glass(s: StreamPeerBuffer,glass: Array,eggs: float):
-	s.put_u8(int(glass.size()==6)|int(eggs>0)<<1)
+static func put_glass(s: StreamPeerBuffer,glass: Array,eggs: float,hearth:=0.0):
+	s.put_u8(int(glass.size()==6)|int(eggs>0)<<1|int(hearth>0)<<2)
 	if glass.size()==6:
 		s.put_u8(roundi(clampf(glass[0],0,1)*255))
 		s.put_u16(roundi(fposmod(glass[1],360.0)*100))
@@ -361,8 +361,10 @@ static func put_glass(s: StreamPeerBuffer,glass: Array,eggs: float):
 		s.put_u8(roundi(clampf(glass[5],0,1)*255))
 	if eggs>0:
 		s.put_u8(ceili(clampf(eggs,0,1)*255))
+	if hearth>0:
+		s.put_u8(ceili(clampf(hearth,0,1)*255))
 
-# [the glass, the eggs]
+# [the glass, the eggs, the company's fire]
 static func get_glass(s: StreamPeerBuffer) -> Array:
 	var glass := []
 	var lit := s.get_u8()
@@ -370,7 +372,7 @@ static func get_glass(s: StreamPeerBuffer) -> Array:
 		glass = [s.get_u8()/255.0,s.get_u16()/100.0]
 		var gleam := s.get_u16()
 		glass.append_array([-1.0 if gleam==65535 else gleam/100.0,s.get_u16()/65535.0,s.get_u8()/255.0,s.get_u8()/255.0])
-	return [glass,s.get_u8()/255.0 if lit&2 else 0.0]
+	return [glass,s.get_u8()/255.0 if lit&2 else 0.0,s.get_u8()/255.0 if lit&4 else 0.0]
 
 # Where a light is, to a fortieth of a metre: twelve bits each way from the
 # viewer, whose own row says where that is.
@@ -512,6 +514,8 @@ static func decode_snapshot(bytes: PackedByteArray,roster) -> Array:
 	var wisps := get_lights(s)
 	if s.get_position()!=s.get_size() or wisps.has("cut"):
 		return []
+	if glass[2]>0:
+		wisps.hearth = glass[2]
 	return [tick,players,beasts,piles,glow,present,way,hour,folk,moon,finds,shown,glass[0],glass[1],wisps]
 
 static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
@@ -649,12 +653,16 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	if row[37]:
 		row[38] = s.get_u8()
 	row[40] = s.get_u8()/255.0 if low else 1.0
-	row[44] = s.get_u8()/Torch.STEPS if TORCH in [row[27],row[28]] else 0.0
+	row[44] = torch_from(s.get_u8()) if TORCH in [row[27],row[28]] else 0.0
 	row[45] = s.get_u8()
 	return row
 
 static func torch_byte(gives: float) -> int:
-	return clampi(roundi(gives*Torch.STEPS),1,int(Torch.STEPS))
+	return clampi(roundi(Torch.plain(gives)*Torch.STEPS),1,int(Torch.STEPS))|(128 if gives>=Torch.HERS else 0)
+
+# Its highest bit says that it burns with the Sun's fire.
+static func torch_from(b: int) -> float:
+	return Torch.told((b&127)/Torch.STEPS,b&128!=0)
 
 # ---------------------------------------------------------------- weather
 

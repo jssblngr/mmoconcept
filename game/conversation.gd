@@ -220,7 +220,7 @@ func groups() -> Array:
 		if offer[0].begins_with(Wardrobe.Loan.MARK):
 			(acts if offer[0].ends_with(" yes") else asks).append(row("plain",offer[0],offer[1]))
 			continue
-		if offer[0].begins_with("stray "):
+		if offer[0].begins_with("stray ") or offer[0]==Wardrobe.Sunfire.KEY:
 			asks.append(row("plain",offer[0],offer[1]))
 			continue
 		var parts: PackedStringArray = offer[1].split("  ·  ")

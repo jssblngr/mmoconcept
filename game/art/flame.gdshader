@@ -15,6 +15,8 @@ uniform float dark = .6;
 instance uniform float burn : hint_range(0., 1.) = 1.;
 // How far a torch in the hand has burned down (torch.gd). Every other fire says nothing.
 instance uniform float low : hint_range(0., 1.) = 0.;
+// How far it is the Sun's own fire (sunfire.gd): pale and tall, and it shows by day.
+instance uniform float gold : hint_range(0., 1.) = 0.;
 varying flat vec2 what;
 varying float age;
 
@@ -36,7 +38,7 @@ void vertex() {
 		vec3 up = normalize(mix(vec3(0., 1., 0.), lens, .38));
 		float beat = 1. + .10 * sin(TIME * (7. + 4. * seed) + seed * 40.) + .06 * sin(TIME * 17.3 + seed * 90.);
 		float tall = size.y * beat * (.25 + .75 * burn);
-		tall *= 1. - .44 * low;
+		tall *= (1. - .44 * low) * (1. + .30 * gold);
 		at += right * corner.x * size.x * (.5 + .5 * burn) * (1. - .30 * low) + up * corner.y * tall;
 		at += wind * corner.y * corner.y * size.y * .30;
 	} else if (kind < 1.5) {
@@ -46,7 +48,7 @@ void vertex() {
 		at.y += age * size.y;
 		at.xz += stray * grow * (.25 + age * .7) + wind.xz * age * age * size.y * .55;
 		at.x += sin(TIME * 5. + seed * 30.) * .05 * age * grow;
-		float speck = size.x * (1. - age * .6) * step(.02, burn);
+		float speck = size.x * (1. + .7 * gold) * (1. - age * .6) * step(.02, burn);
 		at += (right * corner.x + lens * (corner.y - .5)) * speck;
 	} else if (kind < 2.5 || kind > 3.5) {
 		age = fract(TIME * (kind > 3. ? .085 + .12 * low : .16) + seed);
@@ -86,6 +88,10 @@ void fragment() {
 		vec3 orange = ink(vec3(1., .47, .09));
 		vec3 amber = ink(vec3(1., .76, .24));
 		vec3 pale = ink(vec3(1., .95, .68));
+		red = mix(red, ink(vec3(1., .62, .12)), gold);
+		orange = mix(orange, ink(vec3(1., .80, .26)), gold);
+		amber = mix(amber, ink(vec3(1., .92, .56)), gold);
+		pale = mix(pale, ink(vec3(1., 1., .93)), gold);
 		color = mix(red, orange, smoothstep(.12, .20, heat));
 		color = mix(color, amber, smoothstep(.34, .44, heat));
 		color = mix(color, pale, smoothstep(.60, .74, heat));
@@ -112,7 +118,7 @@ void fragment() {
 	} else {
 		float far = length(p * vec2(1., 2.) - vec2(0., 1.));
 		float halo = pow(max(1. - far, 0.), 2.2);
-		color = ink(mix(vec3(1., .52, .18), vec3(1., .36, .10), low)) * (1. - .55 * low) * halo * (.10 + .55 * dark) * burn * (.92 + .08 * sin(TIME * 9.7 + seed * 5.));
+		color = ink(mix(mix(vec3(1., .52, .18), vec3(1., .36, .10), low), vec3(1., .80, .38), gold)) * (1. - .55 * low) * halo * (.10 + .55 * dark + .22 * gold) * burn * (.92 + .08 * sin(TIME * 9.7 + seed * 5.));
 	}
 	ALBEDO = color;
 	ALPHA = cover;
