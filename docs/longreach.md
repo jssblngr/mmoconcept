@@ -123,6 +123,7 @@ Always in words. Each step adds a line.
 - *Proposed:* the first lesson gives about a twentieth, and lessons lead towards the quarter.
 - **What makes it worth doing is the cold.** With 150 ranks for the Moon a scholar has about 11 minutes of light. To fill up again takes 4½ minutes at the cap, 5.4 after the first lesson, and 22 without sitting. That's 71, 67 and 33% of a night lit. *Calculated, with the light as it's built.* If the cold did count while you sit, it would take 18, and nobody would do it.
 - **Who teaches it:** "a new trainer who's on the island in the lake near Sinners Refuge". *Decided, 28 December.* I read that as Longreach's own island: about 120 by 170 metres, wooded, its middle some 110.0 metres from the nearest shore. It's in the outlines already. *Mudpool, next door, has a smaller one.*
+- *Proposed by the lore session:* **Slack,** a large grey Minou on a flat stone, whom everybody takes for asleep. Her words are on its page, `docs/lore.md` on `claude/lore`.
 - **A few lessons are enough.** The first brings most of the good, so it needn't be a long ladder. *The class session's, proposed.*
 - **So you come by canoe, or over the ice.** Somebody who sits still all day has picked the one place nobody walks past.
 - **It comes late, then.** Until somebody gets there they rest at the usual pace, and hardly at all while cold: 150 ranks' worth in 22 minutes, a third of a night lit. *Proposed:* leave it so. It's the first thing a scholar gets from the voyage that they'll feel every night.
