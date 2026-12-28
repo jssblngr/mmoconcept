@@ -36,9 +36,13 @@ const COATS := {             # back, side, belly, how deep, how long
 	"old":["3b3f33","6d6b52","cfc7a6",.33,1.1],
 }
 
+# The cap of the float says what is under it, to everybody near: bread, bait or a lure.
+const CAPS := ["e2341d","3fae4a","a65cf0"]
+
 class Rod:
 	var node: Node3D         # in the fist: the handle
 	var float_: Node3D
+	var cap := 0             # which of CAPS it has
 	var fish: Node3D
 	var kind := -1
 	var fine := false        # a better rod than the borrowed one
@@ -532,14 +536,19 @@ func draw_line_(rod: Rod,end: Vector3,load_: float,dark: float):
 
 # Red above and white below, on a stem, as they have always been.
 func draw_float(rod: Rod,end: Vector3):
+	var cap: int = mini(rod.now.hook,CAPS.size()-1)
+	if rod.float_ and rod.cap!=cap:
+		rod.float_.queue_free()
+		rod.float_ = null
 	if not rod.float_:
+		rod.cap = cap
 		rod.float_ = Node3D.new()
 		add_child(rod.float_)
 		var ball := SphereMesh.new()
 		ball.radial_segments = 12
 		ball.rings = 6
 		glow(land.part(rod.float_,ball,Vector3(0,.10,0),Vector3(.26,.24,.26),"f4efe2"))
-		glow(land.part(rod.float_,ball,Vector3(0,.20,0),Vector3(.24,.20,.24),"e2341d"))
+		glow(land.part(rod.float_,ball,Vector3(0,.20,0),Vector3(.24,.20,.24),CAPS[cap]))
 		var stem := CylinderMesh.new()
 		stem.top_radius = .03
 		stem.bottom_radius = .03

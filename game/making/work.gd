@@ -51,6 +51,10 @@ func join(_hand):
 func press(_hand):
 	pass
 
+# Q. Something else ready in their hand, if this work has a choice of it.
+func swap(_hand):
+	pass
+
 # They stop: "done" when the work said so (hand.done()), or "left", "walked",
 # "threatened", "fell" or "gone".
 func part(_hand,_why: String):

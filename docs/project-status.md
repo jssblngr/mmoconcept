@@ -1,6 +1,22 @@
-# Thrice Owed · POC 0.90.0
+# Thrice Owed · POC 0.91.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.91 · Bait and lures · 28 December
+
+**Creator direction.** Of fishing with skill, the ash rod and the lower prices: "it's good enough to work on progression with".
+
+**On its branch, waiting for the creator's word.** Built and tested on Linux, not tried on a Mac. Version `0.91.0`, protocol 82, archive 30 and the land as before. **Host and players update together.** Once a traveller carries bait or a lure, 0.90 and earlier can’t open them.
+
+![What is on the hook, and what Tarn sells](art/making/fishing_hooks.jpg)
+
+- **Bait brings flounder and eels, a lure trout and pollock.** Bread is free and brings whoever is nearest, as before.
+- **Q at the water changes it.** The words at the foot of the screen say what is on, and the colour of the float shows it to everybody.
+- **It is for learning faster, not for glints.** In twenty minutes a slow bot landed 32 eels with bait where it was 18, and 47 trout with a lure where it was 28, and learned a sixth to a third more. Bait costs a little more than it earns.
+- **Tarn sells both,** 1 glint for twenty baits or one lure, and no lure before you are ready for trout.
+- **[How it works and what was measured](crafting/fishing.md#bait-and-lures)** · [Choices](decisions.md#28-december--bait-and-lures) · [Checks](playtesting.md#091--bait-and-lures)
+
+**[Mac playtest route, ten minutes, solo](crafting/fishing.md#mac-route).** Copy `clearing-v1.json` first.
 
 ## Everybody posed once a picture · 26 December
 

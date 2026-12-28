@@ -5,6 +5,9 @@ extends "res://making/work.gd"
 #
 # E casts, the float goes under, E hooks it. Then the fish pulls left or right
 # and the angler answers the same way, a few times, until it is out.
+#
+# What is on the hook decides who comes, and how soon. Bread is always there and
+# costs nothing. Bait and lures are goods in the satchel. Q changes them.
 
 const Fish = preload("res://making/fishing_fish.gd")
 const Sea = preload("res://sea.gd")
@@ -12,6 +15,8 @@ const Angling = preload("res://angling.gd")
 const ROD := Angling.LOAN    # Tarn's mark on a traveller who has borrowed one (services.gd)
 const ROOM := 6              # rods at one water
 const NOTHING := 7           # no kind to be seen
+const HOOKS := ["bread","bait","lure"]   # what can be on one. All but the first are goods (items.json)
+const BREAD := "bread"
 
 # What a line is doing.
 const READY := 0             # rod in hand, nothing out
@@ -51,6 +56,7 @@ class Line:
 	var to := Vector2.ZERO
 	var fish                 # who is coming to this bait, or is on the hook
 	var word := QUIET
+	var hook := BREAD        # one of HOOKS. Ask hook_of(), which knows what they still have
 	var splashes := 0        # counted
 	# The bite.
 	var lonely := 0.0        # seconds nothing has looked at it
@@ -156,6 +162,7 @@ func join(hand):
 	var taken := lines.values().map(func(l): return l.slot)
 	while line.slot in taken:
 		line.slot += 1
+	line.hook = hand.habits.get(kind,BREAD)
 	lines[hand] = line
 
 func part(hand,_why: String):
@@ -175,7 +182,7 @@ func says(hand) -> String:
 	if not line:
 		return ""
 	match line.phase:
-		READY: return "Cast"
+		READY: return "Cast" if choices(hand).size()<2 else "Cast, with %s        Q    Change" % told(line)
 		WAITING:
 			if line.open>0:
 				return "Hook it"
@@ -192,6 +199,7 @@ func press(hand):
 				cast(line)
 		WAITING:
 			if line.open>0:
+				used(line,"eaten")
 				hooked(line,line.fish)
 			elif line.fish and line.fish.state==Fish.TAKING:
 				hand.say("Not yet. Wait until the float goes under.")
@@ -201,10 +209,59 @@ func press(hand):
 			if line.clock>.5:
 				keep(line)
 
+# ------------------------------------------------------------- the hook
+
+func choices(hand) -> Array:
+	return HOOKS.filter(func(id): return id==BREAD or hand.held(id)>0)
+
+# What is on it now: bread, once they have no more of the other.
+func hook_of(line: Line) -> String:
+	return line.hook if line.hook==BREAD or line.hand.held(line.hook)>0 else BREAD
+
+# In words, with how many are left.
+func told(line: Line) -> String:
+	var id := hook_of(line)
+	var words: String = tuning.hooks[id].title
+	return words if id==BREAD else "%s (%d left)" % [words,line.hand.held(id)]
+
+func swap(hand):
+	var line: Line = lines.get(hand)
+	if not line or line.phase!=READY:
+		return
+	var have := choices(hand)
+	line.hook = have[(have.find(hook_of(line))+1)%have.size()]
+	hand.habits[kind] = line.hook
+
+# How much a kind cares for it: 1 as for bread, more and it comes from farther
+# off, less and only when there is nothing else.
+func draws(line: Line,kind_: String) -> float:
+	var row: Dictionary = tuning.hooks[hook_of(line)]
+	return row.get("draws",{}).get(kind_,row.get("others",1.0))
+
+# While it lies there, those of its own kind that are away from these waters come
+# back sooner. Their hours and the tide still hold (restock).
+func call_in(line: Line,dt: float):
+	for fish in shoal:
+		if fish.state==Fish.AWAY and fish.clock>0 and draws(line,fish.kind)>1:
+			fish.clock = maxf(0,fish.clock-dt*(tuning.calls-1))
+
+# It is gone: eaten, or away with a fish. Which of the two uses up which is under
+# hooks in making.json.
+func used(line: Line,how: String):
+	var id := hook_of(line)
+	var row: Dictionary = tuning.hooks[id]
+	if id==BREAD or row.gone!=how:
+		return
+	line.hand.use(id)
+	var said: String = row.last if line.hand.held(id)<1 else row.get("another","")
+	if said:
+		line.hand.say(said)
+
 # ------------------------------------------------------------- the cast
 
 func cast(line: Line):
 	var hand = line.hand
+	line.hook = hook_of(line)
 	go(line,FLYING)
 	line.from = hand.point
 	line.to = lands(hand.point,hand.heading,tuning,water)
@@ -266,13 +323,15 @@ func tempt(line: Line,dt: float):
 	line.lonely += dt
 	if line.lonely<.8 or beat%6:
 		return
-	# The nearest fish that notices. The longer it lies there, the farther off
+	call_in(line,dt*6)
+	# The nearest fish that notices, where one that likes what is on the hook
+	# counts as nearer than it is. The longer it lies there, the farther off
 	# they do, so something always comes.
 	var best := INF
 	for fish in shoal:
 		if fish.state!=Fish.HOME or fish.spec.senses<=0 or lines.values().any(func(l): return l.fish==fish):
 			continue
-		var d: float = fish.spot.distance_to(line.spot)
+		var d: float = fish.spot.distance_to(line.spot)/draws(line,fish.kind)
 		if d<fish.spec.senses+line.lonely*tuning.soaks and d<best:
 			best = d
 			line.fish = fish
@@ -295,7 +354,8 @@ func come(line: Line,dt: float):
 	if to.length()<.4:
 		fish.state = Fish.TAKING
 		line.wait = rng.randf_range(.4,.9)
-		line.left = rng.randi_range(0,2)
+		# What it came for it doesn't look at twice.
+		line.left = 0 if draws(line,fish.kind)>1 else rng.randi_range(0,2)
 
 # It noses the float, which trembles. Then the float goes under and stays there.
 func take(line: Line,dt: float):
@@ -306,6 +366,7 @@ func take(line: Line,dt: float):
 		line.open -= dt
 		if line.open<=0:
 			line.hand.say("Too late. It let go of the hook.")
+			used(line,"eaten")
 			fish.flee(line.hand.point,rng.randf_range(10,18))
 			line.fish = null
 			line.lonely = 0
@@ -348,6 +409,7 @@ func hooked(line: Line,fish):
 
 func lose(line: Line,said: String):
 	line.hand.say(said)
+	used(line,"lost")
 	line.splashes += 1
 	line.fish.state = Fish.HOME
 	line.fish.flee(line.hand.point,rng.randf_range(20,35))
@@ -602,7 +664,7 @@ func thieve(dt: float):
 # A line is two values: where its end is, which glides, and everything else in
 # one whole number, a few bits each, so that a pier full of people still fits
 # in a message. read() takes it apart again for the view and for tests.
-const PACKED := [["slot",3],["phase",3],["side",2],["angle",6],["size",4],["kind",3],["dips",3],["splashes",3],["done",4],["needs",4],["strain",4],["sink",4]]
+const PACKED := [["slot",3],["phase",3],["side",2],["angle",6],["size",4],["kind",3],["dips",3],["splashes",3],["done",4],["needs",4],["strain",4],["sink",4],["hook",2]]
 const KINDS := ["chub","mackerel","flounder","pollock","trout","eel","old"]
 const SHAPES := {"eel":1,"flounder":2,"old":3}
 const NEAR := Vector2(25.6,51.2)       # metres either side of the work a fish can be shown
@@ -618,7 +680,7 @@ func shown() -> Array:
 			"kind":KINDS.find(fish.kind) if on and line.phase==HOLDING else NOTHING,
 			"dips":line.dips%8,"splashes":line.splashes%8,"done":mini(line.done,15),"needs":mini(line.needs,15),
 			"strain":clampi(roundi(15.0*line.strain/line.limit),0,15) if on else 0,
-			"sink":clampi(roundi(line.sink*15),0,15)}))
+			"sink":clampi(roundi(line.sink*15),0,15),"hook":HOOKS.find(hook_of(line))}))
 	# Only what is near enough the surface to be seen from the bank.
 	var pair := 0
 	var half := false
@@ -700,7 +762,7 @@ func pose(hand) -> Array:
 
 static func problems(tuning_: Dictionary) -> Array:
 	var wrong := []
-	for key in ["near","far","soaks","stays","shows","lair","mouthful"]:
+	for key in ["near","far","soaks","calls","stays","shows","lair","mouthful"]:
 		if not tuning_.get(key) is float and not tuning_.get(key) is int:
 			wrong.append('tuning "%s" should be a number.' % key)
 	for kind_ in KINDS:
@@ -710,6 +772,23 @@ static func problems(tuning_: Dictionary) -> Array:
 		elif spec.get("pulls",0)<1 or spec.get("pulls",0)>15 or spec.get("misses",0)<1 or spec.get("window",0)<=0:
 			wrong.append('kinds "%s" needs pulls from 1 to 15, misses and a window.' % kind_)
 	wrong.append_array(Angling.problems(tuning_))
+	for id in HOOKS:
+		var row = tuning_.get("hooks",{}).get(id)
+		if not row is Dictionary or not row.get("title") is String:
+			wrong.append('hooks has no "%s" with a title.' % id)
+			continue
+		if id==BREAD:
+			continue
+		if row.get("gone") not in ["eaten","lost"] or not row.get("last") is String:
+			wrong.append('hooks "%s" needs "gone", which is "eaten" or "lost", and "last", what they read when it was the last one.' % id)
+		for n in [row.get("others",1.0)]+row.get("draws",{}).values():
+			if not (n is float or n is int) or n<=0:
+				wrong.append('hooks "%s": "others" and every number under "draws" should be above 0.' % id)
+		if row.has("asks") and (row.asks not in KINDS or not row.get("refused") is String):
+			wrong.append('hooks "%s": "asks" should be a fish they are ready for, with "refused", what is said until then.' % id)
+		for kind_ in row.get("draws",{}):
+			if kind_ not in KINDS:
+				wrong.append('hooks "%s" draws "%s", and there is no such fish.' % [id,kind_])
 	for row in tuning_.get("stock",[]):
 		if row.get("kind") not in KINDS:
 			wrong.append('stock: there is no fish "%s".' % row.get("kind"))

@@ -1837,7 +1837,7 @@ static func build_standing(c: Checker,source: Dictionary) -> Dictionary:
 	return out
 
 static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","lots","first_pay","stack","first_bag","rods","bags","chest","barred"],"the file")
+	c.only(source,["about","items","starting_bag","starting_clothes","shops","selling","lots","by_the","first_pay","stack","first_bag","rods","bags","chest","barred"],"the file")
 	var known := section(residents,"residents")
 	var out := {}
 	var items: Dictionary = c.group(source,"items","the file")
@@ -1848,7 +1848,7 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 		if not d is Dictionary:
 			c.say('%s should be a group in { }.' % where)
 			continue
-		c.only(d,["title","slot","note","color","rare","use","cut","dye","only","band","soon"],where)
+		c.only(d,["title","slot","note","color","rare","use","cut","dye","only","band","soon","hook","sold","stack"],where)
 		var item := {}
 		item["title"] = c.text(d,"title",where)
 		item["slot"] = c.text(d,"slot",where)
@@ -1886,6 +1886,16 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 				item["use"] = d.use
 			else:
 				c.wrong(where,"use","true or false, and only for goods with an empty slot",d.use)
+		# For a fishing hook (making/fishing.gd), and what is said as it is handed over.
+		if d.has("hook"):
+			if d.hook is bool and not (d.hook and item.slot):
+				item["hook"] = d.hook
+			else:
+				c.wrong(where,"hook","true or false, and only for goods with an empty slot",d.hook)
+		if d.has("stack"):
+			item["stack"] = c.whole(d,"stack",where,1)
+		if d.has("sold"):
+			item["sold"] = c.text(d,"sold",where)
 		catalogue[id] = item
 	out["items"] = catalogue
 	# Which peoples can wear nothing in a place.
@@ -1936,10 +1946,18 @@ static func build_items(c: Checker,source: Dictionary,residents) -> Dictionary:
 			wares[id] = c.whole(d,id,where,0)
 			if listed and not catalogue.has(id):
 				c.say('%s sells "%s", but there is no item with that id.%s' % [where,id,c.guess(id,catalogue.keys())])
-			elif listed and catalogue[id].slot=="" and not catalogue[id].get("use",false):
+			elif listed and catalogue[id].slot=="" and not catalogue[id].get("use",false) and not catalogue[id].get("hook",false):
 				c.say('%s sells "%s", which cannot be worn or used. Goods go under selling.' % [where,id])
 		stock[who] = wares
 	out["stock"] = stock
+	# What a shop sells so many of at once, for the one price.
+	var parcels := {}
+	var each: Dictionary = c.group(source,"by_the","the file") if source.has("by_the") else {}
+	for id in each:
+		parcels[id] = c.whole(each,id,"by_the",2)
+		if not stock.values().any(func(w): return w.has(id)):
+			c.say('by_the: "%s" is not in any shop.%s' % [id,c.guess(id,catalogue.keys())])
+	out["parcels"] = parcels
 	var prices := {}
 	var selling: Dictionary = c.group(source,"selling","the file")
 	for id in selling:
