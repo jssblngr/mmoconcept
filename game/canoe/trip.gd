@@ -420,7 +420,7 @@ func stir(dt: float):
 	var speed := glide.velocity.length()
 	var ahead := glide.ahead()
 	if ripples and speed>.25 and _pushing<=0 and not beached:
-		var push := clampf(speed*.006,0,.024)
+		var push := clampf(speed*.0021,0,.0085)      # more, and it foams like a motorboat
 		var side := glide.right()*(.24 if _trail%2 else -.24)
 		_trail += 1
 		ripples.drop(glide.at+ahead*1.75+side,.30,push)
@@ -433,14 +433,14 @@ func stir(dt: float):
 		if _was<Glide.IN and phase>=Glide.IN:
 			sound("stroke_%d" % (1+randi()%4),-9.0,tip)
 			if ripples:
-				ripples.drop(p,.24,.035)
+				ripples.drop(p,.24,.026)
 		elif phase>Glide.IN and phase<Glide.OUT and ripples:
-			ripples.drop(p,.20,.010)
+			ripples.drop(p,.20,.006)
 		if _was<Glide.OUT and phase>=Glide.OUT:
 			sound("out_%d" % (1+randi()%2),-15.0,tip)
 			_wet = 1.7
 			if ripples:
-				ripples.drop(p,.22,-.030)
+				ripples.drop(p,.22,-.022)
 		elif ripples and _wet>0 and randf()<dt*7.0*_wet:
 			ripples.drop(p,.10,.016)
 	_was = phase

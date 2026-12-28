@@ -3331,3 +3331,10 @@ That is somebody close by, whose cloak hangs up to 9 cm differently as well. Hou
 - **Getting out of it in every way:** ashore, onto an islet, F9, falling, R, quitting, a lake that freezes. Afterwards the traveller is as before: walking, torch, hands and all that hangs on them.
 
 `tests/canoe_views.gd` makes pictures and films of it. How is written at its top.
+
+**Linux, Godot 4.7.2, 28 December.** 0 failures in each of these, on the version without the canoe and again with it: route, combat, traveler, replay, hunt, `life.sh`, landmarks, content, tone, water, weather, walks, smooth, stride, steady, display, voyage, archery, daze, moonlight, wisp, leaks, poses, plots and fishing.
+
+- **`shared.sh` was run only with the canoe,** with 0 failures.
+- **After the wake was made smaller,** which is five numbers in `trip.gd`, the canoe's own test, route, combat, traveler, replay, hunt, plots and fishing were run once more. The rest were not.
+- **Not run:** accounts, sharing, select and `online.sh`.
+- **Not tried on a Mac:** how it feels under a real hand, how smoothly it runs and the colours by Metal. Nobody has heard the sounds yet, not even here.
