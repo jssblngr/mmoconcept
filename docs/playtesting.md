@@ -3540,7 +3540,7 @@ Version 0.97.0, protocol 88, archive 34, tile check `749682fc1d70`. [What was de
 | Alone by night, as it is now | 8 of 8 | 45 to 100% | 8 of 8 |
 | Two Fighters and a healer by night, the wolves where they were | 3 of 3 | 68 to 93% | |
 
-- **The whole way** is 6.4 km and took 17 minutes at a run, 13 of them to the fort. Alone, before the wolves moved, 3 of 3 got there.
+- **The whole way** is 6.4 km and took 17 minutes at a run, 13 of them to the fort. Alone by day, as it is now, 3 of 3 got there with 62 to 98% Health.
 - **Going home by day two of four fell,** both to the bristlebacks by the gate. By then it is done.
 - **The night is no harder than the day,** and that wasn't the plan. Something does come. Whoever keeps moving with a light is hardly touched.
 - **Expectations changed on purpose.** Both gifts can be earned now. `tests/deep.gd` had never looked at how far the animals range, because none had its den far enough in. Now one has, and it does.
