@@ -128,7 +128,7 @@ A Mauler takes about 22% more from a gloam hound and 17% less from a mossback. *
 
 And how you get them: "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?"
 
-**The creator on the first draft:** "Yes, borrow and pay is great. I just don't like that both healer and scholar borrow from earth. Wonder if that's worth reworking for balance somehow." *So borrow and pay is decided. The rest is proposed.*
+**The creator on the first draft:** "Yes, borrow and pay is great. I just don't like that both healer and scholar borrow from earth. Wonder if that's worth reworking for balance somehow." *So borrow and pay is decided.* On the ring below with its prices, and Flourish as mending that goes on by itself: **"like it! ship it!"** *So that is to be built, with the numbers as a first try.*
 
 ### Who lends to whom
 
@@ -190,9 +190,40 @@ So with one hurt it isn't worth it, with two it's about even, and with three it 
 - **The Hum,** a lesson proposed for the monastery, also lets mending go on for a few breaths. If both are built, the Hum should be the small version of this that's always there.
 - **It must stay a decision.** If everybody presses it at the start of every fight, the price is too low. If nobody does, it's too high. The two minutes are the number to try.
 - **Kindle is close to Kindling,** the lesson Ena teaches healers, and means the opposite trade. One of the two needs another name. The lesson is easier to change than the picture.
-- **Fortify sounds like armour.** With this meaning perhaps *Steady*.
+- **Fortify sounds like armour.** With this meaning perhaps *Steady*. There's time: it's built last.
 
-**The smallest experiment:** a Fighter's Kindle on one key in solo play, with its price. If it isn't exciting there, the other two won't be either.
+### Building it
+
+*For whoever builds it. Checked against `main` at 0.93.0. It doesn't need the elements: those are a step of their own.*
+
+**Now: Kindle and Flourish.** Fortify waits, because sitting still and the veil aren't in the game. A Traveller gets either of the two at half strength.
+
+| | How | Where |
+| --- | --- | --- |
+| **The numbers and words** | one file, `loans.json`: 15 seconds, 120 seconds, half as heavy, a quarter slower, and every line | beside `moonlight.json`, which is the model for all of it |
+| **What is kept** | what is running and for how long, and what is still owed to whom. Only the debt is saved. Signing out ends the gift and the debt begins. It counts down only while they're in the world, or signing out would be the way round it | a small `loan.gd`, as `moonlight.gd` does with the cold. A save without it reads as nobody owing anything |
+| **Kindle** | while it runs every blow and arrow does half as much again | `blow` and `pierce` in `encounter.gd`, where `Weapons.force` is |
+| **Burned low** | `recovery` times three quarters | `player.gd` `steady` |
+| **Flourish** | whoever is mended while it runs goes on at that healer's speed until it ends, without Spirit and without the healer's Health. Touched and held is both together | `transfer` in `care.gd`, and one step a moment for those who go on |
+| **Cold** | the cold there is, for 120 seconds. Whoever is cold already is refused | `moonlight.gd` `chill` |
+| **The key** | one line in `ALL` in `abilities.gd`. The bar and the page do the rest | with a refusal in words: "It's not a door that opens twice" |
+| **What others see** | a warm shimmer, a green one, and on whoever goes on mending as well. The bar that pays is pale, as Spirit is when cold | a byte in a traveller's row, so protocol and version go up |
+
+**Rules that are easy to forget**
+- The server decides all of it. The client only asks.
+- **Two healers' Flourish on one friend don't add up:** the quicker one counts. Otherwise three healers make somebody who can't fall.
+- It raises nobody, and it doesn't go on for whoever falls.
+- What goes on mending teaches the healer as if they had held it.
+- **Against the thing in the Blackspruce Kindle adds nothing near an ember,** where a blow counts double already. The creator asked to keep that strength.
+- Nobody can begin a second gift while one is running.
+
+**Who teaches it, and when.** *Proposed.* One lesson, once, at forty ranks towards one's own side. It stands in the middle of the chart, so it takes nothing away. A Fighter learns it from Ena, a healer from Seren. The words are the lore session's.
+
+**Ena's lesson Kindling gets another name** in `titles` in `teachers.json`. Only what is shown changes, never the id.
+
+**To measure before and after,** beside the usual suites: a company of three at 60, 150 and 400 ranks, forty fights each, without a loan, with one whenever it's free, and with one only when two are hurt. *It's right if the last wins clearly more than the first, and the second hardly more.* If "whenever it's free" is as good, the price is too low.
+
+**What only a person can say:** whether the moment feels big enough, and whether anybody misses the bar turning pale.
 
 ## How anybody finds out
 
