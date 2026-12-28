@@ -228,8 +228,8 @@ func boots() -> Array:
 	var f := Forge.new(5+number)
 	for s in [-1.0,1.0]:
 		var at := Vector3(s*.11,0,s*.03)
-		f.stick(at+Vector3(0,.02,.02),at+Vector3(0,.34,.04),.062,.075,Color("33271d"),8)
-		f.box(at+Vector3(0,.045,-.07),Vector3(.10,.09,.25),Color("33271d"),Basis(Vector3.UP,s*-.12))
+		f.stick(at+Vector3(0,.02,.02),at+Vector3(0,.34,.04),.062,.075,Color("7a5a3c"),8)
+		f.box(at+Vector3(0,.045,-.07),Vector3(.10,.09,.25),Color("7a5a3c"),Basis(Vector3.UP,s*-.12))
 	return [plain(f)]
 
 # ------------------------------------------------------------ eleven for supper
@@ -455,11 +455,11 @@ func grave() -> Array:
 			far = far/(1.0+.42*slid)+.11*sin(a*3.0+number*2.1)+.06*sin(a*7.0+number)+.04*sin(a*13.0)
 			var crack := exp(-pow((far-1.0)/(.045+.05*slid),2))*smoothstep(-.35,.6,sin(a*2.0+number*1.7)+.5*sin(a*5.0+number)+slid*1.5)*bad
 			# Dark where it has gone down, and raw paler earth on the lip where it broke.
-			var lip := exp(-pow((far-1.17)/.13,2))*lerpf(.25,1.0,bad)
-			var keep := lerpf(lerpf(.62,.13,bad),.85,smoothstep(.45,1.06,far))
-			var c := EARTH.darkened(1.0-keep).lightened(.16*lip).darkened(crack*.85)
+			var lip := exp(-pow((far-1.17)/.13,2))*bad*smoothstep(-.2,.9,sin(a-side*2.0+1.0)+.4*sin(a*4.0+number*1.3))
+			var keep := lerpf(lerpf(.62,.17,bad),.85,smoothstep(.30,1.10,far))
+			var c := EARTH.darkened(1.0-keep).lerp(EARTH.lightened(.15),.85*lip).darkened(crack*.85)
 			# Needles have come back over the older ones.
-			c.a = (1.62-far*.80 if far>.9 else 1.0)*lerpf(.55,1.0,bad)-.25*maxf(0.0,sin(x*4.1+number)*sin(z*3.3+number*2.0))
+			c.a = (1.50-far*.80 if far>.9 else 1.0)*lerpf(.55,1.0,bad)-.25*maxf(0.0,sin(x*4.1+number)*sin(z*3.3+number*2.0))
 			var clod := .05*slid*maxf(0.0,sin(x*9.0+z*7.0))*(1.0 if far<1.0 else 0.0)
 			points.append([x,z,.014+clod+(.05*bad if far>1.0 and far<1.18 else 0.0),c])
 	var out := [spread(points,COLS)]

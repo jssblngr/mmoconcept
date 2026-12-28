@@ -49,6 +49,15 @@ Eight lots of nine stones lie in the forest east and northeast of Fort Rostock, 
 - **Whoever you look at keeps still. The others creep closer.** One that nobody has watched for eight seconds or so runs in, raises its arm, strikes once and is gone.
 - **Step out of the light, or let the torch go out, and all of them come.**
 - **A flame calls them.** They want what is warm. They come to a torch from 42 m, to somebody without one from 32. When they have come, its light keeps them off. One torch never calls two lots of them.
+- **They mind the light that is really there** (0.93). A torch burns down, and with it both of those: how far off it calls them, and how far off it keeps them. With a fresh one nothing has changed.
+
+  | What the torch still gives | Keeps them off at | They stand at | Calls them from |
+  | --- | ---: | ---: | ---: |
+  | All of it, the first 20 minutes | 7.6 m | 7.0 m | 42 m |
+  | Three quarters, after 27 | 5.5 m | 4.8 m | 32 m, as with no light |
+  | Two fifths, after 33 | 3.2 m | 3.3 m | 32 m |
+  | Guttering, the last two minutes | 2.5 m | 1.8 m | 32 m |
+
 - **An ember in the hand** draws them from 46 m, and they rather go for whoever holds it. A blow on one within 4 m of an ember counts double.
 - **How a company wins:** when two people strike the same one in the light it reels for a second and a half. Let one in, fall on it together, and the rest leave.
 - **Nobody takes them one after another.** When one falls by a light, the others go up into the trees and don't come to that light again until it has moved 14 m or gone out, or four minutes have passed. Shoot at one and all of them are gone.

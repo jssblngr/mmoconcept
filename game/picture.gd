@@ -191,6 +191,9 @@ static func look_of(g) -> PackedByteArray:
 	if guised:
 		for n in guise:
 			b.append(n)
+	# Last, with a torch in either hand: how much it still gives.
+	if Protocol.TORCH in [worn.Left,worn.Right]:
+		b.append(Protocol.torch_byte(book.torch_gives()))
 	return b
 
 # With their number and name before it.
@@ -723,7 +726,7 @@ static func own_row(world,g) -> PackedByteArray:
 	b.encode_u8(85,clampi(bow.arrows,0,255))
 	# One's own shot is not told: they have seen it (world.gd row_of).
 	if guised:
-		b.append_array(look.slice(11))
+		b.append_array(look.slice(11,11+Protocol.Guise.FIELDS.size()))
 	if lit:
 		b.append(ceili(clampf(lit[0],0,1)*255))
 		b.append(roundi(clampf(lit[1],0,15.875)*8)|(128 if lit[2] else 0))
@@ -731,6 +734,8 @@ static func own_row(world,g) -> PackedByteArray:
 		b.append(p.beats)
 	if low:
 		b.append(floori(clampf(p.ember,0,1)*255))
+	if Protocol.TORCH in [g.book.worn.Left,g.book.worn.Right]:
+		b.append(look[-1])
 	return b
 
 # What there is besides, the same for most. extras: piles, finds, glass, eggs and

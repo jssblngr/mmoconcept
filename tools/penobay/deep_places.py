@@ -17,7 +17,7 @@ else:
     import frontier
 
 # name, x, n, how wide, how high, turned
-CURTAINS = [("CurtainNorth",7348,4890,30.,6.2,4),("CurtainMiddle",7368,4224,54.,7.6,4),("CurtainSouth",7431,3652,38.,6.2,4)]
+CURTAINS = [("CurtainNorth",7348,4890,30.,6.2,4),("CurtainMiddle",7385,4224,54.,7.6,4),("CurtainSouth",7434,3652,38.,6.2,4)]
 EAST = 270          # which way a suit is turned to look there
 WEST = 90
 CAMERA = 210

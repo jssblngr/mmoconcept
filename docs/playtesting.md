@@ -3413,3 +3413,31 @@ Version 0.92.0, protocol 83, archive 30 as before. The creator, of fishing with 
 - **`hands` misses its speed limit on the slow cloud computer,** with this and without it: five turns each on 0.90.0 and on this gave 330 to 341 and 329 to 363 microseconds a step, where 300 is the limit. On GitHub it passes.
 
 **Needs the Mac.** Whether **Q** is easy to find, whether the colours of the float read at a glance, whether losing a lure is a sting or a nuisance, and the whole [route](crafting/fishing.md#mac-route).
+
+## 0.94 · The woods go on
+
+Version 0.94.0, protocol 85, archive 31, tile check `37f2ef641dfe`. Everything about it is on [its spoiler page](deep-forest.md).
+
+`tests/deep.gd` is new: every place can be reached, nobody gets out at the far side or behind a curtain, no ground is cut off, the lanes can be walked, and how many wake in a pack. `tests/deep_views.gd` draws pictures.
+
+**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** 0 failures in the seven core suites (route, combat, traveler, hunt, replay, settlement, respawn), `life.sh`, `shared.sh`, `online.sh`, `tools/shun.sh`, `tools/torches.sh`, accounts, sharing, `select -- client`, deep, dragged, shun, torches, tiles, chunking, workshop, content, creatures, roads, danger, folk, needs, tone, wire, shared, named, weapons, night, satchel and balance. The bake: 1026 tiles, 0 problems.
+
+**Not tried on a Mac.** Nobody has heard its sounds, and nobody knows how smoothly it runs there.
+
+## 0.93 · Torches burn out
+
+Version 0.93.0, protocol 84, archive 31. [What was decided](decisions.md#28-december--torches-burn-out) · [How it works](technical-architecture.md#093--torches-burn-down)
+
+`tests/torches.gd` is new: how long it lasts against the length of a night, that it burns only when lit and only while somebody is there, each line once, the next one from the last, the save after a crash and after signing out, older saves and spoilt numbers, what each client is told, the belt, Nib and those who give one away, what minds the light, the key that hurries it, and the game itself with its light and smoke. `sh tools/torches.sh` plays it with a real server and two clients: both see the same of one torch, a client that claims a fresh one gets nothing by it, and it comes back as far burned as it was. `tests/torch_views.gd` draws it.
+
+![Fresh, two thirds burned, low, guttering, out, as a Mac draws it](art/torches/strip.jpg)
+
+**With a fresh torch nothing has changed** for what minds one. `tests/shun_fights.gd -- light company` before and after, the same nights: every figure in all twelve rows is the same.
+
+**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** 0 failures in the seven core suites (route, combat, traveler, hunt, replay, settlement, respawn), `life.sh`, `online.sh`, `shared.sh`, `tools/shun.sh`, `tools/dragged.sh`, `tools/torches.sh`, accounts, sharing, `select -- client`, torches, night, picture, wire, content, satchel, shared, chunking, weather, moonlight, dragged, shun, chest, bar, clothes, weapons, archery, system, untraining, training, needs, named, kindling, fishing, forge, hands, born, ember, embers, care, coach, crowd, voyage, hearths, indoors, tavern, roofs, halfway, lagoon, wisp, earth, granary, signs, scribe, tone, teachers, toll, tibb, mayors_house, cabin, lighthouse, guise, giving, blows, daze, delivery, atlas, worn, hive, barrow, poses and creatures.
+
+- **`expedition` fails nine checks,** and the same nine without this change. It is one of the three that are left out until somebody moves them to today's land.
+- **Expectations changed on purpose.** A new traveller has three torches. Nib's stall has a second thing for sale, so what he buys begins at number 3, four goods to a page.
+- **Joined with 0.91.0 the same day,** and all thirteen groups of the [tests that run by themselves](#tests-that-run-by-themselves) are green on `689f274c`, the native part and `tools/torches.sh` among them.
+- **Not run:** throng and battle, which only measure.
+- **Not tried on a Mac.** The pictures were drawn on Linux, both ways the game can draw. Nobody has heard the crackling yet, and nobody has played a whole night with one torch.

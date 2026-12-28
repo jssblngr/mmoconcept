@@ -72,6 +72,7 @@ const Named = preload("res://named.gd")
 var neighbors := preload("res://neighbors.gd").new()
 # The way over the lagoon: solo play works it out, online the server says.
 const Lagoon = preload("res://lagoon.gd")
+const Torch = preload("res://torch.gd")
 var lagoon
 var lagoon_view
 var pool_view         # moonpool_view.gd, the pool on the hill. Not on the server.
@@ -561,12 +562,46 @@ func toggle_torch(other: bool):
 	if fight.player.health<=0:
 		return
 	var now: String = book.holding(book.TORCH)
+	if not other and next_due():
+		next_torch()
+		return
 	var hand: String = book.free_hand() if now=="" else ""
 	if other:
 		hand = "Right" if now=="Left" else "Left" if now=="Right" else "Right" if hand=="Left" else "Left"
 	take_torch(hand)
 
+# Whether F lights another from the one in their hand, where otherwise it puts it out.
+func next_due() -> bool:
+	return book.holding(book.TORCH)!="" and book.torch_stage()==Torch.STUB and book.bag.has(book.TORCH)
+
+# The next one, lit from what is left of this one (torch.gd).
+func next_torch():
+	if net:
+		net.send("wear",book.TORCH,"next")
+	elif Torch.next(book):
+		refresh()
+		fight.log_event(book.torch_line())
+		persist()
+
+# What the one in their own hand gives. Online the server says it with every picture
+# (shared.gd), and until it has, by how it looked at the belt.
+func torch_gives() -> float:
+	if not net:
+		return book.torch_gives()
+	return hero.torch.told if hero.torch else Torch.about(book.torch_stage())
+
+# Development, solo only: a night of their torch in a minute (torch.gd hurry), and then
+# their own torches back as they were.
+func hurry_torch():
+	Torch.hurry(book,book.hurried.is_empty())
+	fight.log_event("Development · your torch burns a night in a minute. Shift+L again for your own torches as they were" if book.hurried else "Development · your own torches, as they were")
+	refresh()
+	persist()
+
 func take_torch(hand: String):
+	if hand=="next":
+		next_torch()
+		return
 	if net:
 		net.send("wear",book.TORCH,hand.to_lower() if hand else "off")
 		return
@@ -780,7 +815,12 @@ func _unhandled_input(event):
 				else:
 					open_page("system")
 			KEY_I: open_page("satchel")
-			KEY_L: open_page("ledger")
+			KEY_L:
+				# With Shift, development, solo only: a night of the torch in a minute.
+				if not event.shift_pressed:
+					open_page("ledger")
+				elif not net and not voyage and not event.is_command_or_control_pressed():
+					hurry_torch()
 			KEY_M:
 				if not event.is_command_or_control_pressed():
 					open_page("map")
@@ -1239,7 +1279,7 @@ func _physics_process(dt: float):
 	if book.moon.on and Moonlight.burn(book,dt):
 		persist()
 	fight.roster.hour = clock.hour
-	fight.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),fight.roster.clock,[[motion.point,fight.player.facing,book.holding(Wardrobe.TORCH)!="",fight.care.equipped(book),motion.rain(),preload("res://shun.gd").blue(Moonlight.shown(book))]] if fight.player.health>0 and motion.storey==0 else [])
+	fight.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),fight.roster.clock,[[motion.point,fight.player.facing,book.torch_gives(),fight.care.equipped(book),motion.rain(),preload("res://shun.gd").blue(Moonlight.shown(book))]] if fight.player.health>0 and motion.storey==0 else [])
 	if fight.player.health>0:
 		var spirit: float = fight.player.spirit
 		var hp: float = fight.player.health
@@ -1347,6 +1387,21 @@ func weathered():
 		refresh()
 		fight.log_event(weather.DOUSED)
 		persist()
+	if book.holding(book.TORCH):
+		# Their torch burns down (torch.gd; world.gd burned_down on the server).
+		var was: int = book.torch_stage()
+		var word := Torch.burn(book,World.WEATHER_TICKS*World.DT*Torch.haste(book))
+		if word:
+			fight.log_event(word)
+		if word or book.torch_stage()!=was:
+			refresh()
+			persist()
+		else:
+			if aboard():
+				canoe.burn()         # theirs stands at the bow
+			else:
+				hero.show_torch(book.holding(book.TORCH),book.torch_gives())
+			dirty = dirty or fposmod(book.burned,Torch.KEEPS_COUNT)<1.0
 	var from: Vector2 = motion.point
 	var line := "" if canoe and canoe.minds() else Services.ice(book,fight.engaged!=null)
 	if line:
@@ -2030,7 +2085,7 @@ func refresh():
 	hold_out(true)
 	arm_self()
 	hero.outfit_from(book)
-	hero.show_torch(book.holding(book.TORCH))
+	hero.show_torch(book.holding(book.TORCH),torch_gives())
 	hero.show_bow(fight.archery.bow)
 	if canoe:
 		canoe.dress()

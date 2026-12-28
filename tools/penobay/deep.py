@@ -170,7 +170,7 @@ def hills(out):
     floor = floor+(9*(fbm(x,n,240,921)-.5)+4*(fbm(x,n,90,922)-.5))*ease(5640,5900,x)*(1-.6*ease(6900,7050,x))
     shut = np.maximum(-open_,0)
     # Behind the curtains: the broad way goes down, the long one climbs.
-    beyond = lambda e,m,far: ease(m+2,m+far,n)*(1-ease(34,60,abs(x-e)))
+    beyond = lambda e,m,far: ease(m+2,m+far,n)*(1-ease(m+far+40,m+far+90,n))*(1-ease(34,60,abs(x-e)))
     floor = floor-(floor-.6)*beyond(7384,4224,62)
     floor = floor+21*beyond(7432,3652,74)
     # Rock between the ways: hummocks, higher the wider they are.

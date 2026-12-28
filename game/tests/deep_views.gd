@@ -1,7 +1,7 @@
 # SPOILERS. Renders of the deep Blackspruce at play zoom, for review. Not pass or fail.
 #   xvfb-run -a -s "-screen 0 1280x720x24" godot --audio-driver Dummy --rendering-driver opengl3 --fixed-fps 60 \
-#     -s tests/deep_views.gd -- out=/tmp/deep name:east,north:hour[:moon[:zoom[:torch]]] ...
-# torch is left or none. "plan=600" looks straight down on so many metres instead.
+#     -s tests/deep_views.gd -- out=/tmp/deep name:east,north:hour[:moon[:zoom[:torch[:burned]]]] ...
+# torch is left or none, burned how many minutes it has burned. "plan=600" looks straight down on so many metres instead.
 extends SceneTree
 
 func _initialize():
@@ -35,6 +35,8 @@ func run():
 		scene.clock.moon = float(shot[3]) if shot.size()>3 and shot[3] else 14.0
 		scene.zoom = float(shot[4]) if shot.size()>4 and shot[4] else 18.0
 		scene.book.worn.Left = "torch" if shot.size()>5 and shot[5]=="left" else ""
+		scene.book.burned = float(shot[6])*60.0 if shot.size()>6 and shot[6] else 0.0
+		scene.hero.show_torch("")          # a torch in the hand only ever sinks slowly
 		scene.refresh()
 		scene.sync_view()
 		scene.vista.update(at,10.0)

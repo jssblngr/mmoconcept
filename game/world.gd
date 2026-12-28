@@ -29,6 +29,7 @@ const Moonlight = preload("res://moonlight.gd")
 const Dragged = preload("res://dragged.gd")
 const Furrows = preload("res://furrows.gd")
 const Moonpool = preload("res://moonpool.gd")
+const Torch = preload("res://torch.gd")
 const DT := 1.0/60
 # Where travellers rest: the font marker on the tiles (world/map.gd).
 static var FONT: Vector2 = preload("res://world/map.gd").shared().font_point()
@@ -576,7 +577,7 @@ func leave(who: String):
 	g.expires = tick+480
 	# What is left of the Moon's light, and of the cold, goes with them. Their own
 	# goes out.
-	g.dirty = g.dirty or not Moonlight.idle(g.book)
+	g.dirty = g.dirty or not Moonlight.idle(g.book) or g.book.holding(Wardrobe.TORCH)!=""
 	Moonlight.put_out(g.book)
 	checkpoint(g)
 	if not g.threatened():
@@ -681,6 +682,11 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 			return {}
 		if ready_ and not g.book.stone:
 			f.care.release()
+		f.log_event(g.book.torch_line())
+	elif verb=="wear" and id==Wardrobe.TORCH and key=="next":
+		# The next one, lit from this one while it still burns (torch.gd).
+		if not Torch.next(g.book):
+			return {}
 		f.log_event(g.book.torch_line())
 	elif verb=="wear" and key in ["on","off"]:
 		if Wardrobe.ITEMS.get(id,{}).get("slot","")==Named.NECK and g.threatened():
@@ -842,6 +848,20 @@ func rained_on(g: Guest):
 		g.changed = true
 		g.dirty = true
 
+# Their torch burns down while it is lit and they are here (torch.gd).
+func burned_down(g: Guest):
+	if not g.peer or g.book.holding(Wardrobe.TORCH)=="":
+		return
+	var was: int = g.book.torch_stage()
+	var line := Torch.burn(g.book,WEATHER_TICKS*DT)
+	if line:
+		g.fight.log_event(line)
+	if line or g.book.torch_stage()!=was:
+		g.changed = true
+		g.dirty = true
+	elif fposmod(g.book.burned,Torch.KEEPS_COUNT)<WEATHER_TICKS*DT:
+		g.dirty = true
+
 # Yesterday's errands are over (needs.gd).
 func turned_over(g: Guest):
 	var muddy: bool = g.book.earth.mud>0
@@ -898,6 +918,7 @@ func live():
 		# held up everybody's next step.
 		if (tick+g.number)%WEATHER_TICKS==0:
 			rained_on(g)
+			burned_down(g)
 			thawed(g)
 			turned_over(g)
 			waned(g)
@@ -1422,7 +1443,7 @@ func look_about(everybody: Array):
 	for g: Guest in everybody:
 		if g.up and g.fight.motion.storey==0:
 			var f = g.fight
-			rows.append([g.at,f.player.facing,g.book.holding(Wardrobe.TORCH)!="",f.care.equipped(g.book),f.motion.rain(),Encounter.Shun.blue(Moonlight.shown(g.book)) if not Moonlight.idle(g.book) else 0.0])
+			rows.append([g.at,f.player.facing,g.book.torch_gives(),f.care.equipped(g.book),f.motion.rain(),Encounter.Shun.blue(Moonlight.shown(g.book)) if not Moonlight.idle(g.book) else 0.0])
 	habitat.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),habitat.roster.clock,rows)
 
 # Each traveller fights with the creatures near them, in roster order.
@@ -1878,7 +1899,9 @@ func row_of(who: String) -> Array:
 		1 if p.giving>0 else 0,p.beats if p.giving>0 else 0,g.book.earth.mud>0,p.ember,
 		# Whether they show the clothes they wear, whether what hangs at their hip
 		# is away, and their gloves.
-		g.book.geared and g.book.body!=Wardrobe.HOODED,g.book.sheathed,g.book.worn.get("Gloves","")]
+		g.book.geared and g.book.body!=Wardrobe.HOODED,g.book.sheathed,g.book.worn.get("Gloves",""),
+		# What a torch in their hand gives.
+		g.book.torch_gives()]
 
 # And as anybody else is told it.
 func row_seen(who: String) -> Array:

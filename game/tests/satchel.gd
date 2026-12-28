@@ -241,9 +241,9 @@ func solo():
 	scene.interact()
 	await process_frame
 	var talk = scene.talk
-	check(talk.picks.slice(0,4)==["crown","grain","silk","quill"],"choices are numbered in reading order (%s)" % [talk.picks])
-	key(scene,KEY_2)
-	check(b.bag.grain==19 and b.glints==2,"2 sells one barley")
+	check(talk.picks.slice(0,5)==["crown","torch","grain","silk","quill"],"choices are numbered in reading order (%s)" % [talk.picks])
+	key(scene,KEY_3)
+	check(b.bag.grain==19 and b.glints==2,"3 sells one barley")
 	var every: Rect2 = talk.choices.find_key("all grain")
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
@@ -252,7 +252,7 @@ func solo():
 	talk._gui_input(click)
 	check(not b.bag.has("grain") and b.glints==40,"the rest in one click")
 	await process_frame
-	check(talk.picks.slice(0,4)==["crown","grain","silk","quill"] and talk.choices.find_key("all grain")==null,"the empty row stays, without buttons")
+	check(talk.picks.slice(0,5)==["crown","torch","grain","silk","quill"] and talk.choices.find_key("all grain")==null,"the empty row stays, without buttons")
 	talk._gui_input(click)
 	check(b.glints==40,"a second click on it does nothing")
 	key(scene,KEY_9)
@@ -352,6 +352,18 @@ func windows():
 		var talk := Rect2(scene.talk.position,Vector2(scene.talk.WIDE,scene.talk.MOST))
 		check(Rect2(Vector2.ZERO,view).encloses(window) and Rect2(Vector2.ZERO,view).encloses(dock) and Rect2(Vector2.ZERO,view).encloses(talk),"inside the screen at %s" % size)
 		check(not window.intersects(dock) and not talk.intersects(dock) and talk.position.x>view.x*.5+100,"apart from each other and clear of the middle at %s" % size)
+	# Whatever the cursor rests on says what it is: the weapon and the ember too.
+	b.profession = "Healer"
+	b.stone = true
+	key(scene,KEY_I)
+	for i in 3:
+		await process_frame
+	var over := []
+	for rect in panel.slots:
+		over.append(panel.slots[rect][0])
+		check(panel._get_tooltip(rect.get_center())!="" or over[-1]=="","%s says what it is" % over[-1])
+	check("sword" in over and "stone" in over,"weapon and ember among them (%s)" % [over])
+	panel.toggle()
 	# Everything in any bag there is has a cell to be drawn in.
 	for id in Book.BAGS:
 		b.pack = id

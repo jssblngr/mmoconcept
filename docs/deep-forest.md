@@ -4,7 +4,7 @@
 
 **Creator direction, 27 December.** "Go ahead and create a version of the deep forest based on our lore and plan. Be creative and include some creepy areas with dead Requisite etc :)"
 
-**A first version, on `claude/lore-deep-forest`.** Built and tested on Linux, never seen on a Mac. The land, the places and every number are proposals until the creator has walked through them.
+**A first version, 0.94, on `claude/lore-deep-forest`.** Built and tested on Linux, never seen on a Mac. The land, the places and every number are proposals until the creator has walked through them.
 
 ![The land as it is built](art/deep/map.jpg)
 
@@ -89,12 +89,32 @@ Ask Rook what's beyond the trees, Brin who comes in by the gate, and Oswin who's
 - **After a change:** `python3 tools/penobay/build_world.py --force`, then `python3 tools/penobay/stones.py roll` if clearings moved (and build again), `cd game && godot --headless --import && godot --headless -s world/rebake.gd`. `python3 tools/penobay/deep_map.py` draws the map above.
 - **`tests/deep.gd`** finds out on foot that every place can be reached and left, that there is one way in, that the curtains hold, that no ground is cut off, that nobody is dragged out of reach, and that no animal has its home past the quiet. `-- walk` walks the lanes and times them. `tests/deep_views.gd` makes the pictures.
 
+## When a torch burns down out here
+
+![One and the same spot by night: a fresh torch, and one in its last minute](art/deep/torch-low.jpg)
+
+A torch burns for 36 minutes of being lit, and the way to a curtain and back takes 17 to 20 at a run, longer for whoever looks about. *Bots, six nights each, ninety seconds, 150 ranks, at the lots deep in. A first look, not a balance.*
+
+| | Alone | Three, back to back or together |
+| --- | --- | --- |
+| Stand with a fresh torch | 5 of 6 still up | |
+| It goes out after 40 s, and the next is lit from it before that | 5 of 6 | 6 of 6, 36 Health lost |
+| It goes out, the next is lit two seconds later | 6 of 6 | |
+| It goes out after 40 s and there is no other | **0 of 6,** down after about 50 s | 6 of 6, 194 Health lost |
+| Run home along the lane with a fresh torch | 6 of 6, 15 Health lost | |
+| Run home, and it goes out after 10 s | **3 of 6** | **3 of 6 nights with all still up,** 265 Health lost |
+
+- **A spare one makes all the difference,** and two seconds of dark between them do no harm.
+- **Alone with none left** whoever stands lasts about ten seconds longer than the light. Whoever runs has an even chance.
+- **Three without a light are better off standing together** than running, because running pulls them apart.
+- **By day** it only gets dim. Nothing gets up.
+
 ## Not right yet
 
 - **Nobody has seen it on a Mac.** Darkness, mist and the threads above all have to be judged there.
 - **The painted map ends at the fort,** and so do the travel map and the chart. The ledger's marker walks off the painted country. On the paintings the mountains right behind the fort would have to become forest and low ridges.
 - **Moss on the north side of the trunks** is left out: the camera only ever sees the south side.
-- **None of the passes goes on yet.** Behind the curtains the ground only hints at where they lead.
+- **None of the passes goes on yet.** Behind the curtains the ground goes down, climbs or narrows to a crack, but over the top of a curtain one can hardly tell which.
 - **The outer ridges** are bare slopes with few trees. Nobody stands there, but one sees them from the passes.
 
 ## What it costs
