@@ -181,7 +181,7 @@ def hills(out):
         d = x+(fbm(x,n,300,924+k,2)-.5)*100-middle
         back = np.maximum(back,high*np.where(d<0,ease(-58,-14,d),1-ease(4,62,d))*(.45+.95*fbm(x,n,110,944+k,3)))
     back = np.maximum(back,40*ease(7450,7600,x))
-    floor = floor+back*ease(2,17,shut)
+    floor = floor+back*ease(7,24,shut)      # not into the lane: nobody walks on the wall
     t = ease(-85,-4,zone)
     # A little past the open ground everything gives way to the mountains there were.
     land = out+(floor-out)*t
