@@ -118,6 +118,9 @@ func refused(w,scribe):
 	check(scribe.troubled,"a save that fails is known")
 	w.step()
 	check(g.fight.events.has("Save failed. Check server."),"and said: %s" % [g.fight.events])
+	# That step has tried again already, on the other thread. Once that has failed
+	# as well, the next step knows, and not before.
+	scribe.flush()
 	DirAccess.remove_absolute(real+".new")
 	w.step()
 	scribe.flush()
