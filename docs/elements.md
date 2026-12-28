@@ -132,7 +132,7 @@ And how you get them: "The fighter and healer arcs pull those bonuses by taking 
 
 ### Who lends to whom
 
-**Everybody borrows from the next corner round, and lends to the one before.** So each of the three lends once.
+**Everybody knocks at the next door along.** It's the order of the first story, which everybody in Pebblewick knows: the Nobody went to the Earth, then to the Sun, then to the Moon. So each of the three lends once. *The lore session came to the same ring from the story, on its own, as this page did from the sums:* [Knocking next door](lore.md), on `claude/lore`.
 
 | | Borrows from | Because it lends | And the pair needs it |
 | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ There are only two ways in which each lends once and nobody to their own. The ot
 
 | | For fifteen seconds | Worth | For two minutes after | Costs |
 | --- | --- | --- | --- | --- |
-| **A Fighter: Kindle** | blows half as heavy again | 4 to 9 blows, one full bar of Balance | **burnt out:** Balance comes back a quarter slower | about two bars |
+| **A Fighter: Kindle** | blows half as heavy again | 4 to 9 blows, one full bar of Balance | **burned low:** Balance comes back a quarter slower | about two bars |
 | **A healer: Flourish** | mending costs no Spirit | one full pool | **cold:** Spirit hardly comes back | about two pools |
 | **A scholar: Fortify** | what you hold stays held. One bite doesn't wake you from sitting or end the veil | | **heavy:** slower on your feet | |
 | **A Traveller** | any of the three, half as strong | | that lender's price | |
@@ -156,7 +156,7 @@ There are only two ways in which each lends once and nobody to their own. The ot
 *Calculated:* `python3 tools/elements.py harmony`. The healer's gift is worth 0.8 to 1.1 pools at every rank from 20 to 1,000, and after two minutes of cold they're down by about one. With ten minutes, as after moonlight, they'd be down by nearly nine, and nobody would ever borrow.
 
 - **Each price hits what that class lives on:** Balance, Spirit, and for a scholar, who can't fight, the legs.
-- **Nobody lends to somebody who still owes them.** So it never adds up. *The cold is one and the same, whether from moonlight or from Flourish: a healer who has lit the blue light can't borrow from the Moon until they're warm again.* A scholar can, since they borrow from the Earth.
+- **The same door doesn't open twice until it's paid.** So it never adds up. *The cold is one and the same, whether from moonlight or from Flourish: a healer who has lit the blue light can't borrow from the Moon until they're warm again.* A scholar can, since they borrow from the Earth.
 - **In a long fight you pay before it's over.** So it's for finishing something, or for saving somebody, and not for beginning.
 - **You can owe all three only if you belong to none of them.** A Traveller who borrows from everybody at once is, for two minutes, *thrice owed*. Nobody ever says so.
 - **Fortify does nothing in a fight,** so it keeps to "we don't want scholar's to be impactful on combat".
@@ -167,6 +167,7 @@ There are only two ways in which each lends once and nobody to their own. The ot
 
 - **One key.** That's within "one or two maybe at best". I'd let it take the place of the two arts I had proposed for the last doors, [the shout and the flare](classes.md#what-an-art-on-a-key-has-to-be). One idea that everybody shares is better than two that nobody sees for a year.
 - **Everybody can see it:** a warm shimmer on a Fighter, blue-green at a healer's hands. So friends know that now is the moment.
+- **The Requited never borrow,** on principle, and none of them teaches it. *The lore session's.*
 - **You learn it from somebody on the lender's side.** A Fighter asks a healers' teacher for one lesson, a healer goes to the Moon's people, a scholar to a Fighters' captain.
 - **Later, perhaps:** a companion who leans the lender's way and stands beside you vouches for you, and you owe for half as long. So a Fighter borrows best next to a healer, a healer next to a scholar, and a scholar next to a Fighter.
 
