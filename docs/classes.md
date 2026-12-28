@@ -1206,6 +1206,16 @@ Seren's two lessons stand at the Moon's corner and pull hard, more than a rank f
 
 - **The Moon's deepest lessons belong there.** Pip is the door, Seren the hallway, these are the rooms. So no more trainers for the Moon's corner in town, until the creator has said who teaches what there. Seren's two lessons, the deep pool and sitting still, are enough to live on until then. **A session of its own works out the Refuge and the scholars' skills,** on `claude/lore-refuge`, in `docs/longreach.md`.
 - **It gives scholars what they lacked:** somewhere to go by day, and people who are awake at night.
+- **What scholars learn beyond the light,** *decided by the creator, 28 December. The rules and the places on the chart are proposed:*
+
+| | What it is | Stands at, Earth, Sun, Moon | Who can keep it beside their own |
+| --- | --- | --- | --- |
+| **Looking at a creature** | Stand still and learn its manner, strength and weaknesses. More with training | .15 .15 .70 | anybody but a pure Fighter or healer |
+| **Lending the light** | To one friend, far on to everybody near. It leaves them warm. Only after Pip's tenth | .15 .15 .70 | the same |
+| **Finding the fallen** | Your own thread points to their body, faint at first | 0 .50 .50 | **healers as well.** Nobody will want it more |
+| **Weather, moon, tides, stars** | A deep path. Perhaps, far on, a hole in the rain | .05 .05 .90 | scholars |
+
+  *Still open with the creator: a veil that hides you from creatures, hidden luck, and seeing from afar.* All of it in `docs/longreach.md` on `claude/lore-refuge`.
 - **Canoes,** "it requires 25 ranks (?) in order to use one". **That lesson stands in the middle of the chart,** a Traveller's skill like finding ways and wading, since anybody may want to cross a lake. *Decided by the creator, 27 December.* So it pulls on nothing, and nothing takes it away. In one skill 25 lessons cost what a Fighter of 200 ranks gathers in about an hour of play in good company.
 
 ## The book
