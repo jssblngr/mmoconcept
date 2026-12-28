@@ -546,6 +546,8 @@ func toggle_stone():
 func draw_blade(out: bool):
 	if fight.player.health<=0 or stage.at_it:
 		return
+	if (crowded_out() if out else book.worn.Right==book.TORCH) and not surely():
+		return
 	if net:
 		net.send("blade","","on" if out else "off")
 	elif book.sheathe(not out):
@@ -624,20 +626,31 @@ func hurry_torch():
 	refresh()
 	persist()
 
-# The Sun's own fire (sunfire.gd) is put out only when they ask twice.
+# The Sun's own fire (sunfire.gd) is put out only when they ask twice. Whether to go on
+# with something that would do it.
 const SURE := 4000           # milliseconds between the two, at most
 var _asked := -SURE
+func surely() -> bool:
+	if not Sunfire.hers(book):
+		return true
+	var now := Time.get_ticks_msec()
+	if now-_asked>SURE:
+		_asked = now
+		fight.log_event(Sunfire.WORDS.flame)
+		return false
+	_asked = -SURE
+	return true
+
+# Whether a weapon in the right hand would leave none for the torch in it.
+func crowded_out() -> bool:
+	return book.worn.Right==book.TORCH and (book.worn.Left!="" or book.stone)
+
 func take_torch(hand: String):
 	if hand=="next":
 		next_torch()
 		return
-	if hand=="" and Sunfire.hers(book):
-		var now := Time.get_ticks_msec()
-		if now-_asked>SURE:
-			_asked = now
-			fight.log_event(Sunfire.WORDS.flame)
-			return
-		_asked = -SURE
+	if hand=="" and not surely():
+		return
 	if net:
 		net.send("wear",book.TORCH,hand.to_lower() if hand else "off")
 		return
@@ -658,6 +671,8 @@ func toggle_bow():
 	if fight.player.health<=0 or stage.at_it or aboard():
 		return
 	var out: bool = not fight.archery.bow
+	if out and fight.archery.LOAN in book.visits and not surely():
+		return
 	if net:
 		net.send("bow","","on" if out else "off")
 		return
@@ -675,6 +690,8 @@ func toggle_bow():
 # Another of their own weapons in hand (0.83). The server decides online.
 func take_arm(id: String):
 	if voyage or fight.player.health<=0 or stage.at_it:
+		return
+	if id in book.arms and crowded_out() and not surely():
 		return
 	if net:
 		net.send("arm","",id)
@@ -2842,6 +2859,9 @@ func respond(key: String):
 	var id := talk.speaker
 	if not talk.visible or key=="leave" or not in_talk(id) or threatened() or fight.player.health<=0:
 		talk.hide()
+		return
+	# A bow or a weapon that somebody puts into their hands.
+	if (id==Services.ARCHER and key==Services.BOW_TOPIC and fight.archery.LOAN not in book.visits or crowded_out() and key in book.Weapons.sold_by(id) and key not in book.arms) and not surely():
 		return
 	if key=="aid":
 		# Having your wounds tended is done sitting down.

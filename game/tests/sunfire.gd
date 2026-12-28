@@ -410,6 +410,36 @@ func played():
 	scene._asked -= scene.SURE+1
 	scene.toggle_torch(false)
 	check(Sunfire.hers(book),"and whoever asks again much later is warned again")
+	# Everything else that would do it, by a key or a click.
+	book.visits.append(scene.fight.archery.LOAN)
+	book.visits.append("unbound_moonstone")
+	for what in ["bow","empty hand","sword beside an ember","weapon beside an ember"]:
+		scene._asked = -scene.SURE
+		scene.fight.archery.take_up(false)
+		book.show_stone(false)
+		scene.fight.player.sheathed = false
+		book.bag["torch"] = 3
+		book.hold("torch","Left" if what=="bow" else "Right")
+		if "ember" in what:
+			check(book.show_stone(true) and book.holding("torch")=="Right","an ember in the left")
+		Sunfire.light(book)
+		scene.fight.events.clear()
+		var act_ := func():
+			match what:
+				"bow": scene.toggle_bow()
+				"empty hand": scene.draw_blade(false)
+				"sword beside an ember": scene.draw_blade(true)
+				_: scene.take_arm(book.wielded())
+		act_.call()
+		check(Sunfire.hers(book) and Sunfire.WORDS.flame in said(book),"%s: warned" % what)
+		act_.call()
+		check(not Sunfire.hers(book) and book.holding("torch")=="","%s: and then done" % what)
+	book.show_stone(false)
+	scene.fight.archery.take_up(false)
+	book.hold("torch","Right")
+	Sunfire.light(book)
+	scene.draw_blade(true)
+	check(Sunfire.hers(book) and book.holding("torch")=="Left","where there is a hand left for it nobody is warned")
 	for hour in [12.0,23.0]:
 		key(KEY_E,true)
 		await process_frame
