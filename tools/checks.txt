@@ -1,0 +1,73 @@
+# What tools/check.py runs. Every game/tests/*.gd is run unless it is left out below, so
+# a new test needs no line here. Give it one if it takes over half a minute, or needs words.
+#
+# run NAME SECONDS [words]    about how long it takes on GitHub, to share the work out evenly
+# together NAME SECONDS       a tools/NAME.sh with a real server and real clients, run by itself
+# leave NAME why              a * stands for anything. Run by hand, or by a script of its own
+
+run chat 10 -- client name=Mara
+run company 30 -- client name=Mara
+run draw 10 -- client name=Mara
+run select 10 -- client name=Mara
+
+together born 60
+together chest 30
+together coach 60
+together dragged 120
+together ember 120
+together fishing 120
+together forge 60
+together hands 60
+together life 45
+together moon 120
+together online 170
+together returning 60
+together rocks 60
+together shared 155
+together shun 120
+together snow 60
+together tibb 60
+together wisp 30
+
+leave *_views pictures to look at, and they need a screen
+leave *_peers the two players of tools/*.sh
+leave angle_study pictures to look at
+leave character_studio pictures to look at
+leave characters pictures to look at
+leave common pictures to look at
+leave fine pictures to look at
+leave first_steps pictures to look at
+leave homecoming pictures to look at
+leave journey pictures to look at
+leave outing pictures to look at
+leave traverse pictures to look at
+leave turntable pictures to look at
+leave views pictures to look at
+leave roles pictures to look at, and they need a screen
+leave arms measures, and passes or fails nothing
+leave battle measures, and passes or fails nothing: tools/battle.sh
+leave battlefield a battle to stand in: Battle Kettlewick.command
+leave climb measures, and passes or fails nothing
+leave cost measures, and passes or fails nothing
+leave daze_start measures, and passes or fails nothing
+leave embers measures, and passes or fails nothing
+leave evenings measures, and passes or fails nothing
+leave first_ranks measures, and passes or fails nothing
+leave peoples measures, and passes or fails nothing
+leave prey measures, and passes or fails nothing
+leave purse measures, and passes or fails nothing
+leave server_cost measures, and passes or fails nothing
+leave swift measures, and passes or fails nothing
+leave throng measures: tools/throng.sh
+leave weigh measures: tools/weigh.sh
+leave weigh_ear part of tools/weigh.sh
+leave duel shared by others
+leave party shared by others
+leave places shared by others
+leave smooth_probe shared by others
+leave stand_in_land shared by others
+leave life tools/life.sh
+leave melee tools/melee.sh, which needs the native part
+leave online tools/online.sh
+leave peers tools/shared.sh
+leave returning tools/returning.sh

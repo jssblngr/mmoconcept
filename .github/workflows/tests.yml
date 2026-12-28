@@ -1,0 +1,126 @@
+# Runs the tests for every change to main, and to the branches changes are made on, so that
+# most mistakes are seen before they get there. What is run stands in tools/checks.txt, and
+# how in tools/check.py. docs/playtesting.md says how to read the outcome.
+name: Tests
+on:
+  push:
+    branches: [main, "claude/**"]
+    # Words and pictures for people to read change nothing the tests look at.
+    paths-ignore: ["docs/art/**", "docs/releases/**", "README.md", "docs/whats-new.md", "docs/project-status.md"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  # On a branch only the newest matters. On main every one is seen through.
+  group: tests-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.sha || 'newest' }}
+  cancel-in-progress: true
+env:
+  GODOT_VERSION: 4.7.2
+  GODOT_SHA256: cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4
+jobs:
+  # Godot turns every picture, model and sound into its own form first, which takes some
+  # minutes. Done once and kept until one of them changes.
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      key: ${{ steps.key.outputs.key }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: key
+        run: echo "key=import-$GODOT_VERSION-$(git ls-files -s game | grep -vE '\.(gd|uid|json|md|txt|tscn|tres|gdshader|gdshaderinc|godot)$' | sha256sum | cut -c1-20)" >>"$GITHUB_OUTPUT"
+      - id: kept
+        uses: actions/cache@v6
+        with:
+          path: |
+            game/.godot
+            godot
+          key: ${{ steps.key.outputs.key }}
+          restore-keys: import-4.7.2-
+      - name: Godot
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p godot
+          if [ ! -x godot/godot ]; then
+            curl -sSfL --retry 3 -o godot.zip "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION-stable/Godot_v$GODOT_VERSION-stable_linux.x86_64.zip"
+            echo "$GODOT_SHA256  godot.zip" | sha256sum -c
+            unzip -q godot.zip -d godot && rm godot.zip
+            mv "godot/Godot_v$GODOT_VERSION-stable_linux.x86_64" godot/godot
+          fi
+      - name: Import
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          cd game
+          ../godot/godot --headless --import 2>&1 | grep -E "ERROR|Parse Error" | sort | uniq -c | head -20 || true
+          du -sh .godot
+
+  suites:
+    needs: import
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    name: Suites ${{ matrix.part }}
+    steps: &steps
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            game/.godot
+            godot
+          key: ${{ needs.import.outputs.key }}
+          fail-on-cache-miss: true
+      - name: Ready
+        run: |
+          echo "$PWD/godot" >>"$GITHUB_PATH"
+          cd game
+          time ../godot/godot --headless --import >/dev/null 2>&1
+      - name: Test
+        run: python3 tools/check.py ${{ matrix.how }} --part ${{ matrix.part }}/${{ strategy.job-total }}
+      - name: Keep what they said
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ github.job }}-${{ matrix.part }}
+          path: dist/checks
+          retention-days: 7
+
+  # A real server and two real players at a time.
+  together:
+    needs: import
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5]
+        how: ["--together"]
+    name: Playing together ${{ matrix.part }}
+    steps: *steps
+
+  # The part of the server written in Rust has to come to the same as the scripts.
+  native:
+    needs: import
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    name: Native part
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            game/.godot
+            godot
+          key: ${{ needs.import.outputs.key }}
+          fail-on-cache-miss: true
+      - name: Ready
+        run: |
+          echo "$PWD/godot" >>"$GITHUB_PATH"
+          cd game
+          ../godot/godot --headless --import >/dev/null 2>&1
+      - name: Build it
+        run: sh tools/native.sh
+      - name: Compare
+        run: sh tools/melee.sh
