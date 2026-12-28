@@ -141,13 +141,14 @@ static func taught_by(id: String) -> String:
 
 # May they learn this? The one place where it is asked. SILENT: nobody lets on that there
 # is anything. NOT_YET: they have come far enough, and something is still to be done first.
-# What that is isn't in the game yet, so nothing ever puts EARNED among their visits.
+# What that is isn't in the game yet. When it is, it puts EARNED among their visits, and
+# "quest" in loans.json becomes true. Until then it is SILENT for everybody.
 const SILENT := 0
 const NOT_YET := 1
 const YES := 2
 const EARNED := "earned "      # in book.visits, before the loan's id
 static func may_learn(book,id: String) -> int:
-	if learned(book,id) or book.ranks()<DATA.from:
+	if not DATA.quest or learned(book,id) or book.ranks()<DATA.from:
 		return SILENT
 	return YES if EARNED+id in book.visits else NOT_YET
 

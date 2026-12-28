@@ -6,7 +6,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 
 ## 0.95 · Something borrowed · 28 December 2026
 
-- **Something waits for those who have come a long way.**
+- **Something is there for those who have come a long way.** Nobody has found the way to it yet.
 - **Ena's lesson Kindling is called Open Hand now.** It does what it did.
 - **Host and players update together.** Travelers keep everything. Copy your saves first: older versions can’t open them afterwards.
 

@@ -267,18 +267,6 @@ You will know when you are doing it. You hear a heartbeat, and each beat is a pa
 
 Your friend hears the heartbeat too, softly. If it is you who hears it, somebody is paying for you.
 
-### Borrowing
-
-One day, when you have come a long way, you may be able to borrow. It is one key on [your bar](#your-bar), and it lasts fifteen seconds.
-
-- **A Fighter's** blows are half as heavy again. For two minutes after, Balance comes back a quarter slower.
-- **A healer** has only to touch somebody. They go on mending by themselves when you let go, as fast as in your hand. Stay with them and it is both together. For two minutes after, you are cold: hardly any Spirit comes back.
-- **Whoever stands between the two** gets half as much, and pays for one minute.
-
-You can't borrow again until you have paid, and the bar that pays is pale until then. It is paid only while you are in the world. If you fall or sign out in the middle of it, you still owe all of it. So keep it for when it counts.
-
-Who teaches it is for you to find out.
-
 ### Lessons
 
 Find Bram in the training yard southeast of the font. Press **E**, collect training materials, then press **L** and choose **Train**. You can also open the ledger from its button at the lower right. The ledger tells you in a word how far you are through your current materials: fresh, begun, well along, on the last lesson, or spent. When a set runs out, new earnings go to waste until you start another set. Saved practice that did not fit stays available. A mastered set has taught you all it can. You can switch to materials you already carry or return to the named teacher for more.
@@ -300,7 +288,7 @@ Carry up to five sets. Switching preserves your unfinished work. To make room, c
 
 Fighters train in the yard, east of the font and just past Varn in his red plaid. Ena and Tovin teach Healers by the green. Talk to Varn now and then: he notices how far you’ve come. Old travelers keep completed lessons. Training outside your profession stays inactive until you qualify or remove it.
 
-These six are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on.
+These six are not the only teachers. Others teach elsewhere in town, and some live far from the roads. Teachers differ: two may improve the same thing in different ways, and none of them will tell you exactly how much. Some are hard to find, and some won't teach just anyone; if one turns you away, listen to what they say. Residents sometimes know more than they let on. There is said to be something for those who have come a long way, and nobody has found the way to it yet.
 
 The game never shows numbers for your training. Ask a teacher **How am I doing?** and they will tell you in their own words. They also say when you need fresh materials, and when they have nothing more for you for now.
 

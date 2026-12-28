@@ -2,7 +2,7 @@
 # The scripted parties of party.gd on the real server world, one fight after another with
 # a short rest between, so that what is owed is still owed in the next.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/borrowing.gd -- \
-#     ranks=500 foe=brown_bear:1 way=never|free|needed fights=40 [party=FFH] [from=1] [rest=20] [gift=kindle|flourish]
+#     ranks=500 foe=brown_bear:1 way=never|free|needed fights=40 [party=FFH] [from=1] [rest=20] [gift=kindle|flourish] [more=0.4]
 # way  never: nobody borrows. free: as soon as they are at a creature and don't owe.
 #      needed: a Fighter when somebody is below half or down, a healer when two are hurt and
 #      one of them badly.
@@ -86,6 +86,7 @@ func run():
 	bots.way = given.way
 	bots.rest = float(given.rest)
 	bots.gift = given.gift
+	Loan.ALL.kindle.more = float(given.get("more",Loan.ALL.kindle.more))
 	var party := []
 	for role in given.party:
 		party.append([{"F":"Fighter","H":"Healer"}[role],Loan.even({"F":"Fighter","H":"Healer"}[role],int(given.ranks))])
@@ -101,5 +102,5 @@ func run():
 				continue
 			for key in sums:
 				sums[key] += float(r[key])
-	print("BORROW ranks=%s foe=%s party=%s way=%s%s fights=%d won=%d clean=%d fell=%d raises=%d seconds=%.1f health=%.2f borrowed=%d early=%d" % [given.ranks,given.foe,given.party,given.way," "+given.gift if given.gift else "",fights,sums.won,sums.clean,sums.fell,sums.raises,sums.seconds/fights,sums.health/fights,bots.asked-early,early])
+	print("BORROW ranks=%s foe=%s party=%s way=%s%s fights=%d won=%d clean=%d fell=%d raises=%d seconds=%.1f health=%.2f borrowed=%d early=%d" % [given.ranks,given.foe,given.party,given.way,(" "+given.gift if given.gift else "")+(" more "+given.more if given.has("more") else ""),fights,sums.won,sums.clean,sums.fell,sums.raises,sums.seconds/fights,sums.health/fights,bots.asked-early,early])
 	quit()

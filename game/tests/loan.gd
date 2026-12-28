@@ -363,6 +363,11 @@ func offered(b,id: String) -> Array:
 	return Services.errands(b,id,{}).map(func(o): return o[0])
 
 func teachers():
+	var far := book_of()
+	far.visits.assign([Loan.EARNED+"kindle"])
+	ranked(far,"Fighter",2000)
+	check(not Loan.DATA.quest and offered(far,"spring").is_empty() and talk(far,"spring",[Loan.MARK+"kindle",Loan.MARK+"kindle yes"])==["",""] and not Loan.learned(far,"kindle"),"while there is no quest the question comes up for nobody")
+	Loan.DATA.quest = true
 	for kind in Loan.ALL:
 		var words: Dictionary = Loan.ALL[kind]
 		var id: String = words.teacher
@@ -398,6 +403,7 @@ func teachers():
 	var both: Array = talk(t,"spring",[Loan.MARK+"kindle",Loan.MARK+"kindle yes"])
 	check(both[1]==Loan.ALL.kindle.learned+" "+Loan.ALL.kindle.halfway and Loan.has(t,"kindle"),"a Traveller gets what they can carry")
 	check(talk(t,"tidekeeper",[Loan.MARK+"flourish",Loan.MARK+"flourish yes"])==[Loan.ALL.flourish.halfway,""] and not Loan.learned(t,"flourish"),"and nothing from the Moon, without an ember")
+	Loan.DATA.quest = false
 	check(book_of().Training.title("Kindling")=="Open Hand","Ena's first lesson has another name")
 
 func ranked(b,role: String,many: int):
@@ -553,6 +559,12 @@ func solo():
 	check(book.borrowed()=="" and Loan.ALL.kindle.again in str(scene.fight.events.back()),"and the door stays shut")
 	scene.persist()
 	check(FileAccess.get_file_as_string(book.file)==disk,"nothing of the try is saved")
+	scene.fight.player.health = 0.0
+	key(KEY_R)
+	await process_frame
+	check(book.ranks()==500 and book.profession=="Fighter" and Loan.has(book,"kindle") and book.loan==Loan.blank() and scene.fight.player.low==1.0 and scene.fight.player.health==scene.fight.player.vitality,"R after a fall: well, owing nothing, and still the Fighter of the try")
+	check(FileAccess.get_file_as_string(book.file)==disk,"and nothing of that is saved either")
+	scene.motion.point = Places.OPEN
 	key(KEY_B,true)
 	for i in 3:
 		await process_frame

@@ -405,7 +405,7 @@ Since 0.95. *The idea, the ring of lenders, the prices and the healer's gift are
 | For 120 seconds after | Balance comes back a quarter slower | the cold that follows moonlight, with 0.2 Spirit a second |
 
 - **When:** at 500 ranks over every skill together, counted as at [the toll](../game/data/gates.json). Below that neither of them says a word about it, whatever a client asks.
-- **Then a quest, which isn't in the game yet.** Until it is, **nobody can learn it.** Ena says "Not empty handed." and Seren "Not yet. It's waiting for something." The question is asked in one place, `may_learn` in [loan.gd](../game/loan.gd): the quest has to put `earned kindle` or `earned flourish` among their visits.
+- **Then a quest, which isn't in the game yet.** Until it is, **nobody can learn it,** and neither of them says a word whatever somebody's ranks (`quest` in [loans.json](../game/data/loans.json) is false). Once it is true, whoever has the ranks and not the quest hears "Not empty handed." from Ena and "Not yet. It's waiting for something." from Seren. The question is asked in one place, `may_learn` in [loan.gd](../game/loan.gd): the quest has to put `earned kindle` or `earned flourish` among their visits.
 - **Half of it, and half the debt,** for every Traveller, and for a Fighter or healer with less than two thirds of what they know of fighting and healing on their own side ([training.gd](../game/training.gd) `leaning`).
 - **It is learned once and is no lesson.** It takes no place in the ledger and pulls towards nobody.
 - **At the wrong door** a healer hears from Ena that they live there already, and a Fighter from Seren that they smell of noon. Once a session.
