@@ -968,6 +968,19 @@ The traveller themselves, residents, and everybody on the ship are still posed o
 
 Whatever eases toward something in `take_shape` has to allow for any number of steps: `1-exp(-dt*rate)`, or `share(rate,dt)`, never `dt*rate` alone. `tests/poses.gd` holds a picture for every step equal to how it was, and eight steps to a picture close to it.
 
+## 0.92 · Torches burn down
+
+[torch.gd](../game/torch.gd) has all of it: the numbers, the lines and the curve. Only the server, or solo play, ever changes `book.burned`, the seconds that the begun torch has burned.
+
+- **Once a second** (`burned_down` in [world.gd](../game/world.gd), `weathered` in [coast.gd](../game/coast.gd)), for whoever is there and has one lit. A save is due every 15 seconds of it, so a crash gives back no more than that.
+- **Saved** as `burned`, only when it isn't 0. Archive 31 allows several torches, lit or not. A spoilt number is a fresh torch and never loses a traveller. Older saves get two more once.
+- **`gives` is the one number everything goes by:** how far the light reaches, its strength and colour ([lamps.gd](../game/lamps.gd)), the flame ([carried.gd](../game/carried.gd)) and what minds a light ([shun.gd](../game/shun.gd)). It is 1 for a fresh torch and sinks in steps of a fortieth, so there are about 30 changes in a torch's life.
+- **Others are told `gives` and nothing else,** as the last byte of a look ([picture.gd](../game/picture.gd)) and of a row, and only while a torch is in a hand. Until it dims nobody can tell a fresh one from one half burned. The owner is told besides how it looks, in the words the satchel shows. Nobody is told how long it has.
+- **Guttering is drawn, not sent.** Below what a torch gives two minutes before the end, each client flickers by itself.
+- **The flame has a second value of its own, `low`.** It costs no more room: the renderer sets aside the same for one as for sixteen. No other fire uses it.
+- **By Metal** a lamp that throws shadows is made stronger to look the same ([tone.gd](../game/tone.gd)). That went by the light at 1.5 and at 4 m. A low torch doesn't reach 4 m, so for one that small it goes by a nearer place.
+- **Shift+L, solo only,** burns a night in about a minute. What is saved meanwhile is what they had before, and pressing it again puts that back.
+
 ## A server that is let down
 
 **Since 0.87.** What the server does so that a backup, a long pause, a restart or a power cut costs players little. The [review](review-0.84-scale.md#what-breaks-first) found each of these. `tests/steady.gd` and `tools/returning.sh` hold them.

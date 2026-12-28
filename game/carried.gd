@@ -7,10 +7,94 @@ extends Node3D
 
 const Forge = preload("res://world/pieces/forge.gd")
 const Flame = preload("res://world/pieces/flame.gd")
+const Torch = preload("res://torch.gd")
+const Soundscape = preload("res://audio/soundscape.gd")
 const HEAD := .46          # from the grip to the top of the wrapping
 static var _stick: ArrayMesh
 
 var flame: MeshInstance3D
+# What it gives (torch.gd): as last told, and as it shows, which follows slowly.
+var told := 1.0
+var gives := 1.0
+# Guttering: 1, and less for a moment when it all but goes out. The flame and its
+# light (lamps.gd) dip together.
+var flick := 1.0
+var _time := randf()*20.0
+var _dip := 0.0              # seconds of this one still to come
+var _next := .4              # and until the next
+var _voice: AudioStreamPlayer3D
+
+# As it is when it is lit or first seen.
+func start(gives_: float):
+	told = gives_
+	gives = gives_
+	set_process(gives_<1.0)
+
+func burn(gives_: float):
+	if told==gives_:
+		return
+	told = gives_
+	set_process(true)
+
+func _process(dt):
+	# Slowly down, and at once up: then it is another one, lit from this.
+	gives = move_toward(gives,told,dt*(.02 if told<gives else 2.5))
+	_time += dt
+	var guttering := Torch.guttering(told)
+	if guttering:
+		_dip -= dt
+		_next -= dt
+		if _next<=0:
+			_dip = randf_range(.06,.22)
+			_next = randf_range(.25,1.5)
+		var goal := randf_range(.25,.5) if _dip>0 else .92+.08*sin(_time*31.0)
+		flick = move_toward(flick,goal,dt*(9.0 if goal<flick else 4.0))
+	else:
+		flick = move_toward(flick,1.0,dt*4.0)
+	flame.burn(flick)
+	flame.sink(clampf((1.0-gives)/(1.0-Torch.LAST),0,1))
+	crackle(guttering)
+	if told==1.0 and gives==1.0 and flick==1.0:
+		set_process(false)
+
+func crackle(on: bool):
+	if not on:
+		if _voice:
+			_voice.queue_free()
+			_voice = null
+		return
+	if not _voice and Soundscape.audible():
+		_voice = AudioStreamPlayer3D.new()
+		_voice.stream = preload("res://making/forge/fire.ogg").duplicate()
+		_voice.stream.loop = true
+		_voice.unit_size = 3.0
+		_voice.max_distance = 18.0
+		_voice.pitch_scale = 1.5
+		add_child(_voice)
+		_voice.play()
+	if _voice:
+		# Louder where it dips.
+		_voice.volume_db = lerpf(2.0,-9.0,flick)
+
+# One that was all but gone leaves a thread of smoke where it was. Whoever puts out a
+# good one leaves none.
+func go_out(where: Node):
+	if not Torch.guttering(told) or not flame or not flame.is_inside_tree() or not where:
+		return
+	var thread := Flame.new()
+	thread.name = "Smoke"
+	thread.tongues = 0
+	thread.embers = 0
+	thread.smoke = 5
+	thread.bed = .22
+	where.add_child(thread)
+	thread.global_transform = Transform3D(Basis.IDENTITY,flame.global_position)
+	thread.sink(1.0)
+	thread.burn(1.0)
+	var fading := thread.create_tween()
+	fading.tween_interval(2.5)
+	fading.tween_method(thread.burn,1.0,0.0,5.0)
+	fading.tween_callback(thread.queue_free)
 
 func _ready():
 	if not _stick:
@@ -28,6 +112,8 @@ func _ready():
 	flame.smoke = 2
 	flame.position.z = -HEAD+.05
 	add_child(flame)
+	if gives<1.0:
+		_process(0.0)
 
 # Where the light is, in the world.
 func light_point() -> Vector3:

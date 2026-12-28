@@ -18,6 +18,9 @@ extends RefCounted
 #   go up and wait until it moves or goes out. So nobody stands in it for ever
 #   and takes them one after another.
 #
+# A torch that burns down (torch.gd) does all of this by as much as it still gives: it calls
+# them from less far, and they stand nearer.
+#
 # A flame calls them from further off than somebody in the dark, and keeps them off when
 # they have come. The Moon's blue light (moonlight.gd) is cold, and so is whoever stands
 # in it: they are noticed only from near. While nobody else is about, the pack stands
@@ -32,7 +35,7 @@ const HABIT := "shunner"
 # Creature.mood. STONE is what lie_down leaves everybody in.
 enum {STONE,WAKING=41,CLIMBING,ALOFT,DOWN,GATHER,DART,RUSH,BACK,STUNG,HOME,REEL,HAUL,WAITS}
 
-const TORCH := 7.6           # metres a torch in the hand keeps them off, with nothing between
+const TORCH := 7.6           # metres a fresh torch in the hand keeps them off, with nothing between
 const EMBER := 4.2           # and an ember
 const COLD_NEAR := 6.0       # how near somebody in the blue light is noticed
 const COLD_TURNS := 12.0     # and from where they lift their heads and turn
@@ -69,7 +72,7 @@ static func is_one(s) -> bool:
 
 # What everybody's lights and eyes come to, once a tick (world.gd, coast.gd). One for a world.
 class Sight:
-	var fires := []           # [where, how far it reaches, whether it is an ember]
+	var fires := []           # [where, how far it reaches, whether it is an ember, how much of a fresh torch it gives]
 	var people := []          # [where, facing]
 	var blues := []           # [where, how far it reaches], the Moon's light on somebody
 	var homes := []           # the middle of every lot of stones in the world
@@ -82,7 +85,7 @@ class Sight:
 	var all_of := -1
 	var on := {}              # encounter -> [when, how deep in the light its traveller stands]
 
-	# rows: [where, facing, a torch, an ember, how hard it rains, how far their blue
+	# rows: [where, facing, what their torch gives (torch.gd) or 0, an ember, how hard it rains, how far their blue
 	# light reaches or 0] for whoever stands.
 	func look(hour: float,moonlight: float,now: float,rows: Array):
 		# Only when it is as dark as it gets. While there is light to see by, somebody
@@ -102,9 +105,9 @@ class Sight:
 				blues.append([r[0],r[5]])
 			people.append([r[0],r[1]])
 			if r[3]:
-				fires.append([r[0],EMBER,true])
+				fires.append([r[0],EMBER,true,1.0])
 			if r[2]:
-				fires.append([r[0],TORCH*(1.0-.3*clampf(r[4],0,1)),false])
+				fires.append([r[0],TORCH*float(r[2])*(1.0-.3*clampf(r[4],0,1)),false,float(r[2])])
 
 	# Whether whoever stands here is as cold as the light on them. Not with a flame in it.
 	func cold(p: Vector2) -> bool:
@@ -185,7 +188,7 @@ static func seen_at(p: Vector2,from: Vector2,sight: Sight) -> bool:
 	if d<=DARK_SIGHT or d<MOONSIGHT*sight.moon:
 		return true
 	for f in sight.fires:
-		if f[0].distance_to(p)<PALE:
+		if f[0].distance_to(p)<PALE*f[3]:
 			return true
 	for b in sight.blues:
 		if b[0].distance_to(p)<b[1]+BEYOND:
@@ -213,7 +216,7 @@ static func heeds(s,p: Vector2,sight: Sight) -> bool:
 		far = COLD_NEAR
 	for f in sight.fires:
 		if f[0].distance_to(p)<.1:
-			far = maxf(far,k.ember_radius if f[2] else k.torch_radius)
+			far = maxf(far,k.ember_radius if f[2] else k.torch_radius*f[3])
 			# One flame between two lots of stones calls the nearer one only.
 			if not nearest_home(s,p,sight):
 				return false

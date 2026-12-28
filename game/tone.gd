@@ -58,17 +58,19 @@ static func fire(lamp: OmniLight3D,color: Color,env: Environment,others: Array):
 		return
 	lamp.light_color = color
 	lamp.omni_attenuation = 1.0
-	if not lamp.shadow_enabled or lamp.light_energy<=0 or lamp.omni_range<=FAR:
+	if not lamp.shadow_enabled or lamp.light_energy<=0 or lamp.omni_range<=NEAR*1.5:
 		return
+	# A torch that has burned down reaches no further than that (lamps.gd).
+	var out := minf(FAR,lamp.omni_range*.8)
 	var there := fill(env)
 	for other in others:
 		if other!=lamp and other.visible:
 			there += full(other.light_color,other.light_energy*.5)*reaching(maxf(lamp.position.distance_to(other.position),NEAR),other.omni_range)
 	var of := full(color,lamp.light_energy*.5)
 	var near := added(there,of*reaching(NEAR,lamp.omni_range))*2.0
-	var far := added(there,of*reaching(FAR,lamp.omni_range))*2.0
+	var far := added(there,of*reaching(out,lamp.omni_range))*2.0
 	var most := of.max_axis_index()
-	var steep := log(near[most]/far[most]*ends(FAR,lamp.omni_range)/ends(NEAR,lamp.omni_range))/log(FAR/NEAR)
+	var steep := log(near[most]/far[most]*ends(out,lamp.omni_range)/ends(NEAR,lamp.omni_range))/log(out/NEAR)
 	lamp.omni_attenuation = steep
 	lay(lamp,near/ends(NEAR,lamp.omni_range)*pow(NEAR,steep))
 

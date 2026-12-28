@@ -13,6 +13,8 @@ uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 uniform float dark = .6;
 // How well it burns: a torch is lit at dusk and dies down at dawn.
 instance uniform float burn : hint_range(0., 1.) = 1.;
+// How far a torch in the hand has burned down (torch.gd). Every other fire says nothing.
+instance uniform float low : hint_range(0., 1.) = 0.;
 varying flat vec2 what;
 varying float age;
 
@@ -34,7 +36,8 @@ void vertex() {
 		vec3 up = normalize(mix(vec3(0., 1., 0.), lens, .38));
 		float beat = 1. + .10 * sin(TIME * (7. + 4. * seed) + seed * 40.) + .06 * sin(TIME * 17.3 + seed * 90.);
 		float tall = size.y * beat * (.25 + .75 * burn);
-		at += right * corner.x * size.x * (.5 + .5 * burn) + up * corner.y * tall;
+		tall *= 1. - .44 * low;
+		at += right * corner.x * size.x * (.5 + .5 * burn) * (1. - .30 * low) + up * corner.y * tall;
 		at += wind * corner.y * corner.y * size.y * .30;
 	} else if (kind < 1.5) {
 		age = fract(TIME * mix(.45, .85, fract(seed * 7.3)) + seed);
@@ -46,10 +49,10 @@ void vertex() {
 		float speck = size.x * (1. - age * .6) * step(.02, burn);
 		at += (right * corner.x + lens * (corner.y - .5)) * speck;
 	} else if (kind < 2.5 || kind > 3.5) {
-		age = fract(TIME * (kind > 3. ? .085 : .16) + seed);
+		age = fract(TIME * (kind > 3. ? .085 + .12 * low : .16) + seed);
 		at.y += age * size.y;
 		at += wind * age * age * size.y * .5;
-		float puff = size.x * (.45 + (kind > 3. ? 2.4 : 1.5) * age);
+		float puff = size.x * (.45 + (kind > 3. ? 2.4 : 1.5) * age) * (kind > 3. ? 1. - .72 * low : 1.);
 		at += (right * corner.x + lens * (corner.y - .5)) * puff;
 	} else {
 		float beat = 1. + .05 * sin(TIME * 8.3 + seed * 9.) + .03 * sin(TIME * 13.1);
@@ -77,7 +80,7 @@ void fragment() {
 		float x = p.x + slow * p.y * 2.6 + quick * p.y * .9;
 		float wide = pow(max(1. - p.y, 0.), .75) * smoothstep(-.10, .22, p.y) * .86;
 		float inside = 1. - abs(x) / max(wide, .001);
-		float heat = min(inside, 1.) * .95 - p.y * .52 + quick * 1.25 * (.2 + p.y) + slow * .5;
+		float heat = min(inside, 1.) * .95 - p.y * .52 + quick * 1.25 * (.2 + p.y) + slow * .5 - .13 * low;
 		// Painted bands rather than a photograph's blur.
 		vec3 red = ink(vec3(.80, .20, .05));
 		vec3 orange = ink(vec3(1., .47, .09));
@@ -98,15 +101,18 @@ void fragment() {
 		float curl = texture(grain, UV * .10 + vec2(seed * 5.1, seed - TIME * .012)).r;
 		float body = smoothstep(1., .15, length(q) + (curl - .5) * 1.5);
 		cover = body * (kind > 3. ? .30 : .20) * smoothstep(0., .18, age) * (1. - smoothstep(.45, 1., age)) * burn;
+		cover *= 1. + (kind < 3. ? 2.2 : 1.1) * low;
 		// Lit from below while it is near the flames.
 		vec3 grey = mix(vec3(.30, .29, .28), vec3(.055, .06, .08), dark);
 		if (kind > 3.) grey = mix(vec3(.52, .52, .52), vec3(.085, .10, .16), dark);
+		// A torch going out has nobody else to show its smoke.
+		grey = mix(grey, vec3(.30, .29, .29), low * .8);
 		vec3 lit = kind > 3. ? grey : grey + ink(vec3(.75, .36, .14)) * dark * .6;
 		color = mix(lit, grey, smoothstep(0., .45, age)) * cover;
 	} else {
 		float far = length(p * vec2(1., 2.) - vec2(0., 1.));
 		float halo = pow(max(1. - far, 0.), 2.2);
-		color = ink(vec3(1., .52, .18)) * halo * (.10 + .55 * dark) * burn * (.92 + .08 * sin(TIME * 9.7 + seed * 5.));
+		color = ink(mix(vec3(1., .52, .18), vec3(1., .36, .10), low)) * (1. - .55 * low) * halo * (.10 + .55 * dark) * burn * (.92 + .08 * sin(TIME * 9.7 + seed * 5.));
 	}
 	ALBEDO = color;
 	ALPHA = cover;

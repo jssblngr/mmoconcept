@@ -80,7 +80,7 @@ What each weapon and armour *does* is in the [equipment list of 20 December](../
 
 **Moonstones are not on this list.** A Healer earns one, as now. Stonecraft only makes the setting for a shard.
 
-**Torches stay free and never burn out.** A lantern is a choice, not a tax: both hands stay free, but the light is smaller than a torch's and needs feeding.
+**Torches last about a night and cost next to nothing.** *(Corrected 28 December 2026. Until then they were to stay free and never burn out. [What the creator decided](../decisions.md#28-december--torches-burn-out).)* Nib sells them for a glint, and after dark somebody in every settlement gives one to whoever has none. A lantern is a choice, not a tax: both hands stay free, but the light is smaller than a torch's and needs feeding.
 
 **Food, tea and bandages work only at rest,** and never raise the fallen. A meal makes recovery steadier for a while. It does not add Health.
 

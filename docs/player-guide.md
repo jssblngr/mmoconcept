@@ -179,7 +179,11 @@ A day in the world lasts 100 minutes, and everyone shares the same hour. Residen
 
 Stop for a moment at the edge of high ground. If there is a view, it opens. It closes when you walk on.
 
-Nights are dark, and how dark depends on the moon. It goes from new to full and back in 28 of the world's days, a little under two of yours. Under a full moon you can find your way without help. Under a new moon you see only a few steps, so light your torch with F. It never burns out. You can also choose a hand for it in your satchel or on your character page. It hangs at your belt and takes no space.
+Nights are dark, and how dark depends on the moon. It goes from new to full and back in 28 of the world's days, a little under two of yours. Under a full moon you can find your way without help. Under a new moon you see only a few steps, so light your torch with F. You can also choose a hand for it in your satchel or on your character page. Torches hang at your belt and take no space. You begin with three, and a belt holds six.
+
+A torch burns for about one night while it's lit, and not at all while it's put away. For the first half and a little more it burns brightly. Then its light slowly gets smaller and redder. In the last two minutes it gutters: it flickers, smokes and crackles. Press F then, and you light the next one from it without a dark moment. Your satchel says how far a torch has burned, and once it is low you can light the next one there too.
+
+Nib, in Pebblewick, sells torches for a glint. If you have none left after dark, speak to Orris in the Copper Kettle, or ask about in any other settlement: somebody always has one to give away. And even with none at all you see a few steps.
 
 In your left hand it leaves your sword out, but a Healer's ember is put by. In your right hand your sword is put away.
 

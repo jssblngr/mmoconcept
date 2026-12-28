@@ -19,6 +19,7 @@ const BOW_TOPIC := "May I borrow a bow?"
 const Toll = preload("res://toll.gd")
 const Haul = preload("res://haul.gd")
 const Content = preload("res://content.gd")
+const Torch = preload("res://torch.gd")
 const MAYOR := "chum"           # so they say
 const SENDER := "quay"          # Tarn, who sends newcomers to him
 const APPROVED := "approved"    # a mark on whoever has been, once Tarn has asked
@@ -195,6 +196,11 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	var more := dearer(id,context)
 	if more>0:
 		message = Haul.PLAN.fort.dearer[0 if more==1 else 1]
+	# After dark nobody who has no torch goes without (0.92, torch.gd).
+	var kindly := Torch.give(book,id,context)
+	if kindly:
+		message = kindly
+		book.fight.log_event("%s hands you a torch. F lights it." % person.title.get_slice(" ",0))
 	return {"message":message,"offers":offers(book,id,context)+errands(book,id,context),"review":"","dearer":more}
 
 # What the fort asks on top while Barrow doesn't come (haul.gd). Nobody anywhere is paid
@@ -589,10 +595,12 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 		var more := dearer(id,context)
 		if book.trade(id,key,1,more):
 			result.selected = key
-			result.message = item.title+" is yours. Try it on in your satchel." if item.slot else Haul.PLAN.fort.sold
+			result.message = "There. Pitch and rag. It’ll see you through a night, if you don’t stand about." if key==Torch.ITEM else item.title+" is yours. Try it on in your satchel." if item.slot else Haul.PLAN.fort.sold
 		elif item.slot=="Mantle" and "pattern" not in book.visits:
 			result.message = "For the carriers only. Bring Vey the secret of Iri’s red wool first."
-		elif item.slot and (book.bag.has(key) or book.worn.values().has(key)):
+		elif key==Torch.ITEM and book.has_enough(key):
+			result.message = "Six is all a belt will hold. I’ve tried."
+		elif item.slot and key!=Torch.ITEM and book.has_enough(key):
 			result.message = "You already have one."
 		elif Wardrobe.STOCK.get(id,{}).has(key) and book.glints>=Wardrobe.STOCK[id][key]+more and not book.room_for(key):
 			result.message = "You’ve nowhere to put it. Make some room in your satchel first."

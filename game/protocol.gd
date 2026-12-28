@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 81
+const PROTOCOL := 83
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -93,6 +93,8 @@ static func pem(cert: X509Certificate) -> String:
 const BODIES: Array = preload("res://wardrobe.gd").BODIES
 const Guise = preload("res://guise.gd")
 # Whatever else can be worn for all to see comes after these, in the order of data/items.json.
+const Torch = preload("res://torch.gd")
+const TORCH := Torch.ITEM
 static var STRINGS: Array = CODES+Wearables.ITEMS.keys().filter(func(id): return Wearables.SEEN.has(Wearables.ITEMS[id].slot) and id not in CODES)
 const Wearables = preload("res://wardrobe.gd")
 const CODES := ["","flax","white","rust","slate","oat","hide","surf","ember","fern","dusk","tide","crown","npc","Traveller","Fighter","Healer","torch"]
@@ -569,10 +571,13 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 		s.put_u8(row[38])
 	if low:
 		s.put_u8(floori(clampf(row[40],0,1)*255))
+	# With a torch in either hand, how much it still gives (torch.gd).
+	if TORCH in [row[27],row[28]]:
+		s.put_u8(torch_byte(row[44] if row.size()>44 else 1.0))
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(44)
+	row.resize(45)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -642,7 +647,11 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	if row[37]:
 		row[38] = s.get_u8()
 	row[40] = s.get_u8()/255.0 if low else 1.0
+	row[44] = s.get_u8()/Torch.STEPS if TORCH in [row[27],row[28]] else 0.0
 	return row
+
+static func torch_byte(gives: float) -> int:
+	return clampi(roundi(gives*Torch.STEPS),1,int(Torch.STEPS))
 
 # ---------------------------------------------------------------- weather
 

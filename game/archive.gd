@@ -4,8 +4,9 @@ const Training = preload("res://training.gd")
 const Coal = preload("res://coal.gd")
 
 # The newest record this game writes and reads. Anything later is left alone.
+# 31 since torches burn down and there can be a few (0.92, torch.gd).
 # 30, and not 28: clothes and armour were made beside main, which numbers its own up to here. 28 and 29 were never written.
-const NEWEST := 30
+const NEWEST := 31
 
 func valid_ledger(d) -> bool:
 	if not d.get("materials") is Dictionary or d.materials.size()>Training.SLOTS or not count(d.get("reserve")):
@@ -69,7 +70,7 @@ func valid(d,items,subjects) -> bool:
 	if not d is Dictionary or not d.get("bag") is Dictionary or not d.get("worn") is Dictionary:
 		return false
 	var slots := ["Mantle","Head"]
-	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,30.0]:
+	if d.get("version") in [4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,30.0,31.0]:
 		slots.append_array(["Shirt","Pants","Boots"])
 		if not d.get("hood") is bool or (d.hood and not d.worn.get("Mantle")):
 			return false
@@ -133,11 +134,14 @@ func valid(d,items,subjects) -> bool:
 		var n = d.bag[id]
 		if not items.has(id) or not count(n) or n<1:
 			return false
+		# A few torches hang at the belt, whether one of them is lit or not, from version 31.
+		if items[id].slot=="Hand" and d.get("version",0.0)>=31:
+			continue
 		if items[id].slot and ((items[id].slot not in slots and not (items[id].slot=="Hand" and "Left" in slots)) or n>1 or d.worn.values().has(id)):
 			return false
 	if not d.has("version"):
 		return d.size()==3 and d.practice<=10000
-	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,30.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
+	if d.version not in [2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,30.0,31.0] or not count(d.get("glints")) or not count(d.get("rats")) or not d.get("paid") is bool:
 		return false
 	if not d.get("visits") is Array or not d.get("lessons") is Dictionary or (d.version<6 and d.lessons.size()!=2):
 		return false
@@ -156,6 +160,7 @@ func valid(d,items,subjects) -> bool:
 	if d.has("former_ranks") and not count(d.former_ranks):
 		return false
 	# Ranks that went into fewer, larger ones (0.68, wardrobe.gd melt).
+	# How long their torch has burned (0.92) is read with care as well (torch.gd read).
 	if d.has("melted") and not count(d.melted):
 		return false
 	# Tolls paid but not yet used (0.48).

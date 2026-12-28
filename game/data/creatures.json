@@ -278,7 +278,7 @@
 			"about": "By day it lies about as a stone among stones, and some of them are only stones. By night it wants whoever is warm and can't bear light: a pack keeps to the edge of a torch, runs in behind somebody's back, and comes all together for whoever has no light. Strike the stone by day and it gets up. When one falls by a light, the others leave that light alone.",
 			"settings": {
 				"watch_radius": "How close a traveller comes before it follows them.",
-				"torch_radius": "The same for somebody with a torch in their hand.",
+				"torch_radius": "The same for somebody with a fresh torch in their hand. Less as it burns down (torch.gd).",
 				"ember_radius": "The same for somebody with an ember in their hand.",
 				"chase_speed": "How fast it comes for somebody. A traveller runs at 6.5.",
 				"flee_speed": "How fast it gets out of the light.",

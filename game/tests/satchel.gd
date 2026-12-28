@@ -241,9 +241,9 @@ func solo():
 	scene.interact()
 	await process_frame
 	var talk = scene.talk
-	check(talk.picks.slice(0,4)==["crown","grain","silk","quill"],"choices are numbered in reading order (%s)" % [talk.picks])
-	key(scene,KEY_2)
-	check(b.bag.grain==19 and b.glints==2,"2 sells one barley")
+	check(talk.picks.slice(0,5)==["crown","torch","grain","silk","quill"],"choices are numbered in reading order (%s)" % [talk.picks])
+	key(scene,KEY_3)
+	check(b.bag.grain==19 and b.glints==2,"3 sells one barley")
 	var every: Rect2 = talk.choices.find_key("all grain")
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
@@ -252,7 +252,7 @@ func solo():
 	talk._gui_input(click)
 	check(not b.bag.has("grain") and b.glints==40,"the rest in one click")
 	await process_frame
-	check(talk.picks.slice(0,4)==["crown","grain","silk","quill"] and talk.choices.find_key("all grain")==null,"the empty row stays, without buttons")
+	check(talk.picks.slice(0,5)==["crown","torch","grain","silk","quill"] and talk.choices.find_key("all grain")==null,"the empty row stays, without buttons")
 	talk._gui_input(click)
 	check(b.glints==40,"a second click on it does nothing")
 	key(scene,KEY_9)
