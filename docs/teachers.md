@@ -471,6 +471,7 @@ Since 0.97. *All of it is a proposal, and so are the words.*
 5. **Back to Ena:** "You smell of smoke. No, don't tell me. Sit." And then she teaches [what she has to teach](#borrowing-from-next-door).
 
 - **Her fire is pale gold and taller,** with more sparks, and lights a little more. The satchel says whose it is.
+- **F warns first:** "It's hers. Don't let it go out." Only a second press within four seconds puts it out.
 - **It goes out** when the torch is put away, when both hands are needed, or when it burns down. Then it begins again in the lighthouse. **F** lights the next from the last before that.
 - **Rain does it no harm,** and the log says so once. Falling and signing out don't put it out either.
 - **It can be lit from somebody else's.** Whoever Ena has sent holds a torch close to a friend's that burns so, for a second or two, and it counts for them. From the company's fire it can't be lit: that one has been given away.

@@ -624,10 +624,20 @@ func hurry_torch():
 	refresh()
 	persist()
 
+# The Sun's own fire (sunfire.gd) is put out only when they ask twice.
+const SURE := 4000           # milliseconds between the two, at most
+var _asked := -SURE
 func take_torch(hand: String):
 	if hand=="next":
 		next_torch()
 		return
+	if hand=="" and Sunfire.hers(book):
+		var now := Time.get_ticks_msec()
+		if now-_asked>SURE:
+			_asked = now
+			fight.log_event(Sunfire.WORDS.flame)
+			return
+		_asked = -SURE
 	if net:
 		net.send("wear",book.TORCH,hand.to_lower() if hand else "off")
 		return

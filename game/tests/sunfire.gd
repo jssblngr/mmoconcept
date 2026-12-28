@@ -397,6 +397,19 @@ func played():
 	for i in 60*7:
 		scene._physics_process(DT)
 	check(Sunfire.hers(book) and scene.hero.torch.hers,"it catches, to be seen")
+	scene.toggle_torch(false)
+	check(Sunfire.hers(book) and Sunfire.WORDS.flame in said(book),"F only warns the first time")
+	scene.toggle_torch(false)
+	check(book.holding("torch")=="" and not Sunfire.hers(book),"and puts it out the second")
+	scene.toggle_torch(false)
+	scene.toggle_torch(false)
+	check(book.holding("torch")=="","an ordinary one goes out at once")
+	scene.toggle_torch(false)
+	Sunfire.light(book)
+	scene.toggle_torch(false)
+	scene._asked -= scene.SURE+1
+	scene.toggle_torch(false)
+	check(Sunfire.hers(book),"and whoever asks again much later is warned again")
 	for hour in [12.0,23.0]:
 		key(KEY_E,true)
 		await process_frame
