@@ -97,13 +97,13 @@ const KINDS := {
 const SHAPES := {"leaded":[.62,.74,.74,false],"arch":[.36,.37,.38,true],"dormer":[.38,.36,.33,true],"wide":[.38,.40,.40,false],"small":[.24,.28,.28,false],"slim":[.19,.38,.42,true],"tall":[.21,.34,.33,false],"round":[.31,.31,.31,true]}
 # In the hand: a little less than a standing torch, and a little by day.
 const HELD := [Vector3.ZERO,FLAME,6.2,12.5,.11,.10]
+# Burned down it is redder (torch.gd), and what is left of its strength.
+const DYING := Color("ff5526")
+const WEAK := .5
 # The Moon's light on somebody (moonglow.gd), which reaches as far as it is said
 # to, and the eggs in the pool it comes from. The eye makes less of blue than of a
 # torch's orange, so it lights less for all its strength. It neither flickers nor
 # throws shadows.
-# Burned down it is redder (torch.gd), and what is left of its strength.
-const DYING := Color("ff5526")
-const WEAK := .5
 const MOON := Color("869fff")
 const MOONLIT := [Vector3.ZERO,MOON,9.5,9.0,.03,0.0]
 const EGGS := [Vector3.ZERO,MOON,8.0,6.5,.03,0.0]

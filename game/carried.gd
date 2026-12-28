@@ -38,7 +38,7 @@ func burn(gives_: float):
 
 func _process(dt):
 	# Slowly down, and at once up: then it is another one, lit from this.
-	gives = move_toward(gives,told,dt*(.02 if told<gives else 2.5))
+	gives = move_toward(gives,told,dt*(.04 if told<gives else 2.5))
 	_time += dt
 	var guttering := Torch.guttering(told)
 	if guttering:
