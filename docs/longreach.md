@@ -126,7 +126,7 @@ Always in words. Each step adds a line.
 - *Proposed by the lore session:* **Slack,** a large grey Minou on a flat stone, whom everybody takes for asleep. Her words are on its page, `docs/lore.md` on `claude/lore`.
 - **A few lessons are enough.** The first brings most of the good, so it needn't be a long ladder. *The class session's, proposed.*
 - **So you come by canoe, or over the ice.** Somebody who sits still all day has picked the one place nobody walks past.
-- **It comes late, then.** Until somebody gets there they rest at the usual pace, and hardly at all for the ten minutes that they're cold. *Calculated by the class session:* 35% of a night lit at 50 ranks, 45 at 150, 59 at 1,000, against 67, 70 and 73 with the lessons. *Proposed:* leave it so. It's the first thing a scholar gets from the voyage that they'll feel every night.
+- **It comes late, and that's fine.** Until somebody gets there they rest at the usual pace, and hardly at all for the ten minutes that they're cold. *Calculated by the class session:* 35% of a night lit at 50 ranks, 45 at 150, 59 at 1,000, against 67, 70 and 73 with the lessons. *Decided, 28 December.* It's the first thing a scholar gets from the voyage that they'll feel every night.
 
 ### Places on the chart
 
