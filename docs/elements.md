@@ -14,7 +14,9 @@
 
 *Everything else on this page is proposed: how much a blow does, what else lends an element, which creature is what, and what it does to you.*
 
-![Six elements in a ring round the triangle of Earth, Sun and Moon, with twelve arrows](art/classes/elements.png)
+![The painted chart: six elements in a ring round Earth, Sun and Moon, twelve arrows, and below them Harmony with its three pairs](art/classes/elements-painted.jpg)
+
+*Painted by the creator with ChatGPT, 28 December 2026, from the [sketch and prompt](#the-picture) below. Harmony is the creator's own addition. Keep that credit with it.*
 
 ## In two minutes
 
@@ -114,6 +116,57 @@ With this chart those creatures are Water and Root: blue crab, midnight beetle, 
 
 A Mauler takes about 22% more from a gloam hound and 17% less from a mossback. *Calculated.*
 
+## Harmony, and the loan
+
+**The creator's idea, 28 December, "just spitballin'".** "Each element strengthens its partner." The three pairs that leave each other alone get a name and a use:
+
+| | Pair | For |
+| --- | --- | --- |
+| **Flourish** | Water and Root | healing |
+| **Kindle** | Wind and Flame | damage |
+| **Fortify** | Frost and Stone | "clarity and concentration. Frost quiets distractions, and Stone holds a thought steady" |
+
+And how you get them: "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?"
+
+**The chart says the same.** Put a pair together and see where it lies:
+
+| | Earth | Sun | Moon | So it's kept by | And wanted by |
+| --- | ---: | ---: | ---: | --- | --- |
+| Flourish | **.50** | .25 | .25 | the Earth | healers, on the Sun's side |
+| Kindle | 0 | **.75** | .25 | the Sun | Fighters, on the Earth's side |
+| Fortify | **.50** | 0 | **.50** | the Earth and the Moon | scholars, who have half of it already |
+
+Nobody arranged that. What each side wants most is kept on the other side. **And borrowing is what this whole world is about:** a body from the Earth, warmth from the Sun, dreams from the Moon.
+
+### How a loan could work
+
+*Proposed.*
+
+1. **You borrow, and it's there at once,** for as long as a hard moment lasts: about 15 seconds.
+2. **Then you owe,** for about ten minutes, and it's the lender who decides what you feel.
+3. **Nobody lends to somebody who owes.** So it never adds up, and there's no pressing it before every fight.
+4. **The game has one such loan already: moonlight.** It gives you light, and then you're cold. The cold is the Moon's price. The other two would be made the same way.
+
+| Who | Borrows from | Gets, for a short while | And then |
+| --- | --- | --- | --- |
+| **A Fighter** | the Sun | *Kindle:* blows a quarter heavier, about four more blows' worth | **burnt out:** Health hardly comes back by itself |
+| **A healer** | the Earth | *Flourish:* a quarter more mended for the same Spirit | **heavy:** slower on your feet |
+| **A scholar** | the Earth | *Fortify:* what you hold stays held. One bite doesn't wake you from sitting or end the veil | **heavy** |
+| **A Traveller** | whoever they like | any of the three, half as strong | that lender's price |
+
+- **Fortify does nothing in a fight,** so it keeps to "we don't want scholar's to be impactful on combat".
+- **One key.** That's within "one or two maybe at best". I'd let it take the place of the two arts I had proposed for the last doors, [the shout and the flare](classes.md#what-an-art-on-a-key-has-to-be). One idea that everybody shares is better than two that nobody sees for a year.
+- **Everybody can see it:** a warm shimmer on a Fighter, green at a healer's feet. So friends know that now is the moment.
+- **You learn it from somebody across the chart.** A Fighter has to go and ask a healers' teacher for one lesson. *That's the friendliest thing in here, I think.*
+- **Later, perhaps:** a companion who leans the lender's way and stands beside you vouches for you, and you owe for half as long. So a Fighter borrows best next to a healer.
+
+**What to watch**
+- **It must stay a decision.** With no price everybody would press it every time. With too high a price nobody ever would. The ten minutes are the number to try.
+- **Kindle is close to Kindling,** the lesson Ena teaches healers, and means the opposite trade. One of the two needs another name. The lesson is easier to change than the picture.
+- **Fortify sounds like armour.** With this meaning perhaps *Steady*.
+
+**The smallest experiment:** a Fighter's Kindle on one key in solo play, with its price. If it isn't exciting there, the other two won't be either.
+
 ## How anybody finds out
 
 - **No numbers, no arrows over heads, no word such as "weak".** You hear it and see it: a hiss, a crack, steam, a duller thud. One line in the log, the first time only.
@@ -128,7 +181,7 @@ A Mauler takes about 22% more from a gloam hound and 17% less from a mossback. *
 - **Healers gain the most,** since an ember is out in every fight anyway. Everything white or green gets easier for a company with a healer. If it shows, those creatures get a little more Health. *And if healers shouldn't add to a fight either, as scholars don't, then only the torch lends Flame.*
 - **Nobody should wait for rain.** If people do, it's too strong.
 
-**Left out on purpose:** elements for each people, elements that change with the season, more than six, and one element that makes another stronger. Each could come later. Any of them now would make it a table to learn by heart.
+**Left out on purpose:** elements for each people, elements that change with the season, and more than six. Each could come later. Any of them now would make it a table to learn by heart.
 
 ## The first build
 
@@ -144,7 +197,11 @@ A Mauler takes about 22% more from a gloam hound and 17% less from a mossback. *
 
 ## The picture
 
-**Give GPT the sketch above together with the words below.** Image makers are poor at counting, and twelve arrows are a lot. If they come out wrong twice, ask for the same picture without arrows and without the lines at the bottom. Arrows and words can be laid over it afterwards from the sketch.
+**Done, 28 December:** the painted chart at the top. All twelve arrows and all the words are right. This is how it was made.
+
+![The sketch it was painted from](art/classes/elements.png)
+
+**Give GPT the sketch together with the words below.** Image makers are poor at counting, and twelve arrows are a lot. If they come out wrong twice, ask for the same picture without arrows and without the lines at the bottom. Arrows and words can be laid over it afterwards from the sketch.
 
 *The picture names no creature, trainer or class and none of the Moon's secrets. It does give the chart itself away.*
 

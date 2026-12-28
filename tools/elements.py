@@ -4,6 +4,7 @@
     python3 tools/elements.py wheel      who beats whom, and by how much
     python3 tools/elements.py who        where the classes and lessons land on it
     python3 tools/elements.py blows      how many blows something takes
+    python3 tools/elements.py harmony    where the three pairs lie
     python3 tools/elements.py seams      what it would do if blue light showed weak spots
     python3 tools/elements.py looks      which creatures would have one, by their colour (needs git and origin/main)
     python3 tools/elements.py picture    the sketch, as SVG
@@ -51,6 +52,13 @@ def show_who():
     print(' '*46+''.join(f'{n:>7}' for n in NAMES))
     for name, place in CLASSES.items():
         has = mix(place); print(f"  {name:16}{', '.join(f'{n} {w:.0%}' for n, w in sorted(has.items(), key=lambda x: -x[1])) or 'nothing':28}"+''.join(f'{does({n: 1}, has):7.2f}' for n in NAMES))
+
+def show_harmony():
+    """Where a pair lies when its two are put together."""
+    place = dict(WHEEL)
+    for name, a, b in (('Flourish', 'Water', 'Root'), ('Kindle', 'Wind', 'Flame'), ('Fortify', 'Frost', 'Stone')):
+        print(f"  {name:9}{a+' and '+b:16}"+'  '.join(f'{side} {(x+y)/2:.2f}' for side, x, y in zip(('Earth', 'Sun', 'Moon'), place[a], place[b])))
+    print(f'  A quarter heavier for 15 seconds at a swing every .85: {15/.85*.25:.1f} blows more')
 
 def show_blows():
     print('Whole blows until it falls: plain, with what beats it, with its own kind')
@@ -122,5 +130,5 @@ def show_picture():
     out.append('</svg>'); print('\n'.join(out))
 
 if __name__ == '__main__':
-    tables = {'wheel': show_wheel, 'who': show_who, 'blows': show_blows, 'seams': show_seams, 'looks': show_looks, 'picture': show_picture}
+    tables = {'wheel': show_wheel, 'who': show_who, 'blows': show_blows, 'harmony': show_harmony, 'seams': show_seams, 'looks': show_looks, 'picture': show_picture}
     for name in sys.argv[1:] or [t for t in tables if t != 'picture']: tables[name](); print()
