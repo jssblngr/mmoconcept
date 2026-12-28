@@ -12,7 +12,7 @@
 - "We don't want scholar's to be impactful on combat."
 - **"Keep this chart."** So the six elements, where they stand and who beats whom are decided.
 
-*Everything else on this page is proposed: how much it does, what lends an element, which creature is what, and what it does to you.*
+*Everything else on this page is proposed: how much a blow does, what else lends an element, which creature is what, and what it does to you.*
 
 ![Six elements in a ring round the triangle of Earth, Sun and Moon, with twelve arrows](art/classes/elements.png)
 
@@ -64,9 +64,9 @@
 
 ### What blue light does
 
-**No damage.** *Decided.* **Perhaps this, not decided:** "I could potentially be sold on moonlight slightly increasing accuracy on creatures that respond to it's element. It 'highlights' weak spots."
+**No damage, but it shows weak spots.** *Decided by the creator, 28 December:* "moonlight slightly increasing accuracy on creatures that respond to it's element. It 'highlights' weak spots." One miss in six lands after all, and **never more than one blow in ten more:** "yeah that's a fair amount."
 
-With this chart those creatures are Water and Root: blue crab, midnight beetle, gloam hound, black fox, moss bristleback, horned beetle. *No longer the mossbacks, the Redjaws or their Queen.* The Refuge session proposes that one miss in six lands after all. I'd add a limit: **never more than one blow in ten more,** or it does most for whoever is far too weak.
+With this chart those creatures are Water and Root: blue crab, midnight beetle, gloam hound, black fox, moss bristleback, horned beetle. *Which creature has which element is still proposed.* Without the limit it would do most for whoever is far too weak, as the last line shows.
 
 | Ranks | Against | Misses in 100 blows | More blows land |
 | ---: | --- | ---: | ---: |
@@ -139,7 +139,7 @@ A Mauler takes about 22% more from a gloam hound and 17% less from a mossback. *
 1. **Two colours, one light.** The white ones are Frost and the green ones Root. Ember and torch lend Flame. One word for each creature in `creatures.json`, and a sound.
 2. **Play it for some evenings.** The question isn't whether the numbers are right. It's whether anybody says "hold on, do that again".
 3. **Then the rain,** against mossbacks and everything red.
-4. **Then** the other colours, heavy weapons, what a scholar's looking says, and the ring on the chart.
+4. **Then** the other colours, heavy weapons, blue light and its weak spots, what a scholar's looking says, and the ring on the chart.
 5. **Last,** what you lean towards and what it does to you.
 
 ## The picture
