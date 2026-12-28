@@ -1159,7 +1159,7 @@ On his way back to the pier it's the same, the other way round.
 | Flame melts Frost | Cobb | "Frost's all talk. Show it a candle." |
 | Flame burns Root | Nettie | "Keep that ember off my shelves. Green things remember a fire longer than you do." |
 | Frost freezes Water | Isk | "The river stops for one thing, and it isn't me." |
-| Frost kills Root | somebody on the farms | "One cold night in spring, and there goes the year." |
+| Frost kills Root | Corrie, on the North Farms | "One cold night in spring did for the barley, some years. Now it's them." |
 | Root breaks Stone | Greta | "It's never what leans on a wall that brings it down. It's the little tree nobody pulled out." |
 | Root holds off Wind | Brannoch | "You always leave the last row standing. Cut that, and the wind takes the next ten." |
 | Wind dries Water | Vey | "It's wind that gets the wet out of wool. Sun only makes it sulk." |
