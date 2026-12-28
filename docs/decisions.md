@@ -1186,4 +1186,15 @@ They are gone from today's files. The Git history still has them.
 *Spoilers. The draft is in [longreach.md](longreach.md).*
 
 - **The Refuge and the scholars' skills are talked over in a session of their own.** "Agree with canoes being a middle of the chart traveller skill. Lets spin up a sub session to start spec'ing Sinner's Refuge. I'll pick it up from there and we can start discussing some Scholar skills." *Said to the class session, which passed it on.*
-- Nothing else is decided here yet. Everything in the draft that isn't in the creator's words is a proposal.
+**28 December, the first answer to the draft.**
+
+- **Lend your light:** "yes! At first with one character, and then with advanced training, a group spell that illuminates everyone nearby you. When lending your light, it doesn't make them cold, though. You can't learn these skills unless already capped with Pip to use your own personal moonlight."
+- **Finding the fallen:** "Follow a wisp's thread: yes! Very faint at first, but increased over time. ... maybe easier to focus on locating a fallen traveller and getting your own thread pointing toward their body. That way, even if the wisp isn't in town, you can locate a fallen person?"
+- **Weather:** "yes - predicting weather would be amazing, and this training could end up being deep and going in several directions: encouraging scholar's to learn about the environment, moon phases, tides, and eventually the stars. And maybe far advanced scholars can even change the weather with considerable mana, and it only lasts for a short time before reverting to the server's planned weather systems?"
+- **Inspecting a creature:** "Maybe a skill that lets you inspect a creature, similar to some jrpgs do a scan? Gives you some bestiary info about their behavior, strength, and weaknesses? More skill in the trainer reveals more details?" Seeing its movement ahead "would be cool, but hard to do? It would be an amazing crossover to a Warden skill."
+- **To consider, not decided:**
+  - *Moonveil:* scholars veil themselves "from those who might cause them harm". Creatures are "much less likely to aggro or attack them", better with training, and a high-level creature "is more likely to ignore the moonveil. Very advanced may also be able to veil others."
+  - *Luck:* "Increased drop rates? Maybe a hidden passive skill that shows up as luck for having a scholar hunting with your group or sharing with you?"
+  - "Some kind of remote viewing, maybe?"
+- **The rest of the draft:** "Everything else in the spec looks great. An incredible starting point. Let's start making some of that happen."
+- **What to build first:** "I'd love to play with a canoe to start, even on one of the existing lakes :)" [The brief](longreach.md#the-first-canoe)

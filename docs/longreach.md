@@ -1,6 +1,6 @@
 # Sinners' Refuge, and what scholars can do
 
-*Begun 27 December 2026. **A first draft, and nothing in it is built.** **Spoilers:** for the creator and whoever builds it. Don't link it from anything players read. This file has a dull name on purpose. The picture on the lore page needs one too before anything goes to `main`.*
+*Begun 27 December 2026. **Nothing in it is built.** [The creator's answer of 28 December](#the-creators-answer-28-december) comes before anything below that says otherwise. **Spoilers:** for the creator and whoever builds it. Don't link it from anything players read. This file has a dull name on purpose. The picture on the lore page needs one too before anything goes to `main`.*
 
 **Decided** is the creator's. **Proposed** is mine, or another session's where it says so. For numbers, **measured** comes from the game's own files, **calculated** from its formulas, and **guessed** means nobody has checked.
 
@@ -21,6 +21,80 @@
 **What it costs.** The rule for looking twice is small, and giving the creatures habits worth watching is middling. The canoe is large. The land is the largest thing here: 80 new squares of the world for the shores of Longreach, about 165 with a way to walk there.
 
 **Try first:** go and watch a den for as long as it takes to get bored. It costs nothing, and [says whether the best idea here is any good](#d-what-to-try-first).
+
+## The creator's answer, 28 December
+
+"Everything else in the spec looks great. An incredible starting point. Let's start making some of that happen." In full: [decisions](decisions.md#27-december--sinners-refuge-and-the-scholars).
+
+| | Decided | How I'd do it *(proposed)* |
+| --- | --- | --- |
+| **Lend your light** | Yes. First to one person, with advanced training to everyone near. It leaves them warm. Only after Pip's lessons are done | "Done with Pip" is read as the tenth lesson, when the light becomes your own. Pip has no last lesson today. You stay cold yourself |
+| **Finding the fallen** | Yes, and by the creator's simpler way: **your own thread points to their body,** wisp or no wisp. Faint at first, clearer with training | [Below](#finding-the-fallen) |
+| **Weather** | Yes, and deep: weather, moon phases, tides, in the end the stars. Far on, perhaps *change* the weather for a short while, for a great deal of Spirit | [Below](#weather-tides-and-stars) |
+| **Looking at a creature** | In the shape of a scan: its manner, strength and weaknesses, and more with training | [Looking twice](#1-looking-twice) becomes this. [Below](#what-a-look-tells) |
+| **A canoe first** | "I'd love to play with a canoe to start, even on one of the existing lakes :)" | [The brief](#the-first-canoe) |
+
+**To consider, not decided:** Moonveil, luck, remote viewing.
+
+### Finding the fallen
+
+**Yes, it's easier.** The thread is drawn already, for whoever it belongs to. A wisp needn't be there, and nobody has to follow anything about.
+
+- **Who:** the nearest of the fallen within your reach, or the one you share with, wherever they lie. *Friends who share are told of a fall and roughly where today. This turns "roughly" into a direction.*
+- **How clear:** at first a short faint thread that shows only while you stand still. Later longer, then while you walk.
+- **The server sends a direction and never the place,** or a changed game could show it on a map.
+- **It points straight,** or round by ground you know, as a wisp's does. Straight is simpler and leaves the finding to you.
+
+### Weather, tides and stars
+
+One teacher and one path, and the island is the book. In this order:
+1. **Rain,** a little ahead. The game can work out its own weather in advance, so it's never wrong.
+2. **Snow and thaw,** and the ice.
+3. **The tide and the Moon:** when low water comes, and when the night will be dark.
+4. **The stars:** where to look, never what it means.
+
+**Changing it.** There's one weather for the whole land, so a scholar who stops the rain would stop it for everybody. *Proposed:* **a hole in the rain.** For a few minutes it's dry round the scholar, as far as a campfire is seen, and everybody can see where the edge is. It's smaller to build, nobody can spoil anybody's evening, and torches stay lit. The whole sky could be for several great scholars together, one day.
+
+### What a look tells
+
+Always in words. Each step adds a line.
+
+| Step | What you learn |
+| --- | --- |
+| 1 | its temper: does it call, hide, cut you off |
+| 2 | whether it's too much for the people beside you |
+| 3 | how hurt it is, and how much it has in it |
+| 4 | what it doesn't like. *Few creatures have a weakness today: fire for some, light for others. Each would have to be made* |
+| 5 | what it will do next, a breath ahead |
+
+**Is foreseeing its movement hard?** Partly. How it hunts is settled when it's born, so *telling* that is easy. Showing the very next step means drawing it on the ground, and I'd leave that to the end.
+
+**The Warden.** Houndlore is knowing one kind by heart, for yourself. A look is knowing a little about anything, for everybody. So a Warden with some of the Moon would be good at both. *Their places on the chart allow it.*
+
+### Moonveil
+
+*The creator's idea:* creatures are much less likely to notice you, less so the stronger they are. Far on, you can veil others. **I had dropped something like this. It's better in this shape,** because it works by day and everywhere, not only where the blue light does.
+
+- **What it does:** you're noticed from nearer. Nothing forgets you once it has seen you.
+- **It ends** when you strike, or when something bites you.
+- **Costs** Spirit all the while, and the cold.
+- **One rule it needs:** *while you're veiled you learn nothing from what falls.* Otherwise the safest place in the world is also a paid one: stand veiled beside a company and collect two thirds of everything. So you veil to get there, or to look closely, and then you step out.
+- **Veiling others** should come late and for one or two people. A whole company walking unseen past everything would make the wild empty.
+
+### Luck
+
+*The creator's idea:* a hidden skill that makes more drop for whoever hunts with a scholar or shares with them. **I like it hidden, and only for those who are there.** Sharing works at any distance and without limit. If it counted, one scholar asleep in the tavern would make the whole island luckier, all day.
+- Within the same distance as other help, once for a company however many scholars, and only from what still teaches somebody. *That stops rats by the hundred.*
+- Nobody is told. Somebody will count, one day.
+- More things in the world is a matter for the crafting session. *To be asked before it's built.*
+
+### Remote viewing
+
+**Pool to pool.** Look into a moon pool, and see what another one sees that you have stood in before. The place is fixed, so it can't be used to scout, and the creator wants no scouting for wisps either. It belongs late, at the Refuge. *The costly part:* your computer would have to be sent a place you aren't in.
+
+### How many keys
+
+Light, sitting still, Moonveil and later the rain are four, and the rule was one or two for a class. *Proposed:* let scholars have more. They have no ember, no mending and little use for a bow, so three or four of the six places are empty, and arts are what they do instead of fighting. Fighters and healers stay at one or two. Lending needs no key of its own, looking and finding need none either.
 
 ---
 
@@ -201,7 +275,7 @@ A line in the log a while before it turns: "Rain. Not yet. Put that torch away d
 | Four narrows between them | 1.3 km | **none yet** |
 | Saint Jonn's River and Aroo's River, down to Tamarak | 4.9 km | 3.8 m/s in the middle, about 2 within three metres of the bank |
 
-*Measured. You run at 6.5.* The current is worked out for all of the river below Talon Bend, as a picture. Only the drawing of the water reads it so far. The server would have to.
+*Measured. You run at 6.5.* The current is worked out for all of the river below Talon Bend, as a picture. *Corrected on 28 December:* the rules can read it already. They ask it whether water stands still, for the ice.
 
 ## From the first lesson to the twenty-fifth
 
@@ -231,7 +305,7 @@ Set it, come back the next day, and there's something small in it. It never teac
 | Piece | Size | Why |
 | --- | --- | --- |
 | **The land** | **the largest** | None of it exists. 31 squares of 192 metres for the south shore by the outlet, 81 for all of Longreach's shores, 166 with those of Mudpool and Crosswind. The world has 951. Paths, trees, dens and cabins come on top |
-| **The canoe** | **large** | The model is there, at Pip's. Not the rest: moving on water by the server's rules, with drift, a passenger, carrying it, being seen by others, and falling out |
+| **The canoe, whole** | **large** | The model is there, at Pip's. Not the rest: moving on water by the server's rules, with drift, a passenger, carrying it, being seen by others, and falling out |
 | **Currents in the narrows** | small | the solver exists. It stops at Talon Bend |
 | **Traps** | small | after the fish |
 | **The people and pools** | middling | mostly words. The pool is built, and so are the houses: Pip's cabin was made to be used again here, in any size |
@@ -252,6 +326,25 @@ Set it, come back the next day, and there's something small in it. It never teac
 6. **The people, the pools** and the other three skills.
 
 Each step can be the last for a while, and nothing before it is wasted.
+
+## The first canoe
+
+*For whoever builds it. The creator asked for it on 28 December. **Solo play only.***
+
+**The question it answers:** is it fun to glide about on a lake?
+
+1. **Where:** Talon Bend, by the shore that the weather panel (**W**) calls "Lake shore". It can be reached today, and its water stands still but for the outlet. A new line in F9's list, *A canoe on Talon Bend*.
+2. **What:** the canoe that's under Pip's eaves, the right way up, half on the bank. **E** beside it: you sit in it. **E** by a shore: you step out, and it stays there.
+3. **How it moves:** steer as in walking. It gathers way slowly, glides a long time after you let go, and turns in an arc. It doesn't stop on the spot. Begin at 4 metres a second at most.
+4. **What there is already:** a frozen lake carries people by the rules for walking (`motion.gd`: `frozen`, `still`), with long slides. A canoe needs the same leave to be on the water and a footing of its own. Islets and shores stop it.
+5. **It mustn't leave the lake.** Where the water begins to run it's turned back, gently.
+6. **To see and hear:** sitting, with a paddle going in on alternate sides, a small wake, a drip. The picture first, the paddle can be rough.
+7. **Not in it:** lessons, carrying, passengers, currents, other players, saves. Leave the game out there and you wake on the shore. *The ice's way ashore does that.*
+8. **What players may read:** nothing yet, since it's only for trying. When it's told, a canoe is a canoe. Not who teaches it, nor where.
+
+**Then ask the creator:** Is the glide too long or too short? Do you turn as you meant to? Would you go round the lake once more?
+
+**The second step,** if it's fun: let the current take it, down Saint Jonn's River.
 
 ## How it was measured
 
