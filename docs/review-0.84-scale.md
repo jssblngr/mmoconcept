@@ -90,7 +90,7 @@ On a core 1.5 to 2 times as fast, 100 against 300 would fit and 200 against 300 
 - **Most of the step would have to move:** how creatures choose and walk, how people walk round each other, and what each is told. I estimate 15 to 20 ms here and about 10 on a fast core. That is weeks of work, not days.
 - **Start with sums that have one right answer,** like the loop above. The script version stays, a test holds the two equal, and only the server loads the native one. Solo play and F5 on a Mac need no new file. Creatures' choices come second, because those would then exist only in native code and every platform would need its own build.
 - **The giant has a problem no language solves: room.** Only 16 people could reach the elder mossback, with 100 there and with 200. People are solid and take 0.78 m each. For 100 to strike at once, a creature must be about 25 m across. Otherwise give it several places to strike, work for bows and healers, and smaller creatures to hold off.
-- **Whether a player's computer can draw it** could be the tighter limit. At first it couldn't at all: the picture fell apart, [until 0.88.1](playtesting.md#0881--a-battle-to-stand-in). Now **Battle Kettlewick.command** measures it. Do that on the M1 Air before building such a fight.
+- **Whether a player's computer can draw it** could be the tighter limit. At first it couldn't at all: the picture fell apart, [until 0.88.1](playtesting.md#0881--a-battle-to-stand-in). Now **Battle Kettlewick.command** measures it. The creator's M1 Air draws 100 against 100 at [27 frames a second](playtesting.md#everybody-posed-once-a-picture).
 
 ## The shape to build
 
@@ -216,8 +216,40 @@ Step 4 has worked if the pause is under a second and exactly one server ever hol
 
 Answered on 25 December: regions yes, short pauses yes, the United States. The goal is open, and you want to be prepared.
 
-1. **Do you want battles for 100 or more?** If so, the native module moves up to follow step 2, and the first thing to test is whether your Mac can draw one.
+1. **Do you want battles for 100 or more?** Answered on 28 December, after playing one on the Mac: 100 against 100 is "playable and good enough for now". More than that waits.
 2. **May the newcomers' fields be copied for a launch,** if everything else has been tried?
+
+## When speed comes up again
+
+**Creator direction, 28 December.** Keep the play and the quality, and be creative about what to leave out: "cutting unnecessary actions, traffic, etc." Nothing below is built or authorised. The shares are measured, the ideas are not.
+
+**Where the work goes now**
+
+| | Measured | Biggest parts |
+| --- | --- | --- |
+| A player's Mac, 100 against 100 | 36 ms a picture | 16 to pose and draw everybody, 10 for the world's steps, 10 not accounted for. 5.6 million triangles in 2,300 draw calls |
+| Server, 200 against 300 | 42 ms a step, of 16.7 | 14 telling everybody what they see, 5 copying travellers to be saved, the rest spread over walking and choosing |
+| Server, an ordinary evening | 14 ms a step with 100 people | Three quarters walking, creatures and fights |
+| Traffic to each player | 5 kB a second spread about, 15 to 24 in a crowd, 52 to 71 in the big battles | Whoever moves |
+
+**Already left out,** so nobody looks for it twice: creatures with nobody near sleep, and those at ease think less often. What stands still is told every fourth round, what is far off less often, and a square's news is written once for everybody. Whoever is off the screen isn't posed, and nobody more than once a picture.
+
+**Ideas, the most promising first**
+
+| Idea | What it would cut | What could be lost |
+| --- | --- | --- |
+| **One body for each dressed person,** joined when they change clothes and not six or seven moving pieces | Draw calls and part of the posing on every player's computer | Loose cloth, unless the nearest few keep it |
+| **Coarser figures in a crowd.** Each has some 20,000 triangles and is about 50 pixels tall | Most of the triangles | Nothing at play zoom if made well. Compare in pictures |
+| **Hounds that share a stride.** Four or so poses for a pack, each hound a little off the next | Most of the posing of creatures | A pack in lockstep, if done badly |
+| **Creatures in a fight choose 15 times a second** and still move 60 | Part of walking and choosing on the server | Up to 0.07 s before they answer. It would change how fights play out, so the battle test's fingerprints change with it |
+| **Save copies only of what changed,** and places every few seconds | Up to 5 of those 42 ms | A few seconds of walking after a crash |
+| **Invasions made of fronts.** Waves at several places, and hordes on the horizon that are only scenery until they arrive | The whole load, because nobody is near all of it | Nothing. It may well be the better battle |
+
+**I'd begin with the last one when an invasion is designed,** because a fight laid out well costs nothing to speed up. For the Mac I'd begin with the 10 ms nobody can account for: Apple's own tools can say whether it is the graphics chip, and the first three ideas depend on the answer.
+
+**How to know.** `sh tools/battle.sh` for the server, with a fingerprint that shows whether a fight still plays out the same. **Battle Kettlewick.command** with `m` for a player's computer. `tests/poses.gd` for how people move. One idea at a time, each measured before and after.
+
+**What I wouldn't touch first:** the 60 steps a second. Halving them would save the most on paper, but your own movement and the timing of blows are made of them.
 
 ## Not checked
 

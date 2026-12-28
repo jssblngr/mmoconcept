@@ -14,9 +14,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **On the creator's M1 Air 100 against 100 went from 8 to 11 frames a second to 27.** 20 against 20 stayed at 72 to 86, where it was smooth already. [Measured there](playtesting.md#everybody-posed-once-a-picture) on 27 December.
 - **It helps everywhere people or creatures come together,** on Windows and Linux as well.
 
-**Mac route, five minutes.** The measuring is done.
-1. Quit Godot, pull `main`, open the project once, let the import finish and quit.
-2. Double-click **Battle Kettlewick.command** and press Return three times, to walk about and fight in it. *To judge:* is it a fight you could play now? Can you tell who is who? Does anybody move oddly?
+**Creator feedback, 28 December, on the Mac:** "100 vs 100 was playable and good enough for now". Big battles rest here, and work goes on elsewhere. The creator will come back to speed with questions, above all how to keep play and quality and leave out work nobody would miss. [What is known and what could be tried](review-0.84-scale.md#when-speed-comes-up-again) is ready for that.
 
 ## 0.90 · Warm and cold · 26 December
 
