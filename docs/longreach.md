@@ -78,7 +78,8 @@ Always in words. Each step adds a line.
 - **What it does:** you're noticed from nearer. Nothing forgets you once it has seen you.
 - **It ends** when you strike, or when something bites you.
 - **Costs** Spirit all the while, and the cold.
-- **One rule it needs:** *while you're veiled you learn nothing from what falls.* Otherwise the safest place in the world is also a paid one: stand veiled beside a company and collect two thirds of everything. So you veil to get there, or to look closely, and then you step out.
+- **One rule it needs:** *whoever is veiled when it falls learns nothing from it.* Otherwise the safest place in the world is also a paid one: stand veiled beside a company and collect two thirds of everything. So you veil to get there, or to look closely, and then you step out. What you saw from under the veil counts, if you drop it before the end. And no light while you're veiled.
+- **How long** *(the class session, calculated at one Spirit a second)*: four and a half minutes for somebody with 150 ranks for the Moon, nearly eleven with 1,000, a minute and a half for anybody else
 - **It mustn't make lending pointless.** The light covers a whole company, but only from what lives by Fort Rostock. The veil works on everything, and for one.
 - **Veiling others** should come late and for one or two people. A whole company walking unseen past everything would make the wild empty.
 
@@ -86,7 +87,9 @@ Always in words. Each step adds a line.
 
 *The creator's idea:* a hidden skill that makes more drop for whoever hunts with a scholar or shares with them. **I like it hidden, and only for those who are there.** Sharing works at any distance and without limit. If it counted, one scholar asleep in the tavern would make the whole island luckier, all day.
 - Within the same distance as other help, once for a company however many scholars, and only from what still teaches somebody. *That stops rats by the hundred.*
+- It grows with how far somebody leans to the Moon, never touches the rare finds, and adds a fifth at most. *The class session's, the fifth is guessed.*
 - Nobody is told. Somebody will count, one day.
+- **Or say it, as part of looking:** "You find one more thing, because you looked." The same goods, with a moment in it, and the scholar gets thanked. *The class session's idea, and I'd take it. To be asked.*
 - More things in the world is a matter for the crafting session. *To be asked before it's built.*
 
 ### Remote viewing
@@ -95,7 +98,19 @@ Always in words. Each step adds a line.
 
 ### How many keys
 
-Light, sitting still, Moonveil and later the rain are four, and the rule was one or two for a class. *Proposed:* let scholars have more. They have no ember, no mending and little use for a bow, so three or four of the six places are empty, and arts are what they do instead of fighting. Fighters and healers stay at one or two. Lending needs no key of its own, looking and finding need none either.
+**Two are enough, so the rule can stand.** *The class session's answer. I had asked the creator for more, and take that back.*
+
+| | How |
+| --- | --- |
+| The light | a key. Held while you steer towards somebody, it's lent |
+| Moonveil | a key |
+| Sitting still | stand long enough with empty hands. *Never while you're looking at a creature, or you'd fall asleep in front of it* |
+| Looking, finding the fallen, weather | nothing to press |
+| A hole in the rain | so rare that the Abilities page will do |
+
+### Places on the chart
+
+*From the class session, as shares of Earth, Sun and Moon.* Looking and lending the light .15 .15 .70, weather and stars .05 .05 .90. **Finding the fallen 0 .50 .50,** halfway to the healers: they lose nothing by it, and nobody will want it more.
 
 ---
 
