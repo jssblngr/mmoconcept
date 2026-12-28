@@ -72,10 +72,21 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **F9, "A canoe on Talon Bend".** A canoe lies half on the bank. **E** gets in, a click steers it as in walking, **E** by any shore gets out again, islets included. A torch you carry burns at the bow.
 - **It is slow to start and glides on after you let go.** It turns in an arc. The cursor on the boat holds the paddle still, to stop. Against a shore it backs off by itself.
 - **The numbers that make the feel** are the first six in [glide.gd](../game/canoe/glide.gd). [How it works](technical-architecture.md#a-canoe-to-try) · [Tests](playtesting.md#a-canoe-to-try)
-- **It is only for trying.** Whoever quits out there wakes on the shore, and the canoe is gone. Nobody teaches it, nothing carries it, and no water moves it.
-- **Not right yet:** one walks through the canoe on the bank, the paddle changes hands in a blur, and the torch is a hard round spot on calm water.
+- **It is only for trying.** Whoever quits out there wakes on the shore, and the canoe is gone. Nobody teaches it, and nothing carries it.
 
-**Mac route, two minutes.**
+**The river, and four things mended, on `main` since 28 December.** *The creator:* "build the river ride, along with the minor fixes". Still solo, still nothing saved, and the glide on a lake is the same to the sixth decimal.
+- **The river carries it** from Talon Bend under both bridges to just above Tamarak. *Bots:* about 9½ minutes paddled, 20 drifting. Upstream it barely creeps.
+- **Not every bank lets you land.** *The creator:* "you shouldn't be able to bring your canoe ashore just anywhere." Where it's too high or the trees stand too close, a line says so. As the land is now that's hardly ever. The banks themselves come next, a first stretch of 800 metres before the rest.
+- **Mended:** nobody walks through the canoe on the bank, long cloaks lie inside it, the paddle stays three strokes on a side and crosses where one can see it, and moon and torch break up on [calm water](art/canoe/spots.jpg) instead of making hard white spots. *That last one goes for all water, for everybody.*
+- **Tested on Linux,** the canoe's own suite with 405 checks and the ones near it, and all of GitHub's. *Not tried on a Mac, and nobody has heard the river.*
+
+**Mac route for the river, five minutes, solo.**
+1. **F9**, **A canoe by the log bridge**, **E**, and paddle out into the stream. Let go and let it carry you.
+2. Go under the bridge. Try to land here and there with **E**.
+3. For the whole ride take **A canoe on Talon Bend** instead, and leave the lake by its south-western end.
+4. *To judge:* is it fun to be carried? Is it too fast to steer? Is not getting back funny or maddening? Is it too long?
+
+**Mac route for the lake, two minutes.**
 1. Start solo, press **F9** and click **A canoe on Talon Bend**. Press **E**.
 2. Click, and point out onto the lake. Click again and let it glide. Turn right about. Go round the islets to the north-west.
 3. Press **T** until it is dark, and **F** for the torch.
