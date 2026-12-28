@@ -250,17 +250,23 @@ func talking():
 			if talk.height(talk.groups())>talk.MOST:
 				tight.append(id+" "+state)
 	check(tight.is_empty(),"everything fits in the window %s" % [tight])
-	talk.begin("quay",scene.book,{})
-	var sold := {}
-	for i in 6:
-		for group in talk.groups():
-			for r in group[1]:
-				if r.kind=="ware":
-					sold[r.key] = true
-		talk.sale_page += 1
-	var theirs: int = Book.STOCK.quay.size()
-	for shelf in [Book.BAGS,Book.RODS]:
-		theirs += shelf.values().filter(func(d): return d.seller=="quay").size()
-	check(sold.size()==theirs,"every one of Tarn's goods can be reached %s" % [sold.keys()])
+	# Bait and lures are for whoever has a rod (0.91).
+	var hooks: Array = Book.STOCK.quay.keys().filter(func(id): return Book.ITEMS[id].get("hook",false))
+	for rod in [false,true]:
+		if rod:
+			scene.book.visits.append("rod")
+		talk.begin("quay",scene.book,{})
+		var sold := {}
+		for i in 12:
+			for group in talk.groups():
+				for r in group[1]:
+					if r.kind=="ware":
+						sold[r.key] = true
+			talk.sale_page += 1
+		check(talk.height(talk.groups())<=talk.MOST,"and still fits")
+		var theirs: int = Book.STOCK.quay.size()-(0 if rod else hooks.size())
+		for shelf in [Book.BAGS,Book.RODS]:
+			theirs += shelf.values().filter(func(d): return d.seller=="quay").size()
+		check(sold.size()==theirs and hooks.size()>1 and hooks.all(func(id): return sold.has(id)==rod),"every one of Tarn's goods can be reached %s" % [sold.keys()])
 	scene.queue_free()
 	await process_frame

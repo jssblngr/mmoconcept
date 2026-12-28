@@ -49,11 +49,11 @@ The mirror has two pages. On the first you choose a hairstyle and its colour, a 
 
 Until you go ashore you can change your mind. Use the other washroom, or put your cloak back on from the closet in your cabin and talk to somebody else in the mess. **Once you step off the ship, who you are can't be changed.** If you leave the game on the way, you come back to where you were.
 
-If you were ashore before 0.60, your traveler has the first of the new faces. Alone, press N to sail in again and choose; whoever comes ashore that way is born to their people. Online, ask your host to put you back aboard.
+If you were ashore before 0.60, your traveler has the first of the new faces. Alone, press N to sail in again and choose; whoever comes ashore that way is born to their people. Online, ask Tarn, once, or your host, who can always put you back aboard.
 
-**Who your people are matters a little.** Playing alone it does since 0.82, and in shared worlds it will. A Knott can take more than a Halfling, and a Halfling is harder to hit. It shows most on the first days. The longer you play, the more you are what you have learned. The seven at breakfast tell you what their people are good at, and what they aren’t. Choose the one you like: there is no wrong one, and in good company nobody is a burden.
+**Who your people are matters a little.** A Knott can take more than a Halfling, and a Halfling is harder to hit. It shows most on the first days. The longer you play, the more you are what you have learned. The seven at breakfast tell you what their people are good at, and what they aren’t. Choose the one you like: there is no wrong one, and in good company nobody is a burden.
 
-If your traveler was here before that, nothing about them changes. If you would like to be born to your people as well, or to another, ask Tarn at the pier whether you could sail with the Marigold again. You keep everything you have and know. She does it once.
+If your traveler came ashore before 0.82, or into a shared world before 0.91, nothing about them changes. If you would like to be born to your people as well, or to another, ask Tarn at the pier whether you could sail with the Marigold again. You keep everything you have and know. She does it once.
 
 Playing together
 ----------------
@@ -68,7 +68,7 @@ Playing together
 | 1 to 6 | Your bar: sword, torch, ember, bow, mend yourself, and one to spare. [More below](#your-bar) |
 | A | Abilities: what you can take in hand or do. Change your bar here. |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
-| Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. |
+| Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. While fishing, change what is on your hook. |
 | Hold the right button, or Space | Stop and turn your back on the pointer. With a bow, aim: move the pointer further from you for a longer shot, wait for the bright line to grow, and let go to shoot. An orange ring marks what you would hit. |
 | L | Open your Training Ledger |
 | 1 to 9 | In a conversation, make the choice with that number |
@@ -295,7 +295,7 @@ Fishing and making
 
 Some things are done with your hands. Walk up and press **E** to begin. The words above your buttons always say what **E** will do. **Esc** stops, and so does clicking to walk away.
 
-- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours. Some fish are too strong for you at first: your line reddens at every pull, and the bigger ones break it. You get better by fishing, and even a lost fish teaches you a little. Ask Tarn how your fishing is going. They also sell a better rod.
+- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours. Some fish are too strong for you at first: your line reddens at every pull, and the bigger ones break it. You get better by fishing, and even a lost fish teaches you a little. Ask Tarn how your fishing is going. They also sell a better rod, and things to put on your hook. Bait brings what lives on the bottom, and a lure brings what hunts. **Q** changes what is on it before you cast. Bread costs nothing and always works. Bait is gone once a fish has taken it. A lure lasts until one gets away with it.
 - **Felling a tree** in the meadow behind the tavern. **E** at a tree, and **E** at the log when it is down.
 - **The forge** in the Fighters’ yard. Point at the bar and warm it until it is yellow, press **E** to lift it out, and strike where it stands above the chalk line. When it goes cold, **E** puts it back in the fire. The smith says when it is ready to quench. For now it is only for learning: you take nothing away.
 

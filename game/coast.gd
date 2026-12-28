@@ -803,7 +803,12 @@ func _unhandled_input(event):
 				if not net and not event.is_command_or_control_pressed():
 					friend_here().fell()
 			KEY_Q:
-				if not event.is_command_or_control_pressed():
+				if event.is_command_or_control_pressed():
+					pass
+				elif stage.at_it and fight.player.health>0:
+					# At a work the hands are full, and it changes what is in them.
+					work("swap")
+				else:
 					toggle_bow()
 			KEY_V: turn_view()
 			KEY_F:
@@ -1369,7 +1374,7 @@ func make(heading: Vector2):
 		if told:
 			stage.receive(Protocol.decode_work(told,stage.spots))
 
-# E or Esc at a work: begin, press or leave.
+# E, Q or Esc at a work: begin, press, swap or leave.
 func work(key: String):
 	if key=="press":
 		stage.pressed()

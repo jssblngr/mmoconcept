@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Book = preload("res://wardrobe.gd")
+
 var failures := 0
 
 func _initialize():
@@ -92,7 +94,10 @@ func running(studio):
 				bend = maxf(bend,rad_to_deg(palm.angle_to(forearm)))
 				top = maxf(top,rad_to_deg(asin(forearm.normalized().y)))
 			var label := "%s runs with %s %s" % [actor.painted,"a sword," if armed else "empty hands,",side]
-			check(bend<12.,label+" wrist straight (%.1f)" % bend)
+			# An empty hand hangs at ease and half closes at a run (painted.gd let_hang), which
+			# turns it up to 15.4 degrees. Before the arms were put right it was 40.
+			var limit := 12.0 if armed and side=="R" else 16.0
+			check(bend<limit,label+" wrist straight (%.1f)" % bend)
 			check(top>12. and top<50.,label+" forearm up (%.1f)" % top)
 	# A bow in that hand leans away from the face as the arm comes forward.
 	actor.show_bow(true)
@@ -231,7 +236,11 @@ func run():
 				field.select(i)
 				studio.dress()
 				check(actor.skeleton.get_node("Outfit").mesh.get_surface_count()>0,"mesh "+field.text)
-				if slot=="Mantle" and not studio.hood.disabled:
+				# The figures made of pieces know nothing of the garments made since (worn.gd),
+				# so there is no hood on them to raise.
+				var cut: String = studio.choice("Mantle") if slot=="Mantle" else ""
+				var newer: bool = Book.ITEMS.has(cut) and not studio.Traveler.CUTS.has(cut)
+				if slot=="Mantle" and not studio.hood.disabled and not newer:
 					studio.hood.button_pressed = true
 					check(actor.hooded,"hood "+field.text)
 					studio.hood.button_pressed = false

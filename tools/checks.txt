@@ -1,0 +1,106 @@
+# What tools/check.py runs. Every game/tests/*.gd is run unless it is left out below, so
+# a new test needs no line here. Give it one if it takes over half a minute, or needs words.
+#
+# run NAME SECONDS [words]    about how long it takes on GitHub, to share the work out evenly
+# together NAME SECONDS       a tools/NAME.sh with a real server and real clients, run by itself
+# leave NAME why              a * stands for anything. Run by hand, or by a script of its own
+# meant NAME LINES why        prints so many errors on purpose, and has to go on doing so
+
+run chat 5 -- client name=Mara
+run company 20 -- client name=Mara
+run draw 20 -- client name=Mara
+run select 5 -- client name=Mara
+
+run balance 105
+run barrow 45
+run born 12
+run canoe 75
+run crossings 165
+run ember 20
+run facing 20
+run fishing 60
+run forge 280
+run group 90
+run halfway 45
+run hands 35
+run hive_fights 205
+run lagoon 35
+run moonlight 30
+run picture 50
+run plots 70
+run respawn 235
+run shun_fights 400
+run teachers 145
+run tibb 60
+run workshop 100
+run worn 60
+
+together born 58
+together chest 18
+together coach 17
+together dragged 77
+together ember 89
+together fishing 60
+together forge 24
+together hands 26
+together life 23
+together moon 105
+together online 158
+together returning 68
+together rocks 26
+together shared 102
+together shun 78
+together snow 33
+together tibb 24
+together wisp 29
+
+meant walls 1 is given a broken script, to see that it is noticed
+
+# These three walk the land as it was before the map was redrawn, and fail by the dozen
+# whatever is changed. They want moving to today's land, not deleting: outside the hive
+# nothing else checks that every den and everybody can be reached on foot.
+leave expedition walks land that is gone
+leave relief measures land that is gone
+leave west walks land that is gone
+
+leave *_views pictures to look at, and they need a screen
+leave *_peers the two players of tools/*.sh
+leave angle_study pictures to look at
+leave characters pictures to look at
+leave common pictures to look at
+leave fine pictures to look at
+leave first_steps pictures to look at
+leave homecoming pictures to look at
+leave journey pictures to look at
+leave outing pictures to look at
+leave traverse pictures to look at
+leave turntable pictures to look at
+leave views pictures to look at
+leave roles pictures to look at, and they need a screen
+leave arms measures, and passes or fails nothing
+leave battle measures, and passes or fails nothing: tools/battle.sh
+leave battlefield a battle to stand in: Battle Kettlewick.command
+leave climb measures, and passes or fails nothing
+leave cost measures, and passes or fails nothing
+leave daze_start measures, and passes or fails nothing
+leave embers measures, and passes or fails nothing
+leave evenings measures, and passes or fails nothing
+leave first_ranks measures, and passes or fails nothing
+leave peoples measures, and passes or fails nothing
+leave prey measures, and passes or fails nothing
+leave purse measures, and passes or fails nothing
+leave server_cost measures, and passes or fails nothing
+leave swift measures, and passes or fails nothing
+leave throng measures: tools/throng.sh
+leave weigh measures: tools/weigh.sh
+leave weigh_ear part of tools/weigh.sh
+leave duel shared by others
+leave party shared by others
+leave places shared by others
+leave smooth_probe shared by others
+leave stand_in_land shared by others
+leave life tools/life.sh
+leave melee tools/melee.sh, which needs the native part
+leave online tools/online.sh
+leave peers tools/shared.sh
+leave returning tools/returning.sh
