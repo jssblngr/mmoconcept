@@ -261,6 +261,8 @@ def grow(builders, land, roads):
     for x,n,r in deep.CLEARINGS.values():
         if (x,n)!=deep.LISTENING[:2]:
             draw.ellipse((x-r*.72,n-r*.72,x+r*.72,n+r*.72),fill=1)
+            # And what stands between it and the camera.
+            draw.ellipse((x+r*.42-r*.5,n-r*.75-r*.5,x+r*.42+r*.5,n-r*.75+r*.5),fill=1)
     if __package__:
         from .landscape import CLIFFS, FIELDS
     else:
@@ -337,12 +339,12 @@ def grow(builders, land, roads):
                 chance = np.where(wood<.3,.004,chance*.62)
             # The tangle past the border: too thick to walk into.
             wall = (kind==CLIFF)&(edge<0)&(edge>-46)&(wet>5)&(not crossing)
-            for k in np.flatnonzero((open_&(p<chance))|(wall&(p<.62))):
+            for k in np.flatnonzero((open_&(p<chance))|(wall&(p<np.where(x>7060,np.where((n>3250)&(n<5100),.13,.62),.62)))):
                 a = f["broad"][k]; c = f["spruce"][k]
                 table = (HEATH if f["heath"][k]>.4 and wood[k]<.3 else MARSH if f["marsh"][k]>.4 or (wet[k]<20 and wood[k]<.5) else
                          SPRUCE if c>a and c>.12 else BROAD if a>.12 else EDGE if wall[k] else OPEN)
                 far = deep.depth(x[k],n[k])>0
-                if far and not wall[k] or far and c>.12:
+                if far:
                     table = deep.trees(x[k],n[k])
                 which = pick(table)
                 if wall[k] and q[k]<.2:

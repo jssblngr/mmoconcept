@@ -32,9 +32,10 @@ NORTH = [(5815,4190),(5850,4290),(5900,4380),(5990,4400),(6040,4500),(5990,4610)
 SOUTH = [(5815,4190),(5855,4105),(5930,4040),(5990,3950),(6015,3845),(6090,3770),(6190,3800),(6260,3725),(6230,3620),(6300,3520),
          (6420,3495),(6490,3590),(6580,3640),(6680,3590),(6700,3480),(6790,3420),(6900,3450),(6960,3540),(7040,3560),(7090,3540)]
 # On between the ridges.
-PASS_MIDDLE = [(7090,4125),(7165,4140),(7245,4112),(7330,4128),(7420,4120)]
-PASS_NORTH = [(7090,4825),(7140,4852),(7185,4805),(7240,4772),(7300,4800),(7345,4848),(7420,4850)]
-PASS_SOUTH = [(7090,3540),(7130,3490),(7185,3428),(7250,3440),(7285,3515),(7320,3580),(7375,3560),(7420,3500),(7470,3500)]
+# Each turns north at its end, so that whoever comes to the curtain sees it.
+PASS_MIDDLE = [(7090,4125),(7165,4140),(7245,4112),(7325,4122),(7376,4166),(7388,4262)]
+PASS_NORTH = [(7090,4825),(7140,4852),(7185,4805),(7240,4772),(7300,4800),(7342,4840),(7350,4925)]
+PASS_SOUTH = [(7090,3540),(7130,3490),(7185,3428),(7250,3440),(7285,3515),(7320,3580),(7372,3562),(7424,3592),(7436,3682)]
 # From one to another, and some that lead nowhere.
 ACROSS = [[(6040,4500),(6095,4390),(6200,4330),(6290,4235)],
           [(6090,4040),(6135,3920),(6190,3800)],
@@ -59,7 +60,6 @@ CLEARINGS = {"stumps":(5715,4186,34),"supper":(5958,4338,27),"kneeling":(6322,42
 HALF = [(MOUTH,24),(MIDDLE,22),(NORTH,16),(SOUTH,17),(PASS_MIDDLE,20),(PASS_NORTH,10.5),(PASS_SOUTH,13)]
 BELT = (6905,7075)            # the dead trees, from and to
 RIDGES = [(7130,30.),(7262,34.),(7392,38.)]     # their middles, and how high
-CURTAINS = [("north",7345,4848),("middle",7376,4124),("south",7420,3500)]
 QUIET = 480                   # no beast has its den further in than this, less its own ground
 BOX = (5500,3000,7680,5300)
 
@@ -196,6 +196,14 @@ def hills(out):
     return np.where(near & (zone>-150),gaussian_filter(land,.7),land)
 
 
+def floor(x,n,broad,spruce):
+    """frontier.biome_picture(): needles everywhere, and turf under the one hole in the roof."""
+    _,zone = _shape()
+    into = ease(-40,30,zone)*ease(5760,5920,x)
+    noon = 1-ease(10,19,np.hypot(x-NOON[0],n-NOON[1]))
+    return broad*(1-into),np.maximum(spruce,into)*(1-noon)
+
+
 def early():
     """The outer lanes as far as feet have kept them bare: about 450 m."""
     out = []
@@ -267,7 +275,7 @@ def trees(x,n):
     far = float(depth(x,n))
     if any(math.dist((x,n),g)<19 for g in glades()):
         return BY_STONES
-    if math.dist((x,n),LISTENING[:2])<LISTENING[2] or edge_of_belt(x,n)>0 and x<BELT[1]+16:
+    if math.dist((x,n),LISTENING[:2])<LISTENING[2] or edge_of_belt(x,n)>0 or x>BELT[1]-10:
         return DEAD
     return FAR if far>620 else NEAR
 
@@ -278,6 +286,7 @@ def growing(x,n,chance):
     late = ease(450,1000,far)
     # The needles close: fewer glades the further in.
     out = np.where(far>0,np.maximum(chance,.50*late),chance)
+    out = np.where((far>0)&(x>BELT[1]-10),.10,out)
     out = np.where((edge_of_belt(x,n)>0)&(x>BELT[0]-90)&(far>0),.50,out)
     for g in glades():
         away = np.hypot(x-g[0],n-g[1])

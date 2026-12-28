@@ -861,6 +861,11 @@ def write_roads():
     names = {id(v):n.title() for n,v in vars(frontier).items() if n.isupper()}
     for (line,_),path in zip(frontier.TRAILS,FOOTPATHS):
         lines[names[id(line)]] = path
+    for name,line in (("Middle",deep.MIDDLE),("North",deep.NORTH),("South",deep.SOUTH)):
+        lines["Deep"+name] = deep.wound(deep.MOUTH)+deep.wound(line)[1:]+deep.wound(getattr(deep,"PASS_"+name.upper()))[1:]
+        end = {"Middle":4214,"North":4886,"South":3642}[name]        # the curtain
+        while lines["Deep"+name][-1][1]>end:
+            lines["Deep"+name].pop()
     out = {k:[[round(float(x),1),round(float(n),1)] for x,n in v] for k,v in lines.items()}
     (ROOT/"game"/"tests"/"roads.json").write_text(json.dumps(out,indent=None,separators=(",",":"))+"\n")
     supply_road()

@@ -1526,7 +1526,8 @@
 			"hums": 0.0,
 			"variants": {"marsh_wisp": {"weight": 3.0, "tint": "ffffff", "scale": 1.0},
 				"blue_wisp": {"weight": 1.0, "tint": "7fa8ff", "scale": 1.1, "xp": 54, "lesson": 8.5, "lead_radius": 10.0},
-				"far_wisp": {"weight": 0.0, "tint": "ffffff", "scale": 1.0, "hums": 0.3}}
+				"far_wisp": {"weight": 0.0, "tint": "ffffff", "scale": 1.0, "hums": 0.3},
+				"lost_wisp": {"weight": 0.0, "tint": "ffffff", "scale": 1.0, "hums": 0.12, "drifts": 44.0}}
 		},
 		"lynx": {
 			"habit": "territorial",

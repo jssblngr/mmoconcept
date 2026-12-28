@@ -98,7 +98,7 @@ static var HABITS := {
 	"stalker":["watch_radius","aggro_radius","circle_radius","chase_speed","call_radius","courage","hunt_radius","give_up_distance","leash","patrol_speed","patrol_reach"]+BITES,
 	"lunger":["aggro_radius","warn_for","charge_speed","charge_reach","daze","give_up_distance","leash"]+BITES,
 	"shunner":["watch_radius","torch_radius","ember_radius","chase_speed","flee_speed","give_up_distance","leash"]+BITES,
-	"lure":["watch_radius","lead_radius","flee_radius","flee_speed","leash","patrol_speed","elusive","hums"],
+	"lure":["watch_radius","lead_radius","flee_radius","flee_speed","leash","patrol_speed","elusive","hums","drifts"],
 }
 # How each kind is drawn (beast.gd).
 const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback",

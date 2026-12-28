@@ -10,7 +10,7 @@ const Forge = preload("res://world/pieces/forge.gd")
 const Jetty = preload("res://world/pieces/jetty.gd")
 const Threads = preload("res://world/pieces/threads.gd")
 
-@export_enum("suit","table","bench","coats","saw","cairn","lantern","grave","heap","spade","sword","dial","washing","sleeper","swallowed","furrow","boots","sledge","roll","hearth","post") var kind := "suit":
+@export_enum("suit","table","bench","coats","saw","cairn","lantern","grave","heap","spade","sword","dial","washing","sleeper","swallowed","furrow","boots","sledge","roll","hearth","post","stump") var kind := "suit":
 	set(value):
 		kind = value
 		set_up()
@@ -34,7 +34,7 @@ const GREY := Color("77736a")
 const IRON := Color("4b4a48")
 const STEEL := Color("8f9698")
 const GOLD := Color("a48a48")
-const EARTH := Color("3a2a1c")
+const EARTH := Color("54402c")
 const STONE := Color("77756c")
 const LINEN := Color("a9a48f")
 const WAX := Color("cfc6a6")
@@ -61,8 +61,8 @@ func automatic() -> Array:
 			return range(9).map(func(i): return Vector3(-2.6+i*.65,0,.16))
 		"saw":
 			return [Vector3(0,0,.12)]
-		"cairn","sword","hearth","post":
-			return [Vector3(0,0,{"cairn":.34,"sword":.08,"hearth":.7,"post":.1}[kind])]
+		"cairn","sword","hearth","post","stump":
+			return [Vector3(0,0,{"cairn":.34,"sword":.08,"hearth":.7,"post":.1,"stump":.44}[kind])]
 		"dial":
 			var out := [Vector3(0,0,.95)]
 			for i in 12:
@@ -133,18 +133,18 @@ static func web(box: AABB,seed_: int) -> ArrayMesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var from := 0
 	var top := box.position.y+box.size.y
-	for k in 7:
-		var a := k*TAU/7+dice.randf_range(-.3,.3)
+	for k in 4:
+		var a := k*TAU/4+dice.randf_range(-.6,.6)
 		var out := Vector3(cos(a),0,sin(a))
 		var side := Vector3(-out.z,0,out.x)
-		var head := Vector3(0,top*dice.randf_range(.45,.86),0)+out*dice.randf_range(.10,.18)
-		var foot := out*dice.randf_range(.75,1.25)
+		var head := Vector3(0,top*dice.randf_range(.35,.80),0)+out*dice.randf_range(.10,.18)
+		var foot := out*dice.randf_range(.60,1.05)
 		for j in 5:
 			for i in 3:
 				var t := j/4.0
-				var p := head.lerp(foot,t)-Vector3(0,.35*sin(t*PI)*head.y,0)+side*(i-1)*lerpf(.07,.42,t)
+				var p := head.lerp(foot,t)-Vector3(0,.35*sin(t*PI)*head.y,0)+side*(i-1)*lerpf(.03,.20,t)
 				p.y = maxf(p.y,.02)
-				Threads.add(st,p,Threads.uv(3 if k%2 else 0,.1+i*.4,t if k%2 else 1.0-t),.0,1.15,(out+Vector3.UP).normalized())
+				Threads.add(st,p,Threads.uv(3 if k%2 else 0,.1+i*.4,t if k%2 else 1.0-t),.0,.80,(out+Vector3.UP).normalized())
 		Threads.weave(st,from,2,4)
 		from += 15
 	return st.commit()
@@ -340,10 +340,10 @@ static func sun(g,at: Vector3,out: Vector3,r: float,c: Color):
 func lantern() -> Array:
 	# size: how high it hangs. pose "thread": from nothing but a thread.
 	var g := Forge.new(40+number)
-	var hang := Vector3(.62,size,0)
+	var hang := Vector3(0 if pose=="set" else .62,size,0)
 	if pose=="thread":
 		hang.x = 0
-	else:
+	elif pose!="set":
 		# A stub of a branch, or a nail in one.
 		g.stick(Vector3(-.05,size+.42,0),Vector3(.72,size+.34,0),.045,.022,Color("4c4036"),6)
 		g.stick(hang+Vector3(0,.34,0),hang+Vector3(0,.22,0),.006,.006,IRON,4)
@@ -485,7 +485,7 @@ static func sleeping(u: float,v: float) -> float:
 	out += .036*exp(-pow(u/.24,2)-pow((v+.80)/.13,2))                          # chin
 	return out
 
-func trunk(face: Callable,seed_: int,high: float) -> Array:
+func trunk(face: Callable,seed_: int,high: float,torn:=.8) -> Array:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	const COLS := 84
@@ -503,7 +503,7 @@ func trunk(face: Callable,seed_: int,high: float) -> Array:
 			# Broken off, in splinters.
 			var up := y
 			if j==ROWS:
-				up = high-.55*absf(sin(a*3.5+seed_))-.25*absf(sin(a*8.0))
+				up = high-torn*(.7*absf(sin(a*3.5+seed_))+.3*absf(sin(a*8.0)))
 			points.append(Vector3(cos(a)*r,up,sin(a)*r))
 	for j in ROWS:
 		for i in COLS:
@@ -622,3 +622,14 @@ func post() -> Array:
 	Jetty.grained(f,Vector3.UP)
 	f.stick(Vector3(0,-.2,0),Vector3(.03,2.05,0),.07,.055,Jetty.tone(f,GREY),7)
 	return [timber(f)]
+
+func stump() -> Array:
+	# Felled, size metres up. The higher, the more of a hurry they were in.
+	var st: ArrayMesh = trunk(func(_a: float,_y: float) -> float: return 0.0,number,size,.07 if size<1.0 else .16)[0]
+	var g := Forge.new(110+number)
+	for i in 14:
+		var a := i*TAU/14
+		var b := (i+1)*TAU/14
+		var y := size-.06
+		g.plate(Vector3(0,y+.03,0),Vector3(cos(a)*.40,y-.02*sin(a*2),sin(a)*.40),Vector3(cos(b)*.40,y-.02*sin(b*2),sin(b)*.40),Vector3(0,y+.03,0),Vector3.UP,Color("8d7a58").darkened(.06*(i%3)+.10))
+	return [[st,matt()],plain(g)]

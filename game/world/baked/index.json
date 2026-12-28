@@ -19053,6 +19053,48 @@
 		},
 		{
 			"at": [
+				6469.5,
+				3413.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights1",
+			"tile": [
+				33,
+				17
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6684.5,
+				3314.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights38",
+			"tile": [
+				34,
+				17
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6576.5,
+				3440.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights51",
+			"tile": [
+				34,
+				17
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6592.5,
 				3444.5
 			],
@@ -19079,6 +19121,34 @@
 		},
 		{
 			"at": [
+				6857.5,
+				3311.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights9",
+			"tile": [
+				35,
+				17
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6742.5,
+				3439.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights16",
+			"tile": [
+				35,
+				17
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6754.5,
 				3408.5
 			],
@@ -19102,6 +19172,20 @@
 				35,
 				17
 			]
+		},
+		{
+			"at": [
+				7017.5,
+				3388.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights25",
+			"tile": [
+				36,
+				17
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -20699,6 +20783,20 @@
 		},
 		{
 			"at": [
+				6128.5,
+				3609.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights50",
+			"tile": [
+				31,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6061.5,
 				3597.5
 			],
@@ -20709,6 +20807,34 @@
 				31,
 				18
 			]
+		},
+		{
+			"at": [
+				6285.5,
+				3540.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights24",
+			"tile": [
+				32,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6473.5,
+				3550.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights43",
+			"tile": [
+				33,
+				18
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -20738,6 +20864,20 @@
 		},
 		{
 			"at": [
+				6638.5,
+				3554.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights12",
+			"tile": [
+				34,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6664.5,
 				3543.5
 			],
@@ -20748,6 +20888,34 @@
 				34,
 				18
 			]
+		},
+		{
+			"at": [
+				6828.5,
+				3523.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights15",
+			"tile": [
+				35,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6894.5,
+				3634.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights28",
+			"tile": [
+				35,
+				18
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -20774,6 +20942,34 @@
 				35,
 				18
 			]
+		},
+		{
+			"at": [
+				7005.5,
+				3545.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights7",
+			"tile": [
+				36,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6927.5,
+				3466.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights60",
+			"tile": [
+				36,
+				18
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -22329,6 +22525,20 @@
 		},
 		{
 			"at": [
+				6135.5,
+				3799.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "DeepLights21",
+			"tile": [
+				31,
+				19
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6160.5,
 				3759.5
 			],
@@ -22355,6 +22565,20 @@
 		},
 		{
 			"at": [
+				6397.5,
+				3663.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights2",
+			"tile": [
+				33,
+				19
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6466.5,
 				3705.5
 			],
@@ -22365,6 +22589,48 @@
 				33,
 				19
 			]
+		},
+		{
+			"at": [
+				6539.5,
+				3671.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights41",
+			"tile": [
+				34,
+				19
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6765.5,
+				3652.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights39",
+			"tile": [
+				35,
+				19
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6833.5,
+				3764.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights42",
+			"tile": [
+				35,
+				19
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -22391,6 +22657,20 @@
 				35,
 				19
 			]
+		},
+		{
+			"at": [
+				7040.5,
+				3743.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights44",
+			"tile": [
+				36,
+				19
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -23778,6 +24058,20 @@
 		},
 		{
 			"at": [
+				6065.5,
+				4024.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "DeepLights48",
+			"tile": [
+				31,
+				20
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6043.5,
 				4029.5
 			],
@@ -23788,6 +24082,34 @@
 				31,
 				20
 			]
+		},
+		{
+			"at": [
+				6410.5,
+				3882.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights36",
+			"tile": [
+				33,
+				20
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6556.5,
+				3892.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights54",
+			"tile": [
+				34,
+				20
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -23804,6 +24126,20 @@
 		},
 		{
 			"at": [
+				6826.5,
+				3909.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights45",
+			"tile": [
+				35,
+				20
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6862.5,
 				3975.5
 			],
@@ -23814,6 +24150,48 @@
 				35,
 				20
 			]
+		},
+		{
+			"at": [
+				7031.5,
+				3868.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights23",
+			"tile": [
+				36,
+				20
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6964.5,
+				4003.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights32",
+			"tile": [
+				36,
+				20
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6921.5,
+				3854.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights35",
+			"tile": [
+				36,
+				20
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -26057,6 +26435,20 @@
 		},
 		{
 			"at": [
+				6473.5,
+				4059.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights14",
+			"tile": [
+				33,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6412.5,
 				4074.5
 			],
@@ -26067,6 +26459,20 @@
 				33,
 				21
 			]
+		},
+		{
+			"at": [
+				6649.5,
+				4063.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights37",
+			"tile": [
+				34,
+				21
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -26093,6 +26499,160 @@
 				34,
 				21
 			]
+		},
+		{
+			"at": [
+				6777.5,
+				4176.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights27",
+			"tile": [
+				35,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6794.5,
+				4063.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights58",
+			"tile": [
+				35,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6981.5,
+				4221.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights31",
+			"tile": [
+				36,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6920.5,
+				4124.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights46",
+			"tile": [
+				36,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7098.5,
+				4128.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights61",
+			"tile": [
+				36,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7150.5,
+				4140.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights62",
+			"tile": [
+				37,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7205.5,
+				4124.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights63",
+			"tile": [
+				37,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7262.5,
+				4112.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights64",
+			"tile": [
+				37,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7312.5,
+				4122.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights65",
+			"tile": [
+				38,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7352.5,
+				4150.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights66",
+			"tile": [
+				38,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7376.5,
+				4190.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights67",
+			"tile": [
+				38,
+				21
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -28504,6 +29064,34 @@
 		},
 		{
 			"at": [
+				6057.5,
+				4340.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "DeepLights13",
+			"tile": [
+				31,
+				22
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6297.5,
+				4293.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "DeepLights29",
+			"tile": [
+				32,
+				22
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6223.5,
 				4263.5
 			],
@@ -28514,6 +29102,20 @@
 				32,
 				22
 			]
+		},
+		{
+			"at": [
+				6525.5,
+				4353.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights30",
+			"tile": [
+				33,
+				22
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -28543,6 +29145,34 @@
 		},
 		{
 			"at": [
+				6876.5,
+				4262.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights10",
+			"tile": [
+				35,
+				22
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6729.5,
+				4328.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights33",
+			"tile": [
+				35,
+				22
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6862.5,
 				4290.5
 			],
@@ -28553,6 +29183,20 @@
 				35,
 				22
 			]
+		},
+		{
+			"at": [
+				6978.5,
+				4380.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights20",
+			"tile": [
+				36,
+				22
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -29955,6 +30599,20 @@
 		},
 		{
 			"at": [
+				6375.5,
+				4556.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights8",
+			"tile": [
+				33,
+				23
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6376.5,
 				4551.5
 			],
@@ -29981,6 +30639,34 @@
 		},
 		{
 			"at": [
+				6654.5,
+				4607.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights4",
+			"tile": [
+				34,
+				23
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6601.5,
+				4467.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights53",
+			"tile": [
+				34,
+				23
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6646.5,
 				4560.5
 			],
@@ -29991,6 +30677,34 @@
 				34,
 				23
 			]
+		},
+		{
+			"at": [
+				6753.5,
+				4484.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights11",
+			"tile": [
+				35,
+				23
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6881.5,
+				4500.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights34",
+			"tile": [
+				35,
+				23
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -30017,6 +30731,34 @@
 				35,
 				23
 			]
+		},
+		{
+			"at": [
+				7026.5,
+				4515.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights3",
+			"tile": [
+				36,
+				23
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6936.5,
+				4596.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights55",
+			"tile": [
+				36,
+				23
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -31559,6 +32301,20 @@
 		},
 		{
 			"at": [
+				6177.5,
+				4670.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "DeepLights26",
+			"tile": [
+				32,
+				24
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6358.5,
 				4704.5
 			],
@@ -31572,6 +32328,20 @@
 		},
 		{
 			"at": [
+				6711.5,
+				4787.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights18",
+			"tile": [
+				34,
+				24
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6673.5,
 				4686.5
 			],
@@ -31582,6 +32352,20 @@
 				34,
 				24
 			]
+		},
+		{
+			"at": [
+				6796.5,
+				4703.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights40",
+			"tile": [
+				35,
+				24
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -31608,6 +32392,48 @@
 				35,
 				24
 			]
+		},
+		{
+			"at": [
+				6933.5,
+				4712.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights17",
+			"tile": [
+				36,
+				24
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7029.5,
+				4790.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights56",
+			"tile": [
+				36,
+				24
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7043.5,
+				4666.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights57",
+			"tile": [
+				36,
+				24
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -33347,6 +34173,20 @@
 		},
 		{
 			"at": [
+				6328.5,
+				4817.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights6",
+			"tile": [
+				32,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6286.5,
 				4884.5
 			],
@@ -33360,6 +34200,34 @@
 		},
 		{
 			"at": [
+				6343.5,
+				4966.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights22",
+			"tile": [
+				33,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6456.5,
+				4870.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights47",
+			"tile": [
+				33,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6439.5,
 				4839.5
 			],
@@ -33370,6 +34238,34 @@
 				33,
 				25
 			]
+		},
+		{
+			"at": [
+				6630.5,
+				4927.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights49",
+			"tile": [
+				34,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6596.5,
+				4806.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights59",
+			"tile": [
+				34,
+				25
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -33399,6 +34295,34 @@
 		},
 		{
 			"at": [
+				6902.5,
+				4822.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights19",
+			"tile": [
+				35,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6831.5,
+				4927.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights52",
+			"tile": [
+				35,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				6727.5,
 				4920.5
 			],
@@ -33422,6 +34346,20 @@
 				35,
 				25
 			]
+		},
+		{
+			"at": [
+				6996.5,
+				4939.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights5",
+			"tile": [
+				36,
+				25
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -51666,7 +52604,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "f76b0140525f3b0bbe79ea9616944890b7c8aea55fbcd4745fee825bc986ef07",
+	"digest": "40cfa3500e14dc2d8edf4f8a72395df1283372729be7f75deed3f812860071f9",
 	"extent": [
 		384.0,
 		960.0,
@@ -56049,6 +56987,14 @@
 			19
 		],
 		[
+			38,
+			19
+		],
+		[
+			39,
+			19
+		],
+		[
 			5,
 			20
 		],
@@ -56518,6 +57464,10 @@
 		],
 		[
 			37,
+			22
+		],
+		[
+			38,
 			22
 		],
 		[

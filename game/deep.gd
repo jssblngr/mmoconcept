@@ -38,9 +38,9 @@ static func under(out: Dictionary,shut: float,pale_: float) -> Dictionary:
 	if shut<=0:
 		return out
 	var day: float = smoothstep(.1,.6,out.fill_energy)
-	out.energy *= lerpf(1.0,lerpf(.45,.34,day),shut)
+	out.energy *= lerpf(1.0,lerpf(.45,.44,day),shut)
 	out.fill = out.fill.lerp(Color("6d86a0").lerp(Color("93a3a8"),pale_),shut*.75)
-	out.fill_energy *= lerpf(1.0,lerpf(.80,lerpf(.86,.84,pale_),day),shut)
+	out.fill_energy *= lerpf(1.0,lerpf(.80,lerpf(1.02,.92,pale_),day),shut)
 	var mist := Color("1f2d2b").lerp(Color("59666a"),pale_)
 	out.haze = out.haze.lerp(mist*lerpf(.16,1.0,day),shut)
 	out.zenith = out.zenith.lerp(out.haze,shut)

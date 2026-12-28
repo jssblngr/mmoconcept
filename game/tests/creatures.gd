@@ -22,7 +22,7 @@ var map
 var digits := RegEx.create_from_string("[0-9]")
 
 # Alike on purpose: a light in the Blackspruce looks like one in the marsh.
-const TWINS := {"far_wisp":"marsh_wisp"}
+const TWINS := {"far_wisp":"marsh_wisp","lost_wisp":"marsh_wisp"}
 
 func check(ok,label):
 	if not ok:

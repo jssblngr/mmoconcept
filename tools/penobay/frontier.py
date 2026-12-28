@@ -479,6 +479,7 @@ def biome_picture():
     # Open turf on the crown of the bluff, round the lighthouse (0.62).
     bald = 1-np.exp(-(np.hypot(x-1072,n-4272)/62)**4)
     broad,spruce = broad*bald,spruce*bald
+    broad,spruce = deep.floor(x,n,broad,spruce)
     layers = np.stack([broad,spruce,f["marsh"],np.maximum(f["heath"],.55*f["felled"])],-1)
     layers = np.stack([gaussian_filter(layers[...,k],1.1) for k in range(4)],-1)
     return Image.fromarray(np.uint8(np.clip(layers[::-1],0,1)*255),"RGBA")
