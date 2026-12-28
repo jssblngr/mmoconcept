@@ -59,27 +59,34 @@ def show_harmony():
     for name, a, b in (('Flourish', 'Water', 'Root'), ('Kindle', 'Wind', 'Flame'), ('Fortify', 'Frost', 'Stone')):
         print(f"  {name:9}{a+' and '+b:16}"+'  '.join(f'{side} {(x+y)/2:.2f}' for side, x, y in zip(('Earth', 'Sun', 'Moon'), place[a], place[b])))
     import classes
-    def mended(n, cold, free, minutes=15, dt=.1):
-        """Health a healer mends in a quarter of an hour, somebody hurt for the first half of each minute. free: this many seconds cost no Spirit, and then they are cold."""
-        pool, back, speed, price = classes.way(False, n); spirit, quiet, out = pool, 0, 0
+    def mended(way, cold, minutes=15, dt=.1):
+        """Health mended in a quarter of an hour, somebody hurt for half of each minute, after so many seconds of cold. The mean of beginning at any point of the minute."""
+        return sum(once(way, cold, late, minutes, dt) for late in range(0, 60, 5))/12
+    def once(way, cold, late, minutes, dt):
+        pool, back, speed, price = way; spirit, quiet, out = pool, 0, 0
         for i in range(int(minutes*60/dt)):
-            t = i*dt; gift = t < free
-            if t % 60 < 30 and (gift or spirit >= price*speed*dt):
-                out += speed*dt
-                if not gift: spirit -= price*speed*dt; quiet = 3
+            t = i*dt
+            if (t+late) % 60 < 30 and spirit >= price*speed*dt: out += speed*dt; spirit -= price*speed*dt; quiet = 3
             else: quiet -= dt
-            if quiet <= 0 and not gift: spirit = min(pool, spirit+(.2 if free <= t < free+cold else back)*dt)
+            if quiet <= 0: spirit = min(pool, spirit+(.2 if t < cold else back)*dt)
         return out
-    print('A healer borrows: for 15 seconds whatever they touch goes on mending by itself, as fast as in their hand. One, two or three hurt, touched two seconds apart, in full pools')
-    for n in (20, 60, 150, 400, 1000):
-        pool, back, speed, price = classes.way(False, n); one_ = pool/price; plain = mended(n, 0, 0)
-        print(f'  {n:5} ranks: {speed:4.1f} Health a second, a full pool lasts {one_/speed:2.0f} s, so free Spirit would have given {max(0, 15-one_/speed)*speed:2.0f} Health. Growing on gives '
-              +', '.join(f'{sum(speed*(15-2*i) for i in range(k)):.0f}' for k in (1, 2, 3))+' or '+', '.join(f'{sum(speed*(15-2*i) for i in range(k))/one_:.1f}' for k in (1, 2, 3))
-              +' pools. Cold afterwards costs '+', '.join(f'{m} min {(plain-mended(n, m*60, 0))/one_:.1f}' for m in (1, 2, 3)))
-    print('A Fighter borrows: blows half as heavy again for 15 seconds. Then Balance comes back a quarter slower for two minutes, seventy seconds of them fighting')
-    for n in (0, 60, 150, 400, 1000):
-        k = n/6; back = 12+classes.mellow(.12, 14, k); full = 100+classes.mellow(2, 300, k); swings = min(15/.85, (full+15*back)/31)
-        print(f'  {n:5} ranks {swings:4.0f} swings, {swings*.5:3.1f} blows more, that is {swings*.5*31/full:3.1f} full bars of Balance. The price {back*70*.25/full:3.1f} bars')
+    def swings(full, back, seconds, fight, rest, dt=.05):
+        """Swings in this time, in fights this long with this much between them."""
+        balance, wait, done = full, 0, 0
+        for i in range(int(seconds/dt)):
+            balance = min(full, balance+back*dt); wait -= dt
+            if i*dt % (fight+rest) < fight and wait <= 0 and balance >= 31: balance -= 31; wait = .85; done += 1
+        return done
+    print('A healer: for 15 seconds whatever they touch goes on mending by itself. One, two, three hurt, touched two seconds apart, against what the cold costs, in Health')
+    for n in (500, 1000, 2000):
+        for name, way, part in (('pure', classes.way(False, n), 1), ('half and half', classes.mixed(n, .5, 'Earth', True), .5)):
+            pool, back, speed, price = way; plain = mended(way, 0)
+            print(f'  {n:5} {name:14}'+' / '.join(f'{sum(speed*part*(15-2*i) for i in range(m)):3.0f}' for m in (1, 2, 3))+'   cold for '+', '.join(f'{t} s {plain-mended(way, t):.0f}' for t in (45, 60, 90, 120))+f'   a full pool lasts {pool/price/speed:.0f} s')
+    print('A Fighter: blows half as heavy again for 15 seconds, against what a quarter less Balance costs, in blows, by fights of 12, 30 and 60 seconds with rests between')
+    for n in (500, 1000, 2000):
+        for name, share, part in (('pure', 1, .5), ('half and half', .5, .25)):
+            k = n*share/6; back = 12+classes.mellow(.12, 14, k); full = 100+classes.mellow(2, 300, k); twice = 1+classes.mellow(.012, .9, k)
+            print(f'  {n:5} {name:14}{swings(full, back, 15, 15, 0)*part*twice:3.0f} more   '+', '.join(f'{t} s '+'/'.join(f'{(swings(full, back, t, f, r)-swings(full, back*.75, t, f, r))*twice:.0f}' for f, r in ((12, 12), (30, 30), (60, 20))) for t in (60, 120)))
 
 def show_blows():
     print('Whole blows until it falls: plain, with what beats it, with its own kind')
