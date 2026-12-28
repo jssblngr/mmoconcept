@@ -45,7 +45,7 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 
 **Where to look.** On the [Actions page](https://github.com/jssblngr/mmoconcept/actions/workflows/tests.yml), or at the small mark beside a commit on GitHub: green is good, red is not, amber is still running. Open a red one and its first page says which test failed and what it said. What each test printed can be downloaded there for a week.
 
-**What is run,** in twelve groups side by side: every suite in `game/tests` that passes or fails, eighteen scripts in `tools` that play the real thing through, most with a server and two players, and the [native part](technical-architecture.md) against the scripts. It takes about MINUTES minutes. When pictures, models or sounds have changed Godot has to import them first, which takes up to seven more.
+**What is run,** in twelve groups side by side: every suite in `game/tests` that passes or fails, eighteen scripts in `tools` that play the real thing through, most with a server and two players, and the [native part](technical-architecture.md) against the scripts. It takes about ten minutes. When pictures, models or sounds have changed Godot has to import them first, which takes up to seven more.
 
 **What it can't say:** how anything looks, sounds or feels, whether it runs well, and anything about a Mac or Windows. Those still need eyes.
 

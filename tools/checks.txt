@@ -14,11 +14,11 @@ run select 5 -- client name=Mara
 run balance 105
 run barrow 45
 run born 12
-run crossings 230
+run crossings 165
 run ember 20
 run facing 20
 run fishing 60
-run forge 200
+run forge 280
 run group 90
 run halfway 45
 run hands 35
@@ -26,10 +26,11 @@ run hive_fights 205
 run lagoon 35
 run moonlight 30
 run picture 50
-run plots 50
+run plots 70
 run respawn 235
-run shun_fights 275
-run teachers 135
+run shun_fights 400
+run teachers 145
+run tibb 60
 run workshop 100
 run worn 60
 
@@ -38,7 +39,7 @@ together chest 18
 together coach 17
 together dragged 77
 together ember 89
-together fishing 24
+together fishing 60
 together forge 24
 together hands 26
 together life 23

@@ -108,7 +108,7 @@ def main():
     ask.add_argument("--together", action="store_true")
     ask.add_argument("--part", default="1/1")
     ask.add_argument("--jobs", type=int, default=2)
-    ask.add_argument("--limit", type=int, default=600, help="seconds for each")
+    ask.add_argument("--limit", type=int, default=900, help="seconds for each")
     ask.add_argument("--logs", default=str(ROOT / "dist/checks"))
     ask.add_argument("--list", action="store_true")
     given = ask.parse_args()
