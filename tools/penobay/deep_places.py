@@ -80,7 +80,7 @@ def place(prop, marker, land):
     # The last two were never finished.
     p("trees/spruce_tall_a",5806,4207,40,1.1)
     p("wood/axe_b",5805.1,4205.6,70,1.4,walk=True)
-    p("wood/log_fallen",5772,4168.5,12,1.6)
+    p("deep/log_a",5772,4168.5,12,1.4)
     p("sledge",5752,4203,64)
 
     # ------------------------------------------------ 2. eleven for supper
@@ -89,13 +89,14 @@ def place(prop, marker, land):
     p("bench",x+.1,n-.80,-1,number=1)
     p("bench",x-.7,n+1.95,8,number=2)          # half of them got up to look at something
     p("coats",x-1.5,n+7.4,3)
-    p("trees/spruce_tall_b",x+9.6,n+5.4,0,1.15)
-    p("saw",x+9.6,n+5.4,-14,1.05,y=.02,walk=True)
-    p("hearth",x-8.2,n+1.2)
-    p("wood/log_mossy_b",x-9,n+4.6,70,.9)
-    p("wood/log_fallen",x+9.4,n-4.6,16,1.5)
-    p("wood/log_fallen",x+9.0,n-5.9,22,1.4)
-    p("sledge",x-9.6,n-6.0,-30)
+    p("trees/spruce_tall_b",x+8.4,n+5.0,0,1.15)
+    p("saw",x+8.4,n+5.0,-14,1.05,y=.02,walk=True)
+    p("hearth",x-7.4,n+1.2)
+    p("deep/log_b",x-8.2,n+4.4,70)
+    p("deep/log_a",x+7.6,n-4.4,16,1.2)
+    p("deep/log_b",x+7.2,n-5.3,21,1.2)
+    p("deep/log_a",x+8.0,n-6.1,14,1.05)
+    p("sledge",x-7.6,n-4.6,-30)
     p("wood/axe_a",x+7.1,n-3.0,40,1.4,walk=True)
     p("boots",x+3.4,n+3.6,8,walk=True,number=1)
 
@@ -138,24 +139,24 @@ def place(prop, marker, land):
 
     # ------------------------------------------------ 7. the digger's row
     x,n = at["row"]
-    for k in range(7):
-        p("grave",x-10+k*2.45,n+.12*math.sin(k*2.),dice.uniform(-2,2),number=k)
-    p("grave",x-10+7*2.45,n-.1,1,number=7,pose="open")
-    p("heap",x+9.0,n-.3,84,1.1,number=1)
+    for k,(a,b) in enumerate(deep.ROW):
+        p("grave",a,b+1,dice.uniform(-3,3),number=k,pose="open" if k==7 else "",walk=True)
+    p("heap",x+12.6,n-1.6,70,1.0,number=1)
+    x,n = x+3.6,n+1.2
     p("trees/pine_tall_b",x+11.6,n+3.4,0,1.2)
     suit(x+11.55,n+2.72,"sit",CAMERA-6)
     p("spade",x+11.75,n+2.22,24,y=.40)
     p("lantern",x+11.35,n+2.33,0,y=.20,size=.17,pose="set")
-    p("heap",x+11.9,n+1.75,30,.62,y=-.06,walk=True,number=2)
+    p("litter_a",x+11.8,n+1.9,30,.8,walk=True)
 
     # ------------------------------------------------ 8. the washing
     x,n = at["washing"]
-    for k,(e,m,long,turn) in enumerate([(-4.5,5.2,8.2,4),(4.6,1.6,7.0,-5),(-3.2,-2.4,6.4,2),(6.5,8.4,5.2,8)]):
+    for k,(e,m,long,turn) in enumerate([(-3.4,4.6,7.6,4),(3.6,1.2,6.6,-5),(-2.6,-2.6,5.6,2)]):
         p("washing",x+e,n+m,turn,size=long,number=k)
         for s in (-1,1):
             a = math.radians(turn)
-            p("post",x+e+s*long*.5*math.cos(a),n+m+s*long*.5*math.sin(a),k*90,walk=True)
-    p("goods/basket_lidded",x-7.4,n+.9,20,1.3)
+            p("pole_"+"abca"[k+(s>0)],x+e+s*(long*.5+.12)*math.cos(a),n+m+s*(long*.5+.12)*math.sin(a),k*90,1.15)
+    p("goods/basket_lidded",x-4.4,n-.6,20,1.3)
 
     # ------------------------------------------------ 9. the listening wood
     x,n = at["listening"]

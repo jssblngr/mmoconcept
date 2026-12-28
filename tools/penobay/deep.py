@@ -53,7 +53,7 @@ ASTRAY = [[(6170,4690),(6200,4800),(6290,4880),(6330,4960)],
           [(6930,4850),(6990,4930),(7040,4950)]]
 # x, n, radius: the clearings, each with a place in it (deep_places.py), and glades.
 CLEARINGS = {"stumps":(5715,4186,34),"supper":(5958,4338,27),"kneeling":(6322,4292,24),"noon":(6446,4486,24),
-             "row":(6262,3568,26),"washing":(6560,3700,24),"listening":(6772,4470,52),"west":(6905,3868,20),
+             "row":(6262,3570,26),"washing":(6560,3700,24),"listening":(6772,4470,52),"west":(6905,3868,20),
              "lanterns":(6290,3950,20),"stones_n":(6330,4950,24),"stones_s":(6110,3552,24),"shelf":(6562,3384,22),
              "nook":(6622,4412,20),"camp":(6198,4046,22),"end_n":(7040,4950,20),"end_s":(6990,3696,20)}
 # How far from its middle each may be walked.
@@ -236,6 +236,16 @@ def press(detail):
     up = np.repeat(np.repeat(up,2,0),2,1)
     box = (slice(n0,n1),slice(x0,x1))
     detail[box] = np.maximum(detail[box],np.round(up*255/4).astype(np.uint8))
+    # The digger's row: a low swell of ground, and eight places where it has gone down.
+    x1,n1 = ROW[-1]
+    row = (slice(n1-14,n1+16),slice(ROW[0][0]-14,x1+14))
+    m,e = np.mgrid[row]
+    edge = np.maximum(np.maximum(ROW[0][0]-2-e,e-x1-2),np.maximum(n1-4-m,m-n1-5))
+    swell = .62*(1-ease(0,10,edge))
+    for k,(a,b) in enumerate(ROW):
+        # A post of the land takes the four squares round it. The grave is two posts long.
+        swell[(e>=a-1)&(e<a+1)&(m>=b-1)&(m<b+3)] *= .10 if k==7 else .22+.10*(k%3)
+    detail[row] = np.maximum(detail[row],np.round(swell*255/4).astype(np.uint8))
 
 
 def tidy(ground,cliff):
@@ -256,12 +266,18 @@ def tidy(ground,cliff):
 NEAR = [("trees/spruce_tall_a",3),("trees/spruce_tall_b",3),("trees/spruce_a",1),("trees/spruce_b",1),("trees/spruce_c",1),("trees/pine_tall_a",.8),("trees/pine_tall_b",.7),("trees/snag_b",.5)]
 FAR = [("trees/spruce_tall_a",4),("trees/spruce_tall_b",4),("trees/spruce_b",.3),("trees/pine_tall_a",1.3),("trees/pine_tall_b",1.2),("trees/snag_a",.7),("trees/snag_b",1.1)]
 BY_STONES = [("trees/pine_tall_a",3),("trees/pine_tall_b",3)]
+SEEN_THROUGH = [("deep/pole_a",3),("deep/pole_b",3),("deep/pole_d",2),("trees/snag_b",1)]
 DEAD = [("trees/snag_a",4),("trees/snag_b",4),("wood/stump_tall",.5)]
-UNDER = [("wood/log_mossy_a",.4),("wood/log_mossy_b",.4),("wood/log_fallen",.7),("wood/log_thin",.8),("wood/stump_mossy",.9),("rocks/mossy_rock_b",.7),("rocks/mossy_rock_e",.8),("rocks/glacial_b",.5),("wood/branches",1.6)]
+UNDER = [("wood/log_mossy_a",.4),("wood/log_mossy_b",.4),("wood/stump_mossy",.9),("rocks/mossy_rock_b",.7),("rocks/mossy_rock_e",.8),("rocks/glacial_b",.5),("deep/log_a",1.7),("deep/log_b",1.7),("deep/roots_a",2.2),("deep/roots_b",2.2),("deep/litter_a",2.6),("deep/litter_b",2.6)]
 BARE = [("wood/log_fallen",2.2),("wood/branches",2.),("rocks/glacial_b",.7),("rocks/scree_a",.5),("wood/log_thin",1.4)]
 # Half a trunk at knee height, for one of size 1.
 TRUNK = {"trees/spruce_tall_a":.31,"trees/spruce_tall_b":.31,"trees/spruce_a":.30,"trees/spruce_b":.28,"trees/spruce_c":.28,
          "trees/pine_tall_a":.30,"trees/pine_tall_b":.32,"trees/snag_a":.33,"trees/snag_b":.28}
+# How much of each is really open: trees stand right up to it. The rest only says how far
+# the ground may be walked.
+OPEN = {"stumps":22,"supper":10.5,"kneeling":6.2,"noon":7.6,"washing":6.0,"west":3.4,"lanterns":4.5,"stones_n":7.0,
+        "stones_s":5.0,"shelf":4.2,"nook":4.6,"camp":6.0,"end_n":4.5,"end_s":6.0}
+ROW = [(6244+4*k,3570) for k in range(8)]          # the graves: whole and even, where the land has its posts
 LISTENING = (6772,4470,46)    # broken trunks, and what is in them (deep_places.py)
 
 
@@ -273,6 +289,8 @@ def edge_of_belt(x,n):
 def trees(x,n):
     """What stands at one place."""
     far = float(depth(x,n))
+    if before_a_place(x,n):
+        return SEEN_THROUGH
     if any(math.dist((x,n),g)<19 for g in glades()):
         return BY_STONES
     if math.dist((x,n),LISTENING[:2])<LISTENING[2] or edge_of_belt(x,n)>0 or x>BELT[1]-10:
@@ -280,14 +298,29 @@ def trees(x,n):
     return FAR if far>620 else NEAR
 
 
+def before_a_place(x,n):
+    """Between a place and the camera, where a crown would hide it: only bare trunks there."""
+    spots = [(CLEARINGS[k][0],CLEARINGS[k][1],r) for k,r in OPEN.items() if k!="stumps"]
+    spots += [(a,b+1,3.) for a,b in ROW]+[(6276,3571,3.)]
+    for a,b,r in spots:
+        toward = (x-a)*.5-(n-b)*.866
+        if -2<toward<r+19 and abs((x-a)*.866+(n-b)*.5)<r+2.5:
+            return True
+    return False
+
+
 def growing(x,n,chance):
     """How likely a tree is, given how likely it was."""
     far = depth(x,n)
     late = ease(450,1000,far)
     # The needles close: fewer glades the further in.
-    out = np.where(far>0,np.maximum(chance,.50*late),chance)
+    out = np.where(far>0,np.maximum(chance,.80*late),chance)
     out = np.where((far>0)&(x>BELT[1]-10),.10,out)
     out = np.where((edge_of_belt(x,n)>0)&(x>BELT[0]-90)&(far>0),.50,out)
+    # Close round every place, so that one comes out of the trees and is in it.
+    for k,(a,b,r) in CLEARINGS.items():
+        if k in OPEN and k!="stumps" and a<BELT[0]-60:
+            out = np.where(np.hypot(x-a,n-b)<OPEN[k]+13,np.maximum(out,.9),out)
     for g in glades():
         away = np.hypot(x-g[0],n-g[1])
         out = np.where(away<19,np.where(away<6.5,0.,.62),out)
@@ -373,4 +406,51 @@ def cairns():
                 break
             left -= long
         metres += gap
+    return out
+
+
+def poles(x,n):
+    """How likely a dead young trunk is, in among the trees."""
+    far = depth(x,n)
+    out = .62*ease(330,700,far)*(edge_of_belt(x,n)<0)
+    for k,(a,b,r) in CLEARINGS.items():
+        if k in OPEN and k!="stumps" and a<BELT[0]-60:
+            out = np.where(np.hypot(x-a,n-b)<OPEN[k]+9,.95,out)
+    out = np.where(np.hypot(x-LISTENING[0],n-LISTENING[1])<LISTENING[2],.30,out)
+    for g in glades():
+        out = np.where(np.hypot(x-g[0],n-g[1])<11,.12,out)
+    return np.where(far>0,out,0.)
+
+
+def shapes():
+    """What stays clear of trees round each place: (x, n, half width, half depth)."""
+    out = []
+    for k,r in OPEN.items():
+        x,n,_ = CLEARINGS[k]
+        out.append((x,n,r,r))
+        out.append((x+r*.45,n-r*.95,r*.62,r*.45))          # and a gap toward the camera
+    out += [(6259,3569,18,3.6),(6262,3564,14,3.5),(6275.5,3571,3.5,4)]
+    x,n,_ = CLEARINGS["west"]
+    out.append((x+6,n,8,2.2))
+    return out
+
+
+def across(gx, gy, dice):
+    """Roots over the ways, for one tile: rows as in wilds.py grow()."""
+    out = []
+    for line in (MIDDLE,NORTH,SOUTH)+tuple(ACROSS):
+        way = wound(line)
+        long = 0.
+        for a,b in zip(way,way[1:]):
+            long += math.dist(a,b)
+            if long<9:
+                continue
+            long = 0.
+            x,n = b
+            keep = float(math.sin(x*12.9+n*78.2)*43758.5%1)
+            far = float(depth(x,n))
+            if int(x//192)!=gx or int(n//192)!=gy or far<330 or x>BELT[0]-20 or keep>.62:
+                continue
+            turn = int(math.degrees(math.atan2(b[1]-a[1],b[0]-a[0])))+90+int(dice.integers(-25,26))
+            out.append((f"deep/roots_{'ab'[int(keep*100)%2]}",x,n,turn%360,float(dice.uniform(.9,1.35))))
     return out

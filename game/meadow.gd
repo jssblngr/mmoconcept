@@ -37,8 +37,8 @@ const REEDS := [[6,2,1.10,1.60,.80,.30,1.0],[4,2,.80,1.15,.9,.34,.7]]
 const HEATH := [[0,3,.34,.58,1.35,.30,3.8],[1,3,.30,.50,1.35,.30,1.6],[2,3,.26,.44,1.3,.26,1.2],[5,3,.32,.54,1.2,.34,2.8],[7,3,.24,.36,1.6,.0,.5],[6,3,.48,.80,.95,.0,.18]]
 const DUNE := [[3,3,.60,.98,1.0,.34,3.0],[4,3,.44,.74,1.15,.36,2.4]]
 const LANE := [[1,0,.16,.30,1.5,.26,3.0],[3,0,.12,.20,1.6,.18,1.0],[7,3,.20,.32,1.6,.0,.6]]
-# In the deep Blackspruce (deep.gd): cushions of moss and pale mushrooms, few and fewer.
-const HUSHED := [[3,2,.18,.30,1.1,.0,.9],[1,2,.22,.36,1.7,.0,.8]]
+# In the deep Blackspruce (deep.gd): cones among the needles, and dark cushions of moss.
+const HUSHED := [[1,2,.30,.46,1.9,.22,1.6],[0,2,.24,.40,2.0,.0,.9]]
 const STONY := [[7,3,.26,.42,1.6,.0,1.0]]
 
 var coast
@@ -364,10 +364,10 @@ func lay(count: int) -> bool:
 		var tint := Color(light,light,light)
 		var hush := gone_at(p) if hushed else 0.0
 		if hush>0 and tone<hush:
-			if kind==Ground.EARTH or dice>.055*(1.35-pale):
+			if kind==Ground.EARTH or dice>.13*(1.25-pale)+close*.12:
 				continue
 			plant = pick(HUSHED,roll)
-			tint = Color(light*.72,light*.74,light*.78)
+			tint = Color(light*.92,light*.90,light*.84)
 		elif kind==Ground.GRASS:
 			var b := region(p,rng) if wild else Color(0,0,0,0)
 			var side := rng.randf()

@@ -261,11 +261,8 @@ def grow(builders, land, roads):
         draw.polygon([(x-3,n),(x+3,n),(x+9,n-11),(x+1,n-11)],fill=1)      # nothing between it and the camera
     for x,n in deep.glades():
         draw.ellipse((x-6,n-6,x+6,n+6),fill=1)
-    for x,n,r in deep.CLEARINGS.values():
-        if (x,n)!=deep.LISTENING[:2]:
-            draw.ellipse((x-r*.72,n-r*.72,x+r*.72,n+r*.72),fill=1)
-            # And what stands between it and the camera.
-            draw.ellipse((x+r*.42-r*.5,n-r*.75-r*.5,x+r*.42+r*.5,n-r*.75+r*.5),fill=1)
+    for x,n,w,h in deep.shapes():
+        draw.ellipse((x-w,n-h,x+w,n+h),fill=1)
     if __package__:
         from .landscape import CLIFFS, FIELDS
     else:
@@ -358,15 +355,21 @@ def grow(builders, land, roads):
                 add(which,x[k],n[k],size)
                 spots.append((x[k],n[k]))
         scatter(6.4 if not old else 6.8,trees)
+        def dead(x,n,kind,edge,free,f,wet,p,q):
+            for k in np.flatnonzero((kind==GRASS)&free&(p<deep.poles(x,n))):
+                if apart(x[k:k+1],n[k:k+1],2.0)[0]:
+                    add("deep/pole_"+"abcd"[int(q[k]*3.99)],x[k],n[k],rng.uniform(.85,1.25))
+                    spots.append((x[k],n[k]))
         def under(x,n,kind,edge,free,f,wet,p,q):
             open_ = (kind==GRASS)&free&(edge>=-6)
             chance,top,high = under_chance(f,near(reach,x,n) if crossing else 1.)
+            chance = np.where(deep.depth(x,n)>deep.QUIET-60,.42,chance)
             if crossing and not old:
                 chance = chance-under_chance(f["before"])[0]
             elif old and not crossing:
                 chance = chance*.35
             for k in np.flatnonzero(open_&(p<chance)&apart(x,n,1.9)):
-                if deep.depth(x[k],n[k])>deep.QUIET:
+                if deep.depth(x[k],n[k])>deep.QUIET-60:
                     add(pick(deep.BARE if deep.edge_of_belt(x[k],n[k])>0 else deep.UNDER),x[k],n[k],rng.uniform(.8,1.5))
                     continue
                 name = ("broad","spruce","marsh","heath","felled")[top[k]] if high[k]>.3 else "meadow"
@@ -378,6 +381,13 @@ def grow(builders, land, roads):
                 add(pick([("plants/cattails_a",4),("plants/sedge_a",3),("plants/marsh_reeds",3),("rocks/mossy_rock_e",1.2),("rocks/glacial_b",.5)]),x[k],n[k],rng.uniform(.8,1.4))
         many = len(rows)
         scatter(7.2,under)
+        if deep.depth(ox+TILE-1,oy+TILE/2)>0:
+            # Its own dice, so that the rest of the world stays as it was.
+            before,rng = rng,np.random.default_rng(595000+gy*100+gx)
+            scatter(4.6,dead)
+            scatter(6.1,under)
+            rows += deep.across(gx,gy,rng)
+            rng = before
         # Both sides of the old border (0.58.1). What grew before keeps its
         # place: the first corner only gains, the frontier also thins.
         rng = np.random.default_rng(581000+gy*100+gx)

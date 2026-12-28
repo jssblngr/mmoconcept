@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://props/deep/stump.tscn" id="2_r2"]
 [ext_resource type="PackedScene" uid="uid://bua5eqv4me6n1" path="res://props/trees/spruce_tall_a.tscn" id="3_r3"]
 [ext_resource type="PackedScene" uid="uid://cgmj705eqdwuf" path="res://props/wood/axe_b.tscn" id="4_r4"]
-[ext_resource type="PackedScene" uid="uid://d13443fh21d0w" path="res://props/wood/log_fallen.tscn" id="5_r5"]
+[ext_resource type="PackedScene" path="res://props/deep/log_a.tscn" id="5_r5"]
 [ext_resource type="PackedScene" path="res://props/deep/cairn.tscn" id="6_r6"]
 [ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="7_r7"]
 [ext_resource type="PackedScene" uid="uid://mw4dw1fe0c5l" path="res://world/markers/den.tscn" id="8_r8"]
@@ -51,15 +51,15 @@ transform = Transform3D(0.84265, 0, 0.70707, 0, 1.10000, 0, -0.70707, 0, 0.84265
 transform = Transform3D(0.47883, 0, 1.31557, 0, 1.40000, 0, -1.31557, 0, 0.47883, 45.10, 16.72, -173.60)
 walk_through = true
 
-[node name="DeepLogFallen37" type="Node3D" parent="Props" unique_id=1677325212 instance=ExtResource("5_r5")]
-transform = Transform3D(1.56504, 0, 0.33266, 0, 1.60000, 0, -0.33266, 0, 1.56504, 12.00, 15.64, -136.50)
+[node name="DeepLogA37" type="Node3D" parent="Props" unique_id=1001941492 instance=ExtResource("5_r5")]
+transform = Transform3D(1.36941, 0, 0.29108, 0, 1.40000, 0, -0.29108, 0, 1.36941, 12.00, 15.64, -136.50)
 
-[node name="DeepCairn60" type="Node3D" parent="Props" unique_id=806957150 instance=ExtResource("6_r6")]
+[node name="DeepCairn61" type="Node3D" parent="Props" unique_id=165530976 instance=ExtResource("6_r6")]
 transform = Transform3D(1.19521, 0, 0.62768, 0, 1.35000, 0, -0.62768, 0, 1.19521, 173.95, 19.28, -182.18)
 pose = "candle"
 number = 8
 
-[node name="DeepCairn61" type="Node3D" parent="Props" unique_id=165530976 instance=ExtResource("6_r6")]
+[node name="DeepCairn62" type="Node3D" parent="Props" unique_id=147715496 instance=ExtResource("6_r6")]
 transform = Transform3D(1.18551, 0, 0.64580, 0, 1.35000, 0, -0.64580, 0, 1.18551, 191.50, 19.09, -184.03)
 pose = "candle"
 number = 9

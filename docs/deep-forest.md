@@ -25,6 +25,15 @@
 | from 700 | The armour turns: more and more of it looks east. |
 | about 1300 | The white belt: dead trees, rime in every season, threads from trunk to trunk, mist. |
 
+## The way between the places
+
+| | By day | By night, with a torch |
+| --- | --- | --- |
+| **400 m in** | ![Four hundred metres in, by day](art/deep/way-400.jpg) | ![The same by night](art/deep/way-400-night.jpg) |
+| **1,000 m in** | ![A thousand metres in, at noon](art/deep/way-1000.jpg) | ![The same by night](art/deep/way-1000-night.jpg) |
+
+Trees stand close, and among them young ones that died for want of light: bare trunks one can look through. Spruce lie where they fell, roots run across the lanes, and cones and twigs lie in the needles. Between a place and the camera there are only bare trunks, so that no crown hides it.
+
 ## The places
 
 | | |
@@ -44,9 +53,9 @@ No blood, no bones, no wounds. The armour is empty. The only faces are asleep un
 4. **The lanterns.** Dead ones in the trees, each a little higher than the one before, along a way that leads nowhere. The last hangs from a thread.
 5. **The kneeling company.** Twelve suits round a dead fire. There is room for one more, on your side.
 6. **The noon chapel.** Twelve swords round a flat stone, the only grass and the only yellow flowers.
-7. **The digger's row.** Seven sunk graves, an eighth half dug, and whoever dug them against a tree with the spade across his knees.
-8. **The washing.** White tabards on four lines, all leaning east. There is no wind.
-9. **The listening wood.** Broken trunks with faces asleep under the bark, and two that have closed over a breastplate. None of them moves. Room for the Hollow.
+7. **The digger's row.** Seven graves where the ground has gone down of itself, the swords leaning in after it. An eighth is half dug, and whoever dug them against a tree with the spade across his knees.
+8. **The washing.** White tabards on threads between the trees, all leaning east. There is no wind.
+9. **The listening wood.** Crooked, torn trunks with faces asleep under bark that is stretched pale over them, and two that have closed over a breastplate. None of them moves. Room for the Hollow.
 10. **The one who turned round.** Face down, one arm to the west, eleven metres of furrow behind him.
 11. **The white belt.** 12. **The three passes.**
 
@@ -55,7 +64,7 @@ No blood, no bones, no wounds. The armour is empty. The only faces are asleep un
 ## Who lives there
 
 - **The animals of the Blackspruce** come in about as far as the birds: deer, grouse, a lynx, bristlebacks and wolves. Beyond 560 m there are none.
-- **The Grafted** have about forty more lots of nine stones in small clearings with bare pines, further apart near the birds and closer together deep in. **Their strength is as the creator kept it:** three to five of nine aren't stones.
+- **The Grafted** have 36 more lots of nine stones in small clearings with bare pines, further apart near the birds and closer together deep in. **Their strength is as the creator kept it:** three to five of nine aren't stones.
 - **The lost lights** go slowly east by night for 44 m, go out, and another comes after. In Don't they go to the curtain.
 - **Nothing new.** The Hollow and the Veils come later.
 
@@ -81,7 +90,8 @@ No blood, no bones, no wounds. The armour is empty. The only faces are asleep un
 
 - **Nobody has seen it on a Mac.** Darkness, mist and the threads above all have to be judged there.
 - **The painted map ends at the fort,** and so do the travel map and the chart. The ledger's marker walks off the painted country. On the paintings the mountains right behind the fort would have to become forest and low ridges.
-- **The faces are small** at play zoom by night. That may be right.
+- **Moss on the north side of the trunks** is left out: the camera only ever sees the south side.
+- **The way to the monastery isn't there.** It would go on behind one of the curtains, on land that isn't built. Which of the three passes it is, nobody has decided. *Proposed:* Don't, where the lights go.
 - **The outer ridges** are bare slopes with few trees. Nobody stands there, but one sees them from the passes.
 - **Nobody at the fort speaks of the gate,** or of the three ways through the ridge.
 
@@ -91,8 +101,10 @@ Measured on Linux without a graphics card, so the Mac's own figures are unknown.
 
 | | The Blackspruce there was | The deep forest |
 | --- | --- | --- |
-| Draws in a picture, by day | 137 to 327 | 132 to 161, 239 at the noon chapel |
-| Triangles, by day | 320,000 to 680,000 | 210,000 to 570,000 |
-| The server's step with four people there, by day / night | 1.1 / 1.5 ms | 0.6 / 0.8 ms |
+| Draws in a picture, by day | 137 to 327 | 205 to 310 |
+| Draws by night, with a torch | 221 to 472 | 331 to 512 |
+| Triangles, by day | 320,000 to 680,000 | 410,000 to 750,000 |
+| Triangles by night, with a torch | 390,000 to 870,000 | 550,000 to 1,010,000 |
+| The server's step with four people there, by day / night | 1.0 / 1.4 ms | 0.5 / 0.7 ms |
 
-By night with a torch the kneeling company takes 343 draws, the most of any place.
+The kneeling company by night with a torch takes the most of any place.
