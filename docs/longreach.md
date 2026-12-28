@@ -120,7 +120,7 @@ Always in words. Each step adds a line.
 
 - **A quarter faster is enough to begin with,** as long as the cold doesn't count while you sit. Walking about cold, 150 ranks' worth takes 22 minutes. So sitting is still worth it, and a night is lit for two thirds of the time instead of six sevenths.
 - *Proposed:* begin at a quarter and let training bring it towards twice.
-- **Who teaches it:** somebody new, since Seren has enough to teach. *Where is open.* I'd have them near the lagoon, because it's needed long before anybody finds the Refuge.
+- **Who teaches it is open:** Seren, or somebody new. *The lore session is for Seren, and so am I now:* she sits on the islet already, whoever gets to her has learned to look at the Moon, and it's early enough. The creator spoke of "adding a trainer", so it's theirs to say.
 
 ### Places on the chart
 
