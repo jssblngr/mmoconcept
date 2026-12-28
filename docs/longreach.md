@@ -28,7 +28,7 @@
 
 | | Decided | How I'd do it *(proposed)* |
 | --- | --- | --- |
-| **Lend your light** | Yes. First to one person, with advanced training to everyone near. It leaves them warm. Only after Pip's lessons are done | "Done with Pip" is read as the tenth lesson, when the light becomes your own. Pip has no last lesson today. You stay cold yourself |
+| **Lend your light** | Yes. First to one person, with advanced training to everyone near. It leaves them warm. Only after Pip's lessons are done | "Done with Pip" is read as the tenth lesson, when the light becomes your own. Pip has no last lesson today. You stay cold yourself. *How the lore session and I read it, still to be asked:* whoever is lent the light keeps their Spirit, and still gets its cover by Fort Rostock, where creatures notice people in blue light only from near |
 | **Finding the fallen** | Yes, and by the creator's simpler way: **your own thread points to their body,** wisp or no wisp. Faint at first, clearer with training | [Below](#finding-the-fallen) |
 | **Weather** | Yes, and deep: weather, moon phases, tides, in the end the stars. Far on, perhaps *change* the weather for a short while, for a great deal of Spirit | [Below](#weather-tides-and-stars) |
 | **Looking at a creature** | In the shape of a scan: its manner, strength and weaknesses, and more with training | [Looking twice](#1-looking-twice) becomes this. [Below](#what-a-look-tells) |
@@ -79,6 +79,7 @@ Always in words. Each step adds a line.
 - **It ends** when you strike, or when something bites you.
 - **Costs** Spirit all the while, and the cold.
 - **One rule it needs:** *while you're veiled you learn nothing from what falls.* Otherwise the safest place in the world is also a paid one: stand veiled beside a company and collect two thirds of everything. So you veil to get there, or to look closely, and then you step out.
+- **It mustn't make lending pointless.** The light covers a whole company, but only from what lives by Fort Rostock. The veil works on everything, and for one.
 - **Veiling others** should come late and for one or two people. A whole company walking unseen past everything would make the wild empty.
 
 ### Luck
@@ -329,7 +330,7 @@ Each step can be the last for a while, and nothing before it is wasted.
 
 ## The first canoe
 
-*For whoever builds it. The creator asked for it on 28 December. **Solo play only.***
+*Being built since 28 December on `claude/lore-canoe`. The creator asked for it the same day. **Solo play only.***
 
 **The question it answers:** is it fun to glide about on a lake?
 
