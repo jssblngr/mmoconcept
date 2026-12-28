@@ -63,6 +63,7 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 | `rocks.sh` | Looked for Thorn on the server at the moment Thorn's own game arrived, some six steps early. The gap is the same as in 0.87 | Waits for the last steps |
 | `character_studio` | Knew nothing of hands that hang at ease, or of a tabard and a coat without a hood, all made on 25 December | Allows an empty hand 16 degrees at a run, where the most is 15.4. Before the arms were put right it was 40 |
 | `expedition`, `relief`, `west` | They walked the land as it was before the map was redrawn | [Moved to today's land](#the-land-can-be-walked) the same day |
+| `hands`, later that day | Red on two branches by luck. It allowed a busy scene of works 0.3 ms a step by the stopwatch, and GitHub's machines aren't equally fast: 0.314 and 0.317 ms on two slow ones, where the step without works was slower as well (0.29 and 0.33 ms, against 0.22 on the test computer). On every machine looked at, the works cost about as much as the rest of the step | A slower machine is allowed as much more as it is slower, up to twice. With the works slowed on purpose it still fails, on a quiet computer and on a busy one |
 
 **Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
 

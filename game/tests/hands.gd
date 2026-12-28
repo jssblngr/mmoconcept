@@ -703,7 +703,10 @@ func cost():
 		times[many] = [side.ticks[600],side.ticks[1140],side.sends[100],side.ticks[-1],side.saves/1200]
 	var added: float = times[true][0]-times[false][0]+(times[true][2]-times[false][2])/6.0
 	print("Tick with ten people, us median/p95: no works ",times[false][0],"/",times[false][1],", eight works ",times[true][0],"/",times[true][1],", messages to all ",times[true][2]," every sixth tick. Added ",roundi(added)," us a tick. Slowest ",times[false][3]," and ",times[true][3],". Saving what changed, on average ",times[false][4]," and ",times[true][4])
-	check(added<300 or OS.has_environment("SLOW"),"a busy scene adds under 0.3 ms a tick (%d us)" % added)
+	# 0.3 ms where the same ten people without works take 0.215. A slower machine
+	# is slower at both, so it is allowed as much more, up to twice.
+	var allowed: float = 300*clampf(times[false][0]/215.0,1,2)
+	check(added<allowed or OS.has_environment("SLOW"),"a busy scene adds under 0.3 ms a tick, or as much more as this machine is slower (%d us of %d)" % [added,allowed])
 
 # ---------------------------------------------------------------- solo play
 
