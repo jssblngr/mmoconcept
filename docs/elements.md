@@ -149,11 +149,26 @@ There are only two ways in which each lends once and nobody to their own. The ot
 | | For fifteen seconds | Worth | For two minutes after | Costs |
 | --- | --- | --- | --- | --- |
 | **A Fighter: Kindle** | blows half as heavy again | 4 to 9 blows, one full bar of Balance | **burned low:** Balance comes back a quarter slower | about two bars |
-| **A healer: Flourish** | mending costs no Spirit | one full pool | **cold:** Spirit hardly comes back | about two pools |
+| **A healer: Flourish** | whatever you touch **goes on mending by itself** when you let go | one pool with one friend hurt, two with two, up to three with three | **cold:** Spirit hardly comes back | about two pools |
 | **A scholar: Fortify** | what you hold stays held. One bite doesn't wake you from sitting or end the veil | | **heavy:** slower on your feet | |
 | **A Traveller** | any of the three, half as strong | | that lender's price | |
 
-*Calculated:* `python3 tools/elements.py harmony`. The healer's gift is worth 0.8 to 1.1 pools at every rank from 20 to 1,000, and after two minutes of cold they're down by about one. With ten minutes, as after moonlight, they'd be down by nearly nine, and nobody would ever borrow.
+**Why a healer isn't given Spirit.** The first draft let mending cost nothing for fifteen seconds. The creator, 28 December: "not sure that healing costing no spirit would be a valuable buff for healers. Most healers will probably train excessively in spirit regen as it is to limit healing cost." *That's right, and the sums say it more sharply:* a full pool lasts 13 to 18 seconds of mending without a stop, so a healer who isn't dry already would have gained next to nothing, 0 to 20 Health.
+
+What holds a healer back in a bad moment is having one hand. So that's what the loan is for, and no lesson can buy it:
+
+- **You touch a friend for a moment, let go, and they go on mending** as fast as in your hand, until the fifteen seconds are over. It's no longer your Spirit that does it.
+- **Stay with them and it's both together,** so twice as fast for one who is in real trouble.
+- **Go from one to the next** and three of them mend at once, while your hand is free for a fourth.
+- It's what growing does: you plant it, and it goes on without you. *And what sleep does. The lore session: "they sleep the wound half away".*
+
+| Ranks | Health a second | More mended with one hurt | with two | with three | The price, in Health |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 | 3.1 | 46 | 86 | 119 | 90 |
+| 150 | 7.4 | 111 | 207 | 288 | 200 |
+| 1,000 | 12.5 | 187 | 349 | 487 | 400 |
+
+So with one hurt it isn't worth it, with two it's about even, and with three it saves the day. **And the price is dearest to whoever trained the return of Spirit the most,** since that's just what the cold takes. *Calculated:* `python3 tools/elements.py harmony`. *Two minutes of cold, not the ten that follow moonlight: those would cost nearly nine pools, and nobody would ever borrow.*
 
 - **Each price hits what that class lives on:** Balance, Spirit, and for a scholar, who can't fight, the legs.
 - **The same door doesn't open twice until it's paid.** So it never adds up. *The cold is one and the same, whether from moonlight or from Flourish: a healer who has lit the blue light can't borrow from the Moon until they're warm again.* A scholar can, since they borrow from the Earth.
@@ -172,6 +187,7 @@ There are only two ways in which each lends once and nobody to their own. The ot
 - **Later, perhaps:** a companion who leans the lender's way and stands beside you vouches for you, and you owe for half as long. So a Fighter borrows best next to a healer, a healer next to a scholar, and a scholar next to a Fighter.
 
 **What to watch**
+- **The Hum,** a lesson proposed for the monastery, also lets mending go on for a few breaths. If both are built, the Hum should be the small version of this that's always there.
 - **It must stay a decision.** If everybody presses it at the start of every fight, the price is too low. If nobody does, it's too high. The two minutes are the number to try.
 - **Kindle is close to Kindling,** the lesson Ena teaches healers, and means the opposite trade. One of the two needs another name. The lesson is easier to change than the picture.
 - **Fortify sounds like armour.** With this meaning perhaps *Steady*.

@@ -70,10 +70,12 @@ def show_harmony():
             else: quiet -= dt
             if quiet <= 0 and not gift: spirit = min(pool, spirit+(.2 if free <= t < free+cold else back)*dt)
         return out
-    print('A healer borrows: 15 seconds of mending cost no Spirit. In full pools: what that is worth, and what is won or lost over a quarter of an hour if they are cold afterwards for')
+    print('A healer borrows: for 15 seconds whatever they touch goes on mending by itself, as fast as in their hand. One, two or three hurt, touched two seconds apart, in full pools')
     for n in (20, 60, 150, 400, 1000):
         pool, back, speed, price = classes.way(False, n); one_ = pool/price; plain = mended(n, 0, 0)
-        print(f'  {n:5} ranks {15*speed/one_:4.1f}   '+', '.join(f'{m} min {(mended(n, m*60, 15)-plain)/one_:+.1f}' for m in (1, 2, 3, 5, 10)))
+        print(f'  {n:5} ranks: {speed:4.1f} Health a second, a full pool lasts {one_/speed:2.0f} s, so free Spirit would have given {max(0, 15-one_/speed)*speed:2.0f} Health. Growing on gives '
+              +', '.join(f'{sum(speed*(15-2*i) for i in range(k)):.0f}' for k in (1, 2, 3))+' or '+', '.join(f'{sum(speed*(15-2*i) for i in range(k))/one_:.1f}' for k in (1, 2, 3))
+              +' pools. Cold afterwards costs '+', '.join(f'{m} min {(plain-mended(n, m*60, 0))/one_:.1f}' for m in (1, 2, 3)))
     print('A Fighter borrows: blows half as heavy again for 15 seconds. Then Balance comes back a quarter slower for two minutes, seventy seconds of them fighting')
     for n in (0, 60, 150, 400, 1000):
         k = n/6; back = 12+classes.mellow(.12, 14, k); full = 100+classes.mellow(2, 300, k); swings = min(15/.85, (full+15*back)/31)
