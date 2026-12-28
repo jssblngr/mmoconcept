@@ -102,6 +102,28 @@ Always in words. Each step adds a line.
 
 **Pool to pool.** Look into a moon pool, and see what another one sees that you have stood in before. The place is fixed, so it can't be used to scout, and the creator wants no scouting for wisps either. It belongs late, at the Refuge. *The costly part:* your computer would have to be sent a place you aren't in.
 
+### Scholars and fighting
+
+**Decided, 28 December:** "We don't want scholar's to be impactful on combat."
+
+**The creator could be won over to one thing:** "moonlight slightly increasing accuracy on creatures that respond to it's element. It 'highlights' weak spots." *Not decided.* It would take the place of the class session's proposal that blows in blue light do a quarter more damage.
+
+**I like it better than damage.** It can only give back blows that would have missed. Somebody who is a match for a creature hardly ever misses it, so there it does next to nothing. It's felt only against what's still too much for you.
+
+*Proposed:* one miss in six lands after all. Never more than that, however many scholars and lessons. *Calculated for a fighter who trains evenly:*
+
+| Ranks | Against | Misses in 100 blows | in moonlight | Blows that land |
+| ---: | --- | ---: | ---: | ---: |
+| 20 | a lichen mossback | 30 | 25 | 7% more |
+| 60 | a Redjaw guard | 27 | 22 | 6% more |
+| 150 | a Redjaw warden | 19 | 16 | 4% more |
+| 150 | a lichen mossback | 3 | 3 | nothing to speak of |
+| 400 | the Queen | 39 | 32 | 10% more |
+
+- **The Queen is the one to watch.** If every company feels it needs a scholar for her, leave her out.
+- **To see it:** a faint blue line along a seam in the shell, only while the light is on it. That's the whole of the telling.
+- **It waits for the chart of elements,** which isn't decided. Without that there's nothing for a creature to respond to.
+
 ### How many keys
 
 **Scholars may have more than two.** *Decided, 28 December:* "They can't do much else, and even what they can do is limited." Everybody else stays at one or two.
