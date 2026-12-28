@@ -196,7 +196,7 @@ static func greet(book,id: String,context:={}) -> Dictionary:
 	var more := dearer(id,context)
 	if more>0:
 		message = Haul.PLAN.fort.dearer[0 if more==1 else 1]
-	# After dark nobody who has no torch goes without (0.92, torch.gd).
+	# After dark nobody who has no torch goes without (0.93, torch.gd).
 	var kindly := Torch.give(book,id,context)
 	if kindly:
 		message = kindly
@@ -593,16 +593,18 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 	elif Wardrobe.ITEMS.has(key):
 		var item = Wardrobe.ITEMS[key]
 		var more := dearer(id,context)
-		if book.trade(id,key,1,more):
+		if item.get("hook",false) and Angling.unready(book,key):
+			result.message = Angling.unready(book,key)
+		elif book.trade(id,key,1,more):
 			result.selected = key
-			result.message = "There. Pitch and rag. It’ll see you through a night, if you don’t stand about." if key==Torch.ITEM else item.title+" is yours. Try it on in your satchel." if item.slot else Haul.PLAN.fort.sold
+			result.message = item.title+" is yours. Try it on in your satchel." if item.slot else item.get("sold",Haul.PLAN.fort.sold)
 		elif item.slot=="Mantle" and "pattern" not in book.visits:
 			result.message = "For the carriers only. Bring Vey the secret of Iri’s red wool first."
 		elif key==Torch.ITEM and book.has_enough(key):
 			result.message = "Six is all a belt will hold. I’ve tried."
 		elif item.slot and key!=Torch.ITEM and book.has_enough(key):
 			result.message = "You already have one."
-		elif Wardrobe.STOCK.get(id,{}).has(key) and book.glints>=Wardrobe.STOCK[id][key]+more and not book.room_for(key):
+		elif Wardrobe.STOCK.get(id,{}).has(key) and book.glints>=Wardrobe.STOCK[id][key]+more and not book.room_to_buy(key):
 			result.message = "You’ve nowhere to put it. Make some room in your satchel first."
 		else:
 			result.message = "A few glints short, I’m afraid."

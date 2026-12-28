@@ -1,4 +1,4 @@
-# A torch burns down (0.92, torch.gd): how long it lasts, what it gives meanwhile, the
+# A torch burns down (0.93, torch.gd): how long it lasts, what it gives meanwhile, the
 # next one lit from the last, what is kept, what others are told, who gives one to
 # whoever has none, what minds the light, and the key that hurries it.
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless -s tests/torches.gd [-- part ...]

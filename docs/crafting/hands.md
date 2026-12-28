@@ -89,7 +89,7 @@ Then `godot -- --work=green_bell` starts solo play beside it. That is all.
 | `away(point)` | Often. How far somebody there is from it. Decides who may begin, who has walked off and who sees it. A stretch of water answers with the distance to its bank |
 | `offer(hand)` / `says(hand)` | The words after **E** for somebody near / at it. `""` offers nothing |
 | `refuses(hand)` | On beginning. Why not, in words, or `""` |
-| `join`, `press`, `part(hand,why)` | They begin, press E, stop: `left`, `walked`, `threatened`, `fell`, `gone`, or `done` when you called `hand.done()` |
+| `join`, `press`, `swap`, `part(hand,why)` | They begin, press E, press Q (since 0.92, for something else ready in the hand), stop: `left`, `walked`, `threatened`, `fell`, `gone`, or `done` when you called `hand.done()` |
 | `step(dt,hands,air)` | Every tick while anybody is in sight |
 | `wake(seconds)` | Somebody came back after nobody was near for so long. Nothing was stepped meanwhile, so grow the tree here |
 | `keeps(hand)` | True: they stand, steering only aims, and setting off ends it. False: they walk as usual |

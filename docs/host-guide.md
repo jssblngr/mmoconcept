@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.92.0. The server uses protocol 83 and should report tile check `c380fff530a0`. Existing saves still work and are kept as archive 31 from then on, so **back up world-data first**: 0.91 and earlier cannot read a traveler saved by 0.92. Keep your world-data folder when updating.
+Update players and host together to 0.93.0. The server uses protocol 84 and should report tile check `c380fff530a0`. Existing saves still work and are kept as archive 31 from then on, so **back up world-data first**: 0.92 and earlier cannot read a traveler saved by 0.93. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -329,7 +329,9 @@ Ready-made downloads of each published version, without any server address, are 
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
 
-The 0.92.0 build uses protocol 83 and traveler archive 31, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder). Torches burn down now, and every traveler gets two more the first time they return. Once 0.92 has saved a traveler, older versions can't open them. The land is as before. Nothing needs setting up.
+The 0.93.0 build uses protocol 84 and traveler archive 31, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder). Torches burn down now, and every traveler gets two more the first time they return. Once 0.93 has saved a traveler, older versions can't open them. The land is as before. Nothing needs setting up.
+
+The 0.92.0 build uses protocol 83, so the server and every player must update together. The land is as in 0.91. Saves keep their form, archive 30, but 0.91 and earlier cannot read a traveler who carries bait or a lure, so back up world-data first. Nothing needs setting up.
 
 The 0.91.0 build uses protocol 82, so the server and every player must update together. Saves are archive 30 and the land is as in 0.89 and 0.90. Nothing needs setting up. **Back up world-data first all the same** (type `backup` or copy the folder), because travelers can change for good now: whoever comes ashore new is born to their people, and whoever is there already may ask Tarn, once, to sail again. Nobody changes who doesn't ask. `sail NAME` does the same without his warning, so tell them first that they will come ashore stronger in some things and weaker in others.
 

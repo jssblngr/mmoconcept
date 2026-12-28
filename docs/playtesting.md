@@ -3378,9 +3378,26 @@ Version 0.91.0, protocol 82, archive 30 as before. The creator, after trying the
 
 **Needs the Mac.** Two people of different peoples together, and whether Tarn's words are plain enough.
 
+## 0.92 · Bait and lures
+
+Version 0.92.0, protocol 83, archive 30 as before. The creator, of fishing with skill, the ash rod and the lower prices: "it's good enough to work on progression with". [What was measured](crafting/fishing.md#bait-and-lures).
+
+- **`tests/fishing.gd` has a part `tackle`:** what **Q** does and doesn't do in the middle of a cast or a fight, what is used up and when, that nobody without a rod is offered any, that Tarn refuses a lure to a beginner and a full satchel is told so before paying, and that the hook is remembered at the next water.
+- **`-- waters place=river hour=22 able=30 hook=bait minutes=20`** compares what comes to each hook. It runs only when named.
+- **`tools/fishing.sh`:** with a real server Mara changes to bait with **Q**, and Thorn sees it on the float.
+- **Pictures of all three floats, the satchel and Tarn's window** were looked at, on Linux.
+- **Tarn's two new answers were too long for the window.** The test that measures them said so, and they are shorter now.
+- **A rod you have already goes to the end of Tarn's goods,** so what you come back for is on the first page.
+
+**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** Before, on 0.90.0, and after: 0 failures in the seven core suites and `life.sh`. Joined with 0.91.0, the whole [automatic run](#tests-that-run-by-themselves) on GitHub was green: every suite, every script with two players, and the native part.
+
+- **`hands` misses its speed limit on the slow cloud computer,** with this and without it: five turns each on 0.90.0 and on this gave 330 to 341 and 329 to 363 microseconds a step, where 300 is the limit. On GitHub it passes.
+
+**Needs the Mac.** Whether **Q** is easy to find, whether the colours of the float read at a glance, whether losing a lure is a sting or a nuisance, and the whole [route](crafting/fishing.md#mac-route).
+
 ## A canoe to try
 
-**Solo, on `claude/lore-canoe`.** From `game/`: `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless --fixed-fps 60 -s tests/canoe.gd`. Half a minute. It says "failures 0", and checks:
+**Solo.** From `game/`: `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless --fixed-fps 60 -s tests/canoe.gd`. Half a minute. It says "failures 0", and checks:
 
 - **The feel:** no more than its top speed, slow to gather way, a glide of about 21 m from full speed, about in five seconds and an arc.
 - **What stops it:** straight at the large islet from twelve sides and away again, ten blind minutes along the shores without once leaving the lake or sticking, the running water in the south-west from three sides, the edge of the land in the north.
@@ -3396,9 +3413,9 @@ Version 0.91.0, protocol 82, archive 30 as before. The creator, after trying the
 - **Not run:** accounts, sharing, select and `online.sh`.
 - **Not tried on a Mac:** how it feels under a real hand, how smoothly it runs and the colours by Metal. Nobody has heard the sounds yet, not even here.
 
-## 0.92 · Torches burn out
+## 0.93 · Torches burn out
 
-Version 0.92.0, protocol 83, archive 31. [What was decided](decisions.md#28-december--torches-burn-out) · [How it works](technical-architecture.md#092--torches-burn-down)
+Version 0.93.0, protocol 84, archive 31. [What was decided](decisions.md#28-december--torches-burn-out) · [How it works](technical-architecture.md#093--torches-burn-down)
 
 `tests/torches.gd` is new: how long it lasts against the length of a night, that it burns only when lit and only while somebody is there, each line once, the next one from the last, the save after a crash and after signing out, older saves and spoilt numbers, what each client is told, the belt, Nib and those who give one away, what minds the light, the key that hurries it, and the game itself with its light and smoke. `sh tools/torches.sh` plays it with a real server and two clients: both see the same of one torch, a client that claims a fresh one gets nothing by it, and it comes back as far burned as it was. `tests/torch_views.gd` draws it.
 
@@ -3413,4 +3430,3 @@ Version 0.92.0, protocol 83, archive 31. [What was decided](decisions.md#28-dece
 - **Joined with 0.91.0 the same day,** and all thirteen groups of the [tests that run by themselves](#tests-that-run-by-themselves) are green on `689f274c`, the native part and `tools/torches.sh` among them.
 - **Not run:** throng and battle, which only measure.
 - **Not tried on a Mac.** The pictures were drawn on Linux, both ways the game can draw. Nobody has heard the crackling yet, and nobody has played a whole night with one torch.
-

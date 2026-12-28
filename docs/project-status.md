@@ -1,12 +1,12 @@
-# Thrice Owed · POC 0.92.0
+# Thrice Owed · POC 0.93.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
-## 0.92 · Torches burn out · 28 December
+## 0.93 · Torches burn out · 28 December
 
 **Creator direction.** "Yup lets build torches that burn out. Needs some indication that it's getting low. Maybe light gets dimmer/smaller the closer it gets to being burned out." And: "torches can last about one night. I think that's fair :)"
 
-**On `main` since 28 December.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.92.0`, protocol 83, archive 31, the land as before. **Once 0.92 has saved a traveller, older versions can’t open them.**
+**On `main` since 28 December.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.93.0`, protocol 84, archive 31, the land as before. **Once 0.93 has saved a traveller, older versions can’t open them.**
 
 ![One torch: fresh, two thirds burned, low, guttering, out](art/torches/strip.jpg)
 
@@ -15,7 +15,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **F lights the next one from it.** New travellers have three, and whoever was here before gets two more.
 - **Nib sells them for a glint.** After dark somebody in every settlement gives one to whoever has none.
 - **Whatever minds a torch minds what it still gives.** With a fresh one nothing has changed. [Figures, with spoilers](bestiary.md#something-in-the-blackspruce)
-- [How it works](technical-architecture.md#092--torches-burn-down) · [Checks](playtesting.md#092--torches-burn-out)
+- [How it works](technical-architecture.md#093--torches-burn-down) · [Checks](playtesting.md#093--torches-burn-out)
 
 **Not in it:** making a torch yourself. Firewood and resin aren’t in the game yet.
 
@@ -31,7 +31,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Let's start making some of that happen. I'd love to play with a canoe to start, even on one of the existing lakes :)"
 
-**On `main` since 28 December, to be tried.** Built and tested on Linux, not tried on a Mac. Version, protocol, saves and land as in 0.91.0, so nobody has to update together. Online there is none of it.
+**On `main` since 28 December, to be tried.** Built and tested on Linux, not tried on a Mac. It has no version of its own and came with 0.93. Online there is none of it.
 
 - **F9, "A canoe on Talon Bend".** A canoe lies half on the bank. **E** gets in, a click steers it as in walking, **E** by any shore gets out again, islets included. A torch you carry burns at the bow.
 - **It is slow to start and glides on after you let go.** It turns in an arc. The cursor on the boat holds the paddle still, to stop. Against a shore it backs off by itself.
@@ -45,6 +45,22 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 3. Press **T** until it is dark, and **F** for the torch.
 4. Paddle to any shore and press **E**.
 5. *To judge:* is the glide too long or too short? Does it turn as you meant? Would you go round the lake once more?
+
+## 0.92 · Bait and lures · 28 December
+
+**Creator direction.** Of fishing with skill, the ash rod and the lower prices: "it's good enough to work on progression with".
+
+**On `main` since 28 December, at the creator’s word:** "Merge to main". Built and tested on Linux, not tried on a Mac. Version `0.92.0`, protocol 83, archive 30 and the land as before. **Host and players update together.** Once a traveller carries bait or a lure, 0.91 and earlier can’t open them.
+
+![What is on the hook, and what Tarn sells](art/making/fishing_hooks.jpg)
+
+- **Bait brings flounder and eels, a lure trout and pollock.** Bread is free and brings whoever is nearest, as before.
+- **Q at the water changes it.** The words at the foot of the screen say what is on, and the colour of the float shows it to everybody.
+- **It is for learning faster, not for glints.** In twenty minutes a slow bot landed 32 eels with bait where it was 18, and 47 trout with a lure where it was 28, and learned a sixth to a third more. Bait costs a little more than it earns.
+- **Tarn sells both,** 1 glint for twenty baits or one lure, and no lure before you are ready for trout.
+- **[How it works and what was measured](crafting/fishing.md#bait-and-lures)** · [Choices](decisions.md#28-december--bait-and-lures) · [Checks](playtesting.md#092--bait-and-lures)
+
+**[Mac playtest route, ten minutes, solo](crafting/fishing.md#mac-route).** Copy `clearing-v1.json` first.
 
 ## 0.91 · Born to it, together · 28 December
 

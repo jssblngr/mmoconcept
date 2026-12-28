@@ -4,7 +4,7 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
-## 0.92 · Torches burn out · 28 December 2026
+## 0.93 · Torches burn out · 28 December 2026
 
 ![One torch, from fresh to out](art/torches/strip.jpg)
 
@@ -14,6 +14,13 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Everybody has three,** new or not. You can carry six.
 - **Nib sells them for a glint.** And if you're out of them after dark, somebody in every settlement will give you one. In Pebblewick that's Orris.
 - **Host and players update together.** Travelers keep everything.
+
+## 0.92 · Something better than bread · 28 December 2026
+
+- **Tarn sells bait,** twenty for a glint. It brings what lives on the bottom.
+- **And lures,** once they think you are ready. A lure brings what hunts, and lasts until something gets away with it.
+- **Q at the water** changes what is on your hook. Bread is still free and still works.
+- **Host and players update together.** Copy your saves first: older versions can’t open a traveler who carries bait or a lure.
 
 ## 0.91 · Born to it, together · 28 December 2026
 

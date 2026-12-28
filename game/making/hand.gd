@@ -28,6 +28,8 @@ var lines := []
 var goods := []
 var news := []
 var taught := []             # [craft, points]
+var spent := []              # goods used up, by their id
+var habits := {}             # kind of work -> what they had ready there last. Gone when they leave the game
 var presses := 0
 var rested := false          # has stood still since they began
 var finished := false        # the work is through with them
@@ -39,6 +41,15 @@ func say(line: String):
 func give(id: String,count:=1):
 	for i in count:
 		goods.append(id)
+
+# How many of something they carry, less what this tick has already used.
+func held(id: String) -> int:
+	return maxi(0,book.bag.get(id,0)-spent.count(id))
+
+# One of something they carry is gone: bait, a lure.
+func use(id: String):
+	if held(id)>0:
+		spent.append(id)
 
 # What this has taught them of a craft (wardrobe.gd crafts).
 func learn(craft: String,points: int):

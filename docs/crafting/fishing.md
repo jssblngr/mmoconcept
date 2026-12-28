@@ -1,6 +1,6 @@
 # M1 · Fishing
 
-*Built 23 December 2026, made much simpler on 25 December after the creator played it. [Back to the overview](README.md). The creator has played left and right on a Mac: it "felt good". How it was before is in Git, up to 0.71.0.*
+*Built 23 December 2026, made much simpler on 25 December after the creator played it. [Back to the overview](README.md). The creator has played it on a Mac: left and right "felt good", and with skill and the rod "it's good enough to work on progression with". How it was before is in Git, up to 0.71.0.*
 
 **Creator direction, 25 December.** "It's a neat system, but a little too clunky and cumbersome. I'd like some interaction, but simple. think FFXI (left, right, left, right, caught... and depends on your fishing skill if you catch the level of fish on your line), or even a stardew valley style system." And: "Both systems should depend on your fishing ability, and fishing gear could make a difference as well (rods, lures, or bait)". They will try left and right first. A Stardew-style meter stays open.
 
@@ -64,11 +64,53 @@ Those are for somebody who makes no mistake. "Ready", as Tarn means it, leaves r
 
 *Prototype tuning, not the creator's:* every number here, the price, the words, and that a rod is a mark on the traveller instead of a thing in the satchel.
 
-**Next, not built.** Bait and lures, which decide what bites and how soon. Then the ice fishers' traps from the far north, which never bring in anything as good as you could land yourself. `angling.gd` can already say what somebody could hold.
+## Bait and lures
+
+*Built 28 December 2026 for 0.92. Not yet played on a Mac.*
+
+**Creator direction, 28 December.** Of fishing as it was in 0.84.1: "it's good enough to work on progression with". Bait and lures were [their idea](../decisions.md#25-december--making-things-simpler) and next in the plan.
+
+**What is on the hook decides who comes.** The fight is as it was.
+
+| On the hook | Brings | Costs | Is gone when |
+| --- | --- | --- | --- |
+| **Bread** | Whoever is nearest | Nothing, always there | Never |
+| **Bait** | What lives on the bottom: flounder, eels | 1 glint for 20 | A fish takes it, hooked or not |
+| **Lure** | What hunts: trout, pollock | 1 glint | A fish gets away with it. Land every one and it lasts for ever |
+
+- **Q changes it,** at the water, before a cast. The words at the foot of the screen say what is on and how many are left: *E Cast, with bait (12 left) · Q Change*. Somebody with neither sees only *Cast*, as before.
+- **It begins with bread,** so nothing is used up that nobody asked for. What you had on last is on again at the next water, until you leave the game.
+- **A fish that likes it** comes from two and a half to three times as far, takes it without looking twice, and others of its kind come back to those waters sooner. The rest come only when there is nothing else. Hours and tides hold: no bait brings an eel by day.
+- **Everybody near can see it:** the cap of the float is red for bread, green for bait and violet for a lure.
+- **Tarn sells both,** to whoever has a rod. They won't sell a lure until you are ready for trout. Before that it only brings pollock that take it: a simulated beginner lost 63 in twenty minutes. Their answers to "How's my fishing?" say what to use.
+- **Tarn sells them only until** cooks can make bait and smiths lures ([catalogue](catalogue.md)).
+
+**What it is for.** With bread you fish for glints. With the right thing on the hook you fish for one kind, and learn faster.
+
+| Twenty minutes by a new and slow bot that never stops | Bread | The right hook | Learned |
+| --- | --- | --- | --- |
+| Beach, skill 5, with bait | 23 flounder, 25 fish lost | 50 flounder, 9 lost | a sixth more |
+| River at night, skill 30, with bait | 18 eels | 32 eels | a sixth more |
+| River by day, skill 20, with a lure | 28 trout | 47 trout | a third more |
+| Pier at high water, skill 45, with a lure | 24 pollock | 35 pollock | a third more |
+
+| Glints in an hour, what was used up taken off | Bread | Bait | Lure |
+| --- | ---: | ---: | ---: |
+| Beach, skill 5 | 30 | 26 | *Tarn won't sell one yet* |
+| River by day, skill 20 | 50 | 33 | 52 |
+| River at night, skill 30 | 59 | 44 | 57 |
+| Pier, skill 28, only just able to hold a pollock | 52 | 33 | −49 |
+| Pier, skill 45 | 66 | 40 | 78 |
+
+**A lure is a gamble with a fish you can only just hold.** At skill 28 the slow bot lost 31 lures to pollock in twenty minutes. A person would stop after two. It isn't a trap, because the line reddens and Tarn says what a lost line costs, but it is the first thing to ask after a playtest. *One run each, so a few fish either way are chance.*
+
+*Prototype tuning, not the creator's:* the key, the prices, how many you get, how strongly each draws, and all the words.
+
+**Next, not built.** The ice fishers' traps from the far north, which never bring in anything as good as you could land yourself. `angling.gd` can already say what somebody could hold.
 
 ## Tuning
 
-Under `fishing` in [`making.json`](../../game/data/making.json). For each kind `pulls`, `window` (seconds), `misses` and `level`, and Tarn’s words in `next` and `ready`. `skill` holds how fast it is learned and how far above you a fish can be. The rods are under `rods` in [`items.json`](../../game/data/items.json), and the rules in [`angling.gd`](../../game/angling.gd). For all of them `soaks` (how soon something comes), `stays` (how long the float is under) and `lull` (the breath between pulls).
+Under `fishing` in [`making.json`](../../game/data/making.json). For each kind `pulls`, `window` (seconds), `misses` and `level`, and Tarn’s words in `next` and `ready`. `hooks` holds what bread, bait and a lure draw: a number above 1 for a kind counts it as that much nearer, `others` is for every kind not named, and `calls` is how much sooner its own kind comes back. `gone` is `eaten` or `lost`, and `asks` the fish somebody has to be ready for before Tarn sells it. `skill` holds how fast it is learned and how far above you a fish can be. The rods are under `rods` in [`items.json`](../../game/data/items.json), and the rules in [`angling.gd`](../../game/angling.gd). For all of them `soaks` (how soon something comes), `stays` (how long the float is under) and `lull` (the breath between pulls).
 
 ## Measured
 
@@ -138,4 +180,6 @@ Solo, F5, about ten minutes. F3 shows the coordinates.
 2. **The beach** just north of the pier, about (1315, 3944). Catch a few mackerel. Everything there can be landed from the first day.
 3. **The end of the pier at high water** (three o'clock, day or night). Hook a pollock. Is it clear at once that it is too strong? Is losing it a reason to come back, or only annoying?
 4. **Ask Tarn "How's my fishing?"** and see what the ash rod costs. With 10 glints, buy it and look at it in your hands.
-5. After a quarter of an hour a line should say you are ready for a brook trout. Too soon, too late, or about right?
+5. **Buy bait** from Tarn, 1 glint for twenty. Back at the beach press **E** to begin and **Q** once: the words should say *with bait (20 left)* and the cap of the float turn green. Do flounder come now instead of mackerel?
+6. **Ask for a lure.** As a beginner you should be refused, kindly. Once you are ready for trout, take one to Aroo's River by day. Does losing it sting too much, or is that what makes it a lure?
+7. After a quarter of an hour a line should say you are ready for a brook trout. Too soon, too late, or about right?

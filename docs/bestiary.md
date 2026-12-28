@@ -49,7 +49,7 @@ Eight lots of nine stones lie in the forest east and northeast of Fort Rostock, 
 - **Whoever you look at keeps still. The others creep closer.** One that nobody has watched for eight seconds or so runs in, raises its arm, strikes once and is gone.
 - **Step out of the light, or let the torch go out, and all of them come.**
 - **A flame calls them.** They want what is warm. They come to a torch from 42 m, to somebody without one from 32. When they have come, its light keeps them off. One torch never calls two lots of them.
-- **They mind the light that is really there** (0.92). A torch burns down, and with it both of those: how far off it calls them, and how far off it keeps them. With a fresh one nothing has changed.
+- **They mind the light that is really there** (0.93). A torch burns down, and with it both of those: how far off it calls them, and how far off it keeps them. With a fresh one nothing has changed.
 
   | What the torch still gives | Keeps them off at | They stand at | Calls them from |
   | --- | ---: | ---: | ---: |

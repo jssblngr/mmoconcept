@@ -251,7 +251,7 @@ func survey():
 
 # ---------------------------------------------------------------- the people
 
-# A request from a client, or from the solo player: begin, press or leave.
+# A request from a client, or from the solo player: begin, press, swap or leave.
 # Returns whether they just began.
 func ask(who: String,id: String,key: String) -> bool:
 	var hand = people.get(who)
@@ -264,6 +264,8 @@ func ask(who: String,id: String,key: String) -> bool:
 		return false
 	if key=="press":
 		hand.presses = mini(hand.presses+1,QUEUE)
+	elif key=="swap":
+		w.swap(hand)
 	elif key=="leave":
 		end(hand,"left")
 	return false
@@ -317,10 +319,10 @@ func forget(who: String):
 	stop(who,"gone")
 	people.erase(who)
 
-# Whether they have anything coming from a work: gossip, lines, goods or skill.
+# Whether they have anything coming from a work, or to pay for it.
 func owed(who: String) -> bool:
 	var hand = people.get(who)
-	return hand!=null and not (hand.news.is_empty() and hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty())
+	return hand!=null and not (hand.news.is_empty() and hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty() and hand.spent.is_empty())
 
 # What the village will talk about, once.
 func gossip(who: String) -> Array:
@@ -334,9 +336,13 @@ func gossip(who: String) -> Array:
 # spill(items). True when anything about the traveller changed.
 func settle_up(who: String,spill: Callable) -> bool:
 	var hand = people.get(who)
-	if not hand or (hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty()):
+	if not hand or (hand.lines.is_empty() and hand.goods.is_empty() and hand.taught.is_empty() and hand.spent.is_empty()):
 		return false
-	var wiser: bool = not hand.taught.is_empty()
+	var wiser: bool = not (hand.taught.is_empty() and hand.spent.is_empty())
+	for id in hand.spent:
+		if hand.book.bag.has(id):
+			hand.book.spend(id,1)
+	hand.spent = []
 	for lesson in hand.taught:
 		hand.book.practise(lesson[0],lesson[1])
 	hand.taught = []

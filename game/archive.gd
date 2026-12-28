@@ -4,7 +4,7 @@ const Training = preload("res://training.gd")
 const Coal = preload("res://coal.gd")
 
 # The newest record this game writes and reads. Anything later is left alone.
-# 31 since torches burn down and there can be a few (0.92, torch.gd).
+# 31 since torches burn down and there can be a few (0.93, torch.gd).
 # 30, and not 28: clothes and armour were made beside main, which numbers its own up to here. 28 and 29 were never written.
 const NEWEST := 31
 
@@ -160,7 +160,7 @@ func valid(d,items,subjects) -> bool:
 	if d.has("former_ranks") and not count(d.former_ranks):
 		return false
 	# Ranks that went into fewer, larger ones (0.68, wardrobe.gd melt).
-	# How long their torch has burned (0.92) is read with care as well (torch.gd read).
+	# How long their torch has burned (0.93) is read with care as well (torch.gd read).
 	if d.has("melted") and not count(d.melted):
 		return false
 	# Tolls paid but not yet used (0.48).

@@ -68,7 +68,7 @@ Playing together
 | 1 to 6 | Your bar: sword, torch, ember, bow, mend yourself, and one to spare. [More below](#your-bar) |
 | A | Abilities: what you can take in hand or do. Change your bar here. |
 | F | Light your torch, or put it out. Shift+F moves it to your other hand. |
-| Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. |
+| Q | Take up your bow, or put it away. Linnet, in the Fighter's Yard in Pebblewick, lends one to anybody. While fishing, change what is on your hook. |
 | Hold the right button, or Space | Stop and turn your back on the pointer. With a bow, aim: move the pointer further from you for a longer shot, wait for the bright line to grow, and let go to shoot. An orange ring marks what you would hit. |
 | L | Open your Training Ledger |
 | 1 to 9 | In a conversation, make the choice with that number |
@@ -299,7 +299,7 @@ Fishing and making
 
 Some things are done with your hands. Walk up and press **E** to begin. The words above your buttons always say what **E** will do. **Esc** stops, and so does clicking to walk away.
 
-- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours. Some fish are too strong for you at first: your line reddens at every pull, and the bigger ones break it. You get better by fishing, and even a lost fish teaches you a little. Ask Tarn how your fishing is going. They also sell a better rod.
+- **Fishing.** Tarn lends you a rod, on the West Pier by day and in the tavern after seven. The beach just north of the pier is a good place to start. **E** casts where you point. When the float goes under, press **E** again. Then follow the arrows: put the pointer on the side they show, or press **←** or **→**. A few of those and the fish is yours. Some fish are too strong for you at first: your line reddens at every pull, and the bigger ones break it. You get better by fishing, and even a lost fish teaches you a little. Ask Tarn how your fishing is going. They also sell a better rod, and things to put on your hook. Bait brings what lives on the bottom, and a lure brings what hunts. **Q** changes what is on it before you cast. Bread costs nothing and always works. Bait is gone once a fish has taken it. A lure lasts until one gets away with it.
 - **Felling a tree** in the meadow behind the tavern. **E** at a tree, and **E** at the log when it is down.
 - **The forge** in the Fighters’ yard. Point at the bar and warm it until it is yellow, press **E** to lift it out, and strike where it stands above the chalk line. When it goes cold, **E** puts it back in the fire. The smith says when it is ready to quench. For now it is only for learning: you take nothing away.
 

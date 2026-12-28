@@ -1482,7 +1482,7 @@ They are gone from today's files. The Git history still has them.
 
 **What fish are worth.** *Creator:* "Lower fish prices", told that fishing paid about 260 glints in a newcomer's first hour and hunting 10 to 37. In 0.84.1 Nib takes fish by the so many, five of the small ones for a glint, and fishing pays [about what hunting does](crafting/fishing.md#measured). How many make a glint, and the rod's new price, are the prototype's. Any other good that turns out too easy to gather can be bought the same way (`lots` in items.json).
 
-**Later, in this order.** Bait and lures, then the ice fishers' traps.
+**Later, in this order.** Bait and lures ([built](#28-december--bait-and-lures)), then the ice fishers' traps.
 
 ## 25 December · The sea chest
 
@@ -1693,9 +1693,25 @@ They are gone from today's files. The Git history still has them.
 
 **Decided the same day.** "All four finds, and yes to the refitting": Hanna's wraps, the Bishop's pin, Nell's coat and the Knuckle gloves go ahead, and the plate the Requited give away has to be refitted by a Master smith. How each find is come by is still to be said.
 
+## 28 December · Bait and lures
+
+*After the creator played skill, the ash rod and the lower prices on a Mac.*
+
+**Creator direction.** "it's good enough to work on progression with". On 25 December: "fishing gear could make a difference as well (rods, lures, or bait)".
+
+**Taken from that.** Fishing's feel, its skill and its prices stay. Bait and lures were next in the agreed order, so they were built. If they meant progression in the other crafts first, that is still open.
+
+**Chosen for the prototype, not yet by the creator** ([how it works and what was measured](crafting/fishing.md#bait-and-lures)).
+- **It decides who comes, not who wins.** Skill and the rod settle the fight. So bait never makes a fish easier, and no glints can buy one that is out of reach.
+- **It buys learning, not glints.** Bait costs a little more than it earns. A lure pays for itself only in steady hands.
+- **Bread stays free,** and is on the hook until somebody presses **Q**. Nobody has to buy anything to fish.
+- **A lure goes with the fish that breaks the line.** That is the one thing a lost fish costs. Tarn won't sell one to somebody it would only be taken from.
+- **1 glint each,** for twenty baits or one lure.
+- **What was on the hook isn't saved.** After leaving the game it is bread again. So the save keeps its form, archive 30.
+
 ## 28 December · Torches burn out
 
-*Version 0.92.0, on `main` since that day. This replaces the line of [0.46](#046--dark-nights-the-moon-and-a-cave) that a torch never burns out.*
+*Version 0.93.0, on `main` since that day. This replaces the line of [0.46](#046--dark-nights-the-moon-and-a-cave) that a torch never burns out.*
 
 **Creator direction.** "torches can last about one night. I think that's fair :)" And: "Yup lets build torches that burn out. Needs some indication that it's getting low. Maybe light gets dimmer/smaller the closer it gets to being burned out."
 

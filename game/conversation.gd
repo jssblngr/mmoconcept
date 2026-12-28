@@ -256,13 +256,17 @@ func groups() -> Array:
 	if speaker=="quay" and Angling.has_rod(book):
 		asks.append(row("plain",Angling.CRAFT,Angling.numbers().tarn.asks))
 	var wares := []
+	var theirs := []
 	for key in Wardrobe.RODS:
 		if Wardrobe.RODS[key].seller==speaker:
-			wares.append(row("ware",key,Wardrobe.RODS[key].title))
+			# A rod they have already goes to the end, behind what they come back for.
+			(theirs if key in book.visits else wares).append(row("ware",key,Wardrobe.RODS[key].title))
 	for key in Wardrobe.Weapons.sold_by(speaker):
 		wares.append(row("ware",key,Wardrobe.Weapons.of(key).title))
 	for key in Wardrobe.STOCK.get(speaker,{}):
-		wares.append(row("ware",key,Wardrobe.ITEMS[key].title))
+		# What goes on a hook is nothing to somebody without a rod.
+		if not Wardrobe.ITEMS[key].get("hook",false) or Angling.has_rod(book):
+			wares.append(row("ware",key,Wardrobe.ITEMS[key].title+("  ·  %d" % Wardrobe.parcel(key) if Wardrobe.parcel(key)>1 else "")))
 	for key in Wardrobe.BAGS:
 		var sack: Dictionary = Wardrobe.BAGS[key]
 		if sack.seller==speaker and (sack.spaces>book.spaces() or key==book.pack):
@@ -270,6 +274,7 @@ func groups() -> Array:
 	for key in Wardrobe.CHARTS:
 		if Wardrobe.CHARTS[key].seller==speaker:
 			wares.append(row("ware",key,Wardrobe.CHARTS[key].title))
+	wares.append_array(theirs)
 	if wares:
 		out.append(["For sale",wares])
 	if speaker=="factor":

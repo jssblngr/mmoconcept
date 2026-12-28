@@ -968,7 +968,7 @@ The traveller themselves, residents, and everybody on the ship are still posed o
 
 Whatever eases toward something in `take_shape` has to allow for any number of steps: `1-exp(-dt*rate)`, or `share(rate,dt)`, never `dt*rate` alone. `tests/poses.gd` holds a picture for every step equal to how it was, and eight steps to a picture close to it.
 
-## 0.92 · Torches burn down
+## 0.93 · Torches burn down
 
 [torch.gd](../game/torch.gd) has all of it: the numbers, the lines and the curve. Only the server, or solo play, ever changes `book.burned`, the seconds that the begun torch has burned.
 

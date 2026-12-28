@@ -20,7 +20,7 @@ static func before_hands(record: Dictionary) -> Dictionary:
 	record.bag.erase("torch")
 	return before_neck(record)
 
-# Before 0.92 one torch that never burned down, lit or at the belt.
+# Before 0.93 one torch that never burned down, lit or at the belt.
 static func before_burning(record: Dictionary) -> Dictionary:
 	record.erase("burned")
 	if "torch" in record.worn.values():

@@ -1,6 +1,6 @@
 extends RefCounted
 
-# A torch burns down (0.92). It lasts about one night of being lit, and not at all
+# A torch burns down (0.93). It lasts about one night of being lit, and not at all
 # while it hangs at the belt. How long the one they have begun has burned is
 # book.burned, and it only ever changes where the traveller's record lives: on the
 # server, or in solo play. Whoever stands by is told what the torch gives and no
