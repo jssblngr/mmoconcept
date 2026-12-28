@@ -1115,6 +1115,8 @@ On his way back to the pier it's the same, the other way round.
 
 ## Sinners' Refuge
 
+*Being worked out with the creator since 27 December in a session of its own, on `claude/lore-refuge` (docs/refuge.md): the place, what scholars can do, canoes and traps. Paddling is decided as "a middle of the chart traveller skill".*
+
 *The creator, 25 December. Their words come first, and everything marked as proposed is mine.*
 
 ![Where it lies: round Longreach, at the northern end of the five lakes](art/lore/sinners-refuge.jpg)
