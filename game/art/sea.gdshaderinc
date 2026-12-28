@@ -90,8 +90,11 @@ float cloud_at(vec2 uv, float blur) {
 
 // The sky in the direction the water sends the eye: haze low down, clear
 // above, clouds drifting over, and the moon with its phase by night.
-vec3 mirrored_sky(vec3 to, float blur) {
+// at_moon is where that same ripple would send the eye for the moon: it is small and
+// bright, and breaks up on water that still shows whole clouds.
+vec3 mirrored_sky_and_moon(vec3 to, vec3 at_moon, float blur) {
 	to.y = abs(to.y);
+	at_moon.y = abs(at_moon.y);
 	vec3 air = mix(air_haze, air_zenith, smoothstep(.05, .85, to.y));
 	vec2 at = to.xz / (to.y + .25) * .42 + vec2(sea_state.x * .0011, sea_state.x * .0004);
 	float cloud = cloud_at(at, blur) * .72 + textureLod(foam, at * 2.7 + .4, blur).b * .28;
@@ -103,7 +106,7 @@ vec3 mirrored_sky(vec3 to, float blur) {
 	air = mix(air, white, cloud * .92);
 	if (air_moon.w > .004) {
 		vec3 across = normalize(cross(air_moon.xyz, vec3(0., 1., 0.)));
-		vec2 q = vec2(dot(to, across), dot(to, cross(across, air_moon.xyz))) / .026;
+		vec2 q = vec2(dot(at_moon, across), dot(at_moon, cross(across, air_moon.xyz))) / .026;
 		float r = dot(q, q);
 		air += vec3(.42, .55, .80) * air_moon.w * (1. - cover) * (exp(-r * .045) * .55 + exp(-r * .35) * 1.6) * (1. - cloud * .4);
 		if (r < 1.3) {
@@ -111,11 +114,15 @@ vec3 mirrored_sky(vec3 to, float blur) {
 			float lit = smoothstep(-.06, .22, dot(ball, vec3(sin(air_age), 0., -cos(air_age))));
 			float seas = textureLod(foam, q * .06 + .2, 1.).a;
 			// It outshines all else up there, so even the little that water
-			// sends back of it is bright.
-			air = mix(air, vec3(7.6, 7.7, 7.4) * mix(1., .72, smoothstep(.45, .8, seas)), lit * (1. - smoothstep(.62, 1.2, r)) * min(air_moon.w * 1.6, 1.) * (1. - cloud * .45) * (1. - cover));
+			// sends back of it is bright. More would be a white hole in the lake.
+			air = mix(air, vec3(4.5, 4.7, 4.7) * mix(1., .72, smoothstep(.45, .8, seas)), lit * (1. - smoothstep(.15, 1.25, r)) * min(air_moon.w * 1.6, 1.) * (1. - cloud * .45) * (1. - cover));
 		}
 	}
 	return air;
+}
+
+vec3 mirrored_sky(vec3 to, float blur) {
+	return mirrored_sky_and_moon(to, to, blur);
 }
 
 // Sparks of the sun or moon: only where a ripple happens to face it.
