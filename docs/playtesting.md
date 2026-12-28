@@ -3494,7 +3494,7 @@ Version 0.95.0, protocol 86, archive 32, tile check `26aca9ccfc54` as in 0.94. [
 
 **Drawn both ways on Linux,** with OpenGL and with `--rendering-method mobile` on a software Vulkan, on a bare ground: the colours agree. By night the air about somebody is a little stronger with Mobile.
 
-**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** GitHub ran every suite, all the scripts with a server and two players, `tools/loan.sh` among them, and the native part. Only two expectations failed, which still named 0.94's protocol and archive, and they were put right.
+**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** GitHub ran every suite, all the scripts with a server and two players, `tools/loan.sh` among them, and the native part. The first time two expectations failed, which still named 0.94's protocol and archive. With those put right all thirteen groups are green on `2a24f7a7`.
 
 - **Expectations changed on purpose.** What waits for a place on the bar now has two more in it.
 - **Not tried on a Mac.** Nobody has felt it in a fight yet, and it has no sound of its own.
