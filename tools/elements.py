@@ -4,6 +4,7 @@
     python3 tools/elements.py wheel      who beats whom, and by how much
     python3 tools/elements.py who        where the classes and lessons land on it
     python3 tools/elements.py blows      how many blows something takes
+    python3 tools/elements.py seams      what it would do if blue light showed weak spots
     python3 tools/elements.py looks      which creatures would have one, by their colour (needs git and origin/main)
     python3 tools/elements.py picture    the sketch, as SVG
 """
@@ -35,7 +36,7 @@ def does(blow, foe):
 def show_wheel():
     print('A blow of the one on the left against one of the others'); print(' '*8+''.join(f'{n:>7}' for n in NAMES))
     for a in NAMES: print(f'  {a:6}'+''.join(f'{one(a, b):7.2f}' for b in NAMES)+'   beats '+' and '.join(b for b in NAMES if beats(a, b))+', minds '+' and '.join(b for b in NAMES if beats(b, a)))
-    for few in (('Flame',), ('Flame', 'Frost'), ('Flame', 'Frost', 'Stone')): print(f"  With {', '.join(few)} there's something against "+', '.join(n for n in NAMES if any(beats(f, n) for f in few)))
+    for few in (('Flame',), ('Flame', 'Stone')): print(f"  With {', '.join(few)} there's something against "+', '.join(n for n in NAMES if any(beats(f, n) for f in few)))
 
 CLASSES = {'Mauler': (.91, .05, .04), 'Fencer, Strider': (.8, .05, .15), 'Anchor': (.73, .17, .10), 'Paladin': (.65, .35, 0), 'Wayfarer': (.49, .49, .02), 'Ranger': (.42, .34, .24),
            'Viper': (.5, .05, .45), 'Warden': (.5, .1, .4), 'Lifecaller': (.05, .91, .04), 'Beacon': (.04, .80, .16), 'Conduit': (0, .5, .5), 'Scholar': (.05, .05, .9), 'Traveller': (1/3, 1/3, 1/3)}
@@ -49,6 +50,14 @@ def show_who():
 def show_blows():
     print('Whole blows until it falls: plain, with what beats it, with its own kind')
     for hits in (4, 6, 10, 12, 30, 100): print(f'  {hits:4}'+''.join(f'{math.ceil(hits/x-1e-9):6}' for x in (1, ACROSS, ALIKE)))
+
+def show_seams():
+    """A Fighter who trains evenly in eight skills, one of them Aim and one Force. The landing of training.gd (hand, wide) and teachers.json on main 0.90."""
+    print('Blue light shows the weak spots: one miss in six lands after all, and never more than one blow in ten more')
+    for n, name, lesson in ((20, 'lichen mossback', 14), (150, 'lichen mossback', 14), (60, 'Redjaw guard', 16), (150, "Queen's warden", 18), (400, 'the Queen', 24), (150, 'the Queen', 24), (60, 'elder mossback', 25), (400, 'elder mossback', 25)):
+        k = n/8; hand = 4.2*math.log(1+(4.6+8+2*k+k)/2); gap = max(0, lesson-hand)
+        lands = (1-.08/(1+.1*k))*(1-.85*gap**2/(gap**2+36)); more = (1-(1-lands)*5/6)/lands-1
+        print(f'  {n:4} ranks, {name:16} {1-lands:4.0%} miss, {more:4.0%} more land, with the limit {min(.1, more):4.0%}')
 
 # By how they look today. Everything that isn't here is plain.
 LOOKS = {
@@ -104,5 +113,5 @@ def show_picture():
     print('\n'.join(out))
 
 if __name__ == '__main__':
-    tables = {'wheel': show_wheel, 'who': show_who, 'blows': show_blows, 'looks': show_looks, 'picture': show_picture}
+    tables = {'wheel': show_wheel, 'who': show_who, 'blows': show_blows, 'seams': show_seams, 'looks': show_looks, 'picture': show_picture}
     for name in sys.argv[1:] or [t for t in tables if t != 'picture']: tables[name](); print()

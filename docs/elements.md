@@ -4,7 +4,7 @@
 
 > "Spec me how we can overlay an elemental chart on top of the moon/sun/earth system we have now. Earth/Sun/Moon are competing and pulling travellers in each direction, and some align with elements more than others: moon keeps referencing cold, sun warmth obviously. I'm imagining an elemental chart with weaknesses/resistances."
 
-**Nothing here is built, and everything below is proposed.** Numbers are calculated, not played.
+**Nothing here is built, and everything below is proposed, but for one thing.** *Decided by the creator, 28 December:* "We don't want scholar's to be impactful on combat." So blue light adds no damage. It did in the first version of this page. Numbers are calculated, not played.
 
 ![The triangle of Earth, Sun and Moon inside a ring of six elements](art/classes/elements.png)
 
@@ -14,7 +14,7 @@
 2. **The three great ones chase each other.** Flame melts Frost, Frost splits Stone, Stone smothers Flame.
 3. **What lies straight across hurts, both ways.** Flame and Tide, Frost and Root, Stone and Wind.
 4. **Like hardly hurts like.** Everything else is as it was.
-5. **A company brings the elements.** A healer's ember brings Flame, a scholar's blue light brings Frost, a Fighter's heavy weapon brings Stone. Those three together have something against all six.
+5. **A company brings the elements.** An ember or a torch brings Flame, a Fighter's heavy weapon brings Stone. A scholar's blue light brings no damage. At most it [shows where to strike](#what-blue-light-does).
 6. **It's a nudge.** A quarter more or a fifth less. Whoever never notices it loses nothing.
 
 ## The six
@@ -51,9 +51,8 @@
 ## What a blow does
 
 - **An ordinary blade is plain.** It does what it does today.
-- **Light lends an element to every blow near it,** whoever strikes. An ember held close lends Flame, blue light lends Frost. A torch lends Flame too, half as much.
+- **Warm light lends Flame to every blow near it,** whoever strikes. An ember held close does, and a torch half as much.
 - **A light never makes a blow worse.** Otherwise a healer would have to put the ember away in front of everything red, and nobody would mend.
-- **With both lights near, the better one counts.**
 - **Heavy weapons are Stone.** They do a fifth less against Stone. *A maul is in the game's files, but nobody can get one yet.*
 
 | Blows until it falls | Plain | With what beats it | With its own kind |
@@ -65,7 +64,23 @@
 
 *A quarter more and a fifth less. For tuning.*
 
-**Later, when they exist:** venom for Tide, amber for Root. *Wind has no giver yet, and that's fine.*
+**Later, when they exist:** venom for Tide, amber for Root. *Frost and Wind have no giver. So for now nothing does more damage to Stone and Root, and a good sword does as well as ever.*
+
+### What blue light does
+
+**Not decided.** The creator: "I could potentially be sold on moonlight slightly increasing accuracy on creatures that respond to it's element. It 'highlights' weak spots." Those are Stone and Root, so the mossbacks and the Redjaws. The Refuge session proposes that one miss in six lands after all, and that it never adds up.
+
+**I'd add a limit: never more than one blow in ten more.** Without it the light does most for whoever is far too weak, because they miss most:
+
+| Ranks | Against | Misses in 100 blows | More blows land, one miss in six | With the limit |
+| ---: | --- | ---: | ---: | ---: |
+| 150 | a lichen mossback | 3 | nothing to speak of | the same |
+| 60 | a Redjaw guard | 27 | 6% | 6% |
+| 400 | the Queen | 39 | 11% | 10% |
+| 150 | the Queen | 60 | 25% | **10%** |
+| 60 | an elder mossback | 71 | 41% | **10%** |
+
+*Calculated for a Fighter who trains evenly:* `python3 tools/elements.py seams`. With the limit the Queen needn't be an exception.
 
 ## What a creature is
 
@@ -80,7 +95,7 @@
 | **Tide** | blue, blue-black | blue crab, midnight beetle, gloam hound, black fox, and the thing in the Blackspruce |
 | **Wind** | pale, drifting | the wisps, pale bristleback |
 
-- **The Redjaws are red and yet Root,** for the amber in their halls. As Flame only heavy weapons would help against them, and nobody has one yet. As Root they give a scholar a reason to come along, and it's always dark down there.
+- **The Redjaws are red and yet Root,** for the amber in their halls. As Flame only heavy weapons would help against them, and nobody has one yet. As Root blue light could show their weak spots, and it's always dark down there.
 - **The two red crabs** live in the sea and look like fire. Leave them plain, or paint them blue.
 - **The thing in the Blackspruce keeps its own numbers.** They're stronger, and the creator chose them.
 
@@ -113,8 +128,7 @@ A Mauler takes about 22% more from a white wolf and 17% less from a mossback. *C
 
 - **It can turn into homework.** Many games end with a bag of six swords and a list on a second screen. That's why the elements come from who is standing beside you and hardly at all from what's in your bag.
 - **It mustn't shut anybody out.** So never more than a quarter, and most things plain.
-- **Healers gain the most,** since an ember is out in every fight anyway. Tide and Frost creatures get easier for every company with a healer. If it shows, those creatures get a little more Health.
-- **Blue light works only in the dark.** So Frost is for nights, caves and the hive.
+- **Healers gain the most,** since an ember is out in every fight anyway. Tide and Frost creatures get easier for every company with a healer. If it shows, those creatures get a little more Health. *And if healers shouldn't add to a fight either, as scholars don't, then only the torch lends Flame.*
 
 **Left out on purpose:** elements for each people, elements that change with weather or season, more than six, and one element that makes another stronger. Each could come later. Any of them now would make it a table to learn by heart.
 
@@ -122,9 +136,9 @@ A Mauler takes about 22% more from a white wolf and 17% less from a mossback. *C
 
 **Small.** The game has one place already where a blow near a light gets stronger, for the thing in the Blackspruce (`softened` in `shun.gd`, used by `blow` in `encounter.gd`). It would look at a creature's element instead of asking whether it's *that* one.
 
-1. **Three kinds, two lights.** White wolves are Frost, mossbacks are Stone, Redjaws are Root. Ember and torch lend Flame, blue light lends Frost. One word for each creature in `creatures.json`, and a sound.
+1. **Two colours, one light.** The white ones are Frost and the blue ones Tide. Ember and torch lend Flame. One word for each creature in `creatures.json`, and a sound.
 2. **Play it for some evenings.** The question isn't whether the numbers are right. It's whether anybody says "hold on, do that again".
-3. **Then** the other colours, heavy weapons, what a scholar's looking says, and the ring on the chart.
+3. **Then** the other colours, heavy weapons, blue light if the creator wants it, what a scholar's looking says, and the ring on the chart.
 4. **Last,** what you lean towards and what it does to you.
 
 ## The picture
