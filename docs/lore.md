@@ -1168,6 +1168,25 @@ On his way back to the pier it's the same, the other way round.
 
 *Greta's is also about the fort's wall, and she's right about both.*
 
+### Knocking next door
+
+*The creator's idea, 28 December, "Just spitballin'": "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?" And of the first draft: "I just don't like that both healer and scholar borrow from earth." How strong a loan is and how long you owe is in elements.md on `claude/lore-classes`. What follows is what the story has to say about it. All of it is proposed.*
+
+**You borrow from the next door along, in the order the Nobody knocked:** Earth, Sun, Moon, and round again.
+
+| Who | Their own door | Knocks next at | Is lent | And pays with |
+| --- | --- | --- | --- | --- |
+| **A Fighter** | the Earth | **the Sun** | a bit of her warmth, for the arm | warmth: hardly any Health comes back by itself. "She takes a little back every evening. Tonight she's taking it early" |
+| **A healer** | the Sun | **the Moon** | a bit of a dream, for whoever is hurt: they sleep the wound half away | the cold, as after moonlight: hardly any Spirit comes back |
+| **A scholar** | the Moon | **the Earth** | his patience. He sits, and so do you | weight: you're heavy, and slow on your feet |
+
+- **Each door has one kind of caller and one price.** Nobody has to learn a list.
+- **The same door doesn't open twice** until it's paid. *Not "nobody lends to somebody who owes":* in this world everybody owes, from the day they're born.
+- **The Requited never knock.** They won't take so much as a cup of tea. A knight who sees you do it looks away, politely.
+- **What a scholar may notice:** whoever has borrowed from the Moon is cold, and [what comes by your warmth](#them) hardly finds them. So in the deep Blackspruce the healer's price is a kindness. Nobody says so.
+- **What I'd keep for much later:** the Earth's door is a different door down there. Whoever knocks near the core is answered, and it isn't him.
+- **Nobody in the game says Harmony, Kindle, Flourish or Fortify aloud** unless they teach it. Mab, of a Fighter who has just done it: "Been next door, have you? You look it. Sit."
+
 ## Sinners' Refuge
 
 *Being worked out with the creator since 27 December in a session of its own, on `claude/lore-refuge` (docs/refuge.md): the place, what scholars can do, canoes and traps. Paddling is decided as "a middle of the chart traveller skill".*
