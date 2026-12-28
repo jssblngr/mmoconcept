@@ -25,7 +25,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 3. Boars live 60 to 80 metres south. Fight one without it, and the next one with it. Watch the Balance bar afterwards.
 4. Press **Shift+B** again: a healer, with three friends who are hurt. Press the key, touch each of them for a moment and step back.
 5. Press **Shift+B** a third time. You are yourself again, and nothing of it was saved.
-6. Go to Ena, by the green in Pebblewick, and ask her as yourself. If she sends you away you have too little behind you yet. Play on as you like.
+6. Ask for it as yourself, in the game as it is played. [Whom, with spoilers](teachers.md#borrowing-from-next-door). If you are sent away you have too little behind you yet. Play on as you like.
 7. *To judge:* does the moment feel big enough? Do you notice the bar turning pale? Are two minutes too long, or too short?
 
 ## 0.94 · The woods go on · 28 December
