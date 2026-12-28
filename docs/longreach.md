@@ -118,8 +118,10 @@ Always in words. Each step adds a line.
 
 *"Usual" is 0.8 a second, what anybody gets who isn't cold.*
 
-- **A quarter faster is enough to begin with,** as long as the cold doesn't count while you sit. Walking about cold, 150 ranks' worth takes 22 minutes. So sitting is still worth it, and a night is lit for two thirds of the time instead of six sevenths.
-- *Proposed:* begin at a quarter and let training bring it towards twice. *The class session agrees. By what is built, and with some lessons in sitting, 150 ranks give about 11 minutes of light and 3 of sitting: 79% of a night. The table above is for a first lesson.*
+- **A quarter faster is enough,** as long as the cold doesn't count while you sit. Walking about cold, 150 ranks' worth takes 22 minutes. So sitting is still worth it, and a night is lit for two thirds of the time instead of six sevenths.
+- **A quarter faster is the most there is,** to begin with. *Decided, 28 December:* "Maybe 25% faster as a cap to being. Just enough to make it worth doing." So in the table above the bold column is now the end of the path, and the ones beside it are only there to compare.
+- *Proposed:* the first lesson gives about a twentieth, and lessons lead towards the quarter.
+- **What makes it worth doing is the cold.** With 150 ranks for the Moon a scholar has about 11 minutes of light. To fill up again takes 4½ minutes at the cap, 5.4 after the first lesson, and 22 without sitting. That's 71, 67 and 33% of a night lit. *Calculated, with the light as it's built.* If the cold did count while you sit, it would take 18, and nobody would do it.
 - **Who teaches it is open:** Seren, or somebody new. *The lore session is for Seren, and so am I now:* she sits on the islet already, whoever gets to her has learned to look at the Moon, and it's early enough. The creator spoke of "adding a trainer", so it's theirs to say.
 
 ### Places on the chart
