@@ -793,6 +793,33 @@ The pictures, and how each creature could play, are on `claude/lore-deep`, in `d
 
 **What it's called.** The Veil is our name for it. At the fort they still say "them". Only the monk at Mab's might say the word, and then not about the forest: "There's a veil over it. You think you'll lift it. No. Mm-mm."
 
+#### The deep Blackspruce
+
+**To be built,** by the creator's word on 27 December: "Go ahead and create a version of the deep forest based on our lore and plan. Be creative and include some creepy areas with dead Requisite etc :)" On `claude/lore-deep-forest`. *The places below are proposals until they've been walked through.*
+
+About 1.3 km of forest east of Fort Rostock where bare rock is today, then a belt of dead trees, then low ridges with three passes. Nobody explains a single thing out there. There are no signs, no names on the ground, and nothing to read.
+
+**How you feel how far in you are**
+- *The light goes.* The needles close overhead. After 900 metres noon is dusk, and people light torches by day. "Where the sun doesn't dare shine."
+- *The sound goes.* Up to about 500 metres there are birds, wind and crickets. Then there aren't. Nobody notices the moment; they notice that they've begun to walk more quietly.
+- *The ground goes.* Grass and flowers end where the birds do. Then only needles. Then white threads on the bark, at knee height, always on the east side of the trunk.
+- *The armour turns.* Near the fort whoever has fallen lies any way at all. The deeper you go, the more of them lie or sit facing east.
+- *The lights thicken.* By night a wisp now and then at the edge, and a dozen deep in, all drifting the same way.
+
+**The places,** from the fort inward. No blood, no bones, no faces: closed visors, needles and moss.
+1. **The last stumps.** The fort's own clearing. The stumps get higher towards the trees, as if the axes had been in a hurry.
+2. **Eleven for supper.** Brannoch's lost crew. A long table in a clearing, eleven bowls, a ladle in the pot. The bench on one side is pushed back, on the other it isn't: half of them got up to look at something. Eleven coats on eleven hooks. A saw stuck halfway through a spruce, and the tree has grown round the blade.
+3. **The candle road.** The knights marked their way: little heaps of stones, each with a candle and a sun scratched on it. First one every ten steps. Then every thirty. The last has no candle, only the sun, scratched over and over on the same stone.
+4. **The lanterns.** The loggers hung lanterns in the trees to find the way home, at the height of an arm. They're dead now. Follow them inward and they hang a little higher each time, until nobody could have reached. They bend away from the way home. The last one hangs from a thread and turns.
+5. **The kneeling company.** Twelve in armour round a dead fire, on their knees, heads bowed, as if in prayer. Close to, there's nobody in the armour: white threads hold it up. There's a gap in the ring, the size of one more.
+6. **The noon chapel.** A hole in the roof of needles, and under it twelve swords stuck upright in a ring round a flat stone. It's a sundial. For a few minutes at noon the Sun comes down to the ground, on the only grass and the only yellow flowers in the deep forest. At night it's the one place where they stand closest.
+7. **The digger's row.** Seven graves in a neat row, a sword at the head of each. All seven have *sunk*. Nobody opened them from above. An eighth is half dug. The one who dug them sits against a tree beside it with the spade across his knees, the lantern in his lap and needles up to his belt. There was nobody left to dig for him.
+8. **The washing.** White tabards hang between the trees like washing on a line. There's no wind here. They all lean east.
+9. **The listening wood.** Broken grey trunks, and in some of them a face under the bark, asleep, or a bit of breastplate with a sun on it that the wood has closed over. None of them moves. *Not yet: this is where the Hollow will be.*
+10. **The one who turned round.** Far in, by himself, lies one suit of armour on its front, an arm stretched out to the *west*. He's the only one. Something goes on beside him that looks like a furrow and stops short: he crawled. *Later there's a page in his hand.*
+11. **The white belt.** Standing dead trees, frost in every season, threads from trunk to trunk like linen.
+12. **The three passes.** At the fort they have names for them. Rook: "There's three ways through the ridge. The Long One, the Narrow One, and Don't." *Don't* is the broadest and the easiest to walk, and trodden quite flat. All three end at a curtain of threads that nobody gets through yet. By night the lights go to the one in Don't, one after another, and go out.
+
 **They're in the game already, and nobody noticed.** *(Proposals from here on.)* These lines are older than the idea:
 - Tam, on the watchtower: "Something at night that only leans. It leans for about an hour. Then it goes home."
 - Greta, who mends the fort's walls: "They lean on the walls, we send another trunk. I'd like to know what's that heavy."
