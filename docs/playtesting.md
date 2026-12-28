@@ -3149,6 +3149,14 @@ The Mac's frame rate is unknown until it's tried.
 
 **Joined with main 0.87.0** and run again: the same suites, daze and life, 0 failures. Not run: accounts, sharing, select, shared and online, because this changes nothing that is sent or saved.
 
+## Something in the Blackspruce · the invisible ones
+
+The creator, on a Mac, 27 December: "i'm getting some grafted showing up as invisible", "it's invisible ones coming up and attacking me".
+
+- **Cause, reproduced on Linux:** the last Shift+W. The preview keeps the clearing's own creatures out of sight. As it ended it ran once more, after the traveller had been moved to the real stones, and hid everybody there for good: 20 of 20 near. Solo only, only after that preview, and until the game was closed.
+- **A second fault:** the grass lay down round those that are up in the trees as well, so an empty path gave away where they were.
+- `tests/grafted_seen.gd` goes through the preview and then a night among the real ones in the game itself. It failed on both before, and holds now: whoever is about is drawn, whole and in the right place, and whoever is up a tree leaves no mark.
+
 ## Something in the Blackspruce · warm and cold
 
 Version 0.90.0, protocol 81. The creator, after playing 0.89.0: "works great!" And on what didn't fit the story: "Yes, match the story".

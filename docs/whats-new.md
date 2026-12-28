@@ -9,6 +9,11 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Crowds and packs run smoother,** on every kind of computer. The bigger the fight, the more it helps.
 - **It looks as it did.** Nobody has to update together.
 
+## After 0.90 · Nobody unseen · 27 December 2026
+
+- **Nothing that can bite you is invisible any more.** It could happen when playing alone, after the preview with Shift+W.
+- **Grass no longer parts round what isn't there.**
+
 ## 0.90 · Warm and cold · 26 December 2026
 
 - **What is out there by night** minds more than whether you carry a light.

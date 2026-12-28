@@ -12,6 +12,7 @@ const HERE := Vector2(5720,3908)      # open enough to see them, with a bare pin
 const PINE := Vector2(5714.6,3907.3)
 const EDGE := 6.2        # metres from whoever they follow: where a torch gives out, in the open
 const COUNT := 5
+const FAR := 70.0        # metres round here in which everybody else is out of sight
 const TOLD := ["They come, and keep to the edge of your light. Walk about.",
 	"They fold up. T goes on an hour, to see them by day.",
 	"They wake, and strike at nothing.",
@@ -73,9 +74,7 @@ func next(scene) -> bool:
 			add_child(b)
 			all.append([b,s])
 	if step>=TOLD.size():
-		coast.fight.invincible = guarded
-		for animal in unseen:
-			animal.hidden = false
+		over()
 		# And now the real ones, a little way off, if there are any.
 		var near: Array = coast.motion.map.dens.filter(func(d): return d.creature=="grafted")
 		near.sort_custom(func(a,b): return a.at.distance_to(HERE)<b.at.distance_to(HERE))
@@ -86,12 +85,27 @@ func next(scene) -> bool:
 	coast.fight.log_event("Development · %s Shift+W goes on." % TOLD[step])
 	return true
 
+# Everybody is drawn again and can be hurt again. It is thrown away only at the end of the
+# frame: whatever it did until then would never be undone.
+func over():
+	set_process(false)
+	if step>=0:
+		coast.fight.invincible = guarded
+	for animal in unseen:
+		animal.hidden = false
+	unseen.clear()
+	step = -1
+
+func _exit_tree():
+	if coast:
+		over()
+
 func _process(dt: float):
 	if waiting:
 		return
 	since += dt
 	for animal in coast.in_sight():
-		if not animal.hidden:
+		if not animal.hidden and animal.point.distance_to(HERE)<FAR:
 			animal.hidden = true
 			unseen.append(animal)
 	var me: Vector2 = coast.motion.point
