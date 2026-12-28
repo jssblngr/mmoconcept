@@ -820,6 +820,12 @@ About 1.3 km of forest east of Fort Rostock where bare rock is today, then a bel
 11. **The white belt.** Standing dead trees, frost in every season, threads from trunk to trunk like linen.
 12. **The three passes.** At the fort they have names for them. Rook: "There's three ways through the ridge. The Long One, the Narrow One, and Don't." *Don't* is the broadest and the easiest to walk, and trodden quite flat. All three end at a curtain of threads that nobody gets through yet. By night the lights go to the one in Don't, one after another, and go out.
 
+**Where each pass leads (proposed, 28 December).** The creator asked where one gets to the monastery. All three are shut by a curtain today.
+- **Don't** goes *down.* It's broad and flat because of what has been dragged along it. At its end is the mouth, and under it the core.
+- **The Long One** goes *up:* a stair of snow and stone, round the mountain, to the monastery. Its curtain hangs dead and torn while the core is dead, and only then.
+- **The Narrow One** goes *beside.* A crack one can only pass one behind the other. It ends on a ledge high in the wall of the core's chamber. From there two or three people who are quiet can see how far the cocoon has grown, and nobody can reach it, or them. *So the smallest pass is for the smallest company, and it's the one that tells the others when to come.*
+
+
 **They're in the game already, and nobody noticed.** *(Proposals from here on.)* These lines are older than the idea:
 - Tam, on the watchtower: "Something at night that only leans. It leans for about an hour. Then it goes home."
 - Greta, who mends the fort's walls: "They lean on the walls, we send another trunk. I'd like to know what's that heavy."
@@ -1139,6 +1145,28 @@ On his way back to the pier it's the same, the other way round.
 - *And one that's new:* when somebody goes to ground, a small mark appears on the nearest statue of the Earth, for as long as their star is up. The same two nights. That's the second thread to the same secret.
 
 **What to take care of.** No marker, no sound, no list of what's been found. It mustn't be a collection. Each place should be worth lying down for in the dark even if there were nothing there.
+
+## What people say about stone, fire and rain
+
+*The creator has decided six elements over Earth, Sun and Moon, 28 December: "Keep this chart." It's in elements.md on `claude/lore-classes`. Nobody in the game names it, counts to six or says who beats whom. They only say what everybody has seen outdoors. Drafts, to be spread thinly, no two in the same place.*
+
+| What's behind it | Who | Says |
+| --- | --- | --- |
+| Water wears down Stone | Aldous, at the bridge | "Stone doesn't mind anybody. It minds a drip. Give it a hundred years and a gutter." |
+| Water puts out Flame | Nib | "I never sell a torch on a wet day. They come back and blame me." |
+| Stone smothers Flame | Mab | "You don't blow a fire out, love. You put dirt on it and let it think." |
+| Stone stops Wind | Tam | "Stand behind the wall. The wind hasn't learned to go round yet." |
+| Flame melts Frost | Cobb | "Frost's all talk. Show it a candle." |
+| Flame burns Root | Nettie | "Keep that ember off my shelves. Green things remember a fire longer than you do." |
+| Frost freezes Water | Isk | "The river stops for one thing, and it isn't me." |
+| Frost kills Root | somebody on the farms | "One cold night in spring, and there goes the year." |
+| Root breaks Stone | Greta | "It's never what leans on a wall that brings it down. It's the little tree nobody pulled out." |
+| Root holds off Wind | Brannoch | "You always leave the last row standing. Cut that, and the wind takes the next ten." |
+| Wind dries Water | Vey | "It's wind that gets the wet out of wool. Sun only makes it sulk." |
+| Wind sweeps away Frost | Barrow | "When it blows warm down the road, the ice goes in a night. You can hear it leaving." |
+| Like hardly hurts like | Hale | "You don't wear out a wet stone with a wet stone." |
+
+*Greta's is also about the fort's wall, and she's right about both.*
 
 ## Sinners' Refuge
 
