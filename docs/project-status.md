@@ -6,9 +6,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Go ahead and create a version of the deep forest based on our lore and plan. Be creative and include some creepy areas with dead Requisite etc :)" On the packs of five to seven from about 900 m in: "yes".
 
-**On `claude/lore-deep-forest`, not on `main` yet.** A first version of the forest east of Fort Rostock. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.94.0`, protocol 85, archive 31 as in 0.93, and a new land: tile check `26aca9ccfc54`. Everything about it, with a map, pictures and what is still open, is on [its spoiler page](deep-forest.md).
+**On `main` since 28 December.** A first version of the forest east of Fort Rostock. Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.94.0`, protocol 85, archive 31 as in 0.93, and a new land: tile check `26aca9ccfc54`. Everything about it, with a map, pictures and what is still open, is on [its spoiler page](deep-forest.md).
 
-**Mac route, spoiler free, fifteen minutes, solo.** Quit Godot, get the version, open the project once, let the import finish and quit. Then start the game as usual, walk to Fort Rostock with a torch, and go out by the new gate in its east wall. Go as far as you like. *To judge:* does it still run smoothly far in, and at which point did you want to turn round?
+**Mac route, spoiler free, fifteen minutes, solo.** Quit Godot, get the version, open the project once, let the import finish and quit. Then start the game as usual, press F9 and choose "Fort Rostock, inside" (or walk there), take a torch, and go out by the new gate in its east wall. Go as far as you like. *To judge:* does it still run smoothly far in, and at which point did you want to turn round?
 
 ## 0.93 · Torches burn out · 28 December
 

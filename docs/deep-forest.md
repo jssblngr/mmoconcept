@@ -4,7 +4,7 @@
 
 **Creator direction, 27 December.** "Go ahead and create a version of the deep forest based on our lore and plan. Be creative and include some creepy areas with dead Requisite etc :)"
 
-**A first version, 0.94, on `claude/lore-deep-forest`.** Built and tested on Linux, never seen on a Mac. The land, the places and every number are proposals until the creator has walked through them.
+**A first version, 0.94, on `main` since 28 December.** Built and tested on Linux, never seen on a Mac. The land, the places and every number are proposals until the creator has walked through them.
 
 ![The land as it is built](art/deep/map.jpg)
 
