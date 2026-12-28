@@ -1031,6 +1031,10 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 
 **The movement could run on a server.** `glide.step(motion, want, active, dt)` needs no drawing, takes nothing from chance, and gives the same way twice. It takes about 0.06 ms on the slow test computer. What a server would still need is somewhere to keep the canoe, a message for it and prediction on the client.
 
-**What stops it.** Five points along the hull are pushed off the shore's edges and whatever stands there, which also turns it. `bears` has the last word: still water, painted as water, on the land there is, without ice. Where the chart says the water begins to run, whichever way, whoever steers there is led aside and back.
+**What stops it.** Five points along the hull are pushed off the shore's edges and whatever stands there, which also turns it. `bears` has the last word: still water, painted as water, on the land there is, without ice. Before the sea, white water and the end of the ride (`closed`) whoever steers there is held back over the last 60 metres, and the river's pull goes with it.
+
+**The river** is one more speed, `carried`, laid over the canoe's own. It comes from the water chart along the hull, so a bend turns the canoe as well. On a lake it is exactly nothing: 42,000 steps on still water, before and after, are the same to the last digit. Under a bridge the boards count as water, and the trunks are worked out as [trestle.gd](../game/world/pieces/trestle.gd) sets them. If the river presses the canoe where nothing can push it off, `slips_by` works it along until it is free.
+
+**Where one can land** (`trip.gd refuses`) goes by the land as it is: not where rock or ground stands more than 80 cm over the shore within three metres, nor where three trunks stand within four. Asked at most every sixth of a second, since it costs up to a millisecond beside trees.
 
 **While somebody sits in it** `coast.gd` gives the fight a traveller who stands still, and then puts them where the canoe is. The lake's way of fetching people ashore (`thaw`) is not asked. A save says the nearest mainland shore instead (`at_the_shore`). Whoever falls lies on that shore. Whoever steps out onto an islet is saved as if they had come over ice, so a new start fetches them from there.
