@@ -72,7 +72,7 @@ def main():
         say((p[0],p[1]-22),NAMES[name])
     say(at(*frontier.ROSTOCK),"Fort Rostock",30)
     say(at(6990,4640),"The white belt",28)
-    for words,x,n in (("The Narrow One",7270,4960),("Don't",7440,4060),("The Long One",7330,3380)):
+    for words,x,n in (("The Narrow One",7270,4960),("The Easy One",7440,4060),("The Long One",7330,3380)):
         say(at(x,n),words,28)
     y = N1-N0-40
     d.rectangle((60,y,560,y+8),fill=(255,246,220,255))

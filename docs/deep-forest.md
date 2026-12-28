@@ -40,7 +40,7 @@ Trees stand close, and among them young ones that died for want of light: bare t
 | --- | --- |
 | ![Eleven for supper](art/deep/supper.jpg) | ![The kneeling company by night](art/deep/kneeling-night.jpg) |
 | ![The digger's row](art/deep/row.jpg) | ![The noon chapel](art/deep/noon.jpg) |
-| ![The white belt](art/deep/belt.jpg) | ![The curtain in Don't, by night](art/deep/curtain-night.jpg) |
+| ![The white belt](art/deep/belt.jpg) | ![The curtain in the Easy One, by night](art/deep/curtain-night.jpg) |
 | ![The washing](art/deep/washing.jpg) | ![The listening wood by night](art/deep/listening-night.jpg) |
 
 *From the game, at or near play zoom. Those by day are at noon.*
@@ -57,9 +57,13 @@ No blood, no bones, no wounds. The armour is empty. The only faces are asleep un
 8. **The washing.** White tabards on threads between the trees, all leaning east. There is no wind.
 9. **The listening wood.** Crooked, torn trunks with faces asleep under bark that is stretched pale over them, and two that have closed over a breastplate. None of them moves. Room for the Hollow.
 10. **The one who turned round.** Face down, one arm to the west, eleven metres of furrow behind him.
-11. **The white belt.** 12. **The three passes.**
+11. **The white belt.**
+12. **The three passes.** *The creator's words, 28 December, on where they lead: "Yes I like that, but don't needs a different name", and on the name: "I like it. Not taking the easy path is a good life lesson also :)"* Each ends at its curtain. Behind it one can just make out how it goes on:
+    - **The Easy One** is broad, trodden flat by what has been dragged along it, and goes down. Later, to the core.
+    - **The Long One** climbs, over the first steps of a stair. Later, up to the monastery.
+    - **The Narrow One** closes to a crack. Later, to a ledge above the core.
 
-**Added, all small:** four beds laid the same way, a tent, four suits side by side on a log as if waiting for something, a stool set before a sleeping face, a suit on a sledge, a second supper table far in the white belt, a ring of stones that are only stones, and eleven pairs of boots in a neat row before the curtain in Don't. About forty single suits lie, sit or kneel by the way.
+**Added, all small:** four beds laid the same way, a tent, four suits side by side on a log as if waiting for something, a stool set before a sleeping face, a suit on a sledge, a second supper table far in the white belt, a ring of stones that are only stones, and eleven pairs of boots in a neat row before the curtain in the Easy One. About forty single suits lie, sit or kneel by the way.
 
 ## What the fort says
 
@@ -69,7 +73,7 @@ Ask Rook what's beyond the trees, Brin who comes in by the gate, and Oswin who's
 
 - **The animals of the Blackspruce** come in about as far as the birds: deer, grouse, a lynx, bristlebacks and wolves. Beyond 560 m there are none.
 - **The Grafted** have 36 more lots of nine stones in small clearings with bare pines, further apart near the birds and closer together deep in. Each of them is as strong as the creator kept it.
-- **The lost lights** go slowly east by night for 44 m, go out, and another comes after. In Don't they go to the curtain.
+- **The lost lights** go slowly east by night for 44 m, go out, and another comes after. In the Easy One they go to the curtain.
 - **Nothing new.** The Hollow and the Veils come later.
 
 - **How many come at once.** *The creator's word, 28 December, to "Should the packs be larger, 5 to 7, from about 900 metres in?": "yes".* From 900 m in a lot has twelve stones, and five to seven of them aren't. Nearer it is as by the fort.
@@ -90,7 +94,7 @@ Ask Rook what's beyond the trees, Brin who comes in by the gate, and Oswin who's
 - **Nobody has seen it on a Mac.** Darkness, mist and the threads above all have to be judged there.
 - **The painted map ends at the fort,** and so do the travel map and the chart. The ledger's marker walks off the painted country. On the paintings the mountains right behind the fort would have to become forest and low ridges.
 - **Moss on the north side of the trunks** is left out: the camera only ever sees the south side.
-- **The way to the monastery isn't there.** It would go on behind one of the curtains, on land that isn't built. Which of the three passes it is, nobody has decided. *Proposed:* Don't, where the lights go.
+- **None of the passes goes on yet.** Behind the curtains the ground only hints at where they lead.
 - **The outer ridges** are bare slopes with few trees. Nobody stands there, but one sees them from the passes.
 
 ## What it costs

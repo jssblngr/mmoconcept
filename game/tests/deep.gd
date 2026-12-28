@@ -18,7 +18,7 @@ const STEP := 1.6
 const LAND := Rect2(5480,3160,2130,1960)
 const YARD := Vector2(5540,4186)
 # Before each curtain, and behind it.
-const CURTAINS := [[Vector2(7348,4890),Vector2(7349,4907)],[Vector2(7382,4217),Vector2(7386,4240)],[Vector2(7431,3645),Vector2(7434,3664)]]
+const CURTAINS := [[Vector2(7348,4884),Vector2(7347,4902)],[Vector2(7367,4217),Vector2(7368,4242)],[Vector2(7432,3645),Vector2(7433,3668)]]
 const PLACES := {"supper":Vector2(5958,4330),"kneeling":Vector2(6324,4287),"noon":Vector2(6446,4481),"row":Vector2(6262,3563),"washing":Vector2(6560,3692),
 	"listening":Vector2(6772,4470),"west":Vector2(6905,3864),"lanterns":Vector2(6290,3948),"stones north":Vector2(6330,4950),"tent":Vector2(6110,3549),
 	"log":Vector2(6559,3384),"stool":Vector2(6622,4410),"beds":Vector2(6196,4043),"sledge":Vector2(7040,4946),"supper again":Vector2(6990,3691)}
@@ -113,7 +113,7 @@ func reach():
 			var p := Vector2(x,y)
 			if motion.map.kind_at(p)!=Ground.CLIFF and motion.clear_spot(p,0) and not been(p):
 				lost.append(p)
-	lost = lost.filter(func(p): return not CURTAINS.any(func(c): return c[1].distance_to(p)<48.0))
+	lost = lost.filter(func(p): return not CURTAINS.any(func(c): return c[1].distance_to(p)<90.0))
 	# (A gap of a step or two among trunks that nobody can get into is no harm.)
 	check(lost.size()<=2,"no ground there is cut off (%d: %s)" % [lost.size(),lost.slice(0,4)])
 

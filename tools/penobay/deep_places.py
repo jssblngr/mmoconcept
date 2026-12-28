@@ -17,7 +17,7 @@ else:
     import frontier
 
 # name, x, n, how wide, how high, turned
-CURTAINS = [("CurtainNorth",7348,4896,34.,12.,4),("CurtainMiddle",7383,4224,54.,15.,6),("CurtainSouth",7432,3652,38.,12.,6)]
+CURTAINS = [("CurtainNorth",7348,4890,30.,6.2,4),("CurtainMiddle",7368,4224,54.,7.6,4),("CurtainSouth",7431,3652,38.,6.2,4)]
 EAST = 270          # which way a suit is turned to look there
 WEST = 90
 CAMERA = 210
@@ -173,6 +173,9 @@ def place(prop, marker, land):
     # ------------------------------------------------ 12. the passes, each shut from wall to wall
     for name,cx,cn,wide,high,yaw in CURTAINS:
         prop("res://props/deep/curtain.tscn",cx,cn,yaw,1.0,name,y=land.elevation(cx,cn)-.3,extras={"width":wide,"high":high})
+    # Behind the long one, the foot of a stair.
+    for k in range(9):
+        prop("res://props/rocks/shale_flat.tscn",7433-.3*k,3660+4.2*k,k*37%23-11,1.5+.1*(k%3),f"DeepStep{k+1}",y=land.elevation(7433-.3*k,3660+4.2*k)+.05)
     # Before the broad one they took off their boots.
     x,n = CURTAINS[1][1:3]
     for k in range(11):

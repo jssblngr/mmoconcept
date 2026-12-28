@@ -436,28 +436,37 @@ func grave() -> Array:
 	# The ground has gone down of itself (deep.py press): nobody opened it from above. Where it
 	# broke away there is a crack all round, and what was laid over it hangs together. North is the head.
 	var g := Forge.new(50+number)
-	const COLS := 24
-	const ROWS := 32
+	const COLS := 26
+	const ROWS := 34
+	# No two alike: how wide, how long, how badly it has fallen in, and on which side.
+	var wide: float = [.70,.82,.62,.66,.78,.60,.86,.74][number%8]
+	var long: float = [1.30,1.10,1.42,1.22,1.02,1.36,1.18,1.12][number%8]
+	var bad: float = [.75,.55,1.0,.12,.9,.65,.40,1.0][number%8]
+	var side: float = [.4,2.6,-1.2,0.0,3.6,1.3,-2.3,.9][number%8]
 	var points := []
 	for j in ROWS+1:
 		for i in COLS+1:
-			var x := (i/float(COLS)*2-1)*1.55
+			var x := (i/float(COLS)*2-1)*1.65
 			var z := (j/float(ROWS)*2-1)*2.15
-			# How far out, 1 at the crack.
-			var far := pow(pow(absf(x)/.72,2.6)+pow(absf(z)/1.32,2.6),1/2.6)
-			far += .09*sin(atan2(z,x)*5.0+number*2.1)+.05*sin(atan2(z,x)*11.0+number)
-			var crack := exp(-pow((far-1.0)/.055,2))
-			# Only here and there does it gape.
-			crack *= smoothstep(-.25,.7,sin(atan2(z,x)*2.0+number*1.7)+.4*sin(atan2(z,x)*7.0+number))
-			var c := EARTH.darkened(1.0-lerpf(.50,.80,smoothstep(.1,1.15,far))).darkened(crack*.8)
-			c.a = 1.35-far*.62 if far>1.0 else 1.0
-			var up := .018-.055*smoothstep(1.05,.55,far)+(.035 if far>1.0 and far<1.2 else 0.0)
-			points.append([x,z,maxf(up,.012),c])
+			var a := atan2(z,x)
+			# How far out, 1 where it broke away. Where a side has slid in, it reaches further.
+			var slid := bad*exp(-pow(angle_difference(a,side)/.75,2))
+			var far := pow(pow(absf(x)/wide,2.2)+pow(absf(z)/long,2.2),1/2.2)
+			far = far/(1.0+.42*slid)+.11*sin(a*3.0+number*2.1)+.06*sin(a*7.0+number)+.04*sin(a*13.0)
+			var crack := exp(-pow((far-1.0)/(.045+.05*slid),2))*smoothstep(-.35,.6,sin(a*2.0+number*1.7)+.5*sin(a*5.0+number)+slid*1.5)*bad
+			# Dark where it has gone down, and raw paler earth on the lip where it broke.
+			var lip := exp(-pow((far-1.17)/.13,2))*lerpf(.25,1.0,bad)
+			var keep := lerpf(lerpf(.62,.13,bad),.85,smoothstep(.45,1.06,far))
+			var c := EARTH.darkened(1.0-keep).lightened(.16*lip).darkened(crack*.85)
+			# Needles have come back over the older ones.
+			c.a = (1.62-far*.80 if far>.9 else 1.0)*lerpf(.55,1.0,bad)-.25*maxf(0.0,sin(x*4.1+number)*sin(z*3.3+number*2.0))
+			var clod := .05*slid*maxf(0.0,sin(x*9.0+z*7.0))*(1.0 if far<1.0 else 0.0)
+			points.append([x,z,.014+clod+(.05*bad if far>1.0 and far<1.18 else 0.0),c])
 	var out := [spread(points,COLS)]
 	if pose!="open":
 		# It leans in toward where the ground gave.
 		var at := Vector3(.05*sin(number*1.9),0,-1.62)
-		var lean := Vector3(.16*sin(number*2.7),-1,-(.24+.10*sin(number*3.3))).normalized()
+		var lean := Vector3(.22*sin(number*2.7),-1,-(.08+.34*bad)).normalized()
 		at.y = ground(at.x,at.z)
 		blade(g,at-lean*.96,lean)
 		out.append(plain(g))

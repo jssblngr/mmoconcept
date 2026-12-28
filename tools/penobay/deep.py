@@ -33,9 +33,10 @@ SOUTH = [(5815,4190),(5855,4105),(5930,4040),(5990,3950),(6015,3845),(6090,3770)
          (6420,3495),(6490,3590),(6580,3640),(6680,3590),(6700,3480),(6790,3420),(6900,3450),(6960,3540),(7040,3560),(7090,3540)]
 # On between the ridges.
 # Each turns north at its end, so that whoever comes to the curtain sees it.
-PASS_MIDDLE = [(7090,4125),(7165,4140),(7245,4112),(7325,4122),(7376,4166),(7388,4262)]
-PASS_NORTH = [(7090,4825),(7140,4852),(7185,4805),(7240,4772),(7300,4800),(7342,4840),(7350,4925)]
-PASS_SOUTH = [(7090,3540),(7130,3490),(7185,3428),(7250,3440),(7285,3515),(7320,3580),(7372,3562),(7424,3592),(7436,3682)]
+PASS_MIDDLE = [(7090,4125),(7165,4140),(7245,4112),(7325,4122),(7376,4166),(7386,4225),(7384,4310)]
+PASS_NORTH = [(7090,4825),(7140,4852),(7185,4805),(7240,4772),(7300,4800),(7342,4840),(7349,4890)]
+CRACK = [(7349,4890),(7346,4912),(7352,4938)]      # what is left of it behind its curtain
+PASS_SOUTH = [(7090,3540),(7130,3490),(7185,3428),(7250,3440),(7285,3515),(7320,3580),(7372,3562),(7424,3592),(7434,3650),(7430,3742)]
 # From one to another, and some that lead nowhere.
 ACROSS = [[(6040,4500),(6095,4390),(6200,4330),(6290,4235)],
           [(6090,4040),(6135,3920),(6190,3800)],
@@ -57,7 +58,7 @@ CLEARINGS = {"stumps":(5715,4186,34),"supper":(5958,4338,27),"kneeling":(6322,42
              "lanterns":(6290,3950,20),"stones_n":(6330,4950,24),"stones_s":(6110,3552,24),"shelf":(6562,3384,22),
              "nook":(6622,4412,20),"camp":(6198,4046,22),"end_n":(7040,4950,20),"end_s":(6990,3696,20)}
 # How far from its middle each may be walked.
-HALF = [(MOUTH,24),(MIDDLE,22),(NORTH,16),(SOUTH,17),(PASS_MIDDLE,20),(PASS_NORTH,10.5),(PASS_SOUTH,13)]
+HALF = [(MOUTH,24),(MIDDLE,22),(NORTH,16),(SOUTH,17),(PASS_MIDDLE,20),(PASS_NORTH,10.5),(CRACK,7.0),(PASS_SOUTH,13)]
 BELT = (6905,7075)            # the dead trees, from and to
 RIDGES = [(7130,30.),(7262,34.),(7392,38.)]     # their middles, and how high
 QUIET = 480                   # no beast has its den further in than this, less its own ground
@@ -168,6 +169,10 @@ def hills(out):
     floor = 14.+4*ease(5650,5850,x)-9.*ease(5900,6900,x)
     floor = floor+(9*(fbm(x,n,240,921)-.5)+4*(fbm(x,n,90,922)-.5))*ease(5640,5900,x)*(1-.6*ease(6900,7050,x))
     shut = np.maximum(-open_,0)
+    # Behind the curtains: the broad way goes down, the long one climbs.
+    beyond = lambda e,m,far: ease(m+2,m+far,n)*(1-ease(34,60,abs(x-e)))
+    floor = floor-(floor-.6)*beyond(7384,4224,62)
+    floor = floor+21*beyond(7432,3652,74)
     # Rock between the ways: hummocks, higher the wider they are.
     floor = floor+np.minimum(shut*.32,6.5)*ease(5700,5800,x)*(.6+.8*fbm(x,n,60,923))
     # Long worn backs with their steep sides west, and a dip from one to the next.
@@ -237,14 +242,14 @@ def press(detail):
     box = (slice(n0,n1),slice(x0,x1))
     detail[box] = np.maximum(detail[box],np.round(up*255/4).astype(np.uint8))
     # The digger's row: a low swell of ground, and eight places where it has gone down.
-    x1,n1 = ROW[-1]
+    x1,n1 = ROW[-1][0],3570
     row = (slice(n1-14,n1+16),slice(ROW[0][0]-14,x1+14))
     m,e = np.mgrid[row]
     edge = np.maximum(np.maximum(ROW[0][0]-2-e,e-x1-2),np.maximum(n1-4-m,m-n1-5))
     swell = .62*(1-ease(0,10,edge))
     for k,(a,b) in enumerate(ROW):
         # A post of the land takes the four squares round it. The grave is two posts long.
-        swell[(e>=a-1)&(e<a+1)&(m>=b-1)&(m<b+3)] *= .10 if k==7 else .22+.10*(k%3)
+        swell[(e>=a-1)&(e<a+1)&(m>=b-1)&(m<b+3)] *= SUNK[k]
     detail[row] = np.maximum(detail[row],np.round(swell*255/4).astype(np.uint8))
 
 
@@ -277,7 +282,9 @@ TRUNK = {"trees/spruce_tall_a":.31,"trees/spruce_tall_b":.31,"trees/spruce_a":.3
 # the ground may be walked.
 OPEN = {"stumps":22,"supper":10.5,"kneeling":6.2,"noon":7.6,"washing":6.0,"west":3.4,"lanterns":4.5,"stones_n":7.0,
         "stones_s":5.0,"shelf":4.2,"nook":4.6,"camp":6.0,"end_n":4.5,"end_s":6.0}
-ROW = [(6244+4*k,3570) for k in range(8)]          # the graves: whole and even, where the land has its posts
+# The graves: whole and even, where the land has its posts. A row, but laid out by one tired man.
+ROW = [(6244,3570),(6248,3570),(6252,3572),(6256,3570),(6262,3570),(6266,3568),(6270,3570),(6274,3570)]
+SUNK = [.24,.40,.05,.86,.30,.12,.46,.08]          # how much of the swell is left in each: the fourth is hardly more than a dip
 LISTENING = (6772,4470,46)    # broken trunks, and what is in them (deep_places.py)
 
 
@@ -296,6 +303,11 @@ def trees(x,n):
     if math.dist((x,n),LISTENING[:2])<LISTENING[2] or edge_of_belt(x,n)>0 or x>BELT[1]-10:
         return DEAD
     return FAR if far>620 else NEAR
+
+
+def by_row(x,n):
+    """Metres from the digger's row."""
+    return np.hypot(np.maximum(abs(np.asarray(x,float)-6260)-16,0),np.asarray(n,float)-3570.5)
 
 
 def before_a_place(x,n):
@@ -321,6 +333,7 @@ def growing(x,n,chance):
     for k,(a,b,r) in CLEARINGS.items():
         if k in OPEN and k!="stumps" and a<BELT[0]-60:
             out = np.where(np.hypot(x-a,n-b)<OPEN[k]+13,np.maximum(out,.9),out)
+    out = np.where(by_row(x,n)<12,np.maximum(out,.92),out)
     for g in glades():
         away = np.hypot(x-g[0],n-g[1])
         out = np.where(away<19,np.where(away<6.5,0.,.62),out)
@@ -416,6 +429,7 @@ def poles(x,n):
     for k,(a,b,r) in CLEARINGS.items():
         if k in OPEN and k!="stumps" and a<BELT[0]-60:
             out = np.where(np.hypot(x-a,n-b)<OPEN[k]+9,.95,out)
+    out = np.where(by_row(x,n)<9,.95,out)
     out = np.where(np.hypot(x-LISTENING[0],n-LISTENING[1])<LISTENING[2],.30,out)
     for g in glades():
         out = np.where(np.hypot(x-g[0],n-g[1])<11,.12,out)
@@ -429,7 +443,7 @@ def shapes():
         x,n,_ = CLEARINGS[k]
         out.append((x,n,r,r))
         out.append((x+r*.45,n-r*.95,r*.62,r*.45))          # and a gap toward the camera
-    out += [(6259,3569,18,3.6),(6262,3564,14,3.5),(6275.5,3571,3.5,4)]
+    out += [(6259,3570.5,17.5,3.3),(6275.5,3571,3,3.5)]
     x,n,_ = CLEARINGS["west"]
     out.append((x+6,n,8,2.2))
     return out
