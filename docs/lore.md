@@ -1177,7 +1177,7 @@ On his way back to the pier it's the same, the other way round.
 | Who | Their own door | Knocks next at | Is lent | And pays with |
 | --- | --- | --- | --- | --- |
 | **A Fighter** | the Earth | **the Sun** | a bit of her warmth, for the arm | warmth: Balance comes back a quarter slower. "She takes a little back every evening. Tonight she's taking it early" |
-| **A healer** | the Sun | **the Moon** | a bit of a dream, for whoever is hurt. Sleep is the oldest medicine | the cold, as after moonlight: hardly any Spirit comes back |
+| **A healer** | the Sun | **the Moon** | a bit of a dream, for whoever is hurt. Sleep is the oldest medicine, so they go on mending after the hand has let go, as if they'd slept on it | the cold, as after moonlight: hardly any Spirit comes back |
 | **A scholar** | the Moon | **the Earth** | his patience. He sits, and so do you | weight: you're heavy, and slow on your feet |
 
 - **Each door has one kind of caller and one price.** Nobody has to learn a list.
