@@ -1177,6 +1177,26 @@ On his way back to the pier it's the same, the other way round.
 
 **What's wrong with them.** The Requited are loud and become unsettling. These are kind and quiet, and it takes longer to notice. They don't dream any more. Nobody has slept through a night there for years, they've stopped asking what day it is, and they're sorry for you, a little, because you still wake up.
 
+**Slack, who teaches sitting still.** *The creator, 28 December, on meditating: "how about a new trainer who's on the island in the lake near Sinners Refuge". The name and everything below are a proposal.* Slack water is the moment between two tides when nothing moves. She's a Minou, large and grey, and sits on a flat stone on the island with her eyes shut. Everybody takes her for asleep.
+
+She isn't. Nobody at the Refuge sleeps any more, and she minds that more than the others do. So she sat down and tried to get as near to it as one can. It turned out to be worth something. She found that sad, and then she found it restful.
+
+- **First words:** "Shh. I'm busy."
+- **Again:** "You're standing very loudly."
+- **At night:** "The lake does this till morning, and nobody thanks it."
+- **Goodbye:** "Go quietly. You've left most of it here."
+
+| She's asked | She says |
+| --- | --- |
+| **Are you asleep?** | "People who are asleep don't get asked that. ... No. Not for eleven years. This is the next best thing." |
+| **What are you doing?** | "Nothing. It's harder than it looks. You're doing about four things right now." |
+| **Can you teach me?** | "Sit down. No. That's how somebody sits who's about to get up." |
+| **Does it help?** | "A little. That's more than most things do." |
+| **Is it safe?** | "Something bit me once while I was at it. I noticed the next day. Shut your eyes where somebody else has theirs open." |
+| *When a lesson is learned* | "There. That was one whole breath. You were nearly in it." |
+
+*What she never says:* why she can't sleep. Whoever has talked to three people at the Refuge may notice that none of them ever says "good night".
+
 **The leader.** Working name **Neap**, for the smallest tide, at half moon. Nobody has seen Neap unlit, so nobody can say which people Neap belongs to, and Neap has forgotten to mention it.
 - *Meeting you:* "You came by water. Or you walked, and you're lost. Both are fine."
 - *About the light:* "It doesn't go off. I used to ask it to."
