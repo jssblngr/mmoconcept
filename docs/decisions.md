@@ -1180,3 +1180,10 @@ They are gone from today's files. The Git history still has them.
 - **Raising puts nothing out.** So being fetched by a friend is worth a little more than it was.
 
 **Left open on purpose.** Who the followers of the Sun are. What moon eggs are for. How bright a half-trained Healer’s ember should burn: there is one place for that number.
+
+## 27 December · Sinners' Refuge and the scholars
+
+*Spoilers. The draft is in [refuge.md](refuge.md).*
+
+- **The Refuge and the scholars' skills are talked over in a session of their own.** "Agree with canoes being a middle of the chart traveller skill. Lets spin up a sub session to start spec'ing Sinner's Refuge. I'll pick it up from there and we can start discussing some Scholar skills." *Said to the class session, which passed it on.*
+- Nothing else is decided here yet. Everything in the draft that isn't in the creator's words is a proposal.
