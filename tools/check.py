@@ -20,7 +20,7 @@ BAD = re.compile(r"SCRIPT ERROR|Parse Error|\bFAIL\b")
 
 
 def plan():
-    run, together, leave = {}, {}, []
+    run, together, leave, meant = {}, {}, [], {}
     for number, line in enumerate((ROOT / "tools/checks.txt").read_text().splitlines(), 1):
         words = line.split()
         if not words or line.startswith("#"):
@@ -29,6 +29,8 @@ def plan():
             run[words[1]] = (int(words[2]), words[3:])
         elif words[0] == "together" and len(words) == 3:
             together[words[1]] = (int(words[2]), [])
+        elif words[0] == "meant" and len(words) >= 4:
+            meant[words[1]] = int(words[2])
         elif words[0] == "leave" and len(words) >= 3:
             leave.append((words[1], " ".join(words[2:])))
         else:
@@ -41,13 +43,13 @@ def plan():
                 left[name] = why
                 break
     # A line for something that is gone would quietly test nothing.
-    gone = [n for n in run if n not in there]
+    gone = [n for n in [*run, *meant] if n not in there]
     gone += [n for n in together if not (ROOT / f"tools/{n}.sh").exists()]
     gone += [p for p, _ in leave if not fnmatch.filter(there, p)]
     if gone:
         sys.exit("tools/checks.txt names what isn't there: " + ", ".join(gone))
     suites = {n: run.get(n, (USUAL, [])) for n in there if n not in left}
-    return suites, together, left
+    return suites, together, left, meant
 
 
 def share(things, which, of):
@@ -60,7 +62,7 @@ def share(things, which, of):
     return piles[which - 1][2]
 
 
-def one(name, words, together, limit, logs):
+def one(name, words, together, limit, logs, meant=0):
     log = logs / f"{name}.log"
     home = tempfile.mkdtemp(prefix="shared.", dir="/tmp")
     godot = os.environ.get("GODOT", "godot")
@@ -84,6 +86,8 @@ def one(name, words, together, limit, logs):
         job.wait()
     lines = log.read_text(errors="replace").splitlines()
     wrong = [line.strip() for line in lines if BAD.search(line)]
+    if len(wrong) == meant:
+        wrong = []
     if code is None:
         wrong.append(f"not done after {limit} seconds")
     elif code:
@@ -92,7 +96,7 @@ def one(name, words, together, limit, logs):
 
 
 def main():
-    suites, together, left = plan()
+    suites, together, left, meant = plan()
     ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ask.add_argument("names", nargs="*")
     ask.add_argument("--together", action="store_true")
@@ -129,7 +133,8 @@ def main():
     failed, unsteady = {}, {}
 
     def go(name):
-        wrong, took, lines = one(name, things[name][1], given.together, given.limit, logs)
+        wrong, took, lines = one(name, things[name][1], given.together, given.limit, logs,
+                                 0 if given.together else meant.get(name, 0))
         first = wrong
         if wrong and given.together:
             # They play in real time, so a slow moment can spoil one. Once more, and never in silence.

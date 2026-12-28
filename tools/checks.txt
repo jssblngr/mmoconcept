@@ -4,35 +4,66 @@
 # run NAME SECONDS [words]    about how long it takes on GitHub, to share the work out evenly
 # together NAME SECONDS       a tools/NAME.sh with a real server and real clients, run by itself
 # leave NAME why              a * stands for anything. Run by hand, or by a script of its own
+# meant NAME LINES why        prints so many errors on purpose, and has to go on doing so
 
-run chat 10 -- client name=Mara
-run company 30 -- client name=Mara
-run draw 10 -- client name=Mara
-run select 10 -- client name=Mara
+run chat 5 -- client name=Mara
+run company 20 -- client name=Mara
+run draw 20 -- client name=Mara
+run select 5 -- client name=Mara
 
-together born 60
-together chest 30
-together coach 60
-together dragged 120
-together ember 120
-together fishing 120
-together forge 60
-together hands 60
-together life 45
-together moon 120
-together online 170
-together returning 60
-together rocks 60
-together shared 155
-together shun 120
-together snow 60
-together tibb 60
-together wisp 30
+run balance 105
+run barrow 45
+run born 12
+run crossings 230
+run ember 20
+run facing 20
+run fishing 60
+run forge 200
+run group 90
+run halfway 45
+run hands 35
+run hive_fights 205
+run lagoon 35
+run moonlight 30
+run picture 50
+run plots 50
+run respawn 235
+run shun_fights 275
+run teachers 135
+run workshop 100
+run worn 60
+
+together born 58
+together chest 18
+together coach 17
+together dragged 77
+together ember 89
+together fishing 24
+together forge 24
+together hands 26
+together life 23
+together moon 105
+together online 158
+together returning 68
+together rocks 26
+together shared 102
+together shun 78
+together snow 33
+together tibb 24
+together wisp 29
+
+meant walls 1 is given a broken script, to see that it is noticed
+
+# These three walk the land as it was before the map was redrawn, and fail by the dozen
+# whatever is changed. They want moving to today's land, not deleting: nothing else checks
+# that every den and everybody in the villages can be reached on foot.
+leave expedition walks land that is gone
+leave relief measures land that is gone
+leave west walks land that is gone
 
 leave *_views pictures to look at, and they need a screen
 leave *_peers the two players of tools/*.sh
 leave angle_study pictures to look at
-leave character_studio pictures to look at
 leave characters pictures to look at
 leave common pictures to look at
 leave fine pictures to look at

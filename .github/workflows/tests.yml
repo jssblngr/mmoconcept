@@ -6,7 +6,7 @@ on:
   push:
     branches: [main, "claude/**"]
     # Words and pictures for people to read change nothing the tests look at.
-    paths-ignore: ["docs/art/**", "docs/releases/**", "README.md", "docs/whats-new.md", "docs/project-status.md"]
+    paths-ignore: ["docs/art/**", "docs/releases/**", "README.md", "docs/project-status.md"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,7 +36,7 @@ jobs:
             game/.godot
             godot
           key: ${{ steps.key.outputs.key }}
-          restore-keys: import-4.7.2-
+          restore-keys: import-${{ env.GODOT_VERSION }}-
       - name: Godot
         if: steps.kept.outputs.cache-hit != 'true'
         run: |
