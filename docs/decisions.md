@@ -1203,3 +1203,4 @@ They are gone from today's files. The Git history still has them.
   - **How much faster, at most:** "I'd go even less than that. Maybe 25% faster as a cap to begin. Just enough to make it worth doing."
   - **Who teaches it:** "how about a new trainer who's on the island in the lake near Sinners Refuge".
   - **Only reachable late,** once somebody can get to the island: "Yes, late is fine".
+- **Moonveil is in the plan:** "yes, add Moonveil to the plan like that". *That is, as it was put to them:* creatures notice you only from closer by, strong ones care less, and nothing that has seen you forgets you. It ends when you strike or are bitten. It costs Spirit all the while, and the cold afterwards. Whoever is still veiled when a creature falls learns nothing from it, and there is no light while veiled. Much later one or two friends can be veiled, never a whole group.

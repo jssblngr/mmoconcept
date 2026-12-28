@@ -34,7 +34,9 @@
 | **Looking at a creature** | In the shape of a scan: its manner, strength and weaknesses, and more with training | [Looking twice](#1-looking-twice) becomes this. [Below](#what-a-look-tells) |
 | **A canoe first** | "I'd love to play with a canoe to start, even on one of the existing lakes :)" | [The brief](#the-first-canoe) |
 
-**To consider, not decided:** Moonveil, luck, remote viewing.
+**Decided since:** [Moonveil](#moonveil), [more than two keys](#how-many-keys), [meditating](#meditating).
+
+**To consider, not decided:** luck, remote viewing.
 
 ### Finding the fallen
 
@@ -72,6 +74,8 @@ Always in words. Each step adds a line.
 **The Warden.** Houndlore is knowing one kind by heart, for yourself. A look is knowing a little about anything, for everybody. So a Warden with some of the Moon would be good at both. *Their places on the chart allow it.*
 
 ### Moonveil
+
+**Decided, 28 December:** "yes, add Moonveil to the plan like that". That covers what it does, what ends it, what it costs, the two rules that keep it fair, and veiling one or two friends much later. The numbers are still for tuning.
 
 *The creator's idea:* creatures are much less likely to notice you, less so the stronger they are. Far on, you can veil others. **I had dropped something like this. It's better in this shape,** because it works by day and everywhere, not only where the blue light does.
 
