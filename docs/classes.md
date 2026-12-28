@@ -546,7 +546,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 ## What I would challenge
 
 - **Three things make a new healer weaker at once:** slower Spirit, slower mending, dearer mending. Together they cost the Fighters beside them a seventh of their first evening, and a den takes nearly twice as long. If that annoys people, soften the mending first (3 Health a second instead of 2), and keep the slow Spirit, since that's what the first lesson is there to mend.
-- **"Slightly faster" is three times as fast here.** With less, a scholar's pool would take five minutes of sitting in the dark. Nobody would do it twice.
+- **Sitting may turn out too long.** With a quarter at most, a scholar's pool takes 3 to 11 minutes of sitting in the dark. *The creator set the quarter "as a cap to begin", 28 December.* If nobody does it twice, that one number is what to raise.
 - **The cold is a waiting time in disguise.** A healer who lit the light would rather rest than fight. If that turns out to be all it does, make it shorter before making it weaker.
 - **One Spirit for two trades.** If the Moon's arts and the Sun's draw on the same pool, a half-and-half will always feel short. That's intended. It should still be said kindly by whoever teaches both.
 
