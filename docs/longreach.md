@@ -410,6 +410,8 @@ Each step can be the last for a while, and nothing before it is wasted.
 
 **Then ask the creator:** Is the glide too long or too short? Do you turn as you meant to? Would you go round the lake once more?
 
+**Built and on `main`, 28 December, to be tried by the creator.** About 9½ minutes paddled from Talon Bend to Tamarak, 20 drifting *(measured with bots)*. Landing isn't possible everywhere, by the creator's word: "you shouldn't be able to bring your canoe ashore just anywhere." Proper banks come next.
+
 **The second step. The creator, 28 December:** "build the river ride, along with the minor fixes". *How is proposed.*
 - **From Talon Bend** down Saint Jonn's River and Aroo's River **to Tamarak.** Solo, no lessons, nobody carries it, nothing is saved.
 - **The glide doesn't change.** *"The canoe glide was perfect."* The current is added to it. On still water everything has to feel just as it did.
