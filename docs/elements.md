@@ -189,12 +189,11 @@ So with one hurt it isn't worth it, with two it's about even, and with three it 
 **What to watch**
 - **The Hum,** a lesson proposed for the monastery, also lets mending go on for a few breaths. If both are built, the Hum should be the small version of this that's always there.
 - **It must stay a decision.** If everybody presses it at the start of every fight, the price is too low. If nobody does, it's too high. The two minutes are the number to try.
-- **Kindle is close to Kindling,** the lesson Ena teaches healers, and means the opposite trade. One of the two needs another name. The lesson is easier to change than the picture.
 - **Fortify sounds like armour.** With this meaning perhaps *Steady*. There's time: it's built last.
 
 ### Building it
 
-*For whoever builds it. Checked against `main` at 0.93.0. It doesn't need the elements: those are a step of their own.*
+*Being built since 28 December in a session of its own, on `claude/lore-loan`, to join `main` after the deep forest as 0.95.0. Kindle alone comes first, in solo play, so that the creator can feel it before the rest is made. Checked against `main` at 0.93.0. It doesn't need the elements: those are a step of their own.*
 
 **Now: Kindle and Flourish.** Fortify waits, because sitting still and the veil aren't in the game. A Traveller gets either of the two at half strength.
 
@@ -219,7 +218,7 @@ So with one hurt it isn't worth it, with two it's about even, and with three it 
 
 **Who teaches it, and when.** *Proposed.* One lesson, once, at forty ranks towards one's own side. It stands in the middle of the chart, so it takes nothing away. A Fighter learns it from Ena, a healer from Seren. The words are the lore session's.
 
-**Ena's lesson Kindling gets another name** in `titles` in `teachers.json`. Only what is shown changes, never the id.
+**Ena's lesson Kindling is called *Open Hand* from then on,** in `titles` in `teachers.json`. *The lore session's name, from what Ena says to everybody.* Only what is shown changes, never the id.
 
 **To measure before and after,** beside the usual suites: a company of three at 60, 150 and 400 ranks, forty fights each, without a loan, with one whenever it's free, and with one only when two are hurt. *It's right if the last wins clearly more than the first, and the second hardly more.* If "whenever it's free" is as good, the price is too low.
 
