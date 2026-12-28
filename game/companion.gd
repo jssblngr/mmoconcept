@@ -234,7 +234,7 @@ func appear(row):
 		if distant:
 			cast()
 	if row.size()>=29:
-		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "")
+		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "",row[44] if row.size()>44 else 1.0)
 	if row.size()>=37:
 		moonlit(row[36])
 	if row.size()>=33:

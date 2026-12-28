@@ -60,6 +60,7 @@ func mount():
 		return
 	var stone := holding_stone()
 	var lit := torch_hand
+	var gives: float = torch.told if torch else 1.0
 	torch_hand = ""
 	var strung := bow!=null
 	bow = null
@@ -141,7 +142,7 @@ func mount():
 		for item in held:
 			carry(held[item],item)
 	show_stone(stone)
-	show_torch(lit)
+	show_torch(lit,gives)
 	show_bow(strung)
 	if in_hand:
 		wield(in_hand)
@@ -712,8 +713,11 @@ func preview_fern(mode: int):
 	# The torch goes into this model's own fist.
 	if torch_hand:
 		var lit := torch_hand
+		var gives: float = torch.told if torch else 1.0
+		if torch:
+			torch.told = 1.0         # it isn’t going out
 		show_torch("")
-		show_torch(lit)
+		show_torch(lit,gives)
 	if bow:
 		show_bow(false)
 		show_bow(true)
@@ -999,9 +1003,14 @@ var _raised := 0.0
 const REACHES := Vector3(.15,-.02,-.33)   # from the shoulder: out, up, ahead
 const RAISE := 5.0
 
-func show_torch(hand: String):
+# gives: how much of a fresh one's light there is left in it (torch.gd).
+func show_torch(hand: String,gives:=1.0):
 	if hand==torch_hand:
+		if torch:
+			torch.burn(gives)
 		return
+	if hand=="" and torch and is_inside_tree():
+		torch.go_out(get_parent())
 	torch_hand = hand
 	if _mount and is_instance_valid(_mount):
 		_mount.free()
@@ -1012,6 +1021,7 @@ func show_torch(hand: String):
 		skeleton.add_child(_mount)
 		_mount.bone_name = "HandL" if hand=="Left" else "HandR"
 		torch = preload("res://carried.gd").new()
+		torch.start(gives)
 		_mount.add_child(torch)
 		seat_torch()
 		torch.scale = Vector3.ONE*lerpf(1.0,Painted.of(painted).hand if painted else Character.HAND[rig],.7)

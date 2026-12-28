@@ -172,7 +172,7 @@ func read_block(s: StreamPeerBuffer,tick: int,mine: int):
 
 static func read_person(s: StreamPeerBuffer,base: Vector2) -> Array:
 	var row := []
-	row.resize(44)
+	row.resize(45)
 	row[0] = base+Vector2(s.get_u16(),s.get_u16())/Picture.GRAIN
 	row[1] = Vector2.ZERO
 	row[2] = Picture.way_of(s.get_u16())
@@ -236,7 +236,7 @@ static func read_person(s: StreamPeerBuffer,base: Vector2) -> Array:
 
 static func read_look(s: StreamPeerBuffer) -> Array:
 	var row := []
-	row.resize(44)
+	row.resize(45)
 	for k in [9,10,15,21,22,23,27,28]:
 		var n := s.get_u8()
 		row[k] = Protocol.STRINGS[n] if n<Protocol.STRINGS.size() else ""
@@ -259,9 +259,10 @@ static func read_look(s: StreamPeerBuffer) -> Array:
 		for i in Protocol.Guise.FIELDS.size():
 			numbers.append(s.get_u8())
 		row[34] = Protocol.Guise.tidy(row[25],numbers)
+	row[44] = s.get_u8()/Protocol.Torch.STEPS if Protocol.TORCH in [row[27],row[28]] else 0.0
 	return row
 
-const LOOK := [9,10,15,21,22,23,24,25,27,28,33,34,35,39,41,42,43]
+const LOOK := [9,10,15,21,22,23,24,25,27,28,33,34,35,39,41,42,43,44]
 static func put_on(row: Array,look: Array):
 	for k in LOOK:
 		row[k] = look[k]

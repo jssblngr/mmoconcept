@@ -216,7 +216,7 @@ func saves():
 	check(c.archive.valid(d,c.ITEMS,c.LESSONS),"but one from 0.73 opens")
 	c = fresh()
 	c.restore_record(d)
-	check(c.worn.Neck=="" and c.save() and c.bag==b.bag,"with nothing at the neck")
+	check(c.worn.Neck=="" and c.save() and c.bag==b.bag.merged({"torch":3},true),"with nothing at the neck")
 	# What the owner's client is told, and nobody else's.
 	var client := fresh()
 	client.restore_view(bytes_to_var(var_to_bytes(b.view())))

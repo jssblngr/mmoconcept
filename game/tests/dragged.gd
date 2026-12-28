@@ -159,7 +159,7 @@ func by_a_light():
 	# The light falls on them from further than anybody has to come.
 	var was := body(w)
 	var sight = w.habitat.roster.sight
-	sight.fires.append([was+Vector2(0,1),Shun.TORCH,false])
+	sight.fires.append([was+Vector2(0,1),Shun.TORCH,false,1.0])
 	var after := Dragged.advance(w.people.Ada.fight,was,[],DT)
 	check(after==was and hold(w).by==null,"any light that falls on them, and it lets go")
 	check(not Dragged.may(w.people.Ada.fight,null,was+Vector2(3,0)),"and never into light")

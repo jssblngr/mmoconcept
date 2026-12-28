@@ -1,6 +1,31 @@
-# Thrice Owed · POC 0.92.0
+# Thrice Owed · POC 0.93.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.93 · Torches burn out · 28 December
+
+**Creator direction.** "Yup lets build torches that burn out. Needs some indication that it's getting low. Maybe light gets dimmer/smaller the closer it gets to being burned out." And: "torches can last about one night. I think that's fair :)"
+
+**On `main` since 28 December.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.93.0`, protocol 84, archive 31, the land as before. **Once 0.93 has saved a traveller, older versions can’t open them.**
+
+![One torch: fresh, two thirds burned, low, guttering, out](art/torches/strip.jpg)
+
+- **A torch burns for 36 minutes of being lit,** about the dark of one night. [All the numbers](decisions.md#28-december--torches-burn-out)
+- **Its light gets smaller and redder** from 20 minutes on, and gutters for the last two. Everybody near sees the same.
+- **F lights the next one from it.** New travellers have three, and whoever was here before gets two more.
+- **Nib sells them for a glint.** After dark somebody in every settlement gives one to whoever has none.
+- **Whatever minds a torch minds what it still gives.** With a fresh one nothing has changed. [Figures, with spoilers](bestiary.md#something-in-the-blackspruce)
+- [How it works](technical-architecture.md#093--torches-burn-down) · [Checks](playtesting.md#093--torches-burn-out)
+
+**Not in it:** making a torch yourself. Firewood and resin aren’t in the game yet.
+
+**Mac route, ten minutes, solo.**
+1. Quit Godot, pull `main`, open the project once, let the import finish and quit. Then start the game as usual.
+2. Press **T** until it is night, and walk a little way out of the village, where no lamp stands. Press **F**.
+3. Press **Shift+L**. The torch now burns a whole night in about a minute. Watch the light. When it gutters, press **F**.
+4. Let the next ones burn out, all of them. Then go to Orris in the Copper Kettle and speak to him.
+5. Press **Shift+L** again. Your own torches are back as they were. Play on as you like.
+6. *To judge:* do you notice early enough that it's getting low? Is the last bit too dark? Is the crackling too loud, or too quiet?
 
 ## A canoe to try, solo · 28 December
 

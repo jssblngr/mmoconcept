@@ -13,7 +13,7 @@
 		"dusk": {"title": "Vesper tails", "slot": "Mantle", "note": "Split indigo silk with a starry border.", "color": "9365c8"},
 		"tide": {"title": "Tidekeeper’s cape", "slot": "Mantle", "note": "A grain porter’s short coat, edged in gold.", "color": "39b9b7"},
 		"crown": {"title": "Bristle circlet", "slot": "Head", "note": "Two lacquered spines in a brass band.", "color": "f5a54e", "band": true},
-		"torch": {"title": "Torch", "slot": "Hand", "note": "Pitch and rag. Burns as long as you hold it.", "color": "ffa64a"},
+		"torch": {"title": "Torch", "slot": "Hand", "note": "Pitch and rag. It burns for about a night.", "color": "ffa64a", "sold": "There. Pitch and rag. It’ll see you through a night, if you don’t stand about."},
 		"bandage": {"title": "Bandage", "slot": "", "note": "Keep still and it mends you, up to half.", "color": "e9e2cc", "use": true},
 		"grain": {"title": "Sun barley", "slot": "", "note": "Sweet grain from the ruined malt house.", "color": "f6c269"},
 		"silk": {"title": "Dusk silk", "slot": "", "note": "A fine coil with a faint violet sheen.", "color": "cfb2ee"},
@@ -90,14 +90,25 @@
 		"skirt_long_woad": {"title": "Long skirt, woad", "slot": "Pants", "note": "It has never once been stepped on. Not by you.", "color": "2c5787", "cut": "skirt_long", "dye": "2c5787", "only": "f", "soon": true}
 	},
 	"barred": {"Boots": ["halfling","thoom"], "Head": ["thoom","fen"]},
-	"starting_bag": ["torch"],
+	"starting_bag": ["torch","torch","torch"],
 	"starting_clothes": {"Shirt": "flax", "Pants": "slate", "Boots": "hide"},
 	"shops": {
 		"quay": {"bait": 1, "lure": 1, "rust": 1, "oat": 1, "surf": 1},
 		"loom": {"fern": 3, "tide": 6},
 		"reed": {"dusk": 9},
-		"factor": {"crown": 5},
+		"factor": {"crown": 5, "torch": 1},
 		"quartermaster": {"bandage": 3}
+	},
+	"torches": {
+		"host": "Take one. Everybody forgets. There’s a bucket of them by the door, and nobody’s ever asked why.",
+		"halfway": "No light? Take one, love. Everybody forgets. They only remember here, because it’s halfway.",
+		"tollkeeper": "Take one. Everybody forgets. No charge. Don’t tell the captain I said that.",
+		"fortshield": "Not out there without one, you’re not. Take it. Everybody forgets the once.",
+		"bridgewarden": "Take one. Everybody forgets. I keep a few by for people who stopped to look at the river.",
+		"watchman": "I watched you come up in the dark. The whole way. Take one. I’ll write down that you had it all along.",
+		"logboss": "Take one. Everybody forgets. We lost eleven hats that way, in the dark.",
+		"herbwife": "Take one. Everybody forgets. The moths will be pleased.",
+		"pathfinder": "I like the dark. You don’t, yet. Take one. Everybody forgets."
 	},
 	"selling": {"grain": 2, "silk": 4, "hare_pelt": 1, "shell": 1, "stoat_fur": 2, "quill": 2, "hound_hide": 3, "scute": 4, "venison": 3, "antler": 4, "fox_pelt": 3, "feather": 1, "tusk": 4, "bear_hide": 7, "wolf_pelt": 4, "seal_oil": 2, "toad_gland": 2, "wisplight": 5, "lynx_pelt": 5, "gulon_pelt": 5, "beetle_horn": 4, "newt_skin": 2, "chitin": 3, "ichor": 3, "chub": 1, "mackerel": 1, "flounder": 1, "pollock": 1, "brook_trout": 1, "eel": 1},
 	"lots": {"chub": 5, "mackerel": 5, "flounder": 5, "brook_trout": 3, "eel": 3, "pollock": 2},

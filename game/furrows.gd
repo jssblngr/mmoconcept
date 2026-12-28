@@ -62,7 +62,7 @@ func about(p: Vector2,now: float,sight: Shun.Sight) -> Array:
 	return out
 
 static func in_light(at: Vector2,p: Vector2,sight: Shun.Sight) -> bool:
-	return at.distance_to(p)<=maxf(Shun.DARK_SIGHT,Shun.MOONSIGHT*sight.moon) or sight.fires.any(func(f): return f[0].distance_to(at)<Shun.PALE)
+	return at.distance_to(p)<=maxf(Shun.DARK_SIGHT,Shun.MOONSIGHT*sight.moon) or sight.fires.any(func(f): return f[0].distance_to(at)<Shun.PALE*f[3])
 
 # u8 pieces, then for each: u8 points, f32 east and north of the first, and for each
 # further one i8 east and north from the one before in GRAIN, u8 its age.

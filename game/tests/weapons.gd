@@ -194,6 +194,7 @@ func saves():
 	check(again.restore("user://arms.json") and again.wielded()=="Dagger" and again.fight.player.force==.5 and again.fight.player.interval==.5,"a newcomer's dagger is one")
 	# Before 23 it was a picture of a dagger, and struck as a sword does.
 	data.version = 22
+	preload("res://tests/places.gd").before_burning(data)
 	data.worn.erase("Gloves")      # which nobody had a place for before 30
 	var file := FileAccess.open("user://older.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(data))

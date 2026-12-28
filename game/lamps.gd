@@ -25,6 +25,7 @@ const Weather = preload("res://weather.gd")
 const Ground = preload("res://world/ground.gd")
 const Flame = preload("res://world/pieces/flame.gd")
 const Moonglow = preload("res://moonglow.gd")
+const Torch = preload("res://torch.gd")
 const POOL := 7          # and the eye makes the renderer's eight
 const NEAR := 46.0
 const EMBER := Color("ff9a4c")
@@ -96,6 +97,9 @@ const KINDS := {
 const SHAPES := {"leaded":[.62,.74,.74,false],"arch":[.36,.37,.38,true],"dormer":[.38,.36,.33,true],"wide":[.38,.40,.40,false],"small":[.24,.28,.28,false],"slim":[.19,.38,.42,true],"tall":[.21,.34,.33,false],"round":[.31,.31,.31,true]}
 # In the hand: a little less than a standing torch, and a little by day.
 const HELD := [Vector3.ZERO,FLAME,6.2,12.5,.11,.10]
+# Burned down it is redder (torch.gd), and what is left of its strength.
+const DYING := Color("ff5526")
+const WEAK := .5
 # The Moon's light on somebody (moonglow.gd), which reaches as far as it is said
 # to, and the eggs in the pool it comes from. The eye makes less of blue than of a
 # torch's orange, so it lights less for all its strength. It neither flickers nor
@@ -358,12 +362,24 @@ func advance(hour: float,point: Vector3,dt: float):
 			sway *= 1.0+rain*1.5
 		lamp.light_energy = place.look[2]*slot.level*drowned*(1.0+sway*wobble)
 		lamp.omni_range = place.look[3]*lerpf(.55,1.0,drowned)
+		if place.has("gives"):
+			# A torch in the hand burns down, and gutters at the end.
+			lamp.light_color = place.tint
+			lamp.light_energy *= lerpf(WEAK,1.0,place.gives)*place.flick
+			lamp.omni_range *= place.gives
 	throw_shadows(point,dt)
 	if Tone.sums():
 		var all := slots.map(func(s): return s.lamp)
 		for slot in slots:
 			if slot.place!=null and slot.lamp.visible:
-				Tone.fire(slot.lamp,slot.place.look[1],coast.light.env,all)
+				Tone.fire(slot.lamp,slot.place.get("tint",slot.place.look[1]),coast.light.env,all)
+
+# Where a torch is and what it still gives (carried.gd), for its light.
+func burning_down(place: Dictionary,torch: Node3D):
+	place.at = torch.light_point()
+	place.gives = torch.gives
+	place.flick = torch.flick
+	place.tint = FLAME.lerp(DYING,clampf((1.0-place.gives)/(1.0-Torch.LAST),0,1))
 
 # Torches in hand: found on the travellers themselves, so an actor who goes
 # away takes the light along.
@@ -379,7 +395,7 @@ func follow():
 		var place: Dictionary = known[0] if known else {"look":HELD,"fire":true,"lit":0.0,"by":actor.get_instance_id(),"own":actor==coast.hero}
 		if not known:
 			_clock = 1.0
-		place.at = actor.torch.light_point()
+		burning_down(place,actor.torch)
 		held.append(place)
 	for actor in bearers:
 		if is_instance_valid(actor) and actor.moon and actor.moon.level>0 and actor.visible:
@@ -393,7 +409,7 @@ func follow():
 		if not known:
 			_clock = 1.0
 		var place: Dictionary = known[0] if known else {"look":HELD,"fire":true,"lit":0.0,"by":by,"own":true}
-		place.at = coast.canoe.light.light_point()
+		burning_down(place,coast.canoe.light)
 		held.append(place)
 	# The lantern on Barrow's coach (carriage.gd).
 	for cart in coast.neighbors.carts.values():
@@ -436,7 +452,7 @@ func mine() -> float:
 	var most := 0.0
 	for s in slots:
 		if s.place!=null and s.place.get("own",false) and not s.get("leaving",false):
-			most = maxf(most,s.place.get("level",1.0))
+			most = maxf(most,s.place.get("level",1.0)*s.place.get("gives",1.0))
 	return most
 
 func look_about(point: Vector3,dt: float):

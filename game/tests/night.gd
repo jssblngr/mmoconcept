@@ -90,11 +90,11 @@ func nights():
 
 func hands():
 	var book := Wardrobe.new()
-	check(book.bag.get("torch",0)==1,"everyone starts with a torch")
-	check(book.hold("torch","Right") and book.worn.Right=="torch" and not book.bag.has("torch"),"in the right hand")
+	check(book.bag.get("torch",0)==3,"everyone starts with three torches")
+	check(book.hold("torch","Right") and book.worn.Right=="torch" and book.torches()==3,"in the right hand")
 	check(book.hold("torch","Left") and book.worn.Left=="torch" and book.worn.Right=="","and over to the left")
 	check(not book.hold("torch","Left") and not book.hold("torch","Mouth"),"two hands only")
-	check(book.hold("torch","") and book.bag.torch==1 and book.holding("torch")=="","and put away")
+	check(book.hold("torch","") and book.bag.torch==3 and book.holding("torch")=="","and put away")
 	check(book.free_hand()=="Left","the sword stays out unless asked")
 	book.profession = "Healer"
 	book.show_stone(true)
@@ -117,7 +117,7 @@ func records():
 	check(not Archive.new().valid(both,Wardrobe.ITEMS,Wardrobe.LESSONS),"but not one torch in two hands")
 	var again := Wardrobe.new()
 	again.restore_record(data)
-	check(again.worn.Right=="torch" and not again.bag.has("torch"),"and comes back lit")
+	check(again.worn.Right=="torch" and again.torches()==3,"and comes back lit")
 	# A traveller from 0.45 has no hands and no torch in their record.
 	var old: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(book.file))
 	old.version = 11.0
@@ -125,7 +125,7 @@ func records():
 	check(Archive.new().valid(old,Wardrobe.ITEMS,Wardrobe.LESSONS),"a record from before still opens")
 	var kept := Wardrobe.new()
 	kept.restore_record(old)
-	check(kept.bag.get("torch",0)==1 and kept.worn.Left=="" and kept.worn.Right=="","an older traveller is given one")
+	check(kept.bag.get("torch",0)==3 and kept.worn.Left=="" and kept.worn.Right=="","an older traveller is given as many")
 
 func shared_play():
 	var motion = preload("res://motion.gd").new()
@@ -151,7 +151,7 @@ func shared_play():
 	check(is_equal_approx(frame[9],3.5),"everyone is told the same moon")
 	check(is_equal_approx(w.context(a).moon,3.5),"and the world can go by it")
 	w.action(a,2,"wear","torch","off")
-	check(a.book.bag.get("torch",0)==1,"and it can be put out")
+	check(a.book.bag.get("torch",0)==3,"and it can be put out")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(a.book.file))
 	check(saved.version==float(preload("res://archive.gd").NEWEST) and saved.worn.has("Left"),"and is kept with the traveller")
 

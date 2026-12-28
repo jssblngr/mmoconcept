@@ -4,6 +4,18 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.93 · Torches burn out · 28 December 2026
+
+![One torch, from fresh to out](art/torches/strip.jpg)
+
+- **A torch lasts about a night now.** It burns only while it's lit, not while it hangs at your belt.
+- **You can see it coming.** After half its time the light slowly gets smaller and redder. In the last two minutes it flickers, smokes and crackles.
+- **F lights the next one from the old one,** without a dark moment in between.
+- **Everybody has three,** new or not. You can carry six.
+- **Nib sells them for a glint.** And if you're out of them after dark, somebody in every settlement will give you one. In Pebblewick that's Orris.
+- **Fixed:** resting the cursor on your weapon or your ember in the satchel could stop the game. Now it says what it is.
+- **Host and players update together.** Travelers keep everything.
+
 ## 0.92 · Something better than bread · 28 December 2026
 
 - **Tarn sells bait,** twenty for a glint. It brings what lives on the bottom.

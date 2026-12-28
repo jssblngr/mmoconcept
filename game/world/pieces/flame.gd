@@ -64,6 +64,11 @@ func burn(how: float):
 	visible = how>.01
 	set_instance_shader_parameter("burn",how)
 
+# How far a torch in the hand has burned down, 0 not at all to 1 (carried.gd): lower and
+# redder, with more smoke. Of nothing but smoke, a thread.
+func sink(how: float):
+	set_instance_shader_parameter("low",how)
+
 # Logs leaning together over a bed of coals, charred where they meet.
 static var _stacks := {}
 static func stack(wide: float) -> ArrayMesh:
