@@ -1027,7 +1027,7 @@ No numbers and no marks on the map. [The chart in the ledger](#the-chart-in-the-
 | --- | --- |
 | Everybody | What you hold: sword, torch, ember, bow. *Being built by another session* |
 | Healers | Mend yourself, as today |
-| Scholars | The light. The veil, if it's built. Sitting still |
+| Scholars | The light. The veil. Sitting still |
 | Anchor, Beacon, at the last door | One art each, to be tried |
 | Mauler, Fencer, Strider, Ranger, Viper, Warden, Paladin, Lifecaller, Wayfarer, Conduit | None |
 | Travellers | None |
@@ -1215,8 +1215,11 @@ The deep pool and sitting still stand at the Moon's corner and pull hard, more t
 | **Lending the light** | To one friend, far on to everybody near. It leaves them warm. Only after Pip's tenth | .15 .15 .70 | the same |
 | **Finding the fallen** | Your own thread points to their body, faint at first | 0 .50 .50 | **healers as well.** Nobody will want it more |
 | **Weather, moon, tides, stars** | A deep path. Perhaps, far on, a hole in the rain | .05 .05 .90 | scholars |
+| **Moonveil** | Creatures notice you only from closer by, strong ones care less. It ends when you strike or are bitten, and there's no light under it. Much later one or two friends, never a whole group | .05 .05 .90 | scholars, and whoever stays in the middle |
 
-  *Still open with the creator: a veil that hides you from creatures, hidden luck, and seeing from afar.* All of it in `docs/longreach.md` on `claude/lore-refuge`.
+  **Why the veil stands so far out:** its price is Spirit and the cold, and neither hurts a Fighter. Nearer the middle every Mauler would carry it, to walk past whatever they don't want to meet. Here a lesson takes 1.13 ranks from a pure Fighter or healer and .93 from somebody halfway between them, and nothing from a Traveller. *Whoever is veiled when a creature falls learns nothing from it: decided with the rest, 28 December.*
+
+  *Still open with the creator: hidden luck, and seeing from afar.* All of it in `docs/longreach.md` on `claude/lore-refuge`.
 - **Canoes,** "it requires 25 ranks (?) in order to use one". **That lesson stands in the middle of the chart,** a Traveller's skill like finding ways and wading, since anybody may want to cross a lake. *Decided by the creator, 27 December.* So it pulls on nothing, and nothing takes it away. In one skill 25 lessons cost what a Fighter of 200 ranks gathers in about an hour of play in good company.
 
 ## The book

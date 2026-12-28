@@ -274,7 +274,7 @@ PLACES = {
     'Wellspring': ('Oda', (0, .5, .5)), 'Warmth kept': ('Oda', (0, .5, .5)),
     'Moonlight': ('Pip', (.28, .28, .44)), 'Tidewalking': ('Seren', MIDDLE), 'the deep pool': ('Seren', (0, .1, .9)),
     # Decided as skills on 28 December, the places are proposed (docs/longreach.md on claude/lore-refuge).
-    'Looking twice': ('Seren', (.15, .15, .7)), 'Lent light': ('the Refuge', (.15, .15, .7)), 'The thread': ('the Refuge', (0, .5, .5)), 'Weather': ('the Refuge', (.05, .05, .9)), 'sitting still': ('the Refuge', (0, 0, 1)),
+    'Looking twice': ('Seren', (.15, .15, .7)), 'Lent light': ('the Refuge', (.15, .15, .7)), 'The thread': ('the Refuge', (0, .5, .5)), 'Weather': ('the Refuge', (.05, .05, .9)), 'Moonveil': ('the Refuge', (.05, .05, .9)), 'sitting still': ('the Refuge', (0, 0, 1)),
 }
 
 SLACK = .25
