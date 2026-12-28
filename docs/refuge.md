@@ -44,7 +44,7 @@
 ## The first visit
 
 1. **By day you'd walk past it.** Spruce, still water, a smell of smoke. A turf roof at shoulder height looks like a bank until you see the door in it.
-2. **The door is one you know.** Low, whole logs with moss between, a canoe under the eaves. There's a house like that on a hill far to the south. Here there's a board over the door, where that one has two nail holes.
+2. **The door is one you know.** Low, whole logs with moss between, a canoe under the eaves. There's a house like that on a hill far to the south. Here a board over the door says "Sinners", where that one has two nail holes.
 3. **Nobody is up.** Somebody says through the wood: "It's noon. Have some decency."
 4. **At dusk the shutters open,** and nobody lights anything. One pool after the other begins to shine between the trees, on both shores. From the water you can count them.
 5. **One of the lights gets up and walks towards you.** That's Neap.
@@ -157,6 +157,8 @@ Press the light's key while steering towards a friend, as in mending, and it goe
 
 **What it's for.** Putting a light down where the company will fight, and sitting still a few steps off in the dark to fill up again. In the Blackspruce it neither calls anything nor keeps it off, just like your own.
 
+**In the deep forest** the scholars' light has a second use, decided for later: when a Veil confuses people's eyes, it shows what is really there. So a light left with the company would let them see true while the scholar sits. *Proposed. Whether a lent light should do that too is open.*
+
 ### 3. The thread
 
 **Built already:** whoever falls may get up as a wisp, and only they see the thread to their body. The creator, on whose wisp it is: a scholar may learn to tell, later. Stand beside one, and the thread shows, for you alone. You still have to lead the others.
@@ -226,10 +228,10 @@ Set it, come back the next day, and there's something small in it. It never teac
 | Piece | Size | Why |
 | --- | --- | --- |
 | **The land** | **the largest** | None of it exists. 31 squares of 192 metres for the south shore by the outlet, 81 for all of Longreach's shores, 166 with those of Mudpool and Crosswind. The world has 951. Paths, trees, dens and cabins come on top |
-| **The canoe** | **large** | Moving on water by the server's rules, with drift, a passenger, carrying it, being seen by others, and falling out |
+| **The canoe** | **large** | The model is there, at Pip's. Not the rest: moving on water by the server's rules, with drift, a passenger, carrying it, being seen by others, and falling out |
 | **Currents in the narrows** | small | the solver exists. It stops at Talon Bend |
 | **Traps** | small | after the fish |
-| **The people and pools** | middling | mostly words, and the pool is built |
+| **The people and pools** | middling | mostly words. The pool is built, and so are the houses: Pip's cabin was made to be used again here, in any size |
 
 **Two limits of the drawing board.**
 - The world's canvas ends just north of Longreach. About 4 of its 10 kilometres of shore lie outside it. So the far ends of its arms can't be walked unless the canvas grows.
