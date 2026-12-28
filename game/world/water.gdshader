@@ -117,7 +117,7 @@ void fragment() {
 	calm *= mix(1., .45, river);
 	vec3 to = reflect(from, leaning(slope * calm));
 	float sky = mirror(leaning(slope * .8), from, max(river, smoothstep(.0, .3, open))) * mix(.35, 1., smoothstep(.0, 1.6, still));
-	vec3 light = mirrored_sky_and_moon(to, reflect(from, leaning(slope * calm * mix(2.1, 1.35, river))), 1.) * sky + glitter(slope, from) + sea_road(slope, from, span);
+	vec3 light = mirrored_sky_and_moon(to, reflect(from, leaning(slope * calm * mix(2.1, .8, river))), 1.) * sky + glitter(slope, from) + sea_road(slope, from, span);
 	for (int i = 0; i < 4; i++) {
 		if (lamps[i].w < .01) continue;
 		vec3 at = lamps[i].xyz - world;
