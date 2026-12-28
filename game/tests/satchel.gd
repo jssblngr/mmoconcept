@@ -352,6 +352,18 @@ func windows():
 		var talk := Rect2(scene.talk.position,Vector2(scene.talk.WIDE,scene.talk.MOST))
 		check(Rect2(Vector2.ZERO,view).encloses(window) and Rect2(Vector2.ZERO,view).encloses(dock) and Rect2(Vector2.ZERO,view).encloses(talk),"inside the screen at %s" % size)
 		check(not window.intersects(dock) and not talk.intersects(dock) and talk.position.x>view.x*.5+100,"apart from each other and clear of the middle at %s" % size)
+	# Whatever the cursor rests on says what it is: the weapon and the ember too.
+	b.profession = "Healer"
+	b.stone = true
+	key(scene,KEY_I)
+	for i in 3:
+		await process_frame
+	var over := []
+	for rect in panel.slots:
+		over.append(panel.slots[rect][0])
+		check(panel._get_tooltip(rect.get_center())!="" or over[-1]=="","%s says what it is" % over[-1])
+	check("sword" in over and "stone" in over,"weapon and ember among them (%s)" % [over])
+	panel.toggle()
 	# Everything in any bag there is has a cell to be drawn in.
 	for id in Book.BAGS:
 		b.pack = id

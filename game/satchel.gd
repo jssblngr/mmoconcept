@@ -451,11 +451,19 @@ func ask(id: String,remove: bool):
 	elif book.change(id,remove):
 		changed.emit()
 
+# What a place says of what is in it. The weapon and the ember are no items.
+func said_of(id: String) -> String:
+	if id=="sword":
+		return book.Weapons.of(book.wielded()).title+"\nIt comes out by itself when you strike."
+	if id=="stone":
+		return book.ember_title()+"\n"+("It has to be lit again. Ask Sella." if book.dark else "Hold it to offer care.")
+	var item: Dictionary = Wardrobe.ITEMS.get(id,{})
+	return item.title+"\n"+item.note if item else ""
+
 func _get_tooltip(at: Vector2) -> String:
 	for rect in slots:
 		if rect.has_point(at):
-			var item: Dictionary = Wardrobe.ITEMS[slots[rect][0]]
-			return item.title+"\n"+item.note
+			return said_of(slots[rect][0])
 	for rect in berths:
 		if rect.has_point(at):
 			return Wardrobe.ITEMS[berths[rect]].title+"\n"+Wardrobe.ITEMS[berths[rect]].note
