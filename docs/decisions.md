@@ -1201,3 +1201,4 @@ They are gone from today's files. The Git history still has them.
 - **Keys:** "yes, scholars can have more than two on keys. They can't do much else, and even what they can do is limited". Other classes stay at one or two.
 - **Meditating:** "We should also look at adding a trainer for mediation, that allows them to sit and meditate and regain mana slightly faster. Not much, but marginally."
   - **How much faster, at most:** "I'd go even less than that. Maybe 25% faster as a cap to begin. Just enough to make it worth doing."
+  - **Who teaches it:** "how about a new trainer who's on the island in the lake near Sinners Refuge".
