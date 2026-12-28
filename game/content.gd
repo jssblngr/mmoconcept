@@ -996,18 +996,18 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 const LOANS := {"kindle":["role","more","slower","begins","over","again","paid"]+LENT,"flourish":["role","begins","mended","again","hand"]+LENT}
 const LENT := ["teacher","ask","says","yes","learned","soon","wrong","halfway"]
 static func build_loans(c: Checker,source: Dictionary,residents) -> Dictionary:
-	c.only(source,["about","lasts","owes","half","owes_half","whole_from","from","quest","busy","loans"],"the file")
+	c.only(source,["about","lasts","owes","half","owes_half","whole_from","from","busy","loans"],"the file")
 	var out := {"lasts":c.number(source,"lasts","the file",1,120),"owes":c.number(source,"owes","the file",1,600),
-		"half":c.number(source,"half","the file",0,1),"owes_half":c.number(source,"owes_half","the file",1,600),"whole_from":c.number(source,"whole_from","the file",0,1),"from":c.whole(source,"from","the file",0),"quest":source.get("quest")==true,"busy":c.text(source,"busy","the file"),"loans":{}}
-	if not source.get("quest") is bool:
-		c.say('"quest" should be true or false.')
+		"half":c.number(source,"half","the file",0,1),"owes_half":c.number(source,"owes_half","the file",1,600),"whole_from":c.number(source,"whole_from","the file",0,1),"from":c.whole(source,"from","the file",0),"busy":c.text(source,"busy","the file"),"loans":{}}
 	var known := section(residents,"residents")
 	var loans: Dictionary = c.group(source,"loans","the file")
 	c.only(loans,LOANS.keys(),"loans")
 	for id in LOANS:
 		var one: Dictionary = c.group(loans,id,"loans")
-		c.only(one,LOANS[id],id)
-		out.loans[id] = {}
+		c.only(one,LOANS[id]+["quest"],id)
+		out.loans[id] = {"quest":one.get("quest")==true}
+		if not one.get("quest") is bool:
+			c.say('%s: "quest" should be true or false.' % id)
 		for key in LOANS[id]:
 			out.loans[id][key] = c.number(one,key,id,0,3) if key=="more" else c.number(one,key,id,.05,1) if key=="slower" else c.text(one,key,id)
 		if out.loans[id].role not in ["Fighter","Healer"]:
@@ -1017,7 +1017,7 @@ static func build_loans(c: Checker,source: Dictionary,residents) -> Dictionary:
 	return out
 
 # The lost lights a healer brings home (strays.gd). Spoilers.
-const STRAYS := ["dark","seen","joins","still","behind","ahead","rests","home"]
+const STRAYS := ["dark","seen","joins","still","behind","ahead","rests","home","peace"]
 static func build_strays(c: Checker,source: Dictionary,residents) -> Dictionary:
 	c.only(source,["about","keeper","words","lights"]+STRAYS,"the file")
 	var known := section(residents,"residents")

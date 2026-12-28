@@ -56,6 +56,7 @@ together rocks 26
 together shared 102
 together shun 78
 together snow 33
+together strays 35
 together tibb 24
 together torches 30
 together wisp 29

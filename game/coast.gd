@@ -1649,8 +1649,8 @@ var hurt_friends             # hurt_friends.gd
 func try_loan():
 	if net or voyage or aboard() or fight.player.health<=0 or stage.at_it:
 		return
-	if book.lent or book.trying:
-		fight.log_event("Development · first give back what U or Z lent you")
+	if book.lent or book.trying or errand:
+		fight.log_event("Development · first give back what U, Z or Shift+E lent you")
 		return
 	free_hands()
 	if hurt_friends:
@@ -1686,7 +1686,8 @@ func try_errand():
 	strays.out.clear()
 	fight.led = false
 	if errand.is_empty():
-		errand = {"at":motion.point,"hour":clock.hour,"moon":clock.moon,"next":0}
+		errand = {"at":motion.point,"hour":clock.hour,"moon":clock.moon,"held":weather.held,"next":0}
+		weather.held = "clear"
 		Loan.try_on(book,Loan.FLOURISH)
 		book.visits.erase(Loan.MARK+Loan.FLOURISH)
 		book.strays = Strays.blank()
@@ -1697,6 +1698,7 @@ func try_errand():
 		Loan.give_back(book)
 		clock.hour = errand.hour
 		clock.moon = errand.moon
+		weather.held = errand.held
 		weather.follow(clock)
 		var back: Vector2 = errand.at
 		errand = {}

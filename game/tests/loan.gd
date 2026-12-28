@@ -366,8 +366,9 @@ func teachers():
 	var far := book_of()
 	far.visits.assign([Loan.EARNED+"kindle"])
 	ranked(far,"Fighter",2000)
-	check(not Loan.DATA.quest and offered(far,"spring").is_empty() and talk(far,"spring",[Loan.MARK+"kindle",Loan.MARK+"kindle yes"])==["",""] and not Loan.learned(far,"kindle"),"while there is no quest the question comes up for nobody")
-	Loan.DATA.quest = true
+	check(not Loan.ALL.kindle.quest and offered(far,"spring").is_empty() and talk(far,"spring",[Loan.MARK+"kindle",Loan.MARK+"kindle yes"])==["",""] and not Loan.learned(far,"kindle"),"while there is nothing to earn it by the question comes up for nobody")
+	check(Loan.ALL.flourish.quest,"for healers there is")
+	Loan.ALL.kindle.quest = true
 	for kind in Loan.ALL:
 		var words: Dictionary = Loan.ALL[kind]
 		var id: String = words.teacher
@@ -404,7 +405,10 @@ func teachers():
 	var both: Array = talk(t,"spring",[Loan.MARK+"kindle",Loan.MARK+"kindle yes"])
 	check(both[1]==Loan.ALL.kindle.learned+" "+Loan.ALL.kindle.halfway and Loan.has(t,"kindle"),"a Traveller gets what they can carry")
 	check(talk(t,"tidekeeper",[Loan.MARK+"flourish",Loan.MARK+"flourish yes"])==[Loan.ALL.flourish.halfway,""] and not Loan.learned(t,"flourish"),"and nothing from the Moon, without an ember")
-	Loan.DATA.quest = false
+	t.visits.clear()
+	t.heard.clear()
+	check(talk(t,"tidekeeper",[Loan.MARK+"flourish"])==[Loan.ALL.flourish.halfway] and offered(t,"tidekeeper").is_empty() and not t.strays.asked,"which is said before they are sent for anything")
+	Loan.ALL.kindle.quest = false
 	check(book_of().Training.title("Kindling")=="Open Hand","Ena's first lesson has another name")
 
 func ranked(b,role: String,many: int):

@@ -11,7 +11,6 @@ const OURS := ["ways","asking","coming","leading","hiding","losing","noticed","t
 func run_all():
 	motion.index_map()
 	var parts := OS.get_cmdline_user_args()
-	Loan.opened = true
 	for part in OURS:
 		if parts.is_empty() or part in parts:
 			await call(part)
@@ -68,7 +67,7 @@ func ways():
 
 func asking():
 	var ask := Loan.MARK+Loan.FLOURISH
-	for role in ["Healer","Traveller"]:
+	for role in ["Healer"]:
 		var b := book_of(role)
 		b.visits.clear()
 		ranked(b,"Healer",499)
@@ -89,9 +88,12 @@ func asking():
 	ranked(f,"Fighter",500)
 	talk(f,"tidekeeper",[ask])
 	check(not f.strays.asked,"a Fighter isn't sent for them")
-	Loan.opened = false
+	f = sent()
+	f.profession = "Fighter"
+	check(not Strays.on(f),"nor goes on with them who has become one")
+	Loan.ALL.flourish.quest = false
 	check(not Strays.on(sent()),"and while the switch is off nobody is")
-	Loan.opened = true
+	Loan.ALL.flourish.quest = true
 
 func coming():
 	for light in Strays.LIGHTS:
@@ -265,7 +267,23 @@ func kept_():
 		check(got.done in [[],["fort"]] and got.heard==[],"nor does a spoilt one lose anybody: %s" % [spoilt])
 
 # Animals make way for whoever a light goes with, playing alone and on the server alike.
+# Only along its way: nobody takes one along to look at dangerous country.
 func spared():
+	var it := with_one(Strays.LIGHTS[1])
+	var m = it[1].fight.motion
+	check(it[1].fight.led,"whoever has one with them is let by")
+	var way: Array = Strays.LIGHTS[1].way
+	for off in [Strays.DATA.peace-5,Strays.DATA.peace+5]:
+		var spot := Vector2.INF
+		for i in 720:
+			var p: Vector2 = way[12]+Vector2.from_angle(i*TAU/720)*off
+			if absf(Strays.place(way,Strays.along(way,p)).distance_to(p)-off)<.5 and m.clear_spot(p,0):
+				spot = p
+				break
+		put(it[1],spot)
+		it[2].last = spot
+		on_way(it[0],it[1],.1)
+		check(it[1].fight.led==(off<Strays.DATA.peace) and it[0].out.has("Mara"),"%d m from its way %s" % [off,"as well" if off<Strays.DATA.peace else "not any more, and it stays with them"])
 	for id in ["holt_hound","grey_wolf","rust_bristleback","sow"]:
 		for led in [false,true]:
 			var f = Encounter.new(Motion.new())
@@ -332,7 +350,6 @@ func served():
 	check(w.strays.out.is_empty(),"and it goes when they do")
 
 func played():
-	Loan.opened = false
 	var scene = load("res://coast.tscn").instantiate()
 	root.add_child(scene)
 	scene.set_physics_process(false)

@@ -41,6 +41,7 @@ class Stray:
 	var last := Vector2.ZERO   # where its healer was
 	var spot := Vector2(INF,INF)   # and where they have stood
 	var right := false         # whether they are on the way it wants
+	var near := true           # and near enough to it for the animals to make way
 	var still := 0.0           # for so long
 	var time := 0.0
 	var hidden := false        # whether they have been told why
@@ -77,7 +78,7 @@ static func find(id: String) -> Dictionary:
 
 # Whether they are on it: told, and not done with it.
 static func on(book) -> bool:
-	return book.strays.asked and book.strays.done.size()<LIGHTS.size() and Loan.may_learn(book,Loan.FLOURISH)==Loan.NOT_YET
+	return book.strays.asked and book.strays.done.size()<LIGHTS.size() and Loan.part(book,Loan.FLOURISH)>0 and book.has_ember() and Loan.may_learn(book,Loan.FLOURISH)==Loan.NOT_YET
 
 # ---------------------------------------------------------------- the keeper
 
@@ -157,7 +158,7 @@ func step(dt: float,hour: float,people: Array,said: Array) -> Array:
 			changed.append(who)
 	for one in people:
 		var s = out.get(one[0])
-		one[1].fight.led = s!=null and s.mode==GOES and s.shown
+		one[1].fight.led = s!=null and s.mode==GOES and s.shown and s.near
 	return changed
 
 # Twice a second: who has come near one that waits for them. taken: numbers that other
@@ -215,6 +216,7 @@ func go(who,book,hour: float,dt: float,said: Array) -> bool:
 		out.erase(who)
 		return false
 	s.last = p
+	s.near = place(way,along(way,p)).distance_to(p)<=DATA.peace
 	# Friends who bump into them don't count as walking.
 	if p.distance_to(s.spot)>STIR:
 		s.spot = p
