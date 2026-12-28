@@ -29,6 +29,7 @@ varying vec3 facing;
 #include "res://art/cliff.gdshaderinc"
 #include "res://art/weather.gdshaderinc"
 #include "res://art/roofed.gdshaderinc"
+#include "res://art/deep.gdshaderinc"
 
 // How far the water's surface stands over the ground here.
 varying float over;
@@ -109,6 +110,9 @@ vec4 region(vec2 field, vec2 dx, vec2 dy, float g, inout float pools) {
 	// Grass comes through in the lighter places of a wood.
 	float glade = smoothstep(.50, .72, patchy) * .55;
 	b *= vec4(1. - glade, 1. - glade * .8, 1., 1.);
+	// Deep in the Blackspruce only needles.
+	float gone = deep_in(world.xz).x;
+	b = mix(b, vec4(0., 1., 0., 0.), gone);
 	float share[6];
 	share[0] = max(1. - dot(b, vec4(1.)), 0.) + .06;
 	share[1] = b.x;
@@ -251,6 +255,16 @@ void fragment() {
 	}
 	color /= total;
 	color *= mix(patch_tint(world.xz), vec3(.96), water);
+	vec2 deep = deep_in(world.xz);
+	if (deep.x > 0.) {
+		// Old needles, no moss in the light, and rock that has been wet for years.
+		float bright = dot(color, vec3(.35, .50, .15));
+		vec3 dull = mix(vec3(bright) * vec3(1.16, .92, .74), vec3(bright) * vec3(.94, .97, .99), clamp(share[5] + deep.y, 0., 1.));
+		color = mix(color, dull * mix(.80, .62, share[5]), deep.x * .85);
+		// Past the last living tree it is white in every season: rime, and threads.
+		float rime = textureGrad(grain, field * .037 + .3, dx * .037, dy * .037).r * .6 + textureGrad(grain, field * .41, dx * .41, dy * .41).r * .5;
+		color = mix(color, vec3(.60, .64, .65), smoothstep(.56, .84, rime + deep.y * .10 - share[1] * .12) * deep.y * .55);
+	}
 	float rough = 1.;
 	float shine = .2;
 	// Turf goes to straw by winter. What grows in the woods keeps its colour.

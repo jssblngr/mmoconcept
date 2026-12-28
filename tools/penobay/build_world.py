@@ -26,12 +26,15 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 if __package__:
-    from . import frontier, places, prowl, wilds
+    from . import deep, deep_places, frontier, places, prowl, stones, wilds
     from .landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 else:
+    import deep
+    import deep_places
     import frontier
     import places
     import prowl
+    import stones
     import wilds
     from landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 
@@ -149,6 +152,7 @@ ALL_ROADS = [
     (ROAD_RIM, 3.0),
     (ROAD_TIMBER, 3.6),
     *[(line, r) for line,(_,r) in zip(FOOTPATHS,frontier.TRAILS)],
+    *deep.roads(),
 ]
 
 # Width and depth of each stand in the first corner. Deciduous shelter belts
@@ -838,6 +842,7 @@ def populate_world(builders, land):
         broad = {"mossy_rock_b":1.0,"mossy_rock_e":.62,"pitted_boulder":.78}[kind]
         prop("res://props/rocks/%s.tscn" % kind, x, n, i*67%360, round(r/broad,2), y=-.45-.16*r)
     places.place(prop, marker, land, land.water)
+    deep_places.place(prop, marker, land)
     write_roads()
     crags(prop, land)
     old = {k:b for k,b in builders.items() if k in frontier.old_tiles()}
@@ -846,6 +851,7 @@ def populate_world(builders, land):
     wilds.settle(builders, land, ALL_ROADS)
     wilds.grow(builders, land, ALL_ROADS)
     prowl.place(builders)
+    stones.place(builders)
 
 
 def write_roads():
@@ -1163,6 +1169,8 @@ def main():
     # clear of trees. These know where the roads go.
     import signs
     signs.write(signs.plan())
+
+    stones.pines()
 
     overview(land, keys).save(ROOT / "docs" / "art" / "penobay-overview.png", optimize=True)
     print("Done! Next run: godot --headless --path game -s world/rebake.gd", flush=True)

@@ -1,7 +1,11 @@
 """Where the stones lie in the Blackspruce, and the bare pines round them.
 
     python3 tools/penobay/stones.py          say where they would go
-    python3 tools/penobay/stones.py patch    write the dens into the tiles, and the pines
+    python3 tools/penobay/stones.py roll     take the deep forest's from deep.py, into stones.json
+    python3 tools/penobay/stones.py patch    write the dens into the tiles as they stand, and the pines
+
+Those by the fort were chosen once (0.89) and stay where they are. Those of the deep
+Blackspruce (deep.py) are called DeepStones. A full build places both (place).
 
 What comes down a trunk head first has to be seen doing it, and the play camera
 looks down through the trees: among spruces it shows next to nothing. So their
@@ -24,18 +28,19 @@ from pathlib import Path
 GAME = Path(__file__).resolve().parents[2]/"game"
 TILE = 192
 MARKER = "res://world/markers/den.tscn"
-WEST, EAST, SOUTH, NORTH = 5560, 6100, 3300, 4700
+WEST, EAST, SOUTH, NORTH = 5560, 6100, 3300, 4700      # where choose() looks
 APART = 105          # metres from one lot of stones to the next
 QUIET = 125          # from the supply road, and from people
 GATE = (5520, 4175, 190)     # the fort, and how far round it
 WIDE = {"pine_tall_a":.27, "pine_tall_b":.27}     # half a trunk at breast height, for one of size 1
 LOOKOUT = (5675, 4004, 60)   # where the view opens to the horizon, and nobody looks at the ground
 COUNT = 9
+ROWS = Path(__file__).with_name("stones.json")     # [name, x, n, how many stones]
 
 
 def tiles():
-    for gx in range(WEST//TILE-1, EAST//TILE+2):
-        for gy in range(SOUTH//TILE-1, NORTH//TILE+2):
+    for gx in range(WEST//TILE-1, 38):
+        for gy in range(SOUTH//TILE-1, NORTH//TILE+3):
             path = GAME/f"world/tiles/{gx}_{gy}.tscn"
             if path.exists():
                 yield gx, gy, path
@@ -109,30 +114,68 @@ def choose():
     return out, trees
 
 
+def rows():
+    return json.loads(ROWS.read_text())
+
+
+def place(builders):
+    """For build_world.py, once everything else stands."""
+    for name, x, n, many in rows():
+        b = builders.get((int(x//TILE), int(n//TILE)))
+        if b:
+            b.add_marker("den", x, n, name, extras={"creature":"grafted", "count":many})
+
+
+def pines():
+    """Every bare pine near stones: what they climb down (shun.gd)."""
+    trees = [t for t in growing() if t[0][6:] in WIDE]
+    dens = rows()
+    near = [t for t in trees if any(math.dist(t[1:3], d[1:3]) < 85 for d in dens)]
+    out = sorted([round(t[1], 2), round(t[2], 2), round(WIDE[t[0][6:]]*t[3], 3)] for t in near)
+    (GAME/"world/pines.json").write_text("[\n"+",\n".join(json.dumps(r) for r in out)+"\n]\n")
+    print(len(out), "pines")
+
+
+def patch():
+    for gx, gy, path in tiles():
+        text = path.read_text()
+        text = re.sub(r'\n\[node name="(?:Deep)?Stones\d+_\d+[a-z]" [^\n]*parent="Markers"[^\n]*\n(?:[^\[\n][^\n]*\n)+', "", text).rstrip("\n")+"\n"
+        mine = [r for r in rows() if int(r[1]//TILE) == gx and int(r[2]//TILE) == gy]
+        if mine:
+            ref = re.search(r'\[ext_resource type="PackedScene"[^\]]*path="'+re.escape(MARKER)+r'" id="([^"]+)"\]', text)
+            if ref:
+                den = ref[1]
+            else:
+                last = [m for m in re.finditer(r'\[ext_resource [^\n]*\]\n', text)][-1]
+                den = "stones_den"
+                text = text[:last.end()]+f'[ext_resource type="PackedScene" path="{MARKER}" id="{den}"]\n'+text[last.end():]
+            if '[node name="Markers"' not in text:
+                text += '\n[node name="Markers" type="Node3D" parent="."]\n'
+            for name, x, n, many in mine:
+                text += (f'\n[node name="{name}" type="Node3D" parent="Markers" instance=ExtResource("{den}")]\n'
+                         f"transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x-gx*TILE:.2f}, 0, {gy*TILE-n:.2f})\n"
+                         f'creature = "grafted"\ncount = {many}\n')
+        if text != path.read_text():
+            path.write_text(text)
+
+
 if __name__ == "__main__":
-    dens, trees = choose()
-    for score, x, y, pines, shut in dens:
-        print(f"{x:.1f}, {y:.1f}   {pines} pines by it, {shut} trees in the way")
-    print(len(dens), "lots of stones")
-    if sys.argv[1:] == ["patch"]:
-        near = [t for t in trees if t[0][6:] in WIDE and any(math.dist(t[1:3], d[1:3]) < 85 for d in dens)]
-        rows = sorted([round(t[1], 2), round(t[2], 2), round(WIDE[t[0][6:]]*t[3], 3)] for t in near)
-        (GAME/"world/pines.json").write_text("[\n"+",\n".join(json.dumps(r) for r in rows)+"\n]\n")
-        for gx, gy, path in tiles():
-            text = path.read_text()
-            text = re.sub(r'\[node name="Stones\d+_\d+[a-z]".*?(?=\n\[node|\Z)', "", text, flags=re.S)
-            text = re.sub(r"\n{3,}", "\n\n", text).rstrip("\n")+"\n"
-            mine = [d for d in dens if int(d[1]//TILE) == gx and int(d[2]//TILE) == gy]
-            if mine:
-                ref = re.search(r'\[ext_resource type="PackedScene"[^\]]*path="'+re.escape(MARKER)+r'" id="([^"]+)"\]', text)
-                if not ref:
-                    sys.exit(f"{path.name} has no den marker to follow")
-                if '[node name="Markers"' not in text:
-                    sys.exit(f"{path.name} has no Markers")
-                for i, d in enumerate(mine):
-                    text += (f'\n[node name="Stones{gx}_{gy}{chr(97+i)}" type="Node3D" parent="Markers" instance=ExtResource("{ref[1]}")]\n'
-                             f"transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {d[1]-gx*TILE:.2f}, 0, {gy*TILE-d[2]:.2f})\n"
-                             f'creature = "grafted"\ncount = {COUNT}\n')
-            if text != path.read_text():
-                path.write_text(text)
-        print(len(rows), "pines")
+    what = sys.argv[1:]
+    if what == []:
+        dens, _ = choose()
+        for score, x, y, near_, shut in dens:
+            print(f"{x:.1f}, {y:.1f}   {near_} pines by it, {shut} trees in the way")
+        print(len(dens), "lots of stones")
+    if what == ["roll"]:
+        import deep
+        kept = [r for r in rows() if not r[0].startswith("Deep")]
+        letters = {}
+        for x, y in sorted(deep.glades()):
+            key = int(x//TILE), int(y//TILE)
+            letters[key] = letters.get(key, -1)+1
+            kept.append([f"DeepStones{key[0]}_{key[1]}{chr(97+letters[key])}", x, y, COUNT])
+        ROWS.write_text("[\n"+",\n".join(json.dumps(r) for r in kept)+"\n]\n")
+        print(len(kept), "lots of stones")
+    if what == ["patch"]:
+        patch()
+        pines()

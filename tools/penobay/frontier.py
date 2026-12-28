@@ -15,6 +15,11 @@ from PIL import Image, ImageDraw
 from scipy.interpolate import CubicSpline
 from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
 
+if __package__:
+    from . import deep
+else:
+    import deep
+
 WIDTH, HEIGHT = 7680, 10752
 CELL = 8
 COLS, ROWS = WIDTH//CELL, HEIGHT//CELL
@@ -299,7 +304,7 @@ def walkable():
     x,n = grid()
     inside = raster(BORDER)
     signed = np.where(inside,distance_transform_edt(inside),-distance_transform_edt(~inside))*CELL
-    signed = signed+(fbm(x,n,210,5)-.5)*150
+    signed = deep.signed(signed+(fbm(x,n,210,5)-.5)*150)
     return signed>0,signed
 
 
@@ -437,7 +442,7 @@ def hills(z,distance):
     for a,b,level,r0,r1 in LEVEL:
         t = ease(r0,r1,np.hypot(x-a,n-b))
         out = level+(out-level)*t
-    out = np.maximum(out,.15*fresh)
+    out = np.maximum(deep.hills(out),.15*fresh)
     # Banks and beaches meet the water level.
     shore = ease(12,120,distance)
     return np.where(fresh>0,z*(1-fresh)+out*shore*fresh,z)
@@ -452,7 +457,7 @@ def bare_rock():
     for points,_ in ROADS+TRAILS:
         draw.line([(a/CELL,b/CELL) for a,b in points],fill=1,width=3)
     away = distance_transform_edt(np.asarray(roads)==0)*CELL>60
-    return away & (x>line) & (n>1000+(fbm(x,n,200,92)-.5)*260) & (n<5650+(fbm(x,n,200,93)-.5)*300)
+    return deep.rock(away) & (x>line) & (n>1000+(fbm(x,n,200,92)-.5)*260) & (n<5650+(fbm(x,n,200,93)-.5)*300)
 
 
 def biome_picture():

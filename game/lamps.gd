@@ -121,6 +121,7 @@ var panes := []
 var _glass := {}
 var dark := 0.0
 var shelter := 0.0         # rock overhead, 0 to 1 (coast.gd)
+var closed := 0.0          # needles overhead: a torch shows there by day (deep.gd)
 var gloom := 0.0           # no moon either (clock.gd)
 var housed := 0.0          # how far indoors, 0 to 1 (coast.gd)
 var house: Node3D          # and in which house (world/stream.gd)
@@ -290,7 +291,7 @@ func advance(hour: float,point: Vector3,dt: float):
 	_time += dt
 	_clock += dt
 	var before := dark
-	dark = Clock.dark(hour)
+	dark = maxf(Clock.dark(hour),closed)
 	if dark!=before:
 		# Unlit panes are the black voids of the model itself.
 		pane_look.albedo_color = Color("1a120c").lerp(Color("ffcf86"),dark)

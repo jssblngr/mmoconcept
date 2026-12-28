@@ -19053,6 +19053,58 @@
 		},
 		{
 			"at": [
+				6592.5,
+				3444.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_17a",
+			"tile": [
+				34,
+				17
+			]
+		},
+		{
+			"at": [
+				6646.5,
+				3327.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_17b",
+			"tile": [
+				34,
+				17
+			]
+		},
+		{
+			"at": [
+				6754.5,
+				3408.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_17a",
+			"tile": [
+				35,
+				17
+			]
+		},
+		{
+			"at": [
+				6853.5,
+				3336.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_17b",
+			"tile": [
+				35,
+				17
+			]
+		},
+		{
+			"at": [
 				1140.5,
 				3561.5
 			],
@@ -20647,6 +20699,84 @@
 		},
 		{
 			"at": [
+				6061.5,
+				3597.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones31_18a",
+			"tile": [
+				31,
+				18
+			]
+		},
+		{
+			"at": [
+				6430.5,
+				3462.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones33_18a",
+			"tile": [
+				33,
+				18
+			]
+		},
+		{
+			"at": [
+				6511.5,
+				3561.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones33_18b",
+			"tile": [
+				33,
+				18
+			]
+		},
+		{
+			"at": [
+				6664.5,
+				3543.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_18a",
+			"tile": [
+				34,
+				18
+			]
+		},
+		{
+			"at": [
+				6772.5,
+				3615.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_18a",
+			"tile": [
+				35,
+				18
+			]
+		},
+		{
+			"at": [
+				6862.5,
+				3498.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_18b",
+			"tile": [
+				35,
+				18
+			]
+		},
+		{
+			"at": [
 				12984.0,
 				3516.0
 			],
@@ -22158,20 +22288,6 @@
 		},
 		{
 			"at": [
-				5808.5,
-				3697.5
-			],
-			"count": 4.0,
-			"creature": "grouse",
-			"name": "Spruce30_19c",
-			"tile": [
-				30,
-				19
-			],
-			"variant": "wood_grouse"
-		},
-		{
-			"at": [
 				5800.5,
 				3776.5
 			],
@@ -22186,6 +22302,20 @@
 		},
 		{
 			"at": [
+				5808.5,
+				3697.5
+			],
+			"count": 4.0,
+			"creature": "grouse",
+			"name": "Spruce30_19c",
+			"tile": [
+				30,
+				19
+			],
+			"variant": "wood_grouse"
+		},
+		{
+			"at": [
 				5794.5,
 				3696.5
 			],
@@ -22194,6 +22324,71 @@
 			"name": "Stones30_19a",
 			"tile": [
 				30,
+				19
+			]
+		},
+		{
+			"at": [
+				6160.5,
+				3759.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones32_19a",
+			"tile": [
+				32,
+				19
+			]
+		},
+		{
+			"at": [
+				6322.5,
+				3768.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones32_19b",
+			"tile": [
+				32,
+				19
+			]
+		},
+		{
+			"at": [
+				6466.5,
+				3705.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones33_19a",
+			"tile": [
+				33,
+				19
+			]
+		},
+		{
+			"at": [
+				6736.5,
+				3732.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_19a",
+			"tile": [
+				35,
+				19
+			]
+		},
+		{
+			"at": [
+				6862.5,
+				3714.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_19b",
+			"tile": [
+				35,
 				19
 			]
 		},
@@ -23578,6 +23773,45 @@
 			"name": "Stones29_20b",
 			"tile": [
 				29,
+				20
+			]
+		},
+		{
+			"at": [
+				6043.5,
+				4029.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones31_20a",
+			"tile": [
+				31,
+				20
+			]
+		},
+		{
+			"at": [
+				6565.5,
+				3984.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_20a",
+			"tile": [
+				34,
+				20
+			]
+		},
+		{
+			"at": [
+				6862.5,
+				3975.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_20a",
+			"tile": [
+				35,
 				20
 			]
 		},
@@ -25792,6 +26026,73 @@
 				21
 			],
 			"variant": "wood_grouse"
+		},
+		{
+			"at": [
+				5872.5,
+				4078.5
+			],
+			"count": 1.0,
+			"creature": "lynx",
+			"name": "DeepLynx",
+			"tile": [
+				30,
+				21
+			],
+			"variant": "shade_lynx"
+		},
+		{
+			"at": [
+				5945.5,
+				4205.5
+			],
+			"count": 3.0,
+			"creature": "wolf",
+			"name": "DeepWolves",
+			"tile": [
+				30,
+				21
+			],
+			"variant": "black_wolf"
+		},
+		{
+			"at": [
+				6412.5,
+				4074.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones33_21a",
+			"tile": [
+				33,
+				21
+			]
+		},
+		{
+			"at": [
+				6601.5,
+				4137.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_21a",
+			"tile": [
+				34,
+				21
+			]
+		},
+		{
+			"at": [
+				6718.5,
+				4074.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_21b",
+			"tile": [
+				34,
+				21
+			]
 		},
 		{
 			"at": [
@@ -28161,6 +28462,100 @@
 		},
 		{
 			"at": [
+				5862.5,
+				4322.5
+			],
+			"count": 4.0,
+			"creature": "deer",
+			"name": "DeepDeer",
+			"tile": [
+				30,
+				22
+			],
+			"variant": "stag: 1, doe: 3"
+		},
+		{
+			"at": [
+				5905.5,
+				4262.5
+			],
+			"count": 4.0,
+			"creature": "grouse",
+			"name": "DeepGrouse",
+			"tile": [
+				30,
+				22
+			],
+			"variant": "wood_grouse"
+		},
+		{
+			"at": [
+				5925.5,
+				4395.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "DeepBristles",
+			"tile": [
+				30,
+				22
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				6223.5,
+				4263.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones32_22a",
+			"tile": [
+				32,
+				22
+			]
+		},
+		{
+			"at": [
+				6394.5,
+				4254.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones33_22a",
+			"tile": [
+				33,
+				22
+			]
+		},
+		{
+			"at": [
+				6718.5,
+				4326.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_22a",
+			"tile": [
+				34,
+				22
+			]
+		},
+		{
+			"at": [
+				6862.5,
+				4290.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_22a",
+			"tile": [
+				35,
+				22
+			]
+		},
+		{
+			"at": [
 				1050.0,
 				4476.0
 			],
@@ -29533,20 +29928,6 @@
 		},
 		{
 			"at": [
-				5606.5,
-				4566.5
-			],
-			"count": 3.0,
-			"creature": "bristleback",
-			"name": "Spruce29_23a",
-			"tile": [
-				29,
-				23
-			],
-			"variant": "black_bristleback"
-		},
-		{
-			"at": [
 				5597.5,
 				4480.5
 			],
@@ -29558,6 +29939,84 @@
 				23
 			],
 			"variant": "gulon: 3, hoary_gulon: 1"
+		},
+		{
+			"at": [
+				6061.5,
+				4452.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones31_23a",
+			"tile": [
+				31,
+				23
+			]
+		},
+		{
+			"at": [
+				6376.5,
+				4551.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones33_23a",
+			"tile": [
+				33,
+				23
+			]
+		},
+		{
+			"at": [
+				6484.5,
+				4443.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones33_23b",
+			"tile": [
+				33,
+				23
+			]
+		},
+		{
+			"at": [
+				6646.5,
+				4560.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_23a",
+			"tile": [
+				34,
+				23
+			]
+		},
+		{
+			"at": [
+				6790.5,
+				4569.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_23a",
+			"tile": [
+				35,
+				23
+			]
+		},
+		{
+			"at": [
+				6862.5,
+				4452.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_23b",
+			"tile": [
+				35,
+				23
+			]
 		},
 		{
 			"at": [
@@ -31059,6 +31518,20 @@
 		},
 		{
 			"at": [
+				5624.5,
+				4608.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "Lights29_24",
+			"tile": [
+				29,
+				24
+			],
+			"variant": "far_wisp"
+		},
+		{
+			"at": [
 				5610.5,
 				4757.5
 			],
@@ -31073,17 +31546,68 @@
 		},
 		{
 			"at": [
-				5624.5,
-				4608.5
+				6007.5,
+				4686.5
 			],
-			"count": 3.0,
-			"creature": "wisp",
-			"name": "Lights29_24",
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones31_24a",
 			"tile": [
-				29,
+				31,
 				24
+			]
+		},
+		{
+			"at": [
+				6358.5,
+				4704.5
 			],
-			"variant": "far_wisp"
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones33_24a",
+			"tile": [
+				33,
+				24
+			]
+		},
+		{
+			"at": [
+				6673.5,
+				4686.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_24a",
+			"tile": [
+				34,
+				24
+			]
+		},
+		{
+			"at": [
+				6826.5,
+				4794.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_24a",
+			"tile": [
+				35,
+				24
+			]
+		},
+		{
+			"at": [
+				6862.5,
+				4677.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_24b",
+			"tile": [
+				35,
+				24
+			]
 		},
 		{
 			"at": [
@@ -32823,6 +33347,84 @@
 		},
 		{
 			"at": [
+				6286.5,
+				4884.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones32_25a",
+			"tile": [
+				32,
+				25
+			]
+		},
+		{
+			"at": [
+				6439.5,
+				4839.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones33_25a",
+			"tile": [
+				33,
+				25
+			]
+		},
+		{
+			"at": [
+				6610.5,
+				4956.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_25a",
+			"tile": [
+				34,
+				25
+			]
+		},
+		{
+			"at": [
+				6637.5,
+				4830.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_25b",
+			"tile": [
+				34,
+				25
+			]
+		},
+		{
+			"at": [
+				6727.5,
+				4920.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_25a",
+			"tile": [
+				35,
+				25
+			]
+		},
+		{
+			"at": [
+				6853.5,
+				4920.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones35_25b",
+			"tile": [
+				35,
+				25
+			]
+		},
+		{
+			"at": [
 				909.5,
 				5013.5
 			],
@@ -34402,20 +35004,6 @@
 				26
 			],
 			"variant": "wood_grouse"
-		},
-		{
-			"at": [
-				5704.5,
-				5096.5
-			],
-			"count": 2.0,
-			"creature": "bristleback",
-			"name": "Spruce29_26a",
-			"tile": [
-				29,
-				26
-			],
-			"variant": "black_bristleback"
 		},
 		{
 			"at": [
@@ -51078,11 +51666,11 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "c380fff530a0193e8e12196cd078a65917b3967cc677d6382dc143c530ea50d2",
+	"digest": "f76b0140525f3b0bbe79ea9616944890b7c8aea55fbcd4745fee825bc986ef07",
 	"extent": [
 		384.0,
 		960.0,
-		5952.0,
+		7296.0,
 		6720.0
 	],
 	"fonts": [
@@ -51538,6 +52126,18 @@
 		},
 		{
 			"at": [
+				6800.0,
+				3440.0
+			],
+			"name": "RegDeep12",
+			"region": "blackspruce",
+			"tile": [
+				35,
+				17
+			]
+		},
+		{
+			"at": [
 				4320.0,
 				3560.0
 			],
@@ -51562,6 +52162,42 @@
 		},
 		{
 			"at": [
+				6300.0,
+				3560.0
+			],
+			"name": "RegDeep6",
+			"region": "blackspruce",
+			"tile": [
+				32,
+				18
+			]
+		},
+		{
+			"at": [
+				7010.0,
+				3560.0
+			],
+			"name": "RegDeep15",
+			"region": "blackspruce",
+			"tile": [
+				36,
+				18
+			]
+		},
+		{
+			"at": [
+				7280.0,
+				3500.0
+			],
+			"name": "RegDeep18",
+			"region": "blackspruce",
+			"tile": [
+				37,
+				18
+			]
+		},
+		{
+			"at": [
 				12983.5,
 				3516.5
 			],
@@ -51581,6 +52217,18 @@
 			"region": "long_downs",
 			"tile": [
 				17,
+				19
+			]
+		},
+		{
+			"at": [
+				6560.0,
+				3700.0
+			],
+			"name": "RegDeep8",
+			"region": "blackspruce",
+			"tile": [
+				34,
 				19
 			]
 		},
@@ -51689,6 +52337,30 @@
 			"region": "rostock_mill",
 			"tile": [
 				25,
+				20
+			]
+		},
+		{
+			"at": [
+				6010.0,
+				3850.0
+			],
+			"name": "RegDeep3",
+			"region": "blackspruce",
+			"tile": [
+				31,
+				20
+			]
+		},
+		{
+			"at": [
+				6880.0,
+				3860.0
+			],
+			"name": "RegDeep11",
+			"region": "blackspruce",
+			"tile": [
+				35,
 				20
 			]
 		},
@@ -51809,6 +52481,54 @@
 			"region": "fort_rostock",
 			"tile": [
 				28,
+				21
+			]
+		},
+		{
+			"at": [
+				5700.0,
+				4185.0
+			],
+			"name": "RegDeep1",
+			"region": "blackspruce",
+			"tile": [
+				29,
+				21
+			]
+		},
+		{
+			"at": [
+				6640.0,
+				4160.0
+			],
+			"name": "RegDeep9",
+			"region": "blackspruce",
+			"tile": [
+				34,
+				21
+			]
+		},
+		{
+			"at": [
+				7000.0,
+				4100.0
+			],
+			"name": "RegDeep14",
+			"region": "blackspruce",
+			"tile": [
+				36,
+				21
+			]
+		},
+		{
+			"at": [
+				7240.0,
+				4115.0
+			],
+			"name": "RegDeep16",
+			"region": "blackspruce",
+			"tile": [
+				37,
 				21
 			]
 		},
@@ -51946,6 +52666,30 @@
 		},
 		{
 			"at": [
+				5975.0,
+				4260.0
+			],
+			"name": "RegDeep2",
+			"region": "blackspruce",
+			"tile": [
+				31,
+				22
+			]
+		},
+		{
+			"at": [
+				6290.0,
+				4230.0
+			],
+			"name": "RegDeep5",
+			"region": "blackspruce",
+			"tile": [
+				32,
+				22
+			]
+		},
+		{
+			"at": [
 				1180.0,
 				4580.0
 			],
@@ -51982,6 +52726,18 @@
 		},
 		{
 			"at": [
+				6780.0,
+				4480.0
+			],
+			"name": "RegDeep10",
+			"region": "blackspruce",
+			"tile": [
+				35,
+				23
+			]
+		},
+		{
+			"at": [
 				2900.0,
 				4760.0
 			],
@@ -51989,6 +52745,42 @@
 			"region": "long_downs",
 			"tile": [
 				15,
+				24
+			]
+		},
+		{
+			"at": [
+				6060.0,
+				4650.0
+			],
+			"name": "RegDeep4",
+			"region": "blackspruce",
+			"tile": [
+				31,
+				24
+			]
+		},
+		{
+			"at": [
+				6420.0,
+				4700.0
+			],
+			"name": "RegDeep7",
+			"region": "blackspruce",
+			"tile": [
+				33,
+				24
+			]
+		},
+		{
+			"at": [
+				7240.0,
+				4775.0
+			],
+			"name": "RegDeep17",
+			"region": "blackspruce",
+			"tile": [
+				37,
 				24
 			]
 		},
@@ -52025,6 +52817,18 @@
 			"region": "blackspruce",
 			"tile": [
 				20,
+				25
+			]
+		},
+		{
+			"at": [
+				6950.0,
+				4830.0
+			],
+			"name": "RegDeep13",
+			"region": "blackspruce",
+			"tile": [
+				36,
 				25
 			]
 		},
@@ -54813,6 +55617,18 @@
 			16
 		],
 		[
+			34,
+			16
+		],
+		[
+			35,
+			16
+		],
+		[
+			36,
+			16
+		],
+		[
 			4,
 			17
 		],
@@ -54921,6 +55737,38 @@
 			17
 		],
 		[
+			32,
+			17
+		],
+		[
+			33,
+			17
+		],
+		[
+			34,
+			17
+		],
+		[
+			35,
+			17
+		],
+		[
+			36,
+			17
+		],
+		[
+			37,
+			17
+		],
+		[
+			38,
+			17
+		],
+		[
+			39,
+			17
+		],
+		[
 			4,
 			18
 		],
@@ -55026,6 +55874,42 @@
 		],
 		[
 			30,
+			18
+		],
+		[
+			31,
+			18
+		],
+		[
+			32,
+			18
+		],
+		[
+			33,
+			18
+		],
+		[
+			34,
+			18
+		],
+		[
+			35,
+			18
+		],
+		[
+			36,
+			18
+		],
+		[
+			37,
+			18
+		],
+		[
+			38,
+			18
+		],
+		[
+			39,
 			18
 		],
 		[
@@ -55141,6 +56025,30 @@
 			19
 		],
 		[
+			32,
+			19
+		],
+		[
+			33,
+			19
+		],
+		[
+			34,
+			19
+		],
+		[
+			35,
+			19
+		],
+		[
+			36,
+			19
+		],
+		[
+			37,
+			19
+		],
+		[
 			5,
 			20
 		],
@@ -55246,6 +56154,30 @@
 		],
 		[
 			31,
+			20
+		],
+		[
+			32,
+			20
+		],
+		[
+			33,
+			20
+		],
+		[
+			34,
+			20
+		],
+		[
+			35,
+			20
+		],
+		[
+			36,
+			20
+		],
+		[
+			37,
 			20
 		],
 		[
@@ -55393,6 +56325,34 @@
 			21
 		],
 		[
+			32,
+			21
+		],
+		[
+			33,
+			21
+		],
+		[
+			34,
+			21
+		],
+		[
+			35,
+			21
+		],
+		[
+			36,
+			21
+		],
+		[
+			37,
+			21
+		],
+		[
+			38,
+			21
+		],
+		[
 			64,
 			21
 		],
@@ -55537,6 +56497,30 @@
 			22
 		],
 		[
+			32,
+			22
+		],
+		[
+			33,
+			22
+		],
+		[
+			34,
+			22
+		],
+		[
+			35,
+			22
+		],
+		[
+			36,
+			22
+		],
+		[
+			37,
+			22
+		],
+		[
 			4,
 			23
 		],
@@ -55645,6 +56629,34 @@
 			23
 		],
 		[
+			31,
+			23
+		],
+		[
+			32,
+			23
+		],
+		[
+			33,
+			23
+		],
+		[
+			34,
+			23
+		],
+		[
+			35,
+			23
+		],
+		[
+			36,
+			23
+		],
+		[
+			37,
+			23
+		],
+		[
 			4,
 			24
 		],
@@ -55750,6 +56762,38 @@
 		],
 		[
 			30,
+			24
+		],
+		[
+			31,
+			24
+		],
+		[
+			32,
+			24
+		],
+		[
+			33,
+			24
+		],
+		[
+			34,
+			24
+		],
+		[
+			35,
+			24
+		],
+		[
+			36,
+			24
+		],
+		[
+			37,
+			24
+		],
+		[
+			38,
 			24
 		],
 		[
@@ -55869,6 +56913,34 @@
 			25
 		],
 		[
+			32,
+			25
+		],
+		[
+			33,
+			25
+		],
+		[
+			34,
+			25
+		],
+		[
+			35,
+			25
+		],
+		[
+			36,
+			25
+		],
+		[
+			37,
+			25
+		],
+		[
+			38,
+			25
+		],
+		[
 			3,
 			26
 		],
@@ -55982,6 +57054,26 @@
 		],
 		[
 			31,
+			26
+		],
+		[
+			32,
+			26
+		],
+		[
+			33,
+			26
+		],
+		[
+			34,
+			26
+		],
+		[
+			35,
+			26
+		],
+		[
+			36,
 			26
 		],
 		[

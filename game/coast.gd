@@ -61,6 +61,7 @@ const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Dragged = preload("res://dragged.gd")
+const Deep = preload("res://deep.gd")
 const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
 const Coach = preload("res://coach.gd")
@@ -1802,6 +1803,10 @@ func lie_there():
 func centre_stage() -> Vector3:
 	return drift.focus() if drift and drift.out() and drift.glim else hero.get_global_transform_interpolated().origin
 
+func centre_ground() -> Vector2:
+	var p := centre_stage()
+	return Vector2(p.x,-p.z)
+
 # A word as the last light goes, so a dark night is no surprise.
 const NIGHTFALL := 20.4
 var told_hour := -1.0
@@ -1859,6 +1864,10 @@ func _process(dt: float):
 			light.shelter = 1.0
 		light.shelter = move_toward(light.shelter,roof,dt*1.5)
 		lamps.shelter = light.shelter
+		var under_trees := 0.0 if below else Deep.closed(centre_ground())
+		light.closed = move_toward(light.closed,under_trees,dt*.5)
+		light.pale = move_toward(light.pale,0.0 if below else Deep.pale(centre_ground()),dt*.5)
+		lamps.closed = light.closed*.72
 		light.housed = stream.housed() if stream else 0.0
 		lamps.housed = light.housed
 		lamps.house = stream.house if stream else null

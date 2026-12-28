@@ -120,6 +120,8 @@ def roll():
         if quiet<30 or crowded(p) or any(math.dist(p,calm[i][:2])<calm[i][2] for i in calm_tree.query_ball_point(p,95)):
             continue
         tile = int(x//TILE),int(n//TILE)
+        if wilds.deep.depth(x,n)>0:     # nothing hunts there but what does already
+            continue
         old = tile in wilds.OLD
         share = {name:float(wilds.sample(name,x,n)) for name in ("broad","spruce","marsh","heath","felled")}
         country = max(share,key=share.get)

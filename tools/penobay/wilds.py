@@ -15,8 +15,9 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt, label, map_coordinates
 
 if __package__:
-    from . import frontier
+    from . import deep, frontier
 else:
+    import deep
     import frontier
 
 TILE = 192
@@ -146,6 +147,8 @@ def settle(builders, land, roads):
         # The first corner keeps its own monsters: it gains only gentle ones.
         if near(x,n,(62 if coast else 74) if old else 100 if coast else 112):
             continue
+        if deep.depth(x,n)>0:       # deep_places.py settles those
+            continue
         if any(math.dist((x,n),q[:2])<q[2] for q in quiet) or lane[j,i]<(9 if attempt%3 else 22):
             continue
         if len(props) and np.hypot(props[:,0]-x,props[:,1]-n).min()<5:
@@ -251,6 +254,13 @@ def grow(builders, land, roads):
     draw = ImageDraw.Draw(clear)
     for line,r in roads:
         draw.line(line,fill=1,width=int(2*r+7),joint="curve")
+    for line,r in deep.clear_lines():
+        draw.line(line,fill=1,width=int(2*r),joint="curve")
+    for x,n in deep.glades():
+        draw.ellipse((x-6,n-6,x+6,n+6),fill=1)
+    for x,n,r in deep.CLEARINGS.values():
+        if (x,n)!=deep.LISTENING[:2]:
+            draw.ellipse((x-r*.72,n-r*.72,x+r*.72,n+r*.72),fill=1)
     if __package__:
         from .landscape import CLIFFS, FIELDS
     else:
@@ -318,7 +328,7 @@ def grow(builders, land, roads):
         def trees(x,n,kind,edge,free,f,wet,p,q):
             open_ = (kind==GRASS)&free&(edge>=0)
             wood = np.maximum(f["broad"],f["spruce"])
-            chance = tree_chance(f,wet,near(reach,x,n) if crossing else 1.)
+            chance = deep.growing(x,n,tree_chance(f,wet,near(reach,x,n) if crossing else 1.))
             if crossing:
                 open_ &= apart(x,n,2.6)
                 if not old:
@@ -331,6 +341,9 @@ def grow(builders, land, roads):
                 a = f["broad"][k]; c = f["spruce"][k]
                 table = (HEATH if f["heath"][k]>.4 and wood[k]<.3 else MARSH if f["marsh"][k]>.4 or (wet[k]<20 and wood[k]<.5) else
                          SPRUCE if c>a and c>.12 else BROAD if a>.12 else EDGE if wall[k] else OPEN)
+                far = deep.depth(x[k],n[k])>0
+                if far and not wall[k] or far and c>.12:
+                    table = deep.trees(x[k],n[k])
                 which = pick(table)
                 if wall[k] and q[k]<.2:
                     which = pick(EDGE)
@@ -348,6 +361,9 @@ def grow(builders, land, roads):
             elif old and not crossing:
                 chance = chance*.35
             for k in np.flatnonzero(open_&(p<chance)&apart(x,n,1.9)):
+                if deep.depth(x[k],n[k])>deep.QUIET:
+                    add(pick(deep.BARE if deep.edge_of_belt(x[k],n[k])>0 else deep.UNDER),x[k],n[k],rng.uniform(.8,1.5))
+                    continue
                 name = ("broad","spruce","marsh","heath","felled")[top[k]] if high[k]>.3 else "meadow"
                 add(pick(UNDER[name]),x[k],n[k],rng.uniform(.8,1.5))
             if crossing:
@@ -375,6 +391,7 @@ def grow(builders, land, roads):
             crossing = True
             scatter(6.4,trees)
             scatter(7.2,under)
+        rows += deep.threaded(rows,np.random.default_rng(590000+gy*100+gx))
         if not rows:
             continue
         kinds = sorted({r[0] for r in rows})

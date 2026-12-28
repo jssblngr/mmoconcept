@@ -118,6 +118,7 @@ const Hum = preload("res://audio/hum.gd")
 const Wild = preload("res://wild.gd")
 const Pose = preload("res://pose.gd")
 const Dragged = preload("res://dragged.gd")
+const Deep = preload("res://deep.gd")
 var coast
 var map
 var library := {}
@@ -402,6 +403,11 @@ func weathered(gains: Dictionary) -> Dictionary:
 	gains.bed_rain = pow(rain,.7)*(lerpf(.4,1.0,skies.open) if skies else 1.0)
 	gains.bed_blow = smoothstep(.35,.95,maxf(rain,snow))*(lerpf(.3,1.0,skies.open) if skies else 1.0)
 	gains.bed_country *= 1.0-.5*snow
+	# Deep in the Blackspruce there is nothing to hear but oneself.
+	var hushed := Deep.hush(coast.motion.point)
+	gains.bed_country *= 1.0-hushed
+	gains.bed_blow *= 1.0-.8*hushed
+	gains.bed_rain *= 1.0-.45*hushed
 	return gains
 
 # Thunder, when it gets here: less the farther off it struck, and less again
@@ -830,7 +836,7 @@ func birds(point: Vector2,dt: float):
 	var density: float = (1.0-z.town)*(1.0-.85*z.coast)*(1.0-.5*z.lagoon)*(1.0 if z.forest>0 else .8)
 	# Loud at first light, all but silent after dark (0.43).
 	density *= (1.0-.94*coast.clock.dark(coast.clock.hour))*(1.5 if coast.clock.period(coast.clock.hour)=="dawn" else 1.0)
-	density *= 1.0-under_rock()
+	density *= (1.0-under_rock())*(1.0-Deep.hush(point))
 	# Most fly off for the winter, and the rest sit out the rain (0.59).
 	density *= lerpf(.4,1.0,smoothstep(2.0,11.0,coast.weather.warmth_at(point,20.0)))*(1.0-.9*smoothstep(.05,.4,coast.weather.fall))
 	bird_clock -= dt
