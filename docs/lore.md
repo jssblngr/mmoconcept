@@ -1206,13 +1206,14 @@ On his way back to the pier it's the same, the other way round.
   | **By the hive** | at the mouth, on the North Farms. Somebody went in there once | the lagoon, to Seren herself | 1 km | **Seren:** "That's three." And then she teaches you |
 
   1. *At night.* Put your ember and torch away and stand still, and the light comes to you.
-  2. *It's always clear where to.* Seren has named the place. When the light joins you, a line says it again: "It wants the river by the timber mill." And whenever you stand still, it drifts a few steps ahead, the way you have to go.
+  2. *It's always clear where to.* Seren has named the place. When the light joins you, a line says it again: "It wants the river by the timber mill." And as long as you stand still or walk the right way, it goes a few steps ahead. Take the wrong way and it falls in behind you.
   3. *Healing is allowed.* As long as an ember or a torch is lit the light hides, and when it's dark again it comes back. **It can't be lost, and nothing begins again.** If the night ends first, it waits where it was until the next.
-  4. *It goes into the water and out.*
-  5. *In any order,* over as many nights as you like. Whoever takes them as they stand is walking home the whole time.
+  4. *What bites leaves you alone,* you and not your friends, near the way and as long as you hurt nothing. Nobody says why. *(The building session's idea: by the shrine there are dens all the way to the water. What lives in the Blackspruce doesn't keep to it.)*
+  5. *It goes into the water and out.*
+  6. *In any order,* over as many nights as you like. Whoever takes them as they stand is walking home the whole time.
 - **The two quests don't need each other,** so no healer has to wait for a Fighter.
 - **Nobody says whose light it was.** Those are the knights', and whoever has seen [what's out there](#the-deep-blackspruce) can work it out.
-- **A Traveller** may do both, in any order.
+- **A Traveller** may bring the fire. Seren sends nobody without an ember, and tells them so before they begin.
 - *It needs* the deep Blackspruce on `main` first. *To find out in play:* whether a light that follows is a joy or a nuisance.
 
 **Who teaches it.** Always somebody from the lender's side of the street, once.
