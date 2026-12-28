@@ -202,7 +202,7 @@ What holds a healer back in a bad moment is having one hand. So that's what the 
 
 ### Built, and what it's worth
 
-**On `main` since 28 December as 0.95.0:** Kindle and Flourish, with these numbers. Built by a session of its own. Nobody can learn it yet, because the quest doesn't exist. *How it works, who teaches it and how it was measured is in `technical-architecture.md`, `teachers.md` and `playtesting.md` there, each under "borrowing" or "borrowed".*
+**On `main` since 28 December as 0.95.0:** Kindle and Flourish, with these numbers. Built by a session of its own. *How it works, who teaches it and how it was measured is in `technical-architecture.md`, `teachers.md` and `playtesting.md` there, each under "borrowing" or "borrowed".*
 
 **Measured by that session,** with bots, two Fighters and a healer, 240 hard fights at 500, 1,000 and 2,000 ranks:
 
@@ -218,7 +218,7 @@ What holds a healer back in a bad moment is having one hand. So that's what the 
 - **A smaller gift hardly changes it:** with blows two fifths heavier and not half it's 202. If it ever turns out too strong, the length of the debt is the number to try first.
 - *These are bots.* They press at exactly the right moment and never step back. The fights were chosen so that a company without it loses about half. Nobody has felt it in a fight on a Mac.
 
-**The quests are accepted by the creator and being built as 0.96.0,** 28 December: a Fighter carries the Sun's fire to the dead fire in the deep Blackspruce, and a healer leads three lost lights to the water, about a kilometre each. *The words are the lore session's:* [Knocking next door](lore.md), on `claude/lore`. The scholars' stays open until there's something for them to borrow.
+**Both quests are on `main`,** the healers' since 0.96.0 and the Fighters' since 0.97.0, 28 December. So the loan can be earned from 500 ranks on: a Fighter carries the Sun's fire to the dead fire in the deep Blackspruce, and a healer leads three lost lights to the water. *The words are the lore session's:* [Knocking next door](lore.md), on `claude/lore`. The scholars' waits for something to borrow. *The lore session: it should be something brought back to the Earth, and the story has a place for that.*
 
 **Still to come:** a sound of its own. **Fortify,** once sitting still and the veil are in the game: the same key, the Earth's door, heavy for two minutes.
 
