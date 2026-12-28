@@ -109,6 +109,37 @@ func sit(s: Skeleton3D,x: float,tall: float):
 static func reach(phase: float) -> float:
 	if phase<Glide.IN:
 		return 1.0
+# A long cloak lies in the boat and not through its side. The net it hangs from
+# (drape_cloth.gd) has been worked out by now, and knows nothing of a canoe.
+const HEM := .07             # metres it keeps from the bark
+func tuck(actor,seat: float,length: float):
+	if _part<=0:
+		return
+	var s: Skeleton3D = actor.skeleton
+	var here: Transform3D = actor.global_transform.affine_inverse()*s.global_transform
+	var back := here.affine_inverse()
+	var x := smoothstep(0.0,1.0,_part)
+	for cloth in [actor.cape_cloth,actor.mantle_cloth]+actor.cloak_cloth:
+		if not cloth:
+			continue
+		for i in cloth.count:
+			var p: Vector3 = here*cloth.at[i]
+			# Over the side it may hang out, but only from above.
+			var under := smoothstep(gunwale+.24,gunwale+.06,p.y)*x
+			if under<=0:
+				continue
+			var along := minf(absf(p.z+seat)/(length*.5),1.0)
+			var wide := maxf(half*pow(1.0-pow(along,1.7),.85)-HEM,.03)
+			var to := Vector3(clampf(p.x,-wide,wide),p.y,p.z)
+			# The bottom is round (world/pieces/canoe.gd skin).
+			var up := asin(clampf(to.x/(wide+HEM),-1,1))/(PI*.5)
+			to.y = maxf(to.y,.02+gunwale*pow(absf(up),lerpf(2.5,1.3,along))+.10*smoothstep(.7,1.0,along))
+			if to==p:
+				continue
+			p = back*p.lerp(to,under)
+			cloth.at[i] = p
+			s.set_bone_pose_position(cloth.bones[i],p)
+
 	if phase<Glide.OUT:
 		return 1.0-smoothstep(Glide.IN,Glide.OUT,phase)
 	return smoothstep(Glide.OUT+.04,1.0,phase)

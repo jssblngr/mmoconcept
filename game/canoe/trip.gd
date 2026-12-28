@@ -434,6 +434,8 @@ func hold():
 		hero.position += _from
 
 # Whether they are on the way in or out, and are not to appear at once.
+		if paddler:
+			paddler.tuck(hero,SEAT,Glide.LENGTH)
 func carries() -> bool:
 	return afloat or _from!=Vector3.ZERO
 
