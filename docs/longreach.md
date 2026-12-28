@@ -66,7 +66,7 @@ Always in words. Each step adds a line.
 | 1 | its temper: does it call, hide, cut you off |
 | 2 | whether it's too much for the people beside you |
 | 3 | how hurt it is, and how much it has in it |
-| 4 | what it doesn't like. *Few creatures have a weakness today: fire for some, light for others. Each would have to be made. The creator has asked the class session for a chart of weaknesses. Its proposal is `docs/elements.md` on `claude/lore-classes`. **Not decided: don't build on it yet*** |
+| 4 | what it doesn't like. *Few creatures have a weakness today: fire for some, light for others. Each would have to be made. The creator has asked the class session for a chart of weaknesses. It's `docs/elements.md` on `claude/lore-classes`: the six elements and who beats whom are **decided,** and looking may tell them. Which creature has which is still proposed* |
 | 5 | what it will do next, a breath ahead |
 
 **Is foreseeing its movement hard?** Partly. How it hunts is settled when it's born, so *telling* that is easy. Showing the very next step means drawing it on the ground, and I'd leave that to the end.
@@ -118,11 +118,11 @@ Always in words. Each step adds a line.
 | 60 | a gloam hound | 8 | 6 | 1% more |
 | 20 | a moss bristleback | 7 | 6 | 1% more |
 
-*Which creatures respond:* by the class session's chart of 28 December, those of Water and of Root: blue crab, midnight beetle, gloam hound, black fox, moss bristleback and horned beetle. **Not the mossbacks, and not the Redjaws or their Queen.** The chart is still open with the creator.
+*Which creatures respond:* by the class session's chart of 28 December, those of Water and of Root: blue crab, midnight beetle, gloam hound, black fox, moss bristleback and horned beetle. **Not the mossbacks, and not the Redjaws or their Queen.** *The chart is decided since 28 December ("Keep this chart"). Which creature has which element is still proposed.*
 
 - **Why the limit** *(the class session's)*: the weaker somebody is, the more they miss, and the more one in six would give them. Without it, somebody of 150 ranks would land 25% more on the Queen, and one of 60 ranks 41% more on an elder mossback. With it nobody gets more than 10%. *By today's chart neither of the two responds, so the limit is there for whatever comes later.*
 - **To see it:** a faint blue line along a seam in the shell, only while the light is on it. That's the whole of the telling.
-- **It waits for the chart of elements,** which isn't decided. Without that there's nothing for a creature to respond to.
+- **It rests on the chart of elements,** which is decided. Whether moonlight does this at all isn't.
 
 ### How many keys
 
