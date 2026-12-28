@@ -274,7 +274,7 @@ PLACES = {
     'Wellspring': ('Oda', (0, .5, .5)), 'Warmth kept': ('Oda', (0, .5, .5)),
     'Moonlight': ('Pip', (.28, .28, .44)), 'Tidewalking': ('Seren', MIDDLE), 'the deep pool': ('Seren', (0, .1, .9)),
     # Decided as skills on 28 December, the places are proposed (docs/longreach.md on claude/lore-refuge).
-    'Looking twice': ('Seren', (.15, .15, .7)), 'Lent light': ('the Refuge', (.15, .15, .7)), 'The thread': ('the Refuge', (0, .5, .5)), 'Weather': ('the Refuge', (.05, .05, .9)), 'sitting still': ('Seren', (0, 0, 1)),
+    'Looking twice': ('Seren', (.15, .15, .7)), 'Lent light': ('the Refuge', (.15, .15, .7)), 'The thread': ('the Refuge', (0, .5, .5)), 'Weather': ('the Refuge', (.05, .05, .9)), 'sitting still': ('the Refuge', (0, 0, 1)),
 }
 
 SLACK = .25
@@ -422,13 +422,17 @@ def reach_of(rank): return 8+mellow(*LIGHT, max(0, rank-10))
 
 def spends(rank): return SPENDS-mellow(*SAVES, max(0, rank-10))
 
+def walking(size, cold=600, returns=.2):
+    """Seconds until this pool is full again after a light without sitting: ten minutes cold, then as usual."""
+    return size/returns if size <= cold*returns else cold+(size-cold*returns)/BACK
+
 def show_moon():
     print(f'Moonlight. A torch reaches {TORCH} m for ever, and a night lasts {NIGHT:.0f} minutes. After 10, 20, 40, 100 and 300 lessons it reaches '+', '.join(f'{reach_of(n):.1f}' for n in (10, 20, 40, 100, 300))+' m')
     print('Somebody who studies the Moon: two fifths into the pool, two into the light, one into sitting')
     for total in (50, 150, 300, 1000):
         pool, sit, light = total*.4, total*.2, total*.4
         size = 100+mellow(3.5, 900, pool); lit = size/spends(light); rest = size/(BACK+mellow(*SIT, sit))
-        print(f'  {total:5d} Moon ranks: {reach_of(light):4.1f} m for {lit/60:4.1f} min, then {rest/60:.1f} min of sitting. {lit/(lit+rest):.0%} of a night')
+        print(f'  {total:5d} Moon ranks: {reach_of(light):4.1f} m for {lit/60:4.1f} min, then {rest/60:.1f} min of sitting. {lit/(lit+rest):.0%} of a night. Without sitting {walking(size)/60:.1f} min, {lit/(lit+walking(size)):.0%}')
     print('Anybody else with a pool of 100 and ten lessons, by how much Spirit comes back a second while cold')
     for back in (.8, .4, .2): print(f'  {back:4}: {100/SPENDS/60:.1f} min of light, {100/back/60:.1f} dark, {(100/SPENDS)/(100/SPENDS+100/back):.0%} of a night')
     print(f"Ten lessons cost {paid(10, 1)} experience: "+', '.join(f'{60*paid(10, 1)/pace(at):.0f} min for a fighter of {at}' for at in (50, 100, 300))+f". One takes {pulls('Force', 'Moonlight'):.2f} of a rank of Force and counts {counts('Moonlight')[2]:.2f} towards the Moon")

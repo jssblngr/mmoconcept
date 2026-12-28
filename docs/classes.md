@@ -502,9 +502,9 @@ So it hurts and doesn't cripple, and nobody is sent home for it. A whole evening
 ## The Moon's way
 
 - **The pool** grows as Spirit does today: 134 after ten lessons, 247 after 50, 432 after 150, 648 after 400.
-- **Walking about it hardly returns,** 0.8 a second for ever, and 0.2 while cold. 432 takes nine minutes, or more than half an hour.
+- **Walking about it hardly returns,** 0.8 a second for ever, and 0.2 while cold. 432 takes nine minutes, or 16 just after a light, since the cold ends after ten.
 - **Sitting still.** You stop, sit down and shut your eyes. After three seconds it returns a little faster: a twentieth faster after the first lesson, a quarter faster at the most. 432 takes a little over seven minutes instead of nine. *The creator, 28 December: "slightly faster. Not much, but marginally", and then: "I'd go even less than that. Maybe 25% faster as a cap to begin. Just enough to make it worth doing." It was two to four times here before. The twentieth is proposed.*
-- **What makes it worth doing is the cold.** It doesn't count while you sit. A scholar who has just used the light gets 0.2 a second walking about and four to five times that sitting. *Proposed, and the skill depends on it:* without that rule nobody would sit down for a quarter. It also means that the first lesson brings most of the good, and a few more are enough.
+- **What makes it worth doing is the cold.** It doesn't count while you sit. A scholar who has just used the light gets 0.2 a second walking about and four to five times that sitting. Over the whole pool it's two to four times as fast, because the cold ends after ten minutes anyway. *Proposed, and the skill depends on it:* without that rule nobody would sit down for a quarter. It also means that the first lesson brings most of the good, and a few more are enough.
 - **What it costs.** Your screen goes dark but for what you can hear. You have no guard, so a bite lands as if from behind. It wakes you, and you begin again.
 - **Together beats alone.** Somebody has to stand by a scholar who sits. That's a reason to bring one along, and a reason to be nice to them.
 
@@ -514,7 +514,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 
 - **Ena** teaches Kindling in place of Flow and Spirit, and Endurance as now. Her manner is breathing out, not holding.
 - **Whoever wants a deeper well** gets her old answer about [a spring above the lagoon](../game/data/residents.json). She thinks she's talking about water.
-- **Seren** at Moonpool would teach the pool, and sitting still. More in parts C and F.
+- **Seren** at Moonpool would teach the pool. **Sitting still** has a teacher of its own, far on: [part F](#sitting-still).
 - **Oda** stands between Sun and Moon. Her Wellspring gives a little of both today, and is the one lesson that may. The lessons against the cold would suit her too.
 - **Tovin's** Stewardship gives a little pool as well. I left it in the numbers above. That is why a healer's pool still grows from 100 to 250 over the years. If that feels too large, take it there.
 
@@ -583,7 +583,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 | **Ena** | *Kindling*, [accepted with part B](#b-spirit) |
 | **Oda** | Lessons against the cold |
 | **Pip,** who keeps the moon eggs | Moonlight. [Part F](#f-first-steps-to-the-moon) |
-| **Seren** | The deep pool and sitting still. Part F as well |
+| **Seren** | The deep pool. Part F as well |
 
 **One rule for the pull: a trainer takes only from what has little in common with their own lesson.** It turns out that every class can then train everything it needs and loses nothing. Only somebody who wants the purest of two sides at once pays for it.
 
@@ -679,7 +679,7 @@ What the pool is for belongs to part F. A Moon's way that also mended would be t
 | **Corrie** | the hive's mouth, 1.1 km | **Redjawlore** | the same | Sun 0.93 | 4 | something of theirs | begins to teach |
 | **Brunna** | the Reedsward, 1.2 km | Fury | the Earth's corner | Sun and Moon 1.33 | 4 | Varn's word | as today |
 | **Oda** | the stone ring, 1.3 km | Circle, Wellspring, **against the cold** | Sun, towards the Moon | Earth 1.13 to 1.33 | 5 | a companion | one lesson more |
-| **Seren** | the lagoon's islet, 2.1 km | Tidewalking, **the deep pool, sitting still** | Tidewalking: the middle, since it gives what everybody uses. The others: the Moon's corner | nothing, or Earth and Sun 1.33 | 5 | the way over the water, on a night with a moon | two lessons more |
+| **Seren** | the lagoon's islet, 2.1 km | Tidewalking, **the deep pool** | Tidewalking: the middle, since it gives what everybody uses. The deep pool: the Moon's corner | nothing, or Earth and Sun 1.33 | 5 | the way over the water, on a night with a moon | one lesson more |
 | **Pip** | the lagoon's islet, 2.1 km | **Moonlight** | close to the middle, a little towards the Moon | nothing | 4 | having been in the pool | begins to teach. *The creator's word* |
 | **Mab** | the Halfway fire, 2.3 km | **Keeping watch, Tending** | halfway, Earth and Sun | Moon 1.33 | 8 | nothing | begins to teach |
 | **Moth** *(new)* | Cedarhearth, 3.7 km | **Answer, Flank** | well out to the Earth | Sun 1.13, Moon 0.73 | 5 | coming up behind her unheard | |
@@ -1195,17 +1195,17 @@ With 62% every company would learn it and forget what a torch is. With three ten
 | | Whose lesson | What it does |
 | --- | --- | --- |
 | **The deep pool** | Seren | Up to four times the Spirit, so 11 minutes of light after 150 ranks and 30 after 1,000 |
-| **Sitting still** | Seren | The pool back in 3 to 11 minutes, straight through the cold. Walking about cold it would take four to five times as long. A Fighter who's cold waits eight for 100 points |
+| **Sitting still** | somebody new, on the island in the lake by the Refuge | The pool back in 3 to 11 minutes, straight through the cold. Walking about it takes two to four times as long, 11 to 21 minutes. A Fighter who's cold waits eight for 100 points |
 | **A wider light** | more from Pip | As far as a torch's after about 150 lessons, never past 14 metres. *As built* |
 | **Reading** | nobody | [What's written in it](#what-earns-a-scholar-their-ranks) teaches only somebody who studies the Moon |
 
-Seren's two lessons stand at the Moon's corner and pull hard, more than a rank for each. **That's where the path really parts,** and not at Pip's.
+The deep pool and sitting still stand at the Moon's corner and pull hard, more than a rank for each. **The path really parts at Seren's,** and not at Pip's.
 
 ## The rooms behind the hallway
 
 *The creator, 25 December:* people "deeply devoted to the moon" live in hidden cabins round Longreach and "study in secret", with moon pools all over the place and a leader who glows blue all the time. **Sinners' Refuge.** The story is in [the lore](lore.md), under that name. The land isn't built.
 
-- **The Moon's deepest lessons belong there.** Pip is the door, Seren the hallway, these are the rooms. So no more trainers for the Moon's corner in town, until the creator has said who teaches what there. Seren's two lessons, the deep pool and sitting still, are enough to live on until then. **A session of its own works out the Refuge and the scholars' skills,** on `claude/lore-refuge`, in `docs/longreach.md`.
+- **The Moon's deepest lessons belong there.** Pip is the door, Seren the hallway, these are the rooms. So no more trainers for the Moon's corner in town, until the creator has said who teaches what there. Seren's deep pool is enough to live on until then. **A session of its own works out the Refuge and the scholars' skills,** on `claude/lore-refuge`, in `docs/longreach.md`.
 - **It gives scholars what they lacked:** somewhere to go by day, and people who are awake at night.
 - **What scholars learn beyond the light,** *decided by the creator, 28 December. The rules and the places on the chart are proposed:*
 
@@ -1228,7 +1228,17 @@ The creator wants a book of what you've learned, from which you put things on a 
 [As in part B.](#the-moons-way) From a key and only from a key, so that standing still to look at something never puts you to sleep. You sit, your eyes close, and the screen goes dark but for what you can hear. Any step or bite ends it.
 
 - **Marginally faster,** by the creator's word of 28 December. So it's a rest and not a second healer's way: somebody of 150 ranks sits between 4 and 5 minutes for 11 of light.
-- **From Seren,** because the tide taught her. *Proposed. The creator wants a trainer for it and hasn't said who.* "Sit. No, further out. It'll come up to you. It always has, so far."
+- **From somebody new,** "who's on the island in the lake near Sinners Refuge". *Decided by the creator, 28 December.* So it comes late, by canoe or over the ice. Seren doesn't teach it.
+- **Until then a scholar has no quick rest,** and that's all right. At 150 ranks they still have light for not quite half of the night:
+
+  | Ranks for the Moon | The light lasts | Then, without sitting | Of a night, lit | Then, sitting | Of a night, lit |
+  | ---: | ---: | ---: | ---: | ---: | ---: |
+  | 50 | 6 min | 11 min | 35% | 3 min | 67% |
+  | 150 | 11 | 13 | **45%** | 4½ | **70%** |
+  | 300 | 17 | 15 | 52% | 6½ | 72% |
+  | 1,000 | 30 | 21 | 59% | 11 | 73% |
+
+  *Calculated, as the light and the cold are built: ten minutes at 0.2 a second, then 0.8.*
 - **It's better with company.** Somebody has to watch. That's worth something to them, too: guarding a sitting scholar could count as [helping](economy.md#who-learns-from-a-kill) does today.
 
 ## What earns a scholar their ranks
@@ -1269,7 +1279,7 @@ The creator wants a book of what you've learned, from which you put things on a 
 | Tried | What it gives | What stops it |
 | --- | --- | --- |
 | **Every Fighter takes ten lessons** | Light for a third of a night, both hands free | Nothing, and nothing has to. Torches reach half as far again and never go out |
-| **Ten lessons and Seren's deep pool** | Longer light | She pulls more than a rank of fighting for each lesson. And without sitting still a deeper pool only takes longer to fill |
+| **Ten lessons and Seren's deep pool** | Longer light | She pulls more than a rank of fighting for each lesson. And a deeper pool takes longer to fill |
 | **Stand in the dark beside a company, lit, and do nothing** | Two thirds of each lesson | You do pay for it in Spirit and in sitting. A healer who only mends does the same. *Watch it* |
 | **Two scholars take turns,** one sits while the other shines | Light all night | Nothing. Bravo |
 | **A healer with moonlight** | Both, for one fight | The cold |
@@ -1282,7 +1292,7 @@ The creator wants a book of what you've learned, from which you put things on a 
 | --- | --- | --- |
 | **The rocks, the pool, Pip's lessons** | **Built** | |
 | Moonlight on a key, with Spirit and cold | **Built.** The cold gives back 0.2 a second there, where 0.25 was decided: 29% of a night instead of 33 | |
-| Seren's two lessons | small to middling: a pose, the dark screen, the return | the Spirit rules, and [the pull](#the-pull-exactly) |
+| Seren's deep pool, and sitting still | small to middling: a pose, the dark screen, the return. The second needs the island and a way to it | the Spirit rules, and [the pull](#the-pull-exactly) |
 | Learning by lighting | small | moonlight |
 | Finds | small for the rule, steady work for the marks | moonlight |
 
