@@ -15,6 +15,8 @@ A small cooperative fantasy MMORPG in the making, built in Godot and played with
 
 **0.92 · Torches burn out.** A torch lasts about a night, and its light sinks before it goes. F lights the next one from it. Nib sells them, and after dark somebody in every settlement gives one away.
 
+**0.91 · Born to it, together.** Your people matter in shared worlds now too. Travelers who are there already stay who they are, unless they ask Tarn.
+
 **After 0.90 · Smoother big fights.** Crowds and packs run smoother, on every kind of computer.
 
 **0.90 · Warm and cold.** What is out there by night minds more than whether you carry a light.

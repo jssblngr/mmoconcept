@@ -54,7 +54,10 @@ func run():
 		var way: Array = all[name]
 		var sum := {"dens":0,"bites":0,"fell":0,"wounds":0.0,"quiet":0.0,"seen":0,"minutes":0.0}
 		var falls := []
-		for n in seeds:
+		# A short way with few dens on it: three goes are too few to judge it by. Of twelve
+		# newcomers ten fall there, and of the first three only one did.
+		var goes := maxi(seeds,12) if name=="North wood, wild" else seeds
+		for n in goes:
 			var got := cross(m,way,31+n*17,n%2==1,ranks)
 			for key in sum:
 				if key=="fell":
@@ -65,14 +68,14 @@ func run():
 					sum[key] += got[key]
 			falls.append("%.1f" % (got.fell/60) if got.fell>0 else "-")
 		var minutes: float = sum.minutes
-		print("%-18s %4.1f min  %4.1f set upon per 10 min  %4.1f dangerous dens seen  %5.1f bites  %4.0f Health lost  quiet at most %3.0f s  fell %d of %d at %s" % [name,minutes/seeds,sum.dens/minutes*10,sum.seen/minutes*10,float(sum.bites)/seeds,sum.wounds/seeds,sum.quiet,sum.fell,seeds,falls])
+		print("%-18s %4.1f min  %4.1f set upon per 10 min  %4.1f dangerous dens seen  %5.1f bites  %4.0f Health lost  quiet at most %3.0f s  fell %d of %d at %s" % [name,minutes/goes,sum.dens/minutes*10,sum.seen/minutes*10,float(sum.bites)/goes,sum.wounds/goes,sum.quiet,sum.fell,goes,falls])
 		if measure:
 			continue
 		if name.begins_with("Supply"):
 			check(sum.fell<=seeds/3,"%s: a new traveller mostly gets through (fell %d of %d)" % [name,sum.fell,seeds])
 		else:
 			check(sum.dens/minutes*10>=8,"%s: something comes for them at least every minute or so (%.1f in ten)" % [name,sum.dens/minutes*10])
-			check(sum.fell*3>=seeds*2,"%s: few new travellers get through (fell %d of %d)" % [name,sum.fell,seeds])
+			check(sum.fell*3>=goes*2,"%s: few new travellers get through (fell %d of %d)" % [name,sum.fell,goes])
 	print("Crossing failures ",failures)
 	quit(1 if failures else 0)
 

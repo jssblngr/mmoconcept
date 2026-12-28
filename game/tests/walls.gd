@@ -1,5 +1,5 @@
-# Walking along walls (0.39, part 0). Houses, walls, hedges, fences, piers
-# and straight shores block with rows of circles in the bakes; the game
+# Walking along walls (0.39, part 0). Walls, fences, railings, piers and
+# straight shores block with rows of circles in the bakes; the game
 # joins each straight row into one capsule (world/map.gd, straight runs), so
 # pushing into one at any angle short of head-on slides along it. Before
 # 0.39 a row of circles caught a traveller in the dips between circles
@@ -21,13 +21,43 @@ func check(ok: bool,label: String):
 		failures += 1
 		printerr("FAIL ",label)
 
-func _initialize():
+# The map comes piece by piece since 0.42, each with its own runs (map.gd collide), and
+# until somebody is near there are none. So take in the country about Pebblewick first.
+const REACH := 3
+var around: Array[Vector2i] = []
+var runs: Array[AABB] = []
+var circles: Array[Vector3] = []
+var loose: Array[Vector3] = []
+
+func gather():
 	map = Map.shared()
+	var home: Vector2i = map.key_at(map.start_point())
+	for dy in range(-REACH,REACH+1):
+		for dx in range(-REACH,REACH+1):
+			if map.ensure_chunk(home+Vector2i(dx,dy)):
+				around.append(home+Vector2i(dx,dy))
+	# A shore on an edge goes by what lies beyond, so only when all are here.
+	for key in around:
+		var tile = map.tiles[key]
+		map.collide(tile,map.tiles)
+		runs.append_array(tile.segments)
+		circles.append_array(tile.prop_circles)
+		circles.append_array(tile.shore_circles)
+		loose.append_array(tile.loose)
+
+func walker() -> Motion:
 	var motion := Motion.new()
 	motion.index_map()
+	for key in around:
+		motion.index_chunk(key)
+	return motion
+
+func _initialize():
+	gather()
+	var motion := walker()
 	check_data()
 	var picked := pick(motion)
-	check(picked.size()>=5,"long straight blockers of every kind found (%s)" % str(picked.map(func(e): return "%s %.0f m" % [e.kind,e.length])))
+	check(picked.size()>=3,"long straight blockers of every kind found (%s)" % str(picked.map(func(e): return "%s %.0f m" % [e.kind,e.length])))
 	for entry in picked:
 		check_slide(motion,entry)
 	check_control(picked)
@@ -44,28 +74,30 @@ func ends(s: AABB) -> Array:
 
 func check_data():
 	check("groups" in Map.gameplay({}),"the circle groups are part of the tile check")
-	check(map.segments.size()>1000 and map.loose.size()<map.circles.size()/4,"most circles join straight runs (%d runs, %d loose of %d)" % [map.segments.size(),map.loose.size(),map.circles.size()])
-	var total := 0
-	for g in map.circle_groups:
-		total += g
-	check(total==map.prop_circles,"every prop circle belongs to its prop's group")
+	# Trees and rocks stand alone. The rest is walls and shores.
+	check(runs.size()>1000 and loose.size()<circles.size()/2,"most circles join straight runs (%d runs, %d loose of %d)" % [runs.size(),loose.size(),circles.size()])
+	for key in around:
+		var total := 0
+		for g in map.tiles[key].prop_groups:
+			total += g
+		check(total==map.tiles[key].prop_circles.size(),"every prop circle belongs to its prop's group")
 	# A run covers every circle it replaces.
 	# Every circle that is not loose lies on a run of its own radius, which
-	# therefore covers it.
-	var probe := Motion.new()
-	probe.index_map()
-	var loose := {}
-	for c in map.loose:
-		loose[c] = true
+	# therefore covers it. Each is within 3 cm of the line as a run is made
+	# (map.gd straight), and two runs that are joined into one add a little.
+	var probe := walker()
+	var alone := {}
+	for c in loose:
+		alone[c] = true
 	var off := 0
-	for i in range(0,map.circles.size(),5):
-		var c: Vector3 = map.circles[i]
-		if loose.has(c):
+	for i in range(0,circles.size(),5):
+		var c: Vector3 = circles[i]
+		if alone.has(c):
 			continue
 		var on := false
 		for s in probe.lines.get(probe.cell_at(Vector2(c.x,c.y)),[]):
 			var e := ends(s)
-			if absf(c.z-e[2])<=.011 and Geometry2D.get_closest_point_to_segment(Vector2(c.x,c.y),e[0],e[1]).distance_to(Vector2(c.x,c.y))<.03:
+			if absf(c.z-e[2])<=.011 and Geometry2D.get_closest_point_to_segment(Vector2(c.x,c.y),e[0],e[1]).distance_to(Vector2(c.x,c.y))<.05:
 				on = true
 				break
 		if not on:
@@ -74,9 +106,9 @@ func check_data():
 
 # The longest runs of each kind with open ground on one side for six metres.
 func pick(motion: Motion) -> Array:
-	var kinds := {1.48:"house",0.68:"wall",0.88:"hedge",0.54:"fence",0.64:"shore"}
+	var kinds := {0.99:"shore",0.76:"wall",0.38:"rail"}
 	var best := {}
-	for s in map.segments:
+	for s in runs:
 		var e := ends(s)
 		var r: float = snappedf(e[2],.01)
 		if not kinds.has(r):
@@ -100,8 +132,7 @@ func pick(motion: Motion) -> Array:
 var index: Motion
 func inside_any(p: Vector2) -> float:
 	if not index:
-		index = Motion.new()
-		index.index_map()
+		index = walker()
 	var worst := 0.0
 	for s in index.lines.get(index.cell_at(p),[]):
 		var e := ends(s)
@@ -122,11 +153,14 @@ func check_slide(motion: Motion,e: Dictionary):
 			motion.velocity = heading*motion.max_speed
 			var start: Vector2 = motion.point
 			var deepest := 0.0
+			# What part of the speed they have goes along it. That speed is less where the
+			# ground beyond is higher, as behind a railing.
+			var expected := 0.0
 			for i in 20:
 				motion.step(heading,true,DT)
+				expected += motion.velocity.dot(along)*DT
 				deepest = maxf(deepest,e.r-motion.point.distance_to(Geometry2D.get_closest_point_to_segment(motion.point,e.a,e.b)))
 			var moved: float = (motion.point-start).dot(along)
-			var expected: float = motion.max_speed*sin(deg_to_rad(angle))*20*DT
 			check(moved>=expected*.8,"%s: slides at %d° (%s), %.2f of %.2f m" % [e.kind,angle,"one way" if way>0 else "the other way",moved,expected])
 			check(deepest<.002,"%s: never inside at %d°" % [e.kind,angle])
 	# Head-on stops dead and stays outside.
@@ -140,31 +174,27 @@ func check_slide(motion: Motion,e: Dictionary):
 # angles: this suite would notice the old behaviour coming back.
 func check_control(picked: Array):
 	var old := Motion.new()
-	old.obstacles = map.circles.duplicate()
-	old.circles.clear()
-	for o in old.obstacles:
-		old.index_circle(o)
 	var caught := 0
 	for e in picked:
-		if e.kind!="house":
+		if e.kind!="shore":
 			continue
+		var row := circles.filter(func(c): return Vector2(c.x,c.y).distance_to(e.mid)<6)
 		for offset in [0.0,.31,.47,.62]:
 			var heading: Vector2 = (-e.normal).rotated(deg_to_rad(8)*signf(e.normal.cross(e.dir)))
-			old.point = e.mid+e.dir*offset+e.normal*(e.r+.02)
-			old.velocity = heading*old.max_speed
-			var start: Vector2 = old.point
+			var start: Vector2 = e.mid+e.dir*offset+e.normal*(e.r+.02)
+			var at := start
 			for i in 40:
-				old.step(heading,true,DT)
-			if absf((old.point-start).dot(e.dir))<.15:
+				at = old.resolve_circles(at+heading*old.max_speed*DT,row)
+			if absf((at-start).dot(e.dir))<.15:
 				caught += 1
 	check(caught>0,"control: the old rows of circles catch at 8° (%d of 4)" % caught)
 
-# Along a house side into its outer corner: round the corner without a stop.
+# Along a side into its outer corner: round the corner without a stop.
 func check_corner(motion: Motion):
 	var found := false
-	for s in map.segments:
+	for s in runs:
 		var e := ends(s)
-		if snappedf(e[2],.01)!=1.48 or e[0].distance_to(e[1])<5:
+		if e[0].distance_to(e[1])<5:
 			continue
 		var dir: Vector2 = e[0].direction_to(e[1])
 		for side in [1,-1]:
@@ -181,13 +211,13 @@ func check_corner(motion: Motion):
 			motion.velocity = heading*motion.max_speed
 			for i in 50:
 				motion.step(heading,true,DT)
-			check((motion.point-e[1]).dot(dir)>1.5,"round a house corner without a stop (%.2f m past)" % (motion.point-e[1]).dot(dir))
+			check((motion.point-e[1]).dot(dir)>1.5,"round a corner without a stop (%.2f m past)" % (motion.point-e[1]).dot(dir))
 			check(inside_any(motion.point)<.002,"outside after the corner")
 			found = true
 			break
 		if found:
 			break
-	check(found,"a free house corner to test")
+	check(found,"a free corner to test")
 
 # Where two runs meet at an angle (a wall turning, a wall against a house),
 # pushing into the joint from every direction never gets through or inside.
@@ -195,13 +225,13 @@ func check_junctions(motion: Motion):
 	var tested := 0
 	var crossed := 0
 	var deepest := 0.0
-	for s in map.segments:
+	for s in runs:
 		if tested>=40:
 			break
 		var e := ends(s)
 		if e[2]>1.0 or e[0].distance_to(e[1])<3:
 			continue
-		for t in map.segments:
+		for t in runs:
 			if t==s:
 				continue
 			var f := ends(t)
@@ -254,8 +284,7 @@ func check_creature(motion: Motion):
 # inputs into a wall give the same positions, bit for bit.
 func check_server_and_client():
 	var World = load("res://world.gd")
-	var motion := Motion.new()
-	motion.index_map()
+	var motion := walker()
 	var world = World.new(motion,"user://walls-server/")
 	world.join("Mara",2)
 	var g = world.people.Mara

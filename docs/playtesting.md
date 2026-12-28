@@ -39,6 +39,33 @@ From `game/`, run `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headl
 | 0.59.2 · puddles | "Everythings looks and sounds amazing except for walking through puddles. Those should sound more splashy." Then: "Almost musical. It should just be a splash, 'psh' sound. No 'ker plunk ker plunk' with it." Then, of plain noise: "more like running through crunchy snow. Need to sound a bit more wet." It did measure almost the same as the step in snow. The steps are now cut from recorded splashes, in three versions. The creator chose the light one from clips. Not yet reported on in the game. |
 | 0.63 · smoother roads | On the M1 Air: "performance is overall a lot better. still an occassional loading hiccup, but overall much better." "First time loading takes a long time also." "still definitely a 2 second hiccup when loading into the hive the first time, however loading in from the crack in south farms was pretty quick". The crack was used after the mouth, so the hive was ready by then. The start and the hive are answered in [0.66](#066--gawky-and-the-bar). Not yet seen by the creator. |
 
+## Tests that run by themselves
+
+Since 28 December GitHub runs the tests for every change pushed to `main` or to a `claude/` branch. Nobody has to start them. The repository is public, so its machines cost nothing.
+
+**Where to look.** On the [Actions page](https://github.com/jssblngr/mmoconcept/actions/workflows/tests.yml), or at the small mark beside a commit on GitHub: green is good, red is not, amber is still running. Open a red one and its first page says which test failed and what it said. What each test printed can be downloaded there for a week.
+
+**What is run,** in twelve groups side by side: every suite in `game/tests` that passes or fails, eighteen scripts in `tools` that play the real thing through, most with a server and two players, and the [native part](technical-architecture.md) against the scripts. It takes about ten minutes. When pictures, models or sounds have changed Godot has to import them first, which takes up to seven more.
+
+**What it can't say:** how anything looks, sounds or feels, whether it runs well, and anything about a Mac or Windows. Those still need eyes.
+
+- **A new `game/tests/*.gd` is picked up by itself.** [checks.txt](../tools/checks.txt) says which take long, which need words after `--`, and which are left out and why. A line there for something that is gone is a mistake, and is reported.
+- **On Linux by hand:** `python3 tools/check.py`, or with names, `python3 tools/check.py combat blows`. `--together` for those with two players, `--list` for what there is.
+- **A test with two players that fails is run once more,** because it plays in real time and a slow moment can spoil it. If it passes then, the run is green with a warning that names it. A suite gets one try.
+- **Don't push over a red mark** without knowing why it is red, and don't take a test out to be rid of it.
+
+**What the first run found.** 119 of 124 suites passed and 17 of the 18 scripts. With `character_studio`, found on the way, seven failed. Five of them had been noted here as "fails on `main` too", some of them many times, and left:
+
+| Test | What was wrong | Now |
+| --- | --- | --- |
+| `walls` | It had tested nothing since 0.42: the map loads piece by piece, and its list of walls was empty | Tests the shores, walls and railings about Pebblewick, and today's movement passes. With the runs taken out it fails 74 times |
+| `crossings` | Judged the North wood by three newcomers, of whom one fell. Of twelve, ten fall | Twelve there |
+| `rocks.sh` | Looked for Thorn on the server at the moment Thorn's own game arrived, some six steps early. The gap is the same as in 0.87 | Waits for the last steps |
+| `character_studio` | Knew nothing of hands that hang at ease, or of a tabard and a coat without a hood, all made on 25 December | Allows an empty hand 16 degrees at a run, where the most is 15.4. Before the arms were put right it was 40 |
+| `expedition`, `relief`, `west` | They walk the land as it was before the map was redrawn | **Left out until somebody moves them.** `hive` checks its own dens. For the rest of the land nothing else does |
+
+**Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
+
 ## Automated baseline
 
 From the repository root with Godot 4.7.2 on PATH, run these commands.
@@ -2562,7 +2589,7 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 | Run | What it covers |
 | --- | --- |
 | `tests/born.gd` | Passes or fails, in a quarter of a minute. The seven newcomers. That nobody from before changes, in any body. That learning never makes anything worse. The same hand, ember, lessons and price for all. A blow with nothing behind it. The gangway, alone and on a server with and without births. Saves, spoiled ones and those from before. Tarn's crossing, and what it keeps. The passage in solo play |
-| `sh tools/born.sh` | A real server and two real clients with births turned on: one lands as a Halfling, asks Tarn, sails, and comes back a Knott. The other sees them go and come |
+| `sh tools/born.sh` | A real server and two real clients: Thorn lands as a Halfling, Mara as a Human by the shortcut of Kettlewick.command. She asks Tarn, sails, chooses in her own time and comes back a Knott. Thorn sees her go and come |
 | `tests/peoples.gd -- first zo` | How the seven fare: `first`, `strength`, `company`, `evening`. It prints numbers and passes no judgement |
 
 **Linux, Godot 4.7.2, isolated saves, joined with 0.81.0: 0 failures** in the seven gameplay suites and `life.sh`, born, voyage, halfway, leaning, care, ember, giving, kindling, raising, training, teachers, untraining, first_ranks, moonstone, moonlight, wire, picture, content, chunking, scribe, plots, balance, group, hive, hive_fights (all three parts), archery, weapons, blows, named, chest, satchel, draw, creatures, tempers, danger, elusive, wild, pace, coach, barrow, needs, folk, toll, tibb, wisp, night, weather, bar, atlas, earth, crowd, indoors, hearths, signs, leaks, chat, muse, haul, identity, accounts, sharing and select, and in `born.sh`, `ember.sh`, `moon.sh`, `wisp.sh`, `chest.sh`, `shared.sh`, `online.sh` and `coach.sh`.
@@ -3299,7 +3326,23 @@ A new picture script should wait a few drawn frames before its first picture wit
 - **Where a step went before,** at 100 against 100: 17 ms to pose the other people, 8 to pose the hounds, about 3 to move everybody. Nearly a third of that for people was their name tags, which asked where the mouse was, once for each of them. Now it is asked once.
 - **Joined with 0.89.0,** one more run of 100 against 100 each: 3 pictures a second on `main`, 11 with this, and a step went from 31.9 to 5.0 ms.
 - **The world on the player's screen keeps its pace again.** At 3 pictures a second it had run in slow motion, a little over half as fast as it should.
-- **Not measured on a Mac yet.** There it was 11, 9, 9 and 8 frames a second from Max to Low.
+
+**On the creator's M1 Air,** the same launcher at 1920 × 1080 with Metal, 27 December 2026, at `ecaa2856` (this change on 0.89.0). Before is [26 December](#on-the-mac-before-and-after), at `40a5be5e`. Frames a second:
+
+| | Before | Now |
+| --- | ---: | ---: |
+| Open ground | 108 | 108 |
+| 100 people, 100 hounds: Max · High · Medium · Low | 11 · 9 · 9 · 8 | **27 · 28 · 27 · 27** |
+| A step there | 12.4 to 13.5 ms | **4.5 to 4.7 ms** |
+| 20 people, 20 hounds: Max · High · Medium · Low | 72 · 84 · 84 · 87 | 72 · 83 · 83 · 86 |
+| A step there | 6.2 ms | **2.3 ms** |
+
+- **About three times as fast in the big fight.** 40 to 50 had been the guess, so the guess was too high.
+- **The small fight gained no frames.** It hardly ever had to catch up. Its slowest pictures are a little quicker: 95 in 100 within 17 ms on Max, 21 before.
+- **A picture of the big fight takes about 36 ms now:** some 10 for the steps that fell due meanwhile, 16 to pose and draw everybody, and 10 that these figures don't cover. On open ground 8 are not covered either. Waiting for the graphics chip is likely, but not shown: Metal gives no figure for it here.
+- **The level of detail still makes no difference** in the big fight.
+- **Not quite alike:** this time the Mac ran on its battery, last time on mains. Open ground came out the same.
+- **The private server beside it ran at 46 to 50 of 60 steps** in the big fight, with a hundred bots on the same Mac and without the native part. So everybody moved in slight slow motion. Real players have their server elsewhere.
 
 `tests/poses.gd` is new. Twins go through the same movements, one posed on every step and one once a picture:
 
@@ -3321,6 +3364,20 @@ That is somebody close by, whose cloak hangs up to 9 cm differently as well. Hou
 
 **Joined with 0.90.0, 27 December 2026,** and run again on Linux with 0 failures: the seven core suites, `life.sh`, `shared.sh`, `online.sh`, `tools/shun.sh`, `tools/dragged.sh`, accounts, sharing, `select`, `chat` and `company -- client`, poses, respawn, dragged, shun, grafted_start, content, fauna_art, creatures, blows, tone, wisp, daze, tempers, danger, wild, hive, care, clothes, stall, chunking, training, system, landmarks, facing, delivery, smooth, scribe, steady, wire, archery, lagoon, water, walks, haul, picture, moonlight, night, coach, splash, display, tiles, cabin, ember, voyage and folk. The Moon's blue light on what hunts in the Blackspruce is eased the same way as the flame's, and with a picture for every step it is exactly as in 0.90.0.
 
+## 0.91 · Born to it, together
+
+Version 0.91.0, protocol 82, archive 30 as before. The creator, after trying the peoples alone: "Feels good. Lets merge it". `online` in peoples.json is `true`.
+
+**Linux, Godot 4.7.2, isolated saves, joined with main 22581525: 0 failures** in the seven gameplay suites and `life.sh`, accounts, sharing, select, born, voyage, chunking, wire, picture, scribe, identity, care, ember, giving, kindling, training, teachers, untraining, raising, first_ranks, halfway, leaning, balance, group, hive, hive_fights (all three parts), prey, shun, grafted_seen, dragged, three, daze, fishing, moonlight and some forty more, and in `born.sh`, `shared.sh`, `online.sh`, `ember.sh`, `chest.sh`, `coach.sh`, `moon.sh`, `wisp.sh`, `shun.sh`, `dragged.sh`, `forge.sh`, `fishing.sh`, `snow.sh`, `returning.sh`, `tibb.sh` and `hands.sh`.
+
+- **Nobody from before changes.** Every number training gives, for 1,200 mixtures and for seventeen travellers of the 0.62 game in eight bodies each, is the same to the last digit as with 0.90.0.
+- **A fault found on the way, only in the two windows of Kettlewick.command.** They put a newcomer ashore at once, and did the same to somebody who had asked Tarn for one more crossing: back as a Human, with the one crossing spent. Now whoever sails again may choose. `born.sh` failed on it before and holds now.
+- **Three tests knew only travellers with 100 Health** or an empty log and were put right: `shared.sh`, `moonlight.gd` and `born.sh`, which no longer has to turn births on.
+- **Three embers beside two and a Healer,** all of one people: [the rule holds for all seven](peoples.md#three-embers-or-two-fighters-and-a-healer), and three Knotts come nearest.
+- **Not run:** `melee`, which needs the native part built (it does no sums a birth changes), and `walls`, `relief` and `expedition`, known to fail.
+
+**Needs the Mac.** Two people of different peoples together, and whether Tarn's words are plain enough.
+
 ## 0.92 · Torches burn out
 
 Version 0.92.0, protocol 83, archive 31. [What was decided](decisions.md#28-december--torches-burn-out) · [How it works](technical-architecture.md#092--torches-burn-down)
@@ -3333,7 +3390,7 @@ Version 0.92.0, protocol 83, archive 31. [What was decided](decisions.md#28-dece
 
 **Linux, Godot 4.7.2, isolated saves, 28 December 2026.** 0 failures in the seven core suites (route, combat, traveler, hunt, replay, settlement, respawn), `life.sh`, `online.sh`, `shared.sh`, `tools/shun.sh`, `tools/dragged.sh`, `tools/torches.sh`, accounts, sharing, `select -- client`, torches, night, picture, wire, content, satchel, shared, chunking, weather, moonlight, dragged, shun, chest, bar, clothes, weapons, archery, system, untraining, training, needs, named, kindling, fishing, forge, hands, born, ember, embers, care, coach, crowd, voyage, hearths, indoors, tavern, roofs, halfway, lagoon, wisp, earth, granary, signs, scribe, tone, teachers, toll, tibb, mayors_house, cabin, lighthouse, guise, giving, blows, daze, delivery, atlas, worn, hive, barrow, poses and creatures.
 
-- **`expedition` fails nine checks,** and the same nine without this change.
+- **`expedition` fails nine checks,** and the same nine without this change. It is one of the three that are left out until somebody moves them to today's land.
 - **Expectations changed on purpose.** A new traveller has three torches. Nib's stall has a second thing for sale, so what he buys begins at number 3, four goods to a page.
 - **Not run:** hive_fights, throng, melee and battle, which need the native part or many minutes.
 - **Not tried on a Mac.** The pictures were drawn on Linux, both ways the game can draw. Nobody has heard the crackling yet, and nobody has played a whole night with one torch.

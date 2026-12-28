@@ -15,6 +15,13 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Nib sells them for a glint.** And if you're out of them after dark, somebody in every settlement will give you one. In Pebblewick that's Orris.
 - **Host and players update together.** Travelers keep everything.
 
+## 0.91 · Born to it, together · 28 December 2026
+
+- **In shared worlds your people matter now too.** Whoever comes ashore new is born to them. Ask the seven at breakfast what theirs are good at.
+- **Your travelers are exactly who they were.** If you would like to be born to your people as well, or to another, ask Tarn on the pier. You keep everything. He tells you what it means first, and it can only be done once.
+- **It fades.** The longer you play, the more you are what you have learned. In company nobody is a burden.
+- **Host and players update together.**
+
 ## After 0.90 · Smoother big fights · 26 December 2026
 
 - **Crowds and packs run smoother,** on every kind of computer. The bigger the fight, the more it helps.
@@ -104,7 +111,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **Playing alone, your people matter now.** A Knott isn’t a Halfling any more, and you will feel it on the first day. Ask the seven at breakfast what their people are good at.
 - **It fades.** The longer you play, the more you are what you have learned.
 - **Your travelers are exactly who they were.** If you would like to be born to your people as well, or to another, Tarn on the pier knows how. You keep everything.
-- **Shared worlds have it later,** when it has been tried.
+- **Shared worlds have it since 0.91.**
 - **Host and players update together.** Travelers are kept. Once 0.82 has saved a traveler, older versions can’t open them.
 
 ## After 0.81 · Thrice Owed · 25 December 2026

@@ -140,6 +140,8 @@ func serve():
 	m.changed = true
 	mark("ready")
 	await until(func(): return seen("led"),"on the server",7200)
+	# Their own game is there first. The last steps are still on their way to the server.
+	await until(func(): return w.people.Thorn.fight.motion.point.distance_to(ISLET+SIDE)<1,"and the last steps",60)
 	check(not w.lagoon.open and w.people.Thorn.book.led!=Moonlight.NEVER and w.people.Thorn.fight.motion.point.distance_to(ISLET+SIDE)<1,"Thorn is over, and it is known that somebody led them")
 	await until(func(): return seen("Mara done") and seen("Thorn done"),"both are done",7200)
 
