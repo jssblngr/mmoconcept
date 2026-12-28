@@ -98,15 +98,29 @@ Always in words. Each step adds a line.
 
 ### How many keys
 
-**Two are enough, so the rule can stand.** *The class session's answer. I had asked the creator for more, and take that back.*
+**Scholars may have more than two.** *Decided, 28 December:* "They can't do much else, and even what they can do is limited." Everybody else stays at one or two.
 
-| | How |
-| --- | --- |
-| The light | a key. Held while you steer towards somebody, it's lent |
-| Moonveil | a key |
-| Sitting still | stand long enough with empty hands. *Never while you're looking at a creature, or you'd fall asleep in front of it* |
-| Looking, finding the fallen, weather | nothing to press |
-| A hole in the rain | so rare that the Abilities page will do |
+- **A key each:** the light (held towards somebody, it's lent), Moonveil, meditating, and one day a hole in the rain.
+- **Nothing to press:** looking, finding the fallen, knowing the weather.
+- *Meditating gets a key* so that standing still to look at a creature never puts you to sleep in front of it.
+
+### Meditating
+
+**Decided, 28 December:** a trainer for it. You sit, and Spirit comes back "slightly faster. Not much, but marginally."
+
+**That's less than the class page has,** where sitting is two to four times as fast. The creator's word goes first. *Calculated, for a scholar sitting through the cold:*
+
+| Ranks for the Moon | The light lasts | To fill up, class page | **a quarter faster than usual** | half again | twice |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 50 | 5½ min | 1.1 | **2¾** | 2.3 | 1.7 |
+| 150 | 9 | 1.4 | **4½** | 3.8 | 2.8 |
+| 1,000 | 21½ | 2.9 | **10.8** | 9.0 | 6.8 |
+
+*"Usual" is 0.8 a second, what anybody gets who isn't cold.*
+
+- **A quarter faster is enough to begin with,** as long as the cold doesn't count while you sit. Walking about cold, 150 ranks' worth takes 22 minutes. So sitting is still worth it, and a night is lit for two thirds of the time instead of six sevenths.
+- *Proposed:* begin at a quarter and let training bring it towards twice.
+- **Who teaches it:** somebody new, since Seren has enough to teach. *Where is open.* I'd have them near the lagoon, because it's needed long before anybody finds the Refuge.
 
 ### Places on the chart
 

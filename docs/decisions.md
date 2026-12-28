@@ -1198,3 +1198,5 @@ They are gone from today's files. The Git history still has them.
   - "Some kind of remote viewing, maybe?"
 - **The rest of the draft:** "Everything else in the spec looks great. An incredible starting point. Let's start making some of that happen."
 - **What to build first:** "I'd love to play with a canoe to start, even on one of the existing lakes :)" [The brief](longreach.md#the-first-canoe)
+- **Keys:** "yes, scholars can have more than two on keys. They can't do much else, and even what they can do is limited". Other classes stay at one or two.
+- **Meditating:** "We should also look at adding a trainer for mediation, that allows them to sit and meditate and regain mana slightly faster. Not much, but marginally."
