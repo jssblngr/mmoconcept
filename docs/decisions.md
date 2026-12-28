@@ -1200,4 +1200,4 @@ They are gone from today's files. The Git history still has them.
 - **What to build first:** "I'd love to play with a canoe to start, even on one of the existing lakes :)" [The brief](longreach.md#the-first-canoe)
 - **Keys:** "yes, scholars can have more than two on keys. They can't do much else, and even what they can do is limited". Other classes stay at one or two.
 - **Meditating:** "We should also look at adding a trainer for mediation, that allows them to sit and meditate and regain mana slightly faster. Not much, but marginally."
-  - **How much faster, at most:** "I'd go even less than that. Maybe 25% faster as a cap to being. Just enough to make it worth doing." *Read as "to begin with".*
+  - **How much faster, at most:** "I'd go even less than that. Maybe 25% faster as a cap to begin. Just enough to make it worth doing."
