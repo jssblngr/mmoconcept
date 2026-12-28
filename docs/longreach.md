@@ -66,7 +66,7 @@ Always in words. Each step adds a line.
 | 1 | its temper: does it call, hide, cut you off |
 | 2 | whether it's too much for the people beside you |
 | 3 | how hurt it is, and how much it has in it |
-| 4 | what it doesn't like. *Few creatures have a weakness today: fire for some, light for others. Each would have to be made* |
+| 4 | what it doesn't like. *Few creatures have a weakness today: fire for some, light for others. Each would have to be made. The creator has asked the class session for a chart of weaknesses. Its proposal is `docs/elements.md` on `claude/lore-classes`. **Not decided: don't build on it yet*** |
 | 5 | what it will do next, a breath ahead |
 
 **Is foreseeing its movement hard?** Partly. How it hunts is settled when it's born, so *telling* that is easy. Showing the very next step means drawing it on the ground, and I'd leave that to the end.
