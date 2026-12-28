@@ -597,7 +597,7 @@ static func reply(book,id: String,key: String,safe: bool,context:={}) -> Diction
 			result.message = Angling.unready(book,key)
 		elif book.trade(id,key,1,more):
 			result.selected = key
-			result.message = item.title+" is yours. Try it on in your satchel." if item.slot else item.get("sold",Haul.PLAN.fort.sold)
+			result.message = item.get("sold",item.title+" is yours. Try it on in your satchel." if item.slot else Haul.PLAN.fort.sold)
 		elif item.slot=="Mantle" and "pattern" not in book.visits:
 			result.message = "For the carriers only. Bring Vey the secret of Iri’s red wool first."
 		elif key==Torch.ITEM and book.has_enough(key):
