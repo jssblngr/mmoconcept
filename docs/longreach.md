@@ -410,11 +410,17 @@ Each step can be the last for a while, and nothing before it is wasted.
 
 **Then ask the creator:** Is the glide too long or too short? Do you turn as you meant to? Would you go round the lake once more?
 
-**The second step** *(proposed, 28 December)*: the river takes you, from Talon Bend down Saint Jonn's River to Tamarak. Still solo, still no lessons.
-- **The current is there:** 3.8 metres a second in the middle, about 2 along the bank. It's added to the glide, which doesn't change.
-- **You pass under** the log bridge and Chum's bridge. Rocks and piers have to bump and not trap.
-- **Upstream** you find out for yourself that it's nearly hopeless, and that the bank is the only way.
-- **It answers:** is it fun to be carried, and is being unable to go back funny or maddening?
+**The second step. The creator, 28 December:** "build the river ride, along with the minor fixes". *How is proposed.*
+- **From Talon Bend** down Saint Jonn's River and Aroo's River **to Tamarak.** Solo, no lessons, nobody carries it, nothing is saved.
+- **The glide doesn't change.** *"The canoe glide was perfect."* The current is added to it. On still water everything has to feel just as it did.
+- **The current is there already** (`Ground.water_here`): 3.8 metres a second in the middle, about 2 along the bank. The canoe does 4. So upstream it barely creeps, and the bank is the way. Leave it so.
+- **Today running water turns the canoe back.** That goes for the river. It should still keep it from the sea and from the rapids elsewhere.
+- **You pass under** the log bridge and Chum's bridge. Rocks, piers and banks bump, and never trap: whoever is pressed against something can always get off.
+- **The ride ends above Tamarak's boardwalks,** where there's a bank to step out on. What lies past them asks for another lesson.
+- **To hear and see:** the water gets louder where it runs, and the banks go by.
+- **The four fixes:** one can walk through the canoe on the bank; long cloaks poke through its side; the paddle changes hands in a blur; the torch and the moon make hard bright spots on calm water. *The last may sit in the water everybody sees, so look at a lake and the sea, before and after.*
+- **To try it:** the same line in F9, and one that starts further down, by the log bridge.
+- **Then ask the creator:** is it fun to be carried? Is it too fast to steer? Is not getting back funny or maddening? Is it too long?
 
 ## How it was measured
 

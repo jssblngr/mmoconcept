@@ -1207,3 +1207,4 @@ They are gone from today's files. The Git history still has them.
 - **Scholars don't decide fights:** "We don't want scholar's to be impactful on combat."
   - **Moonlight shows weak spots, a little:** "I could potentially be sold on moonlight slightly increasing accuracy on creatures that respond to it's element. It 'highlights' weak spots." On the amount put to them, "yeah that's a fair amount": one miss in six lands after all, on creatures of Water and Root, and never more than a tenth more hits.
 - **The canoe, played:** "the canoe glide was perfect. You hit that out of the park." The glide stays as it is.
+- **The river ride:** "build the river ride, along with the minor fixes identified in The first canoe session": walking through the canoe on the bank, long cloaks through its side, the paddle that changes hands in a blur, and the hard bright spots of torch and moon on calm water. [The brief](longreach.md#the-first-canoe)
