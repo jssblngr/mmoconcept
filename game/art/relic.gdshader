@@ -22,7 +22,7 @@ void fragment() {
 	float broad = texture(grain, world.xz * .43 + world.y * .31).r;
 	float fine = texture(grain, world.xy * 1.9 + world.z * 1.3).r;
 	vec3 back = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.)).xyz;
-	color *= mix(vec3(1.), mix(vec3(.50, .48, .46), vec3(1.12, 1.16, 1.22), smoothstep(-.35, .8, back.y)), metal);
+	color *= mix(vec3(1.), mix(vec3(.72, .70, .68), vec3(1.42, 1.47, 1.54), smoothstep(-.35, .8, back.y)), metal);
 	// Dull, and rusted in the hollows; cloth has gone grey.
 	color = mix(color, vec3(dot(color, vec3(.33))) * vec3(.80, .80, .78), .45);
 	color = mix(color, vec3(.24, .13, .07) * (.7 + fine), smoothstep(.50, .70, broad * .6 + fine * .5) * metal * .75);

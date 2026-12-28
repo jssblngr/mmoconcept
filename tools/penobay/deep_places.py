@@ -107,7 +107,7 @@ def place(prop, marker, land):
         side = 5.4 if k%2 else -5.4
         last = k==17
         # What is scratched on it looks back the way one comes, as far as the camera sees that.
-        p("cairn",x-un*side,n+ux*side,18+dice.uniform(-14,14),1.0+.5*last,pose="over" if last else "candle" if k<15 else "",number=k)
+        p("cairn",x-un*side,n+ux*side,18+dice.uniform(-14,14),1.35+.4*last,pose="over" if last else "candle" if k<15 else "",number=k)
         metres += gap
         k += 1
 
@@ -166,8 +166,8 @@ def place(prop, marker, land):
     x,n = at["listening"]
     faces = [(-9,7),(3,14),(14,5),(8,-8),(-4,-12),(-20,-4),(-15,20),(22,-14),(20,22),(-27,10),(1,28)]
     for k,(e,m) in enumerate(faces):
-        p("swallowed" if k in (4,8) else "sleeper",x+e,n+m,26+dice.uniform(-16,18),dice.uniform(1.0,1.2),number=k)
-    p("village/stool",x-8.0,n+4.6,30,1.2)      # somebody sat down to listen
+        p("swallowed" if k in (4,8) else "sleeper",x+e*.72,n+m*.72,26+dice.uniform(-16,18),dice.uniform(1.0,1.2),number=k)
+    p("village/stool",x-5.2,n+2.9,30,1.2)      # somebody sat down to listen
 
     # ------------------------------------------------ 10. the one who turned round
     x,n = at["west"]
@@ -189,7 +189,7 @@ def place(prop, marker, land):
     x,n = at["camp"]                           # four beds, all laid the same way
     p("hearth",x,n)
     for k,(e,m) in enumerate([(3.4,1.9),(3.9,-.6),(3.1,-3.0),(-.4,3.8)]):
-        p("roll",x+e,n+m,-90+dice.uniform(-4,4),number=k)
+        p("roll",x+e,n+m,-90+dice.uniform(-4,4),1.15,y=.05,number=k)
         p("boots",x+e-1.4,n+m+.3,-90,walk=True,number=k)
     x,n = at["shelf"]                          # side by side on a log, waiting
     p("wood/log_mossy_a",x,n+.3,90,1.35)

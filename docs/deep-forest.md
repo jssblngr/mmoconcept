@@ -1,0 +1,90 @@
+# The deep Blackspruce
+
+**Spoilers. For design only.** No page a player reads says more than that the woods go on.
+
+**Creator direction, 27 December.** "Go ahead and create a version of the deep forest based on our lore and plan. Be creative and include some creepy areas with dead Requisite etc :)"
+
+**A first version, on `claude/lore-deep-forest`.** Built and tested on Linux, never seen on a Mac. The land, the places and every number are proposals until the creator has walked through them.
+
+![The land as it is built](art/deep/map.jpg)
+
+## The land
+
+- **One way in.** A new gate in the east wall of Fort Rostock, a hollow full of stumps, and then the trees. High rock shuts it off from the Rim Road and everything else, so nobody gets there by mistake.
+- **Three lanes.** The middle one is broad and trodden all the way. The outer two are bare earth for about 450 m, and then only a gap between the trees. Smaller ways join them, some lead nowhere, and between them the forest is open in stretches.
+- **How far.** At a run about 8 minutes along the middle lane to its curtain, 10 along the outer two. Whoever knows the way and cuts every corner needs 5 to 7.
+- **What stops you** is always rock or threads, never an invisible wall. The three passes end at a curtain of threads that nobody gets through yet.
+
+## How you feel how far in you are
+
+| Metres from the gate | What changes |
+| --- | --- |
+| 430 to 540 | Birds and wind stop. Butterflies and fireflies too. Grass and flowers end. |
+| 400 to 900 | The light goes. After that noon is dusk, and a torch shows by day. |
+| 600 to 1150 | White threads on the east side of the trunks, on a few and then on most. |
+| from 700 | The armour turns: more and more of it looks east. |
+| about 1300 | The white belt: dead trees, rime in every season, threads from trunk to trunk, mist. |
+
+## The places
+
+| | |
+| --- | --- |
+| ![Eleven for supper](art/deep/supper.jpg) | ![The kneeling company by night](art/deep/kneeling-night.jpg) |
+| ![The digger's row](art/deep/row.jpg) | ![The noon chapel](art/deep/noon.jpg) |
+| ![The white belt](art/deep/belt.jpg) | ![The curtain in Don't, by night](art/deep/curtain-night.jpg) |
+| ![The washing](art/deep/washing.jpg) | ![The listening wood by night](art/deep/listening-night.jpg) |
+
+*From the game, at or near play zoom. Those by day are at noon.*
+
+No blood, no bones, no wounds. The armour is empty. The only faces are asleep under bark.
+
+1. **The last stumps.** Knee high by the gate, higher than a person at the trees.
+2. **Eleven for supper.** A table, eleven bowls, a ladle in the pot, eleven coats on eleven hooks. One bench is pushed back. A saw has grown into a spruce.
+3. **The candle road.** Little heaps of stones along the middle lane, each with a sun scratched on it. First every ten steps, then further and further apart. The last has no candle, only the sun, over and over.
+4. **The lanterns.** Dead ones in the trees, each a little higher than the one before, along a way that leads nowhere. The last hangs from a thread.
+5. **The kneeling company.** Twelve suits round a dead fire. There is room for one more, on your side.
+6. **The noon chapel.** Twelve swords round a flat stone, the only grass and the only yellow flowers.
+7. **The digger's row.** Seven sunk graves, an eighth half dug, and whoever dug them against a tree with the spade across his knees.
+8. **The washing.** White tabards on four lines, all leaning east. There is no wind.
+9. **The listening wood.** Broken trunks with faces asleep under the bark, and two that have closed over a breastplate. None of them moves. Room for the Hollow.
+10. **The one who turned round.** Face down, one arm to the west, eleven metres of furrow behind him.
+11. **The white belt.** 12. **The three passes.**
+
+**Added, all small:** four beds laid the same way, a tent, four suits side by side on a log as if waiting for something, a stool set before a sleeping face, a suit on a sledge, a second supper table far in the white belt, a ring of stones that are only stones, and eleven pairs of boots in a neat row before the curtain in Don't. About forty single suits lie, sit or kneel by the way.
+
+## Who lives there
+
+- **The animals of the Blackspruce** come in about as far as the birds: deer, grouse, a lynx, bristlebacks and wolves. Beyond 560 m there are none.
+- **The Grafted** have about forty more lots of nine stones in small clearings with bare pines, further apart near the birds and closer together deep in. **Their strength is as the creator kept it:** three to five of nine aren't stones.
+- **The lost lights** go slowly east by night for 44 m, go out, and another comes after. In Don't they go to the curtain.
+- **Nothing new.** The Hollow and the Veils come later.
+
+**For the creator to choose: how many come at once, deeper in.** Nothing is changed yet.
+
+| | Lots of | Not stones | What it means |
+| --- | --- | --- | --- |
+| As by the fort *(in the game now)* | 9 | 3 to 5 | Two people back to back can watch them |
+| **Larger from about 900 m** *(recommended)* | 13 | 5 to 7 | It takes three, or a torch each |
+| Larger everywhere in the new forest | 13 | 5 to 7 | The first walk past the birds is already for a company |
+
+## How it is made
+
+- **[deep.py](../tools/penobay/deep.py)** has the land: outline, lanes, clearings, ridges, what grows and what never does. [frontier.py](../tools/penobay/frontier.py), [landscape.py](../tools/penobay/landscape.py) and [wilds.py](../tools/penobay/wilds.py) ask it, so a full build keeps everything.
+- **[deep_places.py](../tools/penobay/deep_places.py)** sets out every place, den and light.
+- **[stones.py](../tools/penobay/stones.py)** keeps the lots of stones in `stones.json` now. Those by the fort lie where they lay.
+- **[remains.gd](../game/world/pieces/remains.gd)** makes the pieces in code, and **[threads.gd](../game/world/pieces/threads.gd)** the threads, with a sheet drawn by [deep_art.py](../tools/penobay/deep_art.py). **[knights.gd](../tools/penobay/knights.gd)** puts the game's own Requited armour into eight poses. Nothing was bought or downloaded.
+- **[deep.gd](../game/deep.gd)** says how far in somebody is, for light, sound and undergrowth. The ground has the same sums in [deep.gdshaderinc](../game/art/deep.gdshaderinc). No rule goes by it.
+- **After a change:** `python3 tools/penobay/build_world.py --force`, then `python3 tools/penobay/stones.py roll` if clearings moved (and build again), `cd game && godot --headless --import && godot --headless -s world/rebake.gd`. `python3 tools/penobay/deep_map.py` draws the map above.
+- **`tests/deep.gd`** finds out on foot that every place can be reached and left, that there is one way in, that the curtains hold, that no ground is cut off, that nobody is dragged out of reach, and that no animal has its home past the quiet. `-- walk` walks the lanes and times them. `tests/deep_views.gd` makes the pictures.
+
+## What it costs
+
+Measured on Linux without a graphics card, so the Mac's own figures are unknown.
+
+| | The Blackspruce there was | The deep forest |
+| --- | --- | --- |
+| Draws in a picture, by day | 137 to 327 | 132 to 161, 239 at the noon chapel |
+| Triangles, by day | 320,000 to 680,000 | 210,000 to 570,000 |
+| The server's step with four people there, by day / night | 1.1 / 1.5 ms | 0.6 / 0.8 ms |
+
+By night with a torch the kneeling company takes 343 draws, the most of any place.

@@ -55,7 +55,7 @@ ASTRAY = [[(6170,4690),(6200,4800),(6290,4880),(6330,4960)],
 CLEARINGS = {"stumps":(5715,4186,34),"supper":(5958,4338,27),"kneeling":(6322,4292,24),"noon":(6446,4486,24),
              "row":(6262,3568,26),"washing":(6560,3700,24),"listening":(6772,4470,52),"west":(6905,3868,20),
              "lanterns":(6290,3950,20),"stones_n":(6330,4950,24),"stones_s":(6110,3552,24),"shelf":(6562,3384,22),
-             "nook":(6622,4412,20),"camp":(6180,4090,24),"end_n":(7040,4950,20),"end_s":(6990,3696,20)}
+             "nook":(6622,4412,20),"camp":(6198,4046,22),"end_n":(7040,4950,20),"end_s":(6990,3696,20)}
 # How far from its middle each may be walked.
 HALF = [(MOUTH,24),(MIDDLE,22),(NORTH,16),(SOUTH,17),(PASS_MIDDLE,20),(PASS_NORTH,10.5),(PASS_SOUTH,13)]
 BELT = (6905,7075)            # the dead trees, from and to
@@ -257,7 +257,7 @@ NEAR = [("trees/spruce_tall_a",3),("trees/spruce_tall_b",3),("trees/spruce_a",1)
 FAR = [("trees/spruce_tall_a",4),("trees/spruce_tall_b",4),("trees/spruce_b",.3),("trees/pine_tall_a",1.3),("trees/pine_tall_b",1.2),("trees/snag_a",.7),("trees/snag_b",1.1)]
 BY_STONES = [("trees/pine_tall_a",3),("trees/pine_tall_b",3)]
 DEAD = [("trees/snag_a",4),("trees/snag_b",4),("wood/stump_tall",.5)]
-UNDER = [("wood/log_mossy_a",1.2),("wood/log_mossy_b",1.2),("wood/stump_mossy",.9),("rocks/mossy_rock_b",.7),("rocks/mossy_rock_e",.8),("rocks/glacial_b",.5),("wood/branches",1.6)]
+UNDER = [("wood/log_mossy_a",.4),("wood/log_mossy_b",.4),("wood/log_fallen",.7),("wood/log_thin",.8),("wood/stump_mossy",.9),("rocks/mossy_rock_b",.7),("rocks/mossy_rock_e",.8),("rocks/glacial_b",.5),("wood/branches",1.6)]
 BARE = [("wood/log_fallen",2.2),("wood/branches",2.),("rocks/glacial_b",.7),("rocks/scree_a",.5),("wood/log_thin",1.4)]
 # Half a trunk at knee height, for one of size 1.
 TRUNK = {"trees/spruce_tall_a":.31,"trees/spruce_tall_b":.31,"trees/spruce_a":.30,"trees/spruce_b":.28,"trees/spruce_c":.28,

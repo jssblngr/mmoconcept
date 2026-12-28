@@ -579,25 +579,30 @@ func swallowed() -> Array:
 # ------------------------------------------------------------ the one who turned round
 
 func furrow() -> Array:
-	# From the east (+x) to where he stopped (0), size metres.
+	# From the east (+x) to where he stopped (0), size metres. Older the further back.
 	var g := Forge.new(95)
-	var steps := int(size/.35)
-	var line := func(i: int) -> Vector3:
-		var x := i*.35
-		return Vector3(x+.6,0,.32*sin(x*.8)+.14*sin(x*2.1))
+	const ACROSS := 8
+	var steps := int(size/.16)
+	var points := []
+	for i in steps+1:
+		var t := float(i)/steps
+		var x := size*t+.6
+		var mid := .32*sin(x*.8)+.14*sin(x*2.1)
+		var ends := smoothstep(0.0,.06,t)*(1.0-smoothstep(.55,1.0,t))
+		for k in ACROSS+1:
+			var u := k/float(ACROSS)*2-1
+			var wide: float = .40*(.55+.45*ends)*(1.0+.12*sin(i*.9+k)+.10*g.rng.randf())
+			var rim := exp(-pow((absf(u)-.62)/.20,2))*.075*ends*(.6+.8*g.rng.randf())
+			points.append(Vector3(x+.05*g.rng.randf(),.006+rim*(1.0 if absf(u)<.99 else 0.0),mid+u*wide))
 	for i in steps:
-		var a: Vector3 = line.call(i)
-		var b: Vector3 = line.call(i+1)
-		var w0 := .30+.05*sin(i*1.3)
-		var w1 := .30+.05*sin((i+1)*1.3)
-		var up := .085*(1.0-.6*float(i)/steps)
-		var z := Vector3.BACK
-		var y := Vector3.UP
-		var c := EARTH.darkened(.42+.1*g.rng.randf())
-		g.plate(a-z*w0*.7+y*.014,b-z*w1*.7+y*.014,b+z*w1*.7+y*.014,a+z*w0*.7+y*.014,y,c)
-		for s in [-1.0,1.0]:
-			g.plate(a+z*s*w0*.7+y*.014,b+z*s*w1*.7+y*.014,b+z*s*w1+y*up,a+z*s*w0+y*up,y,EARTH.darkened(.05+.1*g.rng.randf()))
-			g.plate(a+z*s*w0+y*up,b+z*s*w1+y*up,b+z*s*w1*1.5,a+z*s*w0*1.5,y,EARTH.lightened(.04))
+		var t := float(i)/steps
+		for k in ACROSS:
+			var u := absf((k+.5)/ACROSS*2-1)
+			# It has nearly closed at the far end.
+			if g.rng.randf()<smoothstep(.55,1.05,t)*.9+(.45 if u>.8 else 0.0):
+				continue
+			var a := i*(ACROSS+1)+k
+			g.plate(points[a],points[a+1],points[a+ACROSS+2],points[a+ACROSS+1],Vector3.UP,EARTH.darkened(lerpf(.74,.36,smoothstep(.2,.7,u))+.14*g.rng.randf()))
 	return [plain(g)]
 
 # ------------------------------------------------------------ small things

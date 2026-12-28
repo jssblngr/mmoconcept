@@ -25,42 +25,42 @@ transform = Transform3D(0.30782, 0, 0.84572, 0, 0.90000, 0, -0.84572, 0, 0.30782
 transform = Transform3D(0.86603, 0, -0.50000, 0, 1.00000, 0, 0.50000, 0, 0.86603, 188.40, 19.40, -108.00)
 
 [node name="DeepCairn52" type="Node3D" parent="Props" unique_id=730102929 instance=ExtResource("5_r5")]
-transform = Transform3D(0.90147, 0, 0.43284, 0, 1.00000, 0, -0.43284, 0, 0.90147, 114.00, 18.99, -2.96)
+transform = Transform3D(1.21699, 0, 0.58433, 0, 1.35000, 0, -0.58433, 0, 1.21699, 114.00, 18.99, -2.96)
 pose = "candle"
 number = 0
 
 [node name="DeepCairn53" type="Node3D" parent="Props" unique_id=1174916953 instance=ExtResource("5_r5")]
-transform = Transform3D(0.92418, 0, 0.38195, 0, 1.00000, 0, -0.38195, 0, 0.92418, 118.66, 19.10, -15.57)
+transform = Transform3D(1.24764, 0, 0.51564, 0, 1.35000, 0, -0.51564, 0, 1.24764, 118.66, 19.10, -15.57)
 pose = "candle"
 number = 1
 
 [node name="DeepCairn54" type="Node3D" parent="Props" unique_id=1476331500 instance=ExtResource("5_r5")]
-transform = Transform3D(0.87957, 0, 0.47577, 0, 1.00000, 0, -0.47577, 0, 0.87957, 128.18, 19.00, -6.23)
+transform = Transform3D(1.18742, 0, 0.64229, 0, 1.35000, 0, -0.64229, 0, 1.18742, 128.18, 19.00, -6.23)
 pose = "candle"
 number = 2
 
 [node name="DeepCairn55" type="Node3D" parent="Props" unique_id=1852841766 instance=ExtResource("5_r5")]
-transform = Transform3D(0.87552, 0, 0.48318, 0, 1.00000, 0, -0.48318, 0, 0.87552, 135.84, 19.28, -17.27)
+transform = Transform3D(1.18195, 0, 0.65229, 0, 1.35000, 0, -0.65229, 0, 1.18195, 135.84, 19.28, -17.27)
 pose = "candle"
 number = 3
 
 [node name="DeepCairn56" type="Node3D" parent="Props" unique_id=1452245204 instance=ExtResource("5_r5")]
-transform = Transform3D(0.99590, 0, 0.09048, 0, 1.00000, 0, -0.09048, 0, 0.99590, 143.58, 19.28, -5.57)
+transform = Transform3D(1.34446, 0, 0.12215, 0, 1.35000, 0, -0.12215, 0, 1.34446, 143.58, 19.28, -5.57)
 pose = "candle"
 number = 4
 
 [node name="DeepCairn57" type="Node3D" parent="Props" unique_id=606792336 instance=ExtResource("5_r5")]
-transform = Transform3D(0.98489, 0, 0.17318, 0, 1.00000, 0, -0.17318, 0, 0.98489, 153.91, 19.35, -14.17)
+transform = Transform3D(1.32960, 0, 0.23379, 0, 1.35000, 0, -0.23379, 0, 1.32960, 153.91, 19.35, -14.17)
 pose = "candle"
 number = 5
 
 [node name="DeepCairn58" type="Node3D" parent="Props" unique_id=772080902 instance=ExtResource("5_r5")]
-transform = Transform3D(0.96381, 0, 0.26659, 0, 1.00000, 0, -0.26659, 0, 0.96381, 157.61, 19.25, -0.50)
+transform = Transform3D(1.30114, 0, 0.35990, 0, 1.35000, 0, -0.35990, 0, 1.30114, 157.61, 19.25, -0.50)
 pose = "candle"
 number = 6
 
 [node name="DeepCairn59" type="Node3D" parent="Props" unique_id=719347814 instance=ExtResource("5_r5")]
-transform = Transform3D(0.99580, 0, 0.09152, 0, 1.00000, 0, -0.09152, 0, 0.99580, 171.03, 19.37, -4.50)
+transform = Transform3D(1.34433, 0, 0.12355, 0, 1.35000, 0, -0.12355, 0, 1.34433, 171.03, 19.37, -4.50)
 pose = "candle"
 number = 7
 

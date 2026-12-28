@@ -21,7 +21,7 @@ const YARD := Vector2(5540,4186)
 const CURTAINS := [[Vector2(7348,4890),Vector2(7349,4907)],[Vector2(7382,4217),Vector2(7386,4240)],[Vector2(7431,3645),Vector2(7434,3664)]]
 const PLACES := {"supper":Vector2(5958,4330),"kneeling":Vector2(6324,4287),"noon":Vector2(6446,4481),"row":Vector2(6262,3563),"washing":Vector2(6560,3692),
 	"listening":Vector2(6772,4470),"west":Vector2(6905,3864),"lanterns":Vector2(6290,3948),"stones north":Vector2(6330,4950),"tent":Vector2(6110,3549),
-	"log":Vector2(6559,3384),"stool":Vector2(6622,4410),"beds":Vector2(6178,4087),"sledge":Vector2(7040,4946),"supper again":Vector2(6990,3691)}
+	"log":Vector2(6559,3384),"stool":Vector2(6622,4410),"beds":Vector2(6196,4043),"sledge":Vector2(7040,4946),"supper again":Vector2(6990,3691)}
 var failures := 0
 var motion := Motion.new()
 var seen := {}

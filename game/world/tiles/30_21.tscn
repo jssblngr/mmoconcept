@@ -55,12 +55,12 @@ walk_through = true
 transform = Transform3D(1.56504, 0, 0.33266, 0, 1.60000, 0, -0.33266, 0, 1.56504, 12.00, 15.64, -136.50)
 
 [node name="DeepCairn60" type="Node3D" parent="Props" unique_id=806957150 instance=ExtResource("6_r6")]
-transform = Transform3D(0.88534, 0, 0.46495, 0, 1.00000, 0, -0.46495, 0, 0.88534, 173.95, 19.28, -182.18)
+transform = Transform3D(1.19521, 0, 0.62768, 0, 1.35000, 0, -0.62768, 0, 1.19521, 173.95, 19.28, -182.18)
 pose = "candle"
 number = 8
 
 [node name="DeepCairn61" type="Node3D" parent="Props" unique_id=165530976 instance=ExtResource("6_r6")]
-transform = Transform3D(0.87816, 0, 0.47837, 0, 1.00000, 0, -0.47837, 0, 0.87816, 191.50, 19.09, -184.03)
+transform = Transform3D(1.18551, 0, 0.64580, 0, 1.35000, 0, -0.64580, 0, 1.18551, 191.50, 19.09, -184.03)
 pose = "candle"
 number = 9
 
