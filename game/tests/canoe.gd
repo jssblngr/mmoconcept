@@ -230,6 +230,27 @@ func outing():
 	var stood: Vector2 = motion.point
 	await paddle(1,-60)
 	check(motion.point.distance_to(stood)>2 and not scene.aboard(),"walking by it is walking")
+	# Straight at it from all round: nobody walks through it, and nobody sticks to it.
+	await to_the_lake()
+	var hull = scene.canoe.glide
+	for degrees in range(0,360,20):
+		var there: Vector2 = hull.at+Vector2.from_angle(deg_to_rad(degrees))*3.4
+		if not motion.clear_spot(there,0):
+			continue
+		motion.point = there
+		motion.velocity = Vector2.ZERO
+		var nearest := 9.0
+		for i in 90:
+			scene.following = true
+			scene.way = (hull.at-motion.point).normalized()
+			await physics_frame
+			nearest = minf(nearest,scene.canoe.away(motion.point))
+		check(nearest>=scene.canoe.STANDS-.03,"it is solid from %d° (%.2f m)" % [degrees,nearest])
+		var held: Vector2 = motion.point
+		scene.way = (there-hull.at).normalized()
+		await steps(.8)
+		check(motion.point.distance_to(held)>1.0,"and lets go again from %d°" % degrees)
+	scene.following = false
 	await to_the_lake()
 	key(KEY_E)
 	check(scene.aboard(),"E gets in")

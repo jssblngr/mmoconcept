@@ -26,6 +26,7 @@ const FLOOR := .035          # from the keel to what they sit on
 const SEAT := .62            # metres behind the middle
 const REACH := 3.6           # how near one has to stand to get in
 const STEP := 3.4            # and how far one can step out
+const STANDS := .72          # and how close to the middle of it anybody walks
 const SLIDES := 1.5          # metres a second it is pushed off with
 const TORCH := Vector3(0,.34,-1.80)
 const LET := "The water runs here. You turn back."
@@ -146,6 +147,20 @@ func away(p: Vector2) -> float:
 	var arm := glide.ahead()*2.0
 	return p.distance_to(Geometry2D.get_closest_point_to_segment(p,glide.at-arm,glide.at+arm))
 
+# It is solid. Whoever walks into it goes round, and whoever is already too close, having
+# just stepped out, is only let go further off.
+func block(before: Vector2):
+	var motion = coast.motion
+	if afloat or motion.storey!=0 or motion.point==before or away(motion.point)>=STANDS:
+		return
+	if away(before)<STANDS-.02 and away(motion.point)>away(before):
+		return
+	var arm := glide.ahead()*2.0
+	var on := Geometry2D.get_closest_point_to_segment(motion.point,glide.at-arm,glide.at+arm)
+	var off: Vector2 = motion.point-on
+	var round_it: Vector2 = motion.constrain(before,on+off.normalized()*STANDS) if off!=Vector2.ZERO else before
+	motion.move_to(round_it if away(round_it)>=STANDS-.02 else before)
+
 func frozen() -> bool:
 	return coast.motion.frozen(glide.at+glide.ahead()*1.5) or coast.motion.frozen(glide.at)
 
@@ -185,7 +200,7 @@ func ashore_from_here() -> Vector2:
 		for rib in [1.95,1.0,0.0,-1.0,-1.95]:
 			for i in 20:
 				var p: Vector2 = glide.at+glide.ahead()*rib+Vector2.from_angle(i*TAU/20)*ring*.25
-				if motion.map.covers(p) and motion.map.kind_at(p)!=Ground.WATER and motion.clear_spot(p,0) and (not best.is_finite() or p.distance_squared_to(glide.at)<best.distance_squared_to(glide.at)):
+				if motion.map.covers(p) and motion.map.kind_at(p)!=Ground.WATER and motion.clear_spot(p,0) and away(p)>=STANDS and (not best.is_finite() or p.distance_squared_to(glide.at)<best.distance_squared_to(glide.at)):
 					best = p
 		if best.is_finite():
 			return best

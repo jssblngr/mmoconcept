@@ -1320,6 +1320,8 @@ func _physics_process(dt: float):
 			heading = Vector2.ZERO
 		else:
 			fight.step(heading,following,dt)
+			if canoe:
+				canoe.block(before)
 		if helper_hurt and helper_level==motion.storey:
 			motion.block(before,[helper_at])
 		if hurt_friends:
