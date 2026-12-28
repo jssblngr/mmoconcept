@@ -23,7 +23,7 @@ variant = "grey_heron"
 count = 1
 
 [node name="Prowl27_29a" type="Node3D" parent="Markers" unique_id=253741528 instance=ExtResource("3_r3")]
-transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 7.50, 1.86, -68.50)
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 7.50, 1.87, -68.50)
 creature = "boar"
 variant = "sow: 3, tusker: 1, red_boar: 1"
 count = 3

@@ -1038,3 +1038,17 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 **Where one can land** (`trip.gd refuses`) goes by the land as it is: not where rock or ground stands more than 80 cm over the shore within three metres, nor where three trunks stand within four. Asked at most every sixth of a second, since it costs up to a millisecond beside trees.
 
 **While somebody sits in it** `coast.gd` gives the fight a traveller who stands still, and then puts them where the canoe is. The lake's way of fetching people ashore (`thaw`) is not asked. A save says the nearest mainland shore instead (`at_the_shore`). Whoever falls lies on that shore. Whoever steps out onto an islet is saved as if they had come over ice, so a new start fetches them from there.
+
+## The banks of a river
+
+**A first stretch of 800 metres, 28 December,** from Talon Bend past the log bridge. [banks.py](../tools/penobay/banks.py) names each bank by metres down the river: `cut`, `wood` or `gravel`. What isn't named stays as it was. [landscape.py](../tools/penobay/landscape.py) asks it for the ground and [wilds.py](../tools/penobay/wilds.py) for the trees, so a full build keeps it.
+
+- **Cut bank,** on the outside of a bend: a rock face nobody can walk on, 2.1 m high, and turf behind it that falls away over 40 m.
+- **Wood:** alder, spruce and willow about every two metres, from the water to ten metres in.
+- **Gravel,** on the inside: a pale landing 12 m wide.
+
+![A cut bank, close trees, and a landing by day and by night](art/canoe/banks.jpg)
+
+**Measured:** six places in ten open, both banks shut for at most 35 m on end, five landings. Whoever signed off where something stands now wakes at most 3.5 m from there. `tests/banks.gd` holds all that. On the widest view the thickest spot draws 642,000 triangles in 139 draws where it was 220,000 in 111, as much as the Blackspruce by the fort. Open banks and cut banks cost what they did.
+
+**After a change:** `python3 tools/penobay/build_world.py --force`, then import and `rebake.gd`. On another computer some 370 tiles differ by the last decimal of a tree's height. Put those back with Git and keep the river's.

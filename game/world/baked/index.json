@@ -35811,6 +35811,20 @@
 		},
 		{
 			"at": [
+				5240.5,
+				5080.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "Lights27_26",
+			"tile": [
+				27,
+				26
+			],
+			"variant": "far_wisp"
+		},
+		{
+			"at": [
 				5298.5,
 				5159.5
 			],
@@ -35836,20 +35850,6 @@
 				26
 			],
 			"variant": "field_hare: 4, jack_hare: 1"
-		},
-		{
-			"at": [
-				5240.5,
-				5080.5
-			],
-			"count": 1.0,
-			"creature": "wisp",
-			"name": "Lights27_26",
-			"tile": [
-				27,
-				26
-			],
-			"variant": "far_wisp"
 		},
 		{
 			"at": [
@@ -52610,7 +52610,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "26aca9ccfc54c3ef6b55292570a6bb97633336fa967ff01773d4c911bb6cf0de",
+	"digest": "d76b33aeef8670701a1e9fbc550142df3af9b2f375ae85354d2961b6a76a8d0d",
 	"extent": [
 		384.0,
 		960.0,

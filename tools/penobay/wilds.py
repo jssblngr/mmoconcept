@@ -15,8 +15,9 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt, label, map_coordinates
 
 if __package__:
-    from . import deep, frontier
+    from . import banks, deep, frontier
 else:
+    import banks
     import deep
     import frontier
 
@@ -387,6 +388,22 @@ def grow(builders, land, roads):
             scatter(4.6,dead)
             scatter(6.1,under)
             rows += deep.across(gx,gy,rng)
+            rng = before
+        if banks.touches(ox,oy,TILE):
+            # The thickets by the river and what lies on its landings, with dice of their own.
+            before,rng = rng,np.random.default_rng(970000+gy*100+gx)
+            def by_the_river(x,n,kind,edge,free,f,wet,p,q):
+                for k in np.flatnonzero((kind==GRASS)&free&(p<banks.thicket(x,n,wet))):
+                    if apart(x[k:k+1],n[k:k+1],1.45)[0]:
+                        add(pick(banks.TREES),x[k],n[k],rng.uniform(.8,1.2))
+                        spots.append((x[k],n[k]))
+            def washed_up(x,n,kind,edge,free,f,wet,p,q):
+                for k in np.flatnonzero((kind==SAND)&free&(p<banks.landing(x,n,wet))):
+                    if apart(x[k:k+1],n[k:k+1],3.4)[0]:
+                        add(pick(banks.STONES),x[k],n[k],rng.uniform(.5,.95))
+                        spots.append((x[k],n[k]))
+            scatter(2.05,by_the_river)
+            scatter(4.0,washed_up)
             rng = before
         # Both sides of the old border (0.58.1). What grew before keeps its
         # place: the first corner only gains, the frontier also thins.

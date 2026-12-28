@@ -9,8 +9,9 @@ from scipy.interpolate import PchipInterpolator, CubicSpline
 from scipy.ndimage import binary_closing, binary_dilation, distance_transform_edt, map_coordinates
 
 if __package__:
-    from . import deep, frontier
+    from . import banks, deep, frontier
 else:
+    import banks
     import deep
     import frontier
 
@@ -386,6 +387,7 @@ class Landscape:
                     draw.rectangle((x+max(dx,0)*177,y+max(dy,0)*177,
                                     x+191+min(dx,0)*177,y+191+min(dy,0)*177),fill=CLIFF)
         self.ground.paste(WATER,mask=wet)
+        banks.sculpt(self.ground,self.detail,water,(GRASS,SAND,WATER,CLIFF))
         deep.tidy(self.ground,CLIFF)
         self.crops.paste(0,mask=wet)
 
