@@ -22,6 +22,7 @@ static var TOP: float = DATA.faster*preload("res://motion.gd").new().max_speed
 const ROUND := 3                      # squares to each side that its owner is told of
 const WIDE := ROUND*2+1
 const SKIN := .05
+const LOST := 192                     # numbers from here on are lost lights (strays.gd)
 
 var point: Vector2
 var velocity := Vector2.ZERO
@@ -117,9 +118,9 @@ func at_home() -> bool:
 # The one thing somebody who lies there can ask besides being taken home.
 static func ask(world,g,key: String):
 	if key=="on" and not g.light and g.fight.player.lain>=DATA.catches_breath:
-		var n := randi()%256
-		while world.adrift.values().any(func(o): return o.light.number==n) and world.adrift.size()<256:
-			n = randi()%256
+		var n := randi()%LOST
+		while world.adrift.values().any(func(o): return o.light.number==n) and world.adrift.size()<LOST:
+			n = randi()%LOST
 		g.light = new(g.fight.motion.point,g.fight.motion.storey,g.book.walks,n)
 		g.light.look_for_help(g.fight.motion.map)
 		world.adrift[g.who] = g

@@ -398,6 +398,28 @@ var invincible := false
 var archery
 # Solo only: Barrow (coach.gd), whom a creature may take for a traveller. The server
 # chooses for each creature itself (world.gd advance).
+# Whether a lost light goes with them (strays.gd). Animals make way for that, but not
+# for whoever has hurt them, and what lives in the Blackspruce for nobody.
+var led := false
+func spares(s: Creature) -> bool:
+	return led and s.fright<=0 and s.health>=s.definition.health and not Shun.is_one(s)
+
+# Playing alone, whoever a creature that spares them goes by: somebody who isn't there.
+var _nobody
+func nobody():
+	if not _nobody:
+		_nobody = new_one()
+	_nobody.actors = actors
+	_nobody.spiders = spiders
+	_nobody.roster = roster
+	return _nobody
+
+func new_one():
+	var out = get_script().new(Motion.new(),false)
+	out.motion.share_map(motion)
+	out.motion.storey = 1
+	return out
+
 var ward = null
 var motion: Motion
 var engaged: Creature
@@ -1633,7 +1655,7 @@ func contact(intent: Vector2,dt: float,advance:=false,nearby=null):
 			s.asleep = sleeps(s,direction.length())
 			if s.asleep:
 				continue
-			var owner = minded(s) if ward and ward.fight else self
+			var owner = nobody() if led and spares(s) else minded(s) if ward and ward.fight else self
 			owner.advance_creature(s,dt)
 			if owner!=self and owner.cries:
 				cries.append_array(owner.cries)

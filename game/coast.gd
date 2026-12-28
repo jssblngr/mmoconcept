@@ -61,6 +61,8 @@ const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
+const Strays = preload("res://strays.gd")
+var strays := Strays.new()   # solo play's (world.gd bring_home)
 const Dragged = preload("res://dragged.gd")
 const Deep = preload("res://deep.gd")
 const Moonpool = preload("res://moonpool.gd")
@@ -846,7 +848,12 @@ func _unhandled_input(event):
 			KEY_A:
 				if not event.is_command_or_control_pressed():
 					open_page("abilities")
-			KEY_E: interact()
+			KEY_E:
+				# With Shift, development, solo only: the errands that come before borrowing.
+				if not event.shift_pressed:
+					interact()
+				elif not net and not event.is_command_or_control_pressed():
+					try_errand()
 			KEY_SPACE:
 				if fight.player.health<=0:
 					drift.ask()
@@ -1470,6 +1477,7 @@ func work(key: String):
 
 # Solo: the residents go about their day, and stop for whoever speaks.
 func live(dt: float):
+	bring_home(dt)
 	if not folk or not folk.active:
 		return
 	var near := [motion.point] if fight.player.health>0 and motion.storey==0 else []
@@ -1484,6 +1492,16 @@ func live(dt: float):
 		if not Needs.settled(book,line,today()):
 			murmurs.say(line[0],line[1])
 	folk.said.clear()
+
+# The lost lights (strays.gd), playing alone. Drawn like anybody's (wisp_view.gd).
+func bring_home(dt: float):
+	var here := [["you",book]] if book.strays.asked else []
+	if here and steps%30==0:
+		strays.look_round(clock.hour,here,[])
+	if strays.busy() and strays.step(dt,clock.hour,here,folk.said):
+		persist()
+	if drift and steps%3==0 and (strays.out or drift.others):
+		drift.receive(strays.about(motion.point,World.INTEREST).map(func(l): return [l[0],motion.point+l[1]]),steps)
 
 # Online: where the server says the residents near us are. One who should be
 # in sight here but was not sent has gone somewhere out of sight.
@@ -1652,6 +1670,51 @@ func try_loan():
 		Loan.try_on(book,Loan.KINDLE)
 		fight.log_event("Development · a Fighter who can borrow from the Sun. Nothing is saved. Shift+B: a healer")
 	refresh()
+
+# Development, solo only: Shift+E puts a healer of 500 ranks at each of the lost lights in
+# turn, on a clear night under a full moon, with nothing lit. After the last they are back
+# where they stood, as they were, at the hour it was. Nothing is saved in between.
+var errand := {}             # the hour and the place before, and which is being tried
+func try_errand():
+	if net or voyage or aboard() or fight.player.health<=0 or stage.at_it:
+		return
+	if book.lent or book.trying or book.before and errand.is_empty():
+		fight.log_event("Development · first give back what U, Z or Shift+B lent you")
+		return
+	free_hands()
+	strays.out.clear()
+	fight.led = false
+	if errand.is_empty():
+		errand = {"at":motion.point,"hour":clock.hour,"moon":clock.moon,"next":0}
+		Loan.try_on(book,Loan.FLOURISH)
+		book.visits.erase(Loan.MARK+Loan.FLOURISH)
+		book.strays = Strays.blank()
+		book.strays.asked = true
+		Loan.opened = true
+	elif errand.next>=Strays.LIGHTS.size():
+		Loan.opened = false
+		Loan.give_back(book)
+		clock.hour = errand.hour
+		clock.moon = errand.moon
+		weather.follow(clock)
+		var back: Vector2 = errand.at
+		errand = {}
+		arrive(back)
+		refresh()
+		fight.log_event("Development · you are yourself again, where and when you were")
+		persist()
+		return
+	var light: Dictionary = Strays.LIGHTS[errand.next]
+	errand.next += 1
+	book.strays.done.erase(light.id)
+	book.show_stone(false)
+	book.hold(book.TORCH,"")
+	clock.hour = 22.5
+	clock.moon = 14.0
+	weather.follow(clock)
+	arrive(light.way[0]+light.way[1].direction_to(light.way[0]).rotated(.9)*9.0)
+	refresh()
+	fight.log_event("Development · %d of %d. Stand still in the dark. Shift+E: %s" % [errand.next,Strays.LIGHTS.size(),"the next" if errand.next<Strays.LIGHTS.size() else "back to yourself"])
 
 # Development, solo only: F10 leaves a helper standing where you are, or
 # moves them there; F10 beside them sends them away. They press whatever

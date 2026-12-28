@@ -8,7 +8,7 @@ extends RefCounted
 
 const Clock = preload("res://clock.gd")
 const FOLDER := "res://data/"
-const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans"]
+const FILES := ["names","residents","teachers","items","creatures","hints","routines","voices","making","gates","landmarks","maps","voyage","guises","needs","ember","moonlight","wisp","earth","named","weapons","classes","peoples","loans","strays"]
 const SLOTS := ["Shirt","Pants","Boots","Mantle","Head","Neck","Gloves","Hand",""]
 const STARTING := ["Shirt","Pants","Boots"]
 const ROLES := ["","Fighter","Healer"]
@@ -203,6 +203,7 @@ static func build(file: String,sources: Dictionary,problems: Array[String]) -> D
 		"named": return build_named(c,source,raw("residents",sources),raw("items",sources),raw("creatures",sources))
 		"moonlight": return build_moonlight(c,source,raw("residents",sources),raw("names",sources))
 		"loans": return build_loans(c,source,raw("residents",sources))
+		"strays": return build_strays(c,source,raw("residents",sources))
 		"voices": return build_voices(c,source,raw("residents",sources),raw("names",sources),raw("making",sources))
 		"making": return build_making(c,source)
 		"items": return build_items(c,source,raw("residents",sources))
@@ -1013,6 +1014,49 @@ static func build_loans(c: Checker,source: Dictionary,residents) -> Dictionary:
 			c.say('%s: "role" should be Fighter or Healer.' % id)
 		if residents is Dictionary and not known.has(out.loans[id].teacher):
 			c.say('%s: there is no resident "%s" in residents.json.%s' % [id,out.loans[id].teacher,c.guess(out.loans[id].teacher,known.keys())])
+	return out
+
+# The lost lights a healer brings home (strays.gd). Spoilers.
+const STRAYS := ["dark","seen","joins","still","behind","ahead","rests","home"]
+static func build_strays(c: Checker,source: Dictionary,residents) -> Dictionary:
+	c.only(source,["about","keeper","words","lights"]+STRAYS,"the file")
+	var known := section(residents,"residents")
+	var out := {"keeper":c.text(source,"keeper","the file"),"words":{},"lights":[]}
+	for key in STRAYS:
+		out[key] = c.number(source,key,"the file",.1,100)
+	if residents is Dictionary and not known.has(out.keeper):
+		c.say('there is no resident "%s" in residents.json.%s' % [out.keeper,c.guess(out.keeper,known.keys())])
+	var words: Dictionary = c.group(source,"words","the file")
+	c.only(words,["tells","again","hides","gone","dawn","home","counts"],"words")
+	for key in ["tells","again","hides","gone","dawn","home"]:
+		out.words[key] = c.text(words,key,"words")
+	out.words["counts"] = words.get("counts",[])
+	if not source.get("lights") is Array or source.lights.is_empty():
+		c.say('"lights" should be a list with at least one light in it.')
+		return out
+	if not out.words.counts is Array or out.words.counts.size()!=source.lights.size():
+		c.say('words: "counts" needs one line for each light.')
+	for one in source.lights:
+		if not one is Dictionary:
+			c.say("lights: every light should be a group in { }.")
+			continue
+		var where := 'light "%s"' % one.get("id","")
+		c.only(one,["id","ask","says","joined","way","notices"],where)
+		var made := {"way":[],"notices":[]}
+		for key in ["id","ask","says","joined"]:
+			made[key] = c.text(one,key,where)
+		for step in one.get("way") if one.get("way") is Array else []:
+			if step is Array and step.size()==2:
+				made.way.append(Vector2(step[0],step[1]))
+		if made.way.size()<2 or made.way.size()!=one.way.size():
+			c.say('%s: "way" should be a list of places, [east, north], at least two.' % where)
+		for n in one.get("notices") if one.get("notices") is Array else []:
+			if residents is Dictionary and not known.has(n.get("who","")):
+				c.say('%s: there is no resident "%s" in residents.json.%s' % [where,n.get("who",""),c.guess(str(n.get("who","")),known.keys())])
+			if n.has("line") and str(n.line).length()>SPOKEN:
+				c.say("%s: what somebody says aloud should be under %d letters." % [where,SPOKEN])
+			made.notices.append(n)
+		out.lights.append(made)
 	return out
 
 # The pool on the hill and the light that comes off it (moonlight.gd). Spoilers.

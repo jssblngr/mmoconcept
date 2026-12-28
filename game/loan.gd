@@ -147,8 +147,11 @@ const SILENT := 0
 const NOT_YET := 1
 const YES := 2
 const EARNED := "earned "      # in book.visits, before the loan's id
+# opened: for a try in solo play, while the switch in loans.json is off. Never saved, and
+# never set where a server runs.
+static var opened := false
 static func may_learn(book,id: String) -> int:
-	if not DATA.quest or learned(book,id) or book.ranks()<DATA.from:
+	if not (DATA.quest or opened) or learned(book,id) or book.ranks()<DATA.from:
 		return SILENT
 	return YES if EARNED+id in book.visits else NOT_YET
 
@@ -170,11 +173,14 @@ static func answer(book,id: String,key: String) -> Dictionary:
 		return {}
 	var words: Dictionary = ALL[kind]
 	var line: String = words.learned
-	if part(book,kind)<=0 or kind==FLOURISH and not book.has_ember():
-		line = words.halfway if book.profession=="Traveller" else words.wrong
+	if part(book,kind)<=0:
+		line = words.wrong
 		book.heard[id+"/loan"] = [line]
 	elif may_learn(book,kind)!=YES:
 		line = words.soon
+	elif kind==FLOURISH and not book.has_ember():
+		line = words.halfway
+		book.heard[id+"/loan"] = [line]
 	elif key==MARK+kind:
 		book.reviewing = key
 		line = words.says

@@ -105,6 +105,7 @@ const WEAK := .5
 # torch's orange, so it lights less for all its strength. It neither flickers nor
 # throws shadows.
 const MOON := Color("869fff")
+const LOST_REACH := 8.5
 const MOONLIT := [Vector3.ZERO,MOON,9.5,9.0,.03,0.0]
 const EGGS := [Vector3.ZERO,MOON,8.0,6.5,.03,0.0]
 # The eye: strength and reach under the open sky, and under rock.
@@ -403,6 +404,13 @@ func follow():
 			held.append(cold(-actor.get_instance_id(),MOONLIT,actor.moon.reach,actor.moon.light_point(),actor.moon.level,actor==coast.hero))
 	if coast.pool_view and coast.pool_view.glow>0:
 		held.append(cold(-coast.pool_view.get_instance_id(),EGGS,EGGS[3],coast.pool_view.light_point(),coast.pool_view.glow,false))
+	# The lost lights that healers bring home throw a little on the ground (strays.gd), or
+	# nobody could follow one on a night without a moon.
+	if coast.drift:
+		for n in coast.drift.others:
+			var it: Dictionary = coast.drift.others[n]
+			if n>=coast.drift.Wisp.LOST and it.lift.visible and it.y!=INF:
+				held.append(cold(-it.lift.get_instance_id(),MOONLIT,LOST_REACH,Vector3(it.body.point.x,it.y+1.6,-it.body.point.y),.8,false))
 	# The torch at the bow, in place of the one in their hand (canoe/trip.gd).
 	if coast.canoe and coast.canoe.light:
 		var by: int = coast.canoe.light.get_instance_id()

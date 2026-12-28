@@ -1,0 +1,32 @@
+{
+	"about": "SPOILERS: no page a player reads may explain any of this. The three lost lights that a healer brings home before anybody teaches them to borrow from the Moon (strays.gd, loan.gd). keeper is who asks for it. dark is how dark it has to be, from 0 by day to 1. seen is how near one has to be for a light to be there at all, in metres, and joins how near one stands still for it to come, for still seconds. Whoever has a torch or an ember lit doesn’t see it, and it is there again in the dark. ahead is how far in front it goes, along its way, for whoever has stood still for rests seconds or walks the right way, and behind how far it stays behind whoever walks any other. home is how near the end of its way it goes into the water. words: tells is what the keeper adds the first time, and again after that. hides, gone and dawn are lines in the log, home the one when it goes into the water, and counts what the keeper calls over the water when one goes in there, by how many that makes. lights: id never changes, saves remember it. ask and says are a question to the keeper and the answer: where it waits, and which water it wants. joined is the line in the log when it comes along, and has to name the water. way is where it goes, in steps from where it waits to the shore, found by tools/stray_ways.gd and tried on foot by tests/strays.gd. notices: who says something, once, as it goes by within near metres, or moves out of its way (aside).",
+	"keeper": "tidekeeper",
+	"dark": 0.5,
+	"seen": 45,
+	"joins": 12,
+	"still": 1.5,
+	"behind": 1.9,
+	"ahead": 8,
+	"rests": 0.7,
+	"home": 14,
+	"words": {
+		"tells": "Everything it lends is back by morning. Nearly everything. There are three who’ve got nearly home and don’t know it. Bring them to the water.",
+		"again": "Go at night. Put out whatever you carry and stand still. It’ll come, and it knows the way better than you do.",
+		"hides": "The small light’s gone. It doesn’t like yours.",
+		"gone": "The small light’s gone back to where it was.",
+		"dawn": "It’s getting light. The small one has gone back to wait.",
+		"home": "It goes into the water, and out.",
+		"counts": ["That’s one.", "That’s two.", "That’s three."]
+	},
+	"lights": [
+		{"id": "fort", "ask": "The one by the fort?", "says": "Outside the east gate, among the last stumps. It wants the river, by the timber mill.", "joined": "It wants the river, by the timber mill.",
+			"way": [[5585, 4197], [5561, 4197], [5537, 4193], [5513, 4193], [5507, 4189], [5483, 4187], [5476, 4181], [5452, 4181], [5428, 4180], [5404, 4175], [5380, 4173], [5356, 4166], [5332, 4152], [5308, 4128], [5284, 4104], [5260, 4080], [5236, 4056], [5212, 4035], [5188, 4035], [5164, 4035], [5140, 4035], [5133, 4031], [5109, 4031], [5085, 4031], [5061, 4031], [5037, 4031], [5013, 4031], [4989, 4025], [4965, 4011], [4941, 3996], [4917, 3978], [4893, 3954], [4869, 3948], [4847, 3938], [4840, 3935]],
+			"notices": [{"who": "quartermaster", "line": "Thirty-nine.", "near": 9}, {"who": "fortshield", "aside": true, "near": 13}]},
+		{"id": "broken", "ask": "The one by the broken shrine?", "says": "In Cedarhearth. Somebody came there to get up again, and nobody was in. It wants the river, down the slope, by Brannoch’s camp.", "joined": "It wants the river, down by Brannoch’s camp.",
+			"way": [[3834, 6692], [3858, 6688], [3882, 6685], [3906, 6684], [3930, 6683], [3954, 6683], [3978, 6673], [3989, 6673], [4013, 6655], [4037, 6640], [4061, 6628], [4085, 6617], [4109, 6613], [4133, 6612], [4157, 6597], [4181, 6573], [4205, 6549], [4229, 6527], [4253, 6503], [4277, 6482], [4301, 6463], [4325, 6439], [4349, 6415], [4373, 6391], [4397, 6367], [4420, 6343], [4444, 6325], [4468, 6306], [4492, 6287], [4503, 6266], [4524, 6250], [4548, 6250], [4572, 6242], [4596, 6221], [4620, 6198], [4644, 6182], [4649, 6177], [4673, 6167], [4697, 6167], [4721, 6167], [4732, 6167]],
+			"notices": [{"who": "logboss", "line": "Sit down. It’s still warm.", "near": 14}]},
+		{"id": "hive", "ask": "The one by the hive?", "says": "At the mouth, on the farms north of town. Somebody went in there once. It wants this water. Bring it to me.", "joined": "It wants the lagoon, where Seren is.",
+			"way": [[1757, 4940], [1738, 4953], [1736, 4955], [1731, 4962], [1731, 4986], [1731, 5010], [1730, 5012], [1730, 5036], [1730, 5060], [1730, 5084], [1730, 5108], [1730, 5132], [1730, 5156], [1730, 5180], [1730, 5204], [1730, 5228], [1715, 5252], [1694, 5273], [1672, 5297], [1649, 5321], [1630, 5345], [1606, 5369], [1589, 5393], [1589, 5417], [1589, 5441], [1586, 5465], [1562, 5489], [1538, 5513], [1515, 5537], [1491, 5561], [1467, 5585], [1443, 5609], [1432, 5633], [1423, 5657], [1399, 5681], [1379, 5705], [1375, 5729], [1370, 5753], [1363, 5777], [1351, 5801], [1351, 5825], [1351, 5849], [1351, 5873], [1352, 5897], [1354, 5921], [1365, 5945], [1388, 5969], [1412, 5986], [1436, 6001], [1440, 6003]],
+			"notices": []}
+	]
+}

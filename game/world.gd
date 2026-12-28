@@ -27,6 +27,7 @@ const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
+const Strays = preload("res://strays.gd")
 const Dragged = preload("res://dragged.gd")
 const Furrows = preload("res://furrows.gd")
 const Moonpool = preload("res://moonpool.gd")
@@ -64,6 +65,7 @@ var people := {}
 var dev := false      # a development server (host.gd): F7 changes bodies
 var drops := {}
 var furrows = Furrows.new()     # where bodies were dragged
+var strays := Strays.new()   # the lost lights that healers bring home
 var adrift := {}      # who is a small light just now (wisp.gd): who -> Guest
 var serial := 0
 var tick := 0
@@ -585,6 +587,7 @@ func leave(who: String):
 	# goes out.
 	g.dirty = g.dirty or not Moonlight.idle(g.book) or g.book.holding(Wardrobe.TORCH)!=""
 	Moonlight.put_out(g.book)
+	g.fight.led = false
 	# And what they had borrowed they owe (loan.gd).
 	if g.book.loan.on or not Loan.idle(g.book):
 		Loan.end(g.book)
@@ -965,6 +968,8 @@ func live():
 			if g.speaker:
 				held[g.speaker] = p
 	elbows.keep(everybody)
+	if strays.busy() or tick%30==0:
+		bring_home(everybody)
 	if not folk.active:
 		return
 	folk.step(DT,clock.hour,near,held)
@@ -973,6 +978,18 @@ func live():
 		grew(coach)
 	if tick%3600==0:
 		news = news.filter(func(n): return tick-n.tick<NEWS_TICKS)
+
+# The lost lights (strays.gd), for whoever is here.
+func bring_home(everybody: Array):
+	var here := []
+	for g: Guest in everybody:
+		if g.peer and g.book.strays.asked:
+			here.append([g.who,g.book])
+	if tick%30==0:
+		strays.look_round(clock.hour,here,adrift.values().map(func(o): return o.light.number))
+	for who in strays.step(DT,clock.hour,here,folk.said):
+		people[who].changed = true
+		people[who].dirty = true
 
 # Who is where: with a hundred travellers, everybody asking after everybody
 # was most of the server's work. The lists give the same answers as asking all
@@ -1014,6 +1031,8 @@ func advance(s,dt:=DT):
 	# Whoever it is after already comes first, and if it keeps after them nobody else
 	# is looked at. Struck from afar, it minds who did it, noticed or not (0.57).
 	var after: Guest = people.get(s.quarry) if s.fright>0 or s.alert else null
+	if after and after.fight.led and after.fight.spares(s):
+		after = null
 	if after and after.up and after.at.distance_to(here)<=Encounter.SLEEP and (s.fright>0 or Encounter.keeps(s,after.at)):
 		choice = s.quarry
 		closest = 0
@@ -1026,7 +1045,7 @@ func advance(s,dt:=DT):
 			if d<closest:
 				closest = d
 			# Nothing notices or keeps after anyone this far.
-			if d>horizon:
+			if d>horizon or g.fight.led and g.fight.spares(s):
 				continue
 			# Challenge (0.40): a challenger counts as nearer than they are.
 			var seems: float = d-g.challenge
@@ -2050,7 +2069,7 @@ func snapshot(viewer: Guest = null,once: Look = null) -> Array:
 	var frame := [tick,players,beasts,extras[0],once.glow if once else sella_glow(),present,lagoon.open,clock.hour,residents,clock.moon,extras[1],shown,extras[2],extras[3]]
 	if viewer and viewer.light:
 		return Wisp.veil(self,viewer,frame)
-	frame.append({"lights":extras[4]} if adrift else {})
+	frame.append({"lights":extras[4]} if adrift or strays.out else {})
 	return frame
 
 # What else there is to see from somewhere: piles, finds among them, the glass on
@@ -2073,6 +2092,8 @@ func extras(viewer: Guest,about: Vicinity = null,always:=false) -> Array:
 	var shines: Array = glass.state() if glass.present() and (not viewer or glass.centre.distance_squared_to(centre)<Sunglass.SEEN*Sunglass.SEEN) and glass.busy() else []
 	var eggs: float = pool.eggs if pool.eggs>0 and (not viewer or pool.within(centre,INTEREST)) else 0.0
 	var lights: Array = Wisp.about(self,viewer,centre,reach_of(viewer)) if adrift else []
+	if strays.out:
+		lights += strays.about(centre,reach_of(viewer))
 	if not always and piles.is_empty() and shines.is_empty() and eggs<=0 and lights.is_empty():
 		return []
 	return [piles,finds,shines,eggs,lights]

@@ -7,6 +7,7 @@ const Coal = preload("res://coal.gd")
 const Earth = preload("res://earth.gd")
 const Moonlight = preload("res://moonlight.gd")
 const Loan = preload("res://loan.gd")
+const Strays = preload("res://strays.gd")
 const Named = preload("res://named.gd")
 const Weapons = preload("res://weapons.gd")
 const Torch = preload("res://torch.gd")
@@ -294,6 +295,8 @@ var moon := Moonlight.blank()
 # What they have borrowed, and what they owe for it (loan.gd). view() tells a client
 # which it has now and which it owes, and no seconds.
 var loan := Loan.blank()
+# Which of the lost lights they have brought home (strays.gd).
+var strays := Strays.blank()
 
 func borrowed() -> String:
 	return seen.get("loan",[""])[0] if viewing else loan.on
@@ -1276,6 +1279,8 @@ func record() -> Dictionary:
 		data["moon"] = moonlit
 	if Loan.kept(self)>0:
 		data["sun"] = Loan.kept(self)
+	if not Strays.bare(self):
+		data["strays"] = strays.duplicate(true)
 	if not Earth.bare(earth):
 		data["earth"] = earth
 	if crafts:
@@ -1511,6 +1516,7 @@ func restore_record(data):
 	dark = has_ember() and out is bool and out
 	moon = Moonlight.read(data.get("moon"))
 	loan = Loan.read(data.get("sun"))
+	strays = Strays.read(data.get("strays"))
 	var warmth = data.get("coal")
 	coal = clampi(int(warmth),Coal.NONE,Coal.enough()) if profession!="Healer" and not has_ember() and (warmth is float or warmth is int) else Coal.NONE
 	if data.get("version",1)<6:
