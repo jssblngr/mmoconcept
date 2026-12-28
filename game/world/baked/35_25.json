@@ -1353,7 +1353,7 @@
 		{"name":"DeepLights2","creature":"wisp","count":3,"at":[6793.5,4836.5],"variant":"lost_wisp"},
 		{"name":"DeepLights22","creature":"wisp","count":3,"at":[6899.5,4803.5],"variant":"lost_wisp"},
 		{"name":"DeepLights60","creature":"wisp","count":3,"at":[6879.5,4929.5],"variant":"lost_wisp"},
-		{"name":"DeepStones35_25a","creature":"grafted","count":13,"at":[6745.5,4875.5]}
+		{"name":"DeepStones35_25a","creature":"grafted","count":12,"at":[6745.5,4875.5]}
 	],
 	"residents": [],
 	"regions": [],

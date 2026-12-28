@@ -31,4 +31,4 @@ things = PackedFloat32Array(22, -87.2, 13.06, 91.7, 253, 0.91, 24, -78.0, 12.67,
 [node name="DeepStones33_25a" type="Node3D" parent="Markers" instance=ExtResource("5_r5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103.50, 0, -39.50)
 creature = "grafted"
-count = 13
+count = 12

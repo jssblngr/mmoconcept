@@ -139,11 +139,11 @@ func beasts():
 # The creator's word, 28 December: 3 to 5 at a time as by the fort, and 5 to 7 from 900 metres in.
 func packs():
 	var all: Array = motion.map.dens
-	var seen_ := {9:[99,0],13:[99,0]}
+	var seen_ := {9:[99,0],12:[99,0]}
 	for d in all.filter(func(q): return q.creature=="grafted"):
-		check(int(d.count)==(13 if Deep.depth(d.at)>=900.0 else 9),"%s has as many stones as it should (%d)" % [d.name,d.count])
+		check(int(d.count)==(12 if Deep.depth(d.at)>=900.0 else 9),"%s has as many stones as it should (%d)" % [d.name,d.count])
 	var some: Array = all.filter(func(q): return q.name.begins_with("DeepStones"))
-	for many in [9,13]:
+	for many in [9,12]:
 		motion.map.dens = some.filter(func(q): return int(q.count)==many).slice(0,3)
 		check(motion.map.dens.size()==3,"there are some of %d" % many)
 		for morning in 14:
@@ -158,8 +158,8 @@ func packs():
 					var n := Shun.pack(w.habitat,s).size()
 					seen_[many] = [mini(seen_[many][0],n),maxi(seen_[many][1],n)]
 	motion.map.dens = all
-	print("awake among nine: ",seen_[9]," · among thirteen: ",seen_[13])
-	check(seen_[9][0]>=3 and seen_[9][1]<=4 and seen_[13]==[5,7],"as many wake as the creator said")
+	print("awake among nine: ",seen_[9]," · among twelve: ",seen_[12])
+	check(seen_[9][0]>=3 and seen_[9][1]<=4 and seen_[12]==[5,7],"as many wake as the creator said")
 
 # deep.gd, art/deep.gdshaderinc and tools/penobay/deep.py each have the sums.
 func agree():

@@ -45,4 +45,4 @@ count = 2
 [node name="DeepStones34_21a" type="Node3D" parent="Markers" instance=ExtResource("6_r6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.50, 0, -105.50)
 creature = "grafted"
-count = 13
+count = 12

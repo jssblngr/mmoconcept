@@ -72,7 +72,7 @@ Ask Rook what's beyond the trees, Brin who comes in by the gate, and Oswin who's
 - **The lost lights** go slowly east by night for 44 m, go out, and another comes after. In Don't they go to the curtain.
 - **Nothing new.** The Hollow and the Veils come later.
 
-- **How many come at once.** *The creator's word, 28 December, to "Should the packs be larger, 5 to 7, from about 900 metres in?": "yes".* From 900 m in a lot has thirteen stones, and five to seven of them aren't. Nearer it is as by the fort.
+- **How many come at once.** *The creator's word, 28 December, to "Should the packs be larger, 5 to 7, from about 900 metres in?": "yes".* From 900 m in a lot has twelve stones, and five to seven of them aren't. Nearer it is as by the fort.
 - **What that means in a fight.** *Bots, three nights each, three people back to back with one torch.* Against the larger packs all three were still up after two and a half minutes, as against the smaller. They had lost 36 to 46 Health instead of 25 to 37.
 
 ## How it is made
