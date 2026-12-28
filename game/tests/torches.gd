@@ -171,7 +171,7 @@ func records():
 	check(a.book.save(),"saved")
 	# As after a crash: only the file is left.
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(a.book.file))
-	check(data.version==31.0 and data.burned==900.0 and data.bag.torch==2.0 and data.worn.Left=="torch","the file says so")
+	check(data.version==float(Archive.NEWEST) and data.burned==900.0 and data.bag.torch==2.0 and data.worn.Left=="torch","the file says so")
 	check(Archive.new().valid(data,Wardrobe.ITEMS,Wardrobe.LESSONS),"and is a good one")
 	var again := book_of()
 	check(again.restore(a.book.file),"opens again")

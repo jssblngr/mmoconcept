@@ -60,7 +60,9 @@ const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Loan = preload("res://loan.gd")
 const Dragged = preload("res://dragged.gd")
+const Deep = preload("res://deep.gd")
 const Moonpool = preload("res://moonpool.gd")
 const Residents = preload("res://residents.gd")
 const Coach = preload("res://coach.gd")
@@ -555,6 +557,18 @@ func toggle_light():
 		fight.log_event(word)
 	persist()
 
+# Something from the next door along (loan.gd), once they have learned how to ask.
+func borrow(id: String):
+	if fight.player.health<=0:
+		return
+	if net:
+		net.send("borrow",id)
+		return
+	var word := Loan.begin(book,id)
+	if word:
+		fight.log_event(word)
+	persist()
+
 # F lights the torch or puts it out; with Shift it goes to the other hand. The
 # server decides online, as it does for clothes.
 func toggle_torch(other: bool):
@@ -932,7 +946,12 @@ func _unhandled_input(event):
 				else:
 					play_as(next)
 					try_birth(next)
-			KEY_B: fight.log_event(bearing())
+			KEY_B:
+				# With Shift, development, solo only: borrowing, for a try.
+				if not event.shift_pressed:
+					fight.log_event(bearing())
+				elif not net and not event.is_command_or_control_pressed():
+					try_loan()
 			KEY_F10:
 				if event.shift_pressed:
 					hurt_helper()
@@ -1277,6 +1296,8 @@ func _physics_process(dt: float):
 	making.settle(steps)
 	if book.moon.on and Moonlight.burn(book,dt):
 		persist()
+	if book.loan.on and Loan.run(book,dt):
+		persist()
 	fight.roster.hour = clock.hour
 	fight.roster.sight.look(clock.hour,clock.moonlight(clock.hour,clock.moon),fight.roster.clock,[[motion.point,fight.player.facing,book.torch_gives(),fight.care.equipped(book),motion.rain(),preload("res://shun.gd").blue(Moonlight.shown(book))]] if fight.player.health>0 and motion.storey==0 else [])
 	if fight.player.health>0:
@@ -1301,6 +1322,8 @@ func _physics_process(dt: float):
 			fight.step(heading,following,dt)
 		if helper_hurt and helper_level==motion.storey:
 			motion.block(before,[helper_at])
+		if hurt_friends:
+			motion.block(before,hurt_friends.places())
 		motion.carry(making.tow("")*dt)
 		make(heading)
 		if motion.map.gates and motion.point!=before and book.Toll.watch(book):
@@ -1312,6 +1335,9 @@ func _physics_process(dt: float):
 			tend(heading,following and not aboard(),dt)
 		if helper_hurt:
 			helper_hurt.care.advance(helper_state,dt)
+			Loan.grow(helper_hurt,dt)
+		if hurt_friends:
+			hurt_friends.step(dt)
 		recover(dt)
 		save_clock += dt
 		dirty = dirty or spirit!=fight.player.spirit or before!=motion.point or hp!=fight.player.health or balance!=fight.player.balance or facing!=fight.player.facing
@@ -1382,6 +1408,8 @@ func weathered():
 		weather.new_stars.tidy(weather.day)
 		if weather.new_stars.changed:
 			weather.new_stars.changed = not Vault.write_json("user://"+weather.new_stars.FILE,weather.new_stars.record())
+	if Loan.pay(book,World.WEATHER_TICKS*World.DT):
+		persist()
 	if fight.player.health>0 and book.holding(book.TORCH) and weather.douses(motion.rain(),World.WEATHER_TICKS*World.DT,randf()) and book.hold(book.TORCH,""):
 		refresh()
 		fight.log_event(weather.DOUSED)
@@ -1448,6 +1476,8 @@ func live(dt: float):
 	var held := {talk.speaker:motion.point} if talk.visible else {}
 	folk.step(dt,clock.hour,near,held)
 	coach.step(dt,clock.day,near,held)
+	if coach.fight:
+		Loan.grow(coach.fight,dt)
 	if coach.changed and get_tree().current_scene==self:
 		coach.changed = not Vault.write_json("user://"+Coach.FILE,coach.short)
 	for line in folk.said:
@@ -1593,6 +1623,36 @@ func lend_light():
 	refresh()
 	fight.log_event("Lent until you quit. Shift+F3 gives it back." if Moonlight.lent else "Given back.")
 
+# Development, solo only: Shift+B makes them a Fighter of 500 ranks who can borrow
+# from the Sun, pressed again a healer who can from the Moon, with three friends who
+# are hurt, and then whoever they were. Nothing is saved in between.
+var hurt_friends             # hurt_friends.gd
+func try_loan():
+	if net or voyage or aboard() or fight.player.health<=0 or stage.at_it:
+		return
+	if book.lent or book.trying:
+		fight.log_event("Development · first give back what U or Z lent you")
+		return
+	free_hands()
+	if hurt_friends:
+		hurt_friends.queue_free()
+		hurt_friends = null
+		Loan.give_back(book)
+		fight.log_event("Development · you are yourself again, and owe nothing for the try")
+		persist()
+	elif book.before:
+		Loan.end(book)
+		Loan.try_on(book,Loan.FLOURISH)
+		hurt_friends = load("res://hurt_friends.gd").new()
+		hurt_friends.coast = self
+		add_child(hurt_friends)
+		hurt_friends.gather()
+		fight.log_event("Development · a healer who can borrow from the Moon. Press into your friends. Shift+B: yourself")
+	else:
+		Loan.try_on(book,Loan.KINDLE)
+		fight.log_event("Development · a Fighter who can borrow from the Sun. Nothing is saved. Shift+B: a healer")
+	refresh()
+
 # Development, solo only: F10 leaves a helper standing where you are, or
 # moves them there; F10 beside them sends them away. They press whatever
 # they stand on and count as company. Never online.
@@ -1674,7 +1734,7 @@ func hurt_helper():
 
 # Whom a Healer can press into in solo play.
 func patients() -> Array:
-	return [fight.care.practice_patient,helper_hurt,coach.fight if coach else null].filter(func(one): return one!=null)
+	return ([fight.care.practice_patient,helper_hurt,coach.fight if coach else null]+(hurt_friends.fights() if hurt_friends else [])).filter(func(one): return one!=null)
 
 # Models only for the creatures in sight: the region holds thousands. Beyond
 # the farthest corner at full zoom they go on living without being posed.
@@ -1796,8 +1856,11 @@ func present(travel: Vector2, dt: float):
 	neighbors.animate(motion.point,dt,stream)
 	for b in bundles:
 		b.marker.visible = motion.storey==0
+	if hurt_friends:
+		hurt_friends.show_them(dt)
 	if helper:
 		helper.visible = helper_level==motion.storey and drift.shows(helper_at)
+		helper.borrow(Loan.growing(helper_hurt))
 		if not (daze and daze.walks(dt)) and not (friend and friend.walks(dt)):
 			helper.pose(Vector2.ZERO,dt,helper_state,false)
 	update_actions(dt)
@@ -1828,6 +1891,8 @@ func present(travel: Vector2, dt: float):
 	hero.from_water = tending
 	if canoe:
 		canoe.advance(dt)
+	if not net:
+		hero.borrow(Loan.shown(book))
 	hero.pose(Vector2.ZERO if drift and drift.out() or aboard() else travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	if furrow_view:
@@ -1902,6 +1967,10 @@ func lie_there():
 func centre_stage() -> Vector3:
 	return drift.focus() if drift and drift.out() and drift.glim else hero.get_global_transform_interpolated().origin
 
+func centre_ground() -> Vector2:
+	var p := centre_stage()
+	return Vector2(p.x,-p.z)
+
 # A word as the last light goes, so a dark night is no surprise.
 const NIGHTFALL := 20.4
 var told_hour := -1.0
@@ -1959,6 +2028,10 @@ func _process(dt: float):
 			light.shelter = 1.0
 		light.shelter = move_toward(light.shelter,roof,dt*1.5)
 		lamps.shelter = light.shelter
+		var under_trees := 0.0 if below else Deep.closed(centre_ground())
+		light.closed = move_toward(light.closed,under_trees,dt*.5)
+		light.pale = move_toward(light.pale,0.0 if below else Deep.pale(centre_ground()),dt*.5)
+		lamps.closed = light.closed*.72
 		light.housed = stream.housed() if stream else 0.0
 		lamps.housed = light.housed
 		lamps.house = stream.house if stream else null
@@ -2180,6 +2253,7 @@ func reset(wipe: bool):
 	hud.fight = fight
 	tending = false
 	age = 0
+	book.loan = Loan.blank()       # at full strength is owing nobody
 	for place in creatures.keys():
 		put_away(place)
 	if wipe:

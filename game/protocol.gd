@@ -6,7 +6,7 @@ extends RefCounted
 # Godot Variant encoding (objects are never decoded) except for snapshots,
 # which are packed by hand to stay well under one ENet fragment.
 
-const PROTOCOL := 84
+const PROTOCOL := 86
 const DEFAULT_PORT := 32732
 # A server for many has more than one way in, on the ports after its first
 # (server/doors.gd). "door" in the welcome is the port of another where there is
@@ -574,10 +574,12 @@ static func put_row(s: StreamPeerBuffer,row: Array,roster: Array):
 	# With a torch in either hand, how much it still gives (torch.gd).
 	if TORCH in [row[27],row[28]]:
 		s.put_u8(torch_byte(row[44] if row.size()>44 else 1.0))
+	# Last, what they have borrowed, and whether they go on mending (loan.gd shown).
+	s.put_u8(row[45] if row.size()>45 else 0)
 
 static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 	var row := []
-	row.resize(45)
+	row.resize(46)
 	row[0] = Vector2(s.get_float(),s.get_float())
 	row[1] = Vector2(s.get_float(),s.get_float())
 	row[2] = Vector2(s.get_float(),s.get_float())
@@ -648,6 +650,7 @@ static func get_row(s: StreamPeerBuffer,places: Dictionary) -> Array:
 		row[38] = s.get_u8()
 	row[40] = s.get_u8()/255.0 if low else 1.0
 	row[44] = s.get_u8()/Torch.STEPS if TORCH in [row[27],row[28]] else 0.0
+	row[45] = s.get_u8()
 	return row
 
 static func torch_byte(gives: float) -> int:

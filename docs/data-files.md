@@ -17,6 +17,7 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | [peoples.json](../game/data/peoples.json) | **Spoilers.** Since 0.82, what each people is born with (`born`), whether shared worlds have births (`online`, since 0.91), the line for a blow with nothing behind it, and what Tarn says about one more crossing. The game refuses the file unless everybody has 40 ranks of gifts and 20 of shortfalls, or 20 and none for a Human. [Measure](peoples.md#how-the-gap-closes) before changing a number. |
 | [ember.json](../game/data/ember.json) | **Spoilers.** Since 0.62, how a Traveller becomes a Healer, and since 0.80 how a Fighter comes by an ember: what is said at every step of it, and by whom. `enough` is how many people have to be helped. |
 
+| [loans.json](../game/data/loans.json) | **Spoilers.** Since 0.95, borrowing: how long somebody has it and how long they owe it, how much it is, how many ranks it takes, who teaches it and every word said. [What it is](teachers.md#borrowing-from-next-door) |
 | [classes.json](../game/data/classes.json) | **Spoilers.** Solo play only: [the chart in the ledger](decisions.md#25-december--the-chart-in-the-ledger). The classes, who tells about each and in what words, where their icons stand, what Orla and Tovin say to whoever leans, and how fast the marker moves. |
 
 Each file starts with an `about` line that explains its fields.
@@ -77,7 +78,7 @@ In teachers.json, `standing` holds how much each skill counts toward a traveller
 
 `helping` (0.48) holds what a traveller learns by helping in easier country: `part` of what their companion learned, within `near` metres, having mended within `lately` seconds, and the two log lines (no digits). See [who learns from a kill](economy.md#who-learns-from-a-kill).
 
-`titles` (0.68) is what players see in place of a skill's id. To rename Kindling, change it there and nowhere else: saves, pictures and the rest of the file go by the id.
+`titles` (0.68) is what players see in place of a skill's id. Kindling is shown as Open Hand since 0.95. To rename a lesson, change it there and nowhere else: saves, pictures and the rest of the file go by the id.
 
 `spirit` (0.68) holds how much Spirit `returns` a second to anybody untrained and how long it `waits` after use (three seconds at most). `mending` holds how a new Healer mends: `first` Health a second, `spends` Spirit a second until each Health is down to `cheapest`. `own` is the Health a second they mend themselves, before Solace, and `own_spends` the Spirit for each. The skill's numbers under `ranks` are Health a second, added to `first`.
 

@@ -16,9 +16,14 @@ const GAP := 6.0
 const FIRST := ["sword","torch","stone","bow","mend","still"]
 # What there was no place for yet when a bar was kept without its "|" (0.63).
 const NEWER := ["still"]
+# And what there is no place for on anybody's first bar. It comes by itself, on the day
+# it is learned. EDITION goes up whenever something is added: a bar kept before that has
+# never heard of it, and one kept since may have been cleared of it on purpose.
+const LATER := ["kindle","flourish"]
+const EDITION := "2"
 var coast
 var layout := FIRST.duplicate()
-var coming := []            # not theirs yet, and put out of its place: see welcome()
+var coming := LATER.duplicate()     # not theirs yet, or put out of its place: see welcome()
 var whose := "nobody"
 var hover := -1
 var struck := -1            # pressed just now, and for how long it still shows
@@ -124,6 +129,10 @@ func welcome():
 			if layout[free]:
 				coming.append(layout[free])
 			layout[free] = id
+			if id in LATER:
+				coast.fight.log_event("%s is on %d." % [Deeds.title(coast,id),free+1])
+		elif id in LATER:
+			coast.fight.log_event("Press A, point at %s, then press the number you want it on." % Deeds.title(coast,id))
 		keep()
 
 func clear(i: int):
@@ -132,7 +141,7 @@ func clear(i: int):
 
 func start_over():
 	layout = FIRST.duplicate()
-	coming.clear()
+	coming = LATER.duplicate()
 	keep()
 
 # Which number does this, from 1, or 0.
@@ -152,13 +161,13 @@ func real() -> bool:
 
 func keep():
 	if real():
-		Profile.keep(coast.net,"bar",{traveller():",".join(layout)+"|"+",".join(coming)})
+		Profile.keep(coast.net,"bar",{traveller():",".join(layout)+"|"+",".join(coming)+"|"+EDITION})
 	coast.panel.queue_redraw()
 
 func recall():
 	whose = traveller()
 	layout = FIRST.duplicate()
-	coming = []
+	coming = LATER.duplicate()
 	if not real():
 		return
 	var file := ConfigFile.new()
@@ -177,7 +186,10 @@ static func read(line: String) -> Array:
 # What is still to come and has no place among them.
 static func later(line: String,places: Array) -> Array:
 	var out := []
-	for id in line.get_slice("|",1).split(",") if "|" in line else NEWER:
+	var known_: Array = Array(line.get_slice("|",1).split(",")) if "|" in line else NEWER
+	if line.get_slice_count("|")<3:
+		known_ = known_+LATER
+	for id in known_:
 		if Deeds.ALL.has(id) and id not in places and id not in out:
 			out.append(id)
 	return out

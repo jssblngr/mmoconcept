@@ -26,12 +26,15 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 if __package__:
-    from . import frontier, places, prowl, wilds
+    from . import deep, deep_places, frontier, places, prowl, stones, wilds
     from .landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 else:
+    import deep
+    import deep_places
     import frontier
     import places
     import prowl
+    import stones
     import wilds
     from landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 
@@ -149,6 +152,7 @@ ALL_ROADS = [
     (ROAD_RIM, 3.0),
     (ROAD_TIMBER, 3.6),
     *[(line, r) for line,(_,r) in zip(FOOTPATHS,frontier.TRAILS)],
+    *deep.roads(),
 ]
 
 # Width and depth of each stand in the first corner. Deciduous shelter belts
@@ -838,6 +842,7 @@ def populate_world(builders, land):
         broad = {"mossy_rock_b":1.0,"mossy_rock_e":.62,"pitted_boulder":.78}[kind]
         prop("res://props/rocks/%s.tscn" % kind, x, n, i*67%360, round(r/broad,2), y=-.45-.16*r)
     places.place(prop, marker, land, land.water)
+    deep_places.place(prop, marker, land)
     write_roads()
     crags(prop, land)
     old = {k:b for k,b in builders.items() if k in frontier.old_tiles()}
@@ -846,6 +851,7 @@ def populate_world(builders, land):
     wilds.settle(builders, land, ALL_ROADS)
     wilds.grow(builders, land, ALL_ROADS)
     prowl.place(builders)
+    stones.place(builders)
 
 
 def write_roads():
@@ -855,6 +861,11 @@ def write_roads():
     names = {id(v):n.title() for n,v in vars(frontier).items() if n.isupper()}
     for (line,_),path in zip(frontier.TRAILS,FOOTPATHS):
         lines[names[id(line)]] = path
+    for name,line in (("Middle",deep.MIDDLE),("North",deep.NORTH),("South",deep.SOUTH)):
+        lines["Deep"+name] = deep.wound(deep.MOUTH)+deep.wound(line)[1:]+deep.wound(getattr(deep,"PASS_"+name.upper()))[1:]
+        end = {"Middle":4214,"North":4886,"South":3642}[name]        # the curtain
+        while lines["Deep"+name][-1][1]>end:
+            lines["Deep"+name].pop()
     out = {k:[[round(float(x),1),round(float(n),1)] for x,n in v] for k,v in lines.items()}
     (ROOT/"game"/"tests"/"roads.json").write_text(json.dumps(out,indent=None,separators=(",",":"))+"\n")
     supply_road()
@@ -1163,6 +1174,8 @@ def main():
     # clear of trees. These know where the roads go.
     import signs
     signs.write(signs.plan())
+
+    stones.pines()
 
     overview(land, keys).save(ROOT / "docs" / "art" / "penobay-overview.png", optimize=True)
     print("Done! Next run: godot --headless --path game -s world/rebake.gd", flush=True)

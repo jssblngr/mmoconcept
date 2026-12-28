@@ -199,7 +199,7 @@ static func advance(e,s,dt: float):
 	var k: Dictionary = s.definition
 	if not s.settled_shore and (k.habit=="lure" or k.get("shore",0.0)>0):
 		s.settled_shore = true
-		s.shore = water_near(e,s)
+		s.shore = s.den+drifting(s.den)*k.drifts*.8 if k.get("drifts",0.0)>0 else water_near(e,s)
 	match k.habit:
 		"herd": herd(e,s,dt)
 		"flock": flock(e,s,dt)
@@ -944,6 +944,9 @@ static func lure(e,s,dt: float):
 	s.pose = Pose.EASY
 	var bob := Vector2(sin(s.clock*.7+s.id%9),cos(s.clock*.53+s.id%5))*.6
 	if d>=k.watch_radius or e.motion.point.distance_to(s.den)>k.leash:
+		if k.get("drifts",0.0)>0:
+			drift(e,s,k,bob,dt)
+			return
 		s.point = s.point.move_toward(s.den+bob*3,k.patrol_speed*dt)
 		return
 	# Come at it and it runs, as fast as anybody can. It never attacks.
@@ -967,6 +970,27 @@ static func lure(e,s,dt: float):
 	s.facing = s.point.direction_to(e.motion.point)
 	s.pose = Pose.CALL if s.point.distance_to(goal)<1.4 else Pose.EASY
 	s.point = s.point.move_toward(goal,minf(k.flee_speed,s.point.distance_to(goal)*4)*dt)
+
+# SPOILERS. Those deep in the Blackspruce all go one way, slowly, and go out, and another
+# comes after. Something is reeling them in: from anywhere it is eastward, and by the ridges
+# to the broadest of the passes (tools/penobay/deep.py).
+const REELED := Vector2(7383,4232)
+const REEL := 1.1            # metres a second
+const OUT := 5.0             # seconds between one going out and the next
+static func drifting(from: Vector2) -> Vector2:
+	return from.direction_to(REELED) if from.distance_to(REELED)<330.0 and from.y>4020 else Vector2.RIGHT
+
+static func drift(e,s,k: Dictionary,bob: Vector2,dt: float):
+	var way := drifting(s.den)
+	var takes: float = k.drifts/REEL
+	var at := fposmod(e.roster.clock+s.id*17.3,takes+OUT)
+	var goal: Vector2 = s.den+way*(at*REEL-k.drifts*.35)+way.orthogonal()*((s.id%7-3)*1.6+1.6*sin(at*.19+s.id))+bob
+	if at>takes or s.point.distance_to(goal)>k.drifts*.5:
+		s.pose = Pose.HIDE
+		s.point = goal if at<=takes else s.den-way*k.drifts*.35
+		return
+	s.facing = way
+	s.point = s.point.move_toward(goal,3.0*dt)
 
 # Straight away from them while there is room, and along the edge of its ground
 # or past them when there is none.

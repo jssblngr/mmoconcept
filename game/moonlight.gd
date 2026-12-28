@@ -33,16 +33,18 @@ const NEVER := -1
 static func blank() -> Dictionary:
 	return {"night":NEVER,"left":0.0,"told":false,"cold":0.0,"on":false}
 
-# What is saved of it.
-static func kept(moon: Dictionary) -> Dictionary:
+# What is saved of it. owing: whether they have something of the Moon's just now that
+# they will be cold for (loan.gd).
+static func kept(moon: Dictionary,owing:=0.0) -> Dictionary:
 	var out := moon.duplicate()
+	out.cold = maxf(out.cold,owing)
 	out.erase("on")
 	return out
 
 # A save's word for it. Whatever is spoilt is as if it had never been.
 static func read(saved) -> Dictionary:
 	var out := blank()
-	if not saved is Dictionary or not number(saved.get("night"),0,1e7) or not number(saved.get("left"),0,GIFT.lasts+LESSON.most*RANK.lasts) or not saved.get("told") is bool:
+	if not saved is Dictionary or not number(saved.get("night"),NEVER,1e7) or not number(saved.get("left"),0,GIFT.lasts+LESSON.most*RANK.lasts) or not saved.get("told") is bool:
 		return out
 	var cold = saved.get("cold",0.0)
 	out.merge({"night":int(saved.night),"left":float(saved.left),"told":saved.told,"cold":float(cold) if number(cold,0,COLD.lasts) else 0.0},true)
@@ -174,10 +176,11 @@ static func put_out(book) -> String:
 	book.fight.motion.lit = 0.0
 	return chill(book)
 
-# The cold begins, or begins again. Said only to somebody who was warm.
-static func chill(book) -> String:
+# The cold begins, or begins again. Said only to somebody who was warm. It is one and the
+# same cold whatever it is from, and a short one never cuts a longer one off.
+static func chill(book,lasts_:=float(COLD.lasts)) -> String:
 	var warm_: bool = book.moon.cold<=0
-	book.moon.cold = float(COLD.lasts)
+	book.moon.cold = maxf(book.moon.cold,lasts_)
 	book.fight.player.cold = true
 	return COLD.feels if warm_ else ""
 

@@ -16,6 +16,7 @@ const Pose = preload("res://pose.gd")
 const Temper = preload("res://temper.gd")
 const Country = preload("res://country.gd")
 const Shun = preload("res://shun.gd")
+const Loan = preload("res://loan.gd")
 # Creature kinds live in data/creatures.json, names in data/names.json, dens
 # on the workshop tiles (den markers). A kind is numbers plus a habit; every
 # habit is implemented below and nothing here names a particular kind.
@@ -1737,7 +1738,8 @@ func blow(target: Creature,opening: bool,who: String,tick: int):
 		var sure := Training.sure(player.hand,target.definition.lesson)
 		# A weapon may do part of a blow, or more than one. What is left over
 		# stays in the wound, as with an arrow.
-		target.pierced += (2 if opening or rng_double(target,sure) else 1)*Weapons.force(player,target.definition)*Shun.softened(self,target)
+		var soft := Shun.softened(self,target)
+		target.pierced += (2 if opening or rng_double(target,sure) else 1)*Weapons.force(player,target.definition)*soft*Loan.force(player,soft>=Shun.SOFT[1])
 		var damage := floori(target.pierced+1e-6)
 		target.pierced = maxf(0,target.pierced-damage)
 		target.health = maxi(0,target.health-damage)
@@ -1786,12 +1788,15 @@ func pierce(target: Creature,force: float,who:="",tick:=0) -> int:
 	if wide>0 and target.definition.get("elusive",0.0)<=0 and rng.randf()<wide:
 		log_event("Your arrow glances off the %s." % target.definition.name)
 	else:
+		if player.kindled>1:
+			force *= Loan.force(player,Shun.softened(self,target)>=Shun.SOFT[1])
 		target.pierced += force*(2 if rng_double(target) else 1)
 		target.flash = .16
 		if target.pierced>=1-1e-6:
-			target.pierced = maxf(0,target.pierced-1)
-			target.health = maxi(0,target.health-1)
-			dealt = 1
+			# On borrowed warmth one arrow may do more than one.
+			dealt = floori(target.pierced+1e-6) if player.kindled>1 else 1
+			target.pierced = maxf(0,target.pierced-dealt)
+			target.health = maxi(0,target.health-dealt)
 			if who:
 				target.contributors[who] = tick
 		if target.health==0:

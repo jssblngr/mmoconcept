@@ -68,6 +68,7 @@ func fight(party: Array,foe: Array,seed: int,limit:=150.0,ties:=[]) -> Dictionar
 		people.append(g)
 	for tie in ties:
 		w.sharing.links.get_or_add(NAMES[tie[0]],{})[NAMES[tie[1]]] = {"mature":0.0,"carry":0.0}
+	begins(w,people)
 	var raises := 0
 	var departed := 0
 	var seconds := limit
@@ -95,6 +96,7 @@ func fight(party: Array,foe: Array,seed: int,limit:=150.0,ties:=[]) -> Dictionar
 				raises += 1
 			elif g.get_meta("was")>0 and hp<=0:
 				fell += 1
+	ends(people)
 	var alive := people.filter(func(g): return not g.has_meta("gone") and g.fight.player.health>0)
 	var won := foes.all(func(s): return s.health<=0)
 	var learned := people.map(func(g): return g.book.practice-g.get_meta("initial"))
@@ -102,6 +104,12 @@ func fight(party: Array,foe: Array,seed: int,limit:=150.0,ties:=[]) -> Dictionar
 	for g in alive:
 		health += g.fight.player.health/g.fight.player.vitality/people.size()
 	return {"won":won,"clean":won and alive.size()==people.size(),"seconds":seconds,"raises":raises,"fell":fell,"departed":departed,"learned":learned,"health":health}
+
+# For whoever measures something else besides (borrowing.gd).
+func begins(_w,_people: Array):
+	pass
+func ends(_people: Array):
+	pass
 
 func many(party: Array,foe: Array,seeds: int,ties:=[]) -> Dictionary:
 	var out := {"won":0.0,"clean":0.0,"seconds":0.0,"raises":0.0,"fell":0.0,"health":0.0,"learned":[]}

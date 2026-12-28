@@ -64,7 +64,7 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 | `character_studio` | Knew nothing of hands that hang at ease, or of a tabard and a coat without a hood, all made on 25 December | Allows an empty hand 16 degrees at a run, where the most is 15.4. Before the arms were put right it was 40 |
 | `expedition`, `relief`, `west` | They walked the land as it was before the map was redrawn | [Moved to today's land](#the-land-can-be-walked) the same day |
 | `hands`, later that day | Red on two branches by luck. It allowed a busy scene of works 0.3 ms a step by the stopwatch, and GitHub's machines aren't equally fast: 0.314 and 0.317 ms on two slow ones, where the step without works was slower as well (0.29 and 0.33 ms, against 0.22 on the test computer). On every machine looked at, the works cost about as much as the rest of the step | A slower machine is allowed as much more as it is slower, up to twice. With the works slowed on purpose it still fails, on a quiet computer and on a busy one |
-| `scribe`, later that day | Red on `main` by luck, and green on the same commit an hour before. A save that fails is tried again on the world's next step. The test tried that with the disk still refusing, let the disk write again, and looked one step too early if the writing thread was a hair slow. The save was there a step later | Waits until the second try has failed as well. With a slower thread the old test failed 7 times in 12 and this one never. If the game doesn't try again, it still fails |
+| `scribe`, later that day | Red on `main` by luck, on a commit that had just been green on its branch. A save that fails is tried again on the world's next step. The test tried that with the disk still refusing, let the disk write again, and looked one step too early if the writing thread was a hair slow. The save was there a step later | Waits until the second try has failed as well. With a slower thread the old test failed 7 times in 12 and this one never. If the game doesn't try again, it still fails |
 
 **Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
 
@@ -3438,6 +3438,16 @@ Version 0.92.0, protocol 83, archive 30 as before. The creator, of fishing with 
 
 **Needs the Mac.** Whether **Q** is easy to find, whether the colours of the float read at a glance, whether losing a lure is a sting or a nuisance, and the whole [route](crafting/fishing.md#mac-route).
 
+## 0.94 · The woods go on
+
+Version 0.94.0, protocol 85, archive 31, tile check `26aca9ccfc54`. Everything about it is on [its spoiler page](deep-forest.md).
+
+`tests/deep.gd` is new: every place can be reached, nobody gets out at the far side or behind a curtain, no ground is cut off, the lanes can be walked, and how many wake in a pack. `tests/deep_views.gd` draws pictures.
+
+**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** 0 failures in the seven core suites (route, combat, traveler, hunt, replay, settlement, respawn), `life.sh`, `shared.sh`, `online.sh`, `tools/shun.sh`, `tools/torches.sh`, accounts, sharing, `select -- client`, deep, dragged, shun, torches, tiles, chunking, workshop, content, creatures, roads, danger, folk, needs, tone, wire, shared, named, weapons, night, satchel, relief, reach, expedition, hands and balance. The bake: 1026 tiles, 0 problems.
+
+**Not tried on a Mac.** Nobody has heard its sounds, and nobody knows how smoothly it runs there.
+
 ## 0.93 · Torches burn out
 
 Version 0.93.0, protocol 84, archive 31. [What was decided](decisions.md#28-december--torches-burn-out) · [How it works](technical-architecture.md#093--torches-burn-down)
@@ -3455,3 +3465,41 @@ Version 0.93.0, protocol 84, archive 31. [What was decided](decisions.md#28-dece
 - **Joined with 0.91.0 the same day,** and all thirteen groups of the [tests that run by themselves](#tests-that-run-by-themselves) are green on `689f274c`, the native part and `tools/torches.sh` among them.
 - **Not run:** throng and battle, which only measure.
 - **Not tried on a Mac.** The pictures were drawn on Linux, both ways the game can draw. Nobody has heard the crackling yet, and nobody has played a whole night with one torch.
+
+## 0.95 · Something borrowed
+
+Version 0.95.0, protocol 86, archive 32, tile check `26aca9ccfc54` as in 0.94. [What was decided](decisions.md#28-december--something-borrowed) · [How it works](technical-architecture.md#095--borrowing) · [Who teaches it, with spoilers](teachers.md#borrowing-from-next-door)
+
+`tests/loan.gd` is new: how long, how much, what is owed and for how long, that falling, signing out and a crash don't get round it, spoilt and older saves, what lives in the Blackspruce, a healer's hand with and without Spirit, two healers on one friend, both teachers, a shared world, the bar, and Shift+B with nothing of it saved. `sh tools/loan.sh` plays it with a real server and two clients. One claims a gift they never learned and gets nothing. Each sees the other's. One signs out with it on them and comes back owing all of it. `tests/loan_views.gd` draws pictures.
+
+![A Fighter who has borrowed, by day and by night, and a healer whose friends go on mending](art/borrowing/strip.jpg)
+
+**Is it worth it?** `tests/borrowing.gd`: two Fighters and a healer, all bots, on the real server world. Forty hard fights a row, each after an easy one, with a minute's rest after every fight. What is owed is still owed in the next. *Never* is without it, *free* as soon as they are in a fight and owe nothing, and *needed* when somebody is below half (Fighters) or two are hurt and one of them badly (the healer). Won means everything was felled, clean that all three were standing. In the last column a Fighter's blows are two fifths heavier and not half.
+
+| Ranks | Against | Never: won, clean | Free | Needed | Needed, at 0.4 |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 500 | three lichen mossbacks | 16, 16 | 2, 2 | 40, 40 | 36, 36 |
+| 500 | three brown bears | 7, 5 | 5, 3 | 29, 27 | 27, 25 |
+| 1,000 | four lichen mossbacks | 24, 24 | 26, 26 | 40, 39 | 39, 38 |
+| 1,000 | four brown bears | 21, 15 | 23, 20 | 36, 28 | 34, 29 |
+| 2,000 | five lichen mossbacks | 32, 32 | 28, 28 | 39, 37 | 38, 36 |
+| 2,000 | six brown bears | 12, 10 | 14, 11 | 27, 22 | 28, 23 |
+| | **of 240** | **112, 102** | **98, 90** | **211, 193** | 202, 187 |
+
+- **It is right by the measure that was set:** waiting for the moment wins clearly more, and pressing it whenever one can wins no more than never. At 500 ranks that even loses fights.
+- **It is strong when it's kept.** From about half of the hard fights to nearly nine in ten.
+- **Two fifths in place of half hardly changes that.** So if it is too strong, the size of a Fighter's part is not the number to change.
+- **At 2,000 ranks the price is still felt:** *free* won 42 of 80 there, and *never* 44.
+- **Alone at 500 ranks,** sixteen fights each: a brown bear was felled twice without it and eight times with it. A lichen mossback took 18.7 seconds without and 13.1 with it.
+- **With hard fights back to back,** nothing easy between, *free* and *needed* are the same thing, and whoever borrows in one goes into the next owing. Measured at 60 to 400 ranks, before the creator set it at 500, that could lose more than it won.
+- **These are bots.** They never step back, and they press at exactly the right moment. The fights were chosen so that a company without it loses about half.
+
+**No standing still the first time.** Counted with Mesa on Linux: without the loading screen the first press has 10 programs to work out, and with it none.
+
+**Drawn both ways on Linux,** with OpenGL and with `--rendering-method mobile` on a software Vulkan, on a bare ground: the colours agree. By night the air about somebody is a little stronger with Mobile.
+
+**Linux, Godot 4.7.2, isolated saves, 28 December 2026.** GitHub ran every suite, all the scripts with a server and two players, `tools/loan.sh` among them, and the native part. The first time two expectations failed, which still named 0.94's protocol and archive. With those put right all thirteen groups are green, last on `0d5f75ed`.
+
+- **Expectations changed on purpose.** What waits for a place on the bar now has two more in it.
+- **Not tried on a Mac.** Nobody has felt it in a fight yet, and it has no sound of its own.
+- **Not measured:** groups of more than three, Travellers in a company, and what lives in the Blackspruce beyond a blow by itself.

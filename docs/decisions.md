@@ -1736,3 +1736,26 @@ They are gone from today's files. The Git history still has them.
 - **Whoever was here before** has a fresh one, and got two more.
 
 **Not in the game:** making a torch. The catalogue plans two from half a firewood and a resin, and neither of those can be gathered yet.
+
+## 28 December · Something borrowed
+
+*Version 0.95.0.*
+
+**Creator direction.** "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?" "Yes, borrow and pay is great. I just don't like that both healer and scholar borrow from earth." "not sure that healing costing no spirit would be a valuable buff for healers." On the ring of lenders, the prices and mending that goes on by itself: "like it! ship it!"
+
+**Decided by that:** a Fighter borrows from the Sun, a healer from the Moon and, later, a scholar from the Earth. Half as heavy again and then Balance a quarter slower; mending that goes on by itself and then the cold. Fifteen seconds of having it, 120 of owing it. A Traveller gets half.
+
+**And who can have it:** "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you." The quest is not decided and not built, so nobody can learn it yet.
+
+**Chosen for the prototype, not yet by the creator.**
+- **Who teaches it, and all the words.** [With spoilers](teachers.md#borrowing-from-next-door).
+- **A touch is enough,** even from a healer whose Spirit is out. Otherwise it would be no use in the moment it's meant for.
+- **Half the gift, half the debt:** whoever stands between fighting and healing owes for 60 seconds.
+- **A Traveller learns nothing from the Moon.** Without an ember they can mend nobody, so half of it would be half of nothing.
+- **All of it is owed, however little one had of it.** So nobody can sign out to pay less, and falling is dear.
+- **The debt is paid only in the world.** The cold is now kept for everybody who is cold. Until 0.94 it was forgotten for whoever had never been where it usually comes from.
+- **Against what lives in the Blackspruce** a Fighter's gift adds nothing near an ember. The creator chose how strong they are.
+- **Ena's lesson Kindling is shown as Open Hand,** because the gift is called Kindle. Its id stays.
+
+**Not decided:** whether it is too strong when it's kept for the right moment, and the quest. With bots it took a company of three from about half of the hard fights to nearly nine in ten, and a little less for the Fighters hardly changed that ([figures](playtesting.md#095--something-borrowed)).
+

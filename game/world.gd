@@ -26,6 +26,7 @@ const Needs = preload("res://needs.gd")
 const Coal = preload("res://coal.gd")
 const Sunglass = preload("res://sunglass.gd")
 const Moonlight = preload("res://moonlight.gd")
+const Loan = preload("res://loan.gd")
 const Dragged = preload("res://dragged.gd")
 const Furrows = preload("res://furrows.gd")
 const Moonpool = preload("res://moonpool.gd")
@@ -285,10 +286,15 @@ class Guest:
 				dirty = true
 			else:
 				world.alight.append(self)
+		if book.loan.on and Loan.run(book,DT):
+			changed = true
+			dirty = true
 		if tick-received>20 and (active or f.care.self_active or bow.aiming):
 			active = false
 			f.care.release()
 			bow.lower()
+		if p.grows:
+			world.grew(self)
 		if p.health<=0:
 			if m.storey==0:
 				var lies: Vector2 = world.lagoon.bring(m,m.point,DT)
@@ -579,6 +585,10 @@ func leave(who: String):
 	# goes out.
 	g.dirty = g.dirty or not Moonlight.idle(g.book) or g.book.holding(Wardrobe.TORCH)!=""
 	Moonlight.put_out(g.book)
+	# And what they had borrowed they owe (loan.gd).
+	if g.book.loan.on or not Loan.idle(g.book):
+		Loan.end(g.book)
+		g.dirty = true
 	checkpoint(g)
 	if not g.threatened():
 		gone(g)
@@ -639,6 +649,13 @@ func action(g: Guest,number: int,verb: String,id: String,key: String) -> Diction
 		var word := Moonlight.turn(g.book,key=="on",Moonlight.dark_enough(f.motion,clock.hour))
 		if word:
 			f.log_event(word)
+	elif verb=="borrow":
+		# Whether they may, and whether they owe it still, is for the record to say.
+		var word := Loan.begin(g.book,id)
+		if not word:
+			return {}
+		f.log_event(word)
+		g.dirty = true
 	elif verb=="bow" and key in ["on","off"]:
 		if making.busy(g.who):
 			return {}
@@ -892,6 +909,16 @@ func waned(g: Guest):
 	if said:
 		folk.said.append(said)
 
+# What they owe the Sun is paid by the second, and like the cold only while they are here.
+func repaid(g: Guest):
+	if not g.peer or Loan.idle(g.book):
+		return
+	if Loan.pay(g.book,WEATHER_TICKS*DT):
+		g.changed = true
+		g.dirty = true
+	elif fposmod(g.book.loan.sun,KEEPS_COUNT)<WEATHER_TICKS*DT:
+		g.dirty = true
+
 # A lake whose ice is going, and whoever is out on it or on an island in it.
 func thawed(g: Guest):
 	var from: Vector2 = g.fight.motion.point
@@ -922,6 +949,7 @@ func live():
 			thawed(g)
 			turned_over(g)
 			waned(g)
+			repaid(g)
 		var f = g.fight
 		var m = f.motion
 		var p: Vector2 = m.point
@@ -941,6 +969,8 @@ func live():
 		return
 	folk.step(DT,clock.hour,near,held)
 	coach.step(DT,clock.day,near,held)
+	if coach.fight and coach.fight.player.grows:
+		grew(coach)
 	if tick%3600==0:
 		news = news.filter(func(n): return tick-n.tick<NEWS_TICKS)
 
@@ -1387,6 +1417,7 @@ func step():
 	for g: Guest in everybody:
 		if g.heals and (g.fight.care.equipped(g.book) or g.fight.care.practice_patient):
 			offer(g)
+	credit_growth()
 	offering = false
 	hurting = null
 	for g: Guest in everybody:
@@ -1773,6 +1804,28 @@ func credit_aid(helper: Guest,patient,amount: float):
 	if patient.sores:
 		credit_sores(patient,helper,amount,full)
 
+# Somebody goes on mending from a healer's hand that has let go (loan.gd grow). It
+# teaches that healer as if they had held on, told in quarters of a second.
+var growth := {}             # who -> {the healer's fight: Health}
+func grew(soul_):
+	var more := Loan.grow(soul_.fight,DT)
+	if more:
+		var by: Dictionary = growth.get_or_add(soul_.who,{})
+		by[more[0]] = by.get(more[0],0.0)+more[1]
+
+func credit_growth():
+	if growth.is_empty() or tick%15!=0:
+		return
+	var healers := {}
+	for g: Guest in people.values():
+		healers[g.fight.get_instance_id()] = g
+	for who in growth:
+		var patient = soul(who)
+		for id in growth[who]:
+			if patient and healers.has(id):
+				credit_aid(healers[id],patient,growth[who][id])
+	growth.clear()
+
 func fresh_sore(sore: Dictionary) -> bool:
 	return tick-sore.tick<=MENDING.within*60
 
@@ -1901,7 +1954,7 @@ func row_of(who: String) -> Array:
 		# is away, and their gloves.
 		g.book.geared and g.book.body!=Wardrobe.HOODED,g.book.sheathed,g.book.worn.get("Gloves",""),
 		# What a torch in their hand gives.
-		g.book.torch_gives()]
+		g.book.torch_gives(),Loan.shown(g.book)]
 
 # And as anybody else is told it.
 func row_seen(who: String) -> Array:

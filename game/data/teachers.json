@@ -83,7 +83,7 @@
 		"Tidewalking": [],
 		"Moonlight": [0.28, 0.28, 0.44]
 	},
-	"titles": {"Kindling": "Kindling", "Moonlight": "Moonlight", "Watch": "Keeping watch"},
+	"titles": {"Kindling": "Open Hand", "Moonlight": "Moonlight", "Watch": "Keeping watch"},
 	"spirit": {
 		"about": "How Spirit comes back by itself. returns is how much a second for anybody who has trained nothing; Flow, which Kindling, Stewardship and Wellspring give, adds to it (ranks). It waits this many seconds, three at most, after it was last used.",
 		"returns": 0.8,

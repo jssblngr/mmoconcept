@@ -48,6 +48,10 @@ var regen := 0.0
 var spirit_max := 100.0
 var spirit_rate: float = Training.SPIRIT.returns
 var cold := false         # Spirit hardly comes back (moonlight.gd)
+var kindled := 1.0        # how much more each blow does on borrowed warmth (loan.gd),
+var planting := 0.0       # how much of a healer's mending goes on by itself where they touch
+var grows := {}           # whoever does that here: healer's fight -> [Health a second, seconds]
+var low := 1.0            # and how much of their Balance comes back while they pay for it
 # Health a second they give somebody else, and the Spirit for each.
 var ally_rate: float = Training.MENDING.first
 var ally_cost: float = Training.MENDING.spends/Training.MENDING.first
@@ -110,7 +114,7 @@ func steady(dt: float):
 	cooldown = maxf(0,cooldown-dt)
 	drawing = maxf(0,drawing-dt)
 	due = maxf(0,due-dt)
-	balance = minf(capacity,balance+recovery*dt)
+	balance = minf(capacity,balance+recovery*low*dt)
 
 # Long enough to bridge consecutive snapshots and fade on release.
 func glow():

@@ -13,7 +13,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Bram**, road guard (since 0.36) | Brassring, south of the font | everyone | 7 | Fitness, Renewal | Fitness 7 | nothing |
 | **Kest**, Fighter drills (0.36) | west of Bram | Fighters | 5 | Poise, Footwork, Dodge | — | nothing |
 | **Orla**, Fighter captain (0.36) | west of Bram | Fighters | 6 | Aim, Force, Endurance, Vanguard | — | nothing |
-| **Ena**, Healer’s breath (0.36) | east of Bram, by the spring | Healers | 8 | Kindling, Endurance | — | nothing |
+| **Ena**, Healer’s breath (0.36) | east of Bram, by the spring | Healers | 8 | Open Hand (its id is Kindling), Endurance. To Fighters once: [how to borrow](#borrowing-from-next-door) | — | nothing |
 | **Tovin**, Healer practice (0.36) | east of Bram, the hospice | Healers | 9 | Mending, Solace, Stewardship | — | nothing |
 | **Maud**, bonesetter | Bellward, tile 4_10 | Healers | 6 | Reach, Surge | — | nothing |
 | **Hale**, drillmaster | Threadmarket, tile 4_8 | Fighters | 5 | Challenge | — | nothing |
@@ -22,7 +22,7 @@ Everything here is prototype tuning from 0.40 unless marked otherwise ([decision
 | **Oda**, keeper of the ring | the stone ring on the Highsward, tile 12_14 | Healers | 5 | Circle, Wellspring | Circle 10 | another living traveller within 6 m of you |
 | **Brunna**, of the hollow | the hollow on the Reedsward, tile 10_14 at (1980, 2860) | Fighters | 4 | Fury | 5 | combat standing 5 or more (hidden; about 50 ranks for a Fighter). Varn sends Fighters to her at the same moment |
 | **Grell**, houndwife | beside the Holt hounds in Gloamholt, tile 16_10 | everyone | 4 | Houndlore | 8 | a hound hide in your satchel |
-| **Seren**, tidekeeper | on the islet in Moonpool Basin, tile 7_31 | everyone | 5 | Tidewalking | — | reaching her, [by moonlight](#the-way-over-the-lagoon) |
+| **Seren**, tidekeeper | on the islet in Moonpool Basin, tile 7_31 | everyone | 5 | Tidewalking. To healers once: [how to borrow](#borrowing-from-next-door) | — | reaching her, [by moonlight](#the-way-over-the-lagoon) |
 | **Pip**, who keeps the moon eggs | the hill in Moonpool Basin, tile 7_31 | everyone | 4 | Moonlight | — | [having been in the pool](#pips-lesson). Until then Pip says nothing of teaching |
 | **Mab**, by the halfway fire (0.80) | the halfway house on the East Road | everyone | 8 | Keeping watch, Tending | — | nothing. She never calls it training |
 | **Ommet**, brain surgeon | the low-tide islet off the Netting, tile 1_9 | everyone | — | takes out every lesson | — | Pathfinding 2 (or Tidewalking 8) to cross; 15 glints; two-step agreement |
@@ -47,7 +47,7 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 
 | Skill | Teacher | What it does on the server | Numbers |
 |---|---|---|---|
-| **Kindling** (working name, 0.68) | Ena | A blend, and the first lesson for a Healer: Spirit comes back much sooner, with a little Mending and Solace. It replaced Spirit and Flow. The name players see is one line in teachers.json, `titles`. | per rank: 6 Flow, 0.4 Mending, 0.2 Solace |
+| **Open Hand** (0.95, before that Kindling, which is still its id) | Ena | A blend, and the first lesson for a Healer: Spirit comes back much sooner, with a little Mending and Solace. It replaced Spirit and Flow. The name players see is one line in teachers.json, `titles`. | per rank: 6 Flow, 0.4 Mending, 0.2 Solace |
 | **Keeping watch** (0.80) | Mab | A blend, half of the Earth. Counts half as fighting and half as healing. | per rank: 0.4 Force, 0.4 Footwork, 0.35 Poise, 0.15 Endurance |
 | **Tending** (0.80) | Mab | A blend, half of the Sun, and the only lesson that brightens a Fighter's ember. The Flow in it does something for Healers only. | per rank: 0.65 Mending, 4 Flow, 0.4 Solace, 0.1 Endurance |
 | **Reach** | Maud | A Healer's touch carries further than arm's length, for healing and raising. | +0.1 m per rank, at most +1.2 m |
@@ -61,9 +61,9 @@ Numbers updated in 0.48. Town skills are in the [economy table](economy.md#every
 | **Houndlore** | Grell | Evade hounds more often and land more double blows on them. | evasion +1.2% per rank (at most 10%); double blow +5% per rank (at most 40%) |
 | **Tidewalking** | Seren | A blend: Balance recovery, Health recovery, a little Health, a little Pathfinding. | per rank: 0.4 Footwork, 0.3 Renewal, 0.3 Endurance, 0.25 Pathfinding |
 
-**Overlaps, on purpose.** Spirit comes back sooner through Ena (Kindling), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Since 0.68 nobody teaches the size of the pool by itself. Only those last two still add a little to it. Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
+**Overlaps, on purpose.** Spirit comes back sooner through Ena (Open Hand), Tovin (Stewardship: 0.35 Spirit, 0.35 Flow, 0.2 Mending, 0.15 Endurance) or Oda (Wellspring: 0.45 Spirit, 0.5 Flow, 0.06 Raising). Since 0.68 nobody teaches the size of the pool by itself. Only those last two still add a little to it. Raising depth comes from Hesk (4 per rank, capped at 10 ranks, behind Tovin), or slowly from Wellspring and Mending. Pathfinding comes from Wick (fast, capped at 6) or Seren (a quarter rank per Tidewalking rank, uncapped, with other benefits). Hound fighting comes from Houndlore (hounds only, with evasion) or Force (everything). None of this is written anywhere a player sees.
 
-**Combat standing weights** (hidden, 0.48): Fury 1; Tidewalking and Houndlore 0.6; Wellspring and Kindling 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
+**Combat standing weights** (hidden, 0.48): Fury 1; Tidewalking and Houndlore 0.6; Wellspring and Open Hand 0.5; Challenge, Reach, Surge, Circle and Raising 0.4; Pathfinding 0. How they add up is in [economy](economy.md#one-measure-of-standing).
 
 ## How am I doing?
 
@@ -392,3 +392,25 @@ Solo, about five minutes.
 **To judge.** Did you find the rocks by yourself, or would you have given up? Are they too plain, or too faint? In the pool, did something begin before you would have stepped out? Are forty seconds too long, are two minutes of light too short? Is their own light worth the cold? Would you take it for a torch, an ember or the font, from far off? Does it stutter?
 
 **Solo testing.** F10 in solo play leaves a development helper standing where you are; F10 again beside them sends them away. They can stand at the lighthouse’s glass and count as company for Oda. It never works online.
+
+## Borrowing from next door
+
+Since 0.95. *The idea, the ring of lenders, the prices and the healer's gift are the creator's ("like it! ship it!", 28 December). So is when: "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you". Who teaches it and the words are proposals.* Every number and word is in [loans.json](../game/data/loans.json).
+
+| | A Fighter, from the Sun | A healer, from the Moon |
+| --- | --- | --- |
+| On the bar | Kindle | Flourish |
+| Taught by | **Ena**, by the spring | **Seren**, on the islet. So whoever learns it has walked on moonlight already |
+| For 15 seconds | every blow does half as much again | whoever they touch goes on mending at that healer's speed, without Spirit |
+| For 120 seconds after | Balance comes back a quarter slower | the cold that follows moonlight, with 0.2 Spirit a second |
+
+- **When:** at 500 ranks over every skill together, counted as at [the toll](../game/data/gates.json). Below that neither of them says a word about it, whatever a client asks.
+- **Then a quest, which isn't in the game yet.** Until it is, **nobody can learn it,** and neither of them says a word whatever somebody's ranks (`quest` in [loans.json](../game/data/loans.json) is false). Once it is true, whoever has the ranks and not the quest hears "Not empty handed." from Ena and "Not yet. It's waiting for something." from Seren. The question is asked in one place, `may_learn` in [loan.gd](../game/loan.gd): the quest has to put `earned kindle` or `earned flourish` among their visits.
+- **Half of it, and half the debt,** for every Traveller, and for a Fighter or healer with less than two thirds of what they know of fighting and healing on their own side ([training.gd](../game/training.gd) `leaning`).
+- **It is learned once and is no lesson.** It takes no place in the ledger and pulls towards nobody.
+- **At the wrong door** a healer hears from Ena that they live there already, and a Fighter from Seren that they smell of noon. Once a session.
+- **A Traveller** gets nothing from Seren: without an ember they can mend nobody. She says so.
+- **A touch is enough,** even when the healer has no Spirit left. Two healers' never add up, and the quicker counts. It raises nobody.
+- **Against the Grafted** Kindle adds nothing near an ember, where a blow counts double already. The cold hides nobody from them.
+- **Nobody says** what it's called when somebody owes all three. The Earth's door isn't in the game yet.
+- **To try it alone:** Shift+B. Once for a Fighter of 500 ranks, again for a healer with three friends who are hurt, and again for yourself. Nothing is saved in between.

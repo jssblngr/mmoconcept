@@ -193,7 +193,7 @@ func stand():
 	me.walking = walking
 	me["fallen"] = lies()
 	me["hurt"] = fight.player.health<fight.player.vitality*.95
-	me["mending"] = fight.player.mending>0
+	me["mending"] = fight.player.mending>0 or not fight.player.grows.is_empty()
 	fight.motion.point = here
 	fight.motion.storey = 0
 	fight.motion.velocity = way*Haul.PLAN.pace if walking else Vector2.ZERO

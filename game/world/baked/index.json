@@ -19053,6 +19053,129 @@
 		},
 		{
 			"at": [
+				6454.5,
+				3417.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights39",
+			"tile": [
+				33,
+				17
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6600.5,
+				3310.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights63",
+			"tile": [
+				34,
+				17
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6628.5,
+				3345.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones34_17a",
+			"tile": [
+				34,
+				17
+			]
+		},
+		{
+			"at": [
+				6726.5,
+				3347.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights43",
+			"tile": [
+				35,
+				17
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6860.5,
+				3301.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights47",
+			"tile": [
+				35,
+				17
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6754.5,
+				3408.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones35_17a",
+			"tile": [
+				35,
+				17
+			]
+		},
+		{
+			"at": [
+				6853.5,
+				3336.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones35_17b",
+			"tile": [
+				35,
+				17
+			]
+		},
+		{
+			"at": [
+				6913.5,
+				3403.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights8",
+			"tile": [
+				36,
+				17
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7032.5,
+				3339.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights26",
+			"tile": [
+				36,
+				17
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				1140.5,
 				3561.5
 			],
@@ -20647,6 +20770,198 @@
 		},
 		{
 			"at": [
+				6060.5,
+				3610.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "DeepLights57",
+			"tile": [
+				31,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6259.5,
+				3594.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights44",
+			"tile": [
+				32,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6516.5,
+				3571.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights29",
+			"tile": [
+				33,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6439.5,
+				3471.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones33_18a",
+			"tile": [
+				33,
+				18
+			]
+		},
+		{
+			"at": [
+				6628.5,
+				3622.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights4",
+			"tile": [
+				34,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6570.5,
+				3456.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights6",
+			"tile": [
+				34,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6574.5,
+				3606.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones34_18a",
+			"tile": [
+				34,
+				18
+			]
+		},
+		{
+			"at": [
+				6673.5,
+				3534.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones34_18b",
+			"tile": [
+				34,
+				18
+			]
+		},
+		{
+			"at": [
+				6906.5,
+				3548.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights3",
+			"tile": [
+				35,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6776.5,
+				3474.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights31",
+			"tile": [
+				35,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6787.5,
+				3585.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights62",
+			"tile": [
+				35,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6826.5,
+				3516.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones35_18a",
+			"tile": [
+				35,
+				18
+			]
+		},
+		{
+			"at": [
+				7015.5,
+				3635.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights30",
+			"tile": [
+				36,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7055.5,
+				3529.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights54",
+			"tile": [
+				36,
+				18
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				12984.0,
 				3516.0
 			],
@@ -22158,20 +22473,6 @@
 		},
 		{
 			"at": [
-				5808.5,
-				3697.5
-			],
-			"count": 4.0,
-			"creature": "grouse",
-			"name": "Spruce30_19c",
-			"tile": [
-				30,
-				19
-			],
-			"variant": "wood_grouse"
-		},
-		{
-			"at": [
 				5800.5,
 				3776.5
 			],
@@ -22186,6 +22487,20 @@
 		},
 		{
 			"at": [
+				5808.5,
+				3697.5
+			],
+			"count": 4.0,
+			"creature": "grouse",
+			"name": "Spruce30_19c",
+			"tile": [
+				30,
+				19
+			],
+			"variant": "wood_grouse"
+		},
+		{
+			"at": [
 				5794.5,
 				3696.5
 			],
@@ -22196,6 +22511,114 @@
 				30,
 				19
 			]
+		},
+		{
+			"at": [
+				6160.5,
+				3774.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "DeepLights18",
+			"tile": [
+				32,
+				19
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6160.5,
+				3759.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones32_19a",
+			"tile": [
+				32,
+				19
+			]
+		},
+		{
+			"at": [
+				6322.5,
+				3768.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones32_19b",
+			"tile": [
+				32,
+				19
+			]
+		},
+		{
+			"at": [
+				6408.5,
+				3749.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights1",
+			"tile": [
+				33,
+				19
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6439.5,
+				3678.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones33_19a",
+			"tile": [
+				33,
+				19
+			]
+		},
+		{
+			"at": [
+				6803.5,
+				3707.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights7",
+			"tile": [
+				35,
+				19
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6754.5,
+				3669.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones35_19a",
+			"tile": [
+				35,
+				19
+			]
+		},
+		{
+			"at": [
+				6955.5,
+				3734.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights19",
+			"tile": [
+				36,
+				19
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -23580,6 +24003,156 @@
 				29,
 				20
 			]
+		},
+		{
+			"at": [
+				6057.5,
+				4031.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "DeepLights34",
+			"tile": [
+				31,
+				20
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6043.5,
+				4029.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones31_20a",
+			"tile": [
+				31,
+				20
+			]
+		},
+		{
+			"at": [
+				6293.5,
+				3929.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "DeepLights48",
+			"tile": [
+				32,
+				20
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6433.5,
+				4015.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights59",
+			"tile": [
+				33,
+				20
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6583.5,
+				3953.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights11",
+			"tile": [
+				34,
+				20
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6556.5,
+				3939.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones34_20a",
+			"tile": [
+				34,
+				20
+			]
+		},
+		{
+			"at": [
+				6673.5,
+				4020.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones34_20b",
+			"tile": [
+				34,
+				20
+			]
+		},
+		{
+			"at": [
+				6884.5,
+				3932.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights17",
+			"tile": [
+				35,
+				20
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6786.5,
+				4016.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights55",
+			"tile": [
+				35,
+				20
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6862.5,
+				3948.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones35_20a",
+			"tile": [
+				35,
+				20
+			]
+		},
+		{
+			"at": [
+				7002.5,
+				3868.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights32",
+			"tile": [
+				36,
+				20
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -25792,6 +26365,242 @@
 				21
 			],
 			"variant": "wood_grouse"
+		},
+		{
+			"at": [
+				5872.5,
+				4078.5
+			],
+			"count": 1.0,
+			"creature": "lynx",
+			"name": "DeepLynx",
+			"tile": [
+				30,
+				21
+			],
+			"variant": "shade_lynx"
+		},
+		{
+			"at": [
+				5945.5,
+				4205.5
+			],
+			"count": 3.0,
+			"creature": "wolf",
+			"name": "DeepWolves",
+			"tile": [
+				30,
+				21
+			],
+			"variant": "black_wolf"
+		},
+		{
+			"at": [
+				6438.5,
+				4197.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights28",
+			"tile": [
+				33,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6448.5,
+				4038.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones33_21a",
+			"tile": [
+				33,
+				21
+			]
+		},
+		{
+			"at": [
+				6631.5,
+				4092.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights13",
+			"tile": [
+				34,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6601.5,
+				4137.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones34_21a",
+			"tile": [
+				34,
+				21
+			]
+		},
+		{
+			"at": [
+				6888.5,
+				4076.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights45",
+			"tile": [
+				35,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6815.5,
+				4165.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights56",
+			"tile": [
+				35,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7015.5,
+				4041.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights15",
+			"tile": [
+				36,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6952.5,
+				4179.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights21",
+			"tile": [
+				36,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7098.5,
+				4128.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights65",
+			"tile": [
+				36,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7150.5,
+				4140.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights66",
+			"tile": [
+				37,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7205.5,
+				4124.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights67",
+			"tile": [
+				37,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7262.5,
+				4112.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights68",
+			"tile": [
+				37,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7312.5,
+				4122.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights69",
+			"tile": [
+				38,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7352.5,
+				4150.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights70",
+			"tile": [
+				38,
+				21
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7376.5,
+				4190.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights71",
+			"tile": [
+				38,
+				21
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -28161,6 +28970,198 @@
 		},
 		{
 			"at": [
+				5862.5,
+				4322.5
+			],
+			"count": 4.0,
+			"creature": "deer",
+			"name": "DeepDeer",
+			"tile": [
+				30,
+				22
+			],
+			"variant": "stag: 1, doe: 3"
+		},
+		{
+			"at": [
+				5905.5,
+				4262.5
+			],
+			"count": 4.0,
+			"creature": "grouse",
+			"name": "DeepGrouse",
+			"tile": [
+				30,
+				22
+			],
+			"variant": "wood_grouse"
+		},
+		{
+			"at": [
+				5925.5,
+				4395.5
+			],
+			"count": 2.0,
+			"creature": "bristleback",
+			"name": "DeepBristles",
+			"tile": [
+				30,
+				22
+			],
+			"variant": "black_bristleback"
+		},
+		{
+			"at": [
+				6142.5,
+				4266.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "DeepLights9",
+			"tile": [
+				31,
+				22
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6052.5,
+				4245.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones31_22a",
+			"tile": [
+				31,
+				22
+			]
+		},
+		{
+			"at": [
+				6332.5,
+				4349.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "DeepLights24",
+			"tile": [
+				32,
+				22
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6304.5,
+				4353.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones32_22a",
+			"tile": [
+				32,
+				22
+			]
+		},
+		{
+			"at": [
+				6439.5,
+				4227.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones33_22a",
+			"tile": [
+				33,
+				22
+			]
+		},
+		{
+			"at": [
+				6588.5,
+				4369.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights10",
+			"tile": [
+				34,
+				22
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6673.5,
+				4353.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones34_22a",
+			"tile": [
+				34,
+				22
+			]
+		},
+		{
+			"at": [
+				6733.5,
+				4267.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights36",
+			"tile": [
+				35,
+				22
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6764.5,
+				4408.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights49",
+			"tile": [
+				35,
+				22
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7019.5,
+				4411.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights16",
+			"tile": [
+				36,
+				22
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6974.5,
+				4303.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights46",
+			"tile": [
+				36,
+				22
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
 				1050.0,
 				4476.0
 			],
@@ -29533,6 +30534,20 @@
 		},
 		{
 			"at": [
+				5597.5,
+				4480.5
+			],
+			"count": 1.0,
+			"creature": "gulon",
+			"name": "Prowl29_23a",
+			"tile": [
+				29,
+				23
+			],
+			"variant": "gulon: 3, hoary_gulon: 1"
+		},
+		{
+			"at": [
 				5606.5,
 				4566.5
 			],
@@ -29547,17 +30562,180 @@
 		},
 		{
 			"at": [
-				5597.5,
-				4480.5
+				6067.5,
+				4460.5
 			],
 			"count": 1.0,
-			"creature": "gulon",
-			"name": "Prowl29_23a",
+			"creature": "wisp",
+			"name": "DeepLights40",
 			"tile": [
-				29,
+				31,
 				23
 			],
-			"variant": "gulon: 3, hoary_gulon: 1"
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6061.5,
+				4452.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones31_23a",
+			"tile": [
+				31,
+				23
+			]
+		},
+		{
+			"at": [
+				6478.5,
+				4507.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights20",
+			"tile": [
+				33,
+				23
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6348.5,
+				4600.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights37",
+			"tile": [
+				33,
+				23
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6376.5,
+				4551.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones33_23a",
+			"tile": [
+				33,
+				23
+			]
+		},
+		{
+			"at": [
+				6475.5,
+				4434.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones33_23b",
+			"tile": [
+				33,
+				23
+			]
+		},
+		{
+			"at": [
+				6610.5,
+				4589.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights42",
+			"tile": [
+				34,
+				23
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6840.5,
+				4603.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights23",
+			"tile": [
+				35,
+				23
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6755.5,
+				4521.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights33",
+			"tile": [
+				35,
+				23
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6889.5,
+				4436.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights53",
+			"tile": [
+				35,
+				23
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6727.5,
+				4551.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones35_23a",
+			"tile": [
+				35,
+				23
+			]
+		},
+		{
+			"at": [
+				6862.5,
+				4587.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones35_23b",
+			"tile": [
+				35,
+				23
+			]
+		},
+		{
+			"at": [
+				6943.5,
+				4538.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights61",
+			"tile": [
+				36,
+				23
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -31084,6 +32262,169 @@
 				24
 			],
 			"variant": "far_wisp"
+		},
+		{
+			"at": [
+				6047.5,
+				4677.5
+			],
+			"count": 1.0,
+			"creature": "wisp",
+			"name": "DeepLights50",
+			"tile": [
+				31,
+				24
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6034.5,
+				4704.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones31_24a",
+			"tile": [
+				31,
+				24
+			]
+		},
+		{
+			"at": [
+				6206.5,
+				4791.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights35",
+			"tile": [
+				32,
+				24
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6295.5,
+				4695.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones32_24a",
+			"tile": [
+				32,
+				24
+			]
+		},
+		{
+			"at": [
+				6420.5,
+				4777.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights25",
+			"tile": [
+				33,
+				24
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6679.5,
+				4690.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights51",
+			"tile": [
+				34,
+				24
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6610.5,
+				4623.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones34_24a",
+			"tile": [
+				34,
+				24
+			]
+		},
+		{
+			"at": [
+				6793.5,
+				4705.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights64",
+			"tile": [
+				35,
+				24
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6727.5,
+				4677.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones35_24a",
+			"tile": [
+				35,
+				24
+			]
+		},
+		{
+			"at": [
+				6817.5,
+				4776.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones35_24b",
+			"tile": [
+				35,
+				24
+			]
+		},
+		{
+			"at": [
+				7058.5,
+				4618.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights14",
+			"tile": [
+				36,
+				24
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6929.5,
+				4697.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights58",
+			"tile": [
+				36,
+				24
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -32820,6 +34161,197 @@
 				25
 			],
 			"variant": "dusk_stoat: 2, white_stoat: 1"
+		},
+		{
+			"at": [
+				6322.5,
+				4951.5
+			],
+			"count": 2.0,
+			"creature": "wisp",
+			"name": "DeepLights12",
+			"tile": [
+				32,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6295.5,
+				4893.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones32_25a",
+			"tile": [
+				32,
+				25
+			]
+		},
+		{
+			"at": [
+				6439.5,
+				4839.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones33_25a",
+			"tile": [
+				33,
+				25
+			]
+		},
+		{
+			"at": [
+				6672.5,
+				4818.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights5",
+			"tile": [
+				34,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6533.5,
+				4854.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights41",
+			"tile": [
+				34,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6662.5,
+				4977.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights52",
+			"tile": [
+				34,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6637.5,
+				4938.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones34_25a",
+			"tile": [
+				34,
+				25
+			]
+		},
+		{
+			"at": [
+				6646.5,
+				4803.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones34_25b",
+			"tile": [
+				34,
+				25
+			]
+		},
+		{
+			"at": [
+				6793.5,
+				4836.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights2",
+			"tile": [
+				35,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6899.5,
+				4803.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights22",
+			"tile": [
+				35,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6879.5,
+				4929.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights60",
+			"tile": [
+				35,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				6745.5,
+				4875.5
+			],
+			"count": 12.0,
+			"creature": "grafted",
+			"name": "DeepStones35_25a",
+			"tile": [
+				35,
+				25
+			]
+		},
+		{
+			"at": [
+				6990.5,
+				4955.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights27",
+			"tile": [
+				36,
+				25
+			],
+			"variant": "lost_wisp"
+		},
+		{
+			"at": [
+				7020.5,
+				4804.5
+			],
+			"count": 3.0,
+			"creature": "wisp",
+			"name": "DeepLights38",
+			"tile": [
+				36,
+				25
+			],
+			"variant": "lost_wisp"
 		},
 		{
 			"at": [
@@ -51078,11 +52610,11 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "c380fff530a0193e8e12196cd078a65917b3967cc677d6382dc143c530ea50d2",
+	"digest": "26aca9ccfc54c3ef6b55292570a6bb97633336fa967ff01773d4c911bb6cf0de",
 	"extent": [
 		384.0,
 		960.0,
-		5952.0,
+		7296.0,
 		6720.0
 	],
 	"fonts": [
@@ -51538,6 +53070,18 @@
 		},
 		{
 			"at": [
+				6800.0,
+				3440.0
+			],
+			"name": "RegDeep12",
+			"region": "blackspruce",
+			"tile": [
+				35,
+				17
+			]
+		},
+		{
+			"at": [
 				4320.0,
 				3560.0
 			],
@@ -51562,6 +53106,42 @@
 		},
 		{
 			"at": [
+				6300.0,
+				3560.0
+			],
+			"name": "RegDeep6",
+			"region": "blackspruce",
+			"tile": [
+				32,
+				18
+			]
+		},
+		{
+			"at": [
+				7010.0,
+				3560.0
+			],
+			"name": "RegDeep15",
+			"region": "blackspruce",
+			"tile": [
+				36,
+				18
+			]
+		},
+		{
+			"at": [
+				7280.0,
+				3500.0
+			],
+			"name": "RegDeep18",
+			"region": "blackspruce",
+			"tile": [
+				37,
+				18
+			]
+		},
+		{
+			"at": [
 				12983.5,
 				3516.5
 			],
@@ -51581,6 +53161,18 @@
 			"region": "long_downs",
 			"tile": [
 				17,
+				19
+			]
+		},
+		{
+			"at": [
+				6560.0,
+				3700.0
+			],
+			"name": "RegDeep8",
+			"region": "blackspruce",
+			"tile": [
+				34,
 				19
 			]
 		},
@@ -51689,6 +53281,30 @@
 			"region": "rostock_mill",
 			"tile": [
 				25,
+				20
+			]
+		},
+		{
+			"at": [
+				6010.0,
+				3850.0
+			],
+			"name": "RegDeep3",
+			"region": "blackspruce",
+			"tile": [
+				31,
+				20
+			]
+		},
+		{
+			"at": [
+				6880.0,
+				3860.0
+			],
+			"name": "RegDeep11",
+			"region": "blackspruce",
+			"tile": [
+				35,
 				20
 			]
 		},
@@ -51809,6 +53425,54 @@
 			"region": "fort_rostock",
 			"tile": [
 				28,
+				21
+			]
+		},
+		{
+			"at": [
+				5700.0,
+				4185.0
+			],
+			"name": "RegDeep1",
+			"region": "blackspruce",
+			"tile": [
+				29,
+				21
+			]
+		},
+		{
+			"at": [
+				6640.0,
+				4160.0
+			],
+			"name": "RegDeep9",
+			"region": "blackspruce",
+			"tile": [
+				34,
+				21
+			]
+		},
+		{
+			"at": [
+				7000.0,
+				4100.0
+			],
+			"name": "RegDeep14",
+			"region": "blackspruce",
+			"tile": [
+				36,
+				21
+			]
+		},
+		{
+			"at": [
+				7240.0,
+				4115.0
+			],
+			"name": "RegDeep16",
+			"region": "blackspruce",
+			"tile": [
+				37,
 				21
 			]
 		},
@@ -51946,6 +53610,30 @@
 		},
 		{
 			"at": [
+				5975.0,
+				4260.0
+			],
+			"name": "RegDeep2",
+			"region": "blackspruce",
+			"tile": [
+				31,
+				22
+			]
+		},
+		{
+			"at": [
+				6290.0,
+				4230.0
+			],
+			"name": "RegDeep5",
+			"region": "blackspruce",
+			"tile": [
+				32,
+				22
+			]
+		},
+		{
+			"at": [
 				1180.0,
 				4580.0
 			],
@@ -51982,6 +53670,18 @@
 		},
 		{
 			"at": [
+				6780.0,
+				4480.0
+			],
+			"name": "RegDeep10",
+			"region": "blackspruce",
+			"tile": [
+				35,
+				23
+			]
+		},
+		{
+			"at": [
 				2900.0,
 				4760.0
 			],
@@ -51989,6 +53689,42 @@
 			"region": "long_downs",
 			"tile": [
 				15,
+				24
+			]
+		},
+		{
+			"at": [
+				6060.0,
+				4650.0
+			],
+			"name": "RegDeep4",
+			"region": "blackspruce",
+			"tile": [
+				31,
+				24
+			]
+		},
+		{
+			"at": [
+				6420.0,
+				4700.0
+			],
+			"name": "RegDeep7",
+			"region": "blackspruce",
+			"tile": [
+				33,
+				24
+			]
+		},
+		{
+			"at": [
+				7240.0,
+				4775.0
+			],
+			"name": "RegDeep17",
+			"region": "blackspruce",
+			"tile": [
+				37,
 				24
 			]
 		},
@@ -52025,6 +53761,18 @@
 			"region": "blackspruce",
 			"tile": [
 				20,
+				25
+			]
+		},
+		{
+			"at": [
+				6950.0,
+				4830.0
+			],
+			"name": "RegDeep13",
+			"region": "blackspruce",
+			"tile": [
+				36,
 				25
 			]
 		},
@@ -54813,6 +56561,18 @@
 			16
 		],
 		[
+			34,
+			16
+		],
+		[
+			35,
+			16
+		],
+		[
+			36,
+			16
+		],
+		[
 			4,
 			17
 		],
@@ -54921,6 +56681,38 @@
 			17
 		],
 		[
+			32,
+			17
+		],
+		[
+			33,
+			17
+		],
+		[
+			34,
+			17
+		],
+		[
+			35,
+			17
+		],
+		[
+			36,
+			17
+		],
+		[
+			37,
+			17
+		],
+		[
+			38,
+			17
+		],
+		[
+			39,
+			17
+		],
+		[
 			4,
 			18
 		],
@@ -55026,6 +56818,42 @@
 		],
 		[
 			30,
+			18
+		],
+		[
+			31,
+			18
+		],
+		[
+			32,
+			18
+		],
+		[
+			33,
+			18
+		],
+		[
+			34,
+			18
+		],
+		[
+			35,
+			18
+		],
+		[
+			36,
+			18
+		],
+		[
+			37,
+			18
+		],
+		[
+			38,
+			18
+		],
+		[
+			39,
 			18
 		],
 		[
@@ -55141,6 +56969,38 @@
 			19
 		],
 		[
+			32,
+			19
+		],
+		[
+			33,
+			19
+		],
+		[
+			34,
+			19
+		],
+		[
+			35,
+			19
+		],
+		[
+			36,
+			19
+		],
+		[
+			37,
+			19
+		],
+		[
+			38,
+			19
+		],
+		[
+			39,
+			19
+		],
+		[
 			5,
 			20
 		],
@@ -55246,6 +57106,30 @@
 		],
 		[
 			31,
+			20
+		],
+		[
+			32,
+			20
+		],
+		[
+			33,
+			20
+		],
+		[
+			34,
+			20
+		],
+		[
+			35,
+			20
+		],
+		[
+			36,
+			20
+		],
+		[
+			37,
 			20
 		],
 		[
@@ -55393,6 +57277,34 @@
 			21
 		],
 		[
+			32,
+			21
+		],
+		[
+			33,
+			21
+		],
+		[
+			34,
+			21
+		],
+		[
+			35,
+			21
+		],
+		[
+			36,
+			21
+		],
+		[
+			37,
+			21
+		],
+		[
+			38,
+			21
+		],
+		[
 			64,
 			21
 		],
@@ -55537,6 +57449,34 @@
 			22
 		],
 		[
+			32,
+			22
+		],
+		[
+			33,
+			22
+		],
+		[
+			34,
+			22
+		],
+		[
+			35,
+			22
+		],
+		[
+			36,
+			22
+		],
+		[
+			37,
+			22
+		],
+		[
+			38,
+			22
+		],
+		[
 			4,
 			23
 		],
@@ -55645,6 +57585,34 @@
 			23
 		],
 		[
+			31,
+			23
+		],
+		[
+			32,
+			23
+		],
+		[
+			33,
+			23
+		],
+		[
+			34,
+			23
+		],
+		[
+			35,
+			23
+		],
+		[
+			36,
+			23
+		],
+		[
+			37,
+			23
+		],
+		[
 			4,
 			24
 		],
@@ -55750,6 +57718,38 @@
 		],
 		[
 			30,
+			24
+		],
+		[
+			31,
+			24
+		],
+		[
+			32,
+			24
+		],
+		[
+			33,
+			24
+		],
+		[
+			34,
+			24
+		],
+		[
+			35,
+			24
+		],
+		[
+			36,
+			24
+		],
+		[
+			37,
+			24
+		],
+		[
+			38,
 			24
 		],
 		[
@@ -55869,6 +57869,34 @@
 			25
 		],
 		[
+			32,
+			25
+		],
+		[
+			33,
+			25
+		],
+		[
+			34,
+			25
+		],
+		[
+			35,
+			25
+		],
+		[
+			36,
+			25
+		],
+		[
+			37,
+			25
+		],
+		[
+			38,
+			25
+		],
+		[
 			3,
 			26
 		],
@@ -55982,6 +58010,26 @@
 		],
 		[
 			31,
+			26
+		],
+		[
+			32,
+			26
+		],
+		[
+			33,
+			26
+		],
+		[
+			34,
+			26
+		],
+		[
+			35,
+			26
+		],
+		[
+			36,
 			26
 		],
 		[

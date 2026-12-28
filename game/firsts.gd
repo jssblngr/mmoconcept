@@ -30,6 +30,7 @@ const SMOOTH := 30                   # milliseconds a frame may take before fewe
 var _sun := DirectionalLight3D.new()
 var _lamp := OmniLight3D.new()
 var _lens := Camera3D.new()
+var _warm := preload("res://borrowed.gd").new()
 
 # How a thing is drawn, as far as working it out goes: the shader or what a
 # plain material is set to, and whether it is one or many.
@@ -130,12 +131,16 @@ func show_all(coast,tell: Callable):
 	# hand. What can be seen of them now is seen to by splash.gd.
 	var things := hive()
 	var known := {}
+	add_child(_warm)
 	for thing in coast.hero.find_children("*","MeshInstance3D",true,false):
 		var like := kind(thing)
 		if not known.has(like) and thing.mesh:
 			known[like] = true
 			for material in materials(thing):
 				things.append([material,thing.mesh,false,NOT if thing.is_visible_in_tree() else LAMP,LAMP])
+			# And the light that comes over them when they borrow (borrowed.gd).
+			things.append([_warm.skin,thing.mesh,false,BOTH,LAMP])
+	things.append([_warm.air.material_override,_warm.air.mesh,false,BOTH,LAMP])
 	# The residents come and go in play (neighbors.gd). By day and by night there are lamps about.
 	for id in PEOPLE:
 		var actor = coast.neighbors.somebody(id)

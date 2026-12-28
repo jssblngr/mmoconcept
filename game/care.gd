@@ -4,6 +4,7 @@ const REACH := .92
 const WINDUP := .38
 const HEALTH_PER_HP := .1
 const Training = preload("res://training.gd")
+const Loan = preload("res://loan.gd")
 # 0.40: how deep a fall can be raised comes from teachers.json "raising".
 static var RAISING: Dictionary = Training.RAISING
 static var LIGHT_BLOW: float = RAISING.light
@@ -24,6 +25,7 @@ var raised := false
 # The fights whose hands were needed for the last raise.
 var lifted := []
 var holding := false
+var planted := []         # whoever goes on mending by itself from this hand (loan.gd plant)
 var practice_patient
 # Giving of oneself (0.68). When Spirit runs out the hand lets go, and nobody
 # ever slides from Spirit into their own Health. Only a Healer who lets go too,
@@ -74,6 +76,7 @@ func advance(p,dt):
 	if practice_patient:
 		var hand = practice_patient.player
 		hand.mending = maxf(0,hand.mending-dt)
+		Loan.grow(practice_patient,dt)
 	p.rest(dt,CHILLED)
 
 func self_care(book,enabled: bool):
@@ -130,6 +133,7 @@ func contact(f,heading: Vector2,active: bool,patients: Array,dt: float):
 	held += dt
 	if held<WINDUP or blocked:
 		return null
+	Loan.plant(f,patient)
 	if not transfer(f,patient,dt):
 		# A Healer whose hand helps others raise keeps pressing.
 		blocked = not holding

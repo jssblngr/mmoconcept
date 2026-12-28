@@ -37,6 +37,8 @@ The game's own movement code ran each of these, slopes included, with no creatur
 - **The edge is always cliff or water.** Nobody meets an invisible wall.
 - **Not built yet:** Crosswind, Mudpool and Longreach, the land past the eastern cliffs, and the forest beyond the southern edge.
 
+**The woods beyond Fort Rostock are left in the fog on purpose.**
+
 **Redraw it when the land changes** with `sh tools/penobay/travel_map.sh`. It takes about six minutes on Linux, and the script says what it needs. Then `python3 tools/penobay/painted_maps.py` moves the fog on the painted one.
 
 ## The land so far
