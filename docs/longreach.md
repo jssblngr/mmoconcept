@@ -77,6 +77,8 @@ Always in words. Each step adds a line.
 
 **Decided, 28 December:** "yes, add Moonveil to the plan like that". That covers what it does, what ends it, what it costs, the two rules that keep it fair, and veiling one or two friends much later. The numbers are still for tuning.
 
+*The name:* "the Veil" is also what the creator calls the great enemy in the Blackspruce. Players never hear that word there, so both can stay for now. *The lore session is mentioning it to the creator.* **Who teaches it is open.** *Its suggestion:* whoever keeps the boats at the Refuge, and is never there when you look for them.
+
 *The creator's idea:* creatures are much less likely to notice you, less so the stronger they are. Far on, you can veil others. **I had dropped something like this. It's better in this shape,** because it works by day and everywhere, not only where the blue light does.
 
 - **What it does:** you're noticed from nearer. Nothing forgets you once it has seen you.
