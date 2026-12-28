@@ -80,6 +80,16 @@ static func spare(id: String) -> int:
 static func best_spare() -> int:
 	return Wardrobe.RODS.values().reduce(func(most,r): return maxi(most,r.misses),0)
 
+# ---------------------------------------------------------------- hooks
+
+# Why Tarn won't sell somebody this for their hook yet, or "". A lure brings fish
+# that would only take it from a beginner.
+static func unready(book,id: String) -> String:
+	var row: Dictionary = numbers().hooks.get(id,{})
+	if not row.has("asks") or ready(numbers().kinds[row.asks],skill_of(book),spare(rod(book))):
+		return ""
+	return row.refused
+
 # ---------------------------------------------------------------- Tarn
 
 # The kinds from the easiest up.

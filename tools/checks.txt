@@ -14,6 +14,7 @@ run select 5 -- client name=Mara
 run balance 105
 run barrow 45
 run born 12
+run canoe 75
 run crossings 165
 run ember 20
 run expedition 30

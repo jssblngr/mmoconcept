@@ -1,6 +1,41 @@
-# Thrice Owed · POC 0.91.0
+# Thrice Owed · POC 0.92.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## A canoe to try, solo · 28 December
+
+**Creator direction.** "Let's start making some of that happen. I'd love to play with a canoe to start, even on one of the existing lakes :)"
+
+**On `main` since 28 December, at the creator's word:** "merge it to main so I can try it". Built and tested on Linux, not tried on a Mac. Version, protocol, saves and land as in 0.92.0. Online there is none of it.
+
+- **F9, "A canoe on Talon Bend".** A canoe lies half on the bank. **E** gets in, a click steers it as in walking, **E** by any shore gets out again, islets included. A torch you carry burns at the bow.
+- **It is slow to start and glides on after you let go.** It turns in an arc. The cursor on the boat holds the paddle still, to stop. Against a shore it backs off by itself.
+- **The numbers that make the feel** are the first six in [glide.gd](../game/canoe/glide.gd). [How it works](technical-architecture.md#a-canoe-to-try) · [Tests](playtesting.md#a-canoe-to-try)
+- **It is only for trying.** Whoever quits out there wakes on the shore, and the canoe is gone. Nobody teaches it, nothing carries it, and no water moves it.
+- **Not right yet:** one walks through the canoe on the bank, the paddle changes hands in a blur, and the torch is a hard round spot on calm water.
+
+**Mac route, two minutes.**
+1. Start solo, press **F9** and click **A canoe on Talon Bend**. Press **E**.
+2. Click, and point out onto the lake. Click again and let it glide. Turn right about. Go round the islets to the north-west.
+3. Press **T** until it is dark, and **F** for the torch.
+4. Paddle to any shore and press **E**.
+5. *To judge:* is the glide too long or too short? Does it turn as you meant? Would you go round the lake once more?
+
+## 0.92 · Bait and lures · 28 December
+
+**Creator direction.** Of fishing with skill, the ash rod and the lower prices: "it's good enough to work on progression with".
+
+**On `main` since 28 December, at the creator’s word:** "Merge to main". Built and tested on Linux, not tried on a Mac. Version `0.92.0`, protocol 83, archive 30 and the land as before. **Host and players update together.** Once a traveller carries bait or a lure, 0.91 and earlier can’t open them.
+
+![What is on the hook, and what Tarn sells](art/making/fishing_hooks.jpg)
+
+- **Bait brings flounder and eels, a lure trout and pollock.** Bread is free and brings whoever is nearest, as before.
+- **Q at the water changes it.** The words at the foot of the screen say what is on, and the colour of the float shows it to everybody.
+- **It is for learning faster, not for glints.** In twenty minutes a slow bot landed 32 eels with bait where it was 18, and 47 trout with a lure where it was 28, and learned a sixth to a third more. Bait costs a little more than it earns.
+- **Tarn sells both,** 1 glint for twenty baits or one lure, and no lure before you are ready for trout.
+- **[How it works and what was measured](crafting/fishing.md#bait-and-lures)** · [Choices](decisions.md#28-december--bait-and-lures) · [Checks](playtesting.md#092--bait-and-lures)
+
+**[Mac playtest route, ten minutes, solo](crafting/fishing.md#mac-route).** Copy `clearing-v1.json` first.
 
 ## 0.91 · Born to it, together · 28 December
 

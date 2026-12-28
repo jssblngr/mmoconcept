@@ -92,9 +92,17 @@ func mara():
 	await until(func(): return coast.stage.offered(),"offered again")
 	coast.interact()
 	await until(func(): return coast.stage.at_it and coast.hero.tool!=null,"at it, rod in hand")
+	# Bait on the hook, with Q as anybody would.
+	await until(func(): return "bread" in coast.stage.words and coast.book.bag.get("bait",0)==9,"bait in the satchel, bread on the hook")
+	var key := InputEventKey.new()
+	key.keycode = KEY_Q
+	key.pressed = true
+	coast._unhandled_input(key)
+	await until(func(): return "bait (9 left)" in coast.stage.words,"bait on the hook")
+	check(not coast.fight.archery.bow,"and no bow taken up")
 	var who := Anglers.new("plain","west_water",view().at,4)
 	var from := Time.get_ticks_msec()
-	while who.landed<1 or not coast.book.bag.keys().any(func(id): return id!="torch") or lines().any(func(l): return l.phase==Fishing.HOLDING):
+	while who.landed<1 or not coast.book.bag.keys().any(func(id): return id not in ["torch","bait"]) or lines().any(func(l): return l.phase==Fishing.HOLDING):
 		if Time.get_ticks_msec()-from>240000:
 			printerr("FAIL nothing landed in four minutes: ",coast.fight.events)
 			quit(1)
@@ -107,10 +115,12 @@ func mara():
 			mark("fighting")
 		await play(answer[0])
 	print("Pass landed one: ",who.casts," casts, bites after ",who.bites," s, fights of ",who.fights," s, bag ",coast.book.bag)
+	check(coast.book.bag.get("bait",0)<9,"bait is used up")
 	mark("landed")
 
 func thorn():
 	await until(func(): return net.others.has("Mara") and net.others.Mara.tool!=null,"Mara seen with a rod",90)
+	await until(func(): return lines().any(func(l): return l.phase==Fishing.WAITING and l.hook==1),"the colour of her float says bait",120)
 	await until(func(): return seen("fighting") and lines().any(func(l): return l.phase==Fishing.FIGHT),"her fight seen",240)
 	var v = view()
 	check(v.actor(0)==net.others.Mara,"the line starts at her rod")
@@ -142,6 +152,8 @@ func serve():
 	mark("placed")
 	await until(func(): return seen("asked"),"Mara asked")
 	m.book.visits.append(Fishing.ROD)
+	m.book.bag.bait = 9
+	m.changed = true
 	mark("lent")
 	await until(func(): return seen("landed") and seen("free"),"one landed, and seen",300)
 	print("Pass the server saw it through. Delay as measured: ",w.people.values().map(func(g): return g.delay))

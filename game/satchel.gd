@@ -201,7 +201,7 @@ func heap(things: Dictionary) -> Array:
 			if not things.has(id) or Wardrobe.ITEMS[id].slot=="Hand" or (Wardrobe.ITEMS[id].slot=="")!=goods:
 				continue
 			var left: int = things[id]
-			var most: int = Wardrobe.STACK if goods else 1
+			var most: int = Wardrobe.stack(id) if goods else 1
 			while left>0:
 				out.append({"id":id,"count":mini(left,most)})
 				left -= most
@@ -691,7 +691,7 @@ func draw_satchel():
 		socket(rect,cell.id==selected and not worn,DARK,Color("786440") if at<room else Color("d0673f"))
 		icon(cell.id,rect.get_center()-Vector2(0,1),36 if rows()<=4 else 30)
 		if not Wardrobe.ITEMS[cell.id].slot:
-			tally(cell.count,rect)
+			tally(cell.count,rect,Wardrobe.stack(cell.id))
 	draw_card(card())
 	var y := card().end.y+22
 	caption("Wearing",LEFT,y,ACROSS*.62)
@@ -724,10 +724,10 @@ func draw_satchel():
 		passage(pocket,Vector2(LEFT,HIGH-26),ACROSS,13,GOLD,2)
 
 # How many, on a dark tag so it reads over any picture.
-func tally(count: int,rect: Rect2):
+func tally(count: int,rect: Rect2,full:=Wardrobe.STACK):
 	var wide := measure(str(count),12)+8
 	draw_rect(Rect2(rect.end-Vector2(wide+2,17),Vector2(wide,15)),Color("0b1414e0"))
-	words(str(count),Vector2(rect.end.x-wide-2,rect.end.y-5),wide,12,GOLD if count==Wardrobe.STACK else PAPER,HORIZONTAL_ALIGNMENT_CENTER)
+	words(str(count),Vector2(rect.end.x-wide-2,rect.end.y-5),wide,12,GOLD if count==full else PAPER,HORIZONTAL_ALIGNMENT_CENTER)
 
 func draw_card(rect: Rect2):
 	frame(rect,Color("0c1a18"),Color("5d5637"))
@@ -750,7 +750,7 @@ func draw_card(rect: Rect2):
 		for i in 2:
 			button(Rect2(ACTION.position+Vector2(i*(ACTION.size.x+8)*.5,0),Vector2((ACTION.size.x-8)*.5,ACTION.size.y)),ways[i][1],"hold",ways[i][0])
 		return
-	words((("Worn  ·  " if worn else "")+item.slot+("" if item.slot=="Neck" else "  ·  Looks only")) if item.slot else ("Used up  ·  %d carried" if item.get("use",false) else "Trade good  ·  %d carried") % book.bag.get(selected,0),rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
+	words((("Worn  ·  " if worn else "")+item.slot+("" if item.slot=="Neck" else "  ·  Looks only")) if item.slot else ("Used up  ·  %d carried" if item.get("use",false) else "For the hook  ·  %d carried" if item.get("hook",false) else "Trade good  ·  %d carried") % book.bag.get(selected,0),rect.position+Vector2(72,66),ACROSS-84,13,GOLD)
 	var half := (ACTION.size.x-8)*.5
 	if by_chest and not worn:
 		# Beside the chest, that is what somebody is there for.
@@ -805,7 +805,7 @@ func draw_chest():
 		socket(rect,cell.id==picked)
 		icon(cell.id,rect.get_center()-Vector2(0,1),30)
 		if not Wardrobe.ITEMS[cell.id].slot:
-			tally(cell.count,rect)
+			tally(cell.count,rect,Wardrobe.stack(cell.id))
 	var at := Rect2(x,berth(DEEP*6-1).end.y+12,ACROSS,124)
 	frame(at,Color("0c1a18"),Color("5d5637"))
 	if picked:

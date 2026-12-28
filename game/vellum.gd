@@ -69,7 +69,7 @@ const PICTURES := {
 	"grain":"goods/barley","silk":"goods/silk","hare_pelt":"creatures/rabbit","hound_hide":"materials/hide","shell":"creatures/crab",
 	"stoat_fur":"materials/hide","quill":"materials/feather","scute":"materials/shell",
 	"chitin":"materials/shell","ichor":"tools/remedy","queens_amber":"materials/crystals",
-	"chub":"food/fish","mackerel":"food/fish","flounder":"food/fish","pollock":"food/fish","brook_trout":"food/fish","eel":"creatures/eel",
+	"chub":"food/fish","mackerel":"food/fish","flounder":"food/fish","pollock":"food/fish","brook_trout":"food/fish","eel":"creatures/eel","bait":"tools/bucket","lure":"tools/fishing-hook",
 	"venison":"food/meat","antler":"creatures/deer","fox_pelt":"creatures/fox","feather":"materials/feather","tusk":"creatures/bristleback",
 	"bear_hide":"materials/hide","wolf_pelt":"creatures/wolf","seal_oil":"tools/remedy","toad_gland":"creatures/frog",
 	"lynx_pelt":"materials/hide","gulon_pelt":"materials/hide","beetle_horn":"materials/shell","newt_skin":"creatures/eel",
