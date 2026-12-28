@@ -146,7 +146,7 @@ There are only two ways in which each lends once and nobody to their own. The ot
 
 **Only for people who have come far.** *Decided by the creator, 28 December:* "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you." That's about 67 hours in a regular company of three, some three months at five hours a week. *The quest is being worked out with the lore session.*
 
-*A first try, accepted to be built:* **fifteen seconds of having it, two minutes of owing.** You pay back somewhat more than you got.
+*Accepted by the creator and built:* **fifteen seconds of having it, two minutes of owing.** You pay back somewhat more than you got.
 
 | | For fifteen seconds | Worth | For two minutes after | Costs |
 | --- | --- | --- | --- | --- |
@@ -200,38 +200,25 @@ What holds a healer back in a bad moment is having one hand. So that's what the 
 - **It must stay a decision.** If everybody presses it at the start of every fight, the price is too low. If nobody does, it's too high. The two minutes are the number to try. There's a second way to be wrong: people who have waited three months for it want to feel it.
 - **Fortify sounds like armour.** With this meaning perhaps *Steady*. There's time: it's built last.
 
-### Building it
+### Built, and what it's worth
 
-*Being built since 28 December in a session of its own, on `claude/lore-loan`, to join `main` after the deep forest as 0.95.0. Kindle alone comes first, in solo play, so that the creator can feel it before the rest is made. Checked against `main` at 0.93.0. It doesn't need the elements: those are a step of their own.*
+**On `main` since 28 December as 0.95.0:** Kindle and Flourish, with these numbers. Built by a session of its own. Nobody can learn it yet, because the quest doesn't exist. *How it works, who teaches it and how it was measured is in `technical-architecture.md`, `teachers.md` and `playtesting.md` there, each under "borrowing" or "borrowed".*
 
-**Now: Kindle and Flourish.** Fortify waits, because sitting still and the veil aren't in the game. Whoever stands between gets either of the two at half strength, and owes for one minute.
+**Measured by that session,** with bots, two Fighters and a healer, 240 hard fights at 500, 1,000 and 2,000 ranks:
 
-| | How | Where |
-| --- | --- | --- |
-| **The numbers and words** | one file, `loans.json`: 15 seconds, 120 seconds, and 60 for whoever gets half, half as heavy, a quarter slower, and every line | beside `moonlight.json`, which is the model for all of it |
-| **What is kept** | what is running and for how long, and what is still owed to whom. Only the debt is saved. Signing out ends the gift and the debt begins. It counts down only while they're in the world, or signing out would be the way round it | a small `loan.gd`, as `moonlight.gd` does with the cold. A save without it reads as nobody owing anything |
-| **Kindle** | while it runs every blow and arrow does half as much again | `blow` and `pierce` in `encounter.gd`, where `Weapons.force` is |
-| **Burned low** | `recovery` times three quarters | `player.gd` `steady` |
-| **Flourish** | whoever is mended while it runs goes on at that healer's speed until it ends, without Spirit and without the healer's Health. Touched and held is both together | `transfer` in `care.gd`, and one step a moment for those who go on |
-| **Cold** | the cold there is, for 120 seconds or 60. Whoever is cold already is refused | `moonlight.gd` `chill` |
-| **The key** | one line in `ALL` in `abilities.gd`. The bar and the page do the rest | with a refusal in words: "It's not a door that opens twice" |
-| **What others see** | a warm shimmer, a green one, and on whoever goes on mending as well. The bar that pays is pale, as Spirit is when cold | a byte in a traveller's row, so protocol and version go up |
+| | Fights won |
+| --- | ---: |
+| Never borrowing | 112 |
+| Borrowing whenever one can | 98 |
+| **Keeping it until it's needed** | **211** |
 
-**Rules that are easy to forget**
-- The server decides all of it. The client only asks.
-- **Two healers' Flourish on one friend don't add up:** the quicker one counts. Otherwise three healers make somebody who can't fall.
-- It raises nobody, and it doesn't go on for whoever falls.
-- What goes on mending teaches the healer as if they had held it.
-- **Against the thing in the Blackspruce Kindle adds nothing near an ember,** where a blow counts double already. The creator asked to keep that strength.
-- Nobody can begin a second gift while one is running.
+- **So it is a decision,** which was the point. Pressing it at the start of everything is worse than not having it.
+- **It's strong when it's kept,** stronger than my sums said: from about half the hard fights to nearly nine in ten. The sums count blows and Health. They don't see that one friend who stays on their feet decides the rest.
+- **My worry about 2,000 ranks was unfounded.** The price is still felt there.
+- **A smaller gift hardly changes it:** with blows two fifths heavier and not half it's 202. If it ever turns out too strong, the length of the debt is the number to try first.
+- *These are bots.* They press at exactly the right moment and never step back. The fights were chosen so that a company without it loses about half. Nobody has felt it in a fight on a Mac.
 
-**Who teaches it, and when.** *Decided by the creator:* after about 500 ranks in all, and a quest. *Proposed:* one lesson, once. It stands in the middle of the chart, so it takes nothing away. A Fighter learns it from Ena, a healer from Seren. The words are the lore session's.
-
-**Ena's lesson Kindling is called *Open Hand* from then on,** in `titles` in `teachers.json`. *The lore session's name, from what Ena says to everybody.* Only what is shown changes, never the id.
-
-**To measure before and after,** beside the usual suites: a company of three at 500, 1,000 and 2,000 ranks, forty fights each, without a loan, with one whenever it's free, and with one only when two are hurt. *It's right if the last wins clearly more than the first, and the second hardly more.* If "whenever it's free" is as good, the price is too low.
-
-**What only a person can say:** whether the moment feels big enough, and whether anybody misses the bar turning pale.
+**Still to come:** the quest, with the lore session. A sound of its own. **Fortify,** once sitting still and the veil are in the game: the same key, the Earth's door, heavy for two minutes.
 
 ## How anybody finds out
 
