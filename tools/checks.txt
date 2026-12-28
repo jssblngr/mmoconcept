@@ -16,6 +16,7 @@ run barrow 45
 run born 12
 run crossings 165
 run ember 20
+run expedition 30
 run facing 20
 run fishing 60
 run forge 280
@@ -27,6 +28,8 @@ run lagoon 35
 run moonlight 30
 run picture 50
 run plots 70
+run reach 50
+run relief 20
 run respawn 235
 run shun_fights 400
 run teachers 145
@@ -54,13 +57,6 @@ together tibb 24
 together wisp 29
 
 meant walls 1 is given a broken script, to see that it is noticed
-
-# These three walk the land as it was before the map was redrawn, and fail by the dozen
-# whatever is changed. They want moving to today's land, not deleting: outside the hive
-# nothing else checks that every den and everybody can be reached on foot.
-leave expedition walks land that is gone
-leave relief measures land that is gone
-leave west walks land that is gone
 
 leave *_views pictures to look at, and they need a screen
 leave *_peers the two players of tools/*.sh

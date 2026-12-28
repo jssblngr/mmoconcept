@@ -30,9 +30,9 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **On `main` since 28 December, at the creator's word.** Nothing in the game changes.
 
-- **GitHub runs 122 suites and 18 longer tests, most with a real server and two players,** for every change to `main` and to the branches changes are made on. A green or red mark stands beside each commit. [How to read it](playtesting.md#tests-that-run-by-themselves)
+- **GitHub runs 125 suites and 18 longer tests, most with a real server and two players,** for every change to `main` and to the branches changes are made on. A green or red mark stands beside each commit. [How to read it](playtesting.md#tests-that-run-by-themselves)
 - **Four tests that had been failing are mended.** One of them, for sliding along walls, had tested nothing since 0.42.
-- **Three are left out:** `expedition`, `relief` and `west` walk the land as it was before the map was redrawn. Moving them to today's land is the next thing worth doing here, because outside the hive nothing else checks that every den and everybody can be reached on foot.
+- **Three that walked the old map walk today's:** "Move the old tests". They check that every den and everybody can be reached on foot, how slopes and heights work, and a journey for two across the country and home. **Nothing was found out of reach.** On the branch `claude/dreamy-planck-d422kb`, not on `main`. [What they check](playtesting.md#the-land-can-be-walked)
 
 ## Everybody posed once a picture · 26 December
 

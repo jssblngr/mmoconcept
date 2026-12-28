@@ -62,9 +62,31 @@ Since 28 December GitHub runs the tests for every change pushed to `main` or to 
 | `crossings` | Judged the North wood by three newcomers, of whom one fell. Of twelve, ten fall | Twelve there |
 | `rocks.sh` | Looked for Thorn on the server at the moment Thorn's own game arrived, some six steps early. The gap is the same as in 0.87 | Waits for the last steps |
 | `character_studio` | Knew nothing of hands that hang at ease, or of a tabard and a coat without a hood, all made on 25 December | Allows an empty hand 16 degrees at a run, where the most is 15.4. Before the arms were put right it was 40 |
-| `expedition`, `relief`, `west` | They walk the land as it was before the map was redrawn | **Left out until somebody moves them.** `hive` checks its own dens. For the rest of the land nothing else does |
+| `expedition`, `relief`, `west` | They walked the land as it was before the map was redrawn | [Moved to today's land](#the-land-can-be-walked) the same day |
 
 **Does it notice?** Tried with two mistakes made on purpose. A healing reach of twice the length failed `care`. A script with a typing mistake failed everything that needs it within a quarter of a minute, and by name.
+
+### The land can be walked
+
+Three tests walked the map from before it was redrawn. Since 28 December they walk today's, and run by themselves with the rest. No new version: the game is as it was.
+
+| Test | What it says | Time |
+| --- | --- | --- |
+| `reach` (it was `west`) | Every den, creature, resident, font and gate can be reached on foot | 24 s |
+| `relief` | How high the land lies, that water lies lowest, how slopes slow a traveller and a creature, what the camera shows from a height | 12 s |
+| `expedition` | A Fighter and a Healer cross the country together and come home with what they wore, carried and learned | 16 s |
+
+**Nobody and nothing is out of reach.** `reach` lays out all 951 tiles in half-metre squares, which it compares with a traveller's own feet at 24,000 places, and walks outward from where a newcomer arrives. On the first day that is 25.35 km². It holds all 3,648 dens, 53 residents and 9,840 creatures but these, which are meant to be hidden: 3 dens and the unweaver on Ebbrock (low tide), 5 dens, the tidekeeper and the moonwright on the islet (the causeway), and 2 dens in the hive (its crack). With those ways open there is nothing left over. (Birds and seals out in the shallows are left out of it: only the eye follows them there.) So a den walled in by a tile edit, or a newcomer's shortcut to a hidden place, fails by name.
+
+It also holds that nothing that bites can notice somebody at a font from less than 40 m beyond its reach, that danger grows with every ring round Pebblewick, that a road goes on where the next tile begins, that the outer edge is closed, that the four long bridges bear a traveller and a creature both ways, that the green the other tests borrow is open and level, and that a save from the old map wakes at the font with everything in it.
+
+**Slopes, on a hillside of 28 in 100 south-west of Pebblewick:** 6.5 m a second on the level and straight across, 3.5 up, 7.3 down. 30 m up takes 8.4 seconds and down 4.2. Of 179,506 places looked at, 315 climb more than 40 in 100.
+
+**The journey is the same every time.** Every die is loaded and the clock stands still, and three runs in a row printed the same to the last figure. Nine more with other dice passed as well: `tests/expedition.gd -- 7` is another journey. More than 400 m from the font nothing in it bites, because it is about the country and not about a fight. With the wild as it is, that pair, steered straight at whatever came, fell on the way from the Wend to Iri or on the way home in most tries, even with 12 to 16 ranks in what they used. A person plays better than that, so it says little about the balance. It may be worth a look by somebody who has walked there.
+
+**Do they notice?** Seven mistakes were made on purpose, one at a time: cliff all round the den at the farm's edge, the East Road's paint taken out beside a tile edge, no slowing uphill, a camera that asks for nothing further off, a wall across the East Road, a Healer who mends nothing, and a bag that is lost with the save. Each failed the test it should, in words that say what is wrong.
+
+**One oddity in the land, left as it is.** Off the cliffs at 788, 5234 the height picture laps some metres out to sea, so the ground there stands up to 2 m too high under the water. Nobody can stand there, and in pictures from the beach and the clifftop nothing shows.
 
 ## Automated baseline
 
