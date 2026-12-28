@@ -2562,7 +2562,7 @@ Render with `xvfb-run -s "-screen 0 1280x720x24" godot --audio-driver Dummy --re
 | Run | What it covers |
 | --- | --- |
 | `tests/born.gd` | Passes or fails, in a quarter of a minute. The seven newcomers. That nobody from before changes, in any body. That learning never makes anything worse. The same hand, ember, lessons and price for all. A blow with nothing behind it. The gangway, alone and on a server with and without births. Saves, spoiled ones and those from before. Tarn's crossing, and what it keeps. The passage in solo play |
-| `sh tools/born.sh` | A real server and two real clients with births turned on: one lands as a Halfling, asks Tarn, sails, and comes back a Knott. The other sees them go and come |
+| `sh tools/born.sh` | A real server and two real clients: Thorn lands as a Halfling, Mara as a Human by the shortcut of Kettlewick.command. She asks Tarn, sails, chooses in her own time and comes back a Knott. Thorn sees her go and come |
 | `tests/peoples.gd -- first zo` | How the seven fare: `first`, `strength`, `company`, `evening`. It prints numbers and passes no judgement |
 
 **Linux, Godot 4.7.2, isolated saves, joined with 0.81.0: 0 failures** in the seven gameplay suites and `life.sh`, born, voyage, halfway, leaning, care, ember, giving, kindling, raising, training, teachers, untraining, first_ranks, moonstone, moonlight, wire, picture, content, chunking, scribe, plots, balance, group, hive, hive_fights (all three parts), archery, weapons, blows, named, chest, satchel, draw, creatures, tempers, danger, elusive, wild, pace, coach, barrow, needs, folk, toll, tibb, wisp, night, weather, bar, atlas, earth, crowd, indoors, hearths, signs, leaks, chat, muse, haul, identity, accounts, sharing and select, and in `born.sh`, `ember.sh`, `moon.sh`, `wisp.sh`, `chest.sh`, `shared.sh`, `online.sh` and `coach.sh`.
@@ -3320,3 +3320,17 @@ That is somebody close by, whose cloak hangs up to 9 cm differently as well. Hou
 - **`hive_fights` was stopped** after 200 seconds, with nothing failed until then.
 
 **Joined with 0.90.0, 27 December 2026,** and run again on Linux with 0 failures: the seven core suites, `life.sh`, `shared.sh`, `online.sh`, `tools/shun.sh`, `tools/dragged.sh`, accounts, sharing, `select`, `chat` and `company -- client`, poses, respawn, dragged, shun, grafted_start, content, fauna_art, creatures, blows, tone, wisp, daze, tempers, danger, wild, hive, care, clothes, stall, chunking, training, system, landmarks, facing, delivery, smooth, scribe, steady, wire, archery, lagoon, water, walks, haul, picture, moonlight, night, coach, splash, display, tiles, cabin, ember, voyage and folk. The Moon's blue light on what hunts in the Blackspruce is eased the same way as the flame's, and with a picture for every step it is exactly as in 0.90.0.
+
+## 0.91 · Born to it, together
+
+Version 0.91.0, protocol 82, archive 30 as before. The creator, after trying the peoples alone: "Feels good. Lets merge it". `online` in peoples.json is `true`.
+
+**Linux, Godot 4.7.2, isolated saves, joined with main 22581525: 0 failures** in the seven gameplay suites and `life.sh`, accounts, sharing, select, born, voyage, chunking, wire, picture, scribe, identity, care, ember, giving, kindling, training, teachers, untraining, raising, first_ranks, halfway, leaning, balance, group, hive, hive_fights (all three parts), prey, shun, grafted_seen, dragged, three, daze, fishing, moonlight and some forty more, and in `born.sh`, `shared.sh`, `online.sh`, `ember.sh`, `chest.sh`, `coach.sh`, `moon.sh`, `wisp.sh`, `shun.sh`, `dragged.sh`, `forge.sh`, `fishing.sh`, `snow.sh`, `returning.sh`, `tibb.sh` and `hands.sh`.
+
+- **Nobody from before changes.** Every number training gives, for 1,200 mixtures and for seventeen travellers of the 0.62 game in eight bodies each, is the same to the last digit as with 0.90.0.
+- **A fault found on the way, only in the two windows of Kettlewick.command.** They put a newcomer ashore at once, and did the same to somebody who had asked Tarn for one more crossing: back as a Human, with the one crossing spent. Now whoever sails again may choose. `born.sh` failed on it before and holds now.
+- **Three tests knew only travellers with 100 Health** or an empty log and were put right: `shared.sh`, `moonlight.gd` and `born.sh`, which no longer has to turn births on.
+- **Three embers beside two and a Healer,** all of one people: [the rule holds for all seven](peoples.md#three-embers-or-two-fighters-and-a-healer), and three Knotts come nearest.
+- **Not run:** `melee`, which needs the native part built (it does no sums a birth changes), and `walls`, `relief` and `expedition`, known to fail.
+
+**Needs the Mac.** Two people of different peoples together, and whether Tarn's words are plain enough.

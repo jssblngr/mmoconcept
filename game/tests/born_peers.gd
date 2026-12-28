@@ -1,7 +1,8 @@
 # The peoples in shared play (0.82): a real server and two real clients
-# (tools/born.sh), with births turned on. Mara lands as a Halfling and is one. Then
-# the server makes her somebody from before, and she asks Tarn for one more
-# crossing: out of the world, aboard, in port, and ashore again as a Knott with all
+# (tools/born.sh). Thorn lands as a Halfling and is one. Mara comes as in the windows
+# of Kettlewick.command, ashore at once, as a Human. Then the server makes her
+# somebody from before, and she asks Tarn for one more crossing: out of the world,
+# aboard, in port, where nothing hurries her, and ashore again as a Knott with all
 # she had. Thorn stands by and sees her go and come back.
 extends "res://tests/ember_peers.gd"
 
@@ -21,9 +22,10 @@ func run():
 		await serve()
 		return
 	coast.set_physics_process(false)
-	await until(func(): return coast.voyage!=null and net.phase=="voyage","at sea")
 	check(coast.births(),"in a world with births")
-	net.land("halfling_f",Guise.plain("halfling_f"))
+	if "aboard" in OS.get_cmdline_user_args():
+		await until(func(): return coast.voyage!=null and net.phase=="voyage","at sea")
+		net.land("halfling_f",Guise.plain("halfling_f"))
 	await until(func(): return net.online,"ashore")
 	mark(net.who)
 	coast.following = true
@@ -38,8 +40,8 @@ func fits(vitality: float) -> bool:
 	return absf(coast.fight.player.vitality-vitality)<.7
 
 func mara():
-	await until(func(): return fits(75) and coast.book.body=="halfling_f","told that she is a Halfling")
-	mark("halfling")
+	await until(func(): return fits(106) and coast.book.body=="human_m","told that she is a Human")
+	mark("human")
 	await until(func(): return seen("before") and fits(100),"and then somebody from before")
 	await until(func(): return coast.nearby_resident()=="quay","beside Tarn")
 	coast.converse("quay")
@@ -49,7 +51,9 @@ func mara():
 	coast.respond(Services.CROSS+" yes")
 	await until(func(): return coast.voyage!=null and net.phase=="voyage" and coast.voyage.ported(),"aboard again, in port")
 	check(not net.online and net.others.is_empty() and net.who=="","and nowhere in the world")
-	check(coast.voyage.trip.people=="halfling" and coast.voyage.trip.sex=="f","as who she is")
+	check(coast.voyage.trip.people=="human" and coast.voyage.trip.sex=="m","as who she is")
+	await create_timer(1.0).timeout
+	check(coast.voyage!=null and net.phase=="voyage","and nobody sends her ashore before she has chosen")
 	mark("aboard")
 	await until(func(): return seen("saw her go"),"Thorn sees her gone")
 	net.land("zo_f",Guise.plain("zo_f"))
@@ -60,6 +64,8 @@ func mara():
 	await until(func(): return seen("saw her back"),"seen by others")
 
 func thorn():
+	await until(func(): return fits(75) and coast.book.body=="halfling_f","told that she is a Halfling")
+	mark("halfling")
 	await until(func(): return seen("before") and net.others.has("Mara"),"beside Mara")
 	await until(func(): return seen("aboard") and not net.others.has("Mara"),"who is gone")
 	mark("saw her go")
@@ -70,8 +76,8 @@ func serve():
 	var w = net.world
 	await until(func(): return seen("Mara") and seen("Thorn"),"two landed")
 	var m = w.people.Mara
-	check(Training.BORN in m.book.visits and m.book.birth()==Training.PEOPLES.born.halfling,"born on the server")
-	await until(func(): return seen("halfling"),"and told so")
+	check(m.book.birth()==Training.PEOPLES.born.human and w.people.Thorn.book.birth()==Training.PEOPLES.born.halfling,"born on the server")
+	await until(func(): return seen("human") and seen("halfling"),"and told so")
 	m.book.visits.erase(Training.BORN)
 	m.book.lessons["Force"] = Training.threshold(20)
 	m.book.practice = m.book.lessons.values().reduce(func(a,b): return a+b)

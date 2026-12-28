@@ -220,6 +220,7 @@ About 25 minutes, solo. Copy `clearing-v1.json` first, as [the status](project-s
 - **One ember among three** is worth two fifths more on a long hunt at 60 and 150 ranks, and nothing that can be measured at 300 or in a hard fight.
 - **Alone it is no use,** as Mab says. At 60 and at 150 ranks the best hunt brings as much with it as without, about 5,900 and 5,200 an hour. Harder ones bring up to two fifths less at 150, because those ranks aren't fighting.
 - **Three black bristlebacks at 60 ranks** are too much for everybody, and there nobody can be told apart.
+- **Whichever people they are born to** it holds as well. [Three Knotts come nearest](peoples.md#three-embers-or-two-fighters-and-a-healer), at four fifths of a group with a Healer at 60 ranks.
 - **There is room.** If one ember feels too small in play, its Spirit could come back a little sooner before three come near a Healer. Measure it again first.
 
 ## The way over the lagoon
