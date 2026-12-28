@@ -1,6 +1,28 @@
-# Thrice Owed · POC 0.90.0
+# Thrice Owed · POC 0.91.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.91 · Born to it, together · 28 December
+
+**Creator direction.** After trying the peoples alone: "Feels good. Lets merge it". They were on `main` for solo play already, so this was taken as the yes to shared worlds.
+
+**On `main` since 28 December.** Built and tested on Linux with real servers and clients, not tried in a shared world on a Mac. Version `0.91.0`, protocol 82, saves (archive 30) and land as in 0.90, tile check `c380fff530a0`. **Host and players update together, and world-data is backed up first.**
+
+- **Whoever comes ashore new in a shared world is born to their people,** as in solo play since [0.82](#082--the-peoples--25-december).
+- **Travellers who are there already stay exactly as they are.** They hear once that the Marigold is in, and may ask Tarn for one more crossing.
+- **A group still wants a Healer,** whichever people it is of. Three Fighters with embers of one people never do better than two and a Healer of the same. Three Knotts come nearest, at four fifths of it early on. *Bots.* [All seven](peoples.md#three-embers-or-two-fighters-and-a-healer)
+- **One word turns it off again** for newcomers. Whoever is born by then stays so.
+
+**Mac route, ten minutes, two windows.** Nothing in it touches your own world.
+1. Quit Godot, pull `main`, open the project once, let the import finish and quit.
+2. Double-click **Kettlewick.command**. Two windows open, Mara and Thorn, on a test world of their own.
+3. As Mara, ask Tarn on the West Pier whether you could sail again, read what he says, go, and be a Halfling. If he doesn't have it to offer, your Mara is new and born already: press **F7** until she is a Halfling.
+4. As Thorn, do the same and be a Knott.
+5. Take the mill rats northeast of the font together.
+
+*To judge:* does Tarn say plainly enough what you give up? Do a Halfling and a Knott get along together?
+
+[What each is born with](peoples.md), with spoilers · [Checks](playtesting.md#091--born-to-it-together)
 
 ## Tests that run by themselves · 28 December
 
@@ -206,7 +228,7 @@ What it is, with pictures and the Mac playtest route, is on the [spoiler page](t
 - **It fades by being outgrown.** Beside a Human a Halfling fights at 71% untrained, 89% with 50 ranks, 96% with 300, and level at 1,000. *Bots.* [All seven](peoples.md), with spoilers.
 - **Travellers who exist are exactly as they were.** Whoever wants to can ask Tarn for one more crossing and choose again, with everything they have.
 - **The seven aboard say what they are good at,** in words, before anything is settled.
-- **Shared worlds don't have it yet.** It is built and tested for them too, behind one word in the data.
+- **Shared worlds have it since 0.91.** It was built and tested for them too, behind one word in the data.
 
 **Mac playtest route (20 minutes, solo).**
 1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first, and put it back afterwards: this route changes your traveller. Then pull, let the import finish and press **F5**.

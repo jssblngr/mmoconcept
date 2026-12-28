@@ -1215,7 +1215,7 @@ They are gone from today's files. The Git history still has them.
 - **What somebody is born with is outgrown** and never taken away.
 
 **Chosen while building, open to change:**
-- **Solo play first.** One word in peoples.json turns it on for shared worlds, once the creator has tried a Halfling and a Knott.
+- **Solo play first.** One word in peoples.json turns it on for shared worlds, once the creator has tried a Halfling and a Knott. *Done on 28 December: "Feels good. Lets merge it". [In shared worlds since 0.91](project-status.md#091--born-to-it-together--28-december).*
 - **The seven say what they are good at when somebody claims to be one of theirs,** whether they were asked or not, before it is settled.
 - **A blow with nothing behind it** says "It hardly noticed." It teaches nothing, and the creature minds it all the same.
 - **Whoever comes ashore born is rested,** so that a Knott doesn't land with a third of their Health missing.
