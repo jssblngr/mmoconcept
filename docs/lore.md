@@ -1170,7 +1170,7 @@ On his way back to the pier it's the same, the other way round.
 
 ### Knocking next door
 
-*The creator's idea, 28 December, "Just spitballin'": "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?" And of the first draft: "Yes, borrow and pay is great. I just don't like that both healer and scholar borrow from earth." How strong a loan is and how long you owe is in elements.md on `claude/lore-classes`. On the ring below, its prices and a healer's dream that goes on mending: "like it! ship it!" (28 December.) *So the first two doors are built, the Sun's for Fighters and the Moon's for healers: on `main` since 0.95.0, 28 December, and locked until there's a quest. The Earth's waits until scholars can sit still. The words are mine and proposed.*
+*The creator's idea, 28 December, "Just spitballin'": "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?" And of the first draft: "Yes, borrow and pay is great. I just don't like that both healer and scholar borrow from earth." How strong a loan is and how long you owe is in elements.md on `claude/lore-classes`. On the ring below, its prices and a healer's dream that goes on mending: "like it! ship it!" (28 December.) *So the first two doors are built, the Sun's for Fighters and the Moon's for healers: on `main` since 0.95.0, 28 December. The healer's quest came with 0.96.0 and the Fighter's with 0.97.0, the same day. The Earth's waits until scholars can sit still. The words are mine and proposed.*
 
 **You borrow from the next door along, in the order the Nobody knocked:** Earth, Sun, Moon, and round again.
 
