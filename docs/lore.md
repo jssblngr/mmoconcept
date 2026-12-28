@@ -1205,7 +1205,7 @@ On his way back to the pier it's the same, the other way round.
 - **In with a flame, out without one.** Both fit into one evening, and a healer needs a fire that somebody has carried there. Whoever has done it already can do it again for a friend.
 - **Nobody says whose light it was.** Those are the knights', and whoever has seen [what's out there](#the-deep-blackspruce) can work it out.
 - **A Traveller** may do both, in any order.
-- *It needs* the deep Blackspruce on `main` first. *To find out in play:* whether a light that follows is a joy or a nuisance over five kilometres. If it's a nuisance, it goes into the river at Chum's Toll instead, about halfway.
+- *It needs* the deep Blackspruce on `main` first. *To find out in play:* whether a light that follows is a joy or a nuisance over nearly six kilometres. If it's a nuisance, it goes into the river at Chum's Toll instead, which is about a third of the way.
 
 **Who teaches it.** Always somebody from the lender's side of the street, once.
 
