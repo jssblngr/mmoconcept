@@ -711,7 +711,9 @@ func own():
 	var g = master("Rook")
 	var p = g.fight.player
 	check(g.book.view().light==[false,false] and not g.book.view().light.any(func(v): return not v is bool),"the tenth lesson, and their own client is told that they can")
-	check(not said(g,"spell") and g.fight.events.is_empty(),"nobody else says a word")
+	# But for the news that a traveller from before may sail once more (0.91).
+	var news: String = preload("res://training.gd").PEOPLES.crossing.news
+	check(not said(g,"spell") and g.fight.events.all(func(e): return news in str(e)),"nobody else says a word")
 	# On, and what others see.
 	act(g,"light","","on")
 	check(on(g) and p.cold and said(g,Moonlight.COLD.feels) and g.book.view().light==[true,true],"on, and cold")
