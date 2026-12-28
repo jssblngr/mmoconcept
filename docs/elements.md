@@ -218,7 +218,9 @@ What holds a healer back in a bad moment is having one hand. So that's what the 
 - **A smaller gift hardly changes it:** with blows two fifths heavier and not half it's 202. If it ever turns out too strong, the length of the debt is the number to try first.
 - *These are bots.* They press at exactly the right moment and never step back. The fights were chosen so that a company without it loses about half. Nobody has felt it in a fight on a Mac.
 
-**Still to come:** the quest, with the lore session. A sound of its own. **Fortify,** once sitting still and the veil are in the game: the same key, the Earth's door, heavy for two minutes.
+**The quests are accepted by the creator and being built as 0.96.0,** 28 December: a Fighter carries the Sun's fire to the dead fire in the deep Blackspruce, and a healer leads three lost lights to the water, about a kilometre each. *The words are the lore session's:* [Knocking next door](lore.md), on `claude/lore`. The scholars' stays open until there's something for them to borrow.
+
+**Still to come:** a sound of its own. **Fortify,** once sitting still and the veil are in the game: the same key, the Earth's door, heavy for two minutes.
 
 ## How anybody finds out
 
