@@ -140,7 +140,7 @@ And how you get them: "The fighter and healer arcs pull those bonuses by taking 
 | **Healers,** at the Sun | the **Moon** | dreams. Sleep is the oldest medicine | *Flourish* is Water and Root. They have half of Root themselves. What they lack is Water, and the Moon is what moves it |
 | **Scholars,** at the Moon | the **Earth** | a body that keeps still | *Fortify* is Frost and Stone. Frost they have, and Stone is his |
 
-There are only two ways round in which nobody lends to their own. The other way asks the Sun for Frost and Stone, and she has neither. *In the first draft the Earth lent twice and the Moon never.*
+There are only two ways in which each lends once and nobody to their own. The other way asks the Sun for Frost and Stone, and she has neither. *In the first draft the Earth lent twice and the Moon never.*
 
 ### What you get, and what you owe
 
