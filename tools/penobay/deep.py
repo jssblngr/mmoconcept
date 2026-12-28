@@ -336,6 +336,9 @@ def glades():
             far = float(depth(x,n))
             if room<15 or far<QUIET:
                 continue
+            # Room all round, so that nobody has their back to a rock.
+            if any(float(frontier.sample(open_,x+23*math.cos(a*.785),n+23*math.sin(a*.785)))<7 for a in range(8)):
+                continue
             kept = min(math.dist((x,n),(a,b))-r for k,(a,b,r) in CLEARINGS.items() if k!="noon")
             if kept<34 or not (math.dist((x,n),NOON[:2])>30) or math.dist((x,n),LISTENING[:2])<LISTENING[2]+45:
                 continue

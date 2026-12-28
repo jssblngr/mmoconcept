@@ -423,12 +423,12 @@ func variants():
 				check(f.lesson>first.lesson and f.xp>first.xp,"%s teaches more than the %s" % [v,ids[0]])
 		for a in ids:
 			for b in ids:
-				if a<b and TWINS.get(a)!=b and TWINS.get(b)!=a:
+				if a<b and TWINS.get(a,a)!=TWINS.get(b,b):
 					var ca := Color(kind.variants[a].tint)
 					var cb := Color(kind.variants[b].tint)
 					var apart: float = Vector3(ca.r-cb.r,ca.g-cb.g,ca.b-cb.b).length()
 					check(apart>.15 or absf(kind.variants[a].scale-kind.variants[b].scale)>=.15,"%s and %s are told apart by eye" % [a,b])
-	check(total==86,"86 distinct creatures (%d)" % total)
+	check(total==87,"87 distinct creatures (%d)" % total)
 
 func mixes():
 	var a := Encounter.new(motion)

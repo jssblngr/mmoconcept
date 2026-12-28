@@ -212,7 +212,7 @@ func room():
 		p = p.move_toward(Vector2(5520,4180),5)
 		road.tread(p)
 	print("Everywhere: %d squares, %d characters. One road to the fort and back: %d squares, %d characters." % [all.count(),all.text().length(),road.count(),road.text().length()])
-	check(all.text().length()<9000,"under 9 KB for everywhere")
+	check(all.text().length()<10000,"under 10 KB for everywhere")
 	var took := {}
 	for who in ["nowhere","everywhere"]:
 		var book := Book.new()

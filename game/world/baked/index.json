@@ -19095,25 +19095,12 @@
 		},
 		{
 			"at": [
-				6592.5,
-				3444.5
+				6628.5,
+				3345.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
 			"name": "DeepStones34_17a",
-			"tile": [
-				34,
-				17
-			]
-		},
-		{
-			"at": [
-				6646.5,
-				3327.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "DeepStones34_17b",
 			"tile": [
 				34,
 				17
@@ -20797,19 +20784,6 @@
 		},
 		{
 			"at": [
-				6061.5,
-				3597.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "DeepStones31_18a",
-			"tile": [
-				31,
-				18
-			]
-		},
-		{
-			"at": [
 				6285.5,
 				3540.5
 			],
@@ -20838,25 +20812,12 @@
 		},
 		{
 			"at": [
-				6430.5,
-				3462.5
+				6439.5,
+				3471.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
 			"name": "DeepStones33_18a",
-			"tile": [
-				33,
-				18
-			]
-		},
-		{
-			"at": [
-				6511.5,
-				3561.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "DeepStones33_18b",
 			"tile": [
 				33,
 				18
@@ -20878,12 +20839,25 @@
 		},
 		{
 			"at": [
-				6664.5,
-				3543.5
+				6574.5,
+				3606.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
 			"name": "DeepStones34_18a",
+			"tile": [
+				34,
+				18
+			]
+		},
+		{
+			"at": [
+				6673.5,
+				3534.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_18b",
 			"tile": [
 				34,
 				18
@@ -20919,25 +20893,12 @@
 		},
 		{
 			"at": [
-				6772.5,
-				3615.5
+				6826.5,
+				3516.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
 			"name": "DeepStones35_18a",
-			"tile": [
-				35,
-				18
-			]
-		},
-		{
-			"at": [
-				6862.5,
-				3498.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "DeepStones35_18b",
 			"tile": [
 				35,
 				18
@@ -22579,8 +22540,8 @@
 		},
 		{
 			"at": [
-				6466.5,
-				3705.5
+				6439.5,
+				3678.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -22634,25 +22595,12 @@
 		},
 		{
 			"at": [
-				6736.5,
-				3732.5
+				6754.5,
+				3669.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
 			"name": "DeepStones35_19a",
-			"tile": [
-				35,
-				19
-			]
-		},
-		{
-			"at": [
-				6862.5,
-				3714.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "DeepStones35_19b",
 			"tile": [
 				35,
 				19
@@ -24113,12 +24061,25 @@
 		},
 		{
 			"at": [
-				6565.5,
-				3984.5
+				6556.5,
+				3939.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
 			"name": "DeepStones34_20a",
+			"tile": [
+				34,
+				20
+			]
+		},
+		{
+			"at": [
+				6673.5,
+				4020.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones34_20b",
 			"tile": [
 				34,
 				20
@@ -24141,7 +24102,7 @@
 		{
 			"at": [
 				6862.5,
-				3975.5
+				3948.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -26449,8 +26410,8 @@
 		},
 		{
 			"at": [
-				6412.5,
-				4074.5
+				6448.5,
+				4038.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -26482,19 +26443,6 @@
 			"count": 9.0,
 			"creature": "grafted",
 			"name": "DeepStones34_21a",
-			"tile": [
-				34,
-				21
-			]
-		},
-		{
-			"at": [
-				6718.5,
-				4074.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "DeepStones34_21b",
 			"tile": [
 				34,
 				21
@@ -29078,6 +29026,19 @@
 		},
 		{
 			"at": [
+				6052.5,
+				4245.5
+			],
+			"count": 9.0,
+			"creature": "grafted",
+			"name": "DeepStones31_22a",
+			"tile": [
+				31,
+				22
+			]
+		},
+		{
+			"at": [
 				6297.5,
 				4293.5
 			],
@@ -29092,8 +29053,8 @@
 		},
 		{
 			"at": [
-				6223.5,
-				4263.5
+				6304.5,
+				4353.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -29119,8 +29080,8 @@
 		},
 		{
 			"at": [
-				6394.5,
-				4254.5
+				6439.5,
+				4227.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -29132,8 +29093,8 @@
 		},
 		{
 			"at": [
-				6718.5,
-				4326.5
+				6673.5,
+				4353.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -29170,19 +29131,6 @@
 				22
 			],
 			"variant": "lost_wisp"
-		},
-		{
-			"at": [
-				6862.5,
-				4290.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "DeepStones35_22a",
-			"tile": [
-				35,
-				22
-			]
 		},
 		{
 			"at": [
@@ -30626,8 +30574,8 @@
 		},
 		{
 			"at": [
-				6484.5,
-				4443.5
+				6475.5,
+				4434.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -30667,19 +30615,6 @@
 		},
 		{
 			"at": [
-				6646.5,
-				4560.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "DeepStones34_23a",
-			"tile": [
-				34,
-				23
-			]
-		},
-		{
-			"at": [
 				6753.5,
 				4484.5
 			],
@@ -30708,8 +30643,8 @@
 		},
 		{
 			"at": [
-				6790.5,
-				4569.5
+				6727.5,
+				4551.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -30722,7 +30657,7 @@
 		{
 			"at": [
 				6862.5,
-				4452.5
+				4587.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -32288,8 +32223,8 @@
 		},
 		{
 			"at": [
-				6007.5,
-				4686.5
+				6034.5,
+				4704.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -32315,14 +32250,14 @@
 		},
 		{
 			"at": [
-				6358.5,
-				4704.5
+				6295.5,
+				4695.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
-			"name": "DeepStones33_24a",
+			"name": "DeepStones32_24a",
 			"tile": [
-				33,
+				32,
 				24
 			]
 		},
@@ -32342,8 +32277,8 @@
 		},
 		{
 			"at": [
-				6673.5,
-				4686.5
+				6610.5,
+				4623.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -32369,8 +32304,8 @@
 		},
 		{
 			"at": [
-				6826.5,
-				4794.5
+				6727.5,
+				4677.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -32382,8 +32317,8 @@
 		},
 		{
 			"at": [
-				6862.5,
-				4677.5
+				6817.5,
+				4776.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -34187,8 +34122,8 @@
 		},
 		{
 			"at": [
-				6286.5,
-				4884.5
+				6295.5,
+				4893.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -34269,8 +34204,8 @@
 		},
 		{
 			"at": [
-				6610.5,
-				4956.5
+				6637.5,
+				4938.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -34282,8 +34217,8 @@
 		},
 		{
 			"at": [
-				6637.5,
-				4830.5
+				6646.5,
+				4803.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
@@ -34323,25 +34258,12 @@
 		},
 		{
 			"at": [
-				6727.5,
-				4920.5
+				6745.5,
+				4875.5
 			],
 			"count": 9.0,
 			"creature": "grafted",
 			"name": "DeepStones35_25a",
-			"tile": [
-				35,
-				25
-			]
-		},
-		{
-			"at": [
-				6853.5,
-				4920.5
-			],
-			"count": 9.0,
-			"creature": "grafted",
-			"name": "DeepStones35_25b",
 			"tile": [
 				35,
 				25
@@ -52604,7 +52526,7 @@
 			"variant": "grey_wolf: 3, black_wolf: 1"
 		}
 	],
-	"digest": "40cfa3500e14dc2d8edf4f8a72395df1283372729be7f75deed3f812860071f9",
+	"digest": "e98b161292f4749d010bec6b4bde0ebe893bcfcbe7a93dd534f9be7f8c1bcf9c",
 	"extent": [
 		384.0,
 		960.0,
