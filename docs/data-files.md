@@ -17,7 +17,8 @@ Since 0.38a the residents, teachers, items, creatures and names live in plain te
 | [peoples.json](../game/data/peoples.json) | **Spoilers.** Since 0.82, what each people is born with (`born`), whether shared worlds have births (`online`, since 0.91), the line for a blow with nothing behind it, and what Tarn says about one more crossing. The game refuses the file unless everybody has 40 ranks of gifts and 20 of shortfalls, or 20 and none for a Human. [Measure](peoples.md#how-the-gap-closes) before changing a number. |
 | [ember.json](../game/data/ember.json) | **Spoilers.** Since 0.62, how a Traveller becomes a Healer, and since 0.80 how a Fighter comes by an ember: what is said at every step of it, and by whom. `enough` is how many people have to be helped. |
 
-| [loans.json](../game/data/loans.json) | **Spoilers.** Since 0.95, borrowing: how long somebody has it and how long they owe it, how much it is, how many ranks it takes, who teaches it and every word said. [What it is](teachers.md#borrowing-from-next-door) |
+| [loans.json](../game/data/loans.json) | **Spoilers.** Since 0.95, borrowing: how long somebody has it and how long they owe it, how much it is, how many ranks it takes, who teaches it and every word said. `quest`, one for each, says whether it can be earned yet. [What it is](teachers.md#borrowing-from-next-door) |
+| [strays.json](../game/data/strays.json) | **Spoilers.** Since 0.96, what a healer does before that: three ways across the land, how near and how dark it has to be, and every word said on them. [What it is](teachers.md#what-a-healer-does-first) |
 | [classes.json](../game/data/classes.json) | **Spoilers.** Solo play only: [the chart in the ledger](decisions.md#25-december--the-chart-in-the-ledger). The classes, who tells about each and in what words, where their icons stand, what Orla and Tovin say to whoever leans, and how fast the marker moves. |
 
 Each file starts with an `about` line that explains its fields.

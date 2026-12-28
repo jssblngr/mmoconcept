@@ -405,12 +405,49 @@ Since 0.95. *The idea, the ring of lenders, the prices and the healer's gift are
 | For 120 seconds after | Balance comes back a quarter slower | the cold that follows moonlight, with 0.2 Spirit a second |
 
 - **When:** at 500 ranks over every skill together, counted as at [the toll](../game/data/gates.json). Below that neither of them says a word about it, whatever a client asks.
-- **Then a quest, which isn't in the game yet.** Until it is, **nobody can learn it,** and neither of them says a word whatever somebody's ranks (`quest` in [loans.json](../game/data/loans.json) is false). Once it is true, whoever has the ranks and not the quest hears "Not empty handed." from Ena and "Not yet. It's waiting for something." from Seren. The question is asked in one place, `may_learn` in [loan.gd](../game/loan.gd): the quest has to put `earned kindle` or `earned flourish` among their visits.
+- **Then a quest.** [A healer's](#what-a-healer-does-first) is in since 0.96. A Fighter's isn't, so **no Fighter can learn it yet** and Ena says no word, whatever somebody's ranks (`quest` is false for `kindle` in [loans.json](../game/data/loans.json)). Whoever has the ranks and not the quest hears "Not yet. It's waiting for something." from Seren, and later "Not empty handed." from Ena. The question is asked in one place, `may_learn` in [loan.gd](../game/loan.gd): the quest has to put `earned kindle` or `earned flourish` among their visits.
 - **Half of it, and half the debt,** for every Traveller, and for a Fighter or healer with less than two thirds of what they know of fighting and healing on their own side ([training.gd](../game/training.gd) `leaning`).
 - **It is learned once and is no lesson.** It takes no place in the ledger and pulls towards nobody.
 - **At the wrong door** a healer hears from Ena that they live there already, and a Fighter from Seren that they smell of noon. Once a session.
-- **A Traveller** gets nothing from Seren: without an ember they can mend nobody. She says so.
+- **A Traveller** gets nothing from Seren: without an ember they can mend nobody. She says so before anything else: "You've nothing to put it in. Come back with a coal that's lit."
 - **A touch is enough,** even when the healer has no Spirit left. Two healers' never add up, and the quicker counts. It raises nobody.
 - **Against the Grafted** Kindle adds nothing near an ember, where a blow counts double already. The cold hides nobody from them.
 - **Nobody says** what it's called when somebody owes all three. The Earth's door isn't in the game yet.
 - **To try it alone:** Shift+B. Once for a Fighter of 500 ranks, again for a healer with three friends who are hurt, and again for yourself. Nothing is saved in between.
+
+### What a healer does first
+
+Since 0.96. *The creator, 28 December: three short walks, "as long as it's clear where the healer needs to bring it". Words, places and the rules below are proposals.*
+
+![One of the three by full moon, on the left, and without a moon, on the right](art/borrowing/lost-lights.jpg)
+
+*In the upper right picture a tree hides the light itself.*
+
+Everything the Moon lends is back by morning. Nearly everything. Three have got nearly home and don't know it, and Seren wants them brought to the water.
+
+| It waits | It wants | On foot | Who notices, once for each healer |
+| --- | --- | ---: | --- |
+| outside the fort's east gate | the river, by the timber mill | 831 m | Brin steps aside. **Oswin:** "Thirty-nine." |
+| at the broken shrine in Cedarhearth | the river, by Brannoch's camp | 1,088 m | **Brannoch:** "Sit down. It's still warm." |
+| at the mouth of the hive, on the North Farms | the lagoon, where Seren is | 1,253 m | **Seren** counts, over the water |
+
+- **Ask Seren,** at 500 ranks and with an ember. She names every place and its water, as often as somebody asks.
+- **At night, with nothing lit,** stand still near it for a second or two. It comes, and the log names the water once more.
+- **It goes ahead while you go the right way,** and when you stand still. When you go wrong it falls in behind you.
+- **A torch or an ember hides it.** Put it out, and it is there again. Mending is allowed.
+- **It can't be lost.** Falling, signing out and the morning send it back to where it waited. What is done is done.
+- **Animals leave alone whoever it goes with,** within 60 metres of its way, unless they have hurt one. Not their friends. The Grafted make way for nobody.
+- **Everybody near sees it,** and several healers can each have one.
+- **After the third** Seren teaches [what she has to teach](#borrowing-from-next-door).
+- **Nobody says whose they were.**
+
+**Mac route, five minutes, solo.**
+1. Quit Godot, get the version, open the project once, let the import finish and quit. Then start the game and play alone.
+2. Press **Shift+E.** You are a healer of 500 ranks outside the fort's east gate, at half past ten under a full moon, with nothing lit. A small light hangs close by.
+3. Stand still for about two seconds. It comes, and the log says which water it wants.
+4. Go after it, in by the gate and west through the fort. Try going wrong on purpose. Press **F** for a torch, and **F** again.
+5. At the river it goes into the water, and out.
+6. **Shift+E** again is the broken shrine, a third time the hive, and a fourth time you are yourself again, where and when you were. Nothing is saved in between.
+7. Whoever really has a healer of 500 ranks can go and ask Seren.
+
+*To judge:* was it clear where to go, without any arrow? Is it a joy to be led like that, or a nuisance? Did you notice what the animals do?

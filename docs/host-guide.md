@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.95.0. The server uses protocol 86 and should report tile check `26aca9ccfc54`. Existing saves still work and are kept as archive 32 from then on, so **back up world-data first**: 0.94 and earlier cannot read a traveler saved by 0.95. Keep your world-data folder when updating.
+Update players and host together to 0.96.0. The server uses protocol 87 and should report tile check `26aca9ccfc54`. Existing saves still work and are kept as archive 33 from then on, so **back up world-data first**: 0.95 and earlier cannot read a traveler saved by 0.96. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -328,6 +328,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.96.0 build uses protocol 87 and traveler archive 33, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder). Once 0.96 has saved a traveler, older versions can't open them. The land is as in 0.94. Nothing needs setting up.
 
 The 0.95.0 build uses protocol 86 and traveler archive 32, so the server and every player must update together. **Back up world-data first** (type `backup` or copy the folder). Travelers can owe something now, for two minutes at most. Once 0.95 has saved a traveler, older versions can't open them. The land is as in 0.94. Nothing needs setting up.
 
