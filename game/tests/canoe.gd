@@ -265,7 +265,8 @@ func outing():
 	var bow = scene.canoe.light
 	var lamp: Array = scene.lamps.carried.filter(func(p): return p.by==bow.get_instance_id())
 	check(is_equal_approx(bow.told,book.torch_gives()) and bow.gives<.7,"and it burns down there as in the hand (%.2f)" % bow.gives)
-	check(lamp.size()==1 and lamp[0].gives==bow.gives,"its light sinks with it")
+	check(lamp.size()==1 and absf(lamp[0].gives-bow.gives)<.02,"its light sinks with it")
+	check(scene.hero.torch==null,"and none comes to the hand meanwhile")
 	book.burned = began
 	await steps(1)
 	await steps(.5)

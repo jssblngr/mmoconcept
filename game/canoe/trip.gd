@@ -337,8 +337,12 @@ func dress():
 		light.go_out(self)
 		light.queue_free()
 		light = null
-	elif light:
-		light.burn(coast.torch_gives())     # it burns down there as in the hand (torch.gd)
+	burn()
+
+# It burns down there as in the hand (torch.gd).
+func burn():
+	if light:
+		light.burn(coast.torch_gives())
 
 # ---------------------------------------------------------------- a step
 

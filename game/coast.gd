@@ -1396,7 +1396,10 @@ func weathered():
 			refresh()
 			persist()
 		else:
-			hero.show_torch(book.holding(book.TORCH),book.torch_gives())
+			if aboard():
+				canoe.burn()         # theirs stands at the bow
+			else:
+				hero.show_torch(book.holding(book.TORCH),book.torch_gives())
 			dirty = dirty or fposmod(book.burned,Torch.KEEPS_COUNT)<1.0
 	var from: Vector2 = motion.point
 	var line := "" if canoe and canoe.minds() else Services.ice(book,fight.engaged!=null)
