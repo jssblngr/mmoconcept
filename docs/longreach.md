@@ -395,7 +395,7 @@ Each step can be the last for a while, and nothing before it is wasted.
 
 ## The first canoe
 
-*Being built since 28 December on `claude/lore-canoe`. The creator asked for it the same day. **Solo play only.***
+**Built, on `main` and played by the creator, 28 December:** "the canoe glide was perfect. You hit that out of the park." **So the glide's numbers stay as they are.** What follows is the brief it was built from. * **Solo play only.***
 
 **The question it answers:** is it fun to glide about on a lake?
 
@@ -410,7 +410,11 @@ Each step can be the last for a while, and nothing before it is wasted.
 
 **Then ask the creator:** Is the glide too long or too short? Do you turn as you meant to? Would you go round the lake once more?
 
-**The second step,** if it's fun: let the current take it, down Saint Jonn's River.
+**The second step** *(proposed, 28 December)*: the river takes you, from Talon Bend down Saint Jonn's River to Tamarak. Still solo, still no lessons.
+- **The current is there:** 3.8 metres a second in the middle, about 2 along the bank. It's added to the glide, which doesn't change.
+- **You pass under** the log bridge and Chum's bridge. Rocks and piers have to bump and not trap.
+- **Upstream** you find out for yourself that it's nearly hopeless, and that the bank is the only way.
+- **It answers:** is it fun to be carried, and is being unable to go back funny or maddening?
 
 ## How it was measured
 
