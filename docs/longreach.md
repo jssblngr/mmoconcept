@@ -119,7 +119,7 @@ Always in words. Each step adds a line.
 *"Usual" is 0.8 a second, what anybody gets who isn't cold.*
 
 - **A quarter faster is enough to begin with,** as long as the cold doesn't count while you sit. Walking about cold, 150 ranks' worth takes 22 minutes. So sitting is still worth it, and a night is lit for two thirds of the time instead of six sevenths.
-- *Proposed:* begin at a quarter and let training bring it towards twice.
+- *Proposed:* begin at a quarter and let training bring it towards twice. *The class session agrees. By what is built, and with some lessons in sitting, 150 ranks give about 11 minutes of light and 3 of sitting: 79% of a night. The table above is for a first lesson.*
 - **Who teaches it is open:** Seren, or somebody new. *The lore session is for Seren, and so am I now:* she sits on the islet already, whoever gets to her has learned to look at the Moon, and it's early enough. The creator spoke of "adding a trainer", so it's theirs to say.
 
 ### Places on the chart
@@ -211,7 +211,7 @@ The last is my favourite. The rescue is in the game today, and only the shore wo
 | **3. The thread** | You see the blue thread between a wisp and its body | yes | yes | they find whoever fell, and needn't guess | nothing | none |
 | **4. Knowing the weather** | You feel rain, storm and thaw a little before they come | **yes** | yes | torches kept dry, and off the ice in time | nothing | none |
 
-So a scholar has two keys, the light and sitting still. That's the most the creator wanted.
+Scholars may have [more keys than anybody else](#how-many-keys).
 
 ### 1. Looking twice
 
@@ -260,11 +260,13 @@ A fighter stays ahead. With the marks, and friends who share, that should be eno
 
 ### 2. Lend your light
 
-Press the light's key while steering towards a friend, as in mending, and it goes over to them. Press it beside a stone and it stays there. It goes on spending *your* Spirit, so it's gone when you're empty: after about nine minutes for somebody with 150 ranks for the Moon. You're cold, they aren't. You have one light, never two.
+Press the light's key while steering towards a friend, as in mending, and it goes over to them. Press it beside a stone and it stays there. It goes on spending *your* Spirit, so it's gone when you're empty: after about eleven minutes for somebody with 150 ranks for the Moon. You're cold, they aren't. You have one light, never two.
 
 **What it's for.** Putting a light down where the company will fight, and sitting still a few steps off in the dark to fill up again. In the Blackspruce it neither calls anything nor keeps it off, just like your own.
 
 **In the deep forest** the scholars' light has a second use, decided for later: when a Veil confuses people's eyes, it shows what is really there. So a light left with the company would let them see true while the scholar sits. *Proposed. Whether a lent light should do that too is open.*
+
+*How far it reaches, as built:* 8 metres after ten lessons, 12 after a hundred, a torch's 12½ after about 150, and never past 14. *From the class session.* So a light over a whole company is hardly better than a torch, except that it's cold. If it should be, that's one number to raise.
 
 ### 3. The thread
 
