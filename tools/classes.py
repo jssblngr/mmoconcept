@@ -133,7 +133,7 @@ def show_born():
 
 # The proposal of docs/classes.md, part B.
 BACK, KINDLING, QUIET = .8, {'Flow': 6, 'Mending': .4, 'Solace': .2}, 3
-SIT = (.35, 3)             # what sitting still adds a second: the first rank, the limit
+SIT = (.267, .8)           # what sitting still adds a second: the first rank .2, the limit. Marginally, says the creator (28 December)
 GIVE, GIVE_COST = 5, 1.5  # Health a second out of your own, and what it costs you
 COLD, AGAINST = 10, (.5, 7)  # minutes a Moon art keeps Spirit away, and what lessons take off
 
@@ -415,19 +415,22 @@ def show_doors():
         print(f'  {lessons:3d} plain lessons: {way:.0f} towards Moth, {part:.0%} of what counts, {lost:.0f} healing ranks gone')
 
 # docs/classes.md, part F.
-LIGHT, SPENDS, TORCH, NIGHT = (.4, 14), .5, 12.5, 100*(24-20.5+5.2)/24     # metres a rank adds, Spirit a second, a torch's metres, minutes from dusk to dawn
+# As built (game/data/moonlight.json): metres a lesson adds after the tenth, Spirit a second and what lessons save, a torch's metres, minutes from dusk to dawn.
+LIGHT, SPENDS, SAVES, TORCH, NIGHT = (.12, 6), .5, (.004, .15), 12.5, 100*(24-20.5+5.2)/24
 
-def reach_of(rank): return 5+mellow(*LIGHT, rank)
+def reach_of(rank): return 8+mellow(*LIGHT, max(0, rank-10))
+
+def spends(rank): return SPENDS-mellow(*SAVES, max(0, rank-10))
 
 def show_moon():
     print(f'Moonlight. A torch reaches {TORCH} m for ever, and a night lasts {NIGHT:.0f} minutes. After 10, 20, 40, 100 and 300 lessons it reaches '+', '.join(f'{reach_of(n):.1f}' for n in (10, 20, 40, 100, 300))+' m')
     print('Somebody who studies the Moon: two fifths into the pool, two into the light, one into sitting')
     for total in (50, 150, 300, 1000):
         pool, sit, light = total*.4, total*.2, total*.4
-        size = 100+mellow(3.5, 900, pool); lit = size/SPENDS; rest = size/(BACK+mellow(*SIT, sit))
+        size = 100+mellow(3.5, 900, pool); lit = size/spends(light); rest = size/(BACK+mellow(*SIT, sit))
         print(f'  {total:5d} Moon ranks: {reach_of(light):4.1f} m for {lit/60:4.1f} min, then {rest/60:.1f} min of sitting. {lit/(lit+rest):.0%} of a night')
     print('Anybody else with a pool of 100 and ten lessons, by how much Spirit comes back a second while cold')
-    for back in (.8, .4, .25): print(f'  {back:4}: {100/SPENDS/60:.1f} min of light, {100/back/60:.1f} dark, {(100/SPENDS)/(100/SPENDS+100/back):.0%} of a night')
+    for back in (.8, .4, .2): print(f'  {back:4}: {100/SPENDS/60:.1f} min of light, {100/back/60:.1f} dark, {(100/SPENDS)/(100/SPENDS+100/back):.0%} of a night')
     print(f"Ten lessons cost {paid(10, 1)} experience: "+', '.join(f'{60*paid(10, 1)/pace(at):.0f} min for a fighter of {at}' for at in (50, 100, 300))+f". One takes {pulls('Force', 'Moonlight'):.2f} of a rank of Force and counts {counts('Moonlight')[2]:.2f} towards the Moon")
     print('What a scholar learns by, beside a fighter in the same company: ranks after')
     for name, part in (('lighting the way, a third of the time dark', .33*.67), ('half of it dark: caves, the Blackspruce', .5*.67), ('always in the dark', .67)):

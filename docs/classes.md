@@ -10,7 +10,7 @@
 | [B. Spirit](#b-spirit) | The Sun's way and the Moon's way, and what a new healer does all evening | **Accepted by the creator, 24 December.** **On `main`** |
 | [C. Trainers](#c-trainers) | Who teaches what, and how hard they pull | **Moth, Posy and Osric accepted by the creator, 24 December.** The rest drafted, two new skills measured |
 | [D. When they open](#d-when-they-open) | Doors along the way | **The first build,** Mab and a Fighter's ember, **is on `main`** since 0.80. The doors are drafted |
-| [E. Abilities on the number keys](#e-abilities-on-the-number-keys) | One, two or none | Drafted: mostly none |
+| [E. Abilities on the number keys](#e-abilities-on-the-number-keys) | One, two or none. More for scholars | **More than two for scholars decided by the creator, 28 December.** For the rest drafted: mostly none |
 | [F. First steps to the Moon](#f-first-steps-to-the-moon) | The pool, moonlight, sitting still | **The pool, the way to it and ten lessons decided by the creator, 24 December.** **All of that is on `main`** since 0.69. The rest drafted |
 | [G. Crafts](#g-crafts) | How many, how far and how long | **The creator's direction, 24 December.** Worked out, with one question open |
 | [H. Who notices](#h-who-notices) | When the remarks come | **Cobb and Seren decided by the creator, 24 December.** Not built. The rest drafted |
@@ -323,7 +323,7 @@ At least three for every area, and the Human for all of them.
 | --- | --- | --- |
 | **How much** | A small pool | A large one, up to four times the size |
 | **How it comes back** | By itself, fast. Empty to full in about a quarter of a minute | Hardly at all while you walk about, some 5 to 13 minutes |
-| **How to hurry it** | You don't | Sit still with your eyes shut: one and a half to three minutes. Anything that finds you there bites hard |
+| **How to hurry it** | You don't | Sit still with your eyes shut. That's a little faster: three to seven minutes. Anything that finds you there bites hard |
 | **What it suits** | Short bursts, again and again | One long, steady thing |
 
 **Somebody new has neither.** Empty to full takes two minutes, five times as long as today.
@@ -472,7 +472,7 @@ A new healer has 33 Health to give out of Spirit. If a friend is still going dow
 *The creator's idea, worked out. How cold it is was decided on 24 December: "Yes, make it colder." The other numbers are proposed.*
 
 1. **Whoever uses a Moon art is cold,** for as long as it lasts and for ten minutes after. That's a tenth of a day.
-2. **While you're cold, what you learned about calling Spirit back does nothing.** It returns 0.25 a second, a third of what it was on your first day. *Decided. It was 0.8 at first, and then somebody who never learned to call Spirit would have lost nothing. [Why](#moonlight)* The three seconds' wait stays.
+2. **While you're cold, what you learned about calling Spirit back does nothing.** It returns 0.2 a second, a quarter of what it was on your first day. *Decided at 0.25, built at 0.2. It was 0.8 at first, and then somebody who never learned to call Spirit would have lost nothing. [Why](#moonlight)* The three seconds' wait stays.
 3. **It never adds up.** Using an art again only starts the ten minutes over.
 4. **Lessons against it make it shorter,** never weaker: 9½ minutes after the first, about 6½ after 15, 4½ after 50, and never less than three. If they made it weaker, a mix would have its fast return back.
 5. **Sitting still works through it,** as if there were no cold. That's the Moon's own way back.
@@ -502,8 +502,8 @@ So it hurts and doesn't cripple, and nobody is sent home for it. A whole evening
 ## The Moon's way
 
 - **The pool** grows as Spirit does today: 134 after ten lessons, 247 after 50, 432 after 150, 648 after 400.
-- **Walking about it hardly returns,** 0.8 a second for ever, and 0.25 while cold. 432 takes nine minutes, or half an hour.
-- **Sitting still.** You stop, sit down and shut your eyes. After three seconds it returns two to four times as fast, depending on how well you've learned it: 432 in a little over two minutes.
+- **Walking about it hardly returns,** 0.8 a second for ever, and 0.2 while cold. 432 takes nine minutes, or more than half an hour.
+- **Sitting still.** You stop, sit down and shut your eyes. After three seconds it returns a little faster: a quarter faster after the first lesson, twice as fast at the very most. 432 takes four and a half minutes instead of nine. *The creator, 28 December: "slightly faster. Not much, but marginally." It was two to four times here before. The quarter and the twice are proposed.*
 - **What it costs.** Your screen goes dark but for what you can hear. You have no guard, so a bite lands as if from behind. It wakes you, and you begin again.
 - **Together beats alone.** Somebody has to stand by a scholar who sits. That's a reason to bring one along, and a reason to be nice to them.
 
@@ -1018,7 +1018,7 @@ No numbers and no marks on the map. [The chart in the ledger](#the-chart-in-the-
 
 **Most classes need none, and I'd leave it at that.** What makes them feel different happens in the steering: whom you press against, where you stand, when you stop. A key you press whenever it lights up again takes the eyes off all that.
 
-**Two things can't work without a key,** and both are the Moon's: the light, and sitting still.
+**Scholars may have more than two.** *The creator, 28 December: "yes, scholars can have more than two on keys. They can't do much else, and even what they can do is limited."* Three for now: the light, the veil and sitting still. One day perhaps a hole in the rain. Everybody else stays at one or two at most.
 
 **Two more are worth trying one day,** behind the last doors, for people who have played for a year: the Anchor's shout and the Beacon's flare. One key each, never more.
 
@@ -1026,7 +1026,7 @@ No numbers and no marks on the map. [The chart in the ledger](#the-chart-in-the-
 | --- | --- |
 | Everybody | What you hold: sword, torch, ember, bow. *Being built by another session* |
 | Healers | Mend yourself, as today |
-| Scholars | The light. Sitting still |
+| Scholars | The light. The veil, if it's built. Sitting still |
 | Anchor, Beacon, at the last door | One art each, to be tried |
 | Mauler, Fencer, Strider, Ranger, Viper, Warden, Paladin, Lifecaller, Wayfarer, Conduit | None |
 | Travellers | None |
@@ -1109,17 +1109,17 @@ Five questions. If one answer is no, it isn't a key.
 
 | | A torch | A Fighter's moonlight, ten lessons | A scholar's, 150 ranks for the Moon |
 | --- | --- | --- | --- |
-| **Reaches** | 12½ metres | 8 | 14 |
-| **Lasts** | for ever | a little over 3 minutes, then about 7 in the dark | 9 minutes, then a little over 1 of sitting |
-| **Of a night, it's lit** | all of it, unless it rains | a third | six sevenths |
+| **Reaches** | 12½ metres | 8 | 11 |
+| **Lasts** | for ever | a little over 3 minutes, then about 8 in the dark | 11 minutes, then about 3 of sitting |
+| **Of a night, it's lit** | all of it, unless it rains | three tenths | four fifths |
 | **Hands** | one | none | none |
 | **Leaves you** | as you were | cold | cold, and it doesn't matter to them |
 
 *To come, by the creator's word of 24 December: torches will run out after a while, and the Requited will hand out lamps that never do. Beside such a lamp moonlight keeps three things: both hands free, nothing is drawn by it, and it shows what's written in blue. More in [the lore](lore.md), "The free lamps".*
 
-**So torches stay.** And a scholar is somebody else altogether: a deep pool, the art of sitting still, a wider light, and eyes for what's written in it.
+**So torches stay.** And a scholar is somebody else altogether: a deep pool, the art of sitting still, a light that lasts, and eyes for what's written in it.
 
-**For that the cold had to get colder.** *Decided by the creator, 24 December: "Yes, make it colder."* At first it gave you back the Spirit of your first day. Whoever never learned to call Spirit loses nothing by that, and would have light for more than half of every night. Now it's a quarter of a point a second instead of 0.8.
+**For that the cold had to get colder.** *Decided by the creator, 24 December: "Yes, make it colder."* At first it gave you back the Spirit of your first day. Whoever never learned to call Spirit loses nothing by that, and would have light for more than half of every night. Now it's a fifth of a point a second instead of 0.8. *(A quarter was decided, a fifth is built.)*
 
 **On `main`** since then: the way over the water, the pool and Pip's lessons, and moonlight with its cold (0.69). The rocks answer to somebody's own moonlight as well, and carry friends who walk in it (0.74).
 
@@ -1170,7 +1170,7 @@ Everything else below is proposed.
 2. **It works only in the dark.** By day and beside a fire you'd see nothing of it, and it doesn't come.
 3. **It spends half a point of Spirit a second** and nothing returns meanwhile. When Spirit is out, it goes out. It takes at least ten to light.
 4. **It reaches everybody near.** Friends see by it as they would by a torch. It makes only its owner cold.
-5. **It's as bright for a Fighter as for anybody** with the same lessons. *Changed: it used to burn only as bright as you lean.* 8 metres with ten, a torch's with 40, 15 with 100.
+5. **It's as bright for a Fighter as for anybody** with the same lessons. *Changed: it used to burn only as bright as you lean.* 8 metres with ten, 10 with 40, 12 with 100, and a torch's 12½ only after about 150. *As built.*
 6. **Rain doesn't touch it,** and it draws nothing in the Blackspruce.
 
 **What the cold has to be.** *Calculated for a full pool of 100, which is what everybody has who never trained it.*
@@ -1179,9 +1179,9 @@ Everything else below is proposed.
 | --- | ---: | ---: | ---: |
 | 0.8 a second, as it was at first | 3.3 min | 2.1 min | 62% |
 | 0.4 | 3.3 | 4.2 | 44% |
-| **0.25, decided** | 3.3 | 6.7 | **33%** |
+| **0.2, as built** *(0.25 was decided)* | 3.3 | 8.3 | **29%** |
 
-With 62% every company would learn it and forget what a torch is. With a third it's what you use when both hands are full, when it pours, or when something is out there that you'd rather not light a fire for.
+With 62% every company would learn it and forget what a torch is. With three tenths it's what you use when both hands are full, when it pours, or when something is out there that you'd rather not light a fire for.
 
 **For a healer** it hardly matters in the next hard fight: begun with a full pool, as many companies come home as with the accepted cold. *Measured, 16 fights each: 44, 63, 75 and 13% at 20, 60, 150 and 400 ranks, against 44, 63, 88 and 13%.* It matters afterwards. In the ten minutes a new healer's 100 Spirit gets 150 more instead of 480, so they have less than half as much to give. That's a real price, and it's meant to be one.
 
@@ -1193,9 +1193,9 @@ With 62% every company would learn it and forget what a torch is. With a third i
 
 | | Whose lesson | What it does |
 | --- | --- | --- |
-| **The deep pool** | Seren | Up to four times the Spirit, so 9 minutes of light after 150 ranks and 20 after 1,000 |
-| **Sitting still** | Seren | The pool back in one and a half to three minutes, straight through the cold. A Fighter waits seven for a quarter of that |
-| **A wider light** | more from Pip | Past a torch's, up to 18 metres |
+| **The deep pool** | Seren | Up to four times the Spirit, so 11 minutes of light after 150 ranks and 30 after 1,000 |
+| **Sitting still** | Seren | The pool back in two to seven minutes, straight through the cold. A Fighter who's cold waits eight for 100 points |
+| **A wider light** | more from Pip | As far as a torch's after about 150 lessons, never past 14 metres. *As built* |
 | **Reading** | nobody | [What's written in it](#what-earns-a-scholar-their-ranks) teaches only somebody who studies the Moon |
 
 Seren's two lessons stand at the Moon's corner and pull hard, more than a rank for each. **That's where the path really parts,** and not at Pip's.
@@ -1224,9 +1224,10 @@ The creator wants a book of what you've learned, from which you put things on a 
 
 ## Sitting still
 
-[As in part B.](#the-moons-way) From a key, or by standing still long enough with nothing in your hands. You sit, your eyes close, and the screen goes dark but for what you can hear. Any step or bite ends it.
+[As in part B.](#the-moons-way) From a key and only from a key, so that standing still to look at something never puts you to sleep. You sit, your eyes close, and the screen goes dark but for what you can hear. Any step or bite ends it.
 
-- **From Seren,** because the tide taught her. "Sit. No, further out. It'll come up to you. It always has, so far."
+- **Marginally faster,** by the creator's word of 28 December. So it's a rest and not a second healer's way: somebody of 150 ranks sits about 3 minutes for 11 of light.
+- **From Seren,** because the tide taught her. *Proposed. The creator wants a trainer for it and hasn't said who.* "Sit. No, further out. It'll come up to you. It always has, so far."
 - **It's better with company.** Somebody has to watch. That's worth something to them, too: guarding a sitting scholar could count as [helping](economy.md#who-learns-from-a-kill) does today.
 
 ## What earns a scholar their ranks
@@ -1279,7 +1280,7 @@ The creator wants a book of what you've learned, from which you put things on a 
 | Piece | Cost | Waits for |
 | --- | --- | --- |
 | **The rocks, the pool, Pip's lessons** | **Built** | |
-| Moonlight on a key, with Spirit and cold | **Built.** The cold gives back 0.2 a second there, and not the 0.25 written here: 29% of a night instead of 33 | |
+| Moonlight on a key, with Spirit and cold | **Built.** The cold gives back 0.2 a second there, where 0.25 was decided: 29% of a night instead of 33 | |
 | Seren's two lessons | small to middling: a pose, the dark screen, the return | the Spirit rules, and [the pull](#the-pull-exactly) |
 | Learning by lighting | small | moonlight |
 | Finds | small for the rule, steady work for the marks | moonlight |
@@ -1288,7 +1289,7 @@ The creator wants a book of what you've learned, from which you put things on a 
 
 ## What I would challenge
 
-- **A quarter of a point a second is slow.** Somebody who lights it by mistake is without Spirit for ten minutes. For a Fighter that's nothing. For a healer it's an evening's lesson, and Pip has to say so first: "It'll leave you cold. I don't mean a little."
+- **A fifth of a point a second is slow.** Somebody who lights it by mistake is without Spirit for ten minutes. For a Fighter that's nothing. For a healer it's an evening's lesson, and Pip has to say so first: "It'll leave you cold. I don't mean a little."
 - **Nights are a third of the time.** A scholar by day is a poor fighter with a deep blue bar. [Crafts](#g-crafts) are one answer, all seven of them to a Maker's depth, old stones and maps another.
 - **A slow class in a game with few people** may simply have nobody in it. That would be sad and not a failure. The light is still worth meeting.
 
