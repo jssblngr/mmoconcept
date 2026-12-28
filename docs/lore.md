@@ -1170,7 +1170,7 @@ On his way back to the pier it's the same, the other way round.
 
 ### Knocking next door
 
-*The creator's idea, 28 December, "Just spitballin'": "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?" And of the first draft: "I just don't like that both healer and scholar borrow from earth." How strong a loan is and how long you owe is in elements.md on `claude/lore-classes`. What follows is what the story has to say about it. All of it is proposed.*
+*The creator's idea, 28 December, "Just spitballin'": "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?" And of the first draft: "Yes, borrow and pay is great. I just don't like that both healer and scholar borrow from earth." How strong a loan is and how long you owe is in elements.md on `claude/lore-classes`. What follows is what the story has to say about it. All of it is proposed.*
 
 **You borrow from the next door along, in the order the Nobody knocked:** Earth, Sun, Moon, and round again.
 
