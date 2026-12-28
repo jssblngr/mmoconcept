@@ -1321,6 +1321,8 @@ func _physics_process(dt: float):
 			fight.step(heading,following,dt)
 		if helper_hurt and helper_level==motion.storey:
 			motion.block(before,[helper_at])
+		if hurt_friends:
+			motion.block(before,hurt_friends.places())
 		motion.carry(making.tow("")*dt)
 		make(heading)
 		if motion.map.gates and motion.point!=before and book.Toll.watch(book):
@@ -1332,6 +1334,9 @@ func _physics_process(dt: float):
 			tend(heading,following and not aboard(),dt)
 		if helper_hurt:
 			helper_hurt.care.advance(helper_state,dt)
+			Loan.grow(helper_hurt,dt)
+		if hurt_friends:
+			hurt_friends.step(dt)
 		recover(dt)
 		save_clock += dt
 		dirty = dirty or spirit!=fight.player.spirit or before!=motion.point or hp!=fight.player.health or balance!=fight.player.balance or facing!=fight.player.facing
@@ -1470,6 +1475,8 @@ func live(dt: float):
 	var held := {talk.speaker:motion.point} if talk.visible else {}
 	folk.step(dt,clock.hour,near,held)
 	coach.step(dt,clock.day,near,held)
+	if coach.fight:
+		Loan.grow(coach.fight,dt)
 	if coach.changed and get_tree().current_scene==self:
 		coach.changed = not Vault.write_json("user://"+Coach.FILE,coach.short)
 	for line in folk.said:
@@ -1616,7 +1623,9 @@ func lend_light():
 	fight.log_event("Lent until you quit. Shift+F3 gives it back." if Moonlight.lent else "Given back.")
 
 # Development, solo only: Shift+B makes them a Fighter of forty ranks who can borrow
-# from the Sun, and pressed again whoever they were. Nothing is saved in between.
+# from the Sun, pressed again a healer who can from the Moon, with three friends who
+# are hurt, and then whoever they were. Nothing is saved in between.
+var hurt_friends             # hurt_friends.gd
 func try_loan():
 	if net or voyage or aboard() or fight.player.health<=0 or stage.at_it:
 		return
@@ -1624,14 +1633,23 @@ func try_loan():
 		fight.log_event("Development · first give back what U or Z lent you")
 		return
 	free_hands()
-	fight.care.release()
-	if book.before:
+	if hurt_friends:
+		hurt_friends.queue_free()
+		hurt_friends = null
 		Loan.give_back(book)
-		fight.log_event("Development · you are yourself again, and owe nobody")
+		fight.log_event("Development · you are yourself again, and owe nothing for the try")
 		persist()
+	elif book.before:
+		Loan.end(book)
+		Loan.try_on(book,Loan.FLOURISH)
+		hurt_friends = load("res://hurt_friends.gd").new()
+		hurt_friends.coast = self
+		add_child(hurt_friends)
+		hurt_friends.gather()
+		fight.log_event("Development · a healer who can borrow from the Moon. Press into your friends. Shift+B: yourself")
 	else:
 		Loan.try_on(book,Loan.KINDLE)
-		fight.log_event("Development · a Fighter who can borrow from the Sun. Nothing is saved until you press Shift+B again")
+		fight.log_event("Development · a Fighter who can borrow from the Sun. Nothing is saved. Shift+B: a healer")
 	refresh()
 
 # Development, solo only: F10 leaves a helper standing where you are, or
@@ -1715,7 +1733,7 @@ func hurt_helper():
 
 # Whom a Healer can press into in solo play.
 func patients() -> Array:
-	return [fight.care.practice_patient,helper_hurt,coach.fight if coach else null].filter(func(one): return one!=null)
+	return ([fight.care.practice_patient,helper_hurt,coach.fight if coach else null]+(hurt_friends.fights() if hurt_friends else [])).filter(func(one): return one!=null)
 
 # Models only for the creatures in sight: the region holds thousands. Beyond
 # the farthest corner at full zoom they go on living without being posed.
@@ -1837,8 +1855,11 @@ func present(travel: Vector2, dt: float):
 	neighbors.animate(motion.point,dt,stream)
 	for b in bundles:
 		b.marker.visible = motion.storey==0
+	if hurt_friends:
+		hurt_friends.show_them(dt)
 	if helper:
 		helper.visible = helper_level==motion.storey and drift.shows(helper_at)
+		helper.borrow(Loan.growing(helper_hurt))
 		if not (daze and daze.walks(dt)) and not (friend and friend.walks(dt)):
 			helper.pose(Vector2.ZERO,dt,helper_state,false)
 	update_actions(dt)
@@ -1869,7 +1890,8 @@ func present(travel: Vector2, dt: float):
 	hero.from_water = tending
 	if canoe:
 		canoe.advance(dt)
-	hero.borrow(book.borrowed())
+	if not net:
+		hero.borrow(Loan.shown(book))
 	hero.pose(Vector2.ZERO if drift and drift.out() or aboard() else travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	if furrow_view:

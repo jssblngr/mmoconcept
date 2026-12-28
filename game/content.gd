@@ -992,7 +992,7 @@ static func build_ember(c: Checker,source: Dictionary,residents,names) -> Dictio
 	return out
 
 # Borrowing from the Sun and the Moon, and paying it back (loan.gd). Spoilers.
-const LOANS := {"kindle":["role","more","slower","begins","over","again","paid"]}
+const LOANS := {"kindle":["role","more","slower","begins","over","again","paid"],"flourish":["role","begins","mended","again","hand"]}
 static func build_loans(c: Checker,source: Dictionary) -> Dictionary:
 	c.only(source,["about","lasts","owes","traveller","busy","loans"],"the file")
 	var out := {"lasts":c.number(source,"lasts","the file",1,120),"owes":c.number(source,"owes","the file",1,600),

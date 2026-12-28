@@ -11,8 +11,10 @@ extends RefCounted
 # saved as owing it. So neither signing out nor pulling the plug gets round it.
 
 const Content = preload("res://content.gd")
+const Moonlight = preload("res://moonlight.gd")
 const MARK := "loan "        # in book.visits, before the loan's id
 const KINDLE := "kindle"
+const FLOURISH := "flourish"
 static var DATA: Dictionary = Content.data("loans")
 static var ALL: Dictionary = DATA.loans
 
@@ -36,20 +38,24 @@ static func part(book,id: String) -> float:
 	return 1.0 if book.profession==ALL[id].role else float(DATA.traveller) if book.profession=="Traveller" else 0.0
 
 static func has(book,id: String) -> bool:
-	return learned(book,id) and part(book,id)>0
+	return learned(book,id) and part(book,id)>0 and (id!=FLOURISH or book.has_ember())
 
-static func owes(book,_id: String) -> bool:
-	return book.loan.sun>0
+static func owes(book,id: String) -> bool:
+	return book.loan.sun>0 if id==KINDLE else book.moon.cold>0 or book.moon.on
 
 # Why it can't be had now, or "". The same on a client, which only asks.
-static func refusal(id: String,busy: bool,owing: bool) -> String:
-	return DATA.busy if busy else ALL[id].again if owing else ""
+static func refusal(id: String,busy: bool,owing: bool,ready: bool) -> String:
+	return DATA.busy if busy else ALL[id].again if owing else "" if ready else ALL[id].hand
+
+# A healer needs their hand for it.
+static func ready(book,id: String) -> bool:
+	return id!=FLOURISH or book.stone and not book.dark
 
 # They knock. Returns what there is to say.
 static func begin(book,id: String) -> String:
 	if not has(book,id) or book.fight.player.health<=0:
 		return ""
-	var no := refusal(id,book.loan.on!="",owes(book,id))
+	var no := refusal(id,book.loan.on!="",owes(book,id),ready(book,id))
 	if no:
 		return no
 	book.loan.on = id
@@ -62,6 +68,7 @@ static func settle(book):
 	var p = book.fight.player
 	p.kindled = 1.0+ALL.kindle.more*part(book,KINDLE) if book.loan.on==KINDLE else 1.0
 	p.low = float(ALL.kindle.slower) if book.loan.sun>0 else 1.0
+	p.planting = part(book,FLOURISH) if book.loan.on==FLOURISH else 0.0
 
 # It is over, for whatever reason, and they owe all of it, however little they had.
 static func end(book) -> String:
@@ -70,6 +77,10 @@ static func end(book) -> String:
 		return ""
 	book.loan.on = ""
 	book.loan.left = 0.0
+	if id==FLOURISH:
+		uproot(book.fight)
+		settle(book)
+		return Moonlight.chill(book,float(DATA.owes))
 	book.loan.sun = float(DATA.owes)
 	settle(book)
 	return ALL[id].over
@@ -79,7 +90,9 @@ static func run(book,dt: float) -> bool:
 	book.loan.left -= dt
 	if book.loan.left>1e-6 and book.fight.player.health>0:
 		return false
-	book.fight.log_event(end(book))
+	var word := end(book)
+	if word:
+		book.fight.log_event(word)
 	return true
 
 static func idle(book) -> bool:
@@ -96,9 +109,66 @@ static func pay(book,seconds: float) -> bool:
 	book.fight.log_event(ALL.kindle.paid)
 	return true
 
-# What others may see: which they have, or "".
-static func shown(book) -> String:
-	return book.loan.on
+# What anybody may see of it, in one number: the Sun's on them, the Moon's at their
+# hands, and that they go on mending from somebody's.
+const WARM := 1
+const HANDS := 2
+const GROWS := 4
+static func shown(book) -> int:
+	return (WARM if book.loan.on==KINDLE else HANDS if book.loan.on==FLOURISH else 0)|growing(book.fight)
+
+static func growing(fight) -> int:
+	return GROWS if fight and fight.player.grows and fight.player.health>0 else 0
+
+# ------------------------------------------------- what goes on mending by itself
+
+# A healer's hand is on somebody (care.gd contact). They go on at that healer's own
+# speed, whatever Spirit the healer has left. It raises nobody.
+static func plant(f,patient):
+	var p = f.player
+	var ally = patient.player
+	if p.planting<=0 or p.ember<=0 or ally.health<=0:
+		return
+	var id: int = f.get_instance_id()
+	if not ally.grows.has(id):
+		patient.log_event(ALL.flourish.mended)
+		if patient.get_instance_id() not in f.care.planted:
+			f.care.planted.append(patient.get_instance_id())
+	ally.grows[id] = [p.ally_rate*p.ember*p.planting,float(DATA.lasts)]
+
+# The healer's own is over, and with it all that came of it.
+static func uproot(f):
+	for id in f.care.planted:
+		var patient = instance_from_id(id)
+		if patient:
+			patient.player.grows.erase(f.get_instance_id())
+	f.care.planted.clear()
+
+# Every step for whoever has some of it on them. Two healers' never add up: the
+# quicker counts. Returns [whose it was, how much Health], or nothing.
+static func grow(f,dt: float) -> Array:
+	var p = f.player
+	if p.grows.is_empty():
+		return []
+	if p.health<=0:
+		p.grows.clear()
+		return []
+	var whose := 0
+	var rate := 0.0
+	for id in p.grows.keys():
+		var one: Array = p.grows[id]
+		one[1] -= dt
+		if one[1]<=0:
+			p.grows.erase(id)
+		elif one[0]>rate:
+			whose = id
+			rate = one[0]
+	var amount := minf(p.vitality-p.health,rate*dt)
+	if amount<=1e-9:
+		return []
+	p.health = p.vitality if p.vitality-p.health-amount<1e-9 else p.health+amount
+	p.blow = 0
+	return [whose,amount]
 
 # How much more a blow of theirs does. near: whether an ember is close to one of
 # those in the Blackspruce, where a blow counts double already (shun.gd softened).
@@ -110,7 +180,7 @@ static func force(p,near: bool) -> float:
 # Development, solo only (coast.gd try_loan): somebody of the right kind with as many
 # ranks as it takes, who has learned it. As they were is put by, and nothing at all is
 # saved until they are that again (wardrobe.gd save).
-const TRIES := {"Fighter":["Force","Aim","Poise","Footwork"]}
+const TRIES := {"Fighter":["Force","Aim","Poise","Footwork"],"Healer":["Mending","Kindling","Stewardship","Reach"]}
 const RANKS := 40
 
 static func try_on(book,id: String):
@@ -121,6 +191,8 @@ static func try_on(book,id: String):
 	if book.profession!=role:
 		book.profession = role
 		book.stone = false
+		if role=="Healer":
+			book.show_stone(true)
 	var side: int = {"Healer":0,"Fighter":1}[role]
 	if Training.leaning(Training.levels(book.lessons))[side]<RANKS:
 		for skill in TRIES[role]:
@@ -133,6 +205,7 @@ static func try_on(book,id: String):
 	book.reserve = 0
 	book.practice = book.lessons.values().reduce(func(sum,xp): return sum+xp,0)
 	book.loan = blank()
+	book.moon.cold = 0.0
 	learn(book,id)
 	book.apply_training()
 	var p = book.fight.player
@@ -157,6 +230,10 @@ static func give_back(book):
 # Seconds owed to the Sun, as it is kept. 0 is not written at all.
 static func kept(book) -> float:
 	return maxf(book.loan.sun,float(DATA.owes) if book.loan.on==KINDLE else 0.0)
+
+# And how long they will be cold for what they have of the Moon's.
+static func chills(book) -> float:
+	return float(DATA.owes) if book.loan.on==FLOURISH else 0.0
 
 # A save's word for it. Whatever is missing or spoilt is nobody owing anything.
 static func read(saved) -> Dictionary:

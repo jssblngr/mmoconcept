@@ -49,6 +49,8 @@ var spirit_max := 100.0
 var spirit_rate: float = Training.SPIRIT.returns
 var cold := false         # Spirit hardly comes back (moonlight.gd)
 var kindled := 1.0        # how much more each blow does on borrowed warmth (loan.gd),
+var planting := 0.0       # how much of a healer's mending goes on by itself where they touch
+var grows := {}           # whoever does that here: healer's fight -> [Health a second, seconds]
 var low := 1.0            # and how much of their Balance comes back while they pay for it
 # Health a second they give somebody else, and the Spirit for each.
 var ally_rate: float = Training.MENDING.first

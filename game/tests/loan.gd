@@ -14,7 +14,7 @@ const Shun = preload("res://shun.gd")
 const Bar = preload("res://bar.gd")
 const Places = preload("res://tests/places.gd")
 const DT := 1.0/60
-const PARTS := ["kindle","blows","arrows","ember","balance","falling","whose","records","bars","solo"]
+const PARTS := ["kindle","blows","arrows","ember","balance","falling","whose","records","flourish","two_healers","cold","bars","solo"]
 
 var failures := 0
 var checks := 0
@@ -214,6 +214,132 @@ func records():
 	for spoilt in ["much",-3.0,1e9,[],{},true,null,NAN,INF]:
 		check(Loan.read(spoilt)==Loan.blank(),"nor is a spoilt one: %s" % [spoilt])
 
+# A healer with their hand on somebody, for so many seconds, or off them.
+func press(b,patients: Array,on: bool,seconds: float):
+	for i in roundi(seconds/DT):
+		b.fight.care.advance(b.fight.player,DT)
+		b.fight.care.press(b,b.fight.motion.point.direction_to(patients[0].motion.point) if on else Vector2.ZERO,on,patients,DT)
+		for one in patients:
+			Loan.grow(one,DT)
+		if b.loan.on:
+			Loan.run(b,DT)
+
+func healer(ranks:=15) -> Wardrobe:
+	var b := book_of("Healer","flourish")
+	b.fight.motion = Motion.new()
+	b.fight.motion.share_map(motion)
+	b.fight.motion.point = Places.OPEN
+	for skill in ["Mending","Kindling"]:
+		b.lessons[skill] = b.Training.threshold(ranks)
+	b.stone = true
+	b.apply_training()
+	b.fight.player.spirit = b.fight.player.spirit_max
+	return b
+
+func hurt(at: Vector2,health:=5.0):
+	var f = Encounter.new(Motion.new(),false)
+	f.motion.share_map(motion)
+	f.motion.point = at
+	f.player.vitality = 400.0
+	f.player.health = health
+	return f
+
+func flourish():
+	var b := healer()
+	var p = b.fight.player
+	var a = hurt(Places.OPEN+Vector2(.8,0))
+	press(b,[a],true,2.0)
+	check(a.player.grows.is_empty(),"without it nothing goes on")
+	check(Loan.begin(b,"flourish")==Loan.ALL.flourish.begins,"a healer knocks at the Moon's")
+	press(b,[a],true,1.0)
+	check(Loan.ALL.flourish.mended in a.events,"whoever is touched feels it")
+	var before: float = a.player.health
+	var spirit: float = p.spirit
+	var own: float = p.health
+	press(b,[a],false,2.0)
+	check(near(a.player.health-before,2*p.ally_rate*p.ember,.05),"and goes on at the healer's own speed: %.2f of %.2f" % [a.player.health-before,2*p.ally_rate])
+	check(p.spirit>=spirit and p.health>=own,"which costs them nothing more")
+	before = a.player.health
+	press(b,[a],true,1.38)
+	check(near(a.player.health-before,(1.38+1.0)*p.ally_rate*p.ember,.4),"touched and held is both together: %.2f" % (a.player.health-before))
+	# Out of Spirit, and a touch is still a touch.
+	var c = hurt(Places.OPEN+Vector2(0,.8))
+	p.spirit = 0.0
+	press(b,[c],true,.5)
+	check(not c.player.grows.is_empty(),"a hand that has no Spirit left still starts it")
+	c.player.health = 0.0
+	press(b,[c],false,.1)
+	check(c.player.health==0 and c.player.grows.is_empty(),"it raises nobody, and ends when they fall")
+	press(b,[c],true,.5)
+	check(c.player.grows.is_empty(),"nor does it take on somebody who lies there")
+	var left: float = b.loan.left
+	press(b,[a],false,left+.1)
+	check(b.loan.on=="" and a.player.grows.is_empty(),"all of it ends with the fifteen seconds")
+	before = a.player.health
+	press(b,[a],false,2.0)
+	check(a.player.health==before,"and nobody goes on after that")
+	b = healer()
+	a.player.health = 5.0
+	Loan.begin(b,"flourish")
+	press(b,[a],true,1.0)
+	b.fight.player.health = 0.0
+	Loan.run(b,DT)
+	check(a.player.grows.is_empty(),"nor when the healer falls")
+	b = healer()
+	b.stone = false
+	check(Loan.begin(b,"flourish")==Loan.ALL.flourish.hand and b.loan.on=="","it takes a hand with the ember in it")
+	b = book_of("Traveller","flourish")
+	check(not Loan.has(b,"flourish"),"and is nothing to somebody without one")
+
+func two_healers():
+	var a = hurt(Places.OPEN+Vector2(.8,0))
+	var quick := healer(40)
+	var slow := healer(5)
+	for b in [slow,quick]:
+		Loan.begin(b,"flourish")
+		Loan.plant(b.fight,a)
+	var before: float = a.player.health
+	for i in 60:
+		Loan.grow(a,DT)
+	check(near(a.player.health-before,quick.fight.player.ally_rate*quick.fight.player.ember,.01),"two healers' never add up, and the quicker counts")
+	var one := Loan.grow(a,DT)
+	check(one[0]==quick.fight.get_instance_id(),"and it is that one's work")
+	Loan.end(quick)
+	before = a.player.health
+	for i in 60:
+		Loan.grow(a,DT)
+	check(near(a.player.health-before,slow.fight.player.ally_rate*slow.fight.player.ember,.01),"until theirs is over")
+
+func cold():
+	var Moonlight = b_moon()
+	var b := healer()
+	Loan.begin(b,"flourish")
+	Loan.run(b,1.0)
+	var saved := kept(b)
+	check(saved.moon.cold==Loan.DATA.owes and back(saved).fight.player.cold,"a healer who leaves with it comes back cold, though they were never in the pool")
+	check(not Moonlight.been(back(saved)),"and nobody takes them for somebody who was")
+	b.fight.events.clear()
+	out(b)
+	check(b.moon.cold==Loan.DATA.owes and b.fight.player.cold and Moonlight.COLD.feels in str(b.fight.events.back()),"over: cold for two minutes, in the same words as after moonlight")
+	check(Loan.begin(b,"flourish")==Loan.ALL.flourish.again,"and nothing happens while they are")
+	for i in int(Loan.DATA.owes):
+		Moonlight.pass_by(b,1.0,23.0,1.0)
+	check(not b.fight.player.cold and Loan.begin(b,"flourish")==Loan.ALL.flourish.begins,"until they are warm again")
+	b = healer()
+	b.moon.cold = 500.0
+	check(Loan.begin(b,"flourish")==Loan.ALL.flourish.again,"nor may whoever is cold from their own light")
+	b = healer()
+	Loan.begin(b,"flourish")
+	b.moon.on = true
+	b.moon.cold = 600.0
+	out(b)
+	check(b.moon.cold==600.0,"and a short cold never cuts a long one off")
+	var older := kept(healer())
+	check(not older.has("moon"),"nobody who is warm is written down")
+
+func b_moon():
+	return load("res://moonlight.gd")
+
 func bars():
 	check("kindle" in Bar.later("sword,torch,stone,bow,mend,still|",Bar.FIRST),"a bar from before will have it once it is learned")
 	check(Bar.later("sword,torch,stone,bow,mend,still||2",Bar.FIRST).is_empty(),"and one it was taken off will not")
@@ -272,7 +398,27 @@ func solo():
 	scene.persist()
 	check(FileAccess.get_file_as_string(book.file)==disk,"nothing of the try is saved")
 	key(KEY_B,true)
+	for i in 3:
+		await process_frame
+	check(book.profession=="Healer" and Loan.has(book,"flourish") and book.stone and scene.hurt_friends.friends.size()==3,"Shift+B again: a healer, with three friends who are hurt")
+	check(book.Training.leaning(book.Training.levels(book.lessons))[0]>=40 and not scene.fight.player.low<1,"of forty ranks, who owes nobody")
+	slot = scene.bar.key_of("flourish")
+	check(slot>0,"with it on their bar")
+	key(KEY_0+slot)
+	var friend = scene.hurt_friends.friends[1]
+	for i in 60:
+		scene.tend(scene.motion.point.direction_to(friend[0].motion.point),true,DT)
+	scene.motion.point = friend[0].motion.point-scene.fight.player.facing*.8
+	for i in 60:
+		scene.tend(scene.fight.player.facing,true,DT)
+	for i in 60:
+		scene._physics_process(DT)
+	check(friend[1].loan and friend[1].loan.covers() and scene.hero.loan.hands.level>.9,"it is to be seen on whoever goes on mending, and at the hands")
+	scene.persist()
+	check(FileAccess.get_file_as_string(book.file)==disk,"and nothing of that is saved either")
+	key(KEY_B,true)
 	await process_frame
+	check(scene.hurt_friends==null,"the friends go with the try")
 	var after := kept(book)
 	for data in [before,after]:
 		data.erase("state")

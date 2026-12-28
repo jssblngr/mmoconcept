@@ -237,6 +237,8 @@ func appear(row):
 		show_torch("Left" if row[27]=="torch" else "Right" if row[28]=="torch" else "",row[44] if row.size()>44 else 1.0)
 	if row.size()>=37:
 		moonlit(row[36])
+	if row.size()>=46:
+		borrow(row[45])
 	if row.size()>=33:
 		show_bow(row[29])
 		bow_drawn = row[30]

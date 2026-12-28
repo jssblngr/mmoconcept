@@ -8,6 +8,7 @@ uniform float strength = 0.;
 uniform float moon = 0.;
 uniform float burst = 0.;
 uniform float tall = 1.75;
+uniform float feet = 0.;      // how high this is above their feet, for what is at a hand
 #include "res://art/healing.gdshaderinc"
 varying float bright;
 varying float speck;
@@ -23,14 +24,14 @@ void vertex() {
 		float t = TIME * mix(mix(.75, 1.15, own), mix(.16, .24, own), moon) + own * 7.;
 		float life = fract(t);
 		float a = floor(t) * 2.4 + UV2.x * 2.399 + life * mix(.5, 1.6, moon);
-		float out_ = mix(.22, .52, fract(own * 5.7 + floor(t) * .37)) * mix(1. - life * .35, 1., moon);
+		float out_ = mix(.22, .52, fract(own * 5.7 + floor(t) * .37)) * mix(1. - life * .35, 1., moon) * min(1., tall / 1.4);
 		centre = vec3(cos(a) * out_, tall * (.12 + life * mix(.85, 1.25, own)), sin(a) * out_);
 		size = mix(mix(.020, .042, own), mix(.022, .038, own), moon) * mix(1. - life * .6, 1., moon);
 		bright = sin(life * PI) * (.75 + .25 * sin(TIME * 9. + UV2.x * 4.));
 	}
 	vec4 at = VIEW_MATRIX * vec4((MODEL_MATRIX * vec4(0., 0., 0., 1.)).xyz + centre, 1.);
 	at.xy += (UV * 2. - 1.) * size * vec2(1., -1.);
-	above = centre.y + (1. - UV.y * 2.) * size;
+	above = feet + centre.y + (1. - UV.y * 2.) * size;
 	POSITION = PROJECTION_MATRIX * at;
 }
 

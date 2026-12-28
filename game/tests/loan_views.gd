@@ -2,7 +2,8 @@
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \
 #   --rendering-driver opengl3 --audio-driver Dummy -s tests/loan_views.gd -- out=/tmp/loan kindle:13:14 kindle:0:0
 # Each shot is what:hour:moon[:zoom[:seconds since it began[:body]]]
-#   plain   nothing, to compare     kindle  a Fighter who has it     owes  and once it is over, with the interface
+#   plain   nothing, to compare     kindle  a Fighter who has it     owes  and once it is over
+#   touch   a healer mending a friend by hand who will go on     row   all three go on, with nobody's hand on them     cold  and once it is over
 extends SceneTree
 
 const Places = preload("res://tests/places.gd")
@@ -32,8 +33,6 @@ func run():
 	scene.motion.storey = 0
 	scene.clock.running = false
 	scene.hint.modulate.a = 0.0
-	scene.Loan.try_on(scene.book,"kindle")
-	scene.refresh()
 	for shot in shots:
 		RenderingServer.render_loop_enabled = false
 		var part: PackedStringArray = shot.split(":")
@@ -43,15 +42,37 @@ func run():
 		if part.size()>5:
 			scene.play_as(part[5])
 		settle(scene,Places.OPEN,hour,float(part[2]))
-		scene.book.loan = scene.Loan.blank()
+		var moon: bool = part[0] in ["touch","row","cold"]
+		if scene.hurt_friends:
+			scene.hurt_friends.free()
+			scene.hurt_friends = null
+		scene.Loan.try_on(scene.book,"flourish" if moon else "kindle")
+		scene.refresh()
+		scene.fight.player.facing = Vector2(-.55,-.85).normalized()
+		if moon:
+			scene.hurt_friends = load("res://hurt_friends.gd").new()
+			scene.hurt_friends.coast = scene
+			scene.add_child(scene.hurt_friends)
+			scene.hurt_friends.gather()
 		scene.fight.events.clear()
 		if part[0]!="plain":
-			scene.fight.log_event(scene.Loan.begin(scene.book,"kindle"))
+			scene.fight.log_event(scene.Loan.begin(scene.book,"flourish" if moon else "kindle"))
+		if moon:
+			var friends: Array = scene.hurt_friends.fights()
+			for one in friends.slice(1,2) if part[0]=="touch" else friends:
+				scene.Loan.plant(scene.fight,one)
+				one.player.health = 60.0
+		scene.fight.player.mending = 0.0
+		if part[0]=="touch":
+			scene.fight.player.glow()
+			scene.hurt_friends.fights()[1].player.glow()
+		if part[0]=="cold":
+			scene.fight.log_event(scene.Loan.end(scene.book))
+			scene.fight.player.spirit = 40.0
 		if part[0]=="owes":
 			scene.fight.log_event(scene.Loan.end(scene.book))
 			scene.fight.player.balance = 55.0
 		scene.sync_view()
-		scene.fight.player.facing = Vector2(-.55,-.85)
 		for i in int(since*60):
 			scene.present(Vector2.ZERO,1.0/60)
 		scene.sync_view()

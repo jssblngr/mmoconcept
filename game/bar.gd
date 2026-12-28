@@ -19,7 +19,7 @@ const NEWER := ["still"]
 # And what there is no place for on anybody's first bar. It comes by itself, on the day
 # it is learned. EDITION goes up whenever something is added: a bar kept before that has
 # never heard of it, and one kept since may have been cleared of it on purpose.
-const LATER := ["kindle"]
+const LATER := ["kindle","flourish"]
 const EDITION := "2"
 var coast
 var layout := FIRST.duplicate()

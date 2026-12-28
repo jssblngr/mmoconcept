@@ -293,6 +293,8 @@ class Guest:
 			active = false
 			f.care.release()
 			bow.lower()
+		if p.grows:
+			world.grew(self)
 		if p.health<=0:
 			if m.storey==0:
 				var lies: Vector2 = world.lagoon.bring(m,m.point,DT)
@@ -967,6 +969,8 @@ func live():
 		return
 	folk.step(DT,clock.hour,near,held)
 	coach.step(DT,clock.day,near,held)
+	if coach.fight and coach.fight.player.grows:
+		grew(coach)
 	if tick%3600==0:
 		news = news.filter(func(n): return tick-n.tick<NEWS_TICKS)
 
@@ -1413,6 +1417,7 @@ func step():
 	for g: Guest in everybody:
 		if g.heals and (g.fight.care.equipped(g.book) or g.fight.care.practice_patient):
 			offer(g)
+	credit_growth()
 	offering = false
 	hurting = null
 	for g: Guest in everybody:
@@ -1799,6 +1804,28 @@ func credit_aid(helper: Guest,patient,amount: float):
 	if patient.sores:
 		credit_sores(patient,helper,amount,full)
 
+# Somebody goes on mending from a healer's hand that has let go (loan.gd grow). It
+# teaches that healer as if they had held on, told in quarters of a second.
+var growth := {}             # who -> {the healer's fight: Health}
+func grew(soul_):
+	var more := Loan.grow(soul_.fight,DT)
+	if more:
+		var by: Dictionary = growth.get_or_add(soul_.who,{})
+		by[more[0]] = by.get(more[0],0.0)+more[1]
+
+func credit_growth():
+	if growth.is_empty() or tick%15!=0:
+		return
+	var healers := {}
+	for g: Guest in people.values():
+		healers[g.fight.get_instance_id()] = g
+	for who in growth:
+		var patient = soul(who)
+		for id in growth[who]:
+			if patient and healers.has(id):
+				credit_aid(healers[id],patient,growth[who][id])
+	growth.clear()
+
 func fresh_sore(sore: Dictionary) -> bool:
 	return tick-sore.tick<=MENDING.within*60
 
@@ -1927,7 +1954,7 @@ func row_of(who: String) -> Array:
 		# is away, and their gloves.
 		g.book.geared and g.book.body!=Wardrobe.HOODED,g.book.sheathed,g.book.worn.get("Gloves",""),
 		# What a torch in their hand gives.
-		g.book.torch_gives()]
+		g.book.torch_gives(),Loan.shown(g.book)]
 
 # And as anybody else is told it.
 func row_seen(who: String) -> Array:

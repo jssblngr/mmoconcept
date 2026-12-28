@@ -1,5 +1,5 @@
 {
-	"about": "SPOILERS for who teaches it. Borrowing from the next door along (loan.gd): a Fighter from the Sun, a healer from the Moon. lasts is how many seconds somebody has it, and owes how many they pay for it afterwards. Those only pass while they are in the world, and signing out turns what is left of the first into the second. traveller is how much of it a Traveller gets: 0.5 is half. They pay all of it. busy is what the log says to somebody who has one of them still. loans: the id is also what it is called on the bar and the Abilities page, with a capital. role is whose it is. more is how much heavier every blow and arrow gets, 0.5 for half as heavy again. slower is how much of their Balance comes back while they owe the Sun, 0.75 for a quarter slower. The Moon's price is the cold of moonlight.json (returns there), only for as long as owes says. begins, over and paid are lines in the log, and again is said to somebody who asks while they still owe it. Whoever owes the Moon is told the same words as after moonlight, from moonlight.json: that is the clue.",
+	"about": "SPOILERS for who teaches it. Borrowing from the next door along (loan.gd): a Fighter from the Sun, a healer from the Moon. lasts is how many seconds somebody has it, and owes how many they pay for it afterwards. Those only pass while they are in the world, and signing out turns what is left of the first into the second. traveller is how much of it a Traveller gets: 0.5 is half. They pay all of it. busy is what the log says to somebody who has one of them still. loans: the id is also what it is called on the bar and the Abilities page, with a capital. role is whose it is. more is how much heavier every blow and arrow gets, 0.5 for half as heavy again. slower is how much of their Balance comes back while they owe the Sun, 0.75 for a quarter slower. hand is said to a healer whose ember is put away. mended is what somebody is told who goes on mending. The Moon's price is the cold of moonlight.json (returns there), only for as long as owes says. begins, over and paid are lines in the log, and again is said to somebody who asks while they still owe it. Whoever owes the Moon is told the same words as after moonlight, from moonlight.json: that is the clue.",
 	"lasts": 15,
 	"owes": 120,
 	"traveller": 0.5,
@@ -13,6 +13,13 @@
 			"over": "That was the last of it. You’ve burned low.",
 			"again": "That door doesn’t open twice in a row.",
 			"paid": "You’re about even."
+		},
+		"flourish": {
+			"role": "Healer",
+			"begins": "It’s quiet, and it isn’t yours.",
+			"mended": "It goes on closing, as if you’d slept on it.",
+			"again": "Nothing happens. You’re still cold.",
+			"hand": "Hold your ember first."
 		}
 	}
 }

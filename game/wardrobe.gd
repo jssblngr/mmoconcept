@@ -296,7 +296,7 @@ var moon := Moonlight.blank()
 var loan := Loan.blank()
 
 func borrowed() -> String:
-	return seen.get("loan",[""])[0] if viewing else Loan.shown(self)
+	return seen.get("loan",[""])[0] if viewing else loan.on
 
 func owing(id: String) -> bool:
 	return id in seen.get("loan",["",[]])[1] if viewing else Loan.owes(self,id)
@@ -819,7 +819,7 @@ func apply_training():
 		p.spirit_max = stats.get("spirit_max",p.spirit_max)
 		p.quick = stats.get("quick",p.quick)
 		p.ember = stats.get("ember",1.0)
-		p.cold = seen.get("light",[false,false])[1]
+		p.cold = seen.get("light",[false,false])[1] or owing(Loan.FLOURISH)
 		p.low = Loan.ALL.kindle.slower if owing(Loan.KINDLE) else 1.0
 		fight.motion.passes = {}
 		for way in seen.get("ways",[]):
@@ -1270,8 +1270,10 @@ func record() -> Dictionary:
 		data["coal"] = coal
 	if dark:
 		data["dark"] = true
-	if not Moonlight.bare(moon):
-		data["moon"] = Moonlight.kept(moon)
+	# Whoever is cold is written down even if they have never been in the pool.
+	var moonlit := Moonlight.kept(moon,Loan.chills(self))
+	if not Moonlight.bare(moon) or moonlit.cold>0:
+		data["moon"] = moonlit
 	if Loan.kept(self)>0:
 		data["sun"] = Loan.kept(self)
 	if not Earth.bare(earth):
@@ -1353,7 +1355,7 @@ func view() -> Dictionary:
 		"ways":fight.motion.passes.keys() if fight else []}
 	if Moonlight.owns(self):
 		out["light"] = [moon.on,moon.cold>0]
-	var owed := Loan.ALL.keys().filter(func(id): return Loan.owes(self,id))
+	var owed := Loan.ALL.keys().filter(func(id): return Loan.learned(self,id) and Loan.owes(self,id))
 	if loan.on or owed:
 		out["loan"] = [loan.on,owed]
 	return out

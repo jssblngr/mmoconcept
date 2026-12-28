@@ -1359,7 +1359,7 @@ func overlay():
 	var over := [light,light]          # what they wear, and the face
 	if light:
 		light.set_shader_parameter("moonlit",float(moon!=null and moon.visible))
-	if loan and loan.visible:
+	if loan and loan.covers():
 		loan.skin.set_shader_parameter("shared",float(light!=null))
 		loan.skin.next_pass = light
 		light = loan.skin
@@ -1384,10 +1384,10 @@ func overlay():
 			_blanch.next_pass = over[1]
 			face.material_overlay = _blanch
 
-# What they have borrowed (loan.gd shown), or "".
+# What they have borrowed, and whether they go on mending (loan.gd shown), or 0.
 var loan                     # borrowed.gd
-func borrow(what: String):
-	if not loan and what=="":
+func borrow(what: int):
+	if not loan and not what:
 		return
 	if not loan:
 		loan = preload("res://borrowed.gd").new()
