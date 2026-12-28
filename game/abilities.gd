@@ -25,8 +25,8 @@ const ALL := {
 	"still":{"title":"","group":"deeds","picture":"still","tint":"b9ccff","note":"It takes no hand, and it takes Spirit."},
 	"kindle":{"title":"Kindle","group":"deeds","picture":"kindle","tint":"ff9a52","note":"Heavier blows, for a few breaths.",
 		"more":"Then Balance comes back more slowly, for a good while."},
-	"flourish":{"title":"Flourish","group":"deeds","picture":"flourish","tint":"7fe8c4","note":"Whoever you touch goes on mending when you let go, for a few breaths.",
-		"more":"Then you are cold, and Spirit hardly comes back for a good while."},
+	"flourish":{"title":"Flourish","group":"deeds","picture":"flourish","tint":"7fe8c4","note":"Whoever you touch goes on mending.",
+		"more":"For a few breaths, also when you let go. Then you are cold, and Spirit hardly comes back."},
 	"places":{"title":"Change places","group":"deeds","picture":"Footwork","tint":"fff1cc","note":"Past whoever is in your way.","key":"P"},
 	"where":{"title":"Where am I?","group":"deeds","picture":"where","tint":"fff1cc","note":"The place, and the nearest signpost.","key":"B"},
 }
