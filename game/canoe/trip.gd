@@ -20,15 +20,25 @@ const Soundscape = preload("res://audio/soundscape.gd")
 const LIES := Vector2(5662.8,5937.0)
 const POINTS := 2.59         # radians, as Glide.heading
 const BESIDE := Vector2(5665.2,5937.4)
+# What F9's list may ask for (coast.gd go_see): where it lies, points, and one stands.
+const PLACES := {"canoe":[LIES,POINTS,BESIDE],"river":[Vector2(5007.8,5463.2),.2,Vector2(5005.7,5464.8)]}
 const BEAM := .74
 const DEEP := .075           # metres of it under the water
 const FLOOR := .035          # from the keel to what they sit on
 const SEAT := .62            # metres behind the middle
 const REACH := 3.6           # how near one has to stand to get in
 const STEP := 3.4            # and how far one can step out
+const STANDS := .72          # and how close to the middle of it anybody walks
 const SLIDES := 1.5          # metres a second it is pushed off with
 const TORCH := Vector3(0,.34,-1.80)
-const LET := "The water runs here. You turn back."
+const TAKEN := "The river takes the canoe."
+const LET := "White water ahead. You hold the canoe back."
+const HIGH := "Too high here."
+const WOOD := "You'd never get it through those trees."
+const FAR := "Too far from the shore to step out."
+const RISES := .8            # metres a bank may stand over the lake's own shore
+const THICK := 3             # trunks this near a place, and nobody gets a canoe in there
+const AROUND := 4.0
 
 var coast
 var glide := Glide.new()
@@ -47,12 +57,16 @@ var _time := 0.0
 var _shade := true
 var _islet := false          # they stand on one, and it waits for them
 var _told := 0.0
+var _taken := false
+var _ducks := 0.0
 var _wet := 0.0              # seconds the blade drips on
-var _was := 0.0
+var _runs := 0.0
+var _dipped := false         # whether the blade is in the water
 var _trail := 0
 var drips: CPUParticles3D
 var voices := {}
 var lap: AudioStreamPlayer3D
+var roar: AudioStreamPlayer3D    # the river, where it runs
 
 func begin(owner_):
 	coast = owner_
@@ -85,17 +99,24 @@ func begin(owner_):
 		lap.unit_size = 14
 		lap.volume_db = -80
 		boat.add_child(lap)
+		roar = AudioStreamPlayer3D.new()
+		roar.stream = load("res://audio/canoe/river.ogg")
+		roar.stream.loop = true
+		roar.unit_size = 16
+		roar.volume_db = -80
+		boat.add_child(roar)
 
 # To the shore with it, and whoever asked beside it.
-func put_out():
+func put_out(place:="canoe") -> Vector2:
 	leave(false)
 	glide = Glide.new()
-	glide.at = LIES
-	glide.heading = POINTS
+	glide.at = PLACES[place][0]
+	glide.heading = PLACES[place][1]
 	beached = true
 	_islet = false
 	float_there(0.0)
 	boat.reset_physics_interpolation()
+	return PLACES[place][2]
 
 # From rim to rim, a little under the edge.
 func opening(hull: Node3D) -> ArrayMesh:
@@ -146,6 +167,20 @@ func away(p: Vector2) -> float:
 	var arm := glide.ahead()*2.0
 	return p.distance_to(Geometry2D.get_closest_point_to_segment(p,glide.at-arm,glide.at+arm))
 
+# It is solid. Whoever walks into it goes round, and whoever is already too close, having
+# just stepped out, is only let go further off.
+func block(before: Vector2):
+	var motion = coast.motion
+	if afloat or motion.storey!=0 or motion.point==before or away(motion.point)>=STANDS:
+		return
+	if away(before)<STANDS-.02 and away(motion.point)>away(before):
+		return
+	var arm := glide.ahead()*2.0
+	var on := Geometry2D.get_closest_point_to_segment(motion.point,glide.at-arm,glide.at+arm)
+	var off: Vector2 = motion.point-on
+	var round_it: Vector2 = motion.constrain(before,on+off.normalized()*STANDS) if off!=Vector2.ZERO else before
+	motion.move_to(round_it if away(round_it)>=STANDS-.02 else before)
+
 func frozen() -> bool:
 	return coast.motion.frozen(glide.at+glide.ahead()*1.5) or coast.motion.frozen(glide.at)
 
@@ -167,7 +202,7 @@ func press() -> bool:
 		if shore.is_finite():
 			leave(true,shore)
 		elif coast.fight.player.health>0:
-			coast.fight.log_event("Too far from the shore to step out.")
+			coast.fight.log_event(_refused)
 		return true
 	if not prompt():
 		return false
@@ -175,21 +210,59 @@ func press() -> bool:
 		get_in()
 	return true
 
-# The nearest dry place a step from the canoe. An islet will do.
+# The nearest dry place a step from the canoe where one can bring it in. An islet will
+# do. Asked again only once it has moved or a little time has gone.
+var _refused := ""           # why there is none
+var _spot := Vector2.INF
+var _spot_from := Vector3.INF
+var _spot_at := -9.0
 func ashore_from_here() -> Vector2:
+	var here := Vector3(glide.at.x,glide.at.y,glide.heading)
+	if _spot_from.distance_to(here)>.15 or _time-_spot_at>.5:
+		_spot_from = here
+		_spot_at = _time
+		_spot = look_for_a_landing()
+	return _spot
+
+func look_for_a_landing() -> Vector2:
 	var motion = coast.motion
+	_refused = FAR
 	if Ground.from_shore(glide.at.x,glide.at.y)>14.0:
 		return Vector2.INF
 	for ring in range(3,int(STEP/.25)+1):
 		var best := Vector2.INF
-		for rib in [1.95,1.0,0.0,-1.0,-1.95]:
+		for rib: float in [1.95,1.0,0.0,-1.0,-1.95]:
 			for i in 20:
 				var p: Vector2 = glide.at+glide.ahead()*rib+Vector2.from_angle(i*TAU/20)*ring*.25
-				if motion.map.covers(p) and motion.map.kind_at(p)!=Ground.WATER and motion.clear_spot(p,0) and (not best.is_finite() or p.distance_squared_to(glide.at)<best.distance_squared_to(glide.at)):
-					best = p
+				if not motion.map.covers(p) or motion.map.kind_at(p) in [Ground.WATER,Ground.DECK]:
+					continue
+				if motion.map.kind_at(p)==Ground.CLIFF:
+					_refused = HIGH
+				elif motion.clear_spot(p,0) and away(p)>=STANDS:
+					var why := refuses(motion,p,p-glide.at)
+					if why:
+						_refused = why
+					elif not best.is_finite() or p.distance_squared_to(glide.at)<best.distance_squared_to(glide.at):
+						best = p
 		if best.is_finite():
+			_refused = ""
 			return best
 	return Vector2.INF
+
+# Why nobody lands at p, coming from the water that way, or nothing. It goes by the
+# land as it is: a bank that stands high, or trunks too close to get through.
+static func refuses(motion: Motion,p: Vector2,inland: Vector2) -> String:
+	var way := inland.normalized()
+	for far: float in [0.0,1.0,2.0,3.0]:
+		if motion.map.kind_at(p+way*far)!=Ground.WATER and motion.map.height(p+way*far)>RISES:
+			return HIGH
+	var trunks := {}
+	for x: float in [-1.0,1.0]:
+		for y: float in [-1.0,1.0]:
+			for o: Vector3 in motion.props.get(motion.cell_at(p+Vector2(x,y)*AROUND),[]):
+				if p.distance_to(Vector2(o.x,o.y))<AROUND+o.z*.5:
+					trunks[o] = true
+	return WOOD if trunks.size()>=THICK else ""
 
 func get_in():
 	coast.talk.hide()
@@ -241,6 +314,7 @@ func leave(seen: bool,shore:=Vector2.INF):
 	glide.paddling = false
 	glide.holding = false
 	glide.stroke = 0.0
+	glide.carried = Vector2.ZERO
 	if not shore.is_finite():
 		shore = nearest_shore()
 	motion.land(shore)
@@ -366,15 +440,28 @@ func step(heading: Vector2,active: bool,dt: float):
 	else:
 		var before := glide.velocity
 		glide.step(motion,heading,active,dt)
+		bow_down(dt)
 		if before.length()>.5 and glide.velocity.length()<before.length()-.25:
 			sound("bump",-12.0)
 	motion.point = glide.at
-	motion.velocity = glide.velocity
+	motion.velocity = glide.velocity+glide.carried
 	coast.fight.player.facing = glide.ahead()
 	_told -= dt
-	if glide.turned_back>.35 and glide.paddling and _told<=0:
-		_told = 25.0
+	if glide.turned_back>.35 and _told<=0:
+		_told = 40.0
 		coast.fight.log_event(LET)
+	elif glide.carried.length()>1.5 and not _taken:
+		_taken = true
+		coast.fight.log_event(TAKEN)
+
+# There is little room under a bridge: the paddle down, the head down, and the torch.
+func bow_down(dt: float):
+	var way: Vector2 = (glide.velocity+glide.carried)*.45
+	var under: bool = Glide.boards(coast.motion,glide.at+way) or Glide.boards(coast.motion,glide.at) or Glide.boards(coast.motion,glide.at-glide.ahead()*1.6)
+	_ducks = move_toward(_ducks,1.0 if under else 0.0,dt*(3.2 if under else 1.8))
+	paddler.duck = smoothstep(0.0,1.0,_ducks)
+	if light:
+		light.rotation.x = lerpf(PI*.5+.16,.12,paddler.duck)
 
 # Every step, afloat or not (coast.gd present).
 func advance(dt: float):
@@ -406,6 +493,10 @@ func float_there(dt: float):
 	_roll = lerpf(_roll,clampf(goal,-.14,.14),1.0-exp(-dt*4.0))
 	boat.transform = Transform3D(Basis.from_euler(Vector3(.010*sin(_time*1.1),glide.heading-PI*.5,_roll)),at)
 
+# How high the lake stands.
+func at_rest() -> float:
+	return coast.sea.LOW+.015
+
 func seat() -> Vector3:
 	return boat.transform*Vector3(0,FLOOR,SEAT)
 
@@ -415,6 +506,8 @@ func hold():
 	if afloat:
 		hero.position = seat()+_from
 		hero.basis = boat.basis
+		if paddler:
+			paddler.tuck(hero,SEAT,Glide.LENGTH)
 	elif _from!=Vector3.ZERO:
 		hero.position += _from
 
@@ -438,24 +531,33 @@ func stir(dt: float):
 		var tip: Vector3 = paddler.blade
 		var p := Vector2(tip.x,-tip.z)
 		drips.position = tip
-		if _was<Glide.IN and phase>=Glide.IN:
+		var under: bool = tip.y<at_rest()-.03 and not paddler.across()
+		if under and not _dipped:
 			sound("stroke_%d" % (1+randi()%4),-9.0,tip)
 			if ripples:
 				ripples.drop(p,.24,.026)
-		elif phase>Glide.IN and phase<Glide.OUT and ripples:
+		elif under and ripples:
 			ripples.drop(p,.20,.006)
-		if _was<Glide.OUT and phase>=Glide.OUT:
+		if _dipped and not under:
 			sound("out_%d" % (1+randi()%2),-15.0,tip)
 			_wet = 1.7
 			if ripples:
 				ripples.drop(p,.22,-.022)
 		elif ripples and _wet>0 and randf()<dt*7.0*_wet:
 			ripples.drop(p,.10,.016)
-	_was = phase
+		_dipped = under
 	_wet = maxf(0,_wet-dt)
-	drips.emitting = afloat and _wet>0 and (phase<=0 or phase>Glide.OUT)
+	drips.emitting = afloat and _wet>0 and not _dipped
 	# White by day, and hardly to be seen by night.
 	drips.mesh.material.albedo_color = Color(.86,.93,.95,.75)*lerpf(1.0,.34,coast.lamps.dark if coast.lamps else 0.0)
+	if roar:
+		var runs := smoothstep(.4,3.8,glide.carried.length()) if afloat else 0.0
+		_runs = lerpf(_runs,runs,1.0-exp(-dt*1.5))
+		roar.volume_db = linear_to_db(maxf(_runs*.42,.0001))
+		if _runs>.01 and not roar.playing:
+			roar.play()
+		elif _runs<=.01 and roar.playing:
+			roar.stop()
 	if lap:
 		var loud := smoothstep(.3,4.0,speed) if afloat else 0.0
 		lap.volume_db = linear_to_db(maxf(loud*.30,.0001))

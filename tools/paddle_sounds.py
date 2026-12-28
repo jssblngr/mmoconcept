@@ -81,6 +81,14 @@ def main():
     s = np.arange(int(SR * .4)) / SR
     x = np.sin(2 * np.pi * 82 * s) * np.exp(-s * 17) + band(rng.standard_normal(len(s)), 200, 1100) * np.exp(-s * 13) * .5
     save("bump", soft(x, .004, .1), .6)
+    # A river all about: the same, thicker and brighter, and never quite even.
+    long = 7.0
+    out = np.zeros(int(SR * long))
+    for _ in range(420):
+        x = soft(slow(steps[rng.integers(6)], rng.uniform(1.2, 2.6)), .15, .35) * rng.uniform(.3, 1)
+        at = rng.integers(len(out))
+        np.add.at(out, (np.arange(len(x)) + at) % len(out), x)
+    save("river", band(out, 140, 2600), .5)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@
 # XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -a -s "-screen 0 1280x720x24" godot --path game \
 #   --fixed-fps 60 --rendering-driver opengl3 --audio-driver Dummy -s tests/canoe_views.gd -- out=/tmp/canoe size=1280x720 \
 #   hour=15 body=human_f zoom=14 gear=dusk torch=1 film=2 0:shore 1:n:4 2:e:2
+# place=river begins by the log bridge. at=4712,3890 sets the canoe down there once they sit in it.
 # After the settings come stretches of paddling: seconds, then where to (n, ne, e ...,
 # "-" to let go, "." the cursor on the boat), each saved as a picture at its end.
 # film=N saves every Nth step instead, and dry=1 leaves the wake out of it, which is much quicker. "shore" is before getting in.
@@ -18,7 +19,7 @@ func _initialize():
 	run.call_deferred()
 
 func run():
-	var o := {"out":"/tmp/canoe","size":"1280x720","hour":"15","body":"","zoom":"14","film":"0","view":"1","moon":"14","still":"1"}
+	var o := {"out":"/tmp/canoe","size":"1280x720","hour":"15","body":"","zoom":"14","film":"0","view":"1","moon":"14","still":"1","place":"canoe"}
 	var legs := []
 	for arg in OS.get_cmdline_user_args():
 		if "=" in arg:
@@ -46,7 +47,7 @@ func run():
 		scene.book.worn.Mantle = o.gear
 		scene.refresh()
 	RenderingServer.render_loop_enabled = false
-	scene.go_see("A canoe",Vector2(5665.2,5937.4),"canoe")
+	scene.go_see("A canoe",Vector2(5665.2,5937.4) if o.place=="canoe" else Vector2(5005.7,5464.8),o.place)
 	if o.has("torch"):
 		scene.book.hold(scene.book.TORCH,"Right")
 		scene.refresh()
@@ -59,6 +60,15 @@ func run():
 			await keep(o.out+"/%02d_shore.png" % shot)
 			shot += 1
 			scene.interact()
+			if o.has("at"):
+				await physics_frame
+				scene.canoe._pushing = 0.0
+				scene.canoe.glide.at = Vector2(float(o.at.get_slice(",",0)),float(o.at.get_slice(",",1)))
+				scene.canoe.glide.heading = deg_to_rad(float(o.get("heading","-90")))
+				scene.motion.point = scene.canoe.glide.at
+				scene.stream.update(scene.motion.point)
+				for i in 60:
+					await process_frame
 			continue
 		if leg[1]=="out":
 			print("Out: ",scene.action.text)

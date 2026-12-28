@@ -117,13 +117,15 @@ void fragment() {
 	calm *= mix(1., .45, river);
 	vec3 to = reflect(from, leaning(slope * calm));
 	float sky = mirror(leaning(slope * .8), from, max(river, smoothstep(.0, .3, open))) * mix(.35, 1., smoothstep(.0, 1.6, still));
-	vec3 light = mirrored_sky(to, 1.) * sky + glitter(slope, from) + sea_road(slope, from, span);
+	vec3 light = mirrored_sky_and_moon(to, reflect(from, leaning(slope * calm * mix(2.1, .8, river))), 1.) * sky + glitter(slope, from) + sea_road(slope, from, span);
 	for (int i = 0; i < 4; i++) {
 		if (lamps[i].w < .01) continue;
 		vec3 at = lamps[i].xyz - world;
 		float d = length(at);
-		vec3 r = reflect(from, leaning(slope * .9));
-		light += lamp_looks[i].rgb * lamps[i].w * pow(max(dot(r, at / d), 0.), 90.) / (1. + d * d * .02);
+		// Broken into flakes by the ripples, and never a hard white spot.
+		vec3 r = reflect(from, leaning(slope * 1.7));
+		float shines = lamps[i].w * pow(max(dot(r, at / d), 0.), 60.) / (1. + d * d * .02);
+		light += lamp_looks[i].rgb * shines * .62 / (1. + shines * .55);
 	}
 	float solid = sky;
 

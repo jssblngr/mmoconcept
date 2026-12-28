@@ -21,7 +21,11 @@ const LENGTH := 4.4       # metres
 const RIBS := [1.95,-1.95,1.0,-1.0,0.0]   # where along it is asked what is in the way
 const HULL := .6          # metres kept from the middle of a shore's edge
 const BRACES := 2.6       # metres before a shore, where it begins to slow
-const RUNS := Vector2(.07,.17)   # how fast water runs, m/s, where it begins to turn you back
+const WARY := Vector2(64.0,18.0)  # metres from water that is no water for a canoe, where it begins to turn you back
+const VEER := .6          # how much of a turn in the river turns the canoe as well
+# Below here lie Tamarak's boardwalks and the white water between the islands.
+const ENDS := Rect2(4380,1500,720,385)
+const POST := .62         # metres kept from the middle of a bridge's trunk
 
 const Motion = preload("res://motion.gd")
 const Ground = preload("res://world/ground.gd")
@@ -35,7 +39,13 @@ var side := 1                # which side it goes in on: 1 right, -1 left
 var next_side := -1
 var paddling := false
 var holding := false         # the paddle held still, to stop
-var turned_back := 0.0       # 0 to 1: how firmly running water turns it back
+var turned_back := 0.0       # 0 to 1: how firmly it is turned back from there
+var carried := Vector2.ZERO  # what the river adds of its own, metres a second
+var _veers := 0.0            # radians a second of its turning
+var _back := 0.0
+var _there := Vector2.ZERO   # and which way that lies
+var _looked := 0
+var _caught := 0.0           # seconds held fast
 const IN := .10
 const OUT := .55
 const CROSS := .62           # from here on the paddle goes to its next side
@@ -50,9 +60,8 @@ func right() -> Vector2:
 func step(motion: Motion,want: Vector2,active: bool,dt: float):
 	var speed := velocity.dot(ahead())
 	var aside := velocity.dot(right())
-	var flow := current(at)
-	turned_back = smoothstep(RUNS.x,RUNS.y,flow.length())
-	var faster := flow.normalized()
+	river(motion,dt)
+	var faster := _there
 	paddling = active and want.length()>.08
 	holding = active and not paddling
 	var to_turn := 0.0
@@ -89,6 +98,7 @@ func step(motion: Motion,want: Vector2,active: bool,dt: float):
 		var goes := velocity.dot(faster)
 		if goes>may:
 			velocity -= faster*minf(goes-may,2.5*dt)
+		carried -= faster*maxf(carried.dot(faster),0.0)*turned_back
 	go(motion,dt)
 
 # One stroke on this side and one on that. In a turn all of them are on the outside.
@@ -126,8 +136,8 @@ func brace(speed: float,room: float,dt: float) -> float:
 	return speed if absf(speed)<=may else signf(speed)*maxf(may,absf(speed)-6.0*dt)
 
 func go(motion: Motion,dt: float):
-	var to := at+velocity*dt
-	var turned := heading+spin*dt
+	var to := at+(velocity+carried)*dt
+	var turned := heading+(spin+_veers)*dt
 	var pushed := Vector2.ZERO
 	for turn in 4:
 		var met := false
@@ -142,23 +152,77 @@ func go(motion: Motion,dt: float):
 			turned += arm.cross(by)/(arm.length_squared()+1.0)*.6
 		if not met:
 			break
+	# Pushed, but never thrown.
+	to = at+(to-at).limit_length((velocity+carried).length()*dt+.10)
 	if pushed!=Vector2.ZERO:
 		# Along a shore it slides. What went into it is gone.
 		var off := pushed.normalized()
 		velocity += off*maxf(-velocity.dot(off),0.0)
 		spin *= .9
 	if fits(motion,to,turned):
+		# Caught on the bank, with the river still pulling: it works itself loose.
+		if carried.length()>.3 and to.distance_to(at)<carried.length()*dt*.2:
+			_caught += dt
+			if _caught>.6 and slips_by(motion,dt):
+				return
+		else:
+			_caught = 0.0
 		at = to
 		heading = turned
 	elif fits(motion,to,heading):
 		at = to
 		spin *= .5
-	else:
+	elif not slips_by(motion,dt):
 		velocity *= .8
 		spin *= .8
 		if fits(motion,at,turned):
 			heading = turned
 	heading = wrapf(heading,-PI,PI)
+
+# The river as it is here, all along the canoe. On a lake there is none, and nothing
+# of this changes anything.
+func river(motion: Motion,dt: float):
+	var bow := runs(at+ahead()*1.95)
+	var stern := runs(at-ahead()*1.95)
+	var here := (bow+stern+runs(at)*2.0)*.25
+	if here!=Vector2.ZERO or carried!=Vector2.ZERO:
+		carried = here if here.distance_to(carried)<.001 else carried.lerp(here,1.0-exp(-dt/.35))
+	_veers = ahead().cross(bow-stern)/3.9*VEER
+	if _looked<=0:
+		_looked = 12
+		var sum := Vector2.ZERO
+		var near := WARY.x
+		for i in 16:
+			var way := Vector2.from_angle(i*TAU/16)
+			var r := 6.0
+			while r<near+12.0 and r<=WARY.x:
+				var p := at+way*r
+				if closed(p):
+					sum += way*(WARY.x+6.0-r)
+					near = minf(near,r)
+					break
+				if not wet(motion,p):
+					break
+				r += 6.0
+		_there = sum.normalized()
+		_back = smoothstep(WARY.x,WARY.y,near)
+	_looked -= 1
+	turned_back = move_toward(turned_back,_back,dt*1.5)
+
+# Pressed by the river against something it can't be pushed off: along it, then,
+# whichever way there is room.
+func slips_by(motion: Motion,dt: float) -> bool:
+	if carried.length()<.3:
+		return false
+	for turn: float in [.5,-.5,1.0,-1.0,1.5,-1.5,2.2,-2.2]:
+		var to := at+carried.rotated(turn)*dt*.5
+		for swings: float in ([.02,-.02,0.0] if (velocity+carried).cross(ahead())<0 else [-.02,.02,0.0]):
+			if fits(motion,to,heading+swings):
+				at = to
+				heading += swings
+				velocity *= .97
+				return true
+	return false
 
 # How far shores, piles and rocks push somebody at p away.
 static func shove(motion: Motion,p: Vector2) -> Vector2:
@@ -172,6 +236,8 @@ static func shove(motion: Motion,p: Vector2) -> Vector2:
 		if off.length_squared()>=r*r or off==Vector2.ZERO:
 			continue
 		var way := off.normalized()
+		if s.size.z!=0.0 and (boards(motion,on+way*1.2) or boards(motion,on-way*1.2)):
+			continue             # the edge of a bridge, with the river going on under it
 		if s.size.z!=0.0 and motion.map.kind_at(on+way*1.2)!=Ground.WATER and motion.map.kind_at(on-way*1.2)==Ground.WATER:
 			way = -way           # on the wrong side of the shore's edge: out to the lake
 		out = on+way*r
@@ -179,11 +245,51 @@ static func shove(motion: Motion,p: Vector2) -> Vector2:
 		var off := out-Vector2(o.x,o.y)
 		if off.length_squared()<o.z*o.z and off!=Vector2.ZERO:
 			out += off.normalized()*(o.z-off.length())
+	for post in posts(motion,out):
+		var off: Vector2 = out-post
+		if off.length_squared()<POST*POST and off!=Vector2.ZERO:
+			out += off.normalized()*(POST-off.length())
 	return out-p
 
-# Still, open water: no river, no sea, no ice, and not beyond the edge of the land.
+# Open water, still or running: no sea, no white water, no ice, and not beyond the edge
+# of the land.
 static func bears(motion: Motion,p: Vector2) -> bool:
-	return motion.map.covers(p) and motion.map.kind_at(p)==Ground.WATER and Motion.still(p) and not motion.frozen(p) and not Ground.under(p)
+	return motion.map.covers(p) and wet(motion,p) and not closed(p) and not motion.frozen(p) and not Ground.under(p)
+
+static func runs(p: Vector2) -> Vector2:
+	var w := Ground.water_here(p)
+	return Vector2(w.x,w.y) if w.z>0 else Vector2.ZERO
+
+static func wet(motion: Motion,p: Vector2) -> bool:
+	return motion.map.kind_at(p)==Ground.WATER or boards(motion,p)
+
+# Under a bridge: boards, with the river running beneath them.
+static func boards(motion: Motion,p: Vector2) -> bool:
+	return motion.map.kind_at(p)==Ground.DECK and runs(p).length()>.5
+
+# The sea, where a river breaks, and what lies past the end of this.
+static func closed(p: Vector2) -> bool:
+	var w := Ground.water_here(p)
+	return w.w>.03 or w.w<-.08 or ENDS.has_point(p)
+
+# The trunks a log bridge stands on, near p, as world/pieces/trestle.gd sets them.
+static func posts(motion: Motion,p: Vector2) -> Array:
+	var tile = motion.map.ensure_chunk(motion.map.key_at(p))
+	if tile==null or not tile.data.has("decks"):
+		return []
+	var out := []
+	for d in tile.data.decks:
+		var off := p-Vector2(d[0],d[1])
+		var across := Vector2(d[2],d[3])
+		var along := Vector2(d[4],d[5])
+		if absf(off.dot(across))>d[6]+2.0 or absf(off.dot(along))>d[7]+1.0 or runs(Vector2(d[0],d[1])).length()<.5:
+			continue
+		var rows := maxi(1,roundi(d[7]*2.0/6.0))
+		var gap: float = d[7]*2.0/rows
+		var i := clampi(floori((off.dot(along)+d[7])/gap),0,rows-1)
+		for s: float in [-1.0,0.0,1.0]:
+			out.append(Vector2(d[0],d[1])+along*((i+.5)*gap-d[7])+across*s*(d[6]+.52))
+	return out
 
 static func fits(motion: Motion,p: Vector2,turned: float) -> bool:
 	var arm := Vector2.from_angle(turned)*float(RIBS[0])
@@ -192,16 +298,3 @@ static func fits(motion: Motion,p: Vector2,turned: float) -> bool:
 # Lying free, with nothing that pushes.
 static func lies_free(motion: Motion,p: Vector2,turned: float) -> bool:
 	return fits(motion,p,turned) and RIBS.all(func(rib): return shove(motion,p+Vector2.from_angle(turned)*rib)==Vector2.ZERO)
-
-# How fast the water runs about here, as long as that and pointing to where it runs
-# faster. The chart knows only a few speeds, so it is asked all round.
-static func current(p: Vector2) -> Vector2:
-	var way := Vector2.ZERO
-	var sum := 0.0
-	for i in 8:
-		var out := Vector2.from_angle(i*TAU/8)
-		var w := Ground.water_here(p+out*12.0)
-		var runs := Vector2(w.x,w.y).length()
-		way += out*runs
-		sum += runs
-	return way.normalized()*sum/8.0

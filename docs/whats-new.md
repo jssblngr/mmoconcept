@@ -8,6 +8,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 
 - **Something is there for those who have come a long way.** Nobody has found the way to it yet.
 - **Ena's lesson Kindling is called Open Hand now.** It does what it did.
+- **The moon and a torch break up on calm water** instead of making hard white spots.
 - **Host and players update together.** Travelers keep everything. Copy your saves first: older versions can’t open them afterwards.
 
 ## 0.94 · The woods go on · 28 December 2026
