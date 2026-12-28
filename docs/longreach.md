@@ -110,7 +110,7 @@ Always in words. Each step adds a line.
 
 **I like it better than damage.** It can only give back blows that would have missed. Somebody who is a match for a creature hardly ever misses it, so there it does next to nothing. It's felt only against what's still too much for you.
 
-*Proposed:* one miss in six lands after all. Never more than that, however many scholars and lessons. *Calculated for a fighter who trains evenly:*
+*Proposed:* one miss in six lands after all, **and never more than a tenth more blows than would have landed anyway.** However many scholars and lessons. *Calculated for a fighter who trains evenly:*
 
 | Ranks | Against | Misses in 100 blows | in moonlight | Blows that land |
 | ---: | --- | ---: | ---: | ---: |
@@ -120,7 +120,7 @@ Always in words. Each step adds a line.
 | 150 | a lichen mossback | 3 | 3 | nothing to speak of |
 | 400 | the Queen | 39 | 32 | 10% more |
 
-- **The Queen is the one to watch.** If every company feels it needs a scholar for her, leave her out.
+- **Why the limit** *(the class session's)*: the weaker somebody is, the more they miss, and the more one in six would give them. Without it, somebody of 150 ranks would land 25% more on the Queen, and one of 60 ranks 41% more on an elder mossback. With it nobody gets more than 10%, and the Queen needn't be an exception.
 - **To see it:** a faint blue line along a seam in the shell, only while the light is on it. That's the whole of the telling.
 - **It waits for the chart of elements,** which isn't decided. Without that there's nothing for a creature to respond to.
 
