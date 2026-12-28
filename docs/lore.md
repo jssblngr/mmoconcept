@@ -1190,20 +1190,27 @@ On his way back to the pier it's the same, the other way round.
 
 **Who can have it.** *The creator, 28 December: "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you".* Below that neither teacher says a word about it. It's also the number at which Chum's Toll lets you over for nothing, so the same evening two doors open. Players are never told the number, here as there.
 
-**The quest: give something back first.** *Proposed.* Nobody lends to a stranger. Everybody owes, but hardly anybody has ever brought anything back. So before you borrow, you return something that isn't even yours.
+**The quest: give something back first.** *Accepted by the creator on 28 December, with three lights instead of one. The words and places are proposals.* Nobody lends to a stranger. Everybody owes, but hardly anybody has ever brought anything back. So before you borrow, you return something that isn't even yours.
 
-- **A Fighter brings the Sun's fire where she can't go.** Ena: "You've got big. You've been living off the Earth since you could stand. She lends too, next door. But she likes to be brought something first. Take her somewhere she's never been. And not with a flame off my stove. It has to be hers."
+- **A Fighter brings the Sun's fire where she can't go.** Ena: "You've got big. You've been living off the Earth since you could stand. She lends too, next door. But she likes to be brought something first." Then, so that it's just as clear where to: "Twelve of them sat on that bench once, on their way out past Fort Rostock. They said they'd keep a fire going. I can't feel it any more. Take them one. Follow the little suns on the stones. And not off my stove. It has to be hers."
   1. *Find out where hers comes down.* Any healer knows, since that's where their ember was lit. At the lighthouse, while the Sun is on the glass, a torch catches.
   2. *Carry it, alive,* along the whole supply road and into the deep Blackspruce. That's a good quarter of an hour at a run, and a torch burns for a little over half. The next one may be lit from the last. If the flame dies, it isn't hers any more, and you begin again.
   3. *Light the dead fire* in the ring of the [kneeling company](#the-deep-blackspruce). There's room for one more. Whoever kneels there until the fire has caught has done it. And warmth calls *them.*
   4. Ena, when you come back: "You smell of smoke. No, don't tell me. Sit."
-- **A healer brings the Moon a dream that never came home.** *Second version. Of the first the creator said on 28 December: "the healer's quest sounds too difficult." It led six kilometres out of the deep forest, before morning, without healing anybody, and began again whenever the light was lost.* Seren: "Everything it lends is back by morning. Nearly everything. There are some out there that got lost, and nobody goes to look. Bring one."
-  1. *Just outside the fort's east gate,* among the last stumps, a lost light drifts about by night. Put your ember and torch away, stand still, and it comes to you.
-  2. *It follows you home:* in by the east gate, through the fort and down the road to the river by the timber mill. That's a little over a kilometre, a few minutes.
+- **A healer brings the Moon three dreams that never came home.** *Third version. Of the first, six kilometres in one night without healing anybody, the creator said: "the healer's quest sounds too difficult." Of the second, one light and one short walk: "I like it, but since it's shorter and easier, we should make healers repeat it 3 times with similarly short destinations, as long as it's clear where the healer needs to bring it." (28 December.)* Seren: "Everything it lends is back by morning. Nearly everything. There are three who've got nearly home and don't know it. Any water will do that's moving, or that's mine." Then she says where, one after another, and you can ask her again.
+
+  | | The light waits | You bring it to | About | Who notices |
+  | --- | --- | --- | ---: | --- |
+  | **By the fort** | outside the east gate, among the last stumps | the river by the timber mill | 1 km | **Oswin,** who has forty on the list who went out that way and hasn't crossed them off: "Thirty-nine." Brin, who says "Nobody's ever come in by it", steps aside without a word |
+  | **By the broken one** | at the broken shrine in Cedarhearth. Somebody came there to get up again, and nobody was in | down the slope, the way the trees went, to the river at Brannoch's camp | 1 km | **Brannoch** ladles out one bowl more, to nobody: "Sit down. It's still warm." |
+  | **By the hive** | at the mouth, on the North Farms. Somebody went in there once | the lagoon, to Seren herself | 1 km | **Seren:** "That's three." And then she teaches you |
+
+  1. *At night.* Put your ember and torch away and stand still, and the light comes to you.
+  2. *It's always clear where to.* Seren has named the place. When the light joins you, a line says it again: "It wants the river by the timber mill." And whenever you stand still, it drifts a few steps ahead, the way you have to go.
   3. *Healing is allowed.* As long as an ember or a torch is lit the light hides, and when it's dark again it comes back. **It can't be lost, and nothing begins again.** If the night ends first, it waits where it was until the next.
-  4. *It goes into the water and out.* When you come back to Seren she says: "That's one." Nothing else.
-- **What the fort does.** Brin has always said of the east gate: "Nobody's ever come in by it." Now somebody does. Brin says nothing and steps aside. And Oswin, who has "forty on the list who went out that way" and hasn't crossed them off, takes up his pen: "Thirty-nine."
-- **In with a flame, out with a light.** The two don't need each other, so nobody has to wait for a Fighter. Whoever likes can still do both in one evening.
+  4. *It goes into the water and out.*
+  5. *In any order,* over as many nights as you like. Whoever takes them as they stand is walking home the whole time.
+- **The two quests don't need each other,** so no healer has to wait for a Fighter.
 - **Nobody says whose light it was.** Those are the knights', and whoever has seen [what's out there](#the-deep-blackspruce) can work it out.
 - **A Traveller** may do both, in any order.
 - *It needs* the deep Blackspruce on `main` first. *To find out in play:* whether a light that follows is a joy or a nuisance.
