@@ -1,4 +1,4 @@
-# Thrice Owed · POC 0.90.0
+# Thrice Owed · POC 0.91.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
 
@@ -7,6 +7,38 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 **Creator direction.** "Go ahead and create a version of the deep forest based on our lore and plan."
 
 **On `claude/lore-deep-forest`, not on `main`.** A first version of the forest east of Fort Rostock, built and tested on Linux and never seen on a Mac. It has no version number yet. Everything about it, with a map, pictures and what is still open, is on [its spoiler page](deep-forest.md).
+
+## 0.91 · Born to it, together · 28 December
+
+**Creator direction.** After trying the peoples alone: "Feels good. Lets merge it". They were on `main` for solo play already, so this was taken as the yes to shared worlds.
+
+**On `main` since 28 December.** Built and tested on Linux with real servers and clients, not tried in a shared world on a Mac. Version `0.91.0`, protocol 82, saves (archive 30) and land as in 0.90, tile check `c380fff530a0`. **Host and players update together, and world-data is backed up first.**
+
+- **Whoever comes ashore new in a shared world is born to their people,** as in solo play since [0.82](#082--the-peoples--25-december).
+- **Travellers who are there already stay exactly as they are.** They hear once that the Marigold is in, and may ask Tarn for one more crossing.
+- **A group still wants a Healer,** whichever people it is of. Three Fighters with embers of one people never do better than two and a Healer of the same. Three Knotts come nearest, at four fifths of it early on. *Bots.* [All seven](peoples.md#three-embers-or-two-fighters-and-a-healer)
+- **One word turns it off again** for newcomers. Whoever is born by then stays so.
+
+**Mac route, ten minutes, two windows.** Nothing in it touches your own world.
+1. Quit Godot, pull `main`, open the project once, let the import finish and quit.
+2. Double-click **Kettlewick.command**. Two windows open, Mara and Thorn, on a test world of their own.
+3. As Mara, ask Tarn on the West Pier whether you could sail again, read what he says, go, and be a Halfling. If he doesn't have it to offer, your Mara is new and born already: press **F7** until she is a Halfling.
+4. As Thorn, do the same and be a Knott.
+5. Take the mill rats northeast of the font together.
+
+*To judge:* does Tarn say plainly enough what you give up? Do a Halfling and a Knott get along together?
+
+[What each is born with](peoples.md), with spoilers · [Checks](playtesting.md#091--born-to-it-together)
+
+## Tests that run by themselves · 28 December
+
+**Creator direction.** "Go ahead and setup some automatic tests. The project is definitely large enough to benefit from that now."
+
+**On `main` since 28 December, at the creator's word.** Nothing in the game changes.
+
+- **GitHub runs 122 suites and 18 longer tests, most with a real server and two players,** for every change to `main` and to the branches changes are made on. A green or red mark stands beside each commit. [How to read it](playtesting.md#tests-that-run-by-themselves)
+- **Four tests that had been failing are mended.** One of them, for sliding along walls, had tested nothing since 0.42.
+- **Three are left out:** `expedition`, `relief` and `west` walk the land as it was before the map was redrawn. Moving them to today's land is the next thing worth doing here, because outside the hive nothing else checks that every den and everybody can be reached on foot.
 
 ## Everybody posed once a picture · 26 December
 
@@ -17,13 +49,10 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 - **People and creatures are posed once for every picture,** not sixty times a second. A computer that fell behind used to pose everybody up to eight times before it drew them once, and fell further behind by it. [How](technical-architecture.md#a-step-moves-a-picture-poses)
 - **On the slow test computer 100 people against 100 hounds went from 3 to 13 pictures a second,** and the step that moves everybody from 33 to 4 ms. What it draws is not in that. [Results](playtesting.md#everybody-posed-once-a-picture)
 - **When the computer keeps up it looks as it did,** joint for joint. When it doesn't, whoever walks is a little ahead or behind in their stride.
+- **On the creator's M1 Air 100 against 100 went from 8 to 11 frames a second to 27.** 20 against 20 stayed at 72 to 86, where it was smooth already. [Measured there](playtesting.md#everybody-posed-once-a-picture) on 27 December.
 - **It helps everywhere people or creatures come together,** on Windows and Linux as well.
 
-**Mac route, five minutes.**
-1. Quit Godot, pull `main`, open the project once, let the import finish and quit.
-2. Double-click **Battle Kettlewick.command**. Press Return twice, then type `m` and press Return. Touch nothing until the window closes, about two minutes later.
-3. *To send:* the lines that begin with "Battle". They were 11, 9, 9 and 8 frames a second before.
-4. Once more, with Return three times, to walk about in it. *To judge:* is it a fight you could play now? Does anybody move oddly?
+**Creator feedback, 28 December, on the Mac:** "100 vs 100 was playable and good enough for now". Big battles rest here, and work goes on elsewhere. The creator will come back to speed with questions, above all how to keep play and quality and leave out work nobody would miss. [What is known and what could be tried](review-0.84-scale.md#when-speed-comes-up-again) is ready for that.
 
 ## 0.90 · Warm and cold · 26 December
 
@@ -205,7 +234,7 @@ What it is, with pictures and the Mac playtest route, is on the [spoiler page](t
 - **It fades by being outgrown.** Beside a Human a Halfling fights at 71% untrained, 89% with 50 ranks, 96% with 300, and level at 1,000. *Bots.* [All seven](peoples.md), with spoilers.
 - **Travellers who exist are exactly as they were.** Whoever wants to can ask Tarn for one more crossing and choose again, with everything they have.
 - **The seven aboard say what they are good at,** in words, before anything is settled.
-- **Shared worlds don't have it yet.** It is built and tested for them too, behind one word in the data.
+- **Shared worlds have it since 0.91.** It was built and tested for them too, behind one word in the data.
 
 **Mac playtest route (20 minutes, solo).**
 1. Copy `clearing-v1.json` from `~/Library/Application Support/Godot/app_userdata/The Clearing` first, and put it back afterwards: this route changes your traveller. Then pull, let the import finish and press **F5**.

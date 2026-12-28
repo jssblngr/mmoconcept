@@ -3,7 +3,7 @@ Thrice Owed: host guide
 
 This guide is for running the shared world for a few invited friends. It assumes no server experience. Each step says what it does and how to undo it.
 
-Update players and host together to 0.90.0. The server uses protocol 81 and should report tile check `c380fff530a0`. Existing saves still work and are kept as archive 30 from then on, so **back up world-data first**: 0.85 and earlier cannot read a traveler saved by 0.86. Keep your world-data folder when updating.
+Update players and host together to 0.91.0. The server uses protocol 82 and should report tile check `c380fff530a0`. Existing saves still work and are kept as archive 30 from then on, so **back up world-data first**: 0.85 and earlier cannot read a traveler saved by 0.86. Keep your world-data folder when updating.
 
 The server is one program and one folder:
 
@@ -237,7 +237,7 @@ sudo -u clearing /opt/clearing/admin.sh status
 | `kick NAME` | Sign a traveler out. They can return. |
 | `say MESSAGE` | A notice to everyone online |
 | `weather` | The month, the sky, how cold it is and how much snow lies. It only tells; nothing changes the weather of a real world. |
-| `sail NAME` | Puts a traveler back aboard ship, in port, to choose again who they are. Signs them out first. They keep everything and are not paid twice. |
+| `sail NAME` | Puts a traveler back aboard ship, in port, to choose again who they are, and to be born to those people (0.91). Signs them out first. They keep everything and are not paid twice. |
 | `cloak NAME` | Gives a game master the hooded figure, or takes it off again. Only a look: it gives no powers. |
 | `practice [NAME]` | Sets down a practice amber by a traveler (the first online if you name nobody), so that whoever is near can try [the draw](decisions.md#0491--the-draw). It crumbles once it is drawn, so nobody gains anything. A new one replaces the last. |
 | `backup` | Save everyone and write a backup now |
@@ -328,6 +328,8 @@ When the server runs from source on your Mac, `legacy` lists these files with re
 Ready-made downloads of each published version, without any server address, are on the [GitHub releases page](https://github.com/jssblngr/mmoconcept/releases). Players then type your address at the gate. Players and server must run the same version. A mismatched player sees a message asking for the new download. Raise `config/version` in game/project.godot for every build you send out.
 
 To publish a version there: raise `config/version`, write its notes in `docs/releases/VERSION.md`, commit, then push a tag named `vVERSION` (for example `v0.36.2`). GitHub Actions builds every download with `tools/package.sh` and attaches them to a new release. Bundled-address downloads (step 4) still come from your own `sh tools/package.sh --connect …`.
+
+The 0.91.0 build uses protocol 82, so the server and every player must update together. Saves are archive 30 and the land is as in 0.89 and 0.90. Nothing needs setting up. **Back up world-data first all the same** (type `backup` or copy the folder), because travelers can change for good now: whoever comes ashore new is born to their people, and whoever is there already may ask Tarn, once, to sail again. Nobody changes who doesn't ask. `sail NAME` does the same without his warning, so tell them first that they will come ashore stronger in some things and weaker in others.
 
 The 0.90.0 build uses protocol 81, so the server and every player must update together. Saves and land are as in 0.89. Nothing needs setting up.
 

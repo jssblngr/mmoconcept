@@ -140,7 +140,7 @@ func run():
 		if lead:
 			await until(func():return kept().get("practice")==136 and coast.book.profession=="Fighter" and coast.book.worn.Mantle=="fern" and coast.book.hood and kept().get("lessons",{}).get("Renewal")==136 and coast.book.glints==6 and coast.hero.body=="elf_m" and Archery.LOAN in coast.book.visits and not coast.fight.archery.bow,"resume after restart")
 		else:
-			await until(func():return kept().get("practice")==99 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<100 and coast.fight.player.health<100 and coast.hero.body=="dwarf_f","resume healer after restart")
+			await until(func():return kept().get("practice")==99 and coast.book.profession=="Healer" and coast.book.worn.Shirt=="white" and coast.book.stone and coast.fight.player.spirit<coast.fight.player.spirit_max and coast.fight.player.health<coast.fight.player.vitality and coast.hero.body=="dwarf_f","resume healer after restart")
 		quit()
 		return
 	await until(func():return net.others.has(buddy),"meet")
@@ -215,7 +215,8 @@ func run():
 		await until(func():return coast.motion.point.distance_to(beside(coast.motion,"care"))<.3,"well")
 		coast.converse("care")
 		coast.respond("aid")
-		await until(func():return coast.fight.player.health>=100,"care")
+		# Whoever comes ashore is born to their people since 0.91, so full isn't 100 for all.
+		await until(func():return coast.fight.player.health>=coast.fight.player.vitality,"care")
 	else:
 		await until(func():return net.others.has(buddy) and net.others[buddy].clothing==["fern","","flax","slate","",true,false,""],"other mantle")
 		await until(func():return seen("distant"),"outside earshot")
@@ -465,11 +466,11 @@ func stage_hunt():
 	w.drops[85] = {"point":m.point,"items":["grain"],"until":w.tick+900}
 	await until(func():return a.book.glints==6,"paid for grain")
 	m.point = beside(m,"care")
-	a.fight.player.health = 93
+	a.fight.player.health = a.fight.player.vitality-7
 	w.people.Thorn.fight.motion.point = m.resume(WAIT)
 	await create_timer(.75).timeout
 	mark("distant")
-	await until(func():return seen("spoke") and a.fight.player.health==100,"out of range and healed")
+	await until(func():return seen("spoke") and a.fight.player.health==a.fight.player.vitality,"out of range and healed")
 	await settle()
 	var s = w.habitat.at_den("ReedSouth")
 	s.point = Places.BEAST
@@ -513,7 +514,7 @@ func stage_hunt():
 	b.fight.player.ally_cost = 1.2
 	await until(func():return seen("Marapair") and seen("Thornpair"),"support earned")
 	await settle()
-	if b.fight.player.balance<100 or b.fight.player.spirit>=100:
+	if b.fight.player.balance<100 or b.fight.player.spirit>=b.fight.player.spirit_max:
 		printerr("FAIL support must pay and never swing")
 		quit(1)
 		return
