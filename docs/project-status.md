@@ -31,7 +31,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Creator direction.** "Let's start making some of that happen. I'd love to play with a canoe to start, even on one of the existing lakes :)"
 
-**On `main` since 28 December, to be tried.** Built and tested on Linux, not tried on a Mac. It has no version of its own and came with 0.93. Online there is none of it.
+**On `main` since 28 December, at the creator's word:** "merge it to main so I can try it". Built and tested on Linux, not tried on a Mac. Version, protocol, saves and land as in 0.92.0. Online there is none of it.
 
 - **F9, "A canoe on Talon Bend".** A canoe lies half on the bank. **E** gets in, a click steers it as in walking, **E** by any shore gets out again, islets included. A torch you carry burns at the bow.
 - **It is slow to start and glides on after you let go.** It turns in an arc. The cursor on the boat holds the paddle still, to stop. Against a shore it backs off by itself.
