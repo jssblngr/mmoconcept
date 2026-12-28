@@ -1188,14 +1188,33 @@ On his way back to the pier it's the same, the other way round.
 - **What I'd keep for much later:** the Earth's door is a different door down there. Whoever knocks near the core is answered, and it isn't him.
 - **Nobody in the game says Harmony, Kindle, Flourish or Fortify aloud** unless they teach it. Mab, of a Fighter who has just done it: "Been next door, have you? You look it. Sit."
 
-**Who teaches it.** Always somebody from the lender's side of the street, once, at about forty ranks.
+**Who can have it.** *The creator, 28 December: "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you".* Below that neither teacher says a word about it. It's also the number at which Chum's Toll lets you over for nothing, so the same evening two doors open. Players are never told the number, here as there.
+
+**The quest: give something back first.** *Proposed.* Nobody lends to a stranger. Everybody owes, but hardly anybody has ever brought anything back. So before you borrow, you return something that isn't even yours.
+
+- **A Fighter brings the Sun's fire where she can't go.** Ena: "You've got big. You've been living off the Earth since you could stand. She lends too, next door. But she likes to be brought something first. Take her somewhere she's never been. And not with a flame off my stove. It has to be hers."
+  1. *Find out where hers comes down.* Any healer knows, since that's where their ember was lit. At the lighthouse, while the Sun is on the glass, a torch catches.
+  2. *Carry it, alive,* along the whole supply road and into the deep Blackspruce. That's a good quarter of an hour at a run, and a torch burns for a little over half. The next one may be lit from the last. If the flame dies, it isn't hers any more, and you begin again.
+  3. *Light the dead fire* in the ring of the [kneeling company](#the-deep-blackspruce). There's room for one more. Whoever kneels there until the fire has caught has done it. And warmth calls *them.*
+  4. Ena, when you come back: "You smell of smoke. No, don't tell me. Sit."
+- **A healer brings the Moon a dream that never came home.** Seren: "Everything it lends is back by morning. Nearly everything. There are some out there that got lost, and nobody goes to look. Bring one."
+  1. *At night, at that same fire,* if somebody has lit it that day, one of the lost lights stops drifting east and waits at the edge.
+  2. *It follows whoever is dark and cold.* A torch or an ember in your hand and it's gone. **So a healer has to walk out of the deep forest without healing anybody,** and the others have to bring them through.
+  3. *All the way,* past the one who turned round, through the fort, over the toll and through Pebblewick, to the water of the lagoon, before morning. Whoever is about sees a healer walk by with a small light behind them, and nobody has an explanation.
+  4. *It goes into the water and out.* Seren: "That's one." Nothing else.
+- **In with a flame, out without one.** Both fit into one evening, and a healer needs a fire that somebody has carried there. Whoever has done it already can do it again for a friend.
+- **Nobody says whose light it was.** Those are the knights', and whoever has seen [what's out there](#the-deep-blackspruce) can work it out.
+- **A Traveller** may do both, in any order.
+- *It needs* the deep Blackspruce on `main` first. *To find out in play:* whether a light that follows is a joy or a nuisance over five kilometres. If it's a nuisance, it goes into the river at Chum's Toll instead, about halfway.
+
+**Who teaches it.** Always somebody from the lender's side of the street, once.
 
 | | **Ena,** to a Fighter, about the Sun | **Seren,** to a healer, about the Moon |
 | --- | --- | --- |
 | *You ask* | "Is that all I've got in me?" | "I've only two hands." |
 | *They say* | "In you? Yes. So ask next door. She has every window open. Breathe in, for once. All of it. That's hers, and she'll want it back before you've sat down." | "The tide has none, and look what it carries. Put yours on somebody, and then take it away. Something stays. You'll know whose it is by the cold." |
 | *Learned* | "There. That isn't you, that's her. Don't be proud of it, and don't be long." | "There. It came in. It'll go out again, and it takes something with it. It always does." |
-| *Too soon* | "Not yet. You haven't anything she could take back." | "You'd go out with it. Come back when there's more of you." |
+| *From 500 ranks on, before the quest* | "Not empty handed." | "Not yet. It's waiting for something." |
 | *To the wrong caller* | A healer: "You live there already. Nobody borrows at home." | A Fighter: "It won't come to you. You smell of noon." |
 | *To a Traveller* | "You'll get what you can carry. It isn't much, with a hand in every pocket." | "A little, then. It's never sure about you either." |
 
