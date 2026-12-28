@@ -61,20 +61,19 @@ No blood, no bones, no wounds. The armour is empty. The only faces are asleep un
 
 **Added, all small:** four beds laid the same way, a tent, four suits side by side on a log as if waiting for something, a stool set before a sleeping face, a suit on a sledge, a second supper table far in the white belt, a ring of stones that are only stones, and eleven pairs of boots in a neat row before the curtain in Don't. About forty single suits lie, sit or kneel by the way.
 
+## What the fort says
+
+Ask Rook what's beyond the trees, Brin who comes in by the gate, and Oswin who's on his list. Lorne, in the drill yard, says something by himself after dark. None of them explains it.
+
 ## Who lives there
 
 - **The animals of the Blackspruce** come in about as far as the birds: deer, grouse, a lynx, bristlebacks and wolves. Beyond 560 m there are none.
-- **The Grafted** have 36 more lots of nine stones in small clearings with bare pines, further apart near the birds and closer together deep in. **Their strength is as the creator kept it:** three to five of nine aren't stones.
+- **The Grafted** have 36 more lots of nine stones in small clearings with bare pines, further apart near the birds and closer together deep in. Each of them is as strong as the creator kept it.
 - **The lost lights** go slowly east by night for 44 m, go out, and another comes after. In Don't they go to the curtain.
 - **Nothing new.** The Hollow and the Veils come later.
 
-**For the creator to choose: how many come at once, deeper in.** Nothing is changed yet.
-
-| | Lots of | Not stones | What it means |
-| --- | --- | --- | --- |
-| As by the fort *(in the game now)* | 9 | 3 to 5 | Two people back to back can watch them |
-| **Larger from about 900 m** *(recommended)* | 13 | 5 to 7 | It takes three, or a torch each |
-| Larger everywhere in the new forest | 13 | 5 to 7 | The first walk past the birds is already for a company |
+- **How many come at once.** *The creator's word, 28 December, to "Should the packs be larger, 5 to 7, from about 900 metres in?": "yes".* From 900 m in a lot has thirteen stones, and five to seven of them aren't. Nearer it is as by the fort.
+- **What that means in a fight.** *Bots, three nights each, three people back to back with one torch.* Against the larger packs all three were still up after two and a half minutes, as against the smaller. They had lost 36 to 46 Health instead of 25 to 37.
 
 ## How it is made
 
@@ -93,7 +92,6 @@ No blood, no bones, no wounds. The armour is empty. The only faces are asleep un
 - **Moss on the north side of the trunks** is left out: the camera only ever sees the south side.
 - **The way to the monastery isn't there.** It would go on behind one of the curtains, on land that isn't built. Which of the three passes it is, nobody has decided. *Proposed:* Don't, where the lights go.
 - **The outer ridges** are bare slopes with few trees. Nobody stands there, but one sees them from the passes.
-- **Nobody at the fort speaks of the gate,** or of the three ways through the ridge.
 
 ## What it costs
 

@@ -35,6 +35,7 @@ GATE = (5520, 4175, 190)     # the fort, and how far round it
 WIDE = {"pine_tall_a":.27, "pine_tall_b":.27}     # half a trunk at breast height, for one of size 1
 LOOKOUT = (5675, 4004, 60)   # where the view opens to the horizon, and nobody looks at the ground
 COUNT = 9
+LARGE, LARGER = 13, 900      # stones in a lot deep in the forest, and from how many metres in: 5 to 7 of them wake (shun.gd)
 ROWS = Path(__file__).with_name("stones.json")     # [name, x, n, how many stones]
 
 
@@ -173,7 +174,7 @@ if __name__ == "__main__":
         for x, y in sorted(deep.glades()):
             key = int(x//TILE), int(y//TILE)
             letters[key] = letters.get(key, -1)+1
-            kept.append([f"DeepStones{key[0]}_{key[1]}{chr(97+letters[key])}", x, y, COUNT])
+            kept.append([f"DeepStones{key[0]}_{key[1]}{chr(97+letters[key])}", x, y, LARGE if deep.depth(x, y) >= LARGER else COUNT])
         ROWS.write_text("[\n"+",\n".join(json.dumps(r) for r in kept)+"\n]\n")
         print(len(kept), "lots of stones")
     if what == ["patch"]:

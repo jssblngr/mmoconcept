@@ -2312,8 +2312,8 @@
 	"dens": [
 		{"name":"DeepLights43","creature":"wisp","count":3,"at":[6726.5,3347.5],"variant":"lost_wisp"},
 		{"name":"DeepLights47","creature":"wisp","count":3,"at":[6860.5,3301.5],"variant":"lost_wisp"},
-		{"name":"DeepStones35_17a","creature":"grafted","count":9,"at":[6754.5,3408.5]},
-		{"name":"DeepStones35_17b","creature":"grafted","count":9,"at":[6853.5,3336.5]}
+		{"name":"DeepStones35_17a","creature":"grafted","count":13,"at":[6754.5,3408.5]},
+		{"name":"DeepStones35_17b","creature":"grafted","count":13,"at":[6853.5,3336.5]}
 	],
 	"residents": [],
 	"regions": [

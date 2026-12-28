@@ -2139,8 +2139,8 @@
 		{"name":"DeepLights23","creature":"wisp","count":3,"at":[6840.5,4603.5],"variant":"lost_wisp"},
 		{"name":"DeepLights33","creature":"wisp","count":3,"at":[6755.5,4521.5],"variant":"lost_wisp"},
 		{"name":"DeepLights53","creature":"wisp","count":3,"at":[6889.5,4436.5],"variant":"lost_wisp"},
-		{"name":"DeepStones35_23a","creature":"grafted","count":9,"at":[6727.5,4551.5]},
-		{"name":"DeepStones35_23b","creature":"grafted","count":9,"at":[6862.5,4587.5]}
+		{"name":"DeepStones35_23a","creature":"grafted","count":13,"at":[6727.5,4551.5]},
+		{"name":"DeepStones35_23b","creature":"grafted","count":13,"at":[6862.5,4587.5]}
 	],
 	"residents": [],
 	"regions": [

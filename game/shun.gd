@@ -261,7 +261,8 @@ static func draw_lots(e,s):
 	var dice := RandomNumberGenerator.new()
 	dice.seed = ("%d:%d:%d:stones" % [e.roster.secret,first.id,sight.mornings]).hash()
 	var n: int = s.mates.size()
-	var real := mini(dice.randi_range(3,5),n if n<4 else n/2)
+	# A larger lot has a larger pack in it: deep in the forest (tools/penobay/deep.py).
+	var real := dice.randi_range(5,7) if n>=LARGE else mini(dice.randi_range(3,5),n if n<4 else n/2)
 	var left := Array(s.mates)
 	for i in n:
 		var at := dice.randi()%left.size()
@@ -296,6 +297,7 @@ static func room(e,s) -> Vector2:
 
 # Where the i-th of a den lies: anyhow, never in a ring.
 const APART := 1.3
+const LARGE := 12            # stones in a lot, from which more of them wake
 static func scattered(name_: String,i: int) -> Vector2:
 	var a := fposmod(sin((name_+str(i)).hash()%9973*.37)*43758.5453,1.0)
 	var p := Vector2.from_angle(i*2.39996+a*1.5)*(2.2+2.1*sqrt(i*1.6)+a*1.8)

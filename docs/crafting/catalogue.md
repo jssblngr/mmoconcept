@@ -226,8 +226,8 @@ One creature each. [Who they are](named.md)
 | **Caltrops** | Blacksmithing, new | 2 nails and rivets | 3 | 0.9 | 3 | Scattered. Slows what crosses them, once |
 | **Snare** | Leatherworking, new | 2 willow withies, ½ rawhide, ½ sinew thread or thread and cord | 3 | 1.0 | 5 | Set on a run. Holds one small thing, or slows a large one |
 | **Cairn stones** | Stonecraft, hand | 1 dressed stone, 1 moonmilk | 3 | 1.8 | 1 | For the Geomancer. What they do is the class session’s |
-| **Tin of bait** | Cooking, new | 1 raw fat, 1 sun barley | 4 | 0.6 | 1 | New. Something bites sooner, most of all what lives on the bottom |
-| **Lure** | Blacksmithing, hand | 1 brass fittings, 1 barred feather | 3 | 1.2 | 3 | New. For what hunts: mackerel, pollock, trout. Lasts until one gets away with it |
+| **Tin of bait** · built | Cooking, new | 1 raw fat, 1 sun barley | 4 | 0.6 | 1 | Twenty hooks’ worth. Brings what lives on the bottom: flounder, eels. Tarn sells it until cooks do |
+| **Lure** · built | Blacksmithing, hand | 1 brass fittings, 1 barred feather | 3 | 1.2 | 3 | Brings what hunts: trout, pollock. Lasts until one gets away with it. Tarn sells it until smiths do |
 | **Pattern page** | Alchemy, master | 1 ink, 1 strider quill, 1 linen | 2 | 4.5 | 6 | A recipe you worked out, written down to give or sell |
 
 ## Care for gear

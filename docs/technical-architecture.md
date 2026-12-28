@@ -992,3 +992,20 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - **How far in somebody is** comes from their place alone ([deep.gd](../game/deep.gd)), and the ground works out the same ([deep.gdshaderinc](../game/art/deep.gdshaderinc)). Light, sounds and undergrowth go by it, no rule does. In [daylight.gd](../game/daylight.gd) it comes after the weather and before rock overhead. In [lamps.gd](../game/lamps.gd) it counts as dark, so that flames show by day.
 - **`drifts`** is a new setting of the habit `lure` ([wild.gd](../game/wild.gd)): so many metres along, out, and again.
 - **Lots of stones** are kept in `tools/penobay/stones.json`, and a full build places them.
+
+## A canoe to try
+
+**Since 28 December, solo play only.** One canoe on Talon Bend, from F9's list, to find out whether gliding about on a lake is any fun. A stop in [landmarks.json](../game/data/landmarks.json) may end in `"canoe"`, and only then does `coast.gd bring_canoe` load the folder. Before that nothing of it is in memory, and whoever jumps away, sets sail or starts over has it thrown away.
+
+| File | What it does |
+| --- | --- |
+| [glide.gd](../game/canoe/glide.gd) | How it moves: only sums and the map. The six numbers of its feel come first |
+| [paddler.gd](../game/canoe/paddler.gd) | Sitting and paddling, laid over the painted clips for every body |
+| [trip.gd](../game/canoe/trip.gd) | The boat, getting in and out, the wake, drips, sounds and the torch at the bow |
+| [opening.gdshader](../game/canoe/opening.gdshader) | Keeps the lake from showing inside the boat |
+
+**The movement could run on a server.** `glide.step(motion, want, active, dt)` needs no drawing, takes nothing from chance, and gives the same way twice. It takes about 0.06 ms on the slow test computer. What a server would still need is somewhere to keep the canoe, a message for it and prediction on the client.
+
+**What stops it.** Five points along the hull are pushed off the shore's edges and whatever stands there, which also turns it. `bears` has the last word: still water, painted as water, on the land there is, without ice. Where the chart says the water begins to run, whichever way, whoever steers there is led aside and back.
+
+**While somebody sits in it** `coast.gd` gives the fight a traveller who stands still, and then puts them where the canoe is. The lake's way of fetching people ashore (`thaw`) is not asked. A save says the nearest mainland shore instead (`at_the_shore`). Whoever falls lies on that shore. Whoever steps out onto an islet is saved as if they had come over ice, so a new start fetches them from there.

@@ -12,6 +12,7 @@
 			"tuning": {
 				"near": 3.0,
 				"far": 13.0,
+				"calls": 6,
 				"soaks": 4.0,
 				"stays": 2.2,
 				"lull": [0.35, 0.7],
@@ -19,6 +20,26 @@
 				"lair": 8.5,
 				"mouthful": 3.2,
 				"refill": [60, 140],
+				"hooks": {
+					"bread": {"title": "bread"},
+					"bait": {
+						"title": "bait",
+						"gone": "eaten",
+						"last": "That was the last of your bait. Back to bread.",
+						"others": 0.35,
+						"draws": {"flounder": 2.5, "eel": 2.5}
+					},
+					"lure": {
+						"title": "a lure",
+						"gone": "lost",
+						"last": "Your lure went with it. Back to bread.",
+						"another": "Your lure went with it. You tie on another.",
+						"others": 0.35,
+						"draws": {"trout": 2.5, "pollock": 3, "mackerel": 1},
+						"asks": "trout",
+						"refused": "Not yet. You’d only be handing brass to the pollock. Come back when a trout doesn’t frighten you."
+					}
+				},
 				"skill": {
 					"slope": 25,
 					"step": 0.012,
@@ -85,7 +106,7 @@
 						"title": "pollock",
 						"item": "pollock",
 						"pounds": [3.5, 9.0],
-						"next": "Very good. That leaves pollock, under these boards at high water. They’re heavy, and they know it. You’ll get there.",
+						"next": "Very good. That leaves pollock, under these boards at high water. They’re heavy, and they know it. A lure brings them. You’ll get there.",
 						"ready": "You feel ready for a pollock.",
 						"level": 45,
 						"pulls": 7,
@@ -119,7 +140,7 @@
 						"title": "eel",
 						"item": "eel",
 						"pounds": [1.5, 4.5],
-						"next": "Good. You and the trout are on speaking terms. Eels next, up the river, after dark. They don’t pull. They argue.",
+						"next": "Good. The trout speak of you, so I’d trust you with a lure. Eels next, up the river, after dark. Take bait. They don’t pull. They argue.",
 						"ready": "You feel ready for an eel.",
 						"level": 30,
 						"pulls": 6,

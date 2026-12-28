@@ -17,6 +17,7 @@ static var STOCK: Dictionary = GOODS.stock
 static var PRICES: Dictionary = GOODS.prices
 # How many of a good that price is for, where it is not for one (0.84.1).
 static var LOTS: Dictionary = GOODS.lots
+static var PARCELS: Dictionary = GOODS.parcels   # and what a shop hands over so many of at once
 static var FIRST_PAY: int = GOODS.first_pay
 # What travellers carry things in, and how many of one good share a space.
 static var BAGS: Dictionary = GOODS.bags
@@ -433,12 +434,16 @@ func spend(id: String,count: int):
 func spaces() -> int:
 	return BAGS[pack].spaces
 
-# Garments take a space each. Goods share one, STACK at a time. Things for the
+# How many of something share a space: STACK, but for what comes in a tin.
+static func stack(id: String) -> int:
+	return ITEMS[id].get("stack",STACK)
+
+# Garments take a space each. Goods share one, so many at a time. Things for the
 # hand hang at the belt and take none, so a torch can always be put away.
 static func spaces_for(id: String,count: int) -> int:
 	match ITEMS[id].slot:
 		"Hand": return 0
-		"": return ceili(float(count)/STACK)
+		"": return ceili(float(count)/stack(id))
 	return count
 
 # How many spaces a lot of things fill, in a bag or in the sea chest.
@@ -456,13 +461,20 @@ static func fits(things: Dictionary,id: String,room: int) -> int:
 	var free := maxi(0,room-filled(things))
 	match ITEMS[id].slot:
 		"Hand": return 1
-		"": return posmod(-things.get(id,0),STACK)+free*STACK
+		"": return posmod(-things.get(id,0),stack(id))+free*stack(id)
 	return free
 
 func room_for(id: String) -> bool:
 	var held: int = bag.get(id,0)
 	var more := spaces_for(id,held+1)-spaces_for(id,held)
 	return more==0 or used()+more<=spaces()
+
+# Room for as many as a shop sells at a time.
+func room_to_buy(id: String) -> bool:
+	return room_for(id) if parcel(id)==1 else fits(bag,id,spaces())>=parcel(id)
+
+static func parcel(id: String) -> int:
+	return PARCELS.get(id,1)
 
 func larger_bag() -> bool:
 	return BAGS.values().any(func(b): return b.spaces>spaces())
@@ -744,10 +756,11 @@ func trade(who: String,id: String,count:=1,dearer:=0) -> bool:
 	var price: int = STOCK.get(who,{}).get(id,-1)
 	if price>=0:
 		price += dearer
-	if price<0 or glints<price or bag.has(id) and ITEMS[id].slot or worn.values().has(id) or not room_for(id):
+	if price<0 or glints<price or bag.has(id) and ITEMS[id].slot or worn.values().has(id) or not room_to_buy(id):
 		return false
 	glints -= price
-	add(id)
+	for i in parcel(id):
+		add(id)
 	return true
 
 func wages() -> bool:

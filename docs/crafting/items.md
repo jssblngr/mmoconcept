@@ -138,7 +138,7 @@ So a campfire finally has a purpose far from a spring, and the last quarter stil
 | **To throw** | Smoke to get away, oil to slip on, a rattle to make them look elsewhere | From the pouch |
 | **To set** | Snares, caltrops, cairn stones | Before a fight, not in it |
 | **To look after things** | Whetstone, wax, dubbin, rivets, thread, a spare string | Gear never breaks. It gets [a little worse](goods.md) |
-| **To fish with** | A tin of bait for what lives on the bottom, a lure for what hunts. A made rod forgives one more missed pull | *Creator, 25 December:* rods, lures or bait could matter. A session of its own |
+| **To fish with** | Bait for what lives on the bottom, a lure for what hunts. A made rod forgives one more missed pull | *Creator, 25 December:* rods, lures or bait could matter. [Built](fishing.md#bait-and-lures), and Tarn sells them until makers do |
 | **To write on** | Pattern pages | How a recipe is given or sold |
 
 ### What an hour out costs

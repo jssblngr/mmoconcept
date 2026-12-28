@@ -95,6 +95,7 @@ var wood_show    # grafted_show.gd, solo development only: null unless Shift+W h
 var daze         # daze/daze.gd, solo development only: null unless D has begun it
 var dazing       # daze/ready.gd, which makes that ready: null until D is first pressed
 var blows        # blows.gd, what a blow that lands looks like
+var canoe        # canoe/trip.gd, solo development only: null until F9 brings one
 
 var net
 # Workshop tiles near the traveller (clients and solo; never the server).
@@ -446,6 +447,8 @@ func told(share: float):
 func sail(trip: Dictionary):
 	if voyage or serving:
 		return
+	if canoe:
+		canoe.put_away()
 	talk.hide()
 	stop()
 	system.hide()
@@ -581,7 +584,7 @@ func take_torch(hand: String):
 # Q takes up the practice bow, once Linnet has lent one (services.gd), or puts
 # it away. The server decides online, as it does for a torch.
 func toggle_bow():
-	if fight.player.health<=0 or stage.at_it:
+	if fight.player.health<=0 or stage.at_it or aboard():
 		return
 	var out: bool = not fight.archery.bow
 	if net:
@@ -651,7 +654,7 @@ func steer(on: bool):
 # The right button or Space, held: stop dead and turn away from the cursor.
 # Steering stays on, so whoever was running runs on when it is let go.
 func take_aim():
-	if (net and not net.online) or fight.player.health<=0 or stage.at_it or talk.visible or system.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
+	if aboard() or (net and not net.online) or fight.player.health<=0 or stage.at_it or talk.visible or system.visible or (landmarks and landmarks.visible) or (forecast and forecast.visible):
 		return
 	tending = false
 	fight.care.release()
@@ -683,6 +686,8 @@ func stop():
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 func under_way() -> bool:
+	if aboard():
+		return following
 	return following or fight.care.self_active or motion.velocity.length()>.3 or (fight.archery!=null and fight.archery.aiming)
 
 func _notification(what):
@@ -799,7 +804,12 @@ func _unhandled_input(event):
 				if not net and not event.is_command_or_control_pressed():
 					friend_here().fell()
 			KEY_Q:
-				if not event.is_command_or_control_pressed():
+				if event.is_command_or_control_pressed():
+					pass
+				elif stage.at_it and fight.player.health>0:
+					# At a work the hands are full, and it changes what is in them.
+					work("swap")
+				else:
 					toggle_bow()
 			KEY_V: turn_view()
 			KEY_F:
@@ -1046,11 +1056,26 @@ func open_forecast():
 		stop()
 	forecast.toggle()
 
-func go_see(title: String,at: Vector2):
+func go_see(title: String,at: Vector2,what:=""):
 	if net or fight.player.health<=0:
 		return
 	arrive(at)
 	fight.log_event("Landmark · "+title)
+	if what=="canoe":
+		bring_canoe()
+
+# Development, solo only: a canoe on the shore, to try out (canoe/trip.gd). Loaded here,
+# so that there is nothing of it anywhere before it is asked for.
+func bring_canoe():
+	canoe = load("res://canoe/trip.gd").new()
+	add_child(canoe)
+	canoe.begin(self)
+	canoe.put_out()
+	arrive_at(canoe.BESIDE)
+
+# Whether they sit in it, with both hands on the paddle.
+func aboard() -> bool:
+	return canoe!=null and canoe.afloat
 
 # Solo development jump to a region marker, for testing the world. Shift+F9
 # goes to the next named region in turn; `-- --at=id`
@@ -1082,6 +1107,11 @@ func jump(region: String):
 	fight.log_event("Development jump · %s · %s (Shift+F9 next)" % [Content.names().regions.get(mark.region,mark.region),mark.name])
 
 func arrive(at: Vector2):
+	if canoe:
+		canoe.put_away()
+	arrive_at(at)
+
+func arrive_at(at: Vector2):
 	talk.hide()
 	stop()
 	motion.ensure_at(at)
@@ -1195,6 +1225,8 @@ func _physics_process(dt: float):
 	var offset := pointer()-size*.5
 	if drift and drift.own and fight.player.health>0:
 		drift.end()
+	if aboard() and fight.player.health<=0:
+		canoe.spill()
 	var before: Vector2 = motion.point
 	var heading := screen_heading(offset,size.y)
 	if stage and not following:
@@ -1220,18 +1252,25 @@ func _physics_process(dt: float):
 			for s in fight.roster.list:
 				if Named.CREATURES.has(s.definition.id):
 					s.health = mini(s.health,1)
-		fight.step(heading,following,dt)
+		if aboard():
+			# The world goes on round them. Their own way is the canoe's.
+			motion.velocity = Vector2.ZERO
+			fight.step(Vector2.ZERO,false,dt)
+			canoe.step(heading,following,dt)
+			heading = Vector2.ZERO
+		else:
+			fight.step(heading,following,dt)
 		if helper_hurt and helper_level==motion.storey:
 			motion.block(before,[helper_at])
 		motion.carry(making.tow("")*dt)
 		make(heading)
 		if motion.map.gates and motion.point!=before and book.Toll.watch(book):
 			persist()
-		if motion.point!=before:
+		if motion.point!=before and not aboard():
 			book.walks.tread(motion.point)
 		var damaged: bool = hp>fight.player.health
 		if fight.care.self_active or patients():
-			tend(heading,following,dt)
+			tend(heading,following and not aboard(),dt)
 		if helper_hurt:
 			helper_hurt.care.advance(helper_state,dt)
 		recover(dt)
@@ -1278,7 +1317,7 @@ func _physics_process(dt: float):
 	shine(dt)
 	steep(dt)
 	live(dt)
-	if fight.player.health>0 and not weather.bare:
+	if fight.player.health>0 and not weather.bare and not aboard():
 		weather.trails.walk("",motion.point,motion)
 	weather.trails.settle(weather,steps)
 	if steps%World.WEATHER_TICKS==0:
@@ -1309,7 +1348,7 @@ func weathered():
 		fight.log_event(weather.DOUSED)
 		persist()
 	var from: Vector2 = motion.point
-	var line := Services.ice(book,fight.engaged!=null)
+	var line := "" if canoe and canoe.minds() else Services.ice(book,fight.engaged!=null)
 	if line:
 		fight.log_event(line)
 	if motion.point!=from:
@@ -1336,7 +1375,7 @@ func make(heading: Vector2):
 		if told:
 			stage.receive(Protocol.decode_work(told,stage.spots))
 
-# E or Esc at a work: begin, press or leave.
+# E, Q or Esc at a work: begin, press, swap or leave.
 func work(key: String):
 	if key=="press":
 		stage.pressed()
@@ -1504,7 +1543,7 @@ func lend_light():
 # moves them there; F10 beside them sends them away. They press whatever
 # they stand on and count as company. Never online.
 func place_helper():
-	if net or fight.player.health<=0:
+	if net or fight.player.health<=0 or aboard():
 		return
 	if helper_at.is_finite() and helper_level==motion.storey and motion.point.distance_to(helper_at)<1.6:
 		helper_at = Vector2.INF
@@ -1544,7 +1583,7 @@ func look_at_them():
 # be trusted, and clears them again. Shift+D changes what kind (daze/daze.gd). Loaded
 # here, so that there is nothing of it anywhere before the key.
 func be_dazed(other: bool):
-	if net or voyage or fight.player.health<=0:
+	if net or voyage or fight.player.health<=0 or aboard():
 		return
 	if not dazing:
 		dazing = load("res://daze/ready.gd").new()
@@ -1555,7 +1594,7 @@ func be_dazed(other: bool):
 # Development, solo only: Shift+F10 puts them badly hurt before a Healer who has
 # no Spirit left, to try by oneself what otherwise takes two (0.68, care.gd).
 func hurt_helper():
-	if net or not fight.care.equipped(book):
+	if net or aboard() or not fight.care.equipped(book):
 		return
 	if not helper_hurt:
 		helper_hurt = Encounter.new(preload("res://motion.gd").new(),false)
@@ -1733,7 +1772,9 @@ func present(travel: Vector2, dt: float):
 	hero.bow_drawn = fight.archery.shown()
 	hero.bow_loaded = fight.archery.arrows>0
 	hero.from_water = tending
-	hero.pose(Vector2.ZERO if drift and drift.out() else travel,dt,fight.player)
+	if canoe:
+		canoe.advance(dt)
+	hero.pose(Vector2.ZERO if drift and drift.out() or aboard() else travel,dt,fight.player)
 	hero.show_arc(streak,fight.player)
 	if furrow_view:
 		furrow_view.advance()
@@ -1774,11 +1815,15 @@ func sync_view():
 	if sea and motion.storey==0:
 		# Up with the water where a known way crosses it (sea.gd).
 		spot.y += sea.footing(point,ground)-pool_view.depth(point)
-		sea.wade(hero,point,ground)
+		if not aboard():
+			sea.wade(hero,point,ground)
 	var jumped := hero.position.distance_squared_to(spot)>2.25
 	if drift:
 		spot.y -= drift.sunk()
 	hero.position = spot
+	if canoe:
+		canoe.hold()
+		jumped = jumped and not canoe.carries()
 	if jumped:
 		# Arriving, respawning or travelling: appear there rather than slide.
 		hero.reset_physics_interpolation()
@@ -1987,6 +2032,8 @@ func refresh():
 	hero.outfit_from(book)
 	hero.show_torch(book.holding(book.TORCH))
 	hero.show_bow(fight.archery.bow)
+	if canoe:
+		canoe.dress()
 	panel.refresh(book)
 	dock.queue_redraw()
 	# Room again: what was left behind may be worth another try.
@@ -2006,7 +2053,8 @@ func tend(heading: Vector2,active: bool,dt: float):
 func persist():
 	save_clock = 0
 	dirty = false
-	if not (drift.at_the_body(book.save) if drift else book.save()):
+	var save: Callable = canoe.at_the_shore.bind(book.save) if canoe else book.save
+	if not (drift.at_the_body(save) if drift else save.call()):
 		dirty = true
 		fight.log_event("Could not save your journey.")
 
@@ -2057,6 +2105,8 @@ func open_bag(training:=false):
 
 func reset(wipe: bool):
 	disembark()
+	if canoe:
+		canoe.put_away()
 	drift.end()
 	drift.down = 0.0
 	talk.hide()
@@ -2370,6 +2420,8 @@ func interact():
 		drift.ground()
 	elif talk.visible:
 		talk.hide()
+	elif canoe and canoe.press():
+		pass
 	elif panel.by_chest:
 		open_chest()
 	elif bundles.any(waiting) or (bundles.any(nearby) and not nearby_resident() and not stage.offered() and not chest_here()):
@@ -2436,6 +2488,8 @@ func update_actions(dt: float):
 		prompt = drift.prompt()
 	elif stage.at_it:
 		prompt = "E    "+stage.words if stage.words else "Esc    Stop"
+	elif canoe and (aboard() or canoe.prompt()):
+		prompt = canoe.prompt()
 	elif panel.by_chest:
 		prompt = "E    Close your sea chest"
 	elif bundles.any(waiting):

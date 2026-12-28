@@ -4,6 +4,13 @@ What changed for players in each version, newest first. The [project status](pro
 
 Versions come quickly while the game is taking shape. They are played from `main` and are not packaged as downloads. The last packaged release is [0.36.3](https://github.com/jssblngr/mmoconcept/releases), from before the present world was built. Host and players need the same version.
 
+## 0.92 · Something better than bread · 28 December 2026
+
+- **Tarn sells bait,** twenty for a glint. It brings what lives on the bottom.
+- **And lures,** once they think you are ready. A lure brings what hunts, and lasts until something gets away with it.
+- **Q at the water** changes what is on your hook. Bread is still free and still works.
+- **Host and players update together.** Copy your saves first: older versions can’t open a traveler who carries bait or a lure.
+
 ## 0.91 · Born to it, together · 28 December 2026
 
 - **In shared worlds your people matter now too.** Whoever comes ashore new is born to them. Ask the seven at breakfast what theirs are good at.

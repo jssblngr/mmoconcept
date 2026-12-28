@@ -172,8 +172,8 @@
 	"caltrops": {"title": "Caltrops", "kind": "tricks", "by": "Blacksmithing", "depth": "new", "in": {"nails": 2}, "makes": 3, "min": 1, "does": "Scattered. Slows what crosses them, once"},
 	"snare": {"title": "Snare", "kind": "tricks", "by": "Leatherworking", "depth": "new", "in": {"withies": 2, "rawhide": 0.5, "sinewthread|thread": 0.5}, "makes": 3, "min": 1, "does": "Set on a run. Holds one small thing, or slows a large one"},
 	"cairn": {"title": "Cairn stones", "kind": "tricks", "by": "Stonecraft", "depth": "hand", "in": {"dressed": 1, "moonmilk": 1}, "makes": 3, "min": 2, "does": "For the Geomancer. What they do is the class session’s"},
-	"bait": {"title": "Tin of bait", "kind": "tricks", "by": "Cooking", "depth": "new", "in": {"fat": 1, "grain": 1}, "makes": 4, "min": 0.5, "does": "New. Something bites sooner, most of all what lives on the bottom"},
-	"lure": {"title": "Lure", "kind": "tricks", "by": "Blacksmithing", "depth": "hand", "in": {"brass": 1, "feather": 1}, "makes": 3, "min": 1, "does": "New. For what hunts: mackerel, pollock, trout. Lasts until one gets away with it"},
+	"bait": {"title": "Tin of bait", "kind": "tricks", "by": "Cooking", "depth": "new", "live": true, "in": {"fat": 1, "grain": 1}, "makes": 4, "min": 0.5, "does": "Twenty hooks’ worth. Brings what lives on the bottom: flounder, eels. Tarn sells it until cooks do"},
+	"lure": {"title": "Lure", "kind": "tricks", "by": "Blacksmithing", "depth": "hand", "live": true, "in": {"brass": 1, "feather": 1}, "makes": 3, "min": 1, "does": "Brings what hunts: trout, pollock. Lasts until one gets away with it. Tarn sells it until smiths do"},
 	"page": {"title": "Pattern page", "kind": "tricks", "by": "Alchemy", "depth": "master", "in": {"ink": 1, "quill": 1, "linen": 1}, "makes": 2, "min": 4, "does": "A recipe you worked out, written down to give or sell"},
 
 	"whetstone": {"title": "Whetstone", "kind": "care", "by": "Stonecraft", "depth": "new", "in": {"slate": 1}, "makes": 2, "min": 1, "does": "Every blade, about three times"},
