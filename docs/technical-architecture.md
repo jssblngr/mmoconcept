@@ -983,3 +983,20 @@ Whatever eases toward something in `take_shape` has to allow for any number of s
 - Write every file of the world through `Vault.write_json` or an `Archive`. Anything else is missing from the promise above, and a backup may catch it half done.
 - A new file that belongs in backups goes into `KEPT_FILES`, which is also the list of what a restore accepts.
 - If the names in `S_ROSTER` should say more one day, say it in `S_CAME` as well.
+
+## A canoe to try
+
+**Since 28 December, solo play only.** One canoe on Talon Bend, from F9's list, to find out whether gliding about on a lake is any fun. A stop in [landmarks.json](../game/data/landmarks.json) may end in `"canoe"`, and only then does `coast.gd bring_canoe` load the folder. Before that nothing of it is in memory, and whoever jumps away, sets sail or starts over has it thrown away.
+
+| File | What it does |
+| --- | --- |
+| [glide.gd](../game/canoe/glide.gd) | How it moves: only sums and the map. The six numbers of its feel come first |
+| [paddler.gd](../game/canoe/paddler.gd) | Sitting and paddling, laid over the painted clips for every body |
+| [trip.gd](../game/canoe/trip.gd) | The boat, getting in and out, the wake, drips, sounds and the torch at the bow |
+| [opening.gdshader](../game/canoe/opening.gdshader) | Keeps the lake from showing inside the boat |
+
+**The movement could run on a server.** `glide.step(motion, want, active, dt)` needs no drawing, takes nothing from chance, and gives the same way twice. It takes about 0.06 ms on the slow test computer. What a server would still need is somewhere to keep the canoe, a message for it and prediction on the client.
+
+**What stops it.** Five points along the hull are pushed off the shore's edges and whatever stands there, which also turns it. `bears` has the last word: still water, painted as water, on the land there is, without ice. Where the chart says the water begins to run, whichever way, whoever steers there is led aside and back.
+
+**While somebody sits in it** `coast.gd` gives the fight a traveller who stands still, and then puts them where the canoe is. The lake's way of fetching people ashore (`thaw`) is not asked. A save says the nearest mainland shore instead (`at_the_shore`). Whoever falls lies on that shore. Whoever steps out onto an islet is saved as if they had come over ice, so a new start fetches them from there.

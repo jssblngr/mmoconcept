@@ -3320,3 +3320,14 @@ That is somebody close by, whose cloak hangs up to 9 cm differently as well. Hou
 - **`hive_fights` was stopped** after 200 seconds, with nothing failed until then.
 
 **Joined with 0.90.0, 27 December 2026,** and run again on Linux with 0 failures: the seven core suites, `life.sh`, `shared.sh`, `online.sh`, `tools/shun.sh`, `tools/dragged.sh`, accounts, sharing, `select`, `chat` and `company -- client`, poses, respawn, dragged, shun, grafted_start, content, fauna_art, creatures, blows, tone, wisp, daze, tempers, danger, wild, hive, care, clothes, stall, chunking, training, system, landmarks, facing, delivery, smooth, scribe, steady, wire, archery, lagoon, water, walks, haul, picture, moonlight, night, coach, splash, display, tiles, cabin, ember, voyage and folk. The Moon's blue light on what hunts in the Blackspruce is eased the same way as the flame's, and with a picture for every step it is exactly as in 0.90.0.
+
+## A canoe to try
+
+**Solo, on `claude/lore-canoe`.** From `game/`: `XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) godot --headless --fixed-fps 60 -s tests/canoe.gd`. Half a minute. It says "failures 0", and checks:
+
+- **The feel:** no more than its top speed, slow to gather way, a glide of about 21 m from full speed, about in five seconds and an arc.
+- **What stops it:** straight at the large islet from twelve sides and away again, ten blind minutes along the shores without once leaving the lake or sticking, the running water in the south-west from three sides, the edge of the land in the north.
+- **Every body** in the game, sitting: both hands on the paddle, the blade in the water when it pulls.
+- **Getting out of it in every way:** ashore, onto an islet, F9, falling, R, quitting, a lake that freezes. Afterwards the traveller is as before: walking, torch, hands and all that hangs on them.
+
+`tests/canoe_views.gd` makes pictures and films of it. How is written at its top.

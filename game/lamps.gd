@@ -386,6 +386,15 @@ func follow():
 			held.append(cold(-actor.get_instance_id(),MOONLIT,actor.moon.reach,actor.moon.light_point(),actor.moon.level,actor==coast.hero))
 	if coast.pool_view and coast.pool_view.glow>0:
 		held.append(cold(-coast.pool_view.get_instance_id(),EGGS,EGGS[3],coast.pool_view.light_point(),coast.pool_view.glow,false))
+	# The torch at the bow, in place of the one in their hand (canoe/trip.gd).
+	if coast.canoe and coast.canoe.light:
+		var by: int = coast.canoe.light.get_instance_id()
+		var known := carried.filter(func(p): return p.by==by)
+		if not known:
+			_clock = 1.0
+		var place: Dictionary = known[0] if known else {"look":HELD,"fire":true,"lit":0.0,"by":by,"own":true}
+		place.at = coast.canoe.light.light_point()
+		held.append(place)
 	# The lantern on Barrow's coach (carriage.gd).
 	for cart in coast.neighbors.carts.values():
 		if not cart.visible:
