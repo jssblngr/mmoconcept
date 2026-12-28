@@ -1177,11 +1177,12 @@ On his way back to the pier it's the same, the other way round.
 | Who | Their own door | Knocks next at | Is lent | And pays with |
 | --- | --- | --- | --- | --- |
 | **A Fighter** | the Earth | **the Sun** | a bit of her warmth, for the arm | warmth: hardly any Health comes back by itself. "She takes a little back every evening. Tonight she's taking it early" |
-| **A healer** | the Sun | **the Moon** | a bit of a dream, for whoever is hurt: they sleep the wound half away | the cold, as after moonlight: hardly any Spirit comes back |
+| **A healer** | the Sun | **the Moon** | a bit of a dream, for whoever is hurt. Sleep is the oldest medicine | the cold, as after moonlight: hardly any Spirit comes back |
 | **A scholar** | the Moon | **the Earth** | his patience. He sits, and so do you | weight: you're heavy, and slow on your feet |
 
 - **Each door has one kind of caller and one price.** Nobody has to learn a list.
 - **The same door doesn't open twice** until it's paid. *Not "nobody lends to somebody who owes":* in this world everybody owes, from the day they're born.
+- **Thrice owed.** You may owe at different doors at once. A Traveller who has knocked at all three is, for a little while, exactly what the game is called. *Nobody ever says so.* (The class session's idea.)
 - **The Requited never knock.** They won't take so much as a cup of tea. A knight who sees you do it looks away, politely.
 - **What a scholar may notice:** whoever has borrowed from the Moon is cold, and [what comes by your warmth](#them) hardly finds them. So in the deep Blackspruce the healer's price is a kindness. Nobody says so.
 - **What I'd keep for much later:** the Earth's door is a different door down there. Whoever knocks near the core is answered, and it isn't him.
