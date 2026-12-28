@@ -25,12 +25,12 @@
 | **Flame** | at the Sun | She lends the warmth | warm, bright, generous |
 | **Frost** | at the Moon | Its light leaves you cold | still, clear, quiet |
 | **Root** | between Earth and Sun | What grows needs ground and light. Amber is sunlight a tree has kept | holding, mending, stubborn |
-| **Tide** | between Moon and Earth | The Moon pulls the water over the land. Everything dark, wet and deep, venom and rot as well | pulling, hiding, taking |
+| **Tide** | between Moon and Earth | The Moon pulls the water over the land. Everything wet and deep, and venom as well | pulling, hiding, taking |
 | **Wind** | between Sun and Moon | It blows where warm meets cold. Breath, voices, wisps | light, restless, gone |
 
 **Why they fit what we have.** These were in the game, the lore or the spec before the elements were:
-- The thing in the Blackspruce comes from "deep in the earth, where the sun doesn't dare shine". That's as far from the Sun as the chart goes, so it's Tide. And a blow near an ember already counts double on it.
-- The lesson that finds the fallen stands halfway between Sun and Moon. That's Wind, where wisps and breath belong.
+- A wisp is warmth and a dream without a body. So it belongs to the Sun and the Moon and not to the Earth: that's Wind, straight across from Stone. *The lore session's.*
+- The lesson that finds the fallen stands halfway between Sun and Moon too.
 - Osric's amber lies between Earth and Sun, and that's Root.
 
 ## Who beats whom
@@ -46,7 +46,7 @@
 
 **Each pair makes sense without a chart.** Water puts out a fire, and a fire dries up a puddle. Winter kills the plant, and the plant is back in spring. Wind wears down the rock, and the rock stops the wind.
 
-**Fire and ice aren't opposites here.** With three powers nobody has one: opposite the Sun lies whatever has no Sun in it, dark, wet and deep. That's why the chase round the corners is needed. Everybody expects fire to melt ice, and it does.
+**Fire and ice aren't opposites here.** With three powers nobody has one: opposite the Sun lies whatever has no Sun in it, the water and the deep. That's why the chase round the corners is needed. Everybody expects fire to melt ice, and it does.
 
 ## What a blow does
 
@@ -84,7 +84,7 @@
 
 ## What a creature is
 
-**Most are plain.** A rat is a rat. 37 of the 86 creatures, every colour counted, would have an element, and **you can see which.** Nearly all of these colours are in the game already.
+**Most are plain.** A rat is a rat. 36 of the 86 creatures, every colour counted, would have an element, and **you can see which.** Nearly all of these colours are in the game already.
 
 | | Looks | Today |
 | --- | --- | --- |
@@ -92,12 +92,12 @@
 | **Frost** | white, frosted | white hare, white stoat, white strider, white wolf, hoary gulon, hoary marmot |
 | **Root** | green, or full of amber | moss bristleback, horned beetle, the Redjaws |
 | **Stone** | grey and heavy, a shell like a boulder | the mossbacks, ash hound, black bristleback |
-| **Tide** | blue, blue-black | blue crab, midnight beetle, gloam hound, black fox, and the thing in the Blackspruce |
+| **Tide** | blue, blue-black | blue crab, midnight beetle, gloam hound, black fox |
 | **Wind** | pale, drifting | the wisps, pale bristleback |
 
 - **The Redjaws are red and yet Root,** for the amber in their halls. As Flame only heavy weapons would help against them, and nobody has one yet. As Root blue light could show their weak spots, and it's always dark down there.
 - **The two red crabs** live in the sea and look like fire. Leave them plain, or paint them blue.
-- **The thing in the Blackspruce keeps its own numbers.** They're stronger, and the creator chose them.
+- **The thing in the Blackspruce lies off the chart.** It's "earth energy" that has "twisted and corrupted", in the creator's words, and the Moon has no part in it. For you and me it's *Rot*. It keeps the numbers the creator chose, with an ember counting double, and the chart never adds to them. That it doesn't fit is a clue for whoever has worked out the rest. *The lore session's idea. In the first version of this page it was Tide.*
 
 ## What it does to you
 

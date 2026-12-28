@@ -59,11 +59,11 @@ def show_seams():
         lands = (1-.08/(1+.1*k))*(1-.85*gap**2/(gap**2+36)); more = (1-(1-lands)*5/6)/lands-1
         print(f'  {n:4} ranks, {name:16} {1-lands:4.0%} miss, {more:4.0%} more land, with the limit {min(.1, more):4.0%}')
 
-# By how they look today. Everything that isn't here is plain.
+# By how they look today. Everything that isn't here is plain, but for the thing in the Blackspruce, which lies off the chart.
 LOOKS = {
     'Flame': 'rust_bristleback red_boar red_toad red_newt rust_beetle crested_strider', 'Frost': 'white_hare white_stoat white_strider white_wolf hoary_gulon hoary_marmot',
     'Root': 'moss_bristleback horned_beetle redjaw_forager redjaw_worker redjaw_scout redjaw_warrior redjaw_maw redjaw_guard redjaw_broodling redjaw_warden redjaw_queen',
-    'Tide': 'blue_crab midnight_beetle gloam_hound black_fox grafted', 'Wind': 'marsh_wisp blue_wisp far_wisp pale_bristleback', 'Stone': 'mossback lichen_mossback elder_mossback ash_hound black_bristleback'}
+    'Tide': 'blue_crab midnight_beetle gloam_hound black_fox', 'Wind': 'marsh_wisp blue_wisp far_wisp pale_bristleback', 'Stone': 'mossback lichen_mossback elder_mossback ash_hound black_bristleback'}
 
 def show_looks():
     read = lambda f: json.loads(subprocess.check_output(['git', 'show', f'origin/main:game/data/{f}.json']))
