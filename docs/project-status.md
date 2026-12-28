@@ -1,6 +1,19 @@
-# Thrice Owed · POC 0.96.0
+# Thrice Owed · POC 0.97.0
 
 In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted and as built.
+
+## 0.97 · And for Fighters · 28 December
+
+**Creator direction.** "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you." What a Fighter does for it is a proposal, built so that it can be tried.
+
+**Ready for `main`.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.97.0`, protocol 88, archive 34, and new land in five tiles past Fort Rostock: tile check `749682fc1d70`. **Once 0.97 has saved a traveller, older versions can’t open them.**
+
+- **Fighters can earn it and learn it now,** from 500 ranks on. It is one journey, 17 minutes at a run, and may be begun again as often as somebody likes.
+- **By day a Fighter alone gets through.** Bots of 500 ranks, on the last and hardest part: 8 of 8. By night as well, which is easier than expected. [Figures](playtesting.md#097--and-for-fighters)
+- **A pack of wolves has its den further from the lane** east of the fort.
+- [What it is, with spoilers and a Mac route](teachers.md#what-a-fighter-does-first) · [Choices](decisions.md#28-december--and-for-fighters) · [How it works](technical-architecture.md#097--the-fighters-errand)
+
+**Mac route, five minutes, solo.** It is on [the spoiler page](teachers.md#what-a-fighter-does-first), and begins with **Shift+E**. Nothing is saved while it is tried.
 
 ## 0.96 · Somebody found the way · 28 December
 
@@ -8,7 +21,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **On `main` since 28 December.** Built and tested on Linux, not tried on a Mac. **Host and players update together.** Version `0.96.0`, protocol 87, archive 33, the land as in 0.94. **Once 0.96 has saved a traveller, older versions can’t open them.**
 
-- **Healers can earn it and learn it now,** from 500 ranks on. For Fighters it stays shut until theirs is built, and nobody says a word to them.
+- **Healers can earn it and learn it now,** from 500 ranks on. For Fighters it stayed shut until 0.97.
 - **It is three short walks,** two to three and a half minutes each at a run, in any order and over as many nights as somebody likes. None of it can fail, and nothing that is done is lost.
 - **Alone or in company.** Bots of 500 ranks, by night, alone: 20 of 20 walks done. [Figures](playtesting.md#096--somebody-found-the-way)
 - [What it is, with spoilers and a Mac route](teachers.md#what-a-healer-does-first) · [Choices](decisions.md#28-december--somebody-found-the-way) · [How it works](technical-architecture.md#096--the-healers-errand)
@@ -32,7 +45,7 @@ In short: [What's new](whats-new.md) by version · [Maps](world-map.md), painted
 
 **Not in it:** the scholars' part of it, which waits until sitting still is in the game, and a sound of its own.
 
-**Nobody could learn it in 0.95.** The creator, 28 December: "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you." The 500 ranks are in. A healer's quest is in since 0.96, a Fighter's isn't built.
+**Nobody could learn it in 0.95.** The creator, 28 December: "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you." The 500 ranks are in. A healer's quest is in since 0.96, a Fighter's since 0.97.
 
 **Mac route, five minutes, solo.**
 1. Quit Godot, get the version, open the project once, let the import finish and quit. Then start the game as usual.

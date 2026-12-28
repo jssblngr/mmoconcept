@@ -49,9 +49,9 @@ No blood, no bones, no wounds. The armour is empty. The only faces are asleep un
 
 1. **The last stumps.** Knee high by the gate, higher than a person at the trees.
 2. **Eleven for supper.** A table, eleven bowls, a ladle in the pot, eleven coats on eleven hooks. One bench is pushed back. A saw has grown into a spruce.
-3. **The candle road.** Little heaps of stones along the middle lane, each with a sun scratched on it. First every ten steps, then further and further apart. The last has no candle, only the sun, over and over.
+3. **The candle road.** Little heaps of stones along the middle lane, each with a sun scratched on it. First every ten steps, then further and further apart, and then without candles. Since 0.97 they go on past where they used to stop, off the lane to the north, round the rock and in to the kneeling company. The last has no candle, only the sun, over and over.
 4. **The lanterns.** Dead ones in the trees, each a little higher than the one before, along a way that leads nowhere. The last hangs from a thread.
-5. **The kneeling company.** Twelve suits round a dead fire. There is room for one more, on your side.
+5. **The kneeling company.** Twelve suits round a dead fire. There is room for one more, on your side. Since 0.97 [the fire can be lit](teachers.md#what-a-fighter-does-first).
 6. **The noon chapel.** Twelve swords round a flat stone, the only grass and the only yellow flowers.
 7. **The digger's row.** Seven graves where the ground has gone down of itself, the swords leaning in after it. An eighth is half dug, and whoever dug them against a tree with the spade across his knees.
 8. **The washing.** White tabards on threads between the trees, all leaning east. There is no wind.
@@ -71,7 +71,7 @@ Ask Rook what's beyond the trees, Brin who comes in by the gate, and Oswin who's
 
 ## Who lives there
 
-- **The animals of the Blackspruce** come in about as far as the birds: deer, grouse, a lynx, bristlebacks and wolves. Beyond 560 m there are none.
+- **The animals of the Blackspruce** come in about as far as the birds: deer, grouse, a lynx, bristlebacks and wolves. Beyond 560 m there are none. The three black wolves had their den right beside the middle lane, and since 0.97 it is 150 m north of it, so that whoever keeps to the lane by day is mostly left alone.
 - **The Grafted** have 36 more lots of nine stones in small clearings with bare pines, further apart near the birds and closer together deep in. Each of them is as strong as the creator kept it.
 - **The lost lights** go slowly east by night for 44 m, go out, and another comes after. In the Easy One they go to the curtain.
 - **Nothing new.** The Hollow and the Veils come later.

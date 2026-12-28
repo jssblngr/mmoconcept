@@ -1746,7 +1746,7 @@ They are gone from today's files. The Git history still has them.
 
 **Decided by that:** a Fighter borrows from the Sun, a healer from the Moon and, later, a scholar from the Earth. Half as heavy again and then Balance a quarter slower; mending that goes on by itself and then the cold. Fifteen seconds of having it, 120 of owing it. A Traveller gets half.
 
-**And who can have it:** "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you." A healer's came with [0.96](#28-december--somebody-found-the-way). A Fighter's isn't built.
+**And who can have it:** "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you." A healer's came with [0.96](#28-december--somebody-found-the-way). A Fighter's came with [0.97](#28-december--and-for-fighters).
 
 **Chosen for the prototype, not yet by the creator.**
 - **Who teaches it, and all the words.** [With spoilers](teachers.md#borrowing-from-next-door).
@@ -1778,3 +1778,20 @@ They are gone from today's files. The Git history still has them.
 - **One switch for each gift,** so that healers don't wait for the Fighters.
 
 **Not decided:** whether it is a joy to be led like this, or a nuisance.
+
+## 28 December · And for Fighters
+
+*Version 0.97.0.*
+
+**Creator direction.** "i think this loan should only become available after like 500 total ranks, and then require a quest to unlock before those trainers will teach you."
+
+**Chosen for the prototype, not yet by the creator.** [What it is, with spoilers](teachers.md#what-a-fighter-does-first).
+- **One journey and not a fight.** A Fighter alone, by day, should get through more often than not.
+- **It can fail, and then only this begins again:** nothing that somebody has is lost by it.
+- **Rain does it no harm.** Nobody can do anything about the weather.
+- **It can be shared,** with whoever has been told to do the same.
+- **Whoever has done it has done it,** even if they fall on the way home.
+- **The wolves by the lane** east of the fort have their den 150 metres into the forest now. With them where they were, a bot got there with 15 to 73% Health left, and now with 46 to 100%. Two bristlebacks just outside the gate stay.
+- **How frightening it is at the end** is left as it came out. By night it is no harder than by day.
+
+**Not decided:** whether the end wants to be more frightening by night.
