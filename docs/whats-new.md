@@ -13,6 +13,7 @@ Versions come quickly while the game is taking shape. They are played from `main
 - **F lights the next one from the old one,** without a dark moment in between.
 - **Everybody has three,** new or not. You can carry six.
 - **Nib sells them for a glint.** And if you're out of them after dark, somebody in every settlement will give you one. In Pebblewick that's Orris.
+- **Fixed:** resting the cursor on your weapon or your ember in the satchel could stop the game. Now it says what it is.
 - **Host and players update together.** Travelers keep everything.
 
 ## 0.92 · Something better than bread · 28 December 2026
