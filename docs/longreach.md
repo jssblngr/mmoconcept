@@ -136,7 +136,7 @@ Always in words. Each step adds a line.
 
 ### Places on the chart
 
-*From the class session, as shares of Earth, Sun and Moon.* Looking and lending the light .15 .15 .70, weather and stars .05 .05 .90. **Finding the fallen 0 .50 .50,** halfway to the healers: they lose nothing by it, and nobody will want it more.
+*From the class session, as shares of Earth, Sun and Moon.* Looking and lending the light .15 .15 .70, weather, stars and Moonveil .05 .05 .90. *Moonveil stands that far out because Spirit and the cold don't hurt a fighter: closer in, everybody would carry it to walk past what they'd rather not meet. Out there a lesson takes 1.13 ranks from a pure fighter or healer.* **Finding the fallen 0 .50 .50,** halfway to the healers: they lose nothing by it, and nobody will want it more.
 
 ---
 
