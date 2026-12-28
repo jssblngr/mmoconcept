@@ -1170,7 +1170,7 @@ On his way back to the pier it's the same, the other way round.
 
 ### Knocking next door
 
-*The creator's idea, 28 December, "Just spitballin'": "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?" And of the first draft: "Yes, borrow and pay is great. I just don't like that both healer and scholar borrow from earth." How strong a loan is and how long you owe is in elements.md on `claude/lore-classes`. What follows is what the story has to say about it. All of it is proposed.*
+*The creator's idea, 28 December, "Just spitballin'": "The fighter and healer arcs pull those bonuses by taking a loan from across the spectrum?" And of the first draft: "Yes, borrow and pay is great. I just don't like that both healer and scholar borrow from earth." How strong a loan is and how long you owe is in elements.md on `claude/lore-classes`. On the ring below, its prices and a healer's dream that goes on mending: "like it! ship it!" (28 December.) *So the first two doors are being built, on `claude/lore-loan`: the Sun's for Fighters and the Moon's for healers. The Earth's waits until scholars can sit still. The words are mine and proposed.*
 
 **You borrow from the next door along, in the order the Nobody knocked:** Earth, Sun, Moon, and round again.
 
@@ -1187,6 +1187,31 @@ On his way back to the pier it's the same, the other way round.
 - **The Moon's cold hides nobody.** I had proposed that [what comes by your warmth](#them) hardly finds a healer who has borrowed. *Dropped:* then a healer could walk through the deep Blackspruce alone, and a company wouldn't need a scholar and the blue light down there.
 - **What I'd keep for much later:** the Earth's door is a different door down there. Whoever knocks near the core is answered, and it isn't him.
 - **Nobody in the game says Harmony, Kindle, Flourish or Fortify aloud** unless they teach it. Mab, of a Fighter who has just done it: "Been next door, have you? You look it. Sit."
+
+**Who teaches it.** Always somebody from the lender's side of the street, once, at about forty ranks.
+
+| | **Ena,** to a Fighter, about the Sun | **Seren,** to a healer, about the Moon |
+| --- | --- | --- |
+| *You ask* | "Is that all I've got in me?" | "I've only two hands." |
+| *They say* | "In you? Yes. So ask next door. She has every window open. Breathe in, for once. All of it. That's hers, and she'll want it back before you've sat down." | "The tide has none, and look what it carries. Put yours on somebody, and then take it away. Something stays. You'll know whose it is by the cold." |
+| *Learned* | "There. That isn't you, that's her. Don't be proud of it, and don't be long." | "There. It came in. It'll go out again, and it takes something with it. It always does." |
+| *Too soon* | "Not yet. You haven't anything she could take back." | "You'd go out with it. Come back when there's more of you." |
+| *To the wrong caller* | A healer: "You live there already. Nobody borrows at home." | A Fighter: "It won't come to you. You smell of noon." |
+| *To a Traveller* | "You'll get what you can carry. It isn't much, with a hand in every pocket." | "A little, then. It's never sure about you either." |
+
+**A healer has to come to Seren by moonlight,** since there's no other way over the lagoon. So whoever wants to borrow from the Moon has already walked on what it lends. Nobody points that out, and no page a player reads says how to get there.
+
+**What you read when you do it**
+
+| | The Sun's door | The Moon's door |
+| --- | --- | --- |
+| *It begins* | "Warm. It goes right down to the hands." | "It's quiet, and it isn't yours." |
+| *Whoever is mended* | | "It goes on closing, as if you'd slept on it." |
+| *It's over, and you owe* | "That was the last of it. You've burned low." | "Cold. It goes all the way in." *(The same words as after moonlight. That's the clue.)* |
+| *You knock too soon* | "That door doesn't open twice in a row." | "Nothing happens. You're still cold." *(The Moon never says anything.)* |
+| *Paid* | "You're about even." | |
+
+**Ena's first lesson needs another name,** since *Kindling* and *Kindle* are too close: **Open Hand.** It's what she says to everybody anyway: "Warmth comes back sooner to an open hand than a closed one."
 
 ## Sinners' Refuge
 
