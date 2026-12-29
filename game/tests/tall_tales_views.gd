@@ -1,0 +1,97 @@
+# What the loggers tell of, for looking at: each doing what it does, by the game's own
+# rules, from the play camera. Not a pass/fail suite.
+#   xvfb-run -a -s "-screen 0 1280x720x24" godot --audio-driver Dummy --rendering-driver opengl3 \
+#     -s tests/tall_tales_views.gd -- out=/tmp/tales slantback
+extends SceneTree
+
+const Encounter = preload("res://encounter.gd")
+const Motion = preload("res://motion.gd")
+const Pose = preload("res://pose.gd")
+const Tales = preload("res://tall_tales.gd")
+const DT := 1.0/60
+const HILL := Vector2(6928,3840)
+var scene
+var out := "user://"
+
+func _initialize():
+	run.call_deferred()
+
+func run():
+	scene = load("res://coast.tscn").instantiate()
+	root.add_child(scene)
+	RenderingServer.render_loop_enabled = false
+	for i in 12:
+		await process_frame
+	scene.set_physics_process(false)
+	for node in [scene.hud,scene.hint,scene.info]:
+		node.hide()
+	for word in OS.get_cmdline_user_args():
+		if word.begins_with("out="):
+			out = word.trim_prefix("out=")
+			DirAccess.make_dir_recursive_absolute(out)
+		else:
+			await call(word)
+	quit()
+
+# Only these, and whoever plays stands there.
+func stage(at: Vector2,hour: float,torch: bool,zoom:=18.0):
+	scene.motion.point = at
+	scene.motion.velocity = Vector2.ZERO
+	scene.motion.ensure_at(at)
+	scene.stream.update(at,false)
+	scene.clock.hour = hour
+	scene.fight.roster.hour = hour
+	scene.zoom = zoom
+	scene.book.worn.Left = "torch" if torch else ""
+	scene.refresh()
+	for s in scene.fight.actors:
+		s.health = 0
+		s.dead_time = -1e9
+
+func put(id: String,den: Vector2,at: Vector2):
+	var form: Dictionary = Encounter.FORMS[id]
+	var s := Encounter.Creature.new(form,den)
+	s.forms = [form]
+	s.health = form.health
+	s.felt = s.health
+	s.id = 4000+scene.fight.actors.size()*37
+	s.mates = PackedInt32Array([scene.fight.actors.size()])
+	scene.fight.add(s)
+	s.point = at
+	return s
+
+func live(seconds: float,heading:=Callable()):
+	# Nothing is drawn while time passes. This goes by steps, not by frames, and must go if
+	# anything here comes to use GPU particles.
+	RenderingServer.render_loop_enabled = false
+	for i in roundi(seconds/DT):
+		scene.fight.player.health = scene.fight.player.vitality
+		var before: Vector2 = scene.motion.point
+		var way: Vector2 = heading.call() if heading.is_valid() else Vector2.ZERO
+		scene.fight.roster.sight.look(scene.clock.hour,0.0,scene.fight.roster.clock,[[scene.motion.point,scene.fight.player.facing,scene.book.torch_gives(),false,0.0,0.0]])
+		scene.fight.step(way,way!=Vector2.ZERO,DT)
+		scene.present(scene.motion.point-before,DT)
+		if i%20==0:
+			await process_frame
+
+func shoot(label: String):
+	RenderingServer.render_loop_enabled = true
+	for i in 3:
+		scene.present(Vector2.ZERO,DT)
+		scene.sync_view()
+		await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(out.path_join(label+".png"))
+
+func slantback():
+	stage(HILL+Vector2(24,0),14.0,false)
+	var s = put("slantback",HILL,HILL+Vector2(15,-5))
+	await live(2.0)
+	await shoot("slantback-round")
+	stage(s.point+Vector2(3.4,-1),14.0,false,11.0)
+	s.health = 25
+	s.dead_time = 0
+	s.felt = 26
+	await live(1.2)
+	await shoot("slantback-totters")
+	await live(2.0)
+	await shoot("slantback-down")

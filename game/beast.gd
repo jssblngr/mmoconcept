@@ -30,6 +30,7 @@ enum {
 	STIFF,   # holds still: no idling
 	SPLAY,   # feet out to the sides
 	FADE,
+	TUMBLE,  # over on its back, feet in the air (tall_tales.gd)
 	CHANNELS,
 }
 # What each pose asks for, by family. A form adds to or replaces these.
@@ -191,6 +192,14 @@ const FORMS := {
 		Pose.CALL:{PITCH:10,NECK:60,STIFF:1},
 		Pose.FEED:{SPLAY:.7,NECK:-6}}},
 	"wisp":{"kin":"wisp","model":"","shadow":[.9,.12],"poses":{}},
+	# What the loggers tell of (tall_tales.gd, tools/fauna/tales.py).
+	# slant: the slope, rising to its left, on which its uneven legs put it upright.
+	"slantback":{"kin":"quad","model":"slantback","shadow":[2.1,.6],"belly":.50,"flex":5.0,"slant":.42,"lies":.46,"dye":.55,"poses":{
+		Pose.WARN:{NECK:-34,HEAD:-30,PAW:1,EAR:1,STIFF:1},
+		Pose.CHARGE:{NECK:-40,HEAD:-34,EAR:1.2,PITCH:-3},
+		Pose.DAZED:{SWAY:1.5,NECK:6,HEAD:4,EAR:.8,JAW:.5},
+		Pose.REST:{TUMBLE:1,JAW:.8,EAR:.8,NECK:12},
+		Pose.CALL:{NECK:26,HEAD:26,JAW:.9,EAR:.6,STIFF:1}}},
 }
 const FALLBACK := "weaver"
 const JOLT := .24        # seconds a creature takes to get over a blade
@@ -585,6 +594,16 @@ func lie_on(land,p: Vector2,dt: float):
 		var rise: float = land.at(p.x+ahead.x,p.y+ahead.y).y-land.at(p.x-ahead.x,p.y-ahead.y).y
 		slope = clampf(atan2(rise,size),-.5,.5)*look.get("lean",.85)
 	rotation.x = lerpf(rotation.x,slope,share(8,dt)) if dt>0 else slope
+	if look.has("slant"):
+		aslant(land,p,dt)
+
+# One with short legs on its left stands straight only with the hill on that side. On the
+# flat it leans, and the other way about it leans twice as far.
+func aslant(land,p: Vector2,dt: float):
+	var left := Vector2(-cos(rotation.y),-sin(rotation.y))*.5*size
+	var rise: float = land.at(p.x+left.x,p.y+left.y).y-land.at(p.x-left.x,p.y-left.y).y
+	var lean: float = clampf(atan(look.slant)-atan2(rise,size),-.2,.95)*(1-now[TUMBLE])*(1-collapse)
+	rotation.z = lerpf(rotation.z,lean,share(6,dt)) if dt>0 else lean
 
 # Ease every part of the body toward what the pose asks.
 func feel(s,dt: float):
@@ -771,6 +790,11 @@ func quad():
 	if dead>0:
 		away = away.lerp(Vector3(0,-leg+low*.95,0),dead)
 		roll = lerpf(roll,look.get("fall",84.0 if not rigid else 24.0),dead)
+	var over: float = smoothstep(0,1,now[TUMBLE])*alive
+	if over>0:
+		# Downhill, which is to its right, and it rocks there.
+		away = away.lerp(Vector3(.25,-leg+look.lies,0),over)
+		roll = lerpf(roll,-168+9*sin(clock*5.1),over)
 	# Rearing turns on the hips; a nod of the body is shared along the back.
 	var hips := lerpf(.35,1.0,rear) if not rigid else 1.0
 	seat(away,tilt(pitch*hips-flex,0,roll))
@@ -834,6 +858,12 @@ func quad():
 			tip = tip.lerp(l.tip*Vector3(1.12,1,1)+Vector3(0,0,leg*(.02 if fore else -.30)*float(not rigid)),sink)
 			fold = lerpf(fold,(74.0 if fore else -16.0)*float(not rigid),sink)
 		var foot := tilt(-fold)
+		if over>0:
+			# Running still, at the sky.
+			var kick := sin(clock*(9.0+l.pair)+i*1.9)
+			var held := spot_of[l.up]+basis_of[l.up]*(l.tip-rig.at[l.up]+Vector3(-l.side*leg*.06,leg*(.16+.14*absf(kick)),leg*.30*kick))
+			tip = tip.lerp(held,over)
+			foot = foot.slerp((basis_of[l.up]*tilt(-30*maxf(0,kick))).orthonormalized(),over)
 		var loose: float = maxf(dead,rear if fore else 0.0)
 		if loose>0:
 			# Hanging from the body, not standing.

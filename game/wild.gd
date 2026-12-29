@@ -18,6 +18,7 @@ const Ground = preload("res://world/ground.gd")
 enum {CALM,LOOK,BOLT,AIR,HIDDEN,CREEP,POUNCE,EAT,WARN,WIND,CHARGE,DAZED,SHADOW,RING,ROUT}
 
 const Shun = preload("res://shun.gd")
+const Tales = preload("res://tall_tales.gd")
 const HABITS := ["herd","flock","wary","prowler","guardian","stalker","lunger","lure","shunner"]
 # Where nothing can reach it: in the air, down its hole or under the water.
 const GONE := ["wary","lure"]
@@ -26,10 +27,10 @@ const FULL := 5.5            # a traveller at this speed makes all the noise the
 const HUSH := .45            # one standing still makes this share of it
 
 static func handles(habit: String) -> bool:
-	return habit in HABITS
+	return habit in HABITS or habit in Tales.HABITS
 
 static func out_of_reach(s) -> bool:
-	return s.unseen or s.pose in [Pose.CLIMB,Pose.MOUNT] or s.pose==Pose.FLY or (s.pose==Pose.HIDE and s.definition.habit in GONE)
+	return s.unseen or Tales.is_one(s) and Tales.out_of_reach(s) or s.pose in [Pose.CLIMB,Pose.MOUNT] or s.pose==Pose.FLY or (s.pose==Pose.HIDE and s.definition.habit in GONE)
 
 # ------------------------------------------------------------ noticing
 
@@ -44,6 +45,8 @@ static func heeds(s,p: Vector2,pace: float) -> bool:
 	var k: Dictionary = s.definition
 	if k.habit==Shun.HABIT:
 		return Shun.heeds(s,p,s.sight)
+	if Tales.is_one(s):
+		return Tales.heeds(s,p,pace)
 	var d: float = p.distance_to(s.point)
 	# Once it has noticed you, going quiet does not make it forget.
 	var ear: float = loud(pace) if s.mood==CALM else 1.0
@@ -56,6 +59,8 @@ static func keeps(s,p: Vector2) -> bool:
 	var k: Dictionary = s.definition
 	if k.habit==Shun.HABIT:
 		return Shun.keeps(s,p)
+	if Tales.is_one(s):
+		return Tales.keeps(s,p)
 	var far: float = k.get("give_up_distance",k.get("watch_radius",10.0)*1.3)
 	return p.distance_to(s.point)<=far and p.distance_to(s.home)<=k.get("leash",1e9)
 
@@ -166,6 +171,9 @@ static func mend(s):
 # An arrow has struck it (encounter.gd provoke), perhaps from beyond where it
 # looks up. No warning now from what fights, and what runs is gone.
 static func provoke(e,s):
+	if Tales.is_one(s):
+		Tales.provoke(e,s)
+		return
 	var k: Dictionary = s.definition
 	var from: Vector2 = e.motion.point
 	match k.habit:
@@ -194,6 +202,9 @@ static func provoke(e,s):
 static func advance(e,s,dt: float):
 	if s.definition.habit==Shun.HABIT:
 		Shun.advance(e,s,dt)
+		return
+	if Tales.is_one(s):
+		Tales.advance(e,s,dt)
 		return
 	s.since += dt
 	var k: Dictionary = s.definition

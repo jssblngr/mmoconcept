@@ -389,3 +389,33 @@ Which kinds share a country, and how they thicken with the walk from the nearest
 **Too dangerous alone.** Since 0.48 danger rises more steeply with distance. A new traveller who walks into the Holt hounds falls within seconds. What a party needs for each den is in [economy](economy.md#country-opens-slowly). An evenly trained Fighter of 1,000 ranks never beat the elder mossback alone in the tests; two Fighters and a Healer of 700 each did every time.
 
 The lagoon (tile 2_15) is empty, kept for the first shared encounter.
+
+## From the loggers' tales
+
+**Spoilers.** What they tell in Cedarhearth about the [upper lakes](upper-lakes.md), and it's all true. Built in [tall_tales.gd](../game/tall_tales.gd), modelled by [tales.py](../tools/fauna/tales.py). The idea comes from the lumberjacks' own tales. The animals, names and rules are ours.
+
+| Kind and variant | Habit | Hits | Bite | xp | Lesson | Drops |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **slantback** | hillwalker | 30 | 44 | 190 | 15 | venison 50% |
+| old slantback | hillwalker | 42 | 50 | 260 | 22 | venison 50% |
+
+### The slantback
+
+- **What one sees.** A shaggy goat as heavy as a bear, going round its hill, always with the hill on its left. The legs on that side are short. On its own slope it stands upright. On flatter ground it leans.
+- **In front of it, or above it,** it lowers its horns, and then it charges as a brown bear does. It never bluffs.
+- **It minds nobody behind it or below.** It can turn some 45° downhill and no more.
+- **Struck from there, it tries all the same,** if somebody stands within 4 metres. It leans over for a second and a half. Whoever steps back in that time spoils it. Whoever stays sees it go over.
+- **It lies there for five and a half seconds.** Nothing glances off, and each blow does 1.4 times as much.
+- **Then it's wiser for ten seconds.** It runs all the way round the hill to have you in front of it again.
+
+*Measured with bots on a round hill, eight fights each. "Nerve" steps out of the charge on the downhill side a third of a second after it begins, and runs in. "Two" has one in front and one below.*
+
+| Ranks | How | Won | Seconds | Times over | Health lost, each |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 300 | walks at it and hits | 0 of 8 | 14 | 0 | all |
+| 300 | alone, with nerve | 8 of 8 | 39 | 3 | 26 |
+| 300 | two | 8 of 8 | 24 | 2 | 0 |
+| 700 | walks at it and hits | 7 of 8 | 17 | 0 | 235 |
+| 300 | *the old one,* alone, with nerve | 8 of 8 | 67 | 4 | 30 |
+
+A bot never loses its head. A person will take more.

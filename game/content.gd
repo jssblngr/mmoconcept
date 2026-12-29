@@ -99,10 +99,13 @@ static var HABITS := {
 	"lunger":["aggro_radius","warn_for","charge_speed","charge_reach","daze","give_up_distance","leash"]+BITES,
 	"shunner":["watch_radius","torch_radius","ember_radius","chase_speed","flee_speed","give_up_distance","leash"]+BITES,
 	"lure":["watch_radius","lead_radius","flee_radius","flee_speed","leash","patrol_speed","elusive","hums","drifts"],
+	# From the loggers' tales (tall_tales.gd)
+	"hillwalker":["watch_radius","warn_radius","aggro_radius","warn_for","charge_speed","charge_reach","daze","tempts","totters","lies_for","opens","wise_for","round","give_up_distance","leash","patrol_speed"]+BITES,
 }
 # How each kind is drawn (beast.gd).
 const SHAPES := ["rodent","weaver","hopper","crab","stoat","strider","hound","mossback",
-	"deer","moose","boar","bear","wolf","fox","marmot","seal","heron","piper","grouse","gull","toad","ant","wisp","lynx","gulon","newt","beetle","grafted"]
+	"deer","moose","boar","bear","wolf","fox","marmot","seal","heron","piper","grouse","gull","toad","ant","wisp","lynx","gulon","newt","beetle","grafted",
+	"slantback"]
 const WHOLE := ["health","xp","loop_points"]
 # What the log says when a creature falls, by how much it taught.
 const KILL_LINES := ["defeat","little","slaughter"]

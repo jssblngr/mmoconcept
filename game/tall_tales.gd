@@ -1,0 +1,236 @@
+extends RefCounted
+
+# What the loggers tell of, and it's all true (docs/upper-lakes.md). Habits "hillwalker",
+# "torchmoth", "ashamed" and "bailiff" in data/creatures.json; wild.gd passes them on to
+# here, as it does shun.gd's. Everything here runs on the server, or in solo play, for
+# creatures that are awake. A client is told where one is and its pose, as of any other.
+#
+# e is the encounter of the traveller it minds, or the habitat's own when it minds nobody.
+# What one of these has to remember beyond what every wild thing does is in s.tale.
+
+const Pose = preload("res://pose.gd")
+const Wild = preload("res://wild.gd")
+const HABITS := ["hillwalker"]
+# Creature.mood. ROUND is what lie_down leaves everybody in.
+enum {ROUND,LOOK=80,WARN,WIND,CHARGE,STAND,HURRY,TOTTER,DOWN}
+
+static func is_one(s) -> bool:
+	return s.definition.habit in HABITS
+
+static func heeds(s,p: Vector2,pace: float) -> bool:
+	var k: Dictionary = s.definition
+	var d: float = p.distance_to(s.point)
+	if k.habit=="hillwalker" and s.mood==ROUND and s.health>=s.felt:
+		# Whoever is in front of it before whoever is nearer behind.
+		var a: float = s.facing.angle_to(s.point.direction_to(p))
+		if a<RIGHT or a>LEFT:
+			return false
+	return d<k.watch_radius*(Wild.loud(pace) if s.mood==ROUND else 1.0)
+
+static func keeps(s,p: Vector2) -> bool:
+	var k: Dictionary = s.definition
+	return p.distance_to(s.point)<=k.give_up_distance and p.distance_to(s.home)<=k.leash
+
+static func out_of_reach(_s) -> bool:
+	return false
+
+# How much more a blow or an arrow does to it just now than to anything else, 1 being the
+# usual. Whatever lies open is hit by any hand (encounter.gd miss_chance).
+static func open(s) -> float:
+	return s.definition.get("opens",1.0) if s.mood==DOWN and is_one(s) else 1.0
+
+static func provoke(e,s):
+	match s.definition.habit:
+		"hillwalker":
+			if s.mood in [ROUND,LOOK]:
+				s.alert = true
+				choose(e,s)
+
+static func advance(e,s,dt: float):
+	s.since += dt
+	match s.definition.habit:
+		"hillwalker": hillwalker(e,s,dt)
+
+static func distance(e,s) -> float:
+	return s.point.distance_to(e.motion.point) if e.motion.storey==0 and e.player.health>0 else INF
+
+# ------------------------------------------------------------ the slantback
+
+# It has gone round the same hill the same way for so long that the legs on that side are
+# short. So it only ever goes one way round, with the hill on its left. Ahead of it, and
+# above it, it is as bad as a bear. It cannot turn to whoever is behind it or below: when
+# it tries, it leans, it totters, and over it goes, and lies there with its feet in the
+# air. Nothing says so. Once up again it knows better for a while, and goes all the way
+# round the hill to have you in front of it.
+const RIGHT := -.75          # radians it can turn from its way downhill
+const LEFT := 1.9            # and up
+const STEEP := .07           # rise per metre from which the ground says where down is
+const SHORT_OF := .8         # part of its charging speed at which it hurries round
+
+static func downhill(e,s) -> Vector2:
+	var rise: Vector2 = e.motion.slope_at(s.point)
+	if rise.length()>=STEEP:
+		return -rise.normalized()
+	var out: Vector2 = s.den.direction_to(s.point)
+	return out if out else Vector2.RIGHT
+
+# The one way it goes, from where it stands.
+static func way(e,s) -> Vector2:
+	return downhill(e,s).orthogonal()*-1.0
+
+# Whether it can turn to face there, without falling over.
+static func faces(e,s,p: Vector2) -> bool:
+	var a: float = way(e,s).angle_to(s.point.direction_to(p))
+	return a>RIGHT and a<LEFT
+
+# On round its hill, back to its own path a little at a time, and past what is in the way.
+static func on_round(e,s,speed: float,dt: float):
+	var from: Vector2 = s.point-s.den
+	var ring: float = s.definition.round
+	var angle := from.angle() if from.length()>.5 else 0.0
+	for swerve in [0.0,-2.0,2.0,-4.0,4.0]:
+		var r := lerpf(maxf(from.length(),1.0),ring,.25)+float(swerve)
+		var goal: Vector2 = s.den+Vector2.from_angle(angle+2.2/maxf(r,2.0))*r
+		if e.motion.clear_spot(goal,0) and e.motion.clear_spot(s.point.lerp(goal,.5),0):
+			Wild.go(e,s,goal,speed,dt)
+			return
+	Wild.go(e,s,s.den+Vector2.from_angle(angle+6.0/ring)*ring,speed,dt)
+
+# What it does about somebody, once it is roused: straight at them if it can face them,
+# round the hill if it can't, and if they stand right there, it tries all the same.
+static func choose(e,s):
+	var k: Dictionary = s.definition
+	var d := distance(e,s)
+	if faces(e,s,e.motion.point):
+		Wild.turn_to(s,WIND)
+		s.alert = true
+	elif d<k.tempts and s.tale.get("wise",0.0)<=s.clock:
+		Wild.turn_to(s,TOTTER)
+		s.alert = false
+		e.log_event("The %s tries to turn round." % k.name)
+	else:
+		Wild.turn_to(s,HURRY)
+
+static func hillwalker(e,s,dt: float):
+	var k: Dictionary = s.definition
+	var d := distance(e,s)
+	var there: Vector2 = e.motion.point
+	var struck: bool = s.health<s.felt and d<k.give_up_distance
+	s.felt = s.health
+	match s.mood:
+		WARN:
+			s.pose = Pose.WARN
+			s.alert = true
+			s.cooldown = maxf(s.cooldown,.2)
+			if struck or not faces(e,s,there):
+				if struck or d<k.aggro_radius:
+					choose(e,s)
+				else:
+					calm_down(s)
+				return
+			s.facing = s.point.direction_to(there)
+			if d>k.warn_radius*1.25:
+				calm_down(s)
+				e.log_event("The %s goes on round its hill." % k.name)
+			elif d<k.aggro_radius or s.since>k.warn_for:
+				Wild.turn_to(s,WIND)
+		WIND:
+			s.pose = Pose.WARN
+			s.alert = true
+			s.cooldown = maxf(s.cooldown,.2)
+			if not faces(e,s,there):
+				choose(e,s)
+				return
+			s.facing = s.point.direction_to(there)
+			if s.since>k.wake_delay:
+				s.aim = s.point+s.facing*minf(k.charge_reach,d+4.5)
+				s.fled = s.point
+				s.cooldown = 0
+				Wild.turn_to(s,CHARGE)
+		CHARGE:
+			s.pose = Pose.CHARGE
+			s.alert = true
+			s.facing = s.fled.direction_to(s.aim)
+			if s.lunge>.2:
+				Wild.turn_to(s,STAND)
+				s.since = k.daze*.45
+				s.cooldown = k.bite_interval
+				return
+			var before: Vector2 = s.point
+			e.move_creature(s,s.aim,k.charge_speed*dt)
+			var blocked: bool = before.distance_to(s.point)<k.charge_speed*dt*.3 and d>k.hold_off+.2
+			if s.point.distance_to(s.aim)<.4 or s.since>2.6 or blocked:
+				Wild.turn_to(s,STAND)
+		STAND:
+			# It pulls up, blowing.
+			s.pose = Pose.WATCH
+			s.alert = true
+			s.cooldown = maxf(s.cooldown,.2)
+			if s.since>k.daze:
+				if keeps(s,there) and d<INF:
+					choose(e,s)
+				else:
+					calm_down(s)
+					e.log_event("The %s goes on round its hill." % k.name)
+		HURRY:
+			s.pose = Pose.EASY
+			s.alert = false
+			if not keeps(s,there) or d==INF or s.since>25:
+				calm_down(s)
+				return
+			on_round(e,s,k.charge_speed*SHORT_OF,dt)
+			# Far enough off for a run at them, or they have let it come close.
+			if faces(e,s,there) and d<k.charge_reach*.8:
+				Wild.turn_to(s,WIND)
+			elif d<k.tempts and s.tale.get("wise",0.0)<=s.clock and (struck or s.since>.5):
+				choose(e,s)
+		TOTTER:
+			s.pose = Pose.DAZED
+			s.alert = false
+			if faces(e,s,there) or d>k.tempts*1.35:
+				choose(e,s)
+				return
+			# As far round as it goes, and a little further.
+			var to: float = way(e,s).angle_to(s.point.direction_to(there))
+			var edge := RIGHT if to<0 else LEFT
+			s.facing = way(e,s).rotated(edge*minf(1.0,s.since/k.totters)*1.2)
+			if s.since>k.totters:
+				Wild.turn_to(s,DOWN)
+				e.log_event("Over goes the %s." % k.name)
+		DOWN:
+			s.pose = Pose.REST
+			s.alert = false
+			if s.since>k.lies_for:
+				s.tale.wise = s.clock+k.wise_for
+				s.facing = way(e,s)
+				if keeps(s,there) and d<INF:
+					choose(e,s)
+				else:
+					calm_down(s)
+		_:
+			s.alert = false
+			if struck:
+				s.alert = true
+				choose(e,s)
+				return
+			# It minds only what is in front of it. Whoever comes near from below makes it try.
+			if d<k.watch_radius*Wild.loud(e.motion.velocity.length()):
+				if faces(e,s,there):
+					if d<k.warn_radius:
+						Wild.turn_to(s,WARN)
+						s.cooldown = 1.0
+						e.log_event("The %s lowers its horns." % k.name)
+						return
+					s.pose = Pose.WATCH
+					s.facing = s.facing.slerp(s.point.direction_to(there),.1) if s.facing.dot(s.point.direction_to(there))>-.9 else s.facing
+					if d<k.warn_radius*1.4:
+						return
+			if s.since>16 and s.hurt():
+				Wild.mend(s)
+				s.felt = s.health
+			s.pose = Pose.EASY
+			on_round(e,s,k.patrol_speed,dt)
+
+static func calm_down(s):
+	s.alert = false
+	Wild.turn_to(s,ROUND)

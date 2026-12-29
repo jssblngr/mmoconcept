@@ -388,7 +388,7 @@ func variants():
 	var names: Dictionary = Content.names().creatures
 	var habits: Dictionary = raw.habits
 	var total := 0
-	check(raw.creatures.size()==29,"twenty-nine kinds (%d)" % raw.creatures.size())
+	check(raw.creatures.size()==30,"thirty kinds (%d)" % raw.creatures.size())
 	for kind_id in raw.creatures:
 		var kind: Dictionary = raw.creatures[kind_id]
 		var ids: Array = kind.variants.keys()
@@ -428,7 +428,7 @@ func variants():
 					var cb := Color(kind.variants[b].tint)
 					var apart: float = Vector3(ca.r-cb.r,ca.g-cb.g,ca.b-cb.b).length()
 					check(apart>.15 or absf(kind.variants[a].scale-kind.variants[b].scale)>=.15,"%s and %s are told apart by eye" % [a,b])
-	check(total==87,"87 distinct creatures (%d)" % total)
+	check(total==89,"89 distinct creatures (%d)" % total)
 
 func mixes():
 	var a := Encounter.new(motion)

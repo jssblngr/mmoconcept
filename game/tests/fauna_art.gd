@@ -11,7 +11,8 @@ const Encounter = preload("res://encounter.gd")
 const KINDS := [["rodent",""],["weaver",""],["hopper",""],["crab",""],["stoat",""],["strider",""],["hound",""],["mossback",""],
 	["deer","doe"],["deer","stag"],["moose",""],["boar",""],["bear",""],["wolf",""],["fox",""],["marmot",""],["seal",""],
 	["heron",""],["piper",""],["grouse",""],["toad",""],["ant","scout"],["ant","warrior"],["wisp",""],["gull",""],
-	["lynx",""],["gulon",""],["newt",""],["beetle",""],["grafted",""]]
+	["lynx",""],["gulon",""],["newt",""],["beetle",""],["grafted",""],
+	["slantback",""]]
 const MOST := 3000
 const LEGS := {"weaver":8,"crab":8,"ant":6,"beetle":6,"grafted":6,"seal":0,"wisp":0,"strider":2,"heron":2,"piper":2,"grouse":2,"gull":2}
 
