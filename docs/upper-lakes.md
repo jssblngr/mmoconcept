@@ -193,6 +193,8 @@ Nine or so, of all peoples. Each has done one thing. They tell it differently ev
 
 So on the Carry something comes as often as on the road that leads to it, and it costs a third more to somebody who never strikes back. It had been built kinder than that, with long empty stretches, and fell short of the rule of 0.77 that something comes at least every minute or so. Ten dens stand near the road now by name (`Carry…` in upper_wild.py), so it is quick to change. The Dark Shore costs twice as much, to somebody much stronger.
 
+![The great herd crossing the Long Carry, late in the afternoon, as the game draws it](art/upper/crossing.jpg)
+
 **Where they live.** [upper_wild.py](../tools/penobay/upper_wild.py): about 450 dens and a thousand creatures. The great herd leaves the hills in the middle of the afternoon, crosses the road by an open lane at about 4470, 8480, drinks for a good hour, and goes back up. The Three Rounds have a slantback each. Candle moths have seven places on the Dark Shore. Six of the ones that weep are about, none near the road. A pair of loons has every lake.
 
 ## Finding out together
