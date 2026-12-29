@@ -326,7 +326,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper18_43a","creature":"mossback","count":1,"at":[3634.5,8382.5],"variant":"lichen_mossback"}
+		{"name":"Upper18_43a","creature":"hare","count":4,"at":[3634.5,8382.5],"variant":"white_hare: 2, dune_hare: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -431,7 +431,7 @@
 		{"name":"DownsHerd2","creature":"caribou","count":12,"at":[3990.5,8510.5],"variant":"caribou: 5, caribou_bull: 1"},
 		{"name":"DownsHerd3","creature":"caribou","count":12,"at":[3970.5,8530.5],"variant":"caribou: 5, caribou_bull: 1"},
 		{"name":"DownsHerd4","creature":"caribou","count":9,"at":[3960.5,8560.5],"variant":"caribou: 5, caribou_bull: 1"},
-		{"name":"Upper20_44a","creature":"grouse","count":4,"at":[3880.5,8455.5],"variant":"moor_grouse"}
+		{"name":"Upper20_44a","creature":"mossback","count":1,"at":[3880.5,8455.5],"variant":"lichen_mossback"}
 	],
 	"residents": [],
 	"regions": [],

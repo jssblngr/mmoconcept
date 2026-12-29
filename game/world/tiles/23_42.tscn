@@ -24,12 +24,12 @@ count = 2
 
 [node name="Upper23_42a" type="Node3D" parent="Markers" unique_id=638880207 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 154.50, 10.38, -126.50)
-creature = "deer"
-variant = "doe: 5, stag: 1"
-count = 3
+creature = "fox"
+variant = "red_fox"
+count = 1
 
 [node name="Upper23_42b" type="Node3D" parent="Markers" unique_id=333009005 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 172.50, 9.68, -46.50)
-creature = "deer"
-variant = "doe: 5, stag: 1"
-count = 5
+creature = "hare"
+variant = "field_hare: 2, white_hare: 2"
+count = 4

@@ -372,7 +372,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper31_54a","creature":"newt","count":2,"at":[5956.5,10410.5],"variant":"spotted_newt: 4, red_newt: 1"}
+		{"name":"Upper31_54a","creature":"heron","count":2,"at":[5956.5,10410.5],"variant":"grey_heron: 3, night_heron: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -24,18 +24,18 @@ count = 2
 
 [node name="Upper22_48b" type="Node3D" parent="Markers" unique_id=1066432043 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 137.50, 18.41, -43.50)
-creature = "gulon"
-variant = "gulon: 1, hoary_gulon: 2"
+creature = "strider"
+variant = "white_strider: 3, grey_strider: 1"
 count = 1
 
 [node name="Upper22_48c" type="Node3D" parent="Markers" unique_id=1448086243 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 134.50, 15.53, -179.50)
-creature = "hare"
-variant = "white_hare"
+creature = "beetle"
+variant = "midnight_beetle: 1, horned_beetle: 2"
 count = 2
 
 [node name="Upper22_48d" type="Node3D" parent="Markers" unique_id=793912320 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0.50, 18.96, -150.50)
-creature = "stoat"
-variant = "white_stoat"
-count = 3
+creature = "gulon"
+variant = "gulon: 1, hoary_gulon: 2"
+count = 1

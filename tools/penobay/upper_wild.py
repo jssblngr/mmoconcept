@@ -189,19 +189,21 @@ def main():
             which = "downs"
         else:
             which = "hemlock" if g["spruce"]>g["broad"] and n>9000 else "bright"
-        gentle = dice.random()<(.16 if which=="dark" else GENTLE) or home<HOME
+        # Dice of its own for each spot, so that a change to the land changes only who lives there.
+        own = random.Random(int(x)*20011+int(n))
+        gentle = own.random()<(.16 if which=="dark" else GENTLE) or home<HOME
         if not gentle and which!="dark" and carry<SHY:
-            if dice.random()<.35:
+            if own.random()<.35:
                 continue
             gentle = True
         if not gentle and which=="dark" and lane<ASIDE:
             continue
         pool = (QUIET if gentle else HUNTERS)[which]
-        kind,variant,low,high,_ = dice.choices(pool,[r[4] for r in pool])[0]
+        kind,variant,low,high,_ = own.choices(pool,[r[4] for r in pool])[0]
         tile = int(x//192),int(n//192)
         name = f"Upper{tile[0]}_{tile[1]}{chr(97+letters[tile])}"
         letters[tile] += 1
-        many = dice.randint(low,high); taken.append((x,n))
+        many = own.randint(low,high); taken.append((x,n))
         if (x,n) in POCKETS:
             continue
         rows.append([name,x,n,kind,variant,many])

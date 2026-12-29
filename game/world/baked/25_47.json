@@ -426,10 +426,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper25_47a","creature":"strider","count":2,"at":[4969.5,9156.5],"variant":"grey_strider: 1, crested_strider: 1"},
-		{"name":"Upper25_47b","creature":"wolf","count":4,"at":[4859.5,9170.5],"variant":"grey_wolf: 2, white_wolf: 2"},
-		{"name":"Upper25_47c","creature":"bear","count":1,"at":[4898.5,9089.5],"variant":"brown_bear: 3, old_bear: 1"},
-		{"name":"Upper25_47d","creature":"bear","count":1,"at":[4808.5,9083.5],"variant":"brown_bear"}
+		{"name":"Upper25_47a","creature":"heron","count":1,"at":[4969.5,9156.5],"variant":"grey_heron: 2, night_heron: 1"},
+		{"name":"Upper25_47b","creature":"moose","count":2,"at":[4859.5,9170.5],"variant":"cow_moose: 2, bull_moose: 1"},
+		{"name":"Upper25_47c","creature":"gulon","count":1,"at":[4898.5,9089.5],"variant":"gulon"},
+		{"name":"Upper25_47d","creature":"moose","count":1,"at":[4808.5,9083.5],"variant":"cow_moose: 2, bull_moose: 1"}
 	],
 	"residents": [],
 	"regions": [],

@@ -18,18 +18,18 @@ things = PackedFloat32Array(7, -90.3, 21.57, 94.5, 116, 1.44, 9, -71.5, 17.90, 9
 
 [node name="Upper32_40a" type="Node3D" parent="Markers" unique_id=1464259715 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 40.50, 20.35, -119.50)
-creature = "moose"
-variant = "bull_moose"
+creature = "deer"
+variant = "stag"
 count = 1
 
 [node name="Upper32_40b" type="Node3D" parent="Markers" unique_id=1792168427 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 126.50, 20.87, -87.50)
-creature = "gulon"
-variant = "hoary_gulon"
+creature = "bear"
+variant = "old_bear: 2, brown_bear: 1"
 count = 1
 
 [node name="Upper32_40c" type="Node3D" parent="Markers" unique_id=1854645644 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 38.50, 20.72, -32.50)
-creature = "bristleback"
-variant = "black_bristleback"
-count = 3
+creature = "moose"
+variant = "bull_moose"
+count = 1

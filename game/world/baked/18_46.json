@@ -367,7 +367,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper18_46a","creature":"grouse","count":7,"at":[3589.5,8915.5],"variant":"moor_grouse"}
+		{"name":"Upper18_46a","creature":"stoat","count":4,"at":[3589.5,8915.5],"variant":"white_stoat"}
 	],
 	"residents": [],
 	"regions": [],

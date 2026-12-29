@@ -1078,9 +1078,9 @@
 	"dens": [
 		{"name":"LodgeLongreach","creature":"beaver","count":2,"at":[5589.5,10349.5],"variant":"beaver"},
 		{"name":"LoonsLongreachWest","creature":"loon","count":2,"at":[5630.5,10360.5],"variant":"loon"},
-		{"name":"Upper29_53a","creature":"moose","count":2,"at":[5758.5,10186.5],"variant":"cow_moose: 2, bull_moose: 1"},
+		{"name":"Upper29_53a","creature":"bear","count":1,"at":[5758.5,10186.5],"variant":"brown_bear: 3, old_bear: 1"},
 		{"name":"Upper29_53b","creature":"moose","count":2,"at":[5674.5,10243.5],"variant":"cow_moose: 2, bull_moose: 1"},
-		{"name":"Upper29_53c","creature":"fox","count":1,"at":[5719.5,10355.5],"variant":"black_fox: 2, red_fox: 1"}
+		{"name":"Upper29_53c","creature":"deer","count":2,"at":[5719.5,10355.5],"variant":"stag: 2, doe: 3"}
 	],
 	"residents": [],
 	"regions": [],

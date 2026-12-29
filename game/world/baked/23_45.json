@@ -1061,7 +1061,7 @@
 	"dens": [
 		{"name":"JaysOpenCamp","creature":"camp_jay","count":2,"at":[4552.5,8640.5],"variant":"camp_jay"},
 		{"name":"Upper23_45a","creature":"fox","count":1,"at":[4496.5,8787.5],"variant":"red_fox"},
-		{"name":"Upper23_45b","creature":"bear","count":1,"at":[4423.5,8723.5],"variant":"brown_bear"}
+		{"name":"Upper23_45b","creature":"stoat","count":3,"at":[4423.5,8723.5],"variant":"dusk_stoat: 3, white_stoat: 1"}
 	],
 	"residents": [],
 	"regions": [

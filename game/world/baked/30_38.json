@@ -339,7 +339,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper30_38a","creature":"mossback","count":1,"at":[5909.5,7462.5],"variant":"elder_mossback: 1, lichen_mossback: 2"}
+		{"name":"Upper30_38a","creature":"hound","count":2,"at":[5909.5,7462.5],"variant":"gloam_hound"}
 	],
 	"residents": [],
 	"regions": [],

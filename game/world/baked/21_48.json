@@ -416,8 +416,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper21_48a","creature":"stoat","count":3,"at":[4121.5,9299.5],"variant":"white_stoat"},
-		{"name":"Upper21_48b","creature":"fox","count":1,"at":[4075.5,9368.5],"variant":"black_fox: 2, red_fox: 1"}
+		{"name":"Upper21_48a","creature":"gulon","count":1,"at":[4121.5,9299.5],"variant":"gulon: 1, hoary_gulon: 2"},
+		{"name":"Upper21_48b","creature":"deer","count":4,"at":[4075.5,9368.5],"variant":"stag: 2, doe: 3"}
 	],
 	"residents": [],
 	"regions": [

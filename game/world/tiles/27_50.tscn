@@ -23,12 +23,12 @@ region = "hemlocks"
 
 [node name="Upper27_50a" type="Node3D" parent="Markers" unique_id=645524118 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 155.50, 19.94, -185.50)
-creature = "lynx"
-variant = "wood_lynx: 2, shade_lynx: 1"
-count = 1
+creature = "grouse"
+variant = "wood_grouse"
+count = 4
 
 [node name="Upper27_50b" type="Node3D" parent="Markers" unique_id=1260222710 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 180.50, 18.77, -54.50)
-creature = "beetle"
-variant = "midnight_beetle: 1, horned_beetle: 2"
-count = 1
+creature = "wolf"
+variant = "grey_wolf: 2, white_wolf: 2"
+count = 4

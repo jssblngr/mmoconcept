@@ -3,8 +3,7 @@
 #
 # run NAME SECONDS [words]    about how long it takes on GitHub, to share the work out evenly
 # together NAME SECONDS       a tools/NAME.sh with a real server and real clients, run by itself
-# leave pockets only for tools/penobay/upper_wild.py, before a build
-leave NAME why              a * stands for anything. Run by hand, or by a script of its own
+# leave NAME why              a * stands for anything. Run by hand, or by a script of its own
 # meant NAME LINES why        prints so many errors on purpose, and has to go on doing so
 
 run chat 5 -- client name=Mara
@@ -67,6 +66,7 @@ together wisp 29
 
 meant walls 1 is given a broken script, to see that it is noticed
 
+leave pockets only for tools/penobay/upper_wild.py, before a build
 leave *_views pictures to look at, and they need a screen
 leave *_peers the two players of tools/*.sh
 leave angle_study pictures to look at

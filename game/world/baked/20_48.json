@@ -402,9 +402,9 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper20_48a","creature":"deer","count":3,"at":[3871.5,9393.5],"variant":"stag: 2, doe: 3"},
-		{"name":"Upper20_48b","creature":"stoat","count":4,"at":[3982.5,9324.5],"variant":"white_stoat"},
-		{"name":"Upper20_48c","creature":"stoat","count":3,"at":[3924.5,9243.5],"variant":"white_stoat"}
+		{"name":"Upper20_48a","creature":"gulon","count":1,"at":[3871.5,9393.5],"variant":"gulon"},
+		{"name":"Upper20_48b","creature":"strider","count":1,"at":[3982.5,9324.5],"variant":"white_strider: 3, grey_strider: 1"},
+		{"name":"Upper20_48c","creature":"stoat","count":2,"at":[3924.5,9243.5],"variant":"white_stoat"}
 	],
 	"residents": [],
 	"regions": [],

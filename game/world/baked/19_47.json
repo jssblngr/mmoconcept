@@ -395,9 +395,9 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper19_47a","creature":"stoat","count":3,"at":[3774.5,9214.5],"variant":"white_stoat"},
-		{"name":"Upper19_47b","creature":"strider","count":2,"at":[3775.5,9029.5],"variant":"white_strider: 3, grey_strider: 1"},
-		{"name":"Upper19_47c","creature":"gulon","count":1,"at":[3787.5,9133.5],"variant":"gulon: 1, hoary_gulon: 2"}
+		{"name":"Upper19_47a","creature":"beetle","count":2,"at":[3774.5,9214.5],"variant":"rust_beetle"},
+		{"name":"Upper19_47b","creature":"mossback","count":1,"at":[3775.5,9029.5],"variant":"lichen_mossback"},
+		{"name":"Upper19_47c","creature":"strider","count":1,"at":[3787.5,9133.5],"variant":"white_strider: 3, grey_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

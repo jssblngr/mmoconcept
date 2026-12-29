@@ -321,10 +321,10 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper21_49a","creature":"lynx","count":1,"at":[4127.5,9532.5],"variant":"wood_lynx: 2, shade_lynx: 1"},
-		{"name":"Upper21_49b","creature":"bear","count":1,"at":[4143.5,9440.5],"variant":"brown_bear: 3, old_bear: 1"},
-		{"name":"Upper21_49c","creature":"grouse","count":3,"at":[4221.5,9480.5],"variant":"wood_grouse"},
-		{"name":"Upper21_49d","creature":"stoat","count":3,"at":[4040.5,9587.5],"variant":"white_stoat"}
+		{"name":"Upper21_49a","creature":"wolf","count":3,"at":[4127.5,9532.5],"variant":"grey_wolf: 2, white_wolf: 2"},
+		{"name":"Upper21_49b","creature":"stoat","count":2,"at":[4143.5,9440.5],"variant":"white_stoat"},
+		{"name":"Upper21_49c","creature":"gulon","count":1,"at":[4221.5,9480.5],"variant":"gulon"},
+		{"name":"Upper21_49d","creature":"bear","count":1,"at":[4040.5,9587.5],"variant":"brown_bear: 3, old_bear: 1"}
 	],
 	"residents": [],
 	"regions": [],

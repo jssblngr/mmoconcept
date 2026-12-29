@@ -932,7 +932,7 @@
 	"dens": [
 		{"name":"JaysKettles","creature":"camp_jay","count":1,"at":[5865.5,9798.5],"variant":"camp_jay"},
 		{"name":"SorryBench","creature":"sorry","count":1,"at":[5804.5,9940.5],"variant":"sorry"},
-		{"name":"Upper30_51a","creature":"bear","count":1,"at":[5909.5,9890.5],"variant":"brown_bear: 3, old_bear: 1"}
+		{"name":"Upper30_51a","creature":"deer","count":2,"at":[5909.5,9890.5],"variant":"stag: 2, doe: 3"}
 	],
 	"residents": [],
 	"regions": [],

@@ -468,9 +468,9 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper22_45a","creature":"gulon","count":1,"at":[4321.5,8815.5],"variant":"gulon: 1, hoary_gulon: 2"},
-		{"name":"Upper22_45b","creature":"fox","count":1,"at":[4279.5,8677.5],"variant":"moor_fox"},
-		{"name":"Upper22_45c","creature":"grouse","count":7,"at":[4236.5,8767.5],"variant":"moor_grouse"}
+		{"name":"Upper22_45a","creature":"grouse","count":4,"at":[4321.5,8815.5],"variant":"moor_grouse"},
+		{"name":"Upper22_45b","creature":"wolf","count":3,"at":[4279.5,8677.5],"variant":"white_wolf"},
+		{"name":"Upper22_45c","creature":"grouse","count":6,"at":[4236.5,8767.5],"variant":"moor_grouse"}
 	],
 	"residents": [],
 	"regions": [

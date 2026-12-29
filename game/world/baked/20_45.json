@@ -409,10 +409,10 @@
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
 		{"name":"SlantbackRound1","creature":"slantback","count":1,"at":[3905.5,8653.5],"variant":"slantback"},
-		{"name":"Upper20_45a","creature":"stoat","count":3,"at":[3939.5,8769.5],"variant":"white_stoat"},
-		{"name":"Upper20_45b","creature":"hare","count":3,"at":[4007.5,8815.5],"variant":"white_hare: 2, dune_hare: 1"},
-		{"name":"Upper20_45c","creature":"strider","count":1,"at":[3992.5,8647.5],"variant":"white_strider: 3, grey_strider: 1"},
-		{"name":"Upper20_45d","creature":"mossback","count":1,"at":[3858.5,8803.5],"variant":"lichen_mossback"}
+		{"name":"Upper20_45a","creature":"mossback","count":1,"at":[3939.5,8769.5],"variant":"lichen_mossback"},
+		{"name":"Upper20_45b","creature":"mossback","count":1,"at":[4007.5,8815.5],"variant":"lichen_mossback"},
+		{"name":"Upper20_45c","creature":"beetle","count":2,"at":[3992.5,8647.5],"variant":"rust_beetle"},
+		{"name":"Upper20_45d","creature":"beetle","count":2,"at":[3858.5,8803.5],"variant":"rust_beetle"}
 	],
 	"residents": [],
 	"regions": [],

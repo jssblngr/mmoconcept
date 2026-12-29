@@ -20,10 +20,10 @@ things = PackedFloat32Array(9, -93.7, 18.17, 90.3, 200, 1.01, 12, -5.2, 19.92, 9
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 61.50, 17.60, -113.50)
 creature = "stoat"
 variant = "white_stoat"
-count = 2
+count = 3
 
 [node name="Upper19_48b" type="Node3D" parent="Markers" unique_id=1619045635 instance=ExtResource("3_r3")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 161.50, 21.92, -97.50)
-creature = "marmot"
-variant = "moor_marmot: 3, hoary_marmot: 1"
-count = 6
+creature = "wolf"
+variant = "white_wolf"
+count = 4

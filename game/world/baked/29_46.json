@@ -479,9 +479,9 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper29_46a","creature":"lynx","count":1,"at":[5583.5,8848.5],"variant":"shade_lynx"},
-		{"name":"Upper29_46b","creature":"bristleback","count":2,"at":[5684.5,8870.5],"variant":"black_bristleback"},
-		{"name":"Upper29_46c","creature":"bear","count":1,"at":[5574.5,8993.5],"variant":"old_bear: 2, brown_bear: 1"}
+		{"name":"Upper29_46a","creature":"bear","count":1,"at":[5583.5,8848.5],"variant":"old_bear: 2, brown_bear: 1"},
+		{"name":"Upper29_46b","creature":"lynx","count":1,"at":[5684.5,8870.5],"variant":"shade_lynx"},
+		{"name":"Upper29_46c","creature":"wolf","count":3,"at":[5574.5,8993.5],"variant":"black_wolf"}
 	],
 	"residents": [],
 	"regions": [],

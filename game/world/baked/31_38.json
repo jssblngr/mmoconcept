@@ -319,7 +319,7 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper31_38a","creature":"lynx","count":1,"at":[6107.5,7482.5],"variant":"shade_lynx"}
+		{"name":"Upper31_38a","creature":"gulon","count":1,"at":[6107.5,7482.5],"variant":"hoary_gulon"}
 	],
 	"residents": [],
 	"regions": [],

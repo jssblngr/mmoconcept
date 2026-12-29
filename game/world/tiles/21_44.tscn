@@ -46,9 +46,9 @@ count = 1
 
 [node name="Upper21_44a" type="Node3D" parent="Markers" unique_id=419974676 instance=ExtResource("7_r7")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 183.50, 15.13, -45.50)
-creature = "gulon"
-variant = "gulon: 1, hoary_gulon: 2"
-count = 1
+creature = "marmot"
+variant = "moor_marmot: 3, hoary_marmot: 1"
+count = 6
 
 [node name="Upper21_44b" type="Node3D" parent="Markers" unique_id=963998757 instance=ExtResource("7_r7")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 191.50, 16.54, -147.50)

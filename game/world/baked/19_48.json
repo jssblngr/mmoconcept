@@ -410,8 +410,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper19_48a","creature":"stoat","count":2,"at":[3709.5,9329.5],"variant":"white_stoat"},
-		{"name":"Upper19_48b","creature":"marmot","count":6,"at":[3809.5,9313.5],"variant":"moor_marmot: 3, hoary_marmot: 1"}
+		{"name":"Upper19_48a","creature":"stoat","count":3,"at":[3709.5,9329.5],"variant":"white_stoat"},
+		{"name":"Upper19_48b","creature":"wolf","count":4,"at":[3809.5,9313.5],"variant":"white_wolf"}
 	],
 	"residents": [],
 	"regions": [],

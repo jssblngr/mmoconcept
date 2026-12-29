@@ -416,9 +416,9 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper22_47a","creature":"grouse","count":5,"at":[4271.5,9190.5],"variant":"moor_grouse"},
-		{"name":"Upper22_47b","creature":"hare","count":4,"at":[4378.5,9115.5],"variant":"white_hare: 2, dune_hare: 1"},
-		{"name":"Upper22_47c","creature":"grouse","count":5,"at":[4246.5,9048.5],"variant":"moor_grouse"}
+		{"name":"Upper22_47a","creature":"gulon","count":1,"at":[4271.5,9190.5],"variant":"gulon: 1, hoary_gulon: 2"},
+		{"name":"Upper22_47b","creature":"marmot","count":4,"at":[4378.5,9115.5],"variant":"moor_marmot: 3, hoary_marmot: 1"},
+		{"name":"Upper22_47c","creature":"strider","count":2,"at":[4246.5,9048.5],"variant":"white_strider: 3, grey_strider: 1"}
 	],
 	"residents": [],
 	"regions": [],

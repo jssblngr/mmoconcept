@@ -403,8 +403,8 @@
 	],
 	"groups": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
 	"dens": [
-		{"name":"Upper22_43a","creature":"fox","count":1,"at":[4344.5,8318.5],"variant":"moor_fox"},
-		{"name":"Upper22_43b","creature":"strider","count":1,"at":[4283.5,8419.5],"variant":"white_strider: 3, grey_strider: 1"}
+		{"name":"Upper22_43a","creature":"wolf","count":4,"at":[4344.5,8318.5],"variant":"white_wolf"},
+		{"name":"Upper22_43b","creature":"stoat","count":4,"at":[4283.5,8419.5],"variant":"white_stoat"}
 	],
 	"residents": [],
 	"regions": [],

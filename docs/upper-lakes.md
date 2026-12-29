@@ -182,6 +182,19 @@ Nine or so, of all peoples. Each has done one thing. They tell it differently ev
 | The Dark Shore | about 500 ranks, as past Chum's Toll | a company, spare torches |
 | The Bailiff | three to five of 500 and up | |
 
+**Measured,** by bots that run the whole way and never strike back or turn aside. Every wound is healed at once, so that one run counts the whole way. Six runs each.
+
+| | Minutes | Set upon, in ten minutes | Health lost |
+| --- | --- | --- | --- |
+| The road to Cedarhearth, 300 ranks *(for comparison)* | 11.5 | 11 | 301 |
+| The Long Carry, 300 ranks | 10.5 | 7 | 263 |
+| The Bald Downs, 300 ranks | 7.8 | 9 | 396 |
+| The Dark Shore, 500 ranks | 14.1 | 8 | 813 |
+
+So the Carry is a little kinder than the road that leads to it, and the Dark Shore costs three times as much.
+
+**Where they live.** [upper_wild.py](../tools/penobay/upper_wild.py): about 450 dens and a thousand creatures. The great herd leaves the hills in the middle of the afternoon, crosses the road by an open lane at about 4470, 8480, drinks for a good hour, and goes back up. The Three Rounds have a slantback each. Candle moths have seven places on the Dark Shore. Six of the ones that weep are about, none near the road. A pair of loons has every lake.
+
 ## Finding out together
 
 What [The Tidal Gate](art/concepts/README.md) asks for: somebody understands something, tells a companion, and both see it happen.

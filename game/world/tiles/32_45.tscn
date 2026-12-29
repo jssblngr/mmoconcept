@@ -29,6 +29,6 @@ count = 5
 
 [node name="Upper32_45a" type="Node3D" parent="Markers" unique_id=121404781 instance=ExtResource("4_r4")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 34.50, 4.74, -125.50)
-creature = "fox"
-variant = "black_fox"
+creature = "lynx"
+variant = "shade_lynx"
 count = 1
