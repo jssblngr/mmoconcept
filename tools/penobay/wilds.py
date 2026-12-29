@@ -15,11 +15,12 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt, label, map_coordinates
 
 if __package__:
-    from . import banks, deep, frontier
+    from . import banks, deep, frontier, upper
 else:
     import banks
     import deep
     import frontier
+    import upper
 
 TILE = 192
 GRASS, EARTH, COBBLES, SAND, WATER, CLIFF = range(6)
@@ -262,7 +263,7 @@ def grow(builders, land, roads):
         draw.polygon([(x-3,n),(x+3,n),(x+9,n-11),(x+1,n-11)],fill=1)      # nothing between it and the camera
     for x,n in deep.glades():
         draw.ellipse((x-6,n-6,x+6,n+6),fill=1)
-    for x,n,w,h in deep.shapes():
+    for x,n,w,h in deep.shapes()+upper.shapes():
         draw.ellipse((x-w,n-h,x+w,n+h),fill=1)
     if __package__:
         from .landscape import CLIFFS, FIELDS
@@ -331,7 +332,9 @@ def grow(builders, land, roads):
         def trees(x,n,kind,edge,free,f,wet,p,q):
             open_ = (kind==GRASS)&free&(edge>=0)
             wood = np.maximum(f["broad"],f["spruce"])
-            chance = deep.growing(x,n,tree_chance(f,wet,near(reach,x,n) if crossing else 1.))
+            chance = upper.growing(x,n,deep.growing(x,n,tree_chance(f,wet,near(reach,x,n) if crossing else 1.)))
+            # Trunks in the beavers' ponds, and no crowns.
+            open_ |= (kind==WATER)&free&upper.drowned(x,n)&(not crossing)
             if crossing:
                 open_ &= apart(x,n,2.6)
                 if not old:
@@ -347,6 +350,8 @@ def grow(builders, land, roads):
                 far = deep.depth(x[k],n[k])>0
                 if far:
                     table = deep.trees(x[k],n[k])
+                elif not old and not wall[k]:
+                    table = upper.trees(x[k],n[k],table)
                 which = pick(table)
                 if wall[k] and q[k]<.2:
                     which = pick(EDGE)

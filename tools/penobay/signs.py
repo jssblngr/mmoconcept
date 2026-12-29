@@ -50,6 +50,8 @@ PLACES = {
     "fort_rostock": ((5462, 4180), False),
     "tamarak": ((4400, 1764), False),
     "lighthouse": ((1066, 4275), False),
+    "sinners_refuge": ((6090, 9632), False),
+    "longreach": ((6250, 9985), False),
 }
 # name, where, scale, arms, note. Where is the spot itself for the village
 # signs; the others find the clear verge nearest a point on the road.
@@ -93,6 +95,11 @@ SIGNS = [
     ("SouthwoodSign", (2760, 2380), 1.1, "tamarak pebblewick", ""),
     ("ShallowsSign", (4010, 1790), 1.1, "tamarak pebblewick", ""),
     ("TamarakSign", (4098, 1769), 1.1, "sorrelmead pebblewick", ""),
+    # The Long Carry (0.100). Nobody has put a sign on the Dark Shore.
+    ("CarrySign", (4240, 7185), 1.1, "cedarhearth sinners_refuge", ""),
+    ("CarryHalfwaySign", (4470, 8470), 1.1, "sinners_refuge cedarhearth", ""),
+    ("CarryEndSign", (5800, 9640), 1.1, "sinners_refuge cedarhearth", ""),
+    ("LakeSign", (6160, 9720), 1.1, "sinners_refuge longreach", ""),
 ]
 
 

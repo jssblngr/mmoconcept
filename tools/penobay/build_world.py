@@ -26,11 +26,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 if __package__:
-    from . import deep, deep_places, frontier, places, prowl, stones, wilds
+    from . import deep, deep_places, frontier, places, prowl, stones, upper, upper_places, wilds
     from .landscape import Landscape, water_mask, PALETTE, GRASS, SAND, CLIFF, FIELDS, CLIFFS, RAPIDS
 else:
     import deep
     import deep_places
+    import upper
+    import upper_places
     import frontier
     import places
     import prowl
@@ -153,6 +155,7 @@ ALL_ROADS = [
     (ROAD_TIMBER, 3.6),
     *[(line, r) for line,(_,r) in zip(FOOTPATHS,frontier.TRAILS)],
     *deep.roads(),
+    *upper.roads(),
 ]
 
 # Width and depth of each stand in the first corner. Deciduous shelter belts
@@ -843,6 +846,7 @@ def populate_world(builders, land):
         prop("res://props/rocks/%s.tscn" % kind, x, n, i*67%360, round(r/broad,2), y=-.45-.16*r)
     places.place(prop, marker, land, land.water)
     deep_places.place(prop, marker, land)
+    upper_places.place(prop, marker, land)
     write_roads()
     crags(prop, land)
     old = {k:b for k,b in builders.items() if k in frontier.old_tiles()}
@@ -866,6 +870,8 @@ def write_roads():
         end = {"Middle":4214,"North":4886,"South":3642}[name]        # the curtain
         while lines["Deep"+name][-1][1]>end:
             lines["Deep"+name].pop()
+    for name,points,_ in upper.lines():
+        lines[name] = points
     out = {k:[[round(float(x),1),round(float(n),1)] for x,n in v] for k,v in lines.items()}
     (ROOT/"game"/"tests"/"roads.json").write_text(json.dumps(out,indent=None,separators=(",",":"))+"\n")
     supply_road()

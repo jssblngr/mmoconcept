@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://gwzl46at0lpd1"]
+
+[ext_resource type="Script" uid="uid://dm0gwga0wusko" path="res://world/tile.gd" id="1_r1"]
+[ext_resource type="PackedScene" path="res://props/plants/stand.tscn" id="2_r2"]
+
+[node name="Tile" type="Node3D" unique_id=1424782212]
+script = ExtResource("1_r1")
+
+[node name="Props" type="Node3D" parent="." unique_id=905895850]
+
+[node name="Wild" type="Node3D" parent="Props" unique_id=1246840771 instance=ExtResource("2_r2")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1.00000, 0, -0.00000, 0, 1.00000, 96.00, 0.00, -96.00)
+kinds = PackedStringArray("plants/bracken_a", "plants/bramble_a", "plants/cattails_a", "plants/marsh_reeds", "plants/sedge_a", "rocks/mossy_rock_b", "trees/birch_a", "trees/birch_b", "trees/birch_c", "trees/oak_a", "trees/sapling_a", "trees/spruce_c")
+things = PackedFloat32Array(6, 87.9, 0.13, 92.6, 139, 1.23, 8, 94.5, 0.24, 92.8, 6, 1.14, 9, 81.0, -0.01, 79.9, 94, 1.05, 7, 87.1, 0.11, 82.3, 145, 1.18, 7, 91.9, 0.27, 78.1, 222, 0.85, 8, 86.6, 0.13, 70.0, 181, 1.00, 8, 77.0, 0.00, 64.9, 120, 1.05, 8, 84.5, 0.09, 67.9, 212, 0.97, 6, 71.2, -0.02, 57.0, 2, 0.92, 6, 94.0, 0.13, 59.1, 353, 1.05, 6, 70.3, -0.03, 55.5, 160, 1.25, 6, 76.8, 0.04, 53.2, 305, 1.04, 8, 84.6, 0.16, 54.3, 179, 1.14, 7, 70.7, -0.03, 45.7, 20, 1.26, 8, 85.8, 0.01, 43.5, 35, 1.00, 11, 68.4, -0.04, 41.4, 185, 0.84, 10, 71.1, -0.03, 38.6, 218, 0.97, 6, 90.5, -0.02, 41.4, 13, 1.26, 0, 85.3, 0.06, 84.7, 241, 0.96, 1, 78.1, -0.02, 75.1, 191, 1.47, 5, 85.2, 0.08, 72.7, 43, 1.38, 0, 89.3, 0.20, 72.5, 49, 0.99, 0, 72.1, -0.03, 66.0, 300, 1.47, 0, 85.8, 0.04, 45.6, 306, 0.85, 0, 94.5, 0.02, 51.0, 94, 1.47, 2, 75.4, -0.04, 91.4, 117, 0.86, 2, 65.3, -0.04, 57.9, 41, 1.34, 3, 90.0, -0.03, 39.1, 237, 1.36, 4, 85.1, -0.04, 31.5, 190, 0.87)

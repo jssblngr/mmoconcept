@@ -16,9 +16,10 @@ from scipy.interpolate import CubicSpline
 from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
 
 if __package__:
-    from . import deep
+    from . import deep, upper
 else:
     import deep
+    import upper
 
 WIDTH, HEIGHT = 7680, 10752
 CELL = 8
@@ -104,6 +105,7 @@ CROSSINGS = {
     "CattailWalkA":(1712,4500,4578,3.0,"pier"),
     "CattailWalkB":(1712,4612,4624,3.0,"pier"),
     "CattailWalkC":(1712,4716,4806,3.0,"pier"),
+    **upper.CROSSINGS,
 }
 # The Shallows ask for the crossing of water (penobay-reach.md): the boards
 # give out here and only travellers with Pathfinding find the bar beneath.
@@ -299,12 +301,17 @@ def blend():
     return reach,*planted
 
 
-def walkable():
-    """Inside the border, whose line wanders like a real tree line."""
+def before_the_lakes():
+    """How far inside the land there was before the Upper Lakes (upper.py) every place lies."""
     x,n = grid()
     inside = raster(BORDER)
     signed = np.where(inside,distance_transform_edt(inside),-distance_transform_edt(~inside))*CELL
-    signed = deep.signed(signed+(fbm(x,n,210,5)-.5)*150)
+    return deep.signed(signed+(fbm(x,n,210,5)-.5)*150)
+
+
+def walkable():
+    """Inside the border, whose line wanders like a real tree line."""
+    signed = upper.signed(before_the_lakes())
     return signed>0,signed
 
 
@@ -369,7 +376,7 @@ def country():
     f["marsh"] = np.clip(marsh,0,1)
     f["heath"] = np.clip(heath,0,1)
     f["felled"] = np.clip(felled,0,1)
-    return f
+    return upper.country(f)
 
 
 def lakes(draw,channel):
@@ -402,6 +409,8 @@ def pools(draw_blob):
     draw = ImageDraw.Draw(roads)
     for line,_ in ROADS+TRAILS:
         draw.line([(a/CELL,b/CELL) for a,b in line],fill=1,width=3)
+    for line,_ in upper.roads():
+        draw.line([(a/CELL,b/CELL) for a,b in line],fill=1,width=3)
     draw.ellipse([(TAMARAK[0]-85)/CELL,(TAMARAK[1]-85)/CELL,(TAMARAK[0]+85)/CELL,(TAMARAK[1]+85)/CELL],fill=1)
     far = distance_transform_edt(np.asarray(roads)==0)*CELL
     want = (marsh>.5) & (fresh>.9) & (far>34) & (fbm(x,n,88,71,3)>.585)
@@ -412,6 +421,7 @@ def pools(draw_blob):
             continue
         r = min(6+inside[j,i]*.75,22)
         draw_blob(x[j,i]+3*math.sin(j*2.1),n[j,i]+3*math.sin(i*1.7),r)
+    upper.ponds(draw_blob)
 
 
 def hills(z,distance):
@@ -442,7 +452,7 @@ def hills(z,distance):
     for a,b,level,r0,r1 in LEVEL:
         t = ease(r0,r1,np.hypot(x-a,n-b))
         out = level+(out-level)*t
-    out = np.maximum(deep.hills(out),.15*fresh)
+    out = np.maximum(upper.hills(deep.hills(out)),.15*fresh)
     # Banks and beaches meet the water level.
     shore = ease(12,120,distance)
     return np.where(fresh>0,z*(1-fresh)+out*shore*fresh,z)
