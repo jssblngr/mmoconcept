@@ -2,7 +2,7 @@
 # day and by night, and of the Travelers page. Server replies are injected.
 #   XDG_DATA_HOME=$(mktemp -d /tmp/shared.XXXXXXXX) xvfb-run -s "-screen 0 1280x720x24" \
 #     godot --fixed-fps 60 --resolution 1280x720 -s tests/lucid_views.gd -- client
-# With "near" only the first, with "orders" only the row above the bar (orders.gd), with
+# With "near" only the first, with "two" somebody else's lucid of the same friend beside it, with "orders" only the row above the bar (orders.gd), with
 # "waking" how they grow pale once their friend has signed in, and with "locks" as well one
 # whose hair belongs to the face, all but gone.
 # Images go to user://views/.
@@ -123,6 +123,18 @@ func run():
 		quit()
 		return
 	scene.zoom = 7
+	if "two" in OS.get_cmdline_user_args():
+		world.lucids.met["Thorn Wren"] = 1e6
+		print(world.lucids.call_for(world.people.Wren,"Thorn","Thorn"))
+		world.people["Thorn~Wren"].fight.motion.point = at+Vector2(-2.9,.6)
+		world.people["Thorn~Wren"].fight.player.facing = Vector2(0,-1)
+		await show_world()
+		for who in ["Thorn~Mara","Thorn~Wren"]:
+			net.others[who].tag.show()
+		scene.hint.hide()
+		await shot("two")
+		quit()
+		return
 	await show_world()
 	net.others["Thorn~Mara"].tag.show()
 	net.others.Wren.tag.show()
